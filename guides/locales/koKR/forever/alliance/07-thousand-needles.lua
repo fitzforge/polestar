@@ -14,11 +14,11 @@ return {
 
 	-- Step 3: Commander Althea Ebonlocke
 	-- {quest:57} The Night Watch · {zone:1431} Duskwood
-	["{quest:57}'s skeletons, from your last {zone:1431} visit: Commander Althea is in the town hall."] = "",
+	["{quest:57}'s skeletons, from your last {zone:1431} visit: Commander Althea is in the town hall."] = "{quest:57}의 해골, 지난번 {zone:1431} 방문 때 모은 것: 알테아 사령관은 시청에 있습니다.",
 
 	-- Step 4: Commander Althea Ebonlocke
 	-- {quest:57} The Night Watch
-	["once {quest:57}'s skeletons are handed in"] = "",
+	["once {quest:57}'s skeletons are handed in"] = "{quest:57}의 해골을 제출한 뒤",
 
 	-- Step 5: Commander Althea Ebonlocke
 	-- {quest:58} The Night Watch · {zone:1431} Duskwood
@@ -73,6 +73,8 @@ return {
 	["The Defias camp lies in the south-west of {zone:1431}, south of {area:94} near the {zone:1436} border. The strongbox stands among the tents."] = "데피아즈단 야영지는 {zone:1431} 남서쪽, {area:94} 남쪽의 {zone:1436} 경계 근처에 있습니다. 금고는 천막들 사이에 있습니다.",
 	-- {item:5947} Defias Docket
 	["{item:5947}; inside"] = "{item:5947}; 내부",
+	-- {npc:272284} Lost Defender · {quest:79363} Silvia's Sword
+	["Only if a {npc:272284} dropped {quest:79363}: right-click it"] = "",
 
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
@@ -80,6 +82,10 @@ return {
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:311} Sven Yorgen
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Raiders = {npc:1110} Skeletal Raider
 	["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "역병 전파자가 {area:492} 북반부를 돌아다닙니다. 정예 {npc:522}이(가) 묘지를 배회하니 멀리하세요.\n해골 약탈자, 치유자, 수호자가 {npc:311} 야영지 바로 동쪽 묘지 서쪽을 지킵니다.\n주의: 지하 묘지의 해골들이 바글거려 쉽게 추가 몹을 끌어올 수 있습니다.",
+	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
+	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "",
+	-- {item:281146} Grant's Mace
+	["{item:281146}, from the skeletons"] = "",
 
 	-- Step 18: The Weathered Grave
 	-- {npc:311} Sven Yorgen · {npc:268} Sirra Von'Indi · {area:42} Darkshire

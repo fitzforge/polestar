@@ -8,6 +8,7 @@ zone Felwood
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: no bind: the guide ends where it grinds, and Everlook's two stops are a short walk apart.
 # Left out: A Strange One (6605).
 # Flow (2026-11-20): the finisher after Silithus: 50-60/06 ends in Orgrimmar -> Splintertree Post -> Eridan (Linken's
 # Memory) -> Bloodvenom Post (Trull's Wild Guardians) -> Irontree Woods (Toxic Horrors) -> Moonglade (Umber, Rabine) ->
@@ -105,7 +106,7 @@ step The Emerald Sanctuary
 step Rakaiah
   when onquest 5204
   zone Felwood
-  tip Only if Jessir Moonbow sent you after Rakaiah (the Blood Red Key's chain): on the ride north, turn west into Jaedenar. Rakaiah (56) stands by the remains of Trey Lightforge at the edge of the camp, well under you now; Trey's remains go back to Jessir at the end of this guide.
+  tip Only if Jessir Moonbow sent you after Rakaiah (the Blood Red Key's chain): on the ride north, turn west into Jaedenar and go into Shadow Hold, the cave at the back of the camp. Rakaiah (56) and the remains of Trey Lightforge are inside: kill her first, then the remains take her quest and give the next, which goes back to Jessir at the end of this guide.
   kill 9518 quest 5204.1              -- Rakaiah
   turnin 5204                         -- Remains of Trey Lightforge
   accept 5385
@@ -114,7 +115,7 @@ step Remains of Trey Lightforge
   when turnedin 5204
   when available 5385
   zone Felwood
-  tip Trey Lightforge's remains lie at the edge of the Jaedenar camp, west of the road: they go back to Jessir at the end of this guide.
+  tip Only if Jessir Moonbow sent you after Rakaiah (the Blood Red Key's chain): on the ride north, turn west into Jaedenar and go into Shadow Hold, the cave at the back of the camp. Rakaiah (56) and the remains of Trey Lightforge are inside: kill her first, then the remains take her quest and give the next, which goes back to Jessir at the end of this guide.
   accept 5385
 
 step Trull Failbane
@@ -197,14 +198,14 @@ step Kernda
   when onquest 8470
   when rep "Timbermaw Hold" Neutral
   zone Felwood
-  tip The Deadwood totem from Felpaw Village, if you are Neutral with the Timbermaw now (the Timbermaw Hold reputation guide gets you there): Kernda waits at the tunnel mouth of Timbermaw Hold.
+  tip The Deadwood totem from Felpaw Village, if you are Neutral with the Timbermaw now: Kernda waits at the tunnel mouth of Timbermaw Hold.
   turnin 8470                         -- Kernda walks around here: look inside the circle on the map
 
 step Witch Doctor Mau'ari
   zone Winterspring
   tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge.
-  accept 6606                         -- Harlo Wigglesworth: A Little Luck
-  turnin 6606                         -- Witch Doctor Mau'ari
+  accept 6606 optional                -- Harlo Wigglesworth: A Little Luck
+  turnin 6606 optional                -- Witch Doctor Mau'ari
   accept 969
 
 step Winterspring
@@ -237,7 +238,8 @@ step Ice Thistle yetis
   collect 258323 x4                   -- Missing Mail
 
 step Are We There, Yeti?
-  tip Ride north to Everlook.
+  tip Legacki is in Everlook, to the north.
+  use 12928 quest 5163.1 @61.5,38.6 map 1452
   kill 10978 quest 5163.1 @61.5,38.6 map 1452 "Scare Legacki with Umi's Mechanical Yeti"
 
 step Everlook

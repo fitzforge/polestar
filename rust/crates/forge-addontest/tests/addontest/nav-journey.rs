@@ -6,7 +6,7 @@
 
 use std::collections::HashSet;
 
-use forge_addontest::{emitted, is_match, text, Addon, RunAddon};
+use forge_addontest::{emitted, is_match, lua_string, run::addons_dir, text, Addon, RunAddon};
 use serde_json::{json, Value};
 
 // Map 9100 "Testland" (continent type) holds 9000 "Testshire" at x, y 25..75; 9002 "The Barrens" lies west of
@@ -820,8 +820,8 @@ fn nearby_a_profession_trainer_teaches_the_next_rank_and_accepts_the_skill_3784(
 // and 63, each with its npc). Any other class standing beside them is sent to its side's own flight master
 // (Sindrayl, Faustron), a Druid to the nearer class one. First the addon's own travel data (Nav/TravelData.lua) names
 // the two by npc, then a small world: the grove's two class flight masters a few yards off, Sindrayl and Faustron
-// further away.
-fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
+// further away. `grove`: the two class flight masters' Codex records (their side, their spot).
+fn nearby_flight_in(faction: &str, class: &str, grove: &str) -> Vec<Value> {
 	run(&format!(
 		r#"
 		local cls = N.TaxiNpcClass or function() end
@@ -833,8 +833,7 @@ fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
 			{{ 69, 0, 0, 600, 9000, 20, 50, 2, "Glade, Testshire" }},
 		}} }}, true)
 		local npcs = {{
-			[7] = {{ id = 7, name = "Silva", faction = "A", spawns = {{ {{ map = 9000, x = 52, y = 50 }} }} }},
-			[8] = {{ id = 8, name = "Bunthen", faction = "H", spawns = {{ {{ map = 9000, x = 52.4, y = 50 }} }} }},
+			{grove}
 			[9] = {{ id = 9, name = "Sindrayl", faction = "A", spawns = {{ {{ map = 9000, x = 80, y = 50 }} }} }},
 			[10] = {{ id = 10, name = "Faustron", faction = "H", spawns = {{ {{ map = 9000, x = 20, y = 50 }} }} }},
 		}}
@@ -851,6 +850,14 @@ fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
 	))
 }
 
+const GROVE: &str = r#"
+			[7] = { id = 7, name = "Silva", faction = "A", spawns = { { map = 9000, x = 52, y = 50 } } },
+			[8] = { id = 8, name = "Bunthen", faction = "H", spawns = { { map = 9000, x = 52.4, y = 50 } } },"#;
+
+fn nearby_flight(faction: &str, class: &str) -> Vec<Value> {
+	nearby_flight_in(faction, class, GROVE)
+}
+
 #[test]
 fn nearby_flight_master_a_class_s_own_is_only_that_class_s_so_others_in_nighthaven_go_to_sindrayl_or_faustron() {
 	let real = json!(["DRUID", "DRUID", false]);
@@ -858,6 +865,20 @@ fn nearby_flight_master_a_class_s_own_is_only_that_class_s_so_others_in_nighthav
 	assert_eq!(nearby_flight("Horde", "WARRIOR"), vec![real.clone(), json!("Faustron")], "a Horde Warrior");
 	assert_eq!(nearby_flight("Alliance", "DRUID"), vec![real.clone(), json!("Silva")], "an Alliance Druid: hers, beside him");
 	assert_eq!(nearby_flight("Horde", "DRUID"), vec![real, json!("Bunthen")], "a Horde Druid");
+}
+
+// #4609 (Synn, a Skyborne Druid): the Codex gives the two grove flight masters no side (TDB faction 994, friendly
+// to all), and Bunthen stood a step nearer, so an Alliance Druid was sent to him; his taxi node (63) is the Horde's.
+// Each class flight master is its node's side's alone.
+#[test]
+fn nearby_flight_master_a_class_s_own_is_its_taxi_node_s_side_alone_when_the_codex_gives_none_4609() {
+	let grove = r#"
+			[7] = { id = 7, name = "Silva", spawns = { { map = 9000, x = 52.4, y = 50 } } },
+			[8] = { id = 8, name = "Bunthen", spawns = { { map = 9000, x = 52, y = 50 } } },"#;
+	let real = json!(["DRUID", "DRUID", false]);
+	assert_eq!(nearby_flight_in("Alliance", "DRUID", grove), vec![real.clone(), json!("Silva")], "an Alliance Druid: hers");
+	assert_eq!(nearby_flight_in("Horde", "DRUID", grove), vec![real.clone(), json!("Bunthen")], "a Horde Druid: his");
+	assert_eq!(nearby_flight_in("Alliance", "WARRIOR", grove), vec![real, json!("Sindrayl")], "an Alliance Warrior");
 }
 
 // A French client whose names pack lands after the first /polestar near: the Codex then names its NPCs in
@@ -1012,7 +1033,7 @@ fn nearby_the_tracking_menus_carry_a_nearby_services_submenu_with_every_kind_pic
 		for _, k in ipairs(sub.kids) do texts[#texts + 1] = k.text end
 		local trainers = {}
 		for _, k in ipairs(sub.kids[1].kids) do trainers[#trainers + 1] = k.text end
-		sub.kids[4].fn() -- Repair
+		sub.kids[5].fn() -- Repair
 		local world = stub.menus.MENU_WORLD_MAP_TRACKING ~= nil
 		Polestar.Set("nav.nearbyMenu", false)
 		local empty = node("root")
@@ -1029,6 +1050,7 @@ fn nearby_the_tracking_menus_carry_a_nearby_services_submenu_with_every_kind_pic
 			"Profession trainer",
 			"Class trainer",
 			"Weapon master",
+			"Riding trainer",
 			"Repair",
 			"Reagents",
 			"Vendor",
@@ -1038,13 +1060,46 @@ fn nearby_the_tracking_menus_carry_a_nearby_services_submenu_with_every_kind_pic
 			"Auction house",
 			"Flight master",
 			"Stable master",
+			"Battlemaster",
 			"Transmogrifier"
 		])
 	);
-	assert_eq!(out["trainers"], json!(["Nearest", "Alchemy", "Mining"]), "no riding trainer");
+	assert_eq!(out["trainers"], json!(["Nearest", "Alchemy", "Mining"]));
 	assert_eq!(out["label"], "Far Smith");
 	assert_eq!(out["world"], true);
 	assert_eq!(out["off"], 0);
+}
+
+#[test]
+fn nearby_riding_routes_to_the_characters_racial_trainer_without_the_codex() {
+	let qol_dir = addons_dir().join("Polestar/QoL");
+	let qol = lua_string(&qol_dir.join("QoL.lua").to_string_lossy());
+	let riding = lua_string(&qol_dir.join("Riding.lua").to_string_lossy());
+	let out = run(&format!(
+		"assert(loadfile({qol}))(\"Polestar\", Polestar)\nassert(loadfile({riding}))(\"Polestar\", Polestar)\n{}",
+		r#"
+		local Near, C = N.nearby, Polestar.Compat
+		nav.maps[1429], nav.maps[1454], nav.maps[2521] = nav.maps[9000], nav.maps[9000], nav.maps[9002]
+		local race, faction = "Human", "Alliance"
+		C.GetPlayerInfo = function() return { race = race, faction = faction, class = "WARLOCK", level = 10 } end
+		Polestar.Set("qol.ridingReminder", false)
+		Near.Command("riding")
+		local t = N.GetTarget()
+		assert(t and t.label == "Randal Hunter" and t.map == 1429 and t.stop == "trainer")
+		assert(N.Trip().label == "Riding trainer")
+		race, faction = "Orc", "Horde"
+		assert(Near.Find("riding").id == 4752)
+		race = "Skyborne"
+		assert(Near.Find("riding").id == 265756)
+		faction = "Alliance"
+		assert(Near.Find("riding").id == 265756)
+		faction = "Neutral"
+		local place, why = Near.Find("riding")
+		assert(not place and why == "none")
+		emit(true)
+		"#
+	));
+	assert_eq!(out[0], true);
 }
 
 #[test]
@@ -1056,7 +1111,7 @@ fn nearby_a_trip_ends_at_the_service_or_on_back_to_the_guide_and_the_arrow_is_ba
 		Polestar.On("NAV_TRIP", function() trips = trips + 1 end)
 		Near.Go("repair")
 		local going = N.Trip()
-		local onTrip = { name = going and going.name, label = going and going.label, override = N.IsOverride() }
+		local onTrip = { name = going and going.name, label = going and going.label, override = N.IsOverride(), npc = going and going.npc or false }
 		Polestar.Fire("NAV_ARRIVED", N.GetTarget())
 		local before = N.Trip() ~= nil
 		stub.runTimers()
@@ -1070,7 +1125,7 @@ fn nearby_a_trip_ends_at_the_service_or_on_back_to_the_guide_and_the_arrow_is_ba
 	]
 	.concat());
 	let out = &out[0];
-	assert_eq!(out["onTrip"], json!({ "name": "Far Smith", "label": "Repair", "override": true }));
+	assert_eq!(out["onTrip"], json!({ "name": "Far Smith", "label": "Repair", "override": true, "npc": { "name": "Far Smith", "id": 2 } }), "the smith, for the target button to name first (#4872)");
 	assert_eq!(out["before"], true, "the arrival is drawn first");
 	assert_eq!(out["arrived"], json!({ "trip": true, "override": false, "said": true }));
 	assert_eq!(out["backed"], json!({ "ended": true, "trip": true, "override": false, "said": true, "again": false }));
@@ -1127,14 +1182,16 @@ fn back_to_the_guide_is_in_the_arrow_s_menu_for_any_point_of_your_own_and_lets_i
 	let out = run(r#"
 		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Three Corners", stepIndex = 4, goalIndex = 1, kind = "goto", r = 8 })
 		local P = N.prompts
-		local guide = P.MenuItems() == nil
+		local function findBack(list)
+			for _, e in ipairs(list or {}) do if e.text == "Back to the guide" then return e end end
+		end
+		local guide = findBack(P.MenuItems()) == nil
 		N.SetTarget(9000, 70, 30, "Testshire 70, 30")
-		local items = P.MenuItems()
-		local texts = {}
-		for i, e in ipairs(items) do texts[i] = e.text end
-		items[#items].onClick(items[#items])
-		emit({ guide = guide, texts = texts, label = label(), own = N.IsOverride(), said = said("The arrow is back on the guide."), again = N.BackToGuide() })"#);
-	assert_eq!(out[0], json!({ "guide": true, "texts": ["Back to the guide"], "label": "Three Corners", "own": false, "said": true, "again": false }));
+		local back = findBack(P.MenuItems())
+		local hasBack = back ~= nil
+		if back then back.onClick(back) end
+		emit({ guide = guide, hasBack = hasBack, label = label(), own = N.IsOverride(), said = said("The arrow is back on the guide."), again = N.BackToGuide() })"#);
+	assert_eq!(out[0], json!({ "guide": true, "hasBack": true, "label": "Three Corners", "own": false, "said": true, "again": false }));
 }
 
 #[test]
@@ -1273,7 +1330,7 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 		local listed = false
 		for _, e in ipairs(Near.MenuItems()) do if e.key == "mailbox" then listed = e.label end end
 		Near.Go("mailbox")
-		local first = { label(), N.GetTarget().x, said("Nearest mailbox: Mailbox") }
+		local first = { label(), N.GetTarget().x, said("Nearest mailbox: Mailbox"), N.Trip().npc or false }
 		N.ClearTarget()
 		Near.Command("mail")
 		local alias = label()
@@ -1283,8 +1340,45 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 	.concat());
 	let out = &out[0];
 	assert_eq!(out["listed"], "Mailbox", "the guide window's list carries it");
-	assert_eq!(out["first"], json!(["Mailbox", 54, true]), "the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count");
+	assert_eq!(out["first"], json!(["Mailbox", 54, true, false]), "the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count; no NPC to target (#4872)");
 	assert_eq!(out["alias"], "Mailbox", "/polestar near mail");
+}
+
+// #5445: Forever's mailboxes are both sides' ("AH"), and an Alliance paladin at Talrendis Point was sent to one in
+// Orgrimmar. A both-sides mailbox in the other side's capital (its spawn's map) or on its ground (Nav.danger's
+// towns and guard posts) is left out for that side; the side whose ground it is keeps it.
+fn nearby_mailbox_on_enemy_ground(faction: &str) -> Value {
+	let out = run(&[
+		CODEX,
+		format!("nav.faction = {}\n", lua_string(faction)).as_str(),
+		r#"
+		nav.maps[1454] = { c = 0, top = 1000, bottom = -1000, left = 1000, right = -1000, name = "Orgrimmar" }
+		local objects = {
+			[201] = { id = 201, name = "Mailbox", mailbox = true, faction = "AH", spawns = { { map = 1454, x = 50.5, y = 50 } } },
+			[202] = { id = 202, name = "Mailbox", mailbox = true, faction = "AH", spawns = { { map = 9000, x = 51, y = 50 } } },
+			[203] = { id = 203, name = "Mailbox", mailbox = true, faction = "AH", spawns = { { map = 9000, x = 60, y = 50 } } },
+		}
+		Polestar.Codex.Each = function(kind, fn)
+			if kind ~= "object" then return end
+			for _, id in ipairs({ 201, 202, 203 }) do fn(id, "Mailbox") end
+		end
+		Polestar.Codex.Object = function(id) return objects[id] end
+		Polestar.Compat.GetSkillRank = function() return nil end
+		-- 202 stands in a Horde town: on the Alliance's enemy ground.
+		N.danger.NearEnemyGround = function(c, wx, wy, f) return f == "Alliance" and math.abs(wy + 20) < 1 end
+		Near.Go("mailbox")
+		local t = N.GetTarget()
+		emit({ t.map, t.x })
+	"#,
+	]
+	.concat());
+	out[0].clone()
+}
+
+#[test]
+fn nearby_a_both_sides_mailbox_in_the_other_side_s_capital_or_town_is_left_out_5445() {
+	assert_eq!(nearby_mailbox_on_enemy_ground("Alliance"), json!([9000, 60]), "Orgrimmar's and the Horde town's mailboxes, nearer, never count");
+	assert_eq!(nearby_mailbox_on_enemy_ground("Horde"), json!([1454, 50.5]), "the Horde's own capital keeps its mailbox");
 }
 
 // #1639: Nearby services' Reagents sent a Scourge Mage in the Undercity to Thomas Mordan (4562) at the top
@@ -1348,12 +1442,44 @@ fn nearby_the_guide_window_s_list_puts_the_everyday_services_first_then_a_traine
 	let (mining, none) = (&out[0], &out[1]);
 	assert_eq!(
 		mining["texts"],
-		json!(["Vendor", "Repair", "Innkeeper", "Flight master", "Class trainer", "Mining trainer", "-", "Reagents", "Bank", "Mailbox", "Auction house", "Stable master", "Transmogrifier"])
+		json!([
+			"Vendor",
+			"Repair",
+			"Innkeeper",
+			"Flight master",
+			"Class trainer",
+			"Mining trainer",
+			"Riding trainer",
+			"-",
+			"Reagents",
+			"Bank",
+			"Mailbox",
+			"Auction house",
+			"Stable master",
+			"Battlemaster",
+			"Transmogrifier"
+		])
 	);
 	assert_eq!(mining["key"], "trainer");
 	assert_eq!(
 		*none,
-		json!(["Vendor", "Repair", "Innkeeper", "Flight master", "Class trainer", "Profession trainer", "-", "Reagents", "Bank", "Mailbox", "Auction house", "Stable master", "Transmogrifier"]),
+		json!([
+			"Vendor",
+			"Repair",
+			"Innkeeper",
+			"Flight master",
+			"Class trainer",
+			"Profession trainer",
+			"Riding trainer",
+			"-",
+			"Reagents",
+			"Bank",
+			"Mailbox",
+			"Auction house",
+			"Stable master",
+			"Battlemaster",
+			"Transmogrifier"
+		]),
 		"no profession yet: the nearest trainer of any"
 	);
 }

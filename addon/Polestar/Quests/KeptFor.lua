@@ -48,8 +48,10 @@ local function dim(s)
 end
 
 -- obj's text with `label` after it when that adds no line (it stays set), else nil.
+-- The dot as obj's face draws it (the game's font on a Russian client has none, #4015).
 local function fits(obj, text, label, lines)
-	local new = text .. dim(" · " .. label)
+	local face = obj.GetFont and (obj:GetFont()) or STANDARD_TEXT_FONT
+	local new = text .. dim(" " .. ns.Theme.Dot(face) .. " " .. label)
 	obj:SetText(new)
 	if obj:GetNumLines() <= lines then return new end
 	return nil
@@ -112,6 +114,7 @@ local function onLogEnter(button)
 	if not title or not GameTooltip or GameTooltip:GetOwner() ~= button then return end
 	local r, g, b = ns.Theme.Color("textDim")
 	GameTooltip:AddLine(format(L["Kept for %s: the route hands it in there."], title), r, g, b, true)
+	if ns.Theme then ns.Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end
 
@@ -119,21 +122,21 @@ end
 local SURFACES = {
 	{
 		ready = function() return type(QuestLogQuests_Update) == "function" and QuestScrollFrame ~= nil end,
-		install = function() hooksecurefunc("QuestLogQuests_Update", onLogUpdate) end,
+		install = function() hooksecurefunc("QuestLogQuests_Update", ns.Hook("hook QuestLogQuests_Update KeptFor", onLogUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestObjectiveTracker) == "table" and QuestObjectiveTracker.UpdateSingle ~= nil end,
-		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", ns.Hook("hook UpdateSingle KeptFor", onTrackerUpdate)) end,
 	},
 	{
 		ready = function()
 			return type(CampaignQuestObjectiveTracker) == "table" and CampaignQuestObjectiveTracker.UpdateSingle ~= nil
 		end,
-		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", ns.Hook("hook UpdateSingle KeptFor", onTrackerUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestMapLogTitleButton_OnEnter) == "function" end,
-		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", onLogEnter) end,
+		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", ns.Hook("hook QuestMapLogTitleButton_OnEnter KeptFor", onLogEnter)) end,
 	},
 }
 

@@ -5,6 +5,7 @@
 use std::sync::OnceLock;
 
 pub mod data;
+pub mod diag;
 pub mod doctor;
 pub mod gamedata;
 pub mod guide;
@@ -111,7 +112,7 @@ The data builders, one at a time (forge build's data stage runs the ones it need
   subzones      Subzones.lua in addon/Polestar_<locale>, the walking maps' subzone names per language
                 [<locale>... --offline --sources --data --nav --out --root]
   talents       build|check addon/Polestar/Talents/Builds.lua  [--root --plans --out --sources --build --offline]
-  maps          build: Maps/ZoneLevels.lua [--data --lua]; overlays: UI/ZoneArtOverlays.lua
+  maps          build: Maps/ZoneLevels.lua [--data --lua]; overlays: UI/ZoneArtOverlays.lua; art: Dungeons/ArtFiles.lua
                 [--build --sources --offline --lua]
   newquests     Quests/NewQuestIds.lua: the quests Forever added (the \"New in Forever\" mark)
                 [--root --data --sources --offline --check --lua]
@@ -130,7 +131,7 @@ The data builders, one at a time (forge build's data stage runs the ones it need
   gear          Forever.lua, SpecData.lua and gear/report.json, from the Forever client's tables (with the
                 hotfixes under <sources>/hotfix/<build>) and the Codex  [--root --sources --data --build --hotfixes
                 --offline --wowsims --built-at]
-  professions   professions.json  [--root --data --sources --build --out]
+  professions   professions.json  [--root --data --sources --build --out --check]
   sim-inputs    the sources the simulator's world reads (Map, AreaTable, QuestXP, object facts...)  --out <dir>
                 [--root --sources --forever-tables client|wago --wow --product --defs]
   pack, fetch   the data pack (forge --help)
@@ -145,7 +146,7 @@ const GUIDE_HELP: &str = "usage: forge guide compile [<dir>] [options]
        forge guide publish --from <out>/guides [--data <dir>] [--checkout <dir>]
        forge guide check-generated [--checkout <dir>]
        forge guide rehash [--checkout <dir>]
-       forge guide legacy-steps --old <guides dir> [--old <guides dir> ...] [--data <dir>] [--out <file>]
+       forge guide legacy-steps --old <addon dir> [--old <addon dir> ...] [--data <dir>] [--out <file>]
                                 [--current <guides dir>] [--root <checkout>]
 
 compile: a pack's .guide files (docs/GUIDE_FORMAT.md) into its community addon folder, as its pack.json
@@ -202,11 +203,11 @@ rehash: recompute guides/GENERATED.json (every leveling guide with the generated
 and forge/seed/SEED.json (every seed guide) from the files on disk: after the maintainer's hand edit
 to a generated guide and its seed copy, or for a merge conflict in either (take either side, run it).
 legacy-steps: addon/Polestar/Core/LegacySteps.lua (--out): each leveling guide's steps the earlier
-releases' guides had (each --old, a release's guides folder with its pack.json, in release order) that
-the current ones (--current, default guides/) no longer have, the quests a release offered in another
-guide, and the titles it gave them: an update mid-guide keeps the player's check-offs and skips
-(docs/RELEASING.md). Run at a release whose leveling guides changed; --data: reference data (default
-data/forever/).
+releases shipped (each --old, a release's addon folder from its tag, in release order: the steps as its
+Polestar_Guides*/Guides.lua have them, never recompiled) that the current guides (--current, default
+guides/, compiled with --data, default data/forever/) no longer have, the quests a release offered in
+another guide, and the titles it gave them: an update mid-guide keeps the player's check-offs and skips
+(docs/RELEASING.md). Run at a release whose leveling guides changed.
 ";
 
 const SIM_HELP: &str = "usage: forge sim <command> [options]
@@ -259,6 +260,7 @@ fn help(name: &str) -> Option<String> {
 {}",
 			data::USAGE
 		),
+		"diag" => diag::USAGE.to_string(),
 		"doctor" => doctor::USAGE.to_string(),
 		"gamedata" => gamedata::USAGE.to_string(),
 		"guide" => GUIDE_HELP.to_string(),
@@ -320,6 +322,7 @@ pub fn run(name: &str, rest: &[String]) -> Option<std::process::ExitCode> {
 	let _ = ARGS.set(argv);
 	Some(match name {
 		"data" => done(data::main),
+		"diag" => done(diag::main),
 		"doctor" => doctor::main(),
 		"gamedata" => done(gamedata::main),
 		"guide" => done(guide::main),

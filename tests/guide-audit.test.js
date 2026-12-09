@@ -17,28 +17,35 @@ function run(script) {
 	}).emitted;
 }
 
+// At the smallest height the parts around the goals fill the cap: the whole body scrolls (#3007), the goals whole.
 test('opening a "Then:" line brings it and its goals into sight', () => {
 	const [out] = run(`
 		uistub.setGuide(uistub.elwynn, 4)
 		Polestar.Set("ui.wholeStep", false)
 		Polestar.Set("ui.maxHeight", 0.01)
 		GF.Render() GF.Layout()
-		local goals = GF.parts.goals
+		local view = GF.parts.view
 		local line
 		for _, o in ipairs(GF.CardItems()) do
 			if o.psKey and o.psKey ~= "done" and o:IsShown() and o.psTitle == "Brother Neals" then line = o end
 		end
 		line:GetScript("OnClick")(line)
 		stub.advance(1)
-		local top, view = goals:GetVerticalScroll(), goals.psViewH
 		local items, last = GF.CardItems(), nil
 		for i, o in ipairs(items) do if o == line then last = items[i + 1] end end
-		local y = GF.ItemTop(line)
-		emit({ over = goals.psOver, top = top, view = view, y = y, rowY = last and GF.ItemTop(last), rowGoal = last and last.psGoal ~= nil })`);
-	assert.equal(out.over, true, 'the goals area scrolls');
+		-- Where each shows in the window (GF.Placed: top down, the scroll taken off), and the body's area under the bars.
+		local at, barsH = {}, 0
+		for _, p in ipairs(GF.Placed()) do
+			if p[1] == "bars" then barsH = p[4] end
+			at[p[2] or p[1]] = { p[3], p[4] }
+		end
+		emit({ over = view.psOver, scroll = view:GetVerticalScroll(), top = barsH, bottom = barsH + view:GetHeight(),
+			line = at[line], row = last and at[last], rowGoal = last and last.psGoal ~= nil })`);
+	assert.equal(out.over, true, 'the body scrolls');
+	assert.ok(out.scroll > 0, 'scrolled to the line');
 	assert.equal(out.rowGoal, true, 'the opened line has its goal under it');
-	assert.ok(out.y >= out.top - 0.5, `the line is in sight: ${out.y} from ${out.top}`);
-	assert.ok(out.rowY < out.top + out.view, `its goal is in sight: ${out.rowY} in ${out.top}+${out.view}`);
+	assert.ok(out.line[0] >= out.top - 0.5, `the line is in sight: ${JSON.stringify(out)}`);
+	assert.ok(out.row[0] < out.bottom, `its goal is in sight: ${JSON.stringify(out)}`);
 });
 
 test("a banner's second action that would be cut takes its own line, and the banner grows for it", () => {
@@ -61,6 +68,44 @@ test("a banner's second action that would be cut takes its own line, and the ban
 	assert.ok(narrow.y < narrow.jy, `under the first: ${narrow.y} below ${narrow.jy}`);
 	assert.equal(narrow.cut, false, 'its label is whole');
 	assert.equal(narrow.h - wide.h >= 22, true, `the banner grows by its line: ${narrow.h} vs ${wide.h}`);
+});
+
+// Two links never overlap, in either link mode, however long the first's label and however narrow the window
+// (the gear offer's "Wear it" + "Not this one"; the Free mode banner has no links since the menu).
+test("a banner's two links never overlap: right or under mode, long names, narrow widths", () => {
+	const rows = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		local banner = GF.parts.banner
+		local function rect(link)
+			local point, rel, relPoint, x, y = link:GetPoint(1)
+			local w = link:GetWidth()
+			if rel == banner.Text then
+				local left = x
+				if point == "TOPRIGHT" then left = banner.Text:GetWidth() + x - w end
+				return { l = left, r = left + w, t = y, b = y - 18 }
+			end
+			return { l = -1e9, r = -1e9, t = 1e9, b = 1e9 } -- beside the text, by the x: no row under it
+		end
+		local cases = {
+			{ "wear", { link = "[Sword of the Crown of Western Elwynn, Westfall and the Road to Darkshire]", pct = 12, slot = "MainHandSlot" } },
+			{ "wear", { link = "[Kobold Camp Candle]", pct = 12, slot = "MainHandSlot" } },
+			{ "wear", { link = "[Sword of the Crown]", pct = 12, slot = "MainHandSlot" } },
+		}
+		for _, mode in ipairs({ "right", "under" }) do
+			Polestar.Set("guideWindow.bannerLinks", mode)
+			for _, width in ipairs({ 220, 260, 400, 560 }) do
+				for i, c in ipairs(cases) do
+					banner.Later:Hide()
+					GF.LayoutBanner(width, true, c[1], c[2])
+					local a, b = rect(banner.Jump), rect(banner.Later)
+					emit({ mode = mode, width = width, case = i, later = banner.Later:IsShown(),
+						hit = a.l < b.r and b.l < a.r and a.b < b.t and b.b < a.t })
+				end
+			end
+		end`);
+	assert.ok(rows.length >= 24 && rows.every((r) => r.later), 'every case shows the second link');
+	const hit = rows.filter((r) => r.hit);
+	assert.deepEqual(hit, [], `links overlap: ${JSON.stringify(hit)}`);
 });
 
 test('the divider lines show in the opaque window only', () => {
@@ -115,10 +160,10 @@ local empty = GF.parts.empty
 local pn = Polestar.UI.GuideFrame.PlayNext
 local card, other = pn.card(), pn.other()
 local snap = { shown = empty:IsShown(), text = empty.Text:GetText(), go = empty.Primary:IsShown() and empty.Primary.Label:GetText(),
-	card = card:IsShown(), title = card.Title:GetText(), why = card.Why:GetText(), steps = card.Steps:GetText(),
-	start = card.Start.Label:GetText(), default = card.Start.psDefault, other = other:IsShown(), otherText = other.Label:GetText(),
+	card = card:IsShown(), title = card.Title:GetText(), why = card.Why:GetText(), facts = card.Facts:GetText(),
+	start = card.Primary.Label:GetText(), default = card.Primary.psDefault, other = other:IsShown(), otherText = other.Label:GetText(),
 	height = card:GetHeight(), secondary = empty.Secondary:IsShown() }
-card.Start.psAction()
+card.Primary:Click()
 snap.now = E.GetGuide().id
 emit(snap)`,
 	}).emitted;

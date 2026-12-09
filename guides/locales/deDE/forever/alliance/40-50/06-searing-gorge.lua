@@ -35,7 +35,7 @@ return {
 
 	-- Step 7: Dorius Stonetender
 	-- {area:247} Grimesilt Dig Site · {area:1959} Dustfire Valley · {object:175704} Singed Letter
-	["Dorius stands by the road beside the {area:247}. Escort him north-east to {area:1959} and keep him alive; when it is over, read the {object:175704} he leaves on the road."] = "Dorius steht an der Straße neben der {area:247}. Eskortiere ihn nach Nordosten nach {area:1959} und halte ihn am Leben; wenn es vorbei ist, lies den {object:175704}, den er auf der Straße zurücklässt.",
+	["Dorius stands by the road beside the {area:247}. The escort runs north-east to {area:1959}, and the {object:175704} he leaves on the road takes the hand-in."] = "Dorius steht am Weg neben {area:247}. Die Eskorte läuft nordöstlich zu {area:1959}, und der {object:175704}, den er auf dem Weg hinterlässt, übernimmt die Abgabe.",
 	-- {npc:8256} Curator Thorius · {zone:1455} Ironforge
 	["For {npc:8256} in {zone:1455}, at the end of this guide"] = "Für {npc:8256} in {zone:1455}, am Ende dieses Guides",
 
@@ -46,8 +46,8 @@ return {
 	["The {object:179827} board"] = "Das Brett {object:179827}",
 
 	-- Step 9: Culling the Competition
-	["Culling the Competition"] = "",
-	["Take the bounty from the board only if you want to hunt the linked dwarf packs with a group."] = "",
+	["Culling the Competition"] = "Konkurrenz ausmerzen",
+	["Take the bounty from the board only if you want to hunt the linked dwarf packs with a group."] = "Nimm den Preis vom Brett nur, wenn du die verknüpften Zwerg-Wacht mit einer Gruppe jagen willst.",
 
 	-- Step 11: Zamael Lunthistle
 	-- {npc:8436} Zamael Lunthistle · {area:1442} Firewatch Ridge · {area:1446} Thorium Point · {npc:8282} Highlord Mastrogonde · {quest:3377} Prayer to Elune
@@ -56,9 +56,9 @@ return {
 
 	-- Step 14: Prayer to Elune: the page
 	-- {quest:3378} Prayer to Elune
-	["{quest:3378}: the page"] = "",
+	["{quest:3378}: the page"] = "{quest:3378}: das Blatt",
 	-- {npc:8436} Zamael Lunthistle · {quest:3378} Prayer to Elune
-	["The Twilight elites of {npc:8436}'s camp drop the {quest:3378} page, about one in five: keep the group together here until one drops."] = "",
+	["The Twilight elites of {npc:8436}'s camp drop the {quest:3378} page, about one in five: keep the group together here until one drops."] = "Die Twilight-Elite des Lagers von {npc:8436} fallen das {quest:3378}-Blatt, etwa eines von fünf: halte die Gruppe hier zusammen, bis eins abfällt.",
 
 	-- Step 15: Searing Lava Spiders
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
@@ -78,26 +78,26 @@ return {
 
 	-- Step 21: Dark Iron Taskmasters
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster
-	["Dark Iron Taskmasters"] = "",
+	["Dark Iron Taskmasters"] = "DunkelEisen-Aufseher",
 	-- {area:1443} Slag Pit
-	["With your group, look for Taskmasters on the open ledges first. Last stop, if you still need some: take the lift (the scaffold cars) down into the {area:1443} below, where four more stand."] = "",
+	["With your group, look for Taskmasters on the open ledges first. Last stop, if you still need some: take the lift (the scaffold cars) down into the {area:1443} below, where four more stand."] = "Mit deiner Gruppe suche zuerst die Aufseher an den offenen Scheiteln. Letzter Stop, falls du noch einige brauchst: nimm den Lifter (die Gerüst-Wagen) hinab in die {area:1443} darunter, wo noch vier weitere stehen.",
 
 	-- Step 22: Dark Iron Slavers
 	-- plural, as words: Dark Iron Slavers = {npc:5844} Dark Iron Slaver
-	["Dark Iron Slavers"] = "",
-	["Careful: Slavers can net you and call allies within 15 yards. A Taskmaster or Steamsmith may be standing beside one. Wait for a clear pull or leave the pack; don't descend into the Cauldron for this bounty."] = "",
+	["Dark Iron Slavers"] = "DunkelEisen-Sklavenhändler",
+	["Careful: Slavers can net you and call allies within 15 yards. A Taskmaster or Steamsmith may be standing beside one. Wait for a clear pull or leave the pack; don't descend into the Cauldron for this bounty."] = "Vorsicht: Sklavenhändler können dich abfangen und innerhalb von 15 Yards Verbündete rufen. Ein Aufseher oder Dampfschmied steht oft neben einem. Warte auf einen sicheren Zugang oder verlasse das Rudel; fahr nicht in den Kaldern für diesen Preis herunter.",
 
 	-- Step 23: The furnaces and southern ridges
-	["The furnaces and southern ridges"] = "",
+	["The furnaces and southern ridges"] = "Die Schmelzöfen und die südlichen Rücken",
 	-- {item:18959} Smithing Tuyere · {item:11818} Grimesilt Outhouse Key
-	["The Steamsmiths at the furnaces carry the {item:18959}; the Lookouts on the southern ridges carry the Spyglass. Keep the {item:11818} if a dwarf drops it."] = "",
+	["The Steamsmiths at the furnaces carry the {item:18959}; the Lookouts on the southern ridges carry the Spyglass. Keep the {item:11818} if a dwarf drops it."] = "Die Dampfsiedler am Schmelzturm tragen das {item:18959}; die Wächter an den südlichen Hängen das Spähers. Lass das {item:11818} stehen, falls ein Zwerge es ablegt.",
 
 	-- Step 24: Thorium Plated Daggers
 	-- plural, as words: Thorium Plated Daggers = {item:10551} Thorium Plated Dagger
-	["Thorium Plated Daggers"] = "",
+	["Thorium Plated Daggers"] = "Thorium-Belachtete Dolche",
 	-- {item:18959} Smithing Tuyere
 	-- plural, as words: Dark Iron Steamsmiths = {npc:5840} Dark Iron Steamsmith · Thorium Plated Daggers = {item:10551} Thorium Plated Dagger
-	["Dark Iron Steamsmiths at the surface furnaces carry Thorium Plated Daggers as well as the {item:18959}. Pull from the outside of the camp."] = "",
+	["Dark Iron Steamsmiths at the surface furnaces carry Thorium Plated Daggers as well as the {item:18959}. Pull from the outside of the camp."] = "DunkelEisen-Dampfschmiede an den Oberflächenschmelzöfen tragen Thorium-Belachtete Dolche zusätzlich zum {item:18959}. Jage von außen in das Lager.",
 
 	-- Step 28: Searing Gorge: kill these as you meet them
 	-- {zone:1427} Searing Gorge
@@ -116,7 +116,7 @@ return {
 	["Level 48.66"] = "Stufe 48,66",
 	-- {area:1443} Slag Pit · {quest:7701} WANTED: Overseer Maltorius · {npc:14621} Overseer Maltorius
 	-- plural, as words: Incendosaurs = {npc:9318} Incendosaur
-	["Still under level 48.66 after the {area:1443} (a solo player usually is; a group's Culling the Competition or {quest:7701} covers it)? Top up on the Incendosaurs (47) in the {area:1443}'s lava pools, pulled to the edge.\nCareful: {npc:14621} (50, elite) and his elite guards hold the {area:1443}'s depths: keep to the pools near the entrance and don't follow the tunnels in."] = "",
+	["Still under level 48.66 after the {area:1443} (a solo player usually is; a group's Culling the Competition or {quest:7701} covers it)? Top up on the Incendosaurs (47) in the {area:1443}'s lava pools, pulled to the edge.\nCareful: {npc:14621} (50, elite) and his elite guards hold the {area:1443}'s depths: keep to the pools near the entrance and don't follow the tunnels in."] = "Noch unter Stufe 48.66 nach dem {area:1443} (bei einem Solospieler ist das üblich; Culling the Competition einer Gruppe oder {quest:7701} deckt es ab)? Toppe dich bei den Incendosauriern (47) in den Lavabecken des {area:1443} auf, an den Rand gezogen.\nVorsicht: {npc:14621} (50, Elite) und seine Elite-Wachen halten die Tiefen des {area:1443}: bleib bei den Becken nahe dem Eingang und folge den Tunneln nicht hinein.",
 	-- {npc:9318} Incendosaur
 	["grind on {npc:9318}"] = "Grinde an {npc:9318}",
 
@@ -137,17 +137,16 @@ return {
 	-- Step 37: Sentry Braziers
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
 	["Sentry Braziers"] = "Wachkohlenbecken",
-	-- {object:149047} Torch of Retribution
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
-	["Carry the {object:149047} south along the rim of the Cauldron and light the four Sentry Braziers, from the south-west round to the south-east."] = "Trag die {object:149047} am Rand des Kessels entlang nach Süden und entzünde die vier Wachkohlenbecken, vom Südwesten herum bis zum Südosten.",
+	["The four Sentry Braziers sit along the rim of the Cauldron, from the south-west round to the south-east."] = "Die vier Wachkohlenbecken liegen am Rand des Kessels, vom Südwesten herum bis zum Südosten.",
 
 	-- Step 38: Level 48.98
 	["Level 48.98"] = "Stufe 48,98",
 	-- {quest:3452} The Flame's Casing · {object:147516} Dark Iron · {area:1442} Firewatch Ridge
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider · Magma Elementals = {npc:5855} Magma Elemental
-	["Still under level 48.98 (a solo player usually is; a group's {quest:3452} covers it)? Top up on the Searing Lava Spiders (47-48) of the western plateaus, away from the {object:147516} camps.\nCareful: Magma Elementals (46-48) drift among the spiders: pull one at a time. Keep south of the Twilight camp at {area:1442}, whose cultists are elites."] = "",
+	["Still under level 48.98 (a solo player usually is; a group's {quest:3452} covers it)? Top up on the Searing Lava Spiders (47-48) of the western plateaus, away from the {object:147516} camps.\nCareful: Magma Elementals (46-48) drift among the spiders: pull one at a time. Keep south of the Twilight camp at {area:1442}, whose cultists are elites."] = "Noch unter Stufe 48.98 (als Solospieler ist man das üblicherweise; eine Gruppe mit {quest:3452} deckt das ab)? Hole dir den Rest bei den Großen Lavaspinnen (47-48) der westlichen Hochebenen, weg von den Lagern bei {object:147516}.\nVorsicht: Magmaelementare (46-48) treiben unter den Spinnen umher: Ziehe sie einzeln. Bleibe südlich des Dämmerungslagers bei {area:1442}, dessen Kultisten Elites sind.",
 	-- {npc:5858} Searing Lava Spider
-	["grind on {npc:5858}"] = "",
+	["grind on {npc:5858}"] = "Ertüchtigung auf {npc:5858}",
 
 	-- Step 39: Margol's Horn
 	-- {quest:3181} The Horn of the Beast
@@ -182,7 +181,9 @@ return {
 	["Xiggs waits in the {object:32359}."] = "Xiggs wartet im {object:32359}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Carry the {object:149047} south along the rim of the Cauldron and light the four Sentry Braziers, from the south-west round to the south-east."] = "Trag die {object:149047} am Rand des Kessels entlang nach Süden und entzünde die vier Wachkohlenbecken, vom Südwesten herum bis zum Südosten.",
 	-- ["Dark Iron dwarves: kill these as you meet them"] = "Dunkeleisenzwerge: Töte diese, sobald sie dir begegnen",
+	-- ["Dorius stands by the road beside the {area:247}. Escort him north-east to {area:1959} and keep him alive; when it is over, read the {object:175704} he leaves on the road."] = "Dorius steht an der Straße neben der {area:247}. Eskortiere ihn nach Nordosten nach {area:1959} und halte ihn am Leben; wenn es vorbei ist, lies den {object:175704}, den er auf der Straße zurücklässt.",
 	-- ["For {npc:8256} in {area:1537}, later"] = "Für {npc:8256} in {area:1537}, später",
 	-- ["From {area:144} ride south into the {zone:1418}, then west past the Horde town of {area:340} (give it room) and up the trail into {zone:1427}. {area:1446} is the scaffolded camp on the north-west rim."] = "Reite von {area:144} nach Süden ins {zone:1418}, dann nach Westen an der Hordestadt {area:340} vorbei (halte Abstand) und den Pfad hinauf in die {zone:1427}. Die {area:1446} ist das eingerüstete Lager am Nordwestrand.",
 	-- ["Greater Lava Spiders"] = "Versengende Lavaspinnen",

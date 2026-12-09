@@ -29,7 +29,9 @@
 -- NPC instance, else the attunement's cited `inside`): sent to that
 -- instance's entrance, the step's note saying what is inside; a quest above
 -- the character's level stays, its accept saying from which level (Engine);
--- a quest whose standing is not reached yet starts with that standing. A
+-- a quest whose standing is not reached yet starts with that standing; an
+-- accept or turn-in at an NPC only the dead see stays to do, its goal saying
+-- how (Lookup.GhostOnly: the Shadowforge Key's Franclorn Forgewright). A
 -- quest that ends the chain at its accept (`accept`) is only that accept,
 -- its note saying to keep it in the log. A drop or chest as a collect step at
 -- its NPC or object (inside an instance: at its entrance); a standing as a rep
@@ -204,10 +206,11 @@ local function endPoint(e)
 end
 
 -- The entrance of the instance instance key `key` names, as a point
--- { map, x, y, f, name = instance name } | nil.
-local function entranceOf(key)
+-- { map, x, y, f, name = instance name } | nil; `wing`: the door of that wing
+-- where the instance has one per wing (Dungeons.EntranceFor: Dire Maul's, #5460).
+local function entranceOf(key, wing)
 	local inst = key and Dungeons.Get(key)
-	local e = inst and inst.entrance
+	local e = inst and Dungeons.EntranceFor(key, wing)
 	if not located(e) then return nil end
 	return { map = e.map, x = e.x, y = e.y, f = e.f, name = inst.name }
 end
@@ -215,11 +218,12 @@ end
 -- Dungeons.InsideEntrance(kind, id) -> point | nil: where an NPC or object
 -- the Codex puts inside an instance is reached from outside, its instance's
 -- entrance (Lookup's quest guides: the Head of Targorr's collect goes to the
--- Stockade's door, not beside Guard Berton who takes it, #3613).
+-- Stockade's door, not beside Guard Berton who takes it, #3613), the door of
+-- its wing where the Codex knows it (Lethtendris's Web: Dire Maul's East portal, #5460).
 function Dungeons.InsideEntrance(kind, id)
 	local C = ns.Codex
 	local rec = C and (kind == "npc" and C.Npc and C.Npc(id) or kind == "object" and C.Object and C.Object(id)) or nil
-	return entranceOf(rec and rec.instance)
+	return entranceOf(rec and rec.instance, rec and rec.wing)
 end
 
 -- inside(kind, id) for Lookup.QuestStep: where an NPC or object without a
@@ -230,7 +234,7 @@ local function insideOf(a)
 	for _, e in ipairs(a.inside or {}) do listed[e.kind .. ":" .. tostring(e.id)] = e.instance end
 	return function(kind, id)
 		local key = listed[kind .. ":" .. tostring(id)]
-		if key then return entranceOf(key) end
+		if key then return entranceOf(key, Dungeons.WingOf(kind, id)) end
 		return Dungeons.InsideEntrance(kind, id)
 	end
 end
@@ -249,12 +253,12 @@ local function questPoint(ends, from, inside)
 end
 
 -- Where an item step happens: its NPC's or object's spawn, else (inside an
--- instance) the instance's entrance -> point, the instance's name when inside.
+-- instance) the instance's entrance, its wing's door where known -> point, the instance's name when inside.
 local function itemPoint(s, inside)
 	local who = s.npc or s.object
 	local inst = s.instance and Dungeons.Get(s.instance)
 	if located(who) then return who, inst and inst.name end
-	local e = inst and inst.entrance
+	local e = inst and Dungeons.EntranceFor(s.instance, who and Dungeons.WingOf(s.npc and "npc" or "object", who.id))
 	if located(e) then return { map = e.map, x = e.x, y = e.y, f = e.f, name = inst.name }, inst.name end
 	local p = who and inside(s.npc and "npc" or "object", who.id)
 	if p then return p, p.name end
@@ -283,6 +287,8 @@ local function itemStep(s, inside)
 			or format(L["%s: inside %s."], (where and where.name) or s.item.name or "?", instName)
 		step.goals[#step.goals + 1] = { t = "note", text = text }
 	end
+	-- Where in its instance the item lies (the attunement's viaWhere: the Black Tome's table behind Arugal, #4424).
+	if s.where then step.note = L[s.where] end
 	return step
 end
 
@@ -386,7 +392,7 @@ function Dungeons.AttuneGuide(key, id)
 	for _, si in ipairs(order) do
 		local stop = stops[si]
 		extras((stop.index or 1) - 1)
-		local step = Lk.QuestStep(stop.rec, stop.inP or from, { inside = inside })
+		local step = Lk.QuestStep(stop.rec, stop.inP or from, { inside = inside, needed = true })
 		local s = stop.index and st.steps[stop.index].step
 		if s and s.accept then
 			-- The chain ends at this accept: the quest hands over the item and takes it back if it is

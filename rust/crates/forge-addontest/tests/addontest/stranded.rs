@@ -9,6 +9,7 @@
 //!
 //! Elwynn here is 3000 yd across (30 yd per map percent on x) and 2000 yd high (20 yd per percent on y).
 
+use forge_addontest::locale::shipped_strings;
 use forge_addontest::{emitted, is_match, text, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::{json, Value};
 
@@ -84,10 +85,14 @@ fn run(script: &str) -> Value {
 const GAMEPAD: &str = "\nEnum.InputDeviceInterfaceType = { Mkb = 0, Gamepad = 1 }\nC_InputInterfaceStyle = { GetCurrentStyle = function() return 1 end }\n";
 
 fn run_before(before: &str, script: &str) -> Value {
+	run_with(vec![Addon::name("Polestar")], before, script)
+}
+
+fn run_with(addons: Vec<Addon>, before: &str, script: &str) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: before.into(),
-		addons: vec![Addon::name("Polestar")],
+		addons,
 		script: [
 			TEST_PACK,
 			TEST_SOURCE,
@@ -103,6 +108,37 @@ fn run_before(before: &str, script: &str) -> Value {
 		..Default::default()
 	})
 	.remove(0)
+}
+
+#[test]
+fn the_finished_list_can_include_every_ready_quest_without_a_selected_route() {
+	let out = run(r#"
+		local function quests(all)
+			local out = {}
+			for _, c in ipairs(Polestar.RoutePlan.Carried(all) or {}) do out[#out + 1] = c.quest end
+			return out
+		end
+		local advisory, all = quests(false), quests(true)
+		local changes = 0
+		Polestar.On("CARRIED_CHANGED", function() changes = changes + 1 end)
+		Polestar.RoutePlan.CheckCarried()
+		local stable = changes
+		-- A live-log change before the row redraws: reading the all-ready list
+		-- must neither overwrite nor acknowledge the off-route row's answer.
+		local held = w.log[40]
+		w.log[40] = nil
+		quests(true); Polestar.RoutePlan.CheckCarried()
+		local removed = changes
+		w.log[40] = held
+		quests(true); Polestar.RoutePlan.CheckCarried()
+		local restored = changes
+		while #E.GetTabs() > 0 do E.CloseTab(1) end
+		emit({ advisory = advisory, all = all, withoutGuide = quests(true), changes = { stable, removed, restored } })
+	"#);
+	assert_eq!(out["advisory"], json!([40]), "the off-route reminder keeps its meaning");
+	assert_eq!(out["all"], json!([40, 41, 44, 45]), "the requested hand-in list includes this route, later guides and carried quests");
+	assert_eq!(out["withoutGuide"], json!([40, 41, 44, 45]), "ready quests do not depend on a selected leveling guide");
+	assert_eq!(out["changes"], json!([0, 1, 2]), "the all-ready list must not corrupt off-route change notifications");
 }
 
 #[test]
@@ -122,7 +158,7 @@ fn a_finished_quest_no_route_hands_in_is_listed_with_its_ender_and_handed_in_whi
 		F.Switch:Click()
 		r.room = { plain(F.Title:GetText()), plain(F.rows[1].Title:GetText()), plain(F.rows[1].Why:GetText()), F.rows[1].Abandon:IsShown(), F.GuideMe:IsShown(),
 			plain(F.Switch.Label:GetText()) }
-		-- Guide me: a hand-in guide, one stop at Dughan.
+		-- Guide me: Dughan, then the other finished quests whose enders are unknown.
 		F.GuideMe:Click(); flush()
 		local g = E.GetGuide()
 		r.guide = { g.id, g.steps[1].title, g.steps[1].goals[1].t, g.steps[1].goals[1].quest, #g.steps }
@@ -130,13 +166,13 @@ fn a_finished_quest_no_route_hands_in_is_listed_with_its_ender_and_handed_in_whi
 	"#);
 	assert_eq!(out["carried"], json!([[40, "unplanned", true, 800]]), "{out}");
 	assert_eq!(out["here"], json!([[-2, 40, "Hand in “A Fishy Peril” to Marshal Dughan", "Not handed in on the route ahead"]]), "{out}");
-	assert_eq!(out["switch"], json!([true, "Finished quests you're still carrying (1)"]), "{out}");
+	assert_eq!(out["switch"], json!([true, "Finished quests you're still carrying (4)"]), "{out}");
 	assert_eq!(
 		out["room"],
 		json!(["Finished quests you're still carrying", "A Fishy Peril", "Grey: no XP any more  ·  Marshal Dughan, Elwynn Forest", true, true, "Make room in your quest log"]),
 		"{out}"
 	);
-	assert_eq!(out["guide"], json!(["lookup/carried/log", "Marshal Dughan", "turnin", 40, 1]), "{out}");
+	assert_eq!(out["guide"], json!(["lookup/carried/log", "Marshal Dughan", "turnin", 40, 2]), "{out}");
 }
 
 // #3019 (Shuurajou): a finished quest's ender who walks about. Nikova Raskol walks a round of Old Town, which the
@@ -309,11 +345,61 @@ fn the_guide_window_lists_the_finished_quests_no_route_hands_in_in_one_row_that_
 		row:GetScript("OnClick")(row, "LeftButton"); flush()
 		local F = PolestarQuestRoom
 		r.room = { F:IsShown(), plain(F.Title:GetText()), plain(F.rows[1].Title:GetText()) }
+		local function shownQuests()
+			local out = {}
+			for _, x in ipairs(F.rows) do if x:IsShown() then out[#out + 1] = x.psQuest end end
+			return out
+		end
+		r.elsewhere, r.hint = shownQuests(), plain(F.Hint:GetText())
+		r.guideTip = table.concat(F.GuideMe.psTipLines or {}, " ")
+		F.GuideMe:Click(); flush()
+		local quests = {}
+		for _, step in ipairs(E.GetGuide().steps) do
+			for _, goal in ipairs(step.goals) do if goal.t == "turnin" then quests[#quests + 1] = goal.quest end end
+		end
+		table.sort(quests); r.guided = quests
+		UI.ShowQuestRoom("carried"); r.all = shownQuests()
 		emit(r)
 	"#);
 	assert_eq!(out["rows"], json!(["1 finished quest to hand in elsewhere (800 XP)"]), "{out}");
 	assert_eq!(out["header"], "Still to do", "{out}");
 	assert_eq!(out["room"], json!([true, "Finished quests you're still carrying", "A Fishy Peril"]), "{out}");
+	assert_eq!(out["elsewhere"], json!([40]), "the row's list must contain exactly the off-route subset");
+	assert!(text(&out["hint"]).contains("Your route leaves these finished quests behind"), "the hint describes the off-route subset: {out}");
+	assert!(text(&out["guideTip"]).contains("every finished quest in your log"), "Guide me explains its broader route: {out}");
+	assert_eq!(out["guided"], json!([40, 41, 44, 45]), "Guide me opens the shared all-ready route");
+	assert_eq!(out["all"], json!([40, 41, 44, 45]), "the ordinary carried view still includes on-route quests");
+}
+
+#[test]
+fn atlas_localizes_the_carried_quest_count_and_xp() {
+	let before = format!("{WORLD}\nfunction GetLocale() return \"zhTW\" end\n{}", shipped_strings("zhTW"));
+	let addons = vec![Addon::name("Polestar"), Addon::files("Polestar_Skins", &["Layouts/Atlas/Atlas.lua"])];
+	let out = run_with(
+		addons,
+		&before,
+		r#"
+		local GF = Polestar.UI.GuideFrame
+		assert(Polestar.Theme.SetLayout("atlas"))
+		local function row()
+			GF.Render(); flush()
+			for _, r in ipairs(GF.alongRows) do
+				if r:IsShown() and r.psCarried then
+					for _, child in ipairs({ r:GetChildren() }) do
+						if rawget(child, "Text") and child.Text:GetJustifyH() == "RIGHT" then
+							return { plain(r.Text:GetText()), plain(child.Text:GetText()) }
+						end
+					end
+				end
+			end
+		end
+		local one = row()
+		Polestar.RoutePlan.Carried = function() return { { xp = 8000 }, { xp = 12425 } } end
+		emit({ one = one, many = row() })
+	"#,
+	);
+	assert_eq!(out["one"], json!(["有 1 個任務不在你的路線中", "800 經驗"]), "{out}");
+	assert_eq!(out["many"], json!(["有 2 個任務不在你的路線中", "20,425 經驗"]), "{out}");
 }
 
 // #3303: the Still to do rows have their own switch (guideWindow.stillToDo, on by default): off, neither the finished
@@ -351,6 +437,68 @@ fn the_still_to_do_rows_turn_off_with_their_switch_and_come_back_on() {
 	assert_eq!(out["off"]["n"], 0, "{out}");
 	assert_eq!(out["carried"], 1, "the menu's list keeps them: {out}");
 	assert_eq!(out["back"], out["on"], "{out}");
+}
+
+// #4112: the quest log notices have one switch (guideWindow.questLogNotices, on by default). Stray Errand (50, not
+// finished, on no guide) makes three quests off the route with 40 and 42: the card's cleanup line shows, and 40 is
+// the finished quests' row. Off, neither shows, read as the setting changes (no render of the test's own), and the
+// quest an update left behind keeps its Still to do row; the guide menu still has Hand in finished quests (every
+// finished quest in the log, 4, since #2486) and Clean up quest log, both enabled; on again, both lines are back. A
+// quest taken while off (51, on no guide) is counted
+// once the switch is on again.
+#[test]
+fn the_quest_log_notices_switch_hides_the_cleanup_line_and_the_finished_quests_row_and_keeps_the_menu_entries() {
+	let out = run_before(
+		&[WORLD, "w.onQuest(50, { 1 }, \"Stray Errand\")\n"].concat(),
+		r#"
+		local GF = Polestar.UI.GuideFrame
+		E.GetBehind = function() return { { quest = 33, step = 1, goal = 1, title = "Wolves Across the Border", zone = "Elwynn Forest" } } end
+		GF.Render(); flush()
+		local function shown()
+			local r = { off = false, carried = false, behind = false }
+			for _, l in ipairs(GF.lines) do
+				if l:IsShown() and l.psRoom then r.off = plain(l.Text:GetText()) end
+			end
+			for _, x in ipairs(GF.alongRows) do
+				if x:IsShown() and x.psCarried then r.carried = plain(x.Text:GetText()) end
+				if x:IsShown() and x.psBehind then r.behind = plain(x.Text:GetText()) end
+			end
+			return r
+		end
+		local function menu()
+			GF.menuButton:Click()
+			local out = {}
+			for _, m in ipairs(PolestarMenu.rows) do
+				if m:IsShown() and m.psItem and not m.psItem.disabled then out[#out + 1] = plain(m.Text:GetText()) end
+			end
+			GF.menuButton:Click()
+			return out
+		end
+		local r = { default = Polestar.Get("guideWindow.questLogNotices"), on = shown(), menuOn = menu() }
+		Polestar.Set("guideWindow.questLogNotices", false); flush()
+		r.off = shown()
+		r.menuOff = menu()
+		Polestar.Set("guideWindow.questLogNotices", true); flush()
+		r.back = shown()
+		Polestar.Set("guideWindow.questLogNotices", false); flush()
+		w.onQuest(51, { 1 }, "Second Stray")
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		Polestar.Set("guideWindow.questLogNotices", true); flush()
+		r.taken = shown()
+		emit(r)
+	"#,
+	);
+	assert_eq!(out["default"], true, "{out}");
+	let behind = "Still to do: \u{201c}Wolves Across the Border\u{201d}, back in Elwynn Forest";
+	assert_eq!(out["on"], json!({ "off": "3 quests aren't part of your route", "carried": "1 finished quest to hand in elsewhere (800 XP)", "behind": behind }), "{out}");
+	assert_eq!(out["off"], json!({ "off": false, "carried": false, "behind": behind }), "{out}");
+	for key in ["menuOn", "menuOff"] {
+		let items = out[key].as_array().unwrap_or_else(|| panic!("{out}"));
+		assert!(items.iter().any(|s| s == "Hand in finished quests (4)"), "{key}: {out}");
+		assert!(items.iter().any(|s| is_match(text(s), r"^Clean up quest log \(\d+\)$")), "{key}: {out}");
+	}
+	assert_eq!(out["back"], out["on"], "{out}");
+	assert_eq!(out["taken"]["off"], "4 quests aren't part of your route", "{out}");
 }
 
 // #3568 (LaboredGuineaPig), #3410 (Megabite): the row said 2 finished quests to hand in elsewhere while the list it
@@ -495,4 +643,39 @@ fn a_held_quest_the_route_does_not_work_shows_its_work_while_here_from_the_quest
 	assert_eq!(out["unloaded"], json!({}), "{out}");
 	assert_eq!(out["loaded"], json!([[-4, "Kill Prowler, 1 more", "Not handed in on the route ahead"]]), "{out}");
 	assert_eq!(out["done"], json!({}), "{out}");
+}
+
+// #4408: a held quest's kill objective that is done by using an item on the NPC (Are We There, Yeti?: Legacki is
+// scared with Umi's Mechanical Yeti, the kill credit comes from the yeti) read "Kill Legacki" while here. The
+// Codex marks such an objective with `useItem`; the line built from the quest database says to use the item, at
+// the NPC's places, as Lookup's step does. A plain kill (no `useItem`, or no Codex record) stays a kill.
+#[test]
+fn a_held_quest_s_kill_done_with_an_item_reads_as_its_use_while_here_4408() {
+	let out = run(r#"
+		local r = {}
+		local function rows()
+			local out = {}
+			for _, v in ipairs(E.GetWhileHereList()) do
+				if v.quest == 42 then out[#out + 1] = { v.t, v.hereText, v.item or false, v.npc or false } end
+			end
+			return out
+		end
+		local QDB = Polestar.QuestDB
+		QDB.IsLoaded = function() return true end
+		QDB.GetQuest = function(q) if q == 42 then return { title = "Not Done Yet", objectives = { { kind = "kill", id = 300 } } } end end
+		QDB.GetNpc = function(id)
+			if id == 300 then return { name = "Legacki", spawns = { { map = 1429, x = 43.0, y = 36.5 } } } end
+		end
+		local quest = X.Quest
+		X.Quest = function(id)
+			local rec = quest(id)
+			if id == 42 then rec.objectives = { { type = "kill", id = 300, count = 1, text = "Legacki", useItem = 12928 } } end
+			return rec
+		end
+		Polestar.Names.Item = function(id) if id == 12928 then return "Umi's Mechanical Yeti" end end
+		stub.fire("QUEST_LOG_UPDATE"); flush(); flush()
+		r.use = rows()
+		emit(r)
+	"#);
+	assert_eq!(out["use"], json!([["use", "Use Umi's Mechanical Yeti, 1 more", 12928, 300]]), "{out}");
 }

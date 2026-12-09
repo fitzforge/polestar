@@ -2,7 +2,9 @@
 -- the character's class quests: the quest data limits the quest to a few
 -- classes, the character's among them (UI/ClassRewards.lua). A step or goal
 -- `only <Class>` is a route choice, not a class quest (Mulgore's Druid trip
--- to Thunder Bluff), and a Class guide carries open errands too.
+-- to Thunder Bluff), and a Class guide carries open errands too. An optional
+-- chain (items only, not on the worth-it list: Core/ClassQuestList.lua,
+-- #3925) has no card outside its own Class guide: its lines read as rows.
 -- In the class colour: a border, a 4 px stripe on the left and a soft glow
 -- from it; the chain's reward icon in a ring (the spell it teaches, else the
 -- item it gives, else the class icon); "<CLASS> · LEVEL <n>", the quest's
@@ -91,9 +93,16 @@ local function lists(list, value)
 	return false
 end
 
+-- Quest `quest`'s class data, or nil. While the table is not built yet (it
+-- builds at its first read, UI/ClassRewards.lua), a quest not among the class
+-- quests' ids is answered without building it: the guide window asks for
+-- every step it draws.
 local function entry(quest)
 	local d = ns.ClassRewards
-	return quest and d and d.quests and d.quests[quest] or nil
+	if not (quest and d) then return nil end
+	local ids = ns.ClassQuestIds
+	if getmetatable(d) and ids and not ids:find("%f[%d]" .. quest .. "%f[%D]") then return nil end
+	return d.quests and d.quests[quest] or nil
 end
 
 local function player()
@@ -122,14 +131,57 @@ local function classQuest(goal, class)
 end
 CC.ClassQuest = classQuest
 
+-- The reward's spell known: by its id, else by its name in the spellbook
+-- (Compat.KnowsSpellNamed): a chain of another race teaches the same ability
+-- under another id (#3020: a Highborne hunter who knew Tame Beast; #1935: a
+-- Skyborne druid with Bear Form).
+local function spellKnown(id, english)
+	if IsPlayerSpell and IsPlayerSpell(id) then return true end
+	if IsSpellKnown and IsSpellKnown(id) then return true end
+	local C = ns.Compat
+	if not (C and C.KnowsSpellNamed) then return false end
+	local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
+	if type(name) ~= "string" or name == "" then name = english end
+	return C.KnowsSpellNamed(name) and true or false
+end
+
+local function itemOwned(id)
+	local n
+	if C_Item and C_Item.GetItemCount then n = C_Item.GetItemCount(id, true) end
+	if not n and GetItemCount then n = GetItemCount(id, true) end
+	return (tonumber(n) or 0) > 0
+end
+
+-- Whether the character already has the reward: the spell (a pet's summon
+-- too) known, or one of the items in the bags, the bank or worn.
+function CC.RewardKnown(reward)
+	if not reward then return false end
+	if reward.spell and spellKnown(reward.spell, reward.spellName) then return true end
+	for _, id in ipairs(reward.items or {}) do
+		if itemOwned(id) then return true end
+	end
+	return false
+end
+
 -- Whether the chain of class quest `quest` gives what the character already
--- knows or owns (CT.RewardKnown): a Skyborne Druid who learned Bear Form on
+-- knows or owns (CC.RewardKnown): a Skyborne Druid who learned Bear Form on
 -- Zephras Isle is not told to learn it at Child of Nature.
 local function rewardKnown(quest)
-	local e, d, CT = entry(quest), ns.ClassRewards, UI.ClassToast
+	local e, d = entry(quest), ns.ClassRewards
 	local reward = e and e[3] and e[3] > 0 and d and d.rewards and d.rewards[e[3]] or nil
-	return reward ~= nil and CT ~= nil and CT.RewardKnown ~= nil and CT.RewardKnown(reward) or false
+	return CC.RewardKnown(reward)
 end
+
+-- Whether class quest `quest` is of an optional chain (Core/ClassQuestList.lua,
+-- #3925: items only, not on the worth-it list): no card outside its own Class
+-- guide, its step's lines read as rows like any other (the step itself stays
+-- where the route has it). In the Class guide the player opened, the card
+-- heads its chain as ever.
+local function optionalChain(quest)
+	local list = ns.ClassQuestList
+	return list ~= nil and list.OptionalQuest ~= nil and list.OptionalQuest(quest)
+end
+CC.OptionalChain = optionalChain
 
 -- Whether the class quest of accept goal `goal` is handed in: the game says
 -- so, or the step's own turn-in of it is done.
@@ -151,15 +203,17 @@ end
 -- given once it is handed in): the card's open tick box for that accept
 -- read as though the quest in the log were not taken, every part of a chain
 -- like Call of Water bearing the same name (#1372). None for a chain whose
--- reward the character already knows or owns, nor once the accept is done
--- and its quest handed in: the card is gone then, and the accept reads as a
--- row like any other. -> goal index | nil
-local function cardGoal(step, view, p)
+-- reward the character already knows or owns, nor for an optional chain
+-- outside a Class guide (optionalChain; `inClass`: the guide is one), nor
+-- once the accept is done and its quest handed in: the card is gone then,
+-- and the accept reads as a row like any other. -> goal index | nil
+local function cardGoal(step, view, p, inClass)
 	local turnin, held, accept
 	local C = ns.Compat
 	for gi, goal in ipairs(step.goals) do
 		local v = view.goals[gi]
-		if (goal.t == "accept" or goal.t == "turnin") and v and v.status ~= "na" and matches(goal.only, p) and classQuest(goal, p.class) and not rewardKnown(goal.quest) then
+		if (goal.t == "accept" or goal.t == "turnin") and v and v.status ~= "na" and matches(goal.only, p) and classQuest(goal, p.class) and not rewardKnown(goal.quest)
+			and (inClass or not optionalChain(goal.quest)) then
 			if goal.t == "accept" then
 				accept = accept or gi
 			else
@@ -369,8 +423,8 @@ function CC.RewardName(reward)
 	return nil
 end
 
--- Exposed for the level-up heads-up (UI/ClassToast.lua).
-CC.Entry, CC.ChainOf, CC.Player, CC.Matches, CC.TextColor = entry, chainOf, player, matches, textColor
+-- The class colour's text shade, for the heads-up card's header (UI/ClassToast.lua).
+CC.TextColor = textColor
 
 -- The reward line: "Learn Cat Form", "Earn the Whirlwind Axe, Sword or
 -- Warhammer", "Earn Verigan's Fist"; nil without a reward.
@@ -414,7 +468,7 @@ local paint -- below
 
 -- The game's tooltip of the reward card c shows (c.psReward; a sandbox card
 -- has none), over `hit`: beside the guide window, never over the card's
--- lines, as the class heads-up places its spell icons' (CT.PlaceTip).
+-- lines, as the heads-up card places its spell icons' (CT.PlaceTip).
 -- In the guide window it keeps the window's hover look (GF.HoverIn), as
 -- every part that takes the pointer does.
 local function rewardHit(c)
@@ -432,10 +486,10 @@ local function rewardHit(c)
 		if kind == "item" then W.ItemTip(self, id, nil, place) else W.SpellTip(self, id, nil, place) end
 	end)
 	b:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	b:SetScript("OnClick", function()
+	b:SetScript("OnClick", ns.Hook("click ClassCard b", function()
 		local kind, id = CC.TipOf(c.psReward)
 		if kind == "item" then W.ItemClick(id) elseif kind == "spell" then W.SpellClick(id) end
-	end)
+	end))
 	return b
 end
 
@@ -454,7 +508,7 @@ local function newCard(parent)
 	local F = CreateFrame("Frame", nil, parent)
 	F:Hide()
 	-- Its text keeps Polestar's general size (ui.textSize), not the guide
-	-- window's it sits in: the class quest heads-up it pairs with can sit
+	-- window's it sits in: the heads-up card beside it can sit
 	-- free of the window (toasts.headsup.place).
 	Theme.TextScope(F, false)
 	F.Glow = F:CreateTexture(nil, "BACKGROUND", nil, 1)
@@ -597,7 +651,7 @@ function CC.Fill(guide, index, view)
 	CC.shown = nil
 	local step = guide and index and guide.steps and guide.steps[index]
 	local p = player()
-	local gi = step and view and p and p.class and cardGoal(step, view, p)
+	local gi = step and view and p and p.class and cardGoal(step, view, p, guide.category == "Class")
 	if mode() == "off" then gi = nil end
 	if gi and chainBefore(guide, index, chainOf(step.goals[gi].quest), p) then gi = nil end
 	if not gi then
@@ -706,7 +760,7 @@ function CC.Frame() return F end
 function CC.Fold(guide, view)
 	local step = guide and view and guide.steps and guide.steps[view.index]
 	local p = step and player()
-	local gi = p and p.class and cardGoal(step, view, p)
+	local gi = p and p.class and cardGoal(step, view, p, guide.category == "Class")
 	local goal, gv = gi and step.goals[gi], gi and view.goals[gi]
 	if not (goal and goal.t == "accept" and gv) or mode() == "off" then return nil end
 	if chainBefore(guide, view.index, chainOf(goal.quest), p) then return nil end

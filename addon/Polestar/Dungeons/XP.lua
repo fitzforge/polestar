@@ -19,6 +19,7 @@
 --       the chain before it: the chain's quests oldest first, then the quest;
 --       nil without a chain
 --     p and summary: Levels.Run's
+--   Dungeons.JournalQuests(key, side[, focus]) -> { quest, ... } for the Quests tab.
 
 local ADDON, ns = ...
 local Dungeons = ns.Dungeons
@@ -60,7 +61,7 @@ end
 -- Exclusive groups: quests that close each other (each names the other in
 -- closedBy). One a group counts: the one in the log, else the one worth the
 -- most, else the first. -> { [id] = true } for the ones left out.
-local function alternatives(C, list)
+local function alternatives(C, list, sameQuest)
 	local byId = {}
 	for _, q in ipairs(list) do byId[q.id] = q end
 	local function mutual(a, b)
@@ -77,21 +78,99 @@ local function alternatives(C, list)
 			seen[q.id] = true
 			for _, by in ipairs(q.closedBy) do
 				local o = byId[by]
-				if o and not seen[o.id] and mutual(q, o) then
+				if o and not seen[o.id] and (not sameQuest or sameQuest(q, o)) and mutual(q, o) then
 					group[#group + 1] = o
 					seen[o.id] = true
 				end
 			end
 			if #group > 1 then
-				local keep = group[1]
+				local keep, rank = group[1], -1
 				for _, g in ipairs(group) do
 					if inLog(C, g.id) then keep = g break end
-					if xpOf(g) > xpOf(keep) then keep = g end
+					local priority = sameQuest and completed(C, g.id) and 1 or 0
+					if priority > rank or (priority == rank and xpOf(g) > xpOf(keep)) then
+						keep, rank = g, priority
+					end
 				end
 				for _, g in ipairs(group) do
 					if g ~= keep then out[g.id] = true end
 				end
 			end
+		end
+	end
+	return out
+end
+
+local function sameRewards(a, b)
+	a, b = a or {}, b or {}
+	if a.xp ~= b.xp or a.money ~= b.money then return false end
+	local ai, bi = a.items or {}, b.items or {}
+	if #ai ~= #bi then return false end
+	for i, item in ipairs(ai) do
+		local other = bi[i]
+		if item.id ~= other.id or item.choice ~= other.choice or item.count ~= other.count then return false end
+	end
+	local ar, br = a.rep or {}, b.rep or {}
+	if #ar ~= #br then return false end
+	for i, rep in ipairs(ar) do
+		local other = br[i]
+		if rep.faction ~= other.faction or rep.name ~= other.name or rep.value ~= other.value then return false end
+	end
+	return true
+end
+
+local function sameJournalQuest(a, b)
+	if not a.title or a.title ~= b.title or a.faction ~= b.faction or a.direct ~= b.direct
+		or a.level ~= b.level or a.minLevel ~= b.minLevel or a.objective ~= b.objective
+		or not sameRewards(a.rewards, b.rewards) then return false end
+	local ao, bo = a.objectives or {}, b.objectives or {}
+	if #ao ~= #bo then return false end
+	for i, o in ipairs(ao) do
+		local other = bo[i]
+		if o.k ~= other.k or o.id ~= other.id or o.n ~= other.n or (not o.id and o.name ~= other.name) then return false end
+	end
+	return true
+end
+
+local function outdoorPrerequisite(q)
+	return not q.inside and not q.startItem and #(q.objectives or {}) == 0 and #(q.bosses or {}) == 0
+		and (not q.objective or q.objective == "")
+		and q.start and q.start.kind == "npc" and q.start.map and not q.start.inside
+		and q.finish and q.finish.kind == "npc" and q.finish.map and not q.finish.inside
+end
+
+-- The character's journal keeps outdoor errands on their chain and shows one card for equivalent offers.
+function Dungeons.JournalQuests(key, side, focus)
+	local quests = Dungeons.Quests(key, side)
+	local Lk, C, K = ns.Lookup, ns.Codex, ns.Compat
+	local player = side and Lk and Lk.PlayerInfo and Lk.PlayerInfo()
+	if not player or side ~= player.code then return quests end
+
+	local eligible, required = {}, {}
+	for _, q in ipairs(quests) do
+		local rec = C and C.Quest and C.Quest(q.id)
+		local why
+		if rec and Lk.QuestBlock then
+			why = Lk.QuestBlock(rec, player)
+		elseif q.classes then
+			local _
+			_, why = Dungeons.QuestFor(q)
+		end
+		local unavailable = why == "class" or why == "race" or why == "profession" or why == "faction"
+		if not unavailable or q.id == focus or inLog(K, q.id) then
+			eligible[#eligible + 1] = q
+		end
+	end
+	local duplicate = alternatives(K, eligible, sameJournalQuest)
+	for _, q in ipairs(eligible) do
+		if (q.id == focus or not duplicate[q.id]) and not outdoorPrerequisite(q) then
+			for _, id in ipairs(q.chain or {}) do required[id] = true end
+		end
+	end
+	local out = {}
+	for _, q in ipairs(eligible) do
+		if q.id == focus or (not duplicate[q.id] and not (required[q.id] and outdoorPrerequisite(q))) then
+			out[#out + 1] = q
 		end
 	end
 	return out

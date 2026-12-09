@@ -8,7 +8,7 @@
 return {
 	-- Step 2: Mirage Raceway
 	-- {area:2240} Mirage Raceway · {area:439} Shimmering Flats · {zone:1441} Thousand Needles · {npc:4454} Fizzle Brassbolts · {npc:4630} Pozzik · {npc:4709} Zamek · {quest:1137} News for Fizzle
-	["The {area:2240} lies on the {area:439} in south-east {zone:1441}: {npc:4454} is in the gnomes' camp beside the track, {npc:4630} and {npc:4709} by the goblins' camp. With {quest:1137} handed in, {npc:4630} has work: {npc:4630} first, then {npc:4709}, who runs off to keep Rizzle busy; then take Rizzle's plans from the gnomes' camp and bring them back to {npc:4630}."] = "",
+	["The {area:2240} lies on the {area:439} in south-east {zone:1441}: {npc:4454} is in the gnomes' camp beside the track, {npc:4630} and {npc:4709} by the goblins' camp. With {quest:1137} handed in, {npc:4630} has work: {npc:4630} first, then {npc:4709}, who runs off to keep Rizzle busy; then take Rizzle's plans from the gnomes' camp and bring them back to {npc:4630}."] = "Das {area:2240} liegt auf der {area:439} im Südosten von {zone:1441}: {npc:4454} ist im Gnomendorf am Spurweg, {npc:4630} und {npc:4709} beim Gobellinlager. Nach dem Übergeben von {quest:1137} hat {npc:4630} Arbeit: zuerst {npc:4630}, dann {npc:4709}, der fortläuft, um Rizzle beschäftigt zu halten; nimm dann Rizzles Pläne aus dem Gnomendorf und bring sie zurück an {npc:4630}.",
 	-- {npc:4454} Fizzle Brassbolts · {quest:1137} News for Fizzle · {zone:1418} Badlands
 	["{npc:4454}: {quest:1137}, from Martek in the {zone:1418}"] = "{npc:4454}: {quest:1137}, von Martek in {zone:1418}",
 
@@ -32,7 +32,7 @@ return {
 
 	-- Step 5: Gadgetzan
 	-- {area:978} Zul'Farrak · {quest:2864} Tran'rek · {npc:7407} Chief Engineer Bilgewhizzle · {quest:2768} Divino-matic Rod
-	["For your {area:978} run, later in this guide: {quest:2864} wants scarab shells, {npc:7407}, by the water tower, his {quest:2768} back, and Trenton Lighthammer Troll Temper from the Sandfury trolls."] = "Für deinen Run durch {area:978}, später in diesem Guide: {quest:2864} will Skarabäuspanzer, {npc:7407} beim Wasserturm seinen {quest:2768} zurück, und Trenton Lighthammer Troll Temper von den Trollen der Sandfury.",
+	["For your {area:978} run, later in this guide: {quest:2864} wants scarab shells, {npc:7407}, by the water tower, his {quest:2768} back, and Trenton Lighthammer Troll Temper from the Sandfury trolls."] = "Für deinen Run durch {area:978}, später in diesem Guide: {quest:2864} will Skarabäuspanzer, {npc:7407} beim Wasserturm seinen {quest:2768} zurück, und Trenton Lighthammer den Trollaushärter von den Trollen der Sandfury.",
 
 	-- Step 6: Steamwheedle Port
 	["Ride east across the dunes to the goblin harbour on the north-east coast."] = "Reite nach Osten über die Dünen zum Goblinhafen an der Nordostküste.",
@@ -51,12 +51,12 @@ return {
 	["{area:1937}: kill these as you meet them"] = "{area:1937}: Töte diese, sobald sie dir begegnen",
 	-- {area:976} Gadgetzan
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
-	["Ride back west toward {area:976}. The Wastewander bandits and thieves hold the dunes on the way; any of them can carry a water pouch.\nCareful: Wastewander Rogues (level 43-44) move stealthed, so they can approach unseen."] = "Reite zurück nach Westen in Richtung {area:976}. Die Wastewander-Banditen und -Diebe halten die Dünen auf dem Weg; jeder von ihnen kann einen Wasserbeutel tragen.\nVorsicht: Wastewander Rogues (Stufe 43-44) bewegen sich getarnt, sodass sie sich unbemerkt nähern können.",
+	["Ride back west toward {area:976}. The Wastewander bandits and thieves hold the dunes on the way; any of them can carry a water pouch.\nCareful: Wastewander Rogues (level 43-44) move stealthed, so they can approach unseen."] = "Reite zurück nach Westen in Richtung {area:976}. Die Wastewander-Banditen und -Diebe halten die Dünen auf dem Weg; jeder von ihnen kann einen Wasserbeutel tragen.\nVorsicht: Schurken der Wüstenläufer (Stufe 43-44) bewegen sich getarnt, sodass sie sich unbemerkt nähern können.",
 
 	-- Step 9: Waterspring Field
 	-- {area:976} Gadgetzan · {npc:7847} Caliph Scorpidsting
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
-	["The tougher Wastewander rogues, shadow mages and assassins camp south-east of {area:976}, south of the bandits. Leave {npc:7847} in the middle of the southern camp for later.\nCareful: Wastewander Rogues keep Sneak up while out of combat, so hidden rogues can join a fight you start at a camp."] = "Die stärkeren Wastewander-Schurken, -Schattenmagier und -Assassinen lagern südöstlich von {area:976}, südlich der Banditen. Lass {npc:7847} in der Mitte des südlichen Lagers für später übrig.\nVorsicht: Wastewander Rogues bleiben außerhalb des Kampfes im Schleichen, sodass versteckte Schurken in einen Kampf eingreifen können, den du an einem Lager beginnst.",
+	["The tougher Wastewander rogues, shadow mages and assassins camp south-east of {area:976}, south of the bandits. Leave {npc:7847} in the middle of the southern camp for later.\nCareful: Wastewander Rogues keep Sneak up while out of combat, so hidden rogues can join a fight you start at a camp."] = "Die stärkeren Wastewander-Schurken, -Schattenmagier und -Assassinen lagern südöstlich von {area:976}, südlich der Banditen. Lass {npc:7847} in der Mitte des südlichen Lagers für später übrig.\nVorsicht: Schurken der Wüstenläufer bleiben außerhalb des Kampfes im Schleichen, sodass versteckte Schurken in einen Kampf eingreifen können, den du an einem Lager beginnst.",
 
 	-- Step 10: Lost Rigger Cove: kill these as you meet them
 	-- {area:1336} Lost Rigger Cove
@@ -74,7 +74,7 @@ return {
 
 	-- Step 12: Ship Schedules
 	-- {item:9250} Ship Schedule · {npc:7882} Security Chief Bilgewhizzle
-	["Only if a Southsea pirate gave you a {item:9250}: it starts a quest for {npc:7882}, inside, where you stand."] = "",
+	["Only if a Southsea pirate gave you a {item:9250}: it starts a quest for {npc:7882}, inside, where you stand."] = "Nur falls dir ein Südsee-Piraten ein {item:9250} gab: es startet einen Quest für {npc:7882}, drinnen, wo du stehst.",
 
 	-- Step 14: Noonshade Ruins
 	["Careful: Thieves cast Disarm. Rogues stay hidden with Sneak. Assassins use Execute when your health is at 20% or lower."] = "Vorsicht: Diebe wirken Entwaffnen. Schurken bleiben mit Schleichen versteckt. Assassinen benutzen Hinrichten, wenn deine Gesundheit bei 20 % oder darunter liegt.",
@@ -82,8 +82,8 @@ return {
 	-- Step 17: The pool by Sandsorrow Watch
 	-- {area:979} Sandsorrow Watch
 	["The pool by {area:979}"] = "Der Teich bei der {area:979}",
-	-- {area:979} Sandsorrow Watch · {item:8584} Untapped Dowsing Widget
-	["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "Reite nach Nordwesten zum Trolllager der Sandfury bei der {area:979}. Benutze den {item:8584} am Rand des Teichs, um ihn anzuzapfen; die Trolle stehen dicht beieinander, also zieh zuerst den nächsten.\nVorsicht: Beim Anzapfen kommen Skarabäen (Stufe 44-47) aus dem Sand und greifen dich an: Zapf ihn an, geh dann von den Trollen weg und bekämpfe die Skarabäen einzeln.",
+	-- {area:979} Sandsorrow Watch · {area:976} Gadgetzan
+	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "Der Teich liegt im Trolllager der Sandfury bei {area:979}, nordwestlich von {area:976}; die Trolle stehen dicht beieinander, also zieh zuerst den nächsten.\nVorsicht: Beim Anzapfen kommen Skarabäen (Stufe 44-47) aus dem Sand und greifen dich an: Zapf ihn an, geh dann von den Trollen weg und bekämpfe die Skarabäen einzeln.",
 	-- {item:8585} Tapped Dowsing Widget
 	["Gives the {item:8585}"] = "Gibt dir den {item:8585}",
 	-- {area:979} Sandsorrow Watch
@@ -119,11 +119,11 @@ return {
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "Die {area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
-	["Ride south to the dig camp at the {area:1938}. {npc:7771} hands you a detector helm: wear it to see the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Reite nach Süden zum Grabungslager an der {area:1938}. {npc:7771} gibt dir einen Detektorhelm: Trag ihn, um die Hügel von {quest:3161} zu sehen, die dicht im Sand rund um das Lager und nach Südwesten Richtung Oger liegen.",
+	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Das Grabungslager liegt am {area:1938}, im Süden. Der Detektorhelm von {npc:7771} zeigt die Hügel von {quest:3161}, die dicht im Sand rund um das Lager und nach Südwesten Richtung Oger liegen.",
 	-- {npc:7771} Marvon Rivetseeker · {quest:3380} The Sunken Temple
-	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "",
+	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "{npc:7771}: {quest:3380}, von Angelas in Feathermoon",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan
-	["{npc:7771}: the {item:10556} is in {area:392}, on the Un'Goro guide's flight to {area:976}, which hands it in here: keep it"] = "",
+	["{npc:7771}: the {item:10556} is in {area:392}, on the Un'Goro guide's flight to {area:976}, which hands it in here: keep it"] = "{npc:7771}: das {item:10556} liegt in {area:392}, auf dem Un'Goro-Guides Flug nach {area:976}, der es hier überlässt: behalte es",
 
 	-- Step 25: Dunemaul Compound
 	-- {npc:5955} Tooga · {quest:3362} Thistleshrub Valley
@@ -136,13 +136,13 @@ return {
 
 	-- Step 26: Tooga
 	-- {npc:5955} Tooga · {quest:3362} Thistleshrub Valley
-	["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "",
+	["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "Die kleine Schildkröte {npc:5955} wandert am Westrand von {quest:3362} zwischen mehreren Stellen umher: Der Pfeil führt von einer zur nächsten, bis du sie findest. Nimm sie vom Rand aus mit und lass die Distelsträucher (48-50) in Ruhe.",
 
 	-- Step 27: Tooga's escort
 	-- {npc:5955} Tooga
 	["{npc:5955}'s escort"] = "Eskorte von {npc:5955}",
 	-- {npc:5955} Tooga · {npc:6015} Torta · {area:977} Steamwheedle Port
-	["Lead {npc:5955} home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "",
+	["Lead {npc:5955} home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "Führe {npc:5955} nach Hause zu seiner Frau {npc:6015}, am Wasser direkt östlich von {area:977}: er geht langsam und die Wüstervierwelt kämpft um ihn, also bewahre ihn am Leben.",
 	-- {npc:5955} Tooga
 	["{npc:5955}, beside her: Oasis"] = "{npc:5955}, neben ihr: Oase",
 
@@ -153,7 +153,7 @@ return {
 	-- Step 29: Caliph Scorpidsting
 	-- {area:985} Waterspring Field · {npc:7847} Caliph Scorpidsting
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
-	["Ride south-east to {area:985}. {npc:7847} stands in the middle of the southern Wastewander camp: clear around him first.\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. At his spawn camp, two shadowmages and their minions are close enough to join a fight with him. Out by the towers you can fight him without them."] = "Reite nach Südosten zum {area:985}. {npc:7847} steht in der Mitte des südlichen Wastewander-Lagers: Räum zuerst um ihn herum.\nVorsicht: Zwei getarnte Wastewander Rogues begleiten ihn, wohin er auch geht. An seinem Spawn-Lager sind zwei Schattenmagier und ihre Diener nah genug, um in einen Kampf mit ihm einzugreifen. Draußen bei den Türmen kannst du ihn ohne sie bekämpfen.",
+	["Ride south-east to {area:985}. {npc:7847} stands in the middle of the southern Wastewander camp: clear around him first.\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. At his spawn camp, two shadowmages and their minions are close enough to join a fight with him. Out by the towers you can fight him without them."] = "Reite nach Südosten zum {area:985}. {npc:7847} steht in der Mitte des südlichen Wastewander-Lagers: Räum zuerst um ihn herum.\nVorsicht: Zwei getarnte Schurken der Wüstenläufer begleiten ihn, wohin er auch geht. An seinem Spawn-Lager sind zwei Schattenmagier und ihre Diener nah genug, um in einen Kampf mit ihm einzugreifen. Draußen bei den Türmen kannst du ihn ohne sie bekämpfen.",
 
 	-- Step 31: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -238,11 +238,13 @@ return {
 	-- ["Ride back west toward {area:976}. The Wastewander bandits and thieves hold the dunes on the way; any of them can carry a water pouch."] = "Reite zurück nach Westen Richtung {area:976}. Die Banditen und Diebe der Wüstenläufer halten unterwegs die Dünen; jeder von ihnen kann einen Wasserbeutel tragen.",
 	-- ["Ride north-west to the Centipaar hive in the dunes. Any Centipaar can drop insect parts."] = "Reite nach Nordwesten zum Stock der Centipaar in den Dünen. Jeder Centipaar kann Insektenteile droppen.",
 	-- ["Ride north-west to the Centipaar hive in the dunes. Any Centipaar can drop insect parts.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "Reite nach Nordwesten zum Centipaar-Bau in den Dünen. Jeder Centipaar kann Insektenteile fallen lassen.\nVorsicht: Centipaar Swarmers wirken {npc:4196} sowohl im als auch außerhalb des Kampfes, was kleine Adds bringt, die dich unterbrechen.",
+	-- ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "Reite nach Nordwesten zum Trolllager der Sandfury bei der {area:979}. Benutze den {item:8584} am Rand des Teichs, um ihn anzuzapfen; die Trolle stehen dicht beieinander, also zieh zuerst den nächsten.\nVorsicht: Beim Anzapfen kommen Skarabäen (Stufe 44-47) aus dem Sand und greifen dich an: Zapf ihn an, geh dann von den Trollen weg und bekämpfe die Skarabäen einzeln.",
 	-- ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool; the trolls stand close, so pull the nearest first."] = "Reite nach Nordwesten zum Trolllager der Sandfury bei der {area:979}. Benutze den {item:8584} am Rand des Teichs; die Trolle stehen dicht beieinander, also zieh zuerst den nächsten.",
 	-- ["Ride south into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley. The Thistleshrubs are 48-50, above you: pull one at a time."] = "Reite nach Süden ins {quest:3362}. Die Disteltausammler droppen die Drüsen; nur manche sind gefüllt, also behalte die Gefüllte Taudrüse. Knorrige Distelwandler und Distelwurzelformer teilen sich das Tal. Die Distelwandler sind Stufe 48-50, über dir: Zieh einen nach dem anderen.",
 	-- ["Ride south into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley. The Thistleshrubs are 48-50, above you: pull one at a time.\nCareful: The other thistleshrub mobs in the area are level 49-50 and wander a lot, so you can easily pull extra mobs."] = "Reite nach Süden in {quest:3362}. Die Dew Collectors lassen die Drüsen fallen; nur manche sind voll, also behalte die Laden. Gnarled Thistleshrubs und Rootshapers teilen sich das Tal. Die Thistleshrubs sind 48-50, über deiner Stufe: Zieh einzeln.\nVorsicht: Die anderen Thistleshrub-Mobs im Gebiet sind Stufe 49-50 und wandern viel umher, sodass du leicht zusätzliche Mobs ziehst.",
 	-- ["Ride south past the {area:1938} to the {area:981}, the Hazzali tunnels; Scrimshank's gear lies deep inside."] = "Reite nach Süden an {area:1938} vorbei zu {area:981}, den Tunneln der Hazzali; Scrimshanks Ausrüstung liegt tief darin.",
 	-- ["Ride south past the {area:1938} to the {area:981}, the Hazzali tunnels; Scrimshank's gear lies deep inside.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "Reite südlich am {area:1938} vorbei zum {area:981}, den Tunneln der Hazzali; die Ausrüstung von Scrimshank liegt tief drinnen.\nVorsicht: Ein Käfer bewacht die Ausrüstung. Viele Käfer patrouillieren in den Tunneln, einige davon Stufe 50, sodass Kämpfe oft zusätzliche Adds ziehen.",
+	-- ["Ride south to the dig camp at the {area:1938}. {npc:7771} hands you a detector helm: wear it to see the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Reite nach Süden zum Grabungslager an der {area:1938}. {npc:7771} gibt dir einen Detektorhelm: Trag ihn, um die Hügel von {quest:3161} zu sehen, die dicht im Sand rund um das Lager und nach Südwesten Richtung Oger liegen.",
 	-- ["Ride south-east off the {area:439} into {area:440}. {area:976} is just inside the border."] = "Reite vom Gebiet {area:439} nach Südosten nach {area:440}. {area:976} liegt gleich hinter der Grenze.",
 	-- ["Ride south-east to {area:985}. {npc:7847} stands in the middle of the southern Wastewander camp: clear around him first."] = "Reite nach Südosten zum {area:985}. {npc:7847} steht in der Mitte des südlichen Lagers der Wüstenläufer: Räum zuerst um ihn herum.",
 	-- ["Ride south-west to the ogre compound. Brutes and Enforcers (46-48) fill it; {npc:12046} (49) stands in the middle with guards around him: clear them first.\nWhy the grind to 47: the {quest:3362} comes next, with mobs of 48-50 and quests of level 50. Grind it on the Dunemaul Ogres (45-46) at the compound's south end, the safer camp, not on the Brutes."] = "Reite nach Südwesten zum Lager der Oger. Schläger und Vollstrecker (46-48) füllen es; {npc:12046} (49) steht mit Wachen um sich herum in der Mitte: Räum sie zuerst weg.\nWarum der Grind bis 47: Als Nächstes kommt {quest:3362}, mit Mobs der Stufe 48-50 und Quests der Stufe 50. Grinde dafür an den Dunemaul-Ogern (45-46) am Südende des Lagers, dem sichereren Lager, nicht an den Schlägern.",

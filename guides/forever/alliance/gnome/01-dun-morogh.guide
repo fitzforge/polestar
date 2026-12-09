@@ -92,7 +92,6 @@ step Anvilmar
   accept 3365                                 -- Durnan Furcutter
   train class                                 -- Level 4 spells
   turnin 1599 only Warlock                    -- Alamar Grimm: Summon Imp
-  accept 94373 only Shaman                    -- Teo Hammerstorm, inside Anvilmar
   turnin 3361                                 -- Felix Whindlebolt, at the door on the way out; inside
   goto 26.93,80.03 live "The troll cave"
 
@@ -104,7 +103,6 @@ step Grik'nir the Cold
 
 step Grelin Whitebeard
   turnin 3365                                 -- Nori Pridedrift, next to him
-  collect 264356 quest 94373.1 only Shaman    -- Iceclaw Bear Pendants, from the Frostmane Troll Whelps on the slopes above the camp
   turnin 218
   accept 282
 
@@ -120,16 +118,6 @@ step Branstock Khalder
   tip Anvilmar is on the way north from Grelin's camp to the tunnel: Branstock Khalder, the priest trainer inside, sends priests of level 5 to Maxan Anvol in Kharanos.
   accept 5626                                 -- Branstock Khalder, inside Anvilmar
 
-step Call of Earth
-  only Shaman
-  tip Back to Teo Hammerstorm in Anvilmar. He gives you the Earth Sapta: take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge, drink the Sapta beside it and speak to the Minor Manifestation of Earth, then bring its Rough Quartz back to Teo.
-  turnin 94373                                -- Teo Hammerstorm
-  accept 94374
-  use 6635 @25.0,62.4                         -- Earth Sapta, beside the Spirit Stone
-  turnin 94374                                -- Minor Manifestation of Earth
-  accept 94375
-  turnin 94375                                -- Teo Hammerstorm: Stoneskin Totem and your Earth Totem
-
 step The tunnel
   tip Mountaineer Thalos guards the tunnel out of the valley, east of Anvilmar; Hands Springsprocket stands beside him at its mouth.
   turnin 282                                  -- Mountaineer Thalos
@@ -138,7 +126,7 @@ step The tunnel
   accept 2160                                 -- Hands Springsprocket
 
 step The Great Outdoors
-  tip Sit by Eric's campfire (type /sit) and wait for the buff. With a profession learned, Eric also offers its Camping 101, which its trainer takes: blacksmithing with Tognus Flintfire and First Aid with Thamner Pol in Kharanos, mining and engineering at Steelgrill's Depot.
+  tip Sit by Eric's campfire (type /sit) and wait for the buff. With a profession learned, Eric also offers its Camping 101, which its trainer takes: blacksmithing with Tognus Flintfire and First Aid with Thamner Pol in Kharanos, mining and engineering at Steelgrill's Depot, fishing with Paxton Ganter by Brewnall Village, herbalism, skinning, leatherworking and tailoring in Ironforge. In Ironforge the alchemy and enchanting trainers give their own.
   turnin 96628                                -- Eric Brighthammer: The Adventurer
   accept 96608                                -- Eric Brighthammer
   complete 96608
@@ -163,6 +151,36 @@ step Camping 101: Engineering
   tip Bronk Guzzlegear takes it once your Engineering skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 96058                                -- Eric Brighthammer: for Bronk Guzzlegear at Steelgrill's Depot
 
+step Camping 101: Herbalism
+  when skill Herbalism 1
+  when !knows 1229705
+  tip Reyna Stonebranch takes it once your Herbalism skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96055                                -- Eric Brighthammer: for Reyna Stonebranch in Ironforge
+
+step Camping 101: Skinning
+  when skill Skinning 1
+  when !knows 1229517
+  tip Balthus Stoneflayer takes it once your Skinning skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96056                                -- Eric Brighthammer: for Balthus Stoneflayer in Ironforge
+
+step Camping 101: Leatherworking
+  when skill Leatherworking 1
+  when !knows 1229432
+  tip Gretta Finespindle takes it once your Leatherworking skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96031                                -- Eric Brighthammer: for Gretta Finespindle in Ironforge
+
+step Camping 101: Tailoring
+  when skill Tailoring 1
+  when !knows 1263425
+  tip Uthrar Threx takes it once your Tailoring skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96057                                -- Eric Brighthammer: for Uthrar Threx in Ironforge
+
+step Camping 101: Fishing
+  when skill Fishing 1
+  when !knows 1229745
+  tip Paxton Ganter takes it once your Fishing skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96050                                -- Eric Brighthammer: for Paxton Ganter by Brewnall Village
+
 # ---------------------------------------------------------------- Kharanos
 
 step Kharanos
@@ -175,6 +193,7 @@ step Kharanos
   tip Then go in: Tannok, the innkeeper, Maxan and Ragnar. Gremlock's Cooking lesson waits for the return with the ribs, when the copper is there for it.
   accept 384                                  -- Ragnar Thunderbrew
   turnin 2160                                 -- Tannok Frosthammer, inside
+  sethome "Thunderbrew Distillery"            -- Innkeeper Belm, upstairs
   accept 99158                                -- Maxan Anvol, upstairs
   turnin 5626 only Priest                     -- Maxan Anvol, upstairs
   accept 5625 only Priest                     -- Maxan Anvol: heal Mountaineer Dolf south of Kharanos
@@ -252,7 +271,6 @@ step Thunderbrew Distillery
   turnin 96629                                -- Gremlock Pilsnor
   turnin 384                                  -- Ragnar Thunderbrew
   turnin 5625 reward 16605 only Priest        -- Maxan Anvol, upstairs: Friar's Robes of the Light
-  sethome "Thunderbrew Distillery"    -- Upstairs
 
 step Kharanos and the depot
   tip The pilots stand at the depot; Razzle Sprysprocket is on the road back west, north of Kharanos.
@@ -284,7 +302,7 @@ step Rejold Barleybrew
 step The Grizzled Den
   tip Back to the Grizzled Den, the wendigo cave south-west of Kharanos where Mountaineer Gretchen camps. Flintfire's shipments lie on the cave floor, Mountaineer Cornelius is missing deep inside, and Frosthowl (level 9) keeps the Sack of Fish at the back.
   tip Careful: Wendigos, Elder Wendigos and Wendigo Shamans (up to level 8) stand close together inside the cave, so fights easily pull several at once; drawing them out one at a time with ranged attacks avoids this.
-  goto 42.57,54.68 live "The Grizzled Den"
+  goto 42.42,54.45 live "The Grizzled Den"
   collect 280413 quest 98321.1                -- Flintfire's Shipment
   collect 280426 quest 98326.1                -- Sack of Fish: Frosthowl, at the back
   collect 2671 quest 313.1                    -- Wendigo Mane
@@ -320,6 +338,12 @@ step Brewnall Village
   accept 413
   turnin 311                                  -- Marleth Barleybrew
   turnin 98326                                -- Gretta Ganter
+
+step Paxton Ganter
+  when onquest 96050
+  when complete 96050
+  complete 96050 @35.42,40.14                 -- talk to the trainer
+  turnin 96050                                -- Paxton Ganter: Camping 101: Fishing
 
 step The Gnomeregan road
   zone Dun Morogh
@@ -623,6 +647,54 @@ step Golnir Bouldertoe
   turnin 6388                                 -- Gryth Thurden, the gryphon master in the Great Forge
   getfp "Ironforge"
 
+step Reyna Stonebranch
+  when onquest 96055
+  when complete 96055
+  complete 96055 @55.42,58.84                 -- talk to the trainer
+  turnin 96055                                -- Reyna Stonebranch: Camping 101: Herbalism
+
+step Balthus Stoneflayer
+  when onquest 96056
+  when complete 96056
+  complete 96056 @39.27,32.61                 -- talk to the trainer
+  turnin 96056                                -- Balthus Stoneflayer: Camping 101: Skinning
+
+step Gretta Finespindle
+  when onquest 96031
+  when complete 96031
+  complete 96031 @38.85,32.52                 -- talk to the trainer
+  turnin 96031                                -- Gretta Finespindle, beside Balthus: Camping 101: Leatherworking
+
+step Uthrar Threx
+  when onquest 96057
+  when complete 96057
+  complete 96057 @43.26,28.44                 -- talk to the trainer
+  turnin 96057                                -- Uthrar Threx: Camping 101: Tailoring
+
+step Camping 101: Alchemy
+  when skill Alchemy 1
+  when !knows 1230564
+  tip Vosur Brakthel gives it and takes it back once your Alchemy skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96045                                -- Vosur Brakthel
+
+step Vosur Brakthel
+  when onquest 96045
+  when complete 96045
+  complete 96045 @66.25,55.23                 -- talk to the trainer
+  turnin 96045                                -- Vosur Brakthel, who gave it
+
+step Camping 101: Enchanting
+  when skill Enchanting 1
+  when !knows 1230643
+  tip Thonys Pillarstone gives it and takes it back once your Enchanting skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96059                                -- Thonys Pillarstone
+
+step Thonys Pillarstone
+  when onquest 96059
+  when complete 96059
+  complete 96059 @60.15,44.89                 -- talk to the trainer
+  turnin 96059                                -- Thonys Pillarstone, who gave it
+
 # ---------------------------------------------------------------- Ironforge: one round of the city
 
 step Tinker Town
@@ -646,7 +718,7 @@ step The Tome of Divinity
 step Narm Faulk
   only Paladin
   zone Dun Morogh
-  tip Head back out of Ironforge and east along the road to Helm's Bed Lake. Narm Faulk lies dead by its shore: use the Symbol of Life on him. The Dark Iron Spies sneaking around the lake carry the script.
+  tip Narm Faulk lies dead by the shore of Helm's Bed Lake, east along the road out of Ironforge, and the Symbol of Life raises him. The Dark Iron Spies sneaking around the lake carry the script.
   level 12 only Paladin
 
 step Muiredon Battleforge
@@ -708,9 +780,10 @@ step The Deeprun Tram
 
 step Tram to Stormwind
   zone Ironforge
-  tip On the Ironforge platform of the Deeprun Tram, Monty asks for help with the rats: use his Rat Catcher's Flute on the Deeprun Rats around the platform, hand them in, then take his letter to his brother Nipsy at the Stormwind end. The tram has no map inside. The city markers show the entrances, not the two brothers.
+  tip Monty is on the Ironforge platform of the Deeprun Tram, and his brother Nipsy is at the Stormwind end. The tram has no map inside, so the city markers show the entrances, not the brothers.
   enter "Deeprun Tram" @78.0,51.4 map 1455
   accept 6661 @78.0,51.4                      -- Monty, on the Ironforge platform
+  use 17117 quest 6661.1 @78.0,51.4 map 1455
   kill 13016 x5 quest 6661.1 "Catch Deeprun Rat" -- Deeprun Rat: use the Rat Catcher's Flute
   turnin 6661 @78.0,51.4                      -- Monty
   accept 6662 @78.0,51.4
@@ -807,7 +880,8 @@ step Jennea Cannon
 step Mirror Lake
   only Mage
   zone Elwynn Forest
-  tip Leave Stormwind by the main gate. The Mirror Lake waterfall is south-west of the gates, on the way west to Westfall: fill Jennea's Flask at its base.
+  tip The Mirror Lake waterfall is south-west of Stormwind's main gate, on the way west to Westfall.
+  use 7207 quest 1861.1 @28.6,61.4 map 1429
   collect 7206 quest 1861.1                   -- Mirror Lake Water Sample
 
 step Goldshire

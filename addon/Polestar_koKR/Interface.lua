@@ -112,7 +112,799 @@
 --   Perf probe: measurements cleared.
 --   /polestar perf: on, off, report or reset
 --   Find what makes your game stutter: times Polestar's own work (on, off, report, reset)
+--
+-- Machine-translated, to be reviewed (0.4.3 guide titles, 24 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix it, and take it off this list. The interface texts:
+--   Quests in
+--   Passes through
+-- and, in guides/locales/koKR/, these guides' route-order line (the Horde 55-56 guide's title too,
+-- whose zone name is the client's own):
+--   forever/alliance/30-40/05-arathi-highlands
+--   forever/alliance/40-50/01-stranglethorn-vale
+--   forever/alliance/40-50/07-un-goro-crater
+--   forever/alliance/50-60/01-burning-steppes
+--   forever/alliance/50-60/02-felwood
+--   forever/alliance/50-60/03-winterspring
+--   forever/horde/40-50/02-feralas
+--   forever/horde/40-50/05-the-hinterlands
+--   forever/horde/40-50/06-azshara
+--   forever/horde/50-60/01-un-goro-crater
+--   forever/horde/50-60/02-felwood
+--   forever/horde/50-60/03-winterspring
+--   forever/horde/50-60/04-azshara
+--   forever/horde/50-60/05-eastern-plaguelands
+--   forever/horde/50-60/06-silithus
+--
+-- Machine-translated, to be reviewed (0.4.3, 25 Nov 2026): the interface and guide texts 0.4.3 added
+-- or reworded that this file still showed in English, translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- it, and take it off this list. The interface texts:
+--   Took %s now for %s, later on your route: this saves a trip back.
+--   For %s, later on your route.
+--   kill %s as you meet them
+--   Escort, about %d min
+--   Escort
+--   %s; 1 in %d runs fails
+--   %s. Optional: the route doesn't need it.
+--   Kept for %s
+--   Hand in %s to %s, who walks around here: look inside the circle on the map
+--   A quest in your log with an objective nearby that the route doesn't do here.
+--   %s at %s
+--   Only visible while dead: die nearby and talk to them as a ghost.
+--   Under water nearby: swim down to it
+--   %d yd below you: swim down
+--   Known flight paths forgotten: open a flight map on each continent to settle them again.
+--   No flight paths known yet: open a flight map to record them.
+--   Known flight paths (%d): %s
+--   List the flight paths Polestar knows you have (reset: forget them)
+--   Faster if you have the flight path at %s
+--   Ask %s to teleport you to %s
+--   Riding the boat to %s
+--   Riding the zeppelin to %s
+--   Riding the airship to %s
+--   Riding the tram to %s
+--   %s is done.
+--   All steps
+--   Every step of the guide in one list. Click one to look at it.
+--   While you play
+--   What the window shows, when it hides and where it sits:
+--   Suggested
+--   The guides window only. Click to pick a size; right-click to reset.
+--   Elites nearby
+--   Group, or careful: a group quest, yours to do or skip
+--   Group, or careful: an escort that can go wrong
+--   Group, or careful: elites at your level or above
+--   Group, or careful: a group is advised
+--   Careful: elites nearby
+--   Careful: elites, below your level
+--   %s · kept for %s
+--   More concept looks are in Settings, Theme.
+--   Guide window layout
+--   How the guide window lays out the step. More in Settings, Guide window, Presets.
+--   %s: /reload after picking it.
+--   The step card, Up next under it.
+--   Alpha
+--   The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup.
+--   New in %s
+--   New settings on this page
+--   Settings on this page changed from their default
+--   play Sky Jewels by RikyZ90
+--   play Tetris by beemerwt
+--   Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page.
+--   The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them.
+--   Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy).
+--   The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload.
+--   Reload now?
+--   Polestar shows the new language after a /reload.
+--   Follow the game
+--   English
+--   Simplified Chinese
+--   Traditional Chinese
+--   General
+--   The language Polestar shows.
+--   Say when I've outlevelled a guide
+--   A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is.
+--   Use %s beside %s
+--   All attunements and keys
+--   Every attunement and key, with how far you are
+--   Not open on Forever yet
+--   Step errands
+--   Level pace
+--   %s walks around here: look inside the circle on the map
+--   No %s for your side.
+--   With %s
+--   Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. The Alliance walks in through the sewer pipe in Cantrips & Crows.
+--   Calls up Lyn the Ignored, a hidden boss, at the summoning circle in the City of Dalaran's Underbelly, in the small room past Atrexis the Grave Knight. The Black Tome lies on a table up the stairs behind Archmage Arugal in Shadowfang Keep; use it at the Ambermill Leyline Focus, the blue crystal beside Archmage Ataeric in Ambermill's town hall, and it becomes the Tome of Dalaran.
+--   Opens a portal from the first khan's spot in Maraudon's outer caves to Earth Song Falls in inner Maraudon; the group walks through it. Celebras the Redeemed makes it once Celebras the Cursed is dead inside.
+--   Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Alphonse Dumas in Farholde Keep forges the key from it with 4 Thick Leather and 12 Iron Bars.
+--   Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Kreza Darkthorn in Rog'mar forges the key from it with 4 Thick Leather and 12 Iron Bars.
+--   Use %s beside %s: it becomes %s.
+--   Keep %s in your quest log until you are inside: taking it gives you %s, and dropping the quest takes it back.
+--   Not open on Forever yet: the attunement is ready for when it opens.
+--   Click to open the zone's map
+--   %d steps left in %s
+--   1 step left in %s
+--   Do or skip what's left, and you choose where to go next.
+--   Do or skip what's left, and the next guide follows.
+--   Do or skip what's left, and the guide ends.
+--   Spawn markers
+--   Spawn markers for your quests
+--   A skull on the world map and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab.
+--   Off: the spawn markers show on the world map only.
+--   Legend on the world map
+--   Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on.
+--   Only the current step's quests
+--   Marks only the quests the guide step you're on works on, not your whole quest log. With no guide running, the whole log shows.
+--   Quest colours
+--   The colours quests are given, in quest-log order: the skull's colour. The first quest keeps the skull's own colours.
+--   Mob colours
+--   The colours of the rings that tell a quest's mobs apart. A quest with one mob has no ring.
+--   Start from
+--   Your current settings
+--   Defaults
+--   Your current settings: the new profile is a copy of the one in use, window positions, skin and all. Defaults: every setting at its default.
+--   Northshire Abbey
+--   Echo Ridge Mine
+--   Northshire Vineyards
+--   Brother Paxton
+--   Goldshire
+--   Tab style
+--   How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout.
+--   Above the step bar
+--   Title menu
+--   On the top edge
+--   Down the left side
+--   Default (%s)
+--   A button in the step bar that opens every step of the guide in one list. The step number and the guide menu open it too.
+--   Steps before
+--   How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it.
+--   Journey style
+--   Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, in Presets.
+--   Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot.
+--   Under the step
+--   Under the window
+--   Under the window, folded
+--   On the timeline
+--   In the foot
+--   Window height
+--   Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen.
+--   Fixed
+--   Follows the step
+--   Height
+--   In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls.
+--   With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge.
+--   Under the last goal
+--   On the window's edge
+--   Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests.
+--   XP line
+--   The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line.
+--   Flight arcade
+--   Game on flights
+--   None: don't offer a game
+--   On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time.
+--   The layout %s could not be chosen: %s.
+--   Alpha: /reload after picking it.
+--   Beta: /reload after picking it.
+--   Any issues: @%s in a bug report or on Discord.
+--   Before %s (%s)
+--   Your setup as it was saved: a click puts back every window setting it holds.
+--   Looking ahead.
+--   Looking back.
+--   On the way to your map point (%s).
+--   Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests.
+--   You are past this class quest's levels.
+--   Escort: %s
+--   Do it
+--   Freedoom Arcade
+--   Sky Jewels
+--   Sky Jewels by RikyZ90
+--   Play Sky Jewels
+--   Sky Jewels can't open: its folder Polestar_Arcade is missing or turned off.
+--   Sky Jewels opens after the fight.
+--   Sky Jewels is saved and paused for the fight: type %s to continue.
+--   Sky Jewels is saved and paused.
+--   Landed. Sky Jewels is saved and paused: type %s to continue.
+--   Play a game while you fly?
+--   Close the game that is open before you start another.
+--   Tetris
+--   Tetris by beemerwt
+--   Play Tetris
+--   Tetris can't open: its folder Polestar_Arcade is missing or turned off.
+--   Tetris opens after the fight.
+--   Tetris is saved and paused for the fight: type %s to continue.
+--   Tetris is saved and paused.
+--   Landed. Tetris is saved and paused: type %s to continue.
+--   Play next
+--   Start
+--   Other guides
+--   Review %d skipped
+--   Next in your route · your level %d
+--   Next in your route
+--   The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window.
+--   New settings in this group
+--   Language: %s. Change it with /polestar language <name>, one of: %s.
+--   No language '%s'. Choose one of: %s.
+--   Language: %s, from the next /reload.
+--   Choose Polestar's language (game, enUS, deDE...), from the next /reload
+--   Polestar rings
+--   Vivid
+--   Colour-blind safe
+--   Light & night
+--   Polestar pastels
+--   Gives %s
+--   Drops %s
+--   Quest spawns (preview)
+--   Quest spawns
+--   Spawn markers: preview on. Open the world map on a zone.
+--   Spawn markers: preview off, your quest log again.
+--   Spawn markers are off: Settings, Map pins, Spawn markers.
+--   Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn.
+--   Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)
+--   Nightbloom Glade
+--   Sunstone Canyon
+--   Frostglass Peaks
+--   Emberforge
+--   Stormspire Isles
+--   Astral Sanctum
+--   Row sweep
+--   Column sweep
+--   Burst
+--   Level %d / %d
+--   Objectives complete
+--   Moves left: %d
+--   Collect %d / %d
+--   Bonuses fired: %d / %d
+--   Out of moves
+--   Congratulations!\nAll %d levels complete!\nThanks for playing!
+--   Level %d complete!
+--   Play again
+--   Next level
+--   Retry level
+--   Line up at least three matching relics.
+--   %s activated!
+--   %s created. Swap the marked relic to activate it.
+--   Cascade x%d   +%d
+--   No moves left on the board. Relics reshuffled.
+--   Sky Jewels paused for combat. Type %s to continue.
+--   Swap adjacent relics to line up three.
+--   Sound off
+--   Sound on
+--   Score
+--   4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it.
+--   Score %d\nLines %d\nLevel %d\nBest %d
+--   Game over — New game
+--   Paused — press P or Start
+--   New game
+--   Resume
+--   Polestar Tetris
+--   Hold
+--   Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game
+--   D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause
+--   Finish %s
+--   Pick up %s from %s
+--   Pick up %s
+--   Every step, on the dungeon's page
+--   %d of %d steps
+--   Attunements
+--   What lets you into each raid and opens a dungeon's doors, and how far you are
+--   No attunement or key is known for your faction.
+--   Before Atlas (%s)
+--   New in 0.4.3: the Atlas layout
+--   Try it on your own guide window: each button switches it now, as often as you like.
+--   Tabs are off in Settings > Guide window > Parts.
+--   Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets.
+--   The guide window is hidden: open it to see each choice on your guide.
+--   Atlas layout and tab styles by %s
+--   Keep this
+--   (your current)
+--   Hand-ins
+--   Objectives
+--   kept for %s
+--   kept
+--   Kept for %s: the route hands it in there.
+-- and, in this language's folder of guides/locales/, the texts these guides still showed in English:
+--   forever/50-60/mount-hyjal
+--   forever/alliance/02-westfall
+--   forever/alliance/03-darkshore-return
+--   forever/alliance/03-loch-modan
+--   forever/alliance/05-duskwood
+--   forever/alliance/06-ashenvale
+--   forever/alliance/06-wetlands
+--   forever/alliance/07-thousand-needles
+--   forever/alliance/30-40/01-hillsbrad-foothills
+--   forever/alliance/30-40/02-desolace
+--   forever/alliance/30-40/04-stranglethorn-vale
+--   forever/alliance/30-40/04b-stranglethorn-vale
+--   forever/alliance/30-40/05-arathi-highlands
+--   forever/alliance/30-40/06b-desolace
+--   forever/alliance/40-50/01-stranglethorn-vale
+--   forever/alliance/40-50/01b-riverglades
+--   forever/alliance/40-50/04-tanaris
+--   forever/alliance/40-50/05-the-hinterlands
+--   forever/alliance/40-50/06-searing-gorge
+--   forever/alliance/50-60/03-winterspring
+--   forever/alliance/50-60/04-western-plaguelands
+--   forever/alliance/dwarf/01-dun-morogh
+--   forever/alliance/human/01-elwynn-forest
+--   forever/alliance/nightelf/01-teldrassil
+--   forever/alliance/nightelf/02-darkshore
+--   forever/alliance/skyborne/01-zephras-isle
+--   forever/class/druid/bear-form
+--   forever/class/rogue/the-eye-of-bhossca
+--   forever/class/shaman/spirit-totem
+--   forever/class/warlock/incubus-alliance
+--   forever/collectibles/pets/weevil-k-neevil
+--   forever/horde/02-the-barrens
+--   forever/horde/03-silverpine-forest
+--   forever/horde/04-the-barrens
+--   forever/horde/05-stonetalon-mountains
+--   forever/horde/07-ashenvale
+--   forever/horde/30-40/01-hillsbrad-foothills
+--   forever/horde/30-40/02-thousand-needles
+--   forever/horde/30-40/03-stranglethorn-vale
+--   forever/horde/30-40/04-dustwallow-marsh
+--   forever/horde/40-50/01-stranglethorn-vale
+--   forever/horde/40-50/01b-riverglades
+--   forever/horde/40-50/02-feralas
+--   forever/horde/40-50/03-feralas
+--   forever/horde/40-50/04-tanaris
+--   forever/horde/40-50/06-azshara
+--   forever/horde/50-60/01-un-goro-crater
+--   forever/horde/50-60/02-felwood
+--   forever/horde/50-60/03-winterspring
+--   forever/horde/50-60/04-azshara
+--   forever/horde/50-60/05-eastern-plaguelands
+--   forever/horde/50-60/06-silithus
+--   forever/horde/50-60/07-felwood
+--   forever/horde/orc/01-durotar
+--   forever/horde/skyborne/01-zephras-isle
+--   forever/horde/tauren/01-mulgore
+--   forever/horde/undead/01-tirisfal-glades
+--   forever/professions/alchemy
+--   forever/professions/blacksmithing
+--   forever/professions/enchanting
+--   forever/professions/engineering
+--   forever/professions/first-aid
+--   forever/professions/herbalism
+--   forever/professions/leatherworking
+--   forever/professions/mining
+--   forever/professions/skinning
+--   forever/professions/tailoring
+--   forever/reputation/centaur-clans
+--   forever/reputation/darkspear-islands
+--   forever/reputation/hydraxian-waterlords
+--   forever/reputation/ravenholdt
+-- Machine-translated, to be reviewed (0.4.3 What's new notes, 25 Nov 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix it, and take it off this list:
+--   A smarter arrow
+--   Walks that follow your own trail, boats and lifts it understands, flights it remembers, enemy towns it goes round.
+--   Guides named for their zones
+--   Titles name the zones you quest in, in walking order. Camping 101 is in for every start-zone profession.
+--   Escorts are your choice
+--   Do it or Skip it, with how long other players' runs take and how often they fail.
+--   Windows your way
+--   Atlas or Standard layout; Settings and Guides have their own scale; switches for chat messages and the XP line.
+--   Every attunement and key for your faction in the guide menu, with a progress bar and %s.
+--   Polestar in your language
+--   Settings > General > Language shows Polestar in another language than the game's.
+--   Fewer folders
+--   Quit the game fully and start it again: Polestar is 22 folders now, not 45.
+--   Steps fixed in dozens of zones. Found something off? Type %s.
+--
+-- Machine-translated, to be reviewed (0.4.4 Dungeon Set 2 guides, 26 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) and waiting for a native speaker's check. Reviewing one: keep or fix it, and take it
+-- off this list. These guides' texts in guides/locales/koKR/:
+--   forever/class/druid/dungeon-set-2
+--   forever/class/hunter/dungeon-set-2
+--   forever/class/mage/dungeon-set-2
+--   forever/class/paladin/dungeon-set-2
+--   forever/class/priest/dungeon-set-2
+--   forever/class/rogue/dungeon-set-2
+--   forever/class/shaman/dungeon-set-2
+--   forever/class/warlock/dungeon-set-2
+--   forever/class/warrior/dungeon-set-2
+--
+-- Machine-translated, to be reviewed (0.4.4 Lookup, 26 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- and waiting for a native speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Not seen on Forever yet
+-- Machine-translated, to be reviewed (0.4.4, 26 Nov 2026): the interface texts the command box and
+-- Tetris with the gamepad interface added, translated by an AI model (Claude Sonnet 5.5) in this
+-- file's own wording, and waiting for a native speaker's check. For the flight game picker's help
+-- the sentence added at its end is the machine-translated part. Reviewing one: keep or fix its
+-- line below, and take its key off this list. The interface texts:
+--   Run a command
+--   Type a command, such as next, options or way 52 40, and press Enter. Escape or B closes.
+--   Type help to see every command.
+--   Commands: %s
+--   With the game's gamepad interface on, slash commands are off: the game blocks gamepad actions after any addon command typed in chat. This box runs the same commands, such as next, options or way 52 40, without the chat. It also opens from the minimap button's menu.
+--   %s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays.
+--   RB close
+--   On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time.
+-- Machine-translated, to be reviewed (#3701 Free mode, the finished-quest guide #2486 and the other lines new on
+-- next since 0.4.3, 26 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   %d quests for your level, %d of them here.
+--   %d quests for your level, all here.
+--   1 quest for your level: %s gives it.
+--   About %s XP a minute
+--   Bring back left-out quests (%d)
+--   Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off.
+--   Free mode starts after combat.
+--   Free mode stops listing this quest. The menu's Bring back left-out quests lists it again.
+--   Free mode takes this quest first, whatever the order.
+--   Free mode
+--   Leave out of Free mode
+--   Low drop rate: %s
+--   Most XP a minute first
+--   Nearest first
+--   No quests to lead to
+--   Or follow your own quests: Free mode
+--   Order: most XP a minute first
+--   Order: nearest first
+--   Pick up quests and Free mode leads you to them.
+--   Pin to the top
+--   Quests for your level
+--   The XP each hand-in pays, and a collect whose items rarely drop says so.
+--   The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled.
+--   Unpin
+--   Which quest first
+--   With no quest near, the zone with the most quests for your level comes first, the arrow to its givers.
+--   XP and drop rates
+--   Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free). Press again to go back to your guide.
+--   Your own quests as a guide: the arrow leads to the nearest one, then the next.
+--   Zone hints
+--   No quests in your log are ready to hand in.
+--   Wait until combat ends to load the quest data.
+--   Travel time to this hand-in is unknown. Its location is still shown.
+--   Hand-ins without a known location
+--   Refining the travel order. Travel times are estimates.
+--   Travel estimates are incomplete. The order uses the estimates available and approximate distances.
+--   Waiting for your quest log.
+--   The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled.
+--   Guide me opens a travel order for all finished quests in your log, including those kept for a later guide.
+--   Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more.
+--   Quest log notices
+--   The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests.
+--   Buy a rune at %s
+--   Buy a rune and cast %s to save about %s
+--   You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route.
+--   %s: optional class quests
+--   For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route.
+--   Start quest guide
+--   Click to show quest guide actions.
+--   A guide to the items 1 quest in your log needs from where it is given, ending at the entrance.
+--   A guide to the items %d quests in your log need from where they are given, ending at the entrance.
+--   Profession routes: based on the guides by Peter at WoW-Professions.com.
+-- Machine-translated, to be reviewed (#2576 auction house prices, 27 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- and waiting for a native speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Optional: buy at the auction house (/polestar ah)
+--   Auctionator estimate: %s
+--   %s (%d still unpriced)
+--   The auction house is unavailable to Self-Found characters.
+--   No cached price
+--   No cached prices for the remaining quest items.
+--   Partial estimate for remaining quest items: %s
+--   Estimated total for remaining quest items: %s
+-- Machine-translated, to be reviewed (the Free mode page, the hand-in row and Import in Settings, 26 Nov 2026):
+-- Machine-translated, to be reviewed (the Free mode page and Import in Settings, 26 Nov 2026):
+-- translated by an AI model (Claude Sonnet 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Import a guide
+--   Click to unpin it from Free mode
+--   Click to make it Free mode's first quest
+--   Hand in finished quests
+--   The shortest trip through the hand-ins of every finished quest in your log, in a guide of its own.
+--   Leave out a zone
+--   Leave out group quests
+--   Quests that take a group: an elite, a boss or an instance.
+--   In Free mode. Click to leave it out.
+--   Bring back
+--   Leave out
+--   Your quests
+--   Open Settings, Community guides, Import a guide; import clear / import delete <id>: remove imports
+--   This is a guide import string: paste it under Settings, Community guides, Import a guide.
+-- Machine-translated, to be reviewed (Free mode's Balanced order and its why line, 0.4.4, 26 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes.
+--   Free mode: follow your own quests (on, off, balanced, nearest, xp)
+--   pinned
+--   %d hand-ins at one stop
+--   %d of your quests here
+--   hand-in on the way
+--   started
+--   nearest
+--   most XP for the trip
+--   kept while you walk
+--   Why %s first: %s
+--   Order: balanced
+--   ready to hand in
+-- Machine-translated, to be reviewed (the Free mode page by who arrives, its start line, the way back and the running figure, 0.4.4, 26 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   About %s, %d stops
+--   About %s, 1 stop
+--   About Free mode
+--   Any quest, anywhere: Free mode follows your quest log, not a guide.
+--   Every quest of a zone at once. Bring one back from Left out.
+--   Free mode is on · following %d quests
+--   Free mode is on · following 1 quest
+--   Free mode settings
+--   Hand in to %s
+--   Left out
+--   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
+--   Polestar plans the order
+--   Quest your own way
+--   Ready
+--   Start Free mode
+--   The arrow leads
+--   The best trip first: XP for the walk, quests started and stops shared.
+--   The best trip for the walk, planned again whenever your log changes.
+--   The most XP for each minute of walking and work first.
+--   The quest you reach soonest first, its neighbours after it.
+--   To each objective and hand-in in turn, as in any guide.
+--   Why first: %s
+--   With your %d quests, Free mode starts with %s.
+--   With your quest, Free mode starts with %s.
+--   You pick up quests
+--   Your own quests, planned for you.
+--   Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads.
+--   Your quests in Free mode
+-- Machine-translated, to be reviewed (the Free mode section's three pages, Turn on and Turn off, 0.4.4, 27 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Activate Free mode
+--   Back to your guide
+--   Doing your own thing
+--   Finished quests become stops on the trip: you hand them in as you pass.
+--   Free mode is leading you to %s
+--   Free mode is off · the order it would take
+--   Free mode would start with %s
+--   Hand in on the way
+--   How Free mode works
+--   Leaves you with no guide open: pick one under Guides.
+--   Main page
+--   No route to keep to: pick up what looks fun and Polestar finds the way.
+--   Off your guide's route
+--   Pick up anything
+--   Polestar orders it
+--   Questing with friends
+--   Quests your guide doesn't have, or a zone it skips: Free mode takes them all.
+--   Take what the group takes, and the arrow leads you through all of it.
+--   Takes you back to %s
+--   Then %s
+--   Then %s and %d more
+--   Turn Free mode off on its Main page or from the guide window's menu: the arrow goes back to the guide you had open, where you left it.
+--   Turn it off any time, here or from the guide window's menu.
+--   Turn off Free mode
+--   Turn on Free mode
+--   When to use it
+--   Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free.
+--   Your quests in Free mode's order, which quest first and the quests left out.
+-- Machine-translated, to be reviewed (guide kinds and the long farm line, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   next stretch to %d
+--   step %d needs level %d (%s)
+--   step %d needs level %d
+--   Nearest %s trainer
+--   Most of it drops as you level %s
+--   A long farm: most of it drops as you level
+--   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
+--   %s / %s for %s
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
+--   Off in Settings
+--   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
+--   Gather and mine
+--   %s, %s and %d more
+--   %d herbs and veins
+--   No safe herbs or veins yet
+--   Herb and ore
+--   Herbs and veins show on your minimap
+--   the same, until %d
+-- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
+-- and take its key off this list.
+--   Roam %s for beasts (level %d-%d)
+--   Roam %s for beasts (level %d)
+--   Roam %s for beasts
+--   Loot, then skin them
+--   Roam %s for %s
+--   Roam %s for herbs
+--   Roam %s for ore
+--   Kill and skin it
+--   safe from %d
+--   you're here
+--   %s is picked clean for now
+--   %s is hunted out for now
+--   %s is mined out for now
+--   Try %s next
+--   Best
+--   Roam near %s, %s, for beasts (level %d-%d)
+--   Roam near %s, %s, for beasts (level %d)
+--   Roam near %s, %s, for beasts
+--   Roam near %s, %s, for %s
+--   Roam near %s, %s, for herbs
+--   Roam near %s, %s, for ore
+--   Near %s, %s, is picked clean for now
+--   Near %s, %s, is hunted out for now
+--   Near %s, %s, is mined out for now
+--   Try near %s, %s, next
+--   Near %s, %s
+
+-- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Smelt
+--   %d made
+--   %d ready
+--   %s a turn-in
+--   about %d to go
+--   Learn %s first
+--   Orange: every craft gives a point
+--   Yellow: most crafts give a point
+--   Green: few crafts give a point
+--   Craft %s
+--   Get %s
+--   Mine %s
+--   Gather %s
+--   Skin %s
+--   Pick one way
+--   All bought
+--   %d to buy
+--   Step %s
+--   needs level %d
+--   about %s at your last search
+--   %s more
+--   %s more, about %s at your last search
+--   Buy it at the Auction House
+--   Buy it from %s
+--   Buy it from a vendor
+--   Buy list
+--   Buy the whole list
+--   Craft %s until %d
+--   Disenchant green armour
+--   Farm it
+--   Fish it
+--   Get %d %s
+--   Make it
+--   Mine it
+--   Not learned yet
+--   Gather it
+--   Pick one way:
+--   Requires Level %d-%d
+--   Shopping list
+--   about %d an hour
+--   about %d min for the rest
+--   %s reached
+--   %s to %s
+--   %s to %s  \194\183  about %d turn-ins
+--   +%d each
+--   +%d once
+--   +%d reputation
+--   A long farm: bought instead
+--   Expert
+--   Green
+--   More reputation
+--   Next turn-in: %d more %s
+--   Open list
+--   Repeatable
+--   Turn in %d now
+--   once
+--   repeats
+--   %d more
+--   About %s for %d at your level.
+--   %d %s already made
+
+-- Machine-translated, to be reviewed (the drop chance on guide window goals, 5 Dec 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   Drop chance on goals
+--   A goal to collect a quest item says how often the item drops, on the line under it: "Found all over this area: 39 spots · drops 20%".
+--   Drop chance %s
+--   drops %s
+
+-- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+
+-- Machine-translated, to be reviewed (the guide menu's line on where players start and finish a leveling guide,
+-- 2 Dec 2026): translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   From players' recordings: most start around %s and finish around %s.
+--   Expected from our route model: start around %s, finish around %s.
+
+-- Machine-translated, to be reviewed (Setup's own Sounds page, 9 Dec 2026): translated by an AI model (Claude
+-- Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its
+-- line below, and take its key off this list.
+--   Every sound Polestar plays, each with its own switch.
+--   Language, sounds, profiles and gamepad.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "koKR") then return end
 local L = ns.L
@@ -130,6 +922,8 @@ L["Another addon is keeping the guide window out of sight. Some UI addons show t
 L["Another addon is keeping the arrow out of sight. Some UI addons lead the way with their own arrow or route instead: turn that off in that addon to get it back."] = "다른 애드온이 화살표를 가리고 있습니다. 일부 UI 애드온은 대신 자체 화살표나 경로로 길을 안내합니다. 그 애드온에서 이 기능을 끄면 다시 나타납니다."
 L["Polestar is out of sight"] = "Polestar가 가려져 있음"
 L["Another addon is hiding the guide window or the arrow. The chat says how to get it back."] = "다른 애드온이 가이드 창이나 화살표를 숨기고 있습니다. 되돌리는 방법은 채팅창에 있습니다."
+L["%s m"] = "%sm"
+L["%s yd"] = "%s야드"
 
 -- Core/Data.lua
 L["%s not installed"] = "%s 미설치"
@@ -212,6 +1006,7 @@ L["Learn"] = "배우기"
 L["until %s %d"] = "%s %d까지"
 L["until skill %d"] = "숙련도 %d까지"
 L["Craft"] = "제작"
+L["Smelt"] = "제련"
 L["Reach %s with"] = "%s 평판 달성:"
 L["Explore"] = "탐험"
 L["elite"] = "정예"
@@ -294,7 +1089,7 @@ L["Only if you skip %s"] = "%s을(를) 건너뛸 때만"
 L["Only if you run %s in your route"] = "경로에서 %s을(를) 진행할 때만"
 L["No Auction House for self-found characters"] = "자수성가 캐릭터는 경매장 이용 불가"
 L["Gathering this yourself"] = "직접 채집합니다"
-L["Bought at the Auction House: needs %s %d"] = "경매장에서 구매: %s %d 필요"
+L["Bought at the Auction House: needs %s skill %d"] = "경매장에서 구매: %s 숙련도 %d 필요"
 L["Bought at the Auction House: it drops from level %d"] = "경매장에서 구매: 레벨 %d부터 드롭"
 L["Bought at the Auction House: you're past its levels"] = "경매장에서 구매: 해당 레벨대를 지났습니다"
 L["Buying it at the Auction House"] = "경매장에서 구매합니다"
@@ -340,21 +1135,61 @@ L["Ride to the flight master"] = "비행 조련사까지 탈것으로 이동"
 L["Requires level %d: the guide comes back for it then"] = "%d레벨 필요: 그때 가이드가 다시 안내합니다"
 L["Requires level %d: kept for a later guide"] = "%d레벨 필요: 이후 가이드를 위해 남겨 둡니다"
 L["A guide later on your route takes this quest here: taken now, its step is done when you get there."] = "경로상 이후 가이드에서 이 퀘스트를 여기서 받습니다. 지금 받으면 그 단계는 도착할 때 완료됩니다."
--- L["For %s, later on your route."] = ""
--- L["kill %s as you meet them"] = ""
--- L["Escort, about %d min"] = ""
--- L["Escort"] = ""
--- L["%s; 1 in %d runs fails"] = ""
--- L["%s. Optional: the route doesn't need it."] = ""
--- L["Kept for %s"] = ""
--- L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = ""
--- L["A quest you carry that the route does not work here: its work is nearby."] = ""
--- L["%s at %s"] = ""
+L["For %s, later on your route."] = "경로 후반의 %s용입니다."
+L["kill %s as you meet them"] = "%s: 마주치면 처치하십시오"
+L["Escort, about %d min"] = "호위, 약 %d분"
+L["Escort"] = "호위"
+L["Escort %s"] = "%s 호위"
+L["%s; 1 in %d runs fails"] = "%s; %d번에 1번 실패"
+L["%s. Optional: the route doesn't need it."] = "%s. 선택 사항: 경로에 필요하지 않습니다."
+L["Kept for %s"] = "%s용으로 보관"
+L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = "%s 퀘스트를 %s에게 제출하십시오. 이 근처를 돌아다닙니다: 지도의 원 안을 살펴보십시오"
+L["A quest in your log with an objective nearby that the route doesn't do here."] = "경로가 여기서 진행하지 않는, 가지고 있는 퀘스트입니다: 할 일이 근처에 있습니다."
+L["%s at %s"] = "%s - %s"
+L["Buy a rune at %s"] = "%s에게서 룬 구입"
+L["Buy a rune and cast %s to save about %s"] = "룬을 사서 %s 시전, 약 %s 절약"
+L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "순간이동의 룬이 다 떨어졌고 이 상인이 팝니다: 하나 사서 순간이동하는 편이 경로의 비행보다 빠릅니다."
+L["%s, then fly to %s"] = "%s, 그다음 %s(으)로 비행"
+L["%s, then take the boat to %s"] = "%s, 그다음 배를 타고 %s(으)로 이동"
+L["%s, then take the zeppelin to %s"] = "%s, 그다음 비행선을 타고 %s(으)로 이동"
+L["%s, then take the airship to %s"] = "%s, 그다음 비행선을 타고 %s(으)로 이동"
+L["%s, then take the tram to %s"] = "%s, 그다음 지하철을 타고 %s(으)로 이동"
+L["%s, then take the portal to %s"] = "%s, 그다음 차원문을 타고 %s(으)로 이동"
+L["%s, then ride to %s"] = "%s, 그다음 탈것을 타고 %s(으)로 이동"
+L["%s, then walk to %s"] = "%s, 그다음 %s(으)로 걸어서 이동"
+L["needs %s handed in"] = "%s 제출 필요"
+L["needs %s ready to hand in"] = "%s 제출 가능 상태 필요"
+L["needs %s in your quest log"] = "퀘스트 목록에 %s 필요"
+L["only before %s is handed in"] = "%s 제출 전에만"
+L["only without %s in your quest log"] = "퀘스트 목록에 %s이(가) 없을 때만"
+L["%s (%s guide)"] = "%s (%s 가이드)"
+L["Not for you: %s"] = "해당 없음: %s"
+L["Passed by the guide: its condition did not hold when you got there"] = "가이드가 건너뜀: 도착했을 때 조건이 맞지 않았습니다"
+L["For %s (levels %s), to carry until then"] = "%s용 (레벨 %s), 그때까지 지니고 다니세요"
+L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = "%s 퀘스트를 시작하는 아이템입니다. 지나가는 길에 받으면 도착했을 때 던전 퀘스트가 준비되어 있습니다."
+L["A quest for %s: take it as you pass, and it is in your log when you get there."] = "%s 퀘스트입니다. 지나가는 길에 받으면 도착했을 때 퀘스트 목록에 있습니다."
+L["Fish for %s"] = "%s 낚시"
+L["%s near %s, %s"] = "%s, %s 근처(%s)"
+L["%s in %s"] = "%s, %s에서"
+L["Put %s on the pole"] = "낚싯대에 %s 달기"
+L["North %s"] = "북쪽 %s"
+L["Northeast %s"] = "북동쪽 %s"
+L["East %s"] = "동쪽 %s"
+L["Southeast %s"] = "남동쪽 %s"
+L["South %s"] = "남쪽 %s"
+L["Southwest %s"] = "남서쪽 %s"
+L["West %s"] = "서쪽 %s"
+L["Northwest %s"] = "북서쪽 %s"
+L["%s: %s %d/%d"] = "%s: %s %d/%d"
+L["%s drops it"] = "%s에게서 획득"
+L["Your %s guide asks for it: what you loot counts there."] = "%s 가이드에 필요한 아이템입니다: 획득한 만큼 그 가이드에 반영됩니다."
+L["Back into"] = "재입장"
+L["%s, %s or %d more"] = "%s, %s 외 %d개"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "보상을 선택해 제출을 마치십시오."
 L["%s is an escort: it starts as soon as it is taken. Accept it yourself when your group is ready."] = "%s 퀘스트는 호위 퀘스트입니다: 수락하는 즉시 시작됩니다. 파티가 준비되면 직접 수락하십시오."
--- L["Took %s now for %s, later on your route: this saves a trip back."] = ""
+L["Took %s now for %s, later on your route: this saves a trip back."] = "경로 후반의 %2$s를 위해 %1$s 퀘스트를 지금 수락했습니다: 다시 돌아올 필요가 없습니다."
 
 -- Core/Commands.lua
 L["Toggle guide window"] = "가이드 창 켜기/끄기"
@@ -362,6 +1197,7 @@ L["Next step"] = "다음 단계"
 L["Previous step"] = "이전 단계"
 L["Use quest item"] = "퀘스트 아이템 사용"
 L["Target quest mob"] = "퀘스트 몹 대상 지정"
+L["Target and ping"] = "대상 지정 및 핑"
 L["Use Hearthstone"] = "귀환석 사용"
 L["Step action: NPC, quest item, mob or Hearthstone"] = "단계 행동: NPC, 퀘스트 아이템, 몹 또는 귀환석"
 L["Use the route's Hearthstone or teleport"] = "경로의 귀환석 또는 순간이동 사용"
@@ -430,6 +1266,10 @@ L["Find a setting by asking, such as: how do I hide the arrow?"] = "질문으로
 L["Memory before and after a full garbage collection (what is left is what Polestar keeps):"] = "전체 가비지 컬렉션 전후의 메모리 (남은 것이 Polestar가 유지하는 메모리입니다):"
 L["All of Polestar: %s -> %s (%s was garbage)"] = "Polestar 전체: %s -> %s (가비지 %s)"
 L["Show Polestar's memory before and after a full garbage collection"] = "전체 가비지 컬렉션 전후의 Polestar 메모리 표시"
+L["Go to a place"] = "장소로 이동"
+L["List gear upgrades ahead on your route"] = "경로상의 장비 업그레이드 목록 보기"
+L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "이 가이드의 모든 체크, 건너뛰기, 저장된 단계를 지웠습니다. 받을 수 있는 첫 퀘스트부터 시작합니다."
+L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "전체 초기화: 현재 가이드의 모든 체크와 건너뛰기를 지웁니다. 마지막 퀘스트 진행 이전의 것도 포함합니다"
 
 -- Theme/Theme.lua
 L["Dusk"] = "황혼"
@@ -480,8 +1320,13 @@ L["Polestar is hidden, the arrow with it: \"Keep the arrow when hidden\" in the 
 L["Polestar is paused: the arrow follows the guide again once you leave the dungeon alive, or after /polestar resume."] = "Polestar가 일시 정지되었습니다: 던전에서 살아서 나오거나 /polestar resume을 입력하면 화살표가 다시 가이드를 따릅니다."
 
 -- Nav/Arrow.lua
-L["The last steps here aren't mapped"] = "이곳의 마지막 몇 걸음은 지도에 없습니다"
+L["Fish here until %d"] = "%d까지 여기서 낚시"
+L["Fish here"] = "여기서 낚시"
 L["Search here"] = "여기서 찾기"
+L["Stay with her"] = "곁에 머무르기"
+L["Stay with him"] = "곁에 머무르기"
+L["Stay close"] = "가까이 머무르기"
+L["%s to go"] = "%s 남음"
 L["Arrived"] = "도착"
 L["Click the arrow for the next spot"] = "화살표를 클릭하면 다음 지점"
 L["Unknown zone"] = "알 수 없는 지역"
@@ -494,10 +1339,29 @@ L["Click for the next spot."] = "클릭하면 다음 지점."
 L["Shift-drag to move."] = "Shift-드래그로 이동합니다."
 L["No waypoint"] = "경유지 없음"
 L["Arrived underwater"] = "물속에 도착"
--- L["Under water nearby: swim down to it"] = ""
--- L["%d yd below you: swim down"] = ""
+L["Under water nearby: swim down to it"] = "근처 물속: 아래로 헤엄쳐 내려가십시오"
+L["%d yd below you: swim down"] = "%d야드 아래: 헤엄쳐 내려가십시오"
+L["Roam %s for beasts (level %d-%d)"] = "%s 지역을 돌며 야수를 찾으십시오 (레벨 %d-%d)"
+L["Roam %s for beasts (level %d)"] = "%s 지역을 돌며 야수를 찾으십시오 (레벨 %d)"
+L["Roam %s for beasts"] = "%s 지역을 돌며 야수를 찾으십시오"
+L["Loot, then skin them"] = "전리품을 획득한 뒤 무두질하십시오"
+L["Roam %s for %s"] = "%s 지역을 돌며 찾을 것: %s"
+L["Roam %s for herbs"] = "%s 지역을 돌며 약초를 찾으십시오"
+L["Roam %s for ore"] = "%s 지역을 돌며 광석을 찾으십시오"
+L["Roam near %s, %s, for beasts (level %d-%d)"] = "%2$s, %1$s 근처를 돌며 야수를 찾으십시오 (레벨 %3$d-%4$d)"
+L["Roam near %s, %s, for beasts (level %d)"] = "%2$s, %1$s 근처를 돌며 야수를 찾으십시오 (레벨 %3$d)"
+L["Roam near %s, %s, for beasts"] = "%2$s, %1$s 근처를 돌며 야수를 찾으십시오"
+L["Roam near %s, %s, for %s"] = "%2$s, %1$s 근처를 돌며 찾을 것: %3$s"
+L["Roam near %s, %s, for herbs"] = "%2$s, %1$s 근처를 돌며 약초를 찾으십시오"
+L["Roam near %s, %s, for ore"] = "%2$s, %1$s 근처를 돌며 광석을 찾으십시오"
+L["Herbs show on your minimap"] = "약초가 미니맵에 표시됩니다"
+L["Veins show on your minimap"] = "광맥이 미니맵에 표시됩니다"
+L["Herbs and veins show on your minimap"] = "약초와 광맥이 미니맵에 표시됩니다"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "%s 생성 위치 숨김"
+L["Fishing pool"] = "물고기 떼"
+L["Spawn point"] = "생성 위치"
 L["Spot %d of %d"] = "지점 %d/%d"
 L["It also spawns here"] = "여기서도 등장합니다"
 L["Click to search here next"] = "클릭하면 다음에 여기서 찾기"
@@ -592,16 +1456,19 @@ L["Ride to the cave mouth in %s"] = "동굴 입구까지 탈것으로 이동 (%s
 L["Ride to the entrance in %s"] = "입구까지 탈것으로 이동 (%s)"
 L["Ride to the cave mouth"] = "동굴 입구까지 탈것으로 이동"
 L["Ride to the entrance"] = "입구까지 탈것으로 이동"
--- L["Known flight paths forgotten: open a flight map on each continent to settle them again."] = ""
--- L["No flight paths known yet: open a flight map to record them."] = ""
--- L["Known flight paths (%d): %s"] = ""
--- L["List the flight paths Polestar knows you have (reset: forget them)"] = ""
--- L["Faster if you have the flight path at %s"] = ""
--- L["Ask %s to teleport you to %s"] = ""
--- L["Riding the boat to %s"] = ""
--- L["Riding the zeppelin to %s"] = ""
--- L["Riding the airship to %s"] = ""
--- L["Riding the tram to %s"] = ""
+L["Known flight paths forgotten: open a flight map on each continent to settle them again."] = "알려진 비행 경로를 잊었습니다: 각 대륙에서 비행 지도를 열어 다시 기록하십시오."
+L["No flight paths known yet: open a flight map to record them."] = "아직 알려진 비행 경로가 없습니다: 비행 지도를 열어 기록하십시오."
+L["Known flight paths (%d): %s"] = "알려진 비행 경로 (%d): %s"
+L["List the flight paths Polestar knows you have (reset: forget them)"] = "Polestar가 알고 있는 내 비행 경로 목록 (reset: 잊기)"
+L["Faster if you have the flight path at %s"] = "%s 비행 경로가 있으면 더 빠릅니다"
+L["Ask %s to teleport you to %s"] = "%s에게 %s(으)로 순간이동을 요청하십시오"
+L["Riding the boat to %s"] = "배를 타고 %s(으)로 가는 중"
+L["Riding the zeppelin to %s"] = "비행선을 타고 %s(으)로 가는 중"
+L["Riding the airship to %s"] = "비행정을 타고 %s(으)로 가는 중"
+L["Riding the tram to %s"] = "지하철을 타고 %s(으)로 가는 중"
+L["Wait %s for your Hearthstone, then hearth to %s"] = "귀환석 대기 %s, 그다음 귀환석으로 이동: %s"
+L["Wait %s, then cast %s"] = "%s 대기 후 시전: %s"
+L["%s ready in %s"] = "%s: %s 후 사용 가능"
 
 -- Nav/Journey.lua
 L["%s %d, %d"] = "%s %d, %d"
@@ -649,7 +1516,6 @@ L["Nearest %s: %s, %s."] = "가장 가까운 %s: %s, %s."
 L["No profession called %s."] = "%s 전문 기술이 없습니다."
 L["Nearby services"] = "주변 시설"
 L["Nearest"] = "가장 가까운 곳"
-L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "가장 가까운 상급자, 직업 상급자, 수리, 마법 재료, 상인, 여관주인, 은행, 경매장, 비행 조련사 또는 야수 관리인을 화살표로 가리킴"
 L["Nearby services in map menus"] = "지도 메뉴에 주변 시설"
 L["The world map's and minimap's tracking menus find the nearest trainer, vendor, inn, bank and more (/polestar near)."] = "지도와 미니맵의 추적 메뉴에서 가장 가까운 상급자, 상인, 여관, 은행 등을 찾습니다 (/polestar near)."
 L["Weapon master"] = "무기 전문가"
@@ -680,9 +1546,12 @@ L["Bullets"] = "탄환"
 L["Bows & guns"] = "활 및 총"
 L["Mailbox"] = "우체통"
 L["Transmogrifier"] = "형상변환사"
--- L["No %s for your side."] = ""
+L["No %s for your side."] = "내 진영에 해당하는 %s 없음."
+L["Battlemaster"] = "전투단 군관"
+L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = "가장 가까운 상급자, 직업 상급자, 수리, 마법 재료, 상인, 여관주인, 은행, 우체통, 경매장, 비행 조련사, 야수 관리인 또는 전투단 군관으로 화살표를 가리킵니다"
 
 -- Nav/Prompts.lua
+L["travel button: Hearth"] = "귀환석"
 L["Right-click to skip this leg."] = "오른쪽 클릭: 이 구간 건너뛰기."
 L["No travel leg to skip."] = "건너뛸 이동 구간이 없습니다."
 L["Skip this leg"] = "이 구간 건너뛰기"
@@ -693,6 +1562,15 @@ L["Skip the travel route's current leg (a Hearthstone, teleport, flight, ride or
 L["Right-click to mark this leg done."] = "오른쪽 클릭: 이 구간 완료 표시."
 L["Along the route"] = "경로 중"
 L["Travel button"] = "이동 버튼"
+L["The shortest walk, over hills and across fields."] = "언덕과 들판을 가로지르는 가장 짧은 길."
+L["Roads that aren't much longer, and round hills."] = "그리 멀지 않으면 길을 따라가고, 언덕은 돌아갑니다."
+L["Stays on roads even when they're longer; the safest way, not the quickest."] = "더 멀어도 길로만 다닙니다. 가장 빠르지는 않지만 가장 안전합니다."
+L["Clear waypoint"] = "경유지 지우기"
+L["Route style"] = "경로 방식"
+L["Lock arrow"] = "화살표 고정"
+L["Locks the arrow and action buttons in place. Shift-drag still moves them."] = "화살표와 행동 버튼을 제자리에 고정합니다. Shift-드래그로는 계속 옮길 수 있습니다."
+L["Turn it back on from the minimap button or /polestar arrow."] = "미니맵 버튼이나 /polestar arrow로 다시 켤 수 있습니다."
+L["Arrow settings"] = "화살표 설정"
 
 -- Nav/Alerts.lua
 L["Boat to %s"] = "%s행 배"
@@ -715,8 +1593,10 @@ L["Airship to %s"] = "%s행 비행선"
 -- Quests/Tracker.lua
 L["Done"] = "완료"
 L["Not done"] = "미완료"
--- L["Hand-ins"] = ""
--- L["Objectives"] = ""
+L["Hand-ins"] = "제출"
+L["Objectives"] = "임무"
+L["Click to unpin it from Free mode"] = "클릭하면 자유 모드에서 고정을 해제합니다"
+L["Click to make it Free mode's first quest"] = "클릭하면 자유 모드가 이 퀘스트를 먼저 진행합니다"
 
 -- Quests/Tooltips.lua
 L["Starts a quest"] = "퀘스트 시작"
@@ -763,7 +1643,6 @@ L["Quest marks in bags"] = "가방의 퀘스트 표시"
 L["Mark bag items a quest still needs, in your log or ahead in your guide, until you hand the quest in."] = "퀘스트 목록에 있거나 가이드에서 앞으로 진행할 퀘스트가 아직 필요로 하는 가방 아이템을 퀘스트를 완료할 때까지 표시합니다."
 L["Offer to buy back quest items"] = "퀘스트 아이템 재구매 제안"
 L["If you sell an item a quest still needs, ask whether to buy it back from the vendor."] = "퀘스트에 아직 필요한 아이템을 팔면 상인에게서 되살지 묻습니다."
-L["Nameplate icon position"] = "이름표 아이콘 위치"
 L["Where the quest icon and your progress sit on a nameplate: left or right of the health bar, or above the name. Move them if another addon's icon covers them."] = "이름표에서 퀘스트 아이콘과 진행도를 표시할 위치: 생명력 바의 왼쪽이나 오른쪽, 또는 이름 위. 다른 애드온의 아이콘이 가리면 옮기세요."
 L["Objective spots on the map"] = "지도의 임무 위치"
 L["A goal's spots close together can draw as one shaded area with one marker in the middle, so the map stays readable."] = "한 목표의 가까이 모인 위치를 가운데 표시 하나가 있는 음영 지역 하나로 보여주어 지도를 알아보기 쉽게 합니다."
@@ -782,6 +1661,24 @@ L["Quest givers and turn-ins"] = "퀘스트 제공자와 제출"
 L["On an NPC, name the quests it has for you now and the finished quests you can hand in to it."] = "NPC에 지금 받을 수 있는 퀘스트와 그 NPC에게 제출할 수 있는 완료된 퀘스트를 표시합니다."
 L["Replace the game's quest lines"] = "게임의 퀘스트 줄 대체"
 L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] = "몹과 오브젝트에서 이 툴팁이 표시하는 퀘스트에 대한 게임 기본 줄을 빼서 각 퀘스트가 한 번만 보이게 합니다. 파티 중에는 게임 기본 줄이 남습니다: 파티원의 진행 상황을 보여 주기 때문입니다."
+L["Which quest first"] = "어떤 퀘스트부터"
+L["Zone hints"] = "지역 추천"
+L["XP and drop rates"] = "경험치와 획득 확률"
+L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "각 퀘스트 완료 시 받는 경험치, 그리고 아이템이 드물게 나오는 수집 목표에는 그렇다고 표시합니다."
+L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "내 퀘스트를 별도의 탭에서 가이드로: 화살표가 이동 거리 대비 가장 많이 해낼 수 있는 순서로, 또는 가까운 순, 분당 경험치 많은 순으로 안내합니다. 메인 페이지, 가이드 창 메뉴 또는 /polestar free로 켜고 끕니다."
+L["Guides for each quest"] = "퀘스트별 가이드"
+L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = "퀘스트를 받거나 진행하거나 제출하는 Polestar 가이드의 이름을 표시합니다. 퀘스트 툴팁, 세부 정보 아래, 그리고 퀘스트 목록, 추적기, 퀘스트 제공자 목록의 제목 뒤에 표시됩니다."
+L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] = "균형: 이동 거리와 남은 작업 대비 퀘스트 경험치. 이미 시작한 퀘스트, 장소나 몹을 공유하는 퀘스트, 가는 길에 있는 제출은 더 높게 평가합니다. 가까운 순: 가장 먼저 도착하는 퀘스트, 그다음 그 근처 퀘스트. 분당 경험치 순: 이동과 작업에 드는 시간 대비 퀘스트 경험치. 60레벨에서는 경험치가 의미 없으므로 균형은 대신 보상(골드, 평판, 장비 업그레이드)을 평가하고, 분당 경험치 순 대신 좋은 보상 순이 쓰입니다."
+L["Group and dungeon quests"] = "파티 및 던전 퀘스트"
+L["Only first in a group"] = "파티일 때만 우선"
+L["Order normally"] = "일반 순서"
+L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = "안내할 퀘스트가 퀘스트 목록에 없으면 내 레벨에 맞는 퀘스트가 가장 많은 지역이 먼저 나오고, 화살표가 그 퀘스트 제공자를 가리킵니다. 내 퀘스트보다 앞서지 않으며 60레벨에서는 나오지 않습니다."
+L["Only first in a group: a dungeon, raid or group quest waits until someone in your party has it too. Order normally: it takes its place like any other. A pinned quest comes first either way."] = "파티일 때만 먼저: 던전, 공격대, 파티 퀘스트는 파티원 중 누군가도 그 퀘스트를 가질 때까지 기다립니다. 평소 순서: 다른 퀘스트처럼 제자리에 놓입니다. 고정한 퀘스트는 어느 쪽이든 먼저 나옵니다."
+L["Nameplate shows"] = "이름표 표시"
+L["The task's icon (a sword to kill, a bag to loot) and your progress, or only one of them."] = "할 일 아이콘(처치는 검, 획득은 가방)과 진행 상황, 또는 둘 중 하나만 표시합니다."
+L["Icon and progress"] = "아이콘과 진행 상황"
+L["Icon only"] = "아이콘만"
+L["Progress only"] = "진행 상황만"
 
 -- Quests/Party.lua
 L["%s done"] = "%s 완료"
@@ -854,7 +1751,17 @@ L["%s is on Polestar %s: your guides can differ."] = "%s 님은 Polestar %s 버�
 L["Party sync is on: you and your party see each other's quest progress. Turn it off in Settings."] = "파티 동기화가 켜져 있습니다. 나와 파티원이 서로의 퀘스트 진행 상황을 봅니다. 설정에서 끌 수 있습니다."
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "도시, 전투, 던전 밖에서 대상으로 지정하거나 마우스를 올린 같은 진영 플레이어에게 접속당 최대 10번 숨겨진 애드온 귓속말을 보내고, 그들의 귓속말에 답합니다. 버전 번호만 주고받으므로 Polestar가 새 버전이 나왔을 때 알려 줄 수 있습니다. 끄면 보내지도 답하지도 않습니다."
 L["You asked a moment ago: wait 1 second."] = "방금 요청했습니다: 1초 기다리십시오."
--- L["With %s"] = ""
+L["With %s"] = "함께: %s"
+L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = "내 가이드는 내 캐릭터용으로 만들어진 것(던전 파티 찾기 진행, 찾아보기 가이드 또는 자유 모드)이라 파티원이 동기화할 수 없습니다. 각자 자기 가이드를 엽니다."
+L["Your copy of the guide differs from theirs: this is your step with the same quests."] = "내 가이드 사본이 상대의 것과 다릅니다. 같은 퀘스트가 있는 내 단계입니다."
+L["They run Polestar %s; you run %s."] = "상대는 Polestar %s, 나는 %s 사용 중입니다."
+L["%s asked you to sync to their guide (%s), but you don't have it, or its guide pack is off."] = "%s님이 자신의 가이드(%s)에 동기화를 요청했지만, 그 가이드가 없거나 가이드 팩이 꺼져 있습니다."
+L["%s asked you to sync to their guide, but it isn't for your character."] = "%s님이 자신의 가이드에 동기화를 요청했지만, 내 캐릭터용 가이드가 아닙니다."
+L["%s asked you to sync to their guide, but your copy of it lacks their step."] = "%s님이 자신의 가이드에 동기화를 요청했지만, 내 가이드 사본에 그 단계가 없습니다."
+L["%s can't sync: they don't have your guide, or its guide pack is off for them."] = "%s님은 동기화할 수 없습니다: 내 가이드가 없거나 가이드 팩이 꺼져 있습니다."
+L["%s can't sync: your guide isn't for their character."] = "%s님은 동기화할 수 없습니다: 내 가이드가 그 캐릭터용이 아닙니다."
+L["%s can't sync: their copy of your guide lacks your step."] = "%s님은 동기화할 수 없습니다: 그쪽 가이드 사본에 내 단계가 없습니다."
+L["Asked your party again: try once more in a few seconds."] = "파티에 다시 요청했습니다. 몇 초 후에 한 번 더 시도하세요."
 
 -- Gear/Gear.lua
 L["big upgrade"] = "큰 향상"
@@ -926,6 +1833,7 @@ L["Item"] = "아이템"
 L["Reward pick"] = "보상 선택"
 L["weapon skill not trained"] = "무기 숙련 미습득"
 L["Your ranged damage uses this weapon's stats, not its damage"] = "원거리 공격력은 이 무기의 공격력이 아니라 능력치를 사용합니다"
+L["profession skill too low"] = "전문 기술 숙련도 부족"
 
 -- Gear/Options.lua
 L["Automatic (talents)"] = "자동 (특성)"
@@ -1074,6 +1982,7 @@ L["You can take the quest this item starts. Click to read it."] = "이 아이템
 L["Folded: targets the first of %d names that is close. Left-click the Polestar mark to show them all."] = "접힘: 이름 %d개 중 가까이 있는 첫 번째를 대상으로 지정합니다. Polestar 표시를 왼쪽 클릭하면 모두 보입니다."
 L["Click to target it. Shift-drag to move."] = "클릭하면 대상으로 지정합니다. Shift-드래그로 이동합니다."
 L["Click to target it. Drag to move."] = "클릭하면 대상으로 지정합니다. 끌어서 이동."
+L["Right-click: target and ping for your group."] = "오른쪽 클릭: 대상 지정 후 파티에 핑 표시."
 L["Target list"] = "대상 목록"
 L["%s targets the first name in the list that is close."] = "%s 키는 목록에서 가까이 있는 첫 번째 이름을 대상으로 지정합니다."
 L["Bind a key to the target button (Options > Keybindings > Polestar, or hover this mark in Quick Keybind Mode) to target the first name in the list that is close."] = "대상 버튼에 단축키를 지정하면(설정 > 단축키 설정 > Polestar, 또는 빠른 단축키 설정 모드에서 이 표시 위에 마우스를 올림) 목록에서 가까이 있는 첫 번째 이름을 대상으로 지정합니다."
@@ -1087,6 +1996,12 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "전투 중에 Polestar 표시를 끌면 전투가 끝난 뒤 버튼이 배치됩니다."
 L["Press to equip"] = "눌러서 착용"
 L["Press to equip it."] = "누르면 착용합니다."
+L["Click to disenchant it."] = "클릭하면 마력 추출합니다."
+L["%s ×%d"] = "%s ×%d"
+L["Targets any of: %s"] = "대상 지정: %s 중 하나"
+L["Click again for the next name."] = "다시 클릭하면 다음 이름."
+L["Click to target it."] = "클릭하면 대상으로 지정합니다."
+L["Right-click for its settings."] = "오른쪽 클릭하면 설정을 엽니다."
 
 -- QoL/XP.lua
 L["Level %d"] = "레벨 %d"
@@ -1101,6 +2016,10 @@ L["Level %d: %s, %s, %s%s"] = "레벨 %d: %s, %s, %s%s"
 L[" (partial)"] = " (일부)"
 L["XP per hour, time to level and level splits"] = "시간당 경험치, 레벨업까지 시간, 레벨별 기록"
 L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "경험치 추적기가 꺼져 있습니다 (설정 > 편의 기능 > 레벨업)."
+L["1 earlier level saved: /polestar xp all"] = "이전 레벨 1개 저장됨: /polestar xp all"
+L["%d earlier levels saved: /polestar xp all"] = "이전 레벨 %d개 저장됨: /polestar xp all"
+L["No finished level saved yet: each level is saved when you reach the next."] = "아직 저장된 완료 레벨이 없습니다. 각 레벨은 다음 레벨에 도달하면 저장됩니다."
+L["%d levels: %s, %s, %s"] = "%d 레벨: %s, %s, %s"
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "수리비가 부족합니다 (%s)."
@@ -1269,7 +2188,6 @@ L["Pick what the step asks for"] = "단계가 요구하는 것 선택"
 L["At the step's NPC, picks the chat option the guide names, or opens the goods or training the step needs. Only on the step the guide is at. Hold Shift to choose yourself."] = "단계의 NPC에게서 가이드가 지정한 대화 선택지를 고르거나, 단계에 필요한 상품 또는 훈련 창을 엽니다. 가이드가 있는 단계에서만 작동합니다. 직접 고르려면 Shift를 누르십시오."
 L["Picks the only option of NPCs without quests. Hold Shift to read it. Off, the game still skips some itself, Pick what the step asks for still picks the step's option, and flight masters follow Open the flight map."] = "퀘스트가 없는 NPC의 유일한 선택지를 고릅니다. 읽으려면 Shift를 누르십시오. 꺼도 게임이 일부는 스스로 건너뛰고, 단계가 요구하는 것 선택은 여전히 단계의 선택지를 고르며, 비행 조련사는 비행 지도 열기 설정을 따릅니다."
 L["Click objectives to target"] = "임무 클릭으로 대상 지정"
-L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "임무 줄이나 NPC 제목을 클릭하면 전투 중이 아닐 때 그 NPC도 대상으로 지정합니다. 징표 설정은 대상 버튼과 같습니다. 현재 대상이 바뀌며, 찾지 못하면 대상이 해제됩니다."
 L["The target button and the step key put a raid icon on the mob and the NPC they target; out of combat, a press that finds neither clears your target. Pressing again never takes an icon off. In a party you don't lead, only a unit with no icon gets one; in a raid, only when you lead or assist."] = "대상 버튼과 단계 키가 대상으로 지정한 몹과 NPC에 공격대 아이콘을 붙입니다. 전투 중이 아닐 때 아무것도 찾지 못하면 대상을 해제합니다. 다시 눌러도 아이콘을 떼지 않습니다. 내가 파티장이 아닌 파티에서는 아이콘이 없는 대상에만 붙이고, 공격대에서는 공격대장이나 부공격대장일 때만 붙입니다."
 L["Ping what they target"] = "대상에 핑 표시"
 L["Show quest-starting loot"] = "퀘스트 시작 전리품 표시"
@@ -1290,15 +2208,11 @@ L["Button look"] = "버튼 모양"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "이 버튼들의 크기, 간격, 배치, 받침, 글자, 불투명도, 빛나는 효과를 버튼 페이지에서 실시간 미리보기와 함께 설정합니다."
 L["Targeting"] = "대상 지정"
 L["Rewards, buttons and tracker"] = "보상, 버튼, 추적기"
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안 퀘스트 아이템 버튼과 대상 버튼 옆, 행동 버튼 묶음에 귀환석을 표시합니다. 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
-L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "경로의 다음 구간이 귀환석, 순간이동 또는 차원문일 때 화살표 아래에 나타나 그것을 시전하는 버튼입니다. 화살표를 오른쪽 클릭하면 구간을 건너뜁니다. 행동 버튼 묶음의 귀환석은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 L["Hearthstone in the button set"] = "행동 버튼 묶음의 귀환석"
-L["Travel button under the arrow"] = "화살표 아래 이동 버튼"
 L["Game"] = "게임"
 L["Game options"] = "게임 설정"
 L["Increase game image quality"] = "게임 화질 향상"
 L["Sharpens the game's image. Most noticeable when Render Scale is below 100%. This is a game setting: it stays until you turn it off here or in the console."] = "게임 화면을 선명하게 합니다. 렌더링 배율이 100% 미만일 때 가장 눈에 띕니다. 게임 설정이므로 여기나 콘솔에서 끌 때까지 유지됩니다."
-L["The target button and the step key ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. The rare buttons always ping."] = "대상 버튼과 단계 키가 지정한 몹이나 NPC에 핑을 찍어, 파티원이 바위나 건물 뒤에서도 볼 수 있게 합니다. 공격대에서는 공격대장이나 부공격대장일 때만 찍습니다. 희귀 버튼은 항상 핑을 찍습니다."
 L["Or bind keys for it in Key Bindings, Polestar: Mark as junk and Mark to keep mark the item under the cursor, and take that mark off again."] = "또는 단축키 설정의 Polestar 항목에서 키를 지정하십시오. 잡동사니로 표시와 보관으로 표시는 커서 아래 아이템에 표시를 붙이고, 다시 누르면 표시를 뗍니다."
 L["Ctrl+Alt-click cycles"] = "Ctrl+Alt-클릭으로 순환"
 L["Ctrl+Alt-click an item to mark it as junk, again to keep it, and again to clear it. Turn it off to mark items only with the Mark as junk and Mark to keep keys."] = "아이템을 Ctrl+Alt-클릭하면 잡동사니로 표시하고, 다시 하면 보관, 한 번 더 하면 표시를 지웁니다. 끄면 잡동사니로 표시와 보관으로 표시 키로만 아이템을 표시합니다."
@@ -1307,7 +2221,6 @@ L["Lists the current step's mobs, or the NPCs it sends you to when it has no mob
 L["Names in the target list"] = "대상 목록의 이름 수"
 L["How many of the step's mobs the target list shows, in guide order."] = "대상 목록에 단계의 몹을 가이드 순서대로 몇 개까지 보여 줄지 정합니다."
 L["Completed quest XP"] = "완료한 퀘스트 경험치"
-L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "제출할 수 있는 완료된 퀘스트의 경험치를 게임 경험치 바와 그 툴팁에 표시합니다."
 L["Target list style"] = "대상 목록 모양"
 L["Full rows show each name, what it drops and the goal's count. Slim rows are shorter, with a small face, the name and the count; names only leaves the face out. Portraits show the faces alone, in a column or a row, each with how many are left; hover one for its name."] = "전체 줄은 각 이름, 드롭 아이템, 목표 수를 보여 줍니다. 간단한 줄은 더 짧으며 작은 얼굴, 이름, 수를 보여 주고, 이름만은 얼굴을 뺍니다. 초상화는 얼굴만 세로 또는 가로로 보여 주며 각각 남은 수가 표시됩니다. 마우스를 올리면 이름이 보입니다."
 L["Slim"] = "간단히"
@@ -1322,8 +2235,30 @@ L["Name the one that's close"] = "가까운 대상 이름 표시"
 L["With portraits, the name of the one close enough to target shows beside its face in a column, under it in a row (above it when the list goes up over the buttons)."] = "초상화를 쓸 때, 대상으로 지정할 만큼 가까운 대상의 이름이 세로 배열에서는 얼굴 옆, 가로 배열에서는 얼굴 아래(목록이 버튼 위로 올라가면 위)에 표시됩니다."
 L["Equip a spare bag first"] = "여분 가방 먼저 착용"
 L["When your bags are nearly full and a bag sits in them while a bag slot is empty, the bag button and the guide window offer to put it on before any junk. Nothing happens until you press."] = "가방이 거의 가득 찼는데 가방 칸이 비어 있고 가방 안에 가방이 있으면, 가방 버튼과 가이드 창이 잡동사니보다 먼저 그 가방을 착용하도록 제안합니다. 누르기 전에는 아무 일도 일어나지 않습니다."
--- L["Step errands"] = ""
--- L["Level pace"] = ""
+L["Step errands"] = "단계 심부름"
+L["Level pace"] = "레벨 속도"
+L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = "임무 줄, NPC 제목 또는 '여기 있는 동안' 줄을 클릭하면 전투 중이 아닐 때 해당 몹이나 NPC도 대상으로 지정합니다. 대상 버튼의 징표 설정을 사용합니다. 현재 대상을 바꾸며, 찾지 못하면 대상을 해제합니다."
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow casts it too). Bindable. The travel button is a switch of its own: turning this one off leaves that one on."] = "길잡이가 귀환하라고 할 때 퀘스트 아이템 버튼과 대상 버튼 옆, 행동 버튼 세트에 있는 귀환석입니다. 경로의 다음 구간이 직업 순간이동이나 귀환석이면 그 주문입니다(화살표 아래의 이동 버튼으로도 사용 가능). 단축키 지정 가능. 이동 버튼은 별도의 스위치가 있습니다: 이것을 꺼도 그것은 켜진 채로 남습니다."
+L["While the route's next leg is your Hearthstone, a teleport or an item, a button under the arrow's text casts it (“Hearth”, “Teleport: Orgrimmar”), greyed with the time left while it cools down. Bindable. Right-click the arrow or the button to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "경로의 다음 구간이 귀환석, 순간이동 또는 아이템이면 화살표 글자 아래의 버튼으로 사용합니다(“귀환석”, “순간이동: 오그리마”). 재사용 대기 중에는 남은 시간과 함께 회색으로 표시됩니다. 단축키 지정 가능. 화살표나 버튼을 오른쪽 클릭하면 구간을 건너뜁니다. 버튼 세트의 귀환석은 별도의 스위치가 있습니다: 이것을 꺼도 그것은 켜진 채로 남습니다."
+L["Travel button on the arrow"] = "화살표에 이동 버튼"
+L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = "켜면 대상 버튼 왼쪽 클릭과 단계 키가 지정한 몹이나 NPC에 핑도 찍어, 파티원이 바위나 건물 뒤에 있어도 볼 수 있습니다. 공격대에서는 공격대장이나 부공격대장일 때만 찍습니다. 대상 버튼이나 그 목록의 이름을 오른쪽 클릭하면 항상 핑을 찍으며, 아래의 \"대상 지정 및 핑\", \"단계 버튼 및 핑\" 단축키도 마찬가지입니다. 희귀 버튼은 항상 핑을 찍습니다."
+L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = "대상 버튼이 찾은 것을 대상으로 지정하고 파티에 핑을 찍는 키입니다. 버튼을 오른쪽 클릭한 것과 같습니다."
+L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = "단계 키와 같은 동작을 하고, 지정한 몹이나 NPC에 파티용 핑을 찍는 키입니다."
+L["Hide the buttons with the guide"] = "가이드와 함께 버튼 숨기기"
+L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = "가이드 창을 숨기면 퀘스트 아이템, 귀환석, 대상, 희귀, 가방 버튼도 숨깁니다. 끄면 화면에 남아 가이드 단계를 계속 따릅니다. Polestar를 숨기면 어느 쪽이든 숨겨집니다."
+L["PolestarTarget macro"] = "PolestarTarget 매크로"
+L["On, Polestar makes an account macro named PolestarTarget (/macro, General) for an action bar or a controller button: it targets the step's mobs and NPCs, and Polestar rewrites it as the step changes. Off, the macro is taken away again. It needs one free account macro slot; with none, chat says so and nothing is made.\n\nDefault: off."] = "켜면 Polestar가 행동 단축바나 컨트롤러 버튼용으로 PolestarTarget이라는 계정 매크로(/macro, 일반)를 만듭니다. 단계의 몹과 NPC를 대상으로 지정하며, 단계가 바뀔 때마다 Polestar가 다시 씁니다. 끄면 매크로를 다시 제거합니다. 빈 계정 매크로 칸이 하나 필요하며, 없으면 대화창에 알리고 만들지 않습니다.\n\n기본값: 꺼짐."
+L["Tooltips"] = "툴팁"
+L["Opens a window with the items you marked as junk and the ones you marked to keep, where you can switch a mark or take it off."] = "잡동사니로 표시한 아이템과 보관으로 표시한 아이템을 보여주는 창을 엽니다. 여기서 표시를 바꾸거나 없앨 수 있습니다."
+L["Replace enchants without asking"] = "묻지 않고 마법부여 교체"
+L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."] = "내 장비에 마법부여할 때 이미 마법부여가 있으면 게임의 확인 없이 교체하고 두 마법부여를 대화창에 알립니다. 거래 창에서는 하지 않습니다. 확인을 받으려면 Shift를 누르세요."
+L["Class trainer panel"] = "직업 상급자 패널"
+L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."] = "직업 상급자 창 옆에 이 레벨에서 지금 배울 것과 건너뛸 것, 이번 방문 총액, 다음 방문 비용을 보여주고, 다음 방문에 골드가 부족하면 경고합니다."
+L["Set aside gold for riding"] = "탈것 훈련용 골드 모으기"
+L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "직업 상급자 패널에서 내 골드를 탈것 훈련 비용(40레벨 100골드, 60레벨 1,000골드)과 비교합니다. 첫 탈것은 훈련 후 무료입니다."
+L["One-Hand"] = "한손"
+
+L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "제출할 수 있는 완료된 퀘스트의 경험치를 게임 경험치 바와 툴팁에 표시합니다. 바를 오른쪽 클릭해 포함할 퀘스트를 선택하세요."
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "얼라이언스 전용"
@@ -1366,7 +2301,7 @@ L["Tailoring"] = "재봉술"
 L["Cooking"] = "요리"
 L["Fishing"] = "낚시"
 L["First Aid"] = "응급치료"
--- L["%s walks around here: look inside the circle on the map"] = ""
+L["%s walks around here: look inside the circle on the map"] = "%s이(가) 이 근처를 돌아다닙니다: 지도의 원 안을 살펴보십시오"
 
 -- Lookup/Guide.lua
 L["Lookup is turned off (Settings > Discovery > Lookup)."] = "찾아보기가 꺼져 있습니다 (설정 > 발견 > 찾아보기)."
@@ -1386,6 +2321,10 @@ L["Chain: finished, %d skipped"] = "연계: 완료, %d개 건너뜀"
 L["Chain: all %d done"] = "연계: %d개 모두 완료"
 L["Chain: %d of %d"] = "연계: %d/%d"
 L["Only visible while dead: die nearby and talk to them as a ghost, or skip this quest."] = "죽은 상태에서만 보입니다: 근처에서 죽은 뒤 유령 상태로 대화하거나, 이 퀘스트를 건너뛰세요."
+L["Only visible while dead: die nearby and talk to them as a ghost."] = "죽은 상태에서만 보입니다: 근처에서 죽은 뒤 유령 상태로 대화하십시오."
+L["Offered only after a letter: once you have the level and the earlier quests, visit a capital city and the letter arrives in its mailbox."] = "편지를 받은 후에만 제공됩니다: 레벨과 이전 퀘스트를 갖추고 수도에 가면 우편함에 편지가 도착합니다."
+L["Chain: this part finished, %d skipped"] = "연계: 이 부분 완료, %d개 건너뜀"
+L["Chain: this part finished"] = "연계: 이 부분 완료"
 
 -- Lookup/Spotter.lua
 L["From"] = "출처"
@@ -1395,6 +2334,7 @@ L["/pole mount: how to get it"] = "/pole mount: 얻는 방법"
 L["No mount found on your target or mouseover."] = "대상이나 마우스오버에서 탈것을 찾지 못했습니다."
 L["Look up your target's mount"] = "대상의 탈것 찾아보기"
 L["Search guides, items, mounts, NPCs and quests"] = "가이드, 아이템, 탈것, NPC, 퀘스트 검색"
+L["Ctrl+Alt-click: guide me"] = "Ctrl+Alt-클릭: 가이드"
 
 -- Lookup/Options.lua
 L["Discovery"] = "발견"
@@ -1402,10 +2342,12 @@ L["How to get anything"] = "모든 것의 획득 방법"
 L["Search every item, mount, pet, NPC and quest, and see where it comes from (/pole lookup)."] = "모든 아이템, 탈것, 애완동물, NPC, 퀘스트를 검색하고 출처를 확인합니다 (/pole lookup)."
 L["Sources on item tooltips"] = "아이템 툴팁에 출처"
 L["The best one or two places to get an item, ranked for this character."] = "이 캐릭터 기준으로 아이템을 얻기 가장 좋은 곳 한두 곳."
-L["Alt-click an item for a guide"] = "아이템 Alt-클릭으로 가이드"
-L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "아이템 링크, 가방 아이템, 전리품을 Alt-클릭하면 그것을 얻는 가이드를 엽니다."
 L["Spot other players' mounts"] = "다른 플레이어의 탈것 확인"
 L["Name the mount of a player you target or point at, and where it comes from (/pole mount)."] = "대상이나 마우스오버한 플레이어의 탈것 이름과 출처를 보여줍니다 (/pole mount)."
+L["Click an item for a guide"] = "아이템 클릭으로 가이드 열기"
+L["Alt-click an item link, bag item or loot to open a guide that gets it. You can require Ctrl as well below."] = "아이템 링크, 가방 아이템 또는 전리품을 Alt-클릭하면 그 아이템을 얻는 가이드가 열립니다. 아래에서 Ctrl도 함께 누르도록 설정할 수 있습니다."
+L["Require Ctrl+Alt-click"] = "Ctrl+Alt-클릭 필요"
+L["Use Ctrl+Alt-click for Lookup instead of Alt-click. This replaces Ctrl+Alt-click item marking; the marking keys still work."] = "찾아보기에 Alt-클릭 대신 Ctrl+Alt-클릭을 사용합니다. Ctrl+Alt-클릭 아이템 표시를 대체하며, 표시 단축키는 계속 작동합니다."
 
 -- Dungeons/Dungeons.lua
 L["Dungeon quests, bosses and entrances"] = "던전 퀘스트, 우두머리, 입구"
@@ -1429,7 +2371,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "던전이 꺼�
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "퀘스트 제공자"
 L["In your log already: %s"] = "이미 퀘스트 목록에 있음: %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "공략 후: 이 가이드의 끝이나 던전 페이지에서 '퀘스트 제출'을 선택하십시오."
 L["%s: pick up the quests"] = "%s: 퀘스트 수락"
 L["Pick up the quests from level %d"] = "레벨 %d부터 퀘스트 수락"
 L["Pick up the quests (%d now · %d at level %d)"] = "퀘스트 수락 (지금 %1$d개 · 레벨 %3$d에 %2$d개)"
@@ -1441,7 +2382,17 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "%s(으)로 이어집니다."
 L["Needed for %s."] = "%s의 선행 퀘스트입니다."
 L["%s offers one of these a week: take it if it is this week's."] = "%s: 매주 이 중 하나를 줍니다. 이번 주 퀘스트라면 받으세요."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "이 가이드의 단계 중 %d개(전체 %d개)가 선행 퀘스트입니다(약 %s)."
+L["After the run: Hand in the quests"] = "던전 후: 퀘스트 제출"
+L["Prerequisite quests first, about %s."] = "먼저 선행 퀘스트, 약 %s."
+L["Get the %s for the pad to %s"] = "%2$s(으)로 가는 발판을 위해 %1$s 얻기"
+L["Unlocks a teleport to %s from %s"] = "%2$s에서 %1$s(으)로 가는 순간이동을 해제합니다"
+L["Unlocks a teleport to %s from %s. Saves about %d min."] = "%2$s에서 %1$s(으)로 가는 순간이동을 해제합니다. 약 %3$d분 절약됩니다."
+L["Left out because you skipped them: %s"] = "건너뛰어서 제외됨: %s"
+L["%s needs %s: its page has a guide to it."] = "%s에는 %s이(가) 필요합니다. 해당 페이지에 가이드가 있습니다."
+L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "던전을 마친 후: 던전 창에서 퀘스트를 제출하세요. 선택한 상태가 유지됩니다."
+L["These are %d quests; your quest log has room for %d."] = "퀘스트가 %d개입니다. 퀘스트 목록에는 %d개의 자리가 있습니다."
+L["%s: go inside once"] = "%s: 한 번 들어가기"
+L["Comes back at %s with %s: %s"] = "%s에 %s 소지 시 다시 옴: %s"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "아직 미완료: %s"
@@ -1452,6 +2403,8 @@ L["None of this dungeon's quests is in your log."] = "퀘스트 목록에 이 �
 L["Not finished yet: %s."] = "아직 미완료: %s."
 L["Turned in inside the dungeon: %s."] = "던전 안에서 제출: %s."
 L["Where it is turned in is not known: %s."] = "제출 장소 알 수 없음: %s."
+L["Next run: %s in %s."] = "다음 공략: %s (%s)."
+L["Hand it in to %s."] = "%s에게 제출하세요."
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "획득: %s 처치 (%s 내부)."
@@ -1469,14 +2422,15 @@ L["Opens the inner doors of Dire Maul's North and West wings."] = "혈투의 전
 L["Opens Gnomeregan's back door, the Workshop entrance."] = "놈리건의 뒷문인 작업장 입구를 엽니다."
 L["Opens the doors of the Armory and the Cathedral."] = "무기고와 대성당의 문을 엽니다."
 L["Rings the gong by the sacred pool in Zul'Farrak to call Gahz'rilla; one mallet does it for the group. Qiaga the Keeper (elite) on top of the Altar of Zul in the Hinterlands drops the Sacred Mallet: use it at the altar at the very top of Jintha'Alor and it becomes the Mallet of Zul'Farrak. Both places are full of elites."] = "줄파락의 신성한 웅덩이 옆 징을 울려 가즈릴라를 불러냅니다. 망치 하나면 파티 전체가 충분합니다. 동부 내륙지 줄의 제단 꼭대기에 있는 Qiaga the Keeper(정예)가 신성한 망치를 떨어뜨립니다: 진타알로 맨 꼭대기의 제단에서 사용하면 줄파락의 망치가 됩니다. 두 곳 모두 정예로 가득합니다."
--- L["Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. The Alliance walks in through the sewer pipe in Cantrips & Crows."] = ""
--- L["Calls up Lyn the Ignored, a hidden boss, at the summoning circle in the City of Dalaran's Underbelly, in the small room past Atrexis the Grave Knight. The Black Tome lies on a table up the stairs behind Archmage Arugal in Shadowfang Keep; use it at the Ambermill Leyline Focus, the blue crystal beside Archmage Ataeric in Ambermill's town hall, and it becomes the Tome of Dalaran."] = ""
--- L["Opens a portal from the first khan's spot in Maraudon's outer caves to Earth Song Falls in inner Maraudon; the group walks through it. Celebras the Redeemed makes it once Celebras the Cursed is dead inside."] = ""
--- L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Alphonse Dumas in Farholde Keep forges the key from it with 4 Thick Leather and 12 Iron Bars."] = ""
--- L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Kreza Darkthorn in Rog'mar forges the key from it with 4 Thick Leather and 12 Iron Bars."] = ""
--- L["Use %s beside %s: it becomes %s."] = ""
--- L["Keep %s in your quest log until you are inside: taking it gives you %s, and dropping the quest takes it back."] = ""
--- L["Not open on Forever yet: the attunement is ready for when it opens."] = ""
+L["Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. The Alliance walks in through the sewer pipe in Cantrips & Crows."] = "호드가 달라란으로 들어가는 길의 문을 엽니다. 열쇠 하나로 파티 전체가 들어갈 수 있습니다. Image of Archmage Modera가 Heart of Disruption 퀘스트와 함께 줍니다: 안에 들어갈 때까지 그 퀘스트를 목록에 두십시오. 얼라이언스는 Cantrips & Crows의 하수도 관을 통해 들어갑니다."
+L["Calls up Lyn the Ignored, a hidden boss, at the summoning circle in the City of Dalaran's Underbelly, in the small room past Atrexis the Grave Knight. The Black Tome lies on a table up the stairs behind Archmage Arugal in Shadowfang Keep; use it at the Ambermill Leyline Focus, the blue crystal beside Archmage Ataeric in Ambermill's town hall, and it becomes the Tome of Dalaran."] = "달라란 Underbelly의 소환진에서 숨겨진 우두머리 Lyn the Ignored를 불러냅니다. 무덤 기사 아트렉시스를 지난 작은 방에 있습니다. 검은 고서는 그림자송곳니 성채의 대마법사 아루갈 뒤 계단 위 탁자에 있습니다. 앰버밀 시청에 있는 대마법사 아테릭 옆의 파란 수정인 Ambermill Leyline Focus에서 사용하면 달라란의 고서가 됩니다."
+L["Opens a portal from the first khan's spot in Maraudon's outer caves to Earth Song Falls in inner Maraudon; the group walks through it. Celebras the Redeemed makes it once Celebras the Cursed is dead inside."] = "마라우돈 바깥 동굴의 첫 번째 칸이 있던 자리에서 마라우돈 안쪽의 Earth Song Falls로 가는 차원문을 엽니다. 파티가 그 문을 통과합니다. 저주받은 셀레브라스가 안에서 죽으면 회복된 셀레브라스가 만들어 줍니다."
+L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Alphonse Dumas in Farholde Keep forges the key from it with 4 Thick Leather and 12 Iron Bars."] = "크롤도크 보루의 위쪽 구역으로 가는 길을 엽니다. War Handler Ashka 근처 대장간 옆의 Tunk가 크롤도크 거푸집을 떨어뜨립니다. 파홀드 성채의 Alphonse Dumas가 그것과 두꺼운 가죽 4개, 철 주괴 12개로 열쇠를 만들어 줍니다."
+L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Kreza Darkthorn in Rog'mar forges the key from it with 4 Thick Leather and 12 Iron Bars."] = "크롤도크 보루의 위쪽 구역으로 가는 길을 엽니다. War Handler Ashka 근처 대장간 옆의 Tunk가 크롤도크 거푸집을 떨어뜨립니다. 로그마의 Kreza Darkthorn이 그것과 두꺼운 가죽 4개, 철 주괴 12개로 열쇠를 만들어 줍니다."
+L["Use %s beside %s: it becomes %s."] = "%s을(를) %s 옆에서 사용하면 %s이(가) 됩니다."
+L["Keep %s in your quest log until you are inside: taking it gives you %s, and dropping the quest takes it back."] = "안에 들어갈 때까지 %s 퀘스트를 퀘스트 목록에 두십시오: 수락하면 %s을(를) 받고, 퀘스트를 포기하면 회수됩니다."
+L["Not open on Forever yet: the attunement is ready for when it opens."] = "Forever에서 아직 열리지 않음: 열릴 때를 위해 입장 조건은 준비되어 있습니다."
+L["The Black Tome lies on a table up the stairs behind Archmage Arugal."] = "검은 고서는 대마법사 아루갈 뒤쪽 계단 위의 탁자에 놓여 있습니다."
 
 -- UI/UI.lua
 L["Map %d"] = "지도 %d"
@@ -1524,6 +2478,7 @@ L["Mage"] = "마법사"
 L["Warlock"] = "흑마법사"
 L["Druid"] = "드루이드"
 L["Escort: if the NPC is not there, wait for it to respawn"] = "호위: NPC가 없으면 다시 나타날 때까지 기다리십시오"
+L["If %s isn't there, wait for the respawn"] = "%s이(가) 없으면 다시 나타날 때까지 기다리십시오"
 L["Need a group? Press %s for the group finder."] = "파티가 필요한가요? %s 키로 파티 찾기를 여세요."
 L["Need a group? Open the group finder."] = "파티가 필요한가요? 파티 찾기를 여세요."
 L["%s XP to go"] = "%s 경험치 남음"
@@ -1552,14 +2507,31 @@ L["%s has %s"] = "%s: %s개"
 L["%s to buy"] = "%s개 구매 필요"
 L["(only %s listed)"] = "(%s개만 등록됨)"
 L["(old price)"] = "(오래된 가격)"
--- L["Elites nearby"] = ""
--- L["Group, or careful: a group quest, yours to do or skip"] = ""
--- L["Group, or careful: an escort that can go wrong"] = ""
--- L["Group, or careful: elites at your level or above"] = ""
--- L["Group, or careful: a group is advised"] = ""
--- L["Careful: elites nearby"] = ""
--- L["Careful: elites, below your level"] = ""
--- L["%s · kept for %s"] = ""
+L["Elites nearby"] = "근처에 정예"
+L["Group, or careful: a group quest, yours to do or skip"] = "파티 또는 주의: 파티 퀘스트, 할지 건너뛸지는 선택"
+L["Group, or careful: an escort that can go wrong"] = "파티 또는 주의: 실패할 수 있는 호위"
+L["Group, or careful: elites at your level or above"] = "파티 또는 주의: 내 레벨 이상의 정예"
+L["Group, or careful: a group is advised"] = "파티 또는 주의: 파티 권장"
+L["Careful: elites nearby"] = "주의: 근처에 정예"
+L["Careful: elites, below your level"] = "주의: 정예, 내 레벨보다 낮음"
+L["%s · kept for %s"] = "%s · %s용으로 보관"
+L["No farm at your level: %d levels above you"] = "내 레벨의 사냥터 없음: %d레벨 높음"
+L["1 level above you: careful"] = "1레벨 높음: 주의"
+L["about %d kills, %d min"] = "약 %d마리, %d분"
+L["about %d kills"] = "약 %d마리"
+L["or %s (%s)"] = "또는 %s (%s)"
+L["Most of it drops as you level %s"] = "대부분은 레벨 %s 구간을 올리며 얻습니다"
+L["A long farm: most of it drops as you level"] = "긴 파밍: 대부분은 레벨을 올리며 얻습니다"
+L["or the Auction House"] = "또는 경매장"
+L["or %s"] = "또는 %s"
+L["Optional: buy at the auction house (/polestar ah)"] = "선택: 경매장에서 구매 (/polestar ah)"
+L["%s, outside the instance"] = "%s, 인스턴스 밖"
+L["Starts the quest %s"] = "퀘스트 시작: %s"
+L["From players' recordings: most start around %s and finish around %s."] = "플레이어 기록: 대부분 레벨 %s 즈음 시작해 레벨 %s 즈음 마칩니다."
+L["Expected from our route model: start around %s, finish around %s."] = "경로 모델 예상: 레벨 %s 즈음 시작, 레벨 %s 즈음 완료."
+L["Gathering"] = "채집"
+L["Crafting"] = "제작"
+L["Paired guides"] = "연계 가이드"
 
 -- UI/GuideFrame.lua
 L["Location"] = "위치"
@@ -1631,7 +2603,6 @@ L["Finish %s first: the guide picks up by itself then."] = "먼저 완료: %s. �
 L["Guide complete"] = "가이드 완료"
 L["Choose where to level next."] = "다음 레벨업 장소를 고르십시오."
 L["Choose your path"] = "경로 선택"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "공략 후: 이 던전 퀘스트의 제출 장소와 후속 퀘스트를 안내하는 가이드."
 L["Hand in the quests"] = "퀘스트 제출"
 L["Up next"] = "다음"
 L["Continue"] = "계속"
@@ -1717,16 +2688,16 @@ L["Quest log full: this step takes %d, and there is room for %d."] = "퀘스트 
 L["Room to make: %s"] = "확보할 자리: %s"
 L["Make room"] = "자리 만들기"
 L["On pace for level %s by step %d"] = "%2$d단계까지 레벨 %1$s 도달 예상"
-L["Your class quest is done. Back to %s."] = "직업 퀘스트를 마쳤습니다. %s(으)로 돌아갑니다."
-L["Close and return"] = "닫고 돌아가기"
+L["next stretch to %d"] = "다음 구간: %d까지"
+L["step %d needs level %d (%s)"] = "%d단계에 레벨 %d 필요 (%s)"
+L["step %d needs level %d"] = "%d단계에 레벨 %d 필요"
+L["Nearest %s trainer"] = "가장 가까운 %s 훈련사"
 L["The guide has no class training ahead."] = "앞으로 가이드에 직업 훈련이 없습니다."
 L["The guide trains you in %d steps"] = "가이드가 %d단계 후에 훈련합니다"
 L["Another race's starting zone"] = "다른 종족의 시작 지역"
 L["This is the %s starting zone. Polestar won't guide you there: make your own way to %s, and the guide picks up when you arrive."] = "이곳은 %s 시작 지역입니다. Polestar는 그곳까지 안내하지 않습니다: 직접 %s(으)로 가면 도착했을 때 가이드가 이어집니다."
 L["Your class trainer may be elsewhere (check your capital)."] = "직업 상급자가 다른 곳에 있을 수 있습니다 (수도를 확인하십시오)."
 L["%s complete — continuing with %s"] = "%s 완료 — %s(으)로 계속합니다"
-L["You've reached the end of this guide."] = "이 가이드의 끝에 도달했습니다."
-L["Choose where to go next"] = "다음 갈 곳 선택"
 L["Start %s"] = "%s 시작"
 L["Click to fold them away"] = "클릭하여 접기"
 L["Click to list them"] = "클릭하여 펼치기"
@@ -1800,11 +2771,8 @@ L["Clears your manual check-offs and skipped steps in this guide from your last 
 L["The route ahead never hands these in. Click to see who takes each, with a guide there."] = "앞으로의 경로에서는 이 퀘스트들을 제출하지 않습니다. 클릭하면 각각 누구에게 제출하는지와 그곳까지 가는 가이드를 볼 수 있습니다."
 L["1 finished quest to hand in elsewhere"] = "다른 곳에 제출할 완료된 퀘스트 1개"
 L["%d finished quests to hand in elsewhere"] = "다른 곳에 제출할 완료된 퀘스트 %d개"
-L["1 quest in your log carries on to a later guide"] = "퀘스트 목록의 퀘스트 1개가 이후 가이드로 이어집니다"
-L["%d quests in your log carry on to later guides"] = "퀘스트 목록의 퀘스트 %d개가 이후 가이드로 이어집니다"
 L["1 quest isn't part of your route"] = "퀘스트 1개가 경로에 포함되지 않습니다"
 L["%d quests aren't part of your route"] = "퀘스트 %d개가 경로에 포함되지 않습니다"
-L["A later guide of your route hands these in: keep them. Click to see each with its guide."] = "경로의 이후 가이드에서 제출합니다: 보관하십시오. 클릭하면 각 퀘스트와 해당 가이드를 봅니다."
 L["No guide of your route takes, works or hands these in. Click to see them and keep or abandon each."] = "경로의 어떤 가이드도 이 퀘스트를 받거나 진행하거나 제출하지 않습니다. 클릭하면 퀘스트를 보고 각각 보관하거나 포기할 수 있습니다."
 L["Click to see its quests in Dungeons"] = "클릭하여 던전에서 퀘스트 보기"
 L["Click to open it in Dungeons"] = "클릭하여 던전에서 열기"
@@ -1823,9 +2791,31 @@ L["Click to switch to its tab"] = "클릭하여 해당 탭으로 전환"
 L["Click to open it in a new tab"] = "클릭하여 새 탭에서 열기"
 L["Hides this line until more quests are off your route."] = "경로에서 벗어난 퀘스트가 더 생길 때까지 이 줄을 숨깁니다."
 L["Level with %s meanwhile: this guide picks up at level %d"] = "그동안 %s(으)로 레벨업하십시오: 이 가이드는 %d레벨에 이어집니다"
--- L["%s is done."] = ""
--- L["All steps"] = ""
--- L["Every step of the guide in one list. Click one to look at it."] = ""
+L["%s is done."] = "%s 완료."
+L["All steps"] = "모든 단계"
+L["Every step of the guide in one list. Click one to look at it."] = "가이드의 모든 단계를 한 목록으로 봅니다. 하나를 클릭하면 볼 수 있습니다."
+L["Or follow your own quests: Free mode"] = "또는 내가 받은 퀘스트를 따라가기: 자유 모드"
+L["No quests to lead to"] = "안내할 퀘스트가 없습니다"
+L["Pick up quests and Free mode leads you to them."] = "퀘스트를 받으면 자유 모드가 그곳으로 안내합니다."
+L["Left out: %s"] = "제외됨: %s"
+L["Points the arrow at every quest ready to hand in."] = "제출할 준비가 된 모든 퀘스트를 화살표로 가리킵니다."
+L["Quests picked up"] = "퀘스트 수락 완료"
+L["After the run: hand them in and take the follow-ups."] = "던전 후: 제출하고 후속 퀘스트를 받으세요."
+L["the same, until %d"] = "동일, %d까지"
+L["%s · %d of %d"] = "%s · %d/%d"
+L["%s · %d/%d"] = "%s · %d/%d"
+L["You're in %s"] = "%s에 있습니다"
+L["You're past this guide"] = "이미 지나온 가이드입니다"
+L["1 quest not done"] = "퀘스트 1개 미완료"
+L["%d quests not done"] = "퀘스트 %d개 미완료"
+L["Unskip the skipped step?"] = "건너뛴 단계를 되돌리겠습니까?"
+L["Unskip all %d steps?"] = "%d개 단계를 모두 되돌리겠습니까?"
+L["Each step comes back where it still applies."] = "아직 해당되는 단계는 다시 나타납니다."
+L["Unskip all"] = "모두 되돌리기"
+L["Every step you skipped in this guide comes back, where it still applies."] = "이 가이드에서 건너뛴 모든 단계가 아직 해당되는 경우 다시 나타납니다."
+L["Find players on this quest"] = "이 퀘스트를 하는 플레이어 찾기"
+L["Opens the group finder and searches for players on this quest."] = "파티 찾기를 열고 이 퀘스트를 하는 플레이어를 검색합니다."
+L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "이 단계의 임무를 건너뛰었지만 아직 완료되지 않았습니다. 먼저 완료하거나 이 단계도 건너뛰세요."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "%s행 승강기"
@@ -1944,8 +2934,27 @@ L["They stay in your log, and the guide lists who takes each in."] = "퀘스트�
 L["Load it anyway? They stay in your log, and the guide lists who takes each in."] = "그래도 불러올까요? 퀘스트는 목록에 남으며, 가이드에서 각각 누구에게 제출하는지 알려 줍니다."
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "이 지역은 Forever에 새로 추가되었습니다. 가이드는 실험적이며 아직 작업 중입니다. 사용해 주셔서 감사합니다."
 L["This zone is new in Forever."] = "이 지역은 Forever에 새로 추가되었습니다."
--- L["Suggested"] = ""
--- L["The guides window only. Click to pick a size; right-click to reset."] = ""
+L["Suggested"] = "추천"
+L["Quests in"] = "퀘스트 지역"
+L["Passes through"] = "지나가는 지역"
+L["Tools"] = "도구"
+L["%s: optional class quests"] = "%s: 선택 직업 퀘스트"
+L["Import a guide"] = "가이드 가져오기"
+L["Choose one per row"] = "줄마다 하나씩 선택"
+L["Passed"] = "지나옴"
+L["Passed: 1 of its quests not done"] = "지나옴: 퀘스트 1개 미완료"
+L["Passed: %d of its quests not done"] = "지나옴: 퀘스트 %d개 미완료"
+L["Then: %s"] = "그다음: %s"
+L["Mark as not finished"] = "미완료로 표시"
+L["Mark as finished"] = "완료로 표시"
+L["Open in a tab: its steps say when it is finished."] = "탭에서 열기: 단계에서 완료 시점을 알려 줍니다."
+L["Marked as finished"] = "완료로 표시됨"
+L["%d skipped"] = "%d개 건너뜀"
+L["%d of %d quests done"] = "퀘스트 %d/%d개 완료"
+L["%d steps skipped"] = "%d개 단계 건너뜀"
+L["Takes the guide's check off the list."] = "가이드의 완료 표시를 목록에서 지웁니다."
+L["Moved on before its end? The list shows it finished."] = "끝나기 전에 넘어갔나요? 목록에는 완료로 표시됩니다."
+L["The guides window only: its scale and its text size. Right-click resets the scale."] = "가이드 창 전용: 크기 비율과 글자 크기. 우클릭하면 크기 비율이 초기화됩니다."
 
 -- UI/Lookup.lua
 L["Companion"] = "애완동물"
@@ -2050,7 +3059,10 @@ L["Skipped"] = "건너뜀"
 L["Finished, %d skipped"] = "완료, %d개 건너뜀"
 L["All %d done"] = "%d개 모두 완료"
 L["Click to open its page."] = "클릭하여 페이지를 엽니다."
-L["Then any of: %s"] = "그다음 다음 중 하나: %s"
+L["Not seen on Forever yet"] = "Forever에서 아직 확인되지 않음"
+L["This part finished, %d skipped"] = "이 부분 완료, %d개 건너뜀"
+L["This part finished"] = "이 부분 완료"
+L["Follow-up quests"] = "후속 퀘스트"
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "제출 가능"
@@ -2091,6 +3103,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "던전 %
 L["Levels %s"] = "레벨 %s"
 L["1 dungeon"] = "던전 1개"
 L["%d dungeons"] = "던전 %d개"
+L["Dungeons: %s."] = "던전: %s."
 L["Level not known"] = "레벨 알 수 없음"
 L["No dungeon by that name"] = "그 이름의 던전 없음"
 L["Nothing here yet"] = "아직 아무것도 없음"
@@ -2180,10 +3193,20 @@ L["The Dungeons section is turned off. Turn it on under Settings > Discovery > L
 L["%d-%d players"] = "%d-%d인"
 L["No boss drops known"] = "알려진 우두머리 전리품 없음"
 L["Drops (%d)"] = "전리품 (%d)"
--- L["Use %s beside %s"] = ""
--- L["All attunements and keys"] = ""
--- L["Every attunement and key, with how far you are"] = ""
--- L["Not open on Forever yet"] = ""
+L["Use %s beside %s"] = "%s을(를) %s 옆에서 사용"
+L["All attunements and keys"] = "모든 입장 조건과 열쇠"
+L["Every attunement and key, with how far you are"] = "모든 입장 조건과 열쇠, 그리고 진행 상황"
+L["Not open on Forever yet"] = "Forever에서 아직 열리지 않음"
+L["A guide to the items 1 quest in your log needs from where it is given, ending at the entrance."] = "목록의 퀘스트 1개에 필요한 아이템을 얻는 곳으로 안내하고 입구에서 끝나는 가이드."
+L["A guide to the items %d quests in your log need from where they are given, ending at the entrance."] = "목록의 퀘스트 %d개에 필요한 아이템을 얻는 곳으로 안내하고 입구에서 끝나는 가이드."
+L["Choose it to pick up its quests on one route with the other dungeons you choose."] = "선택하면 선택한 다른 던전들과 함께 하나의 경로로 이 던전의 퀘스트를 받습니다."
+L["Hand in their quests"] = "퀘스트 제출하기"
+L["One guide that hands in the chosen dungeons' quests, the shortest way from where you stand. It opens in a new tab."] = "선택한 던전들의 퀘스트를 현재 위치에서 가장 짧은 길로 제출하는 가이드 하나. 새 탭에서 열립니다."
+L["Pick up their quests"] = "퀘스트 받기"
+L["One guide to every chosen dungeon's quests, the shortest way from where you stand. It opens in a new tab."] = "선택한 모든 던전의 퀘스트를 현재 위치에서 가장 짧은 길로 받는 가이드 하나. 새 탭에서 열립니다."
+L["%d dungeons chosen: %s"] = "던전 %d개 선택됨: %s"
+L["None of the chosen dungeons has a quest you can pick up now."] = "선택한 던전 중 지금 받을 수 있는 퀘스트가 있는 던전이 없습니다."
+L["None of the chosen dungeons' quests can be handed in yet."] = "선택한 던전의 퀘스트 중 아직 제출할 수 있는 것이 없습니다."
 
 -- UI/RouteChoice.lua
 L["Right here"] = "바로 여기"
@@ -2314,13 +3337,13 @@ L["For a party levelling together: every one is in the route."] = "함께 레벨
 L["Point at a look to see it here; click it to wear it."] = "스킨에 마우스를 올리면 여기에서 미리 보고, 클릭하면 적용합니다."
 L["Built in"] = "기본 제공"
 L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."] = "회색 퀘스트와, 지나온 퀘스트 중 경험치를 다 주지 않으면서 되돌아가는 시간이 얻는 것보다 큰 퀘스트를 제외합니다. 경험치를 모두 주는 퀘스트와 이후 퀘스트에 필요한 퀘스트는 남습니다. 가이드 창에서 무엇을 제외했는지 알려 줍니다."
--- L["More concept looks are in Settings, Theme."] = ""
--- L["Guide window layout"] = ""
--- L["How the guide window lays out the step. More in Settings, Guide window, Presets."] = ""
--- L["%s: /reload after picking it."] = ""
--- L["The step card, Up next under it."] = ""
--- L["Alpha"] = ""
--- L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = ""
+L["More concept looks are in Settings, Theme."] = "더 많은 콘셉트 모양은 설정, 테마에 있습니다."
+L["Guide window layout"] = "가이드 창 레이아웃"
+L["How the guide window lays out the step. More in Settings, Guide window, Presets."] = "가이드 창이 단계를 배치하는 방식입니다. 자세한 것은 설정, 가이드 창, 프리셋에 있습니다."
+L["%s: /reload after picking it."] = "%s: 선택한 뒤 /reload 하십시오."
+L["The step card, Up next under it."] = "단계 카드, 그 아래에 다음."
+L["Alpha"] = "알파"
+L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = "화살표는 현재 경로 단계를 따라갑니다. 이미 가진 퀘스트로 가려면 찾아보기에서 여십시오."
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "선택되어 있습니다: Ctrl+C(Mac은 Cmd+C)로 복사한 뒤 Esc를 누르십시오."
@@ -2475,9 +3498,7 @@ L["Adds the target as a TomTom waypoint when TomTom is loaded."] = "TomTom이 �
 L["Use TomTom's arrow"] = "TomTom 화살표 사용"
 L["Hides Polestar's arrow in favour of TomTom's, except on the way to another continent, where TomTom's arrow cannot point."] = "Polestar 화살표를 숨기고 TomTom 화살표를 씁니다. 단, TomTom 화살표가 가리킬 수 없는 다른 대륙으로 갈 때는 Polestar 화살표가 안내합니다."
 L["Automation"] = "자동화"
-L["Accept guide quests"] = "가이드 퀘스트 수락"
 L["Only quests in the next steps of your open guides. Hold Shift to skip."] = "열린 가이드의 다음 단계에 있는 퀘스트만. 건너뛰려면 Shift를 누르십시오."
-L["Turn in guide quests"] = "가이드 퀘스트 제출"
 L["Never picks between rewards. Hold Shift to skip."] = "보상은 고르지 않습니다. 건너뛰려면 Shift를 누르십시오."
 L["Warn about missable quests"] = "놓칠 수 있는 퀘스트 경고"
 L["Before you take a quest that closes another for good, says which in chat and leaves the accept to you."] = "다른 퀘스트를 영영 막는 퀘스트를 받기 전에 대화창에 알리고, 수락은 직접 하게 합니다."
@@ -2580,6 +3601,7 @@ L["Quest and map data includes pfQuest by shagu (MIT License)."] = "퀘스트 �
 L["Discord and its logo are trademarks of Discord Inc.; the logo marks the link to the Polestar Discord."] = "Discord와 로고는 Discord Inc.의 상표입니다. 로고는 Polestar Discord 링크를 나타냅니다."
 L["With EllesmereUI installed, Polestar can follow its accent, font and panel colour through its public skinning API."] = "EllesmereUI가 설치되어 있으면 Polestar가 공개 스킨 API로 그 강조색, 글꼴, 패널 색을 따를 수 있습니다."
 L["Gear scores from Forever Leveling BiS by Timearc when it is installed, through its public API."] = "Forever Leveling BiS(Timearc 제작)가 설치되어 있으면 공개 API로 장비 점수를 가져옵니다."
+L["Profession routes: based on the guides by Peter at WoW-Professions.com."] = "전문 기술 루트: WoW-Professions.com의 Peter의 가이드를 바탕으로 합니다."
 L["Maintenance"] = "관리"
 L["Reset all settings"] = "모든 설정 초기화"
 L["Every Polestar setting back to default. Progress is kept."] = "모든 Polestar 설정을 기본값으로. 진행 상황은 유지됩니다."
@@ -2671,6 +3693,8 @@ L["Other tab nearby"] = "근처의 다른 탭"
 L["When another open tab's next step is close, a card above the step names that tab. Click it to switch."] = "열린 다른 탭의 다음 단계가 가까우면 단계 위의 카드가 그 탭을 알려 줍니다. 클릭하면 전환합니다."
 L["Suggests objectives from later steps when you are near them, from your quest log and what is around you. They show under the step in a \"While you're here\" panel: click one to point the arrow there; right-click to dismiss it around here (dismissed twice, it stays away for the zone)."] = "가까이 있을 때 퀘스트 목록과 주변 상황을 바탕으로 이후 단계의 목표를 제안합니다. 단계 아래 \\\"이곳에 온 김에\\\" 창에 표시됩니다: 클릭하면 화살표가 그곳을 가리키고, 오른쪽 클릭하면 이 근처에서 닫습니다 (두 번 닫으면 그 지역 동안 표시되지 않음)."
 L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."] = "새 제안마다 부드러운 알림음을 냅니다 (여러 개가 함께 오면 한 번). 게임 효과음 음량으로 재생됩니다."
+L["Toast for a new suggestion"] = "새 제안 알림"
+L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."] = "가이드 창이 숨겨져 있으면 새 제안이 화면 위쪽에 작은 카드로 표시됩니다. 끄면 창의 '여기 있는 김에' 패널에만 표시됩니다."
 L["What's new"] = "새로운 기능"
 L["When you abandon a guide quest"] = "가이드 퀘스트를 포기했을 때"
 L["Always go back for it"] = "항상 다시 받으러 가기"
@@ -2702,6 +3726,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "제안이 표시되려면 등장 지역의 중심에 얼마나 가까이 있어야 하는지입니다. 조금 더 멀어지면 다시 사라집니다."
 L["Flight paths you pass"] = "지나가는 비행 경로"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "아직 배우지 않은 비행 경로가 있는 근처의 우호적인 비행 조련사도 포함합니다. 배우면 가이드의 이후 해당 단계도 완료됩니다."
+L["Flight paths: how far out of your way"] = "비행 경로: 경로에서 벗어나는 거리"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "아직 배우지 않은 비행 경로가 있는 비행 조련사까지 갔다가 경로로 돌아오는 데 더 걸어도 되는 시간(초)입니다. 지금 있는 마을의 비행 조련사는 항상 표시되며, 0이면 그것만 표시합니다."
 L["Detour captions"] = "우회 설명"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "여정의 걷기 구간 아래에 상대 진영 마을을 돌아갈 때 알려 줍니다: '사우스쇼어 우회'. 알려 주기만 할 뿐, 경로와 화살표는 그대로입니다."
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "현재 가이드의 수동 체크와 건너뛰기, 마지막 퀘스트 진행 지점부터."
@@ -2759,11 +3785,8 @@ L["Match ErgoBars font"] = "ErgoBars 글꼴 따르기"
 L["Follow ErgoBars' font, live. Choosing another font turns this off."] = "ErgoBars 글꼴을 실시간으로 따릅니다. 다른 글꼴을 고르면 꺼집니다."
 L["Gathering spots"] = "채집 지점"
 L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."] = "채집할 수 있는 약초, 광맥 또는 물고기 떼가 생성될 수 있는 근처 지점도 보여 줍니다: 지금 있을 수도, 이미 채집되었을 수도 있습니다. 약초 찾기나 광물 찾기가 켜져 있으면 줄에 표시하며, 상호작용 키가 대상을 잡으면 지금 있다고 알려 줍니다."
-L["Materials in profession guides"] = "전문 기술 가이드의 재료"
-L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "전문 기술 가이드가 채집하거나 구매할 수 있는 재료를 어떻게 얻을지 정합니다. 그 가이드에 대해 답하기 전까지 적용됩니다. 묻기: 가이드를 열 때 카드로 묻고, 그동안은 혼합이 적용됩니다. 혼합은 레벨과 전문 기술로 가능한 것은 채집하고 나머지는 경매장에서 구매합니다. 상인 물품은 그대로 상인 단계로 남습니다."
 L["Count my other characters' materials"] = "다른 캐릭터의 재료도 세기"
 L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."] = "이 서버와 진영의 다른 캐릭터가 가진 재료를 아직 필요한 수량에 포함합니다. 그 수량은 어느 경우든 재료 아래에 표시되며, 우편으로 보내는 것은 직접 하십시오."
-L["Materials window"] = "재료 창"
 L["Ask or search: how do I hide the arrow?"] = "질문 또는 검색: 화살표를 어떻게 숨기나요?"
 L["Ask or search settings"] = "설정 질문 또는 검색"
 L["Install's pages: questing, groups, your route and your look, a page at a time. Each choice works at once."] = "설치 페이지: 퀘스트 진행, 파티, 내 경로, 내 모양을 한 페이지씩. 선택은 바로 적용됩니다."
@@ -2779,31 +3802,47 @@ L["Reminds you to repair when a piece of your gear is below this share of its du
 L["play Freedoom Arcade by petllama"] = "petllama의 Freedoom Arcade 플레이"
 L["Freedoom Arcade by petllama (GPL-2.0 or later) plays three levels of Freedoom by the Freedoom project (BSD License), from the Polestar_Arcade folder."] = "petllama의 Freedoom Arcade(GPL-2.0 이상)가 Freedoom 프로젝트의 Freedoom 3개 레벨(BSD 라이선스)을 Polestar_Arcade 폴더에서 실행합니다."
 L["While paused, quests are not accepted or turned in for you, no reward is picked, and flight masters do not open the flight map or fly you off, until Polestar resumes."] = "일시 정지 중에는 Polestar가 다시 시작할 때까지 퀘스트를 대신 수락하거나 제출하지 않고, 보상을 고르지 않으며, 비행 조련사가 비행 지도를 열거나 비행을 시작하지 않습니다."
--- L["While you play"] = ""
--- L["What the window shows, when it hides and where it sits:"] = ""
--- L["New in %s"] = ""
+L["While you play"] = "플레이 중"
+L["What the window shows, when it hides and where it sits:"] = "창에 표시되는 것, 숨겨지는 때와 위치:"
+L["New in %s"] = "%s 새 기능"
 L["%s is off. Turn it on to change its settings."] = "%s 기능이 꺼져 있습니다. 설정을 바꾸려면 켜십시오."
--- L["New settings on this page"] = ""
--- L["Settings on this page changed from their default"] = ""
+L["New settings on this page"] = "이 페이지의 새 설정"
+L["Settings on this page changed from their default"] = "이 페이지에서 기본값과 다른 설정"
 L["Every setting on %s goes back to its default. Other pages keep theirs."] = "%s의 모든 설정이 기본값으로 돌아갑니다. 다른 페이지의 설정은 그대로입니다."
 L["Nothing to reset"] = "초기화할 항목 없음"
 L["Drag the guide window, the arrow, the cards and the alerts where you want them. This window steps aside until you press Save and exit. Also /polestar unlock."] = "가이드 창, 화살표, 카드, 알림을 원하는 곳으로 끌어 옮기세요. 저장 후 나가기를 누를 때까지 이 창은 비켜 있습니다. /polestar unlock으로도 열 수 있습니다."
--- L["play Sky Jewels by RikyZ90"] = ""
--- L["play Tetris by beemerwt"] = ""
--- L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = ""
--- L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = ""
--- L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = ""
--- L["The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload."] = ""
--- L["Reload now?"] = ""
--- L["Polestar shows the new language after a /reload."] = ""
--- L["Follow the game"] = ""
--- L["English"] = ""
--- L["Simplified Chinese"] = ""
--- L["Traditional Chinese"] = ""
--- L["General"] = ""
--- L["The language Polestar shows."] = ""
--- L["Say when I've outlevelled a guide"] = ""
--- L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = ""
+L["play Sky Jewels by RikyZ90"] = "RikyZ90의 Sky Jewels 플레이"
+L["play Tetris by beemerwt"] = "beemerwt의 Tetris 플레이"
+L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = "현재 목표를 가리킵니다. 끄면 화살표만 숨겨집니다: 경로 선은 경로 아래에 별도 스위치가 있습니다. 모양과 색상은 화살표 페이지에 있습니다."
+L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = "화살표가 켜져 있든 꺼져 있든 지도와 미니맵에 표시되는 목표까지의 길: 걸어가는 곳은 선이나 점, 날거나 배나 탈것으로 가는 곳은 선, 이번 구간 이후는 흐리게 표시됩니다. Cillian Berragan의 Shortest Path Forever와 같은 방식으로 그립니다."
+L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = "더 빠를 때는 알고 있는 순간이동 주문으로 경로를 시작할 수 있습니다: 마법사의 도시 순간이동, 드루이드의 달의 숲, 주술사의 영혼의 귀환(두 번째 귀환석처럼). 도시 순간이동에는 가방에 순간이동의 룬이 필요하며, 특성으로 없앨 수 있습니다(재료 경제학)."
+L["The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload."] = "Polestar 창과 가이드의 언어입니다. 게임 따르기: 게임의 언어. /reload 후 적용됩니다."
+L["Reload now?"] = "지금 다시 불러올까요?"
+L["Polestar shows the new language after a /reload."] = "Polestar는 /reload 후 새 언어로 표시됩니다."
+L["Follow the game"] = "게임 따르기"
+L["English"] = "영어"
+L["Simplified Chinese"] = "중국어 간체"
+L["Traditional Chinese"] = "중국어 번체"
+L["General"] = "일반"
+L["Say when I've outlevelled a guide"] = "가이드 레벨을 넘어서면 알림"
+L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "내 레벨이 가이드 레벨을 넘으면 가이드 창에 알림을 가이드마다 세션당 한 번, 내 레벨에 맞는 가이드와 함께 표시합니다. 끄기: 알림 없음, 가이드는 그대로 유지됩니다."
+L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "순간이동의 룬이 없는 마법사에게는, 룬을 사서 순간이동하는 편이 경로보다 빠를 때 근처에서 룬을 파는 상인도 보여 줍니다."
+L["Dungeon quests you pass"] = "지나가는 길의 던전 퀘스트"
+L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = "퀘스트 제공자 근처를 지나갈 때 던전 퀘스트나 그 연계의 첫 퀘스트도 제안합니다: 10레벨 이내의 던전이고 퀘스트 목록에 빈 자리가 5개 있을 때. 지금 받아 두면 도착했을 때 퀘스트 목록에 있습니다."
+L["Hide the pins with the guide"] = "가이드와 함께 핀 숨기기"
+L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = "가이드 창이 숨겨져 있으면 지도와 미니맵의 가이드 핀과 경로 선도 숨깁니다."
+L["Items for your other guides"] = "다른 가이드용 아이템"
+L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "열려 있는 다른 가이드 탭의 현재 단계에 필요한 아이템(요리 가이드의 고기, 퀘스트 아이템)을 근처의 생물이 떨어뜨리면 함께 알려 줍니다. 획득한 만큼 그 가이드에 반영됩니다."
+L["A pause outside a dungeon lasts"] = "던전 밖 일시 정지 유지 시간"
+L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = "Polestar가 스스로 재개하기 전에 일시 정지가 던전 입장을 기다리는 시간. 던전 안에서는 살아서 밖으로 나올 때까지 유지됩니다. \"직접 재개할 때까지\"를 고르면 직접 끝내야만 합니다."
+L["Until I resume it"] = "직접 재개할 때까지"
+L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = "전문 기술 가이드가 아직 경매장에서 사야 하는 것: 각 재료, 수량, 알려진 경우 가격. 가이드 창의 메뉴와 단계의 구매 목록에서도 열 수 있습니다."
+L["Liminal Passage tips"] = "경계의 통로 팁"
+L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of Liminal Passage would take them to a party member at an inn and save time, or when to buy scrolls at the auction house. It only tells you: you use the scroll yourself."] = "먼 길을 가는 마법사가 여관이나 도시에서 휴식 중일 때, 경계의 통로 두루마리로 여관에 있는 파티원에게 가서 시간을 아낄 수 있으면, 또는 경매장에서 두루마리를 살 때가 되면 알려줍니다. 알려주기만 하니 두루마리는 직접 사용하십시오."
+L["Wait for Wayfarer"] = "Wayfarer 기다리기"
+L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "자동 퀘스트 수락, 제출, 보상 선택 전마다 200ms를 기다려 Wayfarer가 창을 감지하고 읽을 시간을 줍니다."
+L["Turkish"] = "터키어"
+L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "공격대 경보"
@@ -2841,6 +3880,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "카드는 전투 중에 대상을 지정할 수 없습니다. 희귀 버튼을 사용하십시오."
 L["Wave"] = "손 흔들기"
 L["Click Target again to target the rare, or use the rare button."] = "희귀 몬스터를 대상으로 잡으려면 대상을 다시 클릭하거나 희귀 버튼을 사용하세요."
+L["Waved"] = "손 흔듦"
 
 -- Rares/Options.lua
 L["1 minute"] = "1분"
@@ -2869,9 +3909,9 @@ L["Your target"] = "내 대상"
 L["Targeting a rare."] = "희귀를 대상으로 지정할 때."
 L["Under the cursor"] = "커서 아래"
 L["Pointing at a rare in the world."] = "월드에서 희귀에 커서를 올릴 때."
-L["Rares on the world map"] = "지도에 희귀"
+L["Rares on zone maps"] = "지역 지도에 희귀"
 L["Every known spawn point. Click one to see it in Rares; Shift-click for a waypoint."] = "알려진 모든 등장 지점. 클릭하면 희귀에서 보고, Shift-클릭하면 경유지."
-L["Treasures on the world map"] = "지도에 보물"
+L["Treasures on zone maps"] = "지역 지도에 보물"
 L["Every known treasure spot."] = "알려진 모든 보물 위치."
 L["Rares on the minimap"] = "미니맵에 희귀"
 L["Loads the Codex at login."] = "접속 시 Codex를 불러옵니다."
@@ -3031,6 +4071,7 @@ L["Keep the arrow when hidden"] = "숨길 때 화살표 유지"
 L["Settings"] = "설정"
 L["Polestar is paused: right-click to resume"] = "Polestar 일시 정지 중: 우클릭하여 다시 시작"
 L["Pause"] = "일시 정지"
+L["Go to…"] = "이동…"
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "방향 패드 위"
@@ -3043,6 +4084,7 @@ L["Square"] = "네모 버튼"
 L["Triangle"] = "세모 버튼"
 L["Options button"] = "OPTIONS 버튼"
 L["Use the step button"] = "단계 버튼 사용"
+L["Step button and ping"] = "단계 버튼 및 핑"
 L["Use the travel button"] = "이동 버튼 사용"
 L["another addon"] = "다른 애드온"
 L["%s again to bind it anyway."] = "그래도 지정하려면 %s 다시 누르기."
@@ -3098,6 +4140,7 @@ L["The guide window holds the gamepad until B: the D-pad picks a line, A points 
 L["Browsing the guide needs the game's gamepad interface (Options, Gamepad, Enable Gamepad UI), or Use with the keyboard and mouse on Polestar's Gamepad page with a gamepad plugged in."] = "가이드를 넘겨 보려면 게임의 게임패드 인터페이스(게임 설정, 게임패드)가 필요하거나, 게임패드를 연결한 상태에서 Polestar 게임패드 페이지의 '키보드와 마우스와 함께 사용'을 켜야 합니다."
 L["Use with the keyboard and mouse"] = "키보드와 마우스와 함께 사용"
 L["Off, Polestar uses the gamepad only with the game's gamepad interface (Options, Gamepad, Enable Gamepad UI). On, also with the keyboard and mouse interface, while the gamepad is turned on in the game's options and plugged in."] = "끄면 Polestar는 게임의 게임패드 인터페이스(게임 설정, 게임패드)에서만 게임패드를 사용합니다. 켜면 게임 설정에서 게임패드가 켜져 있고 연결되어 있는 동안 키보드와 마우스 인터페이스에서도 사용합니다."
+L["With the game's gamepad interface on, slash commands are off: the game blocks gamepad actions after any addon command typed in chat. This box runs the same commands, such as next, options or way 52 40, without the chat. It also opens from the minimap button's menu."] = "게임의 게임패드 인터페이스를 켜면 슬래시 명령어는 꺼집니다. 채팅에 입력한 애드온 명령어가 있으면 게임이 게임패드 동작을 막기 때문입니다. 이 입력창은 채팅을 거치지 않고 next, options, way 52 40 같은 명령어를 똑같이 실행합니다. 미니맵 버튼의 메뉴에서도 열 수 있습니다."
 
 -- Core/RoutePlan.lua
 L["step %d"] = "%d단계"
@@ -3184,7 +4227,6 @@ L["Cruelty first: more crit for every build, and the way into the Fury tree."] =
 L["Unbridled Wrath means more rage from every swing, which matters most with two fast weapons."] = "억제되지 않은 분노는 모든 스윙에서 더 많은 분노를 의미하며, 두 개의 빠른 무기로 가장 중요합니다."
 L["Piercing Howl stops runners and lets you walk away from a bad pull."] = "꿰뚫는 울부짖음은 도망치는 적을 멈추고 잘못된 끌기에서 벗어날 수 있게 합니다."
 L["Enrage raises your physical damage after you are hit, so it is often up while you take hits."] = "격분은 타격을 받은 후 물리 피해를 증가시키므로, 타격을 받는 동안 자주 활성화됩니다."
-L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "죽음의 소원은 엘리트를 위한 큰 쿨다운이자 공포 해제기입니다; 또한 폭풍을 엽니다."
 L["Dual Wield Specialization: more off-hand damage and rage now that you carry two weapons."] = "쌍수 전문화: 두 무기를 들고 있으므로 보조 손 피해와 분노가 증가합니다."
 L["Bloodthirst is the capstone: a strong instant attack and a little run speed between mobs."] = "피의 갈망은 최상위 기술: 강력한 즉시 공격과 몬스터 사이의 약간의 이동 속도."
 L["Gore Drinker turns your rage cooldowns into self-healing, so you rest less."] = "피 마시기는 분노 쿨다운을 자가 치유로 전환하므로, 덜 쉬게 됩니다."
@@ -3314,6 +4356,7 @@ L["Polestar, with ForeverDB's builds to level 20"] = "Polestar, 레벨 20까지�
 L["Polestar, with ForeverDB's talent data"] = "Polestar, ForeverDB 특성 데이터 사용"
 L["ForeverDB"] = "ForeverDB"
 L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB 레벨업 빌드, 레벨 30에 맞게 조정"
+L["Death Wish is a big cooldown for elites and a fear breaker. It also opens Bloodthirst."] = "죽음의 소원은 정예 몹을 상대할 때 쓰는 강력한 재사용 대기시간 기술이자 공포 해제 수단입니다. 피의 갈증도 열어 줍니다."
 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Shortest Path Forever에 안내 맡기기"
@@ -3348,8 +4391,8 @@ L["Removed %d imported guide(s)."] = "가져온 가이드 %d개를 삭제했습�
 L["Usage: /polestar import delete <guide-id>"] = "사용법: /polestar import delete <가이드-ID>"
 L["Removed imported guide %s."] = "가져온 가이드 %s 삭제했습니다."
 L["No imported guide with id %s."] = "ID가 %s인 가져온 가이드가 없습니다."
-L["Open the Import page; import clear / import delete <id>: remove imports"] = "가져오기 페이지 열기; import clear / import delete <ID>: 가져온 항목 삭제"
 L["Its guide has %d entries in %s; an import string holds %d there at most."] = "%2$s에 가이드 항목이 %1$d개입니다. 가져오기 문자열에는 최대 %3$d개까지 담을 수 있습니다."
+L["Open Settings, Community guides, Import a guide; import clear / import delete <id>: remove imports"] = "설정, 커뮤니티 가이드, 가이드 가져오기 열기; import clear / import delete <id>: 가져온 가이드 제거"
 
 -- UI/Import.lua
 L["by %s"] = "작성자 %s"
@@ -3364,34 +4407,22 @@ L["Updated %s."] = "%s 업데이트됨."
 L["Imported %s. Find it in the guide menu under Community guides, Imported."] = "%s 가져옴. 가이드 메뉴의 커뮤니티 가이드, 가져온 가이드에 있습니다."
 L["Paste an import string here (Ctrl+V)"] = "여기에 가져오기 문자열 붙여 넣기 (Ctrl+V)"
 L["Delete"] = "삭제"
-L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "다른 사람의 가이드를 Polestar로 가져오는 두 가지 방법입니다. 맞는 쪽을 고르세요."
 L["Import string"] = "가져오기 문자열"
 L["One small guide: a quest chain, an item, a mount, an errand."] = "작은 가이드 하나: 퀘스트 연계, 아이템, 탈것, 심부름."
 L["Its author shares it as text, anywhere. Paste it below."] = "작성자가 어디서든 텍스트로 공유합니다. 아래에 붙여 넣으세요."
 L["Updates: paste the newer string, then Update."] = "업데이트: 새 문자열을 붙여 넣고 업데이트를 누르세요."
 L["One guide of up to %d steps."] = "최대 %d단계의 가이드 하나."
-L["Community addon"] = "커뮤니티 애드온"
-L["A whole route or a set of guides: a leveling route, every profession."] = "경로 전체나 가이드 묶음: 레벨업 경로, 모든 전문 기술."
-L["Install it like any addon, then restart the game."] = "다른 애드온처럼 설치한 뒤 게임을 다시 시작하세요."
-L["Updates: your addon app updates it."] = "업데이트: 애드온 관리 앱이 업데이트합니다."
-L["No size limit."] = "크기 제한 없음."
-L["Paste a string"] = "문자열 붙여 넣기"
 L["Import"] = "가져오기"
 L["No imported guides yet."] = "아직 가져온 가이드가 없습니다."
-L["Want more than one guide?"] = "가이드가 여러 개 필요하세요?"
-L["A set of guides, or one too big for a string, comes as a community addon:"] = "가이드 묶음이나 문자열에 담기에 너무 큰 가이드는 커뮤니티 애드온으로 나옵니다:"
-L["Get it from wherever its author publishes it."] = "작성자가 배포하는 곳에서 받으세요."
-L["Its guides appear in the guide menu under Community guides, with the author's name. Settings, Community guides turns it on or off."] = "가이드는 작성자 이름과 함께 가이드 메뉴의 커뮤니티 가이드에 나타납니다. 설정, 커뮤니티 가이드에서 켜거나 끕니다."
 L["Update"] = "업데이트"
 L["Your imported guides"] = "가져온 가이드"
 L["version %s"] = "버전 %s"
-L["Guides someone shared with you, as an import string or a community addon."] = "누군가 가져오기 문자열이나 커뮤니티 애드온으로 공유한 가이드."
 L["The author differs from the stored guide's."] = "작성자가 저장된 가이드와 다릅니다."
 L["The licence differs from the stored guide's."] = "라이선스가 저장된 가이드와 다릅니다."
 
 -- Nav/Pins.lua
 L["Polestar trail dots"] = "Polestar 경로 점"
--- L["Click to open the zone's map"] = ""
+L["Click to open the zone's map"] = "클릭하여 지역 지도 열기"
 
 -- UI/LineStyle.lua
 L["Dots"] = "점"
@@ -3570,6 +4601,7 @@ L["No custom scales yet. Paste a Pawn string above."] = "사용자 지정 가중
 L["Haste (%)"] = "가속(%)"
 L["Expertise (%)"] = "숙련(%)"
 L["Armor penetration (%)"] = "방어구 관통(%)"
+L["Spell penetration"] = "주문 관통력"
 
 -- UI/Thanks.lua
 L["Special thanks to:"] = "특별히 감사드립니다:"
@@ -3644,6 +4676,7 @@ L["Used in guides:"] = "사용되는 가이드:"
 L["Don't sell, used in guides:"] = "판매 금지, 사용되는 가이드:"
 L["%s: step %d (%s)"] = "%s: %d단계 (%s)"
 L["%s: step %d"] = "%s: %d단계"
+L["%s / %s for %s"] = "%3$s: %1$s / %2$s"
 L["Keep %s: a later step of the guide needs it."] = "%s을(를) 보관하십시오: 가이드의 이후 단계에 필요합니다."
 L["Keep %s: later steps of the guide need them."] = "%s을(를) 보관하십시오: 가이드의 이후 단계들에 필요합니다."
 
@@ -3659,6 +4692,9 @@ L["Marked to keep"] = "보관으로 표시됨"
 L["Point at an item to mark it."] = "표시할 아이템에 마우스를 올리십시오."
 L["Marked as junk (%s clears it)"] = "잡동사니로 표시됨 (%s 키로 해제)"
 L["Marked to keep (%s clears it)"] = "보관으로 표시됨 (%s 키로 해제)"
+L["Cleared %d marks."] = "표시 %d개를 해제했습니다."
+L["Say which marks to clear: /polestar marks clear junk, keep or all."] = "해제할 표시를 지정하십시오: /polestar marks clear junk, keep 또는 all."
+L["The items you marked as junk or to keep"] = "잡동사니 또는 보관으로 표시한 아이템"
 
 -- QoL/Space.lua
 L["Deleted %s."] = "%s 삭제함."
@@ -3690,27 +4726,35 @@ L["The route ahead isn't settled yet (a guide to choose or load), so it can't sa
 L["The route hands in every quest in your log."] = "경로가 퀘스트 목록의 모든 퀘스트를 제출합니다."
 L["Clean up quest log (%d)"] = "퀘스트 목록 정리 (%d)"
 L["Hand in finished quests (%d)"] = "완료한 퀘스트 제출 (%d)"
-L["None to hand in"] = "제출할 퀘스트 없음"
-L["Quest log is clean"] = "퀘스트 목록이 깨끗함"
 L["Clean up quest log"] = "퀘스트 목록 정리"
 L["Grey: no XP any more"] = "회색: 더 이상 경험치 없음"
-L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "경로에 필요 없는 퀘스트입니다: 경로가 완료하지 않거나 더 이상 경험치를 주지 않습니다. 포기는 먼저 게임 자체 창에서 확인합니다."
-L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "퀘스트 목록에서 경로에 필요 없는 퀘스트를 보여 줍니다: 경로가 완료하지 않는 퀘스트와 더 이상 경험치를 주지 않는 회색 퀘스트입니다. 각각 먼저 확인하는 포기 버튼이 있습니다. 그런 퀘스트가 있는 동안 가이드 창 메뉴에도 나타납니다."
-L["None of these has a known place to hand it in."] = "이 중 제출 장소가 알려진 퀘스트가 없습니다."
+L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."] = "경로에 필요 없는 퀘스트입니다: 경로가 완료하지 않거나 더 이상 경험치를 주지 않습니다. 포기는 먼저 게임 자체 창에서 확인합니다."
+L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "퀘스트 목록에서 경로에 필요 없는 퀘스트를 보여 줍니다: 경로가 완료하지 않는 퀘스트와 더 이상 경험치를 주지 않는 회색 퀘스트입니다. 각각 먼저 확인하는 포기 버튼이 있습니다. 그런 퀘스트가 있는 동안 가이드 창 메뉴에도 나타납니다."
 L["Where it is turned in is not known"] = "제출 장소를 알 수 없음"
 L["Finished quests you're still carrying"] = "아직 들고 있는 완료된 퀘스트"
 L["The route hands in every finished quest in your log."] = "경로에서 퀘스트 목록의 완료된 퀘스트를 모두 제출합니다."
-L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "완료했지만 앞으로의 경로에서 제출하지 않는 퀘스트입니다. 각각 누구에게 제출하는지 보여 줍니다. '가이드 시작'을 누르면 가까운 곳부터 안내합니다. 회색 퀘스트는 경험치를 거의 주지 않으니, 지나갈 일이 없다면 포기하십시오."
 L["Finished quests you're still carrying (%d)"] = "아직 들고 있는 완료된 퀘스트 (%d)"
 L["Hand in your finished quests"] = "완료한 퀘스트 제출"
-L["Handed in in %s"] = "%s에서 제출"
 L["A later guide hands it in"] = "이후 가이드에서 제출합니다"
-L["No quest in your log waits for a later guide."] = "이후 가이드를 기다리는 퀘스트가 목록에 없습니다."
 L["A later guide of your route hands these in: keep them."] = "경로의 이후 가이드에서 제출합니다: 보관하십시오."
 L["Every quest in your log is part of your route."] = "목록의 모든 퀘스트가 경로에 포함됩니다."
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "경로의 어떤 가이드도 이 퀘스트를 받거나 진행하거나 제출하지 않습니다. 원하는 것은 보관하십시오. 포기는 먼저 게임 자체 창에서 확인합니다."
 L["Finished: no guide of your route hands it in"] = "완료됨: 경로의 어떤 가이드도 제출하지 않습니다"
 L["Not in any guide of your route"] = "경로의 어떤 가이드에도 없음"
+L["Click to open its dungeon page."] = "클릭하면 던전 페이지를 엽니다."
+L["Quests in your log"] = "퀘스트 목록의 퀘스트"
+L["Carried on"] = "이어지는 퀘스트"
+L["Finished in %s"] = "%s에서 완료"
+L["Guide me to all"] = "모두 안내"
+L["A travel order for every finished quest in your log, including those kept for a later guide."] = "퀘스트 목록의 완료된 모든 퀘스트를 위한 이동 순서. 나중 가이드를 위해 남겨 둔 퀘스트도 포함합니다."
+L["Guide me to this hand-in"] = "이 제출 지점으로 안내"
+L["Your route leaves these finished quests behind. Pick a quest's arrow for its hand-in. Guide me to all includes every finished quest in your log. Grey quests give almost no XP any more. Abandon them if you won't pass by."] = "경로가 이 완료된 퀘스트들을 남겨 둡니다. 퀘스트의 화살표를 고르면 제출 지점으로 안내합니다. 모두 안내는 퀘스트 목록의 완료된 모든 퀘스트를 포함합니다. 회색 퀘스트는 이제 경험치를 거의 주지 않습니다. 들르지 않을 거라면 포기하십시오."
+L["Pick a quest's arrow for its hand-in. Guide me to all estimates a travel order for every finished quest in your log. Unknown locations stay listed for manual hand-in. Grey quests give almost no XP any more."] = "퀘스트의 화살표를 고르면 제출 지점으로 안내합니다. 모두 안내는 퀘스트 목록의 완료된 모든 퀘스트에 대한 이동 순서를 계산합니다. 위치를 알 수 없는 퀘스트는 직접 제출하도록 목록에 남습니다. 회색 퀘스트는 이제 경험치를 거의 주지 않습니다."
+L["Select all"] = "모두 선택"
+L["Abandon selected (%d)"] = "선택 항목 포기 (%d)"
+L["Abandon selected"] = "선택 항목 포기"
+L["From %s (guide you left)"] = "%s에서 (떠난 가이드)"
+L["Behind you (%s)"] = "지나온 퀘스트 (%s)"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "새 능력"
@@ -3733,35 +4777,19 @@ L["%s quest taken"] = "%s 퀘스트 받음"
 
 -- UI/ClassToast.lua
 L["LEVEL %d · %s"] = "레벨 %d · %s"
-L["Get it from %s, %s."] = "%s에게서 받으십시오, %s."
-L["Get it from %s."] = "%s에게서 받으십시오."
-L["Your route takes you there at %s."] = "경로상 %s에 그곳으로 갑니다."
-L["Open in a new tab"] = "새 탭에서 열기"
-L["No class quest is due for this character."] = "이 캐릭터에게 해당하는 직업 퀘스트가 없습니다."
-L["Show the class quest heads-up again (the next one due, or a quest id)"] = "직업 퀘스트 알림 다시 보기 (다음 차례 또는 퀘스트 ID)"
 L["Show me"] = "보여 주기"
-L["Summon %s"] = "%s 소환"
-L["%s ready"] = "%s 준비됨"
 L["More"] = "더 보기"
 L["Level %d · %s"] = "레벨 %d · %s"
 
 -- UI/GuideEnd.lua
 L["You've completed %s"] = "%s 완료"
-L["You've reached the end of %s"] = "%s의 끝에 도달했습니다"
-L["1 step was left undone."] = "완료하지 않은 단계가 1개 있습니다."
-L["%d steps were left undone."] = "완료하지 않은 단계가 %d개 있습니다."
 L["Next: %s"] = "다음: %s"
 L["Not now"] = "나중에"
-L["Carried to later guides"] = "이후 가이드로 이어지는 퀘스트"
 L["Not part of your route"] = "경로에 포함되지 않음"
-L["Keep or abandon them"] = "보관 또는 포기"
-L["Each with its Abandon button, which asks in the game's own window first."] = "각 퀘스트에 포기 버튼이 있으며, 먼저 게임 자체 창에서 확인합니다."
-L["%s · at level %d"] = "%s · %d레벨"
--- L["%d steps left in %s"] = ""
--- L["1 step left in %s"] = ""
--- L["Do or skip what's left, and you choose where to go next."] = ""
--- L["Do or skip what's left, and the next guide follows."] = ""
--- L["Do or skip what's left, and the guide ends."] = ""
+L["Level %s: right on time"] = "레벨 %s: 딱 맞음"
+L["1 level ahead"] = "1레벨 앞섬"
+L["%s levels ahead"] = "%s레벨 앞섬"
+L["%s levels behind: the next guide's quests will be harder"] = "%s레벨 뒤처짐: 다음 가이드의 퀘스트가 더 어려워집니다"
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "클릭: %s 대상 지정 및 징표 표시 (전투 중이 아닐 때)."
@@ -3772,6 +4800,11 @@ L["%s not found nearby."] = "근처에서 찾을 수 없음: %s"
 L["Polestar quest items"] = "Polestar 퀘스트 아이템"
 L["Polestar quest leftovers"] = "Polestar 퀘스트 잔여물"
 L["Related quests completed (likely safe to delete)"] = "관련 퀘스트 완료됨 (삭제해도 안전할 가능성이 높음)"
+L["Grey"] = "회색"
+L["Not in your log"] = "퀘스트 목록에 없음"
+L["Not for you"] = "내게 해당 없음"
+L["Its quest is grey: abandon it, then this is likely safe to delete"] = "관련 퀘스트가 회색입니다. 퀘스트를 포기하면 삭제해도 안전할 가능성이 높습니다"
+L["No quest needs this any more (likely safe to delete)"] = "더 이상 필요한 퀘스트가 없음 (삭제해도 안전할 가능성이 높음)"
 
 -- Quests/DeleteWarning.lua
 L["Needed for:"] = "필요한 퀘스트:"
@@ -3816,6 +4849,14 @@ L["Level %d · Dungeon"] = "레벨 %d · 던전"
 L["Or run %s (%s) with a group: 1 quest to pick up first."] = "또는 파티와 함께 %s (%s) 진행: 먼저 받을 퀘스트 1개."
 L["Or run %s (%s) with a group: %d quests to pick up first."] = "또는 파티와 함께 %s (%s) 진행: 먼저 받을 퀘스트 %d개."
 L["Or run %s (%s) with a group for a faster climb."] = "또는 더 빠른 레벨업을 위해 파티와 함께 %s (%s) 진행."
+L["Run %s (%s) with a group: 1 quest, %s toward level %d."] = "파티와 함께 %s (%s) 진행: 퀘스트 1개, %s (레벨 %d까지)."
+L["Run %s (%s) with a group: %d quests, %s toward level %d."] = "파티와 함께 %s (%s) 진행: 퀘스트 %d개, %s (레벨 %d까지)."
+L["Run %s (%s) with a group: 1 quest to pick up first."] = "파티와 함께 %s (%s) 진행: 먼저 받을 퀘스트 1개."
+L["Run %s (%s) with a group: %d quests to pick up first."] = "파티와 함께 %s (%s) 진행: 먼저 받을 퀘스트 %d개."
+L["Run %s (%s) with a group for a faster climb to level %d."] = "파티와 함께 %s (%s) 진행: 레벨 %d까지 더 빠르게."
+L["grind %s at your pace"] = "지금 속도로 사냥 %s"
+L["Skip this grind? The next quests are level %d, you are %d."] = "이 사냥을 건너뛸까요? 다음 퀘스트는 레벨 %d이고, 현재 레벨은 %d입니다."
+L["Skip again within %d seconds to skip it."] = "건너뛰려면 %d초 안에 한 번 더 건너뛰세요."
 
 -- UI/WhileHere.lua
 L["While you're here"] = "이곳에 온 김에"
@@ -3889,6 +4930,52 @@ L["Small helpers"] = "작은 도우미"
 L["Sell and repair reminders before you leave town; compact mode now has tabs."] = "마을을 떠나기 전 판매와 수리 알림; 이제 간략 모드에도 탭이 있습니다."
 L["In 9 languages, now with German and Latin American Spanish guides. Thanks, translators!"] = "9개 언어 지원, 이제 독일어와 중남미 스페인어 가이드도 있습니다. 번역가 여러분 감사합니다!"
 L["Caves, cities, flights and more. Found something off? Type %s."] = "동굴, 도시, 비행 등. 이상한 점이 있나요? %s 입력."
+L["A smarter arrow"] = "더 똑똑해진 화살표"
+L["Walks that follow your own trail, boats and lifts it understands, flights it remembers, enemy towns it goes round."] = "직접 걸은 길을 따라가고, 배와 승강기를 이해하며, 비행 경로를 기억하고, 적 마을은 우회합니다."
+L["Guides named for their zones"] = "지역 이름이 붙은 가이드"
+L["Titles name the zones you quest in, in walking order. Camping 101 is in for every start-zone profession."] = "제목에 퀘스트를 하는 지역이 이동 순서대로 나옵니다. 시작 지역의 모든 직업 Camping 101도 들어 있습니다."
+L["Escorts are your choice"] = "호위는 당신의 선택"
+L["Do it or Skip it, with how long other players' runs take and how often they fail."] = "하기 또는 건너뛰기, 다른 플레이어의 소요 시간과 실패 빈도도 알려 줍니다."
+L["Windows your way"] = "내 방식대로 쓰는 창"
+L["Atlas or Standard layout; Settings and Guides have their own scale; switches for chat messages and the XP line."] = "Atlas 또는 기본 레이아웃, 설정 창과 가이드 창에 각각 배율, 채팅 메시지와 경험치 줄 스위치."
+L["Every attunement and key for your faction in the guide menu, with a progress bar and %s."] = "가이드 메뉴에서 진영의 모든 입장 조건과 열쇠를 진행 막대로 보고, %s 버튼으로 안내받으세요."
+L["Polestar in your language"] = "내 언어로 보는 Polestar"
+L["Settings > General > Language shows Polestar in another language than the game's."] = "설정 > 일반 > 언어에서 게임과 다른 언어로 Polestar를 볼 수 있습니다."
+L["Fewer folders"] = "줄어든 폴더"
+L["Quit the game fully and start it again: Polestar is 22 folders now, not 45."] = "게임을 완전히 종료한 뒤 다시 시작하세요. Polestar는 이제 45개가 아닌 22개 폴더입니다."
+L["Steps fixed in dozens of zones. Found something off? Type %s."] = "수십 곳의 지역에서 단계를 고쳤습니다. 이상한 점이 있나요? %s 입력."
+L["Profession guides rebuilt"] = "전문 기술 가이드 재구성"
+L["21 guides, 7 of them pairs: simple steps, pick how to get each material, a shopping list, specialisations."] = "가이드 21개, 그중 7개는 짝: 간단한 단계, 재료마다 얻는 방법 선택, 구매 목록, 전문화."
+L["Where to gather"] = "채집 장소"
+L["Spawn points on your map and minimap; the arrow leads into areas safe at your level, or to the water's edge."] = "지도와 미니맵에 생성 지점 표시. 화살표가 레벨에 맞는 안전한 지역이나 물가로 안내합니다."
+L["Take any quests and Polestar orders them and leads you. Type %s; turn it off to go back to your guide."] = "아무 퀘스트나 받으면 Polestar가 순서를 정해 안내합니다. %s 입력. 끄면 가이드로 돌아갑니다."
+L["Dungeons, inside and out"] = "던전 안팎"
+L["Inside, a tracker shows what your quests need and which boss drops it; pick-up guides lead the work outside."] = "던전 안에서는 추적기가 퀘스트에 필요한 것과 그것을 떨어뜨리는 우두머리를 보여 줍니다. 수락 가이드가 바깥 일을 안내합니다."
+L["Dungeon Set 2"] = "던전 세트 2"
+L["A Tier 0.5 guide for every class on both sides, in your class quests: what to buy, where each part drops."] = "양 진영 모든 직업의 티어 0.5 가이드를 직업 퀘스트에 추가: 살 것과 각 부위가 나오는 곳."
+L["Quicker ways there"] = "더 빠른 이동"
+L["The route takes your Hearthstone or class teleport, one click to cast; flight paths kept per character."] = "경로가 귀환석이나 직업 순간이동을 사용하며 한 번 클릭으로 시전합니다. 비행 경로는 캐릭터별로 저장됩니다."
+L["Smoother play"] = "더 부드러운 플레이"
+L["Switching guide tabs takes about half the time; the minimap route line rests while you stand still."] = "가이드 탭 전환 시간이 절반 정도로 줄었습니다. 가만히 있으면 미니맵 경로선이 쉽니다."
+L["Hide quest log notices"] = "퀘스트 목록 알림 숨기기"
+L["Turn off the \"quests aren't part of your route\" line and the guide window's other quest log notices."] = "\"경로에 포함되지 않는 퀘스트\" 줄과 가이드 창의 다른 퀘스트 목록 알림을 끕니다."
+L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."] = "단계, 층, 동굴 입구, 비행 수정. 이상한 점을 찾았나요? %s 입력."
+L["Ground trail (beta)"] = "지면 길잡이 (베타)"
+L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = "가이드의 도보 경로를 따라 지면에 반짝임 표시. 설정 > 안내 > 지면 길잡이에서 켜거나 %s 입력."
+L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "같은 퀘스트 중인 Polestar 사용자를 찾아 클릭 한 번으로 파티. 설정 > 파티 찾기에서 켜야 작동."
+L["Getting there"] = "이동"
+L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = "도보로 갈 수 있는 곳 확대, 걷기보다 빠르면 귀환석과 직업 순간이동 사용, 비행은 가 본 곳만."
+L["Free mode, steadier"] = "더 안정된 자유 모드"
+L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."] = "고른 퀘스트가 맨 앞 유지, 건너뛴 건 계속 건너뜀, 던전 드롭은 입구로 안내, 레벨 60 지원."
+L["Several dungeons, one trip"] = "여러 던전을 한 번에"
+L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."] = "던전 창에서 여러 개를 선택하면 Polestar가 모두의 퀘스트를 수락하고 제출합니다."
+L["End of a guide"] = "가이드 종료"
+L["The window says where you'll stand next and has a Start button for the next guide."] = "다음에 설 위치를 알려 주고 다음 가이드 시작 버튼을 제공합니다."
+L["Your way"] = "내 방식대로"
+L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."] = "버튼 크기, 글자 50%%~150%%, 소리마다 켜고 끄기. 경험치 바를 우클릭해 포함할 퀘스트 선택."
+L["Polestar in Turkish"] = "Polestar 터키어 지원"
+L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."] = "설정 > 구성 > 일반 > 언어에서 Türkçe 선택, 또는 %s 입력 후 %s."
+L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."] = "단계, 층, 동굴 입구, 비행, 제출 수정. 이상한 점은 %s 입력."
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "긴 연계: %d개 퀘스트, %d개 지역, %d개 대륙"
@@ -3907,6 +4994,7 @@ L["New in Forever"] = "Forever 신규"
 -- Maps/RouteLines.lua
 L["Line"] = "선"
 L["Sparkles"] = "반짝임"
+L["Danger: %s"] = "위험: %s"
 
 -- Quests/Timed.lua
 L["%d h"] = "%d시간"
@@ -3990,7 +5078,6 @@ L["This profile is in use. Switch to another one first."] = "이 프로필은 �
 L["This profile string is damaged or incomplete. Copy the whole string again."] = "이 프로필 문자열은 손상되었거나 불완전합니다. 문자열 전체를 다시 복사하십시오."
 L["This profile string holds too much to be a Polestar profile."] = "이 프로필 문자열은 Polestar 프로필이라기에는 내용이 너무 많습니다."
 L["Paste a profile string."] = "프로필 문자열을 붙여 넣으십시오."
-L["This is a guide import string: paste it on the Import page."] = "가이드 가져오기 문자열입니다: 가져오기 페이지에 붙여 넣으십시오."
 L["This is not a Polestar profile string."] = "Polestar 프로필 문자열이 아닙니다."
 L["This profile string needs a newer Polestar."] = "이 프로필 문자열에는 최신 Polestar가 필요합니다."
 L["Nothing to apply: every part of the string is unticked."] = "적용할 것이 없습니다: 문자열의 모든 부분이 선택 해제되어 있습니다."
@@ -4067,6 +5154,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "거리 아래의 예상 시간과 화살표 마지막 줄의 크기(스킨 크기 대비). 스위치로 시간을 표시하거나 숨깁니다."
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "채집 가이드의 생성 위치 표시"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "채집 가이드가 열려 있는 동안 해당 단계의 광맥, 약초, 물고기 떼, 야수의 생성 위치가 표시됩니다: 지역 지도에는 아이콘, 미니맵에는 얇은 고리(현재 있는 곳은 게임의 추적 표시가 고리 안에 보입니다)."
 L["Map pins"] = "지도 핀"
 L["%.1f s"] = "%.1f초"
 L["World map"] = "지도"
@@ -4108,7 +5197,7 @@ L["One breath of the pulse: shorter is faster."] = "맥동 한 번의 길이: �
 L["On the minimap"] = "미니맵에서"
 L["The opacity of the soft tint over the places mobs and objects spawn, on the world map and the minimap, their outlines with it. The swatch gives every area one colour."] = "몹과 사물이 등장하는 곳에 덧입히는 옅은 색의 불투명도(지도와 미니맵, 윤곽선 포함). 색상 견본으로 모든 지역을 한 가지 색으로 정합니다."
 L["Spawn spots"] = "등장 지점"
-L["Small marks on the world map where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "대상이 함께 등장하는 곳을 세계 지도에 표시하는 작은 표식으로, 툴팁에 각각 번호가 붙습니다. 클릭하면 다음에 그곳을 찾습니다."
+L["Small marks on zone maps where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "대상이 함께 등장하는 곳을 지역 지도에 표시하는 작은 표식으로, 툴팁에 각각 번호가 붙습니다. 클릭하면 다음에 그곳을 찾습니다."
 L["Moving dots from you to the target on both maps while route lines are off; the slider is their size. They wear the arrow's colour; their opacity is in the cog."] = "경로선이 꺼져 있을 때 두 지도에서 나에게서 목표까지 움직이는 점. 슬라이더는 점 크기입니다. 화살표 색을 쓰며, 불투명도는 톱니바퀴에 있습니다."
 L["The trail's dots on both maps."] = "두 지도의 경로 점."
 L["The numbered pins on the world map and the minimap. Bigger pins also grow past the usual limit on screen. Their rim colour is in the cog."] = "지도와 미니맵의 번호 핀. 핀을 키우면 화면상의 일반 한도를 넘어 커집니다. 테두리 색은 톱니바퀴에 있습니다."
@@ -4139,18 +5228,18 @@ L["Smaller, fainter pins that leave the map to the map."] = "지도가 잘 보�
 L["Colour per step"] = "단계별 색"
 L["Each step ahead in its own colour, none fainter, so the route reads at a glance."] = "이후 단계마다 각자의 색을 쓰고 흐리게 하지 않아 경로를 한눈에 읽을 수 있습니다."
 L["Icons and target"] = "아이콘과 목표"
--- L["Spawn markers"] = ""
--- L["Spawn markers for your quests"] = ""
--- L["A skull on the world map and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = ""
--- L["Off: the spawn markers show on the world map only."] = ""
--- L["Legend on the world map"] = ""
--- L["Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on."] = ""
--- L["Only the current step's quests"] = ""
--- L["Marks only the quests the guide step you're on works on, not your whole quest log. With no guide running, the whole log shows."] = ""
--- L["Quest colours"] = ""
--- L["The colours quests are given, in quest-log order: the skull's colour. The first quest keeps the skull's own colours."] = ""
--- L["Mob colours"] = ""
--- L["The colours of the rings that tell a quest's mobs apart. A quest with one mob has no ring."] = ""
+L["Spawn markers"] = "생성 위치 표시"
+L["Spawn markers for your quests"] = "내 퀘스트의 생성 위치 표시"
+L["A skull on zone maps and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = "내 퀘스트에 필요한 몹이 생성되는 모든 곳에 지역 지도와 미니맵 해골을 표시합니다. 퀘스트마다 색 하나, 몹마다 고리 하나이며, 줍거나 사용하는 것은 줍기 가방으로 표시됩니다. 크기와 불투명도는 아이콘 탭에 있습니다."
+L["Off: the spawn markers show on zone maps only."] = "끄기: 생성 위치 표시는 지역 지도에만 나타납니다."
+L["Legend on the world map"] = "지도 범례"
+L["Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on."] = "표시된 지도의 퀘스트와 몹을 나열합니다. 줄에 마우스를 올리면 해당 표시가 강조되고, 클릭하면 끄거나 켭니다."
+L["Only the current step's quests"] = "현재 단계의 퀘스트만"
+L["Marks only the quests the guide step you're on works on, not your whole quest log. With no guide running, the whole log shows."] = "퀘스트 목록 전체가 아니라 현재 가이드 단계가 진행하는 퀘스트만 표시합니다. 진행 중인 가이드가 없으면 목록 전체가 표시됩니다."
+L["Quest colours"] = "퀘스트 색상"
+L["The colours quests are given, in quest-log order: the skull's colour. The first quest keeps the skull's own colours."] = "퀘스트 목록 순서대로 퀘스트에 주어지는 색상, 곧 해골의 색입니다. 첫 번째 퀘스트는 해골 본래의 색을 유지합니다."
+L["Mob colours"] = "몹 색상"
+L["The colours of the rings that tell a quest's mobs apart. A quest with one mob has no ring."] = "한 퀘스트의 몹을 구분하는 고리의 색상입니다. 몹이 하나인 퀘스트에는 고리가 없습니다."
 
 -- Maps/RouteOptions.lua
 L["Theme"] = "테마"
@@ -4201,6 +5290,8 @@ L["Boats"] = "배"
 L["Zeppelins"] = "비행선"
 L["Trams & lifts"] = "지하철 및 승강기"
 L["Sparkle subtlety"] = "반짝임 은은함"
+L["Danger lines"] = "위험 선"
+L["On the world map and the minimap, draw the straight way through the other faction's town that a walk goes round as a red dotted line with a cross at its middle, and on the world map name it: \"Danger: Southshore\". It only shows it: the route and the arrow stay as they are. Needs route lines."] = "지도와 미니맵에서 걷는 경로가 돌아가는 상대 진영 마을을 가로지르는 직선을 가운데에 X 표시가 있는 빨간 점선으로 그리고, 지도에는 이름을 붙입니다: \"위험: 사우스쇼어\". 표시만 할 뿐 경로와 화살표는 그대로입니다. 경로선이 필요합니다."
 
 -- QoL/ButtonsOptions.lua
 L["Out of combat"] = "전투 외"
@@ -4277,8 +5368,10 @@ L["Bigger buttons with bigger names and key bindings."] = "더 큰 버튼, 더 �
 L["The buttons side by side, their names below them."] = "버튼을 나란히 놓고 이름은 아래에."
 L["Quiet"] = "조용히"
 L["Half seen out of combat, no glow and no background plate."] = "전투 외에는 반투명, 빛과 배경 받침 없음."
-L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표 아래 이동 버튼, 떠 있는 버튼과 미니맵 버튼."
 L["The floating button's size. The switch beside it shows it: a small Polestar button you can put anywhere on the screen. Click to hide or show Polestar, right-click for a menu, drag to move it."] = "떠 있는 버튼 크기. 옆의 스위치로 표시합니다: 화면 어디에나 둘 수 있는 작은 Polestar 버튼입니다. 클릭하면 Polestar를 숨기거나 표시하고, 오른쪽 클릭하면 메뉴, 끌면 이동합니다."
+L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표의 이동 버튼, 떠 있는 버튼, 미니맵 버튼."
+L["Dock to window"] = "창에 고정"
+L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."] = "버튼이 가이드 창 아래쪽에 한 줄로 놓이며 창과 함께 이동합니다. 창이 숨겨져 있으면 마지막으로 놓은 위치에 떠 있습니다."
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "%s(으)로 가져왔으며 지금 사용 중입니다."
@@ -4370,10 +5463,10 @@ L["%d changes"] = "변경 %d개"
 L["Same as yours"] = "내 설정과 같음"
 L["Nothing here differs from yours."] = "여기서는 내 설정과 다른 것이 없습니다."
 L["The positions were made on another screen or UI scale, so Window positions starts unticked: tick it to take them anyway."] = "위치가 다른 화면이나 UI 크기에서 만들어져 창 위치는 선택되지 않은 상태로 시작합니다: 그래도 가져오려면 선택하십시오."
--- L["Start from"] = ""
--- L["Your current settings"] = ""
--- L["Defaults"] = ""
--- L["Your current settings: the new profile is a copy of the one in use, window positions, skin and all. Defaults: every setting at its default."] = ""
+L["Start from"] = "시작 기준"
+L["Your current settings"] = "현재 설정"
+L["Defaults"] = "기본값"
+L["Your current settings: the new profile is a copy of the one in use, window positions, skin and all. Defaults: every setting at its default."] = "현재 설정: 새 프로필은 사용 중인 프로필을 창 위치, 스킨까지 모두 복사합니다. 기본값: 모든 설정이 기본값입니다."
 
 -- UI/Looks/Theme.lua
 L["Turn in %s"] = "%s 제출"
@@ -4561,41 +5654,61 @@ L["Stonefield Farm"] = "스톤필드 농장"
 L["Jasperlode Mine"] = "석영 광산"
 L["A dim line where the guide passes over quests: open it to see each one and why, with a way to bring it back. Grind steps say what else is worth doing, and a line offers to clean up quests that aren't part of your route."] = "가이드가 퀘스트를 건너뛰는 곳에 흐린 줄을 표시합니다. 열면 각 퀘스트와 이유, 되돌리는 방법을 봅니다. 사냥 단계에서는 할 만한 다른 일을 알려 주고, 경로에 없는 퀘스트를 정리하자는 줄도 표시합니다."
 L["The size of the guide window's text, apart from its scale and the rest of Polestar's text (Theme > Text). The class quest card keeps that general size. Changes at once. Right-click to reset."] = "창 배율 및 나머지 Polestar 글자(테마 > 글자)와 별개인 가이드 창 글자 크기. 직업 퀘스트 카드는 일반 크기를 따릅니다. 즉시 바뀝니다. 오른쪽 클릭하면 초기화."
--- L["Northshire Abbey"] = ""
--- L["Echo Ridge Mine"] = ""
--- L["Northshire Vineyards"] = ""
--- L["Brother Paxton"] = ""
--- L["Goldshire"] = ""
--- L["Tab style"] = ""
--- L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout."] = ""
--- L["Above the step bar"] = ""
--- L["Title menu"] = ""
--- L["On the top edge"] = ""
--- L["Down the left side"] = ""
--- L["Default (%s)"] = ""
--- L["A button in the step bar that opens every step of the guide in one list. The step number and the guide menu open it too."] = ""
--- L["Steps before"] = ""
--- L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."] = ""
--- L["Journey style"] = ""
--- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, in Presets."] = ""
--- L["Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."] = ""
--- L["Under the step"] = ""
--- L["Under the window"] = ""
--- L["Under the window, folded"] = ""
--- L["On the timeline"] = ""
--- L["In the foot"] = ""
--- L["Window height"] = ""
--- L["Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen."] = ""
--- L["Fixed"] = ""
--- L["Follows the step"] = ""
--- L["Height"] = ""
--- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = ""
--- L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."] = ""
--- L["Under the last goal"] = ""
--- L["On the window's edge"] = ""
--- L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = ""
--- L["XP line"] = ""
--- L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = ""
+L["Northshire Abbey"] = "노스샤이어 수도원"
+L["Echo Ridge Mine"] = "메아리 광산"
+L["Northshire Vineyards"] = "노스샤이어 포도밭"
+L["Brother Paxton"] = "수사 팩스턴"
+L["Goldshire"] = "골드샤이어"
+L["Tab style"] = "탭 스타일"
+L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout."] = "열린 가이드의 탭을 표시하는 방식: 단계 막대 위의 띠, 가이드 제목의 메뉴, 창 위쪽 가장자리의 작은 탭, 또는 왼쪽의 세로 열. 기본값은 레이아웃을 따릅니다."
+L["Above the step bar"] = "단계 막대 위"
+L["Title menu"] = "제목 메뉴"
+L["On the top edge"] = "위쪽 가장자리"
+L["Down the left side"] = "왼쪽 세로"
+L["Default (%s)"] = "기본값 (%s)"
+L["Steps before"] = "이전 단계"
+L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."] = "이 단계 위에 표시할 이전 단계 수입니다. 완료했거나 건너뛴 단계가 하나씩 흐린 줄로 표시되며, 0이면 끕니다. 하나를 클릭하면 그 단계로 돌아갑니다."
+L["Journey style"] = "여정 스타일"
+L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, in Presets."] = "Polestar 레이아웃은 여정을 단계 아래에 그립니다. 프리셋에서 Atlas처럼 여정 스타일이 더 많은 레이아웃을 고르십시오."
+L["Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."] = "이동 중 이동 경로를 표시할 위치: 단계 아래, 창 아래 카드, 현재 구간으로 접기, 타임라인의 노드, 또는 창 하단의 칩."
+L["Under the step"] = "단계 아래"
+L["Under the window"] = "창 아래"
+L["Under the window, folded"] = "창 아래, 접기"
+L["On the timeline"] = "타임라인"
+L["In the foot"] = "하단"
+L["Window height"] = "창 높이"
+L["Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen."] = "고정: 창은 항상 아래 높이입니다. 다른 창처럼 손잡이를 끌어 크기를 바꿉니다. 단계 따르기: 그 높이까지 단계에 맞춰 커집니다. 자동: 화면의 빈 공간을 모두 차지합니다."
+L["Fixed"] = "고정"
+L["Follows the step"] = "단계 따르기"
+L["Height"] = "높이"
+L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."] = "고정 높이일 때: 마지막 목표 바로 아래, 그 너머의 빈 공간(위로 늘리기일 때는 목표 위), 또는 창 가장자리."
+L["Under the last goal"] = "마지막 목표 아래"
+L["On the window's edge"] = "창 가장자리"
+L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = "경로 밖에서 아직 완료하거나 제출해야 하는 퀘스트를 단계 아래에 줄로 표시합니다: 가이드 업데이트로 지나쳐 버린 퀘스트와, 앞으로의 어떤 가이드도 제출하지 않는 완료된 퀘스트입니다. 꺼도 가이드 창 메뉴의 완료한 퀘스트 제출에 완료된 퀘스트가 계속 나열됩니다."
+L["XP line"] = "경험치 줄"
+L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "단계 아래 줄: 시간당 경험치, 레벨업까지 시간과 내 속도. 휴식 강화는 별도 줄을 유지합니다."
+L["Quest log notices"] = "퀘스트 목록 알림"
+L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "퀘스트 목록에 관한 줄: 경로에 없는 퀘스트(단계에서, 그리고 가이드를 마쳤을 때)와 앞으로 어느 가이드도 받지 않는 완료한 퀘스트. 끄면 가이드 창 메뉴에 퀘스트 목록 정리와 완료한 퀘스트 제출이 그대로 있습니다."
+L["The game's looks keep their own bar."] = "게임 기본 외형은 자체 막대를 유지합니다."
+L["A button in the step bar that opens every step of the guide in one list. Off, the guide menu has it; the step number opens it too."] = "단계 막대에 가이드의 모든 단계를 한 목록으로 여는 버튼. 끄면 가이드 메뉴에 있으며, 단계 번호로도 열 수 있습니다."
+L["The search button in the step bar. Off, the guide menu has it."] = "단계 막대의 검색 버튼. 끄면 가이드 메뉴에 있습니다."
+L["The Nearby services button in the step bar. Off, the guide menu has it."] = "단계 막대의 주변 편의 시설 버튼. 끄면 가이드 메뉴에 있습니다."
+L["A Settings button in the step bar. Off, the guide menu has it."] = "단계 막대의 설정 버튼. 끄면 가이드 메뉴에 있습니다."
+L["A Quick settings button in the step bar. Off, the guide menu has it."] = "단계 막대의 빠른 설정 버튼. 끄면 가이드 메뉴에 있습니다."
+L["A Hand in button in the step bar. Off, the guide menu has it."] = "단계 막대의 제출 버튼. 끄면 가이드 메뉴에 있습니다."
+L["A Choose guide button in the step bar. Off, the guide menu has it."] = "단계 막대의 가이드 선택 버튼. 끄면 가이드 메뉴에 있습니다."
+L["Fold finished goals"] = "완료한 목표 접기"
+L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."] = "Polestar 레이아웃은 완료한 목표를 항상 한 줄로 접습니다. 목표를 유지하려면 프리셋에서 Atlas 같은 레이아웃을 고르십시오."
+L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."] = "완료한 목표가 제자리에 남지 않고 간략 모드처럼 \"N개 완료\" 한 줄로 접힙니다."
+L["Count dungeon quests"] = "던전 퀘스트 세기"
+L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = "던전 퀘스트와 그 던전으로 이어지는 퀘스트는 경로에 포함되지 않은 퀘스트로 셉니다. 끄면 해당 줄과 목록에서 빠지고, 나중에 던전을 돌 때를 위해 남겨 둡니다."
+L["Drop chance on goals"] = "목표에 획득 확률 표시"
+L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."] = "퀘스트 아이템을 모으는 목표는 그 아래 줄에 아이템의 드롭 확률을 보여줍니다: \"Found all over this area: 39 spots · drops 20%\"."
+L["Drop chance %s"] = "드롭 확률 %s"
+L["drops %s"] = "드롭 확률 %s"
+L["Cards"] = "카드"
+L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."] = "Polestar 레이아웃은 알림을 창 안에 표시합니다. 프리셋에서 Atlas처럼 카드가 있는 레이아웃을 고르세요."
+L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = "창 주위 카드(선택, 여기 있는 김에, 가는 길에, 알림)의 위치: 창 위 또는 창 아래."
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "알림 줄"
@@ -4653,12 +5766,10 @@ L["Move the alerts (or their line) on the screen in unlock mode, as /polestar un
 L["Banner"] = "배너"
 L["Stays after"] = "도착 후 표시"
 L["Flash taskbar"] = "작업 표시줄 깜박임"
-L["Chime"] = "알림음"
 L["Shine"] = "광채"
 L["Note"] = "안내 줄"
 L["Full"] = "전체"
 L["The whole card, a smaller one with no trip or note, or none: the quest's accept is then a row like any other. Full turns compact with the window."] = "카드 전체, 경로와 안내 줄이 없는 작은 카드, 또는 없음: 없으면 퀘스트 수락은 다른 줄과 같은 한 줄이 됩니다. 전체는 창이 간략해지면 함께 간략해집니다."
-L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "직업 연계 퀘스트 카드나 사전 알림이 처음 표시될 때 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
 L["Where the card goes: on the guide window's top edge (under the window when the screen has no room above), under its bottom edge (over it when there is no room below), or on a spot of its own that you move with Move frames."] = "카드 위치: 가이드 창 위쪽 가장자리(위에 공간이 없으면 창 아래), 아래쪽 가장자리 아래(아래에 공간이 없으면 그 위), 또는 프레임 이동으로 옮기는 별도 위치."
 L["Above the window"] = "창 위"
 L["Below the window"] = "창 아래"
@@ -4674,10 +5785,15 @@ L["The rare alert, the transport banner and While you're here line up one under 
 L["Alerts"] = "알림"
 L["Transport"] = "교통수단"
 L["Transport sound"] = "교통수단 소리"
-L["Class quest chime"] = "직업 퀘스트 알림음"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "희귀 알림, 교통수단 배너, 사전 알림 카드, 직업 퀘스트 카드: 크기, 모양, 움직임, 소리, 표시 시간."
+L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."] = "픽셀 단위 및 화면 비율로 표시합니다. 숫자를 클릭해 픽셀을 입력하거나 창 모서리의 손잡이를 끌어 조절하세요. 자동 상태에서 변경하면 고정으로 바뀝니다. 창 전체가 이 크기 안에 유지되며, 긴 단계는 스크롤됩니다."
+L["Card chime"] = "카드 알림음"
 
 -- UI/Looks/Trackers.lua
+L["Dungeon tracker"] = "던전 추적기"
+L["Only what's left"] = "남은 것만"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "Polestar 글자 크기 대비 던전 이름과 제목의 크기."
+L["dungeon tracker"] = "던전 추적기"
 L["Aelindra"] = "아엘린드라"
 L["The Defias Brotherhood"] = "데피아즈단"
 L["Brogan"] = "브로건"
@@ -4730,6 +5846,11 @@ L["The size of the guide's level beside the mark; its outline: the cog."] = "표
 L["Every tracker smaller, the flight timer without its bar."] = "모든 추적기를 작게, 비행 타이머는 막대 없이."
 L["Every tracker bigger, its text with it."] = "모든 추적기를 글자와 함께 크게."
 L["The time left (with %s while it is an estimate), how far along the flight is, or both."] = "남은 시간(추정치일 때는 %s 표시), 비행 진행 정도, 또는 둘 다."
+L["Inside a dungeon or raid where you hold its quests: what is left for them and what to loot. It docks into the guide window when that is shown."] = "퀘스트를 가진 던전이나 공격대 안에서: 남은 목표와 획득할 아이템을 보여 줍니다. 가이드 창이 표시되어 있으면 그 안에 붙습니다."
+L["Only the objectives still open."] = "아직 완료하지 않은 임무만."
+L["Its style sets it: choose Theme to change it."] = "스타일에 따라 정해집니다. 바꾸려면 테마를 선택하세요."
+L["Solid"] = "불투명"
+L["Theme: the %s as the theme draws it, at the Background and Border below. Transparent: no background or border, its text outlined. Solid: a background at full opacity and a border."] = "테마: 아래 배경과 테두리 설정에 따라 테마가 그리는 대로 %s을(를) 표시합니다. 투명: 배경과 테두리 없이 글자에 외곽선을 넣습니다. 불투명: 완전히 불투명한 배경과 테두리."
 
 -- UI/Movers.lua
 L["%d, %d"] = "%d, %d"
@@ -4792,14 +5913,18 @@ L["%d frames moved since you unlocked. Discard puts them back where they stood."
 -- UI/GuideFrameMenu.lua
 L["Quick settings"] = "빠른 설정"
 L["Open tabs (%d)"] = "열린 탭 (%d)"
+L["Reset everything"] = "전체 초기화"
+L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "이 가이드의 모든 체크, 건너뛴 단계, 저장된 단계를 지웁니다. 마지막 퀘스트 진행 이전의 것도 포함합니다. 가이드는 받을 수 있는 첫 퀘스트부터 시작합니다."
 
 -- UI/QuickSettings.lua
-L["Auto-accept"] = "자동 수락"
 L["Accepts the guide's quests when you talk to their givers."] = "퀘스트 제공자와 대화하면 가이드 퀘스트를 수락합니다."
-L["Auto turn-in"] = "자동 제출"
 L["Hands in the guide's quests when you talk to their NPCs."] = "NPC와 대화하면 가이드 퀘스트를 제출합니다."
 L["The way to the goal on the world map and the minimap."] = "지도와 미니맵에 표시되는 목표까지의 길."
 L["All settings…"] = "모든 설정…"
+L["Auto-accept guide quests"] = "가이드 퀘스트 자동 수락"
+L["Auto turn-in guide quests"] = "가이드 퀘스트 자동 제출"
+L["Party line in compact mode"] = "간단히 모드의 파티 줄"
+L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "간단히 모드에서 파티 줄이 단계 아래에 계속 표시됩니다. 끄면 파티원이 그 단계를 진행 중일 때만 표시됩니다."
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 설정은 전투가 끝나면 열립니다."
@@ -4812,10 +5937,10 @@ L["Hearth and travel"] = "귀환석과 이동"
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "희귀, 이동, 지역"
 L["Zones and coordinates"] = "지역과 좌표"
--- L["Flight arcade"] = ""
--- L["Game on flights"] = ""
--- L["None: don't offer a game"] = ""
--- L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time."] = ""
+L["Flight arcade"] = "비행 아케이드"
+L["Game on flights"] = "비행 중 게임"
+L["None: don't offer a game"] = "없음: 게임 제안 안 함"
+L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "남은 비행 시간이 1분 이상이면 Polestar가 기다리는 동안 할 게임을 제안합니다: petllama의 Freedoom Arcade(Freedoom 세 레벨, Freedoom Arcade 애드온이 설치되어 있으면 게임 전체), RikyZ90의 3매치 게임 Sky Jewels, beemerwt의 Tetris. 비행 타이머 아래 카드에서 고른 게임을 실행합니다. 착륙 10초 전에 게임이 저장되고 일시 정지된 뒤 닫힙니다. /polestar arcade, /polestar jewels, /polestar tetris로 언제든 열 수 있습니다. 게임의 게임패드 인터페이스를 켜면 게임패드로 할 수 있는 Tetris만 제안합니다. Freedoom Arcade와 Sky Jewels는 키보드와 마우스가 필요합니다. 이때는 슬래시 명령어가 꺼져 있으므로 가이드 창의 메뉴나 '명령어 실행' 입력창에서 Tetris를 여세요."
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "모든 던전과 같게"
@@ -4827,12 +5952,12 @@ L["When a level-up opens a dungeon's quests to this character, a card on the gui
 L["On"] = "켬"
 L["Every setting here at its default."] = "이곳의 모든 설정이 기본값입니다."
 L["A look in one click: it sets the settings it names and puts the others of these looks back to their defaults. Right-click goes back to the defaults."] = "한 번의 클릭으로 바꾸는 모양: 표시된 설정을 바꾸고, 이 모양들의 나머지 설정은 기본값으로 되돌립니다. 오른쪽 클릭하면 기본값으로 돌아갑니다."
--- L["The layout %s could not be chosen: %s."] = ""
--- L["Alpha: /reload after picking it."] = ""
--- L["Beta: /reload after picking it."] = ""
--- L["Any issues: @%s in a bug report or on Discord."] = ""
--- L["Before %s (%s)"] = ""
--- L["Your setup as it was saved: a click puts back every window setting it holds."] = ""
+L["The layout %s could not be chosen: %s."] = "%s 레이아웃을 선택할 수 없습니다: %s."
+L["Alpha: /reload after picking it."] = "알파: 선택한 뒤 /reload 하십시오."
+L["Beta: /reload after picking it."] = "베타: 선택한 뒤 /reload 하십시오."
+L["Any issues: @%s in a bug report or on Discord."] = "문제가 있으면: 버그 제보나 Discord에서 @%s."
+L["Before %s (%s)"] = "%s 이전 (%s)"
+L["Your setup as it was saved: a click puts back every window setting it holds."] = "저장된 그대로의 내 설정: 클릭하면 여기에 담긴 모든 창 설정을 되돌립니다."
 
 -- Theme/SkinApi.lua
 L["The skin %s (from %s) could not be added: %s. Polestar's own look stands in."] = "스킨 %s(%s 제공)을(를) 추가할 수 없습니다: %s. Polestar 기본 모양을 대신 씁니다."
@@ -4872,10 +5997,6 @@ L["See all %d results"] = "결과 %d개 모두 보기"
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "오른쪽 클릭: 퀘스트 목록에서 보기, 또는 이 근처에서는 나중에 (두 번: 이 지역 동안)."
 
 -- UI/GuideFrameBanner.lua
-L["Kept in your log: %s"] = "퀘스트 목록에 남겨 둠: %s"
-L["If you run it later, the dungeon's page has a hand-in guide for them."] = "나중에 던전을 진행하면, 던전 페이지에 제출 가이드가 있습니다."
-L["%s next: start looking for a group."] = "다음은 %s: 파티를 찾기 시작하십시오."
-L["%s in %d steps: start looking for a group."] = "%s까지 %d단계: 파티를 찾기 시작하십시오."
 L["Dungeon on your way: %s, for a group of five."] = "가는 길의 던전: %s, 5인 파티용."
 L["The guide picks up 1 quest for it and runs it in about %d steps."] = "가이드가 이 던전의 퀘스트 1개를 받고, 약 %d단계 뒤에 들어갑니다."
 L["The guide picks up %d quests for it and runs it in about %d steps."] = "가이드가 이 던전의 퀘스트 %d개를 받고, 약 %d단계 뒤에 들어갑니다."
@@ -4895,13 +6016,14 @@ L["Report to Danitha (Garen Largo, the Undercity), then A Paladin's Steed (Danit
 L["%s (level %d)"] = "%s (%d레벨)"
 L["%s takes these once you reach their level: %s"] = "%s에서 레벨에 도달하면 받습니다: %s"
 L["Waiting for your level, taken where a later guide passes the giver: %s"] = "레벨 대기 중, 이후 가이드가 퀘스트 제공자를 지날 때 받음: %s"
--- L["Looking ahead."] = ""
--- L["Looking back."] = ""
--- L["On the way to your map point (%s)."] = ""
--- L["Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests."] = ""
--- L["You are past this class quest's levels."] = ""
--- L["Escort: %s"] = ""
--- L["Do it"] = ""
+L["Looking ahead."] = "앞을 보는 중."
+L["Looking back."] = "뒤를 보는 중."
+L["On the way to your map point (%s)."] = "지도 지점으로 가는 길 (%s)."
+L["You are past this class quest's levels."] = "이 직업 퀘스트의 레벨을 넘어섰습니다."
+L["Escort: %s"] = "호위: %s"
+L["Do it"] = "하기"
+L["Nearest first"] = "가까운 순"
+L["Most XP a minute first"] = "분당 경험치 많은 순"
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "%s 키를 눌러 다시 시작하거나 가이드 창을 여십시오."
@@ -4910,7 +6032,6 @@ L["Open the guide window to resume."] = "가이드 창을 열어 다시 시작�
 L["Type /polestar resume, or open the guide window."] = "/polestar resume을 입력하거나 가이드 창을 여십시오."
 L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."] = "Polestar가 일시 정지되었습니다: 화살표와 가이드 창이 물러납니다. 던전에서 살아서 나오면 자동으로 다시 시작합니다."
 L["Polestar is paused"] = "Polestar 일시 정지됨"
-L["Paused for two hours without a dungeon: Polestar resumed."] = "던전 없이 2시간 동안 일시 정지되어 Polestar가 다시 시작했습니다."
 L["Polestar resumed: the guide window is back."] = "Polestar가 다시 시작했습니다: 가이드 창이 돌아왔습니다."
 L["Polestar resumed."] = "Polestar가 다시 시작했습니다."
 L["Polestar resumed: you are back out of the dungeon."] = "Polestar가 다시 시작했습니다: 던전에서 나왔습니다."
@@ -4920,6 +6041,11 @@ L["Polestar is already paused."] = "Polestar가 이미 일시 정지되어 있�
 L["Usage: /polestar pause [on | off]"] = "사용법: /polestar pause [on | off]"
 L["Pause the guide: the arrow and the guide window step aside, and it resumes by itself when you leave the dungeon alive (on, off)"] = "가이드 일시 정지: 화살표와 가이드 창이 물러나며, 던전에서 살아서 나오면 자동으로 다시 시작합니다 (on, off)"
 L["Resume a paused guide"] = "일시 정지된 가이드 다시 시작"
+L["1 hour"] = "1시간"
+L["2 hours"] = "2시간"
+L["4 hours"] = "4시간"
+L["8 hours"] = "8시간"
+L["Paused for %s without a dungeon: Polestar resumed."] = "던전 없이 %s 동안 일시 정지됨: Polestar를 다시 시작했습니다."
 
 -- UI/StepList.lua
 L["Skipped for you"] = "자동으로 건너뜀"
@@ -4965,53 +6091,20 @@ L["MATERIALS FOR %s"] = "%s 재료"
 L["%s held"] = "%s개 보유"
 L["Tracking is on"] = "추적 켜짐"
 L["Tracking is on: your minimap shows the ones that are up."] = "추적 켜짐: 미니맵에 지금 있는 것이 표시됩니다."
+L["Auctionator estimate: %s"] = "Auctionator 예상가: %s"
+L["%s (%d still unpriced)"] = "%s (%d개 아직 가격 없음)"
+L["The auction house is unavailable to Self-Found characters."] = "자수성가 캐릭터는 경매장을 이용할 수 없습니다."
+L["No cached price"] = "저장된 가격 없음"
+L["No cached prices for the remaining quest items."] = "남은 퀘스트 아이템의 저장된 가격이 없습니다."
+L["Partial estimate for remaining quest items: %s"] = "남은 퀘스트 아이템의 부분 예상가: %s"
+L["Estimated total for remaining quest items: %s"] = "남은 퀘스트 아이템의 예상 합계: %s"
+L["Auction House busy, try again"] = "경매장이 바쁩니다. 다시 시도하세요"
+L["Wait…"] = "잠시만요…"
+L["Materials: about %s"] = "재료: 약 %s"
+L["Materials: about %s for %d of %d (others not priced yet)"] = "재료: %3$d개 중 %2$d개에 약 %1$s (나머지는 아직 가격 미확인)"
+L["Shopping list (%d)"] = "구매 목록 (%d)"
 
 -- UI/Materials.lua
-L["Your choice"] = "직접 선택"
-L["Only from the Auction House"] = "경매장에서만"
-L["Not sold at the Auction House"] = "경매장에서 팔지 않음"
-L["Needs %s %d"] = "%s %d 필요"
-L["Drops from level %d"] = "레벨 %d부터 드롭"
-L["You're past its levels"] = "해당 레벨대를 지났습니다"
-L["Buy all"] = "모두 구매"
-L["Gather all"] = "모두 채집"
-L["Mobs of level %d-%d"] = "레벨 %d-%d 몹"
-L["You gather it"] = "직접 채집"
-L["Mix gathers them all: your level and professions can."] = "혼합은 모두 채집합니다: 레벨과 전문 기술로 가능합니다."
-L["Mix buys them all: your level and professions gather none of them yet."] = "혼합은 모두 구매합니다: 아직 레벨과 전문 기술로 채집할 수 있는 것이 없습니다."
-L["Mix gathers %s and buys %s."] = "혼합은 %s을(를) 채집하고 %s을(를) 구매합니다."
-L["Buying it all: about %s."] = "모두 구매하면: 약 %s."
-L["MATERIALS"] = "재료"
-L["How do you want to get them?"] = "재료를 어떻게 얻으시겠습니까?"
-L["The rest of the guide takes %s."] = "가이드의 나머지 부분에 %s이(가) 필요합니다."
-L["Mix"] = "혼합"
-L["Gather"] = "채집"
-L["Gather materials"] = "재료 채집"
-L["Buy materials"] = "재료 구매"
-L["Mix: choose per material"] = "혼합: 재료별 선택"
-L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "상인 물품(실, 염료, 유리병)은 어떤 방식에서도 상인 단계로 남습니다."
-L["%s still to get"] = "%s개 더 필요"
-L["You have them all"] = "모두 있습니다"
-L["Auctionator has the shopping list \"%s\"."] = "쇼핑 목록 \"%s\"이(가) 이제 Auctionator에 있습니다."
-L["You gather every material you can. One that takes a profession you don't have is bought."] = "채집할 수 있는 재료는 모두 채집합니다. 없는 전문 기술이 필요한 재료는 구매합니다."
-L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "경매장에서 파는 재료는 모두 구매합니다. 쇼핑 목록은 경매장 옆에 열립니다."
-L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "혼합은 레벨과 전문 기술로 가능한 것은 채집하고 나머지는 구매합니다. 재료마다 방법을 고를 수 있으며, 오른쪽 클릭하면 혼합의 방법으로 돌아갑니다."
-L["Materials: %s"] = "재료: %s"
-L["Materials"] = "재료"
-L["This range"] = "이 구간"
-L["Rest of the guide"] = "가이드의 나머지"
-L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "전문 기술 가이드를 열어 재료를 얻는 방법을 고르십시오: 채집, 구매 또는 혼합."
-L["No Auction House for self-found characters: you gather every material."] = "자수성가 캐릭터는 경매장을 이용할 수 없습니다: 모든 재료를 채집합니다."
-L["your skill %d"] = "내 숙련도 %d"
-L["Nothing left to get from your skill on."] = "현재 숙련도부터는 더 필요한 것이 없습니다."
-L["Nothing to buy."] = "구매할 것이 없습니다."
-L["No prices yet: a search at the Auction House prices what it finds."] = "아직 가격이 없습니다: 경매장에서 검색하면 찾은 것의 가격이 매겨집니다."
-L["Buying: about %s"] = "구매: 약 %s"
-L["(%d without a price yet)"] = "(%d개는 아직 가격 없음)"
-L["You have %s"] = "보유 금액: %s"
-L["Send to Auctionator"] = "Auctionator로 보내기"
-L["Copy list"] = "목록 복사"
-L["Show how the profession guide gets its materials"] = "전문 기술 가이드가 재료를 얻는 방법 보기"
 L["Open %s"] = "%s 열기"
 
 -- Core/ProfileStrings.lua
@@ -5039,6 +6132,7 @@ L["Moved"] = "이동됨"
 L["Not moved"] = "이동 안 함"
 L["From the look"] = "모양에 따름"
 L["Nothing to apply: the parts ticked are the same as yours."] = "적용할 것이 없습니다: 선택한 항목이 내 설정과 같습니다."
+L["This is a guide import string: paste it under Settings, Community guides, Import a guide."] = "가이드 가져오기용 문자열입니다. 설정, 커뮤니티 가이드, 가이드 가져오기에 붙여넣으세요."
 
 -- Maps/Arcade.lua
 L["Freedoom Arcade can't open: its folder Polestar_Arcade is missing or turned off."] = "Freedoom Arcade를 열 수 없습니다: Polestar_Arcade 폴더가 없거나 꺼져 있습니다."
@@ -5052,25 +6146,26 @@ L["Landing in 10 seconds"] = "10초 후 착륙"
 L["Freedoom Arcade is saved and paused."] = "Freedoom Arcade를 저장하고 일시 정지했습니다."
 L["Close Freedoom Arcade to get your keys back."] = "키를 다시 쓰려면 Freedoom Arcade를 닫으세요."
 L["Landed. Freedoom Arcade is saved and paused: type %s to continue."] = "착륙했습니다. Freedoom Arcade를 저장하고 일시 정지했습니다. 계속하려면 %s 명령을 입력하세요."
--- L["Freedoom Arcade"] = ""
--- L["Sky Jewels"] = ""
--- L["Sky Jewels by RikyZ90"] = ""
--- L["Play Sky Jewels"] = ""
--- L["Sky Jewels can't open: its folder Polestar_Arcade is missing or turned off."] = ""
--- L["Sky Jewels opens after the fight."] = ""
--- L["Sky Jewels is saved and paused for the fight: type %s to continue."] = ""
--- L["Sky Jewels is saved and paused."] = ""
--- L["Landed. Sky Jewels is saved and paused: type %s to continue."] = ""
--- L["Play a game while you fly?"] = ""
--- L["Close the game that is open before you start another."] = ""
--- L["Tetris"] = ""
--- L["Tetris by beemerwt"] = ""
--- L["Play Tetris"] = ""
--- L["Tetris can't open: its folder Polestar_Arcade is missing or turned off."] = ""
--- L["Tetris opens after the fight."] = ""
--- L["Tetris is saved and paused for the fight: type %s to continue."] = ""
--- L["Tetris is saved and paused."] = ""
--- L["Landed. Tetris is saved and paused: type %s to continue."] = ""
+L["Freedoom Arcade"] = "Freedoom Arcade"
+L["Sky Jewels"] = "Sky Jewels"
+L["Sky Jewels by RikyZ90"] = "RikyZ90의 Sky Jewels"
+L["Play Sky Jewels"] = "Sky Jewels 플레이"
+L["Sky Jewels can't open: its folder Polestar_Arcade is missing or turned off."] = "Sky Jewels를 열 수 없습니다: Polestar_Arcade 폴더가 없거나 꺼져 있습니다."
+L["Sky Jewels opens after the fight."] = "Sky Jewels는 전투 후에 열립니다."
+L["Sky Jewels is saved and paused for the fight: type %s to continue."] = "전투 때문에 Sky Jewels를 저장하고 일시 정지했습니다: 계속하려면 %s 입력."
+L["Sky Jewels is saved and paused."] = "Sky Jewels를 저장하고 일시 정지했습니다."
+L["Landed. Sky Jewels is saved and paused: type %s to continue."] = "착륙했습니다. Sky Jewels를 저장하고 일시 정지했습니다: 계속하려면 %s 입력."
+L["Play a game while you fly?"] = "비행하는 동안 게임을 할까요?"
+L["Close the game that is open before you start another."] = "다른 게임을 시작하기 전에 열려 있는 게임을 닫으십시오."
+L["Tetris"] = "Tetris"
+L["Tetris by beemerwt"] = "beemerwt의 Tetris"
+L["Play Tetris"] = "Tetris 플레이"
+L["Tetris can't open: its folder Polestar_Arcade is missing or turned off."] = "Tetris를 열 수 없습니다: Polestar_Arcade 폴더가 없거나 꺼져 있습니다."
+L["Tetris opens after the fight."] = "Tetris는 전투 후에 열립니다."
+L["Tetris is saved and paused for the fight: type %s to continue."] = "전투 때문에 Tetris를 저장하고 일시 정지했습니다: 계속하려면 %s 입력."
+L["Tetris is saved and paused."] = "Tetris를 저장하고 일시 정지했습니다."
+L["Landed. Tetris is saved and paused: type %s to continue."] = "착륙했습니다. Tetris를 저장하고 일시 정지했습니다: 계속하려면 %s 입력."
+L["%s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays."] = "%s은(는) 키보드와 마우스가 필요합니다. 게임의 게임패드 인터페이스에서는 Tetris만 플레이할 수 있습니다."
 
 -- QoL/QuestXP.lua
 L["+1 level"] = "+1 레벨"
@@ -5091,17 +6186,20 @@ L["The perf probe has not run yet: type /polestar perf to start it."] = "성능 
 L["Perf probe: measurements cleared."] = "성능 측정: 측정값을 지웠습니다."
 L["/polestar perf: on, off, report or reset"] = "/polestar perf: on, off, report 또는 reset"
 L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"] = "게임이 끊기는 원인 찾기: Polestar 자체 작업 시간 측정 (on, off, report, reset)"
+L["Polestar login times"] = "Polestar 접속 시간"
+L["/polestar perf login: what this login or /reload cost Polestar"] = "/polestar perf login: 이번 접속 또는 /reload에 Polestar가 쓴 시간"
 
 -- UI/GuideFramePlayNext.lua
--- L["Play next"] = ""
--- L["Start"] = ""
--- L["Other guides"] = ""
--- L["Review %d skipped"] = ""
--- L["Next in your route · your level %d"] = ""
--- L["Next in your route"] = ""
+L["Play next"] = "다음 플레이"
+L["Start"] = "시작"
+L["Other guides"] = "다른 가이드"
+L["Review %d skipped"] = "건너뛴 %d개 검토"
+L["Next in your route · your level %d"] = "경로의 다음 · 내 레벨 %d"
+L["Next in your route"] = "경로의 다음"
+L["A later guide"] = "이후 가이드"
 
 -- UI/GuideFrameWindow.lua
--- L["The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window."] = ""
+L["The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window."] = "가이드 창은 던전과 전장에서 숨겨집니다. %s 설정 > 가이드 창에서 바꿀 수 있습니다."
 
 -- UI/Kit.lua
 L["ON"] = "켬"
@@ -5112,7 +6210,6 @@ L["%d changed"] = "%d개 변경됨"
 L["What Polestar does for you while you level: suggestions, quests, rewards, buttons, rares."] = "레벨업하는 동안 Polestar가 해 주는 일: 제안, 퀘스트, 보상, 버튼, 희귀 몬스터."
 L["The arrow, its routes, and what Polestar draws on the world map and the minimap."] = "화살표와 경로, 그리고 Polestar가 세계 지도와 미니맵에 그리는 것."
 L["The theme every Polestar window wears, the action buttons, the alert cards and the trackers."] = "모든 Polestar 창의 테마, 행동 버튼, 알림 카드, 추적기."
-L["Profiles, other addons, community guides and gamepad."] = "프로필, 다른 애드온, 커뮤니티 가이드, 게임패드."
 L["Pinned"] = "고정됨"
 L["Pinned, not available here: %d"] = "고정됨, 여기서 사용할 수 없음: %d"
 L["Pin a setting with the flag on its row."] = "행의 깃발로 설정을 고정하세요."
@@ -5132,114 +6229,845 @@ L["Unpin from the sidebar"] = "사이드바에서 고정 해제"
 L["Pin to the sidebar"] = "사이드바에 고정"
 L["The sidebar holds eight pinned settings: unpin one first."] = "사이드바에는 설정을 8개까지 고정할 수 있습니다: 먼저 하나를 해제하세요."
 L["Reset this page…"] = "이 페이지 초기화…"
+L["%d left out"] = "%d개 제외됨"
+L["Right-click to choose which quests count"] = "오른쪽 클릭해 포함할 퀘스트 선택"
+L["Quests that count on the XP bar"] = "경험치 바에 포함할 퀘스트"
 L["Reset all settings…"] = "모든 설정 초기화…"
 L["Reload to finish?"] = "다시 불러와 마칠까요?"
 L["Some guide window and look changes only show in full after a reload. Recommended."] = "가이드 창과 외형의 일부 변경 사항은 UI를 다시 불러와야 완전히 보입니다. 권장합니다."
 L["New settings page"] = "새 설정 페이지"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "설정을 그룹으로 나누고 탭, 필터, 행 옆의 미리 보기를 갖춘 미리 보기입니다. 설정은 같습니다. 끄면 현재 페이지로 돌아갑니다."
--- L["New settings in this group"] = ""
+L["New settings in this group"] = "이 그룹의 새 설정"
+L["Add-ons"] = "애드온"
+L["Other addons, community guides and the recorder."] = "다른 애드온, 커뮤니티 가이드, 기록기."
+L["The settings window's text: it multiplies Polestar's general text size."] = "설정 창의 글자: Polestar의 기본 글자 크기에 곱해집니다."
+L["Language, sounds, profiles and gamepad."] = "언어, 소리, 프로필, 게임패드."
 
 -- UI/Essentials.lua
 L["Most used"] = "자주 쓰는 설정"
 
 -- Core/Locale.lua
--- L["Language: %s. Change it with /polestar language <name>, one of: %s."] = ""
--- L["No language '%s'. Choose one of: %s."] = ""
--- L["Language: %s, from the next /reload."] = ""
--- L["Choose Polestar's language (game, enUS, deDE...), from the next /reload"] = ""
+L["Language: %s. Change it with /polestar language <name>, one of: %s."] = "언어: %s. /polestar language <이름>으로 바꿀 수 있으며, 다음 중 하나입니다: %s."
+L["No language '%s'. Choose one of: %s."] = "'%s' 언어가 없습니다. 다음 중에서 고르십시오: %s."
+L["Language: %s, from the next /reload."] = "언어: %s, 다음 /reload부터."
+L["Choose Polestar's language (game, enUS, deDE...), from the next /reload"] = "Polestar 언어 선택 (game, enUS, deDE...), 다음 /reload부터"
 
 -- Maps/MobMarkers.lua
--- L["Polestar rings"] = ""
--- L["Vivid"] = ""
--- L["Colour-blind safe"] = ""
--- L["Light & night"] = ""
--- L["Polestar pastels"] = ""
--- L["Gives %s"] = ""
--- L["Drops %s"] = ""
--- L["Quest spawns (preview)"] = ""
--- L["Quest spawns"] = ""
--- L["Spawn markers: preview on. Open the world map on a zone."] = ""
--- L["Spawn markers: preview off, your quest log again."] = ""
--- L["Spawn markers are off: Settings, Map pins, Spawn markers."] = ""
--- L["Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn."] = ""
--- L["Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)"] = ""
+L["Polestar rings"] = "Polestar 고리"
+L["Vivid"] = "선명"
+L["Colour-blind safe"] = "색각 이상 친화"
+L["Light & night"] = "밝음 & 밤"
+L["Polestar pastels"] = "Polestar 파스텔"
+L["Gives %s"] = "%s 제공"
+L["Drops %s"] = "%s 떨어뜨림"
+L["Quest spawns (preview)"] = "퀘스트 생성 위치 (미리보기)"
+L["Quest spawns"] = "퀘스트 생성 위치"
+L["Spawn markers: preview on. Open the world map on a zone."] = "생성 위치 표시: 미리보기 켜짐. 지역에서 지도를 여십시오."
+L["Spawn markers: preview off, your quest log again."] = "생성 위치 표시: 미리보기 꺼짐, 다시 내 퀘스트 목록."
+L["Spawn markers are off: Settings, Map pins, Spawn markers."] = "생성 위치 표시가 꺼져 있습니다: 설정, 지도 핀, 생성 위치 표시."
+L["Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn."] = "생성 위치 표시: 퀘스트 %1$d개, 월드 좌표 생성 위치 %2$d개, 지도 %4$d개에 지역 표시 %3$d개 (%6$s 지도에 %5$d개), 그려진 표시 %7$d개."
+L["Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)"] = "내 퀘스트의 생성 위치 표시: 여기서 찾은 것 (미리보기: 이 지역 퀘스트 20개)"
 
 -- games/skyjewels/SkyJewels.lua
--- L["Nightbloom Glade"] = ""
--- L["Sunstone Canyon"] = ""
--- L["Frostglass Peaks"] = ""
--- L["Emberforge"] = ""
--- L["Stormspire Isles"] = ""
--- L["Astral Sanctum"] = ""
--- L["Row sweep"] = ""
--- L["Column sweep"] = ""
--- L["Burst"] = ""
--- L["Level %d / %d"] = ""
--- L["Objectives complete"] = ""
--- L["Moves left: %d"] = ""
--- L["Collect %d / %d"] = ""
--- L["Bonuses fired: %d / %d"] = ""
--- L["Out of moves"] = ""
--- L["Congratulations!\nAll %d levels complete!\nThanks for playing!"] = ""
--- L["Level %d complete!"] = ""
--- L["Play again"] = ""
--- L["Next level"] = ""
--- L["Retry level"] = ""
--- L["Line up at least three matching relics."] = ""
--- L["%s activated!"] = ""
--- L["%s created. Swap the marked relic to activate it."] = ""
--- L["Cascade x%d   +%d"] = ""
--- L["No moves left on the board. Relics reshuffled."] = ""
--- L["Sky Jewels paused for combat. Type %s to continue."] = ""
--- L["Swap adjacent relics to line up three."] = ""
--- L["Sound off"] = ""
--- L["Sound on"] = ""
--- L["Score"] = ""
--- L["4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it."] = ""
+L["Nightbloom Glade"] = "밤꽃 숲속 빈터"
+L["Sunstone Canyon"] = "태양석 협곡"
+L["Frostglass Peaks"] = "서리유리 봉우리"
+L["Emberforge"] = "잉걸불 대장간"
+L["Stormspire Isles"] = "폭풍첨탑 군도"
+L["Astral Sanctum"] = "별의 성소"
+L["Row sweep"] = "가로줄 쓸기"
+L["Column sweep"] = "세로줄 쓸기"
+L["Burst"] = "폭발"
+L["Level %d / %d"] = "레벨 %d / %d"
+L["Objectives complete"] = "목표 달성"
+L["Moves left: %d"] = "남은 이동: %d"
+L["Collect %d / %d"] = "모으기 %d / %d"
+L["Bonuses fired: %d / %d"] = "발동한 보너스: %d / %d"
+L["Out of moves"] = "이동 없음"
+L["Congratulations!\nAll %d levels complete!\nThanks for playing!"] = "축하합니다!\n%d개 레벨을 모두 완료했습니다!\n플레이해 주셔서 감사합니다!"
+L["Level %d complete!"] = "레벨 %d 완료!"
+L["Play again"] = "다시 하기"
+L["Next level"] = "다음 레벨"
+L["Retry level"] = "레벨 다시 하기"
+L["Line up at least three matching relics."] = "같은 유물을 세 개 이상 나란히 맞추십시오."
+L["%s activated!"] = "%s 발동!"
+L["%s created. Swap the marked relic to activate it."] = "%s 생성. 표시된 유물을 바꿔 발동하십시오."
+L["Cascade x%d   +%d"] = "연쇄 x%d   +%d"
+L["No moves left on the board. Relics reshuffled."] = "판에 남은 이동이 없습니다. 유물을 다시 섞었습니다."
+L["Sky Jewels paused for combat. Type %s to continue."] = "전투로 Sky Jewels 일시 정지. 계속하려면 %s 입력."
+L["Swap adjacent relics to line up three."] = "이웃한 유물을 바꿔 셋을 나란히 맞추십시오."
+L["Sound off"] = "소리 끔"
+L["Sound on"] = "소리 켬"
+L["Score"] = "점수"
+L["4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it."] = "4개 한 줄: 쓸기\n5개, T 또는 L: 폭발\n보너스를 바꾸면 발동합니다."
 
 -- games/tetris/Window.lua
--- L["Score %d\nLines %d\nLevel %d\nBest %d"] = ""
--- L["Game over — New game"] = ""
--- L["Paused — press P or Start"] = ""
--- L["New game"] = ""
--- L["Resume"] = ""
--- L["Polestar Tetris"] = ""
--- L["Hold"] = ""
--- L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = ""
--- L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = ""
+L["Score %d\nLines %d\nLevel %d\nBest %d"] = "점수 %d\n줄 %d\n레벨 %d\n최고 %d"
+L["Game over — New game"] = "게임 오버 — 새 게임"
+L["Paused — press P or Start"] = "일시 정지 — P 또는 Start"
+L["New game"] = "새 게임"
+L["Resume"] = "계속"
+L["Polestar Tetris"] = "Polestar Tetris"
+L["Hold"] = "홀드"
+L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = "화살표 이동\nX/Z 회전  |  C 홀드\nSpace 하드 드롭\nP 일시 정지  |  N 새 게임"
+L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = "방향 패드 이동\nA/B 회전  |  Y 홀드\nX 하드 드롭  |  Start 일시 정지"
+L["RB close"] = "RB 닫기"
 
 -- UI/TabStyles/TabStyles.lua
 L["Open guides"] = "열린 가이드"
 L["%d of %d"] = "%d / %d"
 
 -- UI/Attunements.lua
--- L["Finish %s"] = ""
--- L["Pick up %s from %s"] = ""
--- L["Pick up %s"] = ""
--- L["Every step, on the dungeon's page"] = ""
--- L["Opens %s"] = ""
--- L["%d of %d steps"] = ""
--- L["Attunements"] = ""
--- L["What lets you into each raid and opens a dungeon's doors, and how far you are"] = ""
--- L["No attunement or key is known for your faction."] = ""
+L["Finish %s"] = "%s 완료"
+L["Pick up %s from %s"] = "%2$s에게서 %1$s 받기"
+L["Pick up %s"] = "%s 받기"
+L["Every step, on the dungeon's page"] = "모든 단계, 던전 페이지에서"
+L["%d of %d steps"] = "%2$d단계 중 %1$d단계"
+L["Attunements"] = "입장 조건"
+L["What lets you into each raid and opens a dungeon's doors, and how far you are"] = "각 공격대에 들어가고 던전의 문을 여는 데 필요한 것과 진행 상황"
+L["No attunement or key is known for your faction."] = "내 진영에 알려진 입장 조건이나 열쇠가 없습니다."
 
 -- UI/LayoutCard.lua
--- L["Before Atlas (%s)"] = ""
--- L["New in 0.4.3: the Atlas layout"] = ""
--- L["Try it on your own guide window: each button switches it now, as often as you like."] = ""
--- L["Tabs are off in Settings > Guide window > Parts."] = ""
--- L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets."] = ""
--- L["The guide window is hidden: open it to see each choice on your guide."] = ""
--- L["Atlas layout and tab styles by %s"] = ""
--- L["Keep this"] = ""
--- L["(your current)"] = ""
+L["Before Atlas (%s)"] = "Atlas 이전 (%s)"
+L["New in 0.4.3: the Atlas layout"] = "0.4.3 새 기능: Atlas 레이아웃"
+L["Try it on your own guide window: each button switches it now, as often as you like."] = "내 가이드 창에서 바로 시험해 보십시오: 버튼마다 즉시 바뀌며, 몇 번이든 됩니다."
+L["Tabs are off in Settings > Guide window > Parts."] = "탭은 설정 > 가이드 창 > 구성 요소에서 꺼져 있습니다."
+L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets."] = "현재 설정이 저장되었습니다. 설정 > 가이드 창 > 프리셋에서 언제든 되돌릴 수 있습니다."
+L["The guide window is hidden: open it to see each choice on your guide."] = "가이드 창이 숨겨져 있습니다: 창을 열면 각 선택을 가이드에서 볼 수 있습니다."
+L["Atlas layout and tab styles by %s"] = "Atlas 레이아웃과 탭 스타일: %s"
+L["Keep this"] = "이것으로 유지"
+L["(your current)"] = "(현재 사용 중)"
 
 -- Quests/KeptFor.lua
--- L["kept for %s"] = ""
--- L["kept"] = ""
--- L["Kept for %s: the route hands it in there."] = ""
+L["kept for %s"] = "%s용으로 보관"
+L["kept"] = "보관"
+L["Kept for %s: the route hands it in there."] = "%s용으로 보관: 경로가 그곳에서 제출합니다."
+
+-- Handins.lua
+
+-- UI/CommandBox.lua
+L["Run a command"] = "명령어 실행"
+L["Type help to see every command."] = "help를 입력하면 모든 명령어를 볼 수 있습니다."
+L["Commands: %s"] = "명령어: %s"
+L["Type a command, such as next, options or way 52 40, and press Enter. Escape or B closes."] = "next, options, way 52 40 같은 명령어를 입력하고 Enter를 누르세요. Esc 또는 B로 닫습니다."
+
+-- Lookup/Handins.lua
+L["No quests in your log are ready to hand in."] = "퀘스트 목록에 제출할 준비가 된 퀘스트가 없습니다."
+L["Wait until combat ends to load the quest data."] = "퀘스트 데이터를 불러오려면 전투가 끝날 때까지 기다리세요."
+L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "퀘스트 제출 가이드를 불러오지 못했습니다. Polestar_FreeMode 애드온이 설치되어 켜져 있는지 확인하세요."
+L["None of these has a known place to hand it in."] = "이 중 제출 장소가 알려진 퀘스트가 없습니다."
+L["This quest is not ready to hand in."] = "이 퀘스트는 아직 제출할 준비가 되지 않았습니다."
+
+-- Lookup/Free.lua
+L["Free mode starts after combat."] = "자유 모드는 전투가 끝난 뒤 시작합니다."
+L["Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off."] = "자유 모드를 시작할 수 없습니다: Polestar_FreeMode 폴더나 Codex가 없거나 꺼져 있습니다."
+L["Free mode"] = "자유 모드"
+L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."] = "내 퀘스트를 나에게 맞게 계획합니다: 원하는 퀘스트를 받으면 Polestar가 순서를 정하고 화살표가 안내합니다."
+L["The best trip first: XP for the walk, quests started and stops shared."] = "가장 좋은 동선 먼저: 이동 대비 경험치, 시작한 퀘스트, 함께 들르는 곳."
+L["The most XP for each minute of walking and work first."] = "이동과 작업 1분당 경험치가 가장 많은 것 먼저."
+L["The quest you reach soonest first, its neighbours after it."] = "가장 빨리 닿는 퀘스트 먼저, 그다음 근처 퀘스트."
+L["Best rewards first"] = "보상 우선"
+L["The best trip first: rewards for the walk, quests started and stops shared."] = "가장 효율적인 이동 우선: 이동 대비 보상, 시작하는 퀘스트, 겹치는 경유지."
+L["The best rewards (gold, reputation, gear upgrades) for each minute of walking and work first."] = "이동과 진행 시간 1분당 가장 좋은 보상(골드, 평판, 장비 향상)을 우선합니다."
+L["Free mode: follow your own quests (on, off, balanced, nearest, xp, rewards)"] = "자유 모드: 직접 고른 퀘스트 따라가기 (on, off, balanced, nearest, xp, rewards)"
+
+-- UI/QuestLinks.lua
+L["Start quest guide"] = "퀘스트 가이드 시작"
+L["Click to show quest guide actions."] = "클릭하면 퀘스트 가이드 동작을 보여 줍니다."
+L["Find a group for this quest"] = "이 퀘스트를 위한 파티 찾기"
+
+-- Handins.lua
+L["Travel time to this hand-in is unknown. Its location is still shown."] = "이 제출 장소까지의 이동 시간을 알 수 없습니다. 위치는 계속 표시됩니다."
+L["Hand-ins without a known location"] = "위치를 모르는 제출 퀘스트"
+L["Refining the travel order. Travel times are estimates."] = "이동 순서를 다듬는 중입니다. 이동 시간은 추정치입니다."
+L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "이동 추정이 완전하지 않습니다. 가능한 추정치와 대략적인 거리로 순서를 정합니다."
+L["Waiting for your quest log."] = "퀘스트 목록을 기다리는 중입니다."
+L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "퀘스트 제출 가이드를 불러오지 못했습니다. Polestar_Codex 애드온이 설치되어 켜져 있는지 확인하세요."
+L["Use %s where you stand, then hand the quest in."] = "지금 서 있는 곳에서 %s을(를) 사용한 뒤 퀘스트를 제출하세요."
+
+-- Free.lua
+L["Low drop rate: %s"] = "낮은 획득 확률: %s"
+L["1 quest for your level: %s gives it."] = "레벨에 맞는 퀘스트 1개: %s이(가) 줍니다."
+L["%d quests for your level, all here."] = "레벨에 맞는 퀘스트 %d개, 모두 여기 있습니다."
+L["%d quests for your level, %d of them here."] = "레벨에 맞는 퀘스트 %d개, 그중 %d개가 여기 있습니다."
+L["Quests for your level"] = "레벨에 맞는 퀘스트"
+L["About %s XP a minute"] = "분당 약 %s 경험치"
+L["Order: nearest first"] = "순서: 가까운 순"
+L["Order: most XP a minute first"] = "순서: 분당 경험치 많은 순"
+L["Bring back left-out quests (%d)"] = "제외한 퀘스트 되돌리기 (%d)"
+L["Unpin"] = "고정 해제"
+L["Pin to the top"] = "맨 위에 고정"
+L["Free mode takes this quest first, whatever the order."] = "순서와 상관없이 자유 모드가 이 퀘스트를 먼저 합니다."
+L["Leave out of Free mode"] = "자유 모드에서 제외"
+L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."] = "자유 모드에서 이 퀘스트를 더 이상 보여 주지 않습니다. 메뉴의 '제외한 퀘스트 되돌리기'로 다시 보여 줍니다."
+L["pinned"] = "고정됨"
+L["%d hand-ins at one stop"] = "한 곳에서 제출 %d개"
+L["%d of your quests here"] = "여기에 내 퀘스트 %d개"
+L["hand-in on the way"] = "가는 길에 제출"
+L["started"] = "시작함"
+L["nearest"] = "가장 가까움"
+L["most XP for the trip"] = "이동 대비 경험치 최고"
+L["kept while you walk"] = "이동 중 유지"
+L["Why %s first: %s"] = "%s 먼저인 이유: %s"
+L["Order: balanced"] = "순서: 균형"
+L["ready to hand in"] = "제출 준비됨"
+L["Why first: %s"] = "먼저인 이유: %s"
+L["Free mode settings"] = "자유 모드 설정"
+L["Your quests in Free mode's order, which quest first and the quests left out."] = "자유 모드 순서의 내 퀘스트, 어떤 퀘스트부터, 제외한 퀘스트."
+L["Turn on Free mode"] = "자유 모드 켜기"
+L["Turn off Free mode"] = "자유 모드 끄기"
+L["Takes you back to %s"] = "%s(으)로 돌아갑니다"
+L["Leaves you with no guide open: pick one under Guides."] = "열린 가이드가 없게 됩니다: 가이드에서 하나를 고르세요."
+L["Needs a group"] = "파티 필요"
+L["A gear upgrade among its rewards"] = "보상에 장비 향상 아이템 있음"
+L["+%s rep"] = "평판 +%s"
+L["+%s reputation with %s"] = "%2$s 평판 +%1$s"
+L["What its rewards sell for"] = "보상 판매 가격"
+L["Reward not known yet"] = "아직 알 수 없는 보상"
+L["No gold, reputation or gear upgrade"] = "골드, 평판, 장비 향상 없음"
+L["best rewards for the trip"] = "이동 대비 최고의 보상"
+L["Order: best rewards first"] = "순서: 좋은 보상 먼저"
+L["in your party too"] = "파티원도 진행 중"
+L["waits for a group"] = "파티 필요"
+
+-- Page.lua
+L["Hand in finished quests"] = "완료한 퀘스트 제출"
+L["The shortest trip through the hand-ins of every finished quest in your log, in a guide of its own."] = "퀘스트 목록의 완료한 모든 퀘스트의 제출 장소를 도는 가장 짧은 경로를 별도의 가이드로 안내합니다."
+L["Leave out a zone"] = "지역 제외"
+L["Leave out group quests"] = "그룹 퀘스트 제외"
+L["Quests that take a group: an elite, a boss or an instance."] = "그룹이 필요한 퀘스트: 정예, 우두머리 또는 던전."
+L["In Free mode. Click to leave it out."] = "자유 모드에 포함됨. 클릭하면 제외합니다."
+L["Bring back"] = "되돌리기"
+L["Leave out"] = "제외"
+L["Your quests"] = "내 퀘스트"
+L["Quest your own way"] = "나만의 방식으로 퀘스트"
+L["Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another."] = "원하는 퀘스트를 받으세요. 자유 모드가 똑똑한 순서로 정리하고 화살표가 하나씩 안내합니다."
+L["Any quest, anywhere: Free mode follows your quest log, not a guide."] = "어떤 퀘스트든, 어디서든: 자유 모드는 가이드가 아니라 퀘스트 목록을 따릅니다."
+L["The best trip for the walk, planned again whenever your log changes."] = "이동에 가장 좋은 동선, 퀘스트 목록이 바뀔 때마다 다시 계획합니다."
+L["The arrow leads"] = "화살표가 안내합니다"
+L["To each objective and hand-in in turn, as in any guide."] = "가이드처럼 각 임무와 제출 장소로 차례대로 안내합니다."
+L["Main page"] = "메인 페이지"
+L["Free mode is off · the order it would take"] = "자유 모드 꺼짐 · 자유 모드가 따를 순서"
+L["Left out"] = "제외됨"
+L["Every quest of a zone at once. Bring one back from Left out."] = "한 지역의 모든 퀘스트를 한 번에. 제외됨에서 하나씩 되돌릴 수 있습니다."
+L["Ready"] = "준비됨"
+L["About %s, 1 stop"] = "약 %s, 1곳"
+L["About %s, %d stops"] = "약 %s, %d곳"
+L["Hand in to %s"] = "%s에게 제출"
+L["About Free mode"] = "자유 모드 소개"
+L["Free mode is on"] = "자유 모드 켜짐"
+
+-- UI/FreeMode.lua
+L["Your own quests, planned for you."] = "내 퀘스트를 나에게 맞게 계획합니다."
+
+-- Layouts/Atlas/Atlas.lua
+L["Get ahead, if possible"] = "가능하면 미리 진행"
+L["Still open from steps you have passed"] = "지나온 단계에서 아직 남은 것"
+L["View"] = "보기"
+L["Training due"] = "훈련 필요"
+L["New spells at your class trainer"] = "직업 상급자에게서 새 주문 배우기"
+L["Optional objectives during this step"] = "이 단계 중 선택 임무"
+L["Class quest"] = "직업 퀘스트"
+L["Atlas settings"] = "Atlas 설정"
+L["Place"] = "위치"
+L["Where the cards stand: above the guide window or below it."] = "카드 위치: 가이드 창 위 또는 아래."
+L["Step card spacing"] = "단계 카드 간격"
+L["Above the title"] = "제목 위"
+L["Out of compact mode: the room over the step's title."] = "간략 모드가 아닐 때: 단계 제목 위 여백."
+L["Under the title"] = "제목 아래"
+L["Out of compact mode: the room between the title and the line under it."] = "간략 모드가 아닐 때: 제목과 그 아래 줄 사이 여백."
+L["Above the tip"] = "팁 위"
+L["Out of compact mode: the room over the step's tip."] = "간략 모드가 아닐 때: 단계 팁 위 여백."
+L["Tip padding"] = "팁 안쪽 여백"
+L["Out of compact mode: the room round the tip's text."] = "간략 모드가 아닐 때: 팁 글자 주변 여백."
+L["XP row height"] = "경험치 줄 높이"
+L["Out of compact mode: the XP row's height."] = "간략 모드가 아닐 때: 경험치 줄 높이."
+
+-- Hero.lua
+L["Activate Free mode"] = "자유 모드 활성화"
+L["Free mode would start with %s"] = "자유 모드는 %s부터 시작합니다"
+L["Then %s and %d more"] = "다음: %s 외 %d개"
+L["Then %s"] = "다음: %s"
+L["Free mode is leading you to %s"] = "자유 모드가 %s(으)로 안내하는 중"
+L["Turn it off any time, here or from the guide window's menu."] = "여기나 가이드 창 메뉴에서 언제든 끌 수 있습니다."
+
+-- About.lua
+L["How Free mode works"] = "자유 모드 작동 방식"
+L["Pick up anything"] = "무엇이든 수락"
+L["Polestar orders it"] = "Polestar가 순서를 정합니다"
+L["Hand in on the way"] = "가는 길에 제출"
+L["Finished quests become stops on the trip: you hand them in as you pass."] = "완료한 퀘스트는 경로의 정류장이 됩니다: 지나가며 제출하세요."
+L["Off your guide's route"] = "가이드 경로를 벗어났을 때"
+L["Quests your guide doesn't have, or a zone it skips: Free mode takes them all."] = "가이드에 없는 퀘스트나 가이드가 건너뛰는 지역: 자유 모드가 모두 챙깁니다."
+L["Questing with friends"] = "친구와 퀘스트할 때"
+L["Take what the group takes, and the arrow leads you through all of it."] = "파티가 받는 퀘스트를 받으면 화살표가 전부 안내합니다."
+L["Doing your own thing"] = "마음대로 하고 싶을 때"
+L["No route to keep to: pick up what looks fun and Polestar finds the way."] = "따라야 할 경로가 없습니다: 끌리는 퀘스트를 받으면 Polestar가 길을 찾습니다."
+L["When to use it"] = "이럴 때 쓰세요"
+L["Back to your guide"] = "가이드로 돌아가기"
+L["Turn Free mode off on its Main page or from the guide window's menu: the arrow goes back to the guide you had open, where you left it."] = "메인 페이지나 가이드 창 메뉴에서 자유 모드를 끄세요: 화살표가 열어 둔 가이드의 멈춘 곳으로 돌아갑니다."
+
+-- UI/GuideFrameTabs.lua
+L["Move up"] = "위로 이동"
+L["Move down"] = "아래로 이동"
+
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "레벨 %d: %d레벨에 다시 오세요"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "아직 필요한 열쇠나 연동을 위한 가이드로, 입구에서 끝납니다."
+L["Review"] = "확인"
+L["Left out: you skipped them"] = "제외됨: 직접 건너뜀"
+L["This chain continues in another run"] = "이 연계 퀘스트는 다음 던전 진행에서 이어집니다"
+L["Pick it up for my next run"] = "다음 진행을 위해 받아 두기"
+L["Take it from %s now."] = "지금 %s에게서 받으세요."
+L["Take it here now."] = "지금 여기서 받으세요."
+L["I'm done with this chain"] = "이 연계 퀘스트는 끝냈습니다"
+L["I'm done with this dungeon"] = "이 던전은 끝냈습니다"
+L["You can bring it back in the pick-up guide."] = "퀘스트 받기 가이드에서 다시 되돌릴 수 있습니다."
+
+-- UI/DungeonTracker.lua
+L["All %d quests ready to turn in: hand them in after the run"] = "퀘스트 %d개 모두 제출 가능: 던전을 마친 뒤 제출하세요"
+L["Its quest is ready to turn in: hand it in after the run"] = "퀘스트 제출 가능: 던전을 마친 뒤 제출하세요"
+L["Loot %s"] = "%s 획득"
+L["Quests here"] = "이곳의 퀘스트"
+L["from %s: it starts a quest"] = "%s에게서: 퀘스트를 시작합니다"
+L["Loot now"] = "지금 획득"
+L["%s · quests"] = "%s · 퀘스트"
+
+-- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "낚시 %d부터 낚시터가 열립니다"
+L["%d made"] = "%d개 제작"
+L["%d ready"] = "%d개 준비"
+L["%s a turn-in"] = "납품당 %s"
+L["about %d to go"] = "약 %d 남음"
+L["Learn %s first"] = "먼저 %s 배우기"
+L["Orange: every craft gives a point"] = "주황색: 제작할 때마다 1점"
+L["Yellow: most crafts give a point"] = "노란색: 대부분의 제작에서 1점"
+L["Green: few crafts give a point"] = "초록색: 일부 제작에서만 1점"
+L["Craft %s"] = "%s 제작"
+L["Get %s"] = "%s 구하기"
+L["Mine %s"] = "%s 채광"
+L["Gather %s"] = "%s 채집"
+L["Gather and mine"] = "채집 및 채광"
+L["%s, %s and %d more"] = "%s, %s 외 %d개"
+L["Skin %s"] = "%s 무두질"
+L["Pick one way"] = "방법 하나를 고르세요"
+L["All bought"] = "모두 구매함"
+L["%d to buy"] = "%d개 구매 필요"
+L["Step %s"] = "단계 %s"
+L["needs level %d"] = "레벨 %d 필요"
+L["about %s at your last search"] = "마지막 검색 기준 약 %s"
+L["%s more"] = "%s개 더"
+L["%s more, about %s at your last search"] = "%s개 더, 마지막 검색 기준 약 %s"
+L["Buy it at the Auction House"] = "경매장에서 구매"
+L["Buy it from %s"] = "%s에게서 구매"
+L["Buy it from a vendor"] = "상인에게서 구매"
+L["Buy list"] = "구매 목록"
+L["Buy the whole list"] = "목록 전체 구매"
+L["Disenchant green armour"] = "녹색 방어구 마력 추출"
+L["Farm it"] = "직접 파밍"
+L["Fish it"] = "낚시로 얻기"
+L["Make it"] = "직접 제작"
+L["Mine it"] = "채광으로 얻기"
+L["Not learned yet"] = "아직 배우지 않음"
+L["Gather it"] = "약초 채집으로 얻기"
+L["Requires Level %d-%d"] = "요구 레벨 %d-%d"
+L["Shopping list"] = "쇼핑 목록"
+L["about %d an hour"] = "시간당 약 %d"
+L["about %d min for the rest"] = "나머지 약 %d분"
+L["%s reached"] = "%s 달성"
+L["%s to %s"] = "%s → %s"
+L["%s to %s  \194\183  about %d turn-ins"] = "%s → %s  \194\183  약 %d회 납품"
+L["+%d each"] = "매번 +%d"
+L["+%d once"] = "1회 +%d"
+L["+%d reputation"] = "평판 +%d"
+L["More reputation"] = "추가 평판"
+L["Next turn-in: %d more %s"] = "다음 납품: %d개 더 %s"
+L["Open list"] = "목록 열기"
+L["Repeatable"] = "반복 가능"
+L["Turn in %d now"] = "지금 %d회 납품"
+L["once"] = "1회"
+L["repeats"] = "반복"
+L["%d more"] = "%d개 더"
+L["%d / %d"] = "%d / %d"
+L["Kill and skin it"] = "처치 후 무두질로 얻기"
+L["safe from %d"] = "%d레벨부터 안전"
+L["you're here"] = "현재 위치"
+L["%s is picked clean for now"] = "%s: 당분간 약초가 없습니다"
+L["%s is hunted out for now"] = "%s: 당분간 야수가 없습니다"
+L["%s is mined out for now"] = "%s: 당분간 광맥이 없습니다"
+L["Try %s next"] = "다음 추천: %s"
+L["Best"] = "최적"
+L["Near %s, %s, is picked clean for now"] = "%2$s, %1$s 근처: 당분간 약초가 없습니다"
+L["Near %s, %s, is hunted out for now"] = "%2$s, %1$s 근처: 당분간 야수가 없습니다"
+L["Near %s, %s, is mined out for now"] = "%2$s, %1$s 근처: 당분간 광맥이 없습니다"
+L["Try near %s, %s, next"] = "다음 추천: %2$s, %1$s 근처"
+L["Disenchant greens you have"] = "가진 고급 아이템 마력 추출"
+L["Buy cheap greens at the Auction House"] = "경매장에서 저렴한 녹색 아이템 구매"
+L["%d in your bags"] = "가방에 %d개"
+L["None in your bags"] = "가방에 없음"
+L["Your item button and step key disenchant the first one."] = "아이템 버튼과 단계 키로 첫 번째 아이템을 마력 추출합니다."
+L["Guide me leads the arrow to the nearest auctioneer."] = "안내 받기를 누르면 화살표가 가장 가까운 경매인을 가리킵니다."
+L["Click to skip the step."] = "클릭하면 단계를 건너뜁니다."
+L["Next · click its icon on your screen"] = "다음 · 화면에서 아이콘을 클릭하세요"
+L["%s, level %d-%d"] = "%s, 레벨 %d-%d"
+L["%s, level %d"] = "%s, 레벨 %d"
+L["%d beasts, level %d-%d"] = "야수 %d마리, 레벨 %d-%d"
+L["%d beasts, level %d"] = "야수 %d마리, 레벨 %d"
+L["%d beasts"] = "야수 %d마리"
+L["%d herbs"] = "약초 %d개"
+L["%d pools"] = "물고기 떼 %d개"
+L["%d veins"] = "광맥 %d개"
+L["%d herbs and veins"] = "약초 및 광맥 %d개"
+L["About %s"] = "약 %s"
+L["1 beast, level %d-%d"] = "야수 1마리, 레벨 %d-%d"
+L["1 beast, level %d"] = "야수 1마리, 레벨 %d"
+L["1 beast"] = "야수 1마리"
+L["1 herb"] = "약초 1개"
+L["1 pool"] = "물고기 떼 1개"
+L["1 vein"] = "광맥 1개"
+L["level %d-%d"] = "레벨 %d-%d"
+L["No safe water yet"] = "아직 안전한 물가 없음"
+L["No safe herbs yet"] = "아직 안전한 약초 없음"
+L["No safe beasts yet"] = "아직 안전한 야수 없음"
+L["No safe veins yet"] = "아직 안전한 광맥 없음"
+L["No safe herbs or veins yet"] = "아직 안전한 약초나 광맥 없음"
+L["%s from level %d"] = "%s: 레벨 %d부터"
+L["from level %d"] = "레벨 %d부터"
+L["Click to pick it"] = "클릭하여 선택"
+L["Off in Settings"] = "설정에서 꺼짐"
+L["Show this guide's node spawns"] = "이 가이드의 생성 위치 표시"
+L["Open the shopping list"] = "구매 목록 열기"
+
+-- Core/KindCraft.lua
+L["Near %s, %s"] = "%2$s, %1$s 근처"
+L["until"] = "까지"
+L["%s, %s and %s"] = "%s, %s, %s"
+
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s (또는 %s)"
+L["Disenchants into: %s"] = "마력 추출 결과: %s"
+
+-- Quests/QuestGuides.lua
+L["picks up"] = "수락"
+L["works"] = "진행"
+L["hands in"] = "제출"
+L["Polestar guides"] = "Polestar 가이드"
+
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "%s 생성 위치가 지도와 미니맵에 표시됨"
+L["Ore"] = "광석"
+L["Herb"] = "약초"
+L["Herb and ore"] = "약초 및 광석"
+L["Beast"] = "야수"
+L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
+
+-- Core/KindDungeon.lua
+L["+%s, about %s XP"] = "+%s, 약 %s 경험치"
+L["+%s"] = "+%s"
+L["Run %d of %d: %s is done inside %s."] = "%d/%d회차: %s은(는) %s 안에서 완료합니다."
+L["%s is done inside %s."] = "%s은(는) %s 안에서 완료합니다."
+
+-- UI/RowItems.lua
+L["Click to use it."] = "클릭하여 사용합니다."
+
+-- Core/Names.lua
+L["dungeon: The Drowned City"] = "가라앉은 도시"
+L["dungeon: Blackmaw Hold"] = "검은아귀 요새"
+L["dungeon: Alcaz Prison"] = "알카즈 감옥"
+L["dungeon: The Shaper's Terrace"] = "형성자의 테라스"
+L["dungeon: Krol'dok Stronghold"] = "크롤도크 요새"
+
+-- Core/GuideTexts.lua
+L["Lockpicking"] = "자물쇠 따기"
+
+-- QoL/TargetAccountMacro.lua
+L["No free account macro slot for the %s macro: delete one in /macro and it is made then."] = "%s 매크로를 만들 계정 매크로 칸이 없습니다. /macro에서 하나를 삭제하면 그때 만들어집니다."
+L["Made the %s macro in your account macros (/macro, General): drag it to an action bar."] = "계정 매크로(/macro, 일반)에 %s 매크로를 만들었습니다. 행동 단축바로 끌어다 놓으세요."
+
+-- QoL/Enchant.lua
+L["Replaced %s with %s."] = "%s을(를) %s(으)로 교체했습니다."
+L["Replaced the enchant."] = "마법부여를 교체했습니다."
+
+-- UI/LiminalCard.lua
+L["Liminal Passage tips are off. Turn them back on under Settings > Guide > Arrow & routes > Routes."] = "경계의 통로 팁이 꺼져 있습니다. 설정 > 가이드 > 화살표 및 경로 > 경로에서 다시 켜세요."
+L["LIMINAL PASSAGE"] = "경계의 통로"
+L["Use a Scroll of Liminal Passage"] = "경계의 통로 두루마리 사용"
+L["%s rests at %s. The scroll takes you there and saves about %s on this trip."] = "%s이(가) %s에서 휴식 중입니다. 두루마리를 쓰면 그곳으로 이동하여 이번 이동에서 약 %s을(를) 절약합니다."
+L["You and your party member must both rest in an inn or a city, out of combat."] = "당신과 파티원 모두 전투 중이 아닌 상태로 여관이나 도시에서 휴식 중이어야 합니다."
+L["Buy Scrolls of Liminal Passage"] = "경계의 통로 두루마리 구매"
+L["A Mage can teleport to a party member who rests in an inn or a city. You carry no scroll, and this trip is long."] = "마법사는 여관이나 도시에서 휴식 중인 파티원에게 순간이동할 수 있습니다. 두루마리가 없고, 이번 이동은 깁니다."
+L["The auction house sells them."] = "경매장에서 판매합니다."
+
+-- UI/Sounds.lua
+L["Polestar sounds"] = "Polestar 소리"
+L["Sounds"] = "소리"
+L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] = "Polestar가 재생하는 모든 소리입니다. 끄면 아래의 개별 스위치와 상관없이 아무 소리도 나지 않습니다. 비행 아케이드의 게임은 각자의 소리 스위치를 따릅니다."
+L["Guide end chime"] = "가이드 완료 알림음"
+L["A chime as you reach the end of a guide. Off while the game's sound effects are off."] = "가이드의 끝에 도달하면 울리는 알림음입니다. 게임 효과음이 꺼져 있으면 나지 않습니다."
+L["The raid warning sound with each timed quest alert: 5 minutes left, 1 minute left, and a failed quest. The chat line stays."] = "시간 제한 퀘스트 알림마다 울리는 공격대 경보 소리입니다: 5분 남음, 1분 남음, 퀘스트 실패. 대화창 메시지는 그대로 표시됩니다."
+L["Breath warning"] = "숨 경고"
+L["The raid warning sound as your breath runs out, with Warn when out of breath on. The red edge and the taskbar flash stay."] = "숨이 다해 갈 때 울리는 공격대 경보 소리입니다. \"숨이 부족하면 경고\"가 켜져 있어야 합니다. 붉은 테두리와 작업 표시줄 깜박임은 그대로 유지됩니다."
+L["The quest log's open and close sounds as Free mode turns on and off."] = "자유 모드를 켜고 끌 때 나는 퀘스트 목록 열기·닫기 소리입니다."
+L["Game menu click"] = "게임 메뉴 클릭"
+L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "게임 메뉴에 있는 Polestar 버튼의 클릭 소리로, 메뉴의 다른 버튼과 같은 소리입니다."
+L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "사전 알림 카드가 나타날 때와 직업 연계 퀘스트 카드가 처음 표시될 때 울리는 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
+L["Rare alert sound"] = "희귀 알림 소리"
+L["Every sound Polestar plays, each with its own switch."] = "Polestar가 재생하는 모든 소리와 각각의 스위치입니다."
+
+-- UI/Marks.lua
+L["Marked items"] = "표시한 아이템"
+L["Clear all"] = "모두 지우기"
+L["Take the mark off"] = "표시 해제"
+L["Keep"] = "보관"
+L["Mark it to keep instead: never sold or deleted"] = "대신 보관으로 표시: 판매하거나 삭제하지 않음"
+L["Junk"] = "잡동사니"
+L["Mark it as junk instead"] = "대신 잡동사니로 표시"
+L["kept for now: a later step needs it"] = "일단 보관: 이후 단계에 필요함"
+L["Junk and keep marks are off, so Polestar ignores these. Turn them on again under Settings > Quality of Life > Vendors."] = "잡동사니 및 보관 표시가 꺼져 있어 Polestar가 이 아이템들을 무시합니다. 설정 > 편의 기능 > 상인에서 다시 켜세요."
+L["No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it."] = "표시된 아이템이 없습니다. 가방의 아이템을 Ctrl+Alt-클릭하면 잡동사니로, 한 번 더 클릭하면 보관으로 표시됩니다."
+L["No items are marked. Press the Mark as junk or Mark to keep key over an item in your bags."] = "표시된 아이템이 없습니다. 가방의 아이템 위에서 잡동사니로 표시 또는 보관으로 표시 단축키를 누르세요."
+L["Junk is sold and cleared from your bags along with your grey items. Items to keep never are."] = "잡동사니는 회색 아이템과 함께 판매되거나 가방에서 정리됩니다. 보관할 아이템은 절대 처리되지 않습니다."
+L["Ctrl+Alt-click an item in your bags to add it here."] = "가방의 아이템을 Ctrl+Alt-클릭하면 여기에 추가됩니다."
+L["Junk (%d)"] = "잡동사니 (%d)"
+L["Keep (%d)"] = "보관 (%d)"
+
+-- Nav/WorldTrail.lua
+L["Stardust"] = "별가루"
+L["A short, wide drift of gold that starts a few steps ahead of you. The default."] = "몇 걸음 앞에서 시작하는 짧고 넓은 금빛 흐름. 기본값입니다."
+L["Breadcrumbs"] = "빵부스러기"
+L["Still, sparse gold glints along the way."] = "길을 따라 드문드문 놓인 고요한 금빛 반짝임."
+L["Whisper"] = "속삭임"
+L["A faint, short thread."] = "희미하고 짧은 실 한 가닥."
+L["Ribbon"] = "리본"
+L["A long, flowing arcane-blue trail."] = "길게 흐르는 비전 파랑 궤적."
+L["Lantern"] = "등불"
+L["Bright gold, wide near your feet, fading over a short trail."] = "발치에서 넓게 퍼지고 짧은 궤적을 따라 흐려지는 밝은 금빛."
+L["Witcher"] = "위처"
+L["A broad pale scatter close in, fading fast."] = "가까이에 넓게 흩어져 빠르게 흐려지는 옅은 빛."
+L["Fairy"] = "요정"
+L["Lively rose sparkles that dance toward the goal."] = "목표를 향해 춤추는 생기 있는 장미색 반짝임."
+L["Fel"] = "지옥"
+L["Green sparkles with a short, fading trail."] = "짧게 흐려지는 궤적을 남기는 초록 반짝임."
+L["The ground trail can't start: its folder Polestar_GroundTrail is missing or turned off."] = "지면 길잡이를 시작할 수 없습니다: Polestar_GroundTrail 폴더가 없거나 꺼져 있습니다."
+L["Usage: /polestar trail [on|off|status|intro|probe]"] = "사용법: /polestar trail [on|off|status|intro|probe]"
+L["World trail: %s"] = "지면 길잡이: %s"
+L["Open world-trail settings, or turn the trail on or off"] = "지면 길잡이 설정을 열거나 길잡이를 켜고 끕니다"
+
+-- Nav/WorldTrailOptions.lua
+L["Ground trail"] = "지면 길잡이"
+L["Trail"] = "길잡이"
+L["Beta. Optional sparkles on the ground ahead of you, along the current route."] = "베타. 현재 경로를 따라 앞쪽 바닥에 표시되는 선택형 반짝임."
+L["Your saved look"] = "저장한 모양"
+L["Custom"] = "사용자 지정"
+L["Use the game's waypoint for the trail"] = "길잡이에 게임의 경유지 사용"
+L["The game does not tell an addon how the camera is tilted, so Polestar sets the game's waypoint where the route leads and reads the angle from its marker. While the trail is on, that marker takes the place of the game's quest marker (the quest is tracked again when the trail goes off), and quests you accept meanwhile are not tracked by the game. A map pin of your own or another addon's is never replaced: the trail is drawn short instead. Switched off, the trail is drawn short once you have moved the camera. On by default."] = "게임은 애드온에 카메라 기울기를 알려 주지 않으므로, Polestar가 경로가 향하는 곳에 게임의 경유지를 놓고 그 표시에서 각도를 읽습니다. 길잡이가 켜져 있는 동안에는 그 표시가 게임의 퀘스트 표시를 대신하며(길잡이를 끄면 그 퀘스트를 다시 추적합니다), 그동안 수락한 퀘스트는 게임이 추적하지 않습니다. 직접 찍었거나 다른 애드온이 찍은 지도 핀은 절대 바꾸지 않으며, 그때는 길잡이가 짧게 그려집니다. 끄면 카메라를 움직인 뒤에는 길잡이가 짧게 그려집니다. 기본값은 켜짐입니다."
+L["A ready-made look in one click. It sets the shape and sparkles below, which stay yours to tune, and never turns the trail on. Right-click for the default look."] = "클릭 한 번으로 미리 만든 모양을 적용합니다. 아래의 형태와 반짝임을 설정하며 계속 조정할 수 있고, 길잡이를 켜지는 않습니다. 오른쪽 클릭하면 기본 모양으로 돌아갑니다."
+L["Show indoors"] = "실내에서도 표시"
+L["Also draw inside buildings. Camera collision and stacked floors can make placement less accurate."] = "건물 안에서도 그립니다. 카메라 충돌과 겹친 층 때문에 위치가 덜 정확할 수 있습니다."
+L["Fit to view"] = "시야에 맞추기"
+L["Use the walking maps to shorten and grow the trail smoothly near walls and turns. This is an estimate, not true occlusion; unknown terrain keeps the current reach."] = "걷기 지도를 써서 벽과 모퉁이 근처에서 길잡이를 부드럽게 줄이고 늘립니다. 실제 가림이 아닌 추정이며, 알 수 없는 지형에서는 현재 길이를 유지합니다."
+L["An optional sparkle trail ahead of you, following the current route. Beta: camera and terrain placement are estimates, not a guarantee that every surface or wall is exact, and while it is on Polestar sets the game's waypoint to read the camera's angle from. Off by default."] = "현재 경로를 따라 앞쪽에 표시되는 선택형 반짝임 길잡이. 베타: 카메라와 지형 위치는 추정이라 모든 표면이나 벽이 정확하다는 보장은 없으며, 켜져 있는 동안 Polestar가 카메라 각도를 읽으려고 게임의 경유지를 설정합니다. 기본값은 꺼짐입니다."
+L["The trail cannot read the camera"] = "길잡이가 카메라를 읽을 수 없습니다"
+L["Turn on"] = "켜기"
+L["The trail's waypoint is off. The trail reads the camera's angle from it, and without it the trail is drawn short once you have moved the camera."] = "길잡이의 경유지가 꺼져 있습니다. 길잡이는 경유지에서 카메라 각도를 읽으며, 없으면 카메라를 움직인 뒤 짧게 그려집니다."
+L["Turns on \"Use the game's waypoint for the trail\", above."] = "위의 '길잡이에 게임의 경유지 사용'을 켭니다."
+L["Trail shape"] = "길잡이 형태"
+L["Maximum length"] = "최대 길이"
+L["The farthest the ground trail reaches. Fit to view may make it shorter."] = "지면 길잡이가 닿는 최대 거리. 시야에 맞추기가 더 짧게 할 수 있습니다."
+L["Sparkle spacing"] = "반짝임 간격"
+L["Distance between ground sparkles. Lower is denser; map trail density is separate."] = "바닥 반짝임 사이의 거리. 낮을수록 촘촘하며, 지도 경로의 밀도와는 별개입니다."
+L["Width at your feet"] = "발치의 폭"
+L["How far sparkles spread to either side near you, narrowing into the route."] = "가까이에서 반짝임이 양옆으로 퍼지는 정도이며, 경로 쪽으로 갈수록 좁아집니다."
+L["Starts ahead of you"] = "앞에서 시작"
+L["Leave this much space before the trail starts, so it does not cover your character."] = "길잡이가 캐릭터를 가리지 않도록 시작 전에 이만큼 공간을 둡니다."
+L["Fades away"] = "흐려짐"
+L["How much the trail fades toward its far end. At 100% it is brightest close to you."] = "길잡이가 먼 끝으로 갈수록 흐려지는 정도. 100%에서는 가까운 곳이 가장 밝습니다."
+L["Height offset"] = "높이 보정"
+L["Raise or lower the camera-estimated trail when it floats above or sinks below the ground."] = "카메라로 추정한 길잡이가 바닥 위로 뜨거나 아래로 가라앉을 때 높이를 올리거나 내립니다."
+L["How bright each ground sparkle and its glow are. This does not change map sparkles."] = "바닥 반짝임과 그 빛의 밝기. 지도 반짝임은 바뀌지 않습니다."
+L["Ground sparkle size before subtlety and perspective scaling."] = "은은함과 원근 축소를 적용하기 전의 바닥 반짝임 크기."
+L["A ceiling for the ground trail, whatever the spacing. The map trails have their own ceiling."] = "간격과 상관없는 지면 길잡이의 상한. 지도 경로에는 따로 상한이 있습니다."
+L["Looks"] = "모양"
+L["Save custom look"] = "사용자 모양 저장"
+L["Save the current sparkle appearance and trail shape as your own look; Look then lists it as Your saved look. Enable, indoor visibility, Fit to view and the sprite ceiling stay independent."] = "현재 반짝임 모양과 길잡이 형태를 내 모양으로 저장합니다. 이후 모양 목록에 '저장한 모양'으로 나옵니다. 켜기, 실내 표시, 시야에 맞추기, 반짝임 상한은 따로 유지됩니다."
+L["Introduction"] = "소개"
+L["What the ground trail is, with its switch and four looks to try, each previewed."] = "지면 길잡이가 무엇인지, 켜기 스위치와 미리 볼 수 있는 모양 네 가지와 함께 보여 줍니다."
+L["Reset ground trail"] = "지면 길잡이 초기화"
+L["Reset only ground-trail settings and the saved custom look. Turns the ground trail off; map trails and other Polestar settings are unchanged."] = "지면 길잡이 설정과 저장한 모양만 초기화합니다. 지면 길잡이는 꺼지며, 지도 경로와 다른 Polestar 설정은 그대로입니다."
+L["Flow toward goal"] = "목표 방향으로 흐름"
+L["Most sparkles shown"] = "최대 반짝임 수"
+
+-- Intro.lua
+L["Optional sparkles on the ground ahead of you, along your route."] = "경로를 따라 앞쪽 바닥에 표시되는 선택형 반짝임."
+L["Show a ground trail"] = "지면 길잡이 표시"
+L["It follows the route the arrow walks you. Where it lies on the ground is an estimate, so now and then it floats or sinks a little. Off until you turn it on."] = "화살표가 안내하는 경로를 따라갑니다. 바닥 위 위치는 추정이라 가끔 조금 뜨거나 가라앉습니다. 직접 켤 때까지 꺼져 있습니다."
+L["Beta. The game does not tell an addon how the camera is tilted, so while the trail is on Polestar sets the game's waypoint where the route leads and reads the angle from its marker. That marker takes the place of the game's quest marker until the trail goes off, and quests you accept meanwhile are not tracked by the game. A map pin of your own is never replaced. You can switch that off in Settings, Ground trail; the trail is then drawn short once you have moved the camera."] = "베타. 게임은 애드온에 카메라 기울기를 알려 주지 않으므로, 길잡이가 켜져 있는 동안 Polestar가 경로가 향하는 곳에 게임의 경유지를 놓고 그 표시에서 각도를 읽습니다. 그 표시는 길잡이를 끌 때까지 게임의 퀘스트 표시를 대신하며, 그동안 수락한 퀘스트는 게임이 추적하지 않습니다. 직접 찍은 지도 핀은 절대 바꾸지 않습니다. 설정의 지면 길잡이에서 끌 수 있으며, 끄면 카메라를 움직인 뒤 길잡이가 짧게 그려집니다."
+L["Four to start from. A click applies one; right-click puts %s back."] = "시작용 네 가지. 클릭하면 적용하고, 오른쪽 클릭하면 %s(으)로 되돌립니다."
+L["More looks, a look of your own and every slider are in Settings, Ground trail."] = "더 많은 모양, 나만의 모양, 모든 슬라이더는 설정의 지면 길잡이에 있습니다."
+L["Trail settings"] = "길잡이 설정"
+L["Change it later with %s"] = "나중에 %s(으)로 바꿀 수 있습니다"
+
+-- Nav/GoTo.lua
+L["Mail"] = "우편함"
+L["Auctioneer"] = "경매인"
+L["Banker"] = "은행원"
+L["Weapon trainer"] = "무기 전문가"
+L["Drink"] = "음료"
+L["Merchant"] = "상인"
+L["Trainer"] = "상급자"
+L["Town"] = "마을"
+L["Landmark"] = "주요 장소"
+L["Go to: %s, %s, about %s away."] = "이동: %s, %s, 약 %s 거리."
+L["Go to: %s, %s."] = "이동: %s, %s."
+L["Search a place, service or NPC ranked by travel time and point the arrow there"] = "장소, 서비스 또는 NPC를 이동 시간순으로 검색하고 화살표가 그곳을 가리키게 합니다"
+
+-- Quests/GroupFinder.lua
+L["Spanish"] = "스페인어"
+L["Italian"] = "이탈리아어"
+L["Portuguese"] = "포르투갈어"
+L["Chinese (Simplified)"] = "중국어 (간체)"
+L["Chinese (Traditional)"] = "중국어 (번체)"
+L["The group finder opens after combat."] = "파티 찾기는 전투가 끝난 후 열립니다."
+L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "파티 찾기를 불러올 수 없습니다: Polestar_GroupFinder 폴더가 없거나 꺼져 있습니다."
+L["Group Finder"] = "파티 찾기"
+L["Players on your quests: find a group, the players found and their progress."] = "같은 퀘스트를 진행 중인 플레이어: 파티 찾기, 찾은 플레이어와 그들의 진행 상황."
+L["Find a group"] = "파티 찾기"
+L["Group Finder panel"] = "파티 찾기 창"
+L["Announce my search"] = "내 검색 알리기"
+L["Say hello to the group"] = "파티에 인사하기"
+L["Goodbye and leave"] = "작별 인사 후 떠나기"
+L["Group Finder: the panel; search, stop, announce, test, debug"] = "파티 찾기: 창; search, stop, announce, test, debug"
+L["Messages"] = "메시지"
+L["Enable the group finder"] = "파티 찾기 사용"
+L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "파티 찾기: 같은 퀘스트를 진행 중이며 Polestar를 사용하는 플레이어를 찾아 클릭 한 번으로 파티를 맺습니다.\n\n켜짐: 검색할 수 있으며, 파티 찾기가 전용 채널에 참여합니다. 이 채널은 대화창에 표시되지 않지만 공개 채널입니다. 누구나 참여할 수 있고, 당신의 검색 내용(이름, 레벨, 직업, 지역, 퀘스트)을 그곳에서 볼 수 있습니다.\n꺼짐: 아무것도 보내지 않고 누구에게도 응답하지 않습니다.\n\n기본값: 꺼짐.\n\n명령어: /polestar finder (창), search, stop, announce, test (채널 확인), debug."
+L["Group automatically (same quest)"] = "자동으로 파티 맺기 (같은 퀘스트)"
+L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "검색 후, 같은 퀘스트를 가진 플레이어와 적용됩니다. 두 플레이어 모두 이 옵션을 켜야 합니다.\n\n켜짐: 클릭 없이 상대를 초대하거나 상대의 초대를 수락합니다.\n꺼짐: 목록에서 직접 선택합니다 (귓속말, 초대).\n\n기본값: 꺼짐."
+L["Let others find me when they search"] = "다른 플레이어가 검색할 때 나를 찾을 수 있게 하기"
+L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "다른 플레이어가 당신도 가진 퀘스트를 검색할 때 적용됩니다.\n\n켜짐: 클릭 없이 숨겨진 귓속말로 응답하여 상대의 목록에 표시됩니다.\n꺼짐: 당신과 동시에 검색하는 플레이어만 만날 수 있습니다.\n\n기본값: 꺼짐."
+L["Show others my distance"] = "다른 플레이어에게 내 거리 표시"
+L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "지도상의 당신의 위치입니다. 파티 찾기 채널에는 절대 보내지 않지만(이 채널은 공개 채널이라 누구나 참여해서 내용을 볼 수 있습니다), 당신이 검색한 퀘스트를 진행 중이라고 밝힌 플레이어에게는 귓속말로 보냅니다. 누구나 그렇게 밝힐 수 있습니다.\n\n켜짐: 해당 플레이어가 당신과의 거리를 볼 수 있습니다 (예: 32미터).\n꺼짐: 같은 지역에 있는지만 볼 수 있습니다.\n\n기본값: 꺼짐."
+L["Open the finder near my quest"] = "퀘스트 근처에서 파티 찾기 열기"
+L["When Polestar's arrow brings you close to an objective of a kill, named, loot or group quest.\n\nOn: the panel opens (once per step), so Find a group is one click away. Nothing is sent.\nOff: you open the panel yourself.\n\nDefault: off."] = "Polestar의 화살표가 처치, 네임드, 획득 또는 파티 퀘스트의 목표 근처로 안내했을 때 적용됩니다.\n\n켜짐: 창이 열려(단계마다 한 번) 클릭 한 번으로 파티 찾기를 할 수 있습니다. 아무것도 보내지 않습니다.\n꺼짐: 창을 직접 엽니다.\n\n기본값: 꺼짐."
+L["Keep searching until someone is found"] = "누군가 찾을 때까지 계속 검색"
+L["After your click on Find a group, while nobody is found.\n\nOn: the search is asked again every 10 s, for up to 5 minutes, until someone is found. Stop ends it.\nOff: it is asked once; with nobody found after 10 s, the search is over.\n\nDefault: off."] = "파티 찾기를 클릭한 후 아무도 찾지 못했을 때 적용됩니다.\n\n켜짐: 누군가 찾을 때까지 최대 5분 동안 10초마다 다시 검색합니다. 중지를 누르면 끝납니다.\n꺼짐: 한 번만 검색하며, 10초 후에도 아무도 없으면 검색이 끝납니다.\n\n기본값: 꺼짐."
+L["Starts the search for your quests."] = "퀘스트 검색을 시작합니다."
+L["Opens or closes the group finder's panel."] = "파티 찾기 창을 열거나 닫습니다."
+L["All languages"] = "모든 언어"
+L["Which players you see, by the language of their game.\n\nOn: everyone, whatever is ticked below.\nOff: only the languages ticked below (your own by default).\n\nDefault: off."] = "게임 언어에 따라 표시할 플레이어를 정합니다.\n\n켜짐: 아래 선택과 관계없이 모두 표시합니다.\n꺼짐: 아래에서 선택한 언어만 표시합니다 (기본은 당신의 언어).\n\n기본값: 꺼짐."
+L["On: include players whose game is set to %s.\nOff: leave them out."] = "켜짐: 게임 언어가 %s인 플레이어를 포함합니다.\n꺼짐: 제외합니다."
+L["Search languages"] = "검색 언어"
+L["Group formed"] = "파티 결성됨"
+L["Say hello"] = "인사하기"
+L["Message box"] = "메시지 상자"
+L["Messages and the message box"] = "메시지 및 메시지 상자"
+L["The messages the finder says for you, each only on your click or key, and the box that offers hello and goodbye.\n\nOn: the messages below are said as each one's switch says; when a group formed through the finder gets together, the box offers to say hello for 5 s, then to say goodbye and leave for 30 s once its quests are done.\nOff: no message is said and no box shows; Announce's button goes, Invite invites without a whisper, Leave leaves without a word.\n\nDefault: on."] = "파티 찾기가 당신 대신 말하는 메시지(각각 당신이 클릭하거나 키를 눌렀을 때만)와 인사 및 작별 인사를 제안하는 상자입니다.\n\n켜짐: 아래 메시지가 각 설정에 따라 전송됩니다. 파티 찾기로 결성된 파티가 모이면 상자가 5초 동안 인사를 제안하고, 퀘스트를 마치면 30초 동안 작별 인사 후 떠나기를 제안합니다.\n꺼짐: 메시지를 보내지 않고 상자도 표시하지 않습니다. 알리기 버튼이 사라지고, 초대는 귓속말 없이, 떠나기는 아무 말 없이 실행됩니다.\n\n기본값: 켜짐."
+L["Polestar: the group's quests and the objectives left, then the message.\nCompact: only the message and the buttons."] = "Polestar: 파티의 퀘스트와 남은 목표, 그다음 메시지를 표시합니다.\n간단히: 메시지와 버튼만 표시합니다."
+L["{quests}: the quest links.\n{progress}: the quest links with what is left, e.g. [The Defias Brotherhood] 4/12 Defias Pillager slain.\nEmpty: never sent."] = "{quests}: 퀘스트 링크.\n{progress}: 남은 진행 상황이 포함된 퀘스트 링크, 예: [데피아즈단] 데피아즈단 약탈자 처치 4/12.\n비워 두면: 보내지 않습니다."
+L["Will say, with your quests:"] = "당신의 퀘스트로 보낼 내용:"
+L["Will say, for example:"] = "보낼 내용 예시:"
+L["(not sent)"] = "(보내지 않음)"
+L["Hello"] = "인사"
+L["Offer to say hello"] = "인사 제안"
+L["Hello message"] = "인사 메시지"
+L["On: when a group forms through the finder, the message box offers to say the message in /p (only on your click).\nOff: no hello.\n\nDefault: on."] = "켜짐: 파티 찾기로 파티가 결성되면 메시지 상자가 /p로 메시지를 보내도록 제안합니다 (클릭할 때만).\n꺼짐: 인사하지 않습니다.\n\n기본값: 켜짐."
+L["Goodbye"] = "작별 인사"
+L["Say goodbye when I leave"] = "떠날 때 작별 인사하기"
+L["Goodbye message"] = "작별 인사 메시지"
+L["On: leaving a finder group (from the box, the panel or the key) says the message in /p first.\nOff: you leave without a word.\n\nDefault: on."] = "켜짐: 파티 찾기 파티를 떠날 때(상자, 창 또는 키로) 먼저 /p로 메시지를 보냅니다.\n꺼짐: 아무 말 없이 떠납니다.\n\n기본값: 켜짐."
+L["Announce"] = "알리기"
+L["Show Announce"] = "알림 버튼 표시"
+L["Announce message"] = "알림 메시지"
+L["On: the Announce button shows; a click says the message in the chosen channel.\nOff: no Announce button.\n\nDefault: on."] = "켜짐: 알림 버튼이 표시되며, 클릭하면 선택한 채널에 메시지를 말합니다.\n꺼짐: 알림 버튼이 없습니다.\n\n기본값: 켜짐."
+L["Invite"] = "초대"
+L["Whisper when I invite"] = "초대할 때 귓속말"
+L["Invite message"] = "초대 메시지"
+L["On: clicking Invite also whispers the message to the player.\nOff: the invitation goes without a whisper.\n\nDefault: on."] = "켜짐: 초대를 클릭하면 해당 플레이어에게 메시지를 귓속말로도 보냅니다.\n꺼짐: 귓속말 없이 초대만 보냅니다.\n\n기본값: 켜짐."
+L["Ask to join"] = "참가 요청"
+L["Whisper when I ask to join"] = "참가 요청할 때 귓속말"
+L["Ask to join message"] = "참가 요청 메시지"
+L["On: clicking Ask whispers the message to a player already in a group, asking them to invite you.\nOff: Ask sends nothing.\n\nDefault: on."] = "켜짐: 요청을 클릭하면 이미 파티에 있는 플레이어에게 초대를 부탁하는 메시지를 귓속말로 보냅니다.\n꺼짐: 요청을 눌러도 아무것도 보내지 않습니다.\n\n기본값: 켜짐."
+L["Announce in"] = "알림 채널"
+L["The channel the line goes to."] = "메시지를 보낼 채널입니다."
+L["General (zone)"] = "공개 (지역)"
+L["Looking for group"] = "파티 찾기"
+L["Say"] = "일반 대화"
+L["Yell"] = "외치기"
+
+-- UI/TrainerPanel.lua
+L["Lower rank kept on your bars"] = "행동 단축바에 낮은 단계 유지"
+L["Not on your action bars"] = "행동 단축바에 없음"
+L["Skipped by you"] = "직접 건너뜀"
+L["%s (Rank %d)"] = "%s (%d레벨)"
+L["%s · Lv %d"] = "%s · %d레벨"
+L["Class training"] = "직업 기술 수련"
+L["BUY NOW"] = "지금 구입"
+L["SKIP AT THIS LEVEL"] = "이 레벨에서 건너뛰기"
+L["Nothing new to train at this level."] = "이 레벨에서 새로 배울 것이 없습니다."
+L["NEXT VISITS"] = "다음 방문"
+L["Set aside for riding"] = "탈것 타기용으로 남겨 둠"
+L["This visit (%d): %s"] = "이번 방문 (%d): %s"
+L["%s (skipping %s)"] = "%s (%s 건너뜀)"
+L["This visit: %s (all %d skipped)"] = "이번 방문: %s (%d개 모두 건너뜀)"
+L["Short %s for this visit (you have %s)."] = "이번 방문에 %s 부족합니다 (보유: %s)."
+L["Not enough left for Level %d: %s left, %s short."] = "%d레벨에 필요한 금액이 부족합니다: %s 남음, %s 부족."
+L["Buying all dips %s into your Level %d riding fund."] = "모두 구입하면 %2$d레벨 탈것 타기 자금에서 %1$s 사용합니다."
+L["Level %d (1 spell): %s"] = "%d레벨 (주문 1개): %s"
+L["Level %d (%d spells): %s"] = "%d레벨 (주문 %d개): %s"
+L["Riding at %d (%s): covered (%s to spare)."] = "%d레벨 탈것 타기 (%s): 충분함 (%s 여유)."
+L["Riding at %d (%s): %s left after visit, %s to go."] = "%d레벨 탈것 타기 (%s): 방문 후 %s 남음, %s 더 필요."
+L["Show the class trainer plan"] = "직업 상급자 계획 표시"
+
+-- UI/GoTo.lua
+L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex가 설치되지 않았습니다: 마을과 이동 거점만 표시합니다."
+L["Polestar_Codex is disabled: showing towns and travel hubs only."] = "Polestar_Codex가 비활성화되어 있습니다. 마을과 교통 거점만 표시합니다."
+L["Could not read Polestar_Codex: showing towns and travel hubs only."] = "Polestar_Codex를 읽을 수 없습니다. 마을과 교통 거점만 표시합니다."
+L["Travel time: %s (uses Hearthstone)"] = "이동 시간: %s (귀환석 사용)"
+L["Travel time: %s"] = "이동 시간: %s"
+L["Click to set the arrow"] = "클릭하여 화살표 설정"
+L["Type a service (inn, mailbox, auction house, weapon trainer), a town, a landmark or an NPC's name."] = "서비스(여관, 우체통, 경매장, 무기 전문가), 마을, 명소 또는 NPC 이름을 입력하세요."
+L["No places found for \"%s\"."] = "‘%s’에 해당하는 장소가 없습니다."
+L["Hearth · %s"] = "귀환 · %s"
+L["1 place · ranked by travel time"] = "장소 1곳 · 이동 시간순"
+L["%d places · ranked by travel time"] = "장소 %d곳 · 이동 시간순"
+L["Search a place, service or NPC..."] = "장소, 서비스 또는 NPC 검색..."
+
+-- UI/Upgrades.lua
+L["Empty slot"] = "빈 칸"
+L["%s · step %d"] = "%s · %d단계"
+L["Lv %d"] = "레벨 %d"
+L["Upgrades within reach"] = "가까운 업그레이드"
+L["All upgrades on your route"] = "경로상의 모든 업그레이드"
+L["Open a guide to see the upgrades ahead on your route."] = "가이드를 열면 경로상의 업그레이드를 볼 수 있습니다."
+L["Loading item data for your route…"] = "경로의 아이템 정보를 불러오는 중…"
+L["Nothing ahead on your route beats what you wear."] = "경로상에 착용 중인 장비보다 나은 것이 없습니다."
+L["Every reward and open dungeon drop ahead on your route that beats what you wear."] = "경로상의 보상과 입장 가능한 던전 획득물 중 착용 중인 장비보다 나은 모든 것."
+L["Rewards and drops in your current and next guide (plus open dungeons) that beat what you wear."] = "현재 및 다음 가이드(입장 가능한 던전 포함)의 보상과 획득물 중 착용 중인 장비보다 나은 것."
+L["Within reach (%d)"] = "가까운 업그레이드 (%d)"
+L["Show full route (%d)"] = "전체 경로 보기 (%d)"
+L["Upgrades within reach (%d)"] = "가까운 업그레이드 (%d)"
+L["Upgrades on your route (%d)"] = "경로상의 업그레이드 (%d)"
+
+-- Session.lua
+L["Every objective is done: search stopped."] = "모든 임무를 마쳤습니다. 검색을 중지합니다."
+L["Objective done: %s. Still searching for %d quest(s)."] = "임무 완료: %s. 퀘스트 %d개를 계속 검색합니다."
+
+-- Channels.lua
+L["The group finder could not join its channel %s. If a line above says why (a password, a ban), the finder can't search until that is lifted."] = "파티 찾기가 %s 채널에 참여하지 못했습니다. 위에 이유(비밀번호, 차단)가 표시되어 있다면 그것이 해제될 때까지 검색할 수 없습니다."
+L["it has a password: the finder can't join it"] = "비밀번호가 있어 파티 찾기가 참여할 수 없습니다"
+L["a password was set on it"] = "비밀번호가 설정되었습니다"
+L["you are banned from it: the finder can't search there"] = "채널에서 차단되어 파티 찾기가 검색할 수 없습니다"
+L["a player was banned"] = "플레이어가 차단되었습니다"
+L["a player was kicked"] = "플레이어가 추방되었습니다"
+L["it has a new owner"] = "새 채널 주인이 생겼습니다"
+L["The group finder's channel %s: %s."] = "파티 찾기 채널 %s: %s."
+L["channel not joined"] = "채널에 참여하지 않음"
+L["The group finder is off. Turn it on in its panel or in Polestar's settings."] = "파티 찾기가 꺼져 있습니다. 해당 창이나 Polestar 설정에서 켜세요."
+L["Testing the channels, results in %d s..."] = "채널을 테스트하는 중입니다. %d초 후 결과..."
+L["%s: works (message came back)."] = "%s: 정상 작동 (메시지 수신됨)."
+L["%s: accepted, no echo (unsure)."] = "%s: 수락됨, 응답 없음 (불확실)."
+L["%s: refused (%s)."] = "%s: 거부됨 (%s)."
+L["%s: not available (%s)."] = "%s: 사용할 수 없음 (%s)."
+L["Search channel in use: %s."] = "사용 중인 검색 채널: %s."
+L["No channel answered. Only whisper replies will work."] = "응답한 채널이 없습니다. 귓속말 응답만 작동합니다."
+
+-- Comm.lua
+L["Searching is off inside an instance."] = "인스턴스 안에서는 검색할 수 없습니다."
+L["Wait %d s before searching again."] = "다시 검색하려면 %d초 기다리세요."
+L["No quest to search for: kill, named, loot or group quests in progress."] = "검색할 퀘스트가 없습니다: 진행 중인 처치, 네임드, 획득 또는 파티 퀘스트가 없습니다."
+L["The finder's channel cannot send right now. Try /polestar finder test."] = "지금은 파티 찾기 채널로 보낼 수 없습니다. /polestar finder test를 입력해 보세요."
+L["Search sent on %s for %d quest(s)."] = "%s 채널에 퀘스트 %d개 검색을 보냈습니다."
+L["No one found in 5 minutes: no more asking. Press Find a group to try again."] = "5분 동안 아무도 찾지 못해 더 이상 요청하지 않습니다. 다시 시도하려면 파티 찾기를 누르세요."
+L["Search stopped."] = "검색을 중지했습니다."
+
+-- Matcher.lua
+L["%s is on %s (%s)."] = "%s이(가) %s 진행 중입니다 (%s)."
+L["is looking too"] = "함께 찾는 중"
+
+-- Group.lua
+L["Invited %s (same quest)."] = "%s님을 초대했습니다 (같은 퀘스트)."
+L["Asked %s to invite me (same quest)."] = "%s님에게 초대를 요청했습니다 (같은 퀘스트)."
+L["The game asks you to accept %s's invitation by hand."] = "%s님의 초대는 직접 수락해야 합니다."
+L["Grouped with %s."] = "%s님과 파티를 맺었습니다."
+L["Group full: search stopped."] = "파티가 가득 찼습니다: 검색을 중지했습니다."
+
+-- Messages.lua
+L["this quest"] = "이 퀘스트"
+
+-- Leave.lua
+L["You left the group."] = "파티를 떠났습니다."
+
+-- Announce.lua
+L["The looking-for-group channel is not joined (join it in the chat options)."] = "파티 찾기 채널에 참여하지 않았습니다 (대화 설정에서 참여하세요)."
+L["The General channel is not joined here."] = "이곳의 공개 채널에 참여하지 않았습니다."
+L["Wait %d s before announcing again."] = "다시 알리려면 %d초 기다리세요."
+L["The announce message is turned off or empty: see Messages."] = "알림 메시지가 꺼져 있거나 비어 있습니다: 메시지 설정을 확인하세요."
+
+-- UI/Widgets.lua
+L["You are both in a group: groups do not merge."] = "두 분 모두 파티 중입니다: 파티는 합쳐지지 않습니다."
+L["Only your group leader can invite."] = "파티장만 초대할 수 있습니다."
+L["Your group is full."] = "파티가 가득 찼습니다."
+L["kill"] = "처치"
+L["named"] = "네임드"
+L["loot"] = "획득"
+L["group"] = "파티"
+L["same zone"] = "같은 지역"
+L["other zone"] = "다른 지역"
+L["invited"] = "초대함"
+L["pending"] = "대기 중"
+L["in a group"] = "파티 중"
+L["done"] = "완료"
+L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "참여 요청 (상대가 파티 중이라 초대할 수 없으므로 귓속말로 요청합니다)"
+
+-- UI/Panel.lua
+L["After your search, with a player who shares a quest with you; both need it on."] = "검색 후, 같은 퀘스트를 진행 중인 플레이어와 함께합니다. 양쪽 모두 켜야 합니다."
+L["Let others find me"] = "다른 플레이어가 나를 찾을 수 있게 하기"
+L["Answers other players' searches for your quests with a hidden whisper."] = "다른 플레이어가 내 퀘스트로 파티를 찾으면 보이지 않는 귓속말로 응답합니다."
+L["Keep searching"] = "계속 찾기"
+L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = "아무도 찾지 못하면 최대 5분 동안 10초마다 다시 찾습니다."
+L["Open near my quest"] = "내 퀘스트 근처에서 열기"
+L["Opens this panel near an objective of a quest worth a group."] = "파티가 필요한 퀘스트의 임무 근처에 가면 이 창을 엽니다."
+L["The messages said for you, each only on your click or key, and the hello and goodbye box."] = "나 대신 말하는 메시지(각각 클릭이나 키를 누를 때만)와 인사 및 작별 상자입니다."
+L["Searching…"] = "찾는 중…"
+L["Search again"] = "다시 찾기"
+L["Searching for %s"] = "%s 찾는 중"
+L["Goodbye & leave"] = "작별 인사 후 떠나기"
+L["Leave the group"] = "파티 떠나기"
+L["You lead the group (%d/%d): you can invite more players."] = "파티장입니다(%d/%d). 플레이어를 더 초대할 수 있습니다."
+L["In a group: only its leader can invite."] = "파티 중입니다. 파티장만 초대할 수 있습니다."
+L["Hide the players found (%d)"] = "찾은 플레이어 숨기기(%d)"
+L["Show the players found (%d)"] = "찾은 플레이어 보기(%d)"
+L["Searching… asked again every 10 s until someone is found, for up to 5 minutes."] = "찾는 중… 누군가 찾을 때까지 최대 5분 동안 10초마다 다시 찾습니다."
+L["No one found yet. Players who search for your quests later show up here."] = "아직 아무도 찾지 못했습니다. 나중에 내 퀘스트로 파티를 찾는 플레이어가 여기에 표시됩니다."
+L["No one yet. Press Find a group."] = "아직 아무도 없습니다. 파티 찾기를 누르세요."
+L["Says this line in %s (at most once a minute, only on your click):"] = "%s에 이 문장을 말합니다(1분에 최대 한 번, 클릭할 때만):"
+L["No quest to announce."] = "알릴 퀘스트가 없습니다."
+L["The finder is off: it sends nothing and listens to nothing."] = "파티 찾기가 꺼져 있습니다. 아무것도 보내거나 받지 않습니다."
+L["Stop"] = "중지"
+L["Leaves the group. For a group formed through the finder, with the goodbye message on, says it first."] = "파티를 떠납니다. 파티 찾기로 만든 파티이고 작별 메시지가 켜져 있으면 먼저 작별 인사를 합니다."
+L["Leave"] = "떠나기"
+L["Leaves the group without a word."] = "말없이 파티를 떠납니다."
+L["The finder's channel is not working: type /polestar finder test to check it."] = "파티 찾기 채널이 작동하지 않습니다. /polestar finder test 를 입력해 확인하세요."
+
+-- UI/PartyBox.lua
+L["Quests done"] = "퀘스트 완료"
+L["Stay"] = "남기"
+
+-- Nearby.lua
+L["Near %s: the finder is open, Find a group is one click away."] = "%s 근처입니다. 파티 찾기 창이 열려 있으니 클릭 한 번으로 파티를 찾을 수 있습니다."
+
+-- Door.lua
+L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = "디버그 켜짐: 파티 찾기의 통신과 숨겨진 대화 알림이 대화창에 표시됩니다."
+L["Debug off."] = "디버그 꺼짐."
+L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder: 창을 엽니다. 그 외: search, stop, announce, on, off, test, reset, debug."
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
+-- L["Back to %s"] = "%s(으)로 돌아가기"
+-- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "내 퀘스트를 별도의 탭에서 가이드로: 화살표가 이동 거리 대비 가장 많이 해낼 수 있는 순서로, 또는 가까운 순, 분당 경험치 많은 순으로 안내합니다 (/polestar free). 다시 누르면 원래 가이드로 돌아갑니다."
+-- L["Your route, the order and the quests left out."] = "내 경로, 순서, 제외한 퀘스트."
+-- L["Stop Free mode"] = "자유 모드 끄기"
+-- L["Good for when you're off your guide's route, questing with friends, or doing your own thing."] = "가이드 경로를 벗어났을 때, 친구와 퀘스트할 때, 마음대로 하고 싶을 때 좋습니다."
+-- L["Back to your guide any time, from the guide window's menu or this page."] = "가이드 창 메뉴나 이 페이지에서 언제든 가이드로 돌아갈 수 있습니다."
+-- L["What is Free mode?"] = "자유 모드란?"
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "Polestar를 한 페이지씩 다시 설정합니다. 선택은 바로 적용됩니다."
 -- L["New"] = "새 기능"
 -- L["The guide window hides in dungeons and battlegrounds. %s Change it in Options > Guide > Window."] = "가이드 창은 던전과 전장에서 숨겨집니다. %s 설정 > 가이드 > 창에서 바꿀 수 있습니다."
@@ -5506,3 +7334,262 @@ L["%d of %d"] = "%d / %d"
 -- L["How tall the window may grow, as a share of the screen. A longer step scrolls."] = "창이 커질 수 있는 높이(화면 대비 비율). 더 긴 단계는 스크롤됩니다."
 -- L["Max height"] = "최대 높이"
 -- L["%s: on this step"] = "%s: 같은 단계"
+-- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "내가 받은 퀘스트를 자체 탭의 가이드로: 화살표가 가장 가까운 퀘스트로, 그다음 퀘스트로 안내합니다 (/polestar free)."
+-- L["Alt-click an item for a guide"] = "아이템 Alt-클릭으로 가이드"
+-- L["Alt-click an item link, bag item or loot to open a guide that gets it."] = "아이템 링크, 가방 아이템, 전리품을 Alt-클릭하면 그것을 얻는 가이드를 엽니다."
+-- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "임무 줄이나 NPC 제목을 클릭하면 전투 중이 아닐 때 그 NPC도 대상으로 지정합니다. 징표 설정은 대상 버튼과 같습니다. 현재 대상이 바뀌며, 찾지 못하면 대상이 해제됩니다."
+-- L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "다른 사람의 가이드를 Polestar로 가져오는 두 가지 방법입니다. 맞는 쪽을 고르세요."
+-- L["Community addon"] = "커뮤니티 애드온"
+-- L["A whole route or a set of guides: a leveling route, every profession."] = "경로 전체나 가이드 묶음: 레벨업 경로, 모든 전문 기술."
+-- L["Install it like any addon, then restart the game."] = "다른 애드온처럼 설치한 뒤 게임을 다시 시작하세요."
+-- L["Updates: your addon app updates it."] = "업데이트: 애드온 관리 앱이 업데이트합니다."
+-- L["No size limit."] = "크기 제한 없음."
+-- L["Paste a string"] = "문자열 붙여 넣기"
+-- L["Want more than one guide?"] = "가이드가 여러 개 필요하세요?"
+-- L["A set of guides, or one too big for a string, comes as a community addon:"] = "가이드 묶음이나 문자열에 담기에 너무 큰 가이드는 커뮤니티 애드온으로 나옵니다:"
+-- L["Get it from wherever its author publishes it."] = "작성자가 배포하는 곳에서 받으세요."
+-- L["Its guides appear in the guide menu under Community guides, with the author's name. Settings, Community guides turns it on or off."] = "가이드는 작성자 이름과 함께 가이드 메뉴의 커뮤니티 가이드에 나타납니다. 설정, 커뮤니티 가이드에서 켜거나 끕니다."
+-- L["Guides someone shared with you, as an import string or a community addon."] = "누군가 가져오기 문자열이나 커뮤니티 애드온으로 공유한 가이드."
+-- L["Open the Import page; import clear / import delete <id>: remove imports"] = "가져오기 페이지 열기; import clear / import delete <ID>: 가져온 항목 삭제"
+-- L["This is a guide import string: paste it on the Import page."] = "가이드 가져오기 문자열입니다: 가져오기 페이지에 붙여 넣으십시오."
+-- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free). Press again to go back to your guide."] = "내가 받은 퀘스트를 자체 탭의 가이드로: 화살표가 가장 가까운 퀘스트로, 그다음 퀘스트로 안내합니다 (/polestar free). 다시 누르면 가이드로 돌아갑니다."
+-- L["Your own quests as a guide: the arrow leads to the nearest one, then the next."] = "내가 받은 퀘스트를 가이드로: 화살표가 가장 가까운 퀘스트로, 그다음 퀘스트로 안내합니다."
+-- L["Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "가까운 순: 가장 빨리 닿는 퀘스트, 그다음 그 주변 퀘스트. 분당 경험치 많은 순: 이동과 작업에 드는 시간 대비 퀘스트가 주는 경험치."
+-- L["Free mode: follow your own quests (on, off, nearest, xp)"] = "자유 모드: 내가 받은 퀘스트를 따라가기 (on, off, nearest, xp)"
+-- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free). Press again to go back to your guide."] = "내가 받은 퀘스트를 자체 탭의 가이드로: 화살표가 가장 가까운 퀘스트로, 그다음 퀘스트로 안내합니다 (/polestar free). 다시 누르면 가이드로 돌아갑니다."
+-- L["Return to %s"] = "%s(으)로 돌아가기"
+-- L["Free mode: the arrow takes your own quests, the most XP a minute first."] = "자유 모드: 화살표가 내가 받은 퀘스트로 안내합니다. 분당 경험치가 가장 많은 것부터."
+-- L["Free mode: the arrow takes your own quests, nearest first."] = "자유 모드: 화살표가 내가 받은 퀘스트로 안내합니다. 가까운 것부터."
+-- L["Free mode: the arrow takes your own quests, the best trip first: XP, progress and stops shared."] = "자유 모드: 화살표가 내가 받은 퀘스트로 안내합니다. 가장 좋은 경로부터: 경험치, 진행도, 겹치는 장소."
+-- L["Free mode: follow your own quests (on, off, nearest, xp)"] = "자유 모드: 내가 받은 퀘스트를 따라가기 (on, off, nearest, xp)"
+-- L["Your own quests as a guide: the arrow takes them in the order that gets the most done for the walk (or nearest first, or the most XP a minute)."] = "내 퀘스트를 가이드로: 화살표가 이동 거리 대비 가장 많이 해낼 수 있는 순서로 안내합니다(또는 가까운 순, 분당 경험치 많은 순)."
+-- L["Your own quests as a guide: the arrow leads to the nearest one, then the next."] = "내가 받은 퀘스트를 가이드로: 화살표가 가장 가까운 퀘스트로, 그다음 퀘스트로 안내합니다."
+-- L["Every quest of a zone at once. Tick one again to bring it back."] = "한 지역의 퀘스트를 한 번에 제외합니다. 다시 체크하면 되돌립니다."
+-- L["Ready to hand in"] = "제출 가능"
+-- L["Left out of Free mode. Click to bring it back."] = "자유 모드에서 제외됨. 클릭하면 되돌립니다."
+-- L["Stop"] = "중지"
+-- L["The last steps here aren't mapped"] = "이곳의 마지막 몇 걸음은 지도에 없습니다"
+-- L["None of these has a known place to hand it in."] = "이 중 제출 장소가 알려진 퀘스트가 없습니다."
+-- L["Travel time to this hand-in is unknown. Its location is still shown."] = "이 제출 장소까지의 이동 시간을 알 수 없습니다. 위치는 계속 표시됩니다."
+-- L["Hand-ins without a known location"] = "위치를 모르는 제출 퀘스트"
+-- L["Refining the travel order. Travel times are estimates."] = "이동 순서를 다듬는 중입니다. 이동 시간은 추정치입니다."
+-- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "이동 추정이 완전하지 않습니다. 가능한 추정치와 대략적인 거리로 순서를 정합니다."
+-- L["Waiting for your quest log."] = "퀘스트 목록을 기다리는 중입니다."
+-- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "퀘스트 제출 가이드를 불러오지 못했습니다. Polestar_Codex 애드온이 설치되어 켜져 있는지 확인하세요."
+-- L["Low drop rate: %s"] = "낮은 획득 확률: %s"
+-- L["1 quest for your level: %s gives it."] = "레벨에 맞는 퀘스트 1개: %s이(가) 줍니다."
+-- L["%d quests for your level, all here."] = "레벨에 맞는 퀘스트 %d개, 모두 여기 있습니다."
+-- L["%d quests for your level, %d of them here."] = "레벨에 맞는 퀘스트 %d개, 그중 %d개가 여기 있습니다."
+-- L["Quests for your level"] = "레벨에 맞는 퀘스트"
+-- L["About %s XP a minute"] = "분당 약 %s 경험치"
+-- L["Order: nearest first"] = "순서: 가까운 순"
+-- L["Order: most XP a minute first"] = "순서: 분당 경험치 많은 순"
+-- L["Bring back left-out quests (%d)"] = "제외한 퀘스트 되돌리기 (%d)"
+-- L["Unpin"] = "고정 해제"
+-- L["Pin to the top"] = "맨 위에 고정"
+-- L["Free mode takes this quest first, whatever the order."] = "순서와 상관없이 자유 모드가 이 퀘스트를 먼저 합니다."
+-- L["Leave out of Free mode"] = "자유 모드에서 제외"
+-- L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."] = "자유 모드에서 이 퀘스트를 더 이상 보여 주지 않습니다. 메뉴의 '제외한 퀘스트 되돌리기'로 다시 보여 줍니다."
+-- L["Start Free mode"] = "자유 모드 시작"
+-- L["Your quests in Free mode"] = "자유 모드의 내 퀘스트"
+-- L["With your quest, Free mode starts with %s."] = "이 퀘스트로 자유 모드는 %s부터 시작합니다."
+-- L["With your %d quests, Free mode starts with %s."] = "퀘스트 %d개로 자유 모드는 %s부터 시작합니다."
+-- L["You pick up quests"] = "퀘스트는 직접 받습니다"
+-- L["Polestar plans the order"] = "Polestar가 순서를 계획합니다"
+-- L["Expert"] = "전문가"
+-- L["Green"] = "녹색"
+-- L["Every finished quest in your log, none of them part of this step."] = "퀘스트 목록의 완료한 모든 퀘스트입니다. 이 단계에 포함된 것은 없습니다."
+-- L["Click for the shortest trip through their hand-ins"] = "클릭하면 제출 장소를 도는 가장 짧은 경로를 안내합니다"
+-- L["Hides this line until the number of finished quests changes."] = "완료한 퀘스트 수가 바뀔 때까지 이 줄을 숨깁니다."
+-- L["%d quests ready to hand in"] = "%d개의 퀘스트를 제출할 수 있음"
+-- L["Finished quests"] = "완료한 퀘스트"
+-- L["Materials in profession guides"] = "전문 기술 가이드의 재료"
+-- L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "전문 기술 가이드가 채집하거나 구매할 수 있는 재료를 어떻게 얻을지 정합니다. 그 가이드에 대해 답하기 전까지 적용됩니다. 묻기: 가이드를 열 때 카드로 묻고, 그동안은 혼합이 적용됩니다. 혼합은 레벨과 전문 기술로 가능한 것은 채집하고 나머지는 경매장에서 구매합니다. 상인 물품은 그대로 상인 단계로 남습니다."
+-- L["Materials window"] = "재료 창"
+-- L["Your choice"] = "직접 선택"
+-- L["Only from the Auction House"] = "경매장에서만"
+-- L["Not sold at the Auction House"] = "경매장에서 팔지 않음"
+-- L["Needs %s %d"] = "%s %d 필요"
+-- L["Drops from level %d"] = "레벨 %d부터 드롭"
+-- L["You're past its levels"] = "해당 레벨대를 지났습니다"
+-- L["Buy all"] = "모두 구매"
+-- L["Gather all"] = "모두 채집"
+-- L["Mobs of level %d-%d"] = "레벨 %d-%d 몹"
+-- L["You gather it"] = "직접 채집"
+-- L["Mix gathers them all: your level and professions can."] = "혼합은 모두 채집합니다: 레벨과 전문 기술로 가능합니다."
+-- L["Mix buys them all: your level and professions gather none of them yet."] = "혼합은 모두 구매합니다: 아직 레벨과 전문 기술로 채집할 수 있는 것이 없습니다."
+-- L["Mix gathers %s and buys %s."] = "혼합은 %s을(를) 채집하고 %s을(를) 구매합니다."
+-- L["Buying it all: about %s."] = "모두 구매하면: 약 %s."
+-- L["MATERIALS"] = "재료"
+-- L["How do you want to get them?"] = "재료를 어떻게 얻으시겠습니까?"
+-- L["The rest of the guide takes %s."] = "가이드의 나머지 부분에 %s이(가) 필요합니다."
+-- L["Mix"] = "혼합"
+-- L["Gather"] = "채집"
+-- L["Gather materials"] = "재료 채집"
+-- L["Buy materials"] = "재료 구매"
+-- L["Mix: choose per material"] = "혼합: 재료별 선택"
+-- L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "상인 물품(실, 염료, 유리병)은 어떤 방식에서도 상인 단계로 남습니다."
+-- L["%s still to get"] = "%s개 더 필요"
+-- L["You have them all"] = "모두 있습니다"
+-- L["Auctionator has the shopping list \"%s\"."] = "쇼핑 목록 \"%s\"이(가) 이제 Auctionator에 있습니다."
+-- L["You gather every material you can. One that takes a profession you don't have is bought."] = "채집할 수 있는 재료는 모두 채집합니다. 없는 전문 기술이 필요한 재료는 구매합니다."
+-- L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "경매장에서 파는 재료는 모두 구매합니다. 쇼핑 목록은 경매장 옆에 열립니다."
+-- L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "혼합은 레벨과 전문 기술로 가능한 것은 채집하고 나머지는 구매합니다. 재료마다 방법을 고를 수 있으며, 오른쪽 클릭하면 혼합의 방법으로 돌아갑니다."
+-- L["Materials: %s"] = "재료: %s"
+-- L["Materials"] = "재료"
+-- L["This range"] = "이 구간"
+-- L["Rest of the guide"] = "가이드의 나머지"
+-- L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "전문 기술 가이드를 열어 재료를 얻는 방법을 고르십시오: 채집, 구매 또는 혼합."
+-- L["No Auction House for self-found characters: you gather every material."] = "자수성가 캐릭터는 경매장을 이용할 수 없습니다: 모든 재료를 채집합니다."
+-- L["your skill %d"] = "내 숙련도 %d"
+-- L["Nothing left to get from your skill on."] = "현재 숙련도부터는 더 필요한 것이 없습니다."
+-- L["Nothing to buy."] = "구매할 것이 없습니다."
+-- L["No prices yet: a search at the Auction House prices what it finds."] = "아직 가격이 없습니다: 경매장에서 검색하면 찾은 것의 가격이 매겨집니다."
+-- L["Buying: about %s"] = "구매: 약 %s"
+-- L["(%d without a price yet)"] = "(%d개는 아직 가격 없음)"
+-- L["You have %s"] = "보유 금액: %s"
+-- L["Send to Auctionator"] = "Auctionator로 보내기"
+-- L["Copy list"] = "목록 복사"
+-- L["Show how the profession guide gets its materials"] = "전문 기술 가이드가 재료를 얻는 방법 보기"
+-- L["A long farm: bought instead"] = "긴 파밍: 대신 구매"
+-- L["Expert"] = "전문가"
+-- L["Green"] = "녹색"
+-- L["Your choice"] = "직접 선택"
+-- L["Only from the Auction House"] = "경매장에서만"
+-- L["Not sold at the Auction House"] = "경매장에서 팔지 않음"
+-- L["Needs %s skill %d"] = "%s 숙련도 %d 필요"
+-- L["Drops from level %d"] = "레벨 %d부터 드롭"
+-- L["You're past its levels"] = "해당 레벨대를 지났습니다"
+-- L["Buy all"] = "모두 구매"
+-- L["Gather all"] = "모두 채집"
+-- L["Mobs of level %d-%d"] = "레벨 %d-%d 몹"
+-- L["You gather it"] = "직접 채집"
+-- L["Mix gathers them all: your level and professions can."] = "혼합은 모두 채집합니다: 레벨과 전문 기술로 가능합니다."
+-- L["Mix buys them all: your level and professions gather none of them yet."] = "혼합은 모두 구매합니다: 아직 레벨과 전문 기술로 채집할 수 있는 것이 없습니다."
+-- L["Mix gathers %s and buys %s."] = "혼합은 %s을(를) 채집하고 %s을(를) 구매합니다."
+-- L["Buying it all: about %s."] = "모두 구매하면: 약 %s."
+-- L["MATERIALS"] = "재료"
+-- L["How do you want to get them?"] = "재료를 어떻게 얻으시겠습니까?"
+-- L["The rest of the guide takes %s."] = "가이드의 나머지 부분에 %s이(가) 필요합니다."
+-- L["Mix"] = "혼합"
+-- L["Gather"] = "채집"
+-- L["Gather materials"] = "재료 채집"
+-- L["Buy materials"] = "재료 구매"
+-- L["Mix: choose per material"] = "혼합: 재료별 선택"
+-- L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "상인 물품(실, 염료, 유리병)은 어떤 방식에서도 상인 단계로 남습니다."
+-- L["%s still to get"] = "%s개 더 필요"
+-- L["You have them all"] = "모두 있습니다"
+-- L["Auctionator has the shopping list \"%s\"."] = "쇼핑 목록 \"%s\"이(가) 이제 Auctionator에 있습니다."
+-- L["You gather every material you can. One that takes a profession you don't have is bought."] = "채집할 수 있는 재료는 모두 채집합니다. 없는 전문 기술이 필요한 재료는 구매합니다."
+-- L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "경매장에서 파는 재료는 모두 구매합니다. 쇼핑 목록은 경매장 옆에 열립니다."
+-- L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "혼합은 레벨과 전문 기술로 가능한 것은 채집하고 나머지는 구매합니다. 재료마다 방법을 고를 수 있으며, 오른쪽 클릭하면 혼합의 방법으로 돌아갑니다."
+-- L["Materials: %s"] = "재료: %s"
+-- L["Materials"] = "재료"
+-- L["This range"] = "이 구간"
+-- L["Rest of the guide"] = "가이드의 나머지"
+-- L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "전문 기술 가이드를 열어 재료를 얻는 방법을 고르십시오: 채집, 구매 또는 혼합."
+-- L["No Auction House for self-found characters: you gather every material."] = "자수성가 캐릭터는 경매장을 이용할 수 없습니다: 모든 재료를 채집합니다."
+-- L["your skill %d"] = "내 숙련도 %d"
+-- L["Nothing left to get from your skill on."] = "현재 숙련도부터는 더 필요한 것이 없습니다."
+-- L["Nothing to buy."] = "구매할 것이 없습니다."
+-- L["No prices yet: a search at the Auction House prices what it finds."] = "아직 가격이 없습니다: 경매장에서 검색하면 찾은 것의 가격이 매겨집니다."
+-- L["Buying: about %s"] = "구매: 약 %s"
+-- L["(%d without a price yet)"] = "(%d개는 아직 가격 없음)"
+-- L["You have %s"] = "보유 금액: %s"
+-- L["Send to Auctionator"] = "Auctionator로 보내기"
+-- L["Copy list"] = "목록 복사"
+-- L["Show how the profession guide gets its materials"] = "전문 기술 가이드가 재료를 얻는 방법 보기"
+-- L["A long farm: bought instead"] = "긴 파밍: 대신 구매"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안 퀘스트 아이템 버튼과 대상 버튼 옆, 행동 버튼 묶음에 귀환석을 표시합니다. 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["None of these has a known place to hand it in."] = "이 중 제출 장소가 알려진 퀘스트가 없습니다."
+-- L["%s loop on your map"] = "지도에 %s 순환 경로"
+-- L["Skin it"] = "무두질로 얻기"
+-- L["Free mode is on · following 1 quest"] = "자유 모드 켜짐 · 퀘스트 1개 진행 중"
+-- L["Free mode is on · following %d quests"] = "자유 모드 켜짐 · 퀘스트 %d개 진행 중"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "공략 후: 이 가이드의 끝이나 던전 페이지에서 '퀘스트 제출'을 선택하십시오."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "이 가이드의 단계 중 %d개(전체 %d개)가 선행 퀘스트입니다(약 %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "공략 후: 이 던전 퀘스트의 제출 장소와 후속 퀘스트를 안내하는 가이드."
+-- L["Needs %s"] = "필요: %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "이 던전의 퀘스트 1개가 건너뛰어서 제외되었습니다"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "이 던전의 퀘스트 %d개가 건너뛰어서 제외되었습니다"
+-- L["instances this hour: %d of %d"] = "이번 시간 인스턴스: %d / %d"
+-- L["Expert"] = "전문가"
+-- L["Green"] = "녹색"
+-- L["Craft %s until %d"] = "%s 제작 (%d까지)"
+-- L["Get %d %s"] = "%d개의 %s 구하기"
+-- L["Pick one way:"] = "방법 하나를 고르세요:"
+-- L["The last steps here aren't mapped"] = "이곳의 마지막 몇 걸음은 지도에 없습니다"
+-- L["Return to %s"] = "%s(으)로 돌아가기"
+-- L["A long farm: bought instead"] = "긴 파밍: 대신 구매"
+-- L["Return to %s"] = "%s(으)로 돌아가기"
+-- L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "퀘스트가 없는 던전에서도 우두머리만으로 표시합니다."
+-- L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "퀘스트가 있는 던전이나 공격대 안에서: 퀘스트에 남은 목표, 처치 순서대로의 우두머리, 획득할 아이템을 보여 줍니다. 가이드 창이 열려 있으면 그 안에 붙습니다."
+-- L["Only the objectives still open and the next two bosses."] = "아직 남은 목표와 다음 우두머리 둘만 표시합니다."
+-- L["Without quests too"] = "퀘스트가 없어도"
+-- L["%d / %d bosses"] = "우두머리 %d / %d"
+-- L["Every boss is down"] = "모든 우두머리 처치"
+-- L["Next: %s · then %s"] = "다음: %s · 그다음 %s"
+-- L["for your quest"] = "퀘스트용"
+-- L["in kill order"] = "처치 순서"
+-- L["loot it"] = "획득하세요"
+-- L["starts a quest"] = "퀘스트 시작"
+-- L["Accept guide quests"] = "가이드 퀘스트 수락"
+-- L["Turn in guide quests"] = "가이드 퀘스트 제출"
+-- L["Auto-accept"] = "자동 수락"
+-- L["Auto turn-in"] = "자동 제출"
+-- L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "경로의 다음 구간이 귀환석, 순간이동 또는 차원문일 때 화살표 아래에 나타나 그것을 시전하는 버튼입니다. 화살표를 오른쪽 클릭하면 구간을 건너뜁니다. 행동 버튼 묶음의 귀환석은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["Travel button under the arrow"] = "화살표 아래 이동 버튼"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표 아래 이동 버튼, 떠 있는 버튼과 미니맵 버튼."
+-- L["Paused for two hours without a dungeon: Polestar resumed."] = "던전 없이 2시간 동안 일시 정지되어 Polestar가 다시 시작했습니다."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["No quest in your log waits for a later guide."] = "이후 가이드를 기다리는 퀘스트가 목록에 없습니다."
+-- L["Handed in in %s"] = "%s에서 제출"
+-- L["You've reached the end of this guide."] = "이 가이드의 끝에 도달했습니다."
+-- L["Choose where to go next"] = "다음 갈 곳 선택"
+-- L["You've reached the end of %s"] = "%s의 끝에 도달했습니다"
+-- L["1 step was left undone."] = "완료하지 않은 단계가 1개 있습니다."
+-- L["%d steps were left undone."] = "완료하지 않은 단계가 %d개 있습니다."
+-- L["%d steps left in %s"] = "%2$s에 %1$d단계 남음"
+-- L["1 step left in %s"] = "%s에 1단계 남음"
+-- L["Do or skip what's left, and you choose where to go next."] = "남은 것을 하거나 건너뛰면 다음에 갈 곳을 고릅니다."
+-- L["Do or skip what's left, and the next guide follows."] = "남은 것을 하거나 건너뛰면 다음 가이드가 이어집니다."
+-- L["Do or skip what's left, and the guide ends."] = "남은 것을 하거나 건너뛰면 가이드가 끝납니다."
+-- L["1 quest in your log carries on to a later guide"] = "퀘스트 목록의 퀘스트 1개가 이후 가이드로 이어집니다"
+-- L["%d quests in your log carry on to later guides"] = "퀘스트 목록의 퀘스트 %d개가 이후 가이드로 이어집니다"
+-- L["A later guide of your route hands these in: keep them. Click to see each with its guide."] = "경로의 이후 가이드에서 제출합니다: 보관하십시오. 클릭하면 각 퀘스트와 해당 가이드를 봅니다."
+-- L["Carried to later guides"] = "이후 가이드로 이어지는 퀘스트"
+-- L["Keep or abandon them"] = "보관 또는 포기"
+-- L["Each with its Abandon button, which asks in the game's own window first."] = "각 퀘스트에 포기 버튼이 있으며, 먼저 게임 자체 창에서 확인합니다."
+-- L["%s · at level %d"] = "%s · %d레벨"
+-- L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight or stable master"] = "가장 가까운 상급자, 직업 상급자, 수리, 마법 재료, 상인, 여관주인, 은행, 경매장, 비행 조련사 또는 야수 관리인을 화살표로 가리킴"
+-- L["Your class quest is done. Back to %s."] = "직업 퀘스트를 마쳤습니다. %s(으)로 돌아갑니다."
+-- L["Close and return"] = "닫고 돌아가기"
+-- L["Get it from %s, %s."] = "%s에게서 받으십시오, %s."
+-- L["Get it from %s."] = "%s에게서 받으십시오."
+-- L["Your route takes you there at %s."] = "경로상 %s에 그곳으로 갑니다."
+-- L["Open in a new tab"] = "새 탭에서 열기"
+-- L["No class quest is due for this character."] = "이 캐릭터에게 해당하는 직업 퀘스트가 없습니다."
+-- L["Show the class quest heads-up again (the next one due, or a quest id)"] = "직업 퀘스트 알림 다시 보기 (다음 차례 또는 퀘스트 ID)"
+-- L["Summon %s"] = "%s 소환"
+-- L["%s ready"] = "%s 준비됨"
+-- L["Chime"] = "알림음"
+-- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "직업 연계 퀘스트 카드나 사전 알림이 처음 표시될 때 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
+-- L["Class quest chime"] = "직업 퀘스트 알림음"
+-- L["Kept in your log: %s"] = "퀘스트 목록에 남겨 둠: %s"
+-- L["If you run it later, the dungeon's page has a hand-in guide for them."] = "나중에 던전을 진행하면, 던전 페이지에 제출 가이드가 있습니다."
+-- L["%s next: start looking for a group."] = "다음은 %s: 파티를 찾기 시작하십시오."
+-- L["%s in %d steps: start looking for a group."] = "%s까지 %d단계: 파티를 찾기 시작하십시오."
+-- L["Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests."] = "이 가이드의 일부 퀘스트는 %s에서 이어집니다. 전부 하려면 거기서 시작하거나, 여기서 계속하십시오. 가이드가 근처 퀘스트로 채웁니다."
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "균형: 이동과 남은 작업 대비 퀘스트가 주는 경험치. 이미 시작한 퀘스트, 장소나 몬스터가 겹치는 퀘스트, 가는 길의 제출에는 더 높게. 가까운 순: 가장 빨리 닿는 퀘스트, 그다음 그 주변 퀘스트. 분당 경험치 많은 순: 이동과 작업에 드는 시간 대비 퀘스트가 주는 경험치."
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "자유 모드: 내가 받은 퀘스트를 따라가기 (on, off, balanced, nearest, xp)"
+-- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "가까운 퀘스트가 없으면, 레벨에 맞는 퀘스트가 가장 많은 지역이 먼저 나오고 화살표가 퀘스트를 주는 NPC로 안내합니다."
+-- L["You're in Free mode: your own quests, planned for you."] = "자유 모드입니다: 내 퀘스트를 나에게 맞게 계획합니다."
+-- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "제출할 수 있는 완료된 퀘스트의 경험치를 게임 경험치 바와 그 툴팁에 표시합니다."
+-- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "죽음의 소원은 엘리트를 위한 큰 쿨다운이자 공포 해제기입니다; 또한 폭풍을 엽니다."
+-- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "픽셀과 화면 비율로 표시됩니다: 숫자를 클릭해 픽셀을 입력하거나 창 모서리의 손잡이를 끄십시오. 자동에서 바꾸면 고정으로 전환됩니다. 긴 단계는 스크롤됩니다."
+-- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "직업 연계 퀘스트 카드나 사전 알림이 처음 표시될 때 짧은 알림음. 게임 효과음이 꺼져 있으면 나지 않습니다."
+-- L["Then any of: %s"] = "그다음 다음 중 하나: %s"
+-- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "가이드 창 위에 알림 카드가 뜰 때(던전 개방, 경매장 구매, 새 Polestar 버전), 그리고 직업 퀘스트 연계 카드가 가이드 창에 처음 표시될 때 짧은 알림음을 냅니다. 레벨 업 주문 카드와 낮은 등급 카드는 소리를 내지 않습니다. 게임 효과음이 꺼져 있으면 울리지 않습니다."
+-- L["The language Polestar shows and the sounds it plays."] = "Polestar가 표시하는 언어와 재생하는 소리입니다."
+-- L["Language, profiles and gamepad."] = "언어, 프로필, 게임패드."

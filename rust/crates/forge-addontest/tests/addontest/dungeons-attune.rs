@@ -15,6 +15,7 @@
 
 use forge_addontest::codex::{fixture, write_codex_pack, CodexOpts, CodexPack};
 use forge_addontest::dsl::plain;
+use forge_addontest::playtest::SIMULATE;
 use forge_addontest::run::{addons_dir, join, root};
 use forge_addontest::{emitted, fake_locale, is_match, lua_value, text, truthy, Addon, RunAddon};
 use forge_data::codex::attune::attunements_of;
@@ -862,6 +863,63 @@ emit(walk)"#,
 	assert_eq!(walk[0]["entrance"], json!(false), "level 18: the arrow is not on the entrance");
 }
 
+// The Shadowforge Key's guide (Dark Iron Legacy, 3801 > 3802) went straight to Blackrock Depths' entrance: Franclorn
+// Forgewright gives and takes both quests and only a dead character sees him, and #558 made such an accept or
+// turn-in optional, so the engine passed both quests by. An attunement's quests are what it needs: here a ghost-only
+// NPC's goals stay to do, each saying how to reach him, and the guide plays every step to the entrance.
+#[test]
+fn a_ghost_only_npc_s_accepts_and_turn_ins_stay_to_do_in_an_attunement_guide_their_goal_saying_how_and_the_engine_walks_every_step() {
+	let f = Fx::new();
+	let mut c = f.codex.clone();
+	c["npcs"]["3448"]["ghostOnly"] = json!(true);
+	let pk = pack_of(&c, &f.inputs);
+	let out = f.run(
+		&pk,
+		&format!(
+			r#"
+local def = D.AttuneGuide("wailing-caverns", "fang")
+local ghost = {{}}
+for _, s in ipairs(def.steps) do
+	for _, g in ipairs(s.goals) do
+		if g.npc == 3448 then ghost[#ghost + 1] = {{ goal = g.t .. ":" .. g.quest, optional = g.optional or false, note = g.note or false }} end
+	end
+end
+emit({{ steps = describe(def), ghost = ghost }})
+D.Attune("wailing-caverns", "fang")
+stub.advance(0.6)
+SIM_GUIDE = Polestar.Engine.GetGuide()
+{SIMULATE}"#,
+			SIMULATE = SIMULATE.as_str()
+		),
+		"Horde",
+		"Tauren",
+	);
+	let (built, played) = (&out[0], &out[1]);
+	assert_eq!(
+		built["steps"],
+		json!([
+			{ "title": "Rite of the Serpent", "goals": "accept:90001 turnin:90001" },
+			{ "title": "The Serpent's Trial", "goals": "accept:90002 collect:90002 turnin:90002" },
+			{ "title": "Fang of the Serpent", "goals": "rep accept:90003 turnin:90003" },
+			{ "title": "Wailing Caverns", "goals": "note goto" },
+		])
+	);
+	let how = "Only visible while dead: die nearby and talk to them as a ghost.";
+	assert_eq!(
+		built["ghost"],
+		json!([
+			{ "goal": "turnin:90001", "optional": false, "note": how },
+			{ "goal": "accept:90002", "optional": false, "note": how },
+			{ "goal": "turnin:90002", "optional": false, "note": how },
+			{ "goal": "accept:90003", "optional": false, "note": how },
+		]),
+		"Tonga's goals are the chain: to do, not skipped"
+	);
+	assert!(!truthy(&played["stuck"]), "stuck: {}", played["stuck"]);
+	assert_eq!(played["done"], true);
+	assert_eq!(played["visited"], played["steps"], "the engine stops at every step, none passed as done");
+}
+
 // What Comes Around...: Lookup's guide for the quest said "Collect Head of Targorr" with the arrow left beside
 // Guard Berton, who takes it; Targorr is a boss inside the Stockade and the data has no place for him outside
 // (#3613). A quest guide sends an inside source's item to its instance's entrance, as the attunement guides do,
@@ -889,6 +947,68 @@ emit({ why = why or false, goals = goals, note = def and def.steps[1].note or fa
 	assert_eq!(out[0]["why"], json!(false));
 	assert_eq!(out[0]["goals"], json!(["accept 1413 52.2 31.9", "collect 1413 46 36.4", "turnin 1413 52.2 31.9"]), "the head at the caverns' entrance");
 	assert_eq!(out[0]["note"], json!("Head of Kresh: inside Wailing Caverns."), "the step says what is inside where");
+}
+
+// The Power to Destroy...: Free mode led to Orgrimmar's bank for the books that drop inside Ragefire Chasm (#4895).
+// The drop's NPCs have no place outside, so Free mode's quest step fell back to the objective's own recorded spot.
+// Free mode sends an inside source's item to its instance's entrance, as Lookup's quest guides do (#3613).
+#[test]
+fn issue_4895_free_mode_sends_a_drop_from_inside_an_instance_to_its_entrance_not_the_objectives_own_spot() {
+	let f = Fx::new();
+	let mut c = f.codex.clone();
+	c["items"]["90061"] = json!({ "id": 90061, "name": "Head of Kresh", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [{ "type": "drop", "npc": 3653, "chance": 100 }] });
+	c["quests"]["90062"] = json!({ "id": 90062, "title": "What Comes Around", "level": 18, "minLevel": 10, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [3448], "object": [], "item": [] }, "end": { "npc": [3448], "object": [] },
+		"objectives": [{ "type": "item", "id": 90061, "count": 1, "text": "Head of Kresh", "map": 1413, "x": 70, "y": 70 }], "pre": [], "preAny": [], "rewards": [], "choices": [] });
+	let pk = pack_of(&c, &f.inputs);
+	let scene = r#"
+stub.world.accept(90062, { { text = "Head of Kresh: 0/1", required = 1, type = "item" } }, "What Comes Around")
+stub.advance(1)
+assert(Polestar.Free.Load())
+local steps, info = Polestar.Free.Steps()
+local goals = {}
+for i, goal in ipairs(steps[1] and steps[1].goals or {}) do goals[i] = goal.t .. " " .. (goal.map and table.concat({ goal.map, goal.x, goal.y }, " ") or "nowhere") end
+local p = info.rows[1] and info.rows[1].place
+emit({ goals = goals, place = p and table.concat({ p.map, p.x, p.y }, " ") or false, note = steps[1] and steps[1].note or false })"#;
+	let out = f.run(&pk, scene, "Horde", "Tauren");
+	assert_eq!(out[0]["goals"], json!(["collect 1413 46 36.4", "turnin 1413 52.2 31.9"]), "the head at the caverns' entrance");
+	assert_eq!(out[0]["place"], json!("1413 46 36.4"), "Free mode leads to the entrance");
+	assert_eq!(out[0]["note"], json!("Dungeon: Wailing Caverns. Head of Kresh: inside Wailing Caverns."), "the step says it is the dungeon's quest, and what is inside where");
+	// Already inside Wailing Caverns: not sent back out to its door; the head keeps the objective's own spot.
+	let inside = format!("stub.world.inInstance = true\nfunction GetInstanceInfo() return \"Wailing Caverns\", \"party\", 1, \"Normal\", 5, 0, false, 43 end\n{scene}");
+	let out = f.run(&pk, &inside, "Horde", "Tauren");
+	assert_eq!(out[0]["goals"][0], json!("collect 1413 70 70"), "inside: no way out to the entrance: {}", out[0]);
+}
+
+// The God Hakkar: Lookup's guide for the quest left the arrow on Yeh'kinya for "Collect Filled Egg of Hakkar"; no
+// source gives the egg, it is filled with the Essence of Hakkar, which drops inside the Sunken Temple (#4148). An
+// item objective the Codex says is made from an item the quest needs (madeFrom) goes where that item comes from:
+// the instance's entrance, the step saying what is inside.
+#[test]
+fn issue_4148_a_lookup_quest_guide_sends_an_item_made_from_a_drop_inside_an_instance_to_its_entrance() {
+	let f = Fx::new();
+	let mut c = f.codex.clone();
+	c["items"]["90061"] =
+		json!({ "id": 90061, "name": "Essence of Kresh", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [{ "type": "drop", "npc": 3653, "chance": 100 }] });
+	c["items"]["90063"] = json!({ "id": 90063, "name": "Filled Egg", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	c["quests"]["90062"] = json!({ "id": 90062, "title": "The God Kresh", "level": 18, "minLevel": 10, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [3448], "object": [], "item": [] }, "end": { "npc": [3448], "object": [] },
+		"objectives": [{ "type": "item", "id": 90063, "count": 1, "text": "Filled Egg", "madeFrom": [90061] }], "pre": [], "preAny": [], "rewards": [], "choices": [] });
+	let pk = pack_of(&c, &f.inputs);
+	let out = f.run(
+		&pk,
+		r#"
+Polestar.Set("lookup.enabled", true)
+local def, why = Polestar.Lookup.BuildGuide("quest", 90062)
+local goals = {}
+for i, goal in ipairs(def and def.steps[1].goals or {}) do goals[i] = goal.t .. " " .. (goal.map and table.concat({ goal.map, goal.x, goal.y }, " ") or "nowhere") end
+emit({ why = why or false, goals = goals, note = def and def.steps[1].note or false })"#,
+		"Horde",
+		"Tauren",
+	);
+	assert_eq!(out[0]["why"], json!(false));
+	assert_eq!(out[0]["goals"], json!(["accept 1413 52.2 31.9", "collect 1413 46 36.4", "turnin 1413 52.2 31.9"]), "the egg at the caverns' entrance, not the giver");
+	assert_eq!(out[0]["note"], json!("Essence of Kresh: inside Wailing Caverns."), "the step says what is inside where");
 }
 
 #[test]
@@ -935,7 +1055,7 @@ fn keys_fixture(codex: &Value, inputs: &Value) -> (Value, Value) {
 	let mut table = inputs["attunementTable"].clone();
 	let list = table["attunements"].as_array_mut().unwrap();
 	list.push(json!({ "key": "wailing-caverns", "id": "sewer", "name": "Sewer Key", "kind": "key", "need": "one", "item": 90063, "goal": [90061], "onAccept": true, "note": "Opens the sewer." }));
-	list.push(json!({ "key": "wailing-caverns", "id": "tome", "name": "Tome of Secrets", "kind": "item", "need": "one", "item": 90066, "via": 90064, "useAt": { "kind": "npc", "id": 3448 }, "note": "Calls up a secret." }));
+	list.push(json!({ "key": "wailing-caverns", "id": "tome", "name": "Tome of Secrets", "kind": "item", "need": "one", "item": 90066, "via": 90064, "useAt": { "kind": "npc", "id": 3448 }, "viaWhere": "It lies on a table up the stairs.", "note": "Calls up a secret." }));
 	list.push(json!({ "key": "wailing-caverns", "id": "brand", "name": "The Serpent's Brand", "kind": "attunement", "need": "each", "goal": [90069], "note": "Lets you in." }));
 	let mut inp = inputs.clone();
 	inp["attunementTable"] = table;
@@ -962,7 +1082,7 @@ stub.world.addItem(90063)
 emit(states("wailing-caverns", "sewer"))
 local tome = D.AttuneGuide("wailing-caverns", "tome")
 emit({ steps = describe(tome), chest = at(tome.steps[1].goals[1]), chestNote = tome.steps[1].goals[2].text,
-	use = at(tome.steps[2].goals[1]), made = at(tome.steps[2].goals[2]), useNote = tome.steps[2].note })
+	chestWhere = tome.steps[1].note or false, use = at(tome.steps[2].goals[1]), made = at(tome.steps[2].goals[2]), useNote = tome.steps[2].note })
 stub.world.addItem(90066)
 emit(states("wailing-caverns", "tome"))
 local brand = D.AttuneGuide("wailing-caverns", "brand")
@@ -993,6 +1113,7 @@ emit({ steps = describe(brand), turnin = at(brand.steps[1].goals[2]), note = bra
 		])
 	);
 	assert_eq!(json!([tome["chest"], tome["chestNote"]]), json!(["1436 42.5 71.7", "Black Tome: inside The Deadmines."]), "a chest with no object name, at its instance's entrance");
+	assert_eq!(tome["chestWhere"], "It lies on a table up the stairs.", "#4424: the chest's step says where in the instance the tome lies");
 	assert_eq!(json!([tome["use"], tome["made"]]), json!(["1413 52.2 31.9", "1413 52.2 31.9"]), "used where Tonga stands");
 	assert_eq!(tome["useNote"], "Use Black Tome beside Tonga Runetotem: it becomes Tome of Secrets.");
 	assert_eq!(json!([made["done"], made["states"]]), json!([true, ["skip", "done"]]), "the made item owned: done");
@@ -1068,6 +1189,58 @@ emit(DS.atts[1].Meta:GetText())"#,
 	assert_eq!(out[0], "Zugangsquest  \u{b7}  Jeder braucht sie  \u{b7}  Ab Stufe 17");
 }
 
+// The next step of a chest (the Tome of Dalaran's Black Tome) names its object in the client's language
+// (Polestar.Names), and in English where the language has no name for it, as the drop and gift steps' NPCs do:
+// a Russian client read "(источник: Black Tome)" before.
+#[test]
+fn the_next_step_names_its_object_in_the_client_language_and_in_english_where_it_has_none() {
+	let f = Fx::new();
+	let out = f.run_ui(
+		r#"
+local step = { kind = "object", item = { id = 276561, name = "Black Tome" }, object = { kind = "object", id = 659376, name = "Black Tome" } }
+emit(Polestar.UI.Attunements.StepWords(step, "open"))
+Polestar.Names.AddChunk("itIT", "object", 659376, 659376, "\n659376\tTomo nero\n")
+emit(Polestar.UI.Attunements.StepWords(step, "open"))"#,
+		&fake_locale("itIT", &[("%s from %s", "%s da %s")]),
+	);
+	assert_eq!(out, vec![json!("Black Tome da Black Tome"), json!("Black Tome da Tomo nero")]);
+}
+
+#[test]
+fn the_next_step_uses_client_names_for_quest_givers_items_and_their_sources() {
+	let f = Fx::new();
+	let out = f.run_ui(
+		r#"
+local stepWords, names = Polestar.UI.Attunements.StepWords, Polestar.Names
+local npc = { kind = "npc", id = 31, name = "Elizabeth" }
+local item = { id = 42, name = "Key" }
+local object = { kind = "object", id = 53, name = "Door" }
+local quest = { kind = "quest", id = 64, title = "The quest", start = npc }
+local function lines()
+	return {
+		stepWords(quest, "open"),
+		stepWords({ kind = "drop", item = item, npc = npc }, "open"),
+		stepWords({ kind = "gift", item = item, npc = npc }, "open"),
+		stepWords({ kind = "use", from = item, at = object }, "open"),
+	}
+end
+emit(lines())
+names.AddChunk("itIT", "npc", 31, 31, "\n31\tElisabetta\n")
+names.AddChunk("itIT", "item", 42, 42, "\n42\tChiave\n")
+names.AddChunk("itIT", "object", 53, 53, "\n53\tPorta\n")
+names.AddChunk("itIT", "quest", 64, 64, "\n64\tLa missione\n")
+emit(lines())"#,
+		&fake_locale("itIT", &[("Pick up %s from %s", "Accetta %s da %s"), ("%s from %s", "%s da %s"), ("%s gives you %s", "%s ti dà %s"), ("Use %s beside %s", "Usa %s accanto a %s")]),
+	);
+	assert_eq!(
+		out,
+		vec![
+			json!(["Accetta The quest da Elizabeth", "Key da Elizabeth", "Elizabeth ti dà Key", "Usa Key accanto a Door"]),
+			json!(["Accetta La missione da Elisabetta", "Chiave da Elisabetta", "Elisabetta ti dà Chiave", "Usa Chiave accanto a Porta"]),
+		]
+	);
+}
+
 // ---------------------------------------------------------------------------
 // The Attunements section (UI/Attunements.lua, #3695)
 // ---------------------------------------------------------------------------
@@ -1138,15 +1311,15 @@ emit({ section = P.Section(), later = list(), notes = notes })"#,
 	assert_eq!(
 		fresh["fresh"],
 		json!([
-			["fang", "Wailing Caverns", [0, 3], "Next: Pick up Rite of the Serpent from Nara Wildmane", false, true, false],
 			["smelting-key", "The Deadmines", [0, 1], "Next: Smelting Key from Edwin VanCleef", false, true, false],
+			["fang", "Wailing Caverns", [0, 3], "Next: Pick up Rite of the Serpent from Nara Wildmane", false, true, false],
 		]),
-		"the Horde's two, by level; the Alliance's Ironclad Key left out"
+		"the Horde's two, by level then the instance's name; the Alliance's Ironclad Key left out"
 	);
-	assert_eq!(fresh["fresh"][0][2], fresh["counted"], "the bar counts what AttunementState says");
-	assert_eq!(progress["progress"][0][2], json!([1, 3]));
-	assert_eq!(progress["progress"][0][2], progress["counted"]);
-	assert_eq!(progress["progress"][0][3], "Next: Finish The Serpent's Trial", "the quest in the log is the next step");
+	assert_eq!(fresh["fresh"][1][2], fresh["counted"], "the bar counts what AttunementState says");
+	assert_eq!(progress["progress"][1][2], json!([1, 3]));
+	assert_eq!(progress["progress"][1][2], progress["counted"]);
+	assert_eq!(progress["progress"][1][3], "Next: Finish The Serpent's Trial", "the quest in the log is the next step");
 	assert_eq!(progress["asked"], json!(["wailing-caverns:fang", "wailing-caverns:fang"]), "Guide me opens the dungeon page's guide");
 	assert_eq!(progress["link"], "All attunements and keys", "the dungeon page links here");
 	assert_eq!(later["section"], "Attunements", "the link opens the section");
@@ -1189,7 +1362,7 @@ local last = AT.Shown()[#AT.Shown()]
 local lastCard
 for _, c in ipairs(AT.cards) do if c:IsShown() and c.psId == last.id then lastCard = c end end
 emit({ icon = icon, first = first, sideBySide = y1 == y2 and x2 > x1, sameHeight = c1:GetHeight() == c2:GetHeight(), art = art,
-	guide = c1.Guide.Label:GetText(), last = { last.id, last.glyph, lastCard:GetAlpha() } })"#,
+	guide = c1.Guide.Label:GetText(), titles = { c1.Title:GetText(), c2.Title:GetText() }, metas = { c1.Meta:GetText(), c2.Meta:GetText() }, last = { last.id, last.glyph, lastCard:GetAlpha() } })"#,
 		"",
 	);
 	let out = &out[0];
@@ -1199,5 +1372,11 @@ emit({ icon = icon, first = first, sideBySide = y1 == y2 and x2 > x1, sameHeight
 	assert_eq!(out["sameHeight"], true, "a row's cards as tall as each other: {out}");
 	assert_eq!(out["art"], true, "the picture band: {out}");
 	assert_eq!(out["guide"], "Guide me");
+	assert_eq!(out["titles"], json!(["Wailing Caverns", "The Deadmines"]), "the title is the instance the card opens: {out}");
+	assert_eq!(
+		out["metas"],
+		json!(["Fang of the Serpent  ·  Attunement  ·  Everyone entering needs it  ·  From level 17", "Smelting Key  ·  Key  ·  One in the group is enough"]),
+		"the key's own name leads the facts: {out}"
+	);
 	assert_eq!(out["last"], json!(["smelting-key", "check", 0.6]), "done: ticked, at the end, dimmed: {out}");
 }

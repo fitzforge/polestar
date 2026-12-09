@@ -12,6 +12,11 @@
 -- SetAttribute, Show, Hide, SetPoint, ClearAllPoints and SetScale raise a Lua
 -- error while stub.inCombat is true, as the client blocks them.
 --
+-- SetRaidTarget is protected for addon code (#4201, #4449: ADDON_ACTION_FORBIDDEN
+-- reached the player even out of combat lockdown): the stub counts EVERY call
+-- from the addon's Lua in q.forbidden ({ unit, index } each) and does nothing.
+-- Raid icons are set by secure macros (/tm), which run through q.ran.
+--
 -- Map 9000 (continent 0) spans world wx 1000..-1000 (top..bottom) and
 -- wy 1000..-1000 (left..right): map (50, 50) is the origin, 1% = 20 yd.
 -- Zone 9002 lies south of it (wx -1000..-3000), and continent map 9100 holds
@@ -84,6 +89,9 @@ local function guard(name)
 	end
 end
 for _, name in ipairs({ "SetAttribute", "Show", "Hide", "SetPoint", "ClearAllPoints", "SetScale" }) do guard(name) end
+
+q.forbidden = {}
+function SetRaidTarget(unit, index) q.forbidden[#q.forbidden + 1] = { unit, index } end
 
 local createFrame = CreateFrame
 function CreateFrame(kind, name, parent, template, id)
@@ -266,9 +274,17 @@ function C_UnitAuras.GetPlayerAuraBySpellID(id) return q.auras[id] end
 ---------------------------------------------------------------------------
 
 -- q.items[id] = { name, quality = 0..5, price (sell, copper), classID, spell, noValue, icon, questID (begins that
--- quest), questItem (an item for a quest) }
+-- quest), questItem (an item for a quest), level (item level), bind (bindType) }. A slot's `worn` is what the
+-- merchant pays for a damaged item in it (less than its price), as the slot's tooltip says (C_TooltipInfo.GetBagItem's
+-- SellPrice line) and a sale pays; its `bound`: soulbound (ContainerItemInfo.isBound).
 function q.addItem(bag, slot, id, count)
 	q.bags[bag].slots[slot] = { itemID = id, stackCount = count or 1 }
+end
+
+-- What a merchant pays for the slot's stack.
+local function slotPrice(s)
+	local it = q.items[s.itemID] or {}
+	return s.worn or (it.price or 0) * s.stackCount
 end
 
 local function slotInfo(bag, slot)
@@ -277,7 +293,7 @@ local function slotInfo(bag, slot)
 	if not s then return nil end
 	local it = q.items[s.itemID] or {}
 	return {
-		itemID = s.itemID, stackCount = s.stackCount, quality = it.quality, isLocked = s.locked or false,
+		itemID = s.itemID, stackCount = s.stackCount, quality = it.quality, isLocked = s.locked or false, isBound = s.bound or false,
 		hasNoValue = it.noValue or false, hyperlink = "|Hitem:" .. s.itemID .. "|h[" .. (it.name or "?") .. "]|h",
 		iconFileID = it.icon or 134400, itemName = it.name or "?",
 	}
@@ -297,12 +313,21 @@ function C_Container.UseContainerItem(bag, slot)
 	call("UseContainerItem", bag, slot)
 	local s = q.bags[bag].slots[slot]
 	if s and q.merchantOpen then
-		local it = q.items[s.itemID] or {}
-		q.money = q.money + (it.price or 0) * s.stackCount
+		q.money = q.money + slotPrice(s)
 		q.sold = q.sold or {}
 		table.insert(q.sold, s.itemID)
 		q.bags[bag].slots[slot] = nil
 	end
+end
+-- The slot's tooltip: its sell price line (TooltipDataLineType 11) for an item with a price.
+function C_TooltipInfo.GetBagItem(bag, slot)
+	local b = q.bags[bag]
+	local s = b and b.slots[slot]
+	if not s then return nil end
+	local it = q.items[s.itemID] or {}
+	local lines = { { type = 0, leftText = it.name or "?" } }
+	if not it.noValue and (it.price or 0) > 0 then lines[#lines + 1] = { type = 11, price = slotPrice(s) } end
+	return { lines = lines }
 end
 -- Free slots per bag; q.bags[bag].family marks a quiver or other special bag.
 function C_Container.GetContainerNumFreeSlots(bag)
@@ -407,7 +432,8 @@ function C_Item.GetItemInfo(item)
 	local id = type(item) == "number" and item or tonumber(tostring(item):match("item:(%d+)"))
 	local it = id and q.items[id]
 	if not it or it.uncached then return nil end
-	return it.name, "|Hitem:" .. id .. "|h[" .. (it.name or "?") .. "]|h", it.quality, 1, it.minLevel or 1, "", "", 1, it.equipLoc or "", 134400, it.price
+	return it.name, "|Hitem:" .. id .. "|h[" .. (it.name or "?") .. "]|h", it.quality, it.level or 1, it.minLevel or 1, "", "", 1, it.equipLoc or "", 134400, it.price,
+		it.classID or 0, it.subclassID or 0, it.bind or 0
 end
 -- Spell names: the client's Drink and Food (spells 430 and 433).
 C_Spell = C_Spell or {}
@@ -836,6 +862,11 @@ function StaticPopup_Hide(which)
 end
 function q.showPopup(which) q.shownPopups[which] = { which = which } end
 
+-- The replace-enchant confirmations (GameDialogDefs.lua's REPLACE_ENCHANT and
+-- REPLACE_TRADESKILL_ENCHANT Accepts).
+function C_Item.ReplaceEnchant() call("ReplaceEnchant") end
+function C_Item.ReplaceTradeskillEnchant() call("ReplaceTradeskillEnchant") end
+
 GuildInviteFrame = CreateFrame("Frame", "GuildInviteFrame", UIParent)
 GuildInviteFrame:Hide()
 GuildInviteFrame:SetScript("OnHide", function() call("GuildInviteFrame:Hide") end)
@@ -856,6 +887,13 @@ function C_AddOns.DoesAddOnExist(name) return q.installed[name] ~= nil or stub.a
 function C_AddOns.GetAddOnInfo(name)
 	local enabled = q.installed[name] == true or stub.addonsLoaded[name] == true
 	return name, name, "", enabled, enabled and nil or "DISABLED", "INSECURE"
+end
+-- 2 (on for every character) while enabled, 0 while disabled, as the client
+-- gives it for an addon that has not loaded yet.
+local enableState = C_AddOns.GetAddOnEnableState
+function C_AddOns.GetAddOnEnableState(name, character)
+	if q.installed[name] == nil and not stub.addonsLoaded[name] then return enableState(name, character) end
+	return (q.installed[name] or stub.addonsLoaded[name]) and 2 or 0
 end
 
 ---------------------------------------------------------------------------

@@ -32,7 +32,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_TINT = 0.22
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
-		local raised, clear = Theme.House("raised"), transparent()
+		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
 			t:SetVertexColor(r, g, b, Theme.House("clearShade"))
@@ -103,6 +103,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		local h = max(GF.HERE_H, y + 3 + 3)
 		hb:SetSize(width, h)
 		here:SetHeight(h)
+		-- The layout's and the skin's turn (hooks.guideHere(here, width)): the heading and the rows stand where
+		-- Polestar puts them. Also when the panel lays itself out alone (GF.HereChanged, GF.HereMoved: a distance
+		-- changed and the height held), where no guideLayout follows.
+		GF.Hook("guideHere", here, width)
 		return h
 	end
 	-- "While you're here" (Engine.GetWhileHereList): quick objectives of later
@@ -131,6 +135,20 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	function GF.FillHere(E)
 		local list = E.GetWhileHereList()
+		-- A guide whose kind has no quest rows here (a profession guide: Core/Guides.lua, GuideKinds) keeps
+		-- its own work and leaves out quests to take, do or hand in. `at`: each row's place in the Engine's
+		-- list, which Aim and Not now go by.
+		local at = {}
+		if list and list[1] and not GF.KindHas("whileHereQuests") then
+			local kept = {}
+			for i, v in ipairs(list) do
+				if not (v.quest or v.here == "turnin") then
+					kept[#kept + 1] = v
+					at[#kept] = i
+				end
+			end
+			list = kept
+		end
 		local Timed = GF.live and ns.Timed or nil
 		if Timed and Timed.OffRoute and not GF.InCombat() then GF.offs = Timed.OffRoute(GF.offs) end
 		local offs = Timed and GF.offs or {}
@@ -176,7 +194,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		for i, v in ipairs(list) do
 			local r = GF.HereRow(nOff + i)
-			r.psView, r.psOff, r.psAt = v, nil, i
+			r.psView, r.psOff, r.psAt = v, nil, at[i] or i
 			keys[nOff + i] = v.step .. ":" .. v.index
 			r.Icon:SetTexture(Theme.VerbIcon(v.here == "turnin" and "turnin" or v.t))
 			UI.SetCounted(r.Text, v.here ~= "work" and UI.HereText(v) or UI.GoalLine(v, nil, true))
@@ -229,6 +247,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		if hidden and not here:IsShown() then return end
 		if was and here:IsShown() and not Anim.IsRunning(here.Body, "alpha") and GF.LayoutHere(F:GetWidth()) == was then
 			GF.PaintShades()
+			-- Row targets can change without a full window layout.
+			if GF.live and UI.NameTargets then UI.NameTargets.Refresh() end
 			return
 		end
 		GF.Layout()
@@ -280,7 +300,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Text:SetWordWrap(true)
 		r.Text:SetJustifyV("TOP")
 		r.Sub = GF.SizeAs(T(r, "small", "textMuted"), "detail")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameHere r", function(self, button)
 			local q = self.psOff or (self.psView and self.psView.quest)
 			if ns.QuestRowClick and ns.QuestRowClick(q, button) then return end
 			if self.psOff then return GF.HereOff(self.psOff, button) end
@@ -291,7 +311,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local show = v and ns.QuestLogMenuItem and ns.QuestLogMenuItem(v.quest)
 			if not show or show.disabled then return E.DismissWhileHere(self.psAt) end
 			W.ShowMenu(self, { show, { text = L["Not now"], icon = "close", onClick = function() E.DismissWhileHere(self.psAt) end } })
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			if self.psOff then
 				local lines = {

@@ -585,8 +585,9 @@ pub struct Allow {
 
 /// The allow list (data/i18n/leaks-allow.json): products and terms that stay as they are, patterns
 /// (regular expressions in JavaScript's `u` syntax; {ARGS} and {COMMANDS} stand for the slash
-/// commands' arguments and the registered commands), and per locale the names the game keeps in
-/// English there.
+/// commands' arguments and the registered commands), per locale the names the game keeps in
+/// English there, and the credit lines' interface keys (creditKeys: a key starting with one of them),
+/// whose names and licences show as written.
 pub fn load_allow(root: &Path) -> Result<Allow, String> {
 	let file = allow_file(root);
 	let text = std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
@@ -619,10 +620,11 @@ pub fn load_allow(root: &Path) -> Result<Allow, String> {
 	static LATIN3: LazyLock<Regex> = LazyLock::new(|| Regex::new("[a-z]{3,}").unwrap());
 	let words = unique(products.iter().flat_map(|p| LATIN3.find_iter(&p.to_lowercase()).map(|m| m.as_str().to_string()).collect::<Vec<_>>()));
 	let lua = format!(
-		"products = {}, slashArgs = {{ {} }}, allowWords = {{ {} }}",
+		"products = {}, slashArgs = {{ {} }}, allowWords = {{ {} }}, creditKeys = {}",
 		lua_list(&products),
 		slash.iter().map(|a| format!("[{}] = true", s(a))).collect::<Vec<_>>().join(", "),
-		words.iter().map(|w| format!("[{}] = true", s(w))).collect::<Vec<_>>().join(", ")
+		words.iter().map(|w| format!("[{}] = true", s(w))).collect::<Vec<_>>().join(", "),
+		lua_list(&strs("creditKeys"))
 	);
 	Ok(Allow { all, locale, lua })
 }
@@ -677,8 +679,10 @@ fn packs_lua(root: &Path, locale: &str, scene: &Scene) -> Result<String, String>
 	if scene.recorder {
 		return Ok(String::new());
 	}
-	// The settings window (Polestar_Options) loads on its first opening, as in the client.
-	let mut names: Vec<String> = ["Polestar_QuestDB", "Polestar_Codex", "Polestar_ItemDB", "Polestar_Options"].iter().map(|x| x.to_string()).collect();
+	// The settings window (Polestar_Options) loads on its first opening, as in the client; the quest-log modes
+	// (Polestar_FreeMode: Free mode, the finished-quest planner) when one of their guides opens. Both are
+	// installed, so the login's install check passes.
+	let mut names: Vec<String> = ["Polestar_QuestDB", "Polestar_Codex", "Polestar_ItemDB", "Polestar_Options", "Polestar_FreeMode"].iter().map(|x| x.to_string()).collect();
 	// The walking map (Polestar_Nav) plans paths in the background, seconds of Lua each step: only the
 	// scenes about travel load it.
 	if scene.nav {
@@ -842,13 +846,19 @@ impl DataNames {
 				}
 			}
 		} else if kind == "objective" {
-			// The event objectives' lines (no id: what Dungeons.ObjectiveText falls back to).
+			// The lines the page shows as events (no id: what Dungeons.ObjectiveText falls back to): events, those
+			// with no id, and a talk whose text is not its NPC's name (codex/journal.rs, #3426).
+			let npcs = self.table("npc");
 			for (id, q) in doc.entries() {
 				let lines: Vec<String> = q
 					.get("objectives")
 					.items()
 					.iter()
-					.filter(|o| (o.get("type").as_str() == Some("event") || !o.get("id").truthy()) && o.get("text").truthy())
+					.filter(|o| {
+						let text = o.get("text");
+						let npc = npcs.get(&o.get("id").to_js_string());
+						text.truthy() && (o.get("type").as_str() == Some("event") || !o.get("id").truthy() || (o.get("type").as_str() == Some("talk") && npc.truthy() && npc.as_str() != text.as_str()))
+					})
 					.map(|o| o.get("text").to_js_string())
 					.collect();
 				if !lines.is_empty() {

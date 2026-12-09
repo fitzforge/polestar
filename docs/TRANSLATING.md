@@ -19,9 +19,15 @@ notes). The list, with each language's status and translators, is
   American Spanish (`esMX`, CDVolvik), French (`frFR`, Yendi).
 - **ai**: made by a machine. On that client, Options > About says so and
   links to the Discord. Spanish of Spain (`esES`), Korean (`koKR`), Brazilian
-  Portuguese (`ptBR`), Russian (`ruRU`), Chinese (`zhCN`, `zhTW`). An AI-made
-  language may name translators who reviewed part of it (`zhCN`: 山猫, the
-  Westfall guide).
+  Portuguese (`ptBR`), Russian (`ruRU`), Turkish (`trTR`, mesutaltuncu),
+  Chinese (`zhCN`, `zhTW`). An AI-made language may name translators who
+  reviewed part of it (`zhCN`: 山猫, the Westfall guide).
+
+Turkish has no game client: a player picks it with `/polestar language trTR`
+(Options > Setup > General > Language). Its folder holds the interface strings
+and the guide texts only; the game's names (quests, NPCs, places) stay the
+client's, and Polestar's windows use Fira Sans for it, as the game's Latin font
+has no ğ, ş, ı or İ.
 
 Spain's and Latin America's clients use different words for game terms
 (mazmorra, calabozo), so `esES` and `esMX` are separate files. English clients
@@ -318,6 +324,43 @@ docs/ARCHITECTURE.md, "Names", has the details.
   entry in the release list (`tools/lib/dsl/project.js` takes every locale of
   `locales.js`).
 
+### Capture missing NPC names in the client
+
+The optional contributor addon in `tools/dev/PolestarNpcNameCapture` queries
+NPC tooltips in your Forever client's language. It queries only missing
+Codex NPC names and only runs when you start it.
+
+1. Build the Codex with `forge data codex` or place its `npcs.json` from a
+   reference-data checkout under `data/local/`. From the repository root,
+   generate the target file for your client locale. The optional final
+   argument is the path to a different Codex NPC file in this checkout.
+
+   ```sh
+   node tools/dev/npc-name-capture.js targets deDE > Targets.lua
+   ```
+
+2. Copy the `PolestarNpcNameCapture` folder to Forever's `Interface/AddOns/`
+   and put `Targets.lua` in that folder. Enable the addon and reload. Run
+   `/psnpcname start`. Use `/psnpcname status` for progress and
+   `/psnpcname stop` to pause. Start again to resume missing lookups on
+   the same client build. Reload after a run or stop to save the names.
+
+3. Copy `PolestarNpcNameCapture.lua` from your account's `SavedVariables`
+   directory (under `WTF/Account/`) to `data/local/` in the checkout.
+   Use the same Codex file for export and supply the issue or PR number
+   for the new records. For example, for issue 1234 and a German capture:
+
+   ```sh
+   node tools/dev/npc-name-capture.js export data/local/PolestarNpcNameCapture.lua 1234 > data/local/deDE.json
+   ```
+
+The export includes the existing observations. It keeps the client text,
+build and source-file hash for each new record, and lists unresolved IDs
+on stderr. Results equal to the English name are left out. Review the
+export before replacing `data/i18n/names-observed/<locale>.json`; contribute
+the reviewed JSON. The capture addon is installed manually for contributions.
+
+
 ## The AddOns list
 
 The game's AddOns list shows each addon's title and notes in the client's
@@ -389,6 +432,14 @@ writes.
   guide's file and `_pack.lua` for each language named (without one: each the
   pack has a folder for): every text in reading order, the translations kept,
   the lost ones moved to the end. `--pack <dir>` names another pack.
+  `--only <path,...>` writes just those guides' files (their paths in the
+  pack, `.guide` optional: `--only forever/alliance/02-westfall`), each as
+  the whole sync writes it (every guide is still read: the words of all of
+  them decide which names become tokens; the checks between guides, which
+  change no text, and the other files are skipped). `_pack.lua` (the pack's
+  title and its guides' folder names: a new folder needs the whole sync)
+  and the other files are left as they are; the checks between guides are
+  `forge guide lint`'s.
 - `forge i18n guides check [<locale>...]` fails on a file
   Lua cannot load, a translation that leaves out or adds a token or a line
   break, a stale translation, or a file no guide has. `lint` and `compile`

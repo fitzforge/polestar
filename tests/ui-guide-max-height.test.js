@@ -2,8 +2,8 @@
 // The guide window's height (ui.heightMode, ui.maxHeight): "fit" (the default)
 // follows the step up to the height; "fixed" is always the height, like any
 // resizable window; "auto" grows into all the free room on screen (under its
-// top edge; with Grow upward, over its bottom edge) less a margin and the class
-// quest card. The grip on the moving edge and the Options row (a slider with a
+// top edge; with Grow upward, over its bottom edge) less a margin and the
+// heads-up card. The grip on the moving edge and the Options row (a slider with a
 // number field) set the height. Against the real Core + Theme + UI manifests
 // and the fake Engine (tests/lua/stub_ui.lua).
 const { test } = require('node:test');
@@ -15,6 +15,10 @@ uistub.install()
 stub.login()
 local GF = Polestar.UI.GuideFrame
 local CT = Polestar.UI.ClassToast
+-- A heads-up as the dungeon one says it (UI/DungeonToast.lua).
+local CARD = { head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up · Orgrimmar",
+	icon = "Interface\\\\Icons\\\\INV_Misc_QuestionMark", iconColor = "dungeon", titleColor = "text",
+	act = { label = "Pick up the quests", run = function() end }, quiet = true }
 local F = PolestarGuideFrame
 GetSpellTexture = function(id) return "Interface\\\\Icons\\\\spell-" .. id end
 Polestar.Compat.GetMapName = function(id) return ({ [1411] = "Durotar", [1454] = "Orgrimmar" })[id] end
@@ -133,13 +137,13 @@ test('Automatic with Grow upward: the room is the one over the pinned bottom edg
 	assert.equal(c.cap, 1080 - 200 - 24);
 });
 
-test('Automatic: the class card still comes off the room', () => {
+test('Automatic: the heads-up card still comes off the room', () => {
 	const [before, shown, gone] = run(`
 		${TOP}
 		Polestar.Set("ui.maxHeight", 0.9)
 		Polestar.Set("ui.heightMode", "auto")
 		emit({ h = F:GetHeight(), cap = GF.CapHeight() })
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		local _, _, _, _, y = CT.frame:GetPoint(1)
 		emit({ h = F:GetHeight(), cap = GF.CapHeight(), card = CT.frame:GetHeight(), y = math.abs(y) })
@@ -187,15 +191,25 @@ local function drop() stub.RunScript(grip, "OnMouseUp", "LeftButton") end
 local function gripAt() local p, rel, rp = grip:GetPoint(1); return { p = p, rp = rp, onF = rel == F } end
 `;
 
-test('the grip sits on the edge that moves: the bottom right, or with Grow upward just over the top right', () => {
-	const [down, up, back] = run(`${DRAG}
+test('the grip sits on the edge that moves while it drags the height: with Grow upward just over the top right under Fixed and Automatic; under Follows the step it keeps the bottom-right corner and widens the window', () => {
+	const [down, fit, fitDrag, fixed, auto, back] = run(`${DRAG}
 		emit(gripAt())
 		Polestar.Set("ui.growUp", true)
 		emit(gripAt())
-		Polestar.Set("ui.growUp", false)
+		drag(500, 600, 560, 600)
+		drop()
+		emit({ w = F:GetWidth(), saved = Polestar.Get("ui.width") })
+		Polestar.Set("ui.heightMode", "fixed")
+		emit(gripAt())
+		Polestar.Set("ui.heightMode", "auto")
+		emit(gripAt())
+		Polestar.Set("ui.heightMode", "fit")
 		emit(gripAt())`);
 	assert.deepEqual(down, { p: 'BOTTOMRIGHT', rp: 'BOTTOMRIGHT', onF: true });
-	assert.deepEqual(up, { p: 'BOTTOMRIGHT', rp: 'TOPRIGHT', onF: true });
+	assert.deepEqual(fit, down, 'Follows the step (the default) with Grow upward: the grip sets the width alone and stays in the corner');
+	assert.deepEqual(fitDrag, { w: 400, saved: 400 }, 'and a drag of it widens the window');
+	assert.deepEqual(fixed, { p: 'BOTTOMRIGHT', rp: 'TOPRIGHT', onF: true });
+	assert.deepEqual(auto, fixed);
 	assert.deepEqual(back, down);
 });
 
@@ -311,13 +325,13 @@ test('Fixed never runs off the bottom of the screen: capped by the room under it
 	assert.ok(c.h <= c.cap, JSON.stringify(c));
 });
 
-test('with the class quest card up, the line shows the height the window can reach: the cap less the card', () => {
+test('with the heads-up card up, the line shows the height the window can reach: the cap less the card', () => {
 	const [c] = run(`${DRAG}
 		Polestar.Set("ui.heightMode", "fixed")
 		short()
 		-- Room for the card under the window, which stands at the top of the screen.
 		F.GetBottom = function(self) return self:GetTop() - self:GetHeight() end
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		drag(500, 600, 500, 500)
 		local _, _, _, _, y = GF.limitLine:GetPoint(1)
@@ -420,11 +434,65 @@ test('another slider reads a typed value as before, on its own terms and step', 
 	assert.equal(c.width, 400, 'on the width slider\'s 10 px step');
 });
 
+// The client's own coordinates (#1067's pixels): UIParent is 768 / uiScale units high at effective scale uiScale
+// on every screen, so its height times its scale is always 768; the screen's pixels are GetPhysicalScreenSize's.
+// The stub's UIParent (1080 high at scale 1 on a 1080 px screen) is a world where the two agree.
+function onScreen(w, h, uiScale, script) {
+	return runAddon({
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'] }],
+		script: `function GetPhysicalScreenSize() return ${w}, ${h} end
+UIParent.height = 768 / ${uiScale}; UIParent.width = 768 / ${uiScale} * ${w / h}; UIParent:SetScale(${uiScale})
+${PRE}
+F.GetTop = function() return UIParent:GetHeight() end
+-- The window's height in the screen's pixels.
+local function capPx() return GF.CapHeight() * F:GetEffectiveScale() * select(2, GetPhysicalScreenSize()) / 768 end
+${script}`,
+	}).emitted;
+}
+
+test('the height reads and types the screen\'s own pixels at any UI scale: 432 px is 40% of 1080p, 540 px draws 540 on 1080p and 1440p', () => {
+	for (const [w, h] of [[1920, 1080], [2560, 1440]]) {
+		for (const ui of [1, 0.64, 768 / h]) {
+			const what = `${w}x${h} at UI scale ${ui}`;
+			const [start, typed] = onScreen(w, h, ui, `${ROWS}
+				emit({ label = slider.Value:GetText(), px = capPx() })
+				typeIn("540")
+				stub.advance(1)
+				emit({ label = slider.Value:GetText(), max = Polestar.Get("ui.maxHeight"), px = capPx() })`);
+			assert.ok(Math.abs(start.px - 0.4 * h) < 1e-6, `${what}: 40% draws ${start.px}`);
+			assert.match(start.label, new RegExp(`^${Math.round(0.4 * h)} px .* 40%$`), `${what}: ${start.label}`);
+			assert.ok(Math.abs(typed.max - 540 / h) < 1e-9, `${what}: ${typed.max}`);
+			assert.ok(Math.abs(typed.px - 540) < 1e-6, `${what}: typing 540 draws ${typed.px}`);
+			assert.match(typed.label, /^540 px/, `${what}: ${typed.label}`);
+		}
+	}
+});
+
+test('the grip\'s line names the screen\'s pixels at any UI scale, and the height it leaves reads the same', () => {
+	for (const [w, h, ui] of [[1920, 1080, 0.64], [2560, 1440, 768 / 1440]]) {
+		const what = `${w}x${h} at UI scale ${ui}`;
+		const [mid, done] = onScreen(w, h, ui, `${DRAG}${ROWS}
+			Polestar.Set("ui.heightMode", "fixed")
+			drag(500, 600, 500, 500)
+			emit({ text = GF.limitLine.Text:GetText(), px = capPx() })
+			drop()
+			stub.advance(1)
+			emit({ label = slider.Value:GetText(), max = Polestar.Get("ui.maxHeight"), px = capPx() })`);
+		const px = Number(mid.text.match(/^(\d+) px$/)[1]);
+		assert.ok(Math.abs(mid.px - px) <= 0.5, `${what}: the line says ${mid.text}, the window is ${mid.px}`);
+		assert.ok(px > 0.4 * h, `${what}: the drag grew it: ${mid.text}`);
+		assert.ok(Math.abs(done.max - px / h) < 1e-9, `${what}: ${done.max}`);
+		assert.match(done.label, new RegExp(`^${px} px`), `${what}: ${done.label}`);
+	}
+});
+
 // Fixed with the progress bar under the last goal (ui.footAt "goals", the default) or on the edge.
+// The body is its area's scroll child (GF.parts.view, #3007): the area takes the body's place between the bars.
 const ANCHORS = `
-local foot, body = GF.parts.foot, GF.parts.body
-local function at(f) local p, rel, rp = f:GetPoint(1); return { p = p, rp = rp, rel = rel == F and "F" or rel == body and "body" or rel == foot and "foot" or "other" } end
-local function snap() return { h = F:GetHeight(), cap = GF.CapHeight() - CT.Reserved(), body = body:GetHeight(), foot = at(foot), bodyAt = at(body) } end
+local foot, body, area = GF.parts.foot, GF.parts.body, GF.parts.view
+local function at(f) local p, rel, rp = f:GetPoint(1); return { p = p, rp = rp, rel = rel == F and "F" or rel == area and "body" or rel == foot and "foot" or "other" } end
+local function snap() return { h = F:GetHeight(), cap = GF.CapHeight() - CT.Reserved(), body = body:GetHeight(), foot = at(foot), bodyAt = at(area) } end
 `;
 
 test('Fixed: on a short step the progress bar sits right under the last goal, the free room below it, the window still the height', () => {

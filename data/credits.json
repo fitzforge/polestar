@@ -7,11 +7,13 @@
 		"NoName742",
 		"defect",
 		"Tor",
+		"Dr. St Nicholas 'Nicky' Burrus",
 		"Av",
 		"Kodikat",
 		"DevOpsMage",
 		"vblinden",
 		"MrBackus",
+		"Lonestar Maverick",
 		"Hiegard",
 		"EpicTibbles",
 		"Bob",
@@ -34,6 +36,9 @@
 		"Gem",
 		"WMX",
 		"Kevin S",
+		"Jim Clark",
+		"Bastekz",
+		"Derobi",
 		"asymptotic1",
 		"FurTrade",
 		"Thomas Barre",
@@ -60,9 +65,26 @@
 		"Pynte",
 		"chvckmachinegun",
 		"P",
-		"Kevin Rizzo",
 		"roethlar",
-		"LucaNerlich"
+		"LucaNerlich",
+		"Kevin Rizzo",
+		"Alkad",
+		"Qky34",
+		"Cach",
+		"abesster",
+		"Dave",
+		"Mowhi",
+		"rumlefisk",
+		"Max",
+		"CSM",
+		"Eskro",
+		"Pirlo",
+		"Smaptastic",
+		"Rammie",
+		"Doomaga",
+		"Popeye",
+		"Asalteador Trigun",
+		"tim nachname"
 	],
 	"exclude": [
 		"fitzforge",
@@ -72,6 +94,7 @@
 	],
 	"names": {
 		"YamanNekon": "山猫",
+		"shaunmau": "山猫",
 		"AURUM": "AurumTitanos",
 		"Conjure": "c0njure",
 		"tor": "Tor",
@@ -103,6 +126,22 @@
 		{
 			"name": "petllama",
 			"ref": 2228
+		},
+		{
+			"name": "HumiD",
+			"ref": 4112
+		},
+		{
+			"name": "Swiftfyre",
+			"ref": 4248
+		},
+		{
+			"name": "uNBEx",
+			"ref": 4503
+		},
+		{
+			"name": "AreChen",
+			"ref": 4104
 		}
 	]
 }

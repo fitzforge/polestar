@@ -141,7 +141,7 @@ fn fixture_built(ding: bool) -> BTreeMap<String, names::Built> {
 	let u = names::used_ids(&f.join("Guides.lua"), &f.join("questdb"), &f.join("codex")).unwrap();
 	let [q, n, o, i] = u.ids;
 	let ids: IdSets = [Some(q), Some(n), Some(o), Some(i), None, None, None, None, None];
-	let locales = forge_guide::locales::LOCALE_CODES;
+	let locales = forge_guide::locales::CLIENT_LOCALE_CODES;
 	let mut pfl = locales.to_vec();
 	pfl.push("enUS");
 	let pf = src::load_pfquest_names(&f.join("pfquest"), &pfl).unwrap();
@@ -209,7 +209,7 @@ fn dingdb_is_pinned_a_changed_file_or_another_commit_stops_the_build() {
 
 	let real = src::ding_pin();
 	assert!(real.commit.len() == 40 && real.commit.bytes().all(|c| c.is_ascii_hexdigit()));
-	let mut want: Vec<String> = forge_guide::locales::LOCALE_CODES.iter().map(|l| format!("Ding/DB/Locales/{l}.lua")).collect();
+	let mut want: Vec<String> = forge_guide::locales::CLIENT_LOCALE_CODES.iter().map(|l| format!("Ding/DB/Locales/{l}.lua")).collect();
 	want.push("Ding/DB/CREDITS.md".into());
 	want.sort();
 	assert_eq!(real.files.iter().map(|x| x.0.clone()).collect::<Vec<_>>(), want);
@@ -495,11 +495,14 @@ fn a_build_takes_the_names_the_client_showed_and_credits_them_in_the_notices() {
 #[test]
 fn the_shipped_names_the_client_showed_load_and_each_language_file_is_its_own() {
 	let dir = root().join("data/i18n/names-observed");
-	for l in forge_guide::locales::LOCALE_CODES {
+	for l in forge_guide::locales::CLIENT_LOCALE_CODES {
 		src::load_observed_names(&dir, l).unwrap_or_else(|e| panic!("{e}"));
 	}
 	let zh = src::load_observed_names(&dir, "zhCN").unwrap();
-	assert_eq!(zh.refs.iter().copied().collect::<Vec<_>>(), [1448, 3005, 3133, 3162, 3226, 3236, 3237]);
+	// Each record names the issue or pull request it came from; the list grows with every translation PR, so it is
+	// not pinned here: #1448's records (checked below) are among them.
+	assert!(zh.refs.iter().all(|&r| r > 0), "every ref is an issue number: {:?}", zh.refs);
+	assert!(zh.refs.contains(&1448), "#1448's records load: {:?}", zh.refs);
 	// The client's own names where the web's differ (#1448): Forever renamed both quests "Chastise".
 	assert_eq!(zh.names[0].get(&5641).map(String::as_str), Some("惩击"));
 	assert_eq!(zh.names[0].get(&5645).map(String::as_str), Some("惩击"));
@@ -514,11 +517,16 @@ fn the_extra_ids_instances_factions_flight_points_lifts_and_event_objectives() {
 	let codex = dir.join("codex");
 	write_json(&codex.join("instances.json"), json!({ "deadmines": { "map": 36 }, "brd": { "map": 230 } }));
 	write_json(&codex.join("factions.json"), json!({ "72": { "id": 72 }, "76": { "id": 76 } }));
+	// A talk whose text is the quest log's own line (The Glowing Shard's "Speak with someone in Ratchet about the
+	// Glowing Shard", Sputtervalve) shows on the page as an event's line; one that is its NPC's name does not.
 	write_json(
 		&codex.join("quests.json"),
-		json!({ "155": { "objectives": [{ "type": "event", "id": 78 }] }, "166": { "objectives": [{ "type": "monster", "id": 639 }] }, "200": { "objectives": [{ "type": "event", "id": 1 }] } }),
+		json!({ "155": { "objectives": [{ "type": "event", "id": 78 }] }, "166": { "objectives": [{ "type": "monster", "id": 639 }] }, "200": { "objectives": [{ "type": "event", "id": 1 }] },
+			"6981": { "objectives": [{ "type": "talk", "id": 3442, "text": "Speak with someone in Ratchet about the Glowing Shard" }] },
+			"6982": { "objectives": [{ "type": "talk", "id": 3442, "text": "Sputtervalve" }] } }),
 	);
-	write_json(&codex.join("journal.json"), json!({ "dungeons": { "deadmines": { "bosses": [{ "quests": [{ "id": 155 }, { "id": 166 }] }] } } }));
+	write_json(&codex.join("npcs.json"), json!({ "3442": { "id": 3442, "name": "Sputtervalve" } }));
+	write_json(&codex.join("journal.json"), json!({ "dungeons": { "deadmines": { "bosses": [{ "quests": [{ "id": 155 }, { "id": 166 }, { "id": 6981 }, { "id": 6982 }] }] } } }));
 	let travel = dir.join("TravelData.lua");
 	std::fs::write(
 		&travel,
@@ -529,7 +537,7 @@ fn the_extra_ids_instances_factions_flight_points_lifts_and_event_objectives() {
 	std::fs::write(&choke, "{ kind = \"lift\", liftObject = 4170 },\n{ kind = \"lift\", liftObject = 20649 },\n").unwrap();
 	let e = names::extra_ids(&codex, &travel, &choke).unwrap();
 	let v = |s: &BTreeSet<i64>| s.iter().copied().collect::<Vec<_>>();
-	assert_eq!([v(&e.map), v(&e.faction), v(&e.taxi), v(&e.lift_object), v(&e.objective)], [vec![36, 230], vec![72, 76], vec![2, 4], vec![4170, 20649], vec![155]]);
+	assert_eq!([v(&e.map), v(&e.faction), v(&e.taxi), v(&e.lift_object), v(&e.objective)], [vec![36, 230], vec![72, 76], vec![2, 4], vec![4170, 20649], vec![155, 6981]]);
 	assert!(names::extra_ids(&dir.join("none"), &dir.join("none.lua"), &choke).unwrap().map.is_empty());
 }
 

@@ -1,0 +1,192 @@
+'use strict';
+// Which guides use a quest (addon/Polestar/Quests/QuestGuides.lua,
+// qol.questGuides): the guides for this character that pick a quest up,
+// work it or hand it in, by their first level; another race's guide left
+// out; the lines a tooltip gets. Against the real Core, Theme, Quests and UI.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { runAddon } = require('./helpers/lua');
+
+const FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Quests/Quests.xml', 'UI/UI.xml'];
+const LATER_TITLE = "Later Zone, the Forgotten Marshes & the Southern Foothills";
+
+const GUIDES = `
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.Set("behavior.suggestFrom", "test")
+Polestar.RegisterGuide({
+	id = "test/later", pack = "test", title = "${LATER_TITLE}", minLevel = 30, maxLevel = 32,
+	steps = {
+		{ goals = { { t = "kill", target = "Kobold Vermin", npc = 6, quest = 100, oi = 1, count = 5 } } },
+		{ goals = { { t = "turnin", quest = 100, title = "Pre-quest" } } },
+	},
+})
+Polestar.RegisterGuide({
+	id = "test/early", pack = "test", title = "Early Zone", minLevel = 10, maxLevel = 12,
+	steps = {
+		{ goals = { { t = "accept", quest = 100, title = "Pre-quest" }, { t = "accept", quest = 200, title = "Other" } } },
+	},
+})
+Polestar.RegisterGuide({
+	id = "test/orc", pack = "test", title = "Orc Zone", minLevel = 1, maxLevel = 5, races = { "Orc" },
+	steps = { { goals = { { t = "accept", quest = 100, title = "Pre-quest" } } } },
+})
+`;
+
+function run(script) {
+	return runAddon({
+		stubs: ['stub_world.lua'],
+		addons: [{ name: 'Polestar', files: FILES }],
+		script: `${GUIDES}
+stub.login()
+local QG = Polestar.QuestGuides
+QG.BuildNow()
+${script}`,
+	}).emitted[0];
+}
+
+test('For: the guides using a quest, by first level, with what each does; another race\'s guide left out', () => {
+	const out = run(`local list = QG.For(100)
+local rows = {}
+for _, e in ipairs(list) do rows[#rows + 1] = { id = e.guide.id, roles = e.roles } end
+emit({ rows = rows, none = #QG.For(999), other = #QG.For(200) })`);
+	assert.deepEqual(out.rows, [
+		{ id: 'test/early', roles: 1 },
+		{ id: 'test/later', roles: 2 + 4 },
+	]);
+	assert.equal(out.none, 0);
+	assert.equal(out.other, 1);
+});
+
+test('quest tooltip wraps long guide names and puts their roles underneath (#5276)', () => {
+	const out = run(`GameTooltip:SetOwner(UIParent, "ANCHOR_RIGHT")
+GameTooltip:SetText("Pre-quest")
+local wrapped, add = {}, GameTooltip.AddLine
+function GameTooltip:AddLine(text, r, g, b, wrap)
+	if wrap then wrapped[#wrapped + 1] = text end
+	add(self, text, r, g, b, wrap)
+end
+local added = QG.AddLines(GameTooltip, 100)
+emit({ added = added, lines = GameTooltip.lines, wrapped = wrapped, none = QG.AddLines(GameTooltip, 999) })`);
+	assert.equal(out.added, true);
+	assert.equal(out.none, false);
+	const text = out.lines.join('\n');
+	assert.match(text, /Polestar guides/);
+	assert.match(text, /Early Zone \(10.12\)\n  picks up/);
+	const row = out.lines.findIndex((line) => line.includes(LATER_TITLE));
+	assert.match(out.lines[row], /\(30.32\)$/);
+	assert.equal(out.lines[row + 1], '  works, hands in');
+	assert.ok(out.wrapped.includes(out.lines[row]), 'the long name can wrap without being shortened');
+	assert.doesNotMatch(text, /Orc Zone/);
+});
+
+test('with the setting off, no lines', () => {
+	const out = run(`Polestar.Set("qol.questGuides", false)
+GameTooltip:SetOwner(UIParent, "ANCHOR_RIGHT")
+emit({ added = QG.AddLines(GameTooltip, 100) })`);
+	assert.equal(out.added, false);
+});
+
+test('an open guide comes first and is marked; the others follow unmarked', () => {
+	const out = run(`local E = Polestar.Engine
+E.OpenTab("test/later", true)
+local tabs = E.GetTabs()
+for i = #tabs, 1, -1 do if tabs[i].guideId == "test/early" then E.CloseTab(i, true) end end
+local list = QG.For(100)
+GameTooltip:SetOwner(UIParent, "ANCHOR_RIGHT")
+GameTooltip:SetText("Pre-quest")
+QG.AddLines(GameTooltip, 100)
+emit({ first = list[1].guide.id, open = list[1].open, second = list[2].guide.id, lines = GameTooltip.lines })`);
+	assert.equal(out.first, 'test/later');
+	assert.equal(out.open, true);
+	assert.equal(out.second, 'test/early');
+	const text = out.lines.join('\n');
+	assert.match(text, /\|T[^|]*guides[^|]*\|t Later Zone/);
+	assert.doesNotMatch(text, /\|t Early Zone/);
+});
+
+test('labels: no levels twice when the title has them; the pack named when two packs share a title; same lines once', () => {
+	const out = run(`Polestar.RegisterPack({ addon = "Polestar_Other", id = "other", format = 1, title = "Other Pack", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/el1", pack = "test", title = "6-11 Elwynn Forest", minLevel = 6, maxLevel = 11,
+	steps = { { goals = { { t = "accept", quest = 300, title = "Q" } } } } })
+Polestar.RegisterGuide({ id = "test/el2", pack = "test", title = "6-11 Elwynn Forest", minLevel = 6, maxLevel = 11,
+	steps = { { goals = { { t = "accept", quest = 300, title = "Q" } } } } })
+Polestar.RegisterGuide({ id = "other/el", pack = "other", title = "6-11 Elwynn Forest", minLevel = 6, maxLevel = 11,
+	steps = { { goals = { { t = "turnin", quest = 300, title = "Q" } } } } })
+Polestar.Set("behavior.suggestFrom", "test")
+QG.BuildNow()
+local labels = {}
+for _, e in ipairs(QG.Shown(QG.For(300))) do labels[#labels + 1] = e.label end
+emit({ labels = labels, plain = Polestar.UI.GuideLabel({ title = "Early Zone", minLevel = 10, maxLevel = 12 }) })`);
+	assert.deepEqual(out.labels, ['6-11 Elwynn Forest · Test', '6-11 Elwynn Forest · Other Pack']);
+	assert.match(out.plain, /^Early Zone \(10.12\)$/);
+});
+
+// Our guides as shipped: the index (each guide read once, as its source
+// writes it, and not at all without a quest) is the one reading every guide
+// in full gives, for a character of each side; no guide is left read in.
+test('our guides: the index is the one reading every guide in full gives, and leaves no guide read in', () => {
+	for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
+		const [out] = runAddon({
+			stubs: ['stub_world.lua'],
+			before: `stub.world.faction, stub.world.race, stub.world.raceName = "${faction}", "${race}", "${race}"`,
+			addons: ['Polestar', 'Polestar_Guides'],
+			login: true,
+			script: `
+local QG, G, C = Polestar.QuestGuides, Polestar.Guides, Polestar.Compat
+QG.BuildNow()
+local player = C.GetPlayerInfo()
+local tabs = Polestar.Engine.TabIds()
+local stray, want, got = {}, {}, {}
+for _, h in ipairs(G.List()) do
+	local def = G.Get(h.id)
+	if G.StepsDeferred(def) and rawget(def, "steps") ~= nil and not tabs[h.id] then stray[#stray + 1] = h.id end
+end
+for _, h in ipairs(G.List()) do
+	if G.GuideMatches(h, player) then
+		local steps, fresh = G.Peek(h.id)
+		for _, step in ipairs(steps or {}) do
+			if G.Matches(step.only, player) then
+				for _, goal in ipairs(step.goals) do
+					local q = goal.quest
+					if type(q) == "number" and G.Matches(goal.only, player) then
+						local bit = goal.t == "accept" and QG.ACCEPT or goal.t == "turnin" and QG.TURNIN or QG.WORK
+						local k = q .. " " .. h.id
+						local had = want[k] or 0
+						if had % (bit * 2) < bit then want[k] = had + bit end
+					end
+				end
+			end
+		end
+		G.Unpeek(h.id, fresh)
+	end
+end
+local qs = {}
+for k in pairs(want) do qs[tonumber(k:match("^%d+"))] = true end
+for q in pairs(qs) do
+	for _, e in ipairs(QG.For(q) or {}) do got[q .. " " .. e.guide.id] = e.roles end
+end
+local diff, n = {}, 0
+for k, v in pairs(want) do n = n + 1 if got[k] ~= v then diff[#diff + 1] = k end end
+for k in pairs(got) do if not want[k] then diff[#diff + 1] = k end end
+emit({ n = n, diffs = #diff, diff = table.concat(diff, ", "):sub(1, 300), strays = #stray, stray = table.concat(stray, ", ") })`,
+		}).emitted;
+		assert.ok(out.n > 100, `${faction}: our guides' quests are indexed (${out.n})`);
+		assert.equal(out.diffs, 0, `${faction}: the index differs from reading every guide in full: ${out.diff}`);
+		assert.equal(out.strays, 0, `${faction}: guides left read in by the index: ${out.stray}`);
+	}
+});
+
+test('a quest in many guides shows four of them and "+N more", so the tooltip stays on the screen', () => {
+	const out = run(`for i = 1, 5 do
+	Polestar.RegisterGuide({ id = "test/many" .. i, pack = "test", title = "Many " .. i, minLevel = 10 + i, maxLevel = 12 + i,
+		steps = { { goals = { { t = "accept", quest = 100, title = "Pre-quest" } } } } })
+end
+QG.BuildNow()
+GameTooltip:SetOwner(UIParent, "ANCHOR_RIGHT")
+QG.AddLines(GameTooltip, 100)
+emit({ lines = GameTooltip.lines, total = #QG.For(100) })`);
+	assert.equal(out.total, 7);
+	const at = out.lines.indexOf('Polestar guides');
+	assert.equal(out.lines.length - at - 1, 4 * 2 + 1, out.lines.join('\n'));
+	assert.equal(out.lines[out.lines.length - 1], '+3 more');
+});

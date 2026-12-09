@@ -9,6 +9,11 @@
 
 local ADDON, ns = ...
 Polestar = ns
+-- What the login costs Polestar, taken every session (Core/Perf.lua's login times
+-- reads it): when its files began to load (debugprofilestop) and the Lua
+-- heap then; below, each lifecycle stage and its slowest callbacks, and the
+-- addons Polestar loads (ns.NoteLoad).
+ns.LoginStamps = { start = debugprofilestop and debugprofilestop() or nil, startKB = collectgarbage("count"), loads = {} }
 
 ns.name = ADDON
 ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "dev"
@@ -116,10 +121,34 @@ function ns.Decimal(x, places)
 	return (s:gsub("%.", function() return mark end))
 end
 
--- The coins' symbols, gold, silver, copper: the client's own
--- (GOLD_AMOUNT_SYMBOL...; German "G", "S", "K"), else Polestar's translated "g s c".
+-- The coins' symbols, gold, silver, copper, as the game draws money
+-- (GetMoneyString): the coin icons while its colorblind mode is off, the
+-- letters while it is on. The letters are the client's own
+-- (GOLD_AMOUNT_SYMBOL...; German "G", "S", "K"), else Polestar's translated
+-- "g s c". The mode is ENABLE_COLORBLIND_MODE, else the colorblindMode CVar
+-- (before the UI sets the global); a client that tells neither gets the
+-- letters. Asked at each call, so turning the mode on or off shows at the
+-- next redraw.
+local COIN_ICONS = {
+	"|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t",
+	"|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t",
+	"|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+}
+local function colorblindMode()
+	local mode = ENABLE_COLORBLIND_MODE
+	if mode == nil then
+		local get = (C_CVar and C_CVar.GetCVar) or GetCVar
+		if get then
+			local ok, v = pcall(get, "colorblindMode")
+			if ok then mode = v end
+		end
+	end
+	if mode == nil then return true end
+	return tostring(mode) == "1"
+end
 local function coin(client, own) return type(client) == "string" and client ~= "" and client or own end
 function ns.CoinSymbols()
+	if not colorblindMode() then return COIN_ICONS[1], COIN_ICONS[2], COIN_ICONS[3] end
 	return coin(GOLD_AMOUNT_SYMBOL, L["g"]), coin(SILVER_AMOUNT_SYMBOL, L["s"]), coin(COPPER_AMOUNT_SYMBOL, L["c"])
 end
 
@@ -140,7 +169,10 @@ end
 -- s in capitals as the client's languages write them. Lua's upper() knows
 -- ASCII alone ("Jäger" -> "JäGER", "Охотник" stays as it is): the small
 -- letters of Latin-1, Latin Extended-A and Cyrillic, two bytes in UTF-8, are
--- raised here too (ß and the rest keep their form).
+-- raised here too (ß and the rest keep their form). In Turkish (Polestar
+-- showing trTR) the dotted and dotless i keep their own capitals: i -> İ,
+-- ı -> I ("bilgi ışık" -> "BİLGİ IŞIK"); not in a text holding a texture,
+-- atlas or link escape, whose paths must stay as they are.
 local function upperChar(a, b)
 	local cp = (a:byte() % 32) * 64 + (b:byte() % 64)
 	local up = cp
@@ -158,13 +190,21 @@ local function upperChar(a, b)
 	if up == cp then return a .. b end
 	return string.char(0xC0 + math.floor(up / 64), 0x80 + up % 64)
 end
+local function turkish()
+	local N = ns.Names
+	return N and N.Language and N.Language() == "trTR"
+end
 function ns.Upper(s)
-	return (tostring(s or ""):upper():gsub("([\192-\223])([\128-\191])", upperChar))
+	s = tostring(s or "")
+	if turkish() and not s:find("|[TAH]") then
+		s = s:gsub("i", "\196\176"):gsub("\196\177", "I")
+	end
+	return (s:upper():gsub("([\192-\223])([\128-\191])", upperChar))
 end
 
 -- The interface's translations made with AI (tools/lib/i18n/locales.js,
 -- status "ai"; tests/i18n.test.js keeps the two lists equal).
-ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, zhCN = true, zhTW = true }
+ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
 
 -- True when Polestar shows an AI-made translation: the language it shows
 -- (Polestar.Names.Language) is one of AI_LOCALES and its file filled L.
@@ -212,18 +252,23 @@ end
 -- A distance in yards (the game's unit) as the player reads it, in the unit
 -- of the nav.distanceUnit setting: "120 yd", or "110 m" and "1.2 km" from
 -- 1000 m. opts.round = 5 rounds to the nearest 5 (the rares' toasts);
--- opts.compact = true writes yards from 1000 as "1.2k yd".
+-- opts.compact = true writes yards from 1000 as "1.2k yd"; opts.decimals = 1
+-- keeps tenths for controls such as ground-trail spacing and height.
 local YARD_METRES = 0.9144
 function ns.FormatDistance(yards, opts)
-	local round = opts and opts.round or 1
+	local decimal = opts and opts.decimals == 1
+	local round = opts and opts.round or (decimal and 0.1 or 1)
 	if ns.Get("nav.distanceUnit") == "metres" then
 		local m = yards * YARD_METRES
 		local n = math.floor(m / round + 0.5) * round
 		if n >= 1000 then return L["%s km"]:format(ns.Decimal(m / 1000, 1)) end
+		if decimal then return L["%s m"]:format(ns.Decimal(n, 1)) end
 		return L["%d m"]:format(n)
 	end
 	if opts and opts.compact and yards >= 1000 then return L["%sk yd"]:format(ns.Decimal(yards / 1000, 1)) end
-	return L["%d yd"]:format(math.floor(yards / round + 0.5) * round)
+	local shown = math.floor(yards / round + 0.5) * round
+	if decimal then return L["%s yd"]:format(ns.Decimal(shown, 1)) end
+	return L["%d yd"]:format(shown)
 end
 
 -- True when the character has the riding skill, so an overland leg reads
@@ -485,6 +530,9 @@ function ns.GamepadUI() return gamepadUI end
 -- sounds are silent; the engine, party sync and the Recorder run on. With
 -- "Keep the arrow when hidden" (PolestarCharDB.hideKeepsArrow) the arrow,
 -- its travel button and its arrival chime stay (Polestar.ArrowHidden).
+-- Hidden, the engine follows the quest log but ranks no candidate goal
+-- again, and with the arrow hidden too the walking router searches nothing
+-- (#4841, Nav.Idle); showing Polestar ranks and measures what it shows.
 --
 -- Polestar's frames on UIParent hang off one layer of its own,
 -- Polestar.UIParent (PolestarUIParent: the screen's size, at UIParent's
@@ -589,15 +637,24 @@ local function loadHidden()
 end
 
 -- Polestar's sounds, each tied to something it shows, go through these:
--- silent while Polestar is hidden, an `arrow` sound (the arrival chime)
--- while hiding takes the arrow. -> the client's answer, false when silent
-function ns.PlaySound(kit, channel, arrow)
-	if not PlaySound or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+-- silent with "Polestar sounds" off (ui.sounds, Setup > Sounds)
+-- and while Polestar is hidden. `kind` "arrow" (the arrival chime) is silent
+-- only while hiding takes the arrow; "game" (a game in the Arcade) keeps the
+-- game's own sound switch and plays whatever ui.sounds says.
+-- -> the client's answer, false when silent
+local function silent(kind)
+	if kind ~= "game" and not ns.Get("ui.sounds") then return true end
+	if kind == "arrow" then return ns.ArrowHidden() end
+	return hidden
+end
+
+function ns.PlaySound(kit, channel, kind)
+	if not PlaySound or silent(kind) then return false end
 	return PlaySound(kit, channel)
 end
 
-function ns.PlaySoundFile(file, channel, arrow)
-	if not PlaySoundFile or (arrow and ns.ArrowHidden()) or (not arrow and hidden) then return false end
+function ns.PlaySoundFile(file, channel, kind)
+	if not PlaySoundFile or silent(kind) then return false end
 	return PlaySoundFile(file, channel)
 end
 
@@ -619,8 +676,9 @@ end
 -- paused outside (at: ns.Now() then), "inside" in a dungeon, raid,
 -- battleground or arena (map: its instance map id, when the client gives
 -- it); nil not paused. Core/Pause.lua watches the way in and out and
--- resumes, and ends an armed pause two hours after `at` wherever the player
--- is (a timer); POLESTAR_PAUSED(state | nil, why) says it changed.
+-- resumes, and ends an armed pause pause.lasts after `at` (two hours unless
+-- the player picked another length, or never) wherever the player is (a
+-- timer); POLESTAR_PAUSED(state | nil, why) says it changed.
 ---------------------------------------------------------------------------
 
 -- Instances that count, as the guide window's instance rule has them.
@@ -858,6 +916,22 @@ function ns.RegisterEvent(event, fn, unit)
 	return true
 end
 
+-- The client can send dozens of quest-log updates in one frame. Readers
+-- refreshing a display or scheduling later work need its final contents once.
+-- Cache invalidation and handlers reacting to individual events stay immediate.
+do
+	local pending = false
+	local function refresh()
+		pending = false
+		ns.Fire("QUEST_LOG_REFRESH")
+	end
+	ns.RegisterEvent("QUEST_LOG_UPDATE", function()
+		if pending then return end
+		pending = true
+		ns.After(0, refresh)
+	end)
+end
+
 function ns.UnregisterEvent(event, fn, unit)
 	local bus = buses[unit or ""]
 	local list = bus and bus.handlers[event]
@@ -879,12 +953,13 @@ end
 -- handler Polestar runs to timed(fn, kind, where, ...), which runs
 -- call(fn, ...) and times it: a game event's on any bus (kind PROBE.EVENT,
 -- where the event), a message's (PROBE.MESSAGE, the message), an OnUpdate
--- script's or timer's made with ns.Safe (PROBE.SAFE) and ns.SafeCall's
--- (PROBE.CALL), the last two with where nil. ns.SetProbe(nil) puts the plain
+-- script's or timer's made with ns.Safe (PROBE.SAFE), ns.SafeCall's
+-- (PROBE.CALL), the last two with where nil, and a client hook's made with
+-- ns.Hook (PROBE.HOOK, where its name). ns.SetProbe(nil) puts the plain
 -- ones back.
 ---------------------------------------------------------------------------
 
-ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4 }
+ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4, HOOK = 5 }
 local probe
 local plainFire = ns.Fire
 
@@ -911,6 +986,23 @@ function ns.SetProbe(timed)
 	ns.Fire = timed and probedFire or plainFire
 	ns.SafeCall = timed and probedCall or call
 	run = timed and probedSafe or call
+end
+
+-- A client hook of Polestar's (hooksecurefunc, a tooltip post-call, a click
+-- script that is not W.Button's, a size script, which the client runs as it
+-- lays a resized frame out in the next frame, an OnUpdate script not made
+-- with ns.Safe): fn itself while the probe is off; while it is on, timed as
+-- `name` ("hook GetQuestReward Equip", "tooltip item", "click GuideFrame
+-- r.Skip", "size W.Scroll"). The game's profiler counts such code to Polestar, and
+-- unwrapped the probe's report could only call it "outside the handlers"
+-- (0.4.5 RC3: frames of 1.6 and 2.4 s in the Undercity named nothing).
+-- Timed, its returns are dropped (no hook here returns one) and its error is
+-- reported as a handler's.
+function ns.Hook(name, fn)
+	return function(...)
+		if probe then return probe(fn, 5, name, ...) end
+		return fn(...)
+	end
 end
 
 -- For the probe's labels: where fn stands among the live handlers of an
@@ -1216,13 +1308,13 @@ local function dragEnd()
 	if d.moved and d.opts.onStop then d.opts.onStop(d.frame) end
 end
 
-dragDriver:SetScript("OnUpdate", function()
+dragDriver:SetScript("OnUpdate", ns.Hook("update Init dragDriver", function()
 	local d = dragging
 	if not d then return end
 	dragTo(d)
 	-- A release the handle did not hear (the pointer let go over another window).
 	if IsMouseButtonDown and not IsMouseButtonDown("LeftButton") then dragEnd() end
-end)
+end))
 
 -- ns.StartDrag(handle, frame, opts, x0, y0): `frame` follows the pointer from
 -- (x0, y0) (physical px, default where it is now) until the release, as
@@ -1242,10 +1334,11 @@ function ns.StartDrag(handle, frame, opts, x0, y0)
 	return true
 end
 
--- ns.StopDrag(keepPosition): end the move at the pointer, or keep the last
--- position if the frame can no longer move (onStop after a move).
-function ns.StopDrag(keepPosition)
-	if not dragging then return end
+-- ns.StopDrag(keepPosition, handle): end the move at the pointer, or keep the
+-- last position if the frame can no longer move (onStop after a move, so a
+-- moved frame's spot is saved). With `handle`, only a move from that handle.
+function ns.StopDrag(keepPosition, handle)
+	if not dragging or (handle and dragging.handle ~= handle) then return end
 	if not keepPosition then dragTo(dragging) end
 	dragEnd()
 end
@@ -1289,9 +1382,10 @@ function ns.DragWindow(handle, frame, opts)
 	end)
 end
 
--- The guide window's on/off (ui.shown): the action buttons, the party panel
--- and the rare and transport alerts go with it, the arrow only with
--- nav.hideArrowWithGuide on (Nav.HiddenWithGuide). An instance hide
+-- The guide window's on/off (ui.shown): the party panel and the rare and
+-- transport alerts go with it, the action buttons only with
+-- qol.hideButtonsWithGuide on (the default; QoL.Buttons.Shown), the arrow
+-- only with nav.hideArrowWithGuide on (Nav.HiddenWithGuide). An instance hide
 -- (ui.instance "hide") takes them too; a combat hide leaves them. Hiding
 -- Polestar takes them all, and so does the pause (ns.PauseHides).
 local awayInside = false
@@ -1377,7 +1471,7 @@ function sight.show(self) if ns.OutOfSight(self) then sight.soon() end end
 -- OnShow is set: the client's SetScript drops a hooked script.
 function ns.WatchSight(frame, role)
 	sight[role] = frame
-	hooksecurefunc(frame, "SetScale", sight.scale)
+	hooksecurefunc(frame, "SetScale", ns.Hook("hook SetScale Init", sight.scale))
 	frame:HookScript("OnShow", sight.show)
 end
 
@@ -1408,6 +1502,8 @@ function ns.CharState()
 	if type(s.skipped) ~= "table" then s.skipped = {} end
 	-- Per guide, per step: true when its `when` held as the route passed it, or it was unskipped (Engine.lua, Own.latchWhen, Own.keep; a failed one is stored in `skipped`); an unskipped step's `skipto` takes no jump.
 	if type(s.when) ~= "table" then s.when = {} end
+	-- Per guide, per step: true when the step's `skipped` mark is the route's, not the player's skip: its `when` failed as the route passed it (Engine.lua, Own.markPassed, #4158).
+	if type(s.whenPassed) ~= "table" then s.whenPassed = {} end
 	-- Map id -> true (run it) | false (skip it): the player's answer for a dungeon in leveling guides (`when dungeon`; Engine.ChooseDungeon); none: behavior.dungeons answers ("Dungeons in my route").
 	if type(s.dungeons) ~= "table" then s.dungeons = {} end
 	-- Quest id -> "do" | "skip": the player's answer at a group quest in leveling guides (`when group`; Engine.AnswerGroup).
@@ -1418,19 +1514,28 @@ function ns.CharState()
 	-- Guide id -> true: the leveling guides whose end the player reached (Engine.lua, Own.noteEnd), told once; it stands only while that end holds, and is forgotten by a reset or when a pack update changes the guide's steps (checkShape).
 	-- Those saved before 0.3.6 (guideEndsV unset) are dropped once: 0.3.5 reused guide ids for other parts of the route, and ended guides by where the player stood (the Undercity at the start of Hillsbrad), so any of them can be false; one without a live step shows nothing either way.
 	-- Those saved by 0.3.6 up to 0.4.2.2 (guideEndsV 2) could be told with steps still open before the last one:
-	-- kept, and listed in guideEndsOld for the Engine to look at once (Own.noteEnd: forgotten with steps left, #3517).
-	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then
-		s.guideEndsOld = {}
-		for id in pairs(s.guideEnds) do s.guideEndsOld[id] = true end
-		s.guideEndsV = 3
-	end
+	-- an end as any other now (reaching a guide's last step is its end, Own.endReached). guideEndsOld (0.4.3 to
+	-- 0.4.4, those listed to be looked at once) is retired.
+	if type(s.guideEnds) == "table" and s.guideEndsV == 2 then s.guideEndsV = 3 end
+	s.guideEndsOld = nil
 	if type(s.guideEnds) ~= "table" or s.guideEndsV ~= 3 then
-		s.guideEnds, s.guideEndsV, s.guideEndsOld = {}, 3, nil
+		s.guideEnds, s.guideEndsV = {}, 3
 	end
 	-- Guide id -> true: the guides the player finished, every step done (Engine.lua, the completion in
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
 	-- reset forgets it, and so does a pack update that changes the guide's steps (checkShape).
 	if type(s.guideDone) ~= "table" then s.guideDone = {} end
+	-- Guide id -> true: of those, the ones the player marked finished by hand in the guide list
+	-- (Engine.SetGuideFinished), so its details say "Marked as finished"; its own end takes the mark off.
+	if type(s.guideMarked) ~= "table" then s.guideMarked = {} end
+	-- Quest id -> true: completed quests the player left out of the XP bar's quest XP (QoL/QuestXP.lua, its
+	-- right-click menu); forgotten when the quest leaves the log.
+	if type(s.questXPOff) ~= "table" then s.questXPOff = {} end
+	-- Guide id -> true: the guides finished as the catch-up passed them whole with quests of them not done
+	-- (Engine.GetGuideState's "passed", #5389), forgotten as guideDone.
+	if type(s.guidePassed) ~= "table" then s.guidePassed = {} end
+	-- Retired in 0.4.5 with the class quest heads-up card: the chains it had told of and the tabs its Class guides were opened from.
+	s.classToastSeen, s.classReturn = nil, nil
 	checkedChar = s
 	return s
 end
@@ -1467,8 +1572,56 @@ end
 
 function ns.IsLoggedIn() return loggedIn end
 
+local stamp = debugprofilestop
+local SLOWEST = 4
+-- A lifecycle queue run, each callback timed (two clock reads each): the
+-- stage's time since t0 and its SLOWEST slowest callbacks, slowest first,
+-- into ns.LoginStamps[stage].
+local function runQueue(queue, stage, t0)
+	if not (stamp and t0) then
+		for i = 1, #queue do call(queue[i]) end
+		return
+	end
+	local slow = {}
+	for i = 1, #queue do
+		local t = stamp()
+		call(queue[i])
+		local ms = stamp() - t
+		local at = #slow + 1
+		while at > 1 and slow[at - 1].ms < ms do at = at - 1 end
+		if at <= SLOWEST then
+			table.insert(slow, at, { fn = queue[i], ms = ms })
+			slow[SLOWEST + 1] = nil
+		end
+	end
+	ns.LoginStamps[stage] = { ms = stamp() - t0, slow = slow }
+end
+
+-- A load-on-demand addon Polestar loaded (Data.Pack, the item database, the
+-- language folder, Polestar_Nav's continent parts): its name, the time the
+-- load took, the Lua heap it grew by, and when (debugprofilestop). The first
+-- MAX_LOADS of the session.
+local MAX_LOADS = 16
+function ns.NoteLoad(name, ms, kb)
+	local loads = ns.LoginStamps.loads
+	if #loads < MAX_LOADS then loads[#loads + 1] = { name = name, ms = ms, kb = kb, at = stamp and stamp() } end
+end
+
+-- pcall(load, name) (load: C_AddOns.LoadAddOn), the load noted when it
+-- happened. -> pcall's returns
+function ns.LoadNoted(load, name)
+	local t, kb = stamp and stamp(), collectgarbage("count")
+	local ok, loaded, reason = pcall(load, name)
+	if ok and loaded and t then ns.NoteLoad(name, stamp() - t, collectgarbage("count") - kb) end
+	return ok, loaded, reason
+end
+
 local function onAddonLoaded(_, name)
 	if name ~= ADDON then return end
+	local t0, times = stamp and stamp(), ns.LoginStamps
+	-- Polestar's files and its saved variables, from the first file.
+	if t0 and times.start then times.files = t0 - times.start end
+	times.filesKB = collectgarbage("count") - times.startKB
 	ns.UnregisterEvent("ADDON_LOADED", onAddonLoaded)
 	newAccount = type(PolestarDB) ~= "table" or PolestarDB == madeDB
 	DB()
@@ -1482,15 +1635,16 @@ local function onAddonLoaded(_, name)
 	initialized = true
 	local queue = initQueue
 	initQueue = nil
-	for i = 1, #queue do call(queue[i]) end
+	runQueue(queue, "init", t0)
 end
 
 local function onLogin()
+	local t0 = stamp and stamp()
 	ns.UnregisterEvent("PLAYER_LOGIN", onLogin)
 	loggedIn = true
 	local queue = loginQueue
 	loginQueue = nil
-	for i = 1, #queue do call(queue[i]) end
+	runQueue(queue, "login", t0)
 	noteMaking = false
 end
 
@@ -1510,14 +1664,21 @@ function ns.Print(...)
 	local n = select("#", ...)
 	local parts = {}
 	for i = 1, n do parts[i] = tostring((select(i, ...))) end
-	DEFAULT_CHAT_FRAME:AddMessage(PREFIX .. table.concat(parts, " "))
+	local text = PREFIX .. table.concat(parts, " ")
+	-- As the chat font draws it (a Russian client's has no "·", #4015).
+	local T, frame = ns.Theme, DEFAULT_CHAT_FRAME
+	if T and T.DotText and frame.GetFont then text = T.DotText(text, (frame:GetFont())) end
+	frame:AddMessage(text)
 end
 
 -- A line telling what Polestar did or wants by itself (a turn-in waiting on a
 -- reward, buttons upgraded, junk sold): silent with Settings > Guide >
 -- Window > Show and hide > Chat messages off (#2527). Errors and command replies use
 -- ns.Print.
-ns.RegisterDefaults("ui", { chatMessages = true })
+ns.RegisterDefaults("ui", {
+	chatMessages = true,
+	sounds = true, -- "Polestar sounds": every sound ns.PlaySound plays (the Arcade's games apart)
+})
 function ns.Notice(...)
 	if ns.Get("ui.chatMessages") == false then return end
 	ns.Print(...)
@@ -1538,7 +1699,9 @@ end
 -- Slash commands: /polestar and /pole. Not with the gamepad interface: the
 -- chat box calls a command's function and then closes itself in that
 -- function's taint, which blocks the gamepad's actions (ns.GamepadUI).
--- The minimap button and the key bindings open Polestar then.
+-- The minimap button and the key bindings open Polestar then, and the
+-- command box (UI/CommandBox.lua) runs the same commands from a box of
+-- Polestar's own: ns.RunCommand, never the chat box.
 ---------------------------------------------------------------------------
 
 local commands, commandOrder = {}, {}
@@ -1579,6 +1742,19 @@ function ns.RunCommand(msg)
 	end
 	if hidden and not c.quiet then ns.SetHidden(false) end
 	call(c.fn, rest)
+end
+
+-- The command words in the order /polestar help lists them.
+function ns.CommandNames()
+	local out = {}
+	for i = 1, #commandOrder do out[i] = commandOrder[i] end
+	return out
+end
+
+-- Whether ns.RunCommand knows the word (a bare /polestar and help count).
+function ns.HasCommand(name)
+	name = (name or ""):lower()
+	return name == "" or name == "help" or commands[name] ~= nil
 end
 if not gamepadUI then
 	SLASH_POLESTAR1 = "/polestar"

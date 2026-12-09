@@ -34,6 +34,7 @@ local function enter(b)
 		local mark = ns.QoL.On("markTarget")
 		local hint = mark and L["Click to target and mark %s (out of combat)."] or L["Click to target %s (out of combat)."]
 		GameTooltip:AddLine(string.format(hint, b.psName or ""), r, g, blue, true)
+		if ns.Theme then ns.Theme.TipDots(GameTooltip) end
 		GameTooltip:Show()
 	end
 end
@@ -54,7 +55,10 @@ local function createButton(i)
 	end
 	local b = CreateFrame("Button", nil, holder, "SecureActionButtonTemplate")
 	b:Hide()
-	b:RegisterForClicks("AnyUp", "AnyDown")
+	-- Left and right (the right one is the row's own action) and the middle one's
+	-- release (it opens the quest log, #3281); no other button: the game's ping key
+	-- can be a mouse button (#4252).
+	b:RegisterForClicks("LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown", "MiddleButtonUp")
 	b:SetAttribute("useOnKeyDown", false)
 	b:SetAttribute("type1", "macro")
 	b:SetScript("OnEnter", enter)
@@ -62,7 +66,7 @@ local function createButton(i)
 	b:SetScript("OnHide", leave)
 	-- OnClick belongs to SecureActionButtonTemplate. Keep the ordinary row
 	-- navigation and right-click actions, once, after the secure action.
-	b:HookScript("PostClick", function(self, mouse, down)
+	b:HookScript("PostClick", ns.Hook("click NameTargets b PostClick", function(self, mouse, down)
 		if down or locked() then return end
 		local kind = self.psKind
 		-- "type1" answers only an unmodified left click: with Shift, Ctrl or
@@ -79,11 +83,14 @@ local function createButton(i)
 				ns.Print(message)
 			end
 		end
-		if mouse == "LeftButton" or (mouse == "RightButton" and self.psRight) then ownerScript(self, "OnClick", mouse) end
+		-- Rows handle right-click and middle-click. The NPC heading takes only left-click.
+		if mouse == "LeftButton" or (self.psRight and (mouse == "RightButton" or mouse == "MiddleButton")) then
+			ownerScript(self, "OnClick", mouse)
+		end
 		-- Navigation can change the step and reuse this overlay. Advance the
 		-- kind whose macro just ran, after the ordinary click has finished.
 		if ran then ns.QoL.Buttons.AdvanceMark(kind) end
-	end)
+	end))
 	-- A click on a living one of the name takes the next one (QoL Buttons.WireCycle).
 	ns.QoL.Buttons.WireCycle(b, "macrotext1")
 	NameTargets.buttons[i] = b
@@ -153,7 +160,7 @@ function NameTargets.Refresh()
 			if changed then
 				b:SetAttribute("macrotext1", macro)
 				b.psMacro = macro
-				buttons.SetPress(b, { name }, kind, macro, false)
+				buttons.SetPress(b, { name }, select(2, buttons.MacroNameCount(macro)) and "kill" or kind, macro, false)
 			end
 			place(b)
 			-- A shared mark cycle changes the macro under a stationary cursor.
@@ -180,13 +187,13 @@ function NameTargets.Bind(frame, getNames)
 	watcher = CreateFrame("Frame", nil, frame)
 	watcher:Hide()
 	local elapsed = 0
-	watcher:SetScript("OnUpdate", function(_, dt)
+	watcher:SetScript("OnUpdate", ns.Hook("update NameTargets watcher", function(_, dt)
 		if locked() then return end
 		elapsed = elapsed + dt
 		if elapsed < 0.05 then return end
 		elapsed = 0
 		for i = 1, active do place(NameTargets.buttons[i]) end
-	end)
+	end))
 	frame:HookScript("OnShow", NameTargets.Refresh)
 	frame:HookScript("OnHide", NameTargets.Hide)
 	NameTargets.Refresh()

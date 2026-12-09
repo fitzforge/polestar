@@ -96,7 +96,7 @@ lift landings from Polestar_Nav's `Chokepoints.lua`).
 | K7 | Legs under a few yards are merged or dropped; every time stays finite | `rust/crates/forge-addontest/tests/addontest/nav-spf.rs`, `rust/crates/forge-addontest/tests/addontest/nav-route-lines.rs`, `rust/crates/forge-addontest/tests/addontest/ui-journey.rs` |
 | K8 | A hand-made chain node or guide goto at the same spot keeps its own caption | `rust/crates/forge-addontest/tests/addontest/nav-spf.rs`, `rust/crates/forge-addontest/tests/addontest/nav-route-lines.rs` |
 
-## Floors (Z1-Z5)
+## Floors (Z1-Z6)
 
 A walk searched without a height ends on whichever floor the engine picks
 under the target: measured over our guides, 435 of 2,325 NPC and object
@@ -110,8 +110,9 @@ matches the walking maps' floors for 99.1% of them).
 | Z1 | A guide goal at an NPC or object is searched with its height and ends on its floor; a point set by hand has no height | `rust/crates/forge-addontest/tests/addontest/engine-heights.rs`, `rust/crates/forge-addontest/tests/addontest/nav-spf.rs`, `rust/crates/forge-addontest/tests/addontest/nav-e2e.rs` |
 | Z2 | A search with the height that fails, or whose path ends more than 30 yards above or below it, is asked once more without it, and that answer stands | `rust/crates/forge-addontest/tests/addontest/nav-spf.rs` |
 | Z3 | Only a goal whose point stands for an NPC or object gets a height, from a spawn of that NPC or object on the same map within 15 yards; gotos, collect spots, exploration, smart targets and spawn places elsewhere get none | `rust/crates/forge-guide/tests/guide/dsl_heights.rs`, `rust/crates/forge-addontest/tests/addontest/engine-heights.rs` |
-| Z4 | A floor the walking maps cannot reach from its own door gets a guide `goto` at that door before every goal there (the arrow is straight from a reached goto, past goals at the target's own spot): the druids' building of the Cenarion Enclave (#1338) | `tests/guides-floors.test.js`, `rust/crates/forge-addontest/tests/addontest/nav-spf.rs` |
+| Z4 | A floor the walking maps cannot reach from its own door gets a guide `goto` at that door before every goal there (the arrow is straight from a reached goto, past goals at the target's own spot): the druids' building of the Cenarion Enclave (#1338). The straight line holds only while the player is no more than 100 yards farther from the target than the goto is: one who left the way in after reaching it is walked there again, by the approach chain where there is one (the Sapphires of Aku'Mai in the Blackfathom tunnels, `blackfathom-sunken-ruins`) | `tests/guides-floors.test.js`, `rust/crates/forge-addontest/tests/addontest/nav-spf.rs`, `rust/crates/forge-addontest/tests/addontest/nav-e2e.rs` |
 | Z5 | A goal (or start) with a height whose own cell holds only surfaces joined to nothing (a bar, a counter, a stair's piece a few yards above the floor) settles on the surface nearest its height within a few cells that walks to the rest of the map, before its tries run out: Gwenna Firebrew in the Stonefire Tavern, Nissa Firestone, Connor Rivers (0.4.1, the city sweep) | `rust/crates/forge-addontest/tests/addontest/nav-reported.rs` |
+| Z6 | Every guide goal with a height in the six capitals is walked to on its floor from its city's flight master (or Darnassus' portal from Rut'theran): a walk that fails, ends on another floor, or whose goal stands on a node more than 9 yards across or 4 yards above or below it fails the check, unless the test lists it as known (that list only shrinks). Zilzibin Drumlore's house in Orgrimmar's Drag (#4146) and Gretta Finespindle's shop in Ironforge's Great Forge (#4133) are grid joins now (steps along the way players walk in), with six more NPCs the check found in Stormwind and Orgrimmar (Ol' Emma, Elling Trias, Karolek, Thuwd, Nogg, Rilli Greasygob) | `tests/nav-goal-floors.test.js` (`tools/lib/nav/eval/goalfloors.js`), `rust/crates/forge-addontest/tests/addontest/nav-reported.rs` |
 
 Known gaps in the walking maps (for the next grid build; until then the
 goto of Z4 stands in):
@@ -131,10 +132,10 @@ goto of Z4 stands in):
   flight master in 0.4.1, one way: our grid walks down to his floor but not
   back up, so a walk out from him is not found. In game: how do players
   leave his floor?
-- **Orgrimmar, the Darkbriar Lodge (Uthel'nay, z 43; the upper floor, z
-  59.1).** Neither map has a floor at those spawns' heights that joins the
-  city (our grid's way ends 15 yards off, at z 39); the 0.4.0 joins add
-  nothing there.
+- **Orgrimmar, the Darkbriar Lodge's upper floor (z 59.1).** Neither map
+  has a floor at that height that joins the city. Its lower floor (Ur'kyo,
+  Vehena, Uthel'nay, z 43-44) is joined since 0.4.5, by the step players
+  take up from the Valley of Spirits (`sweep-orgrimmar-zayus-5`).
 - **Wetlands, Hervdana Saegrund (#2331).** Grid-joined in 0.4.1; the way
   down from her ledge is our grid's, a 15-yard drop. In game: is that the
   way players come down?

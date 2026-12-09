@@ -36781,27 +36781,6 @@
 			}
 		},
 		"ruRU": {
-			"npc:235903": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ekkal"
-			},
-			"npc:255247": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Swarming Imp"
-			},
-			"npc:267097": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Maerion Thaelemaches"
-			},
 			"encounter:3315": {
 				"reason": "no-source",
 				"scenes": [
@@ -37040,54 +37019,33 @@
 				],
 				"english": "Vitrix"
 			},
-			"instance:2970": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"lookup",
-					"picker"
-				],
-				"english": "The Drowned City"
-			},
-			"instance:2974": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"picker"
-				],
-				"english": "Blackmaw Hold"
-			},
-			"instance:2994": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"picker"
-				],
-				"english": "Alcaz Prison"
-			},
-			"instance:3001": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"lookup",
-					"picker"
-				],
-				"english": "The Shaper's Terrace"
-			},
-			"instance:3039": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"picker"
-				],
-				"english": "Krol'dok Stronghold"
-			},
 			"npc:210995": {
 				"reason": "no-source",
 				"scenes": [
 					"guides"
 				],
 				"english": "Alonso"
+			},
+			"npc:211764": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Gefell"
+			},
+			"npc:211765": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Gemela"
+			},
+			"npc:212159": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Old Serra'kis"
 			},
 			"npc:214101": {
 				"reason": "no-source",
@@ -37155,19 +37113,96 @@
 				],
 				"english": "Zopilote"
 			},
-			"npc:228619": {
+			"npc:228429": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Orthas"
+				"english": "Lucifron"
 			},
-			"npc:229018": {
+			"npc:228430": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Rotting Dwarf Corpse"
+				"english": "Magmadar"
+			},
+			"npc:228431": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Gehennas"
+			},
+			"npc:228432": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Garr"
+			},
+			"npc:228433": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Baron Geddon"
+			},
+			"npc:228434": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Shazzrah"
+			},
+			"npc:228435": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Golemagg the Incinerator"
+			},
+			"npc:228436": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Sulfuron Harbinger"
+			},
+			"npc:228437": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Majordomo Executus"
+			},
+			"npc:228438": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Ragnaros"
+			},
+			"npc:232587": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Nefarian"
+			},
+			"npc:232670": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Majordomo Executus"
+			},
+			"npc:235903": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Ekkal"
 			},
 			"npc:239822": {
 				"reason": "no-source",
@@ -37176,12 +37211,19 @@
 				],
 				"english": "Commander Truesong"
 			},
-			"npc:246016": {
+			"npc:242499": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Arcanic Enigma"
+				"english": "Highlord Mograine"
+			},
+			"npc:242867": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "The Will of the Ashbringer"
 			},
 			"npc:246252": {
 				"reason": "no-source",
@@ -37189,27 +37231,6 @@
 					"lookup"
 				],
 				"english": "Kobold Vermin"
-			},
-			"npc:246600": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Mana Echo"
-			},
-			"npc:247001": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Saturated Remnant"
-			},
-			"npc:247003": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Seeking Remnant"
 			},
 			"npc:247195": {
 				"reason": "no-source",
@@ -37268,9 +37289,17 @@
 				],
 				"english": "Legion Hulk"
 			},
+			"npc:249853": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Lorekeeper Nok"
+			},
 			"npc:250034": {
 				"reason": "no-source",
 				"scenes": [
+					"dungeons",
 					"picker",
 					"rares"
 				],
@@ -37282,34 +37311,6 @@
 					"dungeons"
 				],
 				"english": "Titanosaur"
-			},
-			"npc:253215": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ravasaur Matriarch"
-			},
-			"npc:253527": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Kog'thug the Brave"
-			},
-			"npc:254674": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Woodwyrd"
-			},
-			"npc:255373": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Strashaz Enchantress"
 			},
 			"npc:255391": {
 				"reason": "no-source",
@@ -37325,13 +37326,6 @@
 				],
 				"english": "Blazeroar"
 			},
-			"npc:255995": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Strashaz Soldier"
-			},
 			"npc:255997": {
 				"reason": "no-source",
 				"scenes": [
@@ -37339,41 +37333,12 @@
 				],
 				"english": "Tidemistress Ca'zass"
 			},
-			"npc:256102": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Crest of Lordaeron"
-			},
 			"npc:256236": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
 				"english": "The Questioner"
-			},
-			"npc:256410": {
-				"reason": "no-source",
-				"scenes": [
-					"picker",
-					"rares"
-				],
-				"english": "Reginald Holmsby"
-			},
-			"npc:256795": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Twilight Fanatic"
-			},
-			"npc:256797": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Twilight Corrupter"
 			},
 			"npc:256830": {
 				"reason": "no-source",
@@ -37406,13 +37371,6 @@
 				],
 				"english": "Mad Marrius"
 			},
-			"npc:258023": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sergeant Riftan"
-			},
 			"npc:258032": {
 				"reason": "no-source",
 				"scenes": [
@@ -37420,13 +37378,6 @@
 					"rares"
 				],
 				"english": "Twilight Forgemaster"
-			},
-			"npc:258652": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Twilight Thrall"
 			},
 			"npc:258905": {
 				"reason": "no-source",
@@ -37466,7 +37417,8 @@
 			"npc:259256": {
 				"reason": "no-source",
 				"scenes": [
-					"dungeons"
+					"dungeons",
+					"picker"
 				],
 				"english": "Tunk"
 			},
@@ -37485,14 +37437,6 @@
 				],
 				"english": "Gul'gash"
 			},
-			"npc:259801": {
-				"reason": "no-source",
-				"scenes": [
-					"picker",
-					"rares"
-				],
-				"english": "Mosh'gra"
-			},
 			"npc:260042": {
 				"reason": "no-source",
 				"scenes": [
@@ -37507,19 +37451,12 @@
 				],
 				"english": "Min'loth the Serpent"
 			},
-			"npc:260271": {
+			"npc:260468": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Sully McCleary"
-			},
-			"npc:260353": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Saltseer Coroner"
+				"english": "\"Pyromancer\" Braxton"
 			},
 			"npc:260823": {
 				"reason": "no-source",
@@ -37528,13 +37465,6 @@
 					"rares"
 				],
 				"english": "Overseer Myoleth"
-			},
-			"npc:261786": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ironhide Ravasaur"
 			},
 			"npc:261809": {
 				"reason": "no-source",
@@ -37592,19 +37522,12 @@
 				],
 				"english": "Snowtalon"
 			},
-			"npc:262465": {
+			"npc:262716": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Daewyn Songblade"
-			},
-			"npc:262681": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ardin Grassman"
+				"english": "Kroog"
 			},
 			"npc:263141": {
 				"reason": "no-source",
@@ -37656,33 +37579,26 @@
 				],
 				"english": "Gnawed Corpse"
 			},
-			"npc:264770": {
+			"npc:264172": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Mason Connery"
+				"english": "Umbra"
 			},
-			"npc:264845": {
+			"npc:264177": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Mason Connery"
+				"english": "Gill"
 			},
-			"npc:265701": {
+			"npc:269104": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Captain Truman"
-			},
-			"npc:268423": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Zalfan Moonshadow"
+				"english": "Moontouched Wanderer"
 			},
 			"npc:271181": {
 				"reason": "no-source",
@@ -37811,19 +37727,12 @@
 				],
 				"english": "Molsen Farm Water Well"
 			},
-			"object:611086": {
+			"object:577959": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Connery's Trunk"
-			},
-			"object:614679": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Crest of Lordaeron"
+				"english": "Shen'dralar Pylon"
 			},
 			"object:616860": {
 				"reason": "no-source",
@@ -37838,6 +37747,14 @@
 					"guides"
 				],
 				"english": "Abandoned Belongings"
+			},
+			"object:659376": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons",
+					"picker"
+				],
+				"english": "Black Tome"
 			},
 			"object:673378": {
 				"reason": "no-source",
@@ -37854,26 +37771,11 @@
 				],
 				"english": "Fishing Trap"
 			},
-			"objective:92753": {
-				"reason": "no-source",
+			"text:{quests}: ссылки на задания. {progress}: ссылки на задания с тем, что осталось, напр. [Братство Справедливости] Убито грабителей из Братства Справедливости: 4/12. Пусто: не отправляется.": {
+				"reason": "kept-english",
 				"scenes": [
-					"dungeons"
-				],
-				"english": "Explosives placed"
-			},
-			"objective:93404": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Woodwyrd extinguished"
-			},
-			"objective:94888": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Farholde Scouts rescued"
+					"options"
+				]
 			},
 			"text:1500 Merchant's Favor": {
 				"reason": "kept-english",
@@ -37989,6 +37891,30 @@
 					"guides"
 				]
 			},
+			"text:Макрос PolestarTarget": {
+				"reason": "kept-english",
+				"scenes": [
+					"options"
+				]
+			},
+			"text:Открывает портал от места первого хана во внешних пещерах Мародона к Earth Song Falls во внутреннем Мародоне; группа проходит через него. Селебрас Искупленный создает его, когда Селебрас Проклятый убит внутри.": {
+				"reason": "kept-english",
+				"scenes": [
+					"dungeons"
+				]
+			},
+			"text:Открывает путь в верхнюю часть Крепости Крол'док. Tunk у кузницы рядом с War Handler Ashka роняет Крол'докскую форму; Альфонсо Дюма в Крепости Фархолд кует из нее ключ с 4 Плотная кожа и 12 Железный слиток.": {
+				"reason": "kept-english",
+				"scenes": [
+					"dungeons"
+				]
+			},
+			"text:Призывает Лина Забытого, скрытого босса, у круга призыва в Underbelly Даларана, в маленькой комнате за Атрексием Могильным Рыцарем. Черный фолиант лежит на столе вверх по лестнице за Верховным магом Аругалом в Крепости Темного Клыка; используйте его у Ambermill Leyline Focus, синего кристалла рядом с Верховным магом Атаериком в ратуше Янтарной мельницы, и он станет Фолиантом Даларана.": {
+				"reason": "kept-english",
+				"scenes": [
+					"dungeons"
+				]
+			},
 			"text:Рейды: Barrow Deeps": {
 				"reason": "kept-english",
 				"scenes": [
@@ -37997,20 +37923,6 @@
 			}
 		},
 		"zhCN": {
-			"npc:235903": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ekkal"
-			},
-			"npc:267097": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Maerion Thaelemaches"
-			},
 			"encounter:3315": {
 				"reason": "no-source",
 				"scenes": [
@@ -38249,48 +38161,6 @@
 				],
 				"english": "Vitrix"
 			},
-			"instance:2970": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"lookup",
-					"picker"
-				],
-				"english": "The Drowned City"
-			},
-			"instance:2974": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"picker"
-				],
-				"english": "Blackmaw Hold"
-			},
-			"instance:2994": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"picker"
-				],
-				"english": "Alcaz Prison"
-			},
-			"instance:3001": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"lookup",
-					"picker"
-				],
-				"english": "The Shaper's Terrace"
-			},
-			"instance:3039": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons",
-					"picker"
-				],
-				"english": "Krol'dok Stronghold"
-			},
 			"npc:2756": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -38388,6 +38258,20 @@
 				],
 				"english": "Alonso"
 			},
+			"npc:211764": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Gefell"
+			},
+			"npc:211765": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Gemela"
+			},
 			"npc:211951": {
 				"reason": "no-source",
 				"scenes": [
@@ -38404,6 +38288,13 @@
 					"rares"
 				],
 				"english": "Carrodin"
+			},
+			"npc:212159": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Old Serra'kis"
 			},
 			"npc:214101": {
 				"reason": "no-source",
@@ -38475,26 +38366,103 @@
 				],
 				"english": "Pix Xizzix"
 			},
-			"npc:228619": {
+			"npc:228429": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Orthas"
+				"english": "Lucifron"
 			},
-			"npc:229018": {
+			"npc:228430": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Rotting Dwarf Corpse"
+				"english": "Magmadar"
 			},
-			"npc:239822": {
+			"npc:228431": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Commander Truesong"
+				"english": "Gehennas"
+			},
+			"npc:228432": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Garr"
+			},
+			"npc:228433": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Baron Geddon"
+			},
+			"npc:228434": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Shazzrah"
+			},
+			"npc:228435": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Golemagg the Incinerator"
+			},
+			"npc:228436": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Sulfuron Harbinger"
+			},
+			"npc:228437": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Majordomo Executus"
+			},
+			"npc:228438": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Ragnaros"
+			},
+			"npc:232587": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Nefarian"
+			},
+			"npc:232670": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Majordomo Executus"
+			},
+			"npc:242499": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Highlord Mograine"
+			},
+			"npc:242867": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "The Will of the Ashbringer"
 			},
 			"npc:243046": {
 				"reason": "no-source",
@@ -38512,13 +38480,6 @@
 				],
 				"english": "Leonid Barthalomew"
 			},
-			"npc:246016": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Arcanic Enigma"
-			},
 			"npc:246252": {
 				"reason": "no-source",
 				"scenes": [
@@ -38529,6 +38490,7 @@
 			"npc:247032": {
 				"reason": "no-source",
 				"scenes": [
+					"dungeons",
 					"picker",
 					"rares",
 					"slash"
@@ -38600,13 +38562,6 @@
 				],
 				"english": "Varrox Bleakhoof"
 			},
-			"npc:247264": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Emissary Jacques"
-			},
 			"npc:248266": {
 				"reason": "no-source",
 				"scenes": [
@@ -38639,9 +38594,17 @@
 				],
 				"english": "Legion Hulk"
 			},
+			"npc:249853": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Lorekeeper Nok"
+			},
 			"npc:250034": {
 				"reason": "no-source",
 				"scenes": [
+					"dungeons",
 					"picker",
 					"rares"
 				],
@@ -38699,20 +38662,6 @@
 				],
 				"english": "Titanosaur"
 			},
-			"npc:253215": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ravasaur Matriarch"
-			},
-			"npc:253279": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Alba Fairmoon"
-			},
 			"npc:253284": {
 				"reason": "no-source",
 				"scenes": [
@@ -38726,13 +38675,6 @@
 					"guides"
 				],
 				"english": "Fillion Flamebreeze"
-			},
-			"npc:253527": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Kog'thug the Brave"
 			},
 			"npc:253576": {
 				"reason": "no-source",
@@ -38755,13 +38697,6 @@
 				],
 				"english": "Vayn Moongaze"
 			},
-			"npc:254674": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Woodwyrd"
-			},
 			"npc:255183": {
 				"reason": "no-source",
 				"scenes": [
@@ -38769,13 +38704,6 @@
 					"rares"
 				],
 				"english": "Jezerelle the Swaying"
-			},
-			"npc:255373": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Strashaz Enchantress"
 			},
 			"npc:255391": {
 				"reason": "no-source",
@@ -38813,13 +38741,6 @@
 					"slash"
 				],
 				"english": "Slydris"
-			},
-			"npc:255995": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Strashaz Soldier"
 			},
 			"npc:255997": {
 				"reason": "no-source",
@@ -38859,14 +38780,6 @@
 				],
 				"english": "Tamelyn Aldridge"
 			},
-			"npc:256410": {
-				"reason": "no-source",
-				"scenes": [
-					"picker",
-					"rares"
-				],
-				"english": "Reginald Holmsby"
-			},
 			"npc:256492": {
 				"reason": "no-source",
 				"scenes": [
@@ -38896,27 +38809,6 @@
 					"guides"
 				],
 				"english": "Huey Sunnydale"
-			},
-			"npc:256795": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Twilight Fanatic"
-			},
-			"npc:256797": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Twilight Corrupter"
-			},
-			"npc:256799": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Twilight Champion"
 			},
 			"npc:256830": {
 				"reason": "no-source",
@@ -38955,20 +38847,6 @@
 					"guides"
 				],
 				"english": "Zaal Stormshield"
-			},
-			"npc:257558": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Demar Brant"
-			},
-			"npc:257591": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ashe Amberhall"
 			},
 			"npc:257944": {
 				"reason": "no-source",
@@ -39063,6 +38941,13 @@
 				],
 				"english": "Alphonse Dumas"
 			},
+			"npc:259256": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Tunk"
+			},
 			"npc:259385": {
 				"reason": "no-source",
 				"scenes": [
@@ -39114,35 +38999,12 @@
 				],
 				"english": "Tarnished Drudge"
 			},
-			"npc:259758": {
-				"reason": "no-source",
-				"scenes": [
-					"picker",
-					"rares"
-				],
-				"english": "Gul'gash"
-			},
-			"npc:259801": {
-				"reason": "no-source",
-				"scenes": [
-					"picker",
-					"rares"
-				],
-				"english": "Mosh'gra"
-			},
 			"npc:260042": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
 				"english": "Captain Dreadrise"
-			},
-			"npc:260146": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sully McCleary"
 			},
 			"npc:260243": {
 				"reason": "no-source",
@@ -39151,19 +39013,12 @@
 				],
 				"english": "Min'loth the Serpent"
 			},
-			"npc:260271": {
+			"npc:260468": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Sully McCleary"
-			},
-			"npc:260353": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Saltseer Coroner"
+				"english": "\"Pyromancer\" Braxton"
 			},
 			"npc:260823": {
 				"reason": "no-source",
@@ -39172,13 +39027,6 @@
 					"rares"
 				],
 				"english": "Overseer Myoleth"
-			},
-			"npc:261786": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ironhide Ravasaur"
 			},
 			"npc:261809": {
 				"reason": "no-source",
@@ -39236,19 +39084,12 @@
 				],
 				"english": "Snowtalon"
 			},
-			"npc:262465": {
+			"npc:262716": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Daewyn Songblade"
-			},
-			"npc:262681": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ardin Grassman"
+				"english": "Kroog"
 			},
 			"npc:263141": {
 				"reason": "no-source",
@@ -39286,19 +39127,19 @@
 				],
 				"english": "Gloomrise Soldier"
 			},
-			"npc:264770": {
+			"npc:264172": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Mason Connery"
+				"english": "Umbra"
 			},
-			"npc:264845": {
+			"npc:264177": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
-				"english": "Mason Connery"
+				"english": "Gill"
 			},
 			"npc:264936": {
 				"reason": "no-source",
@@ -39307,13 +39148,6 @@
 					"guides"
 				],
 				"english": "Earthseer Farsen"
-			},
-			"npc:265701": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Captain Truman"
 			},
 			"npc:265810": {
 				"reason": "no-source",
@@ -39373,6 +39207,13 @@
 					"guides"
 				],
 				"english": "Brazier of Offering"
+			},
+			"npc:269104": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Moontouched Wanderer"
 			},
 			"npc:269127": {
 				"reason": "no-source",
@@ -39727,12 +39568,12 @@
 				],
 				"english": "Mining Tools"
 			},
-			"object:563442": {
+			"object:577959": {
 				"reason": "no-source",
 				"scenes": [
-					"guide"
+					"dungeons"
 				],
-				"english": "Kobold Tracks"
+				"english": "Shen'dralar Pylon"
 			},
 			"object:578937": {
 				"reason": "no-source",
@@ -39747,13 +39588,6 @@
 					"guides"
 				],
 				"english": "Flutterfly Dust"
-			},
-			"object:611086": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Connery's Trunk"
 			},
 			"object:613238": {
 				"reason": "no-source",
@@ -39810,6 +39644,14 @@
 					"guides"
 				],
 				"english": "Raider's Battleaxe"
+			},
+			"object:659376": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons",
+					"picker"
+				],
+				"english": "Black Tome"
 			},
 			"object:670774": {
 				"reason": "no-source",
@@ -39869,12 +39711,11 @@
 				],
 				"english": "Windstone Formation"
 			},
-			"objective:93404": {
-				"reason": "no-source",
+			"text:{quests}：任务链接。 {progress}：任务链接及剩余进度，例如 [迪菲亚兄弟会] 4/12 迪菲亚劫掠者已被杀死。 留空：从不发送。": {
+				"reason": "kept-english",
 				"scenes": [
-					"dungeons"
-				],
-				"english": "Woodwyrd extinguished"
+					"options"
+				]
 			},
 			"text:1,500 Merchant's Favor": {
 				"reason": "kept-english",
@@ -39925,6 +39766,12 @@
 					"guides"
 				]
 			},
+			"text:PolestarTarget 宏": {
+				"reason": "kept-english",
+				"scenes": [
+					"options"
+				]
+			},
 			"text:PvP：Field of Honor": {
 				"reason": "kept-english",
 				"scenes": [
@@ -39942,6 +39789,12 @@
 				"scenes": [
 					"guides",
 					"picker"
+				]
+			},
+			"text:从玛拉顿外层洞穴里第一位可汗的位置，打开一道通往玛拉顿内层 Earth Song Falls 的传送门；全队从门里过去。被诅咒的塞雷布拉斯死后，赎罪的塞雷布拉斯会把节杖做出来。": {
+				"reason": "kept-english",
+				"scenes": [
+					"dungeons"
 				]
 			},
 			"text:击败 Barrow Deeps 全部8个首领计1点。Barrow Deeps 是 Forever 新增的团队副本；它的首领不在我们的数据中，所以全部8个都击败后请自行勾选。": {
@@ -39972,6 +39825,12 @@
 				"reason": "kept-english",
 				"scenes": [
 					"guides"
+				]
+			},
+			"text:打开通往克罗多克要塞上层区域的路。Tunk 会掉落克罗多克铸件，他就在 War Handler Ashka 附近的铁匠铺旁；法霍德要塞的 Alphonse Dumas 用铸件加上 4 张厚皮和 12 块铁锭锻造钥匙。": {
+				"reason": "kept-english",
+				"scenes": [
+					"dungeons"
 				]
 			},
 			"text:把Torch of Dormant Flame带给 中、 西南方Shrine of Flames的Olariaan Swiftburn。": {

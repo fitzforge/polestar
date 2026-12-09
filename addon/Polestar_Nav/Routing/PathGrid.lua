@@ -35,7 +35,9 @@ end
 local TILE = 1600 / 3
 local SNAP = 6 -- cells searched around an off-grid endpoint
 local ZTOL = 10 -- an endpoint stands on a surface within this height (yd)
-local CHECK = 64 -- expansions between clock reads
+-- Expansions between clock reads. Several loops tick once per 16-24 visits, so 64 ticks let a slice run on 1,000-1,500
+-- visits past its deadline (0.4.4 probes: slices of 12-15 ms against 3-6 ms budgets); a clock read is cheap.
+local CHECK = 16
 local EDGE1, EDGE2 = 7, 14 -- symbols in a graph edge record of format 1 and format 2 (edges)
 
 local byte, floor, sqrt, huge, max, abs = string.byte, math.floor, math.sqrt, math.huge, math.max, math.abs
@@ -148,7 +150,9 @@ local function EnsurePart(map, D)
 		D.partTried = true
 		local load = C_AddOns and C_AddOns.LoadAddOn
 		if load then
-			pcall(load, D.part)
+			-- Polestar's login times list the load (Core/Init.lua ns.LoadNoted).
+			local P = Polestar
+			if type(P) == "table" and type(P.LoadNoted) == "function" then P.LoadNoted(load, D.part) else pcall(load, D.part) end
 		end
 		if not Whole(D) then
 			PolestarPathData[map] = nil
@@ -313,6 +317,7 @@ local function State(map)
 			nodes = {}, -- [k] = entrance ids (k * 4096 + i); each one's cell, layer and component are read from the graph
 			-- string (metadata)
 			adj = {}, -- [k][i + 1] = the position of entrance i's first edge record in the cluster's graph string (edges)
+			inbound = {}, -- [k][id] = the edges into cluster k's entrance id: { from id, record position, ... } (inbound)
 			ends = {}, -- bounded local connections, shared by successive endpoint batches
 			endCount = 0,
 		}
@@ -1184,7 +1189,7 @@ local function trimGraphs(limit)
 			owner.D.graph[oldest + 1] = nil
 		end
 		graphKB = graphKB - owner.graphSize[oldest]
-		owner.nodes[oldest], owner.graphUsed[oldest], owner.graphSize[oldest] = nil, nil, nil
+		owner.nodes[oldest], owner.graphUsed[oldest], owner.graphSize[oldest], owner.inbound[oldest] = nil, nil, nil, nil
 	end
 end
 
@@ -1267,6 +1272,51 @@ local function edgeValue(st, s, pos, i)
 		return num(s, pos + 3 * i, 3)
 	end
 	return num(s, pos + 1 + 2 * i, 2)
+end
+
+-- The edges into cluster k's entrances, for a search walked backwards from its goal: [id] = { from id, record
+-- position in the from cluster's graph string, ... }. An edge's walk can be one way (a drop: no edge back up it), so
+-- a backwards search reads the edges into a node at their own price, never its edges out. Edges reach the next
+-- cluster at most, so k and its eight neighbours hold them all. Kept with k's graph and evicted with it; a
+-- record's position stays where it was when its cluster is decoded again.
+local function inbound(st, k)
+	local into = st.inbound[k]
+	if into then
+		return into
+	end
+	into = {}
+	local count = 0
+	for dx = -1, 1 do
+		for dy = -1, 1 do
+			local j = k + dx * st.ny + dy
+			if j >= 0 then
+				for _, a in ipairs(nodesOf(st, j)) do
+					local s, pos, n, width = edges(st, a)
+					for _ = 1, n do
+						local v = edgeTarget(st, s, pos, j)
+						if floor(v / 4096) == k then
+							local list = into[v]
+							if not list then
+								list = {}
+								into[v] = list
+							end
+							list[#list + 1], list[#list + 2] = a, pos
+							count = count + 1
+						end
+						pos = pos + width
+					end
+				end
+			end
+		end
+	end
+	-- Its neighbours' graphs may have evicted k's; held with it, counted in its size.
+	nodesOf(st, k)
+	if st.graphSize[k] then
+		local kb = (count * 32 + 64) / 1024
+		st.graphSize[k], graphKB = st.graphSize[k] + kb, graphKB + kb
+		st.inbound[k] = into
+	end
+	return into
 end
 
 -- An entrance's node in its cluster.
@@ -2173,6 +2223,7 @@ ns.PathGrid = {
 	edges = edges,
 	edgeTarget = edgeTarget,
 	edgeValue = edgeValue,
+	inbound = inbound,
 	entrance = entrance,
 	locate = locate,
 	standing = standing,

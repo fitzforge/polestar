@@ -26,9 +26,9 @@ return {
 	-- {area:272} Tarren Mill
 	["Fly to {area:272}"] = "Flieg nach {area:272}",
 	-- {npc:4486} Genavie Callow · {area:340} Kargath
-	["Warriors, Paladins, Rogues, Priests, Mages and Warlocks (not Hunters, Shamans or Druids): {npc:4486} stands beside the flight master. The Dabyrie family's farm lies on the road east through Arathi later in this guide, and your level 40 training brings you back to this flight master from {area:340}: she takes the heads then."] = "",
+	["Warriors, Paladins, Rogues, Priests, Mages and Warlocks (not Hunters, Shamans or Druids): {npc:4486} stands beside the flight master. The Dabyrie family's farm lies on the road east through Arathi later in this guide, and your level 40 training brings you back to this flight master from {area:340}: she takes the heads then."] = "Krieger, Paladine, Schurken, Priester, Magier und Hexenmeister (keine Jäger, Schamanen oder Druiden): {npc:4486} steht neben dem Flugmeister. Der Hof der Dabyries liegt später in diesem Guide an der Straße nach Osten durch Arathi, und dein Training auf Stufe 40 bringt dich von {area:340} zu diesem Flugmeister zurück: Dann nimmt sie die Köpfe entgegen.",
 	-- {npc:4486} Genavie Callow
-	["{npc:4486}, beside the flight master"] = "",
+	["{npc:4486}, beside the flight master"] = "{npc:4486}, neben dem Flugmeister",
 	-- {zone:1458} Undercity
 	["{zone:1458} flight master"] = "Flugmeister der {zone:1458}",
 
@@ -118,18 +118,19 @@ return {
 	["Boulderfist camp"] = "Lager der Felsfäuste",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Verlasse {area:272} nach Osten durch {area:1057} und folge der Straße nach Osten. Die Boulderfist-Oger und -Vollstrecker (32-34) lagern südlich der Straße, südlich von {area:313}; die Vollstrecker bleiben in der Höhle dort.",
+	-- was: ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Verlasse {area:272} nach Osten durch {area:1057} und folge der Straße nach Osten. Die Boulderfist-Oger und -Vollstrecker (32-34) lagern südlich der Straße, südlich von {area:313}; die Vollstrecker bleiben in der Höhle dort."
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "",
 	["Below ground"] = "Unter der Erde",
 
 	-- Step 20: Dabyrie's Farmstead
 	-- {npc:4481} Marcel Dabyrie · {npc:4479} Fardel Dabyrie · {npc:4480} Kenata Dabyrie
-	["On along the road east: the Dabyrie farm lies just north of it. {npc:4481} (34) and {npc:4479} (33) Dabyrie walk the farm's western yard among their Laborers and Militia (30-32); {npc:4480} (35) stands at the farm's north-eastern edge."] = "",
+	["On along the road east: the Dabyrie farm lies just north of it. {npc:4481} (34) and {npc:4479} (33) Dabyrie walk the farm's western yard among their Laborers and Militia (30-32); {npc:4480} (35) stands at the farm's north-eastern edge."] = "Weiter entlang der Straße nach Osten: die Dabyrie-Farm liegt direkt nördlich davon. {npc:4481} (34) und {npc:4479} (33) Dabyrie laufen im westlichen Hof der Farm zwischen ihren Laborers und Militia (30-32) umher; {npc:4480} (35) steht am nordöstlichen Rand der Farm.",
 	-- {item:5832} Marcel's Head · {npc:4481} Marcel Dabyrie
-	["{item:5832}, from {npc:4481}"] = "",
+	["{item:5832}, from {npc:4481}"] = "{item:5832}, von {npc:4481}",
 	-- {item:5831} Fardel's Head · {npc:4479} Fardel Dabyrie
-	["{item:5831}, from {npc:4479}"] = "",
+	["{item:5831}, from {npc:4479}"] = "{item:5831}, von {npc:4479}",
 	-- {item:5830} Kenata's Head · {npc:4480} Kenata Dabyrie
-	["{item:5830}, from {npc:4480}"] = "",
+	["{item:5830}, from {npc:4480}"] = "{item:5830}, von {npc:4480}",
 
 	-- Step 21: The Shards of Myzrael
 	-- {object:138492} Shards of Myzrael
@@ -169,13 +170,13 @@ return {
 
 	-- Step 28: Highland raptors and Plains Creepers
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
-	["Highland raptors and Plains Creepers"] = "Hochland-Raptoren und Plains Creepers",
+	["Highland raptors and Plains Creepers"] = "Hochland-Raptoren und Ebenenkrabbler",
 	-- {area:321} Hammerfall
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider · Plains Creepers = {npc:2563} Plains Creeper
-	["On the way back north, Highland Striders roam the hills all around {area:321} and drop the eyes, and south of it the Plains Creepers (32-33) spin their webs in the grass; they carry the spidersilk."] = "Auf dem Rückweg nach Norden streifen Highland Striders durch die Hügel rund um {area:321} und lassen die Augen fallen, und südlich davon spinnen die Plains Creepers (32-33) ihre Netze im Gras; sie tragen die Spinnenseide.",
+	["On the way back north, Highland Striders roam the hills all around {area:321} and drop the eyes, and south of it the Plains Creepers (32-33) spin their webs in the grass; they carry the spidersilk."] = "Auf dem Rückweg nach Norden streifen Hochlandschreiter durch die Hügel rund um {area:321} und lassen die Augen fallen, und südlich davon spinnen die Ebenenkrabbler (32-33) ihre Netze im Gras; sie tragen die Spinnenseide.",
 	-- {item:278225} Surgical Spidersilk
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
-	["{item:278225}, from Plains Creepers"] = "{item:278225}, von Plains Creepersn",
+	["{item:278225}, from Plains Creepers"] = "{item:278225}, von Ebenenkrabblern",
 
 	-- Step 29: Hammerfall
 	-- {area:321} Hammerfall
@@ -246,7 +247,7 @@ return {
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: Töte diese, sobald sie dir begegnen",
 	-- plural, as words: Daggerspine Raiders = {npc:2595} Daggerspine Raider
-	["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "Vorsicht: Westlich der Bucht stehen die Daggerspine Räuber und Zauberhexerinnen (38-40) dicht gedrängt am Ufer: Zieh sie einzeln. Die beiden Wracks liegen in den Untiefen davor, die Karten und Logbücher darin; die Edelsteine liegen auf dem Meeresboden um die Wracks herum.\nVorsicht: Die Karten und Logbücher liegen tief in den Wracks: Achte auf deine Atemleiste und komm zwischen ihnen wieder hoch; ein Unterwasseratmungstrank macht es leicht.",
 	["Underwater"] = "Unter Wasser",
 
 	-- Step 43: Faldir's Cove
@@ -261,6 +262,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Head back east to {area:272}."] = "Geh zurück nach Osten zu {area:272}.",
+	-- ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Verlasse {area:272} nach Osten durch {area:1057} und folge der Straße nach Osten. Die Boulderfist-Oger und -Vollstrecker (32-34) lagern südlich der Straße, südlich von {area:313}; die Vollstrecker bleiben in der Höhle dort.",
 	-- ["Head east out of {area:272} through {area:1057}. The Syndicate hold the walled manor and its farm north of the road; their Highwaymen, Mercenaries and Pathstalkers carry the Bloodstone Amulets.\nCareful: Highwaymen (level 30-31) can be in Sneak, so they may be hidden when you approach."] = "Geh nach Osten aus {area:272} durch {area:1057}. Das Syndikat hält das ummauerte Herrenhaus und seinen Hof nördlich der Straße; ihre Wegelagerer, Söldner und Pfadpirscher tragen die Blutstein-Amulette.\nVorsicht: Wegelagerer (Stufe 30-31) können im Schleichen sein, sodass sie verborgen sein können, wenn du dich näherst.",
 	-- ["Head north past Valik's camp to {area:280}, the Syndicate-held village (35-37). {npc:2431} carries the {item:3704}; {quest:503} sits in a cage in the house on the north side.\nCareful: Stealthed Syndicate spies roam {area:280}, and the buildings hold many Syndicate mobs, mages among them."] = "Geh nach Norden an Valiks Lager vorbei nach {area:280}, dem vom Syndikat gehaltenen Dorf (35-37). {npc:2431} trägt den {item:3704}; {quest:503} sitzt in einem Käfig im Haus an der Nordseite.\nVorsicht: Getarnte Syndikat-Spione streifen durch {area:280}, und die Gebäude beherbergen viele Syndikat-Mobs, darunter Magier.",
 	-- ["Head north-west through the mountains to the Perenolde manor on the northern shore of {area:1339}. {quest:507} (41) waits in a room upstairs: he shields himself, puts you to sleep and heals below half health. {npc:2317} stands beside him."] = "Geh nach Nordwesten durch die Berge zum Herrenhaus Perenolde am Nordufer des {area:1339}. {quest:507} (41) wartet in einem Zimmer oben: Er schützt sich mit einem Schild, schickt dich in den Schlaf und heilt sich unter der Hälfte seiner Gesundheit. {npc:2317} steht neben ihm.",

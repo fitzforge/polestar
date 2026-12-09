@@ -555,6 +555,19 @@ emit({ area = area ~= nil, sub = railSub, rail = railAlt, compactAlt = row.Alt:I
 	assert.ok(!/spots/.test(String(out.compactSub)), `compact sub: ${out.compactSub}`);
 });
 
+// The spots line goes under Atlas; a drop chance after it on the same line (UI.GoalSubline) stays.
+test('an area goal under Atlas keeps its drop chance when its spots line goes', () => {
+	const out = hooks(`
+local row = parts.rows[1]
+local goal = { index = 1, t = "collect", text = "Goretusk Snout", subject = "Goretusk Snout", spots = 39, spread = true, status = "active", quest = 22 }
+local area = Polestar.UI.AreaLine(goal)
+row.Sub:SetText(area .. "  ·  drops 37–40%")
+row.Sub:Show()
+h.guideRow(row, goal, { current = true })
+emit({ sub = row.Sub:IsShown() and row.Sub:GetText() or false })`);
+	assert.equal(out.sub, 'Drops 37–40%');
+});
+
 test("While you're here keeps its line: no step line or × of its own, the count by the distance", () => {
 	const out = hooks(`
 local GF = Polestar.UI.GuideFrame
@@ -670,6 +683,36 @@ emit(out)`,
 	assert.match(String(out.skinWhy), /not a setting a layout can default/);
 });
 
+// Transparent under Atlas: the title and the tabs stay on screen with the
+// pointer off the window (ui.barShown by Atlas's default); the player's
+// choice wins.
+test('Atlas keeps a transparent window\'s title and tabs shown at rest; the player can turn it off', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF = Polestar.Theme, Polestar.UI.GuideFrame
+Polestar.Set("ui.style", "transparent")
+GF.Watch()
+local function rest()
+	local side = GF.TabStyleFrames() and GF.TabStyleFrames().side
+	return { title = T.GuideParts().nav.Title:GetAlpha(), tabs = side and side:IsShown() and side:GetAlpha() or false, setting = Polestar.Get("ui.barShown") }
+end
+local out = { own = rest() }
+T.SetLayout("atlas")
+out.atlas = rest()
+Polestar.Set("ui.barShown", false)
+out.player = rest()
+out.stored = Polestar.GetStored("ui.barShown")
+emit(out)`,
+	}).emitted;
+	assert.deepEqual(out.own, { title: 0, tabs: false, setting: false }, "Polestar's own layout: the title fades at rest");
+	assert.deepEqual(out.atlas, { title: 1, tabs: 1, setting: true }, 'Atlas: the title and the strip tabs stay shown');
+	// The title is not checked here: Atlas's header repaints its colour on each layout, which puts its alpha back.
+	assert.deepEqual({ tabs: out.player.tabs, setting: out.player.setting }, { tabs: 0, setting: false }, "the player's choice wins");
+	assert.equal(out.stored, false);
+});
+
 // The steps before (guideWindow.lastSteps, Polestar's part `last`): 1 by
 // Atlas's default, each row on the rail with a node of its own, done or
 // skipped, the oldest on top; never more than come before; the player's count
@@ -717,7 +760,8 @@ local last = parts.last
 -- rail node beside it; and whether they stack oldest on top.
 local function state()
 	local rows, nodes = {}, {}
-	for _, region in ipairs({ parts.window:GetChildren() }) do
+	-- The rail lives in the window's body (its scroll child, #3007).
+	for _, region in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ region:GetRegions() }) do
 			local p = t.GetPoint and { t:GetPoint(1) }
 			if p and p[2] and t:IsShown() then nodes[p[2]] = true end
@@ -880,14 +924,14 @@ test("Polestar's own layout keeps Along the way, the banner and the party line i
 const AIM = `
 local person = parts.person
 local function halo()
-	for _, child in ipairs({ parts.window:GetChildren() }) do
+	for _, child in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ child:GetRegions() }) do
 			if t:GetDrawLayer() == "OVERLAY" and select(2, t:GetDrawLayer()) == 0 and t:IsShown() and math.floor(t:GetWidth()) == 18 then return t end
 		end
 	end
 end
 local function plainRing()
-	for _, child in ipairs({ parts.window:GetChildren() }) do
+	for _, child in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ child:GetRegions() }) do
 			if t:GetDrawLayer() == "OVERLAY" and select(2, t:GetDrawLayer()) == 1 and t:IsShown() and math.floor(t:GetWidth()) == 16 then return t end
 		end
@@ -1194,7 +1238,9 @@ test('Atlas writes its caps labels through Polestar.Upper, so accents and Cyrill
 // Compact mode under Atlas is the full window with the current step alone:
 // the cards above (Still to do), the XP row and the Journey keep their places
 // (GF.Shows "along", "xp", "journey"); Polestar's own layout leaves them out.
-test('Atlas compact mode keeps Still to do, the XP row and the Journey; Polestar compact leaves them out', () => {
+// Done goals fold into "✓ N done" in compact mode (GF.Shows "done"), and in
+// full mode with Fold finished goals on (guideWindow.foldDone, #4450).
+test('Atlas compact mode keeps Still to do, the XP row and the Journey, folds done goals; Polestar compact leaves them out', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
@@ -1206,13 +1252,18 @@ local function state()
 	GF.xp.psHas = true
 	GF.Layout()
 	return { along = GF.Shows("along", not Polestar.Get("ui.compact")), xpShows = GF.Shows("xp", not Polestar.Get("ui.compact")), journey = GF.Shows("journey", not Polestar.Get("ui.compact")),
-		xp = GF.xp:IsShown() }
+		xp = GF.xp:IsShown(), done = GF.Shows("done", false) }
 end
 Polestar.Set("ui.shown", true)
 Polestar.Set("ui.skin", "atlas")
 T.SetLayout("atlas")
 draw()
 local out = { full = state() }
+-- Fold finished goals (#4450): full mode folds them too.
+Polestar.Set("guideWindow.foldDone", true)
+draw()
+out.fullFold = GF.Shows("done", false)
+Polestar.Set("guideWindow.foldDone", false)
 Polestar.Set("ui.compact", true)
 draw()
 out.compact = state()
@@ -1226,6 +1277,9 @@ emit(out)`,
 	assert.deepEqual([out.full.xpShows, out.full.journey, out.full.xp], [true, true, true], 'full mode: both');
 	assert.deepEqual([out.compact.along, out.compact.xpShows, out.compact.journey], [true, true, true], 'Atlas compact: the cards above (Still to do), the XP row and the Journey kept');
 	assert.equal(out.compact.xp, true, 'the XP row shows in compact mode');
+	assert.equal(out.full.done, true, 'full mode: done goals stay in place');
+	assert.equal(out.compact.done, false, 'Atlas compact: done goals fold into the done line, as Polestar\'s own');
+	assert.equal(out.fullFold, false, 'full mode with Fold finished goals on: done goals fold too');
 	assert.deepEqual([out.house.along, out.house.xpShows, out.house.journey, out.house.xp], [false, false, false, false], "Polestar's own compact: none");
 });
 
@@ -1371,7 +1425,7 @@ emit({ plain = plain, large = large, atlasLarge = atlasLarge, after = goalSize()
 // lights with its own selected card (Theme.KitRowLit) wears that card alone:
 // the mark's wash over it ran out past the card's inset.
 test('under Atlas a game look draws no title band and no wash over its lit goal', () => {
-	const run = (layout) => runAddon({
+	const run = (skin, layout) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
 		script: `${GUIDE}
@@ -1381,7 +1435,7 @@ local header
 local kitHeader = T.KitHeader
 T.KitHeader = function(f, shown) if f == T.GuideParts().person then header = shown end return kitHeader(f, shown) end
 Polestar.Set("ui.shown", true)
-Polestar.Set("ui.skin", "forever")
+Polestar.Set("ui.skin", "${skin}")
 ${layout ? `T.SetLayout("${layout}")` : ''}
 GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1)
 GF.ApplyStyle()
@@ -1403,17 +1457,21 @@ end
 emit({ kit = T.Kit() ~= nil, header = header, kitLit = rawget(r, "psKitLit") or false, wash = l and l:IsShown() or false, mark = r.Mark:IsShown(),
 	count = count, inset = T.Metric("guideLitInset", 4), litInset = GF.LookSpace("litInset", T.Metric("guideLitInset", 4)) })`,
 	}).emitted[0];
-	const atlas = run('atlas');
+	const atlas = run('forever', 'atlas');
 	assert.equal(atlas.kit, true, 'the Forever kit is in use');
 	assert.equal(atlas.header, false, 'Atlas: no quest tracker band behind the title');
-	assert.equal(atlas.kitLit, true, 'the kit lights the goal to do now');
-	assert.equal(atlas.mark, true, 'the goal is marked');
-	assert.equal(atlas.wash, false, 'no wash over the kit-lit goal');
 	assert.equal(atlas.count.top, true, "the count sits on the text's first line");
-	assert.equal(atlas.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
-	const plain = run(null);
+	const plain = run('forever', null);
 	assert.equal(plain.header, true, "Polestar's own layout keeps the band");
-	assert.equal(plain.litInset, plain.inset, "Polestar's own layout keeps the look's inset");
+	// A game look with a kit-lit goal (Blizzard, Classic): no wash over its art,
+	// and the layout sets its inset to the row's edges.
+	const lit = run('blizzard', 'atlas');
+	assert.equal(lit.kitLit, true, 'the kit lights the goal to do now');
+	assert.equal(lit.mark, true, 'the goal is marked');
+	assert.equal(lit.wash, false, 'no wash over the kit-lit goal');
+	assert.equal(lit.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
+	const litPlain = run('blizzard', null);
+	assert.equal(litPlain.litInset, litPlain.inset, "Polestar's own layout keeps the look's inset");
 });
 
 // Still to do's carried row reads as Optional's rows do: one line, the XP on
@@ -1547,6 +1605,69 @@ emit(out)`,
 	assert.equal(out.here.subAfter, 0, 'and still unseen when Polestar shows it again');
 });
 
+// Atlas sets the header's row out itself, from Polestar's list of buttons
+// (nav.psButtons): Lookup starts in the menu (its spec.defaults), a menu
+// action the player puts in the header joins the row with no gap, Skip left
+// of the last, and leaving gives Polestar's own row back with Lookup as the
+// player has it.
+test('under Atlas the header actions the player picks line up, Lookup in the menu by default', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF = Polestar.Theme, Polestar.UI.GuideFrame
+local function draw()
+	GF.Layout()
+	GF.Render()
+	stub.advance(1)
+end
+Polestar.Set("ui.shown", true)
+Polestar.Set("ui.skin", "atlas")
+T.SetLayout("atlas")
+draw()
+local nav = T.GuideParts().nav
+local names = { [nav.Menu] = "Menu" }
+for _, b in ipairs(nav.psButtons) do
+	for k, v in pairs(nav) do if v == b then names[b] = k end end
+end
+local function row()
+	local shown, leftOf = {}, {}
+	for _, b in ipairs(nav.psButtons) do
+		if b:IsShown() then
+			shown[#shown + 1] = names[b]
+			local _, rel = b:GetPoint(1)
+			leftOf[names[b]] = names[rel] or "?"
+		end
+	end
+	local _, rel = nav.Skip:GetPoint(1)
+	leftOf.Skip = names[rel] or "?"
+	return { shown = shown, leftOf = leftOf }
+end
+local out = { start = row() }
+Polestar.Set("guideWindow.settingsButton", true)
+Polestar.Set("guideWindow.chooseGuideButton", true)
+draw()
+out.picked = row()
+Polestar.Set("guideWindow.lookupButton", true)
+T.SetLayout()
+Polestar.Set("ui.skin", "polestar")
+draw()
+out.back = row()
+emit(out)`,
+	}).emitted;
+	assert.ok(!out.start.shown.includes('Lookup'), `Lookup starts in the menu under Atlas: ${out.start.shown}`);
+	for (const k of ['Settings', 'ChooseGuide']) assert.ok(out.picked.shown.includes(k), `${k} in the row: ${out.picked.shown}`);
+	for (const r of [out.picked, out.back]) {
+		let prev = 'Menu';
+		for (const k of r.shown) {
+			assert.equal(r.leftOf[k], prev, `${k} sits left of ${prev} (${r.shown})`);
+			prev = k;
+		}
+		assert.equal(r.leftOf.Skip, prev, 'Skip left of the last button');
+	}
+	assert.ok(out.back.shown.includes('Lookup'), `Lookup back in the header as the player has it: ${out.back.shown}`);
+});
+
 // Every button of the header bar takes the skin's plate alike: Hearth's plank
 // on all of them (Skip and All steps with Menu, Lookup, Report, Nearby), none
 // of them in another skin.
@@ -1558,12 +1679,12 @@ Polestar.UI.GuideFrame.Layout()
 stub.advance(1)
 local nav = Polestar.Theme.GuideParts().nav
 local out = {}
-for _, key in ipairs({ "Menu", "Lookup", "Report", "Nearby", "AllSteps", "Skip" }) do
+for _, key in ipairs({ "Menu", "Lookup", "Report", "Nearby", "AllSteps", "Settings", "QuickSettings", "HandIn", "ChooseGuide", "Skip" }) do
 	local f = rawget(nav[key], "psFrame")
 	out[key] = f ~= nil and f:IsShown() and true or false
 end
 emit(out)`;
-	const keys = ['Menu', 'Lookup', 'Report', 'Nearby', 'AllSteps', 'Skip'];
+	const keys = ['Menu', 'Lookup', 'Report', 'Nearby', 'AllSteps', 'Settings', 'QuickSettings', 'HandIn', 'ChooseGuide', 'Skip'];
 	for (const [skin, want] of [['hearth', true], ['polestar', false]]) {
 		const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(skin) }).emitted;
 		for (const k of keys) assert.equal(out[k], want, `${skin}: ${k}`);
@@ -1619,7 +1740,7 @@ local function sweep(kind, pool, n)
 		if #num >= 3 and r.Num:IsShown() then
 			local _, _, _, x = r.Num:GetPoint(1)
 			local disc
-			for _, region in ipairs({ parts.window:GetChildren() }) do
+			for _, region in ipairs({ (parts.body or parts.window):GetChildren() }) do
 				for _, t in ipairs({ region:GetRegions() }) do
 					local p = t.GetPoint and { t:GetPoint(1) }
 					if p and p[2] == r and t:IsShown() and t:GetWidth() == 8 then disc = { x = p[4], w = t:GetWidth() } end
@@ -1716,4 +1837,53 @@ emit(out)`,
 	assert.equal(out['200'].title, false, 'only then the title goes');
 	assert.equal(out['200'].count, '108');
 	assert.deepEqual(out.back, out['900'], 'widening again gives everything back');
+});
+
+// Atlas moves a goal's count to a column at the row's right edge; an optional
+// goal's Skip (and Share) stands left of that column, never on the count.
+test("under Atlas an optional goal's Skip stands left of its count", () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF, E = Polestar.Theme, Polestar.UI.GuideFrame, Polestar.Engine
+Polestar.Set("ui.shown", true)
+T.SetLayout("atlas")
+-- The row stays in the window, as it does when the Optional card does not take it.
+local hookValue = T.SkinHookValue
+T.SkinHookValue = function(name, ...)
+	if name == "guideTakes" then return false end
+	return hookValue(name, ...)
+end
+local view = E.GetStepView
+E.GetStepView = function(index, ...)
+	local v = view(index, ...)
+	if not v or v.index ~= E.GetStepIndex() then return v end
+	local copy = {}
+	for k, x in pairs(v) do copy[k] = x end
+	-- The step's one goal: a group of its own, not a summary line under another giver.
+	copy.goals = { { index = 1, optional = true, status = "active", t = "loot",
+		text = "Collect Murloc Fin |cffffffff3/10|r", progress = { cur = 3, max = 10 } } }
+	return copy
+end
+GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1); GF.Layout(); stub.advance(1)
+local out = false
+for _, row in ipairs(T.GuideParts().rows or {}) do
+	if row:IsShown() and (row.Text:GetText() or ""):find("Murloc Fin", 1, true) then
+		local count
+		for _, r in ipairs({ row:GetRegions() }) do
+			if r.GetText and r ~= row.Text and r:IsShown() and r:GetText() == "3/10" then count = r end
+		end
+		local _, _, _, sx = row.Skip:GetPoint(1)
+		local cx = 0
+		if count then cx = select(4, count:GetPoint(2)) end
+		out = { skip = row.Skip:IsShown(), count = count ~= nil, skipRight = -sx,
+			countLeft = count and (-cx + count:GetUnboundedStringWidth()) or false }
+	end
+end
+emit(out)`,
+	}).emitted;
+	assert.ok(out, 'the optional row is drawn');
+	assert.ok(out.skip && out.count, `Skip and the count both show (${JSON.stringify(out)})`);
+	assert.ok(out.skipRight >= out.countLeft, `Skip ends at ${out.skipRight} from the edge, left of the count at ${out.countLeft}`);
 });

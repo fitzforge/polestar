@@ -1,9 +1,10 @@
 guide forever/horde/40-50/05-the-hinterlands
-title The Hinterlands & Blasted Lands
+title The Hinterlands & Swamp of Sorrows
 faction Horde
 levels 49-50
 zone The Hinterlands
 next forever/horde/40-50/06-azshara
+pitch The Hinterlands first, then Stonard and the Blasted Lands.
 # Route from the Polestar route simulator's Horde consensus (Tauren export),
 # visits 49-53, levels 47.6-49.5. Checked by lint, not play-tested on
 # Forever yet. Era + known Forever quests only.
@@ -178,6 +179,7 @@ step Saltwater Snapjaws
   kill 2505 quest 7815.1
   collect 3900 x12 quest 580.1          -- Pupellyverbos Port, on the beaches
   collect 8704 optional                 -- OOX-09/HL Distress Beacon, a rare drop
+  accept 485 optional
 
 step Rin'ji's Secret
   tip The secret lies on the Overlook Cliffs, above the beach.
@@ -196,7 +198,7 @@ step The Vilebranch temples
   collect 19033 quest 7839.1
 
 step The central hills
-  tip The Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between the temples and Skulk Rock. Use the Wildkin Muisek Vessel on the owlbeasts you kill. The Skylords also drop Long Elegant Feathers: keep ten for Otho's second message.
+  tip The Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between the temples and Skulk Rock. The Wildkin Muisek Vessel works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for Otho's second message (ten).
   kill 2926 quest 7828.1
   kill 2929 quest 7829.1
   collect 19025 quest 7830.1
@@ -208,11 +210,11 @@ step Skulk Rock
   collect 8684 quest 77.1
 
 step OOX-09/HL
+  when onquest 485,836
   tip Only with the distress beacon: the robot sits at the head of the river west of Skulk Rock. Escort it east to the shore beyond the Overlook Cliffs; its reward waits with Oglethorpe in Booty Bay.
-  accept 485 optional
-  turnin 485 optional                   -- Homing Robot OOX-09/HL
-  accept 836 optional
-  complete 836 optional
+  turnin 485                            -- Homing Robot OOX-09/HL
+  accept 836
+  complete 836
 
 # ---------------------------------------------------------------- The west
 
@@ -264,8 +266,9 @@ step Revantusk Village
 # ---------------------------------------------------------------- Aerie Peak
 
 step Aerie Peak
-  tip Ride all the way west to the Wildhammer town of Aerie Peak and place the message by the well in its centre. The town is full of Alliance guards: get in, place it and get out.
+  tip Aerie Peak, the Wildhammer town, is all the way west, and the message goes by the well in its centre. The town is full of Alliance guards.
   goto 14.3,48.1 "Aerie Peak well"
+  use 19036 quest 7843.1 @14.3,48.1
   complete 7843
 
 step Revantusk Village

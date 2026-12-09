@@ -98,6 +98,8 @@ Polestar.Guides = {
 	List = function() return guides end,
 	Get = function(id) return byId[id] end,
 	GuideMatches = function(g, p) return not g.classes or g.classes[1] == p.class end,
+	Peek = function(id) return byId[id] and byId[id].steps, false end,
+	Unpeek = function() end,
 }
 local gates = { ["c/air"] = { level = 30 } }
 local outgrown = {}
@@ -329,6 +331,31 @@ end
 
 fn run_card(script: &str) -> Vec<Value> {
 	emitted(&RunAddon { stubs: vec!["stub_ui.lua"], addons: vec![Addon::files("Polestar", &UI_FILES)], script: format!("{CARD_PRE}{script}"), ..Default::default() })
+}
+
+// #3020 (FleshExpress): a Highborne hunter who had Tame Beast for days was still told of "Taming the Beast" at 35:
+// the one spell id the data names was checked, and another race's chain teaches it under another id. #1935: the
+// same for a Skyborne druid's Bear Form. The reward counts as known by its name in the spellbook too, and an item
+// reward as owned when one of its items is in the bags or the bank (the Whirlwind weapons).
+#[test]
+fn issue_3020_a_reward_spell_known_under_another_id_counts_by_its_name() {
+	let out = run_card(
+		r#"
+		local book, owned = {}, {}
+		Polestar.Compat.KnowsSpellNamed = function(name) return book[name] == true end
+		GetItemCount = function(id) return owned[id] or 0 end
+		local tame = { kind = "pet", spell = 1515, spellName = "Tame Beast" }
+		local r = { CC.RewardKnown(tame) }
+		book["Tame Beast"] = true
+		r[2] = CC.RewardKnown(tame)
+		r[3] = CC.RewardKnown({ kind = "ability", spell = 5487, spellName = "Bear Form" })
+		local whirl = { items = { 6975, 6977, 6976 } }
+		r[4] = CC.RewardKnown(whirl)
+		owned[6977] = 1
+		r[5] = CC.RewardKnown(whirl)
+		emit(r)"#,
+	);
+	assert_eq!(out[0], json!([false, true, false, false, true]), "not known; known by name; another name stays unknown; an item owned");
 }
 
 #[test]
@@ -771,350 +798,6 @@ fn a_hand_in_in_a_later_step_reads_later_in_this_guide() {
 	assert_eq!(out[0]["line"], "Mage quest taken: hand it in to Marryk Nurribit, later in this guide");
 }
 
-// ---------------------------------------------------------------------------
-// Section 4: the class quest heads-up (UI/ClassToast.lua) and its new tab
-// ---------------------------------------------------------------------------
-
-// A Warlock class guide with three chains in order (Imp, Voidwalker, Succubus: the Orc's quests,
-// Ruzan, Ophek and Gan'rul Bloodeye), a Druid one for Cat Form, and a Durotar leveling guide that
-// takes the Voidwalker chain at its third step. The heads-up card's place and style (ui-headsup-card.rs) too.
-pub(crate) const TOAST_PRE: &str = r#"uistub.install()
-stub.login()
-local GF = Polestar.UI.GuideFrame
-local CT = Polestar.UI.ClassToast
-GetSpellTexture = function(id) return "Interface\\Icons\\spell-" .. id end
-Polestar.Compat.GetMapName = function(id) return ({ [1411] = "Durotar", [1454] = "Orgrimmar", [1457] = "Darnassus", [1420] = "Tirisfal Glades" })[id] end
--- What the character already has, and the quests it has done or holds.
-KNOWN, OWNED, DONE, INLOG = {}, {}, {}, {}
-IsPlayerSpell = function(id) return KNOWN[id] == true end
-GetItemCount = function(id) return OWNED[id] or 0 end
-Polestar.Compat.IsQuestCompleted = function(q) return DONE[q] == true end
-Polestar.Compat.IsOnQuest = function(q) return INLOG[q] == true end
-local function G(t, f) f.t = t; return f end
-local function q(t, id, title, npc, status) return G(t, { verb = t == "accept" and "Accept" or "Turn in", subject = title, subjectKind = "quest", quest = id, npcName = npc, status = status or "pending" }) end
-local function add(g) uistub.guides[g.id] = g; table.insert(uistub.order, g.id) end
-add({ id = "test/class/warlock", pack = "guides", title = "Warlock demons", category = "Class", classes = { "WARLOCK" }, minLevel = 1, maxLevel = 30,
-	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = {
-	{ title = "Ruzan", goals = { q("accept", 1485, "Vile Familiars", "Ruzan", "active") } },
-	{ title = "Vile Familiars", goals = { q("turnin", 1485, "Vile Familiars", "Ruzan") } },
-	{ title = "Ophek", goals = { q("accept", 1506, "Gan'rul's Summons", "Ophek") } },
-	{ title = "Creature of the Void", goals = { q("turnin", 1506, "Gan'rul's Summons", "Gan'rul Bloodeye"), q("accept", 1501, "Creature of the Void", "Gan'rul Bloodeye") } },
-	{ title = "Gan'rul Bloodeye", goals = { q("accept", 1507, "Devourer of Souls", "Gan'rul Bloodeye") } },
-	{ title = "Blind Cazul", goals = { q("turnin", 1507, "Devourer of Souls", "Blind Cazul") } },
-} })
-add({ id = "test/class/cat-form", pack = "guides", title = "Cat Form", category = "Class", classes = { "DRUID" }, minLevel = 20, maxLevel = 22,
-	zone = 1457, zoneName = "Darnassus", author = "Polestar", version = 1, steps = {
-	{ title = "Mathrengyl Bearwalker", goals = { q("accept", 98393, "The Great Cat Spirit", "Mathrengyl Bearwalker", "active") } },
-	{ title = "To Darnassus", goals = { q("turnin", 98397, "To Darnassus", "Mathrengyl Bearwalker") } },
-} })
-add({ id = "test/durotar", pack = "guides", title = "Durotar", faction = "Horde", category = "Leveling", minLevel = 1, maxLevel = 12,
-	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = {
-	{ title = "Thunder Ridge", goals = { G("kill", { verb = "Kill", subject = "Thunder Lizard", subjectKind = "npc", npc = 3130, status = "active" }) } },
-	{ title = "Razor Hill", goals = { G("note", { text = "Step 2", status = "pending" }) } },
-	{ title = "Orgrimmar", only = { classes = { "WARLOCK" } }, goals = { q("accept", 1506, "Gan'rul's Summons", "Ophek") } },
-} })
-local function toast()
-	local f, m = CT.frame, CT.current
-	local on = f ~= nil and f:IsShown()
-	return { shown = on, quest = m and m.quest or nil, title = on and f.Title:GetText() or nil, giver = on and f.Giver:IsShown() and f.Giver:GetText() or nil,
-		route = on and f.Route:IsShown() and f.Route:GetText() or nil, open = on and f.Open:IsShown() or false, showMe = on and f.ShowMe:IsShown() or false, badge = on and f.Badge:IsShown() and f.Badge.Text:GetText() or nil,
-		icon = on and f.Icon:GetTexture() or nil, side = on and CT.side or nil }
-end
-local function who(class, race, faction, level) uistub.player.class, uistub.player.race, uistub.player.faction, uistub.player.level = class, race, faction, level end
-"#;
-
-fn run_toast(script: &str) -> Vec<Value> {
-	emitted(&RunAddon { stubs: vec!["stub_ui.lua"], addons: vec![Addon::files("Polestar", &UI_FILES)], script: format!("{TOAST_PRE}{script}"), ..Default::default() })
-}
-
-#[test]
-fn a_druid_reaching_20_gets_the_cat_form_heads_up_once_a_warrior_does_not() {
-	let out = run_toast(
-		r#"
-		who("DRUID", "NightElf", "Alliance", 19)
-		stub.sounds = {}
-		stub.fire("PLAYER_LEVEL_UP", 20)
-		emit(toast())
-		CT.Hide()
-		stub.fire("PLAYER_LEVEL_UP", 20)
-		emit({ again = CT.frame:IsShown(), sounds = #stub.sounds })
-		uistub.player.class, uistub.player.race, uistub.player.level = "WARRIOR", "Human", 19
-		Polestar.CharState().classToastSeen = nil
-		CT.Hide()
-		stub.fire("PLAYER_LEVEL_UP", 20)
-		emit(toast())"#,
-	);
-	let druid = &out[0];
-	assert_eq!(druid["shown"], true, "{druid}");
-	assert_eq!(druid["quest"], 98393);
-	assert_eq!(druid["title"], "Cat Form ready");
-	assert_eq!(druid["giver"], "Get it from Mathrengyl Bearwalker, Darnassus.");
-	assert_eq!(druid["icon"], "Interface\\Icons\\spell-768");
-	assert_eq!(druid["badge"], "NEW ABILITY");
-	assert_eq!(druid["open"], true, "the Cat Form class guide is there: {druid}");
-	// Once per quest per character; the chime once.
-	assert_eq!(out[1], json!({ "again": false, "sounds": 1 }), "the level-up again shows nothing new");
-	let warrior = &out[2];
-	assert_ne!(warrior["quest"], 98393, "{warrior}");
-	assert!(!warrior["title"].as_str().unwrap_or("").contains("Cat Form"), "{warrior}");
-}
-
-// #3727 (Liquidor): a level 50 hunter's card read "#20083, #19991 or #19992 ready": reward items the client had not
-// cached had no name. The card asks for them and names them the moment they arrive.
-#[test]
-fn a_reward_item_the_client_has_not_cached_is_asked_for_and_the_card_names_it_when_it_arrives() {
-	let out = run_toast(
-		r#"
-		local names, asked = {}, {}
-		C_Item = C_Item or {}
-		C_Item.GetItemNameByID = function(id) return names[id] end
-		-- What the client is asked for (Compat.RequestItem: C_Item.RequestLoadItemDataByID in the game).
-		Polestar.Compat.RequestItem = function(id) asked[#asked + 1] = id return names[id] ~= nil end
-		GetItemInfo = function(id) return names[id] end
-		who("WARLOCK", "Orc", "Horde", 10)
-		uistub.openTabs({ { "test/durotar", 1 } }, 1)
-		local m = CT.Model(1506)
-		m.reward = { kind = "weapon", show = "item", items = { 20083, 19991 }, choice = true }
-		m.title = string.format("%s ready", Polestar.UI.ClassCard.RewardName(m.reward))
-		CT.ShowCard(m)
-		local before = CT.frame.Title:GetText()
-		names[20083], names[19991] = "Hunting Spear", "Devilsaur Eye"
-		stub.fire("GET_ITEM_INFO_RECEIVED", 20083)
-		emit({ before = before, asked = asked, after = CT.frame.Title:GetText() })"#,
-	);
-	let o = &out[0];
-	assert!(o["before"].as_str().unwrap().contains("#20083"), "{o}");
-	assert!(o["asked"].as_array().unwrap().iter().any(|x| x == 20083) && o["asked"].as_array().unwrap().iter().any(|x| x == 19991), "asked for: {o}");
-	let after = o["after"].as_str().unwrap();
-	assert!(after.contains("Hunting Spear") && after.contains("Devilsaur Eye") && !after.contains('#'), "named once they arrive: {o}");
-}
-
-#[test]
-fn open_in_a_new_tab_lands_each_chain_on_its_own_section_of_the_class_guide() {
-	let out = run_toast(
-		r#"
-		uistub.player.class, uistub.player.race, uistub.player.faction, uistub.player.level = "WARLOCK", "Orc", "Horde", 10
-		uistub.openTabs({ { "test/durotar", 1 } }, 1)
-		local E = Polestar.Engine
-		CT.Show(1506)
-		emit(toast())
-		CT.Open()
-		local tabs, active = E.GetTabs()
-		emit({ tabs = #tabs, guide = E.GetGuide().id, step = E.GetStepIndex(), toast = CT.frame:IsShown(),
-			back = Polestar.CharState().classReturn and Polestar.CharState().classReturn["test/class/warlock"] })
-		-- The card on the landing step folds the accept in: no row of its own repeats the quest.
-		local CC = Polestar.UI.ClassCard
-		emit({ card = CC.frame:IsShown(), accept = CC.frame.Accept:IsShown() and CC.frame.Accept.Text:GetText() or false,
-			row = uistub.findText(GF.parts.card, "Accept \226\128\156|c") ~= nil })
-		for _, quest in ipairs({ 1485, 1507 }) do
-			E.SelectTab(1)
-			CT.Show(quest)
-			CT.Open()
-			emit({ quest = quest, guide = E.GetGuide().id, step = E.GetStepIndex(), tabs = #(E.GetTabs()) })
-		end
-		-- No class guide for the chain: no button; Later dismisses.
-		uistub.guides["test/class/warlock"].category = "Leveling"
-		CT.Show(1506)
-		local open = CT.frame.Open:IsShown()
-		CT.frame.Later:Click()
-		emit({ open = open, shown = CT.frame:IsShown() })"#,
-	);
-	let t = &out[0];
-	assert_eq!(t["title"], "Voidwalker ready");
-	assert_eq!(t["giver"], "Get it from Ophek, Durotar.");
-	assert_eq!(t["route"], "Your route takes you there at Orgrimmar.");
-	assert_eq!(t["badge"], "NEW PET");
-	assert_eq!(t["open"], true);
-	// A new tab on the Voidwalker's accept (step 3), not the Imp at step 1; the leveling tab stays.
-	assert_eq!(out[1], json!({ "tabs": 2, "guide": "test/class/warlock", "step": 3, "toast": false, "back": "test/durotar" }));
-	assert_eq!(out[2]["card"], true);
-	assert_eq!(out[2]["accept"], "Accept from Ophek");
-	assert_eq!(out[2]["row"], false, "{}", out[2]);
-	// Each chain on its own section, in the tab already open.
-	assert_eq!(out[3], json!({ "quest": 1485, "guide": "test/class/warlock", "step": 1, "tabs": 2 }));
-	assert_eq!(out[4], json!({ "quest": 1507, "guide": "test/class/warlock", "step": 5, "tabs": 2 }));
-	assert_eq!(out[5], json!({ "open": false, "shown": false }));
-}
-
-#[test]
-fn a_finished_class_guide_offers_to_close_its_tab_and_go_back_to_the_leveling_tab() {
-	let out = run_toast(
-		r#"
-		uistub.player.class, uistub.player.race, uistub.player.faction, uistub.player.level = "WARLOCK", "Orc", "Horde", 10
-		uistub.openTabs({ { "test/durotar", 2 } }, 1)
-		local E = Polestar.Engine
-		CT.Show(1506)
-		CT.Open()
-		uistub.complete()
-		local e = GF.parts.empty
-		emit({ text = e.Text:GetText(), primary = e.Primary.Label and e.Primary.Label:GetText() or nil })
-		e.Primary.psAction()
-		local tabs = E.GetTabs()
-		emit({ tabs = #tabs, guide = E.GetGuide().id, step = E.GetStepIndex() })"#,
-	);
-	let text = out[0]["text"].as_str().unwrap();
-	assert!(text.starts_with("Your class quest is done. Back to |c") && text.ends_with("Durotar|r."), "{}", out[0]);
-	assert_eq!(out[0]["primary"], "Close and return");
-	assert_eq!(out[1], json!({ "tabs": 1, "guide": "test/durotar", "step": 2 }));
-}
-
-#[test]
-fn the_heads_up_sits_on_the_guide_window_follows_it_and_hides_with_it() {
-	let out = run_toast(
-		r#"
-		who("WARLOCK", "Orc", "Horde", 10)
-		uistub.openTabs({ { "test/durotar", 1 } }, 1)
-		CT.Show(1506)
-		local f, w = CT.frame, GF.frame
-		local p, rel, rp = f:GetPoint(1)
-		emit({ side = CT.side, point = p, rel = rel == w, relPoint = rp, width = f:GetWidth() == w:GetWidth(), behind = f:GetFrameLevel() < w:GetFrameLevel(),
-			strata = f:GetFrameStrata() == w:GetFrameStrata() })
-		w:Hide()
-		local hidden = f:IsShown()
-		w:Show()
-		emit({ hidden = hidden, back = f:IsShown() })
-		-- No room above the window: under it.
-		w.y = UIParent.height - w:GetHeight() + 10
-		CT.Place(false)
-		local p2, _, rp2 = f:GetPoint(1)
-		emit({ side = CT.side, point = p2, relPoint = rp2 })"#,
-	);
-	assert_eq!(out[0], json!({ "side": "above", "point": "BOTTOMLEFT", "rel": true, "relPoint": "TOPLEFT", "width": true, "behind": true, "strata": true }));
-	assert_eq!(out[1], json!({ "hidden": false, "back": true }));
-	assert_eq!(out[2], json!({ "side": "below", "point": "TOPLEFT", "relPoint": "BOTTOMLEFT" }));
-}
-
-#[test]
-fn no_heads_up_for_a_reward_already_known_or_owned_or_a_chain_already_taken() {
-	let out = run_toast(
-		r#"
-		who("DRUID", "NightElf", "Alliance", 19)
-		KNOWN[768] = true
-		stub.fire("PLAYER_LEVEL_UP", 20)
-		emit({ known = CT.frame ~= nil and CT.frame:IsShown() or false })
-		KNOWN[768] = nil
-		DONE[98394] = true -- a later quest of the Cat Form chain
-		stub.fire("PLAYER_LEVEL_UP", 20)
-		emit({ done = CT.frame ~= nil and CT.frame:IsShown() or false })
-		DONE[98394] = nil
-		INLOG[98393] = true
-		stub.fire("PLAYER_LEVEL_UP", 20)
-		emit({ inlog = CT.frame ~= nil and CT.frame:IsShown() or false })
-		-- An item reward in the bags or the bank: the Whirlwind weapon, for a Warrior at 30.
-		INLOG[98393] = nil
-		who("WARRIOR", "Human", "Alliance", 30)
-		OWNED[6977] = 1
-		local whirl = false
-		for _, q in ipairs(CT.Candidates(30, "any")) do
-			local r = Polestar.ClassRewards.rewards[Polestar.ClassRewards.quests[q][3]]
-			if r.items and r.items[1] == 6975 then whirl = true end
-		end
-		emit({ whirlwind = whirl, known = CT.RewardKnown({ items = { 6975, 6977, 6976 } }) })
-		-- Nothing in the way: the Druid hears of it once.
-		who("DRUID", "NightElf", "Alliance", 19)
-		stub.fire("PLAYER_LEVEL_UP", 20)
-		emit(toast())"#,
-	);
-	assert_eq!(out[0], json!({ "known": false }));
-	assert_eq!(out[1], json!({ "done": false }));
-	assert_eq!(out[2], json!({ "inlog": false }));
-	assert_eq!(out[3], json!({ "whirlwind": false, "known": true }));
-	assert_eq!(out[4]["quest"], 98393, "{}", out[4]);
-}
-
-// #3020 (FleshExpress): a Highborne hunter who had Tame Beast for days got the "Taming the Beast" card at 35: the
-// card checked the one spell id the data names, and another race's chain teaches it under another id. #1935: the
-// same for a Skyborne druid's Bear Form. The reward counts as known by its name in the spellbook too.
-#[test]
-fn issue_3020_a_reward_spell_known_under_another_id_counts_by_its_name() {
-	let out = run_toast(
-		r#"
-		local book = {}
-		Polestar.Compat.KnowsSpellNamed = function(name) return book[name] == true end
-		local tame = { kind = "pet", spell = 1515, spellName = "Tame Beast" }
-		local r = { CT.RewardKnown(tame) }
-		book["Tame Beast"] = true
-		r[2] = CT.RewardKnown(tame)
-		r[3] = CT.RewardKnown({ kind = "ability", spell = 5487, spellName = "Bear Form" })
-		emit(r)"#,
-	);
-	assert_eq!(out[0], json!([false, true, false]), "not known; known by name; another name stays unknown");
-}
-
-#[test]
-fn login_tells_only_of_chains_opened_in_the_last_two_levels_and_never_of_level_1_ones() {
-	let out = run_toast(
-		r#"
-		local seen = {}
-		for _, lvl in ipairs({ 20, 22, 23 }) do
-			who("DRUID", "NightElf", "Alliance", lvl)
-			Polestar.CharState().classToastSeen = nil
-			local list = CT.Candidates(lvl, "login")
-			local has = false
-			for _, q in ipairs(list) do if q == 98393 then has = true end end
-			seen[#seen + 1] = has
-		end
-		-- The Undead Warlock of the report: level 7 after login. The Imp (level 1) is learned at
-		-- the start; nothing else has opened.
-		who("WARLOCK", "Scourge", "Horde", 7)
-		Polestar.CharState().classToastSeen = nil
-		emit({ cat = seen, warlock7 = #CT.Candidates(7, "login"), any = #CT.Candidates(7, "any") })"#,
-	);
-	assert_eq!(out[0], json!({ "cat": [true, true, false], "warlock7": 0, "any": 0 }));
-}
-
-#[test]
-fn the_giver_is_the_one_for_the_characters_race_and_without_a_class_guide_show_me_points_the_arrow() {
-	let out = run_toast(
-		r#"
-		-- An Undead Warlock reaching 10: the Voidwalker from Ageron Kargal in Tirisfal, never
-		-- Ophek, the Orcs' and Trolls' giver in Durotar.
-		who("WARLOCK", "Scourge", "Horde", 9)
-		stub.fire("PLAYER_LEVEL_UP", 10)
-		emit(toast())
-		emit({ orcStart = CT.Model(1506) ~= nil, undeadStart = CT.Model(1478) ~= nil })
-		-- No class guide takes that chain: "Show me" puts the arrow on the giver.
-		CT.frame.ShowMe:Click()
-		emit({ target = uistub.target and uistub.target.label, map = uistub.target and uistub.target.map, shown = CT.frame:IsShown() })"#,
-	);
-	let t = &out[0];
-	assert_eq!(t["quest"], 1478, "{t}");
-	assert_eq!(t["title"], "Voidwalker ready");
-	assert_eq!(t["giver"], "Get it from Ageron Kargal, Tirisfal Glades.");
-	assert_eq!(t["open"], false);
-	assert_eq!(t["showMe"], true);
-	assert_eq!(out[1], json!({ "orcStart": false, "undeadStart": true }));
-	assert_eq!(out[2], json!({ "target": "Ageron Kargal", "map": 1420, "shown": false }));
-}
-
-// #1639's sweep: "Show me" put the arrow on the giver's map point without a height, so a giver in a
-// stacked town (the Undercity's Royal Quarter, Orgrimmar's Cleft of Shadow) was sought on the nearest
-// floor. The height comes from the Codex spawn of the quest's start nearest the point; a spawn far
-// from it (another of the NPC's spots) or none leaves it unknown, as before.
-#[test]
-fn show_me_carries_the_giver_s_codex_height_so_a_giver_in_a_stacked_town_is_sought_on_its_floor_1639() {
-	let out = run_toast(
-		r#"
-		who("WARLOCK", "Scourge", "Horde", 9)
-		stub.fire("PLAYER_LEVEL_UP", 10)
-		local m = CT.current
-		local spawns = { { map = m.map, x = m.x + 20, y = m.y, z = 99 }, { map = m.map, x = m.x + 0.5, y = m.y, z = -61.4 } }
-		Polestar.Codex = {
-			IsLoaded = function() return true end,
-			Quest = function(q) return q == m.quest and { start = { npc = { 7 } } } or nil end,
-			Npc = function(id) return id == 7 and { id = 7, spawns = spawns } or nil end,
-			Object = function() return nil end,
-		}
-		CT.frame.ShowMe:Click()
-		local near = uistub.target and uistub.target.z
-		spawns[2] = nil
-		CT.Show(m.quest)
-		CT.frame.ShowMe:Click()
-		emit({ near = near, far = uistub.target and uistub.target.z == nil })"#,
-	);
-	assert_eq!(out[0], json!({ "near": -61.4, "far": true }), "the spawn 20 map percent off is another spot, no height for the giver");
-}
-
 // Fitz, 2026-11-05: "NEW WEAPON" crowded the quest's name. With a badge the title starts
 // below the badge (10 down, 20 high) with a gap, never beside or under it.
 #[test]
@@ -1154,6 +837,9 @@ w.complete({ 78261, 78270, 78307 })
 		script: r#"
 local G, CQ = Polestar.Guides, Polestar.QoL.ClassQuests
 local id = "forever/class/rogue/the-eye-of-bhossca"
+-- An optional chain since #3925 (an item off the worth-it list) is never offered; the compiled quest level is what
+-- this test reads, so it lists the chain as alerted.
+Polestar.ClassQuestList.OptionalGuide = function() return false end
 local function ready()
 	for _, g in ipairs(CQ.Ready()) do if g.id == id then return true end end
 	return false
@@ -1181,7 +867,8 @@ fn a_guide_the_engine_calls_outgrown_is_never_offered_3845() {
 // NoThink's report (#3845): a level-25 Human mage in Duskwood was offered the level-15 class quest (Manaweave Robe,
 // levels 15-17), and the guide it opened called itself outgrown at once. Fitz, 23 Nov: a class quest stops being
 // offered 5 levels past its guide's top, unless it rewards a spell the character still lacks (Bear Form, 10-12).
-// The shipped pack, the real Engine.Outgrown.
+// The shipped pack, the real Engine.Outgrown. The robe is optional since #3925 (never offered at all); the cap still
+// holds for an alerted chain, so the test lists it as one.
 #[test]
 fn a_class_quest_stops_being_offered_five_levels_past_its_guide_s_top_unless_its_spell_is_still_missing_3845() {
 	let out = emitted(&RunAddon {
@@ -1199,6 +886,7 @@ w.moveTo(1431, 50, 50)
 		script: r#"
 local G, E, CQ = Polestar.Guides, Polestar.Engine, Polestar.QoL.ClassQuests
 local robe = "forever/class/mage/manaweave-robe"
+Polestar.ClassQuestList.OptionalGuide = function() return false end
 local function ready(id)
 	for _, g in ipairs(CQ.Ready()) do if g.id == id then return true end end
 	return false

@@ -114,6 +114,9 @@ end
 
 function Hooks.AddLine(tooltip, left, right, r, g, b, rr, rg, rb)
 	if not tooltip or left == nil then return end
+	-- As the tooltip's face draws them (a Russian client's has no "·", #4015).
+	local T = ns.Theme
+	if T and T.TipText then left, right = T.TipText(left), T.TipText(right) end
 	if right ~= nil and tooltip.AddDoubleLine then
 		tooltip:AddDoubleLine(left, right, r, g, b, rr, rg, rb)
 	elseif tooltip.AddLine then
@@ -352,12 +355,12 @@ end
 installers.item = function()
 	local P, T = postCalls()
 	if P and T.Item then
-		P.AddTooltipPostCall(T.Item, function(tooltip, data) itemTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Item, ns.Hook("tooltip item", function(tooltip, data) itemTooltip(tooltip, data) end))
 		return
 	end
 	for _, tooltip in ipairs({ GameTooltip, ItemRefTooltip }) do
 		if tooltip and tooltip.HookScript then
-			tooltip:HookScript("OnTooltipSetItem", function(tt) showIfAdded(tt, itemTooltip(tt, nil)) end)
+			tooltip:HookScript("OnTooltipSetItem", ns.Hook("tooltip item", function(tt) showIfAdded(tt, itemTooltip(tt, nil)) end))
 		end
 	end
 end
@@ -365,18 +368,18 @@ end
 installers.unit = function()
 	local P, T = postCalls()
 	if P and T.Unit then
-		P.AddTooltipPostCall(T.Unit, function(tooltip, data) unitTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Unit, ns.Hook("tooltip unit", function(tooltip, data) unitTooltip(tooltip, data) end))
 		return
 	end
 	if GameTooltip and GameTooltip.HookScript then
-		GameTooltip:HookScript("OnTooltipSetUnit", function(tt) showIfAdded(tt, unitTooltip(tt, nil)) end)
+		GameTooltip:HookScript("OnTooltipSetUnit", ns.Hook("tooltip unit", function(tt) showIfAdded(tt, unitTooltip(tt, nil)) end))
 	end
 end
 
 installers.object = function()
 	local P, T = postCalls()
 	if P and T.Object then
-		P.AddTooltipPostCall(T.Object, function(tooltip, data) objectTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Object, ns.Hook("tooltip object", function(tooltip, data) objectTooltip(tooltip, data) end))
 	end
 end
 
@@ -406,6 +409,6 @@ Hooks.OnItemClick = itemClick
 
 installers.click = function()
 	if type(HandleModifiedItemClick) == "function" and hooksecurefunc then
-		hooksecurefunc("HandleModifiedItemClick", itemClick)
+		hooksecurefunc("HandleModifiedItemClick", ns.Hook("hook HandleModifiedItemClick Hooks", itemClick))
 	end
 end

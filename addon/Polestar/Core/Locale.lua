@@ -43,18 +43,21 @@ local Language = {}
 ns.Language = Language
 
 -- The languages Polestar ships a folder for; a client in another language
--- (itIT) has none to miss and plays in English without a word.
+-- (itIT) has none to miss and plays in English without a word. Turkish
+-- (trTR) has no game client: it is only ever chosen with the Language
+-- setting, on a client in another language (its folder has no names pack, so
+-- the game's names stay the client's).
 local LANGUAGE = {
 	deDE = "German", esES = "Spanish (Spain)", esMX = "Spanish (Latin America)", frFR = "French", koKR = "Korean",
-	ptBR = "Portuguese (Brazil)", ruRU = "Russian", zhCN = "Simplified Chinese", zhTW = "Traditional Chinese",
+	ptBR = "Portuguese (Brazil)", ruRU = "Russian", trTR = "Turkish", zhCN = "Simplified Chinese", zhTW = "Traditional Chinese",
 }
 local FOLLOW, ENGLISH = "game", "enUS"
-Language.CHOICES = { FOLLOW, ENGLISH, "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
+Language.CHOICES = { FOLLOW, ENGLISH, "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "trTR", "zhCN", "zhTW" }
 
 local function loadFolder(pack)
 	local load = C_AddOns and C_AddOns.LoadAddOn
 	if not (pack and load) then return end
-	local ok, loaded, reason = pcall(load, pack)
+	local ok, loaded, reason = ns.LoadNoted(load, pack)
 	if not (ok and Readable(loaded)) then
 		ns.Log("Locale: " .. pack .. " not loaded: " .. tostring(ok and Readable(reason) or loaded))
 	end

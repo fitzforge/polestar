@@ -6,30 +6,38 @@
 const { FORMAT, NEEDS, TOC_MARKER, TOC_TITLE_PREFIX, LEGACY_TOC_TITLE_PREFIX } = require('../pack/format');
 const { header } = require('../generated');
 
-const GUIDE_KEYS = ['id', 'pack', 'title', 'faction', 'races', 'classes', 'minLevel', 'maxLevel', 'factionLevels', 'category', 'folder', 'keywords', 'collects', 'reward', 'why', 'zone', 'zoneName', 'next', 'nextChoices', 'nextWhen', 'pitch', 'pros', 'cons', 'author', 'version', 'group', 'names', 'written', 'sections', 'steps'];
-// `image` follows note, so a step without one is emitted as before; so does `section`.
-const STEP_KEYS = ['title', 'note', 'image', 'label', 'only', 'when', 'along', 'skipto', 'section', 'goals'];
+const GUIDE_KEYS = ['id', 'pack', 'title', 'faction', 'races', 'classes', 'minLevel', 'maxLevel', 'factionLevels', 'category', 'kind', 'skillLines', 'folder', 'keywords', 'collects', 'reward', 'why', 'zone', 'zoneName', 'next', 'nextChoices', 'nextWhen', 'pitch', 'pros', 'cons', 'author', 'version', 'group', 'names', 'written', 'sections', 'steps'];
+// `image` follows note, so a step without one is emitted as before; so does `section`. `via` (a leveling step of
+// places only, a hidden hint on the way to the next step: resolve.js, markVias) and `keep` (one kept as a step, its
+// kind) come after `skipto`, so a step with neither is emitted as before.
+const STEP_KEYS = ['title', 'note', 'image', 'label', 'only', 'when', 'along', 'skipto', 'via', 'keep', 'section', 'goals'];
 // A step's picture: its path in the pack's addon folder (no extension) and its size in pixels.
 const IMAGE_KEYS = ['file', 'w', 'h'];
 // A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order.
 // `faction`, `standing` and `points` (a `rep` predicate) come last: no other predicate has them.
-const WHEN_KEYS = ['k', 'neg', 'op', 'n', 'frac', 'q', 'item', 'spell', 'name', 'label', 'area', 'node', 'map', 'skillLine', 'minLevel', 'pre', 'preAll', 'closedBy', 'parent', 'faction', 'standing', 'points'];
+const WHEN_KEYS = ['k', 'neg', 'op', 'n', 'frac', 'q', 'item', 'spell', 'name', 'label', 'area', 'node', 'map', 'skillLine', 'minLevel', 'pre', 'preAll', 'closedBy', 'parent', 'faction', 'standing', 'points', 'specs', 'way'];
 // Keys only the profession/reputation/exploration/achievement verbs use sit
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
 const GOAL_KEYS = [
-	't', 'class', 'zone', 'spell', 'spellName', 'off', 'faction', 'factionName', 'standing', 'points', 'achievement', 'achievementName', 'criteria',
+	't', 'class', 'zone', 'spell', 'spellName', 'specs', 'way', 'off', 'faction', 'factionName', 'standing', 'points', 'achievement', 'achievementName', 'criteria',
 	// `gather` (a `collect … gather`, true or { max, min, rank, skill, skillLine }) follows count: the item's gather way.
-	'quest', 'title', 'target', 'npc', 'npcName', 'object', 'objName', 'item', 'itemName', 'count', 'gather', 'oi', 'upto', 'skill', 'skillLine', 'rank', 'rankMax', 'level', 'frac', 'grind', 'money', 'untilSkill', 'yellow', 'grey',
-	'reagents', 'location', 'minLevel', 'qlvl', 'pre', 'preAll', 'closedBy', 'parent', 'preTitles', 'text', 'node', 'area', 'map', 'x', 'y', 'z', 'f', 'r', 'spots', 'spread', 'optional', 'either', 'only', 'profLine', 'profName', 'profRank', 'note',
-	'from', 'fromKind', 'fromRank', 'fromFaction', 'fromAlso', 'fromId', 'fromAlsoId', 'fromNpcs', 'fromNpcsAt', 'candidates', 'rewards', 'group', 'direct', 'escort',
+	'quest', 'title', 'target', 'npc', 'npcName', 'object', 'objName', 'item', 'itemName', 'makes', 'count', 'gather', 'oi', 'upto', 'skill', 'skillLine', 'rank', 'rankMax', 'level', 'frac', 'grind', 'money', 'untilSkill', 'yellow', 'grey',
+	'reagents', 'location', 'minLevel', 'qlvl', 'pre', 'preAll', 'closedBy', 'parent', 'preTitles', 'text', 'node', 'area', 'map', 'x', 'y', 'z', 'f', 'r', 'spots', 'spread', 'optional', 'either', 'lure', 'only', 'profLine', 'profName', 'profRank', 'note',
+	'from', 'fromKind', 'fromRank', 'fromFaction', 'fromAlso', 'fromId', 'fromAlsoId', 'fromMore', 'fromNpcs', 'fromNpcsAt', 'candidates', 'rewards', 'group', 'direct', 'escort',
 	// Quest work handed in only by a later guide of the chain: that guide's id (validate.js, markCarried).
 	'carriedTo',
 ];
 const REAGENT_KEYS = ['item', 'itemName', 'count'];
-// `z` (heights.js) follows y in candidates and spawn areas as in goals.
-const CANDIDATE_KEYS = ['npc', 'npcName', 'map', 'x', 'y', 'z', 'f', 'faction', 'races', 'classes', 'lvl', 'rate', 'spawns'];
+// `z` (heights.js) follows y in candidates and spawn areas as in goals. A gathering area (`area <zone> "<name>" …`)
+// adds `lap` (seconds a sweep), `gain` (skill points) or `yield` (items) a sweep, its `respawn`, `starter`, name
+// (`area`, `aid`, `near`), `count`, beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered
+// there (`nodes`), the creatures skinned there (`beasts`) and outline (`poly`).
+const CANDIDATE_KEYS = [
+	'npc', 'npcName', 'map', 'x', 'y', 'z', 'f', 'faction', 'races', 'classes', 'lvl', 'rate', 'spawns', 'lap', 'gain', 'yield',
+	'respawn', 'starter', 'area', 'aid', 'near', 'count', 'levels', 'items', 'skill', 'nodes', 'beasts', 'poly', 'stands',
+];
 // A collect's `fromNpcs`: the creatures its point and spawn areas belong to.
 const SOURCE_NPC_KEYS = ['npc', 'npcName'];
 // Spawn areas: map-percent centre in the goal's map and frame, its height,
@@ -38,8 +46,9 @@ const SOURCE_NPC_KEYS = ['npc', 'npcName'];
 const SPOT_KEYS = ['x', 'y', 'z', 'r', 'n', 'alt'];
 // A turn-in's `rewards = { choices, items, money, xp }`: item lists in this order.
 const REWARD_KEYS = ['item', 'itemName', 'quality'];
-// A guide's `reward = { ... }`: an item (`choice` when one of several), a spell or words.
-const GUIDE_REWARD_KEYS = ['item', 'itemName', 'quality', 'choice', 'spell', 'spellName', 'text'];
+// A guide's `reward = { ... }`: an item (`choice` when one of several, `group` its choice line when there are
+// several), a spell or words.
+const GUIDE_REWARD_KEYS = ['item', 'itemName', 'quality', 'choice', 'group', 'spell', 'spellName', 'text'];
 // Farm-spot rates (items per kill) need three decimals; coordinates are already rounded to two.
 const LIST_DECIMALS = { candidates: 3 };
 // A profession guide's `sections` (format: `section <Profession> <from>-<to>`): its skill-range headings.
@@ -434,10 +443,14 @@ function emitLegs(packId, guides) {
 	return `${out.join('\n')}\n`;
 }
 
-// The ids of guides a cutover retired (retired.json), after the pack's guides
-// in Guides.lua: Polestar opens a saved tab of one as its successor.
-function emitRetired(packId, ids) {
-	return `\nPolestar.RetireGuides(${luaString(packId)}, {\n${ids.map((id) => `\t${luaString(id)},`).join('\n')}\n})\n`;
+// The ids of guides a cutover retired (retired.json, [{ id, to? }]), after the
+// pack's guides in Guides.lua: Polestar opens a saved tab of one as its
+// successor. Every id is in the list part; one with a `to` names it in the
+// hash part too, which a Polestar from before targets reads past.
+function emitRetired(packId, entries) {
+	const lines = entries.map((r) => `\t${luaString(r.id)},`);
+	for (const r of entries) if (r.to) lines.push(`\t[${luaString(r.id)}] = ${luaString(r.to)},`);
+	return `\nPolestar.RetireGuides(${luaString(packId)}, {\n${lines.join('\n')}\n})\n`;
 }
 
 // A pack's texts addon for one language (docs/TRANSLATING.md, "Guide

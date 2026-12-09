@@ -6952,8 +6952,9 @@ impl Writer<'_, '_> {
 						}
 					}
 				}
-				ItemT::Bind if (x.used == Some(true) || x.returns.unwrap_or(0.0) >= 2.0) && cx.inn_name(x.inn).is_some() => {
-					// Used by a hearth, or a town the route comes back to twice or more.
+				ItemT::Bind if (x.used == Some(true) || x.returns.unwrap_or(0.0) >= 1.0) && cx.inn_name(x.inn).is_some() => {
+					// Used by a hearth, or a hub: a town the route comes back to (Fitz, 2026-12-03: a levelling guide
+					// binds in the town it quests from; the arrow hearths back to it). A town passed once is no hub.
 					self.g.arrival.push(format!("  sethome \"{}\"{}", cx.inn_name(x.inn).unwrap(), self.g.goal_only));
 				}
 				_ => {}

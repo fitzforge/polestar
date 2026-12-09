@@ -54,6 +54,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not F then return end
 		local show = ns.Get("ui.shown") and not GF.RulesHide() and not ns.PauseHides("window")
 		F:SetShown(show and true or false)
+		-- Docked action buttons float again, or come back (QoL/Buttons.lua).
+		GF.DockFollow()
 	end
 
 	-- The toggle (/polestar, the key binding, the minimap button) inside, with
@@ -97,6 +99,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			F:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -64, -240)
 		end
+		GF.DockFollow()
 	end
 
 	-- The corner exactly where the window stands: rounded, the re-pin would move
@@ -151,6 +154,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			F:SetPoint(corner, UIParent, "BOTTOMLEFT", l * old / new, y * old / new)
 			ns.Set("ui.pos", { l * old / new, y * old / new })
 		end
+		-- The docked action buttons' strip is in the buttons' scale, not the
+		-- window's (QoL/Buttons.lua, Buttons.DockHeight).
+		if GF.live and ns.QoL and ns.QoL.On("buttonDock") then GF.Layout() end
 		Theme.Refresh()
 	end
 
@@ -174,6 +180,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.backing"] = function() GF.ApplyStyle() end,
 		["ui.locked"] = function() GF.ApplyLock() end,
 		["ui.compact"] = function() GF.ApplyCompact() end,
+		["ui.compactParty"] = function() GF.Layout() end,
 		["ui.width"] = function() GF.ApplyWidth() end,
 		-- With Grow upward the room above the bottom edge sets the window's height.
 		["ui.pos"] = function() GF.ApplyPosition(); if ns.Get("ui.growUp") or ns.Get("ui.heightMode") == "auto" then GF.Layout() end end,
@@ -196,15 +203,21 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.combat"] = function() GF.ApplyVisibility(); GF.ApplyAlpha(false) end,
 		["ui.font"] = function() GF.Layout() end,
 		["nav.nearbyButton"] = function()
-			GF.ApplyNearby()
+			GF.ApplyHeader()
 			GF.Layout()
 		end,
 	}
 
-	-- The Nearby services button, while nav.nearbyButton is on; Skip sits left
-	-- of whichever button is right of it.
-	function GF.ApplyNearby()
+	-- The header's actions the player puts there (guideWindow.lookupButton,
+	-- nav.nearbyButton and the menu's own: Settings, Quick settings, Hand in,
+	-- Choose guide); off, the guide menu has them. Skip sits left of the last.
+	function GF.ApplyHeader()
+		nav.Lookup:SetShown(GF.On("lookupButton"))
 		nav.Nearby:SetShown(ns.Get("nav.nearbyButton") ~= false)
+		nav.Settings:SetShown(GF.On("settingsButton"))
+		nav.QuickSettings:SetShown(UI.QuickSettings ~= nil and GF.On("quickSettingsButton"))
+		nav.HandIn:SetShown(GF.On("handInButton"))
+		nav.ChooseGuide:SetShown(GF.On("chooseGuideButton"))
 		anchorSkip()
 	end
 
@@ -218,7 +231,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			GF.ApplyPosition()
 		end
 		GF.ApplyLock()
-		GF.ApplyNearby()
+		GF.ApplyHeader()
 		GF.ApplyWidth()
 		GF.ApplyAlpha(false)
 		GF.ApplyStyle()
@@ -253,8 +266,19 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	local savePosition = GF.SavePosition
 
+	-- While the window is dragged, docked action buttons follow it each
+	-- frame (QoL/Buttons.lua): out of combat, where they may move.
+	local follow
+	local function dragStart()
+		if not (ns.QoL and ns.QoL.On("buttonDock")) then return end
+		follow = follow or CreateFrame("Frame")
+		follow:SetScript("OnUpdate", ns.Safe(function() ns.Fire("GUIDE_WINDOW_PLACED", true) end))
+	end
+
 	-- After a move (ns.DragWindow, which the bars and the foot carry): the spot kept.
 	local function dragStop()
+		if follow then follow:SetScript("OnUpdate", nil) end
+		GF.DockFollow()
 		savePosition()
 		-- The class quest card on the window flips below it when there is no room above.
 		if UI.ClassToast and UI.ClassToast.Place then UI.ClassToast.Place(false) end
@@ -282,8 +306,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			local dy = (self.psStartY - y) * (ns.Get("ui.growUp") and -1 or 1)
 			if (mode == "fixed" or mode == "auto") and self.psStartCap and (self.psSized or math.abs(dy) >= 3) then
 				self.psSized = true
-				local screen = UIParent:GetHeight() * UIParent:GetEffectiveScale()
-				local px = floor((self.psStartCap + dy) * F:GetEffectiveScale() + 0.5)
+				-- The screen's own pixels (GetPhysicalScreenSize), whatever the UI scale, as the Options row reads them.
+				local screen = UIParent:GetHeight() * Theme.PixelsPerUnit(UIParent)
+				local px = floor((self.psStartCap + dy) * Theme.PixelsPerUnit(F) + 0.5)
 				local share = min(1, max(0.3, px / screen))
 				if mode == "auto" then ns.Set("ui.heightMode", "fixed") end
 				if share ~= GF.dragShare then
@@ -482,7 +507,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	GF.ApplyAll = applyAll
-	GF.DragStop, GF.ResizeStart, GF.ResizeStop = dragStop, resizeStart, resizeStop
+	GF.DragStart, GF.DragStop, GF.ResizeStart, GF.ResizeStop = dragStart, dragStop, resizeStart, resizeStop
 
 	-- In a fight now (PLAYER_REGEN_*).
 	function GF.InCombat() return inCombat end

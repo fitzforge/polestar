@@ -633,3 +633,284 @@ emit({{ live = E.GetLiveStep(), moved = E.GetStepView(2).status, new = E.GetStep
 	assert_eq!(out["live"], 9, "at 103's hand-in, where the player was: {out}");
 	assert_eq!(json!([out["moved"], out["new"]]), json!(["na", "na"]), "the moved and the new accept pass behind the player: {out}");
 }
+
+// 0.4.1.1 -> 0.4.3, Alliance Burning Steppes: the guide's Azshara part moved from the start to the end, and of the
+// Ironforge, Western Plaguelands and Burning Steppes part it came before, some steps changed. The save kept 37 of
+// its 89 steps in order: the guide reads as reworked (Own.reworked) and its tab is placed from the quest log
+// (Own.noteMovedBehind). Read in the new order, the save's done Azshara work, at the end now, was the player's place:
+// everything before it passed, and the guide read as done with no step to go to. Read in the save's order
+// (Own.reworkedOrder), the last of its steps with progress is 300's accept: the player stays on the walk after it,
+// the moved part they did shows done, and what is still to do stays.
+#[test]
+fn a_reworked_tab_is_placed_by_the_save_s_own_order_of_its_steps_burning_steppes_0411() {
+	let saved = saved("")
+		.replace(
+			r#"local OLD = { "accept:100", "turnin:100", "accept:102", "goto:1429", "turnin:102", "accept:103", "turnin:103" }"#,
+			r#"local OLD = { "accept:200", "turnin:200", "accept:201,turnin:201", "accept:300", "goto:1429", "accept:301", "turnin:301", "accept:302", "turnin:300" }"#,
+		)
+		.replace(r#""7-1""#, r#""9-1""#);
+	let guide = r#"
+local M = 1429
+local function a(q, x) return { t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+local function t(q, x) return { t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+Polestar.RegisterGuide({ id = "test/up", pack = "test", title = "Upgraded", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Ironforge", goals = { a(300) } },
+	{ title = "Fly on", goals = { { t = "goto", map = M, x = 60, y = 60 } } },
+	{ title = "Chillwind Camp", goals = { a(310, 80) } },
+	{ title = "Hand in 310", goals = { t(310, 80) } },
+	{ title = "Morgan's Vigil", goals = { a(302, 80) } },
+	{ title = "Hand in 300", goals = { t(300) } },
+	{ title = "Azshara", goals = { a(200) } },
+	{ title = "Hand in 200", goals = { t(200) } },
+	{ title = "Take and hand in 201", goals = { a(201), t(201) } },
+} })"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })\nw.onQuest(103, { { required = 5, fulfilled = 1 } }, \"Quest 103\")", "w.complete({ 200, 201 })\nw.onQuest(300, {}, \"Quest 300\")"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), saved)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{guide}
+E = Polestar.Engine
+local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+Polestar.LegacyStepsLoad = function() return {{ ["test/up"] = {{ [h("accept:301")] = "accept:301", [h("turnin:301")] = "turnin:301" }} }} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local status = {{}}
+for i = 1, 9 do status[i] = E.GetStepView(i).goals[1].status end
+emit({{ live = E.GetLiveStep() or false, state = E.GetGuideState("test/up"), status = status }})"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["live"], 2, "on the walk after 300's accept, where the player was: {out}");
+	assert_eq!(out["state"], "started", "{out}");
+	assert_ne!(out["status"][2], "na", "Chillwind Camp is still to do: {out}");
+	assert_ne!(out["status"][4], "na", "Morgan's Vigil is still to do: {out}");
+	assert_eq!(json!([out["status"][6], out["status"][7], out["status"][8]]), json!(["done", "done", "done"]), "the moved part they did: {out}");
+}
+
+// 0.4.1.1 -> 0.4.3, Horde Thousand Needles: Moktar Krin's step (hand in The Swarm Grows' second part, take the
+// third, `when onquest 1146`) stayed, and the update added a step after it with the third part's accept again, for a
+// player who handed the second in without taking the third. That accept, which the kept step still has, read as
+// moved on past its place (no sign of where the player is, Own.noteAdded's "later"), not as added: a save that had
+// passed it held the player there, 2 and 16 steps back. A kept step's quest goal repeated in a step the update added
+// is the update's: behind the player it passes, and they stay at 103's hand-in.
+#[test]
+fn a_kept_step_s_accept_repeated_in_a_step_the_update_added_behind_the_player_passes_thousand_needles_0411() {
+	let saved = saved("")
+		.replace(
+			r#"local OLD = { "accept:100", "turnin:100", "accept:102", "goto:1429", "turnin:102", "accept:103", "turnin:103" }"#,
+			r#"local OLD = { "accept:100", "turnin:100,accept:102", "accept:103", "turnin:103" }"#,
+		)
+		.replace(r#""7-1""#, r#""4-1""#);
+	let guide = r#"
+local M = 1429
+local function a(q, x) return { t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+local function t(q, x) return { t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+Polestar.RegisterGuide({ id = "test/up", pack = "test", title = "Upgraded", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Start", goals = { a(100) } },
+	{ title = "Moktar Krin", when = { { k = "onquest", q = { 100 } } }, goals = { t(100), a(102) } },
+	{ title = "Moktar Krin, the next part", when = { { k = "turnedin", q = 100 } }, goals = { a(102, 40) } },
+	{ title = "Take 103", goals = { a(103) } },
+	{ title = "Hand in 103", goals = { t(103) } },
+} })"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })", "w.complete({ 100 })"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), saved)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{guide}
+E = Polestar.Engine
+Polestar.LegacyStepsLoad = function() return {{}} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+emit({{ live = E.GetLiveStep() or false, copy = E.GetStepView(3).status }})"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["live"], 5, "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["copy"], "na", "the update's repeated accept passes behind the player: {out}");
+}
+
+// 0.4.3.1 -> 0.4.4, Mining (Discord, Mining 203): the guide was rebuilt and no earlier release's steps list a
+// profession guide's, so of the save's steps only its train-only step (Artisan) matched one (Learn Mining, also
+// `train:`). The changed steps after that kept step ran to the guide's end, but read as one step long: the rest of
+// the guide read as added, passed behind the player, and the guide ended at Artisan. Unknown to the end, nothing
+// passes: the player is at the first skill they have not reached, as a fresh open puts them.
+const PROFESSION: &str = r#"
+local function train(rank, top) return { t = "train", skill = "Mining", skillLine = 186, rank = rank, rankMax = top } end
+local function skill(n) return { t = "skill", skill = "Mining", skillLine = 186, level = n } end
+Polestar.RegisterGuide({ id = "test/mining", pack = "test", title = "Mining", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Learn Mining", goals = { train(1, 75) } },
+	{ title = "Mine until 65", goals = { skill(65) } },
+	{ title = "Train Journeyman", goals = { train(2, 150) } },
+	{ title = "Mine until 125", goals = { skill(125) } },
+	{ title = "Train Expert", goals = { train(3, 225) } },
+	{ title = "Mine until 200", goals = { skill(200) } },
+	{ title = "Train Artisan", goals = { train(4, 300) } },
+	{ title = "Mine until 230", goals = { skill(230) } },
+	{ title = "Mine until 300", goals = { skill(300) } },
+} })
+"#;
+
+#[test]
+fn changed_steps_after_the_last_kept_one_that_no_release_lists_never_pass_mining_0431() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}\nw.level = 60; w.learnSkill(186, \"Mining\", 203, 300)"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![(
+			"Polestar".to_string(),
+			r#"local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+local OLD = { "train:,buy:2901", "goto:1429,skill:50", "train:,learn:1230161", "goto:1429,skill:125", "train:,learn:3307",
+	"goto:1418,skill:200", "train:", "goto:1418,skill:230", "goto:1423,skill:300" }
+local keys = {}
+for i, p in ipairs(OLD) do keys[i] = h(p) end
+PolestarCharDB = { schema = 1, tabs = { "test/mining" }, activeTab = 1, shapes = { ["test/mining"] = "9-1" }, stepKeys = { ["test/mining"] = keys } }"#
+				.to_string(),
+		)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{PROFESSION}
+E = Polestar.Engine
+Polestar.LegacyStepsLoad = function() return {{}} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local status = {{}}
+for i = 1, #E.GetGuide().steps do status[i] = E.GetStepView(i).status end
+emit({{ live = E.GetLiveStep() or false, status = status, done = (PolestarCharDB.guideDone or {{}})["test/mining"] or false }})"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["live"], 8, "at Mining 230, the first skill not reached: {out}");
+	assert_eq!(out["status"][7], "current", "{out}");
+	assert_eq!(out["status"][8], "upcoming", "the rest of the guide stays: {out}");
+	assert_eq!(out["done"], false, "{out}");
+}
+
+// #3465 (0.4.1.1 -> 0.4.2.1, Horde Stranglethorn Vale 40-50 at 25 and 50%: 6 and 26 steps back): a save keeps the
+// keys of the steps its plan put in from the guides leading here (Own.feederPlan: the guide before's accept of 500,
+// its kill and hand-in, cut from that guide's steps to 500's goals), which neither the guide nor any release lists.
+// Read as unknown, their stretch noted nothing the update added, and its new accept at the camp (600) held the
+// player there. Read as the cut steps they are, 600 passes behind the player.
+const FEED_A: &str = r#"
+local M = 1429
+local function a(q, x) return { t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+local function t(q, x) return { t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+Polestar.RegisterGuide({ id = "test/a", pack = "test", title = "Before", faction = "Alliance", minLevel = 1, maxLevel = 10, next = "test/b", steps = {
+	{ title = "Camp", goals = { a(502, 52), a(500, 52) } },
+	{ title = "Wolves", goals = { { t = "goto", map = M, x = 53, y = 50 }, WOLVES, t(500, 52) } },
+} })
+"#;
+const WOLVES: &str = r#"{ t = "kill", target = "Wolf", npc = 299, count = 5, quest = 500, oi = 1, map = M, x = 53, y = 50 }"#;
+
+fn feed_b(camp: &str) -> String {
+	format!(
+		r#"
+local M = 1429
+local function a(q, x, pre) return {{ t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50, pre = pre }} end
+local function t(q, x) return {{ t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 }} end
+Polestar.RegisterGuide({{ id = "test/b", pack = "test", title = "After", faction = "Alliance", minLevel = 10, maxLevel = 20, steps = {{
+	{{ title = "Start", goals = {{ a(100, 20) }} }},
+	{{ title = "Hand in 100", goals = {{ t(100) }} }},
+	{{ title = "Camp", goals = {{ {camp} }} }},
+	{{ title = "Take 103", goals = {{ a(103) }} }},
+	{{ title = "Hand in 103", goals = {{ t(103) }} }},
+}} }})
+"#
+	)
+}
+
+/// The release the save was made with: 501 needs 500, which only the guide before gives, so the plan put 500's
+/// steps in before the camp. Then the update, with the guide before's Wolves kill as `wolves` and the earlier
+/// releases' steps `legacy` (Lua, entries of LegacyStepsLoad's table): a new accept (600) at the camp. The player
+/// took 500 and 501 on the way and is at 103's hand-in. `tabs`: the saved tabs, test/b's first.
+fn feeder_update(wolves: &str, legacy: &str, tabs: &str) -> Value {
+	let before = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })", "w.complete({ 100 })"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), r#"PolestarCharDB = { schema = 1, tabs = { "test/b" }, activeTab = 1 }"#.to_string())],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{}
+{}
+E = Polestar.Engine
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local feeders = {{}}
+for i, step in ipairs(E.GetGuide().steps) do
+	if step.feeder then feeders[#feeders + 1] = i end
+end
+stub.fire("PLAYER_LOGOUT")
+emit({{ feeders = feeders, shapes = PolestarCharDB.shapes["test/b"], keys = PolestarCharDB.stepKeys["test/b"] }})"#,
+			FEED_A.replace("WOLVES", WOLVES),
+			feed_b("a(501, 50, { 500 })")
+		),
+	})
+	.remove(0);
+	assert_eq!(before["feeders"].as_array().map_or(0, |a| a.len()), 2, "500's two steps planned in: {before}");
+	let saved = format!(
+		r#"PolestarCharDB = {{ schema = 1, tabs = {{ {tabs} }}, activeTab = 1, shapes = {{ ["test/b"] = {} }}, stepKeys = {{ ["test/b"] = {} }} }}"#,
+		forge_addontest::lua_value(&before["shapes"]),
+		forge_addontest::lua_value(&before["keys"])
+	);
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })", "w.complete({ 100, 500, 501 })"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), saved)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{}
+{}
+E = Polestar.Engine
+local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+Polestar.LegacyStepsLoad = function() return {{ ["test/b"] = {{ [h("accept:501")] = "accept:501" }}, {legacy} }} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local g = E.GetGuide()
+local tabs = {{}}
+for id in pairs(E.TabIds()) do tabs[#tabs + 1] = id end
+table.sort(tabs)
+emit({{ guide = g.id, title = g.steps[E.GetLiveStep() or 1].title, new = E.GetStepView(3).goals[2].status, tabs = tabs }})"#,
+			FEED_A.replace("WOLVES", wolves),
+			feed_b("a(501, 50, { 500 }), a(600, 51)")
+		),
+	})
+	.remove(0)
+}
+
+#[test]
+fn a_saved_feeder_step_from_the_guide_before_is_read_as_its_cut_step_and_never_holds_the_player_back_3465() {
+	let out = feeder_update(WOLVES, "", r#""test/b""#);
+	assert_eq!(out["title"], "Hand in 103", "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["new"], "na", "600, added at the camp behind the player, passes: {out}");
+}
+
+// #3465: the guide before changed too (its Wolves step has the pups to kill as well now), so the save's feeder
+// step is cut from that step as the earlier release had it (Core/LegacySteps.lua). A saved tab of the guide before
+// stays.
+#[test]
+fn a_saved_feeder_step_from_a_step_the_guide_before_changed_is_read_from_its_release_3465() {
+	let now = r#"{ t = "kill", target = "Wolf", npc = 299, count = 5, quest = 500, oi = 1, map = M, x = 53, y = 50 }, { t = "kill", target = "Wolf Pup", npc = 300, count = 3, quest = 500, oi = 2, map = M, x = 53, y = 50 }"#;
+	let out = feeder_update(now, LEGACY_WOLVES, r#""test/b", "test/a""#);
+	assert_eq!(out["guide"], "test/b", "{out}");
+	assert_eq!(out["title"], "Hand in 103", "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["new"], "na", "600, added at the camp behind the player, passes: {out}");
+	assert_eq!(out["tabs"], json!(["test/a", "test/b"]), "{out}");
+}
+const LEGACY_WOLVES: &str = r#"["test/a"] = { [h("goto:1429,kill:500,turnin:500")] = "goto:1429,kill:500,turnin:500" }"#;

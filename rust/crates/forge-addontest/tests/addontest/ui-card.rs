@@ -509,8 +509,8 @@ fn under_the_height_cap_the_goals_area_ends_on_a_whole_row_and_no_row_s_text_run
 }
 
 // The Barrens' field step as the window showed it (Tauren Hunter at 18): two kills and Kreenig's tusk, the tip under
-// them, so little room under the cap that the goals area's floor (CARD.minView) holds: it grows to the tusk's bottom
-// rather than end inside its second line.
+// them, so little room under the cap that the goals area's floor (CARD.minView) cannot hold: the goals show whole,
+// no row cut, and the whole body scrolls inside the cap instead of the window passing it (#3007).
 #[test]
 fn where_the_goals_area_s_floor_outranks_the_cap_it_still_ends_on_a_whole_row() {
 	let out = run(&format!(
@@ -527,8 +527,9 @@ fn where_the_goals_area_s_floor_outranks_the_cap_it_still_ends_on_a_whole_row() 
 			for _, width in ipairs({{ 260, 340, 450, 560 }}) do
 				Polestar.Set("ui.width", width)
 				stub.advance(0.5)
-				local _, fl, w = checkCard(("scale %.2f, width %d"):format(scale, width), bad)
-				if fl then floored = floored + 1 end
+				local _, past, w = checkCard(("scale %.2f, width %d"):format(scale, width), bad)
+				if past then bad[#bad + 1] = ("scale %.2f, width %d: the window passes the cap"):format(scale, width) end
+				if GF.parts.view.psOver then floored = floored + 1 end
 				wrapped = wrapped + w
 			end
 		end
@@ -537,7 +538,7 @@ fn where_the_goals_area_s_floor_outranks_the_cap_it_still_ends_on_a_whole_row() 
 	.remove(0);
 	let bad = findings(&out["bad"]);
 	assert!(bad.is_empty(), "{} cut or overlapping:\n{}", bad.len(), bad.join("\n"));
-	assert!(f(&out["floored"]) >= 1.0, "the floor holds past the cap in some runs");
+	assert!(f(&out["floored"]) >= 1.0, "the body scrolls inside the cap in some runs");
 	assert!(f(&out["wrapped"]) > 0.0, "the tusk's line wraps");
 }
 

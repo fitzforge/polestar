@@ -700,6 +700,46 @@ fn with_the_gamepad_interface_no_chord_is_bound_unasked_and_a_chord_on_lb_or_rb_
 	assert_eq!(out[0], json!({ "chord": false, "rb": "gamepad", "lb": "gamepad", "face": "gamepad", "lt": false }));
 }
 
+// Bruatel (#4240): with the gamepad interface and Polestar hidden, What's new opened by itself after an update,
+// shown but out of sight under Polestar's hidden layer, and took the gamepad: A, B, X, Y, the D-pad and the
+// shoulders did nothing in the game until Polestar was shown. A window holds the gamepad only while it is on
+// screen: hidden, the buttons stay the game's; shown, What's new takes them on Got it; hidden again, they go back.
+#[test]
+fn with_polestar_hidden_a_window_that_opens_out_of_sight_takes_no_button_and_takes_the_gamepad_once_polestar_shows() {
+	let out = run_with(
+		r#"
+		stub.advance(4)
+		local W = PolestarWhatsNew
+		emit({ hidden = Polestar.Hidden(), shown = W ~= nil and W:IsShown(), visible = W ~= nil and W:IsVisible(), owner = G.owner ~= nil,
+			input = PolestarPadInput ~= nil and PolestarPadInput:IsShown() or false, a = stub.press("PAD1"), up = stub.press("PADDUP"), y = stub.press("PAD4") })
+		Polestar.SetHidden(false)
+		stub.advance(0.3)
+		emit({ visible = W:IsVisible(), owner = G.owner == W, gotIt = G.Focused(W) == W.GotIt })
+		Polestar.SetHidden(true)
+		stub.advance(0.3)
+		emit({ owner = G.owner ~= nil, a = stub.press("PAD1"), still = W:IsShown() })
+		Polestar.SetHidden(false)
+		stub.advance(0.3)
+		local owner = G.owner == W
+		local a = stub.press("PAD1")
+		emit({ owner = owner, a = a, closed = not W:IsShown(), after = G.owner ~= nil, next = stub.press("PAD1") })
+	"#,
+		GAMEPAD_UI,
+		r#"stub.cascadeVisibility = true
+		Polestar.DB().whatsNewSeen = "0.4.0"
+		Polestar.SetHidden(true)"#,
+		true,
+	);
+	assert_eq!(
+		out[0],
+		json!({ "hidden": true, "shown": true, "visible": false, "owner": false, "input": false, "a": "game", "up": "game", "y": "game" }),
+		"out of sight, What's new leaves every button to the game"
+	);
+	assert_eq!(out[1], json!({ "visible": true, "owner": true, "gotIt": true }), "Polestar shown: What's new holds the gamepad on Got it");
+	assert_eq!(out[2], json!({ "owner": false, "a": "game", "still": true }), "hidden again: the buttons go back to the game");
+	assert_eq!(out[3], json!({ "owner": true, "a": "frame", "closed": true, "after": false, "next": "game" }), "A on Got it closes it and gives the gamepad back");
+}
+
 // olidammara (#688): with the gamepad interface on, a quest button bound on the Gamepad page went into the default
 // binding context, under the interface's own, and did nothing in play. A gamepad button binds in the interface's
 // context now (in the binding set in use), its row names what runs in play, and the keyboard and mouse
@@ -879,7 +919,7 @@ fn installs_option_cards_the_d_pad_reaches_them_a_picks_one_y_puts_the_default_b
 }
 
 // Make room in your quest log with a log of thirty quests (UI/QuestRoom.lua): its rows scroll inside the window,
-// and the d-pad walking down them to the last row's Abandon scrolls the list so the focus stays in sight.
+// and the d-pad walking down them to the last row scrolls the list so the focus stays in sight.
 #[test]
 fn make_room_with_a_full_log_the_d_pad_reaches_the_last_row_and_the_list_scrolls_to_keep_it_in_sight() {
 	let out = run(r#"
@@ -890,7 +930,7 @@ fn make_room_with_a_full_log_the_d_pad_reaches_the_last_row_and_the_list_scrolls
 		UI.ShowQuestRoom()
 		stub.advance(0.3)
 		local F = PolestarQuestRoom
-		local last = F.rows[30].Abandon
+		local last = F.rows[30].Check
 		local reached = false
 		for _ = 1, 60 do
 			if G.Focused(F) == last then reached = true break end
@@ -902,4 +942,33 @@ fn make_room_with_a_full_log_the_d_pad_reaches_the_last_row_and_the_list_scrolls
 		emit({ reached = reached, scrolled = cur > 0, inSight = a >= cur and z <= cur + view })
 	"#);
 	assert_eq!(out[0], json!({ "reached": true, "scrolled": true, "inSight": true }));
+}
+
+#[test]
+fn the_quest_room_switch_and_a_grey_quests_guide_button_respond_to_the_gamepad() {
+	let out = run(r#"
+		Polestar.RoutePlan.Unneeded = function() return {} end
+		Polestar.RoutePlan.Carried = function() return { { quest = 9005, title = "Quest", grey = true } } end
+		-- A known recipient: the row's Guide me shows only then.
+		Polestar.RoutePlan.Ender = function() return { name = "Marshal McBride", zone = "Elwynn Forest" } end
+		local selected
+		UI.GuideCarried = function(quest) selected = quest; return "lookup/carried/" .. quest end
+		UI.ShowQuestRoom()
+		stub.advance(0.3)
+		local F = PolestarQuestRoom
+		local function seek(button, direction)
+			for _ = 1, 10 do
+				if button and G.Focused(F) == button then return true end
+				stub.press(direction)
+			end
+			return false
+		end
+		local switch = seek(F.Switch, "PADDDOWN")
+		if switch then stub.press("PAD1") end
+		local carried = F.psMode == "carried"
+		local guide = carried and seek(rawget(F.rows[1], "GuideMe"), "PADDUP")
+		if guide then stub.press("PAD1") end
+		emit({ switch = switch, carried = carried, guide = guide, quest = selected or false, hidden = not F:IsShown() })
+	"#);
+	assert_eq!(out[0], json!({ "switch": true, "carried": true, "guide": true, "quest": 9005, "hidden": true }));
 }

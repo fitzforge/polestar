@@ -147,7 +147,7 @@ step Kharanos
   accept 98322                                -- Senir Whitebeard
 
 step The Great Outdoors
-  tip Sit by Eric's campfire (type /sit) and wait for the buff. With a profession learned, Eric also offers its Camping 101, which its trainer takes: blacksmithing with Tognus Flintfire and First Aid with Thamner Pol in Kharanos, mining and engineering at Steelgrill's Depot.
+  tip Sit by Eric's campfire (type /sit) and wait for the buff. With a profession learned, Eric also offers its Camping 101, which its trainer takes: blacksmithing with Tognus Flintfire and First Aid with Thamner Pol in Kharanos, mining and engineering at Steelgrill's Depot, fishing with Paxton Ganter by Brewnall Village, herbalism, skinning, leatherworking and tailoring in Ironforge. In Ironforge the alchemy and enchanting trainers give their own.
   turnin 96628                                -- Eric Brighthammer: The Adventurer
   accept 96608                                -- Eric Brighthammer
   complete 96608
@@ -172,6 +172,36 @@ step Camping 101: Engineering
   tip Bronk Guzzlegear takes it once your Engineering skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 96058                                -- Eric Brighthammer: for Bronk Guzzlegear at Steelgrill's Depot
 
+step Camping 101: Herbalism
+  when skill Herbalism 1
+  when !knows 1229705
+  tip Reyna Stonebranch takes it once your Herbalism skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96055                                -- Eric Brighthammer: for Reyna Stonebranch in Ironforge
+
+step Camping 101: Skinning
+  when skill Skinning 1
+  when !knows 1229517
+  tip Balthus Stoneflayer takes it once your Skinning skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96056                                -- Eric Brighthammer: for Balthus Stoneflayer in Ironforge
+
+step Camping 101: Leatherworking
+  when skill Leatherworking 1
+  when !knows 1229432
+  tip Gretta Finespindle takes it once your Leatherworking skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96031                                -- Eric Brighthammer: for Gretta Finespindle in Ironforge
+
+step Camping 101: Tailoring
+  when skill Tailoring 1
+  when !knows 1263425
+  tip Uthrar Threx takes it once your Tailoring skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96057                                -- Eric Brighthammer: for Uthrar Threx in Ironforge
+
+step Camping 101: Fishing
+  when skill Fishing 1
+  when !knows 1229745
+  tip Paxton Ganter takes it once your Fishing skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96050                                -- Eric Brighthammer: for Paxton Ganter by Brewnall Village
+
 step Kharanos
   accept 98321                                -- Tognus Flintfire, below ground
   tip Tharek works the forge west of the distillery.
@@ -179,6 +209,7 @@ step Kharanos
   tip Then go in: Tannok, the innkeeper, Maxan and Ragnar. Gremlock's Cooking lesson waits for the return with the ribs, when the copper is there for it.
   accept 384                                  -- Ragnar Thunderbrew
   turnin 2160                                 -- Tannok Frosthammer, inside
+  sethome "Thunderbrew Distillery"            -- Innkeeper Belm, upstairs
   accept 99158                                -- Maxan Anvol, upstairs
   turnin 5626 only Priest                     -- Maxan Anvol, upstairs
   accept 5625 only Priest                     -- Maxan Anvol: heal Mountaineer Dolf south of Kharanos
@@ -256,7 +287,6 @@ step Thunderbrew Distillery
   turnin 96629                                -- Gremlock Pilsnor
   turnin 384                                  -- Ragnar Thunderbrew
   turnin 5625 reward 16605 only Priest        -- Maxan Anvol, upstairs: Friar's Robes of the Light
-  sethome "Thunderbrew Distillery"    -- Upstairs
 
 step Kharanos and the depot
   tip The pilots stand at the depot; Razzle Sprysprocket is on the road back west, north of Kharanos.
@@ -288,7 +318,7 @@ step Rejold Barleybrew
 step The Grizzled Den
   tip Back to the Grizzled Den, the wendigo cave south-west of Kharanos where Mountaineer Gretchen camps. Flintfire's shipments lie on the cave floor, Mountaineer Cornelius is missing deep inside, and Frosthowl (level 9) keeps the Sack of Fish at the back.
   tip Careful: Wendigos, Elder Wendigos and Wendigo Shamans (up to level 8) stand close together inside the cave, so fights easily pull several at once; drawing them out one at a time with ranged attacks avoids this.
-  goto 42.57,54.68 live "The Grizzled Den"
+  goto 42.42,54.45 live "The Grizzled Den"
   collect 280413 quest 98321.1                -- Flintfire's Shipment
   collect 280426 quest 98326.1                -- Sack of Fish: Frosthowl, at the back
   collect 2671 quest 313.1                    -- Wendigo Mane
@@ -324,6 +354,12 @@ step Brewnall Village
   accept 413
   turnin 311                                  -- Marleth Barleybrew
   turnin 98326                                -- Gretta Ganter
+
+step Paxton Ganter
+  when onquest 96050
+  when complete 96050
+  complete 96050 @35.42,40.14                 -- talk to the trainer
+  turnin 96050                                -- Paxton Ganter: Camping 101: Fishing
 
 step The Gnomeregan road
   zone Dun Morogh
@@ -414,14 +450,17 @@ step Dun Morogh
 step Taming the Beast
   zone Dun Morogh
   only Hunter
-  tip Each of Grif Wildheart's quests hands you a Taming Rod: use it on the beast he names, then bring the rod back to him at the Kharanos smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of Kharanos.
+  tip Each of Grif Wildheart's quests comes with a Taming Rod for the beast he names, and the rod goes back to him at the Kharanos smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of Kharanos.
   accept 6064                                 -- Grif Wildheart, at the smithy
+  use 15911 quest 6064.1
   kill 1126 quest 6064.1 "Tame Large Crag Boar" -- Large Crag Boar: tame it with the Taming Rod
   turnin 6064                                 -- Grif Wildheart
   accept 6084
+  use 15913 quest 6084.1
   kill 1201 quest 6084.1 "Tame Snow Leopard"  -- Snow Leopard: tame it with the Taming Rod
   turnin 6084
   accept 6085
+  use 15908 quest 6085.1
   kill 1196 quest 6085.1 "Tame Ice Claw Bear" -- Ice Claw Bear: tame it with the Taming Rod
   turnin 6085                                 -- Tame Beast
   accept 6086                                 -- Belia Thundergranite in Ironforge takes it
@@ -655,6 +694,54 @@ step Golnir Bouldertoe
   turnin 6388                                 -- Gryth Thurden, the gryphon master in the Great Forge
   getfp "Ironforge"
 
+step Reyna Stonebranch
+  when onquest 96055
+  when complete 96055
+  complete 96055 @55.42,58.84                 -- talk to the trainer
+  turnin 96055                                -- Reyna Stonebranch: Camping 101: Herbalism
+
+step Balthus Stoneflayer
+  when onquest 96056
+  when complete 96056
+  complete 96056 @39.27,32.61                 -- talk to the trainer
+  turnin 96056                                -- Balthus Stoneflayer: Camping 101: Skinning
+
+step Gretta Finespindle
+  when onquest 96031
+  when complete 96031
+  complete 96031 @38.85,32.52                 -- talk to the trainer
+  turnin 96031                                -- Gretta Finespindle, beside Balthus: Camping 101: Leatherworking
+
+step Uthrar Threx
+  when onquest 96057
+  when complete 96057
+  complete 96057 @43.26,28.44                 -- talk to the trainer
+  turnin 96057                                -- Uthrar Threx: Camping 101: Tailoring
+
+step Camping 101: Alchemy
+  when skill Alchemy 1
+  when !knows 1230564
+  tip Vosur Brakthel gives it and takes it back once your Alchemy skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96045                                -- Vosur Brakthel
+
+step Vosur Brakthel
+  when onquest 96045
+  when complete 96045
+  complete 96045 @66.25,55.23                 -- talk to the trainer
+  turnin 96045                                -- Vosur Brakthel, who gave it
+
+step Camping 101: Enchanting
+  when skill Enchanting 1
+  when !knows 1230643
+  tip Thonys Pillarstone gives it and takes it back once your Enchanting skill is 20: gather or craft until then, the guide carries on meanwhile.
+  accept 96059                                -- Thonys Pillarstone
+
+step Thonys Pillarstone
+  when onquest 96059
+  when complete 96059
+  complete 96059 @60.15,44.89                 -- talk to the trainer
+  turnin 96059                                -- Thonys Pillarstone, who gave it
+
 # ---------------------------------------------------------------- Ironforge: one round of the city
 
 step Tinker Town
@@ -790,9 +877,10 @@ step The Deeprun Tram
 
 step Tram to Stormwind
   zone Ironforge
-  tip On the Ironforge platform of the Deeprun Tram, Monty asks for help with the rats: use his Rat Catcher's Flute on the Deeprun Rats around the platform, hand them in, then take his letter to his brother Nipsy at the Stormwind end. The tram has no map inside. The city markers show the entrances, not the two brothers.
+  tip Monty is on the Ironforge platform of the Deeprun Tram, and his brother Nipsy is at the Stormwind end. The tram has no map inside, so the city markers show the entrances, not the brothers.
   enter "Deeprun Tram" @78.0,51.4 map 1455
   accept 6661 @78.0,51.4                      -- Monty, on the Ironforge platform
+  use 17117 quest 6661.1 @78.0,51.4 map 1455
   kill 13016 x5 quest 6661.1 "Catch Deeprun Rat" -- Deeprun Rat: use the Rat Catcher's Flute
   turnin 6661 @78.0,51.4                      -- Monty
   accept 6662 @78.0,51.4

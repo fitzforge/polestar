@@ -2,15 +2,16 @@
 //! tests/lua/stub_ui.lua: once per account on the first login after an update (PolestarDB.whatsNewSeen older than
 //! the newest notes, or missing on an account from before the window), never on a fresh install (the welcome
 //! instead), not again once seen; held back in combat, in an instance and while the welcome is up; reopened by
-//! /polestar whatsnew; "Open the guide list" opens the guide list on its home view.
+//! /polestar whatsnew; "Open the guide list" opens the guide list on its home view. The newest notes are never
+//! behind the release the TOC carries, and every note's setting is one the settings have.
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
 
 const FILES: [&str; 3] = ["Core/Core.xml", "Theme/Theme.xml", "UI/UI.xml"];
 
-// An account that saw the 0.3.7 notes, updated to 0.4.0.
-const UPDATED: &str = "PolestarDB = { schema = 1, settings = {}, welcomeSeen = 1, whatsNewSeen = \"0.3.7\" }";
+// An account that saw the 0.4.4 notes (a 0.4.4.2 player), updated to 0.4.5.
+const UPDATED: &str = "PolestarDB = { schema = 1, settings = {}, welcomeSeen = 1, whatsNewSeen = \"0.4.4\" }";
 // An account from before the window: no flag at all.
 const OLD_ACCOUNT: &str = "PolestarDB = { schema = 1, settings = {}, welcomeSeen = 1 }";
 const CHAR_SEEN: &str = "PolestarCharDB = { schema = 1, welcomeSeen = 1 }";
@@ -63,8 +64,8 @@ fn after_an_update_it_shows_once_a_few_seconds_after_login_and_got_it_closes_it_
 	);
 	assert_eq!(
 		out,
-		json!({ "atLogin": false, "after": true, "title": "What's new in Polestar 0.4.0", "flag": "0.4.0", "closed": true,
-			"latest": "0.4.0", "welcome": false }),
+		json!({ "atLogin": false, "after": true, "title": "What's new in Polestar 0.4.5", "flag": "0.4.5", "closed": true,
+			"latest": "0.4.5", "welcome": false }),
 		"opening it marks the account, so a reload or logout with it up does not repeat it"
 	);
 	// The next login, with what the first one saved.
@@ -79,11 +80,11 @@ fn after_an_update_it_shows_once_a_few_seconds_after_login_and_got_it_closes_it_
 #[test]
 fn an_account_from_before_the_window_has_updated_so_it_shows() {
 	let out = run_with("stub.advance(4)\nemit({ shown = shown(), flag = PolestarDB.whatsNewSeen })", Some(format!("{OLD_ACCOUNT}\n{CHAR_SEEN}")), "");
-	assert_eq!(out, json!({ "shown": true, "flag": "0.4.0" }));
+	assert_eq!(out, json!({ "shown": true, "flag": "0.4.5" }));
 }
 
 #[test]
-fn the_newest_notes_are_0_4_0_and_an_account_that_saw_0_3_7_gets_them_at_login() {
+fn the_newest_notes_are_0_4_5_and_an_account_that_saw_0_4_4_gets_them_at_login_not_0_4_4_s_again() {
 	let out = run_with(
 		r#"
 		local versions = {}
@@ -95,13 +96,55 @@ fn the_newest_notes_are_0_4_0_and_an_account_that_saw_0_3_7_gets_them_at_login()
 		updated(),
 		"",
 	);
-	assert_eq!(out["versions"][0], "0.4.0", "0.4.0's notes come first, the newest: {}", out["versions"]);
-	assert_eq!(out["versions"][1], "0.3.7", "0.3.7's stay behind them");
-	assert_eq!(out["latest"], "0.4.0");
-	assert_eq!(out["atLogin"], json!({ "shown": false, "flag": "0.3.7" }), "not before its few seconds");
-	assert_eq!(out["shown"], true, "an account that read 0.3.7's notes gets 0.4.0's at login");
-	assert_eq!(out["title"], "What's new in Polestar 0.4.0");
-	assert_eq!(out["flag"], "0.4.0", "and is marked as having seen them");
+	assert_eq!(out["versions"][0], "0.4.5", "0.4.5's notes come first, the newest: {}", out["versions"]);
+	assert_eq!(out["versions"][1], "0.4.4", "0.4.4's stay behind them");
+	assert_eq!(out["versions"][2], "0.4.3");
+	assert_eq!(out["latest"], "0.4.5");
+	assert_eq!(out["atLogin"], json!({ "shown": false, "flag": "0.4.4" }), "not before its few seconds");
+	assert_eq!(out["shown"], true, "an account that read 0.4.4's notes (0.4.4.2) gets 0.4.5's at login");
+	assert_eq!(out["title"], "What's new in Polestar 0.4.5", "not 0.4.4's title and notes again");
+	assert_eq!(out["flag"], "0.4.5", "and is marked as having seen them");
+}
+
+// Fitz on 0.4.4-rc2.4: "there is no Polestar whatsnew for 0.4.4". The release sets every TOC's `## Version`
+// (`forge release version`, a candidate's `x.y.z-rcN` too); the newest notes must be that release's x.y.z or
+// newer, or players updating to it get no What's new. A hotfix (x.y.z.N) shows its x.y.z's notes.
+#[test]
+fn the_newest_notes_are_not_behind_the_release_the_toc_carries() {
+	let toc = std::fs::read_to_string(forge_addontest::run::root().join("addon/Polestar/Polestar.toc")).unwrap();
+	let version = toc.lines().find_map(|l| l.strip_prefix("## Version:")).map(str::trim).expect("## Version line");
+	let release: Vec<u32> = version.split('-').next().unwrap().split('.').take(3).map(|n| n.parse().unwrap()).collect();
+	let out = run_with("emit({ latest = WN.LATEST })", updated(), "");
+	let latest: Vec<u32> = out["latest"].as_str().unwrap().split('.').map(|n| n.parse().unwrap()).collect();
+	assert!(latest >= release, "the TOC says {version}: What's new's newest notes ({}) are older, so players updating see none", out["latest"]);
+}
+
+// A note's `setting` opens the settings on that setting's row: each one, in every release's notes, is a key the
+// settings show. The whole addon on the world stub (as settings-coverage.rs runs it), so every page registers its rows.
+#[test]
+fn every_notes_setting_is_a_setting_with_a_row() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::name("Polestar")],
+		login: true,
+		script: r#"stub.advance(1)
+		assert(Polestar.UI.LoadOptions())
+		local O, missing, keys = Polestar.UI.Options, {}, 0
+		for _, entry in ipairs(Polestar.UI.WhatsNew.NOTES) do
+			for _, note in ipairs(entry.notes) do
+				if note.setting then
+					keys = keys + 1
+					if not O.HomeControl(note.setting) then missing[#missing + 1] = entry.version .. " " .. note.setting end
+				end
+			end
+		end
+		emit({ missing = table.concat(missing, ", "), keys = keys })"#
+			.to_string(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["missing"], "", "notes whose setting the settings don't have");
+	assert!(out["keys"].as_u64().unwrap() >= 8, "the notes' settings were all checked: {}", out["keys"]);
 }
 
 #[test]
@@ -116,7 +159,7 @@ fn a_fresh_install_gets_the_welcome_not_whats_new_even_after_the_welcome_closes(
 		None,
 		"",
 	);
-	assert_eq!(out, json!({ "during": { "welcome": true, "shown": false }, "after": false, "flag": "0.4.0" }));
+	assert_eq!(out, json!({ "during": { "welcome": true, "shown": false }, "after": false, "flag": "0.4.5" }));
 }
 
 #[test]
@@ -131,7 +174,7 @@ fn in_combat_it_waits_for_the_fight_to_end() {
 		updated(),
 		"stub.inCombat = true",
 	);
-	assert_eq!(out, json!({ "during": { "shown": false, "flag": "0.3.7" }, "after": true, "flag": "0.4.0" }));
+	assert_eq!(out, json!({ "during": { "shown": false, "flag": "0.4.4" }, "after": true, "flag": "0.4.5" }));
 }
 
 #[test]
@@ -177,7 +220,7 @@ fn polestar_whatsnew_and_about_reopen_it_once_seen() {
 		PolestarWhatsNew:Hide()
 		Polestar.Fire("SHOW_WHATSNEW")
 		emit({ atLogin = atLogin, slash = slash, event = shown() })"#,
-		Some(format!("PolestarDB = {{ schema = 1, settings = {{}}, welcomeSeen = 1, whatsNewSeen = \"0.4.0\" }}\n{CHAR_SEEN}")),
+		Some(format!("PolestarDB = {{ schema = 1, settings = {{}}, welcomeSeen = 1, whatsNewSeen = \"0.4.5\" }}\n{CHAR_SEEN}")),
 		"",
 	);
 	assert_eq!(out, json!({ "atLogin": false, "slash": true, "event": true }));
@@ -200,7 +243,7 @@ fn open_the_guide_list_closes_it_and_opens_the_guide_list_on_its_home_view_with_
 }
 
 #[test]
-fn it_says_what_changed_in_ten_notes_in_order_and_scrolls_them_within_one_screen() {
+fn it_says_what_changed_in_nine_notes_in_order_and_keeps_the_window_within_one_screen() {
 	let out = run_with(
 		r#"
 		WN.Show()
@@ -221,11 +264,20 @@ fn it_says_what_changed_in_ten_notes_in_order_and_scrolls_them_within_one_screen
 		updated(),
 		"",
 	);
+	let heads: Vec<&str> = out["notes"].as_array().unwrap().iter().map(|n| n["head"].as_str().unwrap()).collect();
+	assert_eq!(
+		heads,
+		["Ground trail (beta)", "Group Finder", "Getting there", "Free mode, steadier", "Several dungeons, one trip", "End of a guide", "Your way", "Polestar in Turkish", "Fixes from your reports"],
+		"0.4.5's nine notes, in order"
+	);
+	assert_eq!(out["notes"][0]["text"], "Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type /polestar trail.");
+	assert_eq!(out["notes"][7]["text"], "Choose Türkçe in Settings > Setup > General > Language, or type /polestar language trTR, then /reload.");
+	assert_eq!(out["notes"][8]["text"], "Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type /polestar report.");
 	assert_eq!(out["escape"], true, "Escape closes it");
 	let h = out["height"].as_f64().unwrap();
 	assert!(h > 300.0 && h <= 440.0, "the window keeps its size with five notes; the list scrolls instead: {h}");
 	let (view, content) = (out["view"].as_f64().unwrap(), out["content"].as_f64().unwrap());
-	assert!(content > view, "ten notes are more than the window holds, so the list scrolls: {content} in {view}");
+	assert!(content > view, "nine notes are more than the window holds, so the list scrolls: {content} in {view}");
 	assert_eq!(out["bar"], true, "the scroll bar shows");
 	assert_eq!(out["top"], 0.0, "it opens at the first note");
 	assert_eq!(out["bottom"].as_f64().unwrap(), content - view, "the wheel reaches the last note and stops there");
@@ -244,20 +296,20 @@ fn a_note_about_a_setting_opens_the_settings_on_its_row_and_the_others_stay_text
 			if n.Head:IsShown() then
 				local head = n.Head:GetText()
 				if rawget(n, "Hit") and n.Hit:IsShown() then linked[#linked + 1] = head else plainNotes[#plainNotes + 1] = head end
-				if head == "Small helpers" then note = n end
+				if head == "Your way" then note = n end
 			end
 		end
 		local chevron = { note.Chevron:IsShown(), note.Text:GetWidth() < PolestarWhatsNew.Body:GetWidth() - 28 }
 		note.Hit:Click()
 		local O = Polestar.UI.Options
-		local w = O.view.cache[O.ControlByKey("behavior.whileHereVendors")]
+		local w = O.view.cache[O.ControlByKey("ui.sounds")]
 		emit({ linked = linked, plain = plainNotes, chevron = chevron, closed = not shown(), settings = PolestarOptions:IsShown(),
 			lit = w ~= nil and rawget(w, "psFlash") ~= nil and w.psFlash:IsShown() })"#,
 		updated(),
 		"",
 	);
-	assert_eq!(out["linked"], json!(["New and rebuilt skins", "A target list", "Small helpers"]), "the notes about a setting");
-	assert_eq!(out["plain"].as_array().unwrap().len(), 7, "the other seven stay text");
+	assert_eq!(out["linked"], json!(["Your way"]), "the note about a setting (the Sounds section's switch)");
+	assert_eq!(out["plain"].as_array().unwrap().len(), 8, "the other eight stay text");
 	assert_eq!(out["chevron"], json!([true, true]), "a chevron, the text clear of it");
 	assert_eq!(out["closed"], true, "What's new closes");
 	assert_eq!(out["settings"], true, "the settings open");

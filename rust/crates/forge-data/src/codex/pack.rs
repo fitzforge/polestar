@@ -237,6 +237,13 @@ fn coord(v: &V) -> String {
 	num_str(math_round(v.num() * 10.0))
 }
 
+/// A spawn point's coordinate, in tenths like `coord` but kept to hundredths ("269.7", decoded as 26.97): a place
+/// moved onto a spawn (heights.rs, #4752) stands on its floor only at the spawn's own point, and a tenth of a
+/// percent is up to 5 yd; places from the clusters have one decimal and pack as before.
+fn spawn_coord(v: &V) -> String {
+	num_str(math_round(v.num() * 100.0) / 10.0)
+}
+
 fn from_letters(from: &V) -> Result<String, String> {
 	let mut out = String::new();
 	for f in from.items() {
@@ -306,9 +313,9 @@ fn encode_item(rec: &V) -> Result<String, String> {
 	Ok(parts.join(";"))
 }
 
-/// A record's spawns as "map,f,x,y,x,y" groups (one per map and frame, in first-seen order), then its heights
-/// field: `z` and one height per point in the groups' order ("" for a point without one), only when some point
-/// has one (#1024; Lookup/Codex.lua decodeSpawns).
+/// A record's spawns as "map,f,x,y,x,y" groups (one per map and frame, in first-seen order; `spawn_coord`), then
+/// its heights field: `z` and one height per point in the groups' order ("" for a point without one), only when
+/// some point has one (#1024; Lookup/Codex.lua decodeSpawns).
 fn encode_spawns(spawns: &V) -> Result<Vec<String>, String> {
 	let mut groups: Vec<(String, Vec<String>, Vec<String>)> = Vec::new();
 	let mut any_z = false;
@@ -323,8 +330,8 @@ fn encode_spawns(spawns: &V) -> Result<Vec<String>, String> {
 				groups.len() - 1
 			}
 		};
-		groups[i].1.push(coord(&s.get("x")));
-		groups[i].1.push(coord(&s.get("y")));
+		groups[i].1.push(spawn_coord(&s.get("x")));
+		groups[i].1.push(spawn_coord(&s.get("y")));
 		let z = num(&s.get("z"))?;
 		any_z |= !z.is_empty();
 		groups[i].2.push(z);
@@ -334,13 +341,15 @@ fn encode_spawns(spawns: &V) -> Result<Vec<String>, String> {
 }
 
 fn encode_npc(rec: &V) -> Result<String, String> {
-	// r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright).
+	// r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright), s a rare spawn on a
+	// player faction's side, which is no rare to hunt (#4388: Pexmit).
 	let flags = format!(
-		"{}{}{}{}",
+		"{}{}{}{}{}",
 		if rec.get("rare").truthy() { "r" } else { "" },
 		if rec.get("elite").truthy() { "e" } else { "" },
 		if rec.get("boss").truthy() { "b" } else { "" },
-		if rec.get("ghostOnly").truthy() { "g" } else { "" }
+		if rec.get("ghostOnly").truthy() { "g" } else { "" },
+		if rec.get("rareSpawn").truthy() { "s" } else { "" }
 	);
 	let fac = rec.get("faction");
 	let mut parts = vec![
@@ -356,9 +365,17 @@ fn encode_npc(rec: &V) -> Result<String, String> {
 	if rec.get("subName").truthy() {
 		parts.push(format!("t{}", esc(&rec.get("subName"))));
 	}
-	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>, last.
+	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>.
 	if rec.get("vendorAfter").num() > 0.0 {
 		parts.push(format!("v{}", num(&rec.get("vendorAfter"))?));
+	}
+	// How many spawn points it has (#5242): c<count>, after v.
+	if rec.get("spawnCount").num() > 0.0 {
+		parts.push(format!("c{}", num(&rec.get("spawnCount"))?));
+	}
+	// The wing of its instance it is in (Dire Maul's east, west or north, #5460): w<wing>, last.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }
@@ -374,6 +391,10 @@ fn encode_object(rec: &V) -> Result<String, String> {
 	// number, so a reader before it reads no point from it.
 	if rec.get("instance").truthy() {
 		parts.push(format!("i{}", esc(&rec.get("instance"))));
+	}
+	// The wing of that instance it is in (Dire Maul's, #5460): w<wing>, after it.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }
@@ -418,11 +439,18 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 		if o.get("tame").truthy() {
 			parts.push("t".into());
 		}
-		// The item the kill objective before it is really a use of (merge.rs `use_item_on`, #2468):
-		// a<item>. An older reader skips it (no objective kind is a).
+		// The item the kill or event objective before it is really a use of (merge.rs `use_item_on`, #2468;
+		// `event_use`, #4270): a<item>. An older reader skips it (no objective kind is a).
 		let use_item = o.get("useItem");
 		if use_item.truthy() {
 			parts.push(format!("a{}", num(&use_item)?));
+		}
+		// What that use spends, gathered before it (merge.rs `event_use`, #4270: four Coalesced Mana Crystals from
+		// the Unstable Mana Rifts for each pylon): j<item>,<count>,<npc>. An older reader skips it (no objective kind
+		// is j).
+		let reagent = o.get("reagent");
+		if reagent.truthy() {
+			parts.push(format!("j{},{},{}", num(&reagent.get("item"))?, num(&reagent.get("count"))?, num(&reagent.get("npc"))?));
 		}
 		// The item that calls the kill objective's target up (merge.rs `summon_item_for`, #2326): m<item>.
 		// An older reader skips it (no objective kind is m).
@@ -435,6 +463,12 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 		let on = o.get("summonOn");
 		if summon.truthy() && !on.items().is_empty() {
 			parts.push(format!("g{}", list(&on)?));
+		}
+		// The items an item objective is made from that the quest needs (merge.rs `made_from_items`, #4148: the
+		// Essence of Hakkar for the Filled Egg): f<item>,<item>... An older reader skips it (no objective kind is f).
+		let made = o.get("madeFrom");
+		if !made.items().is_empty() {
+			parts.push(format!("f{}", list(&made)?));
 		}
 		// The hostile elites at an object's work, per side (elites.rs): w<side><rank>,<lvl>.
 		let el = o.get("elites");
@@ -472,6 +506,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("how").truthy() {
 		parts.push(format!("h{}", esc(&rec.get("how"))));
 	}
+	// The facts about taking it, shown on its accept (merge.rs `public_how_accept`, #4898): q<text>. An older reader
+	// skips it (no objective kind or quest field is q; d is `direct` below, b `byLetter`).
+	if rec.get("howAccept").truthy() {
+		parts.push(format!("q{}", esc(&rec.get("howAccept"))));
+	}
 	// Handed in at one talk, never in the log (#2686: Bloodpetal Sprouts): `d`. An older reader skips it (no objective
 	// kind is d).
 	if rec.get("direct").truthy() {
@@ -483,7 +522,88 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rot.truthy() {
 		parts.push(format!("v{}", esc(&rot)));
 	}
+	// No recording has shown it on Forever yet (quests.json `unseen`: the Nightmare Incursion missions): `n`. An older
+	// reader skips it (no objective kind is n).
+	if rec.get("unseen").truthy() {
+		parts.push("n".into());
+	}
+	// The item that calls its ender up wherever it is used (merge.rs, quests.json `endItem`: Talvash's Phial of
+	// Scrying for Find the Gems, #5239): E<item> (not `b`, byLetter's). An older reader skips it (no objective kind is E).
+	if rec.get("endItem").num() > 0.0 {
+		parts.push(format!("E{}", num(&rec.get("endItem"))?));
+	}
+	// Done before something wears off (merge.rs `public_timed`: Mother's Milk's poison): `w`. An older reader skips it
+	// (no objective kind is w).
+	if rec.get("timed").truthy() {
+		parts.push("w".into());
+	}
+	// Offered only once a letter has come, after a visit to a capital city (quests.json `byLetter`: Fool Me Twice,
+	// #5228): `b`. An older reader skips it (no objective kind is b).
+	if rec.get("byLetter").truthy() {
+		parts.push("b".into());
+	}
+	// Offered again once handed in (quests.json `repeatable`: A Broken Trap): `y`. An older reader skips it (no objective
+	// kind is y).
+	if rec.get("repeatable").truthy() {
+		parts.push("y".into());
+	}
+	// The instance whose first visit opens its offer (merge.rs `public_enter_first`, #5278: A Reliquary of Purity after a
+	// Dire Maul visit): V<instance map id>. Upper case: an older reader skips it (no objective kind is upper case).
+	if rec.get("enterFirst").num() > 0.0 {
+		parts.push(format!("V{}", num(&rec.get("enterFirst"))?));
+	}
+	// What it needs in the bags that it does not give (merge.rs `public_bring`, #5218: Fire Plume Forged's 2 Thorium
+	// Bars): B<item>,<count>,<item>,<count>... Upper case, as above.
+	let bring = rec.get("bring").items();
+	if !bring.is_empty() {
+		let mut v = Vec::new();
+		for b in bring.iter() {
+			v.push(num(&b.get("item"))?);
+			v.push(num(&b.get("count"))?);
+		}
+		parts.push(format!("B{}", v.join(",")));
+	}
+	// What kind of quest it is (questlog.rs): K<code>, none for solo. Upper case, as every field below: an older reader
+	// skips them (no objective kind is upper case).
+	if let Some(code) = rec.get("kind").as_str().and_then(kind_code) {
+		parts.push(format!("K{code}"));
+	}
+	// Where the quest log files it: Z<AreaTable id>,<uiMap>, the map empty when the area lies on none (an instance).
+	if rec.get("logArea").num() > 0.0 {
+		parts.push(format!("Z{},{}", num(&rec.get("logArea"))?, num(&rec.get("logZone"))?));
+	}
+	// Established players were offered it on Forever (data/recorded/seen.json): `S`.
+	if rec.get("seen").truthy() {
+		parts.push("S".into());
+	}
+	// What it pays (Forever's web quest lists): M<copper>, and R<faction>,<amount>,... (`R` alone: no reputation).
+	// Each absent when unknown.
+	if !rec.get("money").is_nullish() {
+		parts.push(format!("M{}", num(&rec.get("money"))?));
+	}
+	if rec.get("rep").is_arr() {
+		let mut r = Vec::new();
+		for p in rec.get("rep").items() {
+			r.push(format!("{},{}", num(&p.at(0))?, num(&p.at(1))?));
+		}
+		parts.push(format!("R{}", r.join(",")));
+	}
 	Ok(parts.join(";"))
+}
+
+/// A quest kind's pack code (Codex.lua `QUEST_KIND`); None for solo, which has no field.
+fn kind_code(kind: &str) -> Option<char> {
+	Some(match kind {
+		"class" => 'c',
+		"profession" => 'p',
+		"dungeon" => 'd',
+		"raid" => 'r',
+		"group-elite" => 'g',
+		"pvp" => 'v',
+		"event" => 'e',
+		"repeatable" => 'y',
+		_ => return None,
+	})
 }
 
 fn boss_ref(b: &V) -> Result<String, String> {
@@ -808,6 +928,20 @@ pub fn emit_pack(codex: &PackCodex, version: &str, build: &V, extra_files: &[(St
 	if !profession_entries.is_empty() {
 		emit_group("profession", &profession_entries, "Professions", &mut out, &mut order);
 	}
+	// Exact recipe teachers, separate from profession ranks so older packs remain readable.
+	let mut recipe_trainers: Vec<Entry> = Vec::new();
+	for (_, p) in oentries(codex.professions) {
+		for (spell, sides) in oentries(&p.get("recipeTrainers")) {
+			let mut ids: Vec<f64> = ["Alliance", "Horde"].iter().flat_map(|side| sides.get(side).items()).map(|id| id.num()).collect();
+			ids.sort_by(|a, b| by_num(*a, *b));
+			ids.dedup();
+			recipe_trainers.push((spell.to_string(), V::str(&ids.iter().map(|id| num_str(*id)).collect::<Vec<_>>().join(",")), None, String::new()));
+		}
+	}
+	recipe_trainers.sort_by(|a, b| by_num(str_to_num(&a.0), str_to_num(&b.0)));
+	if !recipe_trainers.is_empty() {
+		emit_group("recipeTrainer", &recipe_trainers, "RecipeTrainers", &mut out, &mut order);
+	}
 	let obj_ids = sorted_ids(objects);
 	let obj_entries = |treasure: bool| -> Result<Vec<Entry>, String> {
 		let mut v = Vec::new();
@@ -979,6 +1113,12 @@ mod tests {
 	}
 
 	#[test]
+	fn a_spawn_point_moved_onto_a_spawn_keeps_its_hundredths_and_a_cluster_s_packs_as_before_4752() {
+		let spawns = forge_guide::js::parse_json(r#"[{ "map": 2548, "x": 26.97, "y": 34.68, "f": null, "z": 181.6 }, { "map": 2548, "x": 26.6, "y": 34.3, "f": null }]"#).unwrap();
+		assert_eq!(encode_spawns(&spawns).unwrap(), vec!["2548,,269.7,346.8,266,343".to_string(), "z181.6,".to_string()]);
+	}
+
+	#[test]
 	fn a_quest_record_ends_with_the_profession_it_needs_1913() {
 		let line = |extra: &str| {
 			let rec = forge_guide::js::parse_json(&format!(
@@ -1017,6 +1157,8 @@ mod tests {
 		};
 		assert!(line(r#", "direct": true"#).ends_with(";x5300;d"), "Bloodpetal Sprouts: handed in at one talk");
 		assert!(line("").ends_with(";x5300"), "taken into the log: no field");
+		assert!(line(r#", "endItem": 7667"#).ends_with(";x5300;E7667"), "an ender an item calls up (#5239)");
+		assert!(line(r#", "endItem": 7667, "byLetter": true"#).ends_with(";x5300;E7667;b"), "beside byLetter's `b`");
 	}
 
 	#[test]
@@ -1031,6 +1173,7 @@ mod tests {
 		assert_eq!(npc(""), "60;;AH;;;;");
 		assert_eq!(npc(r#", "ghostOnly": true"#), "60;;AH;g;;;", "Franclorn Forgewright: seen only by the dead");
 		assert_eq!(npc(r#", "vendorAfter": 7003"#), "60;;AH;;;;;v7003", "Zorbin Fandazzle sells after Zapped Giants");
+		assert_eq!(npc(r#", "rareSpawn": true"#), "60;;AH;s;;;", "#4388: Pexmit, a rare spawn both sides deal with");
 	}
 
 	#[test]
@@ -1040,5 +1183,64 @@ mod tests {
 		)
 		.unwrap();
 		assert!(encode_quest(&rec).unwrap().ends_with(";vpix-weekly"), "{}", encode_quest(&rec).unwrap());
+	}
+
+	#[test]
+	fn an_event_objective_carries_its_use_and_what_it_spends_4270() {
+		let rec = forge_guide::js::parse_json(
+			r#"{ "id": 96018, "level": 43, "minLevel": 35, "faction": null, "races": null, "classes": null, "zone": 2652, "start": { "npc": [253471], "object": [], "item": [] }, "end": { "npc": [253471], "object": [] }, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": [{ "type": "event", "id": null, "count": 1, "text": "Western pylon repaired", "map": 2652, "x": 44, "y": 35.6, "f": "l", "useItem": 271882, "reagent": { "item": 255667, "count": 4, "npc": 264149 } }] }"#,
+		)
+		.unwrap();
+		let line = encode_quest(&rec).unwrap();
+		assert!(line.ends_with(";e,1,Western pylon repaired;p2652,440,356,l;a271882;j255667,4,264149"), "{line}");
+	}
+
+	#[test]
+	fn a_quest_no_recording_has_shown_carries_n() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 81786, "level": 52, "minLevel": 47, "faction": null, "races": null, "classes": null, "zone": 1425, "start": {{ "npc": [221479], "object": [], "item": [] }}, "end": {{ "npc": [221479], "object": [] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "unseen": true"#)).unwrap().ends_with(";n"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "n"));
+	}
+
+	#[test]
+	fn a_quest_done_before_something_wears_off_carries_w() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 4866, "level": 60, "minLevel": 55, "faction": null, "races": null, "classes": null, "zone": 1428, "start": {{ "npc": [9563], "object": [], "item": [] }}, "end": {{ "npc": [9563], "object": [] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "timed": true"#)).unwrap().ends_with(";w"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "w"));
+	}
+
+	#[test]
+	fn a_repeatable_quest_carries_y() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 1193, "level": 60, "minLevel": 56, "faction": null, "races": null, "classes": null, "zone": 2557, "start": {{ "npc": [], "object": [179485], "item": [] }}, "end": {{ "npc": [], "object": [179485] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "repeatable": true"#)).unwrap().ends_with(";y"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "y"));
+	}
+
+	// #5228: Fahrad offers Fool Me Twice only once a letter has come, after a visit to a capital city.
+	#[test]
+	fn a_quest_offered_after_a_letter_carries_b_5228() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 80526, "level": 50, "minLevel": 45, "faction": null, "races": null, "classes": 8, "zone": 36, "start": {{ "npc": [6707], "object": [], "item": [] }}, "end": {{ "npc": [6707], "object": [] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "byLetter": true"#)).unwrap().ends_with(";b"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "b"));
 	}
 }
