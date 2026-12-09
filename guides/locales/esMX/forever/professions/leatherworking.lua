@@ -153,7 +153,7 @@ return {
 
 	-- Step 33: Buy 40 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 40 {item:2321}"] = "",
+	["Buy 40 {item:2321}"] = "Compra 40 {item:2321}",
 
 	-- Step 35: Learn Dark Leather Belt
 	-- {spell:3766} Dark Leather Belt

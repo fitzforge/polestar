@@ -138,7 +138,7 @@ return {
 	-- Step 28: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 32 {item:2321}"] = "",
-	["For the crafts to 100."] = "",
+	["For the crafts to 100."] = "Para las fabricaciones hasta 100.",
 
 	-- Step 29: Get 66 Wool Cloth
 	-- {item:2592} Wool Cloth

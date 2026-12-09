@@ -71,7 +71,7 @@ return {
 	-- Step 15: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 32 {item:2321}"] = "",
-	["For the crafts to 100."] = "",
+	["For the crafts to 100."] = "Para las fabricaciones hasta 100.",
 
 	-- Step 16: Learn Woolen Cape
 	["Taught at 55, earlier in the guide."] = "Se aprende a 55, antes en esta guía.",

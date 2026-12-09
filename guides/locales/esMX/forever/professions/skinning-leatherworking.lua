@@ -204,7 +204,7 @@ return {
 
 	-- Step 46: Buy 40 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 40 {item:2321}"] = "",
+	["Buy 40 {item:2321}"] = "Compra 40 {item:2321}",
 
 	-- Step 48: Get 20 Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
