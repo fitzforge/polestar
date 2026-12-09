@@ -130,6 +130,20 @@ for (const c of CASES) {
 	});
 }
 
+// Fitz (#5818): The Swarm Grows pointed its Silithid Invader goal inside the Rustmaul hive. The arrow belongs at the
+// entrance Fitz checked in game, from which the step's tip tells players to pull the Invaders one at a time.
+test("forever/horde/30-40/02-thousand-needles.guide: Fitz's report: the Invader arrow points at the Rustmaul hive entrance (#5818)", { skip }, () => {
+	const goals = compiled('forever/horde/30-40/02-thousand-needles.guide').steps.flatMap((step) => step.goals.map((goal) => ({ step, goal })));
+	const found = goals.find(({ goal }) => goal.t === 'kill' && goal.quest === 1147 && goal.npc === 4131);
+	assert.ok(found, 'the Silithid Invader goal is in the guide');
+	assert.deepEqual(
+		{ map: found.goal.map, x: found.goal.x, y: found.goal.y },
+		{ map: 1441, x: 66.22, y: 86.18 },
+		'the goal is the hive entrance Fitz checked in game',
+	);
+	assert.match(found.step.note || '', /pull the Invaders .* one at a time from the cave mouth/);
+});
+
 // Goals underground where the walking maps do join the cave or mine: the goal carries its floor's height, so the
 // arrow's walk goes in through the mouth instead of ending on the hill over the target (heights.js: an objective's
 // object or creature, or the objects its item comes out of; a collect's sources; a goto leading to a goal with one).

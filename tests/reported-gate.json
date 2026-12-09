@@ -2088,6 +2088,9 @@
 		"3996": { "tests": [
 			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
 		] },
+		"5818": { "tests": [
+			{ "node": "tests/guides-caves.test.js", "test": "forever/horde/30-40/02-thousand-needles.guide: Fitz's report: the Invader arrow points at the Rustmaul hive entrance (#5818)" }
+		] },
 		"5061": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/free-mode.rs", "test": "the_zone_hint_leaves_out_quests_never_seen_on_forever_5061" }
 		] },
