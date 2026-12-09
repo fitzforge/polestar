@@ -276,6 +276,7 @@ pub fn cache_quest(q: &wdb::Quest, build: u32, quest_xp: Option<&QuestXp>) -> Eg
 		xp_multiplier: Some(mult),
 		xp: base.map(|b| round_quest_xp(b * mult)),
 		xp_observed: None,
+		instance: crate::players::INSTANCE_QUEST_INFO.contains(&f64::from(q.quest_info_id)),
 		next: pos(q.reward_next_quest),
 		start_item: pos(q.start_item),
 		races: Some((q.allowable_races as u64).to_string()),

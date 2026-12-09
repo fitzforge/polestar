@@ -14,6 +14,8 @@ pub const EG_COMMIT: &str = "164bd1e2d89579ada4ee5e2de7e5fd4db684a9f1";
 pub const EG_CREDIT: &str = "EG Link output: World of Warcraft: Forever (https://github.com/JIVESCORP/eg-link-output-wowf), data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); reduced to quest facts for Polestar.";
 /// The products read: the beta first, the live game second (at one build number the live record wins).
 pub const EG_PRODUCTS: [&str; 2] = ["wow_classic_beta", "wowf"];
+/// The datasets read. `quest_prerequisites` is not: a prerequisite list seen by players can show that a
+/// quest needs no other, but not what it needs, so it may only ever rule one out.
 pub const DATASETS: [&str; 5] = ["quests.enUS", "quest_scan", "turn_ins", "npcs", "loot"];
 const MAX_LEVEL: f64 = 60.0;
 
@@ -126,6 +128,9 @@ pub struct EgQuest {
 	pub xp_multiplier: Option<f64>,
 	pub xp: Option<f64>,
 	pub xp_observed: Option<f64>,
+	/// A dungeon or raid quest (QuestInfo 81 or 62): its `xp` carries the instance's XP multiplier, which
+	/// the KB takes only where observed turn-ins agree ([`INSTANCE_QUEST_INFO`]).
+	pub instance: bool,
 	pub next: Option<f64>,
 	pub start_item: Option<f64>,
 	pub races: Option<String>,
@@ -134,6 +139,9 @@ pub struct EgQuest {
 	pub start: Ends,
 	pub end: Ends,
 }
+
+/// The QuestInfo ids of dungeon (81) and raid (62) quests.
+pub const INSTANCE_QUEST_INFO: [f64; 2] = [81.0, 62.0];
 
 pub struct Eg {
 	pub commit: String,
@@ -319,6 +327,7 @@ pub fn load_eg(sources: &Path, quest_xp: Option<&QuestXp>, log: &dyn Fn(&str)) -
 			xp_multiplier: xm,
 			xp: base.map(|b| round_quest_xp(b * xm.unwrap_or(1.0))),
 			xp_observed: observed.get(id).and_then(mode),
+			instance: num(rec.get("questInfoId")).is_some_and(|i| INSTANCE_QUEST_INFO.contains(&i)),
 			next: tf("nextQuestId"),
 			start_item: tf("startItemId"),
 			races: rec.get("raceMask").filter(|v| truthy(v)).and_then(|v| v.as_str()).map(|h| u128::from_str_radix(h, 16).map(|x| x.to_string()).unwrap_or_default()),
@@ -583,7 +592,7 @@ mod tests {
 				("wow_classic_beta/1.60.1.70200/npcs.json", r#"{"npcs":{"100":{"offers":{"2":1}}}}"#),
 				("wowf/1.60.1.70200/quests.enUS.json", r#"{"quests":{"2":{"level":12}}}"#),
 				("wowf/1.60.1.70200/npcs.json", r#"{"npcs":{"200":{"offers":{"2":1},"takes":{"2":1}}}}"#),
-				("wowf/1.60.1.70300/quests.enUS.json", r#"{"quests":{"3":{"level":20}}}"#),
+				("wowf/1.60.1.70300/quests.enUS.json", r#"{"quests":{"3":{"level":20,"questInfoId":81}}}"#),
 				("wowf/1.60.1.70300/turn_ins.json", r#"{"quests":{"3":[{"xp":1400,"level":20}]}}"#),
 			],
 		);
@@ -592,6 +601,7 @@ mod tests {
 		assert_eq!((q(1).build, q(1).level), (Some(70100.0), Some(5.0)), "a quest only the beta's build A saw");
 		assert_eq!((q(2).build, q(2).level), (Some(70200.0), Some(12.0)), "the live record wins at one build");
 		assert_eq!((q(3).build, q(3).level, q(3).xp_observed), (Some(70300.0), Some(20.0), Some(1400.0)), "a quest only the live build C saw");
+		assert!(q(3).instance && !q(2).instance, "a dungeon quest (QuestInfo 81) is marked");
 		assert_eq!(q(2).start, vec![("npc".to_string(), 100.0), ("npc".to_string(), 200.0)]);
 		assert_eq!(q(2).end, vec![("npc".to_string(), 200.0)]);
 		let _ = std::fs::remove_dir_all(&root);

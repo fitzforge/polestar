@@ -766,7 +766,9 @@ fn add_cache_quests(out: &mut Alt, recs: &IndexMap<i64, EgQuest>, titles: Option
 		if r.min_level.is_some_and(|l| l > 0.0) {
 			add(out, id, "min_level", source, r.min_level.map(num_str), None);
 		}
-		if r.xp.is_some_and(|l| l > 0.0) {
+		// A dungeon or raid quest's XP carries the instance's multiplier, which the game may pay differently:
+		// held unless observed turn-ins paid the same.
+		if r.xp.is_some_and(|l| l > 0.0) && (!r.instance || r.xp_observed == r.xp) {
 			add(out, id, "xp", source, r.xp.map(num_str), Some(format!("difficulty {} x {}", o(r.xp_difficulty), o(r.xp_multiplier))));
 		}
 		if r.xp_observed.is_some_and(|l| l > 0.0) {
@@ -1482,6 +1484,9 @@ const PRIOR_WEIGHT: f64 = 2.0;
 const NPC_PRIOR_QUEST: f64 = 60.0;
 const NPC_PRIOR_OTHER: f64 = 30.0;
 const OBJECT_PRIOR: f64 = 100.0;
+/// The loot windows a players' drop rate needs before it fills a rate or adds a dropper: a few kills say
+/// little about a rate.
+const EG_MIN_WINDOWS: f64 = 10.0;
 
 fn or_arr(v: V) -> V {
 	if v.truthy() {
@@ -2424,9 +2429,15 @@ pub fn build_kb(inp: &KbInputs, log: &dyn Fn(&str)) -> Result<KbOut, String> {
 				} else {
 					OBJECT_PRIOR
 				};
-				for (&ent, &(pct, k, n)) in &kinds[ki] {
-					let rate = if n > 0.0 { math_round((1000.0 * (k + (PRIOR_WEIGHT * prior) / 100.0)) / (n + PRIOR_WEIGHT)) / 10.0 } else { pct };
+				for (&ent, &(_, k, n)) in &kinds[ki] {
 					let ek = ent.to_string();
+					// Only from enough loot windows, and never where the corrections add or remove this dropper:
+					// those are reviewed facts. A rate recorded or set already is never replaced (below).
+					if n < EG_MIN_WINDOWS || drop_corrected(&inp.corrections, &item_id.to_string(), kind, &ek) {
+						bump(&eg_report, "dropsHeld", 1.0);
+						continue;
+					}
+					let rate = math_round((1000.0 * (k + (PRIOR_WEIGHT * prior) / 100.0)) / (n + PRIOR_WEIGHT)) / 10.0;
 					if drops.has(&ek) {
 						if !drops.get(&ek).is_nullish() {
 							continue;
@@ -2434,11 +2445,7 @@ pub fn build_kb(inp: &KbInputs, log: &dyn Fn(&str)) -> Result<KbOut, String> {
 						drops.set(&ek, rate);
 						kb.change("items", item_id as f64, &format!("drop {kind}"), V::Null, V::Num(rate), "eg");
 						bump(&eg_report, "ratesFilled", 1.0);
-					} else if it.get("questItem").truthy()
-						&& has_spawn(if *kind == "npc" { npcs } else { objects }, &ek)
-						&& rate >= 1.0
-						&& !drop_removed(&inp.corrections, &item_id.to_string(), kind, &ek)
-					{
+					} else if it.get("questItem").truthy() && has_spawn(if *kind == "npc" { npcs } else { objects }, &ek) && rate >= 1.0 {
 						let recs = drops.as_obj().unwrap().spread();
 						recs.set(&ek, rate);
 						it.get("drops").set(kind, sorted_keys(&recs));
@@ -2689,6 +2696,13 @@ fn tdb_rate_fills_unrated(item: &V, row: &V) -> bool {
 /// 176344 for the Lorgalis Manuscript, whose only container is in Blackfathom Deeps).
 fn drop_removed(corrections: &V, item: &str, kind: &str, source: &str) -> bool {
 	corrections.get("items").get(item).get("removeDrops").get(kind).items().iter().any(|x| x.to_js_string() == source)
+}
+
+/// Whether the corrections name `source` (of `kind`) as a dropper of item `item`, adding it (`addDrops`) or
+/// removing it (`removeDrops`): a reviewed fact players' loot never overrides.
+fn drop_corrected(corrections: &V, item: &str, kind: &str, source: &str) -> bool {
+	let ci = corrections.get("items").get(item);
+	["addDrops", "removeDrops"].iter().any(|k| ci.get(k).get(kind).items().iter().any(|x| x.to_js_string() == source))
 }
 
 /// The quest's time limit from its TDB row: the server's `TimeAllowed` (`time`, whole seconds once the
@@ -4032,6 +4046,30 @@ mod tests {
 
 	fn fact_of(alt: &Alt, key: &str, field: &str, source: &str) -> Option<String> {
 		alt.facts.get(key)?.iter().find(|f| f.field == field && f.source == source).map(|f| f.value.to_js_string())
+	}
+
+	#[test]
+	fn a_dungeon_quests_xp_from_the_players_caches_waits_for_observed_turn_ins_that_agree() {
+		let quests = parse_json(r#"{"1486": {"id": 1486}, "1487": {"id": 1487}, "1488": {"id": 1488}}"#).unwrap().as_obj().unwrap().clone();
+		let rec = |instance: bool, observed: Option<f64>| EgQuest {
+			build: Some(70888.0),
+			level: Some(17.0),
+			xp_difficulty: Some(6.0),
+			xp_multiplier: Some(1.95),
+			xp: Some(1700.0),
+			xp_observed: observed,
+			instance,
+			..Default::default()
+		};
+		let mut eg = Eg { commit: "164bd1e2d89579ada4ee5e2de7e5fd4db684a9f1".into(), quests: IndexMap::new(), drops: IndexMap::new() };
+		eg.quests.insert(1486, rec(true, Some(875.0)));
+		eg.quests.insert(1487, rec(true, Some(1700.0)));
+		eg.quests.insert(1488, rec(false, None));
+		let alt = add_extra_facts(None, Some(&eg), None, None, &quests);
+		let xp = |id: i64, source: &str| fact_of(&alt, &format!("quest:{id}"), "xp", source);
+		assert_eq!((xp(1486, "eg"), xp(1486, "eg.observed").as_deref()), (None, Some("875")), "turn-ins paid less: the record's XP is held");
+		assert_eq!((xp(1487, "eg").as_deref(), xp(1487, "eg.observed").as_deref()), (Some("1700"), Some("1700")), "turn-ins agree");
+		assert_eq!(xp(1488, "eg").as_deref(), Some("1700"), "an open-world quest's XP is taken as before");
 	}
 
 	#[test]
