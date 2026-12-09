@@ -1569,11 +1569,12 @@ local function whyOff(c)
 	return nil
 end
 
--- Where a setting lives: "Page · Tab · Section" (a search result's tooltip).
+-- Where a setting lives: "Page · Tab · Section" (a search result's tooltip;
+-- a section named as its tab once, as search titles it).
 local function pathOf(c)
 	local parts = { c.page and c.page.name or nil }
 	if c.tab and c.tab ~= "" then parts[#parts + 1] = c.tab end
-	if c.section and c.section ~= "" then parts[#parts + 1] = c.section end
+	if c.section and c.section ~= "" and c.section ~= c.tab then parts[#parts + 1] = c.section end
 	return table.concat(parts, "  \194\183  ")
 end
 

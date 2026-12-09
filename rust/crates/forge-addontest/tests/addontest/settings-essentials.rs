@@ -160,7 +160,7 @@ fn a_reference_writes_its_home_setting_shows_where_it_lives_and_search_finds_onl
 	assert_eq!(out["cog"], false, "no cog on Essentials");
 	assert_eq!(out["tipHelp"], true, "the home's help is the tooltip");
 	let where_ = out["tipWhere"].as_str().unwrap();
-	assert!(where_.starts_with("Guide window  \u{b7}  Window  \u{b7}  "), "the tooltip says where it lives: {where_}");
+	assert_eq!(where_, "Guide window  \u{b7}  Window", "the tooltip says where it lives (its Window section named once): {where_}");
 	let found = out["found"].as_array().unwrap();
 	assert_eq!(found.len(), 1, "search lists the home row alone: {found:?}");
 	assert_eq!(found[0], where_, "under the home's own place");
