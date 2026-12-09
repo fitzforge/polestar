@@ -4416,16 +4416,18 @@ change hides them:
   dark warm ground (no rock, no streaks, and a clean translucent dark sidebar
   without marble, `flatInset`), Blizzard the rock with its top streaks and
   marble insets;
-- the guide window and the toasts (`psLight`): Forever floats frameless over
-  the world like the client's Quest Tracker (no opaque ground or outer border,
-  outlined text, `kit.frameless`), with the primary double-rod header
+- the guide window and the toasts (`psLight`): Forever wears the client's
+  Quest Tracker parts, the primary double-rod header
   (`UI-QuestTracker-Primary-Objective-Header`, `Theme.KitNav`) behind the
   navigator and bare gold icons (`kit.bareIcons`), the single-rod subheader
   (`headerSub`) and gold title (`goldHeader`) on the focus row, clean gold tab
   labels over `Options_HorizontalDivider` (`flushBare`, `flushPlain`), and
-  unboxed floating goal rows (`rowLit = false`); its toasts (`psLight`) and
-  standalone docked cards keep a translucent dark warm ground inside the micro
-  menu box's bronze line; Blizzard's own
+  unboxed goal rows (`rowLit = false`); the guide window, its toasts
+  (`psLight`) and standalone docked cards wear a translucent dark warm ground
+  at the window's opacity inside `UI-Frame-Inner`'s thin bronze line, and in
+  the Transparent style the guide window floats frameless over the world
+  like the Quest Tracker (no ground, border or headers, outlined text, as
+  every look's transparent window); Blizzard's own
   damage meter, apart from Forever's look (its window's ground cut at its
   slices with no other fill, its flat charcoal header over the tab strip and
   navigator, `kit.headerFill`, grey hairlines, its selected row flat grey,
