@@ -1103,9 +1103,19 @@ test("Mateojr007's report: library books are given by the librarian or Oran Snak
 	const rows = (table) => fs.readFileSync(path.join(PUBLIC_DIR, '..', 'data', `${table}.jsonl`), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 	const givers = new Set([211022, 211033, 5497, 7825]); // Owen Thadd, Garion Wendell, Jennea Cannon, Oran Snakewrithe
 	const starts = rows('quest_start');
-	const books = [...new Set(starts.filter((r) => r.kind === 'npc' && givers.has(r.id)).map((r) => r.quest))]
-		.filter((q) => starts.some((r) => r.quest === q && r.kind === 'object'));
-	assert.ok(books.includes(81949), 'Legends of the Tidesages is one of them');
+	// The 2026.12.1 published database already contains the corrected starts.
+	// Keep the 40 books fixed in #4593 under test and include any new mixed giver.
+	const reportedBooks = [
+		78124, 78127, 78142, 78143, 78145, 78146, 78147, 78148, 78149,
+		79091, 79092, 79093, 79094, 79095, 79096, 79097, 79535, 79947,
+		79948, 79949, 79950, 79951, 79952, 79953, 81947, 81949, 81951,
+		81952, 81953, 81954, 81955, 81956, 84395, 84396, 84397, 84398,
+		84399, 84400, 84401, 84402,
+	];
+	const mixedGivers = starts.filter((r) => r.kind === 'npc' && givers.has(r.id))
+		.filter((r) => starts.some((s) => s.quest === r.quest && s.kind === 'object'))
+		.map((r) => r.quest);
+	const books = [...new Set([...reportedBooks, ...mixedGivers])];
 	for (const q of books) {
 		const npc = starts.filter((r) => r.quest === q && r.kind === 'npc').map((r) => r.id);
 		assert.deepEqual(corrections.quests[q] && corrections.quests[q].set.start, { npc, object: [], item: [] }, `${q} in the corrections`);
