@@ -34,25 +34,25 @@ local row, count = nil, 0
 for _, it in ipairs(got or {}) do
 	if it.icon == "icon-turnin" then row, count = it, count + 1 end
 end
-assert(count == 1, "the grouped menu has exactly one matching action")
+assert(count <= 1, "the grouped menu has at most one matching action")
 if row and not row.disabled then row.onClick() end
 emit({ text = row and row.text or false, disabled = row and row.disabled or false, guided = guided or false })`;
 
-test('all ready quests: one counted row opens the shared hand-in guide without building a carried list; none, it says so', () => {
+test('all ready quests: one counted row opens the shared hand-in guide without building a carried list; none, no row', () => {
 	const run = (list) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(`
 		Polestar.Handins.Ready = function() return ${list} end
 		Polestar.RoutePlan.Carried = function() error("opening the menu must not build recipient rows") end
 		Polestar.UI.GuideCarried = function() guided = "carried/log"; return "lookup/carried/log" end`) }).emitted[0];
 	assert.deepEqual(run('{ 1, 2 }'), { text: 'Hand in finished quests (2)', disabled: false, guided: 'carried/log' });
-	assert.deepEqual(run('{}'), { text: 'None to hand in', disabled: true, guided: false });
+	assert.deepEqual(run('{}'), { text: false, disabled: false, guided: false });
 });
 
-test('the quest log cleanup row is always there: with quests it opens the Quest room; none or no plan, it says the log is clean', () => {
+test('the quest log cleanup row: with quests it opens the Quest room; none or no plan, no row', () => {
 	const run = (list) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(`
 		Polestar.RoutePlan.Unneeded = function() return ${list} end`).replace('it.icon == "icon-turnin"', 'it.icon == "cross"') }).emitted[0];
 	assert.equal(run('{ { quest = 1 } }').text, 'Clean up quest log (1)');
-	assert.deepEqual(run('{}'), { text: 'Quest log is clean', disabled: true, guided: false });
-	assert.deepEqual(run('nil'), { text: 'Quest log is clean', disabled: true, guided: false });
+	assert.deepEqual(run('{}'), { text: false, disabled: false, guided: false });
+	assert.deepEqual(run('nil'), { text: false, disabled: false, guided: false });
 });
 
 test('no hand-in row in the guide window: two finished quests in the log, none in the step, and no line says so; the menu still offers them', () => {

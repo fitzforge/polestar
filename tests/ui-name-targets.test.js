@@ -145,7 +145,7 @@ test('each enabled mob or item-source objective uses the shared target macro wit
 		emit({ enabled = Polestar.GetDefault("qol.guideNameTarget"), marking = Polestar.GetDefault("qol.markTarget"),
 			kill = kill and { name = kill.psName, kind = kill.psKind, macro = kill:GetAttribute("macrotext1"), type = kill:GetAttribute("type1") },
 			collect = collect and { name = collect.psName, kind = collect.psKind, macro = collect:GetAttribute("macrotext1") },
-			expected = Polestar.QoL.Buttons.TargetMacro({ "Kobold Vermin" }, 1, Polestar.QoL.Buttons.MarkLine("mob")),
+			expected = Polestar.QoL.Buttons.TargetMacro({ "Kobold Vermin" }, 1, Polestar.QoL.Buttons.MarkLine("mob"), nil, nil, "kill"),
 			header = targetFor(GF.parts.person) ~= nil })`);
 	assert.equal(out.enabled, false);
 	assert.equal(out.marking, true);
@@ -505,6 +505,45 @@ test('objective clicks retain row navigation and the quest right-click menu', ()
 	assert.equal(out.wholeRow, true);
 });
 
+test('a kill of an NPC friendly to the character by its goal\'s mark keeps the plain lookup, also on a press', () => {
+	const [out] = run(`
+		Polestar.Compat.GetPlayerFaction = function() return "Horde" end
+		-- The press reads the target's name (Buttons.CycleIndex).
+		Polestar.Compat.Readable = function(v) return v end
+		local goal = uistub.guides[uistub.elwynn].steps[3].goals[3]
+		goal.subject, goal.npc, goal.quest, goal.npcFaction = "Lazy Peon", 10556, 5441, "H"
+		uistub.setGuide(uistub.elwynn, 3)
+		settle()
+		local button = assert(targetFor(rowFor("Lazy Peon")), "missing mob overlay")
+		stub.qol.target = { name = "Lazy Peon", hostile = false }
+		stub.qol.ran = {}
+		stub.qol.mouseClick(button)
+		emit({ macro = button:GetAttribute("macrotext1"), ran = stub.qol.ran[1] and stub.qol.ran[1][2] or false })`);
+	assert.equal(out.macro, '/cleartarget [nocombat][dead]\n/targetexact Lazy Peon\n/cleartarget [dead]\n/tm [@target,harm,nodead] !8');
+	assert.equal(out.ran, '/targetexact Lazy Peon\n/cleartarget [dead]\n/tm [@target,harm,nodead] !8',
+		'a press on a living Lazy Peon moves on without the retry');
+});
+
+test('a kill overlay of the other side\'s NPC keeps the retry, and the Codex is never asked', () => {
+	const [out] = run(`
+		Polestar.Set("lookup.enabled", true)
+		Polestar.Compat.GetPlayerFaction = function() return "Alliance" end
+		local asked = 0
+		Polestar.Codex = {
+			IsLoaded = function() return false end,
+			Load = function() asked = asked + 1; return false end,
+			Npc = function() asked = asked + 1 end,
+		}
+		local goal = uistub.guides[uistub.elwynn].steps[3].goals[3]
+		goal.subject, goal.npc, goal.quest, goal.npcFaction = "Lazy Peon", 10556, 5441, "H"
+		uistub.setGuide(uistub.elwynn, 3)
+		settle()
+		local button = assert(targetFor(rowFor("Lazy Peon")), "missing mob overlay")
+		emit({ macro = button:GetAttribute("macrotext1"), asked = asked })`);
+	assert.equal(out.macro, '/cleartarget [nocombat][dead]\n/targetexact Lazy Peon\n/targetexact [noharm] Lazy Peon\n/cleartarget [dead][noharm]\n/tm [@target,harm,nodead] !8');
+	assert.equal(out.asked, 0);
+});
+
 test('an objective overlay runs its macro once per mouse click, on the release, at either key-down setting', () => {
 	const [out] = run(`
 		uistub.setGuide(uistub.elwynn, 3)
@@ -759,10 +798,10 @@ test('a While you\'re here row targets its NPC or mob, then points the arrow the
 		end
 		shown[1].quest = 12
 		postClick(mob, "MiddleButton", false)
-		-- A row the window clips (kept on the screen) gets no overlay.
-		local body = GF.parts.body
+		-- A row the window clips (kept on the screen, or past the height cap: the body's area) gets no overlay.
+		local area = GF.parts.view
 		local bottom = row:GetBottom()
-		body.GetBottom = function() return bottom + 1 end
+		area.GetBottom = function() return bottom + 1 end
 		NT.Refresh()
 		emit({ first = first, calls = calls, mob = seen, close = close, middle = shownQuest, clipped = targetFor(row) ~= nil })`);
 	assert.equal(out.first?.name, 'Demar Brant');

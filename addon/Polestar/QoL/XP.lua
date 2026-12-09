@@ -367,23 +367,39 @@ function XP.Summary(st)
 	return table.concat(parts, " · ")
 end
 
-ns.RegisterCommand("xp", function()
+-- /polestar xp: the summary, the session and the newest SPLITS_SHOWN levels;
+-- /polestar xp all: every saved level and their sum.
+local SPLITS_SHOWN = 5
+
+ns.RegisterCommand("xp", function(arg)
 	local st = QoL.GetXPStats()
 	if not st then
 		ns.Print(L["The XP tracker is off (Settings > Quality of Life > Leveling)."])
 		return
 	end
+	local all = (arg or ""):lower() == "all"
 	ns.Print(XP.Summary(st))
 	ns.Print(format(L["Session: %s XP in %s (%s XP/h), %s, %s"], short(st.sessionXP),
 		QoL.Duration(st.sessionSeconds), short(st.sessionRate), kills(st.sessionKills), quests(st.sessionQuests)))
-	local shown = 0
+	local shown, more, seconds, nKills, nQuests = 0, 0, 0, 0, 0
 	for lvl = st.level - 1, 1, -1 do
 		local sp = st.splits[lvl]
 		if sp then
-			ns.Print(format(L["Level %d: %s, %s, %s%s"], lvl, QoL.Duration(sp.seconds), kills(sp.kills), quests(sp.quests),
-				sp.partial and L[" (partial)"] or ""))
-			shown = shown + 1
-			if shown >= 5 then break end
+			if all or shown < SPLITS_SHOWN then
+				ns.Print(format(L["Level %d: %s, %s, %s%s"], lvl, QoL.Duration(sp.seconds), kills(sp.kills), quests(sp.quests),
+					sp.partial and L[" (partial)"] or ""))
+				shown = shown + 1
+				seconds, nKills, nQuests = seconds + (sp.seconds or 0), nKills + (sp.kills or 0), nQuests + (sp.quests or 0)
+			else
+				more = more + 1
+			end
 		end
+	end
+	if more > 0 then
+		ns.Print(format(more == 1 and L["1 earlier level saved: /polestar xp all"] or L["%d earlier levels saved: /polestar xp all"], more))
+	elseif all and shown == 0 then
+		ns.Print(L["No finished level saved yet: each level is saved when you reach the next."])
+	elseif all and shown > 1 then
+		ns.Print(format(L["%d levels: %s, %s, %s"], shown, QoL.Duration(seconds), kills(nKills), quests(nQuests)))
 	end
 end, L["XP per hour, time to level and level splits"], true)

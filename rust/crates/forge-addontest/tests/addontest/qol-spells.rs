@@ -103,6 +103,28 @@ fn a_ding_with_three_new_spells_tells_those_three_with_their_cost() {
 }
 
 #[test]
+fn a_higher_rank_of_a_talent_spell_waits_for_the_talent_however_many_ranks_up() {
+	// Binding Heal: rank 1 is the talent (401937), ranks 2 to 4 the trainer's at 32, 38 and 44 (#4700).
+	let out = run_qol(
+		r#"
+		Polestar.QoL.SetClassSpells({ PRIEST = "32=1240770:100:2:401937;38=1240771:100:3:1240770;44=1240772:100:4:1240771" })
+		levelUp(38)
+		emit(#cards)
+		KNOWN[401937] = true
+		cards = {}
+		levelUp(38)
+		emit(ids(cards[1] and cards[1].spells))
+		KNOWN[1240770] = true
+		cards = {}
+		levelUp(38)
+		emit(ids(cards[1] and cards[1].spells))"#,
+	);
+	assert_eq!(out[0], 0, "no talent: rank 3 is not offered");
+	assert_eq!(out[1], json!([1240771]), "talent known, rank 2 not trained yet: rank 3 counts");
+	assert_eq!(out[2], json!([1240771]), "rank 2 known: rank 3");
+}
+
+#[test]
 fn a_level_with_nothing_new_shows_no_card_and_a_rank_after_a_missed_one_still_counts() {
 	let out = run_qol(
 		r#"
@@ -401,7 +423,7 @@ local function card()
 	return { shown = on, kind = m and m.kind or nil, title = on and f.Title:GetText() or nil, giver = on and f.Giver:IsShown() and f.Giver:GetText() or nil,
 		route = on and f.Route:IsShown() and f.Route:GetText() or nil, icons = icons, more = on and f.SpellMore:IsShown() and f.SpellMore:GetText() or nil,
 		act = on and f.Act:IsShown() and (f.Act.Label and f.Act.Label:GetText() or f.Act:GetText()) or nil,
-		buttons = on and (f.Act:IsShown() or f.Open:IsShown() or f.ShowMe:IsShown()) or false,
+		buttons = on and f.Act:IsShown() or false,
 		laterFirst = on and select(2, f.Later:GetPoint(1)) == f or false }
 end
 local function lastCall(name)
@@ -598,4 +620,127 @@ fn a_spell_tooltip_sits_beside_the_card_never_over_its_lines() {
 	);
 	assert_eq!(out[0], json!({ "point": "TOPLEFT", "rel": true, "relPoint": "TOPRIGHT", "side": "right" }));
 	assert_eq!(out[1], json!({ "point": "TOPRIGHT", "rel": true, "relPoint": "TOPLEFT", "side": "left" }));
+}
+
+// ---------------------------------------------------------------------------
+// Section 3: Class trainer panel (Spells.TrainerPlan + UI/TrainerPanel.lua)
+// ---------------------------------------------------------------------------
+
+#[test]
+fn trainer_plan_lists_visit_spells_next_visits_warning_and_riding_savings() {
+	let out = run_qol(
+		r#"
+		spell(591, "Smite", 2); spell(139, "Renew", 2); spell(586, "Fade", 1); spell(594, "Shadow Word: Pain", 2); spell(598, "Smite", 3)
+		-- Level 10 Priest with 15s (1500c): this visit costs 10s (1000c = 100+300+300+300), leaving 5s, which is 7s short of Level 14 (12s = 1200c).
+		local p = S.TrainerPlan(10, "PRIEST", 1500)
+		emit({
+			buy = ids(p.buy),
+			skip = ids(p.skip),
+			buyCost = p.buyCost,
+			afterBuy = p.afterBuy,
+			shortNow = p.shortNow,
+			nextLevel = p.nextVisit and p.nextVisit.level,
+			nextCost = p.nextVisit and p.nextVisit.cost,
+			shortNext = p.shortNext,
+			ridingLevel = p.riding and p.riding.level,
+			ridingCost = p.riding and p.riding.cost,
+		})
+		-- Skipping Shadow Word: Pain (594, 300c) and Fade (586, 300c) drops this visit to 400c, leaving 1100c (100c short of 1200c).
+		S.SetTrainerSkip(594, true)
+		S.SetTrainerSkip(586, true)
+		local p2 = S.TrainerPlan(10, "PRIEST", 1500)
+		emit({ buy = ids(p2.buy), skip = ids(p2.skip), buyCost = p2.buyCost, skipCost = p2.skipCost, shortNext = p2.shortNext })
+		-- Turning off riding savings removes the riding target.
+		Polestar.Set("qol.trainerSaveRiding", false)
+		emit(S.TrainerPlan(10, "PRIEST", 1500).riding == nil)"#,
+	);
+	let p = &out[0];
+	assert_eq!(p["buy"], json!([591, 586, 139, 594]));
+	assert_eq!(p["skip"], json!({}));
+	assert_eq!(p["buyCost"], 1000);
+	assert_eq!(p["afterBuy"], 500);
+	assert_eq!(p["shortNow"], 0);
+	assert_eq!(p["nextLevel"], 14);
+	assert_eq!(p["nextCost"], 1200);
+	assert_eq!(p["shortNext"], 700);
+	assert_eq!(p["ridingLevel"], 40);
+	assert_eq!(p["ridingCost"], 1000000);
+	assert_eq!(out[1], json!({ "buy": [591, 139], "skip": [586, 594], "buyCost": 400, "skipCost": 600, "shortNext": 100 }));
+	assert_eq!(out[2], json!(true));
+}
+
+#[test]
+fn trainer_plan_auto_skips_unused_higher_ranks_and_tracks_riding_tiers() {
+	let out = run_qol(
+		r#"
+		spell(585, "Smite", 1); spell(591, "Smite", 2); spell(136, "Renew", 1); spell(139, "Renew", 2); spell(586, "Fade", 1); spell(589, "Shadow Word: Pain", 1); spell(594, "Shadow Word: Pain", 2)
+		-- Only Renew is on the action bars; Smite 2 and SW:P 2 are higher ranks not on bars -> auto-skipped; Fade (rank 1) stays in buy.
+		ACTIONS[1] = { "spell", 136 }
+		local p = S.TrainerPlan(10, "PRIEST", 2000)
+		emit({ buy = ids(p.buy), skip = ids(p.skip) })
+		-- Explicit override puts Smite 2 back in buy.
+		S.SetTrainerSkip(591, false)
+		local p2 = S.TrainerPlan(10, "PRIEST", 2000)
+		emit({ buy = ids(p2.buy), skip = ids(p2.skip) })
+		-- Once Apprentice riding is learned, the riding target moves to 1,000g at 60; once Journeyman is learned, nil.
+		KNOWN[33388] = true
+		local r60 = S.RidingTarget(42)
+		KNOWN[33391] = true
+		local rDone = S.RidingTarget(60)
+		emit({ tier = r60 and r60.tier, level = r60 and r60.level, cost = r60 and r60.cost, done = rDone == nil })"#,
+	);
+	assert_eq!(out[0], json!({ "buy": [586, 139], "skip": [591, 594] }));
+	assert_eq!(out[1], json!({ "buy": [591, 586, 139], "skip": [594] }));
+	assert_eq!(out[2], json!({ "tier": 2, "level": 60, "cost": 10000000, "done": true }));
+}
+
+#[test]
+fn trainer_panel_opens_beside_class_trainer_and_closes_with_it() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::name("Polestar")],
+		login: true,
+		script: r#"
+		local w = stub.world
+		w.level = 10
+		w.money = 1500
+		Polestar.QoL.SetClassSpells({ WARRIOR = "10=2687:600:0,6546:600:2:772;12=72:1000:1,5242:1000:2:6673" })
+		Polestar.Compat.IsSpellKnown = function(id) return id == 772 or id == 6673 end
+		IsPlayerSpell = Polestar.Compat.IsSpellKnown
+		ClassTrainerFrame = CreateFrame("Frame", "ClassTrainerFrame", UIParent)
+		ClassTrainerFrame:Show()
+		-- Tradeskill trainer: panel stays hidden.
+		IsTradeskillTrainer = function() return true end
+		UnitGUID = function(u) if u == "npc" then return "Creature-0-0-0-0-911-0" end end
+		stub.fire("TRAINER_SHOW")
+		stub.advance(0.1)
+		local f = Polestar.UI.TrainerPanel.Frame()
+		emit({ afterTrade = f ~= nil and f:IsShown() or false })
+		-- Class trainer (911: Llane Beshere, Warrior): panel opens docked beside ClassTrainerFrame.
+		IsTradeskillTrainer = function() return false end
+		stub.fire("TRAINER_SHOW")
+		stub.advance(0.1)
+		f = Polestar.UI.TrainerPanel.Frame()
+		local point, rel, relPoint = f:GetPoint(1)
+		emit({
+			shown = f:IsShown(),
+			docked = point == "TOPLEFT" and rel == ClassTrainerFrame and relPoint == "TOPRIGHT",
+			hasTotal = f.VisitTotal:IsShown() and (f.VisitTotal:GetText() or "") ~= "",
+			hasWarn = f.Warning:IsShown(),
+			hasNext = f.NextLines[1]:IsShown(),
+			hasRiding = f.RidingLine:IsShown(),
+		})
+		-- Turning off riding savings hides the riding line immediately.
+		Polestar.Set("qol.trainerSaveRiding", false)
+		emit({ ridingAfterOff = f.RidingLine:IsShown() })
+		-- Closing the trainer hides the docked panel.
+		stub.fire("TRAINER_CLOSED")
+		emit({ afterClose = f:IsShown() })"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!({ "afterTrade": false }));
+	assert_eq!(out[1], json!({ "shown": true, "docked": true, "hasTotal": true, "hasWarn": true, "hasNext": true, "hasRiding": true }));
+	assert_eq!(out[2], json!({ "ridingAfterOff": false }));
+	assert_eq!(out[3], json!({ "afterClose": false }));
 }

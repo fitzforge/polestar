@@ -101,7 +101,7 @@ return {
 
 	-- Step 16: A Donation of Silk
 	-- {item:4306} Silk Cloth · {zone:1437} Wetlands
-	["{item:4306} drops from humanoids level 23 to 40: the Dragonmaw of the {zone:1437}, the Syndicate of Alterac and Arathi, Stranglethorn's trolls."] = "{item:4306} lo sueltan los humanoides de nivel 23 a 40: los Faucedraco de {zone:1437}, el Sindicato de Alterac y Arathi, los trols de Tuercespina.",
+	["{item:4306} drops from humanoids level 23 to 40: the Dragonmaw of the {zone:1437}, the Syndicate of Alterac and Arathi, Stranglethorn's trolls."] = "{item:4306} lo sueltan los humanoides de nivel 23 a 40: los Faucedraco de {zone:1437}, la Hermandad de Alterac y Arathi, los trols de Tuercespina.",
 
 	-- Step 17: A Donation of Mageweave
 	-- {item:4338} Mageweave Cloth · {object:147516} Dark Iron (no name in this language: may be words) · {zone:1418} Badlands · {zone:1427} Searing Gorge · {zone:1446} Tanaris · {zone:1444} Feralas
@@ -121,7 +121,7 @@ return {
 	["{zone:1448}: Cursed and Tainted Oozes"] = "{zone:1448}: mocos malditos y corruptos",
 	-- {area:1763} Jaedenar · {area:1765} Bloodvenom Falls
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
-	["Cursed and Tainted Oozes are found around the streams and fel pools near {area:1763} and {area:1765}."] = "",
+	["Cursed and Tainted Oozes are found around the streams and fel pools near {area:1763} and {area:1765}."] = "Los mocos malditos y corruptos están alrededor de los arroyos y pozas viles cerca de {area:1763} y {area:1765}.",
 
 	-- Step 21: Tinker Town: the second jars
 	-- {object:171524} Tinker Town
@@ -133,7 +133,7 @@ return {
 	["{zone:1449}: Primal Oozes"] = "{zone:1449}: mocos primigenios",
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Primal Oozes = {npc:6557} Primal Ooze · Glutinous Oozes = {npc:6559} Glutinous Ooze
-	["Primal Oozes live in the pools around {area:537} in the middle of the crater. Muculent and Glutinous Oozes also fill the jars."] = "",
+	["Primal Oozes live in the pools around {area:537} in the middle of the crater. Muculent and Glutinous Oozes also fill the jars."] = "Los mocos primigenios viven en las pozas alrededor de {area:537}, en el centro del cráter. Los mocos mucosos y glutinosos también llenan los tarros.",
 
 	-- Step 23: Tinker Town: hand in
 	-- {object:171524} Tinker Town

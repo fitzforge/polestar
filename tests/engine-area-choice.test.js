@@ -158,11 +158,12 @@ test('an area across a zone too high comes once the character knows a flight to 
 Polestar.Nav.RegisterTravelData({ taxi = { { 1, 1, -4000, -2250, 1412, 45, 80, 3, "Thunder Bluff" }, { 2, 1, -1000, -12000, 1411, 40, 20, 3, "Durotar" } } }, true)
 local known = { [1] = true }
 Polestar.CharState().flags.taxi = known
-stub.fire("ZONE_CHANGED")
+-- A zone change ranks the areas again (a subzone change where the last one was made does not: #5019).
+stub.fire("ZONE_CHANGED_NEW_AREA")
 stub.advance(0.6)
 local one = choices()
 known[2] = true
-stub.fire("ZONE_CHANGED")
+stub.fire("ZONE_CHANGED_NEW_AREA")
 stub.advance(0.6)
 emit({ before = before, one = one, both = choices() })`;
 	const out = engine([RIDGE, RED_CLOUD], { level: 7, at: [1412, 45, 84] }, script);
@@ -332,6 +333,25 @@ emit({ row = row, label = t and t.label or false, again = again and again.label 
 	assert.equal(out.label, `${out.row} in Red Cloud Mesa`, 'the arrow says the row\'s words, not "Mine Chunk of Amber and Copper"');
 	assert.equal(out.again, out.label);
 	assert.equal(out.calls, 0, 'the label is kept while the picks\' context holds');
+});
+
+// #5471 (MiDooM): the arrow's label named the step's first herbs across all its areas (Royal Mage, Briarthorn,
+// Stranglekelp) and led to Terral's Watch, where Kingsblood and Wild Steelbloom grow. The label names what the
+// area it leads to lists; the window's row keeps the step's words.
+test('the arrow\'s label names the herbs or ores of the area it leads to, not the step\'s first (#5471)', () => {
+	const near = RED_CLOUD.replace('aid = 404', 'aid = 404, nodes = "Copper Vein"');
+	const far = SKYWATCH.replace('Skywatcher Plateau"', 'Skywatcher Plateau", nodes = "Chunk of Amber"');
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 186 then return 20, 75 end end
+Polestar.RegisterGuide({ id = "test/skill", pack = "test", title = "Mining 1-75", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 75 } }, steps = {
+	{ title = "Mine Chunk of Amber and Copper until 65", section = 1, goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 65, candidates = { ${far}, ${near} } } } },
+} })
+E.SetGuide("test/skill"); stub.advance(0.6)
+local t = N.GetTarget()
+emit({ label = t and t.label or false, place = t and t.place or false })`);
+	assert.equal(out.place, 'Red Cloud Mesa', `the nearer area: ${JSON.stringify(out)}`);
+	assert.equal(out.label, 'Mine Copper Veins in Red Cloud Mesa', 'what Red Cloud Mesa has, not the Chunks of Amber elsewhere');
 });
 
 test('border hysteresis: out of the subzone only a little past where the player last was in it, in again only inside', () => {

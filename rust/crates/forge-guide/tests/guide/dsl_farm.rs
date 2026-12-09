@@ -60,6 +60,24 @@ fn collect_item_xn_nearest_compiles_to_farm_spot_candidates_for_the_factions_the
 	assert!(both["candidates"].as_array().unwrap().iter().any(|c| c["faction"] == "H"));
 }
 
+// #5525: `gather levels a-b` (cloth from mobs of those levels) keeps the farm spots to mobs of those levels; the
+// nearest spot past them (the Blasted Lands' Shadowsworn, 52-53, for Mageweave at 35-50) is no candidate.
+#[test]
+fn collect_nearest_gather_levels_keeps_the_farm_spots_of_those_levels_5525() {
+	let names = |line: &str| {
+		let r = compile(&src(Some("Alliance"), &[line]));
+		assert!(r.errors.is_empty(), "{}", r.text);
+		let mut n: Vec<String> = r.steps()[0]["goals"][0]["candidates"].as_array().unwrap().iter().map(|c| c["npcName"].as_str().unwrap().to_string()).collect();
+		n.sort();
+		n
+	};
+	// The Cloth Troll is 35, the Ancient Kobolds 40, the Cloth Kobolds 5.
+	assert_eq!(names("  collect 4306 x20 nearest gather levels 30-38"), ["Cloth Troll"]);
+	assert_eq!(names("  collect 4306 x20 nearest gather levels 30-40"), ["Ancient Kobold", "Cloth Troll"]);
+	// None in the band: every spot stays.
+	assert_eq!(names("  collect 4306 x20 nearest gather levels 58-60"), names("  collect 4306 x20 nearest"));
+}
+
 #[test]
 fn collect_nearest_no_spots_no_count_a_quest_link_or_coordinates_are_errors() {
 	let r = compile(&src(None, &["  collect 750 x5 nearest", "  collect 4306 nearest", "  accept 33", "  collect 4306 x2 quest 33 nearest", "  collect 4306 x2 nearest @1,1"]));

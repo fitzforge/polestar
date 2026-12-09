@@ -1,7 +1,8 @@
 -- Flight timer: while on a taxi, the destination and the time left.
 --
 -- Picking a destination (TakeTaxiNode, hooked, never replaced) remembers the
--- route; boarding starts the clock. The duration is this character's own
+-- route; boarding starts the clock (a Druid's Nighthaven flight, picked from
+-- the flight master's gossip, is known by where it boards). The duration is this character's own
 -- recording of that exact from -> to flight when there is one
 -- (CharState().flightTimes, learned on every landing at the destination),
 -- otherwise an estimate from the travel data: the shortest chain of known
@@ -216,6 +217,32 @@ local function nearDestination()
 	return sqrt(dx * dx + dy * dy) <= LAND_RADIUS
 end
 
+-- A class's own flight master (Nighthaven's Silva Fil'naveth and Bunthen
+-- Plainswind: Druids) flies from its gossip, with no flight map and no
+-- TakeTaxiNode (#4757, #4727). Boarding with no destination picked, beside
+-- such a node of this character's class and side that has one flight out:
+-- that flight. nil otherwise.
+local CLASS_NODE_RADIUS = 60
+local function classFlight()
+	local d, C = travel(), ns.Compat
+	if not (d and d.flights and C and C.GetPlayerWorldPosition and C.GetPlayerInfo) then return nil end
+	local c, wx, wy = C.GetPlayerWorldPosition()
+	local info = C.GetPlayerInfo()
+	if not (c and info and info.class) then return nil end
+	local faction = Maps.Faction()
+	for _, node in ipairs(d.taxi) do
+		if node.class == info.class and node.c == c and Maps.Allowed(node.faction, faction) then
+			local dx, dy = wx - node.wx, wy - node.wy
+			local legs = d.flights[node.id]
+			if dx * dx + dy * dy <= CLASS_NODE_RADIUS * CLASS_NODE_RADIUS and legs and #legs == 2 then
+				local to = legs[1]
+				return { from = node.id, fromName = nodeName(node.id), to = to, toName = nodeName(to) }
+			end
+		end
+	end
+	return nil
+end
+
 local function land()
 	local elapsed = GetTime() - flight.start
 	if nearDestination() then
@@ -232,7 +259,7 @@ local function tick()
 	if flight then
 		if airborne then render() else land() end
 	elseif airborne then
-		begin(pending or { toName = nil })
+		begin(pending or classFlight() or { toName = nil })
 		pending = nil
 		render()
 	elseif pending and GetTime() - pending.at > BOARD_WINDOW then
@@ -350,7 +377,7 @@ local function onTake(slot)
 	wake()
 end
 
-if TakeTaxiNode and hooksecurefunc then hooksecurefunc("TakeTaxiNode", ns.Hooked(onTake)) end
+if TakeTaxiNode and hooksecurefunc then hooksecurefunc("TakeTaxiNode", ns.Hook("hook TakeTaxiNode FlightTimer", onTake)) end
 
 local function check()
 	if onTaxi() or flight or pending then wake() end

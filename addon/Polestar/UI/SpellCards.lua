@@ -55,7 +55,8 @@ local waiting = {} -- kind -> notice
 function SC.ShowTrainer(t)
 	local N = ns.Nav
 	if not (t and t.map and t.x and N and N.SetTarget) then return false end
-	N.StartTrip(N.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"])
+	N.StartTrip(N.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"], nil,
+		t.npcName and { name = t.npcName, id = t.npc } or nil)
 	CT().Hide()
 	return true
 end
@@ -94,13 +95,10 @@ function SC.LevelModel(n)
 			m.route = format(L["The guide trains you in %d steps"], advice.steps)
 				.. (advice.title and advice.title ~= "" and (" (" .. advice.title .. ")") or "") .. "."
 		end
-		m.noAct = true
 	elseif t and t.npcName then
 		local zone = t.map and ns.Compat.GetMapName and ns.Compat.GetMapName(t.map)
 		m.route = zone and format(L["Class trainer: %s, %s."], t.npcName, zone) or format(L["Class trainer: %s."], t.npcName)
 		m.act = { label = L["Show me"], run = function() return SC.ShowTrainer(t) end }
-	else
-		m.noAct = true
 	end
 	m.spellTip = function(tip, s)
 		if s.cost and s.cost > 0 then tip:AddLine(format(L["Training cost: %s"], money(s.cost)), 1, 1, 1) end

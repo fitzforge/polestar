@@ -1,7 +1,7 @@
 //! behavior.spokenDelay: Spoken Quests records a quest page in its own handler of the event that opened the
 //! window, and it loads after Polestar, so automation acting inside Polestar's handler leaves it nothing to read.
-//! With Spoken Quests installed the setting is on by default, and each window waits before automation acts on
-//! it; everything is decided when the wait ends.
+//! Wayfarer's Russian voiceover (WayfarerRU) does the same. With either installed the setting is on by default,
+//! and each window waits before automation acts on it; everything is decided when the wait ends.
 //! `w.questDetail`/`w.gossip`/`w.questProgress` stand for the window opening, `stub.advance` for the wait.
 
 use forge_addontest::{emitted, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
@@ -86,6 +86,35 @@ fn without_spoken_quests_the_setting_is_on_but_nothing_waits() {
 	"#,
 	);
 	assert_eq!(out, vec![json!(true), json!("AcceptQuest 783")], "without Spoken nothing changes, and its setting is hidden");
+}
+
+const WAYFARER: &str = "stub.addonsLoaded.WayfarerRU = true";
+
+#[test]
+fn with_wayfarer_installed_the_accept_and_the_turn_in_wait_too() {
+	let accept = run_with(
+		WAYFARER,
+		r#"
+		emit(Polestar.Automation.VoiceAddon())
+		w.questDetail(823, 783)
+		emit(calls())
+		stub.advance(0.25)
+		emit(calls())
+	"#,
+	);
+	assert_eq!(accept, vec![json!("WayfarerRU"), json!(""), json!("AcceptQuest 783")], "Wayfarer reads the page in its own handler of the window's event, as Spoken does");
+	let turnin = run_with(
+		WAYFARER,
+		&format!(
+			r#"{AT_TURNIN}
+		w.questProgress(2078, 476)
+		emit(calls())
+		stub.advance(0.25)
+		emit(calls())
+	"#
+		),
+	);
+	assert_eq!(turnin, vec![json!(""), json!("CompleteQuest 476")]);
 }
 
 #[test]

@@ -109,7 +109,7 @@ function T.HeaderLink(f)
 		self.Line:Hide()
 		W.HideTip(self)
 	end)
-	b:SetScript("OnClick", function() if UI.ShowOptions then UI.ShowOptions("thanks") end end)
+	b:SetScript("OnClick", ns.Hook("click Thanks b", function() if UI.ShowOptions then UI.ShowOptions("thanks") end end))
 
 	local function place()
 		b:SetWidth(b.Lead:GetStringWidth() + 4 + b.Name:GetStringWidth())

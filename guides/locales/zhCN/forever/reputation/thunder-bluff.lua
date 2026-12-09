@@ -113,7 +113,7 @@ return {
 
 	-- Step 19: Gloomrise
 	-- {area:17044} Gloomrise · {faction:81} Thunder Bluff · {npc:264082} Broodmother Valraxx · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "",
+	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "{area:17044} 是 {faction:81} 北边的牛头人墓地。{npc:264082} 就在墓地中央，从她的尸体上可以拾取 {item:273658}，用来开启 {quest:96294}。",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}，从暮升织网者获取",
@@ -166,6 +166,8 @@ return {
 	["{npc:10807}, elite"] = "{npc:10807}，精英",
 	-- {item:12733} Sacred Frostsaber Meat
 	["{item:12733}, from the frostsabers"] = "{item:12733}，来自霜刃豹。",
+	-- {object:103819} Stone of Shy-Rotam (no name in this language: may be words) · {quest:5056} Shy-Rotam
+	["At the {object:103819}: summons {quest:5056}"] = "在希洛塔姆之石旁使用，召唤{quest:5056}。",
 
 	-- Step 29: Bloodvenom Post: Trull Failbane
 	-- {npc:10306} Trull Failbane · {area:1997} Bloodvenom Post · {zone:1452} Winterspring
@@ -189,7 +191,7 @@ return {
 
 	-- Step 34: Thunder Bluff: Morrowgrain Research
 	-- {npc:9076} Ghede · {item:11020} Evergreen Pouch · {item:11024} Evergreen Herb Casing · {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
-	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "",
+	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "泥土交给 {npc:9076}。每10分钟可以用 {item:11020} 消耗一包种子和2份 {quest:3761}，种出一份 {item:11024}。大约每三包中有一包能开出1至5份 {item:11040}，其余都是普通草药。",
 	-- {item:11020} Evergreen Pouch
 	["{item:11020}, 1 gold"] = "{item:11020}，1 金",
 	-- {item:11022} Packet of Tharlendris Seeds

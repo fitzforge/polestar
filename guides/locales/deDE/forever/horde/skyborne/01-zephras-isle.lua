@@ -28,19 +28,19 @@ return {
 	-- {npc:251361} Rorian the Dayseeker
 	["{npc:251361}'s errands"] = "{npc:251361}s Besorgungen",
 	-- {spell:1259416} Walk on Air · {npc:251361} Rorian the Dayseeker
-	["{spell:1259416} floats down from the top of the watchtower to {npc:251361}, west of the tower."] = "",
+	["{spell:1259416} floats down from the top of the watchtower to {npc:251361}, west of the tower."] = "Spring von der Spitze des Wachturms und benutze {spell:1259416}, um zu {npc:251361} westlich des Turms hinabzuschweben.",
 	-- {npc:251361} Rorian the Dayseeker · {item:4100} Crumpled Note
-	["{npc:251361}: the {item:4100}"] = "{npc:251361}: {item:4100}",
+	["{npc:251361}: the {item:4100}"] = "{npc:251361}: die {item:4100}",
 	-- {npc:251361} Rorian the Dayseeker
 	["{npc:251361}: a note from your trainer"] = "{npc:251361}: eine Notiz von deinem Lehrer",
 	-- {npc:251361} Rorian the Dayseeker · {item:282418} Humming Recall Crystal
 	["{npc:251361}: examine the {item:282418}"] = "{npc:251361}: Untersuche {item:282418}",
 	-- {npc:251361} Rorian the Dayseeker · {item:9547} Simple Note
-	["{npc:251361}: read the {item:9547}"] = "{npc:251361}: Lies {item:9547}",
+	["{npc:251361}: read the {item:9547}"] = "{npc:251361}: Lies die {item:9547}",
 	-- {npc:251374} Windshaper Boro · {npc:251361} Rorian the Dayseeker
 	["{npc:251374}, beside {npc:251361}"] = "{npc:251374}, neben {npc:251361}",
 	-- {npc:251373} Xyton Silverwind · {npc:251361} Rorian the Dayseeker
-	["{npc:251373}, the druid trainer, on the ground floor of the tree behind {npc:251361}"] = "{npc:251373}, der Druidenlehrer, im Erdgeschoss des Baums hinter {npc:251361}",
+	["{npc:251373}, the druid trainer, on the ground floor of the tree behind {npc:251361}"] = "{npc:251373}, der Druidenlehrer, im Erdgeschoss des Baumes hinter {npc:251361}",
 	-- {npc:251373} Xyton Silverwind
 	["Boro and {npc:251373}, while you stand beside them"] = "Boro und {npc:251373}, solange du neben ihnen stehst",
 
@@ -254,7 +254,7 @@ return {
 
 	-- Step 57: Sessaria Skystride
 	-- {npc:252382} Sessaria Skystride · {npc:251968} Ayessa Dawnsinger · {quest:97243} Call of Fire · {npc:268592} Olariaan Swiftburn
-	["{npc:252382} stands beside {npc:251968} near the west gate, on your way out to the orchard. {quest:97243} starts at {npc:268592}'s Shrine of Flames, just south-east of the orchard."] = "",
+	["{npc:252382} stands beside {npc:251968} near the west gate, on your way out to the orchard. {quest:97243} starts at {npc:268592}'s Shrine of Flames, just south-east of the orchard."] = "{npc:252382} steht neben {npc:251968} beim Westtor, auf deinem Weg zum Obstgarten. {quest:97243} beginnt am Schrein der Flammen von {npc:268592}, direkt südöstlich des Obstgartens.",
 
 	-- Step 58: Windfield Orchard
 	-- {area:16663} Windfield Orchard · {area:16638} Valanaar
@@ -321,7 +321,7 @@ return {
 	-- {npc:256247} Belathaan Brightwish · {area:16638} Valanaar · {area:16629} Shrine of Akir
 	["{npc:256247} waits on the road north of {area:16638}, towards the {area:16629}."] = "{npc:256247} wartet auf der Straße nördlich von {area:16638}, Richtung {area:16629}.",
 	-- {npc:268602} Skypriest Faladiel · {npc:256247} Belathaan Brightwish · {area:17675} East Pylon Watchtower
-	["{npc:268602}, on the hill south-east of {npc:256247}, west of the falls above the {area:17675}"] = "",
+	["{npc:268602}, on the hill south-east of {npc:256247}, west of the falls above the {area:17675}"] = "{npc:268602}, auf dem Hügel südöstlich von {npc:256247}, westlich der Wasserfälle oberhalb von {area:17675}",
 
 	-- Step 72: Olariaan Swiftburn
 	-- {item:277267} Faladiel's Heart · {npc:268592} Olariaan Swiftburn · {area:16638} Valanaar · {area:16623} Shen'dar Highlands · {npc:268605} Kuramaa
@@ -334,7 +334,7 @@ return {
 
 	-- Step 74: The Eternal Flame
 	-- {object:148418} Eternal Flame · {npc:268679} Brazier of Eternal Flame · {npc:252382} Sessaria Skystride · {area:16638} Valanaar · {npc:268592} Olariaan Swiftburn
-	["Once taken, the {object:148418} lasts six minutes, so the walk to the {npc:268679} beside {npc:252382} in {area:16638} has no room for detours. If it runs out, the quest can be taken again from {npc:268592}."] = "",
+	["Once taken, the {object:148418} lasts six minutes, so the walk to the {npc:268679} beside {npc:252382} in {area:16638} has no room for detours. If it runs out, the quest can be taken again from {npc:268592}."] = "Einmal angenommen hält {object:148418} sechs Minuten, der Weg zum {npc:268679} neben {npc:252382} in {area:16638} lässt also keine Umwege zu. Wenn die Zeit abläuft, kannst du die Quest bei {npc:268592} erneut annehmen.",
 	-- {npc:252382} Sessaria Skystride · {npc:2523} Searing Totem · {item:5176} Fire Totem · {item:263412} Totem of Charged Flames
 	["{npc:252382}: {npc:2523}, your {item:5176} and the {item:263412}"] = "{npc:252382}: {npc:2523}, dein {item:5176} und {item:263412}",
 
@@ -395,7 +395,7 @@ return {
 
 	-- Step 89: Elegael Thornpaw again
 	-- {npc:257944} Elegael Thornpaw
-	["{npc:257944} again"] = "Wieder {npc:257944}",
+	["{npc:257944} again"] = "Wieder zu {npc:257944}",
 
 	-- Step 90: The Al'Aketh camp
 	["The Al'Aketh camp"] = "Das Lager der Al'Aketh",
@@ -430,7 +430,7 @@ return {
 
 	-- Step 97: The Shrine of Akir
 	-- {area:16629} Shrine of Akir
-	["The {area:16629}"] = "{area:16629}",
+	["The {area:16629}"] = "Der {area:16629}",
 	-- {area:16629} Shrine of Akir · {area:16638} Valanaar · {npc:253576} Hyusaa Quickbreeze
 	["The {area:16629} is north of {area:16638}. Fight through the guards up to {npc:253576} at its east side."] = "{area:16629} liegt nördlich von {area:16638}. Kämpf dich durch die Wachen hinauf zu {npc:253576} auf seiner Ostseite.",
 	-- {npc:253590} Valennia Stormfist
@@ -454,7 +454,7 @@ return {
 
 	-- Step 102: Valanaar
 	-- {npc:251968} Ayessa Dawnsinger · {area:16638} Valanaar · {zone:1412} Mulgore · {npc:259119} Alaana Stormwalker
-	["{npc:251968} sends you on to Kalimdor. The skycutter at the dock on {area:16638}'s south-west edge flies to northern {zone:1412}, where {npc:259119} waits."] = "",
+	["{npc:251968} sends you on to Kalimdor. The skycutter at the dock on {area:16638}'s south-west edge flies to northern {zone:1412}, where {npc:259119} waits."] = "{npc:251968} schickt dich weiter nach Kalimdor. Der Skycutter am Dock am Südwestrand von {area:16638} fliegt in den Norden von {zone:1412}, wo {npc:259119} wartet.",
 
 	-- Step 104: Leave Zephras Isle to Mulgore
 	-- {zone:2521} Zephras Isle · {zone:1412} Mulgore
@@ -476,7 +476,7 @@ return {
 
 	-- Step 108: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
-	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "",
+	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "{npc:269068} will Taurenweihrauch, gemacht aus vier Teilen, die {npc:3014}, die Kräuterhändlerin, {npc:3012}, die Händlerin für Verzauberkunstbedarf, {npc:3005}, der Händler für Lederverarbeitungsbedarf, und {npc:3027}, der Händler für Kochbedarf, verkaufen.",
 	-- {item:278079} Bundle of Herbs · {npc:3014} Nida Winterhoof
 	["{item:278079}, from {npc:3014}"] = "{item:278079}, von {npc:3014}",
 	-- {item:278080} Bundle of Dried Cedar Twigs · {npc:3012} Nata Dawnstrider
@@ -508,11 +508,11 @@ return {
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "Flieg nach {area:1637}",
 	-- {npc:2995} Tal · {area:1637} Orgrimmar · {area:378} Camp Taurajo · {zone:1413} Barrens
-	["{npc:2995}, the wind rider master on the central mesa, flies you to {area:1637}: Skyborne know that flight from the start. The {area:378} and Crossroads flight paths come in the {zone:1413} guide."] = "",
+	["{npc:2995}, the wind rider master on the central mesa, flies you to {area:1637}: Skyborne know that flight from the start. The {area:378} and Crossroads flight paths come in the {zone:1413} guide."] = "{npc:2995}, der Windreitermeister auf der zentralen Mesa, fliegt dich nach {area:1637}: Himmelsgeborene kennen diesen Flug von Anfang an. Die Flugrouten nach {area:378} und zum Wegekreuz kommen im {zone:1413}-Guide.",
 
 	-- Step 115: Rezlak
 	-- {zone:1454} Orgrimmar · {npc:3293} Rezlak · {area:370} Drygulch Ravine
-	["Leave {zone:1454} by the main gate and follow the road south: {npc:3293} camps beside it, below {area:370}. The stolen sacks lie along the road just east of him."] = "",
+	["Leave {zone:1454} by the main gate and follow the road south: {npc:3293} camps beside it, below {area:370}. The stolen sacks lie along the road just east of him."] = "Verlass {zone:1454} durch das Haupttor und folge der Straße nach Süden: {npc:3293} lagert daran, unterhalb von {area:370}. Die gestohlenen Säcke liegen entlang der Straße direkt östlich von ihm.",
 
 	-- Step 116: Drygulch Ravine
 	-- {area:370} Drygulch Ravine · {npc:3293} Rezlak · {item:277661} Dull Storm Orb · {quest:97281} A Simmering Storm
@@ -526,8 +526,7 @@ return {
 	-- {zone:1454} Orgrimmar
 	["To {zone:1454}"] = "Nach {zone:1454}",
 	-- {zone:1454} Orgrimmar · {quest:95350} Welcome to Azeroth · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
-	-- was: ["From {npc:3293}'s camp, go on to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454}: Thrall takes {quest:95350}, and the zeppelin leaves for {zone:1420} and {zone:1421}."] = "Von {npc:3293}s Lager aus geh weiter zum Haupttor von {zone:1454}, ein paar hundert Yard entfernt. Der nächste Führer beginnt in {zone:1454}: Thrall nimmt {quest:95350} an, und der Zeppelin startet nach {zone:1420} und {zone:1421}."
-	["Back north up the road to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454}: Thrall takes {quest:95350}, and the zeppelin leaves for {zone:1420} and {zone:1421}."] = "",
+	["Back north up the road to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454}: Thrall takes {quest:95350}, and the zeppelin leaves for {zone:1420} and {zone:1421}."] = "Geh die Straße nach Norden zurück zum Haupttor von {zone:1454}, ein paar hundert Yard entfernt. Der nächste Guide beginnt in {zone:1454}: Thrall nimmt {quest:95350} an, und der Zeppelin startet nach {zone:1420} und {zone:1421}.",
 	-- {zone:1454} Orgrimmar · {object:172982} Valley of Strength
 	["{zone:1454}'s {object:172982}"] = "{object:172982} von {zone:1454}",
 

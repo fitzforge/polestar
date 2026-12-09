@@ -2,9 +2,11 @@
 // The pick-up guide's stops on the real dungeon pages (Dungeons/Pickup.lua, route): givers who stand within
 // the leveling stop's reach (60 yards) of one another are one step, not one step each. Stratholme's Light's
 // Hope givers (Betina Bigglezink, Smokey LaRue, Leonid Barthalomew, Duke Nicholas Zverenhoff stand within 2
-// map units of each other) and its two givers in one spot (Lilith the Lithe, Seril Scourgebane). Needs the
-// built Codex (local; skipped without it); a map unit is 10 yards here, the maps' own sizes are not in the
-// test world. The rule on a world of our own: tests/dungeon-outside.test.js.
+// map units of each other) and its two givers in one spot (Lilith the Lithe, Seril Scourgebane). Their quests
+// (Sweet Serenity, Corruption) are for Blacksmithing 250, so the character learns it; one without it gets
+// neither giver (Lookup.QuestBlock). Needs the built Codex (local; skipped without it); a map unit is 10 yards
+// here, the maps' own sizes are not in the test world. The rule on a world of our own:
+// tests/dungeon-outside.test.js.
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -15,7 +17,7 @@ const { localPacks } = require('./helpers/profile');
 
 const skip = !fs.existsSync(path.join(ADDONS, 'Polestar_Codex', 'Polestar_Codex.toc')) && 'the Codex is not built (forge data codex)';
 
-function steps(faction, race) {
+function steps(faction, race, smith) {
 	const packs = localPacks();
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', ...packs.stubs],
@@ -26,6 +28,7 @@ function steps(faction, race) {
 local w = stub.world
 w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
 w.class, w.className = "WARRIOR", "WARRIOR"
+${smith ? 'w.learnSkill(164, "Blacksmithing", 300, 300)' : ''}
 Polestar.Dungeons.Load()
 Polestar.Compat.MapToWorld = function(m, x, y) return 0, (x or 0) * 10, (y or 0) * 10 end
 local def = Polestar.Dungeons.PickupGuide("stratholme")
@@ -42,12 +45,15 @@ emit(out)`,
 
 for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
 	test(`Stratholme's givers who stand together are one step (${faction})`, { skip }, () => {
-		const list = steps(faction, race);
+		const list = steps(faction, race, true);
 		const has = (...names) => list.some((s) => names.every((n) => s.includes(n)));
 		assert.ok(has('Betina Bigglezink', 'Smokey LaRue', 'Leonid Barthalomew the Revered', 'Duke Nicholas Zverenhoff'), JSON.stringify(list.slice(0, 4)));
 		assert.ok(has('Lilith the Lithe', 'Seril Scourgebane'), JSON.stringify(list));
 		// Not one step for them all: the two places are a continent apart.
 		assert.ok(!has('Betina Bigglezink', 'Lilith the Lithe'));
+		// Not a blacksmith: their Blacksmithing quests are not offered, so neither giver is a stop.
+		const plain = steps(faction, race, false).flat();
+		assert.ok(!plain.includes('Lilith the Lithe') && !plain.includes('Seril Scourgebane'), JSON.stringify(plain));
 	});
 }
 

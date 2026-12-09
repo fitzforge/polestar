@@ -64,7 +64,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}, près des quais",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, à côté de {npc:2094}, près des quais",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
 
 	-- Step 15: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -123,7 +123,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "En arrivant par le nord : {npc:2094} près des quais, {npc:1242} sur la jetée, {npc:2104} dans le donjon, puis {npc:1239} à l'auberge.",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, beside him"] = "{npc:270844}, à côté de lui",
+	["{npc:270844}, upstairs in the building beside him"] = "",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "Pour {npc:3649} à {area:442}, lors du trajet en bateau de ce guide : gardez-la",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -717,6 +717,8 @@ return {
 	-- ["{npc:1217}, in the {area:2104}"] = "{npc:1217}, dans {area:2104}",
 	-- ["{npc:2094}, by the docks, on the way to the boat"] = "{npc:2094}, près des quais, sur le chemin du bateau",
 	-- ["{npc:2097}, by the north gate: {npc:1071} takes it on 30-40/01-hillsbrad-foothills' {area:205} stop"] = "{npc:2097}, près de la porte nord : {npc:1071} la prend lors de l'arrêt à {area:205} de 30-40/01-hillsbrad-foothills",
+	-- ["{npc:270844}, beside him"] = "{npc:270844}, à côté de lui",
+	-- ["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, à côté de {npc:2094}, près des quais",
 	-- ["{npc:3649}: Alexston's reply, if you took it in {zone:1453}"] = "{npc:3649} : la réponse d'Alexston, si vous l'avez prise à {zone:1453}",
 	-- ["{npc:3691}, in the inn"] = "{npc:3691}, à l'auberge",
 	-- ["{npc:3691}: {quest:1025}, the Foulweald on the way to {npc:3897}"] = "{npc:3691} : {quest:1025}, les Mauvebois sur le chemin de {npc:3897}",

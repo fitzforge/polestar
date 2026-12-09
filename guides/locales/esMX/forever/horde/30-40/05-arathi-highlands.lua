@@ -118,7 +118,8 @@ return {
 	["Boulderfist camp"] = "Campamento Puño de Roca",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Sal de {area:272} hacia el este por {area:1057} y sigue el camino al este. Los ogros y ejecutores Puño de Roca (32-34) acampan al sur del camino, al sur de {area:313}; los ejecutores se quedan en la cueva de ahí.",
+	-- was: ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Sal de {area:272} hacia el este por {area:1057} y sigue el camino al este. Los ogros y ejecutores Puño de Roca (32-34) acampan al sur del camino, al sur de {area:313}; los ejecutores se quedan en la cueva de ahí."
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "",
 	["Below ground"] = "Bajo tierra",
 
 	-- Step 20: Dabyrie's Farmstead
@@ -148,7 +149,7 @@ return {
 	-- Step 23: Stromgarde quests for a group
 	["Stromgarde quests for a group"] = "Misiones de Stromgarde en grupo",
 	-- {npc:2703} Zengu · {quest:639} Sigil of Strom
-	["{npc:2703}'s {quest:639} drops from the elite Syndicate (35-38) in Stromgarde's ruins, the west of the highlands. Great XP if you have a group for it: the route passes Stromgarde on its way to the inner circle."] = "{quest:639} de {npc:2703} lo suelta el Sindicato élite (35-38) de las ruinas de Stromgarde, en el oeste de las tierras altas. Da mucha XP si tienes grupo para hacerla: la ruta pasa por Stromgarde de camino al círculo interior.",
+	["{npc:2703}'s {quest:639} drops from the elite Syndicate (35-38) in Stromgarde's ruins, the west of the highlands. Great XP if you have a group for it: the route passes Stromgarde on its way to the inner circle."] = "{quest:639} de {npc:2703} lo suelta la Hermandad élite (35-38) de las ruinas de Stromgarde, en el oeste de las tierras altas. Da mucha XP si tienes grupo para hacerla: la ruta pasa por Stromgarde de camino al círculo interior.",
 
 	-- Step 24: Drywhisker Gorge
 	["North-east of Hammerfall the Drywhisker kobolds mine the gorge; the Kobolds at the mouth and the Diggers and Surveyors deeper in all drop the Motes of Myzrael.\nCareful: Every kobold type runs off for help when low on health (Kobolds at 30%, Surveyors and Diggers at 15%), which can pull more of them."] = "Al noreste de Sentencia, los kóbolds Mostacho Seco excavan en el cañón; los kóbolds de la entrada y los cavadores y peritos de más adentro sueltan las Motas de Myzrael.\nCuidado: Todos los tipos de kóbold huyen en busca de ayuda cuando tienen poca salud (los kóbolds al 30%, los peritos y los cavadores al 15%), lo que puede atraer a más.",
@@ -169,13 +170,13 @@ return {
 
 	-- Step 28: Highland raptors and Plains Creepers
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
-	["Highland raptors and Plains Creepers"] = "Raptores de las tierras altas y reptadores de llanura",
+	["Highland raptors and Plains Creepers"] = "Raptores de las tierras altas y trepadores de las llanuras",
 	-- {area:321} Hammerfall
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider · Plains Creepers = {npc:2563} Plains Creeper
-	["On the way back north, Highland Striders roam the hills all around {area:321} and drop the eyes, and south of it the Plains Creepers (32-33) spin their webs in the grass; they carry the spidersilk."] = "De regreso al norte, los zancudos de las Tierras Altas recorren las colinas alrededor de {area:321} y sueltan los ojos, y al sur los reptadores de llanura (32-33) tejen sus telarañas en la hierba; ellos llevan la seda de araña.",
+	["On the way back north, Highland Striders roam the hills all around {area:321} and drop the eyes, and south of it the Plains Creepers (32-33) spin their webs in the grass; they carry the spidersilk."] = "De regreso al norte, los zancudos de las Tierras Altas recorren las colinas alrededor de {area:321} y sueltan los ojos, y al sur los trepadores de las llanuras (32-33) tejen sus telarañas en la hierba; ellos llevan la seda de araña.",
 	-- {item:278225} Surgical Spidersilk
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
-	["{item:278225}, from Plains Creepers"] = "{item:278225}, de los reptadores de llanura",
+	["{item:278225}, from Plains Creepers"] = "{item:278225}, de los trepadores de las llanuras",
 
 	-- Step 29: Hammerfall
 	-- {area:321} Hammerfall
@@ -233,7 +234,7 @@ return {
 	-- Step 38: Stromgarde
 	["Stromgarde"] = "Stromgarde",
 	-- {area:325} Tower of Arathor · {npc:2773} Or'Kalar
-	["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi), the Boulderfist the west half by the {area:325} ({npc:2773} waits in one of the roofless houses beside it)."] = "Al oeste del círculo interior, las ruinas de Stromgarde: el Sindicato ocupa la mitad este (el Sigilo lo sueltan sus conjuradores, merodeadores y magos), y los Puño de Roca la mitad oeste, junto a {area:325} ({npc:2773} espera en una de las casas sin techo a su lado).",
+	["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi), the Boulderfist the west half by the {area:325} ({npc:2773} waits in one of the roofless houses beside it)."] = "Al oeste del círculo interior, las ruinas de Stromgarde: la Hermandad ocupa la mitad este (el Sigilo lo sueltan sus conjuradores, merodeadores y magos), y los Puño de Roca la mitad oeste, junto a {area:325} ({npc:2773} espera en una de las casas sin techo a su lado).",
 
 	-- Step 39: Faldir's Cove
 	-- {npc:2766} Lolo the Lookout
@@ -261,6 +262,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Head back east to {area:272}."] = "Regresa al este a {area:272}.",
+	-- ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Sal de {area:272} hacia el este por {area:1057} y sigue el camino al este. Los ogros y ejecutores Puño de Roca (32-34) acampan al sur del camino, al sur de {area:313}; los ejecutores se quedan en la cueva de ahí.",
 	-- ["Head east out of {area:272} through {area:1057}. The Syndicate hold the walled manor and its farm north of the road; their Highwaymen, Mercenaries and Pathstalkers carry the Bloodstone Amulets.\nCareful: Highwaymen (level 30-31) can be in Sneak, so they may be hidden when you approach."] = "Dirígete al este desde {area:272} pasando por {area:1057}. El Sindicato ocupa la mansión amurallada y su granja al norte del camino; sus salteadores, mercenarios y acechacaminos llevan los Amuletos de sangrita.\nCuidado: Los salteadores (nivel 30-31) pueden estar en Sigilo, así que puede que estén ocultos cuando te acerques.",
 	-- ["Head north past Valik's camp to {area:280}, the Syndicate-held village (35-37). {npc:2431} carries the {item:3704}; {quest:503} sits in a cage in the house on the north side.\nCareful: Stealthed Syndicate spies roam {area:280}, and the buildings hold many Syndicate mobs, mages among them."] = "Dirígete al norte pasando el campamento de Valik hasta {area:280}, el pueblo ocupado por el Sindicato (35-37). {npc:2431} lleva {item:3704}; {quest:503} está en una jaula en la casa del lado norte.\nCuidado: Espías del Sindicato en sigilo rondan {area:280}, y los edificios tienen muchos enemigos del Sindicato, magos entre ellos.",
 	-- ["Head north-west through the mountains to the Perenolde manor on the northern shore of {area:1339}. {quest:507} (41) waits in a room upstairs: he shields himself, puts you to sleep and heals below half health. {npc:2317} stands beside him."] = "Dirígete al noroeste por las montañas hasta la mansión Perenolde, en la orilla norte de {area:1339}. {quest:507} (41) espera en una habitación del piso de arriba: se escuda, te duerme y se cura cuando baja de la mitad de su salud. {npc:2317} está a su lado.",

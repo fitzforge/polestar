@@ -32,6 +32,7 @@ step Auberdine
   turnin 3765                                 -- Gershala Nightwhisper, a short walk west of Terenthis: Argos's message from Stormwind
   accept 986                                  -- Terenthis
   accept 990 optional                         -- Sentinel Selarin, beside Terenthis if she is there: for Raene Wolfrunner in Astranaar, in the next guide
+  sethome "Auberdine"
 
 step Lunar Fungus and Earthroot
   only NightElf,Skyborne,Druid

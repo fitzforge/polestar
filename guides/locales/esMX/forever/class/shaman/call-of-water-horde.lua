@@ -42,7 +42,7 @@ return {
 
 	-- Step 9: Brine
 	-- {npc:5899} Brine · {zone:1413} Barrens · {area:378} Camp Taurajo · {area:1701} Blackthorn Ridge
-	["{npc:5899} lives in the southern {zone:1413}, south of {area:378}: her hut sits on a hilltop of {area:1701} with a spinning windmill beside it, and the way up is the ridge by the lone tree. Quilboar camp all around the hill; Stormhides, thunderhawks and hyenas roam the plains on the way."] = "{npc:5899} vive en el sur de {zone:1413}, al sur de {area:378}: su choza está en lo alto de una colina de {area:1701} con un molino girando al lado, y la subida es la cresta junto al árbol solitario. Hay campamentos de jabaespines alrededor de toda la colina; en el camino, por las llanuras rondan pieltormentas, halcones del trueno y hienas.",
+	["{npc:5899} lives in the southern {zone:1413}, south of {area:378}: her hut sits on a hilltop of {area:1701} with a spinning windmill beside it, and the way up is the ridge by the lone tree. Quilboar camp all around the hill; Stormhides, thunderhawks and hyenas roam the plains on the way."] = "{npc:5899} vive en el sur de {zone:1413}, al sur de {area:378}: su choza está en lo alto de una colina de {area:1701} con un molino girando al lado, y la subida es la cresta junto al árbol solitario. Hay campamentos de jabaespines alrededor de toda la colina; en el camino, por las llanuras rondan tormenteros, halcones del trueno y hienas.",
 
 	-- Step 10: The Quilboar Watering Hole
 	-- {object:107046} Quilboar Watering Hole
@@ -98,7 +98,7 @@ return {
 	-- {npc:5895} Minor Manifestation of Water
 	["The {npc:5895}"] = "La {npc:5895}",
 	-- {object:113791} Brazier of Everfount · {npc:5895} Minor Manifestation of Water · {spell:8202} Sapta Sight · {item:7813} Shard of Water · {npc:5901} Islen Waterseer · {quest:63} Call of Water · {item:6637} Water Sapta · {npc:7007} Tiev Mordune
-	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "",
+	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "{object:113791} recibe los brazales y las gotas. Unos segundos después, la {npc:5895} pura se levanta sobre la piedra en el centro de la poza: solo se ve mientras dura {spell:8202}, y da {item:7813} para {npc:5901}. Si se va antes, {quest:63} de {npc:5901} da un {item:6637} nuevo para {npc:7007}, justo al oeste del santuario, que vuelve a llamar al espíritu.",
 
 	-- Step 20: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet · {item:5177} Water Totem
