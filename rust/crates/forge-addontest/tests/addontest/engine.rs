@@ -3394,9 +3394,8 @@ fn readers_of_one_moment_share_a_step_view_and_any_change_gives_a_fresh_one() {
 }
 
 // The Quality of Life refreshes of one frame (QoL.Coalesce: the bag glow, the buttons...) share the step view the
-// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; another timer of Polestar's
-// between two of them starts a new moment, so the second builds its own. Each refresh still runs once per frame,
-// in the order asked.
+// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; a message one of them sends starts
+// a new moment, so the next builds its own. Each refresh still runs once per frame, in the order asked.
 #[test]
 fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 	let out = run1(Run {
@@ -3410,25 +3409,57 @@ fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 				for _, g in ipairs(v.goals) do s[#s + 1] = tostring(g.status) .. ":" .. tostring(g.text) end
 				return table.concat(s, "|")
 			end
-			local function reader(name)
+			local function reader(name, after)
 				return QoL.Coalesce(function()
 					order[#order + 1] = name
 					got[name] = QoL.CurrentStep()
 					if statuses(got[name]) ~= statuses(E.GetStepView(E.GetStepIndex())) then fresh = false end
+					if after then after() end
 				end)
 			end
-			local a, b, c = reader("a"), reader("b"), reader("c")
+			local a, b, c = reader("a"), reader("b", function() Polestar.Fire("TEST_SAID") end), reader("c")
 			a(); b(); a(); stub.advance(0.02)
 			local r = { shared = got.a ~= nil and got.a == got.b }
 			got = {}
-			a(); Polestar.After(0, function() end); c(); stub.advance(0.02)
-			r.timer = got.a ~= nil and got.c ~= nil and got.a ~= got.c
+			b(); c(); stub.advance(0.02)
+			r.message = got.b ~= nil and got.c ~= nil and got.b ~= got.c
 			r.order, r.fresh = table.concat(order), fresh
 			emit(r)
 		"#,
 		..Default::default()
 	});
-	assert_eq!(out, json!({ "shared": true, "timer": true, "order": "abac", "fresh": true }), "{out}");
+	assert_eq!(out, json!({ "shared": true, "message": true, "order": "abbc", "fresh": true }), "{out}");
+}
+
+// Fitz's 0.4.5 RC3 probe: a kill and its loot asked for most of the refreshes in one frame or two (the step key and
+// item buttons, the bag glow, quest loot, bag space, gear: 2-8 ms each in the client), and they ran in that one frame.
+// They share one pass a frame, which runs them in the order asked for at most QoL.PASS_MS (debugprofilestop) and
+// leaves the rest to the next frame's pass; one always runs, and one asked again while it waits still runs once.
+#[test]
+fn the_quality_of_life_refreshes_spread_over_frames_within_their_budget() {
+	let out = run1(Run {
+		full: true,
+		script: r#"
+			local QoL = Polestar.QoL
+			flush()
+			local fake = 0
+			debugprofilestop = function() return fake end
+			local frames, frame = {}, 1
+			local function reader(name, ms)
+				return QoL.Coalesce(function()
+					fake = fake + ms
+					frames[#frames + 1] = frame .. name
+				end)
+			end
+			local a, b, c, d = reader("a", 1.5), reader("b", 1.5), reader("c", 0.2), reader("d", 3)
+			a(); b(); c(); d(); b()
+			for f = 1, 4 do frame = f; stub.advance(0.02) end
+			emit({ ran = table.concat(frames, " "), budget = QoL.PASS_MS })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["budget"], 2, "{out}");
+	assert_eq!(out["ran"], "1a 1b 2c 2d", "two of 1.5 ms fill a 2 ms pass, the rest go next frame, once each: {out}");
 }
 
 // The guide window reads the step views of a moment shared (Engine.GetStepView(i, true)), as the other readers do: a
