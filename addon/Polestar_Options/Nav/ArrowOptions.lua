@@ -207,10 +207,13 @@ local function paintCard(c)
 	c.dial.etaText:Hide()
 end
 
+-- The cards' holders (holder:Refresh() paints its card): those on screen
+-- repaint at once, the others as they next show (W.RefreshShownAll), so a
+-- reset or a profile switch on another page paints none of them.
 local cards = setmetatable({}, { __mode = "k" })
 ns.On("SETTING_CHANGED", function(path)
 	if path == "nav.arrowStyle" or path == "nav.arrowTheme" or path == "nav.arrowScheme" or path == "nav" or path == "" then
-		for c in pairs(cards) do paintCard(c) end
+		W.RefreshShownAll(cards)
 	end
 end)
 
@@ -225,7 +228,9 @@ local function drawCard(card, value, paint)
 	holder:SetSize(Arrow.WIDTH, Arrow.HEIGHT)
 	c = { holder = holder, dial = Arrow.BuildDial(holder), value = value, paint = paint }
 	card.psArrow = c
-	cards[c] = true
+	local function repaint() paintCard(c) end
+	holder.Refresh = repaint
+	cards[holder] = true
 	local function fit()
 		local h = card:GetHeight() or 0
 		local s = h > 0 and min(1.2, h * 0.6 / (Arrow.DIAL * 1.4)) or 0.8
@@ -237,7 +242,7 @@ local function drawCard(card, value, paint)
 	card:HookScript("OnSizeChanged", fit)
 	fit()
 	-- Theme changes (the skin, the arrow colours) repaint it.
-	W.Painter(holder, function() paintCard(c) end)
+	W.Painter(holder, repaint)
 end
 
 local function styleChoices()
