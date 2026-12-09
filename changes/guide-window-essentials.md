@@ -17,7 +17,7 @@ section: players
 - Guide window settings: Parts has a new Panels & cards section with
   switches for While you're here, Optional, Along the way and Party in the
   window (Atlas: their cards), and where Atlas stands its cards.
-- Alerts & toasts has a new Guide window tab with a preview of the While
+- Alerts & toasts has a new Guide tab with a preview of the While
   you're here toast. One switch there turns off all of While you're here's
   popups outside the window: the toast, its chime and the map and minimap
   pins. The trainer reminder, new spells at level-up, old ranks and the

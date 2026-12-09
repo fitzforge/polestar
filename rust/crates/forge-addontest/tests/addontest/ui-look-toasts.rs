@@ -344,7 +344,7 @@ fn the_look_pages_list_their_tabs_and_the_settings_they_hold() {
 	assert_eq!(
 		out[0],
 		json!({
-			"alerts": ["Essentials", "Rare alert", "Heads-up card", "Transport alert", "Class quest card", "Guide window"],
+			"alerts": ["Essentials", "Rare alert", "Heads-up card", "Transport alert", "Class quest card", "Guide"],
 			"trackers": ["Essentials", "Travel", "Instances & XP", "Party panel", "Dungeon tracker"]
 		})
 	);
@@ -414,7 +414,7 @@ fn the_look_pages_put_switches_in_section_headers_colours_beside_their_sliders_a
 		json!({
 			"alerts/Rare alert/Rare alert": "rares.alerts",
 			"alerts/Transport alert/Transport alert": "nav.alerts",
-			"alerts/Guide window/While you're here": "behavior.whileHerePopups",
+			"alerts/Guide/While you're here": "behavior.whileHerePopups",
 			"trackers/Travel/Flight timer": "maps.flightTimer",
 			"trackers/Instances & XP/Instance tracker": "maps.instances",
 			"trackers/Party panel/Party panel": "party.panel",
@@ -440,8 +440,8 @@ fn the_look_pages_put_switches_in_section_headers_colours_beside_their_sliders_a
 		let key = format!("toasts.whilehere.{prop}");
 		assert!(!keys.contains(&key.as_str()), "{key} is not on the page");
 	}
-	// The Guide window tab: how long the While you're here toast stays, a reference to its row on the Guide page.
-	assert!(keys.contains(&"toasts.whilehere.seconds"), "toasts.whilehere.seconds is on the Guide window tab");
+	// The Guide tab: how long the While you're here toast stays, a reference to its row on the Guide page.
+	assert!(keys.contains(&"toasts.whilehere.seconds"), "toasts.whilehere.seconds is on the Guide tab");
 	for kind in ["flight", "instances", "party"] {
 		for prop in ["scale", "width", "alpha", "bgAlpha", "bg", "border", "borderSize", "titleSize", "bodySize", "outline"] {
 			let key = format!("trackers.{kind}.{prop}");

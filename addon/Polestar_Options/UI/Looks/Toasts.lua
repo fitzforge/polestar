@@ -536,12 +536,12 @@ for _, c in ipairs({
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
 
--- Guide window: the popups the guide puts up outside the window. While
+-- Guide: the popups the guide puts up outside the window. While
 -- you're here's switch for all of them is homed here; its rows, the guide's
 -- reminders and the level-up cards are references to their homes (Guide,
 -- Sounds, Quality of Life). The class quest card has its tab above, the
 -- rare, transport and dungeon alerts theirs and Essentials' Alerts.
-local GUIDE = L["Guide window"]
+local GUIDE = L["Guide"]
 -- One switch for every popup of While you're here outside the window (the
 -- toast, its chime, the map and minimap pins); the rows under it follow it.
 register({ tab = GUIDE, tabIcon = "bell", section = L["While you're here"], preview = function(view) return TS.Preview(view, "whilehere") end,

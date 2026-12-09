@@ -334,8 +334,8 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Parts'),
 		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Panels & cards', 'Still to do', 'Quest log notices', 'Progress & pace']);
 
-	assert.deepEqual(tabsOf(out, 'alerts'), ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card', 'Guide window']);
-	assert.deepEqual(sectionsOf(out, 'alerts', 'Guide window'), ["While you're here", 'Leveling']);
+	assert.deepEqual(tabsOf(out, 'alerts'), ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card', 'Guide']);
+	assert.deepEqual(sectionsOf(out, 'alerts', 'Guide'), ["While you're here", 'Leveling']);
 	assert.deepEqual(sectionsOf(out, 'alerts', 'Essentials'), ['Presets', 'All alerts', 'Alerts', 'Sound']);
 });
 
@@ -351,7 +351,7 @@ test('misplaced settings sit in their new home', () => {
 	assert.equal(out.installHome, 'profiles › Profiles › Install & updates');
 	assert.equal(out.home['qol.fastLoot'], 'qualityoflife › Game › Game options');
 	assert.equal(out.home['qol.ridingReminder'], 'qualityoflife › Leveling › Trainers');
-	assert.equal(out.home['behavior.whileHerePopups'], "alerts › Guide window › While you're here");
+	assert.equal(out.home['behavior.whileHerePopups'], "alerts › Guide › While you're here");
 	assert.equal(out.home['guideWindow.cardsPlace'], 'guidewindow › Parts › Panels & cards');
 	assert.equal(out.home['qol.hideErrors'], 'qualityoflife › Game › Game options');
 	assert.equal(out.sectionOf['qol.questBagMarks'], 'Quest items');
