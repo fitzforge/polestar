@@ -208,6 +208,29 @@ fn guide_level_races_classes_and_faction_must_be_strings_so_suggest_can_never_th
 	assert_eq!(out, json!(["bad races", "bad classes", "bad faction", "ok", "test/x"]));
 }
 
+// #4433: a kill's `npcFaction` is "A", "H" or "AH".
+#[test]
+fn a_kill_goal_s_npc_faction_must_be_a_side() {
+	let out = run(
+		"",
+		"",
+		None,
+		r#"
+			local function try(side)
+				local def = { id = "test/side", pack = "test", title = "X", steps = { { goals = { { t = "kill", target = "Lazy Peon", npc = 10556, npcFaction = side } } } } }
+				local ok, err = Polestar.RegisterGuide(def)
+				return ok and "ok" or tostring(err)
+			end
+			emit({ try("A"), try("H"), try("AH"), try("X"), try(1) })
+		"#,
+	);
+	let out = out.as_array().unwrap();
+	assert_eq!(&out[..3], &[json!("ok"), json!("ok"), json!("ok")]);
+	for bad in &out[3..] {
+		assert!(bad.as_str().unwrap().contains("bad npcFaction"), "{bad}");
+	}
+}
+
 #[test]
 fn an_achievement_earned_only_by_another_character_on_the_account_is_not_done() {
 	let out = run(

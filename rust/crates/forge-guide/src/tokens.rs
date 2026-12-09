@@ -395,8 +395,8 @@ fn within(data: &Data, id: &V, zone: f64) -> bool {
 	false
 }
 
-/// Lower-case words of every prose text of the pack.
-fn common_words(guides: &[V]) -> FxHashSet<String> {
+/// Lower-case words of every prose text of the pack: no name they spell becomes a token.
+pub fn common_words(guides: &[V]) -> FxHashSet<String> {
 	let mut words = FxHashSet::default();
 	for g in guides {
 		for_each_text(g, true, &mut |s, _, _, _, _| {
@@ -1204,11 +1204,12 @@ fn read_taught_spells(data: &Data) -> V {
 	out
 }
 
-/// A profession's skill line ([`crate::data::BUILTIN_PROFESSIONS`]; Riding teaches no recipe): its spells are
-/// recipes. Not SkillLine's CategoryID: its secondary skills (9) also hold Comprehension, Poisons and Riding.
+/// A profession's skill line ([`crate::data::BUILTIN_PROFESSIONS`]; Riding and Lockpicking teach no recipe): its
+/// spells are recipes. Not SkillLine's CategoryID: its secondary skills (9) also hold Comprehension, Poisons and
+/// Riding.
 #[cfg(feature = "native")]
 fn recipe_line(line: f64) -> bool {
-	crate::data::BUILTIN_PROFESSIONS.iter().any(|&(id, name)| f64::from(id) == line && name != "Riding")
+	crate::data::BUILTIN_PROFESSIONS.iter().any(|&(id, name)| f64::from(id) == line && name != "Riding" && name != "Lockpicking")
 }
 
 #[cfg(not(feature = "native"))]
@@ -1511,7 +1512,13 @@ fn key_of(kind: &str, id: f64) -> String {
 /// and `written`, with self-naming notes dropped, each with `_plurals` (hidden). The originals are left as
 /// they are. problems: [{ guide (the original V), line, message }].
 pub fn tokenise_guides(guides: &[V], data: &Data) -> V {
-	let common = Rc::new(common_words(guides));
+	tokenise_guides_in(guides, data, common_words(guides))
+}
+
+/// [`tokenise_guides`] for some guides of a pack, `common` the [`common_words`] of all of it: each guide comes
+/// out as the whole pack's tokenise_guides writes it (the stats count these guides only).
+pub fn tokenise_guides_in(guides: &[V], data: &Data, common: FxHashSet<String>) -> V {
+	let common = Rc::new(common);
 	let (world, abilities) = world_index(data, &common);
 	// class mask -> class_index, for each mask the guides' headers name (built before the guides borrow them)
 	let mut classes: FxHashMap<i64, (NameIndex, NameIndex)> = FxHashMap::default();

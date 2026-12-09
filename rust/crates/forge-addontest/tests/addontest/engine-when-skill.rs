@@ -151,6 +151,51 @@ fn a_profession_learned_after_the_route_passed_its_camping_101_offers_the_pick_u
 	assert_eq!(out[2]["rows"], "", "taken: the line goes, {}", out[2]);
 }
 
+// #4613 (Bagslap), #4296 (TheLombaxLegend): an Adventurer offers Camping 101 no more once its camp item is known
+// (Fish Bowl from a Fishing trainer), and the step says so (`when !knows`), but a pick-up opened behind the player
+// kept its While you're here line whatever the step's `when` said since: the quest she won't give. The line holds
+// only while the step's `when` holds now.
+#[test]
+fn an_opened_camping_101_goes_from_while_you_re_here_once_its_camp_item_is_known_4613() {
+	let camp = CAMP.replace(
+		r#"when = { { k = "skill", name = "Mining", skillLine = 186, n = 1 } }"#,
+		r#"when = { { k = "skill", name = "Mining", skillLine = 186, n = 1 }, { k = "knows", neg = true, spell = 1230161 } }"#,
+	);
+	assert_ne!(camp, CAMP, "the step's when takes the camp item");
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}stub.world.titles[97923] = \"Camping 101: Mining\"\n"),
+		addons: vec![core()],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/camp" }"#.into())],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			&camp,
+			HELPERS,
+			"stub.login()",
+			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
+			r#"
+			local function rows()
+				local t = {}
+				for _, v in ipairs(E.GetWhileHereList()) do t[#t + 1] = v.hereText end
+				return table.concat(t, " | ")
+			end
+			stub.advance(2)
+			stub.world.learnSkill(186, "Mining", 1, 75)
+			stub.advance(2)
+			emit(rows())
+			stub.world.learnRecipe(1230161)
+			stub.advance(2)
+			emit(rows())
+			"#,
+		]
+		.join("\n"),
+		..Default::default()
+	});
+	assert_eq!(out[0], "\u{201c}Camping 101: Mining\u{201d} at Sam Sarsaparilla", "Mining learned, no camp item: offered");
+	assert_eq!(out[1], "", "the camp item known: the Adventurer won't give it, so no line");
+}
+
 #[test]
 fn guides_validate_takes_a_skill_predicate_with_a_name_and_rank_and_refuses_one_without() {
 	let out = emitted(&RunAddon {
@@ -174,4 +219,53 @@ fn guides_validate_takes_a_skill_predicate_with_a_name_and_rank_and_refuses_one_
 	assert_eq!(rows["byName"], "ok");
 	assert!(is_match(text(&rows["noRank"]), "bad when"));
 	assert!(is_match(text(&rows["noName"]), "bad when"));
+}
+
+// #4969 (Drasi): a rank from a book (Expert Fishing, Cooking, First Aid) is a Buy step, then a Read step whose `train`
+// is done once the rank is known. The Buy step's `buy` is done only while the book is in the bags, so a character who
+// had read it before the guide got there was held at Buy for good. The profession guides now write `label` on the
+// Read step and `when !done <label>` on the Buy step (tools/lib/professions/describe.js, bookRead): the Buy step
+// applies only while the rank is still to learn.
+const BOOK: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/book", pack = "test", title = "Book", minLevel = 1, maxLevel = 60,
+	steps = {
+		{ title = "Deputy Willem", goals = {
+			{ t = "accept", quest = 783, title = "A Threat Within", npc = 823, npcName = "Deputy Willem", map = 1429, x = 48.2, y = 42.0 },
+		} },
+		{ title = "Buy Expert Fishing - The Bass and You", when = @WHEN@, goals = {
+			{ t = "buy", item = 16083, itemName = "Expert Fishing - The Bass and You", count = 1 },
+		} },
+		{ title = "Read Expert Fishing - The Bass and You", label = "read-expert-fishing", goals = {
+			{ t = "train", skill = "Fishing", skillLine = 356, rank = 3, rankMax = 225 },
+		} },
+		{ title = "Marshal McBride", goals = {
+			{ t = "turnin", quest = 783, title = "A Threat Within", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+		} },
+	},
+})
+"#;
+
+const NOT_READ: &str = r#"{ { k = "done", neg = true, label = "read-expert-fishing" } }"#;
+
+fn book(when: &str, login: &str) -> Value {
+	let guide = BOOK.replace("@WHEN@", when);
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.into(),
+		addons: vec![core()],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/book" }"#.into())],
+		script: [TEST_PACK, TEST_SOURCE, &guide, HELPERS, "stub.login()", login, r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#, "emit(state())"].join("\n"),
+		..Default::default()
+	})
+	.remove(0)
+}
+
+#[test]
+fn a_rank_book_s_buy_step_passes_once_the_rank_is_known_and_holds_while_it_is_not_4969() {
+	let expert = r#"stub.world.learnSkill(356, "Fishing", 150, 225)"#;
+	let journeyman = r#"stub.world.learnSkill(356, "Fishing", 150, 150)"#;
+	assert_eq!(book("nil", expert), json!({ "live": 2, "status": "current" }), "the report: no `when`, held at Buy with Expert known");
+	assert_eq!(book(NOT_READ, expert), json!({ "live": 4, "status": "skipped" }), "Expert known: Buy and Read pass");
+	assert_eq!(book(NOT_READ, journeyman), json!({ "live": 2, "status": "current" }), "Expert still to learn: buy the book");
 }

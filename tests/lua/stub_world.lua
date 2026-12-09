@@ -53,6 +53,7 @@ local world = {
 	indoors = false, -- IsIndoors(): in a cave, mine or building
 	resting = false, -- IsResting(): in a town's or a city's rest area
 	maps = {},
+	areas = {}, -- AreaTable id -> its name (C_Map.GetAreaInfo): world.addArea
 	log = {},
 	completed = {},
 	titles = {},
@@ -95,6 +96,11 @@ function world.addMap(id, b)
 		id = id, name = b.name, c = b.c, left = b.left, right = b.right, top = b.top, bottom = b.bottom,
 		parent = b.parent, mapType = b.mapType,
 	}
+end
+
+-- An AreaTable entry (a zone or subzone): its name, as C_Map.GetAreaInfo answers it.
+function world.addArea(id, name)
+	world.areas[id] = name
 end
 
 -- z: the player's height (world yards) where it is known; nil clears it.
@@ -271,10 +277,11 @@ function world.trainer(npc)
 	fire("TRAINER_SHOW")
 end
 
--- opts.repair: the merchant repairs (CanMerchantRepair).
+-- opts.repair: the merchant repairs (CanMerchantRepair); opts.goods: the item
+-- ids it sells (GetMerchantItemID).
 function world.merchant(npc, opts)
 	talkTo(npc)
-	world.frame = { kind = "merchant", npc = npc, repair = opts and opts.repair or false }
+	world.frame = { kind = "merchant", npc = npc, repair = opts and opts.repair or false, goods = opts and opts.goods or {} }
 	fire("MERCHANT_SHOW")
 end
 
@@ -427,6 +434,12 @@ function GetMinimapZoneText() return (world.subzone ~= "" and world.subzone) or 
 function GetBindLocation() return world.bindLocation or "" end
 function GetMoney() return world.money or 0 end
 function CanMerchantRepair() local f = world.frame; return f and f.kind == "merchant" and f.repair or false end
+-- A stub loaded earlier (stub_qol's goods) keeps its own merchant list.
+local function merchantGoods() local f = world.frame; return f and f.kind == "merchant" and f.goods or {} end
+GetMerchantNumItems = GetMerchantNumItems or function() return #merchantGoods() end
+GetMerchantItemID = GetMerchantItemID or function(i) return merchantGoods()[i] end
+-- No price: QoL's goal buying (QoL/Buy.lua) leaves these goods alone.
+GetMerchantItemInfo = GetMerchantItemInfo or function() end
 function GetPlayerFacing() if world.inInstance then return nil end return world.facing end
 function IsInInstance() return world.inInstance, world.inInstance and "party" or "none" end
 
@@ -473,7 +486,7 @@ function C_QuestLog.GetInfo(i)
 end
 
 -- Items the client knows: world.itemInfo[id] = { name, quality, classID,
--- subclassID, bind (C_Item.GetItemInfo's bindType), icon, uncached = true
+-- subclassID, level (item level), bind (C_Item.GetItemInfo's bindType), icon, uncached = true
 -- (not in the cache: GetItemInfo answers nil until world.itemArrives(id)) }.
 -- An item not listed is one the client does not know. world.bank[id]: the
 -- bank's count, which GetItemCount adds with includeBank.
@@ -486,7 +499,7 @@ function C_Item.GetItemInfo(item)
 	local id = itemID(item)
 	local it = id and world.itemInfo[id]
 	if not it or it.uncached then return nil end
-	return it.name, ("|cffffffff|Hitem:%d::::::::|h[%s]|h|r"):format(id, it.name), it.quality or 1, 1, 0, "", "", 20, "",
+	return it.name, ("|cffffffff|Hitem:%d::::::::|h[%s]|h|r"):format(id, it.name), it.quality or 1, it.ilvl or it.level or 1, 0, "", "", 20, "",
 		it.icon or 134400, 0, it.classID or 7, it.subclassID or 0, it.bind or 0
 end
 function C_Item.GetItemInfoInstant(item)
@@ -559,6 +572,11 @@ function C_Map.GetMapInfo(map)
 	local b = world.maps[map]
 	if not b then return nil end
 	return { mapID = map, name = b.name, mapType = b.mapType or 3, parentMapID = b.parent or 0 }
+end
+
+-- The name of an AreaTable entry the test added (world.addArea), else nil, as the client answers an unknown id.
+function C_Map.GetAreaInfo(id)
+	return world.areas[id]
 end
 
 ---------------------------------------------------------------------------

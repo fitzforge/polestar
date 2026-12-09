@@ -400,14 +400,16 @@ local function paintResult(r, res, note, width, on)
 	r.psResult = res
 	r.Selected:SetShown(on and true or false)
 	r.Bar:SetShown(on and true or false)
-	local icon = KIND[res.kind] and KIND[res.kind].item and itemIcon(res.id)
+	-- A guide wears its own art (a profession's icon: UI.GuideArt), else its category's glyph (UI.CategoryIcon).
+	local guide = res.kind == "guide" and ns.Guides and ns.Guides.Get and ns.Guides.Get(res.id) or nil
+	local icon = (KIND[res.kind] and KIND[res.kind].item and itemIcon(res.id)) or (guide and UI.GuideArt(guide))
 	if icon then
 		W.Uncolor(r.Icon)
 		r.Icon:SetTexture(icon)
 		r.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 		r.Icon:SetVertexColor(1, 1, 1, 1)
 	else
-		setGlyph(r.Icon, KIND[res.kind] and KIND[res.kind].icon or "search", on and "accent" or "textDim")
+		setGlyph(r.Icon, guide and UI.CategoryIcon(guide, true) or (KIND[res.kind] and KIND[res.kind].icon) or "search", on and "accent" or "textDim")
 	end
 	r.Title:SetText(localTitle(res.kind, res.id, res.title or tostring(res.id)) .. questMark(res))
 	paintName(r.Title, res.kind, res.quality)
@@ -620,7 +622,7 @@ local function sourceRow(i)
 	r.Guide = W.Button(r, L["Guide"], function(b) LK.Guide(b:GetParent().psIndex) end, { height = 24, icon = "icon-goto" })
 	r.Guide:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -8, 8)
 	r.Guide.psTip = L["Build a guide to this source and open it in a new tab."]
-	r:SetScript("OnClick", sourceRowClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", sourceRowClick))
 	r:SetScript("OnDoubleClick", sourceRowDouble)
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
@@ -777,7 +779,7 @@ local function chainRow(i)
 	r.Label:SetPoint("TOPLEFT", r, "TOPLEFT", 30, -6)
 	r.State = W.Text(r, "small", "textDim")
 	r.State:SetPoint("TOPLEFT", r, "TOPLEFT", 30, -23)
-	r:SetScript("OnClick", chainRowClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", chainRowClick))
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
 	d.ChainRows[i] = r
@@ -802,6 +804,10 @@ end
 -- "Step 6 of 11", "All 11 done", or "Finished, 2 skipped" when only skipped
 -- quests are left.
 local function chainStepText(chain)
+	if chain.done and chain.branches and #chain.branches > 0 then
+		if (chain.skippedCount or 0) > 0 then return format(L["This part finished, %d skipped"], chain.skippedCount) end
+		return L["This part finished"]
+	end
 	if chain.done and (chain.skippedCount or 0) > 0 then
 		return format(L["Finished, %d skipped"], chain.skippedCount)
 	end
@@ -809,6 +815,29 @@ local function chainStepText(chain)
 	return format(L["Step %d of %d"], chain.step, chain.total)
 end
 LK.ChainStepText = chainStepText
+
+-- Reuse the same interactive rows for the line and its follow-ups. The
+-- follow-ups have their own heading and are not included in the line's count.
+local function drawChainRow(index, e, selected, width, parent, y)
+	local r = chainRow(index)
+	local here = e.id == selected
+	local g = CHAIN_GLYPH[e.state] or CHAIN_GLYPH.later
+	setGlyph(r.Icon, e.skipped and "skip" or g[1], e.skipped and "warning" or g[2])
+	r.Label:SetText(e.title or (L["Quest"] .. " " .. e.id))
+	W.Color(r.Label, here and "accent" or (e.state == "done" and "textDim" or "quest"))
+	local state = chainStateText(e)
+	r.State:SetText(state)
+	W.Color(r.State, e.skipped and "warning" or "textDim")
+	r.Label:SetWidth(width - 30 - 10)
+	r.State:SetWidth(width - 30 - 10)
+	r.psQuest = not here and e.id or nil
+	r.psTip = not here and L["Click to open its page."] or nil
+	r:SetWidth(width)
+	r:ClearAllPoints()
+	r:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -y)
+	r:Show()
+	return { id = e.id, title = e.title, state = state, here = here or nil }
+end
 
 -- Facts: { label, value, colour? }.
 local function factsFor(s, entity, list, chain)
@@ -967,7 +996,7 @@ local function renderDetails(loaded, reason)
 	-- A dungeon with no zone known: its loading screen (Dungeons.Art).
 	local pic = not d.psArt and s.kind == "instance" and ns.Dungeons and ns.Dungeons.Art and ns.Dungeons.Art(s.id)
 	if pic then d.psArt = ZoneArt.Picture(d.Art, pic) end
-	local icon = KIND[s.kind] and KIND[s.kind].item and itemIcon(s.id)
+	local icon = (KIND[s.kind] and KIND[s.kind].item and itemIcon(s.id)) or (g and UI.GuideArt(g))
 	d.Icon:ClearAllPoints()
 	if icon then
 		W.Uncolor(d.Icon)
@@ -977,7 +1006,7 @@ local function renderDetails(loaded, reason)
 		d.Icon:SetPoint("TOPLEFT", d.Well, "TOPLEFT", 1, -1)
 		d.Icon:SetPoint("BOTTOMRIGHT", d.Well, "BOTTOMRIGHT", -1, 1)
 	else
-		setGlyph(d.Icon, KIND[s.kind] and KIND[s.kind].icon or "search", "text")
+		setGlyph(d.Icon, g and UI.CategoryIcon(g, true) or (KIND[s.kind] and KIND[s.kind].icon) or "search", "text")
 		d.Icon:SetSize(18, 18)
 		d.Icon:SetPoint("CENTER", d.Well, "CENTER", 0, 0)
 	end
@@ -1223,42 +1252,26 @@ local function renderDetails(loaded, reason)
 			d.ChainHead:Show()
 			cy = cy + FOLDER_H + 4
 			for i, e in ipairs(chain.quests) do
-				local r = chainRow(i)
-				local here = e.id == s.id
-				local g = CHAIN_GLYPH[e.state] or CHAIN_GLYPH.later
-				setGlyph(r.Icon, e.skipped and "skip" or g[1], e.skipped and "warning" or g[2])
-				r.Label:SetText(e.title or (L["Quest"] .. " " .. e.id))
-				W.Color(r.Label, here and "accent" or (e.state == "done" and "textDim" or "quest"))
-				local st = chainStateText(e)
-				r.State:SetText(st)
-				W.Color(r.State, e.skipped and "warning" or "textDim")
-				r.Label:SetWidth(cw - 30 - 10)
-				r.State:SetWidth(cw - 30 - 10)
-				r.psQuest = not here and e.id or nil
-				r.psTip = not here and L["Click to open its page."] or nil
-				r:SetWidth(cw)
-				r:ClearAllPoints()
-				r:SetPoint("TOPLEFT", child, "TOPLEFT", 0, -cy)
-				r:Show()
+				chainShown.quests[i] = drawChainRow(i, e, s.id, cw, child, cy)
 				cy = cy + CHAIN_ROW_H
-				chainShown.quests[i] = { id = e.id, title = e.title, state = st, here = here or nil }
 			end
-			for i = #chain.quests + 1, #d.ChainRows do d.ChainRows[i]:Hide() end
-			if chain.branches then
-				local titles = {}
-				for i, b in ipairs(chain.branches) do
-					titles[i] = b.title or (L["Quest"] .. " " .. b.id)
-					chainShown.branches[i] = titles[i]
-				end
-				d.ChainBranches:SetText(format(L["Then any of: %s"], table.concat(titles, ", ")))
+			local shown = #chain.quests
+			if chain.branches and #chain.branches > 0 then
+				d.ChainBranches:SetText(L["Follow-up quests"])
 				d.ChainBranches:SetWidth(cw - 30 - 10)
 				d.ChainBranches:ClearAllPoints()
 				d.ChainBranches:SetPoint("TOPLEFT", child, "TOPLEFT", 30, -(cy + 4))
 				d.ChainBranches:Show()
 				cy = cy + d.ChainBranches:GetStringHeight() + 10
+				for i, b in ipairs(chain.branches) do
+					shown = shown + 1
+					chainShown.branches[i] = drawChainRow(shown, b, s.id, cw, child, cy)
+					cy = cy + CHAIN_ROW_H
+				end
 			else
 				d.ChainBranches:Hide()
 			end
+			for i = shown + 1, #d.ChainRows do d.ChainRows[i]:Hide() end
 		else
 			d.ChainHead:Hide()
 			d.ChainBranches:Hide()
@@ -1302,7 +1315,7 @@ local function resultRow(i)
 	local r = rowPool[i]
 	if r then return r end
 	r = makeRow(results.Child)
-	r:SetScript("OnClick", resultClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", resultClick))
 	r:SetScript("OnDoubleClick", resultDouble)
 	rowPool[i] = r
 	return r
@@ -1336,7 +1349,8 @@ local function stale() LK.gen = LK.gen + 1 end
 -- filled for the rows drawn only (Search.Subtitle).
 local cache = {}
 local function current()
-	if cache.query == query and cache.kind == kind and cache.gen == LK.gen then return cache end
+	if cache.query == query and cache.kind == kind and cache.gen == LK.gen
+		and (cache.reason ~= "combat" or ns.Compat.InCombat()) then return cache end
 	local all, counts, list = {}, {}, {}
 	if query ~= "" then
 		all, counts = search(query, nil, { perKind = GROUP_MAX, limit = GROUP_MAX * #kinds(), subtitles = false })
@@ -1877,7 +1891,7 @@ function UI.LookupRows(parent, y, q, width, x)
 		local r = pool.rows[n]
 		if not r then
 			r = makeRow(parent)
-			r:SetScript("OnClick", pickerClick)
+			r:SetScript("OnClick", ns.Hook("click Lookup r", pickerClick))
 			pool.rows[n] = r
 		end
 		r.psQuery = q

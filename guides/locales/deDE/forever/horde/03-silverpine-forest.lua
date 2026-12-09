@@ -218,14 +218,15 @@ return {
 	["{npc:1937}: for Quinn, on the road north at the end"] = "{npc:1937}: für Quinn, am Ende auf der Straße nach Norden",
 	-- {npc:1938} Dalar Dawnweaver
 	["{npc:1938}, just north of Allister"] = "{npc:1938}, direkt nördlich von Allister",
-	-- {npc:1499} Magistrate Sevren · {area:159} Brill
-	["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1499} in {area:159}, auf dem Weg zum Zeppelin am Ende",
+	-- {npc:1952} High Executor Hadrec · {npc:1499} Magistrate Sevren · {area:159} Brill
+	-- was: ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1499} in {area:159}, auf dem Weg zum Zeppelin am Ende"
+	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
 
 	-- Step 45: North-west hills
 	["North-west hills"] = "Nördliche Westen Hügel",
 	-- {area:228} The Sepulcher · {item:3254} Skittering Blood
 	-- plural, as words: Moonrage Gluttons = {npc:1779} Moonrage Glutton · Moss Stalkers = {npc:1780} Moss Stalker · Mist Creepers = {npc:1781} Mist Creeper · Giant Grizzled Bears = {npc:1797} Giant Grizzled Bear
-	["North-west of the {area:228} the Moonrage Gluttons and Darksouls roam the hills between the road and the lake; their shackles drop from them. Past them, farther north-west, Moss Stalkers and Mist Creepers bleed the {item:3254}, and Giant Grizzled Bears roam among them for the hearts (any Grizzled Bear in the forest drops one)."] = "",
+	["North-west of the {area:228} the Moonrage Gluttons and Darksouls roam the hills between the road and the lake; their shackles drop from them. Past them, farther north-west, Moss Stalkers and Mist Creepers bleed the {item:3254}, and Giant Grizzled Bears roam among them for the hearts (any Grizzled Bear in the forest drops one)."] = "Nordwestlich des {area:228} streifen die Moonrage-Nimmersatt und Darksouls durch die Hügel zwischen Straße und See; ihre Fesseln fallen von ihnen. Hinter ihnen, weiter nordwestlich, lassen Moospirscher und Nebelkrabbler den {item:3254} fallen, und Ergraute Riesenbären streifen unter ihnen umher wegen der Herzen (jeder Grizzled Bear im Wald lässt eines fallen).",
 	-- {item:3156} Glutton Shackle
 	-- plural, as words: Moonrage Gluttons = {npc:1779} Moonrage Glutton
 	["{item:3156}, from the Moonrage Gluttons"] = "{item:3156}, von den Mondrase-Fressern",
@@ -317,8 +318,7 @@ return {
 
 	-- Step 63: Ragefire Chasm
 	-- {area:2437} Ragefire Chasm · {object:172960} Cleft of Shadow · {npc:3216} Neeru Fireblade · {npc:11520} Taragaman the Hungerer · {npc:11518} Jergosh the Invoker · {quest:5726} Hidden Enemies
-	-- was: ["{area:2437} is a dungeon for a group of five, about levels 13 to 18, and a full run takes 30 to 45 minutes. Its portal is in the {object:172960}, beside {npc:3216}.\nInside: past Oggleflint and his troggs, {npc:11520} waits in the lava cave and drops his heart. {npc:11518} and Bazzalan, further in, are for {npc:4949}'s Hidden Enemies, which this route leaves out."] = "{area:2437} ist ein Dungeon für eine Gruppe aus fünf Spielern, etwa Stufe 13 bis 18; ein kompletter Run dauert 30 bis 45 Minuten. Das Portal liegt in {object:172960}, neben {npc:3216}.\nDrinnen: Hinter Oggleflint und seinen Troggs wartet {npc:11520} in der Lavahöhle und lässt sein Herz fallen. {npc:11518} und Bazzalan, weiter drinnen, sind für Hidden Enemies von {npc:4949}, das diese Route auslässt."
-	["{area:2437} is a dungeon for a group of five, about levels 13 to 18, and a full run takes 30 to 45 minutes. Its portal is in the {object:172960}, beside {npc:3216}.\nInside: past Oggleflint and his troggs, {npc:11520} waits in the lava cave and drops his heart. {npc:11518} and Bazzalan, further in, are for {quest:5726}' Ragefire part, which this route leaves out."] = "",
+	["{area:2437} is a dungeon for a group of five, about levels 13 to 18, and a full run takes 30 to 45 minutes. Its portal is in the {object:172960}, beside {npc:3216}.\nInside: past Oggleflint and his troggs, {npc:11520} waits in the lava cave and drops his heart. {npc:11518} and Bazzalan, further in, are for {quest:5726}' Ragefire part, which this route leaves out."] = "{area:2437} ist ein Dungeon für eine Gruppe von fünf, etwa Stufe 13 bis 18, und ein kompletter Durchlauf dauert 30 bis 45 Minuten. Sein Portal ist im {object:172960}, neben {npc:3216}.\nDrinnen: hinter Oggleflint und seinen Troggs wartet {npc:11520} in der Lavahöhle und lässt sein Herz fallen. {npc:11518} und Bazzalan, weiter drin, sind für den Ragefire-Teil von {quest:5726}, den diese Route auslässt.",
 
 	-- Step 64: Neeru Fireblade
 	-- {npc:3216} Neeru Fireblade
@@ -392,6 +392,7 @@ return {
 	-- ["{npc:11066}, the enchanting trainer, works in the Drag."] = "{npc:11066}, der Verzauberkunstlehrer, arbeitet in der Gasse.",
 	-- ["{npc:11798} in {area:2361} flies druids there; then fly on to {zone:1454} for the zeppelin"] = "{npc:11798} in {area:2361} fliegt Druiden dorthin; flieg dann weiter nach {zone:1454} zum Zeppelin",
 	-- ["{npc:11799}, at the {area:2362}"] = "{npc:11799}, am Schrein: {area:2362}",
+	-- ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1499} in {area:159}, auf dem Weg zum Zeppelin am Ende",
 	-- ["{npc:1938}: take it if he offers it; it may follow his {quest:98298} series, which the route does not run"] = "{npc:1938}: Nimm sie an, wenn er sie anbietet; sie kann auf seine Reihe {quest:98298} folgen, die die Route nicht macht",
 	-- ["{npc:2121}: {quest:516}, on the south loop"] = "{npc:2121}: {quest:516}, auf der südlichen Runde",
 	-- ["{npc:246152} trains Paladins in {area:159}, a short walk north up the road from the zeppelin towers. Come back down the same road for Silverpine."] = "{npc:246152} bildet in {area:159} Paladine aus, ein kurzer Weg die Straße hinauf nach Norden von den Zeppelintürmen. Für den Silberwald kommst du dieselbe Straße zurück.",

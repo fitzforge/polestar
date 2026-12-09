@@ -3,6 +3,7 @@
 -- guide window, three guides open in tabs, on a step with three goals.
 local GF, F, P, Anim
 local TABS
+local PARTY -- ui.compactParty's probe: { the Party it stood in for }
 local function rgba(t) local r, g, b, a = t:GetVertexColor(); return { r, g, b, a } end
 local function size(fs) return select(2, fs:GetFont()) end
 local function flags(fs) return select(3, fs:GetFont()) or "" end
@@ -92,6 +93,21 @@ return {
 			probe = function() local p, rel, rp, _, y = P.foot:GetPoint(1); return { p, rp, rel == F, y } end },
 		["guideWindow.padding"] = one("rowTextX"),
 		["ui.compact"] = function() return { snapshot().person, snapshot().height } end,
+		-- A party line with no wait (the party stubbed): the compact window keeps it only with the switch on.
+		["ui.compactParty"] = { with = { ["ui.compact"] = true },
+			prepare = function()
+				PARTY = { Polestar.Party }
+				local real = Polestar.Party
+				Polestar.Party = setmetatable({ StepLine = function() return "2 of 3 on this step", false end },
+					{ __index = real or { Line = function() return nil end } })
+				GF.UpdateParty(); GF.Layout()
+			end,
+			probe = function() return GF.party:IsShown() end,
+			cleanup = function()
+				Polestar.Party = PARTY and PARTY[1]
+				PARTY = nil
+				GF.UpdateParty(); GF.Layout()
+			end },
 		["guideWindow.bgOpacity"] = function() return { snapshot().bgAlpha, rgba(F.psSkin.bg) } end,
 		["guideWindow.bgColor"] = function() return { snapshot().bgColor, rgba(F.psSkin.bg) } end,
 		["ui.opacity"] = one("alpha"),
@@ -137,6 +153,11 @@ return {
 		["guideWindow.skipButton"] = one("skip"),
 		["guideWindow.reportButton"] = one("report"),
 		["guideWindow.allStepsButton"] = function() return P.nav.AllSteps:IsShown() end,
+		["guideWindow.lookupButton"] = function() return P.nav.Lookup and P.nav.Lookup:IsShown() or false end,
+		["guideWindow.settingsButton"] = function() return P.nav.Settings and P.nav.Settings:IsShown() or false end,
+		["guideWindow.quickSettingsButton"] = function() return P.nav.QuickSettings and P.nav.QuickSettings:IsShown() or false end,
+		["guideWindow.handInButton"] = function() return P.nav.HandIn and P.nav.HandIn:IsShown() or false end,
+		["guideWindow.chooseGuideButton"] = function() return P.nav.ChooseGuide and P.nav.ChooseGuide:IsShown() or false end,
 		["guideWindow.titleSize"] = one("name"),
 		["guideWindow.lastSteps"] = function() return { P.last.psCount, snapshot().height } end,
 		["guideWindow.goalSize"] = one("rowText"),
@@ -150,6 +171,19 @@ return {
 		["guideWindow.targetBarColor"] = one("markColor"),
 		["guideWindow.noteSize"] = one("tip"),
 		["ui.showNotes"] = one("tipShown"),
+		-- An open collect goal (a quest database faked to give its item 24%): the chance on the line under it.
+		["ui.goalDropChance"] = {
+			prepare = function()
+				GF.psRealQuestDB = Polestar.QuestDB
+				Polestar.QuestDB = { IsRunning = function() return true end, DropChanceRange = function() return 24, 24 end,
+					ChanceText = function(lo) return lo .. "%" end }
+			end,
+			cleanup = function() Polestar.QuestDB, GF.psRealQuestDB = GF.psRealQuestDB, nil end,
+			probe = function()
+				local line = Polestar.UI.GoalSubline({ t = "collect", item = 1, text = "Pelt", status = "active", progress = { cur = 0, max = 10 } }) or ""
+				return (line:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+			end,
+		},
 		["ui.upcoming"] = function() return P.upnext:IsShown() and P.upnext:GetHeight() or 0 end,
 		["guideWindow.upSize"] = { with = { ["ui.upcoming"] = 3 }, probe = function()
 			for _, fs in ipairs({ P.upnext:GetRegions() }) do if fs.GetFont and fs:IsShown() then return size(fs) end end

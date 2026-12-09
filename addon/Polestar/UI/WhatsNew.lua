@@ -49,6 +49,70 @@ end
 -- (`setting`, a settings key: the note opens the settings on it).
 local NOTES = {
 	{
+		version = "0.4.5",
+		notes = {
+			{ glyph = "dart", color = "accent", head = L["Ground trail (beta)"], text = function()
+				return L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."]:format(cmd("/polestar trail"))
+			end },
+			{ glyph = "icon-group", color = "accent", head = L["Group Finder"], text = function()
+				return L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."]
+			end },
+			{ glyph = "icon-hearth", color = "accent", head = L["Getting there"], text = function()
+				return L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."]
+			end },
+			{ glyph = "icon-freemode", color = "accent", head = L["Free mode, steadier"], text = function()
+				return L["The quest you pick stays first, skips stay skipped, dungeon drops lead to the entrance, and level 60 works."]
+			end },
+			{ glyph = "icon-dungeon", color = "accent", head = L["Several dungeons, one trip"], text = function()
+				return L["Tick more than one in the Dungeons window and Polestar picks up and hands in for all of them."]
+			end },
+			{ glyph = "check", color = "accent", head = L["End of a guide"], text = function()
+				return L["The window says where you'll stand next and has a Start button for the next guide."]
+			end },
+			{ glyph = "eye", color = "accent", head = L["Your way"], setting = "ui.sounds", text = function()
+				return L["Size buttons, text from 50 % to 150 %, a switch for every sound; right-click the XP bar to pick which quests count."]
+			end },
+			{ glyph = "icon-talk", color = "accent", head = L["Polestar in Turkish"], text = function()
+				return L["Choose Türkçe in Settings > Setup > General > Language, or type %s, then %s."]:format(cmd("/polestar language trTR"), cmd("/reload"))
+			end },
+			{ glyph = "check", color = "success", head = L["Fixes from your reports"], text = function()
+				return L["Steps, floors, cave mouths, flights and hand-ins fixed. Found something off? Type %s."]:format(cmd("/polestar report"))
+			end },
+		},
+	},
+	{
+		version = "0.4.4",
+		notes = {
+			{ glyph = "icon-craft", color = "accent", head = L["Profession guides rebuilt"], text = function()
+				return L["21 guides, 7 of them pairs: simple steps, pick how to get each material, a shopping list, specialisations."]
+			end },
+			{ glyph = "prof-mining", color = "accent", head = L["Where to gather"], setting = "nav.gatherNodes", text = function()
+				return L["Spawn points on your map and minimap; the arrow leads into areas safe at your level, or to the water's edge."]
+			end },
+			{ glyph = "icon-freemode", color = "accent", head = L["Free mode"], text = function()
+				return L["Take any quests and Polestar orders them and leads you. Type %s; turn it off to go back to your guide."]:format(cmd("/polestar free"))
+			end },
+			{ glyph = "icon-dungeon", color = "accent", head = L["Dungeons, inside and out"], text = function()
+				return L["Inside, a tracker shows what your quests need and which boss drops it; pick-up guides lead the work outside."]
+			end },
+			{ glyph = "icon-achieve", color = "accent", head = L["Dungeon Set 2"], text = function()
+				return L["A Tier 0.5 guide for every class on both sides, in your class quests: what to buy, where each part drops."]
+			end },
+			{ glyph = "icon-hearth", color = "accent", head = L["Quicker ways there"], text = function()
+				return L["The route takes your Hearthstone or class teleport, one click to cast; flight paths kept per character."]
+			end },
+			{ glyph = "bolt", color = "accent", head = L["Smoother play"], text = function()
+				return L["Switching guide tabs takes about half the time; the minimap route line rests while you stand still."]
+			end },
+			{ glyph = "eye", color = "accent", head = L["Hide quest log notices"], setting = "guideWindow.questLogNotices", text = function()
+				return L["Turn off the \"quests aren't part of your route\" line and the guide window's other quest log notices."]
+			end },
+			{ glyph = "check", color = "success", head = L["Fixes from your reports"], text = function()
+				return L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."]:format(cmd("/polestar report"))
+			end },
+		},
+	},
+	{
 		version = "0.4.3",
 		notes = {
 			{ glyph = "dart", color = "accent", head = L["A smarter arrow"], text = function()
@@ -343,11 +407,11 @@ local function linkNote(p, n, key)
 	if not n.Hit then
 		local b = CreateFrame("Button", nil, p)
 		W.Hover(b)
-		b:SetScript("OnClick", function()
+		b:SetScript("OnClick", ns.Hook("click WhatsNew b", function()
 			local k = n.psSetting
 			close()
 			if k and UI.ShowSetting then UI.ShowSetting(k) end
-		end)
+		end))
 		b:SetScript("OnEnter", function(self)
 			W.Color(n.Chevron, "text")
 			W.Tooltip(self, "ANCHOR_TOP", n.Head:GetText(), { L["Click to open this setting."] })

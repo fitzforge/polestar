@@ -14,6 +14,7 @@ pub mod codex;
 pub mod corrections;
 pub mod credit;
 pub mod diff;
+pub mod dungeon_art;
 pub mod dungeons;
 pub mod extras;
 pub mod factions;
@@ -49,6 +50,7 @@ pub mod talk;
 pub mod tdb;
 pub mod trainers;
 pub mod travel;
+pub mod walked;
 pub mod worldmap;
 
 pub use build::{quest_drop, run, write, Options, Output, Placeholders, MAX_QUEST_DROP, VERSION};

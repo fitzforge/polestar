@@ -31,7 +31,10 @@
 -- same card: his crest alone (founder-emblem, 40 px, untinted, no ring, where
 -- the others have their tinted glyph in the ring), "The Polestar founder is nearby!", his name and the
 -- zone, and in the row a nudge to wave; its Target button targets him and
--- waves (QoL.Buttons.FounderMacro, as the rare button does).
+-- waves (QoL.Buttons.FounderMacro, as the rare button does). One wave and
+-- done (#4987): only a plain left click waves (`type1`), and the one that
+-- waved (out of combat) turns the button into a disabled "Waved" and takes
+-- him off the rare button (Rares.FounderWaved); the card closes on its own.
 --
 --   Rares.Toast.Show(alert)   alert as Rares.AlertOf builds it
 --   Rares.Toast.Hide()
@@ -102,21 +105,35 @@ function T.TargetMacro(a)
 	return B.RareCardMacro(a.name)
 end
 
--- Let go of the secure button: hidden and anchored nowhere. Out of combat
--- only (PLAYER_REGEN_DISABLED runs before the lockdown).
-local function disarm()
+-- Let go of the secure button: hidden and anchored nowhere; with `clear`
+-- (a waved founder's card) holding no macro either. Out of combat only
+-- (PLAYER_REGEN_DISABLED runs before the lockdown).
+local function disarm(clear)
 	local s = T.secure
 	if not s or lockdown() then return end
 	s:Hide()
 	s:ClearAllPoints()
+	if clear then
+		s:SetAttribute("type", nil)
+		s:SetAttribute("type1", nil)
+		s:SetAttribute("macrotext", nil)
+	end
 end
 
 -- The card's Target button: shown for an alert with a macro; enabled once
 -- the secure button over it has that macro, else disabled, with a tooltip
--- naming the rare button and its key.
+-- naming the rare button and its key. On the founder's card after the
+-- player's wave (#4987): "Waved", disabled, for as long as the card shows.
 local function paintTarget(shown, armed)
 	local b = f.Target
 	b:SetShown(shown)
+	if shown and current and current.waved then
+		W.SetButtonText(b, L["Waved"])
+		b:SetEnabled(false)
+		b:SetAlpha(0.5)
+		b.psTip, b.psTipLines = nil, nil
+		return
+	end
 	b:SetEnabled(armed)
 	b:SetAlpha(armed and 1 or 0.5)
 	if armed or not shown then
@@ -134,11 +151,14 @@ end
 
 -- Give the secure button the current alert's macro and lay it over the
 -- card's Target button, out of combat; in combat the button shows disabled.
+-- The founder's wave answers only a plain left click (`type1`: a modified or
+-- right click finds no action), and once waved the card keeps no macro.
 local function arm()
-	local text = current and T.TargetMacro(current)
+	local text = current and not current.waved and T.TargetMacro(current)
 	if not text then
-		disarm()
-		paintTarget(false, false)
+		local waved = current ~= nil and (current.waved or false)
+		disarm(waved)
+		paintTarget(waved, false)
 		return
 	end
 	if lockdown() then
@@ -146,8 +166,10 @@ local function arm()
 		return
 	end
 	local s = T.secure
+	local founder = current.kind == "founder"
 	s:SetAttribute("useOnKeyDown", false)
-	s:SetAttribute("type", "macro")
+	s:SetAttribute("type", not founder and "macro" or nil)
+	s:SetAttribute("type1", founder and "macro" or nil)
 	s:SetAttribute("macrotext", text)
 	s:ClearAllPoints()
 	s:SetAllPoints(f.Target)
@@ -166,7 +188,7 @@ local function buildSecure()
 	-- the release only, a press-acting button did nothing (0.3.6: Target on
 	-- the card never targeted). Both are registered, and arm() sets
 	-- useOnKeyDown false: one action, on the release, whatever the CVar.
-	s:RegisterForClicks("AnyUp", "AnyDown")
+	s:RegisterForClicks("LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown")
 	-- The card's button draws it: hover reaches it from here.
 	s:SetScript("OnEnter", function()
 		f.Target:LockHighlight()
@@ -178,6 +200,13 @@ local function buildSecure()
 		local h = f.Target:GetScript("OnLeave")
 		if h then h(f.Target) end
 	end)
+	-- The release ran the macro (useOnKeyDown false, see arm): the founder's
+	-- wave, from a plain left click out of combat, is done once.
+	s:HookScript("PostClick", ns.Hook("click Toast s PostClick", function(_, button, down)
+		if down or button ~= "LeftButton" or lockdown() then return end
+		if IsModifierKeyDown and IsModifierKeyDown() then return end
+		if current and current.kind == "founder" and not current.waved and Rares.FounderWaved then Rares.FounderWaved() end
+	end))
 	T.secure = s
 	-- Made in a fight (a /reload): shown but anchored nowhere until it ends.
 	if not lockdown() then s:Hide() end
@@ -458,6 +487,15 @@ function T.Hide()
 	current = nil
 	disarm()
 	if f then f:Hide() end
+end
+
+-- The player waved at the founder (Rares.FounderWaved): his card stays up
+-- and closes on its own, its button "Waved" and unable to wave again.
+-- Out of combat only, as the wave that counts is.
+function T.Waved()
+	if not (current and current.kind == "founder") then return end
+	current.waved = true
+	arm()
 end
 
 -- A fight starts: before the lockdown, let go of the secure button so the

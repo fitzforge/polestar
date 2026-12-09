@@ -11,6 +11,8 @@ return {
 	["Fly to {area:42}"] = "{area:42}(으)로 날아가세요",
 	-- {area:42} Darkshire · {zone:1431} Duskwood · {area:69} Lakeshire
 	["Fly to {area:42} for {zone:1431}'s second loop: from {area:69}'s gryphon master if you come from the Redridge guide."] = "{zone:1431}의 두 번째 순회를 위해 {area:42}(으)로 날아가십시오: 붉은마루 산맥 가이드에서 왔다면 {area:69}의 그리폰 조련사에게서 출발합니다.",
+	-- {npc:6790} Innkeeper Trelayne
+	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, 여관",
 
 	-- Step 2: Blind Mary
 	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery

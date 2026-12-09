@@ -17,7 +17,8 @@ const MIN_LOOT: f64 = 1.0;
 const OWN_LOOT: f64 = 5.0;
 const BOSS_LOOT_CAP: usize = 30;
 const ORIGINAL_MAPS: f64 = 1000.0;
-const MAX_LEVEL: f64 = 60.0;
+/// The level cap: a range's top never runs past it (the bosses' here, the quests' in journal.rs).
+pub(crate) const MAX_LEVEL: f64 = 60.0;
 const ZONE_MAX: f64 = 20000.0;
 
 static JUNK_NPC: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(?:\[|zz|Test |Monster - )|\(DND\)|(?-u:\b)DND(?-u:\b)|Trigger|Bunny|Invisible").unwrap());
@@ -121,7 +122,8 @@ const DOOR_YARDS: f64 = 30.0;
 const TABLE_YARDS: f64 = 60.0;
 
 /// instances.js `chooseEntrance`: a table entry's `A` (the Alliance's own way in) rides along as entrance.A, its
-/// `doors` (other ways in open to both sides: Blackrock Mountain's two, #3348) as entrance.doors ([ { map, x, y } ]);
+/// `doors` (other ways in open to both sides: Blackrock Mountain's two, #3348) as entrance.doors ([ { map, x, y, wing? } ],
+/// a door's `wing` the part of the instance it leads into: Dire Maul's east, west and north portals, #5460);
 /// its `z` (the door's floor where floors stack: the Excavation Site's door over Thelgen Rock) as entrance.z when the
 /// chosen point lies within DOOR_YARDS of the entry's on the same map (a recording's point near it too).
 fn choose_entrance(name: &str, recorded: &V, table: &V, guides: &[GuideGoto], corpse: Option<&super::client::Corpse>, zones: &V, frames: &V, prefer: &[f64]) -> V {
@@ -142,6 +144,9 @@ fn choose_entrance(name: &str, recorded: &V, table: &V, guides: &[GuideGoto], co
 			dobj.set("map", d.get("map").num());
 			dobj.set("x", round1(d.get("x").num()));
 			dobj.set("y", round1(d.get("y").num()));
+			if d.get("wing").truthy() {
+				dobj.set("wing", d.get("wing"));
+			}
 			list.push(V::Obj(dobj));
 		}
 		o.set("doors", list);

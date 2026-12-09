@@ -1,7 +1,7 @@
 'use strict';
 // Dungeons in the route, in every skin at the game's UI scales 0.64, 1.0 and 1.5: the guide window's question
-// at a dungeon not answered yet (Ask me), the start-looking line a few steps before a chosen dungeon's run, "No
-// group? Skip it" at the run, the quests kept in the log after it; the settings window on Guide > Automation (Dungeons
+// at a dungeon not answered yet (Ask me) and "No group? Skip it" at a chosen dungeon's run; the settings window on
+// Guide > Automation (Dungeons
 // in my route) and on Discovery > Dungeons (an answer per dungeon). A Tauren Hunter
 // at 18 on the shipped Barrens guide, Wailing Caverns ahead. The game's UI scale is UIParent's: everything under
 // it is drawn at that scale, as in the client.
@@ -11,7 +11,7 @@
 // player of the held-back build sees: no banner, no row.
 //
 // Shots: <skin>-<scale>-<surface> (studio dungeon-route/polestar-064-ask ...), scale 064, 100 or 150; surface
-// ask, soon, nogroup, kept, automation, discovery, and held-guide, held-automation, held-discovery (switch off). The
+// ask, nogroup, automation, discovery, and held-guide, held-automation, held-discovery (switch off). The
 // skins and their loading are the skins scenario's.
 
 const skins = require('./skins');
@@ -38,16 +38,13 @@ function pick(name) {
 }
 const LOOKS = ['polestar', 'halo', ...Object.keys(SKINS).filter((n) => n !== 'polestar')];
 
-// What the engine says about the dungeon, for the guide window's banner (Engine.DungeonQuestion, DungeonSoon,
-// DungeonRun; the notice SkipDungeon leaves). Wailing Caverns' real quests on this guide.
+// What the engine says about the dungeon, for the guide window's banner (Engine.DungeonQuestion, DungeonRun).
+// Wailing Caverns' real quests on this guide.
 const BANNER = {
 	ask: `local E = Polestar.Engine
 E.DungeonQuestion = function() return { map = 43, name = "Wailing Caverns", quests = 3, runIn = 5 } end`,
-	soon: `local E = Polestar.Engine
-E.DungeonSoon = function() return { map = 43, name = "Wailing Caverns", steps = 3 } end`,
 	nogroup: `local E = Polestar.Engine
 E.DungeonRun = function() return { map = 43, name = "Wailing Caverns" } end`,
-	kept: `Polestar.UI.GuideFrame.notices.dungeonKept = { map = 43, titles = { "Deviate Hides", "Smart Drinks", "Serpentbloom" } }`,
 };
 
 // Dungeons in the route turned on (Core/Init.lua's switch), before the settings' addon loads and lists its rows.
@@ -72,9 +69,7 @@ stub.advance(1)`;
 
 const SURFACES = {
 	ask: { capture: ['PolestarGuideFrame'], lua: `${ON}\n${BANNER.ask}\nPolestar.UI.GuideFrame.Layout()` },
-	soon: { capture: ['PolestarGuideFrame'], lua: `${ON}\n${BANNER.soon}\nPolestar.UI.GuideFrame.Layout()` },
 	nogroup: { capture: ['PolestarGuideFrame'], lua: `${ON}\n${BANNER.nogroup}\nPolestar.UI.GuideFrame.Layout()` },
-	kept: { capture: ['PolestarGuideFrame'], lua: `${ON}\n${BANNER.kept}\nPolestar.UI.GuideFrame.Layout()` },
 	automation: { capture: ['PolestarOptions'], lua: `${ON}\n${SETTINGS('guide', 'Automation')}` },
 	discovery: { capture: ['PolestarOptions'], lua: `${ON}\n${SETTINGS('dungeons')}` },
 	'held-guide': { capture: ['PolestarGuideFrame'], lua: HELD },
@@ -104,7 +99,6 @@ module.exports = {
 	guide: { id: 'forever/horde/02-the-barrens', step: 40 },
 	settings: {},
 	window: skins.window,
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	shots,

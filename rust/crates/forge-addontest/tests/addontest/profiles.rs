@@ -231,7 +231,7 @@ fn a_migration_runs_once_over_every_profile_before_init_and_over_a_string_from_b
 	assert_eq!(first["now"], 2);
 	// Skip grey quests stays off in a profile saved before 0.4.3 (Engine's skipGreyOn, once, over the saved profiles).
 	assert_eq!(first["raid"], json!({ "new": { "size": 3 }, "old": {}, "behavior": { "skipGrey": false } }));
-	assert_eq!(first["marks"], json!({ "move-size": true, "late": true, "skipGreyOn": true }));
+	assert_eq!(first["marks"], json!({ "move-size": true, "late": true, "skipGreyOn": true, "materialsAskGone": true, "suggestFromList": true }));
 	assert_eq!(first["before"], json!({ "new.size": 4 }), "a string from before the migration is migrated");
 	assert_eq!(first["after"], json!({}));
 	assert_eq!(first["afterDropped"], json!(["old.size"]));
@@ -437,7 +437,7 @@ fn a_malformed_or_hostile_string_is_refused_and_changes_nothing() {
 	let why = &out["why"];
 	assert_eq!(why["empty"], "Paste a profile string.");
 	assert_eq!(why["words"], "This is not a Polestar profile string.");
-	assert_eq!(why["guide"], "This is a guide import string: paste it on the Import page.");
+	assert_eq!(why["guide"], "This is a guide import string: paste it under Settings, Community guides, Import a guide.");
 	assert_eq!(why["newer"], "This profile string needs a newer Polestar.");
 	assert_eq!(why["newerFormat"], "This profile string needs a newer Polestar.");
 	for k in ["checksum", "cut", "notJson", "noSettings", "deep", "code"] {

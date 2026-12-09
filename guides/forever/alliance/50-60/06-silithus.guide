@@ -75,6 +75,7 @@ step Cenarion Hold
   zone Silithus
   tip Ride on west to Cenarion Hold. Beetix Ficklespragg stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
   getfp "Cenarion Hold"
+  sethome "Cenarion Hold" npc 15174   -- Calandrath
   accept 8277                         -- Beetix Ficklespragg
   turnin 8275                         -- Windcaller Proudhorn
   accept 8280                         -- Windcaller Proudhorn

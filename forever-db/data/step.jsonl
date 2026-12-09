@@ -135,9 +135,6 @@
 {"action":"gotcha","id":"628:s:8ebec56f","n":4,"quest":628,"text":"Elder Saltwater Crocolisk is elite on this server; bring a group or pull it to the Grom'Gol guards if you are Horde."}
 {"action":"gotcha","id":"639:s:8ebec56f","n":3,"quest":639,"text":"Syndicate mobs in Stromgarde are elite; a group is advised."}
 {"action":"accept","id":"641:s:9f9e9d3d","n":1,"quest":641,"target":2706,"target_kind":"npc","text":"Accept from Tor'gan, who hands over the restored Sigil of Thoradin."}
-{"action":"use-item","count":8,"id":"654:s:87d18922","n":2,"quest":654,"target":9437,"target_kind":"item","text":"Use the untested basilisk samples until you have 8 acceptable ones. Many tests fail and the sample is destroyed."}
-{"action":"use-item","count":8,"id":"654:s:7f1ed647","n":3,"quest":654,"target":9439,"target_kind":"item","text":"Use the untested hyena samples until you have 8 acceptable ones."}
-{"action":"use-item","count":8,"id":"654:s:764a0a12","n":4,"quest":654,"target":9442,"target_kind":"item","text":"Use the untested scorpid samples until you have 8 acceptable ones."}
 {"action":"accept","id":"666:s:4d6d7859","n":1,"quest":666,"target":2774,"target_kind":"npc","text":"Accept at Faldir's Cove; you receive the Goggles of Gem Hunting."}
 {"action":"accept","id":"667:s:1c8a1cbc","n":1,"quest":667,"target":2610,"target_kind":"npc","text":"Accepting the quest starts the naga attack right away."}
 {"action":"gotcha","id":"668:s:8ebec56f","n":2,"quest":668,"text":"Elven Gems are handed to you when you accept, and the turn-in NPC is only a few steps away."}
@@ -558,8 +555,6 @@
 {"action":"gotcha","id":"4603:s:8ebec56f-2","n":3,"quest":4603,"text":"The objects drop inside the Gnomeregan dungeon, so a group is advised."}
 {"action":"loot","count":1,"id":"4604:s:411c6bf7","n":1,"quest":4604,"target_kind":"npc","text":"Get a Grime-Encrusted Object as a drop from Gnomeregan troggs, leper gnomes, Dark Iron agents or holdouts."}
 {"action":"gotcha","id":"4734:s:8ebec56f-2","n":3,"quest":4734,"text":"The Rookery is in Upper Blackrock Spire, a raid instance, so you need a group."}
-{"action":"use-item","id":"4743:s:5673ae86","n":1,"quest":4743,"target":12339,"target_kind":"item","text":"Open the gift you get on accepting. It holds the Orb of Draconic Energy and the Unforged Seal."}
-{"action":"collect-object","id":"4743:s:d59336e6","n":5,"quest":4743,"target":175322,"target_kind":"object","text":"Loot the forged seal object from the ground."}
 {"action":"accept","id":"4765:s:05d3edd7","n":1,"quest":4765,"target":9565,"target_kind":"npc","text":"Accept from Mayara Brightwing; she hands over Ridgewell's Crate."}
 {"action":"gotcha","id":"4765:s:8ebec56f","n":3,"quest":4765,"text":"On Forever the item-choice rewards (Blinkstrike Armguards and Swiftfoot Treads) were removed."}
 {"action":"gotcha","id":"4771:s:8ebec56f-3","n":4,"quest":4771,"text":"This is a dungeon quest and Vectus is elite, so bring a group."}
@@ -656,7 +651,6 @@
 {"action":"gotcha","id":"5384:s:8ebec56f-3","n":4,"quest":5384,"text":"Kirtonos is an elite boss inside a dungeon, so bring a full group."}
 {"action":"gotcha","id":"5385:s:8ebec56f","n":3,"quest":5385,"text":"The remains item comes from the previous quest (5204) and must still be in your bags when you turn in."}
 {"action":"loot","count":20,"id":"5402:s:ed04cad3","n":1,"place":{"map":0,"x":1348.5,"y":-1208.5},"quest":5402,"target":12840,"target_kind":"item","text":"Collect 20 stones from undead in Western Plaguelands, e.g. skeletons and ghouls around Andorhal."}
-{"action":"accept","id":"5462:s:85900518","n":1,"quest":5462,"target":11286,"target_kind":"npc","text":"Accept from Magistrate Marduke; the Keepsake of Remembrance is provided."}
 {"action":"gotcha","id":"5466:s:8ebec56f","n":5,"quest":5466,"text":"Ras is an elite boss in Scholomance and needs a dungeon group."}
 {"action":"accept","id":"5504:s:70bae0f9","n":1,"quest":5504,"target":10856,"target_kind":"npc","text":"Pick up from Hasana at the Bulwark; you must be Revered with the Argent Dawn first."}
 {"action":"other","count":10,"id":"5504:s:8b2b2b7d","n":2,"quest":5504,"target":12844,"target_kind":"item","text":"Collect 10 Valor Tokens. They are rewards from the Argent Dawn token turn-in quests."}
@@ -751,10 +745,6 @@
 {"action":"gotcha","id":"6644:s:8ebec56f","n":3,"quest":6644,"text":"The Lava Core drops from elite mobs in the Molten Core raid, so you need a raid group to get it."}
 {"action":"gotcha","id":"6646:s:8ebec56f","n":3,"quest":6646,"text":"Lokhtos is inside Blackrock Depths, a dungeon, so you need a group to reach him."}
 {"action":"accept","id":"6662:s:2c8d92ae","n":1,"quest":6662,"target":12997,"target_kind":"npc","text":"Accept from Monty on the Ironforge side of the Deeprun Tram; he gives you the Carton of Mystery Meat."}
-{"action":"kill","count":1,"id":"6824:s:1b0d77ff","n":2,"quest":6824,"target":12259,"target_kind":"npc","text":"Kill the raid boss Gehennas and loot his hand."}
-{"action":"kill","count":1,"id":"6824:s:242f71ab","n":3,"quest":6824,"target":12264,"target_kind":"npc","text":"Kill the raid boss Shazzrah and loot his hand."}
-{"action":"kill","count":1,"id":"6824:s:776bdc34","n":4,"quest":6824,"target":12098,"target_kind":"npc","text":"Kill the raid boss Sulfuron Harbinger and loot his hand."}
-{"action":"gotcha","id":"6824:s:8ebec56f","n":6,"quest":6824,"text":"All four targets are Molten Core raid bosses, so a 40-player raid is needed. It may take more than one lockout."}
 {"action":"gotcha","id":"6827:s:8ebec56f-2","n":3,"quest":6827,"text":"This is a battleground quest. It can only be done inside Alterac Valley, where the commander mobs are tough PvP targets."}
 {"action":"gotcha","id":"6846:s:8ebec56f","n":4,"quest":6846,"text":"Stormpike Assault Orders vanish 15 minutes after they are created."}
 {"action":"craft","count":30,"id":"6862:s:14cdd0a5","n":1,"quest":6862,"target":12359,"target_kind":"item","text":"Smelt or buy 30 Thorium Bars; smelting uses one Thorium Ore per bar."}
@@ -783,7 +773,6 @@
 {"action":"gotcha","id":"7042:s:8ebec56f","n":3,"quest":7042,"text":"You can only get this quest during the Winter Veil holiday event."}
 {"action":"gotcha","id":"7043:s:8ebec56f-2","n":4,"quest":7043,"text":"This is a Winter Veil quest, so it is available only during the holiday."}
 {"action":"gotcha","id":"7044:s:8ebec56f-3","n":5,"quest":7044,"text":"This is a dungeon quest with elite bosses, and you need to clear both the orange and purple wings."}
-{"action":"combine","id":"7067:s:9d052a3a","n":5,"quest":7067,"target":17758,"target_kind":"item","text":"Use a gem to combine the five gems and the Amulet of Spirits into the Amulet of Union."}
 {"action":"gotcha","id":"7068:s:8ebec56f-3","n":3,"quest":7068,"text":"On Forever, the shadowshard pendant reward choices were removed."}
 {"action":"gotcha","id":"7070:s:8ebec56f-3","n":3,"quest":7070,"text":"On Forever this quest no longer gives the shadowshard pendant rewards."}
 {"action":"gotcha","id":"7082:s:8ebec56f","n":3,"quest":7082,"text":"PvP battleground objective. The credit target has no world spawn, so you only get credit when an Alliance graveyard is assaulted in Alterac Valley."}
@@ -907,19 +896,19 @@
 {"action":"gotcha","id":"7877:s:8ebec56f-2","n":4,"quest":7877,"text":"On Forever, Backwood Helm, Bonecrusher and Sedge Boots are no longer reward choices."}
 {"action":"craft","count":3,"id":"7881:s:d92162fc","n":1,"quest":7881,"target":2309,"target_kind":"item","text":"Leatherworkers make 3 boots, each from 8 Light Leather and 5 Coarse Thread; you can also buy them from another player."}
 {"action":"gotcha","id":"7881:s:8ebec56f","n":3,"quest":7881,"text":"This quest is only available while the Darkmoon Faire event is running."}
-{"action":"gotcha","id":"7881:s:8ebec56f-2","n":4,"quest":7881,"text":"On Forever this quest no longer rewards a Darkmoon Faire Prize Ticket."}
+{"action":"gotcha","id":"7881:s:8ebec56f-2","n":4,"quest":7881,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"craft","count":3,"id":"7882:s:f0ba6b1c","n":1,"quest":7882,"target":2314,"target_kind":"item","text":"Leatherworking makes these (spell 2166). Each one takes 10 Medium Leather, 2 Cured Medium Hide and 2 Coarse Thread."}
 {"action":"gotcha","id":"7882:s:8ebec56f","n":3,"quest":7882,"text":"You can only do this quest while the Darkmoon Faire event is running."}
-{"action":"gotcha","id":"7882:s:8ebec56f-2","n":4,"quest":7882,"text":"On Forever the reward no longer includes 4 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7882:s:8ebec56f-2","n":4,"quest":7882,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"craft","count":3,"id":"7883:s:dd8937a8","n":1,"quest":7883,"target":5739,"target_kind":"item","text":"Leatherworkers make three harnesses; each takes 14 Heavy Leather, 2 Fine Thread and 1 Iron Buckle. Buying them is the other way to get them."}
 {"action":"gotcha","id":"7883:s:8ebec56f","n":3,"quest":7883,"text":"You can only do this quest while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7883:s:8ebec56f-2","n":4,"quest":7883,"text":"On Forever the reward is 8 Darkmoon Prize Tickets."}
+{"action":"gotcha","id":"7883:s:8ebec56f-2","n":4,"quest":7883,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"craft","count":1,"id":"7884:s:5194fb48","n":1,"quest":7884,"target":8185,"target_kind":"item","text":"Use Leatherworking to make the leggings. You need 14 Thick Leather, 28 Turtle Scale and 1 Heavy Silken Thread."}
 {"action":"gotcha","id":"7884:s:8ebec56f","n":3,"quest":7884,"text":"You can only do this quest while the Darkmoon Faire world event is active."}
-{"action":"gotcha","id":"7884:s:8ebec56f-2","n":4,"quest":7884,"text":"On Forever this quest no longer gives the 12 Darkmoon Faire Prize Tickets as a reward."}
+{"action":"gotcha","id":"7884:s:8ebec56f-2","n":4,"quest":7884,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"turn-in","count":8,"id":"7885:s:bf3dc0d9","n":2,"quest":7885,"target":14833,"target_kind":"npc","text":"Give the 8 kits to Chronos at the Darkmoon Faire while the Faire is running."}
 {"action":"gotcha","id":"7885:s:8ebec56f","n":3,"quest":7885,"text":"You can only do this while the Darkmoon Faire is running."}
-{"action":"gotcha","id":"7885:s:8ebec56f-2","n":4,"quest":7885,"text":"On Forever this quest no longer gives the 20 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7885:s:8ebec56f-2","n":4,"quest":7885,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7889:s:8ebec56f","n":3,"quest":7889,"text":"You can only get this quest while the Darkmoon Faire world event is running."}
 {"action":"craft","count":7,"id":"7890:s:1bb719ab","n":1,"quest":7890,"target":3486,"target_kind":"item","text":"Blacksmiths make these with the Heavy Grinding Stone recipe, 3 Heavy Stone each. You can also buy them from other players."}
 {"action":"gotcha","id":"7890:s:8ebec56f","n":3,"quest":7890,"text":"You can only do this while the Darkmoon Faire world event is running."}
@@ -928,29 +917,29 @@
 {"action":"gotcha","id":"7891:s:8ebec56f-2","n":4,"quest":7891,"text":"The bracers have to be crafted by a blacksmith, or bought from one."}
 {"action":"craft","count":1,"id":"7892:s:f1ac5c01","n":1,"quest":7892,"target":7945,"target_kind":"item","text":"Blacksmiths make it with 16 Mithril Bar, 1 Black Pearl, 4 Shadowgem, 1 Solid Grinding Stone and 2 Heavy Leather."}
 {"action":"gotcha","id":"7892:s:8ebec56f","n":3,"quest":7892,"text":"You can only do this while the Darkmoon Faire is running."}
-{"action":"gotcha","id":"7892:s:8ebec56f-2","n":4,"quest":7892,"text":"On Forever this quest no longer gives the 12 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7892:s:8ebec56f-2","n":4,"quest":7892,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"craft","count":8,"id":"7893:s:c7c8ff9a","n":1,"quest":7893,"target":12644,"target_kind":"item","text":"Blacksmiths craft each stone from 4 Dense Stone, or players can buy them from others. You need 8."}
-{"action":"gotcha","id":"7893:s:8ebec56f","n":3,"quest":7893,"text":"You can only get and turn in this quest while the Darkmoon Faire is in town. On Forever it no longer rewards 20 Prize Tickets."}
+{"action":"gotcha","id":"7893:s:8ebec56f","n":3,"quest":7893,"text":"You can only get and turn in this quest while the Darkmoon Faire is in town. On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7894:s:8ebec56f","n":3,"quest":7894,"text":"Only available while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7894:s:8ebec56f-2","n":4,"quest":7894,"text":"On Forever this quest no longer rewards a Darkmoon Faire Prize Ticket, even though the completion text mentions one."}
+{"action":"gotcha","id":"7894:s:8ebec56f-2","n":4,"quest":7894,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7895:s:8ebec56f","n":3,"quest":7895,"text":"You can only do this while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7895:s:8ebec56f-2","n":4,"quest":7895,"text":"On Forever this quest no longer rewards Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7895:s:8ebec56f-2","n":4,"quest":7895,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7896:s:8ebec56f","n":3,"quest":7896,"text":"You can only do this while the Darkmoon Faire is in town."}
 {"action":"craft","count":6,"id":"7897:s:57e64b8e","n":1,"quest":7897,"target":11590,"target_kind":"item","text":"Engineering recipe; each kit takes one Mithril Bar, one Heavy Leather and one Solid Blasting Powder. You can also buy the kits from other players."}
 {"action":"gotcha","id":"7897:s:8ebec56f","n":3,"quest":7897,"text":"You can only do this quest while the Darkmoon Faire is in town."}
-{"action":"gotcha","id":"7897:s:8ebec56f-2","n":4,"quest":7897,"text":"On Forever this quest no longer rewards 12 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7897:s:8ebec56f-2","n":4,"quest":7897,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7898:s:8ebec56f","n":3,"quest":7898,"text":"You can only turn this in while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7898:s:8ebec56f-2","n":4,"quest":7898,"text":"On Forever this no longer rewards Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7898:s:8ebec56f-2","n":4,"quest":7898,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7899:s:8ebec56f","n":3,"quest":7899,"text":"Can only be turned in while the Darkmoon Faire world event is active."}
-{"action":"gotcha","id":"7899:s:8ebec56f-3","n":4,"quest":7899,"text":"On Forever this no longer gives a Prize Ticket."}
+{"action":"gotcha","id":"7899:s:8ebec56f-3","n":4,"quest":7899,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7900:s:8ebec56f","n":3,"quest":7900,"text":"You can only get and turn in this quest while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7900:s:8ebec56f-2","n":4,"quest":7900,"text":"On Forever this quest no longer gives the 4 Darkmoon Faire Prize Tickets. It mainly gives Darkmoon Faire reputation."}
+{"action":"gotcha","id":"7900:s:8ebec56f-2","n":4,"quest":7900,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7901:s:8ebec56f","n":3,"quest":7901,"text":"You can only get this quest while the Darkmoon Faire event is running."}
 {"action":"accept","id":"7902:s:716dff8d","n":1,"quest":7902,"target":14829,"target_kind":"npc","text":"Accept at the Darkmoon Faire while the faire event is active."}
 {"action":"gotcha","id":"7902:s:8ebec56f","n":4,"quest":7902,"text":"You can only get this quest while the Darkmoon Faire is running."}
-{"action":"gotcha","id":"7902:s:8ebec56f-2","n":5,"quest":7902,"text":"On Forever, turning this in no longer gives the 12 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7902:s:8ebec56f-2","n":5,"quest":7902,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"accept","id":"7903:s:716dff8d","n":1,"quest":7903,"target":14829,"target_kind":"npc","text":"Accept from Yebb Neblegear at the Darkmoon Faire; only available while the Faire event is running."}
-{"action":"gotcha","id":"7903:s:8ebec56f","n":4,"quest":7903,"text":"Darkmoon Faire event quest. On Forever it no longer rewards 20 prize tickets, even though the completion text mentions tickets."}
+{"action":"gotcha","id":"7903:s:8ebec56f","n":4,"quest":7903,"text":"A Darkmoon Faire event quest. On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"combine","count":1,"id":"7907:s:1fa17ebd","n":1,"quest":7907,"target":19228,"target_kind":"item","text":"Use the Ace of Beasts with the seven other Beast cards in your bags to make the deck. Using the deck starts this quest."}
 {"action":"combine","count":1,"id":"7927:s:015c8aa8","n":1,"quest":7927,"target":19276,"target_kind":"item","text":"Use the Ace of Portals while carrying the Two through Eight of Portals to combine them into the Portals Deck, which starts the quest."}
 {"action":"combine","count":1,"id":"7929:s:0f93152c","n":1,"quest":7929,"target":19267,"target_kind":"item","text":"Use one card to combine all eight Elementals cards (19268-19275) into the deck, which starts the quest."}
@@ -963,13 +952,13 @@
 {"action":"gotcha","id":"7936:s:8ebec56f","n":3,"quest":7936,"text":"You can only do this while the Darkmoon Faire world event is running."}
 {"action":"craft","count":8,"id":"7939:s:c7c8ff9a","n":1,"quest":7939,"target":12644,"target_kind":"item","text":"Blacksmiths make each stone from 4 Dense Stone. You can also buy them. 8 stones take 32 Dense Stone."}
 {"action":"gotcha","id":"7939:s:8ebec56f","n":3,"quest":7939,"text":"You can only do this while the Darkmoon Faire is running. Kerri Hicks is at the Faire."}
-{"action":"gotcha","id":"7939:s:8ebec56f-3","n":4,"quest":7939,"text":"On Forever this quest no longer gives the 20 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7939:s:8ebec56f-3","n":4,"quest":7939,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7941:s:8ebec56f","n":3,"quest":7941,"text":"Only available while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7941:s:8ebec56f-2","n":4,"quest":7941,"text":"On Forever the quest no longer rewards 20 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7941:s:8ebec56f-2","n":4,"quest":7941,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7942:s:8ebec56f","n":3,"quest":7942,"text":"You can only do this while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7942:s:8ebec56f-2","n":4,"quest":7942,"text":"On Forever this quest no longer gives the 20 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7942:s:8ebec56f-2","n":4,"quest":7942,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7943:s:8ebec56f","n":3,"quest":7943,"text":"You can only do this while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"7943:s:8ebec56f-2","n":4,"quest":7943,"text":"On Forever this quest no longer gives the 20 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"7943:s:8ebec56f-2","n":4,"quest":7943,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"7981:s:8ebec56f","n":3,"quest":7981,"text":"You can only do this while the Darkmoon Faire world event is running."}
 {"action":"other","id":"8044:s:52a3a72a","n":1,"quest":8044,"target":19576,"target_kind":"item","text":"Have the Strength of Mugamba neck from the earlier quest 8043 in your bags, and keep it."}
 {"action":"other","count":1,"id":"8052:s:8a7421b1","n":1,"quest":8052,"target":19593,"target_kind":"item","text":"Get The Eye of Zuldazar from quest 8051 (a Zul'Gurub raid quest) and keep it in your bags."}
@@ -1054,9 +1043,9 @@
 {"action":"gotcha","id":"8221:s:8ebec56f","n":3,"quest":8221,"text":"Only available during the Sunday fishing tournament world event in Stranglethorn Vale."}
 {"action":"turn-in","id":"8222:s:ecca16f9","n":2,"quest":8222,"target":14829,"target_kind":"npc","text":"Turn in to Yebb Neblegear at the Darkmoon Faire while it is running."}
 {"action":"gotcha","id":"8222:s:8ebec56f","n":3,"quest":8222,"text":"You can only turn this in while the Darkmoon Faire event is active."}
-{"action":"gotcha","id":"8222:s:8ebec56f-2","n":4,"quest":8222,"text":"On Forever, this quest no longer gives the 20 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"8222:s:8ebec56f-2","n":4,"quest":8222,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"8223:s:8ebec56f","n":3,"quest":8223,"text":"You can only do this quest while the Darkmoon Faire world event is running."}
-{"action":"gotcha","id":"8223:s:8ebec56f-2","n":4,"quest":8223,"text":"On Forever this quest no longer gives the 20 Darkmoon Faire Prize Tickets."}
+{"action":"gotcha","id":"8223:s:8ebec56f-2","n":4,"quest":8223,"text":"On Forever, Darkmoon Faire Prize Tickets are a currency, not an item in your bags; Gelvas Grimgate's prizes are bought with that currency."}
 {"action":"gotcha","id":"8224:s:8ebec56f","n":3,"quest":8224,"text":"You can only do this during the Stranglethorn fishing tournament event, which runs on Sundays."}
 {"action":"gotcha","id":"8228:s:8ebec56f","n":2,"quest":8228,"text":"You can only get this quest while world event 14 is running."}
 {"action":"gotcha","id":"8229:s:8ebec56f","n":3,"quest":8229,"text":"You can only get this quest while the fishing tournament world event (event 14) is running."}
@@ -1628,52 +1617,18 @@
 {"action":"use-item","count":1,"id":"8903:s:d33fb37a","n":4,"quest":8903,"target":22178,"target_kind":"item","text":"Open the pledge container to get the Stormwind Guard's Card."}
 {"action":"gotcha","id":"8903:s:8ebec56f-2","n":6,"quest":8903,"text":"This only works during the Love is in the Air holiday event."}
 {"action":"gotcha","id":"8904:s:8ebec56f-2","n":6,"quest":8904,"text":"Only available during the Love is in the Air holiday."}
-{"action":"gotcha","id":"8905:s:8ebec56f-2","n":4,"quest":8905,"text":"Wildheart Bracers come from an elite in a dungeon, so you need a group."}
-{"action":"gotcha","id":"8906:s:8ebec56f","n":4,"quest":8906,"text":"Turning in costs 20 gold, which you must carry."}
-{"action":"gotcha","id":"8906:s:8ebec56f-2","n":5,"quest":8906,"text":"The Beaststalker's Bindings come from an elite in a dungeon, so you need a group."}
-{"action":"gotcha","id":"8907:s:8ebec56f-2","n":4,"quest":8907,"text":"Magister's Bindings drop from an elite dungeon mob, so you need a group."}
-{"action":"gotcha","id":"8918:s:8ebec56f","n":4,"quest":8918,"text":"The turn-in costs 20 gold, which is taken when you hand in the quest."}
-{"action":"gotcha","id":"8918:s:8ebec56f-2","n":5,"quest":8918,"text":"The Bindings of Elements are handed in, so keep them in your bags; they come from an elite dungeon boss."}
 {"action":"craft","count":1,"id":"8921:s:254d81a8","n":1,"quest":8921,"target":16006,"target_kind":"item","text":"An engineer makes this from an arcanite bar and ironweb spider silk. You can also buy it on the auction house."}
 {"action":"combine","count":4,"id":"8921:s:2e377329","n":2,"quest":8921,"target":16203,"target_kind":"item","text":"Use Lesser Eternal Essences to combine them, two lesser for each greater. You can also buy them."}
 {"action":"craft","count":10,"id":"8921:s:2ac33d73","n":3,"quest":8921,"target":13423,"target_kind":"item","text":"An alchemist makes this from Stonescale Eel and a leaded vial. You can also buy it on the auction house."}
 {"action":"accept","id":"8922:s:3f46f4ab","n":1,"quest":8922,"target":16013,"target_kind":"npc","text":"Accept from Deliana in Ironforge; she gives you the Sealed Blood Container."}
 {"action":"accept","id":"8923:s:b40b2643","n":1,"quest":8923,"target":16012,"target_kind":"npc","text":"Accept from Mokvar in Orgrimmar; he hands over the Sealed Venom Container."}
 {"action":"gotcha","id":"8923:s:8ebec56f","n":3,"quest":8923,"text":"The quest giver provides the container when you accept, so keep it in your bags until you turn in."}
-{"action":"gotcha","id":"8927:s:8ebec56f","n":4,"quest":8927,"text":"Both items drop from elite mobs inside a dungeon, so you need a group. They are handed in, so you lose them."}
-{"action":"gotcha","id":"8931:s:8ebec56f","n":4,"quest":8931,"text":"Both items come from elite bosses in the Lower Blackrock Spire dungeon, so you need a group."}
-{"action":"gotcha","id":"8934:s:8ebec56f","n":4,"quest":8934,"text":"Both items are Tier 0 drops from elite dungeon bosses, so you need a group. The items are handed in and replaced with better versions."}
-{"action":"gotcha","id":"8935:s:8ebec56f","n":4,"quest":8935,"text":"Both items come from elite dungeon bosses, and one of them is a rare spawn. You need a group."}
-{"action":"gotcha","id":"8936:s:8ebec56f","n":4,"quest":8936,"text":"Both items drop from elite mobs in dungeons, so you need a group or have to buy them from the auction house."}
-{"action":"gotcha","id":"8937:s:8ebec56f","n":4,"quest":8937,"text":"Both items come from elite dungeon bosses, so you need a group. The gauntlets boss has no static spawn."}
-{"action":"loot","count":1,"id":"8938:s:0928b87a","n":1,"quest":8938,"target":9241,"target_kind":"npc","text":"Elite dungeon boss that drops the belt; a group is needed."}
-{"action":"loot","count":1,"id":"8938:s:50b14035","n":2,"quest":8938,"target":9237,"target_kind":"npc","text":"Elite dungeon boss that drops the gloves; a group is needed."}
-{"action":"gotcha","id":"8939:s:8ebec56f","n":4,"quest":8939,"text":"Both items drop from elite mobs in dungeons, so you need a group."}
-{"action":"gotcha","id":"8942:s:8ebec56f","n":4,"quest":8942,"text":"Both items are dungeon drops from elites, one rare elite and one boss, so you need a group."}
-{"action":"gotcha","id":"8944:s:8ebec56f","n":4,"quest":8944,"text":"Both items drop from elite dungeon bosses, so you need a group. The gauntlet boss has no fixed spawn point."}
 {"action":"gotcha","id":"8945:s:8ebec56f-2","n":4,"quest":8945,"text":"Ysida has no static spawn. She only appears after the timed run succeeds."}
 {"action":"craft","count":3,"id":"8947:s:871ea178","n":1,"quest":8947,"target":11371,"target_kind":"item","text":"Smelt Dark Iron Ore (8 per bar) with mining at the Black Forge, or buy the bars on the auction house."}
 {"action":"buy","count":20,"id":"8947:s:1bffa3b7","n":2,"quest":8947,"target":14846,"target_kind":"npc","text":"Buy the Enchanted Leather from vendor 14846. Enchanters can also make it."}
 {"action":"craft","count":3,"id":"8947:s:8d761673","n":3,"quest":8947,"target":14342,"target_kind":"item","text":"Tailors transmute Felcloth into Mooncloth (2 Felcloth each), or the cloth can be bought."}
 {"action":"craft","count":4,"id":"8947:s:88c8ba76","n":4,"quest":8947,"target":15407,"target_kind":"item","text":"Leatherworkers cure Rugged Hide with Refined Deeprock Salt, or the hides can be bought."}
 {"action":"accept","id":"8948:s:171acdc5","n":1,"quest":8948,"target":16016,"target_kind":"npc","text":"Accept from Anthion Harmon; he provides the Incomplete Banner of Provocation."}
-{"action":"gotcha","id":"8951:s:8ebec56f","n":5,"quest":8951,"text":"Your three Wildheart pieces are turned in and you lose them. Their drops come from elite dungeon bosses, so you need a group."}
-{"action":"gotcha","id":"8952:s:8ebec56f","n":6,"quest":8952,"text":"The three Beaststalker set pieces come from elite dungeon bosses, so you need a group."}
-{"action":"accept","id":"8954:s:083de805","n":1,"quest":8954,"target":16016,"target_kind":"npc","text":"Accept from Anthion Harmon; you receive the top piece of Lord Valthalak's amulet."}
-{"action":"gotcha","id":"8954:s:8ebec56f","n":7,"quest":8954,"text":"You hand in the three Lightforge armor pieces, which come from elite dungeon bosses, so you need a group."}
-{"action":"gotcha","id":"8955:s:8ebec56f","n":6,"quest":8955,"text":"You turn in three Devout set pieces, which are random elite dungeon boss drops. Pieces you already own count."}
-{"action":"accept","id":"8956:s:083de805","n":1,"quest":8956,"target":16016,"target_kind":"npc","text":"Accept from Anthion's ghost; you receive the top piece of Valthalak's amulet."}
-{"action":"loot","count":1,"id":"8956:s:2747b15d","n":2,"quest":8956,"target":11622,"target_kind":"npc","text":"Shadowcraft Boots come from the elite boss Rattlegore in Scholomance."}
-{"action":"loot","count":1,"id":"8956:s:0263090c","n":3,"quest":8956,"target":10440,"target_kind":"npc","text":"Shadowcraft Pants come from the elite Baron Rivendare in Stratholme."}
-{"action":"loot","count":1,"id":"8956:s:7aebe26d","n":4,"quest":8956,"target":10997,"target_kind":"npc","text":"Shadowcraft Spaulders come from the elite Cannon Master Willey in Stratholme."}
-{"action":"gotcha","id":"8956:s:8ebec56f","n":7,"quest":8956,"text":"The three armor pieces drop from elite dungeon bosses in Scholomance and Stratholme, so you need a group."}
-{"action":"accept","id":"8957:s:083de805","n":1,"quest":8957,"target":16016,"target_kind":"npc","text":"Accept from Anthion Harmon; you receive the top piece of Lord Valthalak's amulet."}
-{"action":"gotcha","id":"8957:s:8ebec56f","n":7,"quest":8957,"text":"All three armor pieces drop from elite dungeon bosses, so you need a group."}
-{"action":"gotcha","id":"8958:s:8ebec56f","n":5,"quest":8958,"text":"The three set pieces drop from elite dungeon bosses; a group is needed."}
-{"action":"loot","count":1,"id":"8959:s:44c5014f","n":2,"quest":8959,"target":10440,"target_kind":"npc","text":"The Legplates of Valor drop from this Stratholme elite boss."}
-{"action":"loot","count":1,"id":"8959:s:214955d9","n":3,"quest":8959,"target":10429,"target_kind":"npc","text":"The Spaulders of Valor drop from this Blackrock Spire boss, who only spawns during a scripted event."}
-{"action":"gotcha","id":"8959:s:8ebec56f","n":6,"quest":8959,"text":"You need three dungeon drops from elite bosses, so a group is required."}
-{"action":"gotcha","id":"8959:s:8ebec56f-2","n":7,"quest":8959,"text":"Rend Blackhand has no fixed spawn, and the boots mob appears only after a scripted object is used."}
 {"action":"loot","count":1,"id":"8966:s:41ed0fc9","n":4,"quest":8966,"target":21984,"target_kind":"item","text":"Loot the amulet piece from Mor Grayhoof's body."}
 {"action":"buy","count":1,"id":"8979:s:802c71ca","n":2,"quest":8979,"target_kind":"npc","text":"Purchase one Perfume Bottle from the same innkeeper."}
 {"action":"gotcha","id":"8979:s:8ebec56f","n":4,"quest":8979,"text":"This quest is only available during the seasonal Love is in the Air holiday event."}
@@ -1689,31 +1644,6 @@
 {"action":"gotcha","id":"8993:s:8ebec56f","n":4,"quest":8993,"text":"This quest is only available during the Love is in the Air holiday event."}
 {"action":"gotcha","id":"8995:s:8ebec56f","n":6,"quest":8995,"text":"Valthalak only appears after you use the brazier in The Beast's room, and he is a boss-rank raid fight."}
 {"action":"gotcha","id":"8996:s:8ebec56f","n":2,"quest":8996,"text":"The Brazier of Beckoning comes from quest 8995. You need it in your bags to turn this quest in."}
-{"action":"loot","count":1,"id":"8999:s:beebd95b","n":2,"quest":8999,"target":10363,"target_kind":"npc","text":"The vest drops from General Drakkisath, the Upper Blackrock Spire boss."}
-{"action":"gotcha","id":"8999:s:8ebec56f","n":4,"quest":8999,"text":"Both items come from dungeon bosses, so you need a group."}
-{"action":"gotcha","id":"9002:s:8ebec56f","n":4,"quest":9002,"text":"Both armor pieces come from dungeon elites or bosses and must be in your bags at turn-in. Get them before the turn-in."}
-{"action":"gotcha","id":"9003:s:8ebec56f","n":4,"quest":9003,"text":"Both items come from dungeon bosses, so a group is needed. The crown's source has no static spawn."}
-{"action":"gotcha","id":"9004:s:8ebec56f","n":4,"quest":9004,"text":"Both items come from dungeon bosses, so you need a group. You can use pieces you already own; they are handed in."}
-{"action":"loot","count":1,"id":"9007:s:7492b39e","n":1,"quest":9007,"target":1853,"target_kind":"npc","text":"Wildheart Cowl drops from the Scholomance boss Gandling, who only appears once the other bosses are dead."}
-{"action":"loot","count":1,"id":"9007:s:beebd95b","n":2,"quest":9007,"target":10363,"target_kind":"npc","text":"Wildheart Vest drops from General Drakkisath, the final boss of Upper Blackrock Spire."}
-{"action":"gotcha","id":"9007:s:8ebec56f","n":4,"quest":9007,"text":"Both pieces come from dungeon bosses that need a group. Gandling has no fixed spawn and only appears after the other Scholomance bosses die."}
-{"action":"gotcha","id":"9008:s:8ebec56f","n":4,"quest":9008,"text":"Both pieces drop only from dungeon bosses, so you need a group. Gandling has no fixed spawn and only shows up once the right conditions are met."}
-{"action":"gotcha","id":"9010:s:8ebec56f-2","n":4,"quest":9010,"text":"Both items come from dungeon bosses, so you need a group."}
-{"action":"loot","count":1,"id":"9012:s:fe164f9a","n":2,"quest":9012,"target":10363,"target_kind":"npc","text":"Kill the dungeon boss General Drakkisath for the Dreadmist Robe."}
-{"action":"gotcha","id":"9012:s:8ebec56f","n":4,"quest":9012,"text":"Both items drop from dungeon bosses, so you need a group."}
-{"action":"gotcha","id":"9014:s:8ebec56f","n":4,"quest":9014,"text":"Both items come from dungeon bosses, so you need a group."}
-{"action":"gotcha","id":"9016:s:8ebec56f","n":6,"quest":9016,"text":"The Wildheart pieces drop from elite dungeon bosses, so you need a group. The spaulders boss has no static spawn."}
-{"action":"loot","count":1,"id":"9019:s:26f1af06","n":2,"quest":9019,"target":10438,"target_kind":"npc","text":"Get Devout Sandals from elite dungeon boss npc 10438."}
-{"action":"loot","count":1,"id":"9019:s:c20762f7","n":3,"quest":9019,"target":10440,"target_kind":"npc","text":"Get Devout Skirt from elite dungeon boss npc 10440."}
-{"action":"loot","count":1,"id":"9019:s:cd98145f","n":4,"quest":9019,"target":10264,"target_kind":"npc","text":"Get Devout Mantle from elite npc 10264. It has no fixed spawn point."}
-{"action":"gotcha","id":"9019:s:8ebec56f","n":6,"quest":9019,"text":"The Devout pieces come from elite dungeon bosses, so you need a group."}
-{"action":"accept","id":"9021:s:083de805","n":1,"quest":9021,"target":16016,"target_kind":"npc","text":"Accept from Anthion's ghost; you receive the top piece of Lord Valthalak's amulet."}
-{"action":"loot","count":1,"id":"9021:s:8f5f6bb5","n":2,"quest":9021,"target":10436,"target_kind":"npc","text":"Get the Dreadmist Sandals from this elite Stratholme boss."}
-{"action":"loot","count":1,"id":"9021:s:730432ef","n":3,"quest":9021,"target":10503,"target_kind":"npc","text":"Get the Dreadmist Mantle from this elite Scholomance boss."}
-{"action":"gotcha","id":"9021:s:8ebec56f","n":7,"quest":9021,"text":"You need the three Dreadmist set pieces from elite dungeon bosses, so bring a group."}
-{"action":"loot","count":1,"id":"9022:s:44c5014f","n":2,"quest":9022,"target":10440,"target_kind":"npc","text":"Elite dungeon boss in Stratholme. Drops the Legplates of Valor."}
-{"action":"loot","count":1,"id":"9022:s:214955d9","n":3,"quest":9022,"target":10429,"target_kind":"npc","text":"Upper Blackrock Spire boss. He has no static spawn and only shows up during a scripted event. Drops the Spaulders of Valor."}
-{"action":"gotcha","id":"9022:s:8ebec56f","n":6,"quest":9022,"text":"You need three dungeon runs: Scholomance, Stratholme and Upper Blackrock Spire. A full group is required."}
 {"action":"kill","count":1,"id":"9023:s:47dc3cc2","n":1,"quest":9023,"target":14507,"target_kind":"npc","text":"Raid boss in Zul'Gurub; kill him and loot his venom sac."}
 {"action":"kill","count":1,"id":"9023:s:0196c861","n":2,"quest":9023,"target":15348,"target_kind":"npc","text":"First boss of Ruins of Ahn'Qiraj; kill him and loot his venom sac."}
 {"action":"gotcha","id":"9023:s:8ebec56f","n":4,"quest":9023,"text":"Both sacs come from raid bosses, so you need a raid group for ZG and for AQ20."}

@@ -95,7 +95,11 @@ tools/polestar.js; the names addons are forge data names.)
                              translated. Keeps every translation; one whose
                              English the guide lost moves to a commented
                              block at the end. Without a locale: every
-                             language the pack has a folder for.
+                             language the pack has a folder for. --only
+                             <path,...>: those guides' files alone (their
+                             paths in the pack, .guide optional), each as
+                             the whole sync writes it; _pack.lua and the
+                             other guides' files are left as they are.
   i18n guides check [<locale>...]
                              fails (exit 1) on a texts file Lua cannot load,
                              a translation that leaves out or adds a name
@@ -103,6 +107,7 @@ tools/polestar.js; the names addons are forge data names.)
                              English changed or went away: the new English
                              is named when it can be told) or a file no
                              guide has. Missing translations are fine.
+                             --only <path,...>: those guides' files alone.
   i18n guides stats          the texts to translate: unique texts, words and
                              characters (tokens left out), in all and by
                              guide folder; the names the compiler made
@@ -123,6 +128,7 @@ options:
   --sources <dir>   audit: the client-table cache (default data/sources)
   --pack <dir>      guides: the pack (default our guides/)
   --data <dir>      guides: the reference data (default data/forever)
+  --only <path,...> guides sync, check: only these guide files (in the pack)
   --markdown        status: a Markdown table
   --addon <name>    status, check, sync, keys, import: Polestar or
                     Polestar_Recorder only
@@ -151,7 +157,7 @@ fn wrap_words(text: &str, indent: usize) -> String {
 	lines.iter().map(|l| format!("{}{l}", " ".repeat(indent))).collect::<Vec<_>>().join("\n")
 }
 
-const VALUES: [&str; 9] = ["--root", "--addon", "--pack", "--data", "--scene", "--guide", "--jobs", "--build", "--sources"];
+const VALUES: [&str; 10] = ["--root", "--addon", "--pack", "--data", "--scene", "--guide", "--jobs", "--build", "--sources", "--only"];
 const FLAGS: [&str; 4] = ["--json", "--markdown", "--update-baseline", "--offline"];
 
 pub fn main() -> ExitCode {
@@ -700,9 +706,12 @@ struct Pack {
 }
 
 /// The pack (--pack, else the nearest pack.json above here, else our guides/) compiled in memory, with
-/// its tokenised texts.
-fn pack_guides(o: &Opts) -> Result<Pack, Fail> {
-	use forge_guide::project::{compile_project, find_pack_dir, load_project_data, no_reference_data, own_extra_at, same_path};
+/// its tokenised texts. `only`: the guide files (pack paths, `.guide` optional) whose texts to give: every
+/// guide is read (the words of all of them decide which names become tokens), those alone are tokenised,
+/// each as the whole compile tokenises it; the checks between guides (`next`, what a guide carries from the
+/// ones before it), which change no text, are `forge guide lint`'s.
+fn pack_guides(o: &Opts, only: Option<&[String]>) -> Result<Pack, Fail> {
+	use forge_guide::project::{compile_project, find_guide_files, find_pack_dir, load_project_data, localise_in, no_reference_data, own_extra_at, read_sources, resolve_sources, same_path};
 	let cwd = std::env::current_dir().unwrap_or_default();
 	let official = o.root.join("guides");
 	let dir = match o.opt("--pack") {
@@ -715,6 +724,21 @@ fn pack_guides(o: &Opts) -> Result<Pack, Fail> {
 		None => forge_guide::manifest::read_manifest(&dir, same_path(&dir, &official)),
 	};
 	let Some(manifest) = manifest.filter(V::truthy) else { return Err(Fail::Run(format!("{}: no valid pack.json", dir.display()))) };
+	let picked = match only {
+		Some(names) => {
+			let all = find_guide_files(&dir, false);
+			let mut picked = Vec::new();
+			for n in names {
+				let want = if n.ends_with(".guide") { n.clone() } else { format!("{n}.guide") };
+				let Some(f) = all.iter().find(|f| **f == want) else { return Err(usage(format!("--only: no guide file {want} in {}", rel(&dir)))) };
+				if !picked.contains(f) {
+					picked.push(f.clone());
+				}
+			}
+			Some((all, picked))
+		}
+		None => None,
+	};
 	let data_dir = o.opt("--data").map_or_else(|| o.root.join("data/forever"), |d| absolute(Path::new(&d)));
 	if no_reference_data(&data_dir, None, false).is_some() {
 		return Err(Fail::Run("no reference data: run `forge data build` (or pass --data)".into()));
@@ -723,20 +747,43 @@ fn pack_guides(o: &Opts) -> Result<Pack, Fail> {
 	let data = load_project_data(&data_dir, &mut diag)?;
 	// Data read from a client build: the texts tokenise only with that build's tables beside it.
 	forge_guide::tokens::check_pinned_tables(&data)?;
-	let project = compile_project(&dir, &manifest, &data, diag, false, None);
-	let errors = project.diag.errors().len();
-	if errors > 0 {
-		return Err(Fail::Run(format!("the pack does not compile ({}): run `forge guide lint`", plural(errors, "error"))));
-	}
-	let guides = project.guides.into_iter().filter(|g| g.hidden("_ast").get("source").truthy()).collect();
-	Ok(Pack { dir, manifest, guides, tokens: project.tokens })
+	let (guides, tokens) = match picked {
+		Some((all, picked)) => {
+			let every = resolve_sources(&read_sources(&dir, &all), &data, &mut diag, manifest.get("id").as_str(), manifest.get("author").as_str());
+			let common = forge_guide::tokens::common_words(&every);
+			let guides: Vec<V> = every.into_iter().filter(|g| g.hidden("_ast").get("source").as_str().is_some_and(|s| picked.iter().any(|p| p == s))).collect();
+			let tokens = localise_in(&guides, &data, common, &mut diag);
+			let errors = diag.errors().len();
+			if errors > 0 {
+				return Err(Fail::Run(format!("the pack's guides do not read ({}): run `forge guide lint`", plural(errors, "error"))));
+			}
+			(guides, tokens)
+		}
+		None => {
+			let project = compile_project(&dir, &manifest, &data, diag, false, None);
+			let errors = project.diag.errors().len();
+			if errors > 0 {
+				return Err(Fail::Run(format!("the pack does not compile ({}): run `forge guide lint`", plural(errors, "error"))));
+			}
+			(project.guides, project.tokens)
+		}
+	};
+	let guides = guides.into_iter().filter(|g| g.hidden("_ast").get("source").truthy()).collect();
+	Ok(Pack { dir, manifest, guides, tokens })
 }
 
 fn guides(o: &Opts, positional: &[String]) -> Result<u8, Fail> {
 	let Some((what, rest)) = positional.split_first().filter(|(w, _)| ["sync", "check", "stats"].contains(&w.as_str())) else {
 		return Err(usage("i18n guides needs sync, check or stats"));
 	};
-	let pack = pack_guides(o)?;
+	let only: Option<Vec<String>> = o.opt("--only").map(|v| v.split(',').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect());
+	if only.is_some() && what == "stats" {
+		return Err(usage("--only goes with i18n guides sync or check"));
+	}
+	if only.as_ref().is_some_and(Vec::is_empty) {
+		return Err(usage("--only needs a guide file"));
+	}
+	let pack = pack_guides(o, only.as_deref())?;
 	if what == "stats" {
 		let (total, by_folder) = forge_i18n::guides::text_stats(&pack.manifest, &pack.guides);
 		if o.json {
@@ -771,7 +818,14 @@ fn guides(o: &Opts, positional: &[String]) -> Result<u8, Fail> {
 		println!("{}: no languages yet (`forge i18n guides sync <locale>` starts one)", rel(&pack.dir.join("locales")));
 		return Ok(0);
 	}
-	let st = guide_state(&o.root, &dir, &pack.manifest, &pack.guides, &chosen)?;
+	let mut st = guide_state(&o.root, &dir, &pack.manifest, &pack.guides, &chosen)?;
+	// --only: those guides' files alone; the pack's own texts (_pack.lua) and the files of no guide need the whole pack.
+	if only.is_some() {
+		for (_, l) in &mut st {
+			l.files.retain(|s| s.kind == "guide");
+			l.orphans.clear();
+		}
+	}
 	if what == "sync" {
 		let mut code = 0;
 		for (_, l) in &st {
