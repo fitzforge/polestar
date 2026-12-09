@@ -10,6 +10,7 @@ pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: no bind at Everlook: the Orgrimmar bind is kept for the hearth at the end of the guide.
 # Left out: A Little Luck (6606), A Strange One (6605).
 # Flow (2026-11-20): this guide starts where 50-60/02 ends, in the Timbermaw tunnel: Salfa -> Donova's accepts ->
 # Everlook (yetis, chimaeras) -> back west: Raging Owlbeasts and the Frostfire camps (their Den Watchers are 55-56:

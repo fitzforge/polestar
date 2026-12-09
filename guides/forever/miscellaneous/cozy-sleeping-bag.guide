@@ -36,6 +36,23 @@ zone Westfall
 #   the Barrens (Stonetalon 83.5,97), 7 people dead at Honor's Stand and one in
 #   Sun Rock; the runs by the Talondeep Path (Ashenvale 42.4,71.0 to Stonetalon
 #   81.6,30.1) and off the Stonetalon Peak flight lost nobody there.
+# - Alliance leave the Barrens to the north (#5336): from much of the Barrens the
+#   shortest walk to the Talondeep Path's Ashenvale mouth is through Stonetalon
+#   (the pass at Honor's Stand, then up the tunnel), the way the step above is
+#   there to avoid. On our walking maps, from the Gold Road south of the
+#   Crossroads (50.0,41.9) the road north into Ashenvale and on west to the
+#   tunnel is about 5,160 yards, against about 5,700 through Stonetalon.
+#   Players' recordings: 34 Alliance players crossed from the Barrens into
+#   Ashenvale on the road north (Barrens about 48.5,4.2 to Ashenvale 69.0,86.9);
+#   5 of the 88 Alliance players recorded around the Mor'shan camps died there,
+#   against 21 of the 116 recorded at Honor's Stand. Of those who crossed at
+#   levels 14 to 30, 1 of 21 died on the way up the road, against 15 of the 64
+#   who took the pass at Honor's Stand. The danger on the road is the Mor'shan
+#   Rampart's Barrens Guards (level 40, hostile to Alliance), on the road at
+#   about 47.6-48.4,5.1-6.2; the deaths there were on the road by them. The
+#   walk on our maps passes about 50 yards east of them, and the tip says to
+#   leave the road there. So Alliance still in the Barrens get a goto over that
+#   border first; it drops once they are out of the Barrens.
 # - The way off the dam: players' recordings (2026-11-09 pull). From the
 #   ledge most players drop into the river below the dam (Wetlands); 22
 #   contributors died at its waterfall, about 65.0,77.4 and 66.7,75.1 (map
@@ -102,6 +119,16 @@ step Its twin in Westfall
   tip The note's "twin land" is Westfall: the same burned-out campfire stands in western Westfall.
   turnin 79007
   accept 79192 object 424010
+
+# Only for an Alliance player still in the Barrens (#5336): the road north into Ashenvale, so the walk to the
+# Talondeep Path doesn't go through Stonetalon. The step drops once they are out of the Barrens.
+step North into Ashenvale
+  only Alliance
+  zone Ashenvale
+  when zone "The Barrens"
+  tip Follow the Gold Road north out of the Barrens into Ashenvale; the Talondeep Path is a walk west from there. Don't take the pass west into Stonetalon: it runs through Honor's Stand.
+  tip Careful: at the border the road runs through the Mor'shan Rampart, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into Ashenvale there.
+  goto 69.0,86.9 map 1440 "The road into Ashenvale" r 25
 
 # Only for an Alliance player who is not yet in Stonetalon: once there (by the Talondeep Path or the Stonetalon
 # Peak flight) the step drops (#1496, #1813).

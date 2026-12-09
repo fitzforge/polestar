@@ -450,6 +450,9 @@ fn keep_the_arrow_when_hidden_keeps_the_arrow_its_travel_button_and_chime_and_ta
 		nav.items[6948] = 1
 		local route = N.GetRoute
 		N.GetRoute = function() return { { kind = "hearth" }, { kind = "walk" } }, 1 end
+		-- The arrow on the hearth leg shows its icon on the dial ("instruction"): the travel button lies on it (#4975).
+		local mode = N.arrow.GetMode
+		N.arrow.GetMode = function() return N.arrow.frame:IsShown() and "instruction" or nil end
 		local function look()
 			stub.runTimers()
 			return { P.Wanted() ~= nil, P.button ~= nil and P.button:IsShown(), N.arrow.frame:IsShown() }
@@ -465,7 +468,7 @@ fn keep_the_arrow_when_hidden_keeps_the_arrow_its_travel_button_and_chime_and_ta
 		emit(look())
 		Polestar.SetHidden(false)
 		emit(look())
-		N.GetRoute = route
+		N.GetRoute, N.arrow.GetMode = route, mode
 		-- The chime: none from a hidden arrow, one from a kept one; every other sound stays silent.
 		local function target(wx, wy) local m, x, y = nav.mapPoint(wx, wy); N.SetTarget(m, x, y, "T") end
 		Polestar.SetHidden(true)
@@ -527,9 +530,9 @@ fn the_menu_toggles_the_window_the_arrow_hiding_and_whether_hiding_keeps_the_arr
 		emit(seen)"#,
 	)
 	.remove(0);
-	assert_eq!(out[0], json!(["[x] Guide window", "Hide arrow", "Hide Polestar", "Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Settings", "Report a problem"]));
+	assert_eq!(out[0], json!(["[x] Guide window", "Hide arrow", "Hide Polestar", "Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Go to\u{2026}", "Settings", "Report a problem"]));
 	assert_eq!(out[1], json!([true, true]), "checked, and saved for the character");
-	assert_eq!(out[2], json!(["Guide window", "Hide arrow", "Show Polestar", "[x] Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Settings", "Report a problem"]));
+	assert_eq!(out[2], json!(["Guide window", "Hide arrow", "Show Polestar", "[x] Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Go to\u{2026}", "Settings", "Report a problem"]));
 	assert_eq!(out[3], json!([false, false]), "the arrow off (nav.arrow) while hidden and kept");
 	assert_eq!(out[4], json!([true, true, true]), "and on again: the kept arrow shows, Polestar still hidden");
 	assert_eq!(out[5], json!([false, true]), "a window from the menu brings Polestar back");
@@ -556,6 +559,13 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	),
 	("Polestar/Rares/Toast.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the rare card's secure Target button: let go of with the card"),
 	("Polestar/UI/NameTargets.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the guide's clickable names (secure): hidden with the window, out of combat (in a fight their driver hides them)"),
+	(
+		"Polestar/UI/RowItems.lua",
+		"UIParent",
+		2,
+		"POLESTAR_HIDDEN",
+		"the guide rows' item buttons (secure) and the frames blocking a stale one in a fight: over the icon under the pointer, let go of with the window out of combat",
+	),
 	(
 		"Polestar/UI/GuideFrameKindCraft.lua",
 		"UIParent",
@@ -633,18 +643,26 @@ fn lua_files(dir: &Path) -> Vec<PathBuf> {
 	out
 }
 
-// Polestar's own files (addon/Polestar), relative to addon/, with their code (comments dropped), line by line.
-fn polestar_code() -> Vec<(String, Vec<String>)> {
+// The Lua files of addon/<folder> for each folder, relative to addon/, with their code (comments dropped), line by
+// line.
+fn addon_code(folders: &[String]) -> Vec<(String, Vec<String>)> {
 	let addons = addons_dir();
 	let comment = regex::Regex::new(r"(^|\s)--.*$").unwrap();
 	let mut out = Vec::new();
-	for file in lua_files(&addons.join("Polestar")) {
-		let rel = file.strip_prefix(&addons).unwrap().components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect::<Vec<_>>().join("/");
-		let src = String::from_utf8_lossy(&std::fs::read(&file).unwrap()).into_owned();
-		out.push((rel, src.split('\n').map(|l| comment.replacen(l, 1, "").into_owned()).collect()));
+	for folder in folders {
+		for file in lua_files(&addons.join(folder)) {
+			let rel = file.strip_prefix(&addons).unwrap().components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect::<Vec<_>>().join("/");
+			let src = String::from_utf8_lossy(&std::fs::read(&file).unwrap()).into_owned();
+			out.push((rel, src.split('\n').map(|l| comment.replacen(l, 1, "").into_owned()).collect()));
+		}
 	}
 	out.sort();
 	out
+}
+
+// Polestar's own files (addon/Polestar).
+fn polestar_code() -> Vec<(String, Vec<String>)> {
+	addon_code(&["Polestar".to_string()])
 }
 
 #[test]
@@ -686,12 +704,15 @@ fn every_frame_polestar_makes_on_the_game_s_ui_hides_with_polestar_and_is_listed
 
 #[test]
 fn every_sound_polestar_plays_goes_through_polestar_play_sound() {
-	// A direct call, or one handed to pcall.
+	// A direct call, or one handed to pcall, in any of our addons (the settings window's previews, Free mode, the
+	// Arcade's own games...) but Freedoom Arcade's engine, whose game sounds are its own (its sound switch, the
+	// game's volume): Polestar_Arcade's src/ and its test tools.
 	let call = regex::Regex::new(r"(^|[^.\w])PlaySound(File)?\s*[(,]").unwrap();
+	let folders: Vec<String> = std::fs::read_dir(addons_dir()).unwrap().filter_map(|e| e.ok().filter(|e| e.path().is_dir()).map(|e| e.file_name().to_string_lossy().into_owned())).collect();
 	let mut direct = Vec::new();
-	for (file, lines) in polestar_code() {
-		if file == "Polestar/Core/Init.lua" {
-			continue; // Polestar.PlaySound / PlaySoundFile themselves
+	for (file, lines) in addon_code(&folders) {
+		if file == "Polestar/Core/Init.lua" || file.starts_with("Polestar_Arcade/src/") || file.starts_with("Polestar_Arcade/tools/") {
+			continue; // Polestar.PlaySound / PlaySoundFile themselves; Freedoom Arcade's engine
 		}
 		for (i, line) in lines.iter().enumerate() {
 			if call.is_match(line) && !line.contains("ns.PlaySound") {
@@ -699,7 +720,7 @@ fn every_sound_polestar_plays_goes_through_polestar_play_sound() {
 			}
 		}
 	}
-	assert_eq!(direct, Vec::<String>::new(), "a sound played around Polestar.PlaySound: it would play while Polestar is hidden");
+	assert_eq!(direct, Vec::<String>::new(), "a sound played around Polestar.PlaySound: it would play while Polestar is hidden or its sounds are off");
 }
 
 #[test]

@@ -2,11 +2,11 @@
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "polestar-data-forever",
   "title": "Polestar quest data for World of Warcraft: Forever",
-  "version": "2026.11.2",
-  "created": "2026-11-21",
-  "clientBuild": "1.60.1.70888",
+  "version": "2026.12.1",
+  "created": "2026-12-09",
+  "clientBuild": "1.60.1.71346",
   "schemaVersion": 1,
-  "producerCommit": "4e1cd841c94d41348635d7c67a7280c8ad9960c5",
+  "producerCommit": "5308aec7e79de87e0d6fcff13ac9e8c612c8cdbb",
   "licenses": [
     {
       "name": "GPL-3.0-only",
@@ -27,8 +27,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 811930,
-      "hash": "sha256:ed176dd7ddd9097c8265614947ad6e1ca218c22ab65ea6028350c98b1eeed02d",
+      "bytes": 832177,
+      "hash": "sha256:a599272c0cde562a23c898ad95d6e61caa343cbaf61309e38de7b0aa319c0efd",
       "schema": "schema/quest.schema.json",
       "licenses": [
         {
@@ -45,8 +45,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 232726,
-      "hash": "sha256:b0c5724605b3a6b7cd7c71af3a7e5f0cd7e0e4a7372c8a12859b39241549d1ed",
+      "bytes": 236421,
+      "hash": "sha256:7c093b78978fcbfd4a418012cc8b01e7a84bf9823f70df2ed2aaa77ddc0dad9e",
       "schema": "schema/quest_start.schema.json",
       "licenses": [
         {
@@ -63,8 +63,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 225374,
-      "hash": "sha256:4070334a5b1647b27978940530bc248cc4632031f239b46d07f5100d63403c80",
+      "bytes": 233195,
+      "hash": "sha256:2d63d2a6f692c45121cd78f05e05834a45033fec5a22e5aaba9361a76de5777b",
       "schema": "schema/quest_end.schema.json",
       "licenses": [
         {
@@ -81,8 +81,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 351992,
-      "hash": "sha256:fba190d72c862e82f2f20fc432e161d8e3cbe4342db94aa4ad83f1247c9d41b8",
+      "bytes": 360874,
+      "hash": "sha256:a91d4867fa667df750dffdeeb031d19d8c08cce2891a6efbd39632dcc79cb2c0",
       "schema": "schema/quest_objective.schema.json",
       "licenses": [
         {
@@ -99,8 +99,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 182813,
-      "hash": "sha256:6757a041877fb50319aac6a4699c508e42d3d5ba32d87f2d47e091b398c631be",
+      "bytes": 188612,
+      "hash": "sha256:17988d2ef0406e0bbb36f4469e0e1d7bb4b69a8383c19e3fbbd617156162dba7",
       "schema": "schema/quest_prereq.schema.json",
       "licenses": [
         {
@@ -117,8 +117,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 301820,
-      "hash": "sha256:875f2e0a507f6e3d01bb707e242e722c9f311011300e33009ece1ef84a5107cf",
+      "bytes": 294768,
+      "hash": "sha256:bc0ed34015648c27856eb7a5215e80df81e1a9e16a5fcdb25cc0cf688cf5553d",
       "schema": "schema/quest_reward.schema.json",
       "licenses": [
         {
@@ -135,8 +135,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 1399610,
-      "hash": "sha256:b4bf1b28a43e20a614e2312ab4a71fbaf00deaf990be0219e4c84a11815cc916",
+      "bytes": 1412511,
+      "hash": "sha256:6f43e73667284bfeaf0d944c1ece7d1930b0550dd08095f5529ed83406196fa5",
       "schema": "schema/npc.schema.json",
       "licenses": [
         {
@@ -153,8 +153,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 486198,
-      "hash": "sha256:089942198dd4e3c6f99ba37b9127a2beefbde5ef6733989df87343fd0bf4abc1",
+      "bytes": 493513,
+      "hash": "sha256:6d7adbd9b6a66edfc3788ba1d437a9fc692466cb1959fe9953c1a0760706e50c",
       "schema": "schema/object.schema.json",
       "licenses": [
         {
@@ -171,8 +171,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 6856910,
-      "hash": "sha256:6257dc2a5ccc33b165ec9f4efcf649c19e0cf5da87c01011a03c51839c6b52b6",
+      "bytes": 6830321,
+      "hash": "sha256:09d45c51fd2314633643bd7cde7fb6ed61ace9903cbbcb89c5762690b6f2dc8b",
       "schema": "schema/spawn.schema.json",
       "licenses": [
         {
@@ -189,8 +189,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 1204845,
-      "hash": "sha256:4352493dc11ea459ecbeef352457c8e639e8ada48e91f36cabc2e4669d3e4203",
+      "bytes": 1209826,
+      "hash": "sha256:e0117a5b638cc308665f636b05ce685603350a5c2b47311138601e7e8c0d423f",
       "schema": "schema/item.schema.json",
       "licenses": [
         {
@@ -243,8 +243,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 226175,
-      "hash": "sha256:16232aab23a9bb04a84976898208ea5c54a5c2f2d7c7d499f854794f5314bfaf",
+      "bytes": 219038,
+      "hash": "sha256:d7e6e3522cc3b3a5fbbbe32cf71e7f022633fca18d51127bb1cc513a9a4c3841",
       "schema": "schema/mechanic.schema.json",
       "licenses": [
         {
@@ -261,8 +261,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 429388,
-      "hash": "sha256:6dad76ad87bf96ace369f399bd877abe91557acd9a7231d8380bffb954508a7e",
+      "bytes": 418512,
+      "hash": "sha256:8ef8a173022ae40ad13ff02cba4c5cac7940c66da96d0183450b6bb8b43b25af",
       "schema": "schema/step.schema.json",
       "licenses": [
         {

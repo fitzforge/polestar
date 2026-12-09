@@ -57,7 +57,7 @@ end
 -- Nothing while Polestar is hidden: no sound, flash or edge.
 local function alarm()
 	if ns.Hidden() then return end
-	if SOUNDKIT and SOUNDKIT.RAID_WARNING then ns.PlaySound(SOUNDKIT.RAID_WARNING, "Master") end
+	if ns.Get("qol.breathWarningSound") and SOUNDKIT and SOUNDKIT.RAID_WARNING then ns.PlaySound(SOUNDKIT.RAID_WARNING, "Master") end
 	if FlashClientIcon then FlashClientIcon() end
 	local f = edgeFrame()
 	f:Show()

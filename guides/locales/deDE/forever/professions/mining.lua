@@ -10,135 +10,135 @@ return {
 	-- {skill:186} Mining
 	["Learn {skill:186}"] = "{skill:186} erlernen",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "Keine Stufe nötig; auch ein Buch in {zone:2521} lehrt es.",
 
 	-- Step 2: Buy a Mining Pick
 	-- {item:2901} Mining Pick
-	["Buy a {item:2901}"] = "",
-	["A tool: it stays in your bags, and every vein needs it."] = "",
+	["Buy a {item:2901}"] = "Kaufe eine {item:2901}",
+	["A tool: it stays in your bags, and every vein needs it."] = "Ein Werkzeug: Es bleibt in deinen Taschen, und jede Ader braucht es.",
 
 	-- Step 3: Turn on Find Minerals · Professions tab (K by default)
 	-- {spell:2580} Find Minerals
-	["Turn on {spell:2580} · Professions tab (K by default)"] = "",
-	["Veins show on the minimap; dying turns it off."] = "",
+	["Turn on {spell:2580} · Professions tab (K by default)"] = "Schalte {spell:2580} an · Berufe-Reiter (Standard: K)",
+	["Veins show on the minimap; dying turns it off."] = "Adern erscheinen auf der Minikarte; ein Tod schaltet das ab.",
 
 	-- Step 4: Mine 140 Copper Ore
 	-- {item:2770} Copper Ore
-	["Mine 140 {item:2770}"] = "",
+	["Mine 140 {item:2770}"] = "Baue 140 {item:2770} ab",
 	-- {skill:186} Mining
-	["{skill:186} it raises your skill; smelting takes you to 65."] = "",
+	["{skill:186} it raises your skill; smelting takes you to 65."] = "{skill:186} erhöht deine Fertigkeit; Schmelzen bringt dich auf 65.",
 
 	-- Step 5: Go to a forge
-	["Go to a forge"] = "",
-	["Forge"] = "",
+	["Go to a forge"] = "Gehe zu einem Schmiede",
+	["Forge"] = "Schmiede",
 
 	-- Step 6: Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "",
+	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "Schmelze 140 Kupferbarren · 70 für Bronze behalten · Berufe-Reiter (Standard: K)",
 	-- {item:2840} Copper Bar
-	["A point a bar to 25; Bronze takes a {item:2840} each."] = "",
+	["A point a bar to 25; Bronze takes a {item:2840} each."] = "Ein Punkt pro Barren bis 25; Bronze braucht je einen {item:2840}.",
 
 	-- Step 7: Mine Chunk of Amber and Copper until 65
-	["Mine Chunk of Amber and Copper until 65"] = "",
-	["Only if the smelting left you short of 65."] = "",
+	["Mine Chunk of Amber and Copper until 65"] = "Baue Bernstein- und Kupferbrocken bis 65 ab",
+	["Only if the smelting left you short of 65."] = "Nur wenn das Schmelzen dich unter 65 gelassen hat.",
 
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Train Journeyman {skill:186}"] = "Ausbildung zum Gesellen: {skill:186}",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Fertigkeit 50 nötig; Trainer in Startgebieten hören bei 75 auf.",
 
 	-- Step 9: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
-	["Learn {spell:3304}"] = "",
+	["Learn {spell:3304}"] = "Lerne {spell:3304}",
 
 	-- Step 10: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
-	["Learn {spell:2659}"] = "",
+	["Learn {spell:2659}"] = "Lerne {spell:2659}",
 
 	-- Step 11: Mine 70 Tin Ore
 	-- {item:2771} Tin Ore
-	["Mine 70 {item:2771}"] = "",
+	["Mine 70 {item:2771}"] = "Baue 70 {item:2771} ab",
 	-- {skill:186} Mining
 	-- plural, as words: Tin Veins = {object:1732} Tin Vein
-	["Tin Veins need {skill:186} skill 65."] = "",
+	["Tin Veins need {skill:186} skill 65."] = "Zinnvorkommen brauchen {skill:186} Fertigkeit 65.",
 
 	-- Step 13: Smelt 70 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "",
-	["Tin stops giving points at 75; Bronze needs all 70."] = "",
+	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "Schmelze 70 Zinnbarren · Berufe-Reiter (Standard: K)",
+	["Tin stops giving points at 75; Bronze needs all 70."] = "Zinn gibt ab 75 keine Punkte mehr; Bronze braucht alle 70.",
 
 	-- Step 14: Smelt 70 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "",
+	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "Schmelze 70 Bronzebarren · Berufe-Reiter (Standard: K)",
 	-- {item:2840} Copper Bar · {item:3576} Tin Bar
-	["A {item:2840} and a {item:3576} each. You end up near 105."] = "",
+	["A {item:2840} and a {item:3576} each. You end up near 105."] = "Je einen {item:2840} und einen {item:3576}. Du landest bei etwa 105.",
 
 	-- Step 15: Mine Copper and Tin until 125
-	["Mine Copper and Tin until 125"] = "",
-	["Cave mobs respawn fast: best well above their level."] = "",
+	["Mine Copper and Tin until 125"] = "Baue Kupfer und Zinn bis 125 ab",
+	["Cave mobs respawn fast: best well above their level."] = "Höhlengegner erscheinen schnell neu: am besten deutlich über ihrer Stufe.",
 
 	-- Step 16: Train Expert Mining
 	-- {skill:186} Mining
-	["Train Expert {skill:186}"] = "",
+	["Train Expert {skill:186}"] = "Ausbildung zum Experten: {skill:186}",
 	-- {skill:186} Mining
-	["Needs {skill:186} skill 125."] = "",
+	["Needs {skill:186} skill 125."] = "{skill:186} Fertigkeit 125 nötig.",
 
 	-- Step 17: Learn Smelt Iron
 	-- {spell:3307} Smelt Iron
-	["Learn {spell:3307}"] = "",
+	["Learn {spell:3307}"] = "Lerne {spell:3307}",
 
 	-- Step 18: Mine 20 Iron Ore
 	-- {item:2772} Iron Ore
-	["Mine 20 {item:2772}"] = "",
+	["Mine 20 {item:2772}"] = "Baue 20 {item:2772} ab",
 	-- {skill:186} Mining
 	-- plural, as words: Iron Deposits = {object:1735} Iron Deposit
-	["Iron Deposits need {skill:186} skill 125."] = "",
+	["Iron Deposits need {skill:186} skill 125."] = "Eisenerzvorkommen brauchen {skill:186} Fertigkeit 125.",
 
 	-- Step 20: Smelt 20 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "",
-	["A point every time up to 130; you end near 138."] = "",
+	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "Schmelze 20 Eisenbarren · Berufe-Reiter (Standard: K)",
+	["A point every time up to 130; you end near 138."] = "Bis 130 jedes Mal ein Punkt; du landest bei etwa 138.",
 
 	-- Step 21: Mine Tin, Silver and Iron until 155
-	["Mine Tin, Silver and Iron until 155"] = "",
-	["No smelt gives points from 140 to 155."] = "",
+	["Mine Tin, Silver and Iron until 155"] = "Baue Zinn, Silber und Eisen bis 155 ab",
+	["No smelt gives points from 140 to 155."] = "Kein Schmelzen gibt von 140 bis 155 Punkte.",
 
 	-- Step 22: Mine Tin, Silver and Iron until 175
-	["Mine Tin, Silver and Iron until 175"] = "",
-	["Iron still gives points all the way to 175."] = "",
+	["Mine Tin, Silver and Iron until 175"] = "Baue Zinn, Silber und Eisen bis 175 ab",
+	["Iron still gives points all the way to 175."] = "Eisen gibt bis 175 weiter Punkte.",
 
 	-- Step 23: Mine Iron, Gold and Mithril until 200
-	["Mine Iron, Gold and Mithril until 200"] = "",
+	["Mine Iron, Gold and Mithril until 200"] = "Baue Eisen, Gold und Mithril bis 200 ab",
 	-- {skill:186} Mining
 	-- plural, as words: Mithril Deposits = {object:2040} Mithril Deposit
-	["Mithril Deposits need {skill:186} skill 175."] = "",
+	["Mithril Deposits need {skill:186} skill 175."] = "Mithrilvorkommen brauchen {skill:186} Fertigkeit 175.",
 
 	-- Step 24: Train Artisan Mining
 	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Train Artisan {skill:186}"] = "Ausbildung zum Fachmann: {skill:186}",
+	["Needs skill 200; no points past 225 without it."] = "Fertigkeit 200 nötig; ohne sie keine Punkte über 225.",
 
 	-- Step 25: Mine Iron, Gold and Mithril until 230
-	["Mine Iron, Gold and Mithril until 230"] = "",
+	["Mine Iron, Gold and Mithril until 230"] = "Baue Eisen, Gold und Mithril bis 230 ab",
 
 	-- Step 26: Mine Gold, Mithril and Truesilver until 245
-	["Mine Gold, Mithril and Truesilver until 245"] = "",
+	["Mine Gold, Mithril and Truesilver until 245"] = "Baue Gold, Mithril und Echtsilber bis 245 ab",
 	-- {skill:186} Mining
 	-- plural, as words: Truesilver Deposits = {object:2047} Truesilver Deposit
-	["Truesilver Deposits need {skill:186} skill 230."] = "",
+	["Truesilver Deposits need {skill:186} skill 230."] = "Echtsilbervorkommen brauchen {skill:186} Fertigkeit 230.",
 
 	-- Step 27: Mine Mithril, Truesilver and Small Thorium until 275
-	["Mine Mithril, Truesilver and Small Thorium until 275"] = "",
+	["Mine Mithril, Truesilver and Small Thorium until 275"] = "Baue Mithril, Echtsilber und Kleines Thorium bis 275 ab",
 	-- {skill:186} Mining
 	-- plural, as words: Small Thorium Veins = {object:324} Small Thorium Vein
-	["Small Thorium Veins need {skill:186} skill 245."] = "",
+	["Small Thorium Veins need {skill:186} skill 245."] = "Vorkommen von Kleinem Thorium brauchen {skill:186} Fertigkeit 245.",
 
 	-- Step 28: Mine Dark Iron, Truesilver, Small Thorium and Rich Thorium until 300
 	-- {object:147516} Dark Iron
-	["Mine {object:147516}, Truesilver, Small Thorium and Rich Thorium until 300"] = "",
+	["Mine {object:147516}, Truesilver, Small Thorium and Rich Thorium until 300"] = "Baue {object:147516}, Echtsilber, Kleines Thorium und Reichhaltiges Thorium bis 300 ab",
 	-- {skill:186} Mining
 	-- plural, as words: Rich Thorium Veins = {object:175404} Rich Thorium Vein
-	["Rich Thorium Veins need {skill:186} skill 275."] = "",
+	["Rich Thorium Veins need {skill:186} skill 275."] = "Vorkommen von Reichhaltigem Thorium brauchen {skill:186} Fertigkeit 275.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:186} trainer of your faction teaches Apprentice {skill:186} (character level 5); the arrow picks the nearest. Buy a {item:2901} from a trade goods or general vendor: keep it in your bags, you cannot mine without it."] = "Jeder Lehrer für {skill:186} deiner Fraktion bringt dir {skill:186} (Lehrling) bei (Charakterstufe 5); der Pfeil wählt den nächsten. Kauf eine {item:2901} bei einem Handwerkswaren- oder Gemischtwarenhändler: Behalte sie in deinen Taschen, ohne sie kannst du nicht abbauen.",

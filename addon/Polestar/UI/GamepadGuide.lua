@@ -53,6 +53,13 @@ local function itemRow(w)
 	return goal.item == b.itemID or goal.t == "use"
 end
 
+-- A line whose icon uses its item (a Use row, an item-started accept: UI/RowItems.lua): A clicks that row's own secure
+-- button, through the same override binding. `peek`: only whether it would.
+local function rowItem(w, peek)
+	local RI = UI.RowItems
+	return RI and w and RI.PadButton(w, peek) or nil
+end
+
 -- A line marked the default answer (the banner's Skip it at a group quest),
 -- else the first open goal, else the first goal, else the first line.
 local function firstOpen(rows)
@@ -93,11 +100,12 @@ local spec = {
 	initial = firstOpen,
 	onFocus = function(w)
 		if tipped and tipped ~= w then leave(tipped) end
-		-- A secure button of the window's own (a profession's Open <Profession>) takes A as the item button does.
-		G.Redirect("PAD1", (itemRow(w) and "PolestarQuestItemButton") or rawget(w, "psPadRedirect") or nil)
+		-- The row's own item, else the quest item button's; a secure button of the window's own (a profession's Open
+		-- <Profession>) takes A as the item button does.
+		G.Redirect("PAD1", rowItem(w) or (itemRow(w) and "PolestarQuestItemButton") or rawget(w, "psPadRedirect") or nil)
 	end,
 	actionLabel = function(w)
-		if itemRow(w) then return L["Use the item"] end
+		if rowItem(w, true) or itemRow(w) then return L["Use the item"] end
 		-- A guide kind's region widget names its own (UI/GuideFrameKindCraft.lua).
 		local own = rawget(w, "psPadLabel")
 		if type(own) == "function" then own = own(w) end
@@ -301,7 +309,7 @@ function G.BindingRow(parent, c)
 	row.Keys = G.Glyph(row)
 	row.Keys:SetPoint("RIGHT", row, "RIGHT", -12, 0)
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	row:SetScript("OnClick", bindingClick)
+	row:SetScript("OnClick", ns.Hook("click GamepadGuide row", bindingClick))
 	row.Refresh = refreshRow
 	bindingRows[row] = true
 	row:Refresh()

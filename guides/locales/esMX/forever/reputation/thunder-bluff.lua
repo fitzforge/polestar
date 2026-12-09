@@ -30,7 +30,7 @@ return {
 	-- {npc:2991} Greatmother Hawkwind
 	["{npc:2991} and the plains"] = "{npc:2991} y las llanuras",
 	-- {npc:2991} Greatmother Hawkwind
-	["{npc:2991}'s tent is south-east of the camp; the water pitcher stands at the well beside it. Plainstriders graze all around."] = "La tienda de {npc:2991} está al sureste del campamento; la jarra de agua está en el pozo a su lado. Los zancudos pastan por todas partes.",
+	["{npc:2991}'s tent is south-east of the camp; the water pitcher stands at the well beside it. Plainstriders graze all around."] = "La tienda de {npc:2991} está al sureste del campamento; la jarra de agua está en el pozo a su lado. Los zancudos de llanura pastan por todas partes.",
 
 	-- Step 4: Camp Narache: hand in
 	-- {area:221} Camp Narache
@@ -79,7 +79,7 @@ return {
 	-- Step 13: The mine, the centaurs and the plains
 	["The mine, the centaurs and the plains"] = "La mina, los centauros y las llanuras",
 	-- {quest:765} Supervisor Fizsprocket · {item:281031} Mulgore Expansion Plans · {quest:98424} Fizsprocket's Notes · {zone:1412} Mulgore
-	["Back to the mine for the workers, supervisors and {quest:765} in the back: his {item:281031} start {quest:98424}, and its other pages lie inside the mine. The Galak centaurs and Herak camp east of the village. Swoops fly all over {zone:1412}; the Windfury harpies roost south-east of the village; the Palemane gnolls camp west of it."] = "De vuelta a la mina por los obreros, los supervisores y {quest:765}, al fondo: sus {item:281031} inician {quest:98424}, y sus otras páginas están dentro de la mina. Los centauros Galak y Herak acampan al este de la aldea. Los vencejos vuelan por todo {zone:1412}; las arpías Furia del Viento anidan al sureste de la aldea; los gnolls Crin Pálida acampan al oeste.",
+	["Back to the mine for the workers, supervisors and {quest:765} in the back: his {item:281031} start {quest:98424}, and its other pages lie inside the mine. The Galak centaurs and Herak camp east of the village. Swoops fly all over {zone:1412}; the Windfury harpies roost south-east of the village; the Palemane gnolls camp west of it."] = "De vuelta a la mina por los obreros, los supervisores y {quest:765}, al fondo: sus {item:281031} inician {quest:98424}, y sus otras páginas están dentro de la mina. Los centauros Galak y Herak acampan al este de la aldea. Los aguilones vuelan por todo {zone:1412}; las arpías Furia del Viento anidan al sureste de la aldea; los gnolls Crin Pálida acampan al oeste.",
 	-- {item:281031} Mulgore Expansion Plans · {quest:765} Supervisor Fizsprocket
 	["{item:281031}, from {quest:765}"] = "{item:281031}, de {quest:765}",
 	-- {item:281035} Shredder Operation Instructions
@@ -113,7 +113,7 @@ return {
 
 	-- Step 19: Gloomrise
 	-- {area:17044} Gloomrise · {faction:81} Thunder Bluff · {npc:264082} Broodmother Valraxx · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "",
+	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "{area:17044} es el cementerio tauren al norte de {faction:81}. {npc:264082} está en su centro, y su cuerpo lleva un {item:273658} que inicia {quest:96294}.",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}, de las Tejedoras del Alto Penumbroso ({npc:264081})",
@@ -135,9 +135,9 @@ return {
 
 	-- Step 24: A Donation of Silk
 	-- {area:287} Hillsbrad
-	["Silk: the Syndicate in {area:287} and Alterac drop it about one kill in three, or buy it."] = "Seda: el Sindicato en {area:287} y Alterac la suelta más o menos una de cada tres muertes, o cómprala.",
+	["Silk: the Syndicate in {area:287} and Alterac drop it about one kill in three, or buy it."] = "Seda: la Hermandad en {area:287} y Alterac la suelta más o menos una de cada tres muertes, o cómprala.",
 	-- {item:4306} Silk Cloth
-	["{item:4306}: the Syndicate"] = "{item:4306}: el Sindicato",
+	["{item:4306}: the Syndicate"] = "{item:4306}: la Hermandad",
 
 	-- Step 25: A Donation of Mageweave
 	-- {zone:1448} Felwood · {zone:1446} Tanaris
@@ -166,6 +166,8 @@ return {
 	["{npc:10807}, elite"] = "{npc:10807}, élite",
 	-- {item:12733} Sacred Frostsaber Meat
 	["{item:12733}, from the frostsabers"] = "{item:12733}, de los sables de hielo",
+	-- {object:103819} Stone of Shy-Rotam · {quest:5056} Shy-Rotam
+	["At the {object:103819}: summons {quest:5056}"] = "",
 
 	-- Step 29: Bloodvenom Post: Trull Failbane
 	-- {npc:10306} Trull Failbane · {area:1997} Bloodvenom Post · {zone:1452} Winterspring
@@ -185,11 +187,11 @@ return {
 
 	-- Step 33: Un'Goro Crater: Un'Goro Soil
 	-- {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
-	["Nearly every beast, plant and silithid in the crater drops {quest:3761}, about one kill in three (the Bloodpetals and the Gorishi wasps about one in two), and the dirt mounds give it too. Take far more than 20: every casing uses 2, about 18 for each {item:11040} hand-in."] = "Casi todas las bestias, plantas y silítidos del cráter sueltan {quest:3761}, más o menos una de cada tres muertes (los Pétalo de Sangre y las avispas Gorishi más o menos una de cada dos), y los montículos de tierra también la dan. Junta mucho más de 20: cada vaina usa 2, unas 18 por cada entrega de {item:11040}.",
+	["Nearly every beast, plant and silithid in the crater drops {quest:3761}, about one kill in three (the Bloodpetals and the Gorishi wasps about one in two), and the dirt mounds give it too. Take far more than 20: every casing uses 2, about 18 for each {item:11040} hand-in."] = "Casi todas las bestias, plantas y silítidos del cráter sueltan {quest:3761}, más o menos una de cada tres muertes (los Sangrepétalo y las avispas Gorishi más o menos una de cada dos), y los montículos de tierra también la dan. Junta mucho más de 20: cada vaina usa 2, unas 18 por cada entrega de {item:11040}.",
 
 	-- Step 34: Thunder Bluff: Morrowgrain Research
 	-- {npc:9076} Ghede · {item:11020} Evergreen Pouch · {item:11024} Evergreen Herb Casing · {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
-	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "",
+	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "{npc:9076} recibe la tierra. El {item:11020} hace crecer un {item:11024} con un paquete de semillas y 2 {quest:3761} una vez cada 10 minutos, y más o menos una cápsula de cada tres tiene de 1 a 5 {item:11040}; el resto, hierbas comunes.",
 	-- {item:11020} Evergreen Pouch
 	["{item:11020}, 1 gold"] = "{item:11020}, 1 de oro",
 	-- {item:11022} Packet of Tharlendris Seeds
@@ -217,7 +219,7 @@ return {
 	-- {quest:7825} Additional Runecloth
 	["{quest:7825} to Revered"] = "{quest:7825} hasta Reverenciado",
 	-- {item:14047} Runecloth · {item:11040} Morrowgrain · {area:1584} Blackrock Depths · {area:340} Kargath · {npc:9017} Lord Incendius
-	["Honored to Revered is 12,000: 240 hand-ins, 4,800 {item:14047}, fewer if you also hand in {item:11040}. {area:1584} pays too: Disharmony of Flame and Disharmony of Fire from Thunderheart at {area:340} ({npc:9017}, 150 in full)."] = "De Honorable a Reverenciado son 12.000: 240 entregas, 4.800 {item:14047}, menos si también entregas {item:11040}. {area:1584} también paga: Discordia de la llama y Discordia del fuego de Corazón de Trueno en {area:340} ({npc:9017}, 150 completos).",
+	["Honored to Revered is 12,000: 240 hand-ins, 4,800 {item:14047}, fewer if you also hand in {item:11040}. {area:1584} pays too: Disharmony of Flame and Disharmony of Fire from Thunderheart at {area:340} ({npc:9017}, 150 in full)."] = "De Honorable a Reverenciado son 12.000: 240 entregas, 4.800 {item:14047}, menos si también entregas {item:11040}. {area:1584} también paga: Discordia de la llama y Discordia del fuego de Corazón Atronador en {area:340} ({npc:9017}, 150 completos).",
 	-- {item:11040} Morrowgrain
 	["{item:11040}, if you grow it"] = "{item:11040}, si lo cultivas",
 

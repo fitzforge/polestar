@@ -8,7 +8,8 @@ const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
 // opts: on (the setting), level, floor (the dungeon's), minLevel (the quest's),
-// pre (a prerequisite before it), done (that prerequisite done).
+// pre (a prerequisite before it), done (that prerequisite done), inLog (that prerequisite in the log: true, or
+// 'ready' to hand in).
 const script = (o) => `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -32,6 +33,7 @@ D.PickupPlan = function(key)
 	return { take = { { quest = quest, rec = quest, giver = giver, pre = pre } } }
 end
 D.PreDone = function() return ${o.done === false ? 'false' : 'true'} end
+${o.inLog ? `w.onQuest(71, { { required = 1, fulfilled = ${o.inLog === 'ready' ? 1 : 0} } })` : ''}
 D.Giver = function(pq) if pq.id == 71 then return { kind = "npc", id = 241, name = "Brother Anton", map = 1429, x = 42.2, y = 35.4 } end end
 stub.login()
 Polestar.Set("behavior.whileHereDungeons", ${o.on ? 'true' : 'false'}); Polestar.Set("behavior.whileHereTurnins", true); Polestar.Set("ui.shown", true)
@@ -75,4 +77,71 @@ test("a chain's first open quest shows in its place, once its own prerequisites 
 	assert.equal(out.here[0].quest, 71);
 	assert.match(out.here[0].text, /Brother Anton/);
 	assert.equal(run({ on: true, level: 20, floor: 28, minLevel: 18, pre: true, done: false }).here.length, 0, 'its prerequisite not done');
+});
+
+// #5403 (imp): The Final Tablets was offered as "saves a trip back" while its prerequisite, The Lost Tablets of
+// Mosh'aru, was still in the log unfinished. A prerequisite under way is the chain's next work, not a pick-up.
+test('a quest whose prerequisite is still in the log, unfinished, is no pick-up line; once that is ready, it is (#5403)', () => {
+	assert.equal(run({ on: true, level: 20, floor: 28, minLevel: 18, pre: true, inLog: true }).here.length, 0, 'prerequisite under way');
+	const out = run({ on: true, level: 20, floor: 28, minLevel: 18, pre: true, inLog: 'ready' });
+	assert.equal(out.here.length, 1, JSON.stringify(out));
+	assert.equal(out.here[0].quest, 70);
+});
+
+// #5045 (dasmines): with the setting on, every accept and hand-in made the next poll plan every dungeon in
+// reach at once, and auto accepts and hand-ins held the game for seconds. Now one dungeon's plan a call: after a
+// hand-in, the list builds again over as many calls as there are dungeons, the last list standing meanwhile.
+test('after a hand-in the list builds again one dungeon a call, the last list standing meanwhile', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1429, 42.5, 36.0)
+w.setLevel(20)
+local D = Polestar.Dungeons
+D.IsEnabled = function() return true end
+local keys = { "hall", "keep", "vault" }
+D.List = function()
+	local out = {}
+	for _, k in ipairs(keys) do out[#out + 1] = { key = k, name = k, kind = "dungeon", minLevel = 25, maxLevel = 33, floor = 25, quests = { A = 1, H = 0 } } end
+	return out
+end
+D.EnemyCapital = function() return nil end
+D.PreDone = function() return true end
+local plans = 0
+D.PickupPlan = function(key)
+	plans = plans + 1
+	local id = key == "hall" and 70 or key == "keep" and 71 or 72
+	return { take = { { quest = { id = id, title = key, minLevel = 18 }, rec = { id = id, minLevel = 18 },
+		giver = { kind = "npc", id = 240, name = "Giver", map = 1429, x = 42.0, y = 35.1 }, pre = {} } } }
+end
+local function quests(list)
+	local q = {}
+	for _, t in ipairs(list) do q[#q + 1] = t.quest end
+	return q
+end
+local r = { first = {} }
+for i = 1, 3 do r.first[i] = #D.TakeNow(20) end
+plans = 0
+r.cached = #D.TakeNow(20)
+r.cachedPlans = plans
+stub.fire("QUEST_TURNED_IN", 500, 0, 0)
+r.after = {}
+for i = 1, 3 do
+	plans = 0
+	local list = D.TakeNow(20)
+	r.after[i] = { plans = plans, quests = quests(list) }
+end
+emit(r)`,
+	}).emitted;
+	assert.deepEqual(out.first, [0, 0, 3], 'the first list after three calls: ' + JSON.stringify(out));
+	assert.equal(out.cached, 3);
+	assert.equal(out.cachedPlans, 0, 'a finished list is read, not planned');
+	for (const a of out.after) {
+		assert.equal(a.plans, 1, 'one dungeon a call: ' + JSON.stringify(out.after));
+		assert.deepEqual(a.quests, [70, 71, 72], 'the last list stands while the next builds');
+	}
 });

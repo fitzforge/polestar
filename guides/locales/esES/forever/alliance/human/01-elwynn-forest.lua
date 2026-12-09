@@ -114,7 +114,7 @@ return {
 
 	-- Step 19: Goldshire
 	-- {area:87} Goldshire · {npc:240} Marshal Dughan · {npc:241} Remy "Two Times" · {npc:295} Innkeeper Farley · {npc:253} William Pestle · {quest:5624} Garments of the Light · {spell:613} Lesser Heal · {npc:377} Priestess Josetta
-	["Follow the road south out of the valley to {area:87}. {npc:240} stands outside the smithy on the west side of the road, {npc:241} by the road south of it, and {npc:295} and {npc:253} in the Lion's Pride Inn across the road.\nPriests: {quest:5624} counts only {spell:613} (Rank 2). {npc:377} trains priests too: learn it from her now if you have not yet."] = "",
+	["Follow the road south out of the valley to {area:87}. {npc:240} stands outside the smithy on the west side of the road, {npc:241} by the road south of it, and {npc:295} and {npc:253} in the Lion's Pride Inn across the road.\nPriests: {quest:5624} counts only {spell:613} (Rank 2). {npc:377} trains priests too: learn it from her now if you have not yet."] = "Sigue el camino al sur para salir del valle hasta {area:87}. {npc:240} está fuera de la herrería, en el lado oeste del camino; {npc:241}, junto al camino, al sur de ella; y {npc:295} y {npc:253}, en la posada Orgullo de León, al otro lado del camino.\nSacerdotes: {quest:5624} solo cuenta {spell:613} (rango 2). {npc:377} también entrena a sacerdotes: apréndelo de ella ahora si aún no lo has hecho.",
 	-- {npc:295} Innkeeper Farley
 	["{npc:295}, inside"] = "{npc:295}, dentro",
 	-- {npc:253} William Pestle
@@ -461,7 +461,7 @@ return {
 
 	-- Step 91: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "La cascada de {quest:1861} está al suroeste de la puerta principal de {zone:1453}, de camino al oeste hacia {zone:1436}.",
 
 	-- Step 92: Surena Caledon
 	-- {area:87} Goldshire · {area:62} Brackwell Pumpkin Patch · {npc:881} Surena Caledon
@@ -469,7 +469,7 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "",
+	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122} y el círculo de invocación están en el sótano de {object:2164}, en {object:2101} de {area:1519}.",
 	["Subdue the voidwalker"] = "Somete al abisario",
 
 	-- Step 94: Back to Elwynn Forest
@@ -479,20 +479,17 @@ return {
 	-- Step 95: Taming the Beast
 	-- {npc:251507} Josephine Carson · {area:87} Goldshire · {item:266158} Taming Rod · {area:64} Maclure Vineyards · {area:18} Crystal Lake
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
-	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "",
+	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507} está con los instructores de {area:87}. Cada una de sus misiones incluye {item:266158} para la bestia que indica, y la vara se le devuelve después. Los Jabalíes Pellejo Roca y los Osos del bosque jóvenes recorren las colinas al sur de {area:64}; los Lobos grises del bosque, los bosques al este de {area:18}.",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
-	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: domestícalo con la {item:15908}"
-	["{npc:524}: tame it with the {item:266158}"] = "",
+	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}: domestícalo con {item:266158}",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "Domestica un {npc:524}",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
-	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}: domestícalo con la {item:15908}"
-	["{npc:1922}: tame it with the {item:266158}"] = "",
+	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}: domestícalo con {item:266158}",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "Domestica un {npc:1922}",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
-	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}: domestícalo con la {item:15908}"
-	["{npc:822}: tame it with the {item:266158}"] = "",
+	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}: domestícalo con {item:266158}",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "Domestica un {npc:822}",
 	-- {npc:258930} Isaac Chan · {spell:5149} Beast Training

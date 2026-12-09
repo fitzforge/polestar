@@ -117,7 +117,7 @@ local function frameOf(row)
 	f.Gain = W.Text(f, "small", "success")
 	f:SetScript("OnEnter", onEnter)
 	f:SetScript("OnLeave", onLeave)
-	f:SetScript("OnClick", onClick)
+	f:SetScript("OnClick", ns.Hook("click GearPick f", onClick))
 	f:Hide()
 	row.psGearPick = f
 	return f

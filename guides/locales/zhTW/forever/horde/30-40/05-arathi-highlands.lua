@@ -118,7 +118,8 @@ return {
 	["Boulderfist camp"] = "石拳營地",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "從{area:272}向東出發，穿過{area:1057}後沿路繼續向東。石拳巨魔和石拳執行者（32-34級）的營地在路南、{area:313}以南；石拳執行者待在那裡的洞穴中。",
+	-- was: ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "從{area:272}向東出發，穿過{area:1057}後沿路繼續向東。石拳巨魔和石拳執行者（32-34級）的營地在路南、{area:313}以南；石拳執行者待在那裡的洞穴中。"
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "",
 	["Below ground"] = "地下",
 
 	-- Step 20: Dabyrie's Farmstead
@@ -260,6 +261,7 @@ return {
 	["Only if you ran Stromgarde with a group: back to {area:321} for its hand-ins, then on to the {area:880}."] = "僅當你組隊打了斯托姆加德時：回{area:321}交任務，然後前往{area:880}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "從{area:272}向東出發，穿過{area:1057}後沿路繼續向東。石拳巨魔和石拳執行者（32-34級）的營地在路南、{area:313}以南；石拳執行者待在那裡的洞穴中。",
 	-- ["The {object:1763} poster by the inn"] = "旅店旁的{object:1763}海報",
 	-- ["West of the cove the Daggerspine Raiders and Sorceresses (38-40) hold the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks."] = "在海灣西邊，刺脊襲擊者和刺脊巫師（38-40級）佔據海岸：一次拉一隻。兩艘沉船在外海的淺水中，海圖和航海日誌在船裡；寶石散落在沉船周圍的海底。",
 }
