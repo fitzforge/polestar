@@ -100,6 +100,17 @@ A module's tests fake its neighbours; `e2e.test.js` is where the real
 modules meet. New client APIs go in the stub of the module that needs them;
 `wow_stub.lua` keeps only what every module shares.
 
+**Strict mode.** The stub answers more than the client does: a capitalised
+method it lacks is a no-op, and it defines the game functions the tests need.
+`POLESTAR_STUB_STRICT=warn` (or `throw`) checks every call addon code makes
+into the stub against `wow_api_evidence.lua`, the game functions and widget
+methods Forever's own UI source shows (written by `node tools/wow-api.js`,
+in-game checks kept in `wow_api_hand.json`). A call with no evidence is
+reported with its file and line: `warn` writes each one once, to
+`POLESTAR_STUB_STRICT_LOG` (a file runs append to) or stderr; `throw` fails
+the run, through `pcall` too. It is off by default. Run it before relying on
+an API the stub provides: what it reports may not exist on Forever.
+
 ## Helpers
 
 | File | What it gives |
