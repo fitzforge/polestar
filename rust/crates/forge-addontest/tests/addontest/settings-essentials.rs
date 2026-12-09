@@ -250,7 +250,9 @@ fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once
 			end
 		end
 		emit({ bad = table.concat(bad, "\n"), n = n })"#);
-	assert!(out["n"].as_f64().unwrap() >= 19.0, "the pages' presets: {}", out["n"]);
+	// The guide window's four presets (Standard, Compact, Transparent, Large text) went; its Essentials has a Layout
+	// card (Default) and two Mode cards (Full, Compact) in their place.
+	assert!(out["n"].as_f64().unwrap() >= 18.0, "the pages' presets: {}", out["n"]);
 	assert_eq!(out["bad"], "", "presets:\n{}", out["bad"].as_str().unwrap_or_default());
 }
 

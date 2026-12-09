@@ -263,8 +263,9 @@ fn in_combat_it_waits_for_the_fight_to_end() {
 	assert_eq!(out, json!({ "during": false, "after": true }));
 }
 
-// Settings > Guide window > Essentials lists the saved setup under Layout; a layout picked over the player's own look
-// saves that look first (rule 10 of #3629: set ten window settings, pick Atlas, put the saved setup back: all ten identical).
+// Settings > Guide window > Essentials lists the saved setup under Layout, in the Saved setups row (always there, its
+// Save this setup card last); a layout picked over the player's own look saves that look first (rule 10 of #3629: set
+// ten window settings, pick Atlas, put the saved setup back: all ten identical).
 #[test]
 fn presets_list_the_saved_setup_and_picking_a_card_over_the_player_s_own_look_saves_it_first() {
 	let out = run_with(
@@ -283,19 +284,19 @@ fn presets_list_the_saved_setup_and_picking_a_card_over_the_player_s_own_look_sa
 			end
 		end
 		local before = tuned()
-		local none = setups.needs()
+		local none = { setups.needs(), #setups.choices() }
 		row.set("layout:atlas")
 		local picked = { Polestar.Theme.LayoutId(), #LC.Snapshots() }
 		local saved = setups.choices()[1]
 		row.set("standard")
 		local again = #LC.Snapshots()
 		setups.set(saved.value)
-		emit({ before = before, none = none, shown = setups.needs(), picked = picked, label = saved.label, again = again,
+		emit({ before = before, none = none, shown = { setups.needs(), #setups.choices() }, picked = picked, label = saved.label, again = again,
 			lit = setups.get() or false, after = tuned() })"#,
 		Some(TUNED),
 	);
-	assert_eq!(out["none"], false, "no saved setup row before one is saved");
-	assert_eq!(out["shown"], true, "the saved setup row once one is");
+	assert_eq!(out["none"], json!([true, 1]), "before one is saved, the Saved setups row holds Save this setup alone");
+	assert_eq!(out["shown"], json!([true, 2]), "the saved setup on the row once one is, before Save this setup");
 	assert_eq!(out["picked"], json!(["atlas", 1]), "the player's own look saved before Atlas");
 	assert!(out["label"].as_str().unwrap().starts_with("Before Atlas ("), "{}", out["label"]);
 	assert_eq!(out["again"], 1, "a card over another card's look saves nothing more");
