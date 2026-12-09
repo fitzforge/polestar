@@ -503,9 +503,7 @@ local watching = false
 
 local function ring(i)
 	if not mm then
-		mm = ns.CreateFrameUnder("Frame", nil, ns.Pins.MinimapFace())
-		mm:SetAllPoints(Minimap)
-		mm:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 2)
+		mm = ns.Pins.MinimapCover(2)
 	end
 	local t = mm:CreateTexture(nil, "ARTWORK")
 	t:SetTexture(MEDIA .. "node-ring")

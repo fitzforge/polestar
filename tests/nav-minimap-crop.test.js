@@ -48,3 +48,30 @@ emit(r)`,
 	assert.ok(out.square.y > half - 17.5, `the crop gone: back at the canvas rim (${out.square.y})`);
 	assert.equal(out.square.top, 0);
 });
+
+// EllesmereUI moves the Minimap out of MinimapCluster a frame after it loads. A frame anchored to the Minimap before
+// the move has no size in the client and draws nothing (the route line's frame: no line on the minimap); the face and
+// the covers on it are anchored again once the move is seen.
+test('the minimap moving to another parent leaves the face and its covers drawable', () => {
+	const out = runAddon({
+		stubs: ['stub_nav.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }],
+		login: true,
+		script: `local P, nav = Polestar.Pins, stub.nav
+nav.viewRadius = 200
+local m, x, y = nav.mapPoint(50, 0)
+P.SetLayer("test.near", { { map = m, x = x, y = y, icon = "map:rare", color = { 1, 1, 1, 1 } } },
+	{ world = false, minimap = true })
+stub.advance(0.5)
+local cover = P.MinimapCover(3)
+local before = cover:IsRectValid()
+Minimap:SetParent(CreateFrame("Frame", nil, UIParent))
+local stale = cover:IsRectValid()
+stub.advance(0.5)
+emit({ before = before, stale = stale, face = P.MinimapFace():IsRectValid(), cover = cover:IsRectValid() })`,
+	}).emitted[0];
+	assert.equal(out.before, true);
+	assert.equal(out.stale, false, 'the stub models the stale anchor');
+	assert.equal(out.face, true, 'the face is anchored again');
+	assert.equal(out.cover, true, 'the cover is anchored again');
+});

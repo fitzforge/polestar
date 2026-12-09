@@ -1294,9 +1294,7 @@ end
 
 local function ensureMinimap()
 	if mm or not Minimap then return mm ~= nil end
-	mm = newOwner(ns.CreateFrameUnder("Frame", nil, ns.Pins.MinimapFace()))
-	mm:SetAllPoints(Minimap)
-	mm:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 3)
+	mm = newOwner(ns.Pins.MinimapCover(3))
 	mm:EnableMouse(false)
 	driver = ns.CreateFrameUnder("Frame", nil, mm)
 	driver:SetScript("OnUpdate", ns.Safe(tick))

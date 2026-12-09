@@ -6,3 +6,5 @@ section: players
   Polestar's pins, rings, dots and route lines stay inside the shown map
   instead of spilling over the clock and zone text below it; pins pointing
   off the map stop at its shown edge.
+- Minimap: with EllesmereUI's minimap, the route line shows on the
+  minimap again (it showed only on the world map).

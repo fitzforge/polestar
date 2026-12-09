@@ -51,6 +51,7 @@
 --                                      minimap's view changed, from the same sampling as the pins
 --   Pins.MinimapFace() -> frame       the minimap's shown part, for what is drawn on it (clips on a square map)
 --   Pins.FACE.cropX, .cropY           px a square minimap's shown part leaves off its sides and its top/bottom
+--   Pins.MinimapCover(above) -> frame  a frame on the face over the whole minimap, above levels over it
 --
 -- Positions are converted to world yards once per SetLayer (Era-frame `f = "e"`
 -- included), then to map percent of whatever map the world map shows, and
@@ -2259,7 +2260,11 @@ end
 -- no pin, ring, dot or route line shows past the map. A round minimap keeps it unclipped: pins reach over the rim's
 -- art there. cropX, cropY: the larger side and top/bottom inset while square (0 on a round map), which clamped
 -- pins and dots keep inside. (Fields on Pins: the main chunk is at Lua's 200 locals.)
-Pins.FACE = { l = 0, r = 0, t = 0, b = 0, cropX = 0, cropY = 0 }
+-- A minimap addon that moves the Minimap to another parent (EllesmereUI takes it out of MinimapCluster a frame after
+-- it loads, and onto a frame of its own when it crops it) leaves every frame anchored to it before the move with no
+-- size: it draws nothing, and what it clips shows nothing, until it is anchored again. ReadFace notices the move,
+-- and PlaceFace anchors the face and every cover (Pins.MinimapCover) again.
+Pins.FACE = { l = 0, r = 0, t = 0, b = 0, cropX = 0, cropY = 0, covers = {} }
 
 function Pins.PlaceFace()
 	local F = Pins.FACE
@@ -2268,16 +2273,23 @@ function Pins.PlaceFace()
 	f:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
 	f:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
 	if f.SetClipsChildren then f:SetClipsChildren(F.square == true) end
+	local covers = F.covers
+	for i = 1, #covers do
+		local c = covers[i]
+		c:ClearAllPoints()
+		c:SetAllPoints(Minimap)
+	end
 end
 
--- Read the minimap's insets and shape; true when they changed.
+-- Read the minimap's insets, shape and parent; true when they changed.
 function Pins.ReadFace(square)
 	local F = Pins.FACE
 	local l, r, t, b = 0, 0, 0, 0
 	if Minimap.GetHitRectInsets then l, r, t, b = Minimap:GetHitRectInsets() end
 	l, r, t, b = max(0, l or 0), max(0, r or 0), max(0, t or 0), max(0, b or 0)
-	if l == F.l and r == F.r and t == F.t and b == F.b and square == F.square then return false end
-	F.l, F.r, F.t, F.b, F.square = l, r, t, b, square
+	local parent = Minimap:GetParent()
+	if l == F.l and r == F.r and t == F.t and b == F.b and square == F.square and parent == F.parent then return false end
+	F.l, F.r, F.t, F.b, F.square, F.parent = l, r, t, b, square, parent
 	F.cropX, F.cropY = square and max(l, r) or 0, square and max(t, b) or 0
 	if F.frame then Pins.PlaceFace() end
 	return true
@@ -2292,6 +2304,17 @@ function Pins.MinimapFace()
 		if not Pins.ReadFace(isSquare()) then Pins.PlaceFace() end
 	end
 	return F.frame
+end
+
+-- A frame on the face over the whole minimap, `above` levels over it, for what is placed in the minimap's pixels
+-- (route lines, rings, trail dots, areas); PlaceFace keeps it anchored.
+function Pins.MinimapCover(above)
+	local covers = Pins.FACE.covers
+	local f = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
+	f:SetAllPoints(Minimap)
+	f:SetFrameLevel((Minimap:GetFrameLevel() or 1) + above)
+	covers[#covers + 1] = f
+	return f
 end
 
 -- Anything to draw on the minimap: nothing while Polestar is hidden.
@@ -2516,9 +2539,7 @@ local mmDots, mmDotCount, mmTrailAt = {}, 0, -1
 
 local function minimapDot(i)
 	if not mmTrail then
-		mmTrail = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
-		mmTrail:SetAllPoints(Minimap)
-		mmTrail:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 4)
+		mmTrail = Pins.MinimapCover(4)
 	end
 	local t = mmTrail:CreateTexture(nil, "ARTWORK")
 	t:SetTexture(MEDIA .. "pin-fill")
@@ -2590,9 +2611,7 @@ end
 
 local function areaFrame()
 	if mmArea then return end
-	mmArea = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
-	mmArea:SetAllPoints(Minimap)
-	mmArea:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 3)
+	mmArea = Pins.MinimapCover(3)
 	-- SetClipsChildren clips all child textures to the frame boundary, so hulls
 	-- that extend past the minimap edge are cut there. On a square minimap this
 	-- gives exact clipping; on a round one the mask (below) does the round clip.
