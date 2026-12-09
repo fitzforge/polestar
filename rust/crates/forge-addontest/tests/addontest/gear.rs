@@ -202,8 +202,7 @@ fn combined_spell_power_adds_to_a_damage_only_or_healing_only_bonus() {
 	assert_eq!(out, vec![json!({ "sp": 24, "heal": 18 }), json!({ "sp": 120, "heal": 300 }), json!({ "sp": 16, "heal": 48 }), json!({ "sp": 13, "heal": 13 })]);
 }
 
-// One school's spell damage is a stat of its own in the client's list: a random "of Holy Wrath" suffix lists
-// ITEM_MOD_HOLY_SPELL_DAMAGE_DONE_SHORT, which the game's own compare shows as "+20 Holy Spell Damage". The report
+// One school's spell damage is a stat of its own in the client's list. Exercise the legacy spelling here. The report
 // (#2373): Retribution scored ilvl 45 plate shoulders with +20 Holy Spell Damage on their 327 armor alone, 6.54
 // against 15.44 for the worn mail ones (-58%); the +20 at Retribution's 0.3 makes them 12.54 (-19%).
 #[test]
@@ -230,6 +229,46 @@ fn one_school_s_spell_damage_counts_at_its_school_weight() {
 	let (worn, holy) = (out[6]["worn"].as_f64().unwrap(), out[6]["holy"].as_f64().unwrap());
 	assert!((worn - 15.44).abs() < 1e-9, "worn {worn}");
 	assert!((holy - 12.54).abs() < 1e-9, "the +20 Holy Spell Damage counts: {holy}");
+}
+
+#[test]
+fn forever_school_spell_damage_aliases_count_once_5334() {
+	let out = run(
+		r#"
+		local schools = { "ARCANE", "FIRE", "FROST", "HOLY", "NATURE", "SHADOW" }
+		local suffixes = { "_DAMAGE_DONE_SHORT", "_DAMAGE_SHORT", "_SPELL_DAMAGE_DONE_SHORT" }
+		for i, school in ipairs(schools) do
+			for j, suffix in ipairs(suffixes) do
+				local link = "item:" .. (7830 + 3 * i + j)
+				g.defineItem(link, { equipLoc = "INVTYPE_CLOAK", classID = 4, subclassID = 1,
+					stats = { RESISTANCE0_NAME = 1, ["ITEM_MOD_" .. school .. suffix] = 10 + i } })
+				emit(G.GetItemInfo(link).stats)
+			end
+		end
+		for i, withAliases in ipairs({ false, true }) do
+			local link = "item:" .. (7860 + i)
+			local stats = { RESISTANCE0_NAME = 27, ITEM_MOD_HOLY_DAMAGE_DONE_SHORT = 16 }
+			if withAliases then
+				stats.ITEM_MOD_HOLY_DAMAGE_SHORT = 16
+				stats.ITEM_MOD_HOLY_SPELL_DAMAGE_DONE_SHORT = 15
+			end
+			g.defineItem(link, { equipLoc = "INVTYPE_WAIST", classID = 4, subclassID = 1, stats = stats })
+			local info = G.GetItemInfo(link)
+			emit({ stats = info.stats, score = G.ScoreWith(info, { armor = 0.04, spHoly = 1.25 }) })
+		end
+	"#,
+		Opts::default(),
+	);
+	assert_eq!(out.len(), 20);
+	for (i, school) in ["spArcane", "spFire", "spFrost", "spHoly", "spNature", "spShadow"].iter().enumerate() {
+		let stats = json!({ "armor": 1, (*school): 11 + i });
+		assert_eq!(&out[3 * i..3 * i + 3], &[stats.clone(), stats.clone(), stats]);
+	}
+	for belt in &out[18..] {
+		assert_eq!(belt["stats"], json!({ "armor": 27, "spHoly": 16 }));
+		let score = belt["score"].as_f64().unwrap();
+		assert!((score - 21.08).abs() < 1e-9, "the captured Holy Wrath belt scores 21.08: {score}");
+	}
 }
 
 #[test]
@@ -325,10 +364,15 @@ fn a_two_hander_is_weighed_against_main_hand_off_hand_and_a_one_hander_against_a
 		emit(G.CompareToEquipped("item:9033"))
 		g.bag(0, 3, nil)
 		emit(G.CompareToEquipped("item:9033"))
+		_G.INVTYPE_2HWEAPON = "Two-Hand"
+		emit({ select(2, G.TooltipLine("item:9033")) })
 	"#,
 		Opts::default(),
 	);
 	let (two_hand, upgrade, one_hand, one_hand_no_bag) = (&out[0], &out[1], &out[2], &out[3]);
+	// against the worn two-hander, and the tooltip says so: not "Main Hand"
+	assert_eq!(json!([&two_hand["twoHand"], &one_hand["twoHand"], &one_hand_no_bag["twoHand"]]), json!([null, true, true]));
+	assert!(out[4][0].as_str().is_some_and(|s| s.ends_with("· Two-Hand")), "{}", out[4][0]);
 	// MH 9030: 2 str + 7.5 dps x 6.7 = 52.25; shield 9031: 3 sta x 0.72 + 500 armor x 0.027 = 15.66
 	assert_eq!(r1(&two_hand["old"]), 67.9);
 	// 2H 9032: 10 str + 16.7 dps x 6.7 = 121.9

@@ -32,7 +32,7 @@ pub static LOCALES: [Locale; 10] = [
 	Locale { code: "koKR", language: "Korean", status: "ai", translators: &[], client: true },
 	Locale { code: "ptBR", language: "Portuguese (Brazil)", status: "ai", translators: &[], client: true },
 	Locale { code: "ruRU", language: "Russian", status: "ai", translators: &[], client: true },
-	Locale { code: "trTR", language: "Turkish", status: "ai", translators: &["mesutaltuncu"], client: false },
+	Locale { code: "trTR", language: "Turkish", status: "ai", translators: &["mesutaltuncu", "FurkanZhlp"], client: false },
 	Locale { code: "zhCN", language: "Chinese (simplified)", status: "ai", translators: &["山猫"], client: true },
 	Locale { code: "zhTW", language: "Chinese (traditional)", status: "ai", translators: &[], client: true },
 ];

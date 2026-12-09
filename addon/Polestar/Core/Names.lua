@@ -65,11 +65,18 @@ local type, pairs, ipairs, tonumber, floor = type, pairs, ipairs, tonumber, math
 
 local ENGLISH = { enUS = true, enGB = true }
 local client = (GetLocale and GetLocale()) or "enUS"
--- The language shown: the client's until Core/Locale.lua reads the Language
--- setting (ADDON_LOADED).
-local shown = client
+-- The language shown: the one the Language setting chose last session, kept
+-- in PolestarLanguageEarly, the saved variable of Polestar_Language (a folder
+-- that loads before this one, so its value is here while the files load and
+-- what they read at load is in that language too); else the client's.
+-- Core/Locale.lua keeps it in step with the setting and, at ADDON_LOADED,
+-- changes the language when the two differ (PolestarLanguageEarly missing,
+-- or Polestar_Language turned off).
+local early = PolestarLanguageEarly
+if type(early) ~= "string" or not early:match("^%l%l%u%u$") or (ENGLISH[early] and ENGLISH[client]) then early = nil end
+local shown = early or client
 local localised = not ENGLISH[shown]
-local native = true
+local native = shown == client
 local PACK = localised and ("Polestar_" .. shown) or nil
 
 local LuaChunks = ns.LuaChunks

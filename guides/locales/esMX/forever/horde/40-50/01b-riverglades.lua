@@ -418,7 +418,7 @@ return {
 
 	-- Step 86: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
-	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "",
+	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "{npc:260244} solo sale a la superficie cuando se le llama con el cebo, en las aguas poco profundas al suroeste del puerto. {npc:257001}, un élite, recorre la orilla cerca.",
 	-- {item:268633} Sea Monster's Head
 	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}, donde emerge el Threshadon cuando lo llamas",
 
@@ -475,8 +475,7 @@ return {
 	-- Step 99: The ogre mine
 	["The ogre mine"] = "La mina de los ogros",
 	-- plural, as words: Twilight Enforcers = {npc:256800} Twilight Enforcer
-	-- was: ["North of the camps the cult works ogre miners in a mine: talk five of them into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Al norte de los campamentos, el culto hace trabajar a mineros ogros en una mina: convence a cinco de ellos de rebelarse contra sus amos.\nCuidado: Los ejecutores Crepusculares (élite, nivel 45) pasan frente a la entrada de la mina en su ronda por los campamentos. Espera a que pase uno antes de entrar."
-	["North of the camps the cult works ogre miners in a mine, and five of them can be talked into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "",
+	["North of the camps the cult works ogre miners in a mine, and five of them can be talked into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Al norte de los campamentos, el culto hace trabajar a mineros ogros en una mina, y se puede convencer a cinco de ellos de rebelarse contra sus amos.\nCuidado: los ejecutores Crepusculares (élites, nivel 45) pasan frente a la entrada de la mina en su ronda por los campamentos. Espera a que pase uno antes de entrar.",
 	-- plural, as words: Ogre Miners = {npc:260995} Ogre Miner
 	["recruit five Ogre Miners"] = "recluta a cinco mineros ogros",
 
