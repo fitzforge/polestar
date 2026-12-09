@@ -354,6 +354,8 @@ mod nav_e2e;
 mod nav_escort;
 #[path = "nav-floor-tie.rs"]
 mod nav_floor_tie;
+#[path = "nav-goto.rs"]
+mod nav_goto;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
 #[path = "nav-hearth.rs"]
@@ -453,6 +455,8 @@ mod qol;
 mod qol_bagglow;
 #[path = "qol-disenchant.rs"]
 mod qol_disenchant;
+#[path = "qol-dock.rs"]
+mod qol_dock;
 #[path = "qol-items.rs"]
 mod qol_items;
 #[path = "qol-loot-track.rs"]

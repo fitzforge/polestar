@@ -83,7 +83,8 @@ return {
 
 	-- Step 16: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。\n{npc:2986}在{area:484}东北方不远的平顶山上等候，要过几座绳桥。\n做{quest:1149}时，从他旁边的木板尽头走下去：你会安全落地。",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "路线之前经过这里时你错过了这个任务：现在先做它。它很快就能完成，并且会开启后续任务。\n{npc:2986}在{area:484}东北方向不远的平顶山上等候，要走过吊桥才能到达。\n接取他的{quest:1149}后，你会被传送到遥远西边的一处高崖上：沿着石路走到木板的尽头，从那里跳下去，就能安全落地。从其他任何地方跳下都会摔死。",
+	["the end of the planks"] = "木板尽头",
 
 	-- Step 17: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post
@@ -366,6 +367,7 @@ return {
 	-- ["West of Freewind Post, below {area:2097}, the harpies of {area:487} (28-30). The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s; her {quest:98069} lie on the ground along the foot of the cliff and in the cave up on top. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her, for {npc:2986}'s claw."] = "乱风岗西边、{area:2097}下方，是{area:487}的鹰身人（28-30）。那里的尖啸鹰身人、乱羽鹰身人和唤风者都是{npc:4877}的任务目标；她的{quest:98069}散落在悬崖脚下的地上和崖顶的洞穴里。{npc:4490}（31）在它们中间走动：拉她之前先清掉她周围的鹰身人，她的爪子交给{npc:2986}。",
 	-- ["West of them the silithid swarm the dig site. Searchers and Hive Drones walk among the mounds; the Invaders (34-35) stay inside the hive cave. The first silithid you kill drops a {item:5877}: open it.\nCareful: Hive Drones call for help when they fall to 20% health."] = "它们西边的挖掘场里遍布异种虫。异种搜寻者和异种筑巢蝎在土丘间游荡；异种侵略者（34-35）待在虫巢洞穴里。击杀的第一只异种虫会掉落{item:5877}，打开它。\n小心：异种筑巢蝎生命值降至20%时会呼救。",
 	-- ["West to Shadowprey: your hearthstone is bound there."] = "向西前往葬影村：你的炉石已绑定在那里。",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nFor the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。\n{npc:2986}在{area:484}东北方不远的平顶山上等候，要过几座绳桥。\n做{quest:1149}时，从他旁边的木板尽头走下去：你会安全落地。",
 	-- ["for the second {zone:1443} visit, in forever/horde/30-40/04-dustwallow-marsh"] = "留到第二次前往{zone:1443}时完成，见forever/horde/30-40/04-dustwallow-marsh",
 	-- ["grind on {npc:4143}"] = "刷{npc:4143}升级",
 	-- ["grind on {npc:4635}"] = "刷{npc:4635}升级",

@@ -18,10 +18,10 @@ return {
 	["{npc:4773}, riding trainer"] = "{npc:4773}，骑术训练师",
 
 	-- Step 2: Your free skeletal warhorse
-	["Your free skeletal warhorse"] = "",
+	["Your free skeletal warhorse"] = "你的免费骸骨战马",
 	-- {npc:4731} Zachariah Post · {quest:99208} Swift as the Wind · {quest:99211} An Epic Ride
-	["{npc:4731} takes {quest:99208} and offers {quest:99211}: talk to each armored skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward."] = "",
-	["pick your skeletal warhorse"] = "",
+	["{npc:4731} takes {quest:99208} and offers {quest:99211}: talk to each armored skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward."] = "向{npc:4731}交付{quest:99208}并接取{quest:99211}：与马厩里的每匹装甲骸骨马对话，然后回到{npc:4731}处，挑选你喜欢的一匹作为奖励。",
+	["pick your skeletal warhorse"] = "挑选你的骸骨战马",
 
 	-- Step 3: Undead Horsemanship for other races
 	-- {spell:10906} Undead Horsemanship
@@ -32,15 +32,14 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:4731} Zachariah Post
-	["Your first skeletal warhorse is free through the quest above. {npc:4731} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first skeletal warhorse is free through the quest above. {npc:4731} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "通过上面的任务，你的第一匹骸骨战马是免费的。{npc:4731}出售其他颜色（在永久服客户端中每匹200金）：想买哪匹就买哪匹，也可以都不买。",
 	-- {item:13334} Green Skeletal Warhorse
 	["{item:13334}, 200g"] = "{item:13334}，200金",
 	-- {item:18791} Purple Skeletal Warhorse
 	["{item:18791}, 200g"] = "{item:18791}，200金",
 	-- {npc:276793} Ochre Skeletal Warhorse
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
-	-- was: ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "无限 新增的绿色骸骨军马、黑暗骷髅战马和{item:265840}以及{npc:265653}（60级）目前来源不明。"
-	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "",
+	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "永久服新增的绿色、黑色和紫色骸骨马以及{npc:276793}（60级）目前来源不明。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "无限 新增的绿色骸骨军马、黑暗骷髅战马和{item:265840}以及{npc:265653}（60级）目前来源不明。",

@@ -430,6 +430,8 @@ const GLYPHS = {
 	info: subtract(dot(12, 12, 9.5), union(line(12, 10.6, 12, 17, 2.5), dot(12, 7.1, 1.6))),
 	plus: union(line(12, 5, 12, 19, 2.4), line(5, 12, 19, 12, 2.4)),
 	reload: union(arc(12, 12.5, 7.2, -60, 250, 2.4), poly([[19.6, 2.6], [20.4, 10], [13.2, 8.2]])),
+	// Turn off (Free mode's Turn off Free mode): a power mark, the ring open at the top round the bar.
+	power: union(arc(12, 13, 7.6, -50, 230, 2.4), line(12, 3, 12, 11.4, 2.4)),
 	// A speaker and two waves: a sound you can hear before you pick it.
 	speaker: union(
 		box(5.4, 12, 2.6, 3.4, 0.6),
@@ -479,6 +481,13 @@ const GLYPHS = {
 
 function glyph(shape) {
 	return new Canvas(SIZE, SIZE).fill(shape, [1, 1, 1, 1]);
+}
+
+// A glyph with a dark rim baked in, for art over the game world (the nameplate
+// icons): the rim stays dark under SetVertexColor, so the tinted glyph reads
+// on bright ground (snow, sand, sky) as well as dark.
+function outlined(shape) {
+	return new Canvas(SIZE, SIZE).fill(sdf.offset(shape, 1.7), [0.04, 0.03, 0.02, 0.9]).fill(shape, [1, 1, 1, 1]);
 }
 
 // The Discord mark, only ever beside the link to the Polestar Discord: the
@@ -903,6 +912,8 @@ function generate(addonRoot) {
 	}
 	written.push(knobShadow().write(path.join(dir, 'knob-shadow.tga')));
 	for (const [name, shape] of Object.entries(GLYPHS)) written.push(glyph(shape).write(path.join(dir, `${name}.tga`)));
+	written.push(outlined(GLYPHS['icon-kill']).write(path.join(dir, 'plate-kill.tga')));
+	written.push(outlined(GLYPHS['icon-collect']).write(path.join(dir, 'plate-collect.tga')));
 	written.push(glyph(discordMark()).write(path.join(dir, 'discord.tga')));
 	written.push(glow().write(path.join(dir, 'glow.tga')));
 	written.push(shadow().write(path.join(dir, 'shadow.tga')));

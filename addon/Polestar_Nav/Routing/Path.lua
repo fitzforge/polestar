@@ -33,7 +33,7 @@ local Grid, Costs = ns.PathGrid, ns.Costs
 local tick, Deadline, Expansions, State, surface, grid =
 	Grid.tick, Grid.Deadline, Grid.Expansions, Grid.State, Grid.surface, Grid.grid
 local cellOf, nodesOf, metadata = Grid.cellOf, Grid.nodesOf, Grid.metadata
-local edges, edgeTarget, edgeValue = Grid.edges, Grid.edgeTarget, Grid.edgeValue
+local edges, edgeTarget, edgeValue, inbound = Grid.edges, Grid.edgeTarget, Grid.edgeValue, Grid.inbound
 local entrance, locate, standing, snap = Grid.entrance, Grid.locate, Grid.standing, Grid.snap
 local zOf, floorCell, floorsOf = Grid.zOf, Grid.floorCell, Grid.floorsOf
 local KINDS, VAL, CLS, MASK = Grid.KINDS, Grid.VAL, Grid.CLS, Grid.MASK
@@ -1412,35 +1412,84 @@ end
 
 -- The hubs (metadata D.hubs) hostile to profile that the drawn line enters: a point of it inside one of the hub's
 -- disks. -> { { id, name, areaId }, ... }, each hub once, in path order; {} without hubs or a profile.
-local function hubsOn(hubs, points, profile)
-	local out = {}
-	profile = Costs.Profile(profile)
-	if not hubs or not profile then
-		return out
+-- Only the hubs whose box (their disks' extent) the line's box meets are tried, and each segment only against the hubs
+-- its own box meets: every segment against every disk of a continent's hubs took 20-40 ms of one slice for a long
+-- drawn walk (a continent holds 1,800-2,400 disks), past any frame budget, as it runs between two slice checks.
+local hubsOn
+do
+	local boxes = setmetatable({}, { __mode = "k" }) -- disks -> { x0, y0, x1, y1 }
+	local function boxOf(disks)
+		local b = boxes[disks]
+		if not b then
+			local x0, y0, x1, y1 = huge, huge, -huge, -huge
+			for _, d in ipairs(disks) do
+				local x, y, r = d[1], d[2], d[3]
+				if x - r < x0 then x0 = x - r end
+				if y - r < y0 then y0 = y - r end
+				if x + r > x1 then x1 = x + r end
+				if y + r > y1 then y1 = y + r end
+			end
+			b = { x0, y0, x1, y1 }
+			boxes[disks] = b
+		end
+		return b
 	end
-	local listed = {}
-	for i = 2, #points do
-		local hits
+	function hubsOn(hubs, points, profile)
+		local out = {}
+		profile = Costs.Profile(profile)
+		if not hubs or not profile or #points < 2 then
+			return out
+		end
+		local x0, y0, x1, y1 = huge, huge, -huge, -huge
+		for i = 1, #points do
+			local p = points[i]
+			if p.x < x0 then x0 = p.x end
+			if p.y < y0 then y0 = p.y end
+			if p.x > x1 then x1 = p.x end
+			if p.y > y1 then y1 = p.y end
+		end
+		local near = {}
 		for order, hub in ipairs(hubs) do
-			if not listed[hub] and hub.side ~= profile and Costs.Profile(hub.side) then
-				local t = points[i].rideFrom ~= points[i - 1] and enters(points[i - 1], points[i], hub.disks or {})
-				if t then
-					hits = hits or {}
-					hits[#hits + 1] = { t = t, order = order, hub = hub }
+			if hub.disks and hub.side ~= profile and Costs.Profile(hub.side) then
+				local b = boxOf(hub.disks)
+				if b[1] <= x1 and b[3] >= x0 and b[2] <= y1 and b[4] >= y0 then
+					near[#near + 1] = { order = order, hub = hub, box = b }
 				end
 			end
 		end
-		if hits then
-			table.sort(hits, function(p, q)
-				return p.t < q.t or (p.t == q.t and p.order < q.order)
-			end)
-			for _, hit in ipairs(hits) do
-				listed[hit.hub] = true
-				out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId }
+		if #near == 0 then
+			return out
+		end
+		local listed = {}
+		for i = 2, #points do
+			local a, p = points[i - 1], points[i]
+			if p.rideFrom ~= a then
+				local sx0, sx1 = a.x < p.x and a.x or p.x, a.x < p.x and p.x or a.x
+				local sy0, sy1 = a.y < p.y and a.y or p.y, a.y < p.y and p.y or a.y
+				local hits
+				for _, h in ipairs(near) do
+					local b = h.box
+					if not listed[h.hub] and b[1] <= sx1 and b[3] >= sx0 and b[2] <= sy1 and b[4] >= sy0 then
+						local t = enters(a, p, h.hub.disks)
+						if t then
+							hits = hits or {}
+							hits[#hits + 1] = { t = t, order = h.order, hub = h.hub }
+						end
+					end
+				end
+				if hits then
+					table.sort(hits, function(u, v)
+						return u.t < v.t or (u.t == v.t and u.order < v.order)
+					end)
+					for _, hit in ipairs(hits) do
+						listed[hit.hub] = true
+						out[#out + 1] = { id = hit.hub.id, name = hit.hub.name, areaId = hit.hub.areaId }
+					end
+				end
 			end
 		end
+		return out
 	end
-	return out
 end
 -- The hostile hubs the walk goes round (display only; nothing here prices or changes the path): the ones the straight
 -- line between its ends would enter and the drawn line does not (it is not in entered, hubsOn's list), and that the
@@ -2619,18 +2668,34 @@ local function runMany(map, from, targets, waterWalking, reverse, job, profile, 
 						relax(LIFT_ID + i, dist[u] + c, dyards[u] + land.yards[u])
 					end
 				end
-				nodesOf(st, k)
-				local s, pos, n, width = edges(st, u)
-				for _ = 1, n do
-					local v = edgeTarget(st, s, pos, k)
-					if not closed[v] then
-						if edged then
+				if reverse then
+					-- A reversed batch walks to its source: the edges into u, each at its own price. Read out of u, a
+					-- one-way edge (a drop) was walked back up it: a walk from Mulgore to a goal in Shen'dralas priced
+					-- 1,812 yd, up the cliff its people only jump down, whose walk is 5,479 round by Desolace.
+					local into = inbound(st, k)[u]
+					for j = 1, into and #into or 0, 2 do
+						local v = into[j]
+						if not closed[v] then
 							nodesOf(st, floor(v / 4096))
+							local s, pos = edges(st, v), into[j + 1]
+							local c = edgeValue(st, s, pos, ci)
+							relax(v, dist[u] + (edged and c * edged(v, u) or c), dyards[u] + edgeValue(st, s, pos, yi))
 						end
-						local c = edgeValue(st, s, pos, ci)
-						relax(v, dist[u] + (edged and c * edged(u, v) or c), dyards[u] + edgeValue(st, s, pos, yi))
 					end
-					pos = pos + width
+				else
+					nodesOf(st, k)
+					local s, pos, n, width = edges(st, u)
+					for _ = 1, n do
+						local v = edgeTarget(st, s, pos, k)
+						if not closed[v] then
+							if edged then
+								nodesOf(st, floor(v / 4096))
+							end
+							local c = edgeValue(st, s, pos, ci)
+							relax(v, dist[u] + (edged and c * edged(u, v) or c), dyards[u] + edgeValue(st, s, pos, yi))
+						end
+						pos = pos + width
+					end
 				end
 			end
 		end
@@ -3572,8 +3637,9 @@ end
 -- no place is priced, a place of a batch of several whose walk runs dry with no policy saying no is held back
 -- (deferred: costs[i] nil meanwhile, as while it waits its turn). Once a place is priced, a walk does reach the
 -- source, so the held places' failures are their own: false. A batch that prices none leaves them unpriced, as
--- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. A lone place (the
--- player's own walk) stays a refusal.
+-- above (job.unjoined): the planner keeps their estimates and flies or sails as near as it can. No walk reaches such a
+-- source from anywhere asked (job.dry): a way of walks alone is no way, and the arrow points straight and says why
+-- (Nav/Travel.lua plan, #3409). A lone place (the player's own walk) stays a refusal.
 -- A batch that has spent Path.manyCap expansions stops before its next place: the places not priced yet are left
 -- unpriced (job.capped; costs[i] nil, the caller's estimates), never false. Whatever the maps hold that no rule above
 -- foresaw, a batch's search ends (#3605: before the pocket rule in run, 16 places ran to the detour bound, minutes of
@@ -3748,7 +3814,7 @@ function Safe.many(job)
 		turn = later
 	until #turn == 0 or job.capped
 	if not any and next(deferred) then
-		job.unjoined = true
+		job.unjoined, job.dry = true, true
 		job.revision = job.revision + 1
 	end
 	job.radius = huge
@@ -3874,9 +3940,9 @@ function Path.FindSync(map, from, to, opts)
 end
 
 -- Costs indexed like targets, false for unreachable/off-mesh points; no geometry is built. reverse returns
--- target -> from costs, including the directed same-cluster water step. Format 1's abstract edges are symmetric;
--- format 2's are directional (each priced the way out of its entrance, the class of the node it enters), and the
--- reversed search reads the outbound costs, so a reversed cost is off by at most one entered step at each end.
+-- target -> from costs, including the directed same-cluster water step. Format 2's abstract edges are directional
+-- (each priced the way out of its entrance, the class of the node it enters; a drop's has no edge back up), and the
+-- reversed search reads the edges into each entrance (PathGrid's inbound), each at its own price.
 -- Returns costs, reason, the expansion count, yards indexed like costs (FindMany's job.yards) and, for player
 -- routing, the floors of the places the bound's ceiling left (FindMany's job.floors; Safe.many).
 ---@param map number

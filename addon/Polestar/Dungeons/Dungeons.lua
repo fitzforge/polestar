@@ -22,8 +22,14 @@
 --       group size where the wings differ, Upper Blackrock Spire's 10)
 --   Dungeons.Get(key) -> { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax, map, zone, zoneName, entrance } | nil
 --   Dungeons.ForMap(mapID) -> key | nil   -- the dungeon or raid whose instance map that is (Compat.GetInstanceMapID)
---   Dungeons.Entrance(key) -> map, x, y, f | nil   -- this character's way in: where the instance has other doors
---       open to both sides (Blackrock Mountain's), the one nearest the player (Get's and GuideTo's entrance too)
+--   Dungeons.Entrance(key[, wings]) -> map, x, y, f | nil   -- this character's way in: where the instance has other doors
+--       open to both sides (Blackrock Mountain's), the one nearest the player (Get's and GuideTo's entrance too);
+--       wings (a wing, or a set { [wing] = true }): the door of that wing where its doors carry one (Dire Maul's
+--       East, West and North portals), the nearest of theirs when several; no door of theirs: as without
+--   Dungeons.EntranceFor(key[, wings]) -> entrance { map, x, y, f, z? } | nil   -- the same point, as a table
+--   Dungeons.WingOf(kind, id) -> wing | nil   -- kind "npc" | "object": the wing of its instance it is in (the Codex's)
+--   Dungeons.QuestWings(key, quest) -> { [wing] = true } | nil   -- the wings a page quest is done in: its
+--       objectives' NPCs and objects, the droppers of its items and the page's bosses tied to it, where known
 --   Dungeons.BestAt(key) -> level | nil   -- the level it suits best, inside its range from its floor up:
 --       one under the median level of its encounter bosses, else of all its bosses, else of its quests,
 --       else the range's midpoint (the first that falls inside); nil without a level range
@@ -248,15 +254,32 @@ end)
 -- Searing Gorge and Burning Steppes doors), the one nearest the player on
 -- their continent (#3348: a player in Burning Steppes was walked through the
 -- mountain to the Searing Gorge door and back in). Elsewhere, the main door.
-local function entranceOf(s)
+-- `wings` (a wing, or a set { [wing] = true }): only the doors of those wings
+-- (a door's `wing`: Dire Maul's portals, #5460: Lethtendris is behind the
+-- East portal, not the North one by the main point), the nearest of them
+-- when several; none of them a door of those wings: every door, as without.
+local function ofWings(d, wings)
+	local w = d.wing
+	return w ~= nil and (w == wings or (type(wings) == "table" and wings[w] == true))
+end
+
+local function entranceOf(s, wings)
 	local e = s.entrance
 	if e and e.A and ns.Compat.GetPlayerFaction() == "Alliance" then return e.A end
 	if not (e and type(e.doors) == "table" and e.doors[1]) then return e end
+	local only = wings ~= nil and ofWings(e, wings)
+	if wings ~= nil and not only then
+		for _, d in ipairs(e.doors) do
+			if ofWings(d, wings) then only = true break end
+		end
+	end
 	local C = ns.Compat
 	local pc, px, py = C.GetPlayerWorldPosition()
-	if not pc then return e end
-	local best, bestD = e, nil
+	local first, best, bestD = nil, nil, nil
 	local function try(d)
+		if only and not ofWings(d, wings) then return end
+		first = first or d
+		if not pc then return end
 		local c, wx, wy = C.MapToWorld(d.map, d.x, d.y, d.f)
 		if c ~= pc then return end
 		local dd = (wx - px) * (wx - px) + (wy - py) * (wy - py)
@@ -264,7 +287,7 @@ local function entranceOf(s)
 	end
 	try(e)
 	for _, d in ipairs(e.doors) do try(d) end
-	return best
+	return best or first
 end
 
 -- Instances whose way in lies in one faction's land (Fitz, 2026-11-07): the
@@ -401,11 +424,21 @@ function Dungeons.BestAt(key)
 	return v or nil
 end
 
-function Dungeons.Entrance(key)
+function Dungeons.EntranceFor(key, wings)
 	local s = key ~= nil and ready() and summaries[key]
-	local e = s and entranceOf(s)
+	return s and entranceOf(s, wings) or nil
+end
+
+function Dungeons.Entrance(key, wings)
+	local e = Dungeons.EntranceFor(key, wings)
 	if not e then return nil end
 	return e.map, e.x, e.y, e.f
+end
+
+function Dungeons.WingOf(kind, id)
+	local C = ns.Codex
+	local rec = C and id and (kind == "npc" and C.Npc and C.Npc(id) or kind == "object" and C.Object and C.Object(id)) or nil
+	return rec and rec.wing or nil
 end
 
 function Dungeons.Quests(key, faction)
@@ -448,6 +481,42 @@ end
 function Dungeons.Bosses(key)
 	local p = page(key)
 	return p and p.bosses or {}
+end
+
+-- The wings of instance `key` page quest q is done in (Dire Maul's East, West, North, #5460): those of its kill and
+-- talk NPCs and objects, of its items' droppers placed in the instance, and of the page's bosses tied to it, where the
+-- Codex knows them; nil when none is known.
+function Dungeons.QuestWings(key, q)
+	local C = ns.Codex
+	if not (C and type(q) == "table") then return nil end
+	local out
+	local function add(kind, id)
+		local rec = id and (kind == "npc" and C.Npc(id) or kind == "object" and C.Object(id)) or nil
+		if rec and rec.wing and rec.instance == key then
+			out = out or {}
+			out[rec.wing] = true
+		end
+	end
+	for _, o in ipairs(q.objectives or {}) do
+		if o.k == "kill" or o.k == "talk" then
+			add("npc", o.id)
+		elseif o.k == "object" then
+			add("object", o.id)
+		elseif o.k == "item" and o.id then
+			local item = C.Item(o.id)
+			for _, src in ipairs(item and item.sources or {}) do
+				if src.type == "drop" then add("npc", src.npc) elseif src.type == "object" then add("object", src.object) end
+			end
+		end
+	end
+	for _, b in ipairs(Dungeons.Bosses(key)) do
+		for _, bq in ipairs(b.quests or {}) do
+			if bq.id == q.id then
+				if b.npc then add("npc", b.npc) else add("object", b.object) end
+			end
+		end
+	end
+	return out
 end
 
 -- A quest's objective line in the client's language, one objective a line,
@@ -570,11 +639,12 @@ end
 -- own pin there, in focus, until the map closes (Maps.ShowDungeonEntrance,
 -- #2780: the map opened on the zone with nothing to say where the way in is).
 function Dungeons.ShowOnMap(key)
-	local map, x, y, f = Dungeons.Entrance(key)
-	if not map then return false end
-	local opened = ns.Compat.OpenWorldMap(map)
+	local d = Dungeons.Get(key)
+	local e = d and d.entrance
+	if not (e and e.map) then return false end
+	local opened = ns.Compat.OpenWorldMap(e.map)
 	local M = ns.Maps
-	if opened and M and M.ShowDungeonEntrance then M.ShowDungeonEntrance(key, map, x, y, f) end
+	if opened and M and M.ShowDungeonEntrance then M.ShowDungeonEntrance(key, e.map, e.x, e.y, e.f, e.z) end
 	return opened
 end
 

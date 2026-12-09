@@ -5,6 +5,7 @@ levels 53-54
 zone Winterspring
 next forever/horde/50-60/04-azshara
 pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
+# Hearthstone: no bind at Everlook: the Orgrimmar bind is kept for the hearth at the end of the guide.
 # Built from the playthrough simulator's consensus route (Horde, visits
 # 74-79) and machine-checked with lint; not play-tested on Forever yet.
 #

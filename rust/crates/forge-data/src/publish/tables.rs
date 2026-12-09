@@ -64,6 +64,9 @@ pub struct Inputs<'a> {
 	pub drops: &'a BuildData,
 	/// The corrections (applied in build-only mode, for entries with an accepted source kind).
 	pub corrections: Option<&'a Value>,
+	/// The public corrections in both modes, for what neither the KB nor the public builds carry: a
+	/// quest's reputation rewards (`set.rewards.rep`).
+	pub reward_corrections: Option<&'a Value>,
 	/// The rewritten quest notes (quest-notes.json: per quest its steps and notes): the release's
 	/// steps and notes come from it instead of the KB's steps when given.
 	pub notes: Option<&'a Value>,
@@ -370,23 +373,35 @@ impl Asm<'_> {
 	/// The `set` of a correction entry whose `source` (one `{ kind, ref }` or a list of them) names
 	/// an independent check; its provenance is each such check.
 	fn correction_set(&self, table: &str, id: i64) -> Option<(Map<String, Value>, Prov)> {
-		let e = self.inp.corrections?.get(table)?.get(id.to_string())?;
-		// Every independent kind the entry names, as a tier label (a check in game counts as a recording).
-		let source = e.get("source")?;
-		let mut labels = vec!["correction"];
-		for s in source.as_array().map(|a| a.iter().collect()).unwrap_or_else(|| vec![source]) {
-			let Some(label) = s.get("kind").and_then(Value::as_str).map(correction_label).filter(|l| independent_label(l)) else {
-				continue;
-			};
-			if !labels.contains(&label) {
-				labels.push(label);
-			}
-		}
-		if labels.len() == 1 {
-			return None;
-		}
-		Some((e.get("set")?.as_object()?.clone(), Prov::of(&labels)))
+		backed_set(self.inp.corrections, table, id)
 	}
+}
+
+/// The `set` of a correction entry whose `source` names an independent check, with that provenance.
+fn backed_set(corrections: Option<&Value>, table: &str, id: i64) -> Option<(Map<String, Value>, Prov)> {
+	let e = corrections?.get(table)?.get(id.to_string())?;
+	// Every independent kind the entry names, as a tier label (a check in game counts as a recording).
+	let source = e.get("source")?;
+	let mut labels = vec!["correction"];
+	for s in source.as_array().map(|a| a.iter().collect()).unwrap_or_else(|| vec![source]) {
+		let Some(label) = s.get("kind").and_then(Value::as_str).map(correction_label).filter(|l| independent_label(l)) else {
+			continue;
+		};
+		if !labels.contains(&label) {
+			labels.push(label);
+		}
+	}
+	if labels.len() == 1 {
+		return None;
+	}
+	Some((e.get("set")?.as_object()?.clone(), Prov::of(&labels)))
+}
+
+/// A quest's reputation rewards a backed public correction sets (`set.rewards.rep`: `[{ faction, count }]`).
+fn rep_fix(corrections: Option<&Value>, id: i64) -> Option<(Vec<(i64, i64)>, Prov)> {
+	let (set, p) = backed_set(corrections, "quests", id)?;
+	let reps = set.get("rewards")?.get("rep")?.as_array()?.iter().filter_map(|r| Some((r.get("faction")?.as_i64()?, r.get("count")?.as_i64()?))).collect();
+	Some((reps, p))
 }
 
 /// Adds a row; a row without its own `_row` provenance (an entity row) is held by the sources of
@@ -716,23 +731,27 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 			}
 			push(&mut a.t, "quest_prereq", r, pv);
 		}
-		// rewards
-		let rewards: Vec<(&str, i64, Option<i64>, &str)> = if let Some(t) = tq.filter(|t| !t.rewards.is_empty()) {
-			t.rewards.iter().map(|(k, i, n)| (*k, *i, *n, "tdb")).collect()
+		// rewards; a public correction's `rewards.rep` replaces the TDB's or CMaNGOS's reputation rows
+		// (players' recorded hand-ins can show another amount than the sniffed row).
+		let mut rewards: Vec<(&str, i64, Option<i64>, Prov)> = if let Some(t) = tq.filter(|t| !t.rewards.is_empty()) {
+			t.rewards.iter().map(|(k, i, n)| (*k, *i, *n, Prov::of(&["tdb"]))).collect()
 		} else if let Some(q) = cmq {
-			q.rewards.iter().map(|(k, i, n)| (*k, *i, Some(*n), "cmangos")).collect()
+			q.rewards.iter().map(|(k, i, n)| (*k, *i, Some(*n), Prov::of(&["cmangos"]))).collect()
 		} else {
 			Vec::new()
 		};
+		if let Some((reps, p)) = rep_fix(inp.reward_corrections, *id) {
+			rewards.retain(|r| r.0 != "rep");
+			rewards.extend(reps.into_iter().map(|(f, n)| ("rep", f, Some(n), p.clone())));
+		}
 		let mut seen = FxHashSet::default();
-		for (k, i, n, src) in rewards {
+		for (k, i, n, pr) in rewards {
 			if !seen.insert((k, i)) {
 				continue;
 			}
 			if k != "rep" {
 				ref_item.insert(i);
 			}
-			let pr = Prov::of(&[src]);
 			let mut r = row_of(&[("quest", json!(id)), ("kind", json!(k)), ("id", json!(i))]);
 			let mut pv = vec![("_row".to_string(), pr.clone())];
 			if let Some(n) = n.filter(|n| *n != 0) {

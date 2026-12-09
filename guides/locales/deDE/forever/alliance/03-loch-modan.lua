@@ -387,7 +387,6 @@ return {
 
 	-- Step 69: Fly to Stormwind
 	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
-	-- was: ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Zurück nach {area:442} für die südlichen Runden durch {zone:1439}: der Greif nach {zone:1453}, dann das Boot vom Hafen. Ruhestein bereit (seit dem ersten Besuch in {zone:1439} in {area:442} gebunden)? Benutze ihn stattdessen: Diese Schritte fallen weg, sobald du in {zone:1439} bist."
 	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "Zurück zu {area:442} für die südlichen Schleifen von {zone:1439}: den Greifen zu {zone:1453}, dann das Boot vom Hafen. Der Ruhestein ist seit dem ersten {zone:1439}-Besuch in {area:442} gebunden, und diese Schritte fallen weg, sobald du in {zone:1439} bist.",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "Flugmeister von {area:69}",

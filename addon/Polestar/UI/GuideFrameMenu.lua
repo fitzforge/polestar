@@ -60,8 +60,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local open = tabsOf(E)
 		local several = open and #open >= 2
 		-- The window's toggles on top, then groups, each after a separator: the
-		-- guide and its tabs; this step; the quest log; settings and tools; the
-		-- guide reset last. A row the header shows as a button is left out.
+		-- guide, its tabs and finding things; Free mode; this step; the quest
+		-- log; settings and tools; the guide reset last. A row the header shows
+		-- as a button is left out, and so is a row with nothing to do.
 		local items = {
 			windowBar(clear),
 			{ separator = true },
@@ -99,10 +100,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local reopen = not several and GF.ReopenItem()
 		if reopen then add(reopen) end
-		-- Free mode (Lookup/Free.lua): on or off, and while on its order and the quests left out.
-		if has("free") then
-			for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
-		end
 		-- A header with no Lookup (a skin's layout hid it) has it here.
 		if not inHeader("Lookup") then
 			add({ text = L["Lookup"], icon = "search", onClick = function() UI.ShowLookup() end })
@@ -112,8 +109,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not inHeader("Nearby") then
 			add({ text = L["Nearby services"] .. "  \226\128\186", icon = "icon-goto", onClick = function() GF.OpenNearby(button) end })
 		end
+		if UI.ShowGoTo then
+			add({ text = L["Go to\226\128\166"], icon = "search", onClick = function() UI.ShowGoTo() end })
+		end
 		if hasGuide and UI.StepList and not inHeader("AllSteps") then
 			add({ text = L["All steps"], icon = "layers", checked = UI.StepList.On() or nil, onClick = function() UI.StepList.Toggle() end })
+		end
+		group()
+		-- Free mode (Lookup/Free.lua): on or off, and while on its order and the quests left out.
+		if has("free") then
+			for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
 		end
 		group()
 		-- No step on screen (a finished guide): nothing to skip, as with the navigator's Skip.
@@ -126,42 +131,43 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Every ready quest, even with no guide or a hand-in already planned.
 		-- Count the live quest ids without building their recipient rows; the
 		-- shared hand-in action opens the carried/log planner.
-		-- Not while the header's Hand in button shows.
+		-- Not while the header's Hand in button shows, nor with none ready.
 		if has("handins") and not inHeader("HandIn") then
 			local ready = ns.Handins and ns.Handins.Ready()
 			if ready and #ready > 0 then
 				add({ text = L["Hand in finished quests (%d)"]:format(#ready), icon = "icon-turnin", onClick = function() UI.GuideCarried() end })
-			else
-				add({ text = L["None to hand in"], icon = "icon-turnin", disabled = true })
 			end
 		end
-		-- The quest log cleanup (UI/QuestRoom.lua), over the quests it can list.
+		-- The quest log cleanup (UI/QuestRoom.lua), while it has quests to list.
 		if has("questLog") then
 			local unneeded = ns.RoutePlan and ns.RoutePlan.Unneeded() or nil
 			if unneeded and #unneeded > 0 then
 				add({ text = L["Clean up quest log (%d)"]:format(#unneeded), icon = "cross", onClick = function() UI.ShowQuestRoom() end })
-			else
-				add({ text = L["Quest log is clean"], icon = "cross", disabled = true })
 			end
 		end
+		-- The group finder (Quests/GroupFinder.lua): its panel.
+		for _, it in ipairs(ns.GroupFinder and ns.GroupFinder.MenuItems() or {}) do add(it) end
 		-- The quest items to buy at the auction house (UI/AuctionBuys.lua), while there are any; a profession guide's
 		-- materials to buy in the same window, while one with materials runs (#4274).
 		local ah = UI.AuctionBuys and UI.AuctionBuys.MenuItem()
 		if ah then add(ah) end
 		local shopping = UI.AuctionBuys and UI.AuctionBuys.ShoppingMenuItem()
 		if shopping then add(shopping) end
+		-- Gear upgrades ahead on the route (UI/Upgrades.lua, #5076), while there are any.
+		local up = UI.Upgrades and UI.Upgrades.MenuItem()
+		if up then add(up) end
 		group()
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.
 		if UI.QuickSettings and not inHeader("QuickSettings") then
 			add({ text = L["Quick settings"], icon = "sliders", onClick = function() UI.QuickSettings.Show(button) end })
-			-- A layout's or addon's own panel (QS.RegisterPanel: Atlas settings), each opened alone.
-			for _, it in ipairs(UI.QuickSettings.MenuItems and UI.QuickSettings.MenuItems(button) or {}) do add(it) end
 		end
 		if not inHeader("Settings") then
 			add({ text = L["Settings"], icon = "gear", onClick = function() UI.ShowOptions() end })
 		end
-		-- Width, scale and height cap back to their defaults (GF.ResetSize).
-		add({ text = L["Reset window size"], icon = "reset", disabled = not GF.SizeChanged(), onClick = function() GF.ResetSize() end })
+		-- Width, scale and height cap back to their defaults (GF.ResetSize), once one changed.
+		if GF.SizeChanged() then
+			add({ text = L["Reset window size"], icon = "reset", onClick = function() GF.ResetSize() end })
+		end
 		if not inHeader("Report") then
 			add({ text = L["Report a problem"], icon = "bug", onClick = function() UI.ShowReport() end })
 		end
@@ -175,8 +181,15 @@ ns.UI.GuideFrame.Part(function(GF)
 			add({ text = L["Recorder window"], icon = "record", onClick = function() PolestarRecorder_Command("ui") end })
 		end
 		group()
-		add({ text = L["Reset guide progress"], icon = "reset", color = "danger", confirm = true, disabled = not hasGuide, tip = L["Clears your manual check-offs and skipped steps in this guide from your last quest progress on. The guide stays where your quests put you."],
-			onClick = function() if E and E.ResetProgress then E.ResetProgress() end end })
+		-- Two resets (#4111): from the last quest progress on (Reset guide
+		-- progress, as it always was), and everything.
+		for _, reset in ipairs({
+			{ text = L["Reset guide progress"], tip = L["Clears your manual check-offs and skipped steps in this guide from your last quest progress on. The guide stays where your quests put you."] },
+			{ text = L["Reset everything"], everything = true, tip = L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] },
+		}) do
+			add({ text = reset.text, icon = "reset", color = "danger", confirm = true, disabled = not hasGuide, tip = reset.tip,
+				onClick = function() if E and E.ResetProgress then E.ResetProgress(reset.everything) end end })
+		end
 		-- A skin's own entries (Skin API 2, hooks.guideMenu(items, button)): it
 		-- may add, remove or reorder them; the list is made anew at each opening.
 		GF.Hook("guideMenu", items, button)
@@ -284,8 +297,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		local fight = InCombatLockdown and InCombatLockdown()
 		local items = {}
 		if ns.Nav.Trip() then
-			items[1] = { text = L["Back to the guide"], icon = "chevron-left", onClick = function() ns.Nav.EndTrip() end }
-			items[2] = { separator = true }
+			items[#items + 1] = { text = L["Back to the guide"], icon = "chevron-left", onClick = function() ns.Nav.EndTrip() end }
+			items[#items + 1] = { separator = true }
+		end
+		if UI.ShowGoTo then
+			items[#items + 1] = { text = L["Go to\226\128\166"], icon = "search", disabled = fight, onClick = function() UI.ShowGoTo() end }
+			items[#items + 1] = { separator = true }
 		end
 		for _, e in ipairs(Nearby.MenuItems()) do
 			if e.separator then
@@ -304,7 +321,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					onClick = function() Nearby.Go(key, line) end }
 			end
 		end
-		W.ShowMenu(button, items)
+		W.ShowMenu(button, items, { short = true })
 	end
 
 	GF.OpenMenu, GF.OpenNearby = openMenu, openNearby

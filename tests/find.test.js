@@ -6,11 +6,12 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { quiet } = require('./helpers/cli');
+const { command } = require('./helpers/commands');
 const { loadData } = require('../tools/lib/dsl/data');
 const { parseGuide } = require('../tools/lib/dsl/parse');
 const { Diagnostics, format } = require('../tools/lib/dsl/diag');
 const { find, loadGuideHeaders } = require('../tools/lib/find');
-const cmd = require('../tools/commands/find');
+const [cmd, skipCmd] = command('find');
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'find');
 const DATA = path.join(FIXTURE, 'data');
@@ -117,7 +118,7 @@ test('every line parses without errors in a minimal guide', () => {
 	}
 });
 
-test('find --json prints the results array', async () => {
+test('find --json prints the results array', { skip: skipCmd }, async () => {
 	const { result, out } = await quiet(() => cmd.run(['Westfall Stew', '--data', DATA, '--guides', GUIDES, '--json']));
 	assert.equal(result, 0);
 	const rs = JSON.parse(out);
@@ -126,7 +127,7 @@ test('find --json prints the results array', async () => {
 	assert.equal(rs[0].starts.name, 'Verna Furlbrow');
 });
 
-test('find prints one line per result; no match exits 1', async () => {
+test('find prints one line per result; no match exits 1', { skip: skipCmd }, async () => {
 	const { result, out } = await quiet(() => cmd.run(['Westfall Stew', '--data', DATA, '--guides', GUIDES, '--kind', 'quest']));
 	assert.equal(result, 0);
 	assert.match(out, /accept 36 {2}# Westfall Stew, level 10: Verna Furlbrow, Westfall 59\.9,19\.4/);
@@ -137,7 +138,7 @@ test('find prints one line per result; no match exits 1', async () => {
 	assert.equal(bad.result, 2);
 });
 
-test('find prints objectives and a guide\'s next under its line; --race and --class take race and class names', async () => {
+test('find prints objectives and a guide\'s next under its line; --race and --class take race and class names', { skip: skipCmd }, async () => {
 	const q = await quiet(() => cmd.run(['Stew for Everyone', '--data', DATA, '--guides', GUIDES, '--kind', 'quest']));
 	assert.match(q.out, /^# 900\.1 = kill Kobold Vermin x10$/m);
 	const g = await quiet(() => cmd.run(['elwynn', '--kind', 'guide', '--race', 'gnome', '--class', 'Warrior', '--data', DATA, '--guides', GUIDES]));
@@ -155,7 +156,7 @@ test('find prints objectives and a guide\'s next under its line; --race and --cl
 	}
 });
 
-test('missing reference data is an error naming the files and data build, not "nothing matches"', async () => {
+test('missing reference data is an error naming the files and data build, not "nothing matches"', { skip: skipCmd }, async () => {
 	const empty = require('./helpers/tmp').tmpdir();
 	for (const extra of [[], ['--json']]) {
 		const { result, out } = await quiet(() => cmd.run(['Westfall Stew', '--data', empty, '--guides', GUIDES, ...extra]));

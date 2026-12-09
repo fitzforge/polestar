@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "学习骑术",
 	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge · {quest:97018} Learning to Ride
-	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} to Dwarves for 100g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:97018}, as you train: it sends you to {npc:1261} for your free first ram. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} to Dwarves for 100g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:97018}, as you train: it sends you to {npc:1261} for your free first ram. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{area:803}位于{area:131}以东、通往{zone:1432}的路上；{npc:4772}站在{npc:1261}的山羊旁边。40级时，{npc:4772}会以100金的价格向矮人传授{skill:762}（{faction:47}声望达到尊敬时便宜10%）。训练时接取{npc:4772}的任务{quest:97018}：它会让你去找{npc:1261}领取免费的第一只山羊。其他种族在本种族的骑术训练师处学习{skill:762}，并领取自己的免费第一只坐骑。",
 	-- {npc:4772} Ultham Ironhorn
 	["{npc:4772}, riding trainer"] = "{npc:4772}，骑术训练师",
 
 	-- Step 2: Your free ram
-	["Your free ram"] = "",
+	["Your free ram"] = "你的免费山羊",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride · {quest:97017} Your First Riding Ram
-	["{npc:1261} takes {quest:97018} and offers {quest:97017}: talk to each ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your ram"] = "",
+	["{npc:1261} takes {quest:97018} and offers {quest:97017}: talk to each ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward. It's one free mount per character."] = "{npc:1261}接收{quest:97018}并提供{quest:97017}：与牧场上的每只山羊对话，然后回到{npc:1261}处，选择你喜欢的那只作为奖励。每个角色只能免费领取一只坐骑。",
+	["pick your ram"] = "选择你的山羊",
 
 	-- Step 3: Ram Riding for other races
 	-- {spell:826} Ram Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:1261} Veron Amberstill
-	["Your first ram is free through the quest above. {npc:1261} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first ram is free through the quest above. {npc:1261} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "你的第一只山羊可通过上述任务免费获得。{npc:1261}出售其他颜色的山羊（在永久服务器中每只20金）：想买哪只都可以，也可以都不买。",
 	-- {item:5864} Gray Ram
 	["{item:5864}, 20g"] = "{item:5864}，20金",
 	-- {item:5872} Brown Ram

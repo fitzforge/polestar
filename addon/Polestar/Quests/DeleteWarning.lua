@@ -75,5 +75,5 @@ end
 Q.AddDeleteWarning = warn
 
 if hooksecurefunc and StaticPopup_Show then
-	hooksecurefunc("StaticPopup_Show", function(which) ns.SafeCall(warn, which) end)
+	hooksecurefunc("StaticPopup_Show", ns.Hook("hook StaticPopup_Show DeleteWarning", function(which) ns.SafeCall(warn, which) end))
 end

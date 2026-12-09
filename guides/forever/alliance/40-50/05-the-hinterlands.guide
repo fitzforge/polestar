@@ -10,7 +10,7 @@ next forever/alliance/40-50/06-searing-gorge
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Added here: The Monogrammed Sash (8552).
-# The hearth is set in Ironforge on the training stop: the Searing Gorge guide starts with it (and the gryphon to
+# Hearthstone: set in Ironforge on the training stop, not Booty Bay: the Searing Gorge guide starts with it (and the gryphon to
 # Thelsamar), and the Burning Steppes guide hearths back there twice.
 # Booty Bay at 48: Akiris by the Bundle (617), Zanzil's Secret (621), Voodoo Dues (609), The Bloodsail Buccaneers
 # (604) and Stranglethorn Fever (348) are taken here and done on the Wild Shore, the coast north of the bay and in the
@@ -66,10 +66,19 @@ step Lost Gryphon Eggs
 step Aerie Peak
   turnin 2881 direct optional -- Inside
   turnin 2877                         -- Fraggar Thundermantle
-  turnin 2989                         -- Gryphon Master Talonaxe, inside
-  accept 2990                         -- for Thadius Grimshade at Nethergarde Keep: the Burning Steppes guide hands it in
   turnin 86620                        -- Gryphon Master Talonaxe
   turnin 86616                        -- Farseer Maret Firetend, just east of the aviary
+
+step The Altar of Zul
+  when onquest 2989
+  tip Ride south-east to the Altar of Zul, the stepped Vilebranch temple in the south of the Hinterlands, and climb to the top. Qiaga and Morta'gya the Keeper (elite, 50) stand up there: touch the top and come straight back down.
+  tip Careful: Elite trolls guard the top platform, including Qiaga the Keeper and Morta'gya the Keeper, along with several Vilebranch Soothsayers. The soothsayers cast spells and are linked to the rest of the group.
+  goto 49.0,68.7
+  complete 2989 @49.0,68.7
+
+step Gryphon Master Talonaxe
+  turnin 2989                         -- Gryphon Master Talonaxe, inside
+  accept 2990                         -- for Thadius Grimshade at Nethergarde Keep: the Burning Steppes guide hands it in
 
 step Fly to Ironforge
   zone The Hinterlands
