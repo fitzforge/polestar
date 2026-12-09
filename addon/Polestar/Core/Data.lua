@@ -122,13 +122,15 @@ end
 -- of them never loads it), the ground trail (Polestar_GroundTrail: without it the
 -- trail can't be turned on, and says so), the walking routes (Polestar_Nav), Freedoom Arcade
 -- (Polestar_Arcade: without it there is no game to offer), the group finder
--- (Polestar_GroupFinder: without it the finder can't be turned on), quest and item
+-- (Polestar_GroupFinder: without it the finder can't be turned on), the
+-- Language setting's early copy (Polestar_Language: without it what loads
+-- with the files stays in the client's language), quest and item
 -- packs and the language folder of the client's language (Names.PackName(),
 -- none in English) are optional (the arrow falls back to straight lines, the
 -- interface, names and guide texts to English; a
 -- source install may not build the packs), but when present they must be the
 -- same version.
-local COMPANIONS = { "Polestar_Guides", "Polestar_Codex", "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_Options", "Polestar_Skins", "Polestar_Nav", "Polestar_Arcade", "Polestar_GroupFinder", "Polestar_QuestDB", "Polestar_ItemDB" }
+local COMPANIONS = { "Polestar_Guides", "Polestar_Codex", "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_Options", "Polestar_Skins", "Polestar_Nav", "Polestar_Arcade", "Polestar_GroupFinder", "Polestar_Language", "Polestar_QuestDB", "Polestar_ItemDB" }
 local REQUIRED = { Polestar_Guides = true, Polestar_Codex = true, Polestar_FreeMode = true, Polestar_Options = true }
 
 -- The folders 0.4.3 folded into others (#3507): the game's looks, the Skin

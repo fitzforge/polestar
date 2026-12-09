@@ -212,6 +212,22 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 			"Polestar 的一部分：尋找正在做你的任務、同樣使用它的玩家，與他們組隊。開啟時載入。",
 		],
 	),
+	// The Language setting's early copy (Polestar_Language): loaded before Polestar, so its files load in that language.
+	(
+		"Polestar_Language",
+		["Polestar-Sprache", "Polestar: idioma", "Polestar: idioma", "Polestar : langue", "Polestar 언어", "Polestar: idioma", "Polestar: язык", "Polestar 语言", "Polestar 語言"],
+		[
+			"Teil von Polestar: hält die in den Einstellungen gewählte Sprache bereit, schon während Polestar lädt, damit ganz Polestar in ihr erscheint.",
+			"Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.",
+			"Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.",
+			"Fait partie de Polestar : garde la langue choisie dans les réglages pour que Polestar la lise dès son chargement et s'affiche entièrement dans cette langue.",
+			"Polestar의 일부: 설정에서 고른 언어를 보관해 Polestar가 불러오는 순간부터 읽게 하여, Polestar 전체가 그 언어로 표시됩니다.",
+			"Parte do Polestar: guarda o idioma escolhido nas configurações para que o Polestar o leia já ao carregar e apareça todo nele.",
+			"Часть Polestar: хранит язык, выбранный в настройках, чтобы Polestar читал его уже при загрузке и весь отображался на нём.",
+			"Polestar 的组成部分：保存在设置中选择的语言，让 Polestar 加载时就能读取，使整个 Polestar 都以该语言显示。",
+			"Polestar 的一部分：保存在設定中選擇的語言，讓 Polestar 載入時就能讀取，使整個 Polestar 都以該語言顯示。",
+		],
+	),
 	// Polestar's ten skins and the Atlas layout (one folder since 0.4.3, #3507): loaded with the first one used or
 	// listed.
 	(

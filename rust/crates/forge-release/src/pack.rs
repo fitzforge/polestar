@@ -21,7 +21,8 @@ pub fn readme(version: &str, names: &[String]) -> String {
 	lines.extend(
 		[
 			"   They are all part of Polestar: Polestar_Codex holds what Lookup,",
-			"   Dungeons and Rares show; Polestar_FreeMode Free mode and the",
+			"   Dungeons and Rares show; Polestar_Language the language you chose",
+			"   (loaded first, so Polestar starts in it); Polestar_FreeMode Free mode and the",
 			"   finished-quest guide (loaded when one opens); Polestar_Options the settings window",
 			"   (loaded when you open it); Polestar_Skins Polestar's skins and",
 			"   guide window layouts (loaded when you use one); Polestar_GroupFinder",
