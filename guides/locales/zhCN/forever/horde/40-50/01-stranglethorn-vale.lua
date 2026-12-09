@@ -25,9 +25,9 @@ return {
 	-- Step 4: Riding at 40
 	["Riding at 40"] = "40级骑术",
 	-- {quest:97203} Learning to Ride · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {object:3202} Grom'gol
-	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {object:3202} zeppelin."] = "骑术需要40级，花费100金，第一只坐骑免费：学习时接训练师的任务{quest:97203}，然后去训练师旁边的马厩接坐骑任务。每个种族都在本族的训练师处学习：你的训练师是{area:159}的{npc:4773}，从飞艇塔往北骑一小段就到，{npc:4731}的骸骨军马就在她旁边（其他颜色每只20金）。之后骑回飞艇塔乘飞艇前往{object:3202}。",
+	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {object:3202} zeppelin."] = "学骑术需要40级和100金币，第一只坐骑免费。学骑术时接下训练师的{quest:97203}，之后到训练师旁的兽栏接坐骑任务。各族要向本族训练师学习。你的训练师是{area:159}的{npc:4773}，从飞艇塔向北走不远就到。旁边是{npc:4731}的骸骨军马，其他配色每匹20金币。学完回飞艇塔，搭乘前往{object:3202}的飞艇。",
 	-- {quest:97203} Learning to Ride
-	["{quest:97203}: take it as you train"] = "{quest:97203}：学习时接取",
+	["{quest:97203}: take it as you train"] = "学骑术时接取{quest:97203}",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}，骑术训练师",
 	-- {npc:4731} Zachariah Post · {npc:4773} Velma Warnam · {area:159} Brill
@@ -37,13 +37,13 @@ return {
 	-- {quest:97203} Learning to Ride · {npc:4731} Zachariah Post
 	["{quest:97203} to {npc:4731}"] = "把{quest:97203}交给{npc:4731}",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride
-	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "学完骑术后把{quest:97203}交给{npc:4731}，他会通过下一个任务免费送你第一匹骸骨军马。",
+	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "学会骑术后，找{npc:4731}交还{quest:97203}，再做下一项任务，即可免费领取第一匹骸骨军马。",
 
 	-- Step 6: Your free skeletal horse
-	["Your free skeletal horse"] = "免费的骸骨军马",
+	["Your free skeletal horse"] = "领取免费骸骨军马",
 	-- {npc:4731} Zachariah Post · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4731}的{quest:96997}：和每匹展示的骸骨军马对话，然后回到{npc:4731}处，选一匹喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
-	["pick your skeletal horse"] = "挑选你的骸骨军马",
+	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:4731}的{quest:96997}，和展示的每匹骸骨军马都互动一次，再找{npc:4731}挑一匹喜欢的作为奖励。每个角色只能免费领一匹。",
+	["pick your skeletal horse"] = "挑选骸骨军马",
 
 	-- Step 7: Zeppelin to Grom'gol
 	-- {object:3202} Grom'gol
@@ -216,9 +216,9 @@ return {
 
 	-- Step 41: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97194} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {npc:4752} Kildar · {object:172958} Valley of Honor · {npc:3362} Ogunaro Wolfrunner · {zone:1444} Feralas
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}: {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel (more wolves 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "骑术需要40级，花费100金，荆棘谷之后的{zone:2548}没坐骑要走很远。第一只坐骑免费：学习时接训练师的任务{quest:97194}，然后去训练师旁边的兽栏接坐骑任务。从{object:3202}的塔乘飞艇前往{zone:1454}：兽人在{object:172958}找{npc:4752}学习，就在{npc:3362}的狼舍旁（其他狼每只20金）。之后用炉石回{object:3202}，炉石还在冷却就乘飞艇回去。金币不够？跳过这步：{zone:1444}指南在45级左右还会经过{zone:1454}。",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}: {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel (more wolves 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "学骑术需要40级和100金币。做完荆棘谷后还要去{zone:2548}，没有坐骑得走很远。第一只坐骑免费。学骑术时接下训练师的{quest:97194}，之后到训练师旁的兽栏接坐骑任务。从{object:3202}的飞艇塔乘飞艇去{zone:1454}。{npc:4752}在{object:172958}教兽人骑术，就在{npc:3362}的狼舍旁。其他配色每只20金币。用炉石回{object:3202}，炉石还在冷却就坐飞艇。金币不够可以先跳过，约45级时，{zone:1444}指南还会经过{zone:1454}。",
 	-- {quest:97194} Learning to Ride
-	["{quest:97194}: take it as you train"] = "{quest:97194}：学习时接取",
+	["{quest:97194}: take it as you train"] = "学骑术时接取{quest:97194}",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}，骑术训练师",
 
@@ -226,19 +226,19 @@ return {
 	-- {quest:97194} Learning to Ride · {npc:3362} Ogunaro Wolfrunner
 	["{quest:97194} to {npc:3362}"] = "把{quest:97194}交给{npc:3362}",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride
-	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "学完骑术后把{quest:97194}交给{npc:3362}，他会通过下一个任务免费送你第一只狼。",
+	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "学会骑术后，找{npc:3362}交还{quest:97194}，再做下一项任务，即可免费领取第一只狼。",
 
 	-- Step 43: Your free wolf
-	["Your free wolf"] = "免费的狼",
+	["Your free wolf"] = "领取免费狼坐骑",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:96994} Your First Riding Wolf
-	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3362}的{quest:96994}：和每只展示的狼对话，然后回到{npc:3362}处，选一只喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
-	["pick your wolf"] = "挑选你的狼",
+	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:3362}的{quest:96994}，和展示的每只狼都互动一次，再找{npc:3362}挑一只喜欢的作为奖励。每个角色只能免费领一只。",
+	["pick your wolf"] = "挑选狼坐骑",
 
 	-- Step 44: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97200} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1411} Durotar · {area:367} Sen'jin Village · {npc:7953} Xar'Ti · {npc:7952} Zjolnir · {zone:1444} Feralas
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454} and go south down the {zone:1411} road to {area:367}: {npc:7953} teaches Trolls there, with {npc:7952}'s raptors (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin from {zone:1454} if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "骑术需要40级，花费100金，荆棘谷之后的{zone:2548}没坐骑要走很远。第一只坐骑免费：学习时接训练师的任务{quest:97200}，然后去训练师旁边的兽栏接坐骑任务。从{object:3202}的塔乘飞艇前往{zone:1454}，沿{zone:1411}的大路往南走到{area:367}：巨魔在那里找{npc:7953}学习，{npc:7952}的迅猛龙就在旁边（其他颜色每只20金）。之后用炉石回{object:3202}，炉石还在冷却就从{zone:1454}乘飞艇回去。金币不够？跳过这步：{zone:1444}指南在45级左右还会经过{zone:1454}。",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454} and go south down the {zone:1411} road to {area:367}: {npc:7953} teaches Trolls there, with {npc:7952}'s raptors (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin from {zone:1454} if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "学骑术需要40级和100金币。做完荆棘谷后还要去{zone:2548}，没有坐骑得走很远。第一只坐骑免费。学骑术时接下训练师的{quest:97200}，之后到训练师旁的兽栏接坐骑任务。从{object:3202}的飞艇塔乘飞艇去{zone:1454}，沿{zone:1411}的路向南走到{area:367}。{npc:7953}在这里教巨魔骑术，旁边是{npc:7952}的迅猛龙，其他配色每只20金币。用炉石回{object:3202}，炉石还在冷却就从{zone:1454}坐飞艇。金币不够可以先跳过，约45级时，{zone:1444}指南还会经过{zone:1454}。",
 	-- {quest:97200} Learning to Ride
-	["{quest:97200}: take it as you train"] = "{quest:97200}：学习时接取",
+	["{quest:97200}: take it as you train"] = "学骑术时接取{quest:97200}",
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}，骑术训练师",
 
@@ -246,19 +246,19 @@ return {
 	-- {quest:97200} Learning to Ride · {npc:7952} Zjolnir
 	["{quest:97200} to {npc:7952}"] = "把{quest:97200}交给{npc:7952}",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride
-	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "学完骑术后把{quest:97200}交给{npc:7952}，他会通过下一个任务免费送你第一只迅猛龙。",
+	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "学会骑术后，找{npc:7952}交还{quest:97200}，再做下一项任务，即可免费领取第一只迅猛龙。",
 
 	-- Step 46: Your free raptor
-	["Your free raptor"] = "免费的迅猛龙",
+	["Your free raptor"] = "领取免费迅猛龙",
 	-- {npc:7952} Zjolnir · {quest:96989} Your First Riding Raptor
-	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7952}的{quest:96989}：和每只展示的迅猛龙对话，然后回到{npc:7952}处，选一只喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
-	["pick your raptor"] = "挑选你的迅猛龙",
+	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:7952}的{quest:96989}，和展示的每只迅猛龙都互动一次，再找{npc:7952}挑一只喜欢的作为奖励。每个角色只能免费领一只。",
+	["pick your raptor"] = "挑选迅猛龙",
 
 	-- Step 47: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97204} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {area:222} Bloodhoof Village · {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {zone:1444} Feralas
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}, fly to {zone:1456} and ride down to {area:222}: {npc:3690} teaches Tauren there, with {npc:3685}'s kodos (more colours 20 gold each). Then hearth back to {object:3202}, or fly back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1456} again at about 45."] = "骑术需要40级，花费100金，荆棘谷之后的{zone:2548}没坐骑要走很远。第一只坐骑免费：学习时接训练师的任务{quest:97204}，然后去训练师旁边的兽栏接坐骑任务。从{object:3202}的塔乘飞艇前往{zone:1454}，飞到{zone:1456}，再骑下去到{area:222}：牛头人在那里找{npc:3690}学习，{npc:3685}的科多兽就在旁边（其他颜色每只20金）。之后用炉石回{object:3202}，炉石还在冷却就飞回{zone:1454}乘飞艇去{object:3202}。金币不够？跳过这步：{zone:1444}指南在45级左右还会经过{zone:1456}。",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}, fly to {zone:1456} and ride down to {area:222}: {npc:3690} teaches Tauren there, with {npc:3685}'s kodos (more colours 20 gold each). Then hearth back to {object:3202}, or fly back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1456} again at about 45."] = "学骑术需要40级和100金币。做完荆棘谷后还要去{zone:2548}，没有坐骑得走很远。第一只坐骑免费。学骑术时接下训练师的{quest:97204}，之后到训练师旁的兽栏接坐骑任务。从{object:3202}的飞艇塔乘飞艇去{zone:1454}，再飞往{zone:1456}，下山去{area:222}。{npc:3690}在这里教牛头人骑术，旁边是{npc:3685}的科多兽，其他配色每只20金币。用炉石回{object:3202}，炉石还在冷却就飞回{zone:1454}，搭乘前往{object:3202}的飞艇。金币不够可以先跳过，约45级时，{zone:1444}指南还会经过{zone:1456}。",
 	-- {quest:97204} Learning to Ride
-	["{quest:97204}: take it as you train"] = "{quest:97204}：学习时接取",
+	["{quest:97204}: take it as you train"] = "学骑术时接取{quest:97204}",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}，骑术训练师",
 
@@ -266,24 +266,24 @@ return {
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
 	["{quest:97204} to {npc:3685}"] = "把{quest:97204}交给{npc:3685}",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "学完骑术后把{quest:97204}交给{npc:3685}，他会通过下一个任务免费送你第一只科多兽。",
+	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "学会骑术后，找{npc:3685}交还{quest:97204}，再做下一项任务，即可免费领取第一只科多兽。",
 
 	-- Step 49: Your free kodo
-	["Your free kodo"] = "免费的科多兽",
+	["Your free kodo"] = "领取免费科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo
-	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3685}的{quest:96982}：和每只展示的科多兽对话，然后回到{npc:3685}处，选一只喜欢的作为奖励。免费，每个角色限一只首匹坐骑。",
-	["pick your kodo"] = "挑选你的科多兽",
+	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:3685}的{quest:96982}，和展示的每只科多兽都互动一次，再找{npc:3685}挑一只喜欢的作为奖励。每个角色只能免费领一只。",
+	["pick your kodo"] = "挑选科多兽",
 
 	-- Step 50: Riding at 40
 	-- {zone:2548} Riverglades · {npc:265756} Genn Fairweather · {quest:97018} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {area:17684} Fairweather Stables · {area:16638} Valanaar · {zone:1444} Feralas
 	-- was: ["Riding needs level 40 and costs 100 gold; learning it gives you a Galestrider, and the {zone:2548} after Stranglethorn are a long walk without one. Take the zeppelin from {object:3202}'s tower to {zone:1454} and fly to {zone:1456}: the skyboat to {zone:2521} leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes, and {npc:265756} teaches Skyborne at the {area:17684} in {area:16638}. Then hearth back to {object:3202}, or go back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "骑术需要40级，花费100金。学会后会获得一只疾风陆行鸟，荆棘谷之后的{zone:2548}没坐骑要走很远。从{object:3202}的塔乘飞艇前往{zone:1454}，再飞到{zone:1456}。前往{zone:2521}的飞船约每5分钟一班，从{area:17045}以南、{zone:1456}以北的悬崖出发。天裔去{area:16638}的{area:17684}找{npc:265756}学骑术。学完用炉石回{object:3202}，炉石还在冷却就回{zone:1454}乘飞艇去{object:3202}。金币不够可以跳过，{zone:1444}指南在45级左右还会经过{zone:1454}。"
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first Galestrider is free: take {npc:265756}'s quest, {quest:97018}, as you train, then his mount quest. Take the zeppelin from {object:3202}'s tower to {zone:1454} and fly to {zone:1456}: the skyboat to {zone:2521} leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes, and {npc:265756} teaches Skyborne at the {area:17684} in {area:16638}. Then hearth back to {object:3202}, or go back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first Galestrider is free: take {npc:265756}'s quest, {quest:97018}, as you train, then his mount quest. Take the zeppelin from {object:3202}'s tower to {zone:1454} and fly to {zone:1456}: the skyboat to {zone:2521} leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes, and {npc:265756} teaches Skyborne at the {area:17684} in {area:16638}. Then hearth back to {object:3202}, or go back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "学骑术需要40级和100金币。做完荆棘谷后还要去{zone:2548}，没有坐骑得走很远。第一只疾风陆行鸟免费。学骑术时接下{npc:265756}的{quest:97018}，再接他给的坐骑任务。从{object:3202}的飞艇塔乘飞艇去{zone:1454}，再飞往{zone:1456}。前往{zone:2521}的飞空艇从{area:17045}南侧的悬崖出发，就在{zone:1456}北面，约5分钟一班。{npc:265756}在{area:16638}的{area:17684}教天裔骑术。用炉石回{object:3202}，炉石还在冷却就回{zone:1454}，搭乘前往{object:3202}的飞艇。金币不够可以先跳过，约45级时，{zone:1444}指南还会经过{zone:1454}。",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["{npc:265756}, riding trainer, at the {area:17684} in {area:16638}"] = "{npc:265756}，骑术训练师，在{area:16638}的{area:17684}",
 
 	-- Step 51: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97203} Learning to Ride · {object:3202} Grom'gol · {zone:1458} Undercity · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {zone:1444} Feralas · {zone:1446} Tanaris
-	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to the {zone:1458}'s towers: {npc:4773} teaches the Forsaken in {area:159}, a short ride north, with {npc:4731}'s skeletal horses (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} & {zone:1446} guide passes the {zone:1458} again at about 45."] = "骑术需要40级，花费100金，荆棘谷之后的{zone:2548}没坐骑要走很远。第一只坐骑免费：学习时接训练师的任务{quest:97203}，然后去训练师旁边的马厩接坐骑任务。从{object:3202}的塔乘飞艇前往{zone:1458}的飞艇塔：被遗忘者在往北骑一小段的{area:159}找{npc:4773}学习，{npc:4731}的骸骨军马就在旁边（其他颜色每只20金）。之后用炉石回{object:3202}，炉石还在冷却就乘飞艇回去。金币不够？跳过这步：{zone:1444}和{zone:1446}指南在45级左右还会经过{zone:1458}。",
+	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to the {zone:1458}'s towers: {npc:4773} teaches the Forsaken in {area:159}, a short ride north, with {npc:4731}'s skeletal horses (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} & {zone:1446} guide passes the {zone:1458} again at about 45."] = "学骑术需要40级和100金币。做完荆棘谷后还要去{zone:2548}，没有坐骑得走很远。第一只坐骑免费。学骑术时接下训练师的{quest:97203}，之后到训练师旁的兽栏接坐骑任务。从{object:3202}的飞艇塔乘飞艇到{zone:1458}的飞艇塔。再往北走不远，{npc:4773}在{area:159}教被遗忘者骑术，旁边是{npc:4731}的骸骨军马，其他配色每匹20金币。用炉石回{object:3202}，炉石还在冷却就坐飞艇。金币不够可以先跳过，约45级时，{zone:1444}和{zone:1446}指南还会经过{zone:1458}。",
 
 	-- Step 54: Your mount at 40
 	["Your mount at 40"] = "40级的坐骑",
