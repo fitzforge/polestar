@@ -470,6 +470,7 @@ GF.Part(function(GF)
 	-- marks with the light alone, in every look (the house's share, else
 	-- MARK_WASH); the transparent style keeps the bar instead.
 	local MARK_WASH = 0.16
+	local MINI_LIT = 0.5
 	local function markWash() return GF.Shows and GF.Shows("markWash", false) or false end
 	local function litShare() return Theme.House("lit") or (markWash() and MARK_WASH) or nil end
 
@@ -519,8 +520,11 @@ GF.Part(function(GF)
 		end
 		-- A row the game look lights with its own art (Theme.KitRowLit,
 		-- r.psKitLit) keeps that art alone: the wash over it ran out past the
-		-- art's inset.
-		if lit then lit:SetShown(on and not rawget(r, "psKitLit")) end
+		-- art's inset. Super compact: the goal's row is the window, so its light at half (MINI_LIT).
+		if lit then
+			lit:SetShown(on and not rawget(r, "psKitLit"))
+			lit:SetAlpha(minimal() and MINI_LIT or 1)
+		end
 	end
 
 	-- The goal rows' mark (GF.ShowMark) on frame r, a row a layout or a card
@@ -908,7 +912,8 @@ GF.Part(function(GF)
 
 	local function rowClick(row, button)
 		local goal = row.psGoal
-		if not goal then return end
+		-- A press that moved the window (super compact's drag, buildRow) is no click.
+		if not goal or ns.DragMoved(row) then return end
 		-- A row naming an item: a shift-click links the item (UI/RowItems.lua). A quest's line: a middle-click shows it
 		-- in the quest log, a shift-click links it in chat (#2545).
 		if UI.RowItems and UI.RowItems.NameClick(goal, button) then return end
@@ -1059,6 +1064,11 @@ GF.Part(function(GF)
 		end
 		r.Alt:Hide()
 		r:SetScript("OnClick", ns.Hook("click GuideFrame r", rowClick))
+		-- Super compact: the goal's row is the window, so a press and drag on it moves the window (the click skipped).
+		if GF.live then
+			ns.DragWindow(r, F, { locked = function() return ns.Get("ui.locked") or not minimal() end,
+				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
+		end
 		r:SetScript("OnEnter", rowEnter)
 		r:SetScript("OnLeave", rowLeave)
 		return r

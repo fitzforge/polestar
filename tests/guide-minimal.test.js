@@ -174,6 +174,44 @@ emit({ mini = mini, big = big })`) }).emitted.at(-1);
 	assert.equal(out.mini.under, 0, 'no room under the last row in super compact');
 });
 
+// The goal's row is the whole bar: a press and drag on it moves the window there (its click skipped), not in the
+// full window nor locked; the live goal's light at half, the row being the window.
+test("super compact moves the window by its goal's row and lights the goal at half", () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local function drag()
+	GF.Layout()
+	stub.advance(0.1)
+	local r = GF.rows[1]
+	local started, start = false, GF.DragStart
+	GF.DragStart = function(...) started = true; return start(...) end
+	stub.cursor = { 500, 500 }
+	stub.RunScript(r, "OnMouseDown", "LeftButton")
+	stub.cursor = { 540, 470 }
+	stub.advance(0.1)
+	stub.RunScript(r, "OnMouseUp", "LeftButton")
+	GF.DragStart = start
+	-- The click that ends the press: no aim after a move.
+	local aimed, aim = false, GF.AimGoal
+	GF.AimGoal = function(...) aimed = true; return aim(...) end
+	stub.RunScript(r, "OnClick", "LeftButton")
+	GF.AimGoal = aim
+	return { moved = started, skipped = not aimed }
+end
+local function lit()
+	local l = rawget(GF.rows[1].Mark, "psLit")
+	return l and l:IsShown() and l:GetAlpha() or false
+end
+local res = { full = drag(), fullLit = lit() }
+Polestar.Set("ui.minimal", true)
+res.mini, res.miniLit = drag(), lit()
+Polestar.Set("ui.locked", true)
+res.locked = drag()
+emit(res)`) }).emitted.at(-1);
+	assert.deepEqual(out.mini, { moved: true, skipped: true }, 'super compact: the goal row drags the window, its click skipped');
+	assert.deepEqual([out.full, out.locked], [{ moved: false, skipped: false }, { moved: false, skipped: false }], 'not in the full window, nor locked: a click there aims');
+	assert.deepEqual([out.fullLit, out.miniLit], [1, 0.5], "the live goal's light at half in super compact");
+});
+
 // The pill bar (ui.minimalPill, UI/GuideFramePill.lua): the window bare, each goal and While you're here row
 // on a pill, the menu button (Polestar's star, as on the slim bar) at the first goal's right edge, its tick box
 // before it; off, the slim bar as it was; with no step on screen, the window's ground again.
@@ -436,11 +474,11 @@ Polestar.Engine.Goto(2)
 draw()
 local name, star = GF.parts.person.Name, GF.mini.Menu
 out.person = GF.parts.person:IsShown()
--- Offsets in the header (the star on its right edge, RIGHT to TOPRIGHT).
+-- Offsets in the card: the star right of it (TOPLEFT at its TOPRIGHT), or on the header's right edge (RIGHT).
 local _, _, _, nx = name:GetPoint(1)
-local _, _, _, sx = star:GetPoint(1)
+local sp, _, _, sx = star:GetPoint(1)
 local cw = GF.parts.card:GetWidth()
-out.cw, out.nameRight, out.starLeft = cw, nx + name:GetWidth(), cw + sx - star:GetWidth()
+out.cw, out.nameRight, out.starLeft = cw, nx + name:GetWidth(), cw + sx - (sp:find("LEFT") and 0 or star:GetWidth())
 out.failed = Polestar.Theme.LayoutInfo("atlas").failed or false
 out.n, out.rows, out.cards = #out.rows, table.concat(out.rows, " | "), table.concat(out.cards, " | ")
 emit(out)` }).emitted;

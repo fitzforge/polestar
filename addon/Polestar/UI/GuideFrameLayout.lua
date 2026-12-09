@@ -78,11 +78,19 @@ ns.UI.GuideFrame.Part(function(GF)
 		return table.concat(fold, "\n"), n
 	end
 
-	-- Super compact on a step: the menu button (Polestar's star) inside the first goal's row at its right edge, on
-	-- its middle; the tick box and the row's other buttons left of it, one glyph gap (MINI_GAP) between each.
+	-- Super compact on a step with a goal row of its own: the menu button (Polestar's star) inside the first goal's
+	-- row at its right edge, on its middle; the tick box and the row's other buttons left of it, one glyph gap
+	-- (MINI_GAP) between each. A step whose goals a guide kind's region draws (a profession's "Get Salt") keeps
+	-- the star right of the card (miniRoom), clear of the region's skill line.
 	local MINI_BTN = 24
 	GF.MINI_GAP = 8
-	function GF.StarInRow() return GF.Minimal() and GF.State() == "steps" end
+	function GF.StarInRow()
+		if not (GF.Minimal() and GF.State() == "steps") then return false end
+		for i = 1, area.n do
+			if not area.items[i].psLine then return true end
+		end
+		return false
+	end
 
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
@@ -729,19 +737,12 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function placeMini()
 		local m = GF.mini
 		m.Menu:ClearAllPoints()
-		local starRow = card:IsShown() and area.n > 0 and GF.starRow
+		local starRow = card:IsShown() and GF.StarInRow() and GF.starRow
 		if starRow then
 			-- At the first goal's right edge, on its middle, the tick box left of it (measureRow).
 			m.Menu:SetPoint("RIGHT", starRow, "RIGHT", -(PAD - 3), 0)
-		elseif card:IsShown() and GF.StarInRow() then
-			-- A step with no goal rows: in the step header, by its glyph; else at the card's top right, inside it.
-			if person:IsShown() then
-				local _, _, _, _, iconY = person.Icon:GetPoint(1)
-				m.Menu:SetPoint("RIGHT", person, "TOPRIGHT", -(PAD - 3), (iconY or 0) - person.Icon:GetHeight() / 2)
-			else
-				m.Menu:SetPoint("TOPRIGHT", card, "TOPRIGHT", -(PAD - 3), 0)
-			end
 		elseif card:IsShown() then
+			-- Right of the card, at its top (miniRoom's room).
 			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
 		else
 			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -6, -6)

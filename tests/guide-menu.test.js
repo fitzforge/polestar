@@ -113,7 +113,7 @@ test('super compact: the gear opens the menu, the header rows are back in it, an
 	assert.deepEqual([out.minimal, out.compact, out.nav], [false, true, true], 'Compact mode leaves super compact for compact');
 });
 
-test('super compact: the open tabs just under the toggles, with one guide open too; New tab is in their list', () => {
+test('super compact: the open tabs just under the toggles, with one guide open too; Close tab and New tab are in their list', () => {
 	const [out] = run(`uistub.setGuide(uistub.elwynn, 3)\n${MENU}
 		Polestar.Set("ui.minimal", true)
 		GF.Layout()
@@ -123,13 +123,20 @@ test('super compact: the open tabs just under the toggles, with one guide open t
 		W.ShowMenu = function(_, items) got = items end
 		GF.OpenMenu(GF.menuButton)
 		W.ShowMenu = show
-		local list = {}
-		for _, it in ipairs(got[3].flyout()) do list[#list + 1] = it.separator and "-" or it.text end
-		emit({ items = m.items, list = list })`);
+		local list, close = {}, nil
+		for _, it in ipairs(got[3].flyout()) do
+			list[#list + 1] = it.separator and "-" or it.text
+			if it.text == "Close tab" then close = it end
+		end
+		local before = #(GF.TabsOf(Polestar.Engine) or {})
+		if close and not close.disabled then close.onClick() end
+		emit({ items = m.items, list = list, before = before, after = #(GF.TabsOf(Polestar.Engine) or {}) })`);
 	assert.match(out.items[2], /^Open tabs \(1\)/, `the tabs row first under the toggles: ${out.items}`);
 	assert.equal(out.items[3], '-');
 	assert.ok(!out.items.includes('Open in new tab'), 'New tab sits in the tabs list');
-	assert.ok(out.list.includes('Open in new tab'), `the list: ${out.list}`);
+	const sep = out.list.indexOf('-');
+	assert.deepEqual(out.list.slice(sep + 1, sep + 3), ['Close tab', 'Open in new tab'], `under the open tabs: ${out.list}`);
+	assert.deepEqual([out.before, out.after], [1, 0], 'Close tab closes the tab in view (the strip, and its ×, hidden)');
 });
 
 test('a row with a flyout shows its list beside the menu on hover; another row hides it; its rows click and close the menu', () => {

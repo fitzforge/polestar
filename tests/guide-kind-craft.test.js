@@ -119,6 +119,31 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 		'away from an Auction House the button leads the arrow there');
 });
 
+// Super compact: a get step's region stands for every goal, so the star stands right of the card, clear of the skill
+// line's value; on the pill bar the skill line and the get rows stand on pills of their own, PILL_GAP apart.
+test('super compact: a get step keeps the star off the skill line; the pill bar puts its regions on pills', () => {
+	const out = run('Polestar.Set("ui.minimal", true)', `
+local function bar()
+	GF.Layout(); stub.advance(1); GF.Layout()
+	local p, rel, rp, x = GF.mini.Menu:GetPoint(1)
+	local function pill(id) local pp = rawget(GF.RegionFrame(id), "psPill"); return pp and pp.ground.top:IsShown() or false end
+	local _, _, _, _, getY = GF.RegionFrame("get"):GetPoint(1)
+	local card = GF.parts.card
+	local _, _, _, cardX = card:GetPoint(1)
+	return { star = p .. " " .. (rel == card and "card" or "other") .. " " .. rp .. " " .. x, meter = pill("meter"), get = pill("get"),
+		gap = -getY - GF.RegionFrame("meter"):GetHeight(), starRight = cardX + card:GetWidth() + x + GF.mini.Menu:GetWidth(), fw = GF.frame:GetWidth() }
+end
+local res = { slim = bar() }
+Polestar.Set("ui.minimalPill", true)
+res.pill = bar()
+emit(res)`);
+	assert.equal(out.slim.star, 'TOPLEFT card TOPRIGHT 4', 'the star right of the card on the slim bar');
+	assert.equal(out.pill.star, 'TOPLEFT card TOPRIGHT 4', 'and on the pill bar');
+	assert.deepEqual([out.slim.meter, out.slim.get, out.slim.gap], [false, false, 0], 'the slim bar: no pills, no gap');
+	assert.deepEqual([out.pill.meter, out.pill.get, out.pill.gap], [true, true, 4], 'the pill bar: the skill line and the get rows on pills, 4 px apart');
+	for (const bar of [out.slim, out.pill]) assert.ok(bar.starRight <= bar.fw, `the card leaves the star its room in the window (${bar.starRight} <= ${bar.fw})`);
+});
+
 test('a way row\'s click picks it: the item takes that way, the arrow follows its goal, and the pick is kept', () => {
 	const out = run('', `${GET_ROWS}
 GF.Layout(); stub.advance(1)

@@ -172,7 +172,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.RegionsActive() return active.n > 0 end
 
 	-- Lays region a out `width` wide; one the layout places itself (guidePlace by
-	-- its id) takes no room. -> its height in the card (0: none)
+	-- its id) takes no room. On the pill bar (GF.PillBare) a region in the card stands on a pill of its own, as the
+	-- goals do. -> its height in the card (0: none)
 	local function measure(a, width, m)
 		local f = a.frame
 		local h = a.def.layout(f, a.model, width, m) or 0
@@ -192,10 +193,13 @@ ns.UI.GuideFrame.Part(function(GF)
 				ns.Theme.Repaint(own)
 			end
 		end
+		GF.Pill(f, not hosted and GF.PillBare(), false)
 		if hosted then return 0 end
 		f:ClearAllPoints()
 		return h
 	end
+	-- The room between two pills on the pill bar (GF.PILL_GAP), none else.
+	local function gap() return GF.PillBare() and GF.PILL_GAP or 0 end
 
 	-- Lays the regions before the step's own rows out in the card from y down,
 	-- `width` wide (GF.Layout's layoutCard). -> y under the last region
@@ -209,7 +213,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				if h > 0 then
 					a.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
 					a.frame:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
-					y = y + h
+					y = y + h + gap()
 				end
 			end
 		end
@@ -227,6 +231,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if a.after then
 				local h = measure(a, width, m)
 				if h > 0 then
+					off = off + gap()
 					a.frame:SetPoint("TOPLEFT", below, "BOTTOMLEFT", 0, -off)
 					a.frame:SetPoint("TOPRIGHT", below, "BOTTOMRIGHT", 0, -off)
 					off = off + h
