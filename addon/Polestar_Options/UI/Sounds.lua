@@ -1,4 +1,4 @@
--- Setup > General > Sounds: "Polestar sounds" (ui.sounds: Polestar.PlaySound
+-- Setup > Sounds (key "sounds", its own page right after General): "Polestar sounds" (ui.sounds: Polestar.PlaySound
 -- and PlaySoundFile play nothing while it is off), then every sound Polestar
 -- plays, each with its own switch. These rows are the switches' home; the
 -- pages of the features they sound for show references to them
@@ -70,7 +70,8 @@ local function gameSoundOff()
 end
 
 local ok, err = ns.RegisterOptions({
-	page = L["General"], section = L["Sounds"],
+	page = L["Sounds"], key = "sounds", icon = "speaker", order = 63, group = "setup",
+	subtitle = L["Every sound Polestar plays, each with its own switch."], section = L["Sounds"],
 	controls = {
 		{ kind = "toggle", key = "ui.sounds", label = L["Polestar sounds"], new = NEW, wide = true,
 			search = SEARCH .. "all sounds, every sound, sound effects, mute polestar, turn off sounds",

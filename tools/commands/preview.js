@@ -2492,10 +2492,10 @@ end`,
 	},
 	{
 		file: 'options-sounds.svg',
-		title: 'Options: Setup > General: the language, then Sounds: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
+		title: 'Options: Setup > Sounds, its own page after General: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
 		panels: [
-			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("language")' },
-			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("language")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("sounds")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("sounds")' },
 		],
 	},
 	{

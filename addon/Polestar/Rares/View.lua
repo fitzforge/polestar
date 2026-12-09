@@ -134,7 +134,7 @@ local function listRow(i)
 	r.Sub = W.Text(r, "small", "textMuted")
 	r.Sub:SetJustifyH("RIGHT")
 	r.Sub:SetPoint("RIGHT", r, "RIGHT", -10, 0)
-	r:SetScript("OnClick", function(self) RV.Select(self.psKey) end)
+	r:SetScript("OnClick", ns.Hook("click View r", function(self) RV.Select(self.psKey) end))
 	listRows[i] = r
 	return r
 end
@@ -213,7 +213,7 @@ local function itemRow(i, parent)
 	r.Note:SetPoint("LEFT", r.Name, "RIGHT", 10, 0)
 	r:SetScript("OnEnter", itemEnter)
 	r:SetScript("OnLeave", itemLeave)
-	r:SetScript("OnClick", function(self) RV.ItemClick(self.psID) end)
+	r:SetScript("OnClick", ns.Hook("click View r", function(self) RV.ItemClick(self.psID) end))
 	items[i] = r
 	return r
 end
@@ -234,10 +234,10 @@ local function placeRow(i, parent)
 	r.Travel = W.Text(r, "number", "textMuted")
 	r.Travel:SetJustifyH("RIGHT")
 	r.Travel:SetPoint("RIGHT", r, "RIGHT", 0, 0)
-	r:SetScript("OnClick", function(self)
+	r:SetScript("OnClick", ns.Hook("click View r", function(self)
 		local N = ns.Nav
 		if N and N.SetTarget and self.psMap then N.SetTarget(self.psMap, self.psX, self.psY, self.psLabel, self.psF) end
-	end)
+	end))
 	r:SetScript("OnEnter", function(self) W.Tooltip(self, "ANCHOR_RIGHT", self.psLabel, { L["Click: set the waypoint here"] }) end)
 	r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	places[i] = r

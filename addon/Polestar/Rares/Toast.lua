@@ -202,11 +202,11 @@ local function buildSecure()
 	end)
 	-- The release ran the macro (useOnKeyDown false, see arm): the founder's
 	-- wave, from a plain left click out of combat, is done once.
-	s:HookScript("PostClick", function(_, button, down)
+	s:HookScript("PostClick", ns.Hook("click Toast s PostClick", function(_, button, down)
 		if down or button ~= "LeftButton" or lockdown() then return end
 		if IsModifierKeyDown and IsModifierKeyDown() then return end
 		if current and current.kind == "founder" and not current.waved and Rares.FounderWaved then Rares.FounderWaved() end
-	end)
+	end))
 	T.secure = s
 	-- Made in a fight (a /reload): shown but anchored nowhere until it ends.
 	if not lockdown() then s:Hide() end

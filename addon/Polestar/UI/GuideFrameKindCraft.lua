@@ -80,7 +80,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 		b:SetScript("OnEnter", function(self) if self.psItem then W.ItemTip(self, self.psItem) end end)
 		b:SetScript("OnLeave", function(self) W.TipHide(self) end)
-		b:SetScript("OnClick", function(self) if self.psItem and IsModifiedClick and IsModifiedClick("CHATLINK") then W.ItemClick(self.psItem) end end)
+		b:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft b", function(self) if self.psItem and IsModifiedClick and IsModifiedClick("CHATLINK") then W.ItemClick(self.psItem) end end))
 		return b
 	end
 	local function setTile(b, item, verb)
@@ -592,17 +592,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		Theme.Skin(b, "button")
 		-- A click is the secure button's over it; with the gamepad, A clicks that one through an override
 		-- binding (UI/GamepadGuide.lua), never from code.
-		b:SetScript("OnClick", function() end)
+		b:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft b", function() end))
 		-- The mouse goes to the secure button over it, never to this one.
 		b:EnableMouse(false)
 		b.psPadRedirect = GF.live and "PolestarOpenProfession" or nil
 		-- It follows the window as it moves (a few times a second while it shows), out of combat.
-		b:SetScript("OnUpdate", function(self, elapsed)
+		b:SetScript("OnUpdate", ns.Hook("update GuideFrameKindCraft b", function(self, elapsed)
 			self.psWait = (self.psWait or 0) - elapsed
 			if self.psWait > 0 then return end
 			self.psWait = 0.2
 			if GF.live then placeSecure(self) end
-		end)
+		end))
 		b:SetScript("OnHide", function(self) if GF.live and secure and secure.psSlot == self then placeSecure(nil) end end)
 		return b
 	end
@@ -1044,7 +1044,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local r = f.Areas[i]
 		if r then return r end
 		r = regionRow(f)
-		r:SetScript("OnClick", pickArea)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft r", pickArea))
 		r.psPadLabel = L["Guide me"]
 		r.psTipFn = areaTip
 		-- The small borderless button: every row keeps one, and the column steps back behind the rows' text.
@@ -1311,7 +1311,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local r = f.Ways[i]
 		if r then return r end
 		r = regionRow(f)
-		r:SetScript("OnClick", pick)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft r", pick))
 		r.psPadLabel = L["Guide me"]
 		r.psTipFn = wayTip
 		r.psButton = W.Button(r, "", function()
@@ -1475,7 +1475,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local r = f.Rows[i]
 		if r then return r end
 		r = regionRow(f)
-		r:SetScript("OnClick", choiceToggle)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft r", choiceToggle))
 		r.psPadLabel = L["Guide me"]
 		r.psButton = W.Button(r, L["Guide me"], function() if r.psStep and r.psGoalIndex then guideTo(r.psStep, r.psGoalIndex) end end,
 			{ ghost = true, height = 20 })
@@ -1710,7 +1710,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local r = f.Ways[i]
 		if r then return r end
 		r = regionRow(f)
-		r:SetScript("OnClick", dePick)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft r", dePick))
 		r.psTipFn = deTip
 		r.psButton = W.Button(r, L["Guide me"], function() dePick(r); deGuide() end, { height = 22 })
 		r.psPadLabel = L["Guide me"]
@@ -1722,7 +1722,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if r then return r end
 		r = regionRow(f)
 		r.psTipFn = deItemTip
-		r:SetScript("OnClick", function(self) local e = self.psEntry; if e then W.ItemClick(e.link or e.item) end end)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft r", function(self) local e = self.psEntry; if e then W.ItemClick(e.link or e.item) end end))
 		f.Items[i] = r
 		return r
 	end
@@ -1731,7 +1731,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
 			f.Goal = regionRow(f)
-			f.Goal:SetScript("OnClick", function() local m = f.psModel; if m then guideTo(m.step, m.goalIndex) end end)
+			f.Goal:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft f.Goal", function() local m = f.psModel; if m then guideTo(m.step, m.goalIndex) end end))
 			f.Ways, f.Items, f.Picks, f.List = {}, {}, {}, {}
 			return f
 		end,
@@ -1857,7 +1857,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		row.Count = W.Text(row, "number", "text")
 		row:SetScript("OnEnter", shopEnter)
 		row:SetScript("OnLeave", function(self) W.TipHide(self) end)
-		row:SetScript("OnClick", function(self) if self.psItem and IsModifiedClick and IsModifiedClick("CHATLINK") then W.ItemClick(self.psItem) end end)
+		row:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft row", function(self) if self.psItem and IsModifiedClick and IsModifiedClick("CHATLINK") then W.ItemClick(self.psItem) end end))
 		f.Rows[i] = row
 		return row
 	end
@@ -1881,11 +1881,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				if UI.AuctionBuys and UI.AuctionBuys.Show then UI.AuctionBuys.Show() end
 			end, 14)
 			-- Folded or opened: the rows are written on a render (paint), so the card is filled again, not only laid out.
-			f.Head:SetScript("OnClick", function()
+			f.Head:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft f.Head", function()
 				local id = guideId() or ""
 				openOf[id] = not openOf[id] or nil
 				if GF.Refill then GF.Refill() end
-			end)
+			end))
 			f.Rows = {}
 			f.Buy = W.Button(f, L["Buy the whole list"], function()
 				local m = f.psModel
@@ -2139,7 +2139,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					row.Glyph = glyph(row, "accept", 12)
 					row.Name = W.Text(row, "label", "quest")
 					row.Right = W.Text(row, "small", "textDim")
-					row:SetScript("OnClick", function(self) if self.psStep then guideTo(self.psStep, self.psGoal) end end)
+					row:SetScript("OnClick", ns.Hook("click GuideFrameKindCraft row", function(self) if self.psStep then guideTo(self.psStep, self.psGoal) end end))
 					f.Rows[i] = row
 				end
 				row.psStep, row.psGoal = q.step, q.goalIndex

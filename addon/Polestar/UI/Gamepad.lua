@@ -648,7 +648,7 @@ local function navButton(key)
 	if b then return b end
 	b = CreateFrame("Button", "PolestarPad" .. key, UIParent)
 	b:RegisterForClicks("AnyDown", "AnyUp")
-	b:SetScript("OnClick", function(_, _, down) G.Dispatch(key, down) end)
+	b:SetScript("OnClick", ns.Hook("click Gamepad b", function(_, _, down) G.Dispatch(key, down) end))
 	navButtons[key] = b
 	return b
 end

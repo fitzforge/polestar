@@ -567,6 +567,26 @@ fn nothing_appears_or_goes_by_distance_during_a_fight() {
 	assert_eq!(out, vec![json!("none"), json!("2:1 Kill Kobold Vermin, 2 more 50"), json!("2:1 Kill Kobold Vermin, 2 more 50"), json!("none")]);
 }
 
+// Fitz's 0.4.5 RC3 probe: after a fight, the build of the candidates it held back and the arrival poll's measure of
+// them ran in one frame, the slowest of a kill and its loot. A poll that comes before the held build's own turn
+// builds and measures nothing; the next poll measures, and the line shows then.
+#[test]
+fn after_a_fight_the_held_back_build_and_the_poll_s_measure_never_share_a_frame() {
+	let out = run(r#"
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		w.moveTo(1429, 47.6, 37.6)
+		w.progress(7, 1, 9); flush()
+		emit(here())                       -- in reach, but fighting
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")  -- the build waits a moment (Own.HERE_AFTER_FIGHT)
+		local c, x, y = Polestar.Compat.GetPlayerWorldPosition()
+		E.WhileHereTick(c, x, y); emit(here())
+		E.WhileHereTick(c, x, y); emit(here())
+	"#);
+	assert_eq!(out, vec![json!("none"), json!("none"), json!("2:1 Kill Kobold Vermin, 1 more 50")]);
+}
+
 // Fitz: a dismiss mutes the objective, not for the whole zone. Staying there it never comes back, nor within 80 yd of
 // that spot however long. Once the player has been 100 yd from it (HERE_DISMISS_AWAY) and two minutes have passed,
 // it comes back in reach anywhere, the very spot it was dismissed at too (the spores grow at one pool).
