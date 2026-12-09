@@ -3830,16 +3830,15 @@ function W.ModalShown()
 	return modal ~= nil and modal:IsShown()
 end
 
-local function trim(s) return ((s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
-
 -- Does the typed word unlock the action (or is there none to type)? A
--- name field (input) wants something in it.
+-- name field (input) wants something in it. -> on, the field's text trimmed
 local function wordTyped()
+	local text = ((modal.Box.Word:GetText() or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 	local spec = modal.psSpec
-	if spec and spec.input then return trim(modal.Box.Word:GetText()) ~= "" end
+	if spec and spec.input then return text ~= "", text end
 	local word = spec and spec.typeToConfirm
-	if not word then return true end
-	return ns.Upper(trim(modal.Box.Word:GetText())) == ns.Upper(word)
+	if not word then return true, text end
+	return ns.Upper(text) == ns.Upper(word), text
 end
 
 local function paintAction()
@@ -3865,7 +3864,7 @@ local function closeModal(accept)
 	-- Answered: a dialog its choice opens does not replace it (onReplaced).
 	modal.psAnswered = spec
 	local ok, err = true, nil
-	if fn then ok, err = pcall(fn, accept == true and spec.input and trim(modal.Box.Word:GetText()) or nil) end
+	if fn then ok, err = pcall(fn, accept == true and spec.input and select(2, wordTyped()) or nil) end
 	if modalSerial == serial then modal:Hide() end
 	if not ok then geterrorhandler()(err) end
 end

@@ -138,23 +138,6 @@ local function dropViews(p)
 	p.views = nil
 end
 
--- The tabs that stand after another (tab.after) put back right after it, at
--- each registration: the one they follow may come in later.
-local function placeAfter(p)
-	local moving = {}
-	for i = #p.tabs, 1, -1 do
-		local t = p.tabs[i]
-		if t.after and not t.lead then table.insert(moving, 1, table.remove(p.tabs, i)) end
-	end
-	for _, t in ipairs(moving) do
-		local at = #p.tabs + 1
-		for i, o in ipairs(p.tabs) do
-			if o.name == t.after then at = i + 1 break end
-		end
-		table.insert(p.tabs, at, t)
-	end
-end
-
 local function add(spec, builtin)
 	Index.spec = nil
 	local p = pageOf(spec.page, spec.icon, spec.order, builtin, spec.key)
@@ -178,12 +161,27 @@ local function add(spec, builtin)
 		table.insert(p.tabs, 1, tab)
 	end
 	-- after = a tab's name: the tab stands right after that one (Atlas after
-	-- Essentials, Compact after Parts), wherever either was registered.
+	-- Essentials, Compact after Parts), wherever either was registered: the
+	-- tabs that stand after another are put back right after it at each
+	-- registration, as the one they follow may come in later.
 	if spec.after and not tab.lead then
 		tab.after = spec.after
 		p.psAfter = true
 	end
-	if p.psAfter then placeAfter(p) end
+	if p.psAfter then
+		local moving = {}
+		for i = #p.tabs, 1, -1 do
+			local t = p.tabs[i]
+			if t.after and not t.lead then table.insert(moving, 1, table.remove(p.tabs, i)) end
+		end
+		for _, t in ipairs(moving) do
+			local at = #p.tabs + 1
+			for i, o in ipairs(p.tabs) do
+				if o.name == t.after then at = i + 1 break end
+			end
+			table.insert(p.tabs, at, t)
+		end
+	end
 	-- preview(host) -> frame with :Layout(width) -> height: the tab's live
 	-- preview, pinned over its rows (W.ShellPreview).
 	if spec.preview then tab.preview = spec.preview end
