@@ -1,6 +1,8 @@
 'use strict';
 // The languages of Polestar's interface (docs/TRANSLATING.md): the client
-// locales WoW: Forever ships besides English. Each has one file,
+// locales WoW: Forever ships besides English, and Turkish, which has no game
+// client (`client: false`: chosen with the Language setting; no names or
+// AddOns-list texts of its own; forge-guide's CLIENT_LOCALE_CODES). Each has one file,
 // addon/Polestar/Locales/<locale>.lua, loaded by Core/Core.xml once it
 // exists. `status`: "reviewed" when a native speaker wrote or checked it
 // (tooling never fills or rewrites its translations; `i18n sync` only adds
@@ -19,15 +21,18 @@ const LOCALES = {
 	koKR: { language: 'Korean', status: 'ai', translators: [] },
 	ptBR: { language: 'Portuguese (Brazil)', status: 'ai', translators: [] },
 	ruRU: { language: 'Russian', status: 'ai', translators: [] },
+	trTR: { language: 'Turkish', status: 'ai', translators: ['mesutaltuncu'], client: false },
 	zhCN: { language: 'Chinese (simplified)', status: 'ai', translators: ['山猫'] },
 	zhTW: { language: 'Chinese (traditional)', status: 'ai', translators: [] },
 };
 
 const LOCALE_CODES = Object.keys(LOCALES);
+// The languages a game client exists in (AddOns-list texts, the game's names).
+const CLIENT_LOCALE_CODES = LOCALE_CODES.filter((l) => LOCALES[l].client !== false);
 
 function checkLocale(locale) {
 	if (!LOCALES[locale]) throw new Error(`unknown locale "${locale}": one of ${LOCALE_CODES.join(', ')}`);
 	return locale;
 }
 
-module.exports = { LOCALES, LOCALE_CODES, checkLocale };
+module.exports = { LOCALES, LOCALE_CODES, CLIENT_LOCALE_CODES, checkLocale };

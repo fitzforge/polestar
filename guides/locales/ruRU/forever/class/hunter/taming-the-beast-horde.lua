@@ -85,13 +85,13 @@ return {
 
 	-- Step 11: Elayaa Easewind
 	-- {npc:254084} Elayaa Easewind · {zone:2521} Zephras Isle · {area:16638} Valanaar · {quest:94007} Taming the Beast
-	["At 10, {npc:254084}, a hunter trainer on {zone:2521}, may send you on to {area:16638} with {quest:94007}. It is only a pointer: skip it if you are already in {area:16638}."] = "",
+	["At 10, {npc:254084}, a hunter trainer on {zone:2521}, may send you on to {area:16638} with {quest:94007}. It is only a pointer: skip it if you are already in {area:16638}."] = "На 10-м уровне {npc:254084}, наставник охотников на острове {zone:2521}, может отправить вас в {area:16638} с заданием {quest:94007}. Это лишь указатель: пропустите его, если вы уже в {area:16638}.",
 
 	-- Step 12: Quel'ana Quickgale in Valanaar
 	-- {npc:252389} Quel'ana Quickgale · {area:16638} Valanaar
 	["{npc:252389} in {area:16638}"] = "{npc:252389} ({area:16638})",
 	-- {npc:252389} Quel'ana Quickgale · {area:16638} Valanaar · {npc:254411} Quel'dora Quickgale
-	["{npc:252389} stands with the trainers by {area:16638}'s west gate, {npc:254411} beside her."] = "",
+	["{npc:252389} stands with the trainers by {area:16638}'s west gate, {npc:254411} beside her."] = "{npc:252389} стоит с наставниками у западных ворот ({area:16638}), рядом с ней – {npc:254411}.",
 	-- {npc:252389} Quel'ana Quickgale · {item:15914} Taming Rod
 	["{npc:252389}: the first {item:15914}"] = "",
 
@@ -100,14 +100,14 @@ return {
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
 	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "",
 	-- {item:267272} Taming Rod
-	["Use the {item:267272} on a living crawler"] = "",
+	["Use the {item:267272} on a living crawler"] = "Используйте {item:267272} на живом ползуне",
 	-- {npc:254588} Windsong Crawler
 	["Tame {npc:254588}"] = "Приручите: {npc:254588}",
 
 	-- Step 14: Ornery Galestrider
 	-- {spell:2641} Dismiss Pet · {area:16626} Gustberry Lowlands · {area:16638} Valanaar
 	-- plural, as words: Ornery Galestriders = {npc:251707} Ornery Galestrider
-	["Dismiss the crawler first (right-click the pet portrait, {spell:2641}). Ornery Galestriders graze in the {area:16626}, the fields a short walk west and south-west of {area:16638}."] = "",
+	["Dismiss the crawler first (right-click the pet portrait, {spell:2641}). Ornery Galestriders graze in the {area:16626}, the fields a short walk west and south-west of {area:16638}."] = "Сначала отпустите ползуна (щёлкните правой кнопкой по портрету питомца, {spell:2641}). Сварливые бегуны бурь пасутся в местности {area:16626} – на полях недалеко к западу и юго-западу от {area:16638}.",
 	-- {item:15914} Taming Rod
 	["Use the {item:15914} on a living galestrider"] = "",
 	-- {npc:251707} Ornery Galestrider
@@ -116,7 +116,7 @@ return {
 	-- Step 15: Vuldren Alpha
 	-- {area:16626} Gustberry Lowlands
 	-- plural, as words: Vuldren Alphas = {npc:250874} Vuldren Alpha
-	["Dismiss the galestrider. Vuldren Alphas hunt in the same {area:16626}, a little further south."] = "",
+	["Dismiss the galestrider. Vuldren Alphas hunt in the same {area:16626}, a little further south."] = "Отпустите бегуна бурь. Вожаки вулдренов охотятся там же ({area:16626}), чуть дальше к югу.",
 	-- {item:15914} Taming Rod
 	["Use the {item:15914} on a living alpha"] = "",
 	-- {npc:250874} Vuldren Alpha
@@ -125,10 +125,10 @@ return {
 	["{npc:254411}, beside her: {spell:5149}"] = "{npc:254411}, рядом с ней: {spell:5149}",
 
 	-- Step 16: Your first pet
-	["Your first pet"] = "",
+	["Your first pet"] = "Ваш первый питомец",
 	-- {spell:1515} Tame Beast · {spell:17253} Bite
-	["{spell:1515} works like the rod: a beast of your level or lower, a channel you must not move during, the beast hitting you all the while. A pet keeps the level you tame it at and levels up with you; it can never be above your level, so tame one close to yours. Each family has its own ability on Forever (a boar's Charge, for example). For levelling, a cat hits hardest (Claw and {spell:17253}) and a boar takes more punishment."] = "",
-	["Tame a beast of your level to keep"] = "",
+	["{spell:1515} works like the rod: a beast of your level or lower, a channel you must not move during, the beast hitting you all the while. A pet keeps the level you tame it at and levels up with you; it can never be above your level, so tame one close to yours. Each family has its own ability on Forever (a boar's Charge, for example). For levelling, a cat hits hardest (Claw and {spell:17253}) and a boar takes more punishment."] = "{spell:1515} работает как жезл: зверь вашего уровня или ниже, канал, во время которого нельзя двигаться, а зверь всё это время бьёт вас. Питомец сохраняет уровень, на котором его приручили, и растёт вместе с вами; выше вашего уровня он быть не может, так что приручайте зверя близкого уровня. У каждого семейства на Forever своя способность (например, «Рывок» у кабана). Для прокачки сильнее всех бьёт кошка («Цапнуть» и {spell:17253}), а кабан выдерживает больше урона.",
+	["Tame a beast of your level to keep"] = "Приручите зверя своего уровня, чтобы оставить его",
 	-- {area:362} Razor Hill · {zone:1411} Durotar · {area:367} Sen'jin Village · {zone:1454} Orgrimmar · {zone:1413} Barrens
 	-- plural, as words: Durotar Tigers = {npc:3121} Durotar Tiger · Venomtail Scorpids = {npc:3127} Venomtail Scorpid
 	["Near {area:362}: Durotar Tigers (cats, level 7-8) roam the south of {zone:1411}, from {area:367} down the coast; Venomtail Scorpids (9-10) the north-west toward {zone:1454}; at 11-12, Savannah Huntresses (cats) prowl the plains around the Crossroads in the {zone:1413}."] = "",
@@ -137,18 +137,18 @@ return {
 	["Near Bloodhoof: Flatland Prowlers (cats, level 9) and Prairie Wolf Alphas (wolves, 9-10) roam the plains of northern {zone:1412}; at 11-12, Savannah Huntresses (cats) prowl around the Crossroads in the {zone:1413}."] = "",
 	-- {area:16638} Valanaar · {area:16626} Gustberry Lowlands · {zone:2521} Zephras Isle
 	-- plural, as words: Vuldren Alphas = {npc:250874} Vuldren Alpha · Shriekling Matriarchs = {npc:253283} Shriekling Matriarch · Shadowgale Urseras = {npc:250927} Shadowgale Ursera
-	["Near {area:16638}: Vuldren Alphas (level 10), the beast of your last practice tame, hunt the {area:16626}; Shriekling Matriarchs (raptors, level 9) nest just west of {area:16638}; Shadowgale Urseras (bears, 10-11) roam the north of {zone:2521}."] = "",
+	["Near {area:16638}: Vuldren Alphas (level 10), the beast of your last practice tame, hunt the {area:16626}; Shriekling Matriarchs (raptors, level 9) nest just west of {area:16638}; Shadowgale Urseras (bears, 10-11) roam the north of {zone:2521}."] = "Рядом с {area:16638}: вожаки вульдренов (10-й уровень) — зверь вашего последнего тренировочного приручения — охотятся в местности {area:16626}; матриархи визгунов (ящеры, 9-й уровень) гнездятся сразу к западу от {area:16638}; урсеры Теневого Шквала (медведи, 10–11) бродят на севере зоны {zone:2521}.",
 	-- {spell:1584} Feed Pet · {npc:6928} Innkeeper Grosk · {area:362} Razor Hill · {npc:3025} Kaga Mistrunner · {zone:1456} Thunder Bluff · {zone:2521} Zephras Isle
 	["{spell:1584}: open your spellbook, cast {spell:1584} and click a food your pet's family eats (the pet's tooltip lists them: cats eat meat and fish, boars almost anything). Raw meat looted from beasts counts. To buy: Grimtak the butcher and {npc:6928} in {area:362} sell meat, {npc:3025} in {zone:1456} and the innkeepers on {zone:2521} too; Bloodhoof's innkeeper and bakers sell bread. Food near the pet's level makes it happiest; much lower food gives about half. You cannot feed in combat."] = "",
-	["Happiness: the face on the pet frame. An unhappy pet does three quarters of its damage, a happy one a quarter more. Happiness drains slowly, faster when the pet dies; a pet left unhappy too long can run away."] = "",
+	["Happiness: the face on the pet frame. An unhappy pet does three quarters of its damage, a happy one a quarter more. Happiness drains slowly, faster when the pet dies; a pet left unhappy too long can run away."] = "Настроение: лицо на рамке питомца. Недовольный питомец наносит три четверти урона, довольный — на четверть больше. Настроение медленно падает, а при смерти питомца — быстрее; питомец, слишком долго остающийся недовольным, может сбежать.",
 	-- {spell:5149} Beast Training
-	["Loyalty grows with time and kills. Each loyalty rank raises the training points you spend in {spell:5149} (pet level times loyalty rank minus one)."] = "",
+	["Loyalty grows with time and kills. Each loyalty rank raises the training points you spend in {spell:5149} (pet level times loyalty rank minus one)."] = "Преданность растет со временем и с убийствами. Каждый ранг преданности увеличивает очки обучения, которые вы тратите в {spell:5149} (уровень питомца, умноженный на ранг преданности минус один).",
 	-- {spell:5149} Beast Training · {npc:9987} Shoja'my · {area:362} Razor Hill · {npc:265756} Genn Fairweather · {zone:2521} Zephras Isle · {npc:9988} Xon'cha · {zone:1454} Orgrimmar
 	["{spell:5149} (spellbook, General tab) teaches your current pet the abilities you know. To learn a new ability or rank: leave your pet with a stable master ({npc:9987} in {area:362}, Seikwa at Bloodhoof, {npc:265756} on {zone:2521}, {npc:9988} in {zone:1454}), tame a beast that has it (its pet spellbook tab shows what it knows), use the ability in fights until the game says you learned it, then take your own pet back and teach it with {spell:5149}. A pet holds four active abilities at most."] = "",
 	-- {spell:1853} Growl · {area:362} Razor Hill · {npc:3688} Reban Freerunner · {npc:10088} Xao'tsu · {zone:1454} Orgrimmar · {object:172958} Valley of Honor · {npc:10086} Hesuwa Thunderhorn · {zone:1456} Thunder Bluff · {area:1641} Hunter Rise · {npc:254411} Quel'dora Quickgale · {area:16638} Valanaar · {area:75} Stonard · {object:3202} Grom'gol
 	["Pet trainers sell {spell:1853} ranks and resistances. Horde: Harruk in {area:362}, {npc:3688} at Bloodhoof, {npc:10088} in {zone:1454}'s {object:172958}, {npc:10086} on {zone:1456}'s {area:1641}, {npc:254411} in {area:16638}, later Grokor in {area:75} and Zudd at {object:3202}."] = "",
 	-- {spell:883} Call Pet · {spell:2641} Dismiss Pet · {spell:982} Revive Pet · {spell:136} Mend Pet
-	["{spell:883}, {spell:2641} and {spell:982} are in your spellbook now; {spell:136} comes from your trainer at 12. A dead pet needs {spell:982}; one that is away more than about 100 yards is dismissed and comes back with {spell:883}."] = "",
+	["{spell:883}, {spell:2641} and {spell:982} are in your spellbook now; {spell:136} comes from your trainer at 12. A dead pet needs {spell:982}; one that is away more than about 100 yards is dismissed and comes back with {spell:883}."] = "{spell:883}, {spell:2641} и {spell:982} теперь есть в вашей книге заклинаний; {spell:136} можно получить у учителя на 12-м уровне. Погибшему питомцу нужно {spell:982}; питомец, удалившийся более чем примерно на 100 метров, отзывается и возвращается через {spell:883}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "Свой питомец на 10-м уровне: три пробных приручения с помощью {item:15908} обучат {spell:1515}, затем {spell:5149}.",

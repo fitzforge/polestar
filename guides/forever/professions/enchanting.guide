@@ -70,6 +70,11 @@ step Disenchant green items until 20 · Disenchant: Professions tab (K by defaul
   task "Buy cheap greens" either -- Auction House · item level 5-15
   task "Skip to the bracer enchants" either -- They get you to 20
 
+step Buy 18 Motes of Magic
+  when !has 247786 x18
+  tip For 18 Enchant Bracer - Inferior Stamina.
+  buy 247786 x18 nearest
+
 step Craft 18 Enchant Bracer - Inferior Stamina until 20
   tip Only if disenchanting didn't get you to 20.
   craft 7418 until 20
@@ -218,6 +223,16 @@ step Craft 1 Runed Golden Rod
 
 section Enchanting 151-200
 
+step Buy 16 Leaded Vials
+  when !has 3372 x16
+  tip For 16 Minor Mana Oils.
+  buy 3372 x16 nearest
+
+step Buy 32 Maple Seeds
+  when !has 17034 x32
+  tip For 16 Minor Mana Oils.
+  buy 17034 x32 nearest
+
 step Get 60 Soul Dust · Disenchant: Professions tab (K by default)
   tip For the crafts to 200.
   collect 11083 x60 anywhere gather Enchanting 1 levels 21-30
@@ -277,6 +292,16 @@ step Craft 1 Runed Truesilver Rod
 
 section Enchanting 201-225
 
+step Buy 25 Leaded Vials
+  when !has 3372 x25
+  tip For 25 Lesser Wizard Oils.
+  buy 3372 x25 nearest
+
+step Buy 50 Stranglethorn Seeds
+  when !has 17035 x50
+  tip For 25 Lesser Wizard Oils.
+  buy 17035 x50 nearest
+
 step Get 30 Vision Dust · Disenchant: Professions tab (K by default)
   tip For the crafts to 225.
   collect 11137 x30 anywhere gather Enchanting 1 levels 31-40
@@ -333,6 +358,11 @@ step Craft 34 Enchant Gloves - Agility until 250
   craft 13815 until 250
 
 section Enchanting 250-270
+
+step Buy 26 Crystal Vials
+  when !has 8925 x26
+  tip For 26 Lesser Mana Oils.
+  buy 8925 x26 nearest
 
 step Get 26 Purple Lotus
   tip For 26 Lesser Mana Oils.
@@ -393,6 +423,11 @@ step Craft 5 Enchant Shield - Greater Stamina until 275
 
 section Enchanting 275-295
 
+step Buy 26 Crystal Vials
+  when !has 8925 x26
+  tip For 26 Wizard Oils.
+  buy 8925 x26 nearest
+
 step Get 52 Firebloom
   tip For 26 Wizard Oils.
   collect 4625 x52 gather Herbalism 210
@@ -423,6 +458,16 @@ step Get 48 Dream Dust · Disenchant: Professions tab (K by default)
   tip For 8 Enchant Shield - Greater Stamina.
   collect 11176 x48 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x48
+
+step Buy Formula: Enchant Shield - Greater Stamina · Mythrin'dir
+  when !knows 20017
+  only Alliance
+  buy 16217 x1 npc 4229
+
+step Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
+  when !knows 20017
+  only Horde
+  buy 16217 x1 npc 4561
 
 step Use Formula: Enchant Shield - Greater Stamina
   when !knows 20017

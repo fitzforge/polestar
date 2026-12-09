@@ -276,4 +276,13 @@ function withSpellWhere(text) {
 	return lines.join('\n');
 }
 
-module.exports = { SIDES, money, list, article, crafts, items, sourceText, townVendors, mainTown, rankTrainers, npcPlace, nodeZones, nodesUp, nodeTable, nodeNames, nodeSkill, CLOTH_LEVELS, HIDE_LEVELS, disenchantLevels, zoneName, PROFESSIONS_TAB, SPELLBOOK, spellWhere, withSpellWhere };
+// A rank taught by a book (Expert Fishing, Cooking, First Aid): its Read step carries `label`, and each Buy step
+// `when !done` of it. The Read step's `train` is done once the rank is known; a Buy step's `buy` only while the book
+// is in the bags, so without it a character who knows the rank (the book read before the guide got there) was held
+// at Buy for good (#4969).
+function bookRead(profession, rank) {
+	const label = `read-${rank}-${profession}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+	return { label: `label ${label}`, when: `!done ${label}` };
+}
+
+module.exports = { SIDES, money, list, article, crafts, items, sourceText, townVendors, mainTown, rankTrainers, npcPlace, nodeZones, nodesUp, nodeTable, nodeNames, nodeSkill, CLOTH_LEVELS, HIDE_LEVELS, disenchantLevels, zoneName, PROFESSIONS_TAB, SPELLBOOK, spellWhere, withSpellWhere, bookRead };

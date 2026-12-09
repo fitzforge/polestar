@@ -13,70 +13,70 @@ return {
 	["Profession recipes at Friendly and Honored"] = "Berufsrezepte bei Freundlich und Wohlwollend",
 
 	-- Step 1: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "Erreiche Stufe 10",
 	-- plural, as words: Waylaid Crates = {item:248549} Waylaid Crate
-	["Waylaid Crates and writs open from level 10."] = "",
+	["Waylaid Crates and writs open from level 10."] = "Abgefangene Kisten und Aufträge öffnen ab Stufe 10.",
 
 	-- Step 2: Buy a Waylaid Crate: Apprentice Textiles
 	-- {item:248684} Waylaid Crate: Apprentice Textiles
-	["Buy a {item:248684}"] = "",
-	["Mobs drop crates from level 10 too; every crate fills the same way."] = "",
+	["Buy a {item:248684}"] = "Kaufe {item:248684}",
+	["Mobs drop crates from level 10 too; every crate fills the same way."] = "Ab Stufe 10 lassen auch Mobs Kisten fallen; jede Kiste füllt sich auf dieselbe Weise.",
 
 	-- Step 3: Get 40 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 40 {item:2589}"] = "",
+	["Get 40 {item:2589}"] = "Besorge 40 {item:2589}",
 	-- {item:2318} Light Leather
-	["Humanoids drop it, or the Auction House. 20 {item:2318} fills this crate too."] = "",
+	["Humanoids drop it, or the Auction House. 20 {item:2318} fills this crate too."] = "Humanoiden lassen es fallen, oder das Auktionshaus verkauft es. 20 {item:2318} füllen diese Kiste ebenfalls.",
 
 	-- Step 4: Fill the Waylaid Crate
 	-- {item:248549} Waylaid Crate
-	["Fill the {item:248549}"] = "",
+	["Fill the {item:248549}"] = "Fülle {item:248549}",
 	-- {item:248765} Sealed Apprentice Crate
-	["Right-clicking the crate turns it into a {item:248765}."] = "",
+	["Right-clicking the crate turns it into a {item:248765}."] = "Ein Rechtsklick auf die Kiste verwandelt sie in {item:248765}.",
 
 	-- Step 5: Start the Shipping Label quest · the label in your bags
 	-- {quest:98247} Shipping Label
-	["Start the {quest:98247} quest · the label in your bags"] = "",
+	["Start the {quest:98247} quest · the label in your bags"] = "Starte die Quest {quest:98247} · das Etikett in deinen Taschen",
 	-- {quest:98247} Shipping Label
-	["The first crate or writ comes with a {quest:98247}."] = "",
+	["The first crate or writ comes with a {quest:98247}."] = "Die erste Kiste oder der erste Auftrag kommt mit {quest:98247}.",
 
 	-- Step 6: Hand in the Shipping Label · Marcy Baker, Three Corners, Redridge
 	-- {quest:98247} Shipping Label · {npc:256390} Marcy Baker · {area:1002} Three Corners
-	["Hand in the {quest:98247} · {npc:256390}, {area:1002}, Redridge"] = "",
-	["It pays 2,000 reputation, two thirds of the way to Friendly."] = "",
+	["Hand in the {quest:98247} · {npc:256390}, {area:1002}, Redridge"] = "Gib {quest:98247} ab · {npc:256390}, {area:1002}, Redridge",
+	["It pays 2,000 reputation, two thirds of the way to Friendly."] = "Sie bringt 2.000 Ruf, zwei Drittel des Weges bis Freundlich.",
 
 	-- Step 7: Hand in the Shipping Label · Dokimi, outside the Crossroads, The Barrens
 	-- {quest:98248} Shipping Label · {npc:256386} Dokimi · {zone:1413} The Barrens
-	["Hand in the {quest:98248} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "",
+	["Hand in the {quest:98248} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "Gib {quest:98248} ab · {npc:256386}, vor dem Crossroads, {zone:1413}",
 
 	-- Step 8: Hand in the Sealed Apprentice Crate · Marcy Baker, Three Corners, Redridge
 	-- {item:248765} Sealed Apprentice Crate · {npc:256390} Marcy Baker · {area:1002} Three Corners
-	["Hand in the {item:248765} · {npc:256390}, {area:1002}, Redridge"] = "",
-	["Merchant's Favor and silver; crates give no reputation."] = "",
+	["Hand in the {item:248765} · {npc:256390}, {area:1002}, Redridge"] = "Gib {item:248765} ab · {npc:256390}, {area:1002}, Redridge",
+	["Merchant's Favor and silver; crates give no reputation."] = "Merchant's Favor und Silber; Kisten geben keinen Ruf.",
 
 	-- Step 9: Hand in the Sealed Apprentice Crate · Dokimi, outside the Crossroads, The Barrens
 	-- {item:248765} Sealed Apprentice Crate · {npc:256386} Dokimi · {zone:1413} The Barrens
-	["Hand in the {item:248765} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "",
+	["Hand in the {item:248765} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "Gib {item:248765} ab · {npc:256386}, vor dem Crossroads, {zone:1413}",
 
 	-- Step 10: Get a Sealed Journeyman's Writ
 	-- {item:262888} Sealed Journeyman's Writ
-	["Get a {item:262888}"] = "",
-	["Mobs of about level 11 to 31 drop them; the Auction House sells writs too."] = "",
+	["Get a {item:262888}"] = "Besorge {item:262888}",
+	["Mobs of about level 11 to 31 drop them; the Auction House sells writs too."] = "Mobs etwa der Stufen 11 bis 31 lassen sie fallen; das Auktionshaus verkauft Aufträge ebenfalls.",
 
 	-- Step 11: Open the Sealed Journeyman's Writ
 	-- {item:262888} Sealed Journeyman's Writ
-	["Open the {item:262888}"] = "",
-	["Inside is one Craftsman's Writ for a crafted item."] = "",
+	["Open the {item:262888}"] = "Öffne {item:262888}",
+	["Inside is one Craftsman's Writ for a crafted item."] = "Darin ist ein Craftsman's Writ für einen gefertigten Gegenstand.",
 
 	-- Step 12: Start the quest on your Craftsman's Writ
-	["Start the quest on your Craftsman's Writ"] = "",
-	["Each writ once a day; as many different writs a day as you like."] = "",
-	["Right-click the Craftsman's Writ in your bags"] = "",
+	["Start the quest on your Craftsman's Writ"] = "Starte die Quest deines Craftsman's Writ",
+	["Each writ once a day; as many different writs a day as you like."] = "Jeder Auftrag einmal am Tag; beliebig viele verschiedene Aufträge am Tag.",
+	["Right-click the Craftsman's Writ in your bags"] = "Rechtsklick auf den Craftsman's Writ in deinen Taschen",
 
 	-- Step 13: Bring your writ to Kzixx · north of Darkshire, Duskwood
 	-- {npc:3134} Kzixx · {area:42} Darkshire · {zone:1431} Duskwood
-	["Bring your writ to {npc:3134} · north of {area:42}, {zone:1431}"] = "",
-	["No quest mark: right-click them."] = "",
+	["Bring your writ to {npc:3134} · north of {area:42}, {zone:1431}"] = "Bring deinen Auftrag zu {npc:3134} · nördlich von {area:42}, {zone:1431}",
+	["No quest mark: right-click them."] = "Kein Questzeichen: Klick sie mit rechts an.",
 	-- {item:6048} Shadow Protection Potion
 	["{item:6048}, 75 reputation"] = "{item:6048}, 75 Ruf",
 	-- {item:4381} Minor Recombobulator
@@ -88,38 +88,38 @@ return {
 
 	-- Step 14: Bring your writ to "Sea Wolf" MacKinley · Booty Bay inn, top floor
 	-- {area:35} Booty Bay
-	["Bring your writ to \"Sea Wolf\" MacKinley · {area:35} inn, top floor"] = "",
-	["No quest mark: right-click them. MacKinley is on the top floor of the inn."] = "",
+	["Bring your writ to \"Sea Wolf\" MacKinley · {area:35} inn, top floor"] = "Bring deinen Auftrag zu „Sea Wolf“ MacKinley · Gasthaus in {area:35}, oberster Stock",
+	["No quest mark: right-click them. MacKinley is on the top floor of the inn."] = "Kein Questzeichen: Klick sie mit rechts an. MacKinley ist im obersten Stock des Gasthauses.",
 	-- {item:3485} Green Iron Gauntlets
 	["{item:3485}, 75 reputation"] = "{item:3485}, 75 Ruf",
 
 	-- Step 15: Bring your writ to Scooty · Booty Bay's goblin transporter
 	-- {npc:7853} Scooty · {area:35} Booty Bay
-	["Bring your writ to {npc:7853} · {area:35}'s goblin transporter"] = "",
+	["Bring your writ to {npc:7853} · {area:35}'s goblin transporter"] = "Bring deinen Auftrag zu {npc:7853} · Goblin-Transporter in {area:35}",
 	-- {item:7506} Gnomish Universal Remote
 	["{item:7506}, 75 reputation"] = "{item:7506}, 75 Ruf",
 
 	-- Step 16: Bring your writ to Narkk · Booty Bay
 	-- {npc:2663} Narkk · {area:35} Booty Bay
-	["Bring your writ to {npc:2663} · {area:35}"] = "",
+	["Bring your writ to {npc:2663} · {area:35}"] = "Bring deinen Auftrag zu {npc:2663} · {area:35}",
 	-- {item:4252} Dark Leather Shoulders
 	["{item:4252}, 75 reputation"] = "{item:4252}, 75 Ruf",
 
 	-- Step 17: Bring your writ to Short John Mithril · Gurubashi Arena, Stranglethorn Vale
 	-- {npc:14508} Short John Mithril · {area:1741} Gurubashi Arena · {zone:1434} Stranglethorn Vale
-	["Bring your writ to {npc:14508} · {area:1741}, {zone:1434}"] = "",
+	["Bring your writ to {npc:14508} · {area:1741}, {zone:1434}"] = "Bring deinen Auftrag zu {npc:14508} · {area:1741}, {zone:1434}",
 	-- {item:3388} Lesser Troll's Blood Elixir
 	["{item:3388}, 75 reputation"] = "{item:3388}, 75 Ruf",
 
 	-- Step 18: Bring your writ to Hekshi · northern Stranglethorn Vale
 	-- {npc:261961} Hekshi · {zone:1434} Stranglethorn Vale
-	["Bring your writ to {npc:261961} · northern {zone:1434}"] = "",
+	["Bring your writ to {npc:261961} · northern {zone:1434}"] = "Bring deinen Auftrag zu {npc:261961} · nördliches {zone:1434}",
 	-- {item:10048} Colorful Kilt
 	["{item:10048}, 75 reputation"] = "{item:10048}, 75 Ruf",
 
 	-- Step 19: Bring your writ to Kixxle · south of Dun Modr, Wetlands
 	-- {npc:8305} Kixxle · {area:205} Dun Modr · {zone:1437} Wetlands
-	["Bring your writ to {npc:8305} · south of {area:205}, {zone:1437}"] = "",
+	["Bring your writ to {npc:8305} · south of {area:205}, {zone:1437}"] = "Bring deinen Auftrag zu {npc:8305} · südlich von {area:205}, {zone:1437}",
 	-- {item:5996} Draught of Water Breathing
 	["{item:5996}, 75 reputation"] = "{item:5996}, 75 Ruf",
 	-- {item:3484} Green Iron Boots
@@ -133,7 +133,7 @@ return {
 
 	-- Step 20: Bring your writ to Muggol Breezebeard · south of Refuge Pointe, Arathi Highlands
 	-- {npc:257296} Muggol Breezebeard · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands
-	["Bring your writ to {npc:257296} · south of {area:320}, {zone:1417}"] = "",
+	["Bring your writ to {npc:257296} · south of {area:320}, {zone:1417}"] = "Bring deinen Auftrag zu {npc:257296} · südlich von {area:320}, {zone:1417}",
 	-- {item:3383} Elixir of Wisdom
 	["{item:3383}, 75 reputation"] = "{item:3383}, 75 Ruf",
 	-- {item:11128} Golden Rod
@@ -141,12 +141,12 @@ return {
 
 	-- Step 21: Get the Explosive Sheep for your writ
 	-- {item:4384} Explosive Sheep
-	["Get the {item:4384} for your writ"] = "",
-	["Any player's craft counts, so the Auction House works; you need not know the profession."] = "",
+	["Get the {item:4384} for your writ"] = "Besorge {item:4384} für deinen Auftrag",
+	["Any player's craft counts, so the Auction House works; you need not know the profession."] = "Das Produkt jedes Spielers zählt, also reicht das Auktionshaus; du musst den Beruf nicht beherrschen.",
 
 	-- Step 22: Bring your writ to Alyce · north-west of Refuge Pointe, Arathi Highlands
 	-- {npc:257304} Alyce · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands
-	["Bring your writ to {npc:257304} · north-west of {area:320}, {zone:1417}"] = "",
+	["Bring your writ to {npc:257304} · north-west of {area:320}, {zone:1417}"] = "Bring deinen Auftrag zu {npc:257304} · nordwestlich von {area:320}, {zone:1417}",
 	-- {item:4384} Explosive Sheep
 	["{item:4384}, 75 reputation"] = "{item:4384}, 75 Ruf",
 	-- {item:5958} Fine Leather Pants
@@ -156,11 +156,11 @@ return {
 
 	-- Step 23: Get the Practice Lock for your writ
 	-- {item:6712} Practice Lock
-	["Get the {item:6712} for your writ"] = "",
+	["Get the {item:6712} for your writ"] = "Besorge {item:6712} für deinen Auftrag",
 
 	-- Step 24: Bring your writ to Gorgrash · eastern Hillsbrad Foothills
 	-- {npc:261932} Gorgrash · {zone:1424} Hillsbrad Foothills
-	["Bring your writ to {npc:261932} · eastern {zone:1424}"] = "",
+	["Bring your writ to {npc:261932} · eastern {zone:1424}"] = "Bring deinen Auftrag zu {npc:261932} · östliches {zone:1424}",
 	-- {item:3491} Heavy Bronze Mace
 	["{item:3491}, 75 reputation"] = "{item:3491}, 75 Ruf",
 	-- {item:6712} Practice Lock
@@ -168,23 +168,23 @@ return {
 
 	-- Step 25: Bring your writ to Kris Legace · eastern Hillsbrad Foothills
 	-- {npc:3536} Kris Legace · {zone:1424} Hillsbrad Foothills
-	["Bring your writ to {npc:3536} · eastern {zone:1424}"] = "",
+	["Bring your writ to {npc:3536} · eastern {zone:1424}"] = "Bring deinen Auftrag zu {npc:3536} · östliches {zone:1424}",
 	-- {item:7358} Pilferer's Gloves
 	["{item:7358}, 75 reputation"] = "{item:7358}, 75 Ruf",
 
 	-- Step 26: Bring your writ to Webbed Mudsnout Gnoll · a spider cocoon south-east of Southshore
 	-- {npc:261928} Webbed Mudsnout Gnoll · {area:271} Southshore
-	["Bring your writ to {npc:261928} · a spider cocoon south-east of {area:271}"] = "",
+	["Bring your writ to {npc:261928} · a spider cocoon south-east of {area:271}"] = "Bring deinen Auftrag zu {npc:261928} · ein Spinnenkokon südöstlich von {area:271}",
 	-- {item:5634} Free Action Potion
 	["{item:5634}, 75 reputation"] = "{item:5634}, 75 Ruf",
 
 	-- Step 27: Get the Heavy Leather Ball for your writ
 	-- {item:18662} Heavy Leather Ball
-	["Get the {item:18662} for your writ"] = "",
+	["Get the {item:18662} for your writ"] = "Besorge {item:18662} für deinen Auftrag",
 
 	-- Step 28: Bring your writ to Sos'mol · south-west Alterac Mountains
 	-- {npc:257281} Sos'mol · {zone:1416} Alterac Mountains
-	["Bring your writ to {npc:257281} · south-west {zone:1416}"] = "",
+	["Bring your writ to {npc:257281} · south-west {zone:1416}"] = "Bring deinen Auftrag zu {npc:257281} · Südwesten von {zone:1416}",
 	-- {item:3391} Elixir of Ogre Strength
 	["{item:3391}, 75 reputation"] = "{item:3391}, 75 Ruf",
 	-- {item:18662} Heavy Leather Ball
@@ -192,8 +192,8 @@ return {
 
 	-- Step 29: Bring your writ to Alan Sneeks · south-west Alterac Mountains
 	-- {npc:257282} Alan Sneeks · {zone:1416} Alterac Mountains
-	["Bring your writ to {npc:257282} · south-west {zone:1416}"] = "",
-	["No quest mark: right-click them. Syndicate thugs roam around him."] = "",
+	["Bring your writ to {npc:257282} · south-west {zone:1416}"] = "Bring deinen Auftrag zu {npc:257282} · Südwesten von {zone:1416}",
+	["No quest mark: right-click them. Syndicate thugs roam around him."] = "Kein Questzeichen: Klick sie mit rechts an. Schläger der Syndicate streifen um ihn herum.",
 	-- {item:5540} Pearl-handled Dagger
 	["{item:5540}, 75 reputation"] = "{item:5540}, 75 Ruf",
 	-- {item:5507} Ornate Spyglass
@@ -203,29 +203,29 @@ return {
 
 	-- Step 30: Bring your writ to Bath'rah the Windwatcher · above Tarren Mill, Alterac Mountains
 	-- {npc:6176} Bath'rah the Windwatcher · {area:272} Tarren Mill · {zone:1416} Alterac Mountains
-	["Bring your writ to {npc:6176} · above {area:272}, {zone:1416}"] = "",
+	["Bring your writ to {npc:6176} · above {area:272}, {zone:1416}"] = "Bring deinen Auftrag zu {npc:6176} · oberhalb von {area:272}, {zone:1416}",
 	-- {item:4317} Phoenix Pants
 	["{item:4317}, 75 reputation"] = "{item:4317}, 75 Ruf",
 
 	-- Step 31: Get the Lesser Mana Potion for your writ
 	-- {item:3385} Lesser Mana Potion
-	["Get the {item:3385} for your writ"] = "",
+	["Get the {item:3385} for your writ"] = "Besorge {item:3385} für deinen Auftrag",
 
 	-- Step 32: Bring your writ to Ash'alari · south-west of Splintertree Post, Ashenvale
 	-- {npc:257315} Ash'alari · {area:431} Splintertree Post · {zone:1440} Ashenvale
-	["Bring your writ to {npc:257315} · south-west of {area:431}, {zone:1440}"] = "",
+	["Bring your writ to {npc:257315} · south-west of {area:431}, {zone:1440}"] = "Bring deinen Auftrag zu {npc:257315} · südwestlich von {area:431}, {zone:1440}",
 	-- {item:3385} Lesser Mana Potion
 	["{item:3385}, 75 reputation"] = "{item:3385}, 75 Ruf",
 
 	-- Step 33: Bring your writ to Murache · south of Splintertree Post, Ashenvale
 	-- {npc:257322} Murache · {area:431} Splintertree Post · {zone:1440} Ashenvale
-	["Bring your writ to {npc:257322} · south of {area:431}, {zone:1440}"] = "",
+	["Bring your writ to {npc:257322} · south of {area:431}, {zone:1440}"] = "Bring deinen Auftrag zu {npc:257322} · südlich von {area:431}, {zone:1440}",
 	-- {item:7349} Herbalist's Gloves
 	["{item:7349}, 75 reputation"] = "{item:7349}, 75 Ruf",
 
 	-- Step 34: Bring your writ to Cowardly Peon · south-east of Splintertree Post, Ashenvale
 	-- {npc:257316} Cowardly Peon · {area:431} Splintertree Post · {zone:1440} Ashenvale
-	["Bring your writ to {npc:257316} · south-east of {area:431}, {zone:1440}"] = "",
+	["Bring your writ to {npc:257316} · south-east of {area:431}, {zone:1440}"] = "Bring deinen Auftrag zu {npc:257316} · südöstlich von {area:431}, {zone:1440}",
 	-- {item:5541} Iridescent Hammer
 	["{item:5541}, 75 reputation"] = "{item:5541}, 75 Ruf",
 	-- {item:7048} Azure Silk Hood
@@ -233,23 +233,23 @@ return {
 
 	-- Step 35: Bring your writ to Grembly · north-east of Splintertree Post, Ashenvale
 	-- {npc:257317} Grembly · {area:431} Splintertree Post · {zone:1440} Ashenvale
-	["Bring your writ to {npc:257317} · north-east of {area:431}, {zone:1440}"] = "",
+	["Bring your writ to {npc:257317} · north-east of {area:431}, {zone:1440}"] = "Bring deinen Auftrag zu {npc:257317} · nordöstlich von {area:431}, {zone:1440}",
 	-- {item:4383} Moonsight Rifle
 	["{item:4383}, 75 reputation"] = "{item:4383}, 75 Ruf",
 
 	-- Step 36: Buy the Heavy Quiver for your writ
 	-- {item:7371} Heavy Quiver
-	["Buy the {item:7371} for your writ"] = "",
+	["Buy the {item:7371} for your writ"] = "Kaufe {item:7371} für deinen Auftrag",
 	-- {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1458} Undercity
-	["Vendors in {zone:1453}, {zone:1455} and the {zone:1458} sell it; leatherworkers make it; the Auction House has it."] = "",
+	["Vendors in {zone:1453}, {zone:1455} and the {zone:1458} sell it; leatherworkers make it; the Auction House has it."] = "Händler in {zone:1453}, {zone:1455} und der {zone:1458} verkaufen es; Lederer stellen es her; das Auktionshaus hat es.",
 
 	-- Step 37: Get the Heavy Quiver for your writ
 	-- {item:7371} Heavy Quiver
-	["Get the {item:7371} for your writ"] = "",
+	["Get the {item:7371} for your writ"] = "Besorge {item:7371} für deinen Auftrag",
 
 	-- Step 38: Bring your writ to Ziz Fizziks · east of Sun Rock Retreat, Stonetalon Mountains
 	-- {npc:4201} Ziz Fizziks · {area:460} Sun Rock Retreat · {zone:1442} Stonetalon Mountains
-	["Bring your writ to {npc:4201} · east of {area:460}, {zone:1442}"] = "",
+	["Bring your writ to {npc:4201} · east of {area:460}, {zone:1442}"] = "Bring deinen Auftrag zu {npc:4201} · östlich von {area:460}, {zone:1442}",
 	-- {item:3390} Elixir of Lesser Agility
 	["{item:3390}, 75 reputation"] = "{item:3390}, 75 Ruf",
 	-- {item:2865} Rough Bronze Leggings
@@ -261,112 +261,111 @@ return {
 
 	-- Step 39: Get the Elixir of Defense for your writ
 	-- {item:8951} Elixir of Defense
-	["Get the {item:8951} for your writ"] = "",
+	["Get the {item:8951} for your writ"] = "Besorge {item:8951} für deinen Auftrag",
 
 	-- Step 40: Bring your writ to Rizzle Brassbolts · Mirage Raceway, Thousand Needles
 	-- {npc:4720} Rizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
-	["Bring your writ to {npc:4720} · {area:2240}, {zone:1441}"] = "",
+	["Bring your writ to {npc:4720} · {area:2240}, {zone:1441}"] = "Bring deinen Auftrag zu {npc:4720} · {area:2240}, {zone:1441}",
 	-- {item:8951} Elixir of Defense
 	["{item:8951}, 75 reputation"] = "{item:8951}, 75 Ruf",
 
 	-- Step 41: Bring your writ to "Plucky" Johnson · Mirage Raceway, Thousand Needles
 	-- {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
-	["Bring your writ to \"Plucky\" Johnson · {area:2240}, {zone:1441}"] = "",
+	["Bring your writ to \"Plucky\" Johnson · {area:2240}, {zone:1441}"] = "Bring deinen Auftrag zu „Plucky“ Johnson · {area:2240}, {zone:1441}",
 	-- {item:3848} Big Bronze Knife
 	["{item:3848}, 75 reputation"] = "{item:3848}, 75 Ruf",
 
 	-- Step 42: Bring your writ to Razzeric · Mirage Raceway, Thousand Needles
 	-- {npc:4706} Razzeric · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
-	["Bring your writ to {npc:4706} · {area:2240}, {zone:1441}"] = "",
+	["Bring your writ to {npc:4706} · {area:2240}, {zone:1441}"] = "Bring deinen Auftrag zu {npc:4706} · {area:2240}, {zone:1441}",
 	-- {item:4380} Big Bronze Bomb
 	["{item:4380}, 75 reputation"] = "{item:4380}, 75 Ruf",
 
 	-- Step 43: Bring your writ to Goblin Pit Boss · Mirage Raceway, Thousand Needles
 	-- {npc:4496} Goblin Pit Boss · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
-	["Bring your writ to {npc:4496} · {area:2240}, {zone:1441}"] = "",
+	["Bring your writ to {npc:4496} · {area:2240}, {zone:1441}"] = "Bring deinen Auftrag zu {npc:4496} · {area:2240}, {zone:1441}",
 	-- {item:4254} Barbaric Gloves
 	["{item:4254}, 75 reputation"] = "{item:4254}, 75 Ruf",
 
 	-- Step 44: Bring your writ to Magus Tirth · Mirage Raceway, Thousand Needles
 	-- {npc:6548} Magus Tirth · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
-	["Bring your writ to {npc:6548} · {area:2240}, {zone:1441}"] = "",
+	["Bring your writ to {npc:6548} · {area:2240}, {zone:1441}"] = "Bring deinen Auftrag zu {npc:6548} · {area:2240}, {zone:1441}",
 	-- {item:6264} Greater Adept's Robe
 	["{item:6264}, 75 reputation"] = "{item:6264}, 75 Ruf",
 
 	-- Step 45: Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
 	-- {npc:2921} Lotwil Veriatus · {area:340} Kargath · {zone:1418} Badlands
-	["Bring your writ to {npc:2921} · east of {area:340}, {zone:1418}"] = "",
+	["Bring your writ to {npc:2921} · east of {area:340}, {zone:1418}"] = "Bring deinen Auftrag zu {npc:2921} · östlich von {area:340}, {zone:1418}",
 	-- {item:6050} Frost Protection Potion
 	["{item:6050}, 125 reputation"] = "{item:6050}, 125 Ruf",
 
 	-- Step 46: Reach Friendly
-	["Reach Friendly"] = "",
+	["Reach Friendly"] = "Erreiche Freundlich",
 	-- {quest:98247} Shipping Label
-	["After the {quest:98247}, about 14 Journeyman writs, 8 Expert or 5 Artisan."] = "",
+	["After the {quest:98247}, about 14 Journeyman writs, 8 Expert or 5 Artisan."] = "Nach {quest:98247} etwa 14 Journeyman-Aufträge, 8 Expert oder 5 Artisan.",
 
 	-- Step 47: Buy a Forged Delivery Receipt · Dianne Softstep, Three Corners, Redridge
 	-- {item:262902} Forged Delivery Receipt · {npc:256742} Dianne Softstep · {area:1002} Three Corners
-	["Buy a {item:262902} · {npc:256742}, {area:1002}, Redridge"] = "",
+	["Buy a {item:262902} · {npc:256742}, {area:1002}, Redridge"] = "Kaufe {item:262902} · {npc:256742}, {area:1002}, Redridge",
 	-- {item:248549} Waylaid Crate
-	["15 Merchant's Favor. It turns an empty {item:248549} into 50 reputation."] = "",
+	["15 Merchant's Favor. It turns an empty {item:248549} into 50 reputation."] = "15 Merchant's Favor. Er verwandelt eine leere {item:248549} in 50 Ruf.",
 
 	-- Step 48: Buy a Forged Delivery Receipt · Kurvelk Shadowhoof, outside the Crossroads, The Barrens
 	-- {item:262902} Forged Delivery Receipt · {npc:256672} Kurvelk Shadowhoof · {zone:1413} The Barrens
-	["Buy a {item:262902} · {npc:256672}, outside the Crossroads, {zone:1413}"] = "",
+	["Buy a {item:262902} · {npc:256672}, outside the Crossroads, {zone:1413}"] = "Kaufe {item:262902} · {npc:256672}, vor dem Crossroads, {zone:1413}",
 
 	-- Step 49: Buy a Waylaid Crate: Apprentice Textiles
 	-- {item:248549} Waylaid Crate
-	["The receipt works on any {item:248549}, so the cheapest will do."] = "",
+	["The receipt works on any {item:248549}, so the cheapest will do."] = "Die Quittung wirkt auf jede {item:248549}, also genügt die billigste.",
 
 	-- Step 50: Use the receipt on the crate
-	["Use the receipt on the crate"] = "",
+	["Use the receipt on the crate"] = "Benutze die Quittung auf die Kiste",
 	-- {item:262917} Notarized Shipping Container
-	["It makes a {item:262917}."] = "",
+	["It makes a {item:262917}."] = "Es entsteht {item:262917}.",
 
 	-- Step 51: Hand in the Notarized Shipping Container · Marcy Baker, Three Corners, Redridge
 	-- {item:262917} Notarized Shipping Container · {npc:256390} Marcy Baker · {area:1002} Three Corners
-	["Hand in the {item:262917} · {npc:256390}, {area:1002}, Redridge"] = "",
-	-- was: ["{quest:93862}: 50 reputation"] = "{quest:93862}: 50 Ruf"
-	["50 reputation."] = "",
+	["Hand in the {item:262917} · {npc:256390}, {area:1002}, Redridge"] = "Gib {item:262917} ab · {npc:256390}, {area:1002}, Redridge",
+	["50 reputation."] = "50 Ruf.",
 
 	-- Step 52: Hand in the Notarized Shipping Container · Dokimi, outside the Crossroads, The Barrens
 	-- {item:262917} Notarized Shipping Container · {npc:256386} Dokimi · {zone:1413} The Barrens
-	["Hand in the {item:262917} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "",
+	["Hand in the {item:262917} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "Gib {item:262917} ab · {npc:256386}, vor dem Crossroads, {zone:1413}",
 
 	-- Step 89: Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
-	["No quest mark: right-click them. The one Expert customer in the data."] = "",
+	["No quest mark: right-click them. The one Expert customer in the data."] = "Kein Questzeichen: Klick sie mit rechts an. Der einzige Expert-Kunde in den Daten.",
 
 	-- Step 90: Reach Honored
-	["Reach Honored"] = "",
+	["Reach Honored"] = "Erreiche Wohlwollend",
 	-- {item:262896} Forger's Quill
-	["Writs and crate returns, as before; Honored opens the {item:262896} and the last recipes."] = "",
+	["Writs and crate returns, as before; Honored opens the {item:262896} and the last recipes."] = "Aufträge und Kistenrückgaben wie zuvor; Wohlwollend schaltet {item:262896} und die letzten Rezepte frei.",
 
 	-- Step 91: Reach Revered
-	["Reach Revered"] = "",
-	["Writs and crate returns, as before."] = "",
+	["Reach Revered"] = "Erreiche Respektvoll",
+	["Writs and crate returns, as before."] = "Aufträge und Kistenrückgaben wie zuvor.",
 
 	-- Step 92: Buy the Packmule Treat · Tamelyn Aldridge, Three Corners, Redridge
 	-- {item:284664} Packmule Treat · {npc:256389} Tamelyn Aldridge · {area:1002} Three Corners
-	["Buy the {item:284664} · {npc:256389}, {area:1002}, Redridge"] = "",
-	["1,500 Merchant's Favor: the Minimule pet."] = "",
+	["Buy the {item:284664} · {npc:256389}, {area:1002}, Redridge"] = "Kaufe {item:284664} · {npc:256389}, {area:1002}, Redridge",
+	["1,500 Merchant's Favor: the Minimule pet."] = "1.500 Merchant's Favor: das Minimule-Haustier.",
 
 	-- Step 93: Buy the Packmule Treat · Gishah, outside the Crossroads, The Barrens
 	-- {item:284664} Packmule Treat · {npc:256384} Gishah · {zone:1413} The Barrens
-	["Buy the {item:284664} · {npc:256384}, outside the Crossroads, {zone:1413}"] = "",
+	["Buy the {item:284664} · {npc:256384}, outside the Crossroads, {zone:1413}"] = "Kaufe {item:284664} · {npc:256384}, vor dem Crossroads, {zone:1413}",
 
 	-- Step 94: Reach Exalted
-	["Reach Exalted"] = "",
-	["21,000 more: about 280 Journeyman writs or 420 crate returns."] = "",
+	["Reach Exalted"] = "Erreiche Ehrfürchtig",
+	["21,000 more: about 280 Journeyman writs or 420 crate returns."] = "21.000 mehr: etwa 280 Journeyman-Aufträge oder 420 Kistenrückgaben.",
 
 	-- Step 95: Buy your camp's tabard · Tamelyn Aldridge, Three Corners, Redridge
 	-- {npc:256389} Tamelyn Aldridge · {area:1002} Three Corners
-	["Buy your camp's tabard · {npc:256389}, {area:1002}, Redridge"] = "",
+	["Buy your camp's tabard · {npc:256389}, {area:1002}, Redridge"] = "Kauf den Wappenrock deines Lagers · {npc:256389}, {area:1002}, Redridge",
 	-- {npc:10636} Pack Kodo
-	["200 Merchant's Favor. The {npc:10636} (6,000) has its own guide under Collectibles."] = "",
+	["200 Merchant's Favor. The {npc:10636} (6,000) has its own guide under Collectibles."] = "200 Merchant's Favor. Der {npc:10636} (6.000) hat einen eigenen Guide unter Sammlungen.",
 
 	-- Step 96: Buy your camp's tabard · Gishah, outside the Crossroads, The Barrens
 	-- {npc:256384} Gishah · {zone:1413} The Barrens
-	["Buy your camp's tabard · {npc:256384}, outside the Crossroads, {zone:1413}"] = "",
+	["Buy your camp's tabard · {npc:256384}, outside the Crossroads, {zone:1413}"] = "Kauf den Wappenrock deines Lagers · {npc:256384}, vor dem Crossroads, {zone:1413}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A {item:7371} for the writ"] = "Ein {item:7371} für den Auftrag",

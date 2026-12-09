@@ -19,9 +19,15 @@ notes). The list, with each language's status and translators, is
   American Spanish (`esMX`, CDVolvik), French (`frFR`, Yendi).
 - **ai**: made by a machine. On that client, Options > About says so and
   links to the Discord. Spanish of Spain (`esES`), Korean (`koKR`), Brazilian
-  Portuguese (`ptBR`), Russian (`ruRU`), Chinese (`zhCN`, `zhTW`). An AI-made
-  language may name translators who reviewed part of it (`zhCN`: 山猫, the
-  Westfall guide).
+  Portuguese (`ptBR`), Russian (`ruRU`), Turkish (`trTR`, mesutaltuncu),
+  Chinese (`zhCN`, `zhTW`). An AI-made language may name translators who
+  reviewed part of it (`zhCN`: 山猫, the Westfall guide).
+
+Turkish has no game client: a player picks it with `/polestar language trTR`
+(Options > Setup > General > Language). Its folder holds the interface strings
+and the guide texts only; the game's names (quests, NPCs, places) stay the
+client's, and Polestar's windows use Fira Sans for it, as the game's Latin font
+has no ğ, ş, ı or İ.
 
 Spain's and Latin America's clients use different words for game terms
 (mazmorra, calabozo), so `esES` and `esMX` are separate files. English clients

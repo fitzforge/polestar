@@ -323,8 +323,13 @@ function O.PresetCards(opts)
 	if opts.layouts then set["ui.layout"], set["ui.skin"] = true, true end
 	return {
 		kind = "cards", label = opts.label or L["Presets"], wide = true, presets = list, watch = set,
+		-- Its layout cards switch a layout on or off ("turn off atlas": Standard), as a toggle would.
+		switch = opts.layouts and true or nil,
 		help = opts.help or L["A look in one click: it sets the settings it names and puts the others of these looks back to their defaults. Right-click goes back to the defaults."],
-		search = opts.search or "preset, presets, look, style, quick, one click, recommended",
+		-- A row with layout cards answers for them too: "atlas" and "turn off atlas" find the row
+		-- that switches between Standard and Atlas (a player could not find it, 0.4.5).
+		search = opts.search or ("preset, presets, look, style, quick, one click, recommended"
+			.. (opts.layouts and ", atlas, atlas layout, standard layout, layout, turn off atlas, classic layout, cards" or "")),
 		get = function() return O.PresetOf(presetsOf(opts)) end,
 		set = function(v) O.ApplyPreset(presetsOf(opts), v) end,
 		choices = function()

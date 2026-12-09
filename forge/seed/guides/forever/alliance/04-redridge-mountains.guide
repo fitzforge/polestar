@@ -119,6 +119,7 @@ next forever/alliance/05-duskwood
 # ---------------------------------------------------------------- Stormwind and the road
 
 step Stormwind
+  skipto three-corners when !turnedin 1075
   zone Stormwind City
   tip Train, then leave by the main gate and follow the road east through Elwynn Forest.
   tip Look to the Stars in Darkshire needs a Bronze Tube. Its vendors keep only one or two, and Herble Baubbletump in Darkshire is nearly always sold out: buy one at the Auction House in the Trade District on your way out. An engineer can make one too.
@@ -185,6 +186,7 @@ step Henze Faulk
   collect 6846 quest 1787.1 only Human -- Defias Script: Defias Rogue Wizards
 
 step Three Corners
+  label three-corners
   zone Redridge Mountains
   tip The road east through Elwynn crosses into Redridge at Three Corners, where the roads to Redridge, Duskwood and Elwynn meet: south to Duskwood first.
   goto 15.3,71.5 "Three Corners"

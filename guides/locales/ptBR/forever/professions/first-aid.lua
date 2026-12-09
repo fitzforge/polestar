@@ -9,210 +9,209 @@ return {
 	-- Step 1: Learn First Aid
 	-- {skill:129} First Aid
 	["Learn {skill:129}"] = "Aprender {skill:129}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Não requer nível de personagem.",
 
 	-- Step 2: Get 144 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 144 {item:2589}"] = "",
+	["Get 144 {item:2589}"] = "Obtenha 144 {item:2589}",
 	-- plural, as words: Linen Bandages = {item:1251} Linen Bandage · Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["For 50 Linen Bandages and 47 Heavy Linen Bandages."] = "",
+	["For 50 Linen Bandages and 47 Heavy Linen Bandages."] = "Para 50 Ataduras de Linho e 47 Ataduras de Linho Grossas.",
 
 	-- Step 3: Craft 50 Linen Bandages until 40
 	-- plural, as words: Linen Bandages = {item:1251} Linen Bandage
-	["Craft 50 Linen Bandages until 40"] = "",
+	["Craft 50 Linen Bandages until 40"] = "Produza 50 Ataduras de Linho até 40",
 
 	-- Step 4: Learn Heavy Linen Bandage
 	-- {spell:3276} Heavy Linen Bandage
-	["Learn {spell:3276}"] = "",
+	["Learn {spell:3276}"] = "Aprenda {spell:3276}",
 
 	-- Step 5: Craft 47 Heavy Linen Bandages until 75
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["Craft 47 Heavy Linen Bandages until 75"] = "",
+	["Craft 47 Heavy Linen Bandages until 75"] = "Produza 47 Ataduras de Linho Grossas até 75",
 
 	-- Step 6: Get 26 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 26 {item:2589}"] = "",
+	["Get 26 {item:2589}"] = "Obtenha 26 {item:2589}",
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["For 13 Heavy Linen Bandages."] = "",
+	["For 13 Heavy Linen Bandages."] = "Para 13 Ataduras de Linho Grossas.",
 
 	-- Step 7: Train Journeyman First Aid
 	-- {skill:129} First Aid
-	-- was: ["Journeyman {skill:129}"] = "{skill:129} (Profissional)"
-	["Train Journeyman {skill:129}"] = "",
+	["Train Journeyman {skill:129}"] = "Treine {skill:129} (Profissional)",
 
 	-- Step 8: Learn Heavy Linen Bandage
-	["Taught at 40, earlier in the guide."] = "",
+	["Taught at 40, earlier in the guide."] = "Ensinada no 40, antes neste guia.",
 
 	-- Step 9: Craft 13 Heavy Linen Bandages until 80
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["Craft 13 Heavy Linen Bandages until 80"] = "",
+	["Craft 13 Heavy Linen Bandages until 80"] = "Produza 13 Ataduras de Linho Grossas até 80",
 
 	-- Step 10: Get 154 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 154 {item:2592}"] = "",
+	["Get 154 {item:2592}"] = "Obtenha 154 {item:2592}",
 	-- plural, as words: Wool Bandages = {spell:3277} Wool Bandage · Heavy Wool Bandages = {spell:3278} Heavy Wool Bandage
-	["For 52 Wool Bandages and 51 Heavy Wool Bandages."] = "",
+	["For 52 Wool Bandages and 51 Heavy Wool Bandages."] = "Para 52 Ataduras de Lã e 51 Ataduras de Lã Grossas.",
 
 	-- Step 11: Learn Wool Bandage
 	-- {spell:3277} Wool Bandage
-	["Learn {spell:3277}"] = "",
+	["Learn {spell:3277}"] = "Aprenda {spell:3277}",
 
 	-- Step 12: Craft 52 Wool Bandages until 115
 	-- plural, as words: Wool Bandages = {spell:3277} Wool Bandage
-	["Craft 52 Wool Bandages until 115"] = "",
+	["Craft 52 Wool Bandages until 115"] = "Produza 52 Ataduras de Lã até 115",
 
 	-- Step 13: Learn Heavy Wool Bandage
 	-- {spell:3278} Heavy Wool Bandage
-	["Learn {spell:3278}"] = "",
+	["Learn {spell:3278}"] = "Aprenda {spell:3278}",
 
 	-- Step 14: Craft 51 Heavy Wool Bandages until 150
 	-- plural, as words: Heavy Wool Bandages = {spell:3278} Heavy Wool Bandage
-	["Craft 51 Heavy Wool Bandages until 150"] = "",
+	["Craft 51 Heavy Wool Bandages until 150"] = "Produza 51 Ataduras de Lã Grossas até 150",
 
 	-- Step 15: Get 132 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 132 {item:4306}"] = "",
+	["Get 132 {item:4306}"] = "Obtenha 132 {item:4306}",
 	-- plural, as words: Silk Bandages = {item:6450} Silk Bandage · Heavy Silk Bandages = {item:6451} Heavy Silk Bandage
-	["For 44 Silk Bandages and 44 Heavy Silk Bandages."] = "",
+	["For 44 Silk Bandages and 44 Heavy Silk Bandages."] = "Para 44 Ataduras de Seda e 44 Ataduras de Seda Grossas.",
 
 	-- Step 16: Learn Silk Bandage
 	-- {spell:7928} Silk Bandage
-	["Learn {spell:7928}"] = "",
-	["The trainers teach it, not the book's seller."] = "",
+	["Learn {spell:7928}"] = "Aprenda {spell:7928}",
+	["The trainers teach it, not the book's seller."] = "Os instrutores a ensinam, não o vendedor do livro.",
 
 	-- Step 17: Buy Expert First Aid - Under Wraps · Deneb Walker
 	-- {item:16084} Expert First Aid - Under Wraps · {npc:2805} Deneb Walker
-	["Buy {item:16084} · {npc:2805}"] = "",
+	["Buy {item:16084} · {npc:2805}"] = "Compre {item:16084} · {npc:2805}",
 
 	-- Step 18: Buy Expert First Aid - Under Wraps · Balai Lok'Wein
 	-- {item:16084} Expert First Aid - Under Wraps · {npc:13476} Balai Lok'Wein
-	["Buy {item:16084} · {npc:13476}"] = "",
+	["Buy {item:16084} · {npc:13476}"] = "Compre {item:16084} · {npc:13476}",
 
 	-- Step 19: Read Expert First Aid - Under Wraps
 	-- {item:16084} Expert First Aid - Under Wraps
-	["Read {item:16084}"] = "",
+	["Read {item:16084}"] = "Leia {item:16084}",
 	-- {skill:129} First Aid
-	["It teaches Expert {skill:129} from your bags."] = "",
+	["It teaches Expert {skill:129} from your bags."] = "Ensina {skill:129} (Perito) direto da sua bolsa.",
 
 	-- Step 20: Buy Manual: Heavy Silk Bandage · Deneb Walker
 	-- {item:16112} Manual: Heavy Silk Bandage · {npc:2805} Deneb Walker
-	["Buy {item:16112} · {npc:2805}"] = "",
+	["Buy {item:16112} · {npc:2805}"] = "Compre {item:16112} · {npc:2805}",
 
 	-- Step 21: Buy Manual: Heavy Silk Bandage · Balai Lok'Wein
 	-- {item:16112} Manual: Heavy Silk Bandage · {npc:13476} Balai Lok'Wein
-	["Buy {item:16112} · {npc:13476}"] = "",
+	["Buy {item:16112} · {npc:13476}"] = "Compre {item:16112} · {npc:13476}",
 
 	-- Step 22: Buy Manual: Mageweave Bandage · Deneb Walker
 	-- {item:16113} Manual: Mageweave Bandage · {npc:2805} Deneb Walker
-	["Buy {item:16113} · {npc:2805}"] = "",
+	["Buy {item:16113} · {npc:2805}"] = "Compre {item:16113} · {npc:2805}",
 
 	-- Step 23: Buy Manual: Mageweave Bandage · Balai Lok'Wein
 	-- {item:16113} Manual: Mageweave Bandage · {npc:13476} Balai Lok'Wein
-	["Buy {item:16113} · {npc:13476}"] = "",
+	["Buy {item:16113} · {npc:13476}"] = "Compre {item:16113} · {npc:13476}",
 
 	-- Step 24: Craft 44 Silk Bandages until 180
 	-- plural, as words: Silk Bandages = {item:6450} Silk Bandage
-	["Craft 44 Silk Bandages until 180"] = "",
+	["Craft 44 Silk Bandages until 180"] = "Produza 44 Ataduras de Seda até 180",
 
 	-- Step 25: Use Manual: Heavy Silk Bandage
 	-- {item:16112} Manual: Heavy Silk Bandage
-	["Use {item:16112}"] = "",
+	["Use {item:16112}"] = "Use {item:16112}",
 	-- {item:6451} Heavy Silk Bandage
-	["It teaches {item:6451}."] = "",
+	["It teaches {item:6451}."] = "Ensina {item:6451}.",
 
 	-- Step 26: Craft 44 Heavy Silk Bandages until 210
 	-- plural, as words: Heavy Silk Bandages = {item:6451} Heavy Silk Bandage
-	["Craft 44 Heavy Silk Bandages until 210"] = "",
+	["Craft 44 Heavy Silk Bandages until 210"] = "Produza 44 Ataduras de Seda Grossas até 210",
 
 	-- Step 27: Get 19 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 19 {item:4338}"] = "",
+	["Get 19 {item:4338}"] = "Obtenha 19 {item:4338}",
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["For 19 Mageweave Bandages."] = "",
+	["For 19 Mageweave Bandages."] = "Para 19 Ataduras de Magitrama.",
 
-	-- Step 28: Use Manual: Mageweave Bandage
+	-- Step 30: Use Manual: Mageweave Bandage
 	-- {item:16113} Manual: Mageweave Bandage
-	["Use {item:16113}"] = "",
+	["Use {item:16113}"] = "Use {item:16113}",
 	-- {item:8544} Mageweave Bandage
-	["It teaches {item:8544}."] = "",
+	["It teaches {item:8544}."] = "Ensina {item:8544}.",
 
-	-- Step 29: Craft 19 Mageweave Bandages until 225
+	-- Step 31: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["Craft 19 Mageweave Bandages until 225"] = "",
+	["Craft 19 Mageweave Bandages until 225"] = "Produza 19 Ataduras de Magitrama até 225",
 
-	-- Step 30: Get 86 Mageweave Cloth
+	-- Step 32: Get 86 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 86 {item:4338}"] = "",
-	["For the crafts to 260."] = "",
+	["Get 86 {item:4338}"] = "Obtenha 86 {item:4338}",
+	["For the crafts to 260."] = "Para as produções até 260.",
 
-	-- Step 31: Reach level 35
-	["Reach level 35"] = "",
+	-- Step 33: Reach level 35
+	["Reach level 35"] = "Alcance o nível 35",
 	-- {quest:6622} Triage
-	["{quest:6622} asks for level 35."] = "",
+	["{quest:6622} asks for level 35."] = "{quest:6622} exige nível 35.",
 
-	-- Step 32: Accept Triage
+	-- Step 34: Accept Triage
 	-- {quest:6624} Triage
-	["Accept {quest:6624}"] = "",
+	["Accept {quest:6624}"] = "Aceite {quest:6624}",
 
-	-- Step 33: Complete Triage
+	-- Step 35: Complete Triage
 	-- {quest:6624} Triage
-	["Complete {quest:6624}"] = "",
-	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "",
+	["Complete {quest:6624}"] = "Conclua {quest:6624}",
+	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "Use as ataduras dele, não as suas: salvar 15 vence, 6 mortes falham.",
 
-	-- Step 34: Hand in Triage
+	-- Step 36: Hand in Triage
 	-- {quest:6624} Triage
-	["Hand in {quest:6624}"] = "",
+	["Hand in {quest:6624}"] = "Entregue {quest:6624}",
 	-- {skill:129} First Aid
-	["It teaches Artisan {skill:129}."] = "",
+	["It teaches Artisan {skill:129}."] = "Ensina {skill:129} (Artífice).",
 
-	-- Step 35: Accept Triage
+	-- Step 37: Accept Triage
 	-- {quest:6622} Triage
-	["Accept {quest:6622}"] = "",
+	["Accept {quest:6622}"] = "Aceite {quest:6622}",
 
-	-- Step 36: Complete Triage
+	-- Step 38: Complete Triage
 	-- {quest:6622} Triage
-	["Complete {quest:6622}"] = "",
+	["Complete {quest:6622}"] = "Conclua {quest:6622}",
 
-	-- Step 37: Hand in Triage
+	-- Step 39: Hand in Triage
 	-- {quest:6622} Triage
-	["Hand in {quest:6622}"] = "",
+	["Hand in {quest:6622}"] = "Entregue {quest:6622}",
 
-	-- Step 38: Use Manual: Mageweave Bandage
-	["Taught at 210, earlier in the guide."] = "",
+	-- Step 42: Use Manual: Mageweave Bandage
+	["Taught at 210, earlier in the guide."] = "Ensinada no 210, antes neste guia.",
 
-	-- Step 39: Craft 26 Mageweave Bandages until 240
+	-- Step 43: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["Craft 26 Mageweave Bandages until 240"] = "",
-	["The doctor teaches the next ones at 240, 260 and 290."] = "",
+	["Craft 26 Mageweave Bandages until 240"] = "Produza 26 Ataduras de Magitrama até 240",
+	["The doctor teaches the next ones at 240, 260 and 290."] = "O médico ensina as próximas no 240, 260 e 290.",
 
-	-- Step 40: Learn Heavy Mageweave Bandage
+	-- Step 44: Learn Heavy Mageweave Bandage
 	-- {spell:10841} Heavy Mageweave Bandage
-	["Learn {spell:10841}"] = "",
+	["Learn {spell:10841}"] = "Aprenda {spell:10841}",
 
-	-- Step 41: Craft 30 Heavy Mageweave Bandages until 260
+	-- Step 45: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
-	["Craft 30 Heavy Mageweave Bandages until 260"] = "",
+	["Craft 30 Heavy Mageweave Bandages until 260"] = "Produza 30 Ataduras de Magitrama Grossas até 260",
 
-	-- Step 42: Get 71 Runecloths
+	-- Step 46: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 71 Runecloths"] = "",
-	["For the crafts to 300."] = "",
+	["Get 71 Runecloths"] = "Obtenha 71 Panos de Runa",
+	["For the crafts to 300."] = "Para as produções até 300.",
 
-	-- Step 43: Learn Runecloth Bandage
+	-- Step 47: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage
-	["Learn {spell:18629}"] = "",
+	["Learn {spell:18629}"] = "Aprenda {spell:18629}",
 
-	-- Step 44: Craft 47 Runecloth Bandages until 290
+	-- Step 48: Craft 47 Runecloth Bandages until 290
 	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage
-	["Craft 47 Runecloth Bandages until 290"] = "",
+	["Craft 47 Runecloth Bandages until 290"] = "Produza 47 Ataduras de Pano de Runa até 290",
 
-	-- Step 45: Learn Heavy Runecloth Bandage
+	-- Step 49: Learn Heavy Runecloth Bandage
 	-- {spell:18630} Heavy Runecloth Bandage
-	["Learn {spell:18630}"] = "",
+	["Learn {spell:18630}"] = "Aprenda {spell:18630}",
 
-	-- Step 46: Craft 12 Heavy Runecloth Bandages until 300
+	-- Step 50: Craft 12 Heavy Runecloth Bandages until 300
 	-- plural, as words: Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
-	["Craft 12 Heavy Runecloth Bandages until 300"] = "",
+	["Craft 12 Heavy Runecloth Bandages until 300"] = "Produza 12 Ataduras de Pano de Runa Grossas até 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:129} trainer of your faction teaches Apprentice {skill:129} (any character level, 1s); the arrow picks the nearest. Forever teaches {item:118} with it: {item:2447}, {item:2678} and an {item:3371}, orange to 55. With {skill:182} it can replace the Linen Bandages below."] = "Qualquer instrutor de {skill:129} da sua facção ensina {skill:129} Aprendiz (qualquer nível de personagem, 1s); a seta escolhe o mais próximo. O Forever ensina {item:118} junto: {item:2447}, {item:2678} e uma {item:3371}, laranja até 55. Com {skill:182}, pode substituir as Bandagens de Linho abaixo.",

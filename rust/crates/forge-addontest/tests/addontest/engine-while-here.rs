@@ -567,6 +567,26 @@ fn nothing_appears_or_goes_by_distance_during_a_fight() {
 	assert_eq!(out, vec![json!("none"), json!("2:1 Kill Kobold Vermin, 2 more 50"), json!("2:1 Kill Kobold Vermin, 2 more 50"), json!("none")]);
 }
 
+// Fitz's 0.4.5 RC3 probe: after a fight, the build of the candidates it held back and the arrival poll's measure of
+// them ran in one frame, the slowest of a kill and its loot. A poll that comes before the held build's own turn
+// builds and measures nothing; the next poll measures, and the line shows then.
+#[test]
+fn after_a_fight_the_held_back_build_and_the_poll_s_measure_never_share_a_frame() {
+	let out = run(r#"
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		w.moveTo(1429, 47.6, 37.6)
+		w.progress(7, 1, 9); flush()
+		emit(here())                       -- in reach, but fighting
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")  -- the build waits a moment (Own.HERE_AFTER_FIGHT)
+		local c, x, y = Polestar.Compat.GetPlayerWorldPosition()
+		E.WhileHereTick(c, x, y); emit(here())
+		E.WhileHereTick(c, x, y); emit(here())
+	"#);
+	assert_eq!(out, vec![json!("none"), json!("none"), json!("2:1 Kill Kobold Vermin, 1 more 50")]);
+}
+
 // Fitz: a dismiss mutes the objective, not for the whole zone. Staying there it never comes back, nor within 80 yd of
 // that spot however long. Once the player has been 100 yd from it (HERE_DISMISS_AWAY) and two minutes have passed,
 // it comes back in reach anywhere, the very spot it was dismissed at too (the spores grow at one pool).
@@ -1434,6 +1454,8 @@ Polestar.RegisterGuide({
 			{ t = "accept", quest = 642, title = "The Princess Trapped", object = 138492, map = 1429, x = 47.5, y = 45 },
 		} },
 		{ title = "Back to Krusk", goals = { { t = "turnin", quest = 533, title = "Infiltration", npc = 2229, map = 1429, x = 70, y = 70 } } },
+		-- The guide goes on past Krusk: his hand-in done ahead is no end (Own.endReached).
+		{ title = "On", goals = { { t = "goto", map = 1429, x = 20, y = 20 } } },
 	},
 })
 "#;
@@ -1850,10 +1872,10 @@ fn the_step_key_targets_a_line_s_mobs_after_the_live_step_s_own_1316() {
 		.join("\n"),
 		..Default::default()
 	});
-	let wolves = "/cleartarget [nocombat][dead]\n/targetexact Young Wolf\n/cleartarget [dead]";
-	assert_eq!(out[0], json!([true, "", wolves]));
-	assert_eq!(out[1], json!(["2:1:50", format!("{wolves}\n/targetexact [noexists] Kobold Vermin\n/cleartarget [dead]")]));
-	assert_eq!(out[2], wolves);
+	let wolves = "/cleartarget [nocombat][dead]\n/targetexact Young Wolf\n/targetexact [noharm] Young Wolf";
+	assert_eq!(out[0], json!([true, "", format!("{wolves}\n/cleartarget [dead][noharm]")]));
+	assert_eq!(out[1], json!(["2:1:50", format!("{wolves}\n/targetexact [dead][noharm] Kobold Vermin\n/cleartarget [dead][noharm]")]));
+	assert_eq!(out[2], out[0][2]);
 }
 
 // One objective on several steps (Fitz, 0.3.6, the Barrens: "Collect Intact Raptor Horn 0/5" three times, from steps
@@ -2647,6 +2669,58 @@ Polestar.RegisterGuide({
 	let after = out[1].as_str().unwrap().to_string();
 	assert!(!after.contains("1:2:"), "the candles go once their quest is skipped: {after}");
 	assert!(after.contains("1:1:work"), "{after}");
+}
+
+// Three quests that each want the same item (Vulture Gizzard for the three Blasted Lands bloodmage quests, #3549) are
+// one line, "Collect X", with the supply they all draw on: the bags count once against every payment (#2939), so
+// three lines of the same item with the same count was one thing said three times.
+#[test]
+fn quests_that_collect_the_same_item_are_one_line_with_the_supply_they_share_3549() {
+	let guide = r#"
+Polestar.RegisterGuide({
+	id = "test/shared-supply", pack = "test", title = "Shared", minLevel = 1, maxLevel = 10,
+	steps = {
+		{ title = "Far", goals = { { t = "kill", target = "Spider", npc = 42, count = 1, quest = 52, oi = 1, map = 1429, x = 20.0, y = 60.0 } } },
+		{ title = "Beasts", goals = {
+			{ t = "collect", item = 8396, itemName = "Vulture Gizzard", count = 2, quest = 11, oi = 1, map = 1429, x = 47.6, y = 35.1 },
+			{ t = "collect", item = 8396, itemName = "Vulture Gizzard", count = 2, quest = 12, oi = 1, map = 1429, x = 47.6, y = 35.1 },
+			{ t = "collect", item = 8396, itemName = "Vulture Gizzard", count = 10, quest = 13, oi = 1, map = 1429, x = 47.6, y = 35.1 },
+			{ t = "collect", item = 8392, itemName = "Blasted Boar Lung", count = 3, quest = 11, oi = 2, map = 1429, x = 47.6, y = 35.1 },
+		} },
+		{ title = "Hand in", goals = {
+			{ t = "turnin", quest = 11, title = "One", npc = 240, map = 1429, x = 10, y = 10 },
+			{ t = "turnin", quest = 12, title = "Two", npc = 240, map = 1429, x = 10, y = 10 },
+			{ t = "turnin", quest = 13, title = "Three", npc = 240, map = 1429, x = 10, y = 10 },
+		} },
+	},
+})
+"#;
+	let out = run_guide(
+		guide,
+		"test/shared-supply",
+		r#"
+		-- Every line shown: "step:index text".
+		function shown()
+			local out = {}
+			for _, v in ipairs(E.GetWhileHereList()) do out[#out + 1] = v.step .. ":" .. v.index .. " " .. v.hereText end
+			return table.concat(out, " | ")
+		end
+		w.onQuest(11, { { type = "item", required = 2, fulfilled = 0 }, { type = "item", required = 3, fulfilled = 0 } }, "One")
+		w.onQuest(12, { { type = "item", required = 2, fulfilled = 0 } }, "Two")
+		w.onQuest(13, { { type = "item", required = 10, fulfilled = 0 } }, "Three")
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		at(47.6, 35.1)
+		emit(shown())
+		w.addItem(8396, 5); stub.fire("BAG_UPDATE"); flush(); at(47.6, 35.2)
+		emit(shown())
+		E.SkipQuest(12, true); flush(); at(47.6, 35.1)
+		emit(shown())"#,
+	);
+	// 2:1 stands for the three payments; 2:4 is another item and keeps its own line.
+	let lung = "2:4 Collect Blasted Boar Lung, 3 more";
+	assert_eq!(out[0], json!(format!("2:1 Collect Vulture Gizzard, 14 more | {lung}")), "one line for the three payments, drawn on the combined supply");
+	assert_eq!(out[1], json!(format!("2:1 Collect Vulture Gizzard, 9 more | {lung}")), "five in the bags: nine more");
+	assert_eq!(out[2], json!(format!("2:1 Collect Vulture Gizzard, 7 more | {lung}")), "a skipped quest no longer wants its share");
 }
 
 // #4816 (gidi_ on 4.3.1, Discord): a Horde paladin at Mount Hyjal's Elderwild got "While you're here" lines for what
