@@ -172,8 +172,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.RegionsActive() return active.n > 0 end
 
 	-- Lays region a out `width` wide; one the layout places itself (guidePlace by
-	-- its id) takes no room. On the pill bar (GF.PillBare) a region in the card stands on a pill of its own, as the
-	-- goals do. -> its height in the card (0: none)
+	-- its id) takes no room. -> its height in the card (0: none)
 	local function measure(a, width, m)
 		local f = a.frame
 		local h = a.def.layout(f, a.model, width, m) or 0
@@ -193,27 +192,35 @@ ns.UI.GuideFrame.Part(function(GF)
 				ns.Theme.Repaint(own)
 			end
 		end
-		GF.Pill(f, not hosted and GF.PillBare(), false)
 		if hosted then return 0 end
 		f:ClearAllPoints()
 		return h
 	end
-	-- The room between two pills on the pill bar (GF.PILL_GAP), none else.
-	local function gap() return GF.PillBare() and GF.PILL_GAP or 0 end
+
+	-- Whether a region shown stands in the card (not one the layout hosts).
+	function GF.RegionsInCard()
+		for i = 1, active.n do
+			local f = active[i].frame
+			if f:IsShown() and not f.psHosted then return true end
+		end
+		return false
+	end
 
 	-- Lays the regions before the step's own rows out in the card from y down,
-	-- `width` wide (GF.Layout's layoutCard). -> y under the last region
+	-- `width` wide (GF.Layout's layoutCard); in from the right by the star's room (GF.RegionInset). -> y under the
+	-- last region
 	function GF.LayoutRegions(width, y, top)
 		local m = mode()
+		local inset = GF.RegionInset()
 		top = top and true or nil
 		for i = 1, active.n do
 			local a = active[i]
 			if not a.after and a.top == top then
-				local h = measure(a, width, m)
+				local h = measure(a, width - inset, m)
 				if h > 0 then
 					a.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
-					a.frame:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
-					y = y + h + gap()
+					a.frame:SetPoint("TOPRIGHT", card, "TOPRIGHT", -inset, -y)
+					y = y + h
 				end
 			end
 		end
@@ -225,15 +232,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- their heights (the card's height without the goals area). -> y
 	function GF.LayoutRegionsAfter(width, y, below)
 		local m = mode()
+		local inset = GF.RegionInset()
 		local off = 0
 		for i = 1, active.n do
 			local a = active[i]
 			if a.after then
-				local h = measure(a, width, m)
+				local h = measure(a, width - inset, m)
 				if h > 0 then
-					off = off + gap()
 					a.frame:SetPoint("TOPLEFT", below, "BOTTOMLEFT", 0, -off)
-					a.frame:SetPoint("TOPRIGHT", below, "BOTTOMRIGHT", 0, -off)
+					a.frame:SetPoint("TOPRIGHT", below, "BOTTOMRIGHT", -inset, -off)
 					off = off + h
 				end
 			end

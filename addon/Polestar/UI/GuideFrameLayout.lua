@@ -78,18 +78,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		return table.concat(fold, "\n"), n
 	end
 
-	-- Super compact on a step with a goal row of its own: the menu button (Polestar's star) inside the first goal's
-	-- row at its right edge, on its middle; the tick box and the row's other buttons left of it, one glyph gap
-	-- (MINI_GAP) between each. A step whose goals a guide kind's region draws (a profession's "Get Salt") keeps
-	-- the star right of the card (miniRoom), clear of the region's skill line.
+	-- Super compact: the menu button (Polestar's star) in the card. On a step with a goal row of its own, inside the
+	-- first goal's row at its right edge, on its middle; the tick box and the row's other buttons left of it, one
+	-- glyph gap (MINI_GAP) between each. On a step whose goals a guide kind's region draws (a profession's skill
+	-- line and "Get Salt"), at the card's right edge on its middle, the regions in from the right (GF.RegionInset).
 	local MINI_BTN = 24
 	GF.MINI_GAP = 8
-	function GF.StarInRow()
-		if not (GF.Minimal() and GF.State() == "steps") then return false end
+	function GF.StarInRow() return GF.Minimal() and GF.State() == "steps" end
+	-- The room from a row's right edge to the star glyph's left and a gap after it.
+	local function starRoom()
+		return PAD - 3 + MINI_BTN - (MINI_BTN - GF.mini.Menu.Icon:GetWidth()) / 2 + GF.MINI_GAP
+	end
+	-- The room the regions leave at the card's right for the star, past their count column's edge (measureRow:
+	-- PAD - 4): on a step with no goal row.
+	function GF.RegionInset()
+		if not GF.StarInRow() then return 0 end
 		for i = 1, area.n do
-			if not area.items[i].psLine then return true end
+			if not area.items[i].psLine then return 0 end
 		end
-		return false
+		return starRoom() - (PAD - 4)
 	end
 
 	-- Measure and place the card's parts; the goals area's own height is left
@@ -167,8 +174,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The guide kind's regions (UI/GuideFrameRegions.lua) where the header sits.
 		y = GF.LayoutRegions(width, y)
-		-- The pill bar (UI/GuideFramePill.lua): a step with no goals shows its header, on a pill with the gear.
-		local pill = GF.PillOn()
+		-- The pill bar (UI/GuideFramePill.lua): a step with no goals shows its header, on a pill with the gear. A
+		-- step with a guide kind's region in the card (a profession's skill line) is one pill, the card's (Layout),
+		-- its rows on none.
+		GF.cardPill = GF.PillOn() and GF.RegionsInCard()
+		local pill = GF.PillOn() and not GF.cardPill
 		if person:IsShown() then
 			local nameW = cw - ICON - 10 - (GF.StarInRow() and (4 + MINI_BTN + 6) or 0)
 			person.Name:SetWidth(nameW)
@@ -209,7 +219,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- compact: the first goal keeps the room from its right edge to its tick box (the star's glyph and a gap) for
 		-- the menu button (placeMini).
 		local starAt
-		local starRoom = GF.StarInRow() and (PAD - 3 + MINI_BTN - (MINI_BTN - GF.mini.Menu.Icon:GetWidth()) / 2 + GF.MINI_GAP)
+		local starRoom = GF.StarInRow() and starRoom()
 		for i = 1, area.n do
 			local f = area.items[i]
 			local h
@@ -305,9 +315,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The guide kind's regions after the step's own rows (GF.REGIONS' "step").
 		y = GF.LayoutRegionsAfter(width, y, below)
-		-- Its room under the last row: none in super compact, where the rows are the bar (their own 4px over
-		-- the text and 6px under it are its padding).
-		return y + ((GF.Minimal() and area.n > 0) and 0 or 6)
+		-- Its room under the last row: none in super compact, where the rows (or a guide kind's regions) are the bar
+		-- (their own 4px over the text and 6px under it are its padding).
+		return y + ((GF.Minimal() and (area.n > 0 or GF.RegionsInCard())) and 0 or 6)
 	end
 
 	-- "Then: <next step's person>": a long name wraps to a second line, the
@@ -737,12 +747,20 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function placeMini()
 		local m = GF.mini
 		m.Menu:ClearAllPoints()
-		local starRow = card:IsShown() and GF.StarInRow() and GF.starRow
+		local starRow = card:IsShown() and area.n > 0 and GF.starRow
 		if starRow then
 			-- At the first goal's right edge, on its middle, the tick box left of it (measureRow).
 			m.Menu:SetPoint("RIGHT", starRow, "RIGHT", -(PAD - 3), 0)
+		elseif card:IsShown() and GF.StarInRow() then
+			-- A step with no goal rows: in the step header, by its glyph; else at the card's right edge on its middle,
+			-- right of the regions (GF.RegionInset).
+			if person:IsShown() then
+				local _, _, _, _, iconY = person.Icon:GetPoint(1)
+				m.Menu:SetPoint("RIGHT", person, "TOPRIGHT", -(PAD - 3), (iconY or 0) - person.Icon:GetHeight() / 2)
+			else
+				m.Menu:SetPoint("RIGHT", card, "RIGHT", -(PAD - 3), 0)
+			end
 		elseif card:IsShown() then
-			-- Right of the card, at its top (miniRoom's room).
 			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
 		else
 			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -6, -6)
@@ -975,6 +993,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		placeBars(showFoot, dock)
 		GF.PlaceGrip()
 		if mini then placeMini() end
+		GF.Pill(card, GF.cardPill and GF.PillBare() and card:IsShown() or false, false)
 		band:SetHeight(stripH + NAV_H)
 		local x0, x1, y0, y1 = Theme.BandCoords(width - 2, stripH + NAV_H, 30)
 		if barsBottom() then y0, y1 = y1, y0 end

@@ -272,6 +272,26 @@ ns.UI.GuideFrame.Part(function(GF)
 		return min(full, max(40, room)), 0
 	end
 
+	-- The skill line's numbers: the current one larger ("title" over "label"); in super compact both as the goal
+	-- rows' count column ("goal" at the goal size, as "0/43" under it), "Not learned yet" in the label's.
+	local function numberFont(fs, role, k)
+		if fs.psRole ~= role then
+			fs.psRole = role
+			Theme.Font(fs, role)
+		end
+		Theme.SetFontScale(fs, k)
+	end
+	local function numberFonts(r)
+		local small = GF.Minimal()
+		local k = small and GF.Num("goalSize") or 1
+		numberFont(r.Value, small and "goal" or "title", k)
+		local frac = small and (r.Max:GetText() or ""):find("^/")
+		numberFont(r.Max, frac and "goal" or "label", frac and k or 1)
+	end
+	-- The numbers' right edge, and the value's lift over the smaller cap: in super compact the goal rows' count
+	-- column's edge (measureRow, PAD - 4), one font.
+	local function numRight() return GF.Minimal() and PAD - 4 or PAD end
+	local function valueLift() return GF.Minimal() and 0 or 1 end
 	-- A slim line of a paired guide's skill, as the single guide's line: its glyph, name, bar, rank / max.
 	local function pairRow(parent)
 		local r = CreateFrame("Frame", nil, parent)
@@ -304,6 +324,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- rounded up) beside bars of BAR_MIN or more; where the line is too short for both, the bars give way.
 		local full, maxW, valW, notW, learned = 0, 0, 0, 0, false
 		for i, r in ipairs(f.PairRows) do
+			numberFonts(r)
 			full = max(full, ceil(r.Name:GetUnboundedStringWidth()))
 			if m.pair[i].learned ~= false then
 				learned = true
@@ -327,9 +348,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Name:SetPoint("LEFT", r, "LEFT", textX, 0)
 			r.Name:SetWidth(nameW)
 			r.Max:ClearAllPoints()
-			r.Max:SetPoint("RIGHT", r, "RIGHT", -PAD, -1)
+			r.Max:SetPoint("RIGHT", r, "RIGHT", -numRight(), -1)
 			r.Value:ClearAllPoints()
-			r.Value:SetPoint("RIGHT", r.Max, "LEFT", 0, 1)
+			r.Value:SetPoint("RIGHT", r.Max, "LEFT", 0, valueLift())
 			local bx = textX + nameW + 10
 			local bw = width - PAD - maxW - valW - 3 - 10 - bx
 			r.Bar:ClearAllPoints()
@@ -423,6 +444,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.Max:ClearAllPoints()
 			f.Rank:ClearAllPoints()
 			f.Bar:ClearAllPoints()
+			numberFonts(f)
 			local maxW = f.Max:GetStringWidth()
 			local valW = f.Value:GetStringWidth()
 			local rankW = (f.Rank:GetText() or "") ~= "" and f.Rank:GetStringWidth() + 6 or 0
@@ -433,8 +455,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				local h = 26
 				f.Glyph:SetPoint("LEFT", f, "TOPLEFT", x, -h / 2)
 				f.Name:SetPoint("LEFT", f, "TOPLEFT", textX, -h / 2)
-				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -PAD, -h / 2 - 1)
-				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, 1)
+				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -numRight(), -h / 2 - 1)
+				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, valueLift())
 				-- The name and the bar share what the numbers leave (a gap of 10 after each).
 				local shared = width - PAD - maxW - valW - 3 - 10 - textX - 10
 				local nameW, bw = nameAndBar(f.Name, shared, shared + 12)
