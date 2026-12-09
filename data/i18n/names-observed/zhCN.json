@@ -1100,6 +1100,10 @@
 		{"token": "quest:99215", "name": "史诗坐骑", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "45e4deb9d4c3fc4c247525d805ea9ee6194742d769afbf83e4ed18bb586c467d", "ref": 5672},
 		{"token": "quest:99216", "name": "史诗坐骑", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "45e4deb9d4c3fc4c247525d805ea9ee6194742d769afbf83e4ed18bb586c467d", "ref": 5672},
 		{"token": "quest:99217", "name": "史诗坐骑", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "45e4deb9d4c3fc4c247525d805ea9ee6194742d769afbf83e4ed18bb586c467d", "ref": 5672},
-		{"token": "quest:99218", "name": "史诗坐骑", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "45e4deb9d4c3fc4c247525d805ea9ee6194742d769afbf83e4ed18bb586c467d", "ref": 5672}
+		{"token": "quest:99218", "name": "史诗坐骑", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "45e4deb9d4c3fc4c247525d805ea9ee6194742d769afbf83e4ed18bb586c467d", "ref": 5672},
+		{"token": "npc:2756", "name": "格伦德·德罗克达", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "b6aad02dee2bc989af75abf4e1561bcae958dcea8d95dc4a25278d8981572b79", "ref": 5679},
+		{"token": "npc:236867", "name": "雷加斯窃魂者", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "b6aad02dee2bc989af75abf4e1561bcae958dcea8d95dc4a25278d8981572b79", "ref": 5679},
+		{"token": "npc:236874", "name": "雷加斯地狱使者", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "b6aad02dee2bc989af75abf4e1561bcae958dcea8d95dc4a25278d8981572b79", "ref": 5679},
+		{"token": "npc:236876", "name": "雷加斯黑卫士", "source": "client-wdb", "build": "1.60.1.71309", "sha256": "b6aad02dee2bc989af75abf4e1561bcae958dcea8d95dc4a25278d8981572b79", "ref": 5679}
 	]
 }

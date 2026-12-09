@@ -495,11 +495,11 @@ return {
 
 	-- Step 111: OOX-22/FE Distress Beacon
 	-- {zone:1444} Feralas
-	["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest."] = "仅当你有求救信标时：{zone:1444}的任何野兽、豺狼人或食人魔都可能掉落它，大约每杀一百只掉一个；使用它开始任务。",
+	["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest."] = "先拿到 OOX-22/FE定位器。{zone:1444}的野兽、豺狼人和食人魔都有可能掉落，大约击杀 100 只掉 1 个。使用定位器接取任务。",
 
 	-- Step 112: Homing Robot OOX-22/FE
 	-- {area:1105} Feral Scar Vale · {area:1108} Forgotten Coast · {area:35} Booty Bay
-	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "机器人在{area:1105}北侧的一个小山洞里，就在废墟西北不远。护送它到{area:1108}的码头；途中会有雪人和猩猩伏击你。它的奖励在{area:35}，留到之后再去领取。\n小心：护送过程中会出现三次伏击，机器人每次都会提前警告你。第一次是3只雪人，就在机器人离开山洞、爬向道路之后。第二次是3只猩猩，在沿悬崖延伸的小路上。第三次是大约4个豺狼人，其中一个是施法者，在路线转向码头的地方。",
+	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "机器人在{area:1105}北侧的小洞里，就在废墟西北方。护送它前往{area:1108}的码头，路上会遇到雪人和猩猩伏击。之后经过{area:35}时再去领取奖励。\n小心，护送途中有三次伏击，机器人每次都会提前提醒。第一次是在它出洞爬向大路时，出现 3 只雪人。第二次是在沿悬崖的小路上，出现 3 只猩猩。第三次是在拐向码头的岔路口，出现约 4 只豺狼人，其中一只会施法。",
 
 	-- Step 113: Camp Mojache
 	-- {zone:1444} Feralas
