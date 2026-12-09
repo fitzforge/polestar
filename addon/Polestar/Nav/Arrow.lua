@@ -90,7 +90,7 @@ local SPRITE = DIAL * 1.5
 
 ns.RegisterDefaults("nav", {
 	arrowStyle = "skin",
-	-- The arrow's theme (Settings > Arrow > Look > Theme): a skin and a
+	-- The arrow's theme (Settings > Arrow > Dedicated theme): a skin and a
 	-- scheme of its own (a skin id, a scheme id), "" the windows'.
 	arrowTheme = "",
 	arrowScheme = "",

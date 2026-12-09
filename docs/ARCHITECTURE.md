@@ -4390,7 +4390,7 @@ with the saved skin (`Theme/SkinApi.lua`, `wantSaved`).
 Region construction is `Arrow.BuildDial(parent)`; the paint functions take a
 dial, so the page's preview builds sandbox dials and paints them through
 `Arrow.PaintDial` / `Arrow.PulseDial` with no target, sampling or Nav hook,
-each in its look's theme (`lk.theme`, `lk.scheme`: the Theme section's cards
+each in its look's theme (`lk.theme`, `lk.scheme`: the Dedicated theme tab's cards
 set their own; a profile's card its arrow theme, else its windows' skin).
 
 **The game's looks** (Theme/Looks/GameSkins.lua, with the core since 0.4.3) draw Polestar in the client's art,

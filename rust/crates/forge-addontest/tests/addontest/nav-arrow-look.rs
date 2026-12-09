@@ -297,8 +297,8 @@ fn the_preview_paints_its_own_dials_with_the_arrows_code_never_the_live_arrow_an
 	assert_eq!(out.get("thin"), None, "no one-row sections");
 	assert_eq!(
 		out["sections"],
-		json!(["Look/Arrow [nav.arrow]", "Look/Theme", "Look/Arrival", "Look/Visibility", "Text/Text"]),
-		"the arrow, its theme, its arrival and when it shows, then its text in one card"
+		json!(["Look/Arrow [nav.arrow]", "Look/Arrival", "Look/Visibility", "Text/Text", "Dedicated theme/Theme"]),
+		"the arrow, its arrival and when it shows, its text in one card, then its own theme"
 	);
 	let keys = out["keys"].as_str().unwrap();
 	for k in [
