@@ -316,13 +316,13 @@ return {
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:259962} Fimbo Greasemitz
 	-- was: ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "Baja de las colinas hacia el sureste hasta {area:16727}, el puerto goblin de la costa. {npc:255897} tiene un puesto en el extremo oeste de los muelles, {npc:259962} cocina junto a la posada y {npc:259961} trabaja en el muelle norte."
 	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "",
-	-- {object:628948} WANTED! (no name in this language: may be words) · {npc:260235} Trapclaw
+	-- {object:628948} WANTED! · {npc:260235} Trapclaw
 	["The {object:628948} poster by the inn: {npc:260235}"] = "El cartel de {object:628948} junto a la posada: {npc:260235}",
 
 	-- Step 67: WANTED: Old Rot-Chum
 	-- {npc:257001} Old Rot-Chum
 	["{npc:257001} is an elite (level 42) on the south shore: grouping up is advised."] = "{npc:257001} es un élite (nivel 42) en la costa sur: se recomienda ir en grupo.",
-	-- {object:628948} WANTED! (no name in this language: may be words)
+	-- {object:628948} WANTED!
 	["The {object:628948} poster by the inn"] = "El cartel de {object:628948} junto a la posada",
 
 	-- Step 68: The north pier
