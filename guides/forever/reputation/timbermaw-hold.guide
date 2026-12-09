@@ -41,7 +41,8 @@ why Safe passage through the tunnels, agility enchants and furbolg recipes; the 
 # The Blackmaw part (Ursolan, Azshara; Gorn One Eye in the tunnel): order, places and XP from players'
 # recordings of the two characters who did it just past Neutral; every character below Neutral met the
 # Blackmaw hostile. The leveling routes pass Azshara before any Timbermaw quest (Neutral is out of reach
-# there), so the block lives here, behind the Neutral goal.
+# there), so the block lives here, behind the Neutral goal. Its last quest, Blackmaw Counter-Offensive
+# (Prince Halanox, a level 55 elite), is a group choice like the other elite quests (#4883).
 # INGAME: Formula: Enchant Shield - Law of Nature and Plans: Stormcarver and
 # Bagh Nakh need Revered with the Timbermaw in the Forever client, but no
 # vendor in Forever's data sells them. In-game check: Meilosh's list at Revered.
@@ -69,8 +70,8 @@ step Nafien
   accept 8461
 
 step Felpaw Village
-  tip The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw gives 15 until Exalted.
-  level 55
+  tip The northern Deadwood camp just south of the tunnel, its Deadwood Avengers up to level 55. They drop feathers about half the time: the best feather spot. Chieftain Bloodmaw (up to level 56) gives 15 until Exalted. At 53 pull them one at a time.
+  level 53
   kill 7156 quest 8461.1
   kill 7157 quest 8461.2
   kill 7158 quest 8461.3
@@ -88,21 +89,8 @@ step Salfa
   turnin 8465
   accept 8464
 
-step Winterfall Village
-  tip Winterfall Village lies in the east of Winterspring, just past Everlook. Keep every Winterfall Spirit Beads you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
-  level 58
-  kill 7439 quest 8464.1
-  kill 7440 quest 8464.2
-  kill 7438 quest 8464.3
-  kill 10199 optional                 -- Grizzle Snowpaw, rare
-  kill 10738 optional                 -- High Chief Winterfall, elite
-
-step Back to Salfa
-  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
-  turnin 8464
-
 step Unfriendly to Neutral
-  tip Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers and beads.
+  tip Unfriendly to Neutral is 3,000: about 570 more kills after these quests (Winterfall Activity's 150 comes later, at 58). Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers and beads.
   level 53
   collect 21377 x5 nearest optional   -- Deadwood Headdress Feathers: keep them
   collect 21383 x5 nearest optional   -- Winterfall Spirit Beads: keep them
@@ -259,7 +247,8 @@ step Ursolan
 step Mosshoof Coursers
   when onquest 86812
   zone Azshara
-  tip The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of Ursolan: bring one low, then use the Satyrweed Tincture on it. Three times.
+  tip The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of Ursolan, and the Satyrweed Tincture works on one brought low, three times.
+  use 235509 quest 86812.1 @48.7,18.4
   complete 86812 @48.7,18.4
 
 step Elder Bramblesnap
@@ -303,7 +292,44 @@ step Gorn One Eye
   when onquest 87346
   zone Felwood
   turnin 87346
-  note His next task, Blackmaw Counter-Offensive, sends you back to Azshara against Prince Halanox, a level 55 elite: bring a friend.
+
+step Blackmaw Counter-Offensive
+  when group 86814
+  when turnedin 87346
+  zone Felwood
+  tip Gorn One Eye's next task sends you back to Azshara against Prince Halanox, a level 55 elite: grouping up is advised.
+  accept 86814                        -- Gorn One Eye
+
+step Prince Halanox
+  when group 86814
+  when onquest 86814
+  zone Azshara
+  level 55
+  tip Prince Halanox is elite (level 55) and waits in the Legashi Stronghold, east of Ursolan: grouping up is advised.
+  use 235518 quest 86814.1 @66.58,18.6  -- Timbermaw War Banner: where players' recordings saw the objective done
+  kill 235892 quest 86814.1           -- Prince Halanox
+
+step Gatekeeper Rageroar
+  when group 86814
+  when onquest 86814
+  zone Azshara
+  tip Back west to Ursolan. Gatekeeper Rageroar takes the victory and then offers Blackmaw Reclamation, the Blackmaw Hold dungeon quest.
+  turnin 86814
+
+step Winterfall Village
+  zone Winterspring
+  tip Winterfall Village lies in the east of Winterspring, just past Everlook. Keep every Winterfall Spirit Beads you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
+  level 58
+  kill 7439 quest 8464.1
+  kill 7440 quest 8464.2
+  kill 7438 quest 8464.3
+  kill 10199 optional                 -- Grizzle Snowpaw, rare
+  kill 10738 optional                 -- High Chief Winterfall, elite
+
+step Back to Salfa
+  zone Winterspring
+  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
+  turnin 8464
 
 step Neutral to Friendly
   tip Neutral to Friendly is 3,000: 600 kills. Keep all feathers and beads.
@@ -359,13 +385,14 @@ step Revered to Exalted
 step The Root of All Evil
   when group 8481
   zone Felwood
-  tip At Exalted, Gorn One Eye, in the tunnel by Meilosh, gives The Root of All Evil: plant his Demon Summoning Torch in the mouth of High Chief Winterfall's cave and defeat the demon Xandivious (level 62, elite: bring a group). The reward is Defender of the Timbermaw, a trinket that calls a Timbermaw ally, and 200 reputation.
+  tip At Exalted, Gorn One Eye, in the tunnel by Meilosh, gives The Root of All Evil: his Demon Summoning Torch, planted in the mouth of High Chief Winterfall's cave, calls the demon Xandivious (level 62, elite, a group's fight). The reward is Defender of the Timbermaw, a trinket that calls a Timbermaw ally, and 200 reputation.
   accept 8481
 
 step Xandivious
   when onquest 8481
   zone Winterspring
-  tip Winterfall Village, the cave at the back. Clear the furbolgs around the mouth first, plant the torch, kill Xandivious and loot the Essence from his Demon Bag.
+  tip Winterfall Village, the cave at the back, with furbolgs around its mouth. The torch planted there calls Xandivious, and the Essence is in his Demon Bag.
+  use 21144 quest 8481.1 @69.8,38.2
   collect 21145 quest 8481.1 group 5 @69.8,38.2 -- Essence of Xandivious
   kill 15623 optional group 5 @69.8,38.2 -- Xandivious, 25 reputation
 

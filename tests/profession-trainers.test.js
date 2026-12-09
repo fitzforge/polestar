@@ -32,8 +32,12 @@ const GUIDES = path.join(__dirname, '..', 'addon', 'Polestar_Guides', 'Guides.lu
 // The Artisan trainers who also teach Expert (Rogvar, Kylanna Windwhisper,
 // Brikk Keencraft, Buzzek Bracketswing, Drakk Stonehand, Hahrana Ironhide,
 // Daryl Stack, Timothy Worthington) train from 200: Expert is not theirs.
+// Master Mycologist Shurome (Emerald Sanctuary, Felwood) is Forever's new
+// Artisan Alchemy trainer for both factions: not in that world DB copy, but in
+// the reference data's rank trainers, and players' recordings meet him
+// friendly there (62 people).
 const FOREVER = {
-	Alchemy: { 3: [4160, 4611], 4: [1386, 7948] },
+	Alchemy: { 3: [4160, 4611], 4: [1386, 7948, 259585] },
 	Blacksmithing: { 3: [3355, 4258], 4: [2836] },
 	Enchanting: { 3: [11072, 11074] },
 	Engineering: { 3: [5174, 11017], 4: [8736] },
@@ -74,8 +78,9 @@ function goals() {
 		if (!parts[i].includes('forever/professions/')) continue;
 		const block = shelfSource(parts[i + 1]);
 		const recs = block.match(/local candidateRecords = \{\n([\s\S]*?)\n\t\t\}\n/);
-		const records = recs ? [...recs[1].matchAll(/^\t\t\t\{ npc = (\d+)/gm)].map((m) => Number(m[1])) : [];
-		const ids = (text) => [...text.matchAll(/candidateRecords\[(\d+)\]|\{ npc = (\d+)/g)].map((m) => (m[1] ? records[Number(m[1]) - 1] : Number(m[2])));
+		// A record is a trainer ({ npc = ... }) or a gathering spot ({ map = ... }, a Get step's loop); a spot counts in the numbering and is no trainer.
+		const records = recs ? [...recs[1].matchAll(/^\t\t\t\{ (?:npc = (\d+))?/gm)].map((m) => (m[1] ? Number(m[1]) : null)) : [];
+		const ids = (text) => [...text.matchAll(/candidateRecords\[(\d+)\]|\{ npc = (\d+)/g)].map((m) => (m[1] ? records[Number(m[1]) - 1] : Number(m[2]))).filter((n) => n !== null);
 		const lists = block.match(/local candidateLists = \{\n([\s\S]*?)\n\t\t\}\n/);
 		const shared = lists ? lists[1].split('\n').map(ids) : [];
 		const npcsOf = (cands, what) => {
@@ -87,8 +92,16 @@ function goals() {
 		for (const m of block.matchAll(/t = "train", skill = "([^"]+)", skillLine = \d+, rank = (\d), rankMax = \d+, candidates = (.*)$/gm)) {
 			train.push({ skill: m[1], rank: Number(m[2]), npcs: npcsOf(m[3], `${m[1]} rank ${m[2]}`) });
 		}
-		for (const m of block.matchAll(/t = "learn", spell = (\d+), spellName = "[^"]*", skillLine = (\d+), candidates = (.*)$/gm)) {
+		// A rank of few trainers is pinned to one of them per side, with the bracket's learns (one visit per
+		// bracket): its trainers are the pinned goals' together.
+		for (const m of block.matchAll(/t = "train", npc = (\d+), npcName = "[^"]*", skill = "([^"]+)", skillLine = \d+, rank = (\d)/gm)) {
+			train.push({ skill: m[2], rank: Number(m[3]), npcs: [Number(m[1])] });
+		}
+		for (const m of block.matchAll(/t = "learn", spell = (\d+), spellName = "[^"]*",(?: makes = \d+,)? skillLine = (\d+), candidates = (.*)$/gm)) {
 			learn.push({ spell: Number(m[1]), line: Number(m[2]), npcs: npcsOf(m[3], `learn ${m[1]}`) });
+		}
+		for (const m of block.matchAll(/t = "learn", spell = (\d+), spellName = "[^"]*", npc = (\d+), npcName = "[^"]*",(?: makes = \d+,)? skillLine = (\d+)/gm)) {
+			learn.push({ spell: Number(m[1]), line: Number(m[3]), npcs: [Number(m[2])] });
 		}
 	}
 	return { train, learn };
@@ -96,7 +109,7 @@ function goals() {
 
 function trainSteps() {
 	const out = {};
-	for (const g of goals().train) (out[g.skill] ??= {})[g.rank] = g.npcs;
+	for (const g of goals().train) (out[g.skill] ??= {})[g.rank] = [...new Set([...((out[g.skill] || {})[g.rank] || []), ...g.npcs])].sort((a, b) => a - b);
 	return out;
 }
 
@@ -128,13 +141,37 @@ test("Oli's report (#1708): no train step points at a trainer who doesn't train 
 	assert.ok(!journeyman.includes(4611), 'Journeyman Alchemy: not Doctor Herbert Halsey');
 });
 
-test("Hotline's report (#1498) and #1708's learns: Linen Belt is not Josephine Lister's, Minor Mana Potion not Doctor Herbert Halsey's", () => {
+test("Hotline's report (#1498) and #1708's learns: Linen Belt is not Josephine Lister's, Elixir of Minor Fortitude not Doctor Herbert Halsey's", () => {
 	const { learn } = goals();
 	const of = (spell) => learn.filter((g) => g.spell === spell);
 	assert.ok(of(8776).length, 'the tailoring guide learns Linen Belt');
 	for (const g of of(8776)) assert.ok(!g.npcs.includes(4578), `Linen Belt: ${g.npcs}`);
-	assert.ok(of(2331).length, 'the alchemy guide learns Minor Mana Potion');
-	for (const g of of(2331)) assert.ok(!g.npcs.includes(4611), `Minor Mana Potion: ${g.npcs}`);
+	// Minor Mana Potion left the route in 0.4.4: Elixir of Minor Fortitude is the Journeyman recipe learned at 75.
+	assert.ok(of(2334).length, 'the alchemy guide learns Elixir of Minor Fortitude');
+	for (const g of of(2334)) assert.ok(!g.npcs.includes(4611), `Elixir of Minor Fortitude: ${g.npcs}`);
+});
+
+// brodrigz's (#4392) and Kira's (#4731) reports: Learn Barbaric Shoulders took the nearest Leatherworking trainer
+// (Fimble Finespindle, Simon Tanner), who teach only up to Journeyman; the recipe is the Expert trainers'.
+test("brodrigz's and Kira's reports (#4392, #4731): Barbaric Shoulders is learned only from Telonis and Una", () => {
+	const of = goals().learn.filter((g) => g.spell === 7151);
+	assert.ok(of.length, 'the leatherworking guides learn Barbaric Shoulders');
+	for (const g of of) assert.deepEqual(g.npcs.filter((npc) => npc !== 3007 && npc !== 4212), [], 'only Una and Telonis, not Fimble Finespindle (5127) or Simon Tanner (5564)');
+	assert.deepEqual([...new Set(of.flatMap((g) => g.npcs))].sort((a, b) => a - b), [3007, 4212], 'both sides have their trainer');
+});
+
+// cjtylr's report (#4563): the Artisan Leatherworking step put Drakk Stonehand on Hillsbrad's map, at its edge; he
+// stands in Aerie Peak, on the Hinterlands' map (1425), where the arrow and the map pin have to show him.
+test("cjtylr's report (#4563): Artisan Leatherworking at Drakk Stonehand is placed on the Hinterlands' map", () => {
+	const lua = fs.readFileSync(GUIDES, 'utf8');
+	const parts = lua.split(/^(-- Source: .*)$/m);
+	const maps = [];
+	for (let i = 1; i < parts.length; i += 2) {
+		if (!parts[i].includes('forever/professions/')) continue;
+		for (const m of shelfSource(parts[i + 1]).matchAll(/t = "train", npc = 11097, npcName = "[^"]*", skill = "Leatherworking", [^\n]*?\bmap = (\d+)/g)) maps.push(Number(m[1]));
+	}
+	assert.ok(maps.length, 'a leatherworking guide trains Artisan at Drakk Stonehand');
+	for (const map of maps) assert.equal(map, 1425, 'the Hinterlands, not Hillsbrad Foothills (1424)');
 });
 
 // Pyzx's report (#1956): at Blacksmithing 205 the guide sent him to Saru Steelfury for Heavy Mithril Breastplate,
@@ -146,24 +183,28 @@ test("Pyzx's report (#1956): recipes only the Artisan trainers teach are learned
 	const dir = path.join(__dirname, '..', 'guides', 'forever', 'professions');
 	const learns = (file, spell) => fs.readFileSync(path.join(dir, file), 'utf8').split('\n').filter((l) => new RegExp(`^\\s*learn ${spell}\\b`).test(l));
 	for (const [file, spell, npcs, what] of [
-		['blacksmithing.guide', 9959, [2836], 'Heavy Mithril Breastplate: Brikk Keencraft'],
+		// Heavy Mithril Breastplate left the route in 0.4.4 (Steel Plate Helm and Heavy Mithril Boots carry 200-225);
+		// the boots are on the same Artisan-only list.
+		['blacksmithing.guide', 9968, [2836], 'Heavy Mithril Boots: Brikk Keencraft'],
 		['leatherworking.guide', 10548, [11097, 11098], 'Nightscape Pants: Drakk Stonehand, Hahrana Ironhide'],
-		['tailoring.guide', 12072, [11052, 2399], 'Black Mageweave Headband: Timothy Worthington, Daryl Stack'],
+		// The route's Tailoring 200-205 is Black Mageweave Shoulders (the Headband left it in 0.4.4), on the same list.
+		['tailoring.guide', 12074, [11052, 2399], 'Black Mageweave Shoulders: Timothy Worthington, Daryl Stack'],
 	]) {
 		const lines = learns(file, spell);
 		assert.ok(lines.length, `${what}: learned in ${file}`);
 		for (const l of lines) {
-			const m = l.match(/\bnpc (\d+)/);
-			assert.ok(m && npcs.includes(Number(m[1])), `${what}: ${l.trim()}`);
+			const m = l.match(/\bnpc ([\d,]+)/);
+			assert.ok(m && m[1].split(',').every((id) => npcs.includes(Number(id))), `${what}: ${l.trim()}`);
 		}
 	}
 });
 
-test('the Artisan Blacksmithing visit learns Brikk’s recipes from him for both factions (#3136)', () => {
+test('from Artisan Blacksmithing on, every trainer recipe is learned from Brikk Keencraft, for both factions (#3136)', () => {
 	const guide = fs.readFileSync(path.join(__dirname, '..', 'guides', 'forever', 'professions', 'blacksmithing.guide'), 'utf8');
-	const visit = guide.split('\nstep Artisan Blacksmithing\n')[1].split('\nstep ')[0];
-	for (const spell of [16639, 16640, 9968, 10001]) {
-		const learns = visit.split('\n').filter((line) => new RegExp(`^\\s*learn ${spell}\\b`).test(line));
-		assert.deepEqual(learns, ['Alliance', 'Horde'].map((side) => `  learn ${spell} npc 2836 only ${side}`));
-	}
+	const artisan = guide.split('\nstep Train Artisan Blacksmithing\n')[1];
+	// The Dense stone of 225-235 too: Brikk teaches it, Bengus does not. Plans from the Auction House or Derotain's
+	// quests are learned from the bags (no npc).
+	const learns = artisan.split('\n').filter((line) => /^ {2}learn \d+ npc /.test(line));
+	assert.ok(learns.some((line) => /^ {2}learn 1664[01] /.test(line)), `a Dense stone recipe after the Artisan visit: ${learns.join(' | ')}`);
+	for (const line of learns) assert.match(line, /^ {2}learn \d+ npc 2836$/, 'every trainer learn there is Brikk\'s, for both factions (he serves both)');
 });

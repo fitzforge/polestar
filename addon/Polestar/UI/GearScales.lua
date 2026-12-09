@@ -99,6 +99,7 @@ local STAT_LABEL = {
 	defense = L["Defense skill"], dodge = L["Dodge (%)"], parry = L["Parry (%)"], block = L["Block (%)"],
 	blockValue = L["Block value"],
 	haste = L["Haste (%)"], expertise = L["Expertise (%)"], armorPen = L["Armor penetration (%)"],
+	spellPen = L["Spell penetration"],
 }
 
 local function nameOf(key) return STAT_LABEL[key] or gear().Pawn.NameOf(key) end
@@ -283,37 +284,37 @@ local function newRow(parent)
 	row.Lines = {}
 	row.Add = W.Button(row, L["Add a stat"], nil, { ghost = true, height = 24 })
 	row.Reset = W.Button(row, L["Reset to imported"], nil, { ghost = true, height = 24 })
-	row.Add:SetScript("OnClick", function(self) addMenu(row, self) end)
-	row.Reset:SetScript("OnClick", function() gear().Scales.Reset(row.psClass, row.psId) end)
+	row.Add:SetScript("OnClick", ns.Hook("click GearScales row.Add", function(self) addMenu(row, self) end))
+	row.Reset:SetScript("OnClick", ns.Hook("click GearScales row.Reset", function() gear().Scales.Reset(row.psClass, row.psId) end))
 	row.Body = W.Text(row, "small", "textDim")
 	row.Body:SetJustifyH("LEFT")
 	row.Body:SetWordWrap(true)
-	row.Use:SetScript("OnClick", function()
+	row.Use:SetScript("OnClick", ns.Hook("click GearScales row.Use", function()
 		local key = "gear.spec." .. row.psClass
 		if row.psActive then ns.Set(key, nil) else ns.Set(key, "custom:" .. row.psId) end
-	end)
-	row.Rename:SetScript("OnClick", function()
+	end))
+	row.Rename:SetScript("OnClick", ns.Hook("click GearScales row.Rename", function()
 		renaming = { class = row.psClass, id = row.psId, name = row.Title:GetText() }
 		setStatus("")
 		setMode("rename")
 		F.Name:SetText(row.Title:GetText())
 		F.Name:SetFocus()
 		F.Name:HighlightText()
-	end)
-	row.Export:SetScript("OnClick", function()
+	end))
+	row.Export:SetScript("OnClick", ns.Hook("click GearScales row.Export", function()
 		local text = gear().Scales.Export(row.psClass, row.psId)
 		if text and UI.ShowCopy then
 			UI.ShowCopy(row.Title:GetText(), text, { hint = L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then paste it into Pawn's import box or share it."] })
 		end
-	end)
+	end))
 	row.Delete.psSetText = W.SetButtonText
 	W.Confirm(row.Delete, L["Delete"], function()
 		gear().Scales.Delete(row.psClass, row.psId)
 	end)
-	row.Details:SetScript("OnClick", function()
+	row.Details:SetScript("OnClick", ns.Hook("click GearScales row.Details", function()
 		expanded[row.psId] = not expanded[row.psId] or nil
 		relist()
-	end)
+	end))
 	return row
 end
 
@@ -547,10 +548,10 @@ local function build()
 		saveSize()
 	end)
 	F.Grip = grip
-	F:SetScript("OnSizeChanged", function(self, w)
+	F:SetScript("OnSizeChanged", ns.Hook("size GearScales F", function(self, w)
 		if w then F.Band:SetTexCoord(Theme.BandCoords(w - 2, HEAD_H)) end
 		relist()
-	end)
+	end))
 
 	F:SetScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
 	ns.CloseOnEscape("PolestarScales")

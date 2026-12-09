@@ -457,6 +457,47 @@ fn publish_takes_public_corrections_and_never_the_private_overlay() {
 }
 
 #[test]
+fn a_corrected_reputation_reward_replaces_the_sniffed_one() {
+	// The sniffed TDB row says 250 reputation for quests 2 and 5; players' recorded hand-ins of quest 2
+	// showed 100, and a public correction says so. Quest 2 publishes the correction's 100 (KB mode, where
+	// the other corrections come from the KB); quest 5, uncorrected, keeps the TDB's 250. A correction
+	// whose sources name no independent check changes nothing.
+	let (base, out, _) = publish_opts("rep-fix", "", |o| {
+		let base = o.out.parent().unwrap().to_path_buf();
+		let tdb = base.join("world.sqlite");
+		rusqlite::Connection::open(&tdb)
+			.unwrap()
+			.execute_batch(
+				"create table quest_template(ID integer, VerifiedBuild integer, RewardFactionID1 integer, RewardFactionOverride1 integer);
+				create table quest_template_addon(ID integer, SpecialFlags integer, PrevQuestID integer, BreadcrumbForQuestId integer);
+				create table quest_classic_money(ID integer, RewardMoney integer);
+				create table disables(entry integer, sourceType integer);
+				create table creature_template(entry integer, faction integer, Classification integer, VerifiedBuild integer);
+				create table gameobject_template(entry integer, name text, type integer, VerifiedBuild integer);
+				insert into quest_template values (2, 70888, 909, 25000), (5, 70888, 909, 25000), (1, 70888, 909, 25000);",
+			)
+			.unwrap();
+		o.tdb = Some(tdb);
+		let corrections = base.join("corrections.json");
+		std::fs::write(
+			&corrections,
+			r#"{ "quests": {
+				"2": { "set": { "rewards": { "items": [], "choices": [], "money": null, "rep": [{ "faction": 909, "count": 100 }] } },
+					"source": { "kind": "recording", "ref": "hand-ins" }, "note": "Recorded hand-ins give 100." },
+				"1": { "set": { "rewards": { "items": [], "choices": [], "money": null, "rep": [{ "faction": 909, "count": 100 }] } },
+					"source": { "kind": "web", "ref": "a web page" }, "note": "No independent check." } } }"#,
+		)
+		.unwrap();
+		o.corrections = corrections;
+	});
+	let rep = |q: i64| -> Vec<i64> { rows(&out, "quest_reward").iter().filter(|r| r["quest"] == q && r["kind"] == "rep" && r["id"] == 909).map(|r| r["count"].as_i64().unwrap()).collect() };
+	assert_eq!(rep(2), [100], "the corrected row wins over the sniffed 250");
+	assert_eq!(rep(5), [250], "an uncorrected quest keeps the sniffed row");
+	assert_eq!(rep(1), [250], "a correction without an independent check changes nothing");
+	let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
 fn publish_check_catches_planted_findings() {
 	let (base, out, side) = publish_once("check");
 	let opts = check::CheckOptions { provenance: Some(side.clone()), evidence: None, corrections: None };

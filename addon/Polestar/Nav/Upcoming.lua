@@ -31,11 +31,11 @@ Nav.upcoming = Upcoming
 
 local LAYER = "nav.upcoming"
 local UPCOMING_DEFAULT = 5
--- Drawn over the guide's own pins (Nav/Layers.lua: the step's goals 10, spawn
--- spots 15-20, While you're here 40), so a later step's number is never
--- covered by the pin of the same place (#3197); under the travel route's
--- stops (50) and the arrow's target (100).
-local PRIORITY = 45
+-- Drawn over every other pin (Nav/Layers.lua: the step's goals 10, spawn
+-- spots 15-20, While you're here 40, the travel route's stops 50, the
+-- arrow's target 100), so a later step's number is never covered by the pin
+-- of the same place (#3197), the target's included (#4127).
+local PRIORITY = 110
 local SIZE = 15
 local NEAR = 0.6         -- map percent: places this close share a pin
 local FADE_TO = 0.35     -- the last step's alpha
@@ -221,7 +221,8 @@ local function onQuestLog()
 		Upcoming.Refresh()
 	end)
 end
-for _, ev in ipairs({ "QUEST_TURNED_IN", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_LOG_UPDATE" }) do ns.RegisterEvent(ev, onQuestLog) end
+ns.On("QUEST_LOG_REFRESH", onQuestLog)
+for _, ev in ipairs({ "QUEST_TURNED_IN", "QUEST_ACCEPTED", "QUEST_REMOVED" }) do ns.RegisterEvent(ev, onQuestLog) end
 ns.On("SETTING_CHANGED", function(path)
 	if Upcoming.KEYS[path] or path == "nav" or path == "ui" or path == "" then soon() end
 	if path == "pause.map" or path == "pause" then soon() end

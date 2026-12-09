@@ -333,6 +333,7 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Summary, String> {
 		data: &data,
 		drops: drops.as_ref().unwrap_or(&data),
 		corrections: if kb.is_none() { corrections.as_ref() } else { None },
+		reward_corrections: corrections.as_ref(),
 		notes: quest_notes.as_ref(),
 		evidence: evidence.as_ref(),
 	};

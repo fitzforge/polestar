@@ -6,8 +6,20 @@ folder Warrior
 levels 58-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, Battlegear of Heroism, Battlegear of Valor, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
-reward text Battlegear of Heroism: your class's Dungeon Set 2, eight pieces, each traded for its Battlegear of Valor piece
+reward item 226869 226860
+reward item 226867 226858
+reward item 226872 226862
+reward item 226865 226863
+reward item 226870 226861
+reward item 226866 226864
+reward item 226868 226859
+reward item 226871 226857
 why The level 60 upgrade of your Battlegear of Valor: a long chain, most of it dungeon runs for a group.
+
+# Reward: the eight pieces, helm to boots, one line per slot. Each line holds the slot's two cuts in the
+# order Anthion's Parting Words offers them (Immoveable, Unstoppable): each hand-in gives the cut you pick.
+# Ids: items.json, the set pieces Deliana and Mokvar sell, grouped by cut as the hand-ins' reward bags
+# hold them; each piece's slot from the client's Item table.
 
 # The Dungeon Set 2 chain, Forever's copies for this class on each side (data/forever quests.json with
 # forever-db/corrections): An Earnest Proposition, A Supernatural Device (8922/8923), The Ectoplasmic
@@ -28,7 +40,7 @@ why The level 60 upgrade of your Battlegear of Valor: a long chain, most of it d
 step Deliana
   only Alliance
   zone Ironforge
-  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, a summoned Duke in Silithus, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Deliana stands in the High Seat, King Magni's throne room.
+  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, Executor Asharell in the Burning Steppes, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Deliana stands in the High Seat, King Magni's throne room.
   note Before you start, gather what can be bought or crafted, so you never ride back for it: a Delicate Arcanite Converter (engineers make it), 4 Greater Eternal Essence, 10 Stonescale Oil (alchemists make it), a stack of Goblin Rocket Fuel, 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a Flask of Supreme Power. Gold: 20, then 40, then 40 for the Fel Elemental Rod, and about 120-133 for the Hallowed Brazier, which needs Honored with the Argent Dawn.
   note Your eight Battlegear of Valor pieces are handed in along the way (bracers first, then belt and gloves, then boots, legs and shoulders, then helm and chest): bank spares, a hand-in takes the one in your bags. Where a hand-in offers a choice of pieces, each is cut for a different spec: take the one you play.
   level 59
@@ -37,7 +49,7 @@ step Deliana
 step Mokvar
   only Horde
   zone Orgrimmar
-  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, a summoned Duke in Silithus, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Mokvar stands in Grommash Hold, in the Valley of Wisdom.
+  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, Executor Asharell in the Burning Steppes, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Mokvar stands in Grommash Hold, in the Valley of Wisdom.
   note Before you start, gather what can be bought or crafted, so you never ride back for it: a Delicate Arcanite Converter (engineers make it), 4 Greater Eternal Essence, 10 Stonescale Oil (alchemists make it), a stack of Goblin Rocket Fuel, 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a Flask of Supreme Power. Gold: 20, then 40, then 40 for the Fel Elemental Rod, and about 120-133 for the Hallowed Brazier, which needs Honored with the Argent Dawn.
   note Your eight Battlegear of Valor pieces are handed in along the way (bracers first, then belt and gloves, then boots, legs and shoulders, then helm and chest): bank spares, a hand-in takes the one in your bags. Where a hand-in offers a choice of pieces, each is cut for a different spec: take the one you play.
   level 59
@@ -101,21 +113,24 @@ step Mux Manascrambler: the Distiller
 
 step Scorched Ectoplasm
   zone Silithus
-  tip The Tortured Druids and Sentinels haunt Southwind Village in Silithus (level 55-57, not elite; silithid can join when they die). Place the Ectoplasmic Distiller among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again.
+  tip Tortured Druids and Sentinels (level 55-57, not elite) haunt Southwind Village, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes.
   level 59
+  use 21946 quest 8924.1 @62.8,53.2 map 1451
   collect 21937 quest 8924.1
 
 step Frozen Ectoplasm and the Fel Elemental Rod
   zone Winterspring
-  tip The Suffering and Anguished Highborne drift around Lake Kel'Theril in Winterspring (level 54-56, not elite). Place the Ectoplasmic Distiller among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again. While you are in Winterspring, buy the Fel Elemental Rod (40 gold) from Vi'el, an imp in the cave at the mouth of Darkwhisper Gorge in the far south: keep to the right-hand wall to slip past the elite demons in the gorge. A Shifty Merchant asks for it later, and this saves the trip back.
+  tip The Suffering Highborne and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
   level 59
+  use 21946 quest 8924.2 @52.9,42.8 map 1452
   collect 21936 quest 8924.2
   buy 21939 npc 16015  -- Fel Elemental Rod
 
 step Stable Ectoplasm
   zone Eastern Plaguelands
-  tip The ghosts and banshees of the Eastern Plaguelands (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; Northdale in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the Ectoplasmic Distiller among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again.
+  tip Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around Northdale in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it.
   level 59
+  use 21946 quest 8924.3 @45.5,46.7 map 1423 live
   collect 21935 quest 8924.3
 
 step Mux Manascrambler: Magma Lord Bokk
@@ -168,7 +183,8 @@ step Mokvar: Just Compensation
 
 step Anthion Harmon
   zone Eastern Plaguelands
-  tip Anthion's ghost waits on the bridge before Stratholme's main gate, at the north end of the Eastern Plaguelands. Use the Extra-Dimensional Ghost Revealer there to see him.
+  tip Anthion's ghost is on the bridge before Stratholme's main gate, and only the Extra-Dimensional Ghost Revealer shows him.
+  use 22115 @26.1,11.3 map 1423 live
   turnin 8929 only Alliance
   turnin 8930 only Horde
 
@@ -259,7 +275,7 @@ step The Instigator's Enchantment
 step The Challenge
   when group 9015
   zone Feralas
-  tip Falrin finishes the Banner of Provocation: plant it in the Ring of Law in Blackrock Depths.
+  tip Falrin finishes the Banner of Provocation, for the Ring of Law in Blackrock Depths.
   level 59
   accept 9015 @59.2,45.1 live
 
@@ -306,7 +322,8 @@ step Mokvar: Bodley's Unfortunate Fate
 step Bodley
   when group 9015
   zone Burning Steppes
-  tip Bodley's ghost stands on the ledge before the Blackrock Spire portal, high inside Blackrock Mountain: use the Ghost Revealer there. Three Kings of Flame wants the Incendicite of Incendius (Lord Incendius in Blackrock Depths), the Ember of Emberseer (Pyroguard Emberseer in Upper Blackrock Spire), the Cinder of Cynders (the Duke of Cynders in Silithus) and a Hallowed Brazier from the Argent Dawn.
+  tip Bodley's ghost stands on the ledge before the Blackrock Spire portal, high inside Blackrock Mountain, and only the Ghost Revealer shows him. Three Kings of Flame needs the Incendicite of Incendius (Lord Incendius, Blackrock Depths), the Ember of Emberseer (Pyroguard Emberseer, Upper Blackrock Spire), the Ash of Asharell (Executor Asharell, Burning Steppes) and a Hallowed Brazier from the Argent Dawn.
+  use 22115 @32.2,25.8 map 1428
   turnin 8960 only Alliance
   turnin 9032 only Horde
 
@@ -320,7 +337,8 @@ step Honored with the Argent Dawn
   when onquest 8961
   when !rep "Argent Dawn" Honored
   zone Eastern Plaguelands
-  tip The Hallowed Brazier is sold only to Honored. Take the Argent Dawn Commission (Argent Officer Pureheart at Chillwind Camp, Argent Officer Garush at the Bulwark, or Duke Nicholas Zverenhoff at Light's Hope Chapel) and wear it: Scourgestones then drop from the Scourge, and the Argent officers take them back for reputation. Every Scourge kill in the Plaguelands counts, Stratholme's and Scholomance's undead give 5 each up to Honored, and Light's Hope Chapel's dungeon quests give 100-200 each. Polestar's Argent Dawn Reputation guide (Reputation) walks it step by step.
+  tip The Hallowed Brazier is sold only at Honored. The Scourge drop Scourgestones for the Argent officers only while the Argent Dawn Commission is worn. Every Scourge kill in the Plaguelands counts, Stratholme and Scholomance undead give 5 each up to Honored, and Light's Hope Chapel's dungeon quests give 100-200 each.
+  equip 12846 optional            -- Argent Dawn Commission, while you fight the Scourge
   rep 529 Honored
 
 step Hallowed Brazier
@@ -339,13 +357,13 @@ step Blackrock Depths and Upper Blackrock Spire
   kill 9816 @34.8,85.3 live group 10  -- Pyroguard Emberseer, Upper Blackrock Spire
   collect 21988 quest 8961.2 @34.8,85.3 live
 
-step The Duke of Cynders
+step Executor Asharell
   when group 8961
-  zone Silithus
-  tip The Duke (level 62 elite, bring a group of five) only comes when someone summons him at one of the Twilight's Greater Wind Stones in Silithus: the summoner wears the full Twilight Cultist set (Cowl, Mantle and Robe, from the Twilight cultists of the Silithus camps), carries a Twilight Cultist Medallion of Station (Aurel Goldleaf at Cenarion Hold: three Abyssal Crests from summoned Templars and a Large Brilliant Shard) and a Signet of Beckoning: Fire, which calls the Duke of Cynders rather than a random Duke. Joining someone else's summon is the quick way: every player with the quest loots their own Cinder.
+  zone Burning Steppes
+  tip Executor Asharell (level 62 elite) stands in the south-east of the Burning Steppes: bring a group of five. He drops the Ash of Asharell, the quest's third piece.
   level 60
-  kill 15206 group 5  -- The Duke of Cynders
-  collect 21989 quest 8961.3
+  kill 270451 @72.6,68.8 live group 5  -- Executor Asharell
+  collect 279415 quest 8961.3 @72.6,68.8 live
 
 step Bodley: Components of Importance
   when group 8961

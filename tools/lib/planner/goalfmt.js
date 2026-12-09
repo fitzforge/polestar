@@ -24,7 +24,7 @@ const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 
 // Fields the parser derives from how a line is written; a caller may leave them out.
 const DERIVED = ['explicitCoords', 'npcExplicit', 'objectExplicit', 'itemExplicit', 'skillQuoted', 'factionQuoted', 'gatherSkillQuoted'];
-const NUMERIC = ['quest', 'oi', 'npc', 'object', 'item', 'x', 'y', 'coordMap', 'r', 'count', 'minLevel', 'untilSkill', 'criteria', 'rewardXp', 'rewardMoney', 'level', 'frac', 'levelXp', 'grind', 'spell', 'factionId', 'standing', 'achievement', 'rank', 'gatherRank', 'gatherMin', 'gatherMax', 'points', 'upto'];
+const NUMERIC = ['quest', 'oi', 'npc', 'object', 'item', 'x', 'y', 'coordMap', 'r', 'count', 'minLevel', 'untilSkill', 'criteria', 'rewardXp', 'rewardMoney', 'level', 'frac', 'levelXp', 'grind', 'spell', 'factionId', 'standing', 'achievement', 'rank', 'gatherRank', 'gatherMin', 'gatherMax', 'points', 'upto', 'gossip', 'seconds'];
 const NUM_TEXT = /^-?\d+(?:\.\d+)?$/;
 
 // Verbs whose positional arguments include the key (written there unless `<key>Explicit`).
@@ -252,8 +252,12 @@ function positionalTokens(verb, f) {
 		case 'craft':
 		case 'cast':
 		case 'buff':
+		case 'spec':
 			id('spell');
 			name('spellName');
+			break;
+		case 'wait':
+			id('seconds');
 			break;
 		case 'rep':
 			if (f.factionId !== undefined) {
@@ -271,6 +275,10 @@ function positionalTokens(verb, f) {
 			id('achievement');
 			name('achievementName');
 			break;
+		case 'way':
+			// A way of the guide's choice: its key (docs/GUIDE_FORMAT.md, "Ways").
+			if (f.way !== undefined) out.push(String(f.way));
+			break;
 	}
 	return out;
 }
@@ -281,7 +289,7 @@ const NAME_SLOT = {
 	accept: ['quest', 'title'], turnin: ['quest', 'title'], complete: ['quest', 'title'], kill: ['npc', 'target'],
 	collect: ['item', 'itemName'], use: ['item', 'itemName'], buy: ['item', 'itemName'], auction: ['item', 'itemName'], deposit: ['item', 'itemName'], equip: ['item', 'itemName'], talk: ['npc', 'npcName'],
 	interact: ['object', 'objName'], train: ['npc', 'npcName'], vendor: ['npc', 'npcName'], learn: ['spell', 'spellName'],
-	craft: ['spell', 'spellName'], buff: ['spell', 'spellName'], achieve: ['achievement', 'achievementName'],
+	craft: ['spell', 'spellName'], buff: ['spell', 'spellName'], spec: ['spell', 'spellName'], achieve: ['achievement', 'achievementName'],
 };
 
 function rewardText(word, items) {
@@ -304,6 +312,9 @@ function formatGoal(fields) {
 	for (const k of ['npc', 'object', 'item']) {
 		if (f[k] !== undefined && (f[`${k}Explicit`] || !POSITIONAL_ID[k].includes(verb))) push(k, `${k} ${f[k]}`);
 	}
+	// `learn <spell> npc <id>,<id>…`: its trainers, the arrow takes the nearest.
+	if (f.npcs !== undefined) push('npc', `npc ${f.npcs.join(',')}`);
+	if (f.gossip !== undefined) push('gossip', `gossip ${f.gossip}`);
 	if (!QUEST_POSITIONAL.includes(verb) && f.quest !== undefined) push('quest', `quest ${f.quest}${f.oi !== undefined ? `.${f.oi}` : ''}`);
 	else if (f.oi !== undefined) throw new Error('an objective (`oi`) needs a quest link');
 	if (f.count !== undefined) push('count', `x${f.count}`);
@@ -313,7 +324,8 @@ function formatGoal(fields) {
 	if (f.untilSkill !== undefined) push('until', `until ${f.untilSkill}`);
 	if (f.criteria !== undefined) push('criteria', `criteria ${f.criteria}`);
 	if (f.nearest && verb !== 'sethome' && verb !== 'vendor') push('nearest', 'nearest');
-	if (f.anywhere && verb === 'collect') push('anywhere', 'anywhere');
+	if (f.anywhere && MODS[verb].includes('anywhere')) push('anywhere', 'anywhere');
+	if (f.lure && MODS[verb].includes('lure')) push('lure', 'lure');
 	// A collect's gather way: `gather [<Profession> <rank>] [levels <min>-<max>]` (a profession of more than one word,
 	// or one that reads as another word of the line, quoted).
 	if (f.gather && verb === 'collect') {
@@ -432,6 +444,7 @@ const POSITIONAL = {
 		fld('points', 'int', 'Points into the standing', { required: false }),
 	],
 	achieve: [idf('achievement', 'Achievement', true), fld('achievementName', 'text', 'Achievement name', { required: false })],
+	way: [fld('way', 'text', 'Way (its key)', { required: true })],
 };
 POSITIONAL.turnin = POSITIONAL.accept;
 POSITIONAL.complete = POSITIONAL.accept;
@@ -446,6 +459,8 @@ POSITIONAL.explore = POSITIONAL.goto;
 POSITIONAL.craft = POSITIONAL.learn;
 POSITIONAL.cast = POSITIONAL.learn;
 POSITIONAL.buff = POSITIONAL.learn;
+POSITIONAL.spec = POSITIONAL.learn;
+POSITIONAL.wait = [fld('seconds', 'int', 'Seconds', { required: true })];
 
 const MODIFIER_FIELDS = {
 	at: [xy({ mod: 'at' })],
@@ -455,6 +470,7 @@ const MODIFIER_FIELDS = {
 	npc: [idf('npc', 'NPC')],
 	object: [idf('object', 'Object')],
 	item: [idf('item', 'Item')],
+	gossip: [fld('gossip', 'int', 'Gossip option')],
 	quest: [idf('quest', 'Quest'), fld('oi', 'int', 'Objective')],
 	count: [fld('count', 'int', 'Count')],
 	upto: [fld('upto', 'int', 'Up to (part of the objective)')],
@@ -463,7 +479,8 @@ const MODIFIER_FIELDS = {
 	until: [fld('untilSkill', 'int', 'Until skill')],
 	criteria: [fld('criteria', 'int', 'Criterion')],
 	nearest: [fld('nearest', 'bool', 'Nearest')],
-	anywhere: [fld('anywhere', 'bool', 'Bag count, no place')],
+	anywhere: [fld('anywhere', 'bool', 'No place (a bag count, or used where the player stands)')],
+	lure: [fld('lure', 'bool', 'Fishing lure (shown at the waters while the pole wears none)')],
 	gather: [
 		fld('gather', 'bool', 'The gather way'),
 		fld('gatherSkill', 'text', 'Gathered with (profession)'),
@@ -484,7 +501,7 @@ const MODIFIER_FIELDS = {
 	only: [fld('onlyText', 'text', 'Only for')],
 };
 // Modifier order of the schema = the order formatGoal writes them.
-const MOD_ORDER = ['at', 'map', 'r', 'frame', 'npc', 'object', 'item', 'quest', 'count', 'upto', 'lvl', 'grind', 'until', 'criteria', 'nearest', 'anywhere', 'gather', 'choose', 'reward', 'xp', 'money', 'direct', 'off', 'group', 'text', 'optional', 'either', 'only'];
+const MOD_ORDER = ['at', 'map', 'r', 'frame', 'npc', 'object', 'item', 'gossip', 'quest', 'count', 'upto', 'lvl', 'grind', 'until', 'criteria', 'nearest', 'anywhere', 'lure', 'gather', 'choose', 'reward', 'xp', 'money', 'direct', 'off', 'group', 'text', 'optional', 'either', 'only'];
 
 function verbSchema() {
 	const verbs = {};

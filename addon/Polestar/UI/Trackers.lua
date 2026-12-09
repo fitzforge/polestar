@@ -3,7 +3,8 @@
 -- addon (Polestar_Options, UI/Looks/Trackers.lua: Options > Look > Trackers).
 --
 -- The trackers: the flight timer (Maps/FlightTimer.lua), the instance
--- tracker (Maps/Instances.lua), the party panel (UI/PartyPanel.lua) and the
+-- tracker (Maps/Instances.lua), the dungeon tracker (UI/DungeonTracker.lua),
+-- the party panel (UI/PartyPanel.lua) and the
 -- guide's level mark on the game's XP bar (QoL/XPMark.lua). Each builds its
 -- frame and hands it here (TR.Attach) with its strings and progress bar;
 -- from then on its scale, width, opacity, type sizes and outline, bar and
@@ -45,6 +46,11 @@ local DEFAULTS = {
 	instances = panel(230, { combat = "show", instance = "show" }),
 	-- combat "guide": as the guide window does in a fight (ui.combat).
 	party = panel(260, { combat = "guide", instance = "show" }),
+	-- The dungeon tracker (UI/DungeonTracker.lua): inside a dungeon or raid
+	-- where you hold its quests (or a boss dropped what a quest needs or starts);
+	-- compact: only what is left (the open objectives); style: "theme",
+	-- "transparent" or "solid" (TR.ApplyLook).
+	dungeon = panel(300, { combat = "show", instance = "show", enabled = true, compact = false, style = "theme" }),
 	xp = { tickWidth = 2, tickColor = false, label = true, labelSize = 1, outline = true },
 	-- The guide window's journey (UI/JourneyPanel.lua): how many legs it lists, their numbers.
 	journey = { rows = 8, numbers = true },
@@ -103,7 +109,16 @@ function TR.ApplyLook(frame, relayout)
 	local kind = t.kind
 	local tk, bk = num(kind, "titleSize", 0.6, 2), num(kind, "bodySize", 0.6, 2)
 	frame.psTextK = max(tk, bk)
-	local outline = TR.Get(kind, "outline") and true or false
+	-- Its style (trackers.<kind>.style; the dungeon tracker's): "theme", the theme's ground at the player's
+	-- opacity; "transparent" (psClear), no ground and no border, its text outlined; "solid" (psSolid,
+	-- UI/Toasts.lua), the ground at full opacity and a border. Both leave the Background and Border sliders aside.
+	-- A frame bare for a reason of its own (psHeadless: the dungeon tracker while it is only its cards' anchor)
+	-- stays bare.
+	local style = TR.Get(kind, "style")
+	local clear = style == "transparent" or nil
+	frame.psClear, frame.psSolid = clear, style == "solid" or nil
+	frame.psBare = (clear or frame.psHeadless) or nil
+	local outline = (clear or TR.Get(kind, "outline")) and true or false
 	for _, list in ipairs({ { t.titles, tk }, { t.bodies, bk } }) do
 		for _, fs in ipairs(list[1]) do
 			if Theme.SetFontScale then Theme.SetFontScale(fs, list[2]) end

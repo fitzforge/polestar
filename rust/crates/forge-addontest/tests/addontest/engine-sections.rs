@@ -125,7 +125,9 @@ const GUIDES: [(&str, u32, &str); 12] = [
 	("skinning", 393, "Skinning"),
 ];
 
-// The live step of the shipped guide `file` at (rank, max) (rank 0: not learned): its index, its section.
+// The live step of the shipped guide `file` at (rank, max) (rank 0: not learned): its index, its section. A guide that
+// asks first which way to go (Cooking's `way` goals, docs/GUIDE_FORMAT.md "Ways") holds at that choice whatever the
+// skill (`asked`); its first way picked, the route goes on to the range the skill is in.
 fn shipped(file: &str, line: u32, name: &str, rank: u32, max: u32) -> Value {
 	let dir = forge_addontest::run::addons_dir();
 	let learn = if rank > 0 { format!("w.learnSkill({line}, \"{name}\", {rank}, {max})") } else { String::new() };
@@ -139,11 +141,17 @@ E = Polestar.Engine
 for id, b in pairs(Polestar.MapFrames.era) do stub.world.addMap(id, b) end
 stub.login(); stub.advance(0.25)
 E.SetGuide("forever/professions/{file}"); stub.advance(1)
+local asked = false
+local one = E.GetGuide().steps[1]
+if one and one.goals[1] and one.goals[1].t == "way" then
+	asked = E.GetStepIndex() == 1
+	E.ToggleGoal(1, 1); stub.advance(1)
+end
 local at = E.GetStepIndex()
 local s = at and E.GetSection(at)
 local first
 for i = 1, E.GetStepCount() do if E.GetSection(i) then first = E.GetSection(i) break end end
-emit({{ at = at or false, from = s and s.from or false, to = s and s.to or false, state = s and s.state or false,
+emit({{ asked = asked, at = at or false, from = s and s.from or false, to = s and s.to or false, state = s and s.state or false,
 	title = s and s.title or false, first = first and first.title or false, sections = #(E.GetGuide().sections or {{}}) }})"#
 		),
 		..Default::default()
@@ -156,17 +164,60 @@ fn every_profession_guide_starts_at_the_range_the_skill_is_in_at_0_mid_way_and_n
 	for (file, line, name) in GUIDES {
 		let new = shipped(file, line, name, 0, 0);
 		assert!(new["sections"].as_u64().unwrap() >= 4, "{file}: {new}");
-		assert_eq!(new["at"], 1, "{file} at 0: {new}");
+		let ways = file == "cooking";
+		assert_eq!(new["asked"], ways, "{file} at 0: the choice of ways first: {new}");
+		// Past the choice (step 1), the route's first step.
+		assert_eq!(new["at"], if ways { 2 } else { 1 }, "{file} at 0: {new}");
 		assert_eq!(new["title"], new["first"], "{file} at 0: {new}");
 		assert_eq!(new["state"], "current", "{file} at 0: {new}");
 		// 60 of 75: Journeyman (from 50) not trained yet; its step, where the guide holds, is under the
 		// range 60 is in, not the one the skill has passed.
 		for (rank, max) in [(60, 75), (140, 150), (290, 300)] {
 			let v = shipped(file, line, name, rank, max);
+			assert_eq!(v["asked"], ways, "{file} at {rank}: the choice of ways first, whatever the skill: {v}");
 			let (from, to) = (v["from"].as_f64().unwrap_or(-1.0), v["to"].as_f64().unwrap_or(-1.0));
 			assert!(from <= rank as f64 && (rank as f64) < to, "{file} at {rank}: the live step is under {v}");
 			assert_eq!(v["state"], "current", "{file} at {rank}: {v}");
 		}
+	}
+}
+
+// #4938 (Cip1337, 0.4.4.1): Herbalism + Alchemy opened at "Train Expert Herbalism" for a character with Herbalism 88:
+// the steps raising Herbalism sit under Alchemy's sections, and Alchemy past a section passed them as well, so the
+// guide went on to the Expert trainer, who asks 125. A paired guide's steps raising its gathering skill are done by
+// that skill alone: with the crafting skill ahead, the guide starts on the gathering still to do.
+#[test]
+fn a_paired_guide_with_its_crafting_skill_ahead_starts_on_the_gathering_still_to_do_4938() {
+	let dir = forge_addontest::run::addons_dir();
+	for (file, (gl, gn), (cl, cn)) in [
+		("herbalism-alchemy", (182, "Herbalism"), (171, "Alchemy")),
+		("mining-blacksmithing", (186, "Mining"), (164, "Blacksmithing")),
+		("mining-engineering", (186, "Mining"), (202, "Engineering")),
+		("skinning-leatherworking", (393, "Skinning"), (165, "Leatherworking")),
+	] {
+		let v = emitted(&RunAddon {
+			stubs: vec!["stub_world.lua"],
+			before: format!(
+				"local w = stub.world\nw.race, w.faction, w.class, w.className, w.level = \"Orc\", \"Horde\", \"WARRIOR\", \"Warrior\", 45\nw.learnSkill({gl}, \"{gn}\", 88, 150)\nw.learnSkill({cl}, \"{cn}\", 130, 150)"
+			),
+			addons: vec![Addon::files("Polestar", &["Core/Core.xml"]), Addon::dir("Polestar_Guides", dir.join("Polestar_Guides")), Addon::dir("Polestar_Guides_Horde", dir.join("Polestar_Guides_Horde"))],
+			script: format!(
+				r#"
+E = Polestar.Engine
+for id, b in pairs(Polestar.MapFrames.era) do stub.world.addMap(id, b) end
+stub.login(); stub.advance(0.25)
+E.SetGuide("forever/professions/{file}"); stub.advance(1)
+local at = E.GetStepIndex()
+local step = at and E.GetGuide().steps[at]
+local lines = {{}}
+for _, g in ipairs(step and step.goals or {{}}) do lines[#lines + 1] = g.t .. " " .. tostring(g.skillLine) .. " " .. tostring(g.level or g.rank) end
+emit({{ title = step and step.title or false, goals = lines }})"#
+			),
+			..Default::default()
+		})
+		.remove(0);
+		let raising = v["goals"].as_array().unwrap().iter().any(|g| g.as_str().is_some_and(|g| g.starts_with(&format!("skill {gl} "))));
+		assert!(raising, "{file} with {gn} 88 and {cn} 130: the live step raises {gn}: {v}");
 	}
 }
 

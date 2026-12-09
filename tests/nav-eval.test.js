@@ -17,11 +17,15 @@ const ROOT = path.join(__dirname, '..');
 const T = 1600 / 3;
 const lua = ['luajit', 'lua5.1'].find((b) => spawnSync(b, ['-e', 'io.write(_VERSION)'], { encoding: 'utf8' }).status === 0);
 const noLua = lua ? false : 'no luajit or lua5.1';
+// The two CLI tests below spawn `tools/polestar.js nav eval`, which needs tools/commands/nav.js: not in every
+// checkout (a sparse one has no tools/commands), where the dispatcher only answers 'unknown command "nav"'.
+const noNavCli = fs.existsSync(path.join(ROOT, 'tools', 'commands', 'nav.js')) ? false : 'tools/commands/nav.js is not in this checkout (sparse?) - the nav eval CLI tests need it';
 
 // Map 0 with two clusters side by side (x 0..T, y 0..2T), every cell open
 // ground joined to its neighbours; only the maps (Nav/): the router comes
-// from the repository's addon/Polestar_Nav.
-function twoClusterFolder() {
+// from the repository's addon/Polestar_Nav. pocket(gx, gy): cells joined only
+// to each other (ground no way leads into).
+function twoClusterFolder(pocket = () => false) {
 	const C = 16;
 	const cg = new CellGrid({ C, NX: 1, NY: 2, CX0: 0, CY0: 0 });
 	for (const k of [0, 1]) cg.cluster(k).val.fill(1);
@@ -30,7 +34,7 @@ function twoClusterFolder() {
 			for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
 				const x = gx + dx;
 				const y = gy + dy;
-				if (x < cg.GW && y >= 0 && y < cg.GH) cg.join(gx * cg.GH + gy, x * cg.GH + y);
+				if (x < cg.GW && y >= 0 && y < cg.GH && pocket(gx, gy) === pocket(x, y)) cg.join(gx * cg.GH + gy, x * cg.GH + y);
 			}
 		}
 	}
@@ -77,6 +81,55 @@ test('eval harness: a many query returns one cost per target (false off the map)
 	assert.equal(m.costs[2], false);
 	// On format 1 maps (no ground classes) a step's cost is its yards: FindMany's yards[i] equals costs[i].
 	assert.deepEqual(m.yards, m.costs);
+});
+
+test('eval harness: an audit flags a place on ground no way leads into, which a batch still prices through the goal rescue; nav eval --reach counts its floor as not reached', { skip: noLua }, () => {
+	const { runQueries } = require('../tools/lib/nav/eval/run');
+	const { floorClass } = require('../tools/lib/nav/eval/reach');
+	// cells 5..7 x 5..7 of the first cluster (33 yd cells): a pocket about 216, 216
+	const navDir = twoClusterFolder((gx, gy) => gx >= 5 && gx <= 7 && gy >= 5 && gy <= 7);
+	const { results } = runQueries({ navDir, lua, queries: [
+		{ type: 'audit', id: 'a', map: 0, pts: [[216, 216, 0], [450, 100, 0], [5000, 5000, 0]] },
+		{ type: 'many', id: 'm', map: 0, from: [216, 216, 0], targets: [[450, 100, 0]], reverse: true, sync: true },
+	] });
+	const [a, m] = results;
+	const [pocket, open, off] = a.pts;
+	assert.ok(pocket.inMoved || pocket.inDry, `the pocket's floor reaches no entrance walking in: ${JSON.stringify(pocket)}`);
+	assert.equal(open.inMoved || open.inDry || open.outMoved || open.outDry, false, `open ground: ${JSON.stringify(open)}`);
+	assert.equal(off.why, 'outside');
+	assert.equal(typeof m.costs[0], 'number', 'the batch answers through the rescue');
+	assert.equal(floorClass(pocket), 'none');
+	assert.equal(floorClass(open), 'clean');
+});
+
+test('nav eval --reach: guide goals within 3 yd and 3 yd of height are one place, its guide steps counted per side; another floor is another place', () => {
+	const { collectPlaces } = require('../tools/lib/nav/eval/reach');
+	const geo = { toWorld: (map, x, y) => ({ c: 0, wx: x, wy: y }), toMap: () => null, containing: () => [], zoneName: () => null };
+	const goal = (x, z, t = 'turnin') => ({ t, map: 1, x, y: 0, z, npc: 1, npcName: 'N' });
+	const guides = [
+		{ id: 'g1', faction: 'Horde', steps: [{ goals: [goal(0, 10, 'accept')] }, { goals: [goal(1, 11)] }] },
+		{ id: 'g2', steps: [{ goals: [goal(2, 10)] }, { goals: [goal(0, 30)] }] },
+	];
+	const places = collectPlaces({ guides, geo, spawnz: { npc: {}, object: {} } });
+	assert.equal(places.length, 2);
+	const ground = places.find((p) => p.z === 10);
+	assert.deepEqual(ground.steps, { Alliance: 1, Horde: 3 });
+	assert.deepEqual(ground.factions, ['Alliance', 'Horde']);
+	assert.deepEqual(places.find((p) => p.z === 30).steps, { Alliance: 1, Horde: 1 });
+});
+
+test('nav eval --reach: an area goal carries the radius of its spawn place nearest its point as its spread; an explore goal 25 yd; an NPC none', () => {
+	const { collectPlaces } = require('../tools/lib/nav/eval/reach');
+	const geo = { toWorld: (map, x, y) => ({ c: 0, wx: x * 100, wy: y * 100 }), toMap: () => null, containing: () => [], zoneName: () => null };
+	const guides = [{ id: 'g', steps: [{ goals: [
+		{ t: 'kill', map: 1, x: 10, y: 10, spotsPacked: '10.1,10,,40,5;30,30,,90,2' },
+		{ t: 'explore', map: 1, x: 50, y: 50 },
+		{ t: 'turnin', map: 1, x: 70, y: 70, z: 1, npc: 1, npcName: 'N' },
+	] }] }];
+	const spread = (x) => collectPlaces({ guides, geo, spawnz: { npc: {}, object: {} } }).find((p) => p.x === x * 100).spread;
+	assert.equal(spread(10), 40);
+	assert.equal(spread(50), 25);
+	assert.equal(spread(70), 0);
 });
 
 test('eval harness: an error reported during a query makes that query not ok and never reaches the next one', { skip: noLua }, () => {
@@ -323,6 +376,109 @@ test('the acceptance corpus: ids unique, each route has an issue or a reporter, 
 	for (const r of resolveRoutes(corpus.routes, geo)) assert.ok([0, 1].includes(r.map), `${r.id} on a continent`);
 });
 
+test('the pathing corpus: ids unique across the three corpora, an issue or a building, slope or road walk, an outcome and expectations; every walk route ends at a height and is in floorwalk-known.json', { skip: needs('map-frames.json', 'zones.json') }, () => {
+	const { loadCorpus, resolveRoutes } = require('../tools/lib/nav/eval/run');
+	const { Geo } = require('../tools/lib/planner/geo');
+	const dir = path.join(ROOT, 'tools', 'lib', 'nav', 'eval');
+	const corpus = loadCorpus(path.join(dir, 'pathing.json'));
+	const others = new Set([...loadCorpus().routes, ...loadCorpus(path.join(dir, 'acceptance.json')).routes].map((r) => r.id));
+	const ids = corpus.routes.map((r) => r.id);
+	assert.equal(new Set(ids).size, ids.length);
+	for (const r of corpus.routes) {
+		assert.ok(!others.has(r.id), `${r.id}: also in routes.json or acceptance.json`);
+		assert.ok(r.issue || ['building', 'slope', 'road'].includes(r.kind), `${r.id}: an issue, or a building, slope or road walk`);
+		assert.ok(r.outcome && r.expect.length, `${r.id}: an outcome and expectations`);
+	}
+	const geo = new Geo(JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8')));
+	const walks = resolveRoutes(corpus.routes, geo).filter((r, i) => corpus.routes[i].walk);
+	assert.ok(walks.length >= 20);
+	for (const r of walks) assert.equal(typeof r.to[2], 'number', `${r.id}: a walk ends at a height (the NPC's floor)`);
+	const known = JSON.parse(fs.readFileSync(path.join(dir, 'floorwalk-known.json'), 'utf8')).routes;
+	assert.deepEqual(Object.keys(known).sort(), walks.map((r) => r.id).sort(), 'floorwalk-known.json lists the walk routes');
+});
+
+// A grid of columns 2 yd wide along x (AreaGraph's shape for walls.tight): each column's surfaces { z, wmo }, joins
+// between surfaces of neighbouring columns (each 2 yd).
+function fakeGrid(columns, joins) {
+	const nz = [];
+	const nflags = [];
+	const col = [];
+	columns.forEach((surfaces, ci) => {
+		col[ci] = surfaces.map((s) => {
+			nz.push(s.z);
+			nflags.push(s.wmo ? 2 : 1);
+			return nz.length - 1;
+		});
+	});
+	const adj = new Map();
+	for (const [a, b] of joins) {
+		adj.set(a, [...(adj.get(a) || []), b]);
+		adj.set(b, [...(adj.get(b) || []), a]);
+	}
+	let dist = new Map();
+	return {
+		nz,
+		nflags,
+		colIndex: (x) => (x >= 0 && x < 2 * columns.length ? Math.floor(x / 2) : -1),
+		colNodes: (ci) => col[ci],
+		search(sources, targets, { bound }) {
+			dist = new Map(sources.map(([v, d]) => [v, d]));
+			const queue = sources.map(([v]) => v);
+			while (queue.length) {
+				const v = queue.shift();
+				for (const u of adj.get(v) || []) {
+					if (dist.has(u) || dist.get(v) + 2 > bound) continue;
+					dist.set(u, dist.get(v) + 2);
+					queue.push(u);
+				}
+			}
+		},
+		d: (v) => (dist.has(v) ? dist.get(v) : Infinity),
+	};
+}
+
+test('walls: a drawn piece on joined ground crosses no wall; across surfaces the grid does not join it does (a building wall when either is a model surface); no surface near the line is void', () => {
+	const { tight } = require('../tools/lib/nav/eval/walls');
+	// Five columns of ground at z 0, every neighbour joined; column 2 also holds a floor at z 1 (a stair tread) joined
+	// to the ground beside it, and column 3 a model floor at z 2 joined to nothing.
+	const columns = [[{ z: 0 }], [{ z: 0 }], [{ z: 0 }, { z: 1 }], [{ z: 0 }, { z: 2, wmo: true }], [{ z: 0 }]];
+	const joins = [[0, 1], [1, 2], [2, 4], [4, 6], [1, 3], [3, 4]];
+	const g = fakeGrid(columns, joins);
+	assert.deepEqual(tight(g, [1, 0, 0], [9, 0, 0]), { walls: 0, modelWalls: 0, opened: 0, voids: 0, at: null, modelAt: null });
+	assert.equal(tight(g, [1, 0, 0], [5, 0, 1]).walls, 0, 'onto the tread: joined');
+	const wall = tight(g, [5, 0, 1.5], [7, 0, 2]);
+	assert.equal(wall.walls, 1, 'onto the model floor: not joined');
+	assert.equal(wall.modelWalls, 1);
+	assert.deepEqual(wall.at.slice(2), [2]);
+	assert.equal(tight(g, [1, 0, 30], [9, 0, 30]).voids, 5, '30 yd above every surface: void, never a wall');
+	// where players go in and out (a recorded door) the same step is a doorway the grid closes, not a wall
+	const door = tight(g, [5, 0, 1.5], [7, 0, 2], () => true);
+	assert.deepEqual([door.walls, door.modelWalls, door.opened], [0, 0, 1]);
+});
+
+test('compare: A10 and A11 fail when a route found in both draws more segments through a wall or enters a building through one, and list it', () => {
+	const { compare } = require('../tools/lib/nav/eval/compare');
+	const route = (id, walls, doors) => ({ id, kind: 'building', profile: null, expect: [], result: { ok: true, cost: 70, ms: 10, pts: [[0, 0, 0], [70, 0, 0]] }, metrics: { yards: 70, seconds: 10, blocked: 0, offRoad: null, hubYards: null, maxClimbDeg: 0, indoorYards: null, drawnWalls: walls, doorMisses: doors } });
+	const base = { routes: [route('a', 2, 1), route('b', 0, 0)], sweep: [] };
+	const worse = compare(base, { routes: [route('a', 1, 1), route('b', 3, 1)], sweep: [] }).checks;
+	assert.equal(worse.find((c) => c.id === 'A10').pass, false);
+	assert.match(worse.find((c) => c.id === 'A10').detail, /4 \(baseline 2\) over 2 routes; more on b 0 -> 3/);
+	assert.equal(worse.find((c) => c.id === 'A11').pass, false);
+	const better = compare(base, { routes: [route('a', 0, 0), route('b', 1, 0)], sweep: [] }).checks;
+	assert.equal(better.find((c) => c.id === 'A10').pass, true, 'fewer in all, though b has one more');
+	assert.equal(better.find((c) => c.id === 'A11').pass, true);
+});
+
+test('the floor while walking: a step is right within 4 yd of the floor walked on, wrong beyond, unknown without a tracked floor; the totals', () => {
+	const { judge } = require('../tools/lib/nav/eval/floorwalk');
+	const steps = [{ x: 0, y: 0, z: 10, fz: 12 }, { x: 2, y: 0, z: 10, fz: 20 }, { x: 4, y: 0, z: 10 }, { x: 6, y: 0, z: 10, fz: 6 }];
+	const res = judge({ inn: { line: true, c: 0, steps, finds: 2, final: 'arrived' }, gate: { line: false } });
+	assert.deepEqual(res.routes.inn, { line: true, steps: 4, right: 2, wrong: 1, unknown: 1, arrived: true, searches: 2 });
+	assert.deepEqual(res.routes.gate, { line: false });
+	assert.equal(res.total.routes, 2);
+	assert.equal(res.total.allRight, 0);
+});
+
 test('metrics: yards from the drawn line, the steepest climb between points; blocked, roads, hubs and indoor null without grid and layers', () => {
 	const { metrics } = require('../tools/lib/nav/eval/metrics');
 	const m = metrics({ ok: true, cost: 70, yards: null, pts: [[0, 0, 0], [30, 40, 0], [30, 50, 10], [30, 60, 0]] }, { grid: null, layers: {} });
@@ -371,13 +527,24 @@ test('compare: a hub route with an end inside a hostile hub is held to its yards
 	assert.equal(evaluateExpectations(route(0, []))[0].pass, false, 'both ends outside: every hostile yard fails');
 });
 
+test('nav eval --reach --baseline: a place walked to before (reachable, a detour, ending short beside, an area goal near) and unreachable now is lost', () => {
+	const { compareReach } = require('../tools/lib/nav/eval/reach');
+	const run = (verdicts) => ({ places: verdicts.map((verdict, i) => ({ id: String(i), verdict })) });
+	const r = compareReach(run(['reachable', 'beside', 'near', 'unreachable', 'reachable']), run(['unreachable', 'unreachable', 'unreachable', 'reachable', 'detour']));
+	assert.deepEqual(r.lost, ['0', '1', '2']);
+	assert.deepEqual(r.gained, ['3']);
+	assert.deepEqual(r.longer, ['4']);
+	assert.equal(r.pass, false);
+});
+
 test('compare: A1 fails when a route that was ok becomes unreachable; the same maps pass; checks without data are n/a', () => {
 	const { compare } = require('../tools/lib/nav/eval/compare');
 	const route = (ok) => ({ id: 'raptor-horns', kind: 'reported', profile: null, expect: [{ type: 'ok' }], result: { ok, reason: ok ? null : 'unreachable', cost: ok ? 140 : null, ms: 10, pts: ok ? [[0, 0, 0], [140, 0, 0]] : [] }, metrics: ok ? { yards: 140, seconds: 20, blocked: 0.05, offRoad: null, hubYards: null, maxClimbDeg: 10, indoorYards: null } : null });
 	const report = (ok) => ({ routes: [route(ok)], sweep: [] });
 	const same = compare(report(true), report(true));
 	assert.equal(same.pass, true, JSON.stringify(same.checks));
-	assert.deepEqual(same.checks.map((c) => c.id), ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8']);
+	assert.deepEqual(same.checks.map((c) => c.id), ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A10', 'A11']);
+	assert.equal(same.checks.find((c) => c.id === 'A10').pass, null, 'not measured with --walls: n/a');
 	assert.equal(same.checks.find((c) => c.id === 'A2').pass, null, 'no hub layer: n/a');
 	const lost = compare(report(true), report(false));
 	assert.equal(lost.pass, false);
@@ -513,13 +680,13 @@ test('the route corpus: a hub route marked `outside` has both ends at least that
 	}
 });
 
-test('nav eval refuses a route style that is none of the three', () => {
+test('nav eval refuses a route style that is none of the three', { skip: noNavCli }, () => {
 	const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/polestar.js'), 'nav', 'eval', '--style', 'sideways'], { encoding: 'utf8' });
 	assert.equal(r.status, 2);
 	assert.match(r.stderr, /--style: fastest, balanced or roads/);
 });
 
-test('nav eval refuses a saved baseline report in another route style', () => {
+test('nav eval refuses a saved baseline report in another route style', { skip: noNavCli }, () => {
 	const dir = tmpdir('nav-eval-style-');
 	const file = path.join(dir, 'base.json');
 	fs.writeFileSync(file, JSON.stringify({ summary: { style: 'balanced' }, routes: [], sweep: [] }));
