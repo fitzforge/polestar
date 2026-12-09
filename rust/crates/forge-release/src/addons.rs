@@ -6,6 +6,10 @@ use std::path::Path;
 /// our experimental guides inside it since 0.4.3), our guides, the walking router and maps, and the settings
 /// window and the quest-log modes, Free mode and the finished-quest planner (loaded on demand; all committed).
 pub const RELEASE_ADDONS: [&str; 5] = ["Polestar", "Polestar_Guides", "Polestar_Nav", "Polestar_FreeMode", "Polestar_Options"];
+/// The Language setting's early copy: one saved variable, in a folder that loads before Polestar so Polestar's
+/// files load in the chosen language (Core/Locale.lua); shipped when present (committed), right after the
+/// settings.
+pub const LANGUAGE: &str = "Polestar_Language";
 /// Our ten skins and the Atlas layout, one folder loaded on demand with the first one used or listed (#3507:
 /// their own folders before 0.4.3; not in the settings folder, so a player on one of them never loads the
 /// settings for it); shipped when present (committed), right after the settings.
@@ -91,7 +95,7 @@ pub fn release_addons(addons: &Path) -> Result<Release, String> {
 	let factions = forge_guide::project::FACTION_PARTS.iter().map(|f| forge_guide::project::part_addon(guides, f));
 	let (data, skipped): (Vec<String>, Vec<String>) = data_addons().into_iter().partition(|n| has_toc(addons, n));
 	let mut names: Vec<String> = RELEASE_ADDONS.iter().map(|s| s.to_string()).collect();
-	names.extend([SKINS, ARCADE, GROUND_TRAIL, GROUP_FINDER].iter().map(|s| s.to_string()).filter(|n| has_toc(addons, n)));
+	names.extend([LANGUAGE, SKINS, ARCADE, GROUND_TRAIL, GROUP_FINDER].iter().map(|s| s.to_string()).filter(|n| has_toc(addons, n)));
 	names.extend(NAV_PARTS.iter().map(|s| s.to_string()).filter(|n| has_toc(addons, n)));
 	names.extend(factions.filter(|n| has_toc(addons, n)));
 	names.extend(data);

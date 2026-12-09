@@ -486,10 +486,10 @@ local function rewardHit(c)
 		if kind == "item" then W.ItemTip(self, id, nil, place) else W.SpellTip(self, id, nil, place) end
 	end)
 	b:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	b:SetScript("OnClick", function()
+	b:SetScript("OnClick", ns.Hook("click ClassCard b", function()
 		local kind, id = CC.TipOf(c.psReward)
 		if kind == "item" then W.ItemClick(id) elseif kind == "spell" then W.SpellClick(id) end
-	end)
+	end))
 	return b
 end
 

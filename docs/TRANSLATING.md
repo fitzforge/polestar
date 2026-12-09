@@ -21,13 +21,17 @@ notes). The list, with each language's status and translators, is
   links to the Discord. Spanish of Spain (`esES`), Korean (`koKR`), Brazilian
   Portuguese (`ptBR`), Russian (`ruRU`), Turkish (`trTR`, mesutaltuncu),
   Chinese (`zhCN`, `zhTW`). An AI-made language may name translators who
-  reviewed part of it (`zhCN`: 山猫, the Westfall guide).
+  reviewed part of it (`zhCN`: 山猫, the Westfall guide; `trTR`: FurkanZhlp,
+  a native speaker's corrections).
 
 Turkish has no game client: a player picks it with `/polestar language trTR`
 (Options > Setup > General > Language). Its folder holds the interface strings
 and the guide texts only; the game's names (quests, NPCs, places) stay the
 client's, and Polestar's windows use Fira Sans for it, as the game's Latin font
-has no ğ, ş, ı or İ.
+has no ğ, ş, ı or İ. `Polestar_Language` keeps the choice where Polestar reads
+it while its files load, so the texts read then (the sidebar, the tabs,
+Travel's leg labels, key binding names) are Turkish too, from the /reload
+after the choice (one more for a choice made before Polestar_Language came).
 
 Spain's and Latin America's clients use different words for game terms
 (mazmorra, calabozo), so `esES` and `esMX` are separate files. English clients

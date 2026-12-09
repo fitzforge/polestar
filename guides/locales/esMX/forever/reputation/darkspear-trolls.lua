@@ -32,7 +32,7 @@ return {
 
 	-- Step 3: Boars, weapons and peons
 	["Boars, weapons and peons"] = "Jabalíes, armas y peones",
-	["The training weapons lie on the ground in the Den and among the boars to the north."] = "",
+	["The training weapons lie on the ground in the Den and among the boars to the north."] = "Las armas de entrenamiento están en el suelo de La Guarida y entre los jabalíes al norte.",
 	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
 	["{npc:10556}: hit it with the {item:16114}"] = "{npc:10556}: golpéalo con la {item:16114}",
 	-- {npc:10556} Lazy Peon

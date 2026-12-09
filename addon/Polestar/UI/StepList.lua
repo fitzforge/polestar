@@ -172,7 +172,7 @@ local function unskipLink(r, onClick)
 	b.Label:SetText(L["Unskip it"])
 	b.Label:SetPoint("RIGHT", b, "RIGHT", 0, 0)
 	b:SetSize(floor(b.Label:GetStringWidth() + 0.5) + 4, TAB_H)
-	b:SetScript("OnClick", onClick)
+	b:SetScript("OnClick", ns.Hook("click StepList b", onClick))
 	b:SetScript("OnEnter", function(self)
 		W.Color(self.Label, "text")
 		local G = GF()
@@ -236,7 +236,7 @@ local function row(i)
 	r.Tick = W.Tex(r, "ARTWORK", "check", "success")
 	r.Tick:SetSize(12, 12)
 	r.Tick:Hide()
-	r:SetScript("OnClick", function(self, button)
+	r:SetScript("OnClick", ns.Hook("click StepList r", function(self, button)
 		if not self.psIndex then return end
 		if button == "RightButton" then
 			-- In Free mode (Lookup/Free.lua) a quest's card: pin it first or leave it out.
@@ -250,7 +250,7 @@ local function row(i)
 		end
 		GF().LookAt(self.psIndex)
 		SL.Toggle(false)
-	end)
+	end))
 	r:SetScript("OnEnter", function(self)
 		local G = GF()
 		if self.psRun then

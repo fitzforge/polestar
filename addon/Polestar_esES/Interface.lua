@@ -899,6 +899,12 @@
 -- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
 --   From players' recordings: most start around %s and finish around %s.
 --   Expected from our route model: start around %s, finish around %s.
+
+-- Machine-translated, to be reviewed (Setup's own Sounds page, 9 Dec 2026): translated by an AI model (Claude
+-- Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its
+-- line below, and take its key off this list.
+--   Every sound Polestar plays, each with its own switch.
+--   Language, sounds, profiles and gamepad.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "esES") then return end
 local L = ns.L
@@ -2053,6 +2059,7 @@ L["Run back to %s, your corpse is inside: %s (%s)."] = "Vuelve corriendo a %s, t
 L["%s (your corpse is inside)"] = "%s (tu cadáver está dentro)"
 L["the dungeon"] = "la mazmorra"
 L["Your corpse is inside %s: run back in through its entrance."] = "Tu cadáver está dentro de %s: vuelve corriendo a su entrada y entra."
+-- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
 
 -- QoL/Social.lua
 L["Accepted a summon from %s to %s."] = "Has aceptado una invocación de %s a %s."
@@ -3836,7 +3843,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Esperar a Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Espera 200 ms antes de cada aceptación automática de misión, entrega y elección de recompensa, para que Wayfarer tenga tiempo de ver la ventana y leerla."
 L["Turkish"] = "Turco"
-L["The language Polestar shows and the sounds it plays."] = "El idioma que muestra Polestar y los sonidos que reproduce."
+L["The language Polestar shows."] = "El idioma que muestra Polestar."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Aviso de la banda"
@@ -6233,9 +6240,9 @@ L["New settings page"] = "Nueva página de ajustes"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "Una vista previa de los ajustes en grupos, con pestañas, un filtro y una vista previa junto a las filas. Los mismos ajustes; desactívala para volver a la página actual."
 L["New settings in this group"] = "Ajustes nuevos en este grupo"
 L["Add-ons"] = "Accesorios"
-L["Language, profiles and gamepad."] = "Idioma, perfiles y mando."
 L["Other addons, community guides and the recorder."] = "Otros accesorios, guías de la comunidad y la grabadora."
 L["The settings window's text: it multiplies Polestar's general text size."] = "El texto de la ventana de ajustes: multiplica el tamaño de texto general de Polestar."
+L["Language, sounds, profiles and gamepad."] = "Idioma, sonidos, perfiles y mando."
 
 -- UI/Essentials.lua
 L["Most used"] = "Lo más usado"
@@ -6706,6 +6713,7 @@ L["Game menu click"] = "Clic en el menú del juego"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "El clic del botón de Polestar en el menú del juego, como suenan los propios botones del menú."
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "Un timbre breve cuando llega una tarjeta de aviso, y la primera vez que se muestra la tarjeta de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
 L["Rare alert sound"] = "Sonido de la alerta de raros"
+L["Every sound Polestar plays, each with its own switch."] = "Todos los sonidos que reproduce Polestar, cada uno con su propio interruptor."
 
 -- UI/Marks.lua
 L["Marked items"] = "Objetos marcados"
@@ -7576,7 +7584,8 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Muestra en la barra de PX del juego y en su descripción los PX de las misiones completadas que puedes entregar."
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "La Sed de muerte es un gran tiempo de reutilización para élites y rompe el miedo; también abre Frenesí."
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "En píxeles y como parte de la pantalla: haz clic en el número para escribir los píxeles o arrastra el asa de la esquina de la ventana. Cambiarla con Automático pasa a Fija. Un paso más largo se desplaza."
--- L["The language Polestar shows."] = "El idioma que muestra Polestar."
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "Un timbre breve la primera vez que se muestra la tarjeta o el aviso de una cadena de misiones de clase. Desactivado mientras los efectos de sonido del juego estén desactivados."
 -- L["Then any of: %s"] = "Luego cualquiera de: %s"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Un breve sonido cuando aparece una tarjeta de aviso sobre la ventana de la guía (una mazmorra disponible, compras en la casa de subastas, una versión nueva de Polestar), y la primera vez que la tarjeta de una cadena de misiones de clase aparece en la ventana de la guía. Las tarjetas de hechizos al subir de nivel y de rangos antiguos no suenan. Desactivado mientras los efectos de sonido del juego estén desactivados."
+-- L["The language Polestar shows and the sounds it plays."] = "El idioma que muestra Polestar y los sonidos que reproduce."
+-- L["Language, profiles and gamepad."] = "Idioma, perfiles y mando."

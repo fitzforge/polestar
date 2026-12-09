@@ -988,11 +988,11 @@ local function optionCard(g)
 	c.Name:SetWordWrap(true)
 	c.Desc = para(c, "note", "textMuted", 100, 3)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		local spec = self.psGroup.spec
 		if button == "RightButton" then spec.set(nil) else spec.set(self.psValue) end
 		for _, o in ipairs(self.psGroup.cards) do paintOption(o) end
-	end)
+	end))
 	W.Painter(c, function(self)
 		self.Fill:SetVertexColor(Theme.Wash("selected"))
 		if self.psValue ~= nil then paintOption(self) end
@@ -1151,9 +1151,9 @@ local function schemeCard(p)
 	c.Name:SetWordWrap(false)
 	-- Click applies it live; right-click puts the default back.
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		if button == "RightButton" then ns.Set("ui.scheme", nil) else ns.Set("ui.scheme", self.psValue) end
-	end)
+	end))
 	return c
 end
 
@@ -1264,7 +1264,7 @@ local function lookCard(p, style)
 			t:SetSize(12, 12)
 			c.Marks[i] = t
 		end
-		c.Look:SetScript("OnUpdate", lookTick)
+		c.Look:SetScript("OnUpdate", ns.Hook("update Welcome c.Look", lookTick))
 	end
 	c.Start = W.Tex(c.Look, "OVERLAY", "circle", nil, 0)
 	c.Start:SetSize(7, 7)
@@ -1277,9 +1277,9 @@ local function lookCard(p, style)
 	c.Name:SetJustifyH("LEFT")
 	c.Name:SetWordWrap(false)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		if button == "RightButton" then ns.Set("nav.lineStyle", nil) else ns.Set("nav.lineStyle", self.psStyle) end
-	end)
+	end))
 	return c
 end
 
@@ -1956,9 +1956,9 @@ local function styleRow(p, st)
 	c.Desc:SetText(st[3])
 	if st[4] then c.psChip = W.Chip(c) end
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
+	c:SetScript("OnClick", ns.Hook("click Welcome c", function(self, button)
 		if button == "RightButton" then ns.Set("nav.routeStyle", nil) else ns.Set("nav.routeStyle", self.psStyle) end
-	end)
+	end))
 	W.Painter(c, paintStyle)
 	return c
 end
@@ -2538,10 +2538,10 @@ do
 		r.Sel:SetHeight(2)
 		W.Color(r.Sel, "accent")
 		r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click Welcome r", function(self, button)
 			if button == "RightButton" then ns.Set("ui.skin", nil) else ns.Set("ui.skin", self.psLook) end
 			previewLook(p, lookInUse())
-		end)
+		end))
 		-- The pointer previews a look before it is picked.
 		r:HookScript("OnEnter", function(self) lookEntered(p, self.psLook) end)
 		r:HookScript("OnLeave", function() lookLeft(p) end)

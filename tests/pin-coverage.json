@@ -888,6 +888,26 @@
 		"5628": {
 			"title": "Bug: Problème de pathfinding avec les ascensseurs",
 			"why": "NOT-A-FIX: closed by its reporter a minute after filing it, with no comment; no change made"
+		},
+		"3995": {
+			"title": "Pathing issue",
+			"why": "HOLDS (nav): fixed in the walking maps (#5163, #5619: the walls duskwood-stv-ridge-east and duskwood-stv-ridge-north in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case duskwood-rebel-camp-3995 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
+		"4170": {
+			"title": "The Ancient Egg: the route still flies to Hammerfall; the walking maps don't join Jintha'Alor's side of the Hinterlands to Revantusk's",
+			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village); no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4564": {
+			"title": "i took directions for the quest \"The Ancient Egg\" and it had me take the boat",
+			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village), the same fix as #4170: the route no longer sends players to Hammerfall for The Ancient Egg; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"5353": {
+			"title": "Wrong step: 38-39 Swamp of Sorrows, step 27",
+			"why": "NOT-A-FIX: closed by its reporter without the report at the wrong spot that was asked for; no change made"
+		},
+		"5556": {
+			"title": "Feature: Optional boss checklist in All Objectives",
+			"why": "NOT-A-FIX: a feature proposal (a boss checklist in the All Objectives tracker) its author asked about before opening a pull request, then closed with no pull request; no change made"
 		}
 	},
 	"records": {

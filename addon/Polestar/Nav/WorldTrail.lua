@@ -18,7 +18,7 @@ W.SETTINGS = {
 -- end and drifting briskly toward the goal.
 W.DEFAULTS = {
 	enabled = false, intensity = 0.75, subtlety = 0.35, size = 14, speed = 0.7,
-	maxSparkles = 200, color = "gold", groundLength = 20, groundFade = 0.5,
+	maxSparkles = 200, color = "gold", groundLength = 30, groundFade = 0.5,
 	groundIndoors = false, groundLift = 0, groundGap = 1.4, groundWidth = 2.6,
 	groundAhead = 6.5, groundSight = true, waypoint = true,
 }
