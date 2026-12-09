@@ -87,6 +87,34 @@ near(R.CameraState().offset, 0.45, 'Never-follow keeps yaw offset', 1e-2)
 `);
 });
 
+test('a controller orbit with no marker yet decays back behind the character when running', () => {
+	runtime(`
+local pad = { cx = 0, cy = 0 }
+C_GamePad = {
+	IsEnabled = function() return true end,
+	GetActiveDeviceID = function() return 1 end,
+	StickIndexToConfigName = function(i) return i == 0 and "Camera" or nil end,
+	GetDeviceMappedState = function()
+		return { stickCount = 1, sticks = { { x = pad.cx, y = pad.cy, len = math.sqrt(pad.cx * pad.cx + pad.cy * pad.cy) } }, buttons = {} }
+	end,
+}
+stub.cvars.GamePadCameraYawSpeed = "1.3"
+stub.cvars.gamepadInvertYaw = "0"
+stub.cvars.GamePadTurnWithCamera = "3" -- standing still orbits the camera
+stub.cvars.cameraSmoothStyle = "1"
+enable(); frame(2.1)
+-- Orbit with the right stick while no game waypoint has been read.
+pad.cx = 0.8
+for i = 1, 6 do frame(0.05) end
+ok(math.abs(R.CameraState().offset) > 0.3, 'the orbit left a yaw offset: ' .. tostring(R.CameraState().offset))
+pad.cx = 0; frame(0.05); frame(0.05)
+-- Running in a follow camera: the view recentres, so the offset decays.
+W.speed = 7
+for i = 1, 40 do frame(0.05) end
+ok(math.abs(R.CameraState().offset) < 0.05, 'yaw offset decayed toward 0 while running: ' .. tostring(R.CameraState().offset))
+`);
+});
+
 test('controller right stick updates pitch while moving instead of dumping tilt into fake lift, and follows pitch off screen', () => {
 	runtime(`
 local pad = { cx = 0, cy = 0, mx = 0, my = 0 }
