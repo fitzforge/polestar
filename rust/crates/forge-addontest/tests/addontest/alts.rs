@@ -741,7 +741,6 @@ for i, row in ipairs(f.rows) do levels[i] = tonumber(row.Level:GetText()) end
 emit({ mine = mine, levels = levels, bars = #f.bars, other = f.rows[2].times[2]:GetText(), missing = f.rows[4].times[1]:GetText() })"#,
 		]
 		.concat(),
-		..Default::default()
 	})
 	.remove(0);
 	assert_eq!(
