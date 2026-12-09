@@ -1377,13 +1377,15 @@ GF.Part(function(GF)
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
+		local finder = r.psFinder and r.psFinder:IsShown()
+		local buttons = r.Skip:IsShown() or r.Share:IsShown() or r.Alt:IsShown() or finder
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
-		-- before Skip and Share, so they sit left of it, not on it.
-		if r.psRightMin and r.psRightMin > right and (r.Skip:IsShown() or r.Share:IsShown()) then right = r.psRightMin end
-		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before Skip and Share, so they sit left
+		-- before the buttons, so they sit left of it, not on it.
+		if r.psRightMin and r.psRightMin > right and buttons then right = r.psRightMin end
+		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before the buttons, so they sit left
 		-- of it, never on it (a region's button there moves the count left of itself, below).
 		local sc = r.psSkinCount
-		if sc and sc:IsShown() and (r.Skip:IsShown() or r.Share:IsShown()) then
+		if sc and sc:IsShown() and buttons then
 			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
 		end
 		if r.Skip:IsShown() then
@@ -1396,15 +1398,17 @@ GF.Part(function(GF)
 			r.Share:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
 			right = right + r.Share:GetWidth() + 2
 		end
+		-- "Other" and the group finder's button: 4 past their width, so the count beside them (the text's end, or
+		-- its column) never touches one.
 		if r.Alt:IsShown() then
 			r.Alt:ClearAllPoints()
 			r.Alt:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
-			right = right + 20
+			right = right + r.Alt:GetWidth() + 4
 		end
-		if r.psFinder and r.psFinder:IsShown() then
+		if finder then
 			r.psFinder:ClearAllPoints()
 			r.psFinder:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
-			right = right + 20
+			right = right + r.psFinder:GetWidth() + 4
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
 		-- button at the edge (GuideFrameKindCraft's rowButton) with r.psButtonRight.
