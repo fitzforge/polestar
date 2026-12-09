@@ -206,7 +206,7 @@ return {
 	-- Step 41: The Twilight cult
 	["The Twilight cult"] = "El culto Crepuscular",
 	-- {area:16723} Sunnyglade · {npc:263613} Brother Lowley · {area:16724} Farholde Keep · {item:4338} Mageweave Cloth · {npc:256899} Chogg'Zac · {npc:263380} Ghostmaw
-	["The cultists fill the streets and fields of {area:16723}, and any of them can drop the charms, pages and finger bones.\n{npc:263613} in {area:16724} asks for twenty {item:4338} later, and the cultists drop it.\nDanger: {npc:256899}, an elite level 41 ogre, walks the western streets of {area:16723} around 44-47,47-52. More players died here than anywhere else in the zone.\n{npc:263380}, a level 42 elite from the river, can wander up from the south-western fields."] = "",
+	["The cultists fill the streets and fields of {area:16723}, and any of them can drop the charms, pages and finger bones.\n{npc:263613} in {area:16724} asks for twenty {item:4338} later, and the cultists drop it.\nDanger: {npc:256899}, an elite level 41 ogre, walks the western streets of {area:16723} around 44-47,47-52. More players died here than anywhere else in the zone.\n{npc:263380}, a level 42 elite from the river, can wander up from the south-western fields."] = "Los sectarios llenan las calles y los campos de {area:16723}, y cualquiera de ellos puede soltar los amuletos, las páginas y los huesos de dedo.\n{npc:263613}, en {area:16724}, pide más adelante veinte {item:4338}, y los sectarios lo sueltan.\nPeligro: {npc:256899}, un ogro élite de nivel 41, recorre las calles del oeste de {area:16723} alrededor de 44-47,47-52. Aquí murieron más jugadores que en ningún otro lugar de la zona.\n{npc:263380}, un élite de nivel 42 del río, puede subir desde los campos del suroeste.",
 	-- {item:269990} Crystal Catalyst
 	["fill the {item:269990} at the ritual circles"] = "llena el {item:269990} en los círculos rituales",
 	-- {item:266148} Farmers' Mementos
@@ -216,7 +216,7 @@ return {
 	["{quest:94885}: only if a cultist dropped the log"] = "{quest:94885}: solo si un cultista soltó el registro",
 
 	-- Step 42: Loose Soil
-	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "",
+	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "La tierra suelta está al noreste, al oeste de la granja de Elbrim, y cada tumba lleva un recuerdo.",
 	-- {object:621813} Loose Soil (no name in this language: may be words) · {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
 	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "{object:621813}, al oeste de la granja de Elbrim: cada tumba lleva uno de los {item:266148} que sueltan los asaltantes Crepusculares ({npc:256952})",
@@ -434,7 +434,7 @@ return {
 
 	-- Step 81: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
-	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "",
+	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "{npc:260244} solo sale a la superficie cuando se le llama con el cebo, en las aguas poco profundas al suroeste del puerto. {npc:257001}, un élite, recorre la orilla cerca.",
 	-- {item:268633} Sea Monster's Head
 	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}, donde emerge el Threshadon cuando lo llamas",
 
@@ -523,7 +523,7 @@ return {
 	-- {area:16724} Farholde Keep
 	["Back to {area:16724}"] = "De vuelta a {area:16724}",
 	-- {area:16724} Farholde Keep
-	["The hearthstone is bound at {area:16724}'s inn."] = "",
+	["The hearthstone is bound at {area:16724}'s inn."] = "La piedra de hogar está vinculada a la posada de {area:16724}.",
 
 	-- Step 104: Farholde Keep
 	-- {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall

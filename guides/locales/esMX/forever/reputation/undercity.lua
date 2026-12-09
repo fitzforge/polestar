@@ -34,7 +34,7 @@ return {
 	-- {area:154} Deathknell
 	["Around {area:154}"] = "Alrededor de {area:154}",
 	-- {object:164662} Equipment Boxes · {quest:380} Night Web's Hollow · {npc:271961} Webbed Forsaken · {npc:1919} Samuel Fipps · {object:178090} Marla's Grave
-	["The {object:164662} are all around the village. {quest:380} is the mine to the north-west, with the {npc:271961} inside. {npc:1919} is at the ruined camp by the road to the north-east, and {object:178090} is in the front row of the village graveyard."] = "",
+	["The {object:164662} are all around the village. {quest:380} is the mine to the north-west, with the {npc:271961} inside. {npc:1919} is at the ruined camp by the road to the north-east, and {object:178090} is in the front row of the village graveyard."] = "Las {object:164662} están por toda la aldea. {quest:380} es la mina del noroeste, con los {npc:271961} adentro. {npc:1919} está en el campamento en ruinas junto al camino al noreste, y {object:178090} está en la primera fila del cementerio de la aldea.",
 	-- {npc:271961} Webbed Forsaken
 	["{npc:271961} freed"] = "{npc:271961} liberados",
 	-- {object:178090} Marla's Grave · {item:16333} Samuel's Remains
@@ -63,7 +63,7 @@ return {
 	-- {area:159} Brill
 	["Around {area:159}"] = "Alrededor de {area:159}",
 	-- {area:159} Brill · {npc:10666} Gordo · {npc:1525} Rotting Dead
-	["The Deathguards are around {area:159}: Dillinger west of town, Kristof at the waystation east of it and {npc:10666} on the road. The Rot Hide gnolls dig at the mass grave north of {area:159}, the {npc:1525} walk around the old bridge west of it with the dry branches under the trees there, and Darkhounds roam everywhere."] = "",
+	["The Deathguards are around {area:159}: Dillinger west of town, Kristof at the waystation east of it and {npc:10666} on the road. The Rot Hide gnolls dig at the mass grave north of {area:159}, the {npc:1525} walk around the old bridge west of it with the dry branches under the trees there, and Darkhounds roam everywhere."] = "Los guardias de la muerte están alrededor de {area:159}: Dillinger al oeste del pueblo, Kristof en la parada al este y {npc:10666} en el camino. Los gnolls Pellejo Podrido cavan en la fosa común al norte de {area:159}, los {npc:1525} andan alrededor del puente viejo al oeste, con las ramas secas bajo los árboles de ahí, y los canes oscuros recorren todas partes.",
 	-- {area:159} Brill
 	["Motivate 5 Deathguards: the Deathguards around {area:159}"] = "Motiva a 5 guardias de la muerte: los guardias de la muerte alrededor de {area:159}",
 
@@ -112,7 +112,7 @@ return {
 
 	-- Step 18: Bulwark: Scarlet Diversions
 	-- {area:152} Bulwark · {zone:1422} Western Plaguelands · {npc:10837} High Executor Derrington · {faction:68} Undercity
-	["{area:152} is the Forsaken camp on the road from Tirisfal into the {zone:1422}. {npc:10837}'s chain against the Scourge cauldrons is worth about 820 {faction:68} reputation."] = "",
+	["{area:152} is the Forsaken camp on the road from Tirisfal into the {zone:1422}. {npc:10837}'s chain against the Scourge cauldrons is worth about 820 {faction:68} reputation."] = "{area:152} es el campamento de los Renegados en el camino de Tirisfal a {zone:1422}. La cadena de {npc:10837} contra los calderos de la Plaga vale unos 820 de reputación con {faction:68}.",
 	-- {quest:5096} Scarlet Diversions
 	["{quest:5096}, +100 (level 53)"] = "{quest:5096}, +100 (nivel 53)",
 	-- {object:176088} Scarlet Crusade Forward Camp
@@ -128,7 +128,7 @@ return {
 	-- {area:199} Felstone Field
 	["{area:199} and the Andorhal towers"] = "{area:199} y las torres de Andorhal",
 	-- {npc:11075} Cauldron Lord Bilemaw · {area:199} Felstone Field
-	["{npc:11075} guards the cauldron at {area:199}."] = "",
+	["{npc:11075} guards the cauldron at {area:199}."] = "{npc:11075} custodia el caldero de {area:199}.",
 	-- {object:176361} Scourge Cauldron
 	["the {object:176361}"] = "el {object:176361}",
 	-- {npc:10902} Andorhal Tower One · {item:12815} Beacon Torch
@@ -179,7 +179,7 @@ return {
 	["Plaguebats, {area:2276} and {area:2264}"] = "Murcipestes, {area:2276} y {area:2264}",
 	-- {area:2276} Quel'Lithien Lodge · {item:15847} Quel'Thalas Registry · {area:2268} Light's Hope Chapel · {area:2264} Corin's Crossing · {item:15447} Living Rot
 	-- plural, as words: Noxious Plaguebats = {npc:8601} Noxious Plaguebat · Monstrous Plaguebats = {npc:8602} Monstrous Plaguebat
-	["Noxious Plaguebats fly in the south of the zone and Monstrous Plaguebats further north-west. {area:2276}, with the {item:15847} inside, is north-west of {area:2268}. The Scourge at {area:2264} drop {item:15447}, which lasts only 10 minutes."] = "",
+	["Noxious Plaguebats fly in the south of the zone and Monstrous Plaguebats further north-west. {area:2276}, with the {item:15847} inside, is north-west of {area:2268}. The Scourge at {area:2264} drop {item:15447}, which lasts only 10 minutes."] = "Los murcipestes nocivos vuelan en el sur de la zona y los murcipestes monstruosos más al noroeste. {area:2276}, con el {item:15847} adentro, está al noroeste de {area:2268}. La Plaga de {area:2264} suelta {item:15447}, que dura solo 10 minutos.",
 	-- {item:15448} Coagulated Rot · {item:15447} Living Rot · {item:15454} Mortar and Pestle
 	["{item:15448}: 7 {item:15447} and the {item:15454}"] = "{item:15448}: 7 {item:15447} y el {item:15454}",
 
@@ -226,13 +226,13 @@ return {
 	["{area:978}: the {object:142715}"] = "{area:978}: la {object:142715}",
 	-- {area:978} Zul'Farrak · {zone:1446} Tanaris · {npc:7272} Theka the Martyr · {object:142715} Tablet of Theka
 	-- was: ["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb in the instance: kill him and read the {object:142715} there."] = "{area:978} es una mazmorra de nivel 44 a 54 en el norte de {zone:1446}; un nivel 60 puede abrirse camino solo, o lleva un grupo. {npc:7272}, un trol élite, vigila su tumba en la instancia: mátalo y lee ahí la {object:142715}."
-	["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb and the {object:142715} in the instance."] = "",
+	["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb and the {object:142715} in the instance."] = "{area:978} es una mazmorra de nivel 44 a 54 en el norte de {zone:1446}; un nivel 60 puede abrirse camino solo, o lleva un grupo. {npc:7272}, un trol élite, custodia su tumba y la {object:142715} en la instancia.",
 	-- {object:142715} Tablet of Theka
 	["read the {object:142715}"] = "lee la {object:142715}",
 
 	-- Step 38: Shadra'Alor: Shadra
 	-- {npc:2707} Shadra
-	["{npc:2707}, an elite level 55 spider, always drops her venom."] = "",
+	["{npc:2707}, an elite level 55 spider, always drops her venom."] = "{npc:2707}, una araña élite de nivel 55, siempre suelta su veneno.",
 	-- {item:9324} Shadra's Venom · {npc:2707} Shadra
 	["{item:9324}, from {npc:2707}"] = "{item:9324}, de {npc:2707}",
 

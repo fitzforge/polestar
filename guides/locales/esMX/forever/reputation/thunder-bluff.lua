@@ -113,7 +113,7 @@ return {
 
 	-- Step 19: Gloomrise
 	-- {area:17044} Gloomrise · {faction:81} Thunder Bluff · {npc:264082} Broodmother Valraxx · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "",
+	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "{area:17044} es el cementerio tauren al norte de {faction:81}. {npc:264082} está en su centro, y su cuerpo lleva un {item:273658} que inicia {quest:96294}.",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}, de las Tejedoras del Alto Penumbroso ({npc:264081})",
@@ -191,7 +191,7 @@ return {
 
 	-- Step 34: Thunder Bluff: Morrowgrain Research
 	-- {npc:9076} Ghede · {item:11020} Evergreen Pouch · {item:11024} Evergreen Herb Casing · {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
-	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "",
+	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "{npc:9076} recibe la tierra. El {item:11020} hace crecer un {item:11024} con un paquete de semillas y 2 {quest:3761} una vez cada 10 minutos, y más o menos una cápsula de cada tres tiene de 1 a 5 {item:11040}; el resto, hierbas comunes.",
 	-- {item:11020} Evergreen Pouch
 	["{item:11020}, 1 gold"] = "{item:11020}, 1 de oro",
 	-- {item:11022} Packet of Tharlendris Seeds

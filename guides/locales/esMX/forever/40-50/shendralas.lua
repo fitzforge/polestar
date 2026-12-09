@@ -104,6 +104,7 @@ return {
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
 	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "",
+	["The Unstable Mana Rifts are the floating sparks along the road north, and with the {item:255662} in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up."] = "Los Unstable Mana Rifts son las chispas flotantes a lo largo del camino al norte, y con el {item:255662} en las bolsas dan cristales de maná fusionados. Cada pilón lleva cuatro, y la reparación los consume.",
 	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["{item:255667}, from the Unstable Mana Rifts with the {item:255662}"] = "{item:255667}, de los Unstable Mana Rifts con el {item:255662}",
@@ -112,7 +113,7 @@ return {
 	["The road south of the western pylon"] = "El camino al sur del pilón del oeste",
 	-- {npc:252711} Decrepit Pylon Protector · {item:271882} Pile of Pylon Parts
 	-- plural, as words: Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal · Magram Necrokhans = {npc:253274} Magram Necrokhan · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
-	["The road just south of the pylon, on its west edge, is the quiet side, with no Protectors behind, and from there one {npc:252711} at a time comes away, the one nearest the pylon's south side first. The {item:271882}' Repair and Recharge Pylon takes the four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "",
+	["The road just south of the pylon, on its west edge, is the quiet side, with no Protectors behind, and from there one {npc:252711} at a time comes away, the one nearest the pylon's south side first. The {item:271882}' Repair and Recharge Pylon takes the four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "El camino justo al sur del pilón, pegado a su borde oeste, es el lado tranquilo, sin Protectors a tu espalda, y desde ahí se acerca un {npc:252711} a la vez, primero el más cercano al lado sur del pilón. Repair and Recharge Pylon del {item:271882} usa los cuatro cristales de maná fusionados.\nCuidado: no te acerques a los lados este y noreste del pilón. Ahí los Protectors están de a dos y de a tres, un Corpsefeeder (nivel 45, élite) camina entre ellos y los Magram Necrokhans (élites, 45) están justo más allá: casi todas las muertes grabadas en este pilón ocurrieron al este. Si los Magram te atacan (lo hacen una vez que mataste Magram), espera en la flecha hasta que cualquier Necrokhan junto al pilón se aleje antes de atraer. Los Nascent Pylon Protectors (élites, 43) recorren el camino al sur: déjalos pasar.\nSi mueres aquí, lleva tu fantasma de vuelta a la flecha antes de revivir: los jugadores que revivieron junto al pilón volvieron a morir en segundos.",
 	["the road just south of the western pylon"] = "el camino justo al sur del pilón del oeste",
 
 	-- Step 19: The western pylon: repair it
@@ -128,6 +129,9 @@ return {
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
 	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	-- {item:271882} Pile of Pylon Parts
+	-- plural, as words: Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
+	["The western repair used up the crystals, and the {item:271882} needs four more Coalesced Mana Crystals for the next repair."] = "La reparación del oeste consumió los cristales, y el {item:271882} necesita cuatro cristales de maná fusionados más para la siguiente reparación.",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -171,11 +175,11 @@ return {
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "{npc:255486}, dentro del templo, tiene una tarea para ti ahora que conociste a {npc:254656}: el corazón de un {npc:252711} (42-43, no élite), a poca distancia de vuelta por el camino al norte.",
 
 	-- Step 29: A Heart of Crystal
-	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "",
+	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "La cara oeste del pilón del oeste, donde se reparó, es el lado tranquilo. Las patrullas élite pasan por el camino, y los Protectors están en grupos alrededor del lado este.",
 
 	-- Step 31: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
-	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "",
+	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "El {item:286648} va en un {npc:264149} del camino al norte del templo. El {npc:276401} que sale es élite (nivel 43), pero sale solo: la mayoría de los jugadores de nuestras grabaciones lo mataron sin grupo, desde el nivel 41.",
 
 	-- Step 32: Shadowprey Village
 	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache

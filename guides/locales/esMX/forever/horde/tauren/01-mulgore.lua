@@ -82,14 +82,14 @@ return {
 
 	-- Step 14: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
-	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "",
+	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "Solo {item:6635} muestra al {npc:5891}, en la meseta al este del campamento.",
 	-- {npc:5888} Seer Ravenfeather · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:5888}: {npc:5873} and your {item:5175}"] = "{npc:5888}: {npc:5873} y tu {item:5175}",
 
 	-- Step 15: Kaga Wildhoof
 	-- {npc:265810} Kaga Wildhoof · {area:222} Bloodhoof Village · {area:220} Red Cloud Mesa · {spell:1229451} Boosted Rest · {zone:1456} Thunder Bluff · {zone:1413} Barrens
 	-- was: ["Follow the road north out of {area:220}. {npc:265810} waits on the road just south of {area:222}; /sit by her campfire until you get {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "Sigue el camino al norte saliendo de {area:220}. {npc:265810} espera en el camino justo al sur de {area:222}; /sit junto a su hoguera hasta obtener {spell:1229451}. Con una profesión aprendida, Kaga también ofrece su Campamento 101, que retoma su instructor: en Pezuña de Sangre, en la parada de {zone:1456}, o en el oeste de {zone:1413} para ingeniería."
-	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "",
+	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "{npc:265810} espera en el camino justo al sur de {area:222}, al norte saliendo de {area:220}, y sentarte junto a su hoguera da {spell:1229451}. Con una profesión aprendida, Kaga también ofrece su Campamento 101, que retoma su instructor: en Pezuña de Sangre, en la parada de {zone:1456}, o en el oeste de {zone:1413} para ingeniería.",
 	-- {spell:1229451} Boosted Rest
 	["/sit by Kaga's campfire until you get {spell:1229451}"] = "Usa /sentarse junto a la fogata de Kaga hasta obtener {spell:1229451}",
 
@@ -255,7 +255,7 @@ return {
 	-- Step 50: Dwarven Digging
 	-- {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["The dwarves of the {area:404} carry the Prospector's Picks."] = "",
+	["The dwarves of the {area:404} carry the Prospector's Picks."] = "Los enanos de {area:404} llevan los picos de prospector.",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703}, en la forja de la excavación",
 
@@ -295,7 +295,7 @@ return {
 
 	-- Step 57: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
-	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "",
+	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "{npc:269068} quiere incienso tauren, hecho con cuatro partes que venden {npc:3014}, la herborista; {npc:3012}, proveedora de encantamiento; {npc:3005}, proveedor de peletería, y {npc:3027}, proveedor de cocina.",
 	-- {npc:2987} Eyahn Eagletalon · {npc:269068} Eylah Sunhorn
 	["{npc:2987}, beside {npc:269068}"] = "{npc:2987}, junto a {npc:269068}",
 	-- {item:278079} Bundle of Herbs · {npc:3014} Nida Winterhoof
