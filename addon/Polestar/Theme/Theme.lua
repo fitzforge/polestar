@@ -1093,37 +1093,40 @@ end
 -- scheme for the player's. Its palettes are kept while the live one is,
 -- unless ns.Get answers other values (a profile's card): then each is its
 -- own. -> fn's results
-local drawnAs = { pals = {}, get = ns.Get }
-local function drawnAsDone(wasId, wasPal, ok, ...)
-	drawing.id, drawing.pal = wasId, wasPal
-	if not ok then error((...), 0) end
-	return ...
-end
-function Theme.DrawAs(id, scheme, fn, ...)
-	local live = Theme.SkinId()
-	if not (type(id) == "string" and SKINS[id] and not FAILED[id] and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then id = live end
-	-- A scheme only on a look drawn on Polestar's own that brings none of its own (as the player's scheme).
-	local s = SKINS[id]
-	if s and (baseOf(s) ~= "polestar" or (not s.builtin and field(s, "scheme"))) then scheme = nil end
-	if not (type(scheme) == "string" and (SCHEMES[scheme] or (scheme == "ellesmere" and S))) then scheme = nil end
-	local real = ns.Get == drawnAs.get
-	if real and id == live and not scheme then return fn(...) end
-	local pal
-	if real then
-		local base = Theme.Palette()
-		if drawnAs.base ~= base then drawnAs.base, drawnAs.pals = base, {} end
-		local key = scheme and (id .. "\n" .. scheme) or id
-		pal = drawnAs.pals[key]
-		if not pal then
-			pal = resolve(id, scheme)
-			drawnAs.pals[key] = pal
-		end
-	else
-		pal = resolve(id, scheme)
+-- (In a block of its own: off the main chunk's locals.)
+do
+	local drawnAs = { pals = {}, get = ns.Get }
+	local function drawnAsDone(wasId, wasPal, ok, ...)
+		drawing.id, drawing.pal = wasId, wasPal
+		if not ok then error((...), 0) end
+		return ...
 	end
-	local wasId, wasPal = drawing.id, drawing.pal
-	drawing.id, drawing.pal = id, pal
-	return drawnAsDone(wasId, wasPal, pcall(fn, ...))
+	function Theme.DrawAs(id, scheme, fn, ...)
+		local live = Theme.SkinId()
+		if not (type(id) == "string" and SKINS[id] and not FAILED[id] and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then id = live end
+		-- A scheme only on a look drawn on Polestar's own that brings none of its own (as the player's scheme).
+		local s = SKINS[id]
+		if s and (baseOf(s) ~= "polestar" or (not s.builtin and field(s, "scheme"))) then scheme = nil end
+		if not (type(scheme) == "string" and (SCHEMES[scheme] or (scheme == "ellesmere" and S))) then scheme = nil end
+		local real = ns.Get == drawnAs.get
+		if real and id == live and not scheme then return fn(...) end
+		local pal
+		if real then
+			local base = Theme.Palette()
+			if drawnAs.base ~= base then drawnAs.base, drawnAs.pals = base, {} end
+			local key = scheme and (id .. "\n" .. scheme) or id
+			pal = drawnAs.pals[key]
+			if not pal then
+				pal = resolve(id, scheme)
+				drawnAs.pals[key] = pal
+			end
+		else
+			pal = resolve(id, scheme)
+		end
+		local wasId, wasPal = drawing.id, drawing.pal
+		drawing.id, drawing.pal = id, pal
+		return drawnAsDone(wasId, wasPal, pcall(fn, ...))
+	end
 end
 
 function Theme.Accent()

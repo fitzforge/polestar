@@ -451,9 +451,10 @@ end
 -- (Theme.DrawAs) into a context: its colours (Nav.ReadPalette: the arrow's
 -- own, never Nav's, which the pins and route lines keep in the windows'
 -- skin), the skin's dart, edge and glow, its look's key and the style
--- "skin" stands for. `live` is the live arrow's, read on each change of
--- theme (OnTheme); a sandbox dial (Arrow.PaintDial) reads `sandbox` as it
--- paints, in its look's theme; `cur` is the one being painted.
+-- "skin" stands for. `contexts.live` is the live arrow's, read on each
+-- change of theme (OnTheme); a sandbox dial (Arrow.PaintDial) reads
+-- `contexts.sandbox` as it paints, in its look's theme; `cur` is the one
+-- being painted.
 --
 -- The skin's own dart and its edge (media.dart, media.dartEdge: Skin API 2)
 -- and its glow (the glow token: the light under the flat arrow, behind the
@@ -464,9 +465,11 @@ end
 -- (media.dartEdgeTint: r, g, b).
 ---------------------------------------------------------------------------
 
-local live = { ink = {}, glow = {}, key = "polestar", style = "3d" }
-local sandbox = { ink = {}, glow = {}, key = "polestar", style = "3d" }
-local cur = live
+local contexts = {
+	live = { ink = {}, glow = {}, key = "polestar", style = "3d" },
+	sandbox = { ink = {}, glow = {}, key = "polestar", style = "3d" },
+}
+local cur = contexts.live
 
 -- A colour of the context being painted (Nav's own before its first read).
 local function RGB(name)
@@ -1752,29 +1755,33 @@ end
 ns.RegisterEvent("UI_SCALE_CHANGED", sharpen)
 ns.RegisterEvent("DISPLAY_SIZE_CHANGED", sharpen)
 
-local function onSettings(self)
-	frame:SetScale(clamp(ns.Get("nav.arrowScale"), 0.5, 2, 1))
-	applyAlpha()
-	lastYards = nil -- nav.distanceUnit: redraw the distance on the next sample
-	showEta = ns.Get("nav.arrowEta") and true or false
-	if not showEta and mode == "travel" then hideEta() end
-	applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
-	sharpen()
-	applyLook()
-	applyPosition()
-	self:Refresh()
-end
+-- The settings and the theme read in the arrow's theme, each in a block of
+-- its own: off the main chunk's locals.
+do
+	local function onSettings(self)
+		frame:SetScale(clamp(ns.Get("nav.arrowScale"), 0.5, 2, 1))
+		applyAlpha()
+		lastYards = nil -- nav.distanceUnit: redraw the distance on the next sample
+		showEta = ns.Get("nav.arrowEta") and true or false
+		if not showEta and mode == "travel" then hideEta() end
+		applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
+		sharpen()
+		applyLook()
+		applyPosition()
+		self:Refresh()
+	end
 
-function Arrow:OnSettings()
-	local theme, scheme = look.theme, look.scheme
-	readLook(look)
-	-- A theme of its own picked, or the windows' again: everything it paints read in it anew.
-	if look.theme ~= theme or look.scheme ~= scheme then self:OnTheme() end
-	themed(look, onSettings, self)
+	function Arrow:OnSettings()
+		local theme, scheme = look.theme, look.scheme
+		readLook(look)
+		-- A theme of its own picked, or the windows' again: everything it paints read in it anew.
+		if look.theme ~= theme or look.scheme ~= scheme then self:OnTheme() end
+		themed(look, onSettings, self)
+	end
 end
 
 -- The style a setting stands for on the live arrow: "skin" takes its theme's skin's.
-function Arrow.StyleFor(v) return styleIn(v, live) end
+function Arrow.StyleFor(v) return styleIn(v, contexts.live) end
 
 -- The countdown line (timerText): while a timed quest's timer runs, the
 -- countdown of the arrow's target's quest, else of the timer that ends
@@ -1808,31 +1815,33 @@ end
 Arrow.SyncTimer = syncTimer
 ns.On("QUEST_TIMER", syncTimer)
 
-local function onTheme()
-	readSkin(live)
-	applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
-	dialText(D, look)
-	labelLines()
-	etaColor()
-	Nav.SetHudFont(timerText, "small", skinStyle() and 11 or 12, live.ink)
-	-- Its colours are the theme's: set it afresh.
-	timerShown = nil
-	timerText:Hide()
-	D.timerOn = false
-	dialLayout(D, look, mode ~= "travel" or look.distance)
-	syncTimer()
-	mover:SetColorTexture(Nav.Wash("mover", live.ink))
-	local m = mode
-	mode = nil
-	if m then setMode(m) end
-end
+do
+	local function onTheme()
+		readSkin(contexts.live)
+		applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
+		dialText(D, look)
+		labelLines()
+		etaColor()
+		Nav.SetHudFont(timerText, "small", skinStyle() and 11 or 12, contexts.live.ink)
+		-- Its colours are the theme's: set it afresh.
+		timerShown = nil
+		timerText:Hide()
+		D.timerOn = false
+		dialLayout(D, look, mode ~= "travel" or look.distance)
+		syncTimer()
+		mover:SetColorTexture(Nav.Wash("mover", contexts.live.ink))
+		local m = mode
+		mode = nil
+		if m then setMode(m) end
+	end
 
-function Arrow:OnTheme()
-	readLook(look)
-	themed(look, onTheme)
-	-- The live frame is the windows' skin's and layout's to hook, whatever theme it is drawn in.
-	local Theme = ns.Theme
-	if Theme and Theme.SkinHook then Theme.SkinHook("arrow", frame, style, Arrow.skinParts) end
+	function Arrow:OnTheme()
+		readLook(look)
+		themed(look, onTheme)
+		-- The live frame is the windows' skin's and layout's to hook, whatever theme it is drawn in.
+		local Theme = ns.Theme
+		if Theme and Theme.SkinHook then Theme.SkinHook("arrow", frame, style, Arrow.skinParts) end
+	end
 end
 
 function Arrow:OnTarget(target)
@@ -1935,8 +1944,8 @@ Arrow.PulseDial = dialPulse          -- (dial, seconds): one frame of the arriva
 -- dial's theme). The theme is look `lk`'s (lk.theme, lk.scheme: the arrow's
 -- own as Arrow.ReadLook reads it, a card's other one), read as it paints.
 local function paintDial(d, lk, s, state, angle, dist, label, eta)
-	readSkin(sandbox)
-	s = styleIn(s, sandbox)
+	readSkin(contexts.sandbox)
+	s = styleIn(s, contexts.sandbox)
 	if s ~= d.style then d.style, d.shownFrame, d.nextFrame, d.mix = s, -1, -1, -1 end
 	local travel = state == "travel"
 	d.dial:Show()
@@ -1968,7 +1977,7 @@ end
 
 function Arrow.PaintDial(d, lk, s, state, angle, dist, label, eta)
 	local was = cur
-	cur = sandbox
+	cur = contexts.sandbox
 	local ok, err = pcall(themed, lk, paintDial, d, lk, s, state, angle, dist, label, eta)
 	cur = was
 	if not ok then error(err, 0) end
