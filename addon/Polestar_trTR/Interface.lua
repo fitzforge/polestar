@@ -1786,7 +1786,7 @@ L["Toast for a new suggestion"] = "Yeni öneri için bildirim"
 L["While the guide window is hidden, a new suggestion shows as a small card near the top of the screen. Off, the window's While you're here panel still lists it."] = "Rehber penceresi gizliyken yeni bir öneri ekranın üst kısmında küçük bir kart olarak görünür. Kapalıyken öneri yine pencerenin Buradayken panelinde listelenir."
 L["Wait for Wayfarer"] = "Wayfarer'ı bekle"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Her otomatik görev kabulü, teslimi ve ödül seçiminden önce 200 ms bekler, böylece Wayfarer pencereyi fark edip okuyabilir."
-L["The language Polestar shows and the sounds it plays."] = "Polestar'ın gösterdiği dil ve çaldığı sesler."
+L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -5317,9 +5317,9 @@ L["New settings page"] = "Yeni ayarlar sayfası"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "Ayarların gruplar halinde bir önizlemesi; sekmeler, bir filtre ve satırların yanında bir önizleme ile. Ayarlar aynı; şimdiki sayfayı kullanmak için kapat."
 L["New settings in this group"] = "Bu gruptaki yeni ayarlar"
 L["Add-ons"] = "Eklentiler"
-L["Language, profiles and gamepad."] = "Dil, profiller ve gamepad."
 L["Other addons, community guides and the recorder."] = "Diğer eklentiler, topluluk rehberleri ve kaydedici."
 L["The settings window's text: it multiplies Polestar's general text size."] = "Ayarlar penceresinin yazısı: Polestar'ın genel yazı boyutunu çarpar."
+L["Language, sounds, profiles and gamepad."] = "Dil, sesler, profiller ve gamepad."
 
 -- UI/Essentials.lua
 L["Most used"] = "En çok kullanılanlar"
@@ -6160,6 +6160,7 @@ L["The raid warning sound as your breath runs out, with Warn when out of breath 
 L["The quest log's open and close sounds as Free mode turns on and off."] = "Serbest mod açılıp kapanırken görev günlüğünün açılma ve kapanma sesleri."
 L["Game menu click"] = "Oyun menüsü tıklaması"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "Oyun menüsündeki Polestar düğmesinin tıklama sesi, menünün kendi düğmeleri gibi."
+L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çaldığı tüm sesler, her biri kendi anahtarıyla."
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
@@ -6225,7 +6226,6 @@ L["The click of Polestar's button in the game menu, as the menu's own buttons cl
 -- L["Do or skip what's left, and the guide ends."] = "Kalanları yap ya da atla, ardından rehber biter."
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = "Tamamlanan hedefler yerinde kalmak yerine, kompakt moddaki gibi tek bir “✓ N bitti” satırına katlanır."
 -- L["Then any of: %s"] = "Sonra şunlardan herhangi biri: %s"
--- L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Rehber penceresinin üzerinde bir dikkat kartı göründüğünde (yeni açılan bir zindan, Auction House'tan alınacaklar, daha yeni bir Polestar) ve bir sınıf görevi zincirinin kartı rehber penceresinde ilk kez göründüğünde kısa bir çan sesi. Seviye atlayınca çıkan büyü kartları ve eski rank kartları sessiz kalır. Oyunun ses efektleri kapalıyken kapalıdır."
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "Teslim edebileceğin tamamlanmış görevlerden gelecek XP'yi oyunun XP çubuğunda ve ipucunda gösterir."
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "Death Wish elitler için büyük bir bekleme süreli beceridir ve korkuyu kırar; Flurry'yi de açar."
@@ -6233,3 +6233,5 @@ L["The click of Polestar's button in the game menu, as the menu's own buttons cl
 -- L["None to hand in"] = "Teslim edilecek görev yok"
 -- L["Quest log is clean"] = "Görev günlüğü temiz"
 -- L["Free mode page"] = "Serbest mod sayfası"
+-- L["The language Polestar shows and the sounds it plays."] = "Polestar'ın gösterdiği dil ve çaldığı sesler."
+-- L["Language, profiles and gamepad."] = "Dil, profiller ve gamepad."

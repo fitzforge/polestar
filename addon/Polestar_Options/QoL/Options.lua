@@ -373,7 +373,7 @@ register(QOL, L["Travel"], L["Death"], {
 		help = L["As a ghost, points the arrow at the faster way back: your corpse or the nearest Spirit Healer."], search = "death, die, dead, ghost, corpse run, graveyard, spirit healer" },
 	{ kind = "toggle", key = "qol.breathWarning", label = L["Warn when out of breath"],
 		help = L["Under water, a red edge round the screen, a sound and a taskbar flash with 10 seconds of breath left, and again at 4."], search = "breath, drowning, underwater, swim" },
-	-- Its home is Setup > General > Sounds (UI/Sounds.lua).
+	-- Its home is Setup > Sounds (UI/Sounds.lua).
 	Ref("toggle", "qol.breathWarningSound", { label = L["Sound"], child = true }),
 	{ kind = "toggle", key = "qol.autoReleasePvP", label = L["Release in battlegrounds"],
 		help = L["Releases your spirit at once when you die in a battleground, unless you can resurrect yourself or someone offers to. Hold Shift to stay."], search = "auto release, pvp, battleground, bg, release spirit" },

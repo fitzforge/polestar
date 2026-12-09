@@ -637,7 +637,7 @@ local function loadHidden()
 end
 
 -- Polestar's sounds, each tied to something it shows, go through these:
--- silent with "Polestar sounds" off (ui.sounds, Setup > General > Sounds)
+-- silent with "Polestar sounds" off (ui.sounds, Setup > Sounds)
 -- and while Polestar is hidden. `kind` "arrow" (the arrival chime) is silent
 -- only while hiding takes the arrow; "game" (a game in the Arcade) keeps the
 -- game's own sound switch and plays whatever ui.sounds says.

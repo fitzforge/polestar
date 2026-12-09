@@ -754,6 +754,12 @@
 -- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
 --   From players' recordings: most start around %s and finish around %s.
 --   Expected from our route model: start around %s, finish around %s.
+
+-- Machine-translated, to be reviewed (Setup's own Sounds page, 9 Dec 2026): translated by an AI model (Claude
+-- Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its
+-- line below, and take its key off this list.
+--   Every sound Polestar plays, each with its own switch.
+--   Language, sounds, profiles and gamepad.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhCN") then return end
 local L = ns.L
@@ -3695,7 +3701,7 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "等待Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "每次自动接受任务、交还任务和选择奖励前等待200毫秒，让Wayfarer有时间察觉并读取窗口。"
 L["Turkish"] = "土耳其语"
-L["The language Polestar shows and the sounds it plays."] = "Polestar 显示的语言和播放的声音。"
+L["The language Polestar shows."] = "Polestar 显示的语言。"
 
 -- Rares/Rares.lua
 L["Raid warning"] = "团队通知"
@@ -6060,7 +6066,6 @@ L["%d changed"] = "%d 项已更改"
 
 -- UI/Grouped.lua
 L["Add-ons"] = "插件"
-L["Language, profiles and gamepad."] = "语言、配置方案和手柄。"
 L["Other addons, community guides and the recorder."] = "其他插件、社区指南和记录器。"
 L["What Polestar does for you while you level: suggestions, quests, rewards, buttons, rares."] = "升级时 Polestar 为你做的事：建议、任务、奖励、按钮、稀有怪。"
 L["The arrow, its routes, and what Polestar draws on the world map and the minimap."] = "箭头、它的路线，以及 Polestar 在世界地图和小地图上绘制的内容。"
@@ -6094,6 +6099,7 @@ L["New settings page"] = "新设置页面"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "设置的预览布局：分组显示，带标签页、筛选和行旁的预览。设置相同；关闭即回到当前页面。"
 L["New settings in this group"] = "此组中的新设置"
 L["The settings window's text: it multiplies Polestar's general text size."] = "设置窗口的文字：在 Polestar 通用文字大小的基础上缩放。"
+L["Language, sounds, profiles and gamepad."] = "语言、声音、配置方案和手柄。"
 
 -- UI/Essentials.lua
 L["Most used"] = "常用设置"
@@ -6907,6 +6913,7 @@ L["Rare alert sound"] = "稀有提醒声音"
 L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = "调试已开启：查找器的通信和隐藏的聊天通知将显示在聊天框中。"
 L["Debug off."] = "调试已关闭。"
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder：打开面板。其他命令：search、stop、announce、on、off、test、reset、debug。"
+L["Every sound Polestar plays, each with its own switch."] = "Polestar 播放的所有声音，每个都有各自的开关。"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -7451,10 +7458,11 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "在游戏经验条和悬浮提示中，显示交还已完成任务可获得的经验。"
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "死亡之愿是对精英怪物的强力冷却技，也是驱除恐惧的手段；还开启了乱舞。"
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "以像素和屏幕比例表示：点击数字输入像素，或拖动窗口角落的把手。在“自动”下更改会切换为“固定”。较长的步骤可滚动。"
--- L["The language Polestar shows."] = "Polestar 显示的语言。"
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "职业任务链的卡片或提醒首次显示时播放一声短促的提示音。游戏音效关闭时不播放。"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = "指南提示使用炉石时，会在任务物品和目标按钮旁显示炉石按钮。下一段路线需要使用炉石或职业传送时，可用这个按钮或箭头上的图标施放。支持绑定快捷键。箭头上的旅行按钮单独设置。"
 -- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "下一段路线需要使用炉石、传送法术或物品时，箭头会显示对应图标。点击图标使用，右键点击箭头跳过这一段。动作按钮中的炉石单独设置。"
 -- L["Then any of: %s"] = "后续可接：%s"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "指南窗口上方显示提示卡片时（地下城开放、拍卖行购买、Polestar 新版本），以及职业任务链卡片首次在指南窗口中显示时，播放一声短促的提示音。升级法术和旧等级法术卡片不会发声。游戏音效关闭时不播放。"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "指南窗口上方显示提示卡片时（地下城开放、拍卖行购买、Polestar 新版本），以及职业任务链卡片首次在指南窗口中显示时，播放一声短促的提示音。升级法术和旧等级法术卡片不会发声。游戏音效关闭时不播放。"
+-- L["The language Polestar shows and the sounds it plays."] = "Polestar 显示的语言和播放的声音。"
+-- L["Language, profiles and gamepad."] = "语言、配置方案和手柄。"
