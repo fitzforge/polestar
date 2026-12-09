@@ -2252,6 +2252,10 @@ L["After the runs: Hand in their quests from the Dungeons window, where they sta
 L["These are %d quests; your quest log has room for %d."] = "共有 %d 个任务；你的任务日志还能容纳 %d 个。"
 L["%s: go inside once"] = "%s：进入一次"
 L["Comes back at %s with %s: %s"] = "在%s带着%s回来：%s"
+L["Left out because you skipped them: %s"] = "因你跳过了相关任务，路线略过：%s"
+L["%s needs %s: its page has a guide to it."] = "%s 需要 %s，可在该地下城页面查看对应的指南。"
+L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "打完后，回到「地下城」窗口点击「交还任务」。之前勾选的地下城会保留。"
+L["These are %d quests; your quest log has room for %d."] = "需接取 %d 个任务，任务日志还剩 %d 个空位。"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -3066,6 +3070,14 @@ L["One guide to every chosen dungeon's quests, the shortest way from where you s
 L["%d dungeons chosen: %s"] = "已选择 %d 个地下城：%s"
 L["None of the chosen dungeons has a quest you can pick up now."] = "所选地下城目前都没有可接取的任务。"
 L["None of the chosen dungeons' quests can be handed in yet."] = "所选地下城的任务目前都还不能交还。"
+L["Choose it to pick up its quests on one route with the other dungeons you choose."] = "勾选后，这个地下城的任务会与其他已选地下城的任务一起规划接取路线。"
+L["Hand in their quests"] = "交还任务"
+L["One guide that hands in the chosen dungeons' quests, the shortest way from where you stand. It opens in a new tab."] = "从你当前位置出发，按最短路线交还所选地下城的任务。指南会在新标签页打开。"
+L["Pick up their quests"] = "接受任务"
+L["One guide to every chosen dungeon's quests, the shortest way from where you stand. It opens in a new tab."] = "从你当前位置出发，按最短路线接取所选地下城的任务。指南会在新标签页打开。"
+L["%d dungeons chosen: %s"] = "已选 %d 个地下城：%s"
+L["None of the chosen dungeons has a quest you can pick up now."] = "所选地下城目前没有可接取的任务。"
+L["None of the chosen dungeons' quests can be handed in yet."] = "所选地下城暂时没有可交还的任务。"
 
 -- UI/RouteChoice.lua
 L["Right here"] = "就在这里"
@@ -4616,6 +4628,16 @@ L["Abandon selected (%d)"] = "放弃所选（%d）"
 L["Abandon selected"] = "放弃所选"
 L["From %s (guide you left)"] = "来自%s（你离开的指南）"
 L["Behind you (%s)"] = "已落在身后（%s）"
+L["Guide me to all"] = "指引我交还全部"
+L["A travel order for every finished quest in your log, including those kept for a later guide."] = "为任务日志中所有已完成的任务安排交还顺序，包括留待后续指南交还的任务。"
+L["Guide me to this hand-in"] = "指引我交还此任务"
+L["Your route leaves these finished quests behind. Pick a quest's arrow for its hand-in. Guide me to all includes every finished quest in your log. Grey quests give almost no XP any more. Abandon them if you won't pass by."] = "这些任务已经完成，但后续路线不会交还。点击任务旁的箭头可前往交还。「指引我交还全部」会纳入日志中所有已完成的任务。灰色任务几乎不再提供经验，如果不顺路，可以放弃。"
+L["Pick a quest's arrow for its hand-in. Guide me to all estimates a travel order for every finished quest in your log. Unknown locations stay listed for manual hand-in. Grey quests give almost no XP any more."] = "点击任务旁的箭头可前往交还。「指引我交还全部」会为日志中所有已完成的任务估算交还顺序。交还地点未知的任务仍会列出，可手动交还。灰色任务几乎不再提供经验。"
+L["Select all"] = "全选"
+L["Abandon selected (%d)"] = "放弃所选任务（%d）"
+L["Abandon selected"] = "放弃所选任务"
+L["From %s (guide you left)"] = "来自 %s（已离开该指南）"
+L["Behind you (%s)"] = "已过交还步骤（%s）"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "新技能"
@@ -6224,6 +6246,7 @@ L["Wait until combat ends to load the quest data."] = "请等战斗结束后再�
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "交还任务指南无法加载。请检查插件 Polestar_FreeMode 是否已安装并启用。"
 L["None of these has a known place to hand it in."] = "这些任务都没有已知的交还地点。"
 L["This quest is not ready to hand in."] = "此任务尚不可交还。"
+L["This quest is not ready to hand in."] = "此任务暂不可交还。"
 
 -- Lookup/Free.lua
 L["Free mode starts after combat."] = "自由模式将在战斗结束后启动。"
