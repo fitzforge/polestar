@@ -365,6 +365,15 @@ version throughout.
    (spawn jumps, moved points and hand-ins, roles gained or lost) is
    explained or fixed before the release goes on. A fix is a correction
    record or a data-build rule, never an entry that silences the gate.
+   The review is kept with the table: the sha256 of the `data-diff.json` it
+   read. A rebuild whose table is byte for byte the reviewed one needs no
+   second review; new rows, or a source bump, do.
+
+   Once the data is built on the frozen tree, a fact found wrong is a
+   correction record and one rebuild, run with `--accept` from the start
+   (`forge data build --accept ...` with the same options): the correction is
+   why the statistics move, so a build stopped by them and run again proves
+   nothing. The data diff and its review still read the rebuild.
 
 3. Run the whole suite with the data built (nothing skips for missing data
    now):
