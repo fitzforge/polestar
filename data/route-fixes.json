@@ -11299,7 +11299,7 @@
 			},
 			{
 				"q": 1149,
-				"reason": "Catch-up in forever/horde/30-40/02-thousand-needles (#2635): a character who skipped forever/horde/07-ashenvale arrives at 30 without Test of Faith (1149), so Test of Endurance (1150, Grenka's claw in the harpy den the guide works anyway) was hidden. Dorn's step on the Freewind stop now does Test of Faith first, `when !turnedin 1149`, so 07's players see none of it: a jump off the planks beside Dorn, 1,050 XP at full rate (level 26, paid in full up to 31), and it opens 1150 (2,450 XP). Recordings: 12 players took and handed it in at 28-34, all at Dorn.",
+				"reason": "Catch-up in forever/horde/30-40/02-thousand-needles (#2635): a character who skipped forever/horde/07-ashenvale arrives at 30 without Test of Faith (1149), so Test of Endurance (1150, Grenka's claw in the harpy den the guide works anyway) was hidden. Dorn's step on the Freewind stop now does Test of Faith first, `when !turnedin 1149`, so 07's players see none of it: a leap off the end of the wooden planks on the cliff Dorn sends the player to (#2615, #5519), 1,050 XP at full rate (level 26, paid in full up to 31), and it opens 1150 (2,450 XP). Recordings: 12 players took and handed it in at 28-34, all at Dorn.",
 				"issue": "#2635"
 			},
 			{
@@ -12457,6 +12457,140 @@
 				"q": 97956,
 				"reason": "#2749 (Liquidor): Camping 101: Fishing (level 6 from 4, 270 XP; needs the profession at accept) from the campfire of Tirisfal (Eleanor), as a required accept in its own `when skill` step after the campfire's steps, handed to Clyde Kellen east of Brill, after the last Brill stop with the class trainers (players' recordings: 11 took it, 10 handed it in) in a `when onquest` step. Every Camping 101 a start's camp gives is in the route now (#2749, decided): a player without the profession never sees either step; one with it gets the trip to its trainer, even off the route.",
 				"issue": "#2749"
+			},
+			{
+				"q": 79362,
+				"reason": "#4178 (mgbagwojuanya): Grant's Shield (level 25, from 18, 2,000 XP, Alliance) was in no guide. It starts from the Grant's Shield item that Lost Knights (272291, 25) drop; they stand among the Raven Hill Cemetery skeletons (13-26,32-46) and on the hillside east and south-east of Darkshire (75-81), both places the Duskwood loop already works (The Night Watch, Rot Blossoms). Its Grant's Mace drops from the same Skeletal Horrors, Fiends and Healers (players' recordings: 14 people looted it from Horrors at about 5%, 6 from Fiends at about 3%, 3 from Healers; looted mostly at 80.7,59.8 and 22.8,43.5), and Sirra Von'Indi takes it in Darkshire (players' recordings: 51 people took it, with 48 hand-ins to her). The drop has no known chance, so the writer makes the accept optional, as for Merrick's Bow (96138).",
+				"issue": "#4178"
+			},
+			{
+				"q": 79363,
+				"reason": "#4178 (mgbagwojuanya): Silvia's Sword (level 27, from 18, 2,200 XP, Alliance), Grant's Shield's pair, was in no guide. It starts from the Silvia's Sword item that Lost Defenders (272284, 24) drop and asks for 7 Defias Night Blades (909, 25) and 2 Defias Enchanters (910, 26), who stand at Addle's Stead (20-24,70-73) and at 48-50,75-77, with Lost Defenders among them; players' recordings place the kills at 49.6,76.1 and 20.2,70.3. Sirra Von'Indi takes it in Darkshire (players' recordings: 20 people took it, with 16 hand-ins to her). Its level fits the Duskwood guide (27-29).",
+				"issue": "#4178"
+			},
+			{
+				"q": 97170,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97170, for Humans only) is taken at Randal Hunter with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Katie Hunter beside the trainer once Riding is learned (players' recordings to 2026-11-19: 18 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97045,
+				"after": [
+					"turnin",
+					97170
+				],
+				"reason": "Alliance route, the free first mount: Your First Horse (97045) is Katie Hunter's free first mount for a Human who hands in Learning to Ride (97170): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 12 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97074,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97074, for Night Elves only) is taken at Jartsam with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Lelanai beside the trainer once Riding is learned (players' recordings to 2026-11-19: 25 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 95511,
+				"after": [
+					"turnin",
+					97074
+				],
+				"reason": "Alliance route, the free first mount: Your First Feline Friend (95511) is Lelanai's free first mount for a Night Elf who hands in Learning to Ride (97074): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 23 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97018,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97018, for Dwarves only) is taken at Ultham Ironhorn with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Veron Amberstill beside the trainer once Riding is learned (players' recordings to 2026-11-19: 16 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97017,
+				"after": [
+					"turnin",
+					97018
+				],
+				"reason": "Alliance route, the free first mount: Your First Riding Ram (97017) is Veron Amberstill's free first mount for a Dwarf who hands in Learning to Ride (97018): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 15 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97188,
+				"reason": "Alliance route, the free first mount: Learning to Ride (97188, for Gnomes only) is taken at Binjy Featherwhistle with the riding step at 40 (alliance/40-50/01-stranglethorn-vale) and handed in at Milli Featherwhistle beside the trainer once Riding is learned (players' recordings to 2026-11-19: 13 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 97046,
+				"after": [
+					"turnin",
+					97188
+				],
+				"reason": "Alliance route, the free first mount: Your First Mechanostrider (97046) is Milli Featherwhistle's free first mount for a Gnome who hands in Learning to Ride (97188): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 13 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97194,
+				"reason": "Horde route, the free first mount: Learning to Ride (97194, for Orcs only) is taken at Kildar with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Ogunaro Wolfrunner beside the trainer once Riding is learned (players' recordings to 2026-11-19: 11 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96994,
+				"after": [
+					"turnin",
+					97194
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Wolf (96994) is Ogunaro Wolfrunner's free first mount for an Orc who hands in Learning to Ride (97194): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 10 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97200,
+				"reason": "Horde route, the free first mount: Learning to Ride (97200, for Trolls only) is taken at Xar'Ti with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Zjolnir beside the trainer once Riding is learned (players' recordings to 2026-11-19: 8 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96989,
+				"after": [
+					"turnin",
+					97200
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Raptor (96989) is Zjolnir's free first mount for a Troll who hands in Learning to Ride (97200): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 8 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97204,
+				"reason": "Horde route, the free first mount: Learning to Ride (97204, for Tauren only) is taken at Kar Stormsinger with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Harb Clawhoof beside the trainer once Riding is learned (players' recordings to 2026-11-19: 14 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96982,
+				"after": [
+					"turnin",
+					97204
+				],
+				"reason": "Horde route, the free first mount: Your First Riding Kodo (96982) is Harb Clawhoof's free first mount for a Tauren who hands in Learning to Ride (97204): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 13 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 97203,
+				"reason": "Horde route, the free first mount: Learning to Ride (97203, for Undead only) is taken at Velma Warnam with the riding step at 40 (horde/40-50/01-stranglethorn-vale and 02-feralas) and handed in at Zachariah Post beside the trainer once Riding is learned (players' recordings to 2026-11-19: 19 people handed it in there).",
+				"issue": "-"
+			},
+			{
+				"q": 96997,
+				"after": [
+					"turnin",
+					97203
+				],
+				"reason": "Horde route, the free first mount: A Steed in Death as They Were in Life (96997) is Zachariah Post's free first mount for an Undead who hands in Learning to Ride (97203): talk to each mount on show, pick one as the reward, at the same stop (players' recordings to 2026-11-19: 18 people handed it in there; no other race was offered it).",
+				"issue": "-"
+			},
+			{
+				"q": 4244,
+				"after": ["turnin", 4243],
+				"reason": "Chasing A-Me 01 (4244): A-Me 01 takes a Mithril Casing (10561) right where part 1 is handed in; the guides' Gadgetzan tip tells players to buy one for this chain, which the route then never took (#5517). Players' recordings to 2026-12-07: 71 people took 4244 at A-Me 01. Its step holds only a player with the casing (guide-fixes 5517-a-me-casing).",
+				"issue": 5517
+			},
+			{
+				"q": 4245,
+				"after": ["turnin", 4244],
+				"reason": "Chasing A-Me 01 (4245): the escort from Ironstone Plateau back to Karna Remtravel at Marshal's Refuge, offered once 4244 is handed in. Players' recordings to 2026-12-07: 29 people handed it in to Karna (#5517).",
+				"issue": 5517
 			}
 		],
 		"skip": [
@@ -13154,6 +13288,12 @@
 				"faction": "Alliance",
 				"reason": "Crimson Crate Delivery (29, 1,200 XP) is James Halloran's breadcrumb to Howin Kindfeather, whose follow-up is Razormaw Needling (98245). Three players on 0.4.2.2 (#3782, #3783, #3786) found Halloran no longer offers it once Needling is done, and the route takes and hands in Needling at Howin on 06-wetlands' east loop before Crocs of the Sky (98072, its prerequisite) is handed in. Taking it before Needling would mean leaving Howin's raptors until after the last Menethil stop and walking back east, so it is left out of 06-wetlands and 30-40/01-hillsbrad-foothills.",
 				"issue": "#3782"
+			},
+			{
+				"q": 2521,
+				"faction": "Alliance",
+				"reason": "To Serve Kum'isha (2521) is the old version of the quest: in players' recordings Kum'isha the Collector refused it to 51 people of level 45 or more (38 established) and gave her Forever version (93685) only after The Found One (93684, from Magtoor in the Swamp of Sorrows). The Burning Steppes guide asked for 2521 when a Flawless Draenethyst Sphere dropped, a quest she never gives; the chain behind 93685 is not on the route.",
+				"issue": "#4597"
 			}
 		],
 		"revert": [
@@ -17630,6 +17770,12 @@
 				"guide": "forever/alliance/30-40/01-hillsbrad-foothills",
 				"reason": "It needs 3 quests from 06-wetlands first (Gleaning Our Future (98310), Understanding Our Present (98216), Uncovering the Past (299); about 8,550 XP of work at this visit's level): too long to bring back.",
 				"issue": "#2635"
+			},
+			{
+				"q": 529,
+				"guide": "forever/horde/30-40/01-hillsbrad-foothills",
+				"reason": "The accept on arrival at Tarren Mill is for characters who handed in the peasants (528) on the 23-25 visit. Characters without them take the fields (527) on the loop to the smithy and the peasants (528) on the yeti loop, and get Battle of Hillsbrad 529 from Darthalia after that; the town hall (532) and the mine's foreman (539) after it are two more walks out and back, so the guide leaves those to them (players' recordings: these characters walked out of Tarren Mill and back 12 times in this guide, against 5 for the others).",
+				"issue": "#5241"
 			},
 			{
 				"q": 290,

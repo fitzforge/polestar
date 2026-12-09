@@ -29,12 +29,12 @@ return {
 	-- Step 4: Reagent Pouch
 	-- {area:923} Stonesplinter Valley · {area:144} Thelsamar · {spell:1245113} Lightning Bolts
 	-- plural, as words: Stonesplinter Seers = {npc:1166} Stonesplinter Seer
-	["The Stonesplinter Seers (level 13-14) stand among the troggs of {area:923} in the south of the loch, and in the trogg camps north-east of {area:144}. They throw {spell:1245113} from 40 yards and run for help when hurt: pull one at a time. Respawn about five minutes."] = "Die Stonesplinter Seers (Stufe 13-14) halten sich bei den Troggs von {area:923} im Süden des Sees auf, außerdem in den Trogglagern nordöstlich von {area:144}. Sie werfen aus 40 Metern {spell:1245113} und rufen bei Verletzung um Hilfe: Pull sie einzeln. Respawn etwa fünf Minuten.",
+	["The Stonesplinter Seers (level 13-14) stand among the troggs of {area:923} in the south of the loch, and in the trogg camps north-east of {area:144}. They throw {spell:1245113} from 40 yards and run for help when hurt: pull one at a time. Respawn about five minutes."] = "Die Seher der Splittersteintroggs (Stufe 13-14) halten sich bei den Troggs von {area:923} im Süden des Sees auf, außerdem in den Trogglagern nordöstlich von {area:144}. Sie werfen aus 40 Metern {spell:1245113} und rufen bei Verletzung um Hilfe: Pull sie einzeln. Respawn etwa fünf Minuten.",
 
 	-- Step 5: Fire Tar
 	-- {area:149} Silver Stream Mine · {area:144} Thelsamar · {spell:2136} Fire Blast · {spell:134} Fire Shield
 	-- plural, as words: Tunnel Rat Geomancers = {npc:1174} Tunnel Rat Geomancer
-	["The Tunnel Rat Geomancers (level 12-13) work only inside the {area:149} at the north end of the loch, past {area:144}. They cast {spell:2136} behind a {spell:134} and run for help at low health."] = "Die Tunnel Rat Geomancers (Stufe 12-13) arbeiten nur in der {area:149} am Nordende des Sees, hinter {area:144}. Sie wirken {spell:2136} hinter einem {spell:134} und rufen bei niedriger Gesundheit um Hilfe.",
+	["The Tunnel Rat Geomancers (level 12-13) work only inside the {area:149} at the north end of the loch, past {area:144}. They cast {spell:2136} behind a {spell:134} and run for help at low health."] = "Die Geomanten der Tunnelratten (Stufe 12-13) arbeiten nur in der {area:149} am Nordende des Sees, hinter {area:144}. Sie wirken {spell:2136} hinter einem {spell:134} und rufen bei niedriger Gesundheit um Hilfe.",
 
 	-- Step 6: Braldir Ashmantle
 	-- {npc:257808} Braldir Ashmantle · {item:6636} Fire Sapta
@@ -59,7 +59,7 @@ return {
 	-- {object:61934} Brazier of the Dormant Flame
 	["The {object:61934}"] = "{object:61934}",
 	-- {object:61934} Brazier of the Dormant Flame · {item:277329} Torch of Eternal Flame
-	["The {object:61934} is atop the shrine and takes the ember with the torch in the bags, and a second click gives the next quest: the lit {item:277329}."] = "",
+	["The {object:61934} is atop the shrine and takes the ember with the torch in the bags, and a second click gives the next quest: the lit {item:277329}."] = "Die {object:61934} steht auf dem Schrein und nimmt die Glut mit der Fackel aus den Taschen auf; ein zweiter Klick gibt die nächste Quest: das entzündete {item:277329}.",
 
 	-- Step 10: Bruegs Kindleborn
 	-- {npc:257597} Bruegs Kindleborn · {item:5176} Fire Totem

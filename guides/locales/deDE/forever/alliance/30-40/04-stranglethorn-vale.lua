@@ -14,7 +14,6 @@ return {
 
 	-- Step 2: Booty Bay
 	-- {npc:4631} Wharfmaster Lozgil · {zone:1443} Desolace
-	-- was: ["{npc:4631} stands on the dock where the boat lands. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of the loop."] = "{npc:4631} steht am Steg, wo das Boot anlegt. Binde deinen Ruhestein im Gasthaus: so kommst du am Ende der Schleife vom Norden des Dschungels hierher zurück."
 	["{npc:4631} stands on the dock where the boat lands. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "{npc:4631} steht am Steg, wo das Boot anlegt. Binde deinen Ruhestein im Gasthaus: so kommst du am Ende der Schleife vom Norden des Dschungels hierher zurück und noch einmal am Ende der zweiten Schleife, nach {zone:1443}.",
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the dock"] = "{npc:4631}, am Steg",
@@ -198,7 +197,7 @@ return {
 
 	-- Step 30: Heartswood
 	-- {quest:1738} Heartswood · {area:413} Maestra's Post · {area:415} Astranaar · {quest:65602} What Is Love? · {item:190309} Wooden Figurine · {item:190307} Unlit Torch
-	["The {quest:1738} is a glowing tree north of the road to {area:413}, in the hills north-west of {area:415}. For {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0): the {item:190307} on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon."] = "",
+	["The {quest:1738} is a glowing tree north of the road to {area:413}, in the hills north-west of {area:415}. For {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0): the {item:190307} on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon."] = "{quest:1738} ist ein leuchtender Baum nördlich der Straße nach {area:413}, in den Hügeln nordwestlich von {area:415}. Für {quest:65602} liegt {item:190309} in einem Haus zwischen den Bäumen nördlich von {area:413} (26.6,22.0): {item:190307} vom Tisch draußen entzündest du an einem Lagerfeuer, und am Karren des Archäologen lockt sie die Gestalt im Haus von der Figur oben weg. Die Straße nach Westen führt weiter nach Stonetalon.",
 	-- {item:190309} Wooden Figurine · {area:413} Maestra's Post
 	["{item:190309}, north of {area:413}"] = "{item:190309}, nördlich von {area:413}",
 

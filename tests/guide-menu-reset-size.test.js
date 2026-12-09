@@ -20,7 +20,7 @@ local GF = Polestar.UI.GuideFrame
 GF.Layout(); stub.advance(1)
 ${body}`;
 
-test('Reset window size: greyed at the defaults; after a change it puts width, scale and height cap back, the place kept', () => {
+test('Reset window size: no row at the defaults; after a change it puts width, scale and height cap back, the place kept', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(`
 		local W = Polestar.Widgets
 		local function row()
@@ -37,14 +37,14 @@ test('Reset window size: greyed at the defaults; after a change it puts width, s
 		Polestar.Set("ui.pos", { 100, 600 })
 		local after = row()
 		after.onClick()
-		emit({ before = before and before.disabled or false, after = after.disabled or false,
+		emit({ before = before and true or false, after = after.disabled or false,
 			width = Polestar.Get("ui.width"), scale = Polestar.Get("ui.scale"), maxHeight = Polestar.Get("ui.maxHeight"),
 			stored = Polestar.GetStored("ui.width") or false, frameW = PolestarGuideFrame:GetWidth(),
-			pos = Polestar.Get("ui.pos")[1], again = row().disabled or false })`) }).emitted[0];
-	assert.equal(out.before, true, 'nothing to reset at the defaults');
+			pos = Polestar.Get("ui.pos")[1], again = row() and true or false })`) }).emitted[0];
+	assert.equal(out.before, false, 'nothing to reset at the defaults: no row');
 	assert.equal(out.after, false);
 	assert.deepEqual([out.width, out.scale, out.maxHeight, out.stored], [340, 1, 0.5, false], 'back to the defaults, nothing stored');
 	assert.equal(out.frameW, 340, 'the window follows');
 	assert.equal(out.pos, 100, 'the window stays where it was put');
-	assert.equal(out.again, true);
+	assert.equal(out.again, false, 'back at the defaults the row goes');
 });

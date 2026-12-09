@@ -25,6 +25,8 @@ return {
 	["The boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street. {npc:3666} stands upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "船停靠在村庄西边。飞行管理员站在旅店南边的山坡上；任务给予者分布在主街两旁。{npc:3666}在旅店楼上：从室内楼梯上去，箭头无法区分楼层。",
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn"] = "{npc:3666}，在旅店楼上",
+	-- {npc:6737} Innkeeper Shaussiy
+	["{npc:6737}, in the same inn"] = "",
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "骷髅海龟",
@@ -51,7 +53,7 @@ return {
 	["Bears and the Blackwood camp"] = "熊和黑木营地",
 	-- {area:442} Auberdine
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "",
+	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "狂暴蓟熊在{area:442}南边的山丘上游荡，暂时不用在熊怪营地杀怪。",
 	-- {npc:3701} Tharnariun Treetender
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
 	["the Rabid Thistle Bears nearest {npc:3701}"] = "{npc:3701} 附近的狂暴蓟熊",
@@ -69,7 +71,7 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "红色水晶",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "{object:175524}位于{area:447}以东山间的一处岩台上。",
 
 	-- Step 12: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature
@@ -136,7 +138,7 @@ return {
 
 	-- Step 22: Ameth'Aran
 	-- {area:447} Ameth'Aran
-	["The flame burns in the south of the {area:447} ruins, to the north."] = "",
+	["The flame burns in the south of the {area:447} ruins, to the north."] = "往北走，火焰在{area:447}废墟南部。",
 
 	-- Step 23: Anaya's Pendant
 	-- {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer

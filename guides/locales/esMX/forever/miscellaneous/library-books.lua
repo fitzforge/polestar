@@ -62,8 +62,7 @@ return {
 
 	-- Step 13: Orgrimmar
 	-- {object:405149} Mural of Ta'zo (no name in this language: may be words) · {object:172961} Valley of Spirits
-	-- was: ["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "El {object:405149} es la tabla de piedra apoyada contra la pared en {object:172961}, de camino a los instructores de magos. Úsala para tomar el libro."
-	["The {object:405149}, the stone tablet leaning against the wall in the {object:172961} on the way to the mage trainers, holds the book."] = "",
+	["The {object:405149}, the stone tablet leaning against the wall in the {object:172961} on the way to the mage trainers, holds the book."] = "El Mural de Ta'zo, la tabla de piedra apoyada contra la pared en {object:172961}, de camino a los instructores de magos, guarda el libro.",
 
 	-- Step 14: The library: first books
 	["The library: first books"] = "La biblioteca: primeros libros",

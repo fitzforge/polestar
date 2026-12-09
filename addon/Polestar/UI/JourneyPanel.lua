@@ -27,7 +27,10 @@
 -- an x, "Back to the guide" (Nav.BackToGuide): the point lets go and the
 -- journey ends (#1686). Off with nav.journeySteps, collapsed with
 -- nav.journeyOpen = false, not in compact mode unless the skin keeps it
--- (GF.Shows "journey"). How many legs it lists and
+-- (GF.Shows "journey"). A layout or a skin restyles it from its frame
+-- (Theme.GuideParts().journey, guidePlace "journey": Head, Dest, More and
+-- Rows on it) and hears when the rows were written anew (the hook
+-- guideJourney: JP.Refresh, which often needs no layout of the window). How many legs it lists and
 -- whether their numbers show: trackers.journey.rows, .numbers (Options >
 -- Trackers > Journey).
 --
@@ -50,7 +53,7 @@ local UI, Theme, W = ns.UI, ns.Theme, ns.Widgets
 local L = ns.L
 
 local type, pcall = type, pcall
-local floor, ceil, huge = math.floor, math.ceil, math.huge
+local abs, floor, ceil, huge = math.abs, math.floor, math.ceil, math.huge
 local format = string.format
 
 local JP = {}
@@ -167,8 +170,10 @@ end
 
 -- A row's leg while it waits: its cast's icon greyed and its time in the warning colour; back to the row's
 -- own colours once it can be cast (each second, fillTimes).
-local function paintWait(r, leg, current)
+local function paintWait(r, leg, current, force)
 	local waiting = waitOf(leg) ~= nil
+	if not force and r.psWait == waiting and r.psWaitCur == current and r.psWaitIcon == r.psIcon then return end
+	r.psWait, r.psWaitCur, r.psWaitIcon = waiting, current, r.psIcon
 	if r.psIcon and r.Icon.SetDesaturated then r.Icon:SetDesaturated(waiting) end
 	if r.psIcon then r.Icon:SetVertexColor(1, 1, 1, waiting and 0.6 or (current and 1 or 0.7)) end
 	W.Color(r.Time, waiting and "warning" or (current and "text" or "textMuted"))
@@ -460,7 +465,7 @@ local function row(i)
 	r.Sub:SetWordWrap(true)
 	r.Sub:SetJustifyV("TOP")
 	r.Sub:SetPoint("TOPLEFT", r.Text, "BOTTOMLEFT", 0, -2)
-	r:SetScript("OnClick", rowClick)
+	r:SetScript("OnClick", ns.Hook("click JourneyPanel r", rowClick))
 	r:SetScript("OnEnter", rowEnter)
 	r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	rows[i] = r
@@ -473,6 +478,11 @@ local function open() return ns.Get("nav.journeyOpen") and true or false end
 local function subHeight(r)
 	local h = r.Sub:GetStringHeight()
 	return h > SUB_H and ceil(h) + 2 or SUB_H
+end
+
+-- The intended logical height of a journey row: ROW_H, plus its wrapped sub-line when shown.
+local function rowHeight(r)
+	return r.Sub:IsShown() and ROW_H + subHeight(r) or ROW_H
 end
 
 local function build(parent)
@@ -514,7 +524,7 @@ local function build(parent)
 	head.Time = text(head, "number", "text")
 	head.Time:SetJustifyH("RIGHT")
 	head.Time:SetPoint("RIGHT", head.Dot, "LEFT", -5, 0)
-	head:SetScript("OnClick", function() ns.Set("nav.journeyOpen", not open()) end)
+	head:SetScript("OnClick", ns.Hook("click JourneyPanel head", function() ns.Set("nav.journeyOpen", not open()) end))
 	head:SetScript("OnEnter", function(self)
 		W.Color(self.Label, "textDim")
 		W.Tooltip(self, anchor(), L["Journey"], { open() and L["Click to collapse"] or L["Click to expand"] })
@@ -534,6 +544,9 @@ local function build(parent)
 	JP.dest = dest
 	more = text(F.List, "small", "textMuted")
 	JP.more = more
+	-- The pieces by name on the frame a layout is handed (Theme.GuideParts().journey, guidePlace "journey"; a
+	-- sample's own on its frame): the header, the destination, the "more" line and the rows, pooled.
+	F.Head, F.Dest, F.More, F.Rows = head, dest, more, rows
 
 	F:SetScript("OnShow", function() JP.StartTicker() end)
 	F:SetScript("OnHide", function() JP.StopTicker() end)
@@ -586,7 +599,7 @@ local function fillStructure(legs, ci)
 			W.Color(r.Icon, current and "accent" or "textMuted")
 		end
 		W.Color(r.Text, current and "text" or "textDim")
-		paintWait(r, leg, current)
+		paintWait(r, leg, current, true)
 		W.Color(r.Num, current and "textDim" or "textMuted")
 		-- The line under the step: a ride's departure once known, a walk's hostile towns.
 		local hub = hubText(leg)
@@ -607,13 +620,14 @@ local function fillStructure(legs, ci)
 end
 
 -- Times only: once a second and on transit news. Never changes a height (a line under a step that wraps anew
--- lays the panel out again, JP.Refresh).
-local function fillTimes()
+-- lays the panel out again, JP.Refresh). Skips row updates while the list is collapsed.
+local function fillTimes(fillRows)
 	setTime(head.Time, view.total)
 	local yd = view.yards
 	head.Dist:SetShown(yd > 0)
 	head.Dot:SetShown(yd > 0)
 	if yd > 0 then head.Dist:SetText(JP.FormatDistance(yd)) end
+	if fillRows == false then return end
 	for i = 1, #rows do
 		local r = rows[i]
 		if r:IsShown() then
@@ -647,13 +661,16 @@ local function unmoved()
 		local r = rows[i]
 		if r:IsShown() then
 			k = k + 1
-			if laid.h[k] ~= (r.Sub:IsShown() and ROW_H + subHeight(r) or r:GetHeight()) then return false end
+			if abs((laid.h[k] or 0) - rowHeight(r)) > 0.5 then return false end
 		end
 	end
 	if k ~= laid.n or more:IsShown() ~= laid.more then return false end
 	for i = 1, #rows do
 		local r = rows[i]
-		if r:IsShown() and r.Sub:IsShown() then r:SetHeight(ROW_H + subHeight(r)) end
+		if r:IsShown() then
+			local h = rowHeight(r)
+			if abs((r:GetHeight() or 0) - h) > 0.5 then r:SetHeight(h) end
+		end
 	end
 	return true
 end
@@ -676,7 +693,12 @@ function JP.Refresh(force)
 	stamp(legs, ci)
 	if force then plan.legs = nil end
 	if changed then fillStructure(legs, ci) end
-	head.Icon:SetTexture(Theme.Media(open() and "chevron-up" or "chevron-down"))
+	local wrote = changed -- (the rows were written: the layout hears of it below)
+	local isOpen = open()
+	if force or head.psOpen ~= isOpen then
+		head.psOpen = isOpen
+		head.Icon:SetTexture(Theme.Media(isOpen and "chevron-up" or "chevron-down"))
+	end
 	-- The x while the journey leads to a point of your own; the chevron moves over for it.
 	local N = ns.Nav
 	local own = N and N.IsOverride and N.IsOverride() and true or false
@@ -698,19 +720,29 @@ function JP.Refresh(force)
 			local want = (view.dep[i] or r.psHub) and true or false
 			if r.Sub:IsShown() ~= want then
 				r.Sub:SetShown(want)
-				r:SetHeight(want and ROW_H + SUB_H or ROW_H)
+				local h = want and ROW_H + SUB_H or ROW_H
+				if abs((r:GetHeight() or 0) - h) > 0.5 then r:SetHeight(h) end
 				changed = true
 			end
 		end
 	end
-	fillTimes()
+	fillTimes(isOpen)
 	-- A line under a step that now wraps to more or fewer lines: laid out again.
-	for i = 1, #rows do
-		local r = rows[i]
-		if r:IsShown() and r.Sub:IsShown() and r:GetHeight() ~= ROW_H + subHeight(r) then changed = true end
+	if isOpen then
+		for i = 1, #rows do
+			local r = rows[i]
+			if r:IsShown() and r.Sub:IsShown() and abs((r:GetHeight() or 0) - (ROW_H + subHeight(r))) > 0.5 then
+				changed = true
+			end
+		end
 	end
 	if (changed or not had) and not (had and unmoved()) then relayout() end
 	if F:IsVisible() then JP.StartTicker() end
+	-- The layout's and the skin's turn (hooks.guideJourney(journey)), when the rows were written: a route of the same
+	-- shape as the last got no layout of the window, so no guideLayout. Not on the once-a-second countdown, which
+	-- only writes the times. The live panel's alone: a sample is painted inside its window's layout.
+	local G = wrote and GF()
+	if G and G.Hook and not F.psPanel then G.Hook("guideJourney", F) end
 end
 
 -- Height at `width`, rows placed (GuideFrame's Layout calls this).
@@ -735,13 +767,14 @@ function JP.Layout(width)
 		if r:IsShown() then
 			r.Text:SetWidth(textW)
 			r.Sub:SetWidth(textW + TIME_W)
-			if r.Sub:IsShown() then r:SetHeight(ROW_H + subHeight(r)) end
+			local h = rowHeight(r)
+			if abs((r:GetHeight() or 0) - h) > 0.5 then r:SetHeight(h) end
 			r:ClearAllPoints()
 			r:SetPoint("TOPLEFT", list, "TOPLEFT", 0, -y)
 			r:SetPoint("TOPRIGHT", list, "TOPRIGHT", 0, -y)
 			k = k + 1
-			laid.h[k] = r:GetHeight()
-			y = y + r:GetHeight()
+			laid.h[k] = h
+			y = y + h
 		end
 	end
 	laid.open, laid.n, laid.more = true, k, more:IsShown()

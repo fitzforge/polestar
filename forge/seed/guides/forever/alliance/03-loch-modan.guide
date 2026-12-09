@@ -9,6 +9,8 @@ next forever/alliance/03-darkshore-return
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: kept at Auberdine (bound on the first Darkshore visit): the way back to Darkshore at the end of this
+# loop goes by Hearthstone instead of the gryphon and the boat. Thelsamar, Lakeshire and Sentinel Hill are not bound.
 # Hand-cut 2026-11-07 (Alliance 12-20 zone order): an Eastern Kingdoms loop between Darkshore's
 # northern loops (03-darkshore, to about 18) and its southern ones (03-darkshore-return, from
 # about 20), where Loch Modan's and Redridge's 15-20 quests still give full XP. Before, the

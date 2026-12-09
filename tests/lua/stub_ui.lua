@@ -322,6 +322,7 @@ end
 -- tab. `guide`/`current` always mirror the active tab.
 local tabs, activeTab = {}, nil
 uistub.started = {} -- guide id -> true: GetGuideState reports "started"
+uistub.passed = {} -- guide id -> quests not done: GetGuideState reports "passed" (finished, or not open)
 
 local function saveTab()
 	if activeTab and tabs[activeTab] then tabs[activeTab].step = current end
@@ -434,9 +435,11 @@ function Engine.GetGuideState(id)
 		if t.id == id then
 			saveTab()
 			local done, total = tabProgress(t)
+			if t.step == nil and uistub.passed[id] then return "passed", done, total, uistub.passed[id] end
 			return t.step == nil and "done" or "started", done, total
 		end
 	end
+	if uistub.passed[id] then return "passed", nil, nil, uistub.passed[id] end
 	return uistub.started[id] and "started" or "new", nil, nil
 end
 
@@ -630,13 +633,12 @@ function Engine.GetProgress()
 	end
 	return done, total
 end
-function Engine.ResetProgress() record("ResetProgress") end
+function Engine.ResetProgress(everything) record("ResetProgress", everything) end
 -- Dungeons in the route: the character's answer for one dungeon
 -- (CharState().dungeons[map]: true run, false skip), else the answer for
 -- every dungeon (the behavior.dungeons setting: "ask" | "run"; else skip).
--- uistub.dungeonQuestion / dungeonRun / dungeonSoon: what the live step asks
--- or is ({ map, name, quests, runIn, steps }; Engine.DungeonQuestion,
--- DungeonRun, DungeonSoon); uistub.dungeonKept: SkipDungeon's titles.
+-- uistub.dungeonQuestion / dungeonRun: what the live step asks or is
+-- ({ map, name, quests, runIn }; Engine.DungeonQuestion, DungeonRun).
 function Engine.DungeonAnswer(map)
 	local s = Polestar.CharState()
 	if s.dungeons[map] ~= nil then return s.dungeons[map] end
@@ -649,7 +651,7 @@ function Engine.ChooseDungeon(map, answer)
 	record("ChooseDungeon", map, answer)
 	Polestar.CharState().dungeons[map] = answer
 end
-uistub.dungeonQuestion, uistub.dungeonRun, uistub.dungeonSoon, uistub.dungeonKept = nil, nil, nil, {}
+uistub.dungeonQuestion, uistub.dungeonRun = nil, nil
 function Engine.DungeonQuestion()
 	local d = uistub.dungeonQuestion
 	if not d or Polestar.CharState().dungeons[d.map] ~= nil then return nil end
@@ -660,11 +662,9 @@ function Engine.DungeonRun()
 	if not d or Polestar.CharState().dungeons[d.map] == false then return nil end
 	return d
 end
-function Engine.DungeonSoon() return uistub.dungeonSoon end
 function Engine.SkipDungeon(map)
 	record("SkipDungeon", map)
 	Polestar.CharState().dungeons[map] = false
-	return uistub.dungeonKept
 end
 -- uistub.guideDungeons: the maps the character's guides have `when dungeon`
 -- steps for ({ [map] = true }, Engine.GuideDungeons).
@@ -681,12 +681,6 @@ function Engine.GroupQuestion()
 	local g = uistub.groupQuestion
 	if not g or Polestar.CharState().groupQuests[g.quest] ~= nil then return nil end
 	return g.quest, g.title
-end
--- Engine.GroupDoing: the stub's group question while it is answered "do".
-function Engine.GroupDoing()
-	local g = uistub.groupQuestion
-	if g and Polestar.CharState().groupQuests[g.quest] == "do" then return g.quest, g.title end
-	return nil
 end
 function Engine.GroupAnswer(q) return Polestar.CharState().groupQuests[q] end
 function Engine.AnswerGroup(q, answer)

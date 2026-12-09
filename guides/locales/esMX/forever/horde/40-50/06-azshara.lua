@@ -216,8 +216,7 @@ return {
 
 	-- Step 53: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
-	-- was: ["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests. Clear the harpies around her first."] = "{npc:8075} (nivel 50, élite) anida en el acantilado justo al norte de los nidos de las arpías. Limpia primero las arpías a su alrededor."
-	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "",
+	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075} (nivel 50, élite) anida en el acantilado justo al norte de los nidos de las arpías, con arpías a su alrededor.",
 
 	-- Step 54: Rage Scar yetis
 	["Rage Scar yetis"] = "Yetis Cicatriz de Rabia",

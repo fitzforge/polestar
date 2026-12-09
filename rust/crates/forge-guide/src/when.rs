@@ -16,7 +16,7 @@ use crate::obj;
 use crate::re;
 use crate::xp::level_point;
 
-pub const KINDS: [&str; 23] = [
+pub const KINDS: [&str; 24] = [
 	"level",
 	"money",
 	"onquest",
@@ -40,6 +40,7 @@ pub const KINDS: [&str; 23] = [
 	"equipped",
 	"indoors",
 	"spec",
+	"way",
 ];
 
 /// Profession specialisations, each a list of the spells a character learns one of, with the client's names
@@ -97,7 +98,7 @@ pub fn read_standing_text(text: &str) -> Option<Result<Standing, String>> {
 const QUEST_ONE: [&str; 4] = ["complete", "turnedin", "available", "group"];
 /// The predicates that name a place.
 pub const PLACE: [&str; 3] = ["zone", "subzone", "bound"];
-const USAGE: &str = "predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone \"<Name>\", [!]subzone \"<Name>\", [!]bound \"<Location>\", [!]dungeon \"<Name>\", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi \"<Flight point>\", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors, [!]spec <spell>";
+const USAGE: &str = "predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone \"<Name>\", [!]subzone \"<Name>\", [!]bound \"<Location>\", [!]dungeon \"<Name>\", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi \"<Flight point>\", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors, [!]spec <spell>, [!]way <key>";
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct WhenError {
@@ -116,6 +117,11 @@ fn is_int(s: &str) -> bool {
 /// A step label, as parse.rs reads `label <name>`.
 pub fn is_label(s: &str) -> bool {
 	!s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
+
+/// A way of a guide's choice, as the `way` goal and predicate name it ("meat", "fish-auction"): `/^[a-z][a-z0-9-]*$/`.
+pub fn is_way(s: &str) -> bool {
+	s.as_bytes().first().is_some_and(|b| b.is_ascii_lowercase()) && s.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
 }
 
 /// `s.replace(/\\(["\\])/g, '$1')`.
@@ -294,6 +300,13 @@ pub fn parse_when(rest: &str) -> Result<V, WhenError> {
 			return fail("`spec` needs a specialisation's spell id: spec <spell>");
 		}
 		value.set("spell", str_to_num(args));
+		return Ok(V::Obj(value));
+	}
+	if kind == "way" {
+		if !is_way(args) {
+			return fail("`way` needs the key of one of the guide's ways: way <key>");
+		}
+		value.set("way", args);
 		return Ok(V::Obj(value));
 	}
 	if kind == "indoors" {

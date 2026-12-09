@@ -31,7 +31,8 @@ return {
 	-- {quest:96830} Farsight Guided · {npc:244512} Ortak Lomgok · {area:16848} Elderwild
 	["{quest:96830}: for {npc:244512} in {area:16848}, later in this guide; keep it"] = "{quest:96830} : pour {npc:244512} en {area:16848}, plus loin dans ce guide ; gardez-la",
 
-	-- Step 3: Loose Cog
+	-- Step 3: Pick up the loose cog
+	["Pick up the loose cog"] = "",
 	-- {npc:256222} Ketharas
 	["The cog lies by the path south-west of the camp, on your way to {npc:256222}."] = "L'engrenage se trouve au bord du sentier au sud-ouest du camp, sur le chemin de {npc:256222}.",
 
@@ -341,10 +342,10 @@ return {
 	["Owl feathers"] = "Plumes de hibou",
 	-- {npc:264089} Eluneth · {area:16848} Elderwild
 	-- plural, as words: Hyjal Owls = {npc:249053} Hyjal Owl · Death Wailers = {npc:249226} Death Wailer
-	-- was: ["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, the elite treant (level 60), walks the western slopes here: pull the owls away from his path."] = "Les Hiboux d'Hyjal nichent sur les pentes entre {npc:264089} et Barkskin Burrow : leurs plumes sont pour {area:16848}.\nAttention : les Pleureuses de la mort (61, élites rares) dérivent sur les pentes de l'ouest : laissez-leur un large passage.\nAttention : Grimroot, le tréant élite (niveau 60), parcourt les pentes de l'ouest ici : éloignez les hiboux de son chemin."
-	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "",
+	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}. The owls' nests are small and sit low on the ground, each with a feather; the Hyjal Owls drop them too, about two kills in five, so kill the owls you pass between nests.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "",
 
-	-- Step 77: Unmarked Grave
+	-- Step 77: Examine the unmarked grave
+	["Examine the unmarked grave"] = "",
 	-- {area:16868} Mourning's Rest
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener
 	["At the northern end of {area:16868}: something has dug up the grave. The Fleshflay Raveners around it carry what was taken."] = "À l'extrémité nord de {area:16868} : quelque chose a exhumé la tombe. Les Horreurs charognardes qui l'entourent portent ce qui a été pris.",
@@ -491,7 +492,8 @@ return {
 	-- {npc:255683} Shalla'kal · {npc:267109} Galvinquam Leafsyre
 	["North to {npc:255683}, then {npc:267109} in the ruins south of her."] = "Au nord, vers {npc:255683}, puis {npc:267109} dans les ruines au sud d'elle.",
 
-	-- Step 111: Corrupted Growth
+	-- Step 111: Inspect the corrupted growth
+	["Inspect the corrupted growth"] = "",
 	-- {area:16867} Shrine of Aviana · {npc:260825} Phoebe Highfeather
 	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "À l'est, depuis le Berceau, vers {area:16867}, où nichent les harpies Aile-verm : une excroissance corrompue sur la pente ouest du sanctuaire lance une quête pour {npc:260825}.",
 	["remove the corrupted knots on the trees just north-west of the shrine, on your way"] = "enlevez les nœuds corrompus sur les arbres juste au nord-ouest du sanctuaire, en chemin",
@@ -588,8 +590,9 @@ return {
 	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "",
 
 	-- Step 133: Mazzogore
-	-- {npc:263426} Mazzogore the Weak · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
-	["South-west to {npc:263426}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Au sud-ouest, vers {npc:263426}, au milieu de {area:16866} : drainiez-le avec l'œil d'abord, comme {npc:263394}, puis tuez-le. Sans drainage, c'est un élite de niveau 60.\nAttention : les Gardes funestes (élites, 58-59) se tiennent autour de lui : attirez-le hors de lui vers vous.",
+	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
+	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Au sud-ouest, vers {npc:252457}, au milieu de {area:16866} : drainiez-le avec l'œil d'abord, comme {npc:263394}, puis tuez-le. Sans drainage, c'est un élite de niveau 60.\nAttention : les Gardes funestes (élites, 58-59) se tiennent autour de lui : attirez-le hors de lui vers vous.",
+	["Weaken him first"] = "",
 
 	-- Step 134: Elaena Moonwhisper
 	-- {quest:96025} As the Crow Flies · {npc:254915} Thisalee Crow

@@ -176,6 +176,19 @@ local function add(d, kind, line)
 	d.lines[n], d.kinds[n] = line, kind
 end
 
+-- What the route leaves out here and why, as the guide window says it
+-- (Engine.LeftOutHere, #2634), the quest ids for whoever fixes it.
+local function leftOutLines(d, outList, reward)
+	for i, o in ipairs(outList) do
+		if i > LEFT_OUT_MAX then
+			add(d, "leftout", (L["Left out here: %d more"]):format(#outList - LEFT_OUT_MAX))
+			break
+		end
+		local limit = reward and o.step == reward.step and o.quest == reward.quest and LINE_MAX * 2 or nil
+		add(d, "leftout", cut((L["Left out here: %s"]):format(plain(o.title) .. " (" .. o.quest .. ")" .. SEP .. plain(o.text)), limit))
+	end
+end
+
 local function guideLines(d, on)
 	local out, E, guide, index, view = d.lines, ns.Engine, on.guide, on.index, on.view
 	if not guide then
@@ -205,8 +218,15 @@ local function guideLines(d, on)
 			add(d, "planned", (plain(h.title or ("#" .. e.q)) .. " [hidden: needs " .. plain(need) .. (h.from and (" from " .. plain(h.from)) or "") .. "]"))
 		end
 	end
+	local live = E.GetLiveStep and E.GetLiveStep()
+	local skipped = not live and E.SkippedOut and E.SkippedOut()
+	local reward = skipped and skipped.reward
 	if not view then
-		add(d, "step", L["Step: none, the guide is complete"])
+		if reward then
+			leftOutLines(d, { reward }, reward)
+		else
+			add(d, "step", L["Step: none, the guide is complete"])
+		end
 		return
 	end
 	-- The guide's own step index too, which maintainers find the step by.
@@ -217,10 +237,9 @@ local function guideLines(d, on)
 	if raw and raw.feeder then
 		step = step .. SEP .. "[feeder from " .. plain(tostring(raw.feeder)) .. " step " .. tostring(raw.feederStep) .. "]"
 	end
-	local live = E.GetLiveStep and E.GetLiveStep()
 	if live and live ~= index then
 		step = step .. SEP .. (L["the guide is at step %d"]):format(UI.StepNo(live))
-	elseif E.GetLiveStep and not live then
+	elseif E.GetLiveStep and not live and not reward then
 		step = step .. SEP .. L["the guide is complete"]
 	end
 	add(d, "step", cut(step))
@@ -239,16 +258,7 @@ local function guideLines(d, on)
 		add(d, "goal", goalLine(goals[g], raws[g], mark, wp))
 	end
 	if d.goals.more > 0 then add(d, "more", (L["... %d more goals"]):format(d.goals.more)) end
-	-- What the route leaves out here and why, as the guide window says it
-	-- (Engine.LeftOutHere, #2634), the quest ids for whoever fixes it.
-	local outList = E.LeftOutHere and E.LeftOutHere(index) or {}
-	for i, o in ipairs(outList) do
-		if i > LEFT_OUT_MAX then
-			add(d, "leftout", (L["Left out here: %d more"]):format(#outList - LEFT_OUT_MAX))
-			break
-		end
-		add(d, "leftout", cut((L["Left out here: %s"]):format(plain(o.title) .. " (" .. o.quest .. ")" .. SEP .. plain(o.text))))
-	end
+	leftOutLines(d, E.LeftOutHere and E.LeftOutHere(index) or {}, reward)
 end
 
 local function arrowLine()
@@ -628,7 +638,7 @@ for _, k in ipairs({ "ui.skin", "ui.scheme", "ui.style", "ui.accent", "ui.bright
 	"nav.arrowLabelLines", "nav.arrowNearRange", "nav.arrowGlow", "nav.arrowPulse", "nav.targetGlow", "nav.targetPulse",
 	"nav.pulseSeconds", "nav.stepFadeTo", "nav.stepColorMode", "nav.routeChevrons", "nav.flightDash", "nav.drawIn",
 	"nav.walkedFade", "nav.minimapArrowFade", "nav.journeyOpen", "maps.minimapButtonAngle", "qol.buttonTextSide",
-	"qol.nameplateIconSide" }) do
+	"qol.nameplateIconSide", "qol.nameplateShow" }) do
 	LOOK_KEYS[k] = true
 end
 
@@ -940,6 +950,11 @@ function R.Details()
 	for i, line in ipairs(ns.Perf and ns.Perf.ReportLines() or {}) do
 		add(d, i == 1 and "perfhead" or "perf", cut(line, LINE_MAX * 2))
 	end
+	-- What this session's login cost, when it was slow (Core/Perf.lua's login times).
+	local LT = ns.LoginTimes
+	for _, line in ipairs(LT and LT.Slow() and LT.Lines() or {}) do
+		add(d, "login", cut(line, LINE_MAX * 2))
+	end
 	settingsSection(d)
 	d.tail = logTail()
 	if on.view then
@@ -1001,9 +1016,11 @@ end
 -- window's current one, the two after it and the arrow's (the furthest
 -- after it first, then the ones before it), the looks line, the settings
 -- list (its last line first), the Packs line, the quest log, the errors but
--- the newest, the perf probe's lines but its first (its last line first);
+-- the newest, the perf probe's lines but its first (its last line first),
+-- the login times' lines but their first (their last first);
 -- then, so even the longest description fits, the planned and hidden lines,
 -- While here, Travel, Install, Routes, the perf probe's first line, the
+-- login times' first line, the
 -- Settings line and the newest error. Never the versions, the character,
 -- the guide and the step, the current goal, Arrow, Where or the Errors
 -- header: the lines the Discord bot finds the rest by and a fix starts from.
@@ -1032,6 +1049,7 @@ local function cutOrder(details)
 	all("questlog")
 	all("error", 1, -2)
 	all("perf", -1, 1, -1)
+	all("login", -1, 2, -1)
 	all("planned", -1, 1, -1)
 	all("leftout", -1, 1, -1)
 	all("flights")
@@ -1040,6 +1058,7 @@ local function cutOrder(details)
 	all("install")
 	all("routes")
 	all("perfhead")
+	all("login", 1, 1)
 	all("settings")
 	all("error", -1, -1)
 	return order

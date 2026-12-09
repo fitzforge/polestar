@@ -35,7 +35,7 @@ return {
 
 	-- Step 7: Sandsorrow Watch
 	-- {area:976} Gadgetzan
-	["The water hole is in the Sandfury troll camp west of {area:976}."] = "",
+	["The water hole is in the Sandfury troll camp west of {area:976}."] = "El abrevadero está en el campamento trol Furiarena, al oeste de {area:976}.",
 
 	-- Step 8: Zul'Farrak
 	-- {area:978} Zul'Farrak · {quest:3042} Troll Temper · {npc:7604} Sergeant Bly · {quest:2768} Divino-matic Rod
@@ -108,7 +108,7 @@ return {
 
 	-- Step 23: Gadgetzan
 	-- {quest:654} Tanaris Field Sampling
-	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "Guarda la Fuente de energía modelo 4711-FTZ que te dio Bilgewhizzle: inicia {quest:654}, con un temporizador de dos horas, así que úsala de regreso al norte desde la colmena de Patagolpe.",
+	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "Guarda la Fuente de alimentación modelo 4711-FTZ que te dio Bilgewhizzle: inicia {quest:654}, con un temporizador de dos horas, así que úsala de regreso al norte desde la colmena de Patagolpe.",
 
 	-- Step 24: Andi Lynn
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
@@ -132,15 +132,15 @@ return {
 	["Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44."] = "Solo con la baliza de socorro: OOX-17/TN está al sureste de la colmena de Scrimshank. Escóltalo al norte hasta {area:977}; su recompensa espera con Oglethorpe en {area:35}.\nCuidado: La escolta tiene dos emboscadas. Tres escórpidos de nivel 47 atacan cerca del inicio. Cerca del final, junto a la playa, atacan tres humanos Erramundos: un mago y dos asesinos, alrededor del nivel 44.",
 
 	-- Step 29: Tanaris Field Sampling
-	["A sample can fail, so it can take several tries to get eight of each."] = "",
+	["A sample can fail, so it can take several tries to get eight of each."] = "Una muestra puede fallar, así que puede llevar varios intentos conseguir ocho de cada una.",
 	-- {quest:654} Tanaris Field Sampling · {npc:7407} Chief Engineer Bilgewhizzle
-	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "",
+	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "Solo sin fuente de energía ({quest:654} abandonada, o se acabaron sus dos horas): {npc:7407}",
 	-- {area:976} Gadgetzan
-	["Wastewander Water Pouches, from the Wastewander camps east of {area:976}"] = "",
+	["Wastewander Water Pouches, from the Wastewander camps east of {area:976}"] = "Faltriqueras de agua de Vagayermos, de los campamentos Vagayermos al este de {area:976}",
 	-- {npc:7407} Chief Engineer Bilgewhizzle · {item:8524} Model 4711-FTZ Power Source
-	["{npc:7407}: a new {item:8524}"] = "",
+	["{npc:7407}: a new {item:8524}"] = "{npc:7407}: un {item:8524} nuevo",
 	-- {item:8524} Model 4711-FTZ Power Source · {quest:841} Another Power Source? · {npc:7407} Chief Engineer Bilgewhizzle · {area:976} Gadgetzan · {quest:654} Tanaris Field Sampling
-	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "",
+	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "Usa el {item:8524}: inicia la misión y su temporizador de dos horas. ¿Sin fuente de energía, o se acabó el tiempo? {quest:841} de {npc:7407} cambia uno nuevo por diez faltriqueras de agua de Vagayermos, de los campamentos Vagayermos al este de {area:976}, una vez que {quest:654} ya no está en tu registro.",
 
 	-- Step 30: Gadgetzan
 	-- {npc:5204} Apothecary Zinge · {zone:1458} Undercity

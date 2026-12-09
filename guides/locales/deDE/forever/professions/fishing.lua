@@ -14,13 +14,13 @@ return {
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
 	["Buy a {item:6256}"] = "Kaufe eine {item:6256}",
-	["Equipped like a weapon while you fish."] = "",
+	["Equipped like a weapon while you fish."] = "Beim Angeln wird sie wie eine Waffe angelegt.",
 
 	-- Step 3: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
 	["Buy 2 Shiny Baubles"] = "Kaufe 2 glänzende Köder",
 	-- {skill:356} Fishing
-	["A lure: +25 {skill:356} for ten minutes."] = "",
+	["A lure: +25 {skill:356} for ten minutes."] = "Köder: +25 {skill:356} für zehn Minuten.",
 
 	-- Step 4: Equip the Fishing Pole
 	-- {item:6256} Fishing Pole
@@ -30,58 +30,57 @@ return {
 
 	-- Step 5: Fish lakes and coasts until 75 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "",
-	["Every catch gives a point below 75."] = "",
-	["Cast, then right-click the bobber when it splashes."] = "",
+	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "Angle Seen und Küsten bis 75 · {skill:356}: Berufe-Reiter (Standard: K)",
+	["Every catch gives a point below 75."] = "Jeder Fang gibt unter 75 einen Punkt.",
+	["Cast, then right-click the bobber when it splashes."] = "Wirf die Angel aus und klick den Schwimmer mit rechts an, wenn er platscht.",
 
 	-- Step 6: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "Erreiche Stufe 10",
 	-- {skill:356} Fishing
-	["Journeyman {skill:356} needs level 10."] = "",
+	["Journeyman {skill:356} needs level 10."] = "{skill:356} (Geselle) braucht Stufe 10.",
 
 	-- Step 7: Train Journeyman Fishing
 	-- {skill:356} Fishing
 	["Train Journeyman {skill:356}"] = "Ausbildung zum Gesellen: {skill:356}",
 	-- {skill:356} Fishing
-	["Needs {skill:356} skill 50 and level 10."] = "",
+	["Needs {skill:356} skill 50 and level 10."] = "Braucht {skill:356}-Fertigkeit 50 und Stufe 10.",
 
 	-- Step 8: Buy 5 Nightcrawlers
 	-- {item:6530} Nightcrawlers
-	["Buy 5 {item:6530}"] = "",
+	["Buy 5 {item:6530}"] = "Kaufe 5 {item:6530}",
 	-- {skill:356} Fishing
-	["A lure: +50 {skill:356} for ten minutes."] = "",
+	["A lure: +50 {skill:356} for ten minutes."] = "Köder: +50 {skill:356} für zehn Minuten.",
 
 	-- Step 9: Fish lakes and coasts until 150 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "",
-	["With the lure on, these waters lose no fish."] = "",
+	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "Angle Seen und Küsten bis 150 · {skill:356}: Berufe-Reiter (Standard: K)",
+	["With the lure on, these waters lose no fish."] = "Mit dem Köder verlieren diese Gewässer keine Fische.",
 
 	-- Step 10: Reach level 20
-	["Reach level 20"] = "",
+	["Reach level 20"] = "Erreiche Stufe 20",
 	-- {skill:356} Fishing
-	["Expert {skill:356} needs level 20."] = "",
+	["Expert {skill:356} needs level 20."] = "{skill:356} (Experte) braucht Stufe 20.",
 
 	-- Step 11: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {area:35} Booty Bay
-	["Buy {item:16083} · {npc:2626}, {area:35}"] = "",
-	["Sold there only, or at the Auction House."] = "",
+	["Buy {item:16083} · {npc:2626}, {area:35}"] = "Kaufe {item:16083} · {npc:2626}, {area:35}",
+	["Sold there only, or at the Auction House."] = "Nur dort erhältlich oder am Auktionshaus.",
 
 	-- Step 12: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
-	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} kaufen und lesen ({skill:356}, Experte)"
 	["Read {item:16083}"] = "Lies {item:16083}",
 	-- {skill:356} Fishing
-	["Teaches Expert {skill:356}: skill 125, level 20."] = "",
+	["Teaches Expert {skill:356}: skill 125, level 20."] = "Lehrt {skill:356} (Experte): Fertigkeit 125, Stufe 20.",
 
 	-- Step 13: Buy 11 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 11 {item:6532}"] = "",
+	["Buy 11 {item:6532}"] = "Kaufe 11 {item:6532}",
 	-- {skill:356} Fishing
-	["A lure: +75 {skill:356} for ten minutes."] = "",
+	["A lure: +75 {skill:356} for ten minutes."] = "Köder: +75 {skill:356} für zehn Minuten.",
 
 	-- Step 14: Fish lakes and coasts until 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "Angle Seen und Küsten bis 225 · {skill:356}: Berufe-Reiter (Standard: K)",
 
 	-- Step 15: Reach level 35
 	["Reach level 35"] = "Erreiche Stufe 35",
@@ -128,11 +127,11 @@ return {
 
 	-- Step 24: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 16 {item:6532}"] = "",
+	["Buy 16 {item:6532}"] = "Kaufe 16 {item:6532}",
 
 	-- Step 25: Fish lakes and coasts until 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "Angle Seen und Küsten bis 300 · {skill:356}: Berufe-Reiter (Standard: K)",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:356} trainer of your faction teaches Apprentice {skill:356} (character level 5); the arrow picks the nearest. Buy a {item:6256} from a trade goods or fishing vendor and equip it."] = "Jeder Lehrer für {skill:356} deiner Fraktion bringt dir {skill:356} (Lehrling) bei (Charakterstufe 5); der Pfeil wählt den nächsten. Kauf eine {item:6256} bei einem Handwerkswaren- oder Angelbedarfshändler und leg sie an.",

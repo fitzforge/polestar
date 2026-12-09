@@ -195,7 +195,7 @@ return {
 	-- {area:199} Felstone Field
 	["Andorhal and {area:199}"] = "Andorhal und {area:199}",
 	-- {npc:11075} Cauldron Lord Bilemaw · {area:199} Felstone Field · {npc:10778} Janice Felstone
-	["{npc:11075} guards the cauldron at {area:199}, west of Andorhal, and {npc:10778}'s parcel is inside the Felstone farmhouse."] = "",
+	["{npc:11075} guards the cauldron at {area:199}, west of Andorhal, and {npc:10778}'s parcel is inside the Felstone farmhouse."] = "{npc:11075} wacht über den Kessel bei {area:199}, westlich von Andorhal, und das Paket von {npc:10778} liegt im Bauernhaus von Felstone.",
 	-- {npc:10902} Andorhal Tower One · {item:12815} Beacon Torch
 	["Mark {npc:10902} with the {item:12815}"] = "Markiere {npc:10902} mit der {item:12815}",
 	-- {npc:10903} Andorhal Tower Two · {item:12815} Beacon Torch

@@ -4,10 +4,12 @@ title Cooking 1-300
 category Professions
 levels 5-60
 zone Azeroth
+keywords cooking meat, cook what I kill, cook what you kill, cooking fish, meat
 
-# Cooking turns fish and meat into food that heals and buffs. It takes no profession slot. Most
-# recipes here use fish, bought at the Auction House; to catch them yourself as well, the Fishing +
-# Cooking guide levels both together.
+# Cooking turns fish and meat into food that heals and buffs. It takes no profession slot. The guide
+# asks first which way you level it: cooking the meat of the beasts you kill while leveling, or
+# fish, caught or bought at the Auction House (the Fishing + Cooking guide catches them as it levels
+# Fishing). You can switch later.
 #
 # Cooking needs a fire: most towns have one beside the Cooking trainer, and in Forever every cook
 # also knows Basic Campfire, a kit made from Simple Wood with Flint and Tinder that lights a fire
@@ -20,16 +22,42 @@ zone Azeroth
 #
 # The route (crafts are about what it takes; yellow and green recipes can take a few more):
 # Apprentice (1-50), from level 1:
-#    1-50  55 Brilliant Smallfish: 55 Raw Brilliant Smallfish
+#   Cook what you kill:
+#      1-50  55 Roasted Boar Meat (Human, Dwarf, Gnome, Orc, Troll, Tauren, Skyborne): 55 Chunk of Boar Meat
+#      1-50  55 Charred Wolf Meat (Undead): 55 Stringy Wolf Meat
+#      1-50  55 Herb Baked Egg (NightElf): 55 Mild Spices, 55 Small Egg
+#   Fish / Auction House:
+#      1-50  55 Brilliant Smallfish: 55 Raw Brilliant Smallfish
 # Journeyman (50-150), from level 1:
-#   50-100 55 Longjaw Mud Snapper: 55 Raw Longjaw Mud Snapper
-#  100-150 53 Bristle Whisker Catfish: 53 Raw Bristle Whisker Catfish
+#   Cook what you kill:
+#     50-100 55 Coyote Steak (Alliance): 55 Coyote Meat
+#    100-130 37 Crab Cake (Alliance): 37 Crawler Meat, 37 Mild Spices
+#    130-150 20 Big Bear Steak (Alliance): 20 Hot Spices, 20 Big Bear Meat
+#     50-100 55 Strider Stew (Horde): 55 Shiny Red Apple, 55 Strider Meat
+#    100-150 55 Crispy Lizard Tail (Horde): 55 Hot Spices, 55 Thunder Lizard Tail
+#   Fish / Auction House:
+#     50-100 55 Longjaw Mud Snapper: 55 Raw Longjaw Mud Snapper
+#    100-150 53 Bristle Whisker Catfish: 53 Raw Bristle Whisker Catfish
 # Expert (150-225), from level 1:
-#  150-175 28 Goblin Deviled Clams: 28 Hot Spices, 28 Tangy Clam Meat
-#  175-225 55 Roast Raptor: 55 Hot Spices, 55 Raptor Flesh
+#   Cook what you kill:
+#    150-175 28 Curiously Tasty Omelet (Alliance): 28 Hot Spices, 28 Raptor Egg
+#    150-175 28 Hot Lion Chops (Horde): 28 Hot Spices, 28 Lion Meat
+#    175-225 55 Roast Raptor: 55 Hot Spices, 55 Raptor Flesh
+#   Fish / Auction House:
+#    150-175 28 Goblin Deviled Clams: 28 Hot Spices, 28 Tangy Clam Meat
+#    175-225 55 Roast Raptor: 55 Hot Spices, 55 Raptor Flesh
 # Artisan (225-300), from level 35:
-#  225-285 72 Spotted Yellowtail: 72 Raw Spotted Yellowtail
-#  285-300 18 Nightfin Soup: 18 Refreshing Spring Water, 18 Raw Nightfin Snapper
+#   Cook what you kill:
+#    225-275 55 Tender Wolf Steak: 55 Soothing Spices, 55 Tender Wolf Meat
+#    275-300 86 Monster Omelet: 172 Soothing Spices, 86 Giant Egg
+#   Fish / Auction House:
+#    225-285 72 Spotted Yellowtail: 72 Raw Spotted Yellowtail
+#    285-300 18 Nightfin Soup: 18 Refreshing Spring Water, 18 Raw Nightfin Snapper
+
+step Choose how you get your ingredients
+  way meat "Cook what you kill while leveling" item 769 either -- Meat from the beasts on your route
+  way fish "Fish / Auction House" item 6291 either -- Fish you catch or buy
+  note "You can switch later, on this step."
 
 section Cooking 1-50
 
@@ -37,26 +65,148 @@ step Learn Cooking
   tip No character level needed.
   train Cooking Apprentice
 
+step Buy 55 Mild Spices
+  when way meat
+  only NightElf
+  tip For 55 Herb Baked Eggs.
+  buy 2678 x55 nearest
+
+step Get 55 Chunks of Boar Meat
+  when way meat
+  only Human,Dwarf,Gnome,Orc,Troll,Tauren,Skyborne
+  tip For 55 Roasted Boar Meats.
+  collect 769 x55 nearest gather levels 5-17
+  auction 769 x55
+
+step Go to a cooking fire
+  when way meat
+  only Human,Dwarf,Gnome,Orc,Troll,Tauren,Skyborne
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Roasted Boar Meats until 50
+  when way meat
+  only Human,Dwarf,Gnome,Orc,Troll,Tauren,Skyborne
+  tip Boars near your starting town drop the meat.
+  craft 2540 until 50
+
+step Get 55 Stringy Wolf Meat
+  when way meat
+  only Undead
+  tip For 55 Charred Wolf Meats.
+  collect 2672 x55 nearest gather levels 4-17
+  auction 2672 x55
+
+step Go to a cooking fire
+  when way meat
+  only Undead
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Charred Wolf Meats until 50
+  when way meat
+  only Undead
+  tip Tirisfal's darkhounds drop the meat.
+  craft 2538 until 50
+
+step Buy 55 Mild Spices
+  when way meat
+  when !has 2678 x55
+  only NightElf
+  tip For 55 Herb Baked Eggs.
+  buy 2678 x55 nearest
+
+step Get 55 Small Eggs
+  when way meat
+  only NightElf
+  tip For 55 Herb Baked Eggs.
+  collect 6889 x55 nearest gather levels 5-19
+  auction 6889 x55
+
+step Go to a cooking fire
+  when way meat
+  only NightElf
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Herb Baked Eggs until 50
+  when way meat
+  only NightElf
+  tip Teldrassil's owls drop the eggs.
+  craft 8604 until 50
+
+section Cooking 1-50
+
 step Get 55 Raw Brilliant Smallfish
+  when way fish
   tip For 55 Brilliant Smallfish.
   auction 6291 x55
 
 step Buy Recipe: Brilliant Smallfish · Tharynn Bouden, Catherine Leland, Nyoma, Gretta Ganter or Khara Deepwater
+  when way fish
   when !knows 7751
   only Alliance
   buy 6325 x1 nearest
 
 step Buy Recipe: Brilliant Smallfish · Sewa Mistrunner, Lizbeth Cromwell, Harn Longcast or Martine Tramblay
+  when way fish
   when !knows 7751
   only Horde
   buy 6325 x1 nearest
 
 step Use Recipe: Brilliant Smallfish
+  when way fish
   when !knows 7751
   tip It teaches Brilliant Smallfish.
   use 6325
 
 step Go to a cooking fire
+  when way fish
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -76,33 +226,320 @@ step Go to a cooking fire
   use 279981 either
 
 step Cook 55 Brilliant Smallfish until 50
+  when way fish
   craft 7751 until 50
 
 section Cooking 50-100
 
-step Get 55 Raw Longjaw Mud Snapper
-  tip For 55 Longjaw Mud Snapper.
-  auction 6289 x55
-
 step Train Journeyman Cooking
   train Cooking Journeyman
 
+step Buy 37 Mild Spices
+  when way meat
+  only Alliance
+  tip For 37 Crab Cakes.
+  buy 2678 x37 nearest
+
+step Buy 20 Hot Spices
+  when way meat
+  only Alliance
+  tip For 20 Big Bear Steaks.
+  buy 2692 x20 nearest
+
+step Buy 55 Shiny Red Apples
+  when way meat
+  only Horde
+  tip For 55 Strider Stews.
+  buy 4536 x55 nearest
+
+step Buy 55 Hot Spices
+  when way meat
+  only Horde
+  tip For 55 Crispy Lizard Tails.
+  buy 2692 x55 nearest
+
+step Get 55 Coyote Meat
+  when way meat
+  only Alliance
+  tip For 55 Coyote Steaks.
+  collect 2673 x55 nearest gather levels 10-12
+  auction 2673 x55
+
+step Learn Coyote Steak
+  when way meat
+  only Alliance
+  learn 2541 npc 5482,5159,4210,1430,1699,1355,6286,251905,257006,3399,4552,3026,3191,3067,265944
+
+step Go to a cooking fire
+  when way meat
+  only Alliance
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Coyote Steaks until 100
+  when way meat
+  only Alliance
+  tip Westfall's coyotes drop the meat.
+  craft 2541 until 100
+
+section Cooking 100-130
+
+step Buy 37 Mild Spices
+  when way meat
+  when !has 2678 x37
+  only Alliance
+  tip For 37 Crab Cakes.
+  buy 2678 x37 nearest
+
+step Get 37 Crawler Meat
+  when way meat
+  only Alliance
+  tip For 37 Crab Cakes.
+  collect 2674 x37 nearest gather levels 9-21
+  auction 2674 x37
+
+step Learn Crab Cake
+  when way meat
+  only Alliance
+  learn 2544 npc 5482,5159,4210,1430,1699,1355,6286,251905,257006,3399,4552,3026,3191,3067,265944
+
+step Go to a cooking fire
+  when way meat
+  only Alliance
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 37 Crab Cakes until 130
+  when way meat
+  only Alliance
+  tip Crawlers of the Westfall and Darkshore coasts.
+  craft 2544 until 130
+
+section Cooking 130-150
+
+step Buy 20 Hot Spices
+  when way meat
+  when !has 2692 x20
+  only Alliance
+  tip For 20 Big Bear Steaks.
+  buy 2692 x20 nearest
+
+step Get 20 Big Bear Meat
+  when way meat
+  only Alliance
+  tip For 20 Big Bear Steaks.
+  collect 3730 x20 nearest gather levels 20-27
+  auction 3730 x20
+
+step Buy Recipe: Big Bear Steak · Ulthaan or Super-Seller 680
+  when way meat
+  when !knows 3397
+  only Alliance
+  buy 3734 x1 nearest
+
+step Use Recipe: Big Bear Steak
+  when way meat
+  when !knows 3397
+  only Alliance
+  tip It teaches Big Bear Steak.
+  use 3734
+
+step Go to a cooking fire
+  when way meat
+  only Alliance
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 20 Big Bear Steaks until 150
+  when way meat
+  only Alliance
+  tip Ashenvale's bears drop the meat.
+  craft 3397 until 150
+
+section Cooking 50-100
+
+step Buy 55 Shiny Red Apples
+  when way meat
+  when !has 4536 x55
+  only Horde
+  tip For 55 Strider Stews.
+  buy 4536 x55 nearest
+
+step Get 55 Strider Meat
+  when way meat
+  only Horde
+  tip For 55 Strider Stews.
+  collect 5469 x55 nearest gather levels 5-19
+  auction 5469 x55
+
+step Buy Recipe: Strider Stew · Tari'qa
+  when way meat
+  when !knows 6416
+  only Horde
+  buy 5486 x1 npc 3482
+
+step Use Recipe: Strider Stew
+  when way meat
+  when !knows 6416
+  only Horde
+  tip It teaches Strider Stew.
+  use 5486
+
+step Go to a cooking fire
+  when way meat
+  only Horde
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Strider Stews until 100
+  when way meat
+  only Horde
+  tip The Barrens' plainstriders drop the meat.
+  craft 6416 until 100
+
+section Cooking 100-150
+
+step Buy 55 Hot Spices
+  when way meat
+  when !has 2692 x55
+  only Horde
+  tip For 55 Crispy Lizard Tails.
+  buy 2692 x55 nearest
+
+step Get 55 Thunder Lizard Tails
+  when way meat
+  only Horde
+  tip For 55 Crispy Lizard Tails.
+  collect 5470 x55 nearest gather levels 18-24
+  auction 5470 x55
+
+step Buy Recipe: Crispy Lizard Tail · Tari'qa
+  when way meat
+  when !knows 6418
+  only Horde
+  buy 5488 x1 npc 3482
+
+step Use Recipe: Crispy Lizard Tail
+  when way meat
+  when !knows 6418
+  only Horde
+  tip It teaches Crispy Lizard Tail.
+  use 5488
+
+step Go to a cooking fire
+  when way meat
+  only Horde
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Crispy Lizard Tails until 150
+  when way meat
+  only Horde
+  tip The Barrens' thunder lizards drop the tails.
+  craft 6418 until 150
+
+section Cooking 50-100
+
+step Get 55 Raw Longjaw Mud Snapper
+  when way fish
+  tip For 55 Longjaw Mud Snapper.
+  auction 6289 x55
+
 step Buy Recipe: Longjaw Mud Snapper · Tharynn Bouden, Tansy Puddlefizz, Khara Deepwater, Nyoma or Nyalah Brightfire
+  when way fish
   when !knows 7753
   only Alliance
   buy 6328 x1 nearest
 
 step Buy Recipe: Longjaw Mud Snapper · Naal Mistrunner, Lizbeth Cromwell, Harn Longcast, Killian Sanatha or Nyalah Brightfire
+  when way fish
   when !knows 7753
   only Horde
   buy 6328 x1 nearest
 
 step Use Recipe: Longjaw Mud Snapper
+  when way fish
   when !knows 7753
   tip It teaches Longjaw Mud Snapper.
   use 6328
 
 step Go to a cooking fire
+  when way fish
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -122,30 +559,36 @@ step Go to a cooking fire
   use 279981 either
 
 step Cook 55 Longjaw Mud Snapper until 100
+  when way fish
   craft 7753 until 100
 
 section Cooking 100-150
 
 step Get 53 Raw Bristle Whisker Catfish
+  when way fish
   tip For 53 Bristle Whisker Catfish.
   auction 6308 x53
 
 step Buy Recipe: Bristle Whisker Catfish · Catherine Leland, Lindea Rabonne, Kilxx or Gritta Chumwater
+  when way fish
   when !knows 7755
   only Alliance
   buy 6330 x1 nearest
 
 step Buy Recipe: Bristle Whisker Catfish · Naal Mistrunner, Ronald Burch, Derak Nightfall, Sewa Mistrunner, Kilxx or Gritta Chumwater
+  when way fish
   when !knows 7755
   only Horde
   buy 6330 x1 nearest
 
 step Use Recipe: Bristle Whisker Catfish
+  when way fish
   when !knows 7755
   tip It teaches Bristle Whisker Catfish.
   use 6330
 
 step Go to a cooking fire
+  when way fish
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -165,36 +608,61 @@ step Go to a cooking fire
   use 279981 either
 
 step Cook 53 Bristle Whisker Catfish until 150
+  when way fish
   craft 7755 until 150
 
 section Cooking 150-175
 
-step Buy 83 Hot Spices
-  tip For 28 Goblin Deviled Clams and 55 Roast Raptors.
-  buy 2692 x83 nearest
-
-step Get 28 Tangy Clam Meat
-  tip For 28 Goblin Deviled Clams.
-  collect 5504 x28 nearest gather levels 23-32
-  auction 5504 x28
-
-step Learn Goblin Deviled Clams
-  tip The trainers teach it, not the book's seller.
-  learn 6500 npc 5482,5159,4210,1430,1699,1355,6286,251905,257006,3399,4552,3026,3191,3067,265944
-
 step Buy Expert Cookbook · Shandrina
+  when !done read-expert-cooking
   only Alliance
   buy 16072 x1 npc 3955
 
 step Buy Expert Cookbook · Wulan
+  when !done read-expert-cooking
   only Horde
   buy 16072 x1 npc 12033
 
 step Read Expert Cookbook
   tip It teaches Expert Cooking from your bags.
+  label read-expert-cooking
   train Cooking Expert
 
+step Buy 83 Hot Spices
+  when way meat
+  only Alliance
+  tip For 28 Curiously Tasty Omelets and 55 Roast Raptors.
+  buy 2692 x83 nearest
+
+step Buy 83 Hot Spices
+  when way meat
+  only Horde
+  tip For 28 Hot Lion Chops and 55 Roast Raptors.
+  buy 2692 x83 nearest
+
+step Get 28 Raptor Eggs
+  when way meat
+  only Alliance
+  tip For 28 Curiously Tasty Omelets.
+  collect 3685 x28 nearest gather levels 23-37
+  auction 3685 x28
+
+step Buy Recipe: Curiously Tasty Omelet · Kendor Kabonka
+  when way meat
+  when !knows 3376
+  only Alliance
+  buy 3682 x1 npc 340
+
+step Use Recipe: Curiously Tasty Omelet
+  when way meat
+  when !knows 3376
+  only Alliance
+  tip It teaches Curiously Tasty Omelet.
+  use 3682
+
 step Go to a cooking fire
+  when way meat
+  only Alliance
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -213,32 +681,100 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Cook 28 Goblin Deviled Clams until 175
-  craft 6500 until 175
+step Cook 28 Curiously Tasty Omelets until 175
+  when way meat
+  only Alliance
+  tip The Wetlands raptors drop the eggs.
+  craft 3376 until 175
+
+step Buy 28 Hot Spices
+  when way meat
+  when !has 2692 x28
+  only Horde
+  tip For 28 Hot Lion Chops.
+  buy 2692 x28 nearest
+
+step Get 28 Lion Meat
+  when way meat
+  only Horde
+  tip For 28 Hot Lion Chops.
+  collect 3731 x28 nearest gather levels 16-60
+  auction 3731 x28
+
+step Buy Recipe: Hot Lion Chops · Zargh or Vendor-Tron 1000
+  when way meat
+  when !knows 3398
+  only Horde
+  buy 3735 x1 nearest
+
+step Use Recipe: Hot Lion Chops
+  when way meat
+  when !knows 3398
+  only Horde
+  tip It teaches Hot Lion Chops.
+  use 3735
+
+step Go to a cooking fire
+  when way meat
+  only Horde
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 28 Hot Lion Chops until 175
+  when way meat
+  only Horde
+  tip Hillsbrad's mountain lions drop the meat.
+  craft 3398 until 175
 
 section Cooking 175-225
 
+step Buy 55 Hot Spices
+  when way meat
+  when !has 2692 x55
+  tip For 55 Roast Raptors.
+  buy 2692 x55 nearest
+
 step Get 55 Raptor Fleshes
+  when way meat
   tip For 55 Roast Raptors.
   collect 12184 x55 nearest gather levels 30-50
   auction 12184 x55
 
 step Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
+  when way meat
   when !knows 15855
   only Alliance
   buy 12228 x1 nearest
 
 step Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
+  when way meat
   when !knows 15855
   only Horde
   buy 12228 x1 nearest
 
 step Use Recipe: Roast Raptor
+  when way meat
   when !knows 15855
   tip It teaches Roast Raptor.
   use 12228
 
 step Go to a cooking fire
+  when way meat
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -258,17 +794,108 @@ step Go to a cooking fire
   use 279981 either
 
 step Cook 55 Roast Raptors until 225
+  when way meat
+  tip Stranglethorn and Arathi raptors drop the flesh.
   craft 15855 until 225
 
-section Cooking 225-285
+section Cooking 150-175
 
-step Buy 18 Refreshing Spring Water
-  tip For 18 Nightfin Soups.
-  buy 159 x18 nearest
+step Buy 83 Hot Spices
+  when way fish
+  tip For 28 Goblin Deviled Clams and 55 Roast Raptors.
+  buy 2692 x83 nearest
 
-step Get 72 Raw Spotted Yellowtail
-  tip For 72 Spotted Yellowtail.
-  auction 4603 x72
+step Get 28 Tangy Clam Meat
+  when way fish
+  tip For 28 Goblin Deviled Clams.
+  collect 5504 x28 nearest gather levels 23-32
+  auction 5504 x28
+
+step Learn Goblin Deviled Clams
+  when way fish
+  learn 6500 npc 5482,5159,4210,1430,1699,1355,6286,251905,257006,3399,4552,3026,3191,3067,265944
+
+step Go to a cooking fire
+  when way fish
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 28 Goblin Deviled Clams until 175
+  when way fish
+  craft 6500 until 175
+
+section Cooking 175-225
+
+step Buy 55 Hot Spices
+  when way fish
+  when !has 2692 x55
+  tip For 55 Roast Raptors.
+  buy 2692 x55 nearest
+
+step Get 55 Raptor Fleshes
+  when way fish
+  tip For 55 Roast Raptors.
+  collect 12184 x55 nearest gather levels 30-50
+  auction 12184 x55
+
+step Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
+  when way fish
+  when !knows 15855
+  only Alliance
+  buy 12228 x1 nearest
+
+step Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
+  when way fish
+  when !knows 15855
+  only Horde
+  buy 12228 x1 nearest
+
+step Use Recipe: Roast Raptor
+  when way fish
+  when !knows 15855
+  tip It teaches Roast Raptor.
+  use 12228
+
+step Go to a cooking fire
+  when way fish
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Roast Raptors until 225
+  when way fish
+  craft 15855 until 225
+
+section Cooking 225-275
 
 step Get 12 Giant Eggs
   tip For Clamlette Surprise, which teaches Artisan Cooking.
@@ -294,16 +921,142 @@ step Hand in Clamlette Surprise
   tip It teaches Artisan Cooking.
   turnin 6610
 
+step Buy 227 Soothing Spices
+  when way meat
+  tip For 55 Tender Wolf Steaks and 86 Monster Omelets.
+  buy 3713 x227 nearest
+
+step Get 55 Tender Wolf Meat
+  when way meat
+  tip For 55 Tender Wolf Steaks.
+  collect 12208 x55 nearest gather levels 8-58
+  auction 12208 x55
+
+step Buy Recipe: Tender Wolf Steak · Truk Wildbeard, Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
+  when way meat
+  when !knows 22480
+  only Alliance
+  buy 18046 x1 nearest
+
+step Buy Recipe: Tender Wolf Steak · Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
+  when way meat
+  when !knows 22480
+  only Horde
+  buy 18046 x1 nearest
+
+step Use Recipe: Tender Wolf Steak
+  when way meat
+  when !knows 22480
+  tip It teaches Tender Wolf Steak.
+  use 18046
+
+step Go to a cooking fire
+  when way meat
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 55 Tender Wolf Steaks until 275
+  when way meat
+  tip Feralas and Hinterlands wolves drop the meat.
+  craft 22480 until 275
+
+section Cooking 275-300
+
+step Buy 172 Soothing Spices
+  when way meat
+  when !has 3713 x172
+  tip For 86 Monster Omelets.
+  buy 3713 x172 nearest
+
+step Get 86 Giant Eggs
+  when way meat
+  tip For 86 Monster Omelets.
+  collect 12207 x86 nearest gather levels 41-58
+  auction 12207 x86
+
+step Buy Recipe: Monster Omelet · Malygen or Himmik
+  when way meat
+  when !knows 15933
+  only Alliance
+  buy 16110 x1 nearest
+
+step Buy Recipe: Monster Omelet · Bale or Himmik
+  when way meat
+  when !knows 15933
+  only Horde
+  buy 16110 x1 nearest
+
+step Use Recipe: Monster Omelet
+  when way meat
+  when !knows 15933
+  tip It teaches Monster Omelet.
+  use 16110
+
+step Go to a cooking fire
+  when way meat
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 86 Monster Omelets until 300
+  when way meat
+  tip Hinterlands owlbeasts and rocs drop the eggs.
+  craft 15933 until 300
+
+section Cooking 225-285
+
+step Buy 18 Refreshing Spring Water
+  when way fish
+  tip For 18 Nightfin Soups.
+  buy 159 x18 nearest
+
+step Get 72 Raw Spotted Yellowtail
+  when way fish
+  tip For 72 Spotted Yellowtail.
+  auction 4603 x72
+
 step Buy Recipe: Spotted Yellowtail · Gikkix
+  when way fish
   when !knows 18238
   buy 13939 x1 npc 8137
 
 step Use Recipe: Spotted Yellowtail
+  when way fish
   when !knows 18238
   tip It teaches Spotted Yellowtail.
   use 13939
 
 step Go to a cooking fire
+  when way fish
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -323,24 +1076,35 @@ step Go to a cooking fire
   use 279981 either
 
 step Cook 72 Spotted Yellowtail until 285
+  when way fish
   craft 18238 until 285
 
 section Cooking 285-300
 
+step Buy 18 Refreshing Spring Water
+  when way fish
+  when !has 159 x18
+  tip For 18 Nightfin Soups.
+  buy 159 x18 nearest
+
 step Get 18 Raw Nightfin Snapper
+  when way fish
   tip For 18 Nightfin Soups.
   auction 13759 x18
 
 step Buy Recipe: Nightfin Soup · Gikkix
+  when way fish
   when !knows 18243
   buy 13945 x1 npc 8137
 
 step Use Recipe: Nightfin Soup
+  when way fish
   when !knows 18243
   tip It teaches Nightfin Soup.
   use 13945
 
 step Go to a cooking fire
+  when way fish
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -360,4 +1124,5 @@ step Go to a cooking fire
   use 279981 either
 
 step Cook 18 Nightfin Soups until 300
+  when way fish
   craft 18243 until 300

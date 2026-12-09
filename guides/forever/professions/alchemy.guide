@@ -74,6 +74,11 @@ step Craft 9 Elixirs of Minor Force until 10
 
 section Alchemy 10-55
 
+step Buy 45 Empty Vials
+  when !has 3371 x45
+  tip For 45 Elixirs of Minor Defense.
+  buy 3371 x45 nearest
+
 step Get 45 Silverleaf
   tip For 45 Elixirs of Minor Defense.
   collect 765 x45 gather Herbalism 1
@@ -167,6 +172,11 @@ step Craft 10 Minor Mana Potions until 65
 
 section Alchemy 65-90
 
+step Buy 28 Empty Vials
+  when !has 3371 x28
+  tip For 28 Elixirs of Minor Fortitude.
+  buy 3371 x28 nearest
+
 step Get 28 Peacebloom
   tip For 28 Elixirs of Minor Fortitude.
   collect 2447 x28 gather Herbalism 1
@@ -214,6 +224,11 @@ step Craft 28 Elixirs of Minor Fortitude until 90
 
 section Alchemy 90-120
 
+step Buy 30 Empty Vials
+  when !has 3371 x30
+  tip For 30 Elixirs of Wisdom.
+  buy 3371 x30 nearest
+
 step Get 30 Mageroyal
   tip For 30 Elixirs of Wisdom.
   collect 785 x30 gather Herbalism 50
@@ -256,6 +271,11 @@ step Craft 30 Elixirs of Wisdom until 120
 
 section Alchemy 120-130
 
+step Buy 10 Empty Vials
+  when !has 3371 x10
+  tip For 10 Lesser Mana Potions.
+  buy 3371 x10 nearest
+
 step Get 10 Mageroyal
   tip For 10 Lesser Mana Potions.
   collect 785 x10 gather Herbalism 50
@@ -294,6 +314,11 @@ step Craft 10 Lesser Mana Potions until 130
   craft 3173 until 130
 
 section Alchemy 130-150
+
+step Buy 20 Empty Vials
+  when !has 3371 x20
+  tip For 20 Fire Oils.
+  buy 3371 x20 nearest
 
 step Get 40 Firefin Snapper
   tip For 20 Fire Oils.
@@ -343,6 +368,11 @@ step Craft 15 Elixirs of Fire Power until 165
 
 section Alchemy 165-195
 
+step Buy 36 Leaded Vials
+  when !has 3372 x36
+  tip For 36 Mana Potions.
+  buy 3372 x36 nearest
+
 step Get 36 Kingsblood
   tip For 36 Mana Potions.
   collect 3356 x36 gather Herbalism 125
@@ -384,6 +414,11 @@ step Craft 36 Mana Potions until 195
   craft 3452 until 195
 
 section Alchemy 195-225
+
+step Buy 36 Leaded Vials
+  when !has 3372 x36
+  tip For 36 Nature Protection Potions.
+  buy 3372 x36 nearest
 
 step Get 36 Liferoot
   tip For 36 Nature Protection Potions.
@@ -483,6 +518,18 @@ step Train Artisan Alchemy
   level 35
   train Alchemy Artisan
 
+step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
+  when !knows 7259
+  only Alliance
+  tip It binds when picked up.
+  buy 6057 x1 nearest
+
+step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
+  when !knows 7259
+  only Horde
+  tip It binds when picked up.
+  buy 6057 x1 nearest
+
 step Use Recipe: Nature Protection Potion
   when !knows 7259
   tip Taught at 195, earlier in the guide.
@@ -493,6 +540,11 @@ step Craft 26 Nature Protection Potions until 235
   craft 7259 until 235
 
 section Alchemy 235-250
+
+step Buy 15 Crystal Vials
+  when !has 8925 x15
+  tip For 15 Elixirs of Greater Intellect.
+  buy 8925 x15 nearest
 
 step Get 15 Khadgar's Whisker
   tip For 15 Elixirs of Greater Intellect.
@@ -524,6 +576,11 @@ step Craft 15 Elixirs of Greater Intellect until 250
 
 section Alchemy 250-260
 
+step Buy 47 Leaded Vials
+  when !has 3372 x47
+  tip For 47 Stonescale Oils.
+  buy 3372 x47 nearest
+
 step Get 47 Stonescale Eel
   tip For 47 Stonescale Oils.
   auction 13422 x47
@@ -536,6 +593,11 @@ step Craft 47 Stonescale Oils · keep them all for the elixirs at 265
   craft 17551 x47
 
 section Alchemy 260-265
+
+step Buy 10 Crystal Vials
+  when !has 8925 x10
+  tip For 10 Elixirs of Greater Intellect.
+  buy 8925 x10 nearest
 
 step Get 10 Khadgar's Whisker
   tip For 10 Elixirs of Greater Intellect.
@@ -568,6 +630,11 @@ step Craft 10 Elixirs of Greater Intellect until 265
   craft 11465 until 265
 
 section Alchemy 265-300
+
+step Buy 44 Crystal Vials
+  when !has 8925 x44
+  tip For 44 Elixirs of Greater Defense.
+  buy 8925 x44 nearest
 
 step Get 44 Sungrass
   tip For 44 Elixirs of Greater Defense.

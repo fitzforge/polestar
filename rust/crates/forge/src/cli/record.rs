@@ -43,7 +43,7 @@ use super::{check_args, usage, Fail};
 pub const USAGE: &str = "usage: forge record import [--wtf <path>] [--vouch <name> | --anonymize] [--root <checkout>] [--out <dir>]
        forge record pull [--server <url>] [--key-file <path>] [--jobs <n>] [--root <checkout>] [--out <dir>]
        forge record resession [--all] [--jobs <n>] [--root <checkout>] [--out <dir>]
-       forge record learn [--scope forever-new|all] [--archive <dir>] [--data <dir>] [--verdicts <verdict.json>]
+       forge record learn [--scope forever-new|all] [--only seen] [--archive <dir>] [--data <dir>] [--verdicts <verdict.json>]
                           [--out <dir>] [--report <dir>] [--sources <dir>] [--offline] [--root <checkout>]
        forge record walked --out <private dir> [--archive <dir>] [--verdicts <verdict.json>] [--builds <from>-<to>]
                            [--jobs <n>] [--root <checkout>]
@@ -98,7 +98,9 @@ each objective is done (from where players' objectives ticked) and their prerequ
 levels (from givers' refusals and unlocks only), each fact with its number of players (counted and
 all) and status: trusted (enough established players agree), gap (fewer: provisional, never in the
 public database), conflict or stale. Writes the snapshot <out>/quests.json and meta.json (default
-<root>/data/recorded; commit it: no contributor, cohort or character ids, counts only), and
+<root>/data/recorded; commit it: no contributor, cohort or character ids, counts only), <out>/seen.json
+(every quest established players were offered on Forever: trusted from the archive's minVoters, the
+Codex's `seen`; --only seen writes this file alone), <out>/escorts.json, and
 <report>/report.md and conflicts.json (default <root>/data/local/recorded: per zone, every fact
 against our data: new, confirms, replaces, vs correction, conflict, stale, pending). Corrections always
 win: a fact that disagrees with one is listed, never applied. --archive: the re-sessioned archive
@@ -188,7 +190,7 @@ fn run() -> Result<(), Fail> {
 			resession(&out, jobs, rest.iter().any(|x| x == "--all"))
 		}
 		"learn" => {
-			check_args(rest, &["--scope", "--archive", "--data", "--sources", "--verdicts", "--out", "--report", "--root"], &["--offline"], 0).map_err(usage)?;
+			check_args(rest, &["--scope", "--only", "--archive", "--data", "--sources", "--verdicts", "--out", "--report", "--root"], &["--offline"], 0).map_err(usage)?;
 			learn(rest)
 		}
 		"walked" => {
@@ -227,6 +229,10 @@ fn learn(rest: &[String]) -> Result<(), Fail> {
 	if let Some(s) = opt(rest, "--scope").filter(|s| !forge_data::learn::SCOPES.contains(&s.as_str())) {
 		return Err(usage(format!("--scope {s}: one of {}", forge_data::learn::SCOPES.join(", "))));
 	}
+	if let Some(s) = opt(rest, "--only").filter(|s| s != "seen") {
+		return Err(usage(format!("--only {s}: only seen (seen.json alone)")));
+	}
+	let only_seen = opt(rest, "--only").is_some();
 	let path = |k: &str| opt(rest, k).map(|p| std::path::absolute(&p).unwrap_or_else(|_| PathBuf::from(p)));
 	let root = root(rest)?;
 	let archive = path("--archive").or_else(|| maintainer("recordings")).ok_or_else(|| usage("no HOME: pass --archive"))?;
@@ -256,11 +262,15 @@ fn learn(rest: &[String]) -> Result<(), Fail> {
 	let files = [
 		(&out, forge_data::learn::FILE, &r.quests),
 		(&out, forge_data::learn::ESCORTS_FILE, &r.escorts),
+		(&out, forge_data::learn::SEEN_FILE, &r.seen),
 		(&out, "meta.json", &r.meta),
 		(&report, "report.md", &r.report),
 		(&report, "conflicts.json", &r.conflicts),
 	];
 	for (dir, name, text) in files {
+		if only_seen && name != forge_data::learn::SEEN_FILE {
+			continue;
+		}
 		let f = dir.join(name);
 		write_atomic(&f, text.as_bytes())?;
 		println!("wrote {}", f.display());
