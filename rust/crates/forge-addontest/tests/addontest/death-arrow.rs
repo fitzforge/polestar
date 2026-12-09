@@ -442,7 +442,8 @@ Polestar.RegisterGuide({
 }
 
 // With Lookup off the death helper does not load the Codex (as for a dungeon's entrance, Death.EntranceOf): not
-// loaded, the arrow stays on the corpse.
+// loaded, the arrow stays on the corpse. Only the death helper's loads count: While you're here reads a goal's
+// NPC from the Codex for its patrol check (Engine herePatrol, #5422) whatever Lookup says.
 #[test]
 fn with_lookup_off_a_ghost_does_not_load_the_codex_4705() {
 	let out = run_guide(
@@ -453,7 +454,10 @@ fn with_lookup_off_a_ghost_does_not_load_the_codex_4705() {
 		local C = Polestar.Codex
 		local loaded, loads = false, 0
 		C.IsLoaded = function() return loaded end
-		C.Load = function() loads = loads + 1; return true end
+		C.Load = function()
+			if debug.traceback():find("QoL/Death.lua", 1, true) then loads = loads + 1 end
+			return true
+		end
 		local real = C.Npc
 		C.Npc = function(id)
 			if id == 9299 then return { id = id, name = "Gaeriyan", ghostOnly = true } end
