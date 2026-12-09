@@ -1415,10 +1415,13 @@ end
 -- Comparison
 ---------------------------------------------------------------------------
 
-local function option(r, slot, old, new, empty)
+-- twoHand: the worn piece it is weighed against is a two-hander, whichever
+-- hand `slot` is (the tooltip names that, not the hand).
+local function option(r, slot, old, new, empty, twoHand)
 	local delta = new - old
 	if r.delta == nil or delta > r.delta then
 		r.slot, r.old, r.new, r.delta, r.empty = slot, old, new, delta, empty and true or false
+		r.twoHand = twoHand or nil
 	end
 end
 
@@ -1583,7 +1586,7 @@ local function compare(link)
 		if twoHander then refreshBags(w) end
 		if inv == 13 or inv == 21 then
 			if twoHander then
-				option(r, MAIN, eqScore[MAIN], r.score + bagBest(bagOff, link), false)
+				option(r, MAIN, eqScore[MAIN], r.score + bagBest(bagOff, link), false, true)
 			else
 				option(r, MAIN, eqScore[MAIN], r.score, not eqLink[MAIN])
 			end
@@ -1591,7 +1594,7 @@ local function compare(link)
 		if OFFHAND_INV[inv] or (inv == 13 and canDualWield()) then
 			local asOffScore = OFFHAND_INV[inv] and r.score or scoreWith(info, w, true)
 			if twoHander then
-				option(r, OFF, eqScore[MAIN], asOffScore + bagBest(bagMain, link), false)
+				option(r, OFF, eqScore[MAIN], asOffScore + bagBest(bagMain, link), false, true)
 			else
 				option(r, OFF, eqScore[OFF], asOffScore, not eqLink[OFF])
 			end
