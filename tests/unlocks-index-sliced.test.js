@@ -9,6 +9,8 @@ const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
 const GUIDE = 'forever/horde/30-40/02-thousand-needles';
+// A Lua list as emitted: an empty one comes out as {}.
+const list = (v) => (Array.isArray(v) ? v : Object.values(v ?? {}));
 
 const run = (script) => runAddon({
 	stubs: ['stub_world.lua'],
@@ -35,15 +37,23 @@ function allLines()
 	for _, q in ipairs(qs) do out[tostring(q)] = lines(q) end
 	return out
 end
--- The guides the index reads in (Guides.Peek from Unlocks).
-reads = 0
-local peek = P.Guides.Peek
-P.Guides.Peek = function(...)
+-- The guides the index reads (Guides.ReadSteps from Unlocks), and the guide sources it compiles, by frame.
+reads, compiled, frameNo = 0, {}, 0
+local readSteps = P.Guides.ReadSteps
+P.Guides.ReadSteps = function(...)
 	if debug.traceback():find("Core/Unlocks.lua", 1, true) then reads = reads + 1 end
-	return peek(...)
+	return readSteps(...)
+end
+local load = loadstring
+loadstring = function(src, name, ...)
+	if debug.traceback():find("Core/Unlocks.lua", 1, true) then
+		compiled[#compiled + 1] = { id = name, bytes = #src, frame = frameNo,
+			wanted = (src:find('"accept"', 1, true) or src:find('"turnin"', 1, true)) ~= nil }
+	end
+	return load(src, name, ...)
 end
 -- One frame: its timers.
-function frame() stub.now = stub.now + 0.016; stub.frameTimers() end
+function frame() frameNo = frameNo + 1; stub.now = stub.now + 0.016; stub.frameTimers() end
 ${script}`,
 }).emitted;
 
@@ -118,4 +128,50 @@ emit({ had = had, meanwhile = meanwhile, readsMeanwhile = readsMeanwhile, ready 
 	assert.equal(out.ready, true);
 	assert.equal(out.reads, 1, 'only the new guide is read');
 	assert.ok(out.after.some((l) => l.includes('Test Follow-up')), JSON.stringify(out.after));
+});
+
+// A profession guide's steps are a few hundred KB of source, mostly trainers and recipes: compiling one takes
+// more than the index's share of a frame on its own, and most have no accept or turn-in at all.
+test("the build never compiles a guide source with no accept or turn-in, and a large source is the first its frame compiles", () => {
+	const [out] = run(`
+local G = P.Guides
+local player = P.Compat.GetPlayerInfo()
+-- The shelf guides this character can take, by whether their source has an accept or turn-in.
+local without, with = {}, 0
+for _, h in ipairs(G.List()) do
+	local def = G.Get(h.id)
+	local src = def and rawget(def, "stepsSrc")
+	if type(src) == "string" and G.GuideMatches(def, player) then
+		if src:find('"accept"', 1, true) or src:find('"turnin"', 1, true) then with = with + 1 else without[#without + 1] = h.id end
+	end
+end
+-- The build, with the frame clock running with what a frame allocates (1 ms per 256 KB), as above.
+P.Unlocks.Rebuild()
+local clock = debugprofilestop
+debugprofilestop = function() return collectgarbage("count") / 256 end
+collectgarbage("collect"); collectgarbage("stop")
+local frames, worst = 0, 0
+while not P.Unlocks.Ready() and frames < 5000 do
+	local before = collectgarbage("count")
+	frame()
+	frames = frames + 1
+	worst = math.max(worst, (collectgarbage("count") - before) / 1024)
+end
+collectgarbage("restart")
+debugprofilestop = clock
+-- A large source (compiling it alone takes the index's 4 ms: 256 KB and up) is the first its frame compiles.
+local crowded, last = {}, {}
+for _, c in ipairs(compiled) do
+	if c.bytes >= 256 * 1024 and last.frame == c.frame then crowded[#crowded + 1] = { source = c.id, after = last.id } end
+	last = c
+end
+local unwanted = {}
+for _, c in ipairs(compiled) do if not c.wanted then unwanted[#unwanted + 1] = c.id end end
+emit({ ready = P.Unlocks.Ready(), frames = frames, worst = worst, without = #without, with = with,
+	compiled = #compiled, unwanted = unwanted, crowded = crowded })`);
+	assert.equal(out.ready, true, `built after ${out.frames} frames`);
+	assert.ok(out.without > 10, `shelf guides with no accept or turn-in: ${out.without}`);
+	assert.ok(out.with > 10, `shelf guides with some: ${out.with}`);
+	assert.deepEqual(list(out.unwanted), [], 'sources with no accept or turn-in compiled');
+	assert.deepEqual(list(out.crowded), [], 'large sources compiled after another in the same frame');
 });
