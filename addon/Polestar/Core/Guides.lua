@@ -1058,13 +1058,21 @@ end
 Own.live = {} -- guide id -> true while its deferred steps are in
 
 -- A deferred guide's source run and checked: -> its steps as written, or nil
--- (the pack's problem noted) when refused.
-function Own.readSource(def)
+-- (the pack's problem noted) when refused. pace (Guides.Pace's, optional) is
+-- told the source's size before it is compiled and called again before the
+-- compiled source runs: an index built over many frames yields there.
+function Own.readSource(def, pace)
+	local src = def.stepsSrc
+	if pace then pace(#src) end
 	-- Pure data (local tables and `return { ... }`): run in an empty environment,
 	-- so text that slipped past escaping can't reach the game's or Polestar's globals.
-	local fn = loadstring(def.stepsSrc, "=" .. tostring(def.id))
+	local fn = loadstring(src, "=" .. tostring(def.id))
 	local ok, list = false, nil
-	if fn then setfenv(fn, {}); ok, list = pcall(fn) end
+	if fn then
+		if pace then pace() end
+		setfenv(fn, {})
+		ok, list = pcall(fn)
+	end
 	local err = not (ok and type(list) == "table") and "bad steps" or Own.validateSteps(list)
 	if not err then return list end
 	local r = packs[def.pack]
@@ -1087,16 +1095,71 @@ function Guides.Steps(def)
 end
 
 -- Guide def's steps for a scan that reads only what the steps ask for
--- (their verbs, quests, `only`), never their texts: the steps when they are
--- in; a deferred guide's as its source writes them, nothing prepared and
+-- (their verbs, quests, `only`, ...), never their texts: the steps when they
+-- are in; a deferred guide's as its source writes them, nothing prepared and
 -- nothing kept (no pictures placed, texts put in the client's language or
--- escaped, and the guide not live: Guides.Steps' work, about half a read's
--- time); nil when refused. Read-only: the scan must not keep the steps or
--- goals themselves.
-function Guides.ReadSteps(def)
+-- escaped, and the guide not live: Guides.Steps' work, about a third of a
+-- read's time); nil when refused. Read-only: the scan must not keep the
+-- steps or goals themselves (Guides.Escape what it copies from a source's).
+-- -> steps | nil, fromSource (read from the source just now)
+--   marks: plain texts, at least one of which a goal the scan wants puts in
+--     the source as the compiler writes it (`"accept"`, `closedBy`): a
+--     deferred source with none is not read at all (nil). Most profession
+--     guides' sources are a few hundred KB with no quest in them.
+--   pace: Guides.Pace's, for a scan inside a coroutine (never under pcall)
+function Guides.ReadSteps(def, marks, pace)
 	local steps = rawget(def, "steps")
-	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
-	return Own.readSource(def)
+	local src = rawget(def, "stepsSrc")
+	if steps or type(src) ~= "string" then return steps, false end
+	if marks then
+		local found = false
+		for i = 1, #marks do
+			if find(src, marks[i], 1, true) then
+				found = true
+				break
+			end
+		end
+		if not found then return nil, false end
+	end
+	return Own.readSource(def, pace), true
+end
+
+-- What a scan keeps of a source's steps (Guides.ReadSteps), escaped in
+-- place as registration escapes a guide's: every text, tables too. seen:
+-- the tables escaped already (one per read: the steps share some).
+function Guides.Escape(t, seen)
+	escapeTree(t, seen or {})
+	return t
+end
+
+-- An index built a share of a frame at a time inside a coroutine (Unlocks,
+-- Closes): -> pace. pace() yields once this frame's share has had `budget`
+-- ms. pace(bytes), before a deferred guide's source of that size is
+-- compiled (Guides.ReadSteps), yields first when the share has done some
+-- work and compiling it would take the share past the budget: compiling
+-- costs about a millisecond per SOURCE_BYTES_MS bytes, and the largest
+-- sources (profession guides, 350 KB) take more than the budget on their
+-- own. Such a source starts a frame of its own and runs in the next one, so
+-- no frame does a large read on top of others.
+Own.SOURCE_BYTES_MS = 64 * 1024
+local function clock() return debugprofilestop and debugprofilestop() or 0 end
+function Guides.Pace(budget)
+	local start, worked = clock(), false
+	return function(bytes)
+		local spent = clock() - start
+		local over
+		if bytes then
+			over = worked and spent + bytes / Own.SOURCE_BYTES_MS > budget
+		else
+			over = spent > budget
+		end
+		if over then
+			coroutine.yield()
+			start, worked = clock(), false
+		else
+			worked = true
+		end
+	end
 end
 
 Own.DEFERRED = { __index = function(def, k) if k == "steps" then return Guides.Steps(def) end end }

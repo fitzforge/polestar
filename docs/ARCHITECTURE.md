@@ -3200,6 +3200,11 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   may lack these lines. `GUIDES_REGISTERED` and `PACKS_CHANGED` build it
   again the same way while the last index keeps answering, and each guide is
   read once a session, so a rebuild reads only the guides that came in;
+  a side shelf's steps are read from its source and nothing of them kept
+  (`Guides.ReadSteps`), and not at all when the source has no accept or
+  turn-in (most profession guides; `Closes`: no `closedBy`); a large source
+  (a profession guide's, up to 400 KB) is compiled in a frame of its own and
+  run in the next (`Guides.Pace`), so no frame goes far past the 4 ms;
   `Unlocks.BuildNow()` builds it at once), then, with the quest database
   loaded, the quests whose `pre`/`preAll` lists `q` (`QuestDB.FollowUps`,
   read from the follow-up's side, built on the first ask). Left out: quests
