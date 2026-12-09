@@ -1048,7 +1048,7 @@ GF.Part(function(GF)
 		end
 		r.Alt:Hide()
 		r:SetScript("OnClick", ns.Hook("click GuideFrame r", rowClick))
-		r:SetScript("OnEnter", rowEnter)
+		r:SetScript("OnEnter", ns.Hook("enter GuideFrame r", rowEnter))
 		r:SetScript("OnLeave", rowLeave)
 		return r
 	end

@@ -3187,8 +3187,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
 - **What a quest unlocks** (`Core/Unlocks.lua`, the guide window's quest
   tooltips). `Unlocks.For(q)` lists `q`'s follow-ups for this character: the
   guide accepts whose `pre`/`preAll` names `q`, across every shown guide
-  (indexed once with each quest's accepts and turn-ins, rebuilt on
-  `GUIDES_REGISTERED` and `PACKS_CHANGED`), then, with the quest database
+  (an index of each quest's accepts and turn-ins, built a few guides per
+  frame (4 ms) a few seconds after login, never in combat and never in a
+  tooltip; `For` is nil until it is built, so the first tooltips of a session
+  may lack these lines. `GUIDES_REGISTERED` and `PACKS_CHANGED` build it
+  again the same way while the last index keeps answering, and each guide is
+  read once a session, so a rebuild reads only the guides that came in;
+  `Unlocks.BuildNow()` builds it at once), then, with the quest database
   loaded, the quests whose `pre`/`preAll` lists `q` (`QuestDB.FollowUps`,
   read from the follow-up's side, built on the first ask). Left out: quests
   done or in the log, and ones the character can never take (as in
