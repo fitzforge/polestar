@@ -256,22 +256,83 @@ local function liveTwin(spawns, s)
 	return s
 end
 
+-- A route estimate (ns.TravelCost) is a whole route plan, a few milliseconds
+-- each. nearest() plans only the NEAREST_PLANS spawns closest in a straight
+-- line, and no more than FRAME_PLANS in one frame over all its calls; past
+-- that, the straight line's time (ns.DirectTravelCost, as the item tooltip
+-- ranks). It planned every spawn of every dropper: a few droppers with dozens
+-- of spawns each were seconds in one frame, "script ran too long" (#5770).
+local NEAREST_PLANS, FRAME_PLANS = 3, 30
+local planFrame, framePlans = nil, 0
+
+local function measure(from, to, direct)
+	if direct then return travel(from, to, true) end
+	local now = GetTime and GetTime() or 0
+	if planFrame ~= now then planFrame, framePlans = now, 0 end
+	if framePlans >= FRAME_PLANS then return travel(from, to, true) end
+	framePlans = framePlans + 1
+	return travel(from, to)
+end
+
+-- The NEAREST_PLANS placed spawns closest to `from` in a straight line, closest
+-- first, into `closest` -> how many. Another continent's, or any while `from`
+-- can't be placed, come after, in the list's order. Only nearest() fills it, and
+-- nothing it calls looks a spawn up.
+local closest, closestD = {}, {}
+local FAR = math.huge
+local function closestSpawns(spawns, from)
+	local toWorld = ns.Compat.MapToWorld
+	local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
+	local n = 0
+	for i = 1, #spawns do
+		local s = spawns[i]
+		if s.map and s.x and s.y then
+			local d = FAR
+			if fc then
+				local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+				if c == fc then d = (x - fx) ^ 2 + (y - fy) ^ 2 end
+			end
+			if n < NEAREST_PLANS or d < closestD[n] then
+				if n < NEAREST_PLANS then n = n + 1 end
+				local j = n
+				while j > 1 and closestD[j - 1] > d do
+					closest[j], closestD[j] = closest[j - 1], closestD[j - 1]
+					j = j - 1
+				end
+				closest[j], closestD[j] = s, d
+			end
+		end
+	end
+	return n
+end
+
 -- The spawn the player reaches soonest -> spawn, travel | nil. Without a
--- player position (instances, loading) the first spawn, travel nil.
+-- player position (instances, loading) the first spawn, travel nil. With
+-- `direct` every spawn by the straight line; else the few closest in a
+-- straight line, by route (above).
 local function nearest(spawns, from, direct)
 	if type(spawns) ~= "table" or #spawns == 0 then return nil end
 	if not from then return liveTwin(spawns, spawns[1]), nil end
 	local best, bestT
-	for i = 1, #spawns do
-		local s = spawns[i]
-		if s.map and s.x and s.y then
-			local t = travel(from, s, direct)
+	if direct then
+		for i = 1, #spawns do
+			local s = spawns[i]
+			if s.map and s.x and s.y then
+				local t = travel(from, s, true)
+				if t and (not bestT or t < bestT) then best, bestT = s, t end
+			end
+		end
+	else
+		for i = 1, closestSpawns(spawns, from) do
+			local s = closest[i]
+			closest[i] = nil
+			local t = measure(from, s)
 			if t and (not bestT or t < bestT) then best, bestT = s, t end
 		end
 	end
 	if not best then return liveTwin(spawns, spawns[1]), nil end
 	local twin = liveTwin(spawns, best)
-	if twin ~= best then return twin, travel(from, twin, direct) or bestT end
+	if twin ~= best then return twin, measure(from, twin, direct) or bestT end
 	return best, bestT
 end
 Lookup.Nearest = nearest
