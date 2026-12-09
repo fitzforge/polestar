@@ -307,19 +307,11 @@ GF.Part(function(GF)
 	end
 	local function compact() return ns.Get("ui.compact") and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
-	-- True when the guide window floats over the world with no solid ground
-	-- (the transparent style, or a frameless kit such as WoW Forever).
-	function GF.OnWorld()
-		if transparent() then return true end
-		local kit = Theme.Kit and Theme.Kit()
-		return kit ~= nil and kit.frameless == true
-	end
-
-	-- A string that follows the window's style (outlined when on the world).
+	-- A string that follows the window's style (outlined when transparent).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and GF.OnWorld() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)

@@ -181,9 +181,7 @@ local function build(art)
 	p.world:SetAllPoints(art)
 	p.world:SetVertexColor(0.055, 0.065, 0.085, 1)
 	local win = CreateFrame("Frame", nil, art)
-	-- psMiniGuide lets frameless game kits (Forever) render the preview card
-	-- miniature frameless like the live guide window rather than as a boxed toast.
-	win.psGuide, win.psMiniGuide = true, true
+	win.psGuide = true
 	p.win = win
 	-- Under a game look's window, on the card itself (so under all of the
 	-- window's art): its ground and its gold edge, which the client's frame
@@ -383,11 +381,9 @@ local function paintMini(p, w, h, alone, fit)
 	win:SetPoint("TOPLEFT", win:GetParent(), "TOPLEFT", floor((w - MINI_W * k) / 2 + 0.5) / k, -floor((h - winH * k) / 2 + 0.5) / k)
 	p.world:SetShown(not alone)
 	paint(win, "window")
-	-- Frameless kits have no outer window box, so hide the card's backing hint.
-	local framedGame = game and not (kit and kit.frameless)
-	p.hint:SetShown(framedGame)
-	for _, t in ipairs(p.hintEdge) do t:SetShown(framedGame) end
-	if framedGame then
+	p.hint:SetShown(game)
+	for _, t in ipairs(p.hintEdge) do t:SetShown(game) end
+	if game then
 		p.hint:SetVertexColor(Theme.Color("panel"))
 		local er, eg, eb = Theme.Color("frameEdge")
 		for _, t in ipairs(p.hintEdge) do t:SetVertexColor(er, eg, eb, 1) end
