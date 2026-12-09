@@ -2470,7 +2470,7 @@ local function stepHeader(person, width)
 	-- The pill bar's star stands at the title row's right (Polestar's placeMini): the title keeps clear of it, the
 	-- area goes under.
 	local G = frame()
-	local star = (G and G.PillOn and G.PillOn()) and pad + 4 + 24 + 4 + 1 + 6 or 0
+	local star = (G and G.PillOn and G.PillOn()) and pad + 4 + 24 + 6 or 0
 	local whereW, below = 0, false
 	if person.Where:IsShown() then
 		local whereFull = math.ceil(person.Where:GetUnboundedStringWidth() + 1)

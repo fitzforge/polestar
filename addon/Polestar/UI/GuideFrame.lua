@@ -1416,7 +1416,7 @@ GF.Part(function(GF)
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
-		-- The pill bar's menu button and its hairline, at the edge right of the tick box (GuideFrameLayout's placeMini).
+		-- The pill bar's menu button, at the edge right of the tick box (GuideFrameLayout's placeMini).
 		if r.psMiniRoom then right = right + r.psMiniRoom end
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
 		-- before Skip and Share, so they sit left of it, not on it.
@@ -1428,19 +1428,19 @@ GF.Part(function(GF)
 			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
 		end
 		if r.Skip:IsShown() then
-			atEdge(r, r.Skip, right - 4, -3 - ROW_PAD, mid)
+			atEdge(r, r.Skip, right - 4, -3 - ROW_PAD, checkMid)
 			right = right + r.Skip:GetWidth() + 2
 		end
 		if r.Share:IsShown() then
-			atEdge(r, r.Share, right - 4, -3 - ROW_PAD, mid)
+			atEdge(r, r.Share, right - 4, -3 - ROW_PAD, checkMid)
 			right = right + r.Share:GetWidth() + 2
 		end
 		if r.Alt:IsShown() then
-			atEdge(r, r.Alt, right - 4, -2 - ROW_PAD, mid)
+			atEdge(r, r.Alt, right - 4, -2 - ROW_PAD, checkMid)
 			right = right + 20
 		end
 		if r.psFinder and r.psFinder:IsShown() then
-			atEdge(r, r.psFinder, right - 4, -2 - ROW_PAD, mid)
+			atEdge(r, r.psFinder, right - 4, -2 - ROW_PAD, checkMid)
 			right = right + 20
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
@@ -4747,12 +4747,11 @@ GF.Part(function(GF)
 		GF.grip = grip
 		chrome[#chrome + 1] = grip
 		-- Super compact (ui.minimal, placed by GuideFrameLayout.lua placeMini): no bars, so the window's menu sits behind
-		-- Polestar's star (in the accent, a size over the gear's glyph) right of the step's goal and its tick box, a
-		-- hairline before it; the window itself moves the window then, with no bar left to drag.
+		-- Polestar's star (in the accent, a size over the gear's glyph) right of the step's goal and its tick box; the
+		-- window itself moves the window then, with no bar left to drag.
 		local mini = CreateFrame("Frame", nil, F)
 		mini:SetAllPoints(F)
 		mini:SetFrameLevel(F:GetFrameLevel() + 10)
-		mini.Rule = W.Divider(mini, true)
 		mini.Menu = hoverable(W.IconButton(mini, "emblem", 24, L["Menu"], GF.OpenMenu))
 		W.SetIconState(mini.Menu, true)
 		mini.Menu.Icon:SetSize(20, 20)

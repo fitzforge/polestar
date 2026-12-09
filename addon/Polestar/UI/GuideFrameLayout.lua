@@ -156,7 +156,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The pill bar (UI/GuideFramePill.lua): a step with no goals shows its header, on a pill with the gear.
 		local pill = GF.PillOn()
 		if person:IsShown() then
-			local nameW = cw - ICON - 10 - (pill and (4 + 24 + 4 + 1 + 6) or 0)
+			local nameW = cw - ICON - 10 - (pill and (4 + 24 + 6) or 0)
 			person.Name:SetWidth(nameW)
 			person.Where:SetWidth(nameW)
 			person.Why:SetWidth(nameW)
@@ -192,7 +192,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		goals.Child:SetWidth(width)
 		local prev = goals.Child
 		-- The pill bar (UI/GuideFramePill.lua): each goal on its pill, PILL_GAP apart, its glyph a size up; the
-		-- first goal keeps room by its tick box for the gear and its hairline (placeMini).
+		-- first goal keeps room by its tick box for the menu button (placeMini).
 		local gearAt
 		for i = 1, area.n do
 			local f = area.items[i]
@@ -203,7 +203,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				inset, h = twoLines(f.Text, CARD.lineH)
 				f.Text:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -inset)
 			else
-				f.psMiniRoom = pill and not gearAt and (4 + 24 + 4 + 1 + 6) or nil
+				f.psMiniRoom = pill and not gearAt and (4 + 24 + 6) or nil
 				if f.psMiniRoom then gearAt = f end
 				f.psCheckMid = GF.Minimal() or nil
 				if pill then
@@ -705,11 +705,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h > 0 and floor(h + 0.5) or 0
 	end
 
-	-- Super compact (ui.minimal): the menu button (Polestar's star) right of the step's goal and its tick box with a
-	-- hairline before it, on the goal's line; a step with no goal has it at its card's top. With no step card (no
-	-- guide, the guide's end, the step list) it stands in a row of its own over the body (gearRow), clear of a
-	-- banner's × and the list. miniRoom: its room off the card's width (0, and hidden, out of the mode); placeMini
-	-- places it once the card stands.
+	-- Super compact (ui.minimal): the menu button (Polestar's star) right of the step's goal and its tick box, on
+	-- the goal's middle; a step with no goal has it at its card's top. With no step card (no guide, the guide's
+	-- end, the step list) it stands in a row of its own over the body (gearRow), clear of a banner's × and the
+	-- list. miniRoom: its room off the card's width (0, and hidden, out of the mode); placeMini places it once the
+	-- card stands.
 	local MINI_BTN = 24
 	local function miniRoom(on)
 		local m = GF.mini
@@ -719,20 +719,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The pill bar keeps the menu button inside the goal's pill (layoutCard's psMiniRoom).
 		if GF.PillOn() and GF.State() == "steps" then return 0 end
-		return 1 + 4 + MINI_BTN + 6
+		return 4 + MINI_BTN + 6
 	end
 	local function placeMini()
 		local m = GF.mini
-		m.Rule:ClearAllPoints()
 		m.Menu:ClearAllPoints()
 		local onGoals = card:IsShown() and area.n > 0
 		local pillRow = onGoals and GF.PillOn() and GF.pillGear
 		if pillRow then
-			-- The pill bar: the menu button at the first goal's right edge, a short hairline before it, the tick box
-			-- left of that (measureRow), on the pill's middle.
+			-- The pill bar: the menu button at the first goal's right edge, the tick box left of it (measureRow), on
+			-- the pill's middle.
 			m.Menu:SetPoint("RIGHT", pillRow, "RIGHT", -(PAD - 3), 0)
-			m.Rule:SetPoint("RIGHT", m.Menu, "LEFT", -4, 0)
-			m.Rule:SetHeight(16)
 		elseif card:IsShown() and GF.PillOn() then
 			-- The pill bar with no goal rows: the menu button in the step header's pill, by its glyph; else at the
 			-- card's top right, inside it.
@@ -743,17 +740,13 @@ ns.UI.GuideFrame.Part(function(GF)
 				m.Menu:SetPoint("TOPRIGHT", card, "TOPRIGHT", -(PAD - 3), 0)
 			end
 		elseif onGoals then
-			local h1 = max(MINI_BTN, floor((area.h[1] or MINI_BTN) + 0.5))
-			m.Rule:SetPoint("TOPLEFT", goals, "TOPRIGHT", 0, -4)
-			m.Rule:SetHeight(h1 - 8)
 			-- The menu button on the first goal's middle, with its tick box (measureRow: psCheckMid).
-			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -floor((area.h[1] or MINI_BTN) / 2 + 0.5))
+			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 4, -floor((area.h[1] or MINI_BTN) / 2 + 0.5))
 		elseif card:IsShown() then
-			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 1 + 4, 0)
+			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
 		else
 			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -6, -6)
 		end
-		m.Rule:SetShown(onGoals)
 		m:Show()
 	end
 

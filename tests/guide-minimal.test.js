@@ -197,8 +197,16 @@ local function pills()
 	local ground = 0
 	for _, t in ipairs({ P.here.Pop:GetRegions() }) do if t:IsShown() then ground = ground + 1 end end
 	local checkLeft = F:GetWidth() + select(4, r.Check:GetPoint(1)) - m.check
-	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, lit = p and p.lit or false,
-		menuAtEdge = rel == r and menuX == -(m.pad - 3), tickLeft = px(checkLeft + m.check + 4) <= px(F:GetWidth() - (m.pad - 3) - 24 - 4 - 1),
+	-- The row's other buttons (the other giver's ↻) with the tick box; nothing drawn by the star but the star.
+	r.Alt:Show()
+	GF.Layout()
+	local alt = select(1, r.Alt:GetPoint(1))
+	r.Alt:Hide()
+	GF.Layout()
+	local drawn = 0
+	for _, t in ipairs({ GF.mini:GetRegions() }) do if t:IsShown() then drawn = drawn + 1 end end
+	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, lit = p and p.lit or false, alt = alt, drawn = drawn,
+		menuAtEdge = rel == r and menuX == -(m.pad - 3), tickLeft = px(checkLeft + m.check + 4) <= px(F:GetWidth() - (m.pad - 3) - 24),
 		fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
 		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
 		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false, ground = ground,
@@ -212,6 +220,10 @@ local res = { slim = pills() }
 Polestar.Set("ui.minimal", false)
 GF.Layout()
 res.fullMark = GF.rows[1].Mark:IsShown() and select(4, GF.rows[1].Mark:GetPoint(1)) .. "/" .. select(5, GF.rows[1].Mark:GetPoint(1)) or false
+GF.rows[1].Alt:Show()
+GF.Layout()
+res.fullAlt = select(1, GF.rows[1].Alt:GetPoint(1))
+GF.rows[1].Alt:Hide()
 Polestar.Set("ui.minimal", true)
 Polestar.Set("ui.minimalPill", true)
 res.pill = pills()
@@ -227,10 +239,12 @@ emit(res)`) }).emitted.at(-1);
 	const { slim, pill, back } = out;
 	assert.deepEqual([slim.bare, slim.pill, slim.menuAtEdge], [false, false, false], 'the slim bar: a ground, no pills');
 	assert.deepEqual([pill.bare, pill.pill, pill.lit], [true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
-	assert.deepEqual([pill.menuAtEdge, pill.tickLeft, pill.fullW], [true, true, true], 'the menu button at the edge, the tick box left of its hairline, the goal full width');
+	assert.deepEqual([pill.menuAtEdge, pill.tickLeft, pill.fullW], [true, true, true], 'the menu button at the edge, the tick box left of it, the goal full width');
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['TOPLEFT/RIGHT', 'LEFT/RIGHT', 'TOPLEFT/RIGHT'], "the tick box on the goal's middle on both bars; the glyph on the pill's middle, on the first line again when it goes");
 	assert.deepEqual([slim.starMid, back.starMid, slim.starSize], [true, true, 20], "the slim bar's star on the goal's middle, with the tick box, and a size up");
+	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
+	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
 	assert.ok(pill.clear >= 0, `the goal's text stops short of the tick box (${pill.clear} px)`);
 	assert.ok(pill.hereRows >= 1 && pill.herePills === pill.hereRows, `every While you are here row on a pill (${pill.herePills}/${pill.hereRows}, slim ${slim.hereRows})`);
 	assert.deepEqual([pill.panel, pill.ring], [0, true], 'no panel behind them; a ring by their heading');
