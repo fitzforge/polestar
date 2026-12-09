@@ -64,6 +64,12 @@ local function act(i, g, r)
 		if w.log[q] then w.abandon(q) end
 	elseif t == "destroy" then
 		if g.item then w.removeItem(g.item) end
+	elseif t == "deposit" then
+		-- Into the bank: what the goal counts, else all the bags hold.
+		if r.count and (w.items[r.item] or 0) < r.count then w.addItem(r.item, r.count - (w.items[r.item] or 0)) end
+		w.deposit(r.item)
+	elseif t == "equip" then
+		w.equip(r.item, not r.off)
 	elseif q and g.oi and (t == "kill" or t == "collect" or t == "use" or t == "interact" or t == "talk") then
 		if w.log[q] then
 			local o = w.log[q].objectives[g.oi]
@@ -71,10 +77,19 @@ local function act(i, g, r)
 		end
 	elseif q and (t == "kill" or t == "collect" or t == "use" or t == "interact" or t == "talk") then
 		if w.log[q] then w.finish(q) end
-	elseif (t == "collect" or t == "buy") and g.item then
+	-- An auction goal: bought at the Auction House, a bag count as a buy is.
+	elseif (t == "collect" or t == "buy" or t == "auction") and g.item then
+		if r.fresh then
+			if t == "buy" then w.merchant(r.npc, { goods = { g.item } })
+			elseif r.npc then w.gossip(r.npc)
+			else stub.fire("LOOT_OPENED") end
+		end
 		w.addItem(g.item, (g.progress and g.progress.max) or 1)
+		if r.fresh then
+			if r.npc then w.close() else stub.fire("LOOT_CLOSED") end
+		end
 	elseif t == "goto" then
-		w.moveTo(g.map, g.x, g.y)
+		w.moveTo(g.map, g.x, g.y, g.z)
 	elseif t == "talk" then
 		w.gossip(g.npc); w.close()
 	elseif t == "train" then
@@ -97,7 +112,7 @@ local function act(i, g, r)
 		w.setZone(g.subject, g.subject)
 	elseif t == "die" then
 		-- A deathskip: back alive beside the graveyard's Spirit Healer.
-		w.moveTo(g.map, g.x, g.y)
+		w.moveTo(g.map, g.x, g.y, g.z)
 		stub.fire("PLAYER_UNGHOST")
 	elseif t == "level" then
 		w.setLevel(math.max(w.level, tonumber((g.subject or ""):match("%d+")) or (w.level + 1)))
@@ -115,20 +130,38 @@ local function act(i, g, r)
 	elseif t == "learn" then
 		w.learnSpell(r.spell)
 		w.learnRecipe(r.spell)
+	elseif t == "spec" then
+		-- A specialisation: picked in the window (Engine.ToggleGoal), as a player clicks its row.
+		E.ToggleGoal(i, g.index)
+	elseif t == "way" then
+		-- A way of the guide's choice: picked in the window (Engine.ToggleGoal), as a player clicks its row; with
+		-- PLAYTEST_WAY, the way of that key (the playtest plays each way of a guide).
+		local gi = g.index
+		for k, x in ipairs(PLAYTEST_WAY and G.steps[i].goals or {}) do
+			if x.t == "way" and x.way == PLAYTEST_WAY then gi = k end
+		end
+		E.ToggleGoal(i, gi)
 	elseif t == "craft" then
 		if r.untilSkill then
 			local line = r.skillLine or r.skill
 			ensureSkill(r, line)
 			w.skillUp(line, r.untilSkill, math.max(r.untilSkill, w.skills[line].maxRank or 0))
 		elseif r.item then
+			if r.fresh then stub.fire("UNIT_SPELLCAST_START", "player", "Cast-3-0-0-0-" .. r.spell .. "-0", r.spell) end
 			w.addItem(r.item, r.count or 1)
+			if r.fresh then w.cast(r.spell) end
 		end
 	elseif t == "rep" then
-		w.setRep(r.faction, r.factionName or tostring(r.faction), r.standing, 0, 0, 3000)
+		-- Points inside the standing (a rep goal with +points): that far along its bar.
+		local points = r.points or 0
+		w.setRep(r.faction, r.factionName or tostring(r.faction), r.standing, points, 0, math.max(3000, points))
+	elseif t == "buff" then
+		-- The aura on the player, or gone for a goal with off.
+		w.setAura(r.spell, not r.off)
 	elseif t == "explore" then
 		local id = 900000 + i * 100 + g.index
 		w.addArea(r.map, r.x - 1, r.y - 1, r.x + 1, r.y + 1, id)
-		w.moveTo(r.map, r.x, r.y)
+		w.moveTo(r.map, r.x, r.y, r.z)
 		w.explore(id)
 	elseif t == "achieve" then
 		local a = w.achievements[r.achievement]
@@ -152,13 +185,24 @@ while guard < 4000 do
 	if not i or left() then break end
 	visited[i] = true
 	local view = E.GetStepView(i)
+	-- A goal waiting for a level (an accept above the character's level, and
+	-- its work with it): the simulated player gains no XP, so it reaches that
+	-- level here, as a player has by then; the guide brings the quest back.
+	local need = 0
+	for _, g in ipairs(view.goals) do
+		if g.unavailable == "level" then need = math.max(need, tonumber((g.unavailableText or ""):match("(%d+)")) or w.level + 1) end
+	end
 	local open
 	-- A vendor check-off beside other work (g.side) is left alone, as by a
 	-- player with nothing to sell: it must never hold the step.
 	for _, g in ipairs(view.goals) do
-		if g.status ~= "done" and g.status ~= "na" and not g.optional and not g.side and g.t ~= "note" then open = g; break end
+		if g.status ~= "done" and g.status ~= "na" and g.status ~= "skipped" and not g.optional and not g.side and g.t ~= "note" then open = g; break end
 	end
-	if not open then
+	if need > w.level then
+		w.setLevel(need)
+		stub.advance(0.6)
+		if left() then break end
+	elseif not open then
 		stub.advance(0.6)
 		if left() then break end
 		if E.GetStepIndex() == i then stuck = { step = i, title = view.title, why = "no open goal but the step did not advance" }; break end

@@ -11,11 +11,12 @@
 --   to compact mode, B gives the gamepad back. Out of combat only; a fight
 --   ends it. A window that showed on its own (a route choice, the welcome)
 --   waits for the same binding before it takes the gamepad.
--- * The Gamepad options page: button names, window navigation, hints, and a
---   binding row per Polestar action (a key, a button, or a chord). No action
---   gets a button or a chord unasked: every combination of LB or RB is the
---   game's own with its gamepad interface on, and the minimap button opens
---   the options there.
+-- * The Gamepad options page (its rows: the settings' addon,
+--   Polestar_Options/UI/GuideOptions.lua): button names, window navigation,
+--   hints, and a binding row per Polestar action (a key, a button, or a
+--   chord), drawn here (G.BindingRow). No action gets a button or a chord
+--   unasked: every combination of LB or RB is the game's own with its
+--   gamepad interface on, and the minimap button opens the options there.
 
 local ADDON, ns = ...
 local G = ns.Gamepad
@@ -50,6 +51,13 @@ local function itemRow(w)
 	if not (goal and b and b:IsShown() and b.itemID) then return false end
 	if goal.status == "done" or goal.status == "skipped" then return false end
 	return goal.item == b.itemID or goal.t == "use"
+end
+
+-- A line whose icon uses its item (a Use row, an item-started accept: UI/RowItems.lua): A clicks that row's own secure
+-- button, through the same override binding. `peek`: only whether it would.
+local function rowItem(w, peek)
+	local RI = UI.RowItems
+	return RI and w and RI.PadButton(w, peek) or nil
 end
 
 -- A line marked the default answer (the banner's Skip it at a group quest),
@@ -92,22 +100,44 @@ local spec = {
 	initial = firstOpen,
 	onFocus = function(w)
 		if tipped and tipped ~= w then leave(tipped) end
-		G.Redirect("PAD1", itemRow(w) and "PolestarQuestItemButton" or nil)
+		-- The row's own item, else the quest item button's; a secure button of the window's own (a profession's Open
+		-- <Profession>) takes A as the item button does.
+		G.Redirect("PAD1", rowItem(w) or (itemRow(w) and "PolestarQuestItemButton") or rawget(w, "psPadRedirect") or nil)
 	end,
 	actionLabel = function(w)
-		if itemRow(w) then return L["Use the item"] end
+		if rowItem(w, true) or itemRow(w) then return L["Use the item"] end
+		-- A guide kind's region widget names its own (UI/GuideFrameKindCraft.lua).
+		local own = rawget(w, "psPadLabel")
+		if type(own) == "function" then own = own(w) end
+		if own then return own end
 		local g = w.psGoal
 		if g and g.x and g.map then return L["Point the arrow"] end
 		return nil
 	end,
 	xLabel = function(w) return w:GetScript("OnEnter") and L["Details"] or nil end,
 	x = details,
+	-- Y: a profession guide with something set to Buy in its shopping list opens its buy list (UI/AuctionBuys.lua);
+	-- else the window goes to compact mode.
 	reset = function()
+		local GF = UI.GuideFrame
+		local AB = UI.AuctionBuys
+		if GF and GF.RegionShown and GF.RegionShown("shopping") and AB and AB.Show then
+			local m = GF.RegionModel("shopping")
+			if m and m.buy and m.buy[1] then
+				AB.Show()
+				return true
+			end
+		end
 		G.StopFocus()
 		ns.Set("ui.compact", true)
 		return true
 	end,
-	resetLabel = function() return L["Minimize"] end,
+	resetLabel = function()
+		local GF = UI.GuideFrame
+		local m = GF and GF.RegionShown and GF.RegionShown("shopping") and GF.RegionModel("shopping")
+		if m and m.buy and m.buy[1] then return L["Open list"] end
+		return L["Minimize"]
+	end,
 	prevTab = function() local E = engine(); if E and E.Prev then E.Prev() end end,
 	nextTab = function() local E = engine(); if E and E.Next then E.Next() end end,
 	tabsLabel = L["Steps"],
@@ -279,7 +309,7 @@ function G.BindingRow(parent, c)
 	row.Keys = G.Glyph(row)
 	row.Keys:SetPoint("RIGHT", row, "RIGHT", -12, 0)
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	row:SetScript("OnClick", bindingClick)
+	row:SetScript("OnClick", ns.Hook("click GamepadGuide row", bindingClick))
 	row.Refresh = refreshRow
 	bindingRows[row] = true
 	row:Refresh()
@@ -295,44 +325,3 @@ ns.RegisterEvent("UPDATE_BINDINGS", refreshRows)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "gamepad.glyphs" or path == "gamepad" or path == "" then refreshRows() end
 end)
-
----------------------------------------------------------------------------
--- The Gamepad options page
----------------------------------------------------------------------------
-
-local PAGE, NAV, KEYS = L["Gamepad"], L["Navigation"], L["Key bindings"]
-local ORDER = 75
-
-ns.RegisterOptions({
-	page = PAGE, key = "gamepad", icon = "gamepad", order = ORDER,
-	subtitle = L["Play Polestar with a gamepad: its windows, its buttons and your bindings. The bindings take keys too."],
-	tab = NAV, section = L["Your gamepad"],
-	controls = {
-		{ kind = "dropdown", key = "gamepad.glyphs", label = L["Button names"],
-			help = L["The names and shapes Polestar shows for your gamepad's buttons. Automatic reads them off the gamepad."],
-			choices = {
-				{ value = "auto", label = L["Automatic"] },
-				{ value = "xbox", label = L["Xbox (A, B, X, Y)"] },
-				{ value = "playstation", label = L["PlayStation (shapes)"] },
-			} },
-		{ kind = "toggle", key = "gamepad.navigate", label = L["Navigate Polestar's windows"], search = "controller, gamepad, steam deck, console, joystick",
-			help = L["While a Polestar window is open, the D-pad moves through it, A selects, B closes, LB and RB change tabs, Y restores a default. Out of combat; the game gets every button back when the window closes."] },
-		{ kind = "toggle", key = "gamepad.hints", label = L["Button hints"],
-			help = L["A bar under the window says what each button does, and B sits on the close button."] },
-		{ kind = "toggle", key = "gamepad.withMouse", label = L["Use with the keyboard and mouse"],
-			help = L["Off, Polestar uses the gamepad only with the game's gamepad interface (Options, Gamepad, Enable Gamepad UI). On, also with the keyboard and mouse interface, while the gamepad is turned on in the game's options and plugged in."] },
-	},
-})
-
-local SECTIONS = { guide = L["The guide"], windows = L["Windows"], buttons = L["Quest buttons"] }
-local HELP = {
-	POLESTAR_FOCUS = L["The guide window holds the gamepad until B: the D-pad picks a line, A points the arrow there or uses the item, X shows its details, LB and RB change steps, Y minimizes the window. A window that opened by itself, such as a route choice, waits for this button before it takes the gamepad."],
-	["CLICK PolestarStepButton:LeftButton"] = L["Step action: NPC, quest item, mob or Hearthstone"],
-	["CLICK PolestarTravelButton:LeftButton"] = L["Use the route's Hearthstone or teleport"],
-}
-for _, a in ipairs(G.ACTIONS) do
-	ns.RegisterOptions({
-		page = PAGE, key = "gamepad", icon = "gamepad", order = ORDER, tab = KEYS, section = SECTIONS[a.section],
-		controls = { { kind = "binding", action = a.action, label = a.label, help = HELP[a.action] } },
-	})
-end

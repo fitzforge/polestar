@@ -1,5 +1,11885 @@
 # Changelog
 
+## 0.4.5 (2026-12-09)
+
+### For players
+
+- The action buttons can dock to the guide window: Settings > Buttons >
+  Action buttons > "Dock to window" (off by default) lays them in a row along
+  the window's bottom that moves, grows and hides with it. The target button
+  (or the target list's mark, its list hanging under the window) and the rare
+  button sit at the left with the name beside them; the quest item,
+  Hearthstone and bag sit at the right end. With the single target button,
+  the goal it takes next wears its crosshair in the window. In a fight the
+  row stays put and catches up when the fight ends (#2242, thanks Vesper,
+  #3086).
+- Map: where the arrow's target sits on a travel route's stop (the flight
+  master it stands by), the target's pin now covers the stop's instead of
+  showing two pin marks on one medallion (thanks imp, #2993).
+- Guide window: Maximum height now holds the whole window. With an open tip,
+  the class card, the journey or While you're here on a long step, the window
+  stops at the height and its contents scroll inside it (mouse wheel or
+  gamepad), instead of growing past it (thanks JimC, #3007).
+- WoW Forever look: the waypoint arrow is the quest arrow redrawn sharp, in
+  place of the game's small minimap arrow drawn larger, which looked soft
+  (thanks Vesper, #3064).
+- Quality of Life: a new option, Replace enchants without asking (Game,
+  Game options, off by default). When you enchant your own gear over an
+  enchant, it answers the game's question for you and names both enchants in
+  chat. A trade window still asks, and so does holding Shift (thanks
+  raymardev, #3130).
+- Theme settings: hovering empty space around picture cards (such as Skin) no
+  longer highlights the card section or lights all previews, and the guide
+  window preview spotlight stays cropped to its frame (thanks vile, #3294).
+- While you're here: quests that all collect the same item, such as the three
+  Vulture Gizzard quests in the Blasted Lands, are one line with the count you
+  still need for all of them, not one line per quest (thanks Soggy, #3549).
+- On a Mexican Spanish client, the talent plans, the riding milestones and a
+  few guide steps name talents, spells and places as the game client does,
+  such as Aluvión de acero, Actitud de batalla, Oficial jinete or Cumbre de
+  la Nube Negra (thanks kinyenzm).
+- Target quest mob: when a step has more droppers than one press can try,
+  the button and its key now try the one beside you first, so a Hatefury
+  Shadowstalker next to you is targeted instead of names further down the
+  list (thanks Shuurajou, #3824).
+- Guides: Hillsbrad Foothills (Horde, 30-40) and Duskwood & Redridge
+  (Alliance) opened without the guide before them now start in Tarren Mill and
+  at Three Corners, instead of on the previous guide's road through the
+  Barrens and Orgrimmar or Stormwind. Coming from the guide before, the
+  opening is as it was (#3859).
+- Searing Gorge: Forging the Shaft's Thorium Plated Daggers no longer lead
+  to the Dark Iron Kidnappers' camp in the east, where nobody has ever met
+  one, but to the Dark Iron dwarves that are there (thanks Olivia, #3860).
+- Dungeon hand-ins: a quest handed in at one talk that needs a standing
+  (Gaining Acceptance needs Friendly with the Thorium Brotherhood) is left
+  out of the hand-in guide until you have it (thanks Olivia, #3914).
+- Selling junk: a grey item a guide further along your route still needs
+  (the tooltip's "Don't sell, used in guides") is no longer sold at a
+  merchant, even while another guide's tab is open; items you marked as
+  junk still go.
+- Walking: from southern Duskwood to Stranglethorn's Rebel Camp, the route
+  now takes the road round the ridge, as players walk it. Before, it went up
+  and over the ridge (#3995).
+- Burning Steppes (Horde): the arrow to Krom'Grul for Sha'ni's Nose-Ring
+  goes in by the cave mouth on Dreadmaul Rock's north side and points at
+  him inside the caves, not on the rock above (thanks Meta, #3996).
+- Quest log clean-up: the end of a dungeon, hand-in or class guide no
+  longer offers to clean up the log, and while one is open the quests your
+  leveling route still uses are no longer called "not part of your route"
+  (#3999).
+- Game menu: with EllesmereUI's standalone modules (Raid Frames and the
+  others) Polestar's button sits under EllesmereUI's instead of on top of it
+  (thanks Zhandroid and NHDriver4, #4014)
+- Guide buttons, spawn markers and quest windows do less work when several
+  quest log updates arrive together (#4066).
+- A step change no longer redraws the guide window's card a second time a
+  moment later when the quest auction buys read as they did, which they
+  nearly always do: a little less work on every step change.
+- The guide menu has Reset everything beside Reset guide progress. Reset
+  guide progress works as before and keeps the steps you skipped before your
+  last quest progress. Reset everything clears every check-off, skip and
+  saved step of the guide, then starts at the first quest you can take. In
+  chat, `/ps resetall` is Reset everything; `/ps reset` is unchanged. (#4111)
+- A kill that completes a step in the middle of a fight no longer plans the
+  next step's travel route in the kill's own frame: the same route comes a
+  few frames later, so that frame stays smooth (#4121).
+- Target list: a row also targets the other creatures of its goal that have no
+  row of their own, and shows the one that is close. On A Recipe for Death the
+  Giant Grizzled Bear's row now finds a Ferocious Grizzled Bear or Old Vicejaw
+  beside you too, so it can be targeted and pinged (thanks Lele and Leon-Duif,
+  #4126).
+- Map: the numbered pins for the steps ahead now draw over the arrow's target
+  too, so a step ahead at the target's place keeps its number readable (thanks
+  Vesper, #4127).
+- Walking: the path up to Jintha'Alor in The Hinterlands is joined, so a walk
+  from Revantusk Village now leads up to the Ancient Egg and the camps on the
+  way, instead of saying there is no way (#4170).
+- Gnomeregan's dungeon page and hand-in guide now include Gnome Improvement
+  (Alliance) and Nogg's Ring Redo (Horde), the follow-ups of Return of the
+  Ring (thanks Asymptomatix, #4279).
+- Library Books: a book you put in the bank now reads "Take … from your bank"
+  and the arrow leads to the nearest banker, since the librarian only offers
+  its quest while the book is in your bags (thanks Krite, #4280).
+- Guides that aren't about levels, such as the Cozy Sleeping Bag, reputation
+  and collectible guides, no longer say you have outlevelled them (thanks
+  Megabite, and toniles for #4345).
+- Gear advice reads Spell Penetration on items. No spec weighs it by default,
+  since most mobs you level on resist nothing; add it under Adjust weights, or
+  import a Pawn scale with SpellPenetration, to have it count. (thanks
+  luyang950, #4301)
+- Settings: in the WoW Forever look, section titles now break cleanly across
+  the box's top border, and sliders on indented rows under a switch line up
+  with the rows above them (thanks thirtydaysofnight, #4312).
+- Mage: on a long trip, while you rest in an inn or a city, a card tells you
+  when a Scroll of Liminal Passage saves time. It names the party member who
+  rests at an inn and the time the scroll saves. If you carry no scroll, it
+  tells you to buy some at the auction house and points the arrow to the
+  auctioneer. The card only tells you: you use the scroll yourself. Turn it
+  off under Settings > Guide > Arrow & routes > Routes, "Liminal Passage
+  tips" (thanks cryptiklemur, #4341).
+- Lookup: All Along the Watchtowers now says to use the Beacon Torch at each
+  Andorhal tower, not to kill it, in The Key to Scholomance and Scholomance's
+  pick-up guides, and Are We There, Yeti? says to use Umi's Mechanical Yeti on
+  Legacki, Sprinkle and Quixxil (thanks Aireil and cjtylr, #4346, #4896).
+- Lookup: Dreadsteed of Xoroth's steps now list the Soul Shard the Black
+  Lodestone's summoning uses up, so you have one in your bags before the
+  ritual (#4351).
+- Untied item collects now complete when the step that uses the item is
+  already done or its quest is handed in, even across steps (for example,
+  Tender Strider Meat for Kyle's Gone Missing! in Mulgore) (thanks Wyn,
+  #4356).
+- Walking: Scarlet Monastery's way in (Tirisfal Glades 85.2, 31.3) is
+  reachable again. The walking maps had no way from the entrance hall's
+  threshold down onto the Grand Vestibule's floor, so every walk there came
+  back unreachable (#4368).
+- Maraudon's hand-in guide: Rot and Regret's "Woodwyrd extinguished" now says
+  to use the Vial of Earth Song Water on Woodwyrd, with the vial to click,
+  instead of a plain line (thanks imp).
+- Nameplate icons and tooltips now mark the mobs that drop an item your guide
+  step collects for a quest in your log that uses it without counting it, such
+  as the Witherbark Skulls for Grim Message (thanks gidi_, #4386).
+- Walking: Ginro Hearthkindle's side of the Feathermoon Stronghold inn's upper
+  floor is joined to the top of the stairs, so the walk up to him ends at him,
+  not 19 yards off at the top of the stairs (#4400).
+- While you're here: a quest in your log whose kill is done by using an item
+  says to use the item, not to kill the NPC: Legacki is scared with Umi's
+  Mechanical Yeti (thanks ScottJ, #4408)
+- Travel: a flight master you flew away from no longer blocks the flights that
+  pass over it. After you left Gadgetzan with Muigin as the goal, the route
+  from Talrendis Point flew to Thalanaar and rode through Tanaris into Un'Goro
+  Crater; it now flies to Marshal's Refuge (thanks cjtylr, #4413).
+- The target button, step key, target rows and clickable guide names skip a
+  friendly namesake of the mob a kill step asks for. A kill of an NPC friendly
+  to your side (waking a Lazy Peon, healing Mountaineer Dolf) still targets
+  it. The skip can leave room for one fewer name on the single target button,
+  a target row and the step key (thanks Caliber).
+- Azshara (Alliance 50-51): the Ravencrest Monument hand-in for Arcane Runes
+  now waits until you have Signal for Pickup's Standard Issue Flare Gun from
+  Ironforge, instead of sending you out to the island without it (thanks
+  Feeshy, and PGrayCS for #4737).
+- Group Finder (off by default): find the players on your quests who run
+  Polestar and group with them in a click. Turn it on in Settings > Group
+  Finder; it then opens from the guide window's menu, from a button on each
+  open kill, collect or complete goal, and from the quest menus. A search
+  only goes out when you ask for it; hello, goodbye, announce and invite
+  lines only on your click or key, each one editable.
+- A Lookup item guide whose reward was left out by a skipped quest now ends on
+  why, not "Guide complete". Wherever the guide window or step browser says a
+  quest was left out because you skipped another, "Unskip it" brings the
+  skipped quest back.
+- Swamp of Sorrows: the arrow to the Marsh Flesheaters at the west end of the
+  Misty Reed Strand (Murlocs of the Misty Reed, Continued Threat) now leads
+  straight across the swamp instead of by the pass into the Blasted Lands near
+  Stonard. The walking maps count that strip of shore as the Blasted Lands; it
+  now has a crossing of its own on the strand (thanks Malifax, #4515).
+- Amounts (grey items sold, repairs, purchases, flights, the bag button's
+  junk, Lookup and "Have at least" goals) now show the gold, silver and copper
+  coin icons as the game's own windows do, and the letters only while the
+  game's colorblind mode is on (thanks kinyenzm, #4555).
+- Library books: Polestar's quest data no longer names the book itself as
+  the quest's giver. Every library book quest, Legends of the Tidesages
+  among them, is offered and taken back by the librarian (Owen Thadd for the
+  Horde, Garion Wendell for the Alliance), and the level 60 books by Oran
+  Snakewrithe for the Horde and Jennea Cannon for the Alliance, so guides
+  built from the data no longer send you to accept a quest at the book
+  (thanks Mateojr007, #4593).
+- Leaving a boat or transport early by swimming away, walking inland past
+  the dock, or running on land after departure now drops the boarding state
+  and plans again right away instead of waiting out the ride timer
+  (thanks JimC, #4595).
+- Lookup: the Ras Frostwhisper quests from Magistrate Marduke at Caer Darrow
+  now say to equip the Spectral Essence trinket first, since without it you
+  cannot see him (thanks devanpy, #4686).
+- Transparent guide window: the title and tabs no longer fade while the
+  pointer is on the tab strip down the window's left, its + included, or on
+  the icon tabs above the window. They fade once the pointer leaves the
+  window and its tabs (thanks Jaesun23, #4687).
+- The arrow: standing at a trainer or an NPC, the arrival chime plays once,
+  not again for each recipe learned or goal done there; it plays again after
+  you walk away and come back (thanks Jaesais, #4689).
+- Lookup: a quest whose item leaves your bags after a while says how long it
+  lasts, such as the Undamaged Venom Sac's 30 minutes (thanks
+  LaboredGuineaPig, #4691).
+- Wetlands (Alliance): Sylessa Duskwhisper's lines now say she's upstairs in
+  the building beside James Halloran by the docks (thanks rhldr, #4712).
+- Heads-up card: a class quest or dungeon heads-up that comes due while
+  Install is open now waits and shows once Install closes, instead of
+  sitting on top of it.
+- Travel: the pass from northern Mulgore into the Stonetalon Mountains is a
+  zone crossing, so routes to Grimtotem Post or Malaka'jin from Mulgore or
+  Thunder Bluff walk through it instead of flying to Sun Rock Retreat and
+  riding back (thanks Fitz, #4756).
+- Flight timer: a Druid's flight out of Moonglade, picked from Bunthen
+  Plainswind's or Silva Fil'naveth's gossip, now shows the time left (an
+  estimate until the first landing learns it), so the flight's game card is
+  offered too (thanks alekks and Bruatel, #4757, #4727).
+- Alliance Rogue Poisons: the Klaven's Tower steps now say the Duskwood Chest
+  needs 80 Lockpicking, not 70-75 (thanks Gillesf31, #4773)
+- Party: Sync to my guide on a dungeon's pick-up run, a Lookup guide or Free
+  mode no longer asks the party; chat says these are built for each character,
+  so each member opens their own (thanks Ceaser, #4787)
+- Thunder Bluff reputation: the Shy-Rotam step no longer calls the Sacred
+  Frostsaber Meat optional; it waits for the meat and points to the Stone of
+  Shy-Rotam, where you use it to summon the cat (thanks Endecs, #4819).
+- Lookup: Mana Mania now says to use the Depleted Crystal Heart on an Unstable
+  Mana Rift and then kill the Nascent Pylon Protector that comes out, instead
+  of only "Kill Nascent Pylon Protector" (thanks DANZR, #4833).
+- Guide window: in a narrow window the Guide complete page wraps its quest
+  lines inside the window, and the Play next card puts its picture above the
+  next guide's name, why and Start, so nothing is cut (#4835).
+- Guide window: a finished guide's page no longer says "Guide complete" once
+  you arrive in the zone of the guide it offers next. Riding into Mount Hyjal
+  after the Plaguelands, it reads "You're in Mount Hyjal" with that guide's
+  Start, and the finished guide's line under it (#4836).
+- Skinning: the target list shows the beasts in the area the arrow leads to,
+  ordered by how many are there and limited to those your skill can skin
+  (thanks to the player who reported it, #4839).
+- Dungeons: stepping out of a dungeon before the run is over (to repair, after
+  a wipe, to wait for the group) no longer leaves its pick-up guide on "Guide
+  complete". The guide leads you back in, "Back into Shadowfang Keep" with the
+  arrow to the entrance, until the run is over: the last boss down, the
+  dungeon's quests in your log finished, an hour out, or another guide opened
+  (#4869).
+- On the way to someone you picked (a nearby service such as Repair, or your
+  class or riding trainer), the target button and the target list name that
+  NPC first, so one click targets or pings them; the step's names follow, and
+  the NPC leaves the list once the trip ends (thanks denis, #4872).
+- Fishing + Cooking no longer asks you to buy and use a Cooking recipe you
+  already know: those steps pass by, as they do in the Cooking guide (thanks
+  Megabite, #4885).
+- The Hinterlands: if you take The Altar of Zul at Aerie Peak instead of in
+  Tanaris, the guide now sends you to the altar before the hand-in, instead of
+  showing the hand-in at 0/1 (thanks mzry, #4928).
+- Lookup quest guides and the dungeon hand-in trip's errands, in languages
+  other than English: a quest item picked up from an object of the same name
+  no longer reads as collected from that object, named in English ("从 Bundle
+  of Hay 收集 一捆干草"); the line names the item alone, as it does in English
+  (thanks YamanNekon, #4929).
+- Cooking: the guide asks first how you want to level it, "Cook what you kill
+  while leveling" or "Fish / Auction House", and you can switch on that step
+  at any time. The meat way cooks what the beasts of your leveling route drop
+  at each stage (Roasted Boar Meat, Charred Wolf Meat or Herb Baked Egg by
+  starting area, then Coyote Steak, Crab Cake and Big Bear Steak for the
+  Alliance and Strider Stew and Crispy Lizard Tail for the Horde, Curiously
+  Tasty Omelet or Hot Lion Chops, Roast Raptor, Tender Wolf Steak and Monster
+  Omelet), each meat with the Auction House as its other way. A new Skinning +
+  Cooking guide levels both on the same recipes, skinning the beasts that drop
+  the meat. Search the guides for "cooking meat" or "cook what I kill" to find
+  them (#4942).
+- While you're here: with another guide open in a second tab, an item its
+  current step asks for shows while you follow your leveling guide, when
+  creatures near you drop it: "Cooking: Chunk of Boar Meat 12/55", with the
+  creature that drops it. The meat for the Cooking guide's "Cook what you kill
+  while leveling" way comes in as you level. The new setting "Items for your
+  other guides" (on by default, under While you're here) turns it off (#4942).
+- Grind steps: when the grind would take more than about an hour at your
+  pace, the step leads with a dungeon for your level, saying what its quests
+  give toward the level, and the grind follows with its time. A shorter
+  grind reads as before. Skipping a grind step that would leave you more than
+  a level under the next quests now asks first ("The next quests are level
+  44, you are 42") (#4948).
+- A hand-in whose quest work you skipped no longer sends you to the quest
+  giver as if it were ready: it waits for that work, says you skipped it, and
+  the arrow stays off the giver until the game counts it done (thanks
+  Friiknstein, #4950).
+- Walking: the route no longer climbs two faces players can't: the hill
+  below Walton's camp in the Barrens' Dry Hills, on the way up to the
+  Hermit Tanner (#4692), and a face in Ashenvale at 35.1, 30.4 (#4378).
+- Walking: in buildings outside the capitals (Goldshire's inn, the Dreadmaul
+  ogre mound, Dalaran's buildings, Feathermoon Stronghold and more), Polestar
+  starts the walk on the floor players walk there when the game gives no
+  height. It does this only where the building has one walked floor at that
+  spot.
+- Walking: eight places where players step across and the walking maps had
+  no way through now have one: in Riverglades (three), Mount Hyjal (two),
+  Shen'dralas, at Thoradin's Wall in Arathi and at Dun Modr in the Wetlands
+  (#4960).
+- While you're here: a flight path you haven't learned is offered when its
+  flight master is up to a minute out of your way, further than a kill or
+  collect objective is. The new setting "Flight paths: how far out of your
+  way" (0 to 180 seconds, under "Flight paths you pass") sets how far; one in
+  the town you rest in always shows, as hand-ins do (#4965).
+- Item-started quests without a preceding collect step now show `"<item>: in
+  your bags, right-click it"` and the item's icon while the item is in your
+  bags.
+- Fishing: Nat Pagle's fish steps now list the waters where players have
+  caught each fish, most catches first; the Savage Coast Blue Sailfin no
+  longer sends you to waters where nobody caught one (thanks georg-nikola,
+  #4968).
+- Fishing and Fishing + Cooking: the steps for Nat Pagle's four fish offer the
+  waters where players have caught that fish, before others; the Savage Coast
+  Blue Sailfin step had offered only shores where none is recorded (thanks
+  georg-nikola, #4968).
+- Fishing, Cooking and First Aid no longer hold you at buying the Expert book
+  when you already know Expert: the step passes by, as the train steps do
+  (thanks Drasi, #4969).
+- Lookup: Attunement to the Core (Lothos Riftwaker, Blackrock Mountain) no
+  longer gets a guide. Lothos does not give it out on Forever yet, and Lookup
+  was building the guide from the Classic quest it replaced (thanks
+  georg-nikola, #4979).
+- Guide window: a Use row shows the item's own icon, and a collect row the
+  icon of the item it collects. Hover the icon for the item's tooltip, click
+  it to use the item (in a fight too), Shift-click it or the item's name to
+  link the item in chat. An item not in your bags shows faded and grey, and
+  the Use row says "Not in your bags" under it. A quest that starts from an
+  item in your bags opens with a click on the item's icon. The rest of the row
+  clicks as before. The same in compact mode, in the Atlas layout and with a
+  gamepad's A in focus mode (#4991).
+- Saved dungeon pick-up guides now plan from where you log in once the game
+  has your position (#4993, reported by swork1).
+- Arrow: after a flight away from the flight master where your target stands,
+  the route flies you back to it again instead of riding the whole way. From
+  Freewind Post to a quest giver at Brackenwall Village it rode through the
+  Barrens into Dustwallow Marsh (thanks Feels, #5001).
+- Stranglethorn Vale: for Venture Company Mining, the arrow to the Singing
+  Blue Crystals leads to the Venture Co. camp at the Crystalvein Mine, where
+  they drop, not to the Lake Nazferiti shore (thanks YamanNekon, #5004).
+- Arrow during an escort: it now says "Escort Lakota Windsong" with the
+  follow icon and points at where the walk ends, with the route's next leg
+  (a bridge, a path) on the line under it. While the escorted NPC is in sight
+  (its nameplate, your target, your mouse or your soft target) it stops
+  pointing and says "Stay with her" and how far is left. Once the escort is
+  done the arrow goes on as before; if it fails, the arrow leads back to the
+  NPC's start with a note to wait for it to come back (#5009).
+- Free mode: map tooltips now say "Click to make it Free mode's first quest"
+  only on the pins of quests you hold on the world map. Quests you can pick up
+  and the minimap's pins, which take no such click, no longer offer it
+  (thanks iJankowski, #5035).
+- While you're here: with Dungeon quests you pass on, the game no longer
+  stutters for a few seconds when quests are accepted or handed in, auto
+  accept and hand-in included (thanks dasmines, #5045).
+- Guides (Horde Felwood and Eastern Plaguelands): with a Deadwood or
+  Winterfall Ritual Totem quest and Neutral with the Timbermaw, the guide now
+  leads you to Kernda to hand it in instead of passing the step (#5046).
+- Atlas places the guide progress at the bottom of the window with Journey in
+  the foot (thanks Amerigo, #5050).
+- Guides: a pick-up with no quest of its own, such as a library book, is no
+  longer passed once you've done quest work further on while a later hand-in
+  still needs the item; the guide waits until it's in your bags or that quest
+  is handed in (thanks launion12-svg, #5055).
+- Dungeons: Uldaman's pick-up guide and arrow now know all three ways in, the
+  east one and the two at the excavation in the north, and lead to the nearest
+  (thanks Cip1337, #5059).
+- Free mode: "Quests for your level" no longer leads to quest givers who
+  aren't on WoW Forever yet, such as Field Captain Palandar in Duskwood
+  (thanks Sneakytronic, #5061).
+- Go to (`/polestar goto`, keybinding, and in the Nearby services, guide and
+  minimap menus): type any place, service (inn, mailbox, auction house, weapon
+  trainer, vendor, flight master), town, landmark or NPC to list matches
+  ranked by real travel time and point the arrow there (#5073).
+- Class trainer panel: beside your class trainer's window, lists what to buy
+  now and what to skip at this level with this visit's total, the next
+  training visits' costs, a warning when you won't have enough gold for the
+  next visit, and an optional riding savings line (100g at 40, 1,000g at 60)
+  (#5075)
+- Added "Upgrades within reach" (`/polestar upgrades` and in the guide
+  window's menu): lists upcoming quest rewards and open dungeon drops ahead on
+  your route that beat what you wear, with slot, upgrade gain, and where each
+  comes on the route.
+- Clean up quest log now lets you tick the quests you want to drop and abandon
+  them in one click, shows when a quest is from a guide you left or behind you
+  on the route, and never offers a quest that a later step still uses.
+- Free mode: the "Why first" line under the first quest says when a dungeon or
+  group quest is there because someone in your party has it too, and the Free
+  mode page says when one waits for a group (thanks toniles).
+- Travel: a target the walking maps can't reach on foot, with no height to go
+  by (Overlord Kilgar's fortress in the Riverglades), no longer cancels the
+  whole route. The flight or boat is still planned, and only the last stretch
+  is drawn straight (#5132).
+- While you're here no longer offers to sell to Nat Pagle in Dustwallow Marsh:
+  he sells nothing (#5141).
+- Winterspring, Felwood, Tanaris & Un'Goro (Alliance): the Gaeriyan step at
+  Gadgetzan's graveyard shows only with Meet at the Grave in your log, so a
+  player without the Videre Elixir isn't asked to drink one (thanks Dee,
+  #5142).
+- Guide complete: the line for the open quests a later guide of your route
+  hands in now counts the quests a guide only took for later too. At the end
+  of Stranglethorn Vale (35-36) it reads "8 quests in your log carry on to
+  later guides". It opens one list with the "not part of your route" quests:
+  first "Carried on", each quest with where it is finished ("Finished in
+  Stranglethorn Vale (39-41)", kept, no Abandon), then "Not part of your
+  route" with Abandon as before (#5156).
+- Fishing: any fishing pole you own or wear counts for the guide's "buy" and
+  "equip" a Fishing Pole steps, so a Strong Fishing Pole no longer sends you
+  to buy the basic one (thanks lucasvienna, #5183).
+- Paladin Charger: Ancient Equine Spirit waits for Exorcising Terrordale as
+  well as Collection of Goods, so While you're here no longer sends you to
+  Lord Grayson for it before Exorcising Terrordale is handed in (thanks
+  bosse-forever, #5184).
+- A step's walk to quest work that was left out (a grey quest, an escort you
+  skipped) no longer sends you there: Vorsha the Lasher's naga brazier passes
+  with the escort (thanks Smaptastic, #5186).
+- Riverglades and Shen'dralas: the arrow to the Stormwind, Ironforge, Stonard,
+  Orgrimmar and Shadowprey Village flight masters leads to them again; in
+  Stormwind it pointed about 100 yards off (thanks Flash-Ranger, #5188).
+- A quest started from an item in your bags says so on its accept row
+  ("in your bags, right-click it"), as Shen'dralas's Partially Digested Collar
+  now does (thanks jroo, #5194).
+- Verigan's Fist: once Jordan's Refined Ore Shipment counts for The Test of
+  Righteousness, the guide no longer goes back to Bailor Stonehand when
+  Polestar has no stored hand-in of Bailor's Ore Shipment (for example, handed
+  in while the guide was not open) (thanks blackscalare, #5197).
+- Profession guides: vendor reagents (Leaded Vials, Maple Seeds, thread, salt,
+  dyes) are still bought up front, and a later section that uses them asks
+  again only if your bags hold fewer than it needs, so a player who starts the
+  guide past the first section is told to buy them (thanks alexito4, #5199)
+- Orgrimmar and Darkspear Trolls reputation: the Valley of Trials step no
+  longer sends you to Eitrigg for The New Horde, or to Gornek to hand it in,
+  once Cutting Teeth is in your log or done; it is a lead-in to Cutting
+  Teeth and cannot be picked up afterwards (thanks TadusPro, #5208).
+- Ewe Wandered Off (Mount Hyjal): the Escaped Sheep are brought back to Mirt,
+  not killed; Lookup and While you're here say so with the next data update
+  (thanks Shizo, #5209).
+- Dungeon pick-up guides: after a /reload or a new session, quests the guide
+  took on since you opened it now go where they fit on the route, not after
+  every other stop. The Sunken Temple guide no longer leaves Gryphon Master
+  Talonaxe's and Rhapsody Shindigger's hand-ins at Aerie Peak until after the
+  Kalimdor steps (thanks imp, #5214, #5215).
+- Fire Plume Forged (Scholomance's key): the 2 Thorium Bars the quest needs
+  are now a goal of its step, so the arrow no longer leads you to the lava
+  lake without them (thanks devanpy, #5218).
+- Gear advice: built-in stat weights for all 27 specs now use WoW: Forever
+  simulations (PoleSim v2, build 1.60.1.71309, through the 7 December 2026
+  hotfixes, including the 15 health per Stamina change, level 60 dungeon
+  DPS/tank bands, and simulated dungeon-healing bands for healer specs; thanks
+  petllama, #5219).
+- Target button: on a step whose quest you still have to take, it targets
+  the quest giver, not the mobs of that quest's later work (thanks imp,
+  #5222).
+- The 3D arrow is sharp on large screens: at 1440p and up, or with a large
+  arrow scale, it is drawn from art at twice the detail instead of being
+  stretched (thanks Lele, #5223).
+- Lanterns look: the two soft lights no longer show square corners past the
+  window's rounded top-left and bottom-right corners (thanks Lele and
+  Leon-Duif, #5224).
+- Dungeon pick-ups: Fool Me Twice (Fahrad, Ravenholdt Manor, for Zul'Farrak's
+  Talisman of Kazdor) now says on its accept that Fahrad offers it only after
+  a letter, which arrives in a capital city's mailbox once you have the level
+  and the earlier Rogue quests done (thanks Besmer, #5228).
+- Lookup and Free mode: a collect step goes where the item's droppers are,
+  not to a lone mob with a slightly better drop chance (Improved Quality's
+  Rage Scar Yeti Hides, thanks king_iix, #5229).
+- Un'Goro Crater: The Scent of Lar'korwi's step says how the mates come out:
+  walk onto a ravasaur egg nest west of Torwa (thanks yunocall, #5231).
+- With "Dungeon quests you pass" on, handing in or taking a quest no longer
+  makes the game hitch while Polestar works out the routes to the dungeons'
+  quest givers: it now does a few of them at a time (#5237).
+- Find the Gems: the quest's page says to use Talvash's Phial of Scrying
+  wherever you are and hand it in at the bowl it calls up, with the next data
+  update (thanks virreviking, #5239).
+- Lookup: for an item many creatures drop alike, a camp of only a few of them
+  now ranks after a place with many a bit farther away, since the few must
+  respawn between kills (Witherbark Totem Stick: the village's trolls, not the
+  small Witherbark Troll camp; thanks Karinne Tar, #5242). Reaches you with
+  the next data update.
+- The arrow no longer catches clicks in combat when its combat opacity is 0
+  (thanks HanPrower).
+- While you're here: a line that shows because its mob or NPC is in sight
+  now leads the arrow to where you saw it, not to a spawn point far away
+  (Old Grizzlegut was about 1 km off). A quest giver who walks a long round,
+  like Crier Goodman in Stormwind, is offered only while you can see him
+  (thanks imp, #5252, #5422).
+- A step that gathers a second batch of an item an earlier step gathered too
+  (Shen'dralas' four Coalesced Mana Crystals for the eastern pylon) no longer
+  counts as done from the first batch still in your bags: looking ahead at it
+  no longer ticks it, and it waits for the repair to use the first four up
+  (thanks Arasal, and willsarg for working out how it happened, #5253).
+- Dun Morogh: the arrow leads to the Grizzled Den's mouth, not onto the hill
+  above it, before the shipments inside (thanks ElmerFudd5788).
+- Gear upgrades: an item a quest in your log hands over, such as the Enchanted
+  Moonstalker Cloak from A Lost Master, is no longer called an upgrade: no
+  offer to wear it in the guide window, no upgrade arrow on its bag slot and
+  no Polestar line on its tooltip. An offer or arrow already shown for it
+  goes once the quest is in your log, and the arrow comes back if you abandon
+  the quest and keep the item (thanks lordp, #5269).
+- Dire Maul pick-up guide: Rabine Saturna offers A Reliquary of Purity only
+  after you have been inside Dire Maul once, so the guide now takes you in
+  once before sending you to her, unless you have been inside already (thanks
+  to everyone who reported it, #5278, #5378).
+- Dungeon Set 2 guides: Three Kings of Flame's third piece is the Ash of
+  Asharell from Executor Asharell in the Burning Steppes, not the Duke of
+  Cynders in Silithus (thanks IsoCash and Fitou, #5280, #5369).
+- The repair and sell reminders, and Nearby services, no longer send you to
+  Zixil in Hillsbrad Foothills: he walks the road between Southshore and
+  Tarren Mill and is often somewhere else. In Tarren Mill the Horde is sent
+  to Ott (thanks Blame4rk).
+- Nearby no longer suggests Argent Quartermaster Hasana at the Bulwark as a
+  repair stop for Alliance players: she only serves the Horde (thanks
+  CalmTempest).
+- First login of a session: text that took one of Polestar's or a skin's own
+  fonts behind the loading screen is drawn again once the loading screen has
+  gone, so the guide window's text no longer stays blank until you switch
+  tabs (thanks Schtenk, #5293).
+- Skinning steps: in a gathering area, the target list now names the area's
+  beasts instead of the item's sources elsewhere (Heavy Leather named Dire
+  Maul's elites while the step sent you to Dustwallow Marsh) (thanks Andeh,
+  #5297).
+- Profession guides: in the crafting guides and their paired guides, a section
+  that uses a recipe from a vendor has a step to buy it while you don't know
+  the recipe, also when you start the guide past the section where it was
+  first bought. Fishing + Cooking is not changed (thanks Tom, #5299).
+- Screecher Spirits: the target list names the Rogue Vale Screechers to kill
+  before using Yeh'kinya's Bramble, not only the spirit; the same goes for
+  every item that calls up a creature from another (thanks chazragg, #5333).
+- Gear advice counts the spell damage of one school, such as the Holy Spell
+  Damage of an "of Holy Wrath" item (thanks p1xel8ted, #5334).
+- Cozy Sleeping Bag (Alliance): from the Barrens, the guide now leads north
+  into Ashenvale before the Talondeep Path, instead of west through Honor's
+  Stand and up the tunnel from Stonetalon (thanks T-J).
+- Lookup: Warlord's Command says that Warlord Goretooth hands over his orders
+  and the quest starts when you open them from your bags (thanks
+  GeOppenheimer, #5342).
+- Quest guides: a quest item that only a vendor sells, with nothing that drops
+  it, is now a "Buy" line at the nearest seller you can deal with, so the
+  arrow goes to the vendor: A Shifty Merchant's Fel Elemental Rod leads to
+  Vi'el in Darkwhisper Gorge instead of somewhere far away (thanks
+  Dorebellious, #5348).
+- A step no longer asks you to use an item a quest hands you when you never
+  took that quest: Felwood's Package of Empty Ooze Containers waits for A
+  Little Slime Goes a Long Way, and Gadgetzan's Videre Elixir for Meet at the
+  Grave (thanks mzry and HakanAbi).
+- Walking: in the Undercity's Apothecarium, the way from the upper level down
+  to Master Apothecary Faranell now drops off the edge as players do, instead
+  of going out and round by the ramp (thanks for the report, #5355).
+- The dungeon pick-up guide hands in a quest that is ready in your log and
+  takes its follow-up before the run when that follow-up is done inside, so
+  The God Hakkar comes along for the Sunken Temple instead of waiting for a
+  second run (thanks MrHatts).
+- Settings > Community guides > Suggestions now lets you tick multiple guide
+  packs (Polestar and any enabled community packs with leveling guides) so
+  Suggested for you shows a fitting guide from each selected pack.
+- Lookup no longer falls back to another faction's, race's or class's quest
+  when nothing else gets you an item: an Alliance druid's Satchel of Potions
+  guide sent them to Orgrimmar (thanks MouseNo4).
+- Lookup marks The Legend of Korrak and Defiler's Basic Care Package "Not seen
+  on Forever yet": their givers refuse them to everyone (thanks Vidvarg and
+  TheKhronicDemon).
+- Leatherworking: "Craft 35 Light Leather" and "Craft 8 Heavy Leather" (kept
+  for later recipes) now also wait for the skill they take you to, so leather
+  bought ahead from the shopping list or skinned no longer passes them before
+  you have crafted. The later "Get Light Leather" and "Get Heavy Leather"
+  steps count the kept leather too, so they are no longer done before you get
+  any (thanks Megabite and willsarg, #5401).
+- While you're here: a dungeon quest is no longer offered to "save a trip
+  back" while the quest before it is still in your log, unfinished (thanks
+  imp, #5403).
+- Gear advice: an item that needs a profession skill the character lacks, or a
+  higher rank of it (the Phytoblade needs Herbalism 100), is no longer called
+  an upgrade: no bag arrow, Wear offer, auto-equip or upgrade reward pick; its
+  tooltip says the profession skill is too low (thanks lordp, #5404).
+- Zephras Isle: The Fate of a Loved One now says to collect Resaan's Heirloom
+  from Resaan Nimbuswalker, a body you interact with in the Ruins of
+  Ban'aethal, instead of to kill him (thanks dbcollier, #5405).
+- Sunken Temple hand-in guide: the Bloodpetal Sprouts step says what the
+  sprouts are for and that Muigin takes them in one talk, with the next data
+  update (thanks imp, #5408).
+- While you're here: with "Dungeon quests you pass" on (Options, Guide,
+  Dynamic Questing), a dungeon quest whose prerequisite is still in the quest
+  log is no longer offered at its giver until that prerequisite is handed in;
+  Kharan Mighthammer was offered while The Smoldering Ruins of Thaurissan was
+  not yet turned in (thanks imp, #5409).
+- Blackrock Depths and Molten Core: a step inside either dungeon now leads to
+  its portal at the bottom of Blackrock Mountain, on the right floor, instead
+  of to the mountain's Searing Gorge door, where the walk could end up on the
+  top level and out at the North Gate (thanks imp, #5415).
+- Vendors, repairers, innkeepers and other service NPCs that only an outside
+  quest database lists, and that no player has ever met in Forever (the Rune
+  Broker in the capitals, Grizzby and 41 more), are no
+  longer places Polestar sends you to sell, repair or rest.
+- Felwood: "sell before heading out" no longer sends you to the Shadowtooth
+  Emissary at the Emerald Sanctuary, a merchant who isn't there on Forever
+  (thanks Lele, #5418).
+- Horde Silverpine Forest guide: The Engraved Ring's pick-up now names High
+  Executor Hadrec at the Sepulcher, who gives it, instead of only Magistrate
+  Sevren in Brill, who takes it at the end (thanks noktulo, #5420).
+- Party: with Wait for the group on, an objective that is done but still
+  reads 0/1 in the quest log is now sent to the group as done, so it no
+  longer holds the step for a member who waits on it. Reported at the
+  Northern Crystal Pylon in Un'Goro Crater; the member whose objective it is
+  needs this version (thanks mzry, #5425).
+- Mulgore: once Kyle has his Tender Strider Meat, the well step stops asking
+  for more; an item collected for a quest in the next step is done once that
+  quest is ready to hand in (thanks Spanglish1337).
+- Timbermaw Hold reputation guide: the grind from Unfriendly to Neutral now
+  comes before Winterfall Village, and Felpaw Village asks for level 53, not
+  55, so a level-53 character is no longer held before the grind. The
+  levelling guides' Timbermaw tips no longer send you off to grind reputation:
+  Kernda and Meilosh are for when you already have the standing; otherwise
+  skip them (thanks winsys, #5434).
+- Alliance Winterspring guide: Kernda's hand-ins of the Deadwood and
+  Winterfall Ritual Totems show only once you are Neutral with the Timbermaw,
+  as she takes them only then, instead of sending you there while still
+  Unfriendly (thanks Kinrath, #5435).
+- Timbermaw Hold reputation guide: the Unfriendly to Neutral grind no longer
+  waits behind Winterfall Village's level 58 hold, so players sent there from
+  the levelling guides at 53-55 reach Neutral for Kernda's totems; Winterfall
+  Activity comes after the Blackmaw quests (thanks Kinrath and Tankid).
+- Nearby services: "nearest mailbox" no longer sends you to a mailbox in the
+  other faction's capital or towns (thanks SavageHands, #5445).
+- Escorts taken before the guide reaches their step: the arrow now says
+  "Escort Ringo" and leads to where the escort ends as soon as the escort
+  starts, whatever step the guide is on, and the travel route walks instead
+  of hearthing or flying away from the escorted NPC (thanks imp, #5446).
+- Listing the group quests (the welcome's Groups page, Options) no longer
+  leaves a full copy of every leveling guide's quest index in memory (about
+  2.5 MB and 10,000 pieces), so the game's memory clean-ups, the short
+  freezes after a boss kill or a hand-in, take a little less time (#5454).
+- On a client in another language than English, Polestar keeps its guide
+  translations in far fewer pieces of memory (about 14,000 fewer in French),
+  so the game's memory clean-ups, the short freezes after a boss kill or a
+  hand-in, take a little less time (#5454, #5237).
+- The item stats, item names and quest rewards behind the gear advice now
+  sit in memory as a handful of pieces instead of about 14,000, so the
+  game's memory clean-ups, the short freezes after a boss kill or a
+  hand-in, take a little less time (#5454).
+- Dungeons: Dire Maul's bosses and quest targets now lead to the portal of
+  their own wing (East, West or North) in Lookup and in the pick-up guide,
+  instead of the North portal for all of them: Lethtendris's Web goes to the
+  East portal (thanks Bang, #5460).
+- Dungeons: the Scarlet Monastery's bosses and quest targets now lead to their
+  own wing's door (Graveyard, Library, Armory or Cathedral) in Lookup and in
+  the pick-up guide, and Stratholme's to the main gate or the service entrance
+  of their side; Stratholme's map pin is at the main gate, not south of it.
+- Gathering: the arrow's label for a herb or ore area now names what grows
+  there, such as "Gather Kingsblood and Wild Steelbloom in Terral's Watch",
+  instead of the step's first herbs, which may grow elsewhere (thanks MiDooM,
+  #5471).
+- A guide played to its end is ticked done in the guide list again when it
+  had steps only for players carrying a quest from an earlier zone, such as
+  Westfall's Stormwind hand-ins (thanks code, #5472).
+- Blackmaw Hold's pick-up guide no longer sends you to Lorekeeper Nok and
+  Gatekeeper Rageroar before Timbermaw Hold is Neutral to you: their quests
+  wait and the guide says they come back at Neutral (thanks 大地瓜 and Swatto86,
+  #5476, #5151).
+- Walking indoors without a height from the game: the floor Polestar tracks
+  now follows you down a ledge (the Undercity Apothecarium's drop to Master
+  Apothecary Faranell) and up stairs (Feathermoon's inn to Ginro
+  Hearthkindle), and a walk to an upstairs NPC keeps its floor once yours is
+  known. More of these walks now end in "Arrived" (#5491).
+- Target list: while the arrow points at the step's quest giver (or another
+  NPC to talk to), that NPC has the first row, even when the step also has
+  mobs to kill (thanks Corey).
+- An item many mobs drop alike now says how many more carry it, "Kill A, B
+  or 5 more", instead of naming two as if only they drop it (Tanaris's
+  Wastewander Water Pouches; thanks Vulkan, #5516).
+- Un'Goro Crater: with a Mithril Casing in your bags, the guide now takes the
+  rest of Chasing A-Me 01 (the casing, then the escort back to Marshal's
+  Refuge) right after its first part, as the Gadgetzan tip promises (#5517).
+- Thousand Needles (Horde): Test of Faith, for a character who skipped it in
+  Ashenvale, points at the end of the planks on the cliff, and its tip says
+  where to step off, instead of leading back to Dorn (thanks Lele).
+- Cloth farming: a guide step that farms cloth from mobs of given levels only
+  leads to farm spots of those levels, so Mageweave no longer sends you to the
+  Blasted Lands' level 52 Shadowsworn, who drop Runecloth (thanks mrdick47,
+  #5525).
+- Alterac Mountains & Arathi Highlands (Horde): The Hammer May Fall's tip
+  puts the Boulderfist camp north of the road, where it is (thanks bron).
+- Characters page: Most rested counts the Legacy talent Well Rested (4% more
+  rest and a higher cap per rank), learned from each character's own logins.
+  The rates it projects are confirmed as Forever's (thanks imp).
+- Completed quest XP on the XP bar: right-click the bar to choose which
+  completed quests count, so finished quests you can't hand in yet (a
+  dungeon's) stay off the bar and out of its tooltip totals. The choice is
+  kept per character until you hand the quest in or abandon it, and the
+  tooltip says how many are left out (thanks nox1zero, #5544). The guide
+  window's XP line opens the same menu on a right-click, for interfaces
+  that draw their own XP bar.
+- Bags: an item a quest in your log hands you to deliver, such as the
+  Enchanted Moonstalker Cloak A Lost Master gives you for Volcor, now carries
+  the quest mark, is kept from the sell and delete guards, and is named on the
+  delete dialog, until the quest is handed in (thanks KOIIIKE, #5557).
+- Polestar Client: Settings > About has Report a problem. Say what went wrong
+  and read the report it writes: the client, system, game and addon versions,
+  the status, the problems it shows and the recent failures. The account
+  names, your user name, folder paths and tokens it finds are replaced, so
+  read it before you send it. Copy it for the Polestar Discord's #bugs, or
+  open it as a GitHub issue with the fields filled in. The client sends
+  nothing itself (thanks mcclaskiem, who proposed it).
+- A new setting, PolestarTarget macro (Questing, the target button's settings,
+  off by default), makes an account macro you can drag to an action bar or
+  bind to a controller button: it targets the step's mobs and NPCs, then those
+  along the way and nearby, and follows the step. Turned off, the macro is
+  taken away again. The target button and its key stay as they are (thanks
+  beemerwt, #4881).
+- Options: an addon turned off in the AddOns list for this character no
+  longer counts as installed, so Integrations has no Questie card while
+  Questie is off, and Pawn, TomTom and the other addons Polestar works with
+  are left alone the same way.
+- Arathi Highlands: the pickup for MacKreel's Moonshine now says the jump to
+  Foggy MacKreel needs a speed boost, names one for each class and a Swiftness
+  Potion for the rest, and says to skip the step without one (thanks
+  BestOfLazy for the report and cameronmoten for #4043, #4788).
+- On a Hearthstone, class teleport or item leg, the icon on the arrow casts it
+  with a click, also while the action buttons show the same Hearthstone or
+  teleport. While the arrow doesn't show that icon (another arrow guiding,
+  inside an instance), the travel button stays a button of its own under the
+  arrow's spot, and its key binding works either way. A mage's teleport gets
+  the button only with a Rune of Teleportation, or a talent in its place.
+- Right-clicking the waypoint arrow now always opens a context menu with
+  quick actions: Clear waypoint, Next spot (on multi-spot area objectives),
+  Back to the guide, Skip/Mark this leg done (on multi-leg routes), Nearby
+  services, Route style, Route lines, Arrival sound, Lock arrow, Hide arrow,
+  Reset arrow position, and Arrow settings.
+- Ashenvale: the Ilkrud Magthrull step warns that two Felslayers stand beside
+  him and he summons voidwalkers once he is below half health: pull the guards
+  first, interrupt or kill him fast, and bring a friend if your class
+  struggles (thanks Mev, #4935).
+- Atlas: Keep bars shown starts on, so a transparent guide window keeps its
+  title and tabs on screen instead of only under the pointer. Turning it off
+  in Settings > Look > Guide window still wins.
+- Atlas can stand its cards (Optional, While you're here, Along the way,
+  notices) below the guide window instead of above it: Guide window > Parts >
+  Up next, Cards (#4269).
+- The class quest card placed under the window (Alerts & toasts, heads-up
+  Place: Below) stands under Atlas's Journey card and its cards below the
+  window, and follows them as they grow, instead of over them.
+- Atlas: a folded While you're here or Along the way card stays folded instead
+  of disappearing a few seconds after the click, and a folded card's chevron
+  stands at its right edge, level with the ×.
+- Atlas: Atlas settings (in Quick settings) opens a dialog over the screen
+  with the settings Atlas draws, in sections: Journey style, where the cards
+  stand (when your Polestar has that setting) and the step card's spacing,
+  with a link to the Guide window settings at its foot. They stay in the
+  settings window too. Layouts and addons can add a dialog of their own
+  (QuickSettings.RegisterPanel).
+- Atlas uses translated quest counts and experience labels. The Riverglades
+  guide's level 44 step has Traditional Chinese text again (thanks AreChen).
+- With a profession guide open in another tab, running from one part of a
+  zone into the next no longer freezes the game for a moment: a tab you are
+  not looking at finds its nearest trainer, vendor or farming spot by
+  distance, and works out the trip once you switch to it.
+- With several guides open in tabs, the guide no longer checks every tab in
+  the same moment: the tab you are looking at is checked at once and the
+  others follow one at a time, so a quest update or a new subzone no longer
+  makes the game stutter.
+- Looting, selling, buying or moving items that no step of your open guides
+  needs no longer makes Polestar work the guide out again: busy bank, mail,
+  vendor and Auction House visits stutter less.
+- The new-spells card no longer lists a higher rank of a talent spell, such as
+  Binding Heal 3, when you never took the talent (thanks Shuurajou, #4700).
+- Blackmaw Hold's pick-up guide no longer sends you to Gatekeeper Rageroar for
+  Blackmaw Reclamation before you've finished the Blackmaw chain, which ends
+  with Blackmaw Counter-Offensive. The Timbermaw Hold guide now takes Blackmaw
+  Counter-Offensive (Prince Halanox, a level 55 elite) when you choose to do
+  it with a group (thanks bison92, Sugawolf and KisH, #4883, #4251, #4931).
+- Blind Vengeance (Mount Hyjal): its objective is the Explosive Runeshard
+  detonation at 53.5, 33.4, not a Squirrel kill, so the guide no longer offers
+  "Kill Squirrel" wherever squirrels live (thanks fekz, #4915).
+- Burning Steppes: the guide no longer asks you to hand Kum'isha a Flawless
+  Draenethyst Sphere for To Serve Kum'isha; she gives that quest only after a
+  chain from the Swamp of Sorrows (thanks RyxY).
+- Action buttons: a new "Hide the buttons with the guide" switch (Questing >
+  Buttons, on by default). Turned off, the quest item, Hearthstone, target,
+  rare and bag buttons stay on screen and keep following the guide while its
+  window is hidden, as the arrow can; hiding Polestar still hides them (thanks
+  Caohongz).
+- Call of Water (Horde): Islen Waterseer's letter and Brine's first errand
+  are taken at 20, the Quilboar Watering Hole at 21; only the Ruins of
+  Stardust and the Brazier of Everfount, both level 23 quests, wait for 22
+  (thanks Ensvey).
+- Class quest cards: the Dungeon Set 2 guides get their card, and a guide's
+  reward shows only where its quest gives it.
+- Polestar takes about 250 KB less memory after login: what each class
+  quest chain gives is read in the first time a class quest needs it, not
+  at every login. Class quest cards and heads-ups look and work as before.
+- Polestar Client now notices a folder named Polestar that isn't Polestar
+  (left by another addon) and offers to replace it with Polestar, keeping that
+  folder in a backup, instead of treating it as installed.
+- Lookup shows the required level and rarity Forever's server gives an item,
+  not Classic Era's. Impaling Harpoon now needs level 17 and is rare, so a
+  level 17 character can use Guide me for it (thanks AbaddonAbatu,
+  #3993).
+- When several quest targets share one spot, the default map view shows a
+  small icon with all the targets in its tooltip (thanks cameronmoten).
+- Compact mode: while your group holds a step, the party line now shows in
+  the compact window too, so the step says who it waits for and offers Go on
+  without them. Before, the step just stopped with nothing on screen. A new
+  switch, Party line in compact mode (Quick settings, and Guide window under
+  Compact window), keeps the line there all the time.
+- Companion pets without a learn spell now appear in the Pets tab in Lookup.
+- Timed quest checks now remember which quests in your log have a timer
+  until the quest log changes, instead of scanning every quest in the log
+  every half second while playing.
+- Tome of Dalaran: the Black Tome's step now says where it lies in Shadowfang
+  Keep, on a table up the stairs behind Archmage Arugal (thanks imp, #4424).
+- Maps: with the new Options > Guide > Arrow & routes > Danger lines on, the
+  straight way through a town of the other faction that a walk goes round is
+  drawn as a red dotted line with a cross at its middle on the world map and
+  the minimap, and named on the world map ("Danger: Southshore"). It only
+  shows it: the route and the arrow are unchanged, and it is off by default
+  (thanks shatteredeagle)
+- Darkmoon Faire data: Lookup shows the Mysterious Lockbox reward of Sayge's
+  Deadmines fortune (Your Fortune Awaits You..., #24) and places it in
+  Westfall. The public quest database now says the Faire's turn-ins give 100
+  Darkmoon Faire reputation, as players' hand-ins show, and that Prize Tickets
+  are a currency on Forever, not a bag item.
+- Defenders of Darrowshire: with quest nameplate icons on, the Cannibal
+  Ghouls, Gibbering Ghouls and Diseased Flayers around Corin's Crossing are
+  marked, and their tooltip shows your Darrowshire Spirit count, since each
+  one leaves a spirit when it dies (thanks gidi_, #4745)
+- Eastern Plaguelands (Horde): on Corin's Crossing's step, Defenders of
+  Darrowshire's arrow stays in the town instead of leading to a spot far to
+  the north-east, and the line says each spirit rises where a Cannibal Ghoul,
+  Gibbering Ghoul or Diseased Flayer dies.
+- Dire Maul pick-up guide: the line saying Rabine Saturna offers A Reliquary
+  of Purity only after a visit inside Dire Maul is now on the step where you
+  take the quest, not two steps later (thanks Cam, #4898)
+- No more stutter a few seconds after logging in or /reload with a character
+  near level 60: the dungeon heads-up's check for dungeons that just
+  came due worked every dungeon out again many times over, then did the rest
+  in one long frame. It now keeps what it has worked out and spreads the rest
+  over the next frames; the same dungeon is told.
+- Clicking a dungeon entrance pin to start navigation now uses the portal's
+  floor when the entrance has a recorded height (thanks RikyZ90).
+- The Wailing Caverns entrance waypoint uses the cave floor at the recorded
+  portal (thanks Cip1337, #3866).
+- Dungeon quest pages open as a compact list. Expand a quest for its chain and
+  rewards, or set the arrow straight from its row. Your faction view filters
+  quests for your character and keeps outdoor errands with their chains.
+- The Dungeon Set 2 tip for Frozen Ectoplasm now names both Highborne ghosts
+  correctly.
+- Dungeon tracker: in the Atlas layout, no stray frame edge stands over the
+  quests card any more, and with "Only what's left" on, the quests card goes
+  once nothing is left instead of staying under the tracker's title, and
+  its first objective no longer covers the card's heading.
+- Dungeon tracker: a Style setting (Look > Trackers > Dungeon tracker).
+  Transparent takes away its background and border, on Atlas's cards too, and
+  outlines its text; Solid gives it a fully opaque background and a border.
+- Duskwood: Grant's Shield and Silvia's Sword, the quests from the Lost
+  Knights' and Lost Defenders' drops, are in the guide now and handed in to
+  Sirra Von'Indi in Darkshire (thanks mgbagwojuanya, #4178).
+- Elwynn Forest: a Dwarf, Night Elf or Skyborne hunter who already did their
+  own start zone's Taming the Beast is no longer sent to Josephine Carson for
+  hers, which she won't give them (thanks fudgeyogurt).
+- A quest brought in from an earlier guide now brings the pick-up of an item
+  its work uses, when that pick-up is a step of its own there (Scarlet
+  Diversions' Flame in a Bottle is one), unless you already carry the item
+  (thanks Lenny, #4703).
+- Fewer interruptions: the class quest card that slid up over the guide
+  window when you reached a class quest's level is gone, and so is its
+  "Close and return" offer at the end of a class guide it opened. The guide
+  window still offers a class guide in a tab when it opens (Options, Guide,
+  Automation, "Offer class quests"). Its sound setting is now "Card chime"
+  (Options, Look, Alerts & toasts) and covers the heads-up cards that
+  remain: a dungeon opening up, auction house buys and a newer Polestar.
+- Fewer interruptions: opening a leveling guide without the ones before it
+  no longer brings a note that some of its quests follow on from an earlier
+  guide. The guide fills in with nearby quests as before, and the guide
+  menu's suggestions still list such a guide after the others of its zone.
+- Fewer interruptions: after "Do it with a group" at a group quest, the guide
+  window no longer adds a "No group? Skip it" reminder at that quest's step.
+  To change your answer, use Options, Discovery, Group quests.
+- Guide window: the Group Finder button on a goal row no longer touches the
+  goal's count, and in the Atlas layout it no longer covers it.
+- Walking: where the walking maps stack two floors at the same height (Killium
+  Bouldertoe's stable in Aerie Peak), the arrow now walks from the one that
+  leads somewhere instead of finding no way.
+- WoW Forever skin: the guide window now floats frameless like Forever's
+  Quest Tracker with two-tier bronze headers, big windows and cards use the
+  translucent Options look, dropdown menus match Forever's menus, and red
+  buttons highlight cleanly inside the bevel with white hover text.
+- You wave at the founder once: after the wave his card says "Waved" and
+  can't wave again (it closes on its own as before), and the rare button stops
+  offering him until his next alert, even after a /reload, moving on to the
+  first rare in sight if there is one. Only a plain left click or the rare
+  button's key waves; a right or modified click, or a key binding with a
+  modifier such as Shift-E, no longer does (#4987).
+- Mount guides lead to the mount vendor's quest for your free first mount, and
+  your free epic mount at 60. The level 40 riding steps of the Stranglethorn
+  Vale and Feralas guides take your trainer's Learning to Ride and then the
+  mount vendor's quest beside them, so the mount you get with Riding is no
+  longer left behind.
+- Free mode and the hand-in guide no longer ask about a quest you abandon
+  ("the quest is no longer in your quest log", with no name, again after
+  Skip). The quest just leaves the list (thanks Kyressa).
+- Free mode leads to a dungeon's entrance for an item that drops inside it:
+  The Power to Destroy... sent players to Orgrimmar's bank instead of
+  Ragefire Chasm (thanks Donkeyman, #4895)
+- Free mode no longer switches away from the quest you flew for when the
+  flight lands: it plans again once you are on the ground, not from the air
+  as the flight crosses into a new zone (thanks Fitz).
+- Free mode: dungeon, raid and group quests (Mother's Milk, say) no longer
+  come first while you play alone. They stay in the list, marked "Dungeon:
+  Blackrock Spire" or "Needs a group", after the quests you can do alone, and
+  take their place once someone in your party has the quest too. Joining or
+  leaving a group moves nothing else. Settings > Questing > Free mode, Group
+  and dungeon quests: Order normally puts them back in the order, and a pin
+  always goes first (thanks XDDDDDD).
+- Free mode's "Quests for your level" step no longer says it is for another
+  quest giver's quests ("For Elling Trias's quests" under the way to Cassandra
+  Wheeler), and it no longer counts or leads to quests not seen on Forever yet
+  (thanks 2357532 and Hoaxmetal).
+- Free mode at level 60: XP is worth nothing there, so it no longer sends you
+  across the map for it. Balanced weighs the rewards with the trip, and the
+  order switch offers Best rewards first (gold, reputation you can still gain,
+  gear upgrades) in place of Most XP a minute. Below 60 nothing changes
+  (thanks XDDDDDD).
+- The guide window's ··· menu is shorter in Free mode: Free mode settings, one
+  order row (a click moves on to the next order and the menu stays open),
+  Bring back left-out quests and Turn off Free mode, which now wears a power
+  mark. Lookup sits with Choose guide and the tabs. Rows with nothing to do
+  are left out: nothing to hand in, a clean quest log, Reset window size at
+  the default size.
+- Free mode no longer shows a banner when it starts.
+- Free mode no longer puts a "Quests for your level" walk ahead of your own
+  quests when they are far away: the arrow takes you to them, by hearth,
+  teleport or flight as fits. The hint shows only when your log has nothing
+  to lead to, and never at level 60 (thanks XDDDDDD).
+- Free mode: a quest you click in the list stays first until you hand it in,
+  abandon it or unpin it. Before, the next change to your quests or a new zone
+  sent the arrow back to the first quest (thanks XDDDDDD).
+- Free mode's quest rows have a pushpin in place of the flag: an outline until
+  you pin the quest, filled once it is pinned.
+- Free mode stutters less when it plans again: a new plan takes about a third
+  of the time, spread over two frames (thanks Fitz).
+- Free mode: a quest you skip stays skipped, at the end of the list, when the
+  order changes, in a new zone and after a /reload, so the arrow no longer
+  sends you back to it. Click it, or pin it, to bring it back (thanks Rohkin
+  and XDDDDDD).
+- Free mode: quests you do at the same place, or on the same mobs, are now one
+  stop, with each quest's objectives listed under its name, so the arrow no
+  longer switches between them while you fight. Once one is finished, its
+  hand-in becomes its own step (thanks Fitz).
+- Free mode's Balanced order now counts the way back: with quests still to
+  do around you, a hand-in or quest far from all of them waits until they
+  are done, so you leave the area once (thanks Fitz).
+- A one-handed weapon or off-hand piece weighed against the two-hander you
+  wear says so in its tooltip line: "-42% downgrade · Two-Hand", where it read
+  "· Off Hand" as if an off hand were worn.
+- German: the interface texts that still showed in English are translated:
+  travel lines, pause lengths, the shopping list, the Atlas layout, the What's
+  new card, dungeon quests, the step bar buttons and the quest log notices.
+- A flight path step in an imported guide that names the town by its first
+  words ("Get the flight path at Chillwind") is done once you learn that
+  flight path; it stayed open, as Chillwind Camp's name is longer. Guides
+  compiled from now on also get that flight point's node.
+- Dead, the arrow now leads to an NPC only the dead can see (Gaeriyan in Meet
+  at the Grave) instead of staying on your corpse, until you have talked to
+  them; then it goes back to the corpse (thanks seeze, #4705).
+- A goal to collect a quest item says how often the item drops, on the line
+  under it: "Found all over this area: 39 spots · drops 20%" (a range when
+  its mobs differ). Guide window > Parts > Step text > Drop chance on goals
+  turns it off.
+- Krol'dok Stronghold's Rise Up!: the walk to the Ogre Miners goes into
+  their mine, not over the hill above it (#4752). Mount Hyjal's Blight No
+  More: the walk to the Fleshflay Raveners above the furbolgs' cave stays on
+  the ground, not in the cave (#5204).
+- The end-of-guide window says under the next guide where your character
+  stands against its levels: "Level 40.9: right on time" when you are inside
+  its range or within a level under its start, how many levels ahead you are
+  past it, or how many behind (and that its quests will be harder) further
+  under it.
+- Guide complete: the page now shows the next guide as a card over its
+  zone's painting, with its levels, why it's next ("Next in your route ·
+  your level 29"), its quests and steps, and Start. A route choice shows as
+  the same card. Under it, up to three quests you carry on to a later guide,
+  each with where it's finished; "+N more" opens them all.
+- Guide complete: the "Left out: ..." lines are gone from the page. The step
+  list still says on each step why it was left out.
+- Guides › Home: Play next uses the same card, a step quieter, with how well
+  it fits your level, what comes after it, Start and Open in new tab.
+- Guide end window: it now only marks the moment and offers the next guide
+  (Start or Close); the quests are on the Guide complete page.
+- Guides the catch-up passed while some of their quests were never done now
+  show as Passed in the guide list (a muted check, with how many quests are
+  not done in the tooltip), and their page says "You're past this guide".
+  Thanks to Rivolf for the report (#5389).
+- The window at the end of a leveling guide has a Start button for the next
+  guide ("Start Riverglades"), with Close beside it, so you no longer have to
+  close it and press Start in the guide window behind it. A route choice or
+  the end of the route keeps Close alone.
+- Guide text uses the game's skill names when they match the selected
+  language. In Simplified Chinese, the Lockpicking guide shows the skill's
+  name even before the character learns it.
+- Long guide names wrap in quest and item tooltips instead of stretching them
+  across the screen. What a guide does with a quest sits below its name
+  (thanks Insom, #5276)
+- XP and Boosted Rest updates no longer re-lay out the guide window when the
+  status line's text and height have not changed.
+- Guides window: the size button beside its close button opens two sliders,
+  its scale and its own text size (ui.pickerTextSize), as the guide window has
+  its own. Right-click still resets the scale and the wheel still steps it.
+  The panel closes with the window, on Escape and on a click outside.
+- Settings window (new settings page): the same size button in the header,
+  beside Reload UI, with the Settings scale and the window's own text size
+  (ui.menuTextSize, on top of the general Text size). It takes the place of
+  the Settings scale slider in the ··· menu.
+- Every text size slider now runs from 50 % to 150 % (was 80 % to 140 %); no
+  text is drawn under 6 px.
+- Hand in your finished quests:
+  - A class teleport (Teleport: Moonglade, a mage's city teleports) now
+    counts from every stop, so the guide does the hand-ins near you first and
+    teleports after them (thanks Cip1337).
+  - A quest handed in inside a dungeon whose door stands above another place
+    now leads to that door: Songblade Search led into Thelgen Rock's spider
+    cave under the Excavation Site's door (thanks bsi-nvr).
+  - Find the Gems is handed in where you stand: use Talvash's Phial of
+    Scrying, then hand it in at the bowl it calls up, with the next data
+    update. Each hand-in also shows the quest's notes (thanks virreviking).
+- The travel route now uses the Hearthstone where the walk on from the
+  inn was refused: bound in Booty Bay, the hand-in to Krazek upstairs rode
+  through the pass for nine minutes instead. Hearths to Ironforge, the
+  Undercity, Theramore and Sentinel Hill were left out the same way
+  (thanks Cip1337, #4180).
+- Hidden with the minimap button, Polestar now rests: it keeps following your
+  quest log, but no longer searches walking routes or picks vendors and
+  trainers again as you walk, and catches up the moment you show it again.
+  With "take the flight by itself" on, it keeps measuring the route, so the
+  flight it takes is the right one (#4841).
+- The quest item button stops suggesting items once their quest is ready to
+  turn in (thanks Cam).
+- Guides set your hearthstone in the town you're questing from. Hillsbrad
+  Foothills (Horde, 29-31), Dustwallow Marsh's Desolace visit (Shadowprey
+  Village), Arathi's Hammerfall, Stranglethorn's Grom'gol, the Night Elves'
+  Darkshore, the second Darkshore visit, Duskwood, Hillsbrad (Alliance:
+  Menethil Harbor), Arathi (Alliance: Darkshire) and Silithus (Alliance) now
+  bind there, and Westfall binds Sentinel Hill on its first stop. The arrow
+  then takes the Hearthstone back when it is ready and saves a long walk.
+- Hillsbrad Foothills (Horde, 29-31): for a character who skipped the 23-25
+  Hillsbrad guide, Darthalia's first errands and Krusk's The Rescue now come
+  along on the loops the guide walks anyway (Durnholde Keep and the fields on
+  the river loop, the peasants on the yeti loop, the smithy on the way to the
+  mine), instead of their own trips out of Tarren Mill and back. The town hall
+  and the mine's foreman are left out for them (#5241).
+- Mount Hyjal: Balance Through Strength's Deadwood Den Guardians get their
+  spawn markers and target button all through the Deadwood Den, where
+  players find them, not at one spot (thanks Sinyr).
+- Mount Hyjal: Final Death can now be taken ahead of its own step. At the
+  level the guide takes it alone, auto-accept takes it from Zet'gan or Sefira
+  Everbright when you talk to them, and "While you're here" lists it once one
+  of its pick-up places is free. A later step that abandons it for someone
+  still under 58 had made the addon treat it as a quest the route drops, so it
+  was never offered early (thanks gidi_, #4816).
+- Mount Hyjal and Shen'dralas: the travel planner now knows how you get in on
+  foot. It used to treat both zones as walkable from anywhere on Kalimdor, so
+  from Darkshore or Azshara it sent you on a long walk "straight" into Mount
+  Hyjal instead of flying to the Summit of Eternity or the Tainted Foothills,
+  and it led you to Shen'dralas through Feralas or Thousand Needles, where
+  there's no way in. Walks into Mount Hyjal now go through Winterspring,
+  walks into Shen'dralas through Desolace, and a walk from Shen'dralas to
+  Thunder Bluff drops down its edge into Mulgore, the ways players take, so a
+  flight you know wins when it's quicker (thanks cjtylr, Meta, Hawdyha,
+  Brumeire, gidi_, Witkor and Krite, #4694, #4546, #5201, #5260, #4034, #5189,
+  #4888).
+- Travel: the walk from where you stand is always among the walks Polestar
+  measures on the walking maps before it picks a route, so a short-looking
+  walk up a cliff no longer wins just because nearby flight masters and docks
+  filled the list.
+- Travel planner: a place near a far goal that no walk joins to it (the two
+  ends of the Ashenvale-Felwood road, for a goal in Mount Hyjal) no longer
+  uses up the planner's search before the other places get theirs. Those are
+  now measured too, Moonglade's flight master among them, instead of keeping
+  their straight-line guesses (#4208).
+- Thousand Needles (Alliance) and Silverpine Forest (Horde): Henrig Lonebrow's
+  Journal and the Note Scrap at Beren's Peril now read as something to pick up
+  or loot first, on the same row as the quests they start. Westfall (Human
+  Paladins): the second Tome of Divinity quest starts from the tome Duthorian
+  Rall gives you, not from him.
+- Tanaris, Searing Gorge and the Hinterlands (Horde): the OOX distress beacons
+  and the Grimesilt Outhouse Key are on one row with the quests they start, in
+  the area where they drop, and the robot and outhouse steps show only once
+  you have the quest.
+- Quests that start from a dropped item: until you have the item, the row says
+  what to do for it ("Kill Shadumbra for Shadumbra's Head") and that it starts
+  the quest, instead of "Accept", so it no longer reads as a quest giver to
+  find. Once the item is in your bags, the row is the accept again.
+- The journey panel's once-a-second countdown no longer re-lays out the guide
+  window on every tick when a step has a departure or warning line under UI
+  scaling, and skips hidden row updates while collapsed.
+- Bag space: the cheapest junk now counts what an item fetches at the auction
+  house when that is more than a merchant pays (a search you made, or
+  Auctionator's price), so a grey item worth real money is no longer the first
+  to go.
+- Bag space: the junk the bag button offers is read again when your step or
+  guide changes, not only when your bags do, so an item a step needed is
+  offered again once that step is done instead of a pricier one.
+- `/polestar marks` opens a window with the items you marked as junk and the
+  ones you marked to keep, and says which junk a later step still needs. Each
+  row switches its mark or takes it off, and Clear all takes every mark off;
+  `/polestar marks clear junk`, `keep` or `all` does it from chat. Marked
+  items in Quality of Life > Vendors > Bags opens the same window.
+- Killing and looting no longer stutters as the item and step buttons, the bag
+  glow, quest loot and bag space all update in the same frame: they now share
+  the work over the next few frames.
+- A language chosen in Options > Setup > General > Language now shows
+  everywhere, also in what Polestar reads as it loads: the sidebar, the
+  tabs, Travel's leg labels and the key binding names. Before, those stayed
+  in the client's language, and for Turkish, which no client ships, in
+  English. A small new folder, Polestar_Language, keeps the choice where
+  Polestar can read it that early; a language chosen before it came needs
+  one more /reload (thanks FurkanZhlp).
+- Guide end: reaching a guide's last step now ends the guide, even with steps
+  left open before it (a quest handed in early, a step you went past). The
+  guide window shows its Guide complete page and the end window offers the
+  next guide; the steps left stay in the step list. The "N steps left" window
+  and the "You've reached the end of this guide" banner are gone.
+- Guide end: the end window only opens for the guide in the tab you're in. A
+  guide that ends in another tab (while you're in Free mode, or in another
+  guide) says so when you switch to its tab.
+- Profession guides: a part made earlier and kept for a later craft (Cured
+  Light Hides for the Embossed Leather Pants) is made again first when your
+  bags no longer hold enough of it (thanks Pierre Anken, #4930)
+- In Simplified Chinese, Legacy Challenges uses the official names for
+  The Drowned City and Alcaz Prison when the client has no area name.
+- Use the official Simplified Chinese names for five Forever dungeons in
+  Dungeons, Lookup and the leveling-guide dungeon settings when game names are
+  unavailable.
+- Guides window: a leveling guide's details now say where players usually
+  start and finish it, from players' recordings, or from our route model where
+  too few have played it yet. Its level range is where the guide keeps you,
+  not a start and an end.
+- Profession guides: crafting progress rows use the localized names of spells
+  such as enchants.
+- `/polestar perf login` shows what this login or /reload cost Polestar, to
+  copy into a report: how long its files took to load, its setup and login
+  and their slowest parts, the extra parts it loaded, and how smooth the
+  first 10 seconds in the world were. `/polestar report` carries the same
+  lines, so a slow login can be sent with real numbers without turning
+  anything on first.
+- Pick-up and Lookup guides no longer send you over the hill above a mine or
+  cave when the creatures you need are inside it. A goal that sat between the
+  tunnels now stands on one of the creatures, on the cave's floor, so the
+  arrow takes you in through the mouth: Krol'dok's Ogre Miners for Rise Up!,
+  for one (thanks Rek).
+- Lookup can use Ctrl+Alt-click instead of Alt-click (thanks imp).
+- Lookup: a quest you hand in on the spot without taking it first, such as
+  Eluvi'ana on Zephras Isle, now has you get its item first and then hand it
+  in, instead of asking you to accept it (thanks Ghøsti).
+- A quest's chain shows follow-up quests as clickable rows with their
+  progress and what they are waiting for. A finished part with follow-ups
+  says that part is finished, rather than calling the whole chain done
+  (thanks acsezen).
+- Lookup guides for purchases, drops, gifts and crafts now wait for a newly
+  obtained copy of the item. A purchase counts at any vendor that sells it.
+- Lookup: a search made during combat lists its results when the hub is
+  reopened after combat ends, instead of staying on "The Codex loads when
+  combat ends."
+- Lookup guides to monsters keep the target button available while you farm
+  them (thanks Tiago).
+- Mages: the travel route uses Teleport: Stormwind, Teleport: Ironforge and
+  Teleport: Orgrimmar again. Instead it often took another city's teleport
+  with a flight, Teleport: Darnassus and two boats, or found no route at all.
+  After Teleport: Stormwind the arrow leads you to the Wizard's Sanctum portal
+  up out of the chamber the spell lands in (thanks to a player on Discord).
+- Guides window: a guide's details show what it holds for you over Load guide
+  (its steps done and skipped while it is open in a tab, else its quests done
+  and steps skipped), with Mark as finished at the right, for a guide you
+  moved on from before its end, so the list shows its check. Mark as not
+  finished takes it back; a right-click on the guide does the same. A guide
+  open in a tab still finishes by its steps.
+- Travel: before you have opened a flight map on a continent, the route only
+  flies you to a flight master there that stands somewhere you have already
+  explored. A character with no flight paths was sent from Stormwind by the
+  tram to Ironforge to fly to Menethil Harbor. Talking to any flight master
+  once still shows Polestar which flight paths you have (thanks itsscience and
+  king_iix).
+- Clicking Next several times in a row, or handing in quests one after
+  another, no longer starts the route's walk measurements for every target
+  along the way: only the target you stop on is measured, half a second after
+  the last change. The arrow's own walk still follows at once.
+- Mount Hyjal: the owl feathers step for Feathers in Flight now says the Hyjal
+  Owls drop the feathers too, not only their small nests (thanks Petsq,
+  #4825).
+- The Dungeons window lets you choose several dungeons at once: tick each
+  card's box, then "Pick up their quests" makes one guide that collects every
+  chosen dungeon's quests the shortest way from where you stand, a quest giver
+  they share visited once. After the runs, "Hand in their quests" hands them
+  all in on one route. Your choice stays until you clear it.
+- Nameplate icons show the task, as the guide's steps do: a sword on a mob to
+  kill and a bag on one that drops a quest item, in place of the raid skull,
+  with a dark outline so they stand out on snow and sand too.
+  A new setting, Nameplate shows (Map > Guide & quests > Quest markers, and in
+  the Nameplate icons cog with the icon's position), shows the icon and your
+  progress, the icon only or the progress only (thanks ttik3r, #4718).
+- Nearby services can find your nearest friendly battlemaster
+  (`/polestar near battlemaster`, or `bg`, `battleground`, `battlemasters`,
+  and the guide window's Nearby button). Thanks Abyss (#5381).
+- Nearest Repair Vendor and the sell reminders no longer send you to the
+  Nightmare Incursion quartermasters in Feralas, Ashenvale, Duskwood and the
+  Hinterlands, who aren't there (thanks Fyurie, #4750).
+- Walking: Onin MacHammar's rock in Dun Morogh and the top of Raptor Ridge in
+  the Wetlands (the Trying Times raptors) can be walked onto. Before, a walk
+  could leave them but never enter, so the arrow found no walk there.
+- The OOX robots in Feralas, Tanaris and the Hinterlands: once you have the
+  quest from a distress beacon, the guide now leads you to the robot and
+  through its escort instead of passing its step by. The robots' rewards in
+  Booty Bay, and the Ship Schedule hand-in in Tanaris (Alliance), are likewise
+  no longer skipped when you carry them.
+- Party: a party member on another build of the same guide (the same guide
+  pack built again, or by another player, so its guide ids differ only in
+  their ending) is no longer "other guide". When their step is in your copy,
+  the party line and panel place them on your guide, steps ahead or behind,
+  and Sync to my guide works between the two.
+- Party: when a member can't follow Sync to my guide, chat says why (they
+  don't have the guide or its pack is off, the guide isn't for their
+  character, or their copy lacks your step) and, when you run different
+  Polestar versions, both versions.
+- Party: a member on another version of your guide (another Polestar
+  release, so some steps changed) is placed on your step with the same
+  quests when their step is not in your copy, on the party line and for
+  Sync to my guide, whose prompt then says your copies differ.
+- Party: Sync to my guide with nobody heard running Polestar yet asks the
+  party again (a member on a loading screen may have missed the first
+  hello), once every 30 seconds.
+- Party: `/polestar party debug` lists each member's Polestar version,
+  their guide and step, and where that step is in your copy of the guide,
+  for bug reports about party sync.
+- Party: with the gamepad interface, a party member's Sync to my guide
+  is no longer declined by itself. It asks in Polestar's own dialog, which
+  waits until you take it with the gamepad; B declines (thanks mechamaton,
+  #2206).
+- Party: when the game holds back your step from the party (too many
+  messages at once, or inside an instance), Polestar sends it again 10
+  seconds later instead of leaving your party on your previous step.
+- Party: the party panel names a member's Polestar version when it is not
+  yours ("Polestar 0.4.3"), the usual reason your guides differ.
+- Party: Sync to my guide and the "steps ahead/behind" line work between
+  characters whose guide Polestar fitted to them differently. A step that
+  lost a goal for one of you (a quest that character can't take), or that
+  was left out for them, now matches, and on a step brought in from another
+  guide you are placed at the next step of your own guide. Before, every
+  member could answer "can't sync" though all of you were on the same guide.
+- Pause: Settings, Guide, While you play, Pause has "A pause outside a dungeon
+  lasts": 1, 2 (as before), 4 or 8 hours, or until you resume it yourself
+  (thanks Kyressa).
+- The guide's XP target mark and the completed-quest XP fill also show on
+  FlareUI's XP bar, and hovering that bar while it shows reputation or honor
+  opens no Experience tooltip (thanks jonasherfort, #5259).
+- Boosted Rest updates now read only auras on aura changes and only bags on
+  bag changes, and ignore sub-second timer jitter so status updates stay
+  quiet between real changes.
+- Settings: the quest automation switches are now "Auto-accept guide quests"
+  and "Auto turn-in guide quests", in Options and in Quick settings, so they
+  say they act on the guide's quests. Settings search still finds them by
+  their old names, and your settings stay as they were.
+- Logging in and /reload are quicker after the loading screen: the list of
+  which guides use a quest (its tooltip lines and marks) no longer reads
+  every guide in again after each login and each time a pack loads. It reads
+  each guide once a session, and skips the ones without quests, which halves
+  the work and the memory it leaves to clean up the first time.
+- Polestar's quest lines on mob, object, quest giver and item tooltips put
+  the quest's level before its name and colour the name by difficulty (grey,
+  green, yellow, orange, red). An item a quest in your log handed you says
+  "In your quest log" or "Turn in" beside that quest, and a leftover quest
+  item names the quests you handed in for it. (thanks Olivia)
+- Leftover quest items (#4272): the red bag border now also marks a quest
+  item whose quest is grey for you, one you abandoned or never took (unless
+  the item begins it), or one not for your character, as long as no guide
+  ahead needs it and you haven't marked it to keep. Its tooltip names each
+  quest with why: Done, Grey, Not in your log, or Not for you. An item for a
+  grey quest still in your log says to abandon the quest first. When your
+  bags run low and no grey or junk item is left, the bag-space button offers
+  to delete leftovers no quest in your log asks for (two presses, as for
+  junk), never a quest starter.
+  (thanks Qabhal-Oğuz, Bruatel, gidi_)
+- Quest objectives such as exploring Frostmane Hold now show their progress
+  once in the guide window when the quest log puts a count after the name
+  without a colon. Thanks to julen92 for the report.
+- Guide to a single hand-in from the finished quests list, or choose Guide me
+  to all for every finished quest. The button to switch quest lists is easier
+  to spot.
+- Not part of your route and Make room: each quest's row now shows the XP it
+  gives in small text at its right, beside the dungeon mark and Abandon, so
+  quests can be compared at a glance; it was only in the tooltip.
+- Quest lines on a mob's, item's or object's tooltip put the progress under
+  the quest's name, so the tooltip no longer grows as wide as both together
+  (thanks Insom, #4945)
+- Building the leftover quest-item bag marks no longer decodes every quest in
+  the database, cutting down frame work and memory use when bags first open.
+- Quest items many creatures drop, such as Centaur Bounty's Centaur Ears in
+  Desolace: the drop chances, the target button's list and the map markers
+  now name the creatures you meet in the world (the Kolkar and Magram
+  centaurs), no longer ones the game doesn't have (thanks TTik3r).
+- Riverglades: the arrow for Halligan Turner at Turner's Logging Camp leads to
+  where he stands, not about 25 yards south-west of him (thanks Shuurajou,
+  #4944).
+- Riverglades (Alliance): the Lost Horse step says to wait a few minutes when
+  the horse isn't there, as another player may be leading it home or it may be
+  respawning (thanks Shuurajou, #4952).
+- The Riverglades guides offer Trapclaw and the optional Old Rot-Chum bounty
+  on the same stop at the Powderfuse Port board, whose name now appears in
+  Traditional Chinese (thanks AreChen).
+- The walking routes reuse more of their working memory between searches:
+  about a tenth less garbage for the game to clean up while you move about,
+  with the same routes.
+- Azshara: on the way to Archmage Xylem the arrow now keeps you on Sanath
+  Lim-yo's teleport up to his tower, instead of switching to a walk straight
+  up the cliff a moment later. When the arrow finds no way to walk to your
+  goal, the travel planner now hears about it and prefers a way it knows
+  works, like a teleport, over the straight line (thanks Akuma, Feels and
+  sobaborusu, #5358, #5152, #4996).
+- Closing Settings after changing a Guide window or Look setting no longer
+  asks you to reload: those settings apply at once. Only a setting that needs
+  a reload asks.
+- Settings search: "atlas", "atlas layout" or "turn off atlas" now finds the
+  guide window's Presets row first, where the Standard and Atlas cards switch
+  the layout.
+- The settings search keeps far less memory between searches: what it
+  works out for each word you type takes a byte per settings word instead
+  of a table entry. A search for "bigger pins" left 3.5 MB held instead of
+  7.5 MB, and each further search adds tens of KB, not a megabyte. The
+  results are the same.
+- The settings window takes about 360 KB less memory when it opens: a
+  sidebar row makes its marks (the selected highlight, the changed and new
+  dots, a group's arrow) the first time it shows one, not all of them for
+  every row, and the search makes its word lists at the first search. The
+  guide menu's sidebar does the same. Every page looks and works as before.
+- New settings page: a Tooltips page under Quality of Life gathers every
+  setting that adds a line to a game tooltip (quest lines and their options,
+  reward pick, item and mount sources, junk and keep marks),
+  and Quality of Life's Essentials has a Tooltips card with the main ones.
+  Each row is the setting itself and names where it lives; pointing at a row
+  on the Tooltips page shows a sample tooltip with the line it adds.
+- Two steps the guide had passed that turn due at the same moment behind you
+  (both waiting for the same quest) are both left as "Still to do" rows; the
+  second no longer pulls the arrow back to it.
+- Shen'dralas: after Strange Pylons, the guide sends you to the eastern pylon
+  before the temple again (thanks Bauhaus and 大地瓜).
+- Profession guides: the shopping list of materials to buy opens from the
+  guide window's menu ("Shopping list"), from a button on the step's shopping
+  list line and from Settings (Profession guides), not only at the Auction
+  House, with what the materials come to where their prices are known
+  (thanks Amerigo).
+- Sky Jewels has a Retry level button: it starts the level you are on again
+  (thanks RikyZ90).
+- Settings, Setup > Sounds: a page of its own, right after General, lists
+  every sound Polestar plays, each with its own switch, under "Polestar
+  sounds", which turns them all off. The guide's end chime, the sound of
+  timed quest and breath warnings, Free mode's sound and the click of
+  Polestar's button in the game menu have a switch for the first time.
+- Spawn markers: the mobs that drop an item your step's quest uses but doesn't
+  count, such as the Witherbark Skulls for Grim Message, are marked while the
+  step still collects it (thanks gidi_, #4386)
+- `/polestar status` now lists each objective and its progress for quests
+  with several objectives in the log.
+- Standing still, the other-tab card and the minimap coordinates no longer
+  look up where you are every tick: they look again once you move or the
+  guide changes.
+- Walking: six places the walking maps had cut off now get a route that
+  ends on their floor: Auctioneer Epitwee in the Undercity, the trainers'
+  hall in Orgrimmar's Valley of Spirits (Pephredo, Enyo and others), Ebru
+  and Waldor above the Wailing Caverns, the flight masters of Nethergarde
+  Keep and Nighthaven, and Jeeda at Sun Rock Retreat.
+- Walking: 13 more places the walking maps had cut off now get a route that
+  ends on their floor. Among them are Warlord Goretooth in the Badlands,
+  Daryn Lightwind in Teldrassil, Fleet Master Firallon, the Fargodeep Mine,
+  two of Redridge's quest spots and two Riverglades buildings. The walk to
+  Ebru and Waldor above the Wailing Caverns now comes down the way players
+  do, from the north.
+- Walking: 9 more places the walking maps had cut off now get a route that
+  ends on their floor: Ian Strom in Booty Bay, Zayus in Orgrimmar, Karm
+  Ironquill in Thelsamar, Nissa Firestone, Sentinel Elissa Starbreeze,
+  Banalash in Stonard, Cavalier Durgen, a Riverglades building and the
+  Gath'Ilzogg poster's other spot.
+- Walking: three more places no walk reached now have a route onto their
+  floor: Wizbang Cranktoggle in Auberdine, Captain Keelhaul, and Farmer Ray
+  in Hillsbrad.
+- Walking: the way down to Blackfathom Deeps' entrance now swims down from
+  the water above the sunken ruins, so the quests at the entrance get a
+  route; the Stolen Freewind Supplies in Thousand Needles get one too.
+- Walking: Nizzik at Windshear Crag in the Stonetalon Mountains now gets a
+  route across to his platform, the way players walk.
+- In busy towns the target list beside the target button no longer repaints
+  its faces for every player walking by, and no longer listens to every
+  unit's health unless one of its mobs is close.
+- Target list: a goal from Free mode, a pinned quest or a While you're here
+  row lists the creatures that drop its item near you first, not the best
+  droppers over the whole world. When more kinds drop it than the list has
+  rows and the rest share a first name, the goal's last row targets all of
+  them, in a fight too: "Bloodscalp ×4" reaches every Bloodscalp troll left
+  over and shows the one that is close. Kinds left over with no shared name go
+  one to each of the goal's rows, so a fight reaches about ten more of them
+  instead of two (thanks TTik3r, #4842, #5305).
+- Icon on mobs and Icon on NPCs (Mark what they target) have a None choice:
+  that kind is never marked while the other keeps its icon, so the target
+  button can mark NPCs and leave mobs alone, or the other way round.
+- Target button, target list, step key and the rare card's Target button: on
+  a Brazilian Portuguese client, Icon on mobs and Icon on NPCs now put the
+  skull and the star on. That client has no /tm command, so no icon ever went
+  on; Polestar now uses the client's own target marker command (thanks
+  Weckerlin, #4181).
+- Teldrassil: The Goddess Provides no longer holds the guide at Back at
+  Aldrassil, with no arrow, once it is handed in; a cast the guide did not see
+  counts once the quest it was for is done (thanks Dzaran, #4972)
+- Ground trail (beta): the default look now reaches 30 yards ahead instead
+  of 20. A length you set yourself is kept.
+- Walking: on steep slopes (Windbreak Canyon in Thousand Needles, for one),
+  your own recent steps no longer show up in `/polestar report` as "walked
+  where the map says blocked" where the walking maps do join the ground, and
+  the arrow no longer treats them as a missing way.
+- Ground trail (beta): in Orgrimmar it now reaches down the street ahead of
+  you. It stopped a few yards from your feet, because the city's streets
+  counted as walls.
+- Arrow on a Hearthstone, teleport or ride: the dial now shows Polestar's own
+  picture for each way of travel (Hearthstone, Astral Recall, mage teleports,
+  Moonglade, portals, flights, boats, zeppelins, airships, the tram, lifts)
+  instead of the game's item or spell icon, which looked clickable but wasn't.
+  A cast gets a real button under the arrow's text: "Hearth" or "Teleport:
+  Orgrimmar", with its key or gamepad button. While the cast cools down the
+  button greys and counts down ("Hearthstone ready in 4:12"), and in a fight
+  it greys until the fight ends (thanks FuriousFrank and Tsuwagyu, #5158,
+  #5273).
+- Travel: route planning reuses the flight paths, boats, portals and walking
+  links it worked out for the previous plan on the same continents, so a guide
+  that plans many trips at once (a dungeon's quest pickups) builds faster
+  after a login or reload. Routes are unchanged.
+- Language: Polestar in Turkish, interface and guides. There is no Turkish
+  game client, so choose it in Options > Setup > General > Language (or
+  `/polestar language trTR`); the game's names (NPCs, quests, items, places)
+  stay as your client shows them. Where the skin would use the game's font,
+  which has no ğ, ş, ı or İ, Polestar's windows use Fira Sans.
+- Turkish reads right in more places: "rank" takes its back-vowel endings
+  (rank'a, rank'ta, rank'ları), a step that does not apply to you no longer
+  reads as "none of your business", and Fit to view is "Görünüme sığdır"
+  (thanks FurkanZhlp).
+- Right-clicking a quest in custom quest trackers that use Blizzard's standard
+  objective tracker menu now offers Polestar's Show in Guides and Start quest
+  guide actions.
+- Guide window: with the step browser (All steps) open and a step skipped,
+  Unskip all shows in the header, left of the icons. It asks first ("Unskip
+  all 3 steps?") and brings every skipped step of the guide back. Each step's
+  own conditions are read again, so a branch the route passed stays out.
+- After an update, the steps Polestar had planned into a guide from the one
+  before it no longer hold you behind your place at the quests the update
+  added there (#3465)
+- Updating mid-guide from 0.4.1.1 no longer brings Duskwood's The Night Watch
+  back as a step behind you: Raven Hill's kills, which the update moved
+  earlier for a quest you never took, no longer read as where you are, so the
+  update's accept of its next part behind you passes too (thanks Fitz, #5637).
+- Walking away from the arrow no longer has the walking routes searching a new
+  way every few steps: the longer you keep going away, the less often it asks,
+  up to every 10 seconds, and it asks again as usual once you turn back
+  (thanks Waester, #4873).
+- Finding a long walking route no longer makes one frame stutter at the end of
+  the search, while it works out which towns of the other faction the route
+  enters or goes round.
+- Automatic quest accepts, turn-ins and reward picks wait for Wayfarer, the
+  Russian voiceover, as they do for Spoken: with it installed each holds for
+  200 ms, so Wayfarer reads the quest instead of finding the window gone. The
+  setting shows as Wait for Wayfarer (Options, Integrations) (thanks
+  Danpiel).
+- While you're here: a new switch, "Toast for a new suggestion" (Options,
+  Guide, Window, Dynamic Questing), turns off the small card that tells you
+  of a new suggestion while the guide window is hidden; the window's While
+  you're here panel still lists it. On by default.
+- An optional ground trail, in beta: sparkles on the ground ahead of you,
+  along the guide's walking route. It is off until you turn it on in Settings,
+  Ground trail (or `/polestar trail`). Look, at the top of that page, changes
+  the whole look in one click: eight to pick from (Stardust, the default, then
+  Breadcrumbs, Whisper, Ribbon, Lantern, Witcher, Fairy and Fel) and one you
+  save yourself, with sliders for fine tuning. The game does not tell an addon
+  how the camera is tilted, so while the trail is on Polestar sets the game's
+  waypoint where the route leads and reads the angle from its marker ("Use the
+  game's waypoint for the trail", on by default). That marker takes the place
+  of the game's quest marker until the trail goes off (the quest is then
+  tracked again), and quests you accept meanwhile are not tracked by the game;
+  a map pin of your own, or another addon's, is never replaced. With that
+  switch off, the trail is drawn short once you have moved the camera. Hiding
+  the guide, or all of Polestar, hides the trail too. Where it lies on the
+  ground is an estimate, and it does not know every wall (thanks DomGrieco).
+- `/polestar xp all` lists every level the XP tracker has saved, with the
+  time, kills and quests each took and their sum. Plain `/polestar xp` still
+  shows the newest five and now says how many more are saved (thanks imp).
+- Five dungeon event objectives now show their Simplified Chinese quest text.
+- Eleven more NPCs use their Simplified Chinese names in guide text and target
+  buttons.
+- Simplified Chinese: localize object names and action reminders in leveling,
+  reputation, and dungeon-set guides.
+- Simplified Chinese: show localized quest names in guide titles and reminders
+  before the client has loaded their quest data.
+- Use the Simplified Chinese client names for Corma Villard and the Khaz Modan
+  Iron gathering source.
+- Expand Simplified Chinese guide names and step text in Mount Hyjal, and
+  translate four remaining guide prompts in Wetlands, Felwood, and Enchanting.
+- Add Simplified Chinese names for Mount Hyjal guide targets and clarify where
+  to gather the seeds.
+- Simplified Chinese: show localized quest and NPC names throughout the
+  Alliance and Horde Riverglades guides.
+- Going in and out of a building, or up and down its stairs, makes the game
+  stutter less: the guide no longer weighs its places again with each step by
+  the door, only once you walk on or reach another zone (thanks sunbla).
+- Added a Zul'Farrak Mallet guide under Miscellaneous and its acquisition
+  steps to the dungeon quest pick-up guide before the entrance: loot the
+  Sacred Mallet, then use it at the Jintha'Alor altar. Characters who already
+  own the finished mallet skip the chain. (thanks pickuperast)
+
+### For guide authors
+
+- Guide format: the `way` goal and `when way` predicate let a guide ask,
+  before anything else, which way the player wants to go ("Cook what you kill"
+  or "Fish / Auction House"); the pick is kept per character and guide and can
+  be changed on that step at any time (docs/GUIDE_FORMAT.md, "Ways"). A pack
+  with it needs Polestar 0.4.5 (pack format 13).
+- `Polestar.API.IsItemNeeded(itemID)`: whether a quest in the log, or one
+  ahead in the running guide, still asks for an item, for a bag, vendor or
+  auction addon to ask before the player parts with it (docs/API.md; thanks
+  Kuret).
+- `Polestar.API.PaintBagButton(button, bag, slot, link)`: a bag addon
+  Polestar has no hook for hands its item buttons over as it fills them and
+  gets Polestar's marks on them (the quest mark, the upgrade arrow, the
+  step's glow), repainted by Polestar when they change (docs/API.md; thanks
+  Kuret).
+- Skin API: `cardLayout(frame, kind, width)` runs each time the heads-up
+  card laid its pieces out (placed, filled, repainted), for a skin and for
+  a layout: a layout that changes the window's structure can lay the card
+  out to match, and set its height. The card's pieces are documented by
+  name (thanks Kuret).
+- Skin API: a layout or a skin hears when the Journey writes its rows anew
+  (`guideJourney(journey)`) and when While you're here lays itself out
+  (`guideHere(here, width)`), also where the window itself needs no new
+  layout, and the Journey is among `Theme.GuideParts()` (`journey`, with
+  `Head`, `Dest`, `More` and `Rows` on it; capability `guideParts.journey`).
+  Along the way's rows are on its part too (`along.Rows`).
+  A layout that moves a row's pieces no longer has to reach into
+  `Polestar.UI` to keep them in place (thanks Kuret).
+
+### For contributors
+
+- Updated the stored Warrior talent tree and leveling picks to match the
+  Forever client (thanks MarceauD).
+- The quest database's memory test pre-grows Lua's string table before it
+  measures, so its read figure is the quest pack's own and no longer jumps by
+  the table's doubling when other strings are added (#3762; thanks
+  shacklef00rd, #4008).
+- Pull request tests now get travel data built from public sources, so they
+  can check travel routes before merge (thanks fitzforge).
+- The reported-problems gate's #289 seed no longer reads a fishing collect as
+  an object pick-up: a fish is caught where you fish, so the Fishing + Cooking
+  guide's Desolace and Swamp of Sorrows fish pass, and a quest item collected
+  away from its objects still fails (#4853).
+- Pathing checks: `nav eval --walls` counts drawn line segments that go
+  through a wall or onto another floor with no stair, door, lift or fall on
+  the 2.08 yd grid, and building entries through a wall (A10, A11 against a
+  baseline). `tools/lib/nav/eval/pathing.json` adds 42 walks: slopes, walks
+  between floors of inns, keeps and cities, and players' wall and entrance
+  reports. nav-e2e's floorwalk test walks the building routes with no height
+  from the game and fails when the floor Polestar tracks gets worse
+  (`floorwalk-known.json`); `judge-pr.sh` runs both (#4953).
+- Pathing checks: with the walked ground (`nav eval --walls --walked`,
+  `floorwalk.js --legs --walked`), a line through a door players use counts
+  as through that door, not through a wall: the walked ground records where
+  the minimap goes indoors and where the subzone changes (#4960).
+- Pathing checks: `nav eval --walls` reports the doors missed on the way out
+  of a building apart (`exitMisses` of `doorExits`), and the pathing corpus
+  walks out of six more buildings: the Goldshire inn, the Thunderbrew
+  Distillery's cellar, the Booty Bay inn, the Stonefire Tavern, Grommash
+  Hold and Echo Ridge Mine (#4960).
+- Walked ground: `forge record walked` counts, per 2.08 yd column of the
+  walking grid, the established players (one per person, as `forge record
+  learn` counts them) who walked it, who went in or out of a building there,
+  and who stepped to each neighbour. Its output is private and stays outside
+  the checkout. `nav eval --walked <dir>` gives each route the share of its
+  drawn line on ground 3+ players walk and the yards of its 60+ yd stretches
+  nobody walks (#4960).
+- Polestar Diagnostics (`addon/Polestar_Diagnostics`, not in the release
+  zip): a maintainer's addon that records a play session's frame times,
+  every addon's CPU and memory, garbage collection, loading screens, zones,
+  fights and flights at the cost of one OnUpdate, and `forge diag report`,
+  which puts every frame of 50 ms or more down to Polestar, another addon by
+  name or the game, with the worst of them and the events that ran (#5079).
+- Release checks in the addon tests: a build fails when addon code names an
+  event Forever closes to addons (the combat log and the other callback
+  events), calls SetRaidTarget or another function the game refuses addon
+  code, or calls one it refuses in a fight (SetPassThroughButtons, the
+  propagate and key binding functions) with no combat check before it. A
+  setting taken out of the settings window now needs its release, why, and
+  the setting that took its place in settings-controls.json: searching the
+  settings for its old name must find that setting first, and the release
+  notes must name it. Each release records its settings window there, so a
+  setting that release added is checked from then on (#5080).
+- `forge.yml` asks GitHub for one runner less per pull request: the addon's
+  Lua tests run in three jobs instead of four (`Addon tests 1/3` to `3/3`,
+  each test in exactly one), the crate's unit tests and scenes joining the
+  first instead of holding a job of their own. The wasm32 build installs
+  the prebuilt wasm-pack instead of building it from source. The required
+  checks keep their names (#5092).
+- A pull request whose only Rust change is a new or changed addon test
+  (`rust/crates/forge-addontest/tests/`) takes `forge.yml`'s new `tests`
+  lane: the addon tests' format and Clippy and the addon's Lua tests, not
+  the Rust suites, the minimum Rust version and the wasm32 build. Any other
+  Rust change beside it still runs everything.
+- A pull request whose only Rust change is an addon test
+  (`rust/crates/forge-addontest/tests/`) now takes `ci.yml`'s part lane:
+  the Node tests that read those files rather than the whole suite, with
+  forge from the cache, since forge's cache key leaves those tests out. Any
+  other Rust change beside it still takes the full lane.
+- Codex quest records carry what kind of quest each is (solo, class,
+  profession, dungeon, raid, group-elite, pvp, event, repeatable), the zone
+  the quest log files it under (`logArea`, `logZone`: Thunder Bluff's quests
+  under Thunder Bluff though their givers stand on Mulgore's map), whether
+  established players were offered it on Forever (`seen`, from
+  `data/recorded/seen.json`, `forge record learn --only seen`) and the money
+  and reputation it pays (`money`, `rep`), read through
+  `Polestar.Codex.Quest(id)`. Corrections can set a quest's `kind` and `area`.
+- CONTRIBUTING.md, "Before you start": you answer for your pull request
+  whoever wrote it (name the model and tool if an AI agent helped), a guide
+  or data fix says where its game facts come from, and issues labelled
+  `maintainer-data` are left to the maintainers.
+- A draft pull request runs the cheap checks alone: `Tests` the checks every
+  tracked file gets, `Format, lints, tests` the Rust format. Marking it ready
+  for review runs everything.
+- CI keys its forge and addon test binary caches by git's ids of `rust/`
+  and the client stub instead of hashing every file under `rust/`: the key
+  is instant, where the post-merge gates' busy runner timed out computing
+  it and failed the whole gate run.
+- `node tools/ci-lane.js --forge-commit next` names the commit whose push
+  last started `forge.yml` on `next`. Even when a pull request merged `next`
+  in before it was merged, it names the merge commit, never the pull
+  request's own commit, which no push ran on.
+- A pull request that changes a guide or a language's guide texts gets the
+  guide texts check on the release data (`Release data`, alone when no data
+  changed), so a guide edited without `forge i18n guides sync` is caught
+  before the merge instead of by the post-merge gates.
+- `forge.yml` installs both of its tools (wasm-pack and cargo-about) with the
+  same pinned `taiki-e/install-action` release, v2.90.12.
+- Pathing checks: `nav eval --reach` counts a kill, collect, explore or
+  gathering goal as "near" in its own column when a walk gets into its area on
+  connected ground but not to its point, and allows for the climb up to a
+  raised place when judging a detour. With `--baseline`, a place a walk got to
+  before (even a few yards short, or only near) that is unreachable now counts
+  as lost. The eval harness's `anchors` query finds where a step join could
+  connect a place on ground no walk reaches.
+- Pathing checks: `nav eval --reach` walks to every place the guides and the
+  Codex send players (each guide goal, flight masters, inns, trainers,
+  vendors, mailboxes, dungeon and raid ways in; with `--walked`, the buildings
+  and caves players walk into) from nearby ground players walk and from the
+  nearest flight master, and lists the places the walking maps can't reach or
+  reach only by a long way round. A walk the router "finds" by moving the goal
+  off a floor no way leads to counts as unreachable. `--baseline` fails on a
+  place reachable before and not now. `nav eval --sweep` no longer reads the
+  places a batch left unpriced at its search budget as unreachable.
+- A push to `next` runs `forge.yml`'s jobs (all but the addon tests' build)
+  on the maintainers' self-hosted runners for it (`polestar-next`), so
+  `next`'s run no longer queues behind pull requests' runs on GitHub's
+  runners. Pull requests, merge groups, `main` and tags run where they did.
+- A newer push to `next` cancels the older run of `ci.yml` and `forge.yml`:
+  a batch of merges is tested on its last commit straight away, not after
+  the run of its first commit.
+- `forge release notes`: the "By hand" install line names the `_forever_`
+  AddOns folder and every old `Polestar*` folder (the community
+  `PolestarPack_` ones can stay), as the 0.4.4 notes were corrected by hand.
+- `profession gathering build --only fishing,skinning` (and `check --only`)
+  builds just the named generated profession guides, each exactly as the
+  whole build writes it: seconds instead of the whole build's many minutes.
+  `forge i18n guides sync --only <guide path,...>` (and `check --only`)
+  writes just those guides' texts files, each as the whole sync writes it,
+  leaving `_pack.lua` and the other files alone.
+- `/polestar perf` now times and names Polestar's tooltip lines, its hooks on
+  the game's functions and its click scripts, which it used to count as time
+  "outside the handlers".
+- Forge's release builds (Linux, Windows, macOS) no longer run on every
+  merge into `next`, only on pushes to `main` and on `forge-v*` tags: on
+  `next` a macOS build waited hours for a hosted runner after each merge
+  and held up the next merges.
+- A reversed walking batch (`Path.FindMany` with `reverse`, without
+  `walkLevel`: the eval harness's `many`, the reach sweep's walks in, sim
+  walks and other addons through the API) no longer walks back up a drop.
+  It reads the edges into each entrance, at their own price. A walk from
+  Mulgore into Shen'dralas was priced 1,812 yd up the cliff instead of 5,479.
+  In game, the walks the travel planner measures already went through each
+  place's own forward search and are unchanged.
+- The skin audit (`tests/skin-audit.test.js`, `node tools/preview/audit.js`)
+  takes about a third of the time it did, with the same findings. Its runs
+  go to a pool of long-lived Lua processes that parse the addon once each,
+  instead of a fresh Lua for every look, surface and scale. The playground
+  driver works out each frame's rect once per question, where a chain of
+  `SetAllPoints` was walked once per path: the settings window's look
+  previews no longer take seconds a repaint in the playground, the previews
+  and the audit.
+- names-memory's subzone check at login measures what the subzone chunks
+  alone hold (the heap given back once Polestar.Names lets go of them), so
+  unrelated code that moves a shared table over a growth step no longer
+  moves the figure; its budget is back to 66 KiB.
+- rust/scripts/timing-budgets.sh runs only the addon tests that hold a timing
+  budget, as it lists them, where it ran every addon test, and runs its Node
+  part even when the cargo part fails, failing at the end. Two Codex lookup
+  tests now expect the full Unending Torment chain and the Deadmines escort's
+  step with Gryan's and Riell's accepts.
+- A push to a `train/` branch (a batch of merges onto `next`, tested before
+  any of it merges) runs `ci.yml` and `forge.yml` as a push to `next` does,
+  with `forge.yml`'s jobs on the self-hosted runners for `next`, but builds no
+  release and saves no cache.
+
+## 0.4.4.2 (2026-12-01)
+
+### For players
+
+- Searing Gorge (Horde): Velarok Windblade no longer asks for The Flame's
+  Casing before you have the Symbol of Ragnaros. Like the Symbol, his hand-in
+  and the rest of his chain wait for level 52; under it the guide rides on to
+  Blackrock Mountain with the quest kept (thanks PierreAnken, #4850).
+- Western & Eastern Plaguelands & Felwood (Horde): the "Go to Light's Hope
+  Chapel" arrow now ends inside the chapel instead of about 450 yards west of
+  it (thanks utricularian, #4863).
+- Some arrows on the Stormwind, Eastern Plaguelands and Mulgore maps now lead
+  to their place instead of 90 to 460 yards away: the Camping 101 trainers in
+  Stormwind (Westfall), the Stockade's gate (Wetlands), The Blightcaller
+  Uncovered at the Marris Stead (Alliance Western Plaguelands), Quartermaster
+  Miranda Breechlock's Valor Tokens (Argent Dawn) and Kodo Rock (Tauren
+  shaman's Call of Earth). Found while fixing #4863.
+- Burning Steppes (Horde): Thal'trak Proudtusk no longer asks for Krom'Grul
+  before you have Sha'ni's nose-ring. Taken from Sha'ni under level 53,
+  Krom'Grul now waits for 53 as the guide's own pick-up does, and the hand-in
+  waits until the quest is ready (thanks PierreAnken, #4924).
+- Stormwind (High Order Skyborne): the arrow no longer sends you into the
+  Wizard's Sanctum's chamber for a portal to Dalaran that isn't there; it
+  goes by flight path instead. The Skyborne Portal from Dalaran to Stormwind
+  is still used (thanks Tankid, #4933).
+- Paired profession guides (Herbalism + Alchemy, Mining + Blacksmithing,
+  Mining + Engineering, Skinning + Leatherworking): with the crafting skill
+  ahead of the gathering one, the guide no longer jumps to the gathering
+  skill's Expert trainer before you have the skill for it; it starts on the
+  gathering still to do (thanks Cip1337, #4938).
+- Target button and step key: the "Ping what they target" setting is back
+  (Settings > Questing > Buttons > Targeting). With it on, the left click and
+  the step key ping again, as before 0.4.4; the right-click always pings. If
+  you had it on before 0.4.4, turn it on again.
+- Updating from 0.4.3.1 in the middle of a profession guide no longer marks
+  the rest of it as done. If that already happened to you, open the guide and
+  choose Reset guide progress in the guide window's menu (thanks CwH).
+- Looting, selling and moving items no longer refresh the guide window again
+  and again while the quest auction buys have nothing new to show: the work
+  Polestar does on a burst of bag and quest-log updates is back to half of
+  what 0.4.4 spent.
+- Settings search: "ping" finds "Ping what they target" and the two key
+  bindings "Target and ping" and "Step button and ping", now listed under it.
+  A word that names a setting no longer also lists the settings that hold it
+  only inside a longer word, such as "shopping" for "ping".
+- Spawn markers drawn during a fight, on the minimap or the world map, no
+  longer show a blocked-action warning; right-clicks pass through them to the
+  map once the fight ends (thanks Endecs).
+- On a step that sends you to an NPC, the target button and the target list
+  name that NPC again when an Along the way objective has mobs to kill or
+  loot: once you're within the While you're here radius of the NPC, the NPC
+  comes first and the mobs after; farther away, the mobs come first (thanks
+  to a player on Discord).
+
+## 0.4.4.1 (2026-12-01)
+
+### For players
+
+- Entering some dungeons no longer shows a blocked-action warning about
+  Polestar.
+
+## 0.4.4 (2026-11-30)
+
+### For players
+
+- Heads-up card: the alert card (class quests, dungeon entrances, auction
+  house buys) can now be dragged directly with the mouse to place it freely on
+  screen (thanks Drasi).
+- Herbalism: each skill range's gathering areas lead only to herbs you can
+  already pick. A range splits where a new herb opens, so Herbalism 50-100 no
+  longer sends you to Briarthorn before 70. (thanks Gillesf31 and
+  PRDesrochers, #2892)
+- While you're here: a Mage out of Runes of Teleportation, on a route that
+  flies, sees a rune vendor in the same zone, within about two minutes' walk,
+  when the route would take the teleport once a rune is bought. A click points
+  the arrow there; you do the buying. It shows with Sell and repair reminders
+  on, and that setting's tooltip now says so (thanks dbeattie71, #3554).
+- Polestar Client's Update all says what it installed in one sentence and asks
+  to restart the game once, not once per addon (thanks Slugstur).
+- Polestar Client's update to Polestar 0.4.3 removes every addon folder 0.4.3
+  folded into another one, the Atlas skin and layout included, and never
+  touches the example skin or skins and layouts by other authors.
+- Polestar Client puts the update badge for a community guide on Community
+  Guides instead of Addons, so it shows where the update is, and the Addons
+  page's Update all says in its tooltip that it installs community guide
+  updates too (thanks Slugstur).
+- The travel planner times the walks of a character who can ride at their
+  mount's speed, so it no longer passes up a quicker way with more riding:
+  from Stormwind to Gadgetzan it now flies to Farholde Keep for the boat from
+  Powderfuse Port instead of the boat from Booty Bay (thanks cjtylr).
+- When the arrow's own path shows a walk is much longer than the planner
+  guessed, the way is planned again with its real length: from Moonglade to
+  Mourning's Rest the arrow now sends you to Faustron's flight to the Tainted
+  Foothills instead of a 24-minute walk (thanks xaring).
+- A saved tab of a guide that was renamed or taken out of Polestar no longer
+  loads the other faction's guides at every login: Polestar loads them only
+  for a tab of one of that faction's own guides. Tabs of 20 old guides open
+  the guide that replaced them, such as Stalk With The Earthmother under
+  Miscellaneous, or your leveling guide (thanks Weissrolf, #3924).
+- Class quest alerts speak up only for chains that teach a spell or ability,
+  give a mount, or are on a short hand-picked list of leveling items worth the
+  trip (the Whirlwind Axe, Rage of the Storm, the Celestial Orb, Verigan's
+  Fist, Wolfsbane). Other item chains, such as the Enchanted Gold Bloodrobe or
+  the level 60 Rhok'delar, are listed in the guide menu under your class's
+  optional class quests, each naming its reward. A chain you have started
+  stays in your guide. (thanks Darkfie1d, #3925)
+- Dustwallow Marsh & Desolace (Horde): at Shadowprey Village the guide takes
+  Drulzegar Skraghook by the flight master first, then Taiga Wisemane and
+  Aka'rai together on the way out, instead of crossing the village three times
+  (thanks EmberVixen).
+- Russian client: the dots between counts on nameplates, in the guide window's
+  notes, tooltips and chat no longer show as empty squares when the text is
+  in a font without that sign (a font you picked, or EllesmereUI's): Polestar
+  draws a dash there instead (thanks Rivolf, #4015).
+- Blackmaw Hold (Azshara): the arrow to the dungeon now leads to the cave's
+  mouth at 39,33.7 and through the cave to the portal at its far end
+  (35.0,23.5), instead of to a spot outside the cave 500 yards away. The same
+  fix puts Krol'dok Stronghold's entrance at the small cave on the hill where
+  players walk in (thanks devanpy, #4032).
+- Riverglades (Chinese): the Farmers' Mementos come from the Twilight Raiders,
+  now written as the game names them, 暮光袭击者 (thanks 804421023).
+- Spawn markers set to the current step do less work on quest-log updates
+  while you follow a guide (#4066; thanks toniles, #4099).
+- Darkshore: The Master's Glaive's last line now leads down into the crater
+  where it is done, not to the Moonstalker pelts' spot further north.
+- Winterspring & Felwood: once Winna's kitten is let go at the moonwell, the
+  arrow leads back to Winna Hazzard at Bloodvenom Post, not to the moonwell
+  (thanks Gripps).
+- Quest item button: it now offers what comes out of a box a quest gives you
+  (Seeping Corruption's empty vials, from the Box of Empty Vials), and usable
+  items a quest hands over that the game doesn't file as quest items, such as
+  the shamans' saptas and the ooze jars of A Little Slime Goes a Long Way
+  (thanks Meta, #4109).
+- The guide window's quest log notices ("N quests aren't part of your route"
+  on the step and when a guide is complete, and the finished quests no guide
+  ahead hands in) have an off switch: Settings > Guide window > Parts > Quest
+  log notices. The guide window's menu still has "Clean up quest log" and
+  "Hand in finished quests". (thanks HumiD for the idea and willsarg for the
+  switch, #4112, #4150)
+- Arrow: places where it led into a wall. Orgrimmar, the Drag: the walk to
+  Zilzibin Drumlore goes in through his door instead of straight at the wall
+  beside it (thanks gidi_, #4146). Ironforge, the Great Forge: from the door
+  of Finespindle's Leather Goods the walk goes across the shop to Gretta
+  Finespindle instead of off towards the Mystic Ward (thanks haax-wow, #4133).
+  The same goes for six more NPCs whose floors the walking maps lacked or left
+  unjoined: Karolek and Thuwd on the Drag, Nogg and Rilli Greasygob in the
+  Valley of Honor, Ol' Emma and Elling Trias in Stormwind. Feralas: the walk
+  to the Woodpaw Alphas' camp no longer rides up the rock faces of the ridge
+  south-west of Camp Mojache; it takes the south-east slope players use
+  (thanks gidi_, #4024).
+- A step the guide passed because it is not for your character (its quest
+  chain not taken, say) no longer reads "You skipped this step" with an Unskip
+  that did nothing: the step list says "Not for you:" and why, naming the
+  guide that takes the quest when it is another one, and the Guide complete
+  card lists the quest chains the guide left out this way (#4158; thanks
+  willsarg, #4217).
+- Arrow: inside Timbermaw Hold's tunnel on the way to Winterspring or
+  Moonglade, it no longer points back to the Felwood entrance; it leads on
+  through the tunnel (thanks Meta, #4186).
+- With OpenMap's map on a controller (its "OpenMap's map with the Gamepad UI"
+  option), the route line and Polestar's map pins now show on it, and the
+  controller's cursor and A work on those pins. They also stay on OpenMap's
+  map when you open it in a fight.
+- Arrow: the trip time under the arrow is calm while you walk. It counts down
+  steadily (to the second under a minute, in 5 s steps up to five minutes, 15
+  or 30 s beyond) instead of flickering and jumping with every turn or
+  re-measured path, and still changes at once for a new target or route and
+  when you mount or dismount.
+- Crafting lookups lead to trainers whose Forever lists teach the recipe,
+  rather than any trainer of the profession. Older data without recipe
+  teachers keeps the learn step without an unverified waypoint (thanks Drasi
+  and toniles, #4322).
+- Travel: after a flight away from a flight master and back again, the route
+  flies from it again. A flight from Southshore to Menethil Harbor and back
+  left Southshore out of the route, which then rode round into the Hinterlands
+  instead of flying to Aerie Peak (thanks Winnersville, #4227).
+- Ashenvale: the arrow to the Sapphires of Aku'Mai leads down the stairs into
+  the sunken ruins at the north end of the Zoram Strand and through the
+  tunnels below, instead of a straight line north over the strand. The same
+  fix holds wherever a step's way in (a cave's mouth, a building's door) was
+  reached and then left: the arrow finds a walk again instead of pointing
+  straight at the goal from wherever you are.
+- Felwood (Alliance): the Jaedenar step says to use the Empty Tainted Ooze Jar
+  on the Tainted Oozes' remains, as Jadefire Glen's does for the Cursed Oozes
+  (thanks Pokey, #4231).
+- Arrow: Hillsbrad Foothills (Horde): the Azurelode Mine step now leads to the
+  mine's south-west mouth, where players walk in, and on along the tunnel to
+  the miners, not onto the hill above them (thanks Darius, #4238).
+- Arrow: walks between Western and Eastern Plaguelands keep to the road over
+  the Thondroril River instead of going through the Terrorweb Tunnel, with its
+  crypt fiends (53-59) and the Nerubian Overseer (60, elite), where many
+  players walking through on their own have died (thanks JoffeLaiNeN, #4239).
+- With the game's gamepad interface on, Polestar's commands have a place to
+  be typed again: Run a command, in the minimap button's menu and on the
+  Gamepad page of the settings, opens a small box of Polestar's own. Type
+  `next`, `options` or `way 52 40`, with or without `/polestar` in front,
+  and press Enter; Escape, or B on the gamepad, closes it. It works with the
+  keyboard while the gamepad interface is on, and it never uses the game's
+  chat box, which is why the slash commands stay off there (thanks
+  NemesisTWarlock, #4245).
+- With the game's gamepad interface on, the game to play on a flight is
+  offered again: Tetris, which plays with the gamepad (D-pad moves, A and B
+  rotate, X drops, Y holds, Start pauses, RB closes it and gives the buttons
+  back). Freedoom Arcade and Sky Jewels still need the keyboard and mouse. The
+  Flight arcade setting no longer vanishes with the gamepad interface: a
+  search for "arcade" finds it, its list shows only the games that play
+  there, and its help says why. A saved choice of another game stays saved
+  (#4245).
+- Simplified Chinese: the Alliance Winterspring guide's note about Eridan's
+  next task names the quest Ancient Spirit, not a same-named creature, and
+  four names read from the zhCN client join the next names build (thanks
+  nepyanbin, #4253).
+- Arrow: on a "kill these as you meet them" step, the kills named under the
+  arrow leave out the mob the led item comes from ("Kill Xavaric for Flute of
+  Xavaric" no longer adds "kill Xavaric as you meet them") (thanks Hawdyha,
+  #4268).
+- Powering the Pylons in the dungeon pick-up guides (Maraudon's and others):
+  the step now has you gather four Coalesced Mana Crystals from the Unstable
+  Mana Rifts before each pylon, then use the Pile of Pylon Parts there, and
+  takes the western pylon first instead of the far one (thanks imp).
+- Library Books: a book already handed in now counts as collected, for the
+  books whose hand-in is in the guide, with no right-click needed (thanks
+  Krite for the report and willsarg, #4497).
+- Atlas: a notice whose action is too long for its place by the ×, such as the
+  bags notice's "Click again to delete it", shows it whole under the text
+  instead of cut short (thanks Shuurajou, #4314).
+- Tabs down the left side of the guide window (the Atlas layout's): a tab's
+  right-click menu says Move up and Move down, not left and right (thanks
+  Shuurajou, #4316).
+- Settings: in the game's looks (WoW Forever, Blizzard, Classic), the progress
+  bar's Thickness, Colour and Percent are off and say why: those looks draw
+  the game's own bar (thanks thirtydaysofnight, #4317).
+- While you're here: the tooltip of a quest the route doesn't do here reads "A
+  quest in your log with an objective nearby that the route doesn't do here."
+  (thanks Catalysta, #4340).
+- Felwood, Moonglade & Winterspring (Horde) and the Darkspear Trolls
+  reputation guide: A Little Luck from Harlo Wigglesworth is optional, so the
+  guide no longer waits at Harlo once you have Luck Be With You from Witch
+  Doctor Mau'ari (thanks Sekyno, #4343).
+- The arrow to the Riverglades boat leads to where the boat docks at
+  Powderfuse Port and Steamwheedle Port, not to the wharfmasters on the quay,
+  83 and 68 yards away; the one to the boat between Booty Bay and Ratchet
+  leads to its pier too (thanks Meta).
+- Arrow: walks to camps and to NPCs who walk about end on their floor, not on
+  the ground above. Searing Gorge: the Incendosaurs' camps in the tunnels
+  under the Cauldron (thanks gidi_, #4352). Blackrock Mountain: Overmaster
+  Pyron's spot inside the mountain, not the Searing Gorge surface over him
+  (thanks Yeeshak, #4259). Undercity: Harbinger Balthazad, round the Trade
+  Quarter, not the ruined throne room above it (thanks gidi_, #4363).
+- Arrow: Azshara: the walk to Archmage Xylem no longer leads up the cliffs
+  below his tower, which can't be climbed; the arrow takes you to Sanath
+  Lim-yo's teleport (thanks ScottJ, #4366). The walking maps now also go up
+  Sentinel Hill's tower to Scout Riell (Westfall), up Northshire Abbey's bell
+  tower to Brother Neals (Elwynn Forest), down into Nalpak's cave above
+  Wailing Caverns (the Barrens), and into Shadow Hold in Jaedenar (Felwood),
+  where the arrow used to stop outside or on the ground above.
+- A guide tab's tooltip, and those of its close button and New tab, open below
+  them when the window is at the top of the screen, instead of covering them
+  (thanks imp for the report and willsarg, #4496).
+- Tirisfal Glades: the arrow for Seeking Refuge leads up to Bareth Dawnstone
+  on the top floor of the Crusader's Outpost tower, not to the ground outside
+  (thanks GustavoCampos1999, #4381).
+- Dalaran: a High Order Skyborne bound for Stormwind is sent through the
+  Skyborne Portal beside the Kirin Tor camp, not overland through Southshore,
+  and from Stormwind the portal in the Wizard's Sanctum leads back (reported
+  on CurseForge, #4382).
+- Skyborne druids: following the Night Elf or Tauren start zone no longer
+  sends you to the Moonkin Stone for Body and Heart, a quest only Night Elf
+  (or Tauren) druids can take: the flight, the Cenarion Moondust and the walk
+  back for it are left out with the quest. Lookup now knows Skyborne's race
+  too, so another race's quests are no longer shown to you as available
+  (#4385).
+- "Sell before heading out" in Mount Hyjal no longer sends you to Pexmit, a
+  merchant who turns up at one of eight spots across the zone and is often not
+  there; 0.4.3's fix for this never took effect (thanks Meta).
+- Arrow: Shen'dralas: the walk to the Mana Sieve goes up to the temple's upper
+  floor, where it is, not to the floor below it (thanks Manafire Lightbound,
+  #4390). Stormwind: the hand-in guide's walk to Lady Dena Kennedy ends on her
+  level by the Keep's approach, not down by the Deeprun Tram (thanks Recep
+  Efendi, #4323).
+- Stranglethorn Vale: the hearthstone bind at Innkeeper Skindle in Booty Bay
+  and the Talk of the Town hand-in no longer send you upstairs; both are on
+  the Salty Sailor's main floor (thanks cameronmoten, #4420).
+- Dungeons window: Zul'Gurub reads level 60 like the other raids, not 60-61
+  (thanks imp, #4426).
+- Thousand Needles (Horde): the Rustmaul Dig Site step, where the Cracked
+  Silithid Carapace for Parts of the Swarm drops, shows only while you are on
+  The Swarm Grows; the carapace drops for nobody else (thanks Oscure3, #4430).
+- The Shaper's Terrace (Un'Goro Crater): the dungeon's way in is known now, on
+  the crater's northern edge, so the arrow there and the run back after a
+  death inside lead to it instead of 230 yards off (thanks JoffeLaiNeN,
+  #4432).
+- Mount Hyjal: the step for Anywhere But Here says the Veteran of the Third
+  War can be anywhere in Mourning's Rest from its western edge north-east to
+  about 25,51, not only at the arrow (thanks Meta, #4439).
+- Alcaz Prison pick-up guide (Alliance): Watch Yer Back now says to speak
+  with Sully McCleary before you hand it in, as the quest log asks (thanks
+  imp).
+- Alcaz Prison pick-up guide (Alliance): The Return of the King? says to use
+  the SI:7 Disguise Kit and relieve the Theramore Guard at the Mage Tower's
+  door (thanks imp).
+- Arrow: Azshara: the way back down from Archmage Xylem's tower is Nyrill's
+  Return Trip, not the cliffs. From the top the arrow now takes you to Nyrill,
+  who sends you down beside Sanath Lim-yo, instead of leading you down the
+  mountain's cliffs (thanks Yeeshak, #4457).
+- Stranglethorn Vale, Swamp of Sorrows, Tanaris & Feralas (Horde): Camp
+  Mojache's step says Hadoken offers Stinglasher only once Tabetha's Task is
+  out of your quest log, and to hand it in or abandon it first (thanks
+  foggel, Akuma and ArcticWildWolf).
+- Quest chains: a quest that comes after one no NPC gives (Somber News in
+  Alcaz Prison, for one) now counts as that quest's follow-up in the quest
+  database too, so doing the later quest marks the earlier one done and the
+  quest tooltips list it (thanks imp, #4492).
+- Lookup and the dungeon hand-in guides: a quest that comes after one no NPC
+  gives (one that starts inside a dungeon, from an object or an item) is
+  offered again. Alcaz Prison's hand-in guide now picks up Shaw Needs To Know
+  after Somber News, and Thrall Needs to Know, The Divination Scryer, The
+  Battle of Alterac and The Battle for Alterac are linked the same way (thanks
+  imp, #4492).
+- The underwater breath warning sounds with 10 and 4 seconds of breath left,
+  instead of once as you go under (thanks SvenSerious).
+- Guide window: clicking the name of a quest-log line that is no creature
+  (Find Mason Connery's Treasure in Alcaz Prison's hand-in guide) no longer
+  targets it as a mob to kill; the target button and its list skip such
+  lines since #4235 (thanks imp).
+- The Skinning guide's routes leave out creatures that can't be skinned, such
+  as the Hinterlands owlbeasts (thanks cjtylr for the report, #4504, and
+  willsarg for the fix, #4557).
+- Lookup: a quest reward's guide no longer stops on "collect" the reward when
+  the quest's chain was skipped; the reward waits with its quest and the
+  guide says why (thanks AbaddonAbatu).
+- Zul'Farrak pick-up guide (Horde): once you have taken Stinglasher,
+  Tabetha's Task can't be taken any more, so the guide sends you straight to
+  Tabetha for Tiara of the Deep (thanks Pooker).
+- Zul'Farrak pick-up guide (Alliance): Tabetha's Task stays on Tiara of the
+  Deep's way; the Horde's Stinglasher, which closes it, no longer made
+  Polestar take it for a Horde quest.
+- Atlas: switching Journey style from Under the window, folded to Under the
+  step or On the timeline clears the folded step header cleanly, and switching
+  back after In the foot shows the panel without requiring a pre-show
+  (see #4518).
+- While you're here: the rune vendor offer for a Mage out of Runes of
+  Teleportation now also shows on a route that rides a zeppelin, an airship or
+  a boat (the Orgrimmar to Undercity zeppelin is ten minutes), not only on a
+  route that flies.
+- Mount Hyjal: Bethra'zel's marker stands in his corner of Dae'gun, where
+  players kill him, not outside it (thanks Meta, #4540).
+- Western & Eastern Plaguelands & Felwood (Horde): A Final Blow no longer
+  waits for six Corrupted Soul Shards, which drop only while you carry a
+  Cenarion Beacon; its tip says Maybess Riverbreeze gives one on request once
+  Cleansing Felwood is done (thanks Scarylucky, #4551).
+- Text in Polestar's own fonts no longer stays blank on the first login of a
+  session until you /reload: the guide window's steps, the settings previews
+  and the look cards (Aurora's Inter, Halo's Fira Sans, Open Sans and the
+  skins' own fonts) are drawn again a frame after a font first shows, once
+  per font (#4560; thanks Schtenk).
+- Corrupted Sabers (Winterspring & Felwood, Horde): using Winna's Kitten
+  Carrier at the Jadefire moonwell ticks its row, and the arrow turns to Winna
+  Hazzard at Bloodvenom Post without a tick by hand (thanks Yeeshak).
+- Leveling guides: the hand-in of a group quest (an elite's bounty such as
+  WANTED: Scoutmaster Vargas in Riverglades) waits until the quest is done, so
+  a player who passed the group work is no longer sent to hand it in
+  unfinished; fourteen more such hand-ins in Riverglades, Azshara, Silithus,
+  the Burning Steppes and Mount Hyjal wait the same way (thanks king_iix).
+- Cozy Sleeping Bag: bound at Tarren Mill with your Hearthstone ready, you
+  hearth straight off the Stonewrought Dam instead of climbing out of the
+  river first (thanks Arche, #4602).
+- Nearby services: in Moonglade an Alliance Druid's "Flight master" is Silva
+  Fil'naveth, no longer Bunthen Plainswind, who flies only the Horde's Druids
+  (thanks Synn, #4609).
+- While you're here: a start camp's Camping 101 no longer shows at its
+  Adventurer once you know that profession's camp item (Fishing's Fish Bowl,
+  for one), since she doesn't offer it then (thanks Bagslap and
+  TheLombaxLegend, #4613, #4296).
+- The Azure Key (Rogue) and Ravenholdt Reputation: each walk back to Archmage
+  Xylem leads to Sanath Lim-yo first, who teleports you up to the tower
+  (thanks Redrett, #4632).
+- Lookup: Demon Dogs, Blood Tinged Skies and Carrion Grubbage are picked up
+  from Tirion Fordring at his house by the Thondroril River, not in Hearthglen
+  (thanks ScottJ, #4636).
+- Eastern Plaguelands (Horde): at Corin's Crossing the Cannibal Ghoul,
+  Gibbering Ghoul and Diseased Flayer rows stay until Defenders of Darrowshire
+  is done, and the step counts the town as reached at its edge, where its tip
+  sends you to fight (thanks FurkanZhlp, #4644, #4645).
+- The arrow no longer walks off a search point while you are casting a
+  channelled spell there, such as fishing at a round's spot.
+- The arrow no longer says "The last steps here aren't mapped". It shows the
+  normal target line and distance; the spot is kept in the report's debug log.
+- Atlas: in compact mode, finished goals fold into the done line, as in
+  Polestar's own layout. A click on a card's heading above the window (While
+  you're here, Along the way, Optional, Party) folds the card to its heading
+  and count; a click opens it again, and the fold is kept. The × still closes
+  a card for the step (thanks gidi_).
+- Atlas: a new "Fold finished goals" switch (Guide window > Parts > Step text,
+  offered by layouts that keep finished goals in place, off by default)
+  folds them into "✓ N done" out of compact mode too (thanks gidi_).
+- Atlas layout: the heads-up card (auction house buys, new spells, class
+  quests) moves up onto the cards above the guide window when While you're
+  here or another card shows there, instead of staying behind them with its
+  buttons covered.
+- The auction house shopping list stays behind open bags (thanks AreChen,
+  #4107).
+- Auction House: the shopping list's Search no longer leaves the game's window
+  stuck on "Searching..." when its buy view is already open on another item.
+  Polestar sends one search at a time, and only when the Auction House is
+  ready for it: meanwhile every Search reads "Wait…", and a click on one is
+  kept and goes next. A search the server turns away is tried once more, then
+  its row says "Auction House busy, try again". Polestar still never searches
+  on its own.
+- A gathering guide open in another tab no longer causes a Lua error ("attempt
+  to index field '?'") when its area changes, and no longer mixes its step
+  into the guide you are on (seen with Free mode on).
+- The bag-space shortcut asks for confirmation again if the suggested stack
+  or its vendor value changes, and refreshes its price when item information
+  arrives (thanks RikyZ90).
+- Free mode's banner with two actions ("Return to <guide>" and "Most XP a
+  minute first"), the gear offer's "Wear it" and "Not this one", and any other
+  notice with two links: with the first link on the right or the window
+  narrow, the second no longer lands on top of the first.
+- Blacksmithing guide: Derotain Mudsipper in Gadgetzan hands out his Imperial
+  Plate plans from Blacksmithing 240, not 265, so the guide takes the belt and
+  bracers plans on one visit at 240 and levels on them to 265. Blacksmithing
+  225-300 now asks for about 1,150 Thorium Bars and 150 Mithril Bars with the
+  Radiant plans from the Auction House (about 2,000 Thorium Bars with
+  Derotain's boots plans instead), where it asked for up to 2,200 Thorium Bars
+  and 850 Mithril Bars, and it no longer needs Magnus Frostwake's plans.
+- The quest room's "Hand in your finished quests" guide now includes every
+  finished quest in your log. The list shows which ones your route keeps for a
+  later guide. The guide loads when opened from the quest room or guide menu.
+  The menu entry is greyed out when none are ready. Quests at the same ender
+  share a stop, plain deliveries are included, and the order accounts for
+  estimated travel time. Known destinations keep their waypoints without a
+  travel estimate; unknown locations are named (thanks Swatto, #2486).
+- Cozy Sleeping Bag (Horde): the dam step now warns that Mountaineers (level
+  30) guard both ends of the Dun Algaz pass and stand along the top of the
+  Stonewrought Dam, and that most Horde players below level 27 died to them
+  there.
+- German (deDE): translate 164 leftover English guide names (labels,
+  reputation and Dun Morogh prose) that were still English into the client's
+  German names.
+- German (deDE): 143 remaining guide texts in six profession
+  guides, covering Leatherworking, Cooking, Enchanting, Tailoring, First Aid
+  and Mining.
+- deDE: 490 neue Guide-Texte übersetzt (0 leere Einträge in den betroffenen
+  Dateien).
+- German (deDE): 392 remaining guide texts in 28 zone, dungeon, reputation and
+  profession guides, including Shendralas' Pylons, Timbermaw Hold, the Eastern
+  Plaguelands, Alchemy, Blacksmithing, Engineering and Herbalism.
+- Fight stutter: background tabs, while-you're-here scans and the map layer's
+  pin updates wait during combat and catch up when combat ends (thanks
+  ESp3cter, #3068).
+- Enchanting: the "Disenchant green items until 20" step finds the green
+  weapons and armour in your bags that you can disenchant (never what you
+  wear, a quest's item, or one the gear advice calls an upgrade), shows how
+  many and the first few, and picks "Disenchant greens you have" when there
+  are any. The quest item button and the step key disenchant the first one
+  with a click, and move on to the next after each one.
+- Tooltips: an uncommon (green) or rare (blue) weapon or armour tells a
+  character with Enchanting what disenchanting it gives, "Disenchants into:
+  1–2 Strange Dust (or 1–2 Lesser Magic Essence)": the likeliest result with
+  its count, and the next one when it comes up often. Armour gives mostly
+  dust, weapons mostly essence, rare items a shard. Characters without
+  Enchanting see no line, nor do items that can't be disenchanted.
+- Arrow (Horde): walks between the north and the south of the Eastern
+  Kingdoms (into the Badlands from the Wetlands, between Tirisfal and Kargath
+  or Stonard, from the Searing Gorge into the Hinterlands) keep to the road
+  through the Dun Algaz pass instead of a walk round the coast past Stormwind
+  up to three times as long. The arrow still names Dun Algaz as a hostile
+  town on the way, and still takes you round Thelsamar.
+- Dungeon pages: the paladin's Aeonas quests (Scarlet Monastery), the
+  rogue's The Talisman of Kazdor (Zul'Farrak) and the Horde paladin's
+  Collection of Goods (Stratholme) are listed with their dungeons, so the
+  pick-up and hand-in guides take them for those classes.
+- Dungeon guides: Gnomeregan's pick-up guide for the Alliance has Gnogaine's
+  phial filled on the Irradiated Invaders at the door and handed in to Ozzie
+  Togglevolt before the way in, so The Only Cure is More Green Glow is taken
+  in time for the same run instead of needing a second one.
+- A dungeon's hand-in guide now keeps going with the quests that a follow-up
+  it hands in opens, where it used to stop after one: Ragefire Chasm's quest
+  back from Neeru Fireblade to Thrall, the Ruins of Lordaeron's Unending
+  Torment, Krol'dok's Curios of Curiosity, and The Royal Rescue at Thrall
+  after Blackrock Depths, which says it needs another run.
+- A dungeon's hand-in guide no longer sends you far out of the way to hand in
+  a quest it picked up for you: when that turn-in would add more than about
+  five minutes (counting your Hearthstone when it is bound there), the guide
+  only picks the quest up and says where it goes and what comes next (under
+  “Eitrigg's Wisdom”: "Hand it in to Thrall, Orgrimmar. Next run: Head of Rend
+  Blackhand in Blackrock Spire.").
+- Dungeon hand-in guides: when a turn-in offers a quest that is done inside a
+  dungeon, the stop now asks what to do with that chain instead of just
+  telling you to pick it up. "Pick it up for my next run" shows the accept
+  (with what it gives: "+2 quests, about 9k XP"). "I'm done with this
+  dungeon" leaves the chain out and the guide moves on; "Unskip it" brings it
+  back. The quest's note now reads "Next run: Emperor Dagran Thaurissan in
+  Blackrock Depths.", and chains of three runs or more say which run this is
+  ("Run 2 of 3").
+- A quest the hand-in guide picks up after a dungeon run that needs another
+  run now says so on its accept, with what is inside and where: "Emperor
+  Dagran Thaurissan: inside Blackrock Depths." for The Fate of the Kingdom,
+  "Heart of Zeal: inside Scarlet Monastery." for Hearts of Zeal after
+  Razorfen Kraul.
+- A dungeon's hand-in guide now leads the work a quest still needs out in
+  the world before its turn-in, near the dungeon first: after Maraudon,
+  Shadowshard Fragments and Vyletongue Corruption get a step each before
+  they are handed in, where they only said "Not finished yet". A quest that
+  still needs something from inside says what: "Gem of the Fourth Khan, Gem
+  of the Fifth Khan: inside Maraudon." (thanks Corey)
+- A dungeon's hand-in guide now says what an unfinished quest still needs,
+  by name and count, where it only said "Not finished yet": "The Love
+  Potion. Still to do: 4 Gromsblood, …".
+- Dungeon guides: Maraudon's pick-up guide asks you to accept Legends of
+  Maraudon once, in the steps toward the Scepter of Celebras' portal, not
+  also at Cavindra before them.
+- The Dungeons list cards and the dungeon page's header now show the dungeon's
+  own loading screen, the picture the game shows on the way in, read from your
+  game client and cropped around what it shows. A dungeon on a continent's own
+  loading screen, such as the Searing Basin or Caverns of Time, keeps its
+  zone's map art. The Map tab stays the map, with the entrance and the quest
+  givers.
+- Dungeon guides: when the pick-up guide hands a quest in to the NPC who gives
+  the next one, the turn-in and the next quest are now on the same step.
+  Before, taking the next quest was a step of its own at the same NPC
+  (Maraudon: Word of the Woods handed in to Woodwyrd, then his Rot and
+  Regret).
+- Dungeon guides: a step in a dungeon's outer caves or mine (Maraudon's caves,
+  Techbot outside Gnomeregan, the Deadmines' mine) no longer says "Kalimdor"
+  or "Eastern Kingdoms" under its name. It says "Maraudon, outside the
+  instance".
+- Dungeon guides: a quest given or handed in inside a dungeon gets its work
+  out in the world as a step too, once it is in your log (The Love Potion's
+  silver and Golakka Crater water for Blackrock Depths, Vorrel's Revenge,
+  Dire Maul's Libram of Rapidity, Blackrock Spire's Seal of Ascension). An
+  item a craft or a vendor also gives, such as Bolt of Runecloth, no longer
+  sends you to farm a mob that drops it rarely.
+- Dungeon guides: The Pariah's Instructions sends you to the Nameless
+  Prophet for the Amulet of Spirits first, then to each Khan's spirit to use
+  it on, and its step says the fourth and fifth gems come from inside
+  Maraudon and how to join them. Vyletongue Corruption's step at the orange
+  pool says to use the Coated Cerulean Vial there and that the vines are
+  inside; Data Rescue says which punch card terminal is outside Gnomeregan;
+  The Love Potion says where Nagmara's Vial is filled, and Seal of Ascension
+  how the seal is forged at Emberstrife.
+- Dungeon guides: the work a dungeon's quests need out in the world comes
+  before the way in, as steps of the pick-up guide with the usual goal rows:
+  The Pariah's Instructions' three Khans' gems in Maraudon's outer caves,
+  kills and collections a quest asks for outside the instance, and the chain
+  quests that open a dungeon quest (#4379). Work far from the entrance's zone
+  is optional.
+- Dungeon guides: the window shows the step you are on as the leveling view
+  does (accept, kill 0/8, collect, turn in), between your group and the quests
+  to pick up; each quest to pick up is a goal row with its tick box, ticked
+  once it is in your log, and a click points the arrow at its giver. A quest
+  still behind a prerequisite says so ("After “Rear Guard Patrol” · Chain: 1
+  of 2"). Guide me to the entrance appears once nothing is left to do before
+  the door.
+- Dungeon Set 2 guides: Anthion's Parting Words and Saving the Best for Last
+  are tracked for every class on both sides, where some classes had only a
+  note before (the Alliance Warlock and Shaman, the Horde Paladin, and the
+  last quest of eight more class and side pairs). The quest data now names
+  Forever's rewards for both quests, a choice of each spec's set or the
+  class's new pieces, instead of the old fixed pieces.
+- New Class guides for the Dungeon Set 2 (Tier 0.5) chain, one for every class
+  on both sides, from An Earnest Proposition to Saving the Best for Last: what
+  to buy before you start, where each sample, ghost and component drops, which
+  dungeon and boss each part needs, the 45-minute Baron run, the summons, the
+  costs, and the Argent Dawn reputation the Hallowed Brazier asks for. The
+  dungeon and elite parts ask first, so a solo player can stop before them.
+  They are listed under your class's optional class quests (thanks Swiftfyre
+  for the idea).
+- The Dungeon Set 2 class guides show the set's eight pieces in the guide
+  menu, with their icons and the game's tooltips, instead of a line of words.
+  Where the hand-ins let you pick the cut for your spec, each slot is a row of
+  the cuts you choose between; Library Books shows its three rewards the same
+  way. A guide's details now scroll when its reward list is long, instead of
+  running under the Load guide button.
+- Dungeon guides: Blackrock Spire's pick-up guide for the Horde hands in
+  Blood and Thunder at Warlord Goretooth and takes Warlord's Command there,
+  before the way in, so its kills are done in the same run; the hand-in trip
+  no longer sends you back into the Spire for it.
+- Spanish (Spain): the remaining First Aid guide tips now read in Spanish,
+  including both factions’ Triage missions (thanks toniles, #4097).
+- On a Mexican Spanish client, 915 quests, NPCs and objects that Polestar
+  showed in English read in Spanish, with the names the game client itself
+  shows players, and 78 names that differed from the client's are corrected,
+  such as Stormwind City Guard (Guardia de la ciudad de Ventormenta) (thanks
+  kinyenzm, #3459).
+- On a Mexican Spanish client, 1,603 more NPCs that Polestar showed in English
+  read in Spanish, with the names the game client itself shows players (thanks
+  kinyenzm, #4675).
+- Latin American Spanish: 75 guide texts that were still in English outside
+  the profession guides now read in Spanish: the Timbermaw Hold reputation
+  guide, the Horde 50-60 guides, the riding steps at 40 in Stranglethorn,
+  Shen'dralar, Mount Hyjal and a few single lines elsewhere (thanks
+  kinyenzm).
+- New Fishing + Cooking 1-300 guide under Professions: each fishing band
+  catches the fish its cooking takes next, so neither skill waits on the
+  other. Every band walks a round of the spots where players catch those fish,
+  leaving out spots near monsters above your level or the other faction's
+  towns, with the recipes and lures to buy on the way, both Expert books, and
+  Nat Pagle and Clamlette Surprise for Artisan. The Fishing and Cooking guides
+  stay as they are.
+- Fishing + Cooking is built like the other paired guides: each cooking
+  stretch starts with a fishing step for the fish it still needs ("Fish 20 Raw
+  Bristle Whisker Catfish, Fishing 117 to 150"), whose farm spot is the one
+  nearby water that gets you them soonest, walked stand by stand. Waters by
+  the other faction's guards, by elites or by creatures above your level are
+  left out, and a water where players often died counts as slower. In a paired
+  guide the materials it gathers itself are gathered by default; Mix still
+  lets you buy them.
+- Fishing and Fishing + Cooking list waters the way the other gathering guides
+  list areas: every lake, river and coast your skill and level are ready for,
+  nearest first, and the one you stand in first with "you're here". A water is
+  offered only from the skill where no fish get away there (counting the lure
+  the guide has you put on the pole), and only where no creature two or more
+  levels above you is near; Nat Pagle's four fish lead to the waters where
+  each one bites.
+- Rivers and lakes the map draws no outline for, such as the Falfarren River
+  in Ashenvale, are waters of their own: standing on one shows "you're here"
+  and the arrow rests there. A shore is called "near" a place only when that
+  place is within reach.
+- The arrow leads to a spot on the bank where you can fish, never the middle
+  of a lake or a point inland: the nearest one you can reach soonest, by boat
+  or flight too. "You're here" means standing at the water's edge, within
+  casting range, wherever you are on the map. Pools far out at sea that no
+  bank reaches are no longer offered.
+- A lure goes on the pole once you are at the water, not before the trip: the
+  fishing step shows "Use Nightcrawlers" (or the step's lure) only while you
+  stand at one of its waters with no lure on the pole, and again when the lure
+  runs out. Buying the lures stays a step in town.
+- After a flight somewhere and back, the route flies from where you started
+  again. It no longer leaves out the flight master you flew to and rides the
+  long way instead, as it did from Freewind Post to Un'Goro Crater after a
+  flight to Gadgetzan and back (#4651).
+- A new character made with the name of one you deleted no longer starts out
+  knowing the old character's flight paths, so the route no longer flies it
+  from flight masters it never met (#4647). Polestar now keeps its record of
+  each character's flight paths with that character alone.
+- Profession data: ten skill-300 enchantments Forever teaches with formulas of
+  its own (Enchant Gloves - Holy Power, Enchant Cloak - Agility and the
+  others) and Major Discolored Healing Potion are no longer left out as Season
+  of Discovery recipes.
+- Free mode: a new order, Balanced, now the default. It weighs the XP a quest
+  pays against the walk and the work left, and goes first where several of
+  your quests share the place or the mobs, to a quest you've already started,
+  and to an NPC who takes two or more of your finished quests; it stays with
+  your quest while you walk instead of jumping to whichever is a few yards
+  nearer. The step says why the arrow chose its quest ("3 of your quests here
+  · started · hand-in on the way"). Nearest first and Most XP a minute first
+  are still in Settings, the Free mode page, the window's menu and `/polestar
+  free nearest` or `xp`; `/polestar free balanced` goes back. The work a quest
+  takes is now counted from how long kills and drops take players at your
+  level.
+- Free mode plans again with far less work when your quest log changes: a
+  plan that changes nothing leaves the guide as it is, and one that does swaps
+  it in its tab in one go, so the short freeze after a hand-in or a finished
+  objective is gone or halved.
+- Free mode has its own place in the main window, right under Guides, with
+  three pages in its sidebar, the same whether it's on or off. Main page is
+  where you turn it on and off: your own quests drawn as a constellation (the
+  Polestar star leads a dotted path through a star for each of the first three
+  quests in Free mode's order, each named with why it comes there) over one
+  big "Activate Free mode"; while it's on, the same page says "Free mode is on
+  · following N quests" over one "Turn off Free mode", with the guide it takes
+  you back to written under it. Your quests lists every quest in the order
+  Free mode takes them (or would take them, while it's off), the quest the
+  arrow leads to now marked, each with why it's there, its progress, the walk,
+  its XP and zone; finished quests stand under the NPC who takes them. Which
+  quest first and "Hand in finished quests (N)" (how long the trip takes, and
+  the shortest route) are there too. Hover a quest (or focus it with a
+  gamepad) for the game's quest tooltip with where, why and its objectives.
+  Quests you leave out fold away under Left out with Bring back; leave out a
+  whole zone or the group quests in one go. About Free mode shows how it works
+  in four drawn steps, when to use it and how to get back to your guide.
+  Turning it off always takes you back to your leveling guide, never the
+  hand-in route. Your choices stay with the character. While Free mode is on,
+  click a quest's pin or objective area on the world map to make it Free
+  mode's first quest, and again to unpin it. Free mode's icon is a running
+  figure, on its menu item, its tab and its settings; Settings' Free mode
+  button opens its Main page.
+- In Free mode the guide window says so once, when it starts ("You're in Free
+  mode: your own quests, planned for you."), and the step shows why its quest
+  comes first in one line under the header. The window's menu has "Turn on
+  Free mode" and, while it's on, "Turn off Free mode" (naming the guide it
+  takes you back to) and the order.
+- Import moved into Settings, Community guides, and the guide menu's Community
+  guides list ends with "+ Import a guide". The Import page in the main
+  window is gone; `/polestar import` opens the new place.
+- Free mode: Polestar without a guide. Pick up your own quests and Free mode
+  lists them in a tab of its own, each with its objectives and counts, where
+  it's handed in and the XP it pays; the arrow leads to the nearest one, then
+  the next once it's done. Choose "Most XP a minute first" instead, pin a
+  quest to the top or leave one out with a right-click on its line. With
+  nothing near, it points you to the zone with the most quests for your level.
+  While you're here, the target button and auto hand-in work as on any guide,
+  and turning it off takes you back to the guide you came from. Turn it on
+  from the guide window's menu, its page in the main window or
+  `/polestar free`; a short rising sound plays as it turns on and a softer one
+  as it turns off.
+  Based on ideas and tests from AreChen's prototype (#4104).
+- Herbalism, Mining and Skinning: every gathering step now lists the areas to
+  roam for your level, best first: the subzone (or the open ground near one),
+  about how many veins, herbs or beasts it holds (with the beasts' levels),
+  the level it is safe from and how far away it is, each with a Guide me.
+  Areas come from where the game server puts its nodes; an area is offered
+  only once it is safe at your level (no creature in it more than a level
+  above you, no elites on the way between its nodes, away from the other
+  faction's towns), never across zones well above you unless you know a
+  flight there, never another continent's starting area, and a starting
+  area's own only while you are new.
+  The arrow leads into the area the fastest way (walking to its edge, or a
+  flight or boat landing in it) and rests once you are in its subzone,
+  wearing the profession's mark and saying what to look for. When an area has
+  given nothing for a while, the window offers the next one. Your pick is
+  remembered. The herb, ore and leather steps of the crafting and paired
+  guides use the same areas. Night Elves mine Teldrassil's Amber from the
+  start.
+- Mining, Herbalism, Skinning and Fishing guides now give one clear action per
+  step: learn the profession, buy the tool, turn on tracking, each trainer
+  rank when it is due, and each stretch of gathering with where to go and the
+  skill that finishes it. Mining smelts where smelting raises the skill, with
+  the forge pinned; Fishing walks you through the pole, lures, the Expert book
+  and Nat Pagle's quest.
+- New Lockpicking guide for Rogues (1-300), with the character level each
+  stretch needs.
+- New Camping guide: the campfire, your profession's camp item and an hour of
+  Camp Benefits.
+- The Supply Factions reputation guide is rebuilt the same way: one crate, the
+  Shipping Label, writs one customer at a time, and each standing's reward.
+- Skinning: every skill range offers areas in more zones, for every race, from
+  the starting areas on: Durotar's Razor Hill and Razormane Grounds, Mulgore's
+  Thunderhorn Water Well and Golden Plains, Tirisfal's Brill and Brightwater
+  Lake, Elwynn's Tower of Azora and Jerod's Landing, Darkshore, Silverpine,
+  the Barrens and on. The beast lists gained the Barrens giraffes and hyenas,
+  Darkshore's striders, Duskwood's worgen, Ashenvale's bucks, the Dustwallow
+  and Tanaris turtles, hyenas and basilisks, and other creatures the game lets
+  you skin. The leather the crafting guides send you for is skinned only from
+  creatures that can be skinned, never from another creature that shares a
+  skinnable one's name (thanks willsarg).
+- Gnomeregan's pick-up guide (Dungeons window) now gets Horde players of level
+  20 and up the Goblin Transponder before the trip: Sovik in Orgrimmar's
+  Valley of Honor, then Scooty in Booty Bay. The steps say they unlock the
+  teleport and about how much time it saves, and the arrow then takes Scooty's
+  pad to Gnomeregan instead of the long way round (thanks to the players who
+  pointed it out on Discord).
+- Group quests: "Do it with a group" is no longer final. At that quest's step
+  the guide window offers "No group? Skip it", which skips it with the usual
+  Undo; close the notice to keep it away for that quest this session (thanks
+  FurkanZhlp, #3885).
+- Guide window: a profession guide shows your skill where the XP line was
+  ("Tailoring 87 / 150 · next stretch to 100 · step 29 needs level 35"), and
+  leaves out the leveling parts: no route pace, no finished quests to hand in,
+  no Still to do or While you're here quest rows. Its ⋯ menu starts with the
+  nearest trainer for that profession, without Free mode or the quest log
+  clean-up.
+- Get it steps: a farm that would take more than an hour no longer reads
+  "1652 kills, 661 min"; it says most of it drops as you level and offers the
+  Auction House.
+- Atlas: an optional goal's Skip no longer sits on top of its count
+  ("Skip3/10"); it stands left of the count column.
+- With routing handed to Shortest Path Forever, a "Fly to" step to a flight
+  path you haven't learned yet now reads "Go to" and leads there, as it
+  already did with Polestar's own arrow. Before, "Fly to Nethergarde Keep"
+  sent you to Morgan's Vigil's flight master. (thanks Bang)
+- Guide window: choose which actions sit in the header and which in the guide
+  menu. Lookup, Nearby services, Report, All steps and Skip each have a
+  switch, and Settings, Quick settings, Hand in finished quests and Choose
+  guide can now be moved up to the header too (Settings > Guide window > Parts
+  > Bars).
+- A new paired guide, Herbalism + Mining 1-300, levels the two gathering
+  professions on one route, for both factions. Each step names the veins and
+  the herbs to gather, with both skills counted on its row, and offers the
+  places that hold both for your level, best first: the arrow takes you there
+  and rests inside, and the map and minimap mark both kinds' spawns. Both
+  trainers' ranks come on one visit at 50, 125 and 200.
+- Dynamic Questing can now point out dungeon quests as you pass their givers
+  (Settings > Guide > Dynamic Questing > Dungeon quests you pass, off by
+  default). It offers a dungeon's quest, or the first quest of its chain, that
+  you can take now, for a dungeon up to 10 levels ahead, while your quest log
+  has 5 free slots. The line says which dungeon it is for.
+- Map pins: a new "Hide the pins with the guide" switch takes the guide's pins
+  and route lines off the world map and the minimap while the guide window is
+  hidden, as "Hide the arrow with the guide" does for the arrow (thanks imp).
+- The Horde 50-60 guides name the items quests hand you and how to use them
+  (Treasure Trowel 3000, Seals of the Sin'dorei for Magus Rimtori, Barrel of
+  Plagueland Termites, Purified Moonwell Water, Torwa's Pouch, the Evergreen
+  Pouch, the two halves of the Good Luck Charm), and put Jes'rimon in The
+  Drag, Islen south of Ratchet, Andron Gant by the Apothecarium, Bauhaus in
+  the Trade Quarter, Ortell south-east of Cenarion Hold, the Twilight Texts
+  with the cultists and Rakaiah inside Shadow Hold (thanks FurkanZhlp, #3884).
+- Characters shows in the hub's side bar on every skin: on the shorter skins
+  (Halo, Hearth, WoW Forever, Blizzard, Classic) the sections share the room
+  instead of the last one dropping off.
+- Dungeon guides: a dungeon's pick-up guide now shows the dungeon itself: its
+  picture and name, then the step's own quests and, as its last step, the way
+  in. It repeats nothing the Dungeons page and the step list already show: no
+  level range, group, list of the run's quests or separate way-in card. A key
+  or attunement you still lack is a step of its own before the way in, the way
+  in says how many instances you have entered this hour once you are at four
+  of five, and only a character under the dungeon's floor gets one line more,
+  "Level 15: come back at 18".
+- Dungeon guides: when you have skipped a quest of the dungeon, or the start
+  of its chain, the pick-up guide leaves it out and the window now says so: "2
+  of this dungeon's quests are left out because you skipped them" with Review,
+  which lists each one with Unskip it to bring it back (thanks AbaddonAbatu).
+- Dungeon tracker: inside a dungeon or raid where you hold its quests, a small
+  tracker lists what is left for them with live counts and "Loot <item> from
+  <boss>" when a boss drops something your quest needs or an item that starts
+  a quest. It is only there when something in the dungeon is for a quest. It
+  shows even while the guide window hides in dungeons, docks into the guide
+  window when you open it there, and puts a quest's item on the quest item
+  button. Options > Trackers > Dungeon tracker.
+- Dungeon guides: each step shows only the quests of its stop, as the leveling
+  view does; the step list (the numbered button at the top) holds every
+  pick-up step. Quest givers who stand together (the same spot, or within 60
+  yards) are one step.
+- Dungeon guides: the guide window's general row of finished quests ("4 quests
+  ready to hand in") is not shown on a dungeon's pick-up or hand-in guide: its
+  quests are the run's own, and the Quest room lists every finished quest in
+  your log.
+- Lookup marks quests no player's recording or report has shown on Forever yet
+  with "Not seen on Forever yet": the Duskwood, Hinterlands and Feralas
+  Nightmare Incursion missions and Fight the Nightmare Incursions. The mark
+  goes once a recording shows the quest. Their kill and gather counts and
+  rescue lines are filled in too.
+- Quest guides: an item you make from another one the quest needs now leads
+  where that one comes from, so The God Hakkar's Filled Egg of Hakkar points
+  to the Sunken Temple instead of the quest giver (thanks imp).
+- Profession guides: a material's tooltip shows how many you have of what the
+  guide still needs, per skill range ("12 / 40 for Tailoring 75-100"), under
+  "Used in guides:". The counts take in your bags, bank, mail and purchases on
+  their way, and your other characters when you count them.
+- Supply Factions: when you hold the Heavy Quiver writ without the quiver, the
+  guide now sends you to buy one from the nearest vendor that sells it
+  (Stormwind, Ironforge or the Undercity) before the hand-in.
+- Mother's Milk: after Blackrock Spire, the hand-in guide now takes you to
+  Ragged John first, while Mother Smolderweb's poison is still on you, and
+  says so. It used to send you to Kargath first and only said "Not finished
+  yet".
+- Nearby's nearest mailbox and the map's mailbox pins now know about the
+  mailboxes Forever added, about ninety of them (Rog'mar in the Riverglades,
+  the Dalaran and Zephras Isle ones, extra ones in the capitals). The data
+  build left them out; the release's data rebuild brings them in (thanks
+  Delphaeus, #4567).
+- Nearby services has a Riding trainer entry that points the arrow at your
+  race's trainer. It also works with `/polestar near riding` (thanks RikyZ90).
+- The leveling routes (the Horde and Alliance routes and the starting zones)
+  no longer show the Group tag in the guide list or on the details card.
+  Dungeon guides, class quests and the other categories keep it.
+- On the steps that got rows for their items, the step notes no longer repeat
+  the instructions: they say where things are and what to watch out for, and
+  the rows say what to do.
+- Hand-ins no longer get a map pin (on the world map, OpenMap's map or the
+  minimap), for every guide: the game already marks a finished quest's NPC
+  with its "?". The arrow still leads to a hand-in.
+- Gathering guides show where your step's nodes spawn: while a Mining,
+  Herbalism, Fishing or Skinning guide is open (in front or in a tab behind),
+  every known spawn of the ore veins, herbs, fishing pools or beasts its
+  current step needs shows on zone maps as their own icons, and on the minimap
+  as thin rings the game's tracking shows through where one is up. Only that
+  step's kinds (a Copper step shows no Tin), never on continent or world maps.
+  A crafting guide's material shows its spawns while you gather it, not while
+  you buy it. A line under the step's areas says which spawns show and turns
+  them off or on ("Show node spawns for my gathering guides" in Settings >
+  Map pins). The spawn points now come from more sources, so areas count more
+  of their nodes; the areas no longer shade the map.
+- In a gathering area, the arrow rests as soon as the game says you are in its
+  subzone (no more pointing at a spot while you stand in Red Cloud Mesa).
+- On the way to a gathering area the arrow and the journey say what you will
+  do there in the step's own words ("Mine Copper Veins in Red Cloud Mesa"),
+  and the journey's last walk names the place, not the goal again. Inside it
+  the arrow says what to roam for ("Roam Red Cloud Mesa for Copper Veins"),
+  once. Skinning areas name their beasts; an area with one node says "1 vein".
+- The quests that "aren't part of your route" can leave dungeon quests out:
+  turn off Guide window > Parts > Quest log notices > Count dungeon quests,
+  and a dungeon's quest, or one that leads to it (the quests with the dungeon
+  mark), is no longer counted in that line, on the guide's end card or in its
+  list. They stay in your log for a later run (thanks imp).
+- Atlas look: the Party card above the guide window stays closed once you
+  close it, instead of coming back on every step. It returns only when someone
+  joins or leaves your group, or when the line gains something to act on:
+  you're waiting on a member, or a member is ahead, behind or on another
+  guide. "With Ana" and "Everyone's ready" never bring it back (thanks Mr
+  Xul).
+- While the party window is open, the guide window no longer repeats who is
+  where in a Party line, in any look: the window already shows it. The line
+  stays only while the group waits on someone, with "Go on without them".
+- The "Polestar is paused" notice shows the clean Polestar star instead of a
+  scaled-down tile, and Pause in the guide window's menu and the minimap
+  button's menu has its own pause icon (two bars) instead of the dungeon arch.
+- Smoother play: switching guide tabs no longer rebuilds every open route's
+  quest list (a switch takes about half the time it did), the guide window and
+  the guide menu each draw once per switch instead of twice, the arrow stops
+  searching the same walk again every two seconds while you stand still off
+  its path, and the walking router keeps each frame's share closer to its
+  budget. The game's addon profiler now counts the walking router's work to
+  Polestar_Nav instead of whichever Polestar part (or skin) first asked for a
+  walk. `/polestar perf` names the scripts it used to list as "timer ?" and
+  says when a slow frame grew Lua memory.
+- Flights no longer cause short freezes as you cross zones; switching between
+  dungeon pick-up tabs is quicker.
+- Smoother frames on the way to a far target: when the arrow prices the
+  other ways in (flight masters, lifts, the inn), a place whose walk is
+  already longer than yours is no longer walked out to its end, and opening a
+  guide in a new tab from the guide menu no longer redraws the menu as it
+  closes. The walking maps a search read now stay ready for five minutes
+  instead of one, so crafting between trainers or stopping between gathering
+  rounds no longer reads them again each time (a few MB more held meanwhile,
+  given back after). Same routes as before.
+- Target button, target list and step key: a right-click now targets and pings
+  for your group (the left click only targets), and the new key bindings
+  "Target and ping" and "Step button and ping" do the same from the
+  keyboard. It works in a fight too. It replaces the "Ping what they target"
+  setting, which is gone (thanks uNBEx for the idea).
+- Pressing the game's ping key no longer makes Polestar "blocked from an
+  action only available to the Blizzard UI": its secure buttons now answer
+  the left and the right mouse button only, so the ping key on another mouse
+  button no longer fires them or the code behind them (thanks Dizzm, #4252).
+- The target button, the step key and the target list no longer draw
+  "Polestar has been blocked from an action only available to the Blizzard UI:
+  SetRaidTarget()" on a click: Polestar no longer puts a raid icon back itself
+  after a press (the game refused that call even when you were not in a
+  fight). The icon comes from the button's own secure macro, as before; when
+  the press finds none of its names in a fight, the icon it puts on the target
+  you already had stays (thanks Drasi, #4449).
+- Click the round Polestar icon in the quest details header to open the same
+  actions available when right-clicking a quest in the quest list
+  (#2878, thanks JohnCBurden).
+- Settings: in the guide window's preview the Journey answers the pointer
+  like the window's other parts: it is outlined, names Journey style and a
+  click opens that row, and the Journey style and Show the journey rows
+  light it.
+- Profession guides: gathering areas never again ask level 2 in zones of level
+  15-55 (the Barrens, the Hinterlands, Riverglades, Stonetalon), and an area's
+  level counts every spawn the map shows inside it: one with a spawn by an
+  elite or the other faction's town is drawn smaller or left out. Gathered
+  materials are counted so that 9 players in 10 have enough; Blacksmithing
+  and Tailoring 265-300 have a way through without an Auction House pattern;
+  faster recipes in Alchemy, Blacksmithing, Enchanting and Leatherworking
+  (Blacksmithing 1-300 in about 380 crafts instead of 510); one trainer per
+  bracket instead of hops between cities; the right lures and water for
+  Fishing + Cooking; and safety notes for the Expert books sold in
+  higher-level zones.
+- Profession guides: bolts, powders and other parts a later stretch needs are
+  made while they still give points, so they count twice. Tailoring 75-150
+  now asks for 57 Wool Cloth instead of 654 (Bolt of Silk Cloth carries
+  100-120, Azure Silk Hood 120-135), and each Get it step starts with what the
+  materials are for: "57 Wool Cloth for Tailoring 75-150: 40 Woolen Capes".
+- Profession guides: every material the crafting guides need has a Get it
+  step: how many the skill range needs and for what, the farm the arrow picks
+  for your level (mobs at or below it first, then the most per minute and the
+  nearest, picked again as you level), the kills and minutes it takes, a
+  second choice, and the Auction House as the last line. Cloth now has real
+  farms instead of only counting what you loot, and smelted bars point at
+  their ore's veins.
+- Profession guides no longer ask how to get their materials up front: the
+  "How do you want to get them?" card, the Materials window
+  (`/polestar materials`), the guide window's Gather materials, Buy materials
+  and Mix menu rows, and the Options default are gone. Each Get it step
+  already offers its ways ("Pick one way"), so you pick there, per material,
+  and the guide remembers it. Until you pick, a material you can gather at
+  your level and with your professions is gathered and the rest is bought,
+  as Mix did. Your earlier picks for single materials are kept; a whole-guide
+  Gather all or Buy all goes back to that automatic way.
+- Five paired profession guides level two professions together, 1-300 each:
+  Herbalism + Alchemy, Mining + Blacksmithing, Mining + Engineering,
+  Skinning + Leatherworking and Tailoring + Enchanting. Each crafting stretch
+  starts with a gathering step sized to what that stretch needs, which also
+  raises the gathering skill, and the craft follows with the materials in your
+  bags; both trainers are visited in one trip when both ranks are due.
+  Tailoring + Enchanting disenchants the green armour you tailor, and its
+  Enchanting steps say how much of what they ask those crafts give.
+- A paired profession guide (Skinning + Leatherworking and the other pairs)
+  looks like its single guides: both skills on two slim lines stacked at the
+  top, gathering first, each with its rank ("Not learned yet" before you
+  learn it), in compact mode and in Atlas too, with no XP or pace line. A
+  craft step is of its own skill: its colour, the crafts left
+  and Open Leatherworking. The guide menu offers the nearest trainer of each
+  skill.
+- Profession guides, polish: every row wears the game's own art. Learning a
+  profession shows its icon (Mining's pickaxe), Find Minerals and Camp
+  Benefits their spell's, Use and Equip steps the item's (the recipe, the
+  Fishing Pole), and stations the game's art: the anvil, a forge, a cooking
+  fire. The skill line, the guide's tab and the Professions list show the
+  profession's own icon, and Lookup the Professions mark.
+- Profession guides: a "Mine … until 65" step (every gathering skill step
+  without areas) shows "Raise Mining to 65" with its progress; it showed
+  nothing to do.
+- Profession guides: smelts read "Smelt Copper Bar", other crafts name what
+  they make ("Craft Bolt of Linen Cloth"); "Next step:" names the next step
+  ("Next step: Learn Smelt Tin"), not a trainer's or vendor's name; the tab
+  and the Professions list no longer put the character's levels after the
+  skill range ("Mining 1-300", not "Mining 1-300 (1-60)"); Lookup says
+  "Professions · 1-60", not "Azeroth".
+- Profession guides: hovering Find Minerals or Camp Benefits shows the spell's
+  tooltip, and no tooltip shows a raw spell number any more. A shopping list
+  row hovers as its item; a material you have enough of dims, and the list's
+  count turns green once you have everything.
+- A step whose quests are all left out for you keeps its title, never an empty
+  card. In Atlas the guide's title keeps whole beside the step count
+  ("Mining + Blacksmithing 1-300"), which gives up its arrows first.
+- Profession guides: every recipe shows its own icon and tooltip. An enchant
+  (or any other recipe that makes no item) wears its spell's icon in the craft
+  row and its learn step, and hovering it shows the game's recipe tooltip, as
+  an item's craft row shows the item's. The anvil stays only where the game
+  gives nothing. The materials rows (Get 32 Mote of Magic) show their item's
+  icon too. In a narrow or compact window the Open button shows the
+  profession's own icon and says what it opens when you hover it. A learn step
+  (Learn Bolt of Silk Cloth) shows the item its recipe makes, as the game's
+  profession window does, not the recipe spell's own icon.
+- Profession guides read as simple steps, the way leveling guides do: your
+  skill on one slim line, then the step in front of you. Learning a rank or
+  a recipe, buying a tool and going to a station are ordinary steps with the
+  arrow on the trainer, vendor or station. A "Get 200 Rough Stone" step shows
+  its count once and the ways to get it, each a choice with one button: mine
+  or farm it (Guide me leads the arrow to the spot, with about how long the
+  rest takes) or buy it at the Auction House (Buy list at an open Auction
+  House starts its search, with what is left and its price from your last
+  search; away from one, Guide me leads the arrow to the nearest
+  auctioneer). A craft step reads "Craft Rough
+  Sharpening Stone until 35" with the game's own skill-up arrow, about how
+  many crafts are left and an Open button for the profession. A folded
+  shopping list under the step holds the bracket's materials, what you hold
+  of each, and Buy the whole list (crafting guides and the paired guides; a
+  Mining, Herbalism, Skinning or Fishing guide has none, its tools are
+  steps). A step's tip is one short line.
+- Reputation guides show your standing, the turn-in with what your bags hand
+  in now, the step's own rows and the guide's other quests for the faction.
+- Profession guides now follow Peter's routes from WoW-Professions.com, and
+  Options > About credits him.
+- Blacksmithing, Engineering and Leatherworking guides: when your
+  specialisation opens, one step lists each choice with what it gives and a
+  Guide me to its trainer. Click one to pick it, and the guide takes you
+  through that specialisation's quests. A character who already has one goes
+  straight to its part of the guide.
+- Alchemy, Tailoring and Leatherworking guides, and Herbalism + Alchemy,
+  Skinning + Leatherworking and Tailoring + Enchanting: rebuilt as single
+  steps a first-timer can follow, each with the arrow on its place. A trainer
+  visit teaches every recipe you can already learn for the stretches ahead, so
+  you never go back for one you could have had. A pattern or recipe sold by a
+  vendor gets its own step, naming who sells it, on the trip before you need
+  it.
+- Blacksmithing: with the Radiant Boots plans but not the leggings plans, the
+  guide now takes you from 290 to 300 too.
+- Profession guides: a material bought because a gathering skill is missing
+  reads "needs Mining skill 65" instead of "Mining 65".
+- Blacksmithing guide: rebuilt as single steps a first-timer can follow (learn
+  it, buy the hammer, get each material, go to an anvil, craft, train the next
+  rank), each with the arrow on its place, and a route that follows the
+  trainers' real recipe tiers.
+- Enchanting, Engineering, First Aid and Cooking guides, and Mining +
+  Engineering: rebuilt as single steps a first-timer can follow, each with the
+  arrow on its place. Enchanting starts by disenchanting the green items you
+  carry (each gives a point early on), takes its dust from disenchanting or
+  the Auction House, and sends you to Annora inside Uldaman for Artisan. First
+  Aid and Cooking buy their rank books and manuals in steps of their own, and
+  learn the trainer's recipe before the trip to the book's seller. Cooking's
+  fire step also finishes when you place a Basic Campfire Kit.
+- Fishing + Cooking: new waters and recipes from Fishing 75 on (Longjaw Mud
+  Snapper in the capitals to 130, catfish water to 205, trout water to 255,
+  Feralas to 300 for Redgill and Nightfin Soup), and no more steps that were
+  already done when they appeared.
+- A recipe learned in an earlier stretch is learned again where a later one
+  needs it, for a player who starts the guide past that stretch.
+- Profession guides: the skill line heads the window, over the steps before,
+  and the step's task is its title ("Get Iron Ore  0/20"); under Atlas the
+  rail runs through it, its node on the task, as a leveling step's title. A
+  step's tip shows in full under its "i", set in with the areas as part of the
+  task. The node spawns line under the areas is shorter, its switch smaller
+  and its words a little brighter, on the switch's middle.
+- Profession guides: Rune Thread and ten more materials no longer send you to
+  vendors who don't sell them on Forever, such as Helenia Olden in Theramore
+  and Edna Mullby in Stormwind for Rune Thread (thanks Type1Insulin, #4040).
+- The quest shopping list estimates the cost of the quantities you still need,
+  flags incomplete quotes, and searches Auctionator for the exact quantity.
+  Eligible collection, completion and turn-in goals offer a buy hint; optional
+  quests and items gathered on the way stay out (thanks cameronmoten, #2576).
+- Child of Nature (Skyborne Druids) shows only Alfina Nightgaze as its giver,
+  not Archmage Ansirem Runeweaver beside her, and each side's A Thief's Reward
+  (Midsummer) shows only that side's festival NPC.
+- Quests: see which Polestar guides use a quest. Its tooltip in the quest log
+  and the tracker, its details and a quest giver's list name each guide for
+  your character that picks it up, works it or hands it in, with the guide's
+  levels; a small guide mark after the title in the quest log, the tracker
+  and quest givers' lists says one does (in the accent when an open guide
+  does). So a quest for a later guide, or a dungeon pick-up guide's
+  pre-quest, can be taken early or kept, and one no guide uses dropped.
+  Quality of Life > Quests > Guides for each quest (thanks Liquidor).
+- Quest log lists (Make room, Not part of your route, finished quests,
+  carried to later guides): a dungeon's quest, or one needed before one,
+  has a dungeon button on its row that opens that dungeon's page, and its
+  tooltip names the dungeon.
+- When the route casts a class teleport (a Mage's city teleports, a Druid's
+  Teleport: Moonglade, a Shaman's Astral Recall) or uses the Hearthstone, the
+  Journey shows that spell's or the Hearthstone's own icon, and the
+  Hearthstone button offers the cast: one click (or the step key) casts it.
+  The button stays hidden on a flight, without the spell or its Rune of
+  Teleportation, and a guide's own Hearth step keeps it for the Hearthstone.
+- When the route waits for your Hearthstone (or Astral Recall) to come off
+  cooldown because that is still the fastest way, the Journey and the step say
+  "Wait 4:12 for your Hearthstone, then hearth to Razor Hill", counting down,
+  and the arrow says "Hearthstone ready in 4:12" until it is ready.
+- Minimap route line: standing still with a route no longer costs work every
+  frame. The line now redraws only when the minimap view or the route changes,
+  or while it animates (flowing dots, sparkles, the draw-in).
+- World map with OpenMap: the route line now draws in full as soon as the map
+  opens. It used to stop at the edge of the zone under the middle of the view,
+  so a flight from another zone showed only its last stretch until the view
+  moved.
+- Settings: the Setup group is split in two. Setup keeps General, Profiles and
+  Gamepad; a new Add-ons group holds Integrations, Community guides and the
+  Recorder, the pages about what Polestar works with from outside it.
+- Settings, new window: the row of section links under the tabs is gone, so a
+  long tab starts with its first setting instead of an index that duplicated
+  the tabs and the search. The slot under the tabs stays empty when the
+  preview stands beside the rows.
+- Gathering spawns are smaller on zone maps and no longer grow as you zoom in,
+  where they covered each other and the map's names; "World map size" in
+  Settings > Map pins > Icons now sizes them too, as it does the guide's pins.
+- Start a Polestar guide directly from a quest's right-click menu in the
+  quest log or objective tracker (#2873, thanks JohnCBurden).
+- Stranglethorn Vale: the Alliance route no longer rebinds your Hearthstone at
+  Nijel's Point in Desolace, so the Booty Bay bind from the first loop takes
+  you back from the north of the jungle at the end of the second loop instead
+  of an 8-minute walk. On the Horde 40-50 route you bind at Grom'gol on the
+  first stop, and the riding trip at level 40 comes back by Hearthstone
+  instead of the zeppelin (thanks denis).
+- The target button skips quest event labels such as capturing a mine in
+  Alterac Valley (thanks nepyanbin, #4235).
+- Timbermaw Hold Reputation: once the Timbermaw are Neutral to you, the guide
+  takes you to Ursolan in Azshara for the Blackmaw furbolgs' quests, then to
+  Gorn One Eye in Timbermaw Hold: about 50,000 experience below level 60.
+  Below Neutral the Blackmaw attack you, so the leveling routes, which reach
+  Azshara long before Neutral, leave them out.
+- A step tip of several lines (where to go, then a "Careful:" line) no
+  longer spills over "Next step" while it is folded: folded, it shows its
+  first line and any "Careful:" lines, each with its own room; opened, all
+  of it.
+- A step that only takes you somewhere ("Fly to Everlook", "Boat to
+  Auberdine", "Zeppelin to the Undercity") now says where to get to and lets
+  the arrow's route pick how: it reads "Hearth to Everlook" when your
+  Hearthstone is bound there, "Take the boat to Auberdine", or "Hearth to Camp
+  Taurajo, then fly to Zoram'gar Outpost", and getting there any way finishes
+  it. The Hearthstone is kept when the guide comes back to your inn later.
+  Mount Hyjal's "Fly to Everlook" and "Fly to Moonglade" led nowhere before:
+  no arrow at all. (thanks Soggy)
+- Leveling guides no longer have steps that only send you somewhere ("Into
+  Eastern Plaguelands", "Fly to Ironforge", "Boat to Menethil Harbor"): the
+  next step with something to do leads straight there and the arrow's route
+  picks the way, a class teleport, the Hearthstone, a flight or a boat
+  included. The old checkpoint is kept as a hint the arrow goes by only while
+  it is on your way; once you are past it, came another way or have a faster
+  way, it is dropped for good, so a Mage who teleports is never pulled back to
+  it. Going by a hint never chimes or says "Arrived", the arrow's yards count
+  to where you are going, a hint that leads round a cliff is kept, and one up
+  on a plateau counts only once you are up there. The
+  step says what and where ("Pamela Redpath · Eastern Plaguelands") with the
+  route's way under it. Doors and cave mouths the walking maps can't see, and
+  Sanath Lim-yo's teleport, stay steps of their own, and pass once the step
+  after them is done. (thanks uNBEx)
+- Settings: after a reset, a row's Undo link now stands after its (i) instead
+  of on top of it (Map pins › Fade to).
+- More steps get a row for the item to use: Long Walks on the Beach (the
+  Treasure Trowel), Are We There, Yeti?, Marla's Last Wish, Hypercapacitor
+  Gizmo, Troubled Spirits of Kel'Theril, Portals of the Legion, The Bait for
+  Lar'korwi, The Flying Machine Airport, Scarlet Diversions, The Principal
+  Source, Curing the Sick (Darkshore), Dousing the Flames of Protection,
+  Finding the Source, Set Them Ablaze!, Discipline, Lazy Peons, Deeprun Rat
+  Roundup, All Along the Watchtowers, Morrowgrain Research, Summoning Shadra
+  and the warlock's Shard of a Felhound and Shard of an Infernal, so the quest
+  item button shows the item there.
+- More steps get a row for the item to use, so the quest item button shows
+  it: the Tier 0.5 chain's Ectoplasmic Distiller and Extra-Dimensional Ghost
+  Revealer in every class's Dungeon Set 2 guide (and the Argent Dawn
+  Commission to wear), the warlock's summoning circles (the Bloodstone Choker,
+  the Heartswood Core and the incubus' figurine, hearts and scarf), Spraggle's
+  Canteen for Ringo, the Earth Sapta for Call of Earth, and Mount Hyjal's Eye
+  of Endless Influence, Slimy Pinecones, warlocks' bones and Embroidered
+  Scabbard.
+- More steps get a row for the item to use, from players' recordings of the
+  objectives that count on an item's use: What We Lost and Abominable Magics
+  (Riverglades), Call of Water's waterskins, Mirror Lake, Dragonmaw
+  Shinbones, Gatehouse Goods, Revenge of Gann, Ogre Head On A Stick = Party,
+  Call of Fire, Bone Burying and Bone Raising, and Mount Hyjal's Sacred
+  Refreshment, Rites of Respect and Bark Bite.
+- More actions that only a step's note named are rows of their own: the hunter
+  Taming Rods, the Symbol of Life, Dartol's Rod, the Threshadon's bait, the
+  Divination Scryer, the Corrupted Totems, the Burning Gem, Tiala's staff,
+  Rimtori's seals, the Demon Summoning Torch, the Satyrweed Tincture, the
+  Shadowy Potion and Imp in a Jar, the emotes the pet quests want, the
+  hearthstone where a step offers it, and gear to wear (the Argent Dawn
+  Commission, the Moonsilver Blade, the Eye of Divinity, Marvon's detector
+  helm). Their notes keep only where things are and what to watch out for.
+- Steps where an item has to be used now say so with a row of their own, and
+  the quest item button shows that item when it is in your bags. Tanaris Field
+  Sampling has a row to loot each untested sample, a row to use it and then
+  the count of acceptable samples, so the button shows the sample to use.
+  Twenty-nine more quests whose item use or click lived only in the step's
+  note get the same rows, among them Egg Hunt (the Digging Claw), A Little
+  Slime Goes a Long Way, Dark Heart, A Plague Upon Thee, Arcane Runes, To Kill
+  With Purpose, The Red Crystal, Plagued Lands, Elemental Bracers, Testing the
+  Wells, The Angry Scytheclaws, Dwarven Digging, New Life and Trial of the Sea
+  Lion (thanks to the player who reported Tanaris Field Sampling on
+  CurseForge).
+- The quest item button no longer offers an item the quest only asks you to
+  carry back, such as Tanaris Field Sampling's Field Testing Kit, or a quest
+  log item that cannot be used.
+- While you're here: with "Click objectives to target" on, clicking a line
+  targets its mob or NPC and marks it like a step's objective, as well as
+  pointing the arrow there. The target button puts the clicked pick-up or
+  hand-in NPC first. With click-to-target on, middle-clicking an objective
+  row opens its quest in the quest log again (thanks imp and CDVolvik, #3281).
+- Zephras Isle (Horde): Shamans finish Call of Fire most of a level earlier.
+  Skypriest Faladiel's heart now comes on Belathaan's trip, and the rest of
+  the chain (Olariaan, Kuramaa, the Eternal Flame) follows straight from
+  Valanaar, before the East Pylon Watchtower, instead of after the turncoat.
+  Sessaria's quest is taken at the end of the first Valanaar visit, on the
+  way out to the orchard. After Thunder Bluff the guide now flies to
+  Orgrimmar (Skyborne know that flight from the start) instead of walking
+  through Mulgore and the Barrens; Rezlak's quests are a short loop out of
+  Orgrimmar's gate (thanks to a player on X).
+- Simplified Chinese: the spare bag button and its tooltip say "press" for
+  click and key alike, and the Paladin Charger note loses a stray space
+  (thanks nepyanbin, #4041).
+- Simplified Chinese: 55 more leveling guide notes, titles and goals read in
+  Chinese on the revised routes (thanks nepyanbin, #3637).
+- Simplified Chinese: shorter quest pickup prompts, and 无限服 in the character
+  and rare notes (thanks nepyanbin, #4071).
+- Traditional Chinese: show the game's names for 2,004 NPCs in the guides and
+  Lookup, including 256 Riverglades NPCs (thanks AreChen, #3474).
+- The continent and world maps no longer fill up with Polestar's pins: rares,
+  treasures, the spawn markers for your quests (and their legend) and a
+  target's other spawn spots now show on zone maps and the minimap only, so
+  zone names and levels stay readable. The route, the target and the zone
+  levels stay on the continent map. "Rares on the world map" and "Treasures
+  on the world map" are now "Rares on zone maps" and "Treasures on zone
+  maps" (thanks krillep, reported on CurseForge).
+
+### For guide authors
+
+- Writing guides for 0.4.4, in one place: docs/GUIDE_PACKS.md, "Writing
+  guides for Polestar 0.4.4" and "Moving a pack to 0.4.4", with a whole
+  profession guide and a dungeon guide in GUIDE_FORMAT.md's Cookbook.
+- Leveling guides: a step of only `goto`s, a `fly` or an `enter` is now a
+  hidden hint for the step after it. The arrow goes by it only while it is
+  on the way, and a player who is past it or has a faster way goes straight
+  to the work. A run of them at the end of a guide stays visible. To keep
+  one a step, add `keep <kind> <reason>` (`door`, `instance`, `boarding`,
+  `phasing` or `safety`). Check your leveling guides for steps that must
+  stay; nothing else needs changing, and an older Polestar shows them as
+  written.
+- Actions are rows, tips say why: `use <item> quest N.M` for an item an
+  objective needs (the quest item button shows it), `use <item> anywhere`
+  for one used where you stand, and the same rows with `optional` for an
+  action only some players take. Lint now stops Polestar's own guides on a
+  tip that orders an action no row of its step does; `# tip-ok: <why>` on
+  the line above marks a tip that is right as written. Community packs
+  aren't checked, but the same rule makes them easier to follow.
+- Profession guides (`category Professions`) show the skill instead of XP
+  and read best one action a step: Learn, Buy the tool, Get N (a `collect …
+  gather` and an `auction` together, which the player picks between), Go to
+  the station (`goto … nearest`, which needs Polestar 0.4.4), Craft until N,
+  Train. Dungeon guides (`category Dungeons`, titled as the Dungeons page
+  names the dungeon) show the dungeon itself; end the way there with `enter`
+  at its entrance.
+- Gone, so drop any README or tip text that mentions them: the "How do you
+  want to get them?" materials card, the Materials window (`/polestar
+  materials`) and the Gather, Buy and Mix choice. No guide line named them,
+  and `collect … gather` with `auction` keeps working: players pick on each
+  Get step.
+- A large community pack can load on demand: `"load": "on-demand"` in
+  `pack.json` writes each faction's guides into a part of their own
+  (`<folder>_Alliance`, `<folder>_Horde`) that Polestar loads for a character
+  of that faction, and every guide's steps to be read when the guide is
+  opened and given back when no tab shows it, as Polestar's own side shelves
+  are. A pack of 1,261 guides goes from one 43 MB file loaded whole to a 1 MB
+  core and a 17 to 20 MB part for the faction. Without the key a pack is
+  built as before. (thanks neopterygii)
+- `polestar draft` writes a quest's vendor item as `buy <item> xN nearest`
+  instead of naming one vendor, so the arrow leads to the closest vendor of
+  the player's faction. The route plans the stop at the vendor nearest the
+  quest giver, not at the first one the data lists; the step is titled for the
+  item ("Buy Holy Candle") and has no `goto`. (#4243)
+- Guide format: `goto … nearest` (one goal over several places of one kind,
+  the arrow takes the nearest; pack format 12), `learn <spell> npc <id>,<id>…`
+  (the trainers who teach a recipe) and `auction … either`.
+- New header line `kind` (`leveling`, `profession`, `reputation`, `dungeon`,
+  `class`, `collectible`, `exploration` or `misc`): what the guide window
+  shows for the guide. Without it the category decides, so existing guides
+  need no change (docs/GUIDE_FORMAT.md, "Guide kind").
+- New header line `skills` (`skills Skinning, Leatherworking`): the
+  professions a profession guide levels, so a paired guide names both and
+  the guide window can show a skill bar for each (docs/GUIDE_FORMAT.md).
+- Guide format: the `spec` goal and `when spec` (pack format 12). A step of
+  `spec` goals offers a profession specialisation as a choice: the player
+  clicks a row to pick one, the pick is kept per character for every guide of
+  the profession, and `when spec <spell>` steps follow it (or the
+  specialisation the character already knows).
+- Skin API: the profession, reputation and dungeon guides' regions are parts
+  of `Theme.GuideParts()`, with the hooks `guideKindRow` and `guideMeter`, new
+  `guidePlace` and `guideSpace` names and the tokens `craftOrange`,
+  `craftYellow`, `craftGreen` and `craftGrey` (capability `guideParts.kind`;
+  docs/skins/reference.md). A profession guide's steps are goal rows, so
+  `guideRow` dresses them too. The example skin Moonlit sets both hooks.
+- The tip rule of `forge guide lint` counts a `collect` row as the click
+  that loots an object (an ash pile, a chest), so "Click the ash piles" beside
+  the ash's collect row is no longer flagged.
+- `forge guide lint` flags a tip in Polestar's own guides that tells the
+  player to do something (use, right-click or read an item, click or open an
+  object, wear something, talk to someone, an emote) that no goal row of the
+  step does. Give the action its own row; a real false positive takes
+  `# tip-ok: <why>` on the line above the tip (docs/GUIDE_FORMAT.md, `tip`).
+
+### For contributors
+
+- A test pins the walk from Menethil Harbor's pier: standing on the deck, the
+  arrow's walk starts on the deck, not in the sea under it, and swimming
+  there it starts in the water (thanks jkasfjafiasf, #3080).
+- The Blackrock Mountain door fix in 0.4.3 (the arrow takes the door nearer
+  you, #3348) started from ESp3cter's report and first fix (thanks ESp3cter,
+  #3321).
+- The addon's Lua tests find the checkout they run in when they run, not when
+  they are built, so a target folder shared by two checkouts no longer tests
+  the other checkout's addon (#4068).
+- Memory budgets (the core at login, the guide pack, the quest database, the
+  walking maps and the rest) carry 3 % over the figure measured at each
+  release's code freeze and move only then; a pull request never raises one
+  (docs/CI.md, "Memory budgets"; #4143).
+- The Atlas look's own texts (the off-guide count, Training due, Get ahead, if
+  possible, and the other card headings) can now be translated: `forge i18n`
+  reads Polestar_Skins, and the Simplified Chinese file has the first four
+  (thanks YamanNekon, #4347).
+- The Discord bug bot copies every author's images and videos in a #bugs
+  thread to the issue, not only the reporter's, as it does in the suggestions
+  forum.
+- In a suggestions post the maintainer's `!report` files the whole post as a
+  bug, like `!suggest` does as an idea. `!bug <text>` by the maintainer is
+  `!report <text>`; for anyone else it stays the plain `!bug` help.
+- The Discord bot's chat commands are in the repository: `!bug` (how to
+  report a bug, capped against spam), and the maintainer's `!report` and
+  `!suggest`, which file a player's messages from any channel as an issue,
+  start a #bugs post for it and answer under the player's message. They had
+  run on the server since 15 Nov from a copy that was on no branch.
+- The Discord bot's FAQ answers can carry a picture (an `Image:` line in the
+  answer's file), and `!pray` (also `!faith`) posts one.
+- In the Discord suggestions forum, the maintainer's `!suggest` inside a post
+  files the whole post as one issue: the first message as the body and every
+  reply as a comment in order, each with its author. The post is then followed
+  like a #bugs post (new replies copied, "Tracked as #N" and the Tracked tag),
+  and closes, pull requests, questions and releases are told in the post as an
+  idea's ("This idea is planned", "This idea has shipped in Polestar X", "Not
+  planned for now"). Set `SUGGESTIONS_FORUM_ID` on the bot and as a repository
+  variable.
+- In a Discord suggestions post filed with `!suggest`, every author's images
+  and videos are copied to the issue and embedded, not only the poster's;
+  #bugs posts still copy just the poster's.
+- The public-text tests pass on Windows: there they read whether the
+  commit-msg and pre-push hooks are executable from the mode git stores for
+  them, which is what a clone gets, as Windows file modes carry no execute
+  bit (thanks AbaddonAbatu).
+- Contributors can collect missing NPC names in their Forever client language
+  and export them for Forge (thanks AreChen, #4087).
+- Every release's GitHub notes end with a Contributors section that tags each
+  GitHub login who contributed to that release, so GitHub lists them on it:
+  `forge release notes` builds it for the range from the previous release tag
+  (pull request authors, co-authors, reporters of the issues it closes and
+  shipped ideas; never the maintainer or bots) and prints each login with why.
+  A hotfix gets the same section from its picks.
+- A release ships the profession data this forge builds: `forge release pack`
+  stops on data whose professions.json came from another forge or other
+  sources, naming the professions that differ, and `forge data professions
+  --check` runs the same check on its own (docs/RELEASING.md, step 2). An
+  older file leaves the crafting Lookup without the trainers who teach each
+  recipe.
+- The update scenes install only the folders the previous release has, so a
+  folder added since (Polestar_FreeMode after 0.4.3) no longer stops them; the
+  translation leak scenes install Polestar_FreeMode as the release does, so
+  the login's install check no longer shows an English line there.
+- The playground and the studio's renders draw the pictures on the
+  Attunements and Dungeons cards (`ZoneArt.Picture`): a frame with no area, as
+  the picture's bare `Canvas` container is, is no longer left out of the dump
+  as lying outside the band's clip, which dropped everything on it. The game
+  always drew them; only the render lacked them.
+
+### Forge
+
+- The professions build takes grey 90 for Coarse Grinding Stone (3326), as
+  players' recordings show, not the client table's 75.
+- `data/guide-fixes.json` takes `rows` records: goal lines the guide writer
+  puts right before or after the anchored goal line in its step, for an action
+  a tip used to describe (an item to use, an object to click).
+- `forge sim fights` measures the mob-level and elite terms inside one
+  player's kills at one level, so a strong player who goes for harder mobs no
+  longer makes those mobs look fast; level and class are still fitted across
+  players. The report says how many groups of kills and elite cells that
+  rests on (`groups`, `eliteCells`), how many cells the level and class fit
+  kept (`cellsUsed`), and what the three terms read with every player set
+  against every other (`allPlayers`); schema 2 (#2884, thanks
+  MartinPTielemans).
+
+## 0.4.3.1 (2026-11-26)
+
+### For players
+
+- Target List uses a flat portrait or crosshair when its 3D portrait would
+  overlap the character sheet's model. The row can still target, and its 3D
+  portrait returns when it has room again (thanks RedeemedRiku for the report
+  and toniles for the fix, #2849, #4098).
+- Seeping Corruption (Horde, Azshara) says how the vials are filled: open
+  Chemist Cuely's Box of Empty Vials, then stand in each tide pool and use its
+  own vial from your bags (the pools cannot be clicked). Without the vials,
+  take the quest again from Cuely. (thanks fekz, #3707, and FurkanZhlp, #3857)
+- Stranglethorn Vale, Mok'thardin's Enchantment: the arrow to the Holy Spring
+  now leads up the hill the way players walk, instead of a straight line at
+  the cliff from the beach (thanks gidi_, #3868).
+- With ElvUI, the Polestar button in the game menu (Esc) gets a row of its own
+  right under ElvUI's button and ElvUI's look, instead of sitting on top of
+  AddOns in plain red. (thanks Commando for the report and toniles for the
+  fix, #3942, #4086)
+- Alterac Mountains & Arathi Highlands (Horde): the walk to Gol'dir in
+  Strahnbrad shows only when you carry Gol'dir's quest; without it the guide
+  goes straight on to the Dalaran ruins (thanks asdmasa).
+- A walk to a stop whose quests the guide left out for you (they need a quest
+  from an earlier guide) now passes, and the arrow goes straight on to your
+  next work: in Alterac Mountains, without The Rescue from Hillsbrad, it no
+  longer walks you up to Strahnbrad for Gol'dir before the Dalaran ruins
+  (thanks asdmasa).
+- Lookup: pick-up and quest guides now say when a quest needs an emote, such
+  as the /beckon that turns Get the Scoop's "Plucky" Johnson human, the
+  salutes of the Rogue poison quests, the Hallow's End treats and the
+  campfire /sit of The Great Outdoors (thanks Soffish, #4046).
+- Riverglades (Alliance): Delivering Closure leads you to Demar Brant in
+  Farholde Keep, who gives it after Dying Wish; the quest data had it starting
+  from an item (thanks SumnDaiy).
+- The Attunements page shows quest, item, and source names in the selected
+  language when available (#4083, thanks toniles, #4100).
+- Ashenvale & Silverpine (Horde): while you steer Va'xug's Eye of Kilrogg for
+  A Void Path, the arrow points at the road the eye has to reach (thanks
+  ItsSaulx).
+- A hand-in a giver offers only while another quest is in your log now waits
+  with that quest: without News for Fizzle, Zamek's Distraction at the Mirage
+  Raceway is passed along with Keeping Pace instead of staying open at Zamek,
+  who offers nothing (thanks PierreAnken).
+- The arrow no longer stays on "Finding a walking route" until a /reload: when
+  the walking router's next step was never run, it is started again within a
+  second, and a failure starting it now shows as an error instead of being
+  lost (thanks thmastin, #4149).
+- Blackrock Spire hand-ins: Mother's Milk is listed as not finished until
+  Mother Smolderweb has poisoned you, instead of sending you to talk to Ragged
+  John (thanks 司徒王朗).
+- Guide window: after trying the Atlas layout (What's new's Standard and
+  Atlas buttons, or Presets) and going back to Standard, the back arrow (‹)
+  before the step number shows again; it stayed hidden until a reload
+  (thanks qqname and Baked Potato, #4184).
+- Riverglades: Biting the Hand is handed in, and the escort taken, at Fuzzle's
+  cage, not in the middle of Sunnyglade (thanks LaboredGuineaPig).
+- Lookup's Kodo Roundup says to use the Kodo Kombobulator on the kodos and
+  talk to each tamed one at Smeed's camp, not to kill Aged Kodos (thanks
+  Moduki).
+- The target button and step key no longer try to take a raid icon off in a
+  fight, which the game forbids: no more "Polestar tried to call the protected
+  function SetRaidTarget()" error (thanks RoadBlock).
+- Bags: the highlight on the step's item no longer hides its stack count in
+  Baganator, where it showed as a small empty square over the number until
+  the last one was collected. It now rings the whole slot, as in the game's
+  bags, in Baganator and BagSmith too. (#4207)
+- Atlas layout: with the guide window near the top of the screen, the heads-up
+  card (new spells, old ranks on your bars, class quests) goes under the
+  window instead of landing on it, where its buttons couldn't be clicked
+  (thanks KiloEagle, #4212).
+- With the game's gamepad interface and Polestar hidden, What's new opening
+  after an update no longer takes A, B, X, Y and the D-pad from the game out
+  of sight: a Polestar window holds the gamepad only while it is on screen,
+  and What's new takes it once you show Polestar (thanks Bruatel, #4240).
+- Dungeon set quests: Bodley shows only your class group's Components of
+  Importance, More Components of Importance and Lord Valthalak's Amulet
+  quests, instead of all four versions at a step that then waited on the three
+  he doesn't offer you.
+- Dungeon set quests: Bodley's Unfortunate Fate comes up after your class's
+  Anthion's Parting Words on both sides.
+- Finished quests to hand in elsewhere: a choice of next guide further along
+  your route no longer hides them all. A quest no way on uses is listed (for
+  example a dungeon's quests on a route whose next guides never go back for
+  them); only one a way on takes, works or hands in waits for that choice.
+  Clean up quest log offers such quests too while the choice is ahead
+  (thanks TTik3r, #3766).
+- Guide window menu: with none to list but some waiting on that choice, the
+  hand-in row says "Turn-in plan depends on your next route choice" instead
+  of "None to hand in" (thanks TTik3r, #3766).
+- Bag space and selling junk: a damaged item is priced at what the merchant
+  pays for it, as its tooltip shows, so the cheapest junk is the right one and
+  the sold line adds up (thanks Liquidor, #3997).
+- Dungeon set quests: the Blackrock Spire, Scholomance, Stratholme and Dire
+  Maul pick-up guides, and the Lookup guides for the set quests, show only
+  your class's Just Compensation, Anthion's Parting Words and Saving the Best
+  for Last, once the quest before it is done, instead of every class's copy
+  at Deliana or Mokvar that the step then waited on (thanks Swiftfyre, and
+  TTik3r for tracing it).
+- Dungeon set quests: every class on both sides has its own An Earnest
+  Proposition, so the Lookup and Dungeons guides no longer send a class to
+  another class's version, and the Alliance Druid's version in the quest log
+  counts (thanks soko and fekz).
+- Felwood, Winterspring and Feralas guides: the Evoroot step names the other
+  way in, Gregan's Bait to draw Miblon Snarltooth off the door (thanks
+  Myringains).
+- Priests in Elwynn Forest, Teldrassil and Durotar: the Garments quest's
+  accept says to learn Lesser Heal (Rank 2) from its giver first, since the
+  wounded guard counts only that rank (thanks Liquidor).
+- Gear upgrade offers use the game's required level, so the Wear it prompt
+  skips gear that requires a higher level (thanks cameronmoten).
+- Mount Hyjal: the Deadwood camps step leads in through the valley from the
+  south-east, not over the cliffs from Mourning's Rest (thanks Soggy).
+- Mount Hyjal: Fine Feathered Friend waits until Celastrus the Bitter is
+  handed in, the only way Fraxinus offers it (thanks as210558).
+- Mount Hyjal: the flights to Everlook and Moonglade lead the arrow to your
+  side's flight master again (thanks fekz).
+- Horde Orgrimmar steps: Jes'rimon is at the top of a tower in the Drag, not
+  in the Cleft of Shadow (thanks rcmitchell583).
+- Legacy Challenges: the Saving the Best for Last step takes Forever's own
+  quest for Alliance Druids, Hunters, Rogues and Warriors and Horde Druids,
+  Shamans and Warriors, the one Deliana and Mokvar give.
+- Dire Maul and Scholomance pick-up guides: a Horde Paladin gets Justice and
+  Retribution only after The Divination Scryer, as Danitha Morr gives it, and
+  only Alliance Shamans get The Darkreaver Menace, after Material Assistance.
+- Dungeon pick-up guides: a quest already in your log whose items come from
+  beside its quest giver (Blueleaf Tubers' crate, manual and stick in
+  Ratchet) now gets that stop when the items aren't in your bags, even when
+  every quest of the dungeon is in your log (thanks Iriael).
+- Riverglades: both routes wait until you have the Rot-Covered Harpoon before
+  sending you to turn in WANTED: Old Rot-Chum (thanks AreChen, #3960).
+- Lookup: the tier 0.5 dungeon set pieces (Feralheart, Beastmaster's,
+  Sorcerer's, Soulforge, Virtuous, Darkmantle, The Five Thunders, Deathmist
+  and Heroism pieces) name their class's Anthion's Parting Words or Saving the
+  Best for Last as their source.
+- Shen'dralas: Powering the Pylons repairs each pylon with the Pile of Pylon
+  Parts, no longer reads as killing the Protectors, and stops sending you back
+  to the western pylon's road once that pylon is repaired. Mana Mania's step
+  says its elite comes alone and most players killed it on their own (thanks
+  gidi_).
+- Tailoring: Black Mageweave Headband is learned from Timothy Worthington or
+  Daryl Stack at 200, after the Vest takes you there; they teach nothing below
+  200, and the guide sent you at 197 (thanks Dima, divo2000 and eunichron,
+  #3923, #3708).
+- Eastern and Western Plaguelands: Egan's step in Terrordale warns of the
+  Nerubian Overseer, a level 60 elite who walks Terrordale and the Terrorweb
+  Tunnel (thanks pagb666).
+- Mage quests for Archmage Xylem (Polymorph: Pig, Destroy Morphaz, the Burning
+  Steppes guide's coral): every walk back to Xylem leads to Sanath Lim-yo, who
+  teleports you up his tower (thanks Aireil and Clownfondre).
+
+### For contributors
+
+- The Recorder marks a kill as another player's (the kill record's tapped)
+  only when it gave no XP and its corpse opened no loot window before the
+  record was written. Reading the corpse's loot rights a second after the
+  death, or a tap seen before the pull, marked as many of the player's own
+  kills as any other: 145 of 266 Grizzled Thistle Bear kills that gave XP.
+  (#4026; thanks willsarg, #4055)
+
+## 0.4.3 (2026-11-25)
+
+### For players
+
+- The class quest card names its reward items once the game has loaded them,
+  instead of "#20083 ready". (thanks Liquidor, #3727)
+- Work beside elites, such as Crossroads' Supply Crates in the Razormane camp,
+  now reads "Elites nearby" instead of "Elite: group advised". (thanks
+  TheLombaxLegend, #3653)
+- "Not this one" and other second links on the guide window's notices work on
+  the first click. (thanks imp, #3726, #3563)
+- Wetlands: Carnage comes out only when the Malignant Rotclaw Flesh is used
+  at his lair, so the guide now has you take the flesh from the Maddened
+  Rotclaws first, then use it on the hill north of the Dragonmaw Gates, then
+  take his head (thanks holyjezus, #3804).
+- Stranglethorn Vale: Saving Yenniku is one line, use the Soul Gem on
+  Yenniku while he is alive; it no longer says to kill him first (thanks
+  Meta, #3825).
+- Riverglades: the arrow takes you to the entrance of Apprentice Claire's
+  cave before her quest and her hand-in (thanks Ashwarden, #3822).
+- Riverglades: each Remote Explosive Charge line names the ship to plant it
+  on (thanks gidi_, #3731).
+- German, Spanish (Spain and Latin America), French, Korean, Brazilian
+  Portuguese, Russian and both Chinese: the interface and guide texts new or
+  reworded in 0.4.3 (the Atlas layout and tab styles, spawn markers, the
+  flight games, the language setting, attunements, the Camping 101 steps and
+  the rest) read in your language instead of English. Most of German's are
+  Xorpio89's translation (#3921) and bumblei3's guide texts (#4017); the rest
+  are machine-translated and listed at the top of each language file for a
+  native speaker to check.
+- Attunements: the next step's chest (the Tome of Dalaran's Black Tome) is
+  named in your language where the game has a name for it.
+- The target button on a step that walks you round several camps names the
+  mobs at those camps, each camp its own: Desolace's Kolkar Village step no
+  longer offers Gelkis and Magram centaurs from the other side of the zone.
+- Routes between Valanaar and the Rohashi Spires now lead to the portals
+  (#1766, thanks acsezen, #3616).
+- Lookup now leads you down to the Hall of Thanes entrance in Old Ironforge
+  when you track the Golemguard Chest. (thanks Palmz, #2447)
+- Class quest cards show the rewards players are handed at the turn-in, from
+  their recordings: Call of Earth's Earth Totem, The Tempest's Weapons'
+  Elementalist's Guard and A Lesson in Literacy's Personal Spellbook, and the
+  Alliance and Horde shaman chains no longer show each other's reward (#2472).
+- On the new settings page, hovering the number beside a page says it
+  counts the settings you changed there, and the ring says the page has new
+  settings, so neither reads like a notification. (thanks skez, #2541)
+- Guide menu: the guide suggested for you now stands out. Home shows it as a
+  "Play next" card under your active tab's card, with its zone, levels and why
+  it fits, and one Start button (it opens in a new tab); the list below no
+  longer repeats it. With no guide open, the Start here card is that
+  suggestion. Browse shows the same card above the list, marks the suggested
+  guide's row with "Suggested", and marks its band too while the band is
+  folded. The details lead with "Suggested for you" and the reason. Nothing
+  shows when the suggestion is already open or nothing fits your level (#2552)
+  (thanks TTik3r, #3151).
+- While you're here shows the work of a quest you carry that the route
+  doesn't do here, such as one picked up from a giver the guide walks you
+  past, not only its hand-in once it is finished. (#2652)
+- An item a quest asks for no longer leads you to a mob three or more levels
+  above the quest when mobs near its level drop it too: Timberling Seeds names
+  the Timberlings round Denalan, not the Elder Timberling (#2744).
+- A profession learned after the route passed its start camp brings its
+  Camping 101 back: "While you're here" offers the quest at its giver, without
+  sending the arrow back. (thanks Liquidor, #2749)
+- The target list's rows sit whole over the guide window where the two
+  overlap, instead of half under it with their portraits and counts on top,
+  and the guide window sits whole over the action bars. (thanks Liquidor,
+  #2753)
+- Dungeon pick-up guides: skip optional cross-continent lead-in quests when
+  you are not near their giver, instead of sending you across the sea (for
+  example, to Brother Crowley in Stormwind when you are already at Nijel's
+  Point for Scarlet Monastery) (thanks Ashwarden and 38labadmin for the
+  report, #2795, and PGrayCS, #3356).
+- From a cliff top or other spot with no quick walk down, the route finds a
+  teleport or flight that lands near the target and walks the rest, even
+  where its flight master is a short walk from you. (#2812)
+- Guides with long quest chains, such as Krol'dok Stronghold's pick-up
+  guide, no longer hitch when the step list or the route plan reads every
+  step at once. (#2827)
+- The training reminder names your guide's own trainer stop whenever the
+  guide has one ahead, instead of sending you to the nearest trainer, also
+  while a Lookup guide is open. (thanks wangcow, #2843)
+- Party: the guide window's party line says "With Ana" for a member on your
+  step, or on the same quest work in another guide, so different step
+  numbers for different classes no longer look like being out of sync.
+  (thanks NoOneYouKnow, #2897)
+- New Class guide for Forsaken paladins, Paladin Warhorse (Forsaken), shown
+  only to Undead Paladins: Report to Danitha from Garen Largo in the
+  Undercity, then A Paladin's Steed from Danitha Morr at Bandarion Keep, which
+  teaches Summon Warhorse and Apprentice Riding together. The level 40 riding
+  notice opens it in a tab. A Paladin's Steed no longer counts Report to
+  Danitha as a prerequisite: Danitha gives it without the errand (thanks
+  Blitz, #2898).
+- In a fight, the Target button and the step key no longer put their raid
+  mark on the mob you already had targeted when none of the step's mobs is
+  near. (thanks Emil, #2968)
+- On a continent or world map, quest hand-ins, objectives and available
+  quests show as one icon per zone with how many there are, instead of
+  covering the zone in pins. Click it for the zone's map, where every pin
+  is. (#2973)
+- The target and step buttons now clear a dead target in combat before picking
+  the next mob (thanks imp, and PGrayCS, #3349).
+- The Horde felhunter quest's chest in the Splithoof Crag cave: the route
+  flies to Freewind Post and walks through the cave, instead of the long walk
+  from the Barrens or a detour up the Great Lift. A walk the arrow has
+  measured into a target now counts even where the target sits across a zone
+  border. (thanks Merkanex, #3018)
+- While you're here and the dungeon hand-in guides: a hand-in to an NPC who
+  walks about, such as Nikova Raskol in Old Town, circles her walk on the map
+  and says she walks around, instead of pointing at the one spot of it nearest
+  you (#3019, #3041, thanks Shuurajou and qqname).
+- The arrow to Gnomeregan's entrance now leads through the tunnel from Dun
+  Morogh and down the lift, instead of drawing a line straight to the door
+  far below. (thanks Logan, #3025)
+- The arrow can now route you onto a connecting flight offered by the flight
+  master you are already talking to (thanks Phokopi for the report, #3062,
+  and AbaddonAbatu, #3540).
+- Dungeon pick-up guides take every quest the game gives you now, however you
+  open them: the heads-up's guide no longer holds back one two levels above
+  you, such as Maraudon's Corruption of Earth and Seed at 49 (thanks
+  Swiftfyre, #3063).
+- Lookup: the Darkmantle Tunic guide follows the An Earnest Proposition in
+  your quest log, Forever's Rogue version (84152) included, instead of waiting
+  for the old one; and a guide whose quest needs one of several earlier quests
+  takes the one you hold (thanks wanadu66, #3081).
+- The arrow walks to the Ancient Egg's cave at Jintha'Alor in the Hinterlands
+  up the terrace climb players use, instead of pointing straight over the
+  mountain (thanks beardedoak, #3098). It also walks up the path to Telf
+  Joolam's shrine in Durotar for the Shaman's Call of Fire (thanks
+  TheLombaxLegend, #3618), up the stair in Northshire Abbey to Khelden Bremen
+  (#3495), and across the fallen pieces of Thandol Span to Foggy MacKreel
+  (thanks Cip1337, #3581). The walking maps had no way onto any of these
+  floors, so the last stretch was a straight line.
+- Bear Form and Moonglade (Horde Skyborne): on Zephras Isle the guide first
+  leads to the Valanaar Skydocks for the skycutter to Mulgore, down through
+  the village rather than over the isle's cliffs (thanks rAmandaK, #3099).
+- Un'Goro Crater & Burning Steppes (Horde): if you already know Flame Crest's
+  flight path, the guide no longer walks you through Blackrock Mountain to it.
+  (thanks Zack, #3123)
+- Durotar: Forgotten Loa Idols no longer counts as proof that Report to
+  Sen'jin Village and the Burning Blade Medallion are done, so a character who
+  skipped them is not shown them ticked (thanks Iriael, #3214).
+- Gear advice counts the equip bonuses of Forever's new items, such as
+  Coldbringer Spine's Frost damage and spell hit, so a Frost Mage is no longer
+  told Celestial Stave is a big upgrade over it (thanks Broob, #3250).
+- Horde: the Un'Goro guide's Lines of Communication hand-in says its work is
+  in the Hinterlands, so the arrow no longer sends you to the Undercity for a
+  quest you cannot finish there (thanks beardedoak, #3279, and bumblei3,
+  #3305).
+- The guide window's "Still to do" rows (finished quests no guide ahead hands
+  in, and quests an update left behind you) have an off switch: Settings >
+  Guide window > Parts > Still to do. The guide window's menu still lists the
+  finished ones under "Hand in finished quests". (#3303)
+- The guide window's XP line (XP per hour, time to level and your pace) has an
+  off switch: Settings > Guide window > Parts > Progress & pace, "XP line".
+  Boosted Rest keeps its own line. (#3304)
+- Eastern Plaguelands (Horde): Defenders of Darrowshire's step lists the
+  Cannibal Ghouls, Gibbering Ghouls and Diseased Flayers whose deaths raise
+  the Darrowshire Spirits, so the target button finds them (thanks Zack,
+  #3309).
+- Dungeon hand-in guides opened inside a dungeon start from its door: the City
+  of Dalaran's Image of Archmage Modera, outside the entrance, comes first
+  instead of last (thanks Sley and Thomas, #3314).
+- A guide whose last quest you handed in ahead of the guide, and whose group
+  question after it you then answered "skip" (Shen'dralas' Mana Mania, from
+  Settings or at its step), now ends once nothing required is left, instead
+  of never offering its end (#3330).
+- Gnomeregan Exiles and Ironforge reputation guides: the arrow for Fully
+  explore Frostmane Hold leads to the cave's far end, where it ticks, not to
+  the hill short of the cave (thanks mestyq, #3398).
+- A guide that hands in a repeatable quest from your quest log, such as
+  Zorbin Fandazzle's Ultra-Shrinker quests in the Horde 40-50 Azshara guide,
+  remembers the hand-in: after a reload the guide no longer sends you back to
+  Zorbin to take the quest again (#3334).
+- Route choices and the guide menu's suggestions measure the walk to where a
+  guide starts for your character: an Undead's Silverpine Forest no longer
+  "starts" at the Orgrimmar flight master its Orc, Troll and Tauren steps
+  begin at (#3344).
+- Blackrock Mountain's dungeons and raids (Blackrock Depths, Blackrock Spire,
+  Molten Core, Blackwing Lair) are entered by whichever door is nearer you:
+  from Burning Steppes the arrow no longer walks you through the mountain to
+  the Searing Gorge door and back in. (#3348)
+- Tanaris (both sides): Gadgetzan's step says A-Me 01 in Un'Goro asks for a
+  Mithril Casing, so you can buy one at the last auction house before the
+  crater (thanks devanpy and Soggy, #3354).
+- Deadmines pick-up guide (Alliance): A Dynamite Plan comes before Explosive
+  Consultation, which Sprite Jumpsprocket offers only once you have it and the
+  second Detonation at a Distance is handed in (thanks Erik, #3357).
+- Shen'dralas and Mount Hyjal, the guides both factions follow, now ship
+  with baked walks for each faction like every other leveling guide: the
+  arrow follows a ready walk into each step instead of searching for one
+  (#3360).
+- Felwood (Horde): the Corrupted Sabers line says to bring the saber to Winna
+  Hazzard at Bloodvenom Post (thanks fekz, #3365).
+- A quest that several NPCs give (Camp Mojache, from a herald in each Horde
+  capital) now sends you to the nearest of them in the dungeon pick-up and
+  Lookup guides, picked again when you change zones or land. Before, the guide
+  kept the giver nearest where you opened it, and could send a Tauren in
+  Thunder Bluff to Orgrimmar (thanks Zack for the report, #3368, and
+  AbaddonAbatu, #3519).
+- Alcaz Prison's hand-in guide leads to Mason Connery's treasure, at the board
+  behind Connery's Trunk by Moonbrook, and then hands More Valuable Than Gold
+  in at the trunk, instead of listing it as not finished (thanks Olivia,
+  #3382).
+- A quest a guide takes for a later guide to hand in (the Booty Bay quests
+  the Stranglethorn guide takes for the Wild Shore) now says so while you
+  carry it: "kept for <guide>" after its title in the quest log and the
+  objective tracker where it fits on the line (the quest log's tooltip
+  always says it), and on its While you're here line. Abandon one, and the
+  guide that hands it in asks as it does for its own quests: Go back for it
+  puts the pick-up into its route, and auto-accept takes it again at its
+  giver (#3390).
+- Profession guides: a recipe taught in an earlier skill range is learned
+  again in the later range that crafts it, so reaching that range another way
+  (Heavy Wool Bandage at First Aid 125) no longer leaves you crafting a recipe
+  you never learned (thanks Cip1337, #3401).
+- Where no walk is found and the arrow points straight, the route line is
+  drawn as pale dashes in every line style (dots and sparkles too), so it
+  never looks like a found walk; the arrow still says why under its label.
+  (#3418)
+- German, Spanish (Spain), French, Korean, Brazilian Portuguese, Russian and
+  both Chinese: the interface texts new or reworded in 0.4.2 (the Pause help,
+  "Requires level", the later-guide pick-up line, the guide window's banners
+  and tab tooltips, the arrow's underwater lines and the rest) read in your
+  language instead of English. They are machine-translated and listed at the
+  top of each language file for a native speaker to check (#3423).
+- At the settings window's smallest size, its footer buttons no longer run
+  into each other in German or with a long profile name (the widest one
+  shortens, its full name in its tooltip), and a long page title takes room
+  from the search box instead of being cut. (#3425)
+- Escort quests are now your choice: where the guide would take one, it asks
+  Do it or Skip it, and says how long players' runs of that escort take and
+  how often they fail, from their recordings. Skipped, the escort is left out
+  of your route and its level estimates with no reminders, and your answer is
+  kept like a group quest's (#3439).
+- Smaller hitches when a step changes while you walk: the arrow no longer
+  re-reads the walking maps of the ground you just crossed in that frame.
+  (#3451)
+- Fewer hitches on kill-as-you-meet tours, where the arrow's target changes
+  every few seconds: at each change the arrow now places only your newest
+  steps on the walking maps, not your whole last minute again. (#3451)
+- The training banner works out its class trainer once per zone, until your
+  next training level or a new flight path, instead of again after every
+  zone change and every few yards: one of the hitches when a step changes.
+  (#3451)
+- A goal a few yards away that no walk reaches (Buzzbox 827 on Auberdine's
+  pier) is walked to straight, not reached by the flight master and a long way
+  round: a way that ends in a walk nobody measured never wins over walking at
+  the goal. (#3482)
+- After a "go to" the guide sends you through (a door, a cave mouth), the
+  arrow points straight at the next NPC only while nothing stands in the way;
+  behind a wall or a house it walks you round. (#3488)
+- Polestar comes in 22 folders instead of 45. The game looks, Hearth, the Skin
+  API's checks, the tab styles and the experimental guides are now inside
+  Polestar; the ten skins and the Atlas layout share one folder,
+  Polestar_Skins; each race's guides and walks are inside its faction's
+  Polestar_Guides_Alliance or Polestar_Guides_Horde. The nine language folders
+  stay. Updating by hand from an older version: Polestar names the old folders
+  it no longer uses at login (Polestar_Looks, Polestar_SkinAPI,
+  Polestar_TabStyles, Polestar_Experimental, Polestar_Layout_Atlas, our
+  Polestar_Skin_ skins and the race parts such as Polestar_Guides_Orc); close
+  the game and delete them. (#3507)
+- Around the Undercity and Thunder Bluff the route knows which side of the
+  lifts a goal or a stop is on by its height, not by the map's name for the
+  spot: a goal in the Ruins of Lordaeron's courtyard counts as outside the
+  Undercity, and one at the foot of Thunder Bluff's lifts as on Mulgore's
+  ground. (#3532)
+- On a boat, zeppelin or airship the arrow knows when you're under way: once
+  the ship has left the dock it reads "Riding the boat to Booty Bay" (or the
+  zeppelin, the airship), points at the far dock instead of back at the one
+  you left, and counts down the crossing itself, the wait at the dock over.
+  (#3538)
+- Stranglethorn Vale (Alliance 40-50): a Night Elf who already rides is no
+  longer sent on the boat to Auberdine for the riding trip and straight back
+  (thanks Winnersville).
+- A collect that a rare and common mobs both drop leads to the common mobs
+  instead of naming the rare, who is often not there: Jadefire Felbind in
+  Felwood, Rackmore's Golden Key in Desolace and Thousand Needles, the Ironfur
+  Liver in Feralas (thanks Soggy).
+- The numbered pins of the steps ahead carry the guide window's two-heads mark
+  when the step is meant for a group or asks for care, with the reason in the
+  pin's tooltip. (#3580)
+- Steps meant for a group or holding a hard fight carry a small two-heads mark
+  beside the step's name and in the step browser: orange for a group quest you
+  choose, an escort or elites at your level or above, grey for elites nearby
+  or below your level. Hover the step's name to see why. (thanks Koobi,
+  #3580, #3574)
+- The "You have outlevelled this guide" notice has an off switch: Settings >
+  Guide > Automation > Guides, "Say when I've outlevelled a guide". (thanks
+  Motes, #3585)
+- A class quest's guide you are well past now says so in its own words and
+  offers the leveling guide that fits your level. (thanks NoThink, #3845)
+- Settings > Profiles: a new profile starts from your current settings
+  (window positions, skin and all), so the setup you spent time on carries
+  over. Pick "Defaults" under Start from for a clean one. (thanks to the
+  CurseForge player who reported it, #3627)
+- After updating, a section of the What's new window lets you try the new
+  Atlas layout and the four tab styles on your own guide, switching back and
+  forth as often as you like. Your current setup is saved first, in Settings >
+  Guide window > Presets. Keep this keeps what you picked; closing the window
+  puts everything back as it was. Picking a preset card over your own look now
+  saves that look in Presets too, so you can always go back. Atlas layout and
+  tab styles by TTik3r. (#3629, #3876)
+- Polestar can show another language than your game's: Settings > General >
+  Language (Follow the game, English, or any language Polestar ships), or
+  `/polestar language enUS` for English on a German (or any other) game,
+  `/polestar language deDE` for German on an English one, `/polestar language
+  game` to follow the game again. It takes effect after a `/reload`, which the
+  setting offers; key binding names and the settings' labels stay in your
+  game's language. Turning a language folder off in the AddOns list no longer
+  prints a chat line at every login; only a folder missing from the AddOns
+  folder does. (thanks to the German players who asked on CurseForge, #3643)
+- The Barrens, the Dry Hills: the arrow to Walton no longer climbs the face
+  under his camp, which you can't walk up; it takes the switchback to the
+  south that players use. (thanks LaboredGuineaPig, #3644)
+- Arathi Highlands (Alliance 30-40): Worth Its Weight in Gold takes you to the
+  far end of Witherbark Village first, where the Shadow Hunters drop the knife
+  and the trolls packed around them most of the tusks, then the Witch Doctors
+  among the huts on the way back out (thanks MattMaximo).
+- In Azshara the arrow takes Sanath Lim-yo's teleport up Archmage Xylem's
+  tower: walk to Sanath and ask him, instead of walking round to the tower.
+  (thanks C, #3691)
+- Attunements has its own button in the guide menu, next to Dungeons. It
+  lists every attunement and key for your faction with a progress bar, the
+  next step in words and Guide me. Done ones are ticked at the bottom.
+  Molten Core, Blackwing Lair and Naxxramas say "Not open on Forever yet"
+  for now, and their guides still work for when they open. A dungeon's
+  Attunement tab links to the list. (#3695)
+- Install's first page and the 0.4.3 layout choice say what the arrow follows:
+  the route step you're on. To go to a quest you already have, open it in
+  Lookup. (#3701)
+- Maraudon's hand-in guide no longer leaves out Rot and Regret when the game
+  lists its "Woodwyrd extinguished" line before the vial (thanks Soggy,
+  #3703).
+- Arathi Highlands (Horde): Triage (6622) directs to Doctor Gregory Victor's
+  clinic in Hammerfall instead of the Alliance clinic in Theramore (thanks
+  Gripps for the report, #3706, and ESp3cter for the fix, #3738).
+- Off the Gnomeregan and Thunder Bluff lifts at the top, the arrow no longer
+  says "Ride the elevator up" again. (#3734)
+- Dungeon hand-in guides: an errand item from someone who walks around shows
+  every place they walk, as the leveling guides do. The Ruins of Lordaeron's
+  Unending Torment shows Tawny Grisette's whole circuit of the Undercity's
+  Trade Quarter (thanks Uhohhotdog).
+- While you're here offers hand-ins to NPCs a short staircase away, such as
+  Loremaster Dibbs and Magistrate Maleb upstairs in Southshore's town hall,
+  instead of turning them away as "another floor" (thanks Lamonk for the
+  report, #3751, and PRDesrochers for the fix, #3864).
+- Gear upgrades read an item's "Classes:" line when Polestar's item list has
+  no entry for it, so a Paladin-only belt such as Vindicator's Belt is no
+  longer an upgrade for a Warrior (thanks imp, #3785).
+- The Settings window keeps the size you chose: a Settings scale you had set
+  carries over so the window draws as large as before (130 % and 140 % draw at
+  the largest size there is now, a little smaller). The Guides window's own
+  scale is unchanged. (#3789)
+- A mage with Reagent Economy is offered city teleports with no Rune of
+  Teleportation in the bags: without a rune, Polestar asks the game whether
+  the teleport can be cast (thanks Aireil, #3815).
+- The guide menu no longer fails with a Lua error when a community pack has
+  guides at the same level that hand over to each other (a pack's starting
+  zones each offering the others next). Guides that hand over one way are
+  still listed in the order they are played (thanks Catagris, #3817).
+- Profession guides: a "Learn" line for a recipe you have not bought yet
+  leads the arrow to the recipe's vendor, the same one the shopping step
+  picks, until the recipe is in your bags (Hot Lion Chops in Cooking 1-300,
+  and the other recipes the guides buy) (thanks charlesketchup, #3823).
+- The route line no longer depends on the arrow: with the arrow switched
+  off, the way to each new step is still found and drawn on the world map
+  and the minimap, and Settings says that Arrow and Route lines are two
+  switches. Arrived in a kill step's area, the arrow stays down while you
+  fight within 60 yd of it on open ground, also when the step moves on to
+  another of its camps there, and comes back once you leave or the next
+  goal comes up (thanks flep, #3828).
+- The arrow knows the enemy towns of Forever's new zones: Rog'mar and Farholde
+  Keep in the Riverglades and the other Forever camps of one side now count as
+  hostile towns, so the walk goes round them and the arrow warns when it has
+  to go through. Shen'dar Village and Mount Hyjal's Elderwild, which both
+  sides share, are no enemy towns. (thanks Semper, #3699, #3830)
+- Lookup: a quest that asks for an item only another quest gives as its reward
+  does that quest first. The Videre Elixir now sends you for Gregan
+  Brewspewer's own Videre Elixir quest and its Evoroot before the elixir
+  (thanks fekz).
+- When the arrow is on a point you picked yourself on the world map or the
+  minimap (or with /way), the guide window now says so ("On the way to your
+  map point") with a Back to the guide link, so the arrow never looks like
+  the guide's own step. (thanks nick, #3843)
+- Stranglethorn Vale (Alliance 30-40): the Stranglethorn Tigers step says they
+  are on both sides of Nesingwary's camp, and the arrow takes the eastern
+  group (thanks nick).
+- Dun Morogh (Dwarf and Gnome): Pilot Hammerfoot at the North Gate comes
+  before the South Gate, so you go down to the Loch Modan tunnel once (thanks
+  TheMoon).
+- The Report a problem window no longer shakes up and down while it is open:
+  it laid itself out again on every frame, and the GitHub line under it came
+  out one line longer every other time. It now lays itself out only when
+  something changed, opens on whole pixels and stays on the screen by itself.
+  (thanks Semper, #3699)
+- Leveling guides opened fresh start in the zone they are named for: the
+  carried errands and the stops on the way that are there for players coming
+  from the guide before (the second Stranglethorn visit before Feralas &
+  Tanaris, the capital stops before Thousand Needles, Dustwallow, the Barrens,
+  Ashenvale, Un'Goro, the Burning Steppes and the Plaguelands) show only while
+  you carry their quests (thanks gidi_).
+- The Atlas layout and tab styles are now a section of the What's new window
+  instead of a card of their own: the buttons are always Standard and Atlas,
+  with "(your current)" after yours, so a player already on Atlas sees the
+  difference too. The ✕ still puts your setup back. (#3876)
+- Atlas's goal lines no longer show the quest's level, as the guide window
+  never does. (#3876)
+- The Attunements page is laid out like the Dungeons page: a card for each
+  attunement and key with the instance's own loading-screen picture, raids
+  first, done ones dimmed at the end, and a key for its icon. Each card is
+  titled with the dungeon or raid it opens, and the key's or attunement's
+  own name leads the line under it. (#3877)
+- With the Atlas layout, a notice whose text is long (Fresh start, the
+  outlevelled offer) keeps the card's full width and puts its link on its own
+  line under the text at the right, instead of squeezing the text into a
+  narrow column beside it. (#3878)
+- Polestar does less every frame: standing still, the arrow checks your
+  position half as often, and walking, the minimap's pins and route line move
+  when they would move a visible amount, not every frame (in our testing,
+  about 80% less work for the minimap while walking). /polestar perf report
+  now keeps its five largest frames for the report. (thanks Fitz, #3881)
+- Picking a skin, or the Atlas layout, no longer freezes the game for about a
+  second: Polestar builds only the skin you use, not all ten at once. (#3881)
+- A walk to a portal passes once the portal has taken you through: in
+  Darnassus, "Portal to Darnassus" no longer waits for you to stand in the
+  portal's middle in Rut'theran Village, and the same holds for the walks to
+  the portal back down and to the Rohashi Spires portal (thanks lordp, #3906).
+- Spirit Totem and Da Voodoo (Shaman): Elemental Water now leads to the
+  Cresting Exiles at the Circle of East Binding in Arathi Highlands, where
+  players loot it, instead of the elite Summoned Guardian (thanks Grim,
+  #3907).
+- Lookup: the A Supernatural Device chain follows Forever's own An Earnest
+  Proposition for Mages (84149), Paladins (84150 from Deliana, 97411 from
+  Mokvar), Shamans (84160) and Warlocks (84161), with each one's samples and
+  bracers, instead of waiting for the old version you are never offered
+  (thanks Deadshot, #3918).
+- Mount Hyjal: the walk to the ancients' outpost no longer has you kill the
+  Tainted Shrubbery before Leaves to Ligatures is in your log, where their
+  leaves don't drop yet; the shrub field after the outpost does both quests
+  (thanks Sekyno, #3927).
+- Western Plaguelands, A Matter of Time: the arrow takes you round four grain
+  silos on the north side of Andorhal for the Temporal Displacer and its
+  parasites, instead of one spot (thanks Nostaroi).
+- Freedoom Arcade on an AZERTY keyboard: `/doom keys azerty` plays on ZQSD,
+  and `/doom keys wow` plays with the keys your character moves with in WoW
+  and your action button 1-7 keys, on any keyboard layout. A character who
+  moves forward with another key than W is told once (thanks petllama,
+  #3203, #3204).
+- A goal on a floor the walking maps don't join is walked to again: in a
+  capital the walk without the goal's height is taken when it is no detour
+  (Rilli Greasygob in Orgrimmar's Valley of Honor: a 759 yd walk again
+  instead of a straight line across the city), and the travel plan offers the
+  direct walk to such a goal (the Splithoof Crag chest: a 22 s walk instead of
+  4:39 up the Great Lift and through the Barrens). Thanks to the reporters of
+  #2143 and #2270.
+- On "kill these as you meet them" steps that also have things to pick up or
+  use at a place, the arrow now takes you to those places first, nearest
+  first, and names the mobs to kill on the way; the kills lead once the
+  places are done (Felix's parts in Coldridge Valley before the last
+  whelps). On steps of kills alone the nearest camp is measured to its
+  middle, so a wide area round you no longer always wins. Within 60 yd of
+  such a target on open ground the arrow shows no route line (thanks Tilman,
+  #3598, and Fitz, #3641).
+- The arrow forgets your flight paths far less: a continent counts as checked
+  only once a flight map has opened there (one flight path known another way
+  no longer made every other flight master one to walk to), a landing marks
+  its flight master known, a flight path the map proves missing is forgotten,
+  and the list is kept a second time account-wide, so a lost or reset
+  character save no longer loses it. A flight master you may have costs the
+  plan seconds, not a minute, and its leg says "(assumed)". When a long walk
+  would be a flight with a flight path Polestar doesn't know you have,
+  `/polestar route` and the report say which one. `/polestar flights` lists
+  them (`reset` forgets them). Thanks to the reporters of #3632, #3062 and
+  #3290.
+- While you're here and the arrow no longer place an item's drop where a few
+  players took its quest with the item already in their bags: at Camp Taurajo
+  the Razormane War Shield, Wand and Backstabber showed as right beside you,
+  while the Razormane are at Blackthorn Ridge (thanks Fitz, #3788).
+- Smoother frames while the arrow finds a walk on a busy machine: the walking
+  search now takes only what your game's frame leaves free, so it no longer
+  turns a full frame into a dropped one (with the game at 15 ms a frame, the
+  search pushed every frame it ran in past 16.7 ms; now, in our testing,
+  about 1 in 100). A new goal still gets its route in a few seconds.
+  `/polestar perf` now names the timers and calls it showed as "?", and says
+  what else happened in a slow frame no handler accounts for (thanks Fitz,
+  #3640).
+- Walks are drawn straighter round buildings, fences and orchards: the line
+  reaches past a corner it can't see round to the path's next turns beyond it,
+  not only to the first turn, while still keeping to a road where the walk
+  followed one (Hillsbrad Fields' hop to the peasants: 159 yd instead of 164).
+  Thanks to Fitz (#3641).
+- A quest goal inside the other faction's town (Hillsbrad Fields for the
+  Horde) is walked to by the town's own streets again, as in 0.4.1: the route
+  no longer loops round its buildings to keep out of a town you are walking
+  into, and the walk is found, in our testing, more than twice as fast. The
+  town is still named as hostile (thanks Fitz, #3641).
+- The arrow takes your own way where the walking maps miss a gap: the walks
+  it finds go through the gaps you have just walked through (an orchard, a
+  fence's opening), so after you walk round the other side of a farmhouse the
+  line follows you instead of sending you back round. A wall between you and
+  the line now counts as off the route even close to it. `/polestar report`
+  lists where you walked through what the maps close, so the maps can be
+  fixed (thanks Fitz, #3641).
+- Atlas layout: in a narrow guide window the guide's title stays in the
+  header. It is cut short with "..." first, then the step count drops its
+  arrows, then it shows the step number alone, and only then does the title
+  go (thanks TTik3r, #2797).
+- Atlas, an optional layout for the guide window, with its own card in the
+  guide window's Presets: the step as a node on a timeline with its goals one
+  line each, Up next on a rail that fades ahead (folded to its heading with
+  Expand Up next off), the tip under the goals, the XP row on the timeline's
+  columns, and While you're here, Still to do, Optional and Training due as
+  cards above the window. The row the arrow points at is lit by a soft wash
+  in your target bar colour, on the step and on the cards alike. Picking the
+  Atlas card chooses the layout only: your skin stays yours. Polestar's own
+  layout stays the default. The Atlas colours are a skin of their own too.
+- Guide window: settings the Atlas layout starts from, each off or as before
+  by default: Steps before (0 to 5 dimmed lines over the step, marked done or
+  skipped; click one to go back), an All steps button in the step bar, a
+  Journey style (a layout may offer more than under the step) and a notice's
+  action on its first line. A layout may also default the step number's size
+  and the step card's gaps (over and under the step's title, over and round
+  the tip, Up next's and the steps before's rows, the XP row).
+- Atlas in the game looks: the cards over the guide window (Along the way,
+  Party) wear the window's own frame (Classic's chat rim, Blizzard's meter,
+  WoW Forever's bronze line) instead of a flat panel, and cast no shadow of
+  their own. With Boosted Rest under the XP line, the two lines sit centred
+  in the row and Rest no longer runs past its bottom (thanks TTik3r, #2797).
+- Attunements: the Horde's Dalaran Sewer Key guide now ends when you take
+  Heart of Disruption, which hands you the key, and says to keep the quest
+  in your log; before, it had you finish and hand it in. New on the
+  dungeon pages: the Tome of Dalaran (Lyn the Ignored), the Scepter of
+  Celebras (Maraudon) and the Krol'dok Compound Key.
+- Attunement guides say what to do where the quest itself does not: the
+  Core Fragment by the Molten Core portal, Squire Rowe before Reginald
+  Windsor, the Amulet of Draconic Subversion for Emberstrife, the Beacon
+  Torch and the Thorium Bars for the Scholomance key, the escorts. A quest
+  that needs a standing starts with it, and Drakkisath's Brand, Franclorn's
+  monument and Doan's Strongbox are now at their dungeon's entrance.
+- Opening your bags for the first time after logging in no longer stalls the
+  game for a moment: the list of quest items left over from finished quests is
+  built over a few frames instead of all at once.
+- Guide window: the item a gear upgrade or bags-full notice names shows its
+  tooltip on hover, and Shift-click links it in chat or Ctrl-click tries it
+  on (thanks Liquidor, #2826).
+- The guide window keeps its gold for the goal you are on: a banner's tint
+  and icon now follow its kind (full bags in the warning colour, trainer and
+  riding notices in the people colour, the rest neutral), and resting goal
+  glyphs, While you're here icons and Share are dim. Quest names stay gold
+  (thanks TTik3r, #3049).
+- The Barrens (Horde): Thork's Supplies for the Crossroads and The Disruption
+  Ends are now group choices. Their crates and Kreenig Snarlsnout stand among
+  the Razormane camp's level 18-19 elite quilboar east of the Crossroads,
+  where players following the guide kept dying. Finish the Raptor Heads now
+  points at the open plains north of Echeyakee's lair, away from the camp,
+  and Centaur Bracers warns about the Kolkar packs and Regthar's
+  Counterattack! waves.
+- Blacksmithing: Magnus Frostwake's two thorium axe plans are optional now. He
+  is a ghost you see only with the Spectral Essence trinket on, from a level
+  55 Scholomance chain, and the plan steps say so. The plans, their learns and
+  the Dense Grinding Stones for the axes no longer hold the guide: the skill
+  steps to 285 finish with any recipe (thanks Encrypt512bit and Sylliad,
+  #3140, #3272).
+- A purchase for a quest the guide leaves out (Skip grey quests) goes with
+  it: Riverglades no longer asks for 5 Holy Candles for a skipped Keeping the
+  Light On, and your bags no longer keep them for it (thanks imp for the
+  report, #3458).
+- Start zones: every start campfire's Camping 101 is in the guide now, for
+  every profession the campfire offers, not only those whose trainer stood on
+  the route. With the profession learned, the guide takes it at the campfire
+  and leads you to its trainer once your skill is 20, in the start zone or on
+  the way on (Stormwind, Ironforge, Darnassus, Auberdine, Sen'jin Village, the
+  western Barrens); without it you never see either step (thanks Liquidor).
+- Ragefire Chasm's entrance is in the Cleft of Shadow again, not at
+  Orgrimmar's south gate, and the Hall of Thanes' entrance is below Ironforge,
+  at its door's floor: players' recordings place both doors there. (thanks
+  davidcroteau0713, #3562, and Palmz, #2447)
+- A finished dungeon quest is listed among the quests no open guide hands in
+  while only that dungeon's pick-up guide is open in a tab: the pick-up guide
+  hands nothing in, so these quests showed nowhere. The dungeon's hand-in
+  guide, open in a tab, still hands them in (thanks TTik3r, #3374).
+- Settings > Guide > Window > Show and hide has Chat messages: off, Polestar
+  no longer writes in chat about what it did for you, such as "Choose a reward
+  to finish the turn-in" or upgraded action buttons. Errors and command
+  replies still show (#2527) (thanks TTik3r, #3060).
+- Guide window: the class quest card counts against the window's maximum
+  height while it shows above or below it, so window and card together keep
+  to it and the goals scroll instead; the goals' scroll stops on a whole goal
+  at the top, the last stop too. (thanks soulrocha, #1066)
+- The class quest card no longer offers a chain whose ability you already
+  know under another spell id: a Highborne hunter with Tame Beast was offered
+  the taming quests at 35 (thanks FleshExpress, #3020), and a Skyborne druid
+  with Bear Form the Moonglade chain (thanks troublegum_org, #1935).
+- A class quest is no longer offered once you are 5 levels past the top of
+  its class guide's level band, unless it rewards a spell you still don't
+  have, and a class guide says you have outlevelled it from that level, not
+  sooner (thanks NoThink for the report, #3845).
+- The class quest card: hover its icon or its "Learn ..." line to see the
+  game's tooltip of the spell or item the quest chain gives, so you can read
+  what it does before you take the quest; Shift-click links it in chat
+  (thanks petllama, #3384).
+- The class quest card can be made smaller or turned off: Settings > Alerts &
+  toasts > Class quest card > Show (Full, Compact or Off). Off gives the
+  quest's accept back its own row; Full still turns compact with the window
+  (thanks TTik3r, #3047).
+- Class quest cards follow the 0.4.3 quest data: The Quarry's Smith in Dun
+  Morogh (a quest any class can take) and Lorax's Tale (Blacksmithing) no
+  longer count as class quests, and the old Tier 0.5 belt and bracer quests,
+  which only Forever's own Deliana and Mokvar give in their own versions,
+  are gone from the cards.
+- A choice in a confirm window now runs before the window closes, as the
+  game's own popups do, so a choice that needs your click (such as reloading
+  the interface) still has it. A choice that fails closes the window and
+  reports its error as before (thanks TTik3r, #3375).
+- In the Hearth and Lanterns looks, the Apply button of the profile confirm
+  window is filled like every other main button instead of looking disabled
+  (thanks TTik3r, #3375).
+- A reset that asks you to type a word now accepts it in any case in every
+  language: "zurücksetzen" unlocks "ZURÜCKSETZEN", and "сброс" unlocks
+  "СБРОС". Only plain English letters were matched in any case before (thanks
+  TTik3r, #3177).
+- The Guiding Stars page is refreshed for 0.4.3: new supporters, and the
+  contributors and bug reporters counted up to this release.
+- Dalaran Patrols: the Dalaran Summoners and Elemental Slaves are marked
+  around the ruins outside the dome, where players fight them, not up the
+  stairs among the guards or south of the dome (thanks Merkanex, #2861).
+- The quest data is rebuilt on a newer copy of the quest database (1.1.5) and
+  players' recordings: newer quest levels, prerequisites and NPC places, while
+  the race limits, givers and NPC spots players meet in the game are kept
+  where the new data disagreed.
+- Herbalism: Goldthorn and Khadgar's Whisker (185-210) are now picked in Swamp
+  of Sorrows instead of Feralas, and Dreamfoil and Plaguebloom (285-300) in
+  Felwood instead of Western Plaguelands, where the new herb data places more
+  of them.
+---
+- German and French: 31 more guide texts each (the Hinterlands, the paladin
+  and shaman class quests, Hillsbrad Foothills, Feralas, Tirisfal Glades,
+  Stranglethorn Vale, Wetlands, Desolace, Tanaris, Riverglades and the Fishing
+  guide) now read in German and French (thanks bumblei3, #2887).
+- German: the Mount Hyjal guide reads in German (thanks bumblei3, #3312).
+- German: 623 more guide texts that `next` added since the last German wave
+  read in German.
+- The Drowned City has one place now, its page in the Dungeons window: the two
+  guides under Miscellaneous are gone (creazy231 keeps them in his community
+  addon, Forever Dungeon Quests). Its Horde hand-in guide also takes A Tale
+  Spun Around the Fire to Master Gadrin in Sen'jin Village, on the trip to
+  Mulgore for Mazu'kon's idol (thanks creazy231).
+- Dungeon pages and the Dungeon Set 2 chain: An Earnest Proposition and Just
+  Compensation are listed once, as Deliana in Ironforge and Mokvar in
+  Orgrimmar give them on Forever; the old copies from a Deliana and Mokvar
+  who are not in the game are gone, and A Supernatural Device and In Search
+  of Anthion follow Forever's versions.
+- Blackrock Spire pick-up guide (Horde): take Blood and Thunder from Warlord
+  Goretooth in Kargath first; Warlord's Command comes from his written command
+  once it is handed in, never from his window.
+- Spanish (Spain): 4,994 more guide texts read in Spanish: the class quests,
+  the zones of both sides, the professions, reputations, mounts, pets and
+  collectibles (thanks bumblei3, #2980).
+- Spanish (Spain): the Mount Hyjal guide reads in Spanish (thanks bumblei3,
+  #3313).
+- Mexican Spanish: the Horde 30-50 guides read in Spanish (thanks
+  Reaperwest, #3461).
+- Mexican Spanish: the Horde 50-60 guides read in Spanish (thanks
+  Reaperwest, #3462).
+- Mexican Spanish: the Alliance 30-50 guides read in Spanish (thanks
+  Reaperwest, #3467).
+- Mexican Spanish: the Alliance 50-60 guides read in Spanish (thanks
+  Reaperwest, #3468).
+- Mexican Spanish: the starting zones, the 10-30 guides, the Drowned City
+  and the remaining guide texts read in Spanish (thanks Reaperwest, #3469).
+- Mexican Spanish: the interface texts new or reworded in 0.4.2 read in
+  Spanish (thanks Reaperwest, #3475).
+- Mexican Spanish: 122 more guide texts (the Drowned City, Hillsbrad
+  Foothills, Stranglethorn Vale, Wetlands, Desolace, Tanaris, Riverglades, the
+  Fishing guide, the paladin and shaman class quests, the Barrens, Ashenvale,
+  Feralas, Dustwallow Marsh, Tirisfal Glades and four reputation labels) now
+  read in Spanish (thanks bumblei3, #2890).
+- Mexican Spanish: the Mount Hyjal guide reads in Spanish (thanks Reaperwest,
+  #3460).
+- Settings: the Skin section on the Theme page's Essentials tab now shows
+  only the first six looks, plus the one in use if it is not among them. Its
+  More link opens the full list on the Colour tab (thanks TTik3r, #3179).
+- Fishing 125-225 (Undead): the Hillsbrad coast pin is on the sea coast
+  south-east of Southshore, out of its guards' reach, instead of the lake
+  south of Tarren Mill. Coast spots leave out lake and river schools, and a
+  faction's fishing spots keep clear of the other side's towns (thanks
+  Hotline, #3759).
+- With Open the flight map on, a flight master who offers a quest (Devrak's
+  Ride to Orgrimmar, Gryth Thurden's Return to Brock) keeps his window open
+  again, so you see the quest; you pick the flight line yourself, one click
+  (#3428).
+- Tetris joins Freedoom Arcade and Sky Jewels on flights: pick it on the card
+  under the flight timer, and it becomes the game the card offers. Tetris
+  saves its board and best score when a flight ends or a fight starts, and
+  resumes with the active piece back at the top. `/polestar tetris` opens it
+  any time (thanks beemerwt, #3485).
+- The line at the foot of the guide window says "Next step:" when it names
+  the next step, so it no longer reads like the "Then:" rows of the step
+  you are on (thanks TTik3r, #3055).
+- The fresh start note is a calm offer now: "Some of this guide's quests
+  follow on from The Barrens. Start there for the full set, or carry on
+  here", with no percent and no minutes. It counts only the earlier quests
+  that still pay you XP, by what they pay at your level (thanks Fitz, #3879).
+- French: the Mount Hyjal guide reads in French (thanks bumblei3, #3316).
+- French: 11 step titles share one wording with the rest of the guides
+  (thanks bumblei3, #2782).
+- Profession guides: a skinning, mining or herb step's target button no
+  longer names creatures from other zones that happen to drop the material
+  (a Darkshore Medium Leather step listed Feralas ogres); the step's tip names
+  the beasts to skin there (thanks Andeh, #3135).
+- Mining, Herbalism and Skinning guides follow the newer node and beast data:
+  Mining 275-300 goes to the Eastern Plaguelands, Skinning 225-250 to The
+  Hinterlands, and many loop waypoints moved to where the nodes now are. A
+  band stays in the zone of the band before when another zone is only about
+  as good, so Skinning 125-150 stays in Ashenvale. The While you're here
+  gathering spots follow the same data (#3444).
+- Gear advice now uses Forever's own item stats, read from the game's item
+  tables and the changes Forever's server sends: about 1,600 Forever items
+  that had no stats before are scored, retuned items use their current item
+  levels, required levels, damage and bonuses (Lookup shows Impaling Harpoon
+  at level 17, as the game does, not 20), and crit, hit and dodge from
+  Forever's ratings count. Racial traits follow the game's current racials:
+  the Human's spirit bonus is 10%, the Tauren's 5% health makes stamina worth
+  a little more, the Gnome's 5% mana counts for its mana classes only, and the
+  old sword, axe and mace specialisations, which Forever's racials no longer
+  have, stop favouring those weapons (thanks AbaddonAbatu, who found the
+  required levels).
+- Blackrock Depths' pick-up and hand-in guides: Franclorn Forgewright (Dark
+  Iron Legacy) is seen only while you are dead. His steps are now optional and
+  say so on the step itself, compact mode included: die nearby and talk to
+  him as a ghost, or skip the quest (#558).
+- Hovering a goal about an item in the guide window (buy, collect, use,
+  craft) shows the game's tooltip of that item, with the goal and the guide's
+  lines under it (thanks TTik3r, #3156).
+- At the end of a guide, the guide window holds the button to the next
+  guide; the end-of-guide window is its summary, with Close (or Back to step
+  N), and both name the next guide the same way: "Next: Westfall (10–17)"
+  (thanks TTik3r, #3048).
+- The guide window's complete page offers the next guide as a Play next card:
+  the zone's art, the guide and its levels, why it is next, and one Start
+  button, with an Other guides link under it that opens the guide menu. While
+  the guide holds steps or quests you skipped, a Review N skipped link over
+  Other guides opens the step list, where each has Unskip it (thanks TTik3r,
+  #3152).
+- A leveling guide whose last step you finish early, by a hand-in from a
+  "While you're here" line or by going ahead to its last NPC, no longer says
+  it has ended while earlier steps are still open. The window now says how
+  many steps are left, with "Back to step N", and the end with the next
+  guide comes once those steps are done or skipped (thanks muffe, #3501,
+  #3517).
+- Guide window: a "Window height" option. Fixed keeps the window at the height
+  you set, like any resizable window (a long step scrolls); Follows the step,
+  the default, grows with the step up to it as before; Automatic uses all the
+  free room on screen, less the class quest card. The height reads in your
+  screen's own pixels, whatever the UI scale, and as a share of the screen:
+  click the number to type the pixels, or drag the grip up or down (Fixed
+  and Automatic): it sits on the edge that moves (just over the top right
+  with Grow upward; under Follows the step it keeps the corner and sets the
+  width), and a line with the pixels shows the height while you drag. With
+  Fixed, the progress bar stays right under the last goal (the free room
+  past it), or on the window's edge if you prefer. (thanks soulrocha, #1067,
+  and Merkanex, #2542)
+- Guide window: the menu is shorter and in groups. Compact mode, Transparent,
+  Lock window and Pause are a row of icons at its top, lit while on; pointing
+  at one names it and says On or Off in a tooltip. While Polestar is paused, a
+  line under the row says "Polestar is paused" and shows the name and state
+  there instead. Hide window leaves the menu: hidden from there, the window
+  had no way back but `/polestar show`. Then come the guide and its tabs, the
+  step, the quest log, settings and tools, each group under a thin line, and
+  Reset guide progress alone at the foot, in red (it still asks twice). Every
+  entry is in view, never a list to filter. Skip this step, Report a problem
+  and Lookup leave the menu while the header shows their buttons, and come
+  back when those are off. The pin rows have their pin icon. In the quest log
+  group, "Hand in finished quests" and "Clean up quest log" are always there:
+  greyed out as "None to hand in" and "Quest log is clean" when there is
+  nothing to do (thanks TTik3r, #3073).
+- Polestar's guides take less memory: class, profession, reputation,
+  collectible and exploration guides now load their steps only when you open
+  one, and let them go again when you close its tab. The guide menu still
+  lists them all, with their facts.
+- Scarlet Diversions (Horde): the Bulwark step now asks you to take the Flame
+  in a Bottle from the crate next to High Executor Derrington, the item that
+  torches the Scarlet tent (thanks fekz, #3299).
+- Hillsbrad Foothills (Horde): the Azurelode Mine step leads you to the mine's
+  mouth first, then to the miners inside, instead of onto the hill above them
+  (thanks Degen G., #3642).
+- What Is Love? (warlock incubus): the step says to throw the lit torch onto
+  the archaeologist's cart outside the house, which draws the figure inside
+  away so you can take the figurine (thanks Bussincider, #3346).
+- Riverglades (both factions): The Monster Surfaces leads to where you call
+  the Monstrous Threshadon up, by right-clicking what floats in the water
+  (thanks Joogz, #3036).
+- Riverglades (Alliance): the Loose Soil graves come once you carry a Farmers'
+  Memento, so While you're here no longer offers them before (thanks imp,
+  #3550).
+- Mount Hyjal: Drawing Down the Malevolent is a normal step for everyone, with
+  the tip to drain each demon with Elaena's eye first (thanks Stö, #3537).
+  Blademaster's Bonfires asks you to light both bonfires before the hand-in
+  (thanks Stö, #3531).
+- My Little Friends (Alliance): each specimen is caught with the Entomology
+  Starter Kit's Bug Catching Net; the step no longer says to kill the critter
+  (thanks Rockout, #3545).
+- Dustwallow Marsh (Horde): Stinky's Escape comes from level 36, when Stinky
+  offers it (thanks PierreAnken, #3192).
+- Desolace (both factions): Get Me Out of Here! says up front that six
+  centaurs attack during the escort and to bring a friend or skip it alone;
+  Hornizz's hand-in comes only with the escort done (thanks Cobra and Gindry,
+  #3347, #2755).
+- Tanaris (Alliance): Oasis is no longer offered by While you're here before
+  Tooga's Quest is handed in, when Tooga gives it (thanks Gindry, #3546).
+- Guide titles now name the zones you quest in, in the order the route walks
+  them; a guide's details show where it quests (the zones its title names and
+  those with six quest steps for you) and where it passes through.
+- The guide window menu has "Reset window size": it puts the window's width,
+  scale and height cap back to their defaults, leaving it where you put it.
+  The window also never shrinks out of reading: its scale stays between 50%
+  and 200%, and the height cap leaves it at least 200 tall (thanks TTik3r,
+  #3095).
+- Guide window: the tabs come in four styles, picked with Tab style next to
+  the Tabs switch in Settings: Above the step bar (as before, and still the
+  default), Title menu (the guide's name opens a list of your open guides),
+  On the top edge (icon tabs over the window, joined to it without a seam)
+  and Down the left side. Each keeps selecting, the right-click menu,
+  middle-click to close, "+", Reopen and the six-tab limit. Compact mode
+  keeps the style you picked. In the transparent style the tabs go clear
+  with the window, their accent mark kept.
+- Guide window tab styles in the game looks (WoW Forever, Blizzard,
+  Classic): Down the left side and On the top edge leave the look's own
+  frame open where the tabs meet the window, so they join it and no longer
+  stand beside it as a box of their own (thanks TTik3r, #2796).
+- Guides: a hand-in for a quest you carry from an earlier guide now waits
+  until the quest is done, instead of sending you to hand in work you haven't
+  finished: Thundering Hearts in the Undercity (thanks FeelTheGurn, #3529),
+  Hostile Takeover and Some Assembly Required in Booty Bay (thanks Darian,
+  #3339), and 49 more hand-ins on both factions' routes.
+- Guides: when you handed in a quest from an earlier guide before the guide
+  got there, its next part is still offered: The Swarm Grows from Moktar Krin
+  in Thousand Needles (thanks ODAHZ, #3623), and 28 more chains.
+- Burning Steppes (Alliance): the trip through the Hinterlands for The Super
+  Snapper FX comes only with the quest in your log; without it the guide
+  flies you from Ironforge straight to Southshore (thanks Dahai.Li, #3337).
+- The Hall of Thanes pick-up guide does the Dun Morogh part first (the
+  Underground Map and Earthseer Farsen), on the way in, then takes Thom
+  Filch's and Afadra Dunwall's quests beside the entrance, now at the spot
+  where players walk in (thanks BestOfLazy for the report, #3609).
+- The guide window's "finished quests to hand in elsewhere" line follows
+  your quest log as it changes, so it and the list it opens always count the
+  same quests (thanks LaboredGuineaPig and Megabite for the reports, #3568,
+  #3410).
+- Guide window in Hearth: the All steps and Skip buttons in the header bar
+  now have the same plank as the menu, search, report and nearby buttons
+  beside them (thanks TTik3r, #2797).
+- Guide menu: Home puts your active tab first, as a wide card over its zone
+  with its full name, the step you're on, its progress and a Continue
+  button that takes you straight back to it (its ··· has Close tab, Move
+  left and Move right). Your other tabs follow as rows with a small
+  progress bar, and each suggestion says why it's there ("Fits level 24",
+  "After Westfall"). The details beside Home show the top suggestion. A new
+  character gets a "Start here" card with Load guide, the other guides for
+  their level and buttons for Leveling, Class, Professions and Import. The
+  header reads "Guides" with your level and faction, and a name cut short
+  (on Home, a community pack in the sidebar, the Zones fact) shows whole
+  when you point at it (thanks TTik3r, #3150).
+- Guide menu: a Home row with a Group tag no longer cuts its title down to
+  "Elw..." or draws the tag over the right-hand note ("After Dun Morogh ·
+  ..."). The note gives way first and is cut with "...", the title keeps a
+  readable width, and the tag never sits over text (thanks TTik3r, #3150).
+- The mage guide for Arcane Refreshment describes Hydrospawn’s knockback in
+  translated tips (thanks nepyanbin, #3131).
+- An item's tooltip lists the guides that use it: the guide you are on, with
+  its step, then the next guides of your route, under "Used in guides:"
+  ("Don't sell, used in guides:" while a merchant is open). Long step titles
+  are cut short (thanks TTik3r, #3154).
+- Korean: 3,041 more guide texts read in Korean: the profession, reputation,
+  class and collectible guides and many zones of both sides, with the
+  client's names for mobs and items (thanks bumblei3, #2759).
+- Paladin class guide: Seeking the Kor Gem counts as done once An Underrated
+  Talent is taken or handed in. The game never marks the Kor Gem quest
+  completed, so the guide waited on its accept (thanks Juamillas, #2465).
+- German, French, Brazilian Portuguese, Mexican Spanish, Simplified Chinese
+  and Traditional Chinese: the Drulzegar Skraghook and Other Fish to Fry steps
+  of the Horde Thousand Needles guide (thanks bumblei3, #3166).
+- A quest the guide leaves out because a chain from an earlier guide is
+  missing now names that earlier guide's quest, never one of the guide
+  you're on ("needs Blood Shards of Agamaggan from The Barrens", not "needs
+  Betrayal from Within") (thanks Fitz, #3880).
+- Settings, new page: hovering a row on a Look tab no longer moves its
+  preview out of the side panel to the top of the page.
+- Guide window, transparent style: in a game look the side tab strip and the
+  edge tabs no longer draw a ground behind them.
+- Lookup no longer offers quests the game keeps unfinished or free ("<NYI>
+  Flirting With Darkness", "REUSEME"), nor A Taste of Darkness, which is not
+  in the game on Forever.
+- An object the game data has no name for, such as one of Flintfire's
+  Shipment's sources, reads "Unnamed object" in Lookup and the quest data.
+- Lookup's quest guides send you to the dungeon entrance for an item or target
+  that is inside a dungeon, and say what is inside: What Comes Around... left
+  the arrow beside Guard Berton instead of pointing at the Stockade (thanks
+  danipralea, #3613).
+- After a step change the travel planner no longer searches walks from far-off
+  flight masters and inns that could never beat walking from where you stand:
+  from the Charred Vale to Sun Rock's turn-ins that search took 3 ms of every
+  frame for 19 seconds, and now about 5 seconds.
+- The guide window menu has "Hand in finished quests (N)": one click builds
+  the hand-in guide for the finished quests your guides won't hand in,
+  nearest first. With none, the row says "None to hand in" (thanks TTik3r,
+  #3073).
+- Spawn markers for your quests: a skull on the world map and the minimap at
+  every spawn of the mobs your quests need, one colour per quest and a ring
+  per mob, with a legend on the world map (hover a row to light its markers,
+  click it to hide them). Things you pick up or use, such as Dry Branches,
+  get the pickup bag. By default only the quests of the guide step you're on.
+  Settings → Look → Map pins → Spawn markers: on for new installs, off until
+  you turn it on if you played before (thanks rohkin, #1129).
+- Nearest class trainer: where a town has several trainers of your class side
+  by side, Polestar picks the one most players train with, so in Darnassus a
+  Hunter is sent to Jocaste in the Cenarion Enclave, not up the tower to
+  Jeen'ra Nightrunner (thanks nes).
+- Guides: an escort or a taming now has a step of its own, so skipping it no
+  longer skips another quest's work in the same place: Kodo Roundup and the
+  Scorpashi venom in Desolace (thanks Tilman, #3385), and the escorts of
+  Therylune and Volcor (Darkshore), Zimmix (Stranglethorn, both factions),
+  Ruul Snowhoof, Lakota Windsong and Pao'ka Swiftmountain (Horde Ashenvale and
+  Thousand Needles).
+- Other tab card: pointing at it no longer turns it solid light blue for
+  good, hiding its stripe, icon and arrow behind a bright band.
+- Atlas: the other tab card stands above the guide window with While you're
+  here and the other cards, on the window's ground, with a × that puts it
+  away until you are out of range.
+- With two guides open in tabs, the guide window shows a card when the other
+  tab's next step is close (within 30 yd; it stays until you are 300 yd
+  away). It names that tab and wears a look of its own, so it is never read
+  as a step of the guide on screen; click it to switch to that tab. Turn it
+  off with Other tab nearby in Settings > Guide window > Parts (#2783) (thanks
+  TTik3r, #3061).
+- The guide window no longer stutters for a moment when a guide ends or when
+  you open another guide after finishing one: the finished guide's page
+  counted your skipped steps by reading every step of the guide each time it
+  was drawn, and now reads only the steps you skipped something in.
+- A pick-up you cannot take because you never did the quest before it no
+  longer holds the guide, right after a step the guide passes for you, until
+  something else happens in the game: it moves on at once. Seen when starting
+  a guide partway along the route, without the guides before it (Call of
+  Water at Brine in the Barrens, Book of the Ancients in Desolace, Excelsior
+  in Booty Bay, Seeking Spiritual Aid in Winterspring, Meet at the Grave in
+  the Eastern Plaguelands).
+- The Guides window and the Settings window each have their own scale; one
+  no longer resizes the other. The Guides window starts at the scale your
+  old Menu scale had, so it does not change size. Its size is a small button
+  beside the close button on every page: click it for the sizes from 70 % to
+  140 %, right-click to go back to 100 %. The Settings window keeps its
+  Settings scale slider.
+- The Settings window is wider and shorter by default (16:9 instead of about
+  4:3); a Settings scale you set keeps its size. Both windows
+  stay inside the screen, and a scale from an imported profile is held to
+  70 % to 140 % (thanks TTik3r, #3183).
+- Dungeon pick-up guides: the first line now reads "7 of this guide's 10 steps
+  are prerequisite quests (about 1 h 10 min)" instead of "Prerequisite quests:
+  7 of 10 steps", which looked like your progress through the guide (thanks
+  Koijion, #2709).
+- Nearby services and Lookup send you to a profession trainer who teaches your
+  next rank and accepts your skill, not just the nearest trainer of the
+  profession: a recipe that needs Expert blacksmithing leads to a trainer who
+  teaches Expert (thanks rysiuwroc, #3787, and CwH for the Green Iron Bracers
+  report, #3345).
+- Brazilian Portuguese: 125 more guide texts (the Drowned City, the Alliance
+  30-40 texts, Hillsbrad Foothills, Wetlands, Desolace, Tanaris, Stranglethorn
+  Vale, Riverglades, the Hinterlands, Tirisfal Glades, the paladin and shaman
+  class quests, the Barrens, Ashenvale, Stonetalon, Dustwallow Marsh, Azshara,
+  the Fishing guide and four reputation labels) now read in Portuguese (thanks
+  bumblei3, #2804).
+- Clean up quest log and Not part of your route now say in plain words why a
+  quest is worth dropping or keeping: "Low XP for the walk", "Rare drop,
+  slow", "Grey for your level", "Good XP: worth keeping". Hover a row for
+  why the route leaves it and the XP it gives now (thanks TTik3r, #3096).
+- The quest-log warning counts the slots freed by ready hand-ins before later
+  pickups in the same step (thanks cameronmoten, #3570).
+- Hovering a quest in the quest log clean-up lists (Make room, Finished
+  quests you're still carrying, Carried to later guides, Not part of your
+  route) or a dungeon boss's quests shows the quest's level, zone, faction
+  and objectives (thanks TTik3r, #3059).
+- Hydraxian Waterlords reputation guide: Duke Hydraxis's quests are left out
+  until Forever offers them (they come back when the Molten Core opens). The
+  guide now starts with the reputation kills to Honored, and Pyroguard
+  Emberseer's kill keeps its own step (thanks Sugawolf, #3522).
+- Silithus (both factions) and the Cenarion Circle guide: Report to General
+  Kirika, Report to Marshal Bluewall and the Scouring the Desert quests after
+  them are left out: their givers aren't in the game on Forever (thanks Zack,
+  #3338).
+- Rare alerts: the third sound, "Boss whisper", never played (the game plays
+  it at 1% volume). It is now "Boss emote", the game's boss emote warning; a
+  saved choice switches to it by itself (thanks Vesper, #3158).
+- The Rares section's sidebar counts what its lists show: a treasure with no
+  known spot is no longer counted (#3424).
+- A quest counts as ready to hand in only when every line in its quest log is
+  done: the game sometimes marks one ready with a line still at 0/1 (The Witch
+  Doctor's Head), and Polestar then counted it among the finished quests to
+  hand in elsewhere (thanks imp, #3639).
+- `/polestar report` lists the flight paths Polestar thinks you know on your
+  continent, and whether you have opened a flight map there yet, so a report
+  of a flight you can't take shows where the route got it from (thanks
+  大地瓜, #3290).
+- Reward picks: when none of a quest's reward choices is an upgrade, the
+  guide window names the one that sells for the most ("best vendor value"),
+  as the game's reward panel does, instead of a downgrade you would vendor
+  anyway (thanks deanyo, #2865).
+- The transparent guide window draws no divider lines between its parts;
+  they stay in the opaque window (thanks TTik3r, #3052).
+- Russian: 1,441 more guide texts read in Russian: the Mount Hyjal guide, the
+  reputation guides, Library Books, Merchant's Favor, Loch Modan, Wetlands
+  and Silithus (thanks bumblei3, #2891).
+- A walking route the router can't finish now gives up after a set amount of
+  work instead of searching on in every frame: the arrow points straight (its
+  line dashed) and the walk is asked again a minute later.
+- Settings: in the search list, the words you typed light up in the accent
+  colour, in the setting's name and in the line under it (thanks TTik3r,
+  #3179).
+- "Sell before heading out" and the nearby-services lookup no longer send you
+  to a rare merchant who wanders, such as Pexmit on Mount Hyjal (thanks Stö
+  for the report, #3432).
+- Settings: a card that is only its on/off switch (Discovery, Lookup,
+  Characters) no longer shows an empty strip under its header. The switch's
+  help sits in the card as one grey line, so it reads as complete (thanks
+  TTik3r, #3186).
+- Settings: on the new settings page, Guide, Questing, Quality of Life, Guide
+  window and Alerts & toasts open on an Essentials tab with the settings
+  players reach for first. Each row is the real setting, with a link to the
+  tab it lives on (thanks TTik3r, #3184).
+- Changing a look setting with the settings window open no longer freezes the
+  game for up to half a second: the text sizes are worked out once per change
+  instead of once per row of the window.
+- Settings: on Look > Guide window, Grow upward, Step slide, Tabs, Target
+  bar, Step tips and Progress bar open their settings under them. Bars at
+  bottom and Speed leave their cogs; Tab height, the target bar's width and
+  colour, the progress bar's thickness, colour and Percent, and Tip size
+  leave the inline switches for rows under them. Keys and saved values are
+  unchanged (thanks TTik3r, #3178).
+- The settings window's header no longer has an Install button, which read
+  as installing the addon: About's "Set Polestar up again", the search and
+  /polestar install still open it (thanks TTik3r, #3177).
+- Settings: pages and sections follow the order you play in. Quest data is a
+  module switch with the rows that need it under it, guiding-only
+  conveniences sit on the Guide page, and Quality of Life is cut into Quests,
+  Vendors, Travel, Leveling, Social and Game (thanks TTik3r, #3185).
+- A setting's name in the settings window wraps onto a second line instead
+  of being cut off, so long names in Portuguese, Russian and other languages
+  stay readable (thanks TTik3r, #3176).
+- Settings: on the new settings page each card's title stands in its top
+  border with a switch for its module, how many of its settings are changed
+  and a Reset. A card whose module is off folds to its title and one line.
+- Settings: the new page's cards keep 12 px of their ground round their rows
+  on every side, so a look's own card border (Classic's, Blizzard's) no
+  longer crowds the rows and the legend (thanks TTik3r, #3181).
+- "Mark quests new in Forever" moved to Questing, with the quest log and
+  tooltips it marks, and "Tell me when a newer Polestar is out" to About,
+  under Install; neither is about the guide window (thanks TTik3r, #3175).
+- In the settings window a setting's name sits right beside its switch,
+  slider or menu instead of across the row from it, and "Move" is a small
+  move glyph after the control instead of a text button in the middle of
+  the row (thanks TTik3r, #3176).
+- A fresh install no longer shows every setting as new in the settings
+  window: the New badges are for settings added after the version you
+  started with (thanks TTik3r, #3174).
+- Settings: an optional "New settings page", off until you turn on its
+  switch in the window's header, after Menu scale. It keeps your choice for
+  the account; the new page itself follows (thanks TTik3r, #3180).
+- Settings: with "New settings page" on, the window shows its settings in
+  groups: a sidebar of groups with pages under them, a folder tab for each tab
+  of a page, a search-first header with Reload UI and a menu for Settings
+  scale, Move frames and the resets, an All / Changed filter, and the live
+  preview of a page beside its settings. Switch it off for the page as it was
+  (thanks TTik3r, #3180).
+- A setting new to you in the settings window carries a small gold ring
+  beside its name instead of a gold New badge on its section, and the
+  sidebar shows one ring on its page instead of a count (thanks TTik3r,
+  #3174).
+- In the settings window, the ring and the gold dot on a sidebar page say
+  what they mean when you point at them, and a new setting's tooltip says
+  which version it came in ("New in 0.4.0") (thanks TTik3r, #3174).
+- Every setting of the guide window now lives in one place, Look > Guide
+  window: showing it, compact mode, its height, tips, Up next, combat,
+  dungeons, growing upward, the lock and Reset position. Guiding > Guide
+  opens on While you play (Dynamic Questing, showing and hiding Polestar,
+  pause and Move frames), and a line at the top of each page leads to the
+  other (thanks TTik3r, #3175).
+- Settings: a setting that only matters while another is on can open under
+  it now. Turned on, its settings stand under it, indented on a thin rule;
+  turned off, they close. A hollow dot on the switch says when a closed
+  setting under it is changed, and search, Reset and the jump from a result
+  still reach it.
+- Settings: Alert for rares, While you're here's hand-ins and sell and
+  repair reminders, Show arrow, Plan travel routes, Route lines and Mirror
+  to TomTom open their settings under them. Detour captions moves under
+  Plan travel routes, next to Class teleports. Keys and saved values are
+  unchanged (thanks TTik3r, #3178).
+- Settings: twenty settings have plainer names, such as "Compact window",
+  "Which way to walk", "Stars in the band" and "Your other characters" (thanks
+  TTik3r, #3186).
+- Settings, new page: the Theme preview beside the rows draws the guide window
+  and the heads-up card as wide as the panel, no longer shrunk to the rare
+  alert's size with the panel half empty.
+- Settings: on the new settings page a page that has a live preview shows it
+  beside its settings, and a Preview button at the right of the tab row hides
+  it for all your characters. Pages with no preview use the whole width
+  (thanks TTik3r, #3182).
+- Settings: each setting has one home (on the new settings page). Every other
+  place that shows it, such as a page's Essentials or another tab that waits
+  on it, is a reference row
+  that jumps to the home, and a reference never counts or resets as its home
+  (thanks TTik3r, #3185).
+- Settings: with "New settings page" on, the sidebar is a tree of groups
+  (Guiding, Look, Quality of Life, Setup) that open on their pages, with
+  Expand all to open every group at once. Fold it to a rail of icons and
+  hover one to open that group's pages. Pin a setting with the flag on its
+  row to keep a live control for it under the groups, and switch profiles from
+  the card at the foot, over which stand About and Guiding Stars (thanks
+  TTik3r, #3183).
+- "Special thanks to" moved from the settings window's footer to About,
+  under the credits, where it no longer pulls the eye from the page (thanks
+  TTik3r, #3177).
+- The settings window no longer opens with a hint line over the first card,
+  its card titles are brighter (in a skin's heading colour where it has one,
+  as Hearth's gold) and a pixel larger, and no two pages in the sidebar share
+  a glyph (Guide, Arrow, Route lines, Alerts and Community guides have their
+  own) (thanks TTik3r, #3179).
+- Settings: the window is called Settings in every message and in every
+  language, where some read Options (thanks TTik3r, #3187).
+- Blackrock Depths' Shadowforge Key guide no longer skips both Dark Iron
+  Legacy quests and goes straight to the entrance: Franclorn Forgewright's
+  accepts and turn-ins stay to do, each saying to die nearby and talk to him
+  as a ghost.
+- Skip grey quests is now on for new installs and new profiles; the profiles
+  you already have keep your setting (thanks Crixer).
+- Sky Jewels, a match-three game with 60 levels, six illustrated zones and
+  saved progress, joins Freedoom Arcade on flights: the card under the flight
+  timer has a button for each game, and the one you play becomes the one it
+  offers (Settings → Integrations → Flight arcade picks it, or none). Open it
+  any time from the guide menu or with `/polestar jewels` (thanks RikyZ90,
+  #3119).
+- Settings > Map pins > Pins > Spawn spots hides the small marks at the
+  target's other spawn places on the world map (#2034) (thanks TTik3r, #3094).
+- The step browser's height follows the guide window's grip: while the list
+  of steps is open, drag the grip down (or up with Grow upward) to make it
+  taller or shorter, and it keeps that height the next time you open it,
+  also after a reload (thanks TTik3r, #2817).
+- The step list lets you take back a skip. A step or quest you skipped shows
+  Unskip it on its card and line, with the skip mark in the accent colour
+  only for your own skips. A step you skipped reads "You skipped this step.",
+  apart from the steps the guide skips for you. A finished step still shows
+  the lines you skipped, and an untitled step is named by its first goal.
+  The skipped-step notice keeps Back to step N, and a finished guide opens
+  the step list (thanks TTik3r, #3583).
+- The step numbers in the guide window's Up next rows no longer read "1..."
+  from step 100 on, or at a large Up next size: their column widens to the
+  widest number shown, and the numbers keep their size (thanks TTik3r, #3376).
+- Less hitching after a level-up: the check for a newly opened dungeon now
+  works out the walking times to its quest givers a couple at a time, over a
+  few frames, instead of all in one frame. Which dungeon card shows is
+  unchanged.
+- Guide window: a dungeon's guides, its Pick up the quests and Hand in the
+  quests guides included, wear the dungeon arch on their tab, as in the
+  guide picker. Collectibles tabs wear the picker's flask instead of a star,
+  and a Dungeons tab the arch instead of the kill mark. Other tabs keep their
+  icon. The guide picker's cards for open tabs wear the same icon as the tab,
+  so a Lookup guide's card shows the chevrons rather than the magnifier
+  (thanks TTik3r, #3377).
+- The quest tracker no longer raises a Lua error at login for a quest whose
+  object or mob the quest database has no name for (Flintfire's Shipment in
+  Dun Morogh); the quest still shows on tooltips and the map.
+- A guide's "Train" step no longer holds you when your class trainer only has
+  new ranks of spells you already know: a visit where you skip them counts
+  (thanks JAKEJ for the report, #3608).
+- Travel steps to a cave or building named "The ..." no longer read "Walk to
+  the The Screeching Canyon cave mouth".
+- Wetlands (Alliance): the guide no longer sends you to James Halloran for
+  Crimson Crate Delivery after Razormaw Needling, when he no longer offers it;
+  the crate and its hand-in to Howin are left out of the Wetlands and
+  Hillsbrad Foothills guides (thanks mordac, Le1stenbruch and Doom, #3782,
+  #3783, #3786).
+- Eastern Plaguelands (Horde): with Pamela's Doll joined or the quest handed
+  in, the doll's pieces no longer hold the step, and each piece's line says
+  it is for Pamela's Doll. The same holds wherever a step gathers an item
+  another of its quests uses (thanks Qabhal-Oğuz, #3556).
+- Dustwallow Marsh (Horde): Mudsprocket's Whelps are the Worst!, Dragon
+  Scales, Post Burnt Tails and Active Ingredient come with the Dragonmurk's
+  whelps and dragonkin, taken and handed in at Mudsprocket on the same loop
+  (thanks Etienne, #3656).
+- Riverglades (Horde): Clubtoe's step says he waits in the cave under
+  Sunnyglade's eastern edge (thanks gidi_, #3692).
+- Ashenvale (Alliance): Ruuzel's step points to the islet off the Zoram
+  Strand's northern tip (thanks Iced Guardian, #3757).
+- Eastern Plaguelands (Horde): the step to Egan in Terrordale warns of the
+  Terrordale Spirits (59-60) and Crypt Horrors around his hut (thanks devanpy,
+  #3746).
+- Fourteen leveling guides that open with a flight (Searing Gorge, Un'Goro
+  Crater and Duskwood among them) no longer send you to one fixed flight
+  master first; the arrow takes the way from wherever you are (thanks cjtylr,
+  #3771).
+- Tanaris: Tooga's step searches all of his spots along the Thistleshrub
+  Valley in turn, not just one (thanks Redrett, #3712).
+- Riverglades: Biting the Hand's second part is marked as the escort it is
+  (thanks gidi_, #3676).
+- The Return of the King? (Theramore) has its objective, eavesdropping on
+  Jaina at the Mage Tower, so the Alcaz Prison pick-up guide no longer sends
+  you straight back to Sully Balloo (thanks cjtylr, #3739).
+- Silithus: Twilight Tablet Fragments lead to the fragments on the ground,
+  not to the elementals, who don't drop them (thanks devanpy, #3773).
+- Searing Gorge (Alliance): the Dark Iron Taskmasters' group bounty ends in
+  the Slag Pit, down the lift, where four more of them stand (thanks
+  Insomniaq, #3722).
+- While you're here no longer says taking a quest "saves a trip back" when
+  the guide's next steps take it right there (thanks gidi_, #3652).
+- Gamepad mode: an item's Search at the Auction House only searches for its
+  name, so the game's gamepad controls keep working (thanks Bruatel, #3700).
+- Pick-up guides name the mob to kill for a quest's starting item, such as
+  the Blackfathom Tide Priestesses for the Damp Note (thanks Kayloe1, #3718).
+- The hand-in guide's line for a quest whose ender is inside a dungeon says
+  so, such as Daewyn Songblade inside the Excavation Site: Wetlands (thanks
+  Secret, #3774).
+- Guide window: a step the guide passed because it holds nothing for you
+  (its quest is not in your log) no longer says "You skipped this step" with
+  an Unskip that did nothing. The step says why it doesn't apply, and the
+  banner leads back to where the guide is (thanks Cip1337, #2847).
+- Step list: bringing back a skipped quest from the guide window (its quest
+  line or the banner's Undo) clears its Unskip it at once, also on a step
+  past the current one.
+- The numbered map pins of the steps ahead now go as soon as one of those
+  steps is done out of turn (While you're here hands in its quest), not when
+  the guide next moves on (thanks imp, #3631).
+- Updating from 0.4.2.2 mid Burning Steppes or Un'Goro Crater (Alliance) no
+  longer skips you ahead past Chillwind Camp or Tanaris: a guide's shortcut
+  for players opening it fresh no longer takes someone already on that part
+  of the route. A 0.4.1.1 save in the Burning Steppes guide, where Azshara
+  came first then, no longer opens the guide as finished: you stay where
+  your route had got.
+- Updating mid-guide from 0.4.2.2 no longer opens Duskwood 18 steps behind
+  you: work the update moved before your step, for a quest you haven't
+  taken, no longer reads as where you are, so what the update added behind
+  you passes (#3464). Shen'dralas and Mount Hyjal now keep your check-offs
+  and skips over an update like the other leveling guides (#3465).
+- Zorbin Fandazzle is no longer a place to sell or repair until you have
+  handed in Zapped Giants, when his shop opens (thanks Meta, #3138).
+- Dire Maul's pick-up guide: Pix Xizzix's In Demand quests are optional, one
+  a week, and the step says to take the one he offers this week (thanks
+  Sugawolf, #3601).
+- Wetlands (Alliance): with a group at Dun Modr, the guide now has you take
+  The Dark Iron War from Motley Garmason and Bring Back a Bang from Ashlan
+  Stonesmirk as soon as you reach the camp, before the Captive Fire
+  Elemental's escort and Modr, so the Dark Iron dwarves you kill on the
+  escort count (thanks Merkanex, #3871).
+- While you're here waits for your group-quest choice before suggesting a
+  fight, even if the quest is already in your log. Choosing Skip or changing
+  back to Ask removes the suggestion.
+- While here waits for an upcoming quest before suggesting a camp where the
+  same creatures count for both quests. This covers the shared drops in the
+  Badlands and the Riverglades murlocs that also count as kills for Freshwater
+  Fiends. Separate camps still show as usual (thanks AreChen, #3393).
+- Unfrozen Deliveries: the Missing Mail is looked for on the Ice Thistle
+  yetis only, not the Rogue Ice Thistles that never drop it (thanks Stö,
+  #3612).
+- Simplified Chinese: 124 more guide texts (the Drowned City, Wetlands,
+  Hillsbrad Foothills, Desolace, Tanaris, Stranglethorn Vale, Riverglades, the
+  Hinterlands, Tirisfal Glades, Ashenvale, the paladin and shaman class
+  quests, the mechanical-chicken pets, the Fishing guide and four reputation
+  labels) now read in Chinese (thanks bumblei3, #3008).
+- Traditional Chinese: 489 more guide texts (the Drowned City, Wetlands,
+  Hillsbrad Foothills, Desolace, Tanaris, Stranglethorn Vale, Riverglades, the
+  Hinterlands, Tirisfal Glades, Ashenvale, the paladin and shaman class
+  quests, the mechanical-chicken pets, the Fishing guide and four reputation
+  labels) now read in Traditional Chinese (thanks bumblei3, #2955).
+- Simplified Chinese: show 19 more quest titles in quest lookup and on the
+  dungeon pages that list them (thanks nepyanbin, #3162).
+- Simplified Chinese: guide notes name Forever the same way everywhere
+  (thanks nepyanbin, #3146).
+- Simplified Chinese guide targets and dungeon objectives show 21 more NPC
+  names (thanks 阿言YUI, nepyanbin, #3226).
+- Simplified Chinese: guide notes name the targets and objects to look for,
+  from the Wetlands attack plans to the Thousand Needles hunt (thanks
+  nepyanbin, #3225).
+- Simplified Chinese: names for more guide targets and the objects you click,
+  and a few guide notes made clearer (thanks nepyanbin, #3236).
+- Simplified Chinese: the Merchant's Favor guide reads in Chinese to the
+  end, its writ notes name the items as the game does (thanks nepyanbin,
+  #3133).
+- Simplified Chinese: more guide names and object hints, across class,
+  reputation, profession and leveling guides (thanks nepyanbin, #3237).
+- Simplified Chinese: the mounted travel, Hearthstone and entrance directions
+  read in Chinese (thanks nepyanbin, #3105).
+- Simplified Chinese: the quest lookup, prerequisites, quest tooltips and the
+  guide window's reminders read in Chinese (thanks nepyanbin, #3109).
+- Simplified Chinese: 21 notes of the revised leveling routes read in Chinese
+  (thanks nepyanbin, #3137).
+- Simplified Chinese: the skinning formulas and the names of other guides
+  in guide notes corrected (thanks nepyanbin, #3143).
+- Simplified Chinese: the quest experience bar, the target list settings and
+  the interface options read in Chinese (thanks nepyanbin, #3111).
+
+### For guide authors
+
+- A required accept of an escort quest now asks Do it / Skip it at its step
+  as a `when group` step does, unless a step of the guide asks about that
+  quest itself (`when group` or `when !group`). The compiler puts players'
+  median time and failure share on the accept (`escortSecs`, `escortFail`,
+  from `data/recorded/escorts.json`); GUIDE_FORMAT.md, "Escort quests"
+  (#3439).
+- `forge data build` no longer stops when your QuestieDB is newer than
+  Polestar's corrections and gives a quest objective a placeholder name
+  ("Credit"): it names each such quest as a warning and builds on, and
+  `--strict-placeholders` keeps the stop. The six The Battle for Darkspear
+  Islands! quests, which QuestieDB 1.1.3 and newer name so, have their quest
+  log's words, "Win in Darkspear Islands" (thanks Catagris, #3797).
+- A community pack's CI workflow (the one `polestar new` writes) lints and
+  playtests on a fresh runner again: `forge data build` now fetches the
+  client's SkillLineAbility table with SpellName, which the guide lint reads
+  beside the data (thanks creazy231 for the report, #3572).
+
+### For contributors
+
+- The #1322 elixir-name test in `tests/guides-reported.test.js` loads the
+  reference data itself, so it passes alone and in the full run instead of
+  depending on an earlier test having loaded it (#1322).
+- `forge guide legacy-steps` writes Core/LegacySteps.lua, in place of
+  `node tools/legacy-steps.js`: the same file for every release from 0.3.4 to
+  0.4.2.2. (#2603)
+- Recorded drop chances of quest items count the kills a player could loot
+  while the item was wanted, not the loot windows they opened, which read the
+  chance 1.2 to 3 times high. The kills and drops go in time order (a kill is
+  recorded 3 s after the death), a scalp whose loot window an older Recorder
+  missed still counts by its objective tick, and every player's drops and
+  kills are pooled, since players stop at the objective's count and those
+  with many kills are the unlucky ones (Grizzled Scalp read 9.09%; it is
+  38.97%). The data build uses them again for quest drops, scales the
+  sources' chances of an item's unmeasured droppers by what players measured
+  for its others (the Enchanted Gyrozephyr's unlooted Construct Parts read
+  100% beside the 30% players found, and drew the arrow under water), and
+  Lookup's and the tooltips' chances read the same. (#2747)
+- `forge guide bake` bakes a leveling guide both factions share once per
+  faction, each without the other faction's steps; `legs.json` keeps its
+  legs under `sides`, the compiler checks each side's hash and ships each
+  side in its faction's race files, and a release names such a guide as
+  unbaked until it has them (#3360).
+- The walking maps repack with one command, `tools/nav/repack.sh`: the pack,
+  the graft of 0.4.2's extra layers, the Ironforge cluster rebuild and the
+  regional import in order, with each step's pin recorded in `PACK.json`;
+  `--check` repacks and checks the shipped maps byte for byte
+  (docs/nav/REPACK.md, #3812).
+- The weekly route-health run plays the last release's guides on the data
+  that release shipped with (`polestar flow-diff --base-data`, the runner's
+  `releases/<tag>/` folder: RELEASING.md step 11), so quests the newer data
+  dropped no longer stop the flow check; when the check cannot run, the
+  summary says so instead of "no flow diff" (#3826).
+- The professions data has Black Mageweave Headband taught from Tailoring 200,
+  the skill players learned it at, where the estimate said 190; a Tailoring
+  guide built from it no longer sends you to the trainer at 197 (#3923, thanks
+  Dima).
+---
+- Loch Modan: the Discarded Fishing Toolbox correction (665289) now carries
+  its name, so its four places also apply on builds without QuestieDB's
+  record (thanks bumblei3, #3308).
+- CI checks the guide translations a pull request touches (a dropped line
+  break or name token, a stale translation), and the public-text wording
+  rules now cover changelog fragments and release notes too (#3310).
+- CI runs what a pull request changes: a guide, addon, data or test-file
+  change takes forge from the cache and runs only the Node tests it can
+  break, and the addon's Lua tests run in four shards from cached test
+  binaries; Rust is built and tested only when Rust changes (#3310).
+- Every merge into next runs the gates that need the merged tree on the
+  release data: the whole Node suite, guide lint, all the addon's Lua tests,
+  playtest, the route-speed gate and the arrow's cadence and stretch gates.
+  A failing gate turns the badge in docs/CI.md red and files an issue
+  (#3310).
+- CI runs the tests that read the reference data instead of skipping them:
+  every pull request on public data built on next (failing only where next
+  passes), and pull requests from this repository's branches on the release
+  data as well, on the maintainers' runner (#3310).
+- The Release data check skips draft pull requests (it starts when a draft
+  is marked ready) and a newer push cancels its older run; the post-merge
+  gates have a runner of their own, so they never wait behind pull
+  requests (#3310).
+- A guide pull request from this repository's branches gets a route check:
+  its guides and the next three of their chain played, the honest playtest
+  and the level model against next, and a table of what the guides lose,
+  posted on the pull request; a weekly run checks the whole route against
+  the last release (#3654).
+- `forge i18n guides check` and `sync`, and the guide compile's translation
+  warnings, read which objects have a name in a language from the names addon
+  of the checkout they work on (`--root`), not of the folder forge was built
+  in. A forge built elsewhere (the post-merge gates' cached one) found no
+  names there and failed every translation that writes an unnamed object as
+  words.
+- Core/LegacySteps.lua is regenerated for 0.4.3 from every release from 0.3.4
+  to 0.4.2.2 and the 0.4.3 reference data: 98 more earlier steps map to the
+  steps that have their goals (44 guides, four of them with no table before:
+  Shen'dralas, Mount Hyjal, Desolace 06b and Riverglades), and the 17
+  retitled guides carry their earlier titles.
+- `forge guide legacy-steps` reads each earlier release's steps from the
+  guides it shipped (`--old` is now a release's `addon` folder from its tag)
+  instead of compiling that release's guide sources again, so a later
+  compiler or data change cannot change the step keys players' saves hold.
+  The table for 0.4.3 comes out with the same 2682 steps.
+- The post-merge gates run `tests/perf.test.js` on its own with its timing
+  budgets enforced, so a step change, guide open or catch-up over budget turns
+  `next` red instead of leaving a warning nobody reads.
+  `POLESTAR_PERF_WARN` lets a figure that is known to be over only warn while
+  its issue is open (`burst`, #4066).
+- The release gates' pin coverage guard no longer asks the coming release to
+  pin a report closed as already fixed: an issue labelled `released:<tag>`
+  for a release already out counts as that release's fix. A report of
+  something an earlier release fixed is closed with that release's label
+  (CONTRIBUTING.md, "How a report is handled") (#3625).
+- A new pull request from outside the team gets one reply saying how it
+  goes from here: fixes go straight to review, features first get the
+  maintainer's answer on whether they fit (#3634).
+- Skin API 2: layouts, the guide window's structure apart from its look.
+  `Theme.RegisterLayout(id, spec)` takes the structure hooks (`guideLayout`,
+  `guideRender`, `guidePlace`, `guideAnchor`, `guideTakes`, `guidePerson`,
+  `guideInset`, `guideUpRow`, `guideShows`, `guideSpace`, and `guideTitle`,
+  `guideRow` and `guideProgress`) and sits under any skin: the layout's hook
+  answers first, then the skin's, then Polestar's own. The choice is
+  `ui.layout` (`Theme.SetLayout(id)`; unset is Polestar's own layout). A
+  `Polestar_Layout_<Name>` addon names its layouts with
+  `## X-Polestar-Layout`, may load on demand, and is left out of the install
+  check's version warning. Capability `layouts`. No layout is in use until a
+  player picks one.
+- Skin API 2: a layout gives defaults for any of Polestar's settings but
+  `ui.layout` and `ui.skin` (`defaults = { ["guideWindow.tabs"] = false, ...
+  }`) instead of hiding parts the player can set. A setting reads the player's
+  value, then the layout's default, then Polestar's; a reset goes back to the
+  layout's default.
+- Skin API 2: a layout can put its own card in the guide window's Presets
+  (`preset = { label, help, set }`, capability `layouts.preset`). Picking it
+  chooses the layout, loading its addon. A guide window copy draws with a
+  layout of its own (`Theme.SkinHookFor`, `Theme.SkinHookValueFor`), and a
+  layout's `onLeave(id, parts, live)` runs once for each guide window it
+  dressed, the settings preview too.
+- Skin API 2: new guide window hooks for skins and layouts: `guideTakes` (a
+  goal shown on a card of its own), `guidePerson` (the step's header, laid out
+  and sized), `guideInset` (the step's card and Up next set in from the left
+  edge), `guideUpRow` (each Up next row), `guideSpace` (a gap or height of the
+  window's layout: Up next's rows, the tip's room, the XP row) and
+  `guideShows` (the tip, finished goals kept in place, Up next without its
+  heading, a goals area that never scrolls, the class quest card on the
+  chain's first step only, a notice without its ×, Along the way, the XP row
+  and the Journey in compact mode, and `markWash`: the row the arrow points at
+  lit by a wash instead of the bar). `Polestar.UI.GuideFrame.MarkRow(row, on)`
+  marks a row a layout draws itself; `guidePlace "classCard"` places the class
+  quest card. A skin or layout addon that loads on demand loads when picked
+  (thanks TTik3r, #2442).
+
+### Forge
+
+- `forge record learn` run on data a build already corrected keeps the
+  `notPre` facts that build applied: the last snapshot's prerequisites it
+  took out are judged again on the recordings instead of dropping out, so
+  the next data build no longer puts them back (#3359).
+- `forge data check-corrections` checks a guide fix's `when` condition (now
+  also `[!]group Q` and `[!]has I [xN]`) even when the same record also sets
+  a tip, so a typo in one no longer ships (#3596).
+- Corrections can set four condition fields the addon reads: a quest's
+  `doneBy` and `rotation`, an NPC's `vendorAfter` and `ghostOnly`; `forge data
+  check-corrections` validates them and the QuestDB and Codex packs carry
+  them.
+- `forge data gear` builds from release-safe sources only: Forever's item
+  stats from the Forever client's tables (`--build`, the client tables
+  Polestar already caches, with the rows the server pushed, exported by
+  `forge gamedata hotfix` into `data/sources/hotfix/<build>/`), racial traits
+  from the client's racial spells, and which quests reward which gear from
+  the Codex
+  (`data/forever/codex`, sources only a local extra names left out). The
+  old importer of another addon's gear lists, its `--addons` input and its
+  fixtures are gone.
+
+## 0.4.2.2 (2026-11-22)
+
+### For players
+
+- Blasted Lands (Alliance): Kum'isha's step now shows only once you carry an
+  Imperfect Draenethyst Fragment, so the guide no longer waits for that random
+  drop. (thanks Peanut, #3576)
+- Corin's Crossing (Eastern Plaguelands): once your Living Rot is ground into
+  Coagulated Rot, the step no longer asks for more Living Rot. The same goes
+  for any step that collects an item its quest turns into something else, such
+  as the Witherbark Skulls for Nimboya's Pike and the halves of the Good Luck
+  Charm. (thanks Qabhal-Oğuz, #3565)
+- Dead before level 11, the arrow now goes to the Spirit Healer the death
+  helper names when a nearer one turns up, instead of keeping you on the
+  first one it picked, up to a kilometre away (thanks Yendi, #3610).
+- The arrow no longer gets stuck on "Finding a walking route" for minutes when
+  the goal stands somewhere the walking maps don't reach, such as Foggy
+  MacKreel on the broken section of the Thandol Span. The route with its
+  flight now shows within about two seconds, the arrow walks you to the goal's
+  spot and says the last steps aren't mapped, as it did before 0.4.2. Before,
+  it gave up after about five minutes and pointed straight at the goal with no
+  flight. (thanks Cip1337, #3553)
+- The arrow no longer sits on "Finding a walking route" for half a minute or
+  more when the goal stands somewhere the walking maps don't reach, such as
+  Telf Joolam's shrine above the Durotar bank. It points straight at the
+  goal within a second and says the last steps aren't mapped, as before
+  0.4.2. Where a flight route is waiting on such a goal, it now shows as soon
+  as that is known: Foggy MacKreel's flight comes up in about half a second.
+  (thanks TheLombaxLegend, #3605)
+- Stranglethorn Fever is now a group quest on both factions' routes. The guide
+  asks before you take it and warns about Witch Doctor Unbagwa's three waves
+  of gorillas and Mokk the Savage. If you skip it, the guide no longer sends
+  you to the waves or waits at Fin Fizracket's hand-in. (thanks Koobi, #3574)
+- Tanaris (Horde): Tanaris Field Sampling's step now says what to do without
+  the Model 4711-FTZ Power Source, or once its two hours ran out: Chief
+  Engineer Bilgewhizzle's Another Power Source? gives a new one for ten more
+  Wastewander Water Pouches. It is not a prerequisite (#3619, thanks Yeeshak).
+- Tanaris (Alliance): on Tooga's escort the arrow now leads to his wife Torta
+  by Steamwheedle Port. It used to point back at the valley where the escort
+  started. (thanks Gindry, #3557)
+- Teldrassil (Night Elf start): the step with Shanda's The Goddess Provides
+  now says it wants your two night elf racial spells, Elune's Light and
+  Shadowmeld, and that they're in your spellbook (#3587, thanks Muvias).
+- Westfall: the Harvest Watchers' step now says to stay on the Watchers: they
+  are the only mechanicals that count for The Killing Fields and they drop the
+  isosprings, gyrostabilizers and Okra too; the Golems don't count and the
+  Reapers are too high (#3588, thanks Muvias).
+- Wetlands (Alliance): the guide no longer waits at Harlo Barnaby for Fall of
+  Dun Modr while A Grim Task is in your quest log, when he doesn't offer it
+  (thanks Tilman, #3597).
+
+## 0.4.2.1 (2026-11-21)
+
+### For players
+
+- Badlands: the guide no longer says to sell at Prospector Ryedol at
+  Hammertoe's Digsite; he gives quests and sells nothing (#3383, thanks
+  SumnDaiy).
+- Riverglades: the arrow to the Cubic Draconia for Proof of Profit and to the
+  Cinderscale whelps and warriors now leads into the dragonkin's hollow
+  instead of over the hill above it (#3394, thanks Roflsauce).
+- The walking arrow points along the walk again, past its next turn, instead
+  of at the very next point, so it no longer swings round at every corner,
+  outdoors, in cities and indoors alike. Where a wall stands in the way, as
+  beside the Ironforge gryphon roost, it points only as far round the turn as
+  you can walk straight. This was broken in 0.4.2 (#3509, thanks Fitz).
+- The arrow eases every turn again, as in 0.4.1.1. In 0.4.2 it jumped to its
+  new direction in one frame after any pause in guidance (an arrival, a ride,
+  the wait for a walking route), beside the other faction's towns, and at
+  sharp turns beside a wall (thanks Fitz).
+- After a step change, a spot change or a new waypoint, the arrow points
+  straight at the place at once until the walking route arrives (as in
+  0.4.1.1). The walk's rough line is drawn on the map within a frame.
+- The walking route arrives sooner after a step change or a spot change:
+  a step completed by the kill that ends a fight is searched at full speed
+  once the fight is over, and when the game runs below 60 fps (30 fps in
+  the background) the search keeps the same speed per second instead of
+  slowing down with the frame rate.
+- Ban'ethil Barrow Den (Teldrassil): the arrow leads you through the den to
+  the Chest of the Raven Claw and the other chests, and back out past the
+  entrance. It no longer swings back and forth with "Follow the path out" at
+  the den's mouth.
+- The Characters page's count ("1 character", "3 characters · each as of
+  their last logout") reads in your language again on German, Spanish,
+  French, Korean, Portuguese, Russian and Chinese clients. Since Forever's
+  client stopped giving addons the realm name it showed in English.
+- Polestar Client clears the 127 `Polestar_Nav_R…` walking-map folders
+  Polestar 0.4.2 installed once Polestar no longer ships them, so they leave
+  your AddOns folder and the in-game AddOns list when Polestar is updated or
+  repaired. A folder of that name you made yourself, with another title in
+  its .toc, is never touched (#3396).
+- The Dungeons page no longer reads "Speak with Speak with …" for a quest
+  whose objective is a sentence of its own, such as The Glowing Shard's
+  "Speak with someone in Ratchet about the Glowing Shard" (#3426).
+- The other faction's towns are walked round again, not refused: as before
+  0.4.2, the arrow keeps you out of them where there is another way, walks
+  you in when your goal is there (Hillsbrad Fields on Battle of Hillsbrad, the
+  Alliance Skyborne's turn-ins in Shen'dar Village, a pin you set in Dalaran)
+  or there is no other way, and says "Hostile town" under the step. "No safe
+  walking route" is gone.
+- Coriella Calmbreeze in Shen'dar Village is a short walk again: the route no
+  longer swaps between a portal and the walk to her every few seconds.
+- Feralas & Tanaris (Horde): the pirate ghosts in Stranglethorn Vale are only
+  asked for while you carry Voodoo Dues, and their lines tick from the quest
+  log; before, they showed as kills of their own that never ticked (thanks
+  siu_sang).
+- First Aid: the Heavy Silk and Mageweave Bandage steps say to read the manual
+  you bought with Expert First Aid, and where to buy it if you have none
+  (thanks Cip1337, #3405).
+- After a hand-in, training or a fight indoors (Llane Beshere in Northshire
+  Abbey, for one), the arrow finds the walk to your next goal at once. Before,
+  it pointed straight for 10 to 30 seconds, and if you stood still the walk
+  didn't come.
+- A "go to" step in a cellar or on an upper floor (the cellar of Brill's inn,
+  for one) completes when you stand there, even if you got there another way
+  than the arrow's walk. Before, the arrow could keep pointing back to the
+  door.
+- A group quest you already finished is no longer asked about: when its
+  objectives are done before the guide reaches its step (an elite you killed
+  on the way), the guide goes on to the hand-in instead of waiting for "Skip
+  it" or "Do it with a group" (thanks Stö, #3402, #3412).
+- With no height from the game (Forever gives none), the arrow follows a
+  guide step's saved walk as 0.4.1.1 did, without first checking it against
+  a floor it can only guess. In 0.4.2 a guessed floor that missed the walk,
+  or a goal standing above or below the walk's end, sent the step's walk to a
+  live search (thanks Fitz).
+- The Horn of Xelthos (Rogue): the guide no longer sends you to Veenix once
+  you have the horn or have handed it in; he only deals while the horn job is
+  open, so the step could never finish (thanks kevqon, #3362).
+- Mount Hyjal: the Ruined Ballista's seed for Violence Into Verdure is planted
+  with the other two wrecks at the east end of the fields, where the ballista
+  stands; the arrow used to point to the shrub field's far edge, where there
+  is nothing to plant on (thanks Stö, #3400).
+- Mount Hyjal: Crate Expectations' arrow leads to Kaylaena's workshop when you
+  fly back with Nami's crate, instead of nothing (thanks Stö).
+- Mount Hyjal: talking to Shalla'kal's kittens, the two elders in Barkskin
+  Burrow, the peasant at the Alliance outpost and Ortak's two wounded now
+  ticks the guide's step: those lines count as soon as you meet them, and the
+  guide now reads them from your quest log. The Forsaken Paladin's tour of
+  Bandarion Keep in Tirisfal Glades ticks the same way (thanks Stö).
+- Install no longer calls the leveling routes a beta: players have played
+  them through.
+- On a game client that isn't in English, the guide window's "Left out" list
+  names the quest a left-out quest needs in your game's language ("Requires X
+  first"), as the quest's own line does. The arrow's two underwater texts say
+  plainly what to do: "Under water nearby: swim down to it" and "12 yd below
+  you: swim down".
+- Lifts work again on the way: at the Thunder Bluff elevators, the Undercity's
+  lifts and the Great Lift the arrow says "Ride the elevator up" (or down) at
+  the landing instead of "The last steps here aren't mapped", and once you
+  step off at the top and walk on it moves to the next part of the route. The
+  game doesn't tell addons your height, so the arrow goes by where you stand
+  on the map, as it did before 0.4.2.
+- Lookup says from which level a quest is offered while you are below it:
+  its row and its page's header read "From level 60", and its page lists
+  "Requires: Level 60" in the warning colour (thanks Zack, #3370).
+- A long menu's filter box no longer takes the keyboard as the menu opens,
+  so the keys you move with keep moving you; click the box to type in it
+  (thanks Soggy, #3371).
+- The AddOns list is back to a handful of Polestar entries: the 127 "Polestar
+  Nav [..]" walking map folders 0.4.2 added are inside Polestar Nav (Eastern
+  Kingdoms) and Polestar Nav (Kalimdor) again, and the arrow walks exactly the
+  same routes as in 0.4.2. If you install by hand, delete the old
+  Polestar_Nav_R folders from Interface/AddOns; Polestar says so at login
+  while any are left (#3396).
+- At level 60 Polestar no longer opens a leveling guide by itself at login
+  when you have none open; Start guide still opens one when you want it
+  (thanks Fyurie, #3395).
+- The guide window no longer labels steps with a quest level ("Level 38
+  quest: you're 35.7"), and its pace line no longer calls a quest on the step
+  hard; it keeps saying whether you're on pace or behind (thanks Foomix,
+  #3438).
+- The arrow says Arrived at a quest giver, trainer or other NPC when you are
+  within talking distance of them again, as in 0.4.0. Since 0.4.1, an NPC the
+  game data lists at a few nearby spots (Marshal McBride in Northshire Abbey)
+  counted as reached anywhere in that spread, up to 27 yards away, and the
+  arrow pointed at the middle of the spots rather than at the NPC (thanks
+  Fitz).
+- Riverglades (Horde): Jom-jom's Escape says that Jom-jom waits at the back of
+  the cave (thanks Tendertail and Yeq, #3411, #3388).
+- The route line on the map and minimap shows the walk's sketch as soon as
+  it is in, as in 0.4.1.1, and the checked walk replaces it when it lands. In
+  0.4.2 the map showed no line at all until the walk had been checked (thanks
+  Fitz).
+- Cozy Sleeping Bag: Scramble's hand-in first leads to the edge of the camp
+  where you drop down to the Mound of Dirt, instead of a walk that never gets
+  there (thanks Hnrq, #3386).
+- Skinning: an Undead at 100 now skins in Silverpine Forest up to 105 before
+  Hillsbrad Foothills, whose beasts all need 105 or more. Every gathering
+  guide now picks only zones with something to gather from the first point of
+  each range (thanks Svenssonraze, #3355).
+- Updating Polestar in the middle of a guide opens it on the step you were
+  on again, not up to 88 steps back at a quest the update added behind you:
+  steps the guide had trimmed for your character (quests you could not take
+  yet) are recognised after the update too. A guide the update reworked no
+  longer moves its tab when it still has your steps, and a tab that does move
+  says the name of the guide you had and opens where your quests are, not at
+  the new guide's first step (#3440).
+- With "Continue automatically", the chat line about quests waiting for your
+  level ("Waiting for your level, taken where a later guide passes the
+  giver: ...") names every quest by its title. A quest the next guide
+  doesn't take could show as "Quest 4023".
+- The arrow no longer goes blank when it can't find a walk: it points
+  straight at the goal again, as before 0.4.2, says "The last steps here
+  aren't mapped" under its label and draws a straight line. After a fight off
+  the road it looks for the walk again once you're 5 yards on instead of 25
+  (thanks PG5K).
+- The rough lines of the walks on your route are drawn on the map again as
+  soon as the route is planned, instead of each waiting for a full checked
+  walk first. The checked walk still replaces each one when it is ready.
+- "Finding a walking route" is quick again when the way has a flight: the
+  arrow no longer works out the whole walk straight to the goal first, which
+  could take 10 to 40 seconds and showed a long walk on foot until the
+  flight came up. The flight's onward walk is checked first and the route
+  shows as soon as it is, and a new goal's first walk takes a little more
+  of each frame for up to two seconds. The routes are the same as before.
+  (thanks Cip1337)
+
+### Forge
+
+- `forge data publish --release-note FILE` puts a written paragraph under the
+  version's heading in forever-db's CHANGELOG.md, for what the generated
+  counts can't say, such as why a table lost rows.
+
+## 0.4.2 (2026-11-21)
+
+### For players
+
+- Orgrimmar's wind rider tower: the arrow now takes the drop off the platform
+  into the Valley of Strength, as most players do, instead of the long ramp
+  round the tower (thanks xstevan, #1986).
+- Arathi Highlands (both sides): the Drowned Reef step warns that the charts
+  and logs lie deep inside the wrecks: watch your breath, or bring a water
+  breathing potion (thanks kevintoshi0208 and Gemini1661, #2358).
+- Fishing guide: skill 1-50 sends you to the nearest starting-area shore of
+  your faction, wherever you are, instead of your own race's starting area: an
+  Undead in Orgrimmar fishes the Durotar coast, a Gnome in Darkshore fishes at
+  Rut'theran Village (#2529; also thanks Erá, #976).
+- Nearby services: Zarena Cromwind in Booty Bay and seven other NPCs are no
+  longer listed as food and drink vendors. They sell Friendship Bread and
+  Freshly-Squeezed Lemonade only during Love is in the Air (thanks rodriso).
+- Kodo Roundup: after each kodo you tame with the Kodo Kombobulator, the arrow
+  now leads to Smeed's camp, and back to the Kodo Graveyard once that kodo
+  counts. Before, it stayed on the graveyard for every walk back (thanks
+  Malifax).
+- Lookup: the Wildwood Chain's item guide now starts with the first On Guard
+  in Stonetalon from Sentinel Thenysil in Astranaar. Kaela Shadowspear gives
+  the second part only after the first is handed in to her, so starting at
+  Kaela meant a second trip (thanks GDcontroller).
+- Elwynn Forest (Human): in Northshire, Falkhaan Isenstrider's Rest and
+  Relaxation is taken after Tordrin Sternblade, on the way south to the
+  kobold tracks, instead of before a walk back to the Abbey (thanks Eykko).
+- Dungeons and Lookup: pick-up guides now leave out a profession quest until
+  your skill reaches the rank it needs, and its line says the rank ("Requires
+  Blacksmithing 250"). Before, a blacksmith below 250 was still sent to
+  Kilram for Snakestone of the Shadow Huntress (thanks Waffelkatze).
+- Paladin Warhorse (Alliance): a Dwarf who is not in Ironforge goes straight
+  to Duthorian Rall in Stormwind for The Tome of Nobility, instead of to
+  Ironforge for its errand and back (thanks Gindry).
+- Zephras Isle: carrying Welcome to Azeroth no longer makes the guide count
+  the island's story before it as done, so A Firm Response is no longer ticked
+  while it is still to do and Blood for Blood waits for it as the game does
+  (thanks Brumeire).
+- Desolace (Horde): Hate the Hatefury is back on the second Desolace visit:
+  take it from Aka'rai on the path out of Shadowprey Village, kill the
+  Hatefury satyrs at Sargeron after Thunder Axe Fortress and hand it in on the
+  way back (thanks MrHatts, #2785).
+- Stranglethorn Vale (Horde 40-50): if you arrive with Panther Mastery or
+  Raptor Mastery still unfinished, the guide now sends you to the Shadowmaw
+  Panthers and Lashtail Raptors before handing them in at Nesingwary's camp
+  (thanks Petsq).
+- Desolace (Alliance): Karnitol's Satchel drops from the Slitherblade
+  Tidehunters and Sea Witches, mostly underwater, not from the sea floor as
+  the tip said. The satchel and its hand-in are now optional, so a slow drop
+  no longer holds up the guide (thanks Gindry).
+- Rares on the map: players' sightings of a rare, recorded where the player
+  stood when its nameplate showed, become one place per area they were seen
+  from (their centre), added only where no other source already places the
+  rare, instead of a pin at every spot a player stood (#2816).
+- Wetlands (Alliance, 30-40): with a group, Howin Kindfeather's Death to the
+  Dragonmaw is offered at Howin, its 16 elite Dragonmaw just east of him; on
+  your own the guide still leaves it out (thanks swork1).
+- Escort quests: the arrow now leads to where Jom-jom (Riverglades), Melizza
+  Brimbuzzle (Desolace) and Tooga (Tanaris) wait, instead of to a point along
+  their escort or where it ends (thanks Thyndare).
+- The Zephras Isle airships: the arrow now leads up onto the dock in Mulgore
+  and at the Kirin Tor camp near Dalaran, not to the ground under the airship
+  (thanks Wolven).
+- Doctor's Orderly (Riverglades): looked up in Lookup, the quest now says to
+  use the Makeshift Bandages on the Wounded Soldiers instead of to kill them
+  (thanks Dorebellious).
+- Riverglades: "Set your home" at Farholde Keep now leads to Barracks Master
+  Harlan in the inn, not to a spot about 30 yards away (thanks Halambic).
+- Ironforge's cooking trainer, Daryl Riknussun: the arrow now walks you onto
+  his platform instead of out of the city and over the mountain (#2860).
+  Doorways, steps and gaps that players walk through in Ironforge, Stormwind
+  and Orgrimmar, which the walking maps lacked, are in the maps now, found
+  from players' own recorded walks.
+- Wetlands (Alliance): if Fire Taboo reaches Rethiel without its nine Crude
+  Flint, the guide first sends you to the Mosshide gnolls north of the road
+  for them, instead of to a hand-in Rethiel can't take (thanks Shuurajou).
+- Boats: "Boat to Auberdine" at Menethil Harbor completes standing on the pier
+  where the boat docks, instead of pointing into the water off its end. The
+  same goes for Auberdine's boats to Menethil and Stormwind, Stormwind
+  Harbor's boat to Auberdine and Valanaar's skycutter (thanks Shuurajou).
+- Dustwallow Marsh (Horde): Questioning Reethe shows the escort line under its
+  accept, as Ogron walks to Reethe with whoever takes it (thanks gidi).
+- Riverglades: the arrow for Chogg'Zac (Twilight No More!) leads to where he
+  stands in the Sunnyglade cave, not about 80 yards east of him (thanks
+  Redrett).
+- Eleven more elites are placed where players kill them, instead of spread
+  over the points the data listed around them: Snargl, Executioner Morg and
+  Krek the Noxious (Riverglades), Neru, Golm and Ados (Wetlands), Xethorr the
+  Wicked (Teldrassil), Old Fire-Eye (Silverpine Forest), Ohk'zi and Namida
+  Grimtotem (Feralas) and the Witherbark Goliath (Arathi Highlands).
+- Dungeon pick-up guides: an item that comes only from an object players loot
+  inside another dungeon now counts as found inside it, so Razorfen Downs'
+  pick-up guide no longer sends you through Rot and Regret, whose Vial of
+  Earth Song Water is in Maraudon (thanks tor).
+- A step that hands in a quest you were carrying keeps its next goals once the
+  hand-in is done, also when you hand the quest in on the way before the guide
+  gets there: Thousand Needles (Horde) takes the last The Swarm Grows from
+  Moktar Krin right after its second part, instead of moving on without it,
+  so Parts of the Swarm follows. The same holds for every such hand-in step in
+  the guides (thanks Mîku and Malifax).
+- Thrall, Varimathras and the other faction leaders are placed where they
+  stand again: players' recordings of seeing them no longer add the spots
+  where the players stood, which sent Ragefire Chasm's pick-up guide outside
+  the Cleft of Shadow for Thrall's hand-in instead of his throne room (thanks
+  Emi). The Recorder no longer logs world bosses as rare sightings.
+- Level 40 riding notice: Forsaken paladins are sent to their warhorse quests
+  (Report to Danitha from Garen Largo in the Undercity, then A Paladin's Steed
+  from Danitha Morr at Bandarion Keep) instead of the riding trainer in Brill
+  (thanks Blitz, #2898).
+- Riverglades (Alliance): Apprentice Claire's steps say she is in a cave
+  below Sunnyglade's eastern edge, with its entrance at 50.0, 46.0 (thanks
+  Gindry, #2900).
+- Searing Gorge (Alliance): when your group takes Prayer to Elune, the guide
+  now takes its follow-up from Zamael too, gets the Prayer to Elune page from
+  the camp's Twilight elites on the same run, and hands it to Astarii
+  Starseeker on the Felwood guide's Darnassus stop, instead of suggesting you
+  drop it (thanks Soggy, #2915).
+- Shen'dralas: Powering the Pylons has a step before each pylon for its four
+  Coalesced Mana Crystals, gathered from the Unstable Mana Rifts with the
+  Mana Sieve, instead of only a mention in the tips (thanks Gripps, Petsq
+  and Unholy, #2923, #3167, #2714).
+- "Show in quest log" now opens the map at the quest's zone with the quest
+  selected in the log (its details are one click away there). Opening the
+  quest's details page from Polestar left the map's quest markers blocked in
+  combat while that page stayed open, with "action blocked" errors in the bug
+  report (#2924, thanks Soggy).
+- Riverglades: Helping Hands is marked as an escort, so While you're here no
+  longer sends you to Curly's spot without Hurley, and the guide says to wait
+  for Hurley if he is not there (thanks Emil, #2927).
+- New spells to train: a level reached inside a dungeon is now told when you
+  come out, with any level after it, instead of never (thanks swork1, #2930).
+- Pick-up guides: an NPC standing at a zone border is placed on the map of
+  the zone he stands in. Stratholme's pick-up guide put Tirion Fordring on
+  Western Plaguelands' map and sent the arrow the long way round to his hut
+  (thanks Mokii, #2943).
+- Pause: with "No quest automation while paused" on, the flight master waits
+  too while Polestar is paused. It no longer opens the flight map from the
+  gossip or takes the marked flight by itself; you pick both, and both come
+  back when Polestar resumes (thanks Schtenk).
+- Shen'dralas: While you're here no longer sends the Partially Digested
+  Collar to Liranne before Mordent Evenshade's pylons quests are done, when
+  she isn't there yet (thanks Sekyno, #2946).
+- Alcaz Prison's pick-up guide: Our Man in Theramore asks you to talk to Sully
+  McCleary in Theramore, not to kill Mudrock Tortoises (thanks Boxbonny123,
+  #2948).
+- Bag highlights no longer read the guide step while switched off or hidden.
+  Showing them again highlights the current step's item.
+- The first Lookup search on a translated client no longer scans the same
+  block of names for every missing item, NPC or quest translation.
+- The Characters page no longer rereads your live stats for every saved alt.
+  Character snapshots still update on the same events.
+- Guides use less memory for spawn locations and profession materials. On a
+  translated client, replacing a guide also lets the game reclaim the old
+  guide's text (thanks Nightcorey).
+- Looking up items no longer keeps their old lists of vendors, drops and quest
+  rewards in memory until you take a quest or change zones (thanks
+  Nightcorey).
+- Profession guides and character snapshots no longer count the same stack
+  twice to separate bag and bank supplies. Inventory changes still show on the
+  next read.
+- The walking arrow no longer repaints the same colour twenty times a second.
+  A replaced guide can now free its old steps after the guide window has
+  shown how much XP is left to grind (thanks Nightcorey).
+- Minimap pins still follow movement every frame, without clearing their
+  anchors or showing the same trail dots again. A hidden minimap skips
+  movement updates and catches up as soon as it reappears.
+- Opening the colour picker from a cog popup (such as the numbered pins rim
+  colour) no longer closes the picker immediately on click (#2994, thanks imp,
+  and ESp3cter, #2997).
+- Western Plaguelands (Alliance): the guide no longer sends you back to the
+  repeatable second Counting Out Time after a relog: the repeat is left out
+  (thanks Edet, #3001).
+- Wetlands (Alliance): the Iron Pommel step says the Rusty Chests come from
+  the Rotting Slimes in and around the Dor'Danil Barrow Den, not from the
+  furbolg camps (thanks Shuurajou, #3002).
+- Elwynn Forest (Human): a Nibbled-On Book from the Echo Ridge Mine's
+  kobolds now has its steps too: right-click it, and hand it to Brother
+  Paxton on the next Abbey stop (thanks Metalcalfe, #3012).
+- Group quests: the "Group quest" question and the group quest list in
+  Settings name the quest in your game's language, as its guide line does
+  (thanks Tilman, #3015).
+- Feralas (Horde): on the first Camp Mojache stop you bind at the inn right
+  after Orwin, on the camp's south side, instead of walking back across the
+  camp for it (thanks Petsq, #3023).
+- Loch Modan (Alliance): Banner of the Fallen has a goal to raise the Banner
+  of Ironforge beside Ylva before Headsplitter, who only comes out once it
+  stands (thanks TAKODACHI, #3024).
+- Feralas (Horde): the arrow for Gordunni Cobalt goes from mound to mound
+  around the outpost instead of staying on one (thanks Petsq, #3026).
+- Test of Lore (Scarlet Monastery's pick-up guide): the step now says to
+  answer Braug Dimspirit with Neltharion; a wrong answer sends you to Camp
+  Taurajo (thanks Sable, #3028).
+- A guide's boat step ("Boat to Auberdine" in Menethil, and every other dock
+  where the ship lies off its pier) now walks you to where you board on the
+  pier instead of into the sea beside or under it: a goal at a ship's stop
+  resolves to the pier's board point (thanks jkasfjafiasf, #3031).
+- Nearby services no longer offer Orphan Matron Nightingale in Stormwind as a
+  vendor: she sells nothing outside Children's Week (thanks Shuurajou, #3032).
+- Dun Morogh (Dwarf and Gnome): the Frostmane Hold step says that "Fully
+  explore Frostmane Hold" ticks only at the cave's far end, not on the hill
+  above it (thanks shatteredeagle, #3044).
+- Lookup quest pages list a quest's steps in the quest's own order when one of
+  them has no named target: Brewer's Trade delivers the bottles to Dun Garok
+  before the hops sack (thanks H1ghSyst3m, #3054).
+- Badlands (Alliance): Pearl Diving's hand-in in the Valley of Fangs shows
+  only once you have the Blue Pearl (thanks Shizo, #3067).
+- Duskwood & Redridge (Alliance): the walk-in point at Three Corners is only
+  for players coming up the road from Darkshire; flying in to Lakeshire no
+  longer sends you back west to Redridge's entrance (thanks Nesarg, #3070).
+- Dire Maul pick-up guide: In Demand - Ancient Elven Curiosities waits for
+  level 60, when Pix Xizzix offers it (thanks Maxito, #3072).
+- Riverglades (both sides): the arrow for Biting the Hand leads to Fuzzle's
+  cage in Sunnyglade, not to the middle of the town (thanks PeptoBismo,
+  #3078).
+- Dungeon hand-in guides: a quest with a step left out in the world after the
+  run (Rot and Regret's Woodwyrd in Shen'dralas, after Maraudon) now leads you
+  there before the hand-in, instead of "Not finished yet" (thanks Olivia,
+  #3084).
+- Quest data: Gorishi Stings come from the Gorishi Wasps, Stingers and the
+  Hive Queen, not the Workers, Reavers and Hive Guards (thanks bsolca, #3102);
+  The Super Snapper FX's picture of Gammerita is taken with the camera, she
+  need not die (thanks Soggy, #3235).
+- Moonglade (Horde): A Reliquary of Purity no longer holds the guide at
+  Rabine Saturna, who offers it only after you have been inside Dire Maul;
+  the step says so (thanks Sugawolf and Dehra, #3104, #3270).
+- The goblin stall at the Crossroads (and on Redridge's west side), an
+  auctioneer, a banker or a mailbox depending on the day, is no longer where
+  Auction House and bank steps send you: they go to one that is always open
+  (thanks king_iix, #3112).
+- Horde guides: three notes and a tip that named another guide by its file
+  name now give the guide's title (thanks nepyanbin, #3137).
+- Guides: a "Reach level N" before a step's quest work no longer holds the
+  guide once that work is done at a lower level: Call of Fire after the
+  elemental is beaten at 12, Whirlwind Weapon with The Affray already taken
+  (thanks Lenny, #3165; swork1, #2921).
+- Mount Hyjal: take Maerion's Misery before the Dae'gun sweep so Defiling
+  Hounds progress both quests at once, and come back to Maerion for any spikes
+  still missing and the hand-in (#3302, #3257, thanks Nostaroi and ESp3cter).
+- Mount Hyjal: Violence Into Verdure has you use the Bag of Enchanted Seeds at
+  the ruined catapult, flying machine and ballista, and each wreck's line
+  waits until its seed is planted (#3170, #3257, thanks Nittepitte, Asger,
+  Nostaroi and ESp3cter).
+- Riverglades (both sides): the pirates' ships step says Admiral Lamora walks
+  the middle ship's top deck and her loot chest is below deck (thanks Yunra,
+  #3172).
+- Tanaris (Horde): the last Gadgetzan stop before the Searing Gorge reminds
+  you to buy the 15 Silk Cloth for Caught! at the Auction House, instead of
+  saying so only at the dig site (thanks devanpy, #3188).
+- Hillsbrad (Horde, 06): The Rescue's step at Durnholde Keep has the jailors'
+  keys as goals before the two locks, so the arrow takes you to Jailor Eston
+  and Jailor Marlgen first (thanks Degen G. and Donkeyman, #3193, #3274).
+- Map: the numbered pins for the steps ahead now draw over the guide's own
+  pins at the same place, so their numbers stay readable with both shown
+  (thanks Vesper, #3197).
+- Eastern Plaguelands (Alliance): Tirion Fordring's step after Terrordale
+  warns that the short way is the Terrorweb Tunnel, packed with crypt fiends
+  of level 53 to 58 (thanks Stompsville, #3205).
+- Azshara (Horde): Seeping Corruption's arrow leads to each of Cuely's four
+  tide pools on the shore, from Southridge Beach north, instead of to the
+  Ruins of Eldarath (thanks budzyS, #3211).
+- Hillsbrad (Horde): Beren's Peril's hand-in at the Sepulcher shows only once
+  its kills are done (thanks talismax, #3212).
+- Loch Modan (Alliance): the Stormwind steps say that General Marcus Jonathan
+  rides along the Valley of Heroes, so if he isn't at the arrow, look along
+  the avenue or wait a moment (thanks Collin M., #3220).
+- Hillsbrad (Horde): the Southshore Stout for Henchman Valik is asked for
+  only while Infiltration is in your log and not done, so a player who
+  already has the Syndicate Missive isn't sent to buy it (thanks DexeeXI,
+  #3221).
+- Silithus (both sides): the arrow for The Twilight Mystery's tablet
+  fragments leads to the ones lying on the ground around the Twilight camp in
+  the far north-west, not to the elementals further off (thanks misa, #3231).
+- The Hinterlands (Alliance): The Super Snapper FX says to use the camera on
+  Gammerita: she need not die (thanks Soggy, #3235).
+- Lookup no longer says "Elite: group advised" at the Mana Sieve's altar in
+  Shen'dralas (Powering the Pylons): the Pylon Protectors there never attack.
+  Six more elites players only ever saw neutral (Light's Hope's Argent Rider,
+  Winterspring's Valiant Watchers and Wardens, three in the Riverglades) are
+  neutral in the data too (thanks Emil, #3241).
+- The Barrens (Horde, 54-55): no more stop at Dokimi in the Crossroads for
+  Sealed Apprentice Crates, which only the trade camps' Merchant's Favor
+  gives; you fly to Orgrimmar straight from Ratchet (thanks Zack, #3265).
+- Riverglades (Horde): the Twilight camps step says the Twilight Champions
+  drop the Twilight Key that frees each captive Rog'mar Scout (thanks
+  Etienne, #3266).
+- Azshara (Horde): the guide sends you to Sanath Lim-yo at the foot of the
+  cliff, who teleports you up to Archmage Xylem, instead of straight up the
+  cliff (thanks Xottz and Zack, #2902, #3275).
+- The Hinterlands (Horde): Grim Message has you plant Nimboya's Laden Pike
+  inside Hiri'watha (31.9, 58.0), where it can be planted, instead of on the
+  open ground outside the village (#3277, #3323, thanks devanpy and ESp3cter).
+- Alliance 31-37: The Barrens Port, Passage to Booty Bay, The Caravan Road,
+  The Carevin Family and The Scythe of Elune follow Velinde's quests on the
+  stops the route already makes (Ratchet, Booty Bay, Darkshire), and Crimson
+  Crate Delivery is handed to Howin Kindfeather on the Wetlands loop.
+- Alliance Desolace at 33-35: Claim Rackmore's Treasure! and Bone Collector
+  are done on the first visit, on the coast and the kodo graveyard the guide
+  already walks, instead of on the second Desolace trip at 38.
+- Alliance 31-33 (Wetlands, Dustwallow Marsh & Thousand Needles): the guide
+  now takes the errands on the stops it already makes: The Missing Diplomat's
+  Sentry Point visit, Lieutenant Paval Reethe's badge from the Shady Rest Inn
+  and its Theramore errands, Lonebrow's Journal by the Great Lift, Wharfmaster
+  Dizzywig and Goblin Sponsorship from the Mirage Raceway to Ratchet and on to
+  Booty Bay. A Host of Evil is offered to groups.
+- Alliance Stranglethorn Vale (level 40): the Bloodsail camp's Snuff and
+  Dizzy's eye and the Mistvale gorillas' giblets are one trip from Booty Bay
+  with one return to town, instead of two.
+- Alliance Hinterlands (level 48): no more ride from Darkshire through
+  Deadwind Pass and the Swamp of Sorrows to the Blasted Lands: Stormwind flies
+  straight to Booty Bay. Thadius Grimshade and the bloodmage quests are taken
+  and handed in on the Burning Steppes guide's Blasted Lands stop.
+- Alliance Tanaris: the Mirage Raceway stop now takes Keeping Pace, Zamek's
+  Distraction and Rizzle's Schematics from Pozzik once News for Fizzle is
+  handed in, all in the same two camps.
+- Alliance Feralas, Tanaris and the Hinterlands: if a Ship Schedule or an OOX
+  distress beacon drops for you, the guide now takes its quest where you stand
+  (Security Chief Bilgewhizzle, the Feralas and Hinterlands robots) and hands
+  the robots' rewards to Oglethorpe on the level-48 Booty Bay stop.
+- Alliance Riverglades: the top-up before the port's second wave now stops at
+  level 44 (its raiders and ships are 44-45, at most a level over you), so it
+  is shorter; Searing Gorge's short top-ups take back part of it.
+- Alliance Feralas and Tanaris: Angelas Moonbreeze's The Sunken Temple is
+  taken on the last Feathermoon stop (from level 46) and handed to Marvon at
+  the Broken Pillar on the Tanaris dig stop, instead of ten levels later.
+- Alliance Swamp of Sorrows: the swamp leg now ends south at Nethergarde Keep,
+  where Mazen's Behest and Deliver the Shipment are handed in and the flight
+  path learned, instead of walking back to Darkshire and carrying both quests
+  until level 48.
+- Quests a later guide of your route takes are picked up when you're already
+  at their giver, so you don't walk past the "!" and come back for it later:
+  auto-accept takes them and says so in chat ("Took X now: Westfall does it
+  later, so this saves a trip back."), and While you're here shows "Take X
+  from Y" with "Saves a trip back" and the guide that needs it. Only quests
+  within 2 levels of you, for guides that start within 2 levels of you, never
+  timed ones, and only when your quest log keeps 2 slots free.
+- Alliance 50-60: the route is redrawn so each zone comes once, at its level.
+  The Burning Steppes guide opens in Ironforge and ends in Azshara; Felwood's
+  first pass takes you through to Everlook, Darnassus and Feralas; the next
+  guide does Tanaris, Un'Goro, the rest of Felwood and all of Winterspring at
+  53-55; the Plaguelands are one sweep at 55-57 before Mount Hyjal; Silithus
+  comes last. The long top-ups at 51, 52 and 53.6-55 are gone, replaced by
+  quests (Danneth's Serpent's Coil chain, Zorbin's zapping in Feralas, Salve
+  via Hunting, Flint Shadowmore's chain to The Blightcaller Cometh and more).
+- Western Plaguelands (Alliance, 50-60): Janice Felstone's Better Late Than
+  Never moves from the Burning Steppes guide's Chillwind stop at about 51 to
+  the Winterspring guide's Felstone Field cauldron stop at about 55: the
+  ghouls around her farmhouse are level 54. Davil's Libram waits for the
+  Silithus guide's Hearthglen visit at about 60, right after the overlook, and
+  the step is a group choice: the town hall's Scarlet Paladins and priests are
+  elites, with a level 63 High Clerist beside the libram; the Western
+  Plaguelands guide no longer sends you into Hearthglen at 56. Winterspring's
+  Strange Sources no longer tells you to take the elites on the way one at a
+  time: it keeps you on the road past the Frostmaul giants, touches the mouth
+  of Darkwhisper Gorge and turns back before the Hederine elites.
+- Level 59 Alliance players returning from Mount Hyjal get their Winterspring
+  errands in Everlook first. The Ratchet departure sends you to the flight
+  master in your current zone, and you skip the gorge if you don't need
+  Strange Sources credit. Fire Plume Forged waits for the Gadgetzan stop
+  before the crater. For Pristine Yeti Horns, the arrow stays on two outdoor
+  Matriarchs instead of sending you into the cave.
+- The Alliance route now points out which kodos to fight for hides, where to
+  avoid the elite Witherbark Goliaths and Shadowforge Ruffians, and when to
+  start the Riverglades guide.
+- Desolace (Alliance, first visit): the Centaur Ears and Carved Centaur Totems
+  are collected in Kolkar Village, on the way back to Nijel's Point, instead
+  of the Magram village, whose level 39-43 centaurs were too strong at this
+  point. Thanks, Crest.
+- Alliance leveling guides: notes and quest lines name the next guide by its
+  zone instead of its file name (thanks nepyanbin, #3137).
+- In Westfall, the guide shows where to pull the Jangolode diggers, quarry
+  miners and Moonbrook Defias without going deep into their camps. Dwarves and
+  gnomes now see only the north valley camps for Trogg Stone Teeth. The guide
+  also warns about the furbolgs around the stardust bushes and names the
+  easier oozes that drop Sida’s Bag.
+- Alliance route: The Missing Diplomat's next errand is taken at Sentry Point
+  where Tervosh shows; Highway Robbery's chain and the Sceptre of Light ride
+  on Desolace and Booty Bay stops you already make; Dustwallow ends at
+  Theramore with a flight to Ratchet; The Stone Circle is done on the way into
+  Un'Goro; Winterspring's yeti furs and chimaera horns come from the road to
+  Donova; the Burning Steppes guide no longer flies to Darnassus; Rabine
+  Saturna takes her letter on Mount Hyjal's Moonglade errand; the Plaguelands'
+  Stormwind hop waits for level 56, and three accepts move to where you have
+  the level for them.
+- Alliance starters get directions through the city gates and tunnels, to the
+  Deeprun Tram platforms and to the hippogryphs on the night elf Bear Form
+  trip. Dwarf paladins save John Turner’s ten Linen Cloth at the Stonesplinter
+  camps before flying to Ironforge. If they reach him short, the guide points
+  to troggs that drop it.
+- Alliance Tanaris: The Stone Circle is taken from Marvon Rivetseeker at the
+  Broken Pillar, where The Sunken Temple is handed in, and finished on the
+  50-60 Tanaris and Un'Goro guide's Ratchet stop; no guide took it before.
+- Stranglethorn Vale (Alliance, 40-50): the optional Cortello's scroll step is
+  gone. The scroll lay on the Bloodsail ships south of Booty Bay among pirates
+  three to five levels above you at 40, and the rest of the chain led away
+  from the route. Hostile Takeover moves here from the 30-40 loops: Kebok
+  offers it upstairs in Booty Bay with his tusk errand. If you already have
+  the eight crystals, hand them in there. Otherwise, gather them at Lake
+  Nazferiti around level 40–41 and bring them back with the tusks on the last
+  town visit. Akiris by the Bundle, Zanzil's Secret, Voodoo Dues and The
+  Bloodsail Buccaneers are no longer handed to you at 40 to carry for eight
+  levels: the level-48 Booty Bay stop that does them gives them, and the
+  Riverglades quest log stays lighter. Thanks to Twerkjob and Crest for the
+  route feedback.
+- On the later Stranglethorn visit, stop for Sin'Dall only if you still need
+  her paw. If you already have it, go straight to Ajeck with the other
+  hunters' hand-ins.
+- In Searing Gorge, Culling the Competition is a group choice: the Slavers
+  fight in packs. Solo players can get Velarok's daggers from the same surface
+  furnaces as the Smithing Tuyere. The Riverglades guide warns early arrivals
+  about the Western Front before they reach its elite patrols. On the later
+  Bloodsail visit, get the Golden Spyglass from Jon-Jon on Maury’s hill, not
+  at Chucky’s camp.
+- Stranglethorn Vale (Alliance): On the 40–50 visit, pick up Hostile Takeover
+  from Kebok upstairs in Booty Bay. Collect the Tumbled Crystals from
+  Geologists at Lake Nazferiti around level 40–41, rather than facing the
+  level 39 Venture Co. Agents there at about 35.
+- If you carry Tiger Mastery at level 36 or above, you can hunt Sin'Dall while
+  looking for Lashtail Raptors. Ajeck's hand-in appears at the hunters' camp
+  only once you have the paw. If you leave the hunt for later, keep the quest
+  for your next Stranglethorn visit.
+- Alliance Felwood and Winterspring: Kernda's totem quests show only once the
+  Timbermaw are Neutral to you, and Meilosh's Runecloth only at Friendly, each
+  pointing to the Timbermaw Hold reputation guide, instead of steps the
+  furbolgs won't let you finish.
+- Alliance Un'Goro Crater: the top-up after Marshal's Refuge goes to level 50,
+  so the Ironforge quests that open the Burning Steppes guide can be taken.
+- A Matter of Time now lists all fifteen Temporal Parasites needed at the
+  Andorhal grain silos (thanks Nostaroi).
+- A "Go to" step with a known height (a cellar's stairs, an upper floor)
+  counts as reached only on its floor when the game tells Polestar how high
+  you stand. When it doesn't (no height, a height of 0, or the same height
+  wherever you walk), the step counts as reached within its radius on the
+  map as in 0.4.1, and the arrow shows no "up" or "down" for it, so no step
+  waits for a floor check the game can't answer. A bug report's Where line
+  says which it is, and the Recorder notes it once a session.
+- At Artisan training, Blacksmithing sends you to Brikk Keencraft for Dense
+  Weightstone, Dense Grinding Stone and Heavy Mithril Boots; Leatherworking
+  sends you to Drakk Stonehand or Hahrana Ironhide for Rugged Armor Kit; and
+  Tailoring sends you to Timothy Worthington or Daryl Stack for Bolt of
+  Runecloth and Runecloth Belt (thanks Encrypt512bit).
+- Ashenvale (Alliance): the first visit is one sweep up the west with no walk
+  to Shael'dryn and back, then Stonetalon north to Stonetalon Peak (Pridewings
+  of Stonetalon, Stonetalon Supply Run and Journey to Stonetalon Peak, with
+  the flight path back to Astranaar), and it ends with Raene's Foulweald and
+  Dal Bloodclaw quests, Elemental Bracers and the Gleaming Crescent Necklace
+  instead of leaving them for your second visit (thanks Twerkjob).
+- Ilkrud Magthrull's directions in Ashenvale point to his hill in the Fire
+  Scar Shrine, not the Ruins of Ordil'Aran. Thanks to CircusCyaneus for
+  reporting it.
+- Auto turn-in no longer hands in finished quests that none of your open
+  guides hands in. While you're here still lists them near the NPC who takes
+  them, and you hand them in yourself (#2918, thanks Chm137).
+- Azshara (Horde): take Bone-Bladed Weapons and train on the first Orgrimmar
+  visit. At 50 or above, pick up March of the Silithid there too. Fly from
+  Valormok to Thunder Bluff unless you reached 50 in Azshara and still need
+  the quest. Thanks to Twerkjob and Crest for the route feedback.
+- A banner's second action that would be cut short beside the first (in
+  German, "Skip it and what follows") takes its own line under it, and the
+  banner grows to fit it (thanks TTik3r, #3053).
+- Bind at the guide's inn, the step's chat option and Open the flight map no
+  longer wait on a quest the NPC offers that your guide doesn't take (the
+  Gadgetzan innkeeper's Overseas Delivery kept the bind from happening)
+  (thanks fekz).
+- Brewer's Trade gives directions to the wine drop-off and the sack of hops
+  inside Dun Garok (thanks H1ghSyst3m).
+- Call of Air and the Tempest's Weapons (Alliance): Veyric Thunderhame now
+  takes Call of Air and gives you the Air Totem at 30. Only his next quest,
+  Elemental Aid, waits for 32 (#2862, thanks Logan and AbaddonAbatu).
+- Guides: a quest you carry over from an earlier guide that is still
+  unfinished when this guide hands it in now gets its work back in front of
+  the hand-in (the mobs or items it still needs, when they are nearby),
+  instead of a trip to hand in a quest that isn't done.
+- A quest you were a level too low for when the guide passed it is no longer
+  dropped when the guide ends first. A later guide picks it up where its route
+  passes the quest giver; if you still lack the level there, it waits for the
+  next time you pass that giver (While you're here offers it) and never sends
+  you back. The skip message now says what will happen to it. Steps that only
+  show while you carry a quest or from a level now come back later in the same
+  guide once that holds, instead of staying skipped.
+- Capitals: walks in Stormwind, Ironforge, Orgrimmar, the Undercity, Thunder
+  Bluff and Darnassus no longer start on the ground under the streets or on
+  the mountain over Ironforge when the arrow doesn't yet know your floor
+  (after a loading screen, for example): it takes the floor from where players
+  walk and from an NPC you just talked to or targeted. A trainer or vendor
+  whose last few steps the walking maps don't reach (Ironforge's cooking
+  trainer) now gets a walk to the nearest spot on their level, with "The last
+  steps here aren't mapped" under the arrow, instead of a long walk out of the
+  city and back (#2860).
+- In the capitals the arrow no longer starts or ends a walk on a floor nobody
+  can stand on (a counter's top, a sealed room, the ground under Stormwind's
+  and Orgrimmar's streets): the walking maps keep only the floors players can
+  reach there, so walks from and to NPCs on upper floors and platforms are
+  found.
+- The Undercity, Thunder Bluff and Darnassus: city walks take the ways players
+  walk. The arrow crosses the Rogues' Quarter's canal bridge, takes the steps
+  from the lifts' corridor down to the ring and into the Apothecarium, hops
+  off the wind rider tower in Thunder Bluff as most players do, and reaches
+  floors it couldn't before (Yldan in Darnassus, the Winterhoofs' tent).
+- Walks weigh each lift by its own ride and wait for the car (the Undercity's
+  lifts about 8 s, Thunder Bluff's and the Great Lift about 20 s) instead of a
+  flat 25 s.
+- A class, item or profession guide that waits several levels for its next
+  part now points you back to your leveling guide: under the level it waits
+  for, "Level with The Barrens meanwhile" shows that guide's tab (or opens the
+  one for your level), and the class guide keeps its place in its own tab and
+  picks up when you get there (the Warrior's Brutal Armor waits for 29 after
+  Ruga's Bulwark at 21; thanks to a player on Discord).
+- Alliance: The Corruption Abroad is picked up from Argos Nightwhisper on the
+  walk through Stormwind to the Darkshore boat and handed to Gershala in
+  Auberdine, and The Third Fleet is done on the first Menethil stop, with The
+  Cursed Crew picked up for the next Wetlands visit.
+- Mount Hyjal: Blademaster's Bonfires is handed in to Yashiro where he
+  stands in Dae'gun, not at his other spot to the east; at Elderwild the
+  Alliance hands Hnaz his feathers before Sefira's quests; and the Careful
+  lines say Grimroot, the elite treant by Eluneth, leaves you alone unless
+  you hit him.
+- Rares and elites near quest spots are named where the step didn't warn of
+  them, and none of them is ever needed: Duskstalker and Oakenscowl are
+  optional rares in Teldrassil (the Befouled Webwoods there are over you on
+  that pass), Ghost Howl in Mulgore, Ironeye the Invincible in Thousand
+  Needles, Rippa in Stranglethorn Vale, Volchan in the Burning Steppes (both
+  sides), Zaricotl in the Badlands and the Bannerwing Survivor in Mount
+  Hyjal. Rexxar, who walks Desolace's road and attacks Alliance players, the
+  Spirit of Trey Lightforge in Jaedenar and Prince Halanox among Azshara's
+  Legashi satyrs get a Careful line too.
+- Winterspring (Alliance): Winterfall Activity and Jaron's Supplies are no
+  longer on the route. The village's Ursa and the owlbeasts by Jaron's wagon
+  are about three levels over you when the guide gets there; Winterfall
+  Spirit Beads goes with Winterfall Activity.
+- The arrow keeps planning walks after a client patch. On a game build
+  newer than Polestar's enemy-town data, every walk was refused: the arrow
+  found no way on foot, and travel times and route choices fell back to
+  rough guesses. Walks are now checked against the other faction's towns
+  and guarded hubs on any game build.
+- Night Elf Darkshore: hunt the infected bears on the second loop. From level
+  15, take For Love Eternal and get Anaya’s pendant on that same trip. Below
+  15, the guide leaves Anaya for the next visit even if you already have the
+  quest. Hand Grove of the Ancients to Onu on the southern beaches instead of
+  carrying it through Westfall and Loch Modan.
+- On the later Darkshore visit, Night Elves pick up Elissa's letter while
+  collecting their Auberdine rewards, before heading north to the tower.
+- Quest data rebuilt from players' recordings up to 20 November: the Dungeons
+  window shows the experience the game gives for the dungeon quests of levels
+  50 to 60, many of them about twice the old figure (The Royal Rescue,
+  Mother's Milk, Lethtendris's Web), and quests players learned to take in a
+  set order now wait for the quest before them.
+- Dungeon journal events keep their required counts when no localized summary
+  is available. Five Deadmines and Kroldok Stronghold objective lines now read
+  in Simplified Chinese (thanks 阿言YUI, #3160).
+- Duskwood (Alliance): Dusky Crab Cakes and Return to Jitters are finished on
+  the first loop, The Night Watch and the Insane Ghoul on the second visit
+  instead of after the Wetlands, The Night Watch's next part and Look to the
+  Stars' ogres are picked up there, and from level 28 Proving Your Worth is
+  done at Sven's camp, with Seeking Wisdom handed to Bishop Farthing on the
+  way to the gryphon.
+- Elixir of Suffering's target button names the Gray Bears beside the
+  Vicious Gray Bears wherever they share the hills, not only inside the
+  arrow's circle. Separate creature camps keep their own targets (#1869,
+  #2288, thanks WhoAmI and shacklef00rd).
+- Elwynn Forest: The Big Picture and its kobold-tracking follow-ups are part
+  of the route for everyone: Shinyfinder Narf is an elite two levels under you
+  by then, and the two grind steps that stood in for the chain are gone.
+- Latin American Spanish: the last Dustwallow Marsh (Horde 30-40) guide text
+  still in English, the Darkfang spiders' venom sacs, reads in Spanish
+  (thanks kinyenzm, #2348).
+- Steps brought in from earlier guides keep their conditions. In Duskwood,
+  Viktori only asks for a Bronze Tube if you have one (thanks Shuurajou and
+  crenshaw9894).
+- Imported quests now put their work before a shared hand-in visit. In
+  Grom’gol, collect the Bloodscalp Tusks before Nimboya offers Headhunting
+  (thanks taute1313).
+- Feralas (Horde): two visits instead of three. Natural Materials, Zorbin's
+  first round of giants and elementals, Improved Quality's yetis and Vengeance
+  on the Northspring now come on the later Feralas loop with the Muisek chain
+  and Zorbin's second round, over the same hills and coast, instead of a
+  separate loop of their own; Screecher Spirits' screechers are on the first
+  visit's western sweep. The Dustwallow guide ends at Brackenwall Village and
+  flies on to Gadgetzan. Dark Heart is offered there as a group choice.
+- Buying a Fishing Pole in Ironforge no longer sends you to Burbik
+  Gearspanner, who doesn't sell one: Tansy Puddlefizz, the fishing supplier,
+  does (thanks thmastin).
+- Flying while class training is due no longer stutters: the guide window's
+  training line works out the trainer on your route once for the flight and
+  again when you land, instead of every few seconds in the air.
+- Forever's client no longer tells addons the realm name: your characters
+  list, alts' materials, prices, boat and zeppelin timings and rares met
+  carry over to the new realm-less entries the first time each character logs
+  in, and the Characters page reads "3 characters" instead of "3 characters
+  on " with nothing after it. If two saved characters share a name (one name
+  on two realms), Polestar can't tell which one you are, so it keeps both and
+  says so under the list rather than merging them.
+- The instance counter no longer trusts the scrambled parts of creature IDs
+  across a reload or relog, or when two creatures of one visit disagree, so a
+  dungeon you go back into is not counted twice (Forever scrambles more of
+  these IDs in an upcoming hotfix).
+- The fresh-start note ("about N% of this guide's quest XP follows on from an
+  earlier guide") now shows whenever it would say 30% or more: a share of
+  29.75%, which it would read as "about 30%", no longer hides it. A level 22
+  character opening Wetlands (29-31) without the guides before it gets the
+  note again.
+- The Rares window, its map pins and the rare alerts no longer list NPCs who
+  belong to the Alliance or the Horde (faction leaders, and outpost guards and
+  quest givers the game data ranks as rare): the Codex lists them as the NPCs
+  they are, not as rares (#2929, #2942).
+- Rares and treasures: herbs, ore veins and fishing pools are no longer listed
+  as treasures in the Rares window or pinned as treasures on the map
+  (Forever's Briarthorn, Peacebloom, Silverleaf and other herbs, Copper Veins,
+  Iron Deposits), whatever your professions. Nor are the plants, crates and
+  relics that only give a quest's own item (Mudsnout Blossom, Fel Cone,
+  Tirisfal Pumpkin): a treasure is something with loot you keep.
+- Horde 1-30: quests are taken on the walks the route already makes. Tauren
+  and Skyborne do Rezlak's three quests on the road to Orgrimmar; Orcs and
+  Trolls take Hidden Enemies from Thrall on a walk into Orgrimmar from Margoz
+  (with the city's own quests on the way) instead of walking back to Razor
+  Hill, and hand Threat from Below in when the Barrens guide passes Razor
+  Hill; Tauren, Undead and Skyborne get Conscript of the Horde there too.
+  Silverpine adds Arugal's Folly and A Recipe For Death on one north-west
+  loop, Tirisfal kills Maggot Eye on the Agamand loop, and Mulgore does its
+  east side in one trip (Supervisor Fizsprocket and the mine are left out).
+  Hillsbrad 22-25 leaves Souvenirs of Death for the visit at 30. Thousand
+  Needles 28-30 takes Steelsnap, A New Ore Sample, Sacred Fire and Jandia's
+  harpies on the stops the guide makes and flies out through Thunder Bluff and
+  Camp Taurajo, with no grind to 29.
+- Horde 50-60 flows better: Ringo and Krakle on Un'Goro's second loop,
+  Velarok's chain and A Taste of Flame on the way through the Searing Gorge,
+  Azshara before Felwood, Felwood's first ride going on through Timbermaw into
+  Winterspring, one Western and Eastern Plaguelands sweep instead of
+  six visits, Felwood's second wave before Mount Hyjal, and Gadgetzan and
+  Silithus after it. The grind steps of the first Felwood guide and of
+  Silithus are gone; one top-up before the last hand-ins stays in the final
+  Felwood guide.
+- Alterac and Arathi (Horde): Warriors, Paladins, Rogues, Priests, Mages and
+  Warlocks take To Steal From Thieves beside the Undercity flight master, kill
+  the Dabyries on the road east, and hand it in when their level 40 training
+  brings them back there.
+- Badlands (Horde): if you carry Blue Pearls, a Frost Oil, a Gyrochronatom or
+  the two potions, Rigglefuzz, Lotwil and Lucien take them on the spot (Pearl
+  Diving, Coolant Heads Prevail, Gyro... What?, Liquid Stone).
+- Desolace (Horde, first visit): the north-east comes first, with Ghost Walker
+  Post as the hub, so Felgur's Centaur Bounty and Gurda's Carved Centaur
+  Totems are done on the same loop from the Magram camp's edge instead of
+  riding through Stranglethorn to the second visit; the second visit walks
+  from Shadowprey straight to Melizza.
+- Hillsbrad (Horde 30-40): Souvenirs of Death comes here, finished on the
+  townsfolk and miners the guide fights anyway, and the level 30 top-up now
+  comes after the last Tarren Mill hand-ins, on the river's Snapjaws beside
+  the town, so it is much shorter. The guide starts at Camp Taurajo, where the
+  previous one now ends.
+- Stranglethorn Vale (Horde 30-40): Sin'Dall and Ajeck's hand-in come at the
+  end of the guide from level 36, instead of riding in your log to the 40-50
+  visit.
+- Thousand Needles (Horde): Jandia's harpy quests show on the Freewind stop
+  only for a character who arrives without them.
+- The Horn of Xelthos: pick the Venture Co. Work Order first, then hand Goblin
+  Lockpicks to Veenix at one talk: it never goes into the quest log, and he
+  takes it only while The Horn of Xelthos is in your quest log (thanks ys and
+  Traesheur).
+- Mount Hyjal is now part of the leveling route for both factions, in the
+  high 50s: the Alliance goes there after the Western Plaguelands guide and
+  the Horde after the Eastern Plaguelands guide, then both go on to Silithus.
+  It is no longer an Experimental guide or a Choose your path option. The
+  Horde gets its own Elderwild quests there (Flags of Our Forebears, Herbs for
+  the Bruised and Weary, A Rest Without Pain, Tribal Colors, and Head
+  Scratcher for groups), the ride in through Darkwhisper Gorge names the
+  elites along the way, and the two demons of Drawing Down the Malevolent are
+  a group choice. Horde players come to Silithus with Hyjal's quests behind
+  them instead of that guide's top-ups to 57 and 58.
+- Mount Hyjal: Felflick's choice and Orokai's vision tick on their quests
+  instead of the moment you hand a quest in to that NPC, and the two wrecks
+  and the Ashen workstations are pointed where they stand (thanks ESp3cter,
+  #3257; reports by Nittepitte, Asger and Nostaroi).
+- Mount Hyjal's quest objectives now show a separate seed planting at each of
+  the three wrecks for Violence Into Verdure and the decision about Felflick's
+  fate for A Revenge Now Bitter (thanks Nittepitte, Edet and Asger).
+- Quests brought in from an earlier guide now fit the stops you actually
+  visit, in order. A missing map distance no longer sends you to another
+  continent at the start of a guide.
+- Desolace (Horde, first visit): Drulzegar's Other Fish to Fry, which the
+  route keeps for the second Desolace visit because the strand's naga are
+  above most players the first time, is offered from level 33.5 and done from
+  34 in the southern half of Sar'theris Strand, on the walk you already make
+  for Rackmore's Golden Key. The second visit then skips the trip to the
+  strand. Below those levels the route is unchanged (thanks Twerkjob and
+  Crest).
+- Quest requirements match the live game. Six quests no longer wait for an
+  earlier quest they don't need: Luck Be With You, Redridge Rendezvous,
+  Zando'zan, Thwarting Kolkar Aggression, Devourer of Souls and Steelsnap.
+  Detonation at a Distance opens after Explosive Consultation. 14 quests'
+  level requirements now match the game (The Dark Iron War from 22, Prove
+  Your Worth from 9, Seed of Life from 39, the Hillsbrad Horde quests and
+  Unending Torment from 15, Call of Earth from 4).
+- Lookup: an item's icon on its page shows the game's tooltip for the item
+  on hover; Shift-click links it in chat and Ctrl-click tries it on (#2824,
+  thanks AbaddonAbatu).
+- Lookup and guide search use less memory when searching in a language other
+  than English, without dropping results in either language.
+- Catching up to quests you already hold no longer ticks a task that asks you
+  to choose your route. Your own ticks are remembered.
+- Horde 40-51: Marg Speaks is taken from the Bubbling Cauldron in Grom'gol
+  when Kin'weelay takes The Troll Witchdoctor; its pendant comes from the
+  Dustwallow crabs by the dragon caves, Nazeer Bloodpike takes it in
+  Brackenwall Village, and Zor Lonetree takes the report on the Azshara
+  guide's Orgrimmar stop.
+- Materials and Auction House prices show "about" as "~" in a font that has no
+  "≈", instead of an empty box (thanks rohkin, and nnachit, #3110).
+- Dungeon quest summaries built from web tooltips leave out the tooltip's
+  level label, so a translated summary no longer starts with "Level 18"
+  (thanks nepyanbin, #3228, and PRDesrochers for spotting it).
+- Fewer hitches when a kill moves the guide to its next step: the walking
+  arrow's next search reuses the search tree the last one left instead of
+  growing a new one, and for a second after a fight ends it searches in
+  smaller slices a frame.
+- Night Elf Darkshore: Buzzbox 411 and 323, Thundris Windweaver, The
+  Cliffspring River and a Beached Sea Turtle are done on the two loops that
+  already walk past them, and The Tower of Althalaxx, Deep Ocean, Vast Sea and
+  Tharnariun's Hope are picked up before the boat, so the shared Darkshore
+  guide no longer sends you back to the same people after Westfall (thanks
+  Twerkjob).
+- Pick-up guides say what a quest's objectives leave out: Break Their Chains
+  needs the Twilight Key the Twilight Champions drop (thanks Etienne, #3266);
+  Rot and Regret's vial is inside Maraudon (thanks Emil, #3243); Franclorn
+  Forgewright, who gives Dark Iron Legacy, is a ghost only the dead can see
+  (thanks Nostaroi, #3009); the Iron Pommel's Rusty Chests come from Rotting
+  Slimes (thanks Shuurajou, #3002).
+- Quest items tied to an objective can now guide you around the marked search
+  spots instead of leaving the item button without a destination (thanks
+  Nostaroi).
+- Quest log and bag updates (a kill for a quest, a loot, a hand-in) cost a
+  little less: the items the guide keeps for later steps are worked out from
+  the goals that can need an item, instead of asking every step and goal of
+  the guide each time. The items kept are the same as before.
+- Use localised quest titles in skip notices and add Traditional and
+  Simplified Chinese names for dungeon quests from the Forever client (thanks
+  AreChen).
+- Clean up quest log no longer offers to abandon a quest that a quest still
+  ahead on your route needs first, so you aren't sent back to take it again
+  (thanks celery9376).
+- Raene's Cleansing now reminds you to bring the Glowing Gem to Shael'dryn
+  when looking up the quest (thanks nate).
+- A Reliquary of Purity: the quest data now says Rabine Saturna offers it only
+  after you have been inside Dire Maul once (thanks Sugawolf and Dehra).
+- Riverglades (Horde): Chogg'Zac, a level 41 elite, is now a group choice:
+  Twilight No More! and the ogre story after it (Land of Giants, Bolder'ok and
+  the Bloodmaster's Ring, Da'grosh's camp) run for whoever answers "Do it with
+  a group"; a player who skips him flies out from Rog'mar to Kargath.
+- Riverglades (Horde): after Mog'thar, take Gobam's errand and Hamur's rock
+  request before Powderfuse Port. Pick sweetberries on the raiders' slopes and
+  riverweed on the return to Bolder'ok. The last two Ring fights are separate
+  group choices. Thanks to Twerkjob and Crest for the route feedback.
+- Moving route lines update their position without repainting colours, width
+  and visibility that haven't changed. They still follow the minimap every
+  frame.
+- After a guide update, Still to do and While here wait until you meet a
+  hunt’s requirements before showing its targets. Below level 34 they no
+  longer point you to level-gated work at the Dalaran ruins (thanks
+  CantTouched).
+- While here waits to suggest a shared hunt when you are about to pick up its
+  other quest. In Mulgore you can hunt Flatland Cougars for claws and a femur
+  together (thanks 10hendersonm).
+- When several quests ask for the same item, the guide counts your stack once
+  against required payments, leaving out optional collects. Target tiles show
+  the same count and grey out once you have enough. Paying a bloodmage early
+  reduces the amount still needed (thanks fekz).
+- Shen'dralas: after A Heart of Crystal, groups can take Mana Mania from
+  Historian Biraxas. Solo players can leave without fighting the elite
+  Protector.
+- Shen'dralas: the western pylon's repair now leads to the quiet road just
+  south of it and says how to pull its Decrepit Pylon Protectors one at a
+  time, which side to keep off (the Corpsefeeder and the Magram Necrokhans,
+  level 45 elites, walk east of it, where nearly every recorded death there
+  happened) and where to come back to life. The Tattered Journal and the
+  Magram Village fragment steps say how to keep the Magram, Necrokhans
+  included, from turning on you. For both factions.
+- A Heart of Crystal uses the same west-side pull instead of pointing into the
+  patrols east of the pylon.
+- The bags-full notice in the guide window is slimmer: the news and the
+  spare bag or cheapest junk share one line, with its link under it, and
+  with nothing to offer it says only that your bags are full, without the
+  empty link row or the line on marking junk (thanks TTik3r, #2818).
+- Nearby no longer sends hunters to Burkrum at Splintertree Post for
+  ammunition. He sells armor and shields (thanks altbridge).
+- Alliance: the first parts of The Legend of Stalvan (Moonbrook's footlocker,
+  Innkeeper Farley in Goldshire and Caretaker Folsom in Stormwind) are on the
+  Duskwood visits' way, and Velinde Starsong and Velinde's Effects are done on
+  a short Darnassus hop at the end of the second Ashenvale visit, where
+  Thyn'tel Bladeweaver also gives The Barrens Port for Ratchet.
+- Moving on to the next step no longer stutters while Polestar weighs the
+  nearest trainer, vendor or hand-in by travel time. Each walk on the way is
+  checked against the other faction's towns once and remembered, instead of
+  again for every choice it compares, so a step change takes about half as
+  long. The choices and travel times are the same as before.
+- The guide progress bar and the tab tooltip count the same steps as the
+  step counter: a step skipped for your character now counts in all three,
+  done once you are past it, so the totals no longer disagree (thanks
+  Liquidor for the report, #2770, and TTik3r for the fix, #3058).
+- Nearby no longer sends you to the quartermasters in Champion's Hall for the
+  Stormwind auction house or an inn (thanks Phear and Pinto Bean).
+- Stranglethorn Vale (Horde, about 40): Baron Revilgaz's Goblin Sponsorship
+  errand now comes with the first Booty Bay stop for players who brought
+  Gazlowe's letter: Foreman Cozzle's footlocker on the ride north to
+  Nesingwary, the reward on the second Booty Bay stop, and Pozzik's and
+  Razzeric's parts at the Mirage Raceway on the Feralas & Tanaris guide.
+- Stranglethorn Vale (Horde): the Skullsplitter warriors north of Zul'Mamwe
+  give Kebok's tusks and Kin'weelay's necklaces together, from level 39; on
+  the return at about 44 the Wild Shore comes before Booty Bay, and each Booty
+  Bay and Grom'gol hand-in waits until that quest is finished, so a missing
+  tusk or pirate paper can still be gathered on the way.
+- Stranglethorn Vale (Horde): Whiskey Slim's Lost Grog and Stranglethorn Fever
+  (both offered from level 40) are picked up after the Booty Bay hand-ins, and
+  only from 40; a player still under 40 gets them on the Feralas & Tanaris
+  guide's Booty Bay stop, with Unbagwa's gorillas just north of town.
+- Stranglethorn Vale: The arrow leads to where Young Panthers gather across
+  the river on both routes, and to the eastern Stranglethorn Tiger group
+  on the Horde route (thanks cameronmoten, #2706).
+- Fights cost Polestar less: it now listens only to your own auras and
+  spell casts instead of every nameplate's, so its saved answers (quest
+  objectives, bags, the step's view) last through a fight instead of being
+  worked out again dozens of times a second. Quest objective lines are
+  cleaned of the game's placeholder names once per line instead of on every
+  read, and the arrow no longer looks through the whole guide before an
+  unready hand-in unless that quest was left behind by an update. A new
+  character's kills no longer make the setup window count the group quests
+  of every guide again after each fight, and the guide window's progress
+  bar counts the guide in a fraction of the work, which mattered most on
+  long guides.
+- Less hitching when you talk to an NPC: a gossip window at an NPC your
+  current step has nothing to do with no longer makes Polestar work out the
+  whole step first.
+- Sunken Temple pick-up guide: The Ancient Egg's egg is shown in The
+  Hinterlands, where it lies, and no longer near Hammerfall in Arathi
+  Highlands (thanks Pysch_MC, and nnachit, #2597).
+- The dungeon map points to the Sunken Temple entrance in Swamp of Sorrows
+  instead of Hillsbrad Foothills (thanks Qabhal-Oğuz).
+- The Blackrock Depths entrance is marked on the Searing Gorge side of
+  Blackrock Mountain, not in Dun Morogh.
+- Horde 40-50: the Swamp of Sorrows' coast and Misty Reed Post now come right
+  after Stranglethorn's errands, by the flight from Grom'gol to Stonard, then
+  the Undercity (Zinge's errands, training) on the way to Orgrimmar and
+  Tanaris. The Dustwallow guide that follows Shen'dralas no longer takes two
+  zeppelins, a flight and a hearth for one swamp loop: it goes from Orgrimmar
+  to Camp Mojache and Dustwallow Marsh.
+- Swamp of Sorrows (Horde, about 41): the first visit now finishes at the Pool
+  of Tears and Misty Reed Post: Lack of Surplus and its snapper claws, Pool of
+  Tears, and Katar's murloc quest taken for the next visit, ending at
+  Stonard's flight master. Lack of Surplus' flanks and the pool's artifacts no
+  longer wait in your log until the second visit.
+- Tanaris (Horde, about 48): the Dunemaul Compound is done on the Tanaris
+  guide's western loop again, between the Noxious Lair and Thistleshrub
+  Valley, and Andi Lynn takes it on the next Gadgetzan stop, instead of
+  carrying it to the Broken Pillar and handing it in after Un'Goro. A
+  Careful tip names Gor'marok (49) and the ogre casters. Thistleshrub Valley's
+  Rootshapers stay for the Broken Pillar.
+- Gnomish Garbage tells you to empty the crate five times outside Gadgetzan,
+  not hunt Wastewander Rogues (thanks MIG).
+- Tanaris (Horde): if a Pirate's Footlocker at Lost Rigger Cove holds a Ship
+  Schedule, the guide takes its quest and hands it to the Security Chief on
+  the Steamwheedle Port stop that follows.
+- Test of Lore's pickup guide tells you to descend into the Dor'Danil Barrow
+  Den for the book (thanks gidi_).
+- Opening a "Then:" line in the guide window scrolls it and its goals into
+  sight, so they no longer open below the fold with only the chevron moving
+  (thanks TTik3r, #3051).
+- Thunder Bluff reputation guide: the Venture Co. Mine tip names the elite
+  shredder as the game does, Venture Co. Clearclutter, so other languages show
+  its name in the client's language (thanks nepyanbin, found in #3236).
+- Westfall (Alliance): sailing to Auberdine before the guide's last Stormwind
+  step ticked off no longer sends you back to Stormwind on the boat. The boat
+  and Gilbert Gray's fishing errand drop once you're in Darkshore, and so does
+  the Darkshore guide's opening boat. The boat and zeppelin steps that open
+  other guides (the boat to Menethil Harbor, the zeppelins to Orgrimmar and
+  the Undercity) drop the same way once you're where they go.
+- Alliance Skyborne can hear Alvarion’s story for Blood Tithe when they first
+  reach Valanaar, before hunting the skyhoppers.
+- While you're here no longer offers to hand in Call of Air to Veyric
+  Thunderhame in Ironforge, beside Eldrun Stormbreaker: Veyric stands only in
+  Arathi Highlands (#2857, thanks Logan and AbaddonAbatu).
+- A guide waypoint with a known height no longer counts as reached just
+  because you walked underneath it. The arrow distinguishes a walk that
+  reaches its target from one that stops on a nearby ledge.
+  If you're already on a vendor's floor, a walk that ends farther away
+  won't send you back outside. Standing beneath a trainer no longer starts
+  a short walk that ends on the same lower floor without reaching the stairs.
+  A steering shortcut must reach the requested storey, not just a floor
+  close in height. This keeps the decks beneath Nissa Firestone distinct.
+  On Forever build 70959, standing on the lower deck under a nearby waypoint
+  no longer visits it when the walking map shows two distinct floors.
+  At bends such as the Ironforge gryphon roost, the arrow follows the aisle
+  even when the game doesn't flag it as indoors. On open ground it can
+  still point farther ahead when the map shows a clear straight walk.
+  From the Ironforge flight master, the walking map goes around the
+  gryphon perch. Farther down the street, the arrow keeps the turn
+  around the signpost instead of pointing through it. Being within five yards
+  of a waypoint on the other side of the sign no longer announces arrival.
+  Toward Stonefire Tavern it keeps to the pavement beside the ForgeRoom
+  wall and follows the next bend instead of cutting through the wall.
+  At the tavern itself, a nearby waypoint across the wall no longer rings
+  as reached. The walking map no longer draws a departure through that wall.
+  On the way to Nissa, the route goes around the masonry at the foot of
+  the ramp. At a sharp turn beside a mapped wall the arrow points down
+  the new path immediately rather than carrying you into the wall.
+- With real-path routing on, missing walking data no longer sends the arrow
+  straight across unmapped ground. Turning routing off still shows the compass
+  direction unless the ground segment crosses an enemy settlement or cannot be
+  checked.
+- A walk no longer starts with an unchecked shortcut to a distant mapped
+  floor, and the travel planner does not count that shortcut as a transfer.
+  Walks still start at flight masters, the tram's platforms and portal ends
+  the walking map only nearly covers (Booty Bay, Nethergarde Keep, Scooty's
+  Transpolyporter at Gnomeregan), and on open ground from a step beside it
+  (the Stonewrought Dam, the Badlands rim). Indoors, on another floor or
+  through a wall, the walk still waits for a proven start.
+- Walking routes avoid the other faction's towns and guarded hubs. Flights
+  may pass over them. The planner prefers a way around a zone far above
+  your level, but ordinary enemies, elites and bosses do not block walks.
+  Missing faction ownership alone no longer blocks a mapped walk.
+  Guard checks are available immediately, even when logging in during combat,
+  without loading a continent's walking maps.
+- If a waypoint arrow would point straight through an enemy town, Polestar
+  keeps its own guidance instead. Boarding a flight no longer hands the
+  destination to another arrow as if you were meant to walk there.
+- The arrow waits for a walking route instead of pointing straight at the
+  goal while the maps load. It no longer hands that unchecked direction
+  to a waypoint arrow, including when combat delays the search.
+- On the approach to Darkcloud Pinnacle, the Mesa Elevator now tells you
+  to ride up from the canyon floor and down from the top.
+- A route to or from a boat deck no longer borrows a walking price from the
+  same spot on another floor. Before suggesting a flight with an onward walk,
+  the planner waits while the walk from that landing is being checked.
+  Replanning no longer offers the ticket if that check found only a road on
+  another floor or returned no verified price. You can still fly to the
+  landing itself.
+- At a capital lift, the arrow no longer borrows the floor under the car when
+  the client has not reported your height. It waits to say “ride up” or
+  “ride down” until you are on the boarding deck.
+- When an enemy town lies between you and a zone crossing, the planner
+  checks for a walk around the town rather than treating the straight line
+  as the only approach. Higher-level zones can still be crossed on foot.
+  Passing beside the corner of an enemy capital is allowed; touching its
+  boundary with the player's shoulders is not.
+  When you walk beside an enemy boundary or step back onto safe ground,
+  the arrow points along the checked walk without swinging into town.
+- Known issue: in Ironforge the arrow no longer walks through the Stonefire
+  Tavern's wall, but it doesn't yet know the way in through the doorway, so
+  it stops outside the tavern on the way to Gwenna Firebrew. Nissa
+  Firestone's walk likewise stops at the foot of her stairs.
+- Wetlands (Alliance): the second visit finishes the zone at 28-29: Crocs of
+  the Sky and Howin's raptor quests at the Dragonmaw Gates, Fall of Dun Modr
+  and the Thandol Span, Lifting the Curse from level 29 and, after Proving
+  Your Worth in Duskwood, Lightforge Iron, instead of a third Wetlands trip at
+  31.
+- Wetlands (Alliance): Fire Taboo's flint now points at the Mosshide
+  Fenrunners and Trappers by the river south-west of Ironbeard's Tomb, not at
+  the Green Belt, where the Maddened Rotclaws (25-26) roam and players kept
+  dying. The step warns about the Rotclaws and the Brutes and Alphas in the
+  hills.
+- Joining the Alliance guide in Wetlands no longer leaves Raene’s Cleansing
+  unfinished. Recover the Glowing Gem only if you still need it, take Raene’s
+  message at the Astranaar inn, and deliver it to Shael’dryn on the way east.
+- Caves, barrows, mines and towns: a walk to an NPC on a floor the walking
+  maps don't fully reach (the Great Cat Spirit in the Stormrage Barrow Dens,
+  Norric Lochthane deep in the Silver Stream Mine) now ends on the floor the
+  NPC stands on, with "The last steps here aren't mapped" under the arrow when
+  the last few steps aren't mapped. Before, it often ended on a floor far
+  above or below the NPC. NPCs the game data gives no height now get the floor
+  players stand on when they talk to them.
+- Booty Bay: on the docks, the arrow no longer takes the water under the piers
+  for your floor, and talking to an NPC sets your floor to theirs. Before,
+  walking up from the docks to Fleet Master Seahorn could leave the arrow
+  sending you "Through the pass to Booty Bay" from right beside him (#2215,
+  thanks Sekyno).
+- Excavation Site: Wetlands: the way to the dungeon now leads to its door in
+  the hillside, where players go in, and the walk ends at the door instead of
+  in Thelgen Rock below it. Before, it led to a point 185 yards away.
+- Where two floors overlap, the arrow joins a guide's saved walk on your
+  known floor. If the walk misses your floor or the goal's, the arrow
+  searches for a route instead.
+- Simplified Chinese: translate equipment and bag prompts, including the spare
+  bag button and the note on leftover quest items.
+- Simplified Chinese: translate the performance diagnostics commands and
+  report title.
+- Traditional Chinese: use the names seen in Forever for Watcher Biggs and
+  other NPCs whose names differed in the guide, including quest givers and
+  turn-ins (thanks AreChen).
+
+### For guide authors
+
+- Guide format: `skill <Profession> <N> nearest` takes the step's `goto`
+  points (two or more, each for whom its `only` names) as the places to raise
+  the skill, and the arrow leads to the one nearest the player, as for `train
+  … nearest` (#2529).
+- Playtests reach "Go to" steps with a height again (a cellar's stairs,
+  Thunder Bluff's rises, a building's upper floor): the simulated player
+  stands at the point on its floor, as the game now asks before a step with
+  a height counts as reached. They had been reported as stuck there.
+- Playtests pass over skipped quest objectives and work on the next active
+  objective in the same step. For class guides, the CLI reports any opening
+  level or outside quest it supplies, including in persona plays. Use
+  `--strict-start-gates` to play without that help.
+
+### For contributors
+
+- The danger gate leaves out `when group` steps, which a solo player never
+  sees; its baseline drops the 65 rows they raised (#2816).
+- `nav eval`'s `end` check now measures where a walk leaves the walking maps
+  from the node the goal stands on (the harness's new `goal`), with the line's
+  last segment judged walkable on our grid, instead of from the line's
+  previous point: straightening can draw the last stretch as one long segment
+  (#2889's hollow read 31 yd short of the Draconia).
+- `forge data build --kb` runs on a checkout without the private mechanics
+  layers: a correction of a step only those layers have is left out instead of
+  stopping the build (thanks AbaddonAbatu, #3029).
+- Walks in the six capitals can now be scored against players' recorded walks:
+  `node tools/polestar.js nav city gate` (private recordings stay outside the
+  repository).
+  A replay that would load shipped trails now requires the training-only
+  layer, so walkers held out for scoring do not influence the result.
+  An NPC interaction matched to an unsupported floor is scored on the
+  NPC's level when other players walked it at the interaction point.
+  A baseline check refuses missing or substituted frozen walks instead of
+  reporting them as fixes.
+- The city and world gates judge a drawn line's long straight stretches on the
+  ground they cross, not on the straight chord between two points, which over
+  a bending slope runs well above or below the ground.
+- The capitals scenes no longer stop on a Codex without friendly rares (the
+  data build leaves them out since #2985): the minimap vignette goes to the
+  city elite the client calls rare, the scene checks counts (no friendly
+  Codex rare in a city), and it opens the Rares section and the rare pins in
+  each city. `questdb_memory` builds the quest id list before the collector
+  stops, so `read` no longer counts a doubling of Lua's string table
+  (256 KiB) that the list's throwaway strings set off.
+- `polestar playtest --persona update` plays the update as a client sees
+  it: every quest in the log carries the lines the game gives it on accept,
+  not only the ones the old guide worked (a quest the last release took
+  for a later guide, such as Crocs of the Sky in the Wetlands or Tiger
+  Mastery in Stranglethorn, no longer reads as stuck where the new guide
+  collects its item), and a tree not yet bumped for its release still has
+  its save mapped as an update. The update scene checks that the player
+  keeps the same step by its title and goals, so a release that drops a
+  step ahead of it (Northshire's rework moved Goldshire from step 51 to 50)
+  passes.
+
+### Forge
+
+- On Windows, `forge data build` finds QuestieDB in the installed Forever
+  client without `HOME` set, so the data no longer builds without it from
+  PowerShell or cmd (thanks bsolca, #3106).
+- The data build's knowledge base no longer turns the server's previous quest
+  back into a prerequisite when a correction sets the quest's prerequisites or
+  players' recorded offers disprove it: the learned layer runs first, and the
+  previous-quest fill used to refill the list it had emptied (Welcome to
+  Azeroth and 9 more quests, #2781).
+- `forge data diff` compares a data build with the live release's, NPC by NPC
+  and quest by quest (spawn points, roles, faction, givers and enders, levels,
+  prerequisites), and fails on what a release must never ship: an NPC on your
+  side listed as a rare, a faction leader or capital NPC spread over the city,
+  an NPC jumping to dozens of new points, a hand-in moving without a
+  correction. The release and every data refresh run it.
+- `rust/scripts/scenes.sh` plays the release zip through the situations every
+  player meets (a capital, ten fights, a flight, a full quest log, the first
+  run, an update from the last version, automation switched off) and counts
+  the chat lines, sounds, alerts and automatic actions each brings, with the
+  work each event costs. The release runs it before it is played in game.
+- `forge sim fights` reports what recorded sessions say about kill time by
+  class, by the mob's level against the character's and for elites, with the
+  walk between the mobs taken out, each beside the model's prior. It writes a
+  report to read and leaves `params.json` alone (#2798, thanks
+  MartinPTielemans).
+
+## 0.4.1.1 (2026-11-18)
+
+### For players
+
+- Less stutter when you kill a quest mob. While the guide window reminds you
+  to visit your class trainer, it no longer works out the best trainer on
+  your way again after every kill and loot (that took a whole frame each
+  time). The target list beside the target button no longer repaints its
+  rows on every change of your target's health during a fight, or after a
+  kill or loot that leaves their counts as they were.
+- Hovering a quest in the guide window no longer scans the whole quest list
+  for every link in its chain. This also speeds up the quest page in Lookup
+  and the dungeon hand-in planner (thanks Nightcorey).
+- Less hitching on kills: the quest buttons coming and going no longer make
+  the heads-up card measure the screen again each time (once a frame at most,
+  and only when a button really moved), and the completed quest XP on the
+  XP bar no longer reads the whole quest log or re-sorts its frames on every
+  kill (#2772, #2663).
+- Rare alerts are only for rares you can fight: a rare on your side no longer
+  raises an alert, whether you meet it by its nameplate, your target or
+  mouseover, or its marker on the minimap. Faction leaders such as Thrall,
+  King Magni Bronzebeard and Varimathras are no longer taken for rares at
+  all: no alert, and no rare pin or list entry (#2929, #2942, thanks Soffish
+  and TheLombaxLegend).
+- Dungeons: "Show on map" on a dungeon's page now marks the entrance on the
+  map it opens, without starting a route there (thanks Liquidor).
+- Lookup: a quest whose objectives are places to reach one by one, such as the
+  pylons of Powering the Pylons, now has a goal at each, and the arrow moves
+  on as each one ticks instead of staying on the first (thanks Shizo).
+- Polearms: a Druid who has learned the Polearm skill can now use polearms and
+  see their gear scores, instead of being told the weapon cannot be used
+  (#2855, #2864, thanks Lunar and ESp3cter).
+- Walking to a door in the area you're already in, the arrow says "Walk to the
+  entrance" instead of naming the area: a house in the Ruins of Andorhal read
+  "Walk to the Ruins of Andorhal entrance" while you stood in the ruins
+  (thanks Edet).
+- Freedoom Arcade: "combat over. Type /doom to get back to Doom." now shows
+  once, after the fight that paused the game, instead of after every fight
+  until you went back to the game (thanks Donkeyman, #2899).
+- Auto-accept takes the step's quest before a repeatable hand-in at the same
+  NPC: at Grazle in Felwood it kept opening Feathers for Grazle and never
+  took Speak to Nafien (thanks Stompsville, #2914).
+- Class quest cards no longer name a mob of no real level: Call of Earth
+  (Horde) read "mobs up to level 9999" (thanks coredump, #2947).
+- German: the new Alliance 30-40 texts (Stranglethorn Vale, Hillsbrad
+  Foothills, Ashenvale, Argent Dawn) read in German (thanks bumblei3, #2764).
+- An item you fetch again for each use sends the arrow back for the next one
+  after every use: in Riverglades, Fetch 'n' Fletch's arrow returns to the
+  woodpiles after each Wood Bundle you fletch (#2633).
+- French: the new Alliance 30-40 texts (Stranglethorn Vale, Hillsbrad
+  Foothills, Ashenvale, Argent Dawn) read in French (thanks bumblei3, #2766).
+- The guide window's "quests aren't part of your route" line closes with its
+  ×: it stays away until more quests are off your route. A click on the line
+  still opens them to clean up (thanks TTik3r, #2829).
+- New `/polestar perf` helps find what makes the game stutter: while it is on,
+  Polestar times its own work and notes every slow moment, which event caused
+  it and what the game's addon profiler saw, and `/polestar report` (or
+  `/polestar perf report`) then includes it for you to paste. It is off unless
+  you turn it on, and off again after a reload.
+- Brazilian Portuguese: the 83 interface texts still in English are
+  translated: riding directions, the target list's looks, quest XP on the XP
+  bar, spare bags, quest chains in Lookup and more (#2815, thanks
+  tauanbinato).
+- An item a quest needs no longer sends you after it before you can take that
+  quest: in Moonglade, a druid below level 16 is no longer sent into the lake
+  for a Shrine Bauble that only Trial of the Lake can loot (#2670).
+- Russian: 938 more guide texts read in Russian, among them the Dun Morogh
+  start-zone guides (thanks bumblei3, #2758).
+
+## 0.4.1 (2026-11-17)
+
+### For players
+
+- Unskipping a hand-in step for a quest you haven't finished no longer makes
+  it the current step at 0/1: it comes back once the quest is ready to hand in
+  (The Sacred Flame at Zangen Stonehoof in Thunder Bluff; thanks WoneX).
+- The Barrens (Horde): Vrang Wildgore's Bruised Pride and Lion Hides and
+  Vrang's Game are done on the first trip to the Dry Hills, with the harpies,
+  instead of a second trip back for them; Serena Bloodfeather and Walton's
+  quests stay on the later visit.
+- The arrow takes Scooty's transporter in Booty Bay to Gnomeregan (and back)
+  when you carry the Goblin Transponder from Gnomer-gooooone!, instead of
+  flying to Hammerfall and walking through Dun Morogh (thanks Joogz and DJ).
+- Paladin class quests (Moonsilver Blade and Wolfsbane, Verigan's Fist): for
+  the Corrupted Kor Gem the arrow now leads to the north end of the Zoram
+  Strand, where you swim into the flooded ruins, instead of up onto the ridge
+  over Blackfathom Deeps (#2203, thanks Mîku).
+- Freedoom Arcade by petllama comes with Polestar: on a flight with a minute
+  or more to go, a small card under the flight timer asks "Do you want to play
+  Doom while waiting?". Play opens three levels of Freedoom in a window in
+  your Polestar look, loaded only then. 10 seconds before you land (and on
+  the landing, or if a fight starts) the game is saved, paused and closed so
+  your keys steer again, and /doom carries on where you were. With
+  petllama's own Freedoom Arcade addon installed, Polestar opens that one,
+  all 36 levels. /polestar arcade and the guide window's menu open it any
+  time. Integrations > Freedoom Arcade turns the offer off: then nothing of
+  it is made or loaded on a flight (thanks petllama, #2228).
+- Lookup and the dungeon pick-up guides: a quest target that an item calls
+  up, such as the Screecher Spirit for Zul'Farrak's Screecher Spirits, now
+  reads as using the item and then speaking to the spirit, not as a kill
+  (thanks Stompsville).
+- While you're here no longer offers a goal its own step needs an item for
+  first, such as a footlocker that opens with a key the step takes from its
+  owner, or a summon that needs its bait: the line waits until the item is
+  in your bags (thanks HumiD).
+- Zul'Farrak's dungeon page and its pick-up guide now say how to get the
+  Mallet of Zul'Farrak, which calls Gahz'rilla: Qiaga the Keeper in the
+  Hinterlands drops the Sacred Mallet, and using it at the altar on top of
+  Jintha'Alor makes the mallet (thanks Stompsville).
+- Bag space: a new option, Equip a spare bag first (Quality of Life >
+  Vendors > Bags, off by default). With it on, when your bags are nearly
+  full and a bag sits in them while a bag slot is empty, the bag button and
+  the guide window offer to equip that bag first, on one press, and offer to
+  delete junk only once there is no bag to equip (#2369, thanks wesosdqueso
+  and moose25).
+- Guide window: Parts > Below the goals > "Pace line" hides the "On pace for
+  level N by step M" line and keeps the progress bar and the XP an hour; on by
+  default (#2371, #2379, thanks Sweebs90 and saulsilver9).
+- Gear scores count one school's spell damage, as an "of Holy Wrath" suffix
+  gives it: +20 Holy Spell Damage on a Retribution Paladin's shoulders no
+  longer scores as if it were not there (#2373, thanks Goldum).
+- Group quests: "Skip it" on a group quest's banner can be undone from the
+  banner for a few seconds, as a skipped quest or step can, and the guide asks
+  again (#2404, thanks rlyshw).
+- Stranglethorn Vale (Alliance, 30-40): the first visit starts at Booty Bay,
+  by the boat from Ratchet after Theramore, takes Booty Bay's quests and the
+  inn bind first and walks north once, instead of walking the length of the
+  jungle down and back (thanks Onrevax).
+- Dungeon pick-up guides: when a giver doesn't offer a lead-in quest, such as
+  Anastasia Hartwell's Tabetha's Task for Zul'Farrak, the guide moves on to
+  the quest it leads to instead of waiting for it, and says so (thanks Zack).
+- Training stops and the training reminder no longer send you to a starting
+  area's class trainer once you have outgrown it: those trainers teach up to
+  level 6, so a trainer that still has spells for you comes first: a level
+  14 shaman in Ironforge is no longer sent back to Coldridge Valley (#2477,
+  #2602, thanks Metalcalfe, Blacksheepevox and ESp3cter).
+- While you're here now shows quest work that has a place but no mob or item
+  to count, such as sitting by Eleanor Shackleton's campfire for The Great
+  Outdoors in Tirisfal, when you carry the quest and stand there ahead of the
+  guide (thanks Claude1131).
+- Lookup: a craft whose recipe comes from a recipe item (most cooking and
+  many other recipes) now sends you to that recipe's vendor, drop or quest
+  first, then has you use it, instead of to the profession trainer, who
+  doesn't teach it (thanks kaigltv).
+- Tirisfal Glades: the arrow to the Captured Scarlet Zealot now leads to the
+  cellar stairs inside the Gallows' End Tavern first, instead of out of the
+  inn and back in (#2509, thanks ItsSaulx).
+- Hillsbrad Foothills (Horde 30-40): The Rescue now has you take the keys from
+  Jailor Eston and Jailor Marlgen before the two locks, and a key on your
+  keyring counts as carried (#2512, thanks Acen).
+- Nikova Raskol in Stormwind's Old Town, Deathguard Bartholomew in Brill and
+  four more quest NPCs who walk a path are now marked along their whole path,
+  not at one spot on it (#2519, #2672, #1237, thanks Logan).
+- Guide window, compact window and While you're here: middle-click a quest's
+  line to open it in the quest log, shift-click it to link the quest in
+  chat. Left and right clicks do what they did; with a gamepad, the line's
+  menu has "Link in chat" (thanks Icewit).
+- Auction house buys: a quest in your log that the guide only takes as
+  optional (Jarl Needs a Blade, for a player who already carries a Moonsteel
+  Broadsword) no longer puts its item on the auction house list (#2553,
+  thanks devanpy).
+- Lookup: a quest in a chain shows where you are in it, "Step 6 of 11", and
+  lists the whole chain under the quest: each quest done, in your quest log,
+  open to take now, or what it waits for, with the ones you skipped marked
+  and the follow-ups it branches into. A click on a quest opens its page. The
+  guide window's quest tooltips say it too, "Chain: 6 of 11", or "Chain:
+  finished, 2 skipped" when only skipped quests are left (#2554, thanks
+  moose25, #2700).
+- Class training: the capitals' portal trainers (Larimaine Purdue in
+  Stormwind and the others in each capital) no longer count as mage
+  trainers. "Learn new spells" used to send a level 15 mage to one of them,
+  and they only teach a city's Teleport and Portal (thanks Mollen101, and
+  ESp3cter for the first fix, #2627).
+- Horde Eastern Plaguelands: the Gaeriyan step shows only with Meet at the
+  Grave in your log, so a player who never got a Videre Elixir is no longer
+  held in Tanaris.
+- Timbermaw Hold reputation: the Deadwood and Winterfall Ritual Totems'
+  hand-ins to Kernda are steps of their own, so taking the totem's quest no
+  longer skips its hand-in.
+- Riverglades (Alliance): the Loose Soil goal of What We Lost now says that
+  each grave takes one of the Farmers' Mementos the Twilight Raiders drop, so
+  you loot five before you go to the graves (thanks rockzors).
+- Lookup and pick-up guides: Screecher Spirits' "use Yeh'kinya's Bramble"
+  line now targets the Vale Screechers the bramble is used on and leads to
+  them, instead of the Screecher Spirit that only appears afterwards
+  (thanks Zack).
+- A finished quest handed in to someone inside a dungeon, such as Songblade
+  Search to Daewyn Songblade in the Excavation Site: Wetlands, now says who
+  and where in the guide's off-route list ("Daewyn Songblade, Excavation
+  Site: Wetlands") instead of "not known", and its hand-in guide leads to the
+  dungeon's entrance (thanks ttik3r).
+- Guide steps for Black Drakes and Wyrmkin (Stormwind and Darnassus
+  reputation) and Imbued Tears (centaur clans) track the quest log's lines in
+  the order the game shows them; Betrayed's arrow no longer waits for a camp
+  the quest no longer asks for (#2585).
+- Each update's quest data now takes in what players' recordings have shown
+  since the last one (who gives and takes each quest, drops, where objectives
+  are done, quest XP), not only the fixes made by hand (#2585).
+- Catching Wind, Alther's Mill and the centaur reputation quests no longer
+  show objective lines the game doesn't count (#2585).
+- Beat Bartleby, Sparring Match and the other quests where the NPC fights
+  you stay kill goals with the new quest data (#2535).
+- Mathrengyl Bearwalker's goals keep the way in through the druids' door in
+  the Cenarion Enclave (#1338).
+- Centaur clans, Gelkis valley: a tip warns that Undead Ravagers up to level
+  45 roam the valley.
+- Wetlands (Alliance, 30-40): with a group, the Dun Modr stop also offers The
+  Dark Iron War and Bring Back a Bang beside Spark of Freedom; on your own the
+  guide still leaves them out (thanks swork1).
+- Arrow: with Backing on, the dark plate now reaches as wide as the longest
+  line of text under the arrow, so a long goal no longer runs past it
+  (thanks Logan).
+- Settings, Trackers: pointing at the Flight timer's rows no longer makes the
+  preview flick between the Flight timer and the Journey; the preview keeps
+  its height, so the rows stay under the pointer (thanks Logan).
+- Buttons: "Target list upward" lets the target button's list of names grow up
+  from the button instead of down, for buttons near the bottom of the screen;
+  off by default (#2590, thanks Fyurie).
+- The install wizard's Targeting page no longer stops with a Lua error
+  (#2592, thanks Jeor and ESp3cter).
+- Fixed a Lua error from tooltip text the game keeps secret during combat
+  (#2595, thanks kelter-antunes and ESp3cter).
+- Guide window: a note or a plain text row no longer shows a tooltip that
+  only repeats its text, and long tooltip titles wrap instead of stretching
+  across the screen (#2600, thanks Ramirez and ESp3cter).
+- Stranglethorn Vale (Alliance): Skullsplitter Tusks are looked for in the
+  trolls' camp in the ruins of Zul'Mamwe, not at a lone panther or up north at
+  Zul'Kunda, where only two named trolls drop them (thanks Amerigo).
+- Lookup: looking up a quest that a class guide walks through, such as The
+  Test of Righteousness in the paladins' Verigan's Fist, opens that guide
+  instead of building one from the quest alone, which sent you to Bailor
+  Stonehand before his ore was fetched from the Mo'grosh camp (thanks
+  Sayvil972).
+- Profession guides: the materials a step asks you to collect are counted
+  again when you change zone, reset the guide or change how you get them,
+  instead of keeping an old count (#2611, thanks thmastin and ESp3cter).
+- Quests handed in at an object, not a person, now send you to that object:
+  Find the Lost Guards goes to the half-eaten body by the river, not back to
+  Guard Thomas, and A Grim Fate (the Lumina Windsinger paladin chain) to the
+  Charred Remains, not Deathguard Baldren. The quest data had an NPC as an
+  ender too on nine such quests; all nine are corrected (thanks JeromeM).
+- Quests no longer show the game's internal placeholder names. No Soldier
+  Left Behind reads "Farholde Scouts rescued", not "Kill [DNT] Kill Credit",
+  and the same goes for Break Their Chains, Sickening Lights, A Small Favor,
+  Drive Them Back and Rise Up! in the Riverglades, Eyes of the Sentinels in
+  Darnassus, Destruction in Deadmines, and the Alterac Valley and Arathi
+  Basin quests ("Graveyard Assaulted", not "Kill PvP Graveyard Credit
+  Marker"). Rise Up! is a talk to the Ogre Miners and A Small Favor a kill of
+  the Twilight Thrall. Lookup's search leaves out the game's unused and test
+  quests ("<UNUSED>", "<TEST> HEY MISTER WILSON!") (#2614).
+- Thousand Needles (Horde): Test of Faith's arrow now leads to the end of the
+  wooden planks on the cliff where the quest puts you, and the tip says to
+  step off there; it used to point back at Dorn Plainstalker, and a jump from
+  anywhere else is fatal (thanks xstevan).
+- Profession guides: a trainer step for a new rank says which one ("Learn
+  Journeyman Enchanting"), where it read "Learn Enchanting" as if you had
+  not learnt the profession yet (thanks mayzap).
+- Heads-up card: it no longer opens under the target list or the quest
+  buttons. When they stand where the card would go above (or below) the guide
+  window, the card takes the other side, or the window's side, and moves again
+  when the buttons are moved or the list grows (#2629, thanks Drasi).
+- Hillsbrad Foothills (Horde): Citizen Wilkes, for Dangerous!, is looked for
+  on the west side of Hillsbrad Fields' town, where players find him, not at
+  an empty spot east of it (thanks Sable).
+- Hillsbrad Foothills 22-25 (Horde): the guide ends at Orgrimmar's wind rider
+  master, where the next guide flies on, instead of a walk to the middle of
+  the city and back (thanks Monono).
+- Lookup: a quest that starts from an item, such as Ursangous's Paw, sends
+  you to where the item drops first, instead of a step with no place and no
+  arrow (thanks Prodigy).
+- The Barrens (Horde): at Camp Taurajo, with Ishamuhale still in your quest
+  log, the guide no longer shows it handed in and sends you on to Enraged
+  Thunder Lizards, which Jorn Skyseer only offers after it. Carrying Melor
+  Sends Word made Ishamuhale look done, because the quest data listed it as
+  coming after Ishamuhale; it doesn't, and a quest still in your log never
+  counts as handed in now, in any guide (thanks roethlar and Fibrasek).
+- After an update moved a quest's work behind you (it shows as "Still to do"),
+  a step that hands that quest in no longer points the arrow at the hand-in
+  while the quest isn't finished: the arrow leads to the work first. 0.4.0's
+  Ashenvale & Thousand Needles sent players who carried Between a Rock and a
+  Thistlefur or Troll Charm to Zoram'gar with nothing to hand in (thanks
+  FRoStY and kelter-antunes).
+- The Hinterlands (Alliance): Repurposed Totems' step says the Vilebranch
+  Totems also lie on the ground among the Soothsayers, besides dropping from
+  them (thanks Gilfy).
+- Dungeon hand-in guides: a follow-up that is handed in at one talk and never
+  enters the quest log, such as Bloodpetal Sprouts for Muigin after Sunken
+  Temple's Haze of Evil, is no longer shown as a quest to accept. With its
+  items in your bags it is handed in; without them the guide takes you to
+  where they are first (the sprouts grow in Un'Goro Crater) (thanks Fyurie).
+- Engineering: Schematic: Thorium Tube leads to Kor'gar where he stands at
+  Powderfuse Port, not to an empty spot nearby (thanks Requis).
+- "Lookup is off: searching guides only" stays in Lookup: going from
+  Lookup to the guide list left it over the list's tabs (thanks Caliber).
+- Stranglethorn Vale (Alliance 40-50): The Cook in the Cage's supply crate
+  is reached through the cave of Kurzen's Compound, not over the hill above
+  it (thanks Xaden Ryan).
+- A quest's tooltip lists every follow-up on a line of its own: with three
+  or more after "Leads to", the later ones were drawn over each other
+  (thanks troders).
+- In a group, Polestar no longer accepts an escort quest for you: the
+  escort starts the moment it is taken, so you take it yourself once the
+  group is ready. Alone it is taken as before (thanks DexeeXI).
+- The Hinterlands & Blasted Lands (Alliance): Facing Negolash gets his
+  food first, 10 Barbecued Buzzard Wings and 5 Junglevine Wine, and hands
+  it in at the lifeboat that calls him up (thanks Soggy).
+- Riverglades (Horde): Stick 'Em points at the crocolisks in the river,
+  not at the farm south of it (thanks stabaho).
+- A dungeon's pick-up guide says how a quest is done when its objectives
+  don't: Powering the Pylons (Razorfen Downs) now says to gather mana with
+  the Mana Sieve before the pylons (thanks Unholy).
+- Riverglades (Horde): landing at Kargath with its flight path known no
+  longer says you have reached the end of the guide at its second step. A
+  flight path you already know never ends a guide early (thanks Yeeshak).
+- Lookup knows every vendor that sells an item: it kept ten per item, so
+  for Red Dye in Ironforge it named a vendor in Loch Modan though four sell
+  it in the city (thanks Nickdead).
+- Dustwallow Marsh (Horde): the Soothing Spices arrow leads to Aza'bek where
+  the vendor stands at the Crossroads, not to a spot 64 yards away (thanks
+  Kaxe).
+- The arrow's walk no longer settles on a slightly longer way when its goal's
+  spot sits a few yards off the walking maps: the search's estimate of the way
+  left now allows for how far the goal is moved onto them (#2723, thanks to
+  undersailor for finding it in the code).
+- Argent Dawn: The Archivist's Stratholme step now has you burn the Scarlet
+  Archive as well as kill Archivist Galford, before the hand-in.
+- Walking along a zone border toward a goal just across it, the arrow no
+  longer turns back and forth between the crossing and the walk straight
+  there every second: the route it chose stays until a fresh one saves time
+  (#2048).
+- Bags: the keep lock moves to the bottom-left corner so it no longer sits
+  under the upgrade arrow, in Baganator and BagSmith too; the step's item
+  glows and kept items show their lock in EllesmereUI Bags; the glow stops
+  pulsing with Reduce motion on (thanks anarchylimes, #2705).
+- Bear Form: hand in Heeding the Call letters from Denatharion, Theridran,
+  Innkeeper Pala or Innkeeper Gryshka at the correct druid trainer before
+  Moonglade (thanks shacklef00rd, #2313).
+- Resuming Bear Form skips Cenarion Enclave approaches after taking Moonglade
+  or Body and Heart, while keeping the first visit for a carried trainer
+  letter. Skyborne skip the ports after handing in Strength and Mercy (thanks
+  shacklef00rd, #2307).
+- Start zones: Camping 101: Blacksmithing in Dun Morogh now comes after
+  Supplies to Tannok is handed in, and Camping 101: Tailoring in Durotar after
+  A Peon's Burden and Camping 101: Cooking. Their campfires only offer these
+  quests after those hand-ins. Until now the guide passed them before then,
+  so blacksmiths and tailors never got the quest.
+- Cat Form: Night Elves and Alliance Skyborne resuming the guide no longer
+  return to the Cenarion Enclave entrance after taking the opening quest or
+  finishing the final hand-in. The entrance stays on the route for visits
+  they still need to make (thanks shacklef00rd, #2295).
+- The arrow walks you to Ilsa Corbin in Stormwind's Old Town, Thatog in
+  Orgrimmar's Valley of Strength, Jes'rimon on the Drag and Thom Filch under
+  Ironforge on their own floors, instead of pointing at the ground under
+  them (#2028).
+- In Ironforge and Stormwind the arrow walks you to NPCs who stand beside a
+  bar or a counter, such as Gwenna Firebrew in the Stonefire Tavern, Nissa
+  Firestone in the Great Forge and Connor Rivers in the Mage Quarter,
+  instead of pointing at the roof or the ground under the city (#2028).
+- The step list in compact mode shows many steps again: opening it grows
+  the compact window up to its height limit, and closing it brings the
+  window back to its size. The normal window keeps its height while you
+  browse (thanks to a player on Discord).
+- Lookup and dungeon pickup guides take The Essence of Aku'Mai before
+  farming the Damp Note, unless it is already in your quest log or
+  completed. Quest-card links respect the same requirement (thanks esauri for
+  the report and shacklef00rd for the fix, #2171).
+- German: the last guide texts, The Drowned City and twelve more guides
+  (thanks bumblei3, #2731).
+- At Ghost Walker Post in Desolace the arrow no longer leads you up the
+  east face to Gurda Wildmane, which can't be climbed: it takes the slope
+  on the north side (#2316, reported by Fenn).
+- Direct quest hand-ins wait until their minimum level. Leveling routes pass
+  them until you level up; other guides wait when nothing else is left to do
+  (thanks shacklef00rd, #2320).
+- Aquatic Form and Cure Poison stop sending Alliance Druids back to the
+  Cenarion Enclave entrance after its quest visit is already finished.
+  Unfinished visits still lead through the entrance to reach Mathrengyl
+  upstairs (thanks shacklef00rd, #2301).
+- Dungeons: each boss on the Bosses tab lists its known drops behind a
+  chevron, with the game's tooltip on each item (thanks RikyZ90, #2718).
+- A dungeon's pick-up guide no longer disappears after a /reload or a new
+  login once every quest is taken: its tab comes back as the guide to hand
+  the dungeon's quests in, so after the run you are led to the turn-ins
+  instead of back to the leveling route (#2765).
+- Dungeons forgets a search once you leave it for another section: coming
+  back shows the level bands again with an empty search box, and For your
+  level, All dungeons and the bands can be clicked (#2773, reported by
+  Liquidor).
+- A walk to a stop that holds nothing for you now passes when the next work is
+  somewhere else, even with no travel step in between: in Alterac, a character
+  without Gol'dir to free goes straight to the Dalaran crater instead of up to
+  Strahnbrad first. (#2154, thanks Zack)
+- Feralas: with Feathermoon's flight path known, flying in no longer leaves
+  the "Boat to Feathermoon Stronghold" step open and sends you back over the
+  water to the dock. A walk to a boat passes once you stand on the boat's far
+  side with the next work there too, as Menethil Harbor's boat to Southshore
+  does. (#1983, thanks Visur)
+- Dungeons: Alcaz Prison's page lists the whole prison story for both
+  factions. The quests you pick up and hand in inside (The Man in the Iron
+  Chains, More Valuable Than Gold, The Honor of the Kor'kron, Thrall Needs to
+  Know and the rest) say so, and State Secrets shows at Nazgrel or Renzik
+  "The Shiv" once More Valuable Than Gold is done (#2560). The same check
+  over every dungeon adds Krol'dok Moulding to Krol'dok Stronghold; The Horn
+  of Xelthos, The Test of Righteousness and A Moon-Kissed Blade to Shadowfang
+  Keep; The Eye of Bhossca to the Scarlet Monastery; Collection of Goods to
+  Stratholme; Leggings of Arcana to Scholomance; and takes three Dalaran city
+  quests off the City of Dalaran's page.
+- French: the last guide texts, The Drowned City and twelve more guides, and
+  the City of Dalaran called by its French name (thanks bumblei3, #2735).
+- Translate remaining English names with known French equivalents in leveling,
+  class, profession and reputation guides, clarify French Arathi wording,
+  and use Cabestan in the French class-mount reminder (thanks KrysFly,
+  #2538).
+- The guide window's menu opens at its top again, with Choose guide in view.
+  With Compact mode or Transparent ticked and a long menu, it opened scrolled
+  down to them, hiding Choose guide above (#2647, thanks Alaira).
+- The guide window has its own Text size now, on its page in the settings
+  (Guide window > Window, beside Scale), so you can make the guide's text
+  bigger or smaller without changing the rest of Polestar's. The Text size
+  under Theme > Text sizes everything else, the class quest card included.
+  Your guide window keeps the size it had (thanks tbasten, #1777).
+- The guide no longer sends you to hand in a quest whose work it never
+  asked for. Kerlonian Evershade's step in Darkshore now waits for his escort
+  and points to his bag on the road south before it sends you on to Liladris
+  Moonriver at Maestra's Post; the same goes for Lumina Windsinger's escort
+  in the Paladin's Lumina Windsinger guide. The Kobold Tracks for Shhh! We're
+  Hunting Kobolds in Elwynn Forest, the Novice Warriors for Sparring Match in
+  Mulgore and the Eye of Kilrogg for A Void Path in Ashenvale are listed as
+  goals before their hand-ins too.
+- The Guides window's sidebar no longer keeps an old search's counts when
+  you switch sections: Lookup's kinds count what the empty search box shows
+  as soon as you come back (#2769, reported by Liquidor).
+- A Hunter's melee weapon says, under Polestar's score on a quest reward
+  choice or while its weapon skill is low, that a Hunter's ranged damage uses
+  its stats, not its damage (thanks Colored McLovin).
+- An import string whose guide has a long note that names someone in the
+  author's own words imports again (notes like that stopped at about 128
+  characters), and a string with a text that really is too long now names
+  the limit that applies to it.
+- Quests started from an item you picked up earlier now show only while you
+  carry the item, so a skipped, lost or sold item no longer holds the guide
+  where nothing can start the quest: the three OOX distress beacons in the
+  Mechanical Chicken guide and the Nibbled-On Book in the Stormwind reputation
+  guide.
+- Companion pet guides (Mechanical Chicken, Smolderweb Carrier, Worg Carrier,
+  Spectral Bear Cub) no longer wait for a pet you already earned: the hand-in
+  step shows only while its quest is still to hand in.
+- The guide window says what it leaves out: where it passes over quests, a
+  dim "N left out here" line opens to each quest and why (it needs another
+  quest first, it waits for your level, it pays too little for the walk, a
+  quest you took closes it), with Guide me to a missing start quest and Turn
+  off Skip grey quests. The step browser marks the same on each step, grind
+  steps say which level the next quests are and what is still worth doing
+  nearby, a line offers to clean up when 3 or more quests in your log aren't
+  part of your route, and the bug report carries the reasons. Options, Guide
+  window, Step card turns it off.
+- A guide made from Lookup or Dungeons has its Lookup category in the
+  Guides window's sidebar too, not only a heading under All guides (#2779,
+  reported by Liquidor).
+- Fewer small hitches while you kill, loot and walk across zones (#2537,
+  thanks fekz). A quest log update that changes nothing in your current step
+  no longer refreshes the bag glow and the quest buttons. An XP gain redraws
+  the guide window's XP line once instead of twice. Crossing into a subzone or
+  a building on the way no longer redraws the whole route when the way stays
+  the same.
+- Polestar_Nav holds less memory after a walk: about 12 MB less on the
+  Eastern Kingdoms while it rests between searches, and its search trees
+  are smaller (#2531).
+- No more stutter on every kill while a "pick up the quests" guide (or another
+  guide with long quest chains, such as a class or dungeon guide) is open:
+  Krol'dok Stronghold's spent 20-25 ms each time the quest log changed (thanks
+  peterweber).
+- Quest items left in your bags after every known quest that uses them is
+  handed in get a red border, in the game's bags, Baganator, BagSmith and
+  EllesmereUI. Active, repeatable, and upcoming guide quests are excluded from
+  the red border. Hover a red item to see why it was marked (thanks RikyZ90,
+  #2528).
+- Polestar makes much less garbage while you stand, walk and loot: it reads a
+  quest's objectives from the game once per update instead of once per guide
+  line that counts them, so the game's memory cleanup runs less often.
+- Quest tooltips can say how often a mob drops the quest item you still
+  need: "Kobold Candles: Large Candle 3/8  40%" on the Kobold Vermin, and
+  the same on a chest or plant the item comes out of. Turn it on under
+  Options > Questing > Quests > Quest log and tooltips > "Drop chance"; off
+  by default (thanks lichuu, #2233).
+- Quest tooltips can name an NPC's own quests: the quests it has for you now
+  ("Starts a quest: Kobold Camp Cleanup") and the finished quests you can
+  hand in to it ("A Threat Within: Turn in"). Turn it on under Options >
+  Questing > Quests > Quest log and tooltips > "Quest givers and turn-ins";
+  off by default (thanks lichuu, #2233).
+- Quest tooltips can show each quest once. The game names a mob's or
+  object's quests itself, so with Polestar's quest lines every objective read
+  twice. With Options > Questing > Quests > Quest log and tooltips > "Replace
+  the game's quest lines" on, the game's own lines for the quests Polestar
+  names are left out. The lines of other quests stay, and all of them in a
+  group, where they show your party's progress. Off by default (thanks
+  lichuu, #2233).
+- The game's XP bar shows the XP your finished quests give when you hand
+  them in, as a muted green fill after your XP, and its tooltip adds it up:
+  how many quests, how much XP and where it leaves you, or that it takes you
+  up at least a level. Turn it off under Options > Quality of Life >
+  Trackers & map > Experience > "Completed quest XP" (thanks RikyZ90, #2269).
+- A search in Rares or Dungeons updates the sidebar's counts to the matches,
+  as Guides and Lookup do, and a level band picked while searching Dungeons
+  narrows the results to it (#2776, reported by Liquidor).
+- Recording summaries keep the full recorded time when a delayed kill is
+  written after a newer record, instead of shortening the chunk's duration
+  (thanks shacklef00rd, #2192).
+- Recording summaries exclude boat and flight travel when both trip boundaries
+  are recorded, including trips spanning consecutive recording chunks. Missing
+  chunks no longer create a distance jump between the surviving positions
+  (thanks shacklef00rd, #2205).
+- Once you have the riding skill, the arrow, waymarker and journey say "Ride
+  to ..." where they said "Walk to ...": to a zone, the flight master, a boat,
+  zeppelin tower, airship dock, the Deeprun Tram, a portal, an inn, a cave
+  mouth or an entrance. The walk to a lift still says walk, and so does a
+  ghost. Learning riding shows it from the next time the route is planned
+  (thanks Davidbergkvist).
+- At the Ruins of Lordaeron's entrance, the journey walks you the few yards to
+  the portal instead of sending you down the Undervator into the Undercity and
+  back up the south lift (#2516).
+- When the route comes back to a zone and its quests there need one you
+  missed on the earlier visit (you started Polestar in between, or skipped
+  that guide), the guide now brings that quest back first, shown only if you
+  don't have it: Test of Faith in Thousand Needles, Welcome to the Jungle in
+  Stranglethorn, Scarlet Diversions at the Bulwark, Gadgetzan Water Survey in
+  Tanaris and The Wildlife Suffers Too in the Western Plaguelands for the
+  Horde; Washed Ashore in Darkshore, Worgen in the Woods in Duskwood, Scaring
+  Shaky in Booty Bay, The Thirsty Goblin in Gadgetzan and The Wildlife Suffers
+  Too for the Alliance. Characters who did the earlier visit see no change.
+- When an update leaves Polestar Settings or Polestar Looks switched off in
+  the AddOns list, Polestar now asks at login to turn them back on and
+  reload, and asks again when you open Options, instead of only printing a
+  chat line (#2594).
+- Shamans looking up an Earth, Fire, Water or Air Totem now open the existing
+  class guide for their faction. Water Totem uses the authored waterskin
+  directions, including where to fill the red and blue waterskins, instead
+  of a generated quest guide (thanks Logan for the report, #2331, and
+  shacklef00rd, #2429).
+- With Shortest Path Forever installed, a spot you Shift- or Alt-click on the
+  world map that it finds no way to is now guided by Polestar's arrow, instead
+  of the arrow staying on the guide's objective with nothing leading to the
+  spot (#2028).
+- Skip grey quests now goes by the XP Forever pays: a quest still paying full
+  XP (up to 5 levels below you) is never left out once you are past a guide,
+  and one paying less is left out only when going back for it costs more
+  time than it gives. A grey quest that still pays full XP stays too. The
+  setting's help says what it does. (thanks animagic, Donkeyman, Zack,
+  aVikingTrex and TheLombaxLegend)
+- Pressing the target button or the step key again while you have one of its
+  mobs targeted now moves on to the next mob with that name, so you can get
+  past one someone else has tagged. Clicking a row of the target list or a
+  name in the guide does the same (thanks to a player on Discord).
+- The target button and the step key give a fallback enemy its enemy icon
+  instead of the NPC's star, and a fallback NPC its own icon. Cycling icons
+  follow the target actually found (thanks swork1, and shacklef00rd, #2176).
+- In a fight, drag the Polestar mark beside the target list to pick a new
+  spot for the buttons: an outline shows where, and they move there when the
+  fight ends (thanks cameronmoten, #2581).
+- The target list can be smaller: Settings > Questing > Buttons > Targeting >
+  Target list style. Slim rows show a small portrait, the name and the count
+  (the item it drops is in the tooltip); names only shows the rows without any
+  face; portraits show the faces alone, in a column or side by side, each with
+  how many are left on it, a coloured bar for its kind that turns green while
+  it is close, and a finished one greyed out (even with its mob close). Hover
+  a portrait for its name; the one that is close shows its name beside its
+  portrait (under it in a row), unless you turn off Name the one that's close.
+  (thanks petllama)
+- The target list's faces can be 2D instead of 3D models: Settings > Questing
+  > Buttons > Targeting > Portraits. 2D shows the game's flat portrait of a
+  mob or NPC once you have seen it (your target, or its nameplate up), and
+  until then an icon for what you do with it: kill, loot, talk, accept or turn
+  in. (thanks petllama)
+- Two new guides under Miscellaneous, The Drowned City (Horde) and The Drowned
+  City (Alliance), take every quest of the dungeon in one go: the lead-ins
+  (from Kin'weelay at Grom'gol, or from the Rebel Camp to Loremaster Dibbs in
+  Southshore), Krazek's quests in Booty Bay and the idol quest (Mazu'kon in
+  Mulgore, Archmage Timear in Dalaran), one run through the dungeon boss by
+  boss, with its four tablets and the barrier, then every hand-in (thanks
+  creazy231, #2453).
+- Expanded Traditional Chinese guide translations, thanks to the
+  Polestar Chinese community.
+- Transmogrifiers appear in Nearby Services and the opt-in service POI layer
+  on the world map and minimap.
+- The travel arrow no longer calls Grenka Bloodscreech's mesa in western
+  Thousand Needles "Un'Goro Crater": a goal stays in its own zone when the
+  walking maps name a zone whose map doesn't reach that far. (#1918, #2208,
+  thanks mtbhuskies and Joogz)
+- The arrow walks you to Hervdana Saegrund in the Wetlands (the Water
+  Totem's Call of Water) up from the Dun Algaz road, instead of pointing
+  straight over the mountain: her ledge is joined to the road on the walking
+  maps (#2331, reported by Logan).
+- Smaller hitches when a quest objective ticks or the step changes (#2537):
+  the "While you're here" suggestions are worked out a frame later instead
+  of in the same frame as the guide's own update.
+
+### For guide authors
+
+- `forge guide lint` and `compile` fail on any of the game's placeholder names
+  ("[DNT] Kill Credit", "Credit", "PvP Tower Credit Marker", "Trigger
+  Ichman", "<UNUSED>", `[PH]`, `(DND)`) in a name or text a guide shows, and
+  `forge data build` fails on any left in the quest data a player can read.
+  A `kill` or `talk` on such a target is read by its quest-log line and named
+  by its objective's words, not the placeholder (#2614).
+- A `buff <spell> ["Name"]` goal is done while that aura is on the character
+  and kept once its step had it; `buff … off` waits until it is gone. `when
+  buff <spell>` and `when !buff <spell>` make a step depend on an aura: ask
+  for the blessing only while it is not on. Pack format 11, Polestar 0.4.1.
+  (thanks DomGrieco, #2501)
+- Two goals: `deposit <item> [xN]` (put an item in the bank: done once the
+  bags hold none, or the bank holds N) and `equip <item>` (wear it; `off`
+  to take it off). And two conditions: `when equipped <item>` and `when
+  indoors`. Polestar only looks and counts: the player moves and equips.
+  Pack format 11, Polestar 0.4.1. (thanks DomGrieco, #2502)
+- `either` after two or more goals of a step makes them alternatives: the
+  step is done when any one of them is (one of two quests a giver offers,
+  any one of several items, the boat or the tunnel). A quest taken as one of
+  such a set holds its later steps only for the players who took it, and
+  quests that close each other no longer draw a lint warning as one set.
+  Pack format 11, Polestar 0.4.1. (thanks DomGrieco, #2500)
+- `loop` now places a `skill` goal on the step's `goto` points too, so a
+  gathering round is searched point by point as a kill or collect is. In a
+  step with no kill, collect, interact or skill goal it places the `accept`,
+  `turnin` and `talk` goals instead: the arrow leads along the points until
+  the player meets a quest giver who walks. (thanks DomGrieco, #2499)
+- A quest whose log lists the same target on two lines (a talk to the same
+  NPC before and after a patrol) now takes `quest Q.3` for the later line:
+  the compiler no longer says the line belongs to the first. (thanks
+  DomGrieco, #2498)
+- `when rep <Faction> <Standing>` makes a step, a `skipto` or a `next` option
+  depend on a standing, and `<Standing>+<points>` (`Revered+12000`) asks for
+  points inside it, on the predicate and on the `rep` goal, which counts
+  toward them. Pack format 11, Polestar 0.4.1. (thanks DomGrieco, #2501)
+- `upto <N>` after a goal with `quest Q.O` ends the goal at N of the
+  objective's count, so an objective worked in several places can have a
+  step for each (`kill 6 quest 7.1 upto 4` at the first camp, the rest at
+  the second). Pack format 11, Polestar 0.4.1. (thanks DomGrieco, #2503)
+- Honest playtests and Forge judge respect the named hearth binding in
+  step conditions. After setting home, `when bound` and `when !bound` no
+  longer take or skip a step regardless of the place it names (thanks
+  shacklef00rd, #2209).
+- `forge guide lint` checks the kinds of step players kept getting stuck on,
+  as errors in Polestar's guides (warnings in other packs and in `compile`):
+  a required hand-in taken straight from the bags with no `when has` for its
+  item, a gated step that hands its item over before its other goals, a
+  `kill` on a talk objective, a hand-in no earlier goal works, an accept the
+  giver cannot offer there or that sits two levels above the route, and a
+  `use` whose item only optional or skippable steps get. A step that is right
+  as written goes in `data/lint-allow.json` with its reason (GUIDE_FORMAT.md,
+  "Validation").
+
+### For contributors
+
+- The open quest database and the data pack keep only our public corrections:
+  a value backed only by sources we don't publish never goes in, and a public
+  correction checked in game or in recordings now counts on its own. A release
+  data build reads the recordings archive one session at a time and stops when
+  it counted far fewer recordings than the last good build (#2585).
+- A pull request that changes only documentation runs the documentation
+  checks (wording, names, SVGs) in about a minute and a half instead of the
+  whole suite; the required `Tests` check still reports on it. A change to a
+  document the Rust tests read (docs/API.md, docs/GUIDE_FORMAT.md,
+  docs/PACK_FORMAT.md, docs/PACKS.md, README.md, THIRD_PARTY.md) now runs
+  them (docs/CI.md, "Lanes").
+- The Rust and Lua check ("Format, lints, tests") reports on every pull
+  request, so `next` can require it: a pull request that touches nothing it
+  reads passes it in seconds instead of not starting it (docs/CI.md,
+  "Lanes").
+- Pull request checks no longer fail on a timing budget. On GitHub's shared
+  runners the tests that time the settings window, the recorder, tooltips and
+  route plans only warn when a figure is over budget; everything else they
+  check still fails. The release gate enforces the budgets on a quiet machine
+  (`rust/scripts/timing-budgets.sh`, docs/RELEASING.md step 3).
+- `node tools/polestar.js flow-diff --base <ref>` plays the leveling route
+  before and after a change, each tree through its own engine, and shows
+  what the change does to the route's flow: the zones each guide walks, new
+  trips back into a zone the route had left, steps that send the player far
+  for one quest or to a place with nothing to do, quests carried for more
+  guides, walking and flying time, and where each moved quest went. A pull
+  request that moves a quest pastes its table; a new revisit or trip needs a
+  reason in `data/flow-diff-allow.json` (docs/ROUTE-FEEL.md, "Flow diff").
+- A pull request that changes a guide now commits the recompiled guides and
+  their translation files (`forge i18n guides sync`, then `forge guide
+  compile`) with the change, so `next` never waits for a recompile after a
+  merge (CONTRIBUTING.md, "Fixing a guide").
+- Translators: when a guide text's English changes, `forge i18n guides sync`
+  writes its old translation as a `-- was:` comment right above the new,
+  empty line, matching the texts with their names read as words, so a
+  sentence that differs by one name starts from the old translation instead
+  of from nothing (thanks soulrocha for the idea and the measurements, #1315).
+- Honest playtest checks classes named in later guides of a chain, so a
+  class-specific quest error cannot pass unnoticed merely because the first
+  guide has no work for that class. It samples races named in later guide
+  headers, skips each guide for incompatible characters, and fails when no
+  character can play any selected guide (thanks shacklef00rd, #2172, and
+  PRDesrochers).
+- `playtest --honest` and `forge judge` fail when the selected characters
+  cannot play any of the selected guides, instead of reporting success
+  without playing (thanks shacklef00rd, #2166).
+- `forge judge` applies faction and race filters consistently for lowercase
+  names and race aliases, so valid inputs do not silently skip honest play
+  (thanks shacklef00rd, #2174).
+- Fewer merge conflicts when you bring a branch up to date: the interface
+  translations merge line by line, `forge guide rehash` recomputes
+  `guides/GENERATED.json` and `forge/seed/SEED.json` from the files, and
+  CONTRIBUTING.md, "Merge conflicts", says how to settle each shared file.
+- `broad.js run --spf <checkout>` runs the broad walk sample on Shortest Path
+  Forever's own router and walking maps from a local checkout, measured the
+  same way, and `compare` lists the walks it finds that Polestar's do not. The
+  table splits steep stretches into climbs (up over 50 degrees for 4+ yards)
+  and ledge drops.
+- `polestar playtest --persona` plays the guides as imperfect players: one
+  who skips a step, loses a quest item, did a quest before the guide offers
+  it, updates mid-guide from the last release, or starts the route at a
+  guide with nothing from the guides before it. A play is stuck when the
+  guide holds the player on a step they can never finish. With the pin
+  coverage guard (`tools/pin-coverage.js`: every fixed issue has a test,
+  every route and guide record still matches a guide) it is a release step.
+- Tests pin the Searing Gorge fix for Prayer to Elune (#2300): a player who
+  answers "Skip it" at the group question is never sent into Zamael's elite
+  camp, even carrying the quest, and one who groups is led there (thanks
+  shacklef00rd for the tests, #2305, and Edet for the report).
+- Forge's setup guide, doctor and data-fetch help point to the published
+  public data pack. A missing default index reports a 404 with recovery
+  options (thanks shacklef00rd, #2286).
+- `record report` no longer joins the last outdoor sample to a distant exit
+  after an instance stay (a hearthstone, a ghost run, another way out):
+  walking resumes from the first fresh outdoor sample (thanks shacklef00rd
+  and PRDesrochers, #2296).
+- Recording reports keep the walk ashore before a boat ride's delayed stop
+  record: own-speed samples inside the ride count as walking when their legs
+  fit the recorded speed, while flights still exclude every sample (thanks
+  shacklef00rd and PRDesrochers, #2289).
+- forge release pack leaves Freedoom Arcade's own build, test and publish
+  scripts, its CurseForge page images and the standalone addon's nested TOC
+  out of the release zip (NOT_SHIPPED in forge-release); its game files,
+  licences, credits and README still ship.
+
+### Forge
+
+- Recordings in the data build: a quest's XP is what players' quest logs show
+  (a turn-in can pay a player's own bonus on top), a recorded title with the
+  game's text tokens (`$C`) never replaces the title, and a quest's giver that
+  an in-game capture names as an ender joins its enders only when players
+  handed the quest in in that NPC's window (#2585, #2612).
+- Recordings give no spawns to a creature the game's spells summon when no
+  source places it (a shaman's totem, a boss's guards, a repair bot): where
+  players met it is where someone summoned it (#2585).
+- `forge judge --levels FILE --to N` now stops the walk at the requested
+  level, just as the simulator does, instead of reporting every recorded
+  goal and including later travel in its findings (thanks shacklef00rd,
+  #2177).
+- `forge guide lint` flags an accept in Polestar's leveling guides whose
+  prerequisite only an earlier guide's visit to the same zone brings, unless
+  the guide brings the prerequisite back itself before it (steps
+  `when !turnedin`) or data/route-fixes.json records why it stays out
+  (`overrides.leftout`, checked by `forge data check-corrections`).
+
+## 0.4.0.1 (2026-11-16)
+
+### For players
+
+- While you're here no longer offers a goal its own step needs an item for
+  first, such as a footlocker that opens with a key the step takes from its
+  owner, or a summon that needs its bait: the line waits until the item is
+  in your bags (thanks HumiD).
+- Quests you finish by talking to a friendly NPC (hearing a story, asking for
+  advice, showing an item, picking a mount) say "Talk to" instead of "Kill"
+  everywhere: the pick-up guides (Blackrock Depths' The True Masters and
+  The Smoldering Ruins of Thaurissan), quest pages, pinned quests and the
+  guides. The NPC gets a "Talk to" line on its tooltip and no skull on its
+  nameplate or the map. 88 objectives in 61 quests were affected. Resupplying
+  the Excavation no longer lists an extra kill, and Tooga's Quest is the
+  escort it is, not "Kill Torta" (#2535, #2539, #2543, thanks Fyurie).
+- Elwynn Forest: Sergeant De Vries' An Apple Treat is a step of its own that
+  shows only while you carry the Thunder Applejack, and the Applejack Still's
+  step only with four Shiny Red Apples in your bags, so the guide never waits
+  at De Vries for a quest he can't give you. If you get the Applejack later,
+  "While you're here" offers the hand-in when you pass him (thanks twisted).
+- Hand-ins taken straight from your bags now show only while you carry what
+  they ask for, so a skipped or lost item never holds the guide at a giver who
+  won't take anything: Water Pouch Bounty in Tanaris, Stranglethorn Fever's
+  fangs for Witch Doctor Unbagwa, the Scourgestones at Chillwind Camp, the
+  Evoroot for The Videre Elixir, Beads for Salfa, The Super Egg-O-Matic in the
+  Horde Azshara guide, Salve via Hunting in Felwood, Morrowgrain to Thunder
+  Bluff at Bashana Runetotem, Essence of the Exile in the Warrior Whirlwind
+  guide and Master Angler in the Bitter Baitling guide. Once you have them,
+  "While you're here" offers the hand-in as you pass the giver.
+- Horde Silithus: the Gadgetzan stop for The Super Egg-O-Matic shows only
+  while you carry the Hippogryph Egg, so a player without one is no longer
+  held there.
+- Wetlands: Harlo Barnaby's Fall of Dun Modr is a step of its own that shows
+  only until A Grim Task is handed in, so a player who already did Longbraid
+  the Grim's quest at Dun Modr is no longer held in Menethil Harbor for a
+  quest Harlo won't give (thanks Kiber_Mazai and petllama).
+- Leaving combat no longer lays the whole guide window out again when the
+  "While you're here" panel has nothing to show before or after the fight,
+  which took a short hitch off the end of every fight (thanks fekz).
+- The guide no longer sends you to hand in a quest whose work it never
+  asked for. Kerlonian Evershade's step in Darkshore now waits for his escort
+  and points to his bag on the road south before it sends you on to Liladris
+  Moonriver at Maestra's Post; the same goes for Lumina Windsinger's escort
+  in the Paladin's Lumina Windsinger guide. The Kobold Tracks for Shhh! We're
+  Hunting Kobolds in Elwynn Forest, the Novice Warriors for Sparring Match in
+  Mulgore and the Eye of Kilrogg for A Void Path in Ashenvale are listed as
+  goals before their hand-ins too.
+- An import string whose guide has a long note that names someone in the
+  author's own words imports again (notes like that stopped at about 128
+  characters), and a string with a text that really is too long now names
+  the limit that applies to it.
+- The game no longer stutters after each kill that counts for a quest
+  (#2555). The guide window's "finished quests to hand in elsewhere" row
+  worked out the whole route again on every quest update; it now keeps it
+  until the guides you have open change. The bag glow and the item buttons
+  also share one look at the step after a quest update instead of each
+  building their own. A kill costs Polestar less time than it did before
+  0.4.0.
+- From level 40 until you learn to ride, looting coins no longer redraws the
+  guide window each time: the riding reminder's balance is redrawn only when
+  your gold figure changes.
+- The travel planner and the map position no longer work on a run speed or a
+  position the game keeps secret (in some fights and places): the game blocked
+  those reads and logged them against Polestar (#2533).
+
+### For contributors
+
+- The README, addon/README.md, docs/README.md and the CurseForge
+  description describe 0.4.0: the Riverglades and Shen'dralas in both routes
+  with every leveling guide's levels per faction (README, "The route, guide
+  by guide"), Mount Hyjal as an Experimental guide, the routes tuned by hand
+  since 0.4.0 ("How the routes are made"), the nine skins and the game's
+  looks, the settings window, Install and Profiles, the new slash commands,
+  and every addon folder and file the release ships.
+
+## 0.4.0 (2026-11-16)
+
+### For players
+
+- On a Simplified Chinese client, Forever's own quests, NPCs and objects that
+  Polestar showed in English read in Chinese, with the names the game client
+  itself shows players, and seven names that differed from the client's are
+  corrected, such as Chastise (惩击) (thanks nepyanbin, #1448).
+- The arrow now treats Alterac Mountains as dangerous up to level 26 and
+  keeps its walks out of Strahnbrad, the Crushridge ogres and the Syndicate
+  where it can. The zone's lowest level was set by the murlocs in Lordamere
+  Lake and the bears on the Hillsbrad border, so from level 21 the mountains
+  counted as safe ground (#1490, thanks Malifax).
+- Loch Modan: the arrow to Captain Rugelfuss for Banner of the Fallen now
+  leads out of Stonesplinter Valley to the door of his bunker at the tunnel
+  post, then straight to him inside, instead of drawing a straight line
+  across the hills (#1506).
+- Adjust Polestar's stat weights for your spec: Options > Questing > Rewards &
+  gear > Adjust weights (or `/polestar gear adjust`) lists every weight.
+  Change one, or add a stat; a changed weight is marked with a dot and goes
+  back on its own (its reset button names the default), and Revert to default puts them all back. An adjusted spec reads
+  "(adjusted)" in the menu and on tooltips (#1529).
+- Gear advice reads Forever's ratings right: an item's crit and hit rating
+  counted 14 and 10 times too much on tooltips, and haste, expertise and armor
+  penetration were not counted at all. Every spec now weighs them at every
+  level, and plain crit and hit rating count for spells too. A Pawn scale's
+  rating weights are read per rating point, as Pawn writes them, and the
+  scales you already imported score items as they did (#1529).
+- Starting a leveling guide without the guides before it: when about a third
+  or more of its quest XP follows on from quests of an earlier guide you
+  haven't done, the guide window says so near the start of the guide, with
+  a rough count of the extra grinding minutes and a button that opens that
+  earlier guide in a new tab. Dismiss it and it stays away for that guide
+  until your next session (#1562, thanks Kapysch).
+- "Suggested for you" lists such a guide after the others that fit your
+  level in the same area, so it never sends you further away for it.
+- Desolace (Horde 30-40), second visit: the arrow for the centaur totems now
+  points at the Maraudine camps in the Valley of Spears, not the Magram's
+  village of level 42-43 Necromancers, and the Crate of Ghost Magnets is used
+  on the Valley of Bones' eastern side, away from the level 45 elite
+  Necrokhans and Corpsefeeders, with a warning in the step.
+- Horde 30-40: steps now warn where much stronger enemies stand at the goal:
+  the level 55 Kirin Tor Guards and Arcane Sentries in Hillsbrad and around
+  Dalaran's dome, the Venture Co. Agents at Lake Nazferiti, and the elite
+  Malevolent Mirages in the Badlands.
+- The arrow no longer leads onto the hill above a cave or mine when the
+  step's target is inside it. In Hillsbrad, the Flames of Azel and Veraz now
+  lead you in through the Foothill Caverns' mouth, and the way to the
+  Azurelode Mine ends at the miners inside, not on the hill over the tunnels.
+  The same goes for other steps where the guide knows who or what is inside
+  (quest items used on a flame or a creature, items looted from creatures or
+  objects, level-up grinds, and the "go to" steps that lead to them), and
+  for 18 more spots, mostly mines, where players' recordings show the goal
+  is done indoors. (#1782, #1786)
+- Badlands (30-40, both factions): Solution to Doom is now asked as a group
+  quest. Its Ancient Chest lies just inside Uldaman's cave mouth, beside
+  level 38 elites, and the guide no longer sends solo players there. The
+  Alliance tip that put the chest among the Shadowforge dwarves is corrected
+  (#1791).
+- While you're here no longer asks you to learn a flight path you may already
+  have. Polestar knows your flight paths from the flight map, so on a
+  continent where you haven't opened a flight map since installing it, it
+  doesn't suggest flight paths to learn, and the map's flight master
+  tooltips don't call them undiscovered. Open the flight map once at any
+  flight master there: from then on it suggests only the ones you really
+  don't have. (#1795)
+- The arrow takes the flights you probably have, even before Polestar has
+  seen them. Polestar learns your flight paths from the flight map, so on a
+  continent where you haven't opened one since installing it, it used to
+  walk you a long way (Darkshore to Ashenvale on foot instead of the flight
+  from Auberdine to Astranaar). It now plans flights to the flight masters
+  you may know there, those of your faction in zones up to a few levels
+  above yours, and the first flight map you open on that continent settles
+  which ones you really have. A "Fly to" step to such a flight master stays
+  a flight. When the quickest way starts at a flight master you pass but
+  haven't learned, the arrow says "Learn the flight path at X, then fly to
+  Y". The bug report now lists the arrow's travel plan. (#1795, #2184, thanks
+  Manafire Lightbound and HumiD)
+- While you are at one of the places a kill or collect goal can be done, the
+  arrow walks you to its next place: no teleport, Hearthstone or flight. A
+  Mage hunting spiders with one left to kill was sent to cast Teleport:
+  Stormwind to reach another of their spots (reported by Bandicoot, #1823).
+- Dungeons: The Drowned City has its page in the Dungeons window, with a
+  pick-up guide and a hand-in guide for its quests and its way in at Sunken
+  Hollow on Stranglethorn Vale's west coast, due west of Grom'gol. The
+  pick-up guide takes the quests that come first: An Acquaintance in
+  Southshore from Brother Nimetz after Troll Witchery, before Loremaster
+  Dibbs's Take Two With Water and Magics of the Drowned City, and Enemies in
+  the Water before The Only Good Brinescale... (#1832, thanks
+  walterama999-wq).
+- City of Dalaran (Horde): the pick-up guide no longer sends you to Magus
+  Wordeen Voidglare for Dalaran Patrols as soon as Prison Break In is handed
+  in. He gives it only once Key to the City is handed in too, so the guide
+  now asks for both first (#1837, thanks Lyngtoft, and PRDesrochers, #1872).
+- Stormwind City: the arrow to Lady Dena Kennedy (hand-in of Crest of
+  Lordaeron) now leads to her by the Deeprun Tram's building in the Dwarven
+  District. Her spot was read on the wrong version of the city's map and
+  pointed about 100 yards away. (#1870)
+- After a flight or a ride, the arrow never sends you straight back the way
+  you came on the way to the same goal. A Dwarf priest flying from Stormwind
+  to Sentinel Hill was told on landing to fly back to Stormwind, and there to
+  fly to Sentinel Hill again (reported by Av, #1890).
+- In cities, the arrow could count a walk from the ground buried under the
+  streets instead of from the street itself: from Stormwind's Dwarven
+  District, a walk to Westfall was counted at more than five times its
+  length. It now counts it from the street (#1890).
+- The arrow weighs a Hearthstone that is ready soon: the wait plus the hearth
+  against the walk and the rides. With it ready in a minute on a long trip, it
+  hearths from the start instead of sending you toward the zeppelin and
+  switching to the hearth halfway, and once a route hearths it no longer flips
+  back and forth when the saving is close. (#1915, thanks Fangorn)
+- Inside the Stormrage Barrow Dens in Moonglade and the Ban'ethil Barrow Den
+  in Teldrassil, the arrow now leads you back out through the den's mouth to
+  your next goal instead of pointing at it through the rock, and from
+  outside it takes you to the mouth first. The Cat Form relics now have the
+  floor of the dens' alcoves, so the arrow no longer aims at the hill above
+  them (thanks Jaesais, #1919; thanks ddos, #2005; thanks doctor-house,
+  #1341).
+- Horde, Thousand Needles: the route now offers Thundering Hearts as a group
+  quest. Calder Gray gives it in the Undercity's Apothecarium before the
+  zeppelin to Orgrimmar, Stormheart, a level 30 elite, walks the canyon floor
+  east of Freewind Post, and the heart goes back to Calder Gray on the next
+  Undercity visit (thanks Kolbi, and PRDesrochers, #2142).
+- Objects you loot or click, and mobs that stand at a few fixed places, now
+  get a marker on the world map and the minimap at every place the guide knows
+  they spawn, instead of a shaded area. The arrow leads to the nearest marker
+  you haven't been to yet and moves on as soon as you reach it; markers you've
+  been to in the last few minutes show fainter. Mobs that roam a camp, and
+  things found all over a zone, keep their shaded area. In the Barrens this
+  covers the Sprung Traps of Vrang's Game and Chen's Empty Keg. (#1944)
+- Elwynn Forest, Dun Morogh, Teldrassil and Zephras Isle (Alliance): a Camping
+  101 profession quest is handed to its trainer only once the profession is at
+  20. The guide no longer stops at the trainer right after the campfire; the
+  Camping 101 step says the trainer takes it at 20, and While you're here
+  offers the hand-in when you pass the trainer later.
+- Durotar, Mulgore, Tirisfal Glades and Zephras Isle (Horde): a Camping 101
+  profession quest is handed to its trainer only once the profession is at 20.
+  The guide no longer stops at the trainer right after the campfire; the
+  Camping 101 step says the trainer takes it at 20, and While you're here
+  offers the hand-in when you pass the trainer later.
+- Blacksmithing, Leatherworking and Tailoring guides: recipes only the
+  Artisan trainers teach are learned from them. Heavy Mithril Breastplate
+  comes from Brikk Keencraft in Booty Bay, not from Saru Steelfury or Bengus
+  Deepforge, and the guide offers Artisan on that visit; Nightscape Pants and
+  Black Mageweave Headband likewise (#1956, thanks Pyzx).
+- Horde: the arrow now treats Forever's Dalaran, in Alterac Mountains, as a
+  town hostile to you and keeps its walks out of it where it can. Its Kirin
+  Tor guards were missing from the hostile towns the arrow knows (#1961,
+  thanks Etienne).
+- Quest objective areas on the map and minimap now sit where players actually
+  complete the objective, and are as big as the ground they do it on, wherever
+  enough players' recordings agree: Benedict's Orders in Trouble in the Valley
+  show as the 47-yard spot they are looted in instead of a 112-yard circle
+  round Corporal Adamore's camp, and goals whose spawn data pointed elsewhere
+  now lead to where the objective is done (#1963).
+- Stormwind: the arrow now takes you to the mage trainers in the Wizard's
+  Sanctum the way the game does: up the tower's stairs, through the portal
+  down, then to your trainer. It no longer offers the Hearthstone for a walk
+  of a few minutes ("saves 62 min") or leads you over the ground under the
+  Mage Quarter, and it stays on the portal until you are through it. On the
+  way out it leads you to the portal back up (#1970, thanks GabZ).
+- A guide that opens with a walk to a zeppelin or boat no longer sends you
+  across the sea and back when you are already on the far side. Loaded at
+  Freewind Post, Thousand Needles & Desolace sent a player to the Undercity's
+  zeppelin tower only to fly back to Orgrimmar for its first quest, and
+  Dustwallow Marsh & Desolace sent a player in Orgrimmar to Grom'gol and back
+  (reported by TheMoe87 and gabriel pasternak, #1971, #1978).
+- The arrow takes the road through a zone far above your level when going
+  round would take far longer: from Darkshire to Watcher Biggs in the Swamp of
+  Sorrows it now walks east along the road through Deadwind Pass (about five
+  minutes) instead of flying to Lakeshire and walking round the Riverglades
+  coast. Off such roads, high-level zones are avoided as before. (#1972,
+  thanks Rexen)
+- Thousand Needles (Horde 30-40): after the Mirage Raceway the guide walks you
+  to Gadgetzan for its flight path and flies you back to Freewind Post, which
+  is quicker than the walk across the flats and lets the later guides fly to
+  Gadgetzan (#1976).
+- Cozy Sleeping Bag (Horde): the way from Grom'gol to Westfall's twin note
+  now follows Stranglethorn's west coast, the way most players take, instead
+  of the jungle road north through level 30+ Stranglethorn and Duskwood
+  (reported by Schenkee, #1982).
+- Maraudon (Alliance): the pick-up guide sends you to Archmage Tervosh in
+  Theramore's tower for Shadowshard Fragments. It sent players beside North
+  Point Tower, where he stands only for players on The Missing Diplomat
+  (#1992, #2007, thanks Vargass and Vix).
+- Dungeon pick-up guides: the "Comes back at level N" lines show as plain
+  text in the accent colour, not with "|cff...|r" codes around them (#1993,
+  thanks meaghan).
+- Cozy Sleeping Bag (Horde): on the way through Hillsbrad to Loch Modan, the
+  guide sets your Hearthstone at Tarren Mill (skip the step to keep yours), so
+  after the Stonewrought Dam the arrow hearths you back next to Thoradin's
+  Wall instead of the long walk through the Wetlands and Arathi (thanks
+  Schenkee).
+- The quest lookup knows which quests close a quest for good (a lead-in once
+  you have the quest it leads to, one of an either-or pair): its accept reads
+  "No longer offered: you took ..." and the guide moves on, instead of sending
+  you to a giver who no longer offers it (thanks swork1).
+- The quest lookup for Lightforge Ingots starts with Lightforge Iron and The
+  Lost Ingots, which Glorin Steelbrow asks for first (thanks swork1).
+- A quest in your log that isn't finished no longer counts as handed in on
+  the way: a follow-up that needs it reads "Hand in ... first" and the guide
+  moves on, instead of showing the follow-up as ready at a giver who doesn't
+  offer it yet (Apprentice's Duties on the Wetlands guide, thanks danagar).
+- Tirisfal Glades (Undead Warlocks, Priests and Mages): the first trip down
+  into the Undercity learns its flight path from Michael Garrett on the way:
+  Warlocks and Mages on their trainer errand, Priests on the stop at the end of
+  the guide. Zephras Isle (Horde): the walk from Mulgore to the Crossroads
+  learns Camp Taurajo's flight path from Omusa Thunderhorn on the way.
+- While you're here no longer lists "Learn the flight path" for the flight
+  master the step you're on already sends you to (thanks DexeeXI).
+- The Hearthstone or spell button under the arrow now hides with the arrow:
+  turn the arrow off and the button goes too. The step's own Hearthstone
+  button keeps its own switch. (#2009, thanks swork1)
+- Nearby and the map's services find the stable masters Forever added, such
+  as Genn Fairweather in Valanaar on Zephras Isle, instead of naming one on
+  another continent (thanks LaboredGuineaPig).
+- A While you're here line you clicked puts its mobs first on the target
+  button, before the current step's own (thanks swork1).
+- Razorfen Kraul (Alliance): the pick-up guide sends you to Henrig Lonebrow's
+  Journal where it lies now in Thousand Needles, about 110 yards south of its
+  old spot (#2014, thanks Jeffreyreedjr).
+- In Stormwind, Orgrimmar, Ironforge, Thunder Bluff, Darnassus and the
+  Undercity the arrow now picks the trainer, vendor or innkeeper nearest you
+  in the city, not one for the whole city: Tailoring's thread, bleach and dye
+  come from Alexandra Bolero beside the Mage Quarter's trainers when you stand
+  there (thanks Mouchoir, #2018).
+- Night Elf and Skyborne Druids pick up the Westfall half pendant for Trial of
+  the Sea Lion on Loch Modan's Westfall stretch, so the Darkshore Cat Form
+  trip can finish it and Aquatic Form comes at about level 22 instead of 28.
+- Dwarves and Gnomes on Westfall's east Elwynn loop no longer take Delicate
+  Instruments and Good Steel, level 7-8 quests that sent them into the
+  Jasperlode Mine among its elites at about level 14 for part of their XP.
+- Gnome Warlocks: Surena's Choker for The Binding is taken on Westfall's east
+  Elwynn loop, which passes the Brackwell Pumpkin Patch, and the voidwalker is
+  summoned on a short trip from Goldshire to Stormwind before Westfall,
+  instead of a separate walk out of Stormwind at the end of Dun Morogh.
+- Loch Modan: the guide flies you from Thelsamar to Ironforge when you know
+  the Ironforge flight path, whatever your race, and walks you through the
+  tunnel when you don't, so it no longer sends you into the tunnel and then
+  back to the flight master (#1508, #1518, #2201, thanks Nesarg).
+- Night Elf Darkshore: if you arrive still carrying Buzzbox 827, the Crawler
+  Legs and the hand-in are on the beach by Auberdine's dock instead of waiting
+  until your next Darkshore visit.
+- Night Elf Darkshore no longer binds your Hearthstone at Auberdine on the
+  first visit: Westfall binds Sentinel Hill before you come back, so the stone
+  stays at Dolanaar until then.
+- Night Elves no longer pick up Further Concerns from Marshal Dughan in
+  Goldshire: nothing on their route leads to Guard Thomas, so it only sat in
+  the log.
+- Teldrassil (Night Elves): The Red Crystal is taken on the last Auberdine
+  stop with Thundris Windweaver's and Terenthis' quests, not on a second walk
+  down the same street at the start of Night Elf Darkshore.
+- Warnings where players died in the starting zones: the Frostmane
+  Hideskinners in Frostmane Hold, Headsplitter in Loch Modan's Stonesplinter
+  Valley, the furbolg groups in Teldrassil's Ban'ethil Barrow Den and Elder
+  Finseer by Elwynn's eastern bridge.
+- Night Elves train their level 12 spells on Teldrassil's last Darnassus
+  visit, and Alliance Skyborne their level 14 spells on the Stormwind walk,
+  instead of waiting until Westfall or Goldshire.
+- Westfall: after the last hand-ins at Sentinel Hill the guide flies you to
+  Stormwind for training and the boat, instead of telling you to walk there.
+- Westfall: Humans train in Stormwind on the Thor flight's visit at about
+  level 13, instead of going from Goldshire's trainers to the visit before the
+  boat without one.
+- Sharing settings lets you pick exactly what goes in and what you take: a
+  profile string holds the parts you tick (Skin & colours, Fonts & text size,
+  Guide window, Arrow & map pins, Route lines & travel, Quests & automation,
+  Buttons, alerts & trackers, Gear & rewards, Dungeons & lookup, Window
+  positions), and a pasted one shows each of its parts with what it would
+  change, yours then theirs, so you can take just a friend's skin and nothing
+  else. Quick picks tick everything, nothing, the skin alone or the skin and
+  fonts. Window positions stay out unless you tick them, as another screen
+  can put dragged frames in odd places, and Undo takes an import back.
+  Strings made by earlier versions still import.
+- Gear advice says which stat weights it scored with and where they came
+  from, under the upgrade line on item tooltips ("Scored for Arcane, from
+  your talents") and beside the heading of the game's reward panel. Click
+  that line, or a turn-in step's reward pick in the guide window, to choose
+  other weights (Settings > Questing > Rewards & gear > Stat weights). (#2035)
+- The heads-up card (a class quest's, a dungeon's) stands clear of the guide
+  window in every look and at every UI scale: above it, under it where the
+  screen has no room above, or beside it where neither has room, never under
+  the window's shadow, border or corner marks.
+- Numbers, money and capitals follow your client's language: experience and
+  counts with its own thousands and decimal marks ("34.000 EP", "48,8" in
+  German), money with its own coin symbols, and class names in capitals with
+  their accents on the level-up and class quest cards ("JÄGER", "PRÊTRE").
+- Dead in a dungeon or raid, the death helper never sends you to the Spirit
+  Healer: it leads you back to the entrance, however far, and where Polestar
+  doesn't know the entrance (some of Forever's own dungeons, or Lookup turned
+  off) it says your corpse is inside and to run back in, without pointing the
+  arrow anywhere.
+- Long translations are no longer cut where they matter: Install's first cards
+  give a long goal or place a second line, the class quest card puts a long
+  class line under its badge, Characters gives its labels and guide lines the
+  room they need, the route choice keeps its quest counts readable where the
+  number comes after the word, Options > Profiles shows In use on the
+  profile's picture so its name stays whole, and the settings' previews show
+  their sample names in your client's language.
+- One kill and one quest read in the singular in the XP tracker and in
+  /polestar xp, and syncing your party again too soon says to wait 1 second.
+- Make room in your quest log and Finished quests you're still carrying keep
+  to the screen with a full or messy quest log: the quests scroll inside the
+  window, its close button and buttons stay in reach, and a quest whose name
+  or line is cut short reads whole when you point at it.
+- The guide window's XP line takes a second line when it is longer than the
+  window ("On pace for level 25.2 by step 96" read cut), and a guide open on
+  its own shows its whole tab title in every look, not "The Barre…".
+- Gnomeregan (Alliance): the pick-up guide hands The Day After in to Ozzie
+  Togglevolt on the way, so he has Gnogaine for you. It used to take The Day
+  After and then ask him for Gnogaine, which he gives only once The Day After
+  is handed in (#2046).
+- While you're here no longer asks Druids to learn the flight path at
+  Nighthaven: Moonglade's Druid flight masters fly you home from their gossip
+  and have no flight path to learn. The learnable ones stand outside the
+  village (thanks DexeeXI, #2079).
+- Arrow: from the Maker's Terrace in the Badlands to the Ancient Chest just
+  inside Uldaman's cave mouth, the arrow no longer switches between Loch Modan
+  and Uldaman at every step across the zone line there; it walks you straight
+  to the chest (thanks Sekyno).
+- Loch Modan: the gryphon, the Stormwind stop and the boat back to Auberdine
+  at the end drop out of the guide once you are in Darkshore, so using your
+  Hearthstone instead no longer leaves you sent to the Stormwind dock, and
+  that Stormwind stop now has your class trainer on the way (thanks Grommey,
+  #2082).
+- Gear advice with Stat weights on Automatic reads your talents from the
+  spec group your talent frame shows as active, counting the points in each
+  column's talents, so a Mage with 25 Arcane points and 2 in Frost is scored
+  for Arcane, not for the Mage default, Frost. It also reads them again when
+  they load after you log in. `/polestar gear spec` shows how it read them,
+  for a bug report. (#2086)
+- Gear advice for Enhancement Shamans counts Mental Dexterity: with points in
+  it, Intellect is worth the attack power it gives you (a third, two thirds or
+  all of it, as the 12 November patch notes set the talent), so mana gear with
+  Intellect scores higher for your melee. `/polestar gear spec` shows what the
+  talent added. (#2090, thanks k-dannemand)
+- Uldaman's pick-up guide leaves out Indurium Ore, which pays a few silver and
+  no experience, and with it the Mirage Raceway quests it was reached through,
+  such as Keeping Pace (thanks Fyurie, #2092, #2091).
+- A bug report now lists the settings you changed from their defaults, so a
+  setting you turned can be told from a bug: each by its key, the ones that
+  change what Polestar does first, your looks summed up in one line, and
+  "all defaults" when you changed nothing. A long list stays short in the
+  report and comes in full on the issue the Discord bot files. Settings only:
+  no character names, chat, account or realm (#2093).
+- The Barrens and Darkshore (Druids): once you've done Trial of the Lake, the
+  guide no longer sends you to Moonglade for a Shrine Bauble. A step's item
+  that is collected and then used in that step is done once the use is, so a
+  quest done before never holds the step (thanks Corey, #2099).
+- The way back to your corpse now ends on the floor you died on: a corpse in a
+  basement or a cave leads you in through its entrance instead of over the
+  hill above it (thanks Agentringmuskel, #2106).
+- With ClassicUI Forever, the game menu's Polestar button takes ClassicUI's
+  red button and its size the first time you open the menu, not a wide dark
+  box (thanks Rovouko, #2109).
+- Dungeon hand-in and pick-up guides no longer send you to take a quest that
+  needs a profession you haven't learned: Badlands Reagent Run II, after
+  Uldaman Reagent Run, is for alchemists (thanks Fyurie, #2118).
+- Thousand Needles (Horde 26-30): the Filled Etched Phial now leads you into
+  Splithoof Hold through the cave's mouth, down to the Ancient Brazier,
+  instead of up the Great Lift to the hill over the cave. A quest item used at
+  an object whose loot is the quest's objective ends its walk on that object's
+  floor (thanks Pilsnerinn, #2126).
+- Dungeon hand-in guides lead a follow-up they take when it is one of the
+  dungeon's own quests done out in the world: the Ruins of Lordaeron's next
+  Unending Torment now goes to each of its three items (Toxic Skullcap from
+  Tawny Grisette, the Blisterweed in the Undercity, Essence of Agony from a
+  poison vendor) and back to Master Apothecary Faranell, and such a quest
+  already in your log gets the same steps (thanks TrustmeXD, #2173).
+- On a continent where you haven't opened a flight map since installing
+  Polestar, the guide window now asks you to, once the route takes a flight
+  from or to a flight master you may have there: open any flight master's
+  map on that continent once, and Polestar knows which flight paths you have.
+  The notice goes as soon as you do; closed, it stays closed on that
+  continent. (#2189, thanks punkp)
+- Searing Gorge: the spiders Fiery Menace! counts are called Searing Lava
+  Spiders, as in the game, not Greater Lava Spiders, and Velarok Windblade is
+  no longer called Kalaran Windblade on his quests' steps (thanks Pysch_MC,
+  #2199).
+- Razorfen Downs: Agamaggan's Blood, from Kog'thug the Brave at Bristleback
+  Retreat, is on the dungeon's page and in its pick-up guide; it asks for the
+  Virulent Blood of Agamaggan from inside the dungeon (thanks gabriel
+  pasternak, #2204).
+- Searching the game's Options (Esc, Options) no longer makes the game block
+  its Discord sign-in row and blame Polestar or the Polestar Recorder, which
+  bug reports listed as "blocked in Polestar: IsUserOAuthed()". Polestar's
+  key bindings keep their own Polestar section in Options, Keybindings, and
+  the search finds them by their names (thanks swork1 and Bennistrov, #1996,
+  #2207).
+- Stranglethorn Vale (Horde 40-50): the Wild Shore step says the Bloodsail
+  charts and orders also lie in the rowboat beside the larger camp (#2211).
+- Dustwallow Marsh (Horde 30-40): the Theramore Docks step warns that a death
+  there is a long run back from the spirit healer (#2222).
+- Arrow: leaving the Undercity with "Walk real paths" off, a player in the
+  courtyard just inside the Ruins of Lordaeron is no longer sent down to the
+  city's lift and back up; the arrow leads out through the Ruins. (#2224,
+  thanks nuunien)
+- Dungeon pick-up guides and Lookup's quest guides send you for a quest item
+  to the mobs that drop it without needing a group, when there are any,
+  instead of elites that drop it more often: Uldaman's Indurium step now goes
+  to the Stonevault Bonesnappers and Shamans in the Badlands, not to the
+  elites in Uldaman's cave (thanks Bennistrov, #2236).
+- The target button names the creatures a quest item works on: Zapped Giants'
+  step lists the Feralas giants to shrink with Zorbin's Ultra-Shrinker, not
+  only the zapped ones, and so do the other steps that use an item on a
+  creature (thanks Fyurie, #2238).
+- Dungeon pick-up guides leave out the quests you hand in at one talk without
+  taking them first, such as Indurium Ore for Pozzik after Uldaman, and the
+  dungeon's hand-in guide takes you to their giver once your bags hold what
+  they ask (thanks Bennistrov, #2241).
+- Alliance Duskwood (25-27): Look to the Stars is a step of its own in
+  Darkshire, shown only while you carry a Bronze Tube; without one the guide
+  no longer holds you on its hand-in, and the rest of Viktori's chain drops out
+  (thanks Acrylic, #2243).
+- Alliance Swamp of Sorrows (36-38): Galen's Escape warns that the Fallow
+  Sanctuary's Lost One Riftseekers and their pets turn on Galen during the
+  escort, how to keep them on you, and that a failed escort is taken again at
+  his cage (thanks chiboman, #2253).
+- With the arrow turned off, a "Fly to" step to a flight path you haven't
+  learned reads "Go to" that place and is done when you get there or learn
+  the flight path, as it does with the arrow on, instead of asking for a
+  flight you can't take. (#2260, thanks swork1)
+- Mulgore and Zephras Isle (Horde starts): the walk from Thunder Bluff to the
+  Barrens takes the lift on your way, the west lift from Eylah Sunhorn and the
+  north lift from Elder Rise, with no stop past the north lift's foot to turn
+  back from (#2264, thanks rhoot).
+- Dun Morogh (Dwarves and Gnomes): with the Empty Powder Keg's quest in your
+  log, the guide now stops at Quarrymaster Thesten in Gol'Bolar Quarry to hand
+  it in and take his Stolen Blasting Powder follow-up, instead of moving on to
+  Helm's Bed Lake without it (#2268, thanks thmastin).
+- Darnassus reputation guide: the Dolanaar steps that take and hand in The
+  Road to Darnassus say that Moon Priestess Amara patrols the road west of
+  the village, as the Teldrassil guide does: if she isn't at the arrow,
+  follow the road until you meet her (#227, thanks sesgoe).
+- A step that has you collect a quest item names the mobs that drop it where
+  the step sends you: a Dwarf Shaman's Call of Fire in Loch Modan now reads
+  "Kill Tunnel Rat Geomancer for Fire Tar" and names the Stonesplinter Seers
+  for the Reagent Pouch, not Horde mobs in the Barrens and Durotar (thanks
+  thmastin, #2275).
+- Searing Gorge (Alliance 40-50): Prayer to Elune is a group quest. Zamael
+  Lunthistle stands inside the Twilight camp at Firewatch Ridge among level
+  48-51 elites, so the guide asks whether you have a group instead of sending
+  you there alone (#2300, thanks Edet).
+- Fire Hardened Armor (Warrior): The Rethban Gauntlet's arrow leads to the
+  Rethban Caverns, to the cave's mouth and on to the first fork inside, instead
+  of showing nothing. The Balance of Light and Shadow (Benediction), How Big a
+  Threat? (Darnassus reputation) and Discipline (Undercity reputation) point at
+  their places too (#2311, thanks kaeldrin-gh).
+- Feralas (Horde 40-50): Screecher Spirits says to use Yeh'kinya's Bramble on a
+  dead screecher and talk to the friendly spirit that rises, not to kill it
+  (#2326, thanks Stompsville).
+- Stranglethorn Vale (Alliance 30-40): the way to Desolace ends in the pass
+  players walk through, not off the road in the Charred Vale, and once you are
+  in Desolace the guide no longer sends you back to it. Desolace's boat to
+  Stormwind and Ashenvale's boat to Menethil Harbor likewise drop once you have
+  arrived (#2327, thanks kevintm1011).
+- Gelkis and Magram reputation: Khan Jehn waits for Checking Things Out, the
+  end of Nerlokh's chain, so nothing offers it before he does (#2337, thanks
+  Ataxia).
+- While you're here reminds you to sell and repair before heading out:
+  when the guide is about to leave town with your bags nearly full or your
+  gear worn, a merchant or repairer on the way shows as a line, such as
+  "Sell before heading out: 3 free slots" or "Repair before heading out:
+  gear at 22%", with the game's coin bag and anvil signs. Click it to point
+  the arrow there. It comes once per town visit, never in combat or a
+  dungeon, and not when the guide's own next steps visit a vendor. Options >
+  Guide > Window > Dynamic Questing > Sell and repair reminders (on by
+  default) sets when it counts your bags as nearly full and your gear as
+  worn (#2344, thanks Caliber for the idea).
+- Updating Polestar in the middle of a guide no longer hides steps you have
+  not done: a changed step Polestar could not match to the old guide was
+  taken for a new one and passed, with every quest in it, and the route
+  jumped ahead (Redridge's Lakeshire pick-ups). Steps you have done show as
+  done, not as gone. A hand-in waiting for a quest you carry, such as
+  Redridge's Wanted posters, comes back once the quest is done instead of
+  staying skipped (thanks Pepone88, #2350).
+- Lookup and the dungeon pick-up guides: an item no mob or object drops leads
+  to where players get it and says which profession makes it, or that the
+  Auction House sells it: A Dynamite Plan's Rough Dynamite points at
+  Stormwind's auctioneers (thanks Hydro and Shinzle, #2363, #2445).
+- Razorfen Kraul's pick-up guide has you grab the Crate with Holes, the
+  Snufflenose Owner's Manual and the Command Stick at Mebok Mizzyrix's feet
+  when you take Blueleaf Tubers (thanks Onrevax, #2439).
+- Priests at level 50 no longer get a "Mark of the Wild ready" card for the
+  Cenarion Aid quests: the druid buff the last turn-in casts on you is not
+  a priest ability. The card now names the chain's real reward, a choice of
+  Blessed Prayer Beads, Woestave or Circle of Hope (thanks Piispa, #2440).
+- Azshara (Horde): the guide no longer asks for A Meeting with the Master and
+  its hippogryph feathers. On Forever Sanath Lim-yo's teleport to Xylem's tower
+  is free and the quest is gone (thanks g4dz1n4).
+- A quest you took and handed in ahead of the guide no longer holds its
+  step when a later quest of its chain is already in your quest log or done:
+  the guide counts its pick-up and hand-in as behind you and moves on, for
+  any chain (such as Betrayed in Azshara, taken early in Orgrimmar). This
+  works while the quest database is on (thanks Erisez, #2461).
+- The guide menu lists only your own faction's guides: the faction filter is
+  gone, so an Alliance Warrior no longer finds the Horde Warrior's Brutal
+  Armor chain among the class guides and walks into a Horde town. Search,
+  Recently loaded, Favourites, Home's suggestions and the item and mount
+  lookups keep to your side too. A guide of the other faction still open from
+  before says "This guide is for Horde characters" at the top of the guide
+  window, and the arrow stays off in it (thanks TAKODACHI, #2462).
+- Side guides never send you to the other faction or at mobs above you. Celestial
+  Orb's Tabetha's Task now comes from your own side's mage trainer (Jennea Cannon
+  in Stormwind, Deino in Orgrimmar) instead of sending every mage into Orgrimmar.
+  The reputation, pet and Legacy guides now hold each fighting step until you are
+  at most a level under its mobs: the city guides' Plaguelands cauldrons,
+  Winterspring owlbeasts and Burning Steppes ogres wait for 52 to 58 instead of
+  opening at 12, the Gelkis and Magram valley steps wait for 39 to 42, and the
+  Deadmines and rare-spawn pets start a level or two later (thanks TAKODACHI).
+- The class quest card no longer says a chain is ready before its class guide
+  lets you take it: Call of Air's later quests wait for 42 and 43, The Eye of
+  Bhossca for 34, the Orb of Soran'ruk for 24, Old Fire-Eye for 25 (thanks
+  TAKODACHI).
+- The Sunken Temple feathers in Holy Mightstone, Spirit Totem and Voodoo
+  Feathers are marked as five-player group work.
+- The Barrens (Horde): the Verog the Dervish step now says he doesn't wander
+  the Stagnant Oasis on his own: he comes out when you kill the Kolkar centaurs
+  there, so keep killing them until he appears (thanks Corey, #2479).
+- A guide opened without the guide before it no longer starts with a bare
+  "Accept" for a quest an item starts (The Horn of the Beast from Margol's
+  Horn): the step brings the item's collect with it, and when the item is
+  in another zone the follow-up waits for that guide instead (#2494).
+- Ashenvale's hunt: Shadumbra, Ursangous and Sharptalon walk long paths,
+  and their kill steps now cover the whole path instead of one spot at its
+  end (#2507).
+- The WoW Forever skin now sits in the game's own UI like one of its panels:
+  the guide window's bronze line runs round the whole window, tabs included,
+  the tabs are the Settings panel's, closed at the top and standing on its
+  divider (the lone line beside the active tab is gone, #312), and the
+  settings window, guide menu and dialogs wear the Settings panel's flat
+  black ground inside the bronze frame, so gold labels and white text read as
+  they do in the client's own settings.
+- Alliance 12-30: Elemental Bracers is done on the Wetlands guide's Ashenvale
+  trip at about 29, on the way to Krolg, instead of at 23-24 where the lake's
+  elementals and Tideress were two to four levels above you. Druids get
+  Sentinel Selarin's offer again on their own Auberdine stop. The Duskwood
+  return says to hearth back to Darkshire from Sven's camp, and says Zzarc' Vul
+  is inside the ogre mound's cave (thanks derschroeb). Solo players who took
+  The Branch of Cenarius or Insane Druids are told to abandon them, and new
+  Careful tips name Eliza and Gutspill.
+- Alliance Darkshore, Ashenvale and Wetlands (21-30): the steps among
+  Forever's elites say so: Baron Marinous at the Ruins of Mathystra, the
+  Highland Lurkers and Horrors in Thelgen Rock, and Nightveiled Rotheap, a
+  level 31 elite who roams the Wetlands.
+- Alliance 30-40 Stranglethorn: Zimmix Sputterspark, Kebok's Bloodscalp ears
+  and the Stolen Shipments wait for the second Stranglethorn loop at about
+  36, when the Bloodscalp ruins are your level; The Cook in the Cage is
+  taken on that loop and finished on the 40-50 Stranglethorn guide, away
+  from Colonel Kurzen's side. The second loop hunts Sin'Dall right after the
+  ruins, then Nesingwary, then the Rebel Camp.
+- Alliance 30-40 elsewhere: Stones of Binding in Arathi is a group choice
+  (its East stone's guards are 38-39 and attack together); Noboru the Cudgel
+  and the Shadowy Assassin get Careful tips; the Swamp of Sorrows adds Father
+  Tuttle's escort (This Light of Mine) and The Visiting Mage for Azore in
+  Desolace; the Buzzard Gizzards point at the Starving Buzzards north of
+  Hammertoe's Digsite, not the Giant Buzzards in the far west.
+- Alliance 40-60 at your level: Stranglethorn's naga, Zanzil's village and Mokk
+  the Savage, the Hinterlands' Witherbark villages, Tanaris's Dunemaul Compound
+  and Thistleshrub Valley, Winterfall Village and the Blasted Lands bloodmages'
+  beasts are picked up where the route passes their givers and done on the
+  route's later visit to the same place, where their mobs are at your level.
+  Feralas no longer sends you to Lord Shalzaru, Zorbin's zapped giants or the
+  Rage Scar yetis (thanks Bennistrov). Short top-ups come right before
+  Dreadmaul Rock's Brutes, Un'Goro's crater camps, Kim'jael's blood elves and
+  Winterspring's Frostfire camp. The Blackrock Stronghold quests (Gor'tesh,
+  FIFTY! YEP!) and Corin's Crossing, whose mobs are 55-60, are left out.
+- Dustwallow Marsh: Jarl's step buys the Soothing Spices if you left Theramore
+  without them (thanks Bennistrov and PRDesrochers). Tanaris: the pool step
+  says to tap the pool and warns of the Scarabs that come out (thanks Fyurie).
+  The Hinterlands: the ride to Rhapsody's camp shows only while you carry her
+  Kalimdor Kocktail (thanks Fyurie).
+- Azshara: the guide no longer sends you for A Meeting with the Master: Sanath
+  Lim-yo's teleport to the tower is free on Forever now (thanks g4dz1n4).
+- Alliance 40-50: Stranglethorn ends in Ironforge (no flight to Thelsamar
+  and back for Ghak: his mushrooms are taken where the Riverglades guide's
+  flight lands, and that flight waits for the flight path or sends you along
+  the road); the Wild Shore's charts and orders wait for the Hinterlands
+  guide's Booty Bay leg; Mudsprocket's three Wyrmbog quests come at the end
+  of the Badlands guide's Theramore stop. More quests where the route already
+  stops: Sword in the Slime, Loremaster Dibbs, Tooga's Oasis, the Hinterlands
+  eggs and totems (away from the altar's two elite Keepers) and A Heart of
+  Crystal in Shen'dralas.
+- Alliance Un'Goro: the first visit at 49-50 keeps to Fire Plume, the soil,
+  the crystals and the Noxious Lair; the pylons, Shizzle's Flyer, the bones,
+  the expedition, the hive and A-Me 01 wait for the Western Plaguelands
+  guide's Un'Goro visit at about 57, when those mobs are your level. Torwa
+  adds Microcrystal Contamination (if a ravasaur drops the scale) and
+  Uncanny Crystal.
+- Alliance 50-60: Talrendis Point's quests come before the Azshara top-up
+  for Kim'jael, which is shorter and has a Careful tip; Winterspring's hills
+  and Kel'Theril come after the Frostfire camp; the Silithus guide takes Bor
+  Wildmane's Secret Communication on its first Cenarion Hold stop and does
+  the scorpid and Dredge work, Radley and Durgen, Gahrron's cauldron and
+  Redpath's Shield where their work is; many camps get a Careful tip.
+- Every Alliance guide's level range is the level the route arrives at and
+  leaves at, so Polestar suggests the right guide when you start part-way.
+- Tanaris and the Hinterlands (Alliance 45-48): Darnassus comes straight after
+  Tanaris, by the gryphon to Auberdine, before the boat to Menethil Harbor and
+  the Hinterlands. Favored of Elune?'s Wildkin Feathers are picked up in the
+  Hinterlands on the same visit, the hearth is set in Ironforge, and the side
+  trips to Morgan's Vigil and Thelsamar are gone.
+- Burning Steppes, Blasted Lands and Felwood (Alliance): warnings where
+  stronger mobs stand among the ones you hunt (the level 60 Escaped Core
+  Hounds and Firesworn of the Steppes, the Malfunctioning Reaver and the
+  elite dragonspawn by the Black Broodlings, Vek'zol by Kum'isha, the Ancient
+  Irontree Walkers among Felwood's treants and Toxic Horrors). The Broodling
+  Essence arrow now leads to the broodlings east of Flame Crest, and the
+  Toxic Horrors arrow to the one clear of the walkers.
+- Alliance 50-60: the two "Dire Maul (optional)" and "Scholomance (optional)"
+  notes that every player saw in the last guide are gone, and the grind tips
+  only suggest a dungeon the route can actually take you to from there.
+- Alliance 56-60: the separate Eastern Kingdoms trip at 58 is folded into the
+  last guide, so the Western Plaguelands guide leads straight on to Silithus,
+  Felwood, Winterspring & the Plaguelands, which now starts at Ratchet. A
+  short Ironforge stop from Talrendis Point before Un'Goro Crater hands in A
+  Little Slime Goes a Long Way at full experience and takes its second part,
+  and Stormwind's, Ironforge's and Light's Hope Chapel's quests from the old
+  trip come on the final Eastern Kingdoms visit. Class training moves earlier:
+  Ironforge on the Hearthstone out of Winterspring (about 55), and Darnassus
+  for Warriors, Hunters, Rogues and Priests (about 57). About 17 minutes
+  quicker to 60.
+- Alliance Arathi Highlands (36-38): the guide list says why Faldir's Cove and
+  the Alterac Syndicate quests are level 40, and which fights to take one at a
+  time.
+- Alliance Arathi Highlands (36-38): from Ironforge the guide flies you to
+  Thelsamar when you know its flight path, and walks you through the Dun
+  Morogh tunnel only when you don't.
+- Alliance Ashenvale (22-25): Escape Through Force is handed in to Terenthis
+  when the guide flies you into Auberdine for the boat to Menethil, about
+  three levels earlier and for its full experience.
+- Alliance Ashenvale (22-25): if you used your Hearthstone at the end of Loch
+  Modan and still carry Explosive Consultation, the guide hands it to Sprite
+  Jumpsprocket when the tram brings you into Stormwind's Dwarven District.
+- Alliance Ashenvale (22-25): the Mystral Lake step warns of Tideress, a level
+  27 water elemental who walks the lake among the elementals you hunt.
+- Alliance 38-40: the Badlands and Desolace's south loop are now two guides,
+  Badlands and Desolace, split at Thelsamar where the Badlands loop ends. The
+  route and its steps are unchanged; it is where a route choice into a new
+  zone can join later.
+- Alliance Badlands: Scrounging is handed in to Sigrun Ironhew on the Badlands
+  loop, a short walk east of the Valley of Fangs, instead of five levels later
+  in the 40-50 Stranglethorn guide.
+- Alliance Darkshore (21-23), Night Elf and Skyborne Druids: with both half
+  pendants of Trial of the Sea Lion in your bags, the Cat Form trip to Moonglade
+  and Darnassus also finishes the trial and Aquatic Form, at about 22 instead of
+  a separate trip at about 28.
+- Alliance Darkshore (21-23): Druids learn their new spells from Mathrengyl
+  Bearwalker in Darnassus when they hand in Cat Form, instead of waiting until
+  Stormwind at about 25.
+- Alliance Darkshore (21-23): Night Elves, Skyborne and Druids pick the Lunar
+  Fungus for Gathering the Cure in the moonkin caves on the way south from
+  Auberdine, instead of walking back north from the Grove for it.
+- Dwarf and Gnome Priests no longer wait in Kharanos for level 10: High
+  Priest Rohan and High Priestess Mims give their own copy of the class
+  quest on the Ironforge stop. Zephras Isle's Desperate Times has its own
+  step.
+- Alliance 12-40: Seeking Caitlin is taken in Astranaar and handed in at
+  Menethil on the Wetlands guide's way through. Sin'Dall waits for the 40-50
+  Stranglethorn guide, when she is below you; Kor'gresh, Agmond's End's
+  troggs and the Dustbowl's rock elementals get Careful tips with their
+  levels, and the way into Stranglethorn from Sentinel Hill keeps east of
+  Zul'Kunda.
+- Alliance 40-50: Stranglethorn's three top-ups are one, right before the
+  Riverglades pirates' second wave. Booty Bay's naga, Zanzil and Voodoo Dues
+  quests are taken when you pass their givers; Snuff and Dizzy's Eye point at
+  the camp north of town. Theramore no longer waits on Vimes's Report, which
+  is never offered (thanks for the reports, #1984 and #2493). Dunemaul Dues in
+  Tanaris; a Careful tip at the Gordunni camp. Un'Goro: Shizzle's scales come
+  from the young beasts of the first visit, The Scent of Lar'korwi goes back
+  to Torwa straight away, the petals, soil and crystals point at camps at
+  your level, and the Azshara top-up on low ghosts is gone.
+- Alliance 50-60: five more quests on stops the Burning Steppes guide already
+  makes (Preserving Eldarath, The Legashi Threat, Beneath Nordrassil, The
+  Orphan, Deflective Surface); Felstone Field's cauldron waits for the
+  Winterspring guide's Chillwind stop; Little Pamela replaces Sister Pamela;
+  the Ruins of Thaurissan relics are a group quest; Xavathras gets a Careful
+  tip. Two Silithus quests are taken in Silithus, so the quest log stays
+  lower through Mount Hyjal.
+- Alliance 12-40: the Wetlands guide takes Seeking Caitlin from Llana on its
+  first Astranaar stop, beside Shindrell Swiftfire, instead of walking past
+  her. Karana's Blood of My Blood has its kill line in the Fallow Sanctuary
+  (any Lost One counts), Father Tuttle's escort tip gives his level,
+  Corporal Kaleb's quest says it's for players who skipped it on the first
+  Stranglethorn loop, and Shamans who walk into Ironforge are no longer told
+  where they "landed".
+- Alliance 40-50: ... and Bugs points at the Silt Crawlers on the Swamp of
+  Sorrows shore's north end, with a Careful line for the bigger Monstrous
+  Crawlers further south. Shizzle's scales can come from the Diemetradons on
+  the jungle's edge too, not only the ten young ones.
+- Alliance 50-60: Azshara has one top-up, on the naga at your level, instead
+  of a second one on hippogryphs well below you; after the Fallen Hero the
+  guide leads you back into the Blasted Lands before the beast hunt.
+- Alliance Thousand Needles (32-33): the step down the Great Lift says to wait
+  for the lift; players fell to their deaths beside it.
+- Alliance Stranglethorn Vale (33-35): the Kurzen's Compound step warns that
+  Kurzen Elites and Witch Doctors (36) hold the compound's eastern half.
+- Alliance Redridge: Marshal Marris's Blackrock Menace and Blackrock Blockade
+  and Foreman Oslow's Alther's Mill are taken on the second Redridge visit, at
+  about 25, on the way to their camps, instead of on the first visit at 20 and
+  carried through Darkshore, Ashenvale and the Wetlands.
+- Alliance Duskwood and Redridge (25-27): Shamans are no longer sent back on
+  the tram to Ironforge to train right after training there at the end of the
+  Ashenvale guide.
+- Alliance starting zones: Dwarf Hunters take Taming the Beast on the walk
+  back to Kharanos instead of waiting there for level 10; Twisted Hatred in
+  Teldrassil is offered to groups only and handed in on the next Dolanaar
+  stop; the Alliance Zephras Isle guide says Ayessa Dawnsinger shows red but
+  talks to you for Desperate Times; Croaky in Elwynn is for groups only; and
+  the busiest camps (the Gnomeregan road, Gnarlpine Hold, Stone Cairn Lake,
+  the Blackwood furbolgs, the Shen'dar bandits, the Al'Aketh assassins, the
+  Silver Stream Mine) get a Careful tip.
+- Alliance Stranglethorn Vale (33-35): every class but Shamans trains on the
+  Stormwind stop, so the level 34 ranks no longer wait for the 36 training.
+- Alliance Desolace (38-39): the Valley of Bones step's arrows lead to the
+  bone fields' clear western edge for the Undead Ravagers and to the spot
+  players use the Crate of Ghost Magnets in the east, and the step warns of the
+  level 45 elite Necrokhans and Corpsefeeders that walk the fields between.
+- Alliance Wetlands and Ashenvale (27-30): if you still carry Trek to
+  Ashenvale, Therylune's Escape, The Tower of Althalaxx or Expanding Horizons
+  from an earlier guide, the guide hands them in on the stops it already makes
+  beside their quest givers.
+- Alliance Wetlands (27-30): if you start this guide below level 28 (without
+  the earlier Wetlands and Ashenvale quests), a short top-up on the Bluegill
+  Raiders by Menethil comes before the boat to Ashenvale's level 28-32 quests.
+  Players following the route are past 28 there and never see it.
+- Alliance Wetlands and Ashenvale (27-30): the guide no longer binds your
+  Hearthstone in Astranaar; it stays at Menethil Harbor, where the guide heads
+  after Ashenvale, so the Hearthstone can take you there instead of the flight
+  and the boat.
+- The Ashenvale guides no longer send Warriors to Alonso at Mystral Lake:
+  his three Dragonslayer quests are handed in with a helm from Shadowfang
+  Keep, a shield and a lance from the Wetlands, none of which the route
+  picks up on the way.
+- Elwynn's Applejack quests are handed in directly, without an accept step
+  that could make While Here suggest An Apple Treat before you have the
+  Thunder Applejack. (thanks GrosGorey).
+- An estimated time reads "Stormwind ≈0:38" instead of a "~" raised to the
+  top of the digits: the flight timer, the flight master pins' tooltips, the
+  corpse run in chat, the guide window's grind times, the route choice's
+  travel times and a timed quest's way in While you're here. A font without
+  "≈" (the Russian, Traditional Chinese and Korean game fonts) keeps "~"
+  (#1906, thanks dogacaral).
+- Arrow: indoors, a gentle slope (a tunnel's bend, a mine, a city's ramp) no
+  longer holds the arrow on a corner you cut, as outdoors since 0.3.7. Where
+  the path winds over itself (spiral stairs, the Undercity's rings) every
+  level still counts as its own floor.
+- To keep the arrow and its distance without the goal's text under it, set
+  Arrow > Label lines to Off. Searching the settings for "hide text", "text
+  under arrow", "arrow text", "objective text" or "quest text under the
+  arrow" now finds it.
+- Arrow: on a walk through a pass, gate, bridge or doorway that lies far along a
+  straight stretch of the way, the arrow points on to it once you're past the
+  last bend before it, instead of pointing at your feet there; before that bend
+  it points at the bend, so it never sends you across a corner or off a ramp.
+- The walking route is straightened once when it is found: a corner you could
+  cut along a straight, walkable line is dropped, so the minimap line and the
+  arrow no longer zigzag at every small step (a third fewer corners and 37%
+  fewer turns over 45° on recorded routes), while walls, buildings, cliffs,
+  water and floor changes keep their bends. Fewer routes start with a sharp
+  sidestep, including those searched before your footing was known.
+- On open ground the arrow now aims up to 40 yd along the route, at a point
+  you can walk to in a straight line, so it swings less at the route's bends.
+- The 3D arrow turns smoothly: it is drawn between the frames of its turn
+  instead of stepping 3.6° from one frame to the next.
+- The arrow gathers speed into a turn and slows into the new direction,
+  instead of jumping to full speed each time the way ahead moves (twenty
+  times a second while you walk). Its turning is about two thirds less jerky
+  on test walks, it keeps up with the route as closely as before, and Snappy,
+  Smooth and Gentle each settle on a new direction a little sooner.
+- Arrow: where the walk it leads you on crosses a zone border and back, the
+  route no longer turns round at each crossing; it changes only when the other
+  way is quicker. A pass or gate you've walked through no longer comes back as
+  the next step, walking through a gate from one zone into the next no longer
+  turns you back to either end of it, and where the walk drops off a ledge the
+  arrow points at the edge until you get there, not past it.
+- Ashenvale: An Aggressive Defense (the Foulweald furbolgs, up to level 25)
+  and Culling the Threat (Dal Bloodclaw, 25) now come on the Ashenvale trip at
+  about 29, on the way to Krolg and back from Maestra's Post, instead of at
+  23.
+- Ashenvale (Horde): Thistlefur Village and Hold (Troll Charm, Between a Rock
+  and a Thistlefur, Freedom to Ruul) now come on the second Ashenvale visit at
+  about 26, from Zoram'gar with the Sapphires, instead of at 22 where the
+  furbolg packs were two levels up; Thousand Needles leaves Roguefeather Den's
+  harpies and Dorn's Test of Endurance (Grenka 31) for the next Freewind Post
+  visit, at 31, and drops Test of Strength (Rok'Alim, elite) (thanks Fitz).
+- Shamans: Astral Recall now counts as a second Hearthstone. With your
+  Hearthstone on cooldown, the arrow says "Cast Astral Recall" wherever
+  hearthing would save the trip, and a guide's hearth step says so too. With
+  both ready, the one whose cooldown comes back sooner is used, as the game
+  reports their cooldowns. (#2221, thanks Joogz)
+- Quest items you can buy at an auction house instead of farming them are
+  listed for you: tradeable ones that no vendor sells, which take 20 kills or
+  more to farm (or nothing drops at all, like Iron Bars). When a guide opens,
+  a card shows "Auction house buys for this guide" with each item, how many
+  you still need (your bags and bank count) and the quest it is for. In a town
+  with an auction house, once per visit, a reminder lists what the quests
+  ahead in your guide and in your quest log still need, with a button that
+  points the arrow at the auctioneer. The guide window's menu and
+  `/polestar ah` show the list any time. Turn it off under Options >
+  Questing > Quests > Auction house buys.
+- BagSmith's Icons and List views show Polestar's gear upgrade arrows, quest
+  item marks, current-step item glows and locks for items kept for later steps.
+  Arrange the marks in BagSmith's Settings > Item Icons > Icon Corners (thanks Jeor, #2183).
+- The Barrens (Horde): Harpy Raiders now points you at the Witchwing Harpies
+  and Roguefeathers (14-15) on the Dry Hills' eastern slopes, away from the
+  level 16-17 Slayers, Windcallers and Ambushers in the west.
+- The Barrens (Horde): Raptor Horns and Baron Longshore now come on the second
+  Ratchet stop at 18, Northwatch Hold and Gilthares' escort on the Ratchet
+  stop after level 20 training, and Egg Hunt moves to the walk south from Camp
+  Taurajo at 25 (Korran on the Crossroads landing that opens that guide), so
+  the Barrens no longer send you at Scytheclaws, Captain Fairmount and the
+  silithid swarms two levels above you.
+- Thousand Needles (Horde): The Tear of the Moons is left out: its strongbox
+  sits beside General Twinbraid (30) and his Officers, two levels over you on
+  the road to the Great Lift.
+- Problem reports: when the game blocks something its own code did after
+  Polestar touched it, the report names the blocked function and the game's
+  line, so even an "UNKNOWN()" can be traced (thanks Xaden Ryan).
+- Guides hand a breadcrumb quest in before taking the quest it leads to. The
+  game does not offer that quest while its breadcrumb is still in your log,
+  so a step asking for it now says "Hand in … first", dungeon pick-up guides
+  take the breadcrumb on the way and hand it in right before (as Gnomeregan's
+  The Day After before Gnogaine), and new routes are planned the same way.
+- Burning Steppes (Alliance): the trip up to Darnassus at the end of the guide
+  is only for characters carrying the Un'Goro Soil for Jenal, and for Druids
+  to train; everyone else stays in Rut'theran Village.
+- Burning Steppes and Winterspring (Alliance): with the Hearthstone now bound
+  in Ironforge, the Burning Steppes guide hearths straight to Ironforge's inn
+  instead of Thelsamar and a flight, flies on from Ironforge to Southshore
+  without the Hinterlands stop (the Wildkin Feathers come in the Hinterlands
+  guide now; the stop stays for Gammerita's group), and goes to Morgan's Vigil
+  by its flight path if you know it, otherwise by Lakeshire and the pass.
+  Winterspring leaves the same way: hearth to Ironforge, gryphon to Chillwind
+  Camp.
+- Options > Buttons greys out Border colour, Glow colour, the icon size on
+  Who it targets' cog and the text size on Key binding's cog while the
+  switch they belong to is off.
+- On the skycutter from Zephras Isle to Dalaran, and on anything else that
+  carries you without a flight path, the arrow no longer looks for a new walk
+  every few seconds; it looks once you're off. On the way in to Dalaran those
+  searches started from the air, found walks nobody could take, and made
+  Polestar's memory climb.
+- City dungeons are their faction's only: Ragefire Chasm and the Ruins of
+  Lordaeron for the Horde, The Hall of Thanes and the Stockade for the
+  Alliance. The other faction is never shown one under For your level or
+  told by the dungeon heads-up that it is open.
+- The class quest card shows the quest's own level: The Horn of Xelthos read
+  "ROGUE · LEVEL 1" because any level may take it, and now reads "LEVEL 23".
+- Polestar Client's Activity page no longer marks a failed upload as sent
+  again when only a different account has uploaded. Retry times now follow
+  the same account (thanks shacklef00rd, #2185).
+- Polestar Client's Update all count and Addons sidebar badge include only
+  updates it can install together. Community guides with changed publishers
+  or folders still wait for separate confirmation on Community Guides, and
+  no longer advertise an empty bulk update (thanks shacklef00rd and PRDesrochers, #2182).
+- Polestar Client says why when it can't reach the community site or GitHub
+  (checking for community guide, addon or client updates, and downloads): a
+  DNS failure, a refused or reset connection, a certificate it can't check,
+  or a timeout, plus what to try, instead of only "error sending request".
+  A wrong clock on your PC is named.
+- Polestar Client no longer keeps your GPU busy beside the game: minimized,
+  closed to the tray, or left unfocused for 20 seconds, it stops every
+  animation, and on an open page the band's stars and the status light
+  settle within half a minute instead of animating forever. Only work in
+  progress (a spinner, an upload) still moves, and only while you can see
+  it. (thanks asymptotic1)
+- Nearby services: "Bows & guns" at Grom'gol no longer sends you to Innkeeper
+  Thulbek, who sells only food and drink, and he is no longer listed as a
+  repairer. For arrows and bullets there, Uthok is the one (thanks Maximum
+  Crash, and PRDesrochers, #1878).
+- Lookup and the dungeon guides know more about where items come from: what
+  players' recordings saw drop from mobs and objects (with a drop chance),
+  what vendors sell and what quests give. A recorded find shows once at least
+  three players saw it; with fewer it only backs up what the game's data
+  already says.
+- A collect line now names the mobs that drop its item whenever only one or
+  two kinds of mob drop it, however rarely: "Kill Dreadmaw Crocolisk or
+  Corrupted Dreadmaw Crocolisk for Kron's Amulet", Rackmore's Silver Key, the
+  Pristine Yeti Horn and the like (#1556).
+- Gear advice counts both damage and healing from combined spell power
+  reported by the client, even when the item has no Forever data record. A
+  damage-only or healing-only bonus on the same item adds to it. (thanks
+  jubou and shacklef00rd, #2110)
+- Compact mode shows your open guides: with two or more open, a slim tab strip
+  sits above the step bar, each tab with its guide's name and a close button,
+  and a + at the right opens another guide. The window's menu also lists every
+  open guide under "Open tabs", in any mode, so you can switch from there too.
+- Copy report, in the problem report window and on the Community guides page,
+  now says what to do next: the game does not let addons write to the
+  clipboard, so the button selects the report and a line over it reads
+  "Selected: press Ctrl+C to copy." (Cmd+C on a Mac).
+- Daniel Stitchsong's lookup leads to his reported spot at Three Corners
+  in Redridge Mountains (thanks caltman24).
+- The Darkcloud Pinnacle step tip now leads with a warning that the arrow
+  can detour through the Great Lift, and points out the existing climb
+  from the canyon floor. The Arnak and Lakota combat and escort advice
+  stays with it. (thanks TheBlackAbbot)
+- The empty Cleansing Bowl stays on the quest item button until filled,
+  even after turning in the turtle quest in Auberdine (thanks UnknownBaronX,
+  #2105).
+- Darkshore: Sentinel Selarin (Trek to Ashenvale) is beside Terenthis only for
+  a few minutes after someone hands in Volcor's escort. The first Auberdine
+  stop no longer holds you while she is away, the tip says so, and the guide
+  offers her quest again right after you hand in the escort yourself (thanks
+  mrdick47, caltman24, CircusCyaneus and 大地瓜).
+- After using the Filled Cleansing Bowl at the Blackwood camp, the guide
+  says to kill Xabraxxis and click his Demon Bag on the ground (thanks
+  UnknownBaronX, #2108).
+- Darkspear Islands Reputation: the Horde Warbringer's steps point at the one
+  at the Merchant Coast and the Alliance Brigadier General's at the one at
+  Northwatch Hold, each beside the battleground's portal, instead of Mor'shan
+  or Refuge Pointe, and the tips say so.
+- The guide window's "Along the way" list shows each quest objective once,
+  even when several along steps track it (thanks joelwmale).
+- A hand-in its giver takes straight from his window no longer holds the guide
+  when you don't carry the quest he wants from an earlier guide (Witch Doctor
+  Unbagwa's Stranglethorn Fever, which needs Fin Fizracket's): the guide goes
+  on past it, and taking that quest brings the step back.
+- When a quest's giver offers it only while you carry an earlier quest of the
+  guide (Witch Doctor Unbagwa's Stranglethorn Fever needs Fin Fizracket's) and
+  you skipped or never took that one, the step no longer holds you: the route
+  goes on, and taking the earlier quest brings the step back.
+- A quest its giver offers and takes back in the same talk now reads "Hand
+  in", with a line saying so, instead of "Turn in" as if it should already be
+  in your log.
+- Dungeons: The Drowned City's hand-in guide also takes the quests its
+  hand-ins open: A Tale Spun Around the Fire from Kin'weelay at Grom'gol, and
+  The Web of Magic and Findings for the Explorer's League from Loremaster
+  Dibbs in Southshore.
+- Dun Morogh (Dwarf and Gnome): Grund and Gozwin comes after Grik'nir, so the
+  level 6 Snow Leopard Prowler is met at about 5; the Grizzled Den is done
+  once, after Brewnall Village, together with Frosthowl's fish, when its level
+  8 Elder Wendigos are no longer above you; the Leper Gnomes and Frostmane
+  Hold come after Brewnall's second visit; and Shamans gather Call of Fire's
+  Fire Tar and Reagent Pouch after the Silver Stream Mine, at about 13, then
+  walk to Ironforge.
+- Dungeons whose entrance nobody has recorded yet, such as Blackmaw Hold and
+  The Shaper's Terrace, show the zone they lie in on their card and page
+  (Azshara, Un'Goro Crater), taken from the game client's own map data, and
+  the Map tab says where the dungeon lies. A dungeon with no known zone shows
+  its own loading screen instead of an empty starry band, and a rare no source
+  places anywhere shows the world map.
+- The card that says a dungeon is open to you now comes at the level the
+  dungeon suits best, not the first level it allows, and only when the quests
+  it offers are worth at least a tenth of a level. A card put off with Later
+  before that level comes back once when you reach it. The Dungeons window
+  still lets you pick the quests up from the start of the dungeon's range.
+- The Dungeons window knows each dungeon's floor: the higher of the game's
+  Group Finder minimum and the level players entered at when they went on to
+  kill one of its bosses. "For your level" and the card saying a dungeon is
+  open to you start from it.
+- A quest that belongs to a dungeon, or is one of the last three quests
+  before one in its chain, has the dungeon glyph after its name in the
+  guide window and in While you're here, in every guide. Its tooltip says
+  which: "Needed for “The New Plague” in Ruins of Lordaeron", or "Part of
+  the Ruins of Lordaeron quests".
+- Dungeons: quests given or handed in inside Forever's new dungeons now name
+  who does it. In Excavation Site: Wetlands, Lost in the Thicket Things and
+  Songblade Search are handed in inside, to Ardin Grassman and Daewyn
+  Songblade, who give Heartwoven and Fallen in the Fen; the hand-in guide no
+  longer sends you back to Menethil or Lakeshire for them. Captain Truman
+  (Ruins of Lordaeron) and Rexxie Copperclutch (City of Dalaran) now show on
+  their dungeon pages, and Prehistoric Prism asks for the relic Whelgar gives.
+- The Dungeons window shows each dungeon's level range and group size as the
+  game's Group Finder lists them. The old dungeons are for 5 players (the
+  window said 10, and 20 for the Sunken Temple), Forever's own dungeons now
+  show 5 as well, and Blackrock Spire shows 5-10 for its two wings. The tops
+  of the ranges follow the Group Finder too: the Ruins of Lordaeron is 15-22,
+  not 15-60, and The Hall of Thanes is 13-18, as the game shows it.
+- Dungeons: the levels a dungeon's quests are worth no longer count quests for
+  another class or race, quests a quest you took has closed, or more than one
+  of an exclusive group. Hovering it shows what makes up the number: the
+  quests you can take and hand in now (and the level they leave you at), those
+  that need a higher level first, and those that need a quest chain first,
+  then what was left out.
+- Dungeons: Krol'dok Stronghold lists its five quests (Eye of Mugg for each
+  side, A Token of Vengeance, Twilight Mementos, Vengeance of the Highborne),
+  Blackmaw Hold its Get to the Roots of It for each side, Dire Maul the
+  Paladin's Ancient Equine Spirit and the Sunken Temple the four Voodoo
+  Feathers class quests, each with its pick-up and hand-in.
+- Dungeons: Alcaz Prison has its entrance on Alcaz Island, so its card and map
+  show Dustwallow Marsh; the arrow to Krol'dok Stronghold leads to the small
+  cave above Sunnyglade where players go in, and the one to The Hall of Thanes
+  to where players walk in under Ironforge.
+- Dungeons and Lookup: 35 dungeon quests from Scarlet Monastery up (Uldaman, Zul'Farrak, Maraudon, the
+  Sunken Temple, Razorfen Downs, Gnomeregan's Rig Wars) show the experience Forever gives for them,
+  from players' turn-ins, instead of the Classic number, often half of it.
+- Lookup: Unending Torment's Hissing Serum step points at the apparatus above Othmar's body in the
+  Apothecarium, not at Master Apothecary Faranell (thanks Colored McLovin, #2389).
+- Dungeons: after a run, the hand-in guide starts with the quest givers
+  nearest the dungeon's way out and goes on in travel order. Built inside the
+  dungeon, where the game gives no position, it used to keep the page's quest
+  order.
+- Dungeons: the pick-up guide leaves out a dungeon's profession quests for a
+  character without that profession (The Spectral Chalice for miners; The
+  Demon Forge, Snakestone of the Shadow Huntress, Sweet Serenity and Corruption
+  for blacksmiths).
+- Dungeons: the pick-up guide carries several prerequisite quests at once. It
+  takes the quests a town gives together, does their objectives in one trip
+  and hands them in together, instead of one quest there and back at a time
+  (Uldaman for the Alliance no longer goes Loch Modan, the Badlands, Loch
+  Modan and the Badlands again; the Deadmines' guide visits Stormwind once).
+  It leaves room in your quest log while it does.
+- Dungeons: Scholomance's pick-up guide no longer sends you through Upper
+  Blackrock Spire for the Rookery eggs of Egg Freezing and Egg Collection;
+  the key chain's quests after them wait for that run.
+- Dungeons: Scholomance's page and pick-up guide list An Earnest Proposition
+  once, not twice.
+- Dungeons: Blackrock Depths' pick-up guide points to Overmaster Pyron in
+  Searing Gorge's Grinding Quarry (#2464, thanks Aducan), and Krol'dok Stronghold's
+  prerequisites lead to the spots where their Twilight and ogre targets are,
+  instead of steps with no place.
+- Dungeons: the pick-up guide no longer sends you into another dungeon first.
+  A quest whose earlier steps are done inside an instance (Menethil's Gift
+  needs Kirtonos the Herald in Scholomance; Just Compensation needs dungeon
+  armour) waits for the run that does them, instead of turning Stratholme's
+  pick-up into a five-hour tour.
+- Dungeons: the pick-up guide does a quest's other prerequisites in the order
+  that suits the road, not the order the game lists them, and moves short
+  chains together. Stratholme's Horde guide no longer flies from the
+  Plaguelands to the Undercity and back for The Champion of the Banshee Queen,
+  and Sunken Temple's Alliance guide no longer goes to the Plaguelands and
+  back to Stormwind before In Search of the Temple.
+- Dungeons: a breadcrumb that only opens after one of its own prerequisites
+  is judged from where that one ends, so Blackrock Spire's guide no longer
+  flies back to Winterspring for Tinkee Steamboil.
+- Durotar (Orc, Troll): Tiragarde Keep's outskirts, sailors and marines come
+  first, then a short top-up to 7 on the sailors if you need it, then
+  Lieutenant Benedict (8) at the top of the keep.
+- Durotar (Orc, Troll): Kolkar Crag and its Sen'jin hand-ins now come before
+  the southern Echo Isles, with a short top-up to 9 on the tigers, so
+  Zalazane's trolls are no longer met at 8.
+- Durotar (Orcs and Trolls): only Warriors walk to Far Watch Post at the end
+  of the guide (Veteran Uzzek). Everyone else goes straight north to
+  Orgrimmar and hands Conscript of the Horde to Kargal Battlescar at the
+  Barrens guide's first stop, where Crossroads Conscription follows.
+- Durotar (Orc, Troll): Fizzle Darkstorm and his cultists now come after the
+  Thunder Ridge lizards, Rezlak and Misha, so his camp is met with their
+  experience instead of at 10.
+- Durotar (Orc and Troll Mages): the guide no longer sends you back to the
+  Valley of Trials for training after Razor Hill at about 11; you train at
+  Sen'jin on the way through and in Orgrimmar at the start of the next guide.
+- Durotar (Orc, Troll): the prickly pears are no longer a trip of their own at
+  level 6 into the Razormane huts west of Razor Hill: Cook Torka gives the
+  quest after the south loop and you pick them with Encroachment's quilboars
+  at 10.
+- Durotar (Orc and Troll): with A Simmering Storm from the Dull Storm Orb in
+  your log, the guide waits at Rezlak for its hand-in, with Stormy Potential
+  offered beside it, instead of walking on to Thunder Ridge.
+- Durotar (Orc and Troll): Sarkoth now waits until after the Vile Familiars and
+  the first return to the Den, and is fought on the way north to the Burning
+  Blade Coven, at level 3 instead of 2.
+- Durotar (Orcs and Trolls): Skull Rock warns about the voidwalkers and
+  Gazz'uz, and his Eye of Burning Shadow (Burning Shadows) is optional; the
+  camp south of Razor Hill warns that Ukorsbane is elite. Tirisfal Glades:
+  the Scarlet Friars' step warns that Riptear is elite.
+- Durotar (Orc and Troll Warlocks): The Binding says what the voidwalker
+  fight asks for before you summon it.
+- Duskwood: the map no longer marks Watcher Dodds with Awaiting Word, a quest
+  that isn't in Forever (thanks to the player who reported it in #2148).
+- Duskwood (29-31): Worgen in the Woods' Nightbane Tainted Ones (30-31) are
+  hunted at the end of the visit, about a level later, right before the flight
+  out of Darkshire.
+- Dynamic Questing no longer offers a nearby follow-up before the hand-in it
+  follows at the same object (Master of Disguise after A Way In at the
+  Syndicate Footlocker, the Pyrewood Dead Drop's payments after their
+  letters), or a quest whose parent quest is not in your log yet (thanks
+  cameronmoten).
+- Eastern Plaguelands (Alliance 59-60): the last top-up is in Terrordale right
+  after Egan, while you stand there, instead of a ride back north from Caer
+  Darrow at the very end.
+- Changing Polestar's Text size no longer changes the text you're typing in
+  the chat box: Polestar's text fields (search, copy, import, report, gear
+  scales and profile fields) now draw with a font of their own (#1896,
+  thanks dogacaral).
+- Horde 50-60 (Silithus guide's Plaguelands stop): Alas, Andorhal is now asked
+  as a group quest. Its shard lies at the feet of Araj the Summoner, a level
+  61 elite.
+- The guides now name the elite beside the quest object: Muckrake at the
+  Weathered Bookcase in the Ruins of Alterac (on the book's line), and
+  Deathclasp at Noggle's Satchel in Silithus (Alliance).
+- Elwynn Forest: the top-up grinds for players who skip the group quests are
+  on Stonetusk Boars and Gray Forest Wolves at your level instead of Kobold
+  Miners and Prowlers above it, the level 9-10 Prowlers wait for the walk back
+  to Guard Thomas, and the Eastvale Logging Camp warns about Elmpaw, a level
+  12 elite.
+- With ErgoBars installed, Polestar can follow its look: its accent by
+  default, and its panel color (the ErgoBars color scheme) and font when you
+  choose them (thanks AlverezYari).
+- On an escort the arrow no longer suggests the Hearthstone, a class teleport, a flight or a boat, which leave the escorted NPC behind and fail the quest: from the accept until the escort is done, the route walks. Barrens: on Free From the Hold, out of Northwatch Hold, it said to hearth.
+- Latin American Spanish: the Alliance guides from Westfall to level 60 are
+  translated, with the same texts filled in wherever other guides use them
+  (thanks Reaperwest, #2133, #2135, #2137 and #2138).
+- Latin American Spanish: the Horde guides from Ashenvale (26-30) to level
+  60, the starting zones of both factions, every class's quest guides and the
+  profession guides are translated, with the same texts filled in wherever
+  other guides use them (thanks Reaperwest, #2094, #2095, #2097, #2114 to
+  #2117, #2119 to #2123, #2127 and #2130).
+- Latin American Spanish: the Horde guides from The Barrens to Hillsbrad
+  Foothills (14-30) are translated, with the same texts filled in wherever
+  other guides use them (thanks Reaperwest, #1990 and #1995).
+- Latin American Spanish: the reputation guides (the cities, Darkspear
+  Islands, the supply factions, the world factions and the battlegrounds),
+  the collectibles guides and the miscellaneous, exploration and legacy
+  guides are translated (thanks Reaperwest, #2237, #2240, #2245, #2247,
+  #2248, #2249 and #2250).
+- Polestar Experimental now has Mount Hyjal (levels 57-60) for the
+  Alliance, as one guide: the Tainted Foothills and Felblood Scar; Barkskin
+  Burrow, Elderwild and the Cradle of Tranquility; then the Shrine of
+  Aviana, Dae'gun and the Summit of Eternity. The zone's elite quests are a
+  choice you make (do them with a group or skip them). It is written from
+  Forever's quest data and the first recording of the zone, so some steps
+  are not checked in game yet: the guide says so where it matters, and
+  Polestar's Discord and GitHub take your corrections.
+- Polestar Experimental comes with Polestar: guides for Forever's new zones
+  while they are still being written and tested (alpha), for now Mount Hyjal
+  for the Alliance. They are on for everyone and show in the guide menu with
+  our own guides, under Leveling in their level band. In the list each
+  carries a small Forever mark (hover it for what the guide is); its details
+  show a purple Experimental chip. Polestar never suggests them, never picks
+  them for you and never puts them in your route: you open one from the
+  guide menu or choose its zone where a route offers it. Options > Guide >
+  Show experimental guides takes them out of the guide menu.
+- Shen'dralas, Forever's new zone south of Desolace, has a guide for both
+  factions: it takes you to Desolace and into the zone through the Valley of
+  Bones, then follows Mordent Evenshade's pylons (with a trip back to
+  Desolace's two centaur villages), the Tattered Journal, Magister Kirandis
+  and Mithera's Forlorn Gardens, with Historian Biraxas's heart as an extra.
+  The quest log now lists all three lines of Strange Pylons, one per pylon.
+- The new zones' guides warn of the elites near each camp: Chogg'Zac in
+  Sunnyglade, the Twilight Enforcers by the ogre mine, Ghostmaw along the
+  river, Rog'mar's guards by the training grounds, the Valley of Bones by
+  Shen'dralas' western pylon, and Mount Hyjal's elites.
+- New zones on your route: where a leveling guide ends next to one of
+  Forever's new zones whose guide is still being tested, "Choose your path"
+  offers it beside the usual zone, with a purple Experimental chip and never
+  recommended: Mount Hyjal after the Western Plaguelands (Alliance, about
+  58). There is nothing to install or switch on, and the zone's guide hands
+  you back to the usual route. With "Take the recommended zone" on, your
+  route stays as it was.
+- A hand-placed point in a guide leads the arrow again when the item's droppers
+  stand at a few fixed places nearby but none at the point itself: the cloth
+  for Stormwind's donations leads to the Auction House, not to a mob in the
+  city that drops it. Those places show as alternatives. A point within 50
+  yards of one of them still leads the arrow to every one, as before (#1944).
+- The Eye of Bhossca (Rogue): the guide has you take the eye from the
+  reliquary in the Scarlet Monastery's Library before you hand the quest in.
+- Loading a guide without the guides before it no longer puts in a quest chain
+  that opens nothing: Stranglethorn Vale (Horde) left Bloody Bone Necklaces in
+  for Split Bone Necklace, which also needs The Vile Reef, a chain too far off
+  to put in.
+- Felwood (Alliance 58): Ancient Spirit is handed in at Forest Song on the
+  ride from the Emerald Sanctuary to Talrendis Point, right after Arei's
+  escort, instead of a separate flight back there later.
+- Felwood (Alliance): the guide ends at Timbermaw Hold. The Emerald
+  Sanctuary's last hand-ins come before Nafien and Felpaw Village, so
+  Winterspring's guide starts right there at the tunnel instead of a ride back
+  up Felwood, and the level 52.9 top-up waits until after the Sanctuary's
+  first hand-ins.
+- Feralas (Alliance 44): the guide no longer sends you to the level 46-48 Rage
+  Scar yetis at 43-44. You grind to 45 on the Feral Scar yetis (43-45) first,
+  then collect Pratt's hides from the Rage Scar yetis, with a warning about
+  their level.
+- Feralas (Alliance 56): if you know Ratchet's flight path, the guide flies
+  you from Thalanaar straight to Ratchet instead of to Theramore and a ride up
+  the Barrens coast.
+- The Fishing guide names the cooking recipes for the fish of each skill
+  range, with their price and nearest sellers, and offers a recipe as an
+  optional buy where its seller stands by the water. In Darkshore it says the
+  Darkshore Grouper is eaten as it is and who takes six of them; where Oily
+  Blackmouth schools swim, what alchemists make from it. (#1883, thanks Xaden
+  Ryan)
+- Gear: recognize trained fist weapons when their proficiency is reported as a
+  spell, and refresh upgrade advice after training (thanks lucasvienna).
+- The arrow and the world map know the flight points Forever added: Rog'mar
+  (Horde) and Farholde Keep (Alliance) in the Riverglades, and the Summit of
+  Eternity and the Tainted Foothills on Mount Hyjal, with their flights. Once
+  you have learned one, routes can fly you there and through it, and the map
+  shows it with the other flight masters.
+- Arrow: on the way to Lakota Windsong (Free at Last, Darkcloud Pinnacle) from
+  the Barrens' side of the Great Lift, the arrow walks you on to her instead of
+  sending you down the lift and up again. Any target within 400 yards across a
+  zone border is walked to the same way when the walking maps show a short walk
+  there, or a longer one that is still shorter than the zone's usual way; where
+  the walk is long or missing, the arrow keeps the zone's usual way through
+  (thanks MrM00se).
+- Quality of Life has a Game tab. Its first row, "Increase game image
+  quality", turns on the game's own sharpening of its image, most noticeable
+  when Render Scale is below 100%. It is a game setting, not a Polestar one:
+  it changes only when you click it (in combat, once the fight ends), stays
+  until you turn it off here or in the console, and profiles, resets and
+  imports leave it alone. Instant quest text, Hide combat errors and Hide
+  the game's quest tracker are there too, the same switches as under Quests.
+- WoW Forever, Blizzard and Classic: the welcome, What's new, route choice,
+  report, copy, gear weights, guide end, quest log room and Recorder windows
+  show one close button, on the window frame's corner as the settings window
+  does, from the moment they open. A change of look or UI scale used to add
+  the frame's close beside the window's own (in Classic, over it).
+- WoW Forever and Blizzard: a slider's step arrows sit inside its row's
+  control, so the right one no longer covers the value box beside it and
+  the left one no longer covers a colour swatch at UI scale 1.5.
+- A button bound on Polestar's Gamepad page while the game's gamepad interface
+  is on (the quest buttons, Next step and the rest) now works in play: it is
+  saved with the gamepad interface's own button bindings, in your account's or
+  your character's set, and the bindings you use with the keyboard and mouse
+  stay as they were. The quest buttons show that button as their key. (thanks
+  olidammara for the report and b7216309-jpg for looking into it)
+- While you're here can show gathering spots (Options > Guide > Window >
+  Dynamic Questing > Gathering spots, off by default): a place near you
+  where a herb, ore vein or fishing pool you can gather at your skill can
+  spawn, after your quest lines. It says when your minimap's Find Herbs or
+  Find Minerals is on, and that one is up when the Interact Key picks it.
+- With Forever Leveling BiS installed, gear advice takes its answers through
+  its public API while Stat weights is on Automatic. From its version 1.2.9:
+  its gains on tooltips and in the upgrade arrows and reward picks, shown in
+  its own score points as its tooltip shows them, with their share of the
+  worn piece they measure against ("+6.1 (+8%) upgrade"; no share for an
+  empty slot), its scores, its weights and the spec it scores for, said under
+  the advice ("Scored by Forever Leveling BiS (Arms)"); an item it is still
+  loading gets its answer once loaded. With its versions before, its upgrade
+  arrows in your bags. A spec or custom weights chosen in Stat weights keep
+  Polestar's own, and "Use Forever Leveling BiS when installed" under Gear
+  advice turns it off. Gear scores from Forever Leveling BiS by Timearc when
+  it is installed, through its public API (#2035).
+- Polestar's own stat weights work out health, mana, haste, expertise and
+  armor penetration from the game's formulas at your level, and a
+  dual-wielder's off hand counts at a Pawn scale's OffHandDps when it has
+  one. How each weight is made, and every spec's weights at levels 10 to 60:
+  docs/gear-weights.md (#1538).
+- German: the Alliance leveling guides are translated (thanks Cortexyn, #2195).
+- German: the new and changed texts in the class quest guides are translated
+  (thanks Cortexyn, #2197).
+- German: the Horde leveling guides are translated (thanks Cortexyn, #2196).
+- German: the remaining empty guide texts (mounts and pets, reputations,
+  professions, Legacy challenges, exploration) are translated and spell and
+  skill names follow the client (thanks Cortexyn, #2198).
+- Gnomeregan Exiles reputation guide: the Overmaster Pyron step's arrow
+  points at him on the Searing Gorge map (#2464).
+- Gnomeregan is no longer in the Horde leveling route (Nogg's Rig Wars and
+  the run note in Thousand Needles): its Dungeons page has the pick-up and
+  hand-in guides, as for the Alliance.
+- When the guide asks you to grind to a level, a line under that step now
+  suggests a dungeon that fits your level right now, with its quests when it
+  has some for you, such as "Or run Wailing Caverns (17–24) with a group: 4
+  quests to pick up first." Of the dungeons with quests, it picks the one
+  whose quest givers are nearest. Click it to see that dungeon's quests in
+  the Dungeons tab. It is only a suggestion: the route stays as it is, and
+  turning off "Tell me when a dungeon opens up" hides it too.
+- A "reach level N" step counts the finished quests in your log that the guide
+  hands in before you need that level: "3,233 XP to go · your finished quests
+  give 7,600: hand them in first". When they cover the rest, the step reads
+  done and the guide moves on to the hand-ins; if you are still short after
+  them, the guide's later level steps hold you as before (#1431).
+- Resetting a group quest's row under Discovery > Group quests now forgets
+  your answer, so Group quests under Guide > Automation decides for it again.
+  Before, it marked the quest as skipped, and so did Undo after Reset page
+  for a quest you had not answered. The row's help now says that Group
+  quests answers until you choose.
+- The guide window's text no longer shifts slightly when you let go of the
+  window after dragging it.
+- Guide steps say "Elite: group advised" when a quest's work is at an object
+  among hostile elites, as Lookup's quest steps do (#1778). Such a step alone
+  doesn't make the guide a group guide in the guide menu.
+- When you finish a guide, the guide window now says how many quests in your
+  log carry on to later guides and how many aren't part of your route at all
+  (picked up outside the guides), each line opening its list. The guide's end
+  window lists the second kind too, under "Not part of your route", with each
+  quest's Abandon button a click away, so a full log no longer looks like
+  something broke. Nothing is abandoned unless you choose to.
+- The guide list keeps the guides you finished checked after a relog or an
+  update: opening it no longer shows them as started until you open each
+  one again. A guide finished before this version is checked again from the
+  end the save already records (thanks NerdyViking, #2140).
+- The guide window does less work when your quests move on: a layout reads
+  the banner's notice once, the parts that read the step (the action buttons,
+  the map pins, the quest log's room, party sync) share one reading of it per
+  moment instead of each building its own, the progress bar's count runs over
+  a few frames instead of all in the frame of a kill, and a While you're here
+  line that changes in place lays out only its own panel.
+- Settings: the preview on the Guide window page (and the guide window on
+  the Theme page) is now the guide window itself, drawn by the window's own
+  code with a sample step instead of a hand-made copy of it. It shows every
+  part the window has in your look, style and settings: the "+" that opens a
+  tab, the search button, the "Then:" line for the step's next person and the
+  XP pace line included, and it can't drift from the real window again.
+- Guiding Stars (in the options) now thanks the translators, each beside
+  the language they brought Polestar to, and the people whose idea shipped
+  though someone else built it, each with the pull request or issue it came
+  from: PRDesrochers (#293), aronjanosch (#954), CDVolvik (#1012) and
+  IgorMagals (#724).
+- In the reputation, class and Legacy guides, handing in a quest you carry
+  finished now holds its step, as it does in the leveling guides: 53 hand-ins
+  in 18 guides, such as Attack on Camp Narache and Fizsprocket's Notes in
+  Thunder Bluff Reputation, the deliveries and errands of the Cenarion Circle
+  and Brood of Nozdormu chains, and Heeding the Call in the Bear Form guide.
+  Before, these hand-ins were optional, so the guide moved on and the finished
+  quest stayed in your log. If you don't have the quest, its hand-in stays
+  hidden (thanks jaff).
+- Long heads-up buttons, including dungeon quest pick-ups, now wrap inside
+  the card instead of extending past its edge (thanks vile).
+- The cards over the guide window (class quests, dungeons and the other
+  heads-ups) can sit below the window or on a spot of their own (move it
+  with Move frames), and a compact style shows them on one line, the rest
+  on hover. Nothing changes until you pick one: they look and sit as
+  before.
+- The Hearth skin is an inn by the fire now: every Polestar window a walnut
+  board lit from above by an ember light, parchment text, copper hairlines
+  and an ember accent on buttons, switches, the lit goal and the progress
+  bar, all in Polestar's own art (no more of the game's red buttons, check
+  boxes and status bar). The guide window's tabs stand as planks on a lit
+  mantel band; menus, cards, toasts and the hub follow. Your own accent,
+  border and arrow colours still win.
+- The Hearthstone has two buttons, each with its own switch: "Hearthstone in
+  the button set" (with the quest item and target buttons, while the guide
+  says to hearth) and "Travel button under the arrow" (while the route's next
+  leg is your Hearthstone, a teleport or a portal). They now sit side by side
+  on the Buttons page, under Questing > Buttons and under Quality of Life >
+  Travel, each says which one it is, and turning one off leaves the other on.
+  Searching the settings for "hearth", "HS" or "hearthstone" finds both first.
+- The Buttons page's preview shows the travel button under the arrow too; point
+  at either switch and its own button lights up.
+- A quest that needs one you still carry is no longer shown as ready to take
+  when the guide never takes you to hand that one in: it says "Hand in <quest>
+  to <NPC> first" instead. If a step of the guide stops at the NPC who takes
+  it, the follow-up stays open as before.
+- Hillsbrad & Arathi (Horde): Silky Sutures says why Doctor Gregory Victor
+  sometimes offers or takes nothing (another player may be running his First
+  Aid quest Triage) and to wait a few minutes (thanks DoofusRoofus and
+  mattleong).
+- Hillsbrad Foothills (Horde, 22-25): Battle of Hillsbrad's smithy, Dangerous!
+  and Elixir of Agony now wait for the Tarren Mill visit at about 30, and
+  Valuable Vantages is left out (its western peak sits among level 31-32
+  yetis), so the first Hillsbrad visit no longer sends you at gnolls, smiths
+  and yetis two to five levels above you.
+- Wetlands & Hillsbrad Foothills (Alliance 30-40): the Mage Quarter stop no
+  longer asks for James Hyal once you have handed in They Call Him Smiling
+  Jim, since Connor Rivers stops offering it then. (thanks J)
+- Horde 30-40: you are no longer sent at camps two or more levels above you.
+  Tarren Mill's Dalaran crater, Infiltration and Tallow's ogres are still
+  offered on the 30 visit, but you keep them in your log and do them on the
+  38-39 visit, with all of Hammerfall's quests. Hillsbrad at 30 now has the
+  Battle of Hillsbrad's smithy, Dangerous!, Lydon's Mudsnout blossoms and
+  Masoj's three vials instead, and Helcular's Rod comes from the 30-32 yetis on
+  the way to the town hall.
+- Thousand Needles: Jandia's harpy quests and Dorn's Test of Endurance at
+  Freewind Post; on the Shimmering Flats the north comes first and the
+  silithid dig and the Gazers after the raceway's hand-ins. Taiga's Hand of
+  Iruxos is kept in your log for the 38 Desolace visit, and the Book of the
+  Ancients is left out (Lord Kragaru is 38).
+- Stranglethorn (Horde, 34-36): Sin'Dall waits in your log for the 40
+  Stranglethorn guide; where only the top of a camp is two over you (Lashtail
+  raptors, Bloodscalp Headhunters, Shadowmaw panthers, Mosh'Ogg ogres, the
+  Gazers, the Myrmidons, the Giant Buzzards) the step says which mobs to pull.
+- Desolace (Horde, 38): Ghost-o-plasm Round Up comes last on the visit, right
+  after Mannoroc Coven, with the spectres and the elites beside them named,
+  and Carved Centaur Totems warns about Khan Hratha and the Rock Worms (thanks
+  Phenyx). Dustwallow's Questioning Reethe comes on the second walk east, and
+  the flight to Shadowprey Village leaves from the flight master you are next
+  to (thanks HaruSoul).
+- Arathi (Horde): Ward Restocking is taken when you hand in Silky Sutures
+  (thanks Pringlesse and Phenyx), and Gol'dir's arrow points at his cage
+  (thanks jmk-glitch).
+- Hillsbrad and Alterac (Horde 30-40): Bracers of Binding and Dalaran Patrols
+  are now taken on the second Tarren Mill visit at 38, where they are done,
+  instead of riding in your quest log from 31.
+- Hillsbrad Foothills (Horde 30-40): Elixir of Agony is offered on the
+  opening Undercity stop when you carry a Lesser Troll's Blood Elixir, the
+  item it needs.
+- Hillsbrad Foothills (Horde 30-40) no longer moves your hearthstone to Tarren
+  Mill: it stays at Freewind Post, and the next guide's way back to Freewind
+  Post can go by Hearthstone.
+- Horde 40-53: the guides from the Riverglades to Un'Goro show the levels the
+  route brings you there at, now that the Riverglades come before Feralas, so
+  the guide menu suggests the right one and no longer calls a guide outgrown
+  while you are still in it.
+- Horde 50-60 guides: shorter trips and earlier hand-ins. The Un'Goro guide
+  flies from Kargath straight to the Undercity (no Tarren Mill landing for a
+  level 43 quest). Winterfall Activity goes to Salfa as the Eastern
+  Plaguelands guide comes out of Timbermaw Hold, three levels earlier.
+  The Winterspring guide no longer binds your Hearthstone at Everlook, and
+  after the Plaguelands loop you hearth to Orgrimmar instead of flying to the
+  Undercity and taking the zeppelin (Mages keep their Light's Hope bind).
+  Class training stops show only when a new rank is due, and Warriors to
+  Warlocks now train in Orgrimmar at 56 on the way through. The goal-less
+  dungeon step before the last grind to 60 is gone.
+- Horde 50-60: the arrow for the Thalassian Base Camp's surveyors, the
+  Moontouched Owlbeasts and the Toxic Horrors now leads to spots clear of the
+  elites nearby, and each step warns about them.
+- Horde 40-60: quests whose enemies stood two or more levels above you are
+  still picked up where the route passes their givers, and done on a later
+  visit that fits them. In Stranglethorn, Gan'zulah, the Wild Shore, the ghost
+  pirates, Mokk and the naga coast wait for the Grom'gol zeppelin stop at about
+  47 (thanks Sekyno); Northspring's harpies wait for the Feralas visit at 51
+  and Tanaris' Dunemaul Compound for the ride into Un'Goro. Kim'jael, Stealing
+  Knowledge and Betrayed move to the second Azshara guide, where their naga and
+  blood elves fit. In 50-60, Un'Goro's Frenzied Pterrordax wait for the pylon
+  loop, the Gorishi queen for the Silithus guide's crater loop, Terrordale and
+  Tirion's
+  hunts in the Eastern Plaguelands, Kirsta's Scarlets, Mulgris' grizzlies and
+  Nathanos' Rangers on the Silithus guide's Plaguelands ride, Umi's yeti horns
+  on the next Everlook stop and Winterfall Village on the last Winterspring
+  loop; Krom'Grul is offered from level 53 and The Rise of the Machines is left
+  out. Where only the top of a camp's level range is two over, the step says so
+  with a Careful tip instead of a top-up; the few short top-ups left come only
+  when you are under the level.
+- The Tanaris water-pouch step asks for the five pouches the quest needs
+  (thanks Zack), and Betrayed is taken from Ag'tor Bloodfist in Azshara, as on
+  Forever (thanks Rohkin and Kazu).
+- Badlands (Horde 30-40) no longer asks you to bind your hearthstone at
+  Kargath: no step ever hearthed back there.
+- Desolace (Horde 30-40): Centaur Bounty is taken on the second visit, right
+  before the Valley of Spears where its ears drop, instead of riding in your
+  quest log through Stranglethorn Vale.
+- Feralas & Tanaris (Horde 40-50): flown in to Gadgetzan, you hand in Tran'rek
+  and take the town's quests as you land, then ride north to the Mirage
+  Raceway, with no ride back into town afterwards.
+- Horde 29-58: six top-up grinds move to a camp at your level instead of mobs
+  two or more levels over you: the Screeching Harpies at Roguefeather Den,
+  Kolkar Village in Desolace, the Carrion Lurkers by the Scarlet camp and on
+  the way to the Writhing Haunt in the Western Plaguelands (the Diseased
+  Grizzlies are just the quest's eight now), the Ice Thistle Yetis in
+  Winterspring and the Dredge Crushers in Silithus. Each step says which mobs
+  there hit harder.
+- Hillsbrad Foothills (Horde 30-40): the Tarren Mill hand-in that opens the
+  last Battle of Hillsbrad now says it and Humbert's Sword are elite group
+  quests at Dun Garok.
+- Zephras Isle, Mulgore and Tirisfal Glades (Horde): the Strider Meat, Poison
+  Water, Darkhound, Duskbat and Vile Fin goals point at the camps at your level
+  instead of the higher mobs nearby; in Brill, Maggot Eye's poster is read
+  beside Executor Zygand.
+- Stranglethorn Vale (Horde 30-40): The Green Hills of Stranglethorn's
+  chapters and Goblin Sponsorship are no longer accepted at 35 and carried to
+  40: keep the pages you loot, and the next Stranglethorn visit takes and hands
+  in the chapters together.
+- The Horn of Xelthos (Rogues): C's payment is handed in at the Dead Drop with
+  nothing to accept first, and the last step says so, with how long players
+  waited for it to appear.
+- Polestar's own look is more polished. In the guide window, While you're
+  here is now a raised card with a hairline edge, and its lines sit one size
+  below the step's goals so the step stays in front. The goal the arrow
+  points at is lit with a soft wash of its bar's colour, the sections of a
+  step breathe on spacing instead of a hairline each, a lone tab shows its
+  whole title and tick boxes are lighter. Heads-up cards lead with their
+  title, with the level and class (or dungeon) under it in plain case
+  instead of capitals, and no coloured stripe down the edge; the level-up,
+  old ranks and update cards too. The While
+  you're here toast matches the other alerts: the night band, the glyph in a
+  ring, the distance beside its heading, and a long line wraps instead of
+  being cut. Windows keep a crisp edge over bright ground such as sky, snow
+  and sand, the rare button wears the rare alert's ember colour, and where
+  an item or a mount comes from stands out in its tooltip, its source in
+  Polestar's accent. Skins built on Polestar's look, Halo, Hearth and the
+  game's looks are unchanged.
+- The welcome a new character gets is now Install: a few short pages that set
+  Polestar up for how you play, each choice working the moment you make it,
+  with no reload. Questing (quest automation, grey quests, the guide at login
+  and the stat weights gear advice scores rewards with), Targeting (the
+  target button, which lists your step's mobs and NPCs so a click targets one,
+  shown with a preview; the list goes with the button and has no switch of its
+  own; Simple target button brings back the single square button and who it
+  targets; then its mark and its ping), Groups (group quests), Your route (the
+  route style and the route line) and Your look (Polestar's looks, the game's
+  and the skins, with a preview, and the colour scheme). "Install · Step 2 of
+  7" shows where you are, Skip install keeps everything as it is, and Enter,
+  Backspace and Escape work as well as the gamepad. A later character gets
+  only its own choice, its class's stat weights. Open it again with the
+  Install button in the settings window's header, About's Install, the
+  settings search ("install", "setup", "wizard") or `/polestar install`.
+- Install: every page starts right under its title, with no empty band.
+  Targeting shows the real target list centred in its box (the Polestar
+  mark, a row per name with its face, count and drop, the skull it marks
+  with) or the single button with its key, and says in one line what a
+  click and the key do; it follows every switch at once. Groups shows the
+  guide window's card for a group quest as your choice makes it, over
+  three roomy rows. Your route draws the whole walk from start to goal in
+  your route line's look (Line, Dots or Sparkles). Your look shows every
+  look as a picture card, the built-in ones and the concept looks apart,
+  under a large live preview. The window is no longer see-through, so
+  names over heads in the world stop showing through it.
+- Dragging a Polestar window (Install, the guide window, the settings and
+  guide menu, the route choice, the guide end and the other dialogs) now
+  follows the pointer from the first pixel, and a plain click never moves
+  it. The flight timer, the instance tracker, the party panel, the arrow,
+  the floating button, the rare alert and the quest buttons drag the same
+  way and stay exactly where you drop them, at any scale; a click on the
+  arrow or the floating button still does what it did.
+- The target list's rows are a little wider, so a name like "Rot Hide
+  Mongrel" fits beside its count.
+- The spell-rank warning and Upgrade button leave lower ranks alone when
+  a higher rank of the same spell is already on an action bar. After
+  learning a new rank, Upgrade replaces only the highest rank on the bars,
+  keeping the lower ranks in place. (thanks packet and shacklef00rd, #2104)
+- Journey: the line under a boat, zeppelin, tram or lift ("average wait 0:15 ·
+  ride 0:10") wraps onto a second line in a narrow window or a longer
+  language instead of being cut short.
+- Guide menu: with the gamepad interface, loading another guide while the
+  route still hands in finished quests before it says so in chat and loads the
+  guide, without opening a game dialog.
+- Legacy Challenges: the level 15-25 dungeons step keeps the game's whole
+  list, and tells the Alliance that the Ruins of Lordaeron's entrance is among
+  Horde guards beside the Undercity (go with a group) and that the Hall of
+  Thanes counts for Ragefire Chasm, and the Horde that Ragefire Chasm counts
+  for the Hall of Thanes.
+- Class guides never send you to fight more than a level above you: every step
+  that works a quest now waits on its own level (the quest's level less one,
+  the mobs' level where they are higher), so skipping a step that waits no
+  longer runs straight into the next one. Fire Hardened Mail (Alliance
+  Warrior) is now taken from Furen at 27 instead of 20, and its fangs,
+  chimaeras and Roogug in Razorfen Kraul wait for 28 (thanks Kapu). Quests
+  far above a chain's opening level wait at their giver the same way.
+- Halo, Hearth, WoW Forever, Blizzard and Classic: the settings window's
+  sidebar is as wide as in Polestar's own look, so the pages' names sit on
+  one line beside their counts, and the counts keep clear of the scroll bar.
+- A sidebar row with nothing in it (Favourites before you pick one) fades
+  its icon a step further, so it reads as empty in every look.
+- Menus are fully solid in Halo and Hearth. In WoW Forever and Blizzard the
+  menu art is drawn at the game's own strength over a solid ground.
+- Lanterns: lowering the window opacity fades the windows only, no longer
+  the cards and panels with them.
+- WoW Forever, Blizzard and Classic: the guide list's favourite star no
+  longer sits on a dark pill twice its size.
+- Easier to read: the selected guide's level range and tab in the guide
+  list, Vellum's muted text, accent and warning text, the class quest
+  card's note in Halo and its badge in Hearth.
+- The skin cards of WoW Forever, Blizzard and Classic keep the look's own
+  ground and a gold edge under the game's frame art.
+- Lookup and dungeon pick-up guides say "Elite: group advised" when the work
+  is at an object among hostile elites, as at Berard's Bookshelf in Pyrewood
+  Village for A Recipe For Death (#1778). Before, only an elite you had to
+  kill, or one dropping the item, got the warning.
+- Lookup no longer marks friendly NPCs (innkeepers, vendors, trainers, quest
+  givers, the goblin towns' bankers and trainers too) as out of reach by
+  their level: Enter on their row guides you there again. Only creatures you
+  fight are gated by level.
+- Dungeon pick-up and attunement guides: a quest added only because a
+  dungeon quest needs it says so under its accept ("Needed for “The New
+  Plague”."), in compact mode too, instead of in the step's folded tip. A
+  pick-up guide's first line says how many of its steps are such
+  prerequisites and about how long they take.
+- A quest you finish by using an item on a creature says Use that item in a
+  Lookup list, instead of Kill (thanks Nittepitte).
+- Lookup, Zones: picking a zone no longer says "No guide could be made for
+  this (nosource)". A zone now lists its flight masters and inns (the other
+  side's shown but not open), and its middle when none of them is open to
+  you, and Guide me takes you to the one quickest to reach, by flight, boat or
+  portal where that's faster (#1743). (thanks fekz)
+- The coordinates and zone range along the bottom of the world map stay clear
+  of the buttons in the map's bottom corners, such as the quest log button,
+  instead of sitting under them.
+- The Maraudon dungeon journal includes Rot and Regret, with its pick-up
+  and prerequisites from the quest data (thanks Piispa, #2430).
+- Junk and keep marks: two keys of your own, Mark as junk and Mark to keep
+  (Key Bindings, Polestar; unbound until you bind them), mark the item under
+  the cursor, and pressed again take that mark off. Ctrl+Alt-click still
+  cycles junk, keep and none; a new switch under the marks, Ctrl+Alt-click
+  cycles (on), turns the click off for players who only use the keys. A
+  marked item's tooltip names the key that clears its mark. (thanks Ramirez
+  and petllama, #2129)
+- The target button and the step key now mark what they target by default: a
+  skull on an enemy, a star on a friendly NPC. Switch it off under Settings >
+  Questing > Buttons > Targeting. In a group it still never takes another
+  player's icon, and in a raid it only marks when you lead or assist.
+- "Ping what they target" (still off by default) now pings a friendly NPC the
+  buttons target as well as an enemy.
+- A crafting, Cooking or First Aid guide asks once how to get its
+  materials: a card on the guide window says what the rest of the guide
+  takes and what Mix would gather and buy for your character, with Mix,
+  Gather, Buy and Later. Mix opens the Materials window (`/polestar
+  materials`, or the guide window's menu): every material of the ranges
+  ahead with what is still to get, what you hold toward it and why it is
+  gathered or bought; pick Gather or Buy for any of them, right-click to go
+  back to Mix's choice. It adds up what buying costs and sends the list to
+  Auctionator when it is installed. The default for new guides is under
+  Options > Guide > Professions.
+- The crafting, Cooking and First Aid guides buy or gather each material:
+  every skill range has an Auction House step for what it can buy there, and
+  its gather steps say what gathering each material takes (Herbalism, Mining
+  or Skinning at a skill, the mobs' levels), so Mix gathers what your
+  character can and buys the rest. Enchanting's dust and essences, bars a
+  miner smelts and gems kept while mining have steps of their own.
+- At the Auction House the shopping list opens beside the game's window: the
+  quest items to buy and, under them, what your profession guide buys there
+  (what is still to get after your bags, bank and mail, with its price once
+  you have searched it). Search on a row opens the item in the game's own
+  buy view with the count filled in; buying stays your click on Buy Now.
+- Profession guides that can gather or buy a material take one way for it:
+  Mix, the default, gathers what your level and professions allow and buys
+  the rest at the Auction House, and a Self-Found character gathers it all.
+  The counts take in your bank (as at your last visit), your mail and what
+  you bought that is on its way, and when all you still need waits there the
+  step sends you to the mailbox or the banker. Your other characters'
+  materials show under the line.
+- Mercy Falls on Deaf Ears (Zephras Isle) asks for five Al'Aketh Cultist's
+  Ears, as the game does, not ten.
+- The route line on the minimap and the world map starts at you and runs to
+  where the arrow points when you are far off the walk (more than 60 yards),
+  instead of starting back where you left it, so the line and the arrow agree
+  while you stray.
+- Polestar's marks and route line on the minimap move smoothly with the map
+  while you walk, turn or zoom, instead of jittering behind it at high frame
+  rates (thanks tbasten).
+- Route lines: each line style has its own Minimap size row, shown while that
+  style is drawn. With sparkles picked and Reduce motion on, the row now
+  changes the dots the minimap draws. The row also shows when it is changed,
+  and Reset page puts it back.
+- With Warn about missable quests on, the chat line says what to do: each
+  quest you would lose comes with its giver, how far away they are and its XP,
+  then "Decline to keep it, or click Accept to skip it." A breadcrumb that
+  only leads to the NPC you are talking to, or a quest worth no XP, no longer
+  stops the accept and gets no line (thanks doctor-house).
+- With Polestar's travel arrow, a flight followed by training or other work
+  in the same step now leads to its destination. Landing keeps that work active,
+  including the Druid visit to Turak in Horde Stranglethorn Vale
+  (thanks fekz, #1853).
+- Moonglade's flight path is learnt from Sindrayl (Alliance, south of the
+  lake) or Faustron (Horde, south-west of it). The guides no longer send you
+  to learn it in Nighthaven, and the map no longer marks Nighthaven's flight
+  masters as a flight path to learn: they fly Druids from their gossip and
+  teach none, so a Druid's pin is green and other classes get none. Nearby
+  services' "Flight master" no longer sends other classes to them either: in
+  Nighthaven it points at Sindrayl or Faustron. The Skyborne Druids' Bear Form
+  guide now points each side at its own flight master.
+- Mount Hyjal (Polestar Experimental, Alliance): the Blackthorne camps'
+  quests, whose camps hold level 60 elites, are a choice for a group, taken
+  together at the Summit; Careful tips name the zone's elites and rares
+  where the quests send you (the Fel Ash Slimes, the Death Wailers and
+  Spectral Frostwyrms, the Legion Hulks and Doomguards). The Western
+  Plaguelands guide learns Moonglade's flight path for the zone and leaves
+  you with a lighter quest log, and after Mount Hyjal the Silithus guide
+  picks you up at about 59.6 to finish the way to 60.
+- A Hearthstone bound at the Summit of Eternity's inn on Mount Hyjal now
+  counts: the arrow can send you back there with it, and the world map marks
+  the inn with the others.
+- Mulgore: the Galak centaurs and the Venture Co. Mine now come after northern
+  Mulgore and the Bloodhoof hand-ins, at about 11 instead of 9, on one loop
+  from Bloodhoof to Morin, the centaurs, the mine and back before Red Rocks.
+- On a Korean, Chinese or Russian client, a name the web data gave in another
+  language (a Korean NPC's name in Portuguese) is no longer taken into the
+  names pack: the name from the next source, or the English one, shows.
+- On a client in another language, the materials card lists the items in your
+  language, and the setup's group quest example names the quest in it too.
+- Another addon can now show Polestar's guide target itself, for example
+  Naowh Forever's Waypoint Pin with its Follow Polestar switch: a pin in the
+  world named after the step, at the stop the arrow is on (the flight master,
+  then the landing). While one does, Polestar's Blizzard waypoint steps
+  aside, and Options > Guide > Arrow & routes > "Let a following addon show
+  the way" hides the arrow too. For addon authors: `Polestar.Nav.API` minor 1
+  adds `Target`, `Follow`, `Unfollow` and `Dismiss` (docs/ARCHITECTURE.md,
+  "Nav API") (thanks neopterygii).
+- Alliance route: the Riverglades and Shen'dralas are now part of it, no
+  longer a side trip to choose. After Stranglethorn Vale you fly from
+  Thelsamar to Lakeshire and quest through the whole Riverglades (about 90
+  quests, levels 42-45, its port and Western Front at your level), train in
+  Stormwind and pick up the Badlands & Hinterlands guide from Thelsamar; after
+  it, Shen'dralas, then on into Feralas. Together they take the place of most
+  of the grinding between 40 and 50. A saved tab of the old experimental
+  Riverglades or Shen'dralas guide opens the route's guide for your level.
+- Coming from 0.3.x in the middle of the route, a guide that now offers quests
+  you already did in an earlier guide no longer starts you past its flights,
+  training and city stops: the Horde's Hillsbrad 30-40 put a player carrying
+  Dangerous! from the old Hillsbrad visit at Tarren Mill, skipping the
+  Crossroads, Orgrimmar's trainer and the Undercity.
+- Silverpine Forest (Horde): in Orgrimmar the guide hands Migi his lunch
+  (Favorite Food) before asking Thra for Rocks to Rests, which she offers only
+  after it.
+- Orgrimmar reputation guide: Betrayed starts with Ag'tor Bloodfist in
+  Valormok, as on Forever, no longer with a letter from Belgrom Rockmaul that
+  is not offered any more (#2390).
+- When another addon keeps the guide window or the arrow out of sight (some
+  UI addons show the guide's steps in their own quest tracker and route and
+  hide Polestar's), Polestar says so once, with a notice and a chat line.
+  `/polestar`, the key binding and the minimap button's Guide window no longer
+  turn that unseen window off, and the action buttons with it: they say how
+  to get it back. The arrow's commands do the same, and unlock mode and the
+  window's scale keep the window's place (#1805, thanks Yuikase).
+- The "you've outgrown this guide" notice now waits until you're 3 levels
+  past the guide, since most players run a little ahead.
+- An alert's or a tracker's own background colour, border colour and border
+  thickness now show from its first appearance after a login, and the flight
+  timer is tall enough for its title size from the start. The guide window's
+  tick boxes keep your Check size after a reload.
+- In a community guide pack, a training step now leads you to the nearest
+  trainer of your class you can reach, not to the town the step names. The
+  Protection Paladin pack trains in Dun Morogh and Ironforge, and the arrow
+  sent Human paladins in Elwynn Forest to the Dwarf trainers at every training
+  level. Polestar's own guides still train in each step's town.
+- A quest its giver offers only while you carry another one (Henchman Valik's
+  errand while you have Krusk's Infiltration) says so on its tooltip ("Needs:
+  Infiltration in your quest log"), and when that giver leaves it out because
+  you don't carry the other quest, the step says "Only with … in your quest
+  log" and moves on, then comes back once you take that quest. Pick-up guides
+  from Lookup know these quests too.
+- Pause (guide window menu, minimap button menu, a key binding or /polestar
+  pause): the arrow, guide window and its nudges step aside on the way to a
+  dungeon and inside, and Polestar resumes by itself when you leave alive.
+  Quest progress keeps following your log. /polestar resume ends it early.
+  Map pins and quest auto-accept can pause too, under Options, Guide, Window
+  (thanks Davidbergkvist).
+- The guide menu's Leveling list starts with "Other starting zones". Every
+  guide in Forever's new zones (the Riverglades, Shen'dralas, Mount Hyjal)
+  carries the gold Forever mark on its row and a "Forever" chip in its
+  details, not only the experimental ones. Shen'dralas is listed in your
+  faction's 40-50 levels, where the route plays it and at your side's levels,
+  instead of in a "Leveling 40-50" group of its own at the bottom.
+- Guide list, in WoW Forever, Blizzard and Classic: the tabs (Home, Browse,
+  Current, Recent) no longer run under the faction filter; they give up some
+  of their padding to stay clear of it.
+- A profile string now carries the guide window's own background opacity, the
+  skin's variant, and where you moved the transport alert, the While you're
+  here card, the heads-up card and the alert line.
+- After a profile switch or Reset all, While you're here suggestions follow
+  the new settings at once, and the step's tip opens or closes as the new
+  profile says.
+- The guide's progress bar no longer starts most of the way full on a new
+  character: steps further along whose quests are still above your level
+  count as not done until you have done them (69% at the first step of
+  Elwynn Forest on a fresh level 1, now 13%) (#2257, thanks Vesper, and thmastin, #2258).
+- Quest objects stand where players find them: Krom'zar's Banner in the
+  Barrens and the Filled Containment Coffers in the Undercity get a place on
+  the map, and the Magenta Cap Clusters outside Uldaman and the Box of
+  Assorted Parts in Westfall and the Barrens list every spot they appear at.
+- While you're here and the travel planner no longer read the whole quest
+  log twice a second to see whether a quest's timer runs: the answer is kept
+  until the quest log changes.
+- Level estimates along the guides count what Forever pays for a quest
+  handed in well above its level: half its experience from 8 levels over on,
+  however far over, where they had it drop to a tenth. Players' recorded
+  hand-ins show full experience up to 5 levels over, 80% at 6, 60% at 7 and
+  half from 8.
+- Quest experience in the guides now follows what Forever pays: about 860
+  quests that showed an older source's value, often a few points off, are
+  corrected, so the level estimates along the guides are closer.
+- The Grand Betrayal, The Broodmother and Prove Your Worth now show the
+  experience they really give on Forever, taken from players' recorded
+  hand-ins, so the level estimates along the guides are closer.
+- WoW Forever and Blizzard: the rare alert's close is the size of the cards'
+  close, no longer a size larger.
+- Rare alerts: a rare first seen before the game knows its name (one
+  Polestar's lookup data doesn't have yet, such as Bjorn in Dun Morogh) no
+  longer gets a Target button that tries to target "Unknown" or "Unknown
+  rare". The card takes the rare's name as soon as you see it again, Target
+  included, and later alerts and the rare button use that name (#2254,
+  thanks thmastin, #2255).
+- Drop chances measured from players' recordings are right again: they count
+  only the corpses you looted yourself, and a quest item only while its
+  quest still needs it. Large Candle from Kobold Miners showed about 1% and
+  Coyote Meat about 1%; the Codex, Lookup and kill estimates now use the real
+  chances.
+- The report description keeps its cursor visible and lets long text scroll
+  back to the first lines with the mouse wheel or scrollbar (thanks dogacaral).
+  Editing follows the caret with either cursor/text notification order,
+  including when a new line expands the text (thanks PRDesrochers).
+- Centaur reputation: the Valley of Bones chains of both clans are steps of
+  their own now, from Nerlokh's and Orgrul's first quests to Khan Jehn, with
+  the elite Corpsefeeders and Necrokhans flagged, and the Magram's Khan Jehn
+  is handed in to the risen khan at the ritual tent. The guide no longer says
+  the choice quests leave the other clan alone: every clan quest costs the
+  other clan five times what it pays.
+- Riverglades (Alliance): the guide buys the holy candles for Keeping the
+  Light On from Marla Bell, the reagent vendor beside the cathedral, instead
+  of sending you to collect them.
+- Horde: the Riverglades are now part of your leveling route. After
+  Stranglethorn Vale & Swamp of Sorrows (about level 43) the route flies you
+  from Stonard to Kargath and rides down through Twilight's Shroud into the
+  zone: Rog'mar, Sunnyglade, Bolder'ok, Powderfuse Port and Da'grosh's camp,
+  about 70 quests to level 45, then on to Feralas & Tanaris from Kargath as
+  before. You arrive with your riding training done, the zone's pirates and
+  Twilight camps are at your level instead of above it, and the extra quests
+  cut the grinding the later guides needed. The zone's errands now ride along
+  with the route: Commander Aggro'gosh's report is picked up on your last
+  Grom'gol stop, and Tan'jani's and Friz's errands are handed in at Camp
+  Mojache and Steamwheedle Port. The Badlands no longer offer the zone as a
+  choice; a guide tab you had open on the experimental Riverglades guide
+  opens the route's Riverglades guide.
+- Riverglades (Horde): Clugfist in Bolder'ok gives Might Makes Right only
+  after Land of Giants, so the guide now does all of Sunnyglade first
+  (Tran'gul's and Clubtoe's quests and Chogg'Zac, an elite with a Careful
+  tip), takes Land of Giants from Tran'gul in Rog'mar, then goes to
+  Bolder'ok. Before, Clugfist refused his quests and everything after them,
+  up to Da'grosh's camp, stayed out of reach. The Bloodmaster's Ring's last
+  two bouts now wait for Gobam's errands, which Jezap asks for first.
+- A Hearthstone bound at one of the Riverglades' inns (Rog'mar, Farholde
+  Keep, Powderfuse Port) now counts: the arrow can send you home with it,
+  and the world map marks those inns with the others.
+- The Riverglades guides cover the whole zone, one for each side: the
+  Alliance's has Curly's rescue, Brother Lowley's errands, the training
+  grounds north of Rog'mar, the pirates' second wave and Admiral Lamora,
+  Dunston Willis in Bolder'ok, Gelinda Coppergleam's Cinderscale hollow and
+  the Western Front with Marshal Ryan; the Horde's has Fuzzle's escort,
+  Jom-jom, Klunk, the Bloodmaster's Ring (optional), the pirates' second
+  wave, Gelinda's hollow and Da'grosh's camp below Twilight's Shroud. Elites
+  stay behind a group choice, and the tips warn of the elites that roam the
+  zone. No class trainer stands in the Riverglades: the Alliance route flies
+  to Stormwind to train before the Badlands.
+- Gear recommendations now consider one-handed axes once your rogue learns the
+  weapon skill (thanks ienear).
+- Choose your path has a new look, with balanced cards. Each zone shows its
+  map with its name, one line of levels, travel time and quests, its chips
+  (Recommended, Experimental, and New in Forever for a zone whose quests are
+  mostly Forever's own), one short sentence, three pros and one con, and the
+  button at the same height on both cards. The header says where the routes
+  meet again, or which route brings you back. At a large UI scale the window
+  shrinks to fit the screen.
+- The guide does less work at each step: the route planner works out once
+  which cave or building passage each boat dock and portal stands in, instead
+  of on every plan; a new plan of the same shape (the pieces of a long walk
+  split at its chokepoints) repaints the journey's steps without laying the
+  whole guide window out again; the XP line no longer lays the window out on
+  every update; and your character's saved state is checked once instead of
+  on every read.
+- Searing Gorge (Alliance 48): the step for Fiery Menace! calls the spiders by
+  their name in the game, Searing Lava Spiders (thanks Pysch_MC).
+- Darkshore and Ashenvale (Alliance): the tips about Sentinel Selarin (Trek to
+  Ashenvale), who is beside Terenthis only for a few minutes at a time, add
+  that changing layer can also find her.
+- Polestar makes less garbage as you play: the Dungeons hub works out a
+  page's plans once instead of on every tab, and the route planner keeps its
+  working tables from one route to the next. New `/polestar memory` shows
+  each Polestar addon's memory before and after a full garbage collection,
+  for a report. Thanks to Fitz for the report.
+- Ask the settings a question. Type "how do I hide the arrow?", "where is the
+  arrow size" or "can I turn off sounds" in the settings search and the
+  setting you mean comes first: question words in English and in every
+  language Polestar is translated into are understood, and a colour, size or
+  switch on a row is listed by its own name. The box now says "Ask or
+  search", and /polestar ask (or /ps ask) followed by your question opens the
+  settings with it already searched.
+- Every Look page opens on Essentials: the few settings most players
+  change, with presets drawn as picture cards (Standard, Compact,
+  Transparent and Large text for the guide window; Polestar, Large, Subtle
+  and Colour per step for the map pins; and so on). Pick one and the page
+  shows it at once. "More" links take you to every setting of a section,
+  and the window remembers the tab you were on for each page.
+- A skin from another addon shows its own name on its card; the addon it
+  comes from is in the card's tooltip.
+- The Guide, Map, Questing, Discovery and Quality of Life pages are laid out
+  again, with fewer small sections. A feature's on/off switch sits in its
+  section's header, and related settings share a row. The guide window's
+  combat, dungeon and button settings are now one "Show and hide" section.
+  Boat times, map clicks and nearby services are under "Getting around".
+  Map's Zones tab is now part of "Rares, travel & zones". The Dungeon Journal
+  and Characters switches moved to Discovery's Lookup tab. Map's "Trail dots
+  along the travel route" shows while route lines are off, when the dots are
+  drawn, instead of sitting greyed out. Every setting keeps its value.
+- Smoother settings window: the pointer on a card, a row or a part of the
+  preview only lights it, at once, with nothing redrawn behind it (the accent
+  rows and the preview's parts were slow to light up). Moving from one row
+  or card to the next keeps the preview's highlights on instead of blinking,
+  and the Install window's look preview no longer flashes back to your look
+  between two cards. A click on a switch, a choice or a slider now only
+  updates what shows (pages you are not on catch up when you open them),
+  Reset page, its Undo and switching profiles take a moment instead of
+  seconds, Cancel in the colour picker no longer redraws everything twice,
+  and searching the settings is quicker. Thanks to Fitz for the report.
+- On a translated client, three settings read as a talent tree's name: the
+  sparkle trail's subtlety (the Rogue's Subtlety tree), and the text shadow
+  and the window shadow's strength on the Theme page (the Priest's Shadow
+  tree). They have labels of their own now: Sparkle subtlety, Text shadow
+  and Shadow strength.
+- Smoother settings: a slider or the colour wheel dragged repaints only what
+  shows and changed, once a frame, and lays the window out once when you let
+  go, so the Background, Opacity and colour sliders follow the pointer
+  without stutter. A click on the Theme page redraws less too: what is out of
+  sight (other pages, closed windows) repaints when it next shows. Thanks to
+  Fitz for the report.
+- Polestar holds less memory while you play: the settings window, its pages
+  and previews, Move frames and the profile strings load the first time you
+  open the settings, and the Skin API's checks only when another addon
+  brings a skin.
+- The previews on every Look tab now show just what the tab sets, at its
+  real size, centred across the top of the page and only as tall as it
+  needs, on the settings window's own ground: the arrow on its way, closing
+  in, arrived and in combat; the action buttons as you laid them out, out
+  of combat and in combat; the floating and minimap buttons; the guide
+  window; each alert and each tracker alone. Tabs that set several things
+  pick the one to show from a dropdown. The backdrop picker and the
+  "Preview" label are gone.
+- The Map pins page shows a sharp piece of the world map and the minimap
+  side by side, with your pins on both; its Icons tab puts the icon marks
+  on the same map. Route lines shows a route through the Barrens the same
+  way: a walk, a flight and a boat, the rides' colours named under the map.
+- The Theme page shows the three things it dresses side by side: the guide
+  window, the heads-up card and a rare alert. On a narrow window it shows
+  them smaller and says by how much; its Names tab shows every kind of name
+  in its colour.
+- Each alert's tab has a Play button beside the alert to see it come in
+  and hear its sound; a tracker that hides or fades in a fight has "In a
+  fight" there instead.
+- Point at a setting and the parts of the preview it changes light up. On
+  the Theme page, the settings that dress the settings window itself (its
+  sidebar, border, header band, haze and rim) light those parts too, and
+  the accent lights everything drawn in it: tabs, progress bars, buttons,
+  the cards' stripes and the settings window's own switches, sliders and
+  chips.
+- The guide window's preview shows Up next only while it is turned on.
+- Profiles show as picture cards, each drawn in that profile's own look (its
+  skin and colours, its arrow, its map pin). Click one to see who uses it and
+  how many settings it changes before you switch; Use switches. Making and
+  pasting profile strings has its own Share tab, where you pick which
+  profile to share (thanks mcclaskiem, #1069).
+- Reset page now resets every setting on the page, also those whose row is
+  hidden at the moment: the trail dots while route lines are on, or Group
+  quests while none of your character's guides has one. They stayed as they
+  were, though the dialog says every setting goes back.
+- Typing in the settings window's search box opens a list right under it
+  with the best matching settings as you type: each one's name, with the
+  words you typed picked out, over the page and tab it is on. Click one, or
+  pick it with the Up and Down keys and Enter, and its page opens with the
+  setting scrolled into view and lit; the page you were on stays until you
+  pick. Typing a page, tab or section name offers it at the top ("Go to page:
+  Arrow"), and a page name followed by more words looks on that page alone
+  ("arrow size"). The last row, or Enter with nothing picked, opens the full
+  results page; when nothing matches, the nearest settings are offered
+  instead. Escape, Tab or a click elsewhere closes the list, and it works in
+  every look and with a gamepad.
+- Settings search: when a question names a setting several pages share, such
+  as Text size, the one for all of Polestar on the Theme page comes first,
+  also on a translated client.
+- Settings window: the sidebar's rows no longer lie over its scroll bar, so
+  the bar can be dragged, and in WoW Forever, Blizzard and Classic its arrow
+  buttons take clicks. While the list scrolls the rows end where the bar
+  starts; their counts and dots keep their places.
+- The settings window's switches are redrawn: a slightly larger, smooth
+  capsule that stays sharp at every UI scale, a light knob with a soft
+  shadow on the accent when on, a darker well with a fine edge when off, and
+  a grey switch (not a muddy accent) when another setting turns it off. They
+  lighten under the cursor, the knob stretches while held, a ring shows the
+  gamepad's focus, and the knob and colours move together; reduced motion
+  turns that off. The game's own looks keep their check box.
+- Undo after Reset page brings back your own settings on a page with presets.
+  Settings that matched no preset came back as the first preset's. On Guide,
+  it also brings back a pause that the reset ended by showing the guide
+  window.
+- Move frames keeps a way back: Revert puts every frame back where it stood
+  when you unlocked, Exit (or Escape) asks whether to keep or discard what
+  moved, and Save and exit keeps it. A fight pauses the mode and brings it
+  back afterwards, your moves kept.
+- Settings that place something on screen (the guide window, the arrow,
+  the floating button, the quest buttons, the flight timer, the instance
+  tracker, the party panel and the alerts) have a Move button: the settings
+  step aside, Move frames opens with that frame picked and pulsing, and the
+  settings come back where you were when you are done.
+- In Move frames a right-click on a box opens a small menu (its settings,
+  back to its default place on a second click, hide the box) instead of
+  resetting it at once; Shift-right-click hides a box until you exit, so it
+  can't be moved by mistake.
+- Resetting a setting can be undone: after a right-click reset, a
+  section's Reset or Reset page, the settings window's footer offers Undo
+  for ten seconds and puts everything back as it was.
+- A What's new note about a setting takes you to it: click the note and
+  the settings open on that setting, highlighted.
+- The rare alert's sound list lets you hear each sound before you pick it:
+  click its speaker, or rest the pointer on it a moment.
+- The settings window can get out of the way without closing: hold the eye
+  in its header to see through it, or fold it to its header and unfold it
+  where you left off. Shift and the mouse wheel anywhere on the window
+  change its scale.
+- In Move frames you can type where the selected frame goes: its X and Y
+  from the screen's centre show under the bar, ready to change.
+- Dragging a slider near its default, zero or 100% lands on it, so the
+  usual value is easy to get back to.
+- The settings window scrolls smoothly (no jumps; Reduce motion keeps it
+  instant), and a small arrow at the foot of its sidebar takes you to the
+  pages further down.
+- Move frames' bar lists every mouse and key control under its (i), fades
+  away while you hold Shift so you can reach a frame under it, and the first
+  time explains how it works.
+- Long lists (a profile menu with many profiles, a long dropdown) scroll
+  and have a filter box: type to narrow them, Enter picks the first match.
+- Colour rows keep favourites: right-click one of the recent colours to
+  keep it, and after a change the colour you had before waits by the
+  swatch, one click away.
+- The first time you change a setting that has more options behind a gear,
+  the gear points itself out once.
+- Dialogs that change nothing for good take Enter. Reset all settings says
+  whose profile it resets, and when the whole account (or a class) uses that
+  profile it asks you to type RESET first.
+- In Move frames the mouse wheel over boxes on top of each other brings the
+  one underneath forward.
+- A profile can have its own key: on the Profiles page, Set a key and press
+  the key (or gamepad button) that switches to that profile, out of combat.
+- A changed setting shows a small reset arrow by its name: click it to put
+  that one setting back to its default (the tooltip says what that is), with
+  Undo in the footer.
+- A new settings window: bigger, resizable from its corner, with its scale
+  in the header and the pages in groups (Guiding, Look, Setup, About), a
+  live preview of the real element pinned over each Look page, a "Reset
+  section" button, "New" badges on new settings, typed values on sliders,
+  colours with hex and opacity, and a search that understands hint words
+  ("bigger pins") and jumps to the setting.
+- Each Look page's preview is drawn over the zone you stand in (from your
+  own game's map art), the night sky or a plain ground: the chip at its top
+  right switches them all. A preview too big for its room shows whole,
+  smaller, and says so. Click a part of it to find its setting.
+- Quick settings in the guide window's menu: the window's lock and
+  opacity, the arrow, auto-accept, auto turn-in and the route lines, without
+  opening the settings. Right-click the Polestar button in the game menu
+  (Esc) to open the settings.
+- Make Polestar yours: eight Look pages (Theme, Guide window, Arrow, Map
+  pins, Route lines, Buttons, Alerts & toasts, Trackers) let you change the
+  size, colours, opacity, fonts and outline, backing and borders, spacing,
+  visibility and animations of nearly everything Polestar draws.
+- Bigger numbered map pins: the numbered pins for the steps ahead have
+  their own size, number size and colour, pin colour and fading, and every
+  Polestar mark on the world map has an icon size. (thanks Silverina)
+- Profiles: named sets of settings for the account, a class or one
+  character, with copy, rename and a string to share your setup (or only
+  its look). Your current settings become the profile "Default".
+- Move frames: `/polestar unlock` (or Move frames in the settings) shows
+  every Polestar frame with a grid and snapping; drag, nudge with the arrow
+  keys, right-click to reset one.
+- The route line style window is now the Route lines settings page.
+- Horde: Shen'dralas is now part of your leveling route, right after
+  Feralas & Tanaris: from Orgrimmar you fly to Shadowprey Village, ride into
+  the zone through the Valley of Bones for Mordent Evenshade's pylons, the
+  temple and the Forlorn Gardens, then fly back to Orgrimmar from Shadowprey
+  for the next Feralas guide. At about level 46 nothing there is above you.
+- Shen'dralas: the pylon repairs now say how they're done. Kill a Decrepit
+  Pylon Protector beside the pylon and use Repair and Recharge Pylon on it.
+  The step no longer waits for a Pile of Pylon Parts in your bags.
+- On a route that runs through Shen'dralas, the end of a guide lists "Not part
+  of your route" again. Skip grey quests also leaves out grey quests that
+  later guides don't need. Shen'dralas hands each faction on to its own
+  Feralas, and Polestar had taken the other faction's Feralas, which your
+  character never loads, for a guide that wasn't loaded.
+- Show in quest log: right-click a quest's line in the guide window, or a
+  While you're here line, and pick Show in quest log to open the game's quest
+  log at that quest. In combat it opens when the fight ends.
+- Guide list and settings window, in Halo, Hearth, Umbra and Lanterns: a
+  sidebar row with nothing in it (an empty Favourites) is easier to read; it
+  recedes in the muted text colour, no longer faded on top of that.
+- Silverpine Forest (Horde): Ambermill Investigations now comes on the ride
+  through Silverpine at 22, on the roads around Ambermill you already walk,
+  instead of at 14 among the Dalaran Mages, their Serpents and the level 17-18
+  Conjurors.
+- Skins from other addons: a skin or colour scheme another addon brings
+  shows under Settings > Look > Theme beside Polestar's own, with a preview
+  card and the addon's name, and a skin made in several versions shows a
+  card for each under its own. A skin addon that loads on demand costs
+  nothing until you pick one of its skins. If a skin you chose can't be
+  added or runs into an error, Polestar's own look stands in, your choice is
+  kept, and one chat line names the addon so you can tell its author.
+- The Blizzard skin is now the game's own damage meter, so it no longer
+  looks like WoW Forever in grey: the guide window wears the meter's window
+  (black under a grey light falling from the top, its corners rounded), the
+  meter's flat charcoal header over its tabs and navigator with the header's
+  buttons as their glyphs alone, grey hairlines between its parts, the
+  active tab and the current goal as the meter's flat grey selected row, its
+  accent the meter's light grey, gold only for the titles and the meter's
+  gold bar for the progress (square ends, its percent in clear white); a
+  tab's close and a heads-up card's close are the plain glyph too. Cards
+  and heads-ups wear the alert toasts' frame, and the game's red buttons
+  are pressed and greyed as the game draws them. In every game look a tab's
+  guide title and level range end 6 clear of its close, and WoW Forever's
+  and Classic's red close is one size.
+- Settings > Look > Theme: each skin's card is a small guide window and
+  the arrow drawn in that skin, its variants' cards each in their own, and
+  each colour scheme's card the window in that scheme, whichever skin you
+  use, so you see a look before you pick it.
+- The Classic skin is now the vanilla UI, composed the way the game composes
+  it: the settings window and dialogs wear the dialog box with its header
+  plate and the options list's framed sidebar; the guide window is a chat
+  frame (its tabs cut from the chat tab, the tooltip tile in the window
+  colour under its rim, the XP bar's purple progress in the cast bar's
+  frame); menus and toasts are the game's tooltip; sliders, check boxes
+  (lit under the cursor), dropdowns, input boxes and the quest log's gold
+  and silver row highlights are the vanilla files. Every border is drawn
+  from the game's own edge art, so the previews show it and nothing sits
+  between a window and its contents. A guide tab's red close button shows at
+  full strength, as the game draws it, rather than faded.
+- The WoW Forever, Blizzard and Classic skins each draw their own waypoint
+  arrow and map pins, in place of Polestar's gold dart and medallions, at the
+  same size: WoW Forever its quest arrow and the campaign quest's shield,
+  Classic the world map's silver arrow and the minimap's dark disc, Blizzard
+  a clean light grey arrow in the damage meter's greys and the quest marker.
+  The arrow keeps its own colours until you are close, then takes the arrival
+  colour as before; an arrow colour you picked still applies.
+- The WoW Forever, Blizzard, Classic and Hearth skins now live in their own
+  folder, Polestar_Looks, loaded the first time you pick one of them. On the
+  default look Polestar loads none of it, so it takes less memory at login.
+  Install the new folder with the others: a release zip carries it, and
+  Polestar names it at login when it is missing.
+- Five more skins under Settings > Theme, each a small addon of its own in
+  the download that loads only when you pick it. Hairline (the lightest
+  touch: frames of single hairlines, outlined buttons, light condensed type
+  with room round it, an open chevron arrow, square map pins), Umbra (dark
+  mode: charcoal windows in a soft vignette with a steel glow on their
+  edges and a deep shadow, on Polestar's frames or on WoW Forever, Blizzard
+  or Classic with their art dimmed), Waymark (the land you're levelling in:
+  dark chart paper with a compass rose and a dashed route, the continent's
+  own loading screen behind the header, a compass-needle arrow), Lanterns
+  (ten two-colour moods: rounded windows, pill tabs and buttons, two soft
+  lights in each window) and Sheen (glass and gloss: bevelled panes, a
+  gloss on every button and tab, your class colour running into the
+  accent).
+- WoW Forever, Blizzard and Classic: the close button on the guide window's
+  banner (a closed tab's Reopen, the update line) is the size of the card's
+  above the window, no longer larger than anything round it.
+- WoW Forever, Blizzard and Classic: the guide window no longer gets a
+  "Polestar" title bar along its top after a login or /reload. The bar lay
+  over the bottom row of the card above the window (Later and Turn these off,
+  Upgrade on the action bars card, Got it on the update card), hiding those
+  buttons and taking their clicks (thanks Emil).
+- New skins under Settings > Theme, each a small addon of its own in the
+  download that loads only when you pick it: Vellum (a page of the quest
+  log: dark ink on parchment, a sealing-wax red), Lumen (head-up: dark glass,
+  a cyan line and lit corner ticks over the world), Beacon (high contrast:
+  black, white and yellow, bigger type, arrow and pins) and Aurora (the
+  northern lights: teal and violet light across the top of the guide
+  window, glowing edges, a deep night).
+- Switching Skip grey quests on or off moves the guide at once: a grey
+  quest's step no longer stays on screen until the next quest update.
+- Dungeons: the Scarlet Monastery's page and pick-up guide now list Rituals of
+  Power, the Mage quest whose book lies inside the monastery.
+- Every look: menus, dropdown lists, a setting's cog, Quick settings and
+  Polestar's tooltips are solid, so the text under them no longer shows
+  through (it did in WoW Forever, Blizzard, Classic, Lumen, Hairline,
+  Lanterns and Sheen). Your own panel opacity still applies to the panels
+  inside windows.
+- With Shortest Path Forever 1.34.0 or later installed, "Hand guiding to
+  Shortest Path Forever" (Options, Integrations) shows and works again, and
+  Polestar's arrow steps aside again while a journey you started in Shortest
+  Path Forever runs, so the two no longer guide at once (thanks petllama,
+  #1988).
+- With Shortest Path Forever installed, a Shift- or Alt-click on the map that
+  it plans a journey for is its journey alone: Polestar's arrow no longer
+  moves to the clicked spot too, and once that journey ends it points at the
+  guide's target again.
+- Handing guiding to Shortest Path Forever: when a journey you started there
+  (or another addon's) replaced Polestar's target, the target goes back to it
+  once that journey ends, so something always guides you.
+- With "Blizzard waypoint" on, Polestar no longer clears the game's map pin
+  when it steps aside for Shortest Path Forever, which had stopped its
+  guidance at once; and a map pin you or another addon set over Polestar's is
+  never cleared with Polestar's target.
+- Opening the step browser keeps the guide window's current height, with
+  the list scrolling inside it, instead of resizing the window to fit the
+  guide's steps. (thanks TTik3r and shacklef00rd, #2112)
+- The step browser no longer jumps from one number to a much later one
+  without a word: steps that keep their number but don't apply to you now (a
+  catch-up for quests you already handed in) share one muted card, such as
+  "10–20 · Skipped for you", that says why. Hovering it names the steps.
+  (thanks petllama, #1940)
+- On a translated client, a step title no longer puts an object's name where
+  its words only describe a kind of thing: "Dark Iron dwarves: kill these as
+  you meet them" read "Черное Железо dwarves" in Russian. An object's name in
+  a title shows the game's name only where it stands alone ("Trade District")
+  or the step's own goals name that object.
+- The guide window, the arrow's map pins and the action buttons build the
+  step they show with less work: each goal's progress is read once per
+  build instead of three or four times.
+- Stonetalon Mountains (Horde): Gerenzo Wrenchwhistle (27) is now taken from
+  Ziz Fizziks on the way back down from Sun Rock, about a level later than
+  before.
+- Finished quests no open guide hands in any more (taken off the route, left
+  in a guide you jumped past, or from before an update re-ordered the zones)
+  no longer sit in your log unnoticed: Make room in your quest log shows how
+  many you carry, and its list gives each with who takes it in and where, a
+  Guide me that leads you to them, nearest first, and an Abandon button on the
+  grey ones (thanks jaff).
+- When you outlevel a guide, the suggested jump is the next guide instead of
+  the level-best one while the guides between still hand in finished quests
+  you carry, and the guide menu asks once before loading another guide over
+  yours while your route still has hand-ins before it.
+- Quests the route takes are handed in where it passes their NPC instead of
+  being left finished in the log: Of Lost Honor, Hinott's Assistance (Rogues),
+  the Ashenvale hunts (Sharptalon's Claw, Ursangous's Paw, Shadumbra's Head),
+  The Admiral's Orders, Burning Shadows and Attack on Camp Narache. Fiery
+  Blaze Enchantments, a rare drop, is optional, and Velinde Starsong is no
+  longer taken in Ashenvale (thanks jaff).
+- Finished quests no route ahead hands in get one row in the guide window's
+  "Still to do" list ("2 finished quests to hand in elsewhere (900 XP)"); a
+  click lists who takes each in, with a guide there. When you have outlevelled
+  a guide, its banner says how many finished quests it still hands in before
+  the guide it suggests, and the jump asks once before leaving them (thanks
+  jaff).
+- While you're here also offers the hand-in of a finished quest no step ahead
+  hands in when you pass its NPC.
+- Stranglethorn Vale (Horde 30-40): the Cozzle's Footlocker step waits until
+  Goblin Sponsorship (Revilgaz's footlocker part) is in your quest log.
+  Without it you were sent to kill Foreman Cozzle for a key he only drops
+  while you are on that quest (#1893, thanks mylons).
+- Stranglethorn Vale (Alliance 40): the Bloodsail camp and the Wild Shore
+  steps warn that the pirates there are level 40-43 and how to pull them.
+- Stranglethorn Vale (Alliance 40): a Human under level 40 takes the Booty Bay
+  boat from Ratchet like everyone else instead of being sent to Darkshire from
+  Dustwallow Marsh; the way to the boat is one step for every race, and
+  everyone learns Ratchet's flight path at the dock.
+- Stranglethorn Vale (Horde): the step that hands Witch Doctor Unbagwa his
+  fangs now warns that three waves of gorillas come back to back, then Mokk the
+  Savage, and that a friend makes it easy (thanks Ice).
+- Stranglethorn Vale (Alliance, the level-48 Booty Bay stop): Witch Doctor
+  Unbagwa's ritual now warns that three waves of gorillas come back to back
+  before Mokk the Savage, to start at full health and mana and that a friend
+  makes it easy (thanks Ice).
+- On a client in another language than English, the arrow tells a city's
+  floors apart by the subzone the game names, as it already did in English:
+  in the Undercity's Apothecarium the walk to the bat handler now leaves up
+  the ramp instead of pointing at the wall from the floor above (thanks
+  Reaperwest, #2244).
+- Tanaris (Alliance 46): the Dunemaul Compound grind step says why it goes to 47
+  (the Thistleshrub Valley's level 48-50 mobs and level-50 quests come next), and
+  the grind is on the Dunemaul Ogres (45-46) at the compound's south end instead
+  of the Brutes (thanks Bennistrov and Visur).
+- The target button becomes a list of the step's mobs (or, on a step with no
+  mob, the NPCs it sends you to), each with its portrait, what it drops for
+  the step and the goal's count (3/8): click a name to target that one, with
+  the target button's mark and ping. The crosshair behind a portrait turns
+  green, and the row a faint green, while one is close enough to target. The
+  list goes with the target button and has no switch of its own: if you have
+  the target button on, you get the list; if it is off, both stay off until
+  you turn it on, on the Install's Targeting page or under Settings >
+  Questing > Buttons > Targeting. The list stands beside the target button,
+  or under it when the buttons line up in a row, and takes the Buttons page's
+  border, background, hover, opacity and skin. A small Polestar mark in the
+  button's place moves the buttons; a left-click on it folds the list to one
+  row showing the one that is close, and a right-click opens the settings;
+  the target button's key binding targets the first name in the list that is
+  close (in Quick Keybind Mode, hover the mark to bind it). Settings >
+  Questing > Buttons > Targeting sets how many names it shows (1-8). To keep
+  the single button that moves to the next name with each click, as before,
+  turn on Simple target button there. (#1181, thanks petllama, #1704)
+- Mulgore (Tauren Warriors and Shamans): the walk from the Crossroads to
+  Orgrimmar at the end of the guide now takes Veteran Uzzek and Path of Defense
+  (Defensive Stance's quest), or Kranal Fiss's and Telf Joolam's Call of Fire
+  steps and the Reagent Pouch, on the way. The Barrens guide no longer sends
+  you back into Durotar for them at about 16.
+- Teldrassil: the Grells come after the level 1 beasts around Aldrassil,
+  Rageclaw gets a step of his own after the barrow's relics, Witchmother Arysa
+  comes after Lady Sathrah, Ursal the Mauler after Lake Al'Ameth (both level
+  12, now met at about 11), and the walk to the Oracle Glade warns about
+  Xethorr the Wicked, a level 12 elite.
+- Terror of the Desert Skies (Hemet Nesingwary, Stranglethorn Vale) is open
+  to every class once you hand him the Primitive Drawing from the Badlands,
+  as players found; the new quest data had it as a Hunter quest without the
+  drawing, which the level-up heads-up would have announced at 26.
+- Settings > Look > Theme: each look's card shows a real miniature of it
+  again (the guide window in that look and your colours: its frame, header,
+  a step and an accent button), where in game the cards showed only empty
+  frames. The cards share the width of the page, three or four a line, with
+  the looks from skin addons in a group of their own; the one you use has an
+  accent edge and the one under the pointer lights. Install's look page
+  draws the same miniatures.
+- Settings > Look > Theme: the guide window, heads-up card and rare alert
+  at the top sit on one framed stage, centred on one line with even spaces
+  and their names on one line under them; a narrow window puts the guide
+  window on a row of its own instead of shrinking everything.
+- Settings > Look > Theme > Text: Open Sans and Fira Sans no longer show
+  doubled in the Font and Heading font lists.
+- The settings window and the guide menu are opaque, so the game's frames
+  behind them no longer show through faintly.
+- Timed quests: when following the guide would get you to a timed quest's
+  hand-in after its timer runs out, but going there now still makes it, the
+  arrow leads you to the hand-in first and the While-you're-here panel says
+  why ("go now, the route gets there too late"). Right-click the row to keep
+  to the guide's order instead.
+- A timed quest's off-route line names the right place for its turn-in. An
+  NPC in a city was also listed on its zone's map and on a neighbouring
+  zone's, and the line could name one of those instead (Apothecary Zamah in
+  Thunder Bluff read Desolace).
+- Tirisfal Glades: the Cult of the Damned's farm is now cleared on the way
+  back west from the Balnir Farmstead, with its experience, instead of on the
+  way out.
+- Tirisfal Glades: Maggot Eye (11) is no longer hunted on Brill's north loop
+  at 7-8: the poster is read on the last Brill stop after the Balnir Farmstead
+  and Garren's Haunt is visited on the walk west to Leonid.
+- The Paladin's Tome of Divinity and the Mage's Gathering Materials lead to
+  the Auction House for their Linen Cloth instead of to Lisan Pierce in
+  Stormwind, the Dwarf's tip no longer names Kogan Forgestone as a dropper,
+  and Runecloth goals no longer name General Marcus Jonathan (thanks
+  Almighty972, and UnknownBaronX, #2167).
+- In the Vellum look, Polestar's lines on the game's tooltip read again: the
+  hint under each Polestar button and the gear advice on item tooltips (the
+  upgrade line, the reward pick) were dark ink on the tooltip's dark ground,
+  and now take the look's paper colour where its ink would not read, as the
+  arrow's text does. (#2032)
+- The trainer window's Train All button asks first: a click shows how many
+  skills it would learn and what they cost, and nothing is bought until you
+  click Accept. It also moved to the top of the window, next to the filter
+  menu, well away from the game's Train button (thanks walterama999-wq).
+- The travel button (Hearthstone, teleport) stays under the arrow after a
+  /reload instead of sitting near the top middle of the screen. It follows
+  the arrow to its saved spot and size, after a drag, and while the arrow is
+  hidden; a move during a fight takes the button along once the fight ends.
+  (thanks rain, #1821)
+- The route's Hearthstone, teleport and item buttons hide during taxi flights
+  and return after landing only if the route still needs them (thanks Fitz).
+- Un'Goro Crater (Alliance 49-50): the written top-up grind comes after the
+  hand-ins at Marshal's Refuge, which cover it, instead of before them.
+- Ashenvale & Silverpine Forest (Horde 21-23): A Void Path is a timed quest,
+  four minutes from Va'xug's accept to steer the Eye of Kilrogg to the road.
+  The guide now knows it: the accept says how long it allows, and While
+  you're here offers it early only when the walk still fits.
+- The arrow now walks you through places its walking maps cut off or sent
+  you far around: into the Silver Stream Mine from Mountaineer Stormpike,
+  the Jasperlode Mine's deep tunnels, about a hundred more cave and mine
+  goals from their mouths, Felwood's road between Bloodvenom Post and
+  Talonbranch Glade, Shadowprey Village's inn, the Orgrimmar zeppelin's
+  platform by the Undercity, Darkcloud Pinnacle's rope bridges to Arnak
+  Grimtotem, and shops and trainers in Orgrimmar, Ironforge and Stormwind
+  (thanks Megabite, #1875; thanks Yeeshak, #1969; thanks icastig, #1936;
+  thanks dloyd, #1945; #1766).
+- Westfall: the Harvest Watchers (level 14-15) for The Killing Fields are now
+  killed in the fields north of Saldean's Farm on the way back from the Jansen
+  Stead, about a level later than before, instead of right after Molsen Farm's
+  well.
+- Human Paladins, The Tome of Divinity: the Linen Cloth goal now points at the
+  Stormwind Auction House instead of the level 25 thugs in Old Town.
+- Ashenvale (Wetlands guide): The Branch of Cenarius (Geltharis, level 32) and
+  Insane Druids (three level 32 druids) are group choices at about 29: the
+  guide asks before sending you, and goes on without them if you're solo.
+- Wetlands: Lifting the Curse, The Eye of Paleth and Cleansing the Eye now
+  come on the Hillsbrad guide's Menethil stop at about 31, instead of sending
+  you at Captain Halyndor (level 30) at 28.
+- Wetlands: Old Habits is taken from the Tattered Spellbook before you light
+  the Dragonmaw catapult, while Nek'rosh's Gambit is still in your log, so
+  players who skip Defeat Nek'rosh get it too. The step shows only while
+  Nek'rosh's Gambit or Defeat Nek'rosh is in your log, so players with
+  neither aren't sent to the book (thanks julesbruu).
+- Wetlands (Alliance 30-40): Howin Kindfeather's Word to Ironforge is no
+  longer listed. He offers it only after Death to the Dragonmaw and Stopping
+  the Cycle, which the guide doesn't take.
+- "While you're here" stays quiet while you're dead or a ghost, and comes back when you're revived. A ghost by the Crossroads graveyard was offered hand-ins it couldn't make.
+- "While you're here" no longer goes quiet for a whole step because the step ends by taking an escort. It now waits only while the escort runs. Barrens: on Ignition, the Nugget Slugs' tool buckets beside Supervisor Lugwizzle weren't suggested, because the same step takes The Escape at the end.
+- While you're here no longer suggests mobs 2 levels above you. A quest you
+  carry for later is offered at its camp once the mobs there are at most one
+  level above you; a quest up to 2 levels above you is still offered when its
+  mobs aren't.
+- Dynamic Questing (Guide page) has a "Stays for" slider: how long the
+  While you're here toast stays while the guide window is hidden. The toast
+  wears your theme, as the other alerts do, and lines up with them when
+  "Line up alerts" is on.
+- Felwood and Winterspring (Alliance): To Winterspring! is taken from Ivy
+  Leafrunner in the Emerald Sanctuary and handed to Wynd Nightchaser right
+  before The Ruins of Kel'Theril, so that quest is always offered.
+- Nearby services no longer sends you to world-event vendors who aren't
+  in the world (Javnir Nashak outside Orgrimmar, the Winter Veil, Hallow's
+  End, Lunar Festival and Children's Week vendors). Thanks to
+  LaboredGuineaPig for the report.
+- The arrow knows the way off Zephras Isle: the skycutter from the Valanaar
+  Skydocks to the Kirin Tor camp by Dalaran (Alliance) and the airship to
+  northern Mulgore (Horde), with their docks on the world map.
+- Zephras Isle (Horde Skyborne): Desperate Times now says it needs both
+  leaders. Elaadrin Evengale shows red to the Horde, but he still talks to you,
+  and the quest counts him.
+- Zephras Isle (Alliance): on a translated client, the note for a warlock
+  names Briarthorn, the warlock trainer in Ironforge, no longer the herb of
+  that name.
+- Simplified Chinese: the About page's "Why Polestar" wording has a
+  native speaker's polish; the meanings are unchanged (thanks 山猫).
+- Simplified Chinese: the Duskwood guide (27-28) is fully translated —
+  its last six texts are filled in, checked by playing the route
+  (thanks 山猫).
+- Simplified Chinese: translate missing leveling, class and reputation guide
+  reminders, and match more written-out names to the Chinese client (thanks
+  阿言YUI, #2124).
+- Simplified Chinese: the Redridge Mountains & Duskwood guide (25-27)
+  has a native speaker's review, checked by playing through the route;
+  names follow Forever's own Chinese data, not retail's (thanks 山猫).
+
+### For guide authors
+
+- `forge guide compile` writes a `fresh` header on a leveling guide that
+  other leveling guides lead to, when 10% or more of its quest XP hinges on
+  quests an earlier guide takes: the share, the guide's quest XP, the earlier
+  guide holding most of it and up to eight of those quests. Polestar reads
+  it for the fresh-start note and "Suggested for you"; there is nothing to
+  write in the guide (docs/GUIDE_FORMAT.md, "Fresh starts"; #1562).
+- A kill, collect or interact goal bound to a quest objective takes its spawn
+  areas from where players' recordings agree the objective is done
+  (`data/recorded/quests.json`), and `forge guide compile` warns when a
+  hand-placed point lies more than 60 yards outside every such place: the
+  compiled goal leads there (docs/GUIDE_FORMAT.md, "Spawn areas", Recorded)
+  (#1963).
+- `forge guide lint` warns when a guide accepts a quest while one of its
+  breadcrumbs is still in the log: the game holds the quest back until the
+  breadcrumb is handed in or abandoned. Compiled accepts carry the quest's
+  breadcrumbs (`crumbs`) for the engine.
+- `forge guide compile` and `lint`, `forge i18n guides sync`, `check` and
+  `stats`, and the node tools and tests that load the reference data stop with
+  one error when that data was read from a Forever client build whose tables
+  are not in the sources beside it (`data/sources/wago/<build>`: SpellName and
+  SkillLineAbility when the data has the build's spell names, and AreaTable).
+  They used to go on without them, writing spell names as words and places
+  without their area, so guide texts changed, good translations of them read
+  as stale and tests failed for the wrong reason (docs/TRANSLATING.md, "Guide
+  texts").
+- Addons that build guides of their own have a supported API: docs/API.md
+  lists the calls they may rely on (`Polestar.Lookup.RegisterPlanner`,
+  `Lookup.BuildGuide`, `Polestar.RegisterGuide`, `Engine.SetGuide`, the quest
+  state in `Polestar.Compat`, the `GUIDE_CHANGED` message) with what each
+  takes, returns and fires, and `Polestar.API.version` goes up by one whenever
+  a release breaks one of them. `Polestar.API.ReplaceSteps(guideId, steps)`
+  gives a guide new steps in its own tab, keeping the player's place, done
+  steps, ticks and skips (matched by the steps' goals), so a guide that plans
+  its own route no longer needs a new guide id each time its plan changes.
+- A `turnin ... direct` goal now carries what its giver waits on, as an
+  `accept` does (`pre`, `preAll`, `parent` from the quest data), so the guide
+  window lets it go when the player skipped the guide's accept of that quest.
+- A guide both factions play can give each side its own levels:
+  `levels 45-46 Alliance` and `levels 47-48 Horde`, a line each, where the
+  two routes bring characters there at different levels. Polestar uses the
+  player's side's range in the guide menu, the tabs, Lookup, the
+  suggestions and the "outgrown" notice; a plain `levels` line still works,
+  and beside one faction's line it is the other faction's range
+  (docs/GUIDE_FORMAT.md, "Levels per faction").
+- `forge judge`'s honest playtest knows quests handed in on the spot
+  (`turnin <id> direct`): their objective items no longer count as dropping
+  only while the quest is held, an objective item the data has no source for
+  is taken from the guide's line, and the hand-in gives its reward items (the
+  Videre Elixir, the Essence of the Exile). A plain hand-in gives its reward
+  items too.
+- `playtest --honest` knows the flight paths a character starts with: its
+  race's own from the first login, and for a guide pack's zone that starts
+  above level 1, every flight path each start route of its race learns in
+  the guides below that level. A `talk ... quest Q.O` line now credits its
+  objective, so a talk objective no longer fails the turn-in rule.
+- Repeated guide-text syncs keep retired translations with backslashes and Lua escapes intact.
+- New goal `auction <item> xN`: buy it at the Auction House, the arrow
+  leading to the nearest auctioneer of the player's faction. New `collect`
+  modifier `gather [<Profession> <rank>] [levels <min>-<max>]`: the item's
+  gather way in a profession guide. A material with both is gathered or bought,
+  one way at a time, as the player chooses; lint warns about a `gather` with no
+  `auction` goal for its item in the same section. A pack using either is
+  written in pack format 10 (Polestar 0.4.0). GUIDE_FORMAT.md, "Materials".
+- A community addon whose TOC has `## LoadOnDemand: 1` is listed switched off
+  on the Community guides page and loads when the player switches it on, then
+  at every login while it stays on; its row shows no guide count until it has
+  loaded (PACK_FORMAT.md, rule 10).
+- `forge guide lint` warns about an accept of a quest its giver offers only
+  while another quest is in the log (the quest data's `parent`) when the chain
+  never takes that quest before it, or hands it in before it, unless the step
+  has `when onquest` for it.
+- Draft guides omit abandoned quest work even when the quest was accepted
+  before recording began. Delayed quest work recorded at or after abandonment
+  no longer reopens that attempt before a recorded reaccept, including kills
+  whose earlier timestamp was lost at a recording chunk boundary
+  (thanks PRDesrochers, and shacklef00rd, #2190).
+- Recording drafts resolve flight points, flights and hearth bindings from
+  schema 2 IDs using travel data, and flag unresolved travel for the author
+  (thanks shacklef00rd, #2210).
+- Recording reports measure travel from player positions. Quest map points
+  and treasure or rare vignettes no longer create false detours or break the
+  player's trail, including rare vignettes in older recordings
+  (thanks shacklef00rd, #2186).
+- Recording reports assign movement before a step or guide-tab change to
+  the step that was active during the walk, keeping travel totals and
+  detour rankings on the right step (thanks shacklef00rd, #2188).
+- The pack id `polestar-experimental` is reserved for Polestar's experimental
+  guides: lint refuses it in a community pack's `pack.json`, and Polestar
+  refuses an addon or an import string that uses it.
+- Skins as addons, Skin API 2: `Polestar.Theme.RegisterScheme` and
+  `Polestar.Theme.RegisterSkin` let another addon add a colour scheme or a
+  whole skin without touching Polestar: tokens, fonts, media (the band, the
+  medallion, the arrow's dart, the map pin's disc and rim), painters for
+  every kind of frame with a paint kit (fills, gradients, borders, glows, a
+  picture of the game behind a frame, a tint over the game's art), the
+  windows' shadow, variants the player picks under the skin's card, a
+  resolver that answers colours from the player's zone, faction and class,
+  and presets applied only when the player asks.
+- Skin hooks reach what Polestar's modules draw, with their parts by name:
+  the arrow, the map pins, the guide window (each goal's row, its layout and
+  room of the skin's own, every render, the progress, each tab, a part the
+  skin places itself, its menu, the heads-up card's edge), the cards, the
+  toasts and the buttons.
+- A skin addon that names its skins in its TOC (`## X-Polestar-Skin`) may
+  load on demand: Polestar loads it for a saved choice, the player's pick or
+  the settings' list. Specs are checked (required tokens, legible text) and
+  a refusal says why; an API version and capabilities let a skin use newer
+  features where they exist; any error falls back to Polestar's own look for
+  the session. docs/SKINS-API.md and docs/skins document it all, and
+  addon/Polestar_Skin_Example (Moonlit) is a working skin to start from.
+- Skins reach the guide window's title: a `guideTitle` hook shows a title
+  bar and a close square in place of the starlit band (tokens `closeFill`,
+  `closeEdge`, `closeGlyph`; capability `surfaces.guideTitle`), and a skin's
+  `windowBorder` token edges its windows on every base, under the player's
+  own border colour (#1594, thanks aalejandrofer).
+- In a step's title, an object no goal of the step names stays words before
+  a lower-case word ("Dark Iron dwarves"), and alone ("Trade District") it is
+  the object's token, as before. `forge guide compile` and `lint` warn when
+  an object the step's goals name stands before a lower-case word in its
+  title: a translated client shows the object's name there, so reword the
+  title if the words mean a kind of thing (docs/GUIDE_FORMAT.md). "and" and
+  "or" after it end its name ("Supply Crate and Defias Bandit") and draw no
+  warning.
+- A step's text names its own quest when a prerequisite or exclusive quest
+  has the same name: "their own Call of Air" in the Skyborne shaman step is
+  the Skyborne quest again, and its translations stay with it.
+- `when taxi "<Flight point>"`: a step for characters who know that flight
+  path, and `when !taxi` for those who don't, so a guide can send the ones
+  with the path onto the flight and walk the others, whatever their race. The
+  flight point is named as for `getfp`. Polestar counts a path as known once
+  it has seen it learnt or on a flight map, so the `!taxi` way should work for
+  everyone. A pack that uses it needs Polestar 0.4.0 (pack format 10).
+
+### For contributors
+
+- The danger gate (`node tools/danger-gate.js`) reads the recordings archive
+  (`--archive <dir>`, the session files) and takes players' word for who is a
+  threat: an NPC players met as friendly and never as hostile, or one nobody
+  has ever met where the data places it although 15 or more people passed its
+  spawns on foot, no longer counts around a goal; one players met as hostile,
+  or that killed one of them, counts even where the data has it friendly. The
+  data's side of an NPC is the side it serves, empty for hostile mobs but also
+  for friendly-to-both NPCs that sell nothing, for many of Forever's new NPCs
+  and for templates placed where the game has none, so level-60 Pack Mules on
+  the Lakeridge Highway, the Territorial Terrans of the Stormrage Barrow Dens
+  or town criers and city NPCs were flagged as camps of mobs 30 to 50 levels
+  over the route. The gate lists what the census settles, and the baseline
+  drops 95 rows that no longer flag. The Infernal the quest data placed in the
+  starting zones and capitals (npc 278863) has no spawns any more: no player
+  has ever met it there (#1575).
+- `npm run test:reported` runs the reported-problems gate: for every
+  confirmed player report that was fixed, the tests that fail if the problem
+  comes back (listed per report in `tests/reported-gate.json`), with the whole
+  of `tests/guides-reported.test.js`, the judge's player-report seeds on the
+  shipped guides and the danger gate on the release candidate's level model,
+  and it names the reports whose tests fail. Eight reports that had no check
+  of their own now have one: walking quest givers' tips, a camp that pulls
+  together, Danitha Morr back upstairs in Tyr's Watch, item uses bound to the
+  quest that collects what they make, Sentinel Selarin's respawn, and Heart of
+  Disruption's lead-in quests (#227, #504, #874, #875, #910, #1089, #1235,
+  #1250). Four of the judge's seeds still asserted what later fixes undid, so
+  they passed a written route that brought the old problem back; they now
+  check what the guides do today: Alba Fairmoon's chain for Humans (#144),
+  Alonso's Dragonslayer quests left out (#1117), no Bronze Tube from Herble
+  (#1792) and the Talondeep way into Stonetalon (#563, #1813). The 22 other
+  seeds that still asserted an earlier form of their guides-reported case now
+  assert today's, as do five that later fixes left behind (Call of Fire, Book
+  of the Ancients, #225, #1004, #1792); Old Habits (#1705) and the Barrens'
+  one bind have seeds of their own, and the Scrawny Ursera seed skips without
+  the private corrections overlay, as its case does (#2042).
+- `polestar studio --locale <code>` plays a shot in another client language
+  (its `Polestar_<code>` folder loads as the client loads it) and `--fit`
+  lists the text a shot's windows cut; the `worst-case` scenario plays a
+  messy or full quest log, the longest names the guides show, deaths in caves
+  and dungeons and small and huge screens through the stub world.
+- An issue the Discord bot files folds the reporter's changed settings under
+  "Settings", one a line with its default, unfolding the report's packed line
+  when the list was cut short; CONTRIBUTING.md's "How a report is handled"
+  has a step for ruling out a setting they changed (#2093).
+- The danger gate also checks grinds: a `level` goal the route reaches by
+  grinding is flagged when its camp (the goal's `grind` mob, else the camp's
+  common mobs) stands 2 or more levels over the player's level when the
+  grind starts, by the calibrated level model, so a grind on 48s from level
+  46 such as Tanaris's Dunemaul Compound is caught before it ships; the
+  longer the grind spends there, and the further over the camp, the higher
+  the flag's margin (#2207).
+- A quest correction can now say which item a quest hands over when you take
+  it (`sourceItem`); `forge data check-corrections` checks that it names an
+  item the data has.
+- `forge release credits --release-ref <git ref>` names the commit the release
+  ships (default `HEAD`), so the Guiding Stars page counts the contributors'
+  pull requests batched into it while they are still open on GitHub, run from
+  any checkout. Each pull request counts once, and the issues those batched
+  pull requests fix count for their reporters before GitHub closes them.
+- The CurseForge listing gets a new description for the WYSIWYG editor
+  (`docs/curseforge/description.html`, with a Markdown copy and a local
+  preview at CurseForge's width): an evergreen overview of the whole addon in
+  short sections, each led by a GIF or picture of the real addon at the
+  column's width, a feature table for the rest, and fifteen new 1920x1080
+  gallery pictures, all from the 0.3.7 code in Polestar's default look. The
+  README opens with the same GIFs and pictures, keeps its feature reference in
+  folded sections, and describes the whole addon rather than one release.
+- `forge release pack` builds Polestar's experimental pack from
+  `experimental/` into `Polestar_Experimental` (Polestar's TOC, loaded on
+  demand) and ships it in the zip; `forge guide compile experimental` builds
+  it alone, `forge release version` sets its `pack.json` too. Community packs
+  still may not use a `Polestar_` folder.
+- A route-feel check for route changes: node tools/flow-audit.js plays every
+  start and class through the compiled guides, on the default route and with
+  each route choice the guides offer (with dungeons in the route too, when
+  asked), and counts what a player feels as bad flow: walking back and
+  forth, quests walked past and taken later, quests carried into later
+  guides or picked up long before their work, and trips made only for
+  dungeon quests. Its gate fails a release whose guides got worse than the
+  shipped ones without a stated reason in data/flow-gate.json
+  (docs/ROUTE-FEEL.md).
+- Forge passes Rust 1.100's formatting and Clippy checks, and the Lua engine
+  replay loads the current addon files (thanks UnknownBaronX).
+- The guide window's code is split by part: `UI/GuideFrame.lua` keeps the
+  state, the goal rows, the render and the build, and the tab strip, the
+  banner, "While you're here", the layout, the look, the menu, the window's
+  placement and rules, and the XP and party lines each have their own
+  `UI/GuideFrame*.lua` file (docs/ARCHITECTURE.md, "Guide window files").
+  Nothing changes in the game.
+- Playtests remove the active job's temporary file when its Lua worker exits
+  unexpectedly (thanks PRDesrochers, and shacklef00rd, #2200).
+- Queued playtests continue on a replacement Lua worker after one exits
+  unexpectedly; closing the pool still prevents replacement work (thanks
+  PRDesrochers, and shacklef00rd, #2216).
+- `Polestar.MapCanvas.Add(map)` lets another addon that shows the world map
+  in a canvas of its own (Polestar: UI's world map) have Polestar draw on it:
+  its pins, trail, route lines, zone levels, info bar, unexplored areas and
+  dungeon, rare and service pins show there as on the world map.
+- `playtest --honest --kb` reports a missing named database as an error
+  instead of silently skipping its required-mechanics checks. The default
+  knowledge base remains optional (thanks shacklef00rd, #2168).
+- A failed playtest no longer starts extra Lua workers during cleanup and
+  leaves the command hanging. Closing the pool cancels queued plays and
+  removes their temporary programs while running plays finish (thanks shacklef00rd, #2165).
+- Playtests reject invalid worker counts instead of silently leaving guides
+  unplayed. Explicit worker settings must be positive whole numbers, including
+  `POLESTAR_PLAY_WORKERS`: empty, whitespace-only, zero, nonnumeric, negative,
+  fractional and infinite values now fail instead of using a default or an
+  invalid pool size. Leave the variable unset to use the default. Honest
+  playtests use no workers and ignore this setting (thanks PRDesrochers, and shacklef00rd, #2146).
+- The pre-push hook (`tools/hooks/pre-push`) checks only the commits that
+  aren't on `origin` yet, so a push after a rebase or a merge of the base
+  branch no longer stops on commits that were already public.
+- Commit messages, branch names and pull request text are checked against
+  the same wording rule as the repository's files: a *Public text* check on
+  every pull request, and hooks that check each message before the commit is
+  made and each branch and commit before a push (`git config core.hooksPath
+  tools/hooks`; CONTRIBUTING.md, "Commits and pull requests").
+- The guides and the fix records' own words (a route fix's `why`, a
+  correction's `note`) are held to the full list, like messages, and no line
+  is let off any more.
+- `Polestar.QoL.Restock.Plan()` / `Run()` and `QoL.Rewards.ReadChoices()` /
+  `Rank()` are documented for another addon's merchant and quest windows
+  (Polestar: UI's): they restock and rank as Restock and the reward marks
+  do, with the stock frames never shown. (thanks rohkin)
+- `record report` stops a completed guide's time, XP and step statistics at
+  completion instead of including later play. Reloading or revisiting its
+  finished tab no longer adds time until an actual step is opened again.
+  Recorded play after completion remains unattributed even if the next
+  snapshot is missing (thanks shacklef00rd and PRDesrochers, #2180).
+- Recording reports no longer add walking distance from potentially cached
+  quest accept, turn-in and item-quest dialog positions. Time, XP and quest
+  counts remain unchanged (thanks PRDesrochers, and
+  shacklef00rd, #2290).
+- `record report` no longer counts cached instance-entrance coordinates as
+  extra walking. Entry timestamps still count for play time; distance uses
+  the surrounding player samples (thanks PRDesrochers, and shacklef00rd,
+  #2296).
+- Recording reports no longer count completed flights and transport rides
+  as walking distance. Movement before and after them still counts, and
+  their time and XP remain in the report (thanks shacklef00rd, #2289).
+- The prerequisite-order check in `tests/guides-reported.test.js` also takes
+  the prerequisites players' recordings teach (`data/recorded/quests.json`,
+  from `forge record learn`): an accept needs one of them, or one of the
+  quest data's own prerequisites, handed in first. A guide that takes such a
+  quest too early now fails even when the quest data names no prerequisite
+  (#1299: This Land Was Their Land before Defeat Nek'rosh). A quest whose
+  prerequisites a correction sets keeps the correction's.
+- More tests for every settings control in forge-addontest. Each effect check
+  (`settings_effects`) also checks that a control's effect follows a profile
+  switch both ways and comes back after a reload; a check whose reads change
+  the game world opts out of the first with `once = true`, and one that a
+  reload cannot rebuild with `reload = false` and a reason.
+  `settings_roundtrip` checks that every control reads back what it writes, at
+  once and after a reload; that Reset page puts every setting back and Undo
+  restores it; that Reset all clears every control; that a profile string
+  carries every setting, every moved frame's position and the skin's variant;
+  that child and detail rows are greyed out while their switch is off; and
+  that the slash commands set what the rows show. `settings_smoke` sets every
+  control to its values with no guide loaded, in combat, while hidden, while
+  paused, on the gamepad interface and on its open page, covers every Look
+  page in every look, walks 2,000 seeded random changes between guide actions
+  and reloads, and sets every pair of the 40 most connected switches.
+- The settings window's controls have tests that they change the live
+  addon: each effect check (forge-addontest `settings_effects`, one group
+  per page in `tests/addontest/effects/`) reads what the addon draws or
+  does, sets the control to another value, reads it changed, sets it back
+  and reads it restored, and a control without one fails the run.
+  `settings_coverage` fails when a control of a past release's window can
+  no longer be reached, and `settings_migration` loads real saved settings
+  from several characters.
+- The JS sim (tools/lib/sim, which the level model runs) priced each flight
+  at its taxi path's price in copper, read as seconds: 1.6 to 155 yards a
+  second over the 288 flight legs, and free legs took no time. A flight now
+  flies its path's yards at 30 yards a second, as the addon's planner and
+  forge-sim do and as players' recorded flights show (4,558 direct flights
+  by 376 people, 29.8 yards a second), plus the flight's overhead. The world
+  builder's version goes to 32 in both builders, so cached worlds are built
+  again.
+- The skin audit checks every bundled skin on every surface. A skin whose
+  layout preset named a setting the audit's slimmer addon did not load was
+  refused there and the surface was checked in Polestar's own look; the
+  audit now loads what the presets need, and a look that does not apply is
+  a finding of its own.
+- The preview harness's overlap check leaves out text that a scroll area
+  has scrolled out of view.
+- Every bundled look is checked on every surface at UI scales 0.64, 1 and
+  1.5 (`tests/skin-audit.test.js`; `node tools/preview/audit.js [look ...]
+  [--surface key,...]` lists the findings): the guide window with each card
+  over it, its banners, menu, compact and transparent modes, the toasts,
+  the dialogs, the picker and the settings window's pages, each look saved
+  before login as a player's is. It reports a control another frame
+  covers, text that overlaps other text or crosses its window, text under
+  3:1 against its ground, a close drawn larger than the look's own, a big
+  window's frame on the guide window or a toast, and Lua errors. A probe
+  for each check proves it still fires; the breakages known today are
+  listed in the test, each with its owner.
+- `polestar studio` now builds every zone painting from the client's own map
+  tables and fetches its tiles once. A shot used to paint a zone only if
+  someone had already put it in the local art cache by hand, so the guide
+  end's next guide (Wetlands) could show an empty night sky where the game
+  paints the map.
+- The test runner rejects invalid or missing `--jobs` counts instead of
+  silently skipping selected tests. Direct callers of `runFiles` also
+  receive an error for invalid worker counts (thanks philippgreitsch, and
+  shacklef00rd, #2076).
+- The guide window's bottom-bar test snapshots anchor names without
+  serializing whole UI frames, avoiding slow traversal of the client
+  stub's frame graph (thanks shacklef00rd, #2113).
+
+### Forge
+
+- `forge record learn` counts the EG Link output's objective positions as a
+  second source for the objective spots players' recordings find: one more
+  counted voter for each spot a counted player backs that they fall in, never
+  a spot of their own (`forge data sources --only eglink` caches them). Its
+  `--scope all` learns the objective spots of every quest, not only the ones
+  Forever added (docs/forge/learn.md) (#1963).
+- The route search and the judge hold a quest back while one of its
+  breadcrumbs is in the log, so a route that takes a breadcrumb hands it in
+  before taking the quest it leads to.
+- `forge data codex --recordings` works out a recorded drop chance the way
+  the data build does (each player's share of their kills, or of their loot
+  windows when those are more) and picks a quest's recorded rewards the same
+  way too (a hand-in's window over an accept's, vouched recordings first, the
+  first list on a tie), so the Codex and the quest data give one answer for
+  the same recordings (#1163, thanks iamthecountofmontecrypto-a11y).
+- `forge release credits` also writes the translators (every locale's
+  `translators`, with its locale and language, from the same list as the
+  locale tooling) and the ideas (`data/credits.json` `ideas`:
+  `{ "name", "ref" }`, someone whose idea shipped though someone else built
+  it) to `Core/Credits.lua`. `forge i18n` lists the languages as
+  interface keys, so the page shows each in the player's language
+  (docs/forge/release.md, "The credits").
+- `forge build`'s data folder has the checkout's sources beside it
+  (`out/data/sources`), where the guide compiler reads the area table: an
+  `{area:N}` token in any guide no longer fails the routes stage's written
+  check.
+- `forge build` runs its routes stage to the end again in a checkout with a
+  seed: it read the seeded copy of the guides (`.forge/input-guides`) under
+  that folder's name, and the route writer, which looks each line up as
+  `guides/forever/...`, stopped at the first written check ("no guide
+  input-guides/..."). The routes name the guides' files as `guides/...` again,
+  whatever the folder is called.
+- `forge data subzones` writes the walking maps' areas in each client
+  language, as the game names the subzone there (`Subzones.lua` in the
+  language folders, from the client's own WMOAreaTable and AreaTable at the
+  client build the data is built from, stopping on data from another): run
+  it after `forge nav pack` (#2244).
+- The Codex reads the client's GroupFinderActivity table (`forge data
+  sources` fetches it with the others): each dungeon page takes its range
+  and group size from it and gains `floor`, the higher of the range's bottom
+  and players' 25th percentile entry level (data/codex/recorded.json's new
+  `dungeons` block, 5 people with a boss kill or more). The two exceptions
+  are cited in data/codex/levels.json.
+- A guide fix's `when` on a quest's accept also holds that quest's later
+  hand-ins in the guide only for players who took it (`when onquest`): a
+  hand-in beside other work moves to a step of its own, as an optional
+  accept's hand-in does (#1705).
+- `forge data travel` adds the flight points of the WoW Forever client: its
+  TaxiNodes rows the Classic Era table lacks (kept by the same faction and
+  character-bit rule, none it retired) and their flights from its TaxiPath
+  and TaxiPathNode. Every Era node, flight and flight length stays as it was.
+  A node on a map Forever added, which has no Era frame, carries `"l"` in
+  TravelData.lua: its x, y are on the live frame. `forge data sources --only
+  builders` fetches the Forever build's TaxiNodes and TaxiPath; without them
+  the build warns and leaves the Forever flight points out.
+- `forge gamedata file --fdid <id> [--out <file>]` writes one file of the
+  client by its fileDataID, such as the game table
+  `gametables/combatratings.txt` (#1529).
+- The route writer's level fit, which moves work too far above the player to
+  a later visit, leaves the quest's accept where it is when another part of
+  the quest is done before that visit. It used to take the accept along and
+  leave an objective ahead of it (Mazzranache's Plainstrider Scales in
+  Mulgore), which the pack check refuses.
+- `forge nav pack --leffe` puts listed walks from Polestar's walking grid
+  into Leffe's maps where his maps cut them off (grid joins,
+  `rust/crates/forge-nav/src/pack/joins.json`: two places and why, per
+  join). Each join is routed on the grid both ways (one it walks one way
+  only goes back along the same cells, unless a step back rises over the
+  walk slope) and only what his maps lack goes in: a floor in a cell, an
+  arc, entrances and an edge across a cluster border, the entrances'
+  edges (only where the cluster's edges do not already lead for no more;
+  an entrance's edges across a cluster border always stay), and one
+  component for the places it joins. A way with a climb his maps lack,
+  or off his maps, is refused; one his maps already make adds nothing.
+  A way with a fall that hurts (over 14.57 yd) that his maps lack goes
+  in only where his maps make no other way between its ends, so players
+  are not walked off a ledge that hurts them; one kept is logged.
+  With `--ground reached`, the two ends of each join's ways count as
+  fixed places, so the ground a join leads into is kept. The log and
+  PACK.json count what went in (docs/forge/nav.md, "Grid joins").
+- The route search, the route writer and the level model read Forever's quest
+  experience above a quest's level: full to 5 levels over, 80% at 6, 60% at 7
+  and half from 8 on, from players' recorded hand-ins (55,838 of them), not
+  Classic's 40, 20 and 10% further over. The route search keys on it, so its
+  next run searches again.
+- Forge reads the live WoW: Forever client (product `wowf`, folder
+  `_forever_`) and falls back to the old beta product `wow_classic_beta`
+  only when no `wowf` is installed. `forge doctor` no longer reports a game
+  folder with `wowf` as having no Forever client; it marks the build it
+  reads, and the grid build, `forge data build`, `forge data publish`,
+  `forge gamedata` and `forge nav` pick the same product.
+- The route search leaves room on timed quests: a hand-in counts as late
+  once 60% of the quest's time limit has gone (it was 100%), since the
+  model's times are a fast player's. A timed delivery (nothing to do but
+  carry it, such as Apothecary Zamah) no longer forces every leg to be walked
+  while it runs: flights, boats and the hearthstone are fine.
+- `data/crossings.json` areas take an optional height range (`"z":
+  { "min", "max" }`): a place only the portals that land in it reach,
+  under or over other ground on its map, which the walking maps have no
+  floor in. `travel build` (forge and the Node toolchain) validates it
+  and writes it to TravelData.lua (`zmin`, `zmax`) and travel.json. The
+  Wizard's Sanctum's chamber is the first (#1970); its portals' ends keep
+  their own name, no AreaTable area naming the Sanctum.
+- `forge build --walks-serial` runs the walks stage's two passes (our grid's
+  and Leffe's maps') one after the other instead of side by side, for about
+  half the peak memory and the same walks; `--leffe-cache <MB>` sets the size
+  of Leffe's decoded map cache there. With `--starts` one faction at a time,
+  a route round fits a smaller memory budget.
+- The route writer gives a stop within 800 yd of a flight master whose path
+  is not learnt yet that flight path when the route's later walks would gain
+  two minutes more than the walk there by flying from or to it (Sun Rock
+  Retreat's master, 685 yd from Ziz Fizziks' hut, for the second Barrens
+  guide's walk up the Webwinder Path and back). The log names each path
+  learnt with where it gains (`nearby fp: …`), and `--no-nearby-fp` turns the
+  rule off.
+- When the pack check refuses a tree the route writer wrote, every error it
+  found is in `<tree>.pack-errors.txt` beside the tree (forge build's written
+  check: `out/.forge/flow/<start>.pack-errors.txt`; apply-routes:
+  `<out>/<start>.pack-errors.txt`), and the routes stage names every start
+  the writer refused, not only the first. The message itself still names five.
+- The route writer's guides pass the pack check's newer rules again: a step
+  searched as a circuit (`loop`) that the route splits keeps its points in
+  every piece; an `along until` whose label the route put first names the
+  next step that works its quest; a flight on from a stop with nothing to do
+  there is one flight, per character, and a trip there and straight back
+  goes; a hand-in of a quest nothing on the chain accepts is `when onquest`;
+  and a `when group` step keeps its goals required when the route fixes make
+  the quest optional.
+- The route writer takes a quest on an earlier walk that passes its giver
+  within 200 yd, when the character can take it there and its work fits that
+  visit: the accept, the work and a hand-in at hand come along, and the next
+  part from the same giver follows (Vrang Wildgore, 150 yd off the Barrens'
+  second Dry Hills trip, #1959). The route fixes still hold; the log names
+  each quest taken earlier and each pass a record refuses (`pass-by: …`), and
+  `--no-pass-by` turns the rule off.
+- Guide fixes can say where a goal or a step goes: `follows` (a goal right
+  after another, the order inside a step), `split` (a step cut before a goal
+  into a step of its own) and `step` (a whole step moved, or copied with
+  `copy`, after another goal's step, into another guide too). The writer
+  applies them after the other records, so a build keeps the step moves made
+  by hand in 0.3.6: the last Darkshire stop's order, Astranaar's hand-ins on
+  the pass after Dal Bloodclaw, Human Paladins' Tome of Divinity on Loch
+  Modan's walk, and Thor's Stormwind visit with Defensive Stance and Divine
+  Grace.
+- Guide fixes can say who a goal is for by race (`races`: `"all"`, or a list
+  of races), on one goal or on every goal of a quest (`at.goal: "quest"`).
+  The writer applies it in its fix pass, again after the shared route
+  re-gates the shared guides, and last, so a build no longer brings back the
+  old per-race filters taken off by hand in 0.3.6: Sully Balloo's Letter,
+  Sara Balloo's Plea, MacKreel's Moonshine and Claim Rackmore's Treasure! for
+  every Alliance race, and Report to Gryan Stoutmantle from Farmer Furlbrow
+  for Night Elves and Skyborne.
+- Two more guide fixes: `way.when` holds the walk to a step for the players
+  it names, and `levels` raises a guide's top level in its header to where
+  players leave it. With them and the order fixes, more of 0.3.6's hand edits
+  survive a build: class walks to a class quest taken in an earlier guide
+  only for whoever carries it (Laurena, Agent Kearnen, Telf Joolam, Brine,
+  Klannoc Macleod, Ogtinc, Archmage Xylem), the walks to the Of Lost Honor
+  lake, Mountaineer Pebblebitty and the Musty Scroll only with their quest,
+  the tops of Hillsbrad & Arathi (both sides), Ashenvale & Silverpine,
+  Horde Hillsbrad and Dun Morogh, and the hand-in order on the Hammerfall,
+  Booty Bay, Undercity, Forest Song, Cenarion Hold and Razor Hill stops.
+- The honest playtest's quest log rule (R9) allows Forever's 40 quests, the
+  addon's own cap, instead of 20: a guide holding 21 to 40 quests at once is
+  no longer reported (docs/forge/judge.md, "The rules").
+- `forge judge report` (and `forge build`'s report) adds two tables to each
+  start, for the base guides and the written ones side by side: every guide's
+  model minutes on the walk to 60, the quests it hands in and its level range
+  (`minutesByGuide` in report.json), and every timed quest's minutes from its
+  accept to its hand-in against its time limit (`timed`). A route round can
+  then say how much each change costs or saves, guide by guide, and how much
+  room each timed hand-in leaves (docs/forge/judge.md, "Reading report.md and
+  report.json").
+- The judge's walk takes one branch where a guide offers a group quest or a
+  dungeon and a way around it: by default a player alone's, the solo
+  fallbacks and the ways around. It used to walk both, so a group quest's
+  fallback grind was counted on top of the quest it stands in for.
+- The data build no longer lets the Forever world database's objective count
+  replace one that a correction or players' recordings set: they rank above
+  it, and the difference is listed for an in-game check instead.
+- The level model plays a guide as written: it no longer grinds before
+  picking up or working a quest far above the character. A quest picked up
+  now for a later visit is just taken, and its work happens where the guide
+  puts it, after the guide's own level steps. An accept under a quest's
+  minimum level is refused, as the game refuses it, and reported as a guide
+  bug instead of ground for. Before, the model ground 189 minutes before
+  Carved Centaur Totems and 178 before The Apes of Un'Goro.
+- `forge data names` loads Polestar's guides again now that they carry the
+  experimental index (it stopped on `Polestar.RegisterExperimental`), and
+  keeps the names of Polestar Experimental's guides too, so the new zones'
+  quests, NPCs and objects get their names in each client language.
+- The data build drops NPC records that are only a city's or a faction's
+  name, with no spawn, no role and nothing that refers to them: QuestieDB
+  1.0.14 adds an "Orgrimmar" and a "Stormwind" NPC the game does not have,
+  and guide steps titled after the cities read as titled after them.
+- `forge data build` now applies QuestieDB's faction and class corrections,
+  which the addon applies per character in game: a quest both factions share
+  keeps both factions' givers and enders. Other fields change only when every
+  character sees the same value. The reader also says to use a QuestieDB
+  release when pointed at a repository checkout.
+- `forge record pull` and `resession` normalise one archive at a time per
+  worker (`--jobs`, at most 12), so a large pull no longer holds every touched
+  archive in memory at once, and the session files are read once per run
+  instead of once per archive. Each archive's `install.json` is stamped with
+  what its sessions were made from (the recording code's hash, the chunk
+  count, a digest of its inputs); `resession` leaves archives whose stamp
+  still matches as they are, and `--all` does every archive. The session
+  files are the same, byte for byte.
+- `forge release pack` also stops on a leveling guide `guides/legs.json`
+  has no legs for, naming each, instead of shipping it without legs;
+  `--bake` bakes those too.
+- The route model takes a quest more than five levels above the character
+  at its minimum level, as the game hands it over, and makes only the
+  quest's work wait until the character is within five levels of it. It
+  used to grind before the pick-up itself, even when the work came on a
+  later visit: 385 minutes before The Apes of Un'Goro, picked up for the
+  second Un'Goro visit.
+- The route writer learns a flight path on the first visit to its flight
+  master: a `getfp` goes into the first step with a goal within 60 yards of
+  it, beside that goal (Ratchet's beside Sputtervalve on the first Ratchet
+  stop; Camp Taurajo's at Kirge Sternhorn for Tauren leaving Mulgore), so a
+  build keeps the placements #1611 made by hand.
+- A grind top-up the route writes before a town takes the XP of the town's
+  hand-ins off its target (those before anything needs the level), and is not
+  written when they cover it. Its tip's "they take you to level N" is worked
+  out from the hand-ins' XP and left out when they don't reach a new level.
+  The planner's #617 guard now also counts a waiting hand-in in the route's
+  next town, not only one within 600 yards of the grind.
+- The route writer warns about every travel step that ends within 120 yards
+  of a flight master of the other faction (a town both factions share aside,
+  and a walk that ends at the next step's quest giver), and a new guide fix,
+  `way`, moves where such a walk ends. Two walks fixed by hand in 0.3.6 now
+  survive a build: from Tarren Mill to Sorrow Hill without the detour into
+  Chillwind Camp, and the Dalaran crater's walk ending at its eastern rim.
+- The route writer no longer makes the hand-in of a quest started from an
+  item `optional` when it shares its NPC with other work. An optional goal
+  never holds its step, so a player who had the quest walked past its NPC and
+  carried it grey for the rest of the route (Sharptalon's Claw, The Admiral's
+  Orders). The addon already hides a hand-in for a quest the character never
+  took.
+- The route writer labels a travel step at a zone change with where it leads:
+  the town whose flight master is at hand in that zone ("To Camp Taurajo"),
+  else the step it leads to, else the area there ("To Everlook"), else the
+  zone it crosses into ("Into The Barrens"). It used to name only the zone,
+  which reads as "Go to The Barrens" in game (#1450).
+- `forge data travel` knows Zephras Isle's two airships (Forever
+  TaxiPaths 11398 and 11457): the skycutter from the Valanaar Skydocks to the
+  Kirin Tor camp by Dalaran and the airship to northern Mulgore, as transports
+  of kind `airship`, so the arrow's planner can route the Skyborne off the
+  isle once TravelData.lua is rebuilt. The world builder keeps its own
+  one-way Skyborne exits and skips them.
+
+## 0.3.7.2 (2026-11-12)
+
+### For players
+
+- No more pointless flights. The arrow kept sending players on a flight and
+  back when walking was faster: from the Crossroads to Ratchet and back, a
+  hearth to the Crossroads then a flight to Orgrimmar, Stormwind to Sentinel
+  Hill and back, Camp Taurajo to the Crossroads and back. Its walking maps
+  counted a walk from where you stand as up to four times its length, so a
+  flight on the far side looked quicker. They now measure every walk at its
+  real length (#1890, #1924, #1946, #1947, #1948).
+- The arrow also finds walks it used to give up on. From Stormwind's Old Town
+  to the flight master it pointed through the back of Champion's Hall; longer
+  walks failed the same way, about 1 in 100 in a sample of 2,000 (#1238,
+  thanks asymptotic1).
+- Stormwind: on the way to the Deeprun Tram, the arrow no longer leads up
+  into Stormwind Keep. It takes you to the tram building's door in the
+  Dwarven District, then inside and down to the tram. (#1242)
+- Un'Goro Crater (Alliance 40-50): Mages reach level 50 in Un'Goro before Dink
+  offers Magecraft in Ironforge, as Priests already do for Cenarion Aid. Before,
+  they got there just under 50, and reaching 50 in Azshara sent the guide back
+  to Ironforge (#1485).
+- On top of Teldrassil, the way to Rut'theran Village (its flight master, the
+  boats) no longer draws a walk straight down the tree: no path leads down,
+  and jumping off the edge kills you. The route now goes through Darnassus and
+  takes the portal down. The same goes for the boat from Rut'theran to
+  Auberdine. (#1761)
+- Cozy Sleeping Bag (Alliance): the way into Stonetalon comes from the north,
+  by the Stonetalon Peak flight or the Talondeep Path from Ashenvale, instead
+  of through Honor's Stand and past Sun Rock Retreat (thanks rcktman77). Off
+  the Stonewrought Dam's ledge, the arrow now leads out of the river on its
+  west bank, before the waterfall.
+- The arrow casts a class teleport only when it clearly pays: it must save at
+  least a minute over the best way without it, and a fifth of a longer trip.
+  A Mage was sent to cast Teleport: Stormwind, spending a Rune of
+  Teleportation, to save a few seconds over a flight (reported by Bandicoot,
+  #1823).
+- Loch Modan (Alliance): A Hunter's Challenge goes straight back to Daryl the
+  Youngling after the boars, before the crocolisks and Daggerfang, so its
+  12-minute timer no longer runs out on the shore (thanks Ami2).
+- With "Use TomTom's arrow" on, TomTom's arrow now follows Polestar's route
+  leg by leg: it points at the flight master, dock or portal the route takes
+  next, then at the target once you're on the last stretch. Before, TomTom
+  only got the final target, so its arrow pointed straight there: from Booty
+  Bay to Grom'gol it led up the coast on foot instead of to the flight
+  master. (#1834)
+- Ashenvale (Alliance): the Tome of Mel'Thandris in the Howling Vale is read
+  on the later visit to Shael'dryn's moonwell, a level or so higher, and the
+  step warns of the Terrowulf packs and their rare Packlord (thanks
+  ǝxǝ.ozuǝɹnɐๅ).
+- Start zones: a Camping 101 step no longer waits for a quest the camp's host
+  won't offer because you already know that profession's camp item (the
+  trainer teaches it from skill 20); the step is skipped then (thanks Undead
+  Lion).
+- The Barrens (Horde Warriors): Trial at the Field of Giants takes the eggs
+  and the antennae at the same mounds, then goes straight back to Ruga
+  Ragetotem; the thunderhawks come after, so the 30-minute timer no longer
+  runs out on the way.
+- On a bridge, the arrow keeps you on the deck. Walking onto Silverpine
+  Forest's bridge north-east of the Sepulcher from its south bank made the
+  arrow think you stood on the beams above the deck, and it pointed back south
+  before turning north. The same holds on every bridge the walking maps know
+  (#1784).
+- Duskwood (Alliance): the guide no longer sends you to Herble Baubbletump
+  for a Bronze Tube; he is nearly always sold out. Get one at the Stormwind
+  Auction House, or from Gearcutter Cogspinner in Ironforge's Tinker Town on
+  the way, if he has one (#1792).
+- Switching from Dungeons back to Guides clears the dungeon faction buttons, so Alliance and Horde no longer overlap the guide filters or intercept their clicks. The guide heading is restored too.
+- A group quest you already picked up yourself no longer stops the guide at its accept step. When every later step for it (the kill, the hand-in) asks about it anyway, the guide moves on and asks at the first of those, where the answer matters. Barrens: WANTED: Bruuz taken at the poster held the guide in Ratchet.
+- A dungeon's hand-in guide also takes a follow-up it has you pick up to its
+  turn-in when the quest asks only for items you carry: after Excavation Site:
+  Wetlands, Prehistoric Prism goes from Prospector Whelgar to High Explorer
+  Magellas in Ironforge. Thanks to Onrevax for the report (#1817).
+- A dungeon's hand-in guide keeps up with your quest log: a quest of that
+  dungeon you take or finish after opening it (Earthen Echo for Excavation
+  Site: Wetlands) joins the open guide, instead of the guide saying it is
+  complete. A delivery the guide has you pick up on the way is handed in
+  too, when its turn-in is on the same continent. Thanks to fekz for the
+  report (#1748).
+- Hillsbrad Foothills (Horde): Helcular's Revenge leads to Southshore's
+  graveyard from the north, the way players reach it, and says where the
+  town's guards stand beside the grave.
+- Hillsbrad Foothills (Horde 30-40): if you bring Dangerous! from the 22-25
+  guide without Farmer Kalaba or Citizen Wilkes, the catch-up steps now list
+  them with the peasants and at the smithy (#1776, thanks Kolbi).
+- Make room in your quest log (`/polestar questlog`) and the full-log notice
+  now count every open tab: with a dungeon's pick-up guide open, the dungeon's
+  quests and the quests your leveling guide in another tab still hands in are
+  no longer listed as not handed in (thanks Mongo).
+- Skyborne Druids following the leveling route now get the Druid class
+  quests Tauren and Night Elf Druids get on it: Trial of the Lake and Trial
+  of the Sea Lion to Aquatic Form, and Lessons Anew to Cure Poison, in The
+  Barrens, Stonetalon and Hillsbrad (Horde) and in Darkshore, Westfall and the
+  Wetlands (Alliance). Before, the route left them out, and only the class
+  guides had them.
+- At the Southfury River's road crossing between Durotar and the Barrens,
+  the arrow says "Cross the bridge", not "Through the gate".
+- The arrow's target goes to TomTom as a waypoint only when TomTom itself is
+  installed. Another addon that answers TomTom's calls in its place (some
+  waypoint addons do) no longer gets it, so that addon's own arrow no longer
+  points at Polestar's target beside Polestar's arrow.
+- With TomTom's arrow, a "Fly to" step no longer sends you across the map to
+  the flight master the route expected you at: when you know the flight's
+  landing and another flight master you know is much nearer, the arrow leads
+  there (reported by Konky88: Ratchet instead of Thunder Bluff for Freewind
+  Post).
+- Tirisfal Glades (Undead Warlocks): Halgar's Summons is taken in Brill and
+  handed to Carendin Halgar first, so he offers Creature of the Void.
+- With Waypoint UI and "Blizzard waypoint" on, its beacon now leads the way
+  the arrow does: to the portal, boat, flight master or crossing first, then
+  on to the goal, instead of straight at the goal across them (#1741).
+  (thanks Besaid)
+
+### Forge
+
+- `forge nav pack` names a passage a bridge, not a gate, when its gate is
+  the ground under a bridge's deck over water (the Southfury River's road
+  crossing between Durotar and the Barrens).
+- `forge nav pack --leffe` writes each graph edge's own yards (the
+  profile-free way's, as the grid's maps do). Every edge carried another
+  edge's yards, so the in-game walk search's detour limit dropped walks the
+  maps have and answered "unreachable".
+
+## 0.3.7.1 (2026-11-12)
+
+### For players
+
+- Removed the Train All button and automatic spell learning at trainers.
+  Existing settings cannot enable either feature. Choose and buy spells
+  yourself using the game's normal Train button.
+- The travel button (Hearthstone, teleport) stays under the arrow after a
+  /reload instead of sitting near the top middle of the screen. It follows
+  the arrow to its saved spot and size, after a drag, and while the arrow is
+  hidden; a move during a fight takes the button along once the fight ends.
+  (thanks rain, #1821)
+- Brazilian Portuguese: the 78 guide texts 0.3.7's route changes left in
+  English are translated, so every ptBR guide text is in Portuguese again.
+  (thanks soulrocha)
+
+## 0.3.7 (2026-11-11)
+
+### For players
+
+- Horde Hillsbrad & Arathi (29-33): Infiltration is still taken on the first
+  Tarren Mill stop, but Henchman Valik and the Syndicate missive now come on
+  the way back from Southshore, at about 31-32, instead of right away at 30
+  next to the level 32-34 Syndicate. (#1466)
+- Quest lookups and pick-up guides know that The Great Outdoors in every
+  starting zone comes after The Adventurer is handed in at the camp: they had
+  it as open from the start.
+- Tailoring: a Night Elf learning it is sent to Trianna in Darnassus or
+  Grondal Moonbreeze in Auberdine, no longer to Sinda in Dolanaar or Nadyia
+  Maneweaver, who don't teach it; Nadyia now counts as a Leatherworking
+  trainer. (thanks Critical Thinker and mjebalidev, #1577)
+- While you're here no longer offers a click that needs an item you don't
+  carry yet: Marla's Grave in Deathknell waits until you have Samuel's
+  Remains from Samuel Fipps, and the line shows as soon as you pick them up
+  (thanks Malifax and mjebalidev, #1578).
+- Stranglethorn Vale (Alliance): Private Thorsen offers Jungle Secrets only
+  while he is out of the Rebel Camp, at the foot of its path where Kurzen's
+  agents ambush him every half hour. The arrow now leads there, the step says
+  so, and the quest is optional, so a player who doesn't meet him isn't held
+  at the camp (#1752, thanks mutaka).
+- Un'Goro Crater (Alliance 49-50) and Stranglethorn Vale (Alliance 35-36) now say in
+  the guide list why most of their quests are a few levels above the guide's range
+  (on purpose, for the experience) and which mobs hit harder.
+- Arathi Highlands & Swamp of Sorrows (Alliance 36-38): the Southshore step no
+  longer waits for the Shadowy Assassin, a stealthed mob few players find, and
+  the Fallow Sanctuary step no longer waits for Noboru the Cudgel, who walks a
+  long path through the ruins. The Assassin's kill, Assassin's Contract,
+  Baron's Demise and Noboru's cudgel quest are optional now: take them if you
+  meet them; Magtoor still takes the cudgel if you carry it (thanks Fyurie).
+- Stepping off the edge of a ledge or a dam no longer sends the arrow on a
+  long way round. Near the Stonewrought Dam's east end in Loch Modan it could
+  send you over the mountains to Grim Batol and back in through Dun Algaz to
+  reach Chief Engineer Hinderweir, a few hundred yards along the dam (thanks,
+  Rheuz, #1650). The arrow now keeps your ground level for a few steps where
+  its map has none, so it walks you along the dam.
+- The text under the arrow is wider, so a step like Accept "The Power to
+  Destroy..." stays on one line instead of breaking onto a second (#1581).
+- The arrow no longer gets stuck on a point of the walking path behind you.
+  Cutting a corner on a hillside used to leave it pointing back at that
+  corner until you walked within 5 yards of it, and running down a slope
+  left it pointing back until you stopped. It now moves on with you, so you
+  never have to turn back to unstick it, and when you leave the path it
+  finds the new way sooner. (thanks Megabite and Paolo)
+- "Set your home at the guide's inn" binds your Hearthstone on the first
+  visit. Before, the game ignored Polestar's answer the first time, so only a
+  second talk to the innkeeper bound it, and chat said "Bound your
+  Hearthstone" even when it wasn't (#1652, first reported by Emil in #1298;
+  thanks muffe and Emil, #1654).
+- The arrow and Nearby services no longer lead you through a zone crossing you
+  don't take: the way to Kargath's flight master and his vendor Sranda in the
+  Badlands went to the Searing Gorge gate, 300 yards south, before turning
+  back, because the data lists some NPCs on the next zone's map too and a walk
+  could stop at a crossing it never went through. A walk now stops only at a
+  crossing it takes (reported by LaboredGuineaPig, #1694).
+- The bag button (the bag icon with the free slot count that deletes the
+  cheapest junk) now has its own place on screen. Drag it on its own, the
+  same way as the target button (Shift-drag with Lock arrow and buttons on),
+  and it stays put when you move the other buttons. It starts where it was,
+  and Reset button positions puts it back with the rest.
+- The Barrens (Horde): Apothecary Helbrim's Apothecary Zamah, a 45-minute
+  delivery to Thunder Bluff, no longer runs out on you. The guide now says to
+  leave it when Helbrim offers it, since the route doesn't go to Thunder
+  Bluff. Druids take it on the next Crossroads stop and hand it in first
+  thing on their Thunder Bluff trip.
+- Horde Barrens & Stonetalon: the last flight to Ratchet now shows only while you
+  carry Sputtervalve's or Mahren Skyseer's quests. Without them the guide no
+  longer flies you to Ratchet and straight back through the Crossroads for the
+  next guide. (#1676)
+- The Barrens (Horde 15-21) no longer sends you south-east to the Stagnant
+  Oasis for Tonga's seed test alone and then back north-west to the Dry Hills.
+  The seed test now goes with Verog at the same oasis, and the snapjaws for
+  Altered Beings with Hezrul at Lushwater Oasis (#1644).
+- Blacksmithing (Alliance): the Apprentice recipe steps no longer send new
+  smiths in Ironforge to Ironus Coldsteel, the weaponsmith, who teaches
+  nothing below 235.
+- Enchanted Gold Bloodrobe (Warlock): the guide no longer sends you to the
+  Burning Exiles at 31. The Smoldering Coal waits for level 37 and the Lesser
+  Infernal Stone for 35, as their mobs are 36-39; the Hatefury vials still
+  come at 31 (thanks, devanpy, #1667).
+- A short line under the guide window's XP line says how long your campfire
+  Boosted Rest lasts ("Boosted Rest: 42m") and, when you carry the Cozy
+  Sleeping Bag, whether it is ready or how long until it is. Party members who run Polestar show their
+  Boosted Rest in the party panel. Turn it off under Options > Quality of
+  Life > Trackers > Boosted Rest status.
+- A quest you work in one guide but hand in only in a later one (the Sceptre
+  of Light, looted in Desolace and handed in at Azore's tower in the Badlands)
+  now says so under its goal: "Keep this: you hand it in later in Badlands &
+  Desolace (37–38)".
+  When you finish the guide, the end window lists the quests still in your
+  log that a later guide hands in, under "Carried to later guides", so you
+  don't abandon them; with "Continue automatically" the chat names them.
+- Clean up quest log no longer calls a quest unneeded when a later guide
+  hands it in, even when that guide isn't loaded yet. A grey quest the next
+  guide hands in is listed only with Skip grey quests on and nothing later
+  needing it.
+- Gelkis and Magram Centaur Reputation: taking only the Magram's Buying
+  Friendship, or having handed in their first quest already, now takes you to
+  the Magram half of the guide, and a Gelkis player is no longer sent through
+  the Magram half at the end. The guide now has Carved Centaur Totems first:
+  both clans' Buying Friendship quests are offered only once it is handed in.
+- A quest giver who keeps a quest behind a chat option no longer gets a
+  "Not offered? Report it" line: the step says to try their chat option
+  first. Sovik in Orgrimmar gives Chief Engineer Scooty that way (#1762).
+- A quest its giver only offers while you carry another one (Henchman Valik's
+  errand while you have Krusk's Infiltration) no longer holds the guide once
+  that quest is handed in or out of reach: the step moves on and says why,
+  instead of sending you back to a giver who won't offer it (#1661).
+- Class guides wait for the right level before sending you after mobs well
+  above you: Whirlwind Weapon's exiles at 37 and Cyclonian at 38 (the Liferoot
+  and Bloodscalp tusks now come first), Celestial Orb's and Orb of Orahil's
+  Demon of the Orb at 38, the Obsidian Sentinel at 40 and the Tiara at 44,
+  Brutal Armor's Hillsbrad miners at 25 and Roogug at 26, Fire Hardened
+  Armor's chimaeras and Roogug at 26 and Gutspill at 30, Old Fire-Eye at 22,
+  the incubus's Withered Scarf at 24, Shard of the Green Flame's Jaedenar
+  essence at 53 (Azshara's now comes first), and Call of Air's totems at
+  33-36 and the Ravaging Tempest at 38.
+- Lookup shows the skill at which a trainer teaches each crafted item's recipe
+  as Forever's trainers ask it (about 300 items were off by up to 50 points,
+  e.g. Copper Mace at 15, not 55), and which trainers teach each profession.
+- The item, NPC and quest lookups behind the Lookup window, the pace line and
+  quest details take less time: an entry near the end of the data is found
+  as fast as one at its start, and an id the data doesn't have is
+  remembered as missing instead of being searched for again.
+- Guide steps: a collect line names the mobs that drop the item when only one
+  or two kinds of mob drop it, each at least one time in five (Dartol's Rod's
+  Wooden Key: kill Withered or Crazed Ancients); before, it named them only for
+  a drop chance of one in two or better (thanks collincusce).
+- Prison Break In (Horde, Hillsbrad Foothills and the City of Dalaran pick-up
+  guide): the arrow and map marks for the four Dalaran traitors, Ricter,
+  Alina, Dermot and Kegan Darkmar, now point at the camp where they stand,
+  about 100 yards south of where they used to point.
+- Steps where players died among elites now warn about them: the elites in
+  Elwynn's Jasperlode and Fargodeep mines and Shinyfinder Narf, Halikor on
+  Durotar's Thunder Ridge, the Razormane camp's Flesheaters and Berserkers in
+  the Barrens, and the Voidcallers at Darkshore's Tower of Althalaxx. Yeti
+  Fur (Alliance Hillsbrad) and the Burning of Spirits' gems (Horde Desolace)
+  now point at the mobs at your level, not at a camp four or more levels
+  above you.
+- Alliance Desolace (30-40): Carved Centaur Totems is now taken on the first
+  visit with Centaur Bounty. The Kolkar drop the totems with their ears, so
+  both are done at Kolkar Village and handed in on the same Nijel's Point
+  stop. Thanks to rockzors.
+- Alliance Desolace (30-40): Vahlarriel's Vengeance is now taken when you
+  bring Vahlarriel the Malem chest's part of her search. The first Nijel's
+  Point step asked for it before she offers it, so it could not be finished
+  (#1579).
+- Journey: with the new Options > Guide > Arrow & routes > Detour captions on, a walk that goes
+  round a town of the other faction says so under its step, for example
+  "Detour around Southshore". It only says so: the route and the arrow are
+  unchanged, and it is off by default (thanks shatteredeagle, #1501)
+- Quests the game hands in straight from the giver's window, with nothing to
+  accept, are no longer listed as "Accept" steps that never tick: Whirlwind
+  Weapon's Essence of the Exile at Bath'rah's Cauldron (reported by Fenn),
+  Syndicate Emblems and Junkboxes Needed for Ravenholdt, Fine Gold Thread,
+  Master Angler, the capitals' cloth donations, the Gahrron's Withering
+  cauldron delivery, More Al'Aketh Ears, Mortal Champions and Free Knot!. In
+  the leveling guides from 40 to 60 the same goes for the Scourgestones, the
+  Videre Elixir, Salve via Hunting, Beads for Salfa, the Timbermaw feathers,
+  Stranglethorn Fever, Locked Away, the Water Pouch and Troll Necklace
+  bounties, Morrowgrain and the Super Egg-O-Matic: the guide no longer waits
+  at an accept you can't take. You gather what they ask for and hand it in; a
+  repeatable one no longer comes back as undone after a reload.
+- When we answer a Discord bug report on GitHub (what causes it, a
+  workaround, when it's fixed), the answer now appears in your #bugs thread
+  too, and an edit to it updates the message there.
+- The Discord #known-issues channel now lists the problems we know about,
+  each with what to do until it's fixed, and says when a fix is on its way
+  or out. The bot keeps it up to date.
+- A bug report fixed in an update that's already out now says so in its
+  Discord thread ("the fix is out in Polestar X") instead of "will ship in the
+  next update", and isn't announced a second time with the next update.
+- A buy or collect line that is ticked off without the items in your bags (the
+  route moved past it, or you ticked it yourself) now says how many to get:
+  "Buy 3 Soothing Spices", not just "Buy Soothing Spices". (#1631)
+- A dungeon's entrance step (dungeon pick-up and attunement guides, Lookup's
+  dungeon steps and leveling guides' dungeon runs) now says "Need a group?
+  Press I for the group finder", with your own key for it. It doesn't show
+  inside an instance or when your party is full. The step itself reads
+  "Enter Wailing Caverns" instead of "Go to Enter Wailing Caverns", and the
+  pick-up guide's last line says where to hand the quests in after the run
+  without a slash command.
+- Dungeon pick-up and hand-in guides: a quest item's step names the mobs that
+  drop it ("Kill Burning Blade Fanatic or Burning Blade Apprentice for
+  Lieutenant's Insignia"), a "talk to" step says to click through the NPC's
+  dialogue, the quests already in your log are one line at the entrance
+  instead of a row each, and a quest giver or hand-in right beside you comes
+  first instead of after a trip across the world (#1589, #1590, #1591, #1593).
+- The Dungeons pages now say who a quest is for: "Warlock only" in the
+  class colour on The Orb of Soran'ruk, "Tauren only" and the like for race
+  quests, on the quest card, its chain lines and attunement rows. One you
+  can't take shows "Not for your class" (or race) with its name greyed, as
+  the pick-up guide already leaves it out; Lookup's rows name the class too.
+  Thanks to danagar for the report (#1730).
+- "Guide me to the entrance" no longer keeps the arrow and the journey on a
+  dungeon after you have been in it: the way there ends once you go through
+  the portal, and the arrow is back on your guide. On the way, the guide
+  window says where you are headed, with "Back to the guide". The map's
+  dungeon pins, the training banner's Show and the class card's Show me end
+  the same way once you are there. Any point of your own (a map click,
+  /way) can be let go of any time: "Back to the guide" in the arrow's
+  right-click menu, or the x on the journey's header. (thanks to Silverina,
+  #1686)
+- Dynamic Questing tells you about flight paths you pass: a friendly flight
+  master near you whose flight path you haven't learned shows as "Learn the
+  flight path at Thelsamar", with the guide's later step for it. Click it for
+  the arrow. Learning it now ticks that later step. Turn it off under Options,
+  Dynamic Questing, "Flight paths you pass".
+- Flights and walks between quest hubs say what they're for: "Fly to Camp
+  Taurajo" now reads "For Feegly the Exiled's quests" underneath, naming the
+  next quest giver or quest the trip leads to.
+- Dynamic Questing leaves a hand-in to the guide only when the guide walks you
+  to that NPC about now, staying close to them on the way. Before, it held back
+  any hand-in in the guide's next two steps, even when those steps first sent
+  you a few hundred yards away and back.
+- The "How close" setting's help now says what it measures: the distance to
+  the middle of an objective's spawn area.
+- Razorfen Kraul's page and pick-up guide: Elemental Aid (Horde Shamans)
+  now comes from Prate Cloudseer near Freewind Post once Call of Air is
+  handed in, and goes back to Rau Cliffrunner at Freewind Post, instead of
+  Rau giving it and Bath'rah in Alterac Mountains taking it. Storm, Earth,
+  and Fire and Heed My Call name Prate too (#1760). (thanks gabriel pasternak)
+- The guide no longer sends you to a town or camp where nothing is left for
+  you. When every step there is done, or doesn't apply to you right now (a
+  quest you don't carry, a flight path you already know), the walk there
+  passes and the guide goes on to your next work. Example: standing in Camp
+  Taurajo in Ashenvale & Thousand Needles, you were sent back up to Thunder
+  Bluff for nothing (#1596, reported by Redrett).
+- While you're here no longer suggests taking an escort quest early to save a
+  trip back: the escort starts walking the moment you accept it, so it waits
+  for its own step, which keeps its warning (#1618, thanks MattMer).
+- Steps with several independent field objectives now plan the remaining
+  trip to reduce backtracking, with a soft preference to leave quests above
+  your level until later. Priorities update as you level, while required
+  waits, interactions, camp safety and manual waypoint choices still hold.
+  (thanks Emlembow)
+- Horde: the Barrens guide learns Ratchet's flight path on your first stop
+  there, beside Sputtervalve, instead of after the beach. Tauren learn Camp
+  Taurajo's flight path when they meet Kirge Sternhorn on the way out of
+  Mulgore.
+- Take the marked flight (Quality of Life, Travel, Flight masters; off by
+  default): when the flight map opens, it flies you to the destination the
+  guide marked. Hold Shift at the flight master to choose yourself (#1621; thanks muffe, #1646).
+- The route no longer flies you back the way you came to walk on from a far
+  flight master: a landing more than 3,000 yards from where you're going was
+  priced by a straight line while your own walk was measured over the ground,
+  so from Camp Taurajo the way to Feegly the Exiled went back to the
+  Crossroads (reported by PSYzera). That landing's walk is measured now too,
+  and the route waits for it before it changes.
+- A walk or flight the guide passes because a flight comes next stays passed
+  once that flight lands. Landing in Camp Taurajo no longer sends you back up
+  to Thunder Bluff and then to Camp Taurajo again, and the same goes for
+  every other walk straight before a flight (Duskwood before the flight to
+  Stormwind, the tram before the flight to Southshore). Thanks to Etienne for
+  the report (#1768).
+- The arrow no longer picks a walk along a road over a flight, boat or
+  Hearthstone that gets you there sooner, and it no longer sends you to a
+  flight master to save a couple of seconds (#1603).
+- The card that says the Polestar founder is nearby now comes at most once a
+  day per account, and a /reload or relog no longer resets it (it was once
+  every half hour per session). Still never in combat or instances. The card
+  now shows the founder's own emblem instead of the gold star.
+- Herbalism and Mining loops lead through each zone's common nodes: a herb or
+  ore only a few spots carry no longer pulls a waypoint to itself or names it
+  (Mulgore's loop is back at its Peacebloom and Silverleaf spot instead of a
+  Stunted Silverleaf one). The step's tip still lists the rare kinds.
+- Gear advice: a quest you are about to accept now shows a muted line "Reward:
+  <item> +N% · at turn-in" when its best reward choice is an upgrade for you,
+  so you can see a good reward before you start the quest. It stays off with
+  gear advice off. (idea by IgorMagals, built by shatteredeagle, #1494)
+- When the guide window reaches its maximum height, the goals list now ends on
+  a whole goal instead of cutting a two-line goal in half under the tip (the
+  rest still scrolls).
+- Group quests: when the route passes a group quest because you chose to skip
+  it (or set every group quest to skip in Options), the guide window says so,
+  naming the quest and where to change the answer, instead of moving on
+  quietly (thanks Optimistic Teammate).
+- The guide window has a Lookup button that opens search directly, with the
+  search box ready to type in (thanks fekz; built by MattMer, #1615).
+- The guide menu's "If you finish this guide" card no longer counts
+  thousands of kills for a quest item it only has a stray drop rate for:
+  the Hillsbrad Foothills & Arathi Highlands guide said +12 levels from
+  120,188 kills, and the Dustwallow Marsh, Desolace and Badlands guides
+  over 3,000 kills each. Thanks to Mateo for the report (#1697).
+- Polestar Guides unticked in the AddOns list (it sits indented under Polestar
+  there, and ticking Polestar alone leaves it off): Polestar now says so
+  instead of "No guides installed", asks once at login (never in combat), and
+  the guide window and the guide menu have a Turn on Polestar Guides and
+  reload button that turns it and its race, faction and walking parts back on
+  for all your characters.
+- A click on the step's header in the guide window, or on one of the step's
+  goals on the world map, now leads the arrow there the same way a click on
+  the goal's line does. A click on the arrow then moves on to the goal's next
+  spot again: before, the arrow stayed on one spot, for example on the
+  Discarded Fishing Toolbox in Loch Modan, which lies in one of several places
+  (#1653, thanks Rheuz).
+- The Hearthstone and quest item buttons no longer stay on screen during a
+  flight: they go while you're on the taxi (the step key skips their items
+  too) and come back on landing if the step still needs them. Flying to the
+  hearth's town instead completes the step when you land there. Flying over
+  a hearth town or an "enter" place on the way somewhere else no longer
+  counts as being there.
+- A click on the minimap button now hides everything Polestar shows: the
+  guide window, the arrow, the buttons, alerts and toasts, the lines and pins
+  on the map and minimap, the marks on your bags, quest windows, nameplates
+  and tooltips, and its sounds. Click again and it all comes back as it was;
+  your guide keeps up with what you do meanwhile. The button dims while
+  Polestar is hidden, and Polestar stays hidden after a /reload. The floating
+  button, Polestar's entry in the addon list on the minimap, a new "Hide/show
+  Polestar" key binding and /polestar hide do the same. In a fight the action
+  buttons go or come back when it ends.
+- The minimap button's right-click menu now has the guide window, the arrow,
+  "Hide Polestar" and, right under it, "Keep the arrow when hidden": with it
+  ticked, hiding leaves the arrow, its travel button and its arrival sound.
+  It is set per character, and also under Options, Guide, Window, Show and
+  hide, and with /polestar hide arrow. Opening the guides, Lookup or the
+  options brings a hidden Polestar back.
+- Hillsbrad Foothills & Arathi Highlands (Horde, 29-33): if you skipped the
+  22-25 Hillsbrad guide, the guide now starts with Darthalia's first Battle of
+  Hillsbrad quests and Krusk's The Rescue from Tarren Mill, so the rest of the
+  Battle of Hillsbrad and Infiltration are no longer hidden. Players who did
+  the earlier guide see no change (#1660, thanks creazy231).
+- Hillsbrad Foothills (Horde): the Flame of Uzel step now warns that Giant
+  and Mountain Yetis (32-34) stand around the flame in pairs and the rare
+  Frostmaw (37) roams nearby, and how to light the flame safely at 30-31
+  (thanks Tincho).
+- Hillsbrad Foothills & Arathi Highlands (Horde): Helcular's Rod points at
+  the Foothill Caverns' Cave and Ferocious Yetis (30-32) instead of touring
+  the cave of 32-34 yetis further north, where players at 29-30 were sent to
+  farm it (thanks, Kolbi, #1695).
+- Horde Ashenvale & Silverpine (21-22): Ashenvale Outrunners (level 24) now
+  waits for the second Ashenvale visit at 26, where it is taken at the
+  Warsong lumber camp between Torek's assault and Sharptalon's woods, instead
+  of sending you after level 23-24 night elves at 22.
+- Horde Ashenvale & Thousand Needles: the Galak centaurs step tells you not to
+  wait for the Galak Messenger, who walks a long path between the camps; his
+  note and quest stay optional.
+- Horde Hillsbrad & Arathi (29-33) now says in the guide list why most of its
+  quests are level 32-34: on purpose, for their experience, with a reminder
+  to pull the Syndicate, Dalaran's guards and the ogres one at a time.
+- Horde Skyborne Shamans now get Storm, Earth, and Fire (Call of Air) among
+  the quests Polestar shows as available and as follow-ups: the quest data had
+  it closed to them. The data also keeps Forever's own race limits on the
+  Zephras Isle quests both Skyborne starts share and on other quests a newer
+  version of the community quest database narrows, so updating it later won't
+  hide quests from the races that take them.
+- No more stutter while the arrow guides you indoors (the Undercity, buildings,
+  caves): reading which floor you're on took up to 40 ms several times a
+  second there, and now takes a fraction of a millisecond. The arrow points
+  and picks your floor exactly as before (#1682; thanks to filthy and Noxis).
+- The journey under the step no longer lists the same walk twice. A walk to a
+  zone crossing and the walk across it read "Go to Durotar" two times over;
+  now they're one row, "Walk to Durotar", with their times added. The arrow
+  says "Walk to <zone>" at a crossing too.
+- Favor for Krazek explains that Lesser Bloodstone Ore needs Mining 75, with
+  the Auction House or a miner friend as alternatives, both at pickup and in
+  Drywhisker Gorge. The quest is optional throughout, so players without the
+  ore can continue with Myzrael and the rest of the route (thanks Fyurie;
+  built by MattMer, #1609).
+- When you level up, a quiet card on the guide window shows the class spells
+  you can now train, with the game's tooltip on each icon, what they cost
+  together, whether you can pay it, and where to train: your guide's own
+  training stop when it is a few steps away, else the class trainer that fits
+  your route, with a button for the arrow. It goes by itself, and stays away in combat, in
+  dungeons and on levels with nothing new.
+- Your action bars keep the exact rank you put on them, so after training
+  (and at login) Polestar now lists the spells on your bars that are a lower
+  rank than your spellbook's, and Upgrade puts the highest rank in those same
+  buttons, out of combat. Macros and items are never touched. Right-click a
+  spell on the card to keep it at its rank; a lower rank you put on a bar
+  yourself is kept too. Both are under Options > Quality of Life > Vendors >
+  Trainers.
+- World map objectives drawn as areas cost much less while you zoom or pan
+  the map, on OpenMap's map too: only the areas around what you're looking
+  at are drawn, not every one on the zone or continent.
+- Mulgore: Seer Graytongue and the shrine of An'she and Mu'sha now come during
+  the Mountain Cougar hunt (the Seer's tent stands in the cougars' hills),
+  instead of walking up to Grull and back down to the Seer.
+- Nearby services no longer walks you out of a capital and back in: asking for
+  Orgrimmar's First Aid trainer from inside the city sent the arrow out of the
+  gate into Durotar and round, because the data also lists Arnok on Durotar's
+  map. The city's own spot now wins, for every service NPC listed on both maps
+  (Orgrimmar, Thunder Bluff, Darnassus, the Undercity and Ironforge).
+- Nearby services and the service pins on the map lead to the right floor in
+  stacked towns: asking for Reagents in the Undercity sent the arrow to the
+  top of the lifts, over Thomas Mordan's spot, instead of down to him in the
+  Trade Quarter. Every service NPC and mailbox with a known height is now
+  sought on its own floor (#1639).
+- Playing together: a party member on another Polestar version gets one line
+  in chat per session ("Ana is on Polestar 0.3.6: your guides can differ."),
+  since guides change between versions. Under a quest goal, a member who
+  already handed the quest in now reads "already done" instead of just lacking
+  it, and a member whose class or race can't take the quest is no longer
+  listed. The party sync notice now comes the first time a member's progress
+  shows, and says both ways: you and your party see each other's quest
+  progress.
+- Clicking a party member to have the arrow lead to them now chimes once when
+  you reach them, and then the arrow is back on your guide. Before, the chime
+  could play over and over while you kept up with them. On the way, "Back to
+  the guide" in the guide window cancels it. It ends by itself if they leave
+  the party or go offline, instead of moving on to whoever took their place
+  in the party. (thanks to a player on Discord)
+- Less work in the background, so fewer hitches: item data arriving for
+  items gear advice never looked at (trade chat links, vendor pages) no
+  longer makes the guide and the bag arrows recheck everything; a party
+  member's XP gain repaints only the party panel instead of the whole
+  guide window; the party panel reads the party once per repaint instead
+  of twice; and the first item tooltip, quest loot line or quest accept of
+  a session no longer stalls for a moment while the quest database builds
+  its indexes. Nothing shows or reacts differently.
+- A dungeon's pick-up guide now says why each quest out in the world is in
+  it: "Needed for “The Wrath of Rath'mael”" on Rear Guard Patrol in the Ruins
+  of Lordaeron's, "Leads to ..." on a breadcrumb. Quests built on the spot
+  (pick-up, attunement and Lookup guides) also warn "Elite: group advised"
+  when a step asks you to kill an elite out in the world or collect what one
+  drops, as the leveling guides do.
+- Profession guides know more of Forever's trainers and rules: Herbalism,
+  Mining and Skinning ranks ask no character level, nor do Cooking's and First
+  Aid's Journeyman; the arrow can now send you to Kamari (Orgrimmar), Dan
+  Golthas (Undercity) and Shelene Rhobart (Brill) for Leatherworking, Cook
+  Torka (Razor Hill) and Pyall Silentstride (Bloodhoof Village) for Cooking,
+  Vira Younghoof (Bloodhoof Village) for First Aid, and more. Rugged Leather
+  and its kin are learned at 225, the Tanning Rack at 125 (Forever's
+  2026-11-06 hotfixes), Forever's leather armor and pants patterns 5 points
+  before they turn yellow.
+- Profession guides rebuilt on Forever's trainers and recipes: Leatherworking
+  takes 150-225 on Heavy Armor Kits, Barbaric Shoulders, Guardian Gloves and
+  the Nightscape Headband and Pants, since Forever's trainers teach Thick
+  Leather at 175 and Rugged Leather at 225 (thanks Syrio86, #1553). Cloth for
+  First Aid, Tailoring and the other crafts is counted in your bags (keep what
+  you loot, take it from your bank or buy it), never a farm trip; Night Elf
+  miners start on Teldrassil's Amber; and each guide's header names the
+  trainers that teach each rank and from which skill.
+- Profession guides start where you are: load one with First Aid at 120 and it
+  opens at the 115-125 bandages, not at skill 1. Each skill range is a heading
+  over its steps ("First Aid 1-40"), the one your skill is in highlighted, and
+  the materials ask only for what the range still needs (no Linen Cloth for
+  ranks you have passed). Skill-ups and new ranks update it as you go; a rank
+  you still need to train is never skipped.
+- Profession guides: the Expert and Artisan training steps point only at the
+  trainers who teach that rank on Forever. Expert Leatherworking no longer
+  sends you to Simon Tanner, Fimble Finespindle, Karolek or Arthur Moore, who
+  teach only up to Journeyman (thanks mutaka, #1608). The same fix covers
+  Alchemy, Blacksmithing, Engineering, Tailoring and Enchanting, and Skinning
+  no longer lists Killian Sanatha, who teaches Fishing.
+- An item you loot that starts a quest you can take now shows on the quest
+  item button with a glow until you click it or take the quest. The step's
+  own item still comes first, and several such items wait their turn, oldest
+  first. Items for another race or class, or above your level, never show.
+  Option: Show quest-starting loot (on by default).
+- Inside a dungeon or raid, the quest tracker shows only that instance's
+  quests, and Polestar's quest markers follow. The quests you were tracking
+  come back when you leave, in the same order, even after a reload inside.
+  Option: Track only dungeon quests in dungeons (on by default).
+- Added /rl as a shorthand for reloading the UI (thanks RikyZ90, #1503).
+- Added a Train All button to the class trainer window (Quality of Life >
+  Vendors > Trainers, on by default) that learns every available skill in one
+  click and prints the total spent and any skills it could not afford; the
+  auto-learn option is now called Auto-learn new spells, to tell it from the
+  button (thanks RikyZ90, #1503).
+- Twenty quests now show the experience they really give on Forever, taken
+  from players' recorded hand-ins (Good Steel, Baited for Success, Expanding
+  Horizons and others), so the level estimates along the guides are closer.
+  Call of Fire also lists Teo Hammerstorm in Dun Morogh as a giver.
+- Polestar's Target, quest item, Hearthstone, rare, bag and travel buttons can
+  now be bound from the game's Quick Keybind Mode (Options > Keybindings, or
+  an action bar addon's /kb): hover one and press a key. While that window is
+  open, the buttons the guide doesn't need right now show dimmed in their
+  places so you can bind them too. Polestar's key bindings, the Recorder's
+  included, now have their own Polestar section in Options > Keybindings with
+  shorter names that fit the list, and searching "polestar" there finds them
+  all.
+- The report box takes up to 1,000 characters, so you can say everything
+  that went wrong; it grows as you type, then scrolls. Copy report always
+  keeps your words whole: when the report wouldn't fit in one Discord
+  message, it leaves out the details that matter least (other addons,
+  settings, guide packs, far-off goals, the quest log) and says so at its
+  end. "Open on GitHub" carries your whole description too, except a very
+  long one in Cyrillic, Chinese or Korean, which GitHub's link can't hold.
+- The "Report a problem" window no longer draws the whole report over
+  itself after you change the UI scale or window size, and a long report
+  (many addons, a repeating error) now scrolls inside its box under Copy
+  report instead of making the window taller than the screen; Copy report
+  still selects all of it, and in any of Polestar's copy boxes Ctrl+A
+  (Cmd+A on a Mac) selects everything again. The dungeon
+  page's title also stays hidden over the dungeon's picture after such a
+  change (#1753).
+- Reset guide progress keeps the guide where your quests put you. It clears
+  your check-offs and skipped steps from your last quest progress on, and
+  no longer sends you back to a step you skipped long ago because its
+  quests can still be taken. A step you skipped before that comes back when
+  you click it in the step list (#1764).
+- Fixed a Lua error ("Engine.lua: table index is nil") when the guide moved
+  past a quest that starts from an item while that quest couldn't be taken
+  (reported by Fyurie). The notice now names the quest the item starts.
+- Fixed a repeating Lua error ("Engine.lua: attempt to compare nil with
+  number") after picking another spot of a "kill these as you meet them"
+  goal by hand while the other spots had been worked lately (reported by
+  doctor-house).
+- Browse all steps: a click on the step number in the guide window lists every
+  step of the guide in place of the step card, each with its people and goals,
+  done ones ticked and the live step marked. A click on a step looks at it; a
+  second click on the number or Escape closes the list. In every look and in
+  compact mode (thanks TTik3r; built by aalejandrofer, #1678).
+- Class quest cards and dungeon heads-ups now come one level before their
+  quest's level, not as soon as the game lets you take it. The game often
+  offers these quests 3-5 levels early (The Eye of Bhossca, level 35, at 30),
+  so several cards and tabs piled up at once. The guide list and a dungeon's
+  page still open them early when you want them. A dungeon heads-up's "Pick
+  up the quests" takes the quests it offers now and says when the rest come
+  back.
+- "Suggested for you" lists the guide after an open one from one level below
+  it, not two.
+- Less work on every step change and every few seconds while you play: the
+  guide counted the done steps of every open tab each time, for a number
+  only a tab's tooltip and the guide list show. It now counts them when you
+  hover a tab or open the guide list.
+- A step change early in a long guide no longer stalls a frame for the pace
+  line under the steps: the levels each step's quests and kills give are
+  worked out once, not again from the start of the route each time.
+- Alliance Tanaris (40-50): the Mirage Raceway step no longer asks for
+  Zamek's Distraction. It is part of Keeping Pace, which the Alliance route
+  leaves out, so Zamek never offered it and the step could not be finished.
+- The target button names every creature a step's quest item works on and
+  every creature its kill counts: on Kodo Roundup it offers the Aged, Dying
+  and Ancient Kodos the Kodo Kombobulator tames, not just the Aged ones
+  (thanks rockzors, #1614).
+- On collect steps whose spots run through several camps, the target button
+  names the mobs of the camp the arrow takes you to: on Centaur Bounty the
+  Magram at Magram Village, not the Kolkar of the step's first camp (thanks
+  rockzors, #1616).
+- The target button and the step key now reach the While you're here mobs on
+  a step that sends you to an NPC: while you're farther than the While you're
+  here radius from the step's NPCs, the mobs come first and the NPC after;
+  once you're close, the NPC comes first and the mobs after. Thanks Emil
+  (#1623).
+- A timed quest your guide doesn't hand in now gets its own row at the top of
+  the guide window: its time left, where it goes and about how long the trip
+  takes, and "this guide doesn't go there". Click it to point the arrow at the
+  quest's hand-in, or right-click to hide it until the timer ends. Timed
+  quests no guide picks up also count down now when the game shows no timer.
+- The class training reminder no longer sends you to another trainer when
+  your guide trains you within the next 10 steps: it says "The guide trains
+  you in 10 steps (Orgrimmar)." instead. A level-18 Tauren at the Crossroads
+  was told to go to the Valley of Trials while the guide was about to train
+  them in Orgrimmar.
+- Training lines now say what they mean: "Learn new spells from <trainer>" at a
+  class trainer, "Learn <skill> from <trainer>" for a weapon or profession skill,
+  and "Learn from <trainer>" otherwise, instead of "Train at <trainer>", which
+  could read as "grind here". (#1669)
+- Profession training steps point only at trainers who teach at your skill.
+  A trainer only offers training once your skill reaches their level (the
+  Undercity's Doctor Herbert Halsey from Alchemy 125, Josephine Lister from
+  Tailoring 200, a city trainer from 50), so Journeyman Alchemy no longer
+  sends you to Halsey (#1708), Linen Belt no longer to Josephine Lister
+  (#1498), and Expert ranks no longer to the Artisan trainers far away.
+- Guide window, Transparent style: the soft shade behind each line is light
+  again. In 0.3.6 it drew as a black block behind the text (#1684).
+- Guide window and party panel: a count like 0/6 never splits across two
+  lines any more; it moves to the next line whole (#1684).
+- After a theme change, confirm dialogs still dim the screen behind them
+  instead of turning it black, and the world map's info bar stays
+  see-through.
+- After an update adds a step behind you for a quest you already carry, the
+  quest now shows under "Still to do" (and While you're here offers it) even
+  when its hand-in is still ahead in the guide. After 0.3.6, The Sacred
+  Flame's phial steps in Ashenvale went missing this way for players already
+  past Raynewood Retreat (thanks creazy231, #1595).
+- Polestar now tells you when a newer version is out. At login, a card on
+  the guide window says which version is out, which one you're on and how to
+  update (Polestar Client can do it for you); What's new gives you the
+  release notes' link and Got it keeps the card away for a day. A line in the
+  guide window stays until you update. Two or more updates behind, the card
+  says so and still shows (once a day) with its option off. The newest
+  version comes from Polestar Client when you have it, else from party and
+  guild members running Polestar, and from players of your faction you
+  target or mouse over outside cities (one hidden version check each, at
+  most once a week per player and 10 a session; off with party sharing or
+  its own option). Never in combat, in dungeons or in the
+  first minutes of a fresh install; the option is under Options > Guide >
+  Window.
+- When you report a problem from an older Polestar, the report window asks
+  you to update first (your problem may be fixed already), and the report
+  says which version is the newest.
+- Polestar Client tells the addon the newest Polestar release after each
+  check for updates.
+- Updating mid-guide keeps your place when the new version changes a step
+  you'd already passed. Updating again in the middle of a guide no longer
+  brings back steps an earlier update had passed for you, and a guide the
+  update did not change keeps your place and everything you checked off or
+  skipped.
+- The walking router uses far less CPU while you follow the arrow round an
+  objective: it no longer searches a whole map tile every time the arrow asks
+  again from a few steps on, so fewer frames go over its budget. Walks and
+  their costs are as before (thanks AlverezYari).
+- Fixed a Lua error ("attempt to index local 'was'") when the walking line of
+  a later part of your route found no path while its sketch was still being
+  drawn.
+- While you're here shows an objective once, however many steps of the guide
+  hold it: Raptor Horns, collected on each Barrens raptor camp visit, no
+  longer fills three rows. The row names the earliest of those steps and
+  measures to the camp nearest you, and dismissing it dismisses it for all of
+  them. A hand-in or pick-up that several steps hold shows once too.
+- Zephras Isle: after Lorthuna, the arrow no longer says to hearth back to
+  Valanaar. Routes now know both portals on the isle, the shrine's portal up
+  to the Rohashi Spires and the Portal to Valanaar beside Lorthuna, so the
+  arrow takes the portal down. (#1674)
+- Simplified Chinese: the Loch Modan, Redridge & Westfall guide (19-21)
+  has a native speaker's review, checked by playing through the route;
+  names follow Forever's own Chinese data, not retail's (thanks 山猫, #1803).
+
+### For guide authors
+
+- In a guide whose `class` header names a class, that class's own spells are
+  name tokens even where an NPC, object or item has the same name: in a Mage
+  guide "Cold Snap", "Ice Block" and "Frostbite" are now the Mage spells, no
+  longer the staff, the object or plain words, so a German client shows the
+  spell's name in a Cold Snap step, not the staff's. No `reward spell` line is
+  needed for that; the guide's own names still come first, and a place keeps
+  its name (#1504, thanks Tom; built by FlexusDev, #1519).
+- A `learn` of a class spell (or a talent, or a spell Forever added) no longer
+  warns "spell N is not in data ... (new Forever content?)": a spell one of
+  the client's skill lines teaches is known, and `learn <spell>` without a
+  quoted name takes the client's name for it. A spell the client does not
+  teach still warns, a profession's recipe still needs professions.json, and
+  `craft` still needs the recipe in data (#1505, thanks Tom; built by
+  FlexusDev, #1520).
+- The compiler writes `carriedTo` (a guide id) on the quest work of a quest
+  the guide leaves for a later guide of its chain to hand in, when every
+  route and every character the goal applies to hands it in there
+  (GUIDE_FORMAT.md, "Quests carried to a later guide"). Nothing to write in
+  the guide; recompile to get it.
+- An `accept` of a child quest compiles its `parent` (the quest it is offered
+  under) from the quest data; Polestar passes the accept once the parent is
+  handed in, or while the parent is not in the log and the guide no longer
+  brings it (docs/PACK_FORMAT.md).
+- New goal modifier `collect <item> xN anywhere`: a bag count with no place,
+  so the arrow never leads to it. Without it a bag count is placed at one of
+  the item's sources, which for cloth is one humanoid of hundreds near
+  wherever the guide happens to be. The profession guides count their cloth
+  this way.
+- The compiler gives a `kill` bound to an objective the data credits on
+  several creatures, and a `use` of the item such a quest hands over, those
+  creatures as `fromNpcs`; a `collect` whose spots hold sources its point
+  leaves out gets them in `fromNpcs` too, with `fromNpcsAt` saying which
+  spawn at each spot (docs/PACK_FORMAT.md). The target button reads both.
+- New guide keyword `section <Profession> <from>-<to>` (GUIDE_FORMAT.md
+  "Sections"): a profession guide's skill range as a heading over the steps
+  that follow it. Polestar marks a range's steps done once the player's skill
+  has passed it (a rank its steps train still holds them) and asks only for
+  the materials the range still needs. Older Polestar versions ignore it.
+
+### For contributors
+
+- `forge release credits` also counts a pull request that is still open but
+  merged into the release at its exact head (an integration branch's merge),
+  so a release built before its push to `next` thanks every contributor whose
+  work it carries.
+- Release gate for danger at the spot: `node tools/danger-gate.js` checks
+  every leveling guide's kill, collect and use goals against the hostile mobs
+  around them at the route's level (mobs well above you, elites, rares, packs,
+  high camps) and fails on any flag missing from the reviewed baseline,
+  `data/danger-baseline.json`, where each row gives its reason and evidence.
+  A new flag is fixed in the guide or reviewed into the baseline. (#1575)
+- The Discord bug bot no longer drops thread messages: what is said while a
+  post waits for the hourly limit is copied to the issue once it is filed,
+  messages sent while the bot was away or that GitHub failed to take are
+  caught up, edits to a follow-up rewrite its comment, and a post its player
+  tagged In progress is filed instead of skipped. Pins and renames are no
+  longer copied as comments. Screenshots over 5 MiB (full-size PNGs) are now
+  copied to GitHub as WebP instead of left as a Discord link.
+- `polestar studio` renders a feature as it looks in game without logging
+  in: scripted scenarios (a character, a place, a guide some steps in, the
+  bags, bars and party, then a ding, a hover or a party member's message) run
+  the real addon on the test client, with spells, items and tooltips from the
+  client's own tables and client art from a local cache that is never
+  committed. `--serve` shows them on a local page that re-renders on every
+  Lua change; `--checkout` renders another branch's worktree. See
+  tools/README.md, "The Feature Studio".
+- A batch's full suites, guide compile and playtests (per guide group and
+  class), and gates (skip-ahead and upgrade cases, the guide pack's memory,
+  lint, reported cases) now run on GitHub's runners, started by hand on a
+  pushed branch and compared with `next`, with reference data built there
+  from public sources: docs/CI.md.
+
+### Forge
+
+- Item corrections can add droppers every source missed (`addDrops`,
+  `{ npc: [ids], object: [ids] }`, added with no rate), as players'
+  recordings show them. First use: Carved Centaur Totem from the Kolkar and
+  Magram centaurs (#1602).
+- The data build reads the community quest database's player-trace quest XP
+  (`xpDB-traces.lua`, from 1.0.13) after its classic table, the traces
+  winning; players' recordings still rank above both.
+
+## 0.3.6 (2026-11-10)
+
+### For players
+
+- Hovering a quest to accept in the guide window now says why its giver may
+  not offer it yet: "Level" shows the level the quest needs, in red while
+  you are below it, and "Needs" names the quests you still have to hand in
+  first. (thanks Xaden Ryan)
+- Nearby services and the class-training reminder send a Shaman in Thunder
+  Bluff to Siln Skychaser on Spirit Rise, not down to Palah Thunderhoof in
+  Mulgore, and offer Stormwind's priests Nara Meideros too. (thanks Solgnir
+  and muffe)
+- The gear advice no longer suggests a profession tool as your weapon: a
+  Skinning Knife, Mining Pick, Blacksmith Hammer, Arclight Spanner or Frying
+  Pan is never an upgrade over the weapon you fight with. (thanks
+  Staatiatwork)
+- Image of Archmage Modera is shown only at the Kirin Tor camp in Silverpine
+  Forest, where she stands, no longer by Dalaran's sewer entrance in Alterac
+  Mountains: the Arathi Highlands guide's An Alarming Request hand-in and the
+  City of Dalaran pick-up guide send you to her. (thanks rockzors)
+- Gear advice no longer overrates items with bonus damage to several spell
+  schools (Staff of Soran'ruk now ranks below Spine of the Devourer) (thanks
+  rockzors)
+- Dungeons: two turn-in NPCs the data placed nowhere now have their spot, so
+  the pick-up and hand-in guides send you to them: Lady Dena Kennedy in
+  Stormwind City for the Alliance's Crest of Lordaeron (Ruins of Lordaeron),
+  and the Deathstalker Agent in the Wetlands for the Horde's Dragonmaw Rumors
+  and Open the Maw (Excavation Site: Wetlands).
+- Dungeons: "Hand in the quests" for Wailing Caverns now takes The Glowing
+  Shard: it sends you to Sputtervalve in Ratchet first, then to Falla
+  Sagewind to hand it in and take In Nightmares. A dungeon quest whose only
+  open quest-log lines are to speak to someone outside is now handed in
+  after that talk instead of being left out as not finished. (thanks
+  TrustmeXD)
+- With six guide tabs open, a dungeon's pick-up, hand-in or attunement guide
+  and the Codex's "Guide me" no longer replace the guide you have open
+  (often your leveling guide); they say that six tabs is the limit, as the
+  guide menu does. A hand-in guide still takes the tab of a pick-up guide
+  you have finished. (thanks Kolbi)
+- After an update that moves a part of the route to another guide, your
+  guide tab follows your quests: 0.3.5 turned Stonetalon Mountains &
+  Ashenvale (Horde) into Ashenvale & Silverpine Forest and moved Sun Rock
+  Retreat to The Barrens & Stonetalon Mountains, so a character in the
+  middle of Sun Rock found the tab in another zone. A tab whose guide kept
+  less than half of its steps now moves, once your quest log is in, to the
+  leveling guide that has most of the quests you carry, and chat says where
+  it went. (thanks Kolbi)
+- The guide window's pace line, near a guide's end, says the level the route
+  gets you to ("On pace for level 22.4 by step 97") instead of the guide's top
+  level, which a character already at that level was told it was on pace for (#1330, thanks mcclaskiem).
+- Horde: The Tear of the Moons (a level 30 quest beside General Twinbraid) is
+  done at about 28, on the road from Camp Taurajo to the Great Lift in
+  Ashenvale & Thousand Needles, instead of at 26 in The Barrens & Stonetalon
+  Mountains, where the guide told everyone to reach level 28 first (#1333).
+- A walk the guide labels only with a zone's name no longer reads "Go to
+  Mulgore" while you are already in Mulgore: it says where it leads, "On
+  through Mulgore to The Earthen Ring". In Ashenvale & Thousand Needles, the
+  walk from Camp Taurajo to the Earthen Ring camp is named for Skywatcher
+  Plateau, with a tip on the way up. (thanks Tropix)
+- Ashenvale (Alliance): Insane Druids now leads to the mouth of The Dor'Danil
+  Barrow Den before the three druids, not onto the hill above them, and its
+  tip says they are inside the barrow, apart, rather than at the Forsaken camp
+  (#1336, thanks Bennistrov). Teldrassil and the Darnassus reputation guide
+  lead to the Ban'ethil Barrow Den's mouth the same way before the relics and
+  Oben Rageclaw.
+- Darnassus: the arrow to Mathrengyl Bearwalker and Arch Druid Fandral
+  Staghelm, upstairs in the Cenarion Enclave's druids' building, now leads to
+  the building's door and then straight to them, instead of round past the
+  hunters' building onto a ledge outside, behind the wall (#1338, thanks
+  Jaesais). This covers the druid class guides (Cure Poison, Aquatic, Bear
+  and Cat Form), Teldrassil, Darkshore, the Wetlands, the Hinterlands,
+  Western Plaguelands, Silithus and the Darnassus and Cenarion Circle
+  reputation guides. A second quest at the same NPC (a turn-in before the
+  accept) keeps the straight arrow too.
+- Every leveling guide now works when you start it without the guides before
+  it (a fresh start at its level, a skipped guide, or a character from
+  before 0.3.5's new route order). Quests that need a quest from an earlier
+  guide no longer sit in the guide as "Requires ... first": when that
+  earlier quest is a short trip in the same zones, its steps are added next
+  to the guide's own steps nearby; otherwise those quests are left out of
+  the guide for you. (thanks Malifax)
+- Quest names are in quote marks wherever they sit in a sentence, so they
+  read apart from the words around them: the arrow says Turn in “Your Place
+  in the World”, a notice Requires “A Threat Within” first. Each language
+  uses its own marks („…“ in German, « … » in French, «…» in Russian,
+  「…」 in Traditional Chinese, and so on). NPC and item names are unchanged,
+  and a quest name with quote marks of its own is not quoted again. (thanks
+  Havi)
+- Clicking a quest's objective or hand-in in the guide window before you have
+  taken the quest keeps the arrow on its quest giver and says "Take <quest>
+  first", instead of pointing at something you can't do yet (#1385, thanks
+  Bright).
+- A bug report marks the line the arrow points at with `[→]` when you picked
+  another line than the guide's current one (`[>]`).
+- Wailing Caverns pick-up: no more trip to Arch Druid Hamuul for The Barrens
+  Oases once you have outgrown it. It is only a lead-in to The Forgotten
+  Pools, which Tonga Runetotem gives without it, and the game hides it from
+  you once it is grey. Pick-up guides leave out every lead-in that is grey
+  for you. (thanks to the reporter of #1436)
+- A quest whose earlier quest the guide only lists for other races (because
+  your race does it in its own guide before) no longer shows as ready to
+  accept when you haven't done that earlier quest. A Night Elf in Darkshore
+  (15-19) who skipped the Night Elf Darkshore guide now gets those earlier
+  quests' steps, nearby, instead of a "Beached Sea Turtle" the game won't
+  offer. (thanks frostyends)
+- Leveling guides: a walking step no longer says just "Go to The Barrens" (or
+  another zone's name) and leaves you at a spot with nothing to do. Every such
+  step now names where the walk leads (a town, a camp, the next NPC), and the few
+  that pointed off the way, or back past where a hearth or flight had already
+  taken you, are gone (#1450).
+- The Hall of Thanes pick-up guide sends you to the Dark Iron Spies in Dun
+  Morogh for the Dark Iron Map that starts Underground Map. Pick-up guides now
+  collect a quest's starting item from the mobs outside whenever nothing in
+  the dungeon drops it, however rare the drop. (thanks SumnDaiy)
+- A "Train at ..." step now ticks when you train with any trainer of your
+  class that was missing from Polestar's list, such as Dargh Trueaim at the
+  Farstrider Lodge in Loch Modan (#1507, thanks doctor-house). Sixteen class
+  trainers were added; portal trainers still don't count as class training.
+- Loch Modan, Redridge Mountains & Westfall: Dwarves and Gnomes, who have the
+  Ironforge flight path from their start, fly there from Thelsamar instead of
+  being sent through the tunnel into Dun Morogh and turned back (#1508, #1518,
+  thanks Jeor and Magic).
+- Loch Modan, Redridge Mountains & Westfall: the walk east through Elwynn
+  points at the road below the Tower of Azora instead of into the tower
+  (#1509, thanks doctor-house).
+- The arrow no longer asks you to cast a class teleport to the city or zone
+  you are already in: a Mage in Stormwind walks across town instead of being
+  sent to Teleport: Stormwind. (thanks AUTUMNcore)
+- Wetlands, Dustwallow Marsh & Thousand Needles (Alliance): the walk east from
+  Highperch to the Mirage Raceway no longer points at the foot of Freewind
+  Post's lift, the Horde camp; it keeps to the canyon north of the mesa.
+  (thanks Bennistrov)
+- Nearby services: Mailbox finds the nearest mailbox again. Every mailbox in
+  the data had lost its side, so the search said there were none, even next
+  to one in Stormwind. (thanks Besaid)
+- A "Fly to" step now ends when you land, also where the game calls the
+  place by a longer name ("Fly to Crossroads" landing in The Crossroads,
+  Stormwind in Stormwind City, Grom'gol, Theramore, Feathermoon). Before, the
+  step waited for you to tick it. (#1530)
+- Bag space and selling junk: an item for a quest, or one that begins a
+  quest, is never offered for deleting and never sold, even when it is grey.
+  Noboru's Cudgel was deleted as junk, and its quest with it. (thanks
+  Diceshooter)
+- Ashenvale & Thousand Needles (Horde): your hearthstone is now bound at
+  Freewind Post when you come back with the Galak and Alien Egg hand-ins,
+  not on your first stop. If you left for the canyon without binding, the
+  guide used to send you back up the lift just for the bind. (thanks Kolbi)
+- The arrow no longer sends you from Darnassus down the portal to Rut'theran
+  Village when your goal is on Teldrassil: it leads you out through the city's
+  gate. The portal only goes down to the village, and the planner had priced a
+  walk from the village's boat pier straight up the tree. (thanks Phear)
+- Logging in and /reload are a little faster: Polestar now loads only the
+  translation for your client's language, not all nine (#919, thanks dhaern
+  for the report and muffe for the change).
+- Arathi Highlands and Stranglethorn Vale (Alliance): A Meal Served Cold is
+  left out. It must be back with Angus Stern in Stormwind within 30 minutes,
+  and the guides took it in Stormwind and only reached the basilisks two
+  guides later, so it always ran out.
+- Abandoning a quest the guide had passed no longer leaves the arrow on its
+  objectives: while the guide window asks, that quest's goals are greyed out
+  and the arrow leads back to its giver. New in Options, Guide, Automation:
+  "When you abandon a guide quest" can always go back for it or always skip
+  it, with a line in chat instead of the question. (thanks Havi)
+- The guide no longer points you at a quest you're too low level to take:
+  a leveling guide leaves the quest out of the step, carries on, and brings
+  it back when you reach its level; a reputation, class or dungeon guide
+  waits at it and says the level it needs (#1320).
+- Alliance 1-30 routes:
+  - Westfall: the north loop is one target per step in the order you walk it, with the livers, the vulture meat and
+    the bandanas picked up along the way. People's Militia part 2 and Alba's crates move to the Westfall walk at
+    19-20, where you go to Moonbrook anyway, so Westfall no longer ends with a Sentinel Hill - Moonbrook - Sentinel
+    Hill loop.
+  - Loch Modan: Crocolisk Hunting is taken at the Farstrider Lodge and done with Daggerfang on the east shore. A
+    character without The Defias Brotherhood from Westfall now skips that Westfall walk.
+  - Expanding Horizons goes to Baros Alexston on the Stormwind stop before the boat back to Darkshore, and his reply
+    to Thundris where that boat lands, instead of being carried for two more guides.
+  - Wetlands: Insane Druids and its barrow den are left out, The Eye of Paleth goes in on the last Menethil stop,
+    Trying Times is taken with Razormaw Needling, the Fen Creepers are hunted along the river near Rethiel, and
+    Astranaar's hand-ins happen on the first visit. A Night Elf Druid without Trial of the Sea Lion is no longer sent
+    to Moonglade.
+  - Redridge: Alther's Mill's Tarantula Eggs are now a goal beside the spiders (the hand-in waited on them unannounced).
+  - Teldrassil: Night Elves take Buzzbox 827 in Auberdine and finish it on the first beach walk.
+  - Dun Morogh's level range reads 1-14, where the route really leaves it.
+  - Trek to Ashenvale is taken in Auberdine at 21 and handed to Raene at 23 (it was held back until 28, after Volcor's escort, which it doesn't need).
+  - Auberdine: if Sentinel Selarin isn't beside Terenthis, the step says she respawns shortly (thanks to the #1089 reporter).
+  - Darkshore: a Night Elf without Washed Ashore now does it in Auberdine first, so the Beached Sea Turtles offer their quests (thanks frostyends).
+  - Steps the arrow pointed slightly wrong: Old Murk-Eye by the lighthouse, the murloc gills along the whole Westfall
+    coast, Aamelia Windfield's farmhouse and the cultist ears at Vayn's camp on Zephras Isle.
+  - Group quests you choose to do in Elwynn, on Zephras Isle and in Redridge (Gath'Ilzogg, Incinerator Gar'im), and
+    the optional Goaz Warders and Gol'Bolar smith's steps, now lead you there instead of being skipped at once.
+- Alliance 12-21: Westfall (now 11-17), Darkshore (15-19) and Loch Modan
+  (17-21) list the levels Humans arrive at too, so coming from Elwynn no longer
+  shows you as under-level for them.
+- Alliance 30-40: the guides hand in what they walk past (Sir S. J. Erlgadin, Bookie Herod's records, Krazek's
+  Cookery, Refuge Pointe, Fiora Longears' errand at Menethil Keep), and the Swamp of Sorrows ends on the road out.
+- Alliance 30-40: steps for a quest you carry (Carnage's flesh, the yeti fur, the Hillsbrad council, Bartolo's and
+  Lotwil's hand-ins, Trying Times' eggs) now lead you there instead of passing by; Bartolo's and Lucien's quests show
+  only when you carry the crafted items they want.
+- Alliance 30-40: Vahlarriel's Vengeance on the Thunder Axe Fortress visit, Retrieval for Mauren on the Mirage Raceway
+  basilisks, and the top-up to 34 in Stranglethorn as three short steps on the loop's own mobs.
+- Alliance 30-40, Desolace: Karnitol's chest is opened on the first visit, beside Azore's tower, so the south loop
+  dives for the satchel on its one trip to the north-west coast and stops at Nijel's Point once, at the end. Claim
+  Rackmore's Treasure! is open to every race, with the golden key from the coast's naga and the chest opened right
+  after the Serpent Statue.
+- Alliance 30-40, Arathi Highlands: one loop from Northfold Manor (the shards and Drywhisker Gorge, the eastern circle,
+  then Witherbark Village on the way south to Quae) instead of crossing the troll valley twice.
+- Alliance 30-40, Stranglethorn's second loop: the Shadowmaw Panthers and the Tumbled Crystals at Lake Nazferiti right
+  after Kurzen's Compound, where they live, instead of an arrow south from the north-west ruins and back; the Rebel
+  Camp's hand-ins on one stop at the end.
+- Menethil Harbor: the guide finds Glorin Steelbrow in the Deepwater Tavern, not up the keep.
+- Alliance 40-60, walking order: Theramore's first stop visits Archmage Tervosh
+  once; Feathermoon Stronghold and Gadgetzan take their quest givers in the
+  order you walk past them; Linken takes his raft finds on your first Marshal's
+  Refuge stop; Krakle is met as you come into Un'Goro Crater from Silithus;
+  MacKinley's step in Booty Bay says he is on the top floor. A character who
+  starts the Western Plaguelands guide without an Argent Dawn Commission gets
+  one from Argent Officer Pureheart before the scourgestone quests.
+- Alliance 40-60, quest givers you pass are visited then: Ghak Healtouch's
+  mushrooms and Prospector Ironband's urns are done from the Badlands at 43
+  instead of a second trip to Loch Modan at 47; Humans report to Captain Garran
+  Vimes before the Theramore boat and Night Elves see Thyn'tel Bladeweaver on
+  their Darnassus trip; Dorius Stonetender's escort follows the Grimesilt
+  outhouse, Forging the Shaft is handed in as soon as the dagger drops, and the
+  Searing Gorge steps use Velarok Windblade's Forever name; Erelas Ambersky,
+  Layo Starstrike, Rifleman Torrig, Geologist Larksbane and Commander Mar'alith
+  are visited on your first pass; Light's Hope's scourgestones come from
+  Corin's Crossing with Carlin's spirits.
+- Feralas and Winterspring (Alliance): the long level top-ups are split and
+  ground on the mobs your quests need. In Feralas half of the top-up before
+  Zorbin's quests is on the Rage Scar yetis, whose hides Pratt wants (the
+  Pristine Yeti Hide is now part of the route); in Winterspring the first part
+  is on the Frostfire Winterfall camp while Donova's and Salfa's kills count.
+- Stranglethorn Vale (Alliance 42): if you skip Nesingwary's three elite hunts,
+  the guide has you take their experience from the Skullsplitter trolls of
+  Zul'Mamwe, whose tusks Kebok wants, instead of three basilisk top-ups in a
+  row before Booty Bay. Un'Goro Crater (Alliance, second visit): Torwa takes
+  The Scent of Lar'korwi and gives the Bait and The Apes of Un'Goro in one stop.
+- The Hinterlands guide (Alliance 47-48) ends with a short Booty Bay stop for
+  everyone, not only for groups: Stoley's bottle for "Sea Wolf" MacKinley
+  (taken in Tanaris) and Fleet Master Seahorn's three Bloodsail captains on the
+  ships just south of town. In Felwood, the Felpaw furbolgs' Deadwood Ritual
+  Totem is part of the route; Kernda takes it on your next pass if the
+  Timbermaw aren't Neutral to you yet.
+- Felwood, Winterspring and Timbermaw Hold (Alliance 53-60): the Jaedenar
+  chain (A Strange Red Key, Rescue From Jaedenar, Retribution of the Light,
+  The Remains of Trey Lightforge) is now part of the route on the 58 visit,
+  while you clear Shadow Hold anyway; at 53 it was optional, inside a cave full
+  of linked groups. The Deadwood and Winterfall Ritual Totems and Meilosh's
+  Runecloth come from the furbolgs the route already kills and are handed in
+  when you pass Timbermaw Hold again, no longer optional.
+- Arathi Highlands guide (Alliance 30-40): the Alterac steps for the
+  Recovered Tomes and the Dirty Knucklebones now say which Crushridge ogres
+  are elite (Maulers, Mages, Enforcers and Warmongers, 36-39) and that the
+  Ogres and Brutes carry them too.
+- The arrow cycles a step's places by itself. When a quest's mobs or objects
+  are spread over several camps or spots, or a step has objectives in several
+  places, the arrow moves on once you've stood at a place for a few seconds
+  with nothing happening and you're out of combat. It goes to the nearest
+  place you haven't checked, never back to one you just left, and stays while
+  you're killing or looting. Cycling by hand (the objective's button in the
+  guide window, or the "Next waypoint" key) still works.
+- The arrow no longer swings back and forth when you walk close beside its
+  path.
+- The arrow's yards no longer count up as you approach the target while
+  walking beside its path.
+- Ashenvale guide (Alliance): Elemental Bracers now points among the water
+  elementals in Mystral Lake, where players make the Divined Scroll, not at
+  the lake's west edge.
+- Horde, Ashenvale & Silverpine Forest (21-22): Ashenvale Outrunners (a level
+  24 quest) is done on the way back from Thistlefur, after Ruul's hand-in at
+  Splintertree, instead of as the first Ashenvale step at 21, where the guide
+  window said "Behind" to players who were on the guide's pace.
+- Ashenvale: Raene's Cleansing asks for four Bloodtooth Guards and Ran
+  Bloodtooth's Skull, as the game does, instead of four kills of Ran
+  Bloodtooth.
+- Ashenvale (Horde): Tideress drops the Befouled Water Globe only once you have
+  Stonetalon Standstill, so the guide now takes that quest from Mastok in
+  Splintertree first and hunts Tideress with its elementals at Mystral Lake on
+  the way back (#1346).
+- Dungeons: the Sunken Temple page lists Haze of Evil (Alliance) and Zapper
+  Fuel (Horde), whose Atal'ai Haze drops only inside, and Shrewd Negotiations
+  is handed in to the Image of Archmage Modera outside the City of Dalaran.
+  (Arrives with the next data update.)
+- Dungeon hand-in guides say "turned in inside the dungeon" for quests whose
+  turn-in stands inside (Commander Gor'shak and Marshal Windsor in Blackrock
+  Depths, Bijou in Blackrock Spire, the Altar and Idol of Hakkar in the Sunken
+  Temple, the Hall of Thanes' Ghostly Attendant) instead of "nowhere known".
+  (Arrives with the next data update.)
+- Merchant's Favor reputation: a Heavy Quiver writ now waits until you have
+  bought one, and the guide no longer sends you to the Darkmoon Faire for a
+  Heavy Leather Ball: craft it or buy it at the Auction House.
+- Dungeon pick-up guides take one quest of each group that rules out the
+  others (Ahn'Qiraj's Paths of the Protector, Conqueror and Invoker; the
+  left and right pieces of Lord Valthalak's amulet) and follow the one you
+  already hold.
+- Reputation guides: old, low-level quests pay their full reputation in
+  Forever at any level, as players' recordings show, so the optional hubs no
+  longer say "if your first turn-in pays a fifth, skip these". The Darkspear
+  Trolls guide drops three Durotar quests that pay Orgrimmar only.
+- City reputation guides (Stormwind, Ironforge, Darnassus, Gnomeregan Exiles,
+  Orgrimmar, Thunder Bluff, Undercity, Darkspear Trolls) now start with the
+  leveling hubs in level order, then the cloth donations, and keep the level
+  55-60 quests for the end, so a low-level character sees steps it can do.
+- Orgrimmar and Darkspear Trolls reputation: the Valley of Trials hub takes
+  Report to Sen'jin Village, so Forgotten Loa Idols is offered in Sen'jin.
+  Thunder Bluff reputation: Fizsprocket's Notes comes before Ceasing
+  Operations, which Morin Cloudstalker offers only after it.
+- Stalk With The Earthmother: the guide counts the Seaforium Mining Charges,
+  the Pine Salve and the Fish Chunks from your quest log, and you may fillet
+  the smallfish anywhere: it need not be in front of Boarton.
+- Azshara (Alliance Mages, 50-51): Magecraft is taken from Dink in Ironforge's
+  Mystic Ward, and Archmage Xylem's Magic Dust and The Siren's Coral are done
+  on the Azshara stop: the dust at the Thalassian Base Camp with Kim'jael's
+  equipment, the coral at the Temple of Zin-Malor.
+- The Barrens (Warriors): Trial at the Field of Giants runs for 30 minutes,
+  and the guide took it long before the antennae. It is now taken from Ruga on
+  Jorn's stop after the thunder lizards, with a tip naming the time limit.
+- Elwynn Forest, Dun Morogh, Teldrassil and Zephras Isle (Alliance): if you
+  already have a profession, the guide now includes the starting campfire's
+  Camping 101 for it. You take it right after the cooking one and hand it to
+  that profession's trainer on a stop the guide already makes (270 XP each).
+  With auto-accept and auto turn-in on, the guide takes and hands in these
+  quests for you.
+- Brutal Armor (Warrior): the Dragonmaw Shinbone step shows only once Velora
+  Nitely's Dragonmaw Shinbones is in your log, and says why: the orcs drop no
+  shinbones without it.
+- Elwynn Forest: the Crystal Lake murloc step now warns that the murlocs stand
+  close together and pull in groups, the spot where most players died in
+  Elwynn.
+- Elwynn Forest, Dun Morogh and Teldrassil: Priests now get their level 5 robe
+  quests (In Favor of the Light / Garments of the Light, In Favor of Elune /
+  Garments of the Moon) in the leveling guide, on stops the route already
+  makes: the letter from the start-area trainer, the wounded guard or sentinel
+  on the way, and Friar's Robes of the Light or the Moon Robes of Elune on the
+  next town stop.
+- Class quests: at Brine in Call of Water (and every class step that hands
+  in one part of a chain and gives the next), the class card shows the
+  quest you carry until you hand it in, instead of an empty tick box for
+  the next part, which read as though your quest were not taken. A tick on
+  the next part says the one in your log is another quest of that name
+  (#1372).
+- In a class quest (or another guide that isn't a leveling guide), skipping
+  a step the rest of the guide follows from no longer says "Guide
+  complete": the window says why nothing is left and offers to undo the
+  skip. The menu's Skip is off when there is no step, and `/polestar skip`
+  says when there is nothing to skip (#1372).
+- A breadcrumb from another giver in your log (a Tauren Shaman's Call of
+  Water from Thunder Bluff where the Barrens takes Orgrimmar's) no longer
+  hides the rest of its chain behind "Requires Call of Water first" (#1372).
+- The start campfires' profession Camping 101s (270 XP each, for characters who
+  already have the profession) are now taken by auto-accept with the Cooking one
+  and handed in by auto turn-in at the trainer; before, auto-accept skipped them
+  and closed the window (#1559).
+- The arrow: in a cave where the game puts you on the continent's map rather
+  than the zone's, such as the tunnels before Blackfathom Deeps, the route
+  now knows which zone you stand in. Before, it could place you in the
+  neighbouring zone and tell you to hearth (to Camp Taurajo, 46 yd from a
+  Sapphire of Aku'Mai) or walk the long way round to that zone's border
+  (#1359).
+- Gelkis and Magram Centaur Reputation: the Valley of Bones steps wait for
+  level 35, the level its quests need. At Honored below 35 the clan's giver
+  had nothing to offer.
+- Class guides: the Horde Aquatic Form trip takes the Barrens half pendant on
+  the way to the zeppelin, so one sea crossing instead of two; Spellfire Robes
+  is taken from Josef Gregorian, who gives it; Tyr's Watch leads you back to
+  Hilda and Ephram for their hand-ins and tours Bandarion Keep in walking
+  order; Alliance Call of Water points at the Westfall shrine's water spirit;
+  a Dwarf shaman without the Archaic Rune is sent for it before Call of Earth;
+  Ravenholdt has you take Syndicate Emblems before you pick Syndicate pockets;
+  Holy Mightstone's Argent Dawn Commission and Moonsilver Blade's talk and
+  forging wait are proper steps.
+- Class quests: the "Class quest ready" card and the guide list now give a
+  heads-up under the title when it applies: a long chain (how many quests
+  across how many zones and continents), an escort, mobs well above the
+  chain's start level, or elite mobs ("bring a group"). A chain whose
+  objectives are elites is offered from two levels below its highest elite
+  instead of as soon as it opens.
+- Cloak of the Divine Storm, Brutal Armor and Fire Hardened Armor say they
+  start now at their first level, so a level stated later in the line no
+  longer reads as "you must be that level". Divine Storm also says that its
+  mobs are 28-30, so it is easier nearer 30 or with a friend.
+- Polestar Client: when it can't reach the Polestar recording server the
+  normal way, it tries other ways before giving up: IPv4 only, its own list
+  of certificate authorities added to your system's (only when your system
+  doesn't know the one that signed the server's certificate; your system
+  still checks it), and its own DNS lookup of the Polestar server by DNS
+  over HTTPS to Cloudflare and Google. The first that works is used until
+  the next start, and Status says which. If your proxy itself can't be
+  reached, that one upload goes without it. A wrong clock on your PC is
+  named as such, with the time it says. Uploads never follow redirects and
+  use HTTPS only.
+- Polestar Client 0.1.6 sends what Polestar Recorder's explorer mode maps in
+  Forever's new zones and dungeons, shows those records in plain words in
+  What we send, and has an Explorer mode switch in Settings > Recording.
+- Polestar Client no longer says "World of Warcraft is running" (and holds
+  addon updates back) while only the World of Warcraft Launcher or
+  Battle.net is open (#1484).
+- Polestar Client: when it can't reach the recording server it says why (a
+  DNS failure, a refused or reset connection, a certificate it can't check)
+  and what to try (a firewall, antivirus, VPN or proxy blocking Polestar
+  Client while your browser gets through), instead of only "check your
+  internet connection". An answer that didn't come from the server itself (a
+  proxy's or network filter's 403, say) is named as such, and deleting your
+  data says why nothing was deleted.
+- Polestar Client: when the server asks it to wait (too many new
+  registrations from your network today, or a busy server), Status says so
+  and that your play is kept on this PC and sent later, instead of "Can't
+  reach the server".
+- Cozy Sleeping Bag (Alliance): the detour round Honor's Stand through the
+  Barrens is only asked of you when you are not already in the Stonetalon
+  Mountains, so a character who arrives by the Stonetalon Peak flight is no
+  longer sent back to the Barrens (#1496, #1511, thanks shatteredeagle)
+- Cozy Sleeping Bag: after the note on the Stonewrought Dam, the guide warns
+  about the waterfall in the river below the dam, which killed most players
+  who followed the river, and says how to get out of it and on to Arathi.
+- Darkshore: It's All Fun and Games Until... is now taken from the Twilight
+  Tome after you hand The Twilight Camp in to it. The tome offers it only
+  then, and the guide used to send you to it first (thanks scalatrava).
+- The Great Outdoors (Elwynn Forest, Dun Morogh, Zephras Isle) now waits for The Adventurer
+  to be handed in, and the Tauren druids' The Great Cat Spirit in Moonglade waits for Turak
+  Runetotem's quest, as in game.
+- Archmage Ansirem Runeweaver is shown at the Kirin Tor camp by Dalaran, where he stands,
+  instead of about 370 yards south-east of it (Arathi Highlands guide, Magical Analysis hand-in).
+- More spots for Morin Cloudstalker on his walk in Mulgore, the Bloodfury Ambushers'
+  eastern camp in Stonetalon Mountains and Adult Plainstriders in Mulgore.
+- Arathi Highlands (Horde): the Defiler's Basic Care Package at Hammerfall is
+  optional now. Rutherford Twing offers it only once you are Friendly with
+  the Defilers, and the step says so.
+- Tauren Druids: Silverpine Forest no longer sends you into the sea at 12-15
+  for the Half Pendant of Aquatic Endurance: its Strange Lockbox gives it only
+  while Trial of the Sea Lion is in your log, and the quest comes at 16. You
+  open the lockbox on the ride through Silverpine at 21 and hand the pendant
+  in from the Undercity after Hillsbrad, then fly to Turak for Aquatic Form.
+  Night Elf Druids' lockbox steps now show only with the quest in the log
+  (#1386, thanks Ash).
+- Wetlands: Spark of Freedom is now asked as a group quest. Its Captive Fire
+  Elemental is held at the far end of Dun Modr's elite Dark Iron ruins, so the
+  guide asks before sending you in and skips it if you are alone. The Thandol
+  Span step also warns about the two elite Saboteurs by Rustlocke's corpse
+  (thanks Fyurie).
+- Dungeons: "Hand in the quests" and a quest's Ends line send you to the
+  turn-in NPC of your own faction when a quest has one for each side.
+  Razorfen Kraul no longer sends Alliance Shamans to the Horde's Rau
+  Cliffrunner for Storm, Earth, and Fire; Veyric Thunderhame takes it.
+- Dungeons: a quest that starts from an item now says what drops it, also
+  when the item comes from ordinary mobs rather than a boss, and is marked
+  "Picked up inside the dungeon" when it only drops inside. When the item
+  drops outside often enough, Pick up the quests collects it on the way and
+  takes the quests it opens. In Blackfathom Deeps that means the Damp Note
+  from the Blackfathom Tide Priestesses in the tunnels before the portal,
+  handed to Je'neu Sancrea, who then gives the quest for Lorgus Jett
+  (thanks creazy231). Quests started by an object inside the dungeon, such
+  as Gnomeregan's Sparklematic 5200, are marked as picked up inside too.
+- A dungeon's "Pick up the quests" guide no longer sends you far off your way
+  for a breadcrumb whose quest you can take directly: from Stormwind,
+  Gnomeregan's guide no longer goes to Stonetalon for Castpipe's Task or to
+  Darnassus for Klockmort's Essentials, and the Excavation Site's no longer
+  goes to Ashenvale for Seeking Caitlin. Breadcrumbs on your way (Tinkmaster
+  Overspark in Stormwind, The Greenwarden in Menethil Harbor) are still picked
+  up.
+- A dungeon's "Pick up the quests" guide no longer sends you for a quest whose
+  earlier step you can't start yet: Bazil Thredd and The Stockade Riots wait
+  until you have The Unsent Letter from the Deadmines, Old Ironforge Incursion
+  until you have the Dark Iron Map, and the Blackrock Spire, Scholomance and
+  Stratholme guides lose their "First do the quest" steps for quests that
+  start inside another dungeon. With the item in your bags the quest is
+  picked up as before.
+- Dungeons: when you skip a step of Pick up the quests that a later quest
+  needs, such as the Defias Traitor's escort before Gryan Stoutmantle's last
+  The Defias Brotherhood quest, the later accept now says "Requires ...
+  first" and the guide moves on, instead of sending you to a quest giver who
+  can't offer the quest yet (thanks In0k). The same goes for quests found
+  with Lookup and for the follow-ups on Hand in the quests.
+- Dungeons: Pick up the quests no longer sends you across the sea for a
+  quest that only points you to another quest you can take anyway, unless
+  its giver is in the town you're standing in. From Stonetalon, Gnomeregan's
+  guide now skips Castpipe's Task as well as Klockmort's Essentials and goes
+  straight to Ironforge (thanks Geekmandem).
+- Options, Discovery, Dungeons, "Dungeons in leveling guides" lists only the
+  dungeons your guides have steps for, instead of every dungeon. More appear
+  as dungeons are added to the guides' route; a choice you made for one no
+  longer listed is kept.
+- Dungeons: every dungeon now says the level it suits best next to its range
+  ("35-47 · best at 43"), on its card and its page, worked out from its bosses'
+  levels. "For your level" still lists a dungeon from the bottom of its range,
+  but lists the ones that suit you best first, and marks the ones where you are
+  4 or more levels under that level as "Tough at your level": Uldaman at 35
+  now reads as tough and comes after the dungeons that fit.
+- The Dungeons hub's "For your level" lists a dungeon from its recommended
+  level, so the Ruins of Lordaeron (15-22) no longer shows
+  at level 13. A dungeon whose entrance is inside the other faction's
+  capital (The Hall of Thanes in Ironforge, Ragefire Chasm in Orgrimmar, the
+  Stockade in Stormwind) is no longer listed under that faction.
+- Duskwood: Look to the Stars needs a Bronze Tube, and Herble Baubbletump in
+  Darkshire is nearly always sold out. The Stormwind stop before Duskwood now
+  sends you to the Auction House for one (optional), and the Darkshire tip
+  says what to do without one. The Rogues' Touch of Zanzil also gets its tube
+  at the Auction House instead of an engineering supplier who is always sold
+  out (thanks uNBEx and Bennistrov, #1348).
+- Companion pets: the White Kitten guide now says Xaphod Bizznox keeps one
+  kitten at a time, like Lil Timmy; Mayhoa Skyhoof's one pup at a time is
+  confirmed by players' merchant windows.
+- Eastern Plaguelands (Alliance, 59-60): Flint Shadowmore's The Eastern
+  Plagues is taken at Chillwind Camp, its three remains at the Marris Stead
+  are collected on the way back from Egan, and the last top-up in Terrordale
+  now stops just short of 60, so the Chillwind hand-ins (this and A Plague
+  Upon Thee) give you the last experience instead of coming after 60.
+- Latin American Spanish (esMX): the 621 interface texts that were still
+  untranslated (the guide window and its pace line, options, dungeons,
+  Discovery, Recording and Report pages) are now written, so they no longer
+  show in English (thanks kinyenzm).
+- A quest that fails (an escort who dies, a timer that runs out) no longer
+  leaves the guide waiting with no word: its goals are greyed with "failed:
+  abandon it and take it again", the arrow leads to the quest giver once the
+  rest of the step is done, and after you abandon it the guide takes you back
+  to the giver without asking.
+- Felwood and Winterspring (Alliance): Flute of Xavaric, Felbound Ancients and
+  the Winterfall Firewater chain are no longer marked optional: the route's
+  own kills give every player their items, so the guide counts on them.
+- Feralas (Alliance, 56): The Giant Guardian and Wandering Shay are done on
+  the late Feralas stop, from Rockbiter beside Gregan Brewspewer, where the
+  harpies around Shay are well below you.
+- The arrow knows every flight path your character has, including ones learnt
+  while Polestar was off or not installed, without you having to open a
+  flight map first. Before, it could tell you to walk somewhere you could fly
+  to until a flight master's map showed it the flight path (#1308, thanks
+  healies).
+- A floating Polestar button you can put anywhere on the screen (Options,
+  Guide, Window, Show and hide; off by default): click it to show or hide the
+  guide window, right-click it for a short menu, drag it to move it. It hides
+  with the window in combat and in dungeons and battlegrounds when those are
+  set to hide. The minimap button's switch sits beside it.
+- The first time the guide window hides itself in a dungeon or battleground,
+  a note at the top of the screen says "Polestar is hidden here" and how to
+  bring it back: the minimap button, your key binding or /polestar.
+- A "Fly to" step whose flight path you haven't learned yet (after switching
+  to a new guide mid-level, for example) now sends you there by road, boat or
+  the flights you know, reads "Go to", and is done when you arrive or learn
+  that flight path. You're no longer sent to a flight master for a flight
+  you can't take.
+- Stormwind: when you skipped Captain Stoutfist's A Friend of the Family, the
+  guide no longer sends you to Bolvar Fordragon for his, which he offers only
+  once the first is handed in to him (thanks Bennistrov). The same holds for
+  follow-ups in the Druid cat form, Paladin Cloak of the Divine Storm, Lumina
+  Windsinger, Shaman Call of Air and Kirin Tor chains, and for Ward
+  Restocking at Hammerfall: a skipped quest takes the one after it along.
+- Polestar now tells you when its founder is nearby. Walk past Fitz Polestar
+  (Fitz plays on the EU PvP realms) and a card says so; the rare button then
+  targets him and waves, if you click it. Horde or Alliance, everyone gets
+  the card, so the other side knows where to find him. It shows at most once
+  every half hour, never in combat, dungeons or battlegrounds, and you can
+  turn it off under Options > Discovery > Rares.
+- French: kill objectives no longer show the game's raw
+  "|4personnage tué:personnages tués;" text in the step window and in
+  party chat progress lines, and objectives written with a no-break space
+  match their guide steps again.
+- The game menu (Esc) has a Polestar button that opens the guide menu, in a
+  small section of its own after Shop (right under another addon's button
+  when one is there), looking like the menu's other buttons, restyled ones
+  included. You can turn it off under Appearance, Windows, Menus.
+- Gear advice with Stat weights on Automatic now reads Forever's talent
+  columns, so a Restoration Druid (or any spec) gets its own weights instead
+  of the class default (Feral for Druids) whatever the client's language.
+- German: the 0.3.6 interface texts are translated, including the hidden-window
+  hints, the floating button, minimap route colours and the target icons.
+  German translation by Cortexyn (#1460).
+- German: the class quest guides are translated for all classes (thanks Cortexyn).
+- German: the Exploration, Legacy Challenges, Library Books, Stalk with the Earthmother and Cozy Sleeping Bag guides and the mount and pet guides are translated (thanks Cortexyn).
+- German: the profession guides are translated (thanks Cortexyn).
+- German: the reputation guides are translated: Cenarion Circle, Argent Dawn, Thorium Brotherhood, Zandalar Tribe, the battleground reputations, the city reputations, Supply Factions and the rest (thanks Cortexyn).
+- German: the nearby-search categories, the minimap icon size option, the
+  open-objectives hints and the reputation and raid folder names in the guide
+  list are translated (thanks Cortexyn).
+- German: the While you're here lines and options, the level-pace line,
+  quest-chain tooltips, dungeon heads-ups, party panel hints and the
+  objective-area options are translated (thanks thecodingcortex).
+- Wetlands, Ashenvale, Ironforge & Stormwind City: Vengeful Trail is taken
+  from Maseara Autumnmoon at Forest Song, and Satyrnaar's Circle of
+  Imprisonment is visited on the way back from Fallen Sky Lake, so the scroll
+  from Kurothel's Knapsack beside it goes in with Kayneth's hand-in (1,700 XP,
+  no extra walk).
+- Teldrassil: Sentinel Shayla's bounty is handed in on the walk south from
+  the Oracle Glade to Ursal, which shortens the loop. Tallonkai's second
+  Twisted Hatred is offered as a group quest (Xethorr the Wicked is a level 12
+  elite) and done on the walk from Dolanaar to the glade (900 XP).
+- Wetlands, Ashenvale, Ironforge & Stormwind City: Bloom of the Heavens is
+  taken from Sylessa Duskwhisper by Menethil's docks, Nord'el picked up on the
+  shore just south of the town, and its follow-up handed to Thundris
+  Windweaver when the boat lands in Auberdine (2,950 XP on stops the guide
+  already makes).
+- As a ghost, the arrow now stays on your corpse (or the Spirit Healer) until
+  you are alive again: a step change, the guide's next goal, a goal clicked in
+  the guide window, /way or another addon's waypoint no longer take it away,
+  not even for a moment. Once you are alive it goes back to the guide, or to a
+  point you picked on the same step (thanks Emil).
+- Grinding steps ("Level 35: grind on Lashtail Raptor") point the arrow at the
+  nearest place that mob spawns, not at one fixed spot. If you are already
+  among them, the arrow stays with you instead of sending you to another camp
+  across the zone. Where the game data knows no spawns for the mob, the arrow
+  goes to the step's spot as before.
+- After updating, a guide whose contents changed no longer says you've
+  reached its end on every step.
+- "You've reached the end of this guide" no longer shows near the start of a
+  guide because you went into the town or zone its last step travels to (the
+  Undercity, for Hillsbrad Foothills & Arathi Highlands). Ahead of where the
+  guide is, only quests you've finished end it, never where you stand. End
+  messages saved by earlier versions are cleared on the first login after
+  updating, and Reset guide progress clears a guide's end too.
+- Leveling guides, a night of fixes from players' reports and recordings:
+  NPCs who walk a road or a loop (Mountaineer Kadrell, Sentinel Shayla,
+  Warcaller Gorlach, Craven Drok, the Forsaken Courier, Boss Tho'grun and
+  others) are searched for along their walk; The Missing Diplomat is handed
+  in where Tervosh and Jaina actually stand; a few flight master and city
+  waypoints that pointed beside the place now point at it; Hearthstone binds
+  that were never used no longer replace the one the route hearths to next,
+  and Winterspring's exit hearths to Thelsamar when you're still bound there;
+  quests the route walked past are taken (Further Instructions, Bloom of the
+  Heavens, Vengeful Trail), and The Super Egg-O-Matic is done at 47-50 in
+  Tanaris; Defenders of Darrowshire waits for Uncle Carlin; a guide loaded
+  fresh no longer shows "Requires ..." lines from an earlier guide's chain in
+  Azshara; four guides' level ranges match where players are.
+- Guide menu, Browse: click a folder's header ("Alliance 1–30  15") to fold
+  its guides away and again to bring them back, or press A on it with a
+  gamepad; its count stays, the menu remembers it across your characters, and
+  the folder of the guide you have open always opens with the menu (#1358).
+- Guide menu: guides of the same name and levels say whose they are, as
+  "Dun Morogh (Dwarf)" and "Dun Morogh (Gnome)", or the faction where only
+  that differs (#1358).
+- Guide menu: the "Group" tag is gone from 18 guides whose group content you
+  only do if you choose to: Vagash in both Dun Morogh guides, the elite and
+  dungeon quests you may skip in 14 more leveling guides and in Timbermaw
+  Hold, and a dungeon quest's hand-in in Dustwallow Marsh (#1358).
+- A few guide texts that showed in English though their translation was
+  already there are translated again: the Villards step in Hillsbrad Foothills
+  (every language), and "Fly to Orgrimmar" (Brazilian Portuguese) and "Fly to
+  Tarren Mill" (French) in the Horde guides that had it empty.
+- Translated guide texts lost in 0.3.5 are back (French, German, Russian,
+  Simplified and Traditional Chinese, Brazilian Portuguese, Spanish and
+  Korean): guide texts naming a place had fallen back to English on those
+  clients.
+- Guide window: pointing at the goals' scroll bar no longer throws a Lua
+  error ("attempt to call a nil value", `GuideFrame.lua:4294` in 0.3.5); the
+  bar shows and fades as it should (thanks soulrocha, #1030).
+- Guiding Stars (in the options) thanks the people who report bugs too: a
+  third column lists the top 40 bug reporters, from Discord and GitHub, by
+  their reports that were confirmed or fixed, with the top bug reporter on
+  a podium beside the top supporter and the top contributor. Pull request
+  and report counts now show as plain numbers, so all three lists fit side
+  by side in every language.
+- Map: where a step places its point on a camp, the other places it marks
+  for that item are only those of the same creatures, not of other creatures
+  the guide chose against (the Barrens: no Savannah Matriarch marks by Ratchet
+  for the Savannah Lion Hides, which the step farms in the Dry Hills).
+- Hillsbrad Foothills: Hillsbrad's Hoard now sends you to the Hillsbrad
+  council in the farms west of Southshore, after the Syndicate camp, to
+  deliver Captain McManus' Sealed Company Request. The guide used to hand it
+  in on the spot. It stays optional.
+- Hillsbrad Foothills: Hillsbrad's Hoard is optional now. Nobody has seen
+  Captain McManus in Southshore yet, so the step says to skip it if he
+  doesn't offer it.
+- Horde 30-40 checked end to end: Stranglethorn hands Hostile Takeover in at
+  Booty Bay and kills the Lashtail raptors on the walk back to Grom'gol; the
+  Badlands take Lotwil's slabs beside Agmond's End instead of walking back to
+  his camp; Gol'dir is freed, not killed; Desolace's Demon Pick, Gem of the
+  Serpent and clams are steps of their own; Portals of the Legion uses the
+  Hand of Iruxos; Lydon's Shindigger keg (Dun Garok, elite) is a group choice;
+  and tips that pointed the wrong way or gave the wrong levels now match the
+  map.
+- Horde 40-60 takes and hands in quests where you walk past their giver:
+  The Singing Crystals in the same Stranglethorn stay as The Fate of
+  Yenniku, Gadgetzan's quests when the flight lands, Beware of Pterrordax on
+  the first Un'Goro stay, Linken's Sword at Marshal's Refuge, Mickey's
+  termite barrel with Radley at Northridge, and more. The Western
+  Plaguelands and Winterspring are each played one way instead of crossing
+  back.
+- Every Horde 40-60 guide now opens where a player who starts it fresh, with
+  no quests from earlier guides, finds nothing blocked: Stonard offers Dar's
+  and Fel'zerul's quests on the swamp guide, Orgrimmar offers Belgrom's
+  Betrayed, and some guides now start one hub later or earlier. Pureheart's
+  Scourgestone turn-ins at Chillwind Camp (Alliance quests) are gone from the
+  Horde guide, and the Blood Red Key chain shows only when you have the key.
+- Searing Gorge's Velarok Windblade has his Forever name in the guide.
+- Horde 40-60 counts more of the quests on its way, so the "until level"
+  top-ups between 40 and 60 are shorter:
+  - Noboru the Cudgel, The Gordunni Scroll and Dark Ceremony are handed in
+    for good (the guide took them but left the hand-in optional).
+  - Whiskey Slim's Lost Grog: taken at the Booty Bay inn, the bottles from
+    the Hinterlands beaches next to Revantusk Village, handed in on the
+    Booty Bay stop at 50.
+  - The Winterfall Firewater chain (Winterfall Firewater, Falling to
+    Corruption, Mystery Goo, Toxic Horrors, Winterfall Runners): the flask
+    drops from one Winterfall furbolg in ten, and Winterspring's quests
+    send you through dozens of them.
+  - Uncle Carlin, Pamela's message, on the Light's Hope Chapel stop.
+- Horde 50-60 top-ups sit on mobs a quest still wants: the Diseased
+  Grizzlies and the Deadwood of Felpaw Village, Talo's grizzlies and
+  ravagers in Irontree Woods, and Un'Goro's ravasaurs for Bone-Bladed
+  Weapons. The last top-up before 60 is on the Rabid Shardtooths of
+  Frostwhisper Gorge, next to the strange source, instead of level 54
+  furbolgs.
+- Felwood (Horde 53-55): the Felpaw Village step now goes on until a
+  furbolg drops the Deadwood Ritual Totem, and its quest is part of the route.
+  Kernda just inside Timbermaw Hold takes it right away if the Timbermaw are
+  Neutral to you, or when the last Felwood guide passes the cave again.
+- Stranglethorn Vale (Horde 40-42): the arrow for the Skullsplitter Tusks
+  leads to the trolls' camp north of the Zul'Mamwe ruins, where the step
+  sends you, instead of a lone panther 230 yards south of it (#1149).
+- Horde 40-60 takes more of the quests that lie on its way, so the "until level" top-ups between 40 and 60 are
+  shorter:
+  - Stranglethorn Vale: The Gurubashi Legends of Old from Kin'weelay, with the legend from Zul'Kunda. Martek's News
+    for Fizzle from the Badlands goes to the Mirage Raceway on the way from Freewind Post to Tanaris, with Pozzik's
+    Keeping Pace and Rizzle's Schematics.
+  - Swamp of Sorrows: Continued Threat at Misty Reed Post; on the way to the Blasted Lands at 49, the Fallen Hero of
+    the Horde's story, then Dispatch Commander Ruag and Bengor in Stonard.
+  - Tanaris: Tanaris Field Sampling just south of Gadgetzan, and its samples to Apothecary Zinge in the Undercity.
+  - Booty Bay at 50: The Bloodsail Buccaneers' three captains on the ships south of the bay.
+  - Steamwheedle Port to Flame Crest: Yorba's word for Yuka Screwspigot. Orgrimmar to Feralas: Warcaller Gorlach's
+    errand to Talo Thornhoof at Camp Mojache.
+  - Western Plaguelands: after the Writhing Haunt, the Bulwark's last cauldron at Gahrron's Withering and Mission
+    Accomplished!
+- Hillsbrad Foothills (Horde): Key to the City is taken with Prison Break In
+  and handed in before Dalaran Patrols. Magus Wordeen Voidglare offered
+  Dalaran Patrols to players only right after they handed it in, and the
+  Grimy Key is looted beside the traitors you kill anyway; the step now
+  points at it.
+- Kodo Roundup (Desolace, both sides): the step no longer says to kill Aged Kodos. It shows the Kodo Kombobulator
+  to use on a kodo in the graveyard, then the tamed kodo to talk to at Smeed's camp, five times (thanks Fyurie).
+- Steps whose quest is done with an item now say so instead of "Kill": curing the Sickly Deer and Gazelles, waking
+  the Lazy Peons, catching the Deeprun Rats, scaring Sprinkle, Quixxil and Legacki with Umi's Mechanical Yeti,
+  marking Andorhal's towers, capturing a Rabid Thistle Bear and stabbing a Devilsaur.
+- If your language's Polestar folder (Polestar_deDE and the like) is missing
+  or turned off in the AddOns list, a line in chat at login now says so;
+  without it Polestar shows in English.
+- Hillsbrad Foothills (Horde): Elixir of Agony takes a Lesser Troll's Blood
+  Elixir, and the Undercity step now says so (it named a Strong Troll's Blood
+  Potion). The quest's own text still says Strong; the Lesser one completes
+  it.
+- Items named by their names in the game, where guides used their old names:
+  the Craftsman's Writ hand-ins of Supply Factions Reputation (Lesser Troll's
+  Blood Elixir, Elixir of Defense rather than Greater, Draught of Water
+  Breathing, Elixir of Ogre Strength), the Flagon of Dwarven Honeymead in
+  Wetlands, the Potion of Demon Slaying for Rhok'delar and the Draught of
+  Water Breathing for Fire Hardened Armor.
+- A step that only takes or carries a delivery no longer warns "Level N
+  quest" in red: the hint counts quests with something to do (#1333).
+- Stranglethorn Vale (Alliance 40-43): Stranglethorn Fever and Stoley's Debt
+  are taken on later Booty Bay stops, once you are level 40, not on arrival.
+- Un'Goro Crater (Alliance): Priests reach level 50 before leaving, so High
+  Priest Rohan in Ironforge offers Cenarion Aid.
+- Horde: the Barrens (now 14-21) and Tanaris (46-48) list the levels every
+  race and class arrives at.
+- Start zones: class quests that need level 10 now wait for it, the way the
+  Hunters' and Shamans' in Kharanos already did: the Dwarf and Gnome Priests'
+  Desperate Prayer and Confounding Flash, and the Skyborne Warriors', Hunters'
+  and (Horde) Shamans' class quests in Valanaar. Mulgore waits for level 12
+  before Until Death Do Us Part.
+- Tirisfal Glades: Scourge Paladins take Coming to Terms after Scavenging
+  Deathknell, at level 4, not on the church stop where it isn't offered yet.
+- The guide no longer reads like you're falling behind. A step where you
+  only take a quest never shows a quest-level warning: taking a higher
+  quest early is normal. The pace line says "Behind" only when you're more
+  than a level under the route, and a hard quest is named calmly, only on
+  the step where you fight it.
+- A guide no longer skips its travel and training because you carry a
+  quest from an earlier visit to the zone.
+- Target and step buttons now refresh their NPC names and target macros
+  after learning a localized NPC name, once safe outside combat.
+- Riding reminders now resolve trainer names by NPC ID through the existing
+  name resolver, keeping the English fallback when no localized name is
+  available (thanks nepyanbin, #1447).
+- Loch Modan: the Discarded Fishing Toolbox for Silver of the Waves turns up
+  at one of four places on the bed of the loch, and the guide knew only one.
+  The arrow and the map now have all four, and the step's tip names them
+  (thanks nikilok).
+- The mage staff-or-orb guide (Alliance) says which quests really shut each
+  other out: Speak with Jennea and Speak with Bink, and Mirror Lake and Bink's
+  Gizmonitor. It no longer says that Speak with Bink shuts out Mirror Lake.
+  (thanks drixus)
+- Mark what they target (the target button and the step key's skull) minds
+  the group: in a party you don't lead it only marks a mob with no icon yet,
+  so someone else's mark stays, and in a raid it marks only when you lead or
+  assist. The target button's tooltip says what a press will mark.
+- The Polestar button on the minimap is now on by default: click it to show
+  or hide the guide window, right-click it for a short menu, drag it around
+  the minimap's edge. Turn it off under Options, Map, Guide & quests,
+  Minimap button, and it stays off. Minimap button collectors gather it like
+  any other addon's button, and it now stays where they put it.
+- Minimap button: minimap tidiers (Leatrix Plus's Enhance minimap, button
+  bars) show Polestar's logo, not a plain beige circle, and its hover stays
+  a faint glow.
+- Minimap: the route line no longer has to blend in with your herb and ore
+  dots. The Route lines gear (Options > Guide > Arrow & routes) adds a Dot
+  colour (the route colours, or cyan, magenta or white, which stand apart from
+  the minimap's yellow tracking dots and gold quest marks) and the minimap
+  line's own opacity and size. A new switch, Route line on the minimap
+  (Options > Map > Guide & quests), takes the line off the minimap and keeps
+  the guide pin there.
+- Druids can train with Loganaar in Moonglade, and Rogues with Ian Strom in
+  Booty Bay and Fahrad at Ravenholdt: they were missing from the class
+  trainers, so the Moonglade training step of the Horde 50-60 guides sent
+  Druids out of Moonglade to another trainer.
+- Swamp of Sorrows and Desolace: My Little Friends (Amaryllis Webb) and Hate
+  the Hatefury (Aka'rai) are optional now. Nobody has seen either of them in
+  the game yet, so each step says to skip the quest if its giver doesn't
+  offer it, and nothing later in the guide waits on it.
+- Quests Forever added carry a small, quiet ∞ beside their name: on guide
+  steps, While you're here, the Codex's quest pages and quest tooltips. Hover
+  a step for "New in Forever"; turn it off under Options > Guide > Window.
+- While a quest timer runs, the arrow no longer sends you to cast a teleport or
+  use your Hearthstone, and the Trial of the Lake steps (Aquatic Form, and the
+  Night Elf and Tauren druid steps in Darkshore and the Barrens) say not to
+  until Tajarri has the quest (#1327, thanks FlyHifiGuy).
+- The guide window's pace line no longer says "Behind" when you are on the
+  guide's pace and a quest ahead is just 3 or more levels over you: it reads
+  "On pace, but Ashenvale Outrunners (24) at step 4 is hard: you'll be 21.3;
+  reach 22 first". "Behind" is kept for when you really are short of the
+  guide's level.
+- No more hitch on every kill on a long leveling guide: the guide window's
+  pace line ("On pace for level 21 by step 98") no longer reads every step
+  left each time you gain XP, only after a turn-in or a level. And with a UI
+  that hides the game's XP bar, the guide-level mark skips its work too
+  (thanks AlverezYari).
+- Sharing a quest with your party no longer risks a Lua error in a dungeon or
+  boss fight: while the game hides its system messages from addons, the
+  answer to the share is passed over instead of read.
+- The party line places members by the step itself, not its number: a
+  Warrior and a Mage on the same step read as "on this step" even with a
+  Warrior-only step before it, and "1 step ahead" counts only the steps you
+  both have. A member on another version of the guide pack is placed too.
+- Sync to my guide: a button on the party panel (or /polestar party sync)
+  asks your party to move to your step. Each member gets a prompt naming the
+  quests the move passes that they haven't done, and the ones they did
+  already; accepting opens your guide, in a new tab when needed, and moves
+  to your step, keeping their ticks and skips (Undo takes it back).
+  Declining changes nothing. Party members only, once every 30 seconds.
+  (thanks uNBEx)
+- "Pick up the quests" says how many quests you can take now and how many
+  wait for a level, as in "3 now · 2 at level 16"; its tooltip lists the
+  waiting quests and why (the level, or the quest needed first). The
+  pick-up guide lists them as "Comes back at level 16", and when you reach
+  that level with the guide open, a chat line tells you and the quest giver
+  is marked on your map and minimap.
+- Brazilian Portuguese: 0.3.6's new interface texts (the What's new window, the skipped-step card, the hidden-window hints and the new options) and the guide texts its later route fixes added or reworded are in Portuguese (thanks soulrocha).
+- Brazilian Portuguese: the druid, hunter and mage class guides show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the paladin, priest and rogue class guides show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the shaman, warlock and warrior class guides show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the mount and pet guides show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the exploration, miscellaneous and legacy guides and the pack's own titles show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the guide texts new or reworded in 0.3.6 are in Portuguese, the translations left in the "No longer in the guide" blocks moved onto their new lines,
+  and the skyboat is "barco celeste" everywhere (thanks soulrocha).
+- Brazilian Portuguese: the Alliance leveling guides (the human, dwarf, gnome, night elf and Zephras Isle starting zones and the route from 10 to 60) show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the Horde leveling guides (the orc, troll, tauren, undead and Zephras Isle starting zones and the route from 10 to 60) show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the profession guides show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the reputation guides of the capital cities and the battlegrounds show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the reputation guides of the world factions show their steps, tips and labels in Portuguese,
+  with the game client's own names (thanks soulrocha).
+- Brazilian Portuguese: the whole interface is translated again: the party
+  panel, the dungeon heads-up, the level pace line, Dynamic Questing, quest
+  chains, the dungeon entrances, the minimap icon size and the guide window's
+  labels show in Portuguese instead of English (thanks soulrocha).
+- Quest data: Seasoned Wolf Kabobs needs only the Lean Wolf Flanks, Mercy
+  Falls on Deaf Ears five ears, and Open the Maw, An Ancient Grudge, Unending
+  Torment, Brewer's Trade, Ott's Masterwork and A Void Path list their
+  objectives, from the game's own quest records and players' recordings.
+- Alliance 30-40: Red Jack Flint's errand to Fiora Longears is taken on
+  Menethil's docks and handed in where the boat lands in Theramore.
+- Horde 30-40: Kravel Koalbeard's parts order for Wharfmaster Dizzywig is
+  taken at the Mirage Raceway and handed in on the Ratchet docks you already
+  stop at, and the WANTED poster for Baron Vardus is taken in Tarren Mill and
+  done on the walk to the Perenolde manor.
+- The rare alert card has a Target button that targets the rare. With "Mark
+  what they target" on, it also puts your mob icon on it. During a fight the
+  button is greyed out and its tooltip points you to the rare button and its
+  key. On the card for Polestar's founder the button waves.
+- The rare button and the card's Target button ping the rare after targeting
+  it, so your group can see it behind rocks and buildings. A new option,
+  "Ping what they target" (off by default), does the same for the mobs the
+  Target button and the step key target; in a raid it pings only when you
+  lead or assist. NPCs you talk to are never pinged.
+- Recorder: in Forever's new zones and dungeons (Zephras Isle, Riverglades,
+  Shen'dralas, Mount Hyjal, the new dungeons and more) it now records a bit
+  more detail while you record, to map them: the creatures there and the way
+  you walk, quest map points, dungeon floors, boss pulls, where quest givers
+  stand and the chests you open. It's all about the game world, nothing new
+  about you, and it says so once in chat the first time. `/psrec explore off`
+  stops it.
+- Shared recordings from a French game client are no longer turned away by
+  the recording server when you accept a quest with a kill objective: the
+  Recorder now names the objective without the client's grammar code, so the
+  five minutes of play around it arrive.
+- Recorder: a loot window is read before fast loot empties it, so shared
+  recordings no longer miss the quest item a corpse dropped (and no longer
+  credit a boar's Goretusk Liver to the Goretusk Snout lying beside it).
+  Polestar's quest data takes a recorded item for a quest's objective only
+  when the item is that quest's.
+- Recorder: `/psrec on` (and `/psrec` while play waits) says to type /reload
+  or log out to send what's recorded: the game writes the recording, and
+  whether recording is on, to disk only then, so Polestar Client sees it only
+  after that (#1453).
+- Shared recordings are no longer turned away by the recording server for a
+  quest you paid to hand in (Grime-Encrusted Ring and the Sparklematic 5200
+  cost 3 silver, for example), or, on a French game client, for accepting a
+  quest with a kill objective. Both lost the whole five minutes of play
+  around them; Polestar Client's "Some data was skipped" note named the
+  first (`bad value '-300'`).
+- Recorder: `/psrec on` (and `/psrec` while play waits) says to type /reload
+  or log out to send what's recorded: the game writes the recording, and
+  whether recording is on, to disk only then. Polestar Client says its "Off
+  in the game" is as of your last logout or /reload, and to /reload after
+  turning it on.
+- A guide tab closed by accident comes back as you left it. For ten seconds
+  the guide window offers "Closed <guide> · Reopen"; after that, the window
+  menu and the tab menu have "Reopen closed tab", `/polestar reopen` does the
+  same, and you can bind a key to it under Key Bindings. The guide list's
+  Recent tab now starts with "Recently closed". Reopening a guide, or loading
+  it again from the list, brings back the step you were looking at, as a
+  /reload does, with your ticks and skips; before, closing a tab forgot that
+  step and the guide reopened wherever the quest log put it. Loading a guide over
+  the current tab, or changing route to the other zone, keeps the guide it
+  replaces under Recently closed too.
+- The Sleeper Has Awakened: the escort ends at Kerlonian's bag on the road at
+  the southern edge of Darkshore, then you hand in to Liladris at Maestra's
+  Post; the step no longer says the escort goes into Ashenvale.
+- Slimy Menace (Elwynn Forest): the guide's two kill goals read the right
+  lines of the quest log (7 Murlocs, then 4 Murloc Streamrunners).
+- Desperate Prayer (Dwarf Priests): handed in to High Priest Rohan in the
+  Ironforge Hall of Mysteries, not to High Priestess Laurena in Stormwind.
+- Frostmane Hold: the arrow leads to the end of the cave, where exploring it
+  counts.
+- Maps: the way to your goal can be one solid line. It follows the walking
+  path over a soft shadow that reads on any map, the stretch you have
+  walked fades out behind you, flights are dashed
+  in their own colour, a stretch with no known path is a paler dashed line,
+  and a new goal's route draws in from you. Pick Line, Dots or Sparkles on
+  the welcome's Make it yours page or in Options > Guide > Arrow & routes;
+  the gear beside Route lines sets the line's thickness. New players start
+  on the line; if you already play, your dots stay until you switch.
+  Sparkles show as dots while Reduce motion is on.
+- Minimap: each style keeps its own Minimap size (the line 50 %, the dots
+  80 %, the sparkles 150 % to start with; a size you set before stays), the
+  route dots flow toward your goal again at the same size at every zoom, and
+  dots, lines and sparkles no longer sit on your own arrow and always start
+  beside it, also when you walk a road next to the path. Dot colour now tints only your walks, so a walk and a flight never
+  look like one line.
+- Setting your Hearthstone at the guide's innkeeper ticks the step's "Set your
+  home" goal even when the game names the bind location differently from the
+  guide. Before, Polestar could miss the bind and you had to tick it by hand
+  (#1298, thanks Emil).
+- Stonetalon Mountains guide (Horde): the Beren's Peril step now says to pull
+  the Ravenclaws away from the Offering Stone, where an elite spirit often
+  stands.
+- The flight timer now follows Appearance > Windows > Skin like every other
+  Polestar window, and changes with it at once. So do the instance tracker,
+  the party panel and the confirm dialog, and the quest item and travel
+  buttons' hover highlight now changes with the skin too (thanks Emil).
+- Looking ahead with the mouse wheel over the step number no longer jumps back to the guide's step while you are
+  doing the step you are looking at, nor in the middle of a fight: it goes back only after a few seconds with
+  nothing done there. The < and > arrows never jump back.
+- Undoing a Skip now undoes everything the skip did: a step the guide passed on the way because its level wasn't
+  reached yet comes back once you reach it, and an extra quest step the guide had added for you comes back too.
+- Stalk With The Earthmother: the arrow for the Windfury Cones and the
+  Mortar and Pestle leads to the cones on Windfury Ridge, not about 300
+  yards away from them.
+- The step key's interact option no longer throws "attempt to compare a
+  secret string value" when the game hides your target's name in combat;
+  it still matches the step's NPC by its id (thanks Tangens, #1182).
+- The step key also targets the mobs of the While you're here suggestions,
+  nearest first, after the current step's own, whenever it targets or has
+  nothing else to do. It changes only out of combat, and a switch under
+  Dynamic Questing in the settings turns it off (#1316, thanks muffe).
+- Stonetalon Mountains guide (Horde): The Offering of Blood now has you use the
+  Tortured Soul beside the Offering Stone, and its kill goal ticks when the
+  elite spirit dies, instead of waiting on the wrong quest-log line.
+- Stonetalon Mountains: Gerenzo's Orders, Piznik's defence in the Windshear
+  Mine, is now asked as a group quest in the Alliance and Horde guides, with a
+  tip on what it takes: five minutes of kobold waves at the bottom of the mine,
+  and the quest fails if Piznik dies. Alone, skip it; the Alliance arrow into
+  Stonetalon no longer leads into the mine (thanks Emil).
+- Hillsbrad Foothills: Talk of the Town is optional now. Nobody has been
+  offered it by Barkeep Kelly in Southshore yet, so the step says to skip it
+  if she doesn't offer it, and its Booty Bay hand-in is optional too.
+- The Target button shows who it targets: its icon is what you do with the
+  name the next click targets (a speech bubble, ! to accept, ? to turn in, a
+  sword, a bag for a collect's droppers, a skull for an elite, rare or boss),
+  the name sits beside it in green for a friendly NPC, red for a mob and gold
+  for an elite or rare, and small icons show the names it cycles to next.
+  Once you have seen an elite, a rare or the step's NPC (your target, the
+  mouseover or a nameplate), its face takes the icon's place. On a step with
+  no mob to target, the button targets the step's NPCs (talk to, accept from,
+  turn in to...), and the arrow's goal comes first. "Show who it targets"
+  under Options > Questing > Buttons turns it off; "Name new targets in chat"
+  (off by default) adds a "Targeting: ..." line when the names change
+  (thanks Mokii, #1387; portrait idea first proposed by CDVolvik, #1012).
+- The Target button also targets the mobs of the While you're here
+  suggestions, nearest first, after the current step's own mobs (or alone
+  when the step has none); a step that sends you to an NPC keeps the NPC.
+  It changes only out of combat and drops them when the suggestions hide
+  (thanks Emil, #1441).
+- Teldrassil: Iverron's Antidote is taken from Dirania on the way down from
+  Aldrassil, after Crown of the Earth, and carried straight to Iverron. It
+  lasts five minutes, and taking it before the moonwell and two climbs to
+  Tenaron could run the timer out.
+- Timed quests show their clock: the guide window, in full and compact mode,
+  puts the time left after each of the quest's goals ("4:12 left"), amber
+  under two minutes and red under one, and says before you accept how long
+  the quest allows. The arrow shows the same countdown under its distance.
+  A chat line and a sound warn at 5 minutes, at 1 minute and if the quest
+  fails (Questing > Quests > Timed quest alerts), and the step tells you
+  when the way to the hand-in takes longer than the time left. Delivery
+  quests that are ready the moment you take them count down too. While a
+  timed quest runs, "While you're here" keeps showing that quest's own
+  objectives and hand-in, first, and holds the rest until it is done.
+  (Discord request)
+- With "Use TomTom's arrow" on, a goal on another continent no longer leaves
+  you with no arrow at all: TomTom's arrow cannot point across the sea, so
+  Polestar's own arrow and its route (the zeppelin or boat) guide you there,
+  and TomTom's takes over once you arrive (thanks Konky88).
+- A class training step no longer holds the guide when your trainer has
+  nothing new for you: opening the trainer's window ticks it when the list
+  has nothing you can learn now. When there is a spell to learn, the step
+  still waits until you learn it.
+- Class training steps send you to the town the step names (Orgrimmar, the
+  Undercity, Stormwind, Ironforge, Darnassus) wherever you stand when the step
+  comes up, instead of the trainer nearest you at that moment. A Shaman still
+  in the Barrens at Orgrimmar's training step was sent to the Valley of
+  Trials, and the Undercity's training step pointed back into Orgrimmar while
+  you waited for the zeppelin (thanks MrBackus). A trainer right beside you
+  still counts.
+- Guide window, Transparent style: each line of text now sits on a light,
+  soft-edged shade of its own, so it reads over bright ground while the world
+  still shows through; Appearance > Windows > Backing gives a dark backing
+  behind the whole window instead, or turns it off. Tick boxes get a dark fill
+  and an edge so they show over the world, and "Keep the bar shown" keeps the
+  tabs and the step bar on screen instead of only under the cursor. (thanks
+  Saulo)
+- Updating Polestar in the middle of a guide no longer sends you back. The
+  new quests an update puts behind where you are are passed for you, and so
+  are new travel steps there. Your check-offs, skips and the step you were
+  looking at stay on the same goals even when their step changed. A quest
+  you carry whose remaining steps the update moved behind you shows under
+  your step as "Still to do", with where it is and how far: click it for the
+  arrow, right-click to skip or abandon it, and "While you're here" offers
+  it when you pass by. A quest ahead that needs one of the passed quests gets
+  it back just before it if it's on your way. Otherwise that quest is left
+  out of your guide. Reset progress brings everything back.
+- "Sell and repair at …" now ticks at any merchant who repairs in the same
+  town, not only the one the guide names: in Menethil Harbor, Brak Durnad
+  beside Murndan Derth counts too (#1400, thanks Emil). A step that sends you
+  to one vendor for something only they sell still waits for that vendor.
+- With Waypoint UI and Blizzard waypoint on, the plain map pin set at login,
+  before Waypoint UI was ready, no longer stays on the map once Waypoint UI
+  tracks the quest instead (thanks Fitz and neopterygii).
+- The welcome's Route style page shows what each style does on the map, as
+  on polestar.guide: Northshire Abbey to the Westfall bridge in Elwynn
+  Forest, Fastest, Balanced or Roads with its length. Picking another style
+  replays its walk and leaves the last one as a faint dashed line (at once
+  with Reduce motion on).
+- The welcome on a new account no longer leaves a tall empty band above the
+  buttons on Hello, Route style and Your first guide: Make it yours is more
+  compact, and a shorter page sits in the middle of the window.
+- Westfall: Humans now get Alba Fairmoon's Toxic Soil quests (Testing the
+  Wells to Explosive Consultation), as every other Alliance race does;
+  players' recordings show Humans taking and handing them in.
+- Wetlands: From the Ashes now points at each of the four Attack Plans in
+  the Dragonmaw camp north of Whelgar's dig, instead of at Chieftain Nek'rosh,
+  who stands apart and isn't needed for it (thanks Bennistrov).
+- Wetlands guide: Uncovering the Past now warns that the elite Goaz Warders
+  (32) stand among the relics and the Loose Soil at Whelgar's dig.
+- Wetlands: Hearts of the Lost is gone from the guide. It isn't in the live
+  game (Corma Villard offers it to nobody, and Essene Villard isn't there),
+  so after Dun Modr the guide goes straight to Ebenezer Rustlocke's corpse
+  under the Thandol Span (thanks Fyurie, Jamemba, Crunchybob, Bennistrov and
+  twisted).
+- Wetlands and Arathi Highlands: MacKreel's Moonshine, which must reach
+  Southshore within 15 minutes, ran out on the way to Menethil and the boat.
+  It is now taken in the Arathi Highlands guide after Kor'gresh's cave and
+  handed in straight off the flight from Refuge Pointe to Southshore, with a
+  tip naming the time limit (thanks Fyurie).
+- Wetlands: the guide no longer asks for This Land Was Their Land on your first
+  Menethil visit. Captain Stoutfist offers it only once Defeat Nek'rosh is
+  handed in, so it now comes after that group quest, with the walk back east
+  to Howin Kindfeather (thanks Bennistrov).
+- Wetlands guide: War Banners now points at the Dragonmaw Raiders' and
+  Swamprunners' camp north of Whelgar's dig, so the arrow no longer can lead
+  you among the elite Dragonmaw further east.
+- A What's new window after updating, so you know the routes changed. It
+  opens once per account on the first login after an update (never in
+  combat, in an instance or over the welcome); `/polestar whatsnew` and
+  Options > About bring it back.
+- Dynamic Questing: a hand-in the "While you're here" panel shows is now
+  handed in automatically at its NPC, the same way as the guide's own steps
+  (auto turn-in on, Shift to hold it back). A quest with several rewards to
+  choose from still waits for you to pick one (#1408, thanks Emil).
+- Dynamic Questing offers a hand-in again when the guide would send you away
+  and back for it. Walking past Seer Graytongue with Rites of the Earthmother
+  done while the guide headed to Grull first, you got nothing; now the line
+  says "Hand in … to Seer Graytongue, then take …: saves a trip back", and a
+  hand-in shows whenever you stand at its NPC, as before 0.3.6.
+- Talking to an NPC, quest automation also takes the quests the guide picks
+  up from that NPC in its next few steps, so you are not sent back for them.
+  It leaves out quests you can't take yet, optional and group quests you
+  haven't chosen, timed quests whose walk would not fit their time, and
+  anything that would fill your quest log.
+- While you're here now shows a quest to pick up near you that the guide takes
+  later ("Take The Disruption Ends from Thork: saves a trip back"), with
+  auto-accept on or off, as soon as its prerequisite is handed in, from any
+  step of the loaded guide and any zone of it; rows for steps further on say
+  "later in this guide" and come after the near ones. A timed quest is never
+  picked up early, nor one more than two levels above you (thanks Fitz)
+- Dynamic Questing: a nearby hand-in is weighed by how far out of your way it
+  is, not by its distance. It shows when visiting the NPC and getting back on
+  your way costs at most 20 seconds of walking, or the NPC is in the town
+  you're in, so an NPC 60 yards off in town now shows where before you had to
+  be within 30 yards. Set the seconds under Options > Guide > Window >
+  Dynamic Questing, "Hand-ins: how far out of your way" (0 to 60), apart from
+  "How close". It never offers a hand-in on another floor or across a river
+  with a long walk round, nor one the guide goes to in its next two steps.
+  When waiting for the guide's hand-in would cut the quest's XP (you would be
+  more than 5 levels over it by then), it may be twice as far out of your way.
+- Zephras Isle: Aetheen of the Gales is taken from Rorian the Dayseeker
+  right after you hand him Harmony, before the class letters in the
+  watchtower, so there is no walk back to him.
+- Simplified Chinese: clearer wording for declined gear (remembered per
+  character), going back for or skipping a missing quest and its
+  follow-ups, the quests you can abandon to make room, and removing an item
+  from restock (thanks nepyanbin).
+- Simplified Chinese: nearly every guide text is translated now, about
+  5,900 more of them, written for the current routes, and the interface
+  wording is refined, with Dynamic Questing translated (thanks nepyanbin).
+- Simplified Chinese: the Westfall leveling guide has a native speaker's
+  review; names follow Forever's own Chinese data, not retail's (thanks
+  山猫).
+- Simplified Chinese: the remaining Westfall guide texts were moved onto
+  their current lines after the 0.3.6 area-name fix (thanks 山猫).
+
+### For guide authors
+
+- The guide menu's "Group" chip (the compiled guide `group`) now counts only
+  the route every player follows: a step with `when group <quest>` or `when
+  dungeon "<Name>"`, the later goals of a quest accepted only in such a step,
+  and a dungeon or raid quest's turn-in no longer flag the guide (#1358).
+- `polestar playtest --honest` no longer reports "nothing there drops it"
+  for a `loop` step's `collect` whose source stands at a later spot of the
+  loop than the first (Gordo's Report in Tirisfal Glades): it checks every
+  spot, as `forge judge` does (thanks neopterygii).
+- Lint flags a `when group` or `when dungeon` step whose goals are all
+  `optional` (an error in our guides, a warning in other packs): such a step
+  is done at once, so the player who chose the group way got no arrow. The
+  elite-work hint now says to drop `optional` inside a `when group` step.
+
+### For contributors
+
+- The Codex build tests no longer fail now and then with "cannot open
+  /tmp/polestar-codex-pack-<pid>/…": measuring a pack's memory used one scratch
+  folder per process, and `cargo test` runs tests as threads of one process,
+  so two tests building a pack at once deleted each other's files. Each
+  measurement now gets a folder (and script) of its own (thanks soulrocha).
+- The recording server counts the chunks it turns away by reason (the rule,
+  never what was sent or who sent it) for 30 days, public in `/v1/stats`
+  `rejects`, so a rule that refuses real game data shows within minutes.
+  Polestar Client's upload preview no longer says a paid quest hand-in or a
+  French kill objective "would be turned away".
+- The recording server registers the maintainer's test identities (smoke
+  tests, end-to-end runs) without using the network's daily registrations,
+  and keeps whatever they upload out of the export and the public totals, so
+  our own tests no longer use up players' registrations.
+- French kill objectives in recordings from Polestar Recorder 0.3.5 keep
+  their names: the recording library takes out the game's grammar code and
+  the count before it instead of emptying the name.
+- The hostile-key Lua checks pass on Windows, whose Lua interpreter writes
+  CRLF to stdout (thanks FlexusDev).
+- The wording checks no longer read their own fixture file on Windows, whose
+  path separator differs from git's (thanks FlexusDev).
+
+### Forge
+
+- `forge release credits` also fetches the repository's issues and writes
+  the top 40 bug reporters to `Core/Credits.lua` (`bugReporters`): the
+  Discord name the bot filed a report under, else the GitHub login, counted
+  when the report is labelled `confirmed` or `fix-merged` or was closed as
+  completed by a fix, never when it is a duplicate, not planned, invalid,
+  still waiting on `needs-info`, or a feature request. `exclude` and `names`
+  in `data/credits.json` now take Discord names as well as logins
+  (docs/forge/release.md, "The credits").
+- The route writer reads the chain in the route's order: a guide v1's `next`
+  links do not reach no longer sits after every guide they do. Silverpine
+  (12-15) after the Barrens (15-21) left the Druids' Strange Lockbox step at
+  12-15, before the Barrens' accept of Trial of the Sea Lion it is for
+  (#1386). A step for a quest its players only take in guides they don't play
+  is now gated `when onquest` instead of left as it was.
+- Every guide stands on its own: the writer lists accepts in a guide's first
+  10 steps that need a quest only an earlier guide hands in, which a player
+  loading the guide fresh cannot take. `forge writer apply-route
+  --fresh-openers move` takes each to the guide's later visit to its giver
+  where there is one; `off` skips the check.
+- A guide fix's level gate can name the players it holds: `"only":
+  "Priest"` writes `level 10 only Priest`, and the step's other classes go
+  on.
+- `forge record learn` reads players' recordings and writes what they teach
+  about the quests Forever added, with how many players back each fact, to
+  `data/recorded/`: where each objective is done, and prerequisites and
+  minimum levels from givers' refusals only. The Codex uses them (one
+  player's facts marked provisional), the data build takes the trusted
+  prerequisites and levels, and corrections always win.
+- `forge release pack` stops when a guide changed since its walking legs were
+  baked, naming each such guide, instead of shipping them without legs.
+  `--bake` (with `--grid` and `--leffe` for the maps `guides/legs.json` was
+  baked on) bakes just those guides, updates `legs.json` and its
+  `GENERATED.json` hash, then packs.
+- The route writer no longer writes a group quest's asked steps (`when group`)
+  with `optional` goals: a step of optional goals only is done at once, so a
+  player who chose to do the quest with a group got no arrow to its item,
+  accept or hand-in.
+
 ## 0.3.5 (2026-11-08)
 
 ### For players
@@ -3890,7 +15770,7 @@ hash them under a different set each build, so the data, world and routes keys n
   after its v1 step before (when only the route's added quests are written
   since): the Shamans' Ironforge training and the Night Elf Druids' flight to
   Sentinel Hill straight after the Stormwind stop, not after Theocritus in
-  Elwynn (Rev15A1 B1, B2).
+  Elwynn (c15 review B1, B2).
 - Classes away on a detour come back only to a step of theirs: the Shamans in
   Ironforge are not walked to the other classes' Goldshire training (B3).
 - Classes away in a city with their trainer train there before the route's

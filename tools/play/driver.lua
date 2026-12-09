@@ -238,23 +238,35 @@ play.scaleOf = scaleOf
 
 local visiting = {}
 local memo -- o -> { x, y, w, h } while a snapshot is taken (nothing moves)
-local function rectOf(o)
+-- o -> { x, y, w, h } for one outermost rectOf (nothing moves during it): a
+-- frame several anchors lead to (both points of SetAllPoints, a chain of
+-- them) is worked out once, not once a path, which doubled with each link.
+-- A rect that met an anchor cycle (visiting) is not kept: it depends on the
+-- way in. cuts counts those meetings.
+local within, cuts = nil, 0
+local function rectIn(o)
 	if o == UIParent then return 0, 0, SW, SH end
 	if memo then
 		local r = memo[o]
 		if r then return r[1], r[2], r[3], r[4] end
 	end
-	if visiting[o] then return 0, 0, 0, 0 end
+	local r = within[o]
+	if r then return r[1], r[2], r[3], r[4] end
+	if visiting[o] then
+		cuts = cuts + 1
+		return 0, 0, 0, 0
+	end
 	visiting[o] = true
+	local before = cuts
 	local s = scaleOf(o)
 	local x, y, w, h
 	local sp = o.scrollOwner
 	if sp and sp.scrollChild == o then
-		local px, py = rectOf(sp)
+		local px, py = rectIn(sp)
 		x, y, w, h = px, py - (sp.scroll or 0) * s, (num(o.width) or 0) * s, (num(o.height) or 0) * s
 	elseif #o.points == 0 then
 		local px, py = 0, 0
-		if o.parent then px, py = rectOf(o.parent) end
+		if o.parent then px, py = rectIn(o.parent) end
 		x, y, w, h = px, py, (num(o.width) or 0) * s, (num(o.height) or 0) * s
 	else
 		local left, right, top, bottom, cx, cy
@@ -263,7 +275,7 @@ local function rectOf(o)
 			if type(rel) == "string" then rel = _G[rel] end
 			rel = rel or o.parent
 			local bx, by, bw, bh = 0, 0, 0, 0
-			if type(rel) == "table" and rel.points then bx, by, bw, bh = rectOf(rel) end
+			if type(rel) == "table" and rel.points then bx, by, bw, bh = rectIn(rel) end
 			local ax = bx + bw * (H[p.relPoint] or 0) + (p.x or 0) * s
 			local ay = by + bh * (V[p.relPoint] or 0) - (p.y or 0) * s
 			local hx, vy = H[p.point] or 0, V[p.point] or 0
@@ -282,14 +294,27 @@ local function rectOf(o)
 	end
 	visiting[o] = nil
 	if memo then memo[o] = { x, y, w, h } end
+	if cuts == before then within[o] = { x, y, w, h } end
+	return x, y, w, h
+end
+local function rectOf(o)
+	if within then return rectIn(o) end
+	within = {}
+	local ok, x, y, w, h = pcall(rectIn, o)
+	within = nil
+	if not ok then error(x, 0) end
 	return x, y, w, h
 end
 play.rectOf = rectOf
 
 -- A shown frame entirely outside a clipping ancestor (a scroll frame's rows
 -- scrolled out of view) draws nothing and takes no mouse: left out of the dump.
+-- A frame with no area has no place to judge it by (a bare container whose
+-- regions are anchored to another frame, ZoneArt's Canvas on the picture
+-- path): it stays, and its regions are clipped by the ancestor as drawn.
 local function clippedOut(f)
 	local x, y, w, h = rectOf(f)
+	if w <= 0 or h <= 0 then return false end
 	local p = f.parent
 	while p do
 		if p.clips or p.kind == "ScrollFrame" then
@@ -1028,7 +1053,7 @@ end
 -- The session's state, for the control panel
 ---------------------------------------------------------------------------
 
-local LOOK = { "ui.style", "ui.compact", "ui.scale", "ui.width", "ui.bgOpacity", "ui.opacity", "ui.scheme", "ui.accent",
+local LOOK = { "ui.style", "ui.compact", "ui.scale", "ui.width", "ui.bgOpacity", "ui.opacity", "ui.scheme", "ui.skin", "ui.accent",
 	"ui.bgColor", "ui.brightness", "ui.upcoming", "ui.upcomingOpen", "ui.showNotes", "ui.menuScale", "ui.font", "ui.locked", "ui.shown" }
 
 -- Stored overrides as { "path.to.key", value } pairs. An empty table holds no

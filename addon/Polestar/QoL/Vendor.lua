@@ -6,8 +6,10 @@
 -- swapped in the meantime is never sold: only Poor-quality items with a
 -- vendor price ever are, and the items the player marked as junk
 -- (QoL/Marks.lua), of any quality; never one marked to keep, one the
--- guide keeps for a later step (QoL.Kept, QoL/Keep.lua) or one a quest
--- still needs (QuestDB.IsItemNeeded). Repair runs after
+-- guide keeps for a later step (QoL.Kept, QoL/Keep.lua), a grey one a
+-- guide ahead on the route uses (Engine.ItemGuides: the tooltip's "Don't
+-- sell, used in guides"; #3979, ten Singing Blue Crystals sold while another
+-- tab was open) or one a quest still needs (QuestDB.IsItemNeeded). Repair runs after
 -- the selling (the sale pays for it);
 -- with qol.repairGuild and a rank that may (CanGuildBankRepair), it repairs the
 -- way the merchant's guild repair button does: RepairAllItems(true), the
@@ -40,8 +42,9 @@ local sold, earned = 0, 0
 local ticker
 
 -- A slot holding a grey item, or one marked as junk, worth money that no
--- keep mark or later step protects (Marks.Protected covers QoL.Kept): itemID,
--- stack count, price per item.
+-- keep mark or later step protects (Marks.Protected covers QoL.Kept), no quest
+-- needs, and that is no quest's item or quest starter: itemID, stack count,
+-- what a merchant pays for each (Client.SlotSellPrice: less when damaged).
 local function junkAt(bag, slot)
 	local info = Client.SlotInfo(bag, slot)
 	if not info or info.isLocked or info.hasNoValue then return nil end
@@ -51,8 +54,12 @@ local function junkAt(bag, slot)
 	if Marks.Protected(id) then return nil end
 	local Q = ns.QuestDB
 	if Q and Q.IsItemNeeded and Q.IsItemNeeded(id) then return nil end -- a quest still needs it
+	if Client.SlotQuest(bag, slot) then return nil end -- a quest's item or a quest starter (#1557)
 	if info.quality ~= Client.QUALITY_POOR and not Marks.Junk(id) then return nil end
-	local price = Client.SellPrice(id)
+	-- A grey item a guide ahead uses is kept; one the player marked as junk goes.
+	local E = ns.Engine
+	if not Marks.Junk(id) and E and E.ItemGuides and E.ItemGuides(id) then return nil end
+	local price = Client.SlotSellPrice(bag, slot, id, info.stackCount or 1)
 	if not price or price <= 0 then return nil end
 	return id, info.stackCount or 1, price
 end
@@ -85,13 +92,13 @@ local function repair()
 		return
 	end
 	RepairAllItems(plan == "guild")
-	ns.Print(format(plan == "guild" and L["Repaired for %s, guild bank first."] or L["Repaired for %s."], QoL.Money(cost)))
+	ns.Notice(format(plan == "guild" and L["Repaired for %s, guild bank first."] or L["Repaired for %s."], QoL.Money(cost)))
 end
 
 local function finish()
 	stop()
 	if sold > 0 then
-		ns.Print(format(sold == 1 and L["Sold %d grey item for %s."] or L["Sold %d grey items for %s."], sold, QoL.Money(earned)))
+		ns.Notice(format(sold == 1 and L["Sold %d grey item for %s."] or L["Sold %d grey items for %s."], sold, QoL.Money(earned)))
 	end
 	sold, earned = 0, 0
 	qi, qn = 1, 0

@@ -21,9 +21,12 @@ return {
 	["Mounts · Level 60"] = "Reittiere · Stufe 60",
 	["Mounts · PvP"] = "Reittiere · PvP",
 	["Mounts · Reputation"] = "Reittiere · Ruf",
-	["Raid"] = "",
-	["Reputation · Battlegrounds"] = "",
-	["Reputation · Cities"] = "",
-	["Reputation · Raids and dungeons"] = "",
-	["Reputation · World"] = "",
+	["Raid"] = "Schlachtzug",
+	["Reputation · Battlegrounds"] = "Ruf · Schlachtfelder",
+	["Reputation · Cities"] = "Ruf · Städte",
+	["Reputation · Raids and dungeons"] = "Ruf · Schlachtzüge und Dungeons",
+	["Reputation · World"] = "Ruf · Welt",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Drowned City"] = "Die Versunkene Stadt",
 }

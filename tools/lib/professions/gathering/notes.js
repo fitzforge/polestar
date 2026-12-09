@@ -9,22 +9,28 @@ const ERA_NOTE = [
 	'from the Forever client tables (`forge data professions`).',
 	"ASSUMED: past level 30 (the beta's cap) Forever's spawns are Classic's; nothing",
 	'confirms them yet. In-game check: refine with Polestar_Recorder sessions.',
-	"ASSUMED: rank level gates are Classic's (Journeyman 10, Expert 20, Artisan 35);",
-	"Forever's sniffed trainer lists show none (the gate sits on the rank spell, a",
-	'table we lack); only Journeyman Fishing is sniffed at level 10. In-game check:',
-	'the level a trainer asks for each rank.',
+	"Rank level gates: Journeyman Fishing asks level 10 (Forever's sniffed trainer",
+	"list); Cooking's and First Aid's Journeyman ask none (their sniffed lists, and",
+	"players' recordings train them at 6 and 7). In-game check: reading an Expert",
+	'book below level 20.',
 	'Waypoints are Era-frame (`coords era`); the engine converts them where Forever',
 	'changed a map frame, and a map without an Era frame (Zephras Isle) compiles live.',
 ];
 
-// Mining, Herbalism and Skinning: ERA_NOTE with what Forever's trainer lists
-// say about rank levels in place of the Classic-gates assumption.
+// Mining, Herbalism and Skinning: where their spawns come from, how their areas
+// pick a character level, and what Forever's trainer lists say about rank levels.
 const GATHERING_NOTE = [
-	...ERA_NOTE.slice(0, 7),
+	'Herb and ore spawns come from the Forever TrinityCore world DB (its spawn pools',
+	'say how often each is up); beast spawns and levels from the reference data;',
+	"trainer learn skills and prices from Forever's sniffed trainer lists; recipes",
+	'and their skill colours from the Forever client tables.',
+	"Zones are ranked for a character of a fifth of the band's skill in levels (at",
+	'least 5; ASSUMED: one levelling with the profession); an area that asks more',
+	'loses a quarter of its worth per level it asks above. Each area says the',
+	'level it is safe from, and the engine offers none above the character.',
 	"Ranks ask no character level: Forever's sniffed trainer lists carry none for",
-	'Herbalism, Mining or Skinning, and level 10 for Journeyman crafting and Fishing.',
-	'INGAME: does a gathering trainer ask a level for Expert or Artisan? (our data:',
-	'none; one web guide: Expert 10, Artisan 25).',
+	"Herbalism, Mining or Skinning, and players' recordings show Expert Mining",
+	'trained at 15 and Artisan Skinning at 29.',
 	...ERA_NOTE.slice(-2),
 ];
 

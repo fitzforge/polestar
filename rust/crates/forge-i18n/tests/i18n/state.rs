@@ -41,12 +41,8 @@ fn a_file_in_another_layout_is_an_error_for_the_check() {
 
 #[test]
 fn every_shipped_interface_file_loads_has_no_stale_or_twice_set_key_and_keeps_the_english_formats() {
-	let names: Vec<String> = std::fs::read_dir(polestar().join("Locales")).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).filter(|f| f.ends_with(".lua")).collect();
-	assert!(!names.is_empty());
-	for f in &names {
-		assert!(forge_guide::locales::locale(f.trim_end_matches(".lua")).is_some(), "Locales/{f}: not a locale Polestar ships");
-	}
 	let shipped = shipped();
+	assert!(!shipped.is_empty());
 	let st = locale_state(root(), &polestar(), &shipped, None).unwrap();
 	for (l, s) in &st.locales {
 		assert_eq!(s.error, None, "{l}");
@@ -60,7 +56,7 @@ fn every_shipped_interface_file_loads_has_no_stale_or_twice_set_key_and_keeps_th
 fn sync_keeps_every_translation_line_of_the_shipped_files_byte_for_byte() {
 	let keys = extract_keys(root(), &polestar()).unwrap().by_file();
 	for l in shipped() {
-		let file = polestar().join("Locales").join(format!("{l}.lua"));
+		let file = forge_guide::i18n_files::locale_file(&polestar(), &l);
 		let text = std::fs::read_to_string(&file).unwrap();
 		let shown = file.to_string_lossy();
 		let out = update_locale_text(&text, &shown, &keys, &V::obj(), &V::obj()).unwrap();
@@ -72,10 +68,42 @@ fn sync_keeps_every_translation_line_of_the_shipped_files_byte_for_byte() {
 }
 
 #[test]
+fn polestar_keys_include_the_tetris_windows_display_text() {
+	let keys = extract_keys(root(), &polestar()).unwrap();
+	for key in [
+		"Polestar Tetris",
+		"Score %d\nLines %d\nLevel %d\nBest %d",
+		"Next",
+		"Hold",
+		"Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game",
+		"D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause",
+	] {
+		assert!(keys.get(key).is_some_and(|uses| uses.iter().any(|u| u.file == "games/tetris/Window.lua")), "Tetris locale key {key:?}");
+	}
+}
+
+#[test]
+fn polestar_keys_include_the_finished_quest_planner() {
+	let keys = extract_keys(root(), &polestar()).unwrap();
+	assert!(keys.get("Refining the travel order. Travel times are estimates.").is_some_and(|uses| uses.iter().any(|u| u.file == "Handins.lua")));
+}
+
+// #4347: the skins' layouts show Polestar's texts through Core.tr (Atlas' training card, its off-guide row), so
+// those are keys of Polestar's locale files too.
+#[test]
+fn polestar_keys_include_the_texts_the_skins_layouts_show_through_core_tr_4347() {
+	let keys = extract_keys(root(), &polestar()).unwrap();
+	for key in ["Training due", "New spells at your class trainer"] {
+		assert!(keys.get(key).is_some_and(|uses| uses.iter().any(|u| u.file == "Layouts/Atlas/Atlas.lua")), "Atlas locale key {key:?}");
+	}
+}
+
+#[test]
 fn every_locale_has_its_language_status_and_translators() {
 	for l in &forge_guide::locales::LOCALES {
 		assert!(!l.language.is_empty(), "{}", l.code);
 		assert!(l.status == "ai" || l.status == "reviewed", "{}", l.code);
-		assert_eq!(l.translators.is_empty(), l.status == "ai", "{}: a reviewed locale names its translators", l.code);
+		// A reviewed locale names its translators; an AI-made one may name those who reviewed part of it.
+		assert!(l.status == "ai" || !l.translators.is_empty(), "{}: a reviewed locale names its translators", l.code);
 	}
 }

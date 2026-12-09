@@ -11,8 +11,10 @@
 --   stub.nav.mapPoint(wx, wy)             -> 9000, x, y on the live frame
 --   stub.nav.setWaypoint(wp)              Engine announces a waypoint
 --   stub.nav.changeStep(i, wp)            Engine moves to step i
---   stub.nav.withTomTom()                 install a recording TomTom
+--   stub.nav.withTomTom()                 install a recording TomTom (the addon itself, loaded)
 --   stub.nav.showWorldMap(mapID)          open the world map on mapID (see the map section)
+
+stub.clientBuild = "70532" -- navigation fixtures use this build's walking data
 
 local nav = {
 	player = { c = 0, wx = 0, wy = 0 },
@@ -47,6 +49,10 @@ end
 local Compat = {}
 nav.Compat = Compat
 
+-- Another addon installed and enabled: the AddOns list as wow_stub.lua keeps it
+-- (stub.addonsLoaded; nav.withTomTom loads TomTom).
+function Compat.AddOnPresent(name) return C_AddOns.IsAddOnLoaded(name) and true or false end
+
 function Compat.MapToWorld(map, x, y, frame)
 	local b
 	if frame == "e" then b = nav.era[map] else b = nav.maps[map] end
@@ -77,19 +83,44 @@ function Compat.GetPlayerFacing() return nav.facing end
 function Compat.IsOnTaxi() return nav.taxi end
 function Compat.IsInInstance() return nav.instance end
 function Compat.IsIndoors() return nav.indoors end
+function Compat.IsSwimming() return nav.swimming end
+function Compat.GetPlayerSpeed() return nav.speed or 0 end
 function Compat.GetMapName(map) return nav.maps[map] and nav.maps[map].name end
-function Compat.GetPlayerInfo() return { name = "Testchar", level = 10, faction = nav.faction } end
+function Compat.GetPlayerInfo() return { name = "Testchar", level = nav.level, faction = nav.faction, class = nav.class, race = nav.race } end
+function Compat.GetPlayerLevel() return nav.level end
 function Compat.GetPlayerFaction() if nav.faction == "Alliance" or nav.faction == "Horde" then return nav.faction end end
 function Compat.GetItemCount(id) return nav.items[id] or 0 end
+-- A spell's and an item's full cooldown in seconds, from the client's GetSpellBaseCooldown and GetItemSpell (a test
+-- sets them), as Core/Compat.lua reads them.
+function Compat.GetSpellBaseCooldown(spell)
+	local ms = GetSpellBaseCooldown and GetSpellBaseCooldown(spell)
+	return type(ms) == "number" and ms > 0 and ms / 1000 or nil
+end
+function Compat.GetItemBaseCooldown(id)
+	local _, spell = (GetItemSpell or function() end)(id)
+	return spell and Compat.GetSpellBaseCooldown(spell) or nil
+end
 function Compat.GetBindLocation() return nav.bind end
 function Compat.GetNpcID(unit) if unit == "npc" then return nav.npcUnit end end
 function Compat.IsShiftKeyDown() return stub.keys.shift end
+-- Whether map point (x, y) (live frame, 0-100) is explored, as Core/Compat.lua reads C_MapExplorationInfo: nil while
+-- nav.explored is nil (a client without the API), else nav.explored[map] == true (the whole map) or, a function,
+-- its answer for (x, y).
+nav.explored = nil
+function Compat.IsAreaExploredAt(map, x, y)
+	local e = nav.explored
+	if e == nil then return nil end
+	local m = e[map]
+	if type(m) == "function" then return m(x, y) and true or false end
+	return m == true
+end
 
 ---------------------------------------------------------------------------
 -- Travel: run speed, Hearthstone cooldown, the flight map
 ---------------------------------------------------------------------------
 
-nav.faction = "Neutral"
+nav.faction = "Alliance"
+nav.level = 10
 nav.items = {}
 nav.bind = nil
 nav.npcUnit = nil
@@ -97,7 +128,9 @@ nav.runSpeed = 7
 nav.hearthCooldown = nil -- { start, duration }
 nav.taxiMap = nil -- { mapID = n, nodes = { nodeID | { nodeID, state }, ... } } while the flight map is open (state 1 = Reachable)
 
-function GetUnitSpeed(unit) if unit == "player" then return 0, nav.runSpeed, 0, 0 end end
+function GetUnitSpeed(unit) if unit == "player" then return nav.speed or 0, nav.runSpeed, 0, 0 end end
+-- GetUnitSpeed's run speed (a mount's while mounted), as Core/Compat.lua reads it.
+function Compat.GetRunSpeed() return select(2, GetUnitSpeed("player")) end
 C_Container = {}
 function C_Container.GetItemCooldown(id)
 	local cd = id == 6948 and nav.hearthCooldown
@@ -171,6 +204,9 @@ function stub.addonLoaded(name)
 	if name == "Polestar" and Polestar then
 		Polestar.Compat = Polestar.Compat or Compat
 		Polestar.Engine = Polestar.Engine or Engine
+		if Polestar.Compat == Compat and Polestar.Nav and Polestar.Nav.danger then
+			require("stub_ground")(nav, Polestar.Nav.danger, nav.maps)
+		end
 		if not Polestar.RegisterMapFrames then
 			function Polestar.RegisterMapFrames(t)
 				for id, b in pairs(t.era or {}) do nav.era[id] = b end
@@ -204,6 +240,7 @@ function C_SuperTrack.SetSuperTrackedUserWaypoint(on) table.insert(nav.userWaypo
 
 function nav.withTomTom()
 	local calls, n = {}, 0
+	stub.addonsLoaded.TomTom = true
 	TomTom = { calls = calls }
 	function TomTom:AddWaypoint(m, x, y, opts)
 		n = n + 1

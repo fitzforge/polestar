@@ -58,14 +58,15 @@ fn guide() -> String {
 	format!("\n{TEST_PACK}\n{TEST_SOURCE}{GUIDE_LUA}")
 }
 
-// The French interface file stays out (its "%1$s" formats need the client's
-// string.format, which Lua 5.1's lacks): these tests are about the names.
-const NO_INTERFACE_FILE: &str = r#"
+// The language folder refused when Core/Locale.lua asks for it while Polestar loads, and loaded when asked
+// after login: Names then asks for it itself, through Data.Pack, which waits out combat. The fallback the
+// combat tests are about (the folder normally comes in with the addon).
+const REFUSED_AT_LOAD: &str = r#"
 do
-	local load = loadfile
-	function loadfile(file)
-		if file:match("[/\\]Locales[/\\]%a%a%u%u%.lua$") then return function() end end
-		return load(file)
+	local load = C_AddOns.LoadAddOn
+	function C_AddOns.LoadAddOn(name)
+		if not stub.loggedIn and type(name) == "string" and name:find("^Polestar_%l%l%u%u$") then return false, "DEP_DEMAND_LOADED" end
+		return load(name)
 	end
 end"#;
 
@@ -101,7 +102,7 @@ fn run(o: Opts) -> Vec<Value> {
 	emitted(&RunAddon {
 		stubs: o.stubs,
 		saved: o.saved.map(|s| vec![("Polestar".into(), s.into())]).unwrap_or_default(),
-		before: format!("{}\n{NO_INTERFACE_FILE}\n{}\n{CLIENT}\n{}", locale_lua(o.locale), pack.stub_lua, o.before),
+		before: format!("{}\n{}\n{CLIENT}\n{}", locale_lua(o.locale), pack.stub_lua, o.before),
 		addons: vec![Addon::name("Polestar")],
 		script: format!("{}\nstub.login()\nstub.fire(\"QUEST_LOG_UPDATE\"); stub.advance(0.6)\nN = Polestar.Names\n{}", o.guide, o.script),
 		..Default::default()
@@ -162,8 +163,27 @@ emit({ unasked, burst, fired })"#
 }
 
 #[test]
+fn a_burst_of_asked_names_arriving_moves_the_names_revision_once() {
+	// Names.revision: the step browser's skipped cards, whose reasons name quests, draw again when it moves.
+	let out = run(Opts {
+		guide: guide(),
+		script: r#"
+local r0 = N.revision
+N.Quest(176); N.Item(1528)
+stub.fire("QUEST_DATA_LOAD_RESULT", 176, true)
+stub.fire("ITEM_DATA_LOAD_RESULT", 1528, true)
+stub.advance(1)
+emit({ N.revision - r0 })"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!([1]));
+}
+
+#[test]
 fn in_combat_the_pack_waits_english_meanwhile_and_loads_once_out_of_it_a_pack_for_another_language_changes_nothing() {
 	let out = run(Opts {
+		before: REFUSED_AT_LOAD.into(),
 		script: r#"
 stub.inCombat = true
 emit({ N.Npc(448) or false, __namesLoads })
@@ -279,12 +299,65 @@ emit({ N.Spell(458), N.Faction(72), N.Faction(529), N.Area(12), N.Instance(36), 
 }
 
 #[test]
+fn zhcn_area_names_use_the_official_labels_only_when_the_client_has_no_name() {
+	let out = run(Opts {
+		locale: Some("zhCN"),
+		before: "C_Map.GetAreaInfo = function() end".into(),
+		script: r#"
+local L = Polestar.L
+L["dungeon: The Drowned City"] = "沉没之城"
+L["dungeon: Alcaz Prison"] = "奥卡兹监狱"
+emit({ N.Get("area", 16550), N.Get("area", 16620), N.Area(123) or false })
+C_Map.GetAreaInfo = function(id) if id == 16550 then return "客户端地名" end end
+emit({ N.Area(16550), N.Area(16620) })
+N.SetLanguage("enUS")
+emit({ N.Area(16550) or false, N.Area(16620) or false })"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!(["沉没之城", "奥卡兹监狱", false]));
+	assert_eq!(out[1], json!(["客户端地名", "奥卡兹监狱"]));
+	assert_eq!(out[2], json!([false, false]));
+}
+
+#[test]
+fn zhcn_instance_labels_follow_the_map_pack_and_the_client_name() {
+	let out = run(Opts {
+		locale: Some("zhCN"),
+		before: r#"function GetRealZoneText() return "当前区域" end"#.into(),
+		script: r#"
+local L = Polestar.L
+L["dungeon: The Drowned City"] = "沉没之城"
+L["dungeon: Blackmaw Hold"] = "黑喉要塞"
+L["dungeon: Alcaz Prison"] = "奥卡兹监狱"
+L["dungeon: The Shaper's Terrace"] = "塑造者之台"
+L["dungeon: Krol'dok Stronghold"] = "克罗多克要塞"
+emit({ N.Instance(2970), N.Instance(2974), N.Instance(2994), N.Get("map", 3001), N.Instance(3039),
+  N.Instance(16550) or false, N.Instance(123) or false })
+function GetRealZoneText(id) return id == 2970 and "客户端地图名" or "当前区域" end
+emit(N.Instance(2970))
+N.AddChunk("zhCN", "map", 2970, 2970, "\n\n2970\t语言包地图名\n")
+emit(N.Instance(2970))
+N.SetLanguage("enUS")
+emit(N.Instance(2970) or false)"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!(["沉没之城", "黑喉要塞", "奥卡兹监狱", "塑造者之台", "克罗多克要塞", false, false]));
+	assert_eq!(out[1], json!("客户端地图名"));
+	assert_eq!(out[2], json!("语言包地图名"));
+	assert_eq!(out[3], json!(false));
+}
+
+#[test]
 fn the_language_folder_is_optional_never_reported_missing_named_when_it_is_from_another_version() {
 	let script = "local missing, stale = Polestar.Data.CheckInstall(); emit({ table.concat(missing, \",\"), table.concat(stale, \",\") })";
 	// A complete install for the stub's Alliance character: our guides' Alliance part too (format 8).
 	let check = |addons: &str| {
 		run(Opts {
-			before: format!(r#"stub.addons = {{ {{ name = "Polestar" }}, {{ name = "Polestar_Guides" }}, {{ name = "Polestar_Guides_Alliance" }}, {{ name = "Polestar_Codex" }}{addons} }}"#),
+			before: format!(
+				r#"stub.addons = {{ {{ name = "Polestar" }}, {{ name = "Polestar_Guides" }}, {{ name = "Polestar_Guides_Alliance" }}, {{ name = "Polestar_Codex" }}, {{ name = "Polestar_FreeMode" }}, {{ name = "Polestar_Options" }}{addons} }}"#
+			),
 			script: script.into(),
 			..Default::default()
 		})
@@ -293,7 +366,7 @@ fn the_language_folder_is_optional_never_reported_missing_named_when_it_is_from_
 	assert_eq!(check(""), json!(["", ""]));
 	assert_eq!(check(r#", { name = "Polestar_frFR" }"#), json!(["", ""]));
 	let stale = run(Opts {
-		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Guides_Alliance\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_frFR\" } }\nstub.addonMeta[\"Polestar_frFR\"] = { Version = \"0.0.1\" }".into(),
+		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Guides_Alliance\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_FreeMode\" }, { name = \"Polestar_Options\" }, { name = \"Polestar_frFR\" } }\nstub.addonMeta[\"Polestar_frFR\"] = { Version = \"0.0.1\" }".into(),
 		script: script.into(),
 		..Default::default()
 	});
@@ -399,10 +472,13 @@ emit(out)"#;
 fn the_target_button_s_macro_targets_the_french_name_an_english_client_s_the_english_one() {
 	let script = "local B = Polestar.QoL.Buttons; emit(B.TargetMacro(B.TargetNames(), 1))";
 	let before = r#"stub.world.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 }, { text = "Handful of Oats: 0/8", required = 8 } })"#;
-	assert_eq!(run(Opts { guide: guide(), before: before.into(), script: script.into(), ..Default::default() }), [json!("/cleartarget [nocombat]\n/targetexact Vermine kobold\n/cleartarget [dead]")]);
+	assert_eq!(
+		run(Opts { guide: guide(), before: before.into(), script: script.into(), ..Default::default() }),
+		[json!("/cleartarget [nocombat][dead]\n/targetexact Vermine kobold\n/cleartarget [dead]")]
+	);
 	assert_eq!(
 		run(Opts { locale: None, guide: guide(), before: before.into(), script: script.into(), ..Default::default() }),
-		[json!("/cleartarget [nocombat]\n/targetexact Kobold Vermin\n/cleartarget [dead]")]
+		[json!("/cleartarget [nocombat][dead]\n/targetexact Kobold Vermin\n/cleartarget [dead]")]
 	);
 }
 
@@ -439,15 +515,15 @@ fn quest_pack() -> NamesPack {
 	)
 }
 
-fn quest_run_in(script: &str, locale: Option<&str>) -> Vec<Value> {
+fn quest_run_in(script: &str, locale: Option<&str>, before: &str) -> Vec<Value> {
 	let db = quest_db();
 	let pack = quest_pack();
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua", "stub_quests.lua"],
 		before: format!(
 			r#"{}
-{NO_INTERFACE_FILE}
 {}
+{before}
 function C_QuestLog.RequestLoadQuestByID() end
 stub.quests.dbFiles = {}
 local w = stub.world
@@ -480,7 +556,7 @@ end
 }
 
 fn quest_run(script: &str) -> Vec<Value> {
-	quest_run_in(script, Some("frFR"))
+	quest_run_in(script, Some("frFR"), "")
 }
 
 #[test]
@@ -513,7 +589,7 @@ emit({ fr and #fr or 0, en and #en or 0 })"#,
 fn objective_lines_match_their_objectives_by_the_french_names_before_their_order() {
 	let lines = "w.accept(9500, { { text = \"Vermine kobold avorton tuée : 1/5\", required = 5, fulfilled = 1 }, { text = \"Vermine kobold tuée : 2/8\", required = 8, fulfilled = 2 } })\nstub.advance(0.3)\nemit({ prog(9500, 6), prog(9500, 9500) })";
 	assert_eq!(quest_run(lines)[0], json!(["2/8", "1/5"]), "each line read for its own objective");
-	assert_eq!(quest_run_in(lines, None)[0], json!(["1/5", "2/8"]), "English names find nothing in French lines: by order");
+	assert_eq!(quest_run_in(lines, None, "")[0], json!(["1/5", "2/8"]), "English names find nothing in French lines: by order");
 }
 
 // ---------------------------------------------------------------------------
@@ -611,7 +687,7 @@ emit(table.concat(out, "|"))"#
 fn a_names_pack_refused_in_combat_loads_when_combat_ends_without_another_ask_and_redraws_the_guide_window_once() {
 	let out = run(Opts {
 		guide: guide(),
-		before: "stub.inCombat = true".into(),
+		before: format!("{REFUSED_AT_LOAD}\nstub.inCombat = true"),
 		script: r#"
 local fired, names = 0, 0
 Polestar.On("STEP_UPDATED", function() fired = fired + 1 end)
@@ -632,7 +708,7 @@ emit({ during, loads, N.Ready(), fired, names, __namesLoads })"#
 
 #[test]
 fn the_quest_tracker_reads_the_objective_lines_by_the_french_names_once_a_pack_refused_in_combat_arrives() {
-	let out = quest_run(
+	let out = quest_run_in(
 		r#"
 local before = __namesLoads
 stub.inCombat = true
@@ -644,6 +720,8 @@ stub.advance(0.6)
 w.progress(9500, 2, 3)
 stub.advance(0.3)
 emit({ before, prog(9500, 6), prog(9500, 9500) })"#,
+		Some("frFR"),
+		REFUSED_AT_LOAD,
 	);
 	assert_eq!(out[0], json!([0, "3/8", "1/5"]));
 }

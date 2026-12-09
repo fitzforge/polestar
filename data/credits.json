@@ -1,31 +1,147 @@
 {
 	"supporters": [
+		"Anonymous",
+		"coredump",
+		"Jeor",
 		"Xaden Ryan",
+		"NoName742",
 		"defect",
 		"Tor",
-		"MrBackus",
+		"Dr. St Nicholas 'Nicky' Burrus",
+		"Av",
 		"Kodikat",
+		"DevOpsMage",
 		"vblinden",
-		"Gray",
+		"MrBackus",
+		"Lonestar Maverick",
+		"Hiegard",
+		"EpicTibbles",
 		"Bob",
+		"Gray",
+		"Joogz",
 		"dgc1980",
 		"Peter",
-		"Gem",
-		"EpicTibbles",
-		"Kevin S",
-		"WMX",
-		"FurTrade",
-		"hub_by",
-		"Comicus",
-		"Pynte",
-		"Justin",
+		"ivandomundo",
 		"Zhandroid",
+		"Gabriel Galvão",
+		"Tech1-AI",
+		"hub_by",
+		"Magic",
+		"Mev",
+		"Luis Ramirez",
+		"Comicus",
+		"Varun",
+		"Chris Etheridge",
+		"Koobi",
+		"Gem",
+		"WMX",
+		"Kevin S",
+		"Jim Clark",
+		"Bastekz",
+		"Derobi",
+		"asymptotic1",
+		"FurTrade",
 		"Thomas Barre",
+		"Saerel",
+		"LordPixels",
+		"Ebony Osgood",
+		"bitspirit3",
+		"Vardrack",
+		"ASCII",
+		"Silverina",
+		"Justin",
+		"Sempercrazy",
+		"s u p r x m x",
+		"Undrende",
+		"wookieeemistake",
+		"Matjie Ball",
+		"allCOASTAL",
+		"Wolfstriked",
+		"Phoque",
 		"ausZNN",
-		"LucaNerlich"
+		"Abaddon",
+		"JesusCena",
+		"SnerkDevil",
+		"Pynte",
+		"chvckmachinegun",
+		"P",
+		"roethlar",
+		"LucaNerlich",
+		"Kevin Rizzo",
+		"Alkad",
+		"Qky34",
+		"Cach",
+		"abesster",
+		"Dave",
+		"Mowhi",
+		"rumlefisk",
+		"Max",
+		"CSM",
+		"Eskro",
+		"Pirlo",
+		"Smaptastic",
+		"Rammie",
+		"Doomaga",
+		"Popeye",
+		"Asalteador Trigun",
+		"tim nachname"
 	],
 	"exclude": [
-		"fitzforge"
+		"fitzforge",
+		"Fitz | Polestar",
+		"Twerkjob",
+		"butthole"
 	],
-	"names": {}
+	"names": {
+		"YamanNekon": "山猫",
+		"shaunmau": "山猫",
+		"AURUM": "AurumTitanos",
+		"Conjure": "c0njure",
+		"tor": "Tor",
+		"defect": "bigdefect",
+		"Deadshot": "Deadshot0330",
+		"nepyanbin": "阿言YUI"
+	},
+	"ideas": [
+		{
+			"name": "PRDesrochers",
+			"ref": 293
+		},
+		{
+			"name": "aronjanosch",
+			"ref": 954
+		},
+		{
+			"name": "CDVolvik",
+			"ref": 1012
+		},
+		{
+			"name": "IgorMagals",
+			"ref": 724
+		},
+		{
+			"name": "Caliber",
+			"ref": 2344
+		},
+		{
+			"name": "petllama",
+			"ref": 2228
+		},
+		{
+			"name": "HumiD",
+			"ref": 4112
+		},
+		{
+			"name": "Swiftfyre",
+			"ref": 4248
+		},
+		{
+			"name": "uNBEx",
+			"ref": 4503
+		},
+		{
+			"name": "AreChen",
+			"ref": 4104
+		}
+	]
 }

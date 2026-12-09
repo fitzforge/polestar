@@ -89,7 +89,7 @@ local STAT_LABEL = {
 	str = L["Strength"], agi = L["Agility"], sta = L["Stamina"], int = L["Intellect"], spi = L["Spirit"],
 	armor = L["Armor"], health = L["Health"], mana = L["Mana"],
 	ap = L["Attack power"], rap = L["Ranged attack power"],
-	dps = L["Weapon DPS (melee)"], rdps = L["Weapon DPS (ranged)"],
+	dps = L["Weapon DPS (melee)"], ohDps = L["Weapon DPS (off hand)"], rdps = L["Weapon DPS (ranged)"],
 	sp = L["Spell damage (all schools)"], heal = L["Healing"],
 	spArcane = L["Arcane spell damage"], spFire = L["Fire spell damage"], spFrost = L["Frost spell damage"],
 	spHoly = L["Holy spell damage"], spNature = L["Nature spell damage"], spShadow = L["Shadow spell damage"],
@@ -98,9 +98,12 @@ local STAT_LABEL = {
 	mp5 = L["Mana per 5 seconds"], hp5 = L["Health per 5 seconds"],
 	defense = L["Defense skill"], dodge = L["Dodge (%)"], parry = L["Parry (%)"], block = L["Block (%)"],
 	blockValue = L["Block value"],
+	haste = L["Haste (%)"], expertise = L["Expertise (%)"], armorPen = L["Armor penetration (%)"],
+	spellPen = L["Spell penetration"],
 }
 
 local function nameOf(key) return STAT_LABEL[key] or gear().Pawn.NameOf(key) end
+UI.ScalesStatName = nameOf -- the adjust window (UI/GearAdjust.lua) names stats the same way
 
 -- The weights of a scale as { { key, name, value }, ... } in the order of
 -- Gear.STAT_KEYS (the main stats first, weapon DPS last).
@@ -281,37 +284,37 @@ local function newRow(parent)
 	row.Lines = {}
 	row.Add = W.Button(row, L["Add a stat"], nil, { ghost = true, height = 24 })
 	row.Reset = W.Button(row, L["Reset to imported"], nil, { ghost = true, height = 24 })
-	row.Add:SetScript("OnClick", function(self) addMenu(row, self) end)
-	row.Reset:SetScript("OnClick", function() gear().Scales.Reset(row.psClass, row.psId) end)
+	row.Add:SetScript("OnClick", ns.Hook("click GearScales row.Add", function(self) addMenu(row, self) end))
+	row.Reset:SetScript("OnClick", ns.Hook("click GearScales row.Reset", function() gear().Scales.Reset(row.psClass, row.psId) end))
 	row.Body = W.Text(row, "small", "textDim")
 	row.Body:SetJustifyH("LEFT")
 	row.Body:SetWordWrap(true)
-	row.Use:SetScript("OnClick", function()
+	row.Use:SetScript("OnClick", ns.Hook("click GearScales row.Use", function()
 		local key = "gear.spec." .. row.psClass
 		if row.psActive then ns.Set(key, nil) else ns.Set(key, "custom:" .. row.psId) end
-	end)
-	row.Rename:SetScript("OnClick", function()
+	end))
+	row.Rename:SetScript("OnClick", ns.Hook("click GearScales row.Rename", function()
 		renaming = { class = row.psClass, id = row.psId, name = row.Title:GetText() }
 		setStatus("")
 		setMode("rename")
 		F.Name:SetText(row.Title:GetText())
 		F.Name:SetFocus()
 		F.Name:HighlightText()
-	end)
-	row.Export:SetScript("OnClick", function()
+	end))
+	row.Export:SetScript("OnClick", ns.Hook("click GearScales row.Export", function()
 		local text = gear().Scales.Export(row.psClass, row.psId)
 		if text and UI.ShowCopy then
 			UI.ShowCopy(row.Title:GetText(), text, { hint = L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then paste it into Pawn's import box or share it."] })
 		end
-	end)
+	end))
 	row.Delete.psSetText = W.SetButtonText
 	W.Confirm(row.Delete, L["Delete"], function()
 		gear().Scales.Delete(row.psClass, row.psId)
 	end)
-	row.Details:SetScript("OnClick", function()
+	row.Details:SetScript("OnClick", ns.Hook("click GearScales row.Details", function()
 		expanded[row.psId] = not expanded[row.psId] or nil
 		relist()
-	end)
+	end))
 	return row
 end
 
@@ -417,7 +420,7 @@ function saveSize()
 end
 
 local function build()
-	F = CreateFrame("Frame", "PolestarScales", UIParent)
+	F = CreateFrame("Frame", "PolestarScales", ns.UIParent)
 	F:SetFrameStrata("DIALOG")
 	F:SetToplevel(true)
 	F:SetClampedToScreen(true)
@@ -434,15 +437,13 @@ local function build()
 	head:SetPoint("TOPLEFT", F, "TOPLEFT", 1, -1)
 	head:SetPoint("TOPRIGHT", F, "TOPRIGHT", -1, -1)
 	head:SetHeight(HEAD_H)
-	head:EnableMouse(true)
-	head:RegisterForDrag("LeftButton")
-	head:SetScript("OnDragStart", function() F:StartMoving() end)
-	head:SetScript("OnDragStop", function() F:StopMovingOrSizing() end)
+	ns.DragWindow(head, F)
 	F.Band = Theme.Band(head, "BACKGROUND", -5)
 	F.Band:SetAllPoints(head)
 	F.Band:SetTexCoord(Theme.BandCoords(F:GetWidth() - 2, HEAD_H))
 	F.Close = W.IconButton(head, "close", 28, L["Close"], close, 14)
 	F.Close:SetPoint("TOPRIGHT", head, "TOPRIGHT", -12, -14)
+	W.FrameClose(F, F.Close)
 	F.Title = W.Text(head, "title", "text")
 	F.Title:SetPoint("LEFT", head, "LEFT", PAD, 0)
 	F.Title:SetPoint("RIGHT", F.Close, "LEFT", -8, 0)
@@ -547,10 +548,10 @@ local function build()
 		saveSize()
 	end)
 	F.Grip = grip
-	F:SetScript("OnSizeChanged", function(self, w)
+	F:SetScript("OnSizeChanged", ns.Hook("size GearScales F", function(self, w)
 		if w then F.Band:SetTexCoord(Theme.BandCoords(w - 2, HEAD_H)) end
 		relist()
-	end)
+	end))
 
 	F:SetScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
 	ns.CloseOnEscape("PolestarScales")

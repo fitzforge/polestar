@@ -140,7 +140,18 @@ fn a_new_file_has_every_key_commented_out_filled_ones_translated_unknown_ones_re
 	let keys = extract_keys(root(), dir.path()).unwrap();
 	let fill = V::Obj(forge_guide::obj! { "Bye" => "Au revoir" });
 	let retire = V::Obj(forge_guide::obj! { "Old" => "Vieux" });
-	let out = new_locale_text("frFR", &keys.by_file(), &fill, &retire, "Polestar's interface strings").unwrap();
+	let out = new_locale_text("frFR", &keys.by_file(), &fill, &retire, "Polestar's interface strings", true).unwrap();
+	assert!(
+		out.text.contains("\nlocal ns = Polestar\nif not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == \"frFR\") then return end\nlocal L = ns.L\n"),
+		"Polestar_frFR is an addon of its own: Polestar's namespace is the global\n{}",
+		out.text
+	);
+	let recorder = new_locale_text("frFR", &keys.by_file(), &fill, &retire, "Polestar Recorder's interface strings", false).unwrap();
+	assert!(
+		recorder.text.contains("\nlocal _, ns = ...\nif not (GetLocale and GetLocale() == \"frFR\") then return end\nlocal L = ns.L\n"),
+		"the Recorder's file is its own addon's\n{}",
+		recorder.text
+	);
 	let (p, retired) = placed(&out.text);
 	assert_eq!(p.len(), keys.len());
 	for (k, w) in &keys.list {
@@ -148,7 +159,7 @@ fn a_new_file_has_every_key_commented_out_filled_ones_translated_unknown_ones_re
 		assert_eq!((x.1, x.2.clone()), (if k == "Bye" { "entry" } else { "todo" }, vec![w[0].file.clone()]), "{k}");
 	}
 	assert_eq!(retired, ["-- L[\"Old\"] = \"Vieux\""]);
-	let file = write(dir.path(), "Locales/frFR.lua", &out.text);
+	let file = write(dir.path(), "Polestar_frFR/Interface.lua", &out.text);
 	let f = file.to_string_lossy().into_owned();
 	let r = read_locale_files(&[(f.clone(), "frFR".into()), (f, "deDE".into())]).unwrap();
 	assert_eq!(r[0].layout.as_deref(), Some("L"));
@@ -171,6 +182,21 @@ fn the_reader_takes_polestars_layout_dings_add_translations_and_a_returned_table
 	for x in &r {
 		assert_eq!(x.strings.get("Accept").to_js_string(), "Accepter");
 		assert_eq!(x.strings.keys().len(), 1);
+	}
+}
+
+#[test]
+fn the_reader_reads_a_pack_of_many_files_in_batches_each_file_its_own_result_in_order() {
+	// Polestar's own pack translates 2,394 files; read in one Lua state they passed its memory cap.
+	let t = forge_addontest::tmp::TempDir::new("polestar-i18n-many-");
+	let entries: Vec<(String, String)> =
+		(0..1000).map(|i| (write(t.path(), &format!("g{i}.lua"), &format!("return {{ [\"Accept {i}\"] = \"Accepter {i}\" }}\n")).to_string_lossy().into_owned(), "frFR".to_string())).collect();
+	let r = read_locale_files(&entries).unwrap();
+	assert_eq!(r.len(), 1000);
+	for (i, x) in r.iter().enumerate() {
+		assert!(x.ok, "{i}: {:?}", x.error);
+		assert_eq!(x.file, entries[i].0);
+		assert_eq!(x.strings.get(&format!("Accept {i}")).to_js_string(), format!("Accepter {i}"));
 	}
 }
 

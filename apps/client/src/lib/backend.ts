@@ -46,6 +46,7 @@ export const api = {
 	setSharing: (enabled: boolean) => call<void>('set_sharing', { enabled }),
 	dismissShareNotice: () => call<void>('dismiss_share_notice'),
 	setPaused: (paused: boolean) => call<void>('set_paused', { paused }),
+	setExplore: (enabled: boolean) => call<void>('set_explore', { enabled }),
 	getAutostart: () => call<boolean>('get_autostart'),
 	setAutostart: (enabled: boolean) => call<void>('set_autostart', { enabled }),
 	setServerUrl: (url: string) => call<string>('set_server_url', { url }),
@@ -59,7 +60,7 @@ export const api = {
 	openLink: (url: string) => call<void>('open_link', { url }),
 	checkUpdate: () => call<string | null>('check_update'),
 	installUpdate: () => call<void>('install_update'),
-	diagnostics: () => call<{ renderer: string; frameMeter: boolean }>('diagnostics'),
+	diagnostics: () => call<{ renderer: string; frameMeter: boolean; os: string }>('diagnostics'),
 	windowReady: () => call<boolean>('window_ready'),
 	clientLog: (line: string) => call<void>('client_log', { line }),
 	/** The fault page is up: ends the launch test (POLESTAR_SMOKE) as failed; nothing otherwise. */

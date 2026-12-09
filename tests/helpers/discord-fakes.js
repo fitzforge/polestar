@@ -3,14 +3,24 @@
 // tools/discord-bot/lib makes, over plain maps, recording what was written.
 
 const FORUM = '900';
+const SUGGESTIONS = '910'; // the suggestions forum
 const GUILD = '800';
 const BOT = '700';
 const TAGS = [
 	{ id: 't-questing', name: 'Questing' },
-	{ id: 't-tracked', name: 'Tracked' },
-	{ id: 't-fixed', name: 'Fixed' },
-	{ id: 't-wontfix', name: 'Won\u2019t fix' },
-	{ id: 't-dup', name: 'Duplicate' },
+	{ id: 't-tracked', name: 'Tracked', moderated: true },
+	{ id: 't-fixed', name: 'Fixed', moderated: true },
+	{ id: 't-wontfix', name: 'Won\u2019t fix', moderated: true },
+	{ id: 't-dup', name: 'Duplicate', moderated: true },
+];
+
+// The suggestions forum's tags: one of the post's own, and the status ones only moderators set.
+const IDEA_TAGS = [
+	{ id: 's-ui', name: 'UI' },
+	{ id: 's-tracked', name: 'Tracked', moderated: true },
+	{ id: 's-progress', name: 'In progress', moderated: true },
+	{ id: 's-fixed', name: 'Fixed', moderated: true },
+	{ id: 's-wontfix', name: 'Won\u2019t fix', moderated: true },
 ];
 
 function httpError(status) {
@@ -20,11 +30,16 @@ function httpError(status) {
 }
 
 function fakeDiscord() {
-	const channels = new Map([[FORUM, { id: FORUM, type: 15, name: 'bugs', guild_id: GUILD, available_tags: TAGS }]]);
+	const channels = new Map([
+		[FORUM, { id: FORUM, type: 15, name: 'bugs', guild_id: GUILD, available_tags: TAGS }],
+		[SUGGESTIONS, { id: SUGGESTIONS, type: 15, name: 'suggestions', guild_id: GUILD, available_tags: IDEA_TAGS }],
+	]);
 	const messages = new Map(); // channel -> [message]
 	const sent = [];
 	const edits = [];
 	const requests = []; // raw REST calls: slash command registration and interaction replies
+	const posts = []; // forum posts the bot started
+	const deletedThreads = [];
 	let nextId = 5000;
 	// The server: @everyone (the guild's id) with no staff bits, a Moderator
 	// role (Manage Messages) and an Admin role (Administrator). `members`: user id -> role ids.
@@ -36,6 +51,8 @@ function fakeDiscord() {
 		sent,
 		edits,
 		requests,
+		posts,
+		deletedThreads,
 		guild,
 		members,
 		async getGuild(id) {
@@ -47,15 +64,22 @@ function fakeDiscord() {
 			return null;
 		},
 		// A forum post: its thread and its first message (same id).
-		post(id, { owner = 'u1', name = 'A bug', content = '', tags = [], attachments = [], meta = {}, author = {} } = {}) {
-			channels.set(id, { id, parent_id: FORUM, guild_id: GUILD, owner_id: owner, name, applied_tags: tags, thread_metadata: meta });
+		post(id, { owner = 'u1', name = 'A bug', content = '', tags = [], attachments = [], meta = {}, author = {}, forum = FORUM } = {}) {
+			channels.set(id, { id, parent_id: forum, guild_id: GUILD, owner_id: owner, name, applied_tags: tags, thread_metadata: meta });
 			const msg = { id, channel_id: id, content, attachments, mentions: [], author: { id: owner, username: 'savagehands', global_name: 'SavageHands', ...author } };
 			messages.set(id, [msg]);
 			return msg;
 		},
-		// A message as the gateway gives it: with the author's member roles when they are in `members`.
-		say(thread, { author = 'u1', content = '', attachments = [], bot = false } = {}) {
-			const msg = { id: String(nextId++), channel_id: thread, content, attachments, mentions: [], author: { id: author, username: 'someone', bot } };
+		// A plain channel (not a forum post) to talk in.
+		channel(id, name = 'general') {
+			channels.set(id, { id, type: 0, name, guild_id: GUILD });
+			messages.set(id, []);
+		},
+		// A message as the gateway gives it: with the author's member roles
+		// when they are in `members`. `type`: 0 a message, 19 a reply, 4 a rename.
+		say(thread, { author = 'u1', content = '', attachments = [], bot = false, type = 0, timestamp = null, embeds = [], name = 'someone' } = {}) {
+			const msg = { id: String(nextId++), type, channel_id: thread, content, attachments, embeds, mentions: [], author: { id: author, username: name, bot } };
+			if (timestamp) msg.timestamp = timestamp;
 			if (members.has(author)) msg.member = { roles: [...members.get(author)] };
 			messages.get(thread).push(msg);
 			return msg;
@@ -69,8 +93,15 @@ function fakeDiscord() {
 			if (!m) throw httpError(404);
 			return structuredClone(m);
 		},
-		async getMessages(channel) {
-			return structuredClone([...(messages.get(channel) || [])].reverse());
+		// Newest first, `limit` at a time, older than `before` when given.
+		async getMessages(channel, limit = 50, before = null) {
+			const all = [...(messages.get(channel) || [])].reverse().filter((m) => !before || BigInt(m.id) < BigInt(before));
+			return structuredClone(all.slice(0, limit));
+		},
+		// The `limit` messages right after `after`, newest first, as Discord gives them.
+		async getMessagesAfter(channel, after, limit = 50) {
+			const newer = (messages.get(channel) || []).filter((m) => BigInt(m.id) > BigInt(after)).slice(0, limit);
+			return structuredClone(newer.reverse());
 		},
 		async getMember(guildId, user) {
 			if (guildId !== GUILD || !members.has(user)) throw httpError(404);
@@ -79,11 +110,33 @@ function fakeDiscord() {
 		async activeThreads() {
 			return { threads: [...channels.values()].filter((c) => c.parent_id) };
 		},
-		async send(channel, content, users = [], roles = []) {
-			sent.push({ channel, content, users, roles });
+		async send(channel, content, users = [], roles = [], files = []) {
+			sent.push({ channel, content, users, roles, ...(files.length && { files }) });
 			const msg = { id: String(nextId++), channel_id: channel, content, attachments: [], mentions: [], author: { id: BOT, username: 'Polestar Bot', bot: true } };
 			if (messages.has(channel)) messages.get(channel).push(msg);
 			return msg;
+		},
+		// A reply to message `id`: recorded in `sent` with `replyTo`.
+		async reply(channel, id, content, users = []) {
+			sent.push({ channel, content, users, replyTo: id });
+			const msg = { id: String(nextId++), channel_id: channel, content, attachments: [], mentions: [], author: { id: BOT, username: 'Polestar Bot', bot: true } };
+			if (messages.has(channel)) messages.get(channel).push(msg);
+			return msg;
+		},
+		// A forum post the bot starts: the thread (owned by the bot) and its first message, recorded in `posts`.
+		async startPost(forum, { name, content, users = [], applied_tags = [], files = [], embeds = false }) {
+			if (this.refuseFiles && files.length) throw httpError(400);
+			const id = String(nextId++);
+			channels.set(id, { id, parent_id: forum, guild_id: GUILD, owner_id: BOT, name, applied_tags, thread_metadata: {} });
+			const msg = { id, channel_id: id, content, attachments: files.map((f, i) => ({ id: `f${i}`, filename: f.name })), mentions: [], author: { id: BOT, username: 'Polestar Bot', bot: true } };
+			messages.set(id, [msg]);
+			posts.push({ id, forum, name, content, users, applied_tags, files, embeds });
+			return structuredClone(channels.get(id));
+		},
+		async deleteThread(id) {
+			channels.delete(id);
+			messages.delete(id);
+			deletedThreads.push(id);
 		},
 		// The bot's own message rewritten; recorded in `edits` as { channel, message, content }.
 		async editMessage(channel, id, content) {
@@ -92,6 +145,16 @@ function fakeDiscord() {
 			m.content = content;
 			edits.push({ channel, message: id, content });
 			return structuredClone(m);
+		},
+		async me() {
+			return { id: BOT, username: 'Polestar Bot', bot: true };
+		},
+		async deleteMessage(channel, id) {
+			const list = messages.get(channel) || [];
+			const i = list.findIndex((x) => x.id === id);
+			if (i < 0) throw httpError(404);
+			list.splice(i, 1);
+			edits.push({ channel, message: id, deleted: true });
 		},
 		async editThread(id, fields) {
 			edits.push({ id, ...fields });
@@ -112,6 +175,7 @@ function fakeGitHub(repo = 'fitzforge/polestar') {
 	const timelines = new Map(); // issue number -> timeline events
 	const pulls = new Map(); // pull request number -> { merge_commit_sha }
 	const tagCommits = new Map(); // tag -> Set of the commits it holds
+	let commentIds = 0;
 	return {
 		repo,
 		commentsByIssue: comments,
@@ -143,19 +207,26 @@ function fakeGitHub(repo = 'fitzforge/polestar') {
 		},
 		async comment(n, body) {
 			if (!comments.has(n)) comments.set(n, []);
-			comments.get(n).push({ body, author_association: 'OWNER', user: { type: 'User' } });
+			comments.get(n).push({ id: ++commentIds, body, author_association: 'OWNER', user: { type: 'User' } });
 		},
 		async comments(n) {
-			return comments.get(n) || [];
+			return structuredClone(comments.get(n) || []);
+		},
+		async editComment(id, body) {
+			const c = [...comments.values()].flat().find((x) => x.id === id);
+			if (!c) throw httpError(404);
+			c.body = body;
+			return c;
 		},
 		async addLabels(n, ls) {
 			issues[n - 1].labels.push(...ls.map((name) => ({ name })));
 		},
-		async issuesLabelled(label, { state = 'all' } = {}) {
+		async issuesLabelled(label, { state = 'all', max = 300 } = {}) {
 			return issues
 				.filter((i) => i.labels.some((l) => l.name === label) && (state === 'all' || i.state === state))
 				.map((i) => structuredClone(i))
-				.reverse();
+				.reverse()
+				.slice(0, max);
 		},
 		// GitHub's duplicate marker: the issue's duplicate_of field here.
 		async duplicateOf(n) {
@@ -176,6 +247,14 @@ function fakeGitHub(repo = 'fitzforge/polestar') {
 		},
 		async releases() {
 			return releases;
+		},
+		// GitHub's releases/latest: `latest` when a test sets it (null: none),
+		// else the last published release that is no draft or prerelease.
+		latest: undefined,
+		async latestRelease() {
+			if (this.latest !== undefined) return this.latest;
+			const full = releases.filter((r) => !r.draft && !r.prerelease);
+			return full.sort((a, b) => String(a.published_at || '').localeCompare(String(b.published_at || ''))).pop() || null;
 		},
 		async timeline(n) {
 			return structuredClone(timelines.get(n) || []);
@@ -204,8 +283,11 @@ function fakeMedia() {
 	const copied = [];
 	return {
 		copied,
-		async copy(path) {
+		maxBytes: 5 * 1024 * 1024,
+		videoMaxBytes: 10 * 1024 * 1024,
+		async copy(path, attachment, message, onBytes = null) {
 			copied.push(path);
+			if (onBytes) onBytes(new Uint8Array([1, 2, 3]));
 			return `https://raw.githubusercontent.com/fitzforge/polestar/bug-media/${path}`;
 		},
 	};
@@ -213,4 +295,4 @@ function fakeMedia() {
 
 const quietLog = { info() {}, warn() {}, error() {} };
 
-module.exports = { fakeDiscord, fakeGitHub, fakeMedia, quietLog, FORUM, GUILD, BOT };
+module.exports = { fakeDiscord, fakeGitHub, fakeMedia, quietLog, FORUM, SUGGESTIONS, GUILD, BOT };

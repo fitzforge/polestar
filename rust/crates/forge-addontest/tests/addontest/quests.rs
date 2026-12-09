@@ -5,7 +5,7 @@
 //! Pins contract, tooltip lines, nameplate icons, and that an unchanged quest
 //! log costs no rebuild.
 
-use forge_addontest::questdb::{build_db, data_with, fixture_dir, QuestDb, FILES};
+use forge_addontest::questdb::{build_db, build_db_with, data_with, fixture_dir, QuestDb, FILES};
 use forge_addontest::run::root;
 use forge_addontest::{emitted, lua_string, truthy, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -69,6 +69,21 @@ fn has(list: &Value, q: i64) -> bool {
 }
 
 #[test]
+fn objective_mobs_come_with_their_ids_and_drop_chances_in_the_same_order() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+emit({ Q.GetObjectiveMobs(60, 1) })
+emit({ Q.GetObjectiveMobs(7, 1) })
+"#,
+		"",
+	);
+	assert_eq!(out[0], json!([["Kobold Vermin", "Kobold Miner"], [{ "id": 6, "chance": 40 }, { "id": 40, "chance": 20.5 }]]), "an item's droppers, best chance first");
+	assert_eq!(out[1], json!([["Kobold Vermin"], [{ "id": 6 }]]), "a kill target");
+}
+
+#[test]
 fn loads_the_database_at_login_and_answers_lookups() {
 	let db = fixture();
 	let out = run(
@@ -107,6 +122,41 @@ fn handsover_answers_from_the_quest_s_handed_over_items_a_record_without_them_an
 	let db = fixture();
 	let out = run(&db, "emit({ Q.HandsOver(19, 772), Q.HandsOver(19, 900), Q.HandsOver(19, 1), Q.HandsOver(7, 772), Q.HandsOver(99999, 772) })", "");
 	assert_eq!(out[0], json!([true, true, false, false, false]));
+}
+
+// #4109: Seeping Corruption (3568) hands over the Box of Empty Vials (10695), and the four vials the tide pools fill
+// come out of it (items.json `containers`). What comes out of the box is handed over with it, so the quest item
+// button and While you're here's carried-item check know the vials; an item a vendor sells is no box's kit, and
+// the filled vial the quest asks for is not handed over.
+#[test]
+fn handsover_counts_what_comes_out_of_a_box_the_quest_hands_over_4109() {
+	let data = data_with(|raw| {
+		let quests = raw.get_mut("quests.json").unwrap();
+		let mut q = quests["19"].clone();
+		q["id"] = json!(3568);
+		q["title"] = json!("Seeping Corruption");
+		q["pre"] = json!([]);
+		q["sourceItem"] = json!(10695);
+		q["requiredItems"] = Value::Null;
+		q["objectives"] = json!([{ "type": "item", "id": 10691, "count": 1, "text": "Filled Vial Labeled #1" }]);
+		quests["3568"] = q;
+		let items = raw.get_mut("items.json").unwrap();
+		let item = |id: i64, name: &str, extra: Value| {
+			let mut o = json!({ "id": id, "name": name, "drops": { "npc": {}, "object": {} }, "vendors": [] });
+			for (k, v) in extra.as_object().unwrap() {
+				o[k] = v.clone();
+			}
+			o
+		};
+		items["10695"] = item(10695, "Box of Empty Vials", json!({}));
+		items["10687"] = item(10687, "Empty Vial Labeled #1", json!({ "containers": [10695] }));
+		items["10688"] = item(10688, "Empty Vial Labeled #2", json!({ "containers": [10695] }));
+		items["3108"] = item(3108, "Heavy Throwing Dagger", json!({ "containers": [10695], "vendors": [253] }));
+		items["10691"] = item(10691, "Filled Vial Labeled #1", json!({ "drops": { "npc": {}, "object": { "77": 100 } } }));
+	});
+	let db = build_db(data.path());
+	let out = run(&db, "emit({ Q.HandsOver(3568, 10695), Q.HandsOver(3568, 10687), Q.HandsOver(3568, 10688), Q.HandsOver(3568, 3108), Q.HandsOver(3568, 10691), Q.UsesOnly(3568, 10687) })", "");
+	assert_eq!(out[0], json!([true, true, true, false, false, true]), "the box and both vials; not the dagger a vendor sells, nor the filled vial asked for");
 }
 
 #[test]
@@ -310,12 +360,13 @@ emit({ sq.pins.layers["quests.objectives"] == nil, sq.pins.layers["quests.turnin
 		"w.complete({ 783 })",
 	);
 	assert_eq!(out[0], json!(["Kobold Vermin@47.8,35.8:map:kill", "Kobold Vermin@50.3,35.8:map:kill", "Kobold Vermin@70.3,70.2:map:kill"]));
+	// Free mode is off: no line for the world map's click (free-mode-menu.rs has it while Free mode is on).
 	assert_eq!(out[1], json!(["Kobold Vermin", "Kobold Camp Cleanup", "  Kobold Vermin: 0/10"]));
 	assert_eq!(out[2], json!(["Kobold Vermin", "Kobold Camp Cleanup", "  Kobold Vermin: 4/10"]));
 	let ready = &out[3];
 	assert_eq!(ready[0], json!({}), "no objective markers once complete");
 	assert_eq!(ready[1], json!(["Marshal McBride@48.9,41.6:map:quest-turnin"]));
-	assert_eq!(ready[2], json!({ "world": true, "minimap": true, "edge": false, "scale": 1 }));
+	assert_eq!(ready[2], json!({ "world": true, "minimap": true, "edge": false, "scale": 1, "summary": "Hand-ins" }));
 	assert_eq!(out[4], json!([true, true]));
 }
 
@@ -593,8 +644,8 @@ end
 }
 
 // The suite's quest line: Hooks.AddLine
-// with "<Quest>:" left in the quest colour and "<what> cur/max" right in
-// textDim, success once done. The stub tooltip joins the halves with " | ".
+// with "<Quest>:" in the quest colour, then "<what> cur/max" indented under it in
+// textDim, success once done (#4945: side by side, the two made the tooltip as wide as both).
 #[test]
 fn a_mob_two_quests_need_names_both_quests_and_your_progress_on_its_tooltip() {
 	let db = fixture();
@@ -611,15 +662,16 @@ emit(sq.hoverItem(1972))
 w.progress(7, 1, 10)
 stub.advance(0.3)
 local seen = {}
-local add = GameTooltip.AddDoubleLine
-GameTooltip.AddDoubleLine = function(self, l, r, lr, lg, lb, rr, rg, rb)
-	seen[#seen + 1] = { l, { lr, lg, lb }, { rr, rg, rb } }
-	return add(self, l, r)
+local add = GameTooltip.AddLine
+GameTooltip.AddLine = function(self, l, r, g, b)
+	seen[#seen + 1] = { r, g, b }
+	return add(self, l)
 end
 sq.hoverUnit(6)
-GameTooltip.AddDoubleLine = add
+GameTooltip.AddLine = add
 local function same(c, name) local t = Q.Color(name); return c[1] == t.r and c[2] == t.g and c[3] == t.b end
-emit({ same(seen[1][2], "quest"), same(seen[1][3], "success"), same(seen[2][2], "quest"), same(seen[2][3], "textDim") })
+-- seen[1] is the client's own name line.
+emit({ same(seen[2], "quest"), same(seen[3], "success"), same(seen[4], "quest"), same(seen[5], "textDim") })
 Polestar.Set("qol.questTooltips", false)
 emit(sq.hoverUnit(6))
 Polestar.Set("qol.questTooltips", true)
@@ -628,12 +680,234 @@ emit(sq.hoverUnit(6, true))         -- GUID is a secret value (combat): no lines
 "#,
 		"w.complete({ 783 })",
 	);
-	assert_eq!(out[0], json!(["?", "Kobold Camp Cleanup: | Kill Kobold Vermin 3/10", "Kobold Candles: | Large Candle 0/8"]));
-	assert_eq!(out[1], json!(["?", "Kobold Candles: | 0/8"]));
-	assert_eq!(out[2], json!(["?", "Starts a quest: | A Strange Note"]));
+	assert_eq!(out[0], json!(["?", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 3/10", "[4] Kobold Candles:", "  Large Candle 0/8"]));
+	assert_eq!(out[1], json!(["?", "[4] Kobold Candles:", "  0/8"]));
+	assert_eq!(out[2], json!(["?", "Starts a quest:", "  [3] A Strange Note"]));
 	assert_eq!(out[3], json!([true, true, true, true]), "title in the quest colour; progress textDim, success once done");
 	assert_eq!(out[4], json!(["?"]));
 	assert_eq!(out[5], json!(["?"]));
+}
+
+// #4945: a quest's name and its progress side by side on one double line made a mob's tooltip as wide as both
+// together. The progress goes on its own line under the name: no quest line is a double line, on a mob, an item,
+// an object or an NPC's own quests.
+#[test]
+fn a_quest_s_progress_sits_under_its_name_so_the_tooltip_is_no_wider_than_the_longer_of_the_two() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.questTooltipsNpc", true)
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+w.progress(7, 1, 3)
+stub.advance(0.3)
+local doubles = 0
+local add = GameTooltip.AddDoubleLine
+GameTooltip.AddDoubleLine = function(self, ...)
+	doubles = doubles + 1
+	return add(self, ...)
+end
+local mob = sq.hoverUnit(6)
+local item = sq.hoverItem(1972)
+local object = sq.hoverObject(77, "Candle Crate")
+local npc = sq.hoverUnit(196)
+GameTooltip.AddDoubleLine = add
+emit({ doubles, #mob, #item, #object, #npc > 1 })
+emit(mob)
+"#,
+		"w.complete({ 783 })",
+	);
+	assert_eq!(out[0], json!([0, 5, 3, 3, true]), "every quest line a single line, the progress under the name");
+	assert_eq!(out[1], json!(["?", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 3/10", "[4] Kobold Candles:", "  Large Candle 0/8"]));
+}
+
+// qol.questDropChance (off by default): on a mob that drops a quest item still needed, or an object it comes out
+// of, the line says how often, from Polestar.QuestDB.GetDropChance and GetObjectDropChance, written as the
+// Lookup window writes a chance. The fixture's Large Candle (772) drops from Kobold Vermin (6) at 40% and from
+// Kobold Miner (40) at 20.456%, stored as 20.5, and comes out of the Candle Crate (object 77) every time.
+#[test]
+fn a_mob_s_tooltip_says_how_often_it_drops_the_quest_item_you_still_need_once_asked_to() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+w.progress(60, 1, 3)
+stub.advance(0.3)
+emit({ Q.GetDropChance(772, 6), Q.GetDropChance(772, 40), Q.GetDropChance(772, 99) == nil, Q.GetDropChance(99999, 6) == nil })
+emit(Polestar.Get("qol.questDropChance"))
+emit(sq.hoverUnit(6))
+Polestar.Set("qol.questDropChance", true)
+emit(sq.hoverUnit(6))
+emit(sq.hoverUnit(40))
+emit(sq.hoverItem(772))
+emit({ Q.GetObjectDropChance(772, 77), Q.GetObjectDropChance(772, 6) == nil, Q.GetObjectDropChance(99999, 77) == nil })
+emit(sq.hoverObject(77, "Candle Crate"))
+emit(sq.hoverObject(nil, "Candle Crate"))
+w.progress(60, 1, 8)
+stub.advance(0.3)
+emit(sq.hoverUnit(6))
+"#,
+		"",
+	);
+	assert_eq!(out[0], json!([40, 20.5, true, true]), "a dropper's chance in percent; none for another mob or an unknown item");
+	assert_eq!(out[1], false);
+	assert_eq!(out[2], json!(["?", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10", "[4] Kobold Candles:", "  Large Candle 3/8"]), "off: the lines as they were");
+	assert_eq!(out[3], json!(["?", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10", "[4] Kobold Candles:", "  Large Candle 3/8  40%"]), "on the item's line only, never on a kill");
+	assert_eq!(out[4], json!(["?", "[4] Kobold Candles:", "  Large Candle 3/8  21%"]), "each dropper its own chance, whole percents from 10 up");
+	assert_eq!(out[5], json!(["?", "[4] Kobold Candles:", "  3/8"]), "the item's own tooltip has no mob to speak for");
+	assert_eq!(out[6], json!([100, true, true]), "an object the item comes out of has its own chance; a mob is no object");
+	assert_eq!(out[7], json!(["?", "[4] Kobold Candles:", "  Large Candle 3/8  100%"]), "on the object's tooltip too");
+	assert_eq!(out[8], json!(["?", "[4] Kobold Candles:", "  Large Candle 3/8"]), "an object hovered without an id cannot be looked up: no chance");
+	assert_eq!(out[9], json!(["?", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10", "[4] Kobold Candles:", "  Large Candle 8/8"]), "nothing left to drop for: no chance");
+}
+
+// qol.questTooltipsReplace (off by default): the client names a mob's quests itself (a title row, then its
+// objectives), so with Polestar's lines each objective reads twice. On, the client's rows for a quest Polestar's
+// lines name are left out, by the title row's quest id; the rows of a quest Polestar does not name stay, as do
+// all of them in a group, on a tooltip whose data is secret, and while quest tooltips are off. A title hidden on
+// one tooltip never hides rows on the next.
+#[test]
+fn the_client_s_own_quest_rows_step_aside_for_the_quests_polestar_s_lines_name_once_asked_to() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+w.accept(18, { { text = "Bundle of Wood: 0/1", type = "object", required = 1 } })
+stub.advance(0.3)
+local function rows()
+	return {
+		{ type = "QuestTitle", id = 7, leftText = "Kobold Camp Cleanup" },
+		{ type = "QuestObjective", leftText = "0/10 Kobold Vermin slain" },
+		{ type = "QuestTitle", id = 999, leftText = "Someone Else's Quest" },
+		{ type = "QuestObjective", leftText = "0/1 Something" },
+	}
+end
+emit(Polestar.Get("qol.questTooltipsReplace"))
+emit(sq.hoverUnit(6, nil, rows()))
+Polestar.Set("qol.questTooltipsReplace", true)
+emit(sq.hoverUnit(6, nil, rows()))
+-- A party member's row under a hidden title goes with it.
+emit(sq.hoverUnit(6, nil, { { type = "QuestTitle", id = 7, leftText = "Kobold Camp Cleanup" }, { type = "QuestPlayer", leftText = "Friend" }, { type = "QuestObjective", leftText = "0/10 Kobold Vermin slain" } }))
+-- A title row without a quest id is not matched by its name: another quest may share it.
+emit(sq.hoverUnit(6, nil, { { type = "QuestTitle", leftText = "Kobold Camp Cleanup" }, { type = "QuestObjective", leftText = "0/10 Kobold Vermin slain" } }))
+-- The title hidden above does not reach the next tooltip, whose rows come without a title.
+local function hidden() return sq.hoverUnit(6, nil, { { type = "QuestTitle", id = 7, leftText = "Kobold Camp Cleanup" }, { type = "QuestObjective", leftText = "0/10 Kobold Vermin slain" } }) end
+hidden()
+emit(sq.hoverUnit(99, nil, { { type = "QuestObjective", leftText = "0/1 Untitled" }, { type = "QuestPlayer", leftText = "Friend" } }))
+hidden()
+emit(sq.hoverUnit(6, nil, { { type = "QuestObjective", leftText = "0/1 Untitled" } }))
+emit(sq.hoverObject(55, "Bundle of Wood", { { type = "QuestTitle", id = 18, leftText = "Gathering Wood" }, { type = "QuestObjective", leftText = "0/1 Bundle of Wood" } }))
+emit(sq.hoverUnit(99, nil, rows()))                                  -- a mob Polestar names no quest on
+local grouped = true
+IsInGroup = function() return grouped end
+emit(#sq.hoverUnit(6, nil, rows()))
+grouped = false
+Polestar.Set("qol.questTooltips", false)
+emit(#sq.hoverUnit(6, nil, rows()))
+Polestar.Set("qol.questTooltips", true)
+stub.advance(0.3)
+emit(sq.hoverUnit(6, true, rows()))                                  -- secret GUID (combat): the client's rows stay
+"#,
+		"",
+	);
+	let both = json!(["?", "Kobold Camp Cleanup", "0/10 Kobold Vermin slain", "Someone Else's Quest", "0/1 Something", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10"]);
+	assert_eq!(out[0], false);
+	assert_eq!(out[1], both, "off: the client's rows and Polestar's line");
+	assert_eq!(
+		out[2],
+		json!(["?", "Someone Else's Quest", "0/1 Something", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10"]),
+		"the quest Polestar names shows once; the other keeps the client's rows"
+	);
+	assert_eq!(out[3], json!(["?", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10"]), "the rows under a hidden title go with it");
+	assert_eq!(out[4], json!(["?", "Kobold Camp Cleanup", "0/10 Kobold Vermin slain", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10"]), "no quest id on the title: its rows stay");
+	assert_eq!(out[5], json!(["?", "0/1 Untitled", "Friend"]), "untitled rows on the next tooltip stay, on a mob Polestar names nothing on");
+	assert_eq!(out[6], json!(["?", "0/1 Untitled", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10"]), "and on one it does name a quest on");
+	assert_eq!(out[7], json!(["?", "[3] Gathering Wood:", "  Not done"]), "objects too");
+	assert_eq!(out[8], json!(["?", "Kobold Camp Cleanup", "0/10 Kobold Vermin slain", "Someone Else's Quest", "0/1 Something"]), "nothing of Polestar's to show: nothing left out");
+	assert_eq!(out[9], 7, "in a group the client's rows carry the party's progress: all stay");
+	assert_eq!(out[10], 5, "quest tooltips off: the client's rows alone");
+	assert_eq!(out[11], json!(["?", "Kobold Camp Cleanup", "0/10 Kobold Vermin slain", "Someone Else's Quest", "0/1 Something"]), "unreadable data: the client's rows stay and Polestar adds none");
+}
+
+// qol.questTooltipsNpc (off by default): an NPC's tooltip names the finished quests it takes, "<Quest>: Turn in",
+// and the quests it has for this character now, "Starts a quest: <Quest>", as an item that starts one reads.
+// What it has is checked on the hover, so it needs no available-quest markers (off here) and follows a turn-in
+// at once. Gryan (197) takes A Threat Within (783) and starts Kobold Camp Cleanup (7, after 783), Veteran Work
+// (10, level 10) and two this character can never take; Marshal Dughan's stand-in (196) starts 14, 15, 18, 33
+// and 19 (needs 33 or 60).
+#[test]
+fn an_npc_s_tooltip_names_the_quests_it_has_for_you_and_the_finished_ones_it_takes_once_asked_to() {
+	let db = fixture();
+	let out = run_saved(
+		&db,
+		r#"
+w.accept(783, { { text = "Speak with Gryan: 0/1", type = "event", required = 1 } }, "A Threat Within")
+stub.advance(0.3)
+emit(Polestar.Get("qol.questTooltipsNpc"))
+emit(sq.hoverUnit(196))
+Polestar.Set("qol.questTooltipsNpc", true)
+emit({ Q.StartedByNpc(197), Q.StartedByNpc(196), Q.StartedByNpc(6) == nil })
+emit(sq.hoverUnit(196))
+emit(sq.hoverUnit(197))             -- 783 is in the log, not finished: nothing to hand in, nothing to take yet
+w.finish(783)
+stub.advance(0.3)
+emit(sq.hoverUnit(197))
+w.turnIn(783)
+stub.advance(0.3)
+emit(sq.hoverUnit(197))
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+stub.advance(0.3)
+emit(sq.hoverUnit(197))             -- taken: no longer offered
+Polestar.Set("qol.questTooltips", false)
+emit(sq.hoverUnit(196))
+"#,
+		"",
+		"PolestarDB = { schema = 1 }",
+	);
+	assert_eq!(out[0], false);
+	assert_eq!(out[1], json!(["?"]), "off: an NPC's tooltip as it was");
+	assert_eq!(out[2], json!([[7, 10, 12, 13], [14, 15, 18, 19, 33], true]), "every quest an NPC starts, whoever may take it");
+	assert_eq!(
+		out[3],
+		json!(["?", "Starts a quest:", "  [2] Either This", "Starts a quest:", "  [2] Or That", "Starts a quest:", "  [3] Gathering Wood", "Starts a quest:", "  [2] Wolves Across the Border"]),
+		"the ones this character can take now: 19 waits for 33 or 60"
+	);
+	assert_eq!(out[4], json!(["?"]));
+	assert_eq!(out[5], json!(["?", "[1] A Threat Within:", "  Turn in"]), "a finished quest it takes");
+	assert_eq!(out[6], json!(["?", "Starts a quest:", "  [2] Kobold Camp Cleanup"]), "handed in: the quest it opens is offered at once, with no scan");
+	assert_eq!(out[7], json!(["?"]));
+	assert_eq!(out[8], json!(["?"]), "quest tooltips off: none of it");
+}
+
+// The "New in Forever" mark (Quests/NewQuests.lua): a quest Forever added carries its ∞ after its name on the quest
+// lines of a mob's and an item's tooltip ("Starts a quest" too); ui.newInForever off takes it away. Kobold Camp
+// Cleanup (7) and A Strange Note (1972's) stand in for Forever's quests here.
+#[test]
+fn a_forever_quest_s_tooltip_lines_carry_the_new_in_forever_mark() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+local note = Q.StartedBy(1972)[1]
+Polestar.NewQuests.Register(6, string.format("%06d%06d", math.min(7, note), math.max(7, note)))
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+stub.advance(0.3)
+emit(sq.hoverUnit(6))
+emit(sq.hoverItem(1972))
+Polestar.Set("ui.newInForever", false)
+emit(sq.hoverUnit(6))
+"#,
+		"w.complete({ 783 })",
+	);
+	let mark = " |TInterface\\AddOns\\Polestar\\Media\\UI\\icon-forever:8:16:0:0|t";
+	assert_eq!(out[0], json!(["?", format!("[2] Kobold Camp Cleanup{mark}:"), "  Kill Kobold Vermin 0/10", "[4] Kobold Candles:", "  Large Candle 0/8"]));
+	assert_eq!(out[1], json!(["?", "Starts a quest:", format!("  [3] A Strange Note{mark}")]));
+	assert_eq!(out[2], json!(["?", "[2] Kobold Camp Cleanup:", "  Kill Kobold Vermin 0/10", "[4] Kobold Candles:", "  Large Candle 0/8"]));
 }
 
 // An item a quest still needs is marked in the bags and named on its tooltip
@@ -663,10 +937,53 @@ emit({ Q.IsItemNeeded(772) })
 "#,
 		"w.complete({ 783 })",
 	);
-	assert_eq!(out[0], json!([true, ["?", "Kobold Candles: | 0/8 (not accepted)"]]));
-	assert_eq!(out[1], json!([true, ["?", "Kobold Candles: | 0/8"]]));
+	assert_eq!(out[0], json!([true, ["?", "[4] Kobold Candles:", "  0/8 (not accepted)"]]));
+	assert_eq!(out[1], json!([true, ["?", "[4] Kobold Candles:", "  0/8"]]));
 	assert_eq!(out[2], json!([false, ["?"]]));
 	assert_eq!(out[3], json!([false]));
+}
+
+// An item a quest in the log hands over and no objective counts (A Lost Master,
+// 993, hands over the Enchanted Moonstalker Cloak, 5387, to take to Volcor) is
+// a quest item too: marked in the bags and kept from the sale and delete
+// guards while the quest is in the log, and free again once it leaves (#5557).
+#[test]
+fn an_item_a_quest_in_the_log_hands_over_is_flagged_while_the_quest_is_in_the_log_5557() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Q.AddChunk("quests", 993, 993, "\n993\t'A Lost Master;20;10;77;;1;3693;3692;;986;;;1439;;;;;1;5387\n")
+Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.3)
+GetCursorInfo = function() return "item", 5387 end
+local function deleteText()
+	local text = { s = "Do you want to destroy Enchanted Moonstalker Cloak?" }
+	function text:GetText() return self.s end
+	function text:SetText(v) self.s = v end
+	function text:GetStringHeight() return 12 end
+	local dialog = { text = text, h = 100 }
+	function dialog:GetHeight() return self.h end
+	function dialog:SetHeight(h) self.h = h end
+	StaticPopup_FindVisible = function() return dialog end
+	Q.AddDeleteWarning("DELETE_GOOD_ITEM")
+	return (text.s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("\n", "/"))
+end
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), deleteText() })
+w.accept(993); stub.advance(0.3)
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), Q.ObjectivesForItem(5387) == nil, deleteText() })
+w.turnIn(993); stub.advance(0.3)
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), deleteText() })
+"#,
+		"w.complete({ 986 })",
+	);
+	let plain = "Do you want to destroy Enchanted Moonstalker Cloak?";
+	assert_eq!(out[0], json!([false, false, plain]), "not in the log: the cloak is not a quest's");
+	assert_eq!(
+		out[1],
+		json!([true, true, true, format!("{plain}//Needed for: “A Lost Master”")]),
+		"A Lost Master in the log: marked and named on the delete dialog, though no objective counts the cloak"
+	);
+	assert_eq!(out[2], json!([false, false, plain]), "handed in: the mark and the line go");
 }
 
 // The guide-ahead list reads from the live step (not the one on screen),
@@ -705,7 +1022,7 @@ emit({ Q.IsItemNeeded(772) })
 	);
 	assert_eq!(out[0], json!([false]), "a quest behind the live step is not ahead, whichever step is on screen");
 	assert_eq!(out[1], json!([false]), "a step that is not for this character is left out");
-	assert_eq!(out[2], json!(["?", "Kobold Candles: | 3/8 (not accepted)"]));
+	assert_eq!(out[2], json!(["?", "[4] Kobold Candles:", "  3/8 (not accepted)"]));
 	assert_eq!(out[3], json!([true]), "qol.questBagMarks off hides only the marks");
 }
 
@@ -756,9 +1073,16 @@ emit({ Q.IsItemNeeded(4536), sq.hoverItem(4536), deleteText() })
 "#,
 		"",
 	);
+	// Applejack Still (91736) is a quest Forever added: its tooltip line carries the "New in Forever" mark.
+	let mark = " |TInterface\\AddOns\\Polestar\\Media\\UI\\icon-forever:8:16:0:0|t";
+	// The apples' count is the data's: 4 in a build that has it (Forever's quest data), else the objective reads 1/1.
+	let quests: Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/forever/quests.json")).unwrap()).unwrap();
+	let n = quests["91736"]["objectives"][0]["count"].as_u64().unwrap_or(1).min(4);
+	// Its tooltip line reads the quest's level first (#4477), the data's, when the data has one.
+	let level = quests["91736"]["level"].as_u64().filter(|l| *l > 0).map(|l| format!("[{l}] ")).unwrap_or_default();
 	assert_eq!(
 		out[0],
-		json!([true, ["?", "Applejack Still: | 1/1 (not accepted)"], "Do you want to destroy Shiny Red Apple?//Needed for: Applejack Still"]),
+		json!([true, ["?", format!("{level}Applejack Still{mark}:"), format!("  {n}/{n} (not accepted)")], "Do you want to destroy Shiny Red Apple?//Needed for: “Applejack Still”"]),
 		"bought at the Stonefield Farm: the still ahead needs them"
 	);
 	assert_eq!(out[1], json!([true]), "at the still");
@@ -803,7 +1127,7 @@ emit(show("DELETE_GOOD_ITEM"))
 "#,
 		"w.complete({ 783 })",
 	);
-	assert_eq!(out[0], json!(["Do you want to destroy X?//Needed for: Kobold Candles", 124]));
+	assert_eq!(out[0], json!(["Do you want to destroy X?//Needed for: “Kobold Candles”", 124]));
 	assert_eq!(out[1], json!(["Do you want to destroy X?", 100]), "an item no quest needs: dialog untouched");
 	assert_eq!(out[2], json!(["Do you want to destroy X?", 100]), "quest handed in: dialog untouched");
 }
@@ -878,8 +1202,8 @@ emit(sq.hoverObject(nil, "Bundle of Wood"))
 "#,
 		"",
 	);
-	assert_eq!(out[0], json!(["?", "Gathering Wood: | Not done"]));
-	assert_eq!(out[1], json!(["?", "Gathering Wood: | Not done"]));
+	assert_eq!(out[0], json!(["?", "[3] Gathering Wood:", "  Not done"]));
+	assert_eq!(out[1], json!(["?", "[3] Gathering Wood:", "  Not done"]));
 }
 
 // Sapphires of Aku'Mai (6563): the sapphire drops from three objects that
@@ -909,8 +1233,50 @@ emit(sq.hoverObject(78, "Candle Crate"))
 "#,
 		"w.complete({ 783 })",
 	);
-	assert_eq!(out[0], json!(["?", "Kobold Candles: | Large Candle 0/8"]));
-	assert_eq!(out[1], json!(["?", "Kobold Candles: | Large Candle 0/8"]));
+	assert_eq!(out[0], json!(["?", "[4] Kobold Candles:", "  Large Candle 0/8"]));
+	assert_eq!(out[1], json!(["?", "[4] Kobold Candles:", "  Large Candle 0/8"]));
+}
+
+// Object 7983211 (Flintfire's Shipment, 98321) has no name in QuestieDB: the record's name was nil, and the
+// objective index keyed it by that name, a Lua error at login for anyone holding the quest. `forge data questdb`
+// now names such a record ("Unnamed object", "Unnamed creature"); a database built before that still has the nil.
+#[test]
+fn a_nameless_object_or_mob_record_costs_the_tracker_no_error_and_the_quest_still_shows() {
+	let data = data_with(|raw| {
+		raw.get_mut("objects.json").unwrap()["77"]["name"] = Value::Null;
+		raw.get_mut("npcs.json").unwrap()["6"]["name"] = Value::Null;
+	});
+	let db = build_db(data.path());
+	let named = run(&db, "emit({ Q.EntityName(-77), Q.EntityName(6) })", "");
+	assert_eq!(named[0], json!(["Unnamed object", "Unnamed creature"]), "the build names both");
+	for (file, id, name) in [("Objects.lua", 77, "Unnamed object"), ("Npcs.lua", 6, "Unnamed creature")] {
+		let path = db.dir.path().join(file);
+		let text = std::fs::read_to_string(&path).unwrap();
+		let from = format!("\n{id}\t'{name};");
+		assert!(text.contains(&from), "{file}: no {from:?}");
+		std::fs::write(&path, text.replacen(&from, &format!("\n{id}\t;"), 1)).unwrap();
+	}
+	let out = run(
+		&db,
+		r#"
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+stub.advance(0.3)
+emit({ Q.EntityName(-77), Q.EntityName(6) })
+emit(sq.hoverItem(772))
+emit(sq.hoverObject(77, "Candle Crate"))
+emit(sq.hoverObject(nil, "Candle Crate"))
+emit(sq.hoverUnit(6))
+emit(#layer("quests.objectives") > 0)
+"#,
+		"",
+	);
+	assert_eq!(out[0], json!({}), "the database has no name for either");
+	assert_eq!(out[1], json!(["?", "[4] Kobold Candles:", "  0/8"]), "the item's tooltip still lists the quest");
+	assert_eq!(out[2], json!(["?", "[4] Kobold Candles:", "  Large Candle 0/8"]), "the object's own tooltip, by its id");
+	assert_eq!(out[3], json!(["?"]), "a name the database does not know indexes nothing");
+	assert_eq!(out[4], json!(["?", "[2] Kobold Camp Cleanup:", "  0/10", "[4] Kobold Candles:", "  Large Candle 0/8"]), "the mob's tooltip: its kill line unnamed, the candle it drops still named");
+	assert_eq!(out[5], json!(true), "the map markers are drawn");
 }
 
 #[test]
@@ -1005,8 +1371,8 @@ emit({ sq.pins.layers["quests.available"] == nil, #Q.GetAvailableQuests() })
 "#,
 		"w.complete({ 783 })",
 	);
-	let opts = json!({ "world": true, "minimap": false, "edge": false, "scale": 1 });
-	let objectives = json!({ "world": true, "minimap": false, "edge": false, "scale": 1, "minimapAreas": true });
+	let opts = json!({ "world": true, "minimap": false, "edge": false, "scale": 1, "summary": "Available quests" });
+	let objectives = json!({ "world": true, "minimap": false, "edge": false, "scale": 1, "minimapAreas": true, "summary": "Objectives" });
 	assert_eq!(out[0], json!([objectives, opts]), "objective areas would follow the layer onto the minimap");
 	assert_eq!(out[1], true);
 	assert_eq!(out[2], json!([true, 0]));
@@ -1035,6 +1401,83 @@ emit(Q.NameplateIcons())
 	assert_eq!(out[0], json!(["nameplate1"]));
 	assert_eq!(out[1], json!(["nameplate1"]));
 	assert_eq!(out[2], json!({}), "empty");
+}
+
+// #4386 (gidi_, Grim Message): the quest's only objective is placing the pike; the twenty Witherbark Skulls it takes
+// are an item it uses, collected on the guide step's own `collect` (no quest), so the trolls had no nameplate icon.
+// While the step still collects an item a quest in the log uses without asking for it, the mobs that drop it are
+// marked for that quest, counted as the step counts them, until the collect is done.
+#[test]
+fn nameplate_icons_mark_the_droppers_of_an_item_the_step_collects_for_a_quest_that_uses_it_4386() {
+	let data = data_with(|raw| {
+		raw.get_mut("quests.json").unwrap()["95302"] = json!({ "id": 95302, "title": "Grim Note", "level": 5, "start": { "npc": [197], "object": [], "item": [] }, "end": { "npc": [197], "object": [] },
+			"pre": [], "excl": [], "requiredItems": [750], "objectives": [{ "type": "event", "count": 1, "text": "Place the note" }] });
+	});
+	let db = build_db(data.path());
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/grim", pack = "test", title = "Grim", minLevel = 1, maxLevel = 6,
+	steps = { { title = "Wolves", goals = { { t = "collect", item = 750, count = 5, itemName = "Tough Wolf Meat" }, { t = "complete", quest = 95302, title = "Grim Note" } } } } })
+w.accept(95302, { { text = "Place the note", type = "event", required = 1 } })
+Polestar.Engine.SetGuide("test/grim")
+stub.advance(0.3)
+sq.addPlate("nameplate1", 299)
+sq.addPlate("nameplate2", 6)
+emit(Q.NameplateIcons())
+emit(sq.hoverUnit(299))
+w.addItem(750, 5)
+stub.advance(0.6)
+emit(Q.NameplateIcons())
+"#,
+		"w.complete({ 783 }); w.titles[95302] = \"Grim Note\"",
+	);
+	assert_eq!(out[0], json!(["nameplate1"]), "the Young Wolf drops the meat; the Kobold Vermin does not");
+	assert!(out[1].to_string().contains("Tough Wolf Meat 0/5"), "its tooltip names the item and the step's count: {}", out[1]);
+	assert_eq!(out[2], json!({}), "no mark once the step has them all");
+}
+
+// #4745: Defenders of Darrowshire asks you to talk to Darrowshire Spirits, which are not in the world: each rises
+// where a Cannibal Ghoul, Gibbering Ghoul or Diseased Flayer dies. Nothing marked those, so players had nothing to
+// look for. A public mechanics step's `raises` ties the creature to the objective (`raisedBy` in the quest
+// database): its nameplate gets the icon and its tooltip the objective's line until the objective is done. Here
+// a talk to Marshal McBride (197) rises from Young Wolves (299); William Pestle (253) raises nothing.
+#[test]
+fn a_mob_whose_death_raises_an_objective_s_target_is_marked_on_its_nameplate_and_tooltip_4745() {
+	let data = data_with(|raw| {
+		raw.get_mut("quests.json").unwrap()["95301"] = json!({ "id": 95301, "title": "Spirits Rise", "level": 5, "start": { "npc": [197], "object": [], "item": [] }, "end": { "npc": [197], "object": [] },
+			"pre": [], "excl": [], "objectives": [{ "type": "talk", "id": 197, "count": 15, "text": "Spirit" }] });
+	});
+	let mech = data.path().join("mechanics-public.json");
+	let steps = json!({ "schema": 1, "quests": { "95301": { "steps": [
+		{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 299 }, "raises": { "type": "npc", "id": 197 }, "fact": "a" },
+		{ "n": 2, "action": "talk", "target": { "type": "npc", "id": 197 }, "fact": "b" }
+	] } } });
+	std::fs::write(&mech, steps.to_string()).unwrap();
+	let script = r#"
+Polestar.Set("qol.nameplateIcons", true)
+w.titles[95301] = "Spirits Rise"
+w.accept(95301, { { text = "Marshal McBride: 0/15", type = "monster", required = 15 } })
+w.progress(95301, 1, 3)
+stub.advance(0.3)
+sq.addPlate("nameplate1", 299)
+sq.addPlate("nameplate2", 253)
+emit(Q.NameplateIcons())
+emit(sq.hoverUnit(299))
+w.progress(95301, 1, 15)
+stub.advance(0.3)
+emit(Q.NameplateIcons())
+"#;
+	let with = build_db_with(data.path(), &forge_data::questdb::Options { mechanics: Some(mech), ..Default::default() });
+	let out = run(&with, script, "w.complete({ 783 })");
+	assert_eq!(out[0], json!(["nameplate1"]), "the Young Wolf is marked, William Pestle is not");
+	assert_eq!(out[1], json!(["?", "[5] Spirits Rise:", "  Marshal McBride 3/15"]), "its tooltip names what it raises and the count");
+	assert_eq!(out[2], json!({}), "no mark once the objective is done");
+	let without = build_db_with(data.path(), &forge_data::questdb::Options { mechanics: Some(data.path().join("none.json")), ..Default::default() });
+	let out = run(&without, script, "w.complete({ 783 })");
+	assert_eq!(out[0], json!({}), "without the link nothing marks the Young Wolf");
 }
 
 #[test]
@@ -1216,6 +1659,79 @@ emit(Q.NameplateCount("nameplate1"))
 	assert_eq!(out[2], json!("3/10"), "the count still shows");
 }
 
+// The icon says the task, as the guide's steps do: a sword for a mob to kill,
+// a bag for one that drops a quest item, the sword when it counts for both.
+// qol.nameplateShow leaves out the progress ("icon") or the icon ("count",
+// the progress in the icon's place; a plate with no progress carries nothing).
+// With Questie installed the icons stay Polestar's own: nothing is read from its folder.
+#[test]
+fn nameplate_icons_show_the_task_and_the_progress_or_one_of_them() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+local function blizzard(plate)
+	local uf = CreateFrame("Frame", nil, plate)
+	plate.UnitFrame = uf
+	uf.healthBar = CreateFrame("StatusBar", nil, uf)
+	uf.healthBar:SetSize(120, 8)
+	uf.healthBar.label = "bar"
+end
+local function seen()
+	sq.removePlate("nameplate1")
+	sq.addPlate("nameplate1", 6, false, blizzard)
+	stub.advance(0.1)
+	local f = Q.NameplateIcon("nameplate1")
+	if not (f and f:IsShown()) then return "none" end
+	local tex = f.tex:IsShown() and (f.tex:GetTexture() or "?"):match("([^\\]+)$") or "no icon"
+	local cp, cr, crp, cx = f.count:GetPoint(1)
+	return { icon = tex, count = Q.NameplateCount("nameplate1") or "no count", at = cp .. " " .. (cr == f and "icon" or "?") .. " " .. crp .. " " .. cx }
+end
+emit(Polestar.GetDefault("qol.nameplateShow"))
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+stub.advance(0.3)
+emit(seen())
+w.accept(7, { { text = "Kobold Vermin slain: 3/10", type = "monster", required = 10 } })
+w.progress(7, 1, 3)
+stub.advance(0.3)
+emit(seen())
+Polestar.Set("qol.nameplateShow", "icon")
+emit(seen())
+Polestar.Set("qol.nameplateShow", "count")
+emit(seen())
+Polestar.Set("qol.nameplateIconSide", "right")
+emit(seen())
+-- one kill, no progress to show: nothing on the plate with the icon off
+w.accept(7, { { text = "Kobold Vermin slain: 0/1", type = "monster", required = 1 } })
+w.abandon(60)
+stub.advance(0.3)
+emit(seen())
+Polestar.Set("qol.nameplateShow", "both")
+emit(seen())
+-- Questie installed: still Polestar's own sword and bag
+local loaded = C_AddOns.IsAddOnLoaded
+C_AddOns.IsAddOnLoaded = function(name) return name == "Questie" or loaded(name) end
+emit(seen())
+w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
+w.abandon(7)
+stub.advance(0.3)
+emit(seen())
+"#,
+		"w.complete({ 783 })",
+	);
+	assert_eq!(out[0], json!("both"));
+	assert_eq!(out[1], json!({ "icon": "plate-collect", "count": "0/8", "at": "RIGHT icon LEFT -2" }), "a loot: the bag");
+	assert_eq!(out[2], json!({ "icon": "plate-kill", "count": "3/10 · 0/8", "at": "RIGHT icon LEFT -2" }), "a kill and a loot: the sword");
+	assert_eq!(out[3], json!({ "icon": "plate-kill", "count": "no count", "at": "RIGHT icon LEFT -2" }), "icon only");
+	assert_eq!(out[4], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "RIGHT icon RIGHT 0" }), "progress only, in the icon's place");
+	assert_eq!(out[5], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "LEFT icon LEFT 0" }), "right of the bar");
+	assert_eq!(out[6], json!("none"), "progress only and none to show");
+	assert_eq!(out[7], json!({ "icon": "plate-kill", "count": "no count", "at": "LEFT icon RIGHT 2" }));
+	assert_eq!(out[8]["icon"], json!("plate-kill"), "Polestar's sword, Questie or not");
+	assert_eq!(out[9]["icon"], json!("plate-collect"), "Polestar's bag, Questie or not");
+}
+
 #[test]
 fn turning_the_database_off_clears_every_layer() {
 	let db = fixture();
@@ -1252,8 +1768,12 @@ local out, other = { Questing = {}, Map = {} }, {}
 local reg = Polestar.Widgets and Polestar.Widgets.OptionsRegistry or {}
 if #reg == 0 then reg = Q.OPTIONS end
 for _, spec in ipairs(reg) do
-	for _, c in ipairs(spec.controls) do
-		if c.key and mine[c.key] then
+	-- Quest data's switch is its section's header (the module switch, its rows under it); the Map page's header
+	-- over the quest markers is a reference to it.
+	local list = { spec.toggle }
+	for _, c in ipairs(spec.controls) do list[#list + 1] = c end
+	for _, c in ipairs(list) do
+		if c.key and mine[c.key] and not c.ref then
 			local list = out[spec.page]
 			if list and (spec.page == "Map" or spec.tab == "Quests") then
 				list[#list + 1] = c.key .. (c.help and "+help" or "")
@@ -1276,7 +1796,7 @@ emit(other)
 			"nameplateIconSide": "left", "questLevels": true, "guideHighlight": true, "guideDim": false,
 		})
 	);
-	assert_eq!(out[1]["Questing"], json!(["qol.questDB+help", "qol.questTooltips+help", "qol.nameplateIcons+help", "qol.nameplateIconSide+help", "qol.questLevels+help"]));
+	assert_eq!(out[1]["Questing"], json!(["qol.questDB+help", "qol.questTooltips+help", "qol.nameplateIcons+help", "qol.questLevels+help"]));
 	assert_eq!(
 		out[1]["Map"],
 		json!([
@@ -1477,7 +1997,7 @@ emit(sq.pins.layers["quests.turnin"] == nil)
 #[test]
 fn the_database_loads_on_demand_not_while_every_quest_feature_is_off_at_once_when_one_turns_on() {
 	let db = fixture();
-	let all_off = "{ questDB = true, mapObjectives = false, minimapObjectives = false, availableQuests = false, turnInMarkers = false, questTooltips = false, questBagMarks = false, questSellWarning = false, nameplateIcons = false }";
+	let all_off = "{ questDB = true, mapObjectives = false, minimapObjectives = false, availableQuests = false, turnInMarkers = false, questTooltips = false, questBagMarks = false, questSellWarning = false, nameplateIcons = false, questLoot = false, auctionBuys = false }";
 	let out = run_saved(
 		&db,
 		r#"
@@ -1598,6 +2118,69 @@ emit(look().opts)
 }
 
 #[test]
+fn overlapping_witherbark_sources_share_a_compact_marker_and_keep_the_camp_area() {
+	let data = data_with(|raw| {
+		let npcs = raw.get_mut("npcs.json").unwrap();
+		let base = npcs["40"].clone();
+		// The small Hammerfall clusters are at 74.1,45.7, 74.1,45.8 and 74.2,45.9 in the packed data.
+		for (id, name, camp_x, x, y) in [(2552, "Witherbark Troll", 66.0, 74.1, 45.7), (2553, "Witherbark Shadowcaster", 68.0, 74.1, 45.8), (2556, "Witherbark Headhunter", 70.0, 74.2, 45.9)] {
+			let mut npc = base.clone();
+			npc["id"] = json!(id);
+			npc["name"] = json!(name);
+			npc["spawns"] = json!({ "1417": { "f": "e", "pts": [[camp_x, 80.0], [x, y]] } });
+			npcs[id.to_string()] = npc;
+		}
+		let items = raw.get_mut("items.json").unwrap();
+		items["4503"] = json!({ "id": 4503, "name": "Witherbark Tusk", "drops": { "npc": { "2552": 37, "2553": 13, "2556": 28 }, "object": {} }, "vendors": [] });
+		let quests = raw.get_mut("quests.json").unwrap();
+		let mut quest = quests["60"].clone();
+		quest["id"] = json!(691);
+		quest["title"] = json!("Worth Its Weight in Gold");
+		quest["zone"] = json!(1417);
+		quest["objectives"] = json!([{ "type": "item", "id": 4503, "count": 10, "text": "Witherbark Tusk" }]);
+		quests["691"] = quest;
+		raw.get_mut("map-frames.json").unwrap()["era"]["1417"] = json!({ "c": 0, "left": -866.667, "right": -4466.667, "top": -133.333, "bottom": -2533.333 });
+	});
+	let out = run(
+		&build_db(data.path()),
+		&format!(
+			r#"{SPOTS_LOOK}
+w.accept(691, {{ {{ text = "Witherbark Tusk", type = "item", required = 10 }} }})
+stub.advance(0.3)
+local _, x, y = Polestar.Compat.MapToWorld(1417, 74.1, 45.8, "e")
+for _, p in ipairs(layer("quests.objectives")) do
+	if p.spots and math.abs(p.wx - x) < 15 and math.abs(p.wy - y) < 15 then
+		emit({{ p.size, p.minimapSize, p.spots, p.header, sq.pinTooltip(p) }})
+	end
+end
+emit(look())
+emit(#Q.GetMarkers(1417, "objectives"))
+Polestar.Set("qol.objectiveSpots", "icons"); stub.advance(0.3)
+emit(look())
+Polestar.Set("qol.objectiveSpots", "areas"); stub.advance(0.3)
+emit(look())
+"#
+		),
+		r#"w.addMap(1417, { name = "Arathi Highlands", c = 0, left = -866.667, right = -4466.667, top = -133.333, bottom = -2533.333 })
+w.moveTo(1417, 74, 46)
+w.titles[691] = "Worth Its Weight in Gold""#,
+	);
+	let compact = arr(&out[0]);
+	assert_eq!(&compact[..3], &[json!(12), json!(10.5), json!(3)]);
+	for name in ["Witherbark Troll", "Witherbark Shadowcaster", "Witherbark Headhunter"] {
+		assert!(compact[3].as_str().unwrap().contains(name));
+	}
+	assert!(arr(&compact[4]).iter().any(|line| *line == "Worth Its Weight in Gold"));
+	assert_eq!(arr(&out[1]["icons"]).len(), 2, "the compact spot and the village camp each have a marker");
+	assert_eq!(arr(&out[1]["areas"]).len(), 1, "only the larger village camp draws an area by default");
+	assert_eq!(out[2], json!(6), "the source clusters are all still in the quest data");
+	assert_eq!(arr(&out[3]["icons"]).len(), 6, "Icons mode draws every spot");
+	assert!(arr(&out[3]["areas"]).is_empty());
+	assert!(arr(&out[4]["icons"]).is_empty());
+	assert_eq!(arr(&out[4]["areas"]).len(), 2, "Areas mode still shows both regions");
+}
+
+#[test]
 fn objective_spot_regions_group_only_the_objectives_a_quest_log_change_brought_never_on_a_setting_a_step_change_or_a_kill_count() {
 	let db = spots_db();
 	let out = run(
@@ -1679,4 +2262,136 @@ emit({{ look(), centre().focus }})
 	assert_eq!(alpha(&out[0][0]), vec![0.36], "another quest's: 0.6 x the dim 0.6");
 	assert_eq!(out[1][1], "focus");
 	assert_eq!(alpha(&out[1][0]), vec![0.6], "the step's quest: full");
+}
+
+// The full-scan indexes (the item tooltip's "Starts a quest", the loot line, closes, follow-ups, and the
+// leftover bag-mark item index) read only the fields they need from the data's text: no quest record is decoded
+// to build them (that cost ~55 ms and ~6 MB of garbage each on the full database, in the frame that first asked).
+#[test]
+fn the_quest_indexes_are_built_without_decoding_a_record_and_answer_as_before() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+local mt = getmetatable(Q._data.quests)
+local get, reads = mt.__index, 0
+mt.__index = function(t, id) reads = reads + 1; return get(t, id) end
+Q.ITEM_SLICE = 3
+local answers = { started = Q.StartedBy(1972), closed14 = Q.ClosedBy(14), closed15 = Q.ClosedBy(15),
+	after783 = Q.FollowUps(783), after33 = Q.FollowUps(33), after60 = Q.FollowUps(60), none = Q.StartedBy(4) or false }
+Q.ItemQuests(750)
+local frames = 0
+while Q.ItemQuests(750) == nil and frames < 20 do stub.frameTimers(); frames = frames + 1 end
+answers.item750 = Q.ItemQuests(750)
+answers.item1972 = Q.ItemQuests(1972)
+answers.item772 = Q.ItemQuests(772)
+answers.itemNone = Q.ItemQuests(4) or false
+mt.__index = get
+emit(reads)
+emit(answers)
+"#,
+		"",
+	);
+	assert_eq!(out[0], 0, "no record decoded");
+	assert_eq!(
+		out[1],
+		json!({
+			"started": [17], "closed14": [15], "closed15": [14],
+			"after783": [7], "after33": [19], "after60": [19], "none": false,
+			"item750": [33], "item1972": [17], "item772": [19, 60], "itemNone": false
+		})
+	);
+}
+
+// #2535, #2539, #2543: a quest done by talking to a friendly NPC (The True Masters' Ragged John) is a talk objective
+// in the database, kind 5, in its own place so the lines after it keep the quest log's numbers. Hovering the NPC
+// says "Talk to", its nameplate gets no skull and the map no kill marker; the mobs of the quest's next line still do.
+#[test]
+fn a_talk_objective_keeps_its_line_says_talk_to_on_the_npc_and_puts_no_skull_on_it_2543() {
+	let data = data_with(|raw| {
+		let quests = raw.get_mut("quests.json").unwrap();
+		let mut q = quests["7"].clone();
+		q["id"] = json!(91);
+		q["title"] = json!("Hear Him Out");
+		q["pre"] = json!([]);
+		q["objectives"] = json!([
+			{ "type": "talk", "id": 197, "count": 1, "text": "Marshal McBride" },
+			{ "type": "kill", "id": 6, "count": 10, "text": "Kobold Vermin" }
+		]);
+		quests["91"] = q;
+	});
+	let db = build_db(data.path());
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+local q = Q.GetQuest(91)
+emit({ q.objectives[1].kind, q.objectives[1].id, q.objectives[2].kind, q.objectives[2].id })
+emit({ Q.GetObjectiveMobs(91, 1) == nil, (Q.GetObjectiveMobs(91, 2) or {})[1] })
+w.accept(91, { { text = "Marshal McBride's Story: 0/1", type = "monster", required = 1 }, { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+stub.advance(0.3)
+emit(sq.hoverUnit(197))
+emit({ Q.ObjectivesForNpc(197) == nil, Q.ObjectivesForTalk(197) ~= nil, Q.ObjectivesForNpc(6) ~= nil })
+sq.addPlate("nameplate1", 6)
+sq.addPlate("nameplate2", 197)
+emit(Q.NameplateIcons())
+local icons = {}
+for _, p in ipairs(layer("quests.objectives")) do icons[p.header] = p.icon end
+emit({ icons["Marshal McBride"] or false, icons["Kobold Vermin"] ~= nil })
+w.progress(91, 1, 1)
+stub.advance(0.3)
+emit(sq.hoverUnit(197))
+"#,
+		"w.titles[91] = \"Hear Him Out\"",
+	);
+	assert_eq!(out[0], json!(["talk", 197, "kill", 6]), "the talk keeps line 1, the kill stays line 2");
+	assert_eq!(out[1], json!([true, "Kobold Vermin"]), "a talk names no mob; line 2's mob is the kill's");
+	assert_eq!(out[2], json!(["?", "[2] Hear Him Out:", "  Talk to Marshal McBride Not done"]));
+	assert_eq!(out[3], json!([true, true, true]), "the NPC is in the talk index, never the mob index");
+	assert_eq!(out[4], json!(["nameplate1"]), "the kobold's plate only, no skull over Marshal McBride");
+	assert_eq!(out[5], json!([false, true]), "no map marker on the NPC; the kobolds keep theirs");
+	assert_eq!(out[6], json!(["?", "[2] Hear Him Out:", "  Talk to Marshal McBride Done"]));
+}
+
+// #2543: a pinned quest's talk line, built from the quest database (no guide step does it), says "Talk to" the NPC
+// and leads there; 0.4.0 built it as a kill of him.
+#[test]
+fn a_pinned_quest_s_talk_line_is_built_as_a_talk_to_its_npc_2543() {
+	let data = data_with(|raw| {
+		let quests = raw.get_mut("quests.json").unwrap();
+		let mut q = quests["7"].clone();
+		q["id"] = json!(91);
+		q["title"] = json!("Hear Him Out");
+		q["pre"] = json!([]);
+		q["objectives"] = json!([{ "type": "talk", "id": 197, "count": 1, "text": "Marshal McBride" }]);
+		quests["91"] = q;
+	});
+	let db = build_db(data.path());
+	let out = run(
+		&db,
+		r#"
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/talkpin", pack = "test", title = "Pin", minLevel = 1, maxLevel = 6,
+	steps = { { title = "Wait", goals = { { t = "goto", map = 1429, x = 40, y = 40 } } } } })
+local E = Polestar.Engine
+E.SetGuide("test/talkpin")
+stub.advance(0.3)
+w.accept(91, { { text = "Marshal McBride's Story: 0/1", type = "monster", required = 1 } })
+stub.advance(0.3)
+E.PinQuest(91)
+stub.advance(0.3)
+local got = {}
+for _, s in ipairs(E.GetAlong()) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 91 then got[#got + 1] = { t = g.t or g.kind or false, text = g.text, npc = g.npc or false, map = g.map or false } end
+	end
+end
+emit(got)
+"#,
+		"w.titles[91] = \"Hear Him Out\"",
+	);
+	let got = arr(&out[0]);
+	assert_eq!(got.len(), 1, "{}", out[0]);
+	assert!(got[0]["text"].as_str().is_some_and(|t| t.starts_with("Talk to Marshal McBride")), "{}", out[0]);
+	assert_eq!(got[0]["map"], 1429, "the arrow leads to him");
 }

@@ -99,8 +99,9 @@ export interface Release {
 	prerelease: boolean;
 }
 
-export type ProductStatus = 'noGame' | 'unknown' | 'unavailable' | 'install' | 'update' | 'upToDate';
-export type AddonAction = 'install' | 'update' | 'repair' | 'uninstall';
+/** `foreign`: a folder with the addon's name that isn't it (src-tauri/src/addons.rs `foreign`); only `replace` is offered. */
+export type ProductStatus = 'noGame' | 'unknown' | 'unavailable' | 'foreign' | 'install' | 'update' | 'upToDate';
+export type AddonAction = 'install' | 'update' | 'replace' | 'repair' | 'uninstall';
 
 export interface Product {
 	id: string;
@@ -231,6 +232,8 @@ export interface Snapshot {
 	/** Sharing is on and its notice (what is shared, Stop sharing) has not been read yet. */
 	shareNotice: boolean;
 	paused: boolean;
+	/** The explorer toggle: on unless the player turned it off. */
+	explore: boolean;
 	serverUrl: string;
 	defaultServerUrl: string;
 	dataDir: string;

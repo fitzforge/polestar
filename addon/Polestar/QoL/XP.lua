@@ -163,8 +163,23 @@ local function enabled() return QoL.On("xpTracker") end
 -- Events
 ---------------------------------------------------------------------------
 
+-- The rest bonus and the frame of the last QOL_XP_UPDATED.
+local firedRested, firedAt
 local function fireUpdate()
-	if enabled() then ns.Fire("QOL_XP_UPDATED", XP.GetStats()) end
+	if not enabled() then return end
+	local stats = XP.GetStats()
+	firedRested, firedAt = stats.rested, GetTime and GetTime()
+	ns.Fire("QOL_XP_UPDATED", stats)
+end
+
+-- UPDATE_EXHAUSTION: the rest bonus may have changed. The client sends it with
+-- every XP gain, in the same frame as PLAYER_XP_UPDATE: the guide window was
+-- painted twice per kill. Within the frame of the last update, with the rest
+-- bonus as it was, there is nothing new to say.
+local function onExhaustion()
+	if firedAt ~= nil and GetTime and GetTime() == firedAt
+		and (readable(GetXPExhaustion and GetXPExhaustion()) or 0) == firedRested then return end
+	fireUpdate()
 end
 
 -- Split one gain into quest XP already announced and the rest.
@@ -273,7 +288,7 @@ ns.RegisterEvent("PLAYER_XP_UPDATE", function(_, unit)
 end)
 ns.RegisterEvent("QUEST_TURNED_IN", onTurnedIn)
 ns.RegisterEvent("CHAT_MSG_COMBAT_XP_GAIN", onKillMessage)
-ns.RegisterEvent("UPDATE_EXHAUSTION", fireUpdate)
+ns.RegisterEvent("UPDATE_EXHAUSTION", onExhaustion)
 ns.RegisterEvent("PLAYER_LOGOUT", tick)
 
 ---------------------------------------------------------------------------
@@ -329,42 +344,62 @@ end
 
 -- "12.3k" for large numbers.
 local function short(n)
-	if n >= 10000 then return format("%.1fk", n / 1000) end
+	if n >= 10000 then return ns.Decimal(n / 1000, 1) .. "k" end
 	return format("%d", floor(n + 0.5))
 end
 XP.Short = short
+
+-- "1 kill", "12 kills"; "1 quest", "3 quests".
+local function kills(n) return n == 1 and L["1 kill"] or format(L["%d kills"], n) end
+local function quests(n) return n == 1 and L["1 quest"] or format(L["%d quests"], n) end
 
 -- One line for chat or a compact footer.
 function XP.Summary(st)
 	st = st or XP.GetStats()
 	if st.maxed then return format(L["Level %d"], st.level) end
-	local parts = { format(L["Level %d %.1f%%"], st.level, st.percent) }
+	local parts = { format(L["Level %d %s%%"], st.level, ns.Decimal(st.percent, 1)) }
 	if st.rate > 0 then
 		parts[#parts + 1] = format(L["%s XP/h"], short(st.rate))
 		parts[#parts + 1] = format(L["%s to level"], QoL.Duration(st.timeToLevel))
 	end
-	if st.killsToLevel then parts[#parts + 1] = format(L["%d kills"], st.killsToLevel) end
+	if st.killsToLevel then parts[#parts + 1] = kills(st.killsToLevel) end
 	if st.rested > 0 then parts[#parts + 1] = format(L["rested %s"], short(st.rested)) end
 	return table.concat(parts, " · ")
 end
 
-ns.RegisterCommand("xp", function()
+-- /polestar xp: the summary, the session and the newest SPLITS_SHOWN levels;
+-- /polestar xp all: every saved level and their sum.
+local SPLITS_SHOWN = 5
+
+ns.RegisterCommand("xp", function(arg)
 	local st = QoL.GetXPStats()
 	if not st then
-		ns.Print(L["The XP tracker is off (Options > Quality of Life > Trackers)."])
+		ns.Print(L["The XP tracker is off (Settings > Quality of Life > Leveling)."])
 		return
 	end
+	local all = (arg or ""):lower() == "all"
 	ns.Print(XP.Summary(st))
-	ns.Print(format(L["Session: %s XP in %s (%s XP/h), %d kills, %d quests"], short(st.sessionXP),
-		QoL.Duration(st.sessionSeconds), short(st.sessionRate), st.sessionKills, st.sessionQuests))
-	local shown = 0
+	ns.Print(format(L["Session: %s XP in %s (%s XP/h), %s, %s"], short(st.sessionXP),
+		QoL.Duration(st.sessionSeconds), short(st.sessionRate), kills(st.sessionKills), quests(st.sessionQuests)))
+	local shown, more, seconds, nKills, nQuests = 0, 0, 0, 0, 0
 	for lvl = st.level - 1, 1, -1 do
 		local sp = st.splits[lvl]
 		if sp then
-			ns.Print(format(L["Level %d: %s, %d kills, %d quests%s"], lvl, QoL.Duration(sp.seconds), sp.kills, sp.quests,
-				sp.partial and L[" (partial)"] or ""))
-			shown = shown + 1
-			if shown >= 5 then break end
+			if all or shown < SPLITS_SHOWN then
+				ns.Print(format(L["Level %d: %s, %s, %s%s"], lvl, QoL.Duration(sp.seconds), kills(sp.kills), quests(sp.quests),
+					sp.partial and L[" (partial)"] or ""))
+				shown = shown + 1
+				seconds, nKills, nQuests = seconds + (sp.seconds or 0), nKills + (sp.kills or 0), nQuests + (sp.quests or 0)
+			else
+				more = more + 1
+			end
 		end
 	end
-end, L["XP per hour, time to level and level splits"])
+	if more > 0 then
+		ns.Print(format(more == 1 and L["1 earlier level saved: /polestar xp all"] or L["%d earlier levels saved: /polestar xp all"], more))
+	elseif all and shown == 0 then
+		ns.Print(L["No finished level saved yet: each level is saved when you reach the next."])
+	elseif all and shown > 1 then
+		ns.Print(format(L["%d levels: %s, %s, %s"], shown, QoL.Duration(seconds), kills(nKills), quests(nQuests)))
+	end
+end, L["XP per hour, time to level and level splits"], true)

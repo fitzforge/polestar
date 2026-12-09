@@ -31,10 +31,10 @@ fn hiding_the_guide_hides_the_quest_item_hearthstone_target_rare_and_bag_buttons
 		q.addItem(0, 2, 900, 1)
 		q.step({ { t = "hearth" }, { t = "kill", target = "Wolf" }, { t = "use", item = 900, quest = 7, oi = 1 } })
 		Polestar.Rares = { Nearby = function() return { "Thuros" } end }
-		Polestar.QoL.Space = { Low = function() return true end, Junk = function() return { id = 900 } end, Armed = function() return false end, Free = function() return 1 end }
+		Polestar.QoL.Space = { Low = function() return true end, Spare = function() return nil end, Junk = function() return { id = 900 } end, Armed = function() return false end, Free = function() return 1 end }
 		local function shown()
 			stub.runTimers()
-			emit({ PolestarQuestItemButton:IsShown(), PolestarHearthButton:IsShown(), PolestarTargetButton:IsShown(), PolestarRareButton:IsShown(), PolestarBagButton:IsShown() })
+			emit({ PolestarQuestItemButton:IsShown(), PolestarHearthButton:IsShown(), PolestarTargetAnchor:IsShown(), PolestarTargetRow1:IsShown(), PolestarRareButton:IsShown(), PolestarBagButton:IsShown() })
 		end
 		Polestar.Fire("BAG_SPACE")
 		shown()
@@ -45,8 +45,86 @@ fn hiding_the_guide_hides_the_quest_item_hearthstone_target_rare_and_bag_buttons
 			.into(),
 		..Default::default()
 	});
-	let all = |v: bool| json!(vec![v; 5]);
+	// The target list (the default): its Polestar mark and first row stand for the target button.
+	let all = |v: bool| json!(vec![v; 6]);
 	assert_eq!(out, vec![all(true), all(false), all(true)]);
+}
+
+// "Hide the buttons with the guide" (qol.hideButtonsWithGuide, on by default) off: the six stay with the window
+// hidden, the instance wait included, and keep following the step; hiding Polestar and the pause still take them,
+// with the window already hidden too. In a fight the secure buttons wait for its end (QoL.Secure), as they do
+// for the window itself.
+const KEPT_BUTTONS: &str = r#"
+local q = stub.qol
+q.addItem(0, 1, 6948, 1)
+q.addItem(0, 2, 900, 1)
+q.step({ { t = "hearth" }, { t = "kill", target = "Wolf" }, { t = "use", item = 900, quest = 7, oi = 1 } })
+Polestar.Rares = { Nearby = function() return { "Thuros" } end }
+Polestar.QoL.Space = { Low = function() return true end, Spare = function() return nil end, Junk = function() return { id = 900 } end, Armed = function() return false end, Free = function() return 1 end }
+local function shown()
+	stub.runTimers()
+	emit({ PolestarQuestItemButton:IsShown(), PolestarHearthButton:IsShown(), PolestarTargetAnchor:IsShown(), PolestarTargetRow1:IsShown(), PolestarRareButton:IsShown(), PolestarBagButton:IsShown() })
+end
+Polestar.Fire("BAG_SPACE")
+"#;
+
+fn run_buttons(script: &str) -> Vec<Value> {
+	emitted(&RunAddon {
+		stubs: vec!["stub_qol.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Core/Compat.lua", "Theme/Theme.xml", "QoL/QoL.xml"])],
+		login: true,
+		script: format!("{KEPT_BUTTONS}{script}"),
+		..Default::default()
+	})
+}
+
+#[test]
+fn with_hide_the_buttons_with_the_guide_off_the_buttons_stay_while_the_guide_is_hidden_but_not_while_polestar_is() {
+	let out = run_buttons(
+		r#"
+		emit(Polestar.Get("qol.hideButtonsWithGuide"))
+		Polestar.Set("qol.hideButtonsWithGuide", false)
+		Polestar.Set("ui.shown", false)
+		shown()
+		Polestar.SetGuideAwayInside(true)
+		shown()
+		Polestar.SetGuideAwayInside(false)
+		Polestar.SetHidden(true)
+		shown()
+		Polestar.SetHidden(false)
+		shown()
+		Polestar.SetPaused(true, "hand")
+		shown()
+		Polestar.SetPaused(false, "hand")
+		shown()
+		-- Turned back on while the guide is hidden: they go at once.
+		Polestar.Set("qol.hideButtonsWithGuide", true)
+		shown()
+		Polestar.Set("qol.hideButtonsWithGuide", false)
+		shown()"#,
+	);
+	let all = |v: bool| json!(vec![v; 6]);
+	assert_eq!(
+		out,
+		vec![json!(true), all(true), all(true), all(false), all(true), all(false), all(true), all(false), all(true)],
+		"on by default; off, the buttons stay with the guide window hidden and go with Polestar and the pause"
+	);
+}
+
+#[test]
+fn turning_hide_the_buttons_with_the_guide_off_in_a_fight_shows_the_secure_buttons_once_it_ends() {
+	let out = run_buttons(
+		r#"
+		Polestar.Set("ui.shown", false)
+		shown()
+		stub.qol.combat(true)
+		Polestar.Set("qol.hideButtonsWithGuide", false)
+		stub.runTimers()
+		emit({ PolestarQuestItemButton:IsShown(), PolestarRareButton:IsShown() })
+		stub.qol.combat(false)
+		shown()"#,
+	);
+	assert_eq!(out, vec![json!(vec![false; 6]), json!([false, false]), json!(vec![true; 6])]);
 }
 
 // The travel button (the route's Hearthstone) is a button: it goes with the window. The arrow stays unless
@@ -55,6 +133,8 @@ const TRAVEL_AND_ARROW: &str = r#"
 local P, Nav = Polestar.Nav.prompts, Polestar.Nav
 stub.nav.items[6948] = 1
 Nav.GetRoute = function() return { { kind = "hearth" }, { kind = "walk" } }, 1 end
+-- The arrow on the hearth leg shows its icon on the dial ("instruction"): the travel button lies on it (#4975).
+Nav.arrow.GetMode = function() return Nav.arrow.frame:IsShown() and "instruction" or nil end
 local function shown()
 	stub.runTimers()
 	emit({ P.Wanted() ~= nil, P.button ~= nil and P.button:IsShown(), Nav.arrow.frame:IsShown() })

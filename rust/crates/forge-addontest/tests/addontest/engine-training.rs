@@ -206,8 +206,9 @@ fn a_trainer_close_by_line_but_far_by_the_route_planner_a_mountain_between_loses
 		run(Some(&on_guide("test/route", 10)), pre, "stub.advance(0.5); emit({ npc = DUE[1].npc })")["npc"].clone()
 	};
 	assert_eq!(pick(false), 3063);
-	// Harutt Thunderhorn, the next Mulgore trainer.
-	assert_eq!(pick(true), 3059);
+	// Torm Ragetotem in Thunder Bluff: Harutt Thunderhorn, the next by Mulgore's line, is Camp Narache's, whose
+	// training stops at 6 (#2477), and this character is 12.
+	assert_eq!(pick(true), 3041);
 }
 
 #[test]
@@ -320,6 +321,57 @@ fn every_class_trainer_counts_not_only_the_reminder_s_one_per_town_capital_train
 	assert_eq!(out, json!({ "pet": false, "weapon": false, "riding": false, "merchant": false }));
 }
 
+// A Night Elf Hunter dinged 20 at the Farstrider Lodge, trained with Dargh Trueaim there, and Loch Modan's
+// `train class` step still sent him to Regnus Thundergranite in Ironforge (#1507): the class trainer list
+// lacked Dargh and the other trainers the trainer data has. Training with any trainer of the class ticks it;
+// portal trainers are no class trainers.
+#[test]
+fn training_with_dargh_trueaim_at_the_farstrider_lodge_ticks_loch_modan_s_train_class_step_1507() {
+	let added = [
+		("HUNTER", 10930),
+		("HUNTER", 987),
+		("HUNTER", 1404),
+		("HUNTER", 3963),
+		("HUNTER", 5501),
+		("HUNTER", 8308),
+		("DRUID", 8142),
+		("DRUID", 9465),
+		("DRUID", 270459),
+		("MAGE", 331),
+		("PALADIN", 8140),
+		("PRIEST", 5994),
+		("SHAMAN", 986),
+		("WARLOCK", 988),
+		("WARRIOR", 985),
+		("WARRIOR", 8141),
+	];
+	for (cls, npc) in added {
+		let out = run(None, &format!("stub.world.class = \"{cls}\""), &format!("emit({{ yes = Polestar.Engine.IsClassTrainer({npc}) }})"));
+		assert_eq!(out["yes"], true, "{cls} {npc}");
+	}
+	let out = run(None, r#"stub.world.class = "MAGE""#, "emit({ portal = Polestar.Engine.IsClassTrainer(2489) })");
+	assert_eq!(out["portal"], false, "Milstaff Stormeye, a portal trainer");
+
+	let out = run(
+		None,
+		r#"local w = stub.world
+		w.addMap(1432, { name = "Loch Modan", c = 0, left = -1993.75, right = -4752.083, top = -4487.5, bottom = -6327.083 })
+		w.race, w.raceName, w.faction, w.class = "NightElf", "Night Elf", "Alliance", "HUNTER"
+		w.level = 20
+		w.moveTo(1432, 82.4, 62.5)
+		Polestar.RegisterGuide({ id = "test/loch", pack = "test", title = "Loch Modan", faction = "Alliance", minLevel = 15, maxLevel = 21, steps = {
+			{ goals = { { t = "train", class = true, candidates = { { npc = 5117, npcName = "Regnus Thundergranite", map = 1455, x = 69.87, y = 82.9, f = "e", faction = "A", classes = { "HUNTER" } } } } } },
+			{ goals = { { t = "level", level = 21 } } },
+		} })"#,
+		r#"Polestar.Engine.SetGuide("test/loch") stub.advance(0.5)
+		local before = Polestar.Engine.GetStepIndex()
+		stub.world.trainer(10930); stub.advance(0.5)
+		stub.world.learnSpell(14281); stub.advance(0.5)
+		emit({ before = before, after = Polestar.Engine.GetStepIndex() })"#,
+	);
+	assert_eq!(out, json!({ "before": 1, "after": 2 }), "trained with Dargh Trueaim: the step is done");
+}
+
 // Grezz trains warriors in step 1; step 2 holds the route; step 3 trains again.
 const AGAIN: &str = r#"
 local grezz = { { npc = 3353, npcName = "Grezz Ragefist", map = 1454, x = 79.8, y = 31.4, f = "e", faction = "H", classes = { "WARRIOR" } } }
@@ -348,6 +400,83 @@ fn train_class_asks_nothing_when_there_is_nothing_new_trained_at_this_level_or_a
 	assert_eq!(at(13, Some(12), "stub.world.setLevel(14) stub.advance(0.5)"), 2, "passed at 13, then 14");
 }
 
+// A Dwarf at 19 stood at Ironforge's trainer with nothing new, and Loch Modan's `train class` step held
+// the guide (2026-11-09): no spell was learned, and no visit had been recorded at 18. A class trainer's
+// list with no "available" service is the visit for the level; with one, the step waits for the spell.
+#[test]
+fn train_class_is_done_when_the_class_trainer_lists_nothing_to_learn_and_waits_for_the_spell_when_it_lists_one() {
+	let play = |services: &str, filter_off: bool, after: &str| {
+		let pre = format!(
+			r#"stub.world.level = 19
+			SERVICES = {services}
+			function GetNumTrainerServices() return #SERVICES end
+			function GetTrainerServiceInfo(i) local s = SERVICES[i] if s then return s[1], s[2] end end
+			{}"#,
+			if filter_off { "function GetTrainerServiceTypeFilter(kind) return kind ~= \"available\" end" } else { "" }
+		);
+		run(
+			None,
+			&pre,
+			&format!(
+				r#"{AGAIN} stub.advance(0.5)
+				local before = Polestar.Engine.GetStepIndex()
+				stub.world.trainer(3353); stub.advance(0.5)
+				local open = Polestar.Engine.GetStepIndex()
+				{after}
+				emit({{ before = before, open = open, after = Polestar.Engine.GetStepIndex(), visit = PolestarCharDB.classTrainVisit or false }})"#
+			),
+		)
+	};
+	let used = r#"{ { "Battle Shout", "used" }, { "Cleave", "unavailable" } }"#;
+	assert_eq!(play(used, false, ""), json!({ "before": 1, "open": 2, "after": 2, "visit": 19 }), "nothing to learn at 19: done");
+	assert_eq!(play("{}", false, ""), json!({ "before": 1, "open": 2, "after": 2, "visit": 19 }), "an empty list: done");
+	let one = r#"{ { "Battle Shout", "used" }, { "Hamstring", "available" } }"#;
+	assert_eq!(play(one, false, "stub.world.learnSpell(1715); stub.advance(0.5)"), json!({ "before": 1, "open": 1, "after": 2, "visit": 19 }), "a spell to learn: waits until it is learned");
+	assert_eq!(play(one, false, "stub.world.close(); stub.advance(0.5)"), json!({ "before": 1, "open": 1, "after": 1, "visit": false }), "closed without training: still open");
+	// With the "available" filter off the list hides what could be learned: no word either way.
+	assert_eq!(play(used, true, ""), json!({ "before": 1, "open": 1, "after": 1, "visit": false }), "filter off: unknown");
+	// The list after the last purchase (TRAINER_UPDATE) has nothing left.
+	assert_eq!(
+		play(one, false, r#"SERVICES[2][2] = "used"; stub.fire("TRAINER_UPDATE"); stub.advance(0.5)"#),
+		json!({ "before": 1, "open": 1, "after": 2, "visit": 19 }),
+		"nothing left after training"
+	);
+}
+
+// #3608 (JAKEJ): "Sends me to the trainer when I have things to train. It's common, probably typical to skip
+// things": the guide's `train class` step stayed open while the trainer listed a new rank of a spell he knows and
+// skips. A new rank of a known spell (the spellbook holds one of that name) is nothing new; a new spell still is.
+#[test]
+fn train_class_is_done_when_the_trainer_lists_only_new_ranks_of_known_spells_3608() {
+	let play = |services: &str| {
+		let pre = format!(
+			r#"stub.world.level = 19
+			SERVICES = {services}
+			function GetNumTrainerServices() return #SERVICES end
+			function GetTrainerServiceInfo(i) local s = SERVICES[i] if s then return s[1], s[2] end end
+			C_Spell = C_Spell or {{}}
+			C_Spell.GetSpellName = function(id) return id == 78 and "Heroic Strike" or nil end
+			C_SpellBook.GetNumSpellBookSkillLines = function() return 1 end
+			C_SpellBook.GetSpellBookSkillLineInfo = function() return {{ itemIndexOffset = 0, numSpellBookItems = 1 }} end
+			C_SpellBook.GetSpellBookItemInfo = function(k) return k == 1 and {{ spellID = 78, itemType = 1 }} or nil end"#
+		);
+		run(
+			None,
+			&pre,
+			&format!(
+				r#"{AGAIN} stub.advance(0.5)
+				stub.world.trainer(3353); stub.advance(0.5)
+				stub.world.close(); stub.advance(0.5)
+				emit({{ after = Polestar.Engine.GetStepIndex(), visit = PolestarCharDB.classTrainVisit or false }})"#
+			),
+		)
+	};
+	let rank = r#"{ { "Battle Shout", "used" }, { "Heroic Strike", "available" } }"#;
+	assert_eq!(play(rank), json!({ "after": 2, "visit": 19 }), "only Heroic Strike's next rank: done, closed without training");
+	let new = r#"{ { "Heroic Strike", "available" }, { "Hamstring", "available" } }"#;
+	assert_eq!(play(new), json!({ "after": 1, "visit": false }), "Hamstring is new: still open");
+}
+
 #[test]
 fn a_spell_learned_at_a_class_trainer_records_the_visit_s_level_opening_the_window_or_a_first_sight_does_not() {
 	let out = run(
@@ -362,4 +491,182 @@ fn a_spell_learned_at_a_class_trainer_records_the_visit_s_level_opening_the_wind
 			emit({ before = before or false, opened = opened or false, visit = PolestarCharDB.classTrainVisit })"#,
 	);
 	assert_eq!(out, json!({ "before": false, "opened": false, "visit": 12 }));
+}
+
+// The guide's class training stop `at` applicable steps from the first: walks across the Barrens, then Orgrimmar.
+fn trains_at(at: usize) -> String {
+	let mut steps: Vec<String> = (1..at).map(|i| format!(r#"{{ title = "Walk {i}", goals = {{ {{ t = "goto", map = 1413, x = {}, y = 30 }} }} }}"#, 40 + i)).collect();
+	steps.push(
+		r#"{ title = "Orgrimmar", goals = { { t = "train", class = true, candidates = { { npc = 3353, npcName = "Grezz Ragefist", map = 1454, x = 79.8, y = 31.4, f = "e", faction = "H", classes = { "WARRIOR" } } } } } }"#
+			.into(),
+	);
+	steps.push(r#"{ goals = { { t = "level", level = 20 } } }"#.into());
+	format!(r#"Polestar.RegisterGuide({{ id = "test/orgrimmar-{at}", pack = "test", title = "To Orgrimmar", faction = "Horde", minLevel = 10, maxLevel = 20, steps = {{ {} }} }})"#, steps.join(", "))
+}
+
+const ADVICE: &str = r#"stub.advance(0.5)
+local a = Polestar.Engine.TrainingAdvice()
+local t = Polestar.Engine.NearestClassTrainer(true)
+emit({ guide = a.guide or false, steps = a.steps, title = a.title, trainer = a.trainer and a.trainer.npc or false,
+	planner = t and t.npc or false, due = #DUE, dueNpc = DUE[1] and DUE[1].npc or false })"#;
+
+#[test]
+fn at_the_crossroads_with_the_guide_training_in_orgrimmar_in_10_steps_the_advice_is_the_guide_s_stop_and_names_no_trainer() {
+	let out = run(Some(&on_guide("test/orgrimmar-10", 10)), &trains_at(10), ADVICE);
+	assert_eq!(out["guide"], true, "{out}");
+	assert_eq!(out["steps"], 10);
+	assert_eq!(out["title"], "Orgrimmar");
+	assert_eq!(out["trainer"], false, "no other trainer named: {out}");
+	// The reminder itself still comes (the stop is past its 4-step hold); the banner words it from the advice.
+	assert_eq!(out["due"], 1, "{out}");
+}
+
+// #2843 (wangcow, a Gnome Warlock at 24 in Darkshore): the reminder sent him to Strahad Farsan in Ratchet while his
+// guide trains him in Ironforge after the Wetlands, past the banner's old 10 steps; on Stormwind's Lookup guide,
+// the leveling guide in another tab. Fitz: the reminder skips the nearest trainer when the guide has its own trainer
+// stop coming up. The guide's stop wins however far ahead, also from the leveling tab while a Lookup guide is
+// active; with none ahead, the planner's trainer, as the reminder names it.
+#[test]
+fn the_guide_s_own_training_stop_ahead_however_far_is_the_advice_and_from_a_lookup_tab_the_leveling_tab_s_2843() {
+	let out = run(Some(&on_guide("test/orgrimmar-40", 10)), &trains_at(40), ADVICE);
+	assert_eq!(out["guide"], true, "{out}");
+	assert_eq!(out["steps"], 40);
+	assert_eq!(out["trainer"], false, "no other trainer named: {out}");
+	let lookup = r#"Polestar.RegisterGuide({ id = "test/lookup", pack = "test", title = "Lookup", category = "Lookup", faction = "Horde", minLevel = 1, maxLevel = 60, steps = {
+		{ goals = { { t = "goto", map = 1413, x = 50, y = 50 } } } } })"#;
+	let tabs = r#"PolestarCharDB = { schema = 1, classTrainLevel = 10, tabs = { "test/orgrimmar-40", "test/lookup" }, activeTab = 2 }"#;
+	let out = run(Some(tabs), &format!("{}\n{lookup}", trains_at(40)), &format!("emit(Polestar.Engine.GetGuide().id)\n{ADVICE}"));
+	assert_eq!(out, json!("test/lookup"));
+	let out = run(Some(tabs), &format!("{}\n{lookup}", trains_at(40)), ADVICE);
+	assert_eq!((&out["guide"], &out["steps"], &out["title"]), (&json!(true), &json!(40), &json!("Orgrimmar")), "{out}");
+	let none = run(Some(&on_guide("test/barrens", 10)), "", ADVICE);
+	assert_eq!(none["guide"], false, "{none}");
+	assert_eq!(none["steps"], false, "{none}");
+	assert_ne!(none["trainer"], false, "{none}");
+	assert_eq!(none["trainer"], none["planner"], "ranked by the travel planner on the guide's way: {none}");
+	assert_eq!(none["trainer"], none["dueNpc"], "the banner's trainer and the advice agree: {none}");
+}
+
+// Kill stutter (0.4.1): the guide window's training banner asks for the trainer on the guide's way on every
+// repaint (each kill and loot while training is due), and each answer priced up to four trainers with three
+// route plans each; then (#3451) on every zone change and every few yards walked, its relayout in a step
+// change's frame. The answer is kept per zone for the guide: ten repaints, a walk across the Barrens, a
+// trainer window, a level that is no training level and a flight map that learned nothing plan no route; a
+// new zone is priced once, and coming back to the Barrens plans nothing and gives its pick again. The next
+// training level and a new flight price it afresh.
+#[test]
+fn the_banner_s_trainer_on_the_route_is_priced_once_per_zone_until_the_next_training_level_or_a_new_flight_3451() {
+	let out = run(
+		Some(&on_guide("test/route", 10)),
+		"KNOWN = { [1] = true }; Polestar.Nav = { GetKnownTaxiNodes = function() return KNOWN end }",
+		r#"
+		stub.advance(0.5)
+		local E, w = Polestar.Engine, stub.world
+		-- Route plans made by the trainer pick only (the reminder's and the banner's, Engine.NearestClassTrainer): a
+		-- zone change or a level-up plans other routes of its own, the candidates' re-pick (pickFor's eight) among
+		-- them, made here before the counted call.
+		local plans, picking = 0, false
+		local cost = Polestar.TravelCost
+		Polestar.TravelCost = function(...) if picking then plans = plans + 1 end return cost(...) end
+		local nearest = E.NearestClassTrainer
+		E.NearestClassTrainer = function(...)
+			nearest()
+			picking = true
+			local t = nearest(...)
+			picking = false
+			return t
+		end
+		local out = {}
+		local function priced(fn)
+			local p = plans
+			fn()
+			return plans - p
+		end
+		local first
+		out.first = priced(function() first = E.TrainingAdvice().trainer.npc end)
+		out.repaints = priced(function() for _ = 1, 10 do stub.advance(0.1); E.TrainingAdvice() end end)
+		local same = true
+		out.walk = priced(function()
+			local x, y = 51.9, 30.4
+			for _ = 1, 30 do
+				x, y = x - 0.3, y + 0.9
+				w.moveTo(1413, x, y)
+				stub.advance(0.1)
+				if E.NearestClassTrainer(true).npc ~= first then same = false end
+			end
+		end)
+		out.same = same
+		out.mulgore = priced(function() w.moveTo(1412, 47, 60); stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.1); E.NearestClassTrainer(true) end)
+		out.back = priced(function()
+			w.moveTo(1413, 45, 58); stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.1)
+			out.backSame = E.NearestClassTrainer(true).npc == first
+		end)
+		out.trainer = priced(function() stub.fire("TRAINER_CLOSED"); E.NearestClassTrainer(true) end)
+		out.odd = priced(function() w.setLevel(13); stub.advance(0.5); E.NearestClassTrainer(true) end)
+		out.map = priced(function() stub.fire("TAXIMAP_CLOSED"); E.NearestClassTrainer(true) end)
+		out.flight = priced(function() KNOWN[2] = true; stub.fire("TAXIMAP_CLOSED"); E.NearestClassTrainer(true) end)
+		out.even = priced(function() w.setLevel(14); stub.advance(0.5); E.NearestClassTrainer(true) end)
+		emit(out)
+	"#,
+	);
+	// Measured: 0.4.1 planned 12 routes for each repaint (120 for the ten); kept, none.
+	assert_eq!(out["repaints"], 0, "route plans for ten repaints: {out}");
+	assert_eq!(out["walk"], 0, "route plans walking across the zone: {out}");
+	assert_eq!(out["same"], true, "{out}");
+	assert!(out["mulgore"].as_u64().unwrap() > 0, "a new zone is priced: {out}");
+	assert_eq!(out["back"], 0, "back in the Barrens: {out}");
+	assert_eq!(out["backSame"], true, "{out}");
+	for case in ["trainer", "odd", "map"] {
+		assert_eq!(out[case], 0, "{case}: {out}");
+	}
+	assert!(out["flight"].as_u64().unwrap() > 0, "a new flight prices it afresh: {out}");
+	assert!(out["even"].as_u64().unwrap() > 0, "the next training level prices it afresh: {out}");
+}
+
+// On a flight the player's spot changes every few seconds, and the banner's trainer on the route was priced
+// again at each new spot (up to four trainers with three route plans each: frames of 30 ms and more on a
+// flight). The pick of the zone the player boarded in stands for the whole flight, whatever it flies over; the
+// zone they land in is priced once they land.
+#[test]
+fn on_a_flight_the_banner_s_trainer_is_priced_once_and_picked_for_the_landing_zone() {
+	let out = run(
+		Some(&on_guide("test/route", 10)),
+		"",
+		r#"
+		stub.advance(0.5)
+		local E, w = Polestar.Engine, stub.world
+		local plans = 0
+		local cost = Polestar.TravelCost
+		Polestar.TravelCost = function(...) plans = plans + 1; return cost(...) end
+		local before = E.TrainingAdvice().trainer.npc
+		-- Boards a flight at the Crossroads, then flies south-west for 30 seconds, the window repainting each second.
+		w.onTaxi = true
+		stub.fire("PLAYER_CONTROL_LOST")
+		stub.advance(0.5)
+		E.TrainingAdvice()
+		local p0 = plans
+		local x, y = 51.9, 30.4
+		local kept = true
+		for k = 1, 30 do
+			x, y = x - 0.5, y + 1.4
+			if k > 20 then w.moveTo(1412, 47, 40 + k) else w.moveTo(1413, x, y) end
+			stub.advance(1)
+			if E.TrainingAdvice().trainer.npc ~= before then kept = false end
+		end
+		local flying = plans - p0
+		-- Lands in Mulgore.
+		w.onTaxi = false
+		stub.fire("PLAYER_CONTROL_GAINED")
+		stub.advance(0.5)
+		local p1 = plans
+		E.NearestClassTrainer(true)
+		local landPlans = plans - p1
+		emit({ before = before ~= nil, flying = flying, kept = kept, landPlans = landPlans })
+	"#,
+	);
+	assert_eq!(out["before"], true, "{out}");
+	// Measured on 0.4.2-rc1: 300 route plans in the 30 seconds of flight (ten a second); kept, none.
+	assert_eq!(out["flying"], 0, "route plans for the banner's trainer during a flight: {out}");
+	assert_eq!(out["kept"], true, "{out}");
+	assert!(out["landPlans"].as_u64().unwrap() > 0, "the landing zone is not priced: {out}");
 }

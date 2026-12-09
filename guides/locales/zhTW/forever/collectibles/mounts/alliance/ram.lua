@@ -11,21 +11,27 @@ return {
 
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "學習騎術",
-	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge
-	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} to Dwarves for 100g (10% less at Honored with {faction:47}), and it comes with a ram. Other races learn {skill:762}, with their own first mount, at their own race's riding trainer."] = "",
+	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge · {quest:97018} Learning to Ride
+	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} to Dwarves for 100g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:97018}, as you train: it sends you to {npc:1261} for your free first ram. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
 	-- {npc:4772} Ultham Ironhorn
 	["{npc:4772}, riding trainer"] = "騎術訓練師{npc:4772}",
 
-	-- Step 2: Ram Riding for other races
-	-- {spell:826} Ram Riding
-	["{spell:826} for other races"] = "",
-	-- {spell:826} Ram Riding · {skill:762} Riding · {npc:4772} Ultham Ironhorn · {faction:47} Ironforge
-	["Any Alliance race can buy these rams, but riding one also takes {spell:826}, which only Dwarves get with {skill:762}. {npc:4772} teaches it to other races once they are Exalted with {faction:47} (the Ironforge Reputation guide shows the way). Until then, don't buy a ram for this character."] = "",
+	-- Step 2: Your free ram
+	["Your free ram"] = "",
+	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride · {quest:97017} Your First Riding Ram
+	["{npc:1261} takes {quest:97018} and offers {quest:97017}: talk to each ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward. It's one free mount per character."] = "",
+	["pick your ram"] = "",
 
-	-- Step 3: Pick a colour
+	-- Step 3: Ram Riding for other races
+	-- {spell:826} Ram Riding
+	["{spell:826} for other races"] = "其他種族需要{spell:826}",
+	-- {spell:826} Ram Riding · {skill:762} Riding · {npc:4772} Ultham Ironhorn · {faction:47} Ironforge
+	["Any Alliance race can buy these rams, but riding one also takes {spell:826}, which only Dwarves get with {skill:762}. {npc:4772} teaches it to other races once they are Exalted with {faction:47} (the Ironforge Reputation guide shows the way). Until then, don't buy a ram for this character."] = "任何聯盟種族都能購買這些山羊，但騎乘還需要{spell:826}，只有矮人透過{skill:762}獲得。{npc:4772}會在其他種族與{faction:47}達到崇拜後教授它（鐵爐堡聲望攻略有詳細指引）。在此之前，不要為這個角色購買山羊。",
+
+	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑選顏色",
 	-- {npc:1261} Veron Amberstill
-	["{npc:1261} sells the other colours (20g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like."] = "{npc:1261}出售其他顏色（Forever用戶端中每隻20金）。想要哪隻就買，如果你喜歡獲贈的那隻，也可以都不買。",
+	["Your first ram is free through the quest above. {npc:1261} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
 	-- {item:5864} Gray Ram
 	["{item:5864}, 20g"] = "{item:5864}，20金",
 	-- {item:5872} Brown Ram
@@ -35,4 +41,6 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} (100g per Blizzard's designers), and learning it gives you a mount. The Forever client lets every Alliance race ride these."] = "{area:803}位於{area:131}東邊、通往{zone:1432}的路上；{npc:4772}站在{npc:1261}的山羊旁。40級時{npc:4772}教授{skill:762}（依暴雪設計師為100金），學會後會獲得一隻坐騎。Forever用戶端允許所有聯盟種族騎乘。",
+	-- ["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} to Dwarves for 100g (10% less at Honored with {faction:47}), and it comes with a ram. Other races learn {skill:762}, with their own first mount, at their own race's riding trainer."] = "{area:803}位於{area:131}東邊、通往{zone:1432}的路上；{npc:4772}站在{npc:1261}的山羊旁。40級時，{npc:4772}以100金向矮人教授{skill:762}（與{faction:47}達到尊敬時便宜10%），並附帶一隻山羊。其他種族可在本族的騎術訓練師處學習{skill:762}，並獲得自己的第一隻坐騎。",
+	-- ["{npc:1261} sells the other colours (20g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like."] = "{npc:1261}出售其他顏色（Forever用戶端中每隻20金）。想要哪隻就買，如果你喜歡獲贈的那隻，也可以都不買。",
 }

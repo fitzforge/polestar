@@ -65,6 +65,147 @@ function P.OursSwitchedOff()
 	return false
 end
 
+-- Polestar Guides installed but turned off in the game's AddOns list. The
+-- list nests it under Polestar (the client groups addons by name and
+-- dependency), and ticking Polestar there does not tick it: after "Disable
+-- All" and ticking Polestar again, or one untick, Polestar opens with no
+-- guides. The empty states and a question at login turn it back on.
+local OWN = "Polestar_Guides"
+
+-- The parts every release needs beside the guides: the settings window
+-- (load on demand). An update can leave it
+-- unticked (#2594, on GeForce NOW): Options then cannot open. Polestar asks
+-- before it turns it back on, never on its own.
+local NEEDED = { Polestar_Options = true }
+
+-- Ours to turn on with it: its faction parts, the walking packs
+-- (Polestar_Nav*) and the needed parts, never the 0.2.x language folders a
+-- hand install may have left (Polestar_Guides_deDE), the race parts 0.4.3
+-- folded into the faction parts (Data.Folded), nor the Recorder or community
+-- addons.
+local function ownPart(name)
+	if name == OWN or NEEDED[name] or name:find("^Polestar_Nav") then return true end
+	return name:find("^Polestar_Guides_") ~= nil and not name:find("_%l%l%u%u$") and not ns.Data.Folded(name)
+end
+
+-- The installed addons `want` picks that are off for this character:
+-- GetAddOnInfo says DISABLED, or the enable state for its GUID is none.
+local function offAddOns(want)
+	local A = C_AddOns
+	local out = {}
+	if not (A and A.GetNumAddOns and A.GetAddOnInfo) then return out end
+	local C = ns.Compat
+	local guid = UnitGUID and UnitGUID("player")
+	local player = C and C.Readable and C.Readable(guid) or nil
+	for i = 1, A.GetNumAddOns() do
+		local name, _, _, _, reason = A.GetAddOnInfo(i)
+		if type(name) == "string" and want(name) then
+			local off = reason == "DISABLED"
+			if not off and A.GetAddOnEnableState then
+				local ok, state = pcall(A.GetAddOnEnableState, name, player)
+				off = ok and state == 0
+			end
+			if off then out[#out + 1] = name end
+		end
+	end
+	return out
+end
+
+-- Is Polestar Guides installed and turned off in the AddOns list?
+function P.OwnGuidesOff()
+	return #offAddOns(function(name) return name == OWN end) > 0
+end
+
+-- The needed parts (the settings) installed and turned off: their names.
+function P.NeededOff()
+	return offAddOns(function(name) return NEEDED[name] == true end)
+end
+
+-- Turn Polestar Guides and its parts back on for every character (no
+-- character given: all of them, as the AddOns list's "All"), then reload.
+-- Returns the addons it turned on.
+function P.TurnOnOwnGuides()
+	local A = C_AddOns
+	if not (A and A.EnableAddOn) then return {} end
+	local names = offAddOns(ownPart)
+	for _, name in ipairs(names) do A.EnableAddOn(name) end
+	if #names > 0 and ReloadUI then ReloadUI() end
+	return names
+end
+
+-- At login, once: ask to turn it on, never in combat (then after it). The
+-- answer is kept per account until the guides are on again, so a player who
+-- keeps them off on purpose is asked once. Never with the gamepad interface
+-- (its focus owns the game's dialogs): the guide window's button stays.
+-- The same question covers the needed parts, and opening Options while one
+-- is off asks again whatever the answer was.
+local POPUP = "POLESTAR_GUIDES_OFF"
+local askPending = false
+
+-- The addons' titles as the AddOns list shows them ("Polestar Settings").
+local function titles(names)
+	local A = C_AddOns
+	local out = {}
+	for i, name in ipairs(names) do
+		local title = A and A.GetAddOnInfo and select(2, A.GetAddOnInfo(name))
+		out[i] = type(title) == "string" and title ~= "" and title or name
+	end
+	return table.concat(out, ", ")
+end
+
+local function question()
+	if P.OwnGuidesOff() then
+		return L["Polestar Guides is turned off in the AddOns list, so Polestar has no guides to show. Turn it on for all your characters and reload?"]
+	end
+	local needed = P.NeededOff()
+	if #needed == 0 then return nil end
+	return string.format(L["Part of Polestar is turned off in the AddOns list (%s), so its settings cannot open. Turn it on for all your characters and reload?"], titles(needed))
+end
+
+local function showQuestion()
+	if ns.GamepadUI() or not (StaticPopupDialogs and StaticPopup_Show) then return false end
+	local text = question()
+	if not text then return false end
+	ns.DB().guidesOffAsked = true
+	StaticPopupDialogs[POPUP] = StaticPopupDialogs[POPUP] or {
+		text = "%s",
+		button1 = L["Turn on and reload"],
+		button2 = L["Not now"],
+		OnAccept = function() P.TurnOnOwnGuides() end,
+		timeout = 0,
+		whileDead = true,
+		hideOnEscape = true,
+		preferredIndex = 3,
+	}
+	StaticPopup_Show(POPUP, text)
+	return true
+end
+
+local function ask()
+	if not askPending then return end
+	if ns.Compat.InCombat() then return end
+	askPending = false
+	showQuestion()
+end
+
+-- Options could not load: ask now when a needed part is off (true: asked).
+function P.AskNeeded()
+	if ns.Compat.InCombat() or #P.NeededOff() == 0 then return false end
+	return showQuestion()
+end
+
+ns.OnLogin(function()
+	local db = ns.DB()
+	if not (P.OwnGuidesOff() or #P.NeededOff() > 0) then
+		db.guidesOffAsked = nil
+		return
+	end
+	if db.guidesOffAsked then return end
+	askPending = true
+	if C_Timer and C_Timer.After then ns.After(2, ask) else ask() end
+end)
+ns.RegisterEvent("PLAYER_REGEN_ENABLED", function() ask() end)
+
 local function count(n, one, many)
 	return n == 1 and one or many:format(n)
 end
@@ -177,6 +318,11 @@ local function newRow(view)
 	row.Enable = W.Button(row, L["Enable and reload"], function()
 		local r = row.psRecord
 		if not (r and r.addon and C_AddOns and C_AddOns.EnableAddOn) then return end
+		-- Ours: with its race and faction parts and the walking packs.
+		if r.addon == OWN then
+			P.TurnOnOwnGuides()
+			return
+		end
 		C_AddOns.EnableAddOn(r.addon)
 		if ReloadUI then ReloadUI() end
 	end, { height = 24 })
@@ -203,18 +349,22 @@ local function newRow(view)
 		end
 		relayout(view)
 	end, { ghost = true, height = 24 })
-	-- Copy report opens the report (it stays open) and selects its text.
+	-- Copy report opens the report (it stays open) and selects its text; the
+	-- line over it says how to copy it (the game gives addons no clipboard).
 	row.CopyReport = W.Button(row, L["Copy report"], function()
 		reported[keyOf(row.psRecord)] = true
 		relayout(view)
-		row.Report:SetFocus()
-		row.Report:HighlightText()
+		W.SelectCopy(row.Report)
 	end, { ghost = true, height = 24 })
 	row.List = W.Text(row, "note", "textDim")
 	row.List:SetWordWrap(true)
 	row.List:SetSpacing(3)
 	row.List:SetJustifyH("LEFT")
 	row.List:SetJustifyV("TOP")
+	row.CopyHint = W.Text(row, "note", "success")
+	row.CopyHint:SetWordWrap(true)
+	row.CopyHint:SetJustifyH("LEFT")
+	row.CopyHint:Hide()
 	row.Report = W.CopyBox(row, { lines = 6 })
 	-- Measures the report wrapped at the box's text width (its insets are 10).
 	row.ReportMeasure = W.Text(row, "label", "text")
@@ -242,8 +392,9 @@ local function layoutRow(row, r, width)
 	row.Title:ClearAllPoints()
 	row.Title:SetPoint("TOPLEFT", row, "TOPLEFT", PAD, -13)
 
-	-- Right of the title and credits: the switch and the guide count, or
-	-- Enable and reload.
+	-- Right of the title and credits: the switch and the guide count (not
+	-- for a pack that loads on demand and is not in yet: its count is not
+	-- known), or Enable and reload.
 	local reserve = 0
 	row.Switch:Hide(); row.Enable:Hide(); row.Count:Hide()
 	if switchable(r) then
@@ -251,11 +402,14 @@ local function layoutRow(row, r, width)
 		row.Switch:SetPoint("TOPRIGHT", row, "TOPRIGHT", -PAD + 4, -19)
 		row.Switch:Show()
 		row.Switch:Refresh()
-		row.Count:SetText(count(r.guideCount or 0, L["1 guide"], L["%d guides"]))
-		row.Count:ClearAllPoints()
-		row.Count:SetPoint("RIGHT", row.Switch, "LEFT", -10, 0)
-		row.Count:Show()
-		reserve = row.Switch:GetWidth() + 10 + row.Count:GetStringWidth() + 12
+		reserve = row.Switch:GetWidth() + 12
+		if not r.tocOnly then
+			row.Count:SetText(count(r.guideCount or 0, L["1 guide"], L["%d guides"]))
+			row.Count:ClearAllPoints()
+			row.Count:SetPoint("RIGHT", row.Switch, "LEFT", -10, 0)
+			row.Count:Show()
+			reserve = reserve + 10 + row.Count:GetStringWidth()
+		end
 	elseif r.status == "disabled" and r.addon then
 		row.Enable:ClearAllPoints()
 		row.Enable:SetPoint("TOPRIGHT", row, "TOPRIGHT", -PAD, -16)
@@ -308,6 +462,7 @@ local function layoutRow(row, r, width)
 	row.CopyReport:SetShown(shown)
 	row.List:SetShown(shown and listed[k] or false)
 	row.Report:SetShown(shown and reported[k] or false)
+	row.CopyHint:SetShown(shown and reported[k] or false)
 	if shown then
 		W.SetChip(row.Problems, count(n, L["1 problem"], L["%d problems"]), "warning")
 		row.Problems:ClearAllPoints()
@@ -328,6 +483,11 @@ local function layoutRow(row, r, width)
 			y = y + row.List:GetStringHeight() + 10
 		end
 		if reported[k] then
+			row.CopyHint:SetText(W.CopyHintText())
+			row.CopyHint:SetWidth(avail)
+			row.CopyHint:ClearAllPoints()
+			row.CopyHint:SetPoint("TOPLEFT", row, "TOPLEFT", col, -y)
+			y = y + row.CopyHint:GetStringHeight() + 6
 			local text = P.Report(r)
 			local _, lines = text:gsub("\n", "")
 			row.ReportMeasure:SetWidth(avail - 20)
@@ -374,13 +534,56 @@ function P.Build(view)
 	none:SetText(L["No community addons installed."])
 	local suggestH = W.SectionHeader(view)
 	W.SetSection(suggestH, L["Suggestions"])
-	local source = W.Dropdown(view, L["Suggest guides from"], "behavior.suggestFrom", P.SourceChoices,
-		L["Where the guide for your level is suggested from. Polestar's guides fill in where a community addon has none for you."], nil,
-		{ get = function()
-			local G = registry()
-			return G and G.SuggestSource and G.SuggestSource() or "guides"
-		end })
-	view.Source = source
+	local suggestLabel = oneLine(W.Text(view, "body", "rowLabel"))
+	suggestLabel:SetText(L["Suggest guides from"])
+	local suggestNote = W.Text(view, "note", "textDim")
+	suggestNote:SetWordWrap(true)
+	suggestNote:SetJustifyH("LEFT")
+	suggestNote:SetText(L["Where the guide for your level is suggested from. Polestar's guides fill in where a community addon has none for you."])
+	view.sourceRows = {}
+
+	local function selectedList()
+		local G = registry()
+		return G and G.SuggestSelected and G.SuggestSelected() or { "guides" }
+	end
+	local function isSelected(id)
+		for _, s in ipairs(selectedList()) do
+			if s == id then return true end
+		end
+		return false
+	end
+	local function canUncheck(id)
+		local sel = selectedList()
+		return not (#sel == 1 and sel[1] == id)
+	end
+	local function setSelected(id, on)
+		if on == nil then
+			ns.Set("behavior.suggestFrom", nil)
+			return
+		end
+		if not on and not canUncheck(id) then return end
+		local picked = {}
+		for _, s in ipairs(selectedList()) do picked[s] = true end
+		picked[id] = on and true or nil
+		local G = registry()
+		local next = {}
+		for _, s in ipairs(G and G.SuggestSources and G.SuggestSources() or { "guides" }) do
+			if picked[s] then next[#next + 1] = s end
+		end
+		if #next == 0 then next[1] = "guides" end
+		ns.Set("behavior.suggestFrom", (#next == 1 and next[1] == "guides") and nil or next)
+	end
+	local function sourceRow(i)
+		local row = view.sourceRows[i]
+		if row then return row end
+		row = W.Toggle(view, "", "behavior.suggestFrom", nil, nil, {
+			get = function() return row ~= nil and isSelected(row.psPackId) or false end,
+			set = function(on) if row then setSelected(row.psPackId, on) end end,
+		})
+		W.SetDisabledWhen(row, function() return row ~= nil and not canUncheck(row.psPackId) end)
+		view.sourceRows[i] = row
+		return row
+	end
 	local aboutH = W.SectionHeader(view)
 	W.SetSection(aboutH, L["About community guides"])
 	local about = W.Text(view, "note", "textDim")
@@ -402,6 +605,8 @@ function P.Build(view)
 	end, { role = "note" })
 	docs.Label:SetWordWrap(false)
 	view.Docs, view.DocsLabel = docs, docsLabel
+	UI.Import.Build(view)
+	UI.Import.onChange = function() relayout(view) end
 
 	view.Refresh = function()
 		local width = bodyWidth()
@@ -431,15 +636,36 @@ function P.Build(view)
 		end
 		for i = #list + 1, #view.rows do view.rows[i]:Hide() end
 		y = y + 16
+		-- Import a guide: UI/Import.lua's section, between the installed
+		-- addons and where suggestions come from.
+		y = UI.Import.Layout(SH.pad, y, width)
 
 		suggestH:ClearAllPoints()
 		suggestH:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
 		suggestH:SetWidth(width)
 		y = y + 44
-		source:ClearAllPoints()
-		source:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
-		source:Refresh()
-		y = y + W.LayoutRow(source, width) + 16
+		suggestLabel:SetWidth(width)
+		suggestLabel:ClearAllPoints()
+		suggestLabel:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+		y = y + suggestLabel:GetStringHeight() + 4
+		suggestNote:SetWidth(width)
+		suggestNote:ClearAllPoints()
+		suggestNote:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+		y = y + suggestNote:GetStringHeight() + 8
+		local choices = P.SourceChoices()
+		for i, c in ipairs(choices) do
+			local row = sourceRow(i)
+			row.psPackId = c.value
+			row.psLabel, row.psTip = c.text, c.text
+			row.Label:SetText(c.text)
+			row:ClearAllPoints()
+			row:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+			row:Refresh()
+			row:Show()
+			y = y + W.LayoutRow(row, width)
+		end
+		for i = #choices + 1, #view.sourceRows do view.sourceRows[i]:Hide() end
+		y = y + 16
 
 		aboutH:ClearAllPoints()
 		aboutH:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)

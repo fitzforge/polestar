@@ -34,11 +34,18 @@ local function titlesFor(itemID)
 	local live = Q.ObjectivesForItem(itemID)
 	for i = 1, live and #live or 0 do
 		local title = live[i].entry and live[i].entry.title
-		if title then out[#out + 1] = title end
+		if title then out[#out + 1] = ns.Quoted(title) end
+	end
+	if #out == 0 and Q.LogHandsOver(itemID) then
+		-- An item a quest in the log handed over, which no objective counts (#5557).
+		local log = ns.Compat.GetLogQuests()
+		for i = 1, #log do
+			if Q.HandsOver(log[i], itemID) then out[#out + 1] = ns.Quoted(Q.GetQuestTitle(log[i])) or tostring(log[i]) end
+		end
 	end
 	if #out == 0 then
 		local list = Q.ItemAheadList(itemID)
-		for i = 1, list and #list or 0 do out[#out + 1] = Q.GetQuestTitle(list[i].q) or tostring(list[i].q) end
+		for i = 1, list and #list or 0 do out[#out + 1] = ns.Quoted(Q.GetQuestTitle(list[i].q)) or tostring(list[i].q) end
 	end
 	return out
 end
@@ -68,5 +75,5 @@ end
 Q.AddDeleteWarning = warn
 
 if hooksecurefunc and StaticPopup_Show then
-	hooksecurefunc("StaticPopup_Show", function(which) ns.SafeCall(warn, which) end)
+	hooksecurefunc("StaticPopup_Show", ns.Hook("hook StaticPopup_Show DeleteWarning", function(which) ns.SafeCall(warn, which) end))
 end

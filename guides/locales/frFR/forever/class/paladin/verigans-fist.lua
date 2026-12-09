@@ -11,8 +11,8 @@ return {
 	["The Alliance paladin's rare two-handed mace for the 20s, with a shield and {spell:5502} on the way."] = "La rare masse à deux mains des paladins de l'Alliance pour les niveaux 20+, avec un bouclier et {spell:5502} en chemin.",
 
 	-- Step 1: The Tome of Valor (Ironforge)
-	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram · {zone:1455} Ironforge
-	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "Au niveau 20, {npc:6179}, à l'étage de la salle des Mystères, dans {object:32362}, vous remet le {item:6776}. Faites un clic droit dessus : il vous envoie voir {npc:6171} dans la cathédrale de la Lumière de {zone:1453}. Prenez le {area:2257} de {zone:1455} à {zone:1453}.",
+	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram
+	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives the {item:6776}, which sends you to {npc:6171} in {zone:1453}'s Cathedral of Light, by the {area:2257}."] = "",
 
 	-- Step 2: The Tome of Valor
 	-- {npc:6171} Duthorian Rall · {item:6776} Tome of Valor
@@ -70,24 +70,31 @@ return {
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["{npc:3649} is in {area:442}. Take his quest before you hunt naga: the Kor Gem never drops without it."] = "{npc:3649} est à {area:442}. Acceptez sa quête avant de chasser les nagas : la gemme kor ne tombe jamais sans elle.",
 
-	-- Step 12: The Corrupted Kor Gem
+	-- Step 12: The north end of the Zoram Strand
+	-- {area:414} Zoram Strand
+	["The north end of the {area:414}"] = "L'extrémité nord de {area:414}",
+	-- {area:414} Zoram Strand · {zone:1439} Darkshore
+	["The naga's flooded ruins lie just past the north end of the {area:414}, south of {zone:1439} along the coast. The arrow cannot find its own way down into them, so it leads you to the water's edge first: from there swim north into the ruins."] = "Les ruines inondées des nagas se trouvent juste après l'extrémité nord de {area:414}, au sud de {zone:1439} le long de la côte. La flèche ne trouve pas elle-même le chemin pour y descendre, elle vous mène donc d'abord au bord de l'eau : de là, nagez vers le nord dans les ruines.",
+
+	-- Step 13: The Corrupted Kor Gem
 	-- {item:6995} Corrupted Kor Gem
 	["The {item:6995}"] = "La {item:6995}",
 	-- {area:2797} Blackfathom Deeps · {zone:1440} Ashenvale · {item:6995} Corrupted Kor Gem · {spell:122} Frost Nova
 	["The Blackfathom naga in the flooded passages around the {area:2797} entrance, on {zone:1440}'s north-west coast, drop the {item:6995}: Tide Priestesses (level 20-21), Oracles (21-22) and Sea Witches (23-24), one in two. You do not need to enter the instance. All are elite: grouping up is encouraged; players solo them one at a time, with difficulty. They heal themselves, run for help at low health, satyrs stand near some, and the Sea Witches cast {spell:122} up close. Some players report no drop while in a raid group."] = "Les nagas de Brassenoire dans les passages inondés autour de l'entrée de {area:2797}, sur la côte nord-ouest d'{zone:1440}, laissent tomber la {item:6995} : Prêtresses des marées (niveau 20-21), Oracles (21-22) et Sorcières des mers (23-24), une fois sur deux. Vous n'avez pas besoin d'entrer dans l'instance. Toutes sont élites : il est conseillé de grouper ; des joueurs les tuent en solo une par une, difficilement. Elles se soignent, fuient chercher de l'aide quand leur vie est basse, des satyres se tiennent près de certaines, et les Sorcières des mers lancent {spell:122} au corps à corps. Certains joueurs signalent n'avoir rien obtenu en groupe de raid.",
 
-	-- Step 13: The Purified Kor Gem
+	-- Step 14: The Purified Kor Gem
 	-- {item:7083} Purified Kor Gem
 	["The {item:7083}"] = "La {item:7083}",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["Back to {npc:3649} in {area:442}: he purifies the gem."] = "Retournez voir {npc:3649} à {area:442} : il purifie la gemme.",
 
-	-- Step 14: Verigan's Fist
+	-- Step 15: Verigan's Fist
 	-- {npc:6181} Jordan Stilwell · {zone:1455} Ironforge
 	["Bring the four parts to {npc:6181} outside {zone:1455}. Accept his last quest and wait by him while he forges the mace at his anvil."] = "Apportez les quatre pièces à {npc:6181}, devant {zone:1455}. Acceptez sa dernière quête et attendez près de lui pendant qu'il forge la masse sur son enclume.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 20 {npc:6179} in the {object:32362} gives you the {item:6776}; it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the tram from {zone:1455} to {zone:1453}."] = "Au niveau 20, {npc:6179}, dans {object:32362}, vous remet le {item:6776} ; il vous envoie voir {npc:6171} dans la Cathedral of Light de {zone:1453}. Prenez le tram de {zone:1455} à {zone:1453}.",
+	-- ["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives you the {item:6776}. Right-click it: it sends you to {npc:6171} in {zone:1453}'s Cathedral of Light. Take the {area:2257} from {zone:1455} to {zone:1453}."] = "Au niveau 20, {npc:6179}, à l'étage de la salle des Mystères, dans {object:32362}, vous remet le {item:6776}. Faites un clic droit dessus : il vous envoie voir {npc:6171} dans la cathédrale de la Lumière de {zone:1453}. Prenez le {area:2257} de {zone:1455} à {zone:1453}.",
 	-- ["Bring the four parts to {npc:6181} outside {zone:1455}."] = "Apportez les quatre pièces à {npc:6181}, devant {zone:1455}.",
 	-- ["Protect {npc:6182}"] = "Protégez {npc:6182}",
 	-- ["The Alliance paladin's rare two-handed mace for the 20s, with a shield on the way."] = "La rare masse à deux mains des paladins de l'Alliance pour les niveaux 20+, avec un bouclier en chemin.",

@@ -71,12 +71,13 @@ pub async fn check_addons(engine: Engine_<'_>) -> Result<(), String> {
 	error.map_or(Ok(()), Err)
 }
 
-/// `install`, `update`, `repair` or `uninstall` one addon.
+/// `install`, `update`, `replace` (a folder of its name that isn't it), `repair` or `uninstall` one addon.
 #[tauri::command]
 pub async fn addon_action(engine: Engine_<'_>, id: String, action: String) -> Result<String, String> {
 	let action = match action.as_str() {
 		"install" => "install",
 		"update" => "update",
+		"replace" => "replace",
 		"repair" => "repair",
 		"uninstall" => "uninstall",
 		_ => return Err(format!("Unknown action {action}.")),
@@ -217,6 +218,14 @@ pub fn set_paused(engine: Engine_, paused: bool) -> Result<(), String> {
 	Ok(())
 }
 
+/// Settings' explorer toggle: written to Ack.lua from then on, read by the Recorder at login.
+#[tauri::command]
+pub fn set_explore(engine: Engine_, enabled: bool) -> Result<(), String> {
+	engine.save_settings(|s| s.explore = Some(enabled))?;
+	engine.publish();
+	Ok(())
+}
+
 #[tauri::command]
 pub fn get_autostart(app: AppHandle) -> bool {
 	app.autolaunch().is_enabled().unwrap_or(false)
@@ -261,12 +270,13 @@ pub fn set_server_url(engine: Engine_, url: String) -> Result<String, String> {
 pub async fn delete_server_data(engine: Engine_<'_>) -> Result<(), String> {
 	let server = engine.server();
 	if let Some(token) = engine.store.token(&server) {
-		let response = engine.http.delete(format!("{server}/v1/me")).bearer_auth(token).send().await.map_err(|e| format!("Could not reach the server, nothing was deleted: {e}"))?;
+		let url = format!("{server}/v1/me");
+		let response = engine.net.send(|c| c.delete(&url).bearer_auth(&token)).await.map_err(|e| format!("Nothing was deleted yet. {}", crate::engine::describe_reqwest(&e)))?;
 		let status = response.status();
 		if !status.is_success() {
 			let message = crate::engine::server_message(response).await;
 			if !(status == reqwest::StatusCode::UNAUTHORIZED && message.as_deref() == Some(UNKNOWN_TOKEN)) {
-				return Err(format!("The server did not delete your data ({}).", message.unwrap_or_else(|| status.to_string())));
+				return Err(format!("Nothing was deleted yet. {}", message.unwrap_or_else(|| crate::engine::not_from_server(status))));
 			}
 		}
 	}
@@ -320,7 +330,7 @@ pub fn open_link(app: AppHandle, url: String) -> Result<(), String> {
 
 #[tauri::command]
 pub async fn check_update(app: AppHandle, engine: Engine_<'_>) -> Result<Option<String>, String> {
-	let available = crate::update::check(&app, &engine.http).await?;
+	let available = crate::update::check(&app, &engine.http()).await?;
 	let version = available.as_ref().map(|a| a.version.clone());
 	engine.lock().update = available;
 	engine.publish();
@@ -334,17 +344,23 @@ pub async fn install_update(app: AppHandle, engine: Engine_<'_>) -> Result<(), S
 }
 
 /// What the frame-rate overlay shows: how the window is drawn (render.rs), and whether
-/// `POLESTAR_FRAME_METER=1` asked for the overlay from the start.
+/// `POLESTAR_FRAME_METER=1` asked for the overlay from the start. `os` is the system and
+/// processor the client was built for (`windows x86_64`), for Report a problem.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Diagnostics {
 	pub renderer: String,
 	pub frame_meter: bool,
+	pub os: String,
 }
 
 #[tauri::command]
 pub fn diagnostics() -> Diagnostics {
-	Diagnostics { renderer: crate::render::describe(), frame_meter: std::env::var_os("POLESTAR_FRAME_METER").is_some_and(|v| v != "0") }
+	Diagnostics {
+		renderer: crate::render::describe(),
+		frame_meter: std::env::var_os("POLESTAR_FRAME_METER").is_some_and(|v| v != "0"),
+		os: format!("{} {}", std::env::consts::OS, std::env::consts::ARCH),
+	}
 }
 
 /// The page has its first frame (the intro): show the window now. False when this launch

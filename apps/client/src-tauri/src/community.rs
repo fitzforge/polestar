@@ -356,7 +356,7 @@ impl Engine {
 			(base, etag, last)
 		};
 		self.publish();
-		let result = match packs::fetch_index(&self.packs_http, &base, etag.as_deref()).await {
+		let result = match packs::fetch_index(&self.packs_http(), &base, etag.as_deref()).await {
 			Ok(Fetched::NotModified) => Ok(None),
 			Ok(Fetched::New { body, sig, etag }) => packs::verify_index(&body, &sig, &packs::keys(), &base, now_ms(), last).and_then(|index| {
 				let saved = SavedIndex { generated: index.generated, etag: etag.clone(), body: String::from_utf8(body).map_err(|_| "The community index is not text.".to_owned())?, sig: String::from_utf8_lossy(&sig).into_owned() };
@@ -513,6 +513,19 @@ impl Engine {
 		if matches!(action, "restore" | "discard") {
 			return self.pulled_action(id, action).await;
 		}
+		let (title, version) = self.pack_run(id, action, confirm).await?;
+		Ok(match version {
+			None => format!("{title} removed."),
+			Some(version) => crate::manager::installed(&[format!("{title} {version}")]),
+		})
+	}
+
+	/// `pack_action`'s install, update or removal. Returns the pack's title and the version
+	/// installed (none for a removal).
+	pub(crate) async fn pack_run(self: &Arc<Self>, id: &str, action: &'static str, confirm: bool) -> Result<(String, Option<String>), String> {
+		if !packs::valid_id(id) {
+			return Err("No such guide.".to_owned());
+		}
 		let (dir, entry, title, before) = {
 			let mut state = self.lock();
 			let dir = state.install.as_ref().map(|i| i.addons_dir()).ok_or("Find the game folder first (Settings > Game).")?;
@@ -558,7 +571,7 @@ impl Engine {
 			}
 		};
 		let result = match &entry {
-			Some(entry) => packs::install(&self.packs_http, entry, &dir, &report).await,
+			Some(entry) => packs::install(&self.packs_http(), entry, &dir, &report).await,
 			None => {
 				report(Progress::step("remove"));
 				let (dir, id) = (dir.clone(), id.to_owned());
@@ -609,15 +622,12 @@ impl Engine {
 				(state.settings.pack_telemetry, state.settings.packs_url.clone())
 			};
 			if telemetry {
-				let (http, id, version) = (self.packs_http.clone(), id.to_owned(), entry.version.clone());
+				let (http, id, version) = (self.packs_http(), id.to_owned(), entry.version.clone());
 				tauri::async_runtime::spawn(async move { packs::report_install(&http, &base, &id, &version).await });
 			}
 		}
 		self.publish();
-		result.map(|_| match &entry {
-			None => format!("{title} removed."),
-			Some(e) => format!("{title} {} installed. Restart the game (or /reload) to load it.", e.version),
-		})
+		result.map(|_| (title, entry.map(|e| e.version)))
 	}
 
 	/// `restore` puts a turned-off pack back (refused while the site still pulls it); `discard`

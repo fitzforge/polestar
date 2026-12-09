@@ -63,10 +63,15 @@ function stepOf(persona, match) {
 	return i + 1;
 }
 
-// Steps whose `only` lets the persona's race and class in.
+// Steps whose `only` lets the persona's race and class in, vias aside: a
+// leveling step of places only (the opening bat and zeppelin of 04-barrens) is
+// compiled `via`, a hidden hint on the way to the step after it, no step of its
+// own: never the live step, and Prev and Next pass it (#4467, #4536).
 function applies(persona, s) {
 	const p = PERSONAS[persona];
-	const only = guideOf(persona).steps[s - 1].only;
+	const step = guideOf(persona).steps[s - 1];
+	if (step.via) return false;
+	const only = step.only;
 	if (!only) return true;
 	return (!only.classes || only.classes.includes(p.cls)) && (!only.races || only.races.includes(p.race));
 }
@@ -89,8 +94,9 @@ const LOG = [879, 97250, 869, 871, 1095];
 
 // log: questID, or [questID, objectives] (stub_world: counts or { required, fulfilled }).
 // open: how the guide gets loaded ("saved" from SavedVariables, "tab" in a new
-// tab, "set" with SetGuide when saved state was lost).
-function play({ persona = 'warlock', done = DONE, log = LOG, level = 20, at, saved, open = 'saved', script }) {
+// tab, "set" with SetGuide when saved state was lost). explored: zone maps the
+// character has explored whole.
+function play({ persona = 'warlock', done = DONE, log = LOG, level = 20, at, saved, open = 'saved', explored = [], script }) {
 	const p = PERSONAS[persona];
 	const pack = packOf(persona);
 	const load = open === 'tab' ? `E.OpenTab("${p.id}")`
@@ -107,6 +113,7 @@ function play({ persona = 'warlock', done = DONE, log = LOG, level = 20, at, sav
 			w.level = ${level}
 			w.complete(${luaValue(done)})
 			for q, objectives in pairs(${luaValue(Object.fromEntries(log.map((q) => (Array.isArray(q) ? q : [q, [1]]))))}) do w.onQuest(q, objectives) end
+			${explored.map((m, i) => `w.addArea(${m}, 0, 0, 100, 100, ${9900 + i}); w.explore(${9900 + i})`).join('\n')}
 			w.moveTo(${(at || p.at).join(', ')})`,
 		script: `
 			${pack.loads}
@@ -150,7 +157,7 @@ test('the breadcrumb Ziz Fizziks is skipped before the trip to Ratchet once Supe
 		ratchet: 'done',
 		status: 'skipped',
 		why: 'closed',
-		text: 'No longer offered: you took Super Reaper 6000',
+		text: 'No longer offered: you took “Super Reaper 6000”',
 	});
 
 	// Without Super Reaper 6000 the breadcrumb still sends the player to Ratchet.
@@ -179,8 +186,9 @@ test('Prev visits every step that applies to a Warlock, Next walks back to where
 			emit({ at = ${start}, back = back, forward = forward, skips = skips })
 		`,
 	});
-	// Rogue and Shaman steps are passed over; done and skipped steps are shown.
-	assert.deepEqual(out.back, [...before, 1]);
+	// Rogue and Shaman steps and the opening trip's vias are passed over; done
+	// and skipped steps are shown. Prev at the first step of its own stays there.
+	assert.deepEqual(out.back, [...before, before[before.length - 1]]);
 	assert.deepEqual(out.forward, [...before.slice(0, -1).reverse(), start]);
 	assert.deepEqual(out.skips, skipped);
 });
@@ -298,22 +306,29 @@ test('the Warrior plays on from the mound; a reload after a few turn-ins keeps t
 	assert.equal(lost, heads, 'without saved skips: the raptor heads, the first started work');
 });
 
-test('placement: accepts the character cannot take yet are not the start, and travel steps pass when the player already stands at the work', { skip }, () => {
+test('placement: accepts the character cannot take yet are not the start, and the opening trip is no step: the guide opens at the work, the way there on its travel line', { skip }, () => {
 	// A fresh 02-barrens at level 8: every accept needs level 9 or more.
 	const [low] = warrior({ done: [], log: [], level: 8, saved: FRESH, open: 'tab', script: 'emit(E.GetStepIndex())' });
 	let first = 1;
 	while (!applies('warrior', first)) first++;
 	assert.equal(low, first, 'nothing to start yet: the guide waits at its first step');
 	// A Warlock with Gan'rul's chain under way (Devourer of Souls done, Blind
-	// Cazul in the log) opening 04-barrens: from Tarren Mill the trip starts at
-	// the bat; standing by Zankaja in Orgrimmar, the bat and the zeppelin are
-	// behind, and Orgrimmar's flight path and training still hold.
+	// Cazul in the log) opening 04-barrens: the bat and the zeppelin are vias
+	// (#4467), so wherever the player stands the guide opens at Orgrimmar's
+	// flight path and training. Standing by Zankaja in Orgrimmar, the trip is
+	// behind; from Tarren Mill the step's travel line is the trip.
 	const opts = { done: [1507], log: [[1508, []]], saved: FRESH, open: 'tab' };
 	const bat = stepOf('warlock', { t: 'fly', location: 'Undercity' });
 	const zeppelin = stepOf('warlock', 'Zeppelin to Durotar');
 	const orgrimmar = stepOf('warlock', { t: 'getfp', location: 'Orgrimmar' });
-	const [there] = play({ ...opts, at: [1454, 37.2, 59.6], script: `emit({ at = E.GetStepIndex(), bat = E.GetStepView(${bat}).status, zeppelin = E.GetStepView(${zeppelin}).status })` });
-	assert.deepEqual(there, { at: orgrimmar, bat: 'done', zeppelin: 'done' });
-	const [tarren] = play({ ...opts, at: [1424, 56, 20], script: 'emit(E.GetStepIndex())' });
-	assert.equal(tarren, bat, 'far from the work: the trip starts at the bat');
+	assert.ok(guideOf('warlock').steps[bat - 1].via && guideOf('warlock').steps[zeppelin - 1].via, 'the bat and the zeppelin are vias');
+	const script = `emit({ at = E.GetStepIndex(), bat = E.GetStepView(${bat}).status, zeppelin = E.GetStepView(${zeppelin}).status, travel = E.GetStepView(E.GetStepIndex()).travel or false })`;
+	const [there] = play({ ...opts, at: [1454, 37.2, 59.6], script });
+	assert.deepEqual({ ...there, travel: undefined }, { at: orgrimmar, bat: 'done', zeppelin: 'done', travel: undefined });
+	assert.doesNotMatch(String(there.travel), /Undercity|zeppelin/, 'at the work: no trip');
+	// The bat lands at Undercity's flight master, one Polestar doesn't know this Undead has: it may have it, having
+	// been in Tirisfal Glades (Travel.TaxiExplored).
+	const [tarren] = play({ ...opts, at: [1424, 56, 20], explored: [1420], script });
+	assert.equal(tarren.at, orgrimmar, 'far from the work: still Orgrimmar\'s step, never a via');
+	assert.match(String(tarren.travel), /fly to Undercity.*zeppelin to Orgrimmar/, 'far from the work: the way there is the bat and the zeppelin');
 });

@@ -136,7 +136,7 @@ function run(script, { before = '', enabled = true } = {}) {
 	}).emitted;
 }
 
-test('each enabled mob or item-source objective uses the shared target macro with marking off by default', () => {
+test('each enabled mob or item-source objective uses the shared target macro with the default skull mark', () => {
 	const [out] = run(`
 		uistub.setGuide(uistub.elwynn, 3)
 		settle()
@@ -145,16 +145,16 @@ test('each enabled mob or item-source objective uses the shared target macro wit
 		emit({ enabled = Polestar.GetDefault("qol.guideNameTarget"), marking = Polestar.GetDefault("qol.markTarget"),
 			kill = kill and { name = kill.psName, kind = kill.psKind, macro = kill:GetAttribute("macrotext1"), type = kill:GetAttribute("type1") },
 			collect = collect and { name = collect.psName, kind = collect.psKind, macro = collect:GetAttribute("macrotext1") },
-			expected = Polestar.QoL.Buttons.TargetMacro({ "Kobold Vermin" }, 1),
+			expected = Polestar.QoL.Buttons.TargetMacro({ "Kobold Vermin" }, 1, Polestar.QoL.Buttons.MarkLine("mob"), nil, nil, "kill"),
 			header = targetFor(GF.parts.person) ~= nil })`);
 	assert.equal(out.enabled, false);
-	assert.equal(out.marking, false);
+	assert.equal(out.marking, true);
 	assert.equal(out.kill?.name, 'Kobold Vermin');
 	assert.equal(out.kill.kind, 'mob');
 	assert.equal(out.kill.type, 'macro');
 	assert.equal(out.kill.macro, out.expected);
 	assert.doesNotMatch(out.kill.macro, /Young Wolf/);
-	assert.doesNotMatch(out.kill.macro, /\/tm/);
+	assert.match(out.kill.macro, /\n\/tm \[@target,harm,nodead\] !8$/, 'a skull on the mob');
 	assert.equal(out.collect?.name, 'Young Wolf');
 	assert.equal(out.collect.kind, 'mob');
 	assert.match(out.collect.macro, /\/targetexact Young Wolf(?:\n|$)/);
@@ -169,24 +169,30 @@ test('the NPC header follows the focused giver and ordinary guide frames stay un
 		local first = targetFor(GF.parts.person)
 		local before = first and { name = first.psName, macro = first.psMacro, holder = first:GetParent() == NT.holder,
 			root = NT.holder:GetParent() == UIParent, secure = first.secure == true }
+		local beforeMiddle = callCount("AimGoal") + callCount("SetTarget")
+		postClick(first, "MiddleButton", false)
+		local middleAimed = callCount("AimGoal") + callCount("SetTarget") > beforeMiddle
 		uistub.goal(4, 1).status, uistub.goal(4, 2).status = "done", "done"
 		uistub.update()
 		settle()
 		local next = targetFor(GF.parts.person)
 		local ordinary = not F.secure and not GF.parts.person.secure
 		for _, row in ipairs(GF.rows) do ordinary = ordinary and not row.secure end
-		emit({ before = before, next = next and next.psName, ordinary = ordinary })`);
+		emit({ before = before, next = next and next.psName, ordinary = ordinary, middleAimed = middleAimed })`);
 	assert.equal(out.before?.name, 'Marshal McBride');
 	assert.match(out.before.macro, /\/targetexact Marshal McBride(?:\n|$)/);
 	assert.equal(out.before.holder, true);
 	assert.equal(out.before.root, true);
 	assert.equal(out.before.secure, true);
+	assert.equal(out.middleAimed, false, 'middle-click on the heading leaves the arrow alone');
 	assert.equal(out.next, 'Eagan Peltskinner');
 	assert.equal(out.ordinary, true);
 });
 
 test('shared mob and NPC mark settings update overlays and their hovered tooltip', () => {
 	const [out] = run(`
+		-- Starts unmarked: Mark target is on by default.
+		Polestar.Set("qol.markTarget", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		settle()
 		local b = assert(targetFor(rowFor("Kobold Vermin")))
@@ -341,6 +347,8 @@ test('targeting is off by default and ordinary row actions remain available with
 
 test('icon, text, subline and whitespace target the row while checkbox, Skip and next-spot win hit testing', () => {
 	const [out] = run(`
+		-- The plain hint: Mark target (on by default) is not what this tests.
+		Polestar.Set("qol.markTarget", false)
 		local goal = uistub.guides[uistub.elwynn].steps[3].goals[3]
 		goal.optional, goal.spots, goal.note = true, 2, "Stay near the mine entrance."
 		uistub.setGuide(uistub.elwynn, 3)
@@ -418,6 +426,46 @@ test('the real gear-reward link remains above the objective overlay and keeps it
 	assert.equal(out.navigation, 0);
 });
 
+test('an accept goal shows a muted reward line when its quest pick is an upgrade', () => {
+	const [out] = run(`
+		local asked = {}
+		Polestar.Gear = { IsEnabled = function() return true end,
+			GainText = function() return "+12%" end,
+			QuestPick = function(q) asked[#asked + 1] = q; return { entry = { id = 750, pct = 12 }, upgrade = true } end }
+		Polestar.Set("gear.rewards", true)
+		uistub.setGuide(uistub.elwynn, 4)
+		local row = assert(rowFor("Investigate Echo Ridge"))
+		local gear = row.psGearPick
+		emit({ shown = gear and gear:IsShown(), text = gear and gear.Text:GetText(), chevron = gear and gear.Chevron:IsShown(),
+			gain = gear and gear.Gain:IsShown(), item = gear and gear.psEntry and gear.psEntry.id, asked = "," .. table.concat(asked, ",") .. "," })`);
+	assert.equal(out.shown, true);
+	assert.match(out.text, /^Reward: .* \+12% · at turn-in$/);
+	assert.equal(out.chevron, false);
+	assert.equal(out.gain, false);
+	assert.equal(out.item, 750);
+	assert.match(out.asked, /,15,/);
+});
+
+test('an accept goal shows no reward line when the pick is no upgrade, and none with gear advice off', () => {
+	const [out] = run(`
+		local asked = 0
+		Polestar.Gear = { IsEnabled = function() return true end,
+			QuestPick = function() asked = asked + 1; return { entry = { id = 750 }, upgrade = false } end }
+		Polestar.Set("gear.rewards", true)
+		uistub.setGuide(uistub.elwynn, 4)
+		local row = assert(rowFor("Investigate Echo Ridge"))
+		local noUpgrade = not (row.psGearPick and row.psGearPick:IsShown())
+		Polestar.Gear.IsEnabled = function() return false end
+		asked = 0
+		uistub.setGuide(uistub.elwynn, 3)
+		uistub.setGuide(uistub.elwynn, 4)
+		row = assert(rowFor("Investigate Echo Ridge"))
+		emit({ noUpgrade = noUpgrade, offHidden = not (row.psGearPick and row.psGearPick:IsShown()), askedOff = asked })`);
+	assert.equal(out.noUpgrade, true);
+	assert.equal(out.offHidden, true);
+	assert.equal(out.askedOff, 0);
+});
+
 test('objective clicks retain row navigation and the quest right-click menu', () => {
 	const [out] = run(`
 		uistub.setGuide(uistub.elwynn, 3)
@@ -455,6 +503,88 @@ test('objective clicks retain row navigation and the quest right-click menu', ()
 	assert.equal(out.useOnKeyDown, false);
 	assert.equal(out.noRightMacro, true);
 	assert.equal(out.wholeRow, true);
+});
+
+test('a kill of an NPC friendly to the character by its goal\'s mark keeps the plain lookup, also on a press', () => {
+	const [out] = run(`
+		Polestar.Compat.GetPlayerFaction = function() return "Horde" end
+		-- The press reads the target's name (Buttons.CycleIndex).
+		Polestar.Compat.Readable = function(v) return v end
+		local goal = uistub.guides[uistub.elwynn].steps[3].goals[3]
+		goal.subject, goal.npc, goal.quest, goal.npcFaction = "Lazy Peon", 10556, 5441, "H"
+		uistub.setGuide(uistub.elwynn, 3)
+		settle()
+		local button = assert(targetFor(rowFor("Lazy Peon")), "missing mob overlay")
+		stub.qol.target = { name = "Lazy Peon", hostile = false }
+		stub.qol.ran = {}
+		stub.qol.mouseClick(button)
+		emit({ macro = button:GetAttribute("macrotext1"), ran = stub.qol.ran[1] and stub.qol.ran[1][2] or false })`);
+	assert.equal(out.macro, '/cleartarget [nocombat][dead]\n/targetexact Lazy Peon\n/cleartarget [dead]\n/tm [@target,harm,nodead] !8');
+	assert.equal(out.ran, '/targetexact Lazy Peon\n/cleartarget [dead]\n/tm [@target,harm,nodead] !8',
+		'a press on a living Lazy Peon moves on without the retry');
+});
+
+test('a kill overlay of the other side\'s NPC keeps the retry, and the Codex is never asked', () => {
+	const [out] = run(`
+		Polestar.Set("lookup.enabled", true)
+		Polestar.Compat.GetPlayerFaction = function() return "Alliance" end
+		local asked = 0
+		Polestar.Codex = {
+			IsLoaded = function() return false end,
+			Load = function() asked = asked + 1; return false end,
+			Npc = function() asked = asked + 1 end,
+		}
+		local goal = uistub.guides[uistub.elwynn].steps[3].goals[3]
+		goal.subject, goal.npc, goal.quest, goal.npcFaction = "Lazy Peon", 10556, 5441, "H"
+		uistub.setGuide(uistub.elwynn, 3)
+		settle()
+		local button = assert(targetFor(rowFor("Lazy Peon")), "missing mob overlay")
+		emit({ macro = button:GetAttribute("macrotext1"), asked = asked })`);
+	assert.equal(out.macro, '/cleartarget [nocombat][dead]\n/targetexact Lazy Peon\n/targetexact [noharm] Lazy Peon\n/cleartarget [dead][noharm]\n/tm [@target,harm,nodead] !8');
+	assert.equal(out.asked, 0);
+});
+
+test('an objective overlay runs its macro once per mouse click, on the release, at either key-down setting', () => {
+	const [out] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		settle()
+		local button = assert(targetFor(rowFor("Kobold Vermin")), "missing mob overlay")
+		local out = {}
+		for _, cvar in ipairs({ "1", "0" }) do
+			stub.cvars.ActionButtonUseKeyDown = cvar
+			stub.qol.ran = {}
+			stub.qol.mouseClick(button)
+			out[#out + 1] = { ran = stub.qol.ran, expected = button:GetAttribute("macrotext1") }
+		end
+		emit(out)`);
+	for (const [i, row] of out.entries()) {
+		assert.deepEqual(row.ran, [['macro', row.expected]], `setting ${i}: one macro per click`);
+	}
+});
+
+test('an objective overlay answers the left, right and middle buttons (the middle click opens the quest log) and no other: the game ping key can be a mouse button (#4252)', () => {
+	const [out] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		settle()
+		local button = assert(targetFor(rowFor("Kobold Vermin")), "missing mob overlay")
+		local keys = {}
+		for k in pairs(button.clicks) do keys[#keys + 1] = k end
+		table.sort(keys)
+		local posts = 0
+		button:HookScript("PostClick", function() posts = posts + 1 end)
+		local ran = {}
+		for _, mouse in ipairs({ "MiddleButton", "RightButton", "Button4", "Button5" }) do
+			stub.qol.ran = {}
+			posts = 0
+			stub.qol.mouseClick(button, mouse)
+			ran[mouse] = { macros = #stub.qol.ran, posts = posts }
+		end
+		emit({ keys = keys, ran = ran })`);
+	assert.deepEqual(out.keys, ['LeftButtonDown', 'LeftButtonUp', 'MiddleButtonUp', 'RightButtonDown', 'RightButtonUp']);
+	assert.equal(out.ran.MiddleButton.posts, 1, 'the middle release reaches PostClick, so the row can open the quest log');
+	assert.equal(out.ran.RightButton.posts, 2, 'a right click reaches PostClick (press and release)');
+	for (const mouse of ['MiddleButton', 'RightButton', 'Button4', 'Button5']) assert.equal(out.ran[mouse].macros, 0, `${mouse} runs no macro`);
+	for (const mouse of ['Button4', 'Button5']) assert.equal(out.ran[mouse].posts, 0, `${mouse} reaches no hook`);
 });
 
 test('a non-quest objective still toggles completion directly through the overlay', () => {
@@ -635,4 +765,75 @@ test('disabling clickable names leaves normal row actions and prevents overlays 
 	assert.deepEqual(out.aim, ['AimGoal', 3, 3]);
 	assert.ok(out.enabled > 0);
 	assert.equal(out.after, 0);
+});
+
+test('a While you\'re here row targets its NPC or mob, then points the arrow there; right-click still dismisses it', () => {
+	const [out] = run(`
+		local E, shown, calls = Polestar.Engine, {}, {}
+		E.GetWhileHereList = function() return shown end
+		E.AlongGoal = function() return nil end
+		E.AimWhileHere = function(i) calls[#calls + 1] = { "aim", i } end
+		E.DismissWhileHere = function(i) calls[#calls + 1] = { "dismiss", i } end
+		uistub.setGuide(uistub.elwynn, 3)
+		shown = { { t = "accept", npcName = "Demar Brant", quest = 9, step = 30, index = 2, status = "active", here = "take", hereText = "Take a quest" } }
+		Polestar.Fire("WHILE_HERE_CHANGED")
+		settle()
+		local row = GF.here.Rows[1]
+		local npc = targetFor(row)
+		local first = npc and { name = npc.psName, kind = npc.psKind, macro = npc:GetAttribute("macrotext1") }
+		postClick(npc, "LeftButton", false)
+		postClick(npc, "RightButton", false)
+		-- The same row, now a mob's: the overlay follows what it says.
+		shown = { { t = "kill", subject = "Roosting Duskbat", step = 31, index = 1, status = "active", hereText = "Kill" } }
+		Polestar.Fire("WHILE_HERE_CHANGED")
+		settle()
+		local mob = targetFor(row)
+		local seen = mob and { name = mob.psName, kind = mob.psKind }
+		local close = mob ~= nil and row.Close:GetFrameLevel() > mob:GetFrameLevel()
+		-- A middle-click still shows the quest in the quest log.
+		local shownQuest
+		Polestar.QuestRowClick = function(q, button)
+			if button == "MiddleButton" then shownQuest = q; return true end
+			return false
+		end
+		shown[1].quest = 12
+		postClick(mob, "MiddleButton", false)
+		-- A row the window clips (kept on the screen, or past the height cap: the body's area) gets no overlay.
+		local area = GF.parts.view
+		local bottom = row:GetBottom()
+		area.GetBottom = function() return bottom + 1 end
+		NT.Refresh()
+		emit({ first = first, calls = calls, mob = seen, close = close, middle = shownQuest, clipped = targetFor(row) ~= nil })`);
+	assert.equal(out.first?.name, 'Demar Brant');
+	assert.equal(out.first.kind, 'npc');
+	assert.match(out.first.macro, /\/targetexact Demar Brant(?:\n|$)/);
+	assert.match(out.first.macro, /\n\/tm \[@target,exists,nodead,nocombat\]\[@target,noharm,nodead\] !1$/, 'a star on the NPC');
+	assert.deepEqual(out.calls[0], ['aim', 1]);
+	assert.equal(out.calls.length, 2);
+	assert.deepEqual(out.calls[1], ['dismiss', 1]);
+	assert.deepEqual(out.mob, { name: 'Roosting Duskbat', kind: 'mob' });
+	assert.equal(out.close, true, 'the close button stays above the overlay');
+	assert.equal(out.middle, 12, 'a middle-click reaches the row');
+	assert.equal(out.clipped, false, 'no overlay over a clipped row');
+});
+
+test('a While you\'re here row refreshes its secure target when the panel keeps its height', () => {
+	const [out] = run(`
+		local E = Polestar.Engine
+		local shown = { { t = "kill", subject = "Wolf", step = 30, index = 2, status = "active", hereText = "Kill" } }
+		E.GetWhileHereList = function() return shown end
+		E.AlongGoal = function() return nil end
+		uistub.setGuide(uistub.elwynn, 3)
+		Polestar.Fire("WHILE_HERE_CHANGED")
+		stub.advance(1)
+		local row = GF.here.Rows[1]
+		local height = GF.here:GetHeight()
+		local before = targetFor(row):GetAttribute("macrotext1")
+		shown[1].subject = "Boar"
+		Polestar.Fire("WHILE_HERE_CHANGED")
+		local after = targetFor(row):GetAttribute("macrotext1")
+		emit({ before = before, after = after, sameHeight = height == GF.here:GetHeight() })`);
+	assert.match(out.before, /\/targetexact Wolf(?:\n|$)/);
+	assert.match(out.after, /\/targetexact Boar(?:\n|$)/);
+	assert.equal(out.sameHeight, true);
 });

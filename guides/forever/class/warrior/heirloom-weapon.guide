@@ -8,8 +8,7 @@ levels 10-11
 zone The Barrens
 keywords Defensive Stance, Veteran Uzzek, Path of Defense, Singed Scale, Thun'grim Firegaze, Forged Steel, Thun'grim's Axe, Thun'grim's Mace, Thun'grim's Dagger, Thun'grim's Sword, Speak with Dillinger, Ulag the Cleaver, Deathguard Dillinger, Coleman Farthing, Agamand Heirlooms, Agamand Mills, Heirloom Axe, Heirloom Hammer, Heirloom Dagger, Heirloom Sword, The Skybreaker Bulwark, Seena Skybreaker, Zaal Stormshield, Stormforged Protector, Warrior, class weapon
 reward spell 71 "Defensive Stance"
-reward item 7326 7328 7327 7329
-reward item 7115 7117 7116 7118
+reward item 7326 7328 7327 7329 7115 7117 7116 7118
 reward item 275290
 why Defensive Stance at 10 and a one-hand weapon of your choice: Uzzek's road, Brill's crypt, or the Skybreaker shield.
 
@@ -149,6 +148,7 @@ step Coleman Farthing
 step The Agamand Family Crypt
   when !turnedin 1505
   tip The four Agamand Weapon Racks are inside the Agamand Family Crypt at the north end of Agamand Mills, north of Brill, one rack per room: one in the lowest room, two in the pair of rooms up the stairs, one in the room above those. The axe rack stands in a dark corner. The crypt's undead come in packs of three or more and return quickly; the ones in the top room are not linked. The axe, dagger and mace racks take 15 minutes to refill after someone loots them.
+  level 11
   collect 7567 quest 1821.1                   -- Agamand Family Axe
   collect 7568 quest 1821.2                   -- Agamand Family Dagger
   collect 7569 quest 1821.3                   -- Agamand Family Mace

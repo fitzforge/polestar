@@ -58,6 +58,53 @@ fn cols(sources: &Value, keys: &[&str]) -> Value {
 }
 
 #[test]
+fn guide_lookup_button_opens_lookup_with_search_focus_without_changing_the_guide_1528() {
+	let out = run(r#"
+		local GF = UI.GuideFrame
+		local B = GF.parts.nav.Lookup
+		assert(type(B) == "table", "the guide window has a Lookup button")
+		local function open()
+			B:Click()
+			local result = { shown = lookupShown(), focused = UI.Picker.search:HasFocus(), button = B:IsShown() }
+			PolestarPicker:Hide()
+			return result
+		end
+		local empty = open()
+		uistub.setGuide(uistub.elwynn, 3)
+		local guide, step = Polestar.Engine.GetGuide(), Polestar.Engine.GetStepIndex()
+		local normal = open()
+		Polestar.Set("ui.compact", true)
+		local compact = open()
+		stub.inCombat = true
+		local combat = open()
+		emit({ empty = empty, normal = normal, compact = compact, combat = combat,
+			sameGuide = Polestar.Engine.GetGuide() == guide, sameStep = Polestar.Engine.GetStepIndex() == step })"#);
+	for state in ["empty", "normal", "compact", "combat"] {
+		assert_eq!(out[state], json!({ "shown": true, "focused": true, "button": true }), "{state}");
+	}
+	assert_eq!(out["sameGuide"], true);
+	assert_eq!(out["sameStep"], true);
+}
+
+// #2769 (Liquidor): a search, another section, then Lookup again. The hub empties its box on the way, and the sidebar
+// drew before Lookup took up the empty search: its kinds still counted the old results under an empty box.
+#[test]
+fn a_search_left_for_another_section_is_gone_from_lookup_s_sidebar_when_it_shows_again() {
+	let out = run(r#"
+		Polestar.Lookup.Show("saber")
+		local searched = { navs = navKeys(), all = nav("all").Count:IsShown() }
+		Polestar.UI.Picker.ShowSection("Guides")
+		Polestar.UI.Picker.ShowSection("Lookup")
+		emit({ searched = searched, query = LK.Query(), box = Polestar.UI.Picker.search:GetText(), navs = navKeys(),
+			all = nav("all").Count:IsShown() })"#);
+	assert_eq!(out["searched"]["all"], true, "while searching, Everything counts the results");
+	assert_eq!(out["query"], "");
+	assert_eq!(out["box"], "");
+	assert_eq!(out["all"], false, "an empty box: no result count on Everything");
+	assert_ne!(out["navs"], out["searched"]["navs"], "the kinds are no longer the old search's");
+}
+
+#[test]
 fn show_lookup_opens_the_hub_at_lookup_on_the_query_results_grouped_by_kind_the_first_selected() {
 	let out = run(r#"
 		Polestar.Lookup.Show("saber")
@@ -536,6 +583,46 @@ fn while_the_codex_loads_the_section_says_so_and_searches_again_once_it_has() {
 	assert_eq!(out["empty"], false);
 }
 
+#[test]
+fn items_waiting_for_combat_load_the_codex_when_the_hub_reopens_after_combat_ended_behind_it() {
+	let out = run(r#"
+		local loads = 0
+		stub.inCombat = true
+		lookupstub.loaded, lookupstub.reason = false, "combat"
+		Polestar.Codex.Load = function()
+			loads = loads + 1
+			if stub.inCombat then return false, "combat" end
+			lookupstub.loaded, lookupstub.reason = true, nil
+			Polestar.Fire("CODEX_LOADED")
+			return true
+		end
+		-- Like the real Search, a query that wants the Codex kinds loads the pack first.
+		local query = Polestar.Search.Query
+		Polestar.Search.Query = function(...)
+			if not lookupstub.loaded then Polestar.Codex.Load() end
+			return query(...)
+		end
+		UI.ShowLookup({ query = "fang" })
+		LK.SetKind("item")
+		local waiting = { kind = LK.shown.kind, rows = LK.shown.rows, codex = LK.root.CodexLine:GetText() }
+		local tried = loads
+		PolestarPicker:Hide()
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		local hidden = loads
+		UI.ShowPicker()
+		emit({ waiting = waiting, tried = tried, hidden = hidden, loads = loads, section = Polestar.UI.Picker.Section(),
+			kind = LK.shown.kind, rows = LK.shown.rows, codex = LK.root.CodexLine:GetText(), list = rowTexts(LK.results.Child) })"#);
+	assert_eq!(out["waiting"], json!({ "kind": "item", "rows": 0, "codex": "Codex loads after combat" }), "combat still says so while it lasts");
+	assert_eq!(out["hidden"], out["tried"], "nothing loads while the hub is hidden");
+	assert_eq!(out["section"], "Lookup");
+	assert_eq!(out["kind"], "item");
+	assert!(out["loads"].as_i64().unwrap() > out["tried"].as_i64().unwrap(), "the hub loads the Codex when it comes back");
+	assert_eq!(out["rows"], 1, "the items are listed: {out}");
+	assert_eq!(out["list"], json!(["Sabertooth Fang"]), "and drawn");
+	assert_eq!(out["codex"], "", "the combat line is gone");
+}
+
 // A French client whose names pack lands with results up: the search runs again and the rows take the client's
 // names.
 #[test]
@@ -564,8 +651,236 @@ fn lookup_turned_off_in_options_guides_only_the_section_says_where_to_turn_it_on
 		Polestar.Lookup.Show(nil, "mount", 8631)
 		emit({ idle = idle, none = none, loads = loads })"#);
 	assert_eq!(out["idle"]["title"], "Lookup is turned off");
-	assert!(is_match(text(&out["idle"]["note"]), r"Options > Discovery > Lookup"));
+	assert!(is_match(text(&out["idle"]["note"]), r"Settings > Discovery > Lookup"));
 	assert_eq!(out["idle"]["codex"], "Lookup is off: searching guides only");
-	assert!(is_match(text(&out["none"]), r"Nothing matches .saber.\. Lookup is turned off in Options > Discovery > Lookup"));
+	assert!(is_match(text(&out["none"]), r"Nothing matches .saber.\. Lookup is turned off in Settings > Discovery > Lookup"));
 	assert_eq!(out["loads"], 0);
+}
+
+// #2692: Lookup's "Lookup is off: searching guides only" sits in the hub's tab row. Going to the guide list hides
+// the section's frame (the hub's), not Lookup's own, and the line read only its own frame's state: it stayed on
+// the guide list over its tabs. The hub hiding with Lookup open keeps it for when the hub comes back.
+#[test]
+fn the_codex_line_leaves_the_tab_row_with_the_section_and_comes_back_with_it_2692() {
+	let out = run(r#"
+		stub.cascadeVisibility = true
+		lookupstub.loaded, lookupstub.reason = false, "off"
+		Polestar.Codex.Load = function() return false, "off" end
+		UI.ShowLookup()
+		local line = LK.root.CodexLine
+		local r = { lookup = { line:GetText(), line:IsVisible() } }
+		Polestar.UI.Picker.ShowSection("Guides")
+		r.guides = { tabs = PolestarPicker.TabRow:IsShown(), line = line:IsVisible() }
+		UI.ShowLookup()
+		r.back = line:IsVisible()
+		PolestarPicker:Hide(); PolestarPicker:Show()
+		r.reopened = line:IsVisible()
+		emit(r)"#);
+	assert_eq!(out["lookup"], json!(["Lookup is off: searching guides only", true]));
+	assert_eq!(out["guides"], json!({ "tabs": true, "line": false }), "the guide list's tab row is its own");
+	assert_eq!(out["back"], true, "back in Lookup, the line is back");
+	assert_eq!(out["reopened"], true, "the hub hidden and shown again with Lookup open keeps it");
+}
+
+// #2554: a quest in a chain shows "Step N of M" among its facts and the whole chain under its sources, each quest
+// with its state (a skipped one marked), the follow-up branches after it, and a click opening another quest's page;
+// hovering another quest's row says so. A chain left with only skipped quests says it is finished, not all done.
+#[test]
+fn a_quest_in_a_chain_shows_its_step_each_quest_s_state_and_its_branches_and_a_row_opens_that_quest() {
+	let out = run(r#"
+		lookupstub.chains[38] = {
+			quests = {
+				{ id = 36, title = "Gathering Ingredients", state = "later", why = "Needs level 14", skipped = true },
+				{ id = 37, title = "Fresh Meat", state = "done" },
+				{ id = 38, title = "Westfall Stew", state = "open" },
+				{ id = 4970, title = "Frostsaber Provisions", state = "later", why = "After an earlier quest" },
+			},
+			step = 3, total = 4, skippedCount = 1,
+			branches = { { id = 40, title = "A Fishy Peril", state = "open" }, { id = 41, title = "Furlbrow's Deed", state = "later", why = "Requires level 25" } },
+		}
+		Polestar.Lookup.Show(nil, "quest", 38)
+		local d = LK.detail
+		local chainFact
+		for _, f in ipairs(d.facts) do if f[1] == "Chain" then chainFact = f[2] end end
+		local rows = LK.details.ChainRows
+		local first = { head = LK.details.ChainHead.Count:GetText(), fact = chainFact, chain = d.chain,
+			branches = LK.details.ChainBranches:GetText(), clickHere = rows[3].psQuest or false }
+		stub.RunScript(rows[4], "OnEnter")
+		first.tip = GameTooltip.lines
+		stub.RunScript(rows[4], "OnLeave")
+		rows[4]:Click()
+		first.finished = LK.ChainStepText({ done = true, step = 4, total = 4, skippedCount = 1 })
+		emit({ first = first, sel = LK.Selected(), after = LK.detail.chain or false })"#);
+	let f = &out["first"];
+	assert_eq!(f["fact"], "Step 3 of 4");
+	assert_eq!(f["head"], "Step 3 of 4");
+	assert!(f["tip"].as_array().unwrap().iter().any(|l| text(l) == "Click to open its page."), "{}", f["tip"]);
+	assert_eq!(f["finished"], "Finished, 1 skipped");
+	assert_eq!(
+		cols(&f["chain"]["quests"], &["id", "state", "here"]),
+		json!([[36, "Skipped  \u{b7}  Needs level 14", null], [37, "Done", null], [38, "You can take it now", true], [4970, "After an earlier quest", null],])
+	);
+	assert_eq!(cols(&f["chain"]["branches"], &["id", "state"]), json!([[40, "You can take it now"], [41, "Requires level 25"]]));
+	assert_eq!(f["branches"], "Follow-up quests");
+	assert_eq!(f["clickHere"], false, "the quest's own row opens nothing");
+	assert_eq!(out["sel"], json!({ "kind": "quest", "id": 4970 }), "a row opens that quest's page");
+	assert_eq!(out["after"], false, "a quest standing alone has no chain");
+}
+
+#[test]
+fn follow_up_rows_show_progress_open_the_quest_and_disappear_when_the_selection_changes() {
+	let out = run(r#"
+		lookupstub.chains[38] = {
+			quests = { { id = 38, title = "Westfall Stew", state = "done" } },
+			step = 1, total = 1, done = true, skippedCount = 0,
+			branches = {
+				{ id = 40, title = "A Fishy Peril", state = "open" },
+				{ id = 41, title = "Furlbrow's Deed", state = "later", why = "Requires level 25" },
+				{ id = 42, title = "Already Held", state = "log" },
+				{ id = 43, title = "Already Finished", state = "done" },
+			},
+		}
+		Polestar.Lookup.Show(nil, "quest", 38)
+		local rows = LK.details.ChainRows
+		local first = { head = LK.details.ChainHead.Count:GetText(), chain = LK.detail.chain,
+			heading = LK.details.ChainBranches:GetText(), target = rows[2].psQuest,
+			skipped = LK.ChainStepText({ done = true, total = 2, skippedCount = 1, branches = { { id = 40 } } }) }
+		stub.RunScript(rows[2], "OnEnter")
+		first.tip = GameTooltip.lines
+		stub.RunScript(rows[2], "OnLeave")
+		rows[2]:Click()
+		local hidden = true
+		for _, r in ipairs(rows) do if r:IsShown() then hidden = false end end
+		emit({ first = first, selected = LK.Selected(), hidden = hidden, headingHidden = not LK.details.ChainBranches:IsShown() })"#);
+	let f = &out["first"];
+	assert_eq!(f["head"], "This part finished");
+	assert_eq!(f["skipped"], "This part finished, 1 skipped");
+	assert_eq!(f["heading"], "Follow-up quests");
+	assert_eq!(cols(&f["chain"]["branches"], &["id", "state"]), json!([[40, "You can take it now"], [41, "Requires level 25"], [42, "In your quest log"], [43, "Done"]]));
+	assert_eq!(f["target"], 40);
+	assert!(f["tip"].as_array().unwrap().iter().any(|l| text(l) == "Click to open its page."));
+	assert_eq!(out["selected"], json!({ "kind": "quest", "id": 40 }));
+	assert_eq!(out["hidden"], true, "pooled rows do not leak into another quest's page");
+	assert_eq!(out["headingHidden"], true);
+}
+
+// #3370 (Zack: a level 57 went to Pix Xizzix for In Demand, which the game offers from level 60): a quest's page says
+// which level it requires, in the warning colour, while the character is below it; its level alone read as a quest
+// to take. At that level the line goes.
+#[test]
+fn a_quest_s_page_says_the_level_it_requires_in_the_warning_colour_while_the_character_is_below_it_3370() {
+	let out = run(r#"
+		lookupstub.entity["quest:4970"] = { id = 4970, title = "Frostsaber Provisions", level = 60, minLevel = 60, faction = "A" }
+		uistub.player.level = 57
+		Polestar.Lookup.Show(nil, "quest", 4970)
+		local below = LK.detail.facts
+		local r, g, b = LK.details.Facts[2].Value:GetTextColor()
+		local wr, wg, wb = Polestar.Theme.Color("warning")
+		local warning = r == wr and g == wg and b == wb
+		LK.Select(nil)
+		uistub.player.level = 60
+		Polestar.Lookup.Show(nil, "quest", 4970)
+		emit({ below = below, warning = warning, at = LK.detail.facts })"#);
+	assert_eq!(out["below"], json!([["Level", "60"], ["Requires", "Level 60"], ["Faction", "Alliance"], ["Places", "None known"]]));
+	assert_eq!(out["warning"], true, "the requirement in the warning colour");
+	assert_eq!(out["at"], json!([["Level", "60"], ["Faction", "Alliance"], ["Places", "None known"]]), "at level 60: no line");
+}
+
+// The Nightmare Incursion missions: quests our data keeps that no recording or report has shown on Forever yet. The
+// Codex packs the data's `unseen` as `n`, and the quest's page says "Not seen on Forever yet" in the warning colour,
+// through the real Codex runtime; a quest without the flag has no such line.
+#[test]
+fn a_quest_no_recording_has_shown_says_not_seen_on_forever_yet_on_its_page() {
+	let mut codex = sample_codex();
+	codex["quests"]["176"]["unseen"] = json!(true);
+	let pack = write_codex_pack(&codex, &CodexOpts { ..Default::default() });
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		before: pack.stub_lua.clone(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Lookup/Lookup.xml", "UI/UI.xml"])],
+		script: r#"uistub.install()
+stub.login()
+local LK = Polestar.UI.Lookup
+local function status()
+	for i, f in ipairs(LK.detail.facts) do if f[1] == "Status" then return f[2], i end end
+end
+Polestar.Lookup.Show(nil, "quest", 176)
+local line, i = status()
+local r, g, b = LK.details.Facts[i or 1].Value:GetTextColor()
+local wr, wg, wb = Polestar.Theme.Color("warning")
+local unseen = { line = line or false, warning = r == wr and g == wg and b == wb, flag = Polestar.Codex.Quest(176).unseen or false }
+LK.Select(nil)
+Polestar.Lookup.Show(nil, "quest", 33)
+emit({ unseen = unseen, seen = status() or false, flag = Polestar.Codex.Quest(33).unseen or false })"#
+			.into(),
+		..Default::default()
+	});
+	let out = &out[0];
+	assert_eq!(out["unseen"], json!({ "line": "Not seen on Forever yet", "warning": true, "flag": true }), "{out}");
+	assert_eq!(out["seen"], false, "a quest without the flag has no Status line");
+	assert_eq!(out["flag"], false);
+	drop(pack);
+}
+
+#[test]
+fn an_item_s_icon_in_the_details_shows_the_game_s_tooltip_for_it_other_pages_icons_none() {
+	let out = run(r#"
+		local links = {}
+		GameTooltip.SetHyperlink = function(self, link) links[#links + 1] = link end
+		local well
+		local function hover()
+			GameTooltip.owner = nil
+			stub.RunScript(well, "OnEnter")
+			local r = { mouse = well:IsMouseEnabled(), owner = GameTooltip:GetOwner() == well, link = links[#links] or false }
+			stub.RunScript(well, "OnLeave")
+			links = {}
+			return r
+		end
+		Polestar.Lookup.Show(nil, "item", 4386)
+		well = LK.details.Well
+		local item = hover()
+		Polestar.Lookup.Show(nil, "mount", 8631)
+		local mount = hover()
+		Polestar.Lookup.Show(nil, "npc", 4730)
+		local npc = hover()
+		Polestar.Lookup.Show(nil, "item", 4386)
+		stub.RunScript(well, "OnEnter")
+		links = {}
+		Polestar.Lookup.Show(nil, "mount", 8631)
+		local follows = links[1] or false
+		Polestar.Lookup.Show(nil, "npc", 4730)
+		local leftNpc = GameTooltip:IsShown()
+		Polestar.Lookup.Show(nil, "item", 4386)
+		stub.RunScript(well, "OnEnter")
+		LK.Select(nil)
+		local leftEmpty = GameTooltip:IsShown()
+		emit({ item = item, mount = mount, npc = npc, follows = follows, leftNpc = leftNpc, leftEmpty = leftEmpty })"#);
+	assert_eq!(out["item"], json!({ "mouse": true, "owner": true, "link": "item:4386" }));
+	assert_eq!(out["mount"], json!({ "mouse": true, "owner": true, "link": "item:8631" }));
+	assert_eq!(out["npc"]["mouse"], false, "an NPC's glyph leaves the band to drag the window");
+	assert_eq!(out["npc"]["link"], false);
+	assert_eq!(out["follows"], "item:8631", "a tooltip already up follows the newly opened item");
+	assert_eq!(out["leftNpc"], false, "and goes when the page is no item");
+	assert_eq!(out["leftEmpty"], false, "and when the details empty");
+}
+
+#[test]
+fn a_modified_click_on_an_item_s_icon_in_the_details_hands_its_link_to_the_client_a_plain_or_right_click_does_nothing() {
+	let out = run(r#"
+		local modified, handled = false, {}
+		IsModifiedClick = function() return modified end
+		Polestar.Compat.ItemLink = function(id) return "|Hitem:" .. id .. "|h[x]|h" end
+		HandleModifiedItemClick = function(link) handled[#handled + 1] = link end
+		Polestar.Lookup.Show(nil, "item", 4386)
+		local well = LK.details.Well
+		stub.RunScript(well, "OnMouseUp", "LeftButton")
+		local plain = #handled
+		modified = true
+		stub.RunScript(well, "OnMouseUp", "RightButton")
+		stub.RunScript(well, "OnMouseUp", "LeftButton")
+		Polestar.Lookup.Show(nil, "npc", 4730)
+		stub.RunScript(well, "OnMouseUp", "LeftButton")
+		emit({ plain = plain, handled = handled })"#);
+	assert_eq!(out["plain"], 0, "a plain click is not a modified click");
+	assert_eq!(out["handled"], json!(["|Hitem:4386|h[x]|h"]), "Shift / Ctrl on the item hands its link over; an NPC's glyph none");
 }

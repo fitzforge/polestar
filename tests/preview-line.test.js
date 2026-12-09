@@ -6,7 +6,9 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { svg } = require('../tools/preview/render');
+const { command, tool } = require('./helpers/commands');
+const [renderMod, skipRender] = tool('preview/render.js');
+const { svg } = renderMod || {};
 
 const UI = { id: 1, seq: 0, kind: 'Frame', name: 'UIParent', points: [], w: 1920, h: 1080, shown: true, alpha: 1 };
 const PANEL = { id: 2, seq: 1, kind: 'Frame', parent: 1, points: [{ point: 'TOPLEFT', rel: 1, relPoint: 'TOPLEFT', x: 100, y: -50 }], w: 200, h: 100, shown: true, alpha: 1, scale: 2 };
@@ -19,9 +21,10 @@ function draw(objects) {
 	return { body: out.body, uris, frames: out.layout.frames.map((f) => f.id) };
 }
 
-test('a coloured line is a stroke between its two ends, offsets and thickness in its frame\'s scale', () => {
+test('a coloured line is a stroke between its two ends, offsets and thickness in its frame\'s scale', { skip: skipRender }, () => {
+	// A line's alpha is its vertex colour's (one value in the client; the stub's SetAlpha writes both).
 	const { body, frames } = draw([UI, PANEL, line(3, {
-		color: [1, 0, 0, 1], vertexColor: [1, 0.5, 1, 1], alpha: 0.5,
+		color: [1, 0, 0, 1], vertexColor: [1, 0.5, 1, 0.5], alpha: 0.5,
 		line: { from: { point: 'TOPLEFT', rel: 2, x: 10, y: -20 }, to: { point: 'TOPLEFT', rel: 2, x: 60, y: -20 }, thickness: 3 },
 	})]);
 	// The panel (scale 2, so its own offset doubles too) sits at (200, 100): (10, -20) is (220, 140), (60, -20) is (320, 140).
@@ -29,7 +32,7 @@ test('a coloured line is a stroke between its two ends, offsets and thickness in
 	assert.deepEqual(frames, [1, 2], 'the line is drawn with its frame, not as one');
 });
 
-test('a textured line stretches its texture along it, turned to its direction; a line without both ends draws nothing', () => {
+test('a textured line stretches its texture along it, turned to its direction; a line without both ends draws nothing', { skip: skipRender }, () => {
 	const { body, uris } = draw([UI, PANEL, line(3, {
 		texture: 'Interface\\AddOns\\Polestar\\Media\\Nav\\pin-fill', vertexColor: [0, 1, 0, 1],
 		line: { from: { point: 'TOPLEFT', rel: 2, x: 0, y: 0 }, to: { point: 'TOPLEFT', rel: 2, x: 0, y: -10 }, thickness: 2 },

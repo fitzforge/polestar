@@ -59,14 +59,20 @@ const CASES: &[Case] = &[
 	goal("abandon-title", "abandon needs title", r"quest 999999 is not in data", r#"{ t = "abandon", quest = 999999 }"#),
 	goal("destroy-item", "destroy needs item", r"`destroy` needs an item id", r#"{ t = "destroy", itemName = "Hearthstone" }"#),
 	goal("destroy-itemname", "destroy needs itemName", r"item 999999 is not in data", r#"{ t = "destroy", item = 999999 }"#),
+	goal("deposit-item", "deposit needs item", r"`deposit` needs an item id", r#"{ t = "deposit", itemName = "Linen Cloth" }"#),
+	goal("deposit-itemname", "deposit needs itemName", r"item 999999 is not in data", r#"{ t = "deposit", item = 999999 }"#),
+	goal("equip-item", "equip needs item", r"`equip` needs an item id", r#"{ t = "equip", itemName = "Fishing Pole" }"#),
+	goal("equip-itemname", "equip needs itemName", r"item 999999 is not in data", r#"{ t = "equip", item = 999999 }"#),
 	goal("complete-quest", "complete needs quest", r"`complete` needs a quest id", r#"{ t = "complete", title = "A Threat Within" }"#),
 	goal("complete-title", "complete needs title", r"quest 999999 is not in data", r#"{ t = "complete", quest = 999999 }"#),
 	goal("kill-target", "kill needs target", r#"`kill` needs an npc id or "Target name""#, r#"{ t = "kill" }"#),
 	goal("collect-item", "collect needs item", r"`collect` needs an item id", r#"{ t = "collect", itemName = "Linen Cloth" }"#),
 	goal("collect-itemname", "collect needs itemName", r"item 999999 is not in data", r#"{ t = "collect", item = 999999 }"#),
-	goal("goto-map", "goto needs map", r"coordinates need a zone", r#"{ t = "goto", x = 50, y = 50 }"#),
-	goal("goto-x", "goto needs x", r#"malformed coordinates ",50""#, r#"{ t = "goto", map = 1429, y = 50 }"#),
-	goal("goto-y", "goto needs y", r#"malformed coordinates "50,""#, r#"{ t = "goto", map = 1429, x = 50 }"#),
+	// A goto with no place at all (no map, x, y nor `nearest` candidates, format 12); one with half a place is
+	// the generic coordinates refusal.
+	goal("goto-map", "goto needs map, x, y", r"coordinates need a zone", r#"{ t = "goto" }"#),
+	goal("goto-x", "coordinates need map, x and y", r#"malformed coordinates ",50""#, r#"{ t = "goto", map = 1429, y = 50 }"#),
+	goal("goto-y", "coordinates need map, x and y", r#"malformed coordinates "50,""#, r#"{ t = "goto", map = 1429, x = 50 }"#),
 	goal("talk-npc", "talk needs npc", r"`talk` needs an npc id", r#"{ t = "talk", npcName = "Marshal McBride" }"#),
 	goal("talk-npcname", "talk needs npcName", r"npc 999999 is not in data", r#"{ t = "talk", npc = 999999 }"#),
 	goal("interact-object", "interact needs object", r"`interact` needs an object id", r#"{ t = "interact", objName = "Kobold Crate" }"#),
@@ -84,6 +90,8 @@ const CASES: &[Case] = &[
 	goal("enter-location", "enter needs location", r#"`enter` needs a "Location""#, r#"{ t = "enter" }"#),
 	goal("buy-item", "buy needs item", r"`buy` needs an item id", r#"{ t = "buy", itemName = "Refreshing Spring Water" }"#),
 	goal("buy-itemname", "buy needs itemName", r"item 999999 is not in data", r#"{ t = "buy", item = 999999 }"#),
+	goal("auction-item", "auction needs item", r"`auction` needs an item id", r#"{ t = "auction", itemName = "Linen Cloth" }"#),
+	goal("auction-itemname", "auction needs itemName", r"item 999999 is not in data", r#"{ t = "auction", item = 999999 }"#),
 	goal("level-level", "level needs level", r#"malformed level """#, r#"{ t = "level" }"#),
 	goal("money-money", "money needs money", r#"malformed amount """#, r#"{ t = "money" }"#),
 	goal("wait-seconds", "wait needs seconds", r#"malformed seconds """#, r#"{ t = "wait" }"#),
@@ -95,6 +103,13 @@ const CASES: &[Case] = &[
 	goal("learn-spellname", "learn needs spellName", r"spell 999999 is not in data", r#"{ t = "learn", spell = 999999 }"#),
 	goal("cast-spell", "cast needs spell", r"`cast` needs a spell id", r#"{ t = "cast", spellName = "Basic Campfire" }"#),
 	goal("cast-spellname", "cast needs spellName", r"spell 999999 is not in data", r#"{ t = "cast", spell = 999999 }"#),
+	goal("buff-spell", "buff needs spell", r"`buff` needs a spell id", r#"{ t = "buff", spellName = "Mark of the Wild" }"#),
+	goal("buff-spellname", "buff needs spellName", r"spell 999999 is not in data", r#"{ t = "buff", spell = 999999 }"#),
+	goal("spec-spell", "spec needs spell", r"`spec` needs a spell id", r#"{ t = "spec", spellName = "Armorsmith", specs = { 9787, 9788 } }"#),
+	goal("spec-spellname", "spec needs spellName", r"spell 999999 is no profession specialisation", r#"{ t = "spec", spell = 9788, specs = { 9787, 9788 } }"#),
+	goal("spec-specs", "spec needs specs", r"spell 100 is no profession specialisation", r#"{ t = "spec", spell = 9788, spellName = "Armorsmith" }"#),
+	goal("way-way", "way needs way", r"`way` needs a key and a label", r#"{ t = "way", text = "Cook what you kill" }"#),
+	goal("way-text", "way needs text", r"`way meat` needs a label", r#"{ t = "way", way = "meat" }"#),
 	goal("craft-spell", "craft needs spell", r"`craft` needs a spell id", r#"{ t = "craft", spellName = "Linen Bandage" }"#),
 	goal("craft-spellname", "craft needs spellName", r"spell 999999 is not in data", r#"{ t = "craft", spell = 999999 }"#),
 	goal("rep-faction", "rep needs faction", r#"unknown faction "Made Up""#, r#"{ t = "rep", factionName = "Made Up", standing = 5 }"#),
@@ -121,7 +136,7 @@ const CASES: &[Case] = &[
 
 // Generic reasons the runtime gives whatever the verb table holds; every other goal-level reason is derived
 // from Guides.VERBS below.
-const GENERIC: [&str; 6] = ["unknown verb fish", "coordinates outside 0-100", "step 1 has no goals", "step 1: bad image", "no steps", OUTSIDE];
+const GENERIC: [&str; 7] = ["unknown verb fish", "coordinates need map, x and y", "coordinates outside 0-100", "step 1 has no goals", "step 1: bad image", "no steps", OUTSIDE];
 
 // Lua: the runtime's verb reasons, derived from Guides.VERBS: for each verb a goal with every required field
 // filled (its own checker picks a number or a string), then that goal without each field in turn; a filled
@@ -136,7 +151,9 @@ end
 local out = {}
 for verb, rules in pairs(G.VERBS) do
 	local filled = { t = verb }
-	for field, check in pairs(rules) do filled[field] = check(1) and 1 or "x" end
+	-- Each field filled with a value its check takes (a number, a string, or a list of numbers: a spec's `specs`), so
+	-- a goal missing one field is refused for that field alone.
+	for field, check in pairs(rules) do filled[field] = check(1) and 1 or check("x") and "x" or { 1, 2 } end
 	local own = reasonOf(filled)
 	if own then out[#out + 1] = own end
 	for field in pairs(rules) do

@@ -5,7 +5,13 @@
 // the harness's kb figures and signed off by hand).
 //
 //   evaluateExpectations(route) -> [{ type, pass: true | false | null (n/a), detail }]
-//   summarize(report) -> { style, routes, ok, blockedShare, medianMs, sweep: { <profile>: { zones, targets, reachable } } }
+//   summarize(report) -> { style, routes, ok, pass, fail, na, blockedShare, medianMs, wallSegments, drawnWalls,
+//     modelWalls, doorCrossings, doorMisses, doorExits, exitMisses (of those, the crossings out of a building),
+//     walkedShare (by yards), unwalkedYards, wallsAtDoors, doorsRecorded, sweep: { <profile>: { zones, targets,
+//     reachable } } }
+//     (pass/fail/na: routes whose expectations all hold / one fails / none fails and one is n/a, a route without
+//     expectations passing when found; the wall and door
+//     sums over the routes found, null unless every route found was measured with --walls)
 //   compare(base, cand) -> { pass, checks: [{ id: 'A1'..'A8', pass: true | false | null, detail }] }
 //
 // Expectations (routes.json `expect`):
@@ -17,10 +23,12 @@
 //   { type: 'faceClearance', face: [x, y, z], gt }  the drawn line passes the face's middle further than gt yd
 // The acceptance corpus (acceptance.json) adds (points and areas world yards once run.js resolveRoutes has them):
 //   { type: 'unreachable' }                         the router finds no walk (the only type that passes when not ok)
-//   { type: 'end', leg, dz? }                       where the walk leaves the graph for the goal: the line's last point
-//     at least 0.5 yd from the route's `to` (the engine appends the goal itself, drawn straight from its last node) lies
-//     within `leg` flat yd of it and, when dz is given, within dz yd of its height (n/a when either height is null);
-//     a line that stops short of the goal is measured from its last point
+//   { type: 'end', leg, dz? }                       where the walk leaves the graph for the goal lies within `leg` flat
+//     yd of the route's `to` and, when dz is given, within dz yd of its height (n/a when either height is null). With
+//     the harness's `goal` (the node the goal stands on: the router draws the goal itself in place of that node, and
+//     straightening can pull the last stretch across many nodes) that is the goal's node, and the line's last segment
+//     must be walkable too (metrics lastLeg: no void yard and no wall as the city gate judges a line on our grid; n/a
+//     without a grid); without it the line's last point at least 0.5 yd from `to`
 //   { type: 'passes', point: [x, y], within }       the line passes within `within` yd of the point
 //   { type: 'avoids', point: [x, y], within }       the line never comes within `within` yd of the point
 //   { type: 'avoids', area: { x: [lo, hi], y: [lo, hi] } }   no 2 yd sample of the line lies inside the box
@@ -42,6 +50,9 @@
 //   A6 sweep: no target reachable in base unreachable in cand
 //   A7 weighted blocked share (by drawn length, routes ok in both) cand <= base
 //   A8 median cold search ms (routes ok in both) cand <= 1.5 x base
+//   A10 drawn segments through a wall (metrics drawnWalls, --walls), summed over the routes ok in both: cand <= base;
+//     each route with more than on the baseline is listed
+//   A11 indoor/outdoor crossings through a wall (metrics doorMisses, --walls), likewise
 
 const { lineLength } = require('./metrics');
 
@@ -120,13 +131,17 @@ function evaluateExpectations(route) {
 			const off = (p) => Math.hypot(p[0] - at[0], p[1] - at[1], typeof p[2] === 'number' && typeof at[2] === 'number' ? p[2] - at[2] : 0);
 			let i = pts.length - 1;
 			while (i > 0 && off(pts[i]) < 0.5) i--;
-			const p = pts[i];
+			const p = r.goal || pts[i];
 			const leg = Math.hypot(p[0] - at[0], p[1] - at[1]);
 			const known = typeof p[2] === 'number' && typeof at[2] === 'number';
 			const dz = known ? p[2] - at[2] : null;
 			const legOk = leg <= e.leg;
-			const pass = !legOk ? false : e.dz === undefined ? true : dz === null ? null : Math.abs(dz) <= e.dz;
-			return { type: e.type, pass, detail: `leaves the graph ${leg.toFixed(1)} yd from the goal (want <= ${e.leg})${e.dz === undefined ? '' : `, ${dz === null ? 'height n/a' : `${dz >= 0 ? '+' : ''}${dz.toFixed(1)} yd off its height`} (want within ${e.dz})`}` };
+			const last = r.goal && m && m.lastLeg ? m.lastLeg : null;
+			const lastOk = !r.goal ? true : !last || last.void === null ? null : last.void === 0 && last.walls === 0;
+			const zOk = e.dz === undefined ? true : dz === null ? null : Math.abs(dz) <= e.dz;
+			const pass = !legOk || zOk === false || lastOk === false ? false : zOk === null || lastOk === null ? null : true;
+			const lastText = !r.goal ? '' : `; last segment ${last ? `${last.yards.toFixed(1)} yd, ${last.void === null ? 'walkable n/a' : `void ${last.void.toFixed(1)} yd, ${last.walls} wall${last.walls === 1 ? '' : 's'}`}` : 'n/a'}`;
+			return { type: e.type, pass, detail: `leaves the graph ${leg.toFixed(1)} yd from the goal (want <= ${e.leg})${e.dz === undefined ? '' : `, ${dz === null ? 'height n/a' : `${dz >= 0 ? '+' : ''}${dz.toFixed(1)} yd off its height`} (want within ${e.dz})`}${lastText}` };
 		}
 		if (e.type === 'chokepoint') {
 			if (!route.chokepoints) return { type: e.type, pass: null, detail: 'no Nav/Chokepoints.lua' };
@@ -210,14 +225,43 @@ function summarize(report) {
 	}
 	const blocked = blockedOf(routes);
 	const ms = median(routes.filter((r) => r.result.ok).map((r) => r.result.ms));
+	// (a route without expectations passes when it is found)
+	const states = routes.map((r) => {
+		const parts = (r.verdicts || evaluateExpectations(r)).map((v) => v.pass);
+		return parts.length ? verdict(parts) : !!r.result.ok;
+	});
+	const found = routes.filter((r) => r.result.ok && r.metrics);
+	const total = (k) => (found.length && found.every((r) => typeof r.metrics[k] === 'number') ? found.reduce((a, r) => a + r.metrics[k], 0) : null);
 	return {
 		style: report.style || 'balanced',
 		routes: routes.length,
 		ok: routes.filter((r) => r.result.ok).length,
+		pass: states.filter((p) => p === true).length,
+		fail: states.filter((p) => p === false).length,
+		na: states.filter((p) => p === null).length,
 		blockedShare: blocked === null ? null : +blocked.toFixed(4),
 		medianMs: ms === null ? null : +ms.toFixed(2),
+		wallSegments: total('wallSegments'),
+		drawnWalls: total('drawnWalls'),
+		modelWalls: total('modelWalls'),
+		doorCrossings: total('doorCrossings'),
+		doorMisses: total('doorMisses'),
+		doorExits: total('doorExits'),
+		exitMisses: total('exitMisses'),
+		walkedShare: walkedShare(found),
+		unwalkedYards: total('unwalkedYards'),
+		wallsAtDoors: total('wallsAtDoors'),
+		doorsRecorded: total('doorsRecorded'),
 		sweep,
 	};
+}
+
+// The share of the found routes' yards on walked ground (metrics walkedShare by each route's drawn yards); null without
+// --walked.
+function walkedShare(found) {
+	if (!found.length || !found.every((r) => typeof r.metrics.walkedShare === 'number')) return null;
+	const yards = found.reduce((a, r) => a + r.metrics.yards, 0);
+	return yards ? +(found.reduce((a, r) => a + r.metrics.walkedShare * r.metrics.yards, 0) / yards).toFixed(3) : null;
 }
 
 function kindCheck(id, cand, kind, label) {
@@ -350,6 +394,21 @@ function compare(base, cand) {
 		const b = median(both.map((r) => baseById.get(r.id).result.ms).filter((x) => typeof x === 'number'));
 		const c = median(both.map((r) => r.result.ms).filter((x) => typeof x === 'number'));
 		checks.push({ id: 'A8', pass: b === null || c === null ? null : c <= 1.5 * b, detail: b === null || c === null ? 'no timings' : `median ${c.toFixed(1)} ms (baseline ${b.toFixed(1)} ms, limit ${(1.5 * b).toFixed(1)})` });
+	}
+	// A10, A11: drawn segments through walls and building entries through walls, on the routes found in both.
+	for (const [id, key, label] of [
+		['A10', 'drawnWalls', 'drawn segments through a wall'],
+		['A11', 'doorMisses', 'building entries through a wall'],
+	]) {
+		const pairs = both.map((r) => [r, baseById.get(r.id)]).filter(([c, b]) => c.metrics && b.metrics && typeof c.metrics[key] === 'number' && typeof b.metrics[key] === 'number');
+		if (!pairs.length) {
+			checks.push({ id, pass: null, detail: `${label}: n/a (not measured on both: nav eval --walls)` });
+			continue;
+		}
+		const c = pairs.reduce((a, [r]) => a + r.metrics[key], 0);
+		const b = pairs.reduce((a, [, x]) => a + x.metrics[key], 0);
+		const worse = pairs.filter(([r, x]) => r.metrics[key] > x.metrics[key]).map(([r, x]) => `${r.id} ${x.metrics[key]} -> ${r.metrics[key]}`);
+		checks.push({ id, pass: c <= b, detail: `${label}: ${c} (baseline ${b}) over ${pairs.length} routes${worse.length ? `; more on ${worse.join(', ')}` : ''}` });
 	}
 	return { pass: !checks.some((c) => c.pass === false), checks };
 }

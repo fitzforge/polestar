@@ -1,7 +1,7 @@
 -- Polestar.Dungeons: a journal page per dungeon and raid:
 -- every quest with where it starts and ends,
 -- its objective, chain and rewards, the bosses in kill order with the quests
--- tied to them, and the entrance. No loot tables. Scope: docs/SUITE.md,
+-- tied to them, their known drops, and the entrance. Scope: docs/SUITE.md,
 -- "Modules"; data and runtime: docs/ARCHITECTURE.md, "Reference data"
 -- (`dungeons.json` and the journal pages).
 --
@@ -13,36 +13,60 @@
 --   Dungeons.Load() -> ok, reason   -- "off" (dungeons.enabled false), Data.Pack's reasons
 --                                     ("missing", "disabled", "combat", ...), "nodata" (pack built without Dungeons)
 --   Dungeons.IsEnabled() ; Dungeons.Meta()
---   Dungeons.List() -> { { key, name, kind, forever, minLevel, maxLevel, players, map, zone, zoneName,
---       entrance = { map, x, y, f } | nil, quests = { A = n, H = n }, bosses = n,
+--   Dungeons.List() -> { { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax,
+--       map, zone, zoneName, entrance = { map, x, y, f, z? } | nil, quests = { A = n, H = n }, bosses = n,
 --       attune = { A = n, H = n } } }   -- level order, no page decoded
---       (name and zoneName in the client's language when it has them; map: the instance's Map id)
---   Dungeons.Get(key) -> { key, name, kind, forever, minLevel, maxLevel, players, map, zone, zoneName, entrance } | nil
---   Dungeons.Entrance(key) -> map, x, y, f | nil
+--       (name and zoneName in the client's language when it has them; map: the instance's Map id;
+--       floor: the level its run in the route starts at, the Codex's (its range's bottom or players'
+--       recorded entries, whichever is higher), minLevel without one; playersMax: the largest wing's
+--       group size where the wings differ, Upper Blackrock Spire's 10)
+--   Dungeons.Get(key) -> { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax, map, zone, zoneName, entrance } | nil
+--   Dungeons.ForMap(mapID) -> key | nil   -- the dungeon or raid whose instance map that is (Compat.GetInstanceMapID)
+--   Dungeons.Entrance(key[, wings]) -> map, x, y, f | nil   -- this character's way in: where the instance has other doors
+--       open to both sides (Blackrock Mountain's), the one nearest the player (Get's and GuideTo's entrance too);
+--       wings (a wing, or a set { [wing] = true }): the door of that wing where its doors carry one (Dire Maul's
+--       East, West and North portals), the nearest of theirs when several; no door of theirs: as without
+--   Dungeons.EntranceFor(key[, wings]) -> entrance { map, x, y, f, z? } | nil   -- the same point, as a table
+--   Dungeons.WingOf(kind, id) -> wing | nil   -- kind "npc" | "object": the wing of its instance it is in (the Codex's)
+--   Dungeons.QuestWings(key, quest) -> { [wing] = true } | nil   -- the wings a page quest is done in: its
+--       objectives' NPCs and objects, the droppers of its items and the page's bosses tied to it, where known
+--   Dungeons.BestAt(key) -> level | nil   -- the level it suits best, inside its range from its floor up:
+--       one under the median level of its encounter bosses, else of all its bosses, else of its quests,
+--       else the range's midpoint (the first that falls inside); nil without a level range
 --   Dungeons.EnemyEntrance(key[, side]) -> text | nil   -- side "A" | "H" (nil: this character's): the
 --       way in lies in the other faction's land (Ruins of Lordaeron outside the Undercity, The Hall of
 --       Thanes in Ironforge, Ragefire Chasm, the Stockade): "Entrance in Horde territory (...)"
+--   Dungeons.EnemyCapital(key, side) -> true | nil   -- side "A" | "H": a city dungeon of the other
+--       faction (Engine.EnemyCityDungeon: The Hall of Thanes, the Stockade, Ragefire Chasm, the Ruins
+--       of Lordaeron), never that side's: the hub's "For your level" leaves it out
 --   Dungeons.Quests(key, faction) -> { quest, ... }   -- faction "A" | "H" | nil (all); level order
 --   Dungeons.Quest(key, id) -> quest | nil           -- page and chain quests
 --       quest = { id, title, level, minLevel, faction, classes, inside, shareable,
---         objectives = { { k = "kill"|"item"|"object"|"event", id, n (count over one), name (English) } },
+--         objectives = { { k = "kill"|"item"|"object"|"talk"|"event", id, n (count over one), name (English) } }
+--           (a talk named by its NPC; one whose text is the quest log's sentence comes as an event, #3426),
 --         start, finish (= { kind, id, name, map, x, y, f, inside }), startItem = { id, name },
 --         chain = { ids }, closedBy = { ids } | nil (taken or done, these close it for good:
 --         the quest a breadcrumb leads to, its exclusive group),
 --         rewards = { items = { { id, name, quality, choice } }, xp, money, rep = { { faction, name, value } } },
 --         bosses = { names } }
+--   Dungeons.QuestFor(quest) -> who, why | nil   -- who a page, chain or attunement quest is for
+--       (#1730: The Orb of Soran'ruk is the Warlocks'): who = { classes, races } (Lookup.QuestFor
+--       on the Codex quest's masks; the page's `classes` when the Codex has no record), nil when
+--       anyone of its side may take it; why = "class" | "race" when this character may not
+--       (Lookup.QuestBlock, the rule the pick-up guide leaves such a quest out by)
 --   Dungeons.ObjectiveText(quest) -> text | nil   -- its objectives in the client's language, one a line
---   Dungeons.Bosses(key) -> { { order, name, npc, level, object, role, encounter, quests = { { id, how, item, itemName } } } }
+--   Dungeons.Bosses(key) -> { { order, name, npc, level, object, role, encounter, loot = { itemID, ... }, quests = { { id, how, item, itemName } } } }
 --       object: a chest boss's object id (npc nil); role: "rare" | "event" | "optional" for the
 --       bosses after the encounters, nil for an encounter (and on pages built before roles);
 --       encounter: its DungeonEncounter id (its name in every language: Names.Encounter)
 --       how: "kill" (an objective), "item" (drops an objective item), "starts" (drops the item
 --       that starts it), "involved" (DungeonJournal names it for the quest)
 --   Dungeons.Open(key|nil)   -- fires SHOW_DUNGEON(key); the hub section listens
---   Dungeons.GuideTo(key) -> ok ; Dungeons.GuideToPoint(point, label[, stop]) -> ok   (Nav)
+--   Dungeons.GuideTo(key) -> ok ; Dungeons.GuideToPoint(point, label[, stop[, warning[, what]]]) -> ok   (a trip, Nav.StartTrip)
 --   Dungeons.ShowOnMap(key) -> ok   -- the world map on the entrance's zone
 --   Dungeons.Find(text) -> key | nil   -- by name (the client's language or English) or key
---   Dungeons.Register(group, a, b)  -- pack files only
+--   Dungeons.Register(group, a, b)  -- pack files only ("meta", "dungeon", and "marks": the dungeon marks
+--       per side, Dungeons/Mark.lua)
 --   Dungeons.Attunements(key, faction) -> { attunement, ... }   -- faction "A" | "H" | nil (all)
 --       attunement = { id, name, kind = "attunement"|"key"|"item", need = "each"|"one", faction,
 --         item = { id, name, quality }, note, level, any, goal = { questIds }, steps = { step, ... },
@@ -58,10 +82,11 @@
 --   Dungeons/Handin.lua. Attunements and keys (AttunementState, AttuneGuide,
 --   Attune): Dungeons/Attune.lua. What the quests are worth in levels
 --   (QuestXP): Dungeons/XP.lua. The dungeon's own picture (Art, its loading
---   screen cropped square): Dungeons/Art.lua.
+--   screen cropped square, on the list cards and the page header): Dungeons/Art.lua.
 -- Settings: dungeons.enabled, dungeons.headsUp (the heads-up when a
 -- dungeon opens up, UI/DungeonToast.lua); per character, the dungeons run in leveling
--- guides (Dungeons.ROUTE, Engine.ChooseDungeon). Command: /polestar dungeons [name].
+-- guides (Engine.ChooseDungeon; their rows, with Dungeons.ROUTE, are the settings'
+-- addon's: Polestar_Options/Dungeons/Options.lua). Command: /polestar dungeons [name].
 
 local ADDON, ns = ...
 local L = ns.L
@@ -71,7 +96,7 @@ ns.Dungeons = Dungeons
 
 local type, pairs, ipairs, pcall, tostring = type, pairs, ipairs, pcall, tostring
 local find, lower, format, gsub = string.find, string.lower, string.format, string.gsub
-local sort = table.sort
+local sort, floor = table.sort, math.floor
 
 ns.RegisterDefaults("dungeons", { enabled = true, headsUp = true }) -- headsUp: UI/DungeonToast.lua
 
@@ -82,6 +107,7 @@ local meta
 local summaries = {} -- key -> summary table
 local sources = {} -- key -> page source (string)
 local openKey, openPage -- the one decoded page
+local bestAt = {} -- key -> level | false (Dungeons.BestAt)
 
 ---------------------------------------------------------------------------
 -- Registration and loading
@@ -93,7 +119,11 @@ function Dungeons.Register(group, a, b)
 	elseif group == "dungeon" then
 		if type(a) == "table" then for k, v in pairs(a) do summaries[k] = v end end
 		if type(b) == "table" then for k, v in pairs(b) do sources[k] = v end end
-		openKey, openPage = nil, nil
+		openKey, openPage, bestAt = nil, nil, {}
+	elseif group == "marks" then
+		-- The dungeon marks per side, as the Codex build wrote them (Dungeons/Mark.lua reads them).
+		if type(a) == "table" then Dungeons.marks = a end
+		if Dungeons.MarksChanged then Dungeons.MarksChanged() end
 	end
 end
 
@@ -219,16 +249,51 @@ end)
 -- The instance's name and its zone's in the client's language (Names: the
 -- names pack's Map.csv name, the client's map name), else the data's English.
 -- The entrance for this character: the Alliance's own way in (`A`, the
--- City of Dalaran) for an Alliance character, else the one way in.
-local function entranceOf(s)
+-- City of Dalaran) for an Alliance character, else the one way in; where the
+-- instance has other doors open to both sides (`doors`: Blackrock Mountain's
+-- Searing Gorge and Burning Steppes doors), the one nearest the player on
+-- their continent (#3348: a player in Burning Steppes was walked through the
+-- mountain to the Searing Gorge door and back in). Elsewhere, the main door.
+-- `wings` (a wing, or a set { [wing] = true }): only the doors of those wings
+-- (a door's `wing`: Dire Maul's portals, #5460: Lethtendris is behind the
+-- East portal, not the North one by the main point), the nearest of them
+-- when several; none of them a door of those wings: every door, as without.
+local function ofWings(d, wings)
+	local w = d.wing
+	return w ~= nil and (w == wings or (type(wings) == "table" and wings[w] == true))
+end
+
+local function entranceOf(s, wings)
 	local e = s.entrance
 	if e and e.A and ns.Compat.GetPlayerFaction() == "Alliance" then return e.A end
-	return e
+	if not (e and type(e.doors) == "table" and e.doors[1]) then return e end
+	local only = wings ~= nil and ofWings(e, wings)
+	if wings ~= nil and not only then
+		for _, d in ipairs(e.doors) do
+			if ofWings(d, wings) then only = true break end
+		end
+	end
+	local C = ns.Compat
+	local pc, px, py = C.GetPlayerWorldPosition()
+	local first, best, bestD = nil, nil, nil
+	local function try(d)
+		if only and not ofWings(d, wings) then return end
+		first = first or d
+		if not pc then return end
+		local c, wx, wy = C.MapToWorld(d.map, d.x, d.y, d.f)
+		if c ~= pc then return end
+		local dd = (wx - px) * (wx - px) + (wy - py) * (wy - py)
+		if not bestD or dd < bestD then best, bestD = d, dd end
+	end
+	try(e)
+	for _, d in ipairs(e.doors) do try(d) end
+	return best or first
 end
 
 -- Instances whose way in lies in one faction's land (Fitz, 2026-11-07): the
--- other faction can do them, but has to get through that land. side: whose
--- land it is; text: what the other faction is told.
+-- other faction has to get through that land. side: whose land it is; text:
+-- what the other faction is told. The city dungeons among them are that
+-- faction's only (Engine.EnemyCityDungeon, Fitz, 2026-11-14).
 local TERRITORY = {
 	["ruins-of-lordaeron"] = { side = "H", text = L["Entrance in Horde territory (outside the Undercity)"] },
 	["the-hall-of-thanes"] = { side = "A", text = L["Entrance in Alliance territory (in Ironforge)"] },
@@ -249,6 +314,12 @@ function Dungeons.EnemyEntrance(key, side)
 	return t.text
 end
 
+function Dungeons.EnemyCapital(key, side)
+	local E = ns.Engine
+	if key and (side == "A" or side == "H") and E and E.EnemyCityDungeon and E.EnemyCityDungeon(key, side) then return true end
+	return nil
+end
+
 local function summary(key, s)
 	local N = ns.Names
 	local localised = N and N.Localised and N.Localised()
@@ -256,7 +327,8 @@ local function summary(key, s)
 	if localised and s.zone then zoneName = ns.Compat.MapName(s.zone) or zoneName end
 	return {
 		key = key, name = (localised and s.map and N.Instance(s.map)) or s.name or key, kind = s.kind or "dungeon", forever = s.forever and true or false,
-		minLevel = s.minLevel, maxLevel = s.maxLevel, players = s.players, map = s.map, zone = s.zone, zoneName = zoneName,
+		minLevel = s.minLevel, maxLevel = s.maxLevel, floor = s.floor or s.minLevel, players = s.players, playersMax = s.playersMax,
+		map = s.map, zone = s.zone, zoneName = zoneName,
 		entrance = entranceOf(s),
 		quests = { A = s.quests and s.quests.A or 0, H = s.quests and s.quests.H or 0 }, bosses = s.bosses or 0,
 		attune = { A = s.attune and s.attune.A or 0, H = s.attune and s.attune.H or 0 },
@@ -282,11 +354,91 @@ function Dungeons.Get(key)
 	return summary(key, s)
 end
 
-function Dungeons.Entrance(key)
+function Dungeons.ForMap(mapID)
+	if type(mapID) ~= "number" or not ready() then return nil end
+	for key, s in pairs(summaries) do
+		if s.map == mapID then return key end
+	end
+	return nil
+end
+
+-- The level a dungeon suits best (a player asked why Uldaman, 35-47, was "for
+-- your level" at 35, where most of it suits ~42). The players' side of the
+-- bosses: one level under their median, which lands where a run fits
+-- (Deadmines 19, Uldaman 43, Zul'Farrak 45, Blackrock Depths 54). A source
+-- counts only when it falls inside the range: the City of Dalaran (28-60)
+-- has one level 63 boss and reads its quests instead. Worked out from the
+-- page source once per dungeon, without decoding names.
+local function median(t)
+	local n = #t
+	if n == 0 then return nil end
+	sort(t)
+	if n % 2 == 1 then return t[(n + 1) / 2] end
+	return (t[n / 2] + t[n / 2 + 1]) / 2
+end
+
+local function pageFacts(key)
+	if key == openKey then return openPage end
+	local src = sources[key]
+	if type(src) ~= "string" then return nil end
+	local fn = loadstring(src, "=Dungeons:" .. tostring(key))
+	if not fn then return nil end
+	setfenv(fn, {})
+	local ok, p = pcall(fn)
+	return ok and type(p) == "table" and p or nil
+end
+
+local function deriveBestAt(key, s)
+	local lo, hi = s.minLevel, s.maxLevel or s.minLevel
+	if type(lo) ~= "number" then return nil end
+	-- From the floor up (the level its run in the route starts at): a dungeon never suits best below it.
+	if type(s.floor) == "number" then lo = math.max(lo, math.ceil(s.floor)) end
+	if hi <= lo then return lo end
+	local p = pageFacts(key)
+	local encounters, bosses, quests = {}, {}, {}
+	for _, b in ipairs(p and p.bosses or {}) do
+		if type(b.level) == "number" then
+			bosses[#bosses + 1] = b.level
+			if not b.role then encounters[#encounters + 1] = b.level end
+		end
+	end
+	for _, q in ipairs(p and p.quests or {}) do
+		if type(q.level) == "number" and q.level > 0 then quests[#quests + 1] = q.level end
+	end
+	local function inside(m, under)
+		if not m then return nil end
+		local v = floor(m + 0.5) - under
+		return v >= lo and v <= hi and v or nil
+	end
+	return inside(median(encounters), 1) or inside(median(bosses), 1) or inside(median(quests), 0) or floor((lo + hi) / 2)
+end
+
+function Dungeons.BestAt(key)
 	local s = key ~= nil and ready() and summaries[key]
-	local e = s and entranceOf(s)
+	if not s then return nil end
+	local v = bestAt[key]
+	if v == nil then
+		v = deriveBestAt(key, s) or false
+		bestAt[key] = v
+	end
+	return v or nil
+end
+
+function Dungeons.EntranceFor(key, wings)
+	local s = key ~= nil and ready() and summaries[key]
+	return s and entranceOf(s, wings) or nil
+end
+
+function Dungeons.Entrance(key, wings)
+	local e = Dungeons.EntranceFor(key, wings)
 	if not e then return nil end
 	return e.map, e.x, e.y, e.f
+end
+
+function Dungeons.WingOf(kind, id)
+	local C = ns.Codex
+	local rec = C and id and (kind == "npc" and C.Npc and C.Npc(id) or kind == "object" and C.Object and C.Object(id)) or nil
+	return rec and rec.wing or nil
 end
 
 function Dungeons.Quests(key, faction)
@@ -306,9 +458,65 @@ function Dungeons.Quest(key, id)
 	return p.chain[id]
 end
 
+local WHO_WHY = { class = true, race = true }
+function Dungeons.QuestFor(q)
+	if type(q) ~= "table" or not q.id then return nil end
+	local Lk, C = ns.Lookup, ns.Codex
+	local rec = C and C.Quest and C.Quest(q.id)
+	local who = rec and Lk and Lk.QuestFor and Lk.QuestFor(rec)
+	if not who and not rec and type(q.classes) == "table" and #q.classes > 0 then who = { classes = q.classes } end
+	if not who then return nil end
+	local p = Lk and Lk.PlayerInfo and Lk.PlayerInfo()
+	local why
+	if rec and p then
+		why = Lk.QuestBlock(rec, p)
+		if not WHO_WHY[why] then why = nil end
+	elseif p and who.classes then
+		why = "class"
+		for _, c in ipairs(who.classes) do if c == p.class then why = nil end end
+	end
+	return who, why
+end
+
 function Dungeons.Bosses(key)
 	local p = page(key)
 	return p and p.bosses or {}
+end
+
+-- The wings of instance `key` page quest q is done in (Dire Maul's East, West, North, #5460): those of its kill and
+-- talk NPCs and objects, of its items' droppers placed in the instance, and of the page's bosses tied to it, where the
+-- Codex knows them; nil when none is known.
+function Dungeons.QuestWings(key, q)
+	local C = ns.Codex
+	if not (C and type(q) == "table") then return nil end
+	local out
+	local function add(kind, id)
+		local rec = id and (kind == "npc" and C.Npc(id) or kind == "object" and C.Object(id)) or nil
+		if rec and rec.wing and rec.instance == key then
+			out = out or {}
+			out[rec.wing] = true
+		end
+	end
+	for _, o in ipairs(q.objectives or {}) do
+		if o.k == "kill" or o.k == "talk" then
+			add("npc", o.id)
+		elseif o.k == "object" then
+			add("object", o.id)
+		elseif o.k == "item" and o.id then
+			local item = C.Item(o.id)
+			for _, src in ipairs(item and item.sources or {}) do
+				if src.type == "drop" then add("npc", src.npc) elseif src.type == "object" then add("object", src.object) end
+			end
+		end
+	end
+	for _, b in ipairs(Dungeons.Bosses(key)) do
+		for _, bq in ipairs(b.quests or {}) do
+			if bq.id == q.id then
+				if b.npc then add("npc", b.npc) else add("object", b.object) end
+			end
+		end
+	end
+	return out
 end
 
 -- A quest's objective line in the client's language, one objective a line,
@@ -323,6 +531,7 @@ local OBJECTIVE = {
 	kill = { L["Kill %s"], L["Kill %d %s"], "npc" },
 	item = { L["Collect %s"], L["Collect %d %s"], "item" },
 	object = { L["Use %s"], nil, "object" },
+	talk = { L["Speak with %s"], nil, "npc" },
 }
 
 -- The quest text tokens a summary keeps: $B a line break (a space here),
@@ -359,7 +568,8 @@ function Dungeons.ObjectiveText(q)
 				summaryDone = true
 				lines[#lines + 1] = fill(text)
 			elseif o.name then
-				lines[#lines + 1] = o.name
+				local count = o.k == "event" and o.n
+				lines[#lines + 1] = type(count) == "number" and count > 1 and format("%s ×%d", o.name, count) or o.name
 			end
 		end
 	end
@@ -395,95 +605,49 @@ end
 
 function Dungeons.Open(key)
 	if not enabled() then
-		ns.Print(L["Dungeons are turned off (Options > Discovery > Dungeons)."])
+		ns.Print(L["Dungeons are turned off (Settings > Discovery > Lookup)."])
 		return false
 	end
 	ns.Fire("SHOW_DUNGEON", key)
 	return true
 end
 
--- `stop`: Nav.SetTarget's stop kind ("dungeon" for an entrance); `warning`:
--- the line the arrow shows under the label (Dungeons.EnemyEntrance).
-function Dungeons.GuideToPoint(point, label, stop, warning)
+-- The arrow to `point`. `stop`: Nav.SetTarget's stop kind; "dungeon" (an
+-- entrance) makes it a trip (Nav.StartTrip, "Back to the guide" on the way)
+-- that ends through the instance's portal (#1686), labelled `what`
+-- ("Dungeon", "Raid"). `warning`: the line the arrow shows under the label
+-- (Dungeons.EnemyEntrance). A point's `z` (an entrance's door floor, where floors stack: the Excavation Site's door
+-- over Thelgen Rock) goes to the arrow, so its walk ends at the door. Any other point (a giver, a turn-in) stays the
+-- arrow's until the step changes, as a point set on the map does.
+function Dungeons.GuideToPoint(point, label, stop, warning, what)
 	local Nav = ns.Nav
 	if not (type(point) == "table" and point.map and point.x and point.y and Nav and Nav.SetTarget) then return false end
-	return Nav.SetTarget(point.map, point.x, point.y, label or point.name, point.f, stop, nil, warning) and true or false
+	local t = Nav.SetTarget(point.map, point.x, point.y, label or point.name, point.f, stop, type(point.z) == "number" and point.z or nil, warning)
+	if not t then return false end
+	if stop == "dungeon" then Nav.StartTrip(t, label or point.name, what or L["Dungeon"], "instance") end
+	return true
 end
 
 function Dungeons.GuideTo(key)
 	local d = Dungeons.Get(key)
 	if not (d and d.entrance) then return false end
-	return Dungeons.GuideToPoint(d.entrance, d.name, "dungeon", Dungeons.EnemyEntrance(key))
+	return Dungeons.GuideToPoint(d.entrance, d.name, "dungeon", Dungeons.EnemyEntrance(key), d.kind == "raid" and L["Raid"] or L["Dungeon"])
 end
 
 -- Through Compat.OpenWorldMap: the client's C_Map opener, never in combat
--- (the global OpenWorldMap taints the map: NAV_QA C3).
+-- (the global OpenWorldMap taints the map: NAV_QA C3). The entrance gets its
+-- own pin there, in focus, until the map closes (Maps.ShowDungeonEntrance,
+-- #2780: the map opened on the zone with nothing to say where the way in is).
 function Dungeons.ShowOnMap(key)
-	local map = Dungeons.Entrance(key)
-	if not map then return false end
-	return ns.Compat.OpenWorldMap(map)
+	local d = Dungeons.Get(key)
+	local e = d and d.entrance
+	if not (e and e.map) then return false end
+	local opened = ns.Compat.OpenWorldMap(e.map)
+	local M = ns.Maps
+	if opened and M and M.ShowDungeonEntrance then M.ShowDungeonEntrance(key, e.map, e.x, e.y, e.f, e.z) end
+	return opened
 end
 
 ns.RegisterCommand("dungeons", function(rest)
 	Dungeons.Open(rest ~= "" and Dungeons.Find(rest) or nil)
 end, L["Dungeon quests, bosses and entrances"])
-
-if ns.RegisterOptions then
-	local ok, err = ns.RegisterOptions({
-		page = L["Discovery"], tab = L["Dungeons"], section = ENCOUNTER_JOURNAL,
-		controls = {
-			{ kind = "toggle", key = "dungeons.enabled", label = L["Dungeons"],
-				help = L["A page per dungeon and raid: every quest with where to get it, its chain and rewards, the bosses and the entrance."] },
-			{ kind = "toggle", key = "dungeons.headsUp", label = L["Tell me when a dungeon opens up"], child = true, disabled = function() return not ns.Get("dungeons.enabled") end,
-				help = L["When a level-up opens a dungeon's quests to this character, a card on the guide window says so, once per dungeon, with a button that picks up its quests in a new tab."] },
-		},
-	})
-	if not ok and geterrorhandler then geterrorhandler()(err) end
-
-	-- The dungeons a leveling guide's `when dungeon` steps can be for, one
-	-- toggle each, all off: the solo route is the default. The Classic
-	-- dungeons of the Codex's instances (data/codex/entrances.json), by
-	-- level, as Map id and English name; the name shows in the client's
-	-- language when it has one (Names.Instance). The choice is per character
-	-- (Engine.ChooseDungeon).
-	local ROUTE = {
-		{ 389, "Ragefire Chasm" }, { 43, "Wailing Caverns" }, { 36, "The Deadmines" }, { 33, "Shadowfang Keep" },
-		{ 48, "Blackfathom Deeps" }, { 34, "The Stockade" }, { 90, "Gnomeregan" }, { 47, "Razorfen Kraul" },
-		{ 189, "Scarlet Monastery" }, { 129, "Razorfen Downs" }, { 70, "Uldaman" }, { 209, "Zul'Farrak" },
-		{ 349, "Maraudon" }, { 109, "Sunken Temple" }, { 230, "Blackrock Depths" }, { 229, "Blackrock Spire" },
-		{ 429, "Dire Maul" }, { 289, "Scholomance" }, { 329, "Stratholme" },
-	}
-	Dungeons.ROUTE = ROUTE
-	local controls = {}
-	for _, d in ipairs(ROUTE) do
-		local map, name = d[1], d[2]
-		controls[#controls + 1] = { kind = "toggle",
-			label = function() return ns.Names and ns.Names.Instance and ns.Names.Instance(map) or name end,
-			help = L["Leveling guides take you through this dungeon where they have steps for it. Off: they keep to the solo route."],
-			get = function() local E = ns.Engine; return E and E.DungeonChosen and E.DungeonChosen(map) or false end,
-			set = function(on) local E = ns.Engine; if E and E.ChooseDungeon then E.ChooseDungeon(map, on) end end }
-	end
-	ok, err = ns.RegisterOptions({ page = L["Discovery"], tab = L["Dungeons"], section = L["Dungeons in leveling guides"], controls = controls })
-	if not ok and geterrorhandler then geterrorhandler()(err) end
-
-	-- The group quests of this character's guides (`when group`), one toggle
-	-- each: on, do it with a group; off, skip it (or not answered yet: the
-	-- guide asks when it gets there). Per character (Engine.AnswerGroup). Read
-	-- at login, once the guides are registered; none: no tab.
-	ns.OnLogin(function()
-		local E = ns.Engine
-		local list = E and E.GroupQuests and E.GroupQuests() or {}
-		if #list == 0 then return end
-		local quests = {}
-		for _, gq in ipairs(list) do
-			local q = gq.quest
-			quests[#quests + 1] = { kind = "toggle",
-				label = function() return ns.Names and ns.Names.Quest and ns.Names.Quest(q) or gq.title or ("#" .. q) end,
-				help = L["Off: the guide skips this group quest and keeps to the solo route. Until you choose, it asks when it gets there."],
-				get = function() return E.GroupAnswer(q) == "do" end,
-				set = function(on) E.AnswerGroup(q, on and "do" or "skip") end }
-		end
-		local done, why = ns.RegisterOptions({ page = L["Discovery"], tab = L["Group quests"], section = L["Group quests in leveling guides"], controls = quests })
-		if not done and geterrorhandler then geterrorhandler()(why) end
-	end)
-end

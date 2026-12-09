@@ -3,9 +3,9 @@
 -- LEAKS = { locale = "ruRU" } set. It
 --   * makes the client answer in "its language": every name the client
 --     itself gives (quest titles, item, map, area, zone, spell, faction,
---     instance, class and race names, a few GlobalStrings) comes back as a
---     placeholder, ⟦q176⟧, that holds no word, so a word left on screen is
---     Polestar's;
+--     instance, class and race names, key names, a few GlobalStrings) comes
+--     back as a placeholder, ⟦q176⟧, that holds no word, so a word left on
+--     screen is Polestar's;
 --   * records every text the addons put up: font strings and buttons
 --     (SetText, SetFormattedText), tooltips, chat, error and popup texts,
 --     Settings panel names and menu entries, each with the scene it showed
@@ -132,6 +132,8 @@ for i, k in ipairs({ "FACTION_STANDING_LABEL1", "FACTION_STANDING_LABEL2", "FACT
 	"TRINKET0SLOT", "BACKSLOT", "MAINHANDSLOT", "SECONDARYHANDSLOT", "RANGEDSLOT", "ENCOUNTER_JOURNAL" }) do
 	_G[k] = P("g", i)
 end
+-- A key's name (Esc, Enter) is the client's own word for it.
+GetBindingText = function(key) if type(key) == "string" and key ~= "" then return P("k", key) end return key end
 
 ---------------------------------------------------------------------------
 -- What the addons put on screen.
@@ -312,12 +314,16 @@ function A.hookPolestar()
 	-- LEAKS.everyStep: every step and goal shows, whatever class, race or
 	-- faction it is for (the guide scenes: one character sees them all).
 	if LEAKS.everyStep and ns.Guides and ns.Guides.Matches then ns.Guides.Matches = function() return true end end
-	-- Guiding Stars' supporters and contributors are people's names, the
-	-- same in every language: placeholders, like the player's own.
+	-- Guiding Stars' supporters, contributors, bug reporters, translators and
+	-- ideas are people's names, the same in every language: placeholders, like
+	-- the player's own. (A translator's language is an interface key: it stays.)
 	local C = ns.Credits
 	if C then
 		for i in ipairs(C.supporters or {}) do C.supporters[i] = P("p", i) end
 		for i, e in ipairs(C.contributors or {}) do e.name = P("p", i) end
+		for i, e in ipairs(C.bugReporters or {}) do e.name = P("p", i) end
+		for i, e in ipairs(C.translators or {}) do e.name = P("p", i) end
+		for i, e in ipairs(C.ideas or {}) do e.name = P("p", i) end
 	end
 	local Names = ns.Names
 	-- A name Names had none for, with the Codex's English when it has one.
@@ -606,6 +612,33 @@ function A.dump()
 		return false
 	end
 
+	-- Credit lines (LEAKS.creditKeys: an interface key that starts with one of
+	-- them): names and licences shown as written, cut out whole, in the
+	-- language and in English.
+	local credits = {}
+	for _, L in pairs(A.L or {}) do
+		for k, v in pairs(L) do
+			if type(k) == "string" then
+				for _, p in ipairs(LEAKS.creditKeys or {}) do
+					if k:sub(1, #p) == p then
+						credits[#credits + 1] = strip(k)
+						if type(v) == "string" and v ~= "" then credits[#credits + 1] = strip(v) end
+					end
+				end
+			end
+		end
+	end
+	local function cutCredits(s)
+		for _, c in ipairs(credits) do
+			local a, b = s:find(c, 1, true)
+			while a do
+				s = s:sub(1, a - 1) .. " " .. s:sub(b + 1)
+				a, b = s:find(c, 1, true)
+			end
+		end
+		return s
+	end
+
 	local out = {}
 	for _, e in ipairs(texts) do
 		local plain = strip(e.text)
@@ -617,7 +650,7 @@ function A.dump()
 			end
 			return flagged
 		end
-		local rest = cutTyped(authorCredits[e.text] and strip(authorCredits[e.text]) or plain)
+		local rest = cutCredits(cutTyped(authorCredits[e.text] and strip(authorCredits[e.text]) or plain))
 		local flagged = flag(rest)
 		if #flagged > 0 then
 			-- Cut the names the client gave that hold a flagged word, the longest first.

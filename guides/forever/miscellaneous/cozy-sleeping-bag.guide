@@ -29,10 +29,60 @@ zone Westfall
 #   the Hillsbrad side of Thoradin's Wall (a fallen cart against the wall, about
 #   87.5,47.7 in Hillsbrad Foothills): Forever's quest data and players'
 #   reports, from the local archive, facts only.
-# - Alliance leave the Barrens for Stonetalon by way of 40.2,24.88 (map 1413,
-#   the same in the Era and live frames), dgc1980's safe spot in #563: the
-#   straight arrow from the report's 42.08,32.49 runs through Honor's Stand
-#   (about 39.4,29.7), a Horde post. The walking maps' path passes there too.
+# - Alliance come into Stonetalon from the north (#1813): the Barrens' way in
+#   runs through Honor's Stand (about 39.4,29.7, map 1413), a Horde post, and
+#   on to the hills it passes Malaka'jin and Sun Rock Retreat. Players'
+#   recordings of Stepping Stones (Alliance): about 40 runs, most entering from
+#   the Barrens (Stonetalon 83.5,97), 7 people dead at Honor's Stand and one in
+#   Sun Rock; the runs by the Talondeep Path (Ashenvale 42.4,71.0 to Stonetalon
+#   81.6,30.1) and off the Stonetalon Peak flight lost nobody there.
+# - Alliance leave the Barrens to the north (#5336): from much of the Barrens the
+#   shortest walk to the Talondeep Path's Ashenvale mouth is through Stonetalon
+#   (the pass at Honor's Stand, then up the tunnel), the way the step above is
+#   there to avoid. On our walking maps, from the Gold Road south of the
+#   Crossroads (50.0,41.9) the road north into Ashenvale and on west to the
+#   tunnel is about 5,160 yards, against about 5,700 through Stonetalon.
+#   Players' recordings: 34 Alliance players crossed from the Barrens into
+#   Ashenvale on the road north (Barrens about 48.5,4.2 to Ashenvale 69.0,86.9);
+#   5 of the 88 Alliance players recorded around the Mor'shan camps died there,
+#   against 21 of the 116 recorded at Honor's Stand. Of those who crossed at
+#   levels 14 to 30, 1 of 21 died on the way up the road, against 15 of the 64
+#   who took the pass at Honor's Stand. The danger on the road is the Mor'shan
+#   Rampart's Barrens Guards (level 40, hostile to Alliance), on the road at
+#   about 47.6-48.4,5.1-6.2; the deaths there were on the road by them. The
+#   walk on our maps passes about 50 yards east of them, and the tip says to
+#   leave the road there. So Alliance still in the Barrens get a goto over that
+#   border first; it drops once they are out of the Barrens.
+# - The way off the dam: players' recordings (2026-11-09 pull). From the
+#   ledge most players drop into the river below the dam (Wetlands); 22
+#   contributors died at its waterfall, about 65.0,77.4 and 66.7,75.1 (map
+#   1437), while those who left it on the west bank (about 67,81 to 61,73)
+#   lived and took the road north over Thandol Span. The Thoradin's Wall
+#   step's two gotos follow the survivors' tracks out of the river (64.4,79.4
+#   then 62.2,76.8); those who died turned back north-east into the river at
+#   the first of them.
+# - Horde bind at Tarren Mill on the way to Loch Modan (#1994): the wall's
+#   fallen cart (Hillsbrad 87.5,47.7) is a short ride south-east of Tarren Mill
+#   (Innkeeper Shay, 62.8,19.0), while the walk back from the dam runs the
+#   length of the Wetlands, over Thandol Span and across Arathi. Bound there,
+#   the arrow's route to the wall takes the Hearthstone (it does so for any
+#   trip over 3 minutes that it shortens by 2).
+# - Horde's way to Westfall (#1982): players' recordings (2026-11-12 pull) of
+#   the Westfall hand-in by Horde coming from Stranglethorn: 20 people followed
+#   Stranglethorn's west coast north (last seen there about 12.5,12.7) into
+#   Westfall's southern shore, 16 took the jungle road north through Duskwood.
+#   From Grom'gol the coast is the shorter walk on our walking maps too (about
+#   2,870 yards against 3,100), and it stays clear of Stranglethorn's level 30+
+#   jungle and of Duskwood, so Horde get a goto on the coast; it drops once
+#   they are in Westfall.
+# - Horde at the dam: players' recordings (2026-11-27). 34 Horde players on
+#   this guide died 75 times to Mountaineers (level 30): at both ends of the
+#   Dun Algaz pass (Wetlands about 55.5,84.5, Loch Modan about 25.3,1 to 6) and
+#   along the top of the Stonewrought Dam (Loch Modan 43.4,11 to 49.4,14.3),
+#   where Mountaineers Haggis, Barn, Morlic and Angst stand. 33 of them were
+#   level 14 to 25. Of the 14 Horde players who came through without dying, 12
+#   were level 27 to 37. So the Horde dam step warns of them and says to come
+#   at 27 or later.
 # Not play-tested on Forever yet.
 
 step The note in Westfall
@@ -55,6 +105,14 @@ step The note in the Barrens
   level 14
   accept 79007
 
+# Only for a Horde player not yet in Westfall (#1982): from Grom'gol the arrow then follows the coast.
+step Along the coast to Westfall
+  only Horde
+  zone Stranglethorn Vale
+  when !zone "Westfall"
+  tip From Grom'gol follow Stranglethorn's west coast north to Westfall, swimming where the beach runs out. It is shorter than the jungle road north and keeps you clear of Stranglethorn's level 30+ beasts and of Duskwood.
+  goto 12.5,12.7 "Stranglethorn's west coast" r 25
+
 step Its twin in Westfall
   only Horde
   zone Westfall
@@ -62,24 +120,78 @@ step Its twin in Westfall
   turnin 79007
   accept 79192 object 424010
 
+# Only for an Alliance player still in the Barrens (#5336): the road north into Ashenvale, so the walk to the
+# Talondeep Path doesn't go through Stonetalon. The step drops once they are out of the Barrens.
+step North into Ashenvale
+  only Alliance
+  zone Ashenvale
+  when zone "The Barrens"
+  tip Follow the Gold Road north out of the Barrens into Ashenvale; the Talondeep Path is a walk west from there. Don't take the pass west into Stonetalon: it runs through Honor's Stand.
+  tip Careful: at the border the road runs through the Mor'shan Rampart, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into Ashenvale there.
+  goto 69.0,86.9 map 1440 "The road into Ashenvale" r 25
+
+# Only for an Alliance player who is not yet in Stonetalon: once there (by the Talondeep Path or the Stonetalon
+# Peak flight) the step drops (#1496, #1813).
+step Stonetalon from the north
+  only Alliance
+  zone Ashenvale
+  when !zone "Stonetalon Mountains"
+  tip The Barrens' way into Stonetalon runs through Honor's Stand, and the road on to the hills passes Malaka'jin and Sun Rock Retreat: all Horde posts. Come in from the north instead. With the Stonetalon Peak flight path, fly there and follow the road south. Otherwise fly to Astranaar and walk south-west to the Talondeep Path, the tunnel from Ashenvale into Stonetalon.
+  goto 42.4,71.0 map 1440 "The Talondeep Path" r 25
+
 step Stonetalon Mountains
   zone Stonetalon Mountains
   tip The next hideout is a small camp in the hills north-west of Sun Rock Retreat, in the middle of the Stonetalon Mountains. Leave the road where a path climbs west into the hills and follow it to the camp; the Pocket Litter lies on a crate beside its tent.
-  goto 40.2,24.88 map 1413 "North of Honor's Stand" r 30 only Alliance -- The road west runs through Honor's Stand, a Horde post; this way goes round it.
   goto 50.9,52.3 "Path into the hills"
   turnin 79192
   accept 79980
 
 step A hundred paces north
-  tip Walk north through the camp and drop carefully down the steep slope to the Mound of Dirt on the ledge below. A missed jump only slides you down: hug the cliff and walk back up.
+  tip From the Pocket Litter walk to the camp's western edge, where the arrow points first, and drop carefully down the steep slope north to the Mound of Dirt on the ledge below. A missed jump only slides you down: hug the cliff and walk back up.
+  goto 39.9,52.2 "The drop to the ledge"
   turnin 79980
   accept 79974
 
+# Horde only, on the way east through Hillsbrad (#1994); not for a player already past it.
+step Tarren Mill on the way
+  only Horde
+  when !bound "Tarren Mill"
+  when !zone "Loch Modan"
+  when !zone "Wetlands"
+  zone Hillsbrad Foothills
+  tip Passing Tarren Mill on the way to Loch Modan? Set your Hearthstone here: after the dam, it brings you back next to Thoradin's Wall instead of the long walk through the Wetlands and Arathi. Skip this step to keep your Hearthstone where it is.
+  sethome "Tarren Mill" npc 2388      -- Innkeeper Shay
+
 step The dam in Loch Modan
+  only Alliance
   zone Loch Modan
   tip The figurine is on a ledge just below the top of the Stonewrought Dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge.
   turnin 79974
   accept 79975
+
+step The dam in Loch Modan
+  only Horde
+  zone Loch Modan
+  tip Careful: Mountaineers (level 30) guard both ends of the Dun Algaz pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge.
+  turnin 79974
+  accept 79975
+
+# Bound at Tarren Mill with the Hearthstone ready, the player hearths straight off the dam's ledge (the next step's
+# arrow takes the Hearthstone): no walk out of the river (#4602). Two copies, since `when` has no "or".
+step Out of the river
+  zone Wetlands
+  when !bound "Tarren Mill"
+  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over Thandol Span into Arathi.
+  goto 64.4,79.4 map 1437 "West bank, before the waterfall" r 12
+  goto 62.2,76.8 map 1437 "West bank" r 15
+
+step Out of the river
+  zone Wetlands
+  when bound "Tarren Mill"
+  when cooldown item 6948
+  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over Thandol Span into Arathi, or hearth to Tarren Mill once it is.
+  goto 64.4,79.4 map 1437 "West bank, before the waterfall" r 12
+  goto 62.2,76.8 map 1437 "West bank" r 15
 
 step Thoradin's Wall
   zone Hillsbrad Foothills

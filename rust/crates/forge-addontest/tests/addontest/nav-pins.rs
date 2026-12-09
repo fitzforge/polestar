@@ -62,6 +62,82 @@ fn zone_only_layers_hide_on_continent_and_world_maps_return_in_narrower_views_an
 	assert_eq!(out, json!({ "world": [2, 1, 1, 2, 1, 2], "minimap": 1 }));
 }
 
+// A dense layer (rares, treasures, a target's spawn spots: many pins) is a zone-and-narrower layer on the world map
+// and as present as any on the minimap; the target, the route and the layers that are not dense stay on a continent,
+// the world and the cosmos, and a dense pin's area goes with its pin. A view whose type the client does not say
+// (9005) shows the dense layer rather than lose it for no reason.
+#[test]
+fn dense_layers_show_on_zone_maps_and_the_minimap_never_on_a_continent_the_world_or_the_cosmos() {
+	let out = run(r#"
+		local kinds={ [9000]=3, [9002]=2, [9003]=1, [9004]=5, [9006]=0 }
+		for _,map in ipairs({9002,9003,9004,9005,9006}) do nav.maps[map]=nav.maps[9000] end
+		C_Map.GetMapInfo=function(map) return kinds[map] and {mapType=kinds[map]} end
+		Pins.SetLayer("rares.rare", {at(0,0), at(40,0,{area=40})}, {dense=true})
+		Pins.SetLayer("nav.target", {at(0,50)})
+		Pins.SetLayer("nav.route", {at(0,100)}, {minimap=false})
+		local seen={}
+		for _,map in ipairs({9000,9002,9003,9006,9004,9005,9000}) do
+			nav.showWorldMap(map)
+			local names={}
+			for _,f in ipairs(nav.pins()) do names[#names+1]=f.data.layer.name end
+			table.sort(names)
+			seen[#seen+1]={map,table.concat(names," "),#nav.pins("areas")}
+		end
+		emit({world=seen,minimap=frames("rares.rare")})
+	"#);
+	let zone = "nav.route nav.target rares.rare rares.rare";
+	let wide = "nav.route nav.target";
+	assert_eq!(out, json!({ "world": [[9000, zone, 1], [9002, wide, 0], [9003, wide, 0], [9006, wide, 0], [9004, zone, 1], [9005, zone, 1], [9000, zone, 1]], "minimap": 2 }));
+}
+
+// #2973: on a continent's map the quest layers' pins (summary layers) are one pin per zone, its badge their count and
+// its tooltip each layer's; a cave's pins count for its zone, areas wait for the zone's map, a layer without a
+// summary keeps its pins, and a click opens the zone's map. On the zone's map every pin is back.
+#[test]
+fn summary_layers_show_one_pin_per_zone_on_a_continent_map_and_every_pin_on_the_zone_map_2973() {
+	let out = run(r#"
+		nav.maps[9010]={ c=0, top=3000, bottom=-3000, left=3000, right=-3000, name="Mainland" }
+		nav.maps[9003]={ c=0, top=1000, bottom=-1000, left=-1000, right=-3000, name="Eastvale" }
+		nav.maps[9004]={ c=0, top=200, bottom=-200, left=200, right=-200, name="Cave" }
+		local info={ [9010]={mapType=2,name="Mainland"}, [9000]={mapType=3,parentMapID=9010,name="Testshire"},
+			[9003]={mapType=3,parentMapID=9010,name="Eastvale"}, [9004]={mapType=4,parentMapID=9000,name="Cave"} }
+		C_Map.GetMapInfo=function(map) return info[map] end
+		local opened
+		WorldMapFrame.SetMapID=function(_, map) opened=map end
+		Pins.SetLayer("quests.turnin", { at(100,100,{icon="map:quest-turnin"}), at(-100,100,{icon="map:quest-turnin"}),
+			{map=9004,x=50,y=50,icon="map:quest-turnin"} }, {summary="Hand-ins", minimap=false})
+		Pins.SetLayer("quests.objectives", { at(300,300,{icon="map:kill",area=40}), at(300,-300,{icon="map:kill"}),
+			at(-300,0,{icon="map:loot"}), {map=9003,x=50,y=50,icon="map:kill"} }, {summary="Objectives", minimap=false})
+		Pins.SetLayer("guide", {at(0,50)}, {minimap=false})
+		nav.showWorldMap(9010)
+		local r={ continent={}, areas=#nav.pins("areas") }
+		local home
+		for _,f in ipairs(nav.pins()) do
+			local p=f.data.pin
+			r.continent[#r.continent+1]=(f.data.layer.name).."|"..tostring(p.zone or "-").."|"..tostring(p.badge or "-")
+			if p.zone==9000 then home=p end
+		end
+		table.sort(r.continent)
+		local lines={}
+		home.tooltip({SetText=function(_,s) lines[#lines+1]=s end, AddLine=function(_,s) lines[#lines+1]=s end})
+		r.lines=lines
+		r.stack=#(home.stack or {})
+		home.onClick("LeftButton")
+		r.opened=opened
+		nav.showWorldMap(9000)
+		r.zone=#nav.pins()
+		r.zoneAreas=#nav.pins("areas")
+		emit(r)
+	"#);
+	assert_eq!(out["continent"], json!(["guide|-|-", "summary|9000|6", "summary|9003|1"]));
+	assert_eq!(out["areas"], 0, "areas wait for the zone's map");
+	assert_eq!(out["lines"], json!(["Testshire", "Hand-ins: 3", "Objectives: 3", "Click to open the zone's map"]));
+	assert_eq!(out["stack"], 2, "one glyph per layer");
+	assert_eq!(out["opened"], 9000);
+	assert_eq!(out["zone"], 7, "every pin on the zone's map");
+	assert_eq!(out["zoneAreas"], 1);
+}
+
 #[test]
 fn a_500_pin_layer_costs_nothing_per_frame_while_the_player_stands_still() {
 	let out = run(r#"
@@ -291,6 +367,47 @@ fn a_pin_s_area_draws_a_disc_of_its_radius_in_yards_under_the_world_map_pins() {
 	assert_eq!(out["cleared"], 0);
 }
 
+// The objective areas of held quests (Quests/Tracker.lua) are no frames the mouse reads: a left click released within
+// a few pixels of its press, on the map and on no pin or button, goes to the pin of the disc or hull under it.
+#[test]
+fn a_left_click_on_an_area_or_a_hull_whose_pin_has_a_click_is_that_pin_s_click_a_drag_and_the_right_button_are_not() {
+	let out = run(r#"
+		WorldMapFrame.Child:SetSize(1000, 1000)
+		local clicks = {}
+		local function named(name) return function(button, owner) clicks[#clicks + 1] = name .. ":" .. tostring(button) .. ":" .. tostring(owner) end end
+		local function yards(wx, wy) local _, x, y = nav.mapPoint(wx, wy); return x, y end
+		local dx, dy = yards(400, -400)
+		Pins.SetLayer("quests.objectives", {
+			{ map = 9000, x = 30, y = 30, area = 60, areaOnly = true, onClick = named("disc") },
+			{ map = 9000, x = dx, y = dy, area = 1, areaOnly = true, hull = { 360, -360, 440, -360, 440, -440, 360, -440 }, onClick = named("hull") },
+			{ map = 9000, x = 80, y = 80, area = 60, areaOnly = true },
+		})
+		nav.showWorldMap(9000)
+		WorldMapFrame.ScrollContainer.IsMouseOver = function() return true end
+		local c = WorldMapFrame.Child
+		local l, t, s = c:GetLeft() or 0, c:GetTop() or 0, c:GetEffectiveScale() or 1
+		local function at(px, py, up)
+			stub.cursor = { (l + px / 100 * 1000) * s, (t - py / 100 * 1000) * s }
+			stub.fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+			if up then stub.cursor = { stub.cursor[1] + up, stub.cursor[2] } end
+			stub.fire("GLOBAL_MOUSE_UP", "LeftButton")
+		end
+		at(30, 30)                      -- the disc's centre
+		at(31, 30)                      -- inside the disc
+		at(36, 30)                      -- outside it
+		at(dx, dy)                      -- the hull's centre
+		at(dx + 6, dy)                  -- beyond its edge
+		at(80, 80)                      -- an area with no click
+		at(30, 30, 10)                  -- a drag
+		local drag = #clicks
+		stub.fire("GLOBAL_MOUSE_DOWN", "RightButton"); stub.fire("GLOBAL_MOUSE_UP", "RightButton")
+		emit({ clicks = clicks, drag = drag, after = #clicks })"#);
+	let clicks: Vec<String> = out["clicks"].as_array().unwrap_or(&vec![]).iter().map(|c| c.as_str().unwrap().to_string()).collect();
+	assert_eq!(clicks, vec!["disc:LeftButton:nil", "disc:LeftButton:nil", "hull:LeftButton:nil"], "{out}");
+	assert_eq!(out["drag"], 3, "a drag is the map's panning");
+	assert_eq!(out["after"], 3, "so is the right button");
+}
+
 #[test]
 fn a_layer_with_minimapareas_draws_its_areas_on_the_minimap_too_cut_at_the_rim_areaonly_pins_draw_no_pin() {
 	let out = run(r#"
@@ -508,6 +625,79 @@ fn world_map_redraws_hand_every_pin_frame_back_the_pin_it_showed_and_no_hull_fra
 	assert_eq!(out["shown"], 36, "12 pins, 12 hulls, 12 discs");
 	assert_eq!(out["moved"], 0, "every frame draws the pin it drew before");
 	assert_eq!(out["spare"], 0, "every hull frame holds exactly the pieces of its own hull");
+}
+
+// Issue #1622: with Options > Map > Quest markers > World map objectives on (worst with its spots drawn as areas),
+// scrolling OpenMap's map dropped to 10 fps. The world map laid out and held the hulls of the whole viewed map (on
+// OpenMap's map often a whole continent) however little of it the view showed, and laid every one out again at
+// each step of a zoom. Now only the hulls around the view are drawn, and they follow a zoom or a pan.
+#[test]
+fn world_map_hulls_are_drawn_only_around_what_the_view_shows_and_follow_a_zoom_or_a_pan() {
+	let out = run(r#"
+		WorldMapFrame.Child:SetSize(1000, 1000)
+		local sc = WorldMapFrame.ScrollContainer
+		local function view(x0, y0, x1, y1)                             -- the scroll frame over canvas percent x0..x1, y0..y1
+			sc.x, sc.width = x0 * 10, (x1 - x0) * 10
+			sc.height = (y1 - y0) * 10
+			sc.y = 1000 - y1 * 10
+		end
+		local offsets = 0
+		local orig = stub.Methods.SetVertexOffset
+		stub.Methods.SetVertexOffset = function(...) offsets = offsets + 1; return orig(...) end
+		local pins = {}
+		for k = 0, 399 do                                               -- 20 x 20 hexagons 30 yd across, one every 5% of the map
+			local cx, cy, hull = (math.floor(k / 20) - 9.5) * 100, ((k % 20) - 9.5) * 100, {}
+			for i = 1, 6 do
+				local a = 2 * math.pi * i / 6
+				hull[2 * i - 1], hull[2 * i] = cx + 30 * math.cos(a), cy + 30 * math.sin(a)
+			end
+			pins[#pins + 1] = { c = 0, wx = cx, wy = cy, hull = hull, areaOnly = true }
+		end
+		Pins.SetLayer("objectives", pins)
+		-- hulls reaching into the view (map percent: x from wy, y from wx; 30 yd = 1.5%) that are not drawn
+		local function missing(x0, y0, x1, y1)
+			local drawn, n = {}, 0
+			for _, f in ipairs(nav.pins("hulls")) do drawn[f.data.pin] = true end
+			for _, p in ipairs(pins) do
+				local x, y = (1000 - p.wy) / 20, (1000 - p.wx) / 20
+				if x + 1.5 >= x0 and x - 1.5 <= x1 and y + 1.5 >= y0 and y - 1.5 <= y1 and not drawn[p] then n = n + 1 end
+			end
+			return n
+		end
+		view(0, 0, 100, 100)
+		nav.showWorldMap(9000)
+		local r = { whole = #nav.pins("hulls") }
+		for f = 1, 40 do                                                -- zoom in on the middle: the whole map -> a tenth of it
+			local half = 50 - 45 * f / 40
+			view(50 - half, 50 - half, 50 + half, 50 + half)
+			sc.currentScale = 50 / half
+			stub.runMapFrame(WorldMapFrame, 0)
+		end
+		r.zoomed = { #nav.pins("hulls"), missing(45, 45, 55, 55) }
+		local miss = 0
+		for f = 1, 40 do                                                -- pan east at that zoom
+			local x0 = 45 + 45 * f / 40
+			view(x0, 45, x0 + 10, 55)
+			stub.runMapFrame(WorldMapFrame, 0)
+			miss = miss + missing(x0, 45, x0 + 10, 55)
+		end
+		r.panned = { #nav.pins("hulls"), miss }
+		offsets = 0
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.still = offsets
+		view(0, 0, 100, 100)                                            -- zoomed out again
+		sc.currentScale = 1
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.out = { #nav.pins("hulls"), missing(0, 0, 100, 100) }
+		emit(r)"#);
+	assert_eq!(out["whole"], 400, "the whole map in view: every hull");
+	let held = |v: &Value| num(&v[0]);
+	assert!(held(&out["zoomed"]) <= 36.0, "zoomed in to a tenth: only the hulls around the view ({})", out["zoomed"][0]);
+	assert_eq!(out["zoomed"][1], 0, "none the view shows is missing");
+	assert!(held(&out["panned"]) <= 36.0, "after the pan: still only those around the view ({})", out["panned"][0]);
+	assert_eq!(out["panned"][1], 0, "the hulls follow the pan: none missing on any frame");
+	assert_eq!(out["still"], 0, "a still view lays nothing out");
+	assert_eq!(out["out"], json!([400, 0]), "zoomed out: every hull again");
 }
 
 fn parts(v: &Value) -> Value {
@@ -912,4 +1102,221 @@ fn no_frame_polestar_puts_on_the_world_map_looks_like_a_button_to_the_gamepad_s_
 	assert_eq!(out["looks"], "", "no Button, no OnMouseDown or OnMouseUp script of the addon");
 	assert!(num(&out["scanned"]) >= 6.0, "the pins, area, region, trail and the view's frame were scanned ({})", out["scanned"]);
 	assert_eq!(out["clicks"], json!(["LeftButton", "MiddleButton"]));
+}
+
+#[test]
+fn minimap_pins_move_on_every_rendered_frame_while_the_view_changes_at_a_high_frame_rate() {
+	// The game redraws the minimap every frame; a pin laid out less often lags
+	// the terrain under it and jumps to catch up (jitter at 60+ fps).
+	let out = run(r#"
+		Pins.SetLayer("quests", { at(100, 0) }, { world = false, minimap = true })
+		stub.advance(1)                                  -- settle
+		nav.place(1, 0); stub.advance(0.1)               -- walking wakes the driver
+		local r = { awake = Pins.driver:IsShown() }
+		local draws = Pins.stats.draws
+		for i = 1, 24 do                                 -- 24 frames at 144 fps, a step each
+			nav.place(1 + i * 0.05, 0)
+			stub.RunScript(Pins.driver, "OnUpdate", 1 / 144)
+		end
+		r.draws = Pins.stats.draws - draws
+		draws = Pins.stats.draws
+		for _ = 1, 24 do stub.RunScript(Pins.driver, "OnUpdate", 1 / 144) end -- standing still
+		r.stillDraws = Pins.stats.draws - draws
+		emit(r)"#);
+	assert_eq!(out["awake"], true);
+	assert_eq!(out["draws"], 24, "one layout per rendered frame while moving");
+	assert_eq!(out["stillDraws"], 0, "nothing redrawn while the view holds still");
+}
+
+#[test]
+fn a_minimap_view_watcher_hears_every_moving_frame_with_no_pin_on_the_minimap_and_the_driver_still_sleeps() {
+	let out = run(r#"
+		local calls, last = 0, nil
+		Pins.WatchMinimapView("probe", function(pc, px, py, radius, facing, square)
+			calls = calls + 1
+			last = { pc = pc, px = px, py = py, radius = radius, square = square }
+		end)
+		stub.advance(1)                                  -- settle
+		local r = {}
+		r.asleep = not Pins.driver:IsShown()
+		calls = 0
+		stub.fire("PLAYER_STARTED_MOVING")
+		for i = 1, 24 do nav.place(i * 0.05, 0); stub.advance(1 / 144) end
+		r.moving, r.px = calls, last.px
+		stub.advance(1)
+		calls = 0
+		stub.advance(1)
+		r.still, r.sleeps = calls, not Pins.driver:IsShown()
+		Pins.WatchMinimapView("probe", nil)
+		nav.place(5, 5); stub.advance(0.3)
+		r.after = calls
+		emit(r)"#);
+	assert_eq!(out["asleep"], true, "standing still with only a watcher: the driver sleeps");
+	assert_eq!(out["moving"], 24, "one call per moving frame");
+	assert_eq!(num(&out["px"]), 1.2, "with the position sampled that frame");
+	assert_eq!(out["still"], 0);
+	assert_eq!(out["sleeps"], true);
+	assert_eq!(out["after"], 0, "unwatched: no more calls");
+}
+
+// Count position reads made by Pins, not reads from other navigation handlers in the same frame.
+const READS: &str = r#"
+local reads = 0
+local getPosition = nav.Compat.GetPlayerWorldPosition
+nav.Compat.GetPlayerWorldPosition = function(...)
+	local caller = debug.getinfo(2, "S")
+	if caller and caller.source:find("Nav[/\\]Pins%.lua$") then reads = reads + 1 end
+	return getPosition(...)
+end
+local function round(v) return math.floor(v * 1000 + 0.5) / 1000 + 0 end
+"#;
+
+#[test]
+fn while_the_driver_moves_minimap_pins_every_frame_the_10_hz_watcher_reads_no_position_of_its_own() {
+	let out = run(&(READS.to_string()
+		+ r#"
+		Pins.SetLayer("quests", { at(100, 0) }, { world = false, minimap = true })
+		stub.advance(1)                                  -- settle
+		local r = {}
+		stub.fire("PLAYER_STARTED_MOVING")
+		reads = 0
+		local draws = Pins.stats.draws
+		for i = 1, 60 do nav.place(i * 0.1, 0); stub.advance(1 / 60) end -- 1 s of walking at 60 fps
+		r.reads, r.draws = reads, Pins.stats.draws - draws
+		stub.advance(1)                                  -- stand still: the driver sleeps
+		r.asleep = not Pins.driver:IsShown()
+		reads = 0
+		stub.advance(1)
+		r.stillReads = reads
+		nav.place(20, 0)                                 -- moved with no movement event (a knockback)
+		stub.advance(0.1)
+		r.caught = Pins.driver:IsShown()
+		emit(r)"#));
+	assert_eq!(out["draws"], 60, "a layout every rendered frame while walking");
+	assert_eq!(out["reads"], 60, "one position read per frame: the driver's, none from the watcher");
+	assert_eq!(out["asleep"], true);
+	let still = num(&out["stillReads"]);
+	assert!((9.0..=11.0).contains(&still), "standing still the watcher polls at 10 Hz ({still})");
+	assert_eq!(out["caught"], true, "the watcher still wakes the driver for a move no event announced");
+}
+
+#[test]
+fn a_hidden_minimap_reads_no_position_while_the_player_walks_and_shown_again_its_pins_are_where_the_player_is_at_once() {
+	let out = run(&(READS.to_string()
+		+ r#"
+		stub.cascadeVisibility = true                    -- as in the client: children hear their parent show
+		nav.viewRadius = 200                             -- 140 px minimap: 0.35 px a yard
+		local pins = { at(100, 0) }
+		Pins.SetLayer("quests", pins, { world = false, minimap = true })
+		local watched, lastPx = 0, nil
+		Pins.WatchMinimapView("probe", function(_, px) watched = watched + 1; lastPx = px end)
+		stub.advance(1)                                  -- settle
+		local function place(p)
+			for _, f in ipairs(Pins.GetMinimapFrames("quests")) do
+				if f.pin == p then
+					local _, _, _, x, y = f:GetPoint(1)
+					return { x, y, f:GetNumPoints() }
+				end
+			end
+		end
+		local r = {}
+		Minimap:Hide()
+		stub.fire("PLAYER_STARTED_MOVING")
+		reads, watched = 0, 0
+		local draws = Pins.stats.draws
+		for i = 1, 120 do nav.place(i, 0); stub.advance(1 / 60) end -- 2 s, 120 yd north, minimap hidden
+		r.hidden = { reads, Pins.stats.draws - draws, watched }
+		-- A layer change while hidden draws as before (a ping announced now plays now, unseen).
+		reads, draws = 0, Pins.stats.draws
+		pins[2] = at(150, 0)
+		Pins.SetLayer("quests", pins, { world = false, minimap = true })
+		stub.advance(1 / 60)
+		r.layer = { reads, Pins.stats.draws - draws, frames("quests") }
+		for i = 1, 60 do nav.place(120 + i, 0); stub.advance(1 / 60) end -- on to 180 yd, still hidden
+		reads, draws, watched = 0, Pins.stats.draws, 0
+		Minimap:Show()                                   -- no frame passes
+		r.shown = { reads, Pins.stats.draws - draws, watched, lastPx }
+		local p = place(pins[1])
+		r.at = { round(p[1]), round(p[2]), p[3] }
+		local radius, facing, square = Pins.MinimapView()
+		local x, y = Pins.Project(100 - 180, 0, facing, radius, Minimap:GetWidth() / 2, facing ~= nil, square, nil)
+		r.expected = { round(x), round(y), 1 }
+		emit(r)"#));
+	assert_eq!(out["hidden"], json!([0, 0, 0]), "hidden: no position read, no draw, no view watcher call");
+	assert_eq!(out["layer"], json!([1, 1, 2]), "a layer change while hidden still reads once and draws");
+	assert_eq!(out["shown"], json!([1, 1, 1, 180]), "shown again: one read, one draw and the watchers, in the same frame");
+	assert_eq!(out["at"], out["expected"], "the pin sits where the player now is, on its one anchor");
+}
+
+#[test]
+fn moving_minimap_pins_dots_areas_and_hulls_moves_each_one_s_single_anchor_with_no_clearallpoints_or_show_per_frame() {
+	let out = run(r#"
+		nav.viewRadius = 200                             -- 140 px minimap: 0.35 px a yard
+		local function under(o)
+			local p = o.parent
+			while p do
+				if p == Minimap then return true end
+				p = p.parent
+			end
+			return false
+		end
+		local clears, shows = 0, 0
+		local clear, show = stub.Methods.ClearAllPoints, stub.Methods.Show
+		stub.Methods.ClearAllPoints = function(self, ...) if under(self) then clears = clears + 1 end return clear(self, ...) end
+		stub.Methods.Show = function(self, ...) if under(self) then shows = shows + 1 end return show(self, ...) end
+		local quest = at(100, 0)
+		Pins.SetLayer("quests", { quest, at(-60, 40, { icon = "map:quest" }) }, { world = false, minimap = true })
+		Pins.SetLayer("far", { at(0, 900, { icon = "map:quest" }) }, { world = false, minimap = true, edge = true })
+		Pins.SetLayer("spawns", {
+			at(80, 0, { area = 60, areaOnly = true }),
+			{ c = 0, wx = -40, wy = -40, hull = { -10, -40, -40, -10, -70, -40, -40, -70 }, areaOnly = true },
+		}, { world = false, minimapAreas = true })
+		-- From the player ahead, all in view: walking only shortens it (no dot comes into view).
+		Pins.SetTrail({ { live = true, { c = 0, wx = 50, wy = 0 }, { c = 0, wx = 100, wy = 0 }, { c = 0, wx = 100, wy = 60 } } }, { world = false })
+		stub.advance(1)                                  -- settle
+		stub.fire("PLAYER_STARTED_MOVING")
+		clears, shows, setPoints = 0, 0, 0
+		local draws = Pins.stats.draws
+		for i = 1, 30 do
+			nav.place(i * 0.5, 0)
+			stub.RunScript(Pins.driver, "OnUpdate", 1 / 60)
+		end
+		local r = { draws = Pins.stats.draws - draws, clears = clears, shows = shows, moved = setPoints > 0 }
+		local regions, oneAnchor, hidden = 0, 0, 0
+		local function check(t)
+			regions = regions + 1
+			if t:GetNumPoints() == 1 then oneAnchor = oneAnchor + 1 end
+			if not t:IsShown() then hidden = hidden + 1 end
+		end
+		local clamped = 0
+		for _, name in ipairs({ "quests", "far" }) do
+			for _, f in ipairs(Pins.GetMinimapFrames(name)) do
+				check(f)
+				if f.clamped then
+					clamped = clamped + 1
+					check(f.edge)
+				end
+			end
+		end
+		for _, t in ipairs(Pins.GetTrailFrames("minimap")) do check(t) end
+		for _, t in ipairs(Pins.GetMinimapAreas("spawns")) do check(t) end
+		for _, rec in ipairs(Pins.GetMinimapHulls("spawns")) do check(rec.texs[1]) end
+		r.regions, r.oneAnchor, r.hidden, r.clamped = regions, oneAnchor, hidden, clamped
+		r.dots = #Pins.GetTrailFrames("minimap")
+		for _, f in ipairs(Pins.GetMinimapFrames("quests")) do
+			if f.pin == quest then
+				local _, _, _, x, y = f:GetPoint(1)
+				r.quest = { math.floor(x * 100 + 0.5) / 100 + 0, math.floor(y * 100 + 0.5) / 100 }
+			end
+		end
+		emit(r)"#);
+	assert_eq!(out["draws"], 30, "a layout every frame");
+	assert_eq!(out["moved"], true, "the regions move");
+	assert_eq!(out["clears"], 0, "no ClearAllPoints on the minimap while moving");
+	assert_eq!(out["shows"], 0, "no Show for a pin, dot, area or hull already shown");
+	assert_eq!(out["clamped"], 1, "the far mark sits on the rim with its pointer");
+	assert!(num(&out["dots"]) > 0.0, "trail dots show");
+	assert_eq!(out["oneAnchor"], out["regions"], "each region keeps exactly one anchor");
+	assert_eq!(out["hidden"], 0, "every drawn region is shown");
+	assert_eq!(out["quest"], json!([0, 29.75]), "85 yd north at 0.35 px a yard");
 }
