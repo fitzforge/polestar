@@ -125,8 +125,8 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
    - **By hand:** download `Polestar-<version>.zip` from the
      [newest release](https://github.com/fitzforge/polestar/releases/latest),
      under *Assets* (not "Source code").
-2. **Unzip it into the game's AddOns folder**, so the 25 Polestar folders (`Polestar`, `Polestar_Language`, `Polestar_Options`,
-   `Polestar_FreeMode`, `Polestar_GroundTrail`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
+2. **Unzip it into the game's AddOns folder**, so the 27 Polestar folders (`Polestar`, `Polestar_Language`, `Polestar_Options`,
+   `Polestar_FreeMode`, `Polestar_GroundTrail`, `Polestar_GroupFinder`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
    `Polestar_Nav` with its two walking maps, the item and quest data packs, `Polestar_Arcade`, and one
    `Polestar_<language>` folder per client language such as `Polestar_deDE`) sit directly inside it:
    `World of Warcraft/_classic_beta_/Interface/AddOns/` on the beta client,
