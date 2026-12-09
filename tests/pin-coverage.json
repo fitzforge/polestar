@@ -908,6 +908,10 @@
 		"5556": {
 			"title": "Feature: Optional boss checklist in All Objectives",
 			"why": "NOT-A-FIX: a feature proposal (a boss checklist in the All Objectives tracker) its author asked about before opening a pull request, then closed with no pull request; no change made"
+		},
+		"5795": {
+			"title": "Bug: Guide complete page says \"Your level 23\" -- the correct word here is the contraction: \"You're\"",
+			"why": "NOT-A-FIX: closed by its reporter less than a minute after filing; no change made"
 		}
 	},
 	"records": {

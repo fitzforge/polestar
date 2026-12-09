@@ -20,7 +20,7 @@
 ## Title-zhTW: Polestar 地面軌跡
 ## Notes-zhTW: Polestar 的一部分：地面軌跡，沿你的路線在前方地面上閃爍。開啟時載入。
 ## Author: Polestar; the ground trail by DomGrieco (from his ForeverSparkleTrail)
-## Version: 0.4.4.2
+## Version: 0.4.5
 ## Category: Polestar
 ## Group: Polestar
 ## LoadOnDemand: 1

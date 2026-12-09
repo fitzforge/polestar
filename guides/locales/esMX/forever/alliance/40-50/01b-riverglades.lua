@@ -317,13 +317,13 @@ return {
 	["{item:271653}, from {npc:260565}"] = "{item:271653}, de {npc:260565}",
 	-- {item:271654} Expired Poison · {npc:260560} Krikshank
 	["{item:271654}, from {npc:260560}"] = "{item:271654}, de {npc:260560}",
-	-- {object:628948} WANTED! (no name in this language: may be words) · {npc:260235} Trapclaw
+	-- {object:628948} WANTED! · {npc:260235} Trapclaw
 	["The {object:628948} poster by the inn: {npc:260235}"] = "El cartel de {object:628948} junto a la posada: {npc:260235}",
 
 	-- Step 60: WANTED: Old Rot-Chum
 	-- {npc:257001} Old Rot-Chum
 	["{npc:257001} is an elite (level 42) on the south shore: grouping up is advised."] = "{npc:257001} es un élite (nivel 42) en la costa sur: se recomienda ir en grupo.",
-	-- {object:628948} WANTED! (no name in this language: may be words)
+	-- {object:628948} WANTED!
 	["The {object:628948} poster by the inn"] = "El cartel de {object:628948} junto a la posada",
 
 	-- Step 61: The north pier
