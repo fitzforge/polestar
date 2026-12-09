@@ -296,9 +296,9 @@ return {
 
 	-- Step 64: The missing scholar
 	["The missing scholar"] = "El erudito desaparecido",
-	-- {object:581822} Bloodstained Satchel (no name in this language: may be words) · {area:16638} Valanaar
+	-- {object:581822} Bloodstained Satchel · {area:16638} Valanaar
 	["The {object:581822} lies by the path west of {area:16638}."] = "{object:581822} está junto al sendero al oeste de {area:16638}.",
-	-- {object:581822} Bloodstained Satchel (no name in this language: may be words)
+	-- {object:581822} Bloodstained Satchel
 	["The {object:581822}"] = "La {object:581822}",
 
 	-- Step 65: Gustberry Lowlands
@@ -511,7 +511,7 @@ return {
 	["{npc:259084}, inside"] = "{npc:259084}, adentro",
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {npc:5504} Sheldras Moontree · {zone:1453} Stormwind
 	["{npc:270459}, beside {npc:259084}: for {npc:5504} in {zone:1453}"] = "{npc:270459}, junto a {npc:259084}: para {npc:5504} en {zone:1453}",
-	-- {object:631299} Skyborne Portal to Stormwind (no name in this language: may be words)
+	-- {object:631299} Skyborne Portal to Stormwind
 	["{object:631299}, inside"] = "{object:631299}, adentro",
 
 	-- Step 108: Stormwind flight master
