@@ -78,8 +78,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local here = GF.here
 		local hb = here.Body
 		local top = 3 + 6
-		-- Super compact (UI/GuideFramePill.lua's bar or the slim one): plain text by the goal, always shown, no
-		-- panel and no pill: a dim heading by a ring where the glyphs stand, then the rows.
+		-- Super compact (UI/GuideFramePill.lua's bar or the slim one): plain text by the goal, no panel and no
+		-- pill: a dim heading by a ring where the glyphs stand, then the rows, which a click on the heading folds
+		-- away and brings back (here.psFolded, for the session).
 		local plain = GF.Minimal()
 		if here.psPlain ~= plain then
 			here.psPlain = plain
@@ -95,7 +96,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		here.Label:ClearAllPoints()
 		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", plain and TEXT_X or PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
+		local fold = here.Fold
+		fold:SetShown(plain)
+		fold:SetHeight(y)
+		local folded = plain and here.psFolded or false
+		fold.Icon:SetTexture(Theme.Media(folded and "chevron-down" or "chevron-up"))
 		for _, r in ipairs(here.Rows) do
+			if r.psView or r.psOff then r:SetShown(not folded) end
 			if r:IsShown() then
 				local closeW = r.Close:GetWidth()
 				local right = PAD - 4 + closeW + 4 + floor(r.Dist:GetStringWidth() + 1) + 8
@@ -421,7 +428,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(here.Panel, GF.PaintHerePanel)
 		here.Label = T(hb, "small", "accent")
 		here.Label:SetText(L["While you're here"])
-		-- Super compact counts the rows in the heading (GF.FillHere).
+		-- Super compact counts the rows in the heading (GF.FillHere); a click on it folds them (GF.LayoutHere),
+		-- its chevron right of the words.
+		local fold = CreateFrame("Button", nil, hb)
+		fold:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, 0)
+		fold:SetPoint("TOPRIGHT", hb, "TOPRIGHT", 0, 0)
+		fold:SetHeight(GF.HERE_H)
+		W.Hover(fold, 0.7)
+		fold.Icon = fold:CreateTexture(nil, "ARTWORK")
+		fold.Icon:SetSize(10, 10)
+		fold.Icon:SetPoint("LEFT", here.Label, "RIGHT", 5, 0)
+		W.Color(fold.Icon, "textMuted")
+		fold:SetScript("OnClick", ns.Hook("click GuideFrame here fold", function()
+			here.psFolded = not here.psFolded or nil
+			GF.Layout()
+		end))
+		fold:SetScript("OnEnter", function() W.Color(here.Label, "textDim"); GF.HoverIn() end)
+		fold:SetScript("OnLeave", function() W.Color(here.Label, "textMuted") end)
+		fold:Hide()
+		here.Fold = fold
 		here:Hide()
 	end
 	if GF.live then

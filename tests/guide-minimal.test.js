@@ -42,6 +42,7 @@ local function snap()
 		hereY = select(5, here:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
 		banner = P.banner:IsShown(), bannerY = P.banner:IsShown() and select(5, P.banner:GetPoint(1)) or false,
 		bannerFill = P.banner.Fill:IsShown(), bannerRule = P.banner.Rule:IsShown(),
+		fold = here.Fold:IsShown(), chevron = here.Fold.Icon:GetTexture() or false,
 	}
 end
 -- Up by the vermin (a later step): While you're here offers them.
@@ -54,6 +55,11 @@ out.mini = snap()
 stub.advance(2)
 stub.fire("PLAYER_TARGET_CHANGED")
 out.later = snap()
+-- A click on the heading folds the rows away; another brings them back.
+P.here.Fold:GetScript("OnClick")(P.here.Fold)
+out.folded = snap()
+P.here.Fold:GetScript("OnClick")(P.here.Fold)
+out.unfolded = snap()
 -- A tab just closed: its banner, plain text under the goal and While you're here.
 Polestar.Fire("TAB_CLOSED", "test/gone")
 out.banner = snap()
@@ -69,8 +75,11 @@ out.again = snap()
 stub.cascadeVisibility = false
 -- The closed tab's offer runs out.
 stub.advance(GF.CLOSED_SECONDS + 1)
+-- Folded as the mode is left: the full window lists the rows all the same.
+P.here.Fold:GetScript("OnClick")(P.here.Fold)
 Polestar.Set("ui.minimal", false)
 out.back = snap()
+P.here.Fold:GetScript("OnClick")(P.here.Fold)
 emit(out)`;
 
 test('super compact keeps the goal, the gear and a While you are here line, and leaves the bars out', () => {
@@ -87,12 +96,19 @@ test('super compact keeps the goal, the gear and a While you are here line, and 
 	assert.match(mini.label, new RegExp(`\\(${full.rows}\\)`), 'the heading counts the rows');
 });
 
-test('While you are here stays as plain text under the goal in super compact, over it with Grow upward', () => {
-	const { full, mini, later, banner, up, again, back } = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
+test('While you are here stays as plain text under the goal in super compact, folds on its heading, and goes over the goal with Grow upward', () => {
+	const { full, mini, later, folded, unfolded, banner, up, again, back } = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
 	assert.deepEqual([mini.panel, mini.ring], [0, true], 'no panel behind it; a ring by its heading');
 	assert.ok(full.panel > 0, `the full window keeps its panel (${full.panel})`);
 	assert.ok(mini.hereY < mini.cardY, `under the goal (${mini.hereY} < ${mini.cardY})`);
 	assert.equal(later.rows, full.rows, 'time passing and a new target leave the rows shown');
+	assert.deepEqual([full.fold, mini.fold], [false, true], 'the heading folds in super compact alone');
+	assert.match(String(mini.chevron), /chevron-up/, 'open: its chevron points up');
+	assert.equal(folded.rows, 0, 'a click on the heading folds the rows away');
+	assert.equal(folded.label, mini.label, 'the heading and its count stay');
+	assert.match(String(folded.chevron), /chevron-down/, 'folded: its chevron points down');
+	assert.ok(folded.hereH < mini.hereH && folded.height < mini.height, `the window gives the room back (${folded.height} < ${mini.height})`);
+	assert.deepEqual([unfolded.rows, unfolded.height], [full.rows, mini.height], 'another click brings them back');
 	assert.equal(banner.banner, true, 'the closed tab offers itself');
 	assert.deepEqual([banner.bannerFill, banner.bannerRule], [false, false], 'the banner is plain text: no tint, no rule');
 	assert.ok(banner.bannerY < banner.hereY && banner.hereY < banner.cardY, `goal, While you are here, banner, top down (${banner.cardY}, ${banner.hereY}, ${banner.bannerY})`);

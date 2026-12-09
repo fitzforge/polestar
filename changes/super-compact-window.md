@@ -4,7 +4,8 @@ section: players
 - Added a Super compact window (Settings > Guide > Window, or the window's
   menu): only the goal in front of you in one slim bar, the next one taking
   its place once it is done. While you're here and the window's notices stand
-  by it as plain text: under it, or over it when the window grows upward. The
+  by it as plain text: under it, or over it when the window grows upward; a
+  click on the While you're here heading folds its quests away. The
   Polestar star at the right opens the window's menu, which also holds Skip
   and the other header buttons; drag the window anywhere, the goal's bar too,
   to move it. Its Pill bar switch puts the goal on a rounded pill of its own
