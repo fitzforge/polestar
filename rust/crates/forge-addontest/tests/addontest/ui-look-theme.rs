@@ -235,7 +235,8 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 					if c.wide then rows = rows + 1 else halves = halves + 1 end
 				end
 				rows = rows + math.ceil(halves / 2)
-				if rows < 2 then bad[#bad + 1] = spec.tab .. " > " .. spec.section .. ": one row" end
+				-- More looks (the skins from addons) is their cards alone, under the main skins.
+				if rows < 2 and spec.section ~= "More looks" then bad[#bad + 1] = spec.tab .. " > " .. spec.section .. ": one row" end
 			end
 		end
 		local withPreview = 0
@@ -560,7 +561,7 @@ fn a_skin_addon_s_card_shows_its_name_alone_and_its_folder_in_the_tooltip() {
 		local O = Polestar.UI.Options
 		Polestar.UI.ShowOptions("theme")
 		O.Select("theme", "Skin")
-		local row = O.Controls("theme", "Skin")["ui.skin"]
+		local row = O.Controls("theme", "Skin")["More looks"]
 		local card = row.psCardBy.umbra
 		emit({ name = card.Name:GetText(), note = card.Note:GetText(), tip = card.psTipLines and card.psTipLines[1] or false })"#);
 	assert_eq!(out["name"], "Umbra");

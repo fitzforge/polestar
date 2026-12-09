@@ -1632,7 +1632,8 @@ fn the_picker_s_cards_draw_each_skin_s_miniature_with_its_own_painters_whatever_
 				accent = hexOf({ T.Color("accent") }), text = all and n >= 4, label = button.Label:GetText() }
 		end
 		local out = {}
-		for _, id in ipairs({ "polestar", "halo", "hearth", "forever", "blizzard", "classic", "moonlit" }) do out[id] = card(cards("ui.skin"), id) end
+		for _, id in ipairs({ "polestar", "halo", "hearth", "forever", "blizzard", "classic" }) do out[id] = card(cards("ui.skin"), id) end
+		out.moonlit = card(cards("More looks"), "moonlit")
 		for _, id in ipairs({ "dusk", "night", "graphite", "moonlit" }) do out["scheme " .. id] = card(cards("ui.scheme"), id) end
 		out.live = { T.SkinId(), PolestarGuideFrame.psSkin.skin, (T.FontSpec("name")):match("[^\\]+$"), hexOf({ Polestar.Nav.RGB("arrow") }) == arrow }
 		emit(out)"##,
@@ -1785,7 +1786,7 @@ fn run_all_cards(script: &str) -> Value {
 		stubs: vec!["stub_ui.lua"],
 		addons,
 		script: format!(
-			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nUI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Skin\")\nlocal row = O.Controls(\"theme\", \"Skin\")[\"ui.skin\"]\nlocal by = row.psCardBy\n{script}"
+			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nUI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Skin\")\nlocal row = O.Controls(\"theme\", \"Skin\")[\"ui.skin\"]\nlocal more = O.Controls(\"theme\", \"Skin\")[\"More looks\"]\nlocal by = row.psCardBy\n{script}"
 		),
 		..Default::default()
 	})
@@ -1793,41 +1794,48 @@ fn run_all_cards(script: &str) -> Value {
 }
 
 // Every installed look has its card, each a miniature drawn by that look's own painters (a skin addon's
-// "<id>/<base>"), under its group's heading: Polestar's own looks, the game's looks, then the skins from addons;
-// the cards share the row, as many a line as fit at the picture's least width (2, 3, then 4), never past the row or
-// over one another.
+// "<id>/<base>"). Polestar's own looks and the game's sit on the Skin row under their groups' headings, sharing the
+// row, as many a line as fit at the picture's least width (2, then 3: a group of three keeps to one line); the skins
+// from addons on More looks' smaller cards below it. Never past the row or over one another.
 #[test]
 fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_the_row() {
 	let out = run_all_cards(
 		r##"
-		local ids, groups, seen = {}, {}, {}
-		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value end
+		local ids, mine = {}, {}
+		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value; if not c.addon then mine[c.value] = true end end
+		local function rowOf(id) return mine[id] and row or more end
 		local cards = {}
 		for _, id in ipairs(ids) do
-			local c = by[id]
+			local c = rowOf(id).psCardBy[id]
 			local p = c and c.Art.psSkinCard
 			cards[#cards + 1] = { id = id, shown = c ~= nil and c:IsShown(), look = p and p.win.psSkin.skin or false,
 				name = p and p.person.Name:GetText() or false }
 		end
 		-- The headings shown, top to bottom.
-		local heads = {}
-		for name, fs in pairs(row.psGroupBy or {}) do
-			if fs:IsShown() then
-				local _, _, _, _, y = fs:GetPoint(1)
-				heads[#heads + 1] = { name, -y }
+		local function headsOf(r)
+			local heads = {}
+			for name, fs in pairs(r.psGroupBy or {}) do
+				if fs:IsShown() then
+					local _, _, _, _, y = fs:GetPoint(1)
+					heads[#heads + 1] = { name, -y }
+				end
 			end
+			table.sort(heads, function(a, b) return a[2] < b[2] end)
+			for i, h in ipairs(heads) do heads[i] = h[1] end
+			return heads
 		end
-		table.sort(heads, function(a, b) return a[2] < b[2] end)
-		for i, h in ipairs(heads) do heads[i] = h[1] end
-		local function grid(width)
-			row.psBelow(row, width, 0)
-			local xs, n, right, overlap, rects = {}, 0, 0, false, {}
+		local function grid(r, width)
+			r.psBelow(r, width, 0)
+			local xs, n, right, overlap, rects, w = {}, 0, 0, false, {}, 0
 			for _, id in ipairs(ids) do
-				local c = by[id]
-				local _, _, _, x, y = c:GetPoint(1)
-				if not xs[x] then xs[x], n = true, n + 1 end
-				rects[#rects + 1] = { x, -y, x + c:GetWidth(), -y + c:GetHeight() }
-				right = math.max(right, x + c:GetWidth())
+				local c = rowOf(id) == r and r.psCardBy[id]
+				if c then
+					local _, _, _, x, y = c:GetPoint(1)
+					if not xs[x] then xs[x], n = true, n + 1 end
+					rects[#rects + 1] = { x, -y, x + c:GetWidth(), -y + c:GetHeight() }
+					right = math.max(right, x + c:GetWidth())
+					w = math.max(w, c:GetWidth())
+				end
 			end
 			for i = 1, #rects do
 				for j = i + 1, #rects do
@@ -1835,9 +1843,11 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 					if a[1] < b[3] and b[1] < a[3] and a[2] < b[4] and b[2] < a[4] then overlap = true end
 				end
 			end
-			return { cols = n, fits = right <= (row.psInset or 12) + width + 0.5, overlap = overlap, least = by.polestar:GetWidth() >= 202 }
+			return { cols = n, fits = right <= (r.psInset or 12) + width + 0.5, overlap = overlap, w = w }
 		end
-		emit({ count = #ids, cards = cards, heads = heads, narrow = grid(560), mid = grid(720), wide = grid(980) })"##,
+		local main, small = {}, {}
+		for _, width in ipairs({ 560, 720, 980 }) do main[#main + 1] = grid(row, width); small[#small + 1] = grid(more, width) end
+		emit({ count = #ids, cards = cards, heads = headsOf(row), moreHeads = #headsOf(more), main = main, small = small })"##,
 	);
 	assert_eq!(out["count"], 17, "the six built in, the nine in the download, Atlas (in the same folder) and the example");
 	for c in out["cards"].as_array().unwrap() {
@@ -1847,11 +1857,18 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 		assert!(look == id || look.starts_with(&format!("{id}/")), "{id}: drawn by its own painters: {look}");
 		assert_eq!(c["name"], "Marshal Dughan", "{id}: its miniature drawn whole");
 	}
-	assert_eq!(out["heads"], json!(["Polestar looks", "Game looks", "More looks"]));
-	let g = |k: &str| json!([out[k]["cols"], out[k]["fits"], out[k]["overlap"], out[k]["least"]]);
-	assert_eq!(g("narrow"), json!([2, true, false, true]), "a narrow row: two a line");
-	assert_eq!(g("mid"), json!([3, true, false, true]), "three a line");
-	assert_eq!(g("wide"), json!([4, true, false, true]), "a wide row: four a line");
+	assert_eq!(out["heads"], json!(["Polestar looks", "Game looks"]), "the main row: Polestar's looks, then the game's");
+	assert_eq!(out["moreHeads"], 0, "More looks: its section's title alone");
+	let g = |k: &str, i: usize| json!([out[k][i]["cols"], out[k][i]["fits"], out[k][i]["overlap"]]);
+	assert_eq!(g("main", 0), json!([2, true, false]), "a narrow row: two a line");
+	assert_eq!(g("main", 1), json!([3, true, false]), "three a line");
+	assert_eq!(g("main", 2), json!([3, true, false]), "a wide row: a group of three on one line");
+	assert_eq!(g("small", 0), json!([4, true, false]), "More looks: four a line on a narrow row");
+	assert_eq!(g("small", 2), json!([6, true, false]), "six on a wide row");
+	for i in 0..3 {
+		assert!(out["main"][i]["w"].as_f64().unwrap() >= 202.0, "the main cards keep the picture's least width");
+		assert!(out["small"][i]["w"].as_f64().unwrap() < out["main"][i]["w"].as_f64().unwrap(), "More looks' cards are smaller");
+	}
 }
 
 // A click picks the look: its card alone wears the 2px accent edge and the check; the card under the pointer takes a

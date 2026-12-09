@@ -495,11 +495,31 @@ local schemeCards = Theme.DrawSchemeCard and true or false
 -- The cards' picture: a miniature of the look's guide window (Theme/SkinPicker.lua),
 -- at least this size, the cards sharing the row (W.Cards' grid).
 local CARD_ART = { 200, 116 }
--- The skin cards' groups: Polestar's own looks, the game's, the skins from addons.
+-- More looks' cards (the skins from addons): smaller, the whole window
+-- shrunk to fit.
+local SMALL_ART = { 120, 70 }
+-- The skin cards' groups: Polestar's own looks, the game's.
 local function skinGroup(c)
-	if c.addon then return L["More looks"] end
 	if Theme.GameSkin(c.value) then return L["Game looks"] end
 	return L["Polestar looks"]
+end
+
+-- The skins as cards: Polestar's and the game's, or (addons) the skins from
+-- addons, each with the addon's folder in its tooltip.
+local function skinList(addons)
+	local list = {}
+	for _, c in ipairs(Theme.SkinChoices()) do
+		if (c.addon ~= nil) == addons then
+			local tip = c.desc
+			if c.addon then
+				local from = string.format(L["From the addon %s"], c.addon)
+				tip = tip and (tip .. "\n" .. from) or from
+			end
+			list[#list + 1] = { value = c.value, label = c.text, tip = tip, group = not addons and skinGroup(c) or nil,
+				draw = skinCards and function(card, v) Theme.DrawSkinCard(card, v, nil, addons) end or nil }
+		end
+	end
+	return list
 end
 
 -- Five tabs, sections by element: Skin (the skin, its variant and its
@@ -521,20 +541,8 @@ local SPECS = {
 			-- The skin drawn (a saved skin whose addon is gone draws Polestar;
 			-- the saved choice is kept for when it returns).
 			get = Theme.SkinId and function() return Theme.SkinId() end or nil,
-			-- A card shows the skin's name alone; a skin addon's folder is in its tooltip.
-			choices = function()
-				local list = {}
-				for i, c in ipairs(Theme.SkinChoices()) do
-					local tip = c.desc
-					if c.addon then
-						local from = string.format(L["From the addon %s"], c.addon)
-						tip = tip and (tip .. "\n" .. from) or from
-					end
-					list[i] = { value = c.value, label = c.text, tip = tip, group = skinGroup(c),
-						draw = skinCards and function(card, v) Theme.DrawSkinCard(card, v) end or nil }
-				end
-				return list
-			end },
+			-- A card shows the skin's name alone.
+			choices = function() return skinList(false) end },
 		-- A skin in several versions (its variants, Skin API 2): the player's
 		-- pick, kept per skin (ui.skinVariants.<id>); shown while the skin in
 		-- use has them.
@@ -569,6 +577,17 @@ local SPECS = {
 			help = L["Puts back every setting the skin's layout changed."],
 			needs = presetShown, disabled = function() return not presetApplied() end,
 			onClick = function() Theme.UndoSkinPreset() end },
+	} },
+	-- The skins from addons, under the main ones on smaller cards; shown
+	-- while one is installed.
+	{ page = PAGE, tab = L["Skin"], section = L["More looks"], controls = {
+		{ kind = skinCards and "cards" or "dropdown", label = L["More looks"], wide = true, art = skinCards and SMALL_ART or nil,
+			search = "more skins, addon skins, skin addon, other looks, theme",
+			help = L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."],
+			needs = function() return #skinList(true) > 0 end,
+			get = Theme.SkinId and function() return Theme.SkinId() end or nil,
+			set = function(v) ns.Set("ui.skin", v) end,
+			choices = function() return skinList(true) end },
 	} },
 
 	-- Colour
