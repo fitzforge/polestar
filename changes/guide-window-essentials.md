@@ -22,3 +22,5 @@ section: players
   popups outside the window: the toast, its chime and the map and minimap
   pins. The trainer reminder, new spells at level-up, old ranks and the
   riding reminder are linked there too.
+- Guide window settings: the Atlas layout is no longer marked Beta, and
+  the Super compact mode card carries an Alpha tag.

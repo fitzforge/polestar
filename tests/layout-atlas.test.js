@@ -1283,29 +1283,29 @@ emit(out)`,
 	assert.deepEqual([out.house.along, out.house.xpShows, out.house.journey, out.house.xp], [false, false, false, false], "Polestar's own compact: none");
 });
 
-// The Atlas card in Presets carries a Beta tag, from its TOC
-// (## X-Polestar-Layout-Stage: beta), loaded or not.
-test('the Atlas layout preset is tagged beta', () => {
+// A layout's TOC stage (## X-Polestar-Layout-Stage: beta) tags its card in
+// the settings and the install, loaded or not; Atlas has none.
+test('a layout preset carries the stage its TOC gives it, and Atlas none', () => {
 	const toc = require('node:fs').readFileSync(SKINS_TOC, 'utf8');
 	const fields = [...toc.matchAll(/^## (X-[\w-]+):\s*(.*?)\s*$/gm)].map((m) => `[${JSON.stringify(m[1])}] = ${JSON.stringify(m[2])}`);
-	const [out] = runAddon({
+	const stageOf = (extra) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(LAYOUT_ATLAS)],
 		login: true,
 		script: `
 stub.addons = { { name = "Polestar", loaded = true }, { name = "Polestar_Skins", loaded = true } }
-stub.addonMeta["Polestar_Skins"] = { ${fields.join(', ')} }
+stub.addonMeta["Polestar_Skins"] = { ${[...fields, ...extra].join(', ')} }
 local stage
 for _, lp in ipairs(Polestar.Theme.LayoutPresets()) do if lp.id == "atlas" then stage = lp.stage end end
 emit({ stage = stage or false })`,
-	}).emitted;
-	assert.deepEqual(out, { stage: 'beta' });
+	}).emitted[0];
+	assert.deepEqual(stageOf([]), { stage: false });
+	assert.deepEqual(stageOf(['["X-Polestar-Layout-Stage"] = "Beta"']), { stage: 'beta' });
 });
 
 // The install's look page offers the guide window's layout when a layout
-// addon is installed: Polestar's own, then Atlas tagged Beta; picking it
-// puts it on.
-test('the install offers Atlas as the guide window layout, tagged Beta', () => {
+// addon is installed: Polestar's own, then Atlas; picking it puts it on.
+test('the install offers Atlas as the guide window layout', () => {
 	const toc = require('node:fs').readFileSync(SKINS_TOC, 'utf8');
 	const fields = [...toc.matchAll(/^## (X-[\w-]+):\s*(.*?)\s*$/gm)].map((m) => `[${JSON.stringify(m[1])}] = ${JSON.stringify(m[2])}`);
 	const [out] = runAddon({
@@ -1329,7 +1329,7 @@ end
 if atlas then atlas:GetScript("OnClick")(atlas, "LeftButton") end
 emit({ names = names, layout = Polestar.Theme.LayoutId() or false })`,
 	}).emitted;
-	assert.deepEqual(out.names, ['Polestar', 'Atlas (Beta)'], JSON.stringify(out));
+	assert.deepEqual(out.names, ['Polestar', 'Atlas'], JSON.stringify(out));
 	assert.equal(out.layout, 'atlas');
 });
 

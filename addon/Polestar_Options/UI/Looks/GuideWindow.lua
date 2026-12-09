@@ -1010,8 +1010,10 @@ if O and O.PresetCards and O.Ref then
 		end
 		return false
 	end
+	-- Super compact is still in alpha: its card carries the Alpha tag.
 	if hasRow("ui.minimal") then
 		MODES[#MODES + 1] = { value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
+			tag = L["Alpha"], tagTip = L["Alpha: super compact is new and may still change."],
 			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] }
 	end
 	local ESSENTIALS = L["Essentials"]
