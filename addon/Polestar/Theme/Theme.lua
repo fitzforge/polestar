@@ -1528,10 +1528,31 @@ function Theme.Metric(key, house)
 end
 
 -- The bundled fonts cover Latin, Greek and Cyrillic; these locales need
--- the client font.
+-- the game's font for their language.
 local CJK = { zhCN = true, zhTW = true, koKR = true }
 
+-- The game's text font for each language the Latin clients' font (FRIZQT__)
+-- has no letters for, as the game's own fonts name it
+-- (Blizzard_Fonts_Shared/Shared/GameFonts.xml); every client has these files.
+Theme.LANGUAGE_FONTS = {
+	koKR = "Fonts\\2002.TTF", zhCN = "Fonts\\ARKai_T.ttf", zhTW = "Fonts\\blei00d.TTF", ruRU = "Fonts\\FRIZQT___CYR.TTF",
+}
+
+-- The language whose game font Polestar's text is drawn in: the one the
+-- Language setting shows when it is one of those (Russian or Korean chosen
+-- on an English client: the client's own font draws them as boxes), else
+-- the client's.
+function Theme.FontLanguage()
+	local client = GetLocale and GetLocale()
+	local names = ns.Names
+	local shown = names and names.Language and names.Language()
+	if shown ~= client and Theme.LANGUAGE_FONTS[shown] then return shown end
+	return client
+end
+
 local function gameFont()
+	local lang = Theme.FontLanguage()
+	if lang ~= (GetLocale and GetLocale()) then return Theme.LANGUAGE_FONTS[lang] end
 	return STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF"
 end
 
@@ -1650,11 +1671,10 @@ local function resolveFace(v)
 end
 
 -- A family's file at a weight ("regular", "medium", "semibold"); the game's
--- font for "game" and on clients the bundled faces cannot draw.
+-- font for "game" and for languages the bundled faces cannot draw.
 local function facePath(face, weight)
-	local locale = GetLocale and GetLocale()
 	local fam = FAMILIES[face]
-	if not fam or CJK[locale] then return gameFont() end
+	if not fam or CJK[Theme.FontLanguage()] then return gameFont() end
 	return fam[weight or "medium"] or fam.medium
 end
 
@@ -1696,11 +1716,12 @@ function Theme.FontSpec(role, scale)
 		local ok, path, flag = pcall(S.GetFont)
 		if ok and type(path) == "string" then return path, size, outline ~= "" and outline or flag or "" end
 	end
-	local locale = GetLocale and GetLocale()
+	local locale = Theme.FontLanguage()
 	local face = heading and resolveFace(heading) or Theme.FontKey()
-	-- The ruRU client font (FRIZQT___CYR) has no middle dot, which the UI and
-	-- guide text use as a separator, and Open Sans has no arrow (U+2192), which
-	-- the Russian guide texts use; Fira Sans has both and covers Cyrillic.
+	-- The Russian game font (FRIZQT___CYR: a ruRU client's, or Russian shown
+	-- on another) has no middle dot, which the UI and guide text use as a
+	-- separator, and Open Sans has no arrow (U+2192), which the Russian guide
+	-- texts use; Fira Sans has both and covers Cyrillic.
 	-- Only when the skin picks the face: a font the player chose stays.
 	local f = heading or get("ui.font")
 	if (face == "game" or face == "opensans") and locale == "ruRU" and (f == nil or f == "skin") then face = "fira" end
@@ -1713,12 +1734,14 @@ function Theme.FontSpec(role, scale)
 	return facePath(face, spec[1]), size, outline
 end
 
--- Polestar's faces, and a Latin or Cyrillic client's own font, have no
--- Hangul, kana or Chinese characters, and a font set by its file keeps none
--- of the game's per-script fallback, so a Chinese name came out as boxes
--- (#353). Text with them takes the client's font for that script, as the
--- game's own font families name it (Blizzard_Fonts_Shared/Shared/Fonts.xml),
--- unless the client's own locale already draws that script. -> path | nil
+-- Polestar's faces, and a Latin or Cyrillic game font, have no Hangul, kana
+-- or Chinese characters, and a font set by its file keeps none of the game's
+-- per-script fallback, so a Chinese name came out as boxes (#353). Text with
+-- them takes the game's font for that script, as the game's own font
+-- families name it (Blizzard_Fonts_Shared/Shared/Fonts.xml): the shown
+-- language's when it writes that script (Traditional Chinese's for Chinese
+-- shown in it), none when that is the client's own (its font draws it).
+-- -> path | nil
 -- UTF-8 lead bytes E3-E9: U+3000-U+9FFF (CJK punctuation, kana, Chinese);
 -- EA-ED: U+A000-U+DFFF (Hangul syllables).
 local SCRIPT_FONTS = {
@@ -1731,8 +1754,11 @@ function Theme.ScriptFont(text)
 	if not at then return nil end
 	local b = text:byte(at)
 	local script = SCRIPT_FONTS[b >= 234 and "hangul" or "han"]
-	local locale = GetLocale and GetLocale()
-	if script.locales[locale] then return nil end
+	local lang = Theme.FontLanguage()
+	if script.locales[lang] then
+		if lang == (GetLocale and GetLocale()) then return nil end
+		return Theme.LANGUAGE_FONTS[lang]
+	end
 	return script.path
 end
 
