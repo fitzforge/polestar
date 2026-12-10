@@ -3468,7 +3468,7 @@ local RIVALS = {
 
 -- A skin's preset applies many settings at once (Theme.ApplySkinPreset):
 -- the palette is repainted once at its end, not once per setting.
-local batching, batchRefresh = false, false
+local Batch = { active = false, refresh = false, ends = {} }
 if ns.On then
 	ns.On("SETTING_CHANGED", function(path, value)
 		local rivals = RIVALS[path]
@@ -3479,8 +3479,8 @@ if ns.On then
 			if changed then return end
 		end
 		if Theme.IsLook(path) then
-			if batching then
-				batchRefresh = true
+			if Batch.active then
+				Batch.refresh = true
 			elseif LIVE[path] and ns.SettingLive and ns.SettingLive() then
 				queueLive()
 			else
@@ -3599,18 +3599,34 @@ if ns.RegisterEvent then
 	ns.RegisterEvent("DISPLAY_SIZE_CHANGED", function() Theme.Refresh() end)
 end
 
--- Settings written together (a skin's preset and its undo, Theme/SkinApi.lua):
--- the palette is repainted once at the end, not once per setting. -> pcall's
--- ok, err
-local function batch(fn)
-	batching, batchRefresh = true, false
+-- Settings written together (a skin's preset, its undo, a layout switch's
+-- defaults): Theme.Refresh() and listeners that register via Theme.OnBatchEnd
+-- (GuideFrame, Widgets) coalesce into one pass at the end instead of running
+-- once per setting. -> pcall's ok, err, refreshed
+function Theme.IsBatching() return Batch.active end
+function Theme.OnBatchEnd(fn)
+	if type(fn) == "function" then Batch.ends[#Batch.ends + 1] = fn end
+end
+function Batch.run(fn)
+	if Batch.active then
+		local ok, err = pcall(fn)
+		return ok, err, false
+	end
+	Batch.active, Batch.refresh = true, false
 	local ok, err = pcall(fn)
-	batching = false
-	if batchRefresh then
-		batchRefresh = false
+	Batch.active = false
+	local ends = Batch.ends
+	for i = 1, #ends do
+		local hok, herr = pcall(ends[i])
+		if not hok and geterrorhandler then geterrorhandler()(herr) end
+	end
+	local refreshed = false
+	if Batch.refresh then
+		Batch.refresh = false
+		refreshed = true
 		Theme.Refresh()
 	end
-	return ok, err
+	return ok, err, refreshed
 end
 
 -- For Theme/SkinApi.lua (the Skin API), which loads right after this file and
@@ -3651,7 +3667,7 @@ ns.ThemeInternal = {
 	veilAlpha = veilAlpha,
 	switchSkin = switchSkin,
 	type = type,
-	batch = batch,
+	batch = Batch.run,
 	field = field,
 	variantOf = variantOf,
 	previewing = previewing,

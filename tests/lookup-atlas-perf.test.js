@@ -130,7 +130,7 @@ emit({
 	assert.ok(out.scrolledIndex > 10, `scrolling updates rows to later sources (index ${out.scrolledIndex})`);
 });
 
-test('Theme.SetLayout batches layout defaults without waking unrelated modules and preserves Atlas defaults', () => {
+test('Theme.SetLayout announces each moved default while coalescing GuideFrame and Theme refreshes', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', 'Polestar_Skins'],
@@ -143,35 +143,44 @@ w.moveTo(1429, 48, 42)
 stub.login()
 P.Set("ui.shown", true)
 
-local events, refreshes = {}, 0
+local events, heard, refreshes, layouts, renders = {}, {}, 0, 0, 0
 local origFire = P.Fire
-P.Fire = function(ev, ...)
+P.Fire = function(ev, p, ...)
 	events[ev] = (events[ev] or 0) + 1
-	return origFire(ev, ...)
+	if ev == "SETTING_CHANGED" and type(p) == "string" then heard[p] = true end
+	return origFire(ev, p, ...)
 end
 local origRefresh = T.Refresh
-T.Refresh = function(...)
-	refreshes = refreshes + 1
-	return origRefresh(...)
-end
+T.Refresh = function(...) refreshes = refreshes + 1; return origRefresh(...) end
+local origLayout = UI.GuideFrame.Layout
+UI.GuideFrame.Layout = function(...) layouts = layouts + 1; return origLayout(...) end
+local origRender = UI.GuideFrame.Render
+UI.GuideFrame.Render = function(...) renders = renders + 1; return origRender(...) end
 
 T.SetLayout("atlas")
 local onAtlas = {
 	tabStyle = P.Get("guideWindow.tabStyle"),
 	stepNum = P.Get("guideWindow.stepNumberSize"),
 	upcoming = P.Get("ui.upcomingOpen"),
-	settingFires = events.SETTING_CHANGED or 0,
+	heardTabStyle = heard["guideWindow.tabStyle"] == true,
+	heardStepNum = heard["guideWindow.stepNumberSize"] == true,
+	heardUpcoming = heard["ui.upcomingOpen"] == true,
 	refreshes = refreshes,
+	layouts = layouts,
+	renders = renders,
 	unrelated = (events.ALTS_UPDATED or 0) + (events.GEAR_UPDATED or 0) + (events.MATERIALS_CHANGED or 0),
 }
 
-events, refreshes = {}, 0
+events, heard, refreshes, layouts, renders = {}, {}, 0, 0, 0
 T.SetLayout(nil)
 local offAtlas = {
 	tabStyle = P.Get("guideWindow.tabStyle"),
 	stepNum = P.Get("guideWindow.stepNumberSize"),
-	settingFires = events.SETTING_CHANGED or 0,
+	heardTabStyle = heard["guideWindow.tabStyle"] == true,
+	heardStepNum = heard["guideWindow.stepNumberSize"] == true,
 	refreshes = refreshes,
+	layouts = layouts,
+	renders = renders,
 	unrelated = (events.ALTS_UPDATED or 0) + (events.GEAR_UPDATED or 0) + (events.MATERIALS_CHANGED or 0),
 }
 emit({ onAtlas = onAtlas, offAtlas = offAtlas })`,
@@ -179,11 +188,18 @@ emit({ onAtlas = onAtlas, offAtlas = offAtlas })`,
 	assert.equal(out.onAtlas.tabStyle, 'strip');
 	assert.equal(out.onAtlas.stepNum, 0.75);
 	assert.equal(out.onAtlas.upcoming, true);
-	assert.ok(out.onAtlas.settingFires <= 3, `SetLayout('atlas') batches SETTING_CHANGED (${out.onAtlas.settingFires})`);
+	assert.equal(out.onAtlas.heardTabStyle, true, 'each changed layout default is announced');
+	assert.equal(out.onAtlas.heardStepNum, true);
+	assert.equal(out.onAtlas.heardUpcoming, true);
 	assert.equal(out.onAtlas.refreshes, 1, 'SetLayout("atlas") runs Theme.Refresh once');
+	assert.ok(out.onAtlas.layouts <= 5, `SetLayout("atlas") coalesces GF.Layout (${out.onAtlas.layouts}, was 16)`);
+	assert.ok(out.onAtlas.renders <= 3, `SetLayout("atlas") coalesces GF.Render (${out.onAtlas.renders}, was 14)`);
 	assert.equal(out.onAtlas.unrelated, 0, 'SetLayout("atlas") does not wake Alts/Gear/Materials');
-	assert.ok(out.offAtlas.settingFires <= 3, `SetLayout(nil) batches SETTING_CHANGED (${out.offAtlas.settingFires})`);
+	assert.equal(out.offAtlas.heardTabStyle, true);
+	assert.equal(out.offAtlas.heardStepNum, true);
 	assert.equal(out.offAtlas.refreshes, 1, 'SetLayout(nil) runs Theme.Refresh once');
+	assert.ok(out.offAtlas.layouts <= 5, `SetLayout(nil) coalesces GF.Layout (${out.offAtlas.layouts}, was 16)`);
+	assert.ok(out.offAtlas.renders <= 3, `SetLayout(nil) coalesces GF.Render (${out.offAtlas.renders}, was 14)`);
 	assert.equal(out.offAtlas.unrelated, 0, 'SetLayout(nil) does not wake Alts/Gear/Materials');
 	assert.notEqual(out.offAtlas.stepNum, 0.75, 'leaving Atlas restores Polestar defaults');
 });

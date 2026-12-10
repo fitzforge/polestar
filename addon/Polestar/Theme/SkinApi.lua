@@ -267,44 +267,24 @@ local function applyDefaults(defs)
 	return changed
 end
 
--- Notify once per affected section for the defaults a layout switch moved:
--- a single moved key fires its own path, 1-2 affected sections fire once per
--- section (never waking unrelated modules like Engine/Gear/Alts/QoL), and
--- broader sweeps fire "" as ns.Batch does. -> true when Theme.Refresh ran.
+-- Announce every changed default key on SETTING_CHANGED (the layout defaults
+-- contract) inside Theme's batch so Theme.Refresh, GuideFrame and Widgets
+-- coalesce into a single pass at the end instead of repainting once per key.
+-- -> true when Theme.Refresh already ran at batch end.
 local function fireDefaults(changed)
 	if not (changed and #changed > 0 and ns.Fire) then return false end
-	local live = ns.SettingLive and ns.SettingLive()
 	if #changed == 1 then
 		local p = changed[1]
 		ns.Fire("SETTING_CHANGED", p, ns.Get(p))
-		return Theme.IsLook ~= nil and Theme.IsLook(p) and not live
+		return Theme.IsLook ~= nil and Theme.IsLook(p) and not (ns.SettingLive and ns.SettingLive())
 	end
-	local bySec, order = {}, {}
-	for i = 1, #changed do
-		local p = changed[i]
-		local sec = p:match("^([^.]+)%.") or ""
-		local list = bySec[sec]
-		if not list then
-			list = {}
-			bySec[sec] = list
-			order[#order + 1] = sec
+	local _, _, refreshed = I.batch(function()
+		for i = 1, #changed do
+			local p = changed[i]
+			ns.Fire("SETTING_CHANGED", p, ns.Get(p))
 		end
-		list[#list + 1] = p
-	end
-	if #order > 2 or bySec[""] then
-		ns.Fire("SETTING_CHANGED", "", nil)
-		return not live
-	end
-	local refreshed = false
-	for i = 1, #order do
-		local sec = order[i]
-		local list = bySec[sec]
-		local path = #list == 1 and list[1] or sec
-		local val = #list == 1 and ns.Get(path) or nil
-		ns.Fire("SETTING_CHANGED", path, val)
-		if not live and Theme.IsLook and Theme.IsLook(path) then refreshed = true end
-	end
-	return refreshed
+	end)
+	return refreshed == true
 end
 
 -- A layout's hook or its onApply or onLeave failed: noted, and the layout is
