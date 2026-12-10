@@ -4423,36 +4423,27 @@ change hides them:
 - the big windows (shells, dialogs) are the template's Bg: its metal frame
   lies outside them, with the title bar above (a drag strip and the title on
   it) and the close button on its corner; the sidebar an inset, gold setting
-  labels and list rows (`rowLabel`, `navRest`), and `128-RedButton` text
-  buttons. Under the content: Forever wears the Options panel's translucent
-  dark warm ground (no rock, no streaks, and a clean translucent dark sidebar
-  without marble, `flatInset`), Blizzard the rock with its top streaks and
-  marble insets;
-- the guide window and the toasts (`psLight`): Forever wears the client's
-  Quest Tracker parts, the primary double-rod header
-  (`UI-QuestTracker-Primary-Objective-Header`, `Theme.KitNav`) behind the
-  navigator and bare gold icons (`kit.bareIcons`), the single-rod subheader
-  (`headerSub`) and gold title (`goldHeader`) on the focus row, clean gold tab
-  labels over `Options_HorizontalDivider` (`flushBare`, `flushPlain`), and
-  unboxed goal rows (`rowLit = false`); the guide window, its toasts
-  (`psLight`) and standalone docked cards wear a translucent dark warm ground
-  at the window's opacity inside `UI-Frame-Inner`'s thin bronze line, and in
-  the Transparent style the guide window floats frameless over the world
-  like the Quest Tracker (no ground, border or headers, outlined text, as
-  every look's transparent window); Blizzard's own
-  damage meter, apart from Forever's look (its window's ground cut at its
-  slices with no other fill, its flat charcoal header over the tab strip and
-  navigator, `kit.headerFill`, grey hairlines, its selected row flat grey,
-  `kit.rowFlat`, for the active tab and the current goal, the header's buttons
-  and a tab's or card's close as their glyphs alone, `kit.bareIcons`, no
-  ornament under the focus, `header = false`), the toasts and cards in the
-  alert toasts' frame; Classic's chat frame (the tooltip tile in the window
-  colour under the chat tab's rim, its tabs cut from the chat tab sheet) with
-  a toast as the game's tooltip. A tab's red close button is 14 high in
-  Classic, on the middle of its tab's art (Forever and Blizzard draw bare
-  close glyphs); the tab's text ends 6 clear of the close in every game look
-  (metric `guideTabClosePad`), and Classic's rests at full strength
-  (`guideTabCloseRest`);
+  labels and list rows (`rowLabel`, `navRest`). Under the content: Forever
+  the Settings panel's flat black ground (SettingsFrameTemplate, where the
+  Settings tabs and controls are at home), Blizzard the rock with its top
+  streaks;
+- the guide window and the toasts (`psLight`): Forever's bronze micro menu
+  line round the whole window, tab strip included, with the Settings tabs on
+  the Settings divider at the strip's foot (each tab's outline stops
+  `tabClear` under the window's edge and `tabGap` in from its sides, so it
+  closes as a tab does: #312); Blizzard's own damage meter, apart from
+  Forever's look (its window's ground cut at its slices with no other fill,
+  its flat charcoal header over the tab strip and navigator, `kit.headerFill`,
+  grey hairlines, its selected row flat grey, `kit.rowFlat`, for the active
+  tab and the current goal, the header's buttons and a tab's or card's close
+  as their glyphs alone, `kit.bareIcons`, no ornament under the focus,
+  `header = false`), the toasts and cards in the alert toasts' frame;
+  Classic's chat frame (the tooltip tile in the window colour under the chat
+  tab's rim, its tabs cut from the chat tab sheet) with a toast as the
+  game's tooltip. A tab's red close button is 14 high in Forever and
+  Classic, on the middle of its tab's art; the tab's text ends 6 clear of
+  the close in every game look (metric `guideTabClosePad`), and Classic's
+  rests at full strength (`guideTabCloseRest`);
 - atlases the client draws sliced (UiTextureAtlasElementSliceData) are cut at
   the same margins (`ns.GameArtSlice`);
 - the waypoint arrow and the map marks: each look's own dart and medallion
