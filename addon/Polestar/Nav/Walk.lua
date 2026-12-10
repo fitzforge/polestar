@@ -2349,7 +2349,9 @@ function Walk.UnpricedTransfer(c, x, y, water, goalZ, from)
 	if i == nil then return false end
 	local costs = e.costs or e.partial
 	if (e.unjoined or e.capped or e.pruned or (e.gaveUp and not e.costs)) and e.z == goalZ and (not costs or costs[i] == nil) then return false end
-	return not (e.checked or (not e.costs and e.partial)) or (goalZ and e.z ~= goalZ) or not costs or type(costs[i]) ~= "number"
+	local unpriced = not (e.checked or (not e.costs and e.partial)) or (goalZ and e.z ~= goalZ) or not costs or type(costs[i]) ~= "number"
+	if unpriced and e == measuring and not e.costs then e.waitFor = i end
+	return unpriced
 end
 
 -- A measure is being taken (Nav/Travel.lua Travel.Waiting: a route held for its landing's walk).
@@ -2393,7 +2395,9 @@ end
 -- route ending in that walk can beat the player's walk with.
 local function measuredCost(e, c, wx, wy, start, z)
 	if c ~= e.c or (e.goalZ and e.z ~= e.goalZ) then return nil end
-	local costs, yards = e.costs, e.yards
+	local costs, yards = e.costs or e.partial, e.yards
+	if not costs then return nil end
+	local checked = e.checked or (not e.costs and e.partial ~= nil)
 	local i
 	if start then
 		i = e.si
@@ -2406,17 +2410,21 @@ local function measuredCost(e, c, wx, wy, start, z)
 	end
 	local m = i and costs[i]
 	if m == false then return false, nil, true end
-	if m == nil and i and e.floors and e.floors[i] and e.checked then return e.floors[i], e.floors[i], e.o end
+	if m == nil and i and e.floors and e.floors[i] and checked then return e.floors[i], e.floors[i], e.o end
 	if type(m) ~= "number" then return nil end
 	local y = yards and yards[i]
 	if type(y) ~= "number" then y = m end
-	if e.checked then return m, y, e.o end
+	if checked then return m, y, e.o end
 end
 
 -- The costs from the measured origins into this target, or nil when none were measured for its floor.
 function Walk.Measured(c, x, y, water, goalZ)
 	if not engine() then return nil end
-	local e = findMeasure(c, x, y, water or false, goalZ)
+	water = water or false
+	local e = measuring
+	if not (e and not e.costs and e.partial and sameTarget(e, c, x, y, water, goalZ)) then
+		e = findMeasure(c, x, y, water, goalZ)
+	end
 	return e and e.lookup
 end
 
@@ -2453,19 +2461,30 @@ local function batch(P, mine, z)
 	local pts, water = mine.pts, mine.water
 	mine.z, mine.o = z, mine.o or opts(water, mine.c, nil, nil, mine.x, mine.y, mine.sx, mine.sy)
 	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors, mine.dry = nil, false, nil, nil, nil, nil, nil
+	mine.lookup = mine.lookup or function(wc, wx, wy, start, z0) return measuredCost(mine, wc, wx, wy, start, z0) end
 	local inCity = z ~= nil and mine.city
 	local first
 	for i = 1, #pts do
 		if pts[i].first then first = i break end
 	end
+	mine.waitFor = first
 	-- The landing a planned route waits on (Travel.Waiting) is searched first; once it is priced (or its estimate
 	-- stands: the target's floor joins no walk) the route is offered (Travel.Remeasured) while the batch goes on.
 	local function progress(costs, _, job)
 		if measuring ~= mine or type(costs) ~= "table" then return end
 		mine.partial = costs
-		mine.unjoined, mine.capped = type(job) == "table" and job.unjoined or nil, type(job) == "table" and job.capped or nil
-		if first and not mine.firstPriced and (costs[first] ~= nil or mine.unjoined or mine.capped) then
-			mine.firstPriced = true
+		if type(job) == "table" then
+			if type(job.yards) == "table" then mine.yards = job.yards end
+			if type(job.floors) == "table" then mine.floors = job.floors end
+			mine.unjoined, mine.capped = job.unjoined or nil, job.capped or nil
+			mine.pruned = job.pruned or nil
+		else
+			mine.unjoined, mine.capped = nil, nil
+		end
+		local watchIdx = mine.waitFor or (not mine.firstPriced and first or nil)
+		if watchIdx and (costs[watchIdx] ~= nil or mine.unjoined or mine.capped) then
+			if watchIdx == first then mine.firstPriced = true end
+			mine.waitFor = nil
 			local T = Nav.travel
 			if T and T.Waiting and T.Waiting() then T.Remeasured() end
 		end
@@ -2563,6 +2582,53 @@ local function remeasureStart(P, e, c, x, y, water, p)
 		if yards and priced and type(answer.yards) == "table" then yards[si] = answer.yards[1] end
 		if e.pruned and not (priced and e.bound and m <= e.bound) then mine.stale = true end
 		measured(mine, priced or m == false)
+	end, o, true)
+	if not ok then
+		measuring = nil
+		return false
+	end
+	if measuring == mine then mine.job = handle end
+	return true
+end
+
+-- A capped batch left a fallback landing unpriced (e.capped, e.costs[ci] == nil): when the planner switches
+-- to that landing (`p.chosen`), check that one landing alone without discarding the batch's other prices.
+local function remeasureChosen(P, e, c, x, y, water, p)
+	if not (e.lookup and e.costs and e.pts and e.capped) or e.z ~= city.MeasureZ(P, c, x, y, e.goalZ) then return false end
+	local ci = placeIndex(e, p.wx, p.wy, p.z)
+	if not ci or e.costs[ci] ~= nil or (e.cappedTried and e.cappedTried[ci]) then return false end
+	local o = opts(water, c, nil, nil, x, y, e.sx, e.sy)
+	if not sameOpts(o, e.o) then return false end
+	local pts, costs, yards = {}, {}, e.yards and {} or nil
+	for i, q in ipairs(e.pts) do
+		pts[i], costs[i] = q, e.costs[i]
+		if yards then yards[i] = e.yards[i] end
+	end
+	local tried = {}
+	if e.cappedTried then
+		for k, v in pairs(e.cappedTried) do tried[k] = v end
+	end
+	tried[ci] = true
+	local pt = pts[ci]
+	local mine = { c = c, x = x, y = y, water = water, pts = pts, si = e.si, sx = e.sx, sy = e.sy, z = e.z, goalZ = e.goalZ, o = o,
+		costs = costs, yards = yards, city = e.city, checked = e.checked, pruned = e.pruned, bound = e.bound, floors = e.floors,
+		cappedTried = tried, dry = e.dry }
+	measuring = mine
+	local ok, handle = pcall(P.FindMany, c, { x = x, y = y, z = e.z, reach = e.z and city.GOAL or nil }, { pt }, function(got, _, answer)
+		if measuring ~= mine then return end
+		mine.job = nil
+		local m = type(got) == "table" and got[1] or nil
+		local checked = type(answer) == "table" and answer.walkChecked == true
+		local priced = type(m) == "number" and checked
+		if priced then
+			costs[ci] = m
+			mine.checked = true
+			if yards and type(answer.yards) == "table" then yards[ci] = answer.yards[1] end
+		elseif m == false then
+			costs[ci] = false
+		end
+		mine.capped = e.capped
+		measured(mine, true)
 	end, o, true)
 	if not ok then
 		measuring = nil
@@ -2675,18 +2741,24 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 	if not others then return false end
 	local e = findMeasure(c, x, y, water, goalZ)
 	if e then
-		local start, other = nil, false
+		local start, other, unpricedChosen = nil, false, nil
 		for _, p in ipairs(pick) do
 			if p.start then
 				-- The player was out of reach, or has walked away from where their walk was measured.
 				local dx, dy = p.wx - (e.sx or p.wx), p.wy - (e.sy or p.wy)
 				if not e.si or (dx == 0 and dy == 0 and e.pts[e.si].z ~= p.z) or dx * dx + dy * dy > START_NEAR * START_NEAR then start = p end
-			elseif not placeIndex(e, p.wx, p.wy, p.z) then
-				other = true
-				break
+			else
+				local idx = placeIndex(e, p.wx, p.wy, p.z)
+				if not idx then
+					other = true
+					break
+				elseif p.chosen and e.capped and e.costs and e.costs[idx] == nil and not (e.cappedTried and e.cappedTried[idx]) then
+					unpricedChosen = p
+				end
 			end
 		end
-		if not (start or other or e.stale) then return false end
+		if not (start or other or unpricedChosen or e.stale) then return false end
+		if unpricedChosen and not other and not e.stale and remeasureChosen(P, e, c, x, y, water, unpricedChosen) then return true end
 		if start and not other and not e.stale and remeasureStart(P, e, c, x, y, water, start) then return true end
 	end
 	-- The places picked, the player's walk, and those the last measure had.
