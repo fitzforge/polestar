@@ -17,3 +17,5 @@ section: players
   are on.
 - The guide window's menu lists each group's entries in A to Z order, and
   Open tabs shows your guides beside the menu when you rest the pointer on it.
+- The compact heads-up card cuts a long button label short, so its title
+  keeps room on the line.

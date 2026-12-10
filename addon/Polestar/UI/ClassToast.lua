@@ -316,7 +316,7 @@ end
 -- the card's menu when it has more to offer (its second button, its "stop
 -- these") and the close button; its other lines are the tooltip's
 -- (CT.CompactTip). Later is the close button's.
-local CPAD, CRING = 8, 24
+local CPAD, CRING, ACT_SHARE = 8, 24, 0.45
 local function compactLayout(f, width)
 	local m = f.psModel or {}
 	local stripe = Theme.House("cardFacts") and 0 or STRIPE
@@ -328,8 +328,16 @@ local function compactLayout(f, width)
 	for _, b in ipairs(f.SpellRow) do b:Hide() end
 	local act = m.act and f.Act or nil
 	f.Act:SetShown(act ~= nil)
-	-- The full card may have wrapped this button taller: back to one line.
-	if act then fitButton(act, math.huge) end
+	-- The full card may have wrapped this button taller: back to one line. A long label ("Show me the auctioneer")
+	-- is cut short at ACT_SHARE of the card, so the title keeps the rest of the line (as the window's notices do).
+	if act then
+		fitButton(act, math.huge)
+		local cap = floor(width * ACT_SHARE)
+		if act:GetWidth() > cap then
+			act:SetWidth(cap)
+			act.Label:SetWidth(max(1, cap - 2 * Theme.Metric("buttonPad", 16)))
+		end
+	end
 	f.Extra:SetShown(m.more ~= nil or m.off ~= nil)
 	local h = max(CRING, act and act:GetHeight() or 0, f.Close:GetHeight())
 	local mid = -(CPAD + h / 2)

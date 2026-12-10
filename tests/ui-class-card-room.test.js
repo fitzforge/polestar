@@ -129,6 +129,30 @@ test('on the pill bar the heads-up card on the window is bare text; on its own s
 	assert.deepEqual(out.slim, out.plain, 'the slim bar: its own look again, without a new placing');
 });
 
+// The compact card (toasts.headsup.compact): a long action label is cut short at 45% of the card, so the title
+// keeps the rest of the line; a short one keeps its own width.
+test('the compact heads-up card caps a long button and leaves a short one as it is', () => {
+	const [out] = run(`
+		Polestar.Set("toasts.headsup.compact", true)
+		local function show(label)
+			local card = {}
+			for k, v in pairs(CARD) do card[k] = v end
+			card.act = { label = label, run = function() end }
+			CT.ShowCard(card)
+			stub.advance(1)
+			return { w = CT.frame.Act:GetWidth(), card = CT.frame:GetWidth(), label = CT.frame.Act.Label:GetWidth() }
+		end
+		local res = { long = show("Show me the auctioneer and the rest of the long way there") }
+		CT.frame.Later:Click()
+		stub.advance(1)
+		res.short = show("Go")
+		emit(res)`);
+	const cap = Math.floor(out.long.card * 0.45);
+	assert.ok(out.long.w <= cap, `a long label is cut short at 45% of the card (${out.long.w} > ${cap})`);
+	assert.ok(out.long.label > 0 && out.long.label < out.long.w, `its label fits inside the button (${out.long.label} / ${out.long.w})`);
+	assert.ok(out.short.w < cap && out.short.w > 0, `a short label keeps its own width (${out.short.w})`);
+});
+
 test('under the cap the goals scroll in whole rows: every stop and the last one start on a row', () => {
 	const [first, stops] = run(`
 		local last = goals.psContentH - goals.psViewH
