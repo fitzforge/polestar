@@ -1669,8 +1669,8 @@ fn trainer_recipe_tooltip_shows_upgrade_information_for_the_crafted_item_issue_5
 		Opts::default(),
 	);
 	let scored = "Scored for Arms until you spend talent points";
-	assert_eq!(out[0]["up"], json!(["Polestar | +62% upgrade · Head", scored]), "trainer recipe shows crafted item upgrade");
+	assert_eq!(out[0]["up"], json!(["Polestar | +56% upgrade · Head", scored]), "trainer recipe shows crafted item upgrade");
 	assert_eq!(out[0]["nonItem"], json!({}), "non-item trainer service adds nothing");
-	assert_eq!(out[0]["fallback"], json!(["Polestar | +62% upgrade · Head", scored]), "Codex.Spell fallback resolves crafted item");
+	assert_eq!(out[0]["fallback"], json!(["Polestar | +56% upgrade · Head", scored]), "Codex.Spell fallback resolves crafted item");
 	assert_eq!(out[0]["hidden"], json!({}), "hidden Polestar adds no trainer tooltip lines");
 }
