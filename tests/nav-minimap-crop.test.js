@@ -49,6 +49,40 @@ emit(r)`,
 	assert.equal(out.square.top, 0);
 });
 
+// WoW: Forever draws no Line region inside a frame that clips its children, so the route line's frame hangs on the
+// Minimap outside the face's clipping, and the strokes keep inside a cropped square map's shown part themselves.
+test('route strokes stop at a cropped square minimap\'s shown edge, with no clipping frame over them', () => {
+	const out = runAddon({
+		stubs: ['stub_nav.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml', 'Maps/RouteStrokes.lua'] }],
+		login: true,
+		script: `local S = Polestar.RouteStrokes
+-- A walk from the player 1000 yd north, far past the top of a 200 yd view.
+local path = S.Path("walk", { { 1, 0, 0 }, { 1, 1000, 0 } })
+local function top(style, square, cropY)
+	local buffer = S.New()
+	S.Minimap(buffer, { path }, { c = 1, x = 0, y = 0, radius = 200, facing = 0, width = 140, height = 140, scale = 1,
+		square = square, cropX = 0, cropY = cropY, style = style, colors = { walk = { 1, 1, 1 } } })
+	local y = -math.huge
+	for i = 1, buffer.n do y = math.max(y, buffer.y1[i], buffer.y2[i]) end
+	return y
+end
+GetMinimapShape = function() return "SQUARE" end
+Minimap:SetHitRectInsets(0, 0, 17.5, 17.5)
+stub.advance(0.5)
+local clipped, f = false, Polestar.Pins.MinimapCover(3, true)
+while f do clipped = clipped or f.clips == true; f = f:GetParent() end
+emit({ line = top("line", true, 17.5), dots = top(nil, true, 17.5), whole = top("line", true, 0),
+	round = top("line", false, 17.5), faceClips = Polestar.Pins.MinimapFace().clips, coverClipped = clipped })`,
+	}).emitted[0];
+	assert.ok(out.line <= -17.5 && out.line > -17.5 - 6, `the line stops at the shown edge (${out.line})`);
+	assert.ok(out.dots <= -17.5 && out.dots > -17.5 - 12, `the dots stop at the shown edge (${out.dots})`);
+	assert.ok(out.whole > -17.5, `uncropped: up to the canvas rim (${out.whole})`);
+	assert.ok(out.round > -17.5, `a round map has no crop (${out.round})`);
+	assert.equal(out.faceClips, true, 'the face still clips pins on a square map');
+	assert.equal(out.coverClipped, false, 'the route line\'s frame has no clipping frame over it');
+});
+
 // EllesmereUI moves the Minimap out of MinimapCluster a frame after it loads. A frame anchored to the Minimap before
 // the move has no size in the client and draws nothing (the route line's frame: no line on the minimap); the face and
 // the covers on it are anchored again once the move is seen.

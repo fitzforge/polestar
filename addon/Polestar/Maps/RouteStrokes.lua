@@ -624,16 +624,19 @@ end
 --   view = { c, x, y          the player: continent, wx, wy
 --            radius, facing   view radius in yards, turned by facing (radians; 0 north-up)
 --            width, height, scale, square,
+--            cropX, cropY     px a cropped square map leaves off each side and top/bottom (0: none)
 --            goalC, goalX, goalY, goalRadius   the guide pin (radius in units), or goalC nil
 --            colors, from, fromIndex           as the world map's
 --            style, lineWidth, dot, spacing,
 --            laterAlpha, tail, dash            as the world map's (no chevrons here) }
 ---------------------------------------------------------------------------
 
-local function ClipMinimap(x, y, dx, dy, inset, square)
+-- insetY: a square map's reach up and down (a cropped one's), else inset.
+local function ClipMinimap(x, y, dx, dy, inset, square, insetY)
 	if square then
 		local low, high = ClipAxis(x, dx, 0, 1, -inset, inset)
-		if low then return ClipAxis(y, dy, low, high, -inset, inset) end
+		insetY = insetY or inset
+		if low then return ClipAxis(y, dy, low, high, -insetY, insetY) end
 		return nil
 	end
 	local a, b, c = dx * dx + dy * dy, x * dx + y * dy, x * x + y * y - inset * inset
@@ -654,7 +657,7 @@ function Strokes.Project(wx, wy, x, y, radius, cosine, sine)
 end
 local Project = Strokes.Project
 
-local mmSquare, mmInset, mmWithin, mmLine, mmGap
+local mmSquare, mmInset, mmWithin, mmLine, mmGap, mmCropX, mmCropY
 local mmC, mmX, mmY, mmRadius, mmCos, mmSin
 
 -- Lines and strokes leave out what lies within mmGap of the centre (the
@@ -663,7 +666,7 @@ local mmC, mmX, mmY, mmRadius, mmCos, mmSin
 local function MinimapSegment(ax, ay, bx, by, color, mode)
 	local inset = mode == "dots" and mmWithin or mode == "line" and mmLine or mmInset
 	local dx, dy = bx - ax, by - ay
-	local low, high = ClipMinimap(ax, ay, dx, dy, inset, mmSquare)
+	local low, high = ClipMinimap(ax, ay, dx, dy, inset - mmCropX, mmSquare, inset - mmCropY)
 	local x1, y1, x2, y2 = (ax + 1) * width / 2, (ay - 1) * height / 2, (bx + 1) * width / 2, (by - 1) * height / 2
 	if low and mode ~= "dots" then
 		local a, b, c = dx * dx + dy * dy, ax * dx + ay * dy, ax * ax + ay * ay - mmGap * mmGap
@@ -708,6 +711,9 @@ function Strokes.Minimap(buffer, paths, view)
 	local cosine, sine = cos(facing or 0), sin(facing or 0)
 	mmC, mmX, mmY, mmRadius, mmCos, mmSin = c, x, y, radius, cosine, sine
 	mmSquare = view.square
+	-- A cropped square map: its shown part, as a share of the canvas's half-width and half-height.
+	mmCropX = mmSquare and (view.cropX or 0) / (width / 2) or 0
+	mmCropY = mmSquare and (view.cropY or 0) / (height / 2) or 0
 	mmInset = 1 - border / min(width, height)
 	mmWithin = mmInset - (dot + RIM * 2) * DOT_ART / scale / min(width, height)
 	mmLine = 1 - (lineWidth + SHADOW * 2) / scale / min(width, height)
@@ -716,7 +722,7 @@ function Strokes.Minimap(buffer, paths, view)
 	local markX, markY
 	if view.goalC == c then
 		local gx, gy = Project(view.goalX, view.goalY, x, y, radius, cosine, sine)
-		if abs(gx) <= 1 and abs(gy) <= 1 and (mmSquare or gx * gx + gy * gy <= 1) then
+		if abs(gx) <= 1 - mmCropX and abs(gy) <= 1 - mmCropY and (mmSquare or gx * gx + gy * gy <= 1) then
 			markX, markY = gx, gy
 			Circle((gx + 1) * width / 2, (gy - 1) * height / 2, view.goalRadius or 0)
 		end
@@ -785,7 +791,7 @@ function Strokes.Minimap(buffer, paths, view)
 				local ax, ay = Project(xs[1], ys[1], x, y, radius, cosine, sine)
 				local bx, by = Project(xs[path.n], ys[path.n], x, y, radius, cosine, sine)
 				local mx, my = (ax + bx) / 2, (ay + by) / 2
-				if abs(mx) <= mmWithin and abs(my) <= mmWithin and (mmSquare or mx * mx + my * my <= mmWithin * mmWithin) then
+				if abs(mx) <= mmWithin - mmCropX and abs(my) <= mmWithin - mmCropY and (mmSquare or mx * mx + my * my <= mmWithin * mmWithin) then
 					Cross((mx + 1) * width / 2, (my - 1) * height / 2, color)
 				end
 			end

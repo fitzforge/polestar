@@ -2257,9 +2257,10 @@ end
 -- The face Polestar draws on (Pins.MinimapFace): the minimap's shown part. A minimap addon that crops the square
 -- canvas with a mask (EllesmereUI's Rectangular map, its WoW Forever square under a title bar) says so with the
 -- minimap's hit rect insets; the face leaves them off and, on a square minimap, clips what it holds to its edges, so
--- no pin, ring, dot or route line shows past the map. A round minimap keeps it unclipped: pins reach over the rim's
--- art there. cropX, cropY: the larger side and top/bottom inset while square (0 on a round map), which clamped
--- pins and dots keep inside. (Fields on Pins: the main chunk is at Lua's 200 locals.)
+-- no pin, ring or dot shows past the map (the route line, on an open cover outside it, keeps inside by itself). A round
+-- minimap keeps it unclipped: pins reach over the rim's art there. cropX, cropY: the larger side and top/bottom inset
+-- while square (0 on a round map), which clamped pins, dots and route strokes keep inside. (Fields on Pins: the main
+-- chunk is at Lua's 200 locals.)
 -- A minimap addon that moves the Minimap to another parent (EllesmereUI takes it out of MinimapCluster a frame after
 -- it loads, and onto a frame of its own when it crops it) leaves every frame anchored to it before the move with no
 -- size: it draws nothing, and what it clips shows nothing, until it is anchored again. ReadFace notices the move,
@@ -2307,10 +2308,12 @@ function Pins.MinimapFace()
 end
 
 -- A frame on the face over the whole minimap, `above` levels over it, for what is placed in the minimap's pixels
--- (route lines, rings, trail dots, areas); PlaceFace keeps it anchored.
-function Pins.MinimapCover(above)
+-- (route lines, rings, trail dots, areas); PlaceFace keeps it anchored. open: on the Minimap itself, outside the
+-- face's clipping, for Line regions (WoW: Forever draws none inside a frame that clips its children); what it holds
+-- keeps to the face itself (FACE.cropX, .cropY).
+function Pins.MinimapCover(above, open)
 	local covers = Pins.FACE.covers
-	local f = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
+	local f = ns.CreateFrameUnder("Frame", nil, open and Minimap or Pins.MinimapFace())
 	f:SetAllPoints(Minimap)
 	f:SetFrameLevel((Minimap:GetFrameLevel() or 1) + above)
 	covers[#covers + 1] = f
