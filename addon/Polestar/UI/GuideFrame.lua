@@ -3993,7 +3993,10 @@ GF.Part(function(GF)
 		GF.FillHere(E)
 		GF.Layout()
 		GF.PaintProgress(true)
-		followCurrent(false)
+		-- The step list in place of the card leaves the goals area unmeasured
+		-- (Layout lays out the card only): nothing to scroll to, and the rows
+		-- it just rebuilt have no heights yet.
+		if not (UI.StepList and UI.StepList.On and UI.StepList.On()) then followCurrent(false) end
 	end
 
 	-- The card again from the view it shows: a summary line opened or closed,
