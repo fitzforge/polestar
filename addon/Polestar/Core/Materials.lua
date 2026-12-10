@@ -11,6 +11,8 @@
 --   Materials.SetWay(guideId, item, way | nil) -> true | false (MATERIALS_CHANGED, guideId; nil: back to the
 --     automatic way)
 --   Materials.BuyRows() -> the running guide's materials to buy, for the shopping list at the Auction House
+--   Materials.Summary(guideId) -> { items, total, toGet, buy, gather, cost, priced } | nil: what a guide's
+--     remaining materials come to before the guide is loaded (UI/Picker.lua's details card, #3649)
 --   Materials.AuctionFrame() -> the open Auction House frame, or nil
 --   Materials.CanSearch() -> whether the open Auction House supports a search
 --   Materials.Search(item, count) -> true: opens a native or Auctionator search for the item and quantity (one native
@@ -639,6 +641,104 @@ function Materials.BuyRows()
 		end
 	end
 	return out
+end
+
+-- What a profession guide's materials come to (what the character still needs),
+-- before the guide is loaded (UI/Picker.lua's details card, #3649). Peeks the
+-- guide's steps and releases them when done. -> nil if the guide has no
+-- remaining material goals, else { items = { { item, name, need, have, toGet,
+-- way, price, info } }, total, toGet, buy, gather, cost, priced }.
+function Materials.Summary(guideId)
+	local G = ns.Guides
+	local def = guideId and G and G.Get and G.Get(guideId)
+	if type(def) ~= "table" then return nil end
+	local steps, fresh = G.Peek(guideId)
+	if type(steps) ~= "table" then
+		G.Unpeek(guideId, fresh)
+		return nil
+	end
+	local okP, player = pcall(Compat.GetPlayerInfo)
+	player = okP and type(player) == "table" and player or {}
+	local sections = def.sections
+	local hasSkill = Compat.GetSkillRank and Compat.Supports and Compat.Supports("skill")
+	local bySec, order = {}, {}
+	for _, step in ipairs(steps) do
+		local n = step.section or 0
+		local sec = n > 0 and sections and sections[n] or nil
+		local passed = false
+		if sec and hasSkill then
+			local rank = Compat.GetSkillRank(sec.skillLine or sec.skill) or 0
+			if sec.to and rank >= sec.to then passed = true end
+		end
+		if not passed and G.Matches(step.only, player) and type(step.goals) == "table" then
+			for _, goal in ipairs(step.goals) do
+				local item = goal.item
+				if item and (goal.t == "auction" or goal.gather) and G.Matches(goal.only, player) then
+					local e = bySec[n]
+					if not e then
+						e = { n = n, items = {}, at = {} }
+						bySec[n] = e
+						order[#order + 1] = e
+					end
+					local row = e.at[item]
+					if not row then
+						row = { item = item, name = goal.itemName or Compat.GetItemName(item) or ("#" .. item), need = 0 }
+						e.at[item] = row
+						e.items[#e.items + 1] = row
+						row.way = Materials.Way(def, item, player)
+					end
+					local count = goal.count or 1
+					if goal.t == "auction" then
+						row.buy, row.need = true, count
+					elseif not row.buy then
+						row.need = max(row.need, count)
+					end
+				end
+			end
+		end
+	end
+	if #order == 0 then
+		G.Unpeek(guideId, fresh)
+		return nil
+	end
+	table.sort(order, function(a, b) return a.n < b.n end)
+	local held, items, byItem = {}, {}, {}
+	for _, e in ipairs(order) do
+		for _, row in ipairs(e.items) do
+			local item = row.item
+			if held[item] == nil then held[item] = (Materials.Have(item)) end
+			local take = min(held[item], row.need)
+			held[item] = held[item] - take
+			local toGet = row.need - take
+			local agg = byItem[item]
+			if not agg then
+				agg = { item = item, name = row.name, need = 0, have = 0, toGet = 0, way = row.way }
+				byItem[item] = agg
+				items[#items + 1] = agg
+			end
+			agg.need = agg.need + row.need
+			agg.have = agg.have + take
+			agg.toGet = agg.toGet + toGet
+		end
+	end
+	G.Unpeek(guideId, fresh)
+	local toGetN, buyN, gatherN, cost, priced = 0, 0, 0, 0, 0
+	for _, agg in ipairs(items) do
+		if agg.toGet > 0 then
+			toGetN = toGetN + 1
+			if agg.way == "buy" then
+				buyN = buyN + 1
+				local price, info = Materials.Price(agg.item, agg.toGet)
+				agg.price, agg.info = price, info
+				if price and not (info and info.short) then
+					cost, priced = cost + price, priced + 1
+				end
+			else
+				gatherN = gatherN + 1
+			end
+		end
+	end
+	return { items = items, total = #items, toGet = toGetN, buy = buyN, gather = gatherN, cost = cost, priced = priced }
 end
 
 -- Searching. Materials.Search opens the game's own buy view of an item at the open Auction House (as a click on it

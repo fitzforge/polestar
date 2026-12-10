@@ -2249,11 +2249,42 @@ local function renderDetails(byId, tabs, active)
 		G.Unpeek(g.id, fresh)
 	end
 	if g.category == "Professions" then
-		-- A profession guide's facts are about the profession: its skill range and the tools it has you get. Its
-		-- levels are the chip above; steps, quests and the zones of both factions' loops say nothing here (Fitz, 0.4.4).
+		-- A profession guide's facts are about the profession: its skill range, the tools it has you get, and what its
+		-- materials come to (what you still need, before the guide is loaded: #3649). Its levels are the chip above;
+		-- steps, quests and the zones of both factions' loops say nothing here (Fitz, 0.4.4).
 		local lo, hi = (type(g.title) == "string" and g.title or ""):match("(%d+)%-(%d+)%s*$")
 		if lo then facts[#facts + 1] = { L["Skill"], lo .. "-" .. hi } end
 		if #info.tools > 0 then facts[#facts + 1] = { L["Tools"], rewards = info.tools } end
+		local M = ns.Materials
+		local ms = M and M.Summary and M.Summary(g.id)
+		if ms then
+			local text, tipLines
+			if ms.toGet == 0 then
+				text = L["All in hand"]
+			else
+				local parts = {}
+				if ms.buy > 0 then parts[#parts + 1] = string.format(L["%d to buy"], ms.buy) end
+				if ms.gather > 0 then parts[#parts + 1] = string.format(L["%d to gather"], ms.gather) end
+				text = table.concat(parts, ", ")
+				if ms.priced > 0 and ns.MoneyText then
+					local money = ns.MoneyText(ms.cost)
+					text = text .. DOT .. (ms.priced == ms.buy and string.format(L["about %s"], money)
+						or string.format(L["about %s (%d of %d priced)"], money, ms.priced, ms.buy))
+				end
+				tipLines = {}
+				local shown = 0
+				for _, e in ipairs(ms.items) do
+					if e.toGet > 0 then
+						shown = shown + 1
+						if shown <= 12 then
+							tipLines[#tipLines + 1] = string.format("%s %s", ns.Thousands and ns.Thousands(e.toGet) or tostring(e.toGet), e.name)
+						end
+					end
+				end
+				if shown > 12 then tipLines[#tipLines + 1] = string.format(L["+%d more"], shown - 12) end
+			end
+			facts[#facts + 1] = { L["Materials"], text, ms.toGet == 0 and "textDim" or nil, tip = tipLines and L["Materials"] or nil, tipLines = tipLines }
+		end
 	else
 		if g.stepCount then facts[#facts + 1] = { L["Steps"], tostring(g.stepCount) } end
 		if info.quests > 0 then facts[#facts + 1] = { L["Quests"], tostring(info.quests) } end
@@ -2363,10 +2394,12 @@ local function renderDetails(byId, tabs, active)
 			W.Color(row.Value, f[3] or "text")
 			local cut = false
 			if type(f[2]) == "table" then cut = fitZones(row.Value, f[2]) else row.Value:SetText(f[2]) end
-			row.Hit.psTip = cut and f[1] or nil
-			row.Hit.psTipLines = cut and { table.concat(f[2], ARROW) } or nil
-			row.Hit:SetShown(cut)
-			row.Hit:EnableMouse(cut)
+			local tip = cut and f[1] or f.tip
+			local tipLines = cut and { table.concat(f[2], ARROW) } or f.tipLines
+			row.Hit.psTip = tip
+			row.Hit.psTipLines = tipLines
+			row.Hit:SetShown(tip ~= nil)
+			row.Hit:EnableMouse(tip ~= nil)
 			at(row.Label, DPAD, y + 1)
 			row.Value:ClearAllPoints()
 			at(row.Value, DPAD + factW, y)
@@ -3426,3 +3459,5 @@ end
 ns.On("GUIDES_REGISTERED", guidesChanged)
 ns.On("PACKS_CHANGED", guidesChanged)
 ns.On("TABS_CHANGED", function() P.Render() end)
+ns.On("MATERIALS_CHANGED", function() if win and win:IsShown() then P.Render() end end)
+ns.On("MATERIALS_PRICES", function() if win and win:IsShown() then P.Render() end end)
