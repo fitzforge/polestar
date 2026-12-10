@@ -36,6 +36,15 @@ async function* reporter(source) {
 }
 
 const key = (f) => `${f.file}\u0000${f.name}`;
+// Tests split out of tests/guides-reported.test.js into tests/guides-reported-*.test.js keep their exact test names:
+// while next's public-data baseline or base checkout still holds the pre-split file, fall back to it after checking
+// the split file itself.
+const SPLIT_GUIDES_REPORTED = /^tests\/guides-reported-[^/]+\.test\.js$/;
+const PRE_SPLIT_GUIDES_REPORTED = 'tests/guides-reported.test.js';
+const lookupFiles = (file) => (SPLIT_GUIDES_REPORTED.test(file) ? [file, PRE_SPLIT_GUIDES_REPORTED] : [file]);
+const lookupKeys = (f) => lookupFiles(f.file).map((file) => key({ file, name: f.name }));
+const baseFile = (file, baseDir) => lookupFiles(file).find((cand) => fs.existsSync(path.join(baseDir, cand))) || null;
+
 // A JSON lines file -> [{ file, name, ok? }]; a missing file is none.
 function read(file) {
 	if (!fs.existsSync(file)) return [];
@@ -46,11 +55,21 @@ function read(file) {
 // checkout's copy of its file (a baseline from before passes were recorded).
 function seenOnNext(baseline, baseDir) {
 	const names = new Set(baseline.map(key));
-	if (baseline.some((f) => f.ok)) return (f) => names.has(key(f));
+	if (baseline.some((f) => f.ok)) return (f) => lookupKeys(f).some((k) => names.has(k));
+	const texts = new Map();
+	const readBase = (file) => {
+		if (!texts.has(file)) {
+			const p = path.join(baseDir, file);
+			texts.set(file, fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null);
+		}
+		return texts.get(file);
+	};
 	return (f) => {
 		if (!baseDir) return true;
-		const p = path.join(baseDir, f.file);
-		return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes(f.name);
+		return lookupFiles(f.file).some((file) => {
+			const text = readBase(file);
+			return text !== null && text.includes(f.name);
+		});
 	};
 }
 
@@ -60,6 +79,7 @@ function seenOnNext(baseline, baseDir) {
 // older than the base: a test merged to next since is not in it. One failing in the base checkout too is next's,
 // known; one passing there is new; one the base has not (the pull request's own) stays unseen.
 function compare(baseline, run, { baseDir = null, baseRun = [] } = {}) {
+	const baselineNames = new Set(baseline.map(key));
 	const failing = new Set(baseline.filter((f) => !f.ok).map(key));
 	const seen = seenOnNext(baseline, baseDir);
 	const onBase = new Map();
@@ -70,7 +90,15 @@ function compare(baseline, run, { baseDir = null, baseRun = [] } = {}) {
 		const k = key(f);
 		if (f.ok || done.has(k)) continue;
 		done.add(k);
-		const where = failing.has(k) ? out.known : seen(f) ? out.added : onBase.get(k) === 'fail' ? out.known : onBase.get(k) === 'pass' ? out.added : out.unseen;
+		const ks = lookupKeys(f);
+		const baseMatch = ks.find((x) => baselineNames.has(x));
+		const rerunStatus = ks.map((x) => onBase.get(x)).find(Boolean);
+		const where = baseMatch
+			? (failing.has(baseMatch) ? out.known : out.added)
+			: seen(f) ? out.added
+			: rerunStatus === 'fail' ? out.known
+			: rerunStatus === 'pass' ? out.added
+			: out.unseen;
 		where.push({ file: f.file, name: f.name });
 	}
 	return out;
@@ -80,9 +108,10 @@ function compare(baseline, run, { baseDir = null, baseRun = [] } = {}) {
 // only with its parent's, which fails with it and so is listed too), then the files the base has.
 function rerunArgs(unseen, baseDir) {
 	const exact = (name) => `^${name.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}$`;
-	const files = [...new Set(unseen.map((f) => f.file))].filter((f) => fs.existsSync(path.join(baseDir, f)));
-	if (!files.length) return [];
-	const names = [...new Set(unseen.filter((f) => files.includes(f.file)).map((f) => f.name))];
+	const mapped = unseen.map((f) => ({ file: baseFile(f.file, baseDir), name: f.name })).filter((f) => f.file);
+	if (!mapped.length) return [];
+	const files = [...new Set(mapped.map((f) => f.file))];
+	const names = [...new Set(mapped.map((f) => f.name))];
 	return [...names.map((n) => `--test-name-pattern=${exact(n)}`), ...files];
 }
 
