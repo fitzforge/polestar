@@ -16,17 +16,27 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
 			stub.login()
-			local O, L = Polestar.UI.Options, Polestar.L
+			local O = Polestar.UI.Options
 			Polestar.Set("ui.optionsSize", { 1500, 900 })
+			-- The row's own tab (it may move between tabs), with super compact on: off, its section may draw no rows.
+			local spec
+			for _, x in ipairs(O.AllControls()) do if x.key == "ui.minimalOrder" then spec = x end end
+			assert(spec, "the Order control is registered")
+			Polestar.Set("ui.minimal", true)
 			Polestar.UI.ShowOptions()
 			stub.advance(0.5)
-			O.Grouped.Select("guidewindow", L["Window"])
+			O.Grouped.Select("guidewindow", spec.tab or "")
 			stub.advance(0.1)
-			local row
-			for c, r in pairs(O.view.cache or {}) do
-				if c.key == "ui.minimalOrder" then row = r end
+			local row, lines
+			local function find()
+				row = nil
+				for c, r in pairs(O.view.cache or {}) do
+					if c.key == "ui.minimalOrder" then row = r end
+				end
+				assert(row, "the Order row on its tab")
+				lines = row.psLineBy
 			end
-			assert(row, "the Order row on Guide window > Window")
+			find()
 			local function names()
 				local t = {}
 				for _, k in ipairs(row.psOrder) do t[#t + 1] = row.psLineBy[k].Name:GetText() end
@@ -34,12 +44,15 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 			end
 			local function click(b) b:GetScript("OnClick")(b, "LeftButton") end
 			local res = { first = names() }
-			local lines = row.psLineBy
 			res.ends = { lines.otherTab.Up:IsEnabled(), lines.journey.Down:IsEnabled(), lines.notice.Up:IsEnabled() }
-			-- Off while super compact is: a press moves nothing.
+			-- Off while super compact is: a press on the row as it stood moves nothing.
+			Polestar.Set("ui.minimal", false)
+			stub.advance(0.1)
 			click(lines.otherTab.Down)
 			res.off = Polestar.Get("ui.minimalOrder")
 			Polestar.Set("ui.minimal", true)
+			stub.advance(0.1)
+			find()
 			click(lines.otherTab.Down)
 			res.down = Polestar.Get("ui.minimalOrder")
 			click(lines.journey.Up)
