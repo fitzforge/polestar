@@ -1135,9 +1135,9 @@ end
 function Compat.ItemKind(itemID)
 	local fn = type(itemID) == "number" and C_Item and C_Item.GetItemInfoInstant
 	if not fn then return nil end
-	local ok, id, _, _, _, _, classID, subclassID = pcall(fn, itemID)
+	local ok, id, _, _, equipLoc, _, classID, subclassID = pcall(fn, itemID)
 	if not (ok and id) then return nil end
-	return classID, subclassID
+	return classID, subclassID, equipLoc
 end
 
 -- An item's level (C_Item.GetItemInfo's itemLevel) from its id or link, or

@@ -148,8 +148,9 @@ end
 function QoL.DisenchantLine(itemID, link)
 	local C = ns.Compat
 	if not (itemID and C and C.GetSkillRank and C.GetSkillRank(ENCHANTING)) then return nil end
-	local classID = C.ItemKind(itemID)
+	local classID, _, equipLoc = C.ItemKind(itemID)
 	if classID ~= 2 and classID ~= 4 then return nil end
+	if equipLoc == "INVTYPE_BODY" or equipLoc == "INVTYPE_TABARD" then return nil end
 	local quality = C.GetItemQuality(itemID)
 	if quality ~= 2 and quality ~= 3 then return nil end
 	return QoL.DisenchantText(classID, quality, C.ItemLevel(link or itemID))
