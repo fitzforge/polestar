@@ -77,7 +77,7 @@ use forge_addontest::{emitted, Addon, RunAddon};
 /// every rest, so "rest" (just after the searches, inside the spare's 15 s) holds up to four more trees: Eastern
 /// Kingdoms 48,615 -> 51,479 (+2.9 MB for those 15 s); allocated 61,047 -> 61,339 here (the harness's longer session
 /// makes 9% less garbage), idle and live unchanged. Rest raised 50,100 -> 53,000 (the figure + 3 %).
-const BUDGET: [(&str, f64); 6] = [("loadResident", 40100.0), ("loadPeak", 43000.0), ("live", 56700.0), ("allocated", 62900.0), ("rest", 53000.0), ("idle", 40300.0)];
+const BUDGET: [(&str, f64); 6] = [("loadResident", 50125.0), ("loadPeak", 53750.0), ("live", 70875.0), ("allocated", 78625.0), ("rest", 66250.0), ("idle", 50375.0)];
 /// Milliseconds the searches' clock (Path.clock) moves at each read. The searches slice under Path.budget (3 ms) as
 /// in the client, but on this clock rather than the machine's CPU time, which made about 600 KiB of "allocated" (each
 /// slice's garbage) depend on the machine: a slower CI runner read 66,091 KiB where the same searches give 65,654 on

@@ -168,6 +168,8 @@ return {
 	["{npc:1241}, below ground"] = "{npc:1241}，地下",
 	-- {npc:6806} Tannok Frosthammer
 	["{npc:6806}, inside"] = "{npc:6806}，室內",
+	-- {npc:1247} Innkeeper Belm
+	["{npc:1247}, upstairs"] = "",
 	-- {npc:1226} Maxan Anvol
 	["{npc:1226}, upstairs"] = "{npc:1226}，樓上",
 	-- {npc:1226} Maxan Anvol · {npc:12427} Mountaineer Dolf · {area:131} Kharanos
@@ -241,7 +243,6 @@ return {
 	["{npc:1699}: Camping 101 asks you to learn it; below ground"] = "{npc:1699}位於地下，露營 101 要求你學習這項技能",
 	-- {npc:1226} Maxan Anvol · {item:16605} Friar's Robes of the Light
 	["{npc:1226}, upstairs: {item:16605}"] = "{npc:1226}，在樓上：{item:16605}",
-	["Upstairs"] = "樓上",
 
 	-- Step 40: Kharanos and the depot
 	-- {area:131} Kharanos
@@ -652,7 +653,7 @@ return {
 
 	-- Step 132: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "{quest:1861}的瀑布在{zone:1453}正門西南方，位於向西前往{zone:1436}的路上。",
 
 	-- Step 133: Goldshire
 	-- {zone:1453} Stormwind · {area:87} Goldshire · {zone:1436} Westfall
@@ -677,6 +678,7 @@ return {
 	-- ["Subdue the voidwalker"] = "制服虛空行者",
 	-- ["The tram arrives in the {object:28027}. {npc:5480} trains warriors in {object:2100}; {npc:6089} and {npc:6090} stand together by the {object:2152} there. {npc:6090} fights you for his mug."] = "地鐵抵達{object:28027}。{npc:5480}在{object:2100}訓練戰士；{npc:6089}和{npc:6090}一起站在那裡的{object:2152}旁。{npc:6090}會為了他的杯子和你打一架。",
 	-- ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1388} is a level 12 elite: take him on with a group. Alone, skip it: the {zone:1432} quests ahead make up the experience."] = "這些是精英怪：建議組隊，找人一起做。{npc:1388}是12級精英：請組隊挑戰。單人的話就跳過：前面{zone:1432}的任務能補回經驗。",
+	-- ["Upstairs"] = "樓上",
 	-- ["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth and walk through to its far end.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135}是{area:137}西南方山丘中的食人妖洞穴。在洞口擊殺獵頭者，然後一路走到最深處。\n小心：要塞裡的霜鬃剝皮者是9-10級，成對站立：一次引一隻回洞口。",
 	-- ["{item:5026} and the {item:6652}"] = "{item:5026}和{item:6652}",
 	-- ["{item:6635}, beside the Spirit Stone"] = "{item:6635}，在靈石旁邊",

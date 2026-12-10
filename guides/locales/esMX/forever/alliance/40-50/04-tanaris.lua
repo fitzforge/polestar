@@ -83,8 +83,7 @@ return {
 	-- {area:979} Sandsorrow Watch
 	["The pool by {area:979}"] = "El estanque junto a {area:979}",
 	-- {area:979} Sandsorrow Watch · {area:976} Gadgetzan
-	-- was: ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "Cabalga al noroeste hasta el campamento trol Furiarena en {area:979}. Usa la {item:8584} al borde de su estanque para tomar la muestra; los trols están cerca, así que atrae primero al más cercano.\nCuidado: tomar la muestra hace salir de la arena escarabajos (nivel 44-47) que te atacan: tómala, aléjate de los trols y pelea con los escarabajos de uno en uno."
-	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "",
+	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "El estanque está en el campamento trol Furiarena de {area:979}, al noroeste de {area:976}; los trols están cerca, así que atrae primero al más cercano.\nCuidado: tomar la muestra hace salir de la arena escarabajos (nivel 44-47) que te atacan: tómala, aléjate de los trols y pelea con los escarabajos de uno en uno.",
 	-- {item:8585} Tapped Dowsing Widget
 	["Gives the {item:8585}"] = "Da el {item:8585}",
 	-- {area:979} Sandsorrow Watch
@@ -120,7 +119,7 @@ return {
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "{area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
-	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "",
+	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "El campamento de excavación está en {area:1938}, al sur. El yelmo detector de {npc:7771} muestra los montículos de {quest:3161}, abundantes en la arena alrededor del campamento y al suroeste, hacia los ogros.",
 	-- {npc:7771} Marvon Rivetseeker · {quest:3380} The Sunken Temple
 	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "{npc:7771}: {quest:3380}, de Angelas en Plumaluna",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan

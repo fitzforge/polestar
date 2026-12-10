@@ -268,7 +268,7 @@ fn slash_commands_list_switch_and_close_tabs_guide_state_for_the_picker() {
 	assert_eq!(out["states"], json!(["started", "started", "new"]));
 }
 
-// The class quest heads-up (UI/ClassToast.lua) opens a Class guide in a tab of its own; once its quests
+// A Class guide open in a tab of its own (the class quest banner's "Open in a tab"); once its quests
 // are handed in there, the leveling tab's step for the same quests counts done from the quest log.
 #[test]
 fn a_class_chain_finished_in_its_own_tab_passes_the_leveling_route_s_class_step() {

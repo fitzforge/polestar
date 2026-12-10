@@ -25,6 +25,8 @@ return {
 	["The boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street. {npc:3666} stands upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "El barco atraca al oeste de la aldea. El maestro de vuelo está en la colina al sur de la posada; los que dan misiones están repartidos por la calle principal. {npc:3666} está arriba en la posada: sube por la escalera de adentro, la flecha no distingue los pisos.",
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn"] = "{npc:3666}, arriba en la posada",
+	-- {npc:6737} Innkeeper Shaussiy
+	["{npc:6737}, in the same inn"] = "",
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "La tortuga esquelética",
@@ -51,7 +53,7 @@ return {
 	["Bears and the Blackwood camp"] = "Osos y el campamento Bosque Negro",
 	-- {area:442} Auberdine
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "",
+	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "Los osos cardo rabiosos recorren las colinas al sur de {area:442}. Todavía no hay nada que matar en el campamento de fúrbolgs.",
 	-- {npc:3701} Tharnariun Treetender
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
 	["the Rabid Thistle Bears nearest {npc:3701}"] = "los osos cardo rabiosos más cercanos a {npc:3701}",
@@ -69,7 +71,7 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "El cristal rojo",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "{object:175524} está en una cornisa de las montañas al este de {area:447}.",
 
 	-- Step 12: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature
@@ -136,7 +138,7 @@ return {
 
 	-- Step 22: Ameth'Aran
 	-- {area:447} Ameth'Aran
-	["The flame burns in the south of the {area:447} ruins, to the north."] = "",
+	["The flame burns in the south of the {area:447} ruins, to the north."] = "La llama arde en el sur de las ruinas de {area:447}, al norte.",
 
 	-- Step 23: Anaya's Pendant
 	-- {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer

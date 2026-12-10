@@ -296,7 +296,7 @@ fn left_pane_the_rail_holds_the_sections_and_options_the_sidebar_holds_the_categ
 		UI.ShowPicker()
 		local labels, rail = {}, {}
 		for _, b in ipairs(PolestarPicker.navButtons) do
-			if b:IsShown() then labels[#labels + 1] = b.Label:GetText() .. " " .. b.Count:GetText() end
+			if b:IsShown() then labels[#labels + 1] = b.Label:GetText() .. " " .. (rawget(b, "Count") and b.Count:GetText() or "") end
 		end
 		for _, b in ipairs(PolestarPicker.railButtons) do
 			if b:IsShown() then rail[#rail + 1] = b.Label:GetText() .. (b.Bar:IsShown() and "*" or "") end

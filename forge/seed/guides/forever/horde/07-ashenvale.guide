@@ -9,6 +9,8 @@ next forever/horde/30-40/01-hillsbrad-foothills
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: Freewind Post is bound on the return with the Galak hand-ins, not on the first stop (#1563): the
+# canyon work around the post uses no hearth, and a bind on the first stop sent players back up the lift for it alone.
 # forever/horde/04-the-barrens ends at Seereth's camp after Stonetalon: this guide opens with the walk east to the
 # Crossroads' flight master (or the hearth to Camp Taurajo, where the last guide bound it), and its Great Lift step takes
 # Calling in the Reserves (5881, from Maggran at Sun Rock) to Grish Longrunner and Message to Freewind Post (4542)

@@ -142,12 +142,16 @@ fn switching_a_pack_off_closes_its_tabs_and_keeps_them_saved_on_again_they_retur
 fn saved_tabs_and_absent_guides_restore_past_the_old_login_limit() {
 	let many = (1..=12).map(|i| format!("\"gone/{i}\"")).collect::<Vec<_>>().join(", ");
 	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ \"test/1\", {many}, [15] = \"test/2\" }}, activeTab = 15 }}");
-	let out = run(false, Some(&saved), r#"
+	let out = run(
+		false,
+		Some(&saved),
+		r#"
 		local r = { login = ids() }
 		for i = 3, 7 do E.OpenTab("test/" .. i, false) end
 		r.saved = PolestarCharDB.tabs
 		emit(r)
-	"#);
+	"#,
+	);
 	assert_eq!(out["login"], json!({ "tabs": ["test/1", "test/2"], "active": 2 }));
 	let expected: Vec<_> = (1..=7).map(|i| format!("test/{i}")).chain((1..=12).map(|i| format!("gone/{i}"))).collect();
 	assert_eq!(out["saved"], json!(expected));

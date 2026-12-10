@@ -822,7 +822,7 @@ finish(7001, 5)
 local function nav()
 	local items = {}
 	for _, b in ipairs(PolestarPicker.navButtons) do
-		if b:IsShown() then items[#items + 1] = { b.psKey, b.Count:IsShown() and b.Count:GetText() or "" } end
+		if b:IsShown() then items[#items + 1] = { b.psKey, rawget(b, "Count") and b.Count:IsShown() and b.Count:GetText() or "" } end
 	end
 	return items
 end
@@ -970,9 +970,6 @@ take(7001)
 local menuOff = F.MenuItems()[1].icon
 assert(F.Start())
 stub.advance(1)
-local GF = UI.GuideFrame
-GF.Refill()
-local banner = tostring(GF.parts.banner.Icon:GetTexture())
 local menuOn = F.MenuItems()[1].icon
 local section
 for _, s in ipairs(UI.Picker.Sections()) do if s.key == "FreeMode" then section = s.icon end end
@@ -981,19 +978,18 @@ stub.advance(0.3)
 local settings
 for _, x in ipairs(Polestar.UI.Options.AllControls()) do if x.kind == "button" and x.label == "Free mode" then settings = x.icon end end
 local P = page()
-emit({ menuOff = menuOff, menuOn = menuOn, banner = banner, section = section, settings = settings, start = tostring(P.parts.Start.Icon:GetTexture()) })
+emit({ menuOff = menuOff, menuOn = menuOn, section = section, settings = settings, start = tostring(P.parts.Start.Icon:GetTexture()) })
 "#);
 	let o = &out[0];
 	for k in ["menuOff", "menuOn", "section", "settings"] {
 		assert_eq!(text(&o[k]), "icon-freemode", "{k}");
 	}
-	for k in ["banner", "start"] {
-		assert!(text(&o[k]).ends_with("icon-freemode"), "{k}: {}", o[k]);
-	}
+	assert!(text(&o["start"]).ends_with("icon-freemode"), "start: {}", o["start"]);
 }
 
 // While Free mode is on, a click on a held quest's pin on the world map pins it first; off, the pins carry no line for
-// it and a click does nothing of Free mode's (free when unused).
+// it and a click does nothing of Free mode's (free when unused). Pins that take no such click offer none: the
+// minimap's copy of a pin, and a quest to pick up (#5035).
 #[test]
 fn a_click_on_a_held_quest_s_pin_on_the_world_map_makes_it_free_mode_s_first_quest_and_again_unpins_it() {
 	let db = build_db(&fixture_dir());
@@ -1004,7 +1000,7 @@ fn a_click_on_a_held_quest_s_pin_on_the_world_map_makes_it_free_mode_s_first_que
 			db.lua_files()
 		),
 		addons: vec![Addon::name("Polestar")],
-		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { qol = { mapObjectives = true, turnInMarkers = true } } }".into())],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { qol = { mapObjectives = true, turnInMarkers = true, availableQuests = true } } }".into())],
 		script: r#"
 local w, sq, F = stub.world, stub.quests, Polestar.Free
 sq.installPins()
@@ -1020,9 +1016,9 @@ local function pinOf(q)
 	end
 end
 local p7, p18 = pinOf(7), pinOf(18)
-local function lines(p)
+local function lines(p, owner)
 	local out = {}
-	local tt = { AddLine = function(_, text) out[#out + 1] = text end }
+	local tt = { AddLine = function(_, text) out[#out + 1] = text end, GetOwner = function() return owner end }
 	p.tooltip(tt)
 	return out[#out]
 end
@@ -1034,6 +1030,9 @@ local off = F.Pinned() or false
 F.Load()
 F.IsOn = function() return true end
 local hint = lines(p7)
+local hintMinimap = lines(p7, Minimap)
+local available = sq.pins.layers["quests.available"].pins[1]
+local hintAvailable = available and lines(available) or false
 p7.onClick("LeftButton")
 local first = F.Pinned()
 local hintPinned = lines(p7)
@@ -1048,7 +1047,7 @@ p7.onClick("LeftButton")
 local shifted = F.Pinned() or false
 IsShiftKeyDown = function() return false end
 p7.onClick("LeftButton", {})
-emit({ hintOff = hintOff, off = off, hint = hint, hintPinned = hintPinned, first = first, second = second, third = third, right = right, shifted = shifted, minimap = F.Pinned() or false })
+emit({ hintOff = hintOff, off = off, hint = hint, hintMinimap = hintMinimap, hintAvailable = hintAvailable, hintPinned = hintPinned, first = first, second = second, third = third, right = right, shifted = shifted, minimap = F.Pinned() or false })
 "#
 		.into(),
 		..Default::default()
@@ -1057,6 +1056,9 @@ emit({ hintOff = hintOff, off = off, hint = hint, hintPinned = hintPinned, first
 	assert_eq!(text(&o["hintOff"]), "  Kobold Vermin: 0/10", "off: the pin's tooltip ends at its progress");
 	assert_eq!(o["off"], false, "off: a click pins nothing");
 	assert_eq!(text(&o["hint"]), "Click to make it Free mode's first quest");
+	assert_eq!(text(&o["hintMinimap"]), "  Kobold Vermin: 0/10", "on the minimap, where a click does not pin, the tooltip offers none");
+	let available = text(&o["hintAvailable"]);
+	assert!(!available.is_empty() && !available.starts_with("Click"), "a quest to pick up takes no click, and its tooltip offers none (#5035): {available:?}");
 	assert_eq!(o["first"], 7, "a click pins the quest");
 	assert_eq!(text(&o["hintPinned"]), "Click to unpin it from Free mode");
 	assert_eq!(o["second"], 18, "another quest's pin takes the first place");

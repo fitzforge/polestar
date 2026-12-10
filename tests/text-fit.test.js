@@ -2,6 +2,7 @@
 // Text stays inside its window. Every scene of `node tools/polestar.js
 // preview` that shows one of Polestar's windows (the guide window, the hub on
 // each section, Options on every page and tab, the welcome, What's new, the
+// ground trail's introduction, the
 // route choice, the rare alert, the alert banner's notice, the report window
 // and the copy window) is laid out through the preview's frame dump, in Open
 // Sans, the game font and Inter, and every visible string is checked against
@@ -19,17 +20,21 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
-const P = require('../tools/commands/preview');
-const { audit, describe, fontsFor, PASSES, interfaceFile, localeCodepoints, localeLua } = require('../tools/preview/fit');
-const { resolve, wrap } = require('../tools/preview/render');
+const { command, tool } = require('./helpers/commands');
+const [P, skipPreviewCmd] = command('preview');
+const [fitMod, skipFit] = tool('preview/fit.js');
+const { audit, describe, fontsFor, PASSES, interfaceFile, localeCodepoints, localeLua } = fitMod || {};
+const [renderMod, skipRender] = tool('preview/render.js');
+const { resolve, wrap } = renderMod || {};
+const skip = skipPreviewCmd || skipFit || skipRender;
 const { LOCALES } = require('../tools/lib/i18n/locales');
 
 const SLACK = 1.15;
-const WINDOWS = new Set(['PolestarGuideFrame', 'PolestarOptions', 'PolestarPicker', 'PolestarWelcome', 'PolestarWhatsNew', 'PolestarRouteChoice', 'PolestarMenu', 'PolestarRareToast', 'PolestarAlert', 'PolestarReport', 'PolestarCopy', 'PolestarTetrisFrame']);
+const WINDOWS = new Set(['PolestarGuideFrame', 'PolestarOptions', 'PolestarPicker', 'PolestarWelcome', 'PolestarWhatsNew', 'PolestarTrailIntro', 'PolestarRouteChoice', 'PolestarMenu', 'PolestarRareToast', 'PolestarAlert', 'PolestarReport', 'PolestarCopy', 'PolestarTetrisFrame']);
 
 // The preview's fonts, every advance SLACK times wider.
-const fonts = fontsFor(SLACK);
-const prelude = P.metricsLua(fonts);
+const fonts = fitMod ? fontsFor(SLACK) : {};
+const prelude = P ? P.metricsLua(fonts) : '';
 
 function auditPanels(label, panels) {
 	const found = [];
@@ -46,9 +51,9 @@ function auditPanels(label, panels) {
 	return found;
 }
 
-const windowed = P.SCENES.filter((s) => s.panels.every((p) => p.roots.every((r) => WINDOWS.has(r))));
+const windowed = P ? P.SCENES.filter((s) => s.panels.every((p) => p.roots.every((r) => WINDOWS.has(r)))) : [];
 
-test('the audit covers the hub, Options, the guide window, the welcome and Tetris', () => {
+test('the audit covers the hub, Options, the guide window, the welcome and Tetris', { skip: skip }, () => {
 	const roots = new Set(windowed.flatMap((s) => s.panels.flatMap((p) => p.roots)));
 	for (const r of ['PolestarGuideFrame', 'PolestarOptions', 'PolestarPicker', 'PolestarWelcome', 'PolestarTetrisFrame']) assert.ok(roots.has(r), r);
 	assert.equal(P.SCENES.find((s) => s.file === 'tetris.svg').panels.length, 3, 'active, paused and game over');
@@ -58,7 +63,7 @@ test('the audit covers the hub, Options, the guide window, the welcome and Tetri
 	}
 });
 
-test('the Tetris preview shows active, paused and game-over states', () => {
+test('the Tetris preview shows active, paused and game-over states', { skip: skip }, () => {
 	const scene = P.SCENES.find((s) => s.file === 'tetris.svg');
 	const labels = scene.panels.map((panel) => P.dumpPanel(panel, prelude).objects
 		.filter((o) => o.kind === 'FontString' && o.shown)
@@ -69,7 +74,7 @@ test('the Tetris preview shows active, paused and game-over states', () => {
 });
 
 for (const scene of windowed) {
-	test(`text fits: ${scene.file}`, () => {
+	test(`text fits: ${scene.file}`, { skip }, () => {
 		const found = auditPanels(scene.file, scene.panels);
 		assert.deepEqual(found, [], `text outside its window:\n${found.join('\n')}`);
 	});
@@ -78,7 +83,7 @@ for (const scene of windowed) {
 // What's new (600 wide) in English and every shipped language, in each font:
 // nothing cut, wider than its box or outside the window, and each note's line
 // on two lines at most, so the newest notes read as short as they are meant to.
-test("text fits: What's new in every language, each note's line on two lines at most", () => {
+test("text fits: What's new in every language, each note's line on two lines at most", { skip: skip }, () => {
 	const panel = P.SCENES.find((s) => s.file === 'whats-new.svg').panels[0];
 	const codepoints = localeCodepoints(Object.keys(LOCALES).map(interfaceFile));
 	const found = [];
@@ -108,7 +113,7 @@ test("text fits: What's new in every language, each note's line on two lines at 
 });
 
 // Options on every page and tab, with every module's pages and the Recorder.
-test('text fits: every Options page and tab', () => {
+test('text fits: every Options page and tab', { skip: skip }, () => {
 	const recorder = P.SCENES.find((s) => s.file === 'options-more.svg').panels[0].before;
 	const pages = runAddon({
 		stubs: ['stub_ui.lua'],
@@ -135,7 +140,7 @@ test('text fits: every Options page and tab', () => {
 // preview stub dumps it): the client breaks it there, as render.js draws it,
 // so no word stands out of its line (the Share tab's profile string, one
 // word of base64, scrolling in its well).
-test('fit: a word wider than its line is found, unless the string breaks between characters', () => {
+test('fit: a word wider than its line is found, unless the string breaks between characters', { skip: skip }, () => {
 	const word = 'eAEBfgGBnsiZm9ybWF0IjoxLCJuYW1lIjoiRGVmYXVsdCIs'.repeat(8);
 	const dump = (nonSpace) => ({
 		objects: [

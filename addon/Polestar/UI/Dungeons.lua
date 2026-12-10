@@ -10,7 +10,14 @@
 -- Forever chip), two per line. The sidebar holds the level bands (For your
 -- level, All dungeons, 10-20 ... 50-60, Raids) with counts; the faction
 -- filter sits at the right of the tab row. Only the cards in view get their
--- painting; the rest are painted as they scroll in.
+-- painting; the rest are painted as they scroll in. Each card has a checkbox
+-- in its painting's corner: the dungeons chosen (kept per character, in
+-- CharState().ui.dungeonsPicked) are one route. While two or more are, a bar
+-- at Home's foot says how many and offers "Pick up their quests"
+-- (Dungeons.PickUpAll: one guide to every chosen dungeon's quests, the
+-- shortest way from where the player stands), "Hand in their quests"
+-- (Dungeons.HandInAll) and Clear; the choice stays for the hand-in after the
+-- runs.
 --
 -- A dungeon page: the zone painting fills the header band with the name,
 -- the facts, a back chevron and the actions: "Hand in the quests" (shown
@@ -24,7 +31,7 @@
 -- quests still to do are worth in levels (Dungeons.QuestXP); hovering it
 -- opens a panel with the XP, a bar of the levels it spans (earned, then
 -- gained) and what was counted.
---   Quests: one panel per quest: the name in its difficulty colour (lifted
+--   Quests: one expandable row per quest: the name in its difficulty colour (lifted
 --   to 4.5:1 on the ground) above a rule, this character's
 --   state (done, in the log, ready, too low, not for your class or race:
 --   muted, as the pick-up guide leaves it out), level and requirement, who
@@ -93,6 +100,8 @@ local SIDE = { Alliance = "A", Horde = "H" }
 local band -- the sidebar's key; nil until the first render picks one
 local page -- the dungeon shown, nil on Home
 local tab = "quests"
+-- Layout and selection of the quest list, with one expanded row.
+local qpass = { rowHeight = 64, gap = 8, quests = {}, plans = {}, tops = {}, painted = {}, plevel = 1 }
 local lootBoss, lootPage, lootBlock
 local filter = ""
 local searchBand -- a band picked while searching: narrows the results (nil: every match), as a guide category does
@@ -142,9 +151,11 @@ local function playerLevel()
 end
 local function memoFor(key, f)
 	local now, w, level = GetTime(), mainWidth(), playerLevel()
-	if memo.key ~= key or memo.f ~= f or memo.w ~= w or memo.level ~= level or now - memo.at > MEMO_SECONDS then
+	if memo.key ~= key or memo.f ~= f or memo.w ~= w or memo.level ~= level or memo.focus ~= qpass.focus
+		or now - memo.at > MEMO_SECONDS then
 		memo.key, memo.f, memo.w, memo.level, memo.at = key, f, w, level, now
-		memo.header, memo.quests = nil, nil
+		memo.focus = qpass.focus
+		memo.header, memo.quests, memo.journal = nil, nil, nil
 	end
 	return memo
 end
@@ -160,6 +171,24 @@ local function uiState()
 	local s = ns.CharState()
 	if type(s.ui) ~= "table" then s.ui = {} end
 	return s.ui
+end
+
+-- The dungeons chosen for one route (the cards' checkboxes, DS.Pick), on one table: this file's main chunk is at its
+-- 190 locals (tests: syntax.rs, every_addon_lua_files_main_chunk_keeps_spare_locals).
+--   DS.Choice.BAR_H                -- the chosen dungeons' bar at Home's foot
+--   DS.Choice.list() -> { key, ... }   -- their keys, in the order chosen (CharState().ui.dungeonsPicked)
+--   DS.Choice.has(key) -> bool
+DS.Choice = { BAR_H = 52 }
+function DS.Choice.list()
+	local s = uiState()
+	if type(s.dungeonsPicked) ~= "table" then s.dungeonsPicked = {} end
+	return s.dungeonsPicked
+end
+function DS.Choice.has(key)
+	for _, k in ipairs(DS.Choice.list()) do
+		if k == key then return true end
+	end
+	return false
 end
 
 local function factionKey()
@@ -500,7 +529,7 @@ end
 local function chip(b, i)
 	local c = b.Chips[i]
 	if not c then
-		c = W.Chip(b)
+		c = W.Chip(b.Details)
 		b.Chips[i] = c
 	end
 	return c
@@ -530,7 +559,14 @@ local function card(i)
 	c.Stats:SetPoint("LEFT", c, "TOPLEFT", PAD - CARD_X, -(CARD_ART + 20))
 	c.Forever = W.Chip(c)
 	c.Yours = W.Chip(c)
-	c:SetScript("OnClick", function(self) DS.Open(self.psKey) end)
+	c:SetScript("OnClick", ns.Hook("click Dungeons c", function(self) DS.Open(self.psKey) end))
+	-- Chosen for one route with other dungeons (DS.Pick), in the painting's corner.
+	c.Pick = W.Checkbox(c, function(self) DS.Pick(c.psKey, self:GetChecked() and true or false) end)
+	c.Pick:SetFrameLevel(c.Art.Over:GetFrameLevel() + 2)
+	c.Pick:SetPoint("TOPRIGHT", c.Art, "TOPRIGHT", -10, -10)
+	c.Pick.psTip = L["Choose it to pick up its quests on one route with the other dungeons you choose."]
+	c.Pick:SetScript("OnEnter", W.SimpleTip)
+	c.Pick:SetScript("OnLeave", W.HideTip)
 	cards[i] = c
 	return c
 end
@@ -602,7 +638,7 @@ end
 local function chainRow(b, i)
 	local r = b.Chains[i]
 	if r then return r end
-	r = CreateFrame("Frame", nil, b)
+	r = CreateFrame("Frame", nil, b.Details)
 	r:SetHeight(CHAIN_H)
 	r.Highlight = W.Fill(r, "chipAccent", "BACKGROUND")
 	r.Highlight:Hide()
@@ -641,7 +677,7 @@ end
 local function tile(b, i)
 	local t = b.Tiles[i]
 	if t then return t end
-	t = CreateFrame("Button", nil, b)
+	t = CreateFrame("Button", nil, rawget(b, "Details") or b)
 	t:SetSize(TILE_W, TILE_H)
 	W.Hover(t)
 	t.Well = CreateFrame("Frame", nil, t)
@@ -656,7 +692,7 @@ local function tile(b, i)
 	t.Name:SetWidth(TILE_W - TILE_H - 14)
 	t:SetScript("OnEnter", tileEnter)
 	t:SetScript("OnLeave", tileLeave)
-	t:SetScript("OnClick", tileClick)
+	t:SetScript("OnClick", ns.Hook("click Dungeons t", tileClick))
 	b.Tiles[i] = t
 	return t
 end
@@ -674,8 +710,25 @@ local function block(i)
 	b = CreateFrame("Frame", nil, pg.Body)
 	Theme.Skin(b, "panel")
 	b.Chains, b.Tiles, b.Chips = {}, {}, {}
+	b.Header = CreateFrame("Button", nil, b)
+	b.Header:SetPoint("TOPLEFT", b, "TOPLEFT")
+	b.Header:SetPoint("TOPRIGHT", b, "TOPRIGHT")
+	b.Header:SetHeight(qpass.rowHeight)
+	local function toggleQuest() DS.ToggleQuest(b.psQuest) end
+	b.Header:SetScript("OnClick", ns.Hook("click Dungeons b.Header", toggleQuest))
+	W.Hover(b.Header)
+	b.Chevron = W.Tex(b.Header, "ARTWORK", "chevron-right", "textDim")
+	b.Chevron:SetSize(12, 12)
+	b.Chevron:SetPoint("RIGHT", b.Header, "RIGHT", -PAD, 4)
+	b.RowPin = pin(b.Header)
+	b.RowPin:SetPoint("RIGHT", b.Chevron, "LEFT", -8, 0)
+	b.RowChain = W.IconButton(b.Header, "link", 22, L["Chain"], toggleQuest, 14)
+	b.RowChain:SetPoint("RIGHT", b.RowPin, "LEFT", -4, 0)
+	local details = CreateFrame("Frame", nil, b)
+	details:SetAllPoints(b)
+	b.Details = details
 	-- What the quest and the chain before it are worth (UI/LevelTip.lua).
-	b.ChainXP = UI.LevelTip.Chip(b, hub)
+	b.ChainXP = UI.LevelTip.Chip(details, hub)
 	b.Glyph = W.Tex(b, "ARTWORK", "icon-accept", "quest")
 	b.Glyph:SetSize(14, 14)
 	b.Glyph:SetPoint("CENTER", b, "TOPLEFT", GUT, -28)
@@ -685,33 +738,33 @@ local function block(i)
 	b.State = W.Chip(b)
 	b.Meta = W.Text(b, "small", "textMuted")
 	b.Meta:SetPoint("TOPLEFT", b, "TOPLEFT", PAD, -44)
-	b.HeadRule = W.Divider(b)
+	b.HeadRule = W.Divider(details)
 	b.HeadRule:SetPoint("TOPLEFT", b, "TOPLEFT", PAD, -62)
 	b.HeadRule:SetPoint("TOPRIGHT", b, "TOPRIGHT", -PAD, -62)
-	b.ObjLabel = label(b, L["Objective"])
-	b.Obj = W.Text(b, "note", "text")
+	b.ObjLabel = label(details, L["Objective"])
+	b.Obj = W.Text(details, "note", "text")
 	b.Obj:SetWordWrap(true)
 	b.Obj:SetJustifyV("TOP")
-	b.StartLabel = label(b, L["Starts"])
-	b.StartPin = pin(b)
-	b.Start = W.Text(b, "label", "text")
+	b.StartLabel = label(details, L["Starts"])
+	b.StartPin = pin(details)
+	b.Start = W.Text(details, "label", "text")
 	b.Start:SetWordWrap(true)
 	b.Start:SetJustifyV("TOP")
-	b.StartLink = CreateFrame("Button", nil, b)
+	b.StartLink = CreateFrame("Button", nil, details)
 	b.StartLink:SetHeight(22)
 	b.StartLink:SetFrameLevel(b.StartPin:GetFrameLevel() + 1)
 	W.Hover(b.StartLink)
 	b.StartLink.psPin = b.StartPin
-	b.StartLink:SetScript("OnClick", guideTo)
+	b.StartLink:SetScript("OnClick", ns.Hook("click Dungeons b.StartLink", guideTo))
 	b.StartLink:SetScript("OnEnter", linkEnter)
 	b.StartLink:SetScript("OnLeave", linkLeave)
-	b.EndLabel = label(b, L["Ends"])
-	b.EndPin = pin(b)
-	b.End = W.Text(b, "label", "text")
-	b.ChainLabel = label(b, L["Chain"])
-	b.ChooseLabel = label(b, L["Choose one"])
-	b.GetLabel = label(b, L["You get"])
-	b.MoreLabel = label(b, L["Rewards"])
+	b.EndLabel = label(details, L["Ends"])
+	b.EndPin = pin(details)
+	b.End = W.Text(details, "label", "text")
+	b.ChainLabel = label(details, L["Chain"])
+	b.ChooseLabel = label(details, L["Choose one"])
+	b.GetLabel = label(details, L["You get"])
+	b.MoreLabel = label(details, L["Rewards"])
 	blocks[i] = b
 	return b
 end
@@ -748,7 +801,7 @@ local function tie(i)
 	t.Glyph:SetPoint("LEFT", t, "LEFT", 4, 0)
 	t.Text = W.Text(t, "label", "textDim")
 	t.Text:SetPoint("LEFT", t, "LEFT", 24, 0)
-	t:SetScript("OnClick", function(self) DS.ShowQuest(self.psQuest) end)
+	t:SetScript("OnClick", ns.Hook("click Dungeons t", function(self) DS.ShowQuest(self.psQuest) end))
 	-- The quest's tooltip (UI.QuestTip), what a click does under it.
 	t:SetScript("OnEnter", function(self)
 		if self.psQuest then UI.QuestTip(self, self.psQuest, "ANCHOR_TOP", { { L["Show the quest"], Theme.Accent() } }, self.psTitle) end
@@ -805,7 +858,7 @@ local function attStep(i)
 	r.Text:SetPoint("LEFT", r, "LEFT", PAD, 0)
 	r.Sub = W.Text(r, "small", "textMuted")
 	r.Sub:SetPoint("LEFT", r.Text, "RIGHT", 10, 0)
-	r:SetScript("OnClick", guideTo)
+	r:SetScript("OnClick", ns.Hook("click Dungeons r", guideTo))
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
 	attSteps[i] = r
@@ -937,6 +990,29 @@ function DS.Build(parent, shell)
 	home.EmptyNote:SetJustifyV("TOP")
 	home.EmptyNote:SetWidth(min(520, MW - PAD * 2))
 	home.EmptyNote:SetPoint("TOPLEFT", home.EmptyTitle, "BOTTOMLEFT", 0, -10)
+	-- The chosen dungeons (DS.Pick): a bar at the foot while two or more are.
+	local bar = CreateFrame("Frame", nil, home)
+	bar:SetHeight(DS.Choice.BAR_H)
+	bar:SetPoint("BOTTOMLEFT", home, "BOTTOMLEFT", 0, 0)
+	bar:SetPoint("BOTTOMRIGHT", home, "BOTTOMRIGHT", -4, 0)
+	bar:SetFrameLevel(home.Scroll:GetFrameLevel() + 10)
+	bar:EnableMouse(true)
+	Theme.Skin(bar, "panel")
+	bar.Clear = W.Button(bar, L["Clear"], function() DS.ClearPicks() end, { ghost = true, height = 28 })
+	bar.Clear:SetPoint("RIGHT", bar, "RIGHT", -PAD, 0)
+	bar.HandIn = W.Button(bar, L["Hand in their quests"], function() DS.HandInAll() end, { height = 28, icon = "icon-turnin" })
+	bar.HandIn:SetPoint("RIGHT", bar.Clear, "LEFT", -8, 0)
+	bar.HandIn.psTip = L["One guide that hands in the chosen dungeons' quests, the shortest way from where you stand. It opens in a new tab."]
+	bar.Pickup = W.Button(bar, L["Pick up their quests"], function() DS.PickUpAll() end, { primary = true, height = 28, icon = "icon-accept" })
+	bar.Pickup:SetPoint("RIGHT", bar.HandIn, "LEFT", -8, 0)
+	bar.Pickup.psTip = L["One guide to every chosen dungeon's quests, the shortest way from where you stand. It opens in a new tab."]
+	bar.Text = W.Text(bar, "label", "text")
+	bar.Text:SetWordWrap(false)
+	bar.Text:SetJustifyH("LEFT")
+	bar.Text:SetPoint("LEFT", bar, "LEFT", PAD, 0)
+	bar.Text:SetPoint("RIGHT", bar.Pickup, "LEFT", -12, 0)
+	bar:Hide()
+	home.PickBar = bar
 
 	pg = CreateFrame("Frame", nil, root)
 	pg:SetAllPoints(root)
@@ -1033,7 +1109,7 @@ function DS.Build(parent, shell)
 		b.Label:SetText(f == "All" and L["All"] or ns.FactionName(f))
 		b:SetWidth(floor(b.Label:GetStringWidth() + 20 + 0.5))
 		b:SetPoint("RIGHT", hub.TabRow, "RIGHT", x, 0)
-		b:SetScript("OnClick", function(self) DS.SetFaction(self.psKey) end)
+		b:SetScript("OnClick", ns.Hook("click Dungeons b", function(self) DS.SetFaction(self.psKey) end))
 		b.psTip = L["Faction filter"]
 		b:SetScript("OnEnter", W.SimpleTip)
 		b:SetScript("OnLeave", W.HideTip)
@@ -1154,6 +1230,7 @@ end
 local function paintCard(c, d, f, plevel, key)
 	c.psKey, c.psEntry = d.key, d
 	c.Name:SetText(d.name)
+	c.Pick:SetChecked(DS.Choice.has(d.key))
 	local facts = {}
 	local lv = UI.LevelRange(d.minLevel, d.maxLevel)
 	if lv then facts[#facts + 1] = lv end
@@ -1284,8 +1361,24 @@ local function renderHome(plevel)
 		home.EmptyNote:SetText(filter ~= "" and L["Try part of the name, such as \226\128\156caverns\226\128\157."] or L["No dungeon in this band is known yet."])
 		y = 120
 	end
+	-- The chosen dungeons' bar, with room under the last cards for it.
+	local chosen = DS.Picked()
+	local bar = home.PickBar
+	if #chosen >= 2 then
+		local names = {}
+		for i, k in ipairs(chosen) do
+			local d = D().Get(k)
+			names[i] = d and d.name or k
+		end
+		bar.Text:SetText(format(L["%d dungeons chosen: %s"], #chosen, concat(names, ", ")))
+		bar:Show()
+		y = y + DS.Choice.BAR_H
+	else
+		bar:Hide()
+	end
 	W.SetScrollContent(home.Scroll, y + 8)
 	shown.view, shown.band, shown.cards, shown.heads, shown.painted = "home", key, #rows, nh, 0
+	shown.picked = #chosen
 	DS.PaintVisible()
 end
 
@@ -1523,6 +1616,23 @@ local function startLine(q, key)
 	return s, text
 end
 
+function qpass.startTarget(q, key, start)
+	local Dg = D()
+	local target, name, first, turnIn, blocked
+	if key and Dg.GiverTarget then target, name, first, turnIn, blocked = Dg.GiverTarget(key, q.id) end
+	if not target and not blocked then
+		start = start or startLine(q, key)
+		target, name = start, start and start.name
+	end
+	if not canGuide(target) then
+		return target, name, false, L["Not known"], { L["Where this quest starts is not known yet."] }
+	end
+	local tip = format(L["Set the arrow to %s"], name or L["the quest giver"])
+	local line = first and format(turnIn and L["First turn in %s, which comes before this quest."] or L["First pick up %s, which comes before this quest."], ns.Quoted(first))
+		or L["Where this quest starts."]
+	return target, name, true, tip, { line }
+end
+
 local function plan(q, key)
 	local VW = questWidth() - VALUE_X - PAD
 	local p = {}
@@ -1619,14 +1729,15 @@ local function labelAt(fs, y)
 end
 
 -- One quest block at top in the body, laid out by its plan p.
-local function paintQuest(b, q, p, top, plevel, key)
+local function paintQuest(b, q, p, top, plevel, key, catalog)
 	local MW = questWidth()
 	local VW = MW - VALUE_X - PAD
 	b:ClearAllPoints()
 	b:SetPoint("TOPLEFT", pg.Body, "TOPLEFT", CARD_X, -top)
 	b:SetWidth(MW)
-	b:SetHeight(p.h)
+	b:SetHeight(p and p.h or qpass.rowHeight)
 	b.psQuest = q.id
+	b.Chevron:SetTexture(Theme.Media(p and "chevron-down" or "chevron-right"))
 	local state = questState(q, plevel)
 	local g = STATE_GLYPH[state]
 	b.Glyph:SetTexture(Theme.Media(g[1]))
@@ -1636,8 +1747,20 @@ local function paintQuest(b, q, p, top, plevel, key)
 	-- (held legible), its chip says why; else the quest's difficulty colour,
 	-- as on the Attunement tab and in the quest log.
 	if state == "done" or state == "class" or state == "race" then W.Color(b.Title, "textMuted") else paintRGB(b.Title, difficulty(q.level, plevel)) end
-	-- Right of the title line: the state, then the faction mark.
-	local right = PAD
+	-- Right of the title line: actions, state, faction and catalog flags.
+	local right = PAD + 20
+	local compact = not p
+	local hasChain = compact and #(q.chain or {}) > 0
+	b.RowPin:SetShown(compact)
+	b.RowChain:SetShown(hasChain)
+	if compact then
+		local pin = b.RowPin
+		local target, name, go, tip, lines = qpass.startTarget(q, key)
+		pin.psPoint, pin.psLabel, pin.psTip, pin.psTipLines = target, name, tip, lines
+		W.SetIconState(pin, false, go)
+		right = right + pin:GetWidth() + 6
+		if hasChain then right = right + b.RowChain:GetWidth() + 4 end
+	end
 	local text, kind = stateChip(state, q)
 	if text then
 		local w = W.SetChip(b.State, text, kind)
@@ -1655,6 +1778,19 @@ local function paintQuest(b, q, p, top, plevel, key)
 	else
 		b.Faction:Hide()
 	end
+	local C = ns.Codex
+	local rec = catalog and C and C.Quest(q.id)
+	local badge = rawget(b, "Repeatable")
+	if rec and rec.repeatable then
+		badge = badge or W.Chip(b)
+		b.Repeatable = badge
+		local w = W.SetChip(badge, L["Repeatable"])
+		badge:ClearAllPoints()
+		badge:SetPoint("RIGHT", b, "TOPRIGHT", -right, -28)
+		right = right + w + 6
+	elseif badge then
+		badge:Hide()
+	end
 	b.Title:SetWidth(max(80, min(floor(b.Title:GetStringWidth() + 1), MW - PAD - right - 12)))
 	-- Level, requirement and flags.
 	local meta = {}
@@ -1664,11 +1800,18 @@ local function paintQuest(b, q, p, top, plevel, key)
 	local who = whoText(q)
 	if who then meta[#meta + 1] = who end
 	-- An item that starts it: where it drops decides (dropsOf), else the page.
-	local drops, insideOnly = dropsOf(q, key)
-	if (drops and insideOnly) or (not drops and q.inside) then meta[#meta + 1] = L["Picked up inside the dungeon"] end
-	if q.shareable == true then meta[#meta + 1] = L["Shareable"] elseif q.shareable == false then meta[#meta + 1] = L["Not shareable"] end
+	if p then
+		local drops, insideOnly = dropsOf(q, key)
+		if (drops and insideOnly) or (not drops and q.inside) then meta[#meta + 1] = L["Picked up inside the dungeon"] end
+		if q.shareable == true then meta[#meta + 1] = L["Shareable"] elseif q.shareable == false then meta[#meta + 1] = L["Not shareable"] end
+	end
 	b.Meta:SetText(concat(meta, DOT))
-	b.Meta:SetWidth(MW - PAD * 2)
+	b.Meta:SetWidth(MW - PAD * 2 - 20)
+	b.Details:SetShown(p ~= nil)
+	if not p then
+		b:Show()
+		return
+	end
 	-- Objective.
 	labelAt(b.ObjLabel, p.obj and p.obj + 1)
 	if p.obj then
@@ -1687,28 +1830,14 @@ local function paintQuest(b, q, p, top, plevel, key)
 	labelAt(b.StartLabel, y + 4)
 	b.StartPin:ClearAllPoints()
 	b.StartPin:SetPoint("TOPLEFT", b, "TOPLEFT", VALUE_X - 4, -y)
-	-- The arrow goes to the first prerequisite still to do, else the giver.
-	local Dg = D()
-	local target, tlabel, first, turnIn, blocked
-	if key and Dg.GiverTarget then target, tlabel, first, turnIn, blocked = Dg.GiverTarget(key, q.id) end
-	-- Its own giver, or where the item that starts it drops outside (#1380).
-	if not target and not blocked then target, tlabel = s, s and s.name end
-	local go = canGuide(target)
+	local target, tlabel, go, tip, lines = qpass.startTarget(q, key, s)
 	b.StartPin.psPoint, b.StartPin.psLabel = target, tlabel
+	b.StartPin.psTip, b.StartPin.psTipLines = tip, lines
 	W.SetIconState(b.StartPin, false, go)
 	local link = b.StartLink
 	link.psPoint, link.psLabel = target, tlabel
+	link.psTip, link.psTipLines = tip, lines
 	link:SetEnabled(go)
-	if not go then
-		link.psTip, link.psTipLines = L["Not known"], { L["Where this quest starts is not known yet."] }
-	elseif first then
-		link.psTip = format(L["Set the arrow to %s"], tlabel or L["the quest giver"])
-		link.psTipLines = { format(turnIn and L["First turn in %s, which comes before this quest."] or L["First pick up %s, which comes before this quest."], ns.Quoted(first)) }
-	else
-		link.psTip = format(L["Set the arrow to %s"], tlabel or L["the quest giver"])
-		link.psTipLines = { L["Where this quest starts."] }
-	end
-	b.StartPin.psTip, b.StartPin.psTipLines = link.psTip, link.psTipLines
 	b.Start:ClearAllPoints()
 	-- Its first line level with the pin's middle; a long one ("… drops from
 	-- <boss>") wraps under it, and plan made the room.
@@ -1814,10 +1943,6 @@ local function paintQuest(b, q, p, top, plevel, key)
 	b:Show()
 end
 
--- The current quests pass: the list, each block's plan and top, which
--- blocks are drawn.
-local qpass = { quests = {}, plans = {}, tops = {}, painted = {}, key = nil, plevel = 1 }
-
 -- Draw the blocks in view (and a screen past it); the rest wait.
 function DS.PaintQuests()
 	if not (pg and pg:IsShown() and tab == "quests" and qpass.key) then return end
@@ -1826,8 +1951,8 @@ function DS.PaintQuests()
 	local n = 0
 	for i, q in ipairs(qpass.quests) do
 		local y, p = qpass.tops[i], qpass.plans[i]
-		if not qpass.painted[i] and y < top + view * 2 and y + p.h > top - view / 2 then
-			paintQuest(block(i), q, p, y, qpass.plevel, qpass.key)
+		if not qpass.painted[i] and y < top + view * 2 and y + (p and p.h or qpass.rowHeight) > top - view / 2 then
+			paintQuest(block(i), q, p, y, qpass.plevel, qpass.key, qpass.catalog)
 			qpass.painted[i] = true
 		end
 		if qpass.painted[i] then n = n + 1 end
@@ -1835,35 +1960,37 @@ function DS.PaintQuests()
 	shown.blocks = n
 end
 
-local function renderQuests(key, f, plevel)
-	local side = SIDE[f]
+local function renderQuests(key, side, plevel, m)
 	hidePool(blocks)
-	-- Each quest's lines and layout, once per page (memo).
-	local m = memoFor(key, f)
+	-- Measure the open quest's details and lay out the compact rows around it.
 	local mq = m.quests
-	if not mq then
-		local qs = D().Quests(key, side)
+	if not mq or mq.expanded ~= qpass.expanded then
+		local qs = m.journal
 		local plans, tops = {}, {}
 		local y = CARD_GAP
 		for i, q in ipairs(qs) do
-			local p = plan(q, key)
+			local p = q.id == qpass.expanded and plan(q, key) or nil
 			plans[i], tops[i] = p, y
-			y = y + p.h + CARD_GAP
+			y = y + (p and p.h or qpass.rowHeight) + qpass.gap
 		end
-		mq = { qs = qs, plans = plans, tops = tops, y = y }
+		mq = { qs = qs, plans = plans, tops = tops, y = y, expanded = qpass.expanded }
 		m.quests = mq
 	end
 	local qs, y = mq.qs, mq.y
 	qpass.quests, qpass.key, qpass.plevel = qs, key, plevel
+	qpass.catalog = side == nil
 	qpass.plans, qpass.tops, qpass.painted = mq.plans, mq.tops, {}
 	if #qs == 0 then
-		local other = 0
-		if side then other = #D().Quests(key, side == "A" and "H" or "A") end
-		local text = L["No quests are known for this dungeon yet."]
-		if other > 0 then
-			local them = ns.FactionName(side == "A" and "H" or "A")
-			text = other == 1 and format(L["1 quest here is for the %s. Switch the filter to All to see it."], them)
-				or format(L["%d quests here are for the %s. Switch the filter to All to see them."], other, them)
+		local text = ""
+		if #D().Quests(key, side) == 0 then
+			local otherSide = side and (side == "A" and "H" or "A")
+			local other = otherSide and #D().Quests(key, otherSide) or 0
+			text = L["No quests are known for this dungeon yet."]
+			if other > 0 then
+				local them = ns.FactionName(otherSide)
+				text = other == 1 and format(L["1 quest here is for the %s. Switch the filter to All to see it."], them)
+					or format(L["%d quests here are for the %s. Switch the filter to All to see them."], other, them)
+			end
 		end
 		y = emptyPage(L["No quests for you here"], text, 28)
 	end
@@ -2300,7 +2427,9 @@ local function renderPage(key, plevel)
 	pageHeader(d)
 	local f = factionKey()
 	local side = SIDE[f]
-	local nq = #D().Quests(key, side)
+	local m = memoFor(key, f)
+	if not m.journal then m.journal = D().JournalQuests(key, side, qpass.focus) end
+	local nq = #m.journal
 	local nb = #D().Bosses(key)
 	local att = D().Attunements(key, side)
 	if tab == "attune" and #att == 0 then tab = "quests" end
@@ -2345,7 +2474,7 @@ local function renderPage(key, plevel)
 	elseif tab == "map" then
 		h = renderMap(key, d, f)
 	else
-		h = renderQuests(key, f, plevel)
+		h = renderQuests(key, side, plevel, m)
 	end
 	W.SetScrollContent(pg.Scroll, h)
 	if tab == "quests" then DS.PaintQuests() end
@@ -2462,7 +2591,7 @@ end
 function DS.SetTab(key)
 	for _, t in ipairs(TABS) do
 		if t.key == key then
-			tab = key
+			tab, qpass.focus = key, nil
 			if pg then W.ScrollTo(pg.Scroll, 0) end
 			refresh()
 			return
@@ -2471,13 +2600,13 @@ function DS.SetTab(key)
 end
 
 function DS.SetFaction(f)
+	qpass.focus, qpass.expanded = nil, nil
 	uiState().dungeonsFaction = f
 	refresh()
 end
 
 function DS.Open(key)
-	page = key
-	tab = "quests"
+	page, tab, qpass.focus, qpass.expanded = key, "quests", nil, nil
 	lootBoss = nil
 	if pg then W.ScrollTo(pg.Scroll, 0) end
 	refresh()
@@ -2488,17 +2617,35 @@ function DS.Home()
 	refresh()
 end
 
--- The Quests tab, scrolled to one quest.
-function DS.ShowQuest(id)
-	tab = "quests"
-	refresh()
+function qpass.topFor(id)
+	if qpass.key ~= page then return nil end
 	for i, q in ipairs(qpass.quests) do
-		if q.id == id then
-			W.ScrollTo(pg.Scroll, max(0, qpass.tops[i] - 8))
-			DS.PaintQuests()
-			return
-		end
+		if q.id == id then return qpass.tops[i] end
 	end
+end
+
+function qpass.scrollTo(id, offset)
+	local top = qpass.topFor(id)
+	if top then
+		W.ScrollTo(pg.Scroll, max(0, top - offset))
+		DS.PaintQuests()
+	end
+end
+
+function DS.ToggleQuest(id)
+	local top = qpass.topFor(id)
+	if not top then return end
+	local offset = top - (pg.Scroll:GetVerticalScroll() or 0)
+	if qpass.expanded == id then qpass.expanded = nil else qpass.expanded = id end
+	refresh()
+	qpass.scrollTo(id, offset)
+end
+
+-- A link from the Bosses tab opens and scrolls to the quest's details.
+function DS.ShowQuest(id)
+	tab, qpass.focus, qpass.expanded = "quests", id, id
+	refresh()
+	qpass.scrollTo(id, 8)
 end
 
 function DS.GuideThere()
@@ -2546,6 +2693,55 @@ function DS.HandIn(key)
 	return openPlanned(Dg.HandIn, key, function() return Dg.HandinText(Dg.HandinPlan(key)) end)
 end
 
+-- The dungeons chosen for one route (the cards' checkboxes, kept per character):
+--   DS.Pick(key, on)  -- choose it (on) or not; Home shows its bar from two on
+--   DS.Picked() -> { key, ... }   -- the chosen ones that have a page, in level order (Dungeons.List)
+--   DS.ClearPicks()
+--   DS.PickUpAll() / DS.HandInAll()   -- their pick-up or hand-in guide (Dungeons.PickUpAll, HandInAll),
+--       in a new tab; nothing to do says so in chat. The choice stays: the hand-in after the runs is the
+--       same dungeons'.
+function DS.Pick(key, on)
+	if type(key) ~= "string" then return end
+	local chosen = DS.Choice.list()
+	for i = #chosen, 1, -1 do
+		if chosen[i] == key then table.remove(chosen, i) end
+	end
+	if on then chosen[#chosen + 1] = key end
+	refresh()
+end
+
+function DS.Picked()
+	local set = {}
+	for _, k in ipairs(DS.Choice.list()) do set[k] = true end
+	local out = {}
+	local Dg = D()
+	if not (Dg and Dg.Load and Dg.Load()) then return out end
+	for _, d in ipairs(list()) do
+		if set[d.key] then out[#out + 1] = d.key end
+	end
+	return out
+end
+
+function DS.ClearPicks()
+	local chosen = DS.Choice.list()
+	for i = #chosen, 1, -1 do chosen[i] = nil end
+	refresh()
+end
+
+function DS.PickUpAll()
+	local Dg = D()
+	local keys = DS.Picked()
+	if not (Dg and Dg.PickUpAll and #keys > 0) then return nil end
+	return openPlanned(Dg.PickUpAll, keys, function() return L["None of the chosen dungeons has a quest you can pick up now."] end)
+end
+
+function DS.HandInAll()
+	local Dg = D()
+	local keys = DS.Picked()
+	if not (Dg and Dg.HandInAll and #keys > 0) then return nil end
+	return openPlanned(Dg.HandInAll, keys, function() return L["None of the chosen dungeons' quests can be handed in yet."] end)
+end
+
 -- An attunement's guide (Dungeons.Attune), from the page's Attunement tab
 -- (or `key`'s, from the Attunements section); nothing left says so instead.
 function DS.Attune(id, key)
@@ -2588,8 +2784,7 @@ end
 -- SHOW_DUNGEON(key): the hub at the page (nil: Home), on tab `tabKey`
 -- ("quests" when nil; "attune", "bosses", "map").
 function DS.Show(key, tabKey)
-	page = key
-	tab = tabKey or "quests"
+	page, tab, qpass.focus, qpass.expanded = key, tabKey or "quests", nil, nil
 	setFilter("")
 	local P = UI.Picker
 	local win = PolestarPicker
@@ -2624,6 +2819,8 @@ local function questsChanged()
 	forget()
 	if root and root:IsVisible() and page then DS.Render() end
 end
+ns.On("QUESTDB_LOADED", forget)
+ns.RegisterEvent("SKILL_LINES_CHANGED", forget)
 for _, ev in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(ev, questsChanged)
 end

@@ -112,7 +112,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		b:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 		if kind == "tab" then
-			b:SetScript("OnClick", GF.TabClick)
+			b:SetScript("OnClick", ns.Hook("click TabStyles b", GF.TabClick))
 			-- A resting tab's glyph lights a step on hover; a guide's own art comes up to its full colours.
 			b:SetScript("OnEnter", function(self)
 				if not self.psActive then
@@ -130,10 +130,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			local overflow = kind == "overflow"
 			b.psTip = overflow and L["Open tabs"] or L["Open a guide in a new tab"]
 			b.Icon:SetTexture(Theme.Media(overflow and "chevron-down" or "plus"))
-			b:SetScript("OnClick", function(self, button)
+			b:SetScript("OnClick", ns.Hook("click TabStyles b", function(self, button)
 				if button ~= "LeftButton" or not self:IsEnabled() then return end
 				if overflow then GF.ShowTabOverflow(self) else openPicker() end
-			end)
+			end))
 			b:SetScript("OnEnter", function(self)
 				if self:IsEnabled() then W.Color(self.Icon, "text") end
 				if style == "edge" then GF.TipAbove(self, self.psTip or "") else W.Tooltip(self, "ANCHOR_LEFT", self.psTip or "") end
@@ -197,7 +197,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Badge.Text:SetPoint("CENTER", b.Badge, "CENTER", 0, 0)
 		b.Chevron = W.Tex(b, "ARTWORK", "chevron-down", "textMuted")
 		b.Chevron:SetSize(10, 10)
-		b:SetScript("OnClick", function(self, button)
+		b:SetScript("OnClick", ns.Hook("click TabStyles b", function(self, button)
 			local E = Engine()
 			if not E then return end
 			if button == "RightButton" then return GF.TabMenu(self) end
@@ -208,7 +208,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if W.MenuShown(self) then return W.HideMenu() end
 			W.HideTooltip(self)
 			switcherMenu(self)
-		end)
+		end))
 		b:SetScript("OnEnter", function(self)
 			W.Color(self.Label, "text")
 			if not W.MenuShown(self) then GF.TabTip(self, "ANCHOR_BOTTOM") end
@@ -350,7 +350,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					c.l:SetTexture(Theme.Media("white")); c.r:SetTexture(Theme.Media("white"))
 					cuts[t] = c
 					for _, m in ipairs({ "SetVertexColor", "Show", "Hide", "SetShown" }) do
-						hooksecurefunc(t, m, function() mirror(t) end)
+						hooksecurefunc(t, m, ns.Hook("hook " .. m .. " TabStyles", function() mirror(t) end))
 					end
 				end
 				local h = t:GetHeight()
@@ -399,7 +399,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			c.l:SetTexture(Theme.Media("white")); c.r:SetTexture(Theme.Media("white"))
 			cuts[t] = c
 			for _, m in ipairs({ "SetVertexColor", "Show", "Hide", "SetShown" }) do
-				hooksecurefunc(t, m, function() mirror(t) end)
+				hooksecurefunc(t, m, ns.Hook("hook " .. m .. " TabStyles", function() mirror(t) end))
 			end
 		end
 		local w = t:GetWidth()
@@ -513,6 +513,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			s:SetPoint("TOPRIGHT", F, "TOPLEFT", seam, 0)
 		end
+		-- Over the window's own rows: the part of a tab that reaches in (the seam, the active one's pixel) takes
+		-- the click, not the step's header beside it (Free mode's, at the top since its banner went).
+		s:SetFrameLevel(F:GetFrameLevel() + 20)
 		local y = SIDE_PAD
 		for slot = 1, n do
 			local i = first + slot - 1

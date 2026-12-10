@@ -13,6 +13,8 @@
 --   Alts.Forget(key) -> true | false (the current character is never forgotten)
 --   Alts.ProjectRested(entry, now) -> rested XP now, from its logout (pure)
 --   Alts.Rested(entry, now) -> that, or the live value for the current character
+--   Alts.RestCap(entry) -> the most rested XP it holds, in levels (Well Rested raises it)
+--   Alts.LearnRestRank(entry, rested, now) -> its Well Rested rank from a login after a logout, or nil (pure)
 --   Alts.IsCurrent(entry), Alts.MaxLevel(), Alts.Enabled()
 --
 -- When it writes: in the world, at login (after five seconds), on level-ups,
@@ -34,28 +36,39 @@
 -- money (copper), profs { [skillLine] = rank }, tabs { { id, title, step,
 -- count, complete } } with active (the tab index), mats { [itemID] = count }
 -- (the profession guides' materials held in the bags, bank and mail:
--- Core/Materials.lua), seen (server time), key. Values that equal nothing
--- are left out.
+-- Core/Materials.lua), restRanks (Well Rested's ranks, learned at a login:
+-- Alts.LearnRestRank; absent when none), seen (server time), key. Values
+-- that equal nothing are left out.
 
 local ADDON, ns = ...
 local Compat = ns.Compat
-local min, max, pairs, ipairs, type = math.min, math.max, pairs, ipairs, type
+local min, max, floor, abs, pairs, ipairs, type = math.min, math.max, math.floor, math.abs, pairs, ipairs, type
 
 local L = ns.L
 local Alts = {}
 ns.Alts = Alts
 
--- Classic's rested rules. Forever's rates are unverified: these are the
--- Classic numbers, and a character logged out away from an inn is a rough guess.
+-- Forever's rested rules, measured from players' recordings (to 2026-12-07; 10,253 logouts and the next login of the
+-- same character with no XP gained between, 735 people): 5% of a level per 8 hours logged out in an inn or city
+-- (5,758 logouts, 596 people, median 0.0500; 4,568 of 4,582 logouts in a capital), a quarter of that anywhere else
+-- (1,294 logouts, 407 people, median 0.0125), and 1.5 levels at most (888 logouts of 8 hours or more, 145 people,
+-- held at exactly 1.5). Classic's numbers.
 local REST_PER_8H = 0.05 -- of a level's XP, per 8 hours logged out in an inn or city
 local AWAY_FACTOR = 0.25 -- of that, anywhere else
 local REST_CAP = 1.5 -- levels of rested XP at most
+-- The Legacy talent Well Rested (spell 1225478, node 110301 of the Legacy tree 1188, 5 ranks): each rank adds 4% to
+-- the rate and to the cap. Recordings: rates of 1.04 to 1.20 times the base in steps of 0.04 (153 people), caps held
+-- at 1.56 to 1.80 levels (18 people). It is each character's own and grows as ranks are bought: one person's
+-- characters hold different ranks (81 of 211 people with two measured), and a character's rate steps up over time.
+-- No game call here names the rank, so the character's own logins tell it (Alts.LearnRestRank).
+local WELL_RESTED_RANK = 0.04
+local WELL_RESTED_MAX = 5
+-- What the base rate adds over a logout before its login tells the rank: one rank is then 10 XP or more.
+local LEARN_MIN_GAIN = 250
 local DEFAULT_MAX_LEVEL = 60
 local DELAY = 10 -- seconds between writes while the frequent events fire
 local LOGIN_DELAY = 5 -- the guide tabs exist by then
 local RIDING = 762
-
-Alts.REST_PER_8H, Alts.AWAY_FACTOR, Alts.REST_CAP = REST_PER_8H, AWAY_FACTOR, REST_CAP
 
 ns.RegisterDefaults("alts", { enabled = true, sort = "seen" }) -- sort: the Characters page's order, seen | rested | level
 
@@ -225,6 +238,9 @@ local function number(v)
 	return type(v) == "number" and v or nil
 end
 
+-- Whether this session's first write has read the logout before it (Alts.LearnRestRank).
+local measured = false
+
 -- The current character's entry, written to the saved table. A write MERGES
 -- into the entry: a field the client does not read now (it reads empty around
 -- logout) keeps its saved value. touch: only `seen` moves and nothing is read
@@ -255,6 +271,17 @@ function Alts.Write(silent, touch)
 		store[key] = e
 	end
 	e.key = key
+	-- The session's first write: what the game added while the character was
+	-- logged out tells its Well Rested rank, when nothing was gained since the
+	-- entry was written (the same level and XP).
+	if not measured then
+		measured = true
+		local level, xp = number(UnitLevel and UnitLevel("player")), number(UnitXP and UnitXP("player"))
+		if e.level and level == e.level and e.xp and xp == e.xp then
+			local n = Alts.LearnRestRank(e, liveRested(), Compat.Now())
+			if n then e.restRanks = n > 0 and n or nil end
+		end
+	end
 	e.seen = Compat.Now()
 	do
 		local resting = Compat.Readable(IsResting and IsResting())
@@ -330,16 +357,51 @@ end
 -- Reading
 ---------------------------------------------------------------------------
 
+-- How much faster a character rests and how much more it holds: 1 + 4% per
+-- rank of Well Rested (entry.restRanks).
+local function restFactor(entry)
+	local n = type(entry) == "table" and tonumber(entry.restRanks) or 0
+	return 1 + WELL_RESTED_RANK * n
+end
+
+-- The most rested XP a character holds, in levels: REST_CAP, raised by its
+-- Well Rested ranks.
+function Alts.RestCap(entry)
+	return REST_CAP * restFactor(entry)
+end
+
 -- Rested XP a character logged out at entry.seen has by `now`: gaining
 -- REST_PER_8H of a level per 8 hours in an inn or city, AWAY_FACTOR of that
--- elsewhere, up to REST_CAP levels. nil at the level cap.
+-- elsewhere, up to REST_CAP levels, both raised by its Well Rested ranks.
+-- nil at the level cap.
 function Alts.ProjectRested(entry, at)
 	if type(entry) ~= "table" or not entry.xpMax or entry.xpMax <= 0 then return nil end
 	if (entry.level or 0) >= maxLevel() then return nil end
 	local rested = entry.rested or 0
 	local hours = max(0, (at or Compat.Now()) - (entry.seen or at or 0)) / 3600
-	local rate = REST_PER_8H * (entry.resting and 1 or AWAY_FACTOR)
-	return min(REST_CAP * entry.xpMax, rested + entry.xpMax * rate * hours / 8)
+	local f = restFactor(entry)
+	local rate = REST_PER_8H * f * (entry.resting and 1 or AWAY_FACTOR)
+	return min(REST_CAP * f * entry.xpMax, rested + entry.xpMax * rate * hours / 8)
+end
+
+-- The character's Well Rested rank from one logout: its saved entry (the
+-- logout's rested XP, resting, xpMax and seen) against the rested XP it
+-- logs in with at `at`. The gain over the base rate, in steps of 4%, is the
+-- rank. nil when the login cannot tell: a logout too short (under
+-- LEARN_MIN_GAIN of base gain), a gain that is no whole rank (a sleeping
+-- bag's or a tent's rest on top), or rested XP at the cap that rank allows
+-- (the gain then stopped there). (pure)
+function Alts.LearnRestRank(entry, rested, at)
+	if type(entry) ~= "table" or not entry.seen or not entry.xpMax or entry.xpMax <= 0 then return nil end
+	local hours = (at - entry.seen) / 3600
+	local base = entry.xpMax * REST_PER_8H * (entry.resting and 1 or AWAY_FACTOR) * hours / 8
+	if base < LEARN_MIN_GAIN then return nil end
+	rested = rested or 0
+	local r = ((rested - (entry.rested or 0)) / base - 1) / WELL_RESTED_RANK
+	local n = floor(r + 0.5)
+	if n < 0 or n > WELL_RESTED_MAX or abs(r - n) > 0.3 then return nil end
+	if rested >= REST_CAP * (1 + WELL_RESTED_RANK * n) * entry.xpMax - 1 then return nil end
+	return n
 end
 
 local function isCurrent(entry)
