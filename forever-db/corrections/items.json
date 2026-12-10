@@ -214,7 +214,7 @@
 		"source": [
 			{ "kind": "recording", "ref": "#3189; Burkrum: 66 people recorded his stock." },
 			{ "kind": "in-game-check", "ref": "#5894 (Insom): Ellandrieth does not sell Jagged Arrow; Landria, the bow merchant, does" },
-			{ "kind": "recording", "ref": "data/codex/recorded.json (recordings to 2026-11-20): merchant windows of Ellandrieth (4170) 27 people, 25 items, and Mydrannul (4241) 16 people, 15 items, none listing item 11285; Landria (4173) lists it" },
+			{ "kind": "recording", "ref": "players' recorded merchant windows (recordings to 2026-11-20): Ellandrieth (4170) 27 people, 25 items, and Mydrannul (4241) 16 people, 15 items, none listing item 11285; Landria (4173) lists it" },
 			{ "kind": "pfquest", "ref": "vendors of item 11285: Landria (4173), not Ellandrieth (4170) or Mydrannul (4241)" }
 		],
 		"note": "Burkrum sells armor and shields. His recorded stock and the server vendor list both omit Jagged Arrow. Ellandrieth and Mydrannul, Darnassus's general goods vendors, sell Rough and Sharp Arrows but not Jagged Arrow; the merged data listed them, so Lookup sent Darnassus players to Ellandrieth instead of Landria, the bow merchant (#5894)."
