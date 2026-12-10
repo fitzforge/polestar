@@ -389,6 +389,7 @@
 	"qol.declineDuels",
 	"qol.declineGuildInvites",
 	"qol.declinePartyStrangers",
+	"qol.disenchantTooltip",
 	"qol.fastLoot",
 	"qol.flightAutoOpen",
 	"qol.flightAutoTake",
