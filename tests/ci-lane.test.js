@@ -34,7 +34,7 @@ test('documentation alone takes the docs lane; guides, Lua, data and fragments t
 		[['data/guide-fixes.json', 'forever-db/corrections/quests.json'], ['data']],
 		[['changes/some-fix.md'], ['changes']],
 		[['addon/Polestar_deDE/Interface.lua', 'changes/x.md', 'docs/CI.md'], ['changes', 'lua']],
-		[['guides/forever/horde/02-the-barrens.guide', 'data/guide-fixes.json', 'tests/guides-reported.test.js'], ['data', 'guides', 'tests']],
+		[['guides/forever/horde/02-the-barrens.guide', 'data/guide-fixes.json', 'tests/guides-reported-horde-1-30.test.js'], ['data', 'guides', 'tests']],
 		[['addon/Polestar/Core/Core.lua', 'tests/helpers/cli.js'], null],
 	]) {
 		const r = lane(files);
@@ -78,7 +78,9 @@ test('the Discord bot alone takes the bot lane: its own tests and the every-file
 
 test("the part lane runs the Node tests its changes can break: a guide's the guide suites, the addon's those loading it", () => {
 	const guide = lane(['guides/forever/horde/40-50/04-tanaris.guide']);
-	for (const t of ['tests/guides-reported.test.js', 'tests/guides-patterns.test.js']) assert.ok(guide.tests.includes(t), `a guide runs ${t}: ${guide.tests.join(' ')}`);
+	const reported = fs.readdirSync(path.join(ROOT, 'tests')).filter((f) => /^guides-reported(?:-[\w-]+)?\.test\.js$/.test(f)).sort().map((f) => `tests/${f}`);
+	assert.ok(reported.length > 0, 'guides-reported test files exist');
+	for (const t of [...reported, 'tests/guides-patterns.test.js']) assert.ok(guide.tests.includes(t), `a guide runs ${t}: ${guide.tests.join(' ')}`);
 	const lua = lane(['addon/Polestar/Core/Core.lua']);
 	assert.ok(lua.tests.length > DOCS_TESTS.length, lua.tests.join(' '));
 	// A test the pull request deletes is not run.
@@ -387,10 +389,10 @@ test('Release data starts on guide and texts changes and runs only the guide tex
 		assert.equal(r.status, 0, r.stdout + r.stderr);
 		return Object.fromEntries(fs.readFileSync(out, 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)));
 	};
-	const guide = run(['guides/forever/class/rogue/poisons-alliance.guide', 'changes/x.md'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported.test.js', LOCALES: 'all' });
+	const guide = run(['guides/forever/class/rogue/poisons-alliance.guide', 'changes/x.md'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported-professions-class.test.js', LOCALES: 'all' });
 	assert.deepEqual(guide, { data: 'no', files: '', run: 'yes' }, 'a guide alone: the texts check, no tests');
 	assert.deepEqual(run(['guides/locales/deDE/forever/horde/02-the-barrens.lua'], { EVENT: 'pull_request', LANE: 'part', TESTS: '', LOCALES: 'deDE' }), { data: 'no', files: '', run: 'yes' });
-	const data = run(['forever-db/corrections/quests.json', 'guides/forever/horde/02-the-barrens.guide'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported.test.js', LOCALES: 'all' });
+	const data = run(['forever-db/corrections/quests.json', 'guides/forever/horde/02-the-barrens.guide'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported-horde-1-30.test.js', LOCALES: 'all' });
 	assert.equal(data.data, 'yes');
 	assert.equal(data.run, 'yes');
 	assert.equal(run(['guides/x.guide'], { EVENT: 'push', LANE: 'full', TESTS: '', LOCALES: 'all' }).data, 'yes', 'a push runs everything');
