@@ -713,7 +713,8 @@ emit({ key = Alts.Key(), old = c["Testchar-Test Realm"] == nil, entryKey = e and
 
 #[test]
 fn characters_page_shows_attunement_progress_and_does_not_load_codex_at_login_3964() {
-	let out = run_ui(r#"
+	let out = run_ui(
+		r#"
 local loads, loaded = 0, false
 Polestar.Codex = { IsLoaded = function() return loaded end }
 Polestar.Dungeons = {
@@ -740,7 +741,8 @@ emit({
 	loadsAfterShow = loads,
 	saved = PolestarDB.alts.chars["Testchar-Test Realm"].attunes,
 	attunes = V.Shown().attunes,
-})"#);
+})"#,
+	);
 	assert_eq!(out["loadsAtLogin"], 0, "background login write never loads Codex");
 	assert_eq!(out["attAtLogin"], false);
 	assert_eq!(out["loadsAfterShow"], 1, "opening Characters loads Dungeons once");
