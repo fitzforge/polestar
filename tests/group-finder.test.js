@@ -1,5 +1,5 @@
 'use strict';
-// The group finder (Polestar/Quests/GroupFinder.lua, the folder Polestar_GroupFinder; docs/ARCHITECTURE.md,
+// The group finder (Polestar/Quests/GroupFinder.lua, Polestar/GroupFinder/; docs/ARCHITECTURE.md,
 // "Group Finder") on the whole addon in Elwynn Forest: you on Kobold Camp Cleanup (0/10), Ana and Bo who run
 // Polestar on it too, their messages arriving on the finder's hidden channel (tests/lua/stub_groupfinder.lua).
 // What leaves the client (addon messages, chat lines, invitations) is read from the stubs, never the settings.
@@ -66,16 +66,20 @@ emit(Polestar.Get("groupFinder.enabled"))
 	assert.equal(explicitOffLoaded, false);
 });
 
-test('off at login when saved false: nothing loaded, joined or sent', () => {
-	const [loaded, joined, sentAny] = run(`
+test('off at login when saved false: nothing joined or sent, menu and row buttons hidden', () => {
+	const [loaded, joined, sentAny, rows, rowWanted] = run(`
 stub.advance(8)
 emit(GF.loaded == true)
 emit(g.channels.PSGroupFinder ~= nil)
 emit(#p.sent)
+emit(#GF.MenuItems())
+emit(GF.RowWanted({ t = "kill", quest = 7 }))
 `, { saved: { Polestar: 'PolestarDB = { schema = 1, migrations = { groupFinderOn = true }, settings = { groupFinder = { enabled = false } } }' } });
-	assert.equal(loaded, false);
+	assert.equal(loaded, true);
 	assert.equal(joined, false);
 	assert.equal(sentAny, 0);
+	assert.equal(rows, 0);
+	assert.equal(rowWanted, false);
 });
 
 test('the message box switch is the messages\' too: off, no whisper on Invite and no Announce button', () => {
@@ -94,7 +98,7 @@ emit(GF.Private.UI.AnnounceButton():IsShown())
 	assert.equal(announce, false);
 });
 
-test('turned on: the folder loads and joins its hidden channel, and still sends nothing on its own', () => {
+test('turned on: joins its hidden channel, and still sends nothing on its own', () => {
 	const [loaded, joined, sentAny] = run(`
 Polestar.Set("groupFinder.enabled", true)
 stub.advance(8)

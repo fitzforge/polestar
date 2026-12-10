@@ -10,7 +10,7 @@
 -- {quests} the client's own quest links when it gives them (each reader
 -- sees them in their language), else the titles.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 
 local Announce = {}

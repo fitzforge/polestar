@@ -196,19 +196,17 @@ pub async fn releases(http: &reqwest::Client, beta: bool) -> Result<BTreeMap<&'s
 			}
 			let Some(asset) = release.assets.iter().find(|a| a.name.starts_with(product.asset_prefix) && a.name.ends_with(".zip")) else { continue };
 			let version = asset.name[product.asset_prefix.len()..asset.name.len() - 4].trim_start_matches('v').to_owned();
-			out.entry(product.id).or_default().push(
-				Release {
-					version,
-					tag: release.tag_name.clone(),
-					title: release.name.clone().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| release.tag_name.clone()),
-					page_url: release.html_url.clone(),
-					published_at: release.published_at.clone(),
-					prerelease: release.prerelease,
-					body: release.body.clone().unwrap_or_default(),
-					asset: Asset { name: asset.name.clone(), url: asset.browser_download_url.clone(), size: asset.size, digest: asset.digest.clone() },
-					sums: sums.clone(),
-				},
-			);
+			out.entry(product.id).or_default().push(Release {
+				version,
+				tag: release.tag_name.clone(),
+				title: release.name.clone().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| release.tag_name.clone()),
+				page_url: release.html_url.clone(),
+				published_at: release.published_at.clone(),
+				prerelease: release.prerelease,
+				body: release.body.clone().unwrap_or_default(),
+				asset: Asset { name: asset.name.clone(), url: asset.browser_download_url.clone(), size: asset.size, digest: asset.digest.clone() },
+				sums: sums.clone(),
+			});
 		}
 	}
 	Ok(out)
@@ -237,11 +235,11 @@ pub(crate) fn toc_file(folder: &Path) -> Option<PathBuf> {
 	tocs.into_iter().next()
 }
 
-/// The folders Polestar 0.4.3 folded into `Polestar`, `Polestar_Guides_Alliance`, `Polestar_Guides_Horde` and
-/// `Polestar_Skins` (docs/client/sweep-0.4.3.md; the same list as FOLDED_ADDONS in
-/// rust/crates/forge-release/src/addons.rs). Polestar's by name, whatever their .toc says: the 0.4.3 previews'
-/// Atlas folders name the skin's author, and every one of them must go on an update.
-const FOLDED: [&str; 24] = [
+/// The folders folded into `Polestar`, `Polestar_Guides_Alliance`, `Polestar_Guides_Horde` and
+/// `Polestar_Skins` (0.4.3 in docs/client/sweep-0.4.3.md, and `Polestar_GroupFinder`; the same list as
+/// FOLDED_ADDONS in rust/crates/forge-release/src/addons.rs). Polestar's by name, whatever their .toc says:
+/// the 0.4.3 previews' Atlas folders name the skin's author, and every one of them must go on an update.
+const FOLDED: [&str; 25] = [
 	"Polestar_Looks",
 	"Polestar_SkinAPI",
 	"Polestar_TabStyles",
@@ -266,6 +264,7 @@ const FOLDED: [&str; 24] = [
 	"Polestar_Guides_Gnome",
 	"Polestar_Guides_Troll",
 	"Polestar_Guides_Skyborne",
+	"Polestar_GroupFinder",
 ];
 
 /// Is `name` one of Polestar's own addon folders (a folded one, or by name and its .toc's author, or a
@@ -303,9 +302,7 @@ fn polestar_main(folder: &Path) -> bool {
 fn nav_region_folder(addons: &Path, name: &str) -> bool {
 	let Some(tile) = name.strip_prefix("Polestar_Nav_R") else { return false };
 	let mut parts = tile.split('_');
-	parts.clone().count() == 3
-		&& parts.all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
-		&& toc_field(&addons.join(name), "Title").is_some_and(|t| t.starts_with("Polestar Nav ["))
+	parts.clone().count() == 3 && parts.all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit())) && toc_field(&addons.join(name), "Title").is_some_and(|t| t.starts_with("Polestar Nav ["))
 }
 
 /// The product's folders now in `addons`.
@@ -715,7 +712,12 @@ mod tests {
 			fs::write(addons.join(dir).join(format!("{dir}.toc")), format!("## Version: 0.1.0\n## Author: {author}\n")).unwrap();
 		}
 		let staging = fresh_dir(&addons, STAGING).unwrap();
-		let zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.2.0\n## Author: Polestar\n"), ("Polestar/Core/Init.lua", ""), ("Polestar_Nav/Polestar_Nav.toc", "## Author: Polestar\n"), ("README.txt", "hi")]);
+		let zip = zip_of(&[
+			("Polestar/Polestar.toc", "## Version: 0.2.0\n## Author: Polestar\n"),
+			("Polestar/Core/Init.lua", ""),
+			("Polestar_Nav/Polestar_Nav.toc", "## Author: Polestar\n"),
+			("README.txt", "hi"),
+		]);
 		let folders = unpack(&zip, &staging).unwrap();
 		assert_eq!(folders, ["Polestar", "Polestar_Nav"]);
 		let product = product("polestar").unwrap();
@@ -754,7 +756,10 @@ mod tests {
 		toc("Polestar_Nav_Rx_7_7", "## Title: Polestar Nav [x:7,7]\n");
 		let staging = fresh_dir(&addons, STAGING).unwrap();
 		// The new release still ships one of the region folders: replaced, not cleared.
-		let zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.4.2.1\n## Author: Polestar\n"), ("Polestar_Nav_R2991_5_7/Polestar_Nav_R2991_5_7.toc", "## Title: Polestar Nav [2991:5,7]\n## Author: Polestar\n")]);
+		let zip = zip_of(&[
+			("Polestar/Polestar.toc", "## Version: 0.4.2.1\n## Author: Polestar\n"),
+			("Polestar_Nav_R2991_5_7/Polestar_Nav_R2991_5_7.toc", "## Title: Polestar Nav [2991:5,7]\n## Author: Polestar\n"),
+		]);
 		let folders = unpack(&zip, &staging).unwrap();
 		let product = product("polestar").unwrap();
 		check(&staging, product, &folders).unwrap();
@@ -895,7 +900,12 @@ mod tests {
 	/// release ships and one more folder.
 	fn polestar_zip(version: &str) -> Vec<u8> {
 		let toc = format!("## Interface: 16001\n## Title: Polestar\n## Author: Polestar\n## X-License: GPL-3.0-only\n## X-Website: https://github.com/fitzforge/polestar\n## Version: {version}\n## SavedVariables: PolestarDB, PolestarLanguage, PolestarFlightsDB\n## SavedVariablesPerCharacter: PolestarCharDB\n\nCore\\Core.xml\n");
-		zip_of(&[("Polestar/Polestar.toc", &toc), ("Polestar/Core/Core.xml", "<Ui/>"), ("Polestar/Core/Init.lua", "local _, Polestar = ...\n"), ("Polestar_Guides/Polestar_Guides.toc", "## Author: Polestar\n")])
+		zip_of(&[
+			("Polestar/Polestar.toc", &toc),
+			("Polestar/Core/Core.xml", "<Ui/>"),
+			("Polestar/Core/Init.lua", "local _, Polestar = ...\n"),
+			("Polestar_Guides/Polestar_Guides.toc", "## Author: Polestar\n"),
+		])
 	}
 
 	fn kept_backups(addons: &Path) -> Vec<String> {

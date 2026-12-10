@@ -3,7 +3,7 @@
 -- Frames are painted by Polestar's Theme (Theme.Skin, Font, Color, Hex,
 -- OnChanged); the game's own templates stand in where a call fails.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 
 local W = {}
@@ -145,7 +145,7 @@ end
 -- `opts`: width, height, strata, alpha (backdrop), movable.
 function W.Window(name, opts)
 	local useTheme = W.Theme() ~= nil
-	local f = CreateFrame("Frame", name, UIParent, (not useTheme and BackdropTemplateMixin) and "BackdropTemplate" or nil)
+	local f = CreateFrame("Frame", name, ns.P.UIParent, (not useTheme and BackdropTemplateMixin) and "BackdropTemplate" or nil)
 	f:SetSize(opts.width, opts.height)
 	f:SetFrameStrata(opts.strata or "MEDIUM")
 	f:SetClampedToScreen(true)

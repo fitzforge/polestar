@@ -6,7 +6,7 @@
 -- guide window is built at its first show: tried at start, at each step
 -- change and a few times after.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local P = ns.P
 
 local hostWindow

@@ -304,7 +304,7 @@ async function run(argv, env = process.env, native = {}) {
 		console.warn('warning: Polestar_Guides has no compiled guides; run `forge guide compile` first');
 	}
 	const retired = LOCALE_CODES.flatMap(retiredLanguageAddons);
-	const why = (name) => (FOLDED_ADDONS.includes(name) ? 'inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins since 0.4.3' : 'Polestar_<locale> replaced it');
+	const why = (name) => (FOLDED_ADDONS.includes(name) ? 'now inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins' : 'Polestar_<locale> replaced it');
 	return installFolders(names.map((name) => ({ src: path.join(source, name), name })), opts, ctx, null, { drop: [...retired, ...FOLDED_ADDONS], owned: () => true, why });
 }
 

@@ -1,14 +1,12 @@
 -- The Group Finder's door: players on the same quests, found through a
 -- hidden channel of the players who run it, then grouped with by a click
--- (docs/ARCHITECTURE.md, "Group Finder"). The finder itself is the folder
--- Polestar_GroupFinder, loaded on demand: at login while it is on, the first
--- time the player turns it on, opens its panel or presses one of its keys.
--- Here: its settings (on by default), the guide menu's row, its key
--- bindings' entry points and its command; its own functions take these
--- places as it loads.
+-- (docs/ARCHITECTURE.md, "Group Finder"). The finder itself lives in
+-- GroupFinder/ (loaded by Polestar.toc, folded into Polestar from its old
+-- Polestar_GroupFinder folder). Here: its settings (on by default), the guide
+-- menu's row, its key bindings' entry points and its command; GroupFinder/
+-- Door.lua wires the entry points as Polestar loads.
 --
---   GroupFinder.ADDON
---   GroupFinder.Load() -> true | nil, reason     -- Data.Pack(GroupFinder.ADDON)
+--   GroupFinder.Load() -> true                   -- compatibility no-op (always loaded with Polestar)
 --   GroupFinder.Show() / Toggle()                -- its panel
 --   GroupFinder.Search() / Announce()            -- Find a group, Announce (keys)
 --   GroupFinder.Hello() / Goodbye()              -- the message box's keys
@@ -23,8 +21,6 @@ local _, ns = ...
 local L = ns.L
 local GroupFinder = {}
 ns.GroupFinder = GroupFinder
-
-GroupFinder.ADDON = "Polestar_GroupFinder"
 
 -- Group Finder and "Let others find me" are on by default; grouping,
 -- retrying and sharing your position stay off until you turn them on, and
@@ -52,7 +48,7 @@ ns.RegisterDefaults("groupFinder", {
 	partyBoxStyle = "polestar", -- "polestar" (quests and objectives) or "compact"
 	announceTo = "GENERAL", -- where Announce speaks: GENERAL, LFG, SAY, YELL
 	-- The messages: each one's switch and text ("": never sent). In English for every client, as the other
-	-- players may read any language; {quests} and {progress} are filled when said (Polestar_GroupFinder/Messages.lua).
+	-- players may read any language; {quests} and {progress} are filled when said (GroupFinder/Messages.lua).
 	announceOn = true, inviteOn = true, askOn = true, helloOn = true, goodbyeOn = true,
 	announceMsg = "LFG {quests}, whisper me!",
 	inviteMsg = "Hi! I'm on {quests} too, I've sent you an invite.",
@@ -124,36 +120,10 @@ function GroupFinder.LanguagesOffered()
 	return out
 end
 
--- The door's own functions: once the folder is loaded, its take their place.
-local door = {}
-
+-- Compatibility no-op: the finder now loads as part of Polestar (GroupFinder/).
 function GroupFinder.Load()
-	if GroupFinder.loaded then return true end
-	local _, why = ns.Data.Pack(GroupFinder.ADDON)
-	if not GroupFinder.loaded then return nil, why or "missing" end
-	return true
+	return GroupFinder.loaded == true
 end
-
-local function say(why)
-	ns.Print(why == "combat" and L["The group finder opens after combat."]
-		or L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."])
-end
-
--- Loads the folder, then runs its function `name`.
-local function via(name, ...)
-	local ok, why = GroupFinder.Load()
-	if not ok then
-		say(why)
-		return nil, why
-	end
-	if GroupFinder[name] ~= door[name] then return GroupFinder[name](...) end
-	return nil, "missing"
-end
-
-for _, name in ipairs({ "Show", "Toggle", "Search", "Announce", "Hello", "Goodbye", "Command", "FindFor" }) do
-	door[name] = function(...) return via(name, ...) end
-end
-for k, fn in pairs(door) do GroupFinder[k] = fn end
 
 -- The guide window menu's row: the panel, where Find a group is; only while the finder is on.
 function GroupFinder.MenuItems()
@@ -177,8 +147,9 @@ function GroupFinder.QuestMenuWanted(questID)
 	return ns.Get("groupFinder.enabled") and type(questID) == "number" and ns.Compat.IsOnQuest(questID) and true or false
 end
 
--- The guide window again, as the finder comes or goes (its rows' buttons).
+-- The guide window again, as the finder turns on or off (its rows' buttons).
 function GroupFinder.Repaint()
+	if ns.IsLoggedIn and not ns.IsLoggedIn() then return end
 	local G = ns.UI and ns.UI.GuideFrame
 	if G and G.Render then G.Render() end
 end
@@ -192,19 +163,16 @@ BINDING_NAME_POLESTAR_GF_GOODBYE = L["Goodbye and leave"]
 ns.RegisterCommand("finder", function(arg) GroupFinder.Command(arg) end,
 	L["Group Finder: the panel; search, stop, announce, test, debug"])
 
--- On at login: load it, so it listens and answers as the player asked.
 local wasOn
 ns.OnLogin(function()
 	wasOn = ns.Get("groupFinder.enabled") and true or false
-	if wasOn then GroupFinder.Load() end
 end)
--- Turned on or off (its switch, a profile switched or reset): load it, and repaint the guide window's rows only
+-- Turned on or off (its switch, a profile switched or reset): repaint the guide window's rows only
 -- when the finder did change.
 ns.On("SETTING_CHANGED", function(path)
 	if path ~= "groupFinder.enabled" and path ~= "" then return end
 	local on = ns.Get("groupFinder.enabled") and true or false
 	if on == wasOn then return end
 	wasOn = on
-	if on then GroupFinder.Load() end
 	GroupFinder.Repaint()
 end)

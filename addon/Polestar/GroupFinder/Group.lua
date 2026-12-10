@@ -24,7 +24,7 @@
 -- under the session id they listed with. The search ending forgets them all.
 -- No invitation is ever sent to, or accepted from, a stranger.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 
 local Group = {}

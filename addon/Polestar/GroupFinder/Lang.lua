@@ -7,7 +7,7 @@
 -- languages" (groupFinder.acceptAll). Filtering is your side's alone; the
 -- page offers only the languages played in the game's region.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local GF = ns.P.GroupFinder
 

@@ -1,9 +1,7 @@
--- The Group Finder page (docs/ARCHITECTURE.md, "Group Finder"; Polestar/Quests/GroupFinder.lua and the folder
--- Polestar_GroupFinder): Essentials (the finder on or off, grouping, the search languages, its keys) and
--- Messages (the message box and its style, then each message: its switch, its key, its text). It never loads
--- the finder's folder: the languages come from the door, the message box's pictures are drawn here, and a
--- message's tooltip says it with your quests only when the folder is loaded. Part of the settings' addon:
--- nothing of it is in memory before the settings open.
+-- The Group Finder page (docs/ARCHITECTURE.md, "Group Finder"; Polestar/Quests/GroupFinder.lua and
+-- Polestar/GroupFinder/): Essentials (the finder on or off, grouping, the search languages, its keys) and
+-- Messages (the message box and its style, then each message: its switch, its key, its text). Part of the
+-- settings' addon: nothing of it is in memory before the settings open.
 
 local ns = Polestar
 local L = ns.L

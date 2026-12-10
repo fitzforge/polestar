@@ -12,7 +12,7 @@
 -- one has no room) and hides with it (Dock.lua); with the guide window
 -- hidden, it is a movable window of its own.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local W = ns.Widgets
 

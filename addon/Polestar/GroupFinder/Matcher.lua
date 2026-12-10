@@ -7,7 +7,7 @@
 -- Entries go after MAX_AGE seconds, and when they join your group; at most
 -- MAX_PEERS are kept, the oldest heard from going first.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 
 local Matcher = {}
 ns.Matcher = Matcher
