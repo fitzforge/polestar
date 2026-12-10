@@ -24,6 +24,7 @@ const FIXTURE: &str = r#"{
 	[9031] = "14 20 15 2 4 6 sta3 armor500",
 	[9032] = "17 22 17 2 2 8 str10 dmin40 dmax60 speed3000",
 	[9033] = "13 22 17 2 2 7 agi3 dmin12 dmax22 speed1800",
+	[9034] = "22 24 19 2 2 7 str4 dmin14 dmax26 speed1800",
 	[9040] = "16 20 15 2 4 1 sta3",
 	[9050] = "7 76 60 4 4 1 sta16 int21 spi21 armor101 heal46 mpr7 cls16",
 	[9060] = "17 25 0 3 2 10 sta14 spFire34 spShadow34 dmin36 dmax55 speed2900 cls256",
@@ -405,6 +406,38 @@ fn dual_wielders_try_a_one_hander_in_the_off_hand_at_half_weapon_dps() {
 	assert_eq!(r1(&dw["new"]), 21.2);
 	assert_eq!(no_dw["slot"], 16); // no Dual Wield before level 20
 	assert_eq!(r1(&no_dw["delta"]), 10.4);
+}
+
+#[test]
+fn protection_warrior_prefers_shield_over_off_hand_weapons_5928() {
+	let out = run(
+		r#"
+		Polestar.Set("gear.spec.WARRIOR", "protection")
+		g.equip(16, "item:9033"); g.equip(17, "item:9031")
+		-- Off-hand-only weapon is not compared against the shield, nor marked an upgrade or shown as "needs Dual Wield".
+		local oh = G.CompareToEquipped("item:9034")
+		local ohUp = G.IsUpgrade("item:9034")
+		local ohTip = select(2, G.TooltipLine("item:9034"))
+		-- A 1H weapon compares against the main hand only, never the shield in the off hand.
+		local mh = G.CompareToEquipped("item:9030")
+		local mhUp = G.IsUpgrade("item:9030")
+		-- Switching to Fury compares the off-hand weapon against the off-hand slot as usual.
+		Polestar.Set("gear.spec.WARRIOR", "fury")
+		local furyOh = G.CompareToEquipped("item:9034")
+		local furyUp = G.IsUpgrade("item:9034")
+		emit({ oh = oh, ohUp = ohUp, ohTip = ohTip or false, mh = mh, mhUp = mhUp, furyOh = furyOh, furyUp = furyUp })
+	"#,
+		Opts::default(),
+	)
+	.remove(0);
+	assert_eq!(out["oh"]["usable"], true, "warrior knows Dual Wield: not reported as unusable");
+	assert!(out["oh"]["delta"].is_null(), "off-hand weapon not weighed against shield: {}", out["oh"]);
+	assert_eq!(out["ohUp"], false);
+	assert_eq!(out["ohTip"], false);
+	assert_eq!(out["mh"]["slot"], 16, "1H weapon compared against main hand only, not shield");
+	assert_eq!(out["mhUp"], false, "weaker 1H weapon is not flagged as an off-hand upgrade over shield");
+	assert_eq!(out["furyOh"]["slot"], 17, "Fury still evaluates off-hand weapons in the off hand");
+	assert_eq!(out["furyUp"], true);
 }
 
 #[test]

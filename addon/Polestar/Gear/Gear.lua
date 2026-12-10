@@ -1247,6 +1247,15 @@ local function canDualWield()
 	return Client.KnowsSpell(DUAL_WIELD_SPELL) and true or false
 end
 
+-- Whether this character's spec uses an off-hand weapon rather than a shield:
+-- a Protection Warrior keeps a shield in the off hand even after learning
+-- Dual Wield (#5928).
+local function wantsDualWield()
+	if not canDualWield() then return false end
+	if player.class == "WARRIOR" and Gear.GetSpec() == "protection" then return false end
+	return true
+end
+
 -- Weapon subclass -> weapon skill line (SkillLine.db2). The class may be able
 -- to train a weapon the character has not learned yet (weapon masters).
 local WEAPON_SKILL = {
@@ -1386,7 +1395,7 @@ local function refreshBags(w)
 	bagDirty = false
 	for i = 1, 4 do bagMain[i], bagOff[i] = nil, nil end
 	if not ns.Get("gear.useBags") then return end
-	local dw = canDualWield()
+	local dw = wantsDualWield()
 	for b = 0, 4 do
 		for s = 1, Client.BagSlots(b) do
 			local link = Client.BagLink(b, s)
@@ -1447,7 +1456,8 @@ local function flbPlaces(info)
 	if inv == 13 or inv == 21 or OFFHAND_INV[inv] then
 		local out = {}
 		if inv == 13 or inv == 21 then out[#out + 1] = { slot = MAIN, off = false, worn = { { MAIN, false } } } end
-		if OFFHAND_INV[inv] or (inv == 13 and canDualWield()) then
+		local dw = wantsDualWield()
+		if (OFFHAND_INV[inv] and (inv ~= 22 or dw)) or (inv == 13 and dw) then
 			out[#out + 1] = { slot = OFF, off = true, worn = { twoHander and { MAIN, false } or { OFF, true } } }
 		end
 		return out
@@ -1591,7 +1601,8 @@ local function compare(link)
 				option(r, MAIN, eqScore[MAIN], r.score, not eqLink[MAIN])
 			end
 		end
-		if OFFHAND_INV[inv] or (inv == 13 and canDualWield()) then
+		local dw = wantsDualWield()
+		if (OFFHAND_INV[inv] and (inv ~= 22 or dw)) or (inv == 13 and dw) then
 			local asOffScore = OFFHAND_INV[inv] and r.score or scoreWith(info, w, true)
 			if twoHander then
 				option(r, OFF, eqScore[MAIN], asOffScore + bagBest(bagMain, link), false, true)
