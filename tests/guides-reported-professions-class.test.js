@@ -1436,7 +1436,7 @@ test('#3907 Elemental Mastery: Elemental Water leads to the Cresting Exiles, not
 	const list = goals('forever/class/shaman/spirit-totem.guide');
 	const water = list[at(list, 'collect 7070', (g) => g.t === 'collect' && g.item === 7070)].goal;
 	assert.equal(water.map, 1417, 'in Arathi Highlands');
-	const near = (id) => Math.min(...data.spawns('npc', id).filter((s) => s.map === 1417).flatMap((s) => s.pts).map(([x, y]) => Math.hypot(x - water.x, y - water.y)));
+	const near = (id) => Math.min(...refData().spawns('npc', id).filter((s) => s.map === 1417).flatMap((s) => s.pts).map(([x, y]) => Math.hypot(x - water.x, y - water.y)));
 	assert.ok(near(2761) <= 3, `at the Cresting Exiles (${water.x},${water.y})`);
 	assert.ok(near(2794) > 20, 'not at the Summoned Guardian');
 });

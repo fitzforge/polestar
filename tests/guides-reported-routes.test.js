@@ -790,7 +790,7 @@ test('#2881: Questioning Reethe is an escort', { skip }, () => {
 	const { isEscort } = require('../tools/lib/dsl/escort');
 	const fix = loadCorrections().quests['1273'];
 	assert.equal(fix && fix.set.escort, true, 'the correction marks 1273 an escort');
-	assert.ok(isEscort({ ...data.quests[1273], ...fix.set }), 'the compiler reads it as one');
+	assert.ok(isEscort({ ...refData().quests[1273], ...fix.set }), 'the compiler reads it as one');
 });
 
 
@@ -804,7 +804,7 @@ test('#2927: Helping Hands and Supplies to Auberdine are escorts', { skip }, () 
 	for (const q of [94861, 976]) {
 		const fix = loadCorrections().quests[q];
 		assert.equal(fix && fix.set.escort, true, `the correction marks ${q} an escort`);
-		assert.ok(isEscort({ ...data.quests[q], ...fix.set }), `the compiler reads ${q} as one`);
+		assert.ok(isEscort({ ...refData().quests[q], ...fix.set }), `the compiler reads ${q} as one`);
 	}
 });
 
