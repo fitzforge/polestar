@@ -227,14 +227,7 @@ do
 
 	-- W.RefreshShown for every control of a set (control -> true), the frames
 	-- above them looked at once.
-	function W.RefreshShownAll(set)
-		walked = walkMemo
-		local w = waitOn[staleRefresh]
-		for control in pairs(set) do
-			if not w[control] then defer(staleRefresh, control, refreshRow) end
-		end
-		walked = nil
-		for k in pairs(walkMemo) do walkMemo[k] = nil end
+	local function flushShown()
 		-- A frame found hidden that a refresh on the way showed: its rows now.
 		local n = 0
 		for frame in pairs(staleRefresh) do
@@ -245,6 +238,26 @@ do
 			shownNow[i] = nil
 			showStale(frame)
 		end
+	end
+	function W.RefreshShownAll(set)
+		walked = walkMemo
+		local w = waitOn[staleRefresh]
+		for control in pairs(set) do
+			if not w[control] then defer(staleRefresh, control, refreshRow) end
+		end
+		walked = nil
+		for k in pairs(walkMemo) do walkMemo[k] = nil end
+		flushShown()
+	end
+	-- Run fn(refresh) with parent-visibility memoization shared across every
+	-- list refreshed during a section or full SETTING_CHANGED pass.
+	function W.RefreshShownBatch(fn)
+		walked = walkMemo
+		local ok, err = pcall(fn, W.RefreshShown)
+		walked = nil
+		for k in pairs(walkMemo) do walkMemo[k] = nil end
+		flushShown()
+		if not ok then error(err, 0) end
 	end
 
 	local function fullPass()
@@ -1260,13 +1273,28 @@ ns.On("SETTING_CHANGED", function(path)
 	path = path or ""
 	if path == "" or not path:find(".", 1, true) then
 		-- A section (or everything) was reset: the rows that show now, the
-		-- rest as they show.
-		for p, list in pairs(bound) do
-			if path == "" or p:sub(1, #path + 1) == path .. "." then refreshListShown(list) end
-		end
-		for p, list in pairs(dependents) do
-			if path == "" or p:sub(1, #path + 1) == path .. "." then refreshListShown(list) end
-		end
+		-- rest as they show, sharing one parent-visibility walk and deduplicating
+		-- controls present in both bound and dependents.
+		local prefix = path ~= "" and (path .. ".") or nil
+		local seen = {}
+		W.RefreshShownBatch(function(refreshOne)
+			for p, list in pairs(bound) do
+				if not prefix or p:sub(1, #prefix) == prefix then
+					for i = 1, #list do
+						local c = list[i]
+						if not seen[c] then seen[c] = true; refreshOne(c) end
+					end
+				end
+			end
+			for p, list in pairs(dependents) do
+				if not prefix or p:sub(1, #prefix) == prefix then
+					for i = 1, #list do
+						local c = list[i]
+						if not seen[c] then seen[c] = true; refreshOne(c) end
+					end
+				end
+			end
+		end)
 		return
 	end
 	-- A live change (a drag) settles with a plain one: the rows bound to it
