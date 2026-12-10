@@ -2804,7 +2804,7 @@ local function sample(force)
 	-- Fast path on walking frames between 10 Hz view-metadata checks: read only spot (and facing when rotating)
 	-- before touching GetCVar, GetViewRadius, GetWidth/Height, GetZoom, GetMinimapShape or scanning layers.
 	if not force and not dirty and not d.metaDirty and d.ux and sHalf and sRadius and now - (d.metaAt or -1) < WATCH_INTERVAL then
-		local ux, uy, uc
+		local ux, uy, uc, _
 		if C and C.PlayerSpot then ux, uy, uc = C.PlayerSpot()
 		elseif UnitPosition then ux, uy, _, uc = UnitPosition("player") end
 		if ux and uc == d.uc and abs(ux - d.ux) * sHalf / sRadius < DRAW_PX and abs(uy - d.uy) * sHalf / sRadius < DRAW_PX then
