@@ -35,15 +35,18 @@ StrictProbeDone = true
 `;
 const BEFORE = 'function StrictProbeGame() end\nC_StrictProbe = { Call = function() end }';
 
+// The mode goes in this run's own environment (an empty value: off), whatever the process's has: the test never
+// changes process.env, which other test files may share.
 function run(mode) {
 	const dir = addon(PROBE);
-	const env = { ...process.env };
-	if (mode) process.env.POLESTAR_STUB_STRICT = mode;
-	else delete process.env.POLESTAR_STUB_STRICT;
 	try {
-		return runAddon({ before: BEFORE, addons: [{ name: 'StrictProbe', dir }], script: 'emit({ done = StrictProbeDone == true, strict = stub.strict or false, n = #(stub.strictReports or {}), reports = stub.strictReports or false })' }).emitted[0];
+		return runAddon({
+			env: { POLESTAR_STUB_STRICT: mode || '', POLESTAR_STUB_STRICT_LOG: '' },
+			before: BEFORE,
+			addons: [{ name: 'StrictProbe', dir }],
+			script: 'emit({ done = StrictProbeDone == true, strict = stub.strict or false, n = #(stub.strictReports or {}), reports = stub.strictReports or false })',
+		}).emitted[0];
 	} finally {
-		process.env = env;
 		fs.rmSync(path.dirname(dir), { recursive: true, force: true });
 	}
 }
