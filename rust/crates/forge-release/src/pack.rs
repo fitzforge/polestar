@@ -1,6 +1,6 @@
-//! The release archives' contents: our release's Polestar-<version>.zip and Polestar_Recorder-<version>.zip
-//! (addon folders at the top level, the GPL and the players' README.txt in Polestar/), and another
-//! pack's <folder>-<version>.zip.
+//! The release archives' contents: our release's Polestar-<version>.zip, optional Polestar_Arcade-<version>.zip
+//! (when present) and Polestar_Recorder-<version>.zip (addon folders at the top level, the GPL and the players'
+//! README.txt in Polestar/), and another pack's <folder>-<version>.zip.
 
 use crate::zip::{directory_entries, Entry};
 use sha2::{Digest, Sha256};
@@ -33,9 +33,10 @@ pub fn readme(version: &str, names: &[String]) -> String {
 			"   (Polestar_deDE, Polestar_frFR, ...) the guide texts and the game's",
 			"   quest, NPC, object and item names in each language (the game loads",
 			"   only its own). To update, delete the old Polestar folders there",
-			"   first: every Polestar and Polestar_ folder but Polestar_Recorder.",
-			"   Since 0.4.3 Polestar has fewer folders (the skins, looks and race",
-			"   parts are inside the others), and the old ones are not used.",
+			"   first: every Polestar and Polestar_ folder but Polestar_Recorder",
+			"   and Polestar_Arcade. Since 0.4.3 Polestar has fewer folders (the",
+			"   skins, looks and race parts are inside the others), and the old",
+			"   ones are not used.",
 		]
 		.iter()
 		.map(|s| s.to_string()),
@@ -43,9 +44,10 @@ pub fn readme(version: &str, names: &[String]) -> String {
 	if names.iter().any(|n| n == crate::addons::ARCADE) {
 		lines.extend(
 			[
-				"   Polestar_Arcade is Freedoom Arcade by petllama: three levels of",
-				"   Freedoom to play on a flight, loaded when you press Play (its own",
-				"   licence, GPL-2.0 or later: see its LICENSE and CREDITS.md).",
+				"   Polestar_Arcade is Freedoom Arcade by petllama, Sky Jewels by",
+				"   RikyZ90 and Tetris by beemerwt to play on a flight, loaded when",
+				"   you press Play (its own licences: see its LICENSE, CREDITS.md",
+				"   and FREEDOOM-COPYING.txt).",
 			]
 			.iter()
 			.map(|s| s.to_string()),
@@ -55,6 +57,11 @@ pub fn readme(version: &str, names: &[String]) -> String {
 		[
 			"2. Quit the game completely and start it again. A /reload does not",
 			"   load new addon folders.",
+			"",
+			"Polestar_Arcade (a separate zip) is optional: Freedoom Arcade by",
+			"petllama, Sky Jewels by RikyZ90 and Tetris by beemerwt to play on a",
+			"flight, loaded when you press Play (its own licences: GPL-2.0 or later",
+			"and BSD, see its LICENSE, CREDITS.md and FREEDOOM-COPYING.txt).",
 			"",
 			"Polestar_Recorder (a separate zip) is optional: it records your sessions",
 			"to improve the routes and stays off until you turn it on.",
@@ -66,10 +73,6 @@ pub fn readme(version: &str, names: &[String]) -> String {
 			"GPL-3.0 or later, adapted with his permission: the route lines, journey",
 			"panel, transit times, travel prompts and alerts in Polestar/ (LICENSE",
 			"names the files) and the walking routes in Polestar_Nav/.",
-			"Polestar_Arcade/ is a program of its own: Freedoom Arcade, Copyright",
-			"(C) 2026 petllama, from id Software's DOOM source, GPL-2.0 or later;",
-			"Freedoom's levels and art (C) the Freedoom project, BSD licence",
-			"(FREEDOOM-COPYING.txt).",
 			"",
 		]
 		.iter()
@@ -151,26 +154,29 @@ mod tests {
 			assert!(text.contains(&format!("\r\n     {n}\r\n")), "{n}");
 		}
 		assert!(!text.contains("     Polestar_Recorder\r\n"));
+		assert!(!text.contains("     Polestar_Arcade\r\n"));
 		assert!(text.contains("Polestar_Nav\r\n   the arrow's walking routes\r\n   (Shortest Path Forever's pathing, by Cillian Berragan"));
 		assert!(text.contains("Polestar_Options the settings window\r\n   (loaded when you open it); Polestar_Skins Polestar's skins and\r\n   guide window layouts (loaded when you use one)"));
 		assert!(text.contains("Polestar_FreeMode Free mode and the\r\n   finished-quest guide (loaded when one opens)"));
 		// Updating over an older version: the folders 0.4.3 folded go (#3507).
-		assert!(text.contains("first: every Polestar and Polestar_ folder but Polestar_Recorder.\r\n   Since 0.4.3 Polestar has fewer folders"));
+		assert!(text.contains("first: every Polestar and Polestar_ folder but Polestar_Recorder\r\n   and Polestar_Arcade. Since 0.4.3 Polestar has fewer folders"));
+		assert!(text.contains("\r\nPolestar_Arcade (a separate zip) is optional:"));
 		assert!(!text.contains("Polestar_Skin_") && !text.contains("Polestar_Looks") && !text.contains("Polestar_Experimental"));
 		assert!(text.contains("\r\nPortions Copyright (C) 2026 Cillian Berragan (Shortest Path Forever),\r\n"));
 		assert!(!text.replace("\r\n", "").contains('\n'), "CRLF line endings throughout");
 	}
 
-	// Freedoom Arcade's folder: what it is and its own licence, only when it ships.
+	// Polestar_Arcade is described as an optional separate zip, and listed in the folder list only when explicitly passed.
 	#[test]
-	fn the_readme_names_freedoom_arcade_and_its_licence_only_when_it_ships() {
+	fn the_readme_names_polestar_arcade_as_an_optional_separate_zip() {
 		let with: Vec<String> = ["Polestar", "Polestar_Guides", "Polestar_Options", "Polestar_Arcade", "Polestar_Codex"].iter().map(|s| s.to_string()).collect();
 		let text = readme("0.4.0", &with);
 		assert!(text.contains("\r\n     Polestar_Arcade\r\n"));
-		assert!(text.contains("\r\n   Polestar_Arcade is Freedoom Arcade by petllama: three levels of\r\n"));
-		assert!(text.contains("\r\nPolestar_Arcade/ is a program of its own: Freedoom Arcade, Copyright\r\n(C) 2026 petllama, from id Software's DOOM source, GPL-2.0 or later;\r\n"));
+		assert!(text.contains("\r\n   Polestar_Arcade is Freedoom Arcade by petllama, Sky Jewels by\r\n"));
 		let without = readme("0.4.0", &[with[0].clone(), with[1].clone()]);
-		assert!(!without.contains("Polestar_Arcade is Freedoom Arcade"));
+		assert!(!without.contains("     Polestar_Arcade\r\n"));
+		assert!(!without.contains("   Polestar_Arcade is Freedoom Arcade"));
+		assert!(without.contains("\r\nPolestar_Arcade (a separate zip) is optional:"));
 	}
 
 	#[test]

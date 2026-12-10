@@ -8,14 +8,15 @@ skip with a reason.
 
 ## What ships
 
-`forge release pack` writes three files to `dist/` ([forge/release.md](forge/release.md)
+`forge release pack` writes up to four files to `dist/` ([forge/release.md](forge/release.md)
 has every release command):
 
 | File | Contents |
 |---|---|
 | `Polestar-<version>.zip` | `Polestar` (with `LICENSE` and a player `README.txt`), `Polestar_Guides`, always `Polestar_Nav` (Polestar's walking router, started from Shortest Path Forever by Cillian Berragan, and Polestar's walking maps with `PACK.json`, its own GPL-3.0-or-later `LICENSE` and `CREDITS.md`; `forge nav check` must pass), `Polestar_QuestDB` / `Polestar_ItemDB` when built, and always `Polestar_Codex` (with its `LICENSE-DATA.txt`) |
+| `Polestar_Arcade-<version>.zip` | `Polestar_Arcade` (optional flight arcade games, written when `addon/Polestar_Arcade` is present, with its own licences) |
 | `Polestar_Recorder-<version>.zip` | `Polestar_Recorder` (optional, with `LICENSE`) |
-| `SHA256SUMS` | checksums of both zips, in the format `sha256sum -c` reads |
+| `SHA256SUMS` | checksums of all written zips, in the format `sha256sum -c` reads |
 
 Addon folders sit at the top level of each zip, so a player (or an addon
 manager) extracts straight into `Interface/AddOns/`. The zips are
@@ -515,6 +516,7 @@ version throughout.
    ```sh
    smoke=$(mktemp -d)
    unzip -q dist/Polestar-0.2.0.zip -d "$smoke/AddOns"
+   [ -f dist/Polestar_Arcade-0.2.0.zip ] && unzip -q dist/Polestar_Arcade-0.2.0.zip -d "$smoke/AddOns"
    unzip -q dist/Polestar_Recorder-0.2.0.zip -d "$smoke/AddOns"
    (cd rust && POLESTAR_ADDON_DIR="$smoke/AddOns" cargo test --release -p forge-addontest --test addontest release::)
    rm -rf "$smoke"
@@ -665,7 +667,7 @@ version throughout.
    ```sh
    gh release create v0.2.0 --verify-tag --title "Polestar 0.2.0" \
      --notes-file dist/notes-0.2.0.md --latest \
-     dist/Polestar-0.2.0.zip dist/Polestar_Recorder-0.2.0.zip dist/SHA256SUMS
+     dist/Polestar-0.2.0.zip dist/Polestar_Arcade-0.2.0.zip dist/Polestar_Recorder-0.2.0.zip dist/SHA256SUMS
    ```
 
    A release is a full release, marked Latest, from 0.2.1 on, so the

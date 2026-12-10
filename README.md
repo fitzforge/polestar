@@ -125,9 +125,9 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
    - **By hand:** download `Polestar-<version>.zip` from the
      [newest release](https://github.com/fitzforge/polestar/releases/latest),
      under *Assets* (not "Source code").
-2. **Unzip it into the game's AddOns folder**, so the 25 Polestar folders (`Polestar`, `Polestar_Language`, `Polestar_Options`,
+2. **Unzip it into the game's AddOns folder**, so the 24 Polestar folders (`Polestar`, `Polestar_Language`, `Polestar_Options`,
    `Polestar_FreeMode`, `Polestar_GroundTrail`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
-   `Polestar_Nav` with its two walking maps, the item and quest data packs, `Polestar_Arcade`, and one
+   `Polestar_Nav` with its two walking maps, the item and quest data packs, and one
    `Polestar_<language>` folder per client language such as `Polestar_deDE`) sit directly inside it:
    `World of Warcraft/_classic_beta_/Interface/AddOns/` on the beta client,
    `_forever_/Interface/AddOns/` on the `_forever_` client. The same zip
@@ -169,12 +169,14 @@ Good to know:
 - **Memory:** the arrow's walking routes (`Polestar_Nav`) load after login,
   never in combat, and each continent's walking maps load when you get there.
   **Walk real paths** (Options, Arrow & routes) off never loads them.
-- **Optional:** `Polestar_Recorder` (`Polestar_Recorder-<version>.zip` in the
-  same release, or from the Polestar Client) records your play for the
-  recording program that improves the routes. With the Polestar Client it
-  records while sharing is on, which it is by default (one click in the
-  Client stops it, and `/psrec off` always wins); on its own it stays off
-  until you type `/psrec on`.
+- **Optional:** `Polestar_Arcade` (`Polestar_Arcade-<version>.zip` in the same
+  release) adds the flight arcade games (Freedoom Arcade, Sky Jewels and Tetris),
+  loaded on demand only when you press Play. `Polestar_Recorder`
+  (`Polestar_Recorder-<version>.zip` in the same release, or from the Polestar
+  Client) records your play for the recording program that improves the routes.
+  With the Polestar Client it records while sharing is on, which it is by
+  default (one click in the Client stops it, and `/psrec off` always wins); on
+  its own it stays off until you type `/psrec on`.
 - **Community guides** are routes other players publish for Polestar, on
   [polestar.guide](https://polestar.guide/community): see
   [Community guides](#community-guides).

@@ -154,6 +154,71 @@ fn pack_zips_polestar_guides_nav_and_codex_and_the_recorder_separately_reproduci
 }
 
 #[test]
+fn pack_zips_polestar_arcade_separately_when_present_without_its_dev_files() {
+	let mut addons = RELEASE.to_vec();
+	addons.push("Polestar_Arcade");
+	let root = checkout("with-arcade", &addons);
+	let arcade_dir = root.join("addon/Polestar_Arcade");
+	let arcade_license = "GNU GENERAL PUBLIC LICENSE Version 2\n";
+	for (rel, body) in [
+		("LICENSE", arcade_license),
+		("FREEDOOM-COPYING.txt", "BSD-3-Clause\n"),
+		("CREDITS.md", "Credits\n"),
+		("src/core.lua", "-- core\n"),
+		("src/FreedoomArcade.toc", "## Interface: 16001\n"),
+		("tools/deploy.sh", "#!/bin/sh\n"),
+		("curseforge/logo.png", "png"),
+	] {
+		let p = arcade_dir.join(rel);
+		std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+		std::fs::write(p, body).unwrap();
+	}
+	let dists = [root.join("dist1"), root.join("dist2")];
+	let want_files = [format!("Polestar-{VERSION}.zip"), format!("Polestar_Arcade-{VERSION}.zip"), format!("Polestar_Recorder-{VERSION}.zip"), "SHA256SUMS".into()];
+	for d in &dists {
+		let r = pack_ours(&root, d);
+		assert_eq!(r.status, 0, "{}", r.out());
+		assert_eq!(list(d), want_files);
+	}
+	for f in &want_files {
+		assert_eq!(std::fs::read(dists[0].join(f)).unwrap(), std::fs::read(dists[1].join(f)).unwrap(), "{f} differs between runs");
+	}
+	// Main release zip never contains Polestar_Arcade.
+	let main_zip = dists[0].join(format!("Polestar-{VERSION}.zip"));
+	assert!(!names(&main_zip).iter().any(|n| n.starts_with("Polestar_Arcade/")));
+	let main_files = read_zip(&std::fs::read(&main_zip).unwrap(), u64::MAX).unwrap();
+	let readme = String::from_utf8(main_files.iter().find(|e| e.name == "Polestar/README.txt").unwrap().data.clone()).unwrap();
+	assert!(!readme.contains("     Polestar_Arcade\r\n"));
+	assert!(readme.contains("\r\nPolestar_Arcade (a separate zip) is optional:"));
+	// Optional Arcade zip keeps its own licence and omits NOT_SHIPPED.
+	let arcade_zip = dists[0].join(format!("Polestar_Arcade-{VERSION}.zip"));
+	assert_eq!(
+		names(&arcade_zip),
+		[
+			"Polestar_Arcade/",
+			"Polestar_Arcade/CREDITS.md",
+			"Polestar_Arcade/FREEDOOM-COPYING.txt",
+			"Polestar_Arcade/LICENSE",
+			"Polestar_Arcade/Main.lua",
+			"Polestar_Arcade/Polestar_Arcade.toc",
+			"Polestar_Arcade/src/",
+			"Polestar_Arcade/src/core.lua",
+		]
+	);
+	let arcade_files = read_zip(&std::fs::read(&arcade_zip).unwrap(), u64::MAX).unwrap();
+	assert_eq!(arcade_files.iter().find(|e| e.name == "Polestar_Arcade/LICENSE").unwrap().data, arcade_license.as_bytes());
+	// SHA256SUMS covers all three zips.
+	let want_sums: String = [format!("Polestar-{VERSION}.zip"), format!("Polestar_Arcade-{VERSION}.zip"), format!("Polestar_Recorder-{VERSION}.zip")]
+		.iter()
+		.map(|f| format!("{}  {f}\n", forge_release::pack::sha256_hex(&std::fs::read(dists[0].join(f)).unwrap())))
+		.collect();
+	assert_eq!(std::fs::read_to_string(dists[0].join("SHA256SUMS")).unwrap(), want_sums);
+	if Command::new("sha256sum").arg("--version").output().is_ok() {
+		assert!(Command::new("sha256sum").arg("-c").arg("SHA256SUMS").current_dir(&dists[0]).output().unwrap().status.success());
+	}
+}
+
+#[test]
 fn the_polestar_folder_carries_the_gpl_and_install_steps_naming_every_folder_shipped() {
 	let mut addons = RELEASE.to_vec();
 	addons.extend(["Polestar_QuestDB", "Polestar_ItemDB"]);

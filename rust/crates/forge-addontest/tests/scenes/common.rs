@@ -77,6 +77,9 @@ pub fn install(dir: &Path) -> Install {
 	if previous().as_deref() == Some(dir) {
 		all.retain(|n| dir.join(n).join(format!("{n}.toc")).exists());
 	}
+	if dir.join("Polestar_Arcade/Polestar_Arcade.toc").exists() {
+		all.push("Polestar_Arcade".into());
+	}
 	if dir.join("Polestar_Recorder/Polestar_Recorder.toc").exists() {
 		all.push("Polestar_Recorder".into());
 	}
