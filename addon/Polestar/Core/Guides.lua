@@ -1741,10 +1741,10 @@ end
 -- only for a saved tab of one of its guides (Own.loadForSaved): the guide
 -- menu never lists them (Guides.OtherFaction). Their guides register into the
 -- pack. A load the faction (not known yet) or combat put off is done at
--- login or after the fight. Polestar's own faction parts carry their races'
--- guides and legs themselves (#3507: Guides_<race>.lua, Legs_<race>.lua, each
--- starting with Polestar.IsPlayerRace): such a pack has no race part to load,
--- and a Polestar_Guides_<race> folder left from before 0.4.3 stays unloaded.
+-- guides and legs themselves (#3507: Guides_<race>.lua, shared Legs.lua with
+-- Polestar.IsPlayerFaction, and race-specific Legs_<race>.lua with
+-- Polestar.IsPlayerRace): such a pack has no race part to load, and a
+-- Polestar_Guides_<race> folder left from before 0.4.3 stays unloaded.
 local FACTIONS = { "Alliance", "Horde" }
 local partsWaiting = {} -- pack addon -> true while its parts' load is put off
 local racesCarried = {} -- pack addon -> true once its faction part carried its races' files
@@ -1759,6 +1759,17 @@ function ns.IsPlayerRace(race)
 	if partLoading then racesCarried[partLoading] = true end
 	local mine = UnitRace and ns.Compat.Readable((select(2, UnitRace("player"))))
 	return type(mine) ~= "string" or mine == "" or mine == race
+end
+
+-- Is the player of faction `faction` ("Alliance" or "Horde")? A faction
+-- part's shared Legs.lua asks before it registers anything, so loading the
+-- other faction's part for a saved tab neither builds its tables nor
+-- overwrites a neutral guide's legs with the other side's. A faction not
+-- known yet answers true.
+function ns.IsPlayerFaction(faction)
+	if partLoading then racesCarried[partLoading] = true end
+	local mine = ns.Compat and ns.Compat.GetPlayerFaction and ns.Compat.GetPlayerFaction()
+	return type(mine) ~= "string" or mine == "" or mine == faction
 end
 
 local function loadParts(name)
