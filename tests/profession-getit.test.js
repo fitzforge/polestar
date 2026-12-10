@@ -196,9 +196,11 @@ test('re-picked on level-up: a Linen Cloth farm for level 6 gives way once the p
 });
 
 // The profession guides as `profession draft` writes them from data/forever.
+let cachedDraftData;
 function draft(name) {
 	const { draftGuide, draftData } = require('../tools/lib/professions/guide');
-	return draftGuide(name, draftData(DATA)).text;
+	if (!cachedDraftData) cachedDraftData = draftData(DATA);
+	return draftGuide(name, cachedDraftData).text;
 }
 
 // A guide's Get it steps for a material: [{ title, only, zone, lines }].
