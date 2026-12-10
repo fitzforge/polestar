@@ -28,3 +28,9 @@ section: players
   Open tabs shows your guides beside the menu when you rest the pointer on it.
 - The compact heads-up card cuts a long button label short, so its title
   keeps room on the line.
+- In super compact a profession step is one line: the goal, its count,
+  then the skill ("Enchanting 27/75") before the star, with the skill's
+  progress as a thin line along the bottom edge.
+- In super compact a dungeon step shows the dungeon and the level warning
+  as one plain line right over the goal ("Wailing Caverns · Level 15: come
+  back at 17"); the goal's detail lines move to its tooltip.

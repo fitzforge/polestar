@@ -45,7 +45,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local r = CreateFrame("Frame", nil, parent)
 		r:SetHeight(ROW)
 		r.Icon = W.Tex(r, "ARTWORK")
-		r.Text = W.Text(r, "goal", "text")
+		-- One line: the window's own string (outlined on the world, where super compact sets the place over the goal).
+		r.Text = GF.Text(r, "goal", "text")
+		r.Text:SetWordWrap(false)
 		r.Right = W.Text(r, "number", "text")
 		r.Right:SetJustifyH("RIGHT")
 		r.Bar = W.Tex(r, "ARTWORK", nil, "accent")
@@ -78,6 +80,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Icon:SetTexture(Theme.Media(media))
 		W.Color(r.Icon, token)
 	end
+	local function readyText(m) return col("warning", format(L["Level %d: come back at %d"], m.level, m.floor)) end
 
 	---------------------------------------------------------------------------
 	-- brief
@@ -117,7 +120,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		layout = function(f, m, width, mode)
 			local compact = mode == "compact"
 			f.Art:SetShown(not compact)
-			if compact then return place(f.Line, f, 0, width) end
+			if compact then
+				-- Super compact: the level warning on the place's line ("ready" leaves its own), over the goal.
+				local ready = GF.StarInRow() and GF.RegionModel("ready")
+				f.Line.Text:SetText(ready and (m.name .. "  \194\183  " .. readyText(ready)) or m.name)
+				return place(f.Line, f, 0, width)
+			end
 			f.Line:Hide()
 			local a = f.Art
 			if f.psW ~= width then
@@ -150,11 +158,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		model = model("ready"),
 		paint = function(f, m)
 			glyph(f.Level, "icon-level", "warning")
-			f.Level.Text:SetText(col("warning", format(L["Level %d: come back at %d"], m.level, m.floor)))
+			f.Level.Text:SetText(readyText(m))
 			f.Level.Right:SetText("")
 			hook(f.Level, m, { kind = "ready", done = false })
 		end,
 		layout = function(f, m, width)
+			if GF.StarInRow() and GF.RegionShown("brief") then return 0 end
 			return place(f.Level, f, 0, width)
 		end,
 	})

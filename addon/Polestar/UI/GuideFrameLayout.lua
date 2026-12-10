@@ -25,6 +25,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		return out
 	end
 
+	-- The guide kinds' regions super compact stands right over the goal, out of its card, plain (GF.LiftRegions): a
+	-- dungeon step's place and level warning, on one line (UI/GuideFrameKindDungeon.lua).
+	local LIFT_REGIONS = { brief = true, ready = true }
+
 	-- The window's parts and sizes, handed over by the core (GF.Bind).
 	local F, strip, nav, body, card, person, after, along, upnext, empty
 	local band, banner, foot, goals
@@ -112,7 +116,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		for i = 1, area.n do
 			if not area.items[i].psLine then return 0 end
 		end
-		return starRoom() - (PAD - 4)
+		return starRoom() - (PAD - 4) + (GF.miniSkillW or 0)
 	end
 
 	-- Measure and place the card's parts; the goals area's own height is left
@@ -122,6 +126,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function layoutCard(width, otherOut)
 		local tipOpen = GF.TipOpen()
 		local y = 0
+		-- Super compact: the room a profession's skill takes on the step's line, before the star (GF.MiniSkillRoom).
+		GF.miniSkillW = GF.MiniSkillRoom and GF.MiniSkillRoom() or 0
 		local cw = width - PAD * 2
 		-- The class-quest card (UI/ClassCard.lua) above the person and the goals:
 		-- the live window's alone.
@@ -245,7 +251,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				inset, h = twoLines(f.Text, CARD.lineH)
 				f.Text:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -inset)
 			else
-				f.psMiniRoom = starRoom and not starAt and starRoom or nil
+				-- The first goal's row: the star's room, and a profession's skill on the line before it (GF.miniSkillW).
+				f.psMiniRoom = starRoom and not starAt and (starRoom + GF.miniSkillW) or nil
 				if f.psMiniRoom then starAt = f end
 				f.psCheckMid = GF.Minimal() or nil
 				if pill then
@@ -274,6 +281,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			prev = f
 		end
 		GF.starRow = starAt
+		-- Super compact: a profession's skill on the step's line, its fill on the card's bottom (UI/GuideFrameKindCraft.lua).
+		if GF.LayoutMiniSkill then GF.LayoutMiniSkill(width) end
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
 			-- A profession guide's tip is always open (UI/GuideFrame.lua).
@@ -963,7 +972,15 @@ ns.UI.GuideFrame.Part(function(GF)
 			for _, k in ipairs(over) do y = put(k, y) end
 			local cx = inset("card")
 			card:SetWidth(width - cx - room)
+			GF.LiftRegions(by and LIFT_REGIONS or nil)
 			fit.fixed = layoutCard(width - cx - room, by)
+			-- Super compact: a dungeon step's place and level warning (LIFT_REGIONS) right over the goal, plain.
+			local lifted = GF.Lifted()
+			for i = 1, lifted.n do
+				local f = lifted[i]
+				y = stack(f, y, f:GetHeight())
+				if cx > 0 then f:SetPoint("TOPLEFT", body, "TOPLEFT", cx, -(y - f:GetHeight())) end
+			end
 			fit.top = y
 			-- The card animates its own offset; keep its anchor's base in step.
 			if Anim.IsRunning(card, "offset") then

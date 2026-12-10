@@ -33,7 +33,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local ceil, floor, max, min, format = math.ceil, math.floor, math.max, math.min, string.format
 	local DOT = "  \194\183  "
 	local PAD, TEXT_X = 14, 38
-	GF.Bind(function(_, m) PAD, TEXT_X = m.PAD, m.TEXT_X end)
+	local card
+	GF.Bind(function(p, m) PAD, TEXT_X, card = m.PAD, m.TEXT_X, p.card end)
 
 	local function E() return GF.Engine() end
 	local function M() return ns.Materials end
@@ -437,6 +438,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		end,
 		layout = function(f, m, width, mode)
 			if m.pair then return layoutPair(f, m, width, mode) end
+			-- Super compact: the skill rides the step's line (GF.LayoutMiniSkill), no line of its own.
+			if GF.InlineSkill() then return 0 end
 			local x = PAD
 			f.Glyph:ClearAllPoints()
 			f.Name:ClearAllPoints()
@@ -499,6 +502,67 @@ ns.UI.GuideFrame.Part(function(GF)
 			return floor(h + 8 + 0.5)
 		end,
 	})
+
+	-- Super compact: a single skill rides the step's own line, its name and value after the goal's count and a glyph
+	-- gap before the star, its progress a thin fill along the card's bottom edge (the pill's, on the pill bar); the
+	-- meter's line goes. A paired guide's two skills, a standing and a skill not learned keep the meter.
+	-- -> the meter's model when it does
+	function GF.InlineSkill()
+		if not GF.StarInRow() then return nil end
+		local m = GF.RegionModel("meter")
+		if m and m.kind == "skill" and not m.pair and m.learned ~= false then return m end
+		return nil
+	end
+	local inline -- its line and fill, on the card, made on first use
+	local function inlinePart()
+		if not inline then
+			inline = CreateFrame("Frame", nil, card)
+			inline:SetAllPoints(card)
+			-- Over the goal rows, whose own pills would hide the fill.
+			inline:SetFrameLevel(card:GetFrameLevel() + 10)
+			inline.Text = GF.Text(inline, "goal", "text")
+			inline.Text:SetWordWrap(false)
+			inline.Bar = meterBar(inline, 2)
+			inline:Hide()
+			GF.miniSkill = inline
+		end
+		return inline
+	end
+	-- -> the room the skill takes before the star (0: none), its text written (layoutCard, before the rows)
+	function GF.MiniSkillRoom()
+		local m = GF.InlineSkill()
+		if not m then return 0 end
+		local t = inlinePart().Text
+		numberFont(t, "goal", GF.Num("goalSize"))
+		t:SetText(hexed(m.nameKind or "skill", m.name or "") .. "  " .. tostring(m.value) .. hexed("textDim", "/" .. tostring(m.max)))
+		return ceil(t:GetStringWidth()) + GF.MINI_GAP
+	end
+	-- Sets the skill's line and fill on the card `width` wide, or hides them (layoutCard, after the rows).
+	function GF.LayoutMiniSkill(width)
+		local m = GF.InlineSkill()
+		if not m then
+			if inline then inline:Hide() end
+			return
+		end
+		local p = inlinePart()
+		p.Text:ClearAllPoints()
+		-- After a region's title row's count, on its line ("Get Strange Dust" on two lines in a narrow window); with
+		-- none, before the star on its middle. The x is the same: the regions leave the skill's room (GF.RegionInset).
+		local row = GF.TitleRow()
+		local count = row and rawget(row, "psCountCol")
+		if count and count:IsShown() then
+			p.Text:SetPoint("LEFT", count, "RIGHT", GF.MINI_GAP, 0)
+		else
+			p.Text:SetPoint("RIGHT", GF.mini.Menu.Icon, "LEFT", -GF.MINI_GAP, 0)
+		end
+		-- In from the pill's round ends; on the slim bar, the card's padding.
+		local pill = GF.PillOn()
+		local x = pill and GF.PILL_R or PAD
+		p.Bar:ClearAllPoints()
+		p.Bar:SetPoint("BOTTOMLEFT", p, "BOTTOMLEFT", x, pill and 1 or 0)
+		placeBar(p.Bar, width - 2 * x, m.frac, m.seg, m.done)
+		p:Show()
+	end
 
 	---------------------------------------------------------------------------
 	-- The craft step's row

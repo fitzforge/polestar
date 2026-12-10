@@ -171,6 +171,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.RegionFrame(id) return frames[id] end
 	function GF.RegionsActive() return active.n > 0 end
 
+	-- The regions super compact lifts out of the card this layout (GF.LiftRegions).
+	local lifting, lifted = nil, { n = 0 }
+
 	-- Lays region a out `width` wide; one the layout places itself (guidePlace by
 	-- its id) takes no room. -> its height in the card (0: none)
 	local function measure(a, width, m)
@@ -192,16 +195,35 @@ ns.UI.GuideFrame.Part(function(GF)
 				ns.Theme.Repaint(own)
 			end
 		end
-		if hosted then return 0 end
+		if hosted then
+			f.psLifted = nil
+			return 0
+		end
 		f:ClearAllPoints()
+		-- One super compact lifts out of the card, right over it (GF.LiftRegions): no room in the card.
+		local lift = lifting and lifting[a.id] or nil
+		f.psLifted = lift
+		if lift then
+			lifted.n = lifted.n + 1
+			lifted[lifted.n] = f
+			return 0
+		end
 		return h
 	end
+
+	-- Super compact's regions out of the card for one layout (GF.Layout): `set`, { [id] = true } or nil, before
+	-- the card's layout; GF.Lifted, after it, the frames of those shown, in order, each its height set.
+	function GF.LiftRegions(set)
+		lifting = set
+		lifted.n = 0
+	end
+	function GF.Lifted() return lifted end
 
 	-- Whether a region shown stands in the card (not one the layout hosts).
 	function GF.RegionsInCard()
 		for i = 1, active.n do
 			local f = active[i].frame
-			if f:IsShown() and not f.psHosted then return true end
+			if f:IsShown() and not f.psHosted and not f.psLifted then return true end
 		end
 		return false
 	end
@@ -254,7 +276,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local out = {}
 		for i = 1, active.n do
 			local f = active[i].frame
-			if f:IsShown() and f:GetParent() == card then out[#out + 1] = { active[i].id, f, active[i].after, active[i].top or false } end
+			if f:IsShown() and not f.psLifted and f:GetParent() == card then out[#out + 1] = { active[i].id, f, active[i].after, active[i].top or false } end
 		end
 		return out
 	end
