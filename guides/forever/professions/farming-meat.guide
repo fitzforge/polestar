@@ -1,0 +1,72 @@
+# Hand-written farming guide. The compiler turns `collect <item> xN nearest` into
+# farm spots: clusters of beasts that drop the item, picked by the player's level
+# and faction, with the bag count `xN`. Item ids checked on Wowhead: 2672 Stringy
+# Wolf Meat, 2673 Coyote Meat, 2674 Crawler Meat, 769 Chunk of Boar Meat, 3173
+# Bear Meat, 3404 Buzzard Wing, 3712 Turtle Meat, 12184 Raptor Flesh, 12202 Tiger
+# Meat, 12203 Red Wolf Meat, 12204 Heavy Kodo Meat, 12205 White Spider Meat, 12206
+# Tender Crab Meat, 12208 Tender Wolf Meat.
+#
+# This is farming for cooking stock or gold, not the profession route: Polestar's
+# own cooking guide already covers the meats a recipe needs.
+
+guide forever/professions/farming-meat
+title Meat Farming
+category Professions
+levels 1-60
+zone Azeroth
+
+step Stringy Wolf Meat
+  tip Dropped by wolves and other low-level beasts in the starting zones. The arrow picks the closest camp for your level and faction.
+  collect 2672 x20 nearest
+
+step Coyote Meat
+  tip Dropped by coyotes and the beasts of the early zones.
+  collect 2673 x20 nearest
+
+step Crawler Meat
+  tip Dropped by crawlers and spiders of the early zones.
+  collect 2674 x20 nearest
+
+step Chunk of Boar Meat
+  tip Dropped by boars across the old world.
+  collect 769 x20 nearest
+
+step Bear Meat
+  tip Dropped by bears in the forests of both continents.
+  collect 3173 x20 nearest
+
+step Buzzard Wing
+  tip Dropped by buzzards of the old world.
+  collect 3404 x20 nearest
+
+step Turtle Meat
+  tip Dropped by turtles along the coasts.
+  collect 3712 x20 nearest
+
+step Raptor Flesh
+  tip Dropped by raptors of the higher zones.
+  collect 12184 x20 nearest
+
+step Tiger Meat
+  tip Dropped by tigers of the jungle zones.
+  collect 12202 x20 nearest
+
+step Red Wolf Meat
+  tip Dropped by wolves of the higher zones.
+  collect 12203 x20 nearest
+
+step Heavy Kodo Meat
+  tip Dropped by kodos on the plains.
+  collect 12204 x20 nearest
+
+step White Spider Meat
+  tip Dropped by spiders of the higher zones.
+  collect 12205 x20 nearest
+
+step Tender Crab Meat
+  tip Dropped by crabs along the coasts.
+  collect 12206 x20 nearest
+
+step Tender Wolf Meat
+  tip Dropped by wolves of the highest zones.
+  collect 12208 x20 nearest
