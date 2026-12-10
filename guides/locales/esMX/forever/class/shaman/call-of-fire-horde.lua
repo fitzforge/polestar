@@ -56,7 +56,7 @@ return {
 	-- Step 11: Reagent Pouch
 	-- {spell:348} Immolate · {area:371} Dustwind Cave · {area:362} Razor Hill · {area:817} Skull Rock · {zone:1454} Orgrimmar
 	-- plural, as words: Burning Blade Cultists = {npc:3199} Burning Blade Cultist
-	["The Burning Blade Cultists (level 10-11, they call imps and cast {spell:348}) live deep in {area:371} north of {area:362}: climb the ramp just north-east of town and stay on the high ground above the ravines. The orcs at the cave mouth are not cultists; the cultists are further in, off to the left. Three kills in four drop a pouch. {area:817} by {zone:1454} is the wrong cave."] = "Los sectarios del Filo Ardiente (nivel 10-11, llaman diablillos y lanzan {spell:348}) viven en lo profundo de {area:371}, al norte de {area:362}: sube por la rampa justo al noreste del pueblo y mantente en lo alto sobre los barrancos. Los orcos de la entrada de la cueva no son sectarios; los sectarios están más adentro, hacia la izquierda. Tres de cada cuatro sueltan una bolsa. {area:817}, junto a {zone:1454}, no es la cueva.",
+	["The Burning Blade Cultists (level 10-11, they call imps and cast {spell:348}) live deep in {area:371} north of {area:362}: climb the ramp just north-east of town and stay on the high ground above the ravines. The orcs at the cave mouth are not cultists; the cultists are further in, off to the left. Three kills in four drop a pouch. {area:817} by {zone:1454} is the wrong cave."] = "Los cultores del Filo Ardiente (nivel 10-11, llaman diablillos y lanzan {spell:348}) viven en lo profundo de {area:371}, al norte de {area:362}: sube por la rampa justo al noreste del pueblo y mantente en lo alto sobre los barrancos. Los orcos de la entrada de la cueva no son sectarios; los sectarios están más adentro, hacia la izquierda. Tres de cada cuatro sueltan una bolsa. {area:817}, junto a {zone:1454}, no es la cueva.",
 
 	-- Step 12: Telf Joolam
 	-- {npc:5900} Telf Joolam · {quest:1464} Fire Sapta
@@ -82,7 +82,7 @@ return {
 	-- {object:61934} Brazier of the Dormant Flame
 	["The {object:61934}"] = "{object:61934}",
 	-- {object:61934} Brazier of the Dormant Flame · {item:277329} Torch of Eternal Flame
-	["The {object:61934} on the plateau takes the ember with the torch in the bags. The next quest, the lit {item:277329}, does not open by itself: it takes a second click."] = "",
+	["The {object:61934} on the plateau takes the ember with the torch in the bags. The next quest, the lit {item:277329}, does not open by itself: it takes a second click."] = "{object:61934} de la meseta recibe la brasa con la antorcha en las bolsas. La siguiente misión, {item:277329} encendida, no se abre sola: hace falta un segundo clic.",
 
 	-- Step 16: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {item:5176} Fire Totem
@@ -117,7 +117,7 @@ return {
 	-- {object:148418} Eternal Flame
 	["The {object:148418}"] = "{object:148418}",
 	-- {object:148418} Eternal Flame · {npc:268679} Brazier of Eternal Flame · {npc:252382} Sessaria Skystride · {area:16638} Valanaar · {npc:268592} Olariaan Swiftburn
-	["Once taken, the {object:148418} lasts six minutes, so the walk to the {npc:268679} beside {npc:252382} in {area:16638} has no room for detours. If it runs out, the quest can be taken again from {npc:268592}."] = "",
+	["Once taken, the {object:148418} lasts six minutes, so the walk to the {npc:268679} beside {npc:252382} in {area:16638} has no room for detours. If it runs out, the quest can be taken again from {npc:268592}."] = "Una vez tomado, {object:148418} dura seis minutos, así que la caminata hasta el {npc:268679} junto a {npc:252382} en {area:16638} no deja lugar para desvíos. Si se acaba, puedes volver a tomar la misión de {npc:268592}.",
 	-- {npc:268679} Brazier of Eternal Flame · {area:16638} Valanaar
 	["the ritual, then the {npc:268679} in {area:16638}"] = "el ritual, y luego el {npc:268679} en {area:16638}",
 

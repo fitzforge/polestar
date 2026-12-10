@@ -191,7 +191,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			h.Count:SetJustifyH("RIGHT")
 			h.Chevron = W.Tex(h, "ARTWORK", nil, "textMuted")
 			W.Hover(h, 0.7)
-			h:SetScript("OnClick", function() f.psOpen = not f.psOpen; GF.Update() end)
+			h:SetScript("OnClick", ns.Hook("click GuideFrameKindDungeon h", function() f.psOpen = not f.psOpen; GF.Update() end))
 			f.Rows = {}
 			return f
 		end,
@@ -297,7 +297,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if r.Text.SetMaxLines then r.Text:SetMaxLines(2) end
 		r.Sub = W.Text(r, "small", "textMuted")
 		W.Hover(r, 0.7)
-		r:SetScript("OnClick", onClick)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameKindDungeon r", onClick))
 		r:SetScript("OnEnter", W.SimpleTip)
 		r:SetScript("OnLeave", W.HideTip)
 		return r

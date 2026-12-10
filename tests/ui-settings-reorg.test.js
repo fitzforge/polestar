@@ -116,6 +116,8 @@ test('the homes match the review', () => {
 const REFS = [
 	'qualityoflife > Quests > Faster questing: behavior.autoAccept',
 	'qualityoflife > Quests > Rewards, buttons and tracker: qol.itemButton',
+	'qualityoflife > Tooltips > Quests: qol.questTooltips',
+	'qualityoflife > Tooltips > Items: gear.tooltip',
 	'questing > Quests > Faster questing: qol.instantQuestText',
 	'questing > Quests > Quest log: qol.hideQuestTracker',
 	'questing > Quests > Faster questing: qol.fastLoot',
@@ -303,11 +305,11 @@ function sectionsOf(out, page, tab) { return (out.layout[page].find((t) => t.nam
 
 test('pages and sections follow the player journey order', () => {
 	const out = journey();
-	assert.deepEqual(out.tree.guiding, ['guide', 'questing', 'map', 'discovery']);
+	assert.deepEqual(out.tree.guiding, ['guide', 'questing', 'map', 'groundtrail', 'discovery']);
 	assert.deepEqual(out.tree.qol, ['qualityoflife']);
 	assert.equal(out.tree.look[0], 'guidewindow');
 	assert.deepEqual(out.tree.look, ['guidewindow', 'theme', 'arrow', 'mappins', 'routelines', 'buttons', 'alerts', 'trackers']);
-	assert.deepEqual(out.tree.setup, ['language', 'profiles', 'gamepad']);
+	assert.deepEqual(out.tree.setup, ['language', 'sounds', 'profiles', 'gamepad']);
 	assert.deepEqual(out.tree.addons, ['integrations', 'guidepacks', 'recorder']);
 	assert.deepEqual(out.tree.about, ['about', 'thanks']);
 	// By name: pr/settings-essentials puts an Essentials tab before them.
@@ -325,7 +327,7 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(sectionsOf(out, 'questing', 'Group'), ['Group', 'Party chat']);
 
 	// By name: pr/settings-essentials puts an Essentials tab before them.
-	assert.deepEqual(tabsOf(out, 'qualityoflife').filter((n) => n !== 'Essentials'), ['Quests', 'Vendors', 'Travel', 'Leveling', 'Social', 'Game']);
+	assert.deepEqual(tabsOf(out, 'qualityoflife').filter((n) => n !== 'Essentials'), ['Quests', 'Tooltips', 'Vendors', 'Travel', 'Leveling', 'Social', 'Game']);
 	assert.deepEqual(sectionsOf(out, 'qualityoflife', 'Quests'), ['Faster questing', 'Rewards, buttons and tracker']);
 	assert.deepEqual(sectionsOf(out, 'qualityoflife', 'Vendors'), ['Merchants', 'Restock', 'Bags']);
 	assert.deepEqual(sectionsOf(out, 'qualityoflife', 'Travel'), ['Flights', 'Death', 'Hearth and travel']);

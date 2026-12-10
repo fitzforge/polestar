@@ -10,6 +10,7 @@
 	<Script file="QuestDrops.lua"/>
 	<Script file="DisenchantBag.lua"/>
 	<Script file="Buttons.lua"/>
+	<Script file="TargetAccountMacro.lua"/>
 	<Script file="BagGlow.lua"/>
 	<Script file="Hearth.lua"/>
 	<Script file="XP.lua"/>
@@ -26,6 +27,7 @@
 	<Script file="Wear.lua"/>
 	<Script file="Flight.lua"/>
 	<Script file="Bind.lua"/>
+	<Script file="Enchant.lua"/>
 	<Script file="Gossip.lua"/>
 	<Script file="Death.lua"/>
 	<Script file="Breath.lua"/>

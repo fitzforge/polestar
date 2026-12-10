@@ -365,6 +365,15 @@ version throughout.
    (spawn jumps, moved points and hand-ins, roles gained or lost) is
    explained or fixed before the release goes on. A fix is a correction
    record or a data-build rule, never an entry that silences the gate.
+   The review is kept with the table: the sha256 of the `data-diff.json` it
+   read. A rebuild whose table is byte for byte the reviewed one needs no
+   second review; new rows, or a source bump, do.
+
+   Once the data is built on the frozen tree, a fact found wrong is a
+   correction record and one rebuild, run with `--accept` from the start
+   (`forge data build --accept ...` with the same options): the correction is
+   why the statistics move, so a build stopped by them and run again proves
+   nothing. The data diff and its review still read the rebuild.
 
 3. Run the whole suite with the data built (nothing skips for missing data
    now):
@@ -454,16 +463,24 @@ version throughout.
    Then the levels guard: every leveling guide's `levels` header says the
    levels the route brings a player there (per faction where a guide is
    shared). `data/route-levels.json` holds each guide's arrival and exit
-   from the level model; refresh it from the same model runs the danger
-   gate read, then run its test:
+   from the level model, and where players' recordings start and finish it
+   (`recorded`: established people's medians, guides with 3 or more);
+   refresh it from the same model runs the danger gate read and the
+   recordings archive, then run its test:
 
    ```sh
-   node tools/route-levels.js --levels <Alliance.json>,<Horde.json>
+   node tools/route-levels.js --levels <Alliance.json>,<Horde.json> --archive <the recordings archive> --verdicts <the audit's verdict.json>
    node --test tests/route-levels.test.js
    ```
 
-   The refresh prints every guide whose arrival or exit moved by half a
-   level or more. A header passes when its first level is the arrival
+   The same run writes the addon's copy, `addon/Polestar/Core/RouteLevels.lua`:
+   the guide menu's details say under a leveling guide's levels where players
+   start and finish it (recorded, else the model's). `--since <version>` moves
+   the recordings' window (the file's `recordedSince`) once a release reshapes
+   the route.
+
+   The refresh prints every guide whose arrival, exit or recorded start or
+   finish moved by half a level or more. A header passes when its first level is the arrival
    floored or rounded and its last the exit floored or rounded (57.7 reads
    57 or 58). A failing guide gets its header fixed by hand (in the guide
    and its `forge/seed/` copy, with its pitch if the pitch quotes the range,
@@ -580,11 +597,13 @@ version throughout.
    line break of a release's notes:
 
    ```sh
-   forge release notes 0.2.0
+   forge release notes 0.2.0 --discord-limit 3900
    ```
 
    It writes `notes-0.2.0.md` (GitHub), `notes-curseforge-0.2.0.md` and
-   `notes-discord-0.2.0.txt`. Each starts with a `[[REPLACE ...]]` line:
+   `notes-discord-0.2.0.txt` (posts of at most 3,900 characters, filled in
+   order; without `--discord-limit` they stop at 2,000, Discord's limit
+   without Nitro). Each starts with a `[[REPLACE ...]]` line:
    write the opening paragraph there, saying what changes for players. The
    drafts carry every player and author entry word for word; cut them
    down to what changed for players first (guides, routes, features,
@@ -659,6 +678,12 @@ version throughout.
     (`polestar flow-diff --base-data`): on newer data they may name quests
     the data has dropped since, and the release's side would not compile.
     Without the folder the run says the flow check did not run.
+
+    Then point the runner's data (`$POLESTAR_DATA`: `forever/`, and the
+    shipped zip's `Polestar_Codex` and `Polestar_QuestDB`) at the release's,
+    and set `.github/runner-data.json` to the release and its data's
+    `builtAt` (`data/forever/meta.json`) in a pull request: the post-merge
+    gates refuse any other data (CI.md, "After a merge").
 
 
 ## Patch releases

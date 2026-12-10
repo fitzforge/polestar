@@ -40,6 +40,8 @@ if not NOGUIDE then
 end
 _G.ShortestPathForever = { API = { version = 1, Cancel = function() end, Navigate = function() end, NavigateRoute = function() end } }
 assert(Polestar.UI.LoadOptions())
+-- The ground trail's folder (Polestar_GroundTrail, on demand): its page's Look row lists the looks it holds.
+assert(Polestar.WorldTrail.Load())
 local T = Polestar.Theme
 C_AddOns.IsAddOnLoaded = function() return true end
 assert(T.RegisterSkin("audit", { name = "Audit", addon = "Test_Audit", variants = { { id = "a", name = "A" }, { id = "b", name = "B" } } }))
@@ -93,6 +95,8 @@ function other(c, cur)
 		if type(cur) == "table" and cur[1] == 1 and (cur[2] or 0) == 0 then return { 0, 1, 0, 1 } end
 		return { 1, 0, 0, 1 }
 	end
+	-- A line typed (the group finder's messages): another line than the one it holds.
+	if c.kind == "text" then return cur == "A line" and "B line" or "A line" end
 end
 function write(c, v)
 	if c.set then c.set(v) elseif c.key then Polestar.Set(c.key, v) end
@@ -152,12 +156,16 @@ function values(c)
 		return out
 	end
 	if c.kind == "color" then return { { 1, 0, 0, 1 }, { 0, 1, 0, 0.5 }, { 0.2, 0.4, 0.6 } } end
+	if c.kind == "text" then return { "A line", "", "B {quests}" } end
 	return {}
 end
 -- Kept outside the settings, so a reload of PolestarDB alone does not bring them back: the game's image sharpening
 -- (the game's own CVar, which no reset writes and the game keeps, settings-game.rs) and the Language (#3643: its own
 -- saved variable, PolestarLanguage, read once at load; ui_options and locale_load check it across a reload).
 GAME = { ["Quality of Life:Increase game image quality"] = true, ["General:Language"] = true }
+-- A row that shows which look the settings beside it make and writes them all (the Ground trail page's Look, as the
+-- cards of the Look pages): it holds no state of its own, so a reset of those settings is its reset.
+DERIVED = { ["Ground trail:Look"] = true }
 "#;
 
 fn run_saved(saved: Option<String>, script: &str) -> Value {
@@ -273,17 +281,19 @@ fn a_profile_string_carries_every_setting_every_frame_s_place_and_the_skin_varia
 		assert(pv, why)
 		P.Apply(pv)
 		stub.advance(0.1)
-		local lost, n = {}, 0
+		-- What a profile string never carries (Profiles.lua's NOT_SHARED: whether the window shows, the group
+		-- finder's switches that act or speak for the player and its texts) is not counted lost.
+		local lost, n, unshared = {}, 0, P.Parts.NOT_SHARED
 		for path, v in pairs(stored) do
 			n = n + 1
-			if not same(Polestar.Get(path), v) then lost[#lost + 1] = path .. ": " .. show(v) .. ", after the import " .. show(Polestar.Get(path)) end
+			if not unshared[path] and not same(Polestar.Get(path), v) then lost[#lost + 1] = path .. ": " .. show(v) .. ", after the import " .. show(Polestar.Get(path)) end
 		end
 		table.sort(lost)
 		emit({ n = n, lost = lost, dropped = pv.dropped, variant = Polestar.Get("ui.skinVariants.audit"), movers = #M.Keys() })"#);
 	assert!(out["n"].as_f64().unwrap() >= 450.0, "every setting stored: {}", out["n"]);
 	assert!(out["movers"].as_f64().unwrap() >= 12.0, "every frame Move frames places: {}", out["movers"]);
 	assert_eq!(list(&out["dropped"]), Vec::<String>::new(), "nothing of our own string is dropped");
-	let lost: Vec<String> = list(&out["lost"]).into_iter().filter(|l| !l.starts_with("ui.shown:")).collect();
+	let lost = list(&out["lost"]);
 	assert!(lost.is_empty(), "{} settings a profile string does not carry:\n{}", lost.len(), lost.join("\n"));
 	assert_eq!(out["variant"], "b", "the skin's variant came back");
 }
@@ -411,7 +421,7 @@ fn reset_all_leaves_every_control_at_its_default_and_the_window_s_state_alone() 
 		for _, c in ipairs(list) do
 			if c.key and not c.get then
 				if not same(Polestar.Get(c.key), Polestar.GetDefault(c.key)) then bad[#bad + 1] = idOf(c) .. " reads " .. show(Polestar.Get(c.key)) end
-			elseif not c.key and not GAME[idOf(c)] and c.page and O.GroupOf(c.page.key) ~= "look" then
+			elseif not c.key and not GAME[idOf(c)] and not DERIVED[idOf(c)] and c.page and O.GroupOf(c.page.key) ~= "look" then
 				if not same(current(c), state[c]) then bad[#bad + 1] = idOf(c) .. " (state) reads " .. show(current(c)) .. ", it held " .. show(state[c]) end
 			end
 		end

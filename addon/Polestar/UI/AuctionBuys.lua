@@ -45,6 +45,7 @@
 --   UI.AuctionBuys.Show() / .Hide() / .Layout()      the list window
 --   UI.AuctionBuys.CardModel(kind, list, town) -> model   kind "guide" | "town"
 --   UI.AuctionBuys.CheckGuide(id) / .CheckTown() -> true when a card shows
+--   UI.AuctionBuys.AuctioneerHere(load) -> the auctioneer's place | nil: the town the character is in has one
 --   UI.AuctionBuys.MenuItem() -> the guide menu's entry | nil
 
 local ADDON, ns = ...
@@ -210,7 +211,7 @@ end
 -- The auctioneer of the town the character is in, or nil: one in its zone
 -- within REACH yards while it rests there (the town's rest area), else
 -- within NEAR yards. Loads the Codex only when `load`.
-local function auctioneerHere(load)
+function AU.AuctioneerHere(load)
 	local X = ns.Codex
 	local N = ns.Nav and ns.Nav.nearby
 	if not (X and X.IsLoaded and N and N.Near) then return nil end
@@ -230,7 +231,7 @@ function AU.CheckTown()
 	local loaded = X and X.IsLoaded and X.IsLoaded()
 	local place
 	if loaded then
-		place = auctioneerHere(false)
+		place = AU.AuctioneerHere(false)
 		-- Out of every auctioneer's reach: the visit is over.
 		if not place then
 			st.auctionVisit = nil
@@ -248,7 +249,7 @@ function AU.CheckTown()
 	if (E and E.EscortRunning and E.EscortRunning()) or not windowShown() then return false end
 	local list = AB().List("all")
 	if #list == 0 then return false end
-	place = place or auctioneerHere(true)
+	place = place or AU.AuctioneerHere(true)
 	if not place or st.auctionVisit == place.map then return false end
 	local town = C.GetMapName(place.map) or (GetRealZoneText and GetRealZoneText()) or ""
 	if showCard(AU.CardModel("town", list, town), AU.CheckTown) then
@@ -359,13 +360,13 @@ local function row(i, pool)
 	r.Item.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 	r.Item:SetScript("OnEnter", function(self) if self.psItem then W.ItemTip(self, self.psItem) end end)
 	r.Item:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	r.Item:SetScript("OnClick", function(self) if self.psItem then W.ItemClick(self.psItem) end end)
+	r.Item:SetScript("OnClick", ns.Hook("click AuctionBuys r.Item", function(self) if self.psItem then W.ItemClick(self.psItem) end end))
 	r.Search = W.Button(r, L["Search"], search, { height = 24 })
 	r.Search:SetPoint("RIGHT", r, "RIGHT", 0, 0)
 	r.Wait = CreateFrame("Button", nil, r)
 	r.Wait:SetAllPoints(r.Search)
 	r.Wait:SetFrameLevel(r.Search:GetFrameLevel() + 2)
-	r.Wait:SetScript("OnClick", search)
+	r.Wait:SetScript("OnClick", ns.Hook("click AuctionBuys r.Wait", search))
 	r.Wait:Hide()
 	r.Title = W.Text(r, "label", "text")
 	r.Title:SetPoint("TOPLEFT", r.Item, "TOPRIGHT", 10, 0)

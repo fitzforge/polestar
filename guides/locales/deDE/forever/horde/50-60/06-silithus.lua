@@ -28,7 +28,7 @@ return {
 
 	-- Step 4: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
-	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "",
+	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "{npc:9299} ist dir bereits begegnet. Er ist nur als Geist zu sehen, nachdem du {item:11243} getrunken hast, in der Felsspalte direkt nördlich des Friedhofs gleich östlich von {area:976}.",
 
 	-- Step 5: Sprinkle
 	-- {item:12928} Umi's Mechanical Yeti · {npc:7583} Sprinkle · {area:976} Gadgetzan · {npc:10977} Quixxil · {npc:10978} Legacki
@@ -61,8 +61,7 @@ return {
 
 	-- Step 12: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
-	-- was: ["The flight lands at {area:541}: {npc:8737} stands by the cave a few steps from the flight master, {npc:9117} inside it."] = "Der Flug landet in {area:541}: {npc:8737} steht ein paar Schritte vom Flugmeister entfernt bei der Höhle, {npc:9117} drinnen."
-	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "",
+	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "Der Flug landet in {area:541}: {npc:8737} steht ein paar Schritte vom Flugmeister entfernt bei der Höhle, {npc:9117} drinnen.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, unter der Erde",
 	-- {quest:3942} Linken's Memory · {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {zone:1448} Felwood
@@ -149,7 +148,7 @@ return {
 
 	-- Step 30: Sandy Cookbook
 	-- {object:180503} Sandy Cookbook · {npc:15174} Calandrath
-	["The {object:180503} lies in the outpost, and its torn page goes back to {npc:15174}."] = "",
+	["The {object:180503} lies in the outpost, and its torn page goes back to {npc:15174}."] = "{object:180503} liegt im Außenposten, und die herausgerissene Seite geht zurück an {npc:15174}.",
 
 	-- Step 31: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg · {npc:15190} Noggle Ficklespragg
@@ -221,7 +220,7 @@ return {
 
 	-- Step 47: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
-	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "",
+	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "Der Lavaschlot liegt nahe dem Gipfel von {area:537}, östlich von {npc:10302}.",
 
 	-- Step 48: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
@@ -243,7 +242,7 @@ return {
 
 	-- Step 52: Lar'korwi
 	-- {item:11568} Torwa's Pouch · {npc:9684} Lar'korwi
-	["{item:11568} holds the meat and the pheromone mixture. {npc:9684} is level 56 and hits hard."] = "",
+	["{item:11568} holds the meat and the pheromone mixture. {npc:9684} is level 56 and hits hard."] = "In {item:11568} kommen das Fleisch und die Pheromonmischung. {npc:9684} ist Stufe 56 und trifft hart.",
 
 	-- Step 53: Ringo
 	-- {npc:9999} Ringo
@@ -253,7 +252,7 @@ return {
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Eskortiere {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
-	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "",
+	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "{npc:9999} wird auf dem Weg nach {area:541} ohnmächtig, und {item:11804} weckt ihn wieder.",
 
 	-- Step 56: The Mighty U'cha
 	-- {area:541} Marshal's Refuge · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder

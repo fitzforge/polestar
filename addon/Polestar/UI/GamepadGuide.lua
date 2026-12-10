@@ -309,7 +309,7 @@ function G.BindingRow(parent, c)
 	row.Keys = G.Glyph(row)
 	row.Keys:SetPoint("RIGHT", row, "RIGHT", -12, 0)
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	row:SetScript("OnClick", bindingClick)
+	row:SetScript("OnClick", ns.Hook("click GamepadGuide row", bindingClick))
 	row.Refresh = refreshRow
 	bindingRows[row] = true
 	row:Refresh()

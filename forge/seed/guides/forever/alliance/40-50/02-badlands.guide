@@ -9,6 +9,8 @@ next forever/40-50/shendralas
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: no bind. The Badlands have no inn of ours, and Aerie Peak's two stops are a minute's walk from Rhapsody's
+# camp; the 0.4.0 travel sweep found no hearth back to an Aerie Peak bind before the next one.
 # Added here: Rhapsody's Kalimdor Kocktail (1452).
 # Opens at Thelsamar, where the Riverglades guide's flight lands (Ghak's mushrooms for the Uldaman dig), then Hammertoe's
 # Digsite and Garek. Scrounging (733) is handed to Sigrun on 30-40/06, so the digsite stop here is only for the optional

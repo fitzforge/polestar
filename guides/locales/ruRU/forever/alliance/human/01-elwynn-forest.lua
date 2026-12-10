@@ -114,7 +114,7 @@ return {
 
 	-- Step 19: Goldshire
 	-- {area:87} Goldshire · {npc:240} Marshal Dughan · {npc:241} Remy "Two Times" · {npc:295} Innkeeper Farley · {npc:253} William Pestle · {quest:5624} Garments of the Light · {spell:613} Lesser Heal · {npc:377} Priestess Josetta
-	["Follow the road south out of the valley to {area:87}. {npc:240} stands outside the smithy on the west side of the road, {npc:241} by the road south of it, and {npc:295} and {npc:253} in the Lion's Pride Inn across the road.\nPriests: {quest:5624} counts only {spell:613} (Rank 2). {npc:377} trains priests too: learn it from her now if you have not yet."] = "",
+	["Follow the road south out of the valley to {area:87}. {npc:240} stands outside the smithy on the west side of the road, {npc:241} by the road south of it, and {npc:295} and {npc:253} in the Lion's Pride Inn across the road.\nPriests: {quest:5624} counts only {spell:613} (Rank 2). {npc:377} trains priests too: learn it from her now if you have not yet."] = "Идите по дороге на юг из долины в {area:87}. {npc:240} стоит у кузницы на западной стороне дороги, {npc:241} – у дороги к югу от нее, а {npc:295} и {npc:253} – в таверне \"Гордость льва\" через дорогу.\nЖрецы: для задания {quest:5624} засчитывается только {spell:613} (уровень 2). {npc:377} тоже обучает жрецов: выучите заклинание у нее сейчас, если еще не сделали этого.",
 	-- {npc:295} Innkeeper Farley
 	["{npc:295}, inside"] = "{npc:295}, внутри",
 	-- {npc:253} William Pestle
@@ -363,7 +363,7 @@ return {
 
 	-- Step 69: Croaky
 	-- {npc:248278} Croaky · {quest:91740} Croaky's Head
-	["{npc:248278} is a level 11 elite on the murloc shore south of the bridge: grouping up is encouraged, look for people to do it with. {quest:91740} needs a group of 2. Skip it if you are alone: the route has you grind the XP back. Right-click the head for its quest."] = "{npc:248278}是桥南边鱼人河岸上的11级精英：建议组队，找人一起做。{quest:91740}需要2人小队。如果你独自一人就跳过：路线会让你把经验刷回来。右键点击它的头接取任务。",
+	["{npc:248278} is a level 11 elite on the murloc shore south of the bridge: grouping up is encouraged, look for people to do it with. {quest:91740} needs a group of 2. Skip it if you are alone: the route has you grind the XP back. Right-click the head for its quest."] = "{npc:248278} – элита 11-го уровня на берегу мурлоков к югу от моста: рекомендуется собраться группой, поищите спутников. {quest:91740} нужна группа из 2 человек. Если вы одни — пропустите: маршрут заставит вас добрать опыт. Кликните правой кнопкой по голове, чтобы взять задание.",
 
 	-- Step 71: Level 8.85
 	["Level 8.85"] = "Уровень 8.85",
@@ -461,7 +461,7 @@ return {
 
 	-- Step 91: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "Водопад из задания {quest:1861} находится к юго-западу от главных ворот города {zone:1453}, по пути на запад в {zone:1436}.",
 
 	-- Step 92: Surena Caledon
 	-- {area:87} Goldshire · {area:62} Brackwell Pumpkin Patch · {npc:881} Surena Caledon
@@ -469,7 +469,7 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "",
+	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122} и круг призыва находятся в подвале таверны {object:2164}, в районе {object:2101} города {area:1519}.",
 	["Subdue the voidwalker"] = "Одолейте демона Бездны",
 
 	-- Step 94: Back to Elwynn Forest
@@ -479,20 +479,17 @@ return {
 	-- Step 95: Taming the Beast
 	-- {npc:251507} Josephine Carson · {area:87} Goldshire · {item:266158} Taming Rod · {area:64} Maclure Vineyards · {area:18} Crystal Lake
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
-	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "",
+	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507} стоит рядом с учителями в {area:87}. К каждому ее заданию прилагается {item:266158} для названного ею зверя, и жезл нужно вернуть ей. Каменношкурые вепри и молодые лесные медведи бродят по холмам к югу от {area:64}, серые лесные волки – по лесу к востоку от {area:18}.",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
-	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: приручите с помощью предмета {item:15908}"
-	["{npc:524}: tame it with the {item:266158}"] = "",
+	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}: приручите с помощью предмета {item:266158}",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "Приручить: {npc:524}",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
-	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}: приручите с помощью предмета {item:15908}"
-	["{npc:1922}: tame it with the {item:266158}"] = "",
+	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}: приручите с помощью предмета {item:266158}",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "Приручить: {npc:1922}",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
-	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}: приручите с помощью предмета {item:15908}"
-	["{npc:822}: tame it with the {item:266158}"] = "",
+	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}: приручите с помощью предмета {item:266158}",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "Приручить: {npc:822}",
 	-- {npc:258930} Isaac Chan · {spell:5149} Beast Training

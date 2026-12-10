@@ -64,7 +64,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}，碼頭旁",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}，在碼頭邊的{npc:2094}旁邊",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
 
 	-- Step 15: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -123,7 +123,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "從北邊進來：{npc:2094}在碼頭旁，{npc:1242}在棧橋上，{npc:2104}在要塞，然後{npc:1239}在旅店。",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, beside him"] = "{npc:270844}，在他旁邊",
+	["{npc:270844}, upstairs in the building beside him"] = "",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "給{area:442}的{npc:3649}，在本指南的搭船行程中交付：先留著",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -710,6 +710,8 @@ return {
 	-- ["{area:2358}, the Night Elf outpost at the eastern end of the road: {npc:3848} stands there."] = "{area:2358}是道路東端的夜精靈前哨：{npc:3848}站在那裡。",
 	-- ["{npc:2094}, by the docks, on the way to the boat"] = "{npc:2094}，碼頭旁，去坐船的路上",
 	-- ["{npc:2097}, by the north gate: {npc:1071} takes it on 30-40/01-hillsbrad-foothills' {area:205} stop"] = "{npc:2097}，北門旁：{npc:1071}會在30-40/01-希爾斯布萊德丘陵的{area:205}站收下它",
+	-- ["{npc:270844}, beside him"] = "{npc:270844}，在他旁邊",
+	-- ["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}，在碼頭邊的{npc:2094}旁邊",
 	-- ["{npc:3691}, in the inn"] = "{npc:3691}，在旅店裡",
 	-- ["{npc:3691}: {quest:1025}, the Foulweald on the way to {npc:3897}"] = "{npc:3691}：{quest:1025}，前往{npc:3897}途中的腐木熊怪",
 	-- ["{npc:3691}: {quest:1054}, {npc:3987} on the way back from {area:413}"] = "{npc:3691}：{quest:1054}，從{area:413}回來的路上解決{npc:3987}",

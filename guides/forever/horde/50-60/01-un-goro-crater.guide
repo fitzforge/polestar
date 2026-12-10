@@ -10,6 +10,8 @@ pitch Un'Goro first, then Kargath, the Searing Gorge and the Burning Steppes.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: kept at Gadgetzan (bound in the Azshara guide) for the hearth after Ringo's escort; Kargath is reached
+# by flight and not bound.
 # Added here: Yuka Screwspigot (4324).
 # Moved out (0.3.6 flow pass): the Eastern Plaguelands and Darrowshire (Augustus, Terrordale, Light's Hope Chapel,
 # Pamela's doll, Zaeldarr, Marlene and Chromie): their ground is level 54-57 and this guide ends about 52.8. Terrordale
@@ -205,7 +207,7 @@ step Torwa Pathfinder
   accept 4291
 
 step Lar'korwi Mates
-  tip The Lar'korwi Mates prowl the jungle north-west of Torwa.
+  tip The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of Torwa, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands.
   collect 11509 quest 4291
 
 step A Wrecked Raft
@@ -264,7 +266,20 @@ step Gorillas
   collect 11478 quest 4289.1          -- Un'Goro Gorilla Pelt
   collect 11479 quest 4289.2          -- Un'Goro Stomper Pelt
   collect 11480 quest 4289.3          -- Un'Goro Thunderer Pelt
-  note A-Me 01 then wants a Mithril Casing, an Engineering item. Skip it unless you have one.
+  note A-Me 01 then wants a Mithril Casing, an Engineering item: with one in your bags, the next step takes it.
+
+step A-Me 01
+  when has 10561
+  tip A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.
+  accept 4244                         -- A-Me 01
+  turnin 4244
+
+step Escort A-Me 01
+  when turnedin 4244
+  tip Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.
+  accept 4245                         -- A-Me 01
+  complete 4245
+  turnin 4245                         -- Karna Remtravel, Marshal's Refuge
 
 step Un'Goro Crater: kill these as you meet them
   zone Un'Goro Crater
@@ -502,8 +517,9 @@ step Sha'ni Proudtusk
 step Krom'Grul
   when onquest 3822
   when level>=53
-  tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock; if he isn't home, clear the ogres around the entrances until he comes back.
-  collect 11058 quest 3822            -- Below ground
+  tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back.
+  goto 82.7,38.9 map 1428 era "Dreadmaul Rock cave"
+  collect 11058 quest 3822 @79.7,47.4 map 1428 era -- Below ground
 
 step Cyrus Therepentous
   when turnedin 3481

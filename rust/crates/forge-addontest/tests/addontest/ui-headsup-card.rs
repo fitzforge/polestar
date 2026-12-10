@@ -1,14 +1,34 @@
-//! The heads-up card over the guide window (addon/Polestar/UI/ClassToast.lua: the class quest's, a dungeon's and
-//! the others it carries): a fresh install draws it in the house look's own way since 0.3.8 (the title first, the
-//! facts under it in sentence case with the chip, no stripe); a skin built on the house look draws it exactly as
-//! 0.3.7 did; where it goes (toasts.headsup.place: above the window, below it, or a spot of its own) and its compact
-//! style (toasts.headsup.compact) are options that change the live card. The class quest scene of class-quests.rs:
-//! an Orc Warlock at 10, the Durotar guide open, Gan'rul's Summons ready.
+//! The heads-up card over the guide window (addon/Polestar/UI/ClassToast.lua: a dungeon's and the others it
+//! carries): a fresh install draws it in the house look's own way since 0.3.8 (the title first, the facts under it
+//! in sentence case with the chip, no stripe); a skin built on the house look draws it exactly as 0.3.7 did; where it
+//! goes (toasts.headsup.place: above the window, below it, or a spot of its own) and its compact style
+//! (toasts.headsup.compact) are options that change the live card. The scene: an Orc Warlock at 10, the Durotar guide
+//! open, the card in a class's colours with a badge, a giver line, a route line and its own action (the class quest
+//! heads-up's card up to 0.4.4, the measures these tests pin).
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::Value;
 
 const UI_FILES: [&str; 3] = ["Core/Core.xml", "Theme/Theme.xml", "UI/UI.xml"];
+
+const PRE: &str = r#"uistub.install()
+stub.login()
+local GF = Polestar.UI.GuideFrame
+local CT = Polestar.UI.ClassToast
+local function G(t, f) f.t = t; return f end
+local function add(g) uistub.guides[g.id] = g; table.insert(uistub.order, g.id) end
+add({ id = "test/durotar", pack = "guides", title = "Durotar", faction = "Horde", category = "Leveling", minLevel = 1, maxLevel = 12,
+	zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = {
+	{ title = "Thunder Ridge", goals = { G("kill", { verb = "Kill", subject = "Thunder Lizard", subjectKind = "npc", npc = 3130, status = "active" }) } },
+} })
+local function who(class, race, faction, level) uistub.player.class, uistub.player.race, uistub.player.faction, uistub.player.level = class, race, faction, level end
+-- A card in the class's colours: header, title, chip, giver and route lines, its own action and Later.
+function CARD()
+	return { class = "WARLOCK", head = "LEVEL 10 · WARLOCK", facts = "Level 10 · Warlock", title = "Voidwalker ready", badge = "NEW PET",
+		giver = "Get it from Ophek, Durotar.", route = "Your route takes you there at Orgrimmar.", icon = "Interface\\Icons\\spell-697",
+		act = { label = "Open in a new tab", run = function() CT.Hide() end }, quiet = true }
+end
+"#;
 
 // The card and each of its parts as drawn: shown, size, anchors (to the card, the guide window, the screen or a
 // part), text; rounded to a tenth.
@@ -35,7 +55,7 @@ end
 function DUMP()
 	local f = CT.frame
 	local out = { card = part(f), side = CT.side, scale = r(f:GetScale()) }
-	for _, k in ipairs({ "Stripe", "Ring", "Disc", "Icon", "Head", "Title", "Giver", "Route", "Badge", "Rule", "Close", "Open", "ShowMe", "Later", "Act", "More", "Off" }) do
+	for _, k in ipairs({ "Stripe", "Ring", "Disc", "Icon", "Head", "Title", "Giver", "Route", "Badge", "Rule", "Close", "Later", "Act", "More", "Off" }) do
 		out[k] = part(f[k])
 	end
 	return out
@@ -47,21 +67,19 @@ uistub.openTabs({ { "test/durotar", 1 } }, 1)
 // The card as 0.3.7 drew it (next at 0df6f58ab, this scene, 2026-11-11): every look but the house look keeps it.
 // Since 0.4.0 it stands clear of the window's drawing (here the shadow's 12 units over its top, and 4 more), not
 // a unit into the window.
-const AS_IN_0_3_7: &str = r#"{"Act": {"at": "", "h": 28, "shown": false, "text": false, "w": 72},
-"Badge": {"at": "TOPRIGHT>card.TOPRIGHT@-34,-12", "h": 18, "shown": true, "text": false, "w": 53},
+const AS_IN_0_3_7: &str = r#"{"Badge": {"at": "TOPRIGHT>card.TOPRIGHT@-34,-12", "h": 18, "shown": true, "text": false, "w": 53},
 "Close": {"at": "TOPRIGHT>card.TOPRIGHT@-6,-6", "h": 24, "shown": true, "text": false, "w": 24},
 "Disc": {"at": "CENTER>Ring.CENTER@0,0", "h": 36, "shown": true, "text": false, "w": 36},
 "Giver": {"at": "TOPLEFT>card.TOPLEFT@70,-48", "h": 0, "shown": true, "text": "Get it from Ophek, Durotar.", "w": 256},
 "Head": {"at": "TOPLEFT>card.TOPLEFT@70,-14", "h": 0, "shown": true, "text": "LEVEL 10 · WARLOCK", "w": 175},
 "Icon": {"at": "CENTER>Ring.CENTER@0,0", "h": 32, "shown": true, "text": false, "w": 32},
-"Later": {"at": "LEFT>Open.RIGHT@8,0", "h": 28, "shown": true, "text": false, "w": 72},
+"Later": {"at": "LEFT>Act.RIGHT@8,0", "h": 28, "shown": true, "text": false, "w": 72},
 "More": {"at": "", "h": 28, "shown": false, "text": false, "w": 72},
 "Off": {"at": "", "h": 28, "shown": false, "text": false, "w": 72},
-"Open": {"at": "TOPLEFT>card.TOPLEFT@18,-96", "h": 28, "shown": true, "text": false, "w": 134},
+"Act": {"at": "TOPLEFT>card.TOPLEFT@18,-96", "h": 28, "shown": true, "text": false, "w": 134},
 "Ring": {"at": "TOPLEFT>card.TOPLEFT@18,-14", "h": 40, "shown": true, "text": false, "w": 40},
 "Route": {"at": "TOPLEFT>card.TOPLEFT@70,-62", "h": 0, "shown": true, "text": "Your route takes you there at Orgrimmar.", "w": 256},
 "Rule": {"at": "TOPLEFT>card.TOPLEFT@18,-86 TOPRIGHT>card.TOPRIGHT@-14,-86", "h": 1, "shown": true, "text": false, "w": 0},
-"ShowMe": {"at": "", "h": 28, "shown": false, "text": false, "w": 74},
 "Stripe": {"at": "TOPLEFT>card.TOPLEFT@1,-1 BOTTOMLEFT>card.BOTTOMLEFT@1,1", "h": 0, "shown": true, "text": false, "w": 4},
 "Title": {"at": "TOPLEFT>card.TOPLEFT@70,-29", "h": 0, "shown": true, "text": "Voidwalker ready", "w": 240},
 "card": {"at": "BOTTOMLEFT>window.TOPLEFT@0,16", "h": 138, "shown": true, "text": false, "w": 340},
@@ -69,29 +87,26 @@ const AS_IN_0_3_7: &str = r#"{"Act": {"at": "", "h": 28, "shown": false, "text":
 
 // The house look's card since 0.3.8 (glowup-038, this scene, 2026-11-12): the title at the top, "Level 10 · Warlock"
 // under it on the chip's middle with the chip after it, no stripe, everything 4px further left.
-const HOUSE_0_3_8: &str = r#"{"Act": {"at": "", "h": 28, "shown": false, "text": false, "w": 72},
-"Badge": {"at": "TOPLEFT>card.TOPLEFT@173,-32", "h": 18, "shown": true, "text": false, "w": 53},
+const HOUSE_0_3_8: &str = r#"{"Badge": {"at": "TOPLEFT>card.TOPLEFT@173,-32", "h": 18, "shown": true, "text": false, "w": 53},
 "Close": {"at": "TOPRIGHT>card.TOPRIGHT@-6,-6", "h": 24, "shown": true, "text": false, "w": 24},
 "Disc": {"at": "CENTER>Ring.CENTER@0,0", "h": 36, "shown": true, "text": false, "w": 36},
 "Giver": {"at": "TOPLEFT>card.TOPLEFT@66,-54", "h": 0, "shown": true, "text": "Get it from Ophek, Durotar.", "w": 260},
 "Head": {"at": "LEFT>card.TOPLEFT@66,-41", "h": 0, "shown": true, "text": "Level 10 · Warlock", "w": 260},
 "Icon": {"at": "CENTER>Ring.CENTER@0,0", "h": 32, "shown": true, "text": false, "w": 32},
-"Later": {"at": "LEFT>Open.RIGHT@8,0", "h": 28, "shown": true, "text": false, "w": 72},
+"Later": {"at": "LEFT>Act.RIGHT@8,0", "h": 28, "shown": true, "text": false, "w": 72},
 "More": {"at": "", "h": 28, "shown": false, "text": false, "w": 72},
 "Off": {"at": "", "h": 28, "shown": false, "text": false, "w": 72},
-"Open": {"at": "TOPLEFT>card.TOPLEFT@14,-102", "h": 28, "shown": true, "text": false, "w": 134},
+"Act": {"at": "TOPLEFT>card.TOPLEFT@14,-102", "h": 28, "shown": true, "text": false, "w": 134},
 "Ring": {"at": "TOPLEFT>card.TOPLEFT@14,-14", "h": 40, "shown": true, "text": false, "w": 40},
 "Route": {"at": "TOPLEFT>card.TOPLEFT@66,-68", "h": 0, "shown": true, "text": "Your route takes you there at Orgrimmar.", "w": 260},
 "Rule": {"at": "TOPLEFT>card.TOPLEFT@14,-92 TOPRIGHT>card.TOPRIGHT@-14,-92", "h": 1, "shown": true, "text": false, "w": 0},
-"ShowMe": {"at": "", "h": 28, "shown": false, "text": false, "w": 74},
 "Stripe": {"at": "TOPLEFT>card.TOPLEFT@1,-1 BOTTOMLEFT>card.BOTTOMLEFT@1,1", "h": 0, "shown": false, "text": false, "w": 4},
 "Title": {"at": "TOPLEFT>card.TOPLEFT@66,-14", "h": 0, "shown": true, "text": "Voidwalker ready", "w": 244},
 "card": {"at": "BOTTOMLEFT>window.TOPLEFT@0,16", "h": 144, "shown": true, "text": false, "w": 340},
 "scale": 1, "side": "above"}"#;
 
 fn run(script: &str) -> Value {
-	let pre = crate::class_quests::TOAST_PRE;
-	emitted(&RunAddon { stubs: vec!["stub_ui.lua"], addons: vec![Addon::files("Polestar", &UI_FILES)], script: format!("{pre}{DUMP}{script}"), ..Default::default() }).remove(0)
+	emitted(&RunAddon { stubs: vec!["stub_ui.lua"], addons: vec![Addon::files("Polestar", &UI_FILES)], script: format!("{PRE}{DUMP}{script}"), ..Default::default() }).remove(0)
 }
 
 // A player who never touches the card's options sees it above the window, as wide as it, in the house look's own
@@ -99,7 +114,7 @@ fn run(script: &str) -> Value {
 #[test]
 fn a_fresh_install_draws_the_heads_up_card_in_the_house_looks_own_way() {
 	let out = run(r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		emit({ dump = DUMP(), place = Polestar.Get("toasts.headsup.place"), compact = Polestar.Get("toasts.headsup.compact") })"#);
 	let want: Value = serde_json::from_str(HOUSE_0_3_8).unwrap();
@@ -115,7 +130,7 @@ fn a_skin_on_the_house_look_draws_the_heads_up_card_exactly_as_0_3_7_did() {
 	let out = run(r#"
 		Polestar.Theme.RegisterSkin("plain", { name = "Plain", addon = "Test_Plain" })
 		Polestar.Set("ui.skin", "plain")
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		emit({ dump = DUMP(), skin = Polestar.Theme.SkinId(), base = Polestar.Theme.SkinKey() })"#);
 	assert_eq!((out["skin"].as_str(), out["base"].as_str()), (Some("plain"), Some("polestar")), "a skin on the house look");
@@ -129,7 +144,7 @@ fn a_skin_on_the_house_look_draws_the_heads_up_card_exactly_as_0_3_7_did() {
 #[test]
 fn below_puts_the_card_under_the_window_and_each_side_turns_where_the_screen_has_no_room() {
 	let out = run(r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		-- The window in the middle of the screen (the stub's frames stand at x, y): room on both sides.
 		local w = GF.frame
@@ -159,7 +174,7 @@ fn below_puts_the_card_under_the_window_and_each_side_turns_where_the_screen_has
 #[test]
 fn with_no_room_over_or_under_the_window_the_card_stands_beside_it() {
 	let out = run(r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		local w = GF.frame
 		local reach = CT.Reach(w)
@@ -184,7 +199,7 @@ fn with_no_room_over_or_under_the_window_the_card_stands_beside_it() {
 #[test]
 fn under_a_skin_s_cards_above_the_window_the_card_never_lands_on_the_window_4212() {
 	let out = run(r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		local w = GF.frame
 		local stack = CreateFrame("Frame", nil, UIParent)
@@ -224,7 +239,7 @@ fn under_a_skin_s_cards_above_the_window_the_card_never_lands_on_the_window_4212
 #[test]
 fn the_card_follows_the_skin_s_cards_as_they_come_and_go() {
 	let out = run(r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		local w = GF.frame
 		local stack = CreateFrame("Frame", nil, UIParent)
@@ -252,7 +267,7 @@ fn the_card_follows_the_skin_s_cards_as_they_come_and_go() {
 #[test]
 fn a_spot_of_its_own_takes_the_card_off_the_window_to_its_saved_place_moved_with_move_frames() {
 	let out = run(r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		local M = Polestar.Movers
 		local boxBefore = (function()
@@ -283,13 +298,13 @@ fn a_spot_of_its_own_takes_the_card_off_the_window_to_its_saved_place_moved_with
 #[test]
 fn compact_draws_the_card_on_one_line_and_off_again_the_full_card_is_back() {
 	let out = run(r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		local full = CT.frame:GetHeight()
 		Polestar.Set("toasts.headsup.compact", true)
 		CT.Place()
 		local f = CT.frame
-		local compact = { h = f:GetHeight(), title = f.Title:IsShown(), open = f.Open:IsShown(), close = f.Close:IsShown(),
+		local compact = { h = f:GetHeight(), title = f.Title:IsShown(), act = f.Act:IsShown(), close = f.Close:IsShown(),
 			head = f.Head:IsShown(), giver = f.Giver:IsShown(), route = f.Route:IsShown(), later = f.Later:IsShown() }
 		CT.CompactTip(f)
 		local tip = GameTooltip:IsShown()
@@ -298,7 +313,7 @@ fn compact_draws_the_card_on_one_line_and_off_again_the_full_card_is_back() {
 		emit({ full = full, compact = compact, tip = tip, back = f:GetHeight(), giver = f.Giver:IsShown() })"#);
 	let c = &out["compact"];
 	assert!(c["h"].as_f64().unwrap() <= 48.0, "one line: {}", c["h"]);
-	assert_eq!((c["title"].as_bool(), c["open"].as_bool(), c["close"].as_bool()), (Some(true), Some(true), Some(true)));
+	assert_eq!((c["title"].as_bool(), c["act"].as_bool(), c["close"].as_bool()), (Some(true), Some(true), Some(true)));
 	assert_eq!((c["head"].as_bool(), c["giver"].as_bool(), c["route"].as_bool(), c["later"].as_bool()), (Some(false), Some(false), Some(false), Some(false)));
 	assert_eq!(out["tip"], true, "what the line leaves out is in its tooltip");
 	assert_eq!(out["back"], out["full"], "off again: the full card");
@@ -340,7 +355,7 @@ fn dragging_the_heads_up_card_switches_its_place_to_free_and_saves_its_spot_2629
 	let out = run(&[
 		LIVE,
 		r#"
-		CT.Show(1506)
+		CT.ShowCard(CARD())
 		stub.advance(1)
 		local f = CT.frame
 		live(f)
@@ -410,7 +425,7 @@ add({ id = "test/boars", pack = "guides", title = "Boars", faction = "Horde", ca
 } })
 uistub.openTabs({ { "test/boars", 1 } }, 1)
 stub.advance(1)
-CT.Show(1506)
+CT.ShowCard(CARD())
 stub.advance(1)
 for _, o in ipairs({ w, B.Holder(), B.item, B.hearth, B.target, B.rare, B.bag, B.anchor, CT.frame }) do live(o) end
 for _, r in ipairs(B.rows) do live(r) end
@@ -436,11 +451,10 @@ end
 "#;
 
 fn run_on_screen(script: &str) -> Value {
-	let pre = crate::class_quests::TOAST_PRE;
 	emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "QoL/QoL.xml", "UI/UI.xml"])],
-		script: format!("{pre}{DUMP}{LIVE}{ON_SCREEN}{script}"),
+		script: format!("{PRE}{DUMP}{LIVE}{ON_SCREEN}{script}"),
 		..Default::default()
 	})
 	.remove(0)

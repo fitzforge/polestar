@@ -33,6 +33,8 @@ jobs:
       # One test file at a time, as ci-release-data.yml: the runner's 6 GB.
       CI_TEST_CONCURRENCY: "1"
       GATE_JOBS: "3"
+      # What an addon test prints when it returns early without the Codex pack or the reference data (#4854).
+      CODEX_SKIP: "skipped: (Codex pack not built|no Codex pack|no reference data)"
     defaults:
       run:
         shell: bash
@@ -41,17 +43,32 @@ jobs:
         with:
           persist-credentials: false
 
+      # The release data, and the Codex and quest database packs built from it: the addon tests that read them return
+      # early without them (see "Codex and data tests" below). They must be the live release's, as
+      # .github/runner-data.json names it (#4140): gates on other data test something players don't have.
       - name: Release data
+        id: data
         run: |
+          mkdir -p "$RUNNER_TEMP/gates"
           test -f "$POLESTAR_DATA/forever/meta.json"
+          want=$(jq -r .builtAt .github/runner-data.json)
+          have=$(jq -r .builtAt "$POLESTAR_DATA/forever/meta.json")
+          if [ "$have" != "$want" ] || ! grep -qF "builtAt = \"$want\"" "$POLESTAR_DATA/Polestar_Codex/Meta.lua"; then
+            echo "::error::The runner's data was built at $have, the live release's ($(jq -r .release .github/runner-data.json), .github/runner-data.json) at $want: point the runner at the release's data and its Codex."
+            exit 1
+          fi
           rm -rf data/forever && cp -r "$POLESTAR_DATA/forever" data/forever
-          mkdir -p data/sources "$RUNNER_TEMP/gates"
+          mkdir -p data/sources
           for s in "$POLESTAR_DATA"/sources/*; do ln -sfn "$s" "data/sources/$(basename "$s")"; done
+          for p in Polestar_Codex Polestar_QuestDB; do
+            test -f "$POLESTAR_DATA/$p/$p.toc"
+            rm -rf "addon/$p" && cp -r "$POLESTAR_DATA/$p" "addon/$p"
+          done
 
       - name: Forge cache key
         id: forgekey
         run: |
-          rust=$(git rev-parse HEAD:rust)
+          rust=$(git ls-tree -r --full-tree HEAD rust | grep -vF rust/crates/forge-addontest/tests/ | git hash-object --stdin)
           stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
           echo "key=forge-quick-Linux-$rust-$stub" >> "$GITHUB_OUTPUT"
 
@@ -116,6 +133,10 @@ jobs:
           path: rust/target/addontest-bin
           key: ${{ steps.addonkey.outputs.key }}
 
+      # The addon tests that need the Codex pack or the reference data return early without them, printing
+      # "skipped: ...", and pass: in a pull request's CI they never run (#4854; two stale ones stopped 0.4.4's
+      # release). The modules that hold such a skip run in their own step below, with their output shown (the test
+      # runner keeps a passing test's output to itself), so a test that still skips here fails the gate.
       - name: Addon tests
         id: addontest
         continue-on-error: true
@@ -130,9 +151,31 @@ jobs:
             while IFS=$'\t' read -r name exe; do cp "$exe" "target/addontest-bin/$name"; done < "$RUNNER_TEMP/bins.tsv"
           fi
           cd crates/forge-addontest
+          grep -lE "$CODEX_SKIP" tests/addontest/*.rs | sed 's|.*/||; s|\.rs$|::|; s|-|_|g' > "$RUNNER_TEMP/gates/codex-mods.txt"
+          test -s "$RUNNER_TEMP/gates/codex-mods.txt"
+          skips=()
+          while read -r m; do skips+=(--skip "$m"); done < "$RUNNER_TEMP/gates/codex-mods.txt"
           rc=0
-          for t in ../../target/addontest-bin/*; do "$t" --test-threads 3 || rc=1; done 2>&1 | tee "$RUNNER_TEMP/gates/addontest.log"
+          for t in ../../target/addontest-bin/*; do "$t" --test-threads 3 "${skips[@]}" || rc=1; done 2>&1 | tee "$RUNNER_TEMP/gates/addontest.log"
           grep -qE '^test result: FAILED' "$RUNNER_TEMP/gates/addontest.log" && rc=1
+          exit "$rc"
+
+      - name: Codex and data tests
+        id: codex
+        continue-on-error: true
+        working-directory: rust/crates/forge-addontest
+        run: |
+          test -s "$RUNNER_TEMP/gates/codex-mods.txt"
+          rc=0
+          # shellcheck disable=SC2046 # one filter per module
+          ../../target/addontest-bin/addontest --show-output --test-threads 3 $(cat "$RUNNER_TEMP/gates/codex-mods.txt") > "$RUNNER_TEMP/gates/codex.log" 2>&1 || rc=1
+          grep -E '^test result|\.\.\. FAILED$' "$RUNNER_TEMP/gates/codex.log" || true
+          awk -v re="$CODEX_SKIP" '/^---- .* stdout ----$/ { t = $2 } $0 ~ re { print t ": " $0 }' "$RUNNER_TEMP/gates/codex.log" | sort -u > "$RUNNER_TEMP/gates/codex-skips.txt"
+          if [ -s "$RUNNER_TEMP/gates/codex-skips.txt" ]; then
+            echo "::error::$(wc -l < "$RUNNER_TEMP/gates/codex-skips.txt") tests skipped instead of running:"
+            cat "$RUNNER_TEMP/gates/codex-skips.txt"
+            rc=1
+          fi
           exit "$rc"
 
       - name: Playtest
@@ -173,11 +216,13 @@ jobs:
       - name: Summary
         if: always()
         env:
+          DATA: ${{ steps.data.outcome }}
           NODE: ${{ steps.node.outcome }}
           PERF: ${{ steps.perf.outcome }}
           TEXTS: ${{ steps.texts.outcome }}
           LINT: ${{ steps.lint.outcome }}
           ADDONTEST: ${{ steps.addontest.outcome }}
+          CODEX: ${{ steps.codex.outcome }}
           PLAYTEST: ${{ steps.playtest.outcome }}
           ROUTESPEED: ${{ steps.routespeed.outcome }}
           CADENCE: ${{ steps.cadence.outcome }}
@@ -196,11 +241,13 @@ jobs:
             echo
             echo "| gate | result | note |"
             echo "|---|---|---|"
+            row "Release data (the live release's)" "$DATA" "$(jq -r '.release + ", built " + .builtAt' .github/runner-data.json 2>/dev/null)"
             row "Node suite (release data)" "$NODE" "$(tail1 "$g/node.log" '^ℹ (pass|fail) ' | tr '\n' ' ')"
             row "Perf budgets" "$PERF" "$(grep -o 'measured (fastest of 5) {[^}]*' "$g/perf.log" 2>/dev/null | tail -n 1 | cut -c1-200)"
             row "Guide texts" "$TEXTS" "$(grep -c '^error: ' "$g/texts.log" 2>/dev/null) errors"
             row "Guide lint" "$LINT" "$(grep -c '^::error' "$g/lint.log" 2>/dev/null) errors"
-            row "Addon tests (all)" "$ADDONTEST" "$(grep -E '^test result' "$g/addontest.log" 2>/dev/null | awk '{p+=$4; f+=$6} END {print p" passed, "f" failed"}')"
+            row "Addon tests (the rest)" "$ADDONTEST" "$(grep -E '^test result' "$g/addontest.log" 2>/dev/null | awk '{p+=$4; f+=$6} END {print p" passed, "f" failed"}')"
+            row "Codex and data tests" "$CODEX" "$(grep -E '^test result' "$g/codex.log" 2>/dev/null | awk '{p+=$4; f+=$6} END {print p" passed, "f" failed"}'), $(wc -l 2>/dev/null < "$g/codex-skips.txt" || echo '?') skipped"
             row "Playtest" "$PLAYTEST" "$(grep -cE '^(stuck|fail) ' "$g/playtest.log" 2>/dev/null) stuck or failed"
             row "Route speed" "$ROUTESPEED" "$(tail -n 1 "$g/routespeed.md" 2>/dev/null)"
             row "Arrow corner cadence" "$CADENCE" "$(tail -n 1 "$g/cadence.md" 2>/dev/null)"
@@ -212,6 +259,7 @@ jobs:
             # awk, not grep | head: an empty excerpt (every gate green) must not fail the step under pipefail.
             if [ -f "$g/playtest.log" ]; then echo '### Playtest: stuck or failed'; echo; echo '```'; awk '/^(stuck|fail) / && ++n <= 40' "$g/playtest.log"; echo '```'; fi
             if [ -f "$g/addontest.log" ]; then echo '### Addon tests: failed'; echo; echo '```'; awk '/ \.\.\. FAILED$/ && ++n <= 40' "$g/addontest.log"; echo '```'; fi
+            if [ -s "$g/codex-skips.txt" ]; then echo '### Codex and data tests: skipped'; echo; echo '```'; awk '++n <= 40' "$g/codex-skips.txt"; echo '```'; fi
           } > "$g/summary.md"
           echo "$bad" > "$g/failed.txt"
           cat "$g/summary.md" >> "$GITHUB_STEP_SUMMARY"
@@ -251,7 +299,8 @@ jobs:
       - name: Issue
         shell: bash
         run: |
-          [ -f gates/summary.md ] || printf 'The gates job left no summary: %s\n' "$RUN" > gates/summary.md
+          # No artifact (the gates job was cancelled before its upload) leaves no gates folder either.
+          [ -f gates/summary.md ] || { mkdir -p gates; printf 'The gates job left no summary: %s\n' "$RUN" > gates/summary.md; }
           gh label create next-gates --color B60205 --description "A post-merge gate fails on next" 2>/dev/null || true
           open=$(gh issue list --label next-gates --state open --json number --jq '.[0].number // empty')
           if [ "$RESULT" = failure ]; then

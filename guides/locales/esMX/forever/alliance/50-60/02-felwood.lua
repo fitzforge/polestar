@@ -42,7 +42,7 @@ return {
 	-- Step 6: Jadefire Glen
 	-- {npc:9454} Xavathras · {spell:7992} Slowing Poison
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze · Jadefire Shadowstalkers = {npc:7110} Jadefire Shadowstalker
-	["The Jadefire satyrs hold the glen west of the road, with {npc:9454} at its back, and Cursed Oozes roam its streams. Jadefire Shadowstalkers (level 51-52) are stealthed and use Sneak and {spell:7992}, so they often join fights uninvited."] = "",
+	["The Jadefire satyrs hold the glen west of the road, with {npc:9454} at its back, and Cursed Oozes roam its streams. Jadefire Shadowstalkers (level 51-52) are stealthed and use Sneak and {spell:7992}, so they often join fights uninvited."] = "Los sátiros Fuego de Jade ocupan la cañada al oeste del camino, con {npc:9454} al fondo, y los mocos malditos recorren sus arroyos. Los acechasombras Fuego de Jade (nivel 51-52) van ocultos y usan Sigilo y {spell:7992}, así que a menudo se suman a las peleas sin que los llames.",
 
 	-- Step 7: Ruins of Constellas
 	-- {npc:9454} Xavathras · {area:2481} Ruins of Constellas
@@ -51,7 +51,7 @@ return {
 	-- Step 8: Jaedenar
 	-- {area:1763} Jaedenar · {npc:11141} Spirit of Trey Lightforge
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
-	["{area:1763} is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the {npc:11141} (53, elite) haunts the west end around 35,60."] = "",
+	["{area:1763} is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the {npc:11141} (53, elite) haunts the west end around 35,60."] = "{area:1763} es el templo en ruinas al norte de la cañada, y los mocos corruptos se deslizan alrededor de sus pozas viles. Cuidado: el {npc:11141} (53, élite) ronda el extremo oeste, alrededor de 35,60.",
 	-- {item:11949} Filled Tainted Ooze Jar · {area:1763} Jaedenar
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
 	["{item:11949}: Tainted Oozes slide about {area:1763}'s fel pools"] = "{item:11949}: los mocos corruptos se deslizan por las pozas viles de {area:1763}",
@@ -106,7 +106,7 @@ return {
 
 	-- Step 19: Deadwood Ritual Totem
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	["Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a {quest:8470} about one kill in thirty, and {npc:11558} just inside {area:1769} takes it. Below Neutral the quest is refused: it needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Solo si los Fauces de Madera ya te son neutrales: los fúrbolgs Muertobosque sueltan un {quest:8470} más o menos una vez de cada treinta, y {npc:11558}, justo dentro de {area:1769}, lo recibe. Por debajo de Neutral la misión se rechaza: necesita Neutral con los Fauces de Madera; la guía de reputación te lleva hasta ahí.",
+	["Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a {quest:8470} about one kill in thirty, and {npc:11558} just inside {area:1769} takes it. Below Neutral she refuses the quest: skip it."] = "",
 
 	-- Step 20: Nafien
 	-- {npc:11556} Salfa · {zone:1452} Winterspring
@@ -114,7 +114,7 @@ return {
 
 	-- Step 22: Timbermaw Hold
 	-- {npc:11558} Kernda
-	["Step into the cave: {npc:11558} stands just inside. She needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Entra a la cueva: {npc:11558} está justo en la entrada. Necesita Neutral con los Fauces de Madera; la guía de reputación te lleva hasta ahí.",
+	["Step into the cave: {npc:11558} stands just inside. She takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11558} Kernda
 	["{npc:11558}: walks around here: look inside the circle on the map"] = "{npc:11558}: recorre esta zona: busca dentro del círculo del mapa",
 
@@ -271,6 +271,7 @@ return {
 	-- ["Level 52.58"] = "Nivel 52.58",
 	-- ["Level 52.69"] = "Nivel 52.69",
 	-- ["Level 52.9"] = "Nivel 52.9",
+	-- ["Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a {quest:8470} about one kill in thirty, and {npc:11558} just inside {area:1769} takes it. Below Neutral the quest is refused: it needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Solo si los Fauces de Madera ya te son neutrales: los fúrbolgs Muertobosque sueltan un {quest:8470} más o menos una vez de cada treinta, y {npc:11558}, justo dentro de {area:1769}, lo recibe. Por debajo de Neutral la misión se rechaza: necesita Neutral con los Fauces de Madera; la guía de reputación te lleva hasta ahí.",
 	-- ["Oozes"] = "Mocos",
 	-- ["Ride east to the night elf camp at {area:1998}."] = "Cabalga al este hasta el campamento elfo de la noche en {area:1998}.",
 	-- ["Ride north out of {area:415} into {zone:1448} to the {area:2479}, the druids' camp by the road."] = "Cabalga al norte saliendo de {area:415} hasta {zone:1448}, a {area:2479}, el campamento de los druidas junto al camino.",
@@ -279,6 +280,7 @@ return {
 	-- ["Salfa stands at the {zone:1452} end of the tunnel: keep it"] = "Salfa está en el extremo de {zone:1452} del túnel: guárdala",
 	-- ["Step into the cave: {npc:11558} and {npc:11557} stand just inside."] = "Entra en la cueva: {npc:11558} y {npc:11557} están justo dentro.",
 	-- ["Step into the cave: {npc:11558} stands just inside."] = "Entra a la cueva: {npc:11558} está justo en la entrada.",
+	-- ["Step into the cave: {npc:11558} stands just inside. She needs Neutral with the Timbermaw; the reputation guide gets you there."] = "Entra a la cueva: {npc:11558} está justo en la entrada. Necesita Neutral con los Fauces de Madera; la guía de reputación te lleva hasta ahí.",
 	-- ["Still short of level 52.9 after the {area:2479}'s hand-ins? Top up on the Entropic Beasts in {area:1766}, the next stop north."] = "¿Todavía no llegas al nivel 52.9 después de las entregas de {area:2479}? Sube de nivel con las bestias entrópicas en {area:1766}, la siguiente parada al norte.",
 	-- ["Take the boat from {area:702} to {area:442} and fly to {area:415}."] = "Toma el barco de {area:702} a {area:442} y vuela a {area:415}.",
 	-- ["The Cursed and Tainted Oozes slide about the streams and fel pools around {area:1763} and {area:1765}: kill them and use Laris's Empty Ooze Jars on their remains."] = "Los mocos malditos y corruptos se deslizan por los arroyos y charcos viles alrededor de {area:1763} y {area:1765}: mátalos y usa los tarros de moco vacíos de Laris en sus restos.",

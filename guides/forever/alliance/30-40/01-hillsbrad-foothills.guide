@@ -241,6 +241,7 @@ step Menethil Harbor
   tip James Halloran stands by the docks; First Mate Fitzsimmons sits in the Deepwater Tavern, south of the keep.
   turnin 98072                        -- James Halloran
   accept 290                          -- First Mate Fitzsimmons
+  sethome "Deepwater Tavern" npc 1464 -- Innkeeper Helbrek, beside First Mate Fitzsimmons: the walk back from the wreck
 
 step Captain Halyndor
   zone Wetlands

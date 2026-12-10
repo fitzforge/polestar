@@ -79,6 +79,25 @@ const bird = (cx, cy, s = 1) =>
 
 const chevron = (deg) => rotate(polyline([[7, 9.5], [12, 14.5], [17, 9.5]], 2.5), deg);
 
+// A pushpin, upright: the flat cap, the body narrowing under it and the
+// wide collar over the needle. The body runs on into the cap and the collar
+// (from their middles), so the parts meet without a seam. Its outline
+// (`open`): the head's inside cut out as one hollow, each part shrunk on its
+// own.
+function pushpin(open) {
+	const cap = box(12, 4.2, 5.4, 2.4, 1);
+	const collar = box(12, 12.8, 7, 2.2, 1);
+	// The body's sides run from 8.8-15.2 wide at 6.4 down to 9.8-14.2 at 11.2.
+	const side = (y) => 8.8 + (y - 6.4) / 4.8;
+	const body = poly([[side(4.2), 4.2], [24 - side(4.2), 4.2], [24 - side(12.8), 12.8], [side(12.8), 12.8]]);
+	let head = union(cap, body, collar);
+	if (open) {
+		const w = g(1.5);
+		head = subtract(head, union(sdf.offset(cap, -w), sdf.offset(body, -w), sdf.offset(collar, -w)));
+	}
+	return union(head, line(12, 15, 12, 22, 1.8));
+}
+
 const GLYPHS = {
 	// Quest verbs follow the game's own vocabulary where it has one: "!" offers a
 	// quest, "?" takes it back.
@@ -411,6 +430,8 @@ const GLYPHS = {
 	info: subtract(dot(12, 12, 9.5), union(line(12, 10.6, 12, 17, 2.5), dot(12, 7.1, 1.6))),
 	plus: union(line(12, 5, 12, 19, 2.4), line(5, 12, 19, 12, 2.4)),
 	reload: union(arc(12, 12.5, 7.2, -60, 250, 2.4), poly([[19.6, 2.6], [20.4, 10], [13.2, 8.2]])),
+	// Turn off (Free mode's Turn off Free mode): a power mark, the ring open at the top round the bar.
+	power: union(arc(12, 13, 7.6, -50, 230, 2.4), line(12, 3, 12, 11.4, 2.4)),
 	// A speaker and two waves: a sound you can hear before you pick it.
 	speaker: union(
 		box(5.4, 12, 2.6, 3.4, 0.6),
@@ -451,10 +472,22 @@ const GLYPHS = {
 	'pad-circle': ring(12, 12, 6.6, 2.6),
 	'pad-square': subtract(box(12, 12, 6.8, 6.8), box(12, 12, 4.2, 4.2)),
 	'pad-triangle': polyline([[12, 4.6], [19.4, 17.6], [4.6, 17.6], [12, 4.6]], 2.6),
+	// A pushpin, leaning right (Free mode's pin: the quest it takes first),
+	// its head, body and collar over the needle. Filled: pinned; its outline:
+	// not pinned. Not the location pin of a place (icon-goto).
+	pin: rotate(pushpin(false), 35),
+	'pin-open': rotate(pushpin(true), 35),
 };
 
 function glyph(shape) {
 	return new Canvas(SIZE, SIZE).fill(shape, [1, 1, 1, 1]);
+}
+
+// A glyph with a dark rim baked in, for art over the game world (the nameplate
+// icons): the rim stays dark under SetVertexColor, so the tinted glyph reads
+// on bright ground (snow, sand, sky) as well as dark.
+function outlined(shape) {
+	return new Canvas(SIZE, SIZE).fill(sdf.offset(shape, 1.7), [0.04, 0.03, 0.02, 0.9]).fill(shape, [1, 1, 1, 1]);
 }
 
 // The Discord mark, only ever beside the link to the Polestar Discord: the
@@ -879,6 +912,8 @@ function generate(addonRoot) {
 	}
 	written.push(knobShadow().write(path.join(dir, 'knob-shadow.tga')));
 	for (const [name, shape] of Object.entries(GLYPHS)) written.push(glyph(shape).write(path.join(dir, `${name}.tga`)));
+	written.push(outlined(GLYPHS['icon-kill']).write(path.join(dir, 'plate-kill.tga')));
+	written.push(outlined(GLYPHS['icon-collect']).write(path.join(dir, 'plate-collect.tga')));
 	written.push(glyph(discordMark()).write(path.join(dir, 'discord.tga')));
 	written.push(glow().write(path.join(dir, 'glow.tga')));
 	written.push(shadow().write(path.join(dir, 'shadow.tga')));

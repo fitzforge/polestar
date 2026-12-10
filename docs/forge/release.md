@@ -98,8 +98,15 @@ CHANGELOG.md has already, an empty `changes/` or a faulty fragment.
 
 `forge release notes 0.2.0` writes `dist/notes-0.2.0.md` (GitHub: players' and guide authors'
 entries), `dist/notes-curseforge-0.2.0.md` (players') and `dist/notes-discord-0.2.0.txt` (posts of at
-most 2,000 characters). Each paragraph and list item is joined onto one line, since GitHub shows every
-line break of a release's notes, and each file starts with a `[[REPLACE ...]]` line for the intro.
+most 2,000 characters, Discord's limit without Nitro; `--discord-limit 3900` for a Nitro account, up to
+4,000). Each paragraph and list item is joined onto one line, since GitHub shows every line break of a
+release's notes, and each file starts with a `[[REPLACE ...]]` line for the intro. The Discord posts
+are filled in order: a post ends only where the next block (an entry, or the thanks) would not fit.
+
+Each form's "Thank you" line names the people the entries thank (the names in "(thanks Ann and Bo,
+#12)"; issue numbers and words around a name such as "for the report" or "tests by" are left out) and
+the release's contributors (the pull request authors and co-authors below), as `data/credits.json`
+`names` shows them, once each, never anyone in `exclude` (the maintainer) or a bot.
 
 The GitHub notes end with a `## Contributors` section, "Thanks to everyone who made 0.2.0: @a, @b, @c.",
 every GitHub login that contributed to THIS release, alphabetical ignoring case: GitHub lists everyone
@@ -118,8 +125,10 @@ release the rest) closes, is the hotfix's. The rules are the Guiding Stars page'
 
 - the author of a pull request merged into the range: GitHub ties a commit of the range that carries
   work (not a merge commit), or the commit a hotfix pick was cherry-picked from (`git cherry-pick -x`),
-  to its pull request; the author of a closed pull request folded into the range with its authorship
-  kept, and of an open one whose head commit is in the range;
+  to its pull request, or a merge commit of the range is its "Merge pull request #N from ..." (through
+  either parent, so a pull request merged into a rollup branch that then merged into next counts, when
+  one of its own commits is in the range); the author of a closed pull request folded into the range
+  with its authorship kept, and of an open one whose head commit is in the range;
 - the accounts GitHub resolves for the `Co-authored-by` trailers of a range commit (a tool's no-reply
   trailer, such as an assistant's, is no one; the git author is the pull request's author);
 - the reporter of an issue the release closes whose report counts (`useful_report`, as for the page):

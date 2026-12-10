@@ -275,6 +275,10 @@ function positionalTokens(verb, f) {
 			id('achievement');
 			name('achievementName');
 			break;
+		case 'way':
+			// A way of the guide's choice: its key (docs/GUIDE_FORMAT.md, "Ways").
+			if (f.way !== undefined) out.push(String(f.way));
+			break;
 	}
 	return out;
 }
@@ -440,6 +444,7 @@ const POSITIONAL = {
 		fld('points', 'int', 'Points into the standing', { required: false }),
 	],
 	achieve: [idf('achievement', 'Achievement', true), fld('achievementName', 'text', 'Achievement name', { required: false })],
+	way: [fld('way', 'text', 'Way (its key)', { required: true })],
 };
 POSITIONAL.turnin = POSITIONAL.accept;
 POSITIONAL.complete = POSITIONAL.accept;
