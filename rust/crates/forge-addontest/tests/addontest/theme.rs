@@ -785,11 +785,39 @@ fn every_texture_the_ui_shows_and_every_goal_verb_icon_exists_as_a_valid_tga() {
 			continue;
 		}
 		let b = std::fs::read(&file).unwrap();
-		let w = u16::from_le_bytes([b[12], b[13]]);
-		let h = u16::from_le_bytes([b[14], b[15]]);
-		assert_eq!(b[2], 2, "{n}: uncompressed true-colour");
+		let w = u16::from_le_bytes([b[12], b[13]]) as usize;
+		let h = u16::from_le_bytes([b[14], b[15]]) as usize;
+		assert!(b[2] == 2 || b[2] == 10, "{n}: true-colour TGA (type 2 or 10), got {}", b[2]);
+		assert_eq!(b[16], 32, "{n}: 32-bit TGA");
 		assert!((w & w.wrapping_sub(1)) == 0 && (h & h.wrapping_sub(1)) == 0, "{n} is {w}x{h}");
-		let opaque = b.iter().skip(18 + 3).step_by(4).filter(|&&x| x > 0).count();
+		let total = w * h;
+		let opaque = if b[2] == 2 {
+			assert_eq!(b.len(), 18 + total * 4, "{n}: uncompressed pixel count");
+			b.iter().skip(18 + 3).step_by(4).filter(|&&x| x > 0).count()
+		} else {
+			let (mut i, mut pix, mut non_zero) = (18usize, 0usize, 0usize);
+			while pix < total {
+				let hdr = b[i];
+				i += 1;
+				let count = (hdr & 0x7f) as usize + 1;
+				if hdr & 0x80 != 0 {
+					if b[i + 3] > 0 {
+						non_zero += count;
+					}
+					i += 4;
+				} else {
+					for k in 0..count {
+						if b[i + k * 4 + 3] > 0 {
+							non_zero += 1;
+						}
+					}
+					i += count * 4;
+				}
+				pix += count;
+			}
+			assert_eq!(pix, total, "{n}: RLE pixel count");
+			non_zero
+		};
 		assert!(opaque > 0, "{n} is empty");
 	}
 	assert_eq!(missing, Vec::<&str>::new());

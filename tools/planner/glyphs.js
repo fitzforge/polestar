@@ -198,25 +198,17 @@ function renderBand() {
 	return bandPngs;
 }
 
-// An uncompressed true-colour TGA (24 or 32 bit; top-left origin when the
-// descriptor's bit 5 is set, else bottom-left) -> straight RGBA, or null.
+// An uncompressed (type 2) or RLE-compressed (type 10) true-colour TGA (24 or
+// 32 bit; top-left origin when the descriptor's bit 5 is set, else bottom-left)
+// -> straight RGBA, or null.
+const { decodeTGA } = require('../lib/tga');
 function decodeTga(buf) {
-	if (buf.length < 18 || buf[2] !== 2 || (buf[16] !== 24 && buf[16] !== 32)) return null;
-	const w = buf.readUInt16LE(12), h = buf.readUInt16LE(14), bpp = buf[16] / 8, top = (buf[17] & 0x20) !== 0;
-	const start = 18 + buf[0] + (buf[1] ? buf.readUInt16LE(5) * Math.ceil(buf[7] / 8) : 0);
-	if (!w || !h || buf.length < start + w * h * bpp) return null;
-	const out = new Uint8Array(w * h * 4);
-	for (let y = 0; y < h; y++) {
-		const row = top ? y : h - 1 - y;
-		for (let x = 0; x < w; x++) {
-			const i = start + (row * w + x) * bpp, o = (y * w + x) * 4;
-			out[o] = buf[i + 2];
-			out[o + 1] = buf[i + 1];
-			out[o + 2] = buf[i];
-			out[o + 3] = bpp === 4 ? buf[i + 3] : 255;
-		}
+	try {
+		const { width, height, rgba } = decodeTGA(buf);
+		return { width, height, rgba: new Uint8Array(rgba.buffer, rgba.byteOffset, rgba.byteLength) };
+	} catch {
+		return null;
 	}
-	return { width: w, height: h, rgba: out };
 }
 
 const MEDIA = path.join(__dirname, '..', '..', 'addon', 'Polestar', 'Media');
