@@ -340,3 +340,136 @@ test('Path.lua st.ends and mults use bounded eviction instead of cliff-wiping ho
 	assert.equal(r.ok, 6, 'all walks succeed across st.ends half-eviction');
 	assert.equal(r.multOk, 36, 'all walks succeed across mults LRU eviction');
 });
+
+test('PathJobs caps background FindMany and background Find slices at 57 fps even under Rush while foreground keeps its budget', () => {
+	const r = runAddon({
+		stubs: ['stub_encoding.lua', 'stub_packs.lua'],
+		before: packSetup(),
+		addons: [
+			{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] },
+			'Polestar_Nav',
+		],
+		script: `
+			local Path = Polestar_NavEngine
+			Polestar.Nav.Path = Path
+			local frames = {}
+			Path.after = function(fn) frames[#frames + 1] = fn end
+			local now = 0
+			Path.clock = function() now = now + 0.05; return now end
+			GetFramerate = function() return 57 end
+			local goal = { x = 4966.3, y = -1853.5 }
+			local OPTS = { profile = "Horde", style = "balanced", walkLevel = 60, waterWalking = false }
+			Path.FindSync(1, { x = 4393.5, y = -2836.4 }, goal, OPTS)
+			local function run20(startFn, rush)
+				if rush then Path.Rush(true) else Path.Rush(false) end
+				local j = startFn()
+				local maxB = 0
+				for _ = 1, 20 do
+					local fn = table.remove(frames, 1)
+					if not fn then break end
+					fn()
+					if (Path.lastSlice or 0) > maxB then maxB = Path.lastSlice end
+					now = now + 17.0
+					stub.now = stub.now + 0.02
+				end
+				Path.Cancel(j)
+				while #frames > 0 do table.remove(frames, 1)() end
+				return maxB
+			end
+			local bgMany = run20(function()
+				return Path.FindMany(1, goal, { { x = 4393.5, y = -2836.4 }, { x = 5283.2, y = -3306.7 } }, function() end, OPTS, true)
+			end, true)
+			local bgLeg = run20(function()
+				local j = Path.Find(1, { x = 4393.5, y = -2836.4 }, goal, function() end, OPTS)
+				j.background = true
+				return j
+			end, true)
+			local fgWalk = run20(function()
+				return Path.Find(1, { x = 4393.5, y = -2836.4 }, goal, function() end, OPTS)
+			end, true)
+			emit({ bgMany = bgMany, bgLeg = bgLeg, fgWalk = fgWalk, bgBudget = Path.bgBudget, bgSlow = Path.bgSlowBudget })
+		`,
+	}).emitted[0];
+
+	assert.ok(r.bgMany <= r.bgBudget + 0.01, `background FindMany stays <= bgBudget (${r.bgMany} <= ${r.bgBudget})`);
+	assert.ok(r.bgLeg <= r.bgBudget + 0.01, `background later-leg Find stays <= bgBudget (${r.bgLeg} <= ${r.bgBudget})`);
+	assert.ok(r.fgWalk >= 5.5, `foreground Find still gets rush budget (${r.fgWalk})`);
+});
+
+test('Safe.many caches proven dead ends per goal for the session and ClearCaches resets them (#5124)', () => {
+	const r = runAddon({
+		stubs: ['stub_encoding.lua', 'stub_packs.lua'],
+		before: packSetup(),
+		addons: [
+			{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] },
+			'Polestar_Nav',
+		],
+		script: `
+			local Path = Polestar_NavEngine
+			Polestar.Nav.Path = Path
+			local goal = { x = 4966.3, y = -1853.5 }
+			local OPTS = { profile = "Horde", style = "balanced", walkLevel = 60, waterWalking = false }
+			local T = {
+				{ x = 4393.5, y = -2836.4 }, -- reachable
+				{ x = 3579.4, y = -1515.7 }, -- dead end
+			}
+			local c1, _, exp1 = Path.FindManySync(1, goal, T, OPTS, true)
+			local c2, _, exp2 = Path.FindManySync(1, goal, T, OPTS, true)
+			Path.ClearCaches()
+			local c3, _, exp3 = Path.FindManySync(1, goal, T, OPTS, true)
+			emit({
+				ok1 = type(c1[1]) == "number" and c1[2] == false,
+				ok2 = type(c2[1]) == "number" and c2[2] == false,
+				ok3 = type(c3[1]) == "number" and c3[2] == false,
+				exp1 = exp1, exp2 = exp2, exp3 = exp3,
+			})
+		`,
+	}).emitted[0];
+
+	assert.equal(r.ok1, true);
+	assert.equal(r.ok2, true);
+	assert.equal(r.ok3, true);
+	assert.ok(r.exp2 < r.exp1 * 0.1, `cached dead end cuts repeat batch expansions (${r.exp2} vs ${r.exp1})`);
+	assert.ok(r.exp3 > r.exp2 * 5, `ClearCaches clears dead-end cache (${r.exp3} vs ${r.exp2})`);
+});
+
+test('Pins minimap skips sub-pixel rotating jitter and redundant metadata reads while walking', () => {
+	const r = runAddon({
+		stubs: ['stub_nav.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }],
+		login: true,
+		script: `
+			local Pins, nav = Polestar.Pins, stub.nav
+			local ux, uy, uc = 0, 0, 0
+			local origPlace = nav.place
+			nav.place = function(x, y, c) ux, uy, uc = x, y, c or 0; return origPlace(x, y, c) end
+			UnitPosition = function(u) if u == "player" then return ux, uy, 0, uc end end
+			local m, x, y = nav.mapPoint(100, 0)
+			Pins.SetLayer("quests", { { map = m, x = x, y = y } }, { world = false, minimap = true })
+			SetCVar("rotateMinimap", "1")
+			nav.facing = 0
+			nav.place(0, 0); stub.advance(0.2)
+			local cvarCalls = 0
+			local origCVar = GetCVar
+			GetCVar = function(k) if k == "rotateMinimap" then cvarCalls = cvarCalls + 1 end; return origCVar(k) end
+			stub.fire("PLAYER_STARTED_TURNING")
+			local d0 = Pins.stats.draws
+			for i = 1, 60 do
+				nav.facing = (i % 2 == 0) and 0.001 or -0.001
+				stub.now = stub.now + 1 / 60
+				stub.RunScript(Pins.driver, "OnUpdate", 1 / 60)
+			end
+			local jitterDraws = Pins.stats.draws - d0
+			local jitterCVars = cvarCalls
+			nav.facing = 0.2 -- ~14 px at rim: must redraw immediately
+			stub.now = stub.now + 1 / 60
+			stub.RunScript(Pins.driver, "OnUpdate", 1 / 60)
+			local turnDraws = Pins.stats.draws - d0 - jitterDraws
+			emit({ jitterDraws = jitterDraws, jitterCVars = jitterCVars, turnDraws = turnDraws })
+		`,
+	}).emitted[0];
+
+	assert.equal(r.jitterDraws, 0, 'sub-pixel facing jitter triggers zero minimap redraws');
+	assert.ok(r.jitterCVars <= 12, `metadata CVar read at <=10 Hz on skipped frames (${r.jitterCVars} in 60 frames)`);
+	assert.equal(r.turnDraws, 1, 'real rotation past DRAW_PX redraws immediately');
+});
