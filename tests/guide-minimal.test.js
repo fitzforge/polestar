@@ -110,7 +110,7 @@ test('While you are here stays as plain text under the goal in super compact, fo
 	assert.ok(folded.hereH < mini.hereH && folded.height < mini.height, `the window gives the room back (${folded.height} < ${mini.height})`);
 	assert.deepEqual([unfolded.rows, unfolded.height], [full.rows, mini.height], 'another click brings them back');
 	assert.equal(banner.banner, true, 'the closed tab offers itself');
-	assert.deepEqual([banner.bannerFill, banner.bannerRule], [false, false], 'the banner is plain text: no tint, no rule');
+	assert.deepEqual([banner.bannerFill, banner.bannerRule], [true, false], 'the slim bar: the banner a card on the window, its tint, no rule');
 	assert.ok(banner.bannerY < banner.hereY && banner.hereY < banner.cardY, `goal, While you are here, banner, top down (${banner.cardY}, ${banner.hereY}, ${banner.bannerY})`);
 	assert.ok(up.bannerY > up.hereY && up.hereY > up.cardY, `growing upward: banner, While you are here, goal, top down (${up.bannerY}, ${up.hereY}, ${up.cardY})`);
 	assert.equal(up.rows, full.rows);
@@ -149,6 +149,56 @@ emit({ state = GF.State(), onGoals = onRel ~= F, inCorner = rel == F, banner = P
 	assert.deepEqual([out.state, out.inCorner, out.banner, out.close], ['noguide', true, true, true],
 		'no guide: the gear in the corner, the closed tab banner with its close button');
 	assert.ok(out.bannerY <= -30, `the banner starts under the gear's row (${out.bannerY})`);
+});
+
+// Super compact: a notice on one line, as the compact heads-up card (GuideFrameBanner.lua: its glyph, its text
+// cut short, its action a button, the × last), on a pill of its own on the pill bar; the journey of a trip under
+// the goal as plain lines, with nav.journeySteps.
+test('super compact puts a notice on one line, on a pill on the pill bar, and lists the journey under the goal', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local B = P.banner
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200, from = { c = 0, wx = 0, wy = 0 }, to = { c = 0, wx = 200, wy = 0 } },
+	{ kind = "boat", label = "Take the boat", rideLabel = "Riding", seconds = 60, wait = 30, ride = 30, rest = 0, yards = 1000,
+		transport = { id = "b1" }, side = "a", from = { c = 0, wx = 200, wy = 0 }, to = { c = 1, wx = -200, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+Polestar.Nav.travel.Active = function() return true end
+Polestar.Fire("ROUTE_CHANGED", route)
+local function look()
+	GF.Layout()
+	stub.advance(1)
+	local p = rawget(B, "psPill")
+	local jf = Polestar.UI.JourneyPanel.frame
+	return { text = B.Text:GetText(), wrap = B.Text.wordWrap, act = rawget(B, "OneAct") and B.OneAct:IsShown() and B.OneAct.Label:GetText() or false,
+		jump = B.Jump:IsShown(), close = B.Close:IsShown(), h = px(B:GetHeight()), pill = p and p.rim.top:IsShown() or false,
+		fill = B.Fill:IsShown(), y = select(5, B:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
+		journey = jf:IsShown(), journeyY = jf:IsShown() and select(5, jf:GetPoint(1)) or false, rule = jf.Head.Rule:IsShown() }
+end
+Polestar.Fire("TAB_CLOSED", "test/gone")
+local res = { full = look() }
+Polestar.Set("ui.minimal", true)
+res.slim = look()
+Polestar.Set("ui.minimalPill", true)
+res.pill = look()
+Polestar.Set("nav.journeySteps", false)
+res.off = look()
+Polestar.Set("nav.journeySteps", true)
+Polestar.Set("ui.minimalPill", false)
+Polestar.Set("ui.minimal", false)
+res.back = look()
+emit(res)`) }).emitted.at(-1);
+	const { full, slim, pill, off, back } = out;
+	assert.deepEqual([full.act, full.jump, full.wrap], [false, true, true], 'the full window: its Reopen link under the text');
+	assert.deepEqual([slim.act, slim.jump, slim.close, slim.wrap], ['Reopen', false, true, false], 'super compact: one line, Reopen a button, the × kept');
+	assert.equal(slim.text, full.text, 'the same words');
+	assert.ok(slim.h <= 40, `one line high (${slim.h})`);
+	assert.deepEqual([slim.pill, slim.fill, pill.pill, pill.fill], [false, true, true, false], 'a tinted card on the slim bar, a pill on the pill bar');
+	assert.deepEqual([pill.act, pill.h], [slim.act, slim.h], 'the same one line on the pill bar');
+	assert.ok(pill.y < pill.journeyY && pill.journeyY < pill.cardY, `goal, journey, notice top down (${pill.cardY}, ${pill.journeyY}, ${pill.y})`);
+	assert.deepEqual([slim.journey, slim.rule, pill.journey], [true, false, true], 'the journey under the goal, plain, no rule');
+	assert.equal(off.journey, false, 'Show the journey off: none');
+	assert.deepEqual([back.act, back.jump, back.wrap, back.h, back.journey, back.rule], [false, true, true, full.h, true, true], 'back in the full window: as it was');
 });
 
 // The bar: the star on the first goal's middle, with its tick box, and no room

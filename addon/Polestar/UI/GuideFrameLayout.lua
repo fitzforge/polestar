@@ -545,7 +545,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local s = GF.journeySample
 			if not s then return y end
 			journeyPart(s.frame)
-			if ns.Get("nav.journeySteps") and GF.Shows("journey", not compact()) then
+			if ns.Get("nav.journeySteps") and GF.Shows("journey", not compact() or GF.Minimal()) then
 				s.frame:Show()
 				return place("journey", s.frame, y, s.Layout(width), width)
 			end
@@ -555,7 +555,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		local jf = JP and JP.frame
 		if not jf then return y end
 		journeyPart(jf)
-		if jf.psHas and GF.Shows("journey", not compact()) then
+		-- Super compact: plain lines as While you're here's, its rule gone (a repaint brings it back after).
+		local mini = GF.Minimal()
+		if mini then
+			jf.Head.Rule:Hide()
+			jf.psRuleHid = true
+		elseif jf.psRuleHid then
+			jf.psRuleHid = nil
+			jf.Head.Rule:Show()
+		end
+		if jf.psHas and GF.Shows("journey", not compact() or mini) then
 			jf:Show()
 			return place("journey", jf, y, JP.Layout(width), width)
 		end
@@ -862,19 +871,25 @@ ns.UI.GuideFrame.Part(function(GF)
 			banner:Hide()
 			banner.Jump.psDefault = nil
 		end
-		-- Super compact: the banner is plain text, its tint and rule gone (either bar; ApplyStyle brings the rule
-		-- back after).
+		-- Super compact: the banner is a one-line card (GF.LayoutBanner), its rule gone; on the pill bar it stands on
+		-- a pill of its own, its tint gone too (ApplyStyle brings the rule back after).
+		local pillBanner = mini and GF.PillBare() and banner:IsShown()
 		if mini then
-			banner.Fill:Hide()
 			banner.Rule:Hide()
+			banner.Fill:SetShown(not pillBanner)
 			banner.psPlainHid = true
 		elseif banner.psPlainHid then
 			banner.psPlainHid = nil
 			banner.Fill:Show()
 		end
-		local function placeBanner(at)
+		GF.Pill(banner, pillBanner, false)
+		-- below: placed under what comes before it (a gap over its pill), else over what follows (a gap under it).
+		local function placeBanner(at, below)
 			if not banner:IsShown() then return at end
-			return place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
+			if pillBanner and below then at = at + GF.PILL_GAP end
+			at = place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
+			if pillBanner and not below then at = at + GF.PILL_GAP end
+			return at
 		end
 		-- Super compact on a step: the goal leads, the rest is plain text by it: under it, or over it while the
 		-- window grows upward (ui.growUp), so the goal keeps the edge that stays put.
@@ -904,10 +919,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = stack(list, y, UI.StepList.Layout(width, min(kept, limit) - outer - y))
 			end
 		elseif state == "steps" then
-			-- Over the goal: the banner, then While you're here, next to it.
+			-- Over the goal: the banner, While you're here, then the journey, next to it.
 			if up then
 				y = placeBanner(y)
 				if GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
+				y = stackJourney(y, width)
 			end
 			local cx = inset("card")
 			card:SetWidth(width - cx - room)
@@ -922,10 +938,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			content = contentHeight()
 			y = y + fit.fixed + content
 			fit.from = y
-			y = stackJourney(y, width)
+			if not up then y = stackJourney(y, width) end
 			-- "While you're here": between the step's goals and "Then:".
 			if not up and GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
-			if by and not up then y = placeBanner(y) end
+			if by and not up then y = placeBanner(y, true) end
 			if after:IsShown() then y = place("after", after, y, layoutAfter(width), width) end
 			if along:IsShown() then y = place("along", along, y, layoutAlong(width), width) end
 			if upnext:IsShown() then

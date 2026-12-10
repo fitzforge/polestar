@@ -797,10 +797,100 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h
 	end
 
+	-- Super compact (GF.Minimal): the notice on one line, as the compact heads-up card is (UI/ClassToast.lua):
+	-- its glyph, its first line cut short (the whole text in the tooltip), its main action a button, a second
+	-- one in the ⋯ menu, the × last. ONE_PAD: the room over and under the line.
+	local ONE_PAD = 6
+	local function fullBanner()
+		banner.psOneLine = nil
+		banner.Icon:ClearAllPoints()
+		banner.Icon:SetPoint("TOPLEFT", banner, "TOPLEFT", PAD, -10)
+		banner.Text:ClearAllPoints()
+		banner.Text:SetPoint("TOPLEFT", banner, "TOPLEFT", PAD + 21, -9)
+		banner.Text:SetWordWrap(true)
+		banner.Close:ClearAllPoints()
+		banner.Close:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -5, -3)
+		banner.OneAct:Hide()
+		banner.OneMore:Hide()
+		banner.OneTip:Hide()
+	end
+	local function oneLine(width)
+		local W = ns.Widgets
+		if not rawget(banner, "OneAct") then
+			banner.OneAct = W.Button(banner, "", function() GF.TakeBanner() end, { primary = true })
+			banner.OneMore = W.IconButton(banner, "menu", 24, L["More"], function(self)
+				W.ShowMenu(self, { { text = banner.Later.Label:GetText(), onClick = function() GF.LaterBanner() end } })
+			end)
+			-- The whole text on hover; a press there moves the window, as the goal's row does (GuideFrame.lua).
+			banner.OneTip = CreateFrame("Button", nil, banner)
+			banner.OneTip:SetAllPoints(banner.Text)
+			banner.OneTip:SetScript("OnEnter", function(self)
+				local first, rest = (banner.psFull or ""):match("^([^\n]*)\n?(.*)$")
+				W.Tooltip(self, "ANCHOR_TOP", first, rest ~= "" and { rest } or nil)
+				GF.HoverIn()
+			end)
+			banner.OneTip:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+			ns.DragWindow(banner.OneTip, F, { locked = function() return ns.Get("ui.locked") or not GF.Minimal() end,
+				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
+		end
+		banner.psOneLine = true
+		local full = banner.Text:GetText() or ""
+		banner.psFull = full
+		local act = banner.Jump:IsShown() and banner.OneAct or nil
+		local more = banner.Later:IsShown()
+		banner.Jump:Hide()
+		banner.Later:Hide()
+		local h = banner.Text:GetLineHeight() or 12
+		local right = 5
+		if banner.Close:IsShown() then right = right + banner.Close:GetWidth() + 2 end
+		local moreAt = right
+		banner.OneMore:SetShown(more)
+		if more then right = right + banner.OneMore:GetWidth() + 2 end
+		if act then
+			act.psDefault = banner.Jump.psDefault
+			act.Label:SetWidth(0)
+			act.Label:SetWordWrap(false)
+			W.SetButtonText(act, banner.Jump.Label:GetText())
+			act:SetHeight(Theme.Metric("buttonH", 28))
+			-- A long label ("Choose where to level next") is cut short: the notice's own words keep most of the line.
+			local cap = floor(width * 0.45)
+			if act:GetWidth() > cap then
+				act:SetWidth(cap)
+				act.Label:SetWidth(math.max(1, cap - 2 * Theme.Metric("buttonPad", 16)))
+			end
+			h = math.max(h, act:GetHeight())
+		end
+		banner.OneAct:SetShown(act ~= nil)
+		if banner.Close:IsShown() or more then h = math.max(h, 24) end
+		local mid = -(ONE_PAD + h / 2)
+		banner.Icon:ClearAllPoints()
+		banner.Icon:SetPoint("LEFT", banner, "TOPLEFT", PAD, mid)
+		banner.Close:ClearAllPoints()
+		banner.Close:SetPoint("RIGHT", banner, "TOPRIGHT", -5, mid)
+		banner.OneMore:ClearAllPoints()
+		banner.OneMore:SetPoint("RIGHT", banner, "TOPRIGHT", -moreAt, mid)
+		if act then
+			act:ClearAllPoints()
+			act:SetPoint("RIGHT", banner, "TOPRIGHT", -(right + 4), mid)
+			right = right + 4 + act:GetWidth()
+		end
+		banner.Text:SetWordWrap(false)
+		banner.Text:SetText(full:match("^[^\n]*"))
+		banner.Text:SetWidth(math.max(1, width - (PAD + 21) - right - 8))
+		banner.Text:ClearAllPoints()
+		banner.Text:SetPoint("LEFT", banner, "TOPLEFT", PAD + 21, mid)
+		banner.OneTip:SetShown(not banner.Item:IsShown())
+		local height = floor(ONE_PAD * 2 + h + 0.5)
+		banner:SetHeight(height)
+		return height
+	end
+
 	function GF.LayoutBanner(width, known, kind, n)
 		laterPlaced = false
+		if banner.psOneLine then fullBanner() end
 		local h = layoutBanner(width, known, kind, n)
 		if not laterPlaced then banner.Later:Hide() end
+		if GF.Minimal() then h = oneLine(width) end
 		return h
 	end
 
