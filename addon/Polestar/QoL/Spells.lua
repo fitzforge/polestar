@@ -243,7 +243,8 @@ function Spells.CheckLevel(level, from)
 		from, held = math.min(from, held), nil
 	end
 	if C.InCombat() then
-		waiting = { from = from, level = level }
+		-- A ding already waiting for the fight to end keeps its levels.
+		waiting = { from = math.min(from, waiting and waiting.from or from), level = level }
 		return false
 	end
 	waiting = nil
