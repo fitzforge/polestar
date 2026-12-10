@@ -42,11 +42,13 @@
 --   4. groups: while the guides have group quests, the guide window's card
 --      at one (the first of the character's guides) as the choice in use
 --      makes it (the banner that asks, the quest in the route, or left
---      out), then dungeons in the route (behavior.dungeons: Skip them, Ask
+--      out, with the goal row's real people button while Group Finder is
+--      on), then dungeons in the route (behavior.dungeons: Skip them, Ask
 --      me, Run them; once that setting exists, dungeons in the route are not
 --      held back (ns.dungeonRoute) and the character's guides have
---      dungeons) and group quests (behavior.groupQuests: Ask me at each, Do
---      them with a group, Skip them) as option rows;
+--      dungeons), group quests (behavior.groupQuests: Ask me at each, Do
+--      them with a group, Skip them) as option rows, and Group Finder
+--      (groupFinder.enabled, with its child groupFinder.autoReply);
 --   5. route: the polestar.guide front page's route demo (Elwynn Forest,
 --      Northshire Abbey to the Westfall bridge): the chosen style's walk in
 --      the route line's look and colour, redrawn when either changes, the
@@ -1722,6 +1724,11 @@ local function groupQuestsShown()
 	return ns.GetDefault("behavior.groupQuests") ~= nil and E ~= nil and E.GroupQuests ~= nil and #(E.GroupQuests() or {}) > 0
 end
 
+-- Group Finder (Quests/GroupFinder.lua): while the door registered its defaults.
+local function groupFinderShown()
+	return ns.GetDefault("groupFinder.enabled") ~= nil
+end
+
 local function oneOf(path, list, default)
 	local v = ns.Get(path)
 	for _, x in ipairs(list) do if v == x then return v end end
@@ -1773,6 +1780,10 @@ do
 		c.Text = para(c, "note", "textDim", GQ_CARD_W - GQ_INSET * 2, 3)
 		c.Skip = W.Text(c, "label", "textDim")
 		c.Do = W.Text(c, "label", "accent")
+		c.Finder = W.IconButton(c, "icon-group", 20, nil, nil, 11)
+		c.Finder:EnableMouse(false)
+		c.Finder.psPadSkip = true
+		c.Finder:SetPoint("TOPRIGHT", c, "TOPRIGHT", -(GQ_INSET - 4), -(GQ_INSET - 3))
 		s.Card = c
 		s.Caption = W.Text(s, "note", "textMuted")
 		s.Caption:SetWidth(CW - GQ_PAD * 2)
@@ -1796,6 +1807,7 @@ do
 			or answer == "do" and L["In your route: the guide takes you to it. Bring a group."]
 			or L["Left out: the guide keeps to the solo route."])
 		c.Bar:SetShown(answer ~= "skip")
+		c.Finder:SetShown((groupFinderShown() and ns.Get("groupFinder.enabled") and answer ~= "skip") and true or false)
 		c.Skip:SetText(L["Skip it"])
 		c.Do:SetText(L["Do it with a group"])
 		c.Skip:SetShown(answer == "ask")
@@ -1844,7 +1856,7 @@ end
 
 PAGES[#PAGES + 1] = {
 	key = "groups",
-	shown = function() return full and (dungeonsShown() or groupQuestsShown()) end,
+	shown = function() return full and (dungeonsShown() or groupQuestsShown() or groupFinderShown()) end,
 	build = function(P)
 		compactHero(P.Hero, groupsHero())
 		local p = P.Body
@@ -1871,6 +1883,11 @@ PAGES[#PAGES + 1] = {
 					{ value = "skip", name = L["Skip them"], desc = L["Solo: the route leaves them out."] },
 				}
 			end })
+		F.GroupFinder = toggleRow(p, L["Group Finder"], "groupFinder.enabled",
+			L["Find Polestar players on your quests, closest first. Nothing in chat unless you click."])
+		F.GroupFinderReply = toggleRow(p, L["Let others find me"], "groupFinder.autoReply",
+			L["Shares your name, level, class and the shared quests, never your position."],
+			{ depends = "groupFinder.enabled", child = true })
 		p.Keep = keepLine(p)
 	end,
 	layout = function(P, extra)
@@ -1879,7 +1896,7 @@ PAGES[#PAGES + 1] = {
 		P.Hero.Sub:SetText(sub)
 		local heroH = layoutCompactHero(P.Hero)
 		local p = P.Body
-		local dungeons, quests = dungeonsShown(), groupQuestsShown()
+		local dungeons, quests, finder = dungeonsShown(), groupQuestsShown(), groupFinderShown()
 		local y = 0
 		p.Stage:SetShown(quests)
 		if quests then
@@ -1887,7 +1904,13 @@ PAGES[#PAGES + 1] = {
 			y = layGroupStage(p.Stage, min(extra or 0, STAGE_GROW)) + 16
 		end
 		y = layGroup(F.Dungeons, y, dungeons)
-		y = layGroup(F.GroupQuests, dungeons and quests and y + 18 or y, quests) + 14
+		y = layGroup(F.GroupQuests, dungeons and quests and y + 18 or y, quests)
+		if finder then
+			y = layRows({ F.GroupFinder, F.GroupFinderReply }, y > 0 and y + 12 or y)
+		else
+			layRows({ F.GroupFinder, F.GroupFinderReply }, y, function() return false end)
+		end
+		y = y + 14
 		place(p.Keep, 0, y)
 		return heroH, y + p.Keep:GetStringHeight()
 	end,
@@ -3488,7 +3511,7 @@ ns.On("SETTING_CHANGED", function(path)
 		for _, c in ipairs(F.Styles) do paintStyle(c) end
 		redrawRoute(F.RouteMap)
 	end
-	if (path == "behavior.groupQuests" or path == "behavior" or path == "") and F.GroupStage and F.GroupStage:IsShown() then
+	if (path == "behavior.groupQuests" or path == "behavior" or path == "groupFinder.enabled" or path == "groupFinder" or path == "") and F.GroupStage and F.GroupStage:IsShown() then
 		layGroupStage(F.GroupStage, F.GroupStage.psExtra or 0)
 	end
 	for _, g in ipairs(F.Groups) do

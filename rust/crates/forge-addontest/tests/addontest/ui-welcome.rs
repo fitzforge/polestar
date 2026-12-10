@@ -1217,3 +1217,61 @@ fn the_settings_windows_header_has_no_install_button_and_its_search_finds_instal
 	assert_eq!(out["found"], json!({ "install": hit.clone(), "setup": hit.clone(), "wizard": hit.clone(), "first run": hit }));
 	assert_eq!(out["opened"], "1 of 5", "the result opens it, every page");
 }
+
+#[test]
+fn the_groups_page_offers_group_finder_and_let_others_find_me_on_by_default_dims_the_child_when_off_and_updates_the_preview_button() {
+	let out = run(r#"
+		Polestar.RegisterDefaults("groupFinder", { enabled = true, autoReply = true })
+		uistub.groupQuests = { { quest = 101, title = "Hogger" } }
+		Wel.Show("groups")
+		local F = PolestarWelcome
+		local function on(row) return row:IsShown() and row.checked or false end
+		local function padHas(target)
+			for _, w in ipairs(Polestar.Gamepad.Collect(F)) do if w == target then return true end end
+			return false
+		end
+		local start = {
+			finder = on(F.GroupFinder),
+			reply = on(F.GroupFinderReply),
+			replyEnabled = F.GroupFinderReply:IsEnabled(),
+			previewIcon = F.GroupStage.Card.Finder:IsShown(),
+			padFinder = padHas(F.GroupFinder),
+			padReply = padHas(F.GroupFinderReply),
+			padPreviewIcon = padHas(F.GroupStage.Card.Finder),
+		}
+		-- Turn Group Finder off: writes setting at once, disables child, hides preview icon, drops child from gamepad focus.
+		F.GroupFinder:Click()
+		local off = {
+			enabled = Polestar.Get("groupFinder.enabled"),
+			replyEnabled = F.GroupFinderReply:IsEnabled(),
+			previewIcon = F.GroupStage.Card.Finder:IsShown(),
+			padReply = padHas(F.GroupFinderReply),
+		}
+		-- Clicking disabled child does nothing.
+		F.GroupFinderReply:Click()
+		local replyWhileOff = Polestar.Get("groupFinder.autoReply")
+		-- Right-clicking Group Finder resets to default (on), restoring child and preview icon.
+		F.GroupFinder:Click("RightButton")
+		local reset = {
+			enabled = Polestar.Get("groupFinder.enabled"),
+			replyEnabled = F.GroupFinderReply:IsEnabled(),
+			previewIcon = F.GroupStage.Card.Finder:IsShown(),
+		}
+		-- Turning off Let others find me writes groupFinder.autoReply at once.
+		F.GroupFinderReply:Click()
+		local replyOff = Polestar.Get("groupFinder.autoReply")
+		-- Picking Skip them hides the preview icon (no goal row in the route).
+		card(F.GroupQuests, "Skip them"):Click()
+		local skippedIcon = F.GroupStage.Card.Finder:IsShown()
+		emit({ start = start, off = off, replyWhileOff = replyWhileOff, reset = reset, replyOff = replyOff, skippedIcon = skippedIcon })"#);
+	assert_eq!(
+		out["start"],
+		json!({ "finder": true, "reply": true, "replyEnabled": true, "previewIcon": true,
+			"padFinder": true, "padReply": true, "padPreviewIcon": false })
+	);
+	assert_eq!(out["off"], json!({ "enabled": false, "replyEnabled": false, "previewIcon": false, "padReply": false }));
+	assert_eq!(out["replyWhileOff"], true, "disabled child ignores clicks");
+	assert_eq!(out["reset"], json!({ "enabled": true, "replyEnabled": true, "previewIcon": true }));
+	assert_eq!(out["replyOff"], false);
+	assert_eq!(out["skippedIcon"], false);
+}

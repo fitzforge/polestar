@@ -1,7 +1,7 @@
 -- Polestar Group Finder: the module's own namespace over Polestar's.
 --
 -- This folder loads on demand (Data.Pack): at login while the finder is on
--- (groupFinder.enabled, off by default), or the first time the player turns
+-- (groupFinder.enabled, on by default), or the first time the player turns
 -- it on or opens its panel. Polestar's door (Polestar/Quests/GroupFinder.lua)
 -- holds its settings, its key bindings' and command's entry points and the
 -- guide menu's row; docs/ARCHITECTURE.md, "Group Finder", is the contract.

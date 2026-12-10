@@ -15,14 +15,21 @@
 local g = { channels = { General = 1 }, invited = {}, left = 0 }
 stub.groupfinder = g
 
+local MAX_CHANNELS = 10
 local function nextId()
-	local n = 0
-	for _, id in pairs(g.channels) do if id > n then n = id end end
-	return n + 1
+	local used = {}
+	for _, id in pairs(g.channels) do used[id] = true end
+	for i = 1, MAX_CHANNELS do
+		if not used[i] then return i end
+	end
+	return nil
 end
 
 function JoinTemporaryChannel(name)
-	if not g.channels[name] then g.channels[name] = nextId() end
+	if not g.channels[name] then
+		local id = nextId()
+		if id then g.channels[name] = id end
+	end
 end
 JoinChannelByName = JoinTemporaryChannel
 function LeaveChannelByName(name) g.channels[name] = nil end
