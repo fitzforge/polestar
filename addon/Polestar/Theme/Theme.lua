@@ -179,16 +179,16 @@ do
 	end
 end
 SKIN_PALETTES.forever = gamePalette({
-	bg = hex("211F1D", 0.95), bgBottom = hex("161514", 0.95), panel = hex("1B1A18", 0.94), menuBg = hex("181615"),
-	sidebar = hex("000000", 0.28),
-	textDim = hex("D4C7B2"), tabRest = hex("B8A14F"), icon = hex("FFD100"), iconHover = hex("FFF2B2"),
-	-- GameFontNormal gold for headers, labels, navigation rows and card titles.
-	rowLabel = hex("FFD100"), navRest = hex("FFD100"), cardTitle = hex("FFD100"), personName = hex("FFD100"),
-	separator = hex("9A7A34", 0.45), divider = hex("9A7A34", 0.45), accentLine = hex("C8A048", 0.65),
-	border = hex("6B5420"), windowEdge = hex("6B5420"), hover = hex("FFD100", 0.1), selected = hex("FFD100", 0.14),
-	-- A mechanic's violet and the experimental chip's orchid, kept bright to
-	-- read cleanly over terrain as well as on dark panels.
+	bg = hex("000000", 0.96), bgBottom = hex("000000", 0.96), sidebar = hex("000000", 0.25),
+	textDim = hex("AE9D81"), tabRest = hex("FFD100"), icon = hex("CEB282"), iconHover = hex("F2D199"),
+	-- The Settings panel's labels and its list's rows: GameFontNormal, gold.
+	rowLabel = hex("FFD100"), navRest = hex("FFD100"), cardTitle = hex("FFD100"),
+	separator = hex("AE9D81", 0.35), divider = hex("AE9D81", 0.35), accentLine = hex("AE9D81", 0.5),
+	border = hex("5C4A30"), windowEdge = hex("5C4A30"), hover = hex("FFD100", 0.1), selected = hex("FFD100", 0.14),
+	-- A mechanic's violet (an escort's line) a step lighter, to read on the
+	-- lit goal's gold card as well as on black.
 	dungeon = hex("BBA6FF"),
+	-- The experimental chip's orchid, lighter for the same reason.
 	experimental = hex("DCA6FF"),
 })
 -- Blizzard Style: the damage meter's greys. Its parts are parted by 1px
