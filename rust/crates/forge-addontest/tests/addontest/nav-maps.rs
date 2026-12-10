@@ -800,7 +800,7 @@ local most = 0
 for _ = 1, 30 do local cpu = job.cpu frame() most = math.max(most, job.cpu - cpu) end
 local done = job.done == true
 Path.Cancel(job)
-emit({{ most = most, done = done, budget = Path.budget, rushBudget = Path.rushBudget, slowScale = Path.slowScale, sliceMax = Path.sliceMax }})"#,
+emit({{ most = most, done = done, budget = Path.budget, rushBudget = Path.rushBudget, lowFpsBudget = Path.lowFpsBudget, lowFpsRushBudget = Path.lowFpsRushBudget, sliceMax = Path.sliceMax }})"#,
 			fight = if fight { "stub.fire(\"PLAYER_REGEN_ENABLED\")" } else { "" },
 			rush = if rush { "Path.Rush(true)" } else { "" },
 		),
@@ -809,9 +809,9 @@ emit({{ most = most, done = done, budget = Path.budget, rushBudget = Path.rushBu
 	)
 }
 
-// Fitz, 0.4.2.1 ("it takes forever for the arrow to find a path"): the client runs at 30 fps in the background, and a
-// frame's budget was the same 3 ms at any rate, so a walk took twice the time there. Below 60 fps a frame takes the
-// same share of its time (6 ms at 30 fps, at most Path.slowScale times the budget); at 60 fps and up, Path.budget.
+// Below 60 fps, when the game's own frame already exceeds the display period, foreground slices are capped to
+// Path.lowFpsBudget (2.5 ms) rather than scaled up, so slow frames are never stretched into a visible hitch; at 60 fps
+// and up, Path.budget (3 ms).
 #[test]
 fn below_60_fps_a_frame_searches_the_same_share_of_its_time_so_a_walk_takes_as_long_at_30_fps() {
 	let at60 = slice_budget(60, false, false);
@@ -822,13 +822,14 @@ fn below_60_fps_a_frame_searches_the_same_share_of_its_time_so_a_walk_takes_as_l
 	assert_eq!(at60["done"], false, "the walk outlasts the frames measured: {at60}");
 	assert!(ms(&at60) >= 2.5 && ms(&at60) <= 3.5, "60 fps: Path.budget a frame: {at60}");
 	assert!(ms(&at144) >= 2.5 && ms(&at144) <= 3.5, "144 fps: Path.budget a frame, never less: {at144}");
-	assert!(ms(&at30) >= 5.5 && ms(&at30) <= 6.5, "30 fps: twice the budget, the same path work a second: {at30}");
-	assert!(ms(&at10) <= 6.5, "10 fps: at most Path.slowScale times the budget: {at10}");
-	assert_eq!(at30["slowScale"], 2, "{at30}");
+	assert!(ms(&at30) >= 2.0 && ms(&at30) <= 3.0, "30 fps: capped at Path.lowFpsBudget: {at30}");
+	assert!(ms(&at10) <= 3.0, "10 fps: never past Path.lowFpsBudget: {at10}");
+	assert_eq!(at30["lowFpsBudget"], 2.5, "{at30}");
 }
 
 // The kill that completes a step is the step change the player waits on: a new goal's rush (Path.Rush, Nav/Walk.lua
-// on any new target, spot or leg) comes before the calm after the fight (0.4.2: 1 ms a frame for that second).
+// on any new target, spot or leg) comes before the calm after the fight (0.4.2: 1 ms a frame for that second), while
+// staying within Path.rushBudget (4 ms) at 60 fps and Path.lowFpsRushBudget (3 ms) on slow frames.
 #[test]
 fn a_new_goals_rush_comes_before_the_calm_after_a_fight() {
 	let ms = |v: &Value| v["most"].as_f64().unwrap();
@@ -837,11 +838,12 @@ fn a_new_goals_rush_comes_before_the_calm_after_a_fight() {
 	let both = slice_budget(60, true, true);
 	let both30 = slice_budget(30, true, true);
 	assert!(ms(&calm) <= 1.5, "a fight just over, no new goal: Path.calmBudget: {calm}");
-	assert!(ms(&rush) >= 5.5 && ms(&rush) <= 6.5, "a new goal: Path.rushBudget: {rush}");
-	assert!(ms(&both) >= 5.5 && ms(&both) <= 6.5, "a new goal just after a fight: still Path.rushBudget: {both}");
-	assert!(ms(&both30) >= 5.5 && ms(&both30) <= 6.5, "the same at 30 fps, never past Path.sliceMax: {both30}");
-	assert_eq!(rush["rushBudget"], 6, "{rush}");
-	assert_eq!(both30["sliceMax"], 6, "{both30}");
+	assert!(ms(&rush) >= 3.5 && ms(&rush) <= 4.5, "a new goal: Path.rushBudget: {rush}");
+	assert!(ms(&both) >= 3.5 && ms(&both) <= 4.5, "a new goal just after a fight: still Path.rushBudget: {both}");
+	assert!(ms(&both30) >= 2.5 && ms(&both30) <= 3.5, "the same at 30 fps, capped at Path.lowFpsRushBudget: {both30}");
+	assert_eq!(rush["rushBudget"], 4, "{rush}");
+	assert_eq!(both30["sliceMax"], 4, "{both30}");
+	assert_eq!(both30["lowFpsRushBudget"], 3, "{both30}");
 }
 
 // The router on a machine whose own frame leaves little room (#3640, Fitz's 0.4.2.2 report: 15.67 ms game frames, a
@@ -934,13 +936,13 @@ fn a_new_goals_rush_on_a_loaded_machine_takes_one_bigger_slice_in_four_for_two_s
 			} else {
 				late += 1
 			}
-			assert!(slices[i] <= 4.5 + 0.3, "a burst stays within Path.burstBudget: frame {i} {} ms", slices[i]);
+			assert!(slices[i] <= 3.5 + 0.3, "a burst stays within Path.burstBudget: frame {i} {} ms", slices[i]);
 		}
 	}
 	eprintln!("rush, 15 ms game frames: {bursts} bursts in the first 2 s, {late} frames past the period after");
 	assert!((25..=40).contains(&bursts), "about one frame in four for two seconds: {bursts}");
 	assert_eq!(late, 0, "after the rush, the period holds");
-	assert_eq!(got["burst"], 4.5, "{got}");
+	assert_eq!(got["burst"], 3.5, "{got}");
 	assert_eq!(got["every"], 4, "{got}");
 }
 
