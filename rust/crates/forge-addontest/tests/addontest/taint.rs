@@ -205,8 +205,11 @@ fn addon_lua() -> Vec<(String, String)> {
 /// A game frame named by its global (`UIParent`, `GameTooltip`, `WorldMapFrame`...): a capitalised name that is not
 /// Polestar's and not a local or parameter of the file.
 fn game_frame_writes(file: &str, text: &str) -> Vec<String> {
-	let locals: std::collections::HashSet<&str> =
-		regex::Regex::new(r"\blocal\s+(?:function\s+)?([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)").unwrap().captures_iter(text).flat_map(|c| c.get(1).unwrap().as_str().split(',').map(str::trim).collect::<Vec<_>>()).collect();
+	let locals: std::collections::HashSet<&str> = regex::Regex::new(r"\blocal\s+(?:function\s+)?([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)")
+		.unwrap()
+		.captures_iter(text)
+		.flat_map(|c| c.get(1).unwrap().as_str().split(',').map(str::trim).collect::<Vec<_>>())
+		.collect();
 	let script = regex::Regex::new(r"(?m)^(?:[^-\n]*?[^.:\w\n-])?(?:_G\.)?([A-Z]\w*)\s*:\s*SetScript\s*\(").unwrap();
 	let field = regex::Regex::new(r"(?m)^[ \t]*(?:_G\.)?([A-Z]\w*(?:Frame|Tooltip|Parent|Minimap|Bar|Button)\w*)\.([A-Za-z_]\w*)\s*=[^=]").unwrap();
 	let mut out = Vec::new();
