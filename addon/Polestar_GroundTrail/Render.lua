@@ -74,11 +74,10 @@ local function sprite(owner, i)
 end
 
 -- x, y: offsets from the owner's anchor point; size in the owner's units.
--- flat lays the halo on the ground (2:1 oval); airborne sparkles use a rounder, softer
--- 3D aura (`flat == false`) with subtle warm-white sparkle crests (`crest` 0..1) and
--- gentle per-mote tint shimmer (`hueShift` -1..1). `mote` softens the star spikes for
--- delicate drifting fairy dust while keeping hero glints crisp.
-local function place(owner, i, point, x, y, size, alpha, rotation, flat, crest, hueShift, mote)
+-- haloAspect compresses the halo vertically by sin(camera pitch) (0.38..0.95) so ground-hugging
+-- glows lie flat on the road at every viewing angle. `crest` (0..1) shifts bright glints toward
+-- starlight; `hueShift` (-1..1) adds subtle tint shimmer; `mote` softens delicate ground dust.
+local function place(owner, i, point, x, y, size, alpha, rotation, haloAspect, crest, hueShift, mote)
 	local star, halo = sprite(owner, i)
 	local r, g, b = rgb[1], rgb[2], rgb[3]
 	if hueShift and hueShift ~= 0 then
@@ -114,7 +113,8 @@ local function place(owner, i, point, x, y, size, alpha, rotation, flat, crest, 
 		halo:ClearAllPoints()
 		halo:SetPoint("CENTER", owner, point, x, y)
 		local hw = size * (mote and 2.1 or 2.3)
-		local hh = flat and (size * 1.1) or (size * (mote and 2.0 or 1.9))
+		local aspect = type(haloAspect) == "number" and haloAspect or (haloAspect and 0.48 or 0.85)
+		local hh = hw * aspect
 		halo:SetSize(hw, hh)
 		halo:SetVertexColor(r, g, b)
 		halo:SetAlpha(h > 1 and 1 or h)
@@ -815,7 +815,7 @@ end
 -- stands that much lower against them, by the flight's reckoning; what it
 -- shows beyond that in the air is taken for the flight's error, and neither
 -- the height learnt nor a held pitch is changed by it.
-local function fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, height, baseZ, up)
+local function fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, height, baseZ, up, dt)
 	if not ax then return nil end
 	-- A place near by whose marker shows in the lower half of the screen lies beside the character or
 	-- between it and the camera, and the same spot on the screen is also where a camera lying on the
@@ -838,7 +838,7 @@ local function fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, heigh
 	-- Nor is a pin read whose place in the world is not known at all.
 	if gc ~= c then return nil, "the pin's place in the world is not known" end
 	if camState.gx ~= gx or camState.gy ~= gy then
-		camState.gx, camState.gy, camState.lift, camState.pinAt, camState.guess = gx, gy, 0, clock, nil
+		camState.gx, camState.gy, camState.lift, camState.liftVel, camState.pinAt, camState.guess, camState.spikePitch = gx, gy, 0, 0, clock, nil, nil
 	end
 	local rx, ry = gx - px, gy - py
 	-- A pin that has just moved: the game's marker may show where the last
@@ -852,16 +852,53 @@ local function fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, heigh
 	end
 	local d2 = math.sqrt(rx * rx + ry * ry)
 	local rise = path and pinRise(path, gx, gy, baseZ) or 0
-	local yaw0 = camState.yaw or ownFacing() or 0
+	local facing = ownFacing()
+	local yaw0 = camState.yaw or facing or 0
 	local moving = cameraMoving(zoom)
+	local hadLock = camState.locked and not camState.stale and camState.yaw ~= nil
+		and camState.seenAt ~= nil and (clock - camState.seenAt) < 0.25
+	local turning = facing and camState.lastFacing
+		and math.abs((facing - camState.lastFacing + math.pi) % (2 * math.pi) - math.pi) > 0.005 or false
 	local expect = rise + camState.lift - up
 	local sol
 	if camState.locked and not camState.stale and not moving and travelling() then
 		sol = solveHeld(rx, ry, ax, ay, zoom, focal, width, height, yaw0, expect)
 		if sol and air.since then
 			sol.dz = expect
+			camState.liftVel = 0
 		elseif sol and math.abs(sol.dz - rise) <= math.max(LIFT_MAX, d2 * 0.5) then
-			camState.lift = sol.dz - rise
+			local rawLift = sol.dz - rise
+			if hadLock and dt and dt > 0 and dt < 0.25 then
+				-- Critically damped alpha-beta filter: crushes +/-1 px marker quantization jitter
+				-- on camState.lift while tracking genuine hill climbs with near-zero ramp lag.
+				local vel = camState.liftVel or 0
+				local pred = camState.lift + vel * dt
+				local err = rawLift - pred
+				local a = 1 - math.exp(-dt / 0.11)
+				if math.abs(err) > 0.35 then
+					local boost = (math.abs(err) - 0.35) / 0.35
+					if boost > 1 then boost = 1 end
+					a = a + boost * (0.95 - a)
+				end
+				camState.lift = pred + a * err
+				local beta = a * a / (2 - a)
+				vel = vel + (beta / dt) * err
+				if vel > 25 then vel = 25 elseif vel < -25 then vel = -25 end
+				camState.liftVel = vel
+				sol.dz = rise + camState.lift
+			else
+				camState.lift, camState.liftVel = rawLift, 0
+			end
+			-- Gently damp tiny yaw quantization jitter while walking straight; snap on any turn.
+			if hadLock and not turning and dt and dt > 0 and dt < 0.25 then
+				local dYaw = (sol.yaw - camState.yaw + math.pi) % (2 * math.pi) - math.pi
+				local ady = math.abs(dYaw)
+				if ady <= 0.025 then
+					local tauY = ady <= 0.004 and 0.13 or 0.09
+					sol.yaw = camState.yaw + dYaw * (1 - math.exp(-dt / tauY))
+				end
+			end
+			camState.spikePitch = nil
 		else
 			-- No believable height explains the marker at this pitch: the camera
 			-- moved. The height learnt before it did still stands.
@@ -896,12 +933,56 @@ local function fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, heigh
 		-- the marker reads a view turned up at the sky. A pin whose height is known is gone by whatever it
 		-- reads: there a look up at the sky is measured, not guessed.
 		if sol.pitch < pinned.flat and camState.guess then return nil, UNPLACED end
-		if measured then camState.lift = sol.dz - rise + up end
+		local calm = hadLock and not moving and not adrift and dt and dt > 0 and dt < 0.25
+		if calm then
+			-- Adaptive micro-stabilizer: damps marker quantization jitter when the camera is untouched
+			-- and rejects single-frame outlier blips, while snapping immediately on drags or real turns.
+			local dPitch = sol.pitch - camState.pitch
+			local adp = math.abs(dPitch)
+			if adp <= 0.012 then
+				camState.spikePitch = nil
+				local tauP = adp <= 0.004 and 0.14 or (0.14 - (adp - 0.004) / 0.008 * 0.05)
+				sol.pitch = camState.pitch + dPitch * (1 - math.exp(-dt / tauP))
+			elseif adp <= 0.035 then
+				if camState.spikePitch and clock - (camState.spikeAt or -math.huge) < 0.25
+					and math.abs(sol.pitch - camState.spikePitch) <= 0.012 then
+					camState.spikePitch = nil
+					sol.pitch = camState.pitch + dPitch * (1 - math.exp(-dt / 0.06))
+				else
+					camState.spikePitch, camState.spikeAt = sol.pitch, clock
+					sol.pitch = camState.pitch
+				end
+			else
+				camState.spikePitch = nil
+			end
+			if not turning then
+				local dYaw = (sol.yaw - camState.yaw + math.pi) % (2 * math.pi) - math.pi
+				local ady = math.abs(dYaw)
+				if ady <= 0.025 then
+					local tauY = ady <= 0.004 and 0.13 or 0.09
+					sol.yaw = camState.yaw + dYaw * (1 - math.exp(-dt / tauY))
+				end
+			end
+		else
+			camState.spikePitch = nil
+		end
+		if measured then
+			local newLift = sol.dz - rise + up
+			if calm and math.abs(newLift - camState.lift) <= 1.5 then
+				camState.lift = camState.lift + (newLift - camState.lift) * (1 - math.exp(-dt / 0.12))
+			else
+				camState.lift = newLift
+			end
+			camState.liftVel = 0
+		elseif moving then
+			camState.liftVel = 0
+		end
 		-- A side taken with nothing to go by but the ordinary view, the two readings far apart: the tilt is
 		-- one of two, and is not called exact while this place is the marker's.
 		if adrift and apart and apart > 3 * WOBBLE then camState.guess = true end
 		camState.pitch, camState.pitchAt, camState.locked, camState.stale = sol.pitch, clock, true, false
 	end
+	camState.lastFacing = facing
 	camState.adrift = false
 	camState.lost, camState.lostAt, camState.reckoned, camState.d2, camState.d3 = false, nil, false, d2, d3
 	-- Exact, but for a pin whose side is a guess.
@@ -1060,7 +1141,7 @@ end
 
 -- No input was observed while painting was paused; restart only the timers.
 local function pauseCameraTracking()
-	leftSince, lastTick, camState.moving, camState.behind, camState.clientLooking = nil, nil, 0, false, nil
+	leftSince, lastTick, camState.moving, camState.behind, camState.clientLooking, camState.spikePitch, camState.liftVel, camState.lastFacing = nil, nil, 0, false, nil, nil, 0, nil
 	-- A drag that went by unpainted is not reckoned later; what the mouse was
 	-- found to do per unit stays.
 	if mouse.dragged or mouse.pad.dragged then camState.stale, camState.exact, camState.adrift = true, false, true end
@@ -1630,6 +1711,7 @@ local function drawFades(cam, px, py, feet, up, lift, width, height, zoom, used)
 	if #fades == 0 then return used end
 	local near, size = NEAR_DEPTH, style.size * 1.6
 	local budget = NS.db.maxSparkles
+	local fadeAspect = camState.haloAspect or 0.48
 	for layer = 1, #fades do
 		local f = fades[layer]
 		local out = 1 - eased((clock - f.at) / FADE)
@@ -1650,7 +1732,7 @@ local function drawFades(cam, px, py, feet, up, lift, width, height, zoom, used)
 						if s >= 2.5 then
 							used, budget = used + 1, budget - 1
 							local dim = ds * (zoom > 2 and zoom + 3 or 5) / near
-							place(gr, used, "BOTTOMLEFT", sx, sy, s, alpha * (0.45 + 0.55 * (dim < 1 and dim or 1)), rotation, q.flat, q.crest, q.hue, q.mote)
+							place(gr, used, "BOTTOMLEFT", sx, sy, s, alpha * (0.45 + 0.55 * (dim < 1 and dim or 1)), rotation, q.aspect or fadeAspect, q.crest, q.hue, q.mote)
 						end
 					end
 				end
@@ -1713,7 +1795,7 @@ local function emitOne(wx, wy, k, nx, ny, fade)
 	local extraFloat = db.groundWidth * 2.8 * (1 - u * 0.85)
 	local extra = math.ceil(extraFloat)
 	local tx, ty = ny, -nx
-	local buoyancy, maxFloat, animated = camState.buoyancy, camState.maxFloat, camState.animated
+	local buoyancy, maxFloat, animated, playful, haloAspect = camState.buoyancy, camState.maxFloat, camState.animated, camState.playful or 0, camState.haloAspect or 0.48
 	for j = 0, extra do
 		local slotFade = j == 0 and 1 or math.min(1, extraFloat - (j - 1))
 		if slotFade > 0.02 then
@@ -1736,8 +1818,9 @@ local function emitOne(wx, wy, k, nx, ny, fade)
 						lat = lat + sway * buoyancy
 					end
 				else
-					-- Floating magical dust & mini glints: two natural layers (soft rising
-					-- micro-dust motes and crisp tiny sparkles) shimmering off the core.
+					-- Low ground-hugging shimmer & mini glints: hug the dirt/road (~0.02-0.22 yd)
+					-- instead of floating chest/head high; lively low-subtlety looks (Fairy) lift
+					-- gently higher while still keeping the trail grounded.
 					hue = h8 * 2 - 1
 					crest = scale > 0.95 and (scale - 0.95) / 0.25 or 0
 					if crest > 1 then crest = 1 end
@@ -1747,13 +1830,14 @@ local function emitOne(wx, wy, k, nx, ny, fade)
 					alpha = alpha * lifeFade
 					local swirl = animated and math.sin(clock * (0.85 + 0.6 * h8) + h6 * 6.2832) * 0.22 or 0
 					local spread = (h5 * 2 - 1) * width2 + swirl * buoyancy
-					-- Rising motes drift slightly outward as they ascend.
-					lat = spread * (1 + 0.25 * life * buoyancy)
-					fwd = (h6 - 0.5) * spacing + (animated and (life - 0.5) * 0.35 * buoyancy or 0)
+					lat = spread * (1 + 0.15 * life * buoyancy)
+					fwd = (h6 - 0.5) * spacing + (animated and (life - 0.5) * 0.25 * buoyancy or 0)
 					mul = mote and (0.38 + 0.30 * h7) or (0.52 + 0.34 * h7)
 					scale = scale * mul
 					if buoyancy > 0.01 then
-						floatZ = (0.14 + (0.32 + 0.64 * h8) * life) * buoyancy
+						local arc = animated and math.sin(life * math.pi) or (0.35 + 0.65 * h5)
+						local ceiling = 0.12 + 0.08 * h8 + 0.10 * playful
+						floatZ = (0.02 + ceiling * arc) * buoyancy
 					end
 				end
 				if floatZ > maxFloat then floatZ = maxFloat end
@@ -1777,8 +1861,14 @@ local function emitOne(wx, wy, k, nx, ny, fade)
 							-- Soft dissolve near the sprite ceiling instead of hard mid-air clipping.
 							local capFade = (limit > 16 and used > limit - 12) and ((limit - used + 1) / 12) or 1
 							local finalAlpha = alpha * (0.45 + 0.55 * (dim < 1 and dim or 1)) * reveal * capFade
-							local flatHalo = buoyancy < 0.1
-							place(gr, used, "BOTTOMLEFT", sx, sy, s, finalAlpha, rotation, flatHalo, crest, hue, mote)
+							-- Pitch-foreshortened ground oval; gently rounder only for taller playful crests.
+							local aspect = haloAspect
+							if floatZ > 0.24 then
+								local r = (floatZ - 0.24) * 3
+								if r > 1 then r = 1 end
+								aspect = aspect + (0.85 - aspect) * r
+							end
+							place(gr, used, "BOTTOMLEFT", sx, sy, s, finalAlpha, rotation, aspect, crest, hue, mote)
 							kept = kept + 1
 							local q = rec[kept]
 							if not q then
@@ -1786,7 +1876,7 @@ local function emitOne(wx, wy, k, nx, ny, fade)
 								rec[kept] = q
 							end
 							q.x, q.y, q.id, q.fade, q.mul = ox + px, oy + py, id, fade * slotFade * reveal * capFade, mul
-							q.flat, q.crest, q.hue, q.mote, q.floatZ = flatHalo, crest, hue, mote, floatZ
+							q.flat, q.aspect, q.crest, q.hue, q.mote, q.floatZ = true, aspect, crest, hue, mote, floatZ
 							if pz then q.z, q.rel = pz, nil else q.z, q.rel = nil, hz + up end
 							if used >= limit then e.used, e.kept = used, kept return false end
 						end
@@ -1886,11 +1976,15 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 		heights.floorSource, heights.floor = "walking-map estimate", baseZ
 		shownOf, shownFloor = nil, nil
 	elseif heights.path then
-		baseZ = call(walk and walk.Floor, c, px, py)
-		if type(baseZ) ~= "number" or baseZ ~= baseZ or math.abs(baseZ) == math.huge then baseZ = nil end
-		heights.floorSource = baseZ and "observed-walk-floor" or "baked-strip estimate"
-		baseZ = baseZ or profileAt(along)
+		local rawFloor = call(walk and walk.Floor, c, px, py)
+		if type(rawFloor) ~= "number" or rawFloor ~= rawFloor or math.abs(rawFloor) == math.huge then rawFloor = nil end
+		heights.floorSource = rawFloor and "observed-walk-floor" or "baked-strip estimate"
+		baseZ = rawFloor or profileAt(along)
 		heights.floor = baseZ -- observation/estimate retained for LOS and diagnostics
+		if rawFloor and Terrain and Terrain.HeightBilinear then
+			local bz, cz = Terrain.HeightBilinear(px, py, rawFloor, nil, true)
+			if bz and cz and math.abs(rawFloor - cz) <= 4.05 then baseZ = rawFloor + (bz - cz) end
+		end
 		shownFloor = shownOf == path and shownFloor
 			and shownFloor + (baseZ - shownFloor) * (1 - math.exp(-dt / HEIGHT_EASE)) or baseZ
 		shownOf, baseZ = path, shownFloor
@@ -1926,7 +2020,7 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 	Trail.pivotInPlace = smartPivot == "1" or smartPivot == 1 or smartPivot == true
 	-- Whether the walking maps may be read this paint (the sight test's gate, and the one a marker's place is looked up by).
 	camState.reads = Terrain and heights.path and baseZ and readsAllowed(path, dist, along) or false
-	local yaw, pitch, dz, d2, miss = fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, height, baseZ, up)
+	local yaw, pitch, dz, d2, miss = fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, height, baseZ, up, dt)
 	local fromWhy = pitch
 	local measured = yaw ~= nil
 	local mouseDy, dragged, blind = takeMouse()
@@ -1991,6 +2085,8 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 	-- One camera table, filled again each paint (until then it is the last paint's: fromMarker reads it).
 	local cam = Trail.Camera(yaw, pitch, zoom, focal, width, height, Trail.PivotHeight(), camState.cam)
 	camState.cam = cam
+	local sp = math.sin(pitch > 0 and pitch or 0)
+	camState.haloAspect = sp < 0.38 and 0.38 or (sp > 0.95 and 0.95 or sp)
 	-- A raised trail is never drawn above the camera's own height: from a
 	-- camera low on the ground it would hang in a view turned up at the sky.
 	local lift = db.groundLift
@@ -2064,6 +2160,7 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 		camState.buoyancy = b
 		camState.maxFloat = math.max(0, cam.z - 0.05 - lift)
 		camState.animated = (style.flow or 0) > 0 and not (P and P.Get and call(P.Get, "ui.reduceMotion") == true)
+		camState.playful = math.max(0, (0.35 - (db.subtlety or 0.35)) / 0.35)
 	end
 	-- A sparkle is numbered by its yards along the route. A sampled strip begins part-way along it (its
 	-- origin) and begins somewhere else each time it is sampled again: counted from there, every sparkle
