@@ -1275,6 +1275,7 @@ end
 local dragging -- the move under way: { frame, handle, opts, x0, y0 (the pointer, physical px), left, top, moved }
 local dragDriver = CreateFrame("Frame")
 dragDriver:Hide()
+local DRAG_SLOP = 4
 
 local function dragTo(d)
 	local f = d.frame
@@ -1282,7 +1283,9 @@ local function dragTo(d)
 	if not s or s <= 0 then return end
 	local cx, cy = GetCursorPosition()
 	local dx, dy = (cx - d.x0) / s, (cy - d.y0) / s
-	if not d.moved and dx == 0 and dy == 0 then return end
+	-- A press that wanders under DRAG_SLOP physical pixels is a click, not a move: a hand's jitter put the heads-up
+	-- card on its own spot ("free") and moved the guide window a pixel.
+	if not d.moved and (cx - d.x0) ^ 2 + (cy - d.y0) ^ 2 < DRAG_SLOP * DRAG_SLOP then return end
 	if not d.moved then
 		d.moved = true
 		d.handle.psDragMoved = true

@@ -101,6 +101,21 @@ return {
 				local p = rawget(firstRow(), "psPill")
 				return { F.psBare or false, p and p.rim.top:IsShown() or false }
 			end },
+		-- Super compact's order: another tab's step 10 yd off (given, then put back) over the goal, or under it.
+		["ui.minimalOrder"] = { value = "notice,goal,here,journey,otherTab", with = { ["ui.minimal"] = true },
+			probe = function()
+				local E, C, OT = Polestar.Engine, Polestar.Compat, Polestar.UI.OtherTabCard
+				local places, here, world = E.OtherTabPlaces, C.GetPlayerWorldPosition, C.MapToWorld
+				E.OtherTabPlaces = function() return { { index = 2, guideId = "Effects/other", title = "Other", step = 1, stepNumber = 1, map = 1, x = 10, y = 0 } } end
+				C.GetPlayerWorldPosition = function() return 1, 0, 0 end
+				C.MapToWorld = function(_, x, y) return 1, x, y end
+				OT.Check(); GF.Layout()
+				local OF = OT.Frame()
+				local over = OF and OF:IsShown() and select(5, OF:GetPoint(1)) > select(5, P.card:GetPoint(1)) or false
+				E.OtherTabPlaces, C.GetPlayerWorldPosition, C.MapToWorld = places, here, world
+				OT.Check(); GF.Layout()
+				return over
+			end },
 		-- A party line with no wait (the party stubbed): the compact window keeps it only with the switch on.
 		["ui.compactParty"] = { with = { ["ui.compact"] = true },
 			prepare = function()

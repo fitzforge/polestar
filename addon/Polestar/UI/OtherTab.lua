@@ -213,8 +213,9 @@ end
 function O.Layout(width, y)
 	if not (F and near and F:IsShown()) then return 0 end
 	-- Its own look until a layout takes it again (guidePlace "otherTab"),
-	-- which may give its strings other faces.
-	F.psPlain = nil
+	-- which may give its strings other faces; plain text in super compact, as the window's other lines are.
+	local G = GF()
+	F.psPlain = G and G.Minimal and G.Minimal() or nil
 	Theme.Font(F.Head, "caption")
 	Theme.Font(F.Title, "label")
 	-- Again on each layout: a look's repaint gives the strings back their

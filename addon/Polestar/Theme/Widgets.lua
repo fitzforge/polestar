@@ -5703,7 +5703,9 @@ end })
 -- text: a line the player types, on a whole row ({ kind = "text", key, label, help, tip = fn(text) -> lines? }:
 -- saved on Enter or when the box loses focus; tip adds lines under the help in the box's tooltip, read again as
 -- the player types, the group finder's messages' preview).
-local CONTROL_KINDS = { toggle = true, slider = true, dropdown = true, color = true, button = true, binding = true, cards = true, font = true, text = true }
+-- order: the parts of a list top to bottom, a comma list in the setting, dragged or moved by arrows
+-- ({ kind = "order", key, label, help, items = { { value, text, tip? }, ... } in the default order; W.Order).
+local CONTROL_KINDS = { toggle = true, slider = true, dropdown = true, color = true, button = true, binding = true, cards = true, font = true, text = true, order = true }
 
 -- spec = { page, key, icon, order, tab, section, toggle, controls = { { kind, key, label, help, search, ... } } }
 -- page is the title as shown, key (optional) the page's stable key; a
@@ -5729,6 +5731,9 @@ local function checkControl(page, i, c, what)
 	end
 	if c.kind == "button" and type(c.onClick) ~= "function" then
 		return ("RegisterOptions(%s): button %d needs onClick"):format(page, i)
+	end
+	if c.kind == "order" and (type(c.items) ~= "table" or #c.items == 0) then
+		return ("RegisterOptions(%s): order %d needs items"):format(page, i)
 	end
 	if c.extras ~= nil then
 		if type(c.extras) ~= "table" then return ("RegisterOptions(%s): %s %d: extras must be a list"):format(page, what, i) end

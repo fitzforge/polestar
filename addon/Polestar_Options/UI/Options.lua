@@ -1156,6 +1156,8 @@ local function makeControl(parent, c)
 	elseif c.kind == "cards" then
 		local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
 		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+	elseif c.kind == "order" then
+		w = W.Order(parent, labelOf(c), c.key, c.items, c.help)
 	elseif c.kind == "text" then
 		w = W.TextRow(parent, labelOf(c), c.key, c.help, { get = c.get, set = c.set, tip = c.tip })
 	elseif c.kind == "color" then

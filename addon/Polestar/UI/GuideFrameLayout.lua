@@ -9,6 +9,22 @@ ns.UI.GuideFrame.Part(function(GF)
 	local upcomingOpen, upRows, alongRows, tabButtons, bannerNotice = GF.UpcomingOpen, GF.upRows, GF.alongRows, GF.tabs, GF.BannerNotice
 	local barsBottom = GF.BarsBottom
 
+	-- Super compact's parts top to bottom (ui.minimalOrder, a comma list of MINI_PARTS): an unknown or repeated name
+	-- left out, a missing one after the rest in MINI_PARTS's order (the default's).
+	local MINI_PARTS = { "otherTab", "notice", "goal", "here", "journey" }
+	local MINI_KNOWN = {}
+	for _, k in ipairs(MINI_PARTS) do MINI_KNOWN[k] = true end
+	function GF.MiniOrder()
+		local out, seen = {}, {}
+		for k in tostring(ns.Get("ui.minimalOrder") or ""):gmatch("[^,%s]+") do
+			if MINI_KNOWN[k] and not seen[k] then seen[k] = true; out[#out + 1] = k end
+		end
+		for _, k in ipairs(MINI_PARTS) do
+			if not seen[k] then out[#out + 1] = k end
+		end
+		return out
+	end
+
 	-- The window's parts and sizes, handed over by the core (GF.Bind).
 	local F, strip, nav, body, card, person, after, along, upnext, empty
 	local band, banner, foot, goals
@@ -103,7 +119,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
 	local TIP_IN = 16
-	local function layoutCard(width)
+	local function layoutCard(width, otherOut)
 		local tipOpen = GF.TipOpen()
 		local y = 0
 		local cw = width - PAD * 2
@@ -117,8 +133,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			if y > 0 and f and claimed("classCard", f, width, y) then y = 0 end
 		end
 		-- Another tab's step close by (UI/OtherTab.lua), over the class card,
-		-- under the alerts.
-		local OT = GF.live and UI.OtherTabCard or nil
+		-- under the alerts; super compact stacks it in the player's order instead (otherOut, GF.Layout).
+		local OT = GF.live and not otherOut and UI.OtherTabCard or nil
 		if OT then
 			local oh = OT.Layout(width, 0)
 			-- A skin may place the card itself (guidePlace "otherTab").
@@ -885,12 +901,42 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not banner:IsShown() then return at end
 			return place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
 		end
-		-- Super compact on a step: the goal leads, the notice right over it; While you're here and the journey are
-		-- plain text under it, or over the notice while the window grows upward (ui.growUp), so the goal keeps the
-		-- edge that stays put.
+		-- Super compact on a step: the parts around the goal in the player's order (ui.minimalOrder, GF.MiniOrder),
+		-- plain text over and under it; while the window grows upward (ui.growUp) all of them go over it, those
+		-- under it mirrored, so the goal keeps the edge that stays put.
 		local by = mini and not gearRow and state == "steps"
 		local up = by and ns.Get("ui.growUp") and true or false
 		if not by then y = placeBanner(y) end
+		local over, under = {}, {}
+		if by then
+			local seen
+			for _, k in ipairs(GF.MiniOrder()) do
+				if k == "goal" then seen = true elseif seen then under[#under + 1] = k else over[#over + 1] = k end
+			end
+			if up then
+				local all = {}
+				for i = #under, 1, -1 do all[#all + 1] = under[i] end
+				for _, k in ipairs(over) do all[#all + 1] = k end
+				over, under = all, {}
+			end
+		end
+		-- Another tab's step close by (UI/OtherTab.lua), out of the card into the stack, its own offsets kept.
+		local function placeOther(at)
+			local OT = GF.live and UI.OtherTabCard or nil
+			local OF = OT and OT.Frame and OT.Frame()
+			if not (OF and OF:IsShown()) then return at end
+			local oh = OT.Layout(width, 0)
+			if oh <= 0 then return at end
+			local _, _, _, x = OF:GetPoint(1)
+			return place("otherTab", OF, at, oh, width, x)
+		end
+		local function put(k, at)
+			if k == "notice" then return placeBanner(at) end
+			if k == "journey" then return stackJourney(at, width) end
+			if k == "otherTab" then return placeOther(at) end
+			if k == "here" and GF.here:IsShown() then return place("here", GF.here, at, GF.LayoutHere(width), width) end
+			return at
+		end
 		fit.n = 0
 		local content = 0
 		-- The step browser (UI/StepList.lua) in place of the card and what
@@ -914,15 +960,10 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = stack(list, y, UI.StepList.Layout(width, min(kept, limit) - outer - y))
 			end
 		elseif state == "steps" then
-			-- Over the goal: the journey, While you're here (growing upward), then the notice, next to it.
-			if up then
-				y = stackJourney(y, width)
-				if GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
-			end
-			if by then y = placeBanner(y) end
+			for _, k in ipairs(over) do y = put(k, y) end
 			local cx = inset("card")
 			card:SetWidth(width - cx - room)
-			fit.fixed = layoutCard(width - cx - room)
+			fit.fixed = layoutCard(width - cx - room, by)
 			fit.top = y
 			-- The card animates its own offset; keep its anchor's base in step.
 			if Anim.IsRunning(card, "offset") then
@@ -933,11 +974,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			content = contentHeight()
 			y = y + fit.fixed + content
 			fit.from = y
-			-- The journey, then "While you're here", between the step's goals and "Then:"; in super compact the other
-			-- way round, the journey last, as it is first growing upward.
-			if not by then y = stackJourney(y, width) end
-			if not up and GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
-			if by and not up then y = stackJourney(y, width) end
+			-- The journey, then "While you're here", between the step's goals and "Then:"; super compact's own order.
+			if by then
+				for _, k in ipairs(under) do y = put(k, y) end
+			else
+				y = stackJourney(y, width)
+				if GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
+			end
 			if after:IsShown() then y = place("after", after, y, layoutAfter(width), width) end
 			if along:IsShown() then y = place("along", along, y, layoutAlong(width), width) end
 			if upnext:IsShown() then

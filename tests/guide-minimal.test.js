@@ -207,6 +207,61 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([back.act, back.jump, back.wrap, back.h, back.journey, back.rule], [false, true, true, full.h, true, true], 'back in the full window: as it was');
 });
 
+// Settings > Super compact > Order (ui.minimalOrder): the parts around the goal in the player's order, all of them
+// over the goal while the window grows upward, those under it mirrored. The other tab's card is plain text there.
+test('super compact stacks the other tab, the notice, While you are here and the journey in the Order setting, mirrored growing upward', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200, from = { c = 0, wx = 0, wy = 0 }, to = { c = 0, wx = 200, wy = 0 } },
+	{ kind = "boat", label = "Take the boat", rideLabel = "Riding", seconds = 60, wait = 30, ride = 30, rest = 0, yards = 1000,
+		transport = { id = "b1" }, side = "a", from = { c = 0, wx = 200, wy = 0 }, to = { c = 1, wx = -200, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+Polestar.Nav.travel.Active = function() return true end
+Polestar.Fire("ROUTE_CHANGED", route)
+-- Another tab's step 10 yd from the player (its map 999 the test's).
+local E, C, OT = Polestar.Engine, Polestar.Compat, Polestar.UI.OtherTabCard
+local pos, toWorld = C.GetPlayerWorldPosition, C.MapToWorld
+E.OtherTabPlaces = function() return { { index = 2, guideId = "test/other", title = "Other", step = 1, stepNumber = 1, map = 999, x = 0, y = 0 } } end
+C.MapToWorld = function(m, ...)
+	if m ~= 999 then return toWorld(m, ...) end
+	local c, wx, wy = pos()
+	return c, wx + 10, wy
+end
+OT.Check()
+Polestar.Fire("TAB_CLOSED", "test/gone")
+local function y(f) return f:IsShown() and select(5, f:GetPoint(1)) or false end
+local function look()
+	GF.Layout()
+	stub.advance(1)
+	local OF = OT.Frame()
+	local _, rel = OF:GetPoint(1)
+	return { other = y(OF), inCard = rel == P.card, plain = OF.psPlain or false, wash = OF.Wash:IsShown(),
+		notice = y(P.banner), goal = y(P.card), here = y(GF.here), journey = y(Polestar.UI.JourneyPanel.frame) }
+end
+local res = { full = look() }
+Polestar.Set("ui.minimal", true)
+res.default = look()
+-- Unknown and repeated names go; the missing other tab comes last.
+Polestar.Set("ui.minimalOrder", "journey,bogus,goal,here,journey,notice")
+res.mine = look()
+Polestar.Set("ui.growUp", true)
+res.up = look()
+Polestar.Set("ui.growUp", false)
+Polestar.Set("ui.minimalOrder", nil)
+Polestar.Set("ui.minimal", false)
+res.back = look()
+emit(res)`) }).emitted.at(-1);
+	const { full, default: def, mine, up, back } = out;
+	const order = (s, keys) => keys.every((k, i) => i === 0 || (s[keys[i - 1]] !== false && s[k] !== false && s[keys[i - 1]] > s[k]));
+	assert.deepEqual([full.inCard, full.plain, full.wash], [true, false, true], 'the full window: the card on the step card, its own look');
+	assert.deepEqual([def.inCard, def.plain, def.wash], [false, true, false], 'super compact: in the stack, plain text');
+	assert.ok(order(def, ['other', 'notice', 'goal', 'here', 'journey']), `default: other tab, notice, goal, While you're here, journey top down ${JSON.stringify(def)}`);
+	assert.ok(order(mine, ['journey', 'goal', 'here', 'notice', 'other']), `the player's order ${JSON.stringify(mine)}`);
+	assert.ok(order(up, ['other', 'notice', 'here', 'journey', 'goal']), `growing upward: under the goal mirrored over it, then what was over it ${JSON.stringify(up)}`);
+	assert.deepEqual([back.inCard, back.plain, back.wash], [true, false, true], 'back in the full window: as it was');
+});
+
 // The bar: the star on the first goal's middle, with its tick box, and no room
 // under the last row (the card's 6px under it read as the text sitting high).
 test("super compact puts the star on the goal's middle and leaves no room under the goals", () => {

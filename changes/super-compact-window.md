@@ -17,6 +17,13 @@ section: players
   starts with Open tabs:
   rest the pointer on it to list your guides, switch, or close the one you
   are on.
+- Super compact has an Order list under Pill bar: drag a line, or use its
+  arrows, to set what stands over and under the goal (another tab's step
+  close by, the notices, While you're here, the journey). Growing upward
+  puts them all over the goal, mirrored. Another tab's step shows as plain
+  text there.
+- A press that moves the mouse a pixel or two is a click, not a drag: it
+  no longer moves a window or puts the heads-up card on its own spot.
 - The guide window's menu lists each group's entries in A to Z order, and
   Open tabs shows your guides beside the menu when you rest the pointer on it.
 - The compact heads-up card cuts a long button label short, so its title
