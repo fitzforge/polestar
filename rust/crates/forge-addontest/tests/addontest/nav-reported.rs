@@ -1055,12 +1055,16 @@ fn felwood_the_walk_into_shadow_hold_goes_in_by_its_mouth() {
 // #5304 (Laylissa), Felwood, "A Final Blow": Moora, Salia and Shadow Lord Fel'dan stand in Shadow Hold's deepest
 // chamber (38.8, 46.8, height 247.1), down the tunnel past Rakaiah (38.3, 50.5, height 287.2). Both maps stopped at
 // the rubble a few yards across on the way down (39.4, 50.05), so the chamber was joined to nothing above it and the
-// arrow led out onto the hill above. The walk goes down the tunnel to them now, and back up.
+// arrow led out onto the hill above. The walk goes down the tunnel to them now, and back up. Lord Banehollow's and
+// Ur'dan's hall beyond the chamber (36.0, 44.4, height 272.6) had the same kind of gap, a few yards on from the
+// chamber's side (37.95, 46.8), and is joined too.
 #[test]
 fn felwood_the_walk_from_rakaiah_goes_down_shadow_holds_tunnel_to_its_deepest_chamber_5304() {
 	let rakaiah = Pt { c: 1, x: 5197.1, y: -560.8, z: Some(287.2) };
 	let feldan = Pt { c: 1, x: 5340.1, y: -590.4, z: Some(247.1) };
+	let banehollow = Pt { c: 1, x: 5430.7, y: -424.1, z: Some(272.6) };
 	joined_both_ways(rakaiah, feldan, Some("Horde"), "Shadow Hold's deepest chamber");
+	joined_both_ways(rakaiah, banehollow, Some("Horde"), "Lord Banehollow's hall in Shadow Hold");
 }
 
 // #4238 (Darius), Hillsbrad Foothills: the Azurelode Mine step's point lay over the tunnel (28.5, 55.0), and the
