@@ -6842,7 +6842,6 @@ L["Messages"] = "메시지"
 L["Enable the group finder"] = "파티 찾기 사용"
 L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "파티 찾기: 같은 퀘스트를 진행 중이며 Polestar를 사용하는 플레이어를 찾아 클릭 한 번으로 파티를 맺습니다.\n\n켜짐: 검색할 수 있으며, 파티 찾기가 전용 채널에 참여합니다. 이 채널은 대화창에 표시되지 않지만 공개 채널입니다. 누구나 참여할 수 있고, 당신의 검색 내용(이름, 레벨, 직업, 지역, 퀘스트)을 그곳에서 볼 수 있습니다.\n꺼짐: 아무것도 보내지 않고 누구에게도 응답하지 않습니다.\n\n기본값: 꺼짐.\n\n명령어: /polestar finder (창), search, stop, announce, test (채널 확인), debug."
 L["Group automatically (same quest)"] = "자동으로 파티 맺기 (같은 퀘스트)"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "검색 후, 같은 퀘스트를 가진 플레이어와 적용됩니다. 두 플레이어 모두 이 옵션을 켜야 합니다.\n\n켜짐: 클릭 없이 상대를 초대하거나 상대의 초대를 수락합니다.\n꺼짐: 목록에서 직접 선택합니다 (귓속말, 초대).\n\n기본값: 꺼짐."
 L["Let others find me when they search"] = "다른 플레이어가 검색할 때 나를 찾을 수 있게 하기"
 L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "다른 플레이어가 당신도 가진 퀘스트를 검색할 때 적용됩니다.\n\n켜짐: 클릭 없이 숨겨진 귓속말로 응답하여 상대의 목록에 표시됩니다.\n꺼짐: 당신과 동시에 검색하는 플레이어만 만날 수 있습니다.\n\n기본값: 꺼짐."
 L["Show others my distance"] = "다른 플레이어에게 내 거리 표시"
@@ -6893,6 +6892,9 @@ L["General (zone)"] = "공개 (지역)"
 L["Looking for group"] = "파티 찾기"
 L["Say"] = "일반 대화"
 L["Yell"] = "외치기"
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "행동 단축바에 낮은 단계 유지"
@@ -7020,7 +7022,6 @@ L["done"] = "완료"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "참여 요청 (상대가 파티 중이라 초대할 수 없으므로 귓속말로 요청합니다)"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "검색 후, 같은 퀘스트를 진행 중인 플레이어와 함께합니다. 양쪽 모두 켜야 합니다."
 L["Let others find me"] = "다른 플레이어가 나를 찾을 수 있게 하기"
 L["Answers other players' searches for your quests with a hidden whisper."] = "다른 플레이어가 내 퀘스트로 파티를 찾으면 보이지 않는 귓속말로 응답합니다."
 L["Keep searching"] = "계속 찾기"
@@ -7048,6 +7049,8 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "떠나기"
 L["Leaves the group without a word."] = "말없이 파티를 떠납니다."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "파티 찾기 채널이 작동하지 않습니다. /polestar finder test 를 입력해 확인하세요."
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "퀘스트 완료"
@@ -7594,3 +7597,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "가이드 창 위에 알림 카드가 뜰 때(던전 개방, 경매장 구매, 새 Polestar 버전), 그리고 직업 퀘스트 연계 카드가 가이드 창에 처음 표시될 때 짧은 알림음을 냅니다. 레벨 업 주문 카드와 낮은 등급 카드는 소리를 내지 않습니다. 게임 효과음이 꺼져 있으면 울리지 않습니다."
 -- L["The language Polestar shows and the sounds it plays."] = "Polestar가 표시하는 언어와 재생하는 소리입니다."
 -- L["Language, profiles and gamepad."] = "언어, 프로필, 게임패드."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "검색 후, 같은 퀘스트를 가진 플레이어와 적용됩니다. 두 플레이어 모두 이 옵션을 켜야 합니다.\n\n켜짐: 클릭 없이 상대를 초대하거나 상대의 초대를 수락합니다.\n꺼짐: 목록에서 직접 선택합니다 (귓속말, 초대).\n\n기본값: 꺼짐."
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "검색 후, 같은 퀘스트를 진행 중인 플레이어와 함께합니다. 양쪽 모두 켜야 합니다."

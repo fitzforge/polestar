@@ -6761,7 +6761,6 @@ L["Messages"] = "Mensagens"
 L["Enable the group finder"] = "Ativar o localizador de grupos"
 L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "O localizador de grupos: jogadores nas suas missões que usam o Polestar, encontrados e agrupados com um clique.\n\nAtivado: você pode buscar, e o localizador entra no canal dele. O canal fica oculto no seu chat, mas é público: qualquer um pode entrar, e suas buscas (nome, nível, classe, zona e missões) podem ser lidas lá.\nDesativado: não envia nada e não responde a ninguém.\n\nPadrão: desativado.\n\nComandos: /polestar finder (o painel), search, stop, announce, test (verifica o canal), debug."
 L["Group automatically (same quest)"] = "Agrupar automaticamente (mesma missão)"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após sua busca, com um jogador que tem uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem clique.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado."
 L["Let others find me when they search"] = "Deixar que outros me encontrem nas buscas"
 L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "Quando outro jogador busca uma missão que você também tem.\n\nAtivado: o localizador responde com um sussurro oculto, sem clique, para você aparecer na lista dele.\nDesativado: você só encontra os jogadores que buscam ao mesmo tempo que você.\n\nPadrão: desativado."
 L["Show others my distance"] = "Mostrar minha distância aos outros"
@@ -6812,6 +6811,9 @@ L["General (zone)"] = "Geral (zona)"
 L["Looking for group"] = "Procurando Grupo"
 L["Say"] = "Dizer"
 L["Yell"] = "Gritar"
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "Grau inferior mantido nas suas barras"
@@ -6939,7 +6941,6 @@ L["done"] = "concluído"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "Pedir para entrar (o jogador está em um grupo: você não pode convidá-lo, então isto envia um pedido por sussurro)"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "Após sua busca, com um jogador que tem uma missão em comum com você; os dois precisam ativar isto."
 L["Let others find me"] = "Permitir que me encontrem"
 L["Answers other players' searches for your quests with a hidden whisper."] = "Responde às buscas de outros jogadores pelas suas missões com um sussurro oculto."
 L["Keep searching"] = "Continuar buscando"
@@ -6967,6 +6968,8 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "Sair"
 L["Leaves the group without a word."] = "Sai do grupo sem dizer nada."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "O canal do buscador não está funcionando: digite /polestar finder test para verificar."
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "Missões concluídas"
@@ -7528,3 +7531,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Um som curto quando um cartão de aviso aparece sobre a janela do guia (uma masmorra liberada, compras na casa de leilões, um Polestar mais novo) e na primeira vez que o cartão de uma série de missões de classe aparece na janela do guia. Os cartões de feitiços ao subir de nível e de graduações antigas ficam em silêncio. Desligado enquanto os efeitos sonoros do jogo estiverem desligados."
 -- L["The language Polestar shows and the sounds it plays."] = "O idioma que o Polestar mostra e os sons que ele toca."
 -- L["Language, profiles and gamepad."] = "Idioma, perfis e controle."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após sua busca, com um jogador que tem uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem clique.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado."
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "Após sua busca, com um jogador que tem uma missão em comum com você; os dois precisam ativar isto."
