@@ -288,6 +288,7 @@ function UI.AnnounceTip(self)
 	else
 		GameTooltip:AddLine(L["No quest to announce."], nil, nil, nil, true)
 	end
+	if Polestar and Polestar.Theme then Polestar.Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end
 

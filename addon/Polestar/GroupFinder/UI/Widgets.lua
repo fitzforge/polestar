@@ -109,6 +109,7 @@ function W.Tip(frame, title, body, anchor)
 		GameTooltip:SetOwner(self, anchor or "ANCHOR_TOP")
 		GameTooltip:SetText(title, 1, 1, 1)
 		if body then GameTooltip:AddLine(body, nil, nil, nil, true) end
+		if Polestar and Polestar.Theme then Polestar.Theme.TipDots(GameTooltip) end
 		GameTooltip:Show()
 	end)
 	frame:HookScript("OnLeave", function() GameTooltip:Hide() end)
@@ -327,6 +328,7 @@ function W.IconButton(parent, icon, tip, onClick)
 		local text = type(self.psTip) == "function" and self.psTip() or self.psTip
 		GameTooltip:SetOwner(self, "ANCHOR_TOP")
 		GameTooltip:SetText(text, 1, 1, 1)
+		if Polestar and Polestar.Theme then Polestar.Theme.TipDots(GameTooltip) end
 		GameTooltip:Show()
 	end)
 	b:SetScript("OnLeave", function() paint(false) GameTooltip:Hide() end)
@@ -374,6 +376,7 @@ function W.PlayerRow(parent)
 				.. (left ~= "" and ("  " .. W.Dim() .. left .. "|r") or ""), nil, nil, nil, true)
 		end
 		GameTooltip:AddLine(W.Distance(e), 0.6, 0.6, 0.65)
+		if Polestar and Polestar.Theme then Polestar.Theme.TipDots(GameTooltip) end
 		GameTooltip:Show()
 	end)
 	r:SetScript("OnLeave", function() GameTooltip:Hide() end)
