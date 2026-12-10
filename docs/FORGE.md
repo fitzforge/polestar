@@ -115,16 +115,16 @@ The binaries are not signed. On macOS, the first start is refused: remove the qu
 `xattr -d com.apple.quarantine forge`, or right-click `forge` in Finder and choose Open. On
 Windows, SmartScreen may warn: choose "More info", then "Run anyway".
 
-Then clone the repository, which holds the guides Forge builds from:
+Then clone the repository (with submodules, so `addon/Polestar_Arcade` is present for tests; in an existing clone, run `git submodule update --init`), which holds the guides Forge builds from:
 
 ```sh
-git clone https://github.com/fitzforge/polestar.git
+git clone --recurse-submodules https://github.com/fitzforge/polestar.git
 ```
 
 **From source.** With Rust 1.87 or newer:
 
 ```sh
-git clone https://github.com/fitzforge/polestar.git
+git clone --recurse-submodules https://github.com/fitzforge/polestar.git
 cd polestar/rust
 cargo build --release -p forge        # the program is rust/target/release/forge
 ```

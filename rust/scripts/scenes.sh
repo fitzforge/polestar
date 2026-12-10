@@ -33,15 +33,13 @@ done
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-unpack() { # <zip> <AddOns folder>: the zip and its optional Arcade and Recorder zips beside it
+unpack() { # <zip> <AddOns folder>: the zip and its optional Recorder zip beside it
 	local z=$1 out=$2 opt
 	[ -f "$z" ] || { echo "scenes: FAIL no zip at $z"; exit 1; }
 	mkdir -p "$out"
 	unzip -q "$z" -d "$out" || { echo "scenes: FAIL could not unpack $z"; exit 1; }
-	for addon in Polestar_Arcade Polestar_Recorder; do
-		opt=$(dirname "$z")/$(basename "$z" | sed "s/^Polestar-/${addon}-/")
-		[ -f "$opt" ] && unzip -q -o "$opt" -d "$out"
-	done
+	opt=$(dirname "$z")/$(basename "$z" | sed 's/^Polestar-/Polestar_Recorder-/')
+	[ -f "$opt" ] && unzip -q -o "$opt" -d "$out"
 	return 0
 }
 if [ -n "$zip" ]; then

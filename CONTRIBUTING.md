@@ -252,6 +252,9 @@ checks, and they are run before it is merged.
 
 ## Setup
 
+- Clone with submodules so `addon/Polestar_Arcade` is present for tests:
+  `git clone --recurse-submodules https://github.com/fitzforge/polestar.git`
+  (in an existing clone, run `git submodule update --init`).
 - `forge`, Polestar's Rust tool (`cargo build --release -p forge` in
   `rust/`, or a prebuilt one from the Releases page): compiling and linting
   guides (`forge guide compile|lint|check`), the data (`forge data ...`), the

@@ -1,9 +1,8 @@
 //! `forge release pack`: the release archives. In the checkout: dist/Polestar-<version>.zip (Polestar with
 //! Polestar's own experimental pack built from experimental/ inside it, Polestar_Guides, Polestar_Nav,
 //! Polestar_FreeMode, Polestar_Options, Polestar_Skins, Polestar_GroundTrail, Polestar_GroupFinder, the Codex and
-//! the built data addons), dist/Polestar_Arcade-<version>.zip (when present, with its own licences and without
-//! NOT_SHIPPED), and dist/Polestar_Recorder-<version>.zip (with the GPL), plus dist/SHA256SUMS for every zip
-//! written. Given another pack (a folder argument, --pack, or the nearest pack.json):
+//! the built data addons) and dist/Polestar_Recorder-<version>.zip (with the GPL), plus dist/SHA256SUMS for
+//! every zip written. Given another pack (a folder argument, --pack, or the nearest pack.json):
 //! <pack>/dist/<folder>-<version>.zip holding its built addon folder.
 
 use super::release::{checkout, opt, positional};
@@ -13,7 +12,7 @@ use forge_guide::js::V;
 use forge_guide::project::{
 	build_pack, find_guide_files, find_pack_dir, load_project_data, no_reference_data, own_extra_at, own_extra_manifest, read_sources, same_path, BuildOpts, Context, FileContent, OWN_EXTRAS,
 };
-use forge_release::addons::{codex_data_warning, codex_refusal, folded_addons, guide_notice_refusal, notice_refusal, release_addons, retired_addons, toc_version, ARCADE, CODEX, RECORDER};
+use forge_release::addons::{codex_data_warning, codex_refusal, folded_addons, guide_notice_refusal, notice_refusal, release_addons, retired_addons, toc_version, CODEX, RECORDER};
 use forge_release::pack::{archive_entries, pack_entries, readme, sha256_hex};
 use forge_release::zip::{write_zip, Entry};
 use forge_release::{plural, shown};
@@ -27,10 +26,9 @@ dist/Polestar-<version>.zip (Polestar, Polestar_Guides with its faction parts (t
 inside), Polestar_Nav, Polestar_FreeMode (Free mode and the finished-quest planner), Polestar_Options (the settings window),
 Polestar_Skins (our skins and layouts), Polestar_GroundTrail, Polestar_GroupFinder, the walking maps' continent parts,
 Polestar_QuestDB and Polestar_ItemDB when built, Polestar_Codex, and the language folders Polestar_<locale>: our guides'
-texts and the game's names), dist/Polestar_Arcade-<version>.zip (optional flight arcade games, when addon/Polestar_Arcade
-is present), dist/Polestar_Recorder-<version>.zip and dist/SHA256SUMS (the format `sha256sum -c` reads), the version
-taken from package.json. Polestar/ in the zip also carries LICENSE and README.txt (install steps),
-Polestar_Arcade/ its own licences (LICENSE, FREEDOOM-COPYING.txt, CREDITS.md), and Polestar_Recorder/ the LICENSE.
+texts and the game's names), dist/Polestar_Recorder-<version>.zip and dist/SHA256SUMS (the format `sha256sum -c`
+reads), the version taken from package.json. Polestar/ in the zip also carries LICENSE and README.txt (install
+steps), and Polestar_Recorder/ the LICENSE.
 The Codex must be built first (forge data codex) from release-safe inputs:
 pack stops on a missing Codex or a local-extras one. The baked legs must be current: pack stops on a
 guide that changed since its legs were baked (guides/legs.json), or a leveling guide legs.json has no
@@ -143,7 +141,7 @@ pub fn run(args: &[String]) -> Result<(), super::Fail> {
 	}
 }
 
-/// Our release: dist/Polestar-<version>.zip, dist/Polestar_Arcade-<version>.zip (when present), dist/Polestar_Recorder-<version>.zip, dist/SHA256SUMS.
+/// Our release: dist/Polestar-<version>.zip, dist/Polestar_Recorder-<version>.zip, dist/SHA256SUMS.
 fn pack_release(args: &[String], root: &Path, data_dir: &Path) -> Result<(), super::Fail> {
 	let at = |p: String| forge_release::absolute(Path::new(&p));
 	let guides = opt(args, "--guides").map_or_else(|| root.join("guides"), at);
@@ -206,8 +204,7 @@ fn pack_release(args: &[String], root: &Path, data_dir: &Path) -> Result<(), sup
 	let license_file = root.join("LICENSE");
 	let license = std::fs::read(&license_file).map_err(io(&license_file))?;
 	let recorder = vec![RECORDER.to_string()];
-	let arcade = addons.join(ARCADE).join(format!("{ARCADE}.toc")).exists().then(|| vec![ARCADE.to_string()]);
-	for names in std::iter::once(&product.names).chain(arcade.iter()).chain(std::iter::once(&recorder)) {
+	for names in [&product.names, &recorder] {
 		// Our guide pack's TOC is generated below.
 		for n in names.iter().filter(|n| **n != folder) {
 			let toc = addons.join(n).join(format!("{n}.toc"));
@@ -292,13 +289,10 @@ fn pack_release(args: &[String], root: &Path, data_dir: &Path) -> Result<(), sup
 	}
 
 	let gpl = Entry::file("LICENSE", license);
-	let mut archives: Vec<(String, &[String], Vec<(&str, Vec<Entry>)>)> =
-		vec![(format!("Polestar-{version}.zip"), &product.names, vec![("Polestar", vec![gpl.clone(), Entry::file("README.txt", readme(&version, &product.names))])])];
-	if let Some(arcade) = &arcade {
-		// Polestar_Arcade carries its own licences (GPL-2.0-or-later LICENSE, FREEDOOM-COPYING.txt, CREDITS.md).
-		archives.push((format!("Polestar_Arcade-{version}.zip"), arcade, Vec::new()));
-	}
-	archives.push((format!("Polestar_Recorder-{version}.zip"), &recorder, vec![(RECORDER, vec![gpl])]));
+	let archives: Vec<(String, &[String], Vec<(&str, Vec<Entry>)>)> = vec![
+		(format!("Polestar-{version}.zip"), &product.names, vec![("Polestar", vec![gpl.clone(), Entry::file("README.txt", readme(&version, &product.names))])]),
+		(format!("Polestar_Recorder-{version}.zip"), &recorder, vec![(RECORDER, vec![gpl])]),
+	];
 	let mut sums = String::new();
 	for (file, names, extras) in &archives {
 		let out = dist.join(file);

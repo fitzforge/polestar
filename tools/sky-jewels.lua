@@ -1,4 +1,6 @@
 -- From the repo root: lua tools/sky-jewels.lua > addon/Polestar_Arcade/games/skyjewels/SkyJewelsLevels.lua
+-- Output lands in the addon/Polestar_Arcade git submodule (Polestar-Guides/polestar-arcade)
+-- and is committed in that repository.
 -- Use --verify to test the installed level table without regenerating it.
 local root = assert(arg[0]:match("^(.*)tools[/\\]sky%-jewels%.lua$"), "Run using the path to tools/sky-jewels.lua")
 local addon = root .. "addon/Polestar_Arcade/games/skyjewels/"

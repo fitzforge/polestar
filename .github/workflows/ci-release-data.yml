@@ -56,6 +56,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+          submodules: true
 
       # As ci.yml's Tests job: the lane from the base's own copy of the script. Then what there is to run on the
       # data: the tests that read it (tools/ci-data-tests.js; the others run the same without it, and Tests runs

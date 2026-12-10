@@ -16,8 +16,8 @@
 --     (Polestar_Guides, Polestar_Codex, Polestar_FreeMode, Polestar_Options, the player's faction part) that are
 --     not installed, and "name version" for every Polestar_* folder in the
 --     AddOns list, loaded or not, whose TOC version differs from Polestar's
---     (Polestar_Recorder, released on its own, left out; a folder or a
---     Polestar without a version is unknown, never a mismatch).
+--     (Polestar_Recorder and Polestar_Arcade, released on their own, left out;
+--     a folder or a Polestar without a version is unknown, never a mismatch).
 --     retired: the locale codes whose old folders, Polestar_Guides_<locale>
 --     or Polestar_Names_<locale> (before 0.3.0; the language folder
 --     Polestar_<locale> replaced both), are still installed. Polestar never
@@ -120,17 +120,16 @@ end
 -- there (Polestar_FreeMode, the quest-log modes, and Polestar_Options load on demand but are part
 -- of every release); our skins and layouts (Polestar_Skins: a player on none
 -- of them never loads it), the ground trail (Polestar_GroundTrail: without it the
--- trail can't be turned on, and says so), the walking routes (Polestar_Nav), Freedoom Arcade
--- (Polestar_Arcade: without it there is no game to offer), the group finder
--- (Polestar_GroupFinder: without it the finder can't be turned on), the
--- Language setting's early copy (Polestar_Language: without it what loads
--- with the files stays in the client's language), quest and item
+-- trail can't be turned on, and says so), the walking routes (Polestar_Nav),
+-- the group finder (Polestar_GroupFinder: without it the finder can't be turned
+-- on), the Language setting's early copy (Polestar_Language: without it what
+-- loads with the files stays in the client's language), quest and item
 -- packs and the language folder of the client's language (Names.PackName(),
 -- none in English) are optional (the arrow falls back to straight lines, the
 -- interface, names and guide texts to English; a
 -- source install may not build the packs), but when present they must be the
 -- same version.
-local COMPANIONS = { "Polestar_Guides", "Polestar_Codex", "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_Options", "Polestar_Skins", "Polestar_Nav", "Polestar_Arcade", "Polestar_GroupFinder", "Polestar_Language", "Polestar_QuestDB", "Polestar_ItemDB" }
+local COMPANIONS = { "Polestar_Guides", "Polestar_Codex", "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_Options", "Polestar_Skins", "Polestar_Nav", "Polestar_GroupFinder", "Polestar_Language", "Polestar_QuestDB", "Polestar_ItemDB" }
 local REQUIRED = { Polestar_Guides = true, Polestar_Codex = true, Polestar_FreeMode = true, Polestar_Options = true }
 
 -- The folders 0.4.3 folded into others (#3507): the game's looks, the Skin
@@ -202,11 +201,12 @@ local function retiredLocales()
 	return out
 end
 
--- Not ours to compare: the Recorder ships in a zip of its own and is updated
--- on its own, and so does a skin or layout addon (Polestar_Skin_*,
--- Polestar_Layout_*, docs/SKINS-API.md: the repository's example and any
--- skin or layout named after it).
-local SEPARATE = { Polestar_Recorder = true }
+-- Not ours to compare: the Recorder and Polestar Arcade ship and update on
+-- their own (Arcade lives in its own repository with its own version numbers),
+-- and so does a skin or layout addon (Polestar_Skin_*, Polestar_Layout_*,
+-- docs/SKINS-API.md: the repository's example and any skin or layout named
+-- after it).
+local SEPARATE = { Polestar_Recorder = true, Polestar_Arcade = true }
 
 -- Every other Polestar_* folder in the AddOns list, loaded or not: the other
 -- faction's part, the other languages, the walking maps' continents.

@@ -7,9 +7,8 @@ use std::process::ExitCode;
 pub const USAGE: &str = "usage: forge release <command> [options]
 
 Building and releasing the addon (docs/RELEASING.md):
-  pack [<dir>]       the release zips dist/Polestar-<version>.zip, dist/Polestar_Arcade-<version>.zip (when
-                     present), dist/Polestar_Recorder-<version>.zip and dist/SHA256SUMS; given another pack,
-                     <pack>/dist/<folder>-<version>.zip
+  pack [<dir>]       the release zips dist/Polestar-<version>.zip, dist/Polestar_Recorder-<version>.zip and
+                     dist/SHA256SUMS; given another pack, <pack>/dist/<folder>-<version>.zip
   version [<x.y.z>]  print the version (exit 1 when guides/pack.json or an addon TOC disagrees), or set it
                      in package.json, guides/pack.json and every addon TOC
   notes <x.y.z>      the version's release notes from CHANGELOG.md: dist/notes-<v>.md (GitHub, ending with

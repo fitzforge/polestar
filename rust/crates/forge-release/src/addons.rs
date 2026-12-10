@@ -14,9 +14,9 @@ pub const LANGUAGE: &str = "Polestar_Language";
 /// their own folders before 0.4.3; not in the settings folder, so a player on one of them never loads the
 /// settings for it); shipped when present (committed), right after the settings.
 pub const SKINS: &str = "Polestar_Skins";
-/// Freedoom Arcade by petllama, Sky Jewels by RikyZ90 and Tetris by beemerwt, loaded on demand the first time
-/// Play is pressed; shipped in its own optional zip (`Polestar_Arcade-<version>.zip`, GPL-2.0-or-later: LICENSE,
-/// FREEDOOM-COPYING.txt, CREDITS.md) when present.
+/// Polestar Arcade (Freedoom Arcade by petllama, Sky Jewels by RikyZ90 and Tetris by beemerwt): lives in
+/// its own repository (Polestar-Guides/polestar-arcade, checked out here as a submodule for tests) with its
+/// own releases and version numbers; never shipped by Polestar's release.
 pub const ARCADE: &str = "Polestar_Arcade";
 /// The ground trail (#705): its painter and introduction, loaded on demand when the trail is turned on or its
 /// introduction opens; shipped when present (committed), right after our skins.
@@ -24,11 +24,6 @@ pub const GROUND_TRAIL: &str = "Polestar_GroundTrail";
 /// The group finder (players on the same quests), loaded at login while it is on or when turned on; shipped when
 /// present (committed), right after the ground trail.
 pub const GROUP_FINDER: &str = "Polestar_GroupFinder";
-/// Parts of a shipped folder that stay in the repository and out of the release zip (archive paths; a name
-/// ending in `/` is a folder and everything in it): Freedoom Arcade's own build, test and publish scripts, its
-/// CurseForge page images, and the standalone addon's TOC under src/ (the client never reads a TOC there).
-/// Its licences, credits, README and changelog ship.
-pub const NOT_SHIPPED: &[&str] = &["Polestar_Arcade/tools/", "Polestar_Arcade/curseforge/", "Polestar_Arcade/src/FreedoomArcade.toc"];
 /// The Codex folder (Lookup, Dungeons and Rares read it): a release refuses to go without it.
 pub const CODEX: &str = "Polestar_Codex";
 /// The optional recorder, in a zip of its own.
@@ -90,7 +85,8 @@ pub const NAV_PARTS: [&str; 2] = ["Polestar_Nav_EK", "Polestar_Nav_Kalimdor"];
 /// The release's folders: the five always shipped, the early language folder, our skins, the ground trail and the
 /// group finder when there, the walking maps' part addons when written, our guides' faction parts once built (with
 /// their races' guides and legs inside), then the data addons that are built (our guides' texts are in the language
-/// folders). `Polestar_Arcade` and `Polestar_Recorder` ship in optional zips of their own.
+/// folders). `Polestar_Recorder` ships in an optional zip of its own; `Polestar_Arcade` lives in its own repository
+/// and releases separately.
 pub fn release_addons(addons: &Path) -> Result<Release, String> {
 	let guides = forge_guide::project::OWN_FOLDER;
 	let factions = forge_guide::project::FACTION_PARTS.iter().map(|f| forge_guide::project::part_addon(guides, f));
@@ -266,7 +262,7 @@ mod tests {
 	}
 
 	// Our skins and the ground trail ship when they are there (both committed), after the settings and before the
-	// walking maps' parts. Polestar_Arcade ships in its own optional zip, never inside the main release zip.
+	// walking maps' parts. Polestar_Arcade lives in its own repository and never ships inside the main release zip.
 	#[test]
 	fn the_skins_and_ground_trail_folders_ship_after_the_settings_and_arcade_stays_separate() {
 		let root = tmp("arcade");
@@ -280,7 +276,7 @@ mod tests {
 		addon(&root, GROUND_TRAIL);
 		let names = release_addons(&root).unwrap().names;
 		let at = |n: &str| names.iter().position(|x| x == n).unwrap();
-		assert!(!names.contains(&ARCADE.to_string()), "Polestar_Arcade ships in its own optional zip");
+		assert!(!names.contains(&ARCADE.to_string()), "Polestar_Arcade is a separate addon and never ships in the main release zip");
 		assert_eq!(at(SKINS), at("Polestar_Options") + 1);
 		assert_eq!(at(GROUND_TRAIL), at(SKINS) + 1);
 		assert!(at(GROUND_TRAIL) < at("Polestar_Nav_EK"));

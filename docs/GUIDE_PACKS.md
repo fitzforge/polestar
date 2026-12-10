@@ -205,8 +205,9 @@ You need Node 24 or newer, and Lua 5.1 or LuaJIT for `play` and `playtest`.
 [PACKS.md, "Setup"](PACKS.md#setup) has the install command for each system.
 
 ```sh
-git clone https://github.com/fitzforge/polestar.git
+git clone --recurse-submodules https://github.com/fitzforge/polestar.git
 cd polestar
+# in an existing clone without submodules: git submodule update --init
 npm link               # puts `polestar` on your PATH
 cd rust && cargo build --release -p forge && cd ..   # or a prebuilt forge from the Releases page
 rust/target/release/forge data build    # the reference data every guide command reads

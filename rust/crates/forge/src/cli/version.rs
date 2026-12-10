@@ -11,7 +11,8 @@ pub const USAGE: &str = "usage: forge release version [<x.y.z>] [options]
 Without a version, prints package.json's version and names guides/pack.json, experimental/pack.json or
 any addon TOC whose version differs (exit 1 if one does). With one, writes it to package.json, to
 guides/pack.json and experimental/pack.json (compile takes our guides' and the experimental guides'
-version from them) and to the ## Version line of every addon/<Name>/<Name>.toc present, changing nothing
+version from them) and to the ## Version line of every Polestar addon/<Name>/<Name>.toc present (skipping the
+Polestar_Arcade submodule, which lives in its own repository with its own versions), changing nothing
 else in them; nothing is written when one of them has no version to set. Data addons built later take
 the version from package.json. Versions are x.y.z, or x.y.z-<pre> for a release candidate.
 

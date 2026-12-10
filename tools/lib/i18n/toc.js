@@ -241,21 +241,8 @@ const TEXT = {
 			zhTW: '在遊戲時記錄任務、路線與世界資料，用於撰寫 Polestar 指南。/psrec',
 		},
 	},
-	// The games to play on a flight (Maps/Arcade.lua): loaded the first time Play is pressed.
-	Polestar_Arcade: {
-		title: { deDE: 'Polestar Arcade', esES: 'Polestar: arcade', esMX: 'Polestar: arcade', frFR: 'Polestar : arcade', koKR: 'Polestar 아케이드', ptBR: 'Polestar: arcade', ruRU: 'Polestar: аркада', zhCN: 'Polestar 街机', zhTW: 'Polestar 街機' },
-		notes: {
-			deDE: 'Teil von Polestar: Spiele zum Spielen während eines Flugs. Wird geladen, wenn du auf Spielen klickst.',
-			esES: 'Parte de Polestar: juegos para jugar durante un vuelo. Se carga cuando pulsas Jugar.',
-			esMX: 'Parte de Polestar: juegos para jugar durante un vuelo. Se carga cuando pulsas Jugar.',
-			frFR: 'Fait partie de Polestar : des jeux à jouer pendant un vol. Chargé quand vous cliquez sur Jouer.',
-			koKR: 'Polestar의 일부: 비행 중에 즐기는 게임. 플레이를 누르면 불러옵니다.',
-			ptBR: 'Parte do Polestar: jogos para jogar durante um voo. Carregado quando você clica em Jogar.',
-			ruRU: 'Часть Polestar: игры, чтобы поиграть в полёте. Загружается, когда вы нажимаете «Играть».',
-			zhCN: 'Polestar 的组成部分：飞行途中可玩的游戏。点击“开始游戏”时加载。',
-			zhTW: 'Polestar 的一部分：飛行途中可玩的遊戲。點擊「開始遊戲」時載入。',
-		},
-	},
+	// Polestar_Arcade lives in its own repository (Polestar-Guides/polestar-arcade, checked out here as a
+	// submodule for tests) and owns its own TOC metadata and version.
 	// Polestar Diagnostics (a maintainer's addon): in the repository only, never in a release.
 	Polestar_Diagnostics: {
 		title: { deDE: 'Polestar: Diagnose', esES: 'Polestar: diagnóstico', esMX: 'Polestar: diagnóstico', frFR: 'Polestar : diagnostic', koKR: 'Polestar 진단', ptBR: 'Polestar: diagnóstico', ruRU: 'Polestar: диагностика', zhCN: 'Polestar 诊断', zhTW: 'Polestar 診斷' },

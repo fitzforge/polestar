@@ -13,7 +13,8 @@ pub struct Files {
 	pub package: PathBuf,
 	/// guides/pack.json and the extra packs' (experimental/pack.json), those the checkout has.
 	pub manifests: Vec<PathBuf>,
-	/// `<addons>/<Name>/<Name>.toc` of every folder that has one (hidden folders skipped), sorted.
+	/// `<addons>/<Name>/<Name>.toc` of every Polestar addon folder that has one (hidden folders and the
+	/// `Polestar_Arcade` submodule skipped), sorted.
 	pub tocs: Vec<PathBuf>,
 }
 
@@ -26,7 +27,9 @@ pub fn files(root: &Path, addons: &Path) -> Files {
 		.flatten()
 		.filter(|d| d.file_type().is_ok_and(|t| t.is_dir()))
 		.map(|d| d.file_name().to_string_lossy().into_owned())
-		.filter(|n| !n.starts_with('.'))
+		// Polestar_Arcade lives in its own repository (checked out here as a submodule for tests) with its own
+		// version numbers, so Polestar's release version never stamps or verifies its TOC.
+		.filter(|n| !n.starts_with('.') && n != crate::addons::ARCADE)
 		.map(|n| addons.join(&n).join(format!("{n}.toc")))
 		.filter(|f| f.exists())
 		.collect();
@@ -130,5 +133,26 @@ mod tests {
 		assert_eq!(toc_version("## Interface: 16001\n## Version: 0.2.0\nMain.lua\n").as_deref(), Some("0.2.0"));
 		assert_eq!(toc_version("## Version:\nMain.lua\n").as_deref(), Some(""));
 		assert_eq!(toc_version("## Interface: 16001\n").as_deref(), None);
+	}
+
+	#[test]
+	fn files_skips_polestar_arcade_submodule_toc() {
+		let root = std::env::temp_dir().join(format!("forge-release-version-arcade-{}", std::process::id()));
+		let _ = std::fs::remove_dir_all(&root);
+		for (name, ver) in [("Polestar", "0.4.6"), ("Polestar_Arcade", "0.5.0")] {
+			let dir = root.join("addon").join(name);
+			std::fs::create_dir_all(&dir).unwrap();
+			std::fs::write(dir.join(format!("{name}.toc")), format!("## Interface: 16001\n## Version: {ver}\n")).unwrap();
+		}
+		std::fs::write(root.join("package.json"), "{\n  \"version\": \"0.4.6\"\n}\n").unwrap();
+		let f = files(&root, &root.join("addon"));
+		assert_eq!(f.tocs, [root.join("addon/Polestar/Polestar.toc")]);
+		let (v, wrong) = check(&f).unwrap();
+		assert_eq!(v, "0.4.6");
+		assert!(wrong.is_empty(), "{wrong:?}");
+		set(&f, "0.4.7").unwrap();
+		assert!(std::fs::read_to_string(root.join("addon/Polestar/Polestar.toc")).unwrap().contains("## Version: 0.4.7"));
+		assert!(std::fs::read_to_string(root.join("addon/Polestar_Arcade/Polestar_Arcade.toc")).unwrap().contains("## Version: 0.5.0"));
+		std::fs::remove_dir_all(&root).unwrap();
 	}
 }

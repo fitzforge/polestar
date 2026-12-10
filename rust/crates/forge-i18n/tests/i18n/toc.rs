@@ -14,7 +14,13 @@ fn fields(text: &str) -> HashMap<String, String> {
 
 fn tocs() -> Vec<String> {
 	let dir = root().join("addon");
-	let mut out: Vec<String> = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).filter(|d| dir.join(d).join(format!("{d}.toc")).exists()).collect();
+	let mut out: Vec<String> = std::fs::read_dir(&dir)
+		.unwrap()
+		.flatten()
+		.map(|e| e.file_name().to_string_lossy().into_owned())
+		// Polestar_Arcade lives in its own repository (submodule here for tests) and owns its own TOC.
+		.filter(|d| d != "Polestar_Arcade" && dir.join(d).join(format!("{d}.toc")).exists())
+		.collect();
 	out.sort();
 	out
 }

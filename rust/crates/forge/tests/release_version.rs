@@ -129,3 +129,22 @@ fn the_checkout_carries_one_version_everywhere() {
 	let (_, wrong) = forge_release::version::check(&files).unwrap();
 	assert!(wrong.is_empty(), "{wrong:?}");
 }
+
+/// Polestar_Arcade lives in its own repository (submodule here for tests) with its own version numbers:
+/// `forge release version` neither checks nor stamps its TOC.
+#[test]
+fn version_skips_polestar_arcade_toc() {
+	let root = fake_root("arcade-skip");
+	let r = root.to_string_lossy().into_owned();
+	let arcade_dir = root.join("addon/Polestar_Arcade");
+	std::fs::create_dir_all(&arcade_dir).unwrap();
+	let arcade_toc = "## Interface: 16001\n## Title: Polestar Arcade\n## Version: 0.5.0\n\nMain.lua\n";
+	std::fs::write(arcade_dir.join("Polestar_Arcade.toc"), arcade_toc).unwrap();
+	let shown = forge(&["--root", &r]);
+	assert_eq!(shown.status, 0, "{}", shown.stderr);
+	assert_eq!(shown.stdout, "0.1.0\n");
+	let set = forge(&["0.2.0", "--root", &r]);
+	assert_eq!(set.status, 0, "{}", set.stderr);
+	assert!(set.stdout.contains("and 3 addon TOCs"), "{}", set.stdout);
+	assert_eq!(read(&root, "addon/Polestar_Arcade/Polestar_Arcade.toc"), arcade_toc);
+}

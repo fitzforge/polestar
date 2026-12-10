@@ -40,7 +40,7 @@ function CreateFrame(kind, name, parent, template, ...)
 		local info = debug.getinfo(level, "Slf")
 		if not info then break end
 		if stub.addonSources[info.source] and not (Polestar and info.func == Polestar.CreateFrameUnder) then
-			made[f] = info.source:match("addon/(.*)$") .. ":" .. info.currentline
+			made[f] = info.source:match("[/\\]addon/(.*)$") .. ":" .. info.currentline
 			break
 		end
 	end
@@ -91,7 +91,7 @@ function C_Timer.NewTicker(seconds, fn, n)
 	for level = 2, 8 do
 		local info = debug.getinfo(level, "Sl")
 		if info and stub.addonSources[info.source] and not info.source:find("Core/Init.lua", 1, true) then
-			site = info.source:match("addon/(.*)$"):match("^[^:]+")
+			site = info.source:match("[/\\]addon/(.*)$"):match("^[^:]+")
 			break
 		end
 	end
