@@ -2817,6 +2817,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "이 퀘스트를 하는 플레이어 찾기"
 L["Opens the group finder and searches for players on this quest."] = "파티 찾기를 열고 이 퀘스트를 하는 플레이어를 검색합니다."
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "이 단계의 임무를 건너뛰었지만 아직 완료되지 않았습니다. 먼저 완료하거나 이 단계도 건너뛰세요."
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "%s행 승강기"

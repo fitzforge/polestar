@@ -2699,6 +2699,7 @@ L["Left out: %s"] = "Omitido: %s"
 L["Points the arrow at every quest ready to hand in."] = "Apunta la flecha a cada misión lista para entregar."
 L["%s · %d of %d"] = "%s · %d de %d"
 L["%s · %d/%d"] = "%s · %d/%d"
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/Lookup.lua
 L["Loading the Codex\226\128\166"] = "Cargando el Codex…"

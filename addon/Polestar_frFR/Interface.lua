@@ -2823,6 +2823,7 @@ L["%d quests not done"] = "%d quêtes non faites"
 -- L["Find players on this quest"] = ""
 -- L["Opens the group finder and searches for players on this quest."] = ""
 -- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"

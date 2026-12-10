@@ -2676,6 +2676,7 @@ L["Unskip the skipped step?"] = "要取消跳过这个步骤吗？"
 L["Unskip all %d steps?"] = "要取消跳过全部 %d 个步骤吗？"
 L["Each step comes back where it still applies."] = "仍符合条件的步骤会恢复。"
 L["Every step you skipped in this guide comes back, where it still applies."] = "恢复本指南中仍符合条件的已跳过步骤。"
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"

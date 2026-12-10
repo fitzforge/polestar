@@ -2736,6 +2736,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "Encontrar jogadores nesta missão"
 L["Opens the group finder and searches for players on this quest."] = "Abre o localizador de grupos e busca jogadores nesta missão."
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Você pulou os objetivos dela, e eles ainda estão abertos: conclua-os antes ou pule esta também."
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Elevador para %s"
