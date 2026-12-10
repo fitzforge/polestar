@@ -870,6 +870,7 @@ local CLOSE_PRIOR = 1 - exp(-1 / CLOSE_EASE)
 local lastDist, closeMoving, closeNow, closeSum, closeWeight = nil, false, 0, CLOSE_PRIOR, CLOSE_PRIOR
 local etaArrive, etaAt -- the eased arrival and when it was eased (GetTime); nil: the next estimate is taken as it is
 local etaShown         -- the seconds shown, nil: none
+local etaSettled = true -- false while etaArrive is still easing toward the current estimate
 local etaTarget, etaLeg, etaRun, etaTotal = nil, nil, 0, nil -- the trip the time is for
 
 local function etaStep(secs)
@@ -885,7 +886,7 @@ local function runSpeed()
 end
 
 local function hideEta()
-	etaShown, etaArrive = nil, nil
+	etaShown, etaArrive, etaSettled = nil, nil, true
 	etaText:Hide()
 end
 
@@ -1356,9 +1357,11 @@ local function showSeconds(secs, total)
 	local target, run = Nav.GetTarget(), runSpeed()
 	if not etaArrive or target ~= etaTarget or leg ~= etaLeg or total ~= etaTotal or abs(run - etaRun) > 0.05 then
 		etaTarget, etaLeg, etaTotal, etaRun = target, leg, total, run
-		etaArrive, etaShown = now + secs, nil
+		etaArrive, etaShown, etaSettled = now + secs, nil, true
 	else
-		etaArrive = etaArrive + (now + secs - etaArrive) * min(1, (now - etaAt) / ETA_EASE)
+		local want = now + secs
+		etaArrive = etaArrive + (want - etaArrive) * min(1, (now - etaAt) / ETA_EASE)
+		etaSettled = abs(want - etaArrive) < 0.5
 	end
 	etaAt = now
 	local left = etaArrive - now
@@ -1557,22 +1560,59 @@ local function sample(elapsed)
 	return true
 end
 
--- Standing still (the same position, facing and target, the route unchanged, nothing being searched): sampled at
--- STILL_INTERVAL instead of every SAMPLE_INTERVAL, and the dial is not turned once it rests on its bearing (#3881:
--- the arrow's OnUpdate ran every frame of a 27-minute session). A target change, a setting or a zone event still
--- samples at once (Refresh).
+-- Standing still (the same position, height, facing, run speed, target and route, with nothing ticking or
+-- easing): skip world sampling altogether while UnitPosition confirms stillness, or throttle to STILL_INTERVAL
+-- when the client gives no UnitPosition; and skip turning once the dial rests on its bearing (#3881).
+-- Movement, facing turns, mount/speed changes, target or route updates, and zone/setting events wake at once.
 local STILL_INTERVAL = 0.1
 local still = { at = nil }
-local function stillSince()
-	if mode == "routing" then return false end
-	-- UnitPosition: four numbers, no table (Compat's map position builds a vector each call).
-	local x, y, _, c
-	if UnitPosition then x, y, _, c = UnitPosition("player") end
+local function playerSpotZ()
+	if not UnitPosition then return nil end
+	local ok, x, y, z, c = pcall(UnitPosition, "player")
+	if not ok then return nil end
+	local C = ns.Compat
+	local r = C and C.Readable
+	if r then x, y, z, c = r(x), r(y), r(z), r(c) end
+	if type(x) ~= "number" or type(y) ~= "number" or c == nil then return nil end
+	return x, y, z, c
+end
+local function stillState()
+	if mode == nil or mode == "routing" or mode == "instruction" or mode == "escort"
+		or mode == "water-depth" or mode == "submerged" or not shouldShow() then
+		still.at = nil
+		return "active"
+	end
+	local C = ns.Compat
+	if C and ((C.IsInInstance and C.IsInInstance()) or (C.IsOnTaxi and C.IsOnTaxi())) then
+		still.at = nil
+		return "active"
+	end
+	if warning and GetTime() >= warnUntil then
+		still.at = nil
+		return "active"
+	end
+	if showEta and etaArrive ~= nil and not etaSettled then
+		still.at = nil
+		return "active"
+	end
 	local T = Nav.travel
-	local f, t, v = facing(), Nav.GetTarget(), T and T.version
-	local same = still.at ~= nil and c == still.c and x == still.x and y == still.y and f == still.f and t == still.t and v == still.v
-	still.at, still.c, still.x, still.y, still.f, still.t, still.v = true, c, x, y, f, t, v
-	return same
+	local t = Nav.GetTarget()
+	if t and t.escort then
+		still.at = nil
+		return "active"
+	end
+	local x, y, z, c = playerSpotZ()
+	local f, v, spd = facing(), T and T.version, runSpeed()
+	local sub = GetSubZoneText and GetSubZoneText()
+	local same = still.at ~= nil and c == still.c and x == still.x and y == still.y and z == still.z
+		and f == still.f and t == still.t and v == still.v and spd == still.spd and sub == still.sub
+	still.at, still.c, still.x, still.y, still.z, still.f, still.t, still.v, still.spd, still.sub = true, c, x, y, z, f, t, v, spd, sub
+	if not same then return "active" end
+	if c ~= nil then
+		if closeMoving then return "active" end
+		return "still"
+	end
+	return "blind"
 end
 
 frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
@@ -1580,15 +1620,23 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 	-- zone events bring the arrow back (Refresh).
 	if mode == "idle" then return end
 	accum = accum + elapsed
-	if accum >= SAMPLE_INTERVAL and (accum >= STILL_INTERVAL or not stillSince()) then
-		local step = accum
-		accum = 0
-		if not sample(step) then return end
+	if accum >= SAMPLE_INTERVAL then
+		local st = stillState()
+		if st == "still" then
+			accum = 0
+		elseif st == "active" or accum >= STILL_INTERVAL then
+			local step = accum
+			accum = 0
+			if not sample(step) then return end
+		end
 	end
 	if (mode == "travel" or mode == "routing") and hasAngle then
-		if not byBearing and abs(turnVel) < 1e-4 and abs(wrap(goalAngle - curBearing)) < 1e-4 then return end
-		curBearing, turnVel = turnStep(curBearing, turnVel, goalAngle, elapsed, look.turnRate)
 		local f = byBearing and facing()
+		if abs(turnVel) < 1e-4 and abs(wrap(goalAngle - curBearing)) < 1e-4 then
+			local shown = f and wrap(curBearing - f) or curBearing
+			if abs(wrap(shown - curAngle)) <= 1e-4 then return end
+		end
+		curBearing, turnVel = turnStep(curBearing, turnVel, goalAngle, elapsed, look.turnRate)
 		local shown = f and wrap(curBearing - f) or curBearing
 		if abs(wrap(shown - curAngle)) > 1e-4 then
 			curAngle = shown
@@ -1613,7 +1661,8 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 end))
 
 frame:SetScript("OnShow", function()
-	accum, hasAngle, etaArrive = 0, false, nil -- shown again (after a flight, a loading screen): the time is taken afresh
+	still.at = nil
+	accum, hasAngle, etaArrive, etaSettled = 0, false, nil, true -- shown again (after a flight, a loading screen): the time is taken afresh
 end)
 -- Another addon taking the arrow out of sight is told once (ns.WatchSight).
 -- After the OnShow above: SetScript drops a hooked script.
@@ -1710,6 +1759,7 @@ function Arrow:OnSettings()
 	sharpen()
 	applyLook()
 	applyPosition()
+	still.at = nil
 	self:Refresh()
 end
 
@@ -1785,7 +1835,7 @@ function Arrow:OnTarget(target)
 	labelText:SetText(withTargetWarning(ownLabel(target)))
 	-- No escort to look for any more: the NPC's nameplates are not noted (Nav/Escort.lua).
 	if not (target and target.escort) and Nav.escort then Nav.escort.Stop() end
-	mode, hasAngle, routeSeen, loneSeen, warning = nil, false, -1, -1, nil
+	mode, hasAngle, routeSeen, loneSeen, warning, still.at = nil, false, -1, -1, nil, nil
 	syncTimer()
 	self:Refresh()
 end
@@ -1793,14 +1843,17 @@ end
 -- Show/hide from outside OnUpdate (target change, events, ticker).
 function Arrow:Refresh()
 	if frame:IsShown() then
+		if stillState() == "still" then return end
 		sample(0)
 	elseif shouldShow() then
+		still.at = nil
 		local state = Nav.Sample()
 		if not Nav.IsHiddenState(state) then
 			frame:Show()
 			sample(0)
 		end
 	elseif idleShown() then
+		still.at = nil
 		frame:Show()
 		sample(0)
 	end
@@ -1809,6 +1862,7 @@ end
 -- The area or what it gives changed (the Engine's AREA_CHANGED): the roam line is written again.
 ns.On("AREA_CHANGED", function()
 	if mode == "roam" then mode = nil end
+	still.at = nil
 	Arrow:Refresh()
 end)
 
