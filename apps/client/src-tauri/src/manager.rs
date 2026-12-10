@@ -110,7 +110,8 @@ impl Engine {
 		}
 		let (updates, auto_install, running) = {
 			let state = self.lock();
-			let updates: Vec<(&'static str, &'static str, String)> = view(&state).products.into_iter().filter(|p| p.status == "update").filter_map(|p| p.latest.map(|l| (p.id, p.name, l.version))).collect();
+			let updates: Vec<(&'static str, &'static str, String)> =
+				view(&state).products.into_iter().filter(|p| p.status == "update").filter_map(|p| p.latest.map(|l| (p.id, p.name, l.version))).collect();
 			(updates, state.settings.auto_install, state.game_running)
 		};
 		if updates.is_empty() {
@@ -351,5 +352,17 @@ mod tests {
 		let three = installed(&names(&["Polestar 0.4.2.2", "Polestar Recorder 0.4.2.2", "Forever Dungeon Quests 2.28.2"]));
 		assert_eq!(three, "Polestar 0.4.2.2, Polestar Recorder 0.4.2.2 and Forever Dungeon Quests 2.28.2 installed. Restart the game (or /reload) to load them.");
 		assert_eq!(three.matches("Restart the game").count(), 1);
+	}
+
+	#[test]
+	fn arcade_status_handles_existing_install_and_missing_release() {
+		use super::status;
+		// An Arcade folder from an older Polestar zip updates when a newer release exists.
+		assert_eq!(status(true, false, true, Some("0.5.0"), Some("0.4.5")), "update");
+		assert_eq!(status(true, false, true, Some("0.5.0"), Some("0.5.0")), "upToDate");
+		// When no Arcade asset is published yet, it says unavailable rather than erroring or removing.
+		assert_eq!(status(true, false, true, None, Some("0.4.5")), "unavailable");
+		assert_eq!(status(true, false, true, None, None), "unavailable");
+		assert_eq!(status(true, false, true, Some("0.5.0"), None), "install");
 	}
 }
