@@ -262,9 +262,11 @@ const dash = () => new Canvas(16, 4).fill(sdf.box(4, 2, 4, 1), WHITE, { feather:
 // lays itself; both 32 px for 16 units.
 const corner = () => new Canvas(32, 32).fill(sdf.circle(32, 32, 32), WHITE);
 const cornerRim = () => new Canvas(32, 32).fill(sdf.ring(32, 32, 31, 2), WHITE);
-// The pill's cap (the left half of a capsule 32 high): tabs and buttons.
-const cap = () => new Canvas(16, 32).fill(sdf.circle(16, 16, 16), WHITE);
-const capRim = () => new Canvas(16, 32).fill(sdf.ring(16, 16, 15, 2), WHITE);
+// The pill's cap (the left half of a capsule 32 units high, 2x supersampled
+// like corner/cornerRim so the rim stays 1 unit thick to match the straight
+// top and bottom edges, #5869): tabs and buttons.
+const cap = () => new Canvas(32, 64).fill(sdf.circle(32, 32, 32), WHITE);
+const capRim = () => new Canvas(32, 64).fill(sdf.ring(32, 32, 31, 2), WHITE);
 
 // Sheen's glare: light across a pane of glass, two diagonal bands (a broad
 // soft one and a narrow one beside it) from the top right toward the bottom
