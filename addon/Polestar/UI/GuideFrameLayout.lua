@@ -885,8 +885,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not banner:IsShown() then return at end
 			return place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
 		end
-		-- Super compact on a step: the goal leads, the rest is plain text by it: under it, or over it while the
-		-- window grows upward (ui.growUp), so the goal keeps the edge that stays put.
+		-- Super compact on a step: the goal leads, the notice right over it; While you're here and the journey are
+		-- plain text under it, or over the notice while the window grows upward (ui.growUp), so the goal keeps the
+		-- edge that stays put.
 		local by = mini and not gearRow and state == "steps"
 		local up = by and ns.Get("ui.growUp") and true or false
 		if not by then y = placeBanner(y) end
@@ -913,12 +914,12 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = stack(list, y, UI.StepList.Layout(width, min(kept, limit) - outer - y))
 			end
 		elseif state == "steps" then
-			-- Over the goal: the banner, While you're here, then the journey, next to it.
+			-- Over the goal: While you're here, then the journey (growing upward), then the notice, next to it.
 			if up then
-				y = placeBanner(y)
 				if GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
 				y = stackJourney(y, width)
 			end
+			if by then y = placeBanner(y) end
 			local cx = inset("card")
 			card:SetWidth(width - cx - room)
 			fit.fixed = layoutCard(width - cx - room)
@@ -935,7 +936,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not up then y = stackJourney(y, width) end
 			-- "While you're here": between the step's goals and "Then:".
 			if not up and GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
-			if by and not up then y = placeBanner(y) end
 			if after:IsShown() then y = place("after", after, y, layoutAfter(width), width) end
 			if along:IsShown() then y = place("along", along, y, layoutAlong(width), width) end
 			if upnext:IsShown() then

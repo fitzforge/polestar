@@ -797,10 +797,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h
 	end
 
-	-- Super compact (GF.Minimal): the notice on one line, as the compact heads-up card is (UI/ClassToast.lua):
-	-- its glyph, its first line cut short (the whole text in the tooltip), its main action a button, a second
-	-- one in the ⋯ menu, the × last. ONE_PAD: the room over and under the line.
-	local ONE_PAD = 6
+	-- Super compact (GF.Minimal): the notice on one line of text, as the compact heads-up card is
+	-- (UI/ClassToast.lua): its glyph, its first line cut short (the whole text in the tooltip), its main action
+	-- the accent link on the right, a second one in the ⋯ menu, the × last. ONE_PAD: the room over and under it.
+	local ONE_PAD, ONE_SHARE = 6, 0.45
 	local function fullBanner()
 		banner.psOneLine = nil
 		banner.Icon:ClearAllPoints()
@@ -810,14 +810,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		banner.Text:SetWordWrap(true)
 		banner.Close:ClearAllPoints()
 		banner.Close:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -5, -3)
-		banner.OneAct:Hide()
 		banner.OneMore:Hide()
 		banner.OneTip:Hide()
 	end
 	local function oneLine(width)
 		local W = ns.Widgets
-		if not rawget(banner, "OneAct") then
-			banner.OneAct = W.Button(banner, "", function() GF.TakeBanner() end, { primary = true })
+		if not rawget(banner, "OneMore") then
 			banner.OneMore = W.IconButton(banner, "menu", 24, L["More"], function(self)
 				W.ShowMenu(self, { { text = banner.Later.Label:GetText(), onClick = function() GF.LaterBanner() end } })
 			end)
@@ -836,9 +834,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		banner.psOneLine = true
 		local full = banner.Text:GetText() or ""
 		banner.psFull = full
-		local act = banner.Jump:IsShown() and banner.OneAct or nil
+		local jump = banner.Jump:IsShown() and banner.Jump or nil
 		local more = banner.Later:IsShown()
-		banner.Jump:Hide()
 		banner.Later:Hide()
 		local h = banner.Text:GetLineHeight() or 12
 		local right = 5
@@ -846,21 +843,18 @@ ns.UI.GuideFrame.Part(function(GF)
 		local moreAt = right
 		banner.OneMore:SetShown(more)
 		if more then right = right + banner.OneMore:GetWidth() + 2 end
-		if act then
-			act.psDefault = banner.Jump.psDefault
-			act.Label:SetWidth(0)
-			act.Label:SetWordWrap(false)
-			W.SetButtonText(act, banner.Jump.Label:GetText())
-			act:SetHeight(Theme.Metric("buttonH", 28))
+		if jump then
 			-- A long label ("Choose where to level next") is cut short: the notice's own words keep most of the line.
-			local cap = floor(width * 0.45)
-			if act:GetWidth() > cap then
-				act:SetWidth(cap)
-				act.Label:SetWidth(math.max(1, cap - 2 * Theme.Metric("buttonPad", 16)))
+			local label = jump.Label
+			label:SetWidth(0)
+			local textW, cap = label:GetStringWidth(), floor(width * ONE_SHARE) - 16
+			if textW > cap then
+				label:SetWidth(math.max(1, cap))
+				textW = cap
 			end
-			h = math.max(h, act:GetHeight())
+			jump:SetWidth(floor(textW + 16 + 0.5))
+			h = math.max(h, jump:GetHeight())
 		end
-		banner.OneAct:SetShown(act ~= nil)
 		if banner.Close:IsShown() or more then h = math.max(h, 24) end
 		local mid = -(ONE_PAD + h / 2)
 		banner.Icon:ClearAllPoints()
@@ -869,10 +863,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		banner.Close:SetPoint("RIGHT", banner, "TOPRIGHT", -5, mid)
 		banner.OneMore:ClearAllPoints()
 		banner.OneMore:SetPoint("RIGHT", banner, "TOPRIGHT", -moreAt, mid)
-		if act then
-			act:ClearAllPoints()
-			act:SetPoint("RIGHT", banner, "TOPRIGHT", -(right + 4), mid)
-			right = right + 4 + act:GetWidth()
+		if jump then
+			jump:ClearAllPoints()
+			jump:SetPoint("RIGHT", banner, "TOPRIGHT", -(right + 4), mid)
+			right = right + 4 + jump:GetWidth()
 		end
 		banner.Text:SetWordWrap(false)
 		banner.Text:SetText(full:match("^[^\n]*"))

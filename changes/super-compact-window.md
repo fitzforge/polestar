@@ -6,8 +6,10 @@ section: players
   its place once it is done. While you're here, and the journey of a trip
   while Show the journey is on, stand by it as plain text: under it, or over
   it when the window grows upward; a click on a heading folds it away. The
-  window's notices take one line, their action a button and the whole text
-  on hover. The Polestar star at the right opens the window's menu, which
+  window's notices take one line right over the goal, their action a link
+  and the whole text on hover; a compact heads-up card on the window shows
+  its action as a link too. The Polestar star at the right opens the
+  window's menu, which
   also holds Skip and the other header buttons; drag the window anywhere,
   the goal's bar too, to move it. Its Pill bar switch puts the goal on a
   rounded pill of its own over the world, with no window behind it; the

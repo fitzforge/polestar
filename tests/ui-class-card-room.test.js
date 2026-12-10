@@ -153,6 +153,35 @@ test('the compact heads-up card caps a long button and leaves a short one as it 
 	assert.ok(out.short.w < cap && out.short.w > 0, `a short label keeps its own width (${out.short.w})`);
 });
 
+// On super compact's window the compact card's action is the accent link (as the window's notices show theirs),
+// cut short as the button is; on its own spot, or off super compact, the gold button again.
+test("on super compact's window the compact card's action is a link; elsewhere the gold button", () => {
+	const [out] = run(`
+		Polestar.Set("toasts.headsup.compact", true)
+		local function look()
+			local l = CT.frame.ActLink
+			return { button = CT.frame.Act:IsShown(), link = l:IsShown(), text = l.Label:GetText(), w = l:GetWidth(),
+				card = CT.frame:GetWidth() }
+		end
+		local card = {}
+		for k, v in pairs(CARD) do card[k] = v end
+		card.act = { label = "Show me the auctioneer and the rest of the long way there", run = function() end }
+		CT.ShowCard(card)
+		stub.advance(1)
+		local res = { plain = look() }
+		Polestar.Set("ui.minimal", true)
+		stub.advance(1)
+		res.mini = look()
+		Polestar.Set("toasts.headsup.place", "free")
+		stub.advance(1)
+		res.free = look()
+		emit(res)`);
+	assert.deepEqual([out.plain.button, out.plain.link], [true, false], 'the full window: the gold button');
+	assert.deepEqual([out.mini.button, out.mini.link, out.mini.text], [false, true, 'Show me the auctioneer and the rest of the long way there'], 'super compact: the link, the same words');
+	assert.ok(out.mini.w <= Math.floor(out.mini.card * 0.45), `cut short at 45% of the card (${out.mini.w} / ${out.mini.card})`);
+	assert.deepEqual([out.free.button, out.free.link], [true, false], 'on its own spot: the gold button again');
+});
+
 test('under the cap the goals scroll in whole rows: every stop and the last one start on a row', () => {
 	const [first, stops] = run(`
 		local last = goals.psContentH - goals.psViewH

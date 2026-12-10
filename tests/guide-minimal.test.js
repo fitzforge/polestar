@@ -111,8 +111,8 @@ test('While you are here stays as plain text under the goal in super compact, fo
 	assert.deepEqual([unfolded.rows, unfolded.height], [full.rows, mini.height], 'another click brings them back');
 	assert.equal(banner.banner, true, 'the closed tab offers itself');
 	assert.deepEqual([banner.bannerFill, banner.bannerRule], [false, false], 'the banner is plain text: no tint, no rule');
-	assert.ok(banner.bannerY < banner.hereY && banner.hereY < banner.cardY, `goal, While you are here, banner, top down (${banner.cardY}, ${banner.hereY}, ${banner.bannerY})`);
-	assert.ok(up.bannerY > up.hereY && up.hereY > up.cardY, `growing upward: banner, While you are here, goal, top down (${up.bannerY}, ${up.hereY}, ${up.cardY})`);
+	assert.ok(banner.bannerY > banner.cardY && banner.cardY > banner.hereY, `banner, goal, While you are here, top down (${banner.bannerY}, ${banner.cardY}, ${banner.hereY})`);
+	assert.ok(up.hereY > up.bannerY && up.bannerY > up.cardY, `growing upward: While you are here, banner, goal, top down (${up.hereY}, ${up.bannerY}, ${up.cardY})`);
 	assert.equal(up.rows, full.rows);
 	assert.equal(again.rows, full.rows, 'the window hidden and shown again brings the rows back');
 	assert.deepEqual([back.nav, back.mini, back.grip, back.ring], [true, false, true, false], 'leaving the mode brings the bars and the panel back');
@@ -170,7 +170,8 @@ local function look()
 	stub.advance(1)
 	local p = rawget(B, "psPill")
 	local jf = Polestar.UI.JourneyPanel.frame
-	return { text = B.Text:GetText(), wrap = B.Text.wordWrap, act = rawget(B, "OneAct") and B.OneAct:IsShown() and B.OneAct.Label:GetText() or false,
+	local onLine = B.Jump:IsShown() and select(1, B.Jump:GetPoint(1)) == "RIGHT"
+	return { text = B.Text:GetText(), wrap = B.Text.wordWrap, act = onLine and B.Jump.Label:GetText() or false,
 		jump = B.Jump:IsShown(), close = B.Close:IsShown(), h = px(B:GetHeight()), pill = p and p.rim.top:IsShown() or false,
 		fill = B.Fill:IsShown(), y = select(5, B:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
 		journey = jf:IsShown(), journeyY = jf:IsShown() and select(5, jf:GetPoint(1)) or false, rule = jf.Head.Rule:IsShown() }
@@ -190,12 +191,12 @@ res.back = look()
 emit(res)`) }).emitted.at(-1);
 	const { full, slim, pill, off, back } = out;
 	assert.deepEqual([full.act, full.jump, full.wrap], [false, true, true], 'the full window: its Reopen link under the text');
-	assert.deepEqual([slim.act, slim.jump, slim.close, slim.wrap], ['Reopen', false, true, false], 'super compact: one line, Reopen a button, the × kept');
+	assert.deepEqual([slim.act, slim.jump, slim.close, slim.wrap], ['Reopen', true, true, false], 'super compact: one line, the Reopen link at its end, the × kept');
 	assert.equal(slim.text, full.text, 'the same words');
 	assert.ok(slim.h <= 40, `one line high (${slim.h})`);
 	assert.deepEqual([slim.pill, slim.fill, pill.pill, pill.fill], [false, false, false, false], 'plain text on both bars: no pill, no tint');
 	assert.deepEqual([pill.act, pill.h], [slim.act, slim.h], 'the same one line on the pill bar');
-	assert.ok(pill.y < pill.journeyY && pill.journeyY < pill.cardY, `goal, journey, notice top down (${pill.cardY}, ${pill.journeyY}, ${pill.y})`);
+	assert.ok(pill.y > pill.cardY && pill.cardY > pill.journeyY, `notice, goal, journey top down (${pill.y}, ${pill.cardY}, ${pill.journeyY})`);
 	assert.deepEqual([slim.journey, slim.rule, pill.journey], [true, false, true], 'the journey under the goal, plain, no rule');
 	assert.equal(off.journey, false, 'Show the journey off: none');
 	assert.deepEqual([back.act, back.jump, back.wrap, back.h, back.journey, back.rule], [false, true, true, full.h, true, true], 'back in the full window: as it was');
