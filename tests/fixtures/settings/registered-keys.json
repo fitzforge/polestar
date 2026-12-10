@@ -73,6 +73,7 @@
 	"gear.enabled",
 	"gear.hideForPawn",
 	"gear.minUpgrade",
+	"gear.mode.WARRIOR",
 	"gear.pickTooltip",
 	"gear.rewards",
 	"gear.spec.WARRIOR",
