@@ -23474,14 +23474,21 @@ function Engine.LaterAcceptGuide(questID)
 	return nil
 end
 
--- Whether the loaded guide takes quest q as an escort (a goal of it with
--- the compiled `escort`: its accept or the escort's own line, Zimmix's Great
--- Escape). Automation leaves such an accept to a player in a group (#2708).
+-- Whether quest q is an escort: in the known escort quest set
+-- (Core/EscortQuests.lua), or a goal of any open guide tab with the compiled
+-- `escort` (its accept or the escort's own line, Zimmix's Great Escape).
+-- Automation leaves such an accept to a player in a group (#2708).
 function Engine.EscortQuest(questID)
-	if not (guide and questID) then return false end
-	for _, step in ipairs(guide.steps) do
-		for _, goal in ipairs(step.goals) do
-			if goal.quest == questID and goal.escort then return true end
+	if not questID then return false end
+	if ns.EscortQuests and ns.EscortQuests.IsEscort(questID) then return true end
+	for i = 1, #tabs do
+		local g = tabs[i].guide
+		if g and g.steps then
+			for _, step in ipairs(g.steps) do
+				for _, goal in ipairs(step.goals) do
+					if goal.quest == questID and goal.escort then return true end
+				end
+			end
 		end
 	end
 	return false
