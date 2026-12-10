@@ -40,6 +40,34 @@ test('opposite-side NPCs get a kill goal', () => {
  assert.equal(run({ faction: 'H' }).kind, 'kill');
 });
 
+test('reopening a Lookup NPC guide after a previous visit clears the stale arrival latch (#5962)', () => {
+	const codex = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/codex/lookup.json'), 'utf8'));
+	codex.npcs[5099] = { id: 5099, name: 'Friendly Guide', level: 18, faction: 'A', rare: false, elite: false, boss: false, instance: null, roles: [], spawns: [{ map: 9001, x: 52, y: 50, f: 'e' }] };
+	const pack = writeCodexPack(codex);
+	const maps = Object.entries(codex.frames).map(([id, frame]) => `w.addMap(${id}, ${luaValue({ name: codex.zones[id].name, ...frame })})`).join('\n');
+	try {
+		const out = runAddon({
+			stubs: ['stub_world.lua'],
+			before: `${pack.stubLua}\nlocal w = stub.world\n${maps}\nw.level = 20\nw.race, w.raceName, w.faction = "Human", "Human", "Alliance"\nw.class, w.className = "WARRIOR", "Warrior"\nw.moveTo(9001, 10, 10)`,
+			addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Lookup/Lookup.xml'] }],
+			login: true,
+			script: `assert(Polestar.Codex.Load())
+local E = Polestar.Engine
+local id = assert(Polestar.Lookup.Guide("npc", 5099, 1))
+-- Visit the NPC once so the arrival goal completes and latches in CharState.manual.
+stub.world.moveTo(9001, 52, 50)
+stub.advance(2)
+local doneFirst = E.GetStepIndex() == nil
+-- Move away, close the tab, and ask Lookup for a guide to the same NPC again.
+stub.world.moveTo(9001, 10, 10)
+for i, t in ipairs(E.GetTabs()) do if t.guideId == id then E.CloseTab(i, true); break end end
+local id2 = assert(Polestar.Lookup.Guide("npc", 5099, 1))
+emit({ doneFirst = doneFirst, reopenedStep = E.GetStepIndex() or false, sameId = id == id2 })`,
+		}).emitted[0];
+		assert.deepEqual(out, { doneFirst: true, reopenedStep: 1, sameId: true });
+	} finally { pack.cleanup(); }
+});
+
 test('the Lookup kill goal feeds the target button', () => {
  const { spawnSync } = require('node:child_process');
  const { buildProgram, parseEmitted, ROOT } = require('./helpers/lua');
