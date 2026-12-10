@@ -600,7 +600,6 @@ step Jereman
   accept 96978                          -- Violent Venison
 
 step Unmarked Grave
-step Examine the unmarked grave
   only Alliance
   tip At the northern end of Mourning's Rest: something has dug up the grave. The Fleshflay Raveners around it carry what was taken.
   accept 90702                          -- Disturbed Grave
