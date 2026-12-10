@@ -1,0 +1,33 @@
+# Hand-written farming guide. The compiler turns `collect <item> xN nearest` into
+# farm spots: clusters of mobs that drop the item, picked by the player's level and
+# faction, with the bag count `xN`. Item ids checked on Wowhead: 2589 Linen, 2592
+# Wool, 4306 Silk, 4338 Mageweave, 14047 Runecloth.
+#
+# This is farming for gold or stock, not the profession route: Polestar's own
+# profession guides already cover the materials a recipe needs.
+
+guide forever/professions/farming-cloth
+title Cloth Farming
+category Professions
+levels 1-60
+zone Azeroth
+
+step Linen Cloth (1-20)
+  tip Dropped by humanoids in the starting zones and the early camps of both continents. The arrow picks the closest camp for your level and faction.
+  collect 2589 x20 nearest
+
+step Wool Cloth (15-30)
+  tip Dropped by humanoids in the mid teens and twenties: farms, mines and camps across the Eastern Kingdoms and Kalimdor.
+  collect 2592 x20 nearest
+
+step Silk Cloth (30-40)
+  tip Dropped by humanoids in the thirties: the camps of Stranglethorn, Arathi, Hillsbrad and the like.
+  collect 4306 x20 nearest
+
+step Mageweave Cloth (40-50)
+  tip Humanoids in the forties drop it: the higher camps of the old world and the first of the contested zones.
+  collect 4338 x20 nearest
+
+step Runecloth (50-60)
+  tip Humanoids in the fifties and sixties: the high-level camps and dungeons of both continents.
+  collect 14047 x20 nearest
