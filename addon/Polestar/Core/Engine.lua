@@ -21048,7 +21048,7 @@ function Engine.LevelTarget(level)
 	return nil
 end
 
--- Items the active guide still needs in the bags, so they are kept, never
+-- Items the open guides still need in the bags, so they are kept, never
 -- sold (QoL/Vendor.lua, QoL/Keep.lua): from the live step on, a `use` goal's
 -- item, a `collect`'s, a `buy`'s or `auction`'s, a `craft`'s reagents and the item an
 -- `accept` starts from; and before it, a quest `collect` whose quest is in
@@ -21057,11 +21057,44 @@ end
 -- -> { [itemID] = the first step that needs it }, built once per evaluation
 -- (read it, do not keep it).
 Own.kept = {}
+function Own.keptTabs()
+	local k = Own.kept
+	if k.list and k.generation == generation and k.n == #tabs and k.active == tabs[activeIndex] then return k.list end
+	local was = loaded
+	sync()
+	local list = {}
+	k.list, k.generation, k.n, k.active = list, generation, #tabs, tabs[activeIndex]
+	for i = 1, #tabs do
+		local t = tabs[i]
+		use(t)
+		local items = Own.keptOf()
+		if next(items) ~= nil then
+			list[#list + 1] = { guide = t.guide, items = items, active = (i == activeIndex) }
+		end
+	end
+	use(was or tabs[activeIndex])
+	for i = 2, #list do -- the active tab first, the others in tab order
+		if list[i].active then table.insert(list, 1, table.remove(list, i)) break end
+	end
+	return list
+end
+
 function Engine.KeptItems()
 	local k = Own.kept
-	if k.items and k.generation == generation and k.guide == guide then return k.items end
+	local list = Own.keptTabs()
+	if k.merged and k.mergedList == list then return k.merged end
+	local merged = {}
+	k.merged, k.mergedList = merged, list
+	for _, e in ipairs(list) do
+		for item, s in pairs(e.items) do
+			if merged[item] == nil then merged[item] = s end
+		end
+	end
+	return merged
+end
+
+function Own.keptOf()
 	local items = {}
-	k.items, k.generation, k.guide = items, generation, guide
 	local live = computed
 	if not (guide and live) then return items end
 	if not player then refreshPlayer() end
@@ -21190,17 +21223,22 @@ function Own.ahead.build()
 end
 
 -- The guides whose steps use itemID, for its tooltip (QoL/Keep.lua), in
--- route order: the active guide first when it still needs the item
--- (Engine.KeptItems; step: that step's index in the guide, as the Engine
+-- route order: the open tabs that still need the item, the active one first
+-- (Own.keptTabs; step: that step's index in the guide, as the Engine
 -- counts it), then the guides ahead (step nil: not looked up for a guide
 -- that is not loaded). -> { { guide = g, step = s | nil }, ... } | nil
 function Engine.ItemGuides(itemID)
 	if type(itemID) ~= "number" then return nil end
-	local out = {}
-	local s = Engine.KeptItems()[itemID]
-	if s and guide then out[1] = { guide = guide, step = s } end
+	local out, listed = {}, {}
+	for _, e in ipairs(Own.keptTabs()) do
+		local s = e.items[itemID]
+		if s then
+			out[#out + 1] = { guide = e.guide, step = s }
+			listed[e.guide.id] = true
+		end
+	end
 	for _, id in ipairs(Own.ahead.build()[itemID] or NONE) do
-		local g = Guides.Get(id)
+		local g = not listed[id] and Guides.Get(id)
 		if g then out[#out + 1] = { guide = g } end
 	end
 	return out[1] and out or nil

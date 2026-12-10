@@ -70,3 +70,12 @@ test('a second call answers the same from the cached index', () => {
 	const [out] = run('emit({ a = ids(E.ItemGuides(901)), b = ids(E.ItemGuides(901)) })');
 	assert.deepEqual(out.a, out.b);
 });
+
+test('another open tab keeps its items and is listed with its step', () => {
+	const [out] = run(`
+		E.OpenTab("test/b", false)
+		stub.advance(0.6)
+		emit({ list = ids(E.ItemGuides(901)), kept = E.KeptItems()[901] or false })`);
+	assert.deepEqual(out.list, ['test/b:2']);
+	assert.equal(out.kept, 2);
+});
