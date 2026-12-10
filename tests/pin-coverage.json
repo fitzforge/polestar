@@ -912,6 +912,42 @@
 		"5795": {
 			"title": "Bug: Guide complete page says \"Your level 23\" -- the correct word here is the contraction: \"You're\"",
 			"why": "NOT-A-FIX: closed by its reporter less than a minute after filing; no change made"
+		},
+		"2754": {
+			"title": "Cursor indicator missing in \"What went wrong?\"",
+			"why": "NOT-A-FIX: toniles checked it in game on 0.4.3.1 (the caret shows while typing and a click places it), and the pull request held for it (#2886) closed unmerged; the report box's caret and scrolling work came with #1905, pinned in tests/ui-report.test.js; no change made for this report"
+		},
+		"3638": {
+			"title": "Polestar Client - Doubled message after updating",
+			"why": "HOLDS (client): the Polestar Client's Update all message (apps/client/src-tauri/src/manager.rs, community.rs, #3953), outside the addon's and forge's tests; the Client has no test harness for its messages"
+		},
+		"4340": {
+			"title": "Awkward/unclear phrasing",
+			"why": "HOLDS (text): the While you're here off-route tooltip's wording (addon/Polestar/Core/Engine.lua:18269 and the nine translations, 54d7c2f0c1); a wording change has no behaviour to pin"
+		},
+		"4373": {
+			"title": "Krol'dok Stronghold wrong location",
+			"why": "HOLDS (data): data/codex/entrances.json kroldok-stronghold at 37.5,38.2, the cave on the hill, from players' recordings (25 people walking in), where the pick-up leads"
+		},
+		"4481": {
+			"title": "Thunder Lizard Tail",
+			"why": "HOLDS (guide): the Cooking guide's default way no longer asks for Thunder Lizard Tails; the step (guides/forever/professions/cooking.guide:469) runs only on the meat way (when way meat) and gathers from the nearest herds (nearest gather)"
+		},
+		"4513": {
+			"title": "Second half of trial of the sea lion doesn't start",
+			"why": "HOLDS (guide): guides/forever/class/druid/aquatic-form.guide:103 and :167 join the two halves at the Shrine of Remulos (use 15883 quest 272.1 / 30.1 @36.0,41.4) before the hand-in"
+		},
+		"4569": {
+			"title": "Buy Pattern: Azure Silk Cloak In Dalaran",
+			"why": "HOLDS (data): forever-db/corrections/npcs.json gives Norvin Alderman the Alliance side (players' recordings: 7 people, all Alliance), so the Tailoring guide no longer offers him to the Horde"
+		},
+		"4580": {
+			"title": "Lar'Korwi quest",
+			"why": "HOLDS (guide): the Lar'korwi step has a use row for each item: Torwa's Pouch, the Preserved Threshadon Meat and the Preserved Pheromone Mixture (guides/forever/alliance/50-60/03-winterspring.guide:288-290, guides/forever/horde/50-60/06-silithus.guide:329-331)"
+		},
+		"4636": {
+			"title": "blood tinged skies \"dreams\" questline",
+			"why": "HOLDS (data): forever-db/corrections/quests.json starts Demon Dogs, Blood Tinged Skies and Carrion Grubbage with Tirion Fordring at his house (npc 1855), not Lord Tirion Fordring in Hearthglen (recordings: 25 accepts at the house)"
 		}
 	},
 	"records": {
