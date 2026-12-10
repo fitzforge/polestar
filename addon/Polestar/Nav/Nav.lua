@@ -1175,7 +1175,10 @@ end)
 ns.On("NAV_ARRIVED", function(t)
 	if not (trip and trip.target == t and trip.ends == "arrive") then return end
 	ns.After(0, function()
-		if trip and trip.target == t then Nav.EndTrip(true) end
+		if trip and trip.target == t then
+			if trip.onArrive and trip.onArrive(t) then return end
+			Nav.EndTrip(true)
+		end
 	end)
 end)
 

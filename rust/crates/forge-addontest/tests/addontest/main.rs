@@ -380,6 +380,8 @@ mod nav_pack;
 mod nav_pins;
 #[path = "nav-pins-look.rs"]
 mod nav_pins_look;
+#[path = "nav-places.rs"]
+mod nav_places;
 #[path = "nav-prompts.rs"]
 mod nav_prompts;
 #[path = "nav-reported.rs"]

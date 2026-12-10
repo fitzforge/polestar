@@ -36,6 +36,7 @@
 	<Script file="TrainerPanel.lua"/>
 	<Script file="UpdateCard.lua"/>
 	<Script file="AuctionBuys.lua"/>
+	<Script file="Places.lua"/>
 	<Script file="LiminalCard.lua"/>
 	<Script file="JourneyPanel.lua"/>
 	<Script file="GamepadGuide.lua"/>
