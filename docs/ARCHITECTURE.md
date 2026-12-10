@@ -8400,13 +8400,16 @@ or only ever runs on a click or a key.
 - **The list** (`Matcher.lua`): players who share a quest, best first (more
   quests in common, the live step's, nearer, not grouped, fresh), filtered by
   the languages searched (`langs.<letter>`, `acceptAll`; the door offers the
-  region's and your own). Whisper and Invite on each row; Invite on a player in a group
+  region's and your own) and optionally by your current zone (`sameZoneOnly`,
+  off by default). Whisper and Invite on each row; Invite on a player in a group
   whispers the ask message instead. In a group, only its leader with room
   invites; the list folds when you can't.
 - **Grouping** (`Group.lua`): with `autoGroup` (off by default) on both
-  sides and our own search running, the player found is invited, or asked
-  to invite (`G`), and an invitation is accepted only from a player the
-  finder expects for a quest of that search.
+  sides and our own search running, a player within reach (same zone, or
+  within 10 levels while `sameZoneOnly` is off) is invited, or asked to
+  invite (`G`), and an invitation is accepted only from a player within reach
+  whom the finder expects for a quest of that search. Players outside reach
+  stay in the list for a manual invite unless `sameZoneOnly` is on.
 - **Messages** (`Messages.lua`): announce, invite, ask, hello, goodbye, each
   a switch (`<kind>On`) and a text (`announceMsg`, ..., in English for every
   client, Options' text rows); `{quests}` and `{progress}` are filled when
