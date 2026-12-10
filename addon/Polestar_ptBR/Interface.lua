@@ -1955,7 +1955,7 @@ L["Run back to %s, your corpse is inside: %s (%s)."] = "Corra de volta para %s, 
 L["%s (your corpse is inside)"] = "%s (seu cadáver está lá dentro)"
 L["the dungeon"] = "a masmorra"
 L["Your corpse is inside %s: run back in through its entrance."] = "Seu cadáver está lá dentro (%s): corra de volta e entre pela entrada."
--- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
+L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = "%s é visto apenas pelos mortos. A seta leva até aqui primeiro. Seu cadáver é marcado no mapa."
 
 -- QoL/Social.lua
 L["Accepted a summon from %s to %s."] = "Evocação de %s para %s aceita."
@@ -2273,7 +2273,7 @@ L["Needed for %s."] = "Necessária para %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s oferece uma destas por semana: aceite-a se for a desta semana."
 L["After the run: Hand in the quests"] = "Depois da masmorra: Entregar as missões"
 L["Prerequisite quests first, about %s."] = "Primeiro missões de pré-requisito, cerca de %s."
--- L["Get the %s for the pad to %s"] = ""
+L["Get the %s for the pad to %s"] = "Pegue %s para usar a plataforma de teleporte até %s"
 L["Unlocks a teleport to %s from %s"] = "Desbloqueia um teleporte de %s para %s"
 L["Unlocks a teleport to %s from %s. Saves about %d min."] = "Desbloqueia um teleporte de %s para %s. Salva mais ou menos %d min."
 L["Left out because you skipped them: %s"] = "Deixados de lado pois você os pulous: %s"
