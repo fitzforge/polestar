@@ -84,15 +84,15 @@ return {
 	-- Step 13: Out of the river
 	["Out of the river"] = "離開河流",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：從水壩的岩架掉下去，會落入下方的河中，也就是{zone:1437}。在約65,77的瀑布之前，及早從西岸爬出來：從瀑布掉下去會摔死。然後向西北走到道路上，沿路向北越過{area:880}進入阿拉希；如果你的爐石設定在{area:272}，就用爐石。"
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
-	["West bank, before the waterfall"] = "西岸，瀑布之前",
-	["West bank"] = "西岸",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Then go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi."] = "",
+	["The rocks above the falls"] = "",
+	["The pool below the falls"] = "",
+	["Out of the pool"] = "",
+	["North to the road"] = "",
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：從水壩的岩架掉下去，會落入下方的河中，也就是{zone:1437}。在約65,77的瀑布之前，及早從西岸爬出來：從瀑布掉下去會摔死。然後向西北走到道路上，沿路向北越過{area:880}進入阿拉希；如果你的爐石設定在{area:272}，就用爐石。"
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Your Hearthstone isn't ready yet: go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
@@ -106,4 +106,6 @@ return {
 	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：從水壩的岩架掉下去，會落入下方的河中，也就是{zone:1437}。在約65,77的瀑布之前，及早從西岸爬出來：從瀑布掉下去會摔死。然後向西北走到道路上，沿路向北越過{area:880}進入阿拉希；如果你的爐石設定在{area:272}，就用爐石。",
 	-- ["Round {area:1702}"] = "繞過{area:1702}",
 	-- ["Walk north through the camp and drop carefully down the steep slope to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "向北穿過營地，小心沿陡坡下到下方巖臺上的{object:424012}。跳偏只會滑到下面：貼著崖壁繞路走回上方即可。",
+	-- ["West bank"] = "西岸",
+	-- ["West bank, before the waterfall"] = "西岸，瀑布之前",
 }

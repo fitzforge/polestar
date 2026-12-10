@@ -84,13 +84,15 @@ return {
 	-- Step 13: Out of the river
 	["Out of the river"] = "Nehirden çık",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "Dikkat: barajın çıkıntısından inince altındaki nehre, {zone:1437} bölgesine düşersin. Yaklaşık 65,77'deki şelaleden epey önce batı kıyısından çık: düşüş öldürür. Sonra kuzeybatıya, yola git ve yolu kuzeye, {area:880} üzerinden Arathi'ye kadar takip et.",
-	["West bank, before the waterfall"] = "Batı kıyısı, şelaleden önce",
-	["West bank"] = "Batı kıyısı",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Then go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi."] = "",
+	["The rocks above the falls"] = "",
+	["The pool below the falls"] = "",
+	["Out of the pool"] = "",
+	["North to the road"] = "",
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "Dikkat: barajın çıkıntısından inince altındaki nehre, {zone:1437} bölgesine düşersin. Yaklaşık 65,77'deki şelaleden epey önce batı kıyısından çık: düşüş öldürür. Hearthstone'un henüz hazır değil: kuzeybatıya, yola git ve yolu kuzeye, {area:880} üzerinden Arathi'ye kadar takip et ya da hazır olunca Hearthstone ile {area:272}'e dön.",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Your Hearthstone isn't ready yet: go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
@@ -99,4 +101,10 @@ return {
 
 	-- Step 16: The hidden camp
 	["The hidden camp"] = "Gizli kamp",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "Dikkat: barajın çıkıntısından inince altındaki nehre, {zone:1437} bölgesine düşersin. Yaklaşık 65,77'deki şelaleden epey önce batı kıyısından çık: düşüş öldürür. Sonra kuzeybatıya, yola git ve yolu kuzeye, {area:880} üzerinden Arathi'ye kadar takip et.",
+	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "Dikkat: barajın çıkıntısından inince altındaki nehre, {zone:1437} bölgesine düşersin. Yaklaşık 65,77'deki şelaleden epey önce batı kıyısından çık: düşüş öldürür. Hearthstone'un henüz hazır değil: kuzeybatıya, yola git ve yolu kuzeye, {area:880} üzerinden Arathi'ye kadar takip et ya da hazır olunca Hearthstone ile {area:272}'e dön.",
+	-- ["West bank"] = "Batı kıyısı",
+	-- ["West bank, before the waterfall"] = "Batı kıyısı, şelaleden önce",
 }

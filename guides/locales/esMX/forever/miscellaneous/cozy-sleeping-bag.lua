@@ -84,13 +84,15 @@ return {
 	-- Step 13: Out of the river
 	["Out of the river"] = "Fuera del río",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "Cuidado: si caes de la cornisa de la presa, aterrizas en el río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, en torno a 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte pasando {area:880} hacia Arathi.",
-	["West bank, before the waterfall"] = "Orilla oeste, antes de la cascada",
-	["West bank"] = "Orilla oeste",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Then go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi."] = "",
+	["The rocks above the falls"] = "",
+	["The pool below the falls"] = "",
+	["Out of the pool"] = "",
+	["North to the road"] = "",
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, aprox. en 65,77: la caída mata. Tu piedra de hogar todavía no está lista: ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar hacia {area:272} cuando lo esté.",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Your Hearthstone isn't ready yet: go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
@@ -103,6 +105,8 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At the gate in {area:1057} between Arathi and {area:287}, turn north and follow the wall on the {area:287} side to a fallen cart leaning against it. Jump up the cart and its ladder onto the wall, then over the rocks to the hidden camp. Some characters cannot fit under the cargo netting at the camp; another race or a smaller form gets through."] = "En la puerta de {area:1057}, entre Arathi y {area:287}, gira al norte y sigue la muralla por el lado de {area:287} hasta un carro caído apoyado en ella. Salta al carro y sube por su escalera a la muralla, luego sobre las rocas hasta el campamento oculto. Algunos personajes no caben bajo la red de carga del campamento; otra raza o una forma más pequeña sí pasa.",
 	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, aprox. en 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar si la tienes vinculada en {area:272}.",
+	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "Cuidado: si caes de la cornisa de la presa, aterrizas en el río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, en torno a 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte pasando {area:880} hacia Arathi.",
+	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, aprox. en 65,77: la caída mata. Tu piedra de hogar todavía no está lista: ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar hacia {area:272} cuando lo esté.",
 	-- ["Out of the river"] = "Sal del río",
 	-- ["Round {area:1702}"] = "Rodea {area:1702}",
 	-- ["Stonetalon from the north"] = "Sierra Espolón desde el norte",
