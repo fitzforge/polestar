@@ -626,8 +626,8 @@ fn an_account_saved_before_0_4_6_keeps_group_finder_as_it_had_it_in_every_profil
 			report({{ joinedAtLogin = joinedAtLogin, kept = kept }})"#
 		),
 	);
-	assert_eq!(out["enabled"], false, "pre-0.4.6 active profile keeps Group Finder off");
-	assert_eq!(out["autoReply"], false, "pre-0.4.6 active profile keeps Let others find me off");
+	assert_eq!(out["enabled"], false, "pre-0.5.0 active profile keeps Group Finder off");
+	assert_eq!(out["autoReply"], false, "pre-0.5.0 active profile keeps Let others find me off");
 	assert_eq!(out["joinedAtLogin"], false, "Group Finder did not join its channel at login while kept off");
 	assert_eq!(out["sent"], 0, "nothing sent while off");
 	assert_eq!(out["storedEnabled"], false, "stored explicitly now that off is no longer the default");
@@ -678,7 +678,7 @@ fn a_profile_string_from_before_0_4_6_leaves_group_finder_untouched() {
 		local old = assert(P.Import(P.Pack('{"format":1,"categories":["fonts"],"migrations":["guideTextSize","skipGreyOn"],"settings":{"ui.textSize":1.3}}')))
 		emit({ enabled = Polestar.Get("groupFinder.enabled"), autoReply = Polestar.Get("groupFinder.autoReply"), old = old.settings })"#,
 	);
-	assert_eq!(out["enabled"], false, "this pre-0.4.6 account kept Group Finder off");
+	assert_eq!(out["enabled"], false, "this pre-0.5.0 account kept Group Finder off");
 	assert_eq!(out["autoReply"], false);
 	assert_eq!(out["old"], json!({ "ui.textSize": 1.3 }), "nothing added to the imported profile string");
 }

@@ -8350,9 +8350,9 @@ asks Party.lua only whether every member runs Polestar.
 ### Group Finder — Quests/GroupFinder.lua, GroupFinder/
 
 Players on the same quests who run Polestar, found and grouped with by a
-click. On by default since 0.4.6 (`groupFinder.enabled` and
+click. On by default since 0.5.0 (`groupFinder.enabled` and
 `groupFinder.autoReply`, Settings > Group Finder > Essentials; profiles
-saved before 0.4.6 keep their off state via the `groupFinderOn` migration);
+saved before 0.5.0 keep their off state via the `groupFinderOn` migration);
 auto-grouping, auto-retrying, sharing your position and opening near a quest
 stay off by default, and chat messages only ever run on a click or a key.
 

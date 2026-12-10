@@ -33,8 +33,8 @@ local OWN_LANGS = { e = false, f = false, d = false, s = false, i = false, p = f
 OWN_LANGS[LOCALE_LETTER[GetLocale and GetLocale() or "enUS"] or "e"] = true
 
 ns.RegisterDefaults("groupFinder", {
-	enabled = true,         -- the whole finder: joins its channel, listens, can search (on since 0.4.6; profiles saved before keep theirs)
-	autoReply = true,       -- answer other players' searches for quests you have, without a click (on since 0.4.6; profiles saved before keep theirs)
+	enabled = true,         -- the whole finder: joins its channel, listens, can search (on since 0.5.0; profiles saved before keep theirs)
+	autoReply = true,       -- answer other players' searches for quests you have, without a click (on since 0.5.0; profiles saved before keep theirs)
 	autoGroup = false,      -- invite / accept a player within reach who shares a quest, after a search, both sides on
 	sameZoneOnly = false,   -- list and auto-group only players in the same zone
 	autoRetry = false,      -- ask the search again every 10 s while nobody is found, 5 minutes at most
@@ -62,7 +62,7 @@ ns.RegisterDefaults("groupFinder", {
 })
 
 -- groupFinder.enabled and groupFinder.autoReply were off by default before
--- 0.4.6: a setting at its default is never stored, so a profile saved before
+-- 0.5.0: a setting at its default is never stored, so a profile saved before
 -- then that holds no value had them off (whether never touched or turned
 -- back off), and keeps them off (an account Polestar had seen, every stored
 -- profile, once). A fresh install starts on the new defaults, as does a
