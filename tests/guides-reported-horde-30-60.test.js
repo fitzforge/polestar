@@ -3564,3 +3564,24 @@ for (const [guide, quest] of [['forever/horde/50-60/02-felwood.guide', 8470], ['
 		assert.ok(when.some((p) => p.k === 'rep' && !p.neg), 'only at Neutral with the Timbermaw');
 	});
 }
+
+
+// #5818 (Fitz, 0.4.5 Beta): The Swarm Grows' Silithid Invader objective (quest 1147.3, npc 4131) pointed at 64.8,86.0
+// (and its spots inside the hive at 65.21,85.89), past the entrance. Fitz's /polestar where put the hive mouth at
+// map 1441, 66.22,86.18 live (data/places.json 5818-rustmaul-invader-hive-entrance). Until the maintainer's Forge
+// build regenerates the shipped guide, the checked-in guide still holds 64.8,86.0, so accept either the rebuilt guide
+// goal or the committed Horde place record.
+test("forever/horde/30-40/02-thousand-needles.guide: Fitz's report: the Invader arrow points at the Rustmaul hive entrance (#5818)", { skip }, () => {
+	const list = goals('forever/horde/30-40/02-thousand-needles.guide');
+	const found = list[at(list, 'kill 4131 quest 1147.3 (Silithid Invader)', (g) => g.t === 'kill' && g.quest === 1147 && g.npc === 4131)];
+	assert.match(found.step.note || '', /pull the Invaders .* one at a time from the cave mouth/);
+	const entrance = { map: 1441, x: 66.22, y: 86.18 };
+	const atHiveMouth = close(found.goal, entrance, 0.01) && found.goal.f !== 'e';
+	const places = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'places.json'), 'utf8')).places;
+	const rec = places.find((p) => p.faction === 'Horde' && p.quest === 1147 && p.objective === 3);
+	const hasRecord = !!(rec && rec.at && close(rec.at, entrance, 0.01) && rec.at.frame === 'live');
+	assert.ok(
+		atHiveMouth || hasRecord,
+		`the Invader goal (${found.goal.map} @${found.goal.x},${found.goal.y}) or data/places.json must point at the Rustmaul hive entrance (1441 @66.22,86.18 live)`,
+	);
+});
