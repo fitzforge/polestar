@@ -2163,7 +2163,12 @@
 			{ "cargo": "forge-data", "target": "lib", "file": "rust/crates/forge-data/src/codex/heights.rs", "test": "a_group_s_middle_moves_onto_its_nearest_spawn_and_takes_its_height_4752" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup-codex.rs", "test": "rek_s_report_krol_dok_s_ogre_miners_goal_stands_on_the_mine_s_floor_4752" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752" }
-		] }
+		] },
+		"5753": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_rows_and_the_mark_take_the_buttons_page_look_and_a_skin_s_action_button_hook" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_preview_rows_and_their_models_keep_the_page_s_opacity_with_the_buttons_at_0_5753" }
+		] },
+		"5880": {"same": 5753}
 	},
 	"seedDrift": {
 		"forever/alliance/dwarf/01-dun-morogh.guide: Tom's report: the arrow reaches the Grizzled Den (Frosthowl) through its mouth at 42.57,54.68": "The guides-reported case for the Grizzled Den's mouth (tests/guides-reported.test.js CAVES, the 0.4.0 level tidy) now takes Frosthowl's fish on the shipments' one visit through the same mouth; the seed still asserts the earlier second visit from Brewnall.",
