@@ -1317,6 +1317,20 @@
 			],
 			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
 		},
+		"7623": {
+			"steps": [
+				{
+					"n": 50,
+					"action": "collect",
+					"item": 18802,
+					"count": 1,
+					"target": { "type": "npc", "id": 14437 },
+					"fact": "Buy a Shadowy Potion from Gorzeeki Wildeyes before heading to Shadow Hold: Lord Banehollow only speaks to you while disguised.",
+					"confidence": "high"
+				}
+			],
+			"note": "Lord Banehollow (7623, Warlocks): Lord Banehollow (9516) in Shadow Hold only talks while disguised with a Shadowy Potion (18802), sold by the quest giver Gorzeeki Wildeyes (14437). Step 50 adds it so Lookup's Scholomance pick-up guide includes buying the potion before heading to Felwood (#5875)."
+		},
 		"7631": {
 			"steps": [
 				{
