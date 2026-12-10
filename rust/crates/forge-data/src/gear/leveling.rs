@@ -498,7 +498,7 @@ mod tests {
 	#[test]
 	fn read_era_items_reads_both_luachunks_and_legacy_tables() {
 		let rec = decode(1482.0, "21 24 19 3 2 7 dmin33 dmax63 speed2700").unwrap();
-		let chunked = crate::itemdb::emit_lua(&[rec.clone()], "1.15.9.70003");
+		let chunked = crate::itemdb::emit_lua(std::slice::from_ref(&rec), "1.15.9.70003");
 		let from_chunks = read_era_items(&chunked).unwrap();
 		assert_eq!(encode(&from_chunks[&1482]), encode(&rec));
 		let legacy = "DB.Register({ schema = 1 }, {\n[1482]=\"21 24 19 3 2 7 dmin33 dmax63 speed2700\",\n})\n";
