@@ -472,21 +472,51 @@ test('the spawn merge: on a map whose two frames differ, each import point is in
 
 // The spawn markers' points (addon/Polestar/Core/NodeData.lua) in world yards, as the addon draws them: Era-frame maps
 // through their Era bounds, the rest through Forever's (the client's own).
-function markerPoints(frames, map, name) {
-	const { DIGITS } = require('../tools/lib/professions/gathering/spots');
-	const text = fs.readFileSync(path.join(ROOT, 'addon', 'Polestar', 'Core', 'NodeData.lua'), 'utf8');
-	const kinds = [...text.slice(text.indexOf('kinds = {'), text.indexOf('maps = {')).matchAll(/^\t\t\{ "([^"]+)", /gm)].map((m) => m[1]);
-	const index = new Set(kinds.map((k, i) => (k === name || k.replace(/^(Poor|Wilted|Stunted|Large|Ooze Covered) /, '') === name ? i + 1 : 0)).filter(Boolean));
-	const line = text.match(new RegExp(`^\\t\\t\\[${map}\\] = "([el]);([^"]*)",$`, 'm'));
-	if (!line) return [];
-	const b = (line[1] === 'e' ? frames.era : frames.forever)[map];
+function parseLuaBinStr(s) {
 	const out = [];
-	for (const part of line[2].split(';')) {
-		const [i, digits] = part.split(':');
-		if (!index.has(Number(i))) continue;
-		for (let j = 0; j < digits.length; j += 4) {
-			const v = (k) => DIGITS.indexOf(digits[j + k]) * 60 + DIGITS.indexOf(digits[j + k + 1]);
-			out.push({ wx: b.top + ((b.bottom - b.top) * v(2)) / 3599, wy: b.left + ((b.right - b.left) * v(0)) / 3599 });
+	for (let i = 0; i < s.length; i++) {
+		if (s[i] === '\\') {
+			out.push(Number(s.slice(i + 1, i + 4)));
+			i += 3;
+		} else {
+			out.push(s.charCodeAt(i));
+		}
+	}
+	return out;
+}
+
+function markerPoints(frames, map, name) {
+	const text = fs.readFileSync(path.join(ROOT, 'addon', 'Polestar', 'Core', 'NodeData.lua'), 'utf8');
+	const kindsMatch = text.match(/local kindsSrc = \[(=+)\[\n([\s\S]*?)\n\]\1\]/);
+	const kinds = kindsMatch ? kindsMatch[2].split('\n').map((l) => l.split('|')[0]) : [];
+	const index = new Set(kinds.map((k, i) => (k === name || k.replace(/^(Poor|Wilted|Stunted|Large|Ooze Covered) /, '') === name ? i + 1 : 0)).filter(Boolean));
+	const mapsMatch = text.match(/local mapsSrc = "([^"]*)"/);
+	if (!mapsMatch) return [];
+	const bytes = parseLuaBinStr(mapsMatch[1]);
+	const target = Number(map);
+	const out = [];
+	let pos = 0;
+	while (pos < bytes.length) {
+		const mid = (bytes[pos] << 8) | bytes[pos + 1];
+		const fr = bytes[pos + 2] === 0 ? 'e' : 'l';
+		const nk = bytes[pos + 3];
+		pos += 4;
+		const b = (fr === 'e' ? frames.era : frames.forever)[map];
+		for (let k = 0; k < nk; k++) {
+			const ki = bytes[pos];
+			const n = (bytes[pos + 1] << 8) | bytes[pos + 2];
+			pos += 3;
+			if (mid === target && index.has(ki)) {
+				for (let j = 0; j < n; j++) {
+					const b1 = bytes[pos], b2 = bytes[pos + 1], b3 = bytes[pos + 2];
+					pos += 3;
+					const vx = (b1 << 4) | (b2 >> 4);
+					const vy = ((b2 & 0x0f) << 8) | b3;
+					out.push({ wx: b.top + ((b.bottom - b.top) * vy) / 3599, wy: b.left + ((b.right - b.left) * vx) / 3599 });
+				}
+			} else {
+				pos += n * 3;
+			}
 		}
 	}
 	return out;
