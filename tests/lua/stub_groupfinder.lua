@@ -1,5 +1,5 @@
 -- The game's chat channels and invitations, for the group finder
--- (Polestar_GroupFinder). Load after stub_world.lua and stub_party.lua (which
+-- (Polestar/GroupFinder/). Load after stub_world.lua and stub_party.lua (which
 -- own the group, addon messages and chat lines). Shapes follow the Forever
 -- client's Blizzard_APIDocumentationGenerated (ChatInfoDocumentation.lua,
 -- PartyInfoDocumentation.lua) and FrameXML (ChatFrame's channel functions).

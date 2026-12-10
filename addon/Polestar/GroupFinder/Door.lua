@@ -1,7 +1,7 @@
--- Polestar Group Finder: the door's functions, taken over now that the
--- folder is loaded (Polestar/Quests/GroupFinder.lua lists them).
+-- Polestar Group Finder: the entry points on Polestar.GroupFinder
+-- (Quests/GroupFinder.lua lists them).
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local GroupFinder = ns.P.GroupFinder
 
@@ -69,4 +69,3 @@ GroupFinder.Private = ns
 
 GroupFinder.loaded = true
 ns.Start()
-GroupFinder.Repaint()

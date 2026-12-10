@@ -10,7 +10,7 @@
 -- Polestar.Nav.GetDistance (yards to the arrow's target, 0 inside an area
 -- objective) is INTERNAL: read under pcall; without it nothing happens.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 
 local Nearby = {}
@@ -39,6 +39,7 @@ end
 -- One look: opens the panel when it should; returns true when it did.
 function Nearby.Check()
 	if not (ns.Get("enabled") and ns.Get("openNear")) then return false end
+	if ns.P.Hidden and ns.P.Hidden() then return false end
 	if (InCombatLockdown and InCombatLockdown()) or (IsInInstance and IsInInstance()) then return false end
 	if ns.UI.IsShown() or (ns.QuestUI and ns.QuestUI.IsShown()) then return false end
 	local quests, key = stepQuests()

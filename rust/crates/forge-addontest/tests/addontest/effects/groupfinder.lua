@@ -1,6 +1,6 @@
 -- env: world stub_party.lua stub_groupfinder.lua stub_gamepad.lua
--- The Group Finder page (Polestar_Options/Quests/GroupFinder.lua; Polestar/Quests/GroupFinder.lua and the folder
--- Polestar_GroupFinder, loaded with the settings) on the whole addon in Elwynn Forest, on Kobold Camp Cleanup
+-- The Group Finder page (Polestar_Options/Quests/GroupFinder.lua; Polestar/Quests/GroupFinder.lua and
+-- Polestar/GroupFinder/) on the whole addon in Elwynn Forest, on Kobold Camp Cleanup
 -- (0/10), as tests/group-finder.test.js plays it: players who run Polestar search on its hidden channel
 -- (stub_groupfinder.lua), each check with a name of its own so no answer waits on an earlier one. Read: who the
 -- finder lists, what it whispers and says (stub_party.lua's sent and chat), the panel and the message box.

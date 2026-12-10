@@ -320,7 +320,7 @@ function QS.Rows() return pop and pop.rows or {} end
 -- frame's global name), title, rows (as QS.ROWS, or a function giving them,
 -- read when it is first shown), all = fn (its foot's All settings…), noReset
 -- (its rows show no reset to default) }. The group finder's panel cog is one
--- (Polestar_GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
+-- (GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
 -- Toggle(anchor), Rows }
 function QS.New(opts)
 	local f

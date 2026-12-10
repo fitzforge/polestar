@@ -12,7 +12,7 @@
 -- one has no room) and hides with it (Dock.lua); with the guide window
 -- hidden, it is a movable window of its own.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local W = ns.Widgets
 
@@ -288,6 +288,7 @@ function UI.AnnounceTip(self)
 	else
 		GameTooltip:AddLine(L["No quest to announce."], nil, nil, nil, true)
 	end
+	if Polestar and Polestar.Theme then Polestar.Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end
 

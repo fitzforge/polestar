@@ -13,7 +13,7 @@
 --     kick, a new owner, a password set: Channels.OnNotice).
 -- With /polestar finder debug on, nothing is hidden.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 
 local ChatFilter = {}
 ns.ChatFilter = ChatFilter
