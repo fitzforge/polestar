@@ -19237,7 +19237,7 @@ function Own.hereTick(c, px, py)
 		Own.hereUnpark()
 	end
 	if UnitAffectingCombat and UnitAffectingCombat("player") then return parked end
-	local pmap = C.GetPlayerMapPosition()
+	local pmap = C_Map and C_Map.GetBestMapForUnit and C.Readable(C_Map.GetBestMapForUnit("player"))
 	Own.hereCapitalMap = pmap and Own.CITY_WATERS[pmap] and pmap or false
 	local step, on, aimed, now = Own.HERE_STEP, Own.hereOn, parked, GetTime()
 	local i = 1
@@ -19581,7 +19581,7 @@ function Engine.WhileHereState()
 	local c, px, py = C.GetPlayerWorldPosition()
 	local best, bestD
 	if c then
-		local pmap = C.GetPlayerMapPosition()
+		local pmap = C_Map and C_Map.GetBestMapForUnit and C.Readable(C_Map.GetBestMapForUnit("player"))
 		Own.hereCapitalMap = pmap and Own.CITY_WATERS[pmap] and pmap or false
 		for i = 1, Own.hereAllN do
 			local e = Own.hereAll[i]
