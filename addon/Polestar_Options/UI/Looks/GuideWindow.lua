@@ -928,8 +928,15 @@ local SPECS = {
 	} },
 }
 
--- Super compact, where the window has that mode: its rows (ui.minimal and
--- the ones after it) a section of their own on the Compact tab.
+-- The Compact tab: each mode's switch (ui.compact; ui.minimal, where the
+-- window has super compact) in its section's header, the rows under it
+-- greyed while it is off. Super compact's rows (ui.minimal and the ones
+-- after it) a section of their own.
+local function switchFirst(spec)
+	local rows = spec.controls
+	spec.toggle = table.remove(rows, 1)
+	for _, c in ipairs(rows) do c.child = nil end
+end
 for i, spec in ipairs(SPECS) do
 	if spec.tab == L["Compact"] and spec.section == L["Compact"] then
 		local rows = spec.controls
@@ -938,10 +945,13 @@ for i, spec in ipairs(SPECS) do
 				local moved = {}
 				for k = j, #rows do moved[#moved + 1] = rows[k] end
 				for k = #rows, j, -1 do rows[k] = nil end
-				table.insert(SPECS, i + 1, { page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = moved })
+				local super = { page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = moved }
+				switchFirst(super)
+				table.insert(SPECS, i + 1, super)
 				break
 			end
 		end
+		switchFirst(spec)
 		break
 	end
 end
@@ -1046,9 +1056,10 @@ if O and O.PresetCards and O.Ref then
 		{ value = "compact", label = L["Compact"], set = { ["ui.compact"] = true }, draw = drawModeCard,
 			help = L["Only the header and the current step's goals."] },
 	}
-	-- Super compact, while the window has that mode: its ui.minimal row, on the Compact tab.
+	-- Super compact, while the window has that mode: its ui.minimal switch, on the Compact tab.
 	local function hasRow(key)
 		for _, spec in ipairs(SPECS) do
+			if spec.toggle and spec.toggle.key == key then return true end
 			for _, c in ipairs(spec.controls or {}) do
 				if c.key == key then return true end
 			end
