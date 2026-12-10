@@ -13774,6 +13774,7 @@ Own.bagSnapGuide = nil
 Own.hereQuests = {}
 Own.hereQdbLoaded = nil
 Own.hereCodexLoaded = nil
+Own.hereDungeonsList = nil
 Own.hereMap = nil
 Own.guideMetaCache = setmetatable({}, { __mode = "k" })
 
@@ -14082,9 +14083,14 @@ local function evaluate(now, fromFlush)
 	if nonTick or playerChanged or logStruct or bagWhenChanged then
 		Own.keptVer = Own.keptVer + 1
 	end
-	local Q, X = ns.QuestDB, ns.Codex
+	local Q, X, Dg = ns.QuestDB, ns.Codex, ns.Dungeons
+	local dgList = false
+	if ns.Get("behavior.whileHereDungeons") and Dg and Dg.TakeNow and Dg.IsEnabled and Dg.IsEnabled() then
+		dgList = Dg.TakeNow(player and player.level or 1) or false
+	end
 	local hereEnvChanged = ((Q and Q.IsLoaded and Q.IsLoaded()) and true or false) ~= Own.hereQdbLoaded
 		or ((X and X.IsLoaded and X.IsLoaded()) and true or false) ~= Own.hereCodexLoaded
+		or dgList ~= Own.hereDungeonsList
 		or (Compat().GetPlayerMapPosition() or false) ~= Own.hereMap
 	if not Own.hereDirty and (logStruct or playerChanged or uptoTicked or hereEnvChanged) then
 		Own.hereDirty = true
@@ -18645,12 +18651,17 @@ Own.DUNGEON_STEP = -5 -- the step of a dungeon quest's pick-up line: no step of 
 Own.dungeonGoals = {} -- quest -> its built accept goal at the giver
 function Own.hereDungeons(list, n)
 	local Dg = ns.Dungeons
-	if not (ns.Get("behavior.whileHereDungeons") and Dg and Dg.TakeNow and Dg.IsEnabled and Dg.IsEnabled()) then return n end
+	if not (ns.Get("behavior.whileHereDungeons") and Dg and Dg.TakeNow and Dg.IsEnabled and Dg.IsEnabled()) then
+		Own.hereDungeonsList = false
+		return n
+	end
 	local C = Compat()
 	local map = C.GetPlayerMapPosition()
 	if not map or Own.logRoom() < Dg.TAKE_ROOM then return n end
 	local mine, have = layoutOf(guide), nil
-	for _, t in ipairs(Dg.TakeNow(player.level or 1)) do
+	local take = Dg.TakeNow(player.level or 1)
+	Own.hereDungeonsList = take or false
+	for _, t in ipairs(take) do
 		local q, pt = t.quest, t.giver
 		if pt.map == map and not mine.accepts[q] and not C.IsOnQuest(q) and not questDone(q) then
 			if not have then
@@ -18789,6 +18800,7 @@ function Own.hereBuild()
 	local Q, X = ns.QuestDB, ns.Codex
 	Own.hereQdbLoaded = (Q and Q.IsLoaded and Q.IsLoaded()) and true or false
 	Own.hereCodexLoaded = (X and X.IsLoaded and X.IsLoaded()) and true or false
+	Own.hereDungeonsList = false
 	Own.hereMap = Compat().GetPlayerMapPosition() or false
 	local pc = Compat().GetPlayerWorldPosition()
 	local aimed = false
