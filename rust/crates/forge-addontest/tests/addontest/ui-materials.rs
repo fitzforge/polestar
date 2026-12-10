@@ -226,8 +226,8 @@ fn get_step_warns_when_bags_cannot_hold_materials_3650() {
 		local free = 1
 		C_Container = C_Container or {}
 		C_Container.GetContainerNumFreeSlots = function(bag) return bag == 0 and free or 0, 0 end
-		-- Step 1 buys 40 Linen Cloth (2 stacks of 20) + 10 Light Leather (1 stack of 20) = 3 slots needed.
-		E.Goto(1); stub.advance(0.5)
+		-- Step 2 gathers 40 Linen Cloth (2 stacks of 20 = 2 slots needed).
+		E.Goto(2); stub.advance(0.5)
 		local function warn()
 			GF.Render(); GF.Layout()
 			local f = GF.RegionFrame("get")
@@ -237,10 +237,10 @@ fn get_step_warns_when_bags_cannot_hold_materials_3650() {
 		r.short = warn()
 		free = 0
 		r.full = warn()
-		free = 3
+		free = 2
 		r.enough = warn()
 		"#);
-	assert_eq!(out["short"], json!("Needs 3 bag slots (1 free)"));
-	assert_eq!(out["full"], json!("Needs 3 bag slots (bags are full)"));
+	assert_eq!(out["short"], json!("Needs 2 bag slots (1 free)"));
+	assert_eq!(out["full"], json!("Needs 2 bag slots (bags are full)"));
 	assert_eq!(out["enough"], json!(false));
 }
