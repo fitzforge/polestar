@@ -84,15 +84,15 @@ return {
 	-- Step 13: Out of the river
 	["Out of the river"] = "Выбраться из реки",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Осторожно: спрыгнув с уступа плотины, вы окажетесь в реке под ней ({zone:1437}). Выбирайтесь на западный берег задолго до водопада около 65,77: падение смертельно. Затем идите на северо-запад к дороге и по ней на север через {area:880} в Арати или вернитесь камнем возвращения, если он привязан к месту {area:272}."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
-	["West bank, before the waterfall"] = "Западный берег, до водопада",
-	["West bank"] = "Западный берег",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Then go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi."] = "",
+	["The rocks above the falls"] = "",
+	["The pool below the falls"] = "",
+	["Out of the pool"] = "",
+	["North to the road"] = "",
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Осторожно: спрыгнув с уступа плотины, вы окажетесь в реке под ней ({zone:1437}). Выбирайтесь на западный берег задолго до водопада около 65,77: падение смертельно. Затем идите на северо-запад к дороге и по ней на север через {area:880} в Арати или вернитесь камнем возвращения, если он привязан к месту {area:272}."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Your Hearthstone isn't ready yet: go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
@@ -105,4 +105,6 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Осторожно: спрыгнув с уступа плотины, вы окажетесь в реке под ней ({zone:1437}). Выбирайтесь на западный берег задолго до водопада около 65,77: падение смертельно. Затем идите на северо-запад к дороге и по ней на север через {area:880} в Арати или вернитесь камнем возвращения, если он привязан к месту {area:272}.",
 	-- ["Round {area:1702}"] = "В обход {area:1702}",
+	-- ["West bank"] = "Западный берег",
+	-- ["West bank, before the waterfall"] = "Западный берег, до водопада",
 }

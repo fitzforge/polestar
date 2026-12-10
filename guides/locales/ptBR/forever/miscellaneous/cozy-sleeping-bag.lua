@@ -84,15 +84,15 @@ return {
 	-- Step 13: Out of the river
 	["Out of the river"] = "Saindo do rio",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: ao sair da beirada da represa, você cai no rio abaixo dela, em {zone:1437}. Saia pela margem oeste bem antes da cachoeira, por volta de 65,77: a queda mata. Depois siga para noroeste até a estrada e siga-a para o norte por {area:880} até Arathi, ou use a Pedra de Regresso se ela estiver vinculada a {area:272}."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
-	["West bank, before the waterfall"] = "Margem oeste, antes da cachoeira",
-	["West bank"] = "Margem oeste",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Then go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi."] = "",
+	["The rocks above the falls"] = "",
+	["The pool below the falls"] = "",
+	["Out of the pool"] = "",
+	["North to the road"] = "",
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: ao sair da beirada da represa, você cai no rio abaixo dela, em {zone:1437}. Saia pela margem oeste bem antes da cachoeira, por volta de 65,77: a queda mata. Depois siga para noroeste até a estrada e siga-a para o norte por {area:880} até Arathi, ou use a Pedra de Regresso se ela estiver vinculada a {area:272}."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Your Hearthstone isn't ready yet: go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
@@ -108,4 +108,6 @@ return {
 	-- ["Round {area:1702}"] = "Contornando {area:1702}",
 	-- ["The road west runs through {area:1702}, a Horde post; this way goes round it."] = "A estrada para oeste passa por {area:1702}, um posto da Horda; este caminho dá a volta.",
 	-- ["Walk north through the camp and drop carefully down the steep slope to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "Ande para o norte pelo acampamento e desça com cuidado a encosta íngreme até {object:424012}, na saliência abaixo. Um pulo errado só faz você escorregar para baixo: cole no penhasco e suba de volta andando.",
+	-- ["West bank"] = "Margem oeste",
+	-- ["West bank, before the waterfall"] = "Margem oeste, antes da cachoeira",
 }

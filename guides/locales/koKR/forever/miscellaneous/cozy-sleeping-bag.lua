@@ -84,15 +84,15 @@ return {
 	-- Step 13: Out of the river
 	["Out of the river"] = "강에서 나오기",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "주의: 댐의 바위턱에서 떨어지면 그 아래 {zone:1437}의 강에 떨어집니다. 약 65,77의 폭포에 한참 못 미친 곳에서 서쪽 기슭으로 올라오십시오. 폭포에서 떨어지면 죽습니다. 그다음 북서쪽 길로 가서 길을 따라 북쪽으로 {area:880}을(를) 건너 아라시로 가거나, 귀환석이 {area:272}에 설정되어 있다면 귀환하십시오."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
-	["West bank, before the waterfall"] = "폭포 전의 서쪽 기슭",
-	["West bank"] = "서쪽 기슭",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Then go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi."] = "",
+	["The rocks above the falls"] = "",
+	["The pool below the falls"] = "",
+	["Out of the pool"] = "",
+	["North to the road"] = "",
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "주의: 댐의 바위턱에서 떨어지면 그 아래 {zone:1437}의 강에 떨어집니다. 약 65,77의 폭포에 한참 못 미친 곳에서 서쪽 기슭으로 올라오십시오. 폭포에서 떨어지면 죽습니다. 그다음 북서쪽 길로 가서 길을 따라 북쪽으로 {area:880}을(를) 건너 아라시로 가거나, 귀환석이 {area:272}에 설정되어 있다면 귀환하십시오."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Your Hearthstone isn't ready yet: go north up to the road (not west: another drop) and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
@@ -105,4 +105,6 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "주의: 댐의 바위턱에서 떨어지면 그 아래 {zone:1437}의 강에 떨어집니다. 약 65,77의 폭포에 한참 못 미친 곳에서 서쪽 기슭으로 올라오십시오. 폭포에서 떨어지면 죽습니다. 그다음 북서쪽 길로 가서 길을 따라 북쪽으로 {area:880}을(를) 건너 아라시로 가거나, 귀환석이 {area:272}에 설정되어 있다면 귀환하십시오.",
 	-- ["Round {area:1702}"] = "{area:1702} 우회하기",
+	-- ["West bank"] = "서쪽 기슭",
+	-- ["West bank, before the waterfall"] = "폭포 전의 서쪽 기슭",
 }

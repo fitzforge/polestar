@@ -13492,11 +13492,10 @@ test("#1466: Infiltration is accepted at 30 but Valik and the missive wait for t
 	assert.ok(deliberate.some((p) => p.a[0] === 'turnin' && p.a[1] === 5581 && p.b[0] === 'task' && p.b[1] === 533), 'a route-fixes pair keeps its work on the 38-39 visit');
 });
 
-// Players' recordings (2026-11-09 pull): after Eagle's Fist (79975) on the Stonewrought Dam's ledge, most players drop
-// into the river below it and follow the arrow north; 22 contributors died at its waterfall (Wetlands about 65.0,77.4),
-// while those who left the river on its west bank lived and took the road over Thandol Span. The step that is live
-// on the way, the next note's, says so.
-test("forever/miscellaneous/cozy-sleeping-bag.guide: the step after the dam's note warns of the waterfall below it and gives the way out", { skip }, () => {
+// Players' recordings: after Eagle's Fist (79975) on the Stonewrought Dam's ledge, most players drop into the river
+// below it and follow the arrow north. The step that is live on the way, the next note's, warns of the drop beyond the
+// bank west of the falls (#2777), gives the way down into the pool below them, and the road over Thandol Span.
+test("forever/miscellaneous/cozy-sleeping-bag.guide: the step after the dam's note warns of the drop west of the falls and gives the way out", { skip }, () => {
 	const guide = 'forever/miscellaneous/cozy-sleeping-bag.guide';
 	const list = goals(guide);
 	// The dam's note is a step per side (the Horde one warns of the Mountaineers): the step after the last one.
@@ -13505,31 +13504,26 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: the step after the dam's no
 	const next = list.find(({ s }) => s === list[dam].s + 1);
 	assert.ok(next, 'a step follows the dam');
 	const tip = [].concat(next.step.note || []).join(' ');
-	assert.match(tip, /waterfall/, tip);
-	assert.match(tip, /west bank/, tip);
+	assert.match(tip, /west of the falls/, tip);
+	assert.match(tip, /pool/, tip);
 	assert.match(tip, /Thandol Span/, tip);
 });
 
-// The same recordings (the 0.3.7 audit's waterfall row): the tip alone left players following the arrow down the
-// river, and they kept dying at the waterfall (Wetlands about 65.0,77.4 and 66.7,75.1). The survivors' tracks leave
-// the river at about 64.4,79.4 and go on along the west bank by 62.2,76.8; those who died turned back north-east
-// into the river there. The step after the dam's note now walks that bank before the road north.
-test("forever/miscellaneous/cozy-sleeping-bag.guide: off the dam's ledge the arrow leads out of the river on its west bank, before the waterfall", { skip }, () => {
-	const guide = 'forever/miscellaneous/cozy-sleeping-bag.guide';
-	const list = goals(guide);
-	const dam = at(list, 'accept 79975', is('accept', 79975));
-	const cart = at(list, 'the fallen cart', (g) => g.t === 'goto' && /cart/i.test(g.text || ''));
-	const gotos = list.slice(dam + 1, cart).filter(({ goal }) => goal.t === 'goto' && goal.map === 1437);
-	const steps = [...new Set(gotos.map(({ s }) => s))];
-	assert.ok(steps.length >= 1, 'a step on the Wetlands bank before the cart');
-	for (const s of steps) {
-		const bank = gotos.filter((e) => e.s === s);
-		assert.equal(bank.length, 2, `two gotos on the Wetlands bank (step ${s})`);
-		assert.ok(yards(bank[0].goal, { map: 1437, x: 64.4, y: 79.4 }) <= 20, 'first where the survivors leave the river');
-		assert.ok(yards(bank[1].goal, { map: 1437, x: 62.2, y: 76.8 }) <= 20, 'then along the west bank');
-		for (const fall of [{ map: 1437, x: 65.0, y: 77.4 }, { map: 1437, x: 66.7, y: 75.1 }]) {
-			for (const { goal } of bank) assert.ok(goal.x < fall.x, `${goal.x},${goal.y} lies west of the waterfall at ${fall.x},${fall.y}`);
-		}
+// shaunmau's check (#2777): off the dam's ledge, the bank west of the falls (64.4,79.4) leads only to a drop that
+// kills (about 63.4,78.1: in players' recordings 48 people of classes with no slow fall or shield died there, none
+// lived; the survivors there were Paladins, Mages, Priests and Skyborne). The way that works for everyone goes over
+// the rocks just above the falls, down into the pool below them and north to the road.
+test('forever/miscellaneous/cozy-sleeping-bag.guide: off the dam, the way out of the river keeps off the fatal drop west of the falls (#2777)', { skip }, () => {
+	const list = goals('forever/miscellaneous/cozy-sleeping-bag.guide');
+	const outs = [...new Set(list.filter(({ step }) => step.title === 'Out of the river').map(({ s }) => s))];
+	assert.equal(outs.length, 2, 'the two Out of the river steps');
+	const drop = { map: 1437, x: 63.4, y: 78.1 };
+	for (const s of outs) {
+		const way = list.filter((g) => g.s === s && g.goal.t === 'goto').map(({ goal }) => goal);
+		assert.ok(way.length >= 3, `step ${s}: a way of several points`);
+		for (const g of way) assert.ok(yards(g, drop) > 60, `step ${s}: ${g.x},${g.y} keeps off the drop west of the falls`);
+		assert.ok(way.some((g) => yards(g, { map: 1437, x: 65.3, y: 75.2 }) <= 20), `step ${s}: by the pool below the falls`);
+		assert.ok(way.at(-1).y < 72, `step ${s}: ends north of the pool, by the road`);
 	}
 });
 

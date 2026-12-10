@@ -53,14 +53,18 @@ zone Westfall
 #   walk on our maps passes about 50 yards east of them, and the tip says to
 #   leave the road there. So Alliance still in the Barrens get a goto over that
 #   border first; it drops once they are out of the Barrens.
-# - The way off the dam: players' recordings (2026-11-09 pull). From the
-#   ledge most players drop into the river below the dam (Wetlands); 22
-#   contributors died at its waterfall, about 65.0,77.4 and 66.7,75.1 (map
-#   1437), while those who left it on the west bank (about 67,81 to 61,73)
-#   lived and took the road north over Thandol Span. The Thoradin's Wall
-#   step's two gotos follow the survivors' tracks out of the river (64.4,79.4
-#   then 62.2,76.8); those who died turned back north-east into the river at
-#   the first of them.
+# - The way off the dam (#2777): players' recordings to 2026-12-09, people
+#   counted, the recordings' excluded contributors left out. From the ledge
+#   players drop into the river below the dam (Wetlands, map 1437). The bank
+#   west of the falls (about 64.4,79.4) ends in a drop to about 63.4,78.1:
+#   48 people of classes with no slow fall or shield died there and none
+#   lived; those who lived it were Paladins, Mages, Priests and Skyborne.
+#   The way that works for everyone: out onto the rocks at about 66.3,77.3,
+#   just above the falls, down beside them into the pool at about 65.3,75.2,
+#   out of the pool at about 63.3,73.8 and north up to the road (about
+#   62.4,71.0): 6 people of other classes took it and lived. Going west from
+#   the pool instead (about 61.5,73.6) is another fatal drop. shaunmau's
+#   check in game found the same: no way on from the west bank but the drop.
 # - Horde bind at Tarren Mill on the way to Loch Modan (#1994): the wall's
 #   fallen cart (Hillsbrad 87.5,47.7) is a short ride south-east of Tarren Mill
 #   (Innkeeper Shay, 62.8,19.0), while the walk back from the dam runs the
@@ -181,17 +185,21 @@ step The dam in Loch Modan
 step Out of the river
   zone Wetlands
   when !bound "Tarren Mill"
-  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over Thandol Span into Arathi.
-  goto 64.4,79.4 map 1437 "West bank, before the waterfall" r 12
-  goto 62.2,76.8 map 1437 "West bank" r 15
+  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Then go north up to the road (not west: another drop) and follow it north over Thandol Span into Arathi.
+  goto 66.3,77.3 map 1437 "The rocks above the falls" r 10
+  goto 65.3,75.2 map 1437 "The pool below the falls" r 10
+  goto 63.3,73.8 map 1437 "Out of the pool" r 10
+  goto 62.4,71.0 map 1437 "North to the road" r 15
 
 step Out of the river
   zone Wetlands
   when bound "Tarren Mill"
   when cooldown item 6948
-  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over Thandol Span into Arathi, or hearth to Tarren Mill once it is.
-  goto 64.4,79.4 map 1437 "West bank, before the waterfall" r 12
-  goto 62.2,76.8 map 1437 "West bank" r 15
+  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Don't climb out onto the bank west of the falls: the only way on from there is a drop that kills. Leave the river on the rocks just above the falls, follow them down beside the falls into the pool below, and climb out on its far side. Your Hearthstone isn't ready yet: go north up to the road (not west: another drop) and follow it north over Thandol Span into Arathi, or hearth to Tarren Mill once it is.
+  goto 66.3,77.3 map 1437 "The rocks above the falls" r 10
+  goto 65.3,75.2 map 1437 "The pool below the falls" r 10
+  goto 63.3,73.8 map 1437 "Out of the pool" r 10
+  goto 62.4,71.0 map 1437 "North to the road" r 15
 
 step Thoradin's Wall
   zone Hillsbrad Foothills
