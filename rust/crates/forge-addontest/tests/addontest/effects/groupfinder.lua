@@ -89,17 +89,21 @@ return {
 		-- The guide's live step on quest 7, and the arrow 50 yd from it (Nearby.lua reads both).
 		ns.PolestarStepQuests = function() return { 7 } end
 		Polestar.Nav.GetDistance = function() return 50 end
-		stub.advance(1)
+		stub.advance(8)
 	end,
 	settle = 0.5,
 	probes = {
 		["groupFinder.enabled"] = function() return listed(heard()) end,
-		["groupFinder.autoReply"] = { with = ON, probe = function() return (whispered(heard())) > 0 end },
-		-- Auto group answers and expects only for a quest of a search of ours (a click), as shareCoords
-		-- whispers the position only to a player that search lists.
-		["groupFinder.autoGroup"] = { with = ON, probe = function()
-			-- Past the last search's wait and with the send bucket full again, as the autoRetry probe.
+		["groupFinder.autoReply"] = { with = ON, probe = function()
+			stub.advance(6)
+			return (whispered(heard())) > 0
+		end },
+		-- Auto group answers and expects only for a quest of a search of ours (a click), even with autoReply off,
+		-- as shareCoords whispers the position only to a player that search lists.
+		["groupFinder.autoGroup"] = { with = with({ ["groupFinder.autoReply"] = false }), probe = function()
+			-- Past the last search's wait and with the channel joined and send bucket full again.
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			GF.Search()
 			local k = (whispered(heard("gA")))
 			ns.Comm.StopSearch()
@@ -107,6 +111,7 @@ return {
 		end },
 		["groupFinder.shareCoords"] = { with = with({ ["groupFinder.autoReply"] = true }), probe = function()
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			GF.Search()
 			local _, text = whispered(heard())
 			ns.Comm.StopSearch()
@@ -121,7 +126,9 @@ return {
 			return shown
 		end },
 		["groupFinder.autoRetry"] = { with = ON, probe = function()
+			ns.Matcher.Clear()
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			local function searches()
 				local k = 0
 				for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then k = k + 1 end end

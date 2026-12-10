@@ -3264,6 +3264,8 @@ L["%s: /reload after picking it."] = "%s: /reload depois de escolher."
 L["The step card, Up next under it."] = "O cartão da etapa, com A seguir embaixo."
 L["Alpha"] = "Alfa"
 L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = "A seta segue a etapa da rota em que você está; para ir a uma missão que você já tem, abra-a na Consulta."
+-- L["Find Polestar players on your quests, closest first. Nothing in chat unless you click."] = ""
+-- L["Shares your name, level, class and the shared quests, never your position."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Já selecionado: copie com Ctrl+C (Cmd+C no Mac) e aperte Esc."
@@ -6759,11 +6761,9 @@ L["Goodbye and leave"] = "Despedir-se e sair"
 L["Group Finder: the panel; search, stop, announce, test, debug"] = "Localizador de Grupos: o painel; search, stop, announce, test, debug"
 L["Messages"] = "Mensagens"
 L["Enable the group finder"] = "Ativar o localizador de grupos"
-L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "O localizador de grupos: jogadores nas suas missões que usam o Polestar, encontrados e agrupados com um clique.\n\nAtivado: você pode buscar, e o localizador entra no canal dele. O canal fica oculto no seu chat, mas é público: qualquer um pode entrar, e suas buscas (nome, nível, classe, zona e missões) podem ser lidas lá.\nDesativado: não envia nada e não responde a ninguém.\n\nPadrão: desativado.\n\nComandos: /polestar finder (o painel), search, stop, announce, test (verifica o canal), debug."
 L["Group automatically (same quest)"] = "Agrupar automaticamente (mesma missão)"
 L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após sua busca, com um jogador que tem uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem clique.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado."
 L["Let others find me when they search"] = "Deixar que outros me encontrem nas buscas"
-L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "Quando outro jogador busca uma missão que você também tem.\n\nAtivado: o localizador responde com um sussurro oculto, sem clique, para você aparecer na lista dele.\nDesativado: você só encontra os jogadores que buscam ao mesmo tempo que você.\n\nPadrão: desativado."
 L["Show others my distance"] = "Mostrar minha distância aos outros"
 L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "Sua posição no mapa, nunca no canal do localizador (esse canal é público: qualquer um pode entrar e ler o que é dito lá), mas sussurrada a qualquer jogador que diga estar em uma missão da sua busca. Qualquer um pode dizer isso.\n\nAtivado: esses jogadores veem a que distância você está (ex.: 32 m).\nDesativado: eles só veem se você está na mesma zona.\n\nPadrão: desativado."
 L["Open the finder near my quest"] = "Abrir o localizador perto da minha missão"
@@ -6812,6 +6812,8 @@ L["General (zone)"] = "Geral (zona)"
 L["Looking for group"] = "Procurando Grupo"
 L["Say"] = "Dizer"
 L["Yell"] = "Gritar"
+-- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
+-- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "Grau inferior mantido nas suas barras"
@@ -6889,6 +6891,8 @@ L["%s: refused (%s)."] = "%s: recusado (%s)."
 L["%s: not available (%s)."] = "%s: indisponível (%s)."
 L["Search channel in use: %s."] = "Canal de busca em uso: %s."
 L["No channel answered. Only whisper replies will work."] = "Nenhum canal respondeu. Só as respostas por sussurro vão funcionar."
+-- L["all 10 chat channels are full"] = ""
+-- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua
 L["Searching is off inside an instance."] = "A busca fica desativada dentro de uma instância."
@@ -6941,7 +6945,6 @@ L["Ask to join (they are in a group: you cannot invite them, so this whispers a 
 -- UI/Panel.lua
 L["After your search, with a player who shares a quest with you; both need it on."] = "Após sua busca, com um jogador que tem uma missão em comum com você; os dois precisam ativar isto."
 L["Let others find me"] = "Permitir que me encontrem"
-L["Answers other players' searches for your quests with a hidden whisper."] = "Responde às buscas de outros jogadores pelas suas missões com um sussurro oculto."
 L["Keep searching"] = "Continuar buscando"
 L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = "Repete a busca a cada 10 s enquanto ninguém é encontrado, por até 5 minutos."
 L["Open near my quest"] = "Abrir perto da minha missão"
@@ -6967,6 +6970,7 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "Sair"
 L["Leaves the group without a word."] = "Sai do grupo sem dizer nada."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "O canal do buscador não está funcionando: digite /polestar finder test para verificar."
+-- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "Missões concluídas"
@@ -7528,3 +7532,6 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Um som curto quando um cartão de aviso aparece sobre a janela do guia (uma masmorra liberada, compras na casa de leilões, um Polestar mais novo) e na primeira vez que o cartão de uma série de missões de classe aparece na janela do guia. Os cartões de feitiços ao subir de nível e de graduações antigas ficam em silêncio. Desligado enquanto os efeitos sonoros do jogo estiverem desligados."
 -- L["The language Polestar shows and the sounds it plays."] = "O idioma que o Polestar mostra e os sons que ele toca."
 -- L["Language, profiles and gamepad."] = "Idioma, perfis e controle."
+-- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "O localizador de grupos: jogadores nas suas missões que usam o Polestar, encontrados e agrupados com um clique.\n\nAtivado: você pode buscar, e o localizador entra no canal dele. O canal fica oculto no seu chat, mas é público: qualquer um pode entrar, e suas buscas (nome, nível, classe, zona e missões) podem ser lidas lá.\nDesativado: não envia nada e não responde a ninguém.\n\nPadrão: desativado.\n\nComandos: /polestar finder (o painel), search, stop, announce, test (verifica o canal), debug."
+-- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "Quando outro jogador busca uma missão que você também tem.\n\nAtivado: o localizador responde com um sussurro oculto, sem clique, para você aparecer na lista dele.\nDesativado: você só encontra os jogadores que buscam ao mesmo tempo que você.\n\nPadrão: desativado."
+-- L["Answers other players' searches for your quests with a hidden whisper."] = "Responde às buscas de outros jogadores pelas suas missões com um sussurro oculto."

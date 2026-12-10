@@ -25,6 +25,7 @@ Channels.status = {} -- chatType -> { state, code, at }
 local PROBE_WAIT = 4   -- seconds to wait for a probe's echo
 local JOIN_DELAY = 6   -- seconds after login before joining (keeps /1, /2 for the game's)
 local MAX_WHISPERS = 8 -- players told by whisper when a search changes
+local MAX_CHANNELS = 10 -- WoW's joined-channel cap (MAX_WOW_CHAT_CHANNELS)
 local prefixReady = false
 
 function Channels.SetStatus(chatType, state, code)
@@ -50,6 +51,19 @@ function Channels.ChannelId()
 	return (type(id) == "number" and id > 0) and id or nil
 end
 
+-- How many chat channels the client currently holds (id, name, disabled triples).
+local function channelCount()
+	if not GetChannelList then return 0 end
+	local list, n = { GetChannelList() }, 0
+	for i = 1, #list - 1 do
+		if type(list[i]) == "number" and type(list[i + 1]) == "string" then n = n + 1 end
+	end
+	return n
+end
+local function channelLimit()
+	return (type(MAX_WOW_CHAT_CHANNELS) == "number" and MAX_WOW_CHAT_CHANNELS > 0) and MAX_WOW_CHAT_CHANNELS or MAX_CHANNELS
+end
+
 local function hideChannel()
 	if not ChatFrame_RemoveChannel then return end
 	for i = 1, (NUM_CHAT_WINDOWS or 10) do
@@ -64,12 +78,23 @@ end
 -- finder could not join, so it never fails unseen.
 function Channels.Join()
 	if Channels.ChannelId() then hideChannel() return end
+	local limit = channelLimit()
+	if channelCount() >= limit then
+		Channels.SetStatus("CHANNEL", "skip", L["all 10 chat channels are full"])
+		ns.Print(L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."], Channels.NAME, limit)
+		return
+	end
 	local join = JoinTemporaryChannel or JoinChannelByName
 	if join then pcall(join, Channels.NAME) end
 	ns.After(1, hideChannel)
 	ns.After(3, function()
 		if ns.Get("enabled") and not Channels.ChannelId() then
-			ns.Print(L["The group finder could not join its channel %s. If a line above says why (a password, a ban), the finder can't search until that is lifted."], Channels.NAME)
+			if channelCount() >= limit then
+				Channels.SetStatus("CHANNEL", "skip", L["all 10 chat channels are full"])
+				ns.Print(L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."], Channels.NAME, limit)
+			else
+				ns.Print(L["The group finder could not join its channel %s. If a line above says why (a password, a ban), the finder can't search until that is lifted."], Channels.NAME)
+			end
 		end
 	end)
 end
@@ -98,6 +123,7 @@ local NOTICE = {
 	PLAYER_BANNED = L["a player was banned"],
 	PLAYER_KICKED = L["a player was kicked"],
 	OWNER_CHANGED = L["it has a new owner"],
+	CHANNELS_FULL = L["all 10 chat channels are full"],
 }
 local SAID_EVERY = 10 -- seconds: the same notice about the same player is said once
 local said = {}
@@ -132,7 +158,10 @@ end
 local function targetFor(chatType)
 	if chatType == "CHANNEL" then
 		local id = Channels.ChannelId()
-		if not id then return nil, L["channel not joined"] end
+		if not id then
+			if channelCount() >= channelLimit() then return nil, L["all 10 chat channels are full"] end
+			return nil, L["channel not joined"]
+		end
 		return id
 	end
 	return false

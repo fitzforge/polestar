@@ -4,8 +4,8 @@
 -- The message formats are in Protocol.lua, the channels in Channels.lua.
 -- A search of your own only ever goes out from a click or a key press, and
 -- its updates (a quest left it, it ended) go to the same players. An answer
--- to someone else's search goes out without a click only while `autoReply`
--- is on (off by default), and only for quests you have.
+-- to someone else's search goes out without a click while `autoReply`
+-- is on (on by default), and only for quests you have.
 
 local _, ns = ...
 local L = ns.L
