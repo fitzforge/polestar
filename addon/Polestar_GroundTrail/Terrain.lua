@@ -143,6 +143,26 @@ function Terrain.Cell(x, y)
 	return store(key, n), key
 end
 
+-- A cell by grid indices (gx, gy). With cachedOnly, reads only the cache and never touches the engine.
+local function cellAt(gx, gy, cachedOnly)
+	local h = here
+	if not (h and h.D) then return nil end
+	local D = h.D
+	local C = D.cells
+	if gx < 0 or gy < 0 or gx >= D.nx * C or gy >= D.ny * C then return nil end
+	local key = gx * 65536 + gy
+	local cell = cache[key]
+	if cell ~= nil then return cell, key end
+	if cachedOnly or not (h.allow and h.live) then return nil end
+	local kx, ky = floor(gx / C), floor(gy / C)
+	if kx ~= h.kx or ky ~= h.ky then return nil end
+	local cs = TILE / C
+	local ok, n = pcall(h.E.SurfacesAt, h.map, D.cx0 * TILE + (gx + 0.5) * cs, D.cy0 * TILE + (gy + 0.5) * cs, surf)
+	if not ok then return nil end
+	if n == nil then h.live = false return nil end
+	return store(key, n), key
+end
+
 local function water(marks) return marks and marks % (2 * WATER) >= WATER or false end
 local function indoor(marks) return marks and marks % (2 * INDOOR) >= INDOOR or false end
 Terrain.Water = water
@@ -210,6 +230,70 @@ end
 -- The surface of a cell nearest `ref` in either direction.
 function Terrain.Closest(cell, ref, swimming)
 	return closest(cell, ref, wantWater(swimming))
+end
+
+-- Bilinear ground height across the 4 surrounding 4.17 yd cells, zero-allocation.
+-- Only blends neighbors matching the standing surface's water/indoor class and within
+-- BILINEAR_GAP yards vertically (handles 2 yd quantized steep slopes up to 4 yd/cell
+-- while keeping >= 5 yd cliffs, bridges, and multi-floor interiors completely crisp).
+local BILINEAR_GAP = 4.05
+local function bilinearFrom(x, y, z0, marks0, wet, cachedOnly)
+	local h = here
+	if not (h and h.D) then return z0 end
+	local D = h.D
+	local cs = TILE / D.cells
+	local fx = (x - D.cx0 * TILE) / cs - 0.5
+	local fy = (y - D.cy0 * TILE) / cs - 0.5
+	local gx0, gy0 = floor(fx), floor(fy)
+	local tx, ty = fx - gx0, fy - gy0
+	local wet0, in0 = water(marks0), indoor(marks0)
+	local sum, wsum = 0, 0
+	for dx = 0, 1 do
+		local wx = dx == 0 and (1 - tx) or tx
+		if wx > 0 then
+			for dy = 0, 1 do
+				local w = wx * (dy == 0 and (1 - ty) or ty)
+				if w > 0 then
+					local c = cellAt(gx0 + dx, gy0 + dy, cachedOnly)
+					if c then
+						local cz, cm = closest(c, z0, wet)
+						if cz and water(cm) == wet0 and indoor(cm) == in0 and abs(cz - z0) <= BILINEAR_GAP then
+							sum, wsum = sum + cz * w, wsum + w
+						end
+					end
+				end
+			end
+		end
+	end
+	return wsum > 0 and (sum / wsum) or z0
+end
+
+-- Smooth bilinear surface height at (x, y) continuous with refZ (or the unique surface when refZ is nil).
+-- Returns interpolated height and the primary cell's raw surface height, or nil when unknown/ambiguous.
+function Terrain.HeightBilinear(x, y, refZ, swimming, cachedOnly)
+	local h = here
+	if not (h and h.D) then return nil end
+	local gx, gy = cellOf(h.D, x, y)
+	if not gx then return nil end
+	local cell = cellAt(gx, gy, cachedOnly)
+	if not cell then return nil end
+	local wet = wantWater(swimming)
+	local z0, marks0
+	if refZ ~= nil then
+		z0, marks0 = closest(cell, refZ, wet)
+	elseif cell.n == 1 then
+		z0, marks0 = cell[1], cell[-1]
+	elseif wet ~= nil then
+		local nKind = 0
+		for i = 1, cell.n do
+			if type(cell[i]) == "number" and water(cell[-i]) == wet then
+				nKind, z0, marks0 = nKind + 1, cell[i], cell[-i]
+			end
+		end
+		if nKind ~= 1 then z0, marks0 = nil, nil end
+	end
+	if not z0 or (wet == false and water(marks0)) then return nil end
+	return bilinearFrom(x, y, z0, marks0, wet, cachedOnly), z0
 end
 
 local ZTOL = 10 -- yards: surfaces this close the router stands on alike (Polestar's Walk.lua seed)
@@ -427,8 +511,8 @@ end
 -- the slope again. A height depends only on the cells within that reach of
 -- it, never on where the strip begins or ends: sampled again further on, the
 -- same place has the same height, and nothing drawn moves.
-local STRIP_EVEN = 7     -- yards either side of a point its height is evened over
-local STRIP_BACK = 8     -- yards behind the player the strip begins: the evening's reach, so the feet's own height is whole
+local STRIP_EVEN = 9     -- yards either side of a point its height is evened over
+local STRIP_BACK = 10    -- yards behind the player the strip begins: the evening's reach, so the feet's own height is whole
 local STRIP_MORE = 30    -- yards past the trail's end it is sampled to
 local STRIP_RISE = 6     -- yards up or down the next cell's surface may lie from this one's (more for more cells between)
 local STRIP_GAP = 9      -- yards with nothing walkable under the route's line that are bridged
@@ -487,6 +571,21 @@ local function sampleStrip(route, c, first, last, seed, back, over, wet)
 	end
 	if known < 2 then return nil end
 	for i = known + 1, m do xs[i], ys[i], cum[i], zs[i] = nil, nil, nil, nil end
+	-- Smooth each ground sample bilinearly across its 4 surrounding cells (cliff/bridge/water safe)
+	-- before evening out 2 yd quantization plateaus along the strip.
+	local h = here
+	if h and h.D then
+		for i = 1, known do
+			local gx, gy = cellOf(h.D, xs[i], ys[i])
+			local cell = gx and cache[gx * 65536 + gy]
+			if cell then
+				local z0, marks0 = closest(cell, zs[i], wet)
+				if z0 and not (wet == false and water(marks0)) and abs(z0 - zs[i]) <= BILINEAR_GAP then
+					zs[i] = bilinearFrom(xs[i], ys[i], z0, marks0, wet, unread and i > known - 4)
+				end
+			end
+		end
+	end
 	local even = {}
 	for i = 1, known do
 		local sum, weight = 0, 0
