@@ -31,7 +31,7 @@
 -- language as one letter (Lang.lua). Quest kinds: g group, n named, k kill,
 -- l loot (Quests.lua).
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 
 local Protocol = {}
 ns.Protocol = Protocol

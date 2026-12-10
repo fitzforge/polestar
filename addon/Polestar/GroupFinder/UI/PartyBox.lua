@@ -14,7 +14,7 @@
 -- Both have a key binding. The option `partyBox` turns the box off; an empty
 -- hello message skips the hello moment.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local W = ns.Widgets
 

@@ -288,11 +288,11 @@ pub(crate) fn toc_file(folder: &Path) -> Option<PathBuf> {
 	tocs.into_iter().next()
 }
 
-/// The folders Polestar 0.4.3 folded into `Polestar`, `Polestar_Guides_Alliance`, `Polestar_Guides_Horde` and
-/// `Polestar_Skins` (docs/client/sweep-0.4.3.md; the same list as FOLDED_ADDONS in
-/// rust/crates/forge-release/src/addons.rs). Polestar's by name, whatever their .toc says: the 0.4.3 previews'
-/// Atlas folders name the skin's author, and every one of them must go on an update.
-const FOLDED: [&str; 24] = [
+/// The folders folded into `Polestar`, `Polestar_Guides_Alliance`, `Polestar_Guides_Horde` and
+/// `Polestar_Skins` (0.4.3 in docs/client/sweep-0.4.3.md, and `Polestar_GroupFinder`; the same list as
+/// FOLDED_ADDONS in rust/crates/forge-release/src/addons.rs). Polestar's by name, whatever their .toc says:
+/// the 0.4.3 previews' Atlas folders name the skin's author, and every one of them must go on an update.
+const FOLDED: [&str; 25] = [
 	"Polestar_Looks",
 	"Polestar_SkinAPI",
 	"Polestar_TabStyles",
@@ -317,6 +317,7 @@ const FOLDED: [&str; 24] = [
 	"Polestar_Guides_Gnome",
 	"Polestar_Guides_Troll",
 	"Polestar_Guides_Skyborne",
+	"Polestar_GroupFinder",
 ];
 
 /// Is `name` owned by a separate single-folder product (such as `Polestar_Recorder` or `Polestar_Arcade`)?

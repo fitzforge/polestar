@@ -7,7 +7,7 @@
 -- to someone else's search goes out without a click while `autoReply`
 -- is on (on by default), and only for quests you have.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local Protocol = ns.Protocol
 local Channels = ns.Channels

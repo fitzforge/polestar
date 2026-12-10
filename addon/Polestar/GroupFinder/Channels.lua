@@ -10,7 +10,7 @@
 -- "fail" (refused, with the code) or "skip" (not joined yet). Nothing is sent to test them unless the player asks
 -- (Channels.Test: the Test button, /polestar finder test); the first search tells too.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local Throttle = ns.Throttle
 local Protocol = ns.Protocol

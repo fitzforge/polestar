@@ -10,7 +10,7 @@
 -- The quests of Polestar's live step come first (ns.PolestarStepQuests,
 -- Polestar.lua) when Polestar runs; then the rest of the log.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 
 local Quests = {}
 ns.Quests = Quests
