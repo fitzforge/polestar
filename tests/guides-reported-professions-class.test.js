@@ -1364,7 +1364,7 @@ test('What Is Love?: the figurine steps say to throw the lit torch onto the cart
 // Lim-yo, at its foot (28.1,50.1), teleports you up. Every Xylem hand-in or accept the player walks back to leads to
 // Sanath first, in the Mage class guides as in the leveling guides (#3275).
 test('Archmage Xylem: every walk back to him leads to Sanath Lim-yo first (#3985, #4080, #4632)', { skip }, () => {
-	const xylem = new Set([8234, 8235, 8251, 8252, 8253, 9362, 9364, 3561]);
+	const xylem = new Set([8234, 8235, 8251, 8252, 8253, 9362, 90789, 9364, 3561]);
 	for (const guide of ['forever/class/mage/polymorph-pig.guide', 'forever/class/mage/destroy-morphaz.guide', 'forever/alliance/50-60/01-burning-steppes.guide', 'forever/horde/50-60/02-felwood.guide', 'forever/class/rogue/the-azure-key.guide', 'forever/reputation/ravenholdt.guide']) {
 		const { steps } = compiled(guide);
 		steps.forEach((st, i) => {
@@ -1374,6 +1374,20 @@ test('Archmage Xylem: every walk back to him leads to Sanath Lim-yo first (#3985
 			assert.ok(st.goals.slice(0, xi).some(sanath) || (i > 0 && steps[i - 1].goals.some(sanath)), `${guide} "${st.title}": Sanath before Xylem`);
 		});
 	}
+});
+
+// #5843 (Rat.exe): on Forever Archmage Xylem gives Scalebeard (90789) where Classic had Warlord Krellian (9362); players'
+// recordings have 90789 and Fragmented Magic (9364), and no 9362. The guide takes 90789 and the shell's goal names
+// Scalebeard (npc 244188).
+test('forever/class/mage/polymorph-pig.guide: the Prismatic Shell comes from Scalebeard, quest 90789 (#5843)', { skip }, () => {
+	const list = goals('forever/class/mage/polymorph-pig.guide');
+	const shell = list[at(list, 'collect 23250', (g) => g.t === 'collect' && g.item === 23250)].goal;
+	assert.equal(shell.quest, 90789);
+	assert.equal(shell.npc, 244188);
+	assert.ok(!list.some(({ goal }) => goal.quest === 9362), 'no goal for 9362');
+	at(list, 'accept 90789', is('accept', 90789));
+	at(list, 'turnin 90789', is('turnin', 90789));
+	at(list, 'accept 9364', is('accept', 9364));
 });
 
 
