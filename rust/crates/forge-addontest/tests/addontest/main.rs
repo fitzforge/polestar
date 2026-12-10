@@ -354,6 +354,8 @@ mod nav_e2e;
 mod nav_escort;
 #[path = "nav-floor-tie.rs"]
 mod nav_floor_tie;
+#[path = "nav-goal-minute.rs"]
+mod nav_goal_minute;
 #[path = "nav-goto.rs"]
 mod nav_goto;
 #[path = "nav-handoff.rs"]

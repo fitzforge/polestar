@@ -131,6 +131,12 @@ node tools/lib/nav/import-regions.js "$DERIVED_ADDONS" addon
 forge nav check
 ```
 
+The import also derives the directed border-arc exceptions from the final
+entrance graph. To reproduce just those tables from the shipped graph, run
+`node tools/lib/nav/incoming.js addon` from the repository root. Each tile's
+compressed lengths and zlib checksums identify the graph pages used for its
+incoming index. Other packs use the full incoming-edge scan.
+
 The importer pins the source manifest and all three sidecars by SHA-256 and
 checks every source part against the manifest. It groups existing compressed
 pages by region without rebaking geometry. `Polestar_Nav/PACK.json` records

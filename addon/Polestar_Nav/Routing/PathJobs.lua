@@ -25,6 +25,15 @@ local queue = {}
 local scheduled, pumped = false, false
 local pump, combatWait
 
+-- A coroutine can stop midway through enumerating an entrance. Its field has
+-- an incomplete predecessor list and must never be used by a later request.
+local function discardPartialField(job)
+	local owner = job.goalSearch
+	if owner and owner.version == job.goalVersion and owner.field and owner.field.busy then
+		owner.field.retired, owner.field = "interrupted", nil
+	end
+end
+
 local function notify(job, callback, points, cost)
 	if callback then
 		table.insert(queue, 1, {
@@ -334,15 +343,24 @@ local function slices()
 	end
 	Path.lastSlice = budget -- for harnesses and the perf probe
 	local finish = now + budget
+	local margin
 	repeat
 		if #queue == 0 then
 			break
 		end
 		local at, shared = nextJob()
-		local job = table.remove(queue, at)
+		local job, t0 = queue[at], clock()
+		if margin and job.goalSearch and finish - t0 <= math.min(0.25, budget / 2) then
+			break -- start the next goal slice with a fresh allowance
+		end
+		table.remove(queue, at)
 		inHand = job
-		local t0 = clock()
-		Deadline(math.min(finish, t0 + (not job.notify and shared and budget / 2 or budget)))
+		local limit = math.min(finish, t0 + (not job.notify and shared and budget / 2 or budget))
+		-- A clock read can only stop the next batch of entrance work. Give
+		-- a retained-goal job room for that batch and its return to the pump.
+		-- A short/shared slice still has at least half its allowance for work.
+		margin = job.goalSearch and math.min(0.25, math.max(0, limit - t0) / 2) or 0
+		Deadline(limit, margin)
 		Expansions(job.expansions or 0)
 		-- An answer's callback searches nothing: it keeps out of the scratch swap, which would hand it (and lose) the
 		-- spare a finished search just left.
@@ -363,6 +381,7 @@ local function slices()
 			end
 			job.done, job.scratch, job.co = true, nil, nil
 			if not ok then
+				discardPartialField(job)
 				geterrorhandler()(points)
 				points, cost = nil, "error"
 			end
@@ -377,6 +396,7 @@ local function slices()
 			-- straight estimate (Nav/Walk.lua: the straight arrow, its line dashed, asked again only after a while); a
 			-- batch completes with the places it priced, the rest unpriced (job.capped, as Path.manyCap's). Its
 			-- half-searched scratch is dropped, never the next search's.
+			discardPartialField(job)
 			job.done, job.scratch, job.co, job.reason, inHand = true, nil, nil, "budget", nil
 			if not job.cancelled then
 				if job.targets then
@@ -400,7 +420,7 @@ local function slices()
 				notify(job, job.progress, job.costs)
 			end
 		end
-	until clock() >= finish
+	until clock() >= finish - margin
 	if #queue == 0 then
 		lastAt = nil
 		rest()
@@ -512,6 +532,20 @@ end
 ---@return SPFPathJob
 function Path.Find(map, from, to, callback, opts)
 	local waterWalking, profile, style, danger, report, walkLevel = options(opts)
+	local owner = type(opts) == "table" and opts.goalSearch
+	if type(owner) ~= "table" then owner = nil end
+	if owner then
+		owner.version = (owner.version or 0) + 1
+		if owner.field and owner.field.busy then
+			owner.field.retired, owner.field = "superseded", nil
+		end
+		-- An immediately resolved goal never enters the graph search. Release
+		-- the old field even in that case, and compare the actual world doubles.
+		if owner.map ~= map or owner.x ~= to.x or owner.y ~= to.y or owner.z ~= to.z or owner.reach ~= to.reach then
+			owner.field, owner.origin, owner.key, owner.tileFloor = nil, nil, nil, nil
+			owner.map, owner.x, owner.y, owner.z, owner.reach = map, to.x, to.y, to.z, to.reach
+		end
+	end
 	return enqueue({
 		map = map,
 		from = from,
@@ -522,6 +556,7 @@ function Path.Find(map, from, to, callback, opts)
 		danger = danger,
 		report = report,
 		walkLevel = walkLevel,
+		goalSearch = owner, goalVersion = owner and owner.version,
 		callback = callback,
 	})
 end
@@ -691,6 +726,7 @@ end
 
 ---@param job SPFPathJob
 function Path.Cancel(job)
+	discardPartialField(job)
 	Path.Pause(job)
 	job.cancelled, job.scratch, job.co = true, nil, nil
 end
