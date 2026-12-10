@@ -330,3 +330,66 @@ emit({
 	assert.ok(out.outerSize > out.innerSize, `outer scoped frame takes guideTextSize (${out.outerSize}) while nested false scope takes base textSize (${out.innerSize})`);
 	assert.equal(out.pinSize, out.innerSize, 'world map pin takes base textSize');
 });
+
+test('GuideFrame batch flush preserves explicit ui.pos and ui.heightMode alongside coupled settings', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local P, GF = Polestar, Polestar.UI.GuideFrame
+local batch = P.ThemeInternal.batch
+local F = GF.frame
+
+-- Explicit ui.pos with ui.growUp and ui.scale, plus ui.maxHeight with ui.heightMode = "auto".
+batch(function()
+	P.Set("ui.growUp", true)
+	P.Set("ui.scale", 1.4)
+	P.Set("ui.maxHeight", 0.7)
+	P.Set("ui.heightMode", "auto")
+	P.Set("ui.pos", { 86, 48 })
+end)
+local pos1 = P.Get("ui.pos")
+local pt1, _, _, x1, y1 = F:GetPoint(1)
+local scale1 = F:GetScale()
+local mode1 = P.Get("ui.heightMode")
+
+-- Resetting ui.pos to nil alongside ui.growUp and ui.scale keeps ui.pos unset.
+batch(function()
+	P.Set("ui.growUp", false)
+	P.Set("ui.scale", 1.0)
+	P.Set("ui.pos", nil)
+end)
+local pos2 = P.Get("ui.pos")
+local scale2 = F:GetScale()
+
+-- Changing ui.growUp and ui.scale without ui.pos still preserves the frame's screen spot.
+F.x, F.y = 100, 200
+batch(function()
+	P.Set("ui.growUp", true)
+	P.Set("ui.scale", 1.25)
+end)
+local pos3 = P.Get("ui.pos")
+
+emit({
+	pos1 = pos1,
+	pt1 = pt1,
+	x1 = x1,
+	y1 = y1,
+	scale1 = scale1,
+	mode1 = mode1,
+	pos2Nil = pos2 == nil,
+	scale2 = scale2,
+	pos3 = pos3,
+})`,
+	}).emitted;
+	assert.deepEqual(out.pos1, [86, 48], 'ui.pos survives a batch that also writes ui.growUp and ui.scale');
+	assert.equal(out.pt1, 'BOTTOMLEFT', 'frame anchors to BOTTOMLEFT for ui.growUp = true');
+	assert.equal(out.x1, 86);
+	assert.equal(out.y1, 48);
+	assert.ok(Math.abs(out.scale1 - 1.4) < 1e-6, `frame takes the batched scale (${out.scale1})`);
+	assert.equal(out.mode1, 'auto', 'ui.heightMode = "auto" is not flipped to "fixed" by batched ui.maxHeight');
+	assert.equal(out.pos2Nil, true, 'resetting ui.pos to nil in a batch is not undone by ui.growUp');
+	assert.ok(Math.abs(out.scale2 - 1.0) < 1e-6, `frame resets to scale 1.0 (${out.scale2})`);
+	assert.deepEqual(out.pos3, [80, 160], 'without ui.pos in the batch, ui.growUp + ui.scale still re-pins and rescales the window');
+});

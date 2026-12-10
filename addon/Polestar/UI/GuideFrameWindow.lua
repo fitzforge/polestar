@@ -383,6 +383,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			["ui.opacity"] = true, ["ui.upcoming"] = true, ["ui.upcomingOpen"] = true,
 			["ui.showNotes"] = true, ["ui.newInForever"] = true, ["ui.font"] = true,
 		}
+		-- Handlers that read frame geometry or write coupled settings/state run
+		-- immediately in write order rather than being reordered at batch end.
+		local IMMEDIATE = {
+			["ui.pos"] = true, ["ui.scale"] = true, ["ui.growUp"] = true,
+			["ui.maxHeight"] = true, ["ui.heightMode"] = true, ["ui.shown"] = true,
+		}
 		local batchPending = { any = false, all = nil, look = false, paths = {} }
 		local function applyAllSetting(path)
 			-- Every setting at once (a profile switch, Reset all): what each
@@ -429,6 +435,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local fn = APPLY[path]
 			if Theme.IsBatching and Theme.IsBatching() then
 				if fn then
+					if IMMEDIATE[path] then return fn() end
 					batchPending.paths[path] = true
 					batchPending.any = true
 				elseif path == "" or path == "ui" then
