@@ -1539,7 +1539,10 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 				found.clear();
 			}
 			let keeps = x.r.get("way").is_some_and(|w| w.get("keep").is_some());
-			if x.r.get("way").is_some() && x.r["way"]["insert"].is_null() && !found.iter().any(|&i| step_body(&lines, i).is_some_and(|st| !ways_before(&lines, st).is_empty() || (keeps && walk_right_before(&lines, st).is_some()))) {
+			if x.r.get("way").is_some()
+				&& x.r["way"]["insert"].is_null()
+				&& !found.iter().any(|&i| step_body(&lines, i).is_some_and(|st| !ways_before(&lines, st).is_empty() || (keeps && walk_right_before(&lines, st).is_some())))
+			{
 				found.clear();
 			}
 			if found.is_empty() {
