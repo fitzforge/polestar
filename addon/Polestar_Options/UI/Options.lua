@@ -531,6 +531,8 @@ local BUILTIN = {
 			search = "boat, zeppelin, tram, ship, transport, schedule" },
 	} },
 	{ page = GUIDE, tab = L["Arrow & routes"], section = L["Other waypoints"], controls = {
+		H({ kind = "toggle", key = "nav.gameMarker", label = L["Show the way with the game's marker"], help = L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."],
+			search = "waypoint, marker, in-world, native, supertrack, navigation, beacon, hide arrow" }),
 		H({ kind = "toggle", key = "nav.blizzardWaypoint", label = L["Blizzard waypoint"], help = L["Also set the game's own map pin and tracking."], search = "map pin, waypoint, user waypoint, supertrack" }),
 		H({ kind = "toggle", key = "nav.arrowToFollower", label = L["Let a following addon show the way"], help = L["Hides Polestar's arrow while another addon shows Polestar's target itself, as Naowh Forever's Waypoint Pin does with Follow Polestar on. That addon also sets the game's map pin then."],
 			search = "naowh, waypoint pin, navigator bar, hide arrow, follow polestar" }),

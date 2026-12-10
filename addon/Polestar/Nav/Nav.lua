@@ -48,6 +48,8 @@ ns.RegisterDefaults("nav", {
 	tomtom = true,
 	useTomTomArrow = false,
 	blizzardWaypoint = false,
+	-- The game's own marker in the world shows the way in the arrow's place (Nav/Bridges.lua).
+	gameMarker = false,
 	-- Hide the arrow while an addon following Polestar shows the target itself (Nav.API.Follow, `shows`).
 	arrowToFollower = false,
 	arrivalSound = true,

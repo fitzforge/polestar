@@ -15,6 +15,18 @@
 --     is never put over a pin Polestar did not set (it steps aside), puts the
 --     quest the game tracked before it back when it goes, and is taken away on
 --     a logout or a reload (and at the next login, should one be left).
+--   The game's marker (nav.gameMarker, off by default): the game's own pin as
+--     above, set where the arrow leads (the current leg's stop on a journey,
+--     the target on its last walk: steeringPoint) and tracked there, and the
+--     marker the game draws in the world for it (Blizzard's SuperTrackedFrame)
+--     made visible: on Forever the game gives that marker no state it draws
+--     ("invalid", alpha 0), so it shows only with that state's alpha raised
+--     (SetTargetAlphaForState, put back when the option goes off). Its pin is
+--     one Polestar sets on its own, as the ground trail's: never put over a pin
+--     Polestar did not set, the quest tracked before it put back when it goes,
+--     taken away on a logout or a reload. While the game tracks it, the arrow
+--     steps aside (Nav.GameMarkerShows, Nav/Arrow.lua); where the game takes no
+--     pin, or tracks something else (a quest the player picked), it is back.
 --     With Waypoint UI loaded (its public WaypointUIAPI.Navigation), which
 --     draws the game's tracked target in the world: a turn-in, or an objective
 --     at one spot, whose quest is in the log tracks the quest itself, so
@@ -47,6 +59,9 @@ local blizzardTracked
 local wuiSet = false   -- a Waypoint UI pin of ours
 local wuiLast         -- the pin last set: label, map, x, y (an unchanged target is not sent again)
 local questSet         -- the quest we super-tracked
+local markerOn = false    -- nav.gameMarker, as the last sync read it (no follower setting the pin)
+local markerShows = false -- the game's marker shows the way (nav.gameMarker): the arrow steps aside
+local markerLit = false   -- we raised the marker's alpha for the game's "invalid" state
 
 local FLAG = "Polestar"
 
@@ -277,10 +292,10 @@ function Bridges.OwnsPin()
 	return false
 end
 
--- trailPin: the pin is wanted for the ground trail alone (not the player's own Blizzard waypoint setting).
--- trailQuest: the quest the game tracked before that pin took its tracking (false: none), put back when the
--- pin goes (restoreTracking).
-local trailPin, trailQuest = false, nil
+-- selfPin: the pin is one Polestar sets on its own, for the ground trail or the game's marker (not the player's
+-- own Blizzard waypoint setting). selfQuest: the quest the game tracked before that pin took its tracking (false:
+-- none), put back when the pin goes (restoreTracking).
+local selfPin, selfQuest = false, nil
 local pinWritten = false -- PolestarCharDB.trailPin holds this session's pin (sync, below)
 
 local function trackOurPin(track)
@@ -293,11 +308,11 @@ local function trackOurPin(track)
 	end
 end
 
--- The trail's pin has gone: the quest the game tracked before it is tracked again, while it is still in the log
--- and nothing else has been tracked meanwhile.
+-- Such a pin has gone: the quest the game tracked before it is tracked again, while it is still in the log and
+-- nothing else has been tracked meanwhile.
 local function restoreTracking()
-	local q, ST = trailQuest, C_SuperTrack
-	trailQuest = nil
+	local q, ST = selfQuest, C_SuperTrack
+	selfQuest = nil
 	if not (q and ST and ST.SetSuperTrackedQuestID and inLog(q)) then return end
 	local now = ST.GetSuperTrackedQuestID and ST.GetSuperTrackedQuestID()
 	if (now == nil or now == 0) and not (ST.IsSuperTrackingUserWaypoint and ST.IsSuperTrackingUserWaypoint()) then
@@ -314,7 +329,7 @@ local function foreignPin(W)
 	return true
 end
 
-local function syncBlizzard(target, W, on, stop, map, x, y, q, refresh, trail)
+local function syncBlizzard(target, W, on, stop, map, x, y, q, refresh, atStop)
 	-- Waypoint UI loaded: the tracked quest or a named pin, through it.
 	local shown = on and W and map and syncWaypointUI(W, stop or target.label, map, x, y, q)
 	if shown then
@@ -326,13 +341,14 @@ local function syncBlizzard(target, W, on, stop, map, x, y, q, refresh, trail)
 		return
 	end
 	if wuiSet or questSet then clearWaypointUI(W) end
-	-- Without Waypoint UI: the game's own pin, unnamed. With the ground trail on,
-	-- follow the current leg's checked steering point (stop or target) and keep it
-	-- super-tracked so the client keeps providing the 3D navigation marker (#5889).
+	-- Without Waypoint UI: the game's own pin, unnamed. With the ground trail or
+	-- the game's marker (nav.gameMarker) on (atStop), follow the current leg's
+	-- checked steering point (stop or target) and keep it super-tracked so the
+	-- client keeps providing the 3D navigation marker (#5889).
 	if on and not W and C_Map and C_Map.SetUserWaypoint then
-		local track = map ~= nil and (trail or not stop)
+		local track = map ~= nil and (atStop or not stop)
 		local pm, px, py
-		if trail and map then
+		if atStop and map then
 			pm, px, py = map, x, y
 		else
 			pm, px, py = Nav.LiveCoords(target)
@@ -378,16 +394,19 @@ local function sync(target, refresh)
 	-- ground trail's: while the trail is on it reads the tilt of the view from
 	-- the marker of a pin Polestar placed (OwnsPin, above), and has its own
 	-- switch for that (nav.worldTrailWaypoint, on by default), so the player's
-	-- setting is never changed for them. A pin for the trail alone is never put
-	-- over one the player or another addon set (foreignPin): it steps aside, and
-	-- the trail is drawn short. The quest the game tracked before it is tracked
-	-- again when it goes (restoreTracking).
+	-- setting is never changed for them. The game's marker (nav.gameMarker)
+	-- wants one too. A pin for the trail or the marker alone is never put over
+	-- one the player or another addon set (foreignPin): it steps aside, the
+	-- trail is drawn short and the arrow stays. The quest the game tracked
+	-- before it is tracked again when it goes (restoreTracking).
 	local trail = ns.Get("nav.worldTrail")
 	local own = ns.Get("nav.blizzardWaypoint")
+	local follower = Nav.FollowerPins and Nav.FollowerPins()
+	markerOn = ns.Get("nav.gameMarker") and not follower and true or false
 	local W = waypointUI()
-	trailPin = not own and trail and ns.Get("nav.worldTrailWaypoint") and true or false
-	local pin = enabled and (own or trailPin) and not (Nav.FollowerPins and Nav.FollowerPins())
-	if pin and trailPin and foreignPin(W) then pin = false end
+	selfPin = not own and ((trail and ns.Get("nav.worldTrailWaypoint")) or markerOn) and true or false
+	local pin = enabled and (own or selfPin) and not follower
+	if pin and selfPin and foreignPin(W) then pin = false end
 	local stop, map, x, y, q
 	local guide = false
 	if wantsArrow or (pin and (W or (C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint))) then
@@ -416,28 +435,83 @@ local function sync(target, refresh)
 	if not refresh or (changed and (wantsArrow or tomtomGuides)) then
 		tomtomGuides = syncTomTom(T, target, wantsArrow, guide, stop, map, x, y) or false
 	end
-	if pin and trailPin and trailQuest == nil and not blizzardSet and not wuiSet then
+	if pin and selfPin and selfQuest == nil and not blizzardSet and not wuiSet then
 		local ST = C_SuperTrack
 		local had = ST and ST.GetSuperTrackedQuestID and ST.GetSuperTrackedQuestID()
-		trailQuest = type(had) == "number" and had > 0 and had or false
+		selfQuest = type(had) == "number" and had > 0 and had or false
 	end
-	syncBlizzard(target, W, pin, stop, map, x, y, q, refresh, trail)
-	if trailQuest ~= nil and not blizzardSet and not wuiSet then restoreTracking() end
-	-- The trail's own pin is written down for the character (PolestarCharDB.trailPin: map, x, y and the quest
-	-- tracked before it), so one a logout or a crash left behind is found and taken away at the next login.
-	-- (A record from before this session is the login's to read, below: only this session's own goes here.)
+	syncBlizzard(target, W, pin, stop, map, x, y, q, refresh, trail or (pin and markerOn))
+	if selfQuest ~= nil and not blizzardSet and not wuiSet then restoreTracking() end
+	-- Such a pin of Polestar's own is written down for the character (PolestarCharDB.trailPin, named for the
+	-- trail, whose pin came first: map, x, y and the quest tracked before it), so one a logout or a crash left
+	-- behind is found and taken away at the next login. (A record from before this session is the login's to
+	-- read, below: only this session's own goes here.)
 	local s = ns.CharState()
-	if trailPin and blizzardSet then
+	if selfPin and blizzardSet then
 		local at, rec = blizzardAt, s.trailPin
-		if not (rec and rec[1] == at[1] and rec[2] == at[2] and rec[3] == at[3] and rec[4] == (trailQuest or nil)) then
-			s.trailPin = { at[1], at[2], at[3], trailQuest or nil }
+		if not (rec and rec[1] == at[1] and rec[2] == at[2] and rec[3] == at[3] and rec[4] == (selfQuest or nil)) then
+			s.trailPin = { at[1], at[2], at[3], selfQuest or nil }
 		end
 		pinWritten = true
 	elseif pinWritten and not blizzardSet then
 		s.trailPin, pinWritten = nil, false
 	end
-	if before ~= tomtomGuides then Nav.arrow:Refresh() end
+	local wasShowing = markerShows
+	markerShows = Bridges.MarkerShowing()
+	if before ~= tomtomGuides or wasShowing ~= markerShows then Nav.arrow:Refresh() end
 end
+
+-- Whether the game's marker shows the way now: the option on and what Polestar set still tracked, as the game
+-- says (not as remembered: the player, or the game's own quest focus, may track something else over it).
+function Bridges.MarkerShowing()
+	if not markerOn then return false end
+	local ST = C_SuperTrack
+	local tracking = ST and ST.IsSuperTrackingUserWaypoint
+	if blizzardSet then
+		if not ourPin() then return false end
+		if tracking then return tracking() and true or false end
+		return blizzardTracked and true or false
+	end
+	if wuiSet then
+		local W = waypointUI()
+		if not (W and W.IsUserNavigationFlagged(FLAG)) then return false end
+		return not tracking or tracking() and true or false
+	end
+	if questSet then
+		return ST ~= nil and ST.GetSuperTrackedQuestID ~= nil and ST.GetSuperTrackedQuestID() == questSet
+	end
+	return false
+end
+
+-- The game's marker shows the way now (nav.gameMarker): the arrow steps aside (Nav/Arrow.lua).
+function Nav.GameMarkerShows() return markerShows end
+
+-- The game tracked something else, or its pin moved: the arrow is back (or steps aside again) at once, without
+-- setting anything again (a quest the player picked stays theirs until the target moves on).
+local function markerRecheck()
+	local was = markerShows
+	markerShows = Bridges.MarkerShowing()
+	if was ~= markerShows then Nav.arrow:Refresh() end
+end
+ns.RegisterEvent("SUPER_TRACKING_CHANGED", markerRecheck)
+ns.RegisterEvent("USER_WAYPOINT_UPDATED", markerRecheck)
+
+-- The marker the game draws in the world for its tracked waypoint, visible for the "invalid" state the game
+-- gives it on Forever while nav.gameMarker is on; put back once it goes off (only what we raised).
+local function lightMarker()
+	local frame = _G.SuperTrackedFrame
+	local invalid = Enum and Enum.NavigationState and Enum.NavigationState.Invalid
+	if type(frame) ~= "table" or type(frame.SetTargetAlphaForState) ~= "function" or not invalid then return end
+	local on = ns.Get("nav.gameMarker") and true or false
+	if on and not markerLit then
+		frame:SetTargetAlphaForState(invalid, 1)
+		markerLit = true
+	elseif not on and markerLit then
+		frame:SetTargetAlphaForState(invalid, 0)
+		markerLit = false
+	end
+end
+Nav.LightMarker = lightMarker
 
 function Bridges:OnTarget(target)
 	sync(target, false)
@@ -449,7 +523,8 @@ end
 
 -- Only the settings these bridges read trigger a resync, so dragging the
 -- arrow or changing its scale never churns TomTom's waypoint list.
-local tracked = { tomtom = true, useTomTomArrow = true, worldPins = true, minimapPins = true, blizzardWaypoint = true, arrowToFollower = true, worldTrail = true, worldTrailWaypoint = true }
+local tracked = { tomtom = true, useTomTomArrow = true, worldPins = true, minimapPins = true, blizzardWaypoint = true, arrowToFollower = true, worldTrail = true, worldTrailWaypoint = true,
+	gameMarker = true }
 local seen = {}
 
 function Bridges:OnSettings()
@@ -461,10 +536,18 @@ function Bridges:OnSettings()
 			changed = true
 		end
 	end
-	if changed then self:OnTarget(Nav.GetTarget()) end
+	if changed then
+		lightMarker()
+		self:OnTarget(Nav.GetTarget())
+	end
 end
 
 Nav.RegisterModule(Bridges)
+-- The marker's frame comes with Blizzard's own addon for it, which may load after Polestar.
+ns.OnLogin(lightMarker)
+ns.RegisterEvent("ADDON_LOADED", function(_, name)
+	if name == "Blizzard_QuestNavigation" then lightMarker() end
+end)
 ns.On("POLESTAR_HIDDEN", function() Bridges:OnTarget(Nav.GetTarget()) end)
 
 -- A new plan or the next leg: Waypoint UI's pin moves to the new stop (#1741),
@@ -481,21 +564,22 @@ ns.On("NAV_ROUTE_GEOMETRY", function()
 		and not Nav.CanDrawGroundApproach() then Bridges:Refresh() end
 end)
 
--- Leaving the world (a logout or a reload) with the trail's pin up: the pin is taken away and the quest the game
--- tracked before it is tracked again, so the game is never left tracking Polestar's pin for the trail.
+-- Leaving the world (a logout or a reload) with a pin of Polestar's own up (the trail's, the marker's): the pin is
+-- taken away and the quest the game tracked before it is tracked again, so the game is never left tracking it.
 ns.RegisterEvent("PLAYER_LOGOUT", function()
-	if not trailPin then return end
+	if not selfPin then return end
 	if blizzardSet and ourPin() and C_Map and C_Map.ClearUserWaypoint then C_Map.ClearUserWaypoint() end
 	blizzardSet = false
 	if wuiSet then clearWaypointUI(waypointUI()) end
-	if trailQuest ~= nil then restoreTracking() end
+	if selfQuest ~= nil then restoreTracking() end
 end)
 
--- At login: a pin of the trail's still in the game (the logout's clearing did not hold, or the game crashed)
--- is taken away, and the quest tracked before it put back; nothing else is touched. The trail sets its pin
--- again from here if it is on.
+-- At login: such a pin still in the game (the logout's clearing did not hold, or the game crashed) is taken
+-- away, and the quest tracked before it put back; nothing else is touched. The target is then mirrored again: a
+-- sync before this saw that pin as another's and stepped aside, and nothing else would ask again until the
+-- target moves on.
 ns.OnLogin(function()
-	-- A pin already set this session is the trail's own (its record follows it, sync above).
+	-- A pin already set this session is Polestar's own (its record follows it, sync above).
 	if blizzardSet or wuiSet then return end
 	local s = ns.CharState()
 	local rec = s.trailPin
@@ -511,7 +595,8 @@ ns.OnLogin(function()
 		end
 	end
 	if rec[4] then
-		trailQuest = rec[4]
+		selfQuest = rec[4]
 		restoreTracking()
 	end
+	Bridges:OnTarget(Nav.GetTarget())
 end)
