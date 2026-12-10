@@ -112,7 +112,7 @@ test('on at login: loaded with Polestar, as the player left it', () => {
 	assert.equal(loaded, true);
 });
 
-test('a player searching for your quest is listed and answered by default; turning "Let others find me" off stops answering', () => {
+test('a player searching for your quest is listed; answered only with "Let others find me" on', () => {
 	const [found, answeredOn, answeredOff] = run(`
 stub.advance(8)
 heard("Ana")

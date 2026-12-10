@@ -85,7 +85,8 @@ function Channels.Join()
 		return
 	end
 	local join = JoinTemporaryChannel or JoinChannelByName
-	if join then pcall(join, Channels.NAME) end
+	if not join then return end
+	pcall(join, Channels.NAME)
 	ns.After(1, hideChannel)
 	ns.After(3, function()
 		if ns.Get("enabled") and not Channels.ChannelId() then
