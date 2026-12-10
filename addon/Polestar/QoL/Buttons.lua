@@ -657,9 +657,14 @@ function TL.DK.placeRow(F, s)
 	local x = 0
 	for _, kind in ipairs(TL.DK.LEFT) do
 		local b = byKind[kind]
-		local size = put(b, x)
-		-- Beside the list the target button hides and its mark takes the slot.
-		if b:IsShown() or (kind == "target" and TL.anchor and TL.anchor:IsShown()) then x = x + size + gap end
+		-- An opted-in caption owns the original target button's geometry;
+		-- the rest of the set still docks in the native row.
+		local embedded = kind == "target" and Buttons.PositionCaption(b)
+		if not embedded then
+			local size = put(b, x)
+			-- Beside the list the target button hides and its mark takes the slot.
+			if b:IsShown() or (kind == "target" and TL.anchor and TL.anchor:IsShown()) then x = x + size + gap end
+		end
 	end
 	local right = F:GetWidth() * k - 2 * pad
 	for _, kind in ipairs(TL.DK.RIGHT) do
@@ -732,7 +737,8 @@ local function placeNow()
 	holder:SetPoint(p[1], UIParent, p[2], p[3], p[4])
 	for i = 1, #set do
 		local b = set[i]
-		if b ~= bag then
+		local embedded = b.psKind == "target" and Buttons.PositionCaption(b)
+		if b ~= bag and not embedded then
 			local o, size = at[b.psKind], Buttons.Size(b.psKind)
 			b:SetScale(s)
 			b:SetSize(size, size)
@@ -843,6 +849,7 @@ end
 -- of it first, useOnKeyDown), and carries the set from the press's own spot:
 -- it catches up the client's few pixels at once, then follows exactly.
 local function onDragStart(b)
+	if b.psCaption then return end
 	local inCombat = QoL.InLockdown()
 	if inCombat and b ~= TL.anchor then return end
 	b.dragging = true
@@ -2948,14 +2955,14 @@ function paintTarget(b)
 	local n = list and #list or 0
 	local name = list and list[cycle]
 	-- Beside the list the rows show the names, not the button.
-	b.Label:SetText((simple() or not b.psLive) and name or "")
+	b.Label:SetText(not b.psCaption and (simple() or not b.psLive) and name or "")
 	if b.psLive then
 		for _, tex in pairs(portraits) do tex:Hide() end
 	end
 	local shown = 0
-	if not (name and QoL.On("targetPlate")) then
+	if b.psCaption or not (name and QoL.On("targetPlate")) then
 		b.Icon:SetTexture(media("qol-target"))
-		color(b.Icon, "danger")
+		color(b.Icon, b.psCaption and "textDim" or "danger")
 		b.Icon:Show()
 		b.Badge:Hide()
 		font(b.Label, "small")
@@ -4194,7 +4201,7 @@ do
 			paintTarget(b)
 			-- Beside the list the small Polestar mark takes the button's place;
 			-- hidden, the button still answers its key binding, like the step key.
-			if text and simple() then b:Show() else b:Hide() end
+			b:SetShown(text ~= nil and simple() and (not b.psCaption or b.psCaptionReady))
 			if TL.anchor then
 				-- Quick Keybind Mode reads it (QuickBind's `wanted`).
 				TL.anchor.wanted = text ~= nil and not simple()
@@ -4294,7 +4301,12 @@ local function targetTooltip(b, tip)
 		end
 	end
 	if Buttons.PingLine() then tip:AddLine(L["Right-click: target and ping for your group."], 1, 1, 1, true) end
-	tip:AddLine(TL.DK.hint("next"), 0.6, 0.6, 0.6)
+	if b.psCaption then
+		local binding = Buttons.BindingKey("CLICK PolestarTargetButton:LeftButton")
+		if binding then tip:AddLine(Buttons.KeyText(binding), 0.6, 0.6, 0.6) end
+	else
+		tip:AddLine(TL.DK.hint("next"), 0.6, 0.6, 0.6)
+	end
 end
 
 ---------------------------------------------------------------------------
@@ -5065,6 +5077,84 @@ end
 ns.RegisterEvent("PLAYER_REGEN_DISABLED", function() combat(true) end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function() combat(false) end)
 
+-- The host supplies only numeric screen geometry. The original button and
+-- its binding stay in place as secure objects. Combat keeps the applied
+-- placement usable; QoL.Secure holds later geometry until the fight ends.
+function Buttons.PositionCaption(b)
+	local slot = simple() and Buttons.caption
+	if slot then
+		if not Buttons.captionHolder then
+			local host = CreateFrame("Frame", nil, UIParent)
+			Buttons.captionHolder = host
+		end
+		local host = Buttons.captionHolder
+		if not b.psCaption then
+			b.psCaption = true
+			b:SetParent(host)
+			b:SetScale(1)
+			b:ClearAllPoints()
+			b:SetAllPoints(host)
+			paintTarget(b)
+		end
+		if slot.x then
+			host:SetSize(slot.size, slot.size)
+			b:SetSize(slot.size, slot.size)
+			host:ClearAllPoints()
+			host:SetPoint("CENTER", UIParent, "BOTTOMLEFT", slot.x, slot.y)
+		end
+		b.psCaptionReady = slot.x ~= nil
+		b:SetShown(b.psCaptionReady and b.applied ~= nil and Buttons.Shown() and QoL.On("targetButton"))
+		return true
+	end
+	if b.psCaption then
+		b.psCaption, b.psCaptionReady = nil, nil
+		b:SetParent(UIParent)
+		paintTarget(b)
+		b:SetShown(b.applied ~= nil and simple() and Buttons.Shown() and QoL.On("targetButton"))
+	end
+	return false
+end
+
+Buttons.TargetCaption = {
+	version = 1,
+	Set = function(owner, enabled, x, y, size)
+		if type(enabled) ~= "boolean" or type(owner) ~= "string" or owner == "" then
+			return false, "arguments"
+		end
+		if Buttons.captionOwner and Buttons.captionOwner ~= owner then return false, "owned" end
+		if enabled then
+			if not simple() then return false, "mode" end
+			-- Only three omitted values mean conceal. Partial geometry is a
+			-- caller error, not a request to hide the existing button.
+			if x ~= nil or y ~= nil or size ~= nil then
+				x, y, size = ns.Compat.Readable(x), ns.Compat.Readable(y), ns.Compat.Readable(size)
+				if type(x) ~= "number" or type(y) ~= "number" or type(size) ~= "number"
+					or not (math.abs(x) < math.huge and math.abs(y) < math.huge and size > 0 and size < math.huge) then
+					return false, "geometry"
+				end
+			end
+		else
+			x, y, size = nil, nil, nil
+		end
+		local previous = Buttons.caption
+		if (not enabled and not previous) or (enabled and previous and previous.x == x and previous.y == y and previous.size == size) then
+			return true, QoL.HasQueued("captionTarget") and "combat" or nil
+		end
+		Buttons.captionOwner = enabled and owner or nil
+		Buttons.caption = enabled and { x = x, y = y, size = size } or nil
+		-- Repaint the same button; the player's single-button/list mode wins.
+		if (previous == nil) ~= (Buttons.caption == nil) then refreshSoon() end
+		local applied = true
+		if targetButton then
+			applied = QoL.Secure("captionTarget", function()
+				if not Buttons.PositionCaption(targetButton) then placeNow() else placedSoon() end
+			end)
+		end
+		return true, not applied and "combat" or nil
+	end,
+}
+if ns.API then ns.API.TargetCaption = Buttons.TargetCaption end
+
 -- The look settings that move or size the buttons (protected: place()).
 local PLACE_KEYS = {
 	["qol.buttonScale"] = true, ["buttons.itemSize"] = true, ["buttons.hearthSize"] = true, ["buttons.targetSize"] = true,
@@ -5128,7 +5218,8 @@ ns.On("NAV_TRIP", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if not itemButton or type(path) ~= "string" then return end
 	local all = path == ""
-	if PLACE_KEYS[path] or path == "qol.buttonTextSide" or path == "qol.targetListStyle" or path == "qol" or path == "buttons" or all then
+	if PLACE_KEYS[path] or path == "qol.buttonTextSide" or path == "qol.targetListStyle" or path == "qol.targetSimple"
+		or path == "qol" or path == "buttons" or all then
 		place()
 	end
 	-- The guide window keeps the row's strip, or gives it back (a size or

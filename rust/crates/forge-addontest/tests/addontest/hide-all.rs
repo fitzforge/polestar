@@ -286,6 +286,41 @@ fn in_a_fight_hiding_takes_the_rest_at_once_and_the_secure_buttons_when_it_ends_
 	);
 }
 
+// The caption's holder must remain outside the hideable layer: a secure child would protect that layer in combat.
+#[test]
+fn a_presented_target_button_hides_with_polestar_without_protecting_the_hideable_layer() {
+	let out = run(
+		None,
+		r#"
+		P.Set("qol.targetSimple", true); stub.advance(0.5)
+		local b, A = PolestarTargetButton, P.API.TargetCaption
+		assert(A.Set("host", true, 100, 200, 24)); stub.advance(0.5)
+		assert(b:GetParent():GetParent() == UIParent)
+		local function look() return { P.Hidden(), P.UIParent:IsShown(), b:IsVisible(), #stub.blocked } end
+		emit(look())
+		P.SetHidden(true); stub.advance(0.5); emit(look())
+		P.SetHidden(false); stub.advance(0.5); emit(look())
+		-- Like native secure buttons, a valid caption remains usable in a
+		-- fight; hiding and restoring it wait for the existing secure queue.
+		fight(true)
+		P.SetHidden(true); stub.advance(0.5); emit(look())
+		fight(false); stub.advance(0.5); emit(look())
+		fight(true)
+		P.SetHidden(false); stub.advance(0.5); emit(look())
+		fight(false); stub.advance(0.5); emit(look())
+		assert(A.Set("host", false)); stub.advance(0.5)
+		emit({ PolestarTargetButton == b, b:GetParent() == UIParent, #stub.blocked })"#,
+	);
+	assert_eq!(out[0], json!([false, true, true, 0]));
+	assert_eq!(out[1], json!([true, false, false, 0]));
+	assert_eq!(out[2], out[0]);
+	assert_eq!(out[3], json!([true, false, true, 0]), "only the existing secure button waits until combat ends");
+	assert_eq!(out[4], out[1]);
+	assert_eq!(out[5], json!([false, true, false, 0]));
+	assert_eq!(out[6], out[0]);
+	assert_eq!(out[7], json!([true, true, 0]), "release restores the original secure button without blocked calls");
+}
+
 // The target list (the default beside the target button): its rows are secure, so like the button they go and come
 // back once a fight ends; the Polestar mark beside them goes and comes with them.
 #[test]
@@ -553,9 +588,9 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	(
 		"Polestar/QoL/Buttons.lua",
 		"UIParent",
-		5,
+		6,
 		"GuideShown",
-		"the quest item, Hearthstone, target, rare and bag buttons, their holder, the step key, the target list's rows (secure) and its Polestar mark: with ns.GuideShown, changed out of combat; the step key draws nothing",
+		"the quest item, Hearthstone, target, rare and bag buttons, their holder, the step key, the target list's rows (secure) and its Polestar mark: with ns.GuideShown, changed out of combat; the step key and target caption's holder draw nothing; the caption keeps the original button's normal visibility, with protected placement and visibility changes deferred until combat ends",
 	),
 	("Polestar/Rares/Toast.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the rare card's secure Target button: let go of with the card"),
 	("Polestar/UI/NameTargets.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the guide's clickable names (secure): hidden with the window, out of combat (in a fight their driver hides them)"),

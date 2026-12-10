@@ -153,10 +153,18 @@ function Maps.FlightTimeText(state, second, frac)
 	return text .. "  \194\183  " .. pct
 end
 
+local flightDisplay
+
+local function usesExternalDisplay()
+	if not flightDisplay then return false end
+	local ok, handled = pcall(flightDisplay.handlesTaxi)
+	return ok and handled == true
+end
+
 local function render()
 	if not frame then return end
 	local TR = trackers()
-	if not (flight and ns.Get("maps.flightTimer")) then
+	if not (flight and ns.Get("maps.flightTimer")) or usesExternalDisplay() then
 		frame:Hide()
 		return
 	end
@@ -181,6 +189,17 @@ local function render()
 		frame.Dest:SetText(flight.toName or L["In flight"])
 		frame:Show()
 	end
+end
+
+local FlightDisplay = { version = 1 }
+Maps.FlightDisplay = FlightDisplay
+
+function FlightDisplay.SetPresenter(owner, handlesTaxi)
+	if type(owner) ~= "string" or owner == "" or (flightDisplay and flightDisplay.owner ~= owner)
+		or (handlesTaxi ~= nil and type(handlesTaxi) ~= "function") then return false end
+	flightDisplay = handlesTaxi and { owner = owner, handlesTaxi = handlesTaxi } or nil
+	render()
+	return true
 end
 
 local function saveNow()

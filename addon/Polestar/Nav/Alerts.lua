@@ -90,6 +90,11 @@ local TEXT_WIDTH = WIDTH - PAD - RING - 12 - PAD
 local NOTICE_LINES = 3
 local DEFAULT_Y = -72
 local banner
+local presenter, external, driver
+
+local function caption(whenFormat, left)
+	return left > 0 and format(whenFormat, Alerts.Countdown(left)) or L["Arriving now"]
+end
 
 -- The ring's glyph and colour: a transport's (icon-boat, place), or the
 -- emblem in the accent, which wears its own colours.
@@ -243,7 +248,7 @@ local function build()
 			local shown = left > 0 and floor(left + 0.5) or 0
 			if shown ~= self.lastShown then
 				self.lastShown = shown
-				self.When:SetText(left > 0 and format(self.whenFormat, Alerts.Countdown(left)) or L["Arriving now"])
+				self.When:SetText(caption(self.whenFormat, left))
 			end
 		end
 		W.SetProgress(self.Timer, left > 0 and left / self.total or 0, WIDTH - 2)
@@ -255,13 +260,13 @@ local function build()
 end
 
 -- Nothing shows while Polestar is hidden, and nothing waits for it to come back.
-local function present(notice, seconds)
+local function present(notice, total, arriveAt)
 	if ns.Hidden() then return end
 	banner.psNotice = notice
 	paintRing(banner)
 	layout(banner)
-	banner.total = seconds > 0 and seconds or 1
-	banner.arriveAt = GetTime() + seconds
+	banner.total = total
+	banner.arriveAt = arriveAt
 	banner.lastShown = nil
 	local wasShown = banner:IsShown()
 	place()
@@ -284,28 +289,110 @@ local function linger()
 	return v and v >= 0 and v or LINGER
 end
 
--- title: what is coming; whenFormat: "Arrives in %s" or the like.
-local function showBanner(title, whenFormat, seconds)
+local function showLocal(alert, left)
 	if not (ns.Theme and ns.Widgets and ns.Anim) then return end
 	if not banner then build() end
-	banner.Title:SetText(title)
-	banner.whenFormat = whenFormat
-	banner.linger = linger()
-	banner.When:SetText(format(whenFormat, Alerts.Countdown(seconds)))
-	present(false, seconds)
+	banner.Title:SetText(alert.title)
+	banner.whenFormat = alert.whenFormat
+	banner.linger = alert.linger
+	banner.When:SetText(caption(alert.whenFormat, left))
+	ns.Widgets.SetProgress(banner.Timer, left > 0 and left / alert.total or 0, WIDTH - 2)
+	present(false, alert.total, alert.arriveAt)
+end
+
+local inPresenter
+local function callPresenter(fn, ...)
+	inPresenter = true
+	local ok, result = pcall(fn, ...)
+	inPresenter = nil
+	return ok and result == true
+end
+
+local function stopExternal()
+	if not external then return end
+	external = nil
+	if driver then driver:Hide() end
+	callPresenter(presenter.hide)
+end
+
+local function showExternal(alert, left)
+	if not presenter then return false end
+	return callPresenter(presenter.show, alert.title, caption(alert.whenFormat, left),
+		1 - math.max(0, left) / alert.total, left, alert.dismiss)
+end
+
+local function tickExternal()
+	local alert = external
+	if not alert then return end
+	local left = alert.arriveAt - GetTime()
+	if left <= -alert.linger then
+		stopExternal()
+	else
+		local shown = showExternal(alert, left)
+		if alert.dismissed then
+			stopExternal()
+		elseif not shown then
+			stopExternal()
+			showLocal(alert, left)
+		end
+	end
+end
+
+-- Optional renderer for transport alerts. A false return from show keeps
+-- the built-in banner, with the same countdown, and hide clears the renderer.
+local TransportAlerts = { version = 1 }
+Nav.API.TransportAlerts = TransportAlerts
+
+function TransportAlerts.SetPresenter(owner, show, hide)
+	if inPresenter or type(owner) ~= "string" or owner == "" or (presenter and presenter.owner ~= owner) then return false end
+	if not (show == nil and hide == nil) and not (type(show) == "function" and type(hide) == "function") then return false end
+	if presenter and presenter.show == show and presenter.hide == hide then return true end
+	local alert = external
+	stopExternal()
+	presenter = show and { owner = owner, show = show, hide = hide } or nil
+	if alert then showLocal(alert, alert.arriveAt - GetTime()) end
+	return true
+end
+
+-- title: what is coming; whenFormat: "Arrives in %s" or the like.
+local function showBanner(title, whenFormat, seconds)
+	if ns.Hidden() or inPresenter then return end
+	stopExternal()
+	local alert = { title = title, whenFormat = whenFormat, arriveAt = GetTime() + seconds,
+		total = seconds > 0 and seconds or 1, linger = linger() }
+	alert.dismiss = function()
+		alert.dismissed = true
+		if external == alert and not inPresenter then stopExternal() end
+	end
+	if showExternal(alert, seconds) then
+		if banner and banner:IsShown() then banner:Hide() end
+		if alert.dismissed then
+			callPresenter(presenter.hide)
+			return
+		end
+		if not driver then
+			driver = CreateFrame("Frame", nil, ns.UIParent)
+			driver:SetScript("OnUpdate", ns.Safe(tickExternal))
+		end
+		external = alert
+		driver:Show()
+	elseif not alert.dismissed then
+		showLocal(alert, seconds)
+	end
 end
 Alerts.ShowBanner = showBanner
 
 -- One of Polestar's own heads-ups: title, a fixed line (wrapping), gone
 -- after `seconds` or a click.
 function Alerts.ShowNotice(title, line, seconds)
-	if not (ns.Theme and ns.Widgets and ns.Anim) then return end
+	if ns.Hidden() or inPresenter or not (ns.Theme and ns.Widgets and ns.Anim) then return end
+	stopExternal()
 	if not banner then build() end
 	banner.Title:SetText(title)
 	banner.whenFormat = nil
 	banner.linger = 0
 	banner.When:SetText(line)
-	present(true, seconds)
+	present(true, seconds > 0 and seconds or 1, GetTime() + seconds)
 end
 
 -- Takes a notice down (the window it pointed to is back); a transport's
@@ -317,7 +404,9 @@ end
 -- Hiding Polestar takes the banner down, countdown or notice: news while
 -- hidden is not kept for after (Alerts.Check stays quiet until it is back).
 ns.On("POLESTAR_HIDDEN", function(hidden)
-	if hidden and banner and banner:IsShown() then banner:Hide() end
+	if not hidden then return end
+	stopExternal()
+	if banner and banner:IsShown() then banner:Hide() end
 end)
 
 ---------------------------------------------------------------------------

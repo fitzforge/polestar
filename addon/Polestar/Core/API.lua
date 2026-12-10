@@ -26,6 +26,23 @@
 local ADDON, ns = ...
 
 local API = { version = 1 }
+-- An external tooltip presenter may cover individual tooltips or line kinds.
+local tooltipOwner, tooltipOwns
+API.TooltipPresentation = { version = 1 }
+
+function API.TooltipPresentation.SetOwner(owner, owns)
+	if type(owner) ~= "string" or owner == "" or (tooltipOwner and tooltipOwner ~= owner)
+		or (owns ~= nil and type(owns) ~= "function") then return false end
+	tooltipOwner, tooltipOwns = owns and owner or nil, owns
+	return true
+end
+
+function API.TooltipPresentation.Owns(tip, kind)
+	if not tooltipOwns then return false end
+	local ok, owns = pcall(tooltipOwns, tip, kind)
+	return ok and owns == true
+end
+
 ns.API = API
 
 function API.ReplaceSteps(guideId, steps)
