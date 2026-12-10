@@ -334,7 +334,7 @@ local function paintButton(b, h)
 	if b.psBorder then for i = 1, 4 do b.psBorder[i]:SetVertexColor(r, g, bb, 1) end end
 	b.Label:SetTextColor(Theme.Color("onAccent"))
 	local hi = b.psTopHi
-	if Theme.SkinKey() == "polestar" then
+	if Theme.SkinId() == "polestar" then
 		if not hi then
 			hi = tex(b, "ARTWORK", 7)
 			hi:SetPoint("TOPLEFT", b, "TOPLEFT", 1, -1)

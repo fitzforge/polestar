@@ -851,8 +851,10 @@ function W.Button(parent, text, onClick, opts)
 			W.Uncolor(self.Label)
 			self.Label:SetTextColor(Theme.Color("onAccent"))
 			if icon then icon:SetVertexColor(Theme.Color("onAccent")) end
-			-- The house primary: one lit line inside its top edge.
-			if Theme.SkinKey() == "polestar" and not self.psGhost then
+			-- The house primary: one lit line inside its top edge (the house
+			-- skin itself, not skins on base "polestar" such as Lanterns whose
+			-- pill buttons would show a square line past their rounded caps, #5869).
+			if Theme.SkinId() == "polestar" and not self.psGhost then
 				if not hi then
 					hi = self:CreateTexture(nil, "ARTWORK", nil, 7)
 					hi:SetTexture(WHITE)
