@@ -2825,7 +2825,7 @@ local function quests()
 	local out = {{}}
 	for _, row in ipairs(E.GetWhileHereList()) do out[#out + 1] = row.quest end
 	table.sort(out)
-	return out
+	return table.concat(out, ",")
 end
 local c, x, y = Polestar.Compat.GetPlayerWorldPosition()
 E.WhileHereTick(c, x, y)
@@ -2841,6 +2841,6 @@ emit({{ in_sw = in_sw, left_sw = left_sw }})
 "#
 	);
 	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], before: before.into(), addons: vec![Addon::name("Polestar")], script, ..Default::default() }).remove(0);
-	assert_eq!(out["in_sw"], json!([1001, 1002]), "both distant Stormwind districts show, Elwynn does not: {out}");
-	assert_eq!(out["left_sw"], json!([]), "leaving Stormwind clears the capital lines: {out}");
+	assert_eq!(out["in_sw"], json!("1001,1002"), "both distant Stormwind districts show, Elwynn does not: {out}");
+	assert_eq!(out["left_sw"], json!(""), "leaving Stormwind clears the capital lines: {out}");
 }

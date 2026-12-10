@@ -18868,7 +18868,7 @@ function Own.hereDistance(e, c, px, py)
 		if d > Own.HERE_SEEN then d = Own.HERE_SEEN end
 	end
 	e.detour = Own.hereDetour(c, px, py, gx, gy, d)
-	e.capital = e.kind ~= "vendor" and Own.hereCapital(goal) or false
+	e.capital = e.s ~= Own.VENDOR_STEP and Own.hereCapital(goal) or false
 	e.town = e.capital or (d <= Own.HERE_TOWN and Own.hereResting())
 	return d
 end
@@ -18909,12 +18909,11 @@ end
 
 -- Whether the player and `goal` are in the same capital city (Own.CITY_WATERS:
 -- Stormwind, Orgrimmar, Ironforge, Thunder Bluff, Darnassus, Undercity; #4283).
--- Allocation-free.
+-- Own.hereCapitalMap is read once per tick in Own.hereTick. Allocation-free.
+Own.hereCapitalMap = false
 function Own.hereCapital(goal)
-	local map = goal and goal.map
-	if not (map and Own.CITY_WATERS[map]) then return false end
-	local C = Compat()
-	return C.GetBestMapForUnit and C.GetBestMapForUnit("player") == map or false
+	local cap = Own.hereCapitalMap
+	return cap ~= false and goal ~= nil and goal.map == cap
 end
 
 -- Whether candidate e, d yards off (Own.hereDistance's), is in reach: an
@@ -19238,6 +19237,8 @@ function Own.hereTick(c, px, py)
 		Own.hereUnpark()
 	end
 	if UnitAffectingCombat and UnitAffectingCombat("player") then return parked end
+	local pmap = C.GetPlayerMapPosition()
+	Own.hereCapitalMap = pmap and Own.CITY_WATERS[pmap] and pmap or false
 	local step, on, aimed, now = Own.HERE_STEP, Own.hereOn, parked, GetTime()
 	local i = 1
 	while i <= Own.hereOnN do
@@ -19580,6 +19581,8 @@ function Engine.WhileHereState()
 	local c, px, py = C.GetPlayerWorldPosition()
 	local best, bestD
 	if c then
+		local pmap = C.GetPlayerMapPosition()
+		Own.hereCapitalMap = pmap and Own.CITY_WATERS[pmap] and pmap or false
 		for i = 1, Own.hereAllN do
 			local e = Own.hereAll[i]
 			local d = Own.hereDistance(e, c, px, py)
