@@ -8608,20 +8608,24 @@ Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPD
 
 ### Weights and Forever's ratings — Gear/Weights.lua, Gear.lua
 
-- **Weights by level band.** `Gear.WeightsFor` gives the spec's band for
-  the level (`Gear.WEIGHT_BANDS`, generated SpecData.lua: Classic and
-  Season of Discovery simulations blended with Polestar's own), else its
-  table in Weights.lua. No simulation has Forever's own ratings, so a band
-  takes `haste`, `expertise` and `armorPen` from Weights.lua (#1529).
+- **Weights by level band and weight mode.** `Gear.WeightsFor(class, key, level, mode)`
+  gives the spec's band for the level and selected weight mode
+  (`gear.mode.<CLASS>`, `"dungeon"` default, `"questing"`, or `"healing"` for
+  healing-capable classes `DRUID`, `PALADIN`, `PRIEST`, `SHAMAN`):
+  `Gear.WEIGHT_BANDS` (5-man Dungeon DPS/Tank/Healing), `Gear.QUESTING_BANDS`
+  (solo levelling), and `Gear.HEALING_BANDS` (off-spec dungeon healing, with
+  primary healers aliasing `Gear.WEIGHT_BANDS`), generated in `SpecData.lua`
+  from PoleSim v2 WoW: Forever simulations, else its table in `Weights.lua`.
+  `DRUID` also offers `feral_tank` (`Feral (Bear)`) as an explicit spec choice
+  (`trees = 3` keeps 3-column talent detection intact). Built-in weights no
+  longer auto-inject `haste`, `expertise`, or `armorPen`.
 - **Formula weights.** On that band, at the player's level, `Gear.WeightsFor`
-  works out health (Stamina / 10), mana (Intellect less its spell crit, over
-  15), haste and expertise (the band's crit and hit at the spec's own ratios in
-  Weights.lua) and armor penetration (the band's crit times a same-level
-  mob's armor share, `Gear.ArmorShare`); a formula whose input the spec does
-  not weigh leaves the value. Cached per band and level. Every rule, the
-  game numbers behind them (`Gear.HEALTH_PER_STA`, `Gear.MANA_PER_INT`,
-  `Gear.IntPerSpellCrit`, the creature armor table) and every spec's weights
-  at levels 10 to 60: docs/gear-weights.md; addon tests `gear_weights::*`.
+  works out health (Stamina / 15, Forever's 1 Dec 2026 hotfix) and mana
+  (Intellect less its spell crit, over 15); a formula whose input the spec does
+  not weigh leaves the value. Cached per band and level. Every rule, the game
+  numbers behind them (`Gear.HEALTH_PER_STA`, `Gear.MANA_PER_INT`,
+  `Gear.IntPerSpellCrit`) and every spec's weights at levels 10 to 60:
+  docs/gear-weights.md; addon tests `gear_weights::*`.
 - **The off hand.** A one-hander in the off hand counts at the weights'
   `ohDps` where they have one (Pawn's OffHandDps, Forever Leveling BiS's
   weights), else at half of `dps`.
