@@ -30,6 +30,13 @@
 -- Animation groups finish synchronously: Play() runs OnPlay then OnFinished.
 -- WoW's global trig helpers (sin, cos, atan2, ...) take and return degrees, as
 -- in the client; use math.* for radians.
+--
+-- Strict mode (POLESTAR_STUB_STRICT=warn|throw, at the end of this file) checks what addon code calls against the
+-- evidence that Forever has it.
+
+-- The globals Lua starts with: everything the stubs add after them is theirs (strict mode).
+local luaGlobals = {}
+for k in pairs(_G) do luaGlobals[k] = true end
 
 stub = {
 	frames = {},
@@ -55,6 +62,8 @@ stub = {
 }
 
 local function noop() end
+-- Strict mode's check of a method name (nil when strict mode is off).
+local strictMethod
 
 ---------------------------------------------------------------------------
 -- Objects
@@ -66,8 +75,14 @@ stub.Methods = Methods
 local ObjectMT = {
 	__index = function(_, key)
 		local m = Methods[key]
-		if m then return m end
-		if type(key) == "string" and key:match("^%u") then return noop end
+		if m then
+			if strictMethod then strictMethod(key) end
+			return m
+		end
+		if type(key) == "string" and key:match("^%u") then
+			if strictMethod then strictMethod(key) end
+			return noop
+		end
 		return nil
 	end,
 }
@@ -564,8 +579,14 @@ local AnimMethods = {}
 local AnimMT = {
 	__index = function(_, key)
 		local m = AnimMethods[key]
-		if m then return m end
-		if type(key) == "string" and key:match("^%u") then return noop end
+		if m then
+			if strictMethod then strictMethod(key) end
+			return m
+		end
+		if type(key) == "string" and key:match("^%u") then
+			if strictMethod then strictMethod(key) end
+			return noop
+		end
 	end,
 }
 function AnimMethods.SetScript(self, name, fn) self.scripts[name] = fn end
@@ -1573,6 +1594,106 @@ end
 
 function stub.keyClick(f, ran)
 	deliver(f, ran, "LeftButton")
+end
+
+---------------------------------------------------------------------------
+-- Strict mode
+---------------------------------------------------------------------------
+-- The stub answers more than the client does: a capitalised method it lacks is a no-op, and it defines the game
+-- functions the tests need. POLESTAR_STUB_STRICT=warn|throw checks what addon code calls against the evidence that
+-- Forever has it (tests/lua/wow_api_evidence.lua, written by tools/wow-api.js): a game function (a capitalised global
+-- the stubs or a test's setup define before the first addon file loads), a C_ namespace's function, or a widget
+-- method, with no evidence there or with "absent" evidence, is reported with the addon file and line that called it.
+-- "warn" writes each one once (appended to the file POLESTAR_STUB_STRICT_LOG, else to stderr); "throw" raises an
+-- error, on every call, that pcall and xpcall pass on, so code that guards its calls can't hide one. Only addon code
+-- counts (stub.addonSources): the stubs' and the tests' own calls don't, nor what a test defines once the addons have
+-- loaded. A method the stub answers for a child key it lacks (`PlayerFrame.LevelFrame`) is reported as a method.
+--   stub.strict           "warn" | "throw" | nil (off, the default)
+--   stub.strictReports    { "<kind> <name> <file>:<line>", ... }: this run's, each once
+do
+	local mode = os.getenv("POLESTAR_STUB_STRICT")
+	if mode == "warn" or mode == "throw" then
+		local here = debug.getinfo(1, "S").source:match("^@(.*[/\\])") or ""
+		local evidence = dofile(here .. "wow_api_evidence.lua")
+		local logPath = os.getenv("POLESTAR_STUB_STRICT_LOG")
+		local seen = { ["function"] = {}, method = {} }
+		stub.strict, stub.strictReports = mode, {}
+		local function known(tag) return tag ~= nil and not tag:match("^absent") end
+		-- `level` 1 is report's caller, 2 the code that called that, and so on. In "warn", a name reported once
+		-- costs nothing more (no table made: the tests that count a frame's allocations still hold).
+		local function report(kind, name, level)
+			if mode == "warn" and seen[kind][name] then return end
+			local info = debug.getinfo(level + 1, "Sl")
+			if not (info and stub.addonSources[info.source]) then return end
+			local file = info.source:sub(2):gsub("\\", "/")
+			local line = ("%s %s %s:%d"):format(kind, name, file:match("addon/(.*)$") or file, info.currentline or 0)
+			if not seen[kind][name] then
+				seen[kind][name] = true
+				stub.strictReports[#stub.strictReports + 1] = line
+				if mode == "warn" then
+					local out = logPath and io.open(logPath, "a") or io.stderr
+					out:write("strict ", line, "\n")
+					if out ~= io.stderr then out:close() end
+				end
+			end
+			if mode == "throw" then error("strict stub: " .. line, 0) end
+		end
+		-- From __index: strictMethod is 1, __index 2, the code that asked 3.
+		strictMethod = function(key)
+			if not known(evidence.methods[key]) then report("method", key, 3) end
+		end
+		local function wrap(name, fn)
+			if known(evidence.functions[name]) then return fn end
+			return function(...)
+				report("function", name, 2)
+				return fn(...)
+			end
+		end
+		local function wrapAll()
+			for k, v in pairs(_G) do
+				if type(k) == "string" and not luaGlobals[k] then
+					if type(v) == "function" and k:match("^%u") then
+						_G[k] = wrap(k, v)
+					elseif type(v) == "table" and k:match("^C_") then
+						for fk, fv in pairs(v) do
+							if type(fk) == "string" and type(fv) == "function" then v[fk] = wrap(k .. "." .. fk, fv) end
+						end
+					end
+				end
+			end
+		end
+		-- The first addon file to load wraps the stubs' functions, before it runs; the table stays as it was.
+		setmetatable(stub.addonSources, {
+			__newindex = function(t, k, v)
+				setmetatable(t, nil)
+				wrapAll()
+				t[k] = v
+			end,
+		})
+		if mode == "throw" then
+			local rawPcall, rawXpcall, select, unpack = pcall, xpcall, select, unpack
+			local function isStrict(e) return type(e) == "string" and e:sub(1, 13) == "strict stub: " end
+			local function pack(...) return select("#", ...), { ... } end
+			local function pass(ok, ...)
+				if not ok and isStrict((...)) then error((...), 0) end
+				return ok, ...
+			end
+			function pcall(fn, ...) return pass(rawPcall(fn, ...)) end
+			function xpcall(fn, handler, ...)
+				local n, args = pack(...)
+				local caught
+				local rn, res = pack(rawXpcall(function() return fn(unpack(args, 1, n)) end, function(e)
+					if isStrict(e) then
+						caught = e
+						return e
+					end
+					return handler(e)
+				end))
+				if caught then error(caught, 0) end
+				return unpack(res, 1, rn)
+			end
+		end
+	end
 end
 
 return stub
