@@ -159,7 +159,7 @@ test('target caption keeps the existing secure button and defers geometry in com
 		'QoL/QoL.lua', 'QoL/Data.lua', 'QoL/Buttons.lua'], ['stub_qol.lua'], `
 		stub.login()
 		local P, q = Polestar, stub.qol
-		P.Set("qol.targetSimple", false)
+		P.Set("qol.targetSimple", true)
 		q.step({ { t = "kill", target = "Kobold Vermin" } })
 		local A, b = P.API.TargetCaption, PolestarTargetButton
 		local oldParent = b:GetParent()
@@ -172,7 +172,7 @@ test('target caption keeps the existing secure button and defers geometry in com
 		local _, _, _, x, y = holder:GetPoint()
 		r.placed = holder ~= oldParent and x == 100 and y == 200 and b:GetWidth() == 24
 		r.sameButton = PolestarTargetButton == b
-		r.savedMode = P.Get("qol.targetSimple") == false
+		r.savedMode = P.Get("qol.targetSimple") == true
 		local invalid, geometryReason = A.Set("host", true, math.huge, 200, 24)
 		r.invalidGeometry = not invalid and geometryReason == "geometry"
 		local partial, partialReason = A.Set("host", true, nil, 200, 24)
@@ -181,13 +181,6 @@ test('target caption keeps the existing secure button and defers geometry in com
 			b:IsShown() and stillX == x and stillY == y
 		local bad, badReason = A.Set("host", "true")
 		r.invalidArguments = not bad and badReason == "arguments"
-		local driver = RegisterStateDriver
-		RegisterStateDriver = nil
-		local missing, missingReason = A.Set("host", true, 111, 222, 24)
-		local _, _, _, afterMissingX = holder:GetPoint()
-		r.unavailablePreserved = not missing and missingReason == "unavailable" and
-			b:IsShown() and afterMissingX == x
-		RegisterStateDriver = driver
 		A.Set("host", true)
 		r.noGeometry = not b:IsShown()
 		r.reset = A.Set("host", false) and b:GetParent() == oldParent
@@ -197,7 +190,7 @@ test('target caption keeps the existing secure button and defers geometry in com
 	end`);
 	assert.deepEqual(out, { accepted: true, deferred: true, otherRefused: true, placed: true,
 		sameButton: true, savedMode: true, invalidGeometry: true, partialPreserved: true, invalidArguments: true,
-		unavailablePreserved: true, noGeometry: true, reset: true });
+		noGeometry: true, reset: true });
 });
 
 test('target tooltip keeps native docking hints and the caption binding', () => {
@@ -246,7 +239,7 @@ test('native button docking preserves caption ownership through movement and com
 		f:SetSize(400, 200); f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 600, 400)
 		P.UI.GuideFrame = { frame = f }
 		P.Set("qol.buttonDock", true)
-		P.Set("qol.targetSimple", false)
+		P.Set("qol.targetSimple", true)
 		q.step({ { t = "kill", target = "Kobold Vermin" } })
 		local B, A, b = P.QoL.Buttons, P.API.TargetCaption, PolestarTargetButton
 		local r = { nativeDock = B.Docked() }
@@ -270,7 +263,7 @@ test('native button docking preserves caption ownership through movement and com
 		local _, relative = b:GetPoint()
 		r.nativeRestored = b:GetParent() == UIParent and relative ~= host and B.Docked()
 		r.sameButton = PolestarTargetButton == b
-		r.savedMode = P.Get("qol.targetSimple") == false
+		r.savedMode = P.Get("qol.targetSimple") == true
 		emit(r)
 	`, `function RegisterStateDriver() assert(not stub.inCombat) end`);
 	assert.deepEqual(out, { nativeDock: true, hosted: true, afterMove: true,
@@ -282,6 +275,7 @@ test('the hosted target button follows Hide All without protecting the hideable 
 		'QoL/QoL.lua', 'QoL/Data.lua', 'QoL/Buttons.lua'], ['stub_qol.lua'], `
 		stub.login()
 		local P, q = Polestar, stub.qol
+		P.Set("qol.targetSimple", true)
 		q.step({ { t = "kill", target = "Kobold Vermin" } })
 		local b, A = PolestarTargetButton, P.API.TargetCaption
 		A.Set("host", true, 100, 200, 24); stub.runTimers()

@@ -467,6 +467,8 @@ mod qol_quickbind;
 mod qol_spells;
 #[path = "qol-target-list.rs"]
 mod qol_target_list;
+#[path = "presenter-caption.rs"]
+mod presenter_caption;
 #[path = "quest-links.rs"]
 mod quest_links;
 #[path = "quest-races.rs"]

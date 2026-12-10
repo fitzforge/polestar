@@ -292,32 +292,29 @@ fn a_presented_target_button_hides_with_polestar_without_protecting_the_hideable
 	let out = run(
 		None,
 		r#"
-		local driver
-		function RegisterStateDriver(frame, state, rule)
-			assert(not stub.inCombat and state == "visibility" and rule == "[combat] hide; show")
-			driver = frame
-		end
+		P.Set("qol.targetSimple", true); stub.advance(0.5)
 		local b, A = PolestarTargetButton, P.API.TargetCaption
 		assert(A.Set("host", true, 100, 200, 24)); stub.advance(0.5)
-		assert(driver == b:GetParent() and driver:GetParent() == UIParent)
+		assert(b:GetParent():GetParent() == UIParent)
 		local function look() return { P.Hidden(), P.UIParent:IsShown(), b:IsVisible(), #stub.blocked } end
 		emit(look())
 		P.SetHidden(true); stub.advance(0.5); emit(look())
 		P.SetHidden(false); stub.advance(0.5); emit(look())
-		-- The client, not addon Lua, applies this visibility driver in combat.
-		driver:Hide(); fight(true)
+		-- Like native secure buttons, a valid caption remains usable in a
+		-- fight; hiding and restoring it wait for the existing secure queue.
+		fight(true)
 		P.SetHidden(true); stub.advance(0.5); emit(look())
-		fight(false); driver:Show(); stub.advance(0.5); emit(look())
-		driver:Hide(); fight(true)
+		fight(false); stub.advance(0.5); emit(look())
+		fight(true)
 		P.SetHidden(false); stub.advance(0.5); emit(look())
-		fight(false); driver:Show(); stub.advance(0.5); emit(look())
+		fight(false); stub.advance(0.5); emit(look())
 		assert(A.Set("host", false)); stub.advance(0.5)
 		emit({ PolestarTargetButton == b, b:GetParent() == UIParent, #stub.blocked })"#,
 	);
 	assert_eq!(out[0], json!([false, true, true, 0]));
 	assert_eq!(out[1], json!([true, false, false, 0]));
 	assert_eq!(out[2], out[0]);
-	assert_eq!(out[3], out[1]);
+	assert_eq!(out[3], json!([true, false, true, 0]), "only the existing secure button waits until combat ends");
 	assert_eq!(out[4], out[1]);
 	assert_eq!(out[5], json!([false, true, false, 0]));
 	assert_eq!(out[6], out[0]);
@@ -593,7 +590,7 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 		"UIParent",
 		6,
 		"GuideShown",
-		"the quest item, Hearthstone, target, rare and bag buttons, their holder, the step key, the target list's rows (secure) and its Polestar mark: with ns.GuideShown, changed out of combat; the step key draws nothing; the target caption's secure holder draws nothing and its combat driver hides the original button in a fight, while the button follows GuideShown out of combat",
+		"the quest item, Hearthstone, target, rare and bag buttons, their holder, the step key, the target list's rows (secure) and its Polestar mark: with ns.GuideShown, changed out of combat; the step key and target caption's holder draw nothing; the caption keeps the original button's normal visibility, with protected placement and visibility changes deferred until combat ends",
 	),
 	("Polestar/Rares/Toast.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the rare card's secure Target button: let go of with the card"),
 	("Polestar/UI/NameTargets.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the guide's clickable names (secure): hidden with the window, out of combat (in a fight their driver hides them)"),

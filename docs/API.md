@@ -200,11 +200,19 @@ replace Polestar's quest, routing or taxi logic.
   describe the button center in `UIParent` units from its bottom-left.
   While enabled, pass nil coordinates to hide the caption button until
   geometry is ready. Set `enabled` to false to restore normal placement.
-  The player keeps their saved button mode and existing key binding.
-  Geometry changes wait until combat ends; the game hides the caption's
-  mouse target during combat. On refusal this returns `false` with a
-  reason: `"owned"` (another host has the caption), `"unavailable"` (no
-  secure visibility driver), `"arguments"`, or `"geometry"`. A geometry
+  This applies only in the player's single-button mode. The target list
+  takes priority: an enabled request returns `false, "mode"` while the
+  player uses it. Switching to the list restores native list presentation;
+  the last host placement can resume if the player selects the single
+  button again. The existing button, secure action and key binding remain.
+  A valid applied placement stays clickable through combat. New geometry,
+  conceal and release requests wait until combat ends, keeping that last
+  placement until then. An accepted deferred request returns `true, "combat"`;
+  the host must keep its matching caption at the applied position until it
+  can resubmit after `PLAYER_REGEN_ENABLED`. The latest request wins.
+  Normal hidden/paused/disabled visibility still applies. On refusal this
+  returns `false` with a reason: `"owned"` (another host has the caption),
+  `"mode"`, `"arguments"`, or `"geometry"`. A geometry
   error leaves the last valid placement in place; pass all three numbers
   or omit them all. The button stays native when no host can attach.
 

@@ -2781,7 +2781,7 @@ local function targetKind(i)
 end
 
 -- The single button that cycles (qol.targetSimple) instead of the list.
-local function simple() return Buttons.caption ~= nil or QoL.On("targetSimple") end
+local function simple() return QoL.On("targetSimple") end
 
 -- Docked, the goal the single target button takes next, for the guide
 -- window's crosshair: its step index and the goal's index. nil otherwise
@@ -5078,14 +5078,13 @@ ns.RegisterEvent("PLAYER_REGEN_DISABLED", function() combat(true) end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function() combat(false) end)
 
 -- The host supplies only numeric screen geometry. The original button and
--- its binding stay in place as secure objects; in a fight the client hides
--- the caption's mouse target until the geometry can be placed again.
+-- its binding stay in place as secure objects. Combat keeps the applied
+-- placement usable; QoL.Secure holds later geometry until the fight ends.
 function Buttons.PositionCaption(b)
 	local slot = simple() and Buttons.caption
 	if slot then
 		if not Buttons.captionHolder then
-			local host = CreateFrame("Frame", nil, UIParent, "SecureHandlerStateTemplate")
-			RegisterStateDriver(host, "visibility", "[combat] hide; show")
+			local host = CreateFrame("Frame", nil, UIParent)
 			Buttons.captionHolder = host
 		end
 		local host = Buttons.captionHolder
@@ -5104,14 +5103,14 @@ function Buttons.PositionCaption(b)
 			host:SetPoint("CENTER", UIParent, "BOTTOMLEFT", slot.x, slot.y)
 		end
 		b.psCaptionReady = slot.x ~= nil
-		b:SetShown(b.psCaptionReady and b.applied ~= nil)
+		b:SetShown(b.psCaptionReady and b.applied ~= nil and Buttons.Shown() and QoL.On("targetButton"))
 		return true
 	end
 	if b.psCaption then
 		b.psCaption, b.psCaptionReady = nil, nil
 		b:SetParent(UIParent)
 		paintTarget(b)
-		b:SetShown(b.applied ~= nil and simple())
+		b:SetShown(b.applied ~= nil and simple() and Buttons.Shown() and QoL.On("targetButton"))
 	end
 	return false
 end
@@ -5124,7 +5123,7 @@ Buttons.TargetCaption = {
 		end
 		if Buttons.captionOwner and Buttons.captionOwner ~= owner then return false, "owned" end
 		if enabled then
-			if type(RegisterStateDriver) ~= "function" then return false, "unavailable" end
+			if not simple() then return false, "mode" end
 			-- Only three omitted values mean conceal. Partial geometry is a
 			-- caller error, not a request to hide the existing button.
 			if x ~= nil or y ~= nil or size ~= nil then
@@ -5138,17 +5137,20 @@ Buttons.TargetCaption = {
 			x, y, size = nil, nil, nil
 		end
 		local previous = Buttons.caption
-		if (not enabled and not previous) or (enabled and previous and previous.x == x and previous.y == y and previous.size == size) then return true end
+		if (not enabled and not previous) or (enabled and previous and previous.x == x and previous.y == y and previous.size == size) then
+			return true, QoL.HasQueued("captionTarget") and "combat" or nil
+		end
 		Buttons.captionOwner = enabled and owner or nil
 		Buttons.caption = enabled and { x = x, y = y, size = size } or nil
-		-- A managed caption is compact without changing the player's saved list mode.
+		-- Repaint the same button; the player's single-button/list mode wins.
 		if (previous == nil) ~= (Buttons.caption == nil) then refreshSoon() end
+		local applied = true
 		if targetButton then
-			QoL.Secure("captionTarget", function()
+			applied = QoL.Secure("captionTarget", function()
 				if not Buttons.PositionCaption(targetButton) then placeNow() else placedSoon() end
 			end)
 		end
-		return true
+		return true, not applied and "combat" or nil
 	end,
 }
 if ns.API then ns.API.TargetCaption = Buttons.TargetCaption end
