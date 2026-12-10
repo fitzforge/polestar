@@ -381,6 +381,14 @@ test('a trainer visit learns every recipe of the rank the skill already allows: 
 	}
 });
 
+test('Undercity anvils use Undercity map 1458 rather than Tirisfal Glades map 1420 (#5906)', { skip }, () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const d = loadData();
+	const text = routeGuide('Blacksmithing', d).text;
+	assert.match(text, /goto [0-9.]+,[0-9.]+ "Anvil" map 1458 nearest only Horde/, 'Undercity anvil uses map 1458');
+	assert.doesNotMatch(text, /goto 60\.8,71\.6 "Anvil" map 1420/, 'Tirisfal projection of Undercity anvil is dropped');
+});
+
 test('fork ways tell plans apart, and the boots-only Radiant way reaches 300', { skip }, () => {
 	const steps = stepsOf(read('blacksmithing'));
 	const boots = steps.filter((s) => s.when.includes('knows 16656') && s.when.includes('!has 12713') && s.when.includes('!knows 16725'));
