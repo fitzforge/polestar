@@ -174,7 +174,8 @@ local function look()
 	return { text = B.Text:GetText(), wrap = B.Text.wordWrap, act = onLine and B.Jump.Label:GetText() or false,
 		jump = B.Jump:IsShown(), close = B.Close:IsShown(), h = px(B:GetHeight()), pill = p and p.rim.top:IsShown() or false,
 		fill = B.Fill:IsShown(), y = select(5, B:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
-		journey = jf:IsShown(), journeyY = jf:IsShown() and select(5, jf:GetPoint(1)) or false, rule = jf.Head.Rule:IsShown() }
+		journey = jf:IsShown(), journeyY = jf:IsShown() and select(5, jf:GetPoint(1)) or false, rule = jf.Head.Rule:IsShown(),
+		hereY = GF.here:IsShown() and select(5, GF.here:GetPoint(1)) or false }
 end
 Polestar.Fire("TAB_CLOSED", "test/gone")
 local res = { full = look() }
@@ -182,6 +183,9 @@ Polestar.Set("ui.minimal", true)
 res.slim = look()
 Polestar.Set("ui.minimalPill", true)
 res.pill = look()
+Polestar.Set("ui.growUp", true)
+res.up = look()
+Polestar.Set("ui.growUp", false)
 Polestar.Set("nav.journeySteps", false)
 res.off = look()
 Polestar.Set("nav.journeySteps", true)
@@ -189,14 +193,15 @@ Polestar.Set("ui.minimalPill", false)
 Polestar.Set("ui.minimal", false)
 res.back = look()
 emit(res)`) }).emitted.at(-1);
-	const { full, slim, pill, off, back } = out;
+	const { full, slim, pill, up, off, back } = out;
 	assert.deepEqual([full.act, full.jump, full.wrap], [false, true, true], 'the full window: its Reopen link under the text');
 	assert.deepEqual([slim.act, slim.jump, slim.close, slim.wrap], ['Reopen', true, true, false], 'super compact: one line, the Reopen link at its end, the × kept');
 	assert.equal(slim.text, full.text, 'the same words');
 	assert.ok(slim.h <= 40, `one line high (${slim.h})`);
 	assert.deepEqual([slim.pill, slim.fill, pill.pill, pill.fill], [false, false, false, false], 'plain text on both bars: no pill, no tint');
 	assert.deepEqual([pill.act, pill.h], [slim.act, slim.h], 'the same one line on the pill bar');
-	assert.ok(pill.y > pill.cardY && pill.cardY > pill.journeyY, `notice, goal, journey top down (${pill.y}, ${pill.cardY}, ${pill.journeyY})`);
+	assert.ok(pill.y > pill.cardY && pill.cardY > pill.hereY && pill.hereY > pill.journeyY, `notice, goal, While you're here, journey top down (${pill.y}, ${pill.cardY}, ${pill.hereY}, ${pill.journeyY})`);
+	assert.ok(up.journeyY > up.hereY && up.hereY > up.y && up.y > up.cardY, `growing upward: journey, While you're here, notice, goal top down (${up.journeyY}, ${up.hereY}, ${up.y}, ${up.cardY})`);
 	assert.deepEqual([slim.journey, slim.rule, pill.journey], [true, false, true], 'the journey under the goal, plain, no rule');
 	assert.equal(off.journey, false, 'Show the journey off: none');
 	assert.deepEqual([back.act, back.jump, back.wrap, back.h, back.journey, back.rule], [false, true, true, full.h, true, true], 'back in the full window: as it was');
