@@ -10,9 +10,9 @@ section: players
   on hover. The Polestar star at the right opens the window's menu, which
   also holds Skip and the other header buttons; drag the window anywhere,
   the goal's bar too, to move it. Its Pill bar switch puts the goal on a
-  rounded pill of its own over the world, with no window behind it, and a
-  notice or a heads-up card on the window on a pill too. Its menu starts
-  with Open tabs:
+  rounded pill of its own over the world, with no window behind it; the
+  notices and a heads-up card on the window stand there as text. Its menu
+  starts with Open tabs:
   rest the pointer on it to list your guides, switch, or close the one you
   are on.
 - The guide window's menu lists each group's entries in A to Z order, and

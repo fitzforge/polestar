@@ -871,25 +871,19 @@ ns.UI.GuideFrame.Part(function(GF)
 			banner:Hide()
 			banner.Jump.psDefault = nil
 		end
-		-- Super compact: the banner is a one-line card (GF.LayoutBanner), its rule gone; on the pill bar it stands on
-		-- a pill of its own, its tint gone too (ApplyStyle brings the rule back after).
-		local pillBanner = mini and GF.PillBare() and banner:IsShown()
+		-- Super compact: the banner is one line of text (GF.LayoutBanner), its tint and rule gone; only the goal stands
+		-- on a pill (ApplyStyle brings the rule back after).
 		if mini then
+			banner.Fill:Hide()
 			banner.Rule:Hide()
-			banner.Fill:SetShown(not pillBanner)
 			banner.psPlainHid = true
 		elseif banner.psPlainHid then
 			banner.psPlainHid = nil
 			banner.Fill:Show()
 		end
-		GF.Pill(banner, pillBanner, false)
-		-- below: placed under what comes before it (a gap over its pill), else over what follows (a gap under it).
-		local function placeBanner(at, below)
+		local function placeBanner(at)
 			if not banner:IsShown() then return at end
-			if pillBanner and below then at = at + GF.PILL_GAP end
-			at = place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
-			if pillBanner and not below then at = at + GF.PILL_GAP end
-			return at
+			return place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
 		end
 		-- Super compact on a step: the goal leads, the rest is plain text by it: under it, or over it while the
 		-- window grows upward (ui.growUp), so the goal keeps the edge that stays put.
@@ -941,7 +935,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not up then y = stackJourney(y, width) end
 			-- "While you're here": between the step's goals and "Then:".
 			if not up and GF.here:IsShown() then y = place("here", GF.here, y, GF.LayoutHere(width), width) end
-			if by and not up then y = placeBanner(y, true) end
+			if by and not up then y = placeBanner(y) end
 			if after:IsShown() then y = place("after", after, y, layoutAfter(width), width) end
 			if along:IsShown() then y = place("along", along, y, layoutAlong(width), width) end
 			if upnext:IsShown() then
