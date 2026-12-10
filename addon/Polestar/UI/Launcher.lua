@@ -136,7 +136,7 @@ local function build()
 	button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	button:RegisterForDrag("LeftButton")
 	Launcher.Face(button)
-	button:SetScript("OnClick", function(self, which)
+	button:SetScript("OnClick", ns.Hook("click Launcher button", function(self, which)
 		if which == "RightButton" then
 			W.HideTooltip(self)
 			ns.Maps.ShowMenu(self)
@@ -144,7 +144,7 @@ local function build()
 			ns.ToggleHidden()
 			if GameTooltip and GameTooltip:GetOwner() == self then showTip(self) end
 		end
-	end)
+	end))
 	button:SetScript("OnEnter", showTip)
 	button:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	-- Dragged from the first pixel (ns.DragWindow); the centre saved on the drop.

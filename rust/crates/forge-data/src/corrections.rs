@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 29] = [
+const QUEST_FIELDS: [&str; 33] = [
 	"title",
 	"level",
 	"minLevel",
@@ -570,6 +570,17 @@ const QUEST_FIELDS: [&str; 29] = [
 	// No recording or player report has shown the quest on Forever yet: kept in the data (Lookup shows it, marked "Not
 	// seen on Forever yet"), and the data build drops the flag once a recording shows the quest (build.rs).
 	"unseen",
+	// Its giver offers it only once a letter has reached the character's mailbox in a capital city, which comes when
+	// the character visits one after meeting its level and earlier quests (#5228: Fahrad's Fool Me Twice). The
+	// Codex's `b`: an accept built from the Codex says so on its goal.
+	"byLetter",
+	// What kind of quest it is, one of the Codex's kinds (codex/questlog.rs KINDS), where the client's tables say wrong.
+	"kind",
+	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
+	"area",
+	// The item that calls the quest's ender up wherever it is used (#5239: Talvash's Phial of Scrying, whose scrying
+	// bowl takes Find the Gems). The Codex's `E<item>`: the hand-in guide hands it in where the player stands.
+	"endItem",
 ];
 
 struct Ck<'a> {
@@ -859,9 +870,14 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 		for (k, v) in set.entries() {
 			let a = format!("{at}.set.{k}");
 			match &*k {
-				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" => {
+				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" | "area" => {
 					if !(v.is_nullish() || v.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(&a, format!("{} must be a whole number or null", show(&v)));
+					}
+				}
+				"kind" => {
+					if !v.as_str().is_some_and(|s| crate::codex::questlog::KINDS.contains(&s)) {
+						ck.err(&a, format!("kind is one of {}", crate::codex::questlog::KINDS.join(", ")));
 					}
 				}
 				"title" | "objectiveText" => {
@@ -869,7 +885,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.err(&a, "must be text");
 					}
 				}
-				"escort" | "direct" | "unseen" => {
+				"escort" | "direct" | "unseen" | "byLetter" => {
 					if !matches!(v, V::Bool(_)) {
 						ck.err(&a, format!("{k} is true or false"));
 					}
@@ -894,7 +910,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.refers(&a, "quests", &v);
 					}
 				}
-				"sourceItem" => {
+				"sourceItem" | "endItem" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "items", &v);
 					}
@@ -928,10 +944,10 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 				}
 				"rewards" => {
 					if !v.is_obj() {
-						ck.err(&a, "rewards is { items, choices, money }");
+						ck.err(&a, "rewards is { items, choices, money, rep }");
 						continue;
 					}
-					ck.keys(&a, &v, &["items", "choices", "money"]);
+					ck.keys(&a, &v, &["items", "choices", "money", "rep"]);
 					for kk in ["items", "choices"] {
 						if v.has(kk) {
 							ck.ids(&format!("{a}.{kk}"), "items", &v.get(kk));
@@ -940,6 +956,17 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 					let m = v.get("money");
 					if !(m.is_nullish() || m.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(format!("{a}.money"), format!("{} must be a whole number or null", show(&m)));
+					}
+					// Reputation rewards, for `forge data publish`'s quest_reward rows.
+					let rep = v.get("rep");
+					if v.has("rep") && !rep.is_arr() {
+						ck.err(format!("{a}.rep"), "rep is a list of { faction, count }");
+					}
+					for (i, r) in rep.items().iter().enumerate() {
+						let whole = |x: V| x.as_num().filter(|n| n.fract() == 0.0);
+						if !(whole(r.get("faction")).is_some_and(|n| n > 0.0) && whole(r.get("count")).is_some_and(|n| n != 0.0)) {
+							ck.err(format!("{a}.rep[{i}]"), "a reputation reward is { faction, count }: whole numbers, faction above 0, count not 0");
+						}
 					}
 				}
 				_ => ck.err(&a, format!("not a quest field (fields: {})", QUEST_FIELDS.join(", "))),
@@ -1141,7 +1168,7 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 		let mut ns: Vec<String> = Vec::new();
 		for (i, st) in e.get("steps").items().iter().enumerate() {
 			let a = format!("{at}.steps[{i}]");
-			ck.keys(&a, st, &["n", "action", "target", "item", "count", "place", "fact", "confidence"]);
+			ck.keys(&a, st, &["n", "action", "target", "raises", "item", "count", "place", "fact", "confidence"]);
 			if !is_id(&st.get("n")) {
 				ck.err(format!("{a}.n"), "n is the step's number (1, 2, ...)");
 			} else {
@@ -1169,6 +1196,18 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 					Some(tb) if !t.get("id").is_nullish() => ck.refers(&format!("{a}.target.id"), tb, &t.get("id")),
 					Some(_) => {}
 					None => ck.err(format!("{a}.target.type"), "target type is npc, object or item"),
+				}
+			}
+			// What rises where the step's target dies (#4745: a Darrowshire Spirit from each ghoul and flayer).
+			let r = st.get("raises");
+			if r.truthy() {
+				if r.get("type").as_str() != Some("npc") || !is_id(&r.get("id")) {
+					ck.err(format!("{a}.raises"), "raises is { type: \"npc\", id }: the creature that rises where the target dies");
+				} else {
+					ck.refers(&format!("{a}.raises.id"), "npcs", &r.get("id"));
+				}
+				if t.get("type").as_str() != Some("npc") {
+					ck.err(format!("{a}.raises"), "raises needs a target of type npc: the creature whose death raises it");
 				}
 			}
 			let it = st.get("item");
@@ -1570,12 +1609,15 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 				return;
 			}
 			Some("knows") => return,
+			// A standing with a faction (#5435: Kernda takes the Timbermaw totems from Neutral), as the
+			// guides' own `when rep "Timbermaw Hold" Neutral`.
+			Some("rep") if !text.starts_with('!') => return,
 			_ => {}
 		}
 	}
 	ck.err(
 		at,
-		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q` or `[!]has I [xN]`", show(when)),
+		format!("{}: `level>=N` (levels 2 to 60, including fractional progress), `onquest Q[,Q...]`, `[!]complete Q`, `[!]turnedin Q`, `[!]knows S`, `[!]group Q`, `[!]has I [xN]` or `rep <Faction> <Standing>`", show(when)),
 	);
 }
 
@@ -1589,7 +1631,8 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 /// `when: "level>=N"`: the goal's step shows only from that level (optional work above the level the route
 /// plays it at, #977); `when: "onquest Q[,Q...]"`: only while one of the quests is in the log; `when: "[!]knows S"`:
 /// only while the character knows (or, with `!`, does not know) spell S (#1867: a camp item already learned);
-/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952). `at: { guide,
+/// `when: "[!]complete Q"` / `"[!]turnedin Q"`: only while quest Q is (or is not) ready to hand in / handed in (#1952);
+/// `when: "rep <Faction> <Standing>"`: only from that standing (#5435: Kernda takes the Timbermaw totems from Neutral). `at: { guide,
 /// goal: fly, fly }` (a `when` only, #1676): the flight step `fly "<fly>"` of that guide (`guide` its id), e.g.
 /// a trip only those quests need. `background: { title, tip?, mobs: [npc], mention?, finish: { title, tip?, map, x, y } }`
 /// (an objective only, #1135): a zone-wide, slow collection: the writer lists the objective on the way
@@ -1604,8 +1647,9 @@ fn check_guide_when(ck: &mut Ck, at: &str, when: &V) {
 /// its step become a step of their own) and `step: { after: { quest, goal, objective? }, guide?,
 /// copy?: true, way?: true, tip? }` (the anchored goal's whole step, or a copy, right after `after`'s
 /// step in the guide `guide` names). `way: { at: { map, x, y, frame? }, label?, title? }` (alone): the
-/// end of the walk right before the anchored goal's step. `at.guide` narrows any record to the guide
-/// with that id.
+/// end of the walk right before the anchored goal's step. `rows: { before?: [line], after?: [line] }`
+/// (alone, check_rows): goal lines right before and after the anchored goal line, an action a tip used to
+/// describe. `at.guide` narrows any record to the guide with that id.
 fn check_guide_fixes(ck: &mut Ck, d: &V) {
 	ck.keys("", d, &["about", "_about", "fixes"]);
 	let list = d.get("fixes");
@@ -1617,7 +1661,7 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 	let mut slots: Vec<(String, String)> = Vec::new();
 	// (Per quest with `races` records: whether one is quest-wide, how many there are, the first's path.)
 	let mut races_of: std::collections::BTreeMap<String, (bool, usize, String)> = std::collections::BTreeMap::new();
-	const KINDS: [&str; 14] = ["tip", "goalNote", "optional", "level", "along", "early", "when", "background", "races", "follows", "split", "step", "way", "levels"];
+	const KINDS: [&str; 15] = ["tip", "goalNote", "optional", "level", "along", "early", "when", "background", "races", "follows", "split", "step", "way", "levels", "rows"];
 	for (i, r) in list.items().iter().enumerate() {
 		let at = format!("fixes[{i}]");
 		ck.keys(
@@ -1642,6 +1686,7 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 				"step",
 				"way",
 				"levels",
+				"rows",
 				"faction",
 				"note",
 				"source",
@@ -1649,7 +1694,7 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 				"pr",
 			],
 		);
-		for field in ["follows", "split", "step", "way", "levels"] {
+		for field in ["follows", "split", "step", "way", "levels", "rows"] {
 			if !r.get(field).is_undef() && KINDS.iter().any(|k| *k != field && !r.get(k).is_undef()) {
 				ck.err(format!("{at}.{field}"), format!("a `{field}` fix uses a record of its own"));
 			}
@@ -1684,15 +1729,19 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 		}
 		check_record(ck, &at, r, &mut ids);
 		let a = r.get("at");
-		ck.keys(&format!("{at}.at"), &a, &["quest", "goal", "objective", "guide", "fly", "item"]);
-		let fly = matches!(a.get("goal").as_str(), Some("fly" | "levels"));
+		ck.keys(&format!("{at}.at"), &a, &["quest", "goal", "objective", "guide", "fly", "item", "sethome"]);
+		let goal = a.get("goal");
+		let quest_anchor = !matches!(goal.as_str(), Some("fly" | "sethome" | "levels"));
+		if !a.get("sethome").is_undef() && goal.as_str() != Some("sethome") {
+			ck.err(format!("{at}.at.sethome"), "sethome is only valid on a hearthstone bind anchor");
+		}
 		if !a.get("item").is_undef() && a.get("goal").as_str() != Some("collect") {
 			ck.err(format!("{at}.at.item"), "item is only valid on a collect anchor");
 		}
-		if !fly {
+		if quest_anchor {
 			ck.refers(&format!("{at}.at.quest"), "quests", &a.get("quest"));
 		}
-		match a.get("goal").as_str() {
+		match goal.as_str() {
 			Some("accept" | "turnin" | "complete") => {}
 			Some("quest") => {
 				if r.get("races").is_undef() {
@@ -1701,8 +1750,8 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 			}
 			Some("collect") => {
 				ck.refers(&format!("{at}.at.item"), "items", &a.get("item"));
-				if r.get("goalNote").as_str().is_none() {
-					ck.err(format!("{at}.goalNote"), "a collect anchor carries a goalNote");
+				if r.get("goalNote").as_str().is_none() && r.get("rows").is_undef() {
+					ck.err(format!("{at}.goalNote"), "a collect anchor carries a goalNote or rows");
 				}
 			}
 			Some("fly") => {
@@ -1714,6 +1763,14 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 				let others = ["tip", "level", "along", "early", "background", "races", "follows", "split", "step", "way"].iter().any(|k| !r.get(k).is_undef());
 				if !a.get("quest").is_undef() || r.get("when").is_undef() || others {
 					ck.err(format!("{at}.at"), "a flight anchor carries a `when` only, and no quest");
+				}
+			}
+			Some("sethome") => {
+				if !has_text(&a.get("sethome")) {
+					ck.err(format!("{at}.at.sethome"), "a hearthstone bind anchor names the inn");
+				}
+				if ["quest", "objective", "fly"].iter().any(|k| !a.get(k).is_undef()) || r.get("goalNote").is_undef() {
+					ck.err(format!("{at}.at"), "a hearthstone bind anchor carries a goalNote and names only its inn and optional guide");
 				}
 			}
 			Some("levels") => {
@@ -1731,7 +1788,7 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 					}
 				}
 			}
-			_ => ck.err(format!("{at}.at.goal"), format!("{}: accept, turnin, complete, objective, quest, collect, fly or levels", show(&a.get("goal")))),
+			_ => ck.err(format!("{at}.at.goal"), format!("{}: accept, turnin, complete, objective, quest, collect, fly, sethome or levels", show(&a.get("goal")))),
 		}
 		let (tip, level, along, early, when) = (r.get("tip"), r.get("level"), r.get("along"), r.get("early"), r.get("when"));
 		let (background, races) = (r.get("background"), r.get("races"));
@@ -1741,184 +1798,203 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 		if !races.is_undef() && [&tip, &level].iter().any(|v| !v.is_undef()) {
 			ck.err(&at, "a `races` fix uses a record of its own");
 		}
-		let kind =
-			match (tip.is_undef(), level.is_undef()) {
-				(true, true) if !r.get("optional").is_undef() => "optional",
-				(true, true) if !r.get("goalNote").is_undef() => "goalNote",
-				(true, true) if !r.get("follows").is_undef() => {
-					check_goal_ref(ck, &format!("{at}.follows"), &r.get("follows"));
-					"follows"
+		let kind = match (tip.is_undef(), level.is_undef()) {
+			(true, true) if !r.get("optional").is_undef() => "optional",
+			(true, true) if !r.get("goalNote").is_undef() => "goalNote",
+			(true, true) if !r.get("follows").is_undef() => {
+				check_goal_ref(ck, &format!("{at}.follows"), &r.get("follows"));
+				"follows"
+			}
+			(true, true) if !r.get("split").is_undef() => {
+				let s = r.get("split");
+				ck.keys(&format!("{at}.split"), &s, &["title", "tip"]);
+				for k in ["title", "tip"] {
+					let v = s.get(k);
+					if (k == "title" || !v.is_undef()) && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
+						ck.err(format!("{at}.split.{k}"), "one line of text");
+					}
 				}
-				(true, true) if !r.get("split").is_undef() => {
-					let s = r.get("split");
-					ck.keys(&format!("{at}.split"), &s, &["title", "tip"]);
-					for k in ["title", "tip"] {
-						let v = s.get(k);
-						if (k == "title" || !v.is_undef()) && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
-							ck.err(format!("{at}.split.{k}"), "one line of text");
-						}
+				"split"
+			}
+			(true, true) if !r.get("way").is_undef() => {
+				let w = r.get("way");
+				ck.keys(&format!("{at}.way"), &w, &["at", "label", "title", "when", "keep", "insert", "tip"]);
+				let p = w.get("at");
+				if !w.get("insert").is_undef() {
+					if !matches!(w.get("insert").as_str(), Some("before" | "after")) {
+						ck.err(format!("{at}.way.insert"), "`before` or `after` the anchored step");
 					}
-					"split"
+					if !p.is_obj() || !has_text(&w.get("title")) || !has_text(&w.get("tip")) {
+						ck.err(format!("{at}.way"), "an inserted travel step needs `at`, `title` and `tip`");
+					}
+				} else if !w.get("tip").is_undef() {
+					ck.err(format!("{at}.way.tip"), "a new travel step's tip requires `insert`");
 				}
-				(true, true) if !r.get("way").is_undef() => {
-					let w = r.get("way");
-					ck.keys(&format!("{at}.way"), &w, &["at", "label", "title", "when", "insert", "tip"]);
-					let p = w.get("at");
-					if !w.get("insert").is_undef() {
-						if !matches!(w.get("insert").as_str(), Some("before" | "after")) {
-							ck.err(format!("{at}.way.insert"), "`before` or `after` the anchored step");
+				let keep = w.get("keep");
+				if p.is_undef() && w.get("when").is_undef() && keep.is_undef() {
+					ck.err(format!("{at}.way"), "a way fix moves the walk's end (`at`), holds it (`when`) or keeps it a step (`keep`)");
+				}
+				// `keep`: the step of places only before the goal's step stays a step of its own (#4467): its kind
+				// (forge-guide's KEEP_KINDS) and the reason, one line, as its `keep <kind> <reason>` line says it.
+				if !keep.is_undef() {
+					ck.keys(&format!("{at}.way.keep"), &keep, &["kind", "reason"]);
+					if !keep.get("kind").as_str().is_some_and(|k| ["door", "instance", "boarding", "phasing", "safety"].contains(&k)) {
+						ck.err(format!("{at}.way.keep.kind"), format!("{}: door, instance, boarding, phasing or safety", show(&keep.get("kind"))));
+					}
+					let reason = keep.get("reason");
+					if !has_text(&reason) || reason.as_str().is_some_and(|t| t.contains('\n')) {
+						ck.err(format!("{at}.way.keep.reason"), "one line of text: why the step stays a step of its own");
+					}
+				}
+				if !p.is_undef() {
+					ck.keys(&format!("{at}.way.at"), &p, &["map", "x", "y", "frame"]);
+				}
+				if p.is_obj() {
+					check_map(ck, &format!("{at}.way.at"), &p);
+					for k in ["x", "y"] {
+						if !p.get(k).as_num().is_some_and(|n| (0.0..=100.0).contains(&n)) {
+							ck.err(format!("{at}.way.at.{k}"), format!("{} must be a map coordinate, 0 to 100", show(&p.get(k))));
 						}
-						if !p.is_obj() || !has_text(&w.get("title")) || !has_text(&w.get("tip")) {
-							ck.err(format!("{at}.way"), "an inserted travel step needs `at`, `title` and `tip`");
-						}
-					} else if !w.get("tip").is_undef() {
-						ck.err(format!("{at}.way.tip"), "a new travel step's tip requires `insert`");
 					}
-					if p.is_undef() && w.get("when").is_undef() {
-						ck.err(format!("{at}.way"), "a way fix moves the walk's end (`at`) or holds it (`when`)");
+				}
+				for k in ["label", "title", "tip"] {
+					let v = w.get(k);
+					if !v.is_undef() && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
+						ck.err(format!("{at}.way.{k}"), "one line of text");
 					}
-					if !p.is_undef() {
-						ck.keys(&format!("{at}.way.at"), &p, &["map", "x", "y", "frame"]);
+				}
+				let when = w.get("when");
+				let conds = if when.is_arr() {
+					when.items()
+				} else if when.is_undef() {
+					Vec::new()
+				} else {
+					vec![when.clone()]
+				};
+				if when.is_arr() && conds.is_empty() {
+					ck.err(format!("{at}.way.when"), "a condition, or a list of them");
+				}
+				for c in &conds {
+					if !has_text(c) || c.as_str().is_some_and(|t| t.contains('\n')) {
+						ck.err(format!("{at}.way.when"), format!("{}: a condition as a step's `when` line says it (`onquest 94774`), or a list of them", show(c)));
 					}
-					if p.is_obj() {
-						check_map(ck, &format!("{at}.way.at"), &p);
-						for k in ["x", "y"] {
-							if !p.get(k).as_num().is_some_and(|n| (0.0..=100.0).contains(&n)) {
-								ck.err(format!("{at}.way.at.{k}"), format!("{} must be a map coordinate, 0 to 100", show(&p.get(k))));
+					// (The quests a condition names: `onquest Q[,Q...]`, `complete Q`, `turnedin Q`, negated or not.)
+					if let Some(m) = c.as_str().and_then(|t| t.trim().trim_start_matches('!').split_once(' ')).filter(|(k, _)| matches!(*k, "onquest" | "complete" | "turnedin")) {
+						for q in m.1.split(',') {
+							match q.trim().parse::<u32>() {
+								Ok(q) => ck.refers(&format!("{at}.way.when"), "quests", &V::from(q as f64)),
+								Err(_) => ck.err(format!("{at}.way.when"), format!("{}: `{} Q[,Q...]` names quest ids", show(c), m.0)),
 							}
 						}
 					}
-					for k in ["label", "title", "tip"] {
-						let v = w.get(k);
-						if !v.is_undef() && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
-							ck.err(format!("{at}.way.{k}"), "one line of text");
-						}
-					}
-					let when = w.get("when");
-					let conds = if when.is_arr() {
-						when.items()
-					} else if when.is_undef() {
-						Vec::new()
-					} else {
-						vec![when.clone()]
-					};
-					if when.is_arr() && conds.is_empty() {
-						ck.err(format!("{at}.way.when"), "a condition, or a list of them");
-					}
-					for c in &conds {
-						if !has_text(c) || c.as_str().is_some_and(|t| t.contains('\n')) {
-							ck.err(format!("{at}.way.when"), format!("{}: a condition as a step's `when` line says it (`onquest 94774`), or a list of them", show(c)));
-						}
-						// (The quests a condition names: `onquest Q[,Q...]`, `complete Q`, `turnedin Q`, negated or not.)
-						if let Some(m) = c.as_str().and_then(|t| t.trim().trim_start_matches('!').split_once(' ')).filter(|(k, _)| matches!(*k, "onquest" | "complete" | "turnedin")) {
-							for q in m.1.split(',') {
-								match q.trim().parse::<u32>() {
-									Ok(q) => ck.refers(&format!("{at}.way.when"), "quests", &V::from(q as f64)),
-									Err(_) => ck.err(format!("{at}.way.when"), format!("{}: `{} Q[,Q...]` names quest ids", show(c), m.0)),
-								}
-							}
-						}
-					}
-					"way"
 				}
-				(true, true) if !r.get("levels").is_undef() => {
-					let l = r.get("levels");
-					ck.keys(&format!("{at}.levels"), &l, &["top"]);
-					if !l.get("top").as_num().is_some_and(|n| n.fract() == 0.0 && (2.0..=60.0).contains(&n)) {
-						ck.err(format!("{at}.levels.top"), format!("{} must be a level, 2 to 60", show(&l.get("top"))));
-					}
-					if a.get("goal").as_str() != Some("levels") {
-						ck.err(format!("{at}.at.goal"), "a `levels` fix is on a guide's `levels` anchor");
-					}
-					"levels"
+				"way"
+			}
+			(true, true) if !r.get("levels").is_undef() => {
+				let l = r.get("levels");
+				ck.keys(&format!("{at}.levels"), &l, &["top"]);
+				if !l.get("top").as_num().is_some_and(|n| n.fract() == 0.0 && (2.0..=60.0).contains(&n)) {
+					ck.err(format!("{at}.levels.top"), format!("{} must be a level, 2 to 60", show(&l.get("top"))));
 				}
-				(true, true) if !r.get("step").is_undef() => {
-					let s = r.get("step");
-					ck.keys(&format!("{at}.step"), &s, &["after", "guide", "copy", "way", "tip"]);
-					check_goal_ref(ck, &format!("{at}.step.after"), &s.get("after"));
-					for k in ["copy", "way"] {
-						if !s.get(k).is_undef() && !matches!(s.get(k), V::Bool(true)) {
-							ck.err(format!("{at}.step.{k}"), format!("`{k}` is true, or left out"));
-						}
-					}
-					for k in ["guide", "tip"] {
-						let v = s.get(k);
-						if !v.is_undef() && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
-							ck.err(format!("{at}.step.{k}"), "one line of text");
-						}
-					}
-					"step"
+				if a.get("goal").as_str() != Some("levels") {
+					ck.err(format!("{at}.at.goal"), "a `levels` fix is on a guide's `levels` anchor");
 				}
-				(true, true) if !races.is_undef() => {
-					if [&background, &when, &early, &along].iter().any(|v| !v.is_undef()) {
-						ck.err(&at, "a `races` fix uses a record of its own");
-					}
-					let ok = races.as_str().is_some_and(|s| {
-						let s = s.trim();
-						s.eq_ignore_ascii_case("all") || (!s.is_empty() && s.split(',').all(|x| RACE_NAMES.contains(&x.trim())))
-					});
-					if !ok {
-						ck.err(format!("{at}.races"), format!("{}: `all` or a list of races ({})", show(&races), RACE_NAMES.join(", ")));
-					}
-					let q = num_str(a.get("quest").num());
-					let e = races_of.entry(q).or_insert((false, 0, at.clone()));
-					e.0 |= a.get("goal").as_str() == Some("quest");
-					e.1 += 1;
-					"races"
+				"levels"
+			}
+			(true, true) if !r.get("rows").is_undef() => {
+				check_rows(ck, &at, &r.get("rows"));
+				if !matches!(a.get("goal").as_str(), Some("accept" | "turnin" | "complete" | "objective" | "collect")) {
+					ck.err(format!("{at}.at.goal"), "a `rows` fix is on an accept, turnin, complete, objective or collect goal");
 				}
-				(true, true) if !background.is_undef() && when.is_undef() && early.is_undef() && along.is_undef() => {
-					check_background(ck, &at, &background);
-					if a.get("goal").as_str() != Some("objective") {
-						ck.err(format!("{at}.at.goal"), "a `background` fix is on an objective goal");
+				"rows"
+			}
+			(true, true) if !r.get("step").is_undef() => {
+				let s = r.get("step");
+				ck.keys(&format!("{at}.step"), &s, &["after", "guide", "copy", "way", "tip"]);
+				check_goal_ref(ck, &format!("{at}.step.after"), &s.get("after"));
+				for k in ["copy", "way"] {
+					if !s.get(k).is_undef() && !matches!(s.get(k), V::Bool(true)) {
+						ck.err(format!("{at}.step.{k}"), format!("`{k}` is true, or left out"));
 					}
-					"background"
 				}
-				(true, true) if !when.is_undef() && early.is_undef() && along.is_undef() => "when",
-				(true, true) if !early.is_undef() && along.is_undef() => {
-					ck.keys(&format!("{at}.early"), &early, &["after", "title", "when", "tip"]);
-					let from = early.get("after");
-					ck.keys(&format!("{at}.early.after"), &from, &["quest", "goal"]);
-					ck.refers(&format!("{at}.early.after.quest"), "quests", &from.get("quest"));
-					if !matches!(from.get("goal").as_str(), Some("accept" | "turnin")) {
-						ck.err(format!("{at}.early.after.goal"), "accept or turnin");
+				for k in ["guide", "tip"] {
+					let v = s.get(k);
+					if !v.is_undef() && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
+						ck.err(format!("{at}.step.{k}"), "one line of text");
 					}
-					for k in ["title", "when", "tip"] {
-						let v = early.get(k);
-						if (k == "title" || !v.is_undef()) && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
-							ck.err(format!("{at}.early.{k}"), "one line of text");
-						}
-					}
-					if a.get("goal").as_str() != Some("accept") {
-						ck.err(format!("{at}.at.goal"), "an `early` fix is on an accept");
-					}
-					"early"
 				}
-				(true, true) if !along.is_undef() => {
-					if !matches!(along, V::Bool(false)) {
-						ck.err(format!("{at}.along"), "`along` is false (the objective is never listed on the way)");
-					}
-					if a.get("goal").as_str() != Some("objective") {
-						ck.err(format!("{at}.at.goal"), "an `along` fix is on an objective goal");
-					}
-					"along"
+				"step"
+			}
+			(true, true) if !races.is_undef() => {
+				if [&background, &when, &early, &along].iter().any(|v| !v.is_undef()) {
+					ck.err(&at, "a `races` fix uses a record of its own");
 				}
-				(false, true) => {
-					if !has_text(&tip) || tip.as_str().is_some_and(|t| t.contains('\n')) {
-						ck.err(format!("{at}.tip"), "a tip is one line of text");
+				let ok = races.as_str().is_some_and(|s| {
+					let s = s.trim();
+					s.eq_ignore_ascii_case("all") || (!s.is_empty() && s.split(',').all(|x| RACE_NAMES.contains(&x.trim())))
+				});
+				if !ok {
+					ck.err(format!("{at}.races"), format!("{}: `all` or a list of races ({})", show(&races), RACE_NAMES.join(", ")));
+				}
+				let q = num_str(a.get("quest").num());
+				let e = races_of.entry(q).or_insert((false, 0, at.clone()));
+				e.0 |= a.get("goal").as_str() == Some("quest");
+				e.1 += 1;
+				"races"
+			}
+			(true, true) if !background.is_undef() && when.is_undef() && early.is_undef() && along.is_undef() => {
+				check_background(ck, &at, &background);
+				if a.get("goal").as_str() != Some("objective") {
+					ck.err(format!("{at}.at.goal"), "a `background` fix is on an objective goal");
+				}
+				"background"
+			}
+			(true, true) if !when.is_undef() && early.is_undef() && along.is_undef() => "when",
+			(true, true) if !early.is_undef() && along.is_undef() => {
+				ck.keys(&format!("{at}.early"), &early, &["after", "title", "when", "tip"]);
+				let from = early.get("after");
+				ck.keys(&format!("{at}.early.after"), &from, &["quest", "goal"]);
+				ck.refers(&format!("{at}.early.after.quest"), "quests", &from.get("quest"));
+				if !matches!(from.get("goal").as_str(), Some("accept" | "turnin")) {
+					ck.err(format!("{at}.early.after.goal"), "accept or turnin");
+				}
+				for k in ["title", "when", "tip"] {
+					let v = early.get(k);
+					if (k == "title" || !v.is_undef()) && (!has_text(&v) || v.as_str().is_some_and(|t| t.contains('\n'))) {
+						ck.err(format!("{at}.early.{k}"), "one line of text");
 					}
-					"tip"
 				}
-				(true, false) => {
-					if !level.as_num().is_some_and(|n| n.fract() == 0.0 && (2.0..=60.0).contains(&n)) {
-						ck.err(format!("{at}.level"), format!("{} must be a level, 2 to 60", show(&level)));
-					}
-					"level"
+				if a.get("goal").as_str() != Some("accept") {
+					ck.err(format!("{at}.at.goal"), "an `early` fix is on an accept");
 				}
-				_ => {
-					ck.err(&at, "a guide fix sets a `tip`, `goalNote`, `optional: true`, a `level` gate, a `when`, `along: false`, `early`, `background`, `races`, `follows`, `split`, `step`, `way` or `levels`");
-					"?"
+				"early"
+			}
+			(true, true) if !along.is_undef() => {
+				if !matches!(along, V::Bool(false)) {
+					ck.err(format!("{at}.along"), "`along` is false (the objective is never listed on the way)");
 				}
-			};
+				if a.get("goal").as_str() != Some("objective") {
+					ck.err(format!("{at}.at.goal"), "an `along` fix is on an objective goal");
+				}
+				"along"
+			}
+			(false, true) => {
+				if !has_text(&tip) || tip.as_str().is_some_and(|t| t.contains('\n')) {
+					ck.err(format!("{at}.tip"), "a tip is one line of text");
+				}
+				"tip"
+			}
+			(true, false) => {
+				if !level.as_num().is_some_and(|n| n.fract() == 0.0 && (2.0..=60.0).contains(&n)) {
+					ck.err(format!("{at}.level"), format!("{} must be a level, 2 to 60", show(&level)));
+				}
+				"level"
+			}
+			_ => {
+				ck.err(&at, "a guide fix sets a `tip`, `goalNote`, `optional: true`, a `level` gate, a `when`, `along: false`, `early`, `background`, `races`, `follows`, `split`, `step`, `way`, `levels` or `rows`");
+				"?"
+			}
+		};
 		// (A step copied into two guides is two places.)
 		let to = r.get("step").get("guide").as_str().map_or(String::new(), |g| format!(" to {g}"));
 		let slot = format!("{} {}{to}{}", stringify(&a, None), kind, r.get("faction").as_str().map_or(String::new(), |f| format!(" ({f})")));
@@ -1947,6 +2023,63 @@ fn check_goal_ref(ck: &mut Ck, at: &str, v: &V) {
 		Some("accept" | "turnin" | "complete") => {}
 		Some("objective") if is_id(&v.get("objective")) => {}
 		_ => ck.err(format!("{at}.goal"), format!("{}: accept, turnin, complete, or objective with its number", show(&v.get("goal")))),
+	}
+}
+
+/// The goal verbs a guide fix's `rows` may add: the actions a tip used to describe (an item to use, an
+/// object to click, an NPC to talk to, something to wear, a spell or emote), the kill, loot or walk
+/// that brings them about, and the accept and hand-in of a quest that gets an item back (Another Power
+/// Source? before Tanaris Field Sampling, #4577), each with the table its id names.
+const ROW_VERBS: [(&str, Option<&str>); 13] = [
+	("use", Some("items")),
+	("interact", Some("objects")),
+	("talk", Some("npcs")),
+	("equip", Some("items")),
+	("collect", Some("items")),
+	("kill", Some("npcs")),
+	("accept", Some("quests")),
+	("turnin", Some("quests")),
+	("cast", None),
+	("buff", None),
+	("task", None),
+	("note", None),
+	("goto", None),
+];
+
+/// A guide fix's `rows`: `{ before?: [line], after?: [line] }`, goal lines (no indent) the writer puts right
+/// before and right after the anchored goal line in its step, each once.
+fn check_rows(ck: &mut Ck, at: &str, rows: &V) {
+	ck.keys(&format!("{at}.rows"), rows, &["before", "after"]);
+	let (before, after) = (rows.get("before"), rows.get("after"));
+	if before.is_undef() && after.is_undef() {
+		ck.err(format!("{at}.rows"), "rows add lines `before` or `after` the anchored goal");
+	}
+	for (k, list) in [("before", before), ("after", after)] {
+		if list.is_undef() {
+			continue;
+		}
+		if !list.is_arr() || list.items().is_empty() {
+			ck.err(format!("{at}.rows.{k}"), "a list of goal lines");
+			continue;
+		}
+		for (j, l) in list.items().iter().enumerate() {
+			let path = format!("{at}.rows.{k}[{j}]");
+			let Some(text) = l.as_str().filter(|t| !t.trim().is_empty() && !t.contains(['\n', '\r']) && !t.starts_with(char::is_whitespace)) else {
+				ck.err(&path, "a goal line: one line of text with no indent");
+				continue;
+			};
+			let mut words = text.split_whitespace();
+			let verb = words.next().unwrap_or("");
+			match ROW_VERBS.iter().find(|(v, _)| *v == verb) {
+				None => ck.err(&path, format!("{}: a row starts with one of {}", show(l), ROW_VERBS.iter().map(|(v, _)| *v).collect::<Vec<_>>().join(", "))),
+				Some((_, Some(table))) => {
+					if let Some(id) = words.next().and_then(|w| w.parse::<u32>().ok()) {
+						ck.refers(&path, table, &V::from(id as f64));
+					}
+				}
+				Some((_, None)) => {}
+			}
+		}
 	}
 }
 
@@ -2298,6 +2431,25 @@ mod tests {
 		assert_eq!(bad.len(), 1, "{bad:?}");
 	}
 
+	// #5228: a quest its giver offers only once a letter has come (Fool Me Twice): a flag, true or false.
+	#[test]
+	fn by_letter_is_a_flag_5228() {
+		let src = r#""source": { "kind": "in-game-check", "ref": "issue 5228" }, "note": "offered after the letter""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": true }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "byLetter": "yes" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 1, "{bad:?}");
+	}
+
+	// A quest's kind and log area for the Codex: one of its kinds, a whole AreaTable id.
+	#[test]
+	fn kind_is_one_of_the_codex_kinds_and_area_a_whole_number() {
+		let src = r##""source": { "kind": "in-game-check", "ref": "#1" }, "note": "the quest log says so""##;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "group-elite", "area": 1638 }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "kind": "elite", "area": "Thunder Bluff" }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 2, "{bad:?}");
+	}
+
 	#[test]
 	fn a_profession_rank_is_a_whole_number_2752() {
 		let src = r#""source": { "kind": "tdb", "ref": "quest_template_addon" }, "note": "the lower rank""#;
@@ -2329,6 +2481,22 @@ mod tests {
 		assert_eq!(st, vec![("quests 10".into(), "applied"), ("items 40".into(), "applied"), ("items 41".into(), "redundant")]);
 	}
 
+	// Find the Gems (2201, #5239): Talvash's Phial of Scrying calls the scrying bowl up wherever it is used. `endItem`
+	// is a quest field the check accepts, naming an item the data has; the correction sets it.
+	#[test]
+	fn end_item_is_a_quest_field_naming_an_item_5239() {
+		let src = r#""source": [{ "kind": "recording", "ref": "8 people" }], "note": "the phial calls the bowl up""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 41 }}, {src} }} }} }}"#)), None, None);
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.endItem")), "{bad:?}");
+		let c = parse_json(r#"{ "quests": { "10": { "set": { "endItem": 40 } } } }"#).unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let Some(q) = quests.as_obj() else { panic!() };
+		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
+		assert_eq!(q.get("10").get("endItem").num(), 40.0);
+	}
+
 	#[test]
 	fn source_item_and_add_drops_name_ids_the_data_has() {
 		let src = r#""source": [{ "kind": "eg", "ref": "objective records" }, { "kind": "recording", "ref": "3 people" }], "note": "handed over""#;
@@ -2343,6 +2511,25 @@ mod tests {
 		assert!(bad.iter().any(|f| f.contains("quests.10.set.sourceItem")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.npc")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.creature")), "{bad:?}");
+	}
+
+	// #4745: a step's `raises` names the creature that rises where its target dies; both are NPCs the data has.
+	#[test]
+	fn a_step_s_raises_is_an_npc_the_data_has_raised_by_an_npc_target_4745() {
+		let m = |steps: &str| format!(r#"{{ "schema": 1, "quests": {{ "10": {{ "steps": [{steps}], "note": "x" }} }} }}"#);
+		let ok = m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 20 }, "fact": "It rises." }"#);
+		assert_eq!(findings(None, Some(&ok), None), Vec::<String>::new());
+		let bad = findings(
+			None,
+			Some(&m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 21 }, "fact": "a" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "object", "id": 30 }, "fact": "b" },
+				{ "n": 3, "action": "interact", "target": { "type": "object", "id": 30 }, "raises": { "type": "npc", "id": 20 }, "fact": "c" }"#)),
+			None,
+		);
+		assert_eq!(bad.len(), 3, "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[0].raises.id")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[1].raises") && f.contains("type: \"npc\"")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[2].raises") && f.contains("target of type npc")), "{bad:?}");
 	}
 
 	#[test]
@@ -2415,6 +2602,14 @@ mod tests {
 	}
 
 	#[test]
+	fn hearthstone_bind_notes_require_an_inn_name_and_a_note() {
+		let good = r#"{ "fixes": [{ "id": "booty-bay-innkeeper-floor", "at": { "goal": "sethome", "sethome": "Booty Bay" }, "goalNote": "Innkeeper Skindle is downstairs", "source": { "kind": "client", "ref": "spawn.jsonl" }, "note": "checked" }] }"#;
+		assert!(record_findings(None, Some(good)).is_empty());
+		assert!(!record_findings(None, Some(&good.replace(r#""sethome": "Booty Bay""#, r#""sethome": """#))).is_empty());
+		assert!(!record_findings(None, Some(&good.replace(r#""goalNote":"#, r#""tip":"#))).is_empty());
+	}
+
+	#[test]
 	fn optional_guide_fixes_are_checked() {
 		let src = r#""source": { "kind": "in-game-check", "ref": "issue 1550" }, "note": "checked""#;
 		let good = format!(r#"{{ "fixes": [ {{ "id": "optional", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "optional": true, {src} }} ] }}"#);
@@ -2438,7 +2633,18 @@ mod tests {
 		let src = r#""source": { "kind": "in-game-check", "ref": "issue #3596" }, "note": "checked""#;
 		let record = |condition: &str, extra: &str| format!(r#"{{ "fixes": [ {{ "id": "condition", "at": {{ "quest": 10, "goal": "accept" }}, "when": {condition}{extra}, {src} }} ] }}"#);
 		for extra in ["", r#", "tip": "A tip.""#] {
-			for good in [r#""level>=14.5""#, r#""group 10""#, r#""!group 10""#, r#""has 40""#, r#""has 40 x2""#, r#""onquest 10,11""#, r#""!complete 11""#, r#""!knows 123""#] {
+			for good in [
+				r#""level>=14.5""#,
+				r#""group 10""#,
+				r#""!group 10""#,
+				r#""has 40""#,
+				r#""has 40 x2""#,
+				r#""onquest 10,11""#,
+				r#""!complete 11""#,
+				r#""!knows 123""#,
+				r#""rep \"Timbermaw Hold\" Neutral""#,
+				r#""rep 576 Friendly""#,
+			] {
 				let f = record_findings(None, Some(&record(good, extra)));
 				assert!(f.is_empty(), "{good} {extra}: {f:?}");
 			}
@@ -2453,6 +2659,9 @@ mod tests {
 				r#""!!complete 10""#,
 				r#""onquest 10,""#,
 				r#""onquest 12""#,
+				r#""rep \"Timbermaw Hold\"""#,
+				r#""rep \"Timbermaw Hold\" Friendlyish""#,
+				r#""!rep \"Timbermaw Hold\" Neutral""#,
 				"null",
 				"42",
 			] {
@@ -2500,7 +2709,7 @@ mod tests {
 			"places[3].faction: \"Both\" is not Alliance or Horde",
 			"places[3].at.frame: map 2521 has no Era bounds",
 			"fixes[0].at.goal",
-			"fixes[0]: a guide fix sets a `tip`, `goalNote`, `optional: true`, a `level` gate, a `when`, `along: false`, `early`, `background`, `races`, `follows`, `split`, `step`, `way` or `levels`",
+			"fixes[0]: a guide fix sets a `tip`, `goalNote`, `optional: true`, a `level` gate, a `when`, `along: false`, `early`, `background`, `races`, `follows`, `split`, `step`, `way`, `levels` or `rows`",
 			"fixes[1].after: `after` is true, on a level gate",
 			"fixes[2].when: no quest 12 in the data",
 			"fixes[4].at.guide: a flight anchor names its guide id",
@@ -2584,11 +2793,11 @@ mod tests {
 	fn levels_and_way_when_guide_fixes_are_checked() {
 		let src = r#""source": { "kind": "recording", "ref": "r" }, "note": "checked""#;
 		let good = format!(
-			r#"{{ "fixes": [ {{ "id": "l-1", "at": {{ "goal": "levels", "guide": "forever/a" }}, "levels": {{ "top": 33 }}, {src} }}, {{ "id": "w-1", "faction": "Alliance", "at": {{ "quest": 10, "goal": "turnin" }}, "way": {{ "when": "onquest 10" }}, {src} }}, {{ "id": "w-2", "at": {{ "quest": 11, "goal": "turnin" }}, "way": {{ "when": ["!complete 11", "!zone \"Ironforge\""] }}, {src} }} ] }}"#
+			r#"{{ "fixes": [ {{ "id": "l-1", "at": {{ "goal": "levels", "guide": "forever/a" }}, "levels": {{ "top": 33 }}, {src} }}, {{ "id": "w-1", "faction": "Alliance", "at": {{ "quest": 10, "goal": "turnin" }}, "way": {{ "when": "onquest 10" }}, {src} }}, {{ "id": "w-2", "at": {{ "quest": 11, "goal": "turnin" }}, "way": {{ "when": ["!complete 11", "!zone \"Ironforge\""] }}, {src} }}, {{ "id": "w-5", "at": {{ "quest": 11, "goal": "accept" }}, "way": {{ "keep": {{ "kind": "door", "reason": "the walking maps have no way inside" }} }}, {src} }} ] }}"#
 		);
 		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
 		let bad = format!(
-			r#"{{ "fixes": [ {{ "id": "l-1", "at": {{ "goal": "levels", "guide": "forever/a", "quest": 10 }}, "levels": {{ "top": 70 }}, {src} }}, {{ "id": "l-2", "at": {{ "goal": "levels" }}, "levels": {{ "top": 30 }}, "tip": "A tip.", {src} }}, {{ "id": "l-3", "at": {{ "quest": 10, "goal": "turnin" }}, "levels": {{ "top": 30 }}, {src} }}, {{ "id": "w-3", "at": {{ "quest": 12, "goal": "turnin" }}, "way": {{}}, {src} }}, {{ "id": "w-4", "at": {{ "quest": 12, "goal": "accept" }}, "way": {{ "when": "onquest x" }}, {src} }} ] }}"#
+			r#"{{ "fixes": [ {{ "id": "l-1", "at": {{ "goal": "levels", "guide": "forever/a", "quest": 10 }}, "levels": {{ "top": 70 }}, {src} }}, {{ "id": "l-2", "at": {{ "goal": "levels" }}, "levels": {{ "top": 30 }}, "tip": "A tip.", {src} }}, {{ "id": "l-3", "at": {{ "quest": 10, "goal": "turnin" }}, "levels": {{ "top": 30 }}, {src} }}, {{ "id": "w-3", "at": {{ "quest": 12, "goal": "turnin" }}, "way": {{}}, {src} }}, {{ "id": "w-4", "at": {{ "quest": 12, "goal": "accept" }}, "way": {{ "when": "onquest x" }}, {src} }}, {{ "id": "w-6", "at": {{ "quest": 12, "goal": "accept" }}, "way": {{ "keep": {{ "kind": "shortcut", "reason": "" }} }}, {src} }} ] }}"#
 		);
 		let f = record_findings(None, Some(&bad));
 		let has = |s: &str| f.iter().any(|x| x.contains(s));
@@ -2598,8 +2807,38 @@ mod tests {
 			"fixes[1].at: a levels anchor names its guide id",
 			"fixes[1].levels: a `levels` fix uses a record of its own",
 			"fixes[2].at.goal: a `levels` fix is on a guide's `levels` anchor",
-			"fixes[3].way: a way fix moves the walk's end (`at`) or holds it (`when`)",
+			"fixes[3].way: a way fix moves the walk's end (`at`), holds it (`when`) or keeps it a step (`keep`)",
+			"fixes[5].way.keep.kind: \"shortcut\": door, instance, boarding, phasing or safety",
+			"fixes[5].way.keep.reason: one line of text",
 			"fixes[4].way.when: \"onquest x\": `onquest Q[,Q...]` names quest ids",
+		] {
+			assert!(has(s), "{s}: {f:#?}");
+		}
+	}
+
+	// Rows: the goal lines a tip used to describe (Tanaris Field Sampling's untested samples looted and used).
+	#[test]
+	fn rows_guide_fixes_are_checked() {
+		let src = r#""source": { "kind": "recording", "ref": "r" }, "note": "checked""#;
+		let good = format!(
+			r#"{{ "fixes": [ {{ "id": "r-1", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "rows": {{ "before": ["collect 40 @50.2,31.6 map 1446", "use 40 quest 10.1 @50.2,31.6 map 1446"] }}, {src} }}, {{ "id": "r-2", "at": {{ "quest": 11, "goal": "turnin" }}, "rows": {{ "after": ["equip 40", "task \"Wave at the guard\""] }}, {src} }}, {{ "id": "r-3", "at": {{ "quest": 11, "goal": "accept" }}, "rows": {{ "before": ["accept 10 optional", "turnin 10 optional"] }}, {src} }} ] }}"#
+		);
+		assert_eq!(record_findings(None, Some(&good)), Vec::<String>::new());
+		let bad = format!(
+			r#"{{ "fixes": [ {{ "id": "r-1", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "rows": {{}}, {src} }}, {{ "id": "r-2", "at": {{ "quest": 10, "goal": "accept" }}, "rows": {{ "before": ["fly Gadgetzan", "  use 40", "use 40\nuse 40", "use 999999", "accept 999999 optional"] }}, {src} }}, {{ "id": "r-3", "at": {{ "quest": 11, "goal": "accept" }}, "rows": {{ "after": ["use 40"] }}, "tip": "A tip.", {src} }}, {{ "id": "r-4", "at": {{ "quest": 11, "goal": "turnin" }}, "rows": {{ "after": [] }}, {src} }} ] }}"#
+		);
+		let f = record_findings(None, Some(&bad));
+		let has = |s: &str| f.iter().any(|x| x.contains(s));
+		for s in [
+			"fixes[0].rows: rows add lines `before` or `after` the anchored goal",
+			"fixes[1].rows.before[0]",
+			"a row starts with one of use, interact, talk",
+			"fixes[1].rows.before[1]: a goal line: one line of text with no indent",
+			"fixes[1].rows.before[2]: a goal line: one line of text with no indent",
+			"fixes[1].rows.before[3]: no item 999999 in the data",
+			"fixes[1].rows.before[4]: no quest 999999 in the data",
+			"fixes[2].rows: a `rows` fix uses a record of its own",
+			"fixes[3].rows.after: a list of goal lines",
 		] {
 			assert!(has(s), "{s}: {f:#?}");
 		}

@@ -115,26 +115,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		b:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 		if kind == "tab" then
-			b:SetScript("OnClick", GF.TabClick)
+			b:SetScript("OnClick", ns.Hook("click TabStyles b", GF.TabClick))
+			-- A resting tab's glyph lights a step on hover; a guide's own art comes up to its full colours.
 			b:SetScript("OnEnter", function(self)
-				if not self.psActive then W.Color(self.Icon, "textDim") end
+				if not self.psActive then
+					W.Color(self.Icon, "textDim")
+				end
 				GF.TabTip(self, style == "edge" and "ANCHOR_TOP" or "ANCHOR_LEFT")
 			end)
 			b:SetScript("OnLeave", function(self)
-				if not self.psActive then W.Color(self.Icon, "textMuted") end
+				if not self.psActive then GF.PaintTabIcon(self.Icon, self, false) end
 				W.HideTooltip(self)
 			end)
 			-- Its parts for a skin's hooks.guideTab, with the style they are drawn in.
 			b.psParts = { selected = b.Selected, bar = b.Bar, icon = b.Icon, style = style }
 		else
 			b.Icon:SetTexture(Theme.Media("plus"))
-			b:SetScript("OnClick", function(self, button)
+			b:SetScript("OnClick", ns.Hook("click TabStyles b", function(self, button)
 				if button ~= "LeftButton" or not self:IsEnabled() then return end
 				openPicker()
-			end)
+			end))
 			b:SetScript("OnEnter", function(self)
 				if self:IsEnabled() then W.Color(self.Icon, "text") end
-				W.Tooltip(self, style == "edge" and "ANCHOR_TOP" or "ANCHOR_LEFT", self.psTip or "")
+				if style == "edge" then GF.TipAbove(self, self.psTip or "") else W.Tooltip(self, "ANCHOR_LEFT", self.psTip or "") end
 				GF.HoverIn()
 			end)
 			b:SetScript("OnLeave", function(self)
@@ -196,7 +199,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Badge.Text:SetPoint("CENTER", b.Badge, "CENTER", 0, 0)
 		b.Chevron = W.Tex(b, "ARTWORK", "chevron-down", "textMuted")
 		b.Chevron:SetSize(10, 10)
-		b:SetScript("OnClick", function(self, button)
+		b:SetScript("OnClick", ns.Hook("click TabStyles b", function(self, button)
 			local E = Engine()
 			if not E then return end
 			if button == "RightButton" then return GF.TabMenu(self) end
@@ -207,7 +210,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if W.MenuShown(self) then return W.HideMenu() end
 			W.HideTooltip(self)
 			switcherMenu(self)
-		end)
+		end))
 		b:SetScript("OnEnter", function(self)
 			W.Color(self.Label, "text")
 			if not W.MenuShown(self) then GF.TabTip(self, "ANCHOR_BOTTOM") end
@@ -274,14 +277,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Selected:SetShown(active and not painted)
 		b.Ground:SetShown(not active and not painted)
 		b.Bar:SetShown(active)
-		W.Color(b.Icon, active and "accent" or "textMuted")
+		GF.PaintTabIcon(b.Icon, b, active)
 		Theme.SkinHook("guideTab", b, b.psParts, active)
 	end
 
 	local function fillTab(b, i, t, active)
 		b.psIndex = i
 		GF.TabFacts(b, t)
-		b.Icon:SetTexture(Theme.Media(b.psIcon))
 		paintIconTab(b, i == active)
 	end
 
@@ -345,7 +347,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					c.l:SetTexture(Theme.Media("white")); c.r:SetTexture(Theme.Media("white"))
 					cuts[t] = c
 					for _, m in ipairs({ "SetVertexColor", "Show", "Hide", "SetShown" }) do
-						hooksecurefunc(t, m, function() mirror(t) end)
+						hooksecurefunc(t, m, ns.Hook("hook " .. m .. " TabStyles", function() mirror(t) end))
 					end
 				end
 				local h = t:GetHeight()
@@ -394,7 +396,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			c.l:SetTexture(Theme.Media("white")); c.r:SetTexture(Theme.Media("white"))
 			cuts[t] = c
 			for _, m in ipairs({ "SetVertexColor", "Show", "Hide", "SetShown" }) do
-				hooksecurefunc(t, m, function() mirror(t) end)
+				hooksecurefunc(t, m, ns.Hook("hook " .. m .. " TabStyles", function() mirror(t) end))
 			end
 		end
 		local w = t:GetWidth()
@@ -498,6 +500,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			s:SetPoint("TOPRIGHT", F, "TOPLEFT", seam, 0)
 		end
+		-- Over the window's own rows: the part of a tab that reaches in (the seam, the active one's pixel) takes
+		-- the click, not the step's header beside it (Free mode's, at the top since its banner went).
+		s:SetFrameLevel(F:GetFrameLevel() + 20)
 		local y = SIDE_PAD
 		for i = 1, n do
 			local b = s.tabs[i]
@@ -555,7 +560,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			back = textX
 		else
 			b:SetPoint("LEFT", rel or nav, relPoint or "LEFT", ox - 7, 0)
-			b.Icon:SetTexture(Theme.Media(b.psIcon))
+			GF.PaintTabIcon(b.Icon, b, true)
 			b.Icon:ClearAllPoints()
 			b.Icon:SetPoint("LEFT", b, "LEFT", 7, 0)
 			b.Icon:Show()
@@ -620,6 +625,22 @@ ns.UI.GuideFrame.Part(function(GF)
 		if style == "switcher" then renderSwitch(tabs, active) else hide(own.switch) end
 		if style == "edge" then renderEdge(tabs, active) else hide(own.edge); uncut() end
 		if style == "strip" then renderSide(tabs, active) else hide(own.side); if style ~= "edge" then uncut() end end
+	end
+
+	-- Whether the cursor is on the tabs drawn outside the window (GF.Watch:
+	-- over them is over the window, #4687): the side strip, or the edge row's
+	-- tabs and its +, each reaching over half the gap to the next so crossing
+	-- it is still over the tabs. The edge row's empty rest is not. -> boolean
+	local HALF_GAP = math.ceil(EDGE_GAP / 2)
+	local function over(b) return b and b:IsVisible() and b:IsMouseOver(0, 0, -HALF_GAP, HALF_GAP) and true or false end
+	function GF.TabStyleMouseOver()
+		if not own then return false end
+		local s = own.side
+		if s and s:IsVisible() and s:IsMouseOver() then return true end
+		local e = own.edge
+		if not (e and e:IsVisible()) then return false end
+		for _, b in ipairs(e.tabs) do if over(b) then return true end end
+		return over(e.Add)
 	end
 
 	-- How far `style` reaches past the window's left and top edges (GF.TabsOutside). -> left, top

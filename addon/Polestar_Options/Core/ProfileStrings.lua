@@ -153,6 +153,7 @@ local PAGES = {
 	alerts = { "hud", tabs = { [L["Transport alert"]] = "routes" } },
 	trackers = { "hud", tabs = { [L["Travel"]] = "routes" } },
 	map = "arrow",
+	groundtrail = "routes",
 	questing = { "quests", tabs = { [L["Rewards & gear"]] = "gear", [L["Talents"]] = "gear", [L["Buttons"]] = "hud" } },
 	discovery = { "dungeons", tabs = { [L["Rares"]] = "hud" } },
 	qualityoflife = { "quests", tabs = { [L["Travel"]] = "routes", [L["Vendors"]] = "gear", [L["Leveling"]] = "hud" },
@@ -161,8 +162,12 @@ local PAGES = {
 	-- A section per addon Polestar works with.
 	integrations = { "quests", sections = { EllesmereUI = "skin", TomTom = "arrow", ["Shortest Path Forever"] = "routes" } },
 	gamepad = "window",
+	-- The group finder's page: grouping and its messages.
+	groupfinder = "quests",
 	-- The update notices' switch (Install & updates), the guide window's.
 	profiles = "window",
+	-- Setup > Sounds: the sounds go with the alerts (Setup > General's language is no setting).
+	sounds = "hud",
 }
 
 -- Settings that go with another part than the section they sit in.
@@ -171,6 +176,8 @@ local OWN = {
 	["ui.matchFont"] = "fonts",
 	-- The game menu's button kept its part when it joined Show and hide.
 	["ui.gameMenuButton"] = "skin",
+	-- The sounds that kept their part when their switches' home became Setup > Sounds.
+	["nav.arrivalSound"] = "arrow", ["behavior.whileHereSound"] = "quests", ["nav.alertSound"] = "routes",
 }
 
 -- Settings no page shows (state kept as the player uses a window).
@@ -180,6 +187,9 @@ local HIDDEN = {
 	nav = "routes", maps = "arrow", buttons = "hud", toasts = "hud", trackers = "hud", rares = "hud",
 	behavior = "quests", qol = "quests", party = "quests", routePlan = "quests",
 	gear = "gear", talents = "gear", dungeons = "dungeons", alts = "dungeons", lookup = "dungeons", movers = "positions",
+	-- The group finder's debug switch, and where its panel and message box were left.
+	groupFinder = "quests", ["groupFinder.panelPos"] = "positions", ["groupFinder.panelWidth"] = "positions",
+	["groupFinder.partyBoxPos"] = "positions",
 }
 
 -- t[path], else t[path less its last part], and so on.
@@ -602,7 +612,7 @@ function P.Import(text)
 	if #s > LIMITS.length then return nil, L["This profile string holds too much to be a Polestar profile."] end
 	local version = s:match("^!PSS(%d+)!")
 	if not version then
-		if s:match("^!PS%d+!") then return nil, L["This is a guide import string: paste it on the Import page."] end
+		if s:match("^!PS%d+!") then return nil, L["This is a guide import string: paste it under Settings, Community guides, Import a guide."] end
 		return nil, L["This is not a Polestar profile string."]
 	end
 	if version ~= "1" then return nil, L["This profile string needs a newer Polestar."] end

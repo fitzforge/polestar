@@ -206,7 +206,7 @@ N.RegisterTravelData({
 		{a={"Valanaar Skydocks",2991,1952.5,1019.1,2521,57.75,81,"l",16628},ab=147,b={"Mulgore",1,-802,366.5,1412,34.33,26.05,"l",215},ba=84,faction=2,id="airship-zephras-mulgore",kind="airship",waitA=170,waitB=170},
 		{a={"Stormwind",0,-8346.5,514,1453,69.58,30.27,"l",1519},ab=74,b={"Ironforge",0,-4840.3,-1330.5,1455,78.02,51.37,"e",1537},ba=74,faction=1,id="tram-stormwind-ironforge",kind="tram",waitA=68,waitB=68},
 	},
-	-- walk-in portals, one way a -> b: id, destination name and area, ends as transports (with z), seconds (the loading screen), item (one the player must carry, else none), npc (the NPC who teleports the player who asks, else none)
+	-- walk-in portals, one way a -> b: id, destination name and area, ends as transports (with z), seconds (the loading screen), item (one the player must carry, else none), npc (the NPC who teleports the player who asks, else none), faction (1 Alliance, 2 Horde, else both), race (the one race that may take it, else any)
 	portals = {
 		{a={"Darnassus",1,9947.5,2630,1457,29.13,41.21,"e",1657},area=702,b={"Rut'theran Village",1,8785.8,967,1438,55.93,89.74,"e",702},id="portal-ruttheran",name="Rut'theran Village",seconds=5},
 		{a={"Rut'theran Village",1,8799.4,969.8,1438,55.87,89.34,"e",702},area=1657,b={"Darnassus",1,9946.3,2613,1457,30.75,41.39,"e",1657},id="portal-darnassus",name="Darnassus",seconds=5},
@@ -216,9 +216,11 @@ N.RegisterTravelData({
 		{a={"Gnomeregan",0,-5096.8,750.2,1426,21.36,37.15,"e",133},area=35,b={"Booty Bay",0,-14460,463.3,1434,27.54,77.37,"e",35},id="portal-booty-bay",item=9173,name="Booty Bay",seconds=5},
 		{a={"Shrine of Akir",2991,3089.5,584.5,2521,65.56,50.34,"l",16629},area=16630,b={"Rohashi Spires",2991,3079.8,426.5,2521,68.4,50.6,"l",16630},id="portal-rohashi-spires",name="Rohashi Spires",seconds=5},
 		{a={"Rohashi Spires",2991,2981.6,54.9,2521,75.08,53.25,"l",16630},area=16638,b={"Valanaar",2991,2000.7,543.3,2521,66.3,79.7,"l",16638},id="portal-valanaar",name="Valanaar",seconds=5},
-		{a={"Rowboat at Thandol Span",0,-2338.1,-2796.4,1437,58.2,6.9,"l",330},area=308,b={"The Forbidding Sea",0,-2002,-4089.4,1417,89.52,77.86,"l",308},id="portal-rowboat-arathi-coast",name="The Forbidding Sea",seconds=5},
-		{a={"Rowboat on the Arathi coast",0,-2005.3,-4092.3,1417,89.6,78,"l",308},area=330,b={"Thandol Span",0,-2332.7,-2797,1417,53.62,91.64,"l",330},id="portal-rowboat-thandol-span",name="Thandol Span",seconds=5},
+		{a={"Dalaran",0,450.7,446.2,1416,12.04,56.21,"e",279},area=1519,b={"Stormwind City",0,-8999.8,856.4,1453,49.87,86.67,"l",1519,29.6},faction=1,id="portal-skyborne-stormwind",name="Stormwind City",race="Skyborne",seconds=6.5},
+		{a={"Rowboat at Thandol Span",0,-2338.1,-2796.4,1437,58.2,6.9,"e",330},area=308,b={"The Forbidding Sea",0,-2002,-4089.4,1417,89.52,77.86,"e",308},id="portal-rowboat-arathi-coast",name="The Forbidding Sea",seconds=5},
+		{a={"Rowboat on the Arathi coast",0,-2005.3,-4092.3,1417,89.6,78,"e",308},area=330,b={"Thandol Span",0,-2332.7,-2797,1417,53.62,91.64,"e",330},id="portal-rowboat-thandol-span",name="Thandol Span",seconds=5},
 		{a={"Sanath Lim-yo",1,3648,-4702.7,1447,28.11,50.09,"e",nil},area=0,b={"Azshara Tower",1,3778,-4612,1447,26.33,46.25,"e",nil},id="portal-azshara-tower",name="Azshara Tower",npc="Sanath Lim-yo",seconds=5},
+		{a={"Nyrill",1,3777.1,-4619.2,1447,26.47,46.27,"e",nil},area=0,b={"Sanath Lim-yo's camp",1,3641,-4702,1447,28.1,50.3,"e",nil},id="portal-azshara-tower-down",name="Sanath Lim-yo's camp",npc="Nyrill",seconds=5},
 	},
 	-- bind location names (as GetBindLocation reports them), AreaTable area (WoW Forever client build 1.60.1.70450), innkeeper NPC, position
 	inns = {
@@ -235,7 +237,7 @@ N.RegisterTravelData({
 --   (a, b: indices into the route's stops, from 1)
 --   (ends = the a and b names, areas = their AreaTable areas; area: the tram's or the lift's, dir: which of
 --   that place's lifts; lifts: a = top, b = bottom, with c, wx, wy and the top and bottom z)
--- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end | bind = true }
+-- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end (then the height it lands on) | bind = true }
 if ns.Transit and ns.Transit.Register then
 	ns.Transit.Register({
 		routes = {
@@ -690,13 +692,13 @@ if ns.Transit and ns.Transit.Register then
 		},
 		teleports = {
 			{bind=true,cast=10,name="Astral Recall",spell=556},
-			{cast=10,name="Teleport: Stormwind",reagents={17031,1},spell=3561,to={"Stormwind",0,-9003.5,870,1453,49.09,86.99,"l",1519}},
-			{cast=10,name="Teleport: Ironforge",reagents={17031,1},spell=3562,to={"Ironforge",0,-4613.6,-915.4,1455,25.52,8.41,"e",1537}},
-			{cast=10,name="Teleport: Undercity",reagents={17031,1},spell=3563,to={"Undercity",0,1773.5,61.1,1458,84.65,16.32,"e",1497}},
-			{cast=10,name="Teleport: Darnassus",reagents={17031,1},spell=3565,to={"Darnassus",1,9664.1,2526.4,1457,38.93,81.36,"e",1657}},
-			{cast=10,name="Teleport: Thunder Bluff",reagents={17031,1},spell=3566,to={"Thunder Bluff",1,-965,283.4,1456,22.35,16.52,"e",1638}},
-			{cast=10,name="Teleport: Orgrimmar",reagents={17031,1},spell=3567,to={"Orgrimmar",1,1469.9,-4221.5,1454,38.57,85.95,"e",1637}},
-			{cast=10,name="Teleport: Moonglade",spell=18960,to={"Moonglade",1,7991.9,-2679.8,1450,56.26,32.46,"e",493}},
+			{cast=10,name="Teleport: Stormwind",reagents={17031,1},spell=3561,to={"Stormwind",0,-9003.5,870,1453,49.09,86.99,"l",1519,29.6}},
+			{cast=10,name="Teleport: Ironforge",reagents={17031,1},spell=3562,to={"Ironforge",0,-4613.6,-915.4,1455,25.52,8.41,"e",1537,501.1}},
+			{cast=10,name="Teleport: Undercity",reagents={17031,1},spell=3563,to={"Undercity",0,1773.5,61.1,1458,84.65,16.32,"e",1497,-46.3}},
+			{cast=10,name="Teleport: Darnassus",reagents={17031,1},spell=3565,to={"Darnassus",1,9664.1,2526.4,1457,38.93,81.36,"e",1657,1334.3}},
+			{cast=10,name="Teleport: Thunder Bluff",reagents={17031,1},spell=3566,to={"Thunder Bluff",1,-965,283.4,1456,22.35,16.52,"e",1638,111.2}},
+			{cast=10,name="Teleport: Orgrimmar",reagents={17031,1},spell=3567,to={"Orgrimmar",1,1469.9,-4221.5,1454,38.57,85.95,"e",1637,59}},
+			{cast=10,name="Teleport: Moonglade",spell=18960,to={"Moonglade",1,7991.9,-2679.8,1450,56.26,32.46,"e",493,512.1}},
 		},
 	})
 end

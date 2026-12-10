@@ -71,12 +71,13 @@ pub async fn check_addons(engine: Engine_<'_>) -> Result<(), String> {
 	error.map_or(Ok(()), Err)
 }
 
-/// `install`, `update`, `repair` or `uninstall` one addon.
+/// `install`, `update`, `replace` (a folder of its name that isn't it), `repair` or `uninstall` one addon.
 #[tauri::command]
 pub async fn addon_action(engine: Engine_<'_>, id: String, action: String) -> Result<String, String> {
 	let action = match action.as_str() {
 		"install" => "install",
 		"update" => "update",
+		"replace" => "replace",
 		"repair" => "repair",
 		"uninstall" => "uninstall",
 		_ => return Err(format!("Unknown action {action}.")),
@@ -343,17 +344,23 @@ pub async fn install_update(app: AppHandle, engine: Engine_<'_>) -> Result<(), S
 }
 
 /// What the frame-rate overlay shows: how the window is drawn (render.rs), and whether
-/// `POLESTAR_FRAME_METER=1` asked for the overlay from the start.
+/// `POLESTAR_FRAME_METER=1` asked for the overlay from the start. `os` is the system and
+/// processor the client was built for (`windows x86_64`), for Report a problem.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Diagnostics {
 	pub renderer: String,
 	pub frame_meter: bool,
+	pub os: String,
 }
 
 #[tauri::command]
 pub fn diagnostics() -> Diagnostics {
-	Diagnostics { renderer: crate::render::describe(), frame_meter: std::env::var_os("POLESTAR_FRAME_METER").is_some_and(|v| v != "0") }
+	Diagnostics {
+		renderer: crate::render::describe(),
+		frame_meter: std::env::var_os("POLESTAR_FRAME_METER").is_some_and(|v| v != "0"),
+		os: format!("{} {}", std::env::consts::OS, std::env::consts::ARCH),
+	}
 }
 
 /// The page has its first frame (the intro): show the window now. False when this launch

@@ -9,6 +9,8 @@ next forever/alliance/03-darkshore-return
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: kept at Auberdine (bound on the first Darkshore visit): the way back to Darkshore at the end of this
+# loop goes by Hearthstone instead of the gryphon and the boat. Thelsamar, Lakeshire and Sentinel Hill are not bound.
 # Hand-cut 2026-11-07 (Alliance 12-20 zone order): an Eastern Kingdoms loop between Darkshore's
 # northern loops (03-darkshore, to about 18) and its southern ones (03-darkshore-return, from
 # about 20), where Loch Modan's and Redridge's 15-20 quests still give full XP. Before, the
@@ -208,6 +210,7 @@ step Mountaineer Ylva
 # have no way into it, so this goto is its door on the south-east side, where players' recordings
 # walk in, not his spot (#1506).
 step The tunnel post
+  keep door the walking maps have no way into Algaz Station's bunker: its south-east door first (#1506)
   tip West to the dwarven post at the tunnel to Dun Morogh.
   goto 23.5,75.6 "Algaz Station"
 
@@ -537,7 +540,7 @@ step Lakeshire
 step Fly to Stormwind
   when !zone "Darkshore"
   zone Redridge Mountains
-  tip Back to Auberdine for Darkshore's southern loops: the gryphon to Stormwind, then the boat from the harbour. Hearthstone ready (bound in Auberdine since the first Darkshore visit)? Use it instead: these steps drop once you are in Darkshore.
+  tip Back to Auberdine for Darkshore's southern loops: the gryphon to Stormwind, then the boat from the harbour. The hearthstone is bound in Auberdine since the first Darkshore visit, and these steps drop once you are in Darkshore.
   goto 25.5,59.4 "Lakeshire flight master" live
   fly "Stormwind"
 

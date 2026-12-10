@@ -53,10 +53,35 @@ ns.UI.GuideFrame.Part(function(GF)
 		if frame:GetParent() ~= home then frame:SetParent(home) end
 		return false
 	end
+	GF.Claimed = claimed
+
+	-- A note's caution lines, by the word that opens them in each language the guides are translated into
+	-- (the English "Careful:"; the guide translations' own words, which aren't always the interface's).
+	local CAUTION = { Careful = true, Vorsicht = true, Cuidado = true, Attention = true, Prudence = true,
+		["Осторожно"] = true, ["주의"] = true, ["注意"] = true, ["小心"] = true }
+	local function caution(line)
+		local ascii, wide = line:match("^%s*(.-)%s*:"), line:match("^%s*(.-)：")
+		return (ascii ~= nil and CAUTION[ascii] == true) or (wide ~= nil and CAUTION[wide] == true)
+	end
+	-- A folded tip: the note's first line and every caution line after it (a safety line is never folded
+	-- away), each on a line of its own -> the text, how many lines.
+	local fold = {}
+	local function foldNote(note)
+		local n = 0
+		for line in (note .. "\n"):gmatch("([^\n]*)\n") do
+			if n == 0 or caution(line) then
+				n = n + 1
+				fold[n] = line
+			end
+		end
+		for i = #fold, n + 1, -1 do fold[i] = nil end
+		return table.concat(fold, "\n"), n
+	end
 
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
+	local TIP_IN = 16
 	local function layoutCard(width)
 		local tipOpen = GF.TipOpen()
 		local y = 0
@@ -87,6 +112,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = y + oh
 			end
 		end
+		-- The regions that head the card (GF.REGIONS_TOP: a profession guide's skill line), over the steps before,
+		-- the room over them a look's own (GF.Space "headTop", none by Polestar's own).
+		local headTop = GF.Space("headTop", 0)
+		local headY = GF.LayoutRegions(width, y + headTop, true)
+		if headY > y + headTop then y = headY end
 		-- A profession guide's skill-range heading over the step (fillCard).
 		local sec = card.Section
 		if sec:IsShown() then
@@ -121,6 +151,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			y = y + n * rowH
 		end
+		-- The guide kind's regions (UI/GuideFrameRegions.lua) where the header sits.
+		y = GF.LayoutRegions(width, y)
 		if person:IsShown() then
 			local nameW = cw - ICON - 10
 			person.Name:SetWidth(nameW)
@@ -139,7 +171,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				person.Why:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
 				h = h + 3 + person.Why:GetStringHeight()
 			end
-			h = floor(h + GF.Gap("titleSpace", 8) + 0.5)
+			h = floor(h + GF.Gap("titleSpace", Theme.Metric("guideTitleSpace", 8)) + 0.5)
 			-- A skin may lay the step's header out its own way (Skin API 2,
 			-- hooks.guidePerson(person, width, height)): its answer is the height.
 			local ran, skinH = GF.HookValue("guidePerson", person, cw, h)
@@ -175,12 +207,28 @@ ns.UI.GuideFrame.Part(function(GF)
 			f:SetPoint("TOPRIGHT", prev, edge .. "RIGHT", 0, 0)
 			prev = f
 		end
-		local tip = card.Tip
+		local tip, below = card.Tip, goals
 		if tip:IsShown() then
-			tip.Text:SetWidth(cw - 18)
-			tip.Text:SetWordWrap(tipOpen)
-			tip.psOpen = tipOpen
-			local th = tipOpen and tip.Text:GetStringHeight() or min(tip.Text:GetStringHeight(), tip.Text:GetLineHeight())
+			-- A profession guide's tip is always open (UI/GuideFrame.lua).
+			local open = tipOpen or tip.psLine and true or false
+			-- A profession guide's tip is part of the step's task: in by the areas' indent (TIP_IN), under the title row.
+			local tipIn = tip.psLine and TIP_IN or 0
+			tip.Text:SetWidth(cw - 18 - tipIn)
+			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
+			-- room they take: a line break used to draw lines past the one line the tip made room for, over
+			-- the rows under it ("Next step"). Opened, all of it.
+			local note = tip.psNote
+			local lines = 1
+			if note then
+				local text
+				if open then text = note else text, lines = foldNote(note) end
+				tip.Text:SetText(text)
+			end
+			tip.Text:SetWordWrap(open)
+			tip.psOpen = open
+			local lh = tip.Text:GetLineHeight()
+			local th = open and tip.Text:GetStringHeight()
+				or min(tip.Text:GetStringHeight(), lines * lh + (lines - 1) * (tip.Text.GetSpacing and tip.Text:GetSpacing() or 0))
 			-- Its room above and below the text, and its gap under the goals
 			-- (GF.Space "tipPad", "tipGap").
 			local pad, gap = GF.Space("tipPad", 6), GF.Space("tipGap", 2)
@@ -190,10 +238,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			local h = floor(pad + th + pad + 0.5)
 			-- The step's picture, under the opened tip: as wide as the text
 			-- column, its aspect kept, no taller than PICTURE_MAX_H.
-			local pic = tipOpen and tip.psImage or nil
+			local pic = open and tip.psImage or nil
 			if pic then
 				local aspect = (pic.w and pic.h) and pic.w / pic.h or PICTURE_ASPECT
-				local iw = max(1, width - TEXT_X - PAD)
+				local iw = max(1, width - TEXT_X - PAD - tipIn)
 				local ih = iw / aspect
 				if ih > PICTURE_MAX_H then ih, iw = PICTURE_MAX_H, PICTURE_MAX_H * aspect end
 				iw, ih = floor(iw + 0.5), floor(ih + 0.5)
@@ -208,11 +256,14 @@ ns.UI.GuideFrame.Part(function(GF)
 			tip:SetHeight(h)
 			if not claimed("tip", tip, width, h) then
 				tip:ClearAllPoints()
-				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", 0, -gap)
+				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", tipIn, -gap)
 				tip:SetPoint("TOPRIGHT", goals, "BOTTOMRIGHT", 0, -gap)
 				y = y + gap + h
+				below = tip
 			end
 		end
+		-- The guide kind's regions after the step's own rows (GF.REGIONS' "step").
+		y = GF.LayoutRegionsAfter(width, y, below)
 		return y + 6
 	end
 
@@ -278,6 +329,27 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 	end
 
+	-- A link of the empty page, centred at y: one line hugging its text, or
+	-- wrapped to cw when its text is wider (#4835: "1 quest in your log
+	-- carries on to a later guide" in a narrow window). -> its height
+	local function placeLink(link, y, cw)
+		local l = link.Label
+		l:SetWidth(0)
+		local w = l:GetStringWidth()
+		local wraps = w > cw
+		l:SetWordWrap(wraps)
+		if wraps then
+			l:SetWidth(cw)
+			l:SetJustifyH("CENTER")
+			link:SetSize(cw, max(20, math.ceil(l:GetStringHeight())))
+		else
+			link:SetSize(floor(w + 0.5), 20)
+		end
+		link:ClearAllPoints()
+		link:SetPoint("TOP", empty, "TOP", 0, y)
+		return link:GetHeight()
+	end
+
 	local function layoutEmpty(width)
 		local cw = width - PAD * 4
 		local y = -26
@@ -292,22 +364,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		empty.Text:ClearAllPoints()
 		empty.Text:SetPoint("TOP", empty, "TOP", 0, y)
 		y = y - empty.Text:GetStringHeight() - 18
-		-- A finished guide's quest lines (GF.EndQuestLines), 20px each, under the text.
-		local lines = empty.Carried:IsShown() or empty.Stray:IsShown()
-		if lines then
-			y = y + 10
-			if empty.Carried:IsShown() then
-				empty.Carried:ClearAllPoints()
-				empty.Carried:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - 20 - 2
-			end
-			if empty.Stray:IsShown() then
-				empty.Stray:ClearAllPoints()
-				empty.Stray:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - 20 - 2
-			end
-			y = y - 10
-		end
+		-- The next guide's card (GF.PlayNext), then the quests carried on as
+		-- rows the card's width.
 		local pn = GF.PlayNext
 		if pn then
 			local h = pn.Layout(width - PAD * 2)
@@ -315,7 +373,14 @@ ns.UI.GuideFrame.Part(function(GF)
 				local c = pn.card()
 				c:ClearAllPoints()
 				c:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - h - 12
+				y = y - h - 16
+			end
+			local ch = pn.LayoutCarried(width - PAD * 2 - 4)
+			if ch > 0 then
+				local rows = pn.carried()
+				rows:ClearAllPoints()
+				rows:SetPoint("TOP", empty, "TOP", 0, y)
+				y = y - ch - 14
 			end
 		end
 		if empty.Primary:IsShown() then
@@ -328,25 +393,16 @@ ns.UI.GuideFrame.Part(function(GF)
 			empty.Secondary:SetPoint("TOP", empty, "TOP", 0, y)
 			y = y - empty.Secondary:GetHeight()
 		end
+		-- The quiet links, 20px each (more when one wraps): the skips, the
+		-- quests no guide of the route uses, the guide menu.
 		local skips = pn and pn.skips()
-		if skips and skips:IsShown() then
-			skips:ClearAllPoints()
-			skips:SetPoint("TOP", empty, "TOP", 0, y)
-			y = y - 20
-		end
+		if skips and skips:IsShown() then y = y - placeLink(skips, y, cw) end
+		if empty.Stray:IsShown() then y = y - placeLink(empty.Stray, y, cw) end
 		local other = pn and pn.other()
-		if other and other:IsShown() then
-			other:ClearAllPoints()
-			other:SetPoint("TOP", empty, "TOP", 0, y)
-			y = y - 20
-		end
+		if other and other:IsShown() then y = y - placeLink(other, y, cw) end
 		-- "Or follow your own quests: Free mode" (Lookup/Free.lua), last.
 		local free = rawget(empty, "FreeLink")
-		if free and free:IsShown() then
-			empty.FreeLink:ClearAllPoints()
-			empty.FreeLink:SetPoint("TOP", empty, "TOP", 0, y - 10)
-			y = y - 10 - 20
-		end
+		if free and free:IsShown() then y = y - 10 - placeLink(free, y - 10, cw) end
 		y = y - 24
 		empty:SetHeight(-y)
 		return -y
@@ -420,6 +476,14 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- copy (the settings preview) shows a sample route (JP.Sample) while
 	-- nav.journeySteps is on. A skin may place it itself (guidePlace
 	-- "journey"). Returns the new y.
+	-- The Journey's frame joins the window's parts once it is built (Theme.GuideParts().journey, nil before): a
+	-- layout restyles it from there, shown or not.
+	local function journeyPart(f)
+		if not GF.parts or GF.parts.journey == f then return end
+		GF.parts.journey = f
+		local skinParts = GF.SkinParts and GF.SkinParts()
+		if skinParts then skinParts.journey = f end
+	end
 	local function stackJourney(y, width)
 		local JP = UI.JourneyPanel
 		if not GF.live then
@@ -427,6 +491,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not GF.journeySample then GF.journeySample = JP.Sample(body) or false end
 			local s = GF.journeySample
 			if not s then return y end
+			journeyPart(s.frame)
 			if ns.Get("nav.journeySteps") and GF.Shows("journey", not compact()) then
 				s.frame:Show()
 				return place("journey", s.frame, y, s.Layout(width), width)
@@ -436,6 +501,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local jf = JP and JP.frame
 		if not jf then return y end
+		journeyPart(jf)
 		if jf.psHas and GF.Shows("journey", not compact()) then
 			jf:Show()
 			return place("journey", jf, y, JP.Layout(width), width)
@@ -444,8 +510,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		return y
 	end
 
-	local function placeBars(showFoot)
+	-- dock: the strip kept free under everything for the docked action
+	-- buttons (QoL/Buttons.lua, Buttons.DockHeight), 0 without them.
+	local function placeBars(showFoot, dock)
+		dock = dock or 0
 		local flip = barsBottom()
+		-- The body's area (GF.bodyView) takes the place between the bars; the body
+		-- itself is its scroll child.
+		local body = GF.bodyView
 		strip:ClearAllPoints()
 		nav:ClearAllPoints()
 		body:ClearAllPoints()
@@ -459,8 +531,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		nav.Rule:SetPoint(edge .. "LEFT", nav, edge .. "LEFT", 0, 0)
 		nav.Rule:SetPoint(edge .. "RIGHT", nav, edge .. "RIGHT", 0, 0)
 		if flip then
-			strip:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 0, 0)
-			strip:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", 0, 0)
+			strip:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 0, dock)
+			strip:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", 0, dock)
 			nav:SetPoint("BOTTOMLEFT", strip, "TOPLEFT", 0, 0)
 			nav:SetPoint("BOTTOMRIGHT", strip, "TOPRIGHT", 0, 0)
 			foot:SetPoint("BOTTOMLEFT", nav, "TOPLEFT", 0, 0)
@@ -473,15 +545,15 @@ ns.UI.GuideFrame.Part(function(GF)
 				body:SetPoint("TOPLEFT", F, "TOPLEFT", 0, 0)
 				body:SetPoint("TOPRIGHT", F, "TOPRIGHT", 0, 0)
 			end
-			band:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 1, 1)
-			band:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", -1, 1)
+			band:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 1, 1 + dock)
+			band:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", -1, 1 + dock)
 		else
 			strip:SetPoint("TOPLEFT", F, "TOPLEFT", 0, 0)
 			strip:SetPoint("TOPRIGHT", F, "TOPRIGHT", 0, 0)
 			nav:SetPoint("TOPLEFT", strip, "BOTTOMLEFT", 0, 0)
 			nav:SetPoint("TOPRIGHT", strip, "BOTTOMRIGHT", 0, 0)
-			foot:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 0, 0)
-			foot:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", 0, 0)
+			foot:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 0, dock)
+			foot:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", 0, dock)
 			if fit.follow and ns.Get("ui.growUp") then
 				-- The goals sit on the bar at the pinned bottom edge, the free room above them.
 				body:SetPoint("BOTTOMLEFT", foot, "TOPLEFT", 0, 0)
@@ -550,13 +622,23 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- top-right one, clear of the header's menu button. Under Follows the step
 	-- it sets the width alone and keeps the corner, Grow upward or not: over
 	-- the top it was where no one looks for it, and the corner moved the window.
+	-- The live window moved, changed size, showed or hid: docked action
+	-- buttons follow (QoL/Buttons.lua). Said only while the dock is on or the
+	-- set still lies in the row: a message is a new moment (ns.Fire), which
+	-- starts the per-moment memos over, and with the buttons floating nobody
+	-- listens.
+	function GF.DockFollow()
+		local Q = GF.live and ns.QoL
+		if Q and Q.On and (Q.On("buttonDock") or (Q.Buttons and Q.Buttons.Docked and Q.Buttons.Docked())) then ns.Fire("GUIDE_WINDOW_PLACED") end
+	end
+
 	function GF.PlaceGrip()
 		local grip = GF.grip
 		if not grip then return end
 		local mode = ns.Get("ui.heightMode")
 		local up = ns.Get("ui.growUp") and (mode == "fixed" or mode == "auto")
 		grip:ClearAllPoints()
-		grip:SetPoint("BOTTOMRIGHT", F, up and "TOPRIGHT" or "BOTTOMRIGHT", -1, 1)
+		grip:SetPoint("BOTTOMRIGHT", F, up and "TOPRIGHT" or "BOTTOMRIGHT", -1, 1 + (up and 0 or F.psDock or 0))
 		grip.Icon:SetTexCoord(0, 1, up and 1 or 0, up and 0 or 1)
 	end
 
@@ -578,7 +660,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		limitLine:SetShown(on)
 		if not on then return end
-		-- What the window can reach: with the class quest card up, the cap less the card's room (as GF.Layout).
+		-- What the window can reach: with the heads-up card up, the cap less the card's room (as GF.Layout).
 		local toast = UI.ClassToast
 		local cap = capHeight() - (toast and toast.Reserved and toast.Reserved() or 0)
 		local up = ns.Get("ui.growUp")
@@ -609,16 +691,65 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The guide's title sits in the navigator only when no tab names it.
 		local steps = nav.Steps:IsShown()
 
-		local skipW = nav.Skip:IsShown() and nav.Skip:GetWidth() + 4 or 0
-		local reportW = nav.Report:IsShown() and nav.Report:GetWidth() or 0
-		local nearbyW = nav.Nearby:IsShown() and nav.Nearby:GetWidth() or 0
-		local lookupW = nav.Lookup:GetWidth()
-		local titleW = width - PAD - (steps and nav.Steps:GetWidth() + 12 or 0) - 24 - 8 - 8 - (nav.Close:IsShown() and 18 or 0) - skipW - reportW - nearbyW - lookupW
+		-- Skip shows its label while the row has room for it; where a long label (a language's own) would run
+		-- into the step count, only its glyph stays (its tooltip names it).
+		local skipShown = nav.Skip:IsShown()
+		-- Every header button shown (nav.psButtons) takes its room; Skip is measured on its own below.
+		local buttonsW = 0
+		for _, b in ipairs(nav.psButtons) do
+			if b:IsShown() then buttonsW = buttonsW + b:GetWidth() end
+		end
+		local function titleRoom(skipW)
+			return width - PAD - (steps and nav.Steps:GetWidth() + 12 or 0) - 24 - 8 - 8 - (nav.Close:IsShown() and 18 or 0) - skipW - buttonsW
+		end
+		local skip = nav.Skip
+		-- Its width with the label: the look's own, or what the label asks once it has been taken off.
+		local labelW = skip.psGlyphOnly and floor(7 + 11 + 5 + skip.Label:GetStringWidth() + 8 + 0.5) or skip:GetWidth()
+		if skipShown and titleRoom(labelW + 4) < 0 then
+			skip.psGlyphOnly = true
+			skip.Label:Hide()
+			skip:SetWidth(7 + 11 + 7)
+		elseif skip.psGlyphOnly then
+			skip.psGlyphOnly = nil
+			skip.Label:Show()
+			skip:SetWidth(labelW)
+		end
+		local skipW = skipShown and skip:GetWidth() + 4 or 0
+		local titleW = titleRoom(skipW)
 		-- At the minimum width the controls take the row; the title must not sit
 		-- behind Skip (notably in compact mode with one guide, where no strip shows).
 		-- A layout that sets the row out itself (nav.psFitTitle) sizes and hides the title.
 		nav.Title:SetShown((not showStrip or not steps) and GF.On("guideTitle") and nav.Title:GetText() ~= nil and nav.Title:GetText() ~= "" and (nav.psFitTitle or titleW >= 40))
+		-- Unskip all (the step browser open, a step skipped): left of the icons, in
+		-- the room the title leaves; never at the title's cost.
+		local all = nav.UnskipAll
+		if all then
+			local E = ns.Engine
+			local SL = UI.StepList
+			local want = SL and SL.On() and state == "steps" and E and E.SkippedSteps and #E.SkippedSteps() > 0 or false
+			-- The glyph and its label, or the glyph alone where the row is tight (its tooltip names it).
+			local fullW, bareW = floor(4 + 11 + 4 + all.Label:GetStringWidth() + 6 + 0.5), 4 + 11 + 6
+			-- Left of what GF.AnchorHeader leaves leftmost: Skip, else the last header button shown.
+			local leftOf = nav.Skip:IsShown() and nav.Skip or nav.Menu
+			if leftOf == nav.Menu then
+				for _, b in ipairs(nav.psButtons) do if b:IsShown() then leftOf = b end end
+			end
+			local titleNeed = nav.Title:IsShown() and min(nav.Title:GetStringWidth(), titleW) or 0
+			local room = titleW - 8 - titleNeed
+			local allW = (nav.psFitTitle or room >= fullW) and fullW or bareW
+			if want and not nav.psFitTitle and room < allW then want = false end
+			all.Label:SetShown(allW == fullW)
+			all:SetShown(want)
+			if want then
+				all:SetWidth(allW)
+				all:ClearAllPoints()
+				all:SetPoint("RIGHT", leftOf, "LEFT", -2, 0)
+				titleW = titleW - allW - 8
+			end
+		end
 		if not nav.psFitTitle then nav.Title:SetWidth(max(40, titleW)) end
+		-- The body is its area's scroll child: it takes the window's width itself.
+		body:SetWidth(width)
 		card:SetWidth(width)
 
 		local y = 0
@@ -636,10 +767,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		local content = 0
 		-- The step browser (UI/StepList.lua) in place of the card and what
 		-- follows it: the live window's alone.
+		-- The docked action buttons' strip under everything (QoL/Buttons.lua):
+		-- the live window's alone.
+		local QB = GF.live and ns.QoL and ns.QoL.Buttons
+		local dock = QB and QB.DockHeight and floor(QB.DockHeight(F) + 0.5) or 0
+		F.psDock = dock
 		local list = GF.live and UI.StepList and UI.StepList.Place(body, state == "steps" or state == "complete" or state == "skippedout")
 		if list then
 			for _, f in ipairs({ card, after, along, GF.here, upnext, empty, UI.JourneyPanel and UI.JourneyPanel.frame }) do f:Hide() end
-			local outer = (showStrip and SH or 0) + NAV_H + PROG_H
+			local outer = (showStrip and SH or 0) + NAV_H + PROG_H + dock
 			local kept = UI.StepList.height or F:GetHeight()
 			local limit = max(outer + GF.MIN_BODY_H, roomAbove() or math.huge)
 			if isCompact then
@@ -676,7 +812,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			y = stack(empty, y, layoutEmpty(width))
 			y = stackJourney(y, width)
 		end
-		if GF.party.psText and not isCompact and state == "steps" and not list then
+		-- Compact mode keeps it while the group holds the step, so a step
+		-- that waits says why and offers "Go on without them"; with
+		-- ui.compactParty, always.
+		if GF.party.psText and (not isCompact or GF.party.psHolding or ns.Get("ui.compactParty")) and state == "steps" and not list then
 			GF.party:Show()
 			y = place("party", GF.party, y, GF.party:GetHeight(), width)
 		else
@@ -697,34 +836,40 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- down; its answer is the height they take.
 		local ran, extra = GF.HookValue("guideLayout", GF.SkinParts(), width, y)
 		if ran and type(extra) == "number" and extra > 0 then y = y + extra end
+		-- The class quest card under the window steps past what the layout hung there (F.psBelow).
+		if UI.ClassToast and UI.ClassToast.FollowBelow then UI.ClassToast.FollowBelow() end
 		local showFoot = (state == "steps" or state == "complete" or state == "skippedout") and GF.On("progress")
 			and GF.Shows("progressFoot", true)
 		foot:SetShown(showFoot)
 		local stripH = showStrip and SH or 0
-		fit.outer = stripH + NAV_H + (showFoot and PROG_H or 0)
+		fit.outer = stripH + NAV_H + (showFoot and PROG_H or 0) + dock
 		fit.limit = roomAbove()
 		-- ui.heightMode (the live window): "fixed" keeps the window at
 		-- its height; with the progress bar under the last goal (ui.footAt) the
 		-- free room goes past the bar (fit.follow).
 		fit.fixedH = GF.live and ns.Get("ui.heightMode") == "fixed" or false
 		fit.follow = showFoot and fit.fixedH and ns.Get("ui.footAt") ~= "edge" or false
+		-- The cap holds the whole window (#3007): the heads-up card (UI/ClassToast.lua)
+		-- counts against it while it shows, and so does what a layout hangs under the
+		-- window (GF.Below: Atlas's joined Journey). The step browser sizes itself.
+		local toast = UI.ClassToast
+		local cap = capHeight() - (toast and toast.Reserved and toast.Reserved() or 0) - GF.Below()
+		fit.capH = not list and cap or nil
 		if fit.from then
-			-- Past the cap (or the top of the screen with Grow upward), the goals
-			-- area gives up the difference and scrolls.
 			fit.h = y - fit.from
 			fit.from = nil
-			-- A skin may keep the goals area whole, the window as tall as it
-			-- takes (GF.Shows "goalScroll" false).
-			if GF.Shows("goalScroll", true) then
-				-- The class quest card (UI/ClassToast.lua) counts against the cap
-				-- while it shows: window and card together stay within ui.maxHeight.
-				local toast = UI.ClassToast
-				local toastRoom = toast and toast.Reserved and toast.Reserved() or 0
-				local cap = capHeight() - toastRoom
+			-- Past the cap (or the top of the screen with Grow upward), the goals
+			-- area gives up the difference and scrolls while it keeps CARD.minView;
+			-- when the parts around it leave it less, it shows whole and the whole
+			-- body scrolls instead (sizeWindow): one scroll, never one in another.
+			-- A skin may keep the goals area whole (GF.Shows "goalScroll" false):
+			-- the body scrolls past the cap then too.
+			local room = min(cap, fit.limit or math.huge) - (fit.outer + y - content)
+			if GF.Shows("goalScroll", true) and room >= min(CARD.minView, content) then
 				-- Whole items under the cap alone (fitGoals): at the top of the
 				-- screen the window ends exactly on it (#666).
 				fit.snap = cap <= (fit.limit or math.huge)
-				fit.room = min(cap, fit.limit or math.huge) - (fit.outer + y - content)
+				fit.room = room
 			else
 				fit.room = math.huge
 			end
@@ -732,7 +877,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			sizeWindow(y)
 		end
-		placeBars(showFoot)
+		placeBars(showFoot, dock)
 		GF.PlaceGrip()
 		band:SetHeight(stripH + NAV_H)
 		local x0, x1, y0, y1 = Theme.BandCoords(width - 2, stripH + NAV_H, 30)
@@ -742,6 +887,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		GF.PaintProgress(false)
 		if GF.live and UI.NameTargets then UI.NameTargets.Refresh() end
 		GF.PaintShades()
+		-- The heads-up card onto the skin's edge, should it have changed (ClassToast.Refit).
+		if GF.live and UI.ClassToast and UI.ClassToast.Refit then UI.ClassToast.Refit() end
+		-- Docked action buttons follow the window's new size (QoL/Buttons.lua).
+		GF.DockFollow()
 	end
 
 	-- Where the window's parts sit, for a host that shows only some of it (the
@@ -758,7 +907,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local height = F:GetHeight()
 		local barsH = (strip:IsShown() and strip:GetHeight() or 0) + nav:GetHeight()
 		local flip = barsBottom()
-		local bodyTop = flip and 0 or barsH
+		-- The body scrolled past the cap (#3007) moves every part in it up.
+		local bodyTop = (flip and 0 or barsH) - (GF.bodyView:GetVerticalScroll() or 0)
 		local function add(name, frame, top, h)
 			if not frame or frame:IsShown() then out[#out + 1] = { name, frame, top, top + h } end
 		end
@@ -777,6 +927,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				return cardTop - (y or 0)
 			end
 			if person:IsShown() then add("person", person, inCard(person), person:GetHeight()) end
+			for _, r in ipairs(GF.PlacedRegions()) do add(r[1], r[2], inCard(r[2]), r[2]:GetHeight()) end
 			local goalsTop, scroll = inCard(goals), goals:GetVerticalScroll() or 0
 			for _, f in ipairs(GF.CardItems()) do
 				local y = GF.ItemTop(f)

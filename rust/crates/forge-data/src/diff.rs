@@ -24,7 +24,7 @@
 //!   places, all of them in a capital: no more than [`SMALL_SET`] places, and no point farther than
 //!   [`MOVE_YD`] from where it stood, unless a correction record names it;
 //! - `spawn-jump`: no NPC goes from at most [`JUMP_FROM`] points to more than [`JUMP_TO`] unless it is a
-//!   known roamer ([`KNOWN_ROAMERS`]);
+//!   known roamer ([`KNOWN_ROAMERS`]) or a correction record names it (its points from players' recordings);
 //! - `ender-moved`: no quest's hand-in moves more than [`MOVE_YD`] (a point of its new enders farther than
 //!   that from every point of its old ones) unless a correction record names the quest or the ender.
 
@@ -414,8 +414,8 @@ pub fn diff(old: &Side, new: &Side, corr: &Corrections) -> Report {
 				}
 			}
 		}
-		if on <= JUMP_FROM && nn > JUMP_TO && !roamers.contains(id) {
-			rep.violations.push(Violation { rule: "spawn-jump", kind: "npc", id: id.clone(), name: name.clone(), detail: format!("{on} -> {nn} points, not a known roamer") });
+		if on <= JUMP_FROM && nn > JUMP_TO && !roamers.contains(id) && !corrected {
+			rep.violations.push(Violation { rule: "spawn-jump", kind: "npc", id: id.clone(), name: name.clone(), detail: format!("{on} -> {nn} points, not a known roamer and no correction record") });
 		}
 		if !row.changes.is_empty() {
 			rep.npcs.push(row);
@@ -653,5 +653,16 @@ mod tests {
 		// A few yards over (the same place, the same count): no change to list.
 		let same = side(json!({ "4949": { "id": 4949, "name": "Thrall", "faction": "H", "rank": 3, "spawns": { "1454": { "f": "e", "pts": [[31.9, 37.9]] } } } }), json!({}), None);
 		assert_eq!(verdict(&diff(&old, &same, &Corrections::default())), "data diff: PASS, 0 violations; 0 NPCs, 0 objects, 0 quests changed");
+	}
+
+	/// #4696: the Deadwood Den Guardians' 51 points come from a correction record (players' recorded kills
+	/// all through the den); the jump from 1 point passes with that record and fails without one.
+	#[test]
+	fn a_correction_record_lets_a_spawn_jump_through_4696() {
+		let old = side(json!({ "252063": { "id": 252063, "name": "Deadwood Den Guardian", "spawns": { "1454": { "f": "e", "pts": [[40.0, 40.0]] } } } }), json!({}), None);
+		let new = side(json!({ "252063": { "id": 252063, "name": "Deadwood Den Guardian", "spawns": { "1454": { "f": "e", "pts": pts(30) } } } }), json!({}), None);
+		let rules = |c: &Corrections| diff(&old, &new, c).violations.iter().map(|v| v.rule).collect::<Vec<_>>();
+		assert_eq!(rules(&Corrections::default()), vec!["spawn-jump"]);
+		assert!(rules(&Corrections { npcs: ["252063".to_string()].into(), ..Default::default() }).is_empty());
 	}
 }

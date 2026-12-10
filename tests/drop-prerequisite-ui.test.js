@@ -64,6 +64,19 @@ for _, v in ipairs(Polestar.UI.DungeonsSection.blocks) do
   if v:IsShown() and v.psQuest == ${target} then b = v; break end
 end
 assert(b, 'quest card missing')
+local rowPin = b.RowPin
+local rowEnabled = rowPin:IsEnabled()
+local rowTarget = rowPin.psPoint
+rowPin:Click()
+local rowClicks = #pins
+for i = #pins, 1, -1 do pins[i] = nil end
+b.Header:Click()
+assert(rowEnabled == b.StartPin:IsEnabled())
+assert(rowClicks == (rowEnabled and 1 or 0))
+if rowEnabled then
+  local target = b.StartPin.psPoint
+  assert(rowTarget.map == target.map and rowTarget.x == target.x and rowTarget.y == target.y)
+end
 b.StartPin:Click()
 b.StartLink:Click()
 emit({ enabled = b.StartPin:IsEnabled(), linkEnabled = b.StartLink:IsEnabled(),

@@ -358,6 +358,44 @@ emit({ other, E.GetStepView(1).goals[1].status, E.GetStepView(1).goals[2].status
 	}
 }
 
+// #4568 (Yeeshak, 0.4.3.1, Winterspring & Felwood): Corrupted Sabers' step is `use 12565 quest 4506.1` (Winna's Kitten
+// Carrier, at the Jadefire moonwell) then `complete 4506` placed beside Winna Hazzard at Bloodvenom Post. The quest's
+// one objective ticks only when the Corrupted Saber is clicked beside Winna, so the use stayed open after the carrier
+// was used and the arrow stayed at the moonwell until the player ticked it by hand. The player's cast of the item now
+// ticks the use; another unit's cast does not, and without a placed `complete` after it the use still waits for its
+// objective.
+#[test]
+fn a_use_whose_objective_ticks_at_the_placed_complete_after_it_is_done_by_its_cast_4568() {
+	for (placed, expected) in [(true, "done"), (false, "active")] {
+		let at = if placed { ", map = 1429, x = 60, y = 60" } else { "" };
+		let guides = format!(
+			r#"
+Polestar.RegisterGuide({{ id = "test/kitten", pack = "test", title = "Kitten", zone = 1429, steps = {{
+	{{ goals = {{
+		{{ t = "use", item = 12565, itemName = "Winna's Kitten Carrier", quest = 4506, oi = 1, map = 1429, x = 30, y = 30 }},
+		{{ t = "complete", quest = 4506, title = "Corrupted Sabers"{at} }},
+	}} }},
+}} }})
+"#
+		);
+		let out = run1(Run {
+			guides: &guides,
+			before: r#"C_Item.GetItemSpell = function(id) if id == 12565 then return "Release Winna's Kitten", 16031 end end"#,
+			script: r#"
+local w = stub.world
+w.onQuest(4506, { { type = "event", required = 1 } })
+E.SetGuide("test/kitten"); flush()
+stub.fire("UNIT_SPELLCAST_SUCCEEDED", "party1", "cast", 16031); flush()
+local other = E.GetStepView(1).goals[1].status
+w.cast(16031); flush()
+emit({ other, E.GetStepView(1).goals[1].status, E.GetStepView(1).goals[2].status })
+"#,
+			..Default::default()
+		});
+		assert_eq!(out, json!(["active", expected, "active"]), "complete placed: {placed}");
+	}
+}
+
 // #2666 (Malifax, 0.4.0, Thousand Needles & Desolace): Kodo Roundup's step is `use 13892` (the Kodo Kombobulator, at the
 // Kodo Graveyard) then `talk 4700 quest 5561.1` (the tamed kodo, at Smeed's camp), five times. The use has no quest,
 // so it read done only once the talk was, at 5/5: the arrow stayed at the graveyard for every walk back. Now the use
@@ -562,6 +600,51 @@ Polestar.RegisterGuide({ id = "test/trial", pack = "test", title = "Trial", zone
 		..Default::default()
 	});
 	assert_eq!(doing, json!({ "before": { "index": 2, "collect": "active" }, "looted": "done" }), "on the trial: the bags count");
+}
+
+// #4356 (Wyn, 0.4.3.1, Mulgore): Thunderhorn Water Well gathers Tender Strider Meat (untied collect) and the next step
+// in Bloodhoof Village feeds it to Kyle (`use 287505 quest 99411.1`). A character who had already fed Kyle and handed
+// the quest in was still asked to farm the meat. `Own.usedLaterDone` scans later applying steps too.
+#[test]
+fn an_untied_collect_whose_item_is_used_on_a_later_step_is_done_once_that_use_is_4356() {
+	const KYLE: &str = r#"
+Polestar.RegisterGuide({ id = "test/kyle", pack = "test", title = "Mulgore", zone = 1412, steps = {
+	{ title = "Thunderhorn Water Well", goals = {
+		{ t = "collect", item = 287505, itemName = "Tender Strider Meat", count = 1, map = 1412, x = 45.3, y = 48.4 },
+	} },
+	{ title = "Bloodhoof Village", goals = {
+		{ t = "use", item = 287505, itemName = "Tender Strider Meat", quest = 99411, oi = 1, map = 1412, x = 47.8, y = 63.1 },
+		{ t = "turnin", quest = 99411, title = "Kyle's Gone Missing!", npc = 23618, map = 1412, x = 48.3, y = 53.1 },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#;
+	let turned_in = run1(Run {
+		guides: KYLE,
+		before: "w.complete({ 99411 })",
+		script: r#"E.SetGuide("test/kyle"); flush(); emit({ index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status })"#,
+		..Default::default()
+	});
+	assert_eq!(turned_in, json!({ "index": 3, "collect": "done" }), "quest handed in before: collect does not hold step 1");
+	let fed = run1(Run {
+		guides: KYLE,
+		before: "w.onQuest(99411, { 1 }); w.progress(99411, 1, 1)",
+		script: r#"E.SetGuide("test/kyle"); flush(); emit({ index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status })"#,
+		..Default::default()
+	});
+	assert_eq!(fed, json!({ "index": 2, "collect": "done" }), "Kyle already fed: skips step 1 to turnin");
+	let doing = run1(Run {
+		guides: KYLE,
+		before: "w.onQuest(99411, { 1 })",
+		script: r#"
+			E.SetGuide("test/kyle"); flush()
+			local before = { index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status }
+			stub.world.addItem(287505, 1); flush()
+			emit({ before = before, after = { index = E.GetStepIndex(), collect = E.GetStepView(1).goals[1].status } })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(doing, json!({ "before": { "index": 1, "collect": "active" }, "after": { "index": 2, "collect": "done" } }), "on the quest: bags count");
 }
 
 // #2633 (Redrett, 0.4.0, Riverglades): Fetch 'n' Fletch's step collects a Wood Bundle (no quest) and uses it to
@@ -1279,6 +1362,81 @@ fn a_quest_started_by_a_dropped_item_is_one_line_the_collect_stands_for_it_then_
 	assert_eq!(out["taken"]["cFolded"], true);
 }
 
+// #5194 (Shen'dralas, Partially Digested Collar): a step that waits for the item (`when has`) holds only the
+// accept, with no giver and no place: the row said "Accept" and nothing told the player to open the item. With no
+// collect of its item before it, the accept carries the starter line itself: in the bags, right-click it.
+#[test]
+fn an_item_started_accept_with_no_collect_before_it_says_the_item_is_in_the_bags_5194() {
+	let guides = r#"
+		Polestar.RegisterGuide({ id = "test/collar", pack = "test", title = "Collar", faction = "Alliance", minLevel = 40, maxLevel = 50, steps = {
+			{ title = "Liranne", goals = {
+				{ t = "accept", quest = 93568, title = "Partially Digested Collar", item = 259461, itemName = "Partially Digested Collar" },
+				{ t = "turnin", quest = 93568, title = "Partially Digested Collar", npc = 255385, npcName = "Liranne", map = 1429, x = 47.3, y = 65.7 },
+			} },
+			{ goals = { { t = "level", level = 50 } } },
+		} })
+	"#;
+	let out = run1(Run {
+		guides,
+		before: r#"stub.world.level = 46; stub.world.addItem(259461, 1)"#,
+		script: r#"
+			E.SetGuide("test/collar"); flush()
+			local a = E.GetStepView(1).goals[1]
+			local r = { held = a.starter and { a.starter.item, a.starter.held or false } or false }
+			stub.world.accept(93568, {}); flush()
+			a = E.GetStepView(1).goals[1]
+			r.taken = a.starter and true or false
+			emit(r)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["held"], json!(["Partially Digested Collar", true]), "the accept says the collar is in the bags: {out}");
+	assert_eq!(out["taken"], false, "taken: nothing left to right-click");
+}
+
+// An item-started accept without a preceding collect (e.g. a chance drop or an item handed over by a
+// previous quest, #4967) still tells the player "in your bags, right-click it" while the item is held,
+// and leaves the row untouched while it isn't.
+#[test]
+fn an_item_started_accept_without_a_collect_says_in_your_bags_right_click_it_while_held_4967() {
+	let guides = r#"
+		Polestar.RegisterGuide({ id = "test/deed", pack = "test", title = "Deed", faction = "Alliance", minLevel = 10, maxLevel = 20, steps = {
+			{ title = "Optional drop", goals = {
+				{ t = "accept", quest = 184, title = "Furlbrow's Deed", item = 1972, itemName = "Westfall Deed", optional = true },
+				{ t = "level", level = 20 },
+			} },
+		} })
+	"#;
+	let out = run1(Run {
+		guides,
+		full: true,
+		script: r#"
+			E.SetGuide("test/deed"); flush()
+			local function shape()
+				local a = E.GetStepView(1).goals[1]
+				return {
+					starter = a.starter and { item = a.starter.item, held = a.starter.held or false } or false,
+					line = Polestar.UI.StarterLine(a) or false,
+				}
+			end
+			local r = { missing = shape() }
+			stub.world.addItem(1972, 1); flush()
+			r.held = shape()
+			stub.world.accept(184, {}); flush()
+			r.taken = shape()
+			emit(r)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["missing"], json!({ "starter": false, "line": false }), "nothing changes while the item is not in the bags");
+	assert_eq!(
+		out["held"],
+		json!({ "starter": { "item": "Westfall Deed", "held": true }, "line": "Westfall Deed: in your bags, right-click it" }),
+		"while held, the accept carries starter and UI.StarterLine says to right-click it"
+	);
+	assert_eq!(out["taken"], json!({ "starter": false, "line": false }), "once taken, nothing left to right-click");
+}
+
 // Accepting an item-started quest uses up the item. A player who took the quest before the guide reached its
 // step (Ursangous met early, #309) never had the item in the bags during that step, so nothing latched the
 // collect.
@@ -1572,6 +1730,34 @@ fn prev_walks_back_over_every_applicable_step_done_or_skipped_and_next_walks_the
 			"after": [2], // ...and skips nothing
 		})
 	);
+}
+
+// An imported guide's getfp without a taxi node names the town by its first words ("Chillwind"); the flight map
+// names it "Chillwind Camp, Western Plaguelands". Learnt there, the step is done (an imported step stayed); a
+// part of a word ("Chill") is not that town.
+#[test]
+fn a_getfp_naming_the_first_words_of_its_town_is_done_when_that_flight_path_is_learnt() {
+	let guide = r#"
+		Polestar.RegisterGuide({ id = "test/shortfp", pack = "test", title = "Short", minLevel = 1, maxLevel = 60, steps = {
+			{ goals = { { t = "getfp", location = "Chill" } } },
+			{ goals = { { t = "getfp", location = "Chillwind" } } },
+			{ goals = { { t = "level", level = 99 } } },
+		} })
+	"#;
+	let out = run1(Run {
+		guides: guide,
+		script: r#"
+			local w = stub.world
+			local trail = { E.GetStepIndex() }
+			E.Skip(); flush(); trail[#trail + 1] = E.GetStepIndex()
+			w.taxi(12596, "Chillwind Camp, Western Plaguelands", { "Southshore, Hillsbrad" }); w.close(); flush()
+			trail[#trail + 1] = E.GetStepIndex()
+			emit({ trail = trail, chill = E.GetStepView(1).goals[1].status })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["trail"], json!([1, 2, 3]));
+	assert_ne!(out["chill"], json!("done"));
 }
 
 #[test]
@@ -2298,6 +2484,24 @@ fn a_quest_to_complete_shows_its_objectives_count_and_reads_as_its_objective_lin
 	assert_eq!(*log, json!(["STEP_UPDATED 1", "STEP_UPDATED 1"]), "each count change redraws the step");
 }
 
+#[test]
+fn slash_status_breaks_down_a_multi_objective_quest_and_keeps_a_single_objective_compact() {
+	let out = run1(Run {
+		guides: HUNT,
+		before: r#"w.onQuest(747, { { text = "Plainstrider Meat", fulfilled = 3, required = 7 }, { text = "Plainstrider Feathers", required = 7 } })
+			w.onQuest(752, { { text = "Water Pitcher", required = 1 } })"#,
+		script: r#"
+			E.SetGuide("test/hunt"); flush()
+			stub.messages = {}
+			SlashCmdList.POLESTAR("status")
+			table.remove(stub.messages, 1)
+			emit(stub.messages)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out, json!(["  [ ] Complete “The Hunt Begins” (3/14)", "      Plainstrider Meat (3/7)", "      Plainstrider Feathers (0/7)", "  [ ] Complete “A Humble Task” (0/1)"]));
+}
+
 // The frFR client's kill line (#942's objective lines): "Jeune loup : 3/7 |4personnage tué:personnages tués;"
 // reads as "Jeune loup 3/7", never with the raw grammar escape.
 #[test]
@@ -2629,6 +2833,261 @@ fn untied_pieces_of_a_quests_item_are_done_once_the_quest_is_ready_or_handed_in_
 	);
 }
 
+// #4280 (Krite, Library Books): each book is a plain bag count whose quest the librarian offers later, while the book
+// is in the bags. A book already handed in still read as to collect and needed a right-click. An untied collect of
+// one item that a later `turnin` of the guide asks for is done once that quest is handed in; a `direct` or
+// `repeatable` hand-in does not count, and the bank does not count (the hand-in takes the item from the bags).
+const BOOKS: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/books", pack = "test", title = "Library Books", category = "Miscellaneous", faction = "Alliance", minLevel = 15, maxLevel = 60, zone = 1429,
+	steps = {
+		{ title = "Elwynn Forest", goals = {
+			{ t = "collect", item = 203755, itemName = "Archmage Theocritus' Research Journal", map = 1429, x = 65.4, y = 70.1 },
+		} },
+		{ title = "The library: first books", goals = {
+			{ t = "accept", quest = 79092, title = "Archmage Theocritus' Research Journal", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.96, y = 86.35 },
+			{ t = "turnin", quest = 79092, title = "Archmage Theocritus' Research Journal", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.91, y = 86.31 },
+		} },
+		{ title = "Westfall", goals = {
+			{ t = "collect", item = 208860, itemName = "Rumi of Gnomeregan: The Collected Works", map = 1436, x = 52.7, y = 53.8 },
+		} },
+		{ title = "The library: more books", goals = {
+			{ t = "accept", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.96, y = 86.35 },
+			{ t = "turnin", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.91, y = 86.31 },
+		} },
+		{ goals = { { t = "level", level = 60 } } },
+	},
+})
+"#;
+const BOOKS_DB: &str = r#"
+Polestar.QuestDB.SetMeta({ schema = 2 })
+AddRecords("quests", {
+	[79092] = { "Archmage Theocritus' Research Journal", 20, 1, nil, nil, 1, 211033, 211033, nil, nil, nil, { 2, 203755 }, 1453 },
+	[79093] = { "Rumi of Gnomeregan: The Collected Works", 20, 1, nil, nil, 1, 211033, 211033, nil, nil, nil, { 2, 208860 }, 1453 },
+})
+"#;
+
+#[test]
+fn a_book_handed_in_is_collected_and_a_banked_one_is_not_4280_library_books() {
+	let guides = format!("{NORTHSHIRE}{BOOKS}");
+	let db = format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA);
+	let state = |setup: &str, with_db: bool| {
+		let script = r#"
+			local w = stub.world
+			{DB}
+			{SETUP}
+			E.SetGuide("test/books"); flush()
+			emit({ E.GetStepIndex(), E.GetStepView(1).goals[1].status, E.GetStepView(3).goals[1].status })
+		"#
+		.replace("{DB}", if with_db { &db } else { "" })
+		.replace("{SETUP}", setup);
+		run1(Run { guides: &guides, full: true, script: &script, ..Default::default() })
+	};
+	// The route at the first book; the second book's line ahead.
+	// No book anywhere, its quest not handed in: still to collect.
+	assert_eq!(state("", true), json!([1, "active", "pending"]));
+	// In the bags.
+	assert_eq!(state("w.addItem(208860, 1)", true), json!([1, "active", "done"]));
+	// In the bank: still to fetch for the librarian.
+	assert_eq!(state("w.addItem(208860, 1); w.deposit(208860)", true), json!([1, "active", "pending"]));
+	// Handed in: gone from the bags.
+	assert_eq!(state("w.complete({ 79093 })", true), json!([1, "active", "done"]));
+	// Without the quest database nothing ties the book to its quest: the bags alone count.
+	assert_eq!(state("w.complete({ 79093 })", false), json!([1, "active", "pending"]));
+}
+
+// #4280, the bank: a banked book still has to come out before the librarian offers its quest, so it is not
+// collected, but its row says so and leads to the nearest banker, as a material waiting in the bank does.
+#[test]
+fn a_banked_book_s_row_leads_to_the_bank_4280_library_books() {
+	let guides = format!("{NORTHSHIRE}{BOOKS}");
+	let script = r#"
+			local w = stub.world
+			{DB}
+			Polestar.Materials.Nearest = function(kind)
+				if kind == "bank" then return { id = 2455, name = "Olivia Burnside", map = 1453, x = 57.4, y = 72.6 } end
+			end
+			w.addItem(208860, 1); w.deposit(208860); w.removeItem(208860)
+			E.SetGuide("test/books"); flush()
+			local g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text, g.detail or false, g.npcName or false, g.map and { g.map, g.x, g.y } or false })
+			w.addItem(208860, 1); flush()
+			g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text })
+		"#
+	.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	assert_eq!(out[0], json!(["pending", "Take Rumi of Gnomeregan: The Collected Works", "from your bank", "Olivia Burnside", [1453, 57.4, 72.6]]));
+	assert_eq!(out[1][0], "done", "taken out: in the bags");
+}
+
+#[test]
+fn the_route_passes_a_book_handed_in_before_4280_library_books() {
+	let guides = format!("{NORTHSHIRE}{BOOKS}");
+	let script = r#"
+			local w = stub.world
+			{DB}
+			w.complete({ 79093 })
+			E.SetGuide("test/books"); flush()
+			emit(E.GetStepIndex())
+			w.addItem(203755, 1); flush()
+			emit(E.GetStepIndex())
+			w.accept(79092, { 1 }); flush()
+			w.removeItem(203755); w.turnIn(79092); flush()
+			emit(E.GetStepIndex())
+		"#
+	.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	// The second book handed in on an earlier visit: after the first book's hand-in the route passes the second
+	// book's step and its library step.
+	assert_eq!(json!(out), json!([1, 2, 5]));
+}
+
+// #5055 (launion12-svg, a community guide's library books): a book's untied collect sat behind quest work the player
+// had done further on (Thelsamar's errand here), so the route passed it like a stop on the way and latched it; at the
+// librarian later there was no quest to take. A collect of an item a later hand-in still asks for holds until the
+// item is in the bags or that quest is handed in, and a latch the route stored on it does not count; a hand-in that is
+// not the character's (another class's here) does not hold it.
+const BOOKS_ROUTE: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/books-route", pack = "test", title = "Books on the way", category = "Leveling", faction = "Alliance", minLevel = 1, maxLevel = 60, zone = 1432,
+	steps = {
+		{ title = "Loch Modan", goals = {
+			{ t = "collect", item = 208860, itemName = "Rumi of Gnomeregan: The Collected Works", map = 1432, x = 35.58, y = 48.92 },
+		} },
+		{ title = "Thelsamar", goals = {
+			{ t = "accept", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+			{ t = "turnin", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+		} },
+		{ title = "The library", only = { classes = { "{CLASS}" } }, goals = {
+			{ t = "accept", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.96, y = 86.35 },
+			{ t = "turnin", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.91, y = 86.31 },
+		} },
+		{ goals = { { t = "level", level = 60 } } },
+	},
+})
+"#;
+
+#[test]
+fn a_book_a_later_hand_in_still_asks_for_holds_the_route_behind_later_quest_work_5055() {
+	let state = |class: &str, setup: &str| {
+		let guides = format!("{NORTHSHIRE}{}", BOOKS_ROUTE.replace("{CLASS}", class));
+		let script = r#"
+			local w = stub.world
+			{DB}
+			w.complete({ 9501 })
+			{SETUP}
+			E.SetGuide("test/books-route"); flush()
+			local first = E.GetStepIndex()
+			w.addItem(208860, 1); flush()
+			emit({ first, E.GetStepIndex() })
+		"#
+		.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA))
+		.replace("{SETUP}", setup);
+		run1(Run { guides: &guides, full: true, script: &script, ..Default::default() })
+	};
+	// The errand past the book done, no book: the route waits at the book; with it in the bags, on to the library.
+	assert_eq!(state("WARRIOR", ""), json!([1, 3]));
+	// A save the route had already latched the book in (the report's `manual["103:4"] = true`): still owed.
+	assert_eq!(state("WARRIOR", r#"Polestar.CharState().manual["test/books-route"] = { ["1:1"] = true }"#), json!([1, 3]));
+	// The library step is another class's: nothing on this character's route asks for the book, it passes.
+	assert_eq!(state("MAGE", ""), json!([4, 4]));
+}
+
+// A repeatable handed in straight from its giver's window (`turnin … direct`: Mortal Champions, one Qiraji Lord's
+// Insignia each time) is handed in again further on: its first round does not collect the next insignia.
+const INSIGNIAS: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/insignias", pack = "test", title = "Brood of Nozdormu", category = "Reputation", minLevel = 60, maxLevel = 60, zone = 1451,
+	steps = {
+		{ title = "First insignia", goals = {
+			{ t = "collect", item = 21229, itemName = "Qiraji Lord's Insignia", map = 1451, x = 29.0, y = 92.8 },
+			{ t = "turnin", quest = 8595, title = "Mortal Champions", npc = 15503, npcName = "Kandrostrasz", direct = true, map = 1451, x = 29.0, y = 92.8 },
+		} },
+		{ title = "Second insignia", goals = {
+			{ t = "collect", item = 21229, itemName = "Qiraji Lord's Insignia", map = 1451, x = 29.0, y = 92.8 },
+			{ t = "turnin", quest = 8595, title = "Mortal Champions", npc = 15503, npcName = "Kandrostrasz", direct = true, map = 1451, x = 29.0, y = 92.8 },
+		} },
+		{ goals = { { t = "level", level = 61 } } },
+	},
+})
+"#;
+const INSIGNIAS_DB: &str = r#"
+Polestar.QuestDB.SetMeta({ schema = 2 })
+AddRecords("quests", {
+	[8595] = { "Mortal Champions", 60, 60, nil, nil, nil, 15503, 15503, nil, nil, nil, { 2, 21229 }, 1451 },
+})
+"#;
+
+#[test]
+fn a_collect_before_a_direct_repeatable_hand_in_is_not_done_by_an_earlier_round_4280() {
+	let guides = format!("{NORTHSHIRE}{INSIGNIAS}");
+	let script = r#"
+			local w = stub.world
+			{DB}
+			w.setLevel(60); w.repeatable[8595] = true
+			E.SetGuide("test/insignias"); flush()
+			w.addItem(21229, 1); flush()
+			w.removeItem(21229); w.turnIn(8595); flush()
+			emit({ E.GetStepIndex(), E.GetStepView(2).goals[1].status })
+		"#
+	.replace("{DB}", &format!("{}{INSIGNIAS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run1(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	// The first round handed in: the second insignia is still to collect.
+	assert_eq!(out, json!([2, "active"]));
+}
+
+// The same for a repeatable taken from the log (`repeatable`, #3334): its hand-in is remembered for the session, so the
+// next round's insignia is not collected by the round before.
+const INSIGNIAS_LOG: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/insignias-log", pack = "test", title = "Brood of Nozdormu", category = "Reputation", minLevel = 60, maxLevel = 60, zone = 1451,
+	steps = {
+		{ title = "First insignia", goals = {
+			{ t = "accept", quest = 8595, title = "Mortal Champions", npc = 15503, npcName = "Kandrostrasz", map = 1451, x = 29.0, y = 92.8 },
+			{ t = "collect", item = 21229, itemName = "Qiraji Lord's Insignia", map = 1451, x = 29.0, y = 92.8 },
+			{ t = "turnin", quest = 8595, title = "Mortal Champions", npc = 15503, npcName = "Kandrostrasz", repeatable = true, map = 1451, x = 29.0, y = 92.8 },
+		} },
+		{ title = "Second insignia", goals = {
+			{ t = "accept", quest = 8595, title = "Mortal Champions", npc = 15503, npcName = "Kandrostrasz", map = 1451, x = 29.0, y = 92.8 },
+			{ t = "collect", item = 21229, itemName = "Qiraji Lord's Insignia", map = 1451, x = 29.0, y = 92.8 },
+			{ t = "turnin", quest = 8595, title = "Mortal Champions", npc = 15503, npcName = "Kandrostrasz", repeatable = true, map = 1451, x = 29.0, y = 92.8 },
+		} },
+		{ goals = { { t = "level", level = 61 } } },
+	},
+})
+"#;
+
+#[test]
+fn a_collect_before_a_repeatable_hand_in_is_not_done_by_an_earlier_round_4280() {
+	let guides = format!("{NORTHSHIRE}{INSIGNIAS_LOG}");
+	let script = r#"
+			local w = stub.world
+			{DB}
+			w.setLevel(60); w.repeatable[8595] = true
+			w.onQuest(8595, { 1 })
+			E.SetGuide("test/insignias-log"); flush()
+			local function state()
+				local v = E.GetStepView(2).goals
+				return { E.GetStepIndex(), v[1].status, v[2].status, v[3].status }
+			end
+			emit(state())
+			w.turnIn(8595); flush()
+			emit(state())
+		"#
+	.replace("{DB}", &format!("{}{INSIGNIAS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	assert_eq!(
+		json!(out),
+		json!([
+			// The first round in the log: the second round ahead.
+			[1, "done", "pending", "pending"],
+			// The first round handed in: the route at the second round, its insignia still to collect.
+			[2, "done", "active", "active"],
+		])
+	);
+}
+
 #[test]
 fn an_objective_goal_keeps_its_compiled_position_when_no_line_names_its_target() {
 	let guides = format!("{NORTHSHIRE}{MURLOCS}");
@@ -2935,9 +3394,8 @@ fn readers_of_one_moment_share_a_step_view_and_any_change_gives_a_fresh_one() {
 }
 
 // The Quality of Life refreshes of one frame (QoL.Coalesce: the bag glow, the buttons...) share the step view the
-// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; another timer of Polestar's
-// between two of them starts a new moment, so the second builds its own. Each refresh still runs once per frame,
-// in the order asked.
+// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; a message one of them sends starts
+// a new moment, so the next builds its own. Each refresh still runs once per frame, in the order asked.
 #[test]
 fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 	let out = run1(Run {
@@ -2951,25 +3409,57 @@ fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 				for _, g in ipairs(v.goals) do s[#s + 1] = tostring(g.status) .. ":" .. tostring(g.text) end
 				return table.concat(s, "|")
 			end
-			local function reader(name)
+			local function reader(name, after)
 				return QoL.Coalesce(function()
 					order[#order + 1] = name
 					got[name] = QoL.CurrentStep()
 					if statuses(got[name]) ~= statuses(E.GetStepView(E.GetStepIndex())) then fresh = false end
+					if after then after() end
 				end)
 			end
-			local a, b, c = reader("a"), reader("b"), reader("c")
+			local a, b, c = reader("a"), reader("b", function() Polestar.Fire("TEST_SAID") end), reader("c")
 			a(); b(); a(); stub.advance(0.02)
 			local r = { shared = got.a ~= nil and got.a == got.b }
 			got = {}
-			a(); Polestar.After(0, function() end); c(); stub.advance(0.02)
-			r.timer = got.a ~= nil and got.c ~= nil and got.a ~= got.c
+			b(); c(); stub.advance(0.02)
+			r.message = got.b ~= nil and got.c ~= nil and got.b ~= got.c
 			r.order, r.fresh = table.concat(order), fresh
 			emit(r)
 		"#,
 		..Default::default()
 	});
-	assert_eq!(out, json!({ "shared": true, "timer": true, "order": "abac", "fresh": true }), "{out}");
+	assert_eq!(out, json!({ "shared": true, "message": true, "order": "abbc", "fresh": true }), "{out}");
+}
+
+// Fitz's 0.4.5 RC3 probe: a kill and its loot asked for most of the refreshes in one frame or two (the step key and
+// item buttons, the bag glow, quest loot, bag space, gear: 2-8 ms each in the client), and they ran in that one frame.
+// They share one pass a frame, which runs them in the order asked for at most QoL.PASS_MS (debugprofilestop) and
+// leaves the rest to the next frame's pass; one always runs, and one asked again while it waits still runs once.
+#[test]
+fn the_quality_of_life_refreshes_spread_over_frames_within_their_budget() {
+	let out = run1(Run {
+		full: true,
+		script: r#"
+			local QoL = Polestar.QoL
+			flush()
+			local fake = 0
+			debugprofilestop = function() return fake end
+			local frames, frame = {}, 1
+			local function reader(name, ms)
+				return QoL.Coalesce(function()
+					fake = fake + ms
+					frames[#frames + 1] = frame .. name
+				end)
+			end
+			local a, b, c, d = reader("a", 1.5), reader("b", 1.5), reader("c", 0.2), reader("d", 3)
+			a(); b(); c(); d(); b()
+			for f = 1, 4 do frame = f; stub.advance(0.02) end
+			emit({ ran = table.concat(frames, " "), budget = QoL.PASS_MS })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["budget"], 2, "{out}");
+	assert_eq!(out["ran"], "1a 1b 2c 2d", "two of 1.5 ms fill a 2 ms pass, the rest go next frame, once each: {out}");
 }
 
 // The guide window reads the step views of a moment shared (Engine.GetStepView(i, true)), as the other readers do: a
@@ -3042,7 +3532,8 @@ fn the_progress_count_runs_over_frames_and_lands_with_the_same_numbers() {
 			got, slices = {}, 0
 			E.ProgressSoon(cb)
 			stub.advance(0.02)
-			w.accept(9120, {}, "Q120")
+			-- Not the last step (Q120): done ahead, that is the guide's end.
+			w.accept(9119, {}, "Q119")
 			for _ = 1, 40 do if #got > 0 then break end; stub.advance(0.02) end
 			local d2, t2 = E.GetProgress()
 			emit({ before = { d0, t0 }, first = first == nil, landed = landed, sync = { d1, t1 }, kept = kept,
@@ -3332,4 +3823,31 @@ fn shared_collect_does_not_charge_the_required_row_for_optional_or_skipped_work(
 	});
 	let open = json!([3, 6, true, false, false]);
 	assert_eq!(out, vec![open.clone(), json!([3, 6, true, false, true]), open]);
+}
+
+// #5183: the fishing guides buy and equip the Fishing Pole (6256), and both counted that item only, so a Strong
+// Fishing Pole in the bags or in hand held them at "Buy Fishing Pole". Any fishing pole does for both.
+#[test]
+fn any_fishing_pole_does_for_the_pole_s_buy_and_equip_5183() {
+	let guides = format!(
+		"{NORTHSHIRE}{}",
+		r#"
+Polestar.RegisterGuide({ id = "test/pole", pack = "test", title = "Fishing", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Buy a Fishing Pole", goals = { { t = "buy", item = 6256, itemName = "Fishing Pole", count = 1, map = 1429, x = 48, y = 40 } } },
+	{ title = "Equip it", goals = { { t = "equip", item = 6256, itemName = "Fishing Pole" } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#
+	);
+	let script = r#"
+			local w = stub.world
+			E.SetGuide("test/pole"); flush()
+			local at = { E.GetStepIndex() }
+			w.addItem(6365, 1); flush()
+			at[#at + 1] = E.GetStepIndex()
+			w.removeItem(6365); w.equip(6365, true); flush()
+			at[#at + 1] = E.GetStepIndex()
+			emit(at)
+		"#;
+	assert_eq!(run1(Run { guides: &guides, full: true, script, ..Default::default() }), json!([1, 2, 3]), "a Strong Fishing Pole in the bags, then in hand");
 }

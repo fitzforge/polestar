@@ -171,11 +171,76 @@ test("chooseEntrance: a table entry's other doors ride along as entrance.doors, 
 	assert.equal(chooseEntrance({ ...base, table }).doors, undefined, 'one way in: no doors');
 	const t = loadEntranceTable();
 	const at = (e) => [e.map, e.x, e.y].join(' ');
-	for (const k of ['blackrock-depths', 'blackrock-spire', 'molten-core', 'blackwing-lair']) {
+	for (const k of ['blackrock-spire', 'blackwing-lair']) {
 		const e = t[k];
 		const all = [at(e), ...(e.doors || []).map(at)].sort();
 		assert.deepEqual(all, ['1427 34.8 85.3', '1428 29.4 38.3'], `${k}: the Searing Gorge and Burning Steppes doors`);
 		for (const d of e.doors) assert.ok(/^https:\/\//.test(d.source) && d.note, `${k}: each door has a source and a note`);
+	}
+});
+
+// #5059 (Cip1337): Uldaman has three ways in. The Codex knew the east one alone (the most entered), so the pick-up
+// guide ended there for a player at the excavation in the north. Each way players' recordings show many people going
+// in by is a door, and the arrow takes the nearest.
+test('the curated table: Uldaman lists its three recorded ways in (#5059)', () => {
+	const e = loadEntranceTable().uldaman;
+	const at = (d) => [d.map, d.x, d.y].join(' ');
+	assert.deepEqual([at(e), ...(e.doors || []).map(at)].sort(), ['1418 35.2 11', '1418 44.5 12.2', '1418 67.8 44.4']);
+	for (const d of e.doors) assert.ok(isSourceCitation(d.source) && d.note, 'each door has a source and a note');
+	const picked = chooseEntrance({ name: 'Uldaman', table: e, recorded: [{ map: 1418, x: 44.49, y: 12.22, n: 77 }] });
+	assert.deepEqual([at(picked), ...picked.doors.map(at)].sort(), ['1418 35.2 11', '1418 44.5 12.2', '1418 67.8 44.4'], 'the recordings keep all three');
+});
+
+// #5460: Dire Maul's three wings each have their own portal in the courtyard; the Scarlet Monastery's four wings their
+// own door in the monastery, Stratholme's two sides the main gate and the service entrance. Each door carries its wing,
+// which rides along on entrance.doors, and the table lists the wing of every NPC and object the Codex places inside, each
+// in one wing only, so the arrow to Lethtendris goes to Dire Maul's East portal, not the North one.
+function wingTable(key, name, want) {
+	const d = loadEntranceTable()[key];
+	const doors = Object.fromEntries(d.doors.map((x) => [x.wing, [x.map, x.x, x.y]]));
+	assert.deepEqual(doors, want);
+	for (const x of d.doors) assert.ok(isSourceCitation(x.source) && x.note, `${key} ${x.wing}: a source and a note`);
+	assert.deepEqual(chooseEntrance({ name, table: d }).doors.map((x) => x.wing), Object.keys(want), 'the wings ride along');
+	assert.match(d.wings.source, /^https:\/\/github\.com\/cmangos\/classic-db\//);
+	assert.ok(d.wings.note);
+	for (const kind of ['npc', 'object']) {
+		const seen = new Set();
+		for (const [wing, ids] of Object.entries(d.wings[kind])) {
+			assert.ok(doors[wing], `${key} ${kind} wing ${wing} has a door`);
+			for (const id of ids) {
+				assert.ok(!seen.has(id), `${key} ${kind} ${id} in one wing only`);
+				seen.add(id);
+			}
+		}
+	}
+	return (id) => Object.keys(d.wings.npc).find((w) => d.wings.npc[w].includes(id));
+}
+
+test("the curated table: Dire Maul has a door per wing, and every NPC and object it lists is in one wing (#5460)", () => {
+	const wingOf = wingTable('dire-maul', 'Dire Maul', { east: [1444, 64.8, 30], west: [1444, 60.3, 30.1], north: [1444, 62.7, 24.9] });
+	assert.deepEqual([14327, 11501, 11496].map(wingOf), ['east', 'north', 'west'], 'Lethtendris, King Gordok, Immol\'thar');
+});
+
+test('the curated table: the Scarlet Monastery has a door per wing, Stratholme one per side (#5460)', () => {
+	const sm = wingTable('scarlet-monastery', 'Scarlet Monastery', { graveyard: [1420, 84.9, 30.7], library: [1420, 85.3, 32.1], armory: [1420, 85.6, 31.6], cathedral: [1420, 85.3, 30.7] });
+	assert.deepEqual([4543, 6487, 3975, 3977].map(sm), ['graveyard', 'library', 'armory', 'cathedral'], 'Bloodmage Thalnos, Arcanist Doan, Herod, Whitemane');
+	const strat = wingTable('stratholme', 'Stratholme', { live: [1423, 26.6, 10.6], undead: [1423, 41.6, 16] });
+	assert.deepEqual([10813, 10811, 10440, 10435].map(strat), ['live', 'live', 'undead', 'undead'], 'Balnazzar, Archivist Galford, Baron Rivendare, Magistrate Barthilas');
+	const t = loadEntranceTable().stratholme;
+	assert.deepEqual(chooseEntrance({ name: 'Stratholme', table: t, recorded: [{ map: 1423, x: 26.3, y: 18.3, n: 50 }] }).x, 26.6, "the main gate players walk in at, not the Recorder's point 222 yd south");
+});
+
+// #5415 (imp): a goal inside Blackrock Depths led to the Searing Gorge door with no height, and the walk ended on the
+// mountain's top level and out at the North Gate. Blackrock Depths' and Molten Core's entrances are their portals at
+// the bottom of the mountain, each with its floor, reached from either door on the walking maps.
+test('#5415: Blackrock Depths and Molten Core enter at their portals, on their floors', () => {
+	const t = loadEntranceTable();
+	for (const [k, floor] of [['blackrock-depths', 167], ['molten-core', 181]]) {
+		const e = chooseEntrance({ name: k, table: t[k], frames: { 1427: { c: 0, left: -322.917, right: -2554.167, top: -6100, bottom: -7587.5 } } });
+		assert.equal(e.map, 1427, k);
+		assert.equal(e.z, floor, `${k}: the portal's floor`);
+		assert.notDeepEqual([e.x, e.y], [34.8, 85.3], `${k}: not the Searing Gorge door`);
+		assert.equal(e.doors, undefined, `${k}: the portal, reached from either door`);
 	}
 });
 
@@ -238,6 +303,45 @@ emit({ entrance = point(C.Instance(key).entrance), item = point(item.steps[1].go
 	assert.deepEqual(result, { entrance: door, item: door, dungeon: door });
 });
 
+test('Wailing Caverns guides and map pins target the recorded portal floor (#3866)', (t) => {
+	const key = 'wailing-caverns';
+	const map = 1413;
+	const entrance = chooseEntrance({
+		name: 'Wailing Caverns', table: loadEntranceTable()[key],
+		frames: { [map]: { c: 1, left: 2622.917, right: -7510.417, top: 1612.5, bottom: -5143.75 } },
+		recorded: [{ map, x: 46, y: 36.5, n: 9 }],
+	});
+	assert.deepEqual(entrance, { map, x: 46.6, y: 35.7, f: null, z: 87 });
+	const instance = { key, name: 'Wailing Caverns', kind: 'dungeon', map: 43, entrance, bosses: [] };
+	const pack = writeCodexPack({
+		meta: { schema: 1 }, items: {}, npcs: {}, objects: {}, quests: {},
+		instances: { [key]: instance }, zones: {}, factions: {}, spells: {}, frames: {},
+	});
+	t.after(pack.cleanup);
+	const [targets] = runAddon({
+		stubs: ['stub_world.lua'], before: pack.stubLua,
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.lua', 'Maps/Maps.lua', 'Maps/Dungeons.lua'] }],
+		script: `
+local P, key, targets, pin = Polestar, "wailing-caverns", {}
+local record = assert(P.Codex.Instance(key))
+P.Dungeons.Register("meta", {})
+P.Dungeons.Register("dungeon", { [key] = record })
+P.Compat.OpenWorldMap = function(map) return map == 1413 end
+P.Pins = { SetLayer = function(_, pins) pin = pins[1] end }
+P.Nav = {
+	SetTarget = function(map, x, y, _, _, _, z) return { map, x, y, z or false } end,
+	StartTrip = function(point) targets[#targets + 1] = point end,
+}
+assert(P.Dungeons.GuideTo(key))
+P.Maps.BuildDungeonPins({ instances = { record } })[1].onClick("LeftButton")
+assert(P.Dungeons.ShowOnMap(key))
+pin.onClick("LeftButton")
+emit(targets)`,
+	}).emitted;
+	const door = [map, 46.6, 35.7, 87];
+	assert.deepEqual(targets, [door, door, door]);
+});
+
 // #1832: The Drowned City's way in is where players' recordings enter it: Sunken Hollow, due west of Grom'gol.
 test("the curated table: The Drowned City's way in is where players enter it, at Sunken Hollow west of Grom'gol (#1832)", () => {
 	const d = loadEntranceTable()['the-drowned-city'];
@@ -246,4 +350,17 @@ test("the curated table: The Drowned City's way in is where players enter it, at
 	assert.deepEqual([d.map, d.x, d.y], [1434, 21.6, 27.7], 'Stranglethorn Vale, where players enter');
 	assert.equal(d.source.kind, 'recording', 'cited from players\' recordings');
 	assert.ok(isSourceCitation(d.source));
+});
+
+// #4432: The Shaper's Terrace (Forever's, instance map 3001) had no entrance at all, so a ghost's arrow pointed 232 yd
+// off; its way in is on Un'Goro Crater's northern edge, where players' recordings enter it and the reporter stood.
+test("the curated table: The Shaper's Terrace's way in is on Un'Goro Crater's northern edge, where players enter it (#4432)", () => {
+	const d = loadEntranceTable()['the-shapers-terrace'];
+	assert.ok(d, 'an entry for the Forever dungeon');
+	assert.equal(d.instance, 3001, 'the client Map id players enter');
+	assert.deepEqual([d.map, d.x, d.y], [1449, 48.2, 5.5], "Un'Goro Crater, where players enter");
+	assert.equal(d.source.kind, 'recording', "cited from players' recordings");
+	assert.ok(isSourceCitation(d.source));
+	const UNGORO = { c: 1, left: 533.333, right: -3166.667, top: -5966.667, bottom: -8433.333 };
+	assert.deepEqual(chooseEntrance({ name: "The Shaper's Terrace", zones: {}, frames: { 1449: UNGORO }, prefer: [1449], table: d }), { map: 1449, x: 48.2, y: 5.5, f: null }, 'the table entry, not nothing');
 });

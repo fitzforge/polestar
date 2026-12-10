@@ -391,8 +391,8 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 		for _, c in ipairs({ "skins", "schemes", "surfaces.window", "surfaces.toast", "surfaces.arrow", "surfaces.pin", "fonts", "preset",
 			"lightSchemes", "surfaces.guideTitle", "variants", "resolve", "shadow", "artTint", "media.dart", "guideParts",
 			"surfaces.card", "surfaces.actionButton", "surfaces.guideRow", "surfaces.guideLayout", "surfaces.guideRender",
-			"surfaces.guideProgress", "surfaces.guideAnchor", "surfaces.guideTakes", "surfaces.guidePerson", "surfaces.guideInset", "surfaces.guideUpRow", "surfaces.guideShows", "surfaces.guideSpace", "media.pins", "arrow.parts", "pin.parts", "tokens.accent2", "tokens.glow",
-			"tokens.pins", "skins.installed", "theme.functions", "kit.color", "kit.glow", "kit.tintArt" }) do
+			"surfaces.guideProgress", "surfaces.guideAnchor", "surfaces.guideTakes", "surfaces.guidePerson", "surfaces.guideInset", "surfaces.guideUpRow", "surfaces.guideShows", "surfaces.guideSpace", "surfaces.guideKindRow", "surfaces.guideMeter", "surfaces.guideJourney", "surfaces.guideHere", "surfaces.cardLayout", "guideParts.journey", "media.pins", "arrow.parts", "pin.parts", "tokens.accent2", "tokens.glow",
+			"tokens.pins", "skins.installed", "theme.functions", "kit.color", "kit.glow", "kit.tintArt", "surfaces.trackerPlace" }) do
 			if not T.HasCapability(c) then caps[#caps + 1] = c end
 		end
 		emit({ v = T.API_VERSION, missing = table.concat(caps, ","), nope = T.HasCapability("surfaces.nope"), odd = T.HasCapability(nil),
@@ -407,10 +407,15 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 			"actionButton",
 			"arrow",
 			"card",
+			"cardLayout",
 			"guideAnchor",
+			"guideHere",
 			"guideInset",
+			"guideJourney",
+			"guideKindRow",
 			"guideLayout",
 			"guideMenu",
+			"guideMeter",
 			"guidePerson",
 			"guidePlace",
 			"guideProgress",
@@ -423,7 +428,8 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 			"guideTitle",
 			"guideUpRow",
 			"pin",
-			"toast"
+			"toast",
+			"trackerPlace"
 		])
 	);
 	assert_eq!(out["surfaces"]["paint"], json!(["button", "checkbox", "close", "dropdown", "editbox", "guide", "inset", "panel", "scrollbar", "sidebar", "tab", "tile", "toast", "window"]));
@@ -814,19 +820,23 @@ fn every_hook_of_the_example_skin_runs_on_its_live_surface_and_its_pieces_go_wit
 			TEST_PACK,
 			TEST_SOURCE,
 			GUIDE,
-			"stub.login()",
+			// A character who has had Install: it holds no card back (UI/ClassToast.lua), so the card's anchor is asked.
+			"Polestar.CharState().welcomeSeen = 1\nstub.login()",
 			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
 			r##"
 local T, E, GF = Polestar.Theme, Polestar.Engine, Polestar.UI.GuideFrame
 -- Which hooks ran (a hook that ran answers true), for which kind of card, toast, button and pin, and the frame
 -- each kind was handed in.
 local fired, kinds, byKind = {}, { card = {}, toast = {}, actionButton = {}, pin = {} }, {}
+-- The last row and meter a guide kind's region handed the skin.
+local handed = {}
 local hook, hookValue = T.SkinHook, T.SkinHookValue
 T.SkinHook = function(surface, ...)
 	local ran = hook(surface, ...)
 	if ran then
 		fired[surface] = true
 		local frame, b, c = ...
+		if surface == "guideKindRow" or surface == "guideMeter" then handed[surface] = frame end
 		local kind = tostring(surface == "pin" and c or b)
 		if kinds[surface] then
 			kinds[surface][kind] = true
@@ -854,6 +864,8 @@ local CT = Polestar.UI.ClassToast
 CT.ShowCard({ head = "LEVEL 21 · SHAMAN", title = "Call of Water", act = { label = "Go", run = function() end } })
 Polestar.Rares.Toast.Show({ kind = "rare", name = "Mother Fang", map = 1413, x = 50, y = 50 })
 Polestar.Nav.alerts.ShowSample()
+-- The dungeon tracker on its sample run: its parts offered to trackerPlace.
+Polestar.UI.DungeonTracker.ShowSample()
 -- A step pin and a map mark, by the pins' own code (as the map layers draw theirs).
 local P = Polestar.Pins
 local stepPin, markPin = CreateFrame("Frame", nil, UIParent), CreateFrame("Frame", nil, UIParent)
@@ -865,6 +877,31 @@ P.ApplyLook(markPin, { icon = "map:quest" }, 16)
 GF.RenderTabs()
 GF.OpenMenu(T.GuideParts().nav.Menu)
 Polestar.Widgets.HideMenu()
+stub.advance(0.5)
+-- While you're here with a row (guideHere) and a route of two legs for the Journey's rows (guideJourney): the two
+-- parts that also write or lay themselves out between two layouts of the window.
+local hereList, getRoute, travel = E.GetWhileHereList, Polestar.Nav.GetRoute, Polestar.Nav.travel
+local active, progress = travel.Active, travel.Progress
+E.GetWhileHereList = function()
+	return { { step = 3, index = 1, t = "use", here = "work", text = "Fill the Empty Brown Waterskin", status = "active",
+		map = 1413, x = 0.443, y = 0.768, yards = 40 } }
+end
+Polestar.Fire("WHILE_HERE_CHANGED")
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200,
+		from = { c = 1, wx = 0, wy = 0 }, to = { c = 1, wx = 200, wy = 0 } },
+	{ kind = "boat", label = "Take the boat", rideLabel = "Riding", seconds = 60, wait = 30, ride = 30, rest = 0, yards = 1000,
+		transport = { id = "b1" }, side = "a", from = { c = 1, wx = 200, wy = 0 }, to = { c = 0, wx = -200, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+travel.Active, travel.Progress = function() return true end, function() return 25, 180 end
+Polestar.Fire("ROUTE_CHANGED", route)
+stub.advance(1)
+GF.Render(); GF.Layout()
+stub.advance(0.5)
+-- (and back, for what follows)
+E.GetWhileHereList, Polestar.Nav.GetRoute, travel.Active, travel.Progress = hereList, getRoute, active, progress
+Polestar.Fire("WHILE_HERE_CHANGED"); Polestar.Fire("ROUTE_CHANGED")
 stub.advance(0.5)
 -- The skin's pieces (its own store on each frame: kit.store), seen while it is in use.
 local kit = T.SkinKit
@@ -886,7 +923,50 @@ local shown, missing = {}, {}
 for k, t in pairs(pieces) do
 	if t then shown[k] = t:IsShown() else missing[#missing + 1] = k end
 end
+-- A profession guide (Tailoring 87: its materials' rows and its skill meter, UI/GuideFrameKindCraft.lua), by the
+-- guide kinds' own regions.
+Polestar.RegisterGuide({ id = "test/craft", pack = "test", title = "Tailoring 1-300", minLevel = 5, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Tailoring", skillLine = 197, from = 75, to = 150 } },
+	steps = {
+		{ title = "Get Wool Cloth", section = 1, goals = {
+			{ t = "collect", item = 2592, itemName = "Wool Cloth", count = 288, gather = { min = 15, max = 30 } },
+			{ t = "auction", item = 2592, itemName = "Wool Cloth", count = 288 } } },
+		{ title = "Woolen Cape to 100", section = 1, goals = { { t = "craft", spell = 2402, spellName = "Woolen Cape", item = 2584, itemName = "Woolen Cape",
+			skillLine = 197, untilSkill = 100, yellow = 80, grey = 115, reagents = { { item = 2592, itemName = "Wool Cloth", count = 3 } } } } },
+	} })
+Polestar.Compat.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 87, 150 end return nil end
+stub.world.items[2592] = 9
+E.SetGuide("test/craft"); stub.advance(1)
+-- The craft step's shopping list, opened (its materials' rows).
+E.Goto(2); stub.advance(0.5)
+GF.Render(); GF.Layout()
+local shopping = GF.RegionFrame("shopping")
+if shopping and not shopping.psOpen then
+	shopping.Head:GetScript("OnClick")(shopping.Head)
+	stub.advance(0.5)
+	GF.Render(); GF.Layout()
+end
+for k, key in pairs({ kindRow = "guideKindRow", meter = "guideMeter" }) do
+	local t = own(handed[key], "moon")
+	pieces[k] = t
+	if t then shown[k] = t:IsShown() else missing[#missing + 1] = k end
+end
 table.sort(missing)
+-- A profession guide in the window (its kind's regions, UI/GuideFrameKindCraft.lua): the skill meter and the
+-- materials' rows are painted through guideMeter and guideKindRow.
+Polestar.RegisterGuide({ id = "test/craft", pack = "test", title = "Tailoring 1-300", minLevel = 5, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Tailoring", skillLine = 197, from = 75, to = 150 } },
+	steps = {
+		{ title = "Get Wool Cloth", section = 1, goals = {
+			{ t = "collect", item = 2592, itemName = "Wool Cloth", count = 288, gather = { min = 15, max = 30 } },
+			{ t = "auction", item = 2592, itemName = "Wool Cloth", count = 288 } } },
+		{ title = "Woolen Cape to 100", section = 1, goals = { { t = "craft", spell = 2402, spellName = "Woolen Cape", item = 2584, itemName = "Woolen Cape",
+			skillLine = 197, untilSkill = 100, yellow = 80, grey = 115, reagents = { { item = 2592, itemName = "Wool Cloth", count = 3 } } } } },
+	} })
+Polestar.Compat.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 87, 150 end return nil end
+w.items[2592] = 9
+E.SetGuide("test/craft"); stub.advance(1)
+GF.Render(); GF.Layout()
 -- Polestar's own look again: every piece goes.
 Polestar.Set("ui.skin", "polestar")
 stub.advance(0.5)
@@ -1441,15 +1521,18 @@ fn a_skin_answers_which_parts_the_guide_window_shows_against_the_default_and_the
 			stub.advance(0.5)
 			return shown
 		end
+		-- Under a low cap: whether the goals area scrolls (the house's), else the goals show whole and the whole body
+		-- scrolls inside the cap (#3007); the window never passes it.
 		local function tall()
-			Polestar.Set("ui.maxHeight", 0.1)
+			Polestar.Set("ui.maxHeight", 0.3)
 			GF.Render()
 			stub.advance(0.5)
-			local h = math.floor(F:GetHeight() + 0.5)
+			local r = { goals = P.goals.psOver or false, body = GF.parts.view.psOver or false,
+				within = F:GetHeight() <= GF.CapHeight() - Polestar.UI.ClassToast.Reserved() + 0.5 }
 			Polestar.Set("ui.maxHeight", 0.5)
 			GF.Render()
 			stub.advance(0.5)
-			return h
+			return r
 		end
 		local house = snap()
 		house.tipCompact, house.tip, house.capped = tipIn(true), tipIn(false), tall()
@@ -1494,7 +1577,9 @@ fn a_skin_answers_which_parts_the_guide_window_shows_against_the_default_and_the
 	assert_eq!((f["doneLine"].clone(), f["doneRows"].clone()), (json!(false), json!(1)), "done goals kept in place as rows, no line: {out}");
 	assert_eq!(f["head"], false, "Up next without its heading: {out}");
 	assert!(f["upRows"].as_u64().unwrap_or(0) > 0, "its rows shown though Up next is folded: {out}");
-	assert!(n(&f["capped"]) > n(&h["capped"]), "the goals area kept whole past the cap, the window taller: {out}");
+	assert_eq!(h["capped"], json!({ "goals": true, "body": false, "within": true }), "the house: the goals area scrolls under the cap: {out}");
+	assert_eq!(f["capped"]["goals"], false, "the goals area kept whole: {out}");
+	assert_eq!(f["capped"]["within"], true, "the window still within the cap, its body scrolling: {out}");
 	assert_eq!(out["back"], out["house"], "without the skin, as it was: {out}");
 }
 
@@ -1590,7 +1675,7 @@ fn a_game_look_s_card_keeps_its_ground_and_gold_edge_under_the_window_s_art() {
 	for id in ["polestar", "halo", "hearth"] {
 		assert_eq!(out[id], json!([false, false, false]), "{id}: no game frame to hint at");
 	}
-	for (id, ground) in [("forever", "000000"), ("blizzard", "000000"), ("classic", "171730")] {
+	for (id, ground) in [("forever", "1b1a18"), ("blizzard", "000000"), ("classic", "171730")] {
 		assert_eq!(out[id], json!([true, ground, "9a7a34"]), "{id}: its panel's ground under a gold edge");
 	}
 }

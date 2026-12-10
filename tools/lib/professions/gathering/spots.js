@@ -6,7 +6,7 @@
 //   node tools/polestar.js profession gathering spots --check   # exit 1 when it is out of date (writes nothing)
 //
 // The herb, ore and fishing pool spawns of objects.json (role herb, mine or fishing; Forever's own starting-area
-// nodes, which carry no role, by name: FOREVER_NODES), with the skill each kind asks (tables.js; a fishing pool:
+// nodes, which carry no role, by name: FOREVER_KINDS), with the skill each kind asks (tables.js; a fishing pool:
 // Fishing 1). A kind's points on a map within SPOT_YARDS of a spot already made join it (the spot moves to their
 // middle). Ooze-covered nodes (an ooze guards them) and kinds tables.js has no skill for (instance-only veins) are
 // left out, as the routes leave them out.
@@ -14,7 +14,7 @@
 const path = require('node:path');
 const { ROOT } = require('../../paths');
 const { header } = require('../../generated');
-const { MINING_NODES, HERB_NODES, FOREVER_NODES } = require('./tables');
+const { MINING_NODES, HERB_NODES, FOREVER_KINDS } = require('./tables');
 const R = require('./route');
 const { dist } = require('../../route/geo');
 
@@ -40,7 +40,7 @@ function kindsOf(objects) {
 	for (const o of Object.values(objects)) {
 		if (!o || !o.name || /^Ooze Covered /.test(o.name)) continue;
 		let role = (o.roles || []).find((r) => LINES[r]);
-		if (!role && FOREVER_NODES.has(o.name)) role = MINING_NODES[o.name] !== undefined ? 'mine' : 'herb';
+		if (!role && FOREVER_KINDS.has(o.name)) role = MINING_NODES[o.name] !== undefined ? 'mine' : 'herb';
 		if (!role) continue;
 		const skill = role === 'mine' ? MINING_NODES[o.name] : role === 'herb' ? HERB_NODES[o.name] : 1;
 		if (skill === undefined) continue;

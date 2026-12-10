@@ -114,7 +114,7 @@
 		"recordedCrossings": 0,
 		"shippedCrossings": 54,
 		"timetables": 15,
-		"portals": 11,
+		"portals": 13,
 		"teleports": 8
 	},
 	"taxi": {
@@ -7354,6 +7354,38 @@
 				"source": "gameobject 617085 spawn (Forever world DB) -> recorded arrivals at 2521:66.3,79.7 beside Elaadrin Evengale (3 people)"
 			},
 			{
+				"id": "portal-skyborne-stormwind",
+				"name": "Stormwind City",
+				"area": 1519,
+				"a": {
+					"name": "Dalaran",
+					"area": 279,
+					"c": 0,
+					"wx": 450.7,
+					"wy": 446.2,
+					"map": 1416,
+					"x": 12.04,
+					"y": 56.21,
+					"f": "e"
+				},
+				"b": {
+					"name": "Stormwind City",
+					"area": 1519,
+					"c": 0,
+					"wx": -8999.8,
+					"wy": 856.4,
+					"map": 1453,
+					"x": 49.87,
+					"y": 86.67,
+					"f": "l",
+					"z": 29.6
+				},
+				"seconds": 6.5,
+				"faction": 1,
+				"race": "Skyborne",
+				"source": "gameobject 631299 spawn (Forever world DB) -> 52 recorded arrivals, every one at 1453:49.87,86.67 (35 High Order Skyborne)"
+			},
+			{
 				"id": "portal-rowboat-arathi-coast",
 				"name": "The Forbidding Sea",
 				"area": 308,
@@ -7366,7 +7398,7 @@
 					"map": 1437,
 					"x": 58.2,
 					"y": 6.9,
-					"f": "l"
+					"f": "e"
 				},
 				"b": {
 					"name": "The Forbidding Sea",
@@ -7377,7 +7409,7 @@
 					"map": 1417,
 					"x": 89.52,
 					"y": 77.86,
-					"f": "l"
+					"f": "e"
 				},
 				"seconds": 5,
 				"source": "gameobject 420054 spawn (Forever world DB) -> cameronmoten's Forever recording for quest 79242: from Wetlands to 1417:89.52,77.86"
@@ -7395,7 +7427,7 @@
 					"map": 1417,
 					"x": 89.6,
 					"y": 78,
-					"f": "l"
+					"f": "e"
 				},
 				"b": {
 					"name": "Thandol Span",
@@ -7406,7 +7438,7 @@
 					"map": 1417,
 					"x": 53.62,
 					"y": 91.64,
-					"f": "l"
+					"f": "e"
 				},
 				"seconds": 5,
 				"source": "gameobject 420054 spawn (Forever world DB) -> cameronmoten's Forever recording for quest 79242: from the coast to 1417:53.62,91.64"
@@ -7438,6 +7470,34 @@
 				"seconds": 5,
 				"npc": "Sanath Lim-yo",
 				"source": "creature 8395 spawn (classic-db) -> spell_target_position 12510"
+			},
+			{
+				"id": "portal-azshara-tower-down",
+				"name": "Sanath Lim-yo's camp",
+				"area": 0,
+				"a": {
+					"name": "Nyrill",
+					"c": 1,
+					"wx": 3777.1,
+					"wy": -4619.2,
+					"map": 1447,
+					"x": 26.47,
+					"y": 46.27,
+					"f": "e"
+				},
+				"b": {
+					"name": "Sanath Lim-yo's camp",
+					"c": 1,
+					"wx": 3641,
+					"wy": -4702,
+					"map": 1447,
+					"x": 28.1,
+					"y": 50.3,
+					"f": "e"
+				},
+				"seconds": 5,
+				"npc": "Nyrill",
+				"source": "creature 8399 spawn (classic-db) -> spell_target_position 12520"
 			}
 		],
 		"teleports": [
@@ -7464,7 +7524,8 @@
 					"map": 1453,
 					"x": 49.09,
 					"y": 86.99,
-					"f": "l"
+					"f": "l",
+					"z": 29.6
 				}
 			},
 			{
@@ -7484,7 +7545,8 @@
 					"map": 1455,
 					"x": 25.52,
 					"y": 8.41,
-					"f": "e"
+					"f": "e",
+					"z": 501.1
 				}
 			},
 			{
@@ -7504,7 +7566,8 @@
 					"map": 1458,
 					"x": 84.65,
 					"y": 16.32,
-					"f": "e"
+					"f": "e",
+					"z": -46.3
 				}
 			},
 			{
@@ -7524,7 +7587,8 @@
 					"map": 1457,
 					"x": 38.93,
 					"y": 81.36,
-					"f": "e"
+					"f": "e",
+					"z": 1334.3
 				}
 			},
 			{
@@ -7544,7 +7608,8 @@
 					"map": 1456,
 					"x": 22.35,
 					"y": 16.52,
-					"f": "e"
+					"f": "e",
+					"z": 111.2
 				}
 			},
 			{
@@ -7564,7 +7629,8 @@
 					"map": 1454,
 					"x": 38.57,
 					"y": 85.95,
-					"f": "e"
+					"f": "e",
+					"z": 59
 				}
 			},
 			{
@@ -7580,7 +7646,8 @@
 					"map": 1450,
 					"x": 56.26,
 					"y": 32.46,
-					"f": "e"
+					"f": "e",
+					"z": 512.1
 				}
 			}
 		]

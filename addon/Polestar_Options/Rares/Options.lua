@@ -39,7 +39,9 @@ end
 
 -- rares.enabled, the whole module's switch, in the first section's header.
 -- The alert's rows are their home; Alerts > Rare alert shows references, so
--- the words players looked for there are these rows' search terms too.
+-- the words players looked for there are these rows' search terms too. Play
+-- a sound is a reference itself: its home is Setup > Sounds
+-- (UI/Sounds.lua), with every sound's.
 register({
 	section = L["When a rare shows up"],
 	toggle = { kind = "toggle", key = "rares.enabled", label = L["Rares"], search = "rare, elite, silver dragon, rare spawn, treasure, chest",
@@ -59,9 +61,7 @@ register({
 				{ kind = "toggle", key = "rares.combatAlerts", label = L["Alert during combat"], disabled = alertsOff,
 					search = "combat, fight, in combat, visibility, alert in combat",
 					help = L["Off: an alert waits for the fight to end, if the rare was seen in the last minute."] },
-				{ kind = "toggle", key = "rares.sound", label = L["Play a sound"], disabled = alertsOff,
-					search = "sound, audio, chime, ding, alert sound",
-					help = L["One sound with each alert."] },
+				ns.Widgets.Ref("toggle", "rares.sound", { label = L["Play a sound"] }),
 				-- Under Play a sound too (nested).
 				{ kind = "dropdown", key = "rares.soundKit", label = L["Sound"], choices = sounds, disabled = soundOff, child = true,
 					search = "sound, audio, chime, ding, alert sound, which sound",
@@ -98,11 +98,11 @@ register({
 register({
 	page = L["Map"], tab = L["Rares, travel & zones"], section = L["Rares and treasures"],
 	controls = {
-		{ kind = "toggle", key = "rares.worldRares", label = L["Rares on the world map"], disabled = off,
+		{ kind = "toggle", key = "rares.worldRares", label = L["Rares on zone maps"], disabled = off,
 			help = L["Every known spawn point. Click one to see it in Rares; Shift-click for a waypoint."] },
 		{ kind = "toggle", key = "rares.minimapRares", label = L["Rares on the minimap"], disabled = off,
 			help = L["Loads the Codex at login."] },
-		{ kind = "toggle", key = "rares.worldTreasures", label = L["Treasures on the world map"], disabled = off,
+		{ kind = "toggle", key = "rares.worldTreasures", label = L["Treasures on zone maps"], disabled = off,
 			help = L["Every known treasure spot."] },
 		{ kind = "toggle", key = "rares.minimapTreasures", label = L["Treasures on the minimap"], disabled = off,
 			help = L["Loads the Codex at login."] },

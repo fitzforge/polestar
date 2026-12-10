@@ -67,7 +67,7 @@ test('the guide menu: the window bar on top, then groups, the reset alone and in
 	assert.equal(where('Open in new tab'), 0);
 	assert.ok(where('Settings') > 0);
 	if (where('Quick settings') !== -1) assert.equal(where('Quick settings'), where('Settings'));
-	assert.deepEqual(groups[groups.length - 1], ['Reset guide progress', '(danger,confirm)'], 'the reset stands alone, last, in the danger colour, asking twice');
+	assert.deepEqual(groups[groups.length - 1], ['Reset guide progress', '(danger,confirm)', 'Reset everything', '(danger,confirm)'], 'the two resets stand alone, last, in the danger colour, asking twice');
 });
 
 test('rows the header shows as buttons stay out of the menu, and come back when those buttons are off', () => {
@@ -119,7 +119,7 @@ test('a toggle bar: its buttons light while on, hovering one names it and its st
 		W.ShowMenu(anchor, {
 			{ caption = "Window", bar = {
 				{ text = "Compact mode", icon = "compact", checked = false, onClick = function() clicked = "compact" end },
-				{ text = "Pause", icon = "icon-dungeon", checked = true },
+				{ text = "Pause", icon = "pause", checked = true },
 				{ text = "Hide window", icon = "close" },
 			} },
 			{ separator = true },
@@ -147,13 +147,13 @@ test('a toggle bar: its buttons light while on, hovering one names it and its st
 		W.ShowMenu(anchor, { { text = "Close tab" } })
 		local gone = not bar:IsShown()
 		-- No caption of its own: no caption row, and a hover is a tooltip.
-		W.ShowMenu(anchor, { { bar = { { text = "Pause", icon = "icon-dungeon", checked = true } } }, { text = "Options" } }, { short = true })
+		W.ShowMenu(anchor, { { bar = { { text = "Pause", icon = "pause", checked = true } } }, { text = "Options" } }, { short = true })
 		local plain = m.Bar
 		local capH = bar:GetHeight()
 		stub.RunScript(plain.buttons[1], "OnEnter")
 		local tipText = GameTooltip.lines[1]
 		stub.RunScript(plain.buttons[1], "OnLeave")
-		W.ShowMenu(anchor, { { caption = "Window", bar = { { text = "Pause", icon = "icon-dungeon", checked = true } } }, { text = "Options" } }, { short = true })
+		W.ShowMenu(anchor, { { caption = "Window", bar = { { text = "Pause", icon = "pause", checked = true } } }, { text = "Options" } }, { short = true })
 		local capH2 = m.Bar:GetHeight()
 		emit({ plainH = capH, capH = capH2, tipText = tipText, rest = rest, hoverOff = hoverOff, back = back, hoverOn = hoverOn, hoverAction = hoverAction, lit = lit, fits = fits,
 			rowBelow = rowBelow, after = after, gone = gone })`);
@@ -184,4 +184,20 @@ test('a short menu shows every row past 12, with no filter box', () => {
 		local filter = rawget(PolestarMenu, "Filter")
 		emit({ shown = shown, filter = filter ~= nil and filter:IsShown() })`);
 	assert.deepEqual(out, { shown: 16, filter: false });
+});
+
+test('a keepOpen row (Free mode\'s order) runs and leaves the menu open, relabelled; another row still closes it', () => {
+	const [out] = run(`
+		local anchor = CreateFrame("Frame", nil, UIParent)
+		anchor:SetSize(100, 20)
+		anchor:SetPoint("CENTER")
+		local order = { text = "Order: balanced", tip = "Balanced", keepOpen = true }
+		order.onClick = function(it) it.text, it.tip = "Order: nearest first", "Nearest" end
+		local other = false
+		W.ShowMenu(anchor, { order, { text = "Other", onClick = function() other = true end } }, { short = true })
+		PolestarMenu.rows[1]:Click()
+		local kept = { PolestarMenu:IsShown(), PolestarMenu.rows[1].Text:GetText() }
+		PolestarMenu.rows[2]:Click()
+		emit({ kept = kept, closed = not PolestarMenu:IsShown(), other = other })`);
+	assert.deepEqual(out, { kept: [true, 'Order: nearest first'], closed: true, other: true });
 });

@@ -215,6 +215,54 @@ emit({ report = P.ReportText(), lines = P.ReportLines() })
 	assert!(lines.iter().any(|l| l.starts_with("  profiler: Polestar avg 0.25") && l.contains("most >10ms: OtherAddon 12")), "{lines:?}");
 }
 
+// Fitz's 0.4.4 probes: "timer ?" at 14 s in 35 minutes, the minimap route lines' driver, an OnUpdate script made after
+// login while the probe was off (no made-at name). Such a script goes by the frame it runs on, or that frame's nearest
+// named ancestor.
+#[test]
+fn an_onupdate_made_after_login_goes_by_its_frame_s_name() {
+	let out = run(
+		"",
+		r#"
+local host = CreateFrame("Frame", "PolestarTestHost")
+local child = CreateFrame("Frame", nil, host)
+child:SetScript("OnUpdate", Polestar.Safe(slow(3)))
+local own = CreateFrame("Frame", "PolestarTestOwn")
+own:SetScript("OnUpdate", Polestar.Safe(slow(2)))
+SlashCmdList.POLESTAR("perf")
+stub.advance(0.2)
+emit({ report = P.ReportText() })
+"#,
+	);
+	let report = out[0]["report"].as_str().unwrap();
+	assert!(report.contains("timer OnUpdate under PolestarTestHost"), "named by its nearest named ancestor: {report}");
+	assert!(report.contains("timer OnUpdate on PolestarTestOwn"), "named by its own frame: {report}");
+	assert!(!report.contains("timer ?"), "{report}");
+}
+
+// The game's addon profiler leaves clicks out; a button made with W.Button clicks through SafeCall, and the probe names
+// the click by the button's label.
+#[test]
+fn a_button_s_click_goes_by_its_label() {
+	let out = run(
+		"",
+		r#"
+local b = CreateFrame("Button")
+b.Label = b:CreateFontString()
+b.Label:SetText("Search")
+b.psClick = true
+local click = slow(4)
+b:SetScript("OnClick", function(self, ...) Polestar.SafeCall(click, self, ...) end)
+SlashCmdList.POLESTAR("perf")
+stub.RunScript(b, "OnClick", "LeftButton")
+stub.advance(0.1)
+emit({ report = P.ReportText() })
+"#,
+	);
+	let report = out[0]["report"].as_str().unwrap();
+	assert!(report.contains("call click Search"), "the click by its label: {report}");
+	assert!(!report.contains("call ?"), "{report}");
+}
+
 // #3640 (Fitz's 0.4.2.2 report): "timer ?" x3 and "call ?" with a 126.8 ms max, and a 416 ms frame with no name. The
 // OnUpdate scripts and tickers made as the addon loads (before anyone turns the probe on) and every ticker go by
 // where they were made; a SafeCall'd function by where it was called; a slow frame no handler accounts for says what
@@ -245,7 +293,7 @@ debugstack = at("UI/NameTargets.lua", 183)
 local f = CreateFrame("Frame")
 f:SetScript("OnUpdate", Polestar.Safe(slow(2.5)))
 stub.login()
--- After login: a ticker (named), and a plain ns.Safe made while the probe is off (gone soon, not noted).
+-- After login: a ticker (named), and a plain ns.Safe made while the probe is off (not noted: it goes by its frame).
 debugstack = at("Nav/Nav.lua", 322)
 Polestar.NewTicker(0.05, slow(2.4))
 debugstack = at("QoL/Breath.lua", 98)
@@ -275,8 +323,57 @@ emit({ report = P.ReportText() })
 	assert!(report.contains("timer Nav/Nav.lua:322 2.4 ms"), "a ticker by its line: {report}");
 	assert!(report.contains("call Nav/Nav.lua:211 2.8 ms"), "a SafeCall'd function by the line that called it: {report}");
 	assert!(report.contains("ms outside the handlers; loaded Polestar_Nav_EK"), "a slow frame outside the handlers says what loaded: {report}");
-	let unnamed = report.lines().filter(|l| l.contains(" ? ")).collect::<Vec<_>>();
-	assert!(!unnamed.is_empty() && unnamed.iter().all(|l| l.contains("timer ? 2.1")), "only the plain ns.Safe made after login with the probe off is unnamed: {unnamed:?}");
+	assert!(report.contains("timer OnUpdate on an unnamed frame 2.1"), "the plain ns.Safe made after login with the probe off goes by its frame: {report}");
+	assert!(!report.lines().any(|l| l.contains(" ? ")), "nothing unnamed: {report}");
+}
+
+// 0.4.5 RC3 (Fitz's report): frames of 1.6 and 2.4 s in the Undercity came out as "outside the handlers", the game's
+// profiler counting Polestar code the probe did not time. Its client hooks go through ns.Hook: a tooltip post-call
+// (Core/Hooks.lua's item lines), a secure hook (Core/Hooks.lua's HandleModifiedItemClick), a click script and a size
+// script are timed and named in the report; off, a hook runs as it is, the clock never read.
+#[test]
+fn client_hooks_tooltip_post_calls_and_clicks_are_timed_and_named() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_gear.lua"],
+		before: "function HandleModifiedItemClick() end".into(),
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Core/Compat.lua", "Core/Hooks.lua", "Core/Perf.lua"])],
+		login: true,
+		script: format!(
+			"{CLOCK}\n{}",
+			r#"
+local H = Polestar.Hooks
+H.ItemLines("test", slow(5))
+H.ItemClick("test", slow(3))
+local b = CreateFrame("Button")
+b:SetScript("OnClick", Polestar.Hook("click Test b", slow(4)))
+b:SetScript("OnSizeChanged", Polestar.Hook("size Test b", slow(2.5)))
+local passed = Polestar.Hook("hook Test", function(a, z) return a + z end)(2, 3)
+local function play()
+	stub.gear.showTooltip(GameTooltip, "item:2589")
+	HandleModifiedItemClick("item:2589")
+	stub.RunScript(b, "OnClick", "LeftButton")
+	stub.RunScript(b, "OnSizeChanged", 10, 10)
+	stub.advance(0.05)
+end
+play()
+local off = { reads = reads, calls = P.Calls(), passed = passed }
+SlashCmdList.POLESTAR("perf")
+play()
+SlashCmdList.POLESTAR("perf")
+emit({ off = off, report = P.ReportText() })
+"#
+		),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["off"]["reads"], 0, "off, a hook never reads the clock: {out}");
+	assert_eq!(out["off"]["calls"], 0, "off, nothing is timed: {out}");
+	assert_eq!(out["off"]["passed"], 5, "off, a hook is the function itself: {out}");
+	let report = out["report"].as_str().unwrap();
+	assert!(report.contains("  tooltip item 5.0/1 "), "the tooltip post-call by its name: {report}");
+	assert!(report.contains("  hook HandleModifiedItemClick Hooks 3.0/1 "), "the secure hook by the function it hooks and its file: {report}");
+	assert!(report.contains("  click Test b 4.0/1 "), "the click by its name: {report}");
+	assert!(report.contains("  size Test b 2.5/1 "), "a size script, which the client runs in the next frame's layout, by its name: {report}");
 }
 
 #[test]

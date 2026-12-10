@@ -1515,6 +1515,20 @@
 		],
 		"note": "Tooga's Quest (Tanaris; Tooga gives it, Torta takes it) is an escort: you lead Tooga back to Torta within 30 minutes (the world DB's quest text, timer and PARTY_ACCEPT flag). No text says escort, so the guide compiler's escort rule missed it. Both Tanaris guides route it. Its one objective line is the event \"Lead Tooga to Torta\", at Torta; the merged data listed it as a kill of Torta."
 	},
+	"1642": {
+		"set": {
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [6775]
+			}
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 20 people took The Tome of Divinity (1642), 19 of them with no NPC window open"
+		},
+		"note": "The Tome of Divinity (1642, Human Paladins) starts from the Tome of Divinity (6775) that Duthorian Rall hands over with the quest before it; the merged data also listed him as its giver, so the Westfall guide's accept named him and pointed at him. The accept is the tome's (`accept 1642 item 6775`)."
+	},
 	"1661": {
 		"set": {
 			"excl": []
@@ -1645,7 +1659,8 @@
 				"object": [
 					112877
 				]
-			}
+			},
+			"endItem": 7667
 		},
 		"source": [
 			{
@@ -1655,9 +1670,17 @@
 			{
 				"kind": "cmangos",
 				"ref": "classic-db: end"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-12-06: hand-ins at Talvash's Scrying Bowl at eight different places by eight people (Ironforge in five spots, the Badlands twice, Un'Goro Crater), six of them a few seconds after a cast of 9489, Talvash's Phial of Scrying's spell (#5239)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5239"
 			}
 		],
-		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl in Ironforge; Talvash del Kissel beside it was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612)."
+		"note": "Find the Gems (2201) is handed in at Talvash's Scrying Bowl; Talvash del Kissel beside it in Ironforge was also listed as an ender (from QuestieDB), so While you're here could offer the hand-in to him (#2546 sweep, the same pattern as #2612). The bowl is called up wherever Talvash's Phial of Scrying (7667) is used, so the hand-in guide sent players to Ironforge for nothing (#5239): `endItem`."
 	},
 	"2358": {
 		"remove": true,
@@ -1729,13 +1752,26 @@
 				],
 				"object": [],
 				"item": []
+			},
+			"excl": [
+				7731
+			]
+		},
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "recording",
+				"ref": "rec.py offers 4568 / quest 7731 (2026-11-27): Anastasia Hartwell refused Tabetha's Task to the 3 people who had taken Stinglasher (7731) before her window (taken at 45, 46 and 47; refused at 45 with it in the log, and at 48 and 49 afterwards); the 14 people she offered it to had not taken Stinglasher yet"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4508 (Pooker, 0.4.3.1): a level 48 Horde shaman on the Horde route, which takes Stinglasher at Camp Mojache, could not take Tabetha's Task from Anastasia Hartwell"
 			}
-		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "Tabetha's Task: starts with Anastasia Hartwell (npc 4568), Bink (npc 5144), Jennea Cannon (npc 5497) and Deino (npc 5885); as its giver the merged data also listed Ursyn Ghull (npc 3048)."
+		],
+		"note": "Tabetha's Task: starts with Anastasia Hartwell (npc 4568), Bink (npc 5144), Jennea Cannon (npc 5497) and Deino (npc 5885); as its giver the merged data also listed Ursyn Ghull (npc 3048). Taking Stinglasher (7731, Hadoken Swiftstrider in Feralas) closes it for good, so Lookup's Zul'Farrak pick-up guide passes this lead-in once Stinglasher is taken and sends the player straight to Tabetha for Tiara of the Deep (2846), which needs no lead-in (#4508). The other way it is only while it is in the log: Hadoken offers Stinglasher once Tabetha's Task is handed in or abandoned (guide-fixes 4487-stinglasher-tabethas-task-tip)."
 	},
 	"2924": {
 		"set": {
@@ -2461,7 +2497,11 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Milked"
+					"text": "Milked",
+					"map": 1428,
+					"f": "l",
+					"x": 65.06,
+					"y": 23.69
 				}
 			]
 		},
@@ -2473,9 +2513,17 @@
 			{
 				"kind": "recording",
 				"ref": "players' in-game recordings (to 2026-11-25; excluded contributors left out): 8 people took Mother's Milk from Ragged John (9563); the game showed its one line as \"Milked\" at every accept"
+			},
+			{
+				"kind": "questie",
+				"ref": "quest 4866 objectiveText: return to Ragged John while poisoned so that he can milk you"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "units 9563 Ragged John: one spawn, Burning Steppes 65,23.8 (Flame Crest); quests 4866 end: unit 9563"
 			}
 		],
-		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed."
+		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed. The event happens at Ragged John (the quest text sends the poisoned player back to him; our mechanics notes say to leave the instance with the poison still on and go to him at Flame Crest), so it has his place: after the run the hand-in guide leads there first, before the poison wears off, and says it must still be on."
 	},
 	"4901": {
 		"set": {
@@ -2579,6 +2627,22 @@
 			}
 		],
 		"note": "The Ruins of Kel'Theril (5244) is offered after either To Winterspring! (5249) or Starfall (5250), which lead to it and exclude each other. The merged data also asked for both at once, a need no player could meet; it goes, and the two stay the quest's lead-ins."
+	},
+	"5301": {
+		"set": {
+			"classes": null
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "Forever server data (world database dump 2026-11-10): quest_template_addon 5301 has AllowableClasses 0 (any class), as its Alliance twin 5283 and the Weaponsmith quests 5284 and 5302"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "pfQuest's Classic data: The Art of the Armorsmith (5301) has no class limit"
+			}
+		],
+		"note": "The Art of the Armorsmith for the Horde (Okothos Ironrager, Orgrimmar) is every Horde blacksmith's at Blacksmithing 200 and level 40; the merged data limited it to Warriors and Paladins, so the Armorsmith steps of the Blacksmithing guide hid its accept from every other class."
 	},
 	"5321": {
 		"set": {
@@ -2955,15 +3019,60 @@
 					"x": 73.4,
 					"y": 36.8
 				}
-			]
+			],
+			"pre": [],
+			"preAny": []
 		},
 		"source": [
 			{
 				"kind": "in-game-check",
 				"ref": "#3706: Doctor Gregory Victor (12920) in Hammerfall (1417 73.3,36.9); the wounded soldiers are in the room with him"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Doctor Gregory Victor (12920) offered Triage to a level-36 Troll Hunter who had never had Horde Trauma (6623) in the log or handed in"
 			}
 		],
-		"note": "Triage (6622, Horde): Doctor Gregory Victor and the wounded soldiers are in Hammerfall (Arathi Highlands 73.3,36.9), not at the Alliance clinic in Theramore."
+		"note": "Triage (6622, Horde): Doctor Gregory Victor and the wounded soldiers are in Hammerfall (Arathi Highlands 73.3,36.9), not at the Alliance clinic in Theramore. He offers it with no prerequisite on Forever: the merged data made it follow Horde Trauma (6623), the Orgrimmar First Aid trainer's errand to him."
+	},
+	"6624": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Doctor Gustaf VanHowzen (12939) offered Triage to a level-40 Dwarf Shaman and a level-45 Dwarf Paladin, neither with Alliance Trauma (6625) in the log or handed in; the Shaman handed it in"
+			}
+		],
+		"note": "Triage (6624, Alliance) has no prerequisite on Forever: Doctor Gustaf VanHowzen in Theramore offers it from level 35. The merged data made it follow Alliance Trauma (6625), the Ironforge First Aid trainer's errand to him."
+	},
+	"6610": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Dirge Quikcleave (8125) offered Clamlette Surprise to a level-38 Gnome Warlock, a level-42 Dwarf Paladin (who handed it in), a level-43 Undead Paladin and a level-44 Orc Shaman, none with To Gadgetzan You Go! (6611) or I Know A Guy... (6612) in the log or handed in"
+			}
+		],
+		"note": "Clamlette Surprise (6610) has no prerequisite on Forever: Dirge Quikcleave in Gadgetzan offers it from level 35. The merged data made it follow the capital cooking trainers' errands to him (6611 Horde, 6612 Alliance)."
+	},
+	"6607": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Nat Pagle (12919) offered Nat Pagle, Angler Extreme to eight people at levels 35-46 (among them a level-37 Night Elf Priest, a level-36 Troll Warlock and a level-35 Human Hunter), none with You Too Good. (6608) or I Got Nothin' Left! (6609) in the log or handed in"
+			}
+		],
+		"note": "Nat Pagle, Angler Extreme (6607) has no prerequisite on Forever: Nat Pagle offers it from level 35. The merged data made it follow the capital fishing trainers' errands to him (6608 Horde, 6609 Alliance)."
 	},
 	"6641": {
 		"set": {
@@ -3222,6 +3331,110 @@
 			"ref": "creature_queststarter/gameobject_queststarter"
 		},
 		"note": "Mor'zul Bloodbringer: starts with Spackle Thornberry (npc 5520), Martha Strain (npc 5753), Kurgul (npc 5815) and Jubahl Corpseseeker (npc 6382); as its giver the merged data also listed Greshka (npc 12807)."
+	},
+	"7643": {
+		"set": {
+			"pre": [
+				7640,
+				7642
+			],
+			"preAll": [
+				7640,
+				7642
+			],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5184 (bosse-forever, 0.4.4.2): with Grimand's Finest Work (7648) handed in and Exorcising Terrordale (7640) not, Lord Grayson Shadowbreaker did not offer Ancient Equine Spirit; the report was filed with Exorcising Terrordale in the log at 0/25; the reporter's quest log has Ancient Equine Spirit taken one second after Exorcising Terrordale was handed in (2 Dec 2026, 16:47:45 and 16:47:46 UTC)"
+			},
+			{
+				"kind": "cmangos",
+				"ref": "classic-db quest facts: 7643 prev 7642, 7641 prev 7640"
+			}
+		],
+		"note": "Ancient Equine Spirit (7643, Lord Grayson Shadowbreaker) opens only once Exorcising Terrordale (7640) is handed in as well as Collection of Goods (7642). The data had Collection of Goods only, which in Classic came after Exorcising Terrordale through The Work of Grimand Elmore (7641); on Forever the reporter took The Work of Grimand Elmore straight after Lord Grayson Shadowbreaker (7638), before Exorcising Terrordale, so While you're here offered Ancient Equine Spirit at Lord Grayson before he would give it (#5184)."
+	},
+	"7652": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "A Blue Light Bargain (7652), Derotain Mudsipper's first Blacksmithing quest in Gadgetzan, asks Blacksmithing 240 on Forever, not the 265 the quest data and the world database keep from Classic. Forever moved the Imperial Plate plans 25 points down (the belt's from 265 to 240), and a recorded blacksmith of 243 handed this quest in and was offered all seven plan quests after it. 240 is the lowest skill his plans can be learned at; an in-game check settles whether he asks 240 or a few points more."
+	},
+	"7653": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Belt (7653) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The crafting guide sends smiths to him at 240 for the belt plans and at 245 for the bracers plans."
+	},
+	"7654": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Boots (7654) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 270."
+	},
+	"7655": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Bracer (7655) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 245."
+	},
+	"7656": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Chest (7656) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 275."
+	},
+	"7657": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Helm (7657) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 270."
+	},
+	"7658": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, then handed this one in"
+		},
+		"note": "Imperial Plate Leggings (7658) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it and handed it in. The plans it gives are learned at 280."
+	},
+	"7659": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Shoulders (7659) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 240."
 	},
 	"7790": {
 		"set": {
@@ -4519,6 +4732,52 @@
 		],
 		"note": "The Paladin Cloak of the Divine Storm chain: Ursula Deline's It Must Be Destroyed (78092) follows her Earning Your Salt (78091). The merged data had no prerequisite."
 	},
+	"78124": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209843, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Nar'thalas Almanac is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409496) only gives the book (item 209843), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78127": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209844, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Dalaran Digest is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Dalaran Digest (object 409501) only gives the book (item 209844), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
 	"78132": {
 		"set": {
 			"classes": 1
@@ -4567,6 +4826,167 @@
 		],
 		"note": "Dragonslayer's Lance, Alonso's third quest, is a Warrior quest like Dragonslayer's Helm (78132)."
 	},
+	"78142": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209845, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Bewitchments and Glamours is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Spellbook (object 409562) only gives the book (item 209845), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78143": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209846, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Secrets of the Dreamers is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409692) only gives the book (item 209846), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78145": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209847, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Arcanic Systems Manual is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Manual (object 409700) only gives the book (item 209847), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78146": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209848, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Goaz Scrolls is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409717) only gives the book (item 209848), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78147": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209849, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Crimes Against Anatomy is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Spellbook (object 409735) only gives the book (item 209849), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78148": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209850, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Runes of the Sorcerer-Kings is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409731) only gives the book (item 209850), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"78149": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 209851, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Fury of the Land is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 409711) only gives the book (item 209851), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
 	"78261": {
 		"set": {
 			"classes": 8,
@@ -4614,6 +5034,167 @@
 			"ref": "Factoruide row: class mask 8 (Rogue)"
 		},
 		"note": "The Horn of Xelthos (C's payment, from the same Dead Drop near Pyrewood Village: the Pyrewood Signet Ring) is a Rogue quest on Forever: Forever limits it to Rogues (class mask 8). The merged data had no class, so the class-quest card knew it only from the Rogue guide that takes it."
+	},
+	"79091": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 203754, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Archmage Antonidas: The Unabridged Autobiography is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Library Book (object 386691) only gives the book (item 203754), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79092": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 203755, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Archmage Theocritus' Research Journal is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Library Book (object 386759) only gives the book (item 203755), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79093": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 208860, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Rumi of Gnomeregan: The Collected Works is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Gnomish Tome (object 408014) only gives the book (item 208860), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79094": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 207972, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Lessons of Ta'zo is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Mural of Ta'zo (object 405149) only gives the book (item 207972), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79095": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 208185, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Apothecary's Metaphysical Primer is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Apothecary Society Primer (object 405879) only gives the book (item 208185), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79096": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 210177, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Ataeric: On Arcane Curiosities is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Arcane Secrets (object 410299) only gives the book (item 210177), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79097": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 208800, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Baxtan: On Destructive Magics is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Goblin Tome (object 407566) only gives the book (item 208800), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"79242": {
 		"set": {
@@ -4809,6 +5390,14 @@
 	},
 	"79535": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -4817,11 +5406,21 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "Basilisks: Should Petrification be Feared?: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 213165, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Basilisks: Should Petrification be Feared? is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Research Notes (object 421526) only gives the book (item 213165), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Basilisks: Should Petrification be Feared?: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
 	},
 	"78676": {
 		"set": {
@@ -4834,6 +5433,18 @@
 			}
 		],
 		"note": "The Eye of Bhossca (C's second job, the Dead Drop near Pyrewood Village) comes with C's letter, which arrives in a capital city's mailbox at level 30 once the horn job is done; only then does the Dead Drop offer it. The merged data lists a minimum of 25, so the Rogue guide and the class-quest heads-up offered it five levels early."
+	},
+	"80526": {
+		"set": {
+			"byLetter": true
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5228 (Besmer, 0.4.4.2): a level 49 Skyborne Rogue with C's jobs (The Horn of Xelthos 78307, The Eye of Bhossca 78699) handed in was not offered Fool Me Twice by Fahrad; after a visit to a capital city a letter arrived in the mailbox, and only then did Fahrad offer it. The minimum level of 45 in the data is right"
+			}
+		],
+		"note": "Fool Me Twice (Fahrad, Ravenholdt Manor; it leads to The Talisman of Kazdor 80411 in Zul'Farrak) comes after a letter, like C's jobs before it: once the earlier Rogue class quests are done, the letter arrives in the mailbox on the next visit to a capital city, and only then does Fahrad offer it. No game call tells whether the letter has come, so Zul'Farrak's pick-up guide and the combined dungeon pick-ups sent rogues to Ravenholdt with nothing to take; the flag puts that on the accept."
 	},
 	"78830": {
 		"set": {
@@ -4879,6 +5490,144 @@
 			}
 		],
 		"note": "Stepping Stones (Cozy Sleeping Bag chain) is offered at the second Burned-Out Remains, once ... and that note you found is handed in there: Horde 79007 (the Barrens remains, then Westfall), Alliance 79008 (Westfall, then the Barrens). The merged data had no prerequisite, so the c15 Horde route accepted it at the Barrens remains south of Camp Taurajo (horde/04-the-barrens:659), a step no player could do (c15 review)."
+	},
+	"79947": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215683, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Geomancy: The Stone-Cold Truth is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 423895) only gives the book (item 215683), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79948": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215815, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Defensive Magics 101 is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Manual (object 423896) only gives the book (item 215815), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79949": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215816, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Web of Lies: Debunking Myths and Legends is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 423897) only gives the book (item 215816), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79951": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215820, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Mummies: A Guide to the Unsavory Undead is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Scrolls (object 423899) only gives the book (item 215820), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79952": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215822, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "RwlRwlRwlRwl! is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Waterlogged Book (object 423900) only gives the book (item 215822), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"79953": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215824, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Ludite's Guide to Caring for Your Demonic Pet is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 423901) only gives the book (item 215824), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"79980": {
 		"set": {
@@ -4932,6 +5681,14 @@
 	},
 	"79950": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -4940,14 +5697,55 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 215817, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Demons and You is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Mysterious Book (object 423898) only gives the book (item 215817), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Demons and You: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+	},
+	"81947": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
 		},
-		"note": "Demons and You: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220345, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Sanguine Sorcery is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441247) only gives the book (item 220345), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"81949": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -4956,14 +5754,101 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220346, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Legends of the Tidesages is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441248) only gives the book (item 220346), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Legends of the Tidesages: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+	},
+	"81951": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
 		},
-		"note": "Legends of the Tidesages: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Garion Wendell (npc 211033)."
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220347, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Liminal and the Arcane is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441249) only gives the book (item 220347), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"81952": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220348, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Everyday Etiquette is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441250) only gives the book (item 220348), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"81953": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220349, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Stonewrought Design is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441251) only gives the book (item 220349), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"81954": {
 		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					211022,
@@ -4972,11 +5857,67 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220350, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Venomous Journeys is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441252) only gives the book (item 220350), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Venomous Journeys: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Owen Thadd (npc 211022)."
+	},
+	"81955": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
 		},
-		"note": "Venomous Journeys: ends with Owen Thadd (npc 211022) and Garion Wendell (npc 211033); as its ender the merged data lacked Owen Thadd (npc 211022)."
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220352, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Mind of Metal is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441253) only gives the book (item 220352), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"81956": {
+		"set": {
+			"start": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 220353, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "This library book's quest (84147) is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441254) only gives the book (item 220353), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"84147": {
 		"set": {
@@ -5343,6 +6284,121 @@
 		],
 		"note": "An Earnest Proposition 84162 is the Warrior's version (the Bracers of Valor of 8920) for Mokvar in Orgrimmar, before A Supernatural Device (8923). The data had no class for it, so every Horde class could be sent to take it (#4025)."
 	},
+	"84395": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228132, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Undead Potatoes is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463213) only gives the book (item 228132), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84397": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228134, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Northern Kalimdor - A Comprehensive Guide is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463209) only gives the book (item 228134), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84399": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228136, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Ka-Boom! is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463214) only gives the book (item 228136), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84400": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228138, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "The Knight and the Lady is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463208) only gives the book (item 228138), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
+	"84401": {
+		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			}
+		},
+		"source": [
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228140, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Scourge: Undead Menace or Misunderstood? is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463212) only gives the book (item 228140), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+	},
 	"97411": {
 		"set": {
 			"classes": 2,
@@ -5388,6 +6444,14 @@
 	},
 	"84396": {
 		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					5497,
@@ -5406,12 +6470,28 @@
 			{
 				"kind": "factoruide",
 				"ref": "Factoruide row: race mask 0, no class mask, seen in game"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228133, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Magma or Lava?: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825). Forever opened this library book to everyone: its quest data has no race or class limit (Forever's change notes: classes none instead of Mage); the race limit is dropped on the factoruide row's race mask 0. The merged data kept Season of Discovery's Mage and Alliance limits, so Polestar showed it as a Mage class quest."
+		"note": "Magma or Lava? is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463206) only gives the book (item 228133), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Magma or Lava?: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825). Forever opened this library book to everyone: its quest data has no race or class limit (Forever's change notes: classes none instead of Mage); the race limit is dropped on the factoruide row's race mask 0. The merged data kept Season of Discovery's Mage and Alliance limits, so Polestar showed it as a Mage class quest."
 	},
 	"84398": {
 		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					5497,
@@ -5420,14 +6500,32 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "A Study of the Light: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228135, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "A Study of the Light is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463207) only gives the book (item 228135), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). A Study of the Light: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
 	},
 	"84402": {
 		"set": {
+			"start": {
+				"npc": [
+					5497,
+					7825
+				],
+				"object": [],
+				"item": []
+			},
 			"end": {
 				"npc": [
 					5497,
@@ -5436,11 +6534,21 @@
 				"object": []
 			}
 		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "Necromancy 101: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "client",
+				"ref": "ItemSparse: StartQuestID 0 on item 228141, so the book starts nothing"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			}
+		],
+		"note": "Necromancy 101 is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463211) only gives the book (item 228141), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Necromancy 101: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
 	},
 	"91294": {
 		"set": {
@@ -8798,6 +9906,18 @@
 		],
 		"note": "A Steed in Death as They Were in Life: each mount is inspected through its window, a talk; the data counted them as kills. The quest is for Undead only, as the 0.4.0 data had it; QuestieDB 1.1.2 opened it to every Horde race."
 	},
+	"97010": {
+		"set": {
+			"objectives": [
+				{ "type": "event", "id": null, "count": 1, "text": "Explosive Runeshards detonated", "map": 2482, "f": "l", "x": 53.46, "y": 33.38 }
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings: 25 people ran Blind Vengeance; its one line ticks at the tower, 53.46,33.38 on Mount Hyjal, beside whatever happens to die there (a squirrel for 3 of them), so it is the event, not a kill" },
+			{ "kind": "in-game-check", "ref": "#4915" }
+		],
+		"note": "Blind Vengeance (Mount Hyjal): one line, 'Explosive Runeshards detonated' x1, ticked where the players used the quest's Explosive Runeshard. The data build had read it as a kill of a Squirrel (1412), so the guide offered 'Kill Squirrel' wherever squirrels live, Moonglade included (#4915)."
+	},
 	"97017": {
 		"set": {
 			"objectives": [
@@ -11539,25 +12659,55 @@
 	"79362": {
 		"set": {
 			"races": 4294967373,
-			"classes": null
+			"classes": null,
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [
+					281147
+				]
+			},
+			"end": {
+				"npc": [
+					268
+				],
+				"object": []
+			}
 		},
 		"source": [
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (to 2026-11-08; excluded and suspect contributors left out): 4 people (2 established) took Grant's Shield (79362) from Grant's Mace: a Night Elf Priest, a Dwarf Shaman, a Gnome Priest and a Human Paladin; 3 handed it in to Sirra Von'Indi in Darkshire"
+				"ref": "players' in-game recordings (to 2026-11-19; excluded and suspect contributors left out): 51 people took Grant's Shield (79362), from the item, not from an NPC, with 48 hand-ins to Sirra Von'Indi in Darkshire"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 21 people looted Grant's Shield (281147) from Lost Knights (272291) in Duskwood"
 			},
 			{
 				"kind": "factoruide",
 				"ref": "Factoruide web row: classes any, side both"
 			}
 		],
-		"note": "Grant's Shield is a Duskwood quest started by an item (Grant's Mace) for any Alliance class and race, not a Dwarf Shaman quest: the merged data had the Shaman class and the Dwarf race from one source, which kept it out of every guide."
+		"note": "Grant's Shield is a Duskwood quest for any Alliance class and race, started by the Grant's Shield item that Lost Knights drop (Grant's Mace, from the Raven Hill skeletons, is what it asks for), not a Dwarf Shaman quest: the merged data had the Shaman class and the Dwarf race from one source, which kept it out of every guide. Only the item starts it and only Sirra Von'Indi takes it: the merged data also named Bath'rah the Windwatcher (6176), the Shaman chain's npc in Alterac, as giver and ender, a Season of Discovery leftover like the one dropped from Storm, Earth, and Fire (79361, #1760)."
 	},
 	"79363": {
 		"set": {
 			"level": 27,
 			"races": 4294967373,
-			"classes": null
+			"classes": null,
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [
+					281145
+				]
+			},
+			"end": {
+				"npc": [
+					268
+				],
+				"object": []
+			}
 		},
 		"source": [
 			{ "kind": "eg", "ref": "players' caches (EG Link), server quest data on build 1.60.1.70959: level 27" },
@@ -11571,11 +12721,15 @@
 				"ref": "its pair Grant's Shield (79362): 4 people of four classes and races (correction 79362)"
 			},
 			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 7 people looted Silvia's Sword (281145) from Lost Defenders (272284) in Duskwood"
+			},
+			{
 				"kind": "factoruide",
 				"ref": "Factoruide web row: classes any, side both"
 			}
 		],
-		"note": "Silvia's Sword, the Duskwood pair of Grant's Shield (both from items, both handed in to Sirra Von'Indi), is open to any Alliance class and race; the merged data had the Shaman class and the Dwarf race. Silvia's Sword (79363) is a level 27 quest on Forever; the data had 26."
+		"note": "Silvia's Sword, the Duskwood pair of Grant's Shield (both from items, both handed in to Sirra Von'Indi), is open to any Alliance class and race; the merged data had the Shaman class and the Dwarf race. Silvia's Sword (79363) is a level 27 quest on Forever; the data had 26. Only the Silvia's Sword item, which Lost Defenders drop, starts it and only Sirra takes it: the merged data also named Bath'rah the Windwatcher (6176), the Shaman chain's npc in Alterac, as giver and ender (see 79362)."
 	},
 	"98517": {
 		"set": {
@@ -21052,6 +22206,14 @@
 		],
 		"note": "Thwarting Kolkar Aggression (786) has no prerequisite on Forever: Lar Prowltusk offers it to players who never did A Strategic Alliance (785). The merged data still listed that quest as a prerequisite."
 	},
+	"787": {
+		"set": { "breadcrumbFor": 788 },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#5208 (TadusPro, 0.4.3.1): a Troll Priest with Cutting Teeth (788) flagged complete and The New Horde (787) not complete could not pick 787 up" },
+			{ "kind": "eg", "ref": "players' caches (EG Link) server quest data, builds 1.60.1.70170 to 70450: 787 and Your Place in the World (4641) both name 788 as their next quest" }
+		],
+		"note": "The New Horde (787, Eitrigg in Orgrimmar) is a lead-in to Cutting Teeth (788), as Your Place in the World (4641) is: it ends at Gornek, who starts 788, the server names 788 as the next quest of both, and a player who had finished 788 without it could no longer take it (#5208). The merged data had no breadcrumb link for 787, only for 4641, so the Orgrimmar and Darkspear reputation guides kept asking for 787 after 788 was done. Not checked: whether Eitrigg still offers 787 while 788 is only in the log."
+	},
 	"1716": {
 		"set": { "pre": [], "preAny": [] },
 		"source": [
@@ -21280,12 +22442,25 @@
 		"note": "Whispering Horror Residue (95328) is a level 13 quest on Forever; the data had 10."
 	},
 	"96137": {
-		"set": { "level": 25 },
+		"set": {
+			"level": 25,
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [
+					281143
+				]
+			}
+		},
 		"source": [
 			{ "kind": "eg", "ref": "players' caches (EG Link), server quest data on build 1.60.1.70959: level 25" },
-			{ "kind": "questie", "ref": "QuestieDB 2026-11-20 build: quest 96137 questLevel 25" }
+			{ "kind": "questie", "ref": "QuestieDB 2026-11-20 build: quest 96137 questLevel 25" },
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 17 people looted Ira's Dagger (281143) from Lost Stalkers (272260) in Duskwood"
+			}
 		],
-		"note": "Ira's Dagger (96137) is a level 25 quest on Forever; the data had 24."
+		"note": "Ira's Dagger (96137) is a level 25 quest on Forever; the data had 24. Like Grant's Shield and Silvia's Sword (79362, 79363), it starts only from its item, which Lost Stalkers drop, and goes to Sirra Von'Indi in Darkshire: the merged data also named Bath'rah the Windwatcher (6176), the Shaman chain's npc in Alterac, as a giver (#4178)."
 	},
 	"96138": {
 		"set": { "level": 30 },
@@ -21526,6 +22701,21 @@
 			{ "kind": "questie", "ref": "QuestieDB 1.1.3: quest 92015's objective text asks you to make the skunks leave without killing them" }
 		],
 		"note": "Area Denial Skunks (Mount Hyjal): six skunks repelled. The data build had read the line as kills of a Rustleaf Fox killed nearby."
+	},
+	"92065": {
+		"set": {
+			"pre": [
+				86814
+			],
+			"preAny": [
+				86814
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01): one player was offered Blackmaw Reclamation by Gatekeeper Rageroar right after handing Blackmaw Counter-Offensive in to him; players still partway through the chain were not offered it" },
+			{ "kind": "in-game-check", "ref": "#4883: Gatekeeper Rageroar did not offer it to a player partway through the Blackmaw chain" }
+		],
+		"note": "Blackmaw Reclamation (92065, Gatekeeper Rageroar, Ursolan) is the dungeon quest at the end of the Blackmaw chain: it follows Blackmaw Counter-Offensive (86814), Gorn One Eye's task after Chieftain Bloodmaw (87346), which is handed in to Rageroar. The merged data had no prerequisite, so Blackmaw Hold's pick-up guide sent players to Rageroar for it at any point; three players found him with nothing to give."
 	},
 	"92169": {
 		"set": {
@@ -21777,6 +22967,20 @@
 			}
 		],
 		"note": "A Hero's Reward (Duke Hydraxis, Azshara) is not in the game on Forever for now: the live server describes none of Duke Hydraxis's chain, and two players at level 56 and 60 were offered nothing by him. The chain leads to the Molten Core, which is not among the raids announced for Forever. The quest leaves the data, so the Blackrock Spire pick-up guide stops sending players to him (#3171, #3392, #3522). Revisit when the Molten Core opens."
+	},
+	"7487": {
+		"remove": true,
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4979 (level 60 Horde, build 71139): standing at Lothos Riftwaker (14387) in Blackrock Mountain, Attunement to the Core was not offered; the Lookup guide for 7487 had been built from the quest's old Classic row"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (maintainer, #4979): Lothos Riftwaker refuses Attunement to the Core to 16 players at levels 55-60 and offers it to none"
+			}
+		],
+		"note": "7487 is the Classic Attunement to the Core that 7848 replaced; it is the row Lookup built its guide from. Lothos Riftwaker gives neither on Forever for now, and the Molten Core they open is not among the raids announced for Forever, so the quest leaves the data as 7848 did (#3171, #3392, #3522). Revisit when the Molten Core opens."
 	},
 	"7848": {
 		"remove": true,
@@ -22226,6 +23430,38 @@
 			}
 		],
 		"note": "A Paladin's Steed (94971, Danitha Morr at Bandarion Keep, the Forsaken paladins' warhorse) needs no earlier quest: Report to Danitha (97022, from Garen Largo, the Undercity's paladin trainer) only sends the player to her. The merged data had 97022 as its prerequisite, from players taking the two in a row, so a paladin who went straight to Danitha would have been told to fetch the errand first (#2898)."
+	},
+	"95196": {
+		"set": {
+			"objectives": [
+				{ "type": "talk", "id": 260271, "count": 1, "text": "Speak with Sully" }
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-11-27: 40 people (32 established) took Watch Yer Back from Sully McCleary (260146) in Theramore; at accept their quest log had one line, x1 \"Speak with Sully\" (French \"Parler à Sully\", German \"Sprecht mit Sully\"), and every one ticked it 1/1 at the window of Sully McCleary (260271, 1445 63.38,42.34), then handed the quest in to him"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4454 (imp, 0.4.3.1): Sully has to be spoken to before the quest can be handed in"
+			}
+		],
+		"note": "Watch Yer Back (Theramore, the start of the Alliance's Alcaz Prison chain) has one quest-log line: speak with Sully McCleary (260271), then hand the quest in to him. Our data had no objective, so the Alcaz Prison pick-up guide only said to hand it in (#4454)."
+	},
+	"95285": {
+		"set": {
+			"objectives": [
+				{ "type": "talk", "id": 260383, "count": 1, "text": "Speak with Sergeant Ulka" }
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-11-27: 25 people (21 established) took Right Place, Wrong Time; at accept their quest log had one line, x1 \"Speak with Sergeant Ulka\" (German \"Sprecht mit Sergeant Ulka\"), ticked 1/1 at the window of Sergeant Ulka (260383, 1445 70.27,18.94) by 24 of them, all of whom handed it in to him"
+			}
+		],
+		"note": "Right Place, Wrong Time (the Horde's Alcaz Prison chain, Sergeant Ulka in Dustwallow Marsh) has one quest-log line: speak with Sergeant Ulka, then hand the quest in to him. Our data had no objective, so the Alcaz Prison pick-up guide only said to hand it in: the Horde side of #4454 (Watch Yer Back)."
 	},
 	"95198": {
 		"set": {
@@ -22956,5 +24192,172 @@
 		"note": "Feralas Mission XVIII: Rescue Jamniss Treemender, a Nightmare Incursion quest in Feralas that no recording or report shows on Forever yet: kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it; its objectives from the server's quest record and the quest's text." },
 	"82068": { "set": {"objectives": [{"type": "talk", "id": 221479, "count": 1, "text": "Report to Field Captain Korlian or Field Captain Arunnel"}], "unseen": true},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): nobody ever met Field Captain Korlian (221479) or Field Captain Arunnel (221480); 81730, 81786, 81852, 81855, 81874 and 82068: 0 runs"}, {"kind": "tdb", "ref": "Forever server data (world database dump 2026-11-10): neither this quest nor Field Captain Korlian (221479) or Field Captain Arunnel (221480)"}, {"kind": "eg", "ref": "EG Link, players' caches (build 1.60.1.71091): one objective, credit 221479 x1"}, {"kind": "questie", "ref": "QuestieDB's Season of Discovery records: done by reporting to Field Captain Korlian (221479) or Arunnel (221480), either crediting 221479"}],
-		"note": "Fight the Nightmare Incursions, a Nightmare Incursion quest in the Hinterlands that no recording or report shows on Forever yet: kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it; its objectives from the server's quest record and the quest's text." }
+		"note": "Fight the Nightmare Incursions, a Nightmare Incursion quest in the Hinterlands that no recording or report shows on Forever yet: kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it; its objectives from the server's quest record and the quest's text." },
+	"94912": { "set": {"start": {"npc": [270459], "object": [], "item": []}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-27; excluded contributors left out): 10 people took Child of Nature, every one at Alfina Nightgaze's spot (builds 70790 to 71091), none at Archmage Ansirem Runeweaver; two level 13-14 Skyborne Druids opened Ansirem's window without it in their log and were offered nothing, then were offered it by Alfina 20 seconds later with the same log"},
+			{"kind": "tdb", "ref": "creature_queststarter: Alfina Nightgaze (270459) only"}],
+		"note": "Child of Nature: starts with Alfina Nightgaze (npc 270459), beside Archmage Ansirem Runeweaver in Alterac; as its giver the merged data also listed Ansirem (npc 2543), who doesn't offer it." },
+	"9339": { "set": {"start": {"npc": [16817], "object": [], "item": []}, "end": {"npc": [16817], "object": []}, "races": 4294967373},
+		"source": {"kind": "tdb", "ref": "creature_queststarter and creature_questender: Festival Loremaster (16817) only; quest_template AllowableRaces 77 (Alliance), as for its prerequisites Stealing Orgrimmar's Flame, Stealing Thunder Bluff's Flame and Stealing the Undercity's Flame (9324-9326)"},
+		"note": "A Thief's Reward (9339) is the Alliance's Midsummer reward for the three Horde capitals' flames: it starts and ends with the Festival Loremaster (npc 16817) and is for the Alliance. The merged data had the Horde's races on it and also listed the Festival Talespinner (npc 16818) as its giver and ender." },
+	"9365": { "set": {"start": {"npc": [16818], "object": [], "item": []}, "end": {"npc": [16818], "object": []}, "races": 8589934770},
+		"source": {"kind": "tdb", "ref": "creature_queststarter and creature_questender: Festival Talespinner (16818) only; quest_template AllowableRaces 178 (Horde), as for its prerequisites Stealing Stormwind's Flame, Stealing Ironforge's Flame and Stealing Darnassus's Flame (9330-9332)"},
+		"note": "A Thief's Reward (9365) is the Horde's Midsummer reward for the three Alliance capitals' flames: it starts and ends with the Festival Talespinner (npc 16818) and is for the Horde. The merged data had the Alliance's races on it and also listed the Festival Loremaster (npc 16817) as its giver and ender." },
+	"5542": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): Blood Tinged Skies (5543), taken with this quest, 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Demon Dogs: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"5543": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen, 65 runs by 39 people"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Blood Tinged Skies: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"5544": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): Blood Tinged Skies (5543), taken with this quest, 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Carrion Grubbage: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"97045": { "set": {"objectives": [{"type": "talk", "id": 267678, "count": 1, "text": "Pinto Horse"}, {"type": "talk", "id": 267674, "count": 1, "text": "Brown Horse"}, {"type": "talk", "id": 267677, "count": 1, "text": "Chestnut Mare"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 12 people ran Your First Horse at Katie Hunter; lines 1-3 (Pinto Horse, Brown Horse, Chestnut Mare) ticked as the window of the Pinto (267678), the Brown Horse (267674) and the Chestnut Mare (267677) in her pen opened, 11 people each"}],
+		"note": "Your First Horse (Katie Hunter, the Humans' free first mount): three lines, each a talk with one horse in her pen. The data had no objectives, so the guides could not point at the horses." },
+	"95511": { "set": {"objectives": [{"type": "talk", "id": 261529, "count": 1, "text": "Inspect the Striped Frostsaber"}, {"type": "talk", "id": 261578, "count": 1, "text": "Inspect the Striped Nightsaber"}, {"type": "talk", "id": 261579, "count": 1, "text": "Inspect the Spotted Frostsaber"}, {"type": "talk", "id": 265472, "count": 1, "text": "Inspect the Striped Dawnsaber"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 24 people ran Your First Feline Friend at Lelanai; lines 1-4 ticked as the window of the Riding Striped Frostsaber (261529), Striped Nightsaber (261578), Spotted Frostsaber (261579) and Striped Dawnsaber (265472) opened, 16-17 people each"}],
+		"note": "Your First Feline Friend (Lelanai, the Night Elves' free first mount): four lines, each a talk with one saber in the riding grounds. The data had no objectives." },
+	"97171": { "set": {"objectives": [{"type": "talk", "id": 268318, "count": 1, "text": "Pinto Horse"}, {"type": "talk", "id": 268314, "count": 1, "text": "Brown Horse"}, {"type": "talk", "id": 268316, "count": 1, "text": "Chestnut Mare"}, {"type": "talk", "id": 268313, "count": 1, "text": "Black Stallion"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 5 people, all established, took Unger Statforth's Your First Horse after Learning to Ride (97170); lines 1-4 ticked as the window of the Pinto (268318), the Brown Horse (268314), the Chestnut Mare (268316) and the Black Stallion (268313) at his stable opened; 4 of them picked the Black Stallion Bridle"}],
+		"note": "Your First Horse at Unger Statforth (Menethil Harbor): the Humans' free first mount with the Black Stallion among the choices, four lines, each a talk with one horse at his stable. The data had no objectives." },
+	"97205": { "set": {"races": 12884901888},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 16 people took Learning to Ride from Genn Fairweather, 8 of them Horde Skyborne and 8 Alliance Skyborne, and both sides went on to Your First Riding Galestrider (96996), which the data already gives both"}],
+		"note": "Learning to Ride (Genn Fairweather) is for every Skyborne, Horde and Alliance; the data had the Alliance Skyborne only, so a Horde Skyborne's guide could not lead to the free Galestrider." },
+	"99210": { "set": {"objectives": [{"type": "talk", "id": 276737, "count": 1, "text": "Swift Gray Ram"}, {"type": "talk", "id": 276779, "count": 1, "text": "Swift Brown Ram"}, {"type": "talk", "id": 276783, "count": 1, "text": "Swift White Ram"}], "start": {"npc": [1261], "object": [], "item": []}, "end": {"npc": [1261], "object": []}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Dwarf, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people), and took and handed it in at Veron Amberstill"}],
+		"note": "Veron Amberstill's An Epic Ride (the Dwarves' free swift ram): each armored mount is inspected through its window, a talk; the data counted them as kills, and had no giver." },
+	"99215": { "set": {"objectives": [{"type": "talk", "id": 276833, "count": 1, "text": "Swift Brown Wolf"}, {"type": "talk", "id": 276805, "count": 1, "text": "Swift Gray Wolf"}, {"type": "talk", "id": 276832, "count": 1, "text": "Swift Timber Wolf"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Orc, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people)"}],
+		"note": "Ogunaro Wolfrunner's An Epic Ride (the Orcs' free swift wolf): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99217": { "set": {"objectives": [{"type": "talk", "id": 276877, "count": 1, "text": "Great Gray Kodo"}, {"type": "talk", "id": 276876, "count": 1, "text": "Great Brown Kodo"}, {"type": "talk", "id": 276879, "count": 1, "text": "Great White Kodo"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Tauren, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people)"}],
+		"note": "Harb Clawhoof's An Epic Ride (the Tauren's free great kodo): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99211": { "set": {"objectives": [{"type": "talk", "id": 276793, "count": 1, "text": "Ochre Skeletal Warhorse"}, {"type": "talk", "id": 276797, "count": 1, "text": "Purple Skeletal Warhorse"}, {"type": "talk", "id": 276796, "count": 1, "text": "Green Skeletal Warhorse"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99211: the same three mounts, by id, as its objectives"}],
+		"note": "Zachariah Post's An Epic Ride (Undead): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99213": { "set": {"objectives": [{"type": "talk", "id": 276785, "count": 1, "text": "Swift Brown Steed"}, {"type": "talk", "id": 276786, "count": 1, "text": "Swift Palomino"}, {"type": "talk", "id": 276787, "count": 1, "text": "Swift White Steed"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99213: the same three mounts, by id, as its objectives"}],
+		"note": "Katie Hunter's An Epic Ride (Humans): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99214": { "set": {"objectives": [{"type": "talk", "id": 276730, "count": 1, "text": "Swift Stormsaber"}, {"type": "talk", "id": 276731, "count": 1, "text": "Swift Mistsaber"}, {"type": "talk", "id": 276732, "count": 1, "text": "Swift Frostsaber"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99214: the same three mounts, by id, as its objectives"}],
+		"note": "Lelanai's An Epic Ride (Night Elves): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99216": { "set": {"objectives": [{"type": "talk", "id": 265762, "count": 1, "text": "Swift Empyrean Galestrider"}, {"type": "talk", "id": 265761, "count": 1, "text": "Swift Stormy Galestrider"}, {"type": "talk", "id": 265760, "count": 1, "text": "Swift Umber Galestrider"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99216: the same three mounts, by id, as its objectives"}],
+		"note": "Genn Fairweather's An Epic Ride (Skyborne): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99218": { "set": {"objectives": [{"type": "talk", "id": 276803, "count": 1, "text": "Swift Blue Raptor"}, {"type": "talk", "id": 276800, "count": 1, "text": "Swift Olive Raptor"}, {"type": "talk", "id": 276801, "count": 1, "text": "Swift Orange Raptor"}]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+			{"kind": "questie", "ref": "quest 99218: the same three mounts, by id, as its objectives"}],
+		"note": "Zjolnir's An Epic Ride (Trolls): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"99209": { "set": {"start": {"npc": [4772], "object": [], "item": []}, "end": {"npc": [1261], "object": []}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one Dwarf (established) who ran Swift as the Wind took it from Ultham Ironhorn and handed it in at Veron Amberstill, then took An Epic Ride (99210) there"},
+			{"kind": "recording", "ref": "the quest text the same player saw at Ultham Ironhorn: \"Learn the Journeyman Riding skill from Ultham Ironhorn.\""}],
+		"note": "Swift as the Wind for Dwarves: Ultham Ironhorn gives it, Veron Amberstill takes it, as Learning to Ride (97018) at 40. The data had no giver or ender." },
+	"94792": {
+		"set": {
+			"excl": [
+				6063,
+				6064,
+				94978
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-12-01 (excluded contributors left out): Josephine Carson (251507) offered Taming the Beast (94792) to every hunter of level 10 or more who had no other Taming the Beast chain behind them (16 Human, 1 Dwarf, 1 Night Elf and 1 Skyborne person) and refused it to 16 Dwarf, Night Elf and Skyborne people at levels 10-29; 8 of those had the Dwarf (6064-6086), Night Elf (6063-6103) or Skyborne (94978-94050) chain handed in on record, and nobody with one of those chains was ever offered it"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4682"
+			}
+		],
+		"note": "Josephine Carson's Taming the Beast in Goldshire is one of the hunter chains that teach Tame Beast: a hunter who did their own start zone's chain (Grif Wildheart's in Dun Morogh, Dazalar's in Teldrassil, the Skyborne one on Zephras Isle) is refused it, and one who did none can take it at 10 whatever their race. Our data had no exclusion, so the Elwynn Forest guide sent Dwarf and Night Elf hunters to her for a quest she would not give (#4682)."
+	},
+	"97029": {
+		"set": {
+			"direct": true
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-12-01 (excluded contributors left out): 3 people (2 established) handed Eluvi'ana in to Ealaane Nimbuswalker (259012) with no accept and the quest never in the log; her window offered it only once they carried the Ancient Skyborne Blade, and refused it right after The Ancient Hilt's hand-in"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4581"
+			}
+		],
+		"note": "Eluvi'ana (97029, Zephras Isle) is handed in at one talk with Ealaane Nimbuswalker while carrying the Ancient Skyborne Blade (264501, from an Ancient Sword), and never enters the log; she offers it only with the blade in the bags. The quest's guide in Lookup asked players to accept it first, after The Ancient Hilt (#4581)."
+	},
+	"7181": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "rec.py offers 13840 (archive to 2026-12-06, excluded contributors left out): Warmaster Laggrond refused The Legend of Korrak to 9 people (9 established) who could take it, at levels 52 to 60, and never offered it; rec.py quest 7181: 0 runs"}, {"kind": "in-game-check", "ref": "#5379: a level 51 Orc Hunter at Warmaster Laggrond was not offered it"}],
+		"note": "The Legend of Korrak (Warmaster Laggrond, Alterac Mountains): no recording shows it offered or taken on Forever, and every window of its giver refused it; kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it." },
+	"8263": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "rec.py offers 15126 (archive to 2026-12-06, excluded contributors left out): Rutherford Twing refused Defiler's Basic Care Package to 51 people (50 established) who could take it and never offered it; rec.py quest 8263: 0 runs"}, {"kind": "in-game-check", "ref": "#5271: a level 36 Orc Rogue at Rutherford Twing was not offered it"}],
+		"note": "Defiler's Basic Care Package (Rutherford Twing, Hammerfall): no recording shows it offered or taken on Forever, and every window of its giver refused it; kept for Lookup, marked \"Not seen on Forever yet\" until a recording shows it." },
+	"8961": {
+		"set": {
+			"objectives": [
+				{ "type": "item", "id": 21987, "count": 1, "text": "Incendicite of Incendius" },
+				{ "type": "item", "id": 21988, "count": 1, "text": "Ember of Emberseer" },
+				{ "type": "item", "id": 279415, "count": 1, "text": "Ash of Asharell" },
+				{ "type": "item", "id": 22014, "count": 1, "text": "Hallowed Brazier" }
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06; excluded contributors left out): 2 people (both established) ran Three Kings of Flame; the log listed Incendicite of Incendius, Ember of Emberseer, Ash of Asharell and Hallowed Brazier at the accept, and line 3 ticked on a loot right after a kill of Executor Asharell (270451)" },
+			{ "kind": "questie", "ref": "QuestieDB Forever: Ash of Asharell (279415) is a quest item dropped by Executor Asharell (270451)" },
+			{ "kind": "in-game-check", "ref": "#5280, #5369" }
+		],
+		"note": "Three Kings of Flame (8961): Forever replaced the Cinder of Cynders (21989, the Duke of Cynders in Silithus) with the Ash of Asharell (279415) from Executor Asharell in the Burning Steppes. The Dungeon Set 2 guides sent players to Silithus for the Duke (#5280, #5369)."
+	},
+	"96674": {
+		"set": {
+			"objectives": [
+				{
+					"type": "event",
+					"id": null,
+					"count": 6,
+					"text": "Escaped Sheep",
+					"map": 2482,
+					"f": "l",
+					"x": 15.8,
+					"y": 52.7
+				}
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06; excluded contributors left out): 19 people ran Ewe Wandered Off; its one line, Escaped Sheep x6, ticked 74 times for 18 of them, every time beside Mirt (Mount Hyjal 15.8,52.7), and nobody killed an Escaped Sheep (265962)" },
+			{ "kind": "in-game-check", "ref": "#5209" }
+		],
+		"note": "Ewe Wandered Off (96674): the Escaped Sheep are gathered and brought back to Mirt, and the line ticks as each one reaches him. The merged data had it as a kill of the sheep, so Lookup and While you're here said \"Kill Escaped Sheep\" (#5209)."
+	},
+	"7882": { "set": {"rewards": {"items": [], "choices": [], "money": null, "rep": [{"faction": 909, "count": 100}]}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (the Elwynn Forest Faire, 9-16 Nov 2026; excluded contributors left out): 4 people handed Carnival Jerkins in 13 times; 12 hand-ins show +100 Darkmoon Faire reputation, 1 shows no reputation event, none shows 250"}, {"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): quest_template 7882 RewardFactionOverride1 10000 (100 reputation) for faction 909"}],
+		"note": "Carnival Jerkins (7882) gives 100 Darkmoon Faire reputation per hand-in on Forever; the public database said 250, the Classic amount." },
+	"7890": { "set": {"rewards": {"items": [], "choices": [], "money": null, "rep": [{"faction": 909, "count": 100}]}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (the Elwynn Forest Faire, 9-16 Nov 2026; excluded contributors left out): 4 people handed Heavy Grinding Stone in 4 times; all 4 hand-ins show +100 Darkmoon Faire reputation"}, {"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): quest_template 7890 RewardFactionOverride1 10000 (100 reputation) for faction 909"}],
+		"note": "Heavy Grinding Stone (7890) gives 100 Darkmoon Faire reputation per hand-in on Forever; the public database said 250, the Classic amount." },
+	"7891": { "set": {"rewards": {"items": [], "choices": [], "money": null, "rep": [{"faction": 909, "count": 100}]}},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (the Elwynn Forest Faire, 9-16 Nov 2026; excluded contributors left out): 7 people handed Green Iron Bracers in 26 times; 24 hand-ins show +100 Darkmoon Faire reputation (2 of them as two hand-ins within 3 seconds), 2 show no reputation event, none shows 250"}, {"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): quest_template 7891 RewardFactionOverride1 10000 (100 reputation) for faction 909"}],
+		"note": "Green Iron Bracers (7891) gives 100 Darkmoon Faire reputation per hand-in on Forever; the public database said 250, the Classic amount." },
+	"7892": { "set": {"rewards": {"items": [], "choices": [], "money": null, "rep": [{"faction": 909, "count": 100}]}},
+		"source": [{"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): quest_template 7892 RewardFactionOverride1 10000 (100 reputation) for faction 909"}, {"kind": "recording", "ref": "same-tier recordings, not this quest's (the Elwynn Forest Faire, 9-16 Nov 2026; excluded contributors left out): no hand-in of Big Black Mace was recorded; Vibrant Plumes (7902), the other 12-ticket turn-in recorded, showed +100 Darkmoon Faire reputation on all 5 hand-ins, and every recorded ticket turn-in of tiers 1-4 with a reputation event showed +100, none 250"}],
+		"note": "Big Black Mace (7892) gives 100 Darkmoon Faire reputation per hand-in on Forever, from the server data's own row and the same-tier turn-ins players recorded; the public database said 250, the Classic amount." },
+	"7897": { "set": {"rewards": {"items": [], "choices": [], "money": null, "rep": [{"faction": 909, "count": 100}]}},
+		"source": [{"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): quest_template 7897 RewardFactionOverride1 10000 (100 reputation) for faction 909"}, {"kind": "recording", "ref": "same-tier recordings, not this quest's (the Elwynn Forest Faire, 9-16 Nov 2026; excluded contributors left out): no hand-in of Mechanical Repair Kits was recorded; Vibrant Plumes (7902), the other 12-ticket turn-in recorded, showed +100 Darkmoon Faire reputation on all 5 hand-ins, and every recorded ticket turn-in of tiers 1-4 with a reputation event showed +100, none 250"}],
+		"note": "Mechanical Repair Kits (7897) gives 100 Darkmoon Faire reputation per hand-in on Forever, from the server data's own row and the same-tier turn-ins players recorded; the public database said 250, the Classic amount." },
+	"7938": { "set": {"zone": 1436, "rewards": {"items": [19425], "choices": [], "money": null}},
+		"source": [{"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): quest_template 7938 RewardItem1 19425 (Mysterious Lockbox) x1"}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-12-07): the other three fortune quests (7937, 7944, 7945) offered the Mysterious Lockbox (19425) at the accept, 4 people"}, {"kind": "questie", "ref": "QuestieDB: 7938's objective text, \"Travel to the Deadmines in Westfall and seek out your fortune\""}],
+		"note": "Your Fortune Awaits You... (7938, Sayge's fortune #24) rewards a Mysterious Lockbox, like the other three fortune quests, and is done in the Deadmines in Westfall. The data had no reward and no zone for it." }
 }

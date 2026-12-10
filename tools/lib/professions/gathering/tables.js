@@ -96,7 +96,14 @@ const HERB_NODES = {
 
 // Forever's starting-area nodes (sniffed on Forever's beta or listed in Forever's
 // quest data; no role in objects.json).
-const FOREVER_NODES = new Set(['Poor Copper Vein', 'Chunk of Amber', 'Large Chunk of Amber', 'Wilted Peacebloom', 'Stunted Silverleaf']);
+const FOREVER_KINDS = new Set(['Poor Copper Vein', 'Chunk of Amber', 'Large Chunk of Amber', 'Wilted Peacebloom', 'Stunted Silverleaf']);
+
+// Veins the routes leave out but the node spawn markers show (gathering-nodes.json, every kind with spawns):
+// instance-only and ooze-guarded kinds take their skill from here (an ooze-covered vein its vein's).
+const OTHER_NODES = {
+	'Indurium Mineral Vein': 150,
+	'Hakkari Thorium Vein': 250,
+};
 
 function skinningReq(level) {
 	if (level <= 10) return 1;
@@ -140,6 +147,9 @@ const ZONES = {
 	1417: { name: 'Arathi Highlands', min: 30, max: 40, side: 'AH' },
 	1443: { name: 'Desolace', min: 30, max: 40, side: 'AH' },
 	1434: { name: 'Stranglethorn Vale', min: 30, max: 45, side: 'AH' },
+	// Forever's own zone (levels 38-47, a flight master of each side); its nodes come from objects.json,
+	// confirmed by players' gathers there (gathering-nodes.json), as the world database has none.
+	2548: { name: 'Riverglades', min: 38, max: 47, side: 'AH' },
 	1418: { name: 'Badlands', min: 35, max: 45, side: 'AH' },
 	1435: { name: 'Swamp of Sorrows', min: 35, max: 45, side: 'AH' },
 	1445: { name: 'Dustwallow Marsh', min: 35, max: 45, side: 'AH' },
@@ -164,7 +174,8 @@ module.exports = {
 	bandWeight,
 	MINING_NODES,
 	HERB_NODES,
-	FOREVER_NODES,
+	FOREVER_KINDS,
+	OTHER_NODES,
 	skinningReq,
 	RANKS,
 	ZONES,

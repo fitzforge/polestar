@@ -15,14 +15,18 @@
 //                 black contact shadow; straight alpha
 //   arrow3d-spec  the white specular highlight at half resolution, to draw
 //                 untinted with the ADD blend mode over the body
+// and both again at twice the size (LAYOUT_HD: arrow3d-hd, arrow3d-hd-spec), the same grid.
 
 const { Canvas } = require('../../lib/tga');
 
-const LAYOUT = Object.freeze({ frames: 100, cols: 10, cell: 102, size: 1024, specSize: 512 });
+// The sheet, and its twice-as-sharp twin (#5223) for an arrow drawn larger than a cell on screen (1440p and up, a big
+// arrow scale): the same frames, grid and framing, so a frame's texcoords are the same on both (Nav/Arrow.lua).
+// margin: output pixels kept clear around each cell (no bleeding between frames), the same share of the cell on both.
+const LAYOUT = Object.freeze({ frames: 100, cols: 10, cell: 102, size: 1024, specSize: 512, margin: 3 });
+const LAYOUT_HD = Object.freeze({ frames: 100, cols: 10, cell: 204, size: 2048, specSize: 1024, margin: 6 });
 const SS = 4;
 const PITCH = (56 * Math.PI) / 180;
 const CAM_DIST = 7;
-const MARGIN = 3; // output pixels kept clear around each cell (no bleeding between frames)
 
 // Arrowhead outline on the ground, counter-clockwise, centred near the pivot.
 const OUTLINE = [
@@ -152,8 +156,7 @@ function polyDistance(poly, x, y) {
 }
 
 // Render one heading. Returns per-output-pixel { body: Float32Array RGBA (straight), spec: Float32Array alpha (half res) }.
-function renderFrame(mesh, angle, F) {
-	const cell = LAYOUT.cell;
+function renderFrame(mesh, angle, F, cell = LAYOUT.cell) {
 	const S = cell * SS;
 	const half = S / 2;
 	const c = Math.cos(angle);
@@ -275,18 +278,18 @@ function clearMargin(frameData, cell, margin, channels) {
 	}
 }
 
-// -> { body: Canvas, spec: Canvas }
-function renderSheets() {
-	const { frames, cols, cell, size, specSize } = LAYOUT;
+// -> { body: Canvas, spec: Canvas } for a layout (LAYOUT, LAYOUT_HD)
+function renderSheets(layout) {
+	const { frames, cols, cell, size, specSize, margin } = layout;
 	const mesh = arrowMesh();
-	const F = focal(mesh, cell * SS, MARGIN * SS);
+	const F = focal(mesh, cell * SS, margin * SS);
 	const body = new Canvas(size, size);
 	const spec = new Canvas(specSize, specSize);
 	const sc = cell / 2;
 	for (let f = 0; f < frames; f++) {
-		const frame = renderFrame(mesh, (f * 2 * Math.PI) / frames, F);
-		clearMargin(frame.body, cell, MARGIN, 4);
-		clearMargin(frame.spec, sc, Math.ceil(MARGIN / 2), 1);
+		const frame = renderFrame(mesh, (f * 2 * Math.PI) / frames, F, cell);
+		clearMargin(frame.body, cell, margin, 4);
+		clearMargin(frame.spec, sc, Math.ceil(margin / 2), 1);
 		const col = f % cols;
 		const row = Math.floor(f / cols);
 		for (let y = 0; y < cell; y++) {
@@ -309,10 +312,10 @@ function renderSheets() {
 	return { body, spec };
 }
 
-let cached = null;
-function sheets() {
-	if (!cached) cached = renderSheets();
-	return cached;
+const cached = new Map();
+function sheets(layout = LAYOUT) {
+	if (!cached.has(layout)) cached.set(layout, renderSheets(layout));
+	return cached.get(layout);
 }
 
-module.exports = { LAYOUT, sheets, arrowMesh, insetPolygon, renderFrame };
+module.exports = { LAYOUT, LAYOUT_HD, sheets, arrowMesh, insetPolygon, renderFrame };
