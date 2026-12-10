@@ -130,7 +130,8 @@ local function versions()
 		local a, b = GetBuildInfo()
 		v, build = tostring(a or "?"), tostring(b or "?")
 	end
-	return cut((L["Polestar %s"]):format(polestarVersion()) .. SEP .. (L["client %s (%s)"]):format(v, build) .. SEP .. (GetLocale and GetLocale() or "?"))
+	local mode = (ns.LiteMode and ns.LiteMode()) and "Lite Mode" or "Full Mode"
+	return cut((L["Polestar %s"]):format(polestarVersion()) .. SEP .. (L["client %s (%s)"]):format(v, build) .. SEP .. mode .. SEP .. (GetLocale and GetLocale() or "?"), 120)
 end
 
 local function character()
@@ -601,7 +602,7 @@ local TO = "->"
 local RANK_SECTION = { behavior = 1, routePlan = 1, nav = 2, dungeons = 3, party = 3, gear = 5, qol = 6 }
 local RANK_KEY = {}
 for rank, keys in ipairs({
-	{ "qol.stepGossip", "qol.skipGossip", "qol.stepInteract", "qol.autoBind", "qol.flightAutoOpen", "qol.flightAutoTake",
+	{ "ui.mode", "qol.stepGossip", "qol.skipGossip", "qol.stepInteract", "qol.autoBind", "qol.flightAutoOpen", "qol.flightAutoTake",
 		"qol.buyGoals", "qol.restock", "qol.rewardAutoPick", "qol.rewardEquip", "qol.instantQuestText" },
 	{},
 	{ "qol.questDB", "qol.availableQuests", "qol.lowLevelQuests", "qol.questLevelWindow", "qol.turnInMarkers",

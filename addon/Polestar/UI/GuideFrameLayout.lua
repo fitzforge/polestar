@@ -86,30 +86,41 @@ ns.UI.GuideFrame.Part(function(GF)
 		local tipOpen = GF.TipOpen()
 		local y = 0
 		local cw = width - PAD * 2
+		local lite = ns.LiteMode and ns.LiteMode()
 		-- The class-quest card (UI/ClassCard.lua) above the person and the goals:
 		-- the live window's alone.
 		local CC = GF.live and UI.ClassCard or nil
 		if CC then
-			y = CC.Layout(width)
-			-- A skin may place the card itself (guidePlace "classCard").
-			local f = CC.Frame and CC.Frame()
-			if y > 0 and f and claimed("classCard", f, width, y) then y = 0 end
+			if lite then
+				local f = CC.Frame and CC.Frame()
+				if f then f:Hide() end
+			else
+				y = CC.Layout(width)
+				-- A skin may place the card itself (guidePlace "classCard").
+				local f = CC.Frame and CC.Frame()
+				if y > 0 and f and claimed("classCard", f, width, y) then y = 0 end
+			end
 		end
 		-- Another tab's step close by (UI/OtherTab.lua), over the class card,
 		-- under the alerts.
 		local OT = GF.live and UI.OtherTabCard or nil
 		if OT then
-			local oh = OT.Layout(width, 0)
-			-- A skin may place the card itself (guidePlace "otherTab").
-			local OF = OT.Frame and OT.Frame()
-			if oh > 0 and OF and claimed("otherTab", OF, width, OF:GetHeight()) then oh = 0 end
-			if oh > 0 then
-				local CF = CC and CC.Frame and CC.Frame()
-				if y > 0 and CF and CF:GetParent() == card then
-					local p, rel, rp, x, cy = CF:GetPoint(1)
-					CF:SetPoint(p, rel, rp, x, (cy or 0) - oh)
+			if lite then
+				local OF = OT.Frame and OT.Frame()
+				if OF then OF:Hide() end
+			else
+				local oh = OT.Layout(width, 0)
+				-- A skin may place the card itself (guidePlace "otherTab").
+				local OF = OT.Frame and OT.Frame()
+				if oh > 0 and OF and claimed("otherTab", OF, width, OF:GetHeight()) then oh = 0 end
+				if oh > 0 then
+					local CF = CC and CC.Frame and CC.Frame()
+					if y > 0 and CF and CF:GetParent() == card then
+						local p, rel, rp, x, cy = CF:GetPoint(1)
+						CF:SetPoint(p, rel, rp, x, (cy or 0) - oh)
+					end
+					y = y + oh
 				end
-				y = y + oh
 			end
 		end
 		-- The regions that head the card (GF.REGIONS_TOP: a profession guide's skill line), over the steps before,

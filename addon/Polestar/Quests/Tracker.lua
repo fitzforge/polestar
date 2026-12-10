@@ -1646,3 +1646,4 @@ ns.OnInit(function()
 end)
 
 ns.OnLogin(enable)
+ns.On("MODE_CHANGED", enable)

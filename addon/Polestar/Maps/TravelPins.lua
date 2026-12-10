@@ -222,8 +222,9 @@ function Maps.RefreshTravelPins()
 		bind = C and C.GetBindLocation and C.GetBindLocation() or nil,
 	}) }
 	local opts = { world = true, minimap = ns.Get("maps.travelMinimap") and true or false, edge = false }
+	local lite = ns.LiteMode and ns.LiteMode()
 	for i, layer in ipairs(LAYERS) do
-		if ns.Get(layer.key) and #built[i] > 0 then
+		if not lite and ns.Get(layer.key) and #built[i] > 0 then
 			Pins.SetLayer(layer.name, built[i], opts)
 		else
 			Pins.ClearLayer(layer.name)

@@ -49,6 +49,7 @@
 	<Script file="FreeMode.lua"/>
 	<Script file="RouteChoice.lua"/>
 	<Script file="GuideEnd.lua"/>
+	<Script file="Mode.lua"/>
 	<Script file="Welcome.lua"/>
 	<Script file="WhatsNew.lua"/>
 	<Script file="LayoutCard.lua"/>

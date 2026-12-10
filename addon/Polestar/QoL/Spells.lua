@@ -754,18 +754,23 @@ end
 ns.RegisterEvent("LEARNED_SPELL_IN_TAB", spellbookChanged)
 ns.RegisterEvent("SPELLS_CHANGED", spellbookChanged)
 
-ns.RegisterEvent("ACTIONBAR_SLOT_CHANGED", function(_, slot) ns.SafeCall(Spells.OnSlotChanged, slot) end)
+ns.RegisterEvent("ACTIONBAR_SLOT_CHANGED", function(_, slot)
+	if ns.LiteMode and ns.LiteMode() then return end
+	ns.SafeCall(Spells.OnSlotChanged, slot)
+end)
 
 local loggedIn = false
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()
 	if loggedIn then return end
 	loggedIn = true
 	ns.After(Spells.LOGIN_DELAY, function()
+		if ns.LiteMode and ns.LiteMode() then return end
 		snapshot()
 		ns.SafeCall(Spells.CheckRanks)
 	end)
 end)
 
 ns.On("SETTING_CHANGED", function(path)
-	if path == "qol.oldRanks" and not QoL.On("oldRanks") then ns.Fire("OLD_RANKS", nil) end
+	if (path == "qol.oldRanks" or path == "" or path == "ui.mode") and not QoL.On("oldRanks") then ns.Fire("OLD_RANKS", nil) end
+	if (path == "qol.levelUpSpells" or path == "" or path == "ui.mode") and not QoL.On("levelUpSpells") then ns.Fire("LEVELUP_SPELLS", nil) end
 end)
