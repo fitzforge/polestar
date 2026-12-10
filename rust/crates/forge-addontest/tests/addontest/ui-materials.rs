@@ -217,3 +217,30 @@ fn the_shopping_list_totals_the_materials_it_has_prices_for_4274() {
 	let all = out["all"].as_str().unwrap();
 	assert!(all.starts_with("Materials: about ") && !all.contains(" of "), "{all}");
 }
+
+// #3650: a get step warns when the free standard bag slots cannot hold the stacks it still gathers or buys.
+#[test]
+fn get_step_warns_when_bags_cannot_hold_materials_3650() {
+	let out = run(r#"
+		local GF = Polestar.UI.GuideFrame
+		local free = 1
+		C_Container = C_Container or {}
+		C_Container.GetContainerNumFreeSlots = function(bag) return bag == 0 and free or 0, 0 end
+		-- Step 1 buys 40 Linen Cloth (2 stacks of 20) + 10 Light Leather (1 stack of 20) = 3 slots needed.
+		E.Goto(1); stub.advance(0.5)
+		local function warn()
+			GF.Render(); GF.Layout()
+			local f = GF.RegionFrame("get")
+			local bw = f and rawget(f, "BagWarn")
+			return bw and bw:IsShown() and plain(bw.Text:GetText()) or false
+		end
+		r.short = warn()
+		free = 0
+		r.full = warn()
+		free = 3
+		r.enough = warn()
+		"#);
+	assert_eq!(out["short"], json!("Needs 3 bag slots (1 free)"));
+	assert_eq!(out["full"], json!("Needs 3 bag slots (bags are full)"));
+	assert_eq!(out["enough"], json!(false));
+}

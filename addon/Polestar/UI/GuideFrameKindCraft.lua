@@ -1305,6 +1305,23 @@ ns.UI.GuideFrame.Part(function(GF)
 		return l
 	end
 	GF.PickLabel = pickLabel
+	local function bagWarnRow(f)
+		local r = rawget(f, "BagWarn")
+		if r then return r end
+		r = CreateFrame("Frame", nil, f)
+		r.Icon = glyph(r, "note", 12, "warning")
+		r.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PAD + 2, -7)
+		r.Text = W.Text(r, "small", "warning")
+		r.Text:SetWordWrap(true)
+		r.psMeasure = function(self, w)
+			self.Text:ClearAllPoints()
+			self.Text:SetPoint("TOPLEFT", self, "TOPLEFT", TEXT_X, -6)
+			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
+			return floor(6 + self.Text:GetStringHeight() + 4)
+		end
+		f.BagWarn = r
+		return r
+	end
 	-- A way's row: a click picks it; its button leads the arrow there ("Guide me") or puts it on the buy list: the
 	-- search at an open Auction House, else ("Guide me") the arrow to the nearest auctioneer.
 	local function wayRow(f, i)
@@ -1439,6 +1456,22 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			-- The gathering way taken: its spawn markers' line and switch under the areas (none for a material bought).
 			paintSpawns(f, 16, compact)
+			local bs = m.bagShort
+			if bs and bs.need and bs.free ~= nil then
+				local bw = bagWarnRow(f)
+				local text
+				if bs.free == 0 then
+					text = bs.need == 1 and L["Needs 1 bag slot (bags are full)"] or format(L["Needs %d bag slots (bags are full)"], bs.need)
+				else
+					text = format(L["Needs %d bag slots (%d free)"], bs.need, bs.free)
+				end
+				bw.Text:SetText(text)
+				bw.psIndent = 0
+				bw:Show()
+				list[#list + 1] = bw
+			elseif rawget(f, "BagWarn") then
+				f.BagWarn:Hide()
+			end
 			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
 			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
