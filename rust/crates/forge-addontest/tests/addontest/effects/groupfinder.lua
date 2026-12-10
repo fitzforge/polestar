@@ -12,11 +12,11 @@ local function with(t)
 	for k, v in pairs(t or {}) do out[k] = v end
 	return out
 end
--- A search from a new player on quest 7: listed? `flags` (faction, auto-group), `size` (their group), `lang`.
-local function heard(flags, size, lang)
+-- A search from a new player on quest 7: listed? `flags` (faction, auto-group), `size` (their group), `lang`, `map`.
+local function heard(flags, size, lang, map)
 	n = n + 1
 	local name = "Seeker" .. n .. "-TestRealm"
-	g.search(name, string.format("S|%06x|1429|490|430|5|MAGE|%d|%s|%s|7:k@3/10", 0x100000 + n, size or 0, flags or "A", lang or "e"))
+	g.search(name, string.format("S|%06x|%d|490|430|5|MAGE|%d|%s|%s|7:k@3/10", 0x100000 + n, map or 1429, size or 0, flags or "A", lang or "e"))
 	stub.advance(3)
 	return name
 end
@@ -105,6 +105,7 @@ return {
 			ns.Comm.StopSearch()
 			return k > 0
 		end },
+		["groupFinder.sameZoneOnly"] = { with = ON, probe = function() return listed(heard("A", 0, "e", 1434)) end },
 		["groupFinder.shareCoords"] = { with = with({ ["groupFinder.autoReply"] = true }), probe = function()
 			stub.advance(11)
 			GF.Search()

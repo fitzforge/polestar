@@ -285,7 +285,7 @@ emit(keys)
 emit(UI.SettingsShown())
 `);
 	assert.equal(search, true);
-	assert.deepEqual(keys, ['groupFinder.autoGroup', 'groupFinder.autoReply', 'groupFinder.autoRetry', 'groupFinder.openNear', 'groupFinder.partyBox']);
+	assert.deepEqual(keys, ['groupFinder.autoGroup', 'groupFinder.autoReply', 'groupFinder.autoRetry', 'groupFinder.openNear', 'groupFinder.partyBox', 'groupFinder.sameZoneOnly']);
 	assert.equal(shown, true);
 });
 
@@ -638,4 +638,162 @@ emit(out)`,
 	}).emitted;
 	assert.deepEqual(imported, ['groupFinder.openNear']);
 	assert.deepEqual(exported, ['groupFinder.openNear']);
+});
+
+test('auto-group sticks to players within reach (same zone or within 10 levels), while still listing further players', () => {
+	const [listedFar, invitedFar, askedFar, acceptedFar, listedGap11, invitedGap11, invitedGap10, invitedSameZone, acceptedSameZone] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+w.setLevel(40)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+-- Force our sid to "000000" so solo tie-breaking would have us invite when within reach.
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+local beforeG = sent("WHISPER", "G")
+-- Level 55 in EPL (other zone, 15 levels apart): NOT auto-grouped, still listed.
+g.search("Far-TestRealm", "S|a1b2c3|1423|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+-- Also send a G request and an invite from Far (e.g. an older client): neither acts.
+g.whisper("Far-TestRealm", "G|a1b2c3|7")
+stub.fire("PARTY_INVITE_REQUEST", "Far-TestRealm")
+stub.advance(3)
+emit(GF.Found())
+emit(#g.invited)
+emit(sent("WHISPER", "G") - beforeG)
+emit(accepted)
+-- Level 51 in EPL (other zone, 11 levels apart): still outside reach.
+g.search("Gap11-TestRealm", "S|a1b2c4|1423|||51|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(GF.Found())
+emit(#g.invited)
+-- Level 50 in EPL (other zone, 10 levels apart): within reach -> auto-invited.
+g.search("Gap10-TestRealm", "S|a1b2c5|1423|||50|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+-- Level 55 in STV (same zone, 15 levels apart): within reach -> auto-invited and expected for accept.
+g.search("Near-TestRealm", "S|a1b2c6|1434|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+stub.fire("PARTY_INVITE_REQUEST", "Near-TestRealm")
+stub.advance(3)
+emit(accepted)
+`);
+	assert.deepEqual(listedFar, ['Far-TestRealm'], 'out-of-reach player stays in the list for a manual invite');
+	assert.equal(invitedFar, 0, 'out-of-reach player is not auto-invited');
+	assert.equal(askedFar, 0, 'out-of-reach player is not asked to invite');
+	assert.equal(acceptedFar, 0, 'out-of-reach player invite is not auto-accepted');
+	assert.equal(listedGap11.length, 2, '11-level-gap other-zone player stays listed');
+	assert.equal(invitedGap11, 0, '11-level-gap other-zone player is not auto-grouped');
+	assert.equal(invitedGap10, 1, '10-level-gap other-zone player is auto-grouped');
+	assert.equal(invitedSameZone, 2, 'same-zone player with larger level gap is auto-grouped');
+	assert.equal(acceptedSameZone, 1, 'same-zone player invite is auto-accepted');
+});
+
+test('auto-group handles unknown/zero player level gracefully (same zone still works, other zone does not)', () => {
+	const [otherZoneInvited, sameZoneInvited] = run(`
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+local origUnitLevel = UnitLevel
+UnitLevel = function() return 0 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+g.search("Other-TestRealm", "S|b1b2c3|1423|||40|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+g.search("Same-TestRealm", "S|b1b2c4|1434|||40|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+UnitLevel = origUnitLevel
+`);
+	assert.equal(otherZoneInvited, 0, 'unknown player level does not auto-group across zones');
+	assert.equal(sameZoneInvited, 1, 'same zone still auto-groups when level is unknown');
+});
+
+test('Same zone only (off by default) filters other-zone players out of both the list and auto-group', () => {
+	const [defVal, foundOn, invitedOn, acceptedOn, foundOff] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+emit(Polestar.Get("groupFinder.sameZoneOnly"))
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+w.setLevel(40)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- Close in level (42 vs 40) but in another zone: filtered from list and auto-group.
+g.search("Other-TestRealm", "S|c1b2c3|1423|||42|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+g.whisper("Other-TestRealm", "G|c1b2c3|7")
+stub.fire("PARTY_INVITE_REQUEST", "Other-TestRealm")
+stub.advance(3)
+-- Same zone: listed and auto-grouped.
+g.search("Local-TestRealm", "S|c1b2c4|1434|||42|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(GF.Found())
+emit(g.invited)
+emit(accepted)
+-- Turning Same zone only back off brings the other-zone match into the list.
+Polestar.Set("groupFinder.sameZoneOnly", false)
+local found = GF.Found()
+table.sort(found)
+emit(found)
+`);
+	assert.equal(defVal, false, 'off by default');
+	assert.deepEqual(foundOn, ['Local-TestRealm'], 'only same-zone player is listed');
+	assert.deepEqual(invitedOn, ['Local-TestRealm'], 'only same-zone player is auto-invited');
+	assert.equal(acceptedOn, 0, 'other-zone player invite is not auto-accepted');
+	assert.deepEqual(foundOff, ['Local-TestRealm', 'Other-TestRealm'], 'toggling off shows other-zone match again');
+});
+
+test('auto-group peer-invites side: out-of-reach is not asked with G; turning Same zone only on blocks a pending accept', () => {
+	const [askedFar, askedGap10, acceptedBlocked, acceptedSameZone] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+w.setLevel(40)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+-- Higher sid so Group.Decide picks "peer" (sends G and expects their invite).
+GF.Private.Protocol.sid = "ffffff"
+GF.Search()
+local beforeG = sent("WHISPER", "G")
+g.search("Far-TestRealm", "S|a1b2c3|1423|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(sent("WHISPER", "G") - beforeG)
+-- Other zone within 10 levels -> asks with G and expects invite.
+g.search("Gap10-TestRealm", "S|a1b2c4|1423|||50|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(sent("WHISPER", "G") - beforeG)
+-- Turning Same zone only on before their invite lands stops auto-accept.
+Polestar.Set("groupFinder.sameZoneOnly", true)
+stub.fire("PARTY_INVITE_REQUEST", "Gap10-TestRealm")
+stub.advance(1)
+emit(accepted)
+-- Same-zone peer invite is still accepted with Same zone only on.
+g.search("Local-TestRealm", "S|a1b2c5|1434|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+stub.fire("PARTY_INVITE_REQUEST", "Local-TestRealm")
+stub.advance(1)
+emit(accepted)
+`);
+	assert.equal(askedFar, 0, 'out-of-reach player is not asked with G');
+	assert.equal(askedGap10, 1, 'within-10-levels other-zone player is asked with G');
+	assert.equal(acceptedBlocked, 0, 'enabling Same zone only blocks auto-accept of other-zone invite');
+	assert.equal(acceptedSameZone, 1, 'same-zone invite is auto-accepted');
 });

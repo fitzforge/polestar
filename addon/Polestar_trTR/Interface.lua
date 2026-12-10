@@ -852,6 +852,7 @@ L["%d quests not done"] = "%d görev yapılmadı"
 L["Find players on this quest"] = "Bu görevi yapan oyuncuları bul"
 L["Opens the group finder and searches for players on this quest."] = "Grup bulucuyu açar ve bu görevi yapan oyuncuları arar."
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Hedeflerini atladın ve hâlâ açıklar: önce onları bitir ya da bunu da atla."
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/Lookup.lua
 L["Both factions"] = "Her iki taraf"
@@ -5968,7 +5969,6 @@ L["Messages"] = "Mesajlar"
 L["Enable the group finder"] = "Grup bulucuyu etkinleştir"
 L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "Grup bulucu: görevlerinde olup Polestar kullanan oyuncular, tek tıkla bulunur ve grup kurulur.\n\nAçık: arama yapabilirsin ve bulucu kendi kanalına katılır. Kanal sohbetinde gizlidir ama herkese açıktır: herkes katılabilir ve aramaların (isim, seviye, sınıf, bölge ve görevler) orada okunabilir.\nKapalı: hiçbir şey göndermez ve kimseye yanıt vermez.\n\nVarsayılan: kapalı.\n\nKomutlar: /polestar finder (panel), search, stop, announce, test (kanalı kontrol eder), debug."
 L["Group automatically (same quest)"] = "Otomatik grup kur (aynı görev)"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Aramandan sonra, seninle aynı görevi paylaşan bir oyuncuyla. İki oyuncuda da açık olmalı.\n\nAçık: bulucu tıklamadan onu davet eder ya da davetini kabul eder.\nKapalı: listeden sen seçersin (Fısılda, Davet et).\n\nVarsayılan: kapalı."
 L["Let others find me when they search"] = "Başkaları ararken beni bulabilsin"
 L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "Başka bir oyuncu senin de sahip olduğun bir görevi aradığında.\n\nAçık: bulucu tıklamadan ona gizli bir fısıltıyla yanıt verir, böylece onun listesinde görünürsün.\nKapalı: yalnızca seninle aynı anda arama yapan oyuncularla karşılaşırsın.\n\nVarsayılan: kapalı."
 L["Show others my distance"] = "Mesafemi başkalarına göster"
@@ -6019,6 +6019,9 @@ L["General (zone)"] = "General (bölge)"
 L["Looking for group"] = "LookingForGroup"
 L["Say"] = "Say"
 L["Yell"] = "Yell"
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex yüklü değil: yalnızca kasabalar ve ulaşım noktaları gösteriliyor."
@@ -6106,7 +6109,6 @@ L["done"] = "tamam"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "Katılmak için sor (grupta oldukları için onları davet edemezsin; bu yüzden bir istek fısıldanır)"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "Aramandan sonra, seninle ortak görevi olan bir oyuncuyla; ikinizde de açık olmalı."
 L["Let others find me"] = "Başkaları beni bulabilsin"
 L["Answers other players' searches for your quests with a hidden whisper."] = "Diğer oyuncuların senin görevlerin için yaptığı aramalara gizli bir fısıltıyla yanıt verir."
 L["Keep searching"] = "Aramaya devam et"
@@ -6134,6 +6136,8 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "Ayrıl"
 L["Leaves the group without a word."] = "Tek kelime etmeden gruptan ayrılır."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "Grup bulucunun kanalı çalışmıyor: kontrol etmek için /polestar finder test yaz."
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "Görevler tamam"
@@ -6236,3 +6240,5 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["Free mode page"] = "Serbest mod sayfası"
 -- L["The language Polestar shows and the sounds it plays."] = "Polestar'ın gösterdiği dil ve çaldığı sesler."
 -- L["Language, profiles and gamepad."] = "Dil, profiller ve gamepad."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Aramandan sonra, seninle aynı görevi paylaşan bir oyuncuyla. İki oyuncuda da açık olmalı.\n\nAçık: bulucu tıklamadan onu davet eder ya da davetini kabul eder.\nKapalı: listeden sen seçersin (Fısılda, Davet et).\n\nVarsayılan: kapalı."
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "Aramandan sonra, seninle ortak görevi olan bir oyuncuyla; ikinizde de açık olmalı."

@@ -10,6 +10,7 @@ local others -- the other tabs' routes and the open dungeons' quests (elsewhere)
 local uses = {} -- guide -> its chain's quests (chainQuests; false: it can't say), until Plan.Invalidate
 local chainQuests -- all quests a guide's chain uses, including every unchosen option
 local NONE = {}
+local logReady = false -- QUEST_LOG_REFRESH seen this session: an empty log before it is reload noise, not empty carried quests
 
 local function nextGuide(g, player)
 	local G = ns.Guides
@@ -856,6 +857,58 @@ function Plan.Carried(all)
 	return out, waiting
 end
 
+-- Per-character dismissed set for the carried off-guide row
+-- (CharState().carriedDismissed: questId -> true, or nil when cleared).
+-- Stays hidden while every currently carried quest id is in the dismissed set
+-- (including when one is handed in and the count drops), clears when no
+-- carried quests remain, and comes back as soon as a new carried quest id
+-- joins the set.
+function Plan.DismissCarried(carried)
+	local s = ns.CharState and ns.CharState()
+	if not s then return end
+	local list = carried
+	if list == nil then list = Plan.Carried() end
+	if type(list) ~= "table" or #list == 0 then
+		s.carriedDismissed = nil
+		return
+	end
+	local set, any = {}, false
+	for i = 1, #list do
+		local q = list[i] and list[i].quest
+		if q ~= nil then
+			set[q] = true
+			any = true
+		end
+	end
+	s.carriedDismissed = any and set or nil
+end
+
+function Plan.CarriedDismissed(carried)
+	local s = ns.CharState and ns.CharState()
+	local saved = s and s.carriedDismissed
+	-- A nil list means the plan cannot say yet (no guide or unloaded): keep
+	-- any saved dismissal intact until a real list is known.
+	if type(carried) ~= "table" then return false end
+	if #carried == 0 then
+		if logReady and s and saved ~= nil then s.carriedDismissed = nil end
+		return false
+	end
+	if type(saved) ~= "table" or next(saved) == nil then return false end
+	local current = {}
+	for i = 1, #carried do
+		local q = carried[i] and carried[i].quest
+		if q == nil or not saved[q] then
+			s.carriedDismissed = nil
+			return false
+		end
+		current[q] = true
+	end
+	for q in pairs(saved) do
+		if not current[q] then saved[q] = nil end
+	end
+	return true
+end
+
 -- Why a quest the route leaves is worth dropping or keeping, in plain words,
 -- from what the route's sums read (Levels.ForGuide): grey for the character;
 -- a loot it still needs that drops rarely (Levels.LootKills: RARE kills or
@@ -1174,7 +1227,7 @@ local function queueCarried()
 	carriedQueued = true
 	ns.After(1, Plan.CheckCarried)
 end
-ns.On("QUEST_LOG_REFRESH", queueCarried)
+ns.On("QUEST_LOG_REFRESH", function() logReady = true; queueCarried() end)
 for _, event in ipairs({ "QUEST_TURNED_IN", "QUEST_REMOVED" }) do
 	ns.RegisterEvent(event, queueCarried)
 end

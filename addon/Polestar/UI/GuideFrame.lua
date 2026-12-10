@@ -2362,6 +2362,14 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
+		r.Close = W.IconButton(r, "close", 18, L["Dismiss"], function()
+			GF.DismissCarried()
+		end, 10)
+		r.Close.psTipLines = { L["Hides this line until another finished quest is off your route."] }
+		r.Close.psOnEnter = GF.HoverIn
+		r.Close.psBarIcon = true
+		Theme.KitIconButton(r.Close)
+		r.Close:Hide()
 		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self, button)
 			local E = Engine()
 			-- A quest's row (psQuest): a middle-click shows it in the quest log, a shift-click links it in chat (#2545).
@@ -3043,7 +3051,12 @@ GF.Part(function(GF)
 	-- says so: "Along the way, until step 30" (#942: an along step has no card
 	-- of its own).
 	local function fillAlong(E)
-		for i = 1, #alongRows do alongRows[i]:Hide() end
+		for i = 1, #alongRows do
+			local r = alongRows[i]
+			r:Hide()
+			if r.Close then r.Close:Hide() end
+			r.psPadLabel, r.psPadXLabel, r.psPadX = nil, nil, nil
+		end
 		if not GF.Shows("along", not compact()) or not E.GetAlong then
 			along:Hide()
 			return
@@ -3085,16 +3098,19 @@ GF.Part(function(GF)
 		-- quest log: the live window's row only. Off with the quest log notices
 		-- too (guideWindow.questLogNotices, #4112).
 		local carried = stillToDo and GF.On("questLogNotices") and GF.live and ns.RoutePlan and ns.RoutePlan.Carried()
-		if carried and #carried > 0 and n < ALONG_MAX then
+		local dismissed = type(carried) == "table" and ns.RoutePlan.CarriedDismissed and ns.RoutePlan.CarriedDismissed(carried) or false
+		if carried and #carried > 0 and not dismissed and n < ALONG_MAX then
 			n, back = n + 1, back + 1
 			local r, xp = alongRow(n), 0
 			for _, c in ipairs(carried) do xp = xp + (c.xp or 0) end
 			r.psStep, r.psGoal, r.psTitle, r.psPin, r.psBehind, r.psQuest = nil, nil, L["Finished quests you're still carrying"], nil, nil, nil
 			r.psPlace, r.psCarried = nil, true
+			r.psPadLabel, r.psPadXLabel, r.psPadX = L["View"], L["Dismiss"], GF.DismissCarried
 			r.Icon:SetTexture(Theme.VerbIcon("turnin"))
 			local text = #carried == 1 and L["1 finished quest to hand in elsewhere"] or string.format(L["%d finished quests to hand in elsewhere"], #carried)
 			r.psFacts = { text = text, count = #carried, xp = xp > 0 and xp or nil }
 			r.Text:SetText(xp > 0 and string.format(L["%s (%s XP)"], text, ns.Thousands(xp)) or text)
+			if r.Close then r.Close:Show() end
 			r:Show()
 		end
 		local list, byKey = {}, {}
@@ -3992,6 +4008,15 @@ GF.Part(function(GF)
 		local off = model and model.offRoute
 		GF.offRouteClosed = type(off) == "table" and #off or math.huge
 		GF.Refill()
+	end
+
+	-- The carried finished quests row's ×: remembers the current carried quest
+	-- ids per character (RoutePlan.DismissCarried) until a new one joins them.
+	function GF.DismissCarried()
+		if ns.RoutePlan and ns.RoutePlan.DismissCarried then
+			ns.RoutePlan.DismissCarried()
+		end
+		GF.Update()
 	end
 
 	function GF.Refill(opened)
