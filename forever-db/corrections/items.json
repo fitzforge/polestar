@@ -210,9 +210,14 @@
 		"note": "Thorium Plated Dagger (Forging the Shaft, 3443) was led to the Dark Iron Kidnappers' camp in the east of the Searing Gorge (68-70,33-36), because the data lists them as droppers with spawns there; no player has ever met one, and the reporter found none. Without them the goal goes to the Dark Iron dwarves players do meet: the Geologists' dig site, the Steamsmiths and the rest of the droppers."
 	},
 	"11285": {
-		"removeVendors": [6028],
-		"source": { "kind": "recording", "ref": "#3189; Burkrum: 66 people recorded his stock." },
-		"note": "Burkrum sells armor and shields. His recorded stock and the server vendor list both omit Jagged Arrow."
+		"removeVendors": [6028, 4170, 4241],
+		"source": [
+			{ "kind": "recording", "ref": "#3189; Burkrum: 66 people recorded his stock." },
+			{ "kind": "in-game-check", "ref": "#5894 (Insom): Ellandrieth does not sell Jagged Arrow; Landria, the bow merchant, does" },
+			{ "kind": "recording", "ref": "data/codex/recorded.json (recordings to 2026-11-20): merchant windows of Ellandrieth (4170) 27 people, 25 items, and Mydrannul (4241) 16 people, 15 items, none listing item 11285; Landria (4173) lists it" },
+			{ "kind": "pfquest", "ref": "vendors of item 11285: Landria (4173), not Ellandrieth (4170) or Mydrannul (4241)" }
+		],
+		"note": "Burkrum sells armor and shields. His recorded stock and the server vendor list both omit Jagged Arrow. Ellandrieth and Mydrannul, Darnassus's general goods vendors, sell Rough and Sharp Arrows but not Jagged Arrow; the merged data listed them, so Lookup sent Darnassus players to Ellandrieth instead of Landria, the bow merchant (#5894)."
 	},
 	"11362": {
 		"removeVendors": [6028],
