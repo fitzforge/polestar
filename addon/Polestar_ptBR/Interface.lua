@@ -3109,7 +3109,7 @@ L["Experimental"] = "Experimental"
 L["%s brings you back to %s."] = "%s leva você de volta a %s."
 
 -- UI/Welcome.lua
-L["level %d %s"] = "%s nível %d"
+L["level %d %s"] = "nível %d %s"
 L["level %d character"] = "personagem de nível %d"
 L["Your first guide, for your %s in %s"] = "Primeiro guia para seu %s em %s"
 L["Your first guide, for your %s"] = "Primeiro guia para seu %s"
@@ -6511,7 +6511,7 @@ L["%s spawns on your map"] = "Pontos de surgimento de %s no seu mapa"
 
 -- Core/KindDungeon.lua
 L["+%s, about %s XP"] = "+%s, mais ou menos %s EXP"
-L["+%s"] = "+%S"
+L["+%s"] = "+%s"
 L["Run %d of %d: %s is done inside %s."] = "Faça %d de %d: %s é concluído dentro de %s."
 L["%s is done inside %s."] = "%s é concluído dentro de %s."
 
