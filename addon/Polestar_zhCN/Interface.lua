@@ -6652,6 +6652,11 @@ L["Change it later with %s"] = "以后可用 %s 更改"
 
 -- UI/TrainerPanel.lua
 L["%s (Rank %d)"] = "%s（等级 %d）"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/Upgrades.lua
 
@@ -6889,7 +6894,6 @@ L["Debug off."] = "调试已关闭。"
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder：打开面板。其他命令：search、stop、announce、on、off、test、reset、debug。"
 L["Every sound Polestar plays, each with its own switch."] = "Polestar 播放的所有声音，每个都有各自的开关。"
 L["Lower rank kept on your bars"] = "已保留动作条上的低等级法术"
-L["Not on your action bars"] = "动作条上没有这个法术"
 L["Skipped by you"] = "已手动跳过"
 L["%s · Lv %d"] = "%s · %d 级可学"
 L["Class training"] = "职业训练计划"
@@ -7482,3 +7486,4 @@ L["Upgrades on your route (%d)"] = "路线上的装备提升（%d）"
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "用隐藏密语回应其他玩家对你的任务的搜索。"
 -- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜索后，与和你有相同任务的玩家组队。双方都需开启此项。\n\n开启：查找器会邀请对方，或接受对方的邀请，无需点击。\n关闭：你在列表中自行选择（密语、邀请）。\n\n默认：关闭。"
 -- L["After your search, with a player who shares a quest with you; both need it on."] = "搜索后，与和你有相同任务的玩家组队；双方都需开启此项。"
+-- L["Not on your action bars"] = "动作条上没有这个法术"

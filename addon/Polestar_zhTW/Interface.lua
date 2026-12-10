@@ -6901,7 +6901,6 @@ L["Yell"] = "大喊"
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "快捷列上保留較低等級"
-L["Not on your action bars"] = "不在你的快捷列上"
 L["Skipped by you"] = "已由你跳過"
 L["%s (Rank %d)"] = "%s（等級 %d）"
 L["%s · Lv %d"] = "%s · 等級 %d"
@@ -6922,6 +6921,11 @@ L["Level %d (%d spells): %s"] = "等級 %d（%d 個法術）：%s"
 L["Riding at %d (%s): covered (%s to spare)."] = "等級 %d 騎術（%s）：已足夠（多出 %s）。"
 L["Riding at %d (%s): %s left after visit, %s to go."] = "等級 %d 騎術（%s）：造訪後剩下 %s，還差 %s。"
 L["Show the class trainer plan"] = "顯示職業訓練師計畫"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "未安裝 Polestar_Codex：僅顯示城鎮與交通樞紐。"
@@ -7607,3 +7611,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "以隱藏密語回應其他玩家對你任務的搜尋。"
 -- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜尋後，與和你有相同任務的玩家組隊。雙方都必須開啟此選項。\n\n開啟：搜尋器會自動邀請對方，或接受對方的邀請，不需點擊。\n關閉：由你在清單中選擇（密語、邀請）。\n\n預設：關閉。"
 -- L["After your search, with a player who shares a quest with you; both need it on."] = "在你搜尋之後，與和你有相同任務的玩家；雙方都需開啟此選項。"
+-- L["Not on your action bars"] = "不在你的快捷列上"

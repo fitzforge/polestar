@@ -6901,7 +6901,6 @@ L["Yell"] = "외치기"
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "행동 단축바에 낮은 단계 유지"
-L["Not on your action bars"] = "행동 단축바에 없음"
 L["Skipped by you"] = "직접 건너뜀"
 L["%s (Rank %d)"] = "%s (%d레벨)"
 L["%s · Lv %d"] = "%s · %d레벨"
@@ -6922,6 +6921,11 @@ L["Level %d (%d spells): %s"] = "%d레벨 (주문 %d개): %s"
 L["Riding at %d (%s): covered (%s to spare)."] = "%d레벨 탈것 타기 (%s): 충분함 (%s 여유)."
 L["Riding at %d (%s): %s left after visit, %s to go."] = "%d레벨 탈것 타기 (%s): 방문 후 %s 남음, %s 더 필요."
 L["Show the class trainer plan"] = "직업 상급자 계획 표시"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex가 설치되지 않았습니다: 마을과 이동 거점만 표시합니다."
@@ -7607,3 +7611,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "다른 플레이어가 내 퀘스트로 파티를 찾으면 보이지 않는 귓속말로 응답합니다."
 -- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "검색 후, 같은 퀘스트를 가진 플레이어와 적용됩니다. 두 플레이어 모두 이 옵션을 켜야 합니다.\n\n켜짐: 클릭 없이 상대를 초대하거나 상대의 초대를 수락합니다.\n꺼짐: 목록에서 직접 선택합니다 (귓속말, 초대).\n\n기본값: 꺼짐."
 -- L["After your search, with a player who shares a quest with you; both need it on."] = "검색 후, 같은 퀘스트를 진행 중인 플레이어와 함께합니다. 양쪽 모두 켜야 합니다."
+-- L["Not on your action bars"] = "행동 단축바에 없음"

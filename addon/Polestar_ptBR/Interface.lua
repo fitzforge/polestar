@@ -6820,7 +6820,6 @@ L["Yell"] = "Gritar"
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "Grau inferior mantido nas suas barras"
-L["Not on your action bars"] = "Não está nas suas barras de ação"
 L["Skipped by you"] = "Pulado por você"
 L["%s (Rank %d)"] = "%s (Grau %d)"
 L["%s · Lv %d"] = "%s · Nv %d"
@@ -6841,6 +6840,11 @@ L["Level %d (%d spells): %s"] = "Nível %d (%d feitiços): %s"
 L["Riding at %d (%s): covered (%s to spare)."] = "Montaria no %d (%s): coberto (sobram %s)."
 L["Riding at %d (%s): %s left after visit, %s to go."] = "Montaria no %d (%s): sobram %s após a visita, faltam %s."
 L["Show the class trainer plan"] = "Mostrar o plano do Instrutor de classe"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex não está instalado: mostrando apenas cidades e pontos de viagem."
@@ -7541,3 +7545,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "Responde às buscas de outros jogadores pelas suas missões com um sussurro oculto."
 -- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após sua busca, com um jogador que tem uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem clique.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado."
 -- L["After your search, with a player who shares a quest with you; both need it on."] = "Após sua busca, com um jogador que tem uma missão em comum com você; os dois precisam ativar isto."
+-- L["Not on your action bars"] = "Não está nas suas barras de ação"
