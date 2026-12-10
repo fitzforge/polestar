@@ -201,7 +201,10 @@ end
 --     fps.
 -- After a pause (the queue empty, combat) the first slice has no last frame to go by: it takes the room the last
 -- slice had, if that was within Path.roomSeconds, else Path.sliceMin (the next frame has a frame to go by).
-Path.frameMs = 1000 / 60
+local DEFAULT_FRAME_MS = 1000 / 60
+Path.frameMs = DEFAULT_FRAME_MS
+Path.frameMsMin = 4
+Path.frameMsMax = 20
 Path.headroomMargin = 0.5
 Path.sliceMin = 0.5
 Path.lockTolerance = 0.25
@@ -210,20 +213,49 @@ Path.lockHold = 2
 Path.roomSeconds = 30
 -- The previous pump's clock() (nil: no pump last frame), the ms it and the one before spent, the frame before it.
 local lastAt, lastSpent, prevSpent, lastDelta
+local adaptedFrameMs = DEFAULT_FRAME_MS
 local lockSlice, lockHeld = nil, 0 -- the slice while frames are held to the period (nil: not held); GetTime() it holds to
 local probeAt = 0 -- GetTime() before which no slice is doubled to ask whether frames are held to the period
 local room, roomAt = math.huge, -math.huge -- the last frame's room for a slice (ms; huge: no limit) and its GetTime()
 Path.burstEvery, Path.burstBudget = 4, 4.5
 local lastBurst, rushFrames = false, 0 -- the last slice was a rush burst (below); frames sliced in rushes
+local function clampPeriod(ms)
+	local lo, hi = Path.frameMsMin or 4, Path.frameMsMax or 20
+	if ms < lo then return lo elseif ms > hi then return hi end
+	return ms
+end
+local function targetPeriod(delta, spent)
+	if Path.frameMs ~= DEFAULT_FRAME_MS then
+		return Path.frameMs
+	end
+	local fps = GetFramerate and GetFramerate()
+	local sample
+	if type(fps) == "number" and fps > 60 then
+		sample = clampPeriod(1000 / fps)
+	elseif delta and delta >= (Path.frameMsMin or 4) and delta <= 12.5 and delta - (spent or 0) > 0.5 then
+		sample = clampPeriod(delta)
+	elseif delta and delta > 12.5 and delta <= (Path.frameMsMax or 20) then
+		sample = DEFAULT_FRAME_MS
+	end
+	if sample then
+		adaptedFrameMs = adaptedFrameMs * 0.8 + sample * 0.2
+		if math.abs(adaptedFrameMs - sample) < 0.05 then adaptedFrameMs = sample end
+	end
+	return clampPeriod(adaptedFrameMs)
+end
+function Path.EffectiveFrameMs()
+	return Path.frameMs ~= DEFAULT_FRAME_MS and Path.frameMs or clampPeriod(adaptedFrameMs)
+end
 local function headroom(budget, now, t)
 	local at, spent, before = lastAt, lastSpent, lastDelta
-	local period, tol, low = Path.frameMs, Path.lockTolerance, Path.sliceMin
+	local tol, low = Path.lockTolerance, Path.sliceMin
 	if not at then
 		lastDelta = nil
 		if t - roomAt > Path.roomSeconds then return math.min(budget, low) end
 		return room == math.huge and budget or math.max(low, math.min(budget, room))
 	end
 	local delta = now - at
+	local period = targetPeriod(delta, spent)
 	lastDelta, roomAt = delta, t
 	local abs = math.abs
 	local fitted = before and abs(before - period) <= tol
@@ -685,6 +717,7 @@ function Path.ClearCaches()
 	if #queue > 0 then
 		return
 	end
+	adaptedFrameMs = DEFAULT_FRAME_MS
 	Grid.Reset()
 	Spare(nil)
 end
