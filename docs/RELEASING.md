@@ -679,6 +679,12 @@ version throughout.
     the data has dropped since, and the release's side would not compile.
     Without the folder the run says the flow check did not run.
 
+    Then point the runner's data (`$POLESTAR_DATA`: `forever/`, and the
+    shipped zip's `Polestar_Codex` and `Polestar_QuestDB`) at the release's,
+    and set `.github/runner-data.json` to the release and its data's
+    `builtAt` (`data/forever/meta.json`) in a pull request: the post-merge
+    gates refuse any other data (CI.md, "After a merge").
+
 
 ## Patch releases
 

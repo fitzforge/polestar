@@ -465,10 +465,12 @@ together.
 
 | Gate | What fails it |
 |---|---|
+| Release data | the runner's data is not the live release's: its `data/forever/meta.json` and Codex `Meta.lua` must carry the `builtAt` `.github/runner-data.json` names (set with each release, RELEASING.md step 11); every other gate then has nothing to run on |
 | Node suite on the release data | any failing test among those that read the data: the guide suites, danger, levels, guide ends, while-here (`tools/ci-data-tests.js`; `ci.yml`'s push run has the rest), all but `perf.test.js` |
 | Perf budgets | `tests/perf.test.js` alone, its timing budgets enforced ([Timing budgets](#timing-budgets)): a figure over its scaled budget, but one `POLESTAR_PERF_WARN` names while its issue is open (now `burst`, #4066) |
 | Guide lint | a lint error, leveling or experimental guides |
-| Addon tests | any of forge-addontest's tests, all of them (the cached test binaries) |
+| Addon tests | any of forge-addontest's tests but the Codex and data ones below (the cached test binaries) |
+| Codex and data tests | a failing test, or one that skips although the release data and the runner's Codex and quest database packs are in place: the addon tests that print "skipped: Codex pack not built", "skipped: no Codex pack" or "skipped: no reference data" pass without running elsewhere, so the modules that hold one run here on their own, with their output shown (#4854) |
 | Playtest | a guide stuck or failing, leveling or experimental |
 | Route speed | a time to the arrow's first walking route over 5 s in its 10 cases, a settled route that differs from 0.4.2's, or a case whose Lua interpreter dies on all of its runs (a "lua5.1 died" row: a case that dies is run again, up to 5 times, and a death that a rerun clears is listed under the table, not counted) |
 | Arrow corner cadence | a case whose corner lag is worse than 0.4.1.1's (mean over 3 degrees worse and 6 or more, max over 45 and 10 worse), 24 cases |
