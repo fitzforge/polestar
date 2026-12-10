@@ -2846,16 +2846,16 @@ local function eliteGates(plan, whole)
 		return false
 	end
 	for _, s in ipairs(whole) do
-		if s.kind == "whole" and s.rec then
+		if s.work and s.rec then
 			recById[s.rec.id] = s.rec
-			if hasEliteGoal(s.step and s.step.goals) then addGate(s.rec.id, s.rec.id) end
-		elseif s.kind == "work" and s.rec then
-			recById[s.rec.id] = s.rec
-			if hasEliteGoal(s.work and s.work.goals) then addGate(s.rec.id, s.rec.id) end
-		elseif s.kind == "giver" then
+			if hasEliteGoal(s.work.goals) then addGate(s.rec.id, s.rec.id) end
+		elseif s.giver then
 			for _, t in ipairs(s.accepts or {}) do
 				if t.rec then recById[t.quest.id] = t.rec end
 			end
+		elseif s.rec then
+			recById[s.rec.id] = s.rec
+			if hasEliteGoal(s.step and s.step.goals) then addGate(s.rec.id, s.rec.id) end
 		end
 	end
 	for _, t in ipairs(plan.take or {}) do
