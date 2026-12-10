@@ -314,7 +314,7 @@ local function foreignPin(W)
 	return true
 end
 
-local function syncBlizzard(target, W, on, stop, map, x, y, q, refresh)
+local function syncBlizzard(target, W, on, stop, map, x, y, q, refresh, trail)
 	-- Waypoint UI loaded: the tracked quest or a named pin, through it.
 	local shown = on and W and map and syncWaypointUI(W, stop or target.label, map, x, y, q)
 	if shown then
@@ -326,23 +326,32 @@ local function syncBlizzard(target, W, on, stop, map, x, y, q, refresh)
 		return
 	end
 	if wuiSet or questSet then clearWaypointUI(W) end
-	-- Without Waypoint UI: the game's own pin, unnamed.
+	-- Without Waypoint UI: the game's own pin, unnamed. With the ground trail on,
+	-- follow the current leg's checked steering point (stop or target) and keep it
+	-- super-tracked so the client keeps providing the 3D navigation marker (#5889).
 	if on and not W and C_Map and C_Map.SetUserWaypoint then
-		local track = map ~= nil and not stop
-		local map, x, y = Nav.LiveCoords(target)
-		if map and (not C_Map.CanSetUserWaypointOnMap or C_Map.CanSetUserWaypointOnMap(map)) then
+		local track = map ~= nil and (trail or not stop)
+		local pm, px, py
+		if trail and map then
+			pm, px, py = map, x, y
+		else
+			pm, px, py = Nav.LiveCoords(target)
+		end
+		if pm and (not C_Map.CanSetUserWaypointOnMap or C_Map.CanSetUserWaypointOnMap(pm)) then
 			local at = blizzardSet and blizzardAt
-			if at and at[1] == map and at[2] == x / 100 and at[3] == y / 100 then
+			if at and at[1] == pm and at[2] == px / 100 and at[3] == py / 100 then
 				-- A refresh must not take back a pin someone else set over ours.
 				if ourPin() then
 					if track ~= blizzardTracked then trackOurPin(track) end
 					return
 				elseif refresh then return end
+			elseif blizzardSet and refresh and not ourPin() then
+				return
 			end
-			local point = makePoint(map, x / 100, y / 100)
+			local point = makePoint(pm, px / 100, py / 100)
 			if point then
 				C_Map.SetUserWaypoint(point)
-				blizzardSet, blizzardAt = true, { map, x / 100, y / 100 }
+				blizzardSet, blizzardAt = true, { pm, px / 100, py / 100 }
 				trackOurPin(track)
 				return
 			end
@@ -412,7 +421,7 @@ local function sync(target, refresh)
 		local had = ST and ST.GetSuperTrackedQuestID and ST.GetSuperTrackedQuestID()
 		trailQuest = type(had) == "number" and had > 0 and had or false
 	end
-	syncBlizzard(target, W, pin, stop, map, x, y, q, refresh)
+	syncBlizzard(target, W, pin, stop, map, x, y, q, refresh, trail)
 	if trailQuest ~= nil and not blizzardSet and not wuiSet then restoreTracking() end
 	-- The trail's own pin is written down for the character (PolestarCharDB.trailPin: map, x, y and the quest
 	-- tracked before it), so one a logout or a crash left behind is found and taken away at the next login.
