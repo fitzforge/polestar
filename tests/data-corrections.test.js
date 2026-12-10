@@ -1416,3 +1416,12 @@ test('Oily Blackmouth School (180582) and Floating Debris (180655) carry all 21 
 		assert.ok(sp.pts.some(([x, y]) => x >= 63 && x <= 65.5 && y >= 45 && y <= 51), `object ${id} covers Merchant Coast`);
 	}
 });
+
+// #5875: Lord Banehollow (7623) requires drinking a Shadowy Potion (18802) bought from Gorzeeki Wildeyes (14437) so
+// Jaedenar's Shadow Hold stays friendly on the way down to Lord Banehollow.
+test('Lord Banehollow (7623) explains the Shadowy Potion from Gorzeeki Wildeyes (#5875)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[7623].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'npc', 14437, 18802, 1]);
+	assert.match(step.fact, /Shadowy Potion/);
+	assert.match(step.fact, /Gorzeeki Wildeyes/);
+});
