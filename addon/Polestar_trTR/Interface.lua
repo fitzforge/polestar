@@ -852,6 +852,7 @@ L["%d quests not done"] = "%d görev yapılmadı"
 L["Find players on this quest"] = "Bu görevi yapan oyuncuları bul"
 L["Opens the group finder and searches for players on this quest."] = "Grup bulucuyu açar ve bu görevi yapan oyuncuları arar."
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Hedeflerini atladın ve hâlâ açıklar: önce onları bitir ya da bunu da atla."
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/Lookup.lua
 L["Both factions"] = "Her iki taraf"

@@ -2817,6 +2817,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "尋找進行此任務的玩家"
 L["Opens the group finder and searches for players on this quest."] = "開啟尋求組隊並搜尋進行此任務的玩家。"
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "你跳過了它的目標，但這些目標仍未完成：請先完成它們，或也跳過這一步。"
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
