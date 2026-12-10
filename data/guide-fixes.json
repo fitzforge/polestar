@@ -16973,6 +16973,52 @@
 			"pr": 3284
 		},
 		{
+			"id": "4850-sweep-mokthardin-hand-in-level-39",
+			"faction": "Horde",
+			"at": { "quest": 571, "goal": "turnin", "guide": "forever/horde/40-50/01-stranglethorn-vale" },
+			"when": "level>=39",
+			"note": "#4850's sweep: Mok'thardin's Enchantment (571) is worked only on the Mistvale gorilla steps, shown from level 39 (Elder Mistvale Gorillas 40-41). The Grom'gol hand-in had no gate, so under 39 the guide sent the player to Mok'thardin with the sinew at 0/1. The hand-in's step shows from 39 too; under it the quest is carried.",
+			"source": [
+				{ "kind": "questie", "ref": "npcs.json Elder Mistvale Gorilla 1557 levels 40-41; quests.json 571 objective Aged Gorilla Sinew (3862)" },
+				{ "kind": "in-game-check", "ref": "#4850: the same pattern on Velarok's hand-in; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-sweep-shaky-hand-in-level-39",
+			"faction": "Horde",
+			"at": { "quest": 606, "goal": "turnin", "guide": "forever/horde/40-50/01-stranglethorn-vale" },
+			"when": "level>=39",
+			"note": "#4850's sweep: Scaring Shaky (606) is worked only on the Mistvale gorilla steps, shown from level 39. Its hand-in and Return to MacKinley's accept are a step of their own at the Booty Bay docks (in the seed), before the stop's other goals, and show from 39 too; MacKinley's hand-in of 607 is a step of its own after the stop, `when onquest 607` (in the seed). Under 39 the quest is carried and the stop goes on without them, where the hand-in had held it at 0/5.",
+			"source": [
+				{ "kind": "questie", "ref": "npcs.json Elder Mistvale Gorilla 1557 levels 40-41; quests.json 606 objective Mistvale Giblets (3919) x5" },
+				{ "kind": "in-game-check", "ref": "#4850: the same pattern on Velarok's hand-in; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-sweep-voodoo-dues-ghosts-only-with-609",
+			"faction": "Horde",
+			"at": { "quest": 609, "goal": "objective", "objective": 1, "guide": "forever/horde/40-50/02-feralas" },
+			"when": "onquest 609",
+			"note": "#4850's sweep: under level 39, 40-50/01 carries Scaring Shaky (606), so Return to MacKinley (607) and Voodoo Dues (609) are never taken. The pirate ghosts' step here (their items drop only with 609 in the log) is for players who have it; a step of Zanzil's camps alone, `when !onquest 609` (in the seed), keeps Zanzil's Secret (621) for the others.",
+			"source": [
+				{ "kind": "questie", "ref": "quests.json 609 pre 607, 607 pre 606; items 3924, 3925 and 3926 are quest drops of 609" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-sweep-voodoo-dues-hand-in-only-with-609",
+			"faction": "Horde",
+			"at": { "quest": 609, "goal": "turnin", "guide": "forever/horde/40-50/02-feralas" },
+			"when": "onquest 609",
+			"note": "#4850's sweep: Voodoo Dues' hand-in to MacKinley is a step of its own after the Booty Bay stop (in the seed), for players who have it; see 4850-sweep-voodoo-dues-ghosts-only-with-609.",
+			"source": [
+				{ "kind": "questie", "ref": "quests.json 609 pre 607, 607 pre 606" }
+			],
+			"issue": 4850
+		},
+		{
 			"id": "horde-dustwallow-mojache-only-with-muisek",
 			"faction": "Horde",
 			"at": {
