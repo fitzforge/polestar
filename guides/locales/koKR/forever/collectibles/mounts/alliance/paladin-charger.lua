@@ -34,11 +34,11 @@ return {
 
 	-- Step 5: Fly to Chillwind Camp
 	-- {area:3197} Chillwind Camp
-	["Fly to {area:3197}"] = "",
+	["Fly to {area:3197}"] = "{area:3197}(으)로 비행",
 	-- {area:3197} Chillwind Camp · {zone:1422} Western Plaguelands · {area:2627} Terrordale
 	["Fly to {area:3197} in the {zone:1422} for the ride to {area:2627}."] = "",
 	-- {zone:1453} Stormwind
-	["{zone:1453} flight master"] = "",
+	["{zone:1453} flight master"] = "{zone:1453} 비행 조련사",
 
 	-- Step 6: Terrordale
 	-- {area:2627} Terrordale · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:3197} Chillwind Camp · {zone:1422} Western Plaguelands · {area:2619} Thondroril River
