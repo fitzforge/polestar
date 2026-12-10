@@ -285,7 +285,15 @@ ns.UI.GuideFrame.Part(function(GF)
 			local rowH = parent == upnext and GF.Space("upRow", UP_ROW) or UP_ROW
 			if parent == upnext then r.Num:SetPoint("LEFT", r, "TOPLEFT", PAD - 10, -rowH / 2) end
 			r.Icon:SetPoint("LEFT", r, "TOPLEFT", TEXT_X - 2, -rowH / 2)
-			r.Text:SetWidth(width - TEXT_X - 14 - PAD)
+			local close = rawget(r, "Close")
+			local closeW = 0
+			if close and close:IsShown() then
+				close:ClearAllPoints()
+				close:SetPoint("RIGHT", r, "TOPRIGHT", -(PAD - 4), -rowH / 2)
+				close:SetFrameLevel(r:GetFrameLevel() + 2)
+				closeW = close:GetWidth() + 6
+			end
+			r.Text:SetWidth(max(40, width - TEXT_X - 14 - PAD - closeW))
 			UI.FitCounts(r.Text)
 			local inset, h = twoLines(r.Text, rowH)
 			r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X - 2 + 13 + 9, -inset)

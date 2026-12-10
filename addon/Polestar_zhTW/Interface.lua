@@ -2817,6 +2817,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "尋找進行此任務的玩家"
 L["Opens the group finder and searches for players on this quest."] = "開啟尋求組隊並搜尋進行此任務的玩家。"
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "你跳過了它的目標，但這些目標仍未完成：請先完成它們，或也跳過這一步。"
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -6842,7 +6843,6 @@ L["Messages"] = "訊息"
 L["Enable the group finder"] = "啟用組隊搜尋器"
 L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "組隊搜尋器：找到與你進行相同任務且使用 Polestar 的玩家，點一下就能組隊。\n\n開啟：你可以搜尋，搜尋器會加入它的頻道。這個頻道在你的聊天視窗中隱藏，但它是公開的：任何人都能加入，並看到你的搜尋內容（名稱、等級、職業、地區和任務）。\n關閉：不傳送任何內容，也不回應任何人。\n\n預設：關閉。\n\n指令：/polestar finder（面板）、search、stop、announce、test（檢查頻道）、debug。"
 L["Group automatically (same quest)"] = "自動組隊（相同任務）"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜尋後，與和你有相同任務的玩家組隊。雙方都必須開啟此選項。\n\n開啟：搜尋器會自動邀請對方，或接受對方的邀請，不需點擊。\n關閉：由你在清單中選擇（密語、邀請）。\n\n預設：關閉。"
 L["Let others find me when they search"] = "其他人搜尋時讓他們找到我"
 L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "當其他玩家搜尋你也有的任務時。\n\n開啟：搜尋器會以隱藏密語自動回應對方，讓你出現在他們的清單中。\n關閉：你只會遇到與你同時搜尋的玩家。\n\n預設：關閉。"
 L["Show others my distance"] = "向其他人顯示我的距離"
@@ -6893,6 +6893,9 @@ L["General (zone)"] = "綜合（地區）"
 L["Looking for group"] = "尋求組隊"
 L["Say"] = "說"
 L["Yell"] = "大喊"
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "快捷列上保留較低等級"
@@ -7020,7 +7023,6 @@ L["done"] = "完成"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "請求加入（對方在小隊中：你無法邀請，因此會發送密語請求）"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "在你搜尋之後，與和你有相同任務的玩家；雙方都需開啟此選項。"
 L["Let others find me"] = "讓其他人找到我"
 L["Answers other players' searches for your quests with a hidden whisper."] = "以隱藏密語回應其他玩家對你任務的搜尋。"
 L["Keep searching"] = "持續搜尋"
@@ -7048,6 +7050,8 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "離開"
 L["Leaves the group without a word."] = "不發一語離開小隊。"
 L["The finder's channel is not working: type /polestar finder test to check it."] = "尋找器的頻道無法運作：輸入 /polestar finder test 進行檢查。"
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "已完成任務"
@@ -7594,3 +7598,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "當指南視窗上方顯示提醒卡片時（地城開放、拍賣場採購、Polestar 有新版本），以及職業任務鏈卡片首次顯示在指南視窗中時，播放短提示音。升級法術和舊等級卡片不會發出聲音。遊戲音效關閉時不會播放。"
 -- L["The language Polestar shows and the sounds it plays."] = "Polestar 顯示的語言和播放的音效。"
 -- L["Language, profiles and gamepad."] = "語言、設定檔和手把。"
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜尋後，與和你有相同任務的玩家組隊。雙方都必須開啟此選項。\n\n開啟：搜尋器會自動邀請對方，或接受對方的邀請，不需點擊。\n關閉：由你在清單中選擇（密語、邀請）。\n\n預設：關閉。"
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "在你搜尋之後，與和你有相同任務的玩家；雙方都需開啟此選項。"

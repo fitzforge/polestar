@@ -1352,14 +1352,15 @@ local function alongView(m)
 	local card = m.psView
 	local over = card and card:IsMouseOver() and true or false
 	local lit = over and m:GetParent():IsMouseOver() and true or false
-	if m.psOver == over and m.psLit == lit then return end
-	m.psOver, m.psLit = over, lit
-	local right = OPT_PAD
+	local base = m.psRight or OPT_PAD
+	if m.psOver == over and m.psLit == lit and m.psBase == base then return end
+	m.psOver, m.psLit, m.psBase = over, lit, base
+	local right = base
 	if rawget(m, "ViewLabel") then
 		m.ViewLabel:SetShown(over)
 		if over then
 			m.ViewLabel:ClearAllPoints()
-			m.ViewLabel:SetPoint("RIGHT", m:GetParent(), "TOPRIGHT", -OPT_PAD, m.psMid or 0)
+			m.ViewLabel:SetPoint("RIGHT", m:GetParent(), "TOPRIGHT", -right, m.psMid or 0)
 			m.ViewLabel:SetTextColor(Theme.Color(lit and "text" or "textDim"))
 			right = right + (m.psViewW or 0)
 		end
@@ -1397,7 +1398,7 @@ end
 -- Optional's measures (layoutOptional): its rows, and the room under its
 -- heading and at its foot.
 local ALONG_ROW = OPT_ROW
-local function alongRows(along, height)
+local function alongRows(along, width, height)
 	local y, inset
 	local label = along.Label
 	local labelShown = label and label:IsShown()
@@ -1458,7 +1459,10 @@ local function alongRows(along, height)
 		m.Text:SetTextColor(Theme.Color("textMuted"))
 		m.psPaint = view and paint or nil
 		local meta = paint()
-		m:SetShown(meta ~= nil)
+		local close = rawget(r, "Close")
+		local hasClose = close and close:IsShown() and true or false
+		local closeW = hasClose and 18 or 0
+		m:SetShown(meta ~= nil or own.view == true)
 		local w = r.Text:GetWidth() or 0
 		local viewW = 0
 		if own.view then
@@ -1473,7 +1477,9 @@ local function alongRows(along, height)
 			m.ViewLabel:Hide()
 		end
 		m.psView = own.view and along or nil
-		if (meta or own.view) and w > 0 then
+		if width and width > 0 then
+			r.Text:SetWidth(math.max(40, width - ox - OPT_PAD - closeW - (meta and math.ceil(m.Text:GetStringWidth()) + 12 or 0) - viewW))
+		elseif (meta or own.view) and w > 0 then
 			-- Room for the widest the meta grows to as the distance changes, and
 			-- for View beside it.
 			r.Text:SetWidth(math.max(40, w - (meta and math.ceil(m.Text:GetStringWidth()) + 18 or 0) - viewW))
@@ -1486,7 +1492,12 @@ local function alongRows(along, height)
 		r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", ox, -inset)
 		r.Icon:ClearAllPoints()
 		r.Icon:SetPoint("LEFT", r, "TOPLEFT", OPT_PAD, mid)
-		m.psMid, m.psViewW, m.psOver = mid, viewW, nil
+		if hasClose then
+			close:ClearAllPoints()
+			close:SetPoint("RIGHT", r, "TOPRIGHT", -(OPT_PAD - 4), mid)
+			close:SetFrameLevel(r:GetFrameLevel() + 2)
+		end
+		m.psMid, m.psViewW, m.psRight, m.psOver, m.psBase = mid, viewW, OPT_PAD + closeW, nil, nil
 		alongView(m)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", rel, "TOPLEFT", rx or 0, y)
@@ -2025,7 +2036,7 @@ on("guidePlace", function(name, part, width, height)
 	if name == "along" then
 		alongViews = alongViews or Core.alongGoals()
 		alongLook(part, true)
-		part:SetHeight(alongRows(part, height))
+		part:SetHeight(alongRows(part, width, height))
 		slots.along = part
 		return true
 	end
@@ -2159,7 +2170,17 @@ local function layoutStack(parts)
 		if closedOn.along == step then
 			s.along:Hide()
 		else
-			fold("along", s.along, function() closedOn.along = step relay() end, s.along.Label, #alongRowList(s.along))
+			local rows = alongRowList(s.along)
+			local onlyCarried = #rows == 1 and rows[1].psCarried and true or false
+			local close
+			if onlyCarried then
+				if folded("along") then
+					close = function() if P.UI and P.UI.GuideFrame and P.UI.GuideFrame.DismissCarried then P.UI.GuideFrame.DismissCarried() end end
+				end
+			else
+				close = function() closedOn.along = step relay() end
+			end
+			fold("along", s.along, close, s.along.Label, #rows)
 		end
 	end
 	local optional = layoutOptional(stack, window, step)

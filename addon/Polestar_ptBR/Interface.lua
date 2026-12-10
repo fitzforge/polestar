@@ -2728,13 +2728,14 @@ L["You're past this guide"] = "Você já passou deste guia"
 L["1 quest not done"] = "1 missão não feita"
 L["%d quests not done"] = "%d missões não feitas"
 L["Unskip the skipped step?"] = "Desfazer o pulo desta etapa?"
-L["Unskip all %d steps?"] = "Desfazer todas as %d etapas?"
+L["Unskip all %d steps?"] = "Desfazer o pulo de todas as %d etapas?"
 L["Each step comes back where it still applies."] = "Cada etapa volta quando é aplicável"
-L["Unskip all"] = "Desfazer pulo em tudo"
+L["Unskip all"] = "Desfazer todos os pulos"
 L["Every step you skipped in this guide comes back, where it still applies."] = "Todas as etapas puladas nesse guia voltam, aonde são aplicáveis"
--- L["Find players on this quest"] = ""
--- L["Opens the group finder and searches for players on this quest."] = ""
--- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
+L["Find players on this quest"] = "Procurar jogadores nesta missão"
+L["Opens the group finder and searches for players on this quest."] = "Abre o localizador de grupos e procura por jogadores que estejam nessa missão"
+L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Você pulou os objetivos, mas eles ainda estão abertos: conclua-os primeiro, ou pule isto também"
+L["Hides this line until another finished quest is off your route."] = "Esconde essa linha enquanto outra missão concluída está fora da sua rota"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Elevador para %s"
@@ -6809,7 +6810,11 @@ L["General (zone)"] = "Geral (zona)"
 L["Looking for group"] = "Procurando Grupo"
 L["Say"] = "Dizer"
 L["Yell"] = "Gritar"
--- L["{quests}: the quest links.\n{progress}: the quest links with what is left, e.g. [The Defias Brotherhood] 4/12 Defias Pillager slain.\nEmpty: never sent."] = ""
+L["{quests}: the quest links.\n{progress}: the quest links with what is left, e.g. [The Defias Brotherhood] 4/12 Defias Pillager slain.\nEmpty: never sent."] = "{quests}: o link da missão.\n{progress}: o link da missão com o que falta, por exemplo: [A Irmandade Défias] 4/12 Pilhador Défias eliminados.\nVazio: nunca enviar"
+L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após buscar, com um jogar que esteja na mesma zona ou de até 10 níveis de diferença e que tenha uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem nenhum clique. Jogadores mais distantes ainda aparecem na lista para convtes manuais.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado.""
+L["Same zone only"] = "Apenas na mesma zona"
+L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = "Apenas lista e faz um grupo atomáticamente com jogadores na sua zona.\n\nLigado: jogadores em outras zonas ficam fora da lista e nunca são agrupados automáticamente.\nDesligado: jogadores em outras zonas aparecem na lista(o agrupamento automático as regras de ser apenas na sua zona e de até 10 níveis de diferença.\n\nPadrão: Desligado."
+
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "Grau inferior mantido nas suas barras"
@@ -6937,7 +6942,6 @@ L["done"] = "concluído"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "Pedir para entrar (o jogador está em um grupo: você não pode convidá-lo, então isto envia um pedido por sussurro)"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "Após sua busca, com um jogador que tem uma missão em comum com você; os dois precisam ativar isto."
 L["Let others find me"] = "Permitir que me encontrem"
 L["Answers other players' searches for your quests with a hidden whisper."] = "Responde às buscas de outros jogadores pelas suas missões com um sussurro oculto."
 L["Keep searching"] = "Continuar buscando"
@@ -6965,6 +6969,8 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "Sair"
 L["Leaves the group without a word."] = "Sai do grupo sem dizer nada."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "O canal do buscador não está funcionando: digite /polestar finder test para verificar."
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "Missões concluídas"
@@ -9072,3 +9078,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Um pequeno som quando um cartão de aviso aparece acima da janela de guia (Uma masmorra abrindo, compras na casa de leilões, uma nova versão do Polestar), e para a primeira vez que uma sequência de missão de classe aparece na janela guia. Os cartões referentes a novos níveis de feitiços e ranques antigos ficam sem som. Desligado enquanto o sons de efeitos do jogo estão desligados."
 -- L["Free mode page"] = "Página do modo livre"
 -- L["{quests}: the quest links.\n{progress}: the quest links with what is left, e.g. [A Irmandade Défias] 4/12 Defias Pillager slain.\nEmpty: never sent."] = "{quests}: os links das missões.\n{progress}: os links das missões com o que falta, ex.: [The Defias Brotherhood] 4/12 Pilhador Défias mortos.\nVazio: nunca enviada."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após sua busca, com um jogador que tem uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem clique.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado."
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "Após sua busca, com um jogador que tem uma missão em comum com você; os dois precisam ativar isto."
