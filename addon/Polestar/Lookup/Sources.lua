@@ -262,7 +262,7 @@ end
 -- that, the straight line's time (ns.DirectTravelCost, as the item tooltip
 -- ranks). It planned every spawn of every dropper: a few droppers with dozens
 -- of spawns each were seconds in one frame, "script ran too long" (#5770).
-local NEAREST_PLANS, FRAME_PLANS = 3, 30
+local NEAREST_PLANS, OTHER_PLANS, FRAME_PLANS = 3, 3, 30
 local planFrame, framePlans = nil, 0
 
 local function measure(from, to, direct)
@@ -274,52 +274,90 @@ local function measure(from, to, direct)
 	return travel(from, to)
 end
 
--- The NEAREST_PLANS placed spawns closest to `from` in a straight line, closest
--- first, into `closest` -> how many. Another continent's, or any while `from`
--- can't be placed, come after, in the list's order. Only nearest() fills it, and
--- nothing it calls looks a spawn up.
+-- The NEAREST_PLANS placed spawns closest to `from` in a straight line on
+-- `from`'s continent (closest first), plus up to OTHER_PLANS spawns from
+-- distinct maps on other continents so fast boats/portals/hearthstones across
+-- continents are still priced, into `closest` -> how many. When `from` can't
+-- be placed, the first NEAREST_PLANS placed spawns. Only nearest() fills it,
+-- and nothing it calls looks a spawn up.
 local closest, closestD = {}, {}
-local FAR = math.huge
+local other, otherMaps, otherMapList = {}, {}, {}
 local function closestSpawns(spawns, from)
 	local toWorld = ns.Compat.MapToWorld
 	local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
-	local n = 0
+	local n, on, om = 0, 0, 0
 	for i = 1, #spawns do
 		local s = spawns[i]
 		if s.map and s.x and s.y then
-			local d = FAR
-			if fc then
-				local c, x, y = toWorld(s.map, s.x, s.y, s.f)
-				if c == fc then d = (x - fx) ^ 2 + (y - fy) ^ 2 end
-			end
-			if n < NEAREST_PLANS or d < closestD[n] then
-				if n < NEAREST_PLANS then n = n + 1 end
-				local j = n
-				while j > 1 and closestD[j - 1] > d do
-					closest[j], closestD[j] = closest[j - 1], closestD[j - 1]
-					j = j - 1
+			if not fc then
+				if n < NEAREST_PLANS then
+					n = n + 1
+					closest[n] = s
 				end
-				closest[j], closestD[j] = s, d
+			else
+				local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+				if c == fc then
+					local d = (x - fx) ^ 2 + (y - fy) ^ 2
+					if n < NEAREST_PLANS or d < closestD[n] then
+						if n < NEAREST_PLANS then n = n + 1 end
+						local j = n
+						while j > 1 and closestD[j - 1] > d do
+							closest[j], closestD[j] = closest[j - 1], closestD[j - 1]
+							j = j - 1
+						end
+						closest[j], closestD[j] = s, d
+					end
+				elseif c and on < OTHER_PLANS and not otherMaps[s.map] then
+					on = on + 1
+					other[on] = s
+					otherMaps[s.map] = true
+					om = om + 1
+					otherMapList[om] = s.map
+				end
 			end
 		end
+	end
+	for i = 1, om do
+		otherMaps[otherMapList[i]] = nil
+		otherMapList[i] = nil
+	end
+	for i = 1, on do
+		n = n + 1
+		closest[n] = other[i]
+		other[i] = nil
 	end
 	return n
 end
 
 -- The spawn the player reaches soonest -> spawn, travel | nil. Without a
 -- player position (instances, loading) the first spawn, travel nil. With
--- `direct` every spawn by the straight line; else the few closest in a
--- straight line, by route (above).
+-- `direct` every spawn by the straight line (computing `from` once); else the
+-- few closest on this continent plus cross-continent map representatives, by
+-- route (above).
 local function nearest(spawns, from, direct)
 	if type(spawns) ~= "table" or #spawns == 0 then return nil end
 	if not from then return liveTwin(spawns, spawns[1]), nil end
 	local best, bestT
 	if direct then
-		for i = 1, #spawns do
-			local s = spawns[i]
-			if s.map and s.x and s.y then
-				local t = travel(from, s, true)
-				if t and (not bestT or t < bestT) then best, bestT = s, t end
+		if ns.DirectTravelCost then
+			local toWorld = ns.Compat.MapToWorld
+			local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
+			if fc then
+				local bestD, otherS
+				for i = 1, #spawns do
+					local s = spawns[i]
+					if s.map and s.x and s.y then
+						local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+						if c == fc then
+							local d = (x - fx) ^ 2 + (y - fy) ^ 2
+							if not bestD or d < bestD then best, bestD = s, d end
+						elseif c and not otherS then
+							otherS = s
+						end
+					end
+				end
+				best = best or otherS
+				if best then bestT = travel(from, best, true) end
 			end
 		end
 	else
