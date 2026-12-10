@@ -210,7 +210,8 @@ local function marker(width, height)
 	local readable = x and y and not secret(x, y)
 	if readable then
 		local k = (f:GetEffectiveScale() or 1) / (gr:GetEffectiveScale() or 1)
-		x, y = x * k, y * k
+		x = x * k - (gr.GetLeft and gr:GetLeft() or 0)
+		y = y * k - (gr.GetBottom and gr:GetBottom() or 0)
 	end
 	-- Pinned to the screen's edge by the game, or without a place on screen at all.
 	local off = N.WasClampedToScreen and call(N.WasClampedToScreen)
@@ -2315,7 +2316,8 @@ local function recordSample()
 		local cx, cy = f:GetCenter()
 		if cx and cy and not secret(cx, cy) then
 			local k = (f:GetEffectiveScale() or 1) / (gr:GetEffectiveScale() or 1)
-			x, y = cx * k, cy * k
+			x = cx * k - (gr.GetLeft and gr:GetLeft() or 0)
+			y = cy * k - (gr.GetBottom and gr:GetBottom() or 0)
 		end
 	end
 	local distance = N and N.GetDistance and call(N.GetDistance)
@@ -2479,7 +2481,11 @@ local function ensureGround()
 	-- On Polestar's layer (Core/Init.lua), anchored to the screen as before: hiding
 	-- Polestar hides the trail with everything else and stops its painting.
 	gr=newOwner(CreateFrame("Frame",nil,ns.UIParent))
-	gr:SetAllPoints(UIParent)
+	-- Anchor to WorldFrame (not UIParent) so viewport addons like Offhand that shrink or
+	-- offset the 3D world onto one screen keep the trail centered on the 3D viewport and clipped to it.
+	local viewport = WorldFrame and WorldFrame.GetWidth and (WorldFrame:GetWidth() or 0) > 0 and WorldFrame or UIParent
+	gr:SetAllPoints(viewport)
+	if gr.SetClipsChildren then gr:SetClipsChildren(true) end
 	gr:SetScript("OnHide",pauseCameraTracking)
 	gr:SetFrameStrata("BACKGROUND"); gr:SetFrameLevel(1); gr:EnableMouse(false)
 	return true
