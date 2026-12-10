@@ -21050,3 +21050,33 @@ for (const guide of ['forever/horde/50-60/01-un-goro-crater.guide', 'forever/all
 		assert.ok(g.steps[escort].goals.some((x) => x.t === 'turnin' && x.quest === 4245), 'handed in to Karna Remtravel');
 	});
 }
+
+// #3917 (Tripts) and nnybom on Discord: a hundred Scourge and more killed on Sorrow Hill without one Minion's
+// Scourgestone. The Scourgestones (12840, 12841, 12843) drop only while the Argent Dawn Commission (12846) is worn,
+// and the guides said so only in tips. Every step that hands the Commission over (5401, 5405, 5503) or farms the
+// stones asks for it worn (`equip 12846`, kept once worn): required beside required work, so the stones are never
+// farmed without it. Never gated on `when !has 12846`: the hand-in puts the trinket in the bags, and that dropped
+// the step before it was put on.
+test('#3917: every Scourgestone farm and Argent Dawn Commission hand-in asks for the Commission worn', { skip }, () => {
+	const STONES = [12840, 12841, 12843];
+	const COMMISSION = 12846;
+	const seen = new Set();
+	for (const guide of allGuides()) {
+		if (!/\b(collect 1284[013]|turnin (5401|5405|5503))\b/.test(fs.readFileSync(path.join(OFFICIAL_DIR, guide), 'utf8'))) continue;
+		for (const st of compiled(guide).steps) {
+			const farms = st.goals.filter((g) => g.t === 'collect' && STONES.includes(g.item));
+			const hands = st.goals.filter((g) => g.t === 'turnin' && [5401, 5405, 5503].includes(g.quest));
+			if (!farms.length && !hands.length) continue;
+			seen.add(guide);
+			const where = `${guide} "${st.title}"`;
+			const equip = st.goals.find((g) => g.t === 'equip' && g.item === COMMISSION && !g.off);
+			assert.ok(equip, `${where}: asks for the Argent Dawn Commission worn`);
+			if ([...farms, ...hands].some((g) => !g.optional)) assert.ok(!equip.optional, `${where}: the Commission holds the step beside its required work`);
+			for (const h of hands) assert.ok(st.goals.indexOf(equip) > st.goals.indexOf(h), `${where}: put on after the hand-in that gives it`);
+			assert.ok(!(st.when || []).some((p) => p.k === 'has' && p.neg && p.item === COMMISSION), `${where}: not dropped once the trinket is in the bags`);
+		}
+	}
+	for (const guide of ['forever/alliance/50-60/04-western-plaguelands.guide', 'forever/horde/50-60/01-un-goro-crater.guide', 'forever/horde/50-60/05-eastern-plaguelands.guide', 'forever/class/paladin/holy-mightstone.guide', 'forever/reputation/argent-dawn.guide']) {
+		assert.ok(seen.has(guide), `${guide}: its Commission or Scourgestone steps are checked`);
+	}
+});

@@ -38,8 +38,7 @@ function build(budgeted) {
 		stubs: ['stub_world.lua', 'stub_encoding.lua', 'stub_packs.lua'],
 		before: `${packs}
 -- Polestar_Nav's router slices on this clock, as in the client: elapsed time within a frame too.
-local base0 = os.clock()
-function debugprofilestop() return stub.now * 1000 + (os.clock() - base0) * 1000 end
+stub.clock("real")
 local w = stub.world
 ${mapsLua()}
 w.race, w.raceName, w.class, w.className, w.faction, w.level = "NightElf", "Night Elf", "MAGE", "Mage", "Alliance", 58

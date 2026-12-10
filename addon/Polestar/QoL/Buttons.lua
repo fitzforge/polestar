@@ -1697,13 +1697,21 @@ local function addName(n, id, special, chance, side)
 	local info = TL.info[n]
 	if not info then
 		-- step, goal: the goal that named it first (Buttons.AimedGoal).
-		TL.info[n] = { npc = id, item = TL.item, chance = chance, progress = TL.progress, step = goalStep[goalCount], goal = goalIndex[goalCount] }
+		TL.info[n] = {
+			npc = id, item = TL.item, chance = chance, progress = TL.progress,
+			step = goalStep[goalCount], goal = goalIndex[goalCount],
+			progStep = TL.progress and goalStep[goalCount] or nil,
+			progGoal = TL.progress and goalIndex[goalCount] or nil,
+		}
 		return
 	end
 	-- A later source of the same mob fills in what the first one lacked: a
 	-- kill target that also drops the step's item shows the item.
 	if not info.npc then info.npc = id end
-	if not info.progress then info.progress = TL.progress end
+	if not info.progress and TL.progress then
+		info.progress = TL.progress
+		info.progStep, info.progGoal = goalStep[goalCount], goalIndex[goalCount]
+	end
 	if not info.item and TL.item then info.item, info.chance = TL.item, chance
 	elseif not info.chance and info.item == TL.item then info.chance = chance end
 end
@@ -4753,8 +4761,166 @@ do
 	end
 end
 
+TL.fullDirty = true
+TL.bagDirty = false
+TL.snap = nil
+
+function TL.countProgress(p)
+	return type(p) == "table" and (p.kind == "count" or p.kind == "shared") and p or nil
+end
+
+function TL.findOtherProgress(E, ps, pg)
+	if not E then return nil end
+	if E.GetAlong then
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				if gv.step == ps and gv.index == pg then return TL.countProgress(gv.progress) end
+			end
+		end
+	end
+	if E.GetWhileHereList then
+		for _, v in ipairs(E.GetWhileHereList()) do
+			if v.step == ps and v.index == pg then return TL.countProgress(v.progress) end
+		end
+	end
+	return nil
+end
+
+-- Count-only fast path: when the guide, step, goal completion statuses and
+-- structural state are unchanged, only repaint changed objective counts and
+-- skip TargetNames / StepAction / macro / interact rebuilds.
+function TL.tryFastRefresh()
+	local snap = TL.snap
+	if TL.fullDirty or not snap then return false end
+	local view, raw = QoL.CurrentStep(true)
+	if not view then return false end
+	local guideShown = Buttons.Shown()
+	if guideShown ~= snap.guideShown then return false end
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
+	local guideId = g and g.id or false
+	local stepIdx = view.index or (E and E.GetStepIndex and E.GetStepIndex()) or false
+	local liveIdx = (E and E.GetLiveStep and E.GetLiveStep()) or false
+	if guideId ~= snap.guideId or stepIdx ~= snap.stepIdx or liveIdx ~= snap.liveIdx then return false end
+	if onTaxi() ~= snap.onTaxi then return false end
+	if farWatched ~= nil and npcsFar() ~= farWatched then return false end
+	if QoL.On("stepInteract") and UnitExists and UnitExists("target") and UnitIsDead and UnitIsDead("target") then return false end
+	local goals = view.goals
+	local gn = goals and #goals or 0
+	if gn ~= snap.goalN then return false end
+	local C = ns.Compat
+	for i = 1, gn do
+		local gv = goals[i]
+		local ready = gv.quest ~= nil and C.IsQuestReadyForTurnIn(gv.quest) or false
+		if gv.t ~= snap.goalTypes[i] or gv.status ~= snap.goalStatuses[i] or ready ~= snap.goalReady[i] then return false end
+	end
+	local an = 0
+	if E and E.GetAlong then
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				an = an + 1
+				if an > snap.alongN or gv.step ~= snap.alongSteps[an] or gv.index ~= snap.alongGoals[an] or gv.status ~= snap.alongStatuses[an] then return false end
+			end
+		end
+	end
+	if an ~= snap.alongN then return false end
+	local hn = 0
+	if E and E.GetWhileHereList then
+		for _, v in ipairs(E.GetWhileHereList()) do
+			hn = hn + 1
+			if hn > snap.hereN or v.step ~= snap.hereSteps[hn] or v.index ~= snap.hereGoals[hn] or v.status ~= snap.hereStatuses[hn] then return false end
+		end
+	end
+	if hn ~= snap.hereN then return false end
+	if TL.bagDirty then
+		local DT = ns.UI and ns.UI.DungeonTracker
+		local runItem = DT and DT.UseItem and DT.UseItem() or nil
+		local itemOn = QoL.On("itemButton") and (guideShown or runItem ~= nil) and not onTaxi()
+		local item = itemOn and (guideShown and view and Buttons.ChooseQuestItem(view, raw) or runItem) or nil
+		local DB = QoL.DisenchantBag
+		local de = itemOn and guideShown and not item and DB and DB.Offer(view) or nil
+		local QL = QoL.QuestLoot
+		local loot = itemOn and not item and not de and QL and QL.Current() or nil
+		local hearthOn = QoL.On("hearthButton") and guideShown
+		local wantsHearth = hearthOn and view and Buttons.WantsHearth(view) or false
+		if itemOn ~= snap.itemOn or item ~= snap.item or de ~= snap.de or loot ~= snap.loot
+			or hearthOn ~= snap.hearthOn or wantsHearth ~= snap.wantsHearth then
+			return false
+		end
+		applyBag(bagButton)
+		TL.bagDirty = false
+	end
+	for _, info in pairs(target.info) do
+		local ps, pg = info.progStep or info.step, info.progGoal or info.goal
+		if ps and pg then
+			if ps == stepIdx then
+				local gv = goals and goals[pg]
+				info.progress = gv and TL.countProgress(gv.progress) or nil
+			else
+				info.progress = TL.findOtherProgress(E, ps, pg)
+			end
+		end
+	end
+	TL.paintCountsChanged()
+	return true
+end
+
+function TL.saveSnap(view, guideShown, itemOn, item, de, loot, hearthOn, wantsHearth)
+	if not view then
+		TL.snap = nil
+		return
+	end
+	local snap = TL.snap
+	if not snap then
+		snap = {
+			goalTypes = {}, goalStatuses = {}, goalReady = {},
+			alongSteps = {}, alongGoals = {}, alongStatuses = {},
+			hereSteps = {}, hereGoals = {}, hereStatuses = {},
+		}
+		TL.snap = snap
+	end
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
+	snap.guideId = g and g.id or false
+	snap.stepIdx = view.index or (E and E.GetStepIndex and E.GetStepIndex()) or false
+	snap.liveIdx = (E and E.GetLiveStep and E.GetLiveStep()) or false
+	snap.guideShown = guideShown
+	snap.onTaxi = onTaxi()
+	snap.itemOn, snap.item, snap.de, snap.loot = itemOn, item, de, loot
+	snap.hearthOn, snap.wantsHearth = hearthOn, wantsHearth
+	local goals = view.goals
+	local gn = goals and #goals or 0
+	snap.goalN = gn
+	local C = ns.Compat
+	for i = 1, gn do
+		local gv = goals[i]
+		snap.goalTypes[i], snap.goalStatuses[i] = gv.t, gv.status
+		snap.goalReady[i] = gv.quest ~= nil and C.IsQuestReadyForTurnIn(gv.quest) or false
+	end
+	local an = 0
+	if E and E.GetAlong then
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				an = an + 1
+				snap.alongSteps[an], snap.alongGoals[an], snap.alongStatuses[an] = gv.step, gv.index, gv.status
+			end
+		end
+	end
+	snap.alongN = an
+	local hn = 0
+	if E and E.GetWhileHereList then
+		for _, v in ipairs(E.GetWhileHereList()) do
+			hn = hn + 1
+			snap.hereSteps[hn], snap.hereGoals[hn], snap.hereStatuses[hn] = v.step, v.index, v.status
+		end
+	end
+	snap.hereN = hn
+end
+
 local function refresh()
 	if not itemButton then return end
+	if TL.tryFastRefresh() then return end
+	TL.fullDirty, TL.bagDirty = false, false
 	-- One view of the current step for all three buttons.
 	local view, raw = QoL.CurrentStep(true)
 	farWatch = nil
@@ -4776,8 +4942,9 @@ local function refresh()
 	applyItem(itemButton, item or loot, loot, nil, de)
 	-- The Hearthstone's slot: a guide hearth goal first, else the route's current cast (Buttons.RouteCast).
 	local hearthOn = QoL.On("hearthButton") and guideShown
+	local wantsHearth = hearthOn and view and Buttons.WantsHearth(view) or false
 	local cast, castID, _, castLeft = Buttons.RouteCast()
-	if hearthOn and view and Buttons.WantsHearth(view) then
+	if wantsHearth then
 		applyItem(hearthButton, Client.HEARTHSTONE)
 	elseif hearthOn and cast then
 		applyItem(hearthButton, cast == "item" and castID or nil, nil, cast == "spell" and castID or nil)
@@ -4884,7 +5051,7 @@ local function refresh()
 	farWatched = farWatch
 	if farWatch ~= nil and not farTicker then
 		farTicker = ns.NewTicker(FAR_POLL, function()
-			if farWatched ~= nil and npcsFar() ~= farWatched then refresh() end
+			if farWatched ~= nil and npcsFar() ~= farWatched then Buttons.Refresh() end
 		end)
 	elseif farWatch == nil and farTicker then
 		farTicker:Cancel()
@@ -4893,10 +5060,21 @@ local function refresh()
 	applyInteract(Buttons.InteractStage(view, raw))
 
 	applyBag(bagButton)
+	TL.saveSnap(view, guideShown, itemOn, item, de, loot, hearthOn, wantsHearth)
 end
 local refreshSoon, refreshOnLog = QoL.Coalesce(refresh)
-Buttons.Refresh = refresh
-
+function TL.refreshFullSoon()
+	TL.fullDirty = true
+	refreshSoon()
+end
+function TL.refreshBagSoon()
+	TL.bagDirty = true
+	refreshSoon()
+end
+Buttons.Refresh = function()
+	TL.fullDirty = true
+	return refresh()
+end
 local function repaintItems()
 	if not itemButton then return end
 	if itemButton.itemID then paintItem(itemButton) end
@@ -5077,33 +5255,36 @@ ns.OnLogin(function()
 	refresh()
 end)
 
-QoL.OnStep(refreshSoon)
+ns.On("STEP_CHANGED", TL.refreshFullSoon)
+ns.On("GUIDE_CHANGED", TL.refreshFullSoon)
+ns.On("TABS_CHANGED", refreshSoon)
+ns.On("STEP_UPDATED", refreshSoon)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
 	repaintItems()
-	refreshSoon()
+	TL.refreshBagSoon()
 end)
 ns.On("QUEST_LOG_REFRESH", refreshOnLog)
 -- The bags' green items for an Enchanting guide's disenchant (QoL/DisenchantBag.lua), and the way picked.
-ns.On("DISENCHANT_BAG_CHANGED", refreshSoon)
+ns.On("DISENCHANT_BAG_CHANGED", TL.refreshFullSoon)
 ns.RegisterEvent("BAG_UPDATE_COOLDOWN", repaintItems)
 -- The route's teleport in the Hearthstone's slot: its cooldown's sweep, and what the step key does with it.
 ns.RegisterEvent("SPELL_UPDATE_COOLDOWN", function()
 	if hearthButton and hearthButton.spellID then
 		paintSpell(hearthButton)
-		refreshSoon()
+		TL.refreshFullSoon()
 	end
 end)
 -- The route's current leg (Buttons.RouteCast), and a teleport learnt.
-ns.On("ROUTE_CHANGED", refreshSoon)
-ns.On("ROUTE_ADVANCED", refreshSoon)
-ns.RegisterEvent("SPELLS_CHANGED", refreshSoon)
+ns.On("ROUTE_CHANGED", TL.refreshFullSoon)
+ns.On("ROUTE_ADVANCED", TL.refreshFullSoon)
+ns.RegisterEvent("SPELLS_CHANGED", TL.refreshFullSoon)
 -- Who may mark (Buttons.MarkRight) follows the group.
-ns.RegisterEvent("GROUP_ROSTER_UPDATE", refreshSoon)
-ns.RegisterEvent("PARTY_LEADER_CHANGED", refreshSoon)
+ns.RegisterEvent("GROUP_ROSTER_UPDATE", TL.refreshFullSoon)
+ns.RegisterEvent("PARTY_LEADER_CHANGED", TL.refreshFullSoon)
 -- The quest item and Hearthstone buttons go when a flight starts and come
 -- back on landing; in combat QoL.Secure holds the change until it ends.
-ns.RegisterEvent("PLAYER_CONTROL_LOST", refreshSoon)
-ns.RegisterEvent("PLAYER_CONTROL_GAINED", refreshSoon)
+ns.RegisterEvent("PLAYER_CONTROL_LOST", TL.refreshFullSoon)
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", TL.refreshFullSoon)
 ns.RegisterEvent("UPDATE_BINDINGS", function()
 	if not itemButton then return end
 	refreshHotkey(itemButton)
@@ -5112,19 +5293,19 @@ ns.RegisterEvent("UPDATE_BINDINGS", function()
 	refreshHotkey(rareButton)
 	refreshHotkey(bagButton)
 end)
-ns.On("RARE_NEARBY", refreshSoon)
-ns.On("FLIGHT_MARK_CHANGED", refreshSoon)
-ns.On("QUESTDB_LOADED", refreshSoon)
-ns.On("NAME_LEARNED", refreshSoon)
-ns.On("BAG_SPACE", refreshSoon)
-ns.On("WHILE_HERE_CHANGED", refreshSoon)
-ns.On("QUEST_LOOT_CHANGED", refreshSoon)
-ns.On("DUNGEON_RUN_CHANGED", refreshSoon)
+ns.On("RARE_NEARBY", TL.refreshFullSoon)
+ns.On("FLIGHT_MARK_CHANGED", TL.refreshFullSoon)
+ns.On("QUESTDB_LOADED", TL.refreshFullSoon)
+ns.On("NAME_LEARNED", TL.refreshFullSoon)
+ns.On("BAG_SPACE", TL.refreshFullSoon)
+ns.On("WHILE_HERE_CHANGED", TL.refreshFullSoon)
+ns.On("QUEST_LOOT_CHANGED", TL.refreshFullSoon)
+ns.On("DUNGEON_RUN_CHANGED", TL.refreshFullSoon)
 -- The target button names the arrow's goal first.
-ns.On("WAYPOINT_CHANGED", refreshSoon)
-ns.RegisterEvent("SKILL_LINES_CHANGED", refreshSoon)
+ns.On("WAYPOINT_CHANGED", TL.refreshFullSoon)
+ns.RegisterEvent("SKILL_LINES_CHANGED", TL.refreshFullSoon)
 -- A trip's NPC goes first among the names, and leaves with it (#4872).
-ns.On("NAV_TRIP", refreshSoon)
+ns.On("NAV_TRIP", TL.refreshFullSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if not itemButton or type(path) ~= "string" then return end
 	local all = path == ""
@@ -5162,13 +5343,13 @@ ns.On("SETTING_CHANGED", function(path)
 		seeAll()
 	end
 	if path:sub(1, 4) == "qol." or path == "qol" or path == "ui.shown" or path == "ui"
-		or path == "behavior.whileHereStepKey" or path == "behavior" or path == "" then refreshSoon() end
+		or path == "behavior.whileHereStepKey" or path == "behavior" or path == "" then TL.refreshFullSoon() end
 end)
-ns.On("GUIDE_SHOWN", function() if itemButton then refreshSoon() end end) -- an instance hide (ns.GuideShown)
+ns.On("GUIDE_SHOWN", function() if itemButton then TL.refreshFullSoon() end end) -- an instance hide (ns.GuideShown)
 -- With the window already hidden and the buttons kept (Buttons.Shown), hiding
 -- Polestar or the pause changes no GUIDE_SHOWN: they take the buttons too.
-ns.On("POLESTAR_HIDDEN", function() if itemButton then refreshSoon() end end)
-ns.On("POLESTAR_PAUSED", function() if itemButton then refreshSoon() end end)
+ns.On("POLESTAR_HIDDEN", function() if itemButton then TL.refreshFullSoon() end end)
+ns.On("POLESTAR_PAUSED", function() if itemButton then TL.refreshFullSoon() end end)
 -- The guide window moved, changed size, showed or hid: a docked set
 -- follows, out of combat. While the window is dragged this comes every
 -- frame (now), so the row moves with it rather than after it.

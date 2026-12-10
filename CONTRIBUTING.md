@@ -483,7 +483,11 @@ your request matches it; to be sure, name it: "use polestar-triage on #123".
   every commit a push would publish that isn't on `origin` yet (commits a
   rebase or merge brings in from `origin` are public already and aren't
   checked again). `node tools/public-text.js <file>` checks any text the same
-  way.
+  way. The maintainers post on issues and pull requests through
+  `node tools/issue-comment.js <N> <comment.md> --seen <time>`: it holds the
+  comment to the comment rules as well (no local paths, private sources or
+  anything personal), stops when someone commented after the newest comment
+  read, and applies labels, milestone and close in the same run.
 - Behaviour changes come with tests that show the behaviour.
 - Each change brings its changelog entry as a file of its own in
   `changes/` (a fragment), not an edit to CHANGELOG.md: with many pull

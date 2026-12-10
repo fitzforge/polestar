@@ -497,13 +497,15 @@ test("the commit whose push last started forge.yml: next's merge, even one whose
 	assert.equal(r.stdout.trim(), later, r.stderr);
 });
 
-// A push to next whose tree a train/ pre-test's forge.yml run passed skips the jobs on the maintainers' runner. Only
-// that exact tree, a train/ push run of forge.yml, completed with success, counts: anything looser would let a tree no
-// run passed go green unrun.
-test('the pretested lane: a train/ push run of forge.yml that passed on exactly this tree, nothing else', () => {
+// A push to next whose tree a merge-queue group or a train/ pre-test's forge.yml run passed skips the Rust and addon
+// test suites. Only that exact tree, a next merge_group run or a train/ push run of forge.yml, completed with success,
+// counts: anything looser would let a tree no run passed go green unrun.
+test('the pretested lane: a next merge_group or train/ push run of forge.yml that passed on exactly this tree, nothing else', () => {
 	const tree = 'a'.repeat(40), other = 'b'.repeat(40);
 	const run = (over) => ({ id: 1, event: 'push', status: 'completed', conclusion: 'success', path: '.github/workflows/forge.yml', head_branch: 'train/5e65736de7-023829', head_commit: { tree_id: tree }, created_at: '2026-12-08T02:03:58Z', html_url: 'https://x/1', ...over });
+	const mg = (over) => run({ id: 3, event: 'merge_group', head_branch: 'gh-readonly-queue/next/pr-5800-deadbeef', ...over });
 	assert.equal(pretestedRun([run()], tree).id, 1);
+	assert.equal(pretestedRun([mg()], tree).id, 3, 'a passing merge_group run for next counts');
 	for (const [why, r] of [
 		['another tree', run({ head_commit: { tree_id: other } })],
 		['a red run', run({ conclusion: 'failure' })],
@@ -511,6 +513,7 @@ test('the pretested lane: a train/ push run of forge.yml that passed on exactly 
 		['a run still going', run({ status: 'in_progress', conclusion: null })],
 		["next's own run", run({ head_branch: 'next' })],
 		["a pull request's run", run({ event: 'pull_request', head_branch: 'train-ish' })],
+		['a merge_group for another branch', mg({ head_branch: 'gh-readonly-queue/main/pr-1-deadbeef' })],
 		['another workflow', run({ path: '.github/workflows/ci.yml' })],
 	]) assert.equal(pretestedRun([r], tree), null, why);
 	assert.equal(pretestedRun([run()], ''), null, 'no tree read: no match');
@@ -530,23 +533,13 @@ test('the pretested lane: a train/ push run of forge.yml that passed on exactly 
 	assert.match(jobOf(workflow('forge.yml'), 'lane'), /\[ "\$EVENT" = push \] && \[ "\$GITHUB_REF" = refs\/heads\/next \]/);
 });
 
-// A push to next runs forge.yml's heavy jobs on the self-hosted runners for next (polestar-next), never behind pull
-// requests' runs on GitHub's runners; pull requests, merge groups, batch pre-tests (train/**), main and tags stay on
-// GitHub's. The addon tests' build stays there for every event (its binaries are cached for the pull requests), and so
-// does the lane job (git and node only: on polestar-next it would queue behind next's suites). A self-hosted job
-// installs no toolchain and saves no Rust cache.
-test("forge.yml: a push to next's heavy jobs on the polestar-next runners, everything else on GitHub's", () => {
+// Every non-release job in forge.yml runs on GitHub's hosted runners so Rust suites, MSRV, wasm32 and the three
+// addon-test shards all run in parallel on pushes to next as well as on pull requests and merge groups.
+test("forge.yml: every check job runs on GitHub's hosted runners in parallel", () => {
 	const text = workflow('forge.yml');
-	const NEXT = "${{ github.event_name == 'push' && github.ref == 'refs/heads/next' && fromJSON('[\"self-hosted\", \"polestar-next\"]') || 'ubuntu-latest' }}";
-	for (const name of ['rust', 'addontest', 'check', 'msrv', 'wasm']) assert.match(jobOf(text, name), new RegExp(`^ {4}runs-on: ${NEXT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'), `${name} on polestar-next for next's pushes only`);
-	for (const name of ['lane', 'addontest-bin']) assert.match(jobOf(text, name), /^ {4}runs-on: ubuntu-latest$/m, `${name}: on GitHub's runners for every event`);
-	for (const name of ['rust', 'msrv', 'wasm']) {
-		const job = jobOf(text, name);
-		for (const m of job.matchAll(/- uses: dtolnay\/rust-toolchain@[^\n]*\n {8}if: ([^\n]*)/g)) assert.match(m[1], /^runner\.environment == 'github-hosted'/, `${name}: no toolchain install on the self-hosted runner`);
-		assert.ok(!/- uses: dtolnay\/rust-toolchain@[^\n]*\n {8}with:/.test(job), `${name}: every toolchain install is GitHub's runners' only`);
-		assert.match(job, /- uses: Swatinem\/rust-cache@[^\n]*\n {8}with:\n(?: {10}.*\n)*? {10}save-if: \$\{\{ runner\.environment == 'github-hosted' && !startsWith\(github\.ref, 'refs\/heads\/train\/'\) \}\}\n/, `${name}: no Rust cache saved from the self-hosted runner or a batch pre-test`);
+	for (const name of ['lane', 'rust', 'addontest-bin', 'addontest', 'check', 'msrv', 'wasm']) {
+		assert.match(jobOf(text, name), /^ {4}runs-on: ubuntu-latest$/m, `${name}: runs on GitHub's hosted runners`);
 	}
-	assert.match(jobOf(text, 'msrv'), /if \[ "\$RUNNER_ENVIRONMENT" = self-hosted \]; then rustup run "\$rv" rustc --version; else rustup toolchain install/, 'MSRV: the self-hosted runner only checks the toolchain is there');
 });
 
 // The merge train's batch pre-test: a batch merged onto next and pushed as train/<head>-<time> runs ci.yml and forge.yml

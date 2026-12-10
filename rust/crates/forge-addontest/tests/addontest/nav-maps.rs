@@ -585,27 +585,32 @@ end
 table.sort(keys)
 assert(#keys >= 3)
 local function left() local n = 0 for _ in pairs(d.regions) do n = n + 1 end return n end
+local function unpacked() local n = 0 for _ in pairs(d.unpacked or {}) do n = n + 1 end return n end
 local all = left()
 InCombatLockdown = function() return true end
-assert(not g.unpackField(d, "floor", keys[1]) and left() == all)
+assert(not g.unpackField(d, "floor", keys[1]) and left() == all and unpacked() == 0)
 -- A promised obstruction page that cannot be unpacked is not a clear body ray.
 local a,b,c = string.byte(d.solidColumns.directory,1,3)
 local key = (a*256+b)*256+c
 local x, y = (511.5-math.floor(key/1024))*100/3, (511.5-key%1024)*100/3
-assert(Polestar_NavEngine.FinalBodyBlocked(0,x,y,502,x+2,y,2) and left() == all)
+assert(Polestar_NavEngine.FinalBodyBlocked(0,x,y,502,x+2,y,2) and left() == all and unpacked() == 0)
 InCombatLockdown = function() return false end
 -- A region's string missing (a damaged install): its pages are unavailable, and a later request retries them.
 local id = d.packed.floor[keys[1]]
 local blob = d.regions[id]
 d.regions[id] = nil
-assert(not g.unpackField(d, "floor", keys[1]) and left() == all - 1)
+assert(not g.unpackField(d, "floor", keys[1]) and left() == all - 1 and unpacked() == 0)
 d.regions[id] = blob
-assert(#g.unpackField(d, "floor", keys[1]) > 0 and d.regions[id] == nil and left() == all - 1, "unpacked, its string dropped")
-assert(#g.unpackField(d, "floor", keys[2]) > 0 and left() == all - 2)
+assert(#g.unpackField(d, "floor", keys[1]) > 0 and d.regions[id] == blob and unpacked() == 1, "unpacked while retaining its blob for Idle eviction")
+assert(#g.unpackField(d, "floor", keys[2]) > 0 and unpacked() == 2)
 assert(type(d.packed.floor[keys[3]]) == "number")
 assert(d.solidColumns[key] == nil, "a coarse floor search does not page in detailed body geometry")
 d.floor[keys[1]] = nil
-assert(#g.unpackField(d, "floor", keys[1]) > 0 and left() == all - 2, "revisiting reuses that region's unpacked pages")
+assert(#g.unpackField(d, "floor", keys[1]) > 0 and unpacked() == 2, "revisiting reuses that region's unpacked pages")
+-- Idle evicts unpacked regions back to their region IDs, and revisiting re-unpacks from the retained blob.
+g.Idle()
+assert(unpacked() == 0 and d.packed.floor[keys[1]] == id and type(d.packed.floor[keys[2]]) == "number", "Idle evicts unpacked regions")
+assert(#g.unpackField(d, "floor", keys[1]) > 0 and unpacked() == 1, "revisiting after Idle re-unpacks from retained blob")
 emit(true)"#,
 		"",
 		vec![addon],

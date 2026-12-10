@@ -1,6 +1,40 @@
 {
 	"about": "The reported-problems gate (npm run test:reported, tools/reported-gate.js): every player-reported problem that was fixed (closed, or labelled fix-merged, with the confirmed label) and the tests that fail if it comes back. The gate runs these tests with the whole of tests/guides-reported.test.js, the judge's player-report seeds (forge judge seed-tests) and the danger-at-the-spot gate (#1575). A fix for a report adds its issue here with the test that pins it; a report with nothing left to check says why (uncheckable). tests/reported-gate.test.js checks that every test named here exists. seedDrift: the judge's seeds that still assert an earlier form of a guides-reported case that has changed since and passes; the gate lists them and fails only on other seeds, until each is brought up to its case.",
 	"issues": {
+		"4164": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-sides.rs", "test": "every_class_at_58_and_60_sees_each_dungeon_pick_up_quest_once_and_only_its_own_class_copy" }
+		] },
+		"4167": { "tests": [
+			{ "node": "tests/class-quest-alerts.test.js", "test": "per class: the chains alerted for and the optional ones, every Class guide in one of them" }
+		] },
+		"4242": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-headsup-card.rs", "test": "under_a_skin_s_cards_above_the_window_the_card_never_lands_on_the_window_4212" }
+		] },
+		"4259": { "tests": [
+			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_heights.rs", "test": "spawn_spots_get_the_z_of_a_spawn_within_15_yards_else_within_their_own_radius_4352_a_collects_by_its_sources" }
+		] },
+		"4265": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-headsup-card.rs", "test": "under_a_skin_s_cards_above_the_window_the_card_never_lands_on_the_window_4212" }
+		] },
+		"4266": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/travel.rs", "test": "a_mounted_character_is_routed_by_its_mount_speed_stormwind_to_gadgetzan" }
+		] },
+		"4276": { "tests": [
+			{ "node": "tests/quest-guides.test.js", "test": "an open guide comes first and is marked; the others follow unmarked" }
+		] },
+		"4316": { "tests": [
+			{ "node": "tests/tab-styles.test.js", "test": "the tab menu moves a side-strip tab up and down, other tabs left and right" }
+		] },
+		"4321": { "tests": [
+			{ "node": "tests/guides-reported.test.js", "test": "forever/50-60/mount-hyjal.guide: every flight carries its taxi node (#3894)" }
+		] },
+		"4493": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol.rs", "test": "breath_warns_once_at_ten_and_four_seconds_for_each_dive" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol.rs", "test": "breath_uses_the_current_value_and_drain_rate_and_waits_while_paused_or_refilling" }
+		] },
+		"4523": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-reported.rs", "test": "felwood_the_walk_into_shadow_hold_goes_in_by_its_mouth" }
+		] },
 		"5334": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "forever_school_spell_damage_aliases_count_once_5334" }
 		] },

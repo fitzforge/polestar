@@ -365,6 +365,15 @@ version throughout.
    (spawn jumps, moved points and hand-ins, roles gained or lost) is
    explained or fixed before the release goes on. A fix is a correction
    record or a data-build rule, never an entry that silences the gate.
+   The review is kept with the table: the sha256 of the `data-diff.json` it
+   read. A rebuild whose table is byte for byte the reviewed one needs no
+   second review; new rows, or a source bump, do.
+
+   Once the data is built on the frozen tree, a fact found wrong is a
+   correction record and one rebuild, run with `--accept` from the start
+   (`forge data build --accept ...` with the same options): the correction is
+   why the statistics move, so a build stopped by them and run again proves
+   nothing. The data diff and its review still read the rebuild.
 
 3. Run the whole suite with the data built (nothing skips for missing data
    now):
@@ -588,11 +597,13 @@ version throughout.
    line break of a release's notes:
 
    ```sh
-   forge release notes 0.2.0
+   forge release notes 0.2.0 --discord-limit 3900
    ```
 
    It writes `notes-0.2.0.md` (GitHub), `notes-curseforge-0.2.0.md` and
-   `notes-discord-0.2.0.txt`. Each starts with a `[[REPLACE ...]]` line:
+   `notes-discord-0.2.0.txt` (posts of at most 3,900 characters, filled in
+   order; without `--discord-limit` they stop at 2,000, Discord's limit
+   without Nitro). Each starts with a `[[REPLACE ...]]` line:
    write the opening paragraph there, saying what changes for players. The
    drafts carry every player and author entry word for word; cut them
    down to what changed for players first (guides, routes, features,
@@ -667,6 +678,12 @@ version throughout.
     (`polestar flow-diff --base-data`): on newer data they may name quests
     the data has dropped since, and the release's side would not compile.
     Without the folder the run says the flow check did not run.
+
+    Then point the runner's data (`$POLESTAR_DATA`: `forever/`, and the
+    shipped zip's `Polestar_Codex` and `Polestar_QuestDB`) at the release's,
+    and set `.github/runner-data.json` to the release and its data's
+    `builtAt` (`data/forever/meta.json`) in a pull request: the post-merge
+    gates refuse any other data (CI.md, "After a merge").
 
 
 ## Patch releases

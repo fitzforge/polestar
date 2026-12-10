@@ -7,8 +7,9 @@
 ---@class SPFNamespace
 local ns = select(2, ...)
 
--- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, an 8 yd grid inside them,
--- then string-pulling so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
+-- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, a grid of the map's cells inside
+-- them (its header's `cells` per ADT tile: the shipped maps have 128, cells about 4.17 yd across), then string-pulling
+-- so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
 -- Costs use the graph and local grid weights; smoothing changes only the drawing.
 -- Coordinates are UnitPosition's frame (x north, y west).
 -- A cell holds its base surface and, where surfaces overlap (a tunnel under a mountain, a city under ruins, both
@@ -166,40 +167,166 @@ end
 -- The directory is resident; a region's pages wait as one string in the map's part (Polestar_Nav itself for map
 -- 2991; tools/lib/nav/import-regions.js writes it: the fields' names, "packed.floor,localWalk.ground:", then each
 -- page as its field (1 byte, from 1), key (3), block count (1; 0 for a lone string) and each block's length (3)
--- before its bytes). The first page a walk needs from a region unpacks all of it into the map's page tables, the
--- same strings and block lists 0.4.2's region addons assigned, and drops the string (#3396).
-local function unpackRegion(D, blob)
-	local colon = string.find(blob, ":", 1, true)
-	if not colon then return end
+-- before its bytes). The first page a walk needs from a region unpacks it into the map's page tables while keeping
+-- the compact blob in D.regions so Rest/Idle can evict distant regions and re-unpack them later.
+Path.restRegions = 6
+local regionState = { stamp = 0, clearers = {} }
+
+local function resolveRegionTables(D, blob, colon)
 	local tables = {}
 	for name in string.gmatch(string.sub(blob, 1, colon - 1), "[^,]+") do
 		local t = D
 		for part in string.gmatch(name, "[^.]+") do
 			t = type(t) == "table" and t[part] or nil
 		end
-		if type(t) ~= "table" then return end
+		if type(t) ~= "table" then return nil end
 		tables[#tables + 1] = t
 	end
-	local sub, pos, size = string.sub, colon + 1, #blob
-	while pos <= size do
-		local f, k1, k2, k3, n = byte(blob, pos, pos + 4)
+	return tables
+end
+
+local function unpackRegion(D, id, blob)
+	local unpacking = D.unpacking
+	local u = unpacking and unpacking[id]
+	if not u then
+		local colon = string.find(blob, ":", 1, true)
+		if not colon then return false end
+		local tables = resolveRegionTables(D, blob, colon)
+		if not tables then return false end
+		u = { blob = blob, tables = tables, pos = colon + 1, size = #blob }
+		if not unpacking then
+			unpacking = {}
+			D.unpacking = unpacking
+		end
+		unpacking[id] = u
+	end
+	local sub, tables, size = string.sub, u.tables, u.size
+	local b = u.blob
+	local step = 0
+	while u.pos <= size do
+		if step >= CHECK then
+			step = 0
+			slice()
+			if InCombatLockdown and InCombatLockdown() then return false end
+			if u.pos > size then break end
+		end
+		step = step + 1
+		local pos = u.pos
+		local f, k1, k2, k3, n = byte(b, pos, pos + 4)
 		pos = pos + 5
 		local value
 		if n == 0 then
-			local a, b, c = byte(blob, pos, pos + 2)
-			local len = (a * 256 + b) * 256 + c
-			value = sub(blob, pos + 3, pos + 2 + len)
+			local a, b0, c = byte(b, pos, pos + 2)
+			local len = (a * 256 + b0) * 256 + c
+			value = sub(b, pos + 3, pos + 2 + len)
 			pos = pos + 3 + len
 		else
 			value = {}
 			for i = 1, n do
-				local a, b, c = byte(blob, pos, pos + 2)
-				local len = (a * 256 + b) * 256 + c
-				value[i] = sub(blob, pos + 3, pos + 2 + len)
+				local a, b0, c = byte(b, pos, pos + 2)
+				local len = (a * 256 + b0) * 256 + c
+				value[i] = sub(b, pos + 3, pos + 2 + len)
 				pos = pos + 3 + len
 			end
 		end
 		tables[f][(k1 * 256 + k2) * 256 + k3] = value
+		u.pos = pos
+	end
+	if D.unpacking then D.unpacking[id] = nil end
+	regionState.stamp = regionState.stamp + 1
+	local unpacked = D.unpacked
+	if not unpacked then
+		unpacked = {}
+		D.unpacked = unpacked
+	end
+	unpacked[id] = regionState.stamp
+	return true
+end
+
+local function evictRegion(D, id)
+	local blob = D.regions and D.regions[id]
+	if type(blob) ~= "string" then
+		if D.unpacked then D.unpacked[id] = nil end
+		if D.unpacking then D.unpacking[id] = nil end
+		return
+	end
+	local colon = string.find(blob, ":", 1, true)
+	if not colon then return end
+	local tables = resolveRegionTables(D, blob, colon)
+	if not tables then return end
+	local floorTable, looseFloor = D.packed and D.packed.floor, D.floor
+	local pos, size = colon + 1, #blob
+	while pos <= size do
+		local f, k1, k2, k3, n = byte(blob, pos, pos + 4)
+		pos = pos + 5
+		local count = n == 0 and 1 or n
+		for _ = 1, count do
+			local a, b0, c = byte(blob, pos, pos + 2)
+			pos = pos + 3 + (a * 256 + b0) * 256 + c
+		end
+		local t = tables[f]
+		local key = (k1 * 256 + k2) * 256 + k3
+		if t == floorTable then
+			t[key] = id
+			if looseFloor then looseFloor[key] = nil end
+		else
+			t[key] = nil
+		end
+	end
+	if D.unpacked then D.unpacked[id] = nil end
+	if D.unpacking then D.unpacking[id] = nil end
+end
+
+local function compactDir(parent, field)
+	local t = parent and parent[field]
+	if type(t) == "table" and t.directory then
+		parent[field] = { detailMap = t.detailMap, directory = t.directory }
+	end
+end
+
+local function trimRegions(keep)
+	if not PolestarPathData then return end
+	if InCombatLockdown and InCombatLockdown() then return end
+	for _, D in pairs(PolestarPathData) do
+		if type(D) == "table" and D.regions then
+			local unpacked, unpacking = D.unpacked, D.unpacking
+			if keep <= 0 then
+				local had = false
+				if unpacking then
+					for id in pairs(unpacking) do
+						had = true
+						evictRegion(D, id)
+					end
+				end
+				if unpacked then
+					for id in pairs(unpacked) do
+						had = true
+						evictRegion(D, id)
+					end
+				end
+				if had then
+					compactDir(D.localWalk, "ground")
+					compactDir(D.localWalk, "lines")
+					compactDir(D, "nativeTerrain")
+					compactDir(D, "obstructionBounds")
+					compactDir(D, "astraSurfaces")
+					compactDir(D, "approachLines")
+					compactDir(D, "solidColumns")
+					compactDir(D, "terminalGround")
+				end
+			elseif unpacked then
+				local ids = {}
+				for id in pairs(unpacked) do
+					ids[#ids + 1] = id
+				end
+				if #ids > keep then
+					table.sort(ids, function(a, b) return unpacked[a] < unpacked[b] end)
+					for i = 1, #ids - keep do
+						evictRegion(D, ids[i])
+					end
+				end
+			end
+		end
 	end
 end
 
@@ -211,8 +338,12 @@ local function loadRegion(map, id)
 	local regions = D and D.regions
 	local blob = regions and regions[id]
 	if type(blob) ~= "string" then return end
-	regions[id] = nil
-	unpackRegion(D, blob)
+	if D.unpacked and D.unpacked[id] and not (D.unpacking and D.unpacking[id]) then
+		regionState.stamp = regionState.stamp + 1
+		D.unpacked[id] = regionState.stamp
+		return
+	end
+	unpackRegion(D, id, blob)
 end
 local unavailablePages = 0
 local function regionPage(t, key)
@@ -2099,6 +2230,7 @@ local function Rest(release)
 		end
 	end
 	trimGraphs(math.min(Path.graphRestKB or Path.graphKB, Path.graphKB))
+	trimRegions(Path.restRegions or 6)
 end
 
 -- Rested Path.restSeconds with no search (PathJobs.lua): drop decoded grids (but the one Path.SurfacesAt reads: the
@@ -2119,6 +2251,8 @@ local function Idle()
 		end
 	end
 	Rest()
+	trimRegions(0)
+	for i = 1, #regionState.clearers do regionState.clearers[i]() end
 end
 
 local function Reset()
@@ -2133,6 +2267,8 @@ local function Reset()
 	states = {}
 	reader.st, reader.k, reader.use = nil, nil, nil
 	decodedKB, decodedCount, graphKB, spare = 0, 0, 0, nil
+	trimRegions(0)
+	for i = 1, #regionState.clearers do regionState.clearers[i]() end
 end
 
 ---@param map number
@@ -2248,6 +2384,7 @@ do
 local floor,abs,min,max,sqrt=math.floor,math.abs,math.min,math.max,math.sqrt
 local unit=25/3
 local cache,key,slot={}, {},0
+regionState.clearers[#regionState.clearers + 1] = function() cache, key, slot = {}, {}, 0 end
 local function blob(t,k,parse)
  local encoded=regionPage(t,k); if not encoded then return end
  local found=cache[encoded]; if found then return found end
@@ -2590,6 +2727,7 @@ local ns = select(2, ...)
 do
 local U, floor, abs, min, max = 25/24, math.floor, math.abs, math.min, math.max
 local last, cache, slots = 0, {}, {}
+regionState.clearers[#regionState.clearers + 1] = function() last, cache, slots = 0, {}, {} end
 local function block(data,r,c)
  if r<0 or c<0 or r>=32768 or c>=32768 then return end
  local text=regionPage(data,floor(r/32)*1024+floor(c/32));if not text then return end
@@ -2751,16 +2889,23 @@ end
 -- Veto only: the walking follower already chose this direction. Across the
 -- former arrival ring do not extend that bearing on a coarse graph alone.
 local oldMap,oldX,oldY,oldZ,oldGX,oldGY,oldGZ,lastClear
+regionState.clearers[#regionState.clearers + 1] = function() oldMap = nil end
 function ns.Path.FinalDrySight(map,x,y,z,gx,gy,gz)
  if not z or not gz or (x-gx)^2+(y-gy)^2>8^2 then return false end
  if map==oldMap and x==oldX and y==oldY and z==oldZ and gx==oldGX and gy==oldGY and gz==oldGZ then return lastClear end
- oldMap,oldX,oldY,oldZ,oldGX,oldGY,oldGZ,lastClear=map,x,y,z,gx,gy,gz,false
  local a,b={x=x,y=y,z=z},{x=gx,y=gy,z=gz}
  local before=unavailablePages
+ local clear=true
  local line=ns.nativeTerrainWalk(map,a,b,true) or ns.astraSurfaceWalk(map,a,b,true)
- if not line then if before~=unavailablePages then oldMap=nil end;return false end
- for i=2,#line do if not ns.noNewTailVolume(map,line[i-1],nil,line[i]) then if before~=unavailablePages then oldMap=nil end;return false end end
- lastClear=true;return true
+ if not line then
+  clear=false
+ else
+  for i=2,#line do if not ns.noNewTailVolume(map,line[i-1],nil,line[i]) then clear=false;break end end
+ end
+ if before==unavailablePages then
+  oldMap,oldX,oldY,oldZ,oldGX,oldGY,oldGZ,lastClear=map,x,y,z,gx,gy,gz,clear
+ end
+ return clear
 end
 end
 
@@ -2769,11 +2914,16 @@ end
 do
 local ns=select(2,...);local abs,floor,min,sqrt=math.abs,math.floor,math.min,math.sqrt
 local function short(s,k) local a,b=s:byte(k,k+1);return ((b>=128 and b-256 or b)*256+a)/64 end
-local hot,page;local M,X,Y,Z,AX,AY,AZ,L,blocked;local hits,ex,ey={},{},{}
+local COL_SLOTS = 12
+local colCache, colUsed, colSlots, colCount, colClock = {}, {}, {}, 0, 0
+local M,X,Y,Z,AX,AY,AZ,L,blocked;local hits,ex,ey={},{},{}
+regionState.clearers[#regionState.clearers + 1] = function()
+ colCache, colUsed, colSlots, colCount, colClock = {}, {}, {}, 0, 0
+ M = nil
+end
 function ns.Path.FinalBodyBlocked(map,x,y,z,ax,ay,limit,az)
  if not z then return false end
  if M==map and X==x and Y==y and Z==z and AX==ax and AY==ay and AZ==az and L==limit then return blocked end
- M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false
  local md=Data(map)
  -- The exact destination supplies both heights, even before a search warms its grid.
  -- Leave the player's directly observed position alone; test only the requested reach.
@@ -2782,40 +2932,62 @@ function ns.Path.FinalBodyBlocked(map,x,y,z,ax,ay,limit,az)
   local dd=dx*dx+dy*dy
   if dd>.10^2 then
    local t=dd>limit*limit and limit/sqrt(dd) or 1
-   if solidSweep(md.solidSamples,md.cx0*TILE,md.cy0*TILE,md.ny,x,y,z,x+t*dx,y+t*dy,z+t*(az-z)) then blocked=true;return true end
+   if solidSweep(md.solidSamples,md.cx0*TILE,md.cy0*TILE,md.ny,x,y,z,x+t*dx,y+t*dy,z+t*(az-z)) then
+    M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,true;return true
+   end
   end
  end
- local data=md and md.solidColumns;if not data then return false end
+ local data=md and md.solidColumns
+ if not data then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false;return false end
  local side=100/3;local r,c=floor(512-x/side),floor(512-y/side)
  local src,missing=regionPage(data,r*1024+c)
- if missing then M=nil;return true end
- if not src then return false end
- if src~=hot then
-  if not (C_EncodingUtil and C_EncodingUtil.DecodeBase64 and C_EncodingUtil.DecompressString and Enum and Enum.CompressionMethod) then M=nil;return true end
-  local raw=data.directory and src or C_EncodingUtil.DecodeBase64(src);if not raw then M=nil;return true end
-  local s=C_EncodingUtil.DecompressString(raw,Enum.CompressionMethod.Zlib);if not s or #s<18 or (#s-4)%14~=0 or #s>7172 then M=nil;return true end
-  page,hot=s,src
+ if missing then return true end
+ if not src then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false;return false end
+ local page=colCache[src]
+ if page then
+  colClock=colClock+1;colUsed[src]=colClock
+ else
+  if not (C_EncodingUtil and C_EncodingUtil.DecodeBase64 and C_EncodingUtil.DecompressString and Enum and Enum.CompressionMethod) then return true end
+  local raw=data.directory and src or C_EncodingUtil.DecodeBase64(src);if not raw then return true end
+  local s=C_EncodingUtil.DecompressString(raw,Enum.CompressionMethod.Zlib);if not s or #s<18 or (#s-4)%14~=0 or #s>7172 then return true end
+  colClock=colClock+1
+  if colCount<COL_SLOTS then
+   colCount=colCount+1;colSlots[colCount]=src
+  else
+   local drop,oldest=1,colUsed[colSlots[1]] or 0
+   for i=2,COL_SLOTS do
+    local u=colUsed[colSlots[i]] or 0
+    if u<oldest then drop,oldest=i,u end
+   end
+   local oldKey=colSlots[drop]
+   colCache[oldKey],colUsed[oldKey]=nil,nil
+   colSlots[drop]=src
+  end
+  colCache[src],colUsed[src],page=s,colClock,s
  end
  local a,b,c0,d=page:byte(1,4);local zref=(a+256*(b+256*(c0+256*(d>=128 and d-256 or d))))/64
- local dx,dy=ax-x,ay-y;local len=sqrt(dx*dx+dy*dy);if len<.12 then return false end;dx,dy=dx/len,dy/len
- local ahead=min(len,limit);x,y=x-(512-r)*side,y-(512-c)*side
+ local dx,dy=ax-x,ay-y;local len=sqrt(dx*dx+dy*dy)
+ if len<.12 then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false;return false end
+ dx,dy=dx/len,dy/len
+ local ahead=min(len,limit);local lx,ly=x-(512-r)*side,y-(512-c)*side
  local torso=z+1.0-zref;local n=0
  for k=5,#page,14 do
   local bx,by=short(page,k),short(page,k+2);local vx,vy=short(page,k+4)-bx,short(page,k+6)-by
   local den=dx*vy-dy*vx;local v2=vx*vx+vy*vy
   if den*den>.035*v2 then
-   local sx,sy=bx-x,by-y;local t=(sx*vy-sy*vx)/den;local u=(sx*dy-sy*dx)/den
+   local sx,sy=bx-lx,by-ly;local t=(sx*vy-sy*vx)/den;local u=(sx*dy-sy*dx)/den
    if t>.045 and t<ahead-.025 and u>0 and u<1 and min(u,1-u)^2*v2>.04^2 then
     local lo,hi,tip=short(page,k+8),short(page,k+10),short(page,k+12)
     -- Stay inside the original triangle, not its rounded edge.
     if torso>lo+(tip-lo)*u+.07 and torso<hi+(tip-hi)*u-.07 then
      local vl=sqrt(v2);local ux,uy=vx/vl,vy/vl
-     for j=1,n do local width=abs(t-hits[j]);if width>=.10 and width<=1.5 and abs(ux*ex[j]+uy*ey[j])>.985 then blocked=true;return true end end
+     for j=1,n do local width=abs(t-hits[j]);if width>=.10 and width<=1.5 and abs(ux*ex[j]+uy*ey[j])>.985 then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,true;return true end end
      n=n+1;hits[n],ex[n],ey[n]=t,ux,uy
     end
    end
   end
  end
+ M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false
  return false
 end
 end
