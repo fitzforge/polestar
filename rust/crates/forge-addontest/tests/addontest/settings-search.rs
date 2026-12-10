@@ -169,7 +169,7 @@ for i, q in ipairs({{ {} }}) do
 		else rows[#rows + 1] = mark .. r.kind .. ":" .. r.label end
 	end
 	local caption = PolestarOptionsMatches.Related
-	out[i] = {{ rows = rows, count = count, caption = caption:IsShown() and caption:GetText() == "Related" }}
+	out[i] = {{ rows = rows, count = count, caption = caption:IsShown() and caption:GetText() == Polestar.L["Related"] }}
 end
 emit(out)"#,
 			list.join(", ")
