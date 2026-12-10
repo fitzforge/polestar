@@ -36,8 +36,8 @@ fn lua_bytes(out: &mut String, bytes: &[u8]) {
 }
 
 fn areas(tiles: &mut [Tile]) -> Result<String, String> {
-	let mut out = String::from("local _,ns=...\nlocal p={\n");
 	let mut pages = HashMap::new();
+	let mut page_bytes = Vec::new();
 	let mut maps: [String; 3] = Default::default();
 	for (map, col, row, cells) in tiles {
 		if cells.len() != 256 || *col >= 64 || *row >= 64 {
@@ -60,15 +60,18 @@ fn areas(tiles: &mut [Tile]) -> Result<String, String> {
 			write!(mapping, "{}", cells[0]).unwrap();
 		} else {
 			let next = pages.len() + 1;
-			let id = pages.entry(cells.as_slice()).or_insert_with(|| {
-				lua_bytes(&mut out, cells);
-				out.push_str(",\n");
+			let id = *pages.entry(cells.as_slice()).or_insert_with(|| {
+				for chunk in cells.chunks_exact(4) {
+					page_bytes.push((chunk[0] >> 6) | ((chunk[1] >> 6) << 2) | ((chunk[2] >> 6) << 4) | ((chunk[3] >> 6) << 6));
+				}
 				next
 			});
-			write!(mapping, "p[{id}]").unwrap();
+			write!(mapping, "-{id}").unwrap();
 		}
 	}
-	out.push_str("}\nns.Nav.danger.areaCells={\n");
+	let mut out = String::from("local _,ns=...\nns.Nav.danger.areaPages=");
+	lua_bytes(&mut out, &page_bytes);
+	out.push_str("\nns.Nav.danger.areaCells={\n");
 	for (map, mapping) in MAPS.into_iter().zip(maps) {
 		writeln!(out, "[{map}]={{\n{mapping}\n}},").unwrap();
 	}
@@ -136,13 +139,43 @@ fn hubs(mut data: Hubs) -> Result<String, String> {
 					}
 				}
 			}
-			writeln!(out, "{profile}={{").unwrap();
-			for (k, disks) in bins {
-				write!(out, "[{k}]=").unwrap();
-				lua_bytes(&mut out, &disks);
-				out.push_str(",\n");
+			if bins.is_empty() {
+				writeln!(out, "{profile}={{}},").unwrap();
+			} else {
+				let mut disk_ids: HashMap<[u8; 7], u16> = HashMap::new();
+				let mut unique_disks = Vec::new();
+				let mut refs = Vec::new();
+				let mut idx = Vec::new();
+				for (k, bin_disks) in bins {
+					let start = u16::try_from(refs.len() / 2).map_err(|_| "too many hub disk refs")?;
+					let [_, a, b, c] = (k + 0x800000).to_be_bytes();
+					idx.extend_from_slice(&[a, b, c]);
+					idx.extend_from_slice(&start.to_be_bytes());
+					for raw in bin_disks.chunks_exact(7) {
+						let disk: [u8; 7] = raw.try_into().unwrap();
+						let id = match disk_ids.get(&disk) {
+							Some(&id) => id,
+							None => {
+								let id = u16::try_from(disk_ids.len()).map_err(|_| "too many unique hub disks")?;
+								disk_ids.insert(disk, id);
+								unique_disks.extend_from_slice(&disk);
+								id
+							}
+						};
+						refs.extend_from_slice(&id.to_be_bytes());
+					}
+				}
+				let total = u16::try_from(refs.len() / 2).map_err(|_| "too many hub disk refs")?;
+				idx.extend_from_slice(&[0, 0, 0]);
+				idx.extend_from_slice(&total.to_be_bytes());
+				write!(out, "{profile}={{idx=").unwrap();
+				lua_bytes(&mut out, &idx);
+				out.push_str(",refs=");
+				lua_bytes(&mut out, &refs);
+				out.push_str(",disks=");
+				lua_bytes(&mut out, &unique_disks);
+				out.push_str("},\n");
 			}
-			out.push_str("},\n");
 		}
 		out.push_str("},\n");
 	}
@@ -161,8 +194,8 @@ pub(super) fn import(from: &Path, out: &Path) -> Result<(), String> {
 	let mut tiles = load::<Vec<Tile>>(&from.join("areas.json"), "631b76ab30cd0b156cca7e0f0d0ca8dbe7f958c7c29caad0640fe4023ea83c9e")?;
 	let disks = load(&from.join("hubs.json"), "1c5df0bd0714ad6b74d662ac82efaa6fd8fc366b6357aa72433f018efdd4540f")?;
 	let outputs = [
-		("DangerAreas.lua", "4ae5e400f2b508ff17067b6929054db00328fc2256197dcdab8342abb1c44f2d", areas(&mut tiles)?),
-		("DangerHubs.lua", "16ed673bf190457a45ce484e8753ae36f052d03d430e3bac4afc61edf9eb41ee", hubs(disks)?),
+		("DangerAreas.lua", "c8f5583b719a30e9303332c1f066c069e09d4dcde98801f73198cda9d9b5a393", areas(&mut tiles)?),
+		("DangerHubs.lua", "79b3ea896c7ef0f70ff60671a87a2f01a5729e5b328df8df85c104b3c79dcad0", hubs(disks)?),
 	];
 	// Check every independent reference before touching even the first destination.
 	for (name, reference, payload) in &outputs {
@@ -182,4 +215,39 @@ pub(super) fn import(from: &Path, out: &Path) -> Result<(), String> {
 		std::fs::rename(&tmp, &dst).map_err(|e| format!("{}: {e}", dst.display()))?;
 	}
 	Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn packed_areas_and_hubs_emit_deduped_binary_tables() {
+		let mut mixed = vec![0u8; 256];
+		mixed[0] = 64;
+		mixed[1] = 128;
+		mixed[255] = 64;
+		let uniform = vec![64u8; 256];
+		let mut tiles = vec![(0, 1, 2, mixed.clone()), (0, 2, 2, mixed), (1, 3, 4, uniform)];
+		let out = areas(&mut tiles).unwrap();
+		assert!(out.contains("ns.Nav.danger.areaPages=\""), "{out}");
+		assert!(out.contains("[129]=-1,[130]=-1"), "{out}");
+		assert!(out.contains("[259]=64"), "{out}");
+
+		let data: Hubs = serde_json::from_str(
+			r#"{
+				"build": "1.60.1.70532",
+				"0": [{"side": "Alliance", "disks": [[128.0, 128.0, 50.0]]}],
+				"1": [],
+				"2991": []
+			}"#,
+		)
+		.unwrap();
+		let out = hubs(data).unwrap();
+		assert!(out.contains("Horde={idx=\""), "{out}");
+		assert!(out.contains("Alliance={},\n"), "{out}");
+		// One unique disk spans 4 adjacent 128-yard bins (4 refs of 2 bytes each, 1 unique disk of 7 bytes).
+		let disks_part = out.split("disks=\"").nth(1).unwrap().split('"').next().unwrap();
+		assert_eq!(disks_part.len(), 7 * 4, "one unique 7-byte disk escaped as \\ddd");
+	}
 }

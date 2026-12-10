@@ -78,7 +78,7 @@ end
 -- Class multipliers by class byte for a profile ("Alliance", "Horde" or none), a style and a danger signature, built
 -- once each. The caller's danger table leaves out the zones of a walk's start and goal, so it changes with each
 -- start/goal zone pair as well as with a level-up: tags split per pair, bounded by the 32-table cap below.
-local mults, multCount = {}, 0
+local mults, multCount, multClock = {}, 0, 0
 -- A search's step multipliers on map state st for profile, style and danger: nil on a map without classes (every
 -- step costs its length), and the heuristics' factor for a search that also crosses graph edges (Balanced's baked
 -- costs): the smaller of Costs.MIN and the style's own, else 1 (a format 1 map searches exactly as before). mult.min
@@ -98,16 +98,29 @@ local function weights(st, profile, style, danger)
 	-- A walked trail (Path.SetTrail) opens ways the grid doesn't have: its searches are their own (caches keyed by tag).
 	local tag = (Costs.Profile(profile) or "") .. ":" .. style .. (kept and ":" .. signature or "")
 		.. (st.trail and ":trail" .. st.trail.version or "")
+	multClock = multClock + 1
 	local mult = mults[tag]
 	if not mult then
 		if multCount >= 32 then
-			mults, multCount = {}, 0
+			local dropTag, oldest = nil, math.huge
+			for k, m in pairs(mults) do
+				local u = m.used or 0
+				if u < oldest then
+					oldest, dropTag = u, k
+				end
+			end
+			if dropTag ~= nil then
+				mults[dropTag] = nil
+				multCount = multCount - 1
+			end
 		end
-		mult = { tag = tag, min = Costs.Min(style), danger = kept }
+		mult = { tag = tag, min = Costs.Min(style), danger = kept, used = multClock }
 		for c = 0, 47 do -- every byte a run-length literal can hold
 			mult[c] = Costs.Mult(c, Costs.Profile(profile), style)
 		end
 		mults[tag], multCount = mult, multCount + 1
+	else
+		mult.used = multClock
 	end
 	return mult, math.min(Costs.MIN, mult.min)
 end
@@ -231,7 +244,7 @@ end
 function Safe.gridGate(st, k, c, mult)
 	local cache = c.safeSteps
 	if not cache or cache.tag ~= mult.tag or cache.fn ~= mult.policy then
-		cache = { tag = mult.tag, fn = mult.policy, n = 0, edges = {} }
+		cache = { tag = mult.tag, fn = mult.policy, n = 0, edges = {}, prev = {} }
 		c.safeSteps = cache
 	end
 	local span = st.C * st.C
@@ -239,11 +252,17 @@ function Safe.gridGate(st, k, c, mult)
 		local key = u < v and u * span + v or v * span + u
 		local value = cache.edges[key]
 		if value == nil then
+			value = cache.prev[key]
+			if value ~= nil then
+				if cache.n >= 8192 then cache.prev, cache.edges, cache.n = cache.edges, {}, 0 end
+				cache.edges[key], cache.n = value, cache.n + 1
+				return value
+			end
 			local x, y = Safe.xy(st, k, u)
 			local X, Y = Safe.xy(st, k, v)
 			value = mult.check(x, y, X, Y) or false
-			if cache.n >= 16384 then cache.n, cache.edges = 0, {} end
 			if not value or not value:find("unknown", 1, true) then
+				if cache.n >= 8192 then cache.prev, cache.edges, cache.n = cache.edges, {}, 0 end
 				cache.edges[key], cache.n = value, cache.n + 1
 			end
 		end
@@ -977,8 +996,20 @@ local function connect(st, swim, mult, k, node, back, want, rescue)
 				gone.tree = nil
 			end
 		end
-		if st.endCount >= (Path.endsMax or 256) then
-			st.ends, st.endCount = {}, 0
+		local cap = Path.endsMax or 256
+		if st.endCount >= cap then
+			local keys = {}
+			for ek in pairs(st.ends) do
+				keys[#keys + 1] = ek
+			end
+			table.sort(keys, function(a, b)
+				return (st.ends[a].stamp or 0) < (st.ends[b].stamp or 0)
+			end)
+			local drop = math.max(1, floor(st.endCount / 2))
+			for i = 1, drop do
+				st.ends[keys[i]] = nil
+			end
+			st.endCount = st.endCount - drop
 		end
 		return entry
 	end

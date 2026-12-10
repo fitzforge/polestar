@@ -173,6 +173,35 @@ local function turnIn(plan, questId, step)
 	return { status = plan.pending and "choice" or plan.missing and "unloaded" or "unplanned" }
 end
 
+-- Allocation-free status check matching turnIn for CheckCarried signatures.
+local function turnInStatus(plan, questId, step)
+	step = step or math.huge
+	local past, skipped
+	local flags = ns.CharState().skipped
+	local entries = plan.index[questId]
+	if entries then
+		for i = 1, #entries do
+			local entry = entries[i]
+			local s = flags and flags[entry.guide]
+			local isSkipped = s and (s[entry.step] or s[entry.step .. ":" .. entry.goal])
+			local behind = entry.chapter < plan.chapter or (entry.chapter == plan.chapter and entry.step < step)
+			if isSkipped then skipped = true
+			elseif behind then past = true
+			else
+				return entry.chapter > plan.chapter and "later" or (entry.step == step and "now" or "future")
+			end
+		end
+	end
+	if past then return "missed" end
+	if skipped then return "skipped" end
+	if plan.carried[questId] then return "later" end
+	if plan.pending and not plan.missing then
+		local all = chainQuests(plan.active)
+		if all and not all[questId] then return "unplanned" end
+	end
+	return plan.pending and "choice" or plan.missing and "unloaded" or "unplanned"
+end
+
 local function leveling(g) return (g.category or "Leveling") == "Leveling" end
 
 -- The open tabs but the active one, the leveling ones first: routes = { {
@@ -717,6 +746,68 @@ end
 -- not replace this off-route row's answer.
 local carriedSig
 
+local sigLog, sigIds, sigSeen, sigRoute = {}, {}, {}, {}
+local function carriedStatus(active, plan, step, o, questId)
+	local rs = turnInStatus(plan, questId, step)
+	if AHEAD[rs] then return rs end
+	local routes = o.routes
+	local nRoutes = #routes
+	for i = 1, nRoutes do
+		local route = routes[i]
+		local xs = turnInStatus(route.plan, questId, route.live)
+		if AHEAD[xs] then return "other" end
+		sigRoute[i] = xs
+	end
+	local dg = o.dungeons[questId]
+	if dg then return "other", not dg.handin end
+	local actLvl = leveling(active)
+	if actLvl and OPEN[rs] then return rs end
+	for i = 1, nRoutes do
+		if routes[i].leveling and OPEN[sigRoute[i]] then return sigRoute[i] end
+	end
+	if not actLvl and OPEN[rs] then return rs end
+	for i = 1, nRoutes do
+		if not routes[i].leveling and OPEN[sigRoute[i]] then return sigRoute[i] end
+	end
+	return "unplanned"
+end
+
+-- Lightweight carried signature matching Plan.Carried()'s carriedSig without
+-- building display rows, reading quest titles, or unpacking Codex quest data.
+local function carriedSignature(active)
+	local C, E = ns.Compat, ns.Engine
+	local now = GetTime()
+	for q, untilTime in pairs(turned) do if untilTime <= now then turned[q] = nil end end
+	local log = C.GetLogQuests(nil, sigLog) or {}
+	local step = E.GetLiveStep and E.GetLiveStep() or E.GetStepIndex()
+	local plan, o
+	local n, waiting = 0, 0
+	for i = 1, #log do
+		local q = log[i]
+		if not sigSeen[q] and not turned[q] and not C.IsQuestFailed(q) and finished(q) then
+			sigSeen[q] = true
+			if not plan then
+				plan = planOf(active)
+				o = elsewhere(active)
+			end
+			local status, pickupOnly = carriedStatus(active, plan, step, o, q)
+			if status == "unloaded" then
+				for k in pairs(sigSeen) do sigSeen[k] = nil end
+				return "?"
+			end
+			if status == "choice" then
+				waiting = waiting + 1
+			elseif NEVER[status] or pickupOnly then
+				n = n + 1
+				sigIds[n] = q
+			end
+		end
+	end
+	for k in pairs(sigSeen) do sigSeen[k] = nil end
+	if n == 0 and waiting == 0 then return "/0" end
+	return table.concat(sigIds, ",", 1, n) .. "/" .. waiting
+end
+
 -- The finished quests in the log (ready to hand in) no open route hands in
 -- (GetTurnIn "missed", "skipped" or "unplanned"; a later guide's `carriedTo`
 -- quest is "later" and another tab's or an open dungeon's is "other", so
@@ -1046,11 +1137,23 @@ function Plan.CheckCarried()
 	carriedQueued = false
 	local before = carriedSig
 	if before == nil then return end
-	Plan.Carried()
-	if carriedSig ~= before then ns.Fire("CARRIED_CHANGED") end
+	local E = ns.Engine
+	local active = E and E.GetGuide and E.GetGuide()
+	if not active then
+		carriedSig = nil
+		return
+	end
+	local sig = carriedSignature(active)
+	carriedSig = sig
+	if sig ~= before then ns.Fire("CARRIED_CHANGED") end
 end
 local function queueCarried()
 	if carriedQueued or carriedSig == nil then return end
+	local E = ns.Engine
+	if not (E and E.GetGuide and E.GetGuide()) then
+		carriedSig = nil
+		return
+	end
 	carriedQueued = true
 	ns.After(1, Plan.CheckCarried)
 end

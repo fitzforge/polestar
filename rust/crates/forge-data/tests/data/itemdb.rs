@@ -144,8 +144,8 @@ fn itemdb_entries_what_is_left_out_and_the_build_offline_the_same_on_rerun() {
 	let entries: BTreeMap<i64, String> = lua
 		.lines()
 		.filter_map(|l| {
-			let (id, rest) = l.strip_prefix('[')?.split_once("]=\"")?;
-			Some((id.parse().ok()?, rest.trim_end_matches("\",").to_string()))
+			let (id, rest) = l.split_once('\t')?;
+			Some((id.parse().ok()?, rest.to_string()))
 		})
 		.collect();
 	assert_eq!(entries.keys().copied().collect::<Vec<_>>(), [1482, 2041, 2263, 3001, 3002, 3007, 16922]);
@@ -163,7 +163,7 @@ fn itemdb_entries_what_is_left_out_and_the_build_offline_the_same_on_rerun() {
 		}
 		assert_eq!(&encode(&decode(*id as f64, s).unwrap()), s, "round trip");
 	}
-	assert!(lua.contains("DB.Register({ schema = 1, build = \"1.15.9.1\", count = 7 }, {\n"));
+	assert!(lua.contains("DB.RegisterChunks({ schema = 1, build = \"1.15.9.1\", count = 7 }, {\n"));
 	let toc = std::fs::read_to_string(o.out.join("Polestar_ItemDB.toc")).unwrap();
 	for line in ["## Interface: 16001", "## LoadOnDemand: 1", "## Dependencies: Polestar", "Items.lua"] {
 		assert!(toc.lines().any(|l| l == line), "{line}");

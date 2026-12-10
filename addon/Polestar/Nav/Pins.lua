@@ -2806,8 +2806,10 @@ local function sample(force)
 	-- The move is read from UnitPosition (numbers, no table) before Compat's world position (a vector each call).
 	local d = drawnAt
 	local ux, uy, uc, _
-	if UnitPosition then ux, uy, _, uc = UnitPosition("player") end
-	if not force and not dirty and ux and d.ux and uc == d.uc and facing == sFacing and radius == sRadius and rotate == sRotate
+	if C and C.PlayerSpot then ux, uy, uc = C.PlayerSpot()
+	elseif UnitPosition then ux, uy, _, uc = UnitPosition("player") end
+	local pins = hasMinimapPins()
+	if not force and not (dirty and pins) and ux and d.ux and uc == d.uc and facing == sFacing and radius == sRadius and rotate == sRotate
 		and half == sHalf and height == sHeight and square == sSquare and zoomK == sZoomK and sizeK == sSizeK
 		and math.abs(ux - d.ux) * half / radius < DRAW_PX and math.abs(uy - d.uy) * half / radius < DRAW_PX then
 		local stirred = ux ~= d.lx or uy ~= d.ly
@@ -2819,8 +2821,10 @@ local function sample(force)
 	local moved = not (pc == sPc and px == sPx and py == sPy and facing == sFacing and radius == sRadius
 		and rotate == sRotate and half == sHalf and height == sHeight and square == sSquare and zoomK == sZoomK
 		and sizeK == sSizeK)
-	local pins = hasMinimapPins()
-	if not force and not moved and not (dirty and pins) then return false end
+	if not force and not moved and not (dirty and pins) then
+		if ux then d.ux, d.uy, d.uc, d.lx, d.ly = ux, uy, uc, ux, uy end
+		return false
+	end
 	sPc, sPx, sPy, sFacing, sRadius, sRotate, sHalf, sHeight, sSquare, sZoomK, sSizeK = pc, px, py, facing, radius, rotate, half, height, square, zoomK, sizeK
 	d.ux, d.uy, d.uc, d.lx, d.ly = ux, uy, uc, ux, uy
 	if pins then
@@ -2862,17 +2866,19 @@ local function ensureMinimap()
 	end))
 end
 
+drawnAt.watchTick = function()
+	-- While the driver runs it samples every frame: no second read here.
+	if not driver:IsVisible() and sample(false) then
+		wake()
+	elseif mmDotCount > 0 then
+		updateTrailDriver() -- the minimap may have been shown again
+	end
+end
+
 local function updateWatcher()
 	local want = viewWatchers > 0 or hasMinimapPins()
 	if want and not watcher and C_Timer and C_Timer.NewTicker then
-		watcher = ns.NewTicker(WATCH_INTERVAL, function()
-			-- While the driver runs it samples every frame: no second read here.
-			if not driver:IsVisible() and sample(false) then
-				wake()
-			elseif mmDotCount > 0 then
-				updateTrailDriver() -- the minimap may have been shown again
-			end
-		end)
+		watcher = ns.NewTicker(WATCH_INTERVAL, drawnAt.watchTick)
 	elseif not want and watcher then
 		watcher:Cancel()
 		watcher = nil
