@@ -3,7 +3,7 @@
 -- (docs/ARCHITECTURE.md, "Group Finder"). The finder itself is the folder
 -- Polestar_GroupFinder, loaded on demand: at login while it is on, the first
 -- time the player turns it on, opens its panel or presses one of its keys.
--- Here: its settings (off by default), the guide menu's row, its key
+-- Here: its settings (on by default), the guide menu's row, its key
 -- bindings' entry points and its command; its own functions take these
 -- places as it loads.
 --
@@ -26,8 +26,9 @@ ns.GroupFinder = GroupFinder
 
 GroupFinder.ADDON = "Polestar_GroupFinder"
 
--- Everything that acts or speaks for the player is off, or only ever runs
--- on a click; the messages are on, each said only from its button or key.
+-- Group Finder and "Let others find me" are on by default; grouping,
+-- retrying and sharing your position stay off until you turn them on, and
+-- chat messages only ever go out from a click or a key.
 -- The game's languages, by the one letter a search carries for its sender's (GetLocale), in their order on the
 -- page: your own ticked by default.
 local LOCALE_LETTER = { enUS = "e", enGB = "e", frFR = "f", deDE = "d", esES = "s", esMX = "s", itIT = "i", ptBR = "p", ptPT = "p",
@@ -36,9 +37,10 @@ local OWN_LANGS = { e = false, f = false, d = false, s = false, i = false, p = f
 OWN_LANGS[LOCALE_LETTER[GetLocale and GetLocale() or "enUS"] or "e"] = true
 
 ns.RegisterDefaults("groupFinder", {
-	enabled = false,        -- the whole finder: joins its channel, listens, can search
-	autoReply = false,      -- answer other players' searches for quests you have, without a click
-	autoGroup = false,      -- invite / accept a player who shares a quest, after a search, both sides on
+	enabled = true,         -- the whole finder: joins its channel, listens, can search (on since 0.4.6; profiles saved before keep theirs)
+	autoReply = true,       -- answer other players' searches for quests you have, without a click (on since 0.4.6; profiles saved before keep theirs)
+	autoGroup = false,      -- invite / accept a player within reach who shares a quest, after a search, both sides on
+	sameZoneOnly = false,   -- list and auto-group only players in the same zone
 	autoRetry = false,      -- ask the search again every 10 s while nobody is found, 5 minutes at most
 	shareCoords = false,    -- your map position, whispered only to players who say they are on a quest of your search (never on the channel)
 	openNear = false,       -- open the panel near the live step's objective, once per step
@@ -63,8 +65,21 @@ ns.RegisterDefaults("groupFinder", {
 	debug = false,          -- /polestar finder debug: its traffic in chat
 })
 
--- The languages the page lists, built the first time the settings page or the finder asks: nothing of them is
--- held at login while the finder is off.
+-- groupFinder.enabled and groupFinder.autoReply were off by default before
+-- 0.4.6: a setting at its default is never stored, so a profile saved before
+-- then that holds no value had them off (whether never touched or turned
+-- back off), and keeps them off (an account Polestar had seen, every stored
+-- profile, once). A fresh install starts on the new defaults, as does a
+-- profile made later. A profile string carries what its maker changed (and
+-- never carries these switches: NOT_SHARED), so saved profiles only.
+ns.RegisterMigration("groupFinderOn", function(s)
+	if ns.IsNewAccount() then return end
+	if type(s.groupFinder) ~= "table" then s.groupFinder = {} end
+	if s.groupFinder.enabled == nil then s.groupFinder.enabled = false end
+	if s.groupFinder.autoReply == nil then s.groupFinder.autoReply = false end
+end, { strings = false })
+
+-- The languages the page lists, built the first time the settings page or the finder asks.
 local languages
 function GroupFinder.Languages()
 	languages = languages or {

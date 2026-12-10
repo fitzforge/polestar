@@ -12,11 +12,11 @@ local function with(t)
 	for k, v in pairs(t or {}) do out[k] = v end
 	return out
 end
--- A search from a new player on quest 7: listed? `flags` (faction, auto-group), `size` (their group), `lang`.
-local function heard(flags, size, lang)
+-- A search from a new player on quest 7: listed? `flags` (faction, auto-group), `size` (their group), `lang`, `map`.
+local function heard(flags, size, lang, map)
 	n = n + 1
 	local name = "Seeker" .. n .. "-TestRealm"
-	g.search(name, string.format("S|%06x|1429|490|430|5|MAGE|%d|%s|%s|7:k@3/10", 0x100000 + n, size or 0, flags or "A", lang or "e"))
+	g.search(name, string.format("S|%06x|%d|490|430|5|MAGE|%d|%s|%s|7:k@3/10", 0x100000 + n, map or 1429, size or 0, flags or "A", lang or "e"))
 	stub.advance(3)
 	return name
 end
@@ -89,24 +89,30 @@ return {
 		-- The guide's live step on quest 7, and the arrow 50 yd from it (Nearby.lua reads both).
 		ns.PolestarStepQuests = function() return { 7 } end
 		Polestar.Nav.GetDistance = function() return 50 end
-		stub.advance(1)
+		stub.advance(8)
 	end,
 	settle = 0.5,
 	probes = {
 		["groupFinder.enabled"] = function() return listed(heard()) end,
-		["groupFinder.autoReply"] = { with = ON, probe = function() return (whispered(heard())) > 0 end },
-		-- Auto group answers and expects only for a quest of a search of ours (a click), as shareCoords
-		-- whispers the position only to a player that search lists.
-		["groupFinder.autoGroup"] = { with = ON, probe = function()
-			-- Past the last search's wait and with the send bucket full again, as the autoRetry probe.
+		["groupFinder.autoReply"] = { with = ON, probe = function()
+			stub.advance(6)
+			return (whispered(heard())) > 0
+		end },
+		-- Auto group answers and expects only for a quest of a search of ours (a click), even with autoReply off,
+		-- as shareCoords whispers the position only to a player that search lists.
+		["groupFinder.autoGroup"] = { with = with({ ["groupFinder.autoReply"] = false }), probe = function()
+			-- Past the last search's wait and with the channel joined and send bucket full again.
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			GF.Search()
 			local k = (whispered(heard("gA")))
 			ns.Comm.StopSearch()
 			return k > 0
 		end },
+		["groupFinder.sameZoneOnly"] = { with = ON, probe = function() return listed(heard("A", 0, "e", 1434)) end },
 		["groupFinder.shareCoords"] = { with = with({ ["groupFinder.autoReply"] = true }), probe = function()
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			GF.Search()
 			local _, text = whispered(heard())
 			ns.Comm.StopSearch()
@@ -121,7 +127,9 @@ return {
 			return shown
 		end },
 		["groupFinder.autoRetry"] = { with = ON, probe = function()
+			ns.Matcher.Clear()
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			local function searches()
 				local k = 0
 				for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then k = k + 1 end end

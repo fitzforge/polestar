@@ -1,6 +1,6 @@
 {
  "_about": "Every control of the settings window in a release (its setting key, its binding's action, or the English label of a control without either), with where that release showed it. tests/addontest/settings-coverage.rs fails when one is no longer reachable in the settings window. A release's list is checked once this build is that release or later. Written from each release's own window (every page, tab and section it registered): `_recorded` is the last release written, by the coverage test with SETTINGS_CONTROLS_RECORD=1 (docs/RELEASING.md). `_retired`: the controls a release took out on purpose, each with that release, why, and `to`, the control that took its place: from 0.4.5 on, a settings search for the old label finds that control first and the release's notes name the old label.",
- "_recorded": "0.4.5",
+ "_recorded": "0.4.5.1",
  "_retired": {
   "qol.trainAll": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All); a saved value is ignored and Polestar never buys at a trainer", "to": null },
   "qol.trainAllButton": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All button)", "to": null },

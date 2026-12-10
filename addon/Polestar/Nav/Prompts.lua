@@ -679,7 +679,10 @@ end
 
 -- Nav calls these: the once-a-second tick, nav.* settings.
 Prompts.Update = update
-function Prompts:Refresh() update() end
+function Prompts:Refresh(reason)
+	if reason == "tick" and not applied.kind and not want.kind and not queued.travel and not (button and button:IsShown()) then return end
+	update()
+end
 function Prompts:OnSettings()
 	update()
 	replace()

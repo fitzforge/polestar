@@ -24,8 +24,9 @@ local MIN_W, MAX_W = 300, 600 -- the widths its grip allows
 local ROWS = 6
 -- The cog's quick settings: the few changed mid-play, then All settings….
 local QUICK = {
-	{ kind = "toggle", key = "groupFinder.autoGroup", label = L["Group automatically (same quest)"], help = L["After your search, with a player who shares a quest with you; both need it on."] },
-	{ kind = "toggle", key = "groupFinder.autoReply", label = L["Let others find me"], help = L["Answers other players' searches for your quests with a hidden whisper."] },
+	{ kind = "toggle", key = "groupFinder.autoGroup", label = L["Group automatically (same quest)"], help = L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] },
+	{ kind = "toggle", key = "groupFinder.sameZoneOnly", label = L["Same zone only"], help = L["Only list and auto-group with players in your current zone."] },
+	{ kind = "toggle", key = "groupFinder.autoReply", label = L["Let others find me"], help = L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] },
 	{ kind = "toggle", key = "groupFinder.autoRetry", label = L["Keep searching"], help = L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] },
 	{ kind = "toggle", key = "groupFinder.openNear", label = L["Open near my quest"], help = L["Opens this panel near an objective of a quest worth a group."] },
 	{ kind = "toggle", key = "groupFinder.partyBox", label = L["Messages"], help = L["The messages said for you, each only on your click or key, and the hello and goodbye box."] },

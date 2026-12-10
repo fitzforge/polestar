@@ -1069,6 +1069,18 @@ pub fn race_guard(text: String, race: &str) -> String {
 	}
 }
 
+/// A faction's shared legs file in Polestar's own pack's faction part (project.rs build_pack_files:
+/// Legs.lua): `text` with a line after its header that returns at once for a player of another faction
+/// (Core/Guides.lua Polestar.IsPlayerFaction), so loading the other faction's part for a saved tab
+/// neither builds its tables nor overwrites a neutral guide's legs with the other side's.
+pub fn faction_guard(text: String, faction: &str) -> String {
+	let guard = format!("if Polestar.IsPlayerFaction and not Polestar.IsPlayerFaction({}) then return end\n", lua_string(faction));
+	match text.find('\n') {
+		Some(at) => format!("{}\n{guard}{}", &text[..at], &text[at + 1..]),
+		None => format!("{guard}{text}"),
+	}
+}
+
 /// One of Polestar's own extra packs' Guides.lua (project.rs OwnExtra: inside Polestar's own folder, loaded with
 /// it): `text` after its header line wrapped in one function handed to Polestar.DeferGuides, which Core/Guides.lua
 /// runs the first time the pack is shown, as it loaded the pack's own folder before 0.4.3.
@@ -1081,8 +1093,10 @@ pub fn defer_guides(pack_id: &str, text: &str) -> String {
 /// the guides of one faction that no race part holds, <folder>_<faction>,
 /// which Polestar loads on demand once the pack is in, for a player of that
 /// faction (and the other faction's when the player asks for its guides), then
-/// `races`: the faction's races' own guides and baked legs (Guides_<race>.lua,
-/// Legs_<race>.lua, each kept for a player of that race only). Its guides
+/// `races`: the faction's races' own guides, shared baked legs (Legs.lua,
+/// kept for a player of that faction only), and race-specific baked legs
+/// (Guides_<race>.lua, Legs_<race>.lua, each kept for a player of that race
+/// only). Its guides
 /// register into the pack; its TOC names the pack and the faction, and
 /// (Polestar's own) the AddOns list in every client language.
 pub fn emit_faction_toc(manifest: &V, faction: &str, iface: &str, races: &[&str]) -> String {

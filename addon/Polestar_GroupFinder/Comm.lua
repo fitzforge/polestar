@@ -4,8 +4,8 @@
 -- The message formats are in Protocol.lua, the channels in Channels.lua.
 -- A search of your own only ever goes out from a click or a key press, and
 -- its updates (a quest left it, it ended) go to the same players. An answer
--- to someone else's search goes out without a click only while `autoReply`
--- is on (off by default), and only for quests you have.
+-- to someone else's search goes out without a click while `autoReply`
+-- is on (on by default), and only for quests you have.
 
 local _, ns = ...
 local L = ns.L
@@ -204,13 +204,14 @@ local function onSearchOrReply(sender, m, chatType)
 	-- without a click: then the answer goes even with autoReply off, and the
 	-- searcher is expected to invite us. Without a search of ours, only
 	-- autoReply answers, and nobody is expected.
-	local wantsGroup = shared and ns.Get("autoGroup") and m.flags:find("g", 1, true) ~= nil
+	local wantsGroup = shared and ns.Get("autoGroup") and m.flags:find("g", 1, true) ~= nil and ns.Group.WithinReach(m)
 	if (ns.Get("autoReply") or wantsGroup) and chatType ~= "WHISPER" and ns.Now() - (lastReply[sender] or -math.huge) >= REPLY_GAP then
 		pruneReplies(ns.Now())
 		lastReply[sender] = ns.Now()
 		if wantsGroup then ns.Group.Expect(sender) end
 		-- Our position only to a player who says they are on a quest of our search (anyone can claim one).
-		answerLater(Protocol.Reply(answer, searching and Matcher.Get(sender) ~= nil), sender)
+		local visible = Matcher.Get(sender) ~= nil and (not ns.Get("sameZoneOnly") or Matcher.SameZone(m))
+		answerLater(Protocol.Reply(answer, searching and visible), sender)
 	end
 end
 
