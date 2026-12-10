@@ -193,7 +193,14 @@ local function drag()
 	GF.AimGoal = function(...) aimed = true; return aim(...) end
 	stub.RunScript(r, "OnClick", "LeftButton")
 	GF.AimGoal = aim
-	return { moved = started, skipped = not aimed }
+	-- A right-click after it: the row's menu, the last move forgotten.
+	local menu, show = false, Polestar.Widgets.ShowMenu
+	Polestar.Widgets.ShowMenu = function(owner) menu = owner == r end
+	stub.RunScript(r, "OnMouseDown", "RightButton")
+	stub.RunScript(r, "OnMouseUp", "RightButton")
+	stub.RunScript(r, "OnClick", "RightButton")
+	Polestar.Widgets.ShowMenu = show
+	return { moved = started, skipped = not aimed, menu = menu }
 end
 local function lit()
 	local l = rawget(GF.rows[1].Mark, "psLit")
@@ -205,8 +212,8 @@ res.mini, res.miniLit = drag(), lit()
 Polestar.Set("ui.locked", true)
 res.locked = drag()
 emit(res)`) }).emitted.at(-1);
-	assert.deepEqual(out.mini, { moved: true, skipped: true }, 'super compact: the goal row drags the window, its click skipped');
-	assert.deepEqual([out.full, out.locked], [{ moved: false, skipped: false }, { moved: false, skipped: false }], 'not in the full window, nor locked: a click there aims');
+	assert.deepEqual(out.mini, { moved: true, skipped: true, menu: true }, 'super compact: the goal row drags the window, its click skipped; a right-click after still opens its menu');
+	assert.deepEqual([out.full, out.locked], [{ moved: false, skipped: false, menu: true }, { moved: false, skipped: false, menu: true }], 'not in the full window, nor locked: a click there aims');
 	assert.deepEqual([out.fullLit, out.miniLit], [1, 0.5], "the live goal's light at half in super compact");
 });
 

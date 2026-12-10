@@ -1368,8 +1368,10 @@ function ns.DragWindow(handle, frame, opts)
 	opts = opts or {}
 	handle:EnableMouse(true)
 	handle:SetScript("OnMouseDown", function(self, button)
-		if button ~= "LeftButton" or dragging then return end
+		if dragging then return end
+		-- Any new press forgets the last move (ns.DragMoved): a right-click after a drag is a click.
 		self.psDragMoved = nil
+		if button ~= "LeftButton" then return end
 		if opts.locked and opts.locked() then return end
 		ns.StartDrag(self, frame, opts)
 	end)
