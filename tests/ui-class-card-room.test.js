@@ -95,6 +95,39 @@ test('the heads-up card sits a gap off the window edge and counts against the he
 	assert.ok(Math.abs(gone.h - before.h) < 0.5, `dismissed, the window takes its room back: ${JSON.stringify(gone)}`);
 });
 
+// Super compact's pill bar (GF.PillBare): the card on the window stands on a pill as the goal does, the
+// window's art and its stripe gone; on its own spot, or off the pill bar, it keeps its look.
+test('on the pill bar the heads-up card on the window is a pill; on its own spot it keeps its look', () => {
+	const [out] = run(`
+		local function look()
+			local c = CT.frame
+			local p = rawget(c, "psPill")
+			return { pill = p ~= nil and p.rim.top:IsShown(), bare = c.psBare or false, stripe = c.Stripe:IsShown() }
+		end
+		CT.ShowCard(CARD)
+		stub.advance(1)
+		local res = { plain = look() }
+		Polestar.Set("ui.minimal", true)
+		Polestar.Set("ui.minimalPill", true)
+		stub.advance(1)
+		res.pill = look()
+		Polestar.Set("toasts.headsup.place", "free")
+		CT.Place(false)
+		res.free = look()
+		Polestar.Set("toasts.headsup.place", "above")
+		CT.Place(false)
+		res.back = look()
+		Polestar.Set("ui.minimalPill", false)
+		stub.advance(1)
+		res.slim = look()
+		emit(res)`);
+	assert.deepEqual([out.plain.pill, out.plain.bare], [false, false], 'the full window: the card in its own look');
+	assert.deepEqual(out.pill, { pill: true, bare: true, stripe: false }, 'the pill bar: a pill, no window art, no stripe');
+	assert.deepEqual(out.free, out.plain, 'on its own spot: its own look');
+	assert.deepEqual(out.back, out.pill, 'back on the window: the pill again');
+	assert.deepEqual(out.slim, out.plain, 'the slim bar: its own look again, without a new placing');
+});
+
 test('under the cap the goals scroll in whole rows: every stop and the last one start on a row', () => {
 	const [first, stops] = run(`
 		local last = goals.psContentH - goals.psViewH

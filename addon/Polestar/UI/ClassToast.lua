@@ -590,6 +590,22 @@ local function reach(o)
 end
 CT.Reach = reach
 
+-- Super compact's pill bar standing on the world (GF.PillBare): the card on the window is a pill as its goal is,
+-- the window's art and the stripe gone; on its own spot ("free") it keeps its look.
+local function pillCard()
+	local G = UI.GuideFrame
+	return CT.PlaceSetting() ~= "free" and G ~= nil and G.PillBare ~= nil and G.PillBare() or false
+end
+local function dressPill(on)
+	local G = UI.GuideFrame
+	if (f.psBare or false) ~= on then
+		f.psBare = on or nil
+		Theme.Repaint(f)
+	end
+	if on then f.Stripe:Hide() end
+	if G and G.Pill then G.Pill(f, on, false) end
+end
+
 -- The frame the card sits on: a skin's own (guideAnchor), else the window.
 local function anchorEdge(w)
 	local ran, own = Theme.SkinHookValue("guideAnchor")
@@ -643,6 +659,7 @@ function CT.Place(animate)
 	end
 	-- As wide as the window, whatever the card's own scale.
 	layout(f, w:GetWidth() / k)
+	dressPill(pillCard())
 	local h = f:GetHeight()
 	local dy
 	if place == "free" then
@@ -752,11 +769,12 @@ end
 -- The window laid out again (GF.Layout): the skin's edge may have come or
 -- gone with it (Atlas's stack shows with its first card, hides with its
 -- last), where the window's size stayed. The card, still on the old edge,
--- lay behind the stack's cards, its buttons under While you're here.
+-- lay behind the stack's cards, its buttons under While you're here. The
+-- pill bar may have come or gone too (pillCard).
 function CT.Refit()
 	if not (f and f:IsShown() and CT.current and placedEdge) then return end
 	local w = window()
-	if w and anchorEdge(w) ~= placedEdge then CT.Place(false) end
+	if w and (anchorEdge(w) ~= placedEdge or (f.psBare or false) ~= pillCard()) then CT.Place(false) end
 end
 
 -- The height the card takes above or below the window while it shows there,
