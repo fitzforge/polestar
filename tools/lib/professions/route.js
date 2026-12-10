@@ -412,6 +412,18 @@ function worldOf(frames, map, x, y, f) {
 	return [fr.c, fr.top + ((fr.bottom - fr.top) * y) / 100, fr.left + ((fr.right - fr.left) * x) / 100];
 }
 
+// Zone coordinates [x, y] of a world point on `map`, or null if outside [0, 100] or on another continent.
+function zoneOf(frames, map, w, f) {
+	const fr = (f === 'l' ? frames.forever : frames.era)?.[map] || frames.era?.[map];
+	if (!fr || fr.c !== w[0]) return null;
+	const x = ((w[2] - fr.left) / (fr.right - fr.left)) * 100;
+	const y = ((w[1] - fr.top) / (fr.bottom - fr.top)) * 100;
+	if (x < 0 || x > 100 || y < 0 || y > 100) return null;
+	return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+}
+
+const CITY_MAPS = new Set([1453, 1454, 1455, 1456, 1457, 1458]);
+
 // The stations of a spell focus a profession's player is sent to: one per town that has a trainer of the
 // profession or a seller of one of its tools, each for the factions that town serves.
 // -> [{ map, x, y, f, side: 'Alliance'|'Horde'|null }]
@@ -428,7 +440,7 @@ function stationPlaces(focus, prof, route, data) {
 		for (const [map, s] of Object.entries((n && n.spawns) || {})) {
 			for (const p of s.pts || []) {
 				const w = worldOf(frames, map, p[0], p[1], s.f);
-				if (w) anchors.push({ w, faction: n.faction || 'AH' });
+				if (w) anchors.push({ w, faction: n.faction || 'AH', map: Number(map) });
 			}
 		}
 	}
@@ -443,12 +455,29 @@ function stationPlaces(focus, prof, route, data) {
 				if (!near.length) continue;
 				const f = new Set(near.map((a) => a.faction));
 				const side = f.has('A') && !f.has('H') ? 'Alliance' : f.has('H') && !f.has('A') ? 'Horde' : null;
-				found.push({ map: Number(map), x: Math.round(p[0] * 10) / 10, y: Math.round(p[1] * 10) / 10, f: s.f === 'l' ? 'l' : 'e', side, w, near: near.length });
+				const sf = s.f === 'l' ? 'l' : 'e';
+				let m = Number(map);
+				let x = Math.round(p[0] * 10) / 10;
+				let y = Math.round(p[1] * 10) / 10;
+				// An object whose spawn sits on an outer zone map (e.g. Undercity anvils stored on Tirisfal
+				// Glades 1420) but whose nearby town trainers are in a capital city projects onto the city map.
+				if (!CITY_MAPS.has(m)) {
+					const city = near.find((a) => CITY_MAPS.has(a.map));
+					if (city) {
+						const pt = zoneOf(frames, city.map, w, sf);
+						if (pt) {
+							m = city.map;
+							[x, y] = pt;
+						}
+					}
+				}
+				found.push({ map: m, x, y, f: sf, side, w, near: near.length });
 			}
 		}
 	}
 	// One per town: the station with the most of its town's trainers and sellers near it.
-	found.sort((a, b) => b.near - a.near || a.map - b.map || a.x - b.x || a.y - b.y);
+	// Prefer capital city maps over outer-zone projections (e.g. Undercity 1458 over Tirisfal 1420).
+	found.sort((a, b) => b.near - a.near || (CITY_MAPS.has(b.map) - CITY_MAPS.has(a.map)) || a.map - b.map || a.x - b.x || a.y - b.y);
 	const kept = [];
 	for (const s of found) if (!kept.some((k) => k.w[0] === s.w[0] && Math.hypot(k.w[1] - s.w[1], k.w[2] - s.w[2]) < STATION_SPREAD)) kept.push(s);
 	kept.sort((a, b) => a.map - b.map || a.x - b.x || a.y - b.y);
@@ -590,7 +619,7 @@ function routeGuide(name, data, opts = {}) {
 	// the `when` line it replaces and its replacement).
 	const afterLearn = new Map();
 	const bandSteps = (b, sec) => {
-		catchUps(b);
+		catchUps(b, sec);
 		const spell = b.recipe || b.make;
 		const fromQuest = recipes.get(spell).recipeItem && (b.quests || []).length;
 		if (!fromQuest) learnStep(b, sec);
@@ -761,7 +790,7 @@ function routeGuide(name, data, opts = {}) {
 	// them (#4930). A part made from another kept part (Unstable Triggers from Solid Blasting Powder) makes that one
 	// first, under both conditions. A part also got (Light Leather) is the section's own get, not made again.
 	const madeIn = new Map(); // part -> the section that last crafted it
-	const catchUps = (band) => {
+	const catchUps = (band, sec) => {
 		const here = sectionNo();
 		let any = false;
 		const again = (item, n, gate) => {
@@ -781,7 +810,12 @@ function routeGuide(name, data, opts = {}) {
 			}
 			const first = taughtAt.get(r.spell);
 			// Not on a fork way that holds only while the recipe is known (as learnStep's repeat).
-			if (first && !when.includes(`knows ${r.spell}`)) step('catchup', first.lines.some((l) => /^ {2}use /.test(l)) ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, also: [...also, `!knows ${r.spell}`], lines: first.lines });
+			// A trainer's recipe uses this section's trainers (a later rank's master teaches earlier recipes too, #3136).
+			if (first && !when.includes(`knows ${r.spell}`)) {
+				const fromItem = r.recipeItem && !taught(r);
+				const lines = fromItem ? first.lines : [`  learn ${r.spell} npc ${teacherIds(sec).join(',')}`];
+				step('catchup', fromItem ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, also: [...also, `!knows ${r.spell}`], lines });
+			}
 			if (r.focus) {
 				const camp = r.focus === 'Cooking Fire';
 				const lines = camp ? [...stationLines(r.focus).map((l) => `${l} either`), `  use ${CAMPFIRE_KIT} either`] : stationLines(r.focus);
