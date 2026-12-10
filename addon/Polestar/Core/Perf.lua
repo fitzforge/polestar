@@ -21,6 +21,9 @@
 --     handlers together, or the game's profiler's figure for Polestar and
 --     Polestar_Nav, came to FRAME_MS or more, with its three slowest calls
 --     (many small handlers on one event stutter as much as one slow one);
+--     the profiler's figures, read a frame later (its LastTime is the frame
+--     before's), go on the frame they describe; with the Lua heap's growth
+--     over the frame, what Polestar's handlers allocated of it;
 --   - the game frames of HITCH_MS or more, and how many of them were
 --     Polestar's;
 --   - every SAMPLE_EVERY seconds the game's own addon profiler
@@ -80,6 +83,7 @@ local hitches
 local depth, debt, childMs = 0, 0, {}
 -- This frame's handlers (the outermost ones) and its three slowest.
 local fSum, fCalls = 0, 0
+local fOwnKB = 0 -- this frame's Lua allocation inside Polestar's handlers (the outermost ones)
 local fKey, fKind, fWhere, fMs = {}, {}, {}, { 0, 0, 0 }
 local profiler, LAST, M
 local base, last, overall, game, topPeak, topSlow
@@ -168,9 +172,16 @@ local function timed(fn, kind, where, ...)
 	depth = d
 	childMs[d] = 0
 	local d0 = debt
+	-- The Lua heap before an outermost handler: what it allocated (a collection step inside it can only make that
+	-- less, never more), against the heap's growth over the frame, says whether a frame's memory was Polestar's.
+	local k0 = d == 1 and collectgarbage("count")
 	local t0 = clock()
 	call(fn, ...)
 	local t1 = clock()
+	if k0 then
+		local k = collectgarbage("count") - k0
+		if k > 0 then fOwnKB = fOwnKB + k end
+	end
 	local ms = t1 - t0 - (debt - d0)
 	local own = ms - childMs[d]
 	depth = d - 1
@@ -204,7 +215,7 @@ local function timed(fn, kind, where, ...)
 end
 
 local function clearFrame()
-	fSum, fCalls = 0, 0
+	fSum, fCalls, fOwnKB = 0, 0, 0
 	for i = 1, 3 do fKey[i], fKind[i], fWhere[i], fMs[i] = nil, nil, nil, 0 end
 end
 
@@ -219,7 +230,38 @@ local function onLoaded(_, event, name)
 	if event == "ADDON_LOADED" and #frameLoads < 4 then frameLoads[#frameLoads + 1] = tostring(name) end
 end
 
--- Once a frame: the frame's handlers against the profiler's figures.
+-- A slow frame among the BIG largest, by the larger of its handlers' time and the profiler's figure for it.
+local function keepBig(e)
+	local size = max(e.ms, (e.mine or 0) + (e.nav or 0))
+	if size < HITCH_MS then return end
+	for i = #bigFrames, 1, -1 do
+		if bigFrames[i] == e then table.remove(bigFrames, i) end
+	end
+	e.size = size
+	local i = #bigFrames + 1
+	while i > 1 and bigFrames[i - 1].size < size do i = i - 1 end
+	if i <= BIG then
+		table.insert(bigFrames, i, e)
+		bigFrames[BIG + 1] = nil
+	end
+end
+
+-- The profiler's figures for a frame (mine, nav, all, app) put on its slow frame's entry.
+local function attach(e, mine, nav, all, app)
+	e.mine, e.nav, e.all, e.app = mine, nav, all, app
+	local outside = (mine or 0) + (nav or 0) - e.ms
+	e.outside = outside >= 1 and outside or nil
+	keepBig(e)
+end
+
+-- The frame before this one: its handlers' figures and its slow frame's entry, if it had one. The game's
+-- profiler's LastTime, read in a frame, is the frame before's (it is not over yet): Fitz's 0.4.4.2 probe
+-- showed each slow evaluation twice, once by its handler ("Engine.lua:12878 201.1") and once a frame later
+-- as the same time "outside the handlers" ("Polestar 201.3, 199.4 ms outside"). The figures read now go on
+-- that frame's entry.
+local prev
+
+-- Once a frame: the frame's handlers, then the profiler's figures for the frame before.
 local function onFrame()
 	local mine, nav, all, app
 	if profiler then
@@ -229,37 +271,53 @@ local function onFrame()
 		all = profiler.GetOverallMetric(LAST)
 		app = profiler.GetApplicationMetric(LAST)
 	end
-	local ours = fSum >= FRAME_MS or (mine or 0) + (nav or 0) >= FRAME_MS
-	if app and app >= HITCH_MS then
-		hitches.n = hitches.n + 1
-		if app > hitches.worst then hitches.worst = app end
-		if ours then hitches.ours = hitches.ours + 1 end
-	end
 	local kb = collectgarbage("count")
-	if ours then
+	-- This frame's slow handlers: its entry now, the profiler's figures for it next frame.
+	local e
+	if fSum >= FRAME_MS then
 		slowFrames = slowFrames + 1
-		local e = { t = now(), slow = true, ms = fSum, calls = fCalls, mine = mine, nav = nav, all = all, app = app, top = {} }
+		e = { t = now(), slow = true, ms = fSum, calls = fCalls, top = {}, ownKB = fOwnKB }
 		for i = 1, 3 do
 			if fKey[i] then e.top[i] = place({ key = fKey[i], kind = fKind[i], where = fWhere[i], ms = fMs[i] }) end
 		end
-		local outside = (mine or 0) + (nav or 0) - fSum
-		if outside >= 1 then e.outside = outside end
 		if #frameLoads > 0 then e.loads = table.concat(frameLoads, ",") end
 		-- The Lua heap's change since the last frame: a collection freed it, or the work allocated (time outside the
-		-- handlers that allocated nothing was in the client's own calls, not Lua).
+		-- handlers that allocated nothing was in the client's own calls, not Lua; ownKB is what Polestar's handlers
+		-- allocated of it).
 		if lastKB and lastKB - kb >= 1024 then e.freedKB = lastKB - kb elseif lastKB and kb - lastKB >= 1024 then e.grewKB = kb - lastKB end
 		context(e)
 		push(e)
-		local size = max(fSum, (mine or 0) + (nav or 0))
-		if size >= HITCH_MS then
-			e.size = size
-			local i = #bigFrames + 1
-			while i > 1 and bigFrames[i - 1].size < size do i = i - 1 end
-			if i <= BIG then
-				table.insert(bigFrames, i, e)
-				bigFrames[BIG + 1] = nil
-			end
+		keepBig(e)
+	end
+	if mine and prev then
+		local theirs = (mine or 0) + (nav or 0)
+		if prev.e then
+			attach(prev.e, mine, nav, all, app)
+		elseif theirs >= FRAME_MS then
+			-- The frame before had no slow handlers: a slow frame of the profiler's alone, with what else happened then.
+			slowFrames = slowFrames + 1
+			local p = { t = prev.t, slow = true, ms = prev.sum, calls = prev.calls, top = {}, ownKB = prev.ownKB,
+				loads = prev.loads, freedKB = prev.freedKB, grewKB = prev.grewKB }
+			for i, t in ipairs(prev.top) do p.top[i] = place(t) end
+			context(p)
+			push(p)
+			attach(p, mine, nav, all, app)
 		end
+		if app and app >= HITCH_MS then
+			hitches.n = hitches.n + 1
+			if app > hitches.worst then hitches.worst = app end
+			if prev.sum >= FRAME_MS or theirs >= FRAME_MS then hitches.ours = hitches.ours + 1 end
+		end
+	end
+	-- Kept for the profiler's figures next frame (a frame without slow handlers keeps only what such an entry needs).
+	prev = { t = now(), sum = fSum, calls = fCalls, e = e, ownKB = fOwnKB }
+	if not e then
+		prev.top = {}
+		for i = 1, 3 do
+			if fKey[i] then prev.top[i] = { key = fKey[i], kind = fKind[i], where = fWhere[i], ms = fMs[i] } end
+		end
+		if #frameLoads > 0 then prev.loads = table.concat(frameLoads, ",") end
+		if lastKB and lastKB - kb >= 1024 then prev.freedKB = lastKB - kb elseif lastKB and kb - lastKB >= 1024 then prev.grewKB = kb - lastKB end
 	end
 	lastKB = kb
 	if #frameLoads > 0 then frameLoads = {} end
@@ -371,7 +429,7 @@ local function reset()
 	ring, ringHead, ringCount, spikes, slowFrames, bigFrames = {}, 0, 0, 0, 0, {}
 	hitches = { n = 0, ours = 0, worst = 0 }
 	base, last, overall, game, topPeak, topSlow = {}, {}, nil, nil, nil, nil
-	depth, debt = 0, 0
+	depth, debt, prev = 0, 0, nil
 	clearFrame()
 end
 reset()
@@ -525,7 +583,7 @@ local function spikeText(e)
 		if e.outside then s = s .. fmt("; %s ms outside the handlers", ms1(e.outside)) end
 		if e.loads then s = s .. "; loaded " .. e.loads end
 		if e.freedKB then s = s .. fmt("; garbage collected %.1f MB", e.freedKB / 1024) end
-		if e.grewKB then s = s .. fmt("; Lua memory grew %.1f MB", e.grewKB / 1024) end
+		if e.grewKB then s = s .. fmt("; Lua memory grew %.1f MB (Polestar's handlers %.1f MB)", e.grewKB / 1024, (e.ownKB or 0) / 1024) end
 	else
 		s = fmt("%s %s ms (own %s)", handler(e.key, e.kind, e.where, nil, e.at, e.of), ms1(e.ms), ms1(e.own))
 		if e.depth > 1 then s = s .. " nested" end

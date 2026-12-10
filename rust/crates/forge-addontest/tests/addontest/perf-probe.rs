@@ -198,7 +198,10 @@ C_AddOnProfiler = {
 }"#,
 		r#"
 SlashCmdList.POLESTAR("perf")
--- One frame where Polestar's own frames took 20 ms outside any handler the probe wraps, in an 80 ms game frame.
+stub.advance(0.05)
+-- One frame where Polestar's own frames took 20 ms outside any handler the probe wraps, in an 80 ms game frame: the
+-- profiler gives a frame's figures the frame after (its LastTime is the frame before's).
+stub.advance(0.05)
 prof.last, prof.app = 20, 80
 stub.advance(0.05)
 prof.last, prof.app, prof.over10 = 0, 16, 9
@@ -307,9 +310,11 @@ stub.advance(0.05)
 f:SetScript("OnUpdate", nil)
 g:SetScript("OnUpdate", nil)
 stub.advance(0.2)
--- A frame where Polestar took 300 ms outside any handler, a continent pack loading in it.
-prof.last, prof.app = 300, 320
+-- A frame where Polestar took 300 ms outside any handler, a continent pack loading in it (the profiler says so the
+-- frame after).
 stub.fire("ADDON_LOADED", "Polestar_Nav_EK")
+stub.advance(0.05)
+prof.last, prof.app = 300, 320
 stub.advance(0.05)
 prof.last, prof.app = 0, 16
 SlashCmdList.POLESTAR("perf")
@@ -444,4 +449,87 @@ emit({ beforePerf = beforePerf, perf = perf, short = R.Text("Stutters after ever
 	assert!(short.contains("Perf: on ") && short.contains("41.3 ms"), "a short report keeps the perf section: {short}");
 	let long = out[0]["long"].as_str().unwrap();
 	assert!(long.chars().count() <= 2000, "the longest report still fits one Discord message: {} characters", long.chars().count());
+}
+
+// The game's profiler gives a frame's time the frame after (LastTime is the frame before's). Fitz's 0.4.4.2 probe
+// showed each slow evaluation twice: by its handler ("Engine.lua:12878 201.1"), and a frame later as the same time
+// outside the handlers ("Polestar 201.3, 199.4 ms outside the handlers"). The figures go on the frame they describe:
+// one slow frame, its handler and the profiler's figure for it, nothing outside.
+#[test]
+fn the_profiler_s_figure_for_a_frame_goes_on_that_frame_not_the_next() {
+	let out = run(
+		r#"
+rawset(Enum, "AddOnProfilerMetric", { SessionAverageTime = 0, RecentAverageTime = 1, EncounterAverageTime = 2, LastTime = 3, PeakTime = 4,
+	CountTimeOver1Ms = 5, CountTimeOver5Ms = 6, CountTimeOver10Ms = 7, CountTimeOver50Ms = 8, CountTimeOver100Ms = 9, CountTimeOver500Ms = 10, CountTimeOver1000Ms = 11 })
+prof = { last = 0, app = 16 }
+C_AddOnProfiler = {
+	IsEnabled = function() return true end,
+	GetAddOnMetric = function(name, m) if m == 3 then return prof.last end return 0 end,
+	GetOverallMetric = function(m) if m == 3 then return prof.last end return 0 end,
+	GetApplicationMetric = function(m) if m == 3 then return prof.app end return 0 end,
+	GetTopKAddOnsForMetric = function() return {} end,
+}"#,
+		r#"
+Polestar.RegisterEvent("QUEST_LOG_UPDATE", slow(200))
+SlashCmdList.POLESTAR("perf")
+stub.advance(0.05)
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.05)
+prof.last, prof.app = 201, 230
+stub.advance(0.05)
+prof.last, prof.app = 0, 16
+stub.advance(0.05)
+local frames = {}
+for _, e in ipairs(P.Spikes()) do
+	if e.slow then frames[#frames + 1] = { ms = e.ms, mine = e.mine or false, outside = e.outside or false } end
+end
+emit({ frames = frames, report = P.ReportText() })
+"#,
+	);
+	let frames = out[0]["frames"].as_array().unwrap();
+	assert_eq!(frames.len(), 1, "one slow frame: {frames:?}");
+	assert_eq!(frames[0]["ms"], 200.0);
+	assert_eq!(frames[0]["mine"], 201.0, "the profiler's figure for it: {frames:?}");
+	assert_eq!(frames[0]["outside"], 1.0, "the millisecond the handlers did not account for: {frames:?}");
+	let report = out[0]["report"].as_str().unwrap();
+	assert!(report.contains("1 game hitches over 50 ms (Polestar in 1)"), "{report}");
+	assert!(!report.contains("200.0 ms outside"), "not counted again outside the handlers: {report}");
+}
+
+// A slow frame's Lua memory: how much the heap grew, and how much of it Polestar's handlers allocated, so a frame
+// where another addon or the client allocated tens of MB (Fitz's 400 ms frame, +39.3 MB) is told from Polestar's own.
+#[test]
+fn a_slow_frame_says_how_much_of_the_memory_polestar_s_handlers_allocated() {
+	let out = run(
+		"",
+		r#"
+local keep = {}
+local function allocate(n) for i = 1, n do keep[#keep + 1] = { i, tostring(i), {} } end end
+Polestar.RegisterEvent("QUEST_LOG_UPDATE", function() fake = fake + 6; allocate(20000) end)
+Polestar.RegisterEvent("BAG_UPDATE", slow(6))
+collectgarbage("stop")
+SlashCmdList.POLESTAR("perf")
+stub.advance(0.05)
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.05)
+-- Allocated outside Polestar's handlers, in a frame with a slow handler of its own that allocates nothing.
+allocate(20000)
+stub.fire("BAG_UPDATE")
+stub.advance(0.05)
+collectgarbage("restart")
+local frames = {}
+for _, e in ipairs(P.Spikes()) do
+	if e.slow then frames[#frames + 1] = { grew = e.grewKB or 0, own = e.ownKB or 0 } end
+end
+emit({ frames = frames, report = P.ReportText() })
+"#,
+	);
+	let frames = out[0]["frames"].as_array().unwrap();
+	assert_eq!(frames.len(), 2, "{frames:?}");
+	let (grew0, own0) = (frames[0]["grew"].as_f64().unwrap(), frames[0]["own"].as_f64().unwrap());
+	assert!(grew0 >= 1024.0 && own0 >= grew0 * 0.9, "the handler's own allocation is the frame's: {frames:?}");
+	let (grew1, own1) = (frames[1]["grew"].as_f64().unwrap(), frames[1]["own"].as_f64().unwrap());
+	assert!(grew1 >= 1024.0 && own1 < 64.0, "memory allocated outside Polestar's handlers is not theirs: {frames:?}");
+	let report = out[0]["report"].as_str().unwrap();
+	assert!(report.contains("(Polestar's handlers 0.0 MB)"), "{report}");
 }
