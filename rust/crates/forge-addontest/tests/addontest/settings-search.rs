@@ -22,7 +22,7 @@ const ALL: [&str; 11] = [
 	"Rares/Rares.xml",
 ];
 
-const SOUND: &str = "nav.arrivalSound|behavior.whileHereSound|nav.alertSound|rares.sound|rares.soundKit|ui.classCardSound";
+const SOUND: &str = "ui.sounds|nav.arrivalSound|behavior.whileHereSound|nav.alertSound|rares.sound|rares.soundKit|ui.classCardSound";
 const ALPHA: &str = "*Alpha|*Opacity|ui.opacity";
 
 // (query, wanted, within, most): each wanted row ("a|b": any of them) is among the dropdown's first `within` rows,
@@ -92,7 +92,8 @@ const CORPUS: &[(&str, &[&str], usize, u64)] = &[
 	("skip gray", &["behavior.skipGrey"], 1, 0),
 	("target button", &["qol.targetButton"], 1, 0),
 	("target list", &["qol.targetListStyle|qol.targetRows|buttons.listUp|qol.targetButton"], 1, 0),
-	("while you're here", &["behavior.whileHere"], 1, 0),
+	// The Sounds page's "While you're here" switch (its sound) has the same label and ties with it.
+	("while you're here", &["behavior.whileHere"], 2, 0),
 	("dynamic questing", &["section:Dynamic Questing|behavior.whileHere"], 1, 0),
 	("dynamic questing", &["behavior.whileHere"], 2, 0),
 	("lock window", &["ui.locked"], 1, 0),
