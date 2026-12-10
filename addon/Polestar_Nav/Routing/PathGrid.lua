@@ -254,7 +254,7 @@ local function evictRegion(D, id)
 	if not colon then return end
 	local tables = resolveRegionTables(D, blob, colon)
 	if not tables then return end
-	local floorTable = D.packed and D.packed.floor
+	local floorTable, looseFloor = D.packed and D.packed.floor, D.floor
 	local pos, size = colon + 1, #blob
 	while pos <= size do
 		local f, k1, k2, k3, n = byte(blob, pos, pos + 4)
@@ -265,7 +265,13 @@ local function evictRegion(D, id)
 			pos = pos + 3 + (a * 256 + b0) * 256 + c
 		end
 		local t = tables[f]
-		t[(k1 * 256 + k2) * 256 + k3] = (t == floorTable) and id or nil
+		local key = (k1 * 256 + k2) * 256 + k3
+		if t == floorTable then
+			t[key] = id
+			if looseFloor then looseFloor[key] = nil end
+		else
+			t[key] = nil
+		end
 	end
 	if D.unpacked then D.unpacked[id] = nil end
 	if D.unpacking then D.unpacking[id] = nil end
