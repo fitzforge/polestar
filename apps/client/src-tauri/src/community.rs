@@ -461,13 +461,12 @@ impl Engine {
 		let site = packs::host(&self.lock().settings.packs_url);
 		for (id, pulled) in pulls {
 			let (addons, kept, pack, action) = (dir.clone(), self.store.disabled_dir(&id), id.clone(), pulled.action);
-			let result = tauri::async_runtime::spawn_blocking(move || match action {
-				RevokeAction::Disable => packs::disable(&pack, &addons, &kept),
-				RevokeAction::Remove => packs::uninstall(&pack, &addons),
-			})
-			.await
-			.map_err(|e| e.to_string())
-			.and_then(|r| r);
+			let result = self
+				.with_addons_fs(move || match action {
+					RevokeAction::Disable => packs::disable(&pack, &addons, &kept),
+					RevokeAction::Remove => packs::uninstall(&pack, &addons),
+				})
+				.await;
 			{
 				let mut state = self.lock();
 				state.packs.busy.remove(&id);
@@ -571,11 +570,11 @@ impl Engine {
 			}
 		};
 		let result = match &entry {
-			Some(entry) => packs::install(&self.packs_http(), entry, &dir, &report).await,
+			Some(entry) => packs::install(&self.packs_http(), entry, &dir, &self.addons_fs_lock, &report).await,
 			None => {
 				report(Progress::step("remove"));
 				let (dir, id) = (dir.clone(), id.to_owned());
-				tauri::async_runtime::spawn_blocking(move || packs::uninstall(&id, &dir)).await.map_err(|e| e.to_string()).and_then(|r| r)
+				self.with_addons_fs(move || packs::uninstall(&id, &dir)).await
 			}
 		};
 		let cleared = {
@@ -672,7 +671,7 @@ impl Engine {
 		}
 		let dir = dir.ok_or("Find the game folder first (Settings > Game).")?;
 		let (pack, addons, from) = (id.to_owned(), dir, kept);
-		let result = tauri::async_runtime::spawn_blocking(move || packs::restore(&pack, &addons, &from)).await.map_err(|e| e.to_string()).and_then(|r| r);
+		let result = self.with_addons_fs(move || packs::restore(&pack, &addons, &from)).await;
 		if result.is_ok() {
 			let mut state = self.lock();
 			state.packs.local.pulled.remove(id);

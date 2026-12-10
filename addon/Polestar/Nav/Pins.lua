@@ -172,7 +172,7 @@ local TRAIL = {
 --   nav.pulseSeconds      one breath of a pulsing glow (0.9 s; the target's, nav.targetPulse)
 -- The skin's pin look rides here too (Pins.ReadSkin): skinRim, skinFill
 -- ({ r, g, b } | nil) and the Polestar pin's disc and rim art (fillTex, rimTex).
-local look = { worldSize = 1, worldAlpha = 1, mmAlpha = 1, arrowFade = true, areaAlpha = AREA_ALPHA, areaK = 1, dotSize = 1, dotAlpha = TRAIL.ALPHA,
+local look = { worldSize = 1, worldAlpha = 1, mmAlpha = 1, mmSize = 1, arrowFade = true, areaAlpha = AREA_ALPHA, areaK = 1, dotSize = 1, dotAlpha = TRAIL.ALPHA,
 	badge = 1, pulse = 0.9, fillTex = MEDIA .. "pin-fill", rimTex = MEDIA .. "pin" }
 Pins.look = look
 ns.RegisterDefaults("nav", { worldIconSize = 1, worldPinAlpha = 1, minimapPinAlpha = 1, minimapArrowFade = true,
@@ -188,6 +188,7 @@ function Pins.ReadLook()
 	look.worldSize = tonumber(get("nav.worldIconSize")) or 1
 	look.worldAlpha = tonumber(get("nav.worldPinAlpha")) or 1
 	look.mmAlpha = tonumber(get("nav.minimapPinAlpha")) or 1
+	look.mmSize = tonumber(get("nav.minimapIconSize")) or 1
 	look.arrowFade = get("nav.minimapArrowFade") ~= false
 	look.areaAlpha = tonumber(get("nav.areaAlpha")) or AREA_ALPHA
 	look.areaK = look.areaAlpha / AREA_ALPHA
@@ -2347,7 +2348,7 @@ local function releaseAt(i)
 	Pins.StopPing(f)
 	if f.pulsing then Pins.Pulse(f, false) end
 	if f.pin then assigned[f.pin] = nil end
-	f.pin, f.layer = nil, nil
+	f.pin, f.layer, f.px, f.py, f.rot = nil, nil, nil, nil, nil
 	f:Hide()
 	f:ClearAllPoints()
 	mmFree[#mmFree + 1] = f
@@ -2723,13 +2724,14 @@ local function drawMinimap()
 					end
 					if not p.areaOnly and (edge or d2 <= reach2) then
 						local f = assigned[p]
-						local size = Pins.MinimapPinSize(p, layerScale, sZoomK, sSizeK)
+						local size = f and f.size
 						if not f or f.layer ~= layer or f.version ~= layer.version or f.zoomK ~= sZoomK or f.sizeK ~= sSizeK then
+							size = Pins.MinimapPinSize(p, layerScale, sZoomK, sSizeK)
 							if not f then
 								f = acquireMinimap()
 								assigned[p] = f
 							end
-							f.pin, f.layer, f.version, f.zoomK, f.sizeK = p, layer, layer.version, sZoomK, sSizeK
+							f.pin, f.layer, f.version, f.zoomK, f.sizeK, f.size = p, layer, layer.version, sZoomK, sSizeK, size
 							applyLook(f, p, size)
 							setHit(f, PIN_ZOOM.minimap.hit)
 							f:SetFrameLevel(base + max(0, tonumber(p.priority) or 0))
@@ -2742,7 +2744,10 @@ local function drawMinimap()
 						local x, y, clamped = Pins.Project(dn, dw, sFacing, sRadius, half, sRotate, sSquare,
 							edge and (half - inset) or nil)
 						-- Its one anchor (released frames are cleared): SetPoint moves it.
-						f:SetPoint("CENTER", Minimap, "CENTER", x, y)
+						if f.px ~= x or f.py ~= y then
+							f.px, f.py = x, y
+							f:SetPoint("CENTER", Minimap, "CENTER", x, y)
+						end
 						-- A mark over the player's arrow fades (nav.minimapArrowFade), all at nav.minimapPinAlpha.
 						local fade = (clamped or not look.arrowFade) and 1 or arrowFade(x, y, f.footPx)
 						fade = fade * look.mmAlpha
@@ -2752,13 +2757,17 @@ local function drawMinimap()
 						end
 						if clamped ~= f.clamped then
 							f.clamped = clamped
+							if not clamped then f.rot = nil end
 							showParts(f, p, clamped)
 						end
 						if clamped then
 							local ang = atan2(y, x)
-							f.edge:SetRotation(ang - pi / 2)
-							if f.edgeReach then
-								f.edge:SetPoint("CENTER", f, "CENTER", cos(ang) * f.edgeReach, sin(ang) * f.edgeReach)
+							if f.rot ~= ang then
+								f.rot = ang
+								f.edge:SetRotation(ang - pi / 2)
+								if f.edgeReach then
+									f.edge:SetPoint("CENTER", f, "CENTER", cos(ang) * f.edgeReach, sin(ang) * f.edgeReach)
+								end
 							end
 						end
 						if p.ping and not Pins.PING.played[p.ping] then Pins.StartPing(f, p, size) end
@@ -2790,6 +2799,29 @@ local function sample(force)
 	-- changed, which draw as before.
 	if not force and not Minimap:IsVisible() and not (dirty and hasMinimapPins()) then return false end
 	local C = ns.Compat
+	local d = drawnAt
+	local now = GetTime and GetTime() or 0
+	-- Fast path on walking frames between 10 Hz view-metadata checks: read only spot (and facing when rotating)
+	-- before touching GetCVar, GetViewRadius, GetWidth/Height, GetZoom, GetMinimapShape or scanning layers.
+	if not force and not dirty and not d.metaDirty and d.ux and sHalf and sRadius and now - (d.metaAt or -1) < WATCH_INTERVAL then
+		local ux, uy, uc, _
+		if C and C.PlayerSpot then ux, uy, uc = C.PlayerSpot()
+		elseif UnitPosition then ux, uy, _, uc = UnitPosition("player") end
+		if ux and uc == d.uc and abs(ux - d.ux) * sHalf / sRadius < DRAW_PX and abs(uy - d.uy) * sHalf / sRadius < DRAW_PX then
+			local facing = sRotate and C and C.GetPlayerFacing and C.GetPlayerFacing() or nil
+			local facingSame = facing == sFacing
+			if not facingSame and facing and sFacing then
+				local df = abs(facing - sFacing)
+				if df > pi then df = 2 * pi - df end
+				facingSame = df * sHalf < DRAW_PX
+			end
+			if facingSame then
+				local stirred = ux ~= d.lx or uy ~= d.ly or facing ~= d.lf
+				d.lx, d.ly, d.lf = ux, uy, facing
+				return stirred
+			end
+		end
+	end
 	local rotate = isRotating()
 	local facing = rotate and C and C.GetPlayerFacing and C.GetPlayerFacing() or nil
 	local radius, half, height, square = viewRadius(), Minimap:GetWidth() / 2, Minimap:GetHeight(), isSquare()
@@ -2799,34 +2831,40 @@ local function sample(force)
 	if t > 1 then t = 1 elseif t < 0 then t = 0 end
 	local z = PIN_ZOOM.minimap
 	local zoomK = z.wide + (z.close - z.wide) * t
-	local sizeK = tonumber(ns.Get and ns.Get("nav.minimapIconSize")) or 1
+	local sizeK = look.mmSize
+	d.metaAt, d.metaDirty = now, false
 	-- Walking moves what is drawn on the minimap a fraction of a pixel a frame (7 yd/s over a 150-450 yd radius): the
 	-- pins and the view's watchers (the route line, the spawn markers) are placed again once the player has moved half
 	-- a pixel since they were, or anything else changed (#3881: the sampler drew every frame of a 27-minute session).
 	-- The move is read from UnitPosition (numbers, no table) before Compat's world position (a vector each call).
-	local d = drawnAt
 	local ux, uy, uc, _
 	if C and C.PlayerSpot then ux, uy, uc = C.PlayerSpot()
 	elseif UnitPosition then ux, uy, _, uc = UnitPosition("player") end
 	local pins = hasMinimapPins()
-	if not force and not (dirty and pins) and ux and d.ux and uc == d.uc and facing == sFacing and radius == sRadius and rotate == sRotate
+	local facingSame = facing == sFacing
+	if not facingSame and facing and sFacing then
+		local df = abs(facing - sFacing)
+		if df > pi then df = 2 * pi - df end
+		facingSame = df * half < DRAW_PX
+	end
+	if not force and not (dirty and pins) and ux and d.ux and uc == d.uc and facingSame and radius == sRadius and rotate == sRotate
 		and half == sHalf and height == sHeight and square == sSquare and zoomK == sZoomK and sizeK == sSizeK
-		and math.abs(ux - d.ux) * half / radius < DRAW_PX and math.abs(uy - d.uy) * half / radius < DRAW_PX then
-		local stirred = ux ~= d.lx or uy ~= d.ly
-		d.lx, d.ly = ux, uy
+		and abs(ux - d.ux) * half / radius < DRAW_PX and abs(uy - d.uy) * half / radius < DRAW_PX then
+		local stirred = ux ~= d.lx or uy ~= d.ly or facing ~= d.lf
+		d.lx, d.ly, d.lf = ux, uy, facing
 		return stirred
 	end
 	local pc, px, py
 	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
-	local moved = not (pc == sPc and px == sPx and py == sPy and facing == sFacing and radius == sRadius
+	local moved = not (pc == sPc and px == sPx and py == sPy and facingSame and radius == sRadius
 		and rotate == sRotate and half == sHalf and height == sHeight and square == sSquare and zoomK == sZoomK
 		and sizeK == sSizeK)
 	if not force and not moved and not (dirty and pins) then
-		if ux then d.ux, d.uy, d.uc, d.lx, d.ly = ux, uy, uc, ux, uy end
+		if ux then d.ux, d.uy, d.uc, d.lx, d.ly, d.lf = ux, uy, uc, ux, uy, facing end
 		return false
 	end
 	sPc, sPx, sPy, sFacing, sRadius, sRotate, sHalf, sHeight, sSquare, sZoomK, sSizeK = pc, px, py, facing, radius, rotate, half, height, square, zoomK, sizeK
-	d.ux, d.uy, d.uc, d.lx, d.ly = ux, uy, uc, ux, uy
+	d.ux, d.uy, d.uc, d.lx, d.ly, d.lf = ux, uy, uc, ux, uy, facing
 	if pins then
 		dirty = false
 		drawMinimap()
@@ -2862,6 +2900,7 @@ local function ensureMinimap()
 	Pins.driver = driver
 	-- Refresh immediately on show, without adding a frame to the game's minimap.
 	Minimap:HookScript("OnShow", ns.Safe(function()
+		drawnAt.metaDirty = true
 		if (viewWatchers > 0 or hasMinimapPins()) and sample(false) then wake() end
 	end))
 end
@@ -3088,7 +3127,10 @@ end
 
 -- nav.minimapIconSize redraws the minimap's marks.
 ns.On("SETTING_CHANGED", function(path)
-	if path == "" or path == "nav" or path == "nav.minimapIconSize" then refreshMinimap(true) end
+	if path == "" or path == "nav" or path == "nav.minimapIconSize" then
+		look.mmSize = tonumber(ns.Get and ns.Get("nav.minimapIconSize")) or 1
+		refreshMinimap(true)
+	end
 end)
 
 -- Hidden: the minimap's pins, areas and dots go at once (the map's go with
@@ -3147,6 +3189,7 @@ ns.On("SETTING_CHANGED", function(path)
 end)
 
 local function moved()
+	drawnAt.metaDirty = true
 	if viewWatchers > 0 or hasMinimapPins() then wake() end
 end
 for _, event in ipairs({

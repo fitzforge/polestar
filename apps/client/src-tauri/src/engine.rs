@@ -147,6 +147,9 @@ pub struct Engine {
 	/// The HTTP clients and the connection fallback ladder (net.rs).
 	pub net: crate::net::Net,
 	state: Mutex<State>,
+	/// Serializes all filesystem mutations in `Interface/AddOns` (staging, backup, swap, remove,
+	/// disable, restore) across both Polestar addons and community packs.
+	pub(crate) addons_fs_lock: Arc<tokio::sync::Mutex<()>>,
 	kick: Notify,
 }
 
@@ -186,7 +189,7 @@ impl Engine {
 			last_emitted: String::new(),
 			skipped: BTreeSet::new(),
 		};
-		Ok(Arc::new(Engine { app, store, net, state: Mutex::new(state), kick: Notify::new() }))
+		Ok(Arc::new(Engine { app, store, net, state: Mutex::new(state), addons_fs_lock: Arc::new(tokio::sync::Mutex::new(())), kick: Notify::new() }))
 	}
 
 	/// The client for addon releases, update checks and other plain requests, on the rung in use.
@@ -205,6 +208,15 @@ impl Engine {
 
 	pub fn lock(&self) -> MutexGuard<'_, State> {
 		self.state.lock().unwrap_or_else(|e| e.into_inner())
+	}
+
+	/// Runs a blocking filesystem mutation in `Interface/AddOns` under `addons_fs_lock`.
+	pub(crate) async fn with_addons_fs<T, F>(&self, op: F) -> Result<T, String>
+	where
+		T: Send + 'static,
+		F: FnOnce() -> Result<T, String> + Send + 'static,
+	{
+		addons::with_fs_lock(&self.addons_fs_lock, op).await
 	}
 
 	/// Wakes the loop now (after a setting changed, or for "Try again").

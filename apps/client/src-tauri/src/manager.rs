@@ -215,11 +215,11 @@ impl Engine {
 			}
 		};
 		let result = match &release {
-			Some(release) => addons::install(&self.http(), product, release, &dir, &report).await.map(|(_, set_aside)| (release.version.clone(), set_aside)),
+			Some(release) => addons::install(&self.http(), product, release, &dir, &self.addons_fs_lock, &report).await.map(|(_, set_aside)| (release.version.clone(), set_aside)),
 			None => {
 				report(addons::Progress::step("remove"));
 				let dir = dir.clone();
-				tauri::async_runtime::spawn_blocking(move || addons::uninstall(product, &dir)).await.map_err(|e| e.to_string()).and_then(|r| r).map(|_| (String::new(), None))
+				self.with_addons_fs(move || addons::uninstall(product, &dir)).await.map(|_| (String::new(), None))
 			}
 		};
 		{
