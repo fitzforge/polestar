@@ -203,6 +203,76 @@ fn run(script: &str) -> Vec<Value> {
 	run_saved(script, None)
 }
 
+#[test]
+fn unsupported_whole_guide_loop_imports_are_refused() {
+	let fixture: Value = serde_json::from_str(include_str!("../../../../../tests/fixtures/ashenvale-mining.json")).unwrap();
+	let out = |route| run(&format!("local info, why = I.Preview({})\nemit({{ ok = info ~= nil, why = why }})", js(&encode(&route)))).remove(0);
+	let mut route = fixture.clone();
+	route["guide"]["loop"] = json!("true");
+	assert_eq!(out(route)["ok"], false);
+	let mut route = fixture.clone();
+	route["guide"]["steps"][0]["goals"][0]["optional"] = json!(true);
+	assert_eq!(out(route)["ok"], false);
+	let mut route = fixture.clone();
+	route["guide"]["next"] = route["guide"]["id"].clone();
+	assert_eq!(out(route)["ok"], false);
+	let mut route = fixture;
+	route["guide"]["steps"].as_array_mut().unwrap().truncate(1);
+	assert_eq!(out(route)["ok"], false);
+}
+
+#[test]
+fn a_compiled_labeled_loop_round_trips_with_visible_waypoints() {
+	let src = "guide yendi/northshire
+title Labeled route
+faction Alliance
+levels 1-6
+zone Elwynn Forest
+
+step Ridge
+  label ridge
+  goto 33.6,28 \"Tin Ore\"
+
+step Slope
+  goto 30.4,29.7 \"Tin Ore\"
+  loop ridge keep
+
+step Camp
+  accept 783
+";
+	let compiled = compile_guide(src);
+	let text = import_of(&compiled);
+	let out = run(&format!(
+		r#"
+		local info = save({})
+		local p = info.entry
+		emit({{ format = p.format, first = p.guide.steps[1].via or false, last = p.guide.steps[2].via or false, loop = p.guide.steps[2].loop }})
+		"#,
+		js(&text)
+	));
+	assert_eq!(out[0], json!({ "format": 14, "first": false, "last": false, "loop": { "to": "ridge", "mode": "keep" } }));
+	let entry = V::obj();
+	entry.set("guide", localised(&compiled));
+	run(&r#"
+		local data = assert(I.Decode(@IMPORT@))
+		assert(Polestar.RegisterPack({ addon = "PolestarPack_Yendi", id = "yendi", format = 14, title = "Yendi", author = "Yendi", version = "1", license = "CC-BY-4.0" }))
+		stub.addonLoaded("PolestarPack_Yendi")
+		Polestar.RegisterMapFrames({ era = data.frames }, "yendi")
+		do
+			@GUIDE@
+		end
+		local E = Polestar.Engine
+		assert(E.OpenTab("yendi/northshire"), "native guide opens")
+		assert(E.GetGuide().pack == "yendi" and E.GetStepIndex() == 1, "initial native step " .. tostring(E.GetStepIndex()))
+		assert(E.ToggleGoal(1, 1) and E.GetStepIndex() == 2)
+		assert(E.ToggleGoal(2, 1))
+		assert(E.GetStepIndex() == 1 and E.IsReplayingStep(1), "replay native step " .. tostring(E.GetStepIndex()))
+		assert(E.ContinueRoute() and E.GetStepIndex() == 3, "resume native step " .. tostring(E.GetStepIndex()))
+		"#
+	.replace("@GUIDE@", &emit_guides(&[entry], false))
+	.replace("@IMPORT@", &js(&text)));
+}
+
 fn sorted(a: &[&str]) -> Value {
 	let mut v = a.to_vec();
 	v.sort_unstable();
@@ -233,7 +303,7 @@ fn the_caps_the_checksum_and_the_key_lists_are_the_writer_s() {
 		})
 	);
 	assert_eq!(out["sum"], format!("{:08x}", adler32(b"Wikipedia")).as_str());
-	let guide_keys: Vec<&str> = GUIDE_KEYS.iter().copied().filter(|k| *k != "pack").collect();
+	let guide_keys: Vec<&str> = GUIDE_KEYS.iter().copied().filter(|k| *k != "pack").chain(["loop"]).collect();
 	assert_eq!(out["keys"]["guide"], sorted(&guide_keys));
 	assert_eq!(out["keys"]["step"], sorted(&STEP_KEYS));
 	assert_eq!(out["keys"]["when"], sorted(&WHEN_KEYS));

@@ -473,6 +473,8 @@ function Engine.SetGuide(id)
 	return true
 end
 function Engine.GetStepIndex() return current end
+function Engine.IsStepSkipped(i) return uistub.skipped[i] == true end
+function Engine.IsReplayingStep(i) return uistub.replayingStep == i and i ~= nil end
 function Engine.GetStepCount() return guide and #guide.steps or 0 end
 function Engine.GetStepView(i)
 	if not guide or not guide.steps[i] then return nil end
@@ -505,7 +507,10 @@ function Engine.Next() record("Next"); if guide and current then move(current < 
 function Engine.Skip()
 	record("Skip")
 	local s = current
-	if s then uistub.skipped[s] = true end
+	if s then
+		uistub.skipped[s] = true
+		uistub.stepUndo = uistub.stepUndo or { guide.id, s }
+	end
 	Engine.Next()
 	if s then Polestar.Fire("PLAYER_SKIPPED_STEP", guide.id, s) end
 	return s
@@ -514,9 +519,19 @@ function Engine.Unskip(i)
 	record("Unskip", i)
 	if not uistub.skipped[i] then return false end
 	uistub.skipped[i] = nil
+	if uistub.stepUndo and uistub.stepUndo[2] == i then uistub.stepUndo = nil end
 	move(i)
 	return true
 end
+function Engine.GetSkipUndo()
+	local undo = uistub.stepUndo
+	if undo and guide and undo[1] == guide.id then return undo[1], undo[2], guide.steps[undo[2]].title end
+end
+function Engine.UndoSkip()
+	local _, i = Engine.GetSkipUndo()
+	if i then return Engine.Unskip(i) end
+end
+function Engine.DismissSkipUndo() uistub.stepUndo = nil end
 -- uistub.live: the live step when a test looks at another one (default: the step shown).
 function Engine.GetLiveStep() return uistub.live or current end
 -- uistub.trainStop: { steps, title } or { false }, the guide's next class

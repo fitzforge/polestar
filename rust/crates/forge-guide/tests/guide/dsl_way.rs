@@ -4,7 +4,7 @@
 
 use crate::common;
 use common::*;
-use forge_guide::format::{format_for, needs, FORMAT, SPEC_FORMAT, WAY_FORMAT};
+use forge_guide::format::{format_for, needs, FORMAT, ROUTE_LOOP_FORMAT, SPEC_FORMAT, WAY_FORMAT};
 use forge_guide::js::{parse_json, V};
 use forge_guide::when::parse_when;
 use serde_json::{json, Value};
@@ -72,4 +72,13 @@ fn a_guide_with_a_way_goal_or_predicate_is_written_in_format_13_read_by_polestar
 	assert_eq!(format_for(&guides(json!({ "steps": [{ "goals": [{ "t": "way", "way": "meat" }] }] }))), 13);
 	assert_eq!(format_for(&guides(json!({ "steps": [{ "when": [way], "goals": [{ "t": "accept", "quest": 1 }] }] }))), 13);
 	assert_eq!(format_for(&guides(json!({ "steps": [{ "skipto": [{ "to": "end", "when": way }], "goals": [{ "t": "accept", "quest": 1 }] }] }))), 13);
+}
+
+#[test]
+fn a_labeled_loop_and_a_way_can_share_a_format_14_guide() {
+	let r = compile(&with_choice(&["step Ridge", "  label ridge", "  goto 33.6,28", "step Camp", "  when way meat", "  goto 30.4,29.7", "  loop ridge keep"]));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	assert_eq!((format_for(&r.guides), ROUTE_LOOP_FORMAT, needs(ROUTE_LOOP_FORMAT)), (14, 14, None));
+	assert_eq!(r.steps()[2]["loop"], json!({ "to": "ridge", "mode": "keep" }));
+	assert_eq!(r.steps()[2]["when"], json!([{ "k": "way", "way": "meat" }]));
 }

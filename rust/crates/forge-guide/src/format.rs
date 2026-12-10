@@ -53,6 +53,7 @@ pub const SPEC_FORMAT: u32 = 12;
 /// picks). An older Polestar refuses the pack as too new instead of refusing each guide with "unknown verb" or "bad
 /// when".
 pub const WAY_FORMAT: u32 = 13;
+pub const ROUTE_LOOP_FORMAT: u32 = 14;
 
 /// NEEDS[format]: the first Polestar version that reads it (`undefined` -> None).
 pub fn needs(format: u32) -> Option<&'static str> {
@@ -190,7 +191,8 @@ fn has_keys(v: &V) -> bool {
 	v.truthy() && !v.keys().is_empty()
 }
 
-/// The format a pack's compiled guides need: format 13 (WAY_FORMAT) when a guide uses a `way` goal or predicate,
+/// The format a pack's compiled guides need: format 14 for a labeled loop, or
+/// format 13 (WAY_FORMAT) when a guide uses a `way` goal or predicate,
 /// format 12 (GOTO_NEAREST_FORMAT, SPEC_FORMAT) when a guide uses a
 /// `goto … nearest` goal or a `spec` goal or predicate,
 /// format 11 (EITHER_FORMAT, UPTO_FORMAT, BUFF_REP_FORMAT,
@@ -205,6 +207,9 @@ fn has_keys(v: &V) -> bool {
 /// option has `when` (`nextWhen`), else FORMAT. A pack with baked legs is
 /// LEGS_FORMAT (project.rs build_pack_files).
 pub fn format_for(guides: &[V]) -> u32 {
+	if guides.iter().any(|g| g.get("steps").items().iter().any(|s| s.get("loop").truthy())) {
+		return ROUTE_LOOP_FORMAT;
+	}
 	if guides.iter().any(uses_way) {
 		return WAY_FORMAT;
 	}

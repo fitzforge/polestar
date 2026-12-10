@@ -640,7 +640,15 @@ pub fn parse_guide(text: &str, file: &str, diag: &mut Diagnostics) -> V {
 				"image" => parse_image(&step, toks, ln, &mut cx),
 				"loop" => {
 					// Farming loops (`loop <zone> …`) gave way to gathering areas and fishing waters in 0.4.4.
-					if toks.len() > 1 {
+					if toks.len() == 3 && !toks[1].quoted && !toks[2].quoted && is_label(&toks[1].text) {
+						if step.get("routeLoop").truthy() {
+							cx.err(ln, "duplicate labeled `loop` in step", None);
+						} else if matches!(toks[2].text.as_str(), "reset" | "keep") {
+							step.set("routeLoop", obj! { "to" => toks[1].text.as_str(), "mode" => toks[2].text.as_str(), "line" => ln });
+						} else {
+							cx.err(ln, "`loop` needs an earlier label and reset or keep: loop <label> reset|keep", None);
+						}
+					} else if toks.len() > 1 {
 						cx.err(
 							ln,
 							"`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> \"<name>\" …`)",

@@ -1,0 +1,297 @@
+{
+	"format": 3,
+	"license": "All rights reserved",
+	"guide": {
+		"id": "ashenvale-mining-test/ashenvale-mining",
+		"title": "Ashenvale Mining",
+		"minLevel": 1,
+		"maxLevel": 60,
+		"category": "Professions",
+		"zone": 1440,
+		"author": "Local",
+		"version": 8,
+		"steps": [
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 33.6,
+						"y": 28,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 33.6,
+						"y": 28
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 30.4,
+						"y": 29.7,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 30.4,
+						"y": 29.7
+					}
+				]
+			},
+			{
+				"title": "Copper Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Copper Ore",
+						"map": 1440,
+						"x": 29.9,
+						"y": 32.8,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 29.9,
+						"y": 32.8
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 28.6,
+						"y": 34.7,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 28.6,
+						"y": 34.7
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 26.7,
+						"y": 30.6,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 26.7,
+						"y": 30.6
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 20.9,
+						"y": 29.8,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 20.9,
+						"y": 29.8
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 22.9,
+						"y": 27.7,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 22.9,
+						"y": 27.7
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 25.3,
+						"y": 22,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 25.3,
+						"y": 22
+					}
+				]
+			},
+			{
+				"title": "Copper Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Copper Ore",
+						"map": 1440,
+						"x": 25.3,
+						"y": 18.8,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 25.3,
+						"y": 18.8
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 26,
+						"y": 18,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 26,
+						"y": 18
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 26,
+						"y": 14.1,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 26,
+						"y": 14.1
+					}
+				]
+			},
+			{
+				"title": "Copper Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Copper Ore",
+						"map": 1440,
+						"x": 27.5,
+						"y": 16.7,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 27.5,
+						"y": 16.7
+					}
+				]
+			},
+			{
+				"title": "Tin Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Tin Ore",
+						"map": 1440,
+						"x": 30.2,
+						"y": 19.8,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 30.2,
+						"y": 19.8
+					}
+				]
+			},
+			{
+				"title": "Copper Ore",
+				"goals": [
+					{
+						"t": "goto",
+						"text": "Copper Ore",
+						"map": 1440,
+						"x": 32.8,
+						"y": 25.8,
+						"r": 15
+					},
+					{
+						"t": "note",
+						"text": "Mine the vein if it is up.",
+						"map": 1440,
+						"x": 32.8,
+						"y": 25.8
+					}
+				]
+			}
+		],
+		"loop": true
+	}
+}

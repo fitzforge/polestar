@@ -191,6 +191,8 @@ mod engine_repeatable;
 mod engine_reset;
 #[path = "engine-review.rs"]
 mod engine_review;
+#[path = "engine-route-loops.rs"]
+mod engine_route_loops;
 #[path = "engine-routes.rs"]
 mod engine_routes;
 #[path = "engine-sections.rs"]

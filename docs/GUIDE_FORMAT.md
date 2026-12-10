@@ -132,10 +132,11 @@ Step directives:
 | `when <predicate>` | The step applies only while the predicate holds when the route reaches it; several `when` lines must all hold. See "Conditions checked during play". |
 | `along [until <label>]` | The route never stops at the step: its goals are done along the way, listed under the steps after it. See "Along the way". |
 | `background` | On an `along until` step: its goals are zone-wide, slow collections worked over the whole stay, each with a finish step before its hand-in. See "Background goals". |
-| `label <name>` | Names the step, for an `along until` or `skipto` before it, or a `when done` anywhere in the guide. |
+| `label <name>` | Names the step, for an `along until` or `skipto` before it, a `loop` after it, or a `when done` anywhere in the guide. |
 | `skipto <label> when <predicate>` | When the route reaches the step and the predicate holds, it skips this step and the ones after it up to the labelled step; several lines may follow one another, and the first that holds decides. See "Jumps". |
 | `tip <text>` | Player-facing step note (compiled to `step.note`): the why, never the only place an action lives. Every action (use or right-click an item, click or open an object, wear something, talk to someone, an emote) is a goal row of the step (`use`, `interact`, `equip`, `talk`, `task`); in Polestar's own guides `forge guide lint` errs on a tip that orders one no goal row of the step does. A real false positive (a potion between waves, the spellbook to open) takes `# tip-ok: <why>` on the line right above the tip. |
 | `image <path> [<w>x<h>]` | A picture shown in the guide window under the step's tip, while the tip is open, scaled to the window's width (at most 160 high): a screenshot of a spot that is hard to find, such as a cave mouth. `<path>` is the file's place in the pack folder, `/` between folders (`media/fargodeep-mine.tga`), a `.tga` or `.blp` file; without the extension the `.tga`, else the `.blp`. The file ships in the pack's addon folder at that path. `<w>x<h>` is the size it is drawn at (only the ratio counts: `512x256` is twice as wide as high); without it the compiler reads the file's own. One per step; a step with no `tip` reads "Picture of this spot" above it. See "Pictures" in the Cookbook. |
+| `loop <earlier-label> reset\|keep` | Repeats the range from the labeled step through this step. See "Repeating a section". |
 | `loop` | The step's `goto` points, in order, are the places to search for its kill, collect, interact, skill and `use … quest Q.O` goals (or, with none of those, for the NPC of its accept, turnin and talk goals) instead of a path to walk: see "Spawn areas", Loop. |
 | `keep <kind> <reason>` | A leveling guide's step of places only stays a step of its own instead of a hidden via, for the reason given: `door`, `instance`, `boarding`, `phasing` or `safety`. See "Steps of places only". |
 | `area <zone> "<name>" [near] lvl <n> count <n> lap <s> gain\|yield <n> [levels <a>-<b>] [items <id,…>] [only <conditions>] [live] [starter] [respawn <s>] [skill <rank>] [nodes "<kind>,…"] [beasts <npc>:<n>,…] [stands <x,y> …] at <x,y> <x,y> <x,y> …` | One of several gathering areas (Mining, Herbalism, Skinning, Fishing) the step's `skill` or `collect` goal picks from: see "Spawn areas", Gathering areas. |
@@ -987,6 +988,47 @@ for it and the Shopping list never lists it), and an `auction` with no
 binds when picked up is an error. A pack with `auction` or `gather` is written
 in pack format 10 (Polestar 0.4.0).
 
+## Repeating a section
+
+Put `label <name>` on the opening step and `loop <name> reset` or
+`loop <name> keep` on a later step. The loop includes both steps.
+A guide can have several disjoint loops.
+
+```
+step Upper ridge
+  label ridge
+  goto 33.6,28.0 "Tin Ore"
+
+step Lower ridge
+  goto 30.4,29.7 "Tin Ore"
+  loop ridge reset
+```
+
+- `reset` clears Polestar's checkmarks and skips in the range before each
+  new pass. A `wait` starts its full countdown when its preceding goals
+  are done again. Whole-guide loops also restart their waits each lap.
+- `keep` preserves those marks and still leads the player through the range
+  again. A skipped stop can be revisited while its saved skip stays visible.
+  Completed waits stay complete.
+
+In either mode, Skip saves the mark and advances the current lap. The first
+skip's banner offers Undo for 20 seconds, even after starting another lap or
+choosing Continue route. Undo returns to the skipped stop and rolls the
+guide's marks back to before the skip. Unskipping from the step list reopens
+that stop and keeps unrelated progress.
+
+A lap ends once the applicable work in its range is settled, including
+player check-offs and skips. Each replay can revisit a completed objective
+at its destination. The game still owns quest, skill, and other character
+progress. A step with no destination or open work advances, and an empty
+lap resumes the guide. A forward `skipto` that passes the loop endpoint
+resumes the guide at its target.
+
+Choose **Continue route** from the guide window's menu to immediately leave a
+loop and resume at the next applicable step. Exits and replay position
+persist per character. **Reset Progress** makes exited loops available
+again. The instruction is available in compiled packs and exported imports.
+
 ## Jumps
 
 `skipto <label> when <predicate>` lets a guide skip a block of steps that
@@ -1536,7 +1578,9 @@ Polestar compares IDs, or names the game gives in the same language:
   none. In the game a `hearth` or `fly` is done when the zone or subzone text
   is that area's name in the client's language (`C_Map.GetAreaInfo`), a
   `goto` also when the player goes indoors in that subzone (a cave or mine,
-  never a zone), and the guide window shows that name.
+  never a zone), and the guide window shows that name. A point `goto` with
+  a height uses its point arrival on the correct floor, with map distance
+  as the fallback when the client gives no usable height.
 - `node`: on `getfp`, the taxi node of its flight master (`npc`), else of the
   one flight point (`travel.json`) of that name or town serving every faction
   the goal applies to (Booty Bay has one per faction, so a goal for both gets

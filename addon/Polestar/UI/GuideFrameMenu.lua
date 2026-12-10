@@ -121,6 +121,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
 		end
 		group()
+		if E and E.CanContinueRoute and E.CanContinueRoute() then
+			add({ text = L["Continue route"], icon = "skip", onClick = function() E.ContinueRoute() end })
+		end
 		-- No step on screen (a finished guide): nothing to skip, as with the navigator's Skip.
 		if not inHeader("Skip") then
 			add({ text = L["Skip this step"], icon = "skip", disabled = not (hasGuide and E.GetStepIndex and E.GetStepIndex()), onClick = function() GF.SkipStep() end })

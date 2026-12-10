@@ -43,7 +43,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	---------------------------------------------------------------------------
 
 	local SKIPPED_SECONDS = 20 -- how long the "Skipped …" notices stay
-	local notices = { closedTab = nil, questSkip = nil, groupSkip = nil, stepSkip = nil, skipped = nil, away = nil, outlevel = nil, train = nil, riding = nil, classQuest = nil, taxiMap = nil }
+	local notices = { closedTab = nil, questSkip = nil, groupSkip = nil, skipped = nil, away = nil, outlevel = nil, train = nil, riding = nil, classQuest = nil, taxiMap = nil }
 	GF.notices = notices
 
 	-- The step on screen when it is not the live step: { guideId, index, live,
@@ -60,6 +60,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local index, live = E.GetStepIndex(), E.GetLiveStep()
 		if not index or index ~= view.index or index == live then return nil end
 		local skipped = view.skipped and not view.why
+		if E.IsStepSkipped then skipped = E.IsStepSkipped(index) and not view.why end
 		if not skipped and not live then return nil end
 		local a = { guideId = g.id, index = index, live = live, skipped = skipped and true or false, passed = skipped and view.passedHeld and view.passed or nil }
 		if notices.away == g.id .. ":" .. index then return nil end
@@ -148,6 +149,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- A group quest just skipped at its banner, while that answer stands.
 		local gs = notices.groupSkip
 		if gs and ns.CharState().groupQuests[gs.quest] == "skip" then return "groupSkip", gs end
+		if E and E.GetSkipUndo then
+			local id, step, title, number = E.GetSkipUndo()
+			if id then
+				return "stepSkip", { step = number or step, title = title }
+			end
+		end
 		-- "Continue automatically" moved on from a finished leveling guide.
 		local c = notices.continued
 		if c and g ~= nil and g.id == c.to then return "continued", c end
@@ -163,10 +170,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- None of the dungeon notices while dungeons in the route are held back (ns.dungeonRoute).
 		local dq = ns.dungeonRoute and E and E.DungeonQuestion and E.DungeonQuestion()
 		if dq then return "dungeon", dq end
-		-- Its step still the one skipped: Free mode's next plan may put another quest at that number.
-		local k = notices.stepSkip
-		local kstep = k and g ~= nil and g.id == k.guideId and g.steps and g.steps[k.step]
-		if kstep and kstep.title == k.title and (not view or view.index ~= k.step) then return "stepSkip", k end
 		local s = notices.skipped
 		if s and g ~= nil and g.id == s.guideId and E.GetStepIndex() == s.to then return "skipped", s end
 		local a = E and awayNotice(E, g)
@@ -314,23 +317,11 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- The notices the session raises, the live window's (a copy shows none).
 	if GF.live then
-		-- PLAYER_SKIPPED_STEP(guideId, step): from the window or /polestar skip, the
-		-- banner offers the undo for SKIPPED_SECONDS.
-		ns.On("PLAYER_SKIPPED_STEP", function(guideId, step)
-			if not F or type(step) ~= "number" then return end
-			local G = ns.Guides
-			local g = G and G.Get and G.Get(guideId)
-			local st = g and g.steps and g.steps[step]
-			local notice = { guideId = guideId, step = step, title = st and st.title }
-			notices.stepSkip = notice
-			if ns.IsLoggedIn() then GF.Layout() end
-			ns.After(SKIPPED_SECONDS, function()
-				if notices.stepSkip == notice then
-					notices.stepSkip = nil
-					if F and ns.IsLoggedIn() then GF.Layout() end
-				end
-			end)
-		end)
+		local function refreshStepUndo()
+			if F and ns.IsLoggedIn() then GF.Layout() end
+		end
+		ns.On("PLAYER_SKIPPED_STEP", refreshStepUndo)
+		ns.On("STEP_UNDO_CHANGED", refreshStepUndo)
 
 		-- PLAYER_SKIPPED_QUEST(questID, title, ownUndo): a quest skipped from its line's
 		-- menu; the card has moved on, so the banner offers the undo for
@@ -587,7 +578,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			banner.Close:Hide()
 		elseif kind == "stepSkip" then
 			banner.Icon:SetTexture(Theme.Media("skip"))
-			local what = string.format(L["Step %d"], UI.StepNo(n.step))
+			local what = string.format(L["Step %d"], n.step)
 			if n.title and n.title ~= "" then what = what .. "  \194\183  " .. n.title end
 			banner.Text:SetText(string.format(L["Skipped %s"], what))
 			placeLink(banner.Jump, L["Undo"], 0, -4)
@@ -838,8 +829,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif kind == "dungeonRun" then
 			if E and E.SkipDungeon then E.SkipDungeon(n.map) end
 		elseif kind == "stepSkip" then
-			notices.stepSkip = nil
-			if E and E.Unskip then E.Unskip(n.step) end
+			E.UndoSkip()
 		elseif kind == "away" then
 			if n.skipped then
 				if E and E.Unskip then E.Unskip(n.index) end
@@ -962,6 +952,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Wear.Dismiss()
 		elseif kind == "update" then
 			UI.UpdateCard.DismissBanner()
+		elseif kind == "stepSkip" then
+			Engine().DismissSkipUndo()
 		elseif kind then
 			notices[kind] = nil
 		end

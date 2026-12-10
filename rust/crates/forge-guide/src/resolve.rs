@@ -2303,6 +2303,10 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 		set_if(&step, "label", s.get("label"));
 		set_if(&step, "along", s.get("along"));
 		set_if(&step, "section", s.get("section"));
+		let loop_spec = s.get("routeLoop");
+		if loop_spec.truthy() {
+			step.set("loop", obj! { "to" => loop_spec.get("to"), "mode" => loop_spec.get("mode") });
+		}
 		if s.get("skipto").truthy() {
 			let mut list = Vec::new();
 			for k in s.get("skipto").items() {
@@ -2461,12 +2465,12 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 		guide.set("group", true);
 	}
 	crate::heights::goto_heights(r.data, &gsteps.items());
-	check_labels(&steps, r);
+	let loop_steps = check_labels(&steps, r);
 	check_ways(&steps, r);
 	check_along_goals(&gsteps.items(), r);
 	check_background(&steps, &gsteps.items(), r);
 	check_materials(&gsteps.items(), r);
-	mark_vias(&guide, &steps, r);
+	mark_vias(&guide, &steps, &loop_steps, r);
 	guide
 }
 
@@ -2488,12 +2492,12 @@ fn places_only(step: &V) -> bool {
 	}
 	any
 }
-fn mark_vias(guide: &V, ast_steps: &[V], r: &mut R) {
+fn mark_vias(guide: &V, ast_steps: &[V], loop_steps: &[bool], r: &mut R) {
 	let leveling = guide.get("category").as_str() == Some("Leveling");
 	let steps = guide.get("steps").items();
 	let travel: Vec<bool> = steps.iter().map(|step| leveling && step.get("along").is_undef() && places_only(step)).collect();
 	// The last step a via could lead to: one with work, a kept one (not an along step).
-	let last_real = steps.iter().enumerate().filter(|(i, step)| step.get("along").is_undef() && !(travel[*i] && !ast_steps[*i].get("keep").truthy())).map(|(i, _)| i).next_back();
+	let last_real = steps.iter().enumerate().filter(|(i, step)| step.get("along").is_undef() && !(travel[*i] && !ast_steps[*i].get("keep").truthy() && !loop_steps[*i])).map(|(i, _)| i).next_back();
 	for (i, step) in steps.iter().enumerate() {
 		let keep = ast_steps[i].get("keep");
 		if keep.truthy() && !travel[i] {
@@ -2505,14 +2509,14 @@ fn mark_vias(guide: &V, ast_steps: &[V], r: &mut R) {
 			r.warn(&keep.get("line"), msg, None);
 		} else if keep.truthy() {
 			step.set("keep", keep.get("kind"));
-		} else if travel[i] && last_real.is_some_and(|l| i < l) {
+		} else if travel[i] && !loop_steps[i] && last_real.is_some_and(|l| i < l) {
 			step.set("via", true);
 		}
 	}
 }
 
 /// Step labels are guide-wide: each names one step; `along until`/`skipto` name a later step, `done` any.
-fn check_labels(steps: &[V], r: &mut R) {
+fn check_labels(steps: &[V], r: &mut R) -> Vec<bool> {
 	let mut labels: FxHashMap<String, (usize, V)> = FxHashMap::default();
 	for (i, s) in steps.iter().enumerate() {
 		if !s.get("label").truthy() {
@@ -2537,7 +2541,24 @@ fn check_labels(steps: &[V], r: &mut R) {
 			_ => {}
 		}
 	}
+	let mut loop_steps = vec![false; steps.len()];
+	let mut last_loop = None;
 	for (i, s) in steps.iter().enumerate() {
+		let loop_spec = s.get("routeLoop");
+		if loop_spec.truthy() {
+			let to = loop_spec.get("to").to_js_string();
+			match labels.get(&to) {
+				Some((start, _)) if *start < i => {
+					if last_loop.is_some_and(|end| *start <= end) {
+						r.err(&loop_spec.get("line"), "labeled loops cannot overlap", None);
+					} else {
+						loop_steps[*start..=i].fill(true);
+						last_loop = Some(i);
+					}
+				}
+				_ => r.err(&loop_spec.get("line"), "`loop` must name an earlier step in this guide", None),
+			}
+		}
 		let skipto = s.get("skipto").items();
 		for k in &skipto {
 			let to = k.get("to").to_js_string();
@@ -2557,6 +2578,7 @@ fn check_labels(steps: &[V], r: &mut R) {
 			}
 		}
 	}
+	loop_steps
 }
 
 /// A guide's `way` goals are its one choice (docs/GUIDE_FORMAT.md, "Ways"): all in one step, each key once, each

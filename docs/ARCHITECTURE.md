@@ -161,7 +161,8 @@ Messages:
 | `NAMES_LOADED` | — | Names, when the names pack loads after a refusal in combat (the quest tracker reads its names again) |
 | `NAME_LEARNED` | kind ("npc" \| "object"), id | Names, when a name learned in play is new or changed (the Codex, Dungeons and ItemDB caches drop their copy) |
 | `STEP_SKIPPED` | fromStep, toStep or nil, `{ { quest, title, reason, text }, ... }` | Engine, active tab, just before `STEP_CHANGED` (or `STEP_UPDATED`): the live step, or the step the player looks at as it follows forward, moved past a step whose open quest goals became unavailable (reasons as in "Unavailable quests"); while the player looks at another step the notice waits and fires once they are back on the live step, toStep being it |
-| `PLAYER_SKIPPED_STEP` | guideId, stepIndex | Engine, after `Skip()` (the window, the menu, `/polestar skip`): the guide window offers the undo |
+| `PLAYER_SKIPPED_STEP` | guideId, stepIndex | Engine, after a successful `Skip()` or `SkipUpTo()`. The guide window reads the pending Undo offer. |
+| `STEP_UNDO_CHANGED` | — | Engine, when a step-skip Undo is used, expires, or is cleared by reopening the step or resetting progress |
 | `PLAYER_CHOSE_STEP` | guideId, stepIndex | Engine, after `Goto(i)` (a click on a step in the list) leaves the view on another step than the live one: Free mode pins that step's quest |
 | `PLAYER_SKIPPED_QUEST` | questID, title or nil, ownUndo or nil | Engine, after `SkipQuest(questID)` (a quest's line, right-clicked): the guide window offers the undo; not with `ownUndo` (`SkipQuest(questID, true, true)`: the hand-in trip's "Left out: …" carries it) |
 | `PLAYER_UNSKIPPED_QUEST` | questID | Engine, after `SkipQuest(questID, false)` (a quest's line, the banner's Undo, the step list's Unskip it): the open step list redraws |
@@ -1971,14 +1972,21 @@ Polestar.Engine.SetGuide(id)                -- persists CharState().guide, recom
 Polestar.Engine.ReplaceSteps(id, steps) -> true | false, reason   -- Polestar.API.ReplaceSteps: the guide takes `steps` in place, in its tab; done steps before the live step that the list leaves out stay in front (Own.stepsKept); ticks, skips, `when` outcomes and the view go with their steps by step key (Own.remap with the old steps' goals); the live step is found again, not placed afresh; GUIDE_CHANGED once while its tab is active
 Polestar.Engine.GetStepIndex() -> i | nil
 Polestar.Engine.GetStepCount() -> n
+Polestar.Engine.IsStepSkipped(i) -> bool  -- the saved skip of step i in the loaded guide, also used by GetStepView
 Polestar.Engine.GetStepView(i, shared?) -> view | nil   -- built afresh; shared = true for a reader that never writes into the view: one view per step for every such reader of the same moment (the same frame and ns.Moment(): no timer, script, game event or message since, no Engine.RequestUpdate; the same evaluation and guide). QoL.CurrentStep, the map layers, the quest log's room, Gossip, Up next, the hand-off and party share it; the guide window, which keeps its view, does not. Every view of one such moment, shared or not, works each quest's prerequisite chain out once (Own.momentComing, #2827: a reader of every step, the step list or the route plan, followed each chain again from every step); the Engine's own evaluations and tries ask afresh
 Polestar.Engine.GetSection(i) -> { index, title, skill, skillLine, from, to, rank, state } | nil   -- the skill range step i of a profession guide is under (GUIDE_FORMAT.md, "Sections"): title "First Aid 1-40" (the client's profession name), state "done" (the player's skill reached `to`), "current" (the first range it has not) or "ahead"; the view's `section`. The steps of a done range are done unless one trains a rank the player lacks, and a range's counted collect/buy goals ask for their count less what its `craft … until` goals would have used from `from` to the skill (Own.needOf)
-Polestar.Engine.Next() / Prev() / Goto(i)    -- look at another step; changes nothing (Goto un-skips its target)
-Polestar.Engine.Skip() -> stepIndex         -- skip the step shown, saved; fires PLAYER_SKIPPED_STEP
+Polestar.Engine.Next() / Prev() / Goto(i)    -- look at another step. Goto also reopens a saved skip at its target.
+Polestar.Engine.Skip() -> stepIndex | nil   -- save a skip for the step shown and fire PLAYER_SKIPPED_STEP after evaluation
 Polestar.Engine.SkipWarning() -> { level, you } | nil   -- the step shown grinds to a level and skipping it leaves the player more than a level under the quests after it (#4948): the window asks before it skips
-Polestar.Engine.Unskip(i) -> bool           -- undo a skip
-Polestar.Engine.SkipUpTo(i) -> n             -- party sync accepted: skip the open steps from the live one up to i (ticks, skips kept); one undo of the first takes all back
+Polestar.Engine.Unskip(i) -> bool           -- reopen a saved skip and restore its recorded consequences
+Polestar.Engine.SkipUpTo(i, keep?) -> n     -- skip open work from the live step up to but excluding i, honoring keep(step). Count each skipped step once and record a batch Undo if no offer is pending.
+Polestar.Engine.GetSkipUndo() -> guideId, stepIndex, title, stepNumber | nil  -- first outstanding step or batch skip, visible in its guide or automatic successor
+Polestar.Engine.UndoSkip() -> bool          -- restore guide progress from before the banner's skip
+Polestar.Engine.DismissSkipUndo() -> bool   -- dismiss the active Undo offer
 Polestar.Engine.GetLiveStep() -> i | nil    -- the first open step, whatever step is shown
+Polestar.Engine.IsReplayingStep(i) -> bool  -- i is the cursor of the active labeled-loop replay
+Polestar.Engine.CanContinueRoute() -> bool  -- the live step is inside a labeled loop that can be left, including its first pass
+Polestar.Engine.ContinueRoute() -> bool     -- leave that loop immediately and evaluate the rest of the guide
 Polestar.Engine.LevelTarget(level?) -> N, stepIndex, frac | nil   -- the first `level N` goal from the step shown for this character (step `only`/`when`, goal `only`; skips left out) with N above `level` (default: the character's), or a point inside that level (`frac`) not reached yet; QoL's XP bar mark
 Polestar.Engine.KeptItems() -> { [itemID] = stepIndex }   -- items the active guide still needs in the bags (see "Items kept for later"); built once per evaluation, read only
 Polestar.Engine.StartGate(id) -> gate | nil -- a Class guide this character cannot start yet: { level } or { pre, preTitle }, with giver, map (see "Not yet available")
@@ -4114,17 +4122,18 @@ A pack update that changes a guide's shape matches the old and new steps by
 `stepKeys` (longest common run of equal step hashes) and moves ticks, skips
 and the saved view with them; saves from before step keys existed lose them.
 
-Navigation: `Next`, `Prev` and `Goto` only change the step on screen (the
-pin); `Skip` is the only way to skip a step (saved, undone by `Unskip`;
-`Goto` to a skipped step un-skips it). A skip moves the live step past more
-steps than the one skipped, and the route stores what it finds there (their
-`when` outcomes, `skipto` jumps); the skip records those, and the feeder
-quests it left out (`feedSkips`), in `CharState().skipStored[guideId][step]`,
-and its undo (`Unskip`, `Goto`) takes them back with it, so a step passed at
-level 19 for `when level>=20` comes back at 20 once the skip is undone
-(`Own.skipStore`, `Own.skipRestore`; a step the player keeps meanwhile,
-`Own.keep`, stays). A step the route passed because its `when` failed is
-saved as skipped too, with the route's mark beside it
+`Next`, `Prev` and `Goto` change the step on screen (the pin).
+`Unskip` or `Goto` to a saved skip reopens it and can move an active replay
+cursor back to the step. A skip on the ordinary route or a party-sync batch
+can also record new `when` outcomes, `skipto` jumps, and feeder quests left
+out (`feedSkips`) in `CharState().skipStored[guideId][step]`. `Unskip` and
+`Goto` take back the consequences still attached to the reopened skip
+(`Own.skipStore`, `Own.skipRestore`). For example, a step passed at level 19
+for `when level>=20` comes back at 20 once the skip is undone. Reopening,
+independently skipping, or resetting a step detaches it from earlier skip
+records. The same applies when the player keeps a step (`Own.keep`). A step
+the route passed because its `when` failed is saved as skipped too, with the
+route's mark beside it
 (`CharState().whenPassed[guideId][step]`, set by `Own.latchWhen` and
 `Own.settlePending`, dropped by the player's skips and unskips; #4158): the
 step list says "Not for you" and why, with no Unskip (one whose condition
@@ -4137,6 +4146,31 @@ step up to it, ahead of it to the next open step, latching the step's
 transient goals). `Prev` and `Next` walk the same applicable steps, done,
 skipped or open. NPC interactions count for the live step too while another
 step is shown.
+
+The first skip or party-sync batch opens a 20-second Undo offer. Later skips
+leave its rollback point in place while the offer is pending. Undo restores
+the source guide's saved progress and live route position from before the
+recorded skip or batch, then evaluates the route against current game progress.
+The window shows the skipped step recorded by the offer if it still applies
+and can be shown. For a batch, this can differ from the step the player was
+browsing before accepting sync. The record lives in the session and survives
+lap rollover, Continue route and automatic handoff. At a handoff Undo returns
+to the source guide and keeps the successor's progress. Direct unskip
+preserves unrelated progress.
+
+Labeled loops keep their active label, mode, replay cursor, visit state,
+current-lap skips and exited labels per character and guide in
+`CharState().routeLoopRuns`. `Skip()` at the replay cursor saves the step's
+skip, marks it skipped for the current lap, and advances the cursor directly.
+Reset clears the range's saved check-offs, skips, and wait countdowns on
+rollover. Keep retains those marks and waits and can revisit completed or
+previously skipped destinations on later laps. If a replay lap finds no work
+or destination, the guide continues past the loop. Legacy whole-guide loops
+clear their marks and countdowns on rollover.
+Ordinary arrivals and replay visits share the eligibility rules for a goto,
+including alternate candidates and qualifying indoor entrances. A point
+with a height and a named area uses the point's arrival check. Measured
+vertical movement between floors can release a lap's stationary guard.
 
 Reset guide progress (`Engine.ResetProgress`) clears the guide's check-offs,
 skips, kept `when` steps, skip records, update passes and recorded end, then
@@ -8212,12 +8246,16 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   member runs another release or pack version), for the request and for the
   party line, and the prompt says your copy differs; one you are on already answers
   "=" with no prompt. Accept (`Party.AcceptSync`) opens the guide
-  (`Engine.OpenTab`) and calls `Engine.SkipUpTo(step)`: every open,
-  applicable, unskipped step from the live step up to it skipped, ticks and
-  earlier skips untouched, stored with the first one's skip so the window's
-  undo (`PLAYER_SKIPPED_STEP`) takes the whole sync back; nothing moves
-  back when you are past their step. Decline answers "n" and changes
-  nothing.
+  (`Engine.OpenTab`) and calls `Engine.SkipUpTo(step, keep)`. The callback
+  protects steps hidden from the sender, such as your class's own steps.
+  Sync skips open work from your live step up to the sender's step, excluding
+  the target. During replay, a stop with an earlier saved skip can still have
+  open work in the current lap. When the target is beyond a labeled loop, sync
+  leaves the loop once the current lap is settled and keeps the sync skips.
+  Protected work can hold the route inside the loop. When the batch opens the
+  Undo offer, Undo rolls back the whole batch. An earlier pending offer keeps
+  its rollback point. Sync leaves your live step alone when you are already
+  past their step. Decline answers "n" and changes nothing.
 - The wait (`party.waitForGroup`): the members the group waits for are
   those in your zone (`Compat.GetUnitZone`; unknown counts as here) and
   those offline under 2 minutes (kept apart from `Members`). The Engine asks

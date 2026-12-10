@@ -86,6 +86,51 @@ test('importString refuses Polestar\'s own guides and guides over the step cap',
 	assert.ok(back.frames && back.frames['1429'], 'the Era frame of the map its goals use');
 });
 
+test('exports labeled loops at format 14 and diagnoses invalid ranges', () => {
+	const source = `guide yendi/ridge
+title Ridge
+faction Alliance
+levels 1-6
+zone Elwynn Forest
+
+step First
+  label first
+  goto 33.6,28 "Tin Ore"
+
+step Second
+  label second
+  goto 30.4,29.7 "Tin Ore"
+  loop first reset
+
+step Third
+  goto 29.9,32.8 "Copper Ore"
+
+step Camp
+  accept 783
+`;
+	const build = (text) => compile({ 'ridge.guide': text }, fixtureData(), { pack: 'yendi' });
+	const compiled = build(source);
+	assert.deepEqual(compiled.errors, []);
+	const options = { manifest: { id: 'yendi', license: 'MIT' } };
+	const { text } = importString(compiled.guides[0], options);
+	const out = decodeImport(text);
+	assert.equal(out.format, 14);
+	const withWays = build(source.replace('step Camp', 'step Choose a route\n  way ridge "Ridge" either\n  way camp "Camp" either\n\nstep Camp\n  when way camp'));
+	assert.deepEqual(withWays.errors, [], withWays.text);
+	assert.equal(decodeImport(importString(withWays.guides[0], options).text).format, 14);
+	assert.equal(out.guide.steps[0].via, undefined);
+	assert.deepEqual(out.guide.steps[1].loop, { to: 'first', mode: 'reset' });
+	for (const [bad, why] of [
+		[source.replace('loop first reset', 'loop second reset'), /earlier step/],
+		[source.replace('loop first reset', 'loop missing reset'), /earlier step/],
+		[source.replace('loop first reset', 'loop first maybe'), /reset or keep/],
+		[source.replace('loop first reset', 'loop first reset\n  loop first keep'), /duplicate/],
+		[source.replace('step Camp', '  loop second keep\n\nstep Camp'), /overlap/],
+	]) {
+		assert.match(JSON.stringify(build(bad).errors), why);
+	}
+});
+
 // A pack in a temp folder, checked against the fixture data with an empty
 // context (our guides are not needed to export one of the pack's).
 function pack(files) {

@@ -449,11 +449,14 @@ local function chainNeeds(g, level)
 	return set
 end
 
+function Own.looping(g)
+	return g.pack == "imported" and g.loop == true
+end
+
 -- Whether every step of guide g is to be done, grey quests and quests behind
--- the player's progress included: any guide but a leveling one (an item, a
--- mount, a reputation, a profession, a class quest).
+-- the player's progress included: a looping guide or any non-leveling guide.
 function Own.everyStep(g)
-	return g ~= nil and not (g.category == nil or g.category == "Leveling")
+	return g ~= nil and (Own.looping(g) or (g.category ~= nil and g.category ~= "Leveling"))
 end
 
 -- behavior.skipGrey: an accept for a quest already grey for the character
@@ -1941,6 +1944,10 @@ local function isSkipped(s)
 	return sk and sk[s] and true or false
 end
 
+function Engine.IsStepSkipped(s)
+	return guide ~= nil and isSkipped(s)
+end
+
 -- Mark step s of guide id as one the route passed, not the player (on), or
 -- drop the mark (#4158): CharState().whenPassed[guideId][s] = true beside
 -- its `skipped` mark. Own.latchWhen and Own.settlePending set it; a skip or
@@ -3191,7 +3198,7 @@ end
 function Own.withFeeders(id, again)
 	if (Own.feedTried[id] and not again) or not logReady or not ns.IsLoggedIn() then return end
 	local g = Guides.Get(id)
-	if not g or not (g.category == nil or g.category == "Leveling") then return end
+	if not g or Own.everyStep(g) then return end
 	g = g.base or g
 	Own.feedTried[id] = true
 	if not player then refreshPlayer() end
@@ -6592,6 +6599,7 @@ end
 -- travel checks ask the steps after it again: Own.travelOnto), as
 -- Own.doneMemo keeps each goal's.
 local function stepDoneLive(s)
+	if Own.looping(guide) then return Own.goalsDone(s) end
 	-- The route passes over an along step (Own.alongListed), a via step (a
 	-- leveling step of places only: a hint on the way to the step after it,
 	-- Own.viasOf), a hearth-only one (Own.hearthOnly: the arrow's route
@@ -7018,10 +7026,10 @@ end
 -- (computeCurrent): a dungeon's or an attunement's quest the level-up brings
 -- back. A leveling guide finishes past it, as past an accept its giver
 -- refused: its end is its last step (Own.noteEnd), not a pickup for later.
-function Own.levelHoldNow()
+function Own.levelHoldNow(first, last, replay)
 	local steps, sk = guide.steps, skippedFor(guide.id)
-	for s = 1, #steps do
-		if stepApplies(steps[s]) and not (sk and sk[s]) then
+	for s = first or 1, last or #steps do
+		if stepApplies(steps[s]) and (replay or not (sk and sk[s])) and not Own.loopExitedStep(guide, s) then
 			for g, goal in ipairs(steps[s].goals) do
 				if (goal.t == "accept" or goal.direct) and blocks(goal) and goalApplies(goal) and not goalDone(s, g, goal) then
 					local u = unavailableFor(goal)
@@ -7300,7 +7308,8 @@ function Own.jump(s)
 			for t = s, to - 1 do
 				if not sk[t] then sk[t] = "jump" end
 			end
-			return true
+			Own.noteLoopJump(s, to)
+			return to
 		end
 	end
 	return false
@@ -7338,6 +7347,16 @@ end
 -- The player brought step s back (Unskip, Goto): a step with `when` applies
 -- from now on, whatever its predicates, and one with `skipto` takes no jump
 -- (CharState().when[guideId][s]).
+function Own.forgetSkipConsequences(first, last)
+	local all = ns.CharState().skipStored
+	local mine = type(all) == "table" and all[guide.id]
+	for _, rec in pairs(type(mine) == "table" and mine or NONE) do
+		if type(rec.steps) == "table" then
+			for s = first, last or first do rec.steps[s] = nil end
+		end
+	end
+end
+
 function Own.keep(s)
 	local step = guide.steps[s]
 	if not (step and (step.when or step.skipto)) then return end
@@ -7345,10 +7364,80 @@ function Own.keep(s)
 	held[guide.id] = held[guide.id] or {}
 	held[guide.id][s] = true
 	-- Kept by the player now: no skip's undo takes it back (Own.skipRestore).
-	local all = ns.CharState().skipStored
-	local mine = type(all) == "table" and all[guide.id]
-	for _, rec in pairs(type(mine) == "table" and mine or NONE) do
-		if type(rec.steps) == "table" then rec.steps[s] = nil end
+	Own.forgetSkipConsequences(s)
+end
+
+-- Labeled loops use a separate cursor so a completed or skipped step can
+-- be navigated again without changing what its checkmarks mean.
+Own.routeLoops = setmetatable({}, { __mode = "k" })
+function Own.loopsOf(g)
+	local ranges = Own.routeLoops[g]
+	if ranges ~= nil then return ranges or nil end
+	local labels, byStart, byEnd, byLabel = {}, {}, {}, {}
+	for s, step in ipairs(g.steps) do
+		if step.label then labels[step.label] = s end
+		local loop = step.loop
+		local first = loop and labels[loop.to]
+		if first and first < s then
+			local range = { first = first, last = s, to = loop.to, mode = loop.mode }
+			byStart[first], byEnd[s], byLabel[loop.to] = range, range, range
+		end
+	end
+	ranges = next(byStart) and { starts = byStart, ends = byEnd, labels = byLabel } or false
+	Own.routeLoops[g] = ranges
+	return ranges or nil
+end
+
+function Own.loopRun(g, create)
+	local s = ns.CharState()
+	local all = type(s.routeLoopRuns) == "table" and s.routeLoopRuns or nil
+	if not create then return all and all[g.id] end
+	if not all then
+		all = {}
+		s.routeLoopRuns = all
+	end
+	if not all[g.id] then all[g.id] = { exited = {} } end
+	return all[g.id]
+end
+
+function Own.setReplay(run, range)
+	run.active = range and range.to
+	run.mode = range and range.mode
+	run.at = range and range.first
+	run.worked, run.visited, run.skipped = nil, nil, nil
+end
+
+function Own.activeReplay()
+	local run = guide and Own.loopRun(guide)
+	local ranges = run and run.active and Own.loopsOf(guide)
+	return ranges and ranges.labels[run.active], run
+end
+
+function Own.loopExitedStep(g, s)
+	local run = Own.loopRun(g)
+	if not (run and next(run.exited)) then return false end
+	local ranges = Own.loopsOf(g)
+	for label in pairs(ranges and run.exited or NONE) do
+		local range = ranges.labels[label]
+		if range and s >= range.first and s <= range.last then return true end
+	end
+	return false
+end
+
+function Own.leaveReplay(range)
+	local run = Own.loopRun(guide, true)
+	run.exited[range.to] = range.mode
+	if run.active == range.to then
+		Own.setReplay(run)
+	end
+end
+
+function Own.noteLoopJump(from, to)
+	local ranges = Own.loopsOf(guide)
+	if not ranges then return end
+	for s = from, to - 1 do
+		local range = ranges.ends[s]
+		if range then Own.leaveReplay(range) end
 	end
 end
 
@@ -7358,11 +7447,23 @@ end
 -- reaches may jump ahead (Own.jump), a flight step it reaches may pass to
 -- the travel route (Own.flightJudged), and an accept waiting for a level
 -- holds a dungeon guide or a dungeon run (Own.holdsBefore).
-local function computeCurrent()
-	if placing then place() end
+local function computeCurrent(syncTarget)
+	local ranges = Own.loopsOf(guide)
+	if placing and not Own.looping(guide) and not (ranges and Own.loopRun(guide)) then place() end
+	local range, run = Own.activeReplay()
+	if range then
+		local replay = Own.replayCurrent(range, run, syncTarget)
+		if replay then return replay end
+	end
 	local steps = guide.steps
 	local sk = skippedFor(guide.id)
-	for s = 1, #steps do
+	local first = 1
+	local saved = ranges and Own.loopRun(guide)
+	for label in pairs(saved and saved.exited or NONE) do
+		local exited = ranges.labels[label]
+		if exited then first = math.max(first, exited.last + 1) end
+	end
+	for s = first, #steps do
 		-- A via step's jump is taken as the route reaches it (it never is the live step).
 		if steps[s].via then
 			if steps[s].skipto and stepApplies(steps[s]) and not (sk and sk[s]) and Own.jump(s) then sk = skippedFor(guide.id) end
@@ -7375,6 +7476,17 @@ local function computeCurrent()
 				sk = skippedFor(guide.id)
 			elseif not Own.flightJudged(s) then
 				return s
+			end
+		end
+		local boundary = ranges and ranges.ends[s]
+		saved = boundary and Own.loopRun(guide)
+		if boundary and not (saved and saved.exited[boundary.to]) then
+			if (syncTarget and syncTarget > s) or (sk and sk[s] == "jump") then
+				Own.leaveReplay(boundary)
+			else
+				Own.beginReplay(boundary)
+				local replay = Own.replayCurrent(boundary, Own.loopRun(guide), syncTarget)
+				if replay then return replay end
 			end
 		end
 	end
@@ -7523,23 +7635,90 @@ local function latchPassed(from, to, look)
 	local stored = false
 	for s = from, to do
 		local step = steps[s]
-		stored = Own.latchWhen(s) or stored
-		if stepApplies(step) then
-			Own.noteWaits(s)
-			local flown = not Own.goalsDone(s) and (Own.flightPassed(s) or Own.alreadyAcross(s))
-			for g, goal in ipairs(step.goals) do
-				if latchable(goal) and goalApplies(goal) and not checked(s, g)
-					and (Own.ownDone(s, g, goal) or (flown and (goal.t == "goto" or goal.t == "fly"))) then
-					if not Own.regathered(s, goal) then
-						manualFor(guide.id, true)[s .. ":" .. g] = true
-					elseif not look then
-						Own.recheckLater(s, g)
+		if not Own.loopExitedStep(guide, s) then
+			stored = Own.latchWhen(s) or stored
+			if stepApplies(step) then
+				Own.noteWaits(s)
+				local flown = not Own.goalsDone(s) and (Own.flightPassed(s) or Own.alreadyAcross(s))
+				for g, goal in ipairs(step.goals) do
+					if latchable(goal) and goalApplies(goal) and not checked(s, g)
+						and (Own.ownDone(s, g, goal) or (flown and (goal.t == "goto" or goal.t == "fly"))) then
+						if not Own.regathered(s, goal) then
+							manualFor(guide.id, true)[s .. ":" .. g] = true
+						elseif not look then
+							Own.recheckLater(s, g)
+						end
 					end
 				end
 			end
 		end
 	end
 	return stored
+end
+
+function Own.resetReplayMarks(range)
+	local id, state = guide.id, ns.CharState()
+	local marks, skips = state.manual[id], state.skipped[id]
+	local session = Own.passedNow[id]
+	local rechecks = Own.rechecks[guide]
+	for i = range.first, range.last do
+		for g in ipairs(guide.steps[i].goals) do
+			local key = Own.key(i, g)
+			if marks then marks[key] = nil end
+			if skips then skips[key] = nil end
+			if session then session[key] = nil end
+			if rechecks then rechecks[key] = nil end
+		end
+	end
+	if rechecks and not next(rechecks) then Own.dropRechecks(guide) end
+	Own.clearArrivals(range.first, range.last, true)
+	Own.forgetSkipConsequences(range.first, range.last)
+	if marks and not next(marks) then state.manual[id] = nil end
+	for _, field in ipairs({ "skipped", "when", "whenPassed", "skipStored" }) do
+		local saved = state[field]
+		local mine = type(saved) == "table" and saved[id]
+		if mine then
+			for i = range.first, range.last do mine[i] = nil end
+			if not next(mine) then saved[id] = nil end
+		end
+	end
+end
+
+Own.replayOrigin = setmetatable({}, { __mode = "k" })
+
+function Own.lapHeight(c)
+	local C = Compat()
+	if C.GetPlayerUnitPosition then
+		local _, _, z, map = C.GetPlayerUnitPosition()
+		if map == c then return z end
+	end
+end
+
+function Own.atLapOrigin(origin, c, x, y)
+	if c ~= origin[1] or x ~= origin[2] or y ~= origin[3] then return false end
+	local z = Own.lapHeight(c)
+	if origin.z == nil then origin.z = z end
+	return z == nil or math.abs(z - origin.z) < 1
+end
+
+function Own.beginReplay(range)
+	latchPassed(math.max(passedUpTo + 1, range.first), range.last)
+	if range.mode == "reset" then
+		Own.resetReplayMarks(range)
+	else
+		for i = range.first, range.last do
+			for _, goal in ipairs(guide.steps[i].goals) do Own.outside[goal] = nil end
+		end
+	end
+	Own.setReplay(Own.loopRun(guide, true), range)
+	local c, x, y = Compat().GetPlayerWorldPosition()
+	local prev = Own.replayOrigin[guide]
+	local origin = c and { c, x, y, z = Own.lapHeight(c) }
+	if origin and prev and Own.atLapOrigin(prev, c, x, y) then
+		origin.used, origin.z = prev.used, prev.z
+	end
+	Own.replayOrigin[guide] = origin
+	pin, pinDone, aim, lastSig, passedUpTo = nil, nil, nil, nil, range.first - 1
 end
 
 -- Whether bag-count collect `goal` of step s gathers an item an earlier step
@@ -8744,7 +8923,7 @@ local function waypointOf(g, goal, at, s, held)
 			or walk and (Own.rides() and L["Ride to %s"] or L["Walk to %s"]):format(subject) or (goalText(goal, verb, subject, detail, kind)),
 		stepIndex = s, goalIndex = g, kind = goal.t, quest = goal.quest,
 		r = goal.r or DEFAULT_RADIUS, area = area,
-		placeGoal = (at ~= nil or (goal.t == "goto" and goal.area ~= nil)) or nil,
+		placeGoal = (at ~= nil or (goal.t == "goto" and goal.area ~= nil and (not z or goal.spots or goal.spread))) and true or nil,
 		search = area and (goal.spread or exact) or nil,
 		spots = many and goal.spots or nil, spot = many and Spots.index(goal) or nil, exact = many and exact or nil,
 		areaCand = ac, place = ac and Own.areaPlace(ac) or nil,
@@ -9277,10 +9456,71 @@ function Own.escortEnd(q)
 	return e or nil
 end
 
+-- A replay can lead back to a place whose goal the game already completed.
+function Own.replayWaypoint(s)
+	if Guides.OtherFaction(guide, player) then return nil end
+	local goals = guide.steps[s].goals
+	for _, kind in ipairs({ "goto", "work" }) do
+		for g, goal in ipairs(goals) do
+			if (kind == "goto" and goal.t == "goto") or (kind == "work" and goal.t ~= "note" and goal.t ~= "goto") then
+				local wp = waypointOf(g, goal, nil, s, true)
+				if wp then
+					local c = Compat().MapToWorld(wp.map, wp.x, wp.y, wp.f)
+					if c then return wp end
+				end
+			end
+		end
+	end
+end
+
+function Own.replayApplies(step, skip)
+	return not (step.via or step.along or Own.gone(step) or skip == "jump")
+		and Guides.Matches(step.only, player) and not Own.whenFails(step)
+end
+
+function Own.replayWork(s, step, visited)
+	return Own.groupPending(step) or Own.dungeonPending(step) or Own.partyHold(s)
+		or not Own.goalsDone(s) or (not visited and Own.replayWaypoint(s))
+		or ((Own.everyStep(guide) or Own.dungeonStep(step)) and Own.levelHoldNow(s, s, true))
+end
+
+function Own.replayCurrent(range, run, syncTarget)
+	-- One pass may finish, then its successor must find real work or exit.
+	for _ = 1, 2 do
+		while run.at <= range.last do
+			local s = run.at
+			local step = guide.steps[s]
+			local sk = skippedFor(guide.id)
+			if not (run.skipped and run.skipped[s]) and Own.replayApplies(step, sk and sk[s]) then
+				local to = Own.jump(s)
+				if to then
+					if to > range.last then return nil end
+					run.at, run.visited = to, nil
+				elseif Own.replayWork(s, step, run.visited) then
+					run.worked = true
+					return s
+				else
+					run.at, run.visited = s + 1, nil
+				end
+			else
+				run.at, run.visited = s + 1, nil
+			end
+		end
+		if not run.worked or (syncTarget and syncTarget > range.last) then break end
+		Own.beginReplay(range)
+	end
+	Own.leaveReplay(range)
+	return nil
+end
+
 -- The arrow's waypoint: the live step's work, or a via on the way to it
 -- (Own.viaAim, #4467).
 local function findWaypoint()
 	local wp = Own.workWaypoint()
+	local range, run = Own.activeReplay()
+	if not wp and range and current == run.at and not run.visited then
+		return Own.replayWaypoint(current)
+	end
 	return Own.viaAim(wp) or wp
 end
 
@@ -10600,16 +10840,17 @@ function Own.deepCopy(v)
 	for k, x in pairs(v) do out[k] = Own.deepCopy(x) end
 	return out
 end
-function Own.snapState(id)
+function Own.snapState(id, fields)
 	local s, snap = ns.CharState(), {}
-	for _, f in ipairs(Own.SNAP_FIELDS) do
+	for _, f in ipairs(fields or Own.SNAP_FIELDS) do
 		snap[f] = type(s[f]) == "table" and Own.deepCopy(s[f][id]) or nil
 	end
 	return snap
 end
-function Own.snapRestore(id, snap)
+function Own.snapRestore(id, snap, fields)
 	local s = ns.CharState()
-	for _, f in ipairs(Own.SNAP_FIELDS) do
+	for _, f in ipairs(fields or Own.SNAP_FIELDS) do
+		if snap[f] ~= nil and type(s[f]) ~= "table" then s[f] = {} end
 		if type(s[f]) == "table" then s[f][id] = snap[f] end
 	end
 end
@@ -10630,15 +10871,72 @@ function Own.updated(g)
 	return own ~= shapeOf(g.base or g)
 end
 
+function Own.clearLapProgress(s, id)
+	for _, field in ipairs({ "manual", "skipped", "skipStored", "pins", "guideDone", "guideEnds", "guideEndsOld" }) do
+		local saved = s[field]
+		if type(saved) == "table" then saved[id] = nil end
+	end
+end
+
+-- Imports are account-wide, while each character saves their own progress.
+-- Remember the change of mode as each character first uses the new guide.
+function Own.updateLoopMode(g, s)
+	local modes = type(s.loopingGuides) == "table" and s.loopingGuides or nil
+	if not Own.looping(g) then
+		if modes then modes[g.id] = nil end
+		return false
+	end
+	if modes and modes[g.id] then return false end
+	if not modes then
+		modes = {}
+		s.loopingGuides = modes
+	end
+	local id = g.id
+	modes[id] = true
+	Own.clearLapProgress(s, id)
+	for _, field in ipairs({ "when", "whenPassed", "added", "gone", "behind", "passedBefore", "opened" }) do
+		local saved = s[field]
+		if type(saved) == "table" then saved[id] = nil end
+	end
+	Own.goneGen = Own.goneGen + 1
+	completedFired[id] = nil
+	return true
+end
+
 local function checkShape(g)
 	local s = ns.CharState()
+	local startsLooping = Own.updateLoopMode(g, s)
 	if type(s.shapes) ~= "table" then s.shapes = {} end
 	if type(s.stepKeys) ~= "table" then s.stepKeys = {} end
 	if type(s.shapeVersions) ~= "table" then s.shapeVersions = {} end
 	if type(s.ownShapes) ~= "table" then s.ownShapes = {} end
 	local h = shapeOf(g)
 	local stored = s.shapes[g.id]
-	if stored ~= nil and stored ~= h then
+	local run = Own.loopRun(g)
+	if run then
+		local ranges = Own.loopsOf(g)
+		for label, mode in pairs(run.exited) do
+			local range = ranges and ranges.labels[label]
+			if not range or range.mode ~= mode then run.exited[label] = nil end
+		end
+		local range = ranges and ranges.labels[run.active]
+		if run.active and stored ~= nil and stored ~= h and type(s.stepKeys[g.id]) == "table" then
+			local mapped = Own.matchSteps(s.stepKeys[g.id], Own.stepKeys(g))
+			local at = mapped[run.at]
+			if not (at and at >= (range and range.first or math.huge) and at <= range.last) then range = nil end
+			run.at = at
+			local skipped = {}
+			for i in pairs(run.skipped or NONE) do
+				local j = mapped[i]
+				if j and range and j >= range.first and j <= range.last then skipped[j] = true end
+			end
+			run.skipped = next(skipped) and skipped or nil
+		end
+		if not (range and range.mode == run.mode and type(run.at) == "number" and run.at >= range.first and run.at <= range.last + 1) then
+			Own.setReplay(run)
+		end
+	end
+	if not startsLooping and stored ~= nil and stored ~= h then
 		local old = s.stepKeys[g.id]
 		-- Saved before step keys existed: nothing to match them by, all dropped.
 		local map = type(old) == "table" and (g.reorders and Own.matchKeys or Own.matchSteps)(old, Own.stepKeys(g)) or {}
@@ -11727,18 +12025,55 @@ function Own.endWorkDone(s)
 	return did
 end
 
--- `goto … nearest`: the player stands within r yards of one of the goal's places
--- they may use (faction, race, class), on continent c at world px, py.
-function Own.atCandidate(goal, c, px, py, r)
+function Own.withinArrival(gc, gx, gy, c, px, py, r)
+	return gc == c and (gx - px) ^ 2 + (gy - py) ^ 2 <= r * r
+end
+
+function Own.arrivalFloor(c, x, y, z, r, point)
+	return not z or not ns.Nav or not ns.Nav.AllowGuideArrival or ns.Nav.AllowGuideArrival(c, x, y, z, r, point)
+end
+
+-- `goto … nearest`: any eligible place within reach counts.
+function Own.atCandidate(goal, c, px, py, r, point)
 	local C = Compat()
 	local who = player or C.GetPlayerInfo()
 	for _, cand in ipairs(goal.candidates) do
 		if Guides.CandidateMatches(cand, who) then
 			local cc, cx, cy = C.MapToWorld(cand.map, cand.x, cand.y, cand.f)
-			if cc == c and (cx - px) ^ 2 + (cy - py) ^ 2 <= r * r then return true end
+			if Own.withinArrival(cc, cx, cy, c, px, py, r)
+				and Own.arrivalFloor(cc, cx, cy, cand.z, r, point) then return true end
 		end
 	end
 	return false
+end
+
+-- The same destination can settle an open goto or count as a replay visit.
+function Own.atGoto(step, g, gc, gx, gy, z, r, c, px, py)
+	local goals = step.goals
+	local goal = goals[g]
+	local here = Own.withinArrival(gc, gx, gy, c, px, py, r)
+	local areaPoint = goal.area and not goal.spots and not goal.spread
+	if goal.candidates then
+		if Own.atCandidate(goal, c, px, py, r, areaPoint) then return true end
+		here = false
+	end
+	-- A named area still has an exact destination when the goto specifies a floor.
+	if areaPoint and z then
+		return here and Own.arrivalFloor(gc, gx, gy, z, r, true)
+	end
+	if not here then here = Own.enteredPlace(goals, g, goal) end
+	if not here and step.title and goal.text == step.title then
+		for j, other in ipairs(goals) do
+			if j ~= g and other.t ~= "goto" and other.t ~= "note" and goalApplies(other) and Own.reached(other, c, px, py) then
+				here = true
+				break
+			end
+		end
+	end
+	if here and z and not goal.area and not goal.spots and not goal.spread and ns.Nav and ns.Nav.AllowGuideArrival then
+		return gc == c and Own.arrivalFloor(gc, gx, gy, z, r)
+	end
+	return here
 end
 
 -- Loaded tab: mark arrived goals of step s; true if any. A "Go to" naming
@@ -11759,24 +12094,12 @@ function Own.arriveStep(s, c, px, py)
 			else
 				gc, gx, gy = goalWorld(goal)
 			end
-			local dx, dy, r = (gx or 0) - px, (gy or 0) - py, goal.r or (goal.t == "die" and Own.DIE_RADIUS) or (goal.t == "fly" and Own.LANDING_RADIUS) or DEFAULT_RADIUS
-			local here = gc == c and dx * dx + dy * dy <= r * r
-			-- `goto … nearest` (a profession guide's "Go to an anvil"): any of its places of the
-			-- character's faction counts, the one the arrow picked or another the player walked to.
-			if not here and goal.t == "goto" and goal.candidates then here = Own.atCandidate(goal, c, px, py, r) end
-			if not here and goal.t == "goto" and Own.enteredPlace(goals, g, goal) then here = true end
-			if not here and goal.t == "goto" and step.title and goal.text == step.title then
-				for j = 1, #goals do
-					local other = goals[j]
-					if j ~= g and other.t ~= "goto" and other.t ~= "note" and goalApplies(other) and Own.reached(other, c, px, py) then
-						here = true
-						break
-					end
-				end
-			end
-			if here and goal.t == "goto" and goal.z and not goal.area and not goal.spots and not goal.spread
-				and ns.Nav and ns.Nav.AllowGuideArrival then
-				here = gc == c and ns.Nav.AllowGuideArrival(gc, gx, gy, goal.z, r)
+			local r = goal.r or (goal.t == "die" and Own.DIE_RADIUS) or (goal.t == "fly" and Own.LANDING_RADIUS) or DEFAULT_RADIUS
+			local here
+			if goal.t == "goto" then
+				here = Own.atGoto(step, g, gc, gx, gy, goal.z, r, c, px, py)
+			else
+				here = Own.withinArrival(gc, gx, gy, c, px, py, r)
 			end
 			if here then
 				arrived[goal] = true
@@ -11787,10 +12110,62 @@ function Own.arriveStep(s, c, px, py)
 	return hit
 end
 
+-- The first stop can be where the last lap ended. After that first stop,
+-- wait for movement before accepting another arrival at the same position.
+Own.lapStart = setmetatable({}, { __mode = "k" })
+
+function Own.clearArrivals(first, last, resetWaits)
+	for s = first, last or #guide.steps do
+		for _, goal in ipairs(guide.steps[s].goals) do
+			arrived[goal], Own.outside[goal] = nil, nil
+			if resetWaits then Own.waitStart[goal] = nil end
+		end
+	end
+end
+
+function Own.restartLap()
+	Own.clearLapProgress(ns.CharState(), guide.id)
+	Own.dropRechecks(guide)
+	Own.clearArrivals(1, #guide.steps, true)
+	local c, x, y = Compat().GetPlayerWorldPosition()
+	Own.lapStart[guide] = c and { c, x, y, z = Own.lapHeight(c) } or nil
+	pin, pinDone, aim, lastSig, passedUpTo = nil, nil, nil, nil, 0
+end
+
 -- Loaded tab: the current step's arrivals; true if any.
 function Own.arriveLoaded(c, px, py)
 	if not (guide and current) then return false end
-	return Own.arriveStep(current, c, px, py)
+	local start = Own.lapStart[guide]
+	if start then
+		if not Own.atLapOrigin(start, c, px, py) then
+			Own.lapStart[guide] = nil
+		elseif current ~= 1 then
+			return false
+		end
+	end
+	local range, run = Own.activeReplay()
+	if not range or current ~= run.at then return Own.arriveStep(current, c, px, py) end
+	local origin = Own.replayOrigin[guide]
+	if origin and not Own.atLapOrigin(origin, c, px, py) then
+		Own.replayOrigin[guide], origin = nil, nil
+	end
+	if origin and origin.used then return false end
+	local hit = Own.arriveStep(current, c, px, py)
+	local wp = not run.visited and Own.replayWaypoint(current)
+	if wp then
+		local wc, x, y = Compat().MapToWorld(wp.map, wp.x, wp.y, wp.f)
+		local reached
+		if wp.kind == "goto" then
+			reached = Own.atGoto(guide.steps[current], wp.goalIndex, wc, x, y, wp.z, wp.r, c, px, py)
+		else
+			reached = Own.withinArrival(wc, x, y, c, px, py, wp.r) and Own.arrivalFloor(wc, x, y, wp.z, wp.r)
+		end
+		if reached then
+			run.visited, hit = true, true
+		end
+	end
+	if hit and origin then origin.used = true end
+	return hit
 end
 
 local function checkArrival()
@@ -11847,7 +12222,10 @@ end
 
 -- The current step waits on an arrival.
 function Own.needsArrival()
-	return guide ~= nil and current ~= nil and Own.arrivalOpen(current)
+	if not (guide and current) then return false end
+	if Own.arrivalOpen(current) then return true end
+	local range, run = Own.activeReplay()
+	return range and current == run.at and not run.visited and Own.replayWaypoint(current) ~= nil
 end
 
 local function updateTicker()
@@ -13274,7 +13652,7 @@ end
 
 -- The loaded tab's guide: note its end (see above).
 function Own.noteEnd()
-	if placing or not Own.leveling(guide) then return end
+	if placing or not Own.leveling(guide) or Engine.CanContinueRoute() then return end
 	-- With "continue" only an end saved before is looked at (below).
 	local asks = Own.endAsks(guide)
 	local id = guide.id
@@ -13390,7 +13768,7 @@ end
 
 -- Evaluate the loaded tab. Only the active tab announces step and waypoint
 -- changes; background tabs keep their state for GetTabs and automation.
-local function evaluateLoaded(active)
+local function evaluateLoaded(active, syncTarget)
 	if not guide then
 		current, computed, pin = nil, nil, nil
 		if active and waypoint ~= nil then
@@ -13409,14 +13787,14 @@ local function evaluateLoaded(active)
 	Own.pruneWaits()
 	-- The regathered collects passed a second ago are stored if the bags still hold enough (#5253).
 	Own.settleRechecks()
-	computed = gate and gate.step or computeCurrent()
+	computed = gate and gate.step or computeCurrent(syncTarget)
 	-- A passed step whose `when` turned behind the live step stays passed (Own.settlePending). Each one stored
 	-- moves the live step on, maybe to another that turned in the same event (Hillsbrad's steps 25 and 28, both
 	-- `when onquest 529`): settled until none is left, at most once a step.
-	if not gate then
+	if not gate and not Own.activeReplay() then
 		local left = #guide.steps
-		while left > 0 and Own.settlePending(wasComputed, computed) do
-			computed = computeCurrent()
+		while left > 0 and not Own.activeReplay() and Own.settlePending(wasComputed, computed) do
+			computed = computeCurrent(syncTarget)
 			left = left - 1
 		end
 	end
@@ -13426,8 +13804,8 @@ local function evaluateLoaded(active)
 	local placed = wasPlacing and not placing
 	-- A quest the route had passed left the log: the live step stays and the
 	-- window asks whether to go back for it (Own.holdLost), never silently.
-	if not (gate or wasPlacing) and computed and wasComputed and computed < wasComputed and Own.holdLost(computed, wasComputed) then
-		computed = computeCurrent()
+	if not (gate or wasPlacing or Own.activeReplay()) and computed and wasComputed and computed < wasComputed and Own.holdLost(computed, wasComputed) then
+		computed = computeCurrent(syncTarget)
 		lastSig = nil
 	end
 	-- Storing the `when` of the steps the route moves past (latchPassed,
@@ -13441,13 +13819,17 @@ local function evaluateLoaded(active)
 	stored = Own.latchCaughtUp(passed) or stored
 	passedUpTo = passed
 	while stored and not gate do
-		computed = computeCurrent()
+		computed = computeCurrent(syncTarget)
 		passed = (computed or #guide.steps + 1) - 1
 		stored = passed > passedUpTo and latchPassed(passedUpTo + 1, passed)
 		passedUpTo = passed
 	end
+	if not computed and Own.looping(guide) then
+		Own.restartLap()
+		computed = computeCurrent(syncTarget)
+	end
 	-- Its last step reached with steps still open before it: the guide's end (Own.endReached).
-	if not gate and Own.endReached() then computed = nil end
+	if not gate and not Engine.CanContinueRoute() and Own.endReached() then computed = nil end
 	if computed then
 		sawIncomplete = true
 		Own.startWaits(computed)
@@ -13586,6 +13968,8 @@ local function evaluateLoaded(active)
 			-- it, against a loop of `next`.
 			local again = through and not Own.chainSeen[nextId] and nextId ~= id
 			if mayChain and nextId and Guides.Get(nextId) and (again or not completedFired[nextId]) and not tabIndexOf(nextId) then
+				local undo = Own.stepUndo
+				if undo and (undo.guideId == id or undo.handoff == id) then undo.handoff = nextId end
 				if through then
 					Own.chainSeen[id] = true
 					completedFired[nextId] = nil
@@ -13786,7 +14170,7 @@ end
 -- is what it saw open; sawIncomplete: a guide done in the same frame hands
 -- off in its tab), and `now` (a tab whose place a caller needs as it is now),
 -- said with the rest.
-local function evaluate(now)
+local function evaluate(now, syncTarget)
 	lastEval = GetTime()
 	generation = generation + 1
 	refreshPlayer()
@@ -13813,7 +14197,7 @@ local function evaluate(now)
 		Own.backgroundTabsDirty = true
 	end
 	useActive()
-	evaluateLoaded(true)
+	evaluateLoaded(true, syncTarget)
 	Own.watchHearth()
 	Own.watchWait()
 	Own.progressQueue() -- a progress count that waited for this evaluation
@@ -14058,7 +14442,7 @@ function Engine.GetGuideState(id)
 		marked = s.guideMarked[id] == true
 	end
 	local s = ns.CharState()
-	if finished then
+	if finished and not Own.looping(g) then
 		local short = not marked and (Own.passedWhole[id] or s.guidePassed[id]) and Own.questsNotDone(g) or 0
 		if short > 0 then return "passed", done, total, short end
 		return "done", done, total
@@ -16806,7 +17190,7 @@ function Own.stepView(i, skipPurpose)
 		index = i, title = title, travel = travel, note = step.note, image = step.image, status = status, goals = goals,
 		groups = outGroups, focus = focus,
 		current = status == "current" and (Own.currentGoal(i, groups, focus)) or nil,
-		skipped = isSkipped(i), passed = passed, passedHeld = held or nil, live = computed,
+		skipped = Engine.IsStepSkipped(i), passed = passed, passedHeld = held or nil, live = computed,
 		along = step.along, label = step.label,
 		why = (passed and not held) and passed or Own.stepWhy(step, goals),
 		chosen = type(step.chosen) == "string" and step.chosen or nil,
@@ -21258,9 +21642,148 @@ function Own.view(s)
 	end
 end
 
--- Navigation, ticks and skips are the player's word: they end the tab's
--- placement (place).
---
+-- The first skip in the banner's window owns the rollback. A reset lap or
+-- a guide handoff can clear its usual marks before the player clicks Undo.
+Own.STEP_UNDO_SECONDS = 20
+Own.STEP_UNDO_FIELDS = { "routeLoopRuns", "guideDone", "guideEnds", "guideEndsOld", "guidePassed", "guideMarked" }
+function Own.captureStepUndo(i)
+	if Own.pendingStepUndo() then return end
+	local id = guide.id
+	-- Deferred guides read fresh goal tables after a handoff.
+	local goalState = {}
+	for s, step in ipairs(guide.steps) do
+		for g, goal in ipairs(step.goals) do
+			local arrival, outside, waitStart = arrived[goal], Own.outside[goal], Own.waitStart[goal]
+			if arrival or outside or waitStart then
+				local goals = goalState[s] or {}
+				goals[g] = { arrived = arrival, outside = outside, waitStart = waitStart }
+				goalState[s] = goals
+			end
+		end
+	end
+	local undo = {
+		guideId = id, step = i, title = guide.steps[i].title, guide = guide, registered = Guides.Get(id),
+		number = Engine.StepNumber(i),
+		state = Own.snapState(id), loopState = Own.snapState(id, Own.STEP_UNDO_FIELDS),
+		goalState = goalState, feed = {}, live = computed,
+		pending = Own.deepCopy(Own.pendingOf[guide]), passedWhole = Own.passedWhole[id],
+		passed = passedUpTo, passedNow = Own.deepCopy(Own.passedNow[id]), origin = Own.deepCopy(Own.replayOrigin[guide]),
+		lapStart = Own.deepCopy(Own.lapStart[guide]), completed = completedFired[id],
+		endOpen = Own.endOpen[id], lastOpen = Own.deepCopy(Own.lastOpen[id]),
+		rechecks = Own.deepCopy(Own.rechecks[guide]),
+		expires = GetTime() + Own.STEP_UNDO_SECONDS,
+	}
+	Own.stepUndo = undo
+	ns.After(Own.STEP_UNDO_SECONDS, function()
+		if Own.stepUndo == undo then
+			Own.stepUndo = nil
+			ns.Fire("STEP_UNDO_CHANGED")
+		end
+	end)
+end
+
+function Own.pendingStepUndo()
+	local undo = Own.stepUndo
+	if not undo then return nil end
+	local tab = tabIndexOf(undo.guideId)
+	local registered = Guides.Get(undo.guideId)
+	local steps = rawget(undo.guide, "steps")
+	local step = steps and steps[undo.step]
+	if GetTime() >= undo.expires or registered ~= undo.registered or not registered
+		or (tab and tabs[tab].guide ~= undo.guide) or (steps and (not step or step.title ~= undo.title)) then
+		Own.stepUndo = nil
+		return nil
+	end
+	return undo
+end
+
+-- The active guide or its automatic successor can show the offer.
+function Engine.GetSkipUndo()
+	local undo = Own.pendingStepUndo()
+	if undo and guide and (guide.id == undo.guideId or guide.id == undo.handoff) then
+		return undo.guideId, undo.step, undo.title, undo.number
+	end
+end
+
+function Engine.DismissSkipUndo()
+	if not Engine.GetSkipUndo() then return false end
+	Own.stepUndo = nil
+	return true
+end
+
+function Engine.UndoSkip()
+	if not Engine.GetSkipUndo() then return false end
+	local undo = Own.stepUndo
+	Own.stepUndo = nil
+	local id, state = undo.guideId, ns.CharState()
+	local index = tabIndexOf(id)
+	if not index then
+		-- Keep the successor's tab and its progress when there is room.
+		index = #tabs < MAX_TABS and #tabs + 1 or activeIndex
+		if tabs[index] then Own.rememberClosed(tabs[index].guide.id, index) end
+		tabs[index] = { guide = undo.guide }
+	end
+	local changeGuide = activeIndex ~= index or guide.id ~= id
+	activeIndex = index
+	useActive()
+	Own.snapRestore(id, undo.state)
+	Own.snapRestore(id, undo.loopState, Own.STEP_UNDO_FIELDS)
+	local sk = skippedFor(id)
+	if sk then
+		Own.forgetSkipConsequences(undo.step)
+		sk[undo.step] = nil
+		if not next(sk) then state.skipped[id] = nil end
+	end
+	local stored = state.skipStored and state.skipStored[id]
+	if stored then
+		stored[undo.step] = nil
+		if not next(stored) then state.skipStored[id] = nil end
+	end
+	Own.markPassed(id, undo.step, false)
+	if state.feedSkips then
+		for q in pairs(undo.feed) do state.feedSkips[q] = nil end
+		if not next(state.feedSkips) then state.feedSkips = nil end
+	end
+	for s, step in ipairs(guide.steps) do
+		local goals = undo.goalState[s] or NONE
+		for g, goal in ipairs(step.goals) do
+			local saved = goals[g] or NONE
+			arrived[goal], Own.outside[goal], Own.waitStart[goal] = saved.arrived, saved.outside, saved.waitStart
+		end
+	end
+	Own.passedNow[id], completedFired[id] = undo.passedNow, undo.completed
+	Own.pendingOf[guide], Own.passedWhole[id] = undo.pending, undo.passedWhole
+	Own.endOpen[id], Own.lastOpen[id] = undo.endOpen, undo.lastOpen
+	Own.dropRechecks(guide)
+	if undo.rechecks then
+		Own.rechecks[guide] = undo.rechecks
+		Own.wakeRechecks()
+	end
+	Own.replayOrigin[guide], Own.lapStart[guide] = undo.origin, undo.lapStart
+	passedUpTo, computed, aim, placing, lastSig = undo.passed, undo.live, nil, nil, nil
+	refreshPlayer()
+	-- A completed quest may have moved the live route on. Keep an applicable
+	-- restored step on screen even when it has since become done.
+	local shown = Own.lookable(undo.step) and undo.step or nil
+	pin, pinDone = shown, shown and stepDone(shown) or nil
+	if changeGuide then
+		tabsDirty = true
+		persist()
+		ns.Fire("GUIDE_CHANGED", id)
+	end
+	evaluate(loaded)
+	if guide and guide.id == id and current == undo.step then
+		-- Evaluation clears indoor-entry state when the viewed step changes.
+		local goals = undo.goalState[current] or NONE
+		for g, goal in ipairs(guide.steps[current].goals) do
+			local saved = goals[g]
+			Own.outside[goal] = saved and saved.outside
+		end
+	end
+	ns.Fire("STEP_UNDO_CHANGED")
+	return true
+end
+
 -- Skip the step on screen for good (saved): the guide moves on from it.
 -- Looking at another step than the live one, the view moves to the next
 -- applicable step. Undone by Unskip. Fires PLAYER_SKIPPED_STEP(guideId,
@@ -21269,9 +21792,22 @@ end
 -- with its undo.
 function Engine.Skip()
 	if not (guide and current) then return nil end
+	local s, id = current, guide.id
+	Own.captureStepUndo(s)
+	Own.forgetSkipConsequences(s)
+	local range, run = Own.activeReplay()
+	if range and current == run.at then
+		skippedFor(id, true)[s] = true
+		Own.markPassed(id, s, false)
+		run.skipped = run.skipped or {}
+		run.skipped[s] = true
+		run.at, run.visited, placing = s + 1, nil, nil
+		evaluate()
+		ns.Fire("PLAYER_SKIPPED_STEP", id, s)
+		return s
+	end
 	refreshPlayer()
 	placing = nil
-	local s, id = current, guide.id
 	local before = Own.skipState(id)
 	skippedFor(id, true)[s] = true
 	Own.markPassed(id, s, false)
@@ -21316,6 +21852,8 @@ function Own.feedSkip(s, feed)
 		if q and not st.feedSkips[q] then
 			st.feedSkips[q] = true
 			feed[#feed + 1] = q
+			local undo = Own.stepUndo
+			if undo and undo.guideId == guide.id then undo.feed[q] = true end
 		end
 	end
 end
@@ -21327,37 +21865,51 @@ end
 -- the live step reaches t or a kept step before it. The player's ticks and
 -- earlier skips stay as they are; nothing moves back (a live step at or past
 -- t stays). The skips are stored with the first one's (Own.skipStore), so
--- the window's undo of it (PLAYER_SKIPPED_STEP) brings them all back.
+-- direct unskip can restore the marks that still belong to it. The
+-- banner's Undo restores the state from before the batch.
 -- Returns how many steps it skipped.
 function Engine.SkipUpTo(t, keep)
 	if not (guide and computed) or type(t) ~= "number" or not guide.steps[t] or t <= computed then return 0 end
 	refreshPlayer()
 	placing = nil
-	local id = guide.id
+	local source, id = guide, guide.id
 	local before = Own.skipState(id)
-	local sk = skippedFor(id, true)
 	local first, n, feed = nil, 0, {}
+	local marked = {}
 	-- A walk that passes because the stop after it reads empty (Own.stopEmpty) opens again once the steps after it
-	-- are skipped, the stop then being the work at t: a second pass skips it too.
-	for _ = 1, 3 do
+	-- are skipped, the stop then being the work at t. Each pass must mark a new step.
+	while guide == source and computed and computed < t do
 		local more = false
+		local sk = skippedFor(id) or NONE
+		local range, run = Own.activeReplay()
 		for s = computed, t - 1 do
-			if not sk[s] and stepApplies(guide.steps[s]) and not stepDone(s) and not (keep and keep(guide.steps[s])) then
+			local step = guide.steps[s]
+			local replay = range and s <= range.last
+			local open = not sk[s] and stepApplies(step) and not stepDone(s)
+			if replay then
+				open = not (run.skipped and run.skipped[s]) and Own.replayApplies(step, sk[s])
+					and Own.replayWork(s, step, s == run.at and run.visited)
+			end
+			if open and not marked[s] and not (keep and keep(step)) then
+				if not first then Own.captureStepUndo(s) end
+				if not sk[s] or Own.passedBy(s) then Own.forgetSkipConsequences(s) end
+				if sk == NONE then sk = skippedFor(id, true) end
 				sk[s] = true
+				marked[s] = true
 				Own.markPassed(id, s, false)
+				if replay then
+					run.skipped = run.skipped or {}
+					run.skipped[s] = true
+				end
 				first, n, more = math.min(first or s, s), n + 1, true
 				Own.feedSkip(s, feed)
 			end
 		end
 		if not more then break end
 		Own.view(nil)
-		evaluate()
-		if not computed or computed >= t then break end
+		evaluate(nil, t)
 	end
-	if not first then
-		if not next(sk) then ns.CharState().skipped[id] = nil end
-		return 0
-	end
+	if not first then return 0 end
 	Own.skipStore(id, first, before, feed)
 	ns.Fire("PLAYER_SKIPPED_STEP", id, first)
 	return n
@@ -21423,12 +21975,14 @@ function Own.skipRestore(id, i)
 	if not next(mine) then all[id] = nil end
 	if not next(all) then st.skipStored = nil end
 	local held, sk = st.when[id], st.skipped[id]
+	local _, run = Own.activeReplay()
 	for t, v in pairs(type(rec.steps) == "table" and rec.steps or NONE) do
 		if v == "when" then
 			if held and held[t] == true then held[t] = nil end
 		elseif sk and sk[t] == v then
 			sk[t] = nil
 			Own.markPassed(id, t, false)
+			if run and run.skipped then run.skipped[t] = nil end
 		end
 	end
 	if held and not next(held) then st.when[id] = nil end
@@ -21437,6 +21991,20 @@ function Own.skipRestore(id, i)
 	if type(fs) == "table" then
 		for _, q in ipairs(type(rec.feed) == "table" and rec.feed or NONE) do fs[q] = nil end
 		if not next(fs) then st.feedSkips = nil end
+	end
+end
+
+-- Directly reopening a replay skip keeps the other marks in this lap.
+function Own.reopenReplaySkip(i)
+	local range, run = Own.activeReplay()
+	if range and i >= range.first and i <= range.last then
+		if run.skipped then run.skipped[i] = nil end
+		if i < run.at then run.at, run.visited, pin, pinDone, aim = i, nil, nil, nil, nil end
+	end
+	local undo = Own.stepUndo
+	if undo and undo.guideId == guide.id and undo.step == i then
+		Own.stepUndo = nil
+		return true
 	end
 end
 
@@ -21452,13 +22020,16 @@ function Engine.Unskip(i)
 	if not (sk and sk[i]) then return false end
 	refreshPlayer()
 	placing = nil
+	Own.forgetSkipConsequences(i)
 	sk[i] = nil
 	if not next(sk) then ns.CharState().skipped[guide.id] = nil end
 	Own.markPassed(guide.id, i, false)
 	Own.skipRestore(guide.id, i)
+	local dismissed = Own.reopenReplaySkip(i)
 	local step = guide.steps[i]
 	if not (step and not step.skipto and Own.failsForNow(step, false)) then Own.keep(i) end
 	evaluate()
+	if dismissed then ns.Fire("STEP_UNDO_CHANGED") end
 	return true
 end
 
@@ -21488,16 +22059,19 @@ function Engine.UnskipAll()
 	refreshPlayer()
 	placing = nil
 	local id = guide.id
+	local dismissed = false
 	for _, i in ipairs(list) do
 		local sk = skippedFor(id)
 		if sk and sk[i] == true then
 			sk[i] = nil
 			Own.skipRestore(id, i)
 		end
+		dismissed = Own.reopenReplaySkip(i) or dismissed
 	end
 	local sk = skippedFor(id)
 	if sk and not next(sk) then ns.CharState().skipped[id] = nil end
 	evaluate()
+	if dismissed then ns.Fire("STEP_UNDO_CHANGED") end
 	return #list
 end
 
@@ -21523,7 +22097,7 @@ function Engine.SkippedOut()
 	local sk = skippedFor(guide.id)
 	if sk then
 		for s = 1, #steps do
-			if sk[s] == true and steps[s].when == nil and stepApplies(steps[s]) then
+			if sk[s] == true and steps[s].when == nil and stepApplies(steps[s]) and not Own.loopExitedStep(guide, s) then
 				sk[s] = nil
 				local ok, opens = pcall(nextOpen, s)
 				sk[s] = true
@@ -21563,11 +22137,14 @@ function Engine.Goto(i)
 	refreshPlayer()
 	if not Own.lookable(i) then return end
 	placing = nil
-	local sk = skippedFor(guide.id)
+	local sk, dismissed = skippedFor(guide.id)
 	if sk and sk[i] then
+		Own.forgetSkipConsequences(i)
 		sk[i] = nil
 		Own.markPassed(guide.id, i, false)
 		Own.skipRestore(guide.id, i)
+		if not next(sk) then ns.CharState().skipped[guide.id] = nil end
+		dismissed = Own.reopenReplaySkip(i)
 		-- A jumped step looked at again takes no jump, or the route would jump straight back.
 		if guide.steps[i].skipto then Own.keep(i) end
 	end
@@ -21583,6 +22160,7 @@ function Engine.Goto(i)
 		Own.view(i)
 	end
 	evaluate()
+	if dismissed then ns.Fire("STEP_UNDO_CHANGED") end
 	if pin and guide then ns.Fire("PLAYER_CHOSE_STEP", guide.id, pin) end
 end
 
@@ -21621,6 +22199,15 @@ end
 -- note, or a goal already done by live state).
 function Engine.ToggleGoal(stepIndex, goalIndex)
 	if not guide then return false end
+	local range, run = Own.activeReplay()
+	if range and stepIndex == current and stepIndex == run.at then
+		local goal = guide.steps[stepIndex].goals[goalIndex]
+		if goal and goal.t ~= "note" and goalDone(stepIndex, goalIndex, goal) and Own.goalsDone(stepIndex) then
+			run.visited = true
+			evaluate()
+			return true
+		end
+	end
 	local step = guide.steps[stepIndex]
 	local goal = step and step.goals[goalIndex]
 	if not goal or goal.t == "note" then return false end
@@ -21657,6 +22244,7 @@ function Engine.ToggleGoal(stepIndex, goalIndex)
 		return false
 	else
 		m[key] = "tick"
+		if range and stepIndex == run.at then run.visited = true end
 	end
 	placing, Own.hereDirty = nil, true
 	evaluate()
@@ -22229,6 +22817,34 @@ function Engine.CycleWaypoint(dir)
 	return false
 end
 
+function Engine.IsReplayingStep(index)
+	local range, run = Own.activeReplay()
+	return range ~= nil and run.at == index
+end
+
+function Own.currentLoop()
+	local ranges = guide and computed and Own.loopsOf(guide)
+	if not ranges then return nil end
+	local run = Own.loopRun(guide)
+	for _, range in pairs(ranges.starts) do
+		if computed >= range.first and computed <= range.last and not (run and run.exited[range.to]) then return range end
+	end
+end
+
+function Engine.CanContinueRoute()
+	return Own.currentLoop() ~= nil
+end
+
+function Engine.ContinueRoute()
+	local range = Own.currentLoop()
+	if not range then return false end
+	Own.leaveReplay(range)
+	Own.replayOrigin[guide] = nil
+	pin, pinDone, aim, placing, lastSig = nil, nil, nil, nil, nil
+	evaluate()
+	return true
+end
+
 -- Forget check-offs, skips, the saved view, the end reached and the finish
 -- recorded for the active guide from where the player is in it: placed again
 -- as if just opened, it tells its end again only when the player gets there
@@ -22247,6 +22863,23 @@ end
 -- as well.
 function Engine.ResetProgress(everything)
 	if not guide then return end
+	if Own.stepUndo and Own.stepUndo.guideId == guide.id then
+		Own.stepUndo = nil
+		ns.Fire("STEP_UNDO_CHANGED")
+	end
+	local ranges = Own.loopsOf(guide)
+	if ranges then
+		local state = ns.CharState()
+		if state.routeLoopRuns then state.routeLoopRuns[guide.id] = nil end
+		completedFired[guide.id] = nil
+		Own.replayOrigin[guide] = nil
+		for _, range in pairs(ranges.starts) do Own.resetReplayMarks(range) end
+	end
+	if Own.looping(guide) then
+		Own.restartLap()
+		evaluate()
+		return
+	end
 	refreshPlayer()
 	local state = ns.CharState()
 	local id = guide.id
@@ -22269,6 +22902,9 @@ function Engine.ResetProgress(everything)
 	-- Keys are a step's number ("skipped", "when", "whenPassed") or "step:goal" ("manual",
 	-- an optional goal's skip). Nothing is behind anchor 0.
 	local anchor = not everything and logReady and anchorStep(nil) or 0
+	-- Resetting a guide also reopens arrivals after the loops. A live visit
+	-- can outlast its saved check-off until this session ends.
+	if ranges then Own.clearArrivals(math.max(anchor, 1)) end
 	for field, t in pairs(held) do
 		for k, v in pairs(type(t) == "table" and t or NONE) do
 			local s = type(k) == "number" and k or tonumber(tostring(k):match("^(%d+)"))
