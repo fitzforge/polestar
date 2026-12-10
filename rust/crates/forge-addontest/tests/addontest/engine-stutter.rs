@@ -290,12 +290,16 @@ fn the_while_here_build_reads_the_quest_log_once() {
 		C_QuestLog.GetNumQuestLogEntries = function(...) reads = reads + 1 return n(...) end
 		local list = {{}}
 		stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.5)
+		local noopReads = reads
+		reads = 0
+		stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.5)
 		for _, e in ipairs(E.GetWhileHereList and E.GetWhileHereList() or {{}}) do list[#list + 1] = e.quest or (e.goal and e.goal.quest) or e.kind end
-		emit({{ reads = reads, step = E.GetStepIndex(), lines = #list }})"#
+		emit({{ noopReads = noopReads, reads = reads, step = E.GetStepIndex(), lines = #list }})"#
 		),
 	);
-	// Base: 7 reads of the log over the update.
-	assert_eq!(out, json!({ "reads": 3, "step": 1, "lines": 3 }));
+	// Base: 7 reads of the log over the update. An unchanged QUEST_LOG_UPDATE skips hereBuild (2 reads);
+	// a real hereBuild (triggered here by ZONE_CHANGED_NEW_AREA) still reads the log once per pass (3 reads).
+	assert_eq!(out, json!({ "noopReads": 2, "reads": 3, "step": 1, "lines": 3 }));
 }
 
 // Background tabs and While-here candidate scans wait during combat (Compat.InCombat),
