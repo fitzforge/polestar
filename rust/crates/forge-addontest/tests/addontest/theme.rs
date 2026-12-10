@@ -1110,10 +1110,12 @@ fn skins_wow_forever_draws_the_client_s_atlas_blizzard_the_retail_sheet_classic_
 	assert_eq!(out["houseGame"], false);
 }
 
-// #312 -> Quest Tracker refresh: Forever's guide strip tabs are now plain gold
-// labels over the full-width Options divider (flushPlain, no Options_Tab
-// outlines on the frameless guide window), while the Options window tabs keep
-// the client's own Options_Tab outlines at 26 and 23 high.
+// #312 -> Quest Tracker refresh: Forever's guide strip tabs are plain gold
+// labels over the Options divider (flushPlain, no Options_Tab outlines on the
+// guide window), the divider 4 in from the window's sides, inside its thin
+// bronze line (Transparent off: the window has its ground and line again),
+// while the Options window tabs keep the client's own Options_Tab outlines at
+// 26 and 23 high.
 #[test]
 fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_window_s_edge_312() {
 	let out = run_with(
@@ -1147,9 +1149,9 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 	);
 	assert_eq!(out["strip"], 28, "Forever's guide strip uses the standard 28 height");
 	assert_eq!(out["active"]["lit"], false, "guide tab draws no list highlight");
-	assert_eq!(out["active"]["outline"], false, "frameless guide tab draws no boxy tab outline");
+	assert_eq!(out["active"]["outline"], false, "the guide tab draws no boxy tab outline");
 	assert_eq!(out["rest"]["outline"], false, "resting guide tab draws no boxy tab outline");
-	assert_eq!(out["line"], json!(["atlas:Options_HorizontalDivider", "BOTTOMLEFT", "BOTTOMLEFT", 0, 1]), "the Settings divider runs full width along the strip's foot");
+	assert_eq!(out["line"], json!(["atlas:Options_HorizontalDivider", "BOTTOMLEFT", "BOTTOMLEFT", 4, 1]), "the Settings divider along the strip's foot, inside the window's line");
 	let options = out["options"].as_array().unwrap();
 	assert!(options.len() > 1);
 	assert!(options.iter().all(|t| t["lit"] == false && truthy(&t["outline"]) && t["inset"] == 0), "outline tabs at the client's own place");
@@ -1332,9 +1334,13 @@ fn skins_forever_s_progress_bar_draws_its_own_fill_to_the_bar_s_value_the_frame_
 		local big = Polestar.Widgets.Checkbox(UIParent, function() end); big:SetSize(18, 18)
 		T.SKIN_PAINT.forever.checkbox(big)
 		out.tick = { small = small.psSkin.kit.check:GetWidth(), big = big.psSkin.kit.check:GetWidth() }
-		-- Forever's guide window floats frameless (no outer edge frame, unboxed goals).
+		-- Transparent off: Forever's guide window has its edge (the thin bronze line round its ground);
+		-- Transparent on: it floats frameless, no edge.
 		local F = PolestarGuideFrame
 		out.edgeShown = F.psSkin and F.psSkin.kit and F.psSkin.kit.edge and F.psSkin.kit.edge:IsShown() or false
+		Polestar.Set("ui.style", "transparent")
+		out.edgeClear = F.psSkin.kit.edge:IsShown()
+		Polestar.Set("ui.style", "standard")
 		out.pad = { T.Metric("guidePad", 14), T.Metric("guideLitInset", 4) }
 		local lit
 		for _, r in ipairs(GF.rows or {}) do
@@ -1361,7 +1367,8 @@ fn skins_forever_s_progress_bar_draws_its_own_fill_to_the_bar_s_value_the_frame_
 	assert_eq!(out["cap"], json!([16.5]), "the 33-pixel 2x cap drawn 16.5 wide");
 	assert_eq!(out["tick"]["big"], 26, "the Settings panel box as before");
 	assert!((out["tick"]["small"].as_f64().unwrap() - 15.0 * 26.0 / 18.0).abs() < 1e-9, "a 15 box: the art in the same proportion");
-	assert_eq!(out["edgeShown"], false, "Forever's guide window floats frameless with no outer edge frame");
+	assert_eq!(out["edgeShown"], true, "Transparent off: Forever's guide window wears its edge");
+	assert_eq!(out["edgeClear"], false, "Transparent on: Forever's guide window floats frameless with no edge");
 	assert_eq!(out["pad"], json!([10, 4]), "Forever uses compact Quest Tracker padding");
 	assert_eq!(out["lit"], false, "Forever's goal rows float unboxed");
 	assert_eq!(out["hearth"], json!({ "bar": false, "line": true, "lineH": 3, "pad": 12, "lit": 4 }), "Hearth: the game's bar put away, the house's slim line, its own sizes");
@@ -1509,8 +1516,9 @@ fn blizzard_s_tab_close_glyph_stays_shown_after_a_look_that_hid_it_and_dims_with
 // Blizzard is the game's own damage meter, not WoW Forever in grey: the guide window's ground is the meter's window
 // art (no fill under it), its header flat charcoal over the tab strip and the navigator, its parts parted by grey
 // hairlines, its selected row (the active tab, the current goal) flat grey, the navigator's buttons, a tab's close
-// and a heads-up card's close their glyphs alone, nothing under the focus; WoW Forever keeps its black body, its
-// square plates, its bronze rods and its gold-lit goal.
+// and a heads-up card's close their glyphs alone, nothing under the focus; WoW Forever keeps its own ground
+// (Transparent off), the Quest Tracker's bronze rods, bare glyphs and unboxed goals, and floats frameless with
+// Transparent on.
 #[test]
 fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() {
 	let out = run_with(
@@ -1555,6 +1563,8 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 		local out = { blizzard = look() }
 		Polestar.Set("ui.skin", "forever")
 		out.forever = look()
+		Polestar.Set("ui.style", "transparent")
+		out.foreverClear = { fill = F.psSkin.bg:IsShown(), edge = F.psSkin.kit.edge:IsShown() }
 		emit(out)"#,
 		r#"C_Texture = { GetAtlasInfo = function(name)
 			return { file = "atlas:" .. name, leftTexCoord = 0, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 1, width = 110, height = 110 }
@@ -1568,10 +1578,11 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 	);
 	assert_eq!(
 		out["forever"],
-		json!({ "ground": false, "fill": false, "plate": false, "glyph": 1, "header": true, "bar": false, "lit": false, "tab": false, "close": 1,
+		json!({ "ground": false, "fill": true, "plate": false, "glyph": 1, "header": true, "bar": false, "lit": false, "tab": false, "close": 1,
 			"card": 1, "pct": 100, "separator": "9a7a34~" }),
-		"Forever's frameless Quest Tracker guide window"
+		"Forever's Quest Tracker guide window on its own ground"
 	);
+	assert_eq!(out["foreverClear"], json!({ "fill": false, "edge": false }), "Transparent on: Forever's guide window floats frameless");
 }
 
 #[test]

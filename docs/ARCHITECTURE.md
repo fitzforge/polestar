@@ -3166,8 +3166,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
 - **Missable quests** (`Core/Closes.lua`, setting `behavior.warnClosing`,
   default off). `Closes.For(q, title)` lists what taking `q` closes for good
   for this character: the guide accepts whose `closedBy` names `q`, across
-  every shown guide (indexed once, rebuilt on `GUIDES_REGISTERED` and
-  `PACKS_CHANGED`), and, with the quest database loaded, the quests whose
+  every shown guide (an index built as `Unlocks`' is: a few guides per frame
+  (4 ms), never in combat and never in `Closes.For`, started a few seconds
+  after login with the setting on or when it is turned on, built again on
+  `GUIDES_REGISTERED` and `PACKS_CHANGED` while the last one keeps
+  answering, each guide read once a session; `For` is nil until the first
+  one is built; `Closes.BuildNow()` builds it at once), and, with the quest
+  database loaded, the quests whose
   `excl` lists `q` (`QuestDB.ClosedBy`; `excl` is one-way for about one link
   in fifteen, so it is read from the closed quest's side). Left out: quests
   done or in the log, an accept whose guide is not for this character
@@ -3184,11 +3189,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   guide accept tells (its giver, the distance to the giver's point on this
   continent, its XP at the player's level), and Automation leaves that
   accept to the player; with nothing left it says nothing and holds nothing.
+  Before the first index is built the setting holds every offered accept
+  (what it closes is not known yet) and says nothing.
 - **What a quest unlocks** (`Core/Unlocks.lua`, the guide window's quest
   tooltips). `Unlocks.For(q)` lists `q`'s follow-ups for this character: the
   guide accepts whose `pre`/`preAll` names `q`, across every shown guide
-  (indexed once with each quest's accepts and turn-ins, rebuilt on
-  `GUIDES_REGISTERED` and `PACKS_CHANGED`), then, with the quest database
+  (an index of each quest's accepts and turn-ins, built a few guides per
+  frame (4 ms) a few seconds after login, never in combat and never in a
+  tooltip; `For` is nil until it is built, so the first tooltips of a session
+  may lack these lines. `GUIDES_REGISTERED` and `PACKS_CHANGED` build it
+  again the same way while the last index keeps answering, and each guide is
+  read once a session, so a rebuild reads only the guides that came in;
+  a side shelf's steps are read from its source and nothing of them kept
+  (`Guides.ReadSteps`), and not at all when the source has no accept or
+  turn-in (most profession guides; `Closes`: no `closedBy`); a large source
+  (a profession guide's, up to 400 KB) is compiled in a frame of its own and
+  run in the next (`Guides.Pace`), so no frame goes far past the 4 ms;
+  `Unlocks.BuildNow()` builds it at once), then, with the quest database
   loaded, the quests whose `pre`/`preAll` lists `q` (`QuestDB.FollowUps`,
   read from the follow-up's side, built on the first ask). Left out: quests
   done or in the log, and ones the character can never take (as in
@@ -4411,16 +4428,18 @@ change hides them:
   dark warm ground (no rock, no streaks, and a clean translucent dark sidebar
   without marble, `flatInset`), Blizzard the rock with its top streaks and
   marble insets;
-- the guide window and the toasts (`psLight`): Forever floats frameless over
-  the world like the client's Quest Tracker (no opaque ground or outer border,
-  outlined text, `kit.frameless`), with the primary double-rod header
+- the guide window and the toasts (`psLight`): Forever wears the client's
+  Quest Tracker parts, the primary double-rod header
   (`UI-QuestTracker-Primary-Objective-Header`, `Theme.KitNav`) behind the
   navigator and bare gold icons (`kit.bareIcons`), the single-rod subheader
   (`headerSub`) and gold title (`goldHeader`) on the focus row, clean gold tab
   labels over `Options_HorizontalDivider` (`flushBare`, `flushPlain`), and
-  unboxed floating goal rows (`rowLit = false`); its toasts (`psLight`) and
-  standalone docked cards keep a translucent dark warm ground inside the micro
-  menu box's bronze line; Blizzard's own
+  unboxed goal rows (`rowLit = false`); the guide window, its toasts
+  (`psLight`) and standalone docked cards wear a translucent dark warm ground
+  at the window's opacity inside `UI-Frame-Inner`'s thin bronze line, and in
+  the Transparent style the guide window floats frameless over the world
+  like the Quest Tracker (no ground, border or headers, outlined text, as
+  every look's transparent window); Blizzard's own
   damage meter, apart from Forever's look (its window's ground cut at its
   slices with no other fill, its flat charcoal header over the tab strip and
   navigator, `kit.headerFill`, grey hairlines, its selected row flat grey,
