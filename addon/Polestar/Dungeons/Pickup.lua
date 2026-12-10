@@ -2923,9 +2923,9 @@ end
 local function route(key, plan, outside, open, start)
 	local from = start or ns.PlayerPoint()
 	local whole = stopsOf(plan, from, outside)
-	local gates = eliteGates(plan, whole)
 	local finish = not open and finishOf(plan) or nil
 	local stops, parts = splitStops(whole, from)
+	local gates = eliteGates(plan, stops)
 	local cached = cachedTravel()
 	local opts = { travel = cached }
 	if from then
