@@ -13772,6 +13772,9 @@ Own.logSnapTickedN = 0
 Own.bagSnap = {}
 Own.bagSnapGuide = nil
 Own.hereQuests = {}
+Own.hereQdbLoaded = nil
+Own.hereCodexLoaded = nil
+Own.hereMap = nil
 Own.guideMetaCache = setmetatable({}, { __mode = "k" })
 
 -- Per-guide structural metadata (built once per steps table): quests with
@@ -14079,7 +14082,11 @@ local function evaluate(now, fromFlush)
 	if nonTick or playerChanged or logStruct or bagWhenChanged then
 		Own.keptVer = Own.keptVer + 1
 	end
-	if not Own.hereDirty and (logStruct or playerChanged or uptoTicked) then
+	local Q, X = ns.QuestDB, ns.Codex
+	local hereEnvChanged = ((Q and Q.IsLoaded and Q.IsLoaded()) and true or false) ~= Own.hereQdbLoaded
+		or ((X and X.IsLoaded and X.IsLoaded()) and true or false) ~= Own.hereCodexLoaded
+		or (Compat().GetPlayerMapPosition() or false) ~= Own.hereMap
+	if not Own.hereDirty and (logStruct or playerChanged or uptoTicked or hereEnvChanged) then
 		Own.hereDirty = true
 	elseif not Own.hereDirty and logTicked then
 		for i = 1, Own.logSnapTickedN do
@@ -18779,6 +18786,10 @@ end
 function Own.hereBuild()
 	Own.hereDirty = false
 	Own.hereOwed = false
+	local Q, X = ns.QuestDB, ns.Codex
+	Own.hereQdbLoaded = (Q and Q.IsLoaded and Q.IsLoaded()) and true or false
+	Own.hereCodexLoaded = (X and X.IsLoaded and X.IsLoaded()) and true or false
+	Own.hereMap = Compat().GetPlayerMapPosition() or false
 	local pc = Compat().GetPlayerWorldPosition()
 	local aimed = false
 	if Own.hereGuide ~= guide then
@@ -22673,7 +22684,10 @@ for _, event in ipairs({ "ZONE_CHANGED_INDOORS", "MINIMAP_UPDATE_ZOOM" }) do
 	ns.RegisterEvent(event, function() askedUpdate("indoors") end)
 end
 -- The quest database says which quest collects count the bags (Own.bagCollect).
-ns.On("QUESTDB_LOADED", onUpdateEvent)
+ns.On("QUESTDB_LOADED", function()
+	Own.hereDirty = true
+	requestUpdate()
+end)
 -- The Hearthstone's cooldown started, ended or the bind moved (QoL/Hearth.lua).
 ns.On("QOL_HEARTH_CHANGED", onUpdateEvent)
 ns.On("TIMED_PULL", onUpdateEvent) -- a timed hand-in pulled forward or let go (Own.timedAim)
