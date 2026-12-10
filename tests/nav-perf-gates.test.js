@@ -393,7 +393,7 @@ test('PathJobs caps background FindMany and background Find slices at 57 fps eve
 
 	assert.ok(r.bgMany <= r.bgBudget + 0.01, `background FindMany stays <= bgBudget (${r.bgMany} <= ${r.bgBudget})`);
 	assert.ok(r.bgLeg <= r.bgBudget + 0.01, `background later-leg Find stays <= bgBudget (${r.bgLeg} <= ${r.bgBudget})`);
-	assert.ok(r.fgWalk >= 5.5, `foreground Find still gets rush budget (${r.fgWalk})`);
+	assert.ok(r.fgWalk >= 2.5 && r.fgWalk <= 3.1, `foreground Find at 57 fps stays capped at lowFpsRushBudget (${r.fgWalk})`);
 });
 
 test('Safe.many caches proven dead ends per goal for the session and ClearCaches resets them (#5124)', () => {
@@ -472,4 +472,297 @@ test('Pins minimap skips sub-pixel rotating jitter and redundant metadata reads 
 	assert.equal(r.jitterDraws, 0, 'sub-pixel facing jitter triggers zero minimap redraws');
 	assert.ok(r.jitterCVars <= 12, `metadata CVar read at <=10 Hz on skipped frames (${r.jitterCVars} in 60 frames)`);
 	assert.equal(r.turnDraws, 1, 'real rotation past DRAW_PX redraws immediately');
+});
+
+test('PathJobs caps foreground Find and Rush slices on 41 fps (24 ms game) frames instead of scaling up', () => {
+	const r = runAddon({
+		stubs: ['stub_encoding.lua', 'stub_packs.lua'],
+		before: packSetup(),
+		addons: ['Polestar_Nav'],
+		script: `
+			local Path = Polestar_NavEngine
+			local frames = {}
+			Path.after = function(fn) frames[#frames + 1] = fn end
+			local now = 0
+			Path.clock = function() now = now + 0.05; return now end
+			GetFramerate = function() return 41 end
+			local function measure(rush)
+				Path.Rush(rush)
+				local job = Path.Find(0, { x = -651.7, y = 1270.2 }, { x = 2246.1, y = 239.8, z = 34.3 }, function() end, { profile = "Horde" })
+				local maxBudget, maxSpent = 0, 0
+				for i = 1, 50 do
+					local fn = table.remove(frames, 1)
+					if not fn then break end
+					local start = now
+					fn()
+					local spent = now - start
+					if (Path.lastSlice or 0) > maxBudget then maxBudget = Path.lastSlice end
+					if spent > maxSpent then maxSpent = spent end
+					now = start + spent + 24.0
+					stub.now = stub.now + (spent + 24.0) / 1000
+				end
+				Path.Cancel(job)
+				while #frames > 0 do table.remove(frames, 1)() end
+				return { maxBudget = maxBudget, maxSpent = maxSpent }
+			end
+			emit({
+				normal = measure(false),
+				rush = measure(true),
+				lowFpsBudget = Path.lowFpsBudget,
+				lowFpsRushBudget = Path.lowFpsRushBudget,
+				sliceMax = Path.sliceMax,
+			})
+		`,
+	}).emitted[0];
+
+	assert.ok(r.normal.maxBudget <= r.lowFpsBudget + 0.01, `normal 41 fps budget <= ${r.lowFpsBudget} (${r.normal.maxBudget})`);
+	assert.ok(r.normal.maxSpent <= r.lowFpsBudget + 0.35, `normal 41 fps spent <= ${r.lowFpsBudget + 0.35} (${r.normal.maxSpent})`);
+	assert.ok(r.rush.maxBudget <= r.lowFpsRushBudget + 0.01, `rush 41 fps budget <= ${r.lowFpsRushBudget} (${r.rush.maxBudget})`);
+	assert.ok(r.rush.maxSpent <= r.lowFpsRushBudget + 0.35, `rush 41 fps spent <= ${r.lowFpsRushBudget + 0.35} (${r.rush.maxSpent})`);
+	assert.ok(r.rush.maxBudget > r.normal.maxBudget, `rush still beats normal on slow frames (${r.rush.maxBudget} > ${r.normal.maxBudget})`);
+});
+
+test('PathGrid unpackField yields after decompression, accepts bare packed strings, and Rest/Idle pace region eviction', () => {
+	const dirRows = [];
+	const regionLines = [];
+	const floorInit = [];
+	for (let id = 1; id <= 8; id++) {
+		const solidEntries = [];
+		const floorEntries = [];
+		for (let j = 0; j < 20; j++) {
+			const r = 500 + id;
+			const c = 500 + j;
+			const key = r * 1024 + c;
+			solidEntries.push([key, makeSolidColumnChunk(10 + id)]);
+			dirRows.push([key, id]);
+		}
+		floorEntries.push([id, [zlib.deflateSync(Buffer.from('AA'))]]);
+		floorInit.push(`[${id}] = ${id}`);
+		const blob = makeRegionBlob({ 'packed.floor': floorEntries, solidColumns: solidEntries });
+		regionLines.push(`D.regions[${id}] = ${luaQuote(blob)}`);
+	}
+	dirRows.sort((a, b) => a[0] - b[0]);
+	const dirBuf = Buffer.alloc(dirRows.length * 4);
+	dirRows.forEach(([k, id], i) => {
+		dirBuf.writeUIntBE(k, i * 4, 3);
+		dirBuf[i * 4 + 3] = id;
+	});
+	// Valid 4x4 (16-cell) walkable ground grid ('Q' = sym 16 -> value 1, flags 0) and zero-delta heights ('X' = sym 23 -> delta 0).
+	const bareGridZlib = zlib.deflateSync(Buffer.from('Q'.repeat(16)));
+	const tableHeightZlib = zlib.deflateSync(Buffer.from('X'.repeat(16)));
+
+	const r = runAddon({
+		stubs: ['stub_encoding.lua'],
+		addons: [{ name: 'Polestar_Nav', files: navCoreFiles() }],
+		script: `
+			local Path = Polestar_NavEngine
+			local frames = {}
+			Path.after = function(fn) frames[#frames + 1] = fn end
+			local now = 0
+			Path.clock = function() return now end
+			local origDecompress = C_EncodingUtil.DecompressString
+
+			-- 1. Rest and Idle pace region eviction using evictPerFrame instead of clearing all regions in one frame.
+			local D = {
+				detailMap = 996,
+				format = 5,
+				cells = 128, nx = 1, ny = 1, cx0 = 0, cy0 = 0,
+				swim = 3, zstep = 2,
+				blocks = "zlib",
+				packed = { floor = { ${floorInit.join(', ')} } },
+				solidColumns = { detailMap = 996, directory = ${luaQuote(dirBuf)} },
+				regions = {},
+			}
+			${regionLines.join('\n\t\t\t')}
+			PolestarPathData = PolestarPathData or {}
+			PolestarPathData[996] = D
+			local side = 100 / 3
+			local keys = {}
+			for id = 1, 8 do
+				local x, y = (512 - (500 + id) - 0.5) * side, (512 - 519 - 0.5) * side
+				Path.FinalBodyBlocked(996, x, y, 10 + id, x + 2, y, 3)
+				keys[id] = (500 + id) * 1024 + 519
+			end
+			local function countPresent()
+				local c = 0
+				for id = 1, 8 do if D.solidColumns[keys[id]] ~= nil then c = c + 1 end end
+				return c
+			end
+			-- Rest with restRegions=4 and evictPerFrame=2 should evict 2 per frame (8 -> 6 -> 4).
+			Path.restRegions = 4
+			Path.evictPerFrame = 2
+			Path.FindCost(995, { x = 0, y = 0 }, { x = 1, y = 1 }, function() end)
+			local restSteps = {}
+			local steps = 0
+			while #frames > 0 and steps < 20 do
+				steps = steps + 1
+				table.remove(frames, 1)()
+				restSteps[#restSteps + 1] = countPresent()
+			end
+			local afterRest = countPresent()
+
+			-- Idle after restSeconds should also pace eviction 2 per frame (4 -> 2 -> 0) via C_Timer.After(0).
+			local idleTimers = {}
+			local origAfterTimer = C_Timer.After
+			C_Timer.After = function(delay, fn)
+				if delay == 0 then
+					idleTimers[#idleTimers + 1] = fn
+				else
+					origAfterTimer(delay, fn)
+				end
+			end
+			stub.advance(Path.restSeconds + 1)
+			local idleSteps = { countPresent() }
+			local idleGuard = 0
+			while #idleTimers > 0 and idleGuard < 10 do
+				idleGuard = idleGuard + 1
+				table.remove(idleTimers, 1)()
+				idleSteps[#idleSteps + 1] = countPresent()
+			end
+			C_Timer.After = origAfterTimer
+			local afterIdle = countPresent()
+
+			-- 2. unpackField accepts bare packed strings alongside { "..." } tables and yields right after DecompressString.
+			local D2 = {
+				format = 5,
+				cells = 4, nx = 1, ny = 1, cx0 = 0, cy0 = 0,
+				swim = 3, zstep = 2,
+				blocks = "zlib",
+				packed = {
+					grid = { [1] = ${luaQuote(bareGridZlib)} },
+					height = { [1] = { ${luaQuote(tableHeightZlib)} } },
+					floor = {},
+				},
+			}
+			PolestarPathData[994] = D2
+			local yields, decompressCalls, afterFirstFrame, sawBareGrid, sawTableHeight = 0, 0, nil, false, false
+			C_EncodingUtil.DecompressString = function(...)
+				decompressCalls = decompressCalls + 1
+				now = now + 10
+				return origDecompress(...)
+			end
+			local job = Path.Prefetch(994, 100, 100)
+			while #frames > 0 and yields < 10 do
+				yields = yields + 1
+				table.remove(frames, 1)()
+				if type(D2.grid) == "table" and D2.grid[1] == string.rep("Q", 16) then sawBareGrid = true end
+				if type(D2.height) == "table" and D2.height[1] == string.rep("X", 16) then sawTableHeight = true end
+				if yields == 1 then
+					afterFirstFrame = {
+						decompressCalls = decompressCalls,
+						hasGrid = type(D2.grid) == "table" and D2.grid[1] == string.rep("Q", 16),
+						hasHeight = type(D2.height) == "table" and D2.height[1] ~= nil,
+					}
+				end
+			end
+			C_EncodingUtil.DecompressString = origDecompress
+			local surfaces = Path.SurfacesAt(994, 100, 100, {})
+
+			emit({
+				restSteps = restSteps,
+				afterRest = afterRest,
+				idleSteps = idleSteps,
+				afterIdle = afterIdle,
+				yields = yields,
+				decompressCalls = decompressCalls,
+				afterFirstFrame = afterFirstFrame,
+				done = job and job.done == true,
+				bareGrid = sawBareGrid,
+				tableHeight = sawTableHeight,
+				surfaces = surfaces,
+			})
+		`,
+	}).emitted[0];
+
+	assert.equal(r.afterRest, 4, `Rest trims down to restRegions=4 (${r.afterRest})`);
+	assert.ok(r.restSteps.some((c) => c === 6) && r.restSteps.some((c) => c === 4), `Rest paces eviction 2 per frame (${JSON.stringify(r.restSteps)})`);
+	assert.equal(r.afterIdle, 0, `Idle evicts remaining regions down to 0 (${r.afterIdle})`);
+	assert.ok(r.idleSteps.some((c) => c === 2) && r.idleSteps[r.idleSteps.length - 1] === 0, `Idle paces eviction 2 per frame (${JSON.stringify(r.idleSteps)})`);
+	assert.equal(r.done, true, 'Prefetch completed cleanly on mixed bare-string + table packed fields');
+	assert.equal(r.bareGrid, true, 'bare string packed grid field decoded cleanly');
+	assert.equal(r.tableHeight, true, 'backward-compatible table packed height field decoded cleanly');
+	assert.equal(r.surfaces, 1, 'decoded cluster reports valid ground surface');
+	assert.equal(r.afterFirstFrame.decompressCalls, 1, `post-decompress slice() yielded immediately after first DecompressString (${JSON.stringify(r.afterFirstFrame)})`);
+	assert.equal(r.afterFirstFrame.hasGrid, true, 'first field cached before yielding');
+	assert.equal(r.afterFirstFrame.hasHeight, false, 'second field waited for next frame after post-decompress yield');
+	assert.ok(r.yields >= 3, `post-decompress slice() yielded after each field (${r.yields} frames)`);
+});
+
+test('Core/Perf attributes Polestar_Nav slices via Path.onSlice with zero overhead when off', () => {
+	const r = runAddon({
+		stubs: ['stub_encoding.lua', 'stub_packs.lua'],
+		before: `
+${packSetup()}
+rawset(Enum, "AddOnProfilerMetric", { SessionAverageTime = 0, RecentAverageTime = 1, EncounterAverageTime = 2, LastTime = 3, PeakTime = 4,
+	CountTimeOver1Ms = 5, CountTimeOver5Ms = 6, CountTimeOver10Ms = 7, CountTimeOver50Ms = 8, CountTimeOver100Ms = 9, CountTimeOver500Ms = 10, CountTimeOver1000Ms = 11 })
+profNav, profMine, profApp = 0, 0, 16
+C_AddOnProfiler = {
+	IsEnabled = function() return true end,
+	GetAddOnMetric = function(name, m)
+		if m == 3 then return name == "Polestar_Nav" and profNav or profMine end
+		return 0
+	end,
+	GetOverallMetric = function(m) if m == 3 then return profMine + profNav end return 0 end,
+	GetApplicationMetric = function(m) if m == 3 then return profApp end return 0 end,
+	GetTopKAddOnsForMetric = function() return {} end,
+}
+`,
+		addons: [
+			{ name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'Core/Perf.lua'] },
+			'Polestar_Nav',
+		],
+		login: true,
+		script: `
+			local P = Polestar.Perf
+			local Path = Polestar_NavEngine
+			local offHook = Path.onSlice
+			local fake = 0
+			debugprofilestop = function() return fake end
+			Path.clock = function() fake = fake + 0.5; return fake end
+			local frames = {}
+			Path.after = function(fn) frames[#frames + 1] = fn end
+			local testAfter = Path.after
+
+			-- Start perf probe: Path.onSlice is hooked without wrapping Path.after.
+			SlashCmdList.POLESTAR("perf")
+			local onHook = type(Path.onSlice) == "function"
+			local afterUntouched = Path.after == testAfter
+
+			-- Run a slice that takes ~3.5 ms and simulate C_AddOnProfiler attributing 3.5 ms to Polestar_Nav.
+			local job = Path.Find(0, { x = -651.7, y = 1270.2 }, { x = 2246.1, y = 239.8, z = 34.3 }, function() end, { profile = "Horde" })
+			local fn = table.remove(frames, 1)
+			local t0 = fake
+			if fn then fn() end
+			local navMs = fake - t0
+			profMine, profNav, profApp = 0.4, navMs, 24
+			stub.advance(0.05)
+			-- Also verify 1-frame-lagged profiler LastTime reports prev-frame PathJobs instead of outside handlers.
+			profMine, profNav, profApp = 0.4, navMs, 24
+			stub.advance(0.05)
+			profMine, profNav, profApp = 0, 0, 16
+			Path.Cancel(job)
+			while #frames > 0 do table.remove(frames, 1)() end
+
+			local report = P.ReportText()
+			local stats = P.Stats()
+			SlashCmdList.POLESTAR("perf")
+			local stoppedHook = Path.onSlice
+			emit({
+				offHook = offHook,
+				onHook = onHook,
+				afterUntouched = afterUntouched,
+				stoppedHook = stoppedHook,
+				navStat = stats["timer Polestar_Nav/PathJobs"] ~= nil,
+				report = report,
+			})
+		`,
+	}).emitted[0];
+
+	assert.equal(r.offHook, false, 'Path.onSlice is false (disabled) when perf probe is off');
+	assert.equal(r.onHook, true, 'Path.onSlice is hooked when perf probe is on');
+	assert.equal(r.afterUntouched, true, 'Path.after is not wrapped when Path.onSlice is available');
+	assert.equal(r.stoppedHook, false, 'Path.onSlice is restored to false when perf probe stops');
+	assert.equal(r.navStat, true, 'Perf.Stats records timer Polestar_Nav/PathJobs');
+	assert.ok(r.report.includes('timer Polestar_Nav/PathJobs'), `report names Polestar_Nav/PathJobs: ${r.report}`);
+	assert.ok(!r.report.includes('ms outside the handlers'), `no mystery outside-the-handlers blame for Polestar_Nav slice: ${r.report}`);
 });

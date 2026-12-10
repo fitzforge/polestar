@@ -132,18 +132,17 @@ end
 
 -- The frame budget is Path.budget (PathGrid.lua) at 60 fps or more: a search costs a fast frame at most that much,
 -- so a fast frame is never doubled (0.3.1 grew it to 8 ms at 100 fps or more, halving the frame rate while a search
--- ran). Below 60 fps a frame takes the same share of its own time (3 ms of a 60 fps frame: 6 ms at 30 fps, as far as
--- Path.slowScale times the budget), never more than Path.sliceMax: the path work a second stays what it is at 60
--- fps, so a window in the background (the client's 30 fps there) or a crowded town finds a walk as soon, and no frame
--- takes a slice longer than a 60 fps frame's rush. Searches wait out combat (pump), and for Path.calmSeconds after any
--- fight ends take Path.calmBudget a frame: the kill that ends a fight is when the game, the guide and the quest log
--- all update at once (loot, the quest log, a walk asked in the fight).
-Path.slowScale = 2
-Path.sliceMax = 6
-local function frameBudget(ms)
-	local fps = GetFramerate and GetFramerate()
-	if type(fps) ~= "number" or fps >= 60 or fps <= 0 then return ms end
-	return math.min(ms * math.min(60 / fps, Path.slowScale), Path.sliceMax)
+-- ran). Below 60 fps, when the game's own frame already exceeds the display period, slices are capped to
+-- Path.lowFpsBudget (or Path.lowFpsRushBudget during a new goal's rush) rather than scaled up, so a slow frame is
+-- never stretched into a visible hitch. Searches wait out combat (pump), and for Path.calmSeconds after any fight
+-- ends take Path.calmBudget a frame: the kill that ends a fight is when the game, the guide and the quest log all
+-- update at once (loot, the quest log, a walk asked in the fight).
+Path.sliceMax = 4
+Path.lowFpsBudget = 2.5
+Path.lowFpsRushBudget = 3
+local function frameBudget(ms, rush)
+	local cap = rush and Path.lowFpsRushBudget or Path.lowFpsBudget
+	return math.min(ms, cap, Path.sliceMax)
 end
 -- Every search's and batch's whole budget (pump): Path.jobBudget expansions, then it gives up ("budget"). A search
 -- that can't finish otherwise took 3-4 ms of every frame for as long as it ran (Fitz's 0.4.3-rc probe: one batch,
@@ -171,7 +170,7 @@ end
 -- fight (the kill that completes a step) waits out the fight and is rushed after it (0.4.2's rush had run out by
 -- then), within Path.rushHold seconds of the ask. It comes before the calm after a fight: the kill that completes a
 -- step is the step change the player waits on (0.4.2 took 1 ms a frame for that second).
-Path.rushBudget = 6
+Path.rushBudget = 4
 Path.rushSeconds = 2
 Path.rushHold = 30
 local rushAsked, rushUntil -- GetTime() of the ask (nil: no rush), of the rush's end (nil: not started)
@@ -198,9 +197,8 @@ end
 --     while frames keep fitting, a frame that runs to two periods right after one that fitted (a refresh missed
 --     after a slice) halves it, and it then holds for Path.lockHold seconds before it grows again, so a missed
 --     refresh comes back seconds apart, not every few frames. A frame at neither ends the hold to the period;
---   - a frame that already misses the period (under 60 fps), two in a row (one is a missed refresh): a shorter slice
---     wins nothing there, so the budget is frameBudget's, as before: the path work a second stays what it is at 60
---     fps.
+--   - a frame that already misses the period (under 60 fps), two in a row (one is a missed refresh): cap slices at
+--     Path.lowFpsBudget (Path.lowFpsRushBudget during a rush) instead of scaling up, so slow frames stay smooth.
 -- After a pause (the queue empty, combat) the first slice has no last frame to go by: it takes the room the last
 -- slice had, if that was within Path.roomSeconds, else Path.sliceMin (the next frame has a frame to go by).
 local DEFAULT_FRAME_MS = 1000 / 60
@@ -219,7 +217,7 @@ local adaptedFrameMs = DEFAULT_FRAME_MS
 local lockSlice, lockHeld = nil, 0 -- the slice while frames are held to the period (nil: not held); GetTime() it holds to
 local probeAt = 0 -- GetTime() before which no slice is doubled to ask whether frames are held to the period
 local room, roomAt = math.huge, -math.huge -- the last frame's room for a slice (ms; huge: no limit) and its GetTime()
-Path.burstEvery, Path.burstBudget = 4, 4.5
+Path.burstEvery, Path.burstBudget = 4, 3.5
 local lastBurst, rushFrames = false, 0 -- the last slice was a rush burst (below); frames sliced in rushes
 local function clampPeriod(ms)
 	local lo, hi = Path.frameMsMin or 4, Path.frameMsMax or 20
@@ -248,13 +246,19 @@ end
 function Path.EffectiveFrameMs()
 	return Path.frameMs ~= DEFAULT_FRAME_MS and Path.frameMs or clampPeriod(adaptedFrameMs)
 end
-local function headroom(budget, now, t)
+local function headroom(budget, now, t, rush)
 	local at, spent, before = lastAt, lastSpent, lastDelta
 	local tol, low = Path.lockTolerance, Path.sliceMin
 	if not at then
 		lastDelta = nil
-		if t - roomAt > Path.roomSeconds then return math.min(budget, low) end
-		return room == math.huge and budget or math.max(low, math.min(budget, room))
+		local fps = GetFramerate and GetFramerate()
+		local slow = type(fps) == "number" and fps > 0 and fps < 60
+		if t - roomAt > Path.roomSeconds then return math.min(budget, low), slow end
+		local cap = room == math.huge and budget or math.max(low, math.min(budget, room))
+		if slow then
+			return math.min(cap, frameBudget(budget, rush)), true
+		end
+		return cap
 	end
 	local delta = now - at
 	local period = targetPeriod(delta, spent)
@@ -288,13 +292,14 @@ local function headroom(budget, now, t)
 		if abs(delta - 2 * period) <= 2 * tol and spent > low and t >= probeAt then
 			probeAt = t + Path.lockHold
 			room = low
-			return low
+			return low, true
 		end
-		room = math.huge
-		return frameBudget(budget), true
+		local cap = frameBudget(budget, rush)
+		room = cap
+		return cap, true
 	end
 	room = period - game - Path.headroomMargin
-	return math.max(low, math.min(budget, room))
+	return math.max(low, math.min(budget, room)), game > period
 end
 -- With the queue empty the router rests: the grid trees' pool stays with the search scratch, Grid.Rest trims the
 -- decoded graph to Path.graphRestKB and keeps Path.restTrees endpoint trees (the newest start's in the pool, for the next
@@ -312,11 +317,45 @@ end
 -- (Path.cacheKB) and the graph's rest size; given back after the five minutes as before after one.
 Path.restSeconds = 300
 Path.spareSeconds = 15
+-- Optional perf-probe hook: set by Core/Perf.lua while /polestar perf is on, false while off (zero overhead).
+Path.onSlice = false
 local rests = 0 -- times the queue emptied: a later rest makes an earlier rest's timers stale
+local function trimStep(mine, keep, viaTimer)
+	if mine ~= rests or #queue > 0 then
+		return
+	end
+	local onSlice = Path.onSlice
+	local t0 = onSlice and clock() or nil
+	local more = Grid.TrimRegions(keep, Path.evictPerFrame or 2)
+	if onSlice then
+		onSlice("Polestar_Nav/PathJobs", clock() - t0)
+	end
+	if more then
+		if viaTimer and C_Timer and C_Timer.After then
+			C_Timer.After(0, function()
+				trimStep(mine, keep, true)
+			end)
+		elseif Path.after then
+			Path.after(function()
+				trimStep(mine, keep, false)
+			end)
+		else
+			Grid.TrimRegions(keep)
+		end
+	end
+end
 local function rest()
-	Grid.Rest(Search.Release)
 	rests = rests + 1
 	local mine = rests
+	if Grid.Rest(Search.Release, Path.evictPerFrame or 2) then
+		if Path.after then
+			Path.after(function()
+				trimStep(mine, Path.restRegions or 6, false)
+			end)
+		else
+			Grid.TrimRegions(Path.restRegions or 6)
+		end
+	end
 	if C_Timer and C_Timer.After then
 		C_Timer.After(Path.spareSeconds, function()
 			if mine == rests and #queue == 0 then
@@ -325,7 +364,17 @@ local function rest()
 		end)
 		C_Timer.After(Path.restSeconds, function()
 			if mine == rests and #queue == 0 then
-				Grid.Idle()
+				local onSlice = Path.onSlice
+				local t0 = onSlice and clock() or nil
+				local more = Grid.Idle(Path.evictPerFrame or 2)
+				if onSlice then
+					onSlice("Polestar_Nav/PathJobs", clock() - t0)
+				end
+				if more then
+					C_Timer.After(0, function()
+						trimStep(mine, 0, true)
+					end)
+				end
 			end
 		end)
 	else
@@ -356,17 +405,15 @@ local function slices()
 	local rush = rushing(t)
 	local at0 = #queue > 0 and nextJob() or nil
 	local fg = at0 and foreground(queue[at0]) or false
-	local rawBudget = (fg and rush and Path.rushBudget) or (t < calmUntil and Path.calmBudget) or Path.budget
-	local budget, overPeriod = headroom(rawBudget, now, t)
+	local rawBudget = math.min((fg and rush and Path.rushBudget) or (t < calmUntil and Path.calmBudget) or Path.budget, Path.sliceMax)
+	local budget, overPeriod = headroom(rawBudget, now, t, fg and rush)
 	-- The rush's burst (#3640): while a new goal has no path yet, at most Path.rushSeconds, one frame in
-	-- Path.burstEvery may take up to Path.burstBudget whatever the headroom. On a loaded machine (15 ms game frames) the
-	-- headroom alone holds ~1.2 ms of path work a frame and a route takes 5-7 s; with the burst about half that, for
-	-- one slower frame in four for at most two seconds. Outside the rush, the headroom only.
+	-- Path.burstEvery may take up to Path.burstBudget whatever the headroom (never on frames already over the period).
 	lastBurst = false
-	if fg and rush then
+	if fg and rush and not overPeriod then
 		rushFrames = rushFrames + 1
 		if rushFrames % Path.burstEvery == 0 and budget < Path.burstBudget then
-			budget, lastBurst = math.min(Path.burstBudget, Path.rushBudget), true
+			budget, lastBurst = math.min(Path.burstBudget, Path.rushBudget, Path.sliceMax), true
 		end
 	end
 	local bgCap = overPeriod and Path.bgSlowBudget or Path.bgBudget
@@ -450,9 +497,18 @@ local function slices()
 	if #queue == 0 then
 		lastAt = nil
 		rest()
+		local onSlice = Path.onSlice
+		if onSlice then
+			onSlice("Polestar_Nav/PathJobs", clock() - now)
+		end
 	else
+		local spent = clock() - now
 		prevSpent = lastAt and lastSpent or nil
-		lastAt, lastSpent = now, clock() - now
+		lastAt, lastSpent = now, spent
+		local onSlice = Path.onSlice
+		if onSlice then
+			onSlice("Polestar_Nav/PathJobs", spent)
+		end
 	end
 end
 
