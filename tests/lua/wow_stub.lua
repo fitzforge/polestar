@@ -14,6 +14,8 @@
 --                            timers due as the frame starts; one a timer makes for now (C_Timer.After(0)) runs
 --                            next frame, as in the client
 --   stub.runTimers()         run timers due now, and the ones they make for now, to the end
+--   stub.clock("real"|"frame") debugprofilestop runs within a frame too (CPU time), or reads game time alone
+--                            (the default); stub.spend(ms) charges a frame's work to it (see debugprofilestop)
 --   stub.addonLoaded(name)   fire ADDON_LOADED(name)
 --   stub.login()             PLAYER_LOGIN then PLAYER_ENTERING_WORLD(true, false)
 --   stub.messages            every chat line the addon printed
@@ -1241,7 +1243,27 @@ function date(fmt, t)
 	if fmt:sub(1, 1) ~= "!" then fmt = "!" .. fmt end
 	return os.date(fmt, t or (stub.epoch + math.floor(stub.now)))
 end
-function debugprofilestop() return stub.now * 1000 end
+-- The client's profile clock (ms). By default it reads the stub's game time, so it stands still within a frame:
+-- every timing test comes out the same on every machine, but a slicer that stops at its budget never sees one
+-- spent, and a frame over budget can't be seen. A test that needs the clock to run within a frame says so:
+--   stub.clock("real")  it also runs with this process's CPU time, as the client's runs during a frame's work
+--   stub.clock("frame") back to game time alone (the default)
+--   stub.spend(ms)      work that costs `ms`, in either mode: the same on every machine, for a test that sets
+--                       what each call costs
+-- Both change this function's answer, not the function, so addon files that keep debugprofilestop in a local at
+-- load read them too. POLESTAR_STUB_CLOCK=real starts every run on the real clock (a probe of which frames go
+-- over their budget). GetTime stays the frame's time, as in the client.
+local clockReal, clockBase, clockSpent = os.getenv("POLESTAR_STUB_CLOCK") == "real", os.clock(), 0
+function stub.clock(mode)
+	assert(mode == "real" or mode == "frame", 'stub.clock: "real" or "frame"')
+	clockReal, clockBase = mode == "real", os.clock()
+end
+function stub.spend(ms) clockSpent = clockSpent + ms end
+function debugprofilestop()
+	local t = stub.now * 1000 + clockSpent
+	if clockReal then t = t + (os.clock() - clockBase) * 1000 end
+	return t
+end
 function GetFramerate() return 60 end
 function GetBuildInfo() return "1.60.1", stub.clientBuild or "70338", "Oct  1 2026", 16001 end
 function GetLocale() return "enUS" end
