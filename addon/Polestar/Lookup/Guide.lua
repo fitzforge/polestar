@@ -1727,6 +1727,13 @@ function Lookup.Guide(kind, id, index, count)
 	if not def then return nil, err end
 	local ok, regErr = register(def)
 	if not ok then return nil, regErr end
+	local s = ns.CharState()
+	if def.lookup and def.lookup.count and def.lookup.count > 1 then
+		if type(s.lookupCounts) ~= "table" then s.lookupCounts = {} end
+		s.lookupCounts[def.id] = def.lookup.count
+	elseif type(s.lookupCounts) == "table" then
+		s.lookupCounts[def.id] = nil
+	end
 	return openTab(def.id, true)
 end
 
@@ -1753,12 +1760,13 @@ ns.OnInit(function()
 	end
 	ids[#ids + 1] = s.guide
 	local C = Codex()
+	local counts = type(s.lookupCounts) == "table" and s.lookupCounts or nil
 	local pickups = {}
 	for _, gid in ipairs(ids) do
 		local kind, id = Lookup.ParseGuideId(gid)
 		if kind and (planners[kind] or enabled()) and C and not ns.Guides.Get(gid) and C.Load() then
 			local missingPosition = kind == "pickup" and not ns.PlayerPoint()
-			local def = Lookup.BuildGuide(kind, id)
+			local def = Lookup.BuildGuide(kind, id, nil, counts and counts[gid] or nil)
 			if def and def.id == gid and register(def) and missingPosition then pickups[gid] = def end
 		end
 	end
