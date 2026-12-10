@@ -1818,7 +1818,34 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 	elseif bakedPath and bakedPath.c == c and progress and progress.generation == snapshot.generation
 		and Trail.BakedHeight(bakedPath, progress.sourceAlong)
 		and progress.sourceAlong + db.groundAhead < bakedPath.coverage then
-		path, along, dist = bakedPath, progress.sourceAlong, progress.off
+		local srcAlong, srcOff = progress.sourceAlong, progress.off
+		-- Walk.Aim updates progress at 20 Hz while the ground trail paints every display frame (60-144 fps):
+		-- projecting locally around progress.sourceAlong removes the 20 Hz sawtooth snap while walking
+		-- without ever scanning globally or jumping across U-turn branches.
+		if type(progress.px) == "number" and type(progress.py) == "number" then
+			local mdx, mdy = px - progress.px, py - progress.py
+			local reach = math.min(12, math.sqrt(mdx * mdx + mdy * mdy) + 4)
+			local liveAlong, liveOff = Trail.NearestLocal(bakedPath, px, py, srcAlong, reach)
+			if liveAlong and Trail.BakedHeight(bakedPath, liveAlong)
+				and liveAlong + db.groundAhead < bakedPath.coverage then
+				srcAlong, srcOff = liveAlong, liveOff
+			end
+		elseif bakedPath._sa ~= srcAlong or bakedPath._at ~= progress.at or bakedPath._gen ~= progress.generation then
+			bakedPath._sa, bakedPath._at, bakedPath._gen, bakedPath._px, bakedPath._py = srcAlong, progress.at, progress.generation, px, py
+		elseif bakedPath._px and ((px - bakedPath._px) ^ 2 + (py - bakedPath._py) ^ 2) > 1e-6 then
+			local mdx, mdy = px - bakedPath._px, py - bakedPath._py
+			local reach = math.min(12, math.sqrt(mdx * mdx + mdy * mdy) + 4)
+			local a0 = Trail.NearestLocal(bakedPath, bakedPath._px, bakedPath._py, srcAlong, 6)
+			local a1, liveOff = Trail.NearestLocal(bakedPath, px, py, srcAlong, reach)
+			if a0 and a1 then
+				local cand = srcAlong + (a1 - a0)
+				if cand >= 0 and Trail.BakedHeight(bakedPath, cand)
+					and cand + db.groundAhead < bakedPath.coverage then
+					srcAlong, srcOff = cand, liveOff
+				end
+			end
+		end
+		path, along, dist = bakedPath, srcAlong, srcOff
 		heights.path, heights.along, heights.source = path, along, "baked-strip"
 	else
 		path = paths[1] and smoothPath(paths[1])

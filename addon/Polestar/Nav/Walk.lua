@@ -1829,6 +1829,7 @@ local function takeBaked(pc, px, py)
 		left[i] = left[i + 1] + sqrt(dx * dx + dy * dy)
 	end
 	idx, failed, wanted, hubs = 1, false, false, nil
+	if P and P.Rush then P.Rush(false) end
 	Nav.follow.Reset(fstate)
 	Nav.follow.Mark(ptsX, ptsY, ptsZ, left, m, fstate)
 	if Walk.Split then Walk.Split() end
@@ -1992,7 +1993,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	local ax, ay = Nav.follow.Step(ptsX, ptsY, ptsZ, left, count, fstate, px, py, stop, join, look, outdoors, reach)
 	idx = fstate.idx
 	aimC, aimX, aimY = ax and pc, ax, ay
-	Walk.trail.at = GetTime()
+	Walk.trail.at, Walk.trail.px, Walk.trail.py = GetTime(), px, py
 	if not ax then
 		lastLeft = nil
 		if city.approachZ ~= nil then
@@ -2222,7 +2223,7 @@ function Walk.WorldTrail()
 	local p = T.progress or {}
 	T.progress = p
 	p.generation, p.idx, p.along, p.off, p.left = s.generation, fstate.idx, fstate.along, fstate.off, fstate.left
-	p.sourceAlong, p.at = s.trimOffset + fstate.along, T.at
+	p.sourceAlong, p.at, p.px, p.py = s.trimOffset + fstate.along, T.at, T.px, T.py
 	return s, p
 end
 
@@ -2382,7 +2383,10 @@ end
 function Walk.GiveUp(ask)
 	local e = heldMeasure()
 	if not e then return false end
-	if not ask then e.gaveUp = true end
+	if not ask then
+		e.gaveUp = true
+		if e.job then e.job.waiting = nil end
+	end
 	return e.gaveUp == true
 end
 
@@ -2483,7 +2487,10 @@ local function batch(P, mine, z)
 		end
 		local watchIdx = mine.waitFor or (not mine.firstPriced and first or nil)
 		if watchIdx and (costs[watchIdx] ~= nil or mine.unjoined or mine.capped) then
-			if watchIdx == first then mine.firstPriced = true end
+			if watchIdx == first then
+				mine.firstPriced = true
+				if mine.job then mine.job.waiting = nil end
+			end
 			mine.waitFor = nil
 			local T = Nav.travel
 			if T and T.Waiting and T.Waiting() then T.Remeasured() end
@@ -2518,7 +2525,10 @@ local function batch(P, mine, z)
 		measuring = nil
 		return
 	end
-	if measuring == mine then mine.job = handle end
+	if measuring == mine then
+		mine.job = handle
+		if type(handle) == "table" and first then handle.waiting = true end
+	end
 end
 
 -- Two batches' opts alike (Walk's opts: the danger table compared by its entries).
@@ -2938,7 +2948,10 @@ local function searchLeg(P, mine, key, from, to, z, ghost)
 		keepLeg(key, false)
 		return
 	end
-	if legToken == mine then legJob = handle end
+	if legToken == mine then
+		legJob = handle
+		if type(handle) == "table" then handle.background = true end
+	end
 end
 
 pumpLegs = function()
