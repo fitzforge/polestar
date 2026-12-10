@@ -92,7 +92,7 @@ end
 
 -- A job the player waits to see (a drawn path or the floor under them), against cost-only work.
 local function foreground(job)
-	return job.notify ~= nil or job.prefetch or (job.targets == nil and not job.costOnly)
+	return job ~= nil and not job.background and (job.notify ~= nil or job.prefetch or job.waiting or (job.targets == nil and not job.costOnly))
 end
 
 -- The queue index of the next job to slice: an answer's callback first (it searches nothing), then an urgent job
@@ -154,6 +154,8 @@ end
 Path.jobBudget = 1000000
 Path.calmBudget = 1
 Path.calmSeconds = 1
+Path.bgBudget = 1.5
+Path.bgSlowBudget = 1.0
 local calmUntil = 0
 if CreateFrame then
 	local calm = CreateFrame("Frame")
@@ -289,7 +291,7 @@ local function headroom(budget, now, t)
 			return low
 		end
 		room = math.huge
-		return frameBudget(budget)
+		return frameBudget(budget), true
 	end
 	room = period - game - Path.headroomMargin
 	return math.max(low, math.min(budget, room))
@@ -352,31 +354,43 @@ local function slices()
 	local now = clock()
 	local t = GetTime and GetTime() or 0
 	local rush = rushing(t)
-	local budget = headroom(rush and Path.rushBudget or t < calmUntil and Path.calmBudget or Path.budget, now, t)
+	local at0 = #queue > 0 and nextJob() or nil
+	local fg = at0 and foreground(queue[at0]) or false
+	local rawBudget = (fg and rush and Path.rushBudget) or (t < calmUntil and Path.calmBudget) or Path.budget
+	local budget, overPeriod = headroom(rawBudget, now, t)
 	-- The rush's burst (#3640): while a new goal has no path yet, at most Path.rushSeconds, one frame in
 	-- Path.burstEvery may take up to Path.burstBudget whatever the headroom. On a loaded machine (15 ms game frames) the
 	-- headroom alone holds ~1.2 ms of path work a frame and a route takes 5-7 s; with the burst about half that, for
 	-- one slower frame in four for at most two seconds. Outside the rush, the headroom only.
 	lastBurst = false
-	if rush then
+	if fg and rush then
 		rushFrames = rushFrames + 1
 		if rushFrames % Path.burstEvery == 0 and budget < Path.burstBudget then
 			budget, lastBurst = math.min(Path.burstBudget, Path.rushBudget), true
 		end
 	end
-	Path.lastSlice = budget -- for harnesses and the perf probe
-	local finish = now + budget
+	local bgCap = overPeriod and Path.bgSlowBudget or Path.bgBudget
+	if t < calmUntil and Path.calmBudget < bgCap then bgCap = Path.calmBudget end
+	local bgBudget = math.max(Path.sliceMin, math.min(budget, bgCap))
+	Path.lastSlice = fg and budget or bgBudget -- for harnesses and the perf probe
+	local fgFinish, bgFinish, ran = now + budget, now + bgBudget, false
 	repeat
 		if #queue == 0 then
 			break
 		end
 		local at, shared = nextJob()
+		local isFg = foreground(queue[at])
+		local jobFinish = isFg and fgFinish or bgFinish
+		local jobBudget = isFg and budget or bgBudget
+		if ran and clock() >= jobFinish then
+			break
+		end
+		ran = true
 		local job = table.remove(queue, at)
 		inHand = job
 		local t0 = clock()
-		Deadline(math.min(finish, t0 + (not job.notify and shared and budget / 2 or budget)))
+		Deadline(math.min(jobFinish, t0 + (not job.notify and shared and jobBudget / 2 or jobBudget)))
 		Expansions(job.expansions or 0)
-		-- An answer's callback searches nothing: it keeps out of the scratch swap, which would hand it (and lose) the
 		-- spare a finished search just left.
 		local saved = not job.notify and scratch(job.scratch)
 		local ok, points, cost = coroutine.resume(job.co, job)
@@ -420,7 +434,7 @@ local function slices()
 			end
 		else
 			if points == "load" then
-				finish = 0
+				fgFinish, bgFinish = 0, 0
 			end
 			if job.notify then
 				table.insert(queue, 1, job)
@@ -432,7 +446,7 @@ local function slices()
 				notify(job, job.progress, job.costs)
 			end
 		end
-	until clock() >= finish
+	until clock() >= (fg and fgFinish or bgFinish)
 	if #queue == 0 then
 		lastAt = nil
 		rest()
@@ -720,6 +734,7 @@ function Path.ClearCaches()
 	adaptedFrameMs = DEFAULT_FRAME_MS
 	Grid.Reset()
 	Spare(nil)
+	if Search.ClearDeadEnds then Search.ClearDeadEnds() end
 end
 
 ---@param job SPFPathJob

@@ -2942,8 +2942,8 @@ GF.Part(function(GF)
 		local n, count = 0, E.GetStepCount and E.GetStepCount() or 0
 		local i = index + 1
 		while n < want and i <= count do
-			local v = E.GetStepView(i, true)
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(i, E) then
+			local v = not UI.StepHidden(i, E) and E.GetStepView(i, true) or nil
+			if v and v.status ~= "na" and not v.along then
 				n = n + 1
 				local r = upRow(n)
 				r.psIndex = i
@@ -2989,11 +2989,11 @@ GF.Part(function(GF)
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0
 		for s = index + 1, count do
-			local v = E.GetStepView(s, true)
+			local v = not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) and E.GetStepView(s, true) or nil
 			-- An along step never holds the route: "Then:" names the next step that does. Nor does one the character
 			-- already meets ("Reach level 20" at 27, a rank trained, the items in the bags): the route passes over it
 			-- when it gets there (Engine.StepPasses), so it is never the step named.
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) then
+			if v and v.status ~= "na" and not v.along then
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
 				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. Its
 				-- action alone, as its row says it: no "until 25", no count ("Next step: Craft Rough Sharpening
@@ -3805,7 +3805,9 @@ GF.Part(function(GF)
 		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
 		if trainStep then
 			if rows[1].psGoal.t ~= "train" then GF.PaintGoalRow(rows[1], trainGoal, true) end
-			n, m = 1, 0
+			rows[1].psFold, rows[1].psK = nil, nil
+			rows[1]:SetAlpha(1)
+			n, m, area.n, area.items[1], rows[1].psAt = 1, 0, 1, rows[1], 1
 		end
 		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
 		local foldedTrain = false

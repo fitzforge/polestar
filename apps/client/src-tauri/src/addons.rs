@@ -13,6 +13,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::io::{self, Read};
 use std::path::{Component, Path, PathBuf};
+use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -415,13 +416,37 @@ async fn verify(http: &reqwest::Client, release: &Release, bytes: &[u8]) -> Resu
 
 /// Downloads, checks and installs a product's release, telling `report` how far it has got; returns the
 /// folders installed and the kept backup a [`foreign`] folder of the product's name was moved into, if any.
-pub async fn install(http: &reqwest::Client, product: &'static Product, release: &Release, addons: &Path, report: &(dyn Fn(Progress) + Sync)) -> Result<(Vec<String>, Option<PathBuf>), String> {
+pub async fn install(
+	http: &reqwest::Client,
+	product: &'static Product,
+	release: &Release,
+	addons: &Path,
+	fs_lock: &Arc<tokio::sync::Mutex<()>>,
+	report: &(dyn Fn(Progress) + Sync),
+) -> Result<(Vec<String>, Option<PathBuf>), String> {
 	let bytes = download(http, &release.asset, &|done, total| report(Progress { phase: "download", done, total })).await?;
 	report(Progress::step("verify"));
 	verify(http, release, &bytes).await?;
 	report(Progress::step("install"));
 	let addons = addons.to_owned();
-	tauri::async_runtime::spawn_blocking(move || install_zip(&bytes, product, &addons)).await.map_err(|e| e.to_string())?
+	with_fs_lock(fs_lock, move || install_zip(&bytes, product, &addons)).await
+}
+
+/// Serializes a blocking `Interface/AddOns` filesystem mutation (staging, backup, swap,
+/// removal, disable or restore) on `fs_lock`, holding the guard inside the blocking task
+/// so even a cancelled caller cannot release the lock before the filesystem work finishes.
+pub(crate) async fn with_fs_lock<T, F>(fs_lock: &Arc<tokio::sync::Mutex<()>>, op: F) -> Result<T, String>
+where
+	T: Send + 'static,
+	F: FnOnce() -> Result<T, String> + Send + 'static,
+{
+	let guard = Arc::clone(fs_lock).lock_owned().await;
+	tauri::async_runtime::spawn_blocking(move || {
+		let _guard = guard;
+		op()
+	})
+	.await
+	.map_err(|e| e.to_string())?
 }
 
 /// Unpacks a checked zip and swaps the product's folders in. A [`foreign`] folder of the product's name is
@@ -1027,6 +1052,58 @@ mod tests {
 		assert!(polestar_tag("v0.2.6") && !polestar_tag("vendor") && !polestar_tag("forge-v1"));
 	}
 
+	#[test]
+	fn concurrent_addons_fs_mutations_are_serialized() {
+		use std::sync::atomic::{AtomicUsize, Ordering};
+
+		let addons = temp("concurrent-fs-lock");
+		let fs_lock = Arc::new(tokio::sync::Mutex::new(()));
+		let active = Arc::new(AtomicUsize::new(0));
+		let max_active = Arc::new(AtomicUsize::new(0));
+
+		let polestar_zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.5.0\n## Author: Polestar\n"), ("Polestar/Core/Init.lua", "")]);
+		let recorder_zip = zip_of(&[("Polestar_Recorder/Polestar_Recorder.toc", "## Version: 0.3.0\n## Author: Polestar\n")]);
+		let lib_zip = zip_of(&[("LibForeverData/LibForeverData.toc", "## Version: 0.2.0\n## Author: Polestar\n")]);
+
+		tauri::async_runtime::block_on(async {
+			let mut handles = Vec::new();
+			for round in 0..4 {
+				let jobs: [(&'static str, Vec<u8>); 3] = [("polestar", polestar_zip.clone()), ("recorder", recorder_zip.clone()), ("libforeverdata", lib_zip.clone())];
+				for (id, bytes) in jobs {
+					let dir = addons.clone();
+					let lock = Arc::clone(&fs_lock);
+					let active = Arc::clone(&active);
+					let max_active = Arc::clone(&max_active);
+					handles.push(tauri::async_runtime::spawn(async move {
+						with_fs_lock(&lock, move || {
+							let now = active.fetch_add(1, Ordering::SeqCst) + 1;
+							max_active.fetch_max(now, Ordering::SeqCst);
+							let res = if round == 1 && id == "libforeverdata" {
+								uninstall(product(id).unwrap(), &dir).map(|_| ())
+							} else {
+								install_zip(&bytes, product(id).unwrap(), &dir).map(|_| ())
+							};
+							active.fetch_sub(1, Ordering::SeqCst);
+							res
+						})
+						.await
+					}));
+				}
+			}
+			for handle in handles {
+				handle.await.unwrap().unwrap();
+			}
+		});
+
+		assert_eq!(max_active.load(Ordering::SeqCst), 1, "AddOns staging/swap operations must never overlap");
+		assert_eq!(installed_version(&addons, product("polestar").unwrap()).as_deref(), Some("0.5.0"));
+		assert_eq!(installed_version(&addons, product("recorder").unwrap()).as_deref(), Some("0.3.0"));
+		assert_eq!(installed_version(&addons, product("libforeverdata").unwrap()).as_deref(), Some("0.2.0"));
+		assert!(!addons.join(STAGING).exists());
+		assert!(!addons.join(BACKUP).exists());
+		let _ = fs::remove_dir_all(&addons);
+	}
+
 	/// The real thing against GitHub: every product's newest release is
 	/// downloaded, checked and installed into an empty AddOns folder, then
 	/// removed. `cargo test -- --ignored live_github` (needs the network).
@@ -1041,7 +1118,8 @@ mod tests {
 			for product in &PRODUCTS {
 				let Some(release) = releases.get(product.id).and_then(|r| r.first()) else { continue };
 				let phases = std::sync::Mutex::new(Vec::new());
-				let (folders, _) = install(&http, product, release, &addons, &|p| phases.lock().unwrap().push(p)).await.unwrap();
+				let fs_lock = Arc::new(tokio::sync::Mutex::new(()));
+				let (folders, _) = install(&http, product, release, &addons, &fs_lock, &|p| phases.lock().unwrap().push(p)).await.unwrap();
 				let phases = phases.into_inner().unwrap();
 				let last_download = phases.iter().rfind(|p| p.phase == "download").expect("download progress");
 				assert_eq!(Some(last_download.done), last_download.total, "the download reports its whole size");
