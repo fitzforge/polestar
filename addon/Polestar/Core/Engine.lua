@@ -14235,7 +14235,7 @@ function Engine.OpenTab(id, activate, auto)
 	end
 	-- A tab opened behind the active one is evaluated in this pass, not a frame later (evaluate's `now`).
 	evaluate(tab)
-	if active and tabs[activeIndex] == tab and current == nil then ns.Fire("STEP_CHANGED", nil) end
+	if active and tabs[activeIndex] == tab and current == nil and not completedFired[id] then ns.Fire("STEP_CHANGED", nil) end
 	return index
 end
 
@@ -14268,7 +14268,7 @@ function Engine.ReloadTab(id)
 		Own.stepFollows = was
 	end
 	evaluate(tabs[index])
-	if active and tabs[activeIndex] == tabs[index] and current == nil then ns.Fire("STEP_CHANGED", nil) end
+	if active and tabs[activeIndex] == tabs[index] and current == nil and not completedFired[id] then ns.Fire("STEP_CHANGED", nil) end
 	return index
 end
 
