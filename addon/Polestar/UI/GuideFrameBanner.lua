@@ -248,12 +248,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		return "asked"
 	end
 
-	-- Look at step i through Prev and Next, which change nothing (Goto would
-	-- un-skip a skipped step). Steps not for this character are passed over, so
-	-- it stops at the nearest one it can reach.
+	-- Look at step i without changing anything (Goto would un-skip a skipped
+	-- step): uses Engine.LookAt for a single jump/evaluation, falling back to
+	-- Prev/Next only for stub engines without it.
 	function GF.LookAt(i)
 		local E = Engine()
-		if not (E and E.GetStepIndex and E.Next and E.Prev and type(i) == "number") then return end
+		if not (E and type(i) == "number") then return end
+		if E.LookAt then return E.LookAt(i) end
+		if not (E.GetStepIndex and E.Next and E.Prev) then return end
 		for _ = 1, E.GetStepCount() do
 			local at = E.GetStepIndex()
 			if not at or at == i then return end
