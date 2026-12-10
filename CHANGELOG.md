@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.4.5.1 (2026-12-10)
+
+### For players
+
+- With "Warn about missable quests" on, the first quest a giver offers you no
+  longer freezes the game for a moment. Which quests close others is now
+  worked out in the background after you log in; in the first seconds Polestar
+  leaves every quest's accept to you, since it can't tell yet.
+- WoW Forever look: with Transparent off, the guide window has its ground
+  again, the translucent charcoal and thin bronze line of the toasts and the
+  Play next card, under bcpardo's Quest Tracker headers (#5232), and it
+  follows the window's opacity. Transparent on still floats it frameless
+  over the world (thanks Fitz, Kazuo Ren, #5825, campinapuddis-cmd, #5830,
+  and Fuzzi Wuzzi, #5834).
+- Finding the nearest place an item drops no longer freezes the game or stops
+  with a "script ran too long" error after a kill. Polestar measured the way
+  to every spot each mob stands at; it now measures only the few closest ones.
+  (thanks Spanglish1337)
+- The first quest tooltip in the guide window no longer freezes the game for a
+  moment, in a fight or out of one. What a quest leads to is now worked out in
+  the background after you log in, so in the first seconds a tooltip may not
+  show those lines yet.
+- Clicking a While you're here line (in the guide window, its toast or its
+  minimap mark) points the arrow there even while it is on a point you picked
+  yourself, as a step's own goals do.
+- With Lookup turned off, While you're here no longer loads Lookup's data to
+  check whether a quest giver walks a long round, and it never loads it in a
+  fight.
+
 ## 0.4.5 (2026-12-09)
 
 ### For players
