@@ -49,7 +49,7 @@ fn every_spec_s_weights_are_its_band_with_the_formula_weights_at_the_level() {
 					for _, k in ipairs({ "haste", "expertise", "armorPen" }) do if want[k] == nil then want[k] = authored[k] end end
 					-- The formula weights.
 					local lv = math.min(level, 60)
-					if (want.sta or 0) > 0 then want.health = want.sta / 10 end
+					if (want.sta or 0) > 0 then want.health = want.sta / 15 end
 					local perCrit = G.IntPerSpellCrit(class, lv)
 					if perCrit and (want.int or 0) > 0 then want.mana = math.max(0, want.int - (want.spellCrit or 0) / perCrit) / 15 end
 					local crit, ref = "crit", authored.crit or 0
@@ -99,7 +99,7 @@ fn the_formula_weights_come_from_the_documented_game_numbers() {
 	assert!(close(f(&h["mana30"]), (f(&h["int30"]) - f(&h["crit30"]) / (54.0 * (0.2 + 0.8 * 29.0 / 59.0))) / 15.0), "at 30: {h}");
 	assert!(f(&h["mana30"]) < f(&h["mana60"]), "a point of spell crit costs less Intellect at 30, so more of it is crit: {h}");
 	let a = &o["arms"];
-	assert!(close(f(&a["health"]), f(&a["sta"]) / 10.0), "health: {a}");
+	assert!(close(f(&a["health"]), f(&a["sta"]) / 15.0), "health: {a}");
 	assert!(close(f(&a["pen60"]), f(&a["crit60"]) * 3466.0 / (3466.0 + 400.0 + 85.0 * 60.0)), "armor penetration at 60: {a}");
 	assert!(close(f(&a["pen12"]), f(&a["crit12"]) * 552.0 / (552.0 + 400.0 + 85.0 * 12.0)), "at 12: {a}");
 	assert!(close(f(&a["haste"]), f(&a["crit12"]) * 0.6) && close(f(&a["expertise"]), f(&a["hit"]) * 0.9), "Arms' ratios 6/10 and 8.1/9: {a}");
@@ -128,8 +128,8 @@ fn known_upgrades_score_the_right_way() {
 			hunter = score("HUNTER", "beastmastery", 30, 15, { dps = 5 }) > 10 * score("HUNTER", "beastmastery", 30, 17, { dps = 5 }),
 			-- Feral weighs the weapon's DPS (Forever's forms hit with it): 5 DPS beat 25 Strength.
 			feral = score("DRUID", "feral", 30, 17, { dps = 5 }) > score("DRUID", "feral", 30, 5, { str = 25 }),
-			-- Stamina is health: 10 Stamina weigh as much as 100 health.
-			health = math.abs(score("WARRIOR", "arms", 30, 5, { sta = 10 }) - score("WARRIOR", "arms", 30, 5, { health = 100 })) < 1e-9,
+			-- Stamina is health: 10 Stamina weigh as much as 150 health (Forever's 1 Dec 2026 hotfix).
+			health = math.abs(score("WARRIOR", "arms", 30, 5, { sta = 10 }) - score("WARRIOR", "arms", 30, 5, { health = 150 })) < 1e-9,
 		})
 	"#);
 	let o = &out[0];

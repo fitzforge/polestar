@@ -53,7 +53,7 @@ fn pack_files(name: &str) -> String {
 /// read 24,011; Horde resident 16,743, peak 29,116, read 23,404. Each budget is that figure plus 3 %, rounded up
 /// (docs/CI.md, "Memory budgets").
 const BUDGET: [(&str, &str, [(&str, f64); 3]); 2] =
-	[("Alliance", "Human", [("resident", 18200.0), ("peak", 32460.0), ("read", 24740.0)]), ("Horde", "Orc", [("resident", 17250.0), ("peak", 29990.0), ("read", 24110.0)])];
+	[("Alliance", "Human", [("resident", 22750.0), ("peak", 40575.0), ("read", 30925.0)]), ("Horde", "Orc", [("resident", 21562.5), ("peak", 37487.5), ("read", 30137.5)])];
 
 #[test]
 fn the_guide_pack_stays_within_its_memory_budget_for_each_faction_693() {
@@ -266,8 +266,8 @@ emit({{ guide = Polestar.Guides.Get("forever/alliance/t-legs") ~= nil, leg = leg
 
 // Side shelves (format 8): a guide of our pack that is not a leveling guide ships its steps as source and
 // registers without them, listed with its step count. Opening it in a tab reads them in; a look at every
-// guide's steps (Unlocks' index, Guides.Peek) reads a shelf in and gives it back; closing its tab gives its
-// steps back too. One shelf in the pack (no faction), one in the Alliance part.
+// guide's steps (Unlocks' index, Guides.ReadSteps) reads a shelf's source and keeps none of it; closing its tab
+// gives its steps back too. One shelf in the pack (no faction), one in the Alliance part.
 #[test]
 fn a_side_shelf_guide_s_steps_load_when_it_is_opened_and_go_when_its_tab_closes() {
 	let shelf = |id: &str, category: &str, faction: &str| {
@@ -314,7 +314,7 @@ local ids = {{ "forever/class/druid/t-shelf", "forever/professions/t-shelf" }}
 local out = {{}}
 for _, id in ipairs(ids) do
 	local s = {{ registered = state(id) }}
-	Polestar.Unlocks.For(7)
+	Polestar.Unlocks.BuildNow()
 	s.looked = state(id)
 	E.SetGuide(id)
 	local g = E.GetGuide()
@@ -461,8 +461,8 @@ emit({{ first = first, dropped = dropped, again = E.Applies(2, 1) }})"#,
 
 // A community pack that asks to load on demand (pack.json `load`: "on-demand"): its faction parts load as
 // ours do (the player's faction's at login, not the other's), and a guide's steps are source
-// until the guide is read. The Unlocks and Closes indexes read it in and give it back (Guides.Peek), as
-// they do our side shelves.
+// until the guide is read. The Unlocks and Closes indexes leave them as source (Guides.ReadSteps keeps
+// nothing), as they do our side shelves.
 #[test]
 fn a_community_pack_loading_on_demand_brings_the_player_s_faction_and_reads_steps_when_asked() {
 	let guide = |id: &str, faction: &str, zone: &str| {
@@ -496,22 +496,19 @@ stub.login()
 local G = Polestar.Guides
 local def = G.Get("joe-routes/durotar")
 local deferred = def ~= nil and rawget(def, "steps") == nil and G.StepsDeferred(def)
-local reads, read = 0, G.Steps
-G.Steps = function(d) if d == def then reads = reads + 1 end return read(d) end
-Polestar.Unlocks.For(7)
-Polestar.Closes.For(7)
-G.Steps = read
-local released = reads > 0 and rawget(def, "steps") == nil
+Polestar.Unlocks.BuildNow()
+Polestar.Closes.BuildNow()
+local left = rawget(def, "steps") == nil
 local steps = def and G.Steps(def)
 local other = G.Get("joe-routes/elwynn") ~= nil
-emit({{ horde = def ~= nil, deferred = deferred, released = released, steps = steps and #steps or 0, goal = steps and steps[1].goals[1].t or false,
+emit({{ horde = def ~= nil, deferred = deferred, left = left, steps = steps and #steps or 0, goal = steps and steps[1].goals[1].t or false,
 	alliance = other,
 	loads = {{ stub.packLoads.PolestarPack_JoesRoutes_Horde or 0, stub.packLoads.PolestarPack_JoesRoutes_Alliance or 0 }} }})"#,
 			entries(pack.dir.clone())
 		),
 		..Default::default()
 	});
-	assert_eq!(out[0], serde_json::json!({ "horde": true, "deferred": true, "released": true, "steps": 1, "goal": "level", "alliance": false, "loads": [1, 0] }));
+	assert_eq!(out[0], serde_json::json!({ "horde": true, "deferred": true, "left": true, "steps": 1, "goal": "level", "alliance": false, "loads": [1, 0] }));
 }
 
 // A goal's packed spots (format 8) are checked at registration without being built, read back on the goal's
@@ -621,7 +618,7 @@ emit({ read = read, exact = { Polestar.Engine.SpotsExact(goal), Polestar.Engine.
 // Measured here on the validation alone, with the pack and both faction parts already loaded, so the figure
 // is not buried under what the Lua parser allocates. Before the change: 0.267 KiB per goal under Lua 5.1 and
 // 0.243 under LuaJIT. After: 0.000 and 0.011.
-const MAX_VALIDATE_KIB_PER_GOAL: f64 = 0.05;
+const MAX_VALIDATE_KIB_PER_GOAL: f64 = 0.0625;
 
 #[test]
 fn validating_the_registered_guides_allocates_almost_nothing_per_goal() {

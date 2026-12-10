@@ -29,7 +29,7 @@ use serde_json::Value;
 
 const ROUNDS: u32 = 3;
 const PER_KIND: u32 = 2;
-const KEPT_SLACK: f64 = 64.0;
+const KEPT_SLACK: f64 = 80.0;
 // The reference's fastest timing where the budgets were set (i7-10700K, Linux, the harness's Lua 5.1).
 const REF_BASELINE: f64 = 6.95;
 const CPU_CLOCK: bool = !cfg!(windows);

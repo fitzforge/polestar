@@ -36,7 +36,7 @@ next forever/horde/30-40/06-badlands
 # fly to Tarren Mill (bind) -> first loop: Valik on the road north, west along the foothills to the
 # Dalaran crater, back to Tarren Mill for every hand-in -> second loop: north to Strahnbrad (Gol'dir),
 # west across Alterac to the Dalaran ruins, hearth back to Tarren Mill -> east into Arathi: the
-# Boulderfist camp, the Shards of Myzrael -> Hammerfall (flight path) -> Drywhisker Gorge and the
+# Boulderfist camp, the Shards of Myzrael -> Hammerfall (flight path, bind: the questing moves here from Tarren Mill) -> Drywhisker Gorge and the
 # Iridescent Shards -> the eastern circle -> the Witherbark trolls, raptors and spiders ->
 # Hammerfall -> Boulderfist Hall, the Fleshstalkers and Go'shek Farm -> Hammerfall -> the outer
 # and western circles -> the inner circle -> Faldir's Cove, from where the next guide crosses the
@@ -186,7 +186,7 @@ step Thoradin's Wall
 
 step Boulderfist camp
   zone Arathi Highlands
-  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of Northfold Manor; the Enforcers stay in the cave there.
+  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there.
   kill 2562 quest 676.1
   kill 2564 quest 676.2               -- Below ground
 
@@ -219,6 +219,7 @@ step Hammerfall
   turnin 655                          -- Tor'gan
   accept 672
   accept 97539                        -- Doctor Gregory Victor, at the south gate. If Doctor Gregory Victor offers nothing, another player may be running his First Aid quest Triage: he can be busy for a few minutes. Wait, then talk to him again.
+  sethome "Hammerfall" npc 9501       -- Innkeeper Adegwa
 
 step Stromgarde quests for a group
   when group 639

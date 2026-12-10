@@ -53,7 +53,7 @@ return {
 
 	-- Step 8: Field of Giants
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "Los enjambristas silítidos defienden los montículos y liberan muchos bichos pequeños que interrumpen hechizos, y los escudos de daño como Espinas matan a esos bichos de un golpe.",
 
 	-- Step 10: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
@@ -92,7 +92,7 @@ return {
 	-- Step 16: Field to Clear
 	-- {npc:3341} Gann Stonespire · {npc:3238} Stormhide
 	-- plural, as words: Hecklefang Stalkers = {npc:4128} Hecklefang Stalker · Qiraji Lieutenants = {npc:15806} Qiraji Lieutenant
-	["On the way back east to {npc:3341}: Hecklefang Stalkers and {npc:3238} lizards roam the plain between the ridge and his camp. Careful: Qiraji Lieutenants (28, elite) sometimes stand on that plain: give them a wide berth."] = "De regreso al este hacia {npc:3341}: los acechadores Dientemofa y los lagartos {npc:3238} recorren la llanura entre la cresta y su campamento. Cuidado: a veces hay tenientes qiraji (28, élite) en esa llanura: mantente bien lejos de ellos.",
+	["On the way back east to {npc:3341}: Hecklefang Stalkers and {npc:3238} lizards roam the plain between the ridge and his camp. Careful: Qiraji Lieutenants (28, elite) sometimes stand on that plain: give them a wide berth."] = "De regreso al este hacia {npc:3341}: los acechadores Dentecenado y los lagartos {npc:3238} recorren la llanura entre la cresta y su campamento. Cuidado: a veces hay tenientes qiraji (28, élite) en esa llanura: mantente bien lejos de ellos.",
 	-- {npc:4128} Hecklefang Stalker · {area:1156} Southern Barrens
 	["{npc:4128} walks around {area:1156}: look inside the circle on the map"] = "{npc:4128} da vueltas por {area:1156}: búscalo dentro del círculo del mapa",
 
@@ -105,7 +105,7 @@ return {
 	-- Step 20: The flying machine
 	["The flying machine"] = "La máquina voladora",
 	-- {item:5021} Explosive Stick of Gann
-	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "",
+	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "{item:5021} destruye la máquina voladora de los enanos, en su plataforma dentro de la excavación.",
 
 	-- Step 22: To Camp Taurajo
 	-- {area:378} Camp Taurajo
@@ -233,7 +233,7 @@ return {
 	["{area:465}: kill these as you meet them"] = "{area:465}: mata a estos según te los encuentres",
 	-- {area:465} The Charred Vale · {item:16312} Incendrites
 	-- plural, as words: Burning Destroyers = {npc:4038} Burning Destroyer · Scorched Basilisks = {npc:4041} Scorched Basilisk
-	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "",
+	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "{area:465} está al suroeste de Roca del Sol, y sus elementales de fuego sueltan {item:16312}. Las arpías y emboscadoras Furia Sangrienta anidan en el lado norte; las destripadoras y malaplumas, al sur. Cuidado: los destructores ardientes, los basiliscos agostados y las brujas de la tormenta Furia Sangrienta son de nivel 27, y el fondo del valle está lleno.",
 	-- {item:277936} Glittering Sunstone
 	["{item:277936}, from any Bloodfury harpy"] = "{item:277936}, de cualquier arpía Furia Sangrienta",
 	-- plural, as words: Gaea Dirt Mounds = {object:177929} Gaea Dirt Mound
@@ -257,7 +257,7 @@ return {
 
 	-- Step 49: The Flying Machine Airport
 	-- {zone:1456} Thunder Bluff
-	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "",
+	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "Zamah recibe el nebulizador en la parada de {zone:1456} de la siguiente guía.",
 	-- {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad
 	["Place the {item:5638} on the {object:19594}"] = "Coloca {item:5638} en {object:19594}",
 

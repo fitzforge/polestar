@@ -14,8 +14,16 @@ zone Orgrimmar
 # items.json for the trainer, the vendor and its stock.
 # Forever riding: one Riding skill (Apprentice 75 from level 40, Journeyman 150
 # at 60). Training costs 100g and 1,000g (Forever's world data: the trainers of
-# Velma Warnam and Genn Fairweather, build 70124) and comes with a mount
-# (Blizzard). ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
+# Velma Warnam and Genn Fairweather, build 70124). The first swift wolf is free
+# through two quests, as at 40: Kildar's Swift as the Wind (99204, learn
+# Journeyman Riding), handed in to Ogunaro Wolfrunner, then Ogunaro Wolfrunner's
+# An Epic Ride (99215: talk to each armored mount on show, pick one as the
+# reward). The trainers' quest text says so ("will provide you with a free mount
+# once you have completed your training"), and players' recordings to 2026-11-19
+# show it: 8 people took Swift as the Wind (Dwarf, Night Elf, Orc, Tauren,
+# Troll), and the Dwarf, the Orc and the Tauren took An Epic Ride at their own
+# race's vendor, talked to each mount and picked one.
+# ItemSparse lists the mounts at 20g (level 40) and 200g (level 60)
 # for every race of the faction, but each one also needs Wolf Riding (825;
 # MountCapability), which SkillLineAbility gives only Orcs with Riding: the
 # faction's other races and the Skyborne must learn it.
@@ -27,10 +35,21 @@ zone Orgrimmar
 
 step Journeyman Riding
   zone Orgrimmar
-  tip Kildar and Ogunaro Wolfrunner's kennel are in Orgrimmar's Valley of Honor. At 60 Kildar teaches Journeyman Riding to Orcs for 1,000g (10% less at Honored with Orgrimmar); Blizzard says it comes with a mount. Other races train it at their own race's riding trainer. Each swift wolf costs 200g here.
+  tip Kildar and Ogunaro Wolfrunner's kennel are in Orgrimmar's Valley of Honor. At 60 Kildar teaches Journeyman Riding to Orcs for 1,000g (10% less at Honored with Orgrimmar). Take Kildar's quest, Swift as the Wind, as you train: it sends you to Ogunaro Wolfrunner for your free first swift wolf. Other races train it at their own race's riding trainer. More swift wolves cost 200g each here.
   level 60
+  accept 99204 npc 4752 only Orc      -- Kildar: Swift as the Wind
   train 4752 only Orc                 -- Kildar, riding trainer
   skill Riding 150
+
+step Your free swift wolf
+  only Orc
+  tip Ogunaro Wolfrunner takes Swift as the Wind and offers An Epic Ride: talk to each armored wolf at the kennel, then go back to Ogunaro Wolfrunner and pick the one you like as your reward.
+  turnin 99204 npc 3362               -- Ogunaro Wolfrunner
+  accept 99215 npc 3362               -- Ogunaro Wolfrunner: An Epic Ride
+  talk 276833 quest 99215.1           -- Swift Brown Wolf
+  talk 276805 quest 99215.2           -- Swift Gray Wolf
+  talk 276832 quest 99215.3           -- Swift Timber Wolf
+  turnin 99215 npc 3362               -- pick your swift wolf
 
 step Wolf Riding for other races
   only Tauren,Troll,Undead,Skyborne
@@ -40,7 +59,7 @@ step Wolf Riding for other races
   train 4752                          -- Kildar, Wolf Riding
 
 step Pick a colour
-  tip Ogunaro Wolfrunner sells the other colours (200g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like.
+  tip Your first swift wolf is free through the quest above. Ogunaro Wolfrunner sells the other colours (200g each in the Forever client): buy any you want, or none.
   vendor 3362                         -- Ogunaro Wolfrunner
   buy 18796 npc 3362 optional         -- Horn of the Swift Brown Wolf, 200g
   buy 18797 npc 3362 optional         -- Horn of the Swift Timber Wolf, 200g

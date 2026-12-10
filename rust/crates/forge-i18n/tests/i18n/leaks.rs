@@ -1,20 +1,21 @@
-//! No English on a non-English client (tests/i18n-leaks.test.js). The addon runs in Russian and in
-//! Simplified Chinese with its shipped translations, names packs and guide texts, through a
-//! representative set of scenes; a Latin word left on screen that is none of the locale's own words,
-//! not allowed and not a baselined name fails, as does a baseline name that no longer shows. The
-//! scenes need the Codex and the quest database built (a developer's machine): without them they are
-//! skipped. The check itself runs everywhere: planted English is found with its scene, the language's
-//! own words, the client's names and the allowed names are not.
+//! No English on a non-English client (tests/i18n-leaks.test.js). The addon runs in each of the nine
+//! languages with its shipped translations, names packs and guide texts, through a representative set
+//! of scenes; a Latin word left on screen that is none of the locale's own words, not allowed and not
+//! in the baseline (a name no source has, or the language's backlog of texts to fix) fails, as does a
+//! baseline entry that no longer shows. The scenes need the Codex and the quest database built (a
+//! developer's machine): without them they are skipped. The check itself runs everywhere: planted
+//! English is found with its scene, the language's own words, the client's names and the allowed names
+//! are not.
 
 use crate::root;
 use forge_guide::js::{parse_json, V};
 use forge_i18n::leaks::{self, check_run, load_allow, load_baseline, run_scene, Check, DataNames, Scene};
 use std::sync::LazyLock;
 
-const LOCALES: [&str; 2] = ["ruRU", "zhCN"];
+const LOCALES: [&str; 9] = ["deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"];
 const SCENES: [&str; 6] = ["guide", "options", "picker", "lookup", "dungeons", "rares"];
 
-/// The runs of every scene in both locales, once for the tests below.
+/// The runs of every scene in every locale, once for the tests below.
 static RUNS: LazyLock<Result<String, String>> = LazyLock::new(|| {
 	let scenes: Vec<Scene> = SCENES.iter().map(|s| leaks::scene(root(), s, &[]).unwrap()).collect();
 	let locales: Vec<String> = LOCALES.iter().map(|l| l.to_string()).collect();
@@ -159,7 +160,7 @@ const DROPPED: [&str; 2] = ["Young Wolves and Timber Wolves roam the fields righ
 /// guide text whose translation is gone, and prose after a slash command.
 #[test]
 fn english_is_found_with_its_scene_even_where_a_translation_uses_the_same_words() {
-	for locale in LOCALES {
+	for locale in ["ruRU", "zhCN"] {
 		let drop = DROPPED.iter().map(|d| format!("[{}] = true", leaks::quote(d))).collect::<Vec<_>>().join(", ");
 		let r = planted(
 			locale,
@@ -193,6 +194,47 @@ end)"#,
 			assert!(found("the Elwynn guide", &|l| l.get("text").to_js_string().contains(d)).is_some(), "{locale}: the dropped guide text \"{d}\"");
 		}
 	}
+}
+
+/// A language's backlog (`forge i18n leaks --update-baseline --backlog`) lets each text it lists show in English as
+/// it stood, and no other: the same text changed, or a new one, still fails. An update takes the texts left only
+/// when asked for the backlog.
+#[test]
+fn a_backlog_entry_lets_its_own_text_through_and_no_other() {
+	let listed = V::Obj(forge_guide::obj! { "reason" => "backlog", "scenes" => V::from(vec![V::from("test")]) });
+	let baseline = V::Obj(forge_guide::obj! {
+		"reasons" => V::obj(),
+		"entries" => V::Obj(forge_guide::obj! { "deDE" => V::Obj(forge_guide::obj! { "backlog:Fetch twelve crabs along the creek" => listed }) })
+	});
+	let r = planted(
+		"deDE",
+		r#"
+leaks.try("a backlog", function()
+	local f = CreateFrame("Frame", nil, UIParent)
+	f:CreateFontString():SetText("Fetch twelve crabs along the creek")
+	f:CreateFontString():SetText("Fetch twelve crabs along the creek today")
+	f:CreateFontString():SetText("Left-click to open")
+end)"#,
+		"",
+		false,
+		Some(baseline.clone()),
+	);
+	assert!(r.get("errors").is_empty(), "{}", forge_guide::js::stringify(&r.get("errors"), None));
+	let texts: Vec<String> = mine(&r, "a backlog").iter().map(|l| l.get("text").to_js_string()).collect();
+	assert_eq!(texts, ["Fetch twelve crabs along the creek today", "Left-click to open"]);
+	assert!(r.get("baselined").items().iter().any(|k| k.as_str() == Some("backlog:Fetch twelve crabs along the creek")));
+	let taken = |backlog: bool| {
+		let next = leaks::updated_baseline(std::slice::from_ref(&r), &baseline, &mut leaks::baseline_reason(root()), backlog);
+		let mut keys: Vec<String> = next.get("entries").get("deDE").keys().iter().map(|k| k.to_string()).filter(|k| k.starts_with("backlog:")).collect();
+		keys.sort();
+		(keys, next.get("entries").get("deDE").get("backlog:Left-click to open").get("reason").to_js_string())
+	};
+	assert_eq!(taken(false).0, ["backlog:Fetch twelve crabs along the creek"]);
+	let (keys, reason) = taken(true);
+	for k in ["backlog:Fetch twelve crabs along the creek", "backlog:Fetch twelve crabs along the creek today", "backlog:Left-click to open"] {
+		assert!(keys.iter().any(|x| x == k), "{k} taken: {keys:?}");
+	}
+	assert_eq!(reason, "backlog");
 }
 
 #[test]

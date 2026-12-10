@@ -34,8 +34,7 @@ return {
 
 	-- Step 6: Blackfathom Deeps
 	-- {area:2797} Blackfathom Deeps · {object:177964} Fathom Stone · {item:16762} Fathom Core · {quest:6922} Baron Aquanis · {item:16782} Strange Water Globe · {item:16790} Damp Note · {npc:12736} Je'neu Sancrea · {npc:4787} Argent Guard Thaelrid · {npc:4832} Twilight Lord Kelris · {npc:9087} Bashana Runetotem · {zone:1456} Thunder Bluff · {area:1639} Elder Rise
-	-- was: ["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside: the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway (clear the crabs first): open it for the {item:16762}, and {quest:6922} comes; open the {item:16782} he drops for a quest for {npc:12736}. The Tide Priestesses sometimes drop a {item:16790}: open it for another quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "{area:2797} ist ein Dungeon für eine Gruppe aus fünf Spielern, etwa Stufe 22 bis 30; ein kompletter Run dauert etwa eine Stunde. Das Portal liegt ein Stück weiter in den Tunneln, in denen du bist, hinter den Saphiren.\nDrinnen: {object:177964} liegt unter dem Wasser des Beckens der Moonshrine Ruins, unter dem Steg (räum zuerst die Krabben weg): Öffne ihn für {item:16762}, und {quest:6922} erscheint; öffne {item:16782}, die er fallen lässt, für eine Quest für {npc:12736}. Die Tide Priestesses lassen manchmal {item:16790} fallen: Öffne sie für eine weitere Quest für {npc:12736}. {npc:4787} bietet an einem Lagerfeuer in einem Unterwasser-Nebenraum von Ghamoo-ras Raum Blackfathom Villainy an (den Kopf von {npc:4832}, für {npc:9087} auf der {area:1639} in {zone:1456})."
-	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside, the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the {item:16762} brings {quest:6922}. His {item:16782} and the {item:16790} the Tide Priestesses sometimes drop each start a quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "",
+	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside, the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the {item:16762} brings {quest:6922}. His {item:16782} and the {item:16790} the Tide Priestesses sometimes drop each start a quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "{area:2797} ist ein Dungeon für fünf Spieler, etwa Stufe 22 bis 30, und ein voller Durchlauf dauert etwa eine Stunde. Sein Portal ist ein Stück weiter in den Tunneln, in denen du bist, an den Saphiren vorbei.\nDrinnen liegt der {object:177964} unter dem Wasser des Pools der Moonshrine Ruins, unter dem Gang, zwischen Krabben, und das Öffnen für das {item:16762} bringt {quest:6922}. Sein {item:16782} und das {item:16790}, die die Tide-Priesterinnen manchmal fallen lassen, starten jeweils eine Quest für {npc:12736}. {npc:4787}, an einem Lagerfeuer in einem Nebenraum unter Wasser neben dem Raum von Ghamoo-ra, bietet Blackfathom Villainy an ({npc:4832}s Kopf, für {npc:9087} in {zone:1456}s {area:1639}).",
 	-- {quest:6921} Amongst the Ruins · {item:16762} Fathom Core · {object:177964} Fathom Stone
 	["{quest:6921}: the {item:16762}, from the {object:177964}"] = "{quest:6921}: {item:16762}, aus {object:177964}",
 
@@ -69,7 +68,7 @@ return {
 	-- {area:418} Ruins of Stardust
 	["{area:418} fountain"] = "Brunnen: {area:418}",
 	-- {npc:12678} Ursangous · {area:418} Ruins of Stardust
-	["{npc:12678} roams the {area:418}."] = "",
+	["{npc:12678} roams the {area:418}."] = "{npc:12678} streift durch {area:418}.",
 
 	-- Step 15: Ursangous
 	-- {area:415} Astranaar · {npc:12678} Ursangous · {area:418} Ruins of Stardust · {area:421} Mystral Lake
@@ -176,7 +175,7 @@ return {
 	-- {area:17044} Gloomrise
 	["{area:17044}: kill these as you meet them"] = "{area:17044}: Töte diese, wenn sie dir begegnen",
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise · {quest:96261} The Broodmother · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{npc:264082} (30, elite) at the north end of {area:17044} is for a group doing {quest:96261}, and her {item:273658} starts {quest:96294}."] = "",
+	["{npc:264082} (30, elite) at the north end of {area:17044} is for a group doing {quest:96261}, and her {item:273658} starts {quest:96294}."] = "{npc:264082} (30, Elite) am Nordende von {area:17044} ist für eine Gruppe, die {quest:96261} macht, und ihr {item:273658} startet {quest:96294}.",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}, von Spinnern der Düsteranhöhe",
@@ -368,7 +367,7 @@ return {
 
 	-- Step 81: Hypercapacitor Gizmo
 	-- {npc:10992} Enraged Panther
-	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "",
+	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "Der {npc:10992} ist eine Elite der Stufe 30. Die meisten Klassen können ihn auf Stufe 32 solo besiegen, manche brauchen vielleicht eine Gruppe.",
 
 	-- Step 82: Whitereach Post
 	-- {npc:10720} Galak Assassin · {npc:10638} Kanati Greycloud

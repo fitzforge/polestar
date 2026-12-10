@@ -172,7 +172,7 @@ local function unskipLink(r, onClick)
 	b.Label:SetText(L["Unskip it"])
 	b.Label:SetPoint("RIGHT", b, "RIGHT", 0, 0)
 	b:SetSize(floor(b.Label:GetStringWidth() + 0.5) + 4, TAB_H)
-	b:SetScript("OnClick", onClick)
+	b:SetScript("OnClick", ns.Hook("click StepList b", onClick))
 	b:SetScript("OnEnter", function(self)
 		W.Color(self.Label, "text")
 		local G = GF()
@@ -236,7 +236,7 @@ local function row(i)
 	r.Tick = W.Tex(r, "ARTWORK", "check", "success")
 	r.Tick:SetSize(12, 12)
 	r.Tick:Hide()
-	r:SetScript("OnClick", function(self, button)
+	r:SetScript("OnClick", ns.Hook("click StepList r", function(self, button)
 		if not self.psIndex then return end
 		if button == "RightButton" then
 			-- In Free mode (Lookup/Free.lua) a quest's card: pin it first or leave it out.
@@ -256,7 +256,7 @@ local function row(i)
 		end
 		GF().LookAt(self.psIndex)
 		SL.Toggle(false)
-	end)
+	end))
 	r:SetScript("OnEnter", function(self)
 		local G = GF()
 		if self.psRun then
@@ -304,8 +304,12 @@ local function line(r, j)
 	-- A skipped quest's way back, at the line's right end (Engine.SkipQuest).
 	g.Unskip = unskipLink(r, function(self)
 		local E = ns.Engine
+		local fix = self.psFix
 		-- A quest's unskip redraws the list through PLAYER_UNSKIPPED_QUEST.
-		if self.psQuest and E and E.SkipQuest then E.SkipQuest(self.psQuest, false)
+		if fix then
+			W.HideTooltip(self)
+			if UI.UnskipLeftOut(fix) and fix.step then SL.Refresh() end
+		elseif self.psQuest and E and E.SkipQuest then E.SkipQuest(self.psQuest, false)
 		elseif self.psStep and E and E.Unskip then E.Unskip(self.psStep); SL.Refresh() end
 	end)
 	g.Unskip.psTip = L["Bring it back"]
@@ -391,6 +395,7 @@ local function fillRow(r, v, i, live, at)
 	r.psWhy = why
 	r.Unskip:SetShown(false)
 	r.Unskip.psTip = L["Bring it back"]
+	for _, g in ipairs(r.G) do g.Unskip.psFix = nil end
 	local n, more, key = 0, 0, { (mine or back) and "unskip" or "" }
 	-- A profession guide's gathering step is one line, its action in its title's words with the count and what it
 	-- yields as its icon (as the step card's action row: KindCraft's GatherTitle and GatherItem), never a title over a
@@ -509,11 +514,19 @@ local function fillRow(r, v, i, live, at)
 		W.Color(g.Text, gone and "textMuted" or "text")
 		key[1] = r.psSummary
 	end
+	if one then n, more, key = 0, 0, { "one" } end
 	-- What the route leaves out of this step (#2634, Engine.LeftOutHere with
 	-- `alone`): one muted line, the quests and why in the card's tooltip.
-	local out = not one and not only and not mine and not passed and E.LeftOutHere and E.LeftOutHere(i, true) or nil
+	-- A skipped prerequisite also gets its undo, even on a folded card (#4505).
+	local readOut = not one or v.status == "skipped"
+	if not readOut then
+		for _, goal in ipairs(v.goals) do
+			if goal.skippedWith then readOut = true break end
+		end
+	end
+	local out = readOut and not only and not mine and not passed and E.LeftOutHere and E.LeftOutHere(i, true) or nil
 	r.psOut = out and #out > 0 and out or nil
-	if r.psOut then
+	if r.psOut and not one then
 		n = n + 1
 		local g = line(r, n)
 		g.psUnskip = nil
@@ -523,7 +536,22 @@ local function fillRow(r, v, i, live, at)
 		W.Color(g.Text, "textMuted")
 		key[#key + 1] = "out" .. #out
 	end
-	if one then n, more, key = 0, 0, { "one" } end
+	local roots = {}
+	for _, o in ipairs(r.psOut or {}) do
+		local fix = o.fix
+		if fix and fix.kind == "unskip" and not roots[fix.quest] then
+			roots[fix.quest] = true
+			r.psOne = false
+			n = n + 1
+			local g = line(r, n)
+			g.psUnskip, g.Unskip.psFix = true, fix
+			g.Icon:SetTexture(Theme.Media("skip"))
+			W.Color(g.Icon, "textMuted")
+			g.Text:SetText(o.text)
+			W.Color(g.Text, "textMuted")
+			key[#key + 1] = o.text .. "|unskip"
+		end
+	end
 	-- A card whose title its line says heads it with its number alone, in a column on that line (layout).
 	r.psNumCol = (titled and not one and not mark) or nil
 	if titled and not one then

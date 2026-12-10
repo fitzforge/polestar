@@ -22,6 +22,7 @@ ns.RegisterDefaults("ui", {
 	growUp = false, -- pin the guide window by its bottom edge, so it grows upward
 	barsBottom = false, -- with growUp: tabs and navigator at the bottom, by the pinned edge
 	compact = false,
+	compactParty = false, -- compact mode: the party line always shows (off: only while the group holds the step)
 	style = "standard", -- "standard" | "transparent"
 	backing = "soft", -- transparent: "soft" (a light shade behind each line) | "dark" (a dark backing) | "none" (GuideFrame GF.SHADE, GF.VEIL)
 	barShown = false, -- transparent: the tabs and the step bar stay shown instead of only under the cursor
@@ -34,6 +35,7 @@ ns.RegisterDefaults("ui", {
 	footAt = "goals", -- with heightMode "fixed": the progress bar right under the last goal ("goals") or on the window's edge ("edge")
 	heightMode = "fit", -- "fit": the window follows the step up to maxHeight; "fixed": it is always maxHeight tall; "auto": it grows into all the room on screen (under its top edge; with growUp, over its bottom one)
 	wholeStep = false, -- the card lists every goal of the step, finished ones kept, instead of one person at a time (#843)
+	goalDropChance = true, -- an open collect goal's line under it says how often its item drops ("Found all over this area: 39 spots · drops 20%")
 	upcoming = 0, -- Up next is off by default (the reading flow names the next person instead)
 	upcomingOpen = false, -- when on, upcoming steps start listed instead of collapsed
 	showNotes = true,
@@ -41,12 +43,13 @@ ns.RegisterDefaults("ui", {
 	combat = "show", -- "show" | "fade" | "hide"; steady by default, a fade on every pull distracts
 	instance = "hide", -- "show" | "hide": in dungeons, raids, battlegrounds and arenas, until the player opens it there; hidden by default, a healer asked for it out of the way
 	reduceMotion = false,
-	classCardSound = true, -- the class-quest card's and the class quest heads-up's chime (UI/ClassCard.lua, UI/ClassToast.lua)
+	classCardSound = true, -- the class-quest card's and the heads-up card's chime (UI/ClassCard.lua, UI/ClassToast.lua)
+	guideEndSound = true, -- the chime as a guide ends (UI/GuideEnd.lua)
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
 	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
-	textSize = 1, -- 0.8..1.4: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
-	guideTextSize = 1, -- 0.8..1.4: the same, for the guide window's text only (Theme.TextScope)
+	textSize = 1, -- 0.5..1.5: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
+	guideTextSize = 1, -- 0.5..1.5: the same, for the guide window's text only (Theme.TextScope)
 	scheme = "dusk", -- "dusk" | "night" | "graphite" | "ellesmere" (Polestar.Theme.SCHEMES)
 	accent = false, -- false: the scheme's (or EllesmereUI's) accent; { r, g, b }: your own
 	bgColor = false, -- false: the scheme's ground; { r, g, b }: your own
@@ -55,6 +58,8 @@ ns.RegisterDefaults("ui", {
 	classAccent = false, -- the accent follows the player's class colour
 	matchFont = false, -- with EllesmereUI: follow its font
 	menuScale = 1, -- the settings window (drawn at this x W.SETTINGS_SCALE_BASE)
+	pickerTextSize = 1, -- 0.5..1.5: the guides window's text only (Theme.TextScope)
+	menuTextSize = 1, -- 0.5..1.5: the settings window's text, against ui.textSize (Theme.TextScale)
 	pickerScale = 1, -- the guides window (a profile from before keeps its menuScale: migration "pickerScale", Theme.lua)
 	-- Every window's frame (Theme.WindowBorder, the "windowBorder" token):
 	border = true, -- the window border
@@ -184,6 +189,23 @@ end
 function UI.GuideRange(g)
 	if UI.Category(g) == "Professions" then return nil end
 	return UI.GuideLevels(g)
+end
+
+-- Where players start and finish leveling guide g, on the side that plays it (its own faction, else the player's;
+-- Core/RouteLevels.lua): what enough players' recordings show ("From players' recordings: most start around 46.4
+-- and finish around 48.1."; how many people is kept in the data, not said), else what the level model expects
+-- ("Expected from our route model: start around 46.3, finish around 47.5."), or nil: not one of Polestar's own
+-- leveling guides, or neither is known for it.
+function UI.GuideRouteLine(g)
+	local R = ns.RouteLevels
+	local side = R and type(g) == "table" and (g.faction or ns.Compat.GetPlayerFaction())
+	if not side then return nil end
+	local arrive, exit, start, finish = R.Get(side, g.id)
+	if start and finish then
+		return format(L["From players' recordings: most start around %s and finish around %s."], ns.Decimal(start, 1), ns.Decimal(finish, 1))
+	end
+	if not (arrive and exit) then return nil end
+	return format(L["Expected from our route model: start around %s, finish around %s."], ns.Decimal(arrive, 1), ns.Decimal(exit, 1))
 end
 
 -- A profession's own icon, the client's art (its Apprentice spell's: Mining's pickaxe, Alchemy's flask), by its
@@ -383,7 +405,9 @@ local PICKER_ONLY = { Favorites = true, Lookup = true }
 -- The guides Polestar plans as it goes that wear a glyph of their own, by
 -- planner kind (Lookup.GuideId): Free mode the running figure, the hand-in
 -- route the "?" of a quest to hand in.
-local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin" }
+-- Several dungeons' pick-up and hand-in guides (Dungeons.PickupsGuide, HandinsGuide) wear the dungeon mark, as one
+-- dungeon's do (their `dungeon` field: UI.CategoryIcon).
+local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin", pickups = "icon-dungeon", handins = "icon-dungeon" }
 
 -- A guide's own glyph (on its tab and in the window's header), or nil: a
 -- guide id, a guide, or none for the guide in the window.
@@ -802,7 +826,7 @@ function UI.SourceLine(goal)
 	if goal.status == "done" or goal.status == "skipped" then return nil end
 	if src.kind == "object" and src.name == goal.subject then return nil end
 	local who = sourceName(src)
-	if type(src.also) == "string" then who = format(L["%s or %s"], who, src.also) end
+	if type(src.also) == "string" then who = src.more and format(L["%s, %s or %d more"], who, src.also, src.more) or format(L["%s or %s"], who, src.also) end
 	return format(src.enemy and L["Kill %s"] or L["From %s"], who)
 end
 
@@ -1113,6 +1137,10 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if source then parts[#parts + 1] = source end
 	local area = UI.AreaLine(goal)
 	if area then parts[#parts + 1] = area end
+	-- An open collect goal: how often its item drops (UI.GoalDropChance), after
+	-- where it is found ("Found all over this area: 39 spots · drops 20%").
+	local chance = UI.GoalDropChance(goal)
+	if chance then parts[#parts + 1] = format(#parts > 0 and L["drops %s"] or L["Drop chance %s"], chance) end
 	local farm = farmSpot(goal)
 	if farm then parts[#parts + 1] = farm end
 	local chosen = farm or (type(goal.alternatives) == "number" and goal.alternatives > 0)
@@ -1183,6 +1211,26 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 		text = text .. "  |c" .. Theme.Hex("warning") .. L["optional"] .. "|r"
 	end
 	return text
+end
+
+-- An open collect goal's drop chance as text ("20%", "5–40%"), or nil: with
+-- ui.goalDropChance on and the quest database running. Shown with Questie too:
+-- Questie has nothing in the guide window to duplicate. From the goal's own
+-- mob (fromId; with fromAlsoId too, the range of the two) when the item lists
+-- it, else over the droppers the data places.
+function UI.GoalDropChance(goal)
+	if goal.t ~= "collect" or not goal.item or not ns.Get("ui.goalDropChance") then return nil end
+	if goal.status == "done" or goal.status == "skipped" then return nil end
+	local Q = ns.QuestDB
+	if not (Q and Q.IsRunning and Q.IsRunning() and Q.DropChanceRange) then return nil end
+	local from, also = goal.fromId, goal.fromAlsoId
+	-- A goal naming two mobs: the range over the two when the item lists both.
+	if type(from) == "number" and type(also) == "number" and Q.GetDropChance then
+		local a, b = Q.GetDropChance(goal.item, from), Q.GetDropChance(goal.item, also)
+		if a and a > 0 and b and b > 0 then return Q.ChanceText(math.min(a, b), math.max(a, b)) end
+	end
+	local lo, hi = Q.DropChanceRange(goal.item, type(from) == "number" and from or nil)
+	return lo and Q.ChanceText(lo, hi) or nil
 end
 
 -- A count ("0/6", "3/10", a party member's "2/6") never splits across lines:
@@ -1261,6 +1309,18 @@ function UI.LeftOutGuide(q)
 	local Lk = ns.Lookup
 	if not (Lk and Lk.Guide and type(q) == "number") then return end
 	if not Lk.Guide("quest", q) and Lk.Show then Lk.Show(nil, "quest", q) end
+end
+
+-- "Unskip it" where a prerequisite was skipped (Engine.LeftOutHere, #4505).
+-- Step and goal indices belong to the guide that supplied the row.
+function UI.UnskipLeftOut(fix)
+	local E = ns.Engine
+	if not E then return end
+	if not fix.step then return E.SkipQuest and E.SkipQuest(fix.quest, false) end
+	local guide = E.GetGuide and E.GetGuide()
+	if not guide or guide.id ~= fix.guide then return end
+	if fix.goal then return E.SkipGoal and E.SkipGoal(fix.step, fix.goal, false) end
+	return E.Unskip and E.Unskip(fix.step)
 end
 
 -- The groups of a step view (docs/ARCHITECTURE.md, "Focus: one person at a

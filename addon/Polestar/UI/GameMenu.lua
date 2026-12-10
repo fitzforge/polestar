@@ -49,6 +49,7 @@ local UI = ns.UI
 
 ns.RegisterDefaults("ui", {
 	gameMenuButton = true,
+	gameMenuSound = true, -- the button's click, as the menu's own buttons click
 })
 
 local GameMenu = {}
@@ -82,11 +83,11 @@ local function build(menu, template)
 	button:SetText("Polestar")
 	-- Left: the guide menu; right: the settings window.
 	button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	button:SetScript("OnClick", function(_, which)
+	button:SetScript("OnClick", ns.Hook("click GameMenu button", function(_, which)
 		ns.SetHidden(false)
-		if SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION then ns.PlaySound(SOUNDKIT.IG_MAINMENU_OPTION) end
+		if ns.Get("ui.gameMenuSound") and SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION then ns.PlaySound(SOUNDKIT.IG_MAINMENU_OPTION) end
 		GameMenu.Open(which == "RightButton" and "SHOW_OPTIONS" or nil)
-	end)
+	end))
 	button:Hide()
 	return button
 end
@@ -394,12 +395,12 @@ local function hook()
 	-- The menu's own layout methods are its mixin's, copied into its table.
 	if type(rawget(menu, "InitButtons")) == "function" then
 		GameMenu.managed = true
-		hooksecurefunc(menu, "InitButtons", place)
+		hooksecurefunc(menu, "InitButtons", ns.Hook("hook InitButtons GameMenu", place))
 		menu:HookScript("OnShow", function() if button and button:IsShown() then GameMenu.Mirror() end end)
 		-- A skin that resizes the menu's buttons lays the menu out again
 		-- (ClassicUI Forever): ours follows them then.
 		if type(menu.Layout) == "function" then
-			hooksecurefunc(menu, "Layout", function() if button and button:IsShown() then GameMenu.Mirror() end end)
+			hooksecurefunc(menu, "Layout", ns.Hook("hook Layout GameMenu", function() if button and button:IsShown() then GameMenu.Mirror() end end))
 		end
 		return
 	end

@@ -5,7 +5,9 @@
 // on the test client stub, with the playground driver's geometry
 // (tools/play/driver.lua) so the addon places its frames from real
 // positions. Each run logs in with the look saved (PolestarDB) and the UI
-// scale set, as a player does, and checks the surface as built, then again
+// scale set, as a player does (on a pool of `jobs` long-lived Lua processes,
+// tools/lib/luapool.js: each run in a fresh environment, the addon's files
+// parsed once per process), and checks the surface as built, then again
 // after a repaint (as a change of scale or of a setting makes): a first
 // paint that differs from a later one shows either way (#1802). For each
 // surface, scale and state:
@@ -41,12 +43,10 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
 const P = require('../commands/preview');
 const fit = require('./fit');
 const { resolve, readTGA } = require('./render');
-const { buildProgram, parseEmitted } = require('../../tests/helpers/lua');
-const { findLua } = require('../lib/lua');
+const { LuaPool } = require('../lib/luapool');
 const { ROOT } = require('../lib/paths');
 // The Share tab's profile in use and its two states, as the studio draws them.
 const SHARE = require('../studio/scenarios/profile-share');
@@ -108,7 +108,6 @@ function scene(file, index) {
 // card's size. `needs`: the Lua module the surface is built from (missing:
 // the surface fails, it is never skipped).
 const SURFACES = [
-	{ key: 'card-class', title: 'the class quest card above the guide window', family: 'guide', ...scene('guide-class-toast.svg', 0) },
 	{ key: 'card-dungeon', title: 'the dungeon heads-up above the guide window', family: 'guide', ...scene('guide-dungeon-toast.svg', 0) },
 	{
 		// The cards as the game raises them: QoL/Spells.lua's LEVELUP_SPELLS and
@@ -141,6 +140,19 @@ Polestar.UI.UpdateCard.Show(true)`,
 	{ key: 'guide-kind-buy', title: "a profession guide's get step with the Auction House picked, priced (0.4.4)", family: 'guide', ...scene('guide-kind-profession-states.svg', 0) },
 	{ key: 'guide-kind-rep', title: "a reputation guide's window: the standing, the turn-in, More reputation (0.4.4)", family: 'guide', ...scene('guide-kind-rep.svg', 0) },
 	{ key: 'guide-card', title: "a class quest's card in the guide window", family: 'guide', ...scene('guide-class-card.svg', 0) },
+	{
+		// The action buttons docked in a row along the guide window's bottom
+		// (qol.buttonDock, #2242): the window keeps a strip for the row and
+		// nothing of the row covers its controls; the single target button's
+		// goal wears its crosshair in the window.
+		key: 'guide-dock', title: 'the guide window with the action buttons docked along its bottom (0.4.3)', family: 'guide',
+		roots: GUIDE, files: P.MODULE_FILES, needs: 'Polestar.QoL.Buttons.Docked',
+		script: `${TABS}
+Polestar.Set("qol.targetSimple", true)
+Polestar.Set("qol.buttonDock", true)
+stub.advance(1)
+assert(Polestar.QoL.Buttons.Docked(), "the buttons did not dock")`,
+	},
 	{
 		key: 'banner-closed', title: 'the closed tab banner (Reopen) on the guide window', family: 'guide', roots: GUIDE,
 		script: `${TABS}
@@ -192,6 +204,7 @@ Polestar.Widgets.Modal({ title = "Reset this guide?", text = "Your check-offs in
 	{ key: 'route-choice', title: 'the route choice window', ...scene('route-choice.svg', 0) },
 	{ key: 'welcome', title: 'the welcome window', ...scene('welcome.svg', 0) },
 	{ key: 'whats-new', title: "What's new", ...scene('whats-new.svg', 0) },
+	{ key: 'trail-intro', title: "the ground trail's introduction", ...scene('ground-trail.svg', 0) },
 	{ key: 'report', title: 'the report window', ...scene('report.svg', 0) },
 	{ key: 'copy', title: 'the copy window', ...scene('report.svg', 1) },
 	{ key: 'picker', title: 'the guide list', ...scene('picker.svg', 0) },
@@ -206,6 +219,7 @@ Polestar.Widgets.Modal({ title = "Reset this guide?", text = "Your check-offs in
 	{ key: 'settings-theme', title: 'the settings window: Colour', ...scene('settings-theme.svg', 0) },
 	{ key: 'settings-guidewindow', title: 'the settings window: Window', ...scene('settings-guidewindow.svg', 0) },
 	{ key: 'settings-alerts', title: 'the settings window: Alerts', ...scene('settings-alerts.svg', 0) },
+	{ key: 'settings-groundtrail', title: 'the settings window: Ground trail', ...scene('ground-trail.svg', 2) },
 	// The Profiles page's Share tab: Make a string with the Guide window's list
 	// open and a long string made, scrolled to the string's well; a friend's
 	// string pasted, its changes open (yours, theirs).
@@ -263,42 +277,32 @@ function filesFor(look, surface) {
 // The Lua run of one look on one surface at UI scale `scale`, set before
 // login: the addon builds and places everything at that scale, as at a
 // player's login (a later change of scale repaints, and would hide a first
-// paint's mistakes).
-function program(look, surface, prelude, scale, layout, tabStyle) {
+// paint's mistakes). programOptions: buildProgram's options for it.
+function programOptions(look, surface, prelude, scale, layout, tabStyle) {
 	const missing = surface.needs ? `do local v = _G; for k in (${q(surface.needs)}):gmatch("[^.]+") do v = type(v) == "table" and v[k] or nil end; if v == nil then error(${q(`missing ${surface.needs}`)}, 0) end end\n` : '';
-	return buildProgram({
+	return {
 		stubs: surface.stubs || ['stub_ui.lua'],
 		before: [P.panelBefore(surface, prelude), `dofile(${q(DRIVER)})`, `dofile(${q(AUDIT_LUA)})`].join('\n'),
 		addons: [...new Set([{ name: 'Polestar', files: filesFor(look, surface) }, ...(surface.addons || []), ...(look.addon ? [look.addon] : []), ...(layout ? [layout.addon] : [])])],
 		saved: { Polestar: savedFor(look, layout, tabStyle) },
 		script: `UIParent:SetScale(${scale})\n${surface.stubs ? '' : 'uistub.install()\n'}stub.login()\nstub.advance(1)\n${missing}${surface.script}\nstub.advance(1)\naudit.dump(${q(surface.key)}, ${scale})`,
-	});
+	};
 }
 
-// One look on one surface at one scale: its dumps (at login, after a
-// repaint), or its error.
-function run(look, surface, prelude, scale, layout, tabStyle) {
-	return new Promise((done) => {
-		const file = path.join(os.tmpdir(), `polestar-audit-${process.pid}-${look.id}-${surface.key}-${scale}-${Math.random().toString(36).slice(2)}.lua`);
-		fs.writeFileSync(file, program(look, surface, prelude, scale, layout, tabStyle));
-		const child = spawn(findLua(), [file], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-		const out = [];
-		let err = '';
-		child.stdout.on('data', (d) => out.push(d));
-		child.stderr.on('data', (d) => (err += d));
-		child.on('close', (code) => {
-			fs.rmSync(file, { force: true });
-			const stdout = Buffer.concat(out).toString('utf8');
-			if (code !== 0) {
-				// The error, without the interpreter's name, the traceback or the
-				// generated script's own path.
-				const why = (err.trim() || stdout.trim().split('\n').slice(-3).join(' ')).split(/\s*stack traceback:/)[0];
-				return done({ error: why.replace(/^\S*lua\S*: /, '').replace(/\S*polestar-audit-[^\s:]*\.lua:\d+: /g, '').split('\n').slice(0, 2).join(' | ') });
-			}
-			const dumps = parseEmitted(stdout).filter((e) => e && e.objects);
-			done(dumps.length ? { dumps } : { error: 'no dump emitted' });
-		});
-	});
+// One look on one surface at one scale, on one of the pool's processes: its
+// dumps (at login, after a repaint), or its error.
+async function run(pool, look, surface, prelude, scale, layout, tabStyle) {
+	let emitted;
+	try {
+		({ emitted } = await pool.runAddon(programOptions(look, surface, prelude, scale, layout, tabStyle)));
+	} catch (e) {
+		// The error after what the run wrote to stderr (as a lone Lua prints
+		// them), without the traceback or the generated script's own path.
+		const why = `${e.stderr || ''}${e.message.replace(/^Lua failed \(in pool\):\n/, '')}`.split(/\s*stack traceback:/)[0];
+		return { error: why.trim().replace(/\S*polestar-pool-[^\s:]*\.lua:\d+: /g, '').split('\n').slice(0, 2).join(' | ') };
+	}
+	const dumps = emitted.filter((e) => e && e.objects);
+	return dumps.length ? { dumps } : { error: 'no dump emitted' };
 }
 
 // ---------------------------------------------------------------------------
@@ -627,13 +631,14 @@ async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, layo
 	const tasks = [];
 	for (const look of looks) for (const surface of surfaces) for (const scale of scales) tasks.push({ look, surface, scale, found: null });
 	const runs = [];
+	const pool = new LuaPool({ size: Math.min(jobs, tasks.length) });
 	let next = 0;
 	const worker = async () => {
 		while (next < tasks.length) {
 			const task = tasks[next++];
 			const { look, surface, scale } = task;
 			const t0 = Date.now();
-			const r = await run(look, surface, prelude, scale, lay, tabStyle);
+			const r = await run(pool, look, surface, prelude, scale, lay, tabStyle);
 			task.found = r.error ? [{ check: 'shown', where: surface.roots.join(', '), detail: `could not be built: ${r.error}` }] : r.dumps.flatMap((d) => analyze(d, surface, fonts).map((f) => ({ ...f, state: d.extra.state })));
 			// The look itself in use: a look the run fell back from is not checked at all.
 			for (const d of r.dumps || []) {
@@ -653,6 +658,7 @@ async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, layo
 	try {
 		await Promise.all(Array.from({ length: Math.min(jobs, tasks.length) }, worker));
 	} finally {
+		pool.close();
 		P.cleanupPacks();
 	}
 	// In the looks' and surfaces' order, each one's scales merged.
@@ -666,7 +672,7 @@ async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, layo
 
 const line = (f) => `${f.look} · ${f.surface} · ${f.check} · ${f.where}: ${f.detail}${f.scales.length < SCALES.length ? ` (at ${f.scales.join(', ')})` : ''}${f.states.length < STATES.length ? ` (${f.states[0] === 'login' ? 'at login' : 'after a repaint'})` : ''}`;
 
-module.exports = { audit, analyze, program, run, LOOKS, SURFACES, SCALES, LAYOUTS, TAB_STYLES, MIN_CONTRAST, line };
+module.exports = { audit, analyze, programOptions, LOOKS, SURFACES, SCALES, LAYOUTS, TAB_STYLES, MIN_CONTRAST, line };
 
 // node tools/preview/audit.js [look ...] [--surface key,...] [--scale s,...] [--layout id] [--tab-style s] [--jobs n]: the findings, one per line.
 if (require.main === module) {

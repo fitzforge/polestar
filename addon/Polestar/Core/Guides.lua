@@ -229,6 +229,8 @@ local REQUIRED = {
 	learn = { spell = isNum, spellName = isStr },
 	-- A specialisation to pick (format 12): the spell, and every spell of which a character learns one (`specs`).
 	spec = { spell = isNum, spellName = isStr, specs = isSpecs },
+	-- One way of the guide's choice (format 13): its key and its label.
+	way = { way = isStr, text = isStr },
 	cast = { spell = isNum, spellName = isStr },
 	buff = { spell = isNum, spellName = isStr },
 	craft = { spell = isNum, spellName = isStr },
@@ -322,6 +324,9 @@ local function checkWhen(list)
 		elseif k == "spec" then
 			-- A specialisation's spell and its list (format 12).
 			if not (isNum(p.spell) and isSpecs(p.specs)) then return false end
+		elseif k == "way" then
+			-- A way of the guide's choice, by its key (format 13).
+			if not isStr(p.way) then return false end
 		elseif k == "taxi" then
 			-- A flight point by name, with its taxi node when the compiler knew it (format 10).
 			if not (isStr(p.name) and (p.node == nil or isNum(p.node))) then return false end
@@ -596,10 +601,15 @@ local function checkGoal(goal)
 	if goal.fromAlso ~= nil and not isStr(goal.fromAlso) then return "bad fromAlso" end
 	if goal.fromId ~= nil and not isNum(goal.fromId) then return "bad fromId" end
 	if goal.fromAlsoId ~= nil and not isNum(goal.fromAlsoId) then return "bad fromAlsoId" end
+	if goal.fromMore ~= nil and not isNum(goal.fromMore) then return "bad fromMore" end
 	if goal.fromKind ~= nil and goal.fromKind ~= "npc" and goal.fromKind ~= "object" then return "bad fromKind" end
 	if goal.fromRank ~= nil and not isNum(goal.fromRank) then return "bad fromRank" end
 	if goal.fromFaction ~= nil and goal.fromFaction ~= "A" and goal.fromFaction ~= "H" and goal.fromFaction ~= "AH" then
 		return "bad fromFaction"
+	end
+	-- A kill's NPC friendly to Alliance, Horde or both (#4433).
+	if goal.npcFaction ~= nil and goal.npcFaction ~= "A" and goal.npcFaction ~= "H" and goal.npcFaction ~= "AH" then
+		return "bad npcFaction"
 	end
 	-- Per spot, places in fromNpcs (`fromNpcsAt`, "1,2;3;;4"): digits, commas and semicolons only.
 	if goal.fromNpcsAt ~= nil and not (isStr(goal.fromNpcsAt) and goal.fromNpcsAt:find("^[%d,;]*$")) then return "bad fromNpcsAt" end
@@ -790,7 +800,7 @@ Guides.Validate = validate
 ---------------------------------------------------------------------------
 
 -- Every format Polestar has shipped (docs/PACK_FORMAT.md, "Versioning").
-Guides.FORMATS = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, [12] = true }
+Guides.FORMATS = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, [12] = true, [13] = true }
 -- Pack ids only Polestar's own packs may give (forge-guide's RESERVED_IDS and
 -- format.js's have the same): a pack registering one is refused, unless it
 -- comes from the addon the id belongs to (RESERVED_ADDON: ours,
@@ -1048,13 +1058,21 @@ end
 Own.live = {} -- guide id -> true while its deferred steps are in
 
 -- A deferred guide's source run and checked: -> its steps as written, or nil
--- (the pack's problem noted) when refused.
-function Own.readSource(def)
+-- (the pack's problem noted) when refused. pace (Guides.Pace's, optional) is
+-- told the source's size before it is compiled and called again before the
+-- compiled source runs: an index built over many frames yields there.
+function Own.readSource(def, pace)
+	local src = def.stepsSrc
+	if pace then pace(#src) end
 	-- Pure data (local tables and `return { ... }`): run in an empty environment,
 	-- so text that slipped past escaping can't reach the game's or Polestar's globals.
-	local fn = loadstring(def.stepsSrc, "=" .. tostring(def.id))
+	local fn = loadstring(src, "=" .. tostring(def.id))
 	local ok, list = false, nil
-	if fn then setfenv(fn, {}); ok, list = pcall(fn) end
+	if fn then
+		if pace then pace() end
+		setfenv(fn, {})
+		ok, list = pcall(fn)
+	end
 	local err = not (ok and type(list) == "table") and "bad steps" or Own.validateSteps(list)
 	if not err then return list end
 	local r = packs[def.pack]
@@ -1077,16 +1095,71 @@ function Guides.Steps(def)
 end
 
 -- Guide def's steps for a scan that reads only what the steps ask for
--- (their verbs, quests, `only`), never their texts: the steps when they are
--- in; a deferred guide's as its source writes them, nothing prepared and
+-- (their verbs, quests, `only`, ...), never their texts: the steps when they
+-- are in; a deferred guide's as its source writes them, nothing prepared and
 -- nothing kept (no pictures placed, texts put in the client's language or
--- escaped, and the guide not live: Guides.Steps' work, about half a read's
--- time); nil when refused. Read-only: the scan must not keep the steps or
--- goals themselves.
-function Guides.ReadSteps(def)
+-- escaped, and the guide not live: Guides.Steps' work, about a third of a
+-- read's time); nil when refused. Read-only: the scan must not keep the
+-- steps or goals themselves (Guides.Escape what it copies from a source's).
+-- -> steps | nil, fromSource (read from the source just now)
+--   marks: plain texts, at least one of which a goal the scan wants puts in
+--     the source as the compiler writes it (`"accept"`, `closedBy`): a
+--     deferred source with none is not read at all (nil). Most profession
+--     guides' sources are a few hundred KB with no quest in them.
+--   pace: Guides.Pace's, for a scan inside a coroutine (never under pcall)
+function Guides.ReadSteps(def, marks, pace)
 	local steps = rawget(def, "steps")
-	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
-	return Own.readSource(def)
+	local src = rawget(def, "stepsSrc")
+	if steps or type(src) ~= "string" then return steps, false end
+	if marks then
+		local found = false
+		for i = 1, #marks do
+			if find(src, marks[i], 1, true) then
+				found = true
+				break
+			end
+		end
+		if not found then return nil, false end
+	end
+	return Own.readSource(def, pace), true
+end
+
+-- What a scan keeps of a source's steps (Guides.ReadSteps), escaped in
+-- place as registration escapes a guide's: every text, tables too. seen:
+-- the tables escaped already (one per read: the steps share some).
+function Guides.Escape(t, seen)
+	escapeTree(t, seen or {})
+	return t
+end
+
+-- An index built a share of a frame at a time inside a coroutine (Unlocks,
+-- Closes): -> pace. pace() yields once this frame's share has had `budget`
+-- ms. pace(bytes), before a deferred guide's source of that size is
+-- compiled (Guides.ReadSteps), yields first when the share has done some
+-- work and compiling it would take the share past the budget: compiling
+-- costs about a millisecond per SOURCE_BYTES_MS bytes, and the largest
+-- sources (profession guides, 350 KB) take more than the budget on their
+-- own. Such a source starts a frame of its own and runs in the next one, so
+-- no frame does a large read on top of others.
+Own.SOURCE_BYTES_MS = 64 * 1024
+local function clock() return debugprofilestop and debugprofilestop() or 0 end
+function Guides.Pace(budget)
+	local start, worked = clock(), false
+	return function(bytes)
+		local spent = clock() - start
+		local over
+		if bytes then
+			over = worked and spent + bytes / Own.SOURCE_BYTES_MS > budget
+		else
+			over = spent > budget
+		end
+		if over then
+			coroutine.yield()
+			start, worked = clock(), false
+		else
+			worked = true
+		end
+	end
 end
 
 Own.DEFERRED = { __index = function(def, k) if k == "steps" then return Guides.Steps(def) end end }
@@ -2066,12 +2139,31 @@ function Guides.SuggestSources()
 	return out
 end
 
--- Where suggestions come from: behavior.suggestFrom when that pack can
--- (SuggestSources), else ours ("guides").
-function Guides.SuggestSource()
+-- The packs suggestions currently come from: behavior.suggestFrom (a list of
+-- pack ids, or a single string for legacy/test callers), filtered to eligible
+-- packs (canSuggest) and deduplicated in order; ours ("guides") when none fit.
+function Guides.SuggestSelected()
 	local from = ns.Get and ns.Get("behavior.suggestFrom")
-	if type(from) == "string" and canSuggest(from) then return from end
-	return "guides"
+	local out, seen = {}, {}
+	if type(from) == "string" then
+		if canSuggest(from) then out[1] = from end
+	elseif type(from) == "table" then
+		for i = 1, #from do
+			local id = from[i]
+			if type(id) == "string" and not seen[id] and canSuggest(id) then
+				seen[id] = true
+				out[#out + 1] = id
+			end
+		end
+	end
+	if #out == 0 then out[1] = "guides" end
+	return out
+end
+
+-- The lead suggestion source (the first of SuggestSelected), kept for
+-- single-source callers.
+function Guides.SuggestSource()
+	return Guides.SuggestSelected()[1]
 end
 
 -- Travel times this close count as a tie (the race's own chain wins).
@@ -2084,9 +2176,31 @@ local function less(a, b)
 	return false
 end
 
--- One pack's leveling guides for the player: the fitting ones, ranked, and
--- the best of the rest. -> fitting { id, ... }, best id | nil
-local function rank(packId, player, here, zone)
+-- Compare two ranked entries across packs: rank key fields 1..6 first (zone,
+-- travel band, fresh, specific, level span, minLevel), then packRank (0 for
+-- Polestar so it wins equal ties, else selection order), then registration
+-- index (key[7]).
+local function lessEntry(a, b)
+	local ak, bk = a.key, b.key
+	for i = 1, 6 do
+		if ak[i] ~= bk[i] then return ak[i] < bk[i] end
+	end
+	if a.packRank ~= b.packRank then return a.packRank < b.packRank end
+	return ak[7] < bk[7]
+end
+
+local function lessBest(a, b)
+	local ak, bk = a.key, b.key
+	for i = 1, 3 do
+		if ak[i] ~= bk[i] then return ak[i] < bk[i] end
+	end
+	if a.packRank ~= b.packRank then return a.packRank < b.packRank end
+	return ak[4] < bk[4]
+end
+
+-- One pack's leveling guides for the player: the fitting entries `{ id, key }`
+-- sorted by rank key, and the best fallback `{ id, key } | nil`.
+local function rankEntries(packId, player, here, zone)
 	local r = packs[packId]
 	if not (r and packVisible(r)) then return {}, nil end
 	local level = player.level or 1
@@ -2120,35 +2234,78 @@ local function rank(packId, player, here, zone)
 		end
 	end
 	table.sort(fitting, function(a, b) return less(a.key, b.key) end)
+	return fitting, best and { id = best, key = bestKey } or nil
+end
+
+-- One pack's leveling guides for the player, as plain ids (Guides.Successor).
+-- -> fitting { id, ... }, best id | nil
+local function rank(packId, player, here, zone)
+	local fitting, best = rankEntries(packId, player, here, zone)
 	local out = {}
 	for i = 1, #fitting do out[i] = fitting[i].id end
-	return out, best
+	return out, best and best.id or nil
+end
+
+-- Rank leveling guides across `selected` packs (ours filling in where none
+-- has a fitting guide): the #1 fitting guide from each selected pack comes
+-- first (sorted by rank key, Polestar winning equal ties), followed by the
+-- remaining fitting guides across all selected packs. -> { id, ... }
+local function rankSelected(selected, player, here, zone)
+	local leads, rest = {}, {}
+	local hasGuides = false
+	local bestEntry
+	for idx, packId in ipairs(selected) do
+		if packId == "guides" then hasGuides = true end
+		local pr = packId == "guides" and 0 or idx
+		local fitting, best = rankEntries(packId, player, here, zone)
+		if #fitting > 0 then
+			fitting[1].packRank = pr
+			leads[#leads + 1] = fitting[1]
+			for j = 2, #fitting do
+				fitting[j].packRank = pr
+				rest[#rest + 1] = fitting[j]
+			end
+		elseif best then
+			best.packRank = pr
+			if not bestEntry or lessBest(best, bestEntry) then bestEntry = best end
+		end
+	end
+	if #leads > 0 then
+		if #leads > 1 then table.sort(leads, lessEntry) end
+		if #rest > 1 then table.sort(rest, lessEntry) end
+		local out = {}
+		for i = 1, #leads do out[#out + 1] = leads[i].id end
+		for i = 1, #rest do out[#out + 1] = rest[i].id end
+		return out
+	end
+	if not hasGuides then
+		local ours, oursBest = rankEntries("guides", player, here, zone)
+		if #ours > 0 then
+			local out = {}
+			for i = 1, #ours do out[i] = ours[i].id end
+			return out
+		end
+		if oursBest then bestEntry = oursBest end
+	end
+	return { bestEntry and bestEntry.id or nil }
 end
 
 -- Leveling guides for the player, best first (category "Leveling" or none;
--- other categories are only ever picked by the player), from the suggestion
--- source (SuggestSource); where it has nothing for the player, ours fill in.
--- Faction/race/class must match. Every guide whose level range contains the
--- player's level, in this order: the player's current zone first, then the
--- nearest by travel (in 2-minute bands), then one whose quest XP mostly
--- follows on from an earlier guide the player has not done last
--- (Engine.FreshFor), then race- or class-specific (the race's own chain),
--- then the narrowest range, the lowest minLevel and registration order. If
--- none contains the level: the nearest upcoming guide, else the highest one
--- below, alone. -> { id, ... }
+-- other categories are only ever picked by the player), from the selected
+-- suggestion sources (SuggestSelected); where they have nothing for the
+-- player, ours fill in. Faction/race/class must match. With multiple packs
+-- selected, each pack's #1 fitting guide comes first (sorted by rank key,
+-- Polestar winning equal ties) followed by the remaining fitting guides.
+-- Within a pack, every guide whose level range contains the player's level
+-- orders by: current zone, nearest by travel (in 2-minute bands), fresh
+-- (Engine.FreshFor), race/class-specific, narrowest range, lowest minLevel
+-- and registration order. If none contains the level: the nearest upcoming
+-- guide, else the highest one below, alone. -> { id, ... }
 function Guides.Suggestions()
 	local player = ns.Compat.GetPlayerInfo()
 	local here = ns.PlayerPoint()
 	local zone = ns.Compat.GetZoneText()
-	local source = Guides.SuggestSource()
-	local fitting, best = rank(source, player, here, zone)
-	if #fitting > 0 then return fitting end
-	if source ~= "guides" then
-		local ours, oursBest = rank("guides", player, here, zone)
-		if #ours > 0 then return ours end
-		best = oursBest or best
-	end
-	return { best }
+	return rankSelected(Guides.SuggestSelected(), player, here, zone)
 end
 
 -- The best leveling guide for the player: the first of Suggestions().
@@ -2319,10 +2476,25 @@ function Guides.FirstGuide()
 	local p = {}
 	for k, v in pairs(ns.Compat.GetPlayerInfo()) do p[k] = v end
 	p.level = 1
-	local source = Guides.SuggestSource()
-	local fitting = rank(source, p, nil, nil)
-	if #fitting == 0 and source ~= "guides" then fitting = rank("guides", p, nil, nil) end
-	return fitting[1]
+	local selected = Guides.SuggestSelected()
+	local leads, hasGuides = {}, false
+	for idx, packId in ipairs(selected) do
+		if packId == "guides" then hasGuides = true end
+		local fitting = rankEntries(packId, p, nil, nil)
+		if #fitting > 0 then
+			fitting[1].packRank = packId == "guides" and 0 or idx
+			leads[#leads + 1] = fitting[1]
+		end
+	end
+	if #leads > 0 then
+		if #leads > 1 then table.sort(leads, lessEntry) end
+		return leads[1].id
+	end
+	if not hasGuides then
+		local ours = rankEntries("guides", p, nil, nil)
+		if #ours > 0 then return ours[1].id end
+	end
+	return nil
 end
 
 -- A saved tab of a guide no part has brought in: the other faction's part of

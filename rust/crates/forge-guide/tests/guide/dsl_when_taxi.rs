@@ -115,3 +115,13 @@ fn the_emitted_predicate_carries_name_and_node_on_a_step_a_skipto_or_a_next_opti
 	assert_eq!(plain(&n.guide("t/main").get("nextWhen")), json!({ "t/flyer": [{ "k": "taxi", "name": "Ironforge", "node": 6 }] }));
 	assert_eq!(format_for(&n.guides), TAXI_FORMAT);
 }
+
+// Imported guides name a flight point by its town's first words ("Booty" for "Booty Bay, Stranglethorn"): the one
+// node whose town starts with them as whole words; a part of a word names none.
+#[test]
+fn a_name_of_a_towns_first_words_gets_that_node_a_part_word_none() {
+	let data = taxi_data();
+	let r = compile_with(&guide_text(&["step One", "  when taxi \"Booty\"", "  note Fly.", "step Two", "  when taxi \"Boot\"", "  note Walk."]), &data);
+	assert!(r.errors.is_empty(), "{}", r.text);
+	assert_eq!(whens(&r), [json!([{ "k": "taxi", "name": "Booty", "node": 19 }]), json!([{ "k": "taxi", "name": "Boot" }])]);
+}

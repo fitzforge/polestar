@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Fishing
 	-- {skill:356} Fishing
 	["Learn {skill:356}"] = "Изучите: {skill:356}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Уровень персонажа не важен.",
 
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
@@ -84,7 +84,7 @@ return {
 	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
 
 	-- Step 15: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Достигните 35-го уровня",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quest needs level 35."] = "",
 

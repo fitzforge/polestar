@@ -7,8 +7,9 @@
 ---@class SPFNamespace
 local ns = select(2, ...)
 
--- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, an 8 yd grid inside them,
--- then string-pulling so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
+-- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, a grid of the map's cells inside
+-- them (its header's `cells` per ADT tile: the shipped maps have 128, cells about 4.17 yd across), then string-pulling
+-- so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
 -- Costs use the graph and local grid weights; smoothing changes only the drawing.
 -- Coordinates are UnitPosition's frame (x north, y west).
 -- A cell holds its base surface and, where surfaces overlap (a tunnel under a mountain, a city under ruins, both
@@ -317,6 +318,7 @@ local function State(map)
 			nodes = {}, -- [k] = entrance ids (k * 4096 + i); each one's cell, layer and component are read from the graph
 			-- string (metadata)
 			adj = {}, -- [k][i + 1] = the position of entrance i's first edge record in the cluster's graph string (edges)
+			inbound = {}, -- [k][id] = the edges into cluster k's entrance id: { from id, record position, ... } (inbound)
 			ends = {}, -- bounded local connections, shared by successive endpoint batches
 			endCount = 0,
 		}
@@ -1188,7 +1190,7 @@ local function trimGraphs(limit)
 			owner.D.graph[oldest + 1] = nil
 		end
 		graphKB = graphKB - owner.graphSize[oldest]
-		owner.nodes[oldest], owner.graphUsed[oldest], owner.graphSize[oldest] = nil, nil, nil
+		owner.nodes[oldest], owner.graphUsed[oldest], owner.graphSize[oldest], owner.inbound[oldest] = nil, nil, nil, nil
 	end
 end
 
@@ -1271,6 +1273,51 @@ local function edgeValue(st, s, pos, i)
 		return num(s, pos + 3 * i, 3)
 	end
 	return num(s, pos + 1 + 2 * i, 2)
+end
+
+-- The edges into cluster k's entrances, for a search walked backwards from its goal: [id] = { from id, record
+-- position in the from cluster's graph string, ... }. An edge's walk can be one way (a drop: no edge back up it), so
+-- a backwards search reads the edges into a node at their own price, never its edges out. Edges reach the next
+-- cluster at most, so k and its eight neighbours hold them all. Kept with k's graph and evicted with it; a
+-- record's position stays where it was when its cluster is decoded again.
+local function inbound(st, k)
+	local into = st.inbound[k]
+	if into then
+		return into
+	end
+	into = {}
+	local count = 0
+	for dx = -1, 1 do
+		for dy = -1, 1 do
+			local j = k + dx * st.ny + dy
+			if j >= 0 then
+				for _, a in ipairs(nodesOf(st, j)) do
+					local s, pos, n, width = edges(st, a)
+					for _ = 1, n do
+						local v = edgeTarget(st, s, pos, j)
+						if floor(v / 4096) == k then
+							local list = into[v]
+							if not list then
+								list = {}
+								into[v] = list
+							end
+							list[#list + 1], list[#list + 2] = a, pos
+							count = count + 1
+						end
+						pos = pos + width
+					end
+				end
+			end
+		end
+	end
+	-- Its neighbours' graphs may have evicted k's; held with it, counted in its size.
+	nodesOf(st, k)
+	if st.graphSize[k] then
+		local kb = (count * 32 + 64) / 1024
+		st.graphSize[k], graphKB = st.graphSize[k] + kb, graphKB + kb
+		st.inbound[k] = into
+	end
+	return into
 end
 
 -- An entrance's node in its cluster.
@@ -2177,6 +2224,7 @@ ns.PathGrid = {
 	edges = edges,
 	edgeTarget = edgeTarget,
 	edgeValue = edgeValue,
+	inbound = inbound,
 	entrance = entrance,
 	locate = locate,
 	standing = standing,

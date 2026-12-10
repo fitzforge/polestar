@@ -101,7 +101,7 @@ return {
 
 	-- Step 19: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
-	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "",
+	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "Nur das {item:6635} zeigt {npc:5891} auf {area:639}.",
 	-- {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
 	["{npc:5891}, on {area:639}"] = "{npc:5891}, auf dem {area:639}",
 	-- {npc:5887} Canaga Earthcaller · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
@@ -218,7 +218,7 @@ return {
 	-- {area:373} Scuttle Coast
 	["{area:373}: kill these as you meet them"] = "{area:373}: töte diese, wenn du sie triffst",
 	-- {area:362} Razor Hill
-	["The gnomish toolboxes lie in the wreckage along the shore east and south-east of {area:362}. Follow the shore south to Sen'jin.\nMakrura and surf crawlers line the beaches north-east of Sen'jin."] = "Die gnomischen Werkzeugkisten liegen im Wrack entlang der Küste östlich und südöstlich von {area:362}. Folge der Küste nach Süden bis Sen'jin.\nMakrura und Surf Crawlers säumen die Strände nordöstlich von Sen'jin.",
+	["The gnomish toolboxes lie in the wreckage along the shore east and south-east of {area:362}. Follow the shore south to Sen'jin.\nMakrura and surf crawlers line the beaches north-east of Sen'jin."] = "Die gnomischen Werkzeugkisten liegen im Wrack entlang der Küste östlich und südöstlich von {area:362}. Folge der Küste nach Süden bis Sen'jin.\nMakrura und Brandungskriecher säumen die Strände nordöstlich von Sen'jin.",
 	["Underwater"] = "Unter Wasser",
 
 	-- Step 44: Sen'jin Village
@@ -293,7 +293,7 @@ return {
 	-- Step 67: Drygulch Ravine
 	-- {area:370} Drygulch Ravine · {npc:3293} Rezlak · {item:277661} Dull Storm Orb · {area:371} Dustwind Cave · {item:6652} Reagent Pouch
 	-- plural, as words: Burning Blade Cultists = {npc:3199} Burning Blade Cultist
-	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}. Shamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}."] = "Savages und Storm Witches nisten in {area:370}, östlich von {npc:3293}. Eine Storm Witch lässt {item:277661} fallen. Schamanen: Die Burning Blade Cultists bei {area:371} am Südende der Schlucht lassen {item:6652} fallen.",
+	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}. Shamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}."] = "Wildlinge und Sturmhexen nisten in {area:370}, östlich von {npc:3293}. Eine Sturmhexe lässt {item:277661} fallen. Schamanen: Die Kultisten der Burning Blade bei {area:371} am Südende der Schlucht lassen {item:6652} fallen.",
 
 	-- Step 68: Deathskip to Northern Durotar
 	["Deathskip to Northern Durotar"] = "Todessprung ins nördliche Durotar",
@@ -351,7 +351,7 @@ return {
 	["Spitelash naga"] = "Naga der Grollflossen",
 	-- {area:370} Drygulch Ravine · {npc:275657} Heglan Shadeeye · {npc:3107} Surf Crawler
 	-- plural, as words: Spitelash Scouts = {npc:275662} Spitelash Scout
-	["North-east to the beach below {area:370}, north of {npc:275657}: Spitelash Scouts and Attendants hold it. Hunters: tame a {npc:3107} on the beach."] = "Nordöstlich zum Strand unterhalb von {area:370}, nördlich von {npc:275657}: Spitelash Scouts und Attendants halten ihn. Jäger: Zähme einen {npc:3107} am Strand.",
+	["North-east to the beach below {area:370}, north of {npc:275657}: Spitelash Scouts and Attendants hold it. Hunters: tame a {npc:3107} on the beach."] = "Nordöstlich zum Strand unterhalb von {area:370}, nördlich von {npc:275657}: Späher und Bedienstete der Grollflossen halten ihn. Jäger: Zähme einen {npc:3107} am Strand.",
 
 	-- Step 82: Margoz
 	-- {quest:828} Margoz · {quest:827} Skull Rock
@@ -379,9 +379,9 @@ return {
 
 	-- Step 90: Thrall
 	-- {object:172957} Valley of Wisdom · {npc:4949} Thrall · {npc:3230} Nazgrel
-	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "Grommash-Haldi steht im {object:172957} am Ende des Drags: {npc:4949} sitzt auf seinem Thron, {npc:3230} steht neben der Tür.",
+	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "Grommash Hold steht im {object:172957} am Ende des Drag: {npc:4949} sitzt auf seinem Thron, {npc:3230} steht neben der Tür.",
 	-- {npc:3230} Nazgrel · {quest:831} The Admiral's Orders
-	["{npc:3230}, in Grommash Hold: {quest:831}"] = "{npc:3230}, in der Grommash Hold: {quest:831}",
+	["{npc:3230}, in Grommash Hold: {quest:831}"] = "{npc:3230}, drinnen in Grommash Hold: {quest:831}",
 
 	-- Step 91: Valley of Wisdom
 	-- {npc:268684} Thra · {npc:268682} Migi
