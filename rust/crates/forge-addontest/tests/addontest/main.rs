@@ -539,6 +539,7 @@ mod skins_sweep;
 mod stranded;
 mod syntax;
 mod talents;
+mod taint;
 mod tetris;
 mod theme;
 #[path = "theme-skin-api.rs"]
