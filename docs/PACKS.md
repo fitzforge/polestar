@@ -107,7 +107,7 @@ polestar dev --play               # lint and build on every save, with the playg
      same job builds the zip, and a second job, run only once that passes,
      attaches it to a GitHub release: the only job allowed to write) and
      `.devcontainer/` (Codespaces). Both clone Polestar and build its
-     reference data with `forge data build --no-web-xp --no-web-zones` (forge built from the clone): that
+     reference data with `forge data build --no-web-xp --no-web-zones --questie <dir>` (forge built from the clone): that
      skips the quest lookups on community web sites (Forever XP databases)
      and the web quest list cache (a fresh clone has none), but the build still
      clones pfQuest and downloads the client tables from wago.tools. So they
@@ -117,6 +117,10 @@ polestar dev --play               # lint and build on every save, with the playg
      becomes its https form, and any user name, password, query (`?…`) or
      fragment (`#…`) is dropped. With no origin, or one that is neither
      http(s) nor SSH (a local path, say), it leaves both out and says why.
+     `--questie` reads QuestieDB's Forever store, which holds Forever's own
+     quests, NPCs and items; without it lint stops at each one as not in the
+     data. Both download its release zip, pinned by version and SHA-256 and
+     checked before it is unpacked, so a newer release goes in both files.
 2. **`polestar dev`** watches `pack.json` and the `.guide` files. On every
    save it lints (printing the problems) and, without errors, builds the pack
    into the game's AddOns folder (`--dest <dir>` picks another; `--no-game`
