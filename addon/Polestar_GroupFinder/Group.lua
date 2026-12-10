@@ -31,6 +31,7 @@ local Group = {}
 ns.Group = Group
 
 local MAX_PARTY = 5
+local AUTO_GROUP_LEVEL_GAP = 10 -- max level gap for auto-group outside the same zone
 local EXPECT_TTL = 180   -- seconds an expected invitation stays valid
 local RETRY_GAP = 90     -- seconds before we invite / ask the same player again
 local expect = {}        -- key -> expiry time
@@ -56,11 +57,27 @@ local function canInvite()
 end
 
 Group.MAX_PARTY = MAX_PARTY
+Group.AUTO_GROUP_LEVEL_GAP = AUTO_GROUP_LEVEL_GAP
 Group.PartySize = function() return partySize() end
 Group.CanInvite = function() return canInvite() end
 -- Can you bring one more player in? Solo, or leader of a group with room.
 function Group.CanAdd()
 	return partySize() < MAX_PARTY and canInvite()
+end
+
+-- Within reach for auto-group: in the same zone, or (while Same zone only is
+-- off) within AUTO_GROUP_LEVEL_GAP levels. Unknown/zero levels never qualify
+-- across zones.
+function Group.WithinReach(e)
+	if not e then return false end
+	if ns.Matcher.SameZone(e) then return true end
+	if ns.Get("sameZoneOnly") then return false end
+	local mine = UnitLevel and UnitLevel("player")
+	local theirs = e.level
+	if type(mine) == "number" and mine > 0 and type(theirs) == "number" and theirs > 0 then
+		return math.abs(mine - theirs) <= AUTO_GROUP_LEVEL_GAP
+	end
+	return false
 end
 
 function Group.Expect(name)
@@ -112,6 +129,7 @@ end
 -- A player was found while we search: invite them, or have them invite us.
 function Group.Consider(e)
 	if not (ns.Session.Active() and ns.Get("autoGroup") and e.autoGroup) then return end
+	if not Group.WithinReach(e) then return end
 	if IsInInstance and IsInInstance() then return end
 	if ns.Matcher.InGroup(e.name) then return end
 	local k = key(e.name)
@@ -134,6 +152,7 @@ function Group.OnRequest(sender, m)
 	local e = ns.Matcher.Get(sender)
 	-- The same player as the one listed: the G's session id is theirs.
 	if not (e and e.autoGroup and e.sid == m.sid) then return end
+	if not Group.WithinReach(e) then return end
 	if ns.Matcher.InGroup(sender) then return end
 	local k = key(sender)
 	if tried[k] and ns.Now() - tried[k] < RETRY_GAP then return end
@@ -145,6 +164,8 @@ local function onInviteRequest(_, inviter)
 	inviter = ns.Readable(inviter)
 	if type(inviter) ~= "string" then return end
 	if not (ns.Get("enabled") and ns.Get("autoGroup") and ns.Session.Active() and expected(inviter)) then return end
+	local e = ns.Matcher.Find(inviter)
+	if not (e and Group.WithinReach(e)) then return end
 	if IsInInstance and IsInInstance() then return end
 	if partySize() > 0 then return end -- already grouped: leave that choice to the player
 	-- With the gamepad interface its focus owns the invitation popup: the player answers it.

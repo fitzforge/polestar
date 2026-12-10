@@ -2,7 +2,7 @@
 'use strict';
 // The reported-problems gate (#2042): every player-reported problem that was fixed stays fixed. In one run it plays
 // the tests tests/reported-gate.json names for each confirmed report (node suites and the forge crates' tests), the
-// whole of tests/guides-reported.test.js, the judge's player-report seeds on the shipped guides (forge judge
+// whole of tests/guides-reported-*.test.js, the judge's player-report seeds on the shipped guides (forge judge
 // seed-tests) and the danger-at-the-spot gate (tools/danger-gate.js, #1575), then names the reports whose tests fail.
 //
 //   npm run test:reported -- --levels <Alliance.json>,<Horde.json> [options]
@@ -29,8 +29,11 @@ const { parseArgs } = require('./lib/cli');
 const ROOT = path.join(__dirname, '..');
 const GATE = path.join(ROOT, 'tests', 'reported-gate.json');
 const PARTS = ['node', 'seeds', 'cargo', 'danger'];
-// Run whole, whatever the map names: every case in it is a reported problem.
-const ALWAYS_NODE = ['tests/guides-reported.test.js'];
+// Run whole, whatever the map names: every case in them is a reported problem.
+const ALWAYS_NODE = fs.readdirSync(path.join(ROOT, 'tests'))
+	.filter((f) => /^guides-reported(?:-[\w-]+)?\.test\.js$/.test(f))
+	.sort()
+	.map((f) => `tests/${f}`);
 
 function loadGate(file = GATE) {
 	return JSON.parse(fs.readFileSync(file, 'utf8'));

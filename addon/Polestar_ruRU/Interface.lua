@@ -2801,6 +2801,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "Найти игроков на это задание"
 L["Opens the group finder and searches for players on this quest."] = "Открывает поиск группы и ищет игроков на это задание."
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Вы пропустили задачи, но они еще не выполнены: сначала выполните их или пропустите и этот шаг."
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Подъемник до %s"
@@ -6827,7 +6828,6 @@ L["Group Finder: the panel; search, stop, announce, test, debug"] = "Поиск 
 L["Messages"] = "Сообщения"
 L["Enable the group finder"] = "Включить поиск группы"
 L["Group automatically (same quest)"] = "Автогруппа (общее задание)"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "После вашего поиска, с игроком, у которого есть общее с вами задание. Нужно, чтобы у обоих было включено.\n\nВкл.: поиск приглашает его или принимает его приглашение без щелчка.\nВыкл.: вы выбираете в списке (Шепнуть, Пригласить).\n\nПо умолчанию: выкл."
 L["Let others find me when they search"] = "Позволять другим находить меня при поиске"
 L["Show others my distance"] = "Показывать другим расстояние до меня"
 L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "Ваше положение на карте никогда не отправляется в канал поиска (он публичный: любой может войти и читать его), но шепчется любому игроку, который сообщает, что выполняет задание из вашего поиска. Сообщить так может кто угодно.\n\nВкл.: эти игроки видят, как далеко вы (напр. 32 м).\nВыкл.: они видят только, в одной ли вы зоне.\n\nПо умолчанию: выкл."
@@ -6879,6 +6879,9 @@ L["Say"] = "Сказать"
 L["Yell"] = "Крик"
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
 -- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "На панелях остается низший ранг"
@@ -7008,7 +7011,6 @@ L["done"] = "готово"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "Попроситься в группу (игрок уже в группе: пригласить его нельзя, поэтому ему будет отправлен запрос шепотом)"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "После вашего поиска, с игроком, у которого есть общее с вами задание; у обоих должно быть включено."
 L["Let others find me"] = "Разрешить другим находить меня"
 L["Keep searching"] = "Продолжать поиск"
 L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = "Повторяет поиск каждые 10 с, пока никто не найден, до 5 минут."
@@ -7036,6 +7038,8 @@ L["Leave"] = "Выйти"
 L["Leaves the group without a word."] = "Покидает группу молча."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "Канал поиска группы не работает: введите /polestar finder test для проверки."
 -- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "Задания выполнены"
@@ -7593,3 +7597,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "Поиск группы: игроки с вашими заданиями, у которых стоит Polestar, — найти и объединиться в группу одним щелчком.\n\nВкл.: можно искать, и поиск входит в свой канал. Канал скрыт из вашего чата, но он публичный: любой может в него войти, и там видны ваши запросы (имя, уровень, класс, зона и задания).\nВыкл.: ничего не отправляет и никому не отвечает.\n\nПо умолчанию: выкл.\n\nКоманды: /polestar finder (панель), search, stop, announce, test (проверка канала), debug."
 -- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "Когда другой игрок ищет задание, которое есть и у вас.\n\nВкл.: поиск отвечает ему скрытым шепотом без щелчка, и вы появляетесь в его списке.\nВыкл.: вы видите только тех, кто ищет одновременно с вами.\n\nПо умолчанию: выкл."
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "Отвечает на поиск ваших заданий другими игроками скрытым шепотом."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "После вашего поиска, с игроком, у которого есть общее с вами задание. Нужно, чтобы у обоих было включено.\n\nВкл.: поиск приглашает его или принимает его приглашение без щелчка.\nВыкл.: вы выбираете в списке (Шепнуть, Пригласить).\n\nПо умолчанию: выкл."
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "После вашего поиска, с игроком, у которого есть общее с вами задание; у обоих должно быть включено."

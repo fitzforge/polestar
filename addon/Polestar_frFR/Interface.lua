@@ -2823,6 +2823,7 @@ L["%d quests not done"] = "%d quêtes non faites"
 -- L["Find players on this quest"] = ""
 -- L["Opens the group finder and searches for players on this quest."] = ""
 -- L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = ""
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -6849,7 +6850,6 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["Messages"] = ""
 -- L["Enable the group finder"] = ""
 -- L["Group automatically (same quest)"] = ""
--- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
 -- L["Let others find me when they search"] = ""
 -- L["Show others my distance"] = ""
 -- L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = ""
@@ -6901,6 +6901,9 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["Yell"] = ""
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
 -- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/TrainerPanel.lua
 -- L["Lower rank kept on your bars"] = ""
@@ -7030,7 +7033,6 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = ""
 
 -- UI/Panel.lua
--- L["After your search, with a player who shares a quest with you; both need it on."] = ""
 -- L["Let others find me"] = ""
 -- L["Keep searching"] = ""
 -- L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = ""
@@ -7058,6 +7060,8 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["Leaves the group without a word."] = ""
 -- L["The finder's channel is not working: type /polestar finder test to check it."] = ""
 -- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 -- L["Quests done"] = ""

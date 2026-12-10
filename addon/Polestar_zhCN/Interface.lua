@@ -2676,6 +2676,7 @@ L["Unskip the skipped step?"] = "要取消跳过这个步骤吗？"
 L["Unskip all %d steps?"] = "要取消跳过全部 %d 个步骤吗？"
 L["Each step comes back where it still applies."] = "仍符合条件的步骤会恢复。"
 L["Every step you skipped in this guide comes back, where it still applies."] = "恢复本指南中仍符合条件的已跳过步骤。"
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"
@@ -6687,7 +6688,6 @@ L["Group Finder: the panel; search, stop, announce, test, debug"] = "队伍查�
 L["Messages"] = "消息"
 L["Enable the group finder"] = "启用队伍查找器"
 L["Group automatically (same quest)"] = "自动组队（相同任务）"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜索后，与和你有相同任务的玩家组队。双方都需开启此项。\n\n开启：查找器会邀请对方，或接受对方的邀请，无需点击。\n关闭：你在列表中自行选择（密语、邀请）。\n\n默认：关闭。"
 L["Let others find me when they search"] = "让其他人搜索时能找到我"
 L["Show others my distance"] = "向他人显示我的距离"
 L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "你在地图上的位置，绝不会发到查找器的频道（该频道是公开的：任何人都能加入并看到其中的内容），但会密语给任何声称在做你所搜索任务的玩家。任何人都可以这样声称。\n\n开启：这些玩家能看到你有多远（例如32码）。\n关闭：他们只能看到你是否在同一地区。\n\n默认：关闭。"
@@ -6739,6 +6739,9 @@ L["Say"] = "说"
 L["Yell"] = "大喊"
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
 -- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "未安装 Polestar_Codex：仅显示城镇和交通枢纽。"
@@ -6828,7 +6831,6 @@ L["done"] = "已完成"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "请求加入（对方在小队中：你无法邀请对方，因此会密语发送请求）"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "搜索后，与和你有相同任务的玩家组队；双方都需开启此项。"
 L["Let others find me"] = "允许他人找到我"
 L["Keep searching"] = "持续搜索"
 L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = "未找到任何人时每10秒重新搜索一次，最多持续5分钟。"
@@ -6856,6 +6858,8 @@ L["Leave"] = "离开"
 L["Leaves the group without a word."] = "不打招呼直接离开小队。"
 L["The finder's channel is not working: type /polestar finder test to check it."] = "查找器的频道无法使用：输入 /polestar finder test 进行检查。"
 -- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "已完成任务"
@@ -7476,3 +7480,5 @@ L["Upgrades on your route (%d)"] = "路线上的装备提升（%d）"
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "队伍查找器：找到做你的任务且使用Polestar的玩家，点击即可组队。\n\n开启：你可以搜索，查找器会加入其频道。该频道在你的聊天中隐藏，但它是公开的：任何人都能加入，并能看到你的搜索内容（名字、等级、职业、地区和任务）。\n关闭：不发送任何内容，也不回应任何人。\n\n默认：关闭。\n\n命令：/polestar finder（面板）、search、stop、announce、test（检查频道）、debug。"
 -- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "当其他玩家搜索你也有的任务时。\n\n开启：查找器会用隐藏密语回应对方，无需点击，让你出现在对方的列表中。\n关闭：你只会遇到与你同时搜索的玩家。\n\n默认：关闭。"
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "用隐藏密语回应其他玩家对你的任务的搜索。"
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜索后，与和你有相同任务的玩家组队。双方都需开启此项。\n\n开启：查找器会邀请对方，或接受对方的邀请，无需点击。\n关闭：你在列表中自行选择（密语、邀请）。\n\n默认：关闭。"
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "搜索后，与和你有相同任务的玩家组队；双方都需开启此项。"

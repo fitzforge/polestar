@@ -2817,6 +2817,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "이 퀘스트를 하는 플레이어 찾기"
 L["Opens the group finder and searches for players on this quest."] = "파티 찾기를 열고 이 퀘스트를 하는 플레이어를 검색합니다."
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "이 단계의 임무를 건너뛰었지만 아직 완료되지 않았습니다. 먼저 완료하거나 이 단계도 건너뛰세요."
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "%s행 승강기"
@@ -6843,7 +6844,6 @@ L["Group Finder: the panel; search, stop, announce, test, debug"] = "파티 찾�
 L["Messages"] = "메시지"
 L["Enable the group finder"] = "파티 찾기 사용"
 L["Group automatically (same quest)"] = "자동으로 파티 맺기 (같은 퀘스트)"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "검색 후, 같은 퀘스트를 가진 플레이어와 적용됩니다. 두 플레이어 모두 이 옵션을 켜야 합니다.\n\n켜짐: 클릭 없이 상대를 초대하거나 상대의 초대를 수락합니다.\n꺼짐: 목록에서 직접 선택합니다 (귓속말, 초대).\n\n기본값: 꺼짐."
 L["Let others find me when they search"] = "다른 플레이어가 검색할 때 나를 찾을 수 있게 하기"
 L["Show others my distance"] = "다른 플레이어에게 내 거리 표시"
 L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "지도상의 당신의 위치입니다. 파티 찾기 채널에는 절대 보내지 않지만(이 채널은 공개 채널이라 누구나 참여해서 내용을 볼 수 있습니다), 당신이 검색한 퀘스트를 진행 중이라고 밝힌 플레이어에게는 귓속말로 보냅니다. 누구나 그렇게 밝힐 수 있습니다.\n\n켜짐: 해당 플레이어가 당신과의 거리를 볼 수 있습니다 (예: 32미터).\n꺼짐: 같은 지역에 있는지만 볼 수 있습니다.\n\n기본값: 꺼짐."
@@ -6895,6 +6895,9 @@ L["Say"] = "일반 대화"
 L["Yell"] = "외치기"
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
 -- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Same zone only"] = ""
+-- L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "행동 단축바에 낮은 단계 유지"
@@ -7024,7 +7027,6 @@ L["done"] = "완료"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "참여 요청 (상대가 파티 중이라 초대할 수 없으므로 귓속말로 요청합니다)"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "검색 후, 같은 퀘스트를 진행 중인 플레이어와 함께합니다. 양쪽 모두 켜야 합니다."
 L["Let others find me"] = "다른 플레이어가 나를 찾을 수 있게 하기"
 L["Keep searching"] = "계속 찾기"
 L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = "아무도 찾지 못하면 최대 5분 동안 10초마다 다시 찾습니다."
@@ -7052,6 +7054,8 @@ L["Leave"] = "떠나기"
 L["Leaves the group without a word."] = "말없이 파티를 떠납니다."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "파티 찾기 채널이 작동하지 않습니다. /polestar finder test 를 입력해 확인하세요."
 -- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] = ""
+-- L["Only list and auto-group with players in your current zone."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "퀘스트 완료"
@@ -7601,3 +7605,5 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "파티 찾기: 같은 퀘스트를 진행 중이며 Polestar를 사용하는 플레이어를 찾아 클릭 한 번으로 파티를 맺습니다.\n\n켜짐: 검색할 수 있으며, 파티 찾기가 전용 채널에 참여합니다. 이 채널은 대화창에 표시되지 않지만 공개 채널입니다. 누구나 참여할 수 있고, 당신의 검색 내용(이름, 레벨, 직업, 지역, 퀘스트)을 그곳에서 볼 수 있습니다.\n꺼짐: 아무것도 보내지 않고 누구에게도 응답하지 않습니다.\n\n기본값: 꺼짐.\n\n명령어: /polestar finder (창), search, stop, announce, test (채널 확인), debug."
 -- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "다른 플레이어가 당신도 가진 퀘스트를 검색할 때 적용됩니다.\n\n켜짐: 클릭 없이 숨겨진 귓속말로 응답하여 상대의 목록에 표시됩니다.\n꺼짐: 당신과 동시에 검색하는 플레이어만 만날 수 있습니다.\n\n기본값: 꺼짐."
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "다른 플레이어가 내 퀘스트로 파티를 찾으면 보이지 않는 귓속말로 응답합니다."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "검색 후, 같은 퀘스트를 가진 플레이어와 적용됩니다. 두 플레이어 모두 이 옵션을 켜야 합니다.\n\n켜짐: 클릭 없이 상대를 초대하거나 상대의 초대를 수락합니다.\n꺼짐: 목록에서 직접 선택합니다 (귓속말, 초대).\n\n기본값: 꺼짐."
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "검색 후, 같은 퀘스트를 진행 중인 플레이어와 함께합니다. 양쪽 모두 켜야 합니다."
