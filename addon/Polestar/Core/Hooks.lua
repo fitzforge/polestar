@@ -429,9 +429,9 @@ end
 
 installers.trainer = function()
 	if GameTooltip and type(GameTooltip.SetTrainerService) == "function" and hooksecurefunc then
-		hooksecurefunc(GameTooltip, "SetTrainerService", function(tt, index)
+		hooksecurefunc(GameTooltip, "SetTrainerService", ns.Hook("tooltip trainer", function(tt, index)
 			showIfAdded(tt, trainerTooltip(tt, index))
-		end)
+		end))
 	end
 end
 
