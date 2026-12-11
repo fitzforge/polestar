@@ -2,7 +2,7 @@
 // Player-reported guide fixes for Forever-specific zones (Zephras Isle, Riverglades, Shen'dralas, Mount Hyjal, experimental).
 // Shared helpers: tests/helpers/guides-reported.js.
 
-const { test } = require('node:test');
+const { describe, test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -1440,4 +1440,52 @@ test("forever/50-60/mount-hyjal.guide: Petsq's report: the owl feathers step say
 		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
 		assert.match(text, /Hyjal Owls[^.:]*\bdrop\b/, `${quest}: the step says the owls drop the feather: "${text}"`);
 	}
+});
+
+
+describe('shared-zones: Mount Hyjal and Shen\'dralas', () => {
+	test('forever/50-60/mount-hyjal.guide: Barkskin Breakout (91698) and Open Season (91696) run in Deadwood Den before Barkskin Burrow', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const deadwood = at(list, 'kill 93826', (g) => g.t === 'kill' && g.quest === 93826);
+		const a91698 = at(list, 'accept 91698', is('accept', 91698));
+		const key = at(list, 'collect 272936', (g) => g.t === 'collect' && g.item === 272936 && g.quest === 91698);
+		const t91698 = at(list, 'turnin 91698', is('turnin', 91698));
+		const a91696 = at(list, 'accept 91696', is('accept', 91696));
+		const c91696 = at(list, 'complete 91696', is('complete', 91696));
+		const t91696 = at(list, 'turnin 91696', is('turnin', 91696));
+		const t93826 = at(list, 'turnin 93826', is('turnin', 93826));
+		assert.ok(deadwood < a91698 && a91698 < key && key < t91698 && t91698 < a91696 && a91696 < c91696 && c91696 < t91696);
+		assert.equal(list[t91696].s, list[t93826].s, 'Open Season hands in at Barkskin Burrow with the other burrow turn-ins');
+	});
+
+	test('forever/50-60/mount-hyjal.guide: Blind Vengeance (97010) follows Maerion\'s Misery and detonates at the Horde Mage Tower', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const t97009 = at(list, 'turnin 97009', is('turnin', 97009));
+		const a97010 = at(list, 'accept 97010', is('accept', 97010));
+		const u97010 = at(list, 'use 276145 for 97010', (g) => g.t === 'use' && g.item === 276145 && g.quest === 97010);
+		const t97010 = at(list, 'turnin 97010', is('turnin', 97010));
+		assert.ok(t97009 < a97010 && a97010 < u97010 && u97010 < t97010);
+		assert.ok(Math.abs(list[u97010].goal.x - 53.5) < 0.3 && Math.abs(list[u97010].goal.y - 33.4) < 0.3, 'detonates at the Horde Mage Tower');
+	});
+
+	test('forever/50-60/mount-hyjal.guide: Cleansing Winds (92017) runs solo and unlocks Arch Absolution (96302)', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const a92017 = at(list, 'accept 92017', is('accept', 92017));
+		const t92017 = at(list, 'turnin 92017', is('turnin', 92017));
+		const a96302 = at(list, 'accept 96302', is('accept', 96302));
+		const c96302 = at(list, 'complete 96302', is('complete', 96302));
+		const t96302 = at(list, 'turnin 96302', is('turnin', 96302));
+		assert.ok(a92017 < t92017 && t92017 < a96302 && a96302 < c96302 && c96302 < t96302);
+		for (const idx of [a92017, t92017, a96302, c96302, t96302]) {
+			assert.ok(!(list[idx].step.when || []).some((p) => p.k === 'group'), `step "${list[idx].step.title}" is solo, not group`);
+		}
+		assert.ok(Math.abs(list[c96302].goal.x - 70.7) < 0.3 && Math.abs(list[c96302].goal.y - 40.5) < 0.3, 'Arch Absolution at Archimonde\'s remains');
+	});
+
+	test('forever/50-60/mount-hyjal.guide: returns to Summit of Eternity by Hearthstone after binding there', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const bind = at(list, 'sethome Summit of Eternity', (g) => g.t === 'sethome' && g.location === 'Summit of Eternity');
+		const hearth = at(list, 'hearth Summit of Eternity', (g) => g.t === 'hearth' && g.location === 'Summit of Eternity');
+		assert.ok(bind < hearth, 'binds at Summit of Eternity before hearthing back');
+	});
 });
