@@ -542,6 +542,7 @@ L["1 earlier level saved: /polestar xp all"] = "1 önceki seviye kayıtlı: /pol
 L["%d earlier levels saved: /polestar xp all"] = "%d önceki seviye kayıtlı: /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "Henüz tamamlanmış seviye kaydı yok: her seviye, bir sonrakine ulaştığında kaydedilir."
 L["%d levels: %s, %s, %s"] = "%d seviye: %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- Rares/Toast.lua
 L["Dismiss"] = "Kapat"
@@ -578,6 +579,7 @@ L["Nothing matches."] = "Eşleşen bir şey yok."
 L["Type %s to go ahead."] = "Devam etmek için %s yaz."
 L["Reset to default"] = "Varsayılana sıfırla"
 L["Reset to default (%s)"] = "Varsayılana sıfırla (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Senin için seçildi: Ctrl+C ile kopyala (Mac'te Cmd+C), sonra Escape'e bas."
@@ -983,6 +985,11 @@ L["Passed"] = "Geçildi"
 L["Passed: 1 of its quests not done"] = "Geçildi: görevlerinden 1'i yapılmadı"
 L["Passed: %d of its quests not done"] = "Geçildi: görevlerinden %d tanesi yapılmadı"
 L["Then: %s"] = "Sonra: %s"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "atlandı"
@@ -1781,6 +1788,8 @@ L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so 
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -2181,6 +2190,8 @@ L["One-Hand"] = "Tek el"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Teslim edebileceğin tamamlanmış görevlerden gelecek XP'yi oyunun XP çubuğunda ve ipucunda gösterir. Hangi görevlerin sayılacağını seçmek için çubuğa sağ tıkla."
 -- L["Play style"] = ""
 -- L["Sets the switches below in one go. Free mode turns off accepting, turning in and the NPC chat helpers; Guided puts them back. Free mode itself starts from its own page."] = ""
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -2975,6 +2986,7 @@ L["Settings"] = "Ayarlar"
 L["Polestar is paused: right-click to resume"] = "Polestar duraklatıldı: devam ettirmek için sağ tıkla"
 L["Pause"] = "Duraklat"
 L["Go to…"] = "Git…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "D-pad yukarı"
@@ -3683,9 +3695,6 @@ L["Last played"] = "Son oynanan"
 L["Most rested"] = "En dinlenmiş"
 L["None yet"] = "Henüz yok"
 L["Gold"] = "Altın"
-L["Fully rested (%s levels)"] = "Tamamen dinlenmiş (%s seviye)"
-L["+%d%% · not at an inn, slower"] = "+%%%d · handa değil, daha yavaş"
-L["+%s rested"] = "+%s dinlenmiş"
 L["Playing"] = "Oynuyor"
 L["Level %d %s %s"] = "%d. seviye %s %s"
 L["Playing now"] = "Şu an oynuyor"

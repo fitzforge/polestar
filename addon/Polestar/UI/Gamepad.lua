@@ -1065,6 +1065,8 @@ end
 local function setCaptureInput(frame, enabled)
 	if frame.EnableGamePadButton then pcall(frame.EnableGamePadButton, frame, enabled) end
 	if frame.EnableKeyboard then pcall(frame.EnableKeyboard, frame, enabled) end
+	if frame.EnableMouse then pcall(frame.EnableMouse, frame, enabled) end
+	if frame.EnableMouseWheel then pcall(frame.EnableMouseWheel, frame, enabled) end
 	-- out of combat: only as a capture starts (G.StartCapture checks), never as it stops
 	if enabled and frame.SetPropagateKeyboardInput then pcall(frame.SetPropagateKeyboardInput, frame, false) end
 end
@@ -1176,6 +1178,25 @@ local function onKeyUp(key)
 	if capture.held[baseKey(key)] then onPadUp(baseKey(key)) end
 end
 
+local function onMouseDown(button)
+	if not capture or type(button) ~= "string" then return end
+	if button == "RightButton" then
+		G.StopCapture(nil)
+		return
+	end
+	if button == "LeftButton" then return end
+	local key
+	if GetConvertedKeyOrButton then
+		local ok, converted = pcall(GetConvertedKeyOrButton, button)
+		if ok and type(converted) == "string" and converted ~= "" then key = converted end
+	end
+	if not key then
+		local n = button:match("^Button(%d+)$")
+		key = button == "MiddleButton" and "BUTTON3" or n and ("BUTTON" .. n) or button
+	end
+	onKeyDown(key)
+end
+
 local function onCaptureUpdate()
 	local c = capture
 	if not c then return end
@@ -1204,6 +1225,10 @@ function G.Capture(opts)
 		pcall(frame.SetScript, frame, "OnGamePadButtonUp", function(_, button) return onPadUp(button) end)
 		pcall(frame.SetScript, frame, "OnKeyDown", function(_, key) onKeyDown(key) end)
 		pcall(frame.SetScript, frame, "OnKeyUp", function(_, key) onKeyUp(key) end)
+		pcall(frame.SetScript, frame, "OnMouseDown", function(_, button) onMouseDown(button) end)
+		pcall(frame.SetScript, frame, "OnMouseWheel", function(_, delta)
+			if capture and type(delta) == "number" and delta ~= 0 then onKeyDown(delta > 0 and "MOUSEWHEELUP" or "MOUSEWHEELDOWN") end
+		end)
 		frame:SetScript("OnUpdate", ns.Safe(onCaptureUpdate))
 		frame:Hide()
 		G.captureFrame = frame

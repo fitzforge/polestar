@@ -972,3 +972,40 @@ fn the_quest_room_switch_and_a_grey_quests_guide_button_respond_to_the_gamepad()
 	"#);
 	assert_eq!(out[0], json!({ "switch": true, "carried": true, "guide": true, "quest": 9005, "hidden": true }));
 }
+
+#[test]
+fn binding_rows_capture_mouse_wheel_and_extra_mouse_buttons() {
+	let out = run(r#"
+		UI.ShowOptions("gamepad")
+		UI.Options.Select("gamepad", "Key bindings")
+		local row = UI.Options.Controls("gamepad", "Key bindings")["Target quest mob"]
+		row:Click()
+		stub.RunScript(PolestarPadCapture, "OnMouseWheel", -1)
+		local wheelDown = GetBindingKey("CLICK PolestarTargetButton:LeftButton") or false
+		row:Click()
+		stub.keys.shift = true
+		stub.RunScript(PolestarPadCapture, "OnMouseWheel", 1)
+		stub.keys.shift = false
+		local shiftWheelUp = GetBindingKey("CLICK PolestarTargetButton:LeftButton") or false
+		row:Click()
+		stub.RunScript(PolestarPadCapture, "OnMouseDown", "MiddleButton")
+		local middle = GetBindingKey("CLICK PolestarTargetButton:LeftButton") or false
+		row:Click()
+		stub.RunScript(PolestarPadCapture, "OnMouseDown", "Button4")
+		local btn4 = GetBindingKey("CLICK PolestarTargetButton:LeftButton") or false
+		row:Click()
+		stub.RunScript(PolestarPadCapture, "OnMouseDown", "LeftButton")
+		local stillAfterLeft = G.IsCapturing()
+		stub.RunScript(PolestarPadCapture, "OnMouseDown", "RightButton")
+		local afterRight = G.IsCapturing()
+		emit({
+			wheelDown = wheelDown,
+			shiftWheelUp = shiftWheelUp,
+			middle = middle,
+			btn4 = btn4,
+			stillAfterLeft = stillAfterLeft,
+			afterRight = afterRight,
+		})
+	"#);
+	assert_eq!(out[0], json!({ "wheelDown": "MOUSEWHEELDOWN", "shiftWheelUp": "SHIFT-MOUSEWHEELUP", "middle": "BUTTON3", "btn4": "BUTTON4", "stillAfterLeft": true, "afterRight": false }));
+}

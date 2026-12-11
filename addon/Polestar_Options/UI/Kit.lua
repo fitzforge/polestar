@@ -484,6 +484,7 @@ do
 		f.Wordmark:SetShown(not on)
 		f.Tagline:SetShown(not on)
 		f.Status:SetShown(not on)
+		if W.ShellLiteStamp then W.ShellLiteStamp(f) end
 		-- The emblem and its glow stay square: the glow gives up width to the
 		-- rail rather than spill past it or squash.
 		local glow = rawget(f.Emblem, "Glow")

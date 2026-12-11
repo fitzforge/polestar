@@ -78,5 +78,20 @@ return {
 			UnitGUID, IsTradeskillTrainer, GetNumTrainerServices, GetTrainerServiceInfo = realGuid, realTrade, realNum, realInfo
 			return shown
 		end,
+		-- An uncommon armour's tooltip with Enchanting: "Disenchants into: ..." while on, none while off.
+		["qol.disenchantTooltip"] = function()
+			local prev = w.itemInfo[99001]
+			w.itemInfo[99001] = { name = "Test Green Vest", classID = 4, quality = 2, ilvl = 12, subclassID = 0 }
+			w.learnSkill(333, "Enchanting", 1, 75)
+			GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
+			GameTooltip:ClearLines()
+			Polestar.Hooks.OnItemTooltip(GameTooltip, { id = 99001 })
+			local found = false
+			for _, l in ipairs(GameTooltip.lines) do
+				if l:find("Disenchants into", 1, true) then found = true end
+			end
+			w.itemInfo[99001] = prev
+			return found
+		end,
 	},
 }

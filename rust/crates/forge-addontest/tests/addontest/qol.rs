@@ -88,7 +88,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 			"rewardHighlight", "rewardAutoPick", "flightAutoOpen", "flightHighlight", "flightAutoTake", "deathHelper", "instantQuestText",
 			"skipGossip", "fastLoot", "declineDuels", "repairGuild", "hideErrors", "autoReleasePvP", "declineGuildInvites",
 			"declinePartyStrangers", "acceptPartyFriends", "acceptSummon", "acceptResurrect", "buyGoals",
-			"rewardEquip", "autoBind", "autoReplaceEnchant", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
+			"rewardEquip", "autoBind", "autoReplaceEnchant", "disenchantTooltip", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
 			"questLoot", "instanceTrack" }) do keys[k] = Polestar.GetDefault("qol." .. k) end
 		emit(keys)
 	"#);
@@ -119,6 +119,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 	assert_eq!(defaults["spareBag"], false, "equipping a spare bag is off by default");
 	assert_eq!(defaults["autoBind"], false, "binding the Hearthstone is off by default");
 	assert_eq!(defaults["autoReplaceEnchant"], false, "replacing an enchant without asking is off by default");
+	assert_eq!(defaults["disenchantTooltip"], true, "the disenchanting tooltip line is on by default");
 	assert_eq!(defaults["hideQuestTracker"], false, "the game's quest tracker shows by default");
 	assert_eq!(defaults["sellJunk"], true);
 }
@@ -3185,6 +3186,50 @@ fn xp_tracker_off_returns_nil_and_prints_nothing() {
 	"#);
 	assert_eq!(out[0], true);
 	assert_eq!(out[1], true);
+}
+
+#[test]
+fn xp_level_up_prints_private_local_chat_line_for_whole_levels_only() {
+	let out = run(r#"
+		local sent = 0
+		SendChatMessage = function() sent = sent + 1 end
+		C_ChatInfo = C_ChatInfo or {}
+		C_ChatInfo.SendChatMessage = function() sent = sent + 1 end
+		stub.messages = {}
+		stub.advance(100)
+		stub.fire("CHAT_MSG_COMBAT_XP_GAIN", "x")
+		q.gainXP(400)
+		stub.advance(200)
+		stub.fire("QUEST_TURNED_IN", 3, 700, 0)
+		q.gainXP(700)
+		stub.fire("PLAYER_LEVEL_UP", 11, 0, 0, 0, 0, 0, 0, 0, 0)
+		local whole = {}
+		for _, m in ipairs(stub.messages) do
+			whole[#whole + 1] = m:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+		end
+		-- Partial level stays silent
+		PolestarCharDB.qol.xp.partial = true
+		stub.messages = {}
+		stub.advance(60)
+		q.gainXP(1200)
+		local partial = #stub.messages
+		-- Tracker off stays silent
+		set("xpTracker", false)
+		stub.messages = {}
+		stub.advance(60)
+		q.gainXP(1300)
+		local off = #stub.messages
+		emit({ whole = whole, partial = partial, off = off, sent = sent })
+	"#);
+	assert_eq!(
+		out[0],
+		json!({
+			"whole": ["Polestar: Level 11 in 5m, 1 kill, 1 quest."],
+			"partial": 0,
+			"off": 0,
+			"sent": 0
+		})
+	);
 }
 
 // The client sends UPDATE_EXHAUSTION with every XP gain, in the same frame as PLAYER_XP_UPDATE: the guide window was

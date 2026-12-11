@@ -1302,6 +1302,7 @@ L["Nothing matches."] = "Ничего не найдено."
 L["Type %s to go ahead."] = "Введите «%s», чтобы продолжить."
 L["Reset to default"] = "Сбросить по умолчанию"
 L["Reset to default (%s)"] = "Сбросить по умолчанию (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "Путевая точка"
@@ -2018,6 +2019,7 @@ L["1 earlier level saved: /polestar xp all"] = "Сохранен 1 прошлы�
 L["%d earlier levels saved: /polestar xp all"] = "Сохранено прошлых уровней: %d. /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "Завершенных уровней пока нет: уровень сохраняется, когда вы достигаете следующего."
 L["%d levels: %s, %s, %s"] = "Уровней: %d. %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "Не хватает денег на ремонт (%s)."
@@ -2261,6 +2263,8 @@ L["One-Hand"] = "Одноручное"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Показывает на полосе опыта и в ее подсказке опыт за выполненные задания, которые можно сдать. Щелкните правой кнопкой по полосе, чтобы выбрать, какие задания учитывать."
 -- L["Play style"] = ""
 -- L["Sets the switches below in one go. Free mode turns off accepting, turning in and the NPC chat helpers; Guided puts them back. Free mode itself starts from its own page."] = ""
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Только Альянс"
@@ -2958,6 +2962,11 @@ L["%d steps skipped"] = "Пропущено шагов: %d"
 L["Takes the guide's check off the list."] = "Снимает отметку гайда в списке."
 L["Moved on before its end? The list shows it finished."] = "Ушли дальше, не закончив? В списке оно отмечено выполненным."
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "Только окно гайдов: его масштаб и размер текста. Правый щелчок сбрасывает масштаб."
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "Питомец"
@@ -3826,6 +3835,8 @@ L["Turkish"] = "Турецкий"
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Предупреждение рейда"
@@ -4056,6 +4067,7 @@ L["Settings"] = "Настройки"
 L["Polestar is paused: right-click to resume"] = "Polestar на паузе: правый щелчок, чтобы продолжить"
 L["Pause"] = "Пауза"
 L["Go to…"] = "Перейти к…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Крестовина вверх"
@@ -4630,9 +4642,6 @@ L["Last played"] = "Последняя игра"
 L["Most rested"] = "Больше всего отдыха"
 L["None yet"] = "Пока нет"
 L["Gold"] = "Золото"
-L["Fully rested (%s levels)"] = "Полный отдых (%s ур.)"
-L["+%d%% · not at an inn, slower"] = "+%d%% · не в таверне, медленнее"
-L["+%s rested"] = "+%s отдыха"
 L["Playing"] = "В игре"
 L["Level %d %s %s"] = "%d уровень, %s, %s"
 L["Playing now"] = "Сейчас в игре"

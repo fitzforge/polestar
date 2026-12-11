@@ -1319,6 +1319,7 @@ L["Nothing matches."] = "沒有符合的項目。"
 L["Type %s to go ahead."] = "輸入「%s」以繼續。"
 L["Reset to default"] = "重置為預設值"
 L["Reset to default (%s)"] = "重置為預設值（%s）"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "路徑點"
@@ -2035,6 +2036,7 @@ L["1 earlier level saved: /polestar xp all"] = "已儲存 1 個先前等級：/p
 L["%d earlier levels saved: /polestar xp all"] = "已儲存 %d 個先前等級：/polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "尚未儲存任何已完成的等級：每個等級會在你升到下一級時儲存。"
 L["%d levels: %s, %s, %s"] = "%d 個等級：%s、%s、%s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "金錢不足以修理（%s）。"
@@ -2277,6 +2279,8 @@ L["One-Hand"] = "單手"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在遊戲的經驗條及其提示中顯示可繳交的已完成任務經驗值。右鍵點擊經驗條以選擇要計入哪些任務。"
 -- L["Play style"] = ""
 -- L["Sets the switches below in one go. Free mode turns off accepting, turning in and the NPC chat helpers; Guided puts them back. Free mode itself starts from its own page."] = ""
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "僅限聯盟"
@@ -2974,6 +2978,11 @@ L["%d steps skipped"] = "已跳過 %d 個步驟"
 L["Takes the guide's check off the list."] = "從清單中移除指南的勾選。"
 L["Moved on before its end? The list shows it finished."] = "還沒結束就先離開了？清單會將其顯示為已完成。"
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "僅限指南視窗：其縮放與文字大小。右鍵點擊可重設縮放。"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "小寵物"
@@ -3842,6 +3851,8 @@ L["Turkish"] = "土耳其文"
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "團隊警告"
@@ -4072,6 +4083,7 @@ L["Settings"] = "設定"
 L["Polestar is paused: right-click to resume"] = "Polestar 已暫停：右鍵點擊以恢復"
 L["Pause"] = "暫停"
 L["Go to…"] = "前往…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "方向鍵上"
@@ -4646,9 +4658,6 @@ L["Last played"] = "最近遊玩"
 L["Most rested"] = "休息經驗最多"
 L["None yet"] = "尚無"
 L["Gold"] = "金錢"
-L["Fully rested (%s levels)"] = "休息經驗已滿（%s 級）"
-L["+%d%% · not at an inn, slower"] = "+%d%% · 不在旅店，較慢"
-L["+%s rested"] = "+%s 休息經驗"
 L["Playing"] = "遊玩中"
 L["Level %d %s %s"] = "%d 級 %s %s"
 L["Playing now"] = "正在遊玩"
