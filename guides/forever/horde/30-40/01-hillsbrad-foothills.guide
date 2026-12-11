@@ -394,8 +394,8 @@ step Foreman Bonds
 
 step Helcular's Rod
   zone Hillsbrad Foothills
-  tip On your way back north-east to Tarren Mill, work the lower mouth of the Foothill Caverns where Cave Yetis (30-31) spawn without the higher Ferocious Yetis (31-32) or Mountain Lions (33-34) deeper in the hills; about one in sixteen carries the rod.
-  collect 3708 quest 552 @46.4,34.0 map 1424
+  tip On your way back north-east to Tarren Mill, work the Foothill Caverns where Cave and Ferocious Yetis (30-32) spawn; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north hit hard and come in pairs.
+  collect 3708 quest 552 @44.5,29.4
 
 step Finish the Turtle Meat
   when onquest 7321
@@ -425,8 +425,27 @@ step Tarren Mill
   turnin 546                          -- Deathguard Samsa
   turnin 552                          -- Novice Thaivand
   note Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside Southshore: leave it.
-  accept 533                          -- Krusk, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)
-  note Keep Infiltration in your log: its Syndicate (32-35) are over you now, and the 38-39 guide (Alterac and Arathi) works it on its first Tarren Mill loop.
+  accept 533                          -- Krusk, inside: buy Southshore Stout from the innkeeper for Henchman Valik right north of town
+
+step Southshore Stout
+  when onquest 533
+  when !complete 533
+  zone Hillsbrad Foothills
+  buy 3703 x1 npc 2388                -- Southshore Stout, for Henchman Valik
+
+step Henchman Valik
+  when onquest 533
+  when !complete 533
+  zone Alterac Mountains
+  tip Follow the road north out of Tarren Mill into the Alterac foothills: Valik waits by the Syndicate camp. Hand him the stout at once for the Syndicate Missive Krusk wants.
+  accept 535
+  turnin 535
+
+step Krusk
+  when complete 533
+  zone Hillsbrad Foothills
+  tip Back south to Krusk inside Tarren Mill's inn.
+  turnin 533                          -- Krusk, inside (his follow-up Gol'dir waits for the 37-39 Alterac visit)
 
 step Level 30
   when level<30
@@ -485,11 +504,36 @@ step Deathguard Humbert
   zone Hillsbrad Foothills
   turnin 547                          -- Deathguard Humbert
 
+# ---------------------------------------------------------------- Hammerfall (30-31 loop)
+
+step Hammerfall
+  zone Arathi Highlands
+  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east to Hammerfall, the orc stronghold. Take its flight path and its lower-level Arathi quests (Highland Striders 30-31); Tor'gan's Foul Magics (Northfold Manor) is worked on the way east in the 37-39 Arathi guide.
+  accept 655                          -- Gor'mul, by the gate
+  getfp "Hammerfall"
+  turnin 655                          -- Tor'gan
+  accept 672                          -- Tor'gan: Highland Striders (30-31)
+  accept 671                          -- Tor'gan: Foul Magics, worked at Northfold Manor on the 37-39 Arathi visit
+
+step Highland Striders
+  zone Arathi Highlands
+  tip Highland Striders (30-31) roam the hills south of Hammerfall; stick to the Striders and leave the higher Highland Thrashers (33-34) alone.
+  collect 4512 quest 672 npc 2559 @74.0,48.3 map 1417
+
+step Hammerfall
+  zone Arathi Highlands
+  tip Back to Hammerfall for the hand-ins before flying to the Undercity.
+  turnin 672                          -- Tor'gan
+  accept 674
+  turnin 674                          -- Gor'mul
+  accept 675
+  turnin 675                          -- Tor'gan
+
 # ---------------------------------------------------------------- The Undercity
 
 step Fly to Undercity
-  zone Hillsbrad Foothills
-  goto 60.1,18.6 "Tarren Mill flight master"
+  zone Arathi Highlands
+  goto 73.1,32.7 "Hammerfall flight master"
   fly "Undercity"
   zone Undercity
 

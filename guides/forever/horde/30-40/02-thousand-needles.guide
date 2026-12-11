@@ -2,7 +2,7 @@
 guide forever/horde/30-40/02-thousand-needles
 title Thousand Needles & Desolace
 faction Horde
-levels 30-34
+levels 30-33
 zone Thousand Needles
 next forever/horde/30-40/03-stranglethorn-vale
 
@@ -10,7 +10,8 @@ next forever/horde/30-40/03-stranglethorn-vale
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Hearthstone: Shadowprey Village is bound during the Desolace loop so you can hearth back from
-# Ranazjar Isle, then fly directly on to Freewind Post. No bind at Freewind Post.
+# Ranazjar Isle, ready to fly straight to Orgrimmar (or Thunder Bluff for Druids) in the next guide.
+# No bind at Freewind Post.
 # Added here: The Swarm Grows (1147), Parts of the Swarm (1148), Hardened Shells (1105), Load
 # Lightening (1176), A Bump in the Road (1175), Family Tree (5361), Alliance Relations (1436),
 # Martek the Exiled (1106), Rocket Car Parts (1110), Salt Flat Venom (1104), Hemet Nesingwary
@@ -18,38 +19,40 @@ next forever/horde/30-40/03-stranglethorn-vale
 # Left out: Bodyguard for Hire (5821), Gelkis Alliance (1368). Bone Collector (5501), Book of the
 # Ancients (6027), Hate the Hatefury (97265, #2785), Khan Dez'hepah (1365), Centaur Bounty (1366)
 # and Carved Centaur Totems (93225) are worked on the second Desolace visit (30-40/04) at about 37
-# instead of at 31-32 here.
+# instead of at 32-33 here.
 # Claim Rackmore's Treasure (6161) is taken at Rackmore's Log by Azore's tower on the one walk north along the coast.
 # Catch-up (#2635): a character who skipped forever/horde/07-ashenvale arrives without Dorn's Test of Faith
 # (1149), so his Test of Endurance (1150) would be hidden. For that character the guide does it first on the
 # Freewind stop (`when !turnedin 1149`): a leap off the planks on the cliff he sends you to, full XP at 30.
 
-# Desolace's 30-33 quests first, then Freewind Post and the Shimmering Flats (30-35) at 32-34:
-# doing Desolace first puts the character past 33 before the southern flats' Saltstone Gazers
-# (34-35) and the Rustmaul Dig Site's Silithid Invaders (34-35), so no level-32 grind is needed
-# and the Gadgetzan -> Freewind Post backtrack disappears. Desolace's 35-40 quests (Khan Dez'hepah,
-# Centaur Bounty, Carved Centaur Totems, Melizza and the ghost-o-plasm, Taiga's portals and Hand of
-# Iruxos, Drulzegar's Other Fish to Fry, Bone Collector, Book of the Ancients) come on the second
-# Desolace visit at 37-38 in forever/horde/30-40/04-dustwallow-marsh, at the quests' own level.
+# Freewind Post and the Shimmering Flats first, then Desolace at 32.5-33.5:
+# working Freewind's harpies (28-31) and the northern flats (30-32) before Desolace keeps every
+# 30-31 step at level, finishes all of the Shimmering Flats in one pass (including Gadgetzan's
+# flight path and Family Tree taken on the first Freewind stop so Gadgetzan flies straight to Sun
+# Rock Retreat with no Freewind return), and puts the player at 32.5+ for Thunder Axe Fortress,
+# Sargeron, and the Desolace coast. Desolace's 35-40 quests (Khan Dez'hepah, Centaur Bounty, Carved
+# Centaur Totems, Melizza and the ghost-o-plasm, Taiga's portals and Hand of Iruxos, Drulzegar's
+# Other Fish to Fry, Bone Collector, Book of the Ancients) wait for the second Desolace visit at
+# 37-38 in forever/horde/30-40/04-dustwallow-marsh, at the quests' own level.
 # Other Fish to Fry (6143) stays gated for a character already at 33.5 on the Shadowprey stop
 # (working only the strand's southern half from level 34); otherwise it waits for 30-40/04.
 # On the flats the shells come from the Sparkleshell Tortoises (30-31) of the western flats, not
 # the Snappers (34-35) by the ship. The northern flats (30-32) come first and the southern flats
-# and silithid dig (32-35) after the raceway's hand-ins.
+# and silithid dig (32-35) after the raceway's hand-ins and level 32.
 #
 # Flow: the Undercity (where the previous guide ends) -> zeppelin to Orgrimmar (Alliance Relations,
 # Hunter and Shaman training; 30-40/01 already takes The Swarm Grows 1145 -> 1146 at the Crossroads
-# and Orgrimmar, so no Crossroads bounce here) -> fly to Sun Rock Retreat -> ride into Desolace ->
-# Scrabblescrew's Camp -> Ghost Walker Post (Takata, Maurin) -> Ethel Rethor (Azore) -> Thunder Axe
-# Fortress (outer northern courtyard, away from the level 37 Demon Spirit) -> Sargeron -> Ghost
-# Walker Post -> Kodo Graveyard (north-western edge, away from the level 35-37 Carrion Horrors) ->
-# Scrabblescrew's Camp -> Shadowprey Village (flight path, bind) -> Ethel Rethor (Azore) ->
-# Rackmore's Log, the clam beds, Sar'theris Strand (southern half) and Rackmore's chest -> hearth
-# to Shadowprey -> fly to Freewind Post (Prate Cloudseer for Shamans, Dorn, Grenka in the harpy
-# den, Family Tree for the second Desolace visit) -> Moktar Krin -> Mirage Raceway -> northern
-# flats -> Mirage Raceway -> southern flats and Rustmaul Dig Site -> Moktar Krin -> Mirage Raceway
-# -> Gadgetzan (flight path), where the next guide flies straight to Orgrimmar (or Thunder Bluff
-# for Druids).
+# and Orgrimmar, so no Crossroads bounce here) -> fly to Freewind Post (Prate Cloudseer for
+# Shamans, Dorn, Grenka in the harpy den, Family Tree taken here for Desolace) -> Moktar Krin ->
+# Mirage Raceway -> northern flats -> Mirage Raceway -> level 32 if needed -> southern flats and
+# Rustmaul Dig Site -> Moktar Krin -> Mirage Raceway -> Gadgetzan (flight path) -> fly to Sun Rock
+# Retreat (Ordanus turn-in) -> ride into Desolace -> Scrabblescrew's Camp -> Ghost Walker Post
+# (Takata, Maurin) -> Ethel Rethor (Azore) -> Thunder Axe Fortress (outer northern courtyard, away
+# from the level 37 Demon Spirit) -> Sargeron -> Ghost Walker Post -> Kodo Graveyard (north-western
+# edge, away from the level 35-37 Carrion Horrors) -> Scrabblescrew's Camp -> Shadowprey Village
+# (flight path, bind) -> Ethel Rethor (Azore) -> Rackmore's Log, the clam beds, Sar'theris Strand
+# (southern half) and Rackmore's chest -> hearth to Shadowprey, where the next guide flies straight
+# to Orgrimmar (or Thunder Bluff for Druids).
 #
 # Optional extras:
 # - The Corrupter (1480): the Flayed Demon Skin that starts it drops at 1-5% from the Burning
@@ -66,7 +69,7 @@ next forever/horde/30-40/03-stranglethorn-vale
 #   their follow-ups go with them.
 #
 # Class training: Hunters and Shamans in Orgrimmar at the start, Druids in Thunder Bluff on the
-# flight to Sun Rock Retreat. Shamans hand the Shard of Water to Islen Waterseer by Ratchet on the
+# flight to Freewind Post. Shamans hand the Shard of Water to Islen Waterseer by Ratchet on the
 # way (Call of Water 96: your Water Totem), and take Call of Air (1531, offered from level 30)
 # from Searn Firewarder on the Orgrimmar stop for Prate Cloudseer by Freewind Post.
 #
@@ -83,227 +86,83 @@ next forever/horde/30-40/03-stranglethorn-vale
 # ---------------------------------------------------------------- Orgrimmar
 
 step Zeppelin to Orgrimmar
-  skipto desolace when !onquest 96,1146,1150
+  skipto freewind-post when !onquest 96,1146,1150
   when !zone "Durotar"
   when !zone "Orgrimmar"
   zone Tirisfal Glades
   goto 60.7,58.8 "Zeppelin to Orgrimmar"
 
 step Alliance Relations
-  skipto desolace when !onquest 96,1146,1150
+  skipto freewind-post when !onquest 96,1146,1150
   when level>=30
   zone Orgrimmar
   tip The zeppelin lands at the tower outside Orgrimmar's main gate. Craven Drok walks the Drag: if he isn't at the arrow, look along its streets to the south-west. Keldran stands in the Valley of Spirits on the west side of the city.
   accept 1431                         -- Craven Drok: offered from level 30
   turnin 1431                         -- Keldran
-  accept 1432                         -- for Takata Steelblade in Desolace, next
+  accept 1432                         -- for Takata Steelblade in Desolace, later in this guide
 
 step Orgrimmar trainers
-  skipto desolace when !onquest 96,1146,1150
+  skipto freewind-post when !onquest 96,1146,1150
   only Hunter,Shaman
   zone Orgrimmar
   tip Train while you are in the city.
   train class
 
 step Searn Firewarder
-  skipto desolace when !onquest 96,1146,1150
+  skipto freewind-post when !onquest 96,1146,1150
   only Shaman
   zone Orgrimmar
   tip Searn Firewarder stands in the Valley of Wisdom.
-  accept 1531                         -- Searn Firewarder: for Prate Cloudseer by Freewind Post, later in this guide
+  accept 1531                         -- Searn Firewarder: for Prate Cloudseer by Freewind Post, next
 
 step Orgrimmar flight master
-  skipto desolace when !onquest 96,1146,1150
+  skipto freewind-post when !onquest 96,1146,1150
   zone Orgrimmar
   goto 45.3,63.7 "Orgrimmar flight master"
 
 step Thunder Bluff
-  skipto desolace when !onquest 96,1146,1150
+  skipto freewind-post when !onquest 96,1146,1150
   only Druid
   zone Thunder Bluff
-  tip Fly from Orgrimmar to Thunder Bluff and train with Turak Runetotem on Elder Rise; fly on to Sun Rock Retreat from there.
+  tip Fly from Orgrimmar to Thunder Bluff and train with Turak Runetotem on Elder Rise; fly on to Freewind Post from there.
   fly "Thunder Bluff"
   train class
 
 step Islen Waterseer
-  skipto desolace when !onquest 96,1146,1150
+  skipto freewind-post when !onquest 96,1146,1150
   only Shaman
   zone The Barrens
-  tip Fly from Orgrimmar to Ratchet. Islen Waterseer camps on the coast a short walk south of the town; fly on to Sun Rock Retreat from Ratchet.
+  tip Fly from Orgrimmar to Ratchet. Islen Waterseer camps on the coast a short walk south of the town; fly on to Freewind Post from Ratchet.
   fly "Ratchet"
   turnin 96                           -- Islen Waterseer: Healing Stream Totem and your Water Totem
 
-step Fly to Sun Rock Retreat
-  skipto desolace when !onquest 96,1146,1150
+step Fly to Freewind Post
+  skipto freewind-post when !onquest 96,1146,1150
   only Druid
   zone Thunder Bluff
   goto 46.7,49.9 "Thunder Bluff flight master"
-  fly "Sun Rock Retreat"
-  zone Stonetalon Mountains
+  fly "Freewind Post"
+  zone Thousand Needles
 
-step Fly to Sun Rock Retreat
-  skipto desolace when !onquest 96,1146,1150
+step Fly to Freewind Post
+  skipto freewind-post when !onquest 96,1146,1150
   only Shaman
   zone The Barrens
   goto 63.1,37.1 "Ratchet flight master"
-  fly "Sun Rock Retreat"
-  zone Stonetalon Mountains
-
-step Fly to Sun Rock Retreat
-  skipto desolace when !onquest 96,1146,1150
-  only Warrior,Hunter,Rogue,Priest,Paladin,Mage,Warlock
-  zone Orgrimmar
-  fly "Sun Rock Retreat"
-  zone Stonetalon Mountains
-
-# ---------------------------------------------------------------- Into Desolace
-
-step Desolace
-  label desolace
-  zone Desolace
-  goto 60.9,61.9 "Scrabblescrew's Camp"
-
-step Scrabblescrew's Camp
-  zone Desolace
-  tip Head south out of Stonetalon into Desolace and follow the road south to Smeed's camp.
-  accept 5561                         -- Smeed Scrabblescrew
-
-step Takata Steelblade
-  when onquest 1432
-  zone Desolace
-  tip Takata Steelblade and Maurin Bonesplitter wait on the rise west of Ghost Walker Post, above the Kodo Graveyard.
-  turnin 1432                         -- Takata Steelblade
-
-step Takata and Maurin
-  zone Desolace
-  accept 1433                         -- Takata Steelblade
-  accept 1434
-  turnin 1433                         -- Maurin Bonesplitter
-  accept 1435
-
-# ---------------------------------------------------------------- The north and the north-east
-
-step Ethel Rethor
-  zone Desolace
-  tip From the rise, north-west across the plain to the ruined tower of Ethel Rethor: Azore Aldamort waits inside. His errand is in Thunder Axe Fortress, the next stop; he takes it back on the walk up the coast later in this guide.
-  accept 5741                         -- Azore Aldamort
-
-step Thunder Axe Fortress
-  zone Desolace
-  tip Thunder Axe Fortress is to the east. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the Burning Gem before each cultist dies; stay away from the red Hand of Iruxos Crystal inside the main hall, whose Demon Spirit (37) waits for the second Desolace visit. The Burning Blade Seer stands on the fortress's top floor with the Sceptre. The cultists also drop a Flayed Demon Skin now and then (1-5%), which starts a quest.
-  use 6436 quest 1435.1 @54.8,23.5 map 1443
-  collect 6435 quest 1435 @54.8,23.5 map 1443
-  collect 15750 quest 5741 @55.2,30.1 -- On the top floor
-  collect 20310 x1 optional
-  accept 1480 optional
-
-step Sargeron
-  zone Desolace
-  tip East from the fortress along the northern hills to the satyrs' ruins of Sargeron. Stay inside the ruins, away from the higher beasts roaming the hills outside. The Shadowstalkers walk unseen.
-  tip Careful: Hatefury Rogues use Hide when they spawn, so they are stealthed until you find them.
-  kill 4670 quest 1434.1 @73.6,19.1 map 1443
-  kill 4672 quest 1434.2 @74.7,19.9 map 1443
-  kill 4673 quest 1434.3 @75.2,25.9 map 1443
-  kill 4675 quest 1434.4 @76.8,25.6 map 1443
-
-step Ghost Walker Post
-  zone Desolace
-  tip South-west down the road to the rise west of Ghost Walker Post. Felgur's Khan Dez'hepah and Centaur Bounty, plus Gurda's totems, wait for the second Desolace visit at about 37.
-  turnin 1434                         -- Takata Steelblade
-  turnin 1435                         -- Maurin Bonesplitter
-  turnin 1480 optional
-  accept 1436                         -- Takata Steelblade: for Keldran in Orgrimmar, next guide
-  note Takata's next errand sends you after a demon lord with an elite guard, and Maurin's next Corrupter errand back to Sargeron: leave them.
-
-step Kodo Graveyard
-  zone Desolace
-  tip Use Smeed's Kodo Kombobulator on an Aged, Dying or Ancient Kodo along the graveyard's northern edge (away from the level 35-37 Carrion Horrors further south) and walk the tamed kodo back to Smeed. At his camp, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: leave the kodo skulls on the ground alone: opening one raises a Kodo Apparition (37-38) that hits hard.
-  use 13892 @50.0,54.0 map 1443 "Kodo Kombobulator" -- on an Aged, Dying or Ancient Kodo at the graveyard's northern edge; don't kill it
-  talk 4700 quest 5561.1 @60.6,61.6   -- the tamed kodo, at Smeed's camp: talk to it, five times
-
-step Scrabblescrew's Camp
-  zone Desolace
-  turnin 5561                         -- Smeed Scrabblescrew
-
-# ---------------------------------------------------------------- The west coast
-
-step Shadowprey Village
-  zone Desolace
-  tip Head west to the troll village on the coast, keeping clear of the Gelkis Village on the way.
-  sethome "Shadowprey Village"        -- Innkeeper Sikewa
-  accept 5763                         -- Roon Wildmane: for Hemet Nesingwary in Stranglethorn, next guide
-  accept 6142                         -- Mai'Lahii
-  getfp "Shadowprey Village"          -- Thalon, at the village's south-west end
-
-step Drulzegar Skraghook
-  when level>=33.5
-  zone Desolace
-  tip Drulzegar stands at the village's south end, near Mai'Lahii. At your level his Other Fish to Fry fits the walk north along the coast: the southern half of Sar'theris Strand, from level 34.
-  accept 6143                         -- Drulzegar Skraghook
-
-step Ethel Rethor
-  zone Desolace
-  tip North along the coast, then inland to Azore's tower. The coast's clams and naga come next, on one walk north to Ranazjar Isle.
-  turnin 5741                         -- Azore Aldamort
-  note Azore's next errand, the Book of the Ancients, needs Lord Kragaru (38) out on Ranazjar Isle: leave it for the second Desolace visit.
-
-step Rackmore's Log
-  zone Desolace
-  tip Rackmore's Log lies on the ground just south-west of Azore's tower, on the way down to the shore, and its two keys drop only while its quest is in the log.
-  accept 6161 object 177787           -- Rackmore's Log
-
-step Clam beds
-  zone Desolace
-  tip West to the shore. Giant Softshell Clams lie in the shallows and the Enraged Reef Crawlers walk the beach: each clam you open on the sea floor, and some crawlers, give a Soft-shelled Clam. Open each one in your bags for its meat.
-  tip The Drysnap Crawlers and Pincers on the same beach carry Rackmore's Silver Key, about one in seven.
-  interact 177784 quest 6142.1 @30.6,31.9 map 1443 -- Giant Softshell Clams, on the sea floor
-  use 15874 quest 6142.1 @30.6,31.9 map 1443 -- Soft-shelled Clam: open it in your bags
-  collect 15924 quest 6142            -- Underwater
-  collect 15878 quest 6161.1 @33.4,30.1 map 1443 -- Rackmore's Silver Key, from the Drysnap crabs
-
-step Sar'theris Strand
-  zone Desolace
-  tip Keep north to Sar'theris Strand for Rackmore's Golden Key: any Slitherblade can drop it.
-  tip Careful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second Desolace visit, at about 37.
-  collect 15881 quest 6161.2 @36.2,23.1 map 1443 -- Rackmore's Golden Key, from the southern Slitherblade naga
-
-step Sar'theris Strand: Other Fish to Fry
-  when onquest 6143
-  when level>=34
-  zone Desolace
-  tip Stay in the southern half of the strand, where Rackmore's key drops: eight Myrmidons (34-35) walk there among the Naga, Sorceresses and Warriors (32-34).
-  tip Careful: the northern half belongs to the Sea Witches (35-36, casters) and, at its tip, the Tidehunters (36-37): keep south of the middle of the beach.
-  kill 4714 quest 6143.1 @32.2,21.5 map 1443 -- Slitherblade Myrmidon, in the strand's southern half
-  kill 4711 quest 6143.2              -- Slitherblade Naga
-  kill 4712 quest 6143.3              -- Slitherblade Sorceress
-
-step Rackmore's Chest
-  zone Desolace
-  tip Swim out to Ranazjar Isle off the far northern tip: Rackmore's Chest stands on the shore beside the Serpent Statue. Open it with both keys; leave the statue alone.
-  turnin 6161 @30.0,8.7 map 1443     -- Rackmore's Chest
-
-# ---------------------------------------------------------------- Shadowprey -> Freewind Post
-
-step Shadowprey Village
-  zone Desolace
-  tip Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast.
-  turnin 6142                         -- Mai'Lahii
-  note Taiga's Hand of Iruxos, Drulzegar's Other Fish to Fry (unless you did it on the strand) and Desolace's other 37-40 quests wait for the second visit, at about 37.
-
-step Drulzegar Skraghook
-  when complete 6143
-  zone Desolace
-  turnin 6143                         -- Drulzegar Skraghook, near Mai'Lahii
+  fly "Freewind Post"
+  zone Thousand Needles
 
 step Fly to Freewind Post
-  zone Desolace
-  goto 21.6,74.0 "Shadowprey Village flight master"
+  skipto freewind-post when !onquest 96,1146,1150
+  only Warrior,Hunter,Rogue,Priest,Paladin,Mage,Warlock
+  zone Orgrimmar
   fly "Freewind Post"
   zone Thousand Needles
 
 # ---------------------------------------------------------------- Freewind Post
 
 step Prate Cloudseer
+  label freewind-post
   only Shaman
   zone Thousand Needles
   tip Prate Cloudseer hides in a small cave in the canyon wall north-east of the post, on the way east.
@@ -413,9 +272,17 @@ step Mirage Raceway
   turnin 1176                         -- Pozzik
   accept 1178                         -- Pozzik: for Gazlowe in Ratchet, next guide
 
+step Level 32
+  when level<32
+  zone Thousand Needles
+  tip The southern flats, the silithid dig and Desolace ahead are 32-35. Still short of 32 after the raceway hand-ins? Kill Scorpid Reavers (31-32) north of the raceway until level 32.
+  goto 75.0,60.0 map 1441 "Scorpid Reavers"
+  level 32 grind 4140                 -- grind on Scorpid Reaver
+
 step The southern flats
   zone Thousand Needles
   tip South of the raceway, the Saltstone Crystalhides (32-33) and Gazers (34-35) roam the far end of the flats. Stay clear of Ironeye the Invincible (37, rare) further south-east.
+  tip Careful: the level 35 Gazers can still be two over you: pull them one at a time from the camp's edge, never two together.
   kill 4151 quest 1175.2 @72.4,80.1 map 1441
   kill 4150 quest 1175.3 @76.8,86.7 map 1441
 
@@ -449,6 +316,155 @@ step Mirage Raceway
 
 step Gadgetzan
   zone Tanaris
-  tip South from the raceway over the Tanaris border to Gadgetzan, the walled goblin town: learn its flight path; the next guide flies straight from here to Orgrimmar (or Thunder Bluff for Druids).
+  tip South from the raceway over the Tanaris border to Gadgetzan, the walled goblin town: learn its flight path and fly straight to Sun Rock Retreat for Desolace.
   goto 51.6,26.0 map 1446 "Gadgetzan"
   getfp "Gadgetzan"
+
+step Fly to Sun Rock Retreat
+  zone Tanaris
+  fly "Sun Rock Retreat"
+  zone Stonetalon Mountains
+
+step Braelyn Firehand
+  when complete 1088
+  zone Stonetalon Mountains
+  tip Braelyn Firehand stands just outside Sun Rock Retreat, on your way out south to Desolace.
+  turnin 1088                         -- Braelyn Firehand
+
+# ---------------------------------------------------------------- Into Desolace
+
+step Desolace
+  zone Desolace
+  goto 60.9,61.9 "Scrabblescrew's Camp"
+
+step Scrabblescrew's Camp
+  zone Desolace
+  tip Head south out of Stonetalon into Desolace and follow the road south to Smeed's camp.
+  accept 5561                         -- Smeed Scrabblescrew
+
+step Takata Steelblade
+  when onquest 1432
+  zone Desolace
+  tip Takata Steelblade and Maurin Bonesplitter wait on the rise west of Ghost Walker Post, above the Kodo Graveyard.
+  turnin 1432                         -- Takata Steelblade
+
+step Takata and Maurin
+  zone Desolace
+  accept 1433                         -- Takata Steelblade
+  accept 1434
+  turnin 1433                         -- Maurin Bonesplitter
+  accept 1435
+
+# ---------------------------------------------------------------- The north and the north-east
+
+step Ethel Rethor
+  zone Desolace
+  tip From the rise, north-west across the plain to the ruined tower of Ethel Rethor: Azore Aldamort waits inside. His errand is in Thunder Axe Fortress, the next stop; he takes it back on the walk up the coast later in this guide.
+  accept 5741                         -- Azore Aldamort
+
+step Thunder Axe Fortress
+  zone Desolace
+  tip Thunder Axe Fortress is to the east. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the Burning Gem before each cultist dies; stay away from the red Hand of Iruxos Crystal inside the main hall, whose Demon Spirit (37) waits for the second Desolace visit. The Burning Blade Seer stands on the fortress's top floor with the Sceptre. The cultists also drop a Flayed Demon Skin now and then (1-5%), which starts a quest.
+  use 6436 quest 1435.1 @54.8,23.5 map 1443
+  collect 6435 quest 1435 @54.8,23.5 map 1443
+  collect 15750 quest 5741 @55.2,30.1 -- On the top floor
+  collect 20310 x1 optional
+  accept 1480 optional
+
+step Sargeron
+  zone Desolace
+  tip East from the fortress along the northern hills to the satyrs' ruins of Sargeron. Stay inside the ruins, away from the higher beasts roaming the hills outside. The Shadowstalkers walk unseen.
+  tip Careful: Hatefury Rogues use Hide when they spawn, so they are stealthed until you find them.
+  kill 4670 quest 1434.1 @73.6,19.1 map 1443
+  kill 4672 quest 1434.2 @74.7,19.9 map 1443
+  kill 4673 quest 1434.3 @75.2,25.9 map 1443
+  kill 4675 quest 1434.4 @76.8,25.6 map 1443
+
+step Ghost Walker Post
+  zone Desolace
+  tip South-west down the road to the rise west of Ghost Walker Post. Felgur's Khan Dez'hepah and Centaur Bounty, plus Gurda's totems, wait for the second Desolace visit at about 37.
+  turnin 1434                         -- Takata Steelblade
+  turnin 1435                         -- Maurin Bonesplitter
+  turnin 1480 optional
+  accept 1436                         -- Takata Steelblade: for Keldran in Orgrimmar, next guide
+  note Takata's next errand sends you after a demon lord with an elite guard, and Maurin's next Corrupter errand back to Sargeron: leave them.
+
+step Kodo Graveyard
+  zone Desolace
+  tip Tame an Aged, Dying or Ancient Kodo along the graveyard's northern edge (away from the level 35-37 Carrion Horrors further south) with Smeed's Kodo Kombobulator and walk the tamed kodo back to Smeed. At his camp, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: leave the kodo skulls on the ground alone: opening one raises a Kodo Apparition (37-38) that hits hard.
+  use 13892 @50.0,54.0 map 1443 "Kodo Kombobulator" -- on an Aged, Dying or Ancient Kodo at the graveyard's northern edge; don't kill it
+  talk 4700 quest 5561.1 @60.6,61.6   -- the tamed kodo, at Smeed's camp: talk to it, five times
+
+step Scrabblescrew's Camp
+  zone Desolace
+  turnin 5561                         -- Smeed Scrabblescrew
+
+# ---------------------------------------------------------------- The west coast
+
+step Shadowprey Village
+  zone Desolace
+  tip Head west to the troll village on the coast, keeping clear of the Gelkis Village on the way.
+  sethome "Shadowprey Village"        -- Innkeeper Sikewa
+  accept 5763                         -- Roon Wildmane: for Hemet Nesingwary in Stranglethorn, next guide
+  accept 6142                         -- Mai'Lahii
+  getfp "Shadowprey Village"          -- Thalon, at the village's south-west end
+
+step Drulzegar Skraghook
+  when level>=33.5
+  zone Desolace
+  tip Drulzegar stands at the village's south end, near Mai'Lahii. At your level his Other Fish to Fry fits the walk north along the coast: the southern half of Sar'theris Strand, from level 34.
+  accept 6143                         -- Drulzegar Skraghook
+
+step Ethel Rethor
+  zone Desolace
+  tip North along the coast, then inland to Azore's tower. The coast's clams and naga come next, on one walk north to Ranazjar Isle.
+  turnin 5741                         -- Azore Aldamort
+  note Azore's next errand, the Book of the Ancients, needs Lord Kragaru (38) out on Ranazjar Isle: leave it for the second Desolace visit.
+
+step Rackmore's Log
+  zone Desolace
+  tip Rackmore's Log lies on the ground just south-west of Azore's tower, on the way down to the shore, and its two keys drop only while its quest is in the log.
+  accept 6161 object 177787           -- Rackmore's Log
+
+step Clam beds
+  zone Desolace
+  tip West to the shore. Giant Softshell Clams lie in the shallows and the Enraged Reef Crawlers walk the beach: each clam you open on the sea floor, and some crawlers, give a Soft-shelled Clam. Open each one in your bags for its meat.
+  tip The Drysnap Crawlers and Pincers on the same beach carry Rackmore's Silver Key, about one in seven.
+  interact 177784 quest 6142.1 @30.6,31.9 map 1443 -- Giant Softshell Clams, on the sea floor
+  use 15874 quest 6142.1 @30.6,31.9 map 1443 -- Soft-shelled Clam: open it in your bags
+  collect 15924 quest 6142            -- Underwater
+  collect 15878 quest 6161.1 @33.4,30.1 map 1443 -- Rackmore's Silver Key, from the Drysnap crabs
+
+step Sar'theris Strand
+  zone Desolace
+  tip Keep north to Sar'theris Strand for Rackmore's Golden Key: any Slitherblade can drop it.
+  tip Careful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second Desolace visit, at about 37.
+  collect 15881 quest 6161.2 @36.2,23.1 map 1443 -- Rackmore's Golden Key, from the southern Slitherblade naga
+
+step Sar'theris Strand: Other Fish to Fry
+  when onquest 6143
+  when level>=34
+  zone Desolace
+  tip Stay in the southern half of the strand, where Rackmore's key drops: eight Myrmidons (34-35) walk there among the Naga, Sorceresses and Warriors (32-34).
+  tip Careful: the northern half belongs to the Sea Witches (35-36, casters) and, at its tip, the Tidehunters (36-37): keep south of the middle of the beach.
+  kill 4714 quest 6143.1 @32.2,21.5 map 1443 -- Slitherblade Myrmidon, in the strand's southern half
+  kill 4711 quest 6143.2              -- Slitherblade Naga
+  kill 4712 quest 6143.3              -- Slitherblade Sorceress
+
+step Rackmore's Chest
+  zone Desolace
+  tip Swim out to Ranazjar Isle off the far northern tip: Rackmore's Chest stands on the shore beside the Serpent Statue. Open it with both keys; leave the statue alone.
+  turnin 6161 @30.0,8.7 map 1443     -- Rackmore's Chest
+
+# ---------------------------------------------------------------- Shadowprey Village
+
+step Shadowprey Village
+  zone Desolace
+  tip Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to Orgrimmar (or Thunder Bluff for Druids).
+  turnin 6142                         -- Mai'Lahii
+  note Taiga's Hand of Iruxos, Drulzegar's Other Fish to Fry (unless you did it on the strand) and Desolace's other 37-40 quests wait for the second visit, at about 37.
+
+step Drulzegar Skraghook
+  when complete 6143
+  zone Desolace
+  turnin 6143                         -- Drulzegar Skraghook, near Mai'Lahii
