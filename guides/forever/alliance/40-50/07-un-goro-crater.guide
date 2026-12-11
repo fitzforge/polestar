@@ -81,9 +81,14 @@ step Gadgetzan
 step Sprinkle
   when complete 2641
   zone Tanaris
-  tip Hand Sprinkle the Violet Tragan from the Hinterlands lake, then take her delivery right beside her to Marin Noggenfogger.
+  tip Hand Sprinkle the Violet Tragan from the Hinterlands lake.
   turnin 2641                         -- Sprinkle
-  accept 2661
+
+step Delivery for Marin
+  when turnedin 2641
+  zone Tanaris
+  tip Take Sprinkle's delivery right beside her to Marin Noggenfogger.
+  accept 2661                         -- Sprinkle
   turnin 2661                         -- Marin Noggenfogger
   accept 2662
   turnin 2662
