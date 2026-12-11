@@ -375,6 +375,45 @@ emit(res)`);
 	assert.ok(out.some((r) => r.style === 'standard' && Object.values(r.painted).length > 0), 'an opaque strip draws its ground');
 });
 
+// Lanterns' lit tab spills a pool of light: below a tab in a row, and out
+// past the outer side of a side-strip tab (parts.side), its inner half
+// ending inside the tab, so down either side none of it lies on the window.
+test('a lit side-strip tab tells its side; Lanterns pours its pool outward, off the window, down either side', () => {
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\)[\s\S]*$/, `
+Polestar.RegisterGuide({ id = "test/tabs2", pack = "test", title = "Tabs two", minLevel = 1, maxLevel = 20,
+	steps = { { goals = { { t = "accept", quest = 33, title = "Wolves Across the Border" } } } } })
+Polestar.Engine.OpenTab("test/tabs2", false)
+stub.advance(0.6)
+Polestar.Set("ui.skin", "lanterns")
+local res = {}
+for _, tabs in ipairs({ "strip", "stripRight", "edge" }) do
+	Polestar.Set("guideWindow.tabStyle", tabs); draw(); draw()
+	local fr = GF.TabStyleFrames()
+	local lit
+	for _, b in ipairs((tabs == "edge" and fr.edge or fr.side).tabs) do if b:IsShown() and b.psActive then lit = b end end
+	local pool = lit and Polestar.Theme.SkinKit.store(lit)["glow:pool"]
+	local point, rel, relPoint, x, y
+	if pool then point, rel, relPoint, x, y = pool:GetPoint(1) end
+	res[tabs] = { side = lit and lit.psParts.side, shown = pool and pool:IsShown(), at = relPoint, onTab = rel == lit, x = x, y = y,
+		w = pool and pool:GetWidth(), h = pool and pool:GetHeight(), tabW = lit and lit:GetWidth() }
+end
+emit(res)`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script }).emitted;
+	assert.equal(out.strip.side, 'left', JSON.stringify(out));
+	assert.equal(out.stripRight.side, 'right');
+	assert.equal(out.edge.side, undefined, 'an edge tab stands on no side');
+	for (const [tabs, outer, dir] of [['strip', 'LEFT', -1], ['stripRight', 'RIGHT', 1]]) {
+		const p = out[tabs];
+		assert.equal(p.shown, true, `${tabs}: the lit tab's pool`);
+		assert.equal(p.onTab, true, `${tabs}: on the tab`);
+		assert.equal(p.at, outer, `${tabs}: centred on the tab's outer side: ${JSON.stringify(p)}`);
+		assert.ok(p.x * dir >= 0, `${tabs}: pushed outward, not in: ${p.x}`);
+		// Its inner half reaches back over the tab, no further: the window starts past the tab.
+		assert.ok(p.w / 2 - Math.abs(p.x) <= p.tabW, `${tabs}: the pool's inner half (${p.w / 2 - Math.abs(p.x)}) ends inside the tab (${p.tabW})`);
+	}
+	assert.equal(out.edge.at, 'BOTTOM', 'a tab on the top edge keeps its pool below it');
+});
+
 // A tab's menu moves it along its strip: up and down in the side strip,
 // left and right in the styles along the top.
 test('the tab menu moves a side-strip tab up and down, other tabs left and right', () => {

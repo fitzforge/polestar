@@ -135,7 +135,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				if not self.psActive then GF.PaintTabIcon(self.Icon, self, false) end
 				W.HideTooltip(self)
 			end)
-			-- Its parts for a skin's hooks.guideTab, with the style they are drawn in.
+			-- Its parts for a skin's hooks.guideTab, with the style they are drawn in
+			-- (and on the strip the side it stands on, parts.side, set at each render).
 			b.psParts = { selected = b.Selected, bar = b.Bar, icon = b.Icon, style = style }
 		else
 			b.Icon:SetTexture(Theme.Media("plus"))
@@ -545,6 +546,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Bar:ClearAllPoints()
 			b.Bar:SetPoint("TOP" .. outer, b, "TOP" .. outer, 0, -5)
 			b.Bar:SetPoint("BOTTOM" .. outer, b, "BOTTOM" .. outer, 0, 5)
+			b.psParts.side = right and "right" or "left"
 			b.psMenuAt = menuAt
 			fillTab(b, i, tabs[i], active)
 			b.Ground:Hide()
