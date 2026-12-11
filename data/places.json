@@ -34,20 +34,16 @@
 						40.38
 					],
 					[
-						45.68,
-						39.66
-					],
-					[
-						49.15,
-						39.93
-					],
-					[
 						44.79,
 						51.93
 					],
 					[
-						39.6,
-						50.8
+						34.28,
+						46.33
+					],
+					[
+						40.52,
+						51.14
 					],
 					[
 						40.6,
@@ -55,10 +51,10 @@
 					]
 				]
 			},
-			"note": "Only the group bounty uses these Taskmaster places: the exterior ledges, then the Slag Pit below as the last stop (#3722, Fitz's pick: a player found more Taskmasters there; 4 of their 24 places). Their other low places stay out.",
+			"note": "Culling the Competition Taskmaster places: clean exterior ledges first, then the Slag Pit below as the last stop (#3722, Fitz's pick: four Taskmasters stand in the Slag Pit), avoiding the northern rim where high-level mobs spawn.",
 			"source": {
 				"kind": "client",
-				"ref": "Dark Iron Taskmaster 5846: surface spawn heights 241.0, 248.0, 242.4 and 243.1; in the Slag Pit 176.5, 178.4, 180.5 and 183.5 (38.8-41.2,50.5-54.2)."
+				"ref": "Dark Iron Taskmaster 5846: clean surface ledges (43.12,40.38; 44.79,51.93; 34.28,46.33) and Slag Pit (40.52,51.14; 40.6,53.6), each with 0 level-50+ spawns within 40 yd."
 			},
 			"issue": 3722
 		},
@@ -5329,6 +5325,113 @@
 				{
 					"kind": "client",
 					"ref": "npcs.json map 1440: Horde Scout (11680, level 26-28) at 70.88,82.02; zero mobs >=32 within 220 yd"
+				}
+			]
+		},
+		{
+			"id": "al4050-94889-1-east",
+			"faction": "Alliance",
+			"quest": 94889,
+			"objective": 1,
+			"at": {
+				"map": 2548,
+				"x": 32.2,
+				"y": 49.7,
+				"frame": "live"
+			},
+			"note": "Riverglades Western Front: pin Twilight Fanatics (256795) to the outer eastern edge (32.2,49.7), clear of patrolling 45-46 elites and rares.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Twilight Fanatic (256795) spawn at 32.2,49.7 has 0 level-45+ spawns within 40 yd in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-94889-2-east",
+			"faction": "Alliance",
+			"quest": 94889,
+			"objective": 2,
+			"at": {
+				"map": 2548,
+				"x": 32.7,
+				"y": 46.6,
+				"frame": "live"
+			},
+			"note": "Riverglades Western Front: pin Twilight Corrupters (256797) to the outer eastern edge (32.7,46.6), clear of patrolling 45-46 elites and rares.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Twilight Corrupter (256797) spawn at 32.7,46.6 has 0 level-45+ spawns within 40 yd in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-94889-3-east",
+			"faction": "Alliance",
+			"quest": 94889,
+			"objective": 3,
+			"at": {
+				"map": 2548,
+				"x": 33.4,
+				"y": 46.5,
+				"frame": "live"
+			},
+			"note": "Riverglades Western Front: pin Twilight Champions (256799) to the outer eastern edge (33.4,46.5), clear of patrolling 45-46 elites and rares.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Twilight Champion (256799) spawn at 33.4,46.5 has 0 level-45+ spawns within 40 yd in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-2605-north-rim",
+			"faction": "Alliance",
+			"quest": 2605,
+			"objective": 1,
+			"at": {
+				"map": 1446,
+				"x": 28.2,
+				"y": 62.9,
+				"frame": "era"
+			},
+			"note": "Tanaris Thistleshrub Valley: pin Thistleshrub Dew Collectors (5481, level 47-48) to the northern valley entrance (28.2,62.9), clear of deeper 49-50 Rootshapers.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Thistleshrub Dew Collector (5481) spawn at 28.19,62.93 has 0 level-49+ spawns within 40 yd in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-4450-glassweb-se",
+			"faction": "Alliance",
+			"quest": 4450,
+			"objective": 2,
+			"path": {
+				"map": 1427,
+				"frame": "era",
+				"points": [
+					[
+						60.58,
+						68.75
+					],
+					[
+						62.43,
+						71.03
+					],
+					[
+						64.01,
+						67.98
+					]
+				]
+			},
+			"note": "Searing Gorge Ledger from Tanaris: sweep the clean south-eastern Glassweb Spider (5856, level 43-45) hills right outside Grimesilt Dig Site.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Glassweb Spider (5856) spawns at 60.58,68.75, 62.43,71.03 and 64.01,67.98 each have 0 level-50+ or elite spawns within 40 yd in data/forever/npcs.json."
 				}
 			]
 		}

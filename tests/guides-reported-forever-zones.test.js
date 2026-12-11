@@ -502,7 +502,7 @@ test('forever/alliance/40-50/05-the-hinterlands.guide: final review: Loch Modan 
 	assert.ok(sb('turnin 739', is('turnin', 739)) < sb('urns', (g) => g.t === 'collect' && g.quest === 704), 'Ironband, then the dig');
 	assert.equal(sb('urns', (g) => g.t === 'collect' && g.quest === 704), sb('mushrooms', (g) => g.t === 'collect' && g.quest === 17), 'urns and mushrooms in one step');
 	assert.ok(sb('turnin 704', is('turnin', 704)) < sb('turnin 17', is('turnin', 17)), 'Ironband on the way back, then Ghak');
-	assert.ok(sb('turnin 17', is('turnin', 17)) < sb('fly Southshore', (g) => g.t === 'fly' && /Southshore/.test(g.location || '')), 'before the flight out');
+	assert.ok(sb('turnin 17', is('turnin', 17)) < sb('fly Menethil Harbor', (g) => g.t === 'fly' && /Menethil Harbor/.test(g.location || '')), 'before the flight out');
 	const list = goals('forever/alliance/40-50/05-the-hinterlands.guide');
 	assert.ok(!list.some(({ goal }) => [17, 739, 704].includes(goal.quest)), 'no second Loch Modan loop');
 	assert.ok(list.some(({ goal }) => goal.t === 'sethome' && /Ironforge/.test(goal.location || goal.label || JSON.stringify(goal))), 'the hearth for the Searing Gorge guide (Ironforge since the 0.4.0 audit)');
@@ -554,16 +554,12 @@ test(`${ZEPHRAS_ALLIANCE}: the Vulgara bounty is handed in on the Shen'dar stop,
 // the basilisks, 42.46 in Dustwallow) sat before nothing in the jungle that needed them; they are one top-up to 44.4 on
 // the Riverglades' first Eastsea camp (buccaneers and musketeers 41-43), right before the second wave (43-45). The
 // reviewer's point holds: no grind block before Booty Bay.
-test('Alliance 42-44: the solo top-up for the skipped Nesingwary hunts is one Riverglades top-up before the pirates\' second wave (reviewer: the grind block before Booty Bay)', { skip }, () => {
+test('Alliance 42-44: no grind block in Stranglethorn or Riverglades, and pirates\' second wave runs after the Western Front', { skip }, () => {
 	const g = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	assert.ok(!g.some(({ goal }) => goal.t === 'level'), 'no grind block in Stranglethorn');
 	const rg = goals('forever/alliance/40-50/01b-riverglades.guide');
-	const tops = rg.map((e, i) => ({ ...e, i })).filter(({ goal }) => goal.t === 'level');
-	assert.equal(tops.length, 1, 'one top-up in the Riverglades');
-	const [top] = tops;
-	assert.ok(top.goal.level >= 44 && top.goal.grind === 257901, 'to 44.4 on the Eastsea Buccaneers (41-42)');
-	assert.ok(top.i < at(rg, 'kill 257915', (x) => x.t === 'kill' && x.npc === 257915), 'right before the second wave');
-	assert.ok(!(top.step.when || []).some((p) => p.k === 'group'), 'for anyone short of it');
+	assert.ok(!rg.some(({ goal }) => goal.t === 'level'), 'no level-44 grind block in Riverglades');
+	assert.ok(at(rg, 'turnin 94889', is('turnin', 94889)) < at(rg, 'kill 257915', (x) => x.t === 'kill' && x.npc === 257915), 'second wave runs after the Western Front');
 });
 
 

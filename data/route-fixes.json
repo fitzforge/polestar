@@ -13124,11 +13124,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 2954,
-				"reason": "Alliance 40-50 route rework: The Stone Watcher (4,700 XP, 21 Alliance turn-ins in recordings at 48-50): non-combat Uldum Pedestal event right south of Thistleshrub Valley on 40-50/07-un-goro-crater.",
-				"issue": "-"
-			},
-			{
 				"q": 7733,
 				"reason": "Alliance 40-50 route rework: Improved Quality (4,400 XP + kills, 27 completions in recordings): lifted from skip and placed after Isle of Dread on 40-50/03-feralas at 46.1+, pinned to the outer western Rage Scar Yetis (5296, level 46-47 at 52.4,29.7, 113 yd clear of the inner-cave Elder Rage Scars 48-49).",
 				"issue": "#1999"
@@ -13331,6 +13326,46 @@
 			{
 				"q": 92859,
 				"reason": "Horde 50-60 (Winterspring): Shroud of the Winter Wilds (level 60, 3,300 XP) from Evie Whirlbrew in Everlook collects Chimaera Fur and Owl Feathers on the route's final Winterspring loop before Everlook turn-ins. Players' recordings (to 2026-12-11): 11 people handed it in solo."
+			},
+			{
+				"q": 95295,
+				"reason": "Alliance 40-50 route rework: I Know a Guy (320 XP, 106 completions in recordings): accepted from Friz Frazzlespark in 40-50/01b-riverglades beside 95296, handed to Caravaneer Ruzzgot in Booty Bay on 40-50/05-the-hinterlands.",
+				"issue": "-"
+			},
+			{
+				"q": 95322,
+				"reason": "Alliance 40-50 route rework: Get the Goods (2,350 XP, 128 trusted voters in recordings): Bloodsail Trunk at 29.9,71.1 right outside Booty Bay tunnel on 40-50/05-the-hinterlands' existing coast loop.",
+				"issue": "-"
+			},
+			{
+				"q": 95384,
+				"reason": "Alliance 40-50 route rework: Partial Mystical Notes (3,150 XP; 109 Alliance turn-ins across all 9 classes at median 40.2 in recordings): drops from Skullsplitter Mystics (39-40) already hunted for Troll Witchery (205) on 40-50/01, handed in to Dudd Fizzlescroll in Booty Bay.",
+				"issue": "-"
+			},
+			{
+				"q": 95385,
+				"reason": "Alliance 40-50 route rework: Torn Mystical Scroll (3,600 XP; 58 Alliance turn-ins across all 9 classes in recordings): drops from Bloodsail Warlocks (41-43) already hunted on the Wild Shore on 40-50/05, handed in to Dudd Fizzlescroll in Booty Bay.",
+				"issue": "-"
+			},
+			{
+				"q": 2661,
+				"reason": "Alliance 40-50 route rework: Delivery for Marin (460 XP; 49 Alliance turn-ins, 0 abandons in recordings): follows Sprinkle's Secret Ingredient (2641) right beside Sprinkle on 40-50/07-un-goro-crater's Gadgetzan landing.",
+				"issue": "-"
+			},
+			{
+				"q": 4450,
+				"reason": "Alliance 40-50 route rework: Ledger from Tanaris (5,050 XP + Glassweb Spider kills; 14 voters on Goodsteel Ledger in recordings): accepted at the Grimesilt outhouse after Caught! (4449), leg shafts farmed on clean south-eastern Glassweb Spiders (43-45), Jarquia (46, non-elite) in Swamp of Sorrows, Damaged Crate outside Theramore, turned in at Krinkle Goodsteel in Gadgetzan.",
+				"issue": "-"
+			},
+			{
+				"q": 624,
+				"reason": "Alliance 40-50 route rework: Cortello's Riddle part one (3,600 XP; 23 Alliance turn-ins in recordings): taken on 40-50/05's level-48 Bloodsail ship visit (not at 40) and handed in at A Soggy Scroll on 40-50/06's Swamp of Sorrows pass alongside Jarquia (4450).",
+				"issue": "#3144"
+			},
+			{
+				"q": 625,
+				"reason": "Alliance 40-50 route rework: Cortello's Riddle part two (3,600 XP; 19 Alliance turn-ins in recordings): accepted at A Soggy Scroll on 40-50/06 and handed in at the Musty Scroll in Bloodfen Burrow on 40-50/07's Theramore pass alongside Overdue Package (4450).",
+				"issue": "#3144"
 			}
 		],
 		"skip": [
@@ -13761,24 +13796,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 2641,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 40-50, minimum fixes: mobs two or more over the player block a solo step): The Thirsty Goblin (2605) waits for the Un'Goro guide's Gadgetzan landing at about 49 (Thistleshrub Valley 48-50, three over the 47 player of the Tanaris guide), so In Good Taste is handed in there and Sprinkle's Secret Ingredient comes after the route's last Hinterlands visit, where its water is drawn. Left out.",
-				"issue": "-"
-			},
-			{
-				"q": 2661,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 40-50, minimum fixes): Delivery for Marin follows Sprinkle's Secret Ingredient (2641), left out.",
-				"issue": "-"
-			},
-			{
-				"q": 2662,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 40-50, minimum fixes): Noggenfogger Elixir follows Delivery for Marin (2661), left out.",
-				"issue": "-"
-			},
-			{
 				"q": 3824,
 				"faction": "Alliance",
 				"reason": "Level tidy 0.4.0 (Alliance 50-60, minimum fixes: mobs two or more over the player block a solo step): Gor'tesh the Brute Lord (54) stands among the Blackrock Soldiers, Sorcerers, Slayers and Warlocks (55-57) at the foot of Blackrock Mountain, three to five over the 52-53 player of the Burning Steppes visit; the route makes no later Burning Steppes visit. Left out.",
@@ -13923,24 +13940,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 624,
-				"faction": "Alliance",
-				"reason": "Alliance 40-50 route round (0.4.3): Cortello's Riddle starts from a scroll on a middle or lower deck of the Bloodsail ships south of Booty Bay, among Swabbies 42-44, Deckhands 43-44, Sea Dogs 43-45 and Elder Magi 44-45 (data/forever npcs at Stranglethorn 29.3,88.3 and 30.6,90.6). 40-50/01 sent players there at about 40 (level model 39.95; recorded followers' 25th percentile about 40.0 on the steps before it): three to five levels under the crews. The level-48 ship visit (40-50/05) is no home for it: its hand-in, A Soggy Scroll, lies in the west of the Swamp of Sorrows and part two ends in Bloodfen Burrow in Dustwallow Marsh, neither on the route after 48 in that order. Left out for the Alliance with its follow-ups (625, 626).",
-				"issue": "#3144"
-			},
-			{
-				"q": 625,
-				"faction": "Alliance",
-				"reason": "Alliance 40-50 route round (0.4.3): Cortello's Riddle part two, only after the first part (624), which the Alliance route leaves out.",
-				"issue": "#3144"
-			},
-			{
-				"q": 626,
-				"faction": "Alliance",
-				"reason": "Alliance 40-50 route round (0.4.3): Cortello's Riddle part three (level 51, the treasure in the far east of the Hinterlands), only after the first two parts, which the Alliance route leaves out.",
-				"issue": "#3144"
-			},
-			{
 				"q": 91899,
 				"faction": "Horde",
 				"reason": "#3265 (Zack): A Sealed Crate (Dokimi in the Crossroads) is handed in with a Sealed Apprentice Crate (248765), which comes from the trade camps' Merchant's Favor system: nothing on the leveling route gives one, so the step held players who had none. The hand-in pays Merchant's Favor only.",
@@ -14022,6 +14021,12 @@
 				"faction": "Horde",
 				"reason": "Horde 50-60 (2026-12-11): Jes'rimon's Payment to Jediga (6,350 XP) forced an Orgrimmar -> Valormok -> Splintertree Post A-B-A ping-pong right after Azshara was already finished. 50-60/02 now flies directly Orgrimmar -> Splintertree Post.",
 				"issue": "-"
+			},
+			{
+				"q": 626,
+				"faction": "Alliance",
+				"reason": "Alliance 40-50 route rework: Cortello's Riddle part three (level 51, treasure in the far east of the Hinterlands) is left out because Alliance finishes parts one and two (624, 625) after 40-50/05 and never returns to the Hinterlands.",
+				"issue": "#3144"
 			}
 		],
 		"revert": [
@@ -19042,6 +19047,30 @@
 				"q": 701,
 				"guide": "forever/horde/30-40/05-arathi-highlands",
 				"reason": "Guile of the Raptor (701) follows Raising Spirits (672-675), now worked on the 30-31 Hammerfall visit in forever/horde/30-40/01-hillsbrad-foothills; a character starting directly at 30-40/05 without 675 simply skips it.",
+				"issue": "-"
+			},
+			{
+				"q": 1137,
+				"guide": "forever/alliance/40-50/02-badlands",
+				"reason": "News for Fizzle follows Indurium (1108), accepted on 30-40/06-badlands and finished here at Agmond's End; a character starting at 40-50/02 without 1108 skips both steps.",
+				"issue": "-"
+			},
+			{
+				"q": 2989,
+				"guide": "forever/alliance/40-50/05-the-hinterlands",
+				"reason": "The Altar of Zul follows Witherbark Cages (2988), taken on 40-50/04-tanaris's Aerie Peak landing and completed here; a character starting at 40-50/05 without 2988 skips it.",
+				"issue": "-"
+			},
+			{
+				"q": 95322,
+				"guide": "forever/alliance/40-50/05-the-hinterlands",
+				"reason": "Get the Goods follows I Know a Guy (95295), taken from Friz Frazzlespark in 40-50/01b-riverglades; a character starting at 40-50/05 without 95295 skips Ruzzgot's steps.",
+				"issue": "-"
+			},
+			{
+				"q": 2661,
+				"guide": "forever/alliance/40-50/07-un-goro-crater",
+				"reason": "Delivery for Marin follows Sprinkle's Secret Ingredient (2641), taken on 40-50/04-tanaris and gathered in 40-50/05-the-hinterlands; a character starting at 40-50/07 without 2641 skips Sprinkle's hand-in.",
 				"issue": "-"
 			}
 		]

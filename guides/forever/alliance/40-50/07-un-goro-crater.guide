@@ -12,10 +12,10 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # into this file.
 # Hearthstone: kept at Ironforge (bound in the Hinterlands guide), not Gadgetzan: the Burning Steppes guide opens
 # with the hearth back to Ironforge from the crater.
-# The Tanaris guide's Dunemaul Compound (5863) and Thistleshrub Valley (2605, 3362) are done on this guide's Gadgetzan
-# landing, at about 49.5 (their mobs are 46-50), and so is the Noxious Lair chain (82, 10, 110, 113, 162: Centipaar
-# 48-50, two over players on the Tanaris guide at about 47; Rise of the Silithid goes to Gracina on the Felwood
-# guide's Darnassus stop).
+# The Tanaris guide's Dunemaul Compound (5863) and Thistleshrub Valley's deeper Rootshapers (3362) are done on this
+# guide's Gadgetzan landing, along with the Noxious Lair chain (82, 10, 110, 113, 162), Sprinkle's Secret Ingredient
+# (2641 -> 2661 -> 2662), Ledger from Tanaris (4450: Overdue Package outside Theramore, turn-in at Krinkle Goodsteel),
+# and Cortello's Riddle part two (625, Bloodfen Burrow outside Theramore; part three 626 stays left out).
 # Fix round 1 (0.4.0): this first Un'Goro visit takes Torwa, the raft, Muigin's petals and the power crystals at
 # 49-50, with no top-up to 51; the pylons (4285, 4287, 4288), the bones and the expedition (3881, 3882, 3883) and
 # A-Me 01 (4243) are taken and done on the later Un'Goro visit (the Winterspring guide's, at about 54 since the
@@ -32,18 +32,17 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # and Broken Pillar pass instead of bouncing Theramore -> Ratchet -> Gadgetzan here for a single click.
 # The Borrower (2941) and The Super Snapper FX (2944) now run on 40-50/04-tanaris and 40-50/05-the-hinterlands; this
 # guide keeps a conditional Gadgetzan turn-in for characters arriving with 2941.
-# Added here: The Stone Watcher (2954, Uldum Pedestal just south of Thistleshrub Valley, non-combat), plus The Northern
-# Pylon (4285) and The Eastern Pylon (4287) moved from 50-60/03-winterspring after turning in Crystals of Power (4284):
-# both are non-combat clicks along the northern/eastern rim, leaving The Western Pylon (4288) and Making Sense of It
-# (4321) for the second Un'Goro visit. Final top-up hold lowered to 49.5 to match 50-60/01's Azshara opening.
+# Added here: The Northern Pylon (4285) and The Eastern Pylon (4287) moved from 50-60/03-winterspring after turning in
+# Crystals of Power (4284): both are non-combat clicks along the northern/eastern rim, leaving The Western Pylon (4288)
+# and Making Sense of It (4321) for the second Un'Goro visit. Final top-up holds at level 50 for 50-60/01.
 
 step Fly to Menethil Harbor
-  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
+  skipto un-goro when !onquest 82,623,625,2641,2941,3362,4450,5863
   fly "Menethil Harbor"
   zone Wetlands
 
 step Boat to Theramore
-  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
+  skipto un-goro when !onquest 82,623,625,2641,2941,3362,4450,5863
   zone Wetlands
   goto 5.13,63.61 "Boat to Theramore"
 
@@ -52,8 +51,20 @@ step Theramore
   tip Privateer Groy stands on the docks where the boat lands.
   turnin 623                          -- Privateer Groy
 
+step Overdue Package
+  when onquest 4450
+  zone Dustwallow Marsh
+  tip Ride just west out of Theramore along the road to the Damaged Crate at 54.0,55.8 for Goodsteel's Overdue Package.
+  collect 11724 quest 4450 @54.0,55.8 map 1445 -- Overdue Package
+
+step Bloodfen Burrow
+  when onquest 625
+  zone Dustwallow Marsh
+  tip Continue south-west into Bloodfen Burrow (31.1,66.0) for the Musty Scroll (leave part three, which goes back to the Hinterlands).
+  turnin 625 object 2555 @31.1,66.0 map 1445
+
 step Fly to Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
+  skipto un-goro when !onquest 82,623,625,2641,2941,3362,4450,5863
   zone Dustwallow Marsh
   goto 67.5,51.2 "Theramore flight master"
   fly "Gadgetzan"
@@ -67,13 +78,20 @@ step Gadgetzan
   tip The flight lands in Gadgetzan.
   turnin 2941
 
-step Marin Noggenfogger
-  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
-  when !onquest 2605
-  when !turnedin 2605
+step Sprinkle
+  when complete 2641
   zone Tanaris
-  tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
-  accept 2605                         -- Marin Noggenfogger
+  tip Hand Sprinkle the Violet Tragan from the Hinterlands lake, then take her delivery right beside her to Marin Noggenfogger.
+  turnin 2641                         -- Sprinkle
+  accept 2661
+  turnin 2661                         -- Marin Noggenfogger
+  accept 2662
+  turnin 2662
+
+step Krinkle Goodsteel
+  when complete 4450
+  zone Tanaris
+  turnin 4450                         -- Krinkle Goodsteel
 
 step The Noxious Lair
   zone Tanaris
@@ -90,27 +108,16 @@ step Dunemaul Compound
 
 step Thistleshrub Valley: kill these as you meet them
   zone Tanaris
-  tip Ride west into Thistleshrub Valley. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.
+  tip Ride west into Thistleshrub Valley for the Gnarled Thistleshrubs and Rootshapers.
   tip Careful: the thistleshrubs wander a lot, so you can easily pull extra mobs.
-  collect 8428 x1 quest 2605          -- Laden Dew Gland
   kill 5485 quest 3362                -- Thistleshrub Rootshaper
   kill 5490 quest 3362                -- Gnarled Thistleshrub
 
-step The Stone Watcher
-  zone Tanaris
-  tip Ride south-east from Thistleshrub Valley to the Uldum Pedestal at the Valley of the Watchers (37.6,81.3): click the pedestal, listen to the Stone Watcher of Norgannon, and click the pedestal again.
-  accept 2954 object 142343           -- Uldum Pedestal
-  talk 7918 quest 2954.1 @37.6,81.3 map 1446 -- Stone Watcher of Norgannon
-  turnin 2954 object 142343           -- Uldum Pedestal
-
 step Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
+  skipto un-goro when !onquest 82,623,625,2641,2941,3362,4450,5863
   tip Ride back north-east to Gadgetzan: Andi Lynn stands on the east side of town.
   turnin 5863                         -- Andi Lynn
-  turnin 2605                         -- Marin Noggenfogger
-  accept 2606
   turnin 3362                         -- Tran'rek
-  turnin 2606                         -- Sprinkle
   turnin 82                           -- Alchemist Pestlezugg, inside
   accept 10                           -- Senior Surveyor Fizzledowser
 
@@ -228,8 +235,8 @@ step Marshal's Refuge
   turnin 4285                         -- J.D. Collie, below ground
   turnin 4287                         -- J.D. Collie, below ground
 
-step Level 49.5
-  when level<49.5
-  tip Still short of level 49.5 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater.
+step Level 50
+  when level<50
+  tip Still short of level 50 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater.
   goto 56.6,35.0 map 1449 "Bloodpetal Thresher"
-  level 49.5 grind 6511                -- grind on Bloodpetal Thresher
+  level 50 grind 6511                  -- grind on Bloodpetal Thresher

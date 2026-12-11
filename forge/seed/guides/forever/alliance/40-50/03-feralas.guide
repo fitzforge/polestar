@@ -294,10 +294,10 @@ step Cenarion Enclave
   when turnedin 3763
   accept 3764 lvl 47                  -- the soil comes from Un'Goro Crater, later
 
-step Hearth to Feathermoon Stronghold
+step To Feathermoon Stronghold
   zone Feralas
-  tip Hearth straight back to Feathermoon Stronghold for the Isle of Dread, then fly east to Thalanaar and Tanaris.
-  hearth "Feathermoon Stronghold"
+  tip Your Hearthstone is set at Feathermoon Stronghold: hearth back to the inn for the Isle of Dread, then fly east to Thalanaar and Tanaris.
+  goto 30.9,43.4 "Feathermoon Stronghold"
 
 step Isle of Dread
   tip Swim south from Sardor Isle to the Isle of Dread. Hatecrest Serpent Guards and Sorceresses hold it; Lord Shalzaru (level 47) waits in the cave at its south end. Pull his guards first.

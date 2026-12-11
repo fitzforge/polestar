@@ -290,7 +290,7 @@
 			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Horde Dustwallow (#3656): Mudsprocket's three Wyrmbog quests ride with the Dragonmurk" }
 		] },
 		"3722": { "tests": [
-			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Culling the Competition: linked surface camps are a group choice, the Slag Pit the Taskmasters' last stop (#3722); solo daggers come from the furnaces" }
+			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Culling the Competition: Slag Pit is the Taskmasters' last stop (#3722); solo daggers come from the furnaces" }
 		] },
 		"3676": { "tests": [
 			{ "node": "tests/data-corrections.test.js", "test": "Biting the Hand (94963) is an escort (#3676)" }
@@ -1627,7 +1627,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_waiting_quest_s_line_is_plain_text_marked_accent_never_a_colour_code_the_window_prints_1993" }
 		] },
 		"1999": { "tests": [
-			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's report (#1999): Feralas never sends you to the Rage Scar yetis" }
+			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's report (#1999): Feralas never grinds on Rage Scar yetis and keeps Improved Quality (7733) on outer 46-47 yetis after 46+" }
 		] },
 		"2014": { "tests": [
 			{ "node": "tests/data-corrections.test.js", "test": "Henrig Lonebrow's Journal lies where players loot it now, its old spot gone (#2014)" }
@@ -1652,7 +1652,7 @@
 			{ "node": "tests/guides-reported-alliance-1-30.test.js", "test": "forever/alliance/03-loch-modan.guide: the flight to Ironforge goes by the Ironforge flight path, the tunnel walk for the rest (#1508, #1518)" }
 		] },
 		"2207": { "tests": [
-			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's and Visur's report (#2207): the Dunemaul grind says why, and grinds on the safer ogres" }
+			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's and Visur's report (#2207): Dunemaul Compound has no 47.06 grind and points to the safer Ogres" }
 		] },
 		"2243": { "tests": [
 			{ "node": "tests/guides-reported-alliance-1-30.test.js", "test": "${REDRIDGE}: Acrylic's report (#2243): Look to the Stars is a step of its own, only with a Bronze Tube; the chain drops out without one" }
