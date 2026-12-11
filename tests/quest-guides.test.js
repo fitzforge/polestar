@@ -287,6 +287,11 @@ for i, l in ipairs(GameTooltip.lines or {}) do hoverTipLines[i] = l end
 if hover then stub.RunScript(hover, "OnLeave") end
 local hoverTipAfterLeave = GameTooltip:IsShown()
 
+local shownQuests = {}
+local origShowQuest = Polestar.UI.Picker.ShowQuest
+Polestar.UI.Picker.ShowQuest = function(id) shownQuests[#shownQuests + 1] = id return true end
+if hover then stub.RunScript(hover, "OnClick", "LeftButton") end
+
 local detailClosed = ql.detail(200, false)
 -- Non-title template leaves QuestInfoTitleHeader untouched.
 QuestInfo_Display(QUEST_TEMPLATE_MAP_REWARDS, QuestInfoFrame)
@@ -304,9 +309,11 @@ local detailLog = ql.detail(100, true)
 Polestar.Set("qol.questGuides", false)
 local restored = { gossip[1]:GetText(), greet[1]:GetText(), QuestInfoTitleHeader:GetText() }
 local hoverShownOff = hover and hover:IsShown() or false
+if hover then stub.RunScript(hover, "OnClick", "LeftButton") end
 Polestar.Set("qol.questGuides", true)
 local reapplied = { gossip[1]:GetText(), greet[1]:GetText(), QuestInfoTitleHeader:GetText() }
 local hoverShownOn = hover and hover:IsShown() or false
+Polestar.UI.Picker.ShowQuest = origShowQuest
 
 emit({
 	gossip = gossipTexts,
@@ -316,6 +323,7 @@ emit({
 	hoverTipShown = hoverTipShown,
 	hoverTipLines = hoverTipLines,
 	hoverTipAfterLeave = hoverTipAfterLeave,
+	shownQuests = shownQuests,
 	detailClosed = detailClosed,
 	afterNoTitle = afterNoTitle,
 	detailNone = detailNone,
@@ -346,6 +354,7 @@ emit({
 	assert.match(out.hoverTipLines.join('\n'), /Polestar guides/, 'detail title tooltip includes Polestar guides');
 	assert.match(out.hoverTipLines.join('\n'), /Later Zone/, 'detail title tooltip names the guide');
 	assert.equal(out.hoverTipAfterLeave, false, 'leaving the detail title hides the tooltip');
+	assert.deepEqual(out.shownQuests, [100], 'clicking the detail title opens Guides for that quest only while enabled');
 	assert.match(out.detailClosed, umber, 'quest giver detail title gets 16px umber mark for closed guide');
 	assert.equal(out.afterNoTitle, out.detailClosed, 'templates without QuestInfo_ShowTitle leave the title alone');
 	assert.doesNotMatch(out.detailNone, /\|T/, 'non-guide quest detail title stays unmarked');

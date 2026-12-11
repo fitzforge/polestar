@@ -36,8 +36,9 @@
 --   * Tracker title: the block's OnEnter (HookScript, once per block): the
 --     lines on the tooltip the client shows there, else a tooltip of its own.
 --   * Quest details: QuestInfo_Display; the mark after QuestInfoTitleHeader
---     with the lines on hover when template.elements holds
---     QuestInfo_ShowTitle, and a section under the last element.
+--     with the lines on hover and click-to-show in Guides when
+--     template.elements holds QuestInfo_ShowTitle, and a section under the
+--     last element.
 --   * Gossip and greeting quest buttons: the mark after the title and the
 --     lines on hover (GossipAvailableQuestButtonMixin / GossipActiveQuestButtonMixin
 --     Setup, QuestFrameGreetingPanel's OnShow).
@@ -456,10 +457,18 @@ local function syncTitleHover()
 		return
 	end
 	if not titleHover then
-		titleHover = ns.CreateFrameUnder("Frame", nil, QuestInfoFrame)
+		titleHover = ns.CreateFrameUnder("Button", nil, QuestInfoFrame)
 		titleHover:EnableMouse(true)
+		if titleHover.RegisterForClicks then titleHover:RegisterForClicks("LeftButtonUp") end
 		titleHover:Hide()
 		hoverable(titleHover, function() return questOf[QuestInfoTitleHeader] end)
+		titleHover:SetScript("OnClick", ns.Hook("click QuestGuides titleHover", function()
+			if not enabled then return end
+			local q = questOf[QuestInfoTitleHeader]
+			if q and ns.UI and ns.UI.Picker and ns.UI.Picker.ShowQuest then
+				ns.UI.Picker.ShowQuest(q)
+			end
+		end))
 	end
 	local parent = (QuestInfoTitleHeader.GetParent and QuestInfoTitleHeader:GetParent()) or QuestInfoFrame
 	if parent and titleHover:GetParent() ~= parent then titleHover:SetParent(parent) end
