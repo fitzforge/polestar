@@ -498,6 +498,8 @@ fn the_finish_page_summarizes_the_four_full_polestar_choices() {
 	assert_eq!(out["rows"], json!([["Setup", "Full Polestar"], ["How you level", "Guided Routes"], ["Pathing", "Balanced \u{b7} Line"], ["Look & layout", "Polestar \u{b7} Standard"]]));
 }
 
+// #2805 (#2592): Install's live preview opens with its settings painted on it (it threw as it bound its old preview
+// to them).
 #[test]
 fn the_look_page_lists_the_looks_beside_a_preview_loads_them_only_once_shown_and_switches_standard_and_transparent_live() {
 	let out = run(r#"
