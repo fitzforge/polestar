@@ -12,18 +12,18 @@ pitch South-west Azshara and Saria Fairmoon first, then the Blasted Lands and th
 # into this file.
 # Order: starts on Kalimdor from Un'Goro by flying to Astranaar for south-west Azshara's level 45-49 quests
 # (Shadowsong Shrine, Talrendis Point, Gettin' Buzzed 89013), Saria Fairmoon's chain (88821, 88917, 88884), Eldarath
-# Relics (88809.1) and Arcane Runes (3449 -> 3461), then hearths to Ironforge (class quests, training, Archesonus),
-# flies straight to Nethergarde Keep for the Blasted Lands (45-51 beasts and Fallen Hero) and north to Morgan's Vigil
-# for the Burning Steppes (Flame Crest broodlings 4726 before Dreadmaul Rock 3823, Cyrus 4022) at 51+ instead of 50.1,
-# then flies Menethil Harbor -> boat Auberdine -> Talrendis Point for northern Azshara (Lord Sarthiss 88809.2, Ekkal
-# 86746, Kim'jael 3601, Shattered Strand 5534, Razorgill 89037, plus Priest and Mage class chains) at 51.2+, ending at
-# Talrendis Point beside Felwood.
+# Relics (88809.1) and Arcane Runes (3449 -> 3461), then hearths to Ironforge (turning in Return to Tymor 3461 before
+# minLevel-50 class quests, training and Archesonus), flies straight to Nethergarde Keep for the Blasted Lands (45-51
+# beasts and Fallen Hero) and north to Morgan's Vigil for the Burning Steppes (Flame Crest broodlings 4726 before
+# Dreadmaul Rock 3823, Cyrus 4022) at 51+, then flies Menethil Harbor -> boat Auberdine -> Talrendis Point for northern
+# Azshara (Lord Sarthiss 88809.2, Ekkal 86746, Kim'jael 3601, Shattered Strand 5534, Razorgill 89037, plus Priest and
+# Mage class chains) at 51.2+, ending at Talrendis Point beside Felwood.
 # No Chillwind Camp detour: 50-60/04 does Clear the Way (5090, 5092, 5215, 5216) on its own Chillwind arrival; The
 # Orphan (96797) and its Blasted Lands follow-ups (96798-96812) are left out because Alterac is no longer crossed
 # before Nethergarde Keep.
 # Since the 2026-11-20 fix pass the guide no longer goes up to Darnassus: Erelas' feathers (3661), Jenal's soil (3764,
-# then Fandral's 3781) and Gracina's Rise of the Silithid (162) go in on the Felwood guide's Darnassus stop, which
-# walks past all three (Darnassus 3 visits -> 2).
+# then Fandral's 3781) and Gracina's Rise of the Silithid (162) go in on the Felwood guide's Darnassus stop at 52+
+# (where Moontouched Wildkin 978 also unlocks).
 # Added here: A Taste of Flame (4023), Gettin' Buzzed (89013), and Saria Fairmoon's chain (88821, 88917, 88884, 89037;
 # A Monumental Task 89038 is left out because Mark of the Queen sits right beside level 54-55 Spitelash Enchantresses).
 # A Taste of Flame (4022) instead for the group that did Velarok's chain to Trinkets... (3481) in 40-50/06: the hoard it
@@ -153,7 +153,7 @@ step Ravencrest Monument
   when turnedin 3451
   tip Swim to the small island off the southern tip of Azshara: if Pilot Xiggs Fuselighter isn't there, fire your Standard Issue Flare Gun to signal him, and wait for him to land. Then hearth to Ironforge.
   turnin 3449
-  accept 3461                         -- Tymor in Ironforge, on the Western Plaguelands guide's Ironforge stop: keep it
+  accept 3461                         -- Return to Tymor: handed in immediately on arrival in Ironforge
 
 # ---------------------------------------------------------------- Ironforge
 
@@ -161,6 +161,12 @@ step To Ironforge
   zone Ironforge
   tip Your Hearthstone is set at Ironforge (the Hinterlands guide binds it there): hearth back to the inn from Azshara.
   goto 18.15,51.45 "Ironforge inn"
+
+step Tymor
+  when onquest 3461
+  zone Ironforge
+  tip Hand Arcane Runes' follow-up to Tymor in the Mystic Ward right before picking up class quests and training.
+  turnin 3461                         -- Tymor, Mystic Ward
 
 step Mystic Ward
   only Priest,Mage

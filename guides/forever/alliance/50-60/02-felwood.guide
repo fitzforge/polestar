@@ -149,10 +149,6 @@ step Erelas Ambersky: Handle With Care
   when onquest 3022
   turnin 3022                         -- Erelas Ambersky: Handle With Care, from Curgle Cranklehop in Tanaris
 
-step Rut'theran Village
-  zone Teldrassil
-  accept 978                          -- Erelas Ambersky: the wildkin feathers lie along Winterspring's road, on the next guide; Erelas takes them on the Plaguelands guide's way through: keep it
-
 step Daryn Lightwind
   tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart.
   when complete 2944
@@ -218,6 +214,11 @@ step Mathrengyl Bearwalker
 step Portal to Teldrassil
   zone Darnassus
   goto 29.1,41.2 "Portal to Teldrassil"
+
+step Erelas Ambersky: Moontouched Wildkin
+  zone Teldrassil
+  tip On the way from the portal to the flight master, take Moontouched Wildkin (from level 52) from Erelas Ambersky.
+  accept 978                          -- Erelas Ambersky: the wildkin feathers lie along Winterspring's road, on the next guide; Erelas takes them on the Plaguelands guide's way through: keep it
 
 # ---------------------------------------------------------------- Feralas
 
