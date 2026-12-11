@@ -3621,7 +3621,8 @@ describe('horde-1-40 route rework', () => {
 		}
 		const bad = goals('forever/horde/30-40/06-badlands.guide');
 		assert.ok(bad.some(({ goal }) => is('accept', 97663)(goal)) && bad.some(({ goal }) => is('turnin', 97663)(goal)), 'Supplies and Studies (97663) accepted and turned in at Kargath');
-
+	});
+});
 
 describe('horde-40-60 route rework', () => {
 	test('40-50/01: direct Kargath -> Grom\'gol flight for all classes; Venture Co. Mining after Jungle Stalkers pinned to Strip Miners', { skip }, () => {

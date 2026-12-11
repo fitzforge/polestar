@@ -4093,6 +4093,8 @@ describe('alliance-1-40 rework', () => {
 		assert.ok(!bad.some(({ goal }) => goal.t === 'collect' && goal.quest === 1108), '1108 trogg combat deferred to 40-50/02-badlands');
 		assert.ok(!bad.some(({ goal }) => goal.t === 'kill' && goal.quest === 739), '739 Bonesnappers deferred to 40-50/02-badlands');
 		assert.equal(compiled(BADLANDS).next, 'forever/alliance/40-50/01-stranglethorn-vale', '06-badlands chains straight to 40-50/01');
+	});
+});
 
 describe('alliance-40-50 route rework', () => {
 	test('01-stranglethorn-vale: adds 1182/97420/1395/580, runs northern loop before Bloodsail/gorillas, and gates Desolace hand-ins 1457/1467', { skip }, () => {
@@ -4208,6 +4210,8 @@ describe('alliance-40-50 route rework', () => {
 		assert.ok(t4284 < i4285 && i4285 < i4287 && i4287 < t4285 && t4285 < t4287, '4284 -> Northern Pylon -> Eastern Pylon -> turnins');
 		const hold = list.find(({ goal }) => goal.t === 'level');
 		assert.ok(hold && hold.goal.level === 49 && Math.abs((hold.goal.frac || 0) - 0.5) < 0.01, 'final Un\'Goro hold set to 49.5');
+	});
+});
 
 describe('alliance-50-60 route rework', () => {
 	test('01-burning-steppes: south-west Azshara and Blasted Lands come before Dreadmaul Rock, with no Chillwind detour', { skip }, () => {
