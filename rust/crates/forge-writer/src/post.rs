@@ -90,12 +90,12 @@ pub fn no_empty_steps(out: Vec<String>) -> Vec<String> {
 /// with no `only` or `when`, not `optional`): it goes, and a step it leaves with no goal with it (Rev15
 /// R3: v1's Red Leather Bandana collect in Westfall's Moonbrook step after the route handed in 153 at
 /// Sentinel Hill). An accept of the quest again opens it again.
-pub fn work_after_turnin(files: &mut [String]) {
+pub fn work_after_turnin(files: &mut [String], keep: &FxHashSet<(usize, usize)>) {
 	let turnin_re = re!(r"^\s+turnin\s+(\d+)\b");
 	let accept_re = re!(r"^\s+accept\s+(\d+)\b");
 	let work_re = re!(r"^\s+(collect|kill|interact)\s.*\bquest\s+(\d+)\b");
 	let mut done: FxHashSet<u32> = FxHashSet::default();
-	for f in files.iter_mut() {
+	for (file, f) in files.iter_mut().enumerate() {
 		let lines: Vec<String> = f.split('\n').map(str::to_string).collect();
 		let mut out: Vec<String> = Vec::with_capacity(lines.len());
 		let mut gated = false;
@@ -109,7 +109,7 @@ pub fn work_after_turnin(files: &mut [String]) {
 				done.remove(&q);
 			}
 			if let Some(q) = work_re.captures(code).and_then(|m| m[2].parse::<u32>().ok()) {
-				if done.contains(&q) && !re!(r"\boptional\b").is_match(code) {
+				if done.contains(&q) && !keep.contains(&(file, i + 1)) && !re!(r"\boptional\b").is_match(code) {
 					changed = true;
 					continue;
 				}
@@ -3823,7 +3823,7 @@ mod tests {
 		let mut f =
 			vec!["guide g\n\nstep Defias\n  collect 829 quest 153\n\nstep Hill\n  turnin 153\n\nstep Moonbrook\n  collect 829 quest 153\n  kill 590 quest 13\n\nstep Farm\n  collect 829 quest 153\n"
 				.to_string()];
-		work_after_turnin(&mut f);
+		work_after_turnin(&mut f, &FxHashSet::default());
 		assert_eq!(f[0].matches("collect 829").count(), 1, "{}", f[0]);
 		assert!(f[0].contains("kill 590 quest 13") && !f[0].contains("step Farm"), "{}", f[0]);
 	}
