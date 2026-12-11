@@ -3130,7 +3130,7 @@ local applyTarget
 do
 	-- The list folded to one row (the Polestar mark's left-click), per character.
 	local function folded() return QoL.State().targetFolded and true or false end
-	local Drops = QoL.QuestDrops
+	TL.drops = QoL.QuestDrops
 
 	-- Defined with the rows below; the faces repaint a folded row's text.
 	local paintText, paintCounts
@@ -3614,7 +3614,7 @@ do
 		local st = r.psStyle or TL.STYLES.full
 		local face, mark, name, note, count = r.Face, r.Mark, r.Name, r.Note, r.Count
 		local rate, rateTone
-		if Drops and not st.tile and not r.all then rate, rateTone = Drops.Rate(r.info) end
+		if TL.drops and not st.tile and not r.all then rate, rateTone = TL.drops.Rate(r.info) end
 		r.psDropTone = rateTone
 		local drop = r.Drop
 		if rate or drop:IsShown() then
@@ -3716,7 +3716,7 @@ do
 		local p = r.applied and r.info and r.info.progress
 		r.psLaidStyle, r.psLaidLevel, r.psLaidSide, r.psLaidUp = st, r:GetFrameLevel(), r.psSide, r.psUp
 		r.psLaidApplied, r.psLaidCur, r.psLaidMax, r.psLaidNote = r.applied, p and p.cur, p and p.max, note:GetText()
-		r.psLaidDrop = Drops and Drops.revision
+		r.psLaidDrop = TL.drops and TL.drops.revision
 		r.psLaidDropChance = r.info and r.info.chance
 	end
 	TL.layout = layout
@@ -3731,7 +3731,7 @@ do
 		return r.psLaidStyle == (r.psStyle or TL.STYLES.full) and r.psLaidLevel == r:GetFrameLevel()
 			and r.psLaidSide == r.psSide and r.psLaidUp == r.psUp and r.psLaidApplied == r.applied
 			and r.psLaidCur == (p and p.cur) and r.psLaidMax == (p and p.max) and r.psLaidNote == r.Note:GetText()
-			and r.psLaidDrop == (Drops and Drops.revision) and r.psLaidDropChance == (r.info and r.info.chance)
+			and r.psLaidDrop == (TL.drops and TL.drops.revision) and r.psLaidDropChance == (r.info and r.info.chance)
 	end
 
 	paintCounts = function()
@@ -3917,7 +3917,7 @@ do
 		if Buttons.PingLine() then lines[#lines + 1] = { L["Right-click: target and ping for your group."], 1, 1, 1 } end
 		lines[#lines + 1] = { TL.DK.hint("target"), 0.6, 0.6, 0.6 }
 		local W = ns.Widgets
-		local content = Drops and Drops.Tooltip(lines, info, r.all, r.infos)
+		local content = TL.drops and TL.drops.Tooltip(lines, info, r.all, r.infos)
 		if content then
 			-- A chart is part of the measured Polestar tooltip, outside the
 			-- game's shared tooltip and its inserted-frame layout.

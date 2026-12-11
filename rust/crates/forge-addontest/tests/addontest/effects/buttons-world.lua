@@ -43,6 +43,19 @@ local function pair(own)
 end
 return {
 	probes = {
+		-- The Target List gets a readable per-mob rate from the player's recorded quest drops.
+		["qol.targetDropStats"] = {
+			prepare = function()
+				Polestar.CharState().questDrops = { [60] = { [772] = {
+					mobs = { [6] = { hits = 2, samples = 4 } }, history = {}, total = 2, samples = 4,
+				} } }
+			end,
+			probe = function()
+				local out = Polestar.QoL.QuestDrops.Rate({ npc = 6, dropGoal = { quest = 60, item = 772 } })
+				return out or false
+			end,
+			cleanup = function() Polestar.CharState().questDrops = nil end,
+		},
 		-- Docked: the set in a row along the live guide window's bottom, the window keeping its strip (#2242).
 		["qol.buttonDock"] = function()
 			local F = Polestar.UI.GuideFrame.frame
