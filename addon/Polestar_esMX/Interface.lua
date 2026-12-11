@@ -1329,6 +1329,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Administrar"
 L["Adjust weights"] = "Ajustar pesos"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Da a una estadística más o menos peso que Polestar para tu especialización. Restablecer predeterminados devuelve los pesos de Polestar."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Gear/Tooltip.lua
 L["Polestar"] = "Polestar"
@@ -1372,6 +1374,7 @@ L["Demonology"] = "Demonología"
 L["Destruction"] = "Destrucción"
 L["Balance"] = "Equilibrio"
 L["Feral"] = "Combate feral"
+-- L["Feral (Bear)"] = ""
 
 -- Lookup/Guide.lua
 L["Lookup is turned off (Settings > Discovery > Lookup)."] = "El Buscador está desactivado (Configuración > Descubrimiento > Buscador)."
@@ -2264,6 +2267,7 @@ L["Nothing matches."] = "No hay coincidencias."
 L["Type %s to go ahead."] = "Escribe %s para continuar."
 L["Reset to default"] = "Restablecer valor predeterminado"
 L["Reset to default (%s)"] = "Restablecer valor predeterminado (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Ya está seleccionado: cópialo con Ctrl+C (Cmd+C en Mac) y luego presiona Escape."
@@ -3983,6 +3987,7 @@ L["Settings"] = "Configuración"
 L["Polestar is paused: right-click to resume"] = "Polestar está en pausa: clic derecho para reanudar"
 L["Pause"] = "Pausar"
 -- L["Go to…"] = ""
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Cruceta arriba"

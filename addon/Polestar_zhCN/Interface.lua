@@ -1174,6 +1174,7 @@ L["Nothing matches."] = "没有匹配项。"
 L["Type %s to go ahead."] = "输入“%s”以继续。"
 L["Reset to default"] = "恢复默认"
 L["Reset to default (%s)"] = "恢复默认（%s）"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "路径点"
@@ -1731,6 +1732,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "管理"
 L["Adjust weights"] = "调整权重"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "提高或降低 Polestar 为当前专精设定的属性权重。“恢复默认”将还原 Polestar 的默认权重。"
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "地下城与旅行"
@@ -3945,6 +3948,7 @@ L["Demonology"] = "恶魔学识"
 L["Destruction"] = "毁灭"
 L["Balance"] = "平衡"
 L["Feral"] = "野性战斗"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "右键点击：菜单"
@@ -3959,6 +3963,7 @@ L["Settings"] = "设置"
 L["Polestar is paused: right-click to resume"] = "Polestar 已暂停：右键点击以恢复"
 L["Pause"] = "暂停"
 L["Go to…"] = "前往…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "方向键上"

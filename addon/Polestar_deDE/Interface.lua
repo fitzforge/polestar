@@ -1244,6 +1244,7 @@ L["Nothing matches."] = "Keine Treffer."
 L["Type %s to go ahead."] = "Gib „%s“ ein, um fortzufahren."
 L["Reset to default"] = "Auf Standard zurücksetzen"
 L["Reset to default (%s)"] = "Auf Standard zurücksetzen (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Bereits markiert: Kopiere es mit Strg+C (Cmd+C auf dem Mac) und drück dann Esc."
@@ -3251,6 +3252,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Verwalten"
 L["Adjust weights"] = "Gewichtungen anpassen"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Gewichte einen Wert für deine Spezialisierung stärker oder schwächer als Polestar. „Standard wiederherstellen“ stellt die Gewichtungen von Polestar wieder her."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- The smaller files (Complete and the report texts stay English)
 L["Enter"] = "Betritt"
@@ -3671,6 +3674,7 @@ L["Settings"] = "Einstellungen"
 L["Polestar is paused: right-click to resume"] = "Polestar ist pausiert: Rechtsklick zum Fortsetzen"
 L["Pause"] = "Pausieren"
 -- L["Go to…"] = ""
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Steuerkreuz oben"
@@ -6886,6 +6890,9 @@ L["Rare alert sound"] = "Ton des Rare-Alarms"
 -- GroupFinder/UI/Panel.lua
 -- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
 -- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
+
+-- Gear/Weights.lua
+-- L["Feral (Bear)"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
