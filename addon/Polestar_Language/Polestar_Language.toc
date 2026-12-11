@@ -20,7 +20,7 @@
 ## Title-zhTW: Polestar 語言
 ## Notes-zhTW: Polestar 的一部分：保存在設定中選擇的語言，讓 Polestar 載入時就能讀取，使整個 Polestar 都以該語言顯示。
 ## Author: Polestar
-## Version: 0.4.5.1
+## Version: 0.4.5.2
 ## Category: Polestar
 ## Group: Polestar
 ## SavedVariables: PolestarLanguageEarly
