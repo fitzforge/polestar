@@ -3385,6 +3385,19 @@ fn a_later_piece_worked_far_from_its_v1_step_is_named_for_its_own_place() {
 }
 
 #[test]
+fn group_step_keeps_its_rare_starter_collect_required() {
+	let c = Case {
+		files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when group 10", "  collect 100 x1", "  accept 10 optional", ""])],
+		route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 9) }] }),
+		quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+		items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+		..Case::default()
+	};
+	let g = run(&c, None).read("a");
+	assert_eq!(pick(&g, r"^\s+(when|collect|accept)"), vec!["  when group 10", "  collect 100 x1", "  accept 10 optional"], "{g:#?}");
+}
+
+#[test]
 fn quests_after_a_rare_drop_start_are_optional_too() {
 	// PR322: the Nibbled-On Book drops rarely; Book Inventory (after it) is as optional as the book.
 	let c = Case {

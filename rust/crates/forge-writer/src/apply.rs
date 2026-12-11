@@ -7802,7 +7802,16 @@ impl Writer<'_, '_> {
 					own || (depth < 6 && r.pre.iter().flatten().filter_map(|p| p.as_f64()).any(|p| rare_chain(cx, p.abs() as u32, depth + 1, rare_item)))
 				}
 				let rare = if let Some(m) = re!(r"^\s+collect\s+(\d+)\b").captures(code).filter(|_| !re!(r"\bquest\s+\d").is_match(code)) {
-					m[1].parse::<u32>().ok().is_some_and(|id| rare_item(id) && starts(id))
+					let chosen_starter = |id| {
+						self.g.body.iter().rev().flatten().take_while(|l| !l.starts_with("step ")).any(|l| {
+							re!(r"^\s+when\s+group\s+(\d+)\s*$")
+								.captures(split_comment(l).0)
+								.and_then(|m| m[1].parse::<u32>().ok())
+								.and_then(|q| cx.data.quests.get(&q))
+								.is_some_and(|q| q.start_items().contains(&id))
+						})
+					};
+					m[1].parse::<u32>().ok().is_some_and(|id| rare_item(id) && starts(id) && !chosen_starter(id))
 				} else if re!(r"^\s+accept\s+\d").is_match(code) {
 					quest_of(code).is_some_and(|q| rare_chain(cx, q, 0, &rare_item))
 				} else {
