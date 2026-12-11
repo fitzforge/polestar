@@ -1404,3 +1404,15 @@ test('Bloodpetal Sprouts says what the sprouts are for and that Muigin takes the
 	assert.match(step.fact, /follow-up to Haze of Evil/);
 	assert.match(step.fact, /never shows in your log/);
 });
+
+// badwater37's report: the merged object data only carried 3 Oily Blackmouth School (180582) and Floating Debris
+// (180655) spawns on The Barrens coast (around 63.0,52.8), missing all 18 Ratchet & Merchant Coast spawns.
+test('Oily Blackmouth School (180582) and Floating Debris (180655) carry all 21 Ratchet and Barrens coast spawns (badwater37)', () => {
+	for (const id of [180582, 180655]) {
+		const sp = corrections.objects[id]?.addSpawns?.['1413'];
+		assert.ok(sp && sp.f === 'e', `object ${id} Barrens addSpawns`);
+		assert.equal(sp.pts.length, 21, `object ${id} has all 21 Ratchet and Merchant Coast spawns`);
+		assert.ok(sp.pts.some(([x, y]) => x >= 62.5 && x <= 65 && y >= 36 && y <= 40), `object ${id} covers Ratchet coast`);
+		assert.ok(sp.pts.some(([x, y]) => x >= 63 && x <= 65.5 && y >= 45 && y <= 51), `object ${id} covers Merchant Coast`);
+	}
+});

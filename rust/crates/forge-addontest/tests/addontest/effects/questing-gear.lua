@@ -100,6 +100,7 @@ return {
 		-- The better helm's tooltip: how much better than the worn one.
 		["gear.tooltip"] = function() return tip("item:9002") end,
 		["gear.spec.WARRIOR"] = { value = "protection", probe = function() return tip("item:9002") end },
+		["gear.mode.WARRIOR"] = { value = "questing", probe = function() return tip("item:9002") end },
 		-- Forever Leveling BiS installed (a stub of its API, version 2): its gain and "Scored by" on the better helm.
 		["gear.useFlbis"] = {
 			prepare = function()

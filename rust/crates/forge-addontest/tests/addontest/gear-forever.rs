@@ -38,12 +38,12 @@ fn an_item_s_ratings_count_at_the_client_s_points_per_1_percent_and_plain_hit_an
 }
 
 #[test]
-fn every_spec_weighs_haste_melee_specs_expertise_and_armor_penetration_casters_neither() {
+fn stat_keys_keep_haste_expertise_and_armor_penetration_while_built_in_weights_leave_them_out() {
 	let out = run(r#"
 		local out = {}
 		for class, specs in pairs(G.WEIGHTS) do
 			for key, w in pairs(specs) do
-				out[class .. "." .. key] = { haste = w.haste or 0, expertise = w.expertise or 0, armorPen = w.armorPen or 0, crit = w.crit or 0 }
+				out[class .. "." .. key] = { haste = w.haste or 0, expertise = w.expertise or 0, armorPen = w.armorPen or 0 }
 			end
 		end
 		local stat = {}
@@ -51,37 +51,20 @@ fn every_spec_weighs_haste_melee_specs_expertise_and_armor_penetration_casters_n
 		emit({ specs = out, keys = { stat.haste or false, stat.expertise or false, stat.armorPen or false } })
 	"#);
 	let specs = out[0]["specs"].as_object().unwrap();
-	assert_eq!(specs.len(), 27);
+	assert_eq!(specs.len(), 28);
 	assert_eq!(out[0]["keys"], json!([true, true, true]));
-	let melee = [
-		"WARRIOR.arms",
-		"WARRIOR.fury",
-		"WARRIOR.protection",
-		"PALADIN.protection",
-		"PALADIN.retribution",
-		"ROGUE.assassination",
-		"ROGUE.combat",
-		"ROGUE.subtlety",
-		"SHAMAN.enhancement",
-		"DRUID.feral",
-	];
 	for (name, w) in specs {
-		assert!(w["haste"].as_f64().unwrap() > 0.0, "{name} weighs haste");
-		let is_melee = melee.contains(&name.as_str());
-		let hunter = name.starts_with("HUNTER.");
-		assert_eq!(w["expertise"].as_f64().unwrap() > 0.0, is_melee || hunter, "{name}: expertise");
-		assert_eq!(w["armorPen"].as_f64().unwrap() > 0.0, is_melee || hunter, "{name}: armor penetration");
-		if is_melee && name != "WARRIOR.protection" && name != "PALADIN.protection" {
-			assert!(w["haste"].as_f64().unwrap() < w["crit"].as_f64().unwrap(), "{name}: specials are not hasted, so haste is worth less than crit");
-		}
+		assert_eq!(w["haste"], 0, "{name} should not inject haste");
+		assert_eq!(w["expertise"], 0, "{name} should not inject expertise");
+		assert_eq!(w["armorPen"], 0, "{name} should not inject armorPen");
 	}
 }
 
 #[test]
-fn a_level_band_keeps_its_own_numbers_and_works_out_forever_s_ratings_from_its_crit_and_hit() {
+fn a_level_band_keeps_its_own_numbers_without_injecting_haste_expertise_or_armor_penetration() {
 	// The formula weights' every rule, for every spec and level: gear_weights::every_spec_s_weights_are_its_band_*.
 	let out = run(r#"
-		local FORMULA = { health = true, mana = true, haste = true, expertise = true, armorPen = true }
+		local FORMULA = { health = true, mana = true }
 		local diff, banded = {}, 0
 		for class, specs in pairs(G.WEIGHTS) do
 			for key, w in pairs(specs) do
@@ -99,22 +82,18 @@ fn a_level_band_keeps_its_own_numbers_and_works_out_forever_s_ratings_from_its_c
 					end
 					for k, v in pairs(own) do if not FORMULA[k] and got[k] ~= v then bad(k) end end
 					for _, k in ipairs({ "haste", "expertise", "armorPen" }) do
-						if (own[k] or w[k]) and not got[k] then bad(k) end
+						if got[k] ~= nil then bad("injected:" .. k) end
 					end
 				end
 			end
 		end
 		local arms = G.WeightsFor("WARRIOR", "arms", 60)
 		emit({ n = #diff, first = diff[1] or false, banded = banded,
-			arms = { haste = arms.haste, crit = arms.crit, expertise = arms.expertise, hit = arms.hit, armorPen = arms.armorPen, share = G.ArmorShare(60) } })
+			arms = { haste = arms.haste or false, expertise = arms.expertise or false, armorPen = arms.armorPen or false } })
 	"#);
 	assert_eq!(out[0]["n"], 0, "first difference: {}", out[0]["first"]);
-	assert_eq!(out[0]["banded"], 27, "every spec has bands");
-	let a = &out[0]["arms"];
-	let f = |k: &str| a[k].as_f64().unwrap();
-	assert!((f("haste") - f("crit") * 6.0 / 10.0).abs() < 1e-9, "Arms at 60: haste at Weights.lua's 6 per 10 crit: {a}");
-	assert!((f("expertise") - f("hit") * 8.1 / 9.0).abs() < 1e-9, "expertise at 8.1 per 9 hit: {a}");
-	assert!((f("armorPen") - f("crit") * f("share")).abs() < 1e-9, "armor penetration: crit times a level 60 mob's armor share: {a}");
+	assert_eq!(out[0]["banded"], 28, "every spec has bands");
+	assert_eq!(out[0]["arms"], json!({ "haste": false, "expertise": false, "armorPen": false }));
 }
 
 #[test]

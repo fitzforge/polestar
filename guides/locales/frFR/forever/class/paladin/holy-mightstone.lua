@@ -35,6 +35,7 @@ return {
 	-- {zone:1422} Western Plaguelands · {item:12840} Minion's Scourgestone · {area:197} Sorrow Hill · {area:3197} Chillwind Camp · {area:196} Uther's Tomb · {spell:120} Cone of Cold · {spell:1449} Arcane Explosion
 	-- plural, as words: Flesh Golems = {npc:1805} Flesh Golem · Skeletal Guardians = {npc:10390} Skeletal Guardian · Dark Summoners = {npc:8551} Dark Summoner
 	["Kill the Scourge of the {zone:1422} with the Commission on: skeletons, ghouls and cultists (level 50-58) drop a {item:12840} about two kills in five. {area:197}, just east of {area:3197} around {area:196}, is the closest farm. Avoid the Flesh Golems that patrol the fields; Skeletal Guardians cast {spell:120} and {spell:1449} up close, Dark Summoners run for help at low health."] = "Tuez le Fléau des {zone:1422} avec la Commission sur vous : squelettes, goules et cultistes (niveau 50-58) laissent tomber une {item:12840} environ deux fois sur cinq. La {area:197}, juste à l'est du {area:3197} autour du {area:196}, est le terrain de chasse le plus proche. Évitez les Golems de chair qui patrouillent dans les champs ; les Gardiens squelettiques lancent {spell:120} et {spell:1449} au corps à corps, les Invocateurs des ténèbres fuient chercher de l'aide quand leur vie est basse.",
+	["Scourgestones drop only while you wear it"] = "",
 	-- {item:12840} Minion's Scourgestone
 	["{item:12840} x20"] = "{item:12840} x20",
 

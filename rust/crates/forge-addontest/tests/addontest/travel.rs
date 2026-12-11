@@ -1865,3 +1865,82 @@ fn into_shendralas_the_walks_go_in_from_desolace_and_out_to_mulgore_by_the_drop_
 	}
 	assert_eq!(out["out"]["dropped"], true, "out to Mulgore by the drop: {out}");
 }
+
+// Felwood (Alliance 50-52, Astranaar/Auberdine/Moonglade known, Talonbranch Glade not yet known):
+// (1) Walking within Felwood from the south to Talonbranch Glade must not be priced through Mount Hyjal by the
+// straight chord's zone danger (Danger.Along), which sent the route south to Astranaar, on a flight to Moonglade, and
+// back through Timbermaw Hold.
+// (2) When the player stands on an off-mesh spot (walkCost false -> Travel.NO_WALK x3), a flight route slower than the
+// direct walk must not beat walking directly (including flying away from an unlearned flight master beside the target).
+#[test]
+fn felwood_to_talonbranch_glade_without_its_flight_path_walks_instead_of_flying_via_astranaar_and_moonglade() {
+	let out = run_real(
+		r#"
+		local N = Polestar.Nav
+		local known = { [26] = true, [27] = true, [28] = true, [49] = true } -- Auberdine, Rut'theran, Astranaar, Moonglade (not Talonbranch 65)
+		local target = { c = 1, map = 1448, wx = 6194.5, wy = -1920.5, label = "Golhine the Hooded" }
+		local function desc(legs)
+			local out, tot = {}, 0
+			for _, leg in ipairs(legs or {}) do
+				tot = tot + (leg.seconds or 0)
+				out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id .. ">" .. leg.to.id or "")
+			end
+			return table.concat(out, ","), tot
+		end
+		-- Concave zone danger: straight chords between south Felwood and north Felwood clip Mount Hyjal (~2.3x),
+		-- while Ashenvale and Moonglade legs are safe (1x).
+		local wd = function(_, x1, y1, x2, y2)
+			local mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+			if mx >= 4000 and mx <= 6200 and my >= -2500 and my <= -1200 then return 2.3 end
+			return 1
+		end
+		local southDanger, southDangerS = desc(N.PlanRoute({
+			c = 1, map = 1448, wx = 3606.7, wy = -1520.8, target = target,
+			faction = 1, level = 52, known = known, speed = 7, walkDanger = wd,
+		}))
+		-- Off-mesh start cell (walkCost returns false for player, measured walk from Timbermaw crossing):
+		-- even with no zone danger on the direct walk, NO_WALK x3 must not pick a slower flight loop.
+		local xr = N.GetTaxiNode(25) -- Crossroads, The Barrens (unknown to player; Ratchet 80 known)
+		local xrRoute, xrS = desc(N.PlanRoute({
+			c = 1, map = 1413, wx = xr.wx + 1200, wy = xr.wy,
+			target = { c = 1, map = 1413, wx = xr.wx + 20, wy = xr.wy + 20, label = "Crossroads quest" },
+			faction = 2, level = 12, known = { [80] = true }, speed = 7,
+			walkCost = function(_, x, y, start)
+				if start then return false, nil, true end
+				local d = math.sqrt((x - (xr.wx + 20)) ^ 2 + (y - (xr.wy + 20)) ^ 2)
+				if d <= 2500 then return d * 1.25, d * 1.25, true end
+			end,
+		}))
+		-- Off-mesh south Felwood cell with real Timbermaw crossing measure.
+		local wc = function(_, x, y, start)
+			if start then return false, nil, true end
+			if math.abs(x - 7091.2) < 5 then return 1436.8, 1092.2, true end
+		end
+		local southNoWalk, southNoWalkS = desc(N.PlanRoute({
+			c = 1, map = 1448, wx = 3683.3, wy = -1520.8, target = target,
+			faction = 1, level = 52, known = known, speed = 7, walkDanger = wd, walkCost = wc,
+		}))
+		-- A flight that IS faster than the direct walk still wins when walkCost(start) == false (#3482).
+		local ast = N.GetTaxiNode(28)
+		local aub = N.GetTaxiNode(26)
+		local fastFly, fastFlyS = desc(N.PlanRoute({
+			c = 1, map = 1439, wx = aub.wx, wy = aub.wy,
+			target = { c = 1, map = 1440, wx = ast.wx + 20, wy = ast.wy + 20, label = "Astranaar quest" },
+			faction = 1, level = 22, known = { [26] = true, [28] = true }, speed = 7,
+			walkCost = function(_, x, y, start)
+				if start then return false, nil, true end
+				if math.abs(x - ast.wx) < 5 and math.abs(y - ast.wy) < 5 then return 30, 30, true end
+			end,
+		}))
+		emit({
+			southDanger = southDanger, southDangerS = southDangerS,
+			southNoWalk = southNoWalk, southNoWalkS = southNoWalkS,
+			xrRoute = xrRoute, xrS = xrS,
+			fastFly = fastFly, fastFlyS = fastFlyS,
+		})"#,
+	);
+	assert_eq!(out["southDanger"], "walk", "same-zone Felwood walk must not be priced over Mount Hyjal: {out}");
+	assert_eq!(out["southNoWalk"], "walk", "off-mesh south Felwood cell must not take Astranaar->Moonglade loop: {out}");
+	assert_eq!(out["xrRoute"], "walk", "must not walk to unlearned Crossroads FP, fly to Ratchet, and walk back: {out}");
+	assert!(out["fastFly"].as_str().unwrap_or("").contains("fly>26>28"), "a flight faster than walking still flies: {out}");
+}

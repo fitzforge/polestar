@@ -180,11 +180,11 @@ ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 	end
 end)
 ns.OnLogin(function()
-	ns.After(START, function() if ns.Get("behavior.warnClosing") then want() end end)
+	ns.After(START, function() if not (ns.LiteMode and ns.LiteMode()) and ns.Get("behavior.warnClosing") then want() end end)
 end)
 -- The setting turned on (or every setting at once: a profile switch, Reset all).
 ns.On("SETTING_CHANGED", function(path)
-	if (path == "behavior.warnClosing" or path == "" or path == "behavior") and ns.Get("behavior.warnClosing") then want() end
+	if (path == "behavior.warnClosing" or path == "" or path == "behavior" or path == "ui.mode") and not (ns.LiteMode and ns.LiteMode()) and ns.Get("behavior.warnClosing") then want() end
 end)
 
 local function taken(C, q)
@@ -342,6 +342,7 @@ local function named(c, here, level)
 end
 
 ns.RegisterEvent("QUEST_DETAIL", function()
+	if ns.LiteMode and ns.LiteMode() then return end
 	if not choosing() then return end
 	local q, shown, npc = offered()
 	local list, title = Closes.Missed(q, shown, npc)

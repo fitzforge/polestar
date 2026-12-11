@@ -207,8 +207,9 @@ step Chillwind Camp
 
 step Argent Officer Pureheart
   when !turnedin 5503
-  tip No Argent Dawn Commission yet? Pureheart gives you one here: the scourgestone quests need it.
+  tip No Argent Dawn Commission yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn.
   turnin 5401 direct
+  equip 12846
 
 step The Andorhal watchtowers
   tip Use the Beacon Torch at the foot of each of the four watchtowers around the edge of Andorhal, north of the camp, on the way to Felstone Field.
@@ -241,6 +242,7 @@ step Sorrow Hill: kill these as you meet them
   tip Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the Argent Dawn Commission (equip it as a trinket first).
   tip Careful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.
   tip Careful: The Eye of Naxxramas (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts.
+  equip 12846 -- Scourgestones drop only while you wear it
   collect 12840 x20 -- Minion's Scourgestone
 
 step Marlene Redpath
@@ -289,6 +291,7 @@ step Mulgris Deepriver
 
 step The Writhing Haunt: kill these as you meet them
   zone Western Plaguelands
+  equip 12846 -- Scourgestones drop only while you wear it
   collect 12841 x10 -- Invader's Scourgestone: wear the Argent Dawn Commission while you kill
   kill 1817 quest 4984.1              -- Diseased Wolf
 
