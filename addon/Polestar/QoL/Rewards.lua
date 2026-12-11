@@ -511,7 +511,12 @@ local function hook()
 	hooked = true
 end
 hook()
-ns.OnLogin(hook)
+ns.OnLogin(function()
+	if not (ns.LiteMode and ns.LiteMode()) then hook() end
+end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and ns.IsLoggedIn() then hook() end
+end)
 
 local function shown() return rewardsFrame() ~= nil end
 

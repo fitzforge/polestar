@@ -64,7 +64,7 @@ end
 
 -- Off while Polestar is hidden: the frame hides, which stops the tick.
 function Maps.RefreshMinimapCoords()
-	if ns.Get("maps.minimapCoords") and not ns.Hidden() then
+	if not (ns.LiteMode and ns.LiteMode()) and ns.Get("maps.minimapCoords") and not ns.Hidden() then
 		if not build() then return end
 		frame:Show()
 		update(true)

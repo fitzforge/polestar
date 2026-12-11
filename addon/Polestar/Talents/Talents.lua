@@ -51,7 +51,10 @@ ns.RegisterDefaults("talents", {
 	reminder = true, -- a chat line when a point is waiting
 })
 
-function T.Get(key) return ns.Get("talents." .. key) end
+function T.Get(key)
+	if key == "enabled" and ns.LiteMode and ns.LiteMode() then return false end
+	return ns.Get("talents." .. key)
+end
 
 ---------------------------------------------------------------------------
 -- Plans

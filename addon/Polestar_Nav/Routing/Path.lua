@@ -3709,6 +3709,27 @@ Path.manyCap = 1000000
 Path.manyCeiling = true
 Path.manyShare = 2
 Path.manyShareMin = 60000
+Safe.deadEnds, Safe.deadOrder, Safe.deadMax = {}, {}, 256
+function Safe.deadKey(job, target)
+	local from = job.from
+	return table.concat({
+		job.map, job.reverse and 1 or 0, job.profile or "", job.waterWalking and 1 or 0,
+		from.x, from.y, from.z or "", from.reach or "",
+		target.x, target.y, target.z or "",
+	}, ":")
+end
+function Safe.rememberDead(job, target)
+	if target.bound or target.floors or target.reach or job.from.floors then return end
+	local key = Safe.deadKey(job, target)
+	if not Safe.deadEnds[key] then
+		local order = Safe.deadOrder
+		order[#order + 1] = key
+		if #order > Safe.deadMax then
+			Safe.deadEnds[table.remove(order, 1)] = nil
+		end
+	end
+	Safe.deadEnds[key] = job.policy or true
+end
 function Safe.many(job)
 	local why = Safe.setup(job)
 	local from = job.from
@@ -3760,7 +3781,7 @@ function Safe.many(job)
 	-- The places a share stopped (job.stopAt), waiting for their next turn (by target index).
 	local waiting, later = {}, nil
 	-- The places a source without a height failed to reach while no place was priced (by target index).
-	local deferred = {}
+	local deferred, provedDead = {}, {}
 	local multi = #job.targets > 1
 	-- An earlier target at the same point, already answered (or left at a floor, or waiting): its index.
 	local function twin(n, target)
@@ -3785,6 +3806,10 @@ function Safe.many(job)
 		elseif same then
 			job.costs[i], job.yards[i] = job.costs[same], job.yards[same]
 			if floors and floors[same] then floors[i] = floors[same] end
+			job.revision = job.revision + 1
+		elseif open(i) and not target.bound and not target.floors and not target.reach and not from.floors
+			and Safe.deadEnds[Safe.deadKey(job, target)] == (job.policy or true) then
+			job.costs[i], job.yards[i] = false, false
 			job.revision = job.revision + 1
 		elseif open(i) and beyond(target) then
 			job.pruned = true
@@ -3816,7 +3841,10 @@ function Safe.many(job)
 			else
 				if child.walkChecked then job.walkChecked = true end
 				job.costs[i], job.yards[i] = cost or false, cost and child.yards or false
-				if not cost then job.blockedReason = child.blockedReason or job.blockedReason end
+				if not cost then
+					job.blockedReason = child.blockedReason or job.blockedReason
+					if any then Safe.rememberDead(job, target) else provedDead[i] = true end
+				end
 				if target.bound and cost then bound, boundYards = cost, child.yards or cost end
 				job.revision = job.revision + 1
 			end
@@ -3824,9 +3852,16 @@ function Safe.many(job)
 		if job.costs[i] and not any then
 			any, job.valid = true, true
 			if next(deferred) then
-				for j in pairs(deferred) do job.costs[j], job.yards[j] = false, false end
+				for j in pairs(deferred) do
+					job.costs[j], job.yards[j] = false, false
+					Safe.rememberDead(job, job.targets[j])
+				end
 				deferred = {}
 				job.revision = job.revision + 1
+			end
+			if next(provedDead) then
+				for j in pairs(provedDead) do Safe.rememberDead(job, job.targets[j]) end
+				provedDead = {}
 			end
 		end
 		tick()
@@ -4022,4 +4057,5 @@ ns.PathSearch = {
 		end
 	end,
 	Release = Release,
+	ClearDeadEnds = function() Safe.deadEnds, Safe.deadOrder = {}, {} end,
 }

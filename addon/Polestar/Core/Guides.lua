@@ -1168,9 +1168,11 @@ Own.DEFERRED = { __index = function(def, k) if k == "steps" then return Guides.S
 function Guides.Release(id)
 	local def = guides[id]
 	if not (def and Own.live[id] and type(rawget(def, "stepsSrc")) == "string") then return false end
+	local oldSteps = rawget(def, "steps")
 	ns.GuideTexts.DropSteps(def)
 	rawset(def, "steps", nil)
 	Own.live[id] = nil
+	if oldSteps and ns.Fire then ns.Fire("GUIDE_RELEASED", def, oldSteps) end
 	return true
 end
 
@@ -1929,10 +1931,17 @@ function Guides.ReplaceSteps(id, steps)
 end
 
 function Guides.List()
-	local out = {}
+	local out, vis = {}, {}
 	for i = 1, #order do
-		local g = guides[order[i]]
-		if visible(g) then out[#out + 1] = headers[order[i]] end
+		local id = order[i]
+		local g = guides[id]
+		local p = g.pack
+		local ok = vis[p]
+		if ok == nil then
+			ok = visible(g)
+			vis[p] = ok
+		end
+		if ok then out[#out + 1] = headers[id] end
 	end
 	return out
 end

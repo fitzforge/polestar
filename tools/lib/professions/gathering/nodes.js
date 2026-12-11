@@ -516,10 +516,18 @@ function merge(maps, { fn = [], recorded = [] }, project, frames) {
 	return stats;
 }
 
-// The import's points of `kinds` (nodeKinds) as merge() points.
+// The import's points of `kinds` (nodeKinds) as merge() points. Fishing pools (line 356) come from the world
+// database alone: the third-party pool table mixes coastal and freshwater pool types at the same coordinates
+// (Sagefish Schools off the Barrens, Westfall and Darkshore coasts; Oily Blackmouth Schools in Loch Modan and
+// Silverpine's Lordamere Lake; Firefin and Oily Blackmouth in Stonetalon's Mirkfallon Lake).
 function importPoints(imported, kinds) {
 	const out = [];
-	for (const [map, z] of Object.entries(imported.maps)) for (const [name, pts] of Object.entries(z)) if (kinds.has(name)) for (const [x, y] of pts) out.push({ map, name, x, y });
+	for (const [map, z] of Object.entries(imported.maps)) {
+		for (const [name, pts] of Object.entries(z)) {
+			const k = kinds.get(name);
+			if (k && k.line !== 356) for (const [x, y] of pts) out.push({ map, name, x, y });
+		}
+	}
 	return out;
 }
 

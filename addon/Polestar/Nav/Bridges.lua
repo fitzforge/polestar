@@ -518,6 +518,12 @@ function Bridges:OnTarget(target)
 end
 
 function Bridges:Refresh()
+	local own = ns.Get("nav.blizzardWaypoint")
+	local trail = not own and ns.Get("nav.worldTrail") and ns.Get("nav.worldTrailWaypoint")
+	local wantsArrow = ns.Get("nav.useTomTomArrow") and ns.Get("nav.tomtom") and tomtom()
+	if not (wantsArrow or own or trail or tomtomGuides or blizzardSet or wuiSet or questSet or trailQuest ~= nil or pinWritten) then
+		return
+	end
 	sync(Nav.GetTarget(), true)
 end
 
