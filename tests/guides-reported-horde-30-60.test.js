@@ -1377,10 +1377,10 @@ test('forever/horde/40-50: final review: riding at 40 and class trips where the 
 		assert.ok(at(fer, what, pred) < gadgetzan, `${what} before Gadgetzan`);
 	}
 	assert.deepEqual(fer.slice(gadgetzan).filter(({ goal }) => goal.t === 'fly' && /Thunder Bluff|Ratchet/.test(goal.location || goal.text || '')).map(({ step }) => step.title), [], 'no flight back from Gadgetzan to Thunder Bluff or Ratchet');
-	// Horde 40-60 route rework: 02 flies Stonard -> Grom'gol -> zeppelin Orgrimmar (no Undercity hop for 232);
-	// Undead riding stays gated on `!skill Riding 1` before Gadgetzan.
+	// Horde 40-60 route rework: 02 flies Stonard -> Grom'gol -> zeppelin Undercity (~6m faster than the 4-hop flight)
+	// and takes Undead riding on that Undercity stop before the Orgrimmar zeppelin.
 	const ride = at(fer, 'Undead riding', (g) => g.t === 'train' && g.npc === 4773);
-	assert.ok(ride < gadgetzan, 'Undead ride before Gadgetzan');
+	assert.ok(at(fer, 'accept 232', is('accept', 232)) < ride && ride < at(fer, 'Zeppelin to Orgrimmar', (g) => g.t === 'goto' && /Orgrimmar/.test(g.text || '')) && ride < gadgetzan, 'Undead ride from the Undercity stop');
 });
 
 
@@ -2052,11 +2052,18 @@ test('Horde 40-60: listen and question objectives say Talk to, never Kill', { sk
 });
 
 
-// Final route review, Horde 50-60 (0.3.6): Gaeriyan (3912) is seen only by drinking the Videre Elixir, which the step
-// keeps right before turnin 3912 (gated on carrying 3909 now that 03-winterspring cuts the Camp Mojache hop).
+// Final route review, Horde 50-60 (0.3.6): Gregan Brewspewer makes the Videre Elixir (3909) only from an Evoroot,
+// through his own quest (4041), and the root is a quest item north of his camp; the guide sent the player to Gregan
+// with nothing to give him. And Gaeriyan (3912) is seen only by drinking the elixir, which the step never said.
 test('Horde Winterspring guide: the Videre Elixir comes from the Evoroot, and Gaeriyan from drinking it', { skip }, () => {
 	const ws = goals('forever/horde/50-60/03-winterspring.guide');
-	assert.ok(!ws.some(({ goal }) => is('turnin', 4041)(goal)), '03-winterspring cuts the Camp Mojache / Gregan detour');
+	const root = at(ws, 'collect 11242', (g) => g.t === 'collect' && g.item === 11242);
+	const tin = at(ws, 'turnin 4041', is('turnin', 4041));
+	assert.ok(root < tin, 'the Evoroot, then Gregan for the elixir (handed in on the spot, #1699)');
+	const got = at(ws, 'collect 11243', (g) => g.t === 'collect' && g.item === 11243 && g.quest === 3909);
+	assert.equal(ws[got].s, ws[tin].s, 'the elixir is Gregan\'s reward on the same step');
+	const g = ws[root].goal;
+	assert.ok(g.map === 1444 && Math.abs(g.x - 44.5) < 1 && Math.abs(g.y - 10.2) < 1, `the Evoroot in northern Feralas (${g.x},${g.y})`);
 	const epl = goals('forever/horde/50-60/06-silithus.guide'); // Gadgetzan opens 50-60/06 after Mount Hyjal since 2026-11-20
 	const drink = at(epl, 'use 11243', (g) => g.t === 'use' && g.item === 11243);
 	const meet = at(epl, 'turnin 3912', is('turnin', 3912));
@@ -2378,13 +2385,15 @@ test('Horde Desolace 34: Rackmore\'s Treasure on one walk north along the coast,
 });
 
 
-// Hand-in order sweep (0.3.6, Horde 40-60): after cutting the Stonard -> Undercity hop on 40-50/02, Keeper Bel'dugur's
-// Yagyin's Digest (728) turns in conditionally on 50-60/01's Undercity stop.
+// Hand-in order sweep (0.3.6, Horde 40-60): talk goals are taken in written order. On 40-50/02's Undercity stop
+// (reached via Stonard -> Grom'gol -> zeppelin Undercity), Zinge's errand runs Zinge -> Alessandro Luca -> Zinge,
+// and Keeper Bel'dugur (728) stands between Luca and Zinge.
 test('Horde Undercity 45: Yagyin\'s Digest to Bel\'dugur between Luca and Zinge', { skip }, () => {
-	const fer = goals('forever/horde/40-50/02-feralas.guide');
-	assert.ok(!fer.some(({ goal }) => is('accept', 232)(goal)), '02-feralas cuts the Stonard -> Undercity hop');
-	const ung = goals('forever/horde/50-60/01-un-goro-crater.guide');
-	assert.ok(ung.some(({ goal }) => is('turnin', 728)(goal)), '50-60/01 hands in 728 on the Undercity stop');
+	const list = goals('forever/horde/40-50/02-feralas.guide');
+	const luca = at(list, 'turnin 232', is('turnin', 232));
+	const bel = at(list, 'turnin 728', is('turnin', 728));
+	const zinge = at(list, 'turnin 238', is('turnin', 238));
+	assert.ok(luca < bel && bel < zinge && list[bel].s === list[luca].s && list[zinge].s === list[luca].s, 'Luca, Bel\'dugur, Zinge on one stop');
 });
 
 
@@ -3558,9 +3567,11 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(Math.abs(stv[mining].goal.x - 41.7) < 0.5 && Math.abs(stv[mining].goal.y - 43.9) < 0.5, 'pinned to Crystalvein Mine camp');
 	});
 
-	test('40-50/02: Stonard -> Grom\'gol -> Orgrimmar; Marsh Oracles on Misty Reed Strand; Steamwheedle turn-ins before Waterspring Field', { skip }, () => {
+	test('40-50/02: Stonard -> Grom\'gol -> zeppelin Undercity; Marsh Oracles on Misty Reed Strand; Steamwheedle turn-ins before Waterspring Field', { skip }, () => {
 		const fer = goals('forever/horde/40-50/02-feralas.guide');
-		assert.ok(!fer.some(({ goal }) => goal.t === 'fly' && goal.location === 'Undercity'), 'no Stonard -> Undercity flight');
+		assert.ok(!fer.some(({ goal }) => goal.t === 'fly' && goal.location === 'Undercity'), 'no 4-hop Stonard -> Undercity flight');
+		assert.ok(fer.some(({ goal }) => goal.t === 'goto' && /Zeppelin to Undercity/.test(goal.text || '')), 'reaches Undercity via Grom\'gol zeppelin');
+		assert.ok(fer.some(({ goal }) => is('accept', 232)(goal)) && fer.some(({ goal }) => is('accept', 2995)(goal)), 'keeps Zinge (232) and Lines of Communication (2995)');
 		const oracle = at(fer, 'Marsh Oracle (1428.3)', (g) => g.t === 'kill' && g.quest === 1428 && g.oi === 3);
 		assert.ok(fer[oracle].goal.x > 90 && fer[oracle].goal.map === 1435, 'Marsh Oracles pinned to Misty Reed Strand');
 		assert.ok(fer.some(({ goal }) => is('accept', 97530)(goal)), 'Dunemaul Dues (97530) taken in Steamwheedle Port');
@@ -3595,10 +3606,11 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(Math.abs(hin[boar].goal.x - 58.3) < 0.5 && Math.abs(hin[boar].goal.y - 27.3) < 0.5, 'Blasted Lands boars pinned to Ashmane Boar north fields');
 
 		const az = goals('forever/horde/40-50/06-azshara.guide');
-		assert.ok(!az.some(({ goal }) => is('accept', 5535)(goal) || is('accept', 4120)(goal)), '40-50/06 drops Azshara stub (5535) and Camp Mojache 4120');
+		assert.ok(!az.some(({ goal }) => is('accept', 5535)(goal)), '40-50/06 drops Azshara stub (5535)');
+		assert.ok(az.some(({ goal }) => is('accept', 4120)(goal)), '40-50/06 keeps The Strength of Corruption (4120)');
 	});
 
-	test('50-60/01, 02, 03, 04: Un\'Goro pins, unified Azshara, no Valormok/Mojache/Ratchet bounces', { skip }, () => {
+	test('50-60/01, 02, 03, 04: Un\'Goro pins, unified Azshara, Ratchet -> Camp Mojache -> Gregan -> TB -> hearth Orgrimmar', { skip }, () => {
 		const ung = goals('forever/horde/50-60/01-un-goro-crater.guide');
 		const sticky = at(ung, 'Super Sticky (4504)', (g) => g.t === 'collect' && g.quest === 4504);
 		const crystals = at(ung, 'turnin 4284', is('turnin', 4284));
@@ -3611,16 +3623,22 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(!fw.some(({ goal }) => is('turnin', 5058)(goal)), 'Dalson\'s Tears farmhouse (5058-5060) moved out of 02-felwood');
 		for (const q of [5535, 5536, 91488, 91608]) assert.ok(fw.some(({ goal }) => is('turnin', q)(goal)), `02-felwood completes ${q} in one Azshara visit`);
 		assert.ok(!fw.some(({ goal }) => is('accept', 3563)(goal)), 'no Valormok bounce for 3563');
+		assert.ok(fw.some(({ goal }) => goal.t === 'sethome' && /Orgrimmar/.test(goal.location || '')), 'binds Orgrimmar before Felwood for 04 hearth');
 
 		const ws = goals('forever/horde/50-60/03-winterspring.guide');
-		assert.ok(!ws.some(({ goal }) => goal.t === 'fly' && goal.location === 'Camp Mojache'), 'no Bloodvenom -> Camp Mojache detour');
+		const ratchet = at(ws, 'fly Ratchet', (g) => g.t === 'fly' && g.location === 'Ratchet');
+		const mojache = at(ws, 'fly Camp Mojache', (g) => g.t === 'fly' && g.location === 'Camp Mojache');
+		const tb = at(ws, 'fly Thunder Bluff', (g) => g.t === 'fly' && g.location === 'Thunder Bluff');
+		assert.ok(ratchet < mojache && mojache < tb, 'Bloodvenom -> Ratchet -> Camp Mojache -> Gregan -> Shadowprey -> Thunder Bluff');
+		assert.ok(ws.some(({ goal }) => is('turnin', 4120)(goal)) && ws.some(({ goal }) => is('turnin', 4041)(goal)), 'keeps 4120 and 4041 (Videre Elixir -> Linken chain)');
 		const yeti = at(ws, 'Yetis (3783)', (g) => g.t === 'collect' && g.quest === 3783);
 		const chim = at(ws, 'Chimaeras (4809)', (g) => g.t === 'collect' && g.quest === 4809);
 		assert.ok(Math.abs(ws[yeti].goal.x - 33.8) < 0.5 && Math.abs(ws[yeti].goal.y - 44.0) < 0.5, 'Yetis pinned to Rogue Ice Thistle west of Lake Kel\'Theril');
 		assert.ok(Math.abs(ws[chim].goal.x - 33.8) < 0.5 && Math.abs(ws[chim].goal.y - 44.6) < 0.5, 'Chimaeras pinned to Fledgling Chillwind west of Lake Kel\'Theril');
 
 		const a4 = goals('forever/horde/50-60/04-azshara.guide');
-		assert.ok(!a4.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), '04-azshara flies TB -> Orgrimmar directly without Ratchet bounce');
+		assert.ok(!a4.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), '04-azshara has no TB -> Ratchet bounce');
+		assert.ok(a4.some(({ goal }) => goal.t === 'hearth' && /Orgrimmar/.test(goal.location || '')), '04-azshara hearths straight from Thunder Bluff to Orgrimmar');
 	});
 
 	test('50-60/05 and 07: single Andorhal visit, no mid-EPL Tarren Mill loop, no closing grind, Shroud of the Winter Wilds added', { skip }, () => {
