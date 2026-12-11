@@ -188,8 +188,14 @@ local function maker(G, item)
 	return nil
 end
 
--- Where a goal is done: its chosen candidate's NPC and map, else the goal's own.
+-- Where a goal is done: the bank or mail when its rest waits there (Own.takenFrom),
+-- else its chosen candidate's NPC and map, else the goal's own.
 local function placeOf(goal)
+	local held = access().takenFrom and access().takenFrom(goal)
+	if held then
+		local npc = held.npc and (ns.Names and ns.Names.Npc and ns.Names.Npc(held.npc) or held.name) or nil
+		return npc, held.map, held.npc
+	end
 	local c = access().chosen(goal)
 	local npc = c and (c.npcName or c.name) or goal.npcName
 	local id = c and c.npc or goal.npc

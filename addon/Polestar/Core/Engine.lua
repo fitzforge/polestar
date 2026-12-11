@@ -3817,7 +3817,7 @@ end
 -- first one opens at (pickFor). Nil for no farm goal, no usable spot, or
 -- nothing left to farm.
 function Own.farmView(goal)
-	if not goal.candidates then return nil end
+	if not goal.candidates or Own.takenFrom(goal) then return nil end
 	local area = Own.isAreaGoal(goal) or nil
 	if not area and (goal.t ~= "collect" or goal.quest) then return nil end
 	local p = pickFor(goal)
@@ -4617,6 +4617,7 @@ end
 -- in it changed (inside or out, mined out or not), which areas are offered staying the same (the spawn markers skip
 -- those: Nav/Nodes.lua). -> true when the waypoint needs another look.
 function Own.areaTick(goal, pc, px, py)
+	if Own.takenFrom(goal) then return false end
 	local c = chosen(goal)
 	if not c then return false end
 	local now, changed, again, state = GetTime(), false, false, true
@@ -4688,7 +4689,7 @@ function Own.lureShown(s)
 	if not step then return false end
 	local at = false
 	for _, goal in ipairs(step.goals) do
-		if Own.areaIn[goal] then
+		if Own.areaIn[goal] and not Own.takenFrom(goal) then
 			at = true
 			break
 		end
@@ -8392,8 +8393,9 @@ local function goalView(s, g, goal, stepStatus, group, skipPurpose)
 	local verb, subject, kind, detail = describe(goal, s)
 	local npc, npcName = npcOf(goal)
 	local map, x, y, f, _, z = posOf(goal)
+	local taken = Own.takenFrom(goal)
 	local alternatives
-	if goal.candidates then
+	if goal.candidates and not taken then
 		local n = #pickFor(goal).list
 		alternatives = n > 0 and n - 1 or 0
 	end
@@ -8460,7 +8462,7 @@ local function goalView(s, g, goal, stepStatus, group, skipPurpose)
 		makes = goal.makes,
 		alternatives = alternatives,
 		spots = goal.spots and #goal.spots or nil, spread = goal.spread or nil, exact = goal.spots and Spots.exact(goal) or nil,
-		lvl = goal.candidates and chosen(goal) and chosen(goal).lvl or nil,
+		lvl = not taken and goal.candidates and chosen(goal) and chosen(goal).lvl or nil,
 		-- A farm spot's kills, minutes, level gap and second choice (Own.farmView).
 		farm = (status == "active" or status == "pending") and Own.farmView(goal) or nil,
 		unavailable = unavail and unavail.reason or nil,
@@ -11835,7 +11837,7 @@ local function checkArrival()
 	local sg = Spots.waypointGoal()
 	if sg and Spots.repick(sg, c, px, py) then hit = true end
 	-- The waypoint's gathering area (Own.areaTick): in or out of it, gathers there, mined out, the way in.
-	if wg and Own.isAreaGoal(wg) and Own.areaTick(wg, c, px, py) then hit = true end
+	if wg and Own.isAreaGoal(wg) and not Own.takenFrom(wg) and Own.areaTick(wg, c, px, py) then hit = true end
 	-- A step with several open field goals: the nearest may have changed.
 	if guide and current and Own.nearPick[guide.steps[current]] then
 		Own.nearMoved = false
@@ -22287,6 +22289,7 @@ function Engine.CycleCandidate(stepIndex, goalIndex)
 	local goal = step and step.goals[goalIndex]
 	if not (goal and goal.candidates) then return nil end
 	if not player then refreshPlayer() end
+	if Own.takenFrom(goal) then return nil end
 	local p = pickFor(goal)
 	if #p.list < 2 then return p.i > 0 and p.i or nil end
 	p.i = p.i % #p.list + 1
@@ -22330,6 +22333,7 @@ function Engine.AreaChoices(stepIndex, goalIndex)
 	local goal = Own.areaGoalAt(stepIndex, goalIndex)
 	if not goal then return nil end
 	if not player then refreshPlayer() end
+	if Own.takenFrom(goal) then return nil end
 	local p = pickFor(goal)
 	local index = {}
 	for i, c in ipairs(goal.candidates) do index[c] = i end
@@ -22369,7 +22373,7 @@ end
 -- (Own.setAreaPick), and the arrow leads there when the step is the current one. False for no such area.
 function Engine.PickArea(stepIndex, goalIndex, i)
 	local goal = Own.areaGoalAt(stepIndex, goalIndex)
-	local c = goal and goal.candidates[i]
+	local c = goal and not Own.takenFrom(goal) and goal.candidates[i]
 	if not c then return false end
 	Own.setAreaPick(goal, c)
 	if Own.areaOut[goal] ~= c then Own.areaOut[goal] = nil end
@@ -22492,7 +22496,7 @@ end
 function Engine.AreaRoam()
 	if not (waypoint and guide and current and waypoint.stepIndex == current) then return nil end
 	local goal = guide.steps[current].goals[waypoint.goalIndex]
-	if not (goal and Own.isAreaGoal(goal)) then return nil end
+	if not (goal and Own.isAreaGoal(goal)) or Own.takenFrom(goal) then return nil end
 	local c = Own.areaIn[goal]
 	if not c or c ~= chosen(goal) then return nil end
 	local items
@@ -22517,7 +22521,7 @@ end
 function Engine.AreaBeasts(stepIndex, goalIndex)
 	local step = guide and guide.steps[stepIndex]
 	local goal = step and step.goals[goalIndex]
-	if not (goal and Own.isAreaGoal(goal) and Own.gatherLine(goal) == 393) then return nil end
+	if not (goal and Own.isAreaGoal(goal) and Own.gatherLine(goal) == 393) or Own.takenFrom(goal) then return nil end
 	local c = chosen(goal)
 	return c and Own.areaBeastIds(c) or nil
 end

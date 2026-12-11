@@ -686,19 +686,28 @@ emit(r)`);
 	assert.equal(out.picked.picked, 1);
 });
 
-test('banked gathering-area material (#6049): the arrow points to the banker with the take label, no areaCand or place, and no node markers', () => {
-	const LAKE_A = withMiddle(area(1412, 'Lordamere Lake', 1, box(40, 78, 50, 90), ', aid = 404, stands = "40,80;50,88"'));
+test('banked gathering-area material (#6049): drops area choices, roam, lure, beasts, and labels the arrow for the banker', () => {
+	const LAKE_A = withMiddle(area(1412, 'Lordamere Lake', 1, box(40, 78, 50, 90), ', aid = 404, stands = "45,84;50,88"'));
 	const LAKE_B = withMiddle(area(1412, 'Fenris Isle', 1, box(20, 30, 28, 40), ', stands = "22,32;26,38"'));
-	const out = engine([LAKE_A, LAKE_B], { level: 20, at: [1411, 32, 29] }, `
-Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 130, 150 end end
+	const SKIN_A = withMiddle(area(1412, 'The Sepulcher', 1, box(40, 78, 50, 90), ', aid = 404, beasts = "1765:15,1766:10"'));
+	const out = engine([LAKE_A, LAKE_B], { level: 20, at: [1412, 45, 84] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 or line == 393 then return 130, 150 end end
 local itemName = Polestar.Compat.GetItemName
-Polestar.Compat.GetItemName = function(id) if id == 6289 then return "Raw Longjaw Mud Snapper" end return itemName(id) end
+Polestar.Compat.GetItemName = function(id)
+	if id == 6289 then return "Raw Longjaw Mud Snapper" end
+	if id == 2319 then return "Medium Leather" end
+	return itemName(id)
+end
 Polestar.Materials.Nearest = function(kind)
 	if kind == "bank" then return { id = 8123, name = "Rickle Goldgrubber", map = 1411, x = 26.51, y = 76.47 } end
 end
 Polestar.RegisterGuide({ id = "test/fishbank", pack = "test", title = "Fishing + Cooking 1-300", category = "Professions", kind = "profession", minLevel = 1, maxLevel = 60, steps = {
 	{ title = "Fish 28 Raw Longjaw Mud Snapper", goals = {
 		{ t = "collect", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28, gather = { rank = 130, skill = "Fishing", skillLine = 356 }, candidates = { ${LAKE_A}, ${LAKE_B} } },
+		{ t = "use", item = 6530, itemName = "Nightcrawlers", optional = true, lure = true },
+	} },
+	{ title = "Skin 10 Medium Leather", goals = {
+		{ t = "collect", item = 2319, itemName = "Medium Leather", count = 10, gather = { rank = 75, skill = "Skinning", skillLine = 393 }, candidates = { ${SKIN_A} } },
 	} },
 	{ goals = { { t = "level", level = 60 } } },
 } })
@@ -706,29 +715,60 @@ w.bank[6289] = 28
 E.SetGuide("test/fishbank"); stub.advance(0.6)
 local function snap()
 	local t = N.GetTarget()
+	local v = E.GetStepView(1)
+	local gv = v and v.goals[1]
+	local ch = E.AreaChoices(1, 1)
 	return {
 		map = t and t.map or false, x = t and t.x or false, y = t and t.y or false,
 		label = t and t.label or false,
 		areaCand = t and t.areaCand ~= nil or false,
 		place = t and t.place or false,
 		wants = #E.StepNodeWants(1),
+		choices = ch ~= nil and #ch.list or false,
+		roam = E.AreaRoam() ~= nil,
+		lure = v and v.goals[2] and v.goals[2].status or false,
+		farm = gv and gv.farm ~= nil or false,
+		alts = gv and gv.alternatives ~= nil or false,
+		lvl = gv and gv.lvl ~= nil or false,
 	}
 end
 local banked = snap()
-E.PickArea(1, 1, 2); stub.advance(0.6)
+local pickRet = E.PickArea(1, 1, 2)
+local cycleRet = E.CycleCandidate(1, 1) or false
+stub.advance(0.6)
 local afterPick = snap()
 w.bank[6289] = 0
-stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); stub.advance(0.6)
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); stub.advance(0.6); stub.advance(0.6)
 local fishing = snap()
-emit({ banked = banked, afterPick = afterPick, fishing = fishing })`);
+E.PickArea(1, 1, 2); stub.advance(0.6)
+local picked = snap()
+w.bank[2319] = 10
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED")
+E.Goto(2); stub.advance(0.6)
+local beastsBank = E.AreaBeasts(2, 1)
+beastsBank = beastsBank and table.concat(beastsBank, ",") or false
+w.bank[2319] = 0
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); stub.advance(0.6)
+local beastsEmpty = E.AreaBeasts(2, 1)
+beastsEmpty = beastsEmpty and table.concat(beastsEmpty, ",") or false
+emit({ banked = banked, pickRet = pickRet, cycleRet = cycleRet, afterPick = afterPick, fishing = fishing, picked = picked, beastsBank = beastsBank, beastsEmpty = beastsEmpty })`);
 	assert.deepEqual(out.banked, {
 		map: 1411, x: 26.51, y: 76.47,
 		label: 'Take Raw Longjaw Mud Snapper',
 		areaCand: false, place: false, wants: 0,
+		choices: false, roam: false, lure: 'na',
+		farm: false, alts: false, lvl: false,
 	});
+	assert.equal(out.pickRet, false, 'PickArea refuses while the remaining count is held in bank');
+	assert.equal(out.cycleRet, false, 'CycleCandidate refuses while the remaining count is held in bank');
 	assert.deepEqual(out.afterPick, out.banked, 'picking another fishing area still keeps the waypoint cleanly on the banker');
-	assert.equal(out.fishing.areaCand, true, 'with the bank empty, the arrow switches to the fishing area');
-	assert.equal(out.fishing.place, 'Fenris Isle');
-	assert.match(out.fishing.label, /^Fish for Raw Longjaw Mud Snapper in /);
+	assert.equal(out.fishing.areaCand, true, 'with the bank empty while inside the area, fishing area resumes');
+	assert.equal(out.fishing.roam, true, 'roam line returns once the bank is empty');
+	assert.equal(out.fishing.lure, 'active', 'lure row returns once the bank is empty');
+	assert.equal(out.fishing.choices, 2);
 	assert.equal(out.fishing.wants, 1);
+	assert.equal(out.picked.place, 'Fenris Isle');
+	assert.match(out.picked.label, /^Fish for Raw Longjaw Mud Snapper in /);
+	assert.equal(out.beastsBank, false, 'AreaBeasts returns nil while leather is waiting in bank');
+	assert.equal(out.beastsEmpty, '1765,1766', 'AreaBeasts returns the area beasts once bank is empty');
 });

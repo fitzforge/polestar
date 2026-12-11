@@ -1278,6 +1278,7 @@ test('a gathering-area material held in the bank or mail (#6049): the get step s
 					{ map = 1429, x = 44, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 10, count = 7, area = "Lordamere Lake", poly = "40,60;48,60;48,68;40,68", stands = "42,62" },
 					{ map = 1429, x = 54, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 9, count = 10, area = "Fenris Isle", poly = "50,60;58,60;58,68;50,68", stands = "52,62" },
 				} },
+				{ t = "auction", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28 },
 			} },
 		} }`;
 	const out = run(`
@@ -1311,9 +1312,15 @@ view = E.GetStepView(E.GetStepIndex())
 local mailModel = E.KindModel("get", view, "profession")
 local mailRows = getRows()
 local mailAreas, mailSpawns = shownAreas()
+function GetInboxNumItems() return 0 end
+stub.fire("MAIL_INBOX_UPDATE"); stub.advance(1); GF.Layout(); stub.advance(0.5)
+view = E.GetStepView(E.GetStepIndex())
+local emptyModel = E.KindModel("get", view, "profession")
+local emptyAreas = shownAreas()
 emit({
 	bank = { ways = bankModel.items[1].ways, rows = bankRows, areas = bankAreas, spawns = bankSpawns },
 	mail = { ways = mailModel.items[1].ways, rows = mailRows, areas = mailAreas, spawns = mailSpawns },
+	empty = { ways = #emptyModel.items[1].ways, areas = emptyAreas },
 })`, FISHING, 'test/fishbank');
 	assert.deepEqual(out.bank.ways, [{ way: 'bank', npc: 'Rickle Goldgrubber', map: 1429, goalIndex: 1, current: true }]);
 	assert.equal(out.bank.areas, 0, 'no fishing areas listed when held in bank');
@@ -1335,4 +1342,6 @@ emit({
 		on: false,
 		button: 'Guide me',
 	}]);
+	assert.equal(out.empty.ways, 2, 'gather and buy choices return once bank and mail are empty');
+	assert.equal(out.empty.areas, 2, 'fishing areas return once bank and mail are empty');
 });
