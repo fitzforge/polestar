@@ -1305,4 +1305,9 @@ M.more = function(view, kind)
 	return finish()
 end
 
+-- Drop cached stretch goal refs when Guides.Release frees a deferred guide's steps.
+ns.On("GUIDE_RELEASED", function(def)
+	if cache.guide == def then cache.guide, cache.gen, cache.list = nil, nil, nil end
+end)
+
 return KC

@@ -706,7 +706,7 @@ end
 
 -- Not while Polestar is hidden: no entry of Polestar's in the game's menus.
 local function addMenu(_, root)
-	if ns.Hidden() or not ns.Get("nav.nearbyMenu") then return end
+	if ns.Hidden() or (ns.LiteMode and ns.LiteMode()) or not ns.Get("nav.nearbyMenu") then return end
 	local sub = root:CreateButton(L["Nearby services"])
 	for _, k in ipairs(KINDS) do
 		if k.key == "trainer" then

@@ -2476,6 +2476,53 @@ fn undercity_from_the_entrance_hall_down_to_the_trade_quarter_on_the_same_spot_t
 	assert!(ring.iter().any(|l| l == "lift|Ride the elevator up"), "and up it: {}", ring.join(", "));
 }
 
+// #6004: on a client with no height (Forever's z = 0), standing outside Undercity on map 1458 (33.2, 45.1) or under
+// Thunder Bluff on Mulgore's ground on map 1456 still has unambiguous single-side walking surfaces (all > 7.45 in
+// Tirisfal, all < 102 in Mulgore). Without siding by those surfaces, Travel treated the player as inside the city and
+// sent them down/up a lift just to ride back out.
+#[test]
+fn lift_cities_outside_undercity_and_under_thunder_bluff_with_zero_height_walk_directly_without_riding_lifts_6004() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(31)
+		IsIndoors = function() return nil end
+		local function settle(n) for _ = 1, n do aim() stub.advance(0.05) end end
+		local function route()
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label:match("^[^\n]+") end
+			return out
+		end
+		-- 1. Outside Undercity above ground on map 1458 @ 33.2, 45.1, z = 0, heading for the Scarlet Key in Tirisfal.
+		w.faction = "Alliance"
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		w.moveTo(1458, 33.2, 45.1)
+		w.z = 0
+		w.setZone("Undercity", "Tirisfal Glades")
+		N.SetTarget(1420, 85.30, 32.10, "Collect The Scarlet Key", "l")
+		settle(200)
+		local uc = route()
+
+		-- 2. Under Thunder Bluff on Mulgore's ground on map 1456 (foot of south lift), z = 0, heading to Bloodhoof Village.
+		N.ClearTarget()
+		w.faction = "Horde"
+		place(1456, -1320, 195, 0)
+		w.setZone("Thunder Bluff", "")
+		N.SetTarget(1412, 47.0, 60.0, "Bloodhoof Village", "e")
+		settle(200)
+		local tb = route()
+		emit({ uc = uc, tb = tb })"#,
+		true,
+	);
+	let uc = strs(&out["uc"]);
+	let tb = strs(&out["tb"]);
+	assert!(!uc.iter().any(|l| l.starts_with("lift|")), "outside Undercity above ground must not ride the lift down and back up: {}", uc.join(", "));
+	assert_eq!(uc.first().map(String::as_str), Some("walk|Collect The Scarlet Key"), "direct walk in Tirisfal: {}", uc.join(", "));
+	assert!(!tb.iter().any(|l| l.starts_with("lift|")), "under Thunder Bluff on Mulgore ground must not ride the lift up and back down: {}", tb.join(", "));
+	assert_eq!(tb.first().map(String::as_str), Some("walk|Bloodhoof Village"), "direct walk in Mulgore: {}", tb.join(", "));
+}
+
 // Following the arrow into the Undercity from Brill, as a client with no height (Forever's): the client's map is the
 // Undercity's from the Ruins of Lordaeron's gate on, its subzone the walking maps' area of the surface under the player
 // (the last one named while none is, in the lift's shaft), indoors under the Ruins; 7 yd a second toward the arrow's aim
@@ -5572,6 +5619,67 @@ fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_telepor
 	assert!(last("camp").contains("portal|Azshara Tower"), "from the camp, Sanath's teleport: {out}");
 	assert!(last("valormok").contains("portal|Azshara Tower"), "from Valormok, Sanath's teleport: {out}");
 	assert!(!last("valormok").contains("Nyrill"), "never up to Nyrill and down again: {out}");
+}
+
+/// Felwood (Alliance 52, Talonbranch Glade flight path not yet known; Auberdine, Astranaar and Moonglade known):
+/// heading to Golhine the Hooded at Talonbranch Glade (61.95, 24.49) from Irontree Woods, south Felwood (55, 92)
+/// where the straight line clips Mount Hyjal, or the off-mesh spot at (55, 90) must walk directly instead of riding
+/// to Astranaar, flying to Moonglade, and walking back through Timbermaw Hold. Likewise, a level 25 Horde character
+/// in Thousand Needles (63.9, 77.4) heading to Freewind Post without its flight path must walk directly instead of
+/// riding to Gadgetzan, flying to Camp Taurajo, and walking back down the Great Lift.
+#[test]
+fn felwood_and_thousand_needles_walk_directly_instead_of_flying_loop_when_target_fp_unknown() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		local function routeStr()
+			local legs, ci = N.GetRoute()
+			local t, tot = {}, 0
+			for i = ci or 1, #(legs or {}) do
+				local l = legs[i]
+				tot = tot + (l.seconds or 0)
+				t[#t + 1] = l.kind .. (l.kind == "fly" and ">" .. l.from.id .. ">" .. l.to.id or "")
+			end
+			return table.concat(t, ","), tot
+		end
+		local function runCase(fac, lvl, known, map, sx, sy, tx, ty, tz, ticks)
+			w.faction = fac
+			w.setLevel(lvl)
+			local flags = Polestar.CharState().flags
+			flags.taxi, flags.taxiSeen = known, { [0] = true, [1] = true }
+			w.moveTo(map, sx, sy)
+			w.z = 0
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.SetTarget(map, tx, ty, "Target", nil, nil, tz)
+			local init, initS = routeStr()
+			for _ = 1, ticks or 160 do N.Sample(); stub.advance(0.1) end
+			local fin, finS = routeStr()
+			return { init = init, initS = initS, fin = fin, finS = finS }
+		end
+		-- Load Kalimdor's zone tiles before the initial plans so Danger.Along reads real zones on init.
+		C_AddOns.LoadAddOn("Polestar_Nav_Kalimdor")
+		local felKnown = { [26] = true, [27] = true, [28] = true, [49] = true }
+		local tnKnown = { [22] = true, [23] = true, [25] = true, [40] = true, [77] = true, [80] = true }
+		emit({
+			southRoad = runCase("Alliance", 52, felKnown, 1448, 55.0, 92.0, 61.95, 24.49, 569.6),
+			southOff = runCase("Alliance", 52, felKnown, 1448, 55.0, 90.0, 61.95, 24.49, 569.6),
+			irontree = runCase("Alliance", 52, felKnown, 1448, 48.5, 22.5, 61.95, 24.49, 569.6),
+			needles = runCase("Horde", 25, tnKnown, 1441, 63.9, 77.4, 45.02, 49.13, nil, 0),
+		})"#,
+		true,
+	);
+	for k in ["southRoad", "southOff", "irontree", "needles"] {
+		assert_eq!(out[k]["init"], "walk", "{k} initial plan must walk: {out}");
+		assert_eq!(out[k]["fin"], "walk", "{k} measured plan must walk: {out}");
+	}
+	assert!(out["irontree"]["finS"].as_f64().unwrap() < 240.0, "Irontree Woods to Talonbranch Glade under 4 min: {out}");
+	assert!(out["southOff"]["finS"].as_f64().unwrap() < 750.0, "South Felwood walk, not 17 min flight loop: {out}");
+	assert!(out["needles"]["initS"].as_f64().unwrap() < 300.0, "Thousand Needles walk, not 19 min flight loop: {out}");
 }
 
 // #4752 (Rek, Krol'dok Stronghold's pick-up guide): from the mine's mouth players use (27.60,36.84 in the

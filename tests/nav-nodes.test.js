@@ -523,3 +523,124 @@ w.setLevel(5)`);
 	assert.ok(out.picked.x > 50.5 && out.picked.x < 53 && out.picked.y > 92 && out.picked.y < 94.5, `to the nearest cluster of its veins (the rim patch): ${out.picked.x},${out.picked.y}`);
 	assert.equal(out.byVeins.state, 'arrived', `by the area's veins the arrow rests, though the client names Red Cloud Mesa: ${JSON.stringify(out.byVeins)}`);
 });
+
+test('NodeData stays unmaterialized at login and decodes kinds, maps and beasts identically on first read', () => {
+	const { emitted: [r] } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local D = Polestar.NodeData
+local before = {
+	kinds = rawget(D, "kinds") ~= nil,
+	maps = rawget(D, "maps") ~= nil,
+	beasts = rawget(D, "beasts") ~= nil,
+}
+local k = D.kinds
+local m = D.maps
+local b = D.beasts
+local mapCount, beastCount = 0, 0
+for _ in pairs(m) do mapCount = mapCount + 1 end
+for _ in pairs(b) do beastCount = beastCount + 1 end
+emit({
+	before = before,
+	kinds = #k,
+	firstKind = k[1][1],
+	maps = mapCount,
+	durotarFrame = m[1411] and m[1411]:sub(1, 2) or false,
+	beasts = beastCount,
+	wolf = b[69] and b[69][1] or false,
+})`,
+	});
+	assert.deepEqual(r.before, { kinds: false, maps: false, beasts: false });
+	assert.equal(r.kinds, 75);
+	assert.equal(r.firstKind, 'Chunk of Amber');
+	assert.equal(r.maps, 50);
+	assert.equal(r.durotarFrame, 'e;');
+	assert.equal(r.beasts, 346);
+	assert.equal(r.wolf, 'Timber Wolf');
+});
+
+// badwater37's report: fishing pools at the same spot (Oily Blackmouth School + Floating Debris off Ratchet,
+// Oily Blackmouth School + Firefin Snapper School + Floating Wreckage on the south Barrens coast) stacked
+// alphabetically, so generic Floating Wreckage could cover Firefin Snapper and hover always showed only the
+// first kind (Floating Debris off Ratchet, Firefin Snapper on shared coastal spots). Generic debris/wreckage
+// now draws underneath named fish schools, and hover lists every kind sharing the spot, the visible school first.
+test('shared fishing pool spawns draw fish schools over debris/wreckage and list every pool kind on hover (badwater37)', () => {
+	const spotA = enc(40) + enc(50); // Ratchet-style: Oily Blackmouth + Floating Debris
+	const spotB = enc(60) + enc(50); // South Barrens-style: Firefin Snapper + Floating Wreckage + Oily Blackmouth
+	const spotC = enc(75) + enc(50); // Firefin Snapper + Floating Wreckage only
+	const out = run(`Polestar.NodeData = {
+	kinds = {
+		{ "Firefin Snapper School", 356, 1, 0, 6359, "6359", 180657 },
+		{ "Floating Debris", 356, 1, 0, 6256, "", 180655 },
+		{ "Floating Wreckage", 356, 1, 0, 6256, "", 180662 },
+		{ "Oily Blackmouth School", 356, 1, 0, 6358, "6358", 180582 },
+	},
+	maps = {
+		[1412] = "l;1:${spotB}${spotC};2:${spotA};3:${spotB}${spotC};4:${spotA}${spotB}",
+	},
+	beasts = {},
+}
+Polestar.Compat.ItemIcon = function(id) return "item-" .. tostring(id) end
+open({ "test/fishing" }, "test/fishing")
+local shownN = mapOn(1412, 1)
+-- Collect the icons drawn at each spot (later texture = drawn on top).
+local canvas = WorldMapFrame:GetCanvas()
+local function findHost(f)
+	for _, r in ipairs({ f:GetRegions() }) do
+		if r:IsShown() and tostring(r:GetTexture() or ""):find("node%-shadow") then return f end
+	end
+	for _, c in ipairs({ f:GetChildren() }) do
+		local hit = findHost(c)
+		if hit then return hit end
+	end
+end
+local host = findHost(canvas)
+local drawn = {}
+for _, r in ipairs({ host:GetRegions() }) do
+	if r:IsShown() and r:GetDrawLayer() == "ARTWORK" then
+		local _, _, _, x, y = r:GetPoint(1)
+		drawn[#drawn + 1] = { x = x, y = -y, tex = r:GetTexture() }
+	end
+end
+local function topAt(pctX, pctY)
+	local tx, ty, best = pctX / 100 * 1002, pctY / 100 * 668, nil
+	for _, d in ipairs(drawn) do
+		local dx, dy = d.x - tx, d.y - ty
+		if dx * dx + dy * dy <= 4 then best = d.tex end
+	end
+	return best
+end
+-- Hover each spot and read GameTooltip.lines.
+canvas.IsMouseOver = function() return true end
+host.GetLeft = function() return 0 end
+host.GetTop = function() return 668 end
+host.GetEffectiveScale = function() return 1 end
+local curX, curY = 0, 0
+GetCursorPosition = function() return curX, curY end
+local function tipAt(pctX, pctY)
+	curX = pctX / 100 * 1002
+	curY = 668 - pctY / 100 * 668
+	stub.runMapFrame(WorldMapFrame, 0.2)
+	local copy = {}
+	for i, line in ipairs(GameTooltip.lines or {}) do copy[i] = line end
+	return copy
+end
+emit({
+	shown = shownN,
+	topA = topAt(40, 50),
+	topB = topAt(60, 50),
+	topC = topAt(75, 50),
+	tipA = tipAt(40, 50),
+	tipB = tipAt(60, 50),
+	tipC = tipAt(75, 50),
+})`);
+	assert.equal(out.shown, 7);
+	assert.equal(out.topA, 'item-6358', 'Oily Blackmouth icon sits on top of Floating Debris');
+	assert.equal(out.topB, 'item-6358', 'Oily Blackmouth icon sits on top of Firefin + Floating Wreckage');
+	assert.equal(out.topC, 'item-6359', 'Firefin Snapper icon sits on top of generic Floating Wreckage');
+	assert.deepEqual(out.tipA, ['Oily Blackmouth School', 'Floating Debris', 'Spawn point']);
+	assert.deepEqual(out.tipB, ['Oily Blackmouth School', 'Firefin Snapper School', 'Floating Wreckage', 'Spawn point']);
+	assert.deepEqual(out.tipC, ['Firefin Snapper School', 'Floating Wreckage', 'Spawn point']);
+});

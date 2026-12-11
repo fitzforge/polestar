@@ -130,7 +130,7 @@ end
 function Maps.RefreshDungeonPins()
 	local Pins = ns.Pins
 	if not (Pins and Pins.SetLayer) then return end
-	local list = ns.Get("maps.dungeonPins") and codexInstances()
+	local list = not (ns.LiteMode and ns.LiteMode()) and ns.Get("maps.dungeonPins") and codexInstances()
 	local pins = list and Maps.BuildDungeonPins({ instances = list, page = canOpen() })
 	if pins and #pins > 0 then
 		Pins.SetLayer(LAYER, pins, { world = true, minimap = false, edge = false })
@@ -168,7 +168,7 @@ end
 
 -- The world map opened: load the Codex the first time pins are wanted.
 local function onMapShown()
-	if not ns.Get("maps.dungeonPins") then return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.dungeonPins") then return end
 	local X = ns.Codex
 	if X and X.IsLoaded and not X.IsLoaded() and X.Load then X.Load() end -- fires CODEX_LOADED
 end

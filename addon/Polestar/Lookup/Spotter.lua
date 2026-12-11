@@ -46,7 +46,7 @@ local MAX_AURAS = 40
 local secret = ns.Compat.IsSecret
 
 local function on(key)
-	return ns.Get("lookup.enabled") and ns.Get(key) and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("lookup.enabled") and ns.Get(key) and true or false
 end
 
 local function codex()
