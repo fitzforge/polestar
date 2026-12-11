@@ -1731,6 +1731,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "管理"
 L["Adjust weights"] = "调整权重"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "提高或降低 Polestar 为当前专精设定的属性权重。“恢复默认”将还原 Polestar 的默认权重。"
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "地下城与旅行"
@@ -2129,6 +2131,8 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 L["One-Hand"] = "单手"
 
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在游戏的经验条及其鼠标提示中显示可交还的已完成任务的经验值。右键点击经验条可选择计入哪些任务。"
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "仅限联盟"
@@ -2826,6 +2830,11 @@ L["%d skipped"] = "已跳过 %d 步"
 L["Takes the guide's check off the list."] = "清除这份指南在列表中的完成标记。"
 L["Moved on before its end? The list shows it finished."] = "还没走完就换指南了？点这里可在列表中标记为已完成。"
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "仅调整「指南」窗口的缩放和文字大小。右键点击可重置缩放。"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "宠物"
@@ -3945,6 +3954,7 @@ L["Demonology"] = "恶魔学识"
 L["Destruction"] = "毁灭"
 L["Balance"] = "平衡"
 L["Feral"] = "野性战斗"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "右键点击：菜单"
@@ -6722,7 +6732,6 @@ L["Open the finder near my quest"] = "接近任务时打开查找器"
 L["When Polestar's arrow brings you close to an objective of a kill, named, loot or group quest.\n\nOn: the panel opens (once per step), so Find a group is one click away. Nothing is sent.\nOff: you open the panel yourself.\n\nDefault: off."] = "当Polestar的箭头带你接近击杀、指定目标、拾取或小队任务的目标时。\n\n开启：面板会打开（每个步骤一次），只需一次点击即可寻找小队。不会发送任何内容。\n关闭：你自行打开面板。\n\n默认：关闭。"
 L["Keep searching until someone is found"] = "持续搜索直到找到玩家"
 L["After your click on Find a group, while nobody is found.\n\nOn: the search is asked again every 10 s, for up to 5 minutes, until someone is found. Stop ends it.\nOff: it is asked once; with nobody found after 10 s, the search is over.\n\nDefault: off."] = "在你点击寻找小队后，尚未找到任何人时。\n\n开启：每10秒重新搜索一次，最多5分钟，直到找到玩家。点击停止可结束搜索。\n关闭：只搜索一次；10秒后仍未找到任何人，搜索即结束。\n\n默认：关闭。"
-L["Starts the search for your quests."] = "开始搜索你的任务。"
 L["Opens or closes the group finder's panel."] = "打开或关闭队伍查找器面板。"
 L["All languages"] = "所有语言"
 L["Which players you see, by the language of their game.\n\nOn: everyone, whatever is ticked below.\nOff: only the languages ticked below (your own by default).\n\nDefault: off."] = "按游戏语言筛选你能看到的玩家。\n\n开启：所有人，无论下方勾选了什么。\n关闭：仅限下方勾选的语言（默认为你自己的语言）。\n\n默认：关闭。"
@@ -6765,10 +6774,11 @@ L["Looking for group"] = "寻求组队"
 L["Say"] = "说"
 L["Yell"] = "大喊"
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
--- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
 -- L["Same zone only"] = ""
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["Starts the search for the quest on your current step."] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "未安装 Polestar_Codex：仅显示城镇和交通枢纽。"
@@ -6812,7 +6822,6 @@ L["No channel answered. Only whisper replies will work."] = "没有频道响应�
 -- Comm.lua
 L["Searching is off inside an instance."] = "在副本中无法搜索。"
 L["Wait %d s before searching again."] = "请等待%d秒后再次搜索。"
-L["No quest to search for: kill, named, loot or group quests in progress."] = "没有可搜索的任务：需要进行中的击杀、指定目标、拾取或小队任务。"
 L["The finder's channel cannot send right now. Try /polestar finder test."] = "查找器的频道目前无法发送消息。请尝试 /polestar finder test。"
 L["Search sent on %s for %d quest(s)."] = "已在%s上为%d个任务发送搜索。"
 L["No one found in 5 minutes: no more asking. Press Find a group to try again."] = "5分钟内未找到任何人：停止询问。点击“寻找小队”重试。"
@@ -6874,7 +6883,6 @@ L["In a group: only its leader can invite."] = "在小队中：只有队长才�
 L["Hide the players found (%d)"] = "隐藏找到的玩家（%d）"
 L["Show the players found (%d)"] = "显示找到的玩家（%d）"
 L["Searching… asked again every 10 s until someone is found, for up to 5 minutes."] = "搜索中…每10秒重新搜索一次，直到找到玩家，最多持续5分钟。"
-L["No one found yet. Players who search for your quests later show up here."] = "尚未找到任何人。之后搜索你的任务的玩家会显示在这里。"
 L["No one yet. Press Find a group."] = "尚无玩家。请点击“寻找小队”。"
 L["Says this line in %s (at most once a minute, only on your click):"] = "在%s中发送这句话（每分钟最多一次，仅在你点击时）："
 L["No quest to announce."] = "没有可通告的任务。"
@@ -6884,7 +6892,6 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "离开"
 L["Leaves the group without a word."] = "不打招呼直接离开小队。"
 L["The finder's channel is not working: type /polestar finder test to check it."] = "查找器的频道无法使用：输入 /polestar finder test 进行检查。"
--- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "已完成任务"
@@ -6971,9 +6978,17 @@ L["Upgrades on your route (%d)"] = "路线上的装备提升（%d）"
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -7536,3 +7551,6 @@ L["Upgrades on your route (%d)"] = "路线上的装备提升（%d）"
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "队伍查找器无法加载：其文件夹Polestar_GroupFinder缺失或已禁用。"
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar 不再使用这些文件夹（%s）：自 0.4.3 起，它们已包含在 Polestar、Polestar_Guides_Alliance、Polestar_Guides_Horde 和 Polestar_Skins 中。请关闭游戏，并从 Interface/AddOns 中删除它们。"
 -- L["The language Polestar shows."] = "Polestar 显示的语言。"
+-- L["Starts the search for your quests."] = "开始搜索你的任务。"
+-- L["No quest to search for: kill, named, loot or group quests in progress."] = "没有可搜索的任务：需要进行中的击杀、指定目标、拾取或小队任务。"
+-- L["No one found yet. Players who search for your quests later show up here."] = "尚未找到任何人。之后搜索你的任务的玩家会显示在这里。"

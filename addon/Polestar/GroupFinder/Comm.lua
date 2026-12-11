@@ -42,19 +42,25 @@ function Comm.SearchCooldown()
 	return math.max(0, SEARCH_GAP - (ns.Now() - lastSearch))
 end
 
--- Your quests near you: a session (Session.lua) that lasts until they are done.
--- `only`: one quest of your log to search for (a goal row's button, a quest
--- menu's row), whatever the route; else the quests worth a group.
+-- Your current-step quest(s): a session (Session.lua) that lasts until they
+-- are done. `only`: one open quest of your log to search for (a goal row's
+-- button, a quest menu's row), whatever the route; else the current live step's
+-- open quests only.
 function Comm.Search(only)
 	local why = blocked()
 	if why then ns.Print(why) return false end
 	local wait = Comm.SearchCooldown()
 	if wait > 0 then ns.Debug(L["Wait %d s before searching again."], math.ceil(wait)) return false end
-	local quests = ns.Quests.Relevant()
+	local quests
 	if only then
-		quests = ns.Quests.Has(only) and { { id = only, kind = ns.Quests.Kind(only) or "k" } } or {}
+		quests = (ns.Quests.Has(only) and ns.Quests.Pending(only)) and { { id = only, kind = ns.Quests.Kind(only) or "k" } } or {}
+	else
+		quests = ns.Quests.Relevant()
 	end
-	if #quests == 0 then ns.Print(L["No quest to search for: kill, named, loot or group quests in progress."]) return false end
+	if #quests == 0 then
+		ns.Print(only and L["That quest is not open in your quest log."] or L["No quest to group for on your current step."])
+		return false
+	end
 	local text, count = Protocol.Search(quests)
 	local sentOn = Channels.SendPublic(text)
 	if #sentOn == 0 then ns.Print(L["The finder's channel cannot send right now. Try /polestar finder test."]) return false end
@@ -186,20 +192,20 @@ local function answerLater(text, sender)
 	end)
 end
 
--- S and R. `listed`: quests of my active search (else any open one) they
--- share; `answer`: every open quest of mine they look for.
+-- S and R. Only quests in Matcher.Mine (the active search, or the current live
+-- step when idle) are matched, listed or answered — idle quests elsewhere in
+-- the quest log are ignored completely.
 -- What a stranger's message can make this client do is bounded by the
 -- player's own search: an R is taken only while a search of ours runs (an
 -- answer nobody asked for lists nobody), and auto-group (an expected
 -- invitation, an answer without autoReply) only for a quest of that search.
 local function onSearchOrReply(sender, m, chatType)
 	local Matcher, Session = ns.Matcher, ns.Session
-	local listed, answer = {}, {}
+	local listed = {}
 	local searching, shared = Session.Active(), false
 	for _, q in ipairs(m.quests) do
-		if ns.Quests.Pending(q.id) then
-			answer[#answer + 1] = q.id
-			if Matcher.Mine(q.id) then listed[#listed + 1] = q.id end
+		if Matcher.Mine(q.id) then
+			listed[#listed + 1] = q.id
 			if searching and Session.Has(q.id) then shared = true end
 		end
 	end
@@ -210,10 +216,9 @@ local function onSearchOrReply(sender, m, chatType)
 	if #listed == 0 then
 		-- Their search no longer covers anything we look for.
 		Matcher.Remove(sender)
-	else
-		Matcher.Add(sender, m, listed, "asking")
+		return
 	end
-	if #answer == 0 then return end
+	Matcher.Add(sender, m, listed, "asking")
 	-- A whispered search is an update to a player already found: no new answer.
 	-- Two players with auto-group on, searching for the same quest, group
 	-- without a click: then the answer goes even with autoReply off, and the
@@ -228,7 +233,7 @@ local function onSearchOrReply(sender, m, chatType)
 		if wantsGroup then ns.Group.Expect(sender) end
 		-- Our position only to a player who says they are on a quest of our search (anyone can claim one).
 		local visible = Matcher.Get(sender) ~= nil and (not ns.Get("sameZoneOnly") or Matcher.SameZone(m))
-		answerLater(Protocol.Reply(answer, searching and visible), sender)
+		answerLater(Protocol.Reply(listed, searching and visible), sender)
 	end
 end
 

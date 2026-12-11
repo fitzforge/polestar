@@ -980,6 +980,11 @@ L["Passed"] = "Geçildi"
 L["Passed: 1 of its quests not done"] = "Geçildi: görevlerinden 1'i yapılmadı"
 L["Passed: %d of its quests not done"] = "Geçildi: görevlerinden %d tanesi yapılmadı"
 L["Then: %s"] = "Sonra: %s"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "atlandı"
@@ -2212,6 +2217,8 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Günlüğündeki, rotanın ihtiyaç duymadığı görevleri listeler: hiç teslim etmediklerini ve artık XP vermeyen gri görevleri. Her birinin önce onay soran bir İptal Et düğmesi vardır. Böyle görevler varken rehber penceresinin menüsünde de bulunur."
 L["One-Hand"] = "Tek el"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Teslim edebileceğin tamamlanmış görevlerden gelecek XP'yi oyunun XP çubuğunda ve ipucunda gösterir. Hangi görevlerin sayılacağını seçmek için çubuğa sağ tıkla."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -2584,6 +2591,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Yönet"
 L["Adjust weights"] = "Ağırlıkları ayarla"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Bir statı uzmanlığın için Polestar'dan daha fazla ya da daha az ağırlıklandır. Varsayılana döndür düğmesi Polestar'ın ağırlıklarını geri getirir."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- The smaller files (Complete and the report texts stay English)
 L["Enter"] = "Gir"
@@ -6003,7 +6012,6 @@ L["Open the finder near my quest"] = "Görevime yaklaşınca bulucuyu aç"
 L["When Polestar's arrow brings you close to an objective of a kill, named, loot or group quest.\n\nOn: the panel opens (once per step), so Find a group is one click away. Nothing is sent.\nOff: you open the panel yourself.\n\nDefault: off."] = "Polestar'ın oku seni öldürme, isimli yaratık, ganimet ya da grup görevinin bir hedefine yaklaştırdığında.\n\nAçık: panel açılır (her adımda bir kez), böylece Grup bul tek tık uzakta olur. Hiçbir şey gönderilmez.\nKapalı: paneli kendin açarsın.\n\nVarsayılan: kapalı."
 L["Keep searching until someone is found"] = "Biri bulunana kadar aramaya devam et"
 L["After your click on Find a group, while nobody is found.\n\nOn: the search is asked again every 10 s, for up to 5 minutes, until someone is found. Stop ends it.\nOff: it is asked once; with nobody found after 10 s, the search is over.\n\nDefault: off."] = "Grup bul'a tıkladıktan sonra, kimse bulunamadığı sürece.\n\nAçık: arama, biri bulunana kadar 5 dakikaya kadar her 10 sn'de yeniden yapılır. Durdur aramayı bitirir.\nKapalı: bir kez yapılır; 10 sn sonra kimse bulunamazsa arama biter.\n\nVarsayılan: kapalı."
-L["Starts the search for your quests."] = "Görevlerin için aramayı başlatır."
 L["Opens or closes the group finder's panel."] = "Grup bulucunun panelini açar ya da kapatır."
 L["All languages"] = "Tüm diller"
 L["Which players you see, by the language of their game.\n\nOn: everyone, whatever is ticked below.\nOff: only the languages ticked below (your own by default).\n\nDefault: off."] = "Hangi oyuncuları göreceğin, oyunlarının diline göre.\n\nAçık: aşağıda neyin işaretli olduğuna bakılmaksızın herkes.\nKapalı: yalnızca aşağıda işaretli diller (varsayılan olarak kendi dilin).\n\nVarsayılan: kapalı."
@@ -6046,10 +6054,11 @@ L["Looking for group"] = "LookingForGroup"
 L["Say"] = "Say"
 L["Yell"] = "Yell"
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
--- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
 -- L["Same zone only"] = ""
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["Starts the search for the quest on your current step."] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex yüklü değil: yalnızca kasabalar ve ulaşım noktaları gösteriliyor."
@@ -6093,7 +6102,6 @@ L["No channel answered. Only whisper replies will work."] = "Hiçbir kanal yanı
 -- Comm.lua
 L["Searching is off inside an instance."] = "Instance içinde arama kapalı."
 L["Wait %d s before searching again."] = "Tekrar aramadan önce %d sn bekle."
-L["No quest to search for: kill, named, loot or group quests in progress."] = "Aranacak görev yok: devam eden öldürme, isimli yaratık, ganimet veya grup görevi yok."
 L["The finder's channel cannot send right now. Try /polestar finder test."] = "Bulucunun kanalı şu anda mesaj gönderemiyor. /polestar finder test komutunu dene."
 L["Search sent on %s for %d quest(s)."] = "%2$d görev için %1$s kanalında arama gönderildi."
 L["No one found in 5 minutes: no more asking. Press Find a group to try again."] = "5 dakikada kimse bulunamadı: artık sorulmuyor. Tekrar denemek için Grup bul'a bas."
@@ -6155,7 +6163,6 @@ L["In a group: only its leader can invite."] = "Gruptasın: yalnızca grup lider
 L["Hide the players found (%d)"] = "Bulunan oyuncuları gizle (%d)"
 L["Show the players found (%d)"] = "Bulunan oyuncuları göster (%d)"
 L["Searching… asked again every 10 s until someone is found, for up to 5 minutes."] = "Aranıyor… biri bulunana kadar 10 sn'de bir yeniden soruluyor, en fazla 5 dakika boyunca."
-L["No one found yet. Players who search for your quests later show up here."] = "Henüz kimse bulunamadı. Daha sonra senin görevlerini arayan oyuncular burada görünür."
 L["No one yet. Press Find a group."] = "Henüz kimse yok. Grup bul'a bas."
 L["Says this line in %s (at most once a minute, only on your click):"] = "Bu satırı %s kanalında söyler (dakikada en fazla bir kez, yalnızca senin tıklamanla):"
 L["No quest to announce."] = "Duyurulacak görev yok."
@@ -6165,7 +6172,6 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "Ayrıl"
 L["Leaves the group without a word."] = "Tek kelime etmeden gruptan ayrılır."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "Grup bulucunun kanalı çalışmıyor: kontrol etmek için /polestar finder test yaz."
--- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "Görevler tamam"
@@ -6216,9 +6222,20 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
+
+-- Gear/Weights.lua
+-- L["Feral (Bear)"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
@@ -6303,3 +6320,6 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "Grup bulucu yüklenemiyor: Polestar_GroupFinder klasörü eksik veya kapalı."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar artık bu klasörleri kullanmıyor (%s): 0.4.3'ten beri bunlar Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde ve Polestar_Skins içinde. Oyunu kapat ve bunları Interface/AddOns klasöründen sil."
 -- L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
+-- L["Starts the search for your quests."] = "Görevlerin için aramayı başlatır."
+-- L["No quest to search for: kill, named, loot or group quests in progress."] = "Aranacak görev yok: devam eden öldürme, isimli yaratık, ganimet veya grup görevi yok."
+-- L["No one found yet. Players who search for your quests later show up here."] = "Henüz kimse bulunamadı. Daha sonra senin görevlerini arayan oyuncular burada görünür."

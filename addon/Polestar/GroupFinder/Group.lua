@@ -14,7 +14,7 @@
 --
 -- Proximity and safety:
 --   - Auto-group requires the same zone (whatever `sameZoneOnly` says) and a
---     measured distance within AUTO_GROUP_YARDS (200 yd) from a fresh private
+--     measured distance within AUTO_GROUP_YARDS (350 yd) from a fresh private
 --     position handshake (`P`, whispered to that matched player only, never on
 --     the public channel). Unknown, stale, or old-protocol peers stay manual.
 --   - Distance is re-checked at invite and at PARTY_INVITE_REQUEST, asking
@@ -41,7 +41,7 @@ local Group = {}
 ns.Group = Group
 
 local MAX_PARTY = 5
-local AUTO_GROUP_YARDS = 200 -- max measured distance (yd) for auto-group, same zone only
+local AUTO_GROUP_YARDS = 350 -- max measured distance (yd) for auto-group, same zone only
 local POS_TTL = 10           -- seconds a whispered handshake position stays fresh
 local PROBE_GAP = 5          -- seconds between position probes to the same player
 local POS_REPLY_GAP = 3      -- seconds between position replies to the same player

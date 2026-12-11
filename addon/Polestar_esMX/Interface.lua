@@ -1329,6 +1329,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Administrar"
 L["Adjust weights"] = "Ajustar pesos"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Da a una estadística más o menos peso que Polestar para tu especialización. Restablecer predeterminados devuelve los pesos de Polestar."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Gear/Tooltip.lua
 L["Polestar"] = "Polestar"
@@ -1372,6 +1374,7 @@ L["Demonology"] = "Demonología"
 L["Destruction"] = "Destrucción"
 L["Balance"] = "Equilibrio"
 L["Feral"] = "Combate feral"
+-- L["Feral (Bear)"] = ""
 
 -- Lookup/Guide.lua
 L["Lookup is turned off (Settings > Discovery > Lookup)."] = "El Buscador está desactivado (Configuración > Descubrimiento > Buscador)."
@@ -1950,6 +1953,8 @@ L["A key that targets what the target button finds and pings it for your group, 
 L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = "Una tecla que hace lo mismo que la tecla del paso y marca con ping para tu grupo el monstruo o PNJ que selecciona."
 L["Hide the buttons with the guide"] = "Ocultar los botones con la guía"
 L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = "Cuando la ventana de la guía está oculta, oculta también los botones de objeto de misión, piedra de hogar, objetivo, raros y bolsas. Si está desactivado, siguen en pantalla y siguen los pasos de la guía. Ocultar Polestar los oculta de todos modos."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- QoL/QoL.lua
 L["%dh %02dm"] = "%dh %02dm"
@@ -3370,6 +3375,11 @@ L["Then: %s"] = "Después: %s"
 -- L["Moved on before its end? The list shows it finished."] = ""
 -- L["The guides window only: its scale and its text size. Right-click resets the scale."] = ""
 L["Choose one per row"] = "Elige uno por fila"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Report.lua
 L["Polestar %s"] = "Polestar %s"
@@ -6756,7 +6766,6 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- L["When Polestar's arrow brings you close to an objective of a kill, named, loot or group quest.\n\nOn: the panel opens (once per step), so Find a group is one click away. Nothing is sent.\nOff: you open the panel yourself.\n\nDefault: off."] = ""
 -- L["Keep searching until someone is found"] = ""
 -- L["After your click on Find a group, while nobody is found.\n\nOn: the search is asked again every 10 s, for up to 5 minutes, until someone is found. Stop ends it.\nOff: it is asked once; with nobody found after 10 s, the search is over.\n\nDefault: off."] = ""
--- L["Starts the search for your quests."] = ""
 -- L["Opens or closes the group finder's panel."] = ""
 -- L["All languages"] = ""
 -- L["Which players you see, by the language of their game.\n\nOn: everyone, whatever is ticked below.\nOff: only the languages ticked below (your own by default).\n\nDefault: off."] = ""
@@ -6799,10 +6808,11 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- L["Say"] = ""
 -- L["Yell"] = ""
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
--- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
 -- L["Same zone only"] = ""
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["Starts the search for the quest on your current step."] = ""
 
 -- UI/TrainerPanel.lua
 -- L["Lower rank kept on your bars"] = ""
@@ -6890,7 +6900,6 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- Comm.lua
 -- L["Searching is off inside an instance."] = ""
 -- L["Wait %d s before searching again."] = ""
--- L["No quest to search for: kill, named, loot or group quests in progress."] = ""
 -- L["The finder's channel cannot send right now. Try /polestar finder test."] = ""
 -- L["Search sent on %s for %d quest(s)."] = ""
 -- L["No one found in 5 minutes: no more asking. Press Find a group to try again."] = ""
@@ -6952,7 +6961,6 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- L["Hide the players found (%d)"] = ""
 -- L["Show the players found (%d)"] = ""
 -- L["Searching… asked again every 10 s until someone is found, for up to 5 minutes."] = ""
--- L["No one found yet. Players who search for your quests later show up here."] = ""
 -- L["No one yet. Press Find a group."] = ""
 -- L["Says this line in %s (at most once a minute, only on your click):"] = ""
 -- L["No quest to announce."] = ""
@@ -6962,7 +6970,6 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- L["Leave"] = ""
 -- L["Leaves the group without a word."] = ""
 -- L["The finder's channel is not working: type /polestar finder test to check it."] = ""
--- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
 
 -- UI/PartyBox.lua
 -- L["Quests done"] = ""
@@ -6997,9 +7004,17 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Volver a %s"
