@@ -11,7 +11,10 @@ next forever/horde/30-40/05-arathi-highlands
 # into this file.
 # Added here: Parts of the Swarm (1184), Family Tree (5361 turnin), Khan Dez'hepah (1365),
 # Centaur Bounty (1366), Carved Centaur Totems (93225), Bone Collector (5501), Book of the
-# Ancients (6027), Catch of the Day (5386). The Theramore Docks (1202) is optional because of the
+# Ancients (6027), Catch of the Day (5386), and The Corrupter (1482 -> 1484, Oracle Crystal
+# looted along the northern tip of Sar'theris Strand beside Ranazjar Isle and handed to Maurin
+# Bonesplitter and Takata Steelblade on the existing Ghost Walker Post stop). The Theramore Docks
+# (1202) is optional because of the
 # level 53-57 Theramore guards and level 40-41 threshers around the docks. Goblin Sponsorship (1178)
 # and Wharfmaster Dizzywig (1111) are handed in at Ratchet on the way to the Booty Bay boat, in 03.
 # Left out: Gizelton Caravan (5943), The Kolkar of Desolace (1362). Stinky's Escape (1270) is gated
@@ -264,6 +267,13 @@ step Ghost Walker Post
   accept 1365                         -- Felgur Twocuts: Khan Dez'hepah at Kolkar Village, next
   accept 93225                        -- Gurda Wildmane: totems drop from the Magram centaurs on the southern loop
 
+step Ghost Walker Post: The Corrupter
+  when turnedin 1481
+  when available 1482
+  zone Desolace
+  tip If you did not take Maurin Bonesplitter's next Corrupter quest on the earlier Desolace visit, pick it up now for the Slitherblade Oracles along Sar'theris Strand.
+  accept 1482                         -- Maurin Bonesplitter: Oracle Crystal from Slitherblade Oracles
+
 step Kormek's Hut
   zone Desolace
   tip North-east up the road to Kormek's Hut: Bibbly F'utzbuckle stands outside the hut. His ten Kodo Bones lie in the Kodo Graveyard, picked up on the way back on the southern loop.
@@ -296,10 +306,11 @@ step Ethel Rethor
 
 step Sar'theris Strand and Ranazjar Isle
   zone Desolace
-  tip North-west to the coast at Sar'theris Strand: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water), then swim out to Ranazjar Isle off its northern tip. Click the Serpent Statue to summon Lord Kragaru (38) and take the Book of the Ancients.
+  tip North-west to the coast at Sar'theris Strand: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water), then swim out to Ranazjar Isle off its northern tip. Kill Slitherblade Oracles (34-35) around the northern cove for Maurin's Oracle Crystal, and click the Serpent Statue on the isle to summon Lord Kragaru (38) for the Book of the Ancients.
   kill 4714 quest 6143.1
   kill 4711 quest 6143.2 @37.0,21.9 map 1443
   kill 4712 quest 6143.3
+  collect 6442 quest 1482 @27.7,7.9 map 1443 -- Oracle Crystal, from Slitherblade Oracles
   use 15766 quest 6027.1 @28.2,6.7 map 1443 -- Gem of the Serpent, at the Serpent Statue on Ranazjar Isle
   collect 15803 quest 6027 @28.2,6.7 map 1443 -- Book of the Ancients, from Lord Kragaru at the Serpent Statue
 
@@ -321,8 +332,19 @@ step Ghost Walker Post
   zone Desolace
   tip East along the road to Ghost Walker Post on your way to Mannoroc Coven.
   turnin 5386                         -- Nataka Longhorn
+  turnin 1482                         -- Maurin Bonesplitter
+  accept 1484                         -- Maurin Bonesplitter
+  turnin 1484                         -- Takata Steelblade
   turnin 1365                         -- Felgur Twocuts
   accept 1366                         -- Felgur Twocuts: Centaur Bounty, from the Magram centaurs next
+
+step Ghost Walker Post: The Corrupter
+  when turnedin 1482
+  when available 1484
+  zone Desolace
+  tip If you already handed the Oracle Crystal to Maurin Bonesplitter, take his follow-up for Takata Steelblade beside him.
+  accept 1484                         -- Maurin Bonesplitter
+  turnin 1484                         -- Takata Steelblade
 
 step Valley of Spears
   zone Desolace

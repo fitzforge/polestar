@@ -4553,11 +4553,11 @@
 			"objective": 1,
 			"at": {
 				"map": 1434,
-				"x": 32.0,
+				"x": 32,
 				"y": 20.7,
 				"frame": "era"
 			},
-			"note": "Raptor Mastery (195): pin Lashtail Raptors (35-36) to the northern clearing north of Grom'gol, clear of the Carnivorous Weeds (36-38) further south.",
+			"note": "Raptor Mastery (195): pin Lashtail Raptors (35-36) to the jungle north of Grom'gol (32.0,20.7), clear of Roloch (38, rare) further east and Carnivorous Weeds further south.",
 			"source": {
 				"kind": "client",
 				"ref": "Lashtail Raptor (686, 35-36) spawns on map 1434 at 32.0,20.7 (era frame)"
@@ -4570,11 +4570,11 @@
 			"objective": 1,
 			"at": {
 				"map": 1434,
-				"x": 32.0,
+				"x": 32,
 				"y": 20.7,
 				"frame": "era"
 			},
-			"note": "The Defense of Grom'gol (568): pin Lashtail Raptors (35-36) to the northern clearing north of Grom'gol, clear of the Carnivorous Weeds (36-38) further south.",
+			"note": "The Defense of Grom'gol (568): pin Lashtail Raptors (35-36) to the jungle north of Grom'gol (32.0,20.7), clear of Roloch (38, rare) further east and Carnivorous Weeds further south.",
 			"source": {
 				"kind": "client",
 				"ref": "Lashtail Raptor (686, 35-36) spawns on map 1434 at 32.0,20.7 (era frame)"

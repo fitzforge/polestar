@@ -3611,16 +3611,57 @@ describe('horde-1-40 route rework', () => {
 		assert.ok(all.filter(({ goal }) => goal.quest === 1202).every(({ goal }) => goal.optional), 'Theramore Docks (1202) is optional');
 	});
 
-	test('30-40/05-arathi-highlands & 06-badlands: Stromgarde elites (679/680) group-gated, 1164 dropped, 671 and 97663 added', { skip }, () => {
+	test('30-40/05-arathi-highlands & 06-badlands: Stromgarde elites (679/680) group-gated, 1164 dropped, 671, 79624 and 97663 added', { skip }, () => {
 		const arathi = goals('forever/horde/30-40/05-arathi-highlands.guide');
 		assert.ok(!arathi.some(({ goal }) => goal.quest === 1164), '1164 dropped by agreement with horde-40-60');
-		assert.ok(arathi.some(({ goal }) => is('turnin', 671)(goal)), 'Foul Magics (671) turned in at Hammerfall');
+		assert.ok(arathi.some(({ goal }) => is('accept', 671)(goal)) && arathi.some(({ goal }) => is('turnin', 671)(goal)), 'Foul Magics (671) accepted and turned in at Hammerfall');
+		assert.ok(arathi.some(({ goal }) => is('accept', 79624)(goal)) && arathi.some(({ goal }) => is('turnin', 79624)(goal)), 'Anyone Can Cook (79624) accepted and turned in to Skonk');
+		for (const q of [639, 679, 680]) {
+			const ti = arathi.find(({ goal }) => is('turnin', q)(goal));
+			assert.ok(ti && (ti.step.when || []).some((p) => p.k === 'complete' && !p.neg && [].concat(p.q).includes(q)), `${q} hand-in gated on when complete ${q}`);
+		}
 		for (const q of [679, 680]) {
 			const work = arathi.filter(({ goal }) => goal.quest === q && ['kill', 'collect'].includes(goal.t));
 			assert.ok(work.length > 0 && work.every(({ step }) => (step.when || []).some((p) => p.k === 'group' && !p.neg)), `${q} combat is group-gated`);
 		}
 		const bad = goals('forever/horde/30-40/06-badlands.guide');
 		assert.ok(bad.some(({ goal }) => is('accept', 97663)(goal)) && bad.some(({ goal }) => is('turnin', 97663)(goal)), 'Supplies and Studies (97663) accepted and turned in at Kargath');
+	});
+
+	test('Round 4: Highway Robbery chain (79229-79236) in 02->03, Sacred Flame (1195) required, no hearth in 02-the-barrens', { skip }, () => {
+		const bar = goals('forever/horde/02-the-barrens.guide');
+		assert.ok(!bar.some(({ goal }) => goal.t === 'hearth'), '02-the-barrens has no hearth goal');
+		const b04 = goals('forever/horde/04-the-barrens.guide');
+		assert.ok(b04.some(({ goal }) => is('accept', 1195)(goal) && !goal.optional), '1195 required on Thunder Bluff stop');
+		const tn = goals('forever/horde/30-40/02-thousand-needles.guide');
+		assert.ok(tn.some(({ goal }) => is('accept', 79229)(goal)) && tn.some(({ goal }) => is('turnin', 79229)(goal)) && tn.some(({ goal }) => is('accept', 79235)(goal)), '79229->79235 in 30-40/02');
+		const stv = goals('forever/horde/30-40/03-stranglethorn-vale.guide');
+		assert.ok(stv.some(({ goal }) => is('turnin', 79235)(goal)) && stv.some(({ goal }) => is('turnin', 79236)(goal)), '79235->79236 in 30-40/03 Booty Bay');
+	});
+
+	test('Round 6: Barrens named patrols (883-885), Desolace Corrupter chain (1480-1484), and Arathi Skonk follow-ups (79677-79678)', { skip }, () => {
+		const b04 = goals('forever/horde/04-the-barrens.guide');
+		for (const q of [883, 884, 885]) {
+			assert.ok(b04.some(({ goal }) => is('accept', q)(goal) && !goal.optional) && b04.some(({ goal }) => is('turnin', q)(goal) && !goal.optional), `${q} accepted and turned in to Jorn Skyseer in 04-the-barrens`);
+		}
+		const tn = goals('forever/horde/30-40/02-thousand-needles.guide');
+		const ti1480 = at(tn, 'turnin 1480', is('turnin', 1480));
+		const ac1481 = at(tn, 'accept 1481', is('accept', 1481));
+		const scalp = at(tn, 'collect 6441 quest 1481', (g) => g.t === 'collect' && g.quest === 1481);
+		const ti1481 = at(tn, 'turnin 1481', is('turnin', 1481));
+		const ac1482 = at(tn, 'accept 1482', is('accept', 1482));
+		assert.ok(ti1480 < ac1481 && ac1481 < scalp && scalp < ti1481 && ti1481 < ac1482, '1480 -> 1481 -> Sargeron scalp -> 1482 in 30-40/02');
+		const dm = goals('forever/horde/30-40/04-dustwallow-marsh.guide');
+		const oracle = at(dm, 'collect 6442 quest 1482', (g) => g.t === 'collect' && g.quest === 1482);
+		const ti1482 = at(dm, 'turnin 1482', is('turnin', 1482));
+		const ti1484 = at(dm, 'turnin 1484', is('turnin', 1484));
+		assert.ok(oracle < ti1482 && ti1482 < ti1484, '1482 Oracle Crystal -> 1484 at Ghost Walker Post in 30-40/04');
+		const arathi = goals('forever/horde/30-40/05-arathi-highlands.guide');
+		const ac79677 = at(arathi, 'accept 79677', is('accept', 79677));
+		const haunch = at(arathi, 'collect 213526 quest 79677', (g) => g.t === 'collect' && g.item === 213526);
+		const spice = at(arathi, 'collect 213527 quest 79677', (g) => g.t === 'collect' && g.item === 213527);
+		const ti79678 = at(arathi, 'turnin 79678', is('turnin', 79678));
+		assert.ok(ac79677 < haunch && haunch < spice && spice < ti79678, '79677 -> Wild Gryphon -> Drowned Reef -> 79678 at Skonk in 30-40/05');
 	});
 });
 

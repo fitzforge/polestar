@@ -972,10 +972,10 @@ step Islen Waterseer
   turnin 1528
   accept 1530
 
-step Hearth to the Crossroads
+step The Crossroads
   zone The Barrens
-  tip Hearth back to the Crossroads (if your hearthstone is on cooldown, fly to the Crossroads instead).
-  hearth "The Crossroads"
+  tip Back to the Crossroads (use your hearthstone if it is ready, or fly from Ratchet).
+  goto 51.5,30.3 "The Crossroads"
 
 step Gazrog
   only Warlock

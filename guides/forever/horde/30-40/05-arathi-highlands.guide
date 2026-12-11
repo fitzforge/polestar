@@ -9,15 +9,19 @@ next forever/horde/30-40/06-badlands
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Ward Restocking (92519), and from the 29-31 Hillsbrad guide (level tidy 2026-11-15):
+# Added here: Ward Restocking (92519), Foul Magics (671, accepted at Hammerfall and worked at
+# Northfold Manor right beside the Circle of West Binding on the counter-clockwise Arathi sweep),
+# Anyone Can Cook -> A Quick Grocery Run -> Taste Testing (79624 -> 79677 -> 79678: Illegible
+# Recipe from the Boulderfist ogres handed to Skonk right after Witherbark Village, Hybrid Haunch
+# from the Wild Gryphon just north of Circle of West Binding, Smuggler's Spice Blend from the
+# vein in The Drowned Reef, and turned in to Skonk on the way out of Faldir's Cove), and from the
+# 29-31 Hillsbrad guide (level tidy 2026-11-15):
 # Infiltration (533, 535), Prison Break In (544), Stone Tokens (556), Key to the City (93680), and
 # Hammerfall's chain (655, 672, 674, 675, 676, 677, Silky Sutures 97539).
 # Left out: Lord Aliden Perenolde (507, 508) and WANTED: Baron Vardus (566): Perenolde (41) and
 # Vardus (40) are two to three levels over players here (recorded at about 38), and the next
 # Tarren Mill landing (forever/horde/40-50/05-the-hinterlands, at about 47) is a long detour for
-# grey XP (its slice declined them). Foul Magics (671, 673): Tor'gan gives it in Hammerfall, and
-# its Syndicate hold Northfold Manor by Thoradin's Wall, behind you on this visit; the second part
-# is an elite group quest.
+# grey XP (its slice declined them). Foul Magics part 2 (673) is an elite group quest.
 
 # Alterac and the second Arathi visit at 38-39 (the 2026-11-07 re-order): Strahnbrad and the
 # Dalaran crater from Tarren Mill, then all of Hammerfall's quests in one visit, Arathi from west
@@ -181,15 +185,11 @@ step Thoradin's Wall
 
 step Boulderfist camp
   zone Arathi Highlands
-  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there.
+  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an Illegible Recipe for Skonk later in this guide.
   kill 2562 quest 676.1
   kill 2564 quest 676.2               -- Below ground
-
-step Northfold Manor
-  when onquest 671
-  zone Arathi Highlands
-  tip Just north of the Boulderfist camp, the Syndicate Highwaymen and Mercenaries (30-33) hold Northfold Manor: loot ten Bloodstone Amulets for Tor'gan before heading on to Hammerfall.
-  collect 4495 quest 671 @29.1,28.4 map 1417 -- Bloodstone Amulet, from Northfold Manor Syndicate
+  collect 213422 x1
+  accept 79624 item 213422
 
 step The Shards of Myzrael
   zone Arathi Highlands
@@ -210,7 +210,6 @@ step Hammerfall
   turnin 676                          -- Drum Fel
   accept 677
   turnin 655                          -- Tor'gan
-  turnin 671                          -- Tor'gan: Foul Magics from Northfold Manor
   accept 672                          -- Tor'gan (if not already done in Hillsbrad 29-31)
   accept 701                          -- Tor'gan (if Raising Spirits is already handed in)
   accept 97539                        -- Doctor Gregory Victor, at the south gate. If Doctor Gregory Victor offers nothing, another player may be running his First Aid quest Triage: he can be busy for a few minutes. Wait, then talk to him again.
@@ -251,6 +250,13 @@ step Witherbark Village
   kill 2554 quest 677.1
   kill 2555 quest 677.3
 
+step Skonk
+  when onquest 79624
+  zone Arathi Highlands
+  tip Just south-west of Witherbark Village, Skonk stands on the hill overlooking the southern highlands: hand him the Illegible Recipe and take his shopping list for the loop ahead.
+  turnin 79624                        -- Skonk
+  accept 79677                        -- Skonk: Hybrid Haunch north of West Binding and Smuggler's Spice Blend at Faldir's Cove
+
 step Highland raptors and Plains Creepers
   when onquest 672,97539
   zone Arathi Highlands
@@ -269,12 +275,41 @@ step Hammerfall
   accept 675
   turnin 675                          -- Tor'gan
   accept 701
+  accept 671                          -- Tor'gan: Northfold Manor sits right beside the western circle on the loop ahead
   turnin 677                          -- Drum Fel
   accept 678
 
+# ---------------------------------------------------------------- The circles, Northfold and the south
+
+step The Stone of Outer Binding
+  zone Arathi Highlands
+  tip Head west; the outer circle stands in the middle of the highlands.
+  collect 4485 quest 651              -- Thundering Key
+
+step Circle of West Binding
+  zone Arathi Highlands
+  tip The western circle is near Thoradin's Wall, north-west of the outer one.
+  collect 4483 quest 651              -- Burning Key
+
+step Wild Gryphon
+  zone Arathi Highlands
+  tip Just north of the western circle on the ridge above Thoradin's Wall, kill a Wild Gryphon (40) for Skonk's Hybrid Haunch.
+  collect 213526 quest 79677.1 @23.9,14.8 map 1417 -- Hybrid Haunch, from Wild Gryphon
+
+step Northfold Manor
+  zone Arathi Highlands
+  tip Just east of the western circle, Syndicate Highwaymen and Mercenaries (30-33) hold Northfold Manor: loot ten Bloodstone Amulets for Tor'gan before heading south to the inner circle.
+  collect 4495 quest 671 @29.1,28.4 map 1417 -- Bloodstone Amulet, from Northfold Manor Syndicate
+
+step The Stone of Inner Binding
+  zone Arathi Highlands
+  tip The inner circle lies south of Northfold Manor, east of Stromgarde.
+  turnin 651
+  note The stone's next task needs Fozruk, a level 42 elite who roams west of Hammerfall: leave it.
+
 step Boulderfist Hall
   zone Arathi Highlands
-  tip The Boulderfist Brutes camp outside the ogres' hall, far south-west of Hammerfall; the Magus stand among them. Pull them one at a time.
+  tip South-east to Boulderfist Hall: the Brutes camp outside and the Magus stand among them. Pull them one at a time.
   kill 2566 quest 678.1
   kill 2567 quest 678.2
 
@@ -285,13 +320,14 @@ step Fleshstalker raptors
 
 step Go'shek Farm
   zone Arathi Highlands
-  tip Apothecary Jorell's lab shack stands at Go'shek Farm, north-east of the raptors' plain on the way back to Hammerfall; the case of Packaged Tonics is inside.
+  tip Apothecary Jorell's lab shack stands at Go'shek Farm, north-east of Skonk on the way back to Hammerfall; the case of Packaged Tonics is inside.
   collect 278462 quest 92519 @60.1,59.3 map 1417 -- Packaged Tonics
 
 step Back to Hammerfall
   zone Arathi Highlands
   tip Back north-east to Hammerfall.
   turnin 92519                        -- Doctor Gregory Victor, at the south gate
+  turnin 671                          -- Tor'gan: Foul Magics from Northfold Manor
   turnin 701                          -- Tor'gan
   accept 702
   turnin 678                          -- Drum Fel
@@ -306,24 +342,6 @@ step Boulderfist quests for a group
   tip Drum Fel's next Call to Arms and Korin Fel's The Real Threat are the elite ogres (38-40) in Stromgarde's ogre quarter, on the same group trip as the Sigil.
   accept 679                          -- Drum Fel
   accept 680                          -- Korin Fel, beside him
-
-# ---------------------------------------------------------------- The circles
-
-step The Stone of Outer Binding
-  zone Arathi Highlands
-  tip Head west; the outer circle stands in the middle of the highlands.
-  collect 4485 quest 651              -- Thundering Key
-
-step Circle of West Binding
-  zone Arathi Highlands
-  tip The western circle is near Thoradin's Wall, north-west of the outer one.
-  collect 4483 quest 651              -- Burning Key
-
-step The Stone of Inner Binding
-  zone Arathi Highlands
-  tip The inner circle lies south of the western circle, east of Stromgarde.
-  turnin 651
-  note The stone's next task needs Fozruk, a level 42 elite who roams west of Hammerfall: leave it.
 
 step Stromgarde: Sigil of Strom
   when group 639
@@ -365,7 +383,7 @@ step Doctor Draxlegauge
 
 step The Drowned Reef: kill these as you meet them
   zone Arathi Highlands
-  tip Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.
+  tip Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks, and Skonk's Smuggler's Spice Blend sits on the reef edge at 21.3,84.0.
   tip Careful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy.
   kill 2595 quest 664.1 @18.9,85.0 map 1417 -- Underwater, clear of Prince Nazjak
   collect 4492 quest 666              -- Underwater
@@ -374,6 +392,7 @@ step The Drowned Reef: kill these as you meet them
   collect 4487 quest 662.1            -- Underwater
   collect 4490 quest 662.4            -- Underwater
   collect 4488 quest 662.3            -- Underwater
+  collect 213527 quest 79677.2 @21.28,83.98 map 1417 -- Smuggler's Spice Blend
 
 step Faldir's Cove
   zone Arathi Highlands
@@ -383,12 +402,27 @@ step Faldir's Cove
   accept 668
   turnin 668                          -- Shakes O'Breen
   accept 669                          -- for Fleet Master Seahorn in Booty Bay, around level 41
+
+step Skonk: Taste Testing
+  zone Arathi Highlands
+  tip Head north-east out of Faldir's Cove to Skonk's hill to hand in his ingredients and taste his stew before heading south-west to the Thandol Span.
+  turnin 79677                        -- Skonk
+  accept 79678                        -- Skonk
+  turnin 79678                        -- Skonk
   note The next guide crosses the Thandol Span into the Wetlands and heads for the Badlands.
 
-step Back to Hammerfall
-  when onquest 639,679,680
+step Back to Hammerfall: Sigil of Strom
+  when complete 639
   zone Arathi Highlands
   tip Only if you ran Stromgarde with a group: back to Hammerfall for its hand-ins, then on to the Thandol Span.
   turnin 639                          -- Zengu
+
+step Back to Hammerfall: Call to Arms
+  when complete 679
+  zone Arathi Highlands
   turnin 679                          -- Drum Fel
+
+step Back to Hammerfall: The Real Threat
+  when complete 680
+  zone Arathi Highlands
   turnin 680                          -- Korin Fel
