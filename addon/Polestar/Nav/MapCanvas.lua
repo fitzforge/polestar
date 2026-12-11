@@ -20,12 +20,14 @@
 -- buttons in the caller's code. The map is only read, through
 --   map:GetMapID(), map:GetCanvas(), map:GetCanvasScale(),
 --   map:HasZoomLevels(), map:GetCanvasZoomPercent(), map:GetGlobalPinScale(),
---   map:GetGlobalAlpha(), map:GetPinFrameLevelsManager():GetValidFrameLevel(t)
+--   map:GetGlobalAlpha(), map:GetPinFrameLevelsManager():GetValidFrameLevel(t),
+--   and the scroll container's GetScaleForMinZoom / GetScaleForMaxZoom when the
+--   canvas's own scale diverges from GetCanvasScale()
 -- (each returns a field or works one out, writing nothing) and the canvas's
--- size and place (GetWidth, GetHeight; GetLeft, GetTop, GetEffectiveScale
--- for the gamepad's map cursor, Nav/Pins.lua; with the canvas's parent's
--- GetLeft, GetTop, GetRight, GetBottom and GetEffectiveScale, the view on
--- OpenMap's stitched map, Nav/Pins.lua). Frames on the canvas carry
+-- size, scale and place (GetWidth, GetHeight, GetScale; GetLeft, GetTop,
+-- GetEffectiveScale for the gamepad's map cursor, Nav/Pins.lua; with the
+-- canvas's parent's GetLeft, GetTop, GetRight, GetBottom and GetEffectiveScale,
+-- the view on OpenMap's stitched map, Nav/Pins.lua). Frames on the canvas carry
 -- no field the client's code reads on the frames it finds there (owningMap
 -- on the mouse focus, smartNavigation* and the other SmartNavigation keys
 -- on the buttons it scans): such a field would be Polestar's value in that
@@ -104,16 +106,48 @@ local function fire(view, what, elapsed)
 	end
 end
 
+local cover -- stand-in map for OpenMap's views (below): its canvas holds scale 1 under OpenMap's scaled canvas
+local ZOOM_SPAN = math.log(4) -- zoom percent 1 at four times the unzoomed scale
+
 -- What the map shows now; every call a read.
 local function read(view)
 	local map, canvas = view.map, view.canvas
 	local id = map:GetMapID()
 	local w, h = canvas:GetWidth() or 0, canvas:GetHeight() or 0
-	local s = map.GetCanvasScale and map:GetCanvasScale() or 1
-	if not s or s <= 0 then s = 1 end
+	local mapScale = map.GetCanvasScale and map:GetCanvasScale() or nil
+	-- Prefer the canvas's actual scale when available: addons that zoom the canvas
+	-- directly via Child:SetScale without updating ScrollContainer.currentScale
+	-- leave map:GetCanvasScale() stale (#5995).
+	local canvasScale = map ~= cover and canvas.GetScale and canvas:GetScale() or nil
+	local s = (type(canvasScale) == "number" and canvasScale > 0) and canvasScale
+		or (type(mapScale) == "number" and mapScale > 0) and mapScale
+		or 1
 	local z = 0
-	if map.GetCanvasZoomPercent and (not map.HasZoomLevels or map:HasZoomLevels()) then
-		z = map:GetCanvasZoomPercent() or 0
+	if not map.HasZoomLevels or map:HasZoomLevels() then
+		local diverged = type(canvasScale) == "number" and canvasScale > 0
+			and type(mapScale) == "number" and mapScale > 0
+			and math.abs(canvasScale - mapScale) > 1e-4 * (mapScale > 1 and mapScale or 1)
+		if diverged then
+			local sc = map.ScrollContainer or (canvas.GetParent and canvas:GetParent())
+			local minS, maxS
+			if sc and sc.GetScaleForMinZoom and sc.GetScaleForMaxZoom then
+				local ok1, lo = pcall(sc.GetScaleForMinZoom, sc)
+				local ok2, hi = pcall(sc.GetScaleForMaxZoom, sc)
+				if ok1 and ok2 then minS, maxS = lo, hi end
+			end
+			if (type(minS) ~= "number" or type(maxS) ~= "number") and map.GetScaleForMinZoom and map.GetScaleForMaxZoom then
+				local ok1, lo = pcall(map.GetScaleForMinZoom, map)
+				local ok2, hi = pcall(map.GetScaleForMaxZoom, map)
+				if ok1 and ok2 then minS, maxS = lo, hi end
+			end
+			if type(minS) == "number" and type(maxS) == "number" and maxS > minS then
+				z = (s - minS) / (maxS - minS)
+			else
+				z = math.log(s / mapScale) / ZOOM_SPAN
+			end
+		elseif map.GetCanvasZoomPercent then
+			z = map:GetCanvasZoomPercent() or 0
+		end
 		if z < 0 then z = 0 elseif z > 1 then z = 1 end
 	end
 	local ps = map.GetGlobalPinScale and map:GetGlobalPinScale() or 1
@@ -238,7 +272,6 @@ end
 local WORLD = 947             -- Azeroth: OpenMap's stitched world, above every continent
 local ART_LEVELS = 82         -- the levels over OpenMap's canvas its art takes (its 80, from the canvas's + 2)
 local FILL = 0.5              -- the controller view's map spans this share of the view (across or down)
-local ZOOM_SPAN = math.log(4) -- zoom percent 1 at four times the view that fits the map
 local OM_PIN_LEVELS = { PIN_FRAME_LEVEL_QUEST_BLOB = 1 } -- over `host`'s level; every other kind 2
 
 local om = { zoom = 0 }       -- the view up: frame, canvas, kind, map; zoom (0..1); the place host is set for
@@ -247,7 +280,7 @@ local worldView               -- the world map's view, watched for OpenMap's
 
 -- The stand-in map: what MapCanvas and the modules read of a map, answered
 -- from OpenMap's view (only read) and `host`.
-local cover = {}
+cover = {}
 local coverLevels = {}
 function coverLevels:GetValidFrameLevel(levelType) return host:GetFrameLevel() + (OM_PIN_LEVELS[levelType] or 2) end
 function cover:GetMapID() return om.map end

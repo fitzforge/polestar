@@ -48,8 +48,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
-          OWNER: ${{ github.repository_owner }}
-          OWNER_ID: ${{ github.repository_owner_id }}
+          OWNER: fitzforge
+          OWNER_ID: 146554352
           OWNER_NAME: Fitz
           DENY_SHA256: 37704005b54e643f71e0fd97f375d1f004fc797dd6958a9ca5856ef4cf03ba11
         run: |
@@ -129,7 +129,7 @@ jobs:
     # fails a hand edit to a listed guide; this fails a pull request that changes the list or the
     # seed, so the two cannot be edited together. docs/FORGE.md, "Fixing a generated guide".
     name: Generated guides
-    if: github.event.pull_request.user.login != github.repository_owner
+    if: github.event.pull_request.user.login != 'fitzforge'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

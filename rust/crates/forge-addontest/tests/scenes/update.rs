@@ -259,7 +259,7 @@ emit({{ lines = Scene.since(Scene.atLogin).lines, loaded = loaded }})"#,
 	assert!(line.contains("Polestar no longer uses these folders ("), "{line}");
 	let mut sorted = folded.clone();
 	sorted.sort();
-	assert!(line.contains(&format!("({}): since 0.4.3", sorted.join(", "))), "every old folder named, none else: {line}");
+	assert!(line.contains(&format!("({}): they are now inside Polestar", sorted.join(", "))), "every old folder named, none else: {line}");
 }
 
 /// Budgets (CPU ms, quiet machine), about 5x 0.4.1.1's: PLAYER_LOGIN through the login's timers (the guide placed

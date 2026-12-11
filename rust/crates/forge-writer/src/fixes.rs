@@ -16,7 +16,9 @@
 //!   `use … quest 4506.1`, and the saber is clicked beside Winna).
 //! - **guide-fixes**: step content that is neither data nor route, at a goal's step:
 //!   `{ id, at: { quest, goal: "accept" | "turnin" | "complete" | "objective", objective? }, tip }`
-//!   A `collect` anchor names `quest` and `item` for a `goalNote` on that item's collection line.
+//!   A `collect` anchor names `quest` and `item` for a `goalNote` or `rows` on that item's collection line
+//!   (`collect <item> … quest <quest>`; for a quest handed in straight from the bags, `turnin <quest>
+//!   direct`, with no such line: the item's lines that name no quest, as the Scourgestones', #3917).
 //!   The `tip` field sets the step's `tip`; `goalNote` replaces only the goal's inline note; `optional: true` marks
 //!   only the goal optional, including its along copies (each change uses a separate record).
 //!   `level: N` puts a `level N` gate right before the anchor goal (with `after: true`, right after
@@ -183,7 +185,17 @@ fn anchor_lines(lines: &[String], a: &Anchor) -> Vec<usize> {
 	let code = |l: &String| split_comment(l).0.to_string();
 	let find = |f: &dyn Fn(&str) -> bool| -> Vec<usize> { lines.iter().enumerate().filter(|(_, l)| f(&code(l))).map(|(i, _)| i).collect() };
 	match a {
-		Anchor::Collect(q, item) => find(&|c| re!(r"^\s+collect\s+(\d+)\b.*?\bquest\s+(\d+)(?:\.\d+)?(?:\s|$)").captures(c).is_some_and(|m| m[1] == item.to_string() && m[2] == q.to_string())),
+		Anchor::Collect(q, item) => {
+			let exact = find(&|c| re!(r"^\s+collect\s+(\d+)\b.*?\bquest\s+(\d+)(?:\.\d+)?(?:\s|$)").captures(c).is_some_and(|m| m[1] == item.to_string() && m[2] == q.to_string()));
+			// A quest handed in straight from the bags (`turnin Q direct`, never in the log) has its items
+			// gathered on lines that name no quest (the Scourgestones, #3917): in a guide with that hand-in
+			// and no line naming the quest, the item's quest-less lines.
+			let direct = !find(&|c| re!(r"^\s+turnin\s+(\d+)\b.*\bdirect\b").captures(c).is_some_and(|m| m[1] == q.to_string())).is_empty();
+			if !exact.is_empty() || !direct {
+				return exact;
+			}
+			find(&|c| re!(r"^\s+collect\s+(\d+)(?:\s|$)").captures(c).is_some_and(|m| m[1] == item.to_string()) && !re!(r"\bquest\s+\d").is_match(c))
+		}
 		Anchor::Giver(q) => find(&|c| re!(r"^\s+accept\s+(\d+)(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
 		Anchor::Ender(q) => find(&|c| re!(r"^\s+turnin\s+(\d+)(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
 		Anchor::Complete(q) => find(&|c| re!(r"^\s+complete\s+(\d+)(?:\.\d+)?(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
@@ -1829,6 +1841,39 @@ mod tests {
 		let (again, rows) = run(&out, json!({}), fixes, &[654]);
 		assert_eq!(again, out, "each line once");
 		assert!(rows.iter().all(|r| r.state == "redundant"), "{rows:?}");
+	}
+
+	#[test]
+	fn scourgestone_steps_ask_for_the_commission_worn() {
+		// #3917: Scourgestones drop only while the Argent Dawn Commission (12846) is worn. Their collect lines
+		// name no quest (each is handed in straight from the bags, `turnin Q direct`), so the records' collect
+		// anchors land on the item's quest-less lines; the Commission's hand-in gets the trinket put on.
+		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let fixes = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 3917).cloned().collect::<Vec<_>>() });
+		let data = Data::default();
+		let run_as = |text: &str, faction: &str| {
+			let mut tree = BTreeMap::from([("g.guide".to_string(), text.to_string())]);
+			let rows = apply(&mut tree, &["g.guide".into()], &[5401, 5402, 5403, 5405, 5510].into_iter().collect(), Some(faction), Records { places: None, guide_fixes: Some(&fixes) }, Some(&data));
+			(tree["g.guide"].clone(), rows.into_iter().filter(|r| r.state != "not for this start").collect::<Vec<_>>())
+		};
+		let alliance = "guide forever/alliance/50-60/04-western-plaguelands\n\nstep Argent Officer Pureheart\n  when !turnedin 5503\n  tip No Argent Dawn Commission yet? Pureheart gives you one here: the scourgestone quests need it.\n  turnin 5401 direct\n\nstep Sorrow Hill: kill these as you meet them\n  zone Western Plaguelands\n  collect 12840 x20 -- Minion's Scourgestone\n\nstep The Writhing Haunt: kill these as you meet them\n  zone Western Plaguelands\n  collect 12841 x10 -- Invader's Scourgestone\n  kill 1817 quest 4984.1\n\nstep Argent Officer Pureheart\n  when has 12840 x20\n  turnin 5402 direct\n\nstep Argent Officer Pureheart\n  when has 12841 x10\n  turnin 5403 direct\n";
+		let (out, rows) = run_as(alliance, "Alliance");
+		assert!(out.contains("  tip No Argent Dawn Commission yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn.\n  turnin 5401 direct\n  equip 12846\n"), "{out}");
+		assert!(out.contains("  zone Western Plaguelands\n  equip 12846 -- Scourgestones drop only while you wear it\n  collect 12840 x20 -- Minion's Scourgestone\n"), "{out}");
+		assert!(out.contains("  equip 12846 -- Scourgestones drop only while you wear it\n  collect 12841 x10 -- Invader's Scourgestone\n  kill 1817"), "{out}");
+		assert_eq!(rows.len(), 4, "{rows:?}");
+		assert!(rows.iter().all(|r| r.state == "applied"), "{rows:?}");
+		let (again, rows) = run_as(&out, "Alliance");
+		assert_eq!(again, out, "each line once");
+		assert!(rows.iter().all(|r| r.state == "redundant"), "{rows:?}");
+
+		let horde = "guide forever/horde/50-60/05-eastern-plaguelands\n\nstep Pestilent Scar\n  collect 12840 x20 optional\n\nstep Back to Light's Hope Chapel\n  turnin 5510 direct optional\n\nstep Terrordale: kill these as you meet them\n  collect 15043 quest 5901\n  collect 12840 x20 optional -- Minion's Scourgestones\n";
+		let (out, rows) = run_as(horde, "Horde");
+		assert_eq!(out.matches("  equip 12846 optional -- Scourgestones drop only while you wear it\n  collect 12840 x20 optional").count(), 2, "{out}");
+		assert!(rows.iter().any(|r| r.id == "3917-horde-minions-scourgestones-equip" && r.state == "applied"), "{rows:?}");
+		// A guide without the direct hand-in keeps its quest-less collect lines as they are.
+		let (out, _) = run_as(&horde.replace("turnin 5510 direct optional", "turnin 5510"), "Horde");
+		assert!(!out.contains("equip 12846"), "{out}");
 	}
 
 	#[test]

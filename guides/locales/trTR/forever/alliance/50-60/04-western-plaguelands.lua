@@ -123,7 +123,7 @@ return {
 
 	-- Step 23: Argent Officer Pureheart
 	-- {quest:5401} Argent Dawn Commission
-	["No {quest:5401} yet? Pureheart gives you one here: the scourgestone quests need it."] = "Henüz {quest:5401} yok mu? Pureheart burada sana bir tane verir: Scourgestone görevleri için gerekir.",
+	["No {quest:5401} yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn."] = "",
 
 	-- Step 24: The Andorhal watchtowers
 	["The Andorhal watchtowers"] = "Andorhal gözetleme kuleleri",
@@ -163,9 +163,10 @@ return {
 	-- Step 27: Sorrow Hill: kill these as you meet them
 	-- {area:197} Sorrow Hill
 	["{area:197}: kill these as you meet them"] = "{area:197}: bunları karşına çıktıkça öldür",
-	-- {quest:5401} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
+	-- {item:12846} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul · Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
-	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {quest:5401} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "Skeletal Flayers ve Slavering Ghouls kampın kuzeyindeki tarlalarda dolaşır; {quest:5401} takılıyken buradaki tüm Scourge yaratıkları Scourgestone düşürür (önce onu trinket olarak kuşan).\nDikkat: Bu ölümsüzler seni çok uzaktan fark eder ve biri çekildiğinde yakındaki diğer ölümsüzler de savaşa katılır.\nDikkat: {npc:10411} (3 doğma noktası, 15 dk'da yeniden doğar) savaş dışındayken görünmez olur ve savaş başlayınca Rockwing Gargoyles çağırır.",
+	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {item:12846} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "Skeletal Flayers ve Slavering Ghouls kampın kuzeyindeki tarlalarda dolaşır; {item:12846} takılıyken buradaki tüm Scourge yaratıkları Scourgestone düşürür (önce onu trinket olarak kuşan).\nDikkat: Bu ölümsüzler seni çok uzaktan fark eder ve biri çekildiğinde yakındaki diğer ölümsüzler de savaşa katılır.\nDikkat: {npc:10411} (3 doğma noktası, 15 dk'da yeniden doğar) savaş dışındayken görünmez olur ve savaş başlayınca Rockwing Gargoyles çağırır.",
+	["Scourgestones drop only while you wear it"] = "",
 
 	-- Step 28: Marlene Redpath
 	-- {area:3197} Chillwind Camp · {npc:10927} Marlene Redpath · {area:197} Sorrow Hill · {quest:5142} Little Pamela · {area:2262} Darrowshire
@@ -216,8 +217,8 @@ return {
 	-- Step 35: Writhing Haunt: kill these as you meet them
 	-- {area:202} Writhing Haunt
 	["{area:202}: kill these as you meet them"] = "{area:202}: karşına çıktıkça bunları öldür",
-	-- {item:12841} Invader's Scourgestone · {quest:5401} Argent Dawn Commission
-	["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}: öldürürken {quest:5401} takılı olsun",
+	-- {item:12841} Invader's Scourgestone · {item:12846} Argent Dawn Commission
+	["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}: öldürürken {item:12846} takılı olsun",
 
 	-- Step 37: Diseased Grizzlies
 	["Diseased Grizzlies"] = "Diseased Grizzlies",
@@ -478,4 +479,9 @@ return {
 	-- Step 94: Boat to Theramore
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook
 	["Take the boat to Theramore: {zone:2482}, the next guide, starts with the flight to {area:2255}."] = "Theramore'a giden gemiye bin: sıradaki rehber {zone:2482}, {area:2255}'a uçuşla başlar.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["No {quest:5401} yet? Pureheart gives you one here: the scourgestone quests need it."] = "Henüz {quest:5401} yok mu? Pureheart burada sana bir tane verir: Scourgestone görevleri için gerekir.",
+	-- ["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {quest:5401} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "Skeletal Flayers ve Slavering Ghouls kampın kuzeyindeki tarlalarda dolaşır; {quest:5401} takılıyken buradaki tüm Scourge yaratıkları Scourgestone düşürür (önce onu trinket olarak kuşan).\nDikkat: Bu ölümsüzler seni çok uzaktan fark eder ve biri çekildiğinde yakındaki diğer ölümsüzler de savaşa katılır.\nDikkat: {npc:10411} (3 doğma noktası, 15 dk'da yeniden doğar) savaş dışındayken görünmez olur ve savaş başlayınca Rockwing Gargoyles çağırır.",
+	-- ["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}: öldürürken {quest:5401} takılı olsun",
 }

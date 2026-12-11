@@ -98,6 +98,7 @@ function Hooks.QuestRows(owner, fn) return register("row", owner, fn) end
 
 -- Runs every callback of a kind; returns how many ran without error.
 local function run(kind, ...)
+	if ns.LiteMode and ns.LiteMode() then return 0 end
 	local list = lists[kind]
 	local n = #list
 	if n == 0 then return 0 end
@@ -310,6 +311,7 @@ Hooks.OnObjectTooltip = objectTooltip
 -- tooltip whose data cannot be read (secret values) keeps its rows.
 local ROW_TYPES = { "QuestTitle", "QuestObjective", "QuestPlayer" }
 local function questRow(tooltip, row, rowType)
+	if ns.LiteMode and ns.LiteMode() then return nil end
 	if tooltip ~= GameTooltip or forbidden(tooltip) or #lists.row == 0 then return nil end
 	if type(row) ~= "table" or secret(row) then return nil end
 	local info = tooltip.processingInfo

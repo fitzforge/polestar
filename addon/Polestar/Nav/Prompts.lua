@@ -172,7 +172,7 @@ end
 function Prompts.Wanted()
 	-- Travel keeps its current leg during flight, but its cast cannot be used there.
 	if ns.Compat.IsOnTaxi() then return nil end
-	if not ns.Get("nav.castPrompt") or not ns.Get("nav.arrow") or not ns.GuideWindowOn() or ns.ArrowHidden() or pauseDropsGuide() then return nil end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("nav.castPrompt") or not ns.Get("nav.arrow") or not ns.GuideWindowOn() or ns.ArrowHidden() or pauseDropsGuide() then return nil end
 	return Prompts.ActionOf((currentLeg()))
 end
 
@@ -679,7 +679,10 @@ end
 
 -- Nav calls these: the once-a-second tick, nav.* settings.
 Prompts.Update = update
-function Prompts:Refresh() update() end
+function Prompts:Refresh(reason)
+	if reason == "tick" and not applied.kind and not want.kind and not queued.travel and not (button and button:IsShown()) then return end
+	update()
+end
 function Prompts:OnSettings()
 	update()
 	replace()

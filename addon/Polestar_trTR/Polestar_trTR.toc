@@ -20,7 +20,7 @@
 ## Title-zhTW: Polestar - 土耳其語
 ## Notes-zhTW: Polestar 的介面與指南文字。語言：土耳其語。沒有土耳其語用戶端：在 Polestar 的語言設定中選擇，遊戲名稱保持用戶端的名稱。
 ## Author: Polestar
-## Version: 0.4.5
+## Version: 0.4.5.1
 ## Category: Polestar
 ## Group: Polestar
 ## LoadOnDemand: 1

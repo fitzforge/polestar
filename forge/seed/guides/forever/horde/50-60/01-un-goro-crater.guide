@@ -531,6 +531,7 @@ step The Bulwark
   accept 5096
   accept 5405                         -- Argent Officer Garush
   turnin 5405
+  equip 12846
   accept 5407 optional
   accept 5408 optional
 # ---------------------------------------------------------------- Western Plaguelands
