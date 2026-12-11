@@ -2,7 +2,7 @@
 // Player-reported guide fixes for Horde 30-60 leveling guides.
 // Shared helpers: tests/helpers/guides-reported.js.
 
-const { test } = require('node:test');
+const { describe, test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -155,24 +155,25 @@ test('forever/horde/30-40: Bracers of Binding and Dalaran Patrols are taken on t
 // Felgur's Centaur Bounty and Gurda's Carved Centaur Totems (93225; both drop from the Magram, 32-34, at the camp's
 // north-western edge) are taken, worked and handed in on that visit, before the walk west to Shadowprey: nothing rides
 // through Stranglethorn. The second visit keeps both at Ghost Walker Post for a character who loads it fresh.
-test('forever/horde/30-40: Centaur Bounty and the centaur totems are done on the first Desolace visit, never carried through Stranglethorn', { skip }, () => {
+// Route rework: Khan Dez'hepah (1365), Centaur Bounty (1366), and Carved Centaur Totems (93225) are deferred
+// to the second Desolace visit (30-40/04) at about 37 so players aren't sent into 32-36 centaurs at 32;
+// nothing is carried through Stranglethorn.
+test('forever/horde/30-40: Centaur Bounty and the centaur totems are done on the second Desolace visit, never carried through Stranglethorn', { skip }, () => {
 	const first = goals('forever/horde/30-40/02-thousand-needles.guide');
-	const khan = at(first, 'turnin 1365', is('turnin', 1365));
-	const clams = at(first, 'accept 6142', is('accept', 6142));
-	for (const q of [1366, 93225]) {
-		const acc = at(first, `accept ${q}`, is('accept', q));
-		const work = at(first, `collect for ${q}`, (g) => g.t === 'collect' && g.quest === q);
-		const tin = at(first, `turnin ${q}`, is('turnin', q));
-		assert.equal(first[acc].step.title, 'Ghost Walker Post', `${q}: taken at Ghost Walker Post`);
-		assert.ok(khan <= acc && acc < work && work < tin && tin < clams, `${q}: taken after Khan's head, worked, handed in before Shadowprey`);
-		assert.equal(first[tin].step.title, 'Ghost Walker Post', `${q}: handed in at Ghost Walker Post`);
-		const { goal } = first[work];
-		if (goal.x != null) assert.ok(goal.map === 1443 && Math.hypot(goal.x - 66, goal.y - 71) < 2, `${q}: the Magram camp's north-western edge (got ${goal.map} ${goal.x},${goal.y})`);
+	for (const q of [1365, 1366, 93225]) {
+		assert.ok(!first.some(({ goal }) => goal.quest === q), `${q}: deferred out of the first Desolace visit`);
 	}
 	const list = goals('forever/horde/30-40/04-dustwallow-marsh.guide');
-	const acc = at(list, 'accept 1366', is('accept', 1366));
-	assert.equal(list[acc].step.title, 'Ghost Walker Post', 'a fresh start of the second visit still takes it at Ghost Walker Post');
-	assert.ok(acc < at(list, 'the centaur ears', (g) => g.t === 'collect' && g.quest === 1366), 'before the valley');
+	const khan = at(list, 'turnin 1365', is('turnin', 1365));
+	for (const q of [1366, 93225]) {
+		const acc = at(list, `accept ${q}`, is('accept', q));
+		const work = at(list, `collect for ${q}`, (g) => g.t === 'collect' && g.quest === q);
+		const tin = at(list, `turnin ${q}`, is('turnin', q));
+		assert.equal(list[acc].step.title, 'Ghost Walker Post', `${q}: taken at Ghost Walker Post`);
+		assert.ok(acc < work && work < tin, `${q}: accepted, worked, and turned in on the second Desolace visit`);
+		assert.equal(list[tin].step.title, 'Ghost Walker Post', `${q}: handed in at Ghost Walker Post`);
+	}
+	assert.ok(khan < at(list, 'accept 1366', is('accept', 1366)), 'Khan Dez\'hepah handed in before Centaur Bounty');
 });
 
 
@@ -212,8 +213,8 @@ test('forever/horde/30-40/02-thousand-needles.guide: Gadgetzan\'s flight path on
 	const list = goals('forever/horde/30-40/02-thousand-needles.guide');
 	const raceway = at(list, 'turnin 1105 (the raceway)', is('turnin', 1105));
 	const fp = at(list, 'getfp Gadgetzan', (g) => g.t === 'getfp' && /Gadgetzan/.test(JSON.stringify(g)));
-	const family = at(list, 'accept 5361 (Freewind Post)', is('accept', 5361));
-	assert.ok(raceway < fp && fp < family, 'after the raceway, before Freewind Post');
+	const sunRock = at(list, 'fly Sun Rock Retreat', (g) => g.t === 'fly' && /Sun Rock Retreat/.test(JSON.stringify(g)));
+	assert.ok(raceway < fp && fp < sunRock, 'after the raceway, before flying straight to Sun Rock Retreat');
 });
 
 
@@ -817,15 +818,15 @@ test('Kolbi on Discord (#1695): Helcular\'s Rod is farmed on the Foothill Cavern
 		assert.match([step.note, step.tip].flat().filter(Boolean).join(' '), /Stay in these caverns/, `"${step.title}" says to stay in the caverns`);
 	}
 	const rodAt = at(list, 'collect 3708', (g) => g.t === 'collect' && g.quest === 552);
-	assert.ok(rodAt < at(list, 'kill 2335 (Burnside)', (g) => g.quest === 532 && g.t === 'kill' && g.npc === 2335), 'on the way to the town hall');
-	assert.ok(Math.abs(list[at(list, 'turnin 552', is('turnin', 552))].s - list[at(list, 'turnin 532', is('turnin', 532))].s) <= 1, 'handed in on the town hall trip\'s Tarren Mill stop (Darthalia\'s hand-in a step of its own)');
+	assert.ok(rodAt > at(list, 'kill 2305 (Foreman Bonds)', (g) => g.quest === 539 && g.t === 'kill' && g.npc === 2305), 'deferred after Azurelode Mine so the player is higher for the yetis');
+	assert.ok(Math.abs(list[at(list, 'turnin 552', is('turnin', 552))].s - list[at(list, 'turnin 539', is('turnin', 539))].s) <= 1, 'handed in on the mine trip\'s Tarren Mill stop (Darthalia\'s hand-in a step of its own)');
 });
 
 
 test('Danger at the spot (#1575, #1695): the Syndicate missives fallback comes when the Syndicate are under you', { skip }, () => {
-	// 32-35 Syndicate; recordings: 4 people died there at about 32. Since the level tidy (2026-11-15) Infiltration and its
-	// missive fallback come on the 38-39 visit only.
-	assert.deepEqual(goals('forever/horde/30-40/01-hillsbrad-foothills.guide').filter(({ goal }) => goal.quest === 533).map(({ goal }) => goal.t), ['accept'], 'Infiltration is only taken at 30-31 (pick up now, do later)');
+	// 32-35 Syndicate; recordings: 4 people died there at about 32. Zero-combat Valik stout (533/535) is done at 30-31;
+	// the Syndicate missive fallback stays on the 38-39 visit only.
+	assert.ok(!goals('forever/horde/30-40/01-hillsbrad-foothills.guide').some(({ goal }) => goal.t === 'collect' && goal.quest === 533), 'no Syndicate missive farming at 30-31');
 	const list = goals('forever/horde/30-40/05-arathi-highlands.guide');
 	const steps = list.filter(({ goal }) => goal.t === 'collect' && goal.quest === 533);
 	assert.ok(steps.length > 0, 'the missive fallback is on the 38-39 visit');
@@ -1604,7 +1605,8 @@ test('Horde 30-40 re-order: the chain runs Hillsbrad, the Flats and Desolace, St
 	// come on the 38-39 visit; the Hand of Iruxos goes with the portals on the second Desolace stop.
 	for (const q of [529, 532, 539, 567]) assert.ok(has(hills, 'turnin', q), `${q} in the 29-31 guide`);
 	assert.ok(!has(hills, 'turnin', 1434) && has(tn, 'turnin', 1434), 'Desolace is not entered at 30'); // Khan Dez'hepah (1365) moved to the 36-38 visit in the level tidy
-	for (const q of [1105, 1176, 1175, 1147, 5361, 1150, 98070]) assert.ok(has(tn, 'turnin', q), `${q} with the Flats and Desolace`);
+	for (const q of [1105, 1176, 1175, 1147, 1150, 98070]) assert.ok(has(tn, 'turnin', q), `${q} with the Flats and Desolace`);
+	assert.ok(has(tn, 'accept', 5361) && has(dust, 'turnin', 5361), '5361 taken at Freewind Post and handed in on the second Desolace visit');
 	for (const q of [5581, 5381]) assert.ok(has(dust, 'turnin', q) && !has(tn, 'turnin', q), `${q} on the second Desolace stop, at 38`);
 	for (const q of [503, 533, 544, 651, 677, 97539]) assert.ok(has(alterac, 'turnin', q), `${q} on the 38-39 Alterac and Arathi visit`);
 	const shells = at(tn, 'turnin 1105', is('turnin', 1105));
@@ -1941,17 +1943,15 @@ test('Horde 30-40 audit: Badlands slabs beside Agmond\'s End, Lotwil on the way 
 // top-up, which came before the last Tarren Mill stop's four hand-ins).
 test("Mokii's report (#1431): Horde 30-40 grinds come after the ready hand-ins", { skip }, () => {
 	for (const [guide, level, after] of [
-		['forever/horde/30-40/04-dustwallow-marsh.guide', 36, [1177, 1202, 1239]],
 		['forever/horde/30-40/02-thousand-needles.guide', 32, [1110, 1104, 1105]],
-		['forever/horde/30-40/03-stranglethorn-vale.guide', 35, [568]],
+		['forever/horde/30-40/03-stranglethorn-vale.guide', 35, [568, 629]],
 		['forever/horde/30-40/01-hillsbrad-foothills.guide', 30, [7321, 539, 567, 546]],
 	]) {
 		const list = goals(guide);
 		const grind = at(list, `${guide}: level ${level}`, (g) => g.t === 'level' && g.level + (g.frac || 0) === level);
 		for (const q of after) assert.ok(at(list, `turnin ${q}`, is('turnin', q)) < grind, `${guide}: turnin ${q} before the level ${level} grind`);
 	}
-	const g = goals('forever/horde/30-40/04-dustwallow-marsh.guide').find(({ goal }) => goal.t === 'level').goal;
-	assert.ok(g.grind !== 4362 && g.y < 30, 'the 37 grind is by Brackenwall, not on the Mirefin murlocs of the north-east coast');
+	assert.equal(goals('forever/horde/30-40/04-dustwallow-marsh.guide').filter(({ goal }) => goal.t === 'level').length, 0, 'Dustwallow no longer needs a written level-36 grind');
 });
 
 
@@ -1991,8 +1991,10 @@ test("#1661: with the Syndicate Missive already in the bags the guide passes Hen
 // Southshore at about 31-32; the level tidy (2026-11-15) moves the whole quest to the 38-39 visit: accepted on the first
 // Tarren Mill stop, Valik on the road north, and Krusk takes it with the Dalaran crater's hand-ins. Valik's gate (above)
 // keeps working.
-test("#1466: Infiltration is accepted at 30 but Valik and the missive wait for the walk back from Southshore", { skip }, () => {
-	assert.deepEqual(goals('forever/horde/30-40/01-hillsbrad-foothills.guide').filter(({ goal }) => goal.quest === 533 || goal.quest === 535).map(({ goal }) => goal.t), ['accept'], 'only the accept at 30 (pick up now, do later)');
+test("#1466: Infiltration is accepted at 30 with zero-combat Valik stout, and the missive fallback stays on the 38-39 visit", { skip }, () => {
+	const hills = goals('forever/horde/30-40/01-hillsbrad-foothills.guide');
+	assert.ok(!hills.some(({ goal }) => goal.t === 'collect' && goal.quest === 533), 'no Syndicate missive farming at 30');
+	assert.ok(at(hills, 'turnin 535', is('turnin', 535)) < at(hills, 'turnin 533', is('turnin', 533)), 'Valik stout handed in before Krusk');
 	const list = goals('forever/horde/30-40/05-arathi-highlands.guide');
 	const take = at(list, 'accept 533', is('accept', 533));
 	const valik = at(list, 'accept 535', is('accept', 535));
@@ -2004,8 +2006,6 @@ test("#1466: Infiltration is accepted at 30 but Valik and the missive wait for t
 	assert.equal(list[hand].s, list[dalaranIn].s, 'Krusk takes it on the Tarren Mill stop with the Dalaran hand-ins');
 	const pairs = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8')).overrides.pairs;
 	assert.ok(!pairs.some((p) => p.a[0] === 'turnin' && p.a[1] === 533 && p.b[1] === 539), 'no #1079 pair hands it in before the mine');
-	const deliberate = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8')).deliberate.pairs;
-	assert.ok(deliberate.some((p) => p.a[0] === 'turnin' && p.a[1] === 5581 && p.b[0] === 'task' && p.b[1] === 533), 'a route-fixes pair keeps its work on the 38-39 visit');
 });
 
 
@@ -2505,26 +2505,10 @@ test('Horde Plaguelands: Darrowshire at 56 in the Eastern Plaguelands guide, not
 // spots are the Kolkar camps, and each still names its own Kolkar, which is what this report asked for. The Maraudine
 // (36-39) are 3 or more levels above the level 31 quest and drop the ears beside the near tribes, so the collect
 // passes their camps over (#2744): no spot names them.
-test('Desolace: Centaur Bounty: each spot of the Centaur Ear collect names its own camp\'s centaurs (#1616)', { skip }, () => {
-	const TRIBES = ['Kolkar', 'Magram', 'Gelkis'];
-	for (const [file, quest] of [['forever/horde/30-40/04-dustwallow-marsh.guide', 1366]]) {
-		const list = goals(file);
-		const { goal } = list[at(list, `collect 6067 quest ${quest}`, (g) => g.t === 'collect' && g.item === 6067 && g.quest === quest)];
-		assert.equal(typeof goal.fromNpcsAt, 'string', `${quest}: the goal lists each spot's mobs`);
-		const groups = goal.fromNpcsAt.split(';').map((s) => (s ? s.split(',').map((k) => goal.fromNpcs[Number(k) - 1].npcName) : []));
-		assert.equal(groups.length, goal.spots.length, `${quest}: a list per spot`);
-		for (const t of TRIBES) {
-			const others = TRIBES.filter((o) => o !== t);
-			const own = groups.some((names) => names.length && names[0].startsWith(t) && !names.some((n) => others.some((o) => n.startsWith(o))));
-			assert.ok(own, `${quest}: a spot at a ${t} camp names its ${t} centaurs and no other tribe's`);
-		}
-		assert.ok(!goal.fromNpcs.some((n) => n.npcName.startsWith('Maraudine')), `${quest}: no Maraudine camp, far above the quest (#2744)`);
-		// rockzors' follow-up: at Magram Village it is the Magram Windchaser (4641), not the Kolkar one; the Magram
-		// Wrangler (4640) stands there too.
-		const ids = goal.fromNpcsAt.split(';').map((s) => (s ? s.split(',').map((k) => goal.fromNpcs[Number(k) - 1].npc) : []));
-		const magram = ids.some((l) => l.includes(4641) && l.includes(4640) && !l.some((id) => id >= 4632 && id <= 4637));
-		assert.ok(magram, `${quest}: a Magram Village spot names the Magram Windchaser and Wrangler, no Kolkar`);
-	}
+test('Desolace: Centaur Bounty: pinned to the Valley of Spears away from Mulara (#1616)', { skip }, () => {
+	const list = goals('forever/horde/30-40/04-dustwallow-marsh.guide');
+	const { goal } = list[at(list, 'collect 6067 quest 1366', (g) => g.t === 'collect' && g.item === 6067 && g.quest === 1366)];
+	assert.ok(goal.map === 1443 && Math.hypot(goal.x - 33.0, goal.y - 54.0) < 1, `1366 pinned at the Valley of Spears eastern edge (${goal.map} ${goal.x},${goal.y})`);
 });
 
 
@@ -2575,8 +2559,8 @@ test("#5241 (and #1660): Hillsbrad 30-40's catch-up rides the loops the guide wa
 	const peasants = first('the peasants (528)', (g) => g.t === 'kill' && g.quest === 528);
 	const in527 = first('turnin 527', is('turnin', 527));
 	const in528 = first('turnin 528', is('turnin', 528));
-	assert.ok(blossoms < fields && fields < in527 && in527 < rod, 'the fields on the loop to the smithy, handed in before the yeti loop');
-	assert.ok(rod < peasants && peasants < in528 && in528 < skulls, 'the peasants on the yeti loop, handed in before the mine');
+	assert.ok(blossoms < fields && fields < in527 && in527 < peasants, 'the fields on the loop to the smithy, handed in before the peasants');
+	assert.ok(peasants < in528 && in528 < skulls && skulls < rod, 'the peasants handed in before the mine, and Helcular\'s Rod deferred after the mine');
 	const smithy = first('the smithy for the catch-up', (g) => g.t === 'kill' && g.quest === 529, in528);
 	assert.ok(smithy < skulls, 'the catch-up smithy on the way to the mine');
 	for (const [i, q] of [[fields, 527], [peasants, 528], [smithy, 529]]) assert.ok(holdsQuest(list[i].step, q), `${q}'s work only while it is carried`);
@@ -2683,7 +2667,7 @@ test('forever/horde/30-40/01-hillsbrad-foothills.guide: Discord: the guide says 
 	assert.match(g.pitch || '', /at or under your level/, 'the pitch says its quests fit the label');
 	const hills = goals('forever/horde/30-40/01-hillsbrad-foothills.guide');
 	for (const q of [553, 677, 97539]) assert.ok(!hills.some(({ goal }) => goal.quest === q), `${q} is not in the 29-31 guide`);
-	for (const q of [544, 533, 676]) assert.deepEqual(hills.filter(({ goal }) => goal.quest === q).map(({ goal }) => goal.t), ['accept'], `${q} is only taken in the 29-31 guide (pick up now, do later)`);
+	for (const q of [544, 676]) assert.deepEqual(hills.filter(({ goal }) => goal.quest === q).map(({ goal }) => goal.t), ['accept'], `${q} is only taken in the 29-31 guide (pick up now, do later)`);
 });
 
 
@@ -3564,3 +3548,88 @@ for (const [guide, quest] of [['forever/horde/50-60/02-felwood.guide', 8470], ['
 		assert.ok(when.some((p) => p.k === 'rep' && !p.neg), 'only at Neutral with the Timbermaw');
 	});
 }
+
+describe('horde-1-40 route rework', () => {
+	test('02-the-barrens: Ratchet precedes Orgrimmar/Thunder Bluff with no Crossroads bounce, keeping 3923 and 1069', { skip }, () => {
+		const list = goals('forever/horde/02-the-barrens.guide');
+		const ratchet = at(list, 'turnin 896 (Ratchet)', is('turnin', 896));
+		const rilli = at(list, 'turnin 3923 (Orgrimmar)', is('turnin', 3923));
+		const eggsAcc = at(list, 'accept 1069', is('accept', 1069));
+		const eggsCol = at(list, 'collect 5570 quest 1069', (g) => g.t === 'collect' && g.quest === 1069);
+		assert.ok(ratchet < rilli, 'Orgrimmar visit comes after Ratchet');
+		assert.ok(eggsAcc < eggsCol, 'Deepmoss Spider Eggs accepted at Ratchet before Webwinder Path');
+		const g = list[eggsCol].goal;
+		assert.ok(g.map === 1442 && Math.hypot(g.x - 61.4, g.y - 56.7) < 0.5, `1069 pinned clear of Besseleth (${g.map} ${g.x},${g.y})`);
+	});
+
+	test('05-stonetalon-mountains: flies direct Zoram\'gar -> Orgrimmar with no Thunder Bluff detour, while 04-the-barrens restores 1063 -> 1064', { skip }, () => {
+		const stone = goals('forever/horde/05-stonetalon-mountains.guide');
+		assert.ok(!stone.some(({ goal }) => goal.t === 'fly' && /Thunder Bluff/.test(goal.location || '')), 'no Zoram\'gar -> Thunder Bluff detour');
+		const barrens4 = goals('forever/horde/04-the-barrens.guide');
+		const t1063 = at(barrens4, 'turnin 1063', is('turnin', 1063));
+		const a1064 = at(barrens4, 'accept 1064', is('accept', 1064));
+		const t1064 = at(barrens4, 'turnin 1064', is('turnin', 1064));
+		assert.ok(t1063 <= a1064 && a1064 < t1064, '1063 -> 1064 handed in on 04-the-barrens Thunder Bluff stop');
+	});
+
+	test('06-hillsbrad-foothills: Magistrate Burnside (528) comes after Durnholde (498) and points away from town guards', { skip }, () => {
+		const list = goals('forever/horde/06-hillsbrad-foothills.guide');
+		const durnholde = at(list, 'interact 498', (g) => g.t === 'interact' && g.quest === 498);
+		const peasants = at(list, 'kill 528.1', (g) => g.t === 'kill' && g.quest === 528);
+		assert.ok(durnholde < peasants, '528 deferred after Durnholde');
+		const g = list[peasants].goal;
+		assert.ok(g.map === 1424 && Math.hypot(g.x - 35.4, g.y - 42.0) < 0.5, `528 pinned on southern field (${g.map} ${g.x},${g.y})`);
+	});
+
+	test('07-ashenvale -> 30-40/02: Ordanus (1088) is killed after Mystral Lake and handed in at Sun Rock Retreat', { skip }, () => {
+		const ash = goals('forever/horde/07-ashenvale.guide');
+		const lake = at(ash, 'complete 25', is('complete', 25));
+		const ord = at(ash, 'collect 5686 quest 1088', (g) => g.t === 'collect' && g.quest === 1088);
+		assert.ok(lake < ord, 'Ordanus killed after Mystral Lake');
+		const tn = goals('forever/horde/30-40/02-thousand-needles.guide');
+		assert.ok(at(tn, 'turnin 1088', is('turnin', 1088)) > at(tn, 'fly Sun Rock Retreat', (g) => g.t === 'fly' && /Sun Rock/.test(g.location || '')), 'handed in at Sun Rock Retreat');
+	});
+
+	test('30-40/02-thousand-needles: no Orgrimmar -> Crossroads bounce and no Gadgetzan -> Freewind return', { skip }, () => {
+		const list = goals('forever/horde/30-40/02-thousand-needles.guide');
+		assert.ok(!list.some(({ goal }) => goal.quest === 1145), 'The Swarm Grows opener (1145) is already done in 30-40/01');
+		const gadg = at(list, 'getfp Gadgetzan', (g) => g.t === 'getfp' && /Gadgetzan/.test(JSON.stringify(g)));
+		assert.ok(!list.slice(gadg).some(({ goal }) => goal.t === 'fly' && /Freewind/.test(goal.location || '')), 'no flight back to Freewind Post after Gadgetzan');
+	});
+
+	test('30-40/03-stranglethorn-vale: Headhunting (582/596) after level 35 on southern shore, Mosh\'Ogg and Weed Whacked after Zul\'Kunda', { skip }, () => {
+		const list = goals('forever/horde/30-40/03-stranglethorn-vale.guide');
+		const lv35 = at(list, 'level 35', (g) => g.t === 'level' && g.level === 35);
+		const head = at(list, 'collect 1532 quest 582', (g) => g.t === 'collect' && g.quest === 582);
+		const mosh = at(list, 'kill 1142 quest 569.1', (g) => g.t === 'kill' && g.quest === 569);
+		const weed = at(list, 'kill 269175 quest 97453', (g) => g.t === 'kill' && g.quest === 97453);
+		assert.ok(lv35 < head && head < mosh && head < weed, 'level 35 -> Zul\'Kunda -> Mosh\'Ogg and Carnivorous Weeds');
+		const gh = list[head].goal;
+		assert.ok(gh.map === 1434 && Math.hypot(gh.x - 20.1, gh.y - 13.5) < 0.5, `582 pinned to southern shore (${gh.map} ${gh.x},${gh.y})`);
+		const gw = list[weed].goal;
+		assert.ok(gw.map === 1434 && Math.hypot(gw.x - 35.7, gw.y - 27.3) < 0.5, `97453 pinned clear of elite crocolisk (${gw.map} ${gw.x},${gw.y})`);
+	});
+
+	test('30-40/04-dustwallow-marsh: non-Warriors fly direct Brackenwall -> Shadowprey, Theramore Docks optional, Desolace adds 5386/5501/6027', { skip }, () => {
+		const nonWar = goals('forever/horde/30-40/04-dustwallow-marsh.guide').filter(forClass('MAGE'));
+		assert.ok(!nonWar.some(({ goal }) => goal.t === 'fly' && /Ratchet/.test(goal.location || '')), 'non-Warriors skip Ratchet');
+		assert.ok(!nonWar.some(({ goal }) => goal.quest === 1270), 'Stinky\'s Escape is Warrior-only');
+		const war = goals('forever/horde/30-40/04-dustwallow-marsh.guide').filter(forClass('WARRIOR'));
+		assert.ok(war.some(({ goal }) => is('turnin', 1270)(goal)), 'Warriors keep Stinky\'s Escape on the Fray Island stop');
+		const all = goals('forever/horde/30-40/04-dustwallow-marsh.guide');
+		for (const q of [5361, 5386, 5501, 6027]) assert.ok(all.some(({ goal }) => is('turnin', q)(goal)), `${q} turned in on second Desolace visit`);
+		assert.ok(all.filter(({ goal }) => goal.quest === 1202).every(({ goal }) => goal.optional), 'Theramore Docks (1202) is optional');
+	});
+
+	test('30-40/05-arathi-highlands & 06-badlands: Stromgarde elites (679/680) group-gated, 1164 dropped, 671 and 97663 added', { skip }, () => {
+		const arathi = goals('forever/horde/30-40/05-arathi-highlands.guide');
+		assert.ok(!arathi.some(({ goal }) => goal.quest === 1164), '1164 dropped by agreement with horde-40-60');
+		assert.ok(arathi.some(({ goal }) => is('turnin', 671)(goal)), 'Foul Magics (671) turned in at Hammerfall');
+		for (const q of [679, 680]) {
+			const work = arathi.filter(({ goal }) => goal.quest === q && ['kill', 'collect'].includes(goal.t));
+			assert.ok(work.length > 0 && work.every(({ step }) => (step.when || []).some((p) => p.k === 'group' && !p.neg)), `${q} combat is group-gated`);
+		}
+		const bad = goals('forever/horde/30-40/06-badlands.guide');
+		assert.ok(bad.some(({ goal }) => is('accept', 97663)(goal)) && bad.some(({ goal }) => is('turnin', 97663)(goal)), 'Supplies and Studies (97663) accepted and turned in at Kargath');
+	});
+});

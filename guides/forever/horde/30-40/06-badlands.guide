@@ -23,8 +23,7 @@ next forever/horde/40-50/01-stranglethorn-vale
 # Loch Modan -> the Valley of Fangs (Martek, Rigglefuzz) -> Lotwil's camp -> Kargath (flight
 # path) -> the lesser rock elementals -> Lotwil -> the coyotes and buzzards -> the slabs
 # by Agmond's End -> Agmond's End -> the Stonevault troggs -> the Valley of Fangs -> the Uldaman
-# dig -> Agmond's End -> Lotwil -> Kargath, from where the next guide flies to Grom'gol (Warriors, Paladins, Rogues,
-# Priests, Mages and Warlocks first to the Undercity, for training and Genavie Callow's hand-in).
+# dig -> Agmond's End -> Lotwil -> Kargath, from where the next guide flies to Grom'gol.
 #
 # The slabs come from the Rock Elementals beside Agmond's End, and Lotwil takes them on the way
 # back to Kargath (2026-11-09 audit): no walk back to his camp from the basin in between. Left
@@ -85,14 +84,15 @@ step Kargath
   accept 1419                         -- Neeka Bloodscar
   accept 1420                         -- for Helgrum in Stonard, around level 42
   accept 2258                         -- Jarkal Mossmeld, inside
+  accept 97663                        -- Mus'hale: Dustbelcher ogres east of Agmond's End
   vendor nearest
 
 # ---------------------------------------------------------------- Around the Dustbowl
 
 step Lesser Rock Elementals
-  tip The small elementals drift across the flats between Kargath and Lotwil's camp, on the road back east. Every rock elemental in the zone can drop Jarkal's Rock Elemental Shards.
+  tip The small elementals (37-39) drift across the flats between Kargath and Lotwil's camp, on the road back east. Every rock elemental in the zone can drop Jarkal's Rock Elemental Shards.
   collect 4626 quest 710
-  collect 7848 quest 2258.3
+  collect 7848 quest 2258.3 @15.1,37.6 map 1418
 
 step Lotwil Veriatus
   turnin 710
@@ -101,12 +101,10 @@ step Lotwil Veriatus
 # ---------------------------------------------------------------- The south
 step Badlands: kill these as you meet them
   zone Badlands
-  tip The Elder Crag Coyotes and Giant Buzzards roam the basin south of the Dustbowl. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the Badlands: give them a wide berth.
-  tip Careful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for Rigglefuzz's wings drop gizzards too, more rarely.
-  tip Careful: Zaricotl (55, a rare buzzard) circles over the Badlands too: if you see him, keep away.
-  collect 6166 quest 1419
-  collect 7846 quest 2258.2
-  collect 7847 quest 2258.1
+  tip Crag Coyotes (35-36) and Buzzards (37-39) roam the central plains south-east of the Dustbowl, avoiding the higher Rabid Crag Coyotes (42-43) and Giant Buzzards (39-41). Coyotes drop both the jawbones and the fangs; the Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the Badlands: keep away if you see them.
+  collect 6166 quest 1419 @48.4,49.8 map 1418
+  collect 7846 quest 2258.2 @48.4,49.8 map 1418
+  collect 7847 quest 2258.1 @48.6,55.5 map 1418
 
 step Rock Elementals
   zone Badlands
@@ -120,9 +118,14 @@ step Agmond's End
   accept 709
 
 step Stonevault troggs
-  tip The Stonevault troggs dig around the cave mouths south of the Valley of Fangs, on the way north from Agmond's End; the Bonesnappers and Shamans drop the flakes. The Buzzards for Rigglefuzz's wings circle the hills between the Valley of Fangs and Agmond's End.
-  collect 5797 quest 1108
-  collect 3404 quest 703
+  tip The Stonevault Bonesnappers (39-40) dig along the southern canyon north of Agmond's End, clear of Anathemus (45, rare). Starving Buzzards (35-37) for Rigglefuzz's wings circle the eastern hills north-east of the Valley of Fangs.
+  collect 5797 quest 1108 @47.3,69.9 map 1418
+  collect 3404 quest 703 @60.8,39.7 map 1418
+
+step Supplies and Studies
+  zone Badlands
+  tip South-east of the Valley of Fangs, Dustbelcher Ogres (38-39) camp in the canyon: kill them for Mus'hale's Stolen Supplies and take rubbings from the stone etchings nearby.
+  complete 97663 @62.0,70.2 map 1418
 
 step Valley of Fangs
   tip The road north to Uldaman runs through the Valley of Fangs: Rigglefuzz and Martek take the wings and the flakes on the way.
@@ -151,4 +154,5 @@ step Kargath
   tip Head west back to Kargath. Neeka Bloodscar stands on Kargath's upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart.
   turnin 1419                         -- Neeka Bloodscar
   turnin 2258                         -- Jarkal Mossmeld, inside
-  note The next guide flies from Kargath to Grom'gol; Warriors, Paladins, Rogues, Priests, Mages and Warlocks go by the Undercity first, for their training and Genavie Callow.
+  turnin 97663                        -- Mus'hale
+  note The next guide flies from Kargath to Grom'gol.

@@ -1572,12 +1572,12 @@ test('The Barrens (Horde): Druids and Paladins train in Thunder Bluff in the Org
 		assert.ok(!l.some(({ goal }) => is('turnin', 3923)(goal) || is('accept', 3923)(goal)), `${cls}: Rilli Greasygob's errand is not taken`);
 		const trains = l.map((e, i) => [e, i]).filter(([{ goal }, i]) => i > egg && goal.t === 'train' && goal.class);
 		assert.equal(trains.length, 1, `${cls}: one class training after the Bristlebacks`);
-		assert.ok(trains[0][1] < ratchet, `${cls}: before the Ratchet stop`);
+		assert.ok(trains[0][1] > ratchet, `${cls}: after the Ratchet stop (no Crossroads -> TB -> Ratchet bounce)`);
 		assert.equal(trains[0][0].goal.zone, 1456, `${cls}: in Thunder Bluff`);
 	}
 	const druid = as('DRUID');
 	const ratchet = at(druid, 'turnin 896', is('turnin', 896));
-	for (const q of [98362, 6130]) assert.ok(at(druid, `turnin ${q}`, is('turnin', q)) < ratchet, `${q} on the same trip, before Ratchet`);
+	for (const q of [98362, 6130]) assert.ok(at(druid, `turnin ${q}`, is('turnin', q)) > ratchet, `${q} on the same Thunder Bluff trip, after Ratchet`);
 });
 
 

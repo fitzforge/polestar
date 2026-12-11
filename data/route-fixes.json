@@ -6866,6 +6866,102 @@
 				],
 				"faction": "Alliance",
 				"why": "Defer Agmond's End Stonevault trogg combat (Indurium 1108, Murdaloc's Bonesnappers 739, and Safety Checks' remaining artifacts 97617 against level 39-41 troggs) from 30-40/06-badlands to 40-50/02-badlands, which already clears Agmond's End at 43-44."
+			},
+			{
+				"a": [
+					"turnin",
+					891
+				],
+				"b": [
+					"accept",
+					1823
+				],
+				"faction": "Horde",
+				"why": "02-the-barrens: finish Ishamuhale and Ratchet/Northwatch Hold before flying Ratchet -> Orgrimmar for level 20 training and hearthing back to the Crossroads, removing the Crossroads -> Orgrimmar -> Ratchet overflight."
+			},
+			{
+				"a": [
+					"turnin",
+					98093
+				],
+				"b": [
+					"task",
+					843
+				],
+				"faction": "Horde",
+				"why": "04-the-barrens: do Blackthorn Ridge (879, 893) and Field to Clear (98093) before Bael Modan (843) so players pass level 25 before fighting Prospector Khazgorm (26)."
+			},
+			{
+				"a": [
+					"turnin",
+					549
+				],
+				"b": [
+					"task",
+					528
+				],
+				"faction": "Horde",
+				"why": "06-hillsbrad-foothills: run Durnholde Keep (549, 498) before Battle of Hillsbrad part 2 (528) so players reach 24.5-25+ before fighting the Hillsbrad Peasants (23-25) near Magistrate Burnside."
+			},
+			{
+				"a": [
+					"task",
+					546
+				],
+				"b": [
+					"task",
+					552
+				],
+				"faction": "Horde",
+				"why": "30-40/01-hillsbrad-foothills: run Helcular's Rod (552) after Azurelode Mine (539, 567, 546) at the lower Cave Yeti mouth (46.4,34.0) so players arrive near 31 instead of 30.2 and avoid Ferocious Yetis and Hulking Mountain Lions."
+			},
+			{
+				"a": [
+					"turnin",
+					6142
+				],
+				"b": [
+					"task",
+					1175
+				],
+				"faction": "Horde",
+				"why": "30-40/02-thousand-needles: run Desolace's 30-33 loop (5561, 1432-1435, 5741, 6142, 6161) before Freewind Post and the Shimmering Flats (1175, 1147) so players reach 33+ before the Saltstone Gazers and Silithid Invaders (34-35), removing the level-32 grind and the Gadgetzan -> Freewind backtrack."
+			},
+			{
+				"a": [
+					"turnin",
+					1175
+				],
+				"b": [
+					"accept",
+					1365
+				],
+				"faction": "Horde",
+				"why": "30-40/02-thousand-needles -> 30-40/04-dustwallow-marsh: defer Khan Dez'hepah (1365, level 35), Centaur Bounty (1366) and Carved Centaur Totems (93225, level 40) from the first Desolace visit at 31-32 to the second Desolace visit at 37."
+			},
+			{
+				"a": [
+					"turnin",
+					194
+				],
+				"b": [
+					"task",
+					187
+				],
+				"faction": "Horde",
+				"why": "30-40/03-stranglethorn-vale: finish Raptor Mastery part 1 (194, 33-34) and Tigers/Panthers (186, 191, 32-33) before Elder Stranglethorn Tigers (187, 34-35) and Venture Co. Geologists (213, 34-36)."
+			},
+			{
+				"a": [
+					"turnin",
+					569
+				],
+				"b": [
+					"task",
+					582
+				],
+				"faction": "Horde",
+				"why": "30-40/03-stranglethorn-vale: finish The Vile Reef (629), Snapjaw Crocolisks (577) and Mosh'Ogg camp (569) before Headhunting (582) and Bloody Bone Necklaces (596) at Zul'Kunda so players enter Zul'Kunda higher and work the southern shore away from Nezzliok and Gan'zulah."
 			}
 		],
 		"notes": [
@@ -10728,15 +10824,6 @@
 				"issue": ""
 			},
 			{
-				"q": 5361,
-				"after": [
-					"turnin",
-					1147
-				],
-				"reason": "Horde 30-40 re-order (2026-11-07): Cliffwatcher Longhorn in Freewind Post (min level 32): Family Tree is taken on the walk back through Freewind to its flight master after the Shimmering Flats (not on the way out, below 32), and goes to Nataka Longhorn at Ghost Walker Post on the Desolace visit that follows.",
-				"issue": ""
-			},
-			{
 				"q": 1436,
 				"after": [
 					"turnin",
@@ -11047,15 +11134,6 @@
 					6027
 				],
 				"reason": "Quest volume and flow (0.3.6, Horde 30-40/02): Claim Rackmore's Treasure (level 36, from 30, 2,800 XP). Rackmore's Log (36.1,30.4) lies beside Azore's tower; the silver key drops (15%) from the Drysnap crabs on the clam beds (31-35,27-35), the golden key (55%) from every Slitherblade on Sar'theris Strand, and Rackmore's Chest (30.0,8.7) stands beside the Serpent Statue. The coast is now walked once, north after Thunder Axe Fortress (log, clams, strand, statue and chest, back to Azore), about 500 yd shorter than the old coast-first order that went north twice. Every source agrees (page, Questie, TDB loot, any race); three recorded players of three races completed it.",
-				"issue": "-"
-			},
-			{
-				"q": 1063,
-				"after": [
-					"turnin",
-					1062
-				],
-				"reason": "Horde 0.4.0 audit, round 2: The Elder Crone chain (1063, 1064, 1065, 1066, 1067, 1086; 7,915 XP, levels 18-23, all at or under the players) is taken from Seereth Stonebreak with 1062's hand-in at the end of 02-the-barrens and done on stops the route makes: 05 flies back from Zoram'gar by Thunder Bluff (Magatha, Zamah) on its way to Orgrimmar, 06 takes Lydon's vials from the Syndicate Shadow Mages (21-22) on its Durnholde walk, 04's Thunder Bluff stop hands in Lydon's toxin and takes the Toxic Fogger, placed on the Venture Co. Copter Pad beside Gerenzo's tower on 04's Windshear trip, and 07's Thunder Bluff stop hands it in. Level model: route about 20 minutes shorter, the 12-30 band ends about 0.2 level higher.",
 				"issue": "-"
 			},
 			{
@@ -11798,11 +11876,6 @@
 				],
 				"reason": "#1933 Kolbi (Skyborne Druid 33, 0.3.7, standing in the Apothecarium at the first step of 30-40/02-thousand-needles): Thundering Hearts (97985, level 33, offered from 25, 3,300 XP) was in no Horde guide. Calder Gray (270038) gives it and takes it back in the Apothecarium, Undercity 48.7,70.2. Taken on a stop the route makes anyway: forever/horde/30-40/01-hillsbrad-foothills ends in the Undercity (Varimathras for 550, class training) and 30-40/02-thousand-needles leaves from there by zeppelin, so the accept goes right after 550's hand-in. Its one objective, Stormheart's Still-beating Heart (279186), drops from Stormheart (270094, level 30), who walks the canyon floor east of Freewind Post: players' recordings loot the heart at Thousand Needles 55.7,55.2, 59.5,56.7, 53.0,54.0 and 50.5,46.3 (16 people, 10 counted), along the ride from the lift to the Shimmering Flats that guide makes to Moktar Krin. Handed in on the route's next Undercity visit, the opening stop of 30-40/05-arathi-highlands (zeppelin and class training, at 38). Stormheart is an elite in game (Forever's quest data files 97985 as an elite quest, and Calder Gray's text asks for friends), but the creature data gives 270094 no rank, so the group rule finds no elite work for it: with Stormheart's rank set it reads one elite under the quest's level (size 1, with the solo skip). Not checked in game.",
 				"issue": "#1933"
-			},
-			{
-				"q": 1164,
-				"reason": "Horde 30-40 (2026-11-20), agreed with the 40-50 slice: To Steal From Thieves (level 36, from 27, 2,800 XP) is taken from Genavie Callow beside the Undercity flight master on 30-40/05's Undercity stop at about 37.5; the Dabyrie family (33-35) farm lies just north of the road east through Arathi, between the Boulderfist camp and the Shards of Myzrael, which 30-40/05 walks; 40-50/01-stranglethorn-vale flies Warriors, Paladins, Rogues, Priests, Mages and Warlocks from Kargath to the Undercity for their level 40 training and hands it in beside the flight master they land at. Hunters, Shamans and Druids fly from Kargath straight to Grom'gol, so the steps are only for the other classes.",
-				"issue": "-"
 			},
 			{
 				"q": 3762,
@@ -13144,6 +13217,78 @@
 				"q": 6844,
 				"reason": "Alliance 50-60 rework: Umber, Archivist -> Uncovering Past Secrets -> Under the Chitin Was... (6844 -> 6845 -> 1185, zero combat) turns in at Nighthaven on 06-silithus's Moonglade finish.",
 				"issue": "-"
+			},
+			{
+				"q": 5361,
+				"after": [
+					"turnin",
+					1150
+				],
+				"reason": "Horde 30-40: Cliffwatcher Longhorn in Freewind Post (min level 32): Family Tree is taken at Freewind Post after Desolace's first loop (already above 32), and handed in to Nataka Longhorn at Ghost Walker Post on the second Desolace visit in 30-40/04-dustwallow-marsh.",
+				"issue": ""
+			},
+			{
+				"q": 97453,
+				"after": [
+					"turnin",
+					582
+				],
+				"reason": "Horde 30-40: Weed Whacked (97453, level 38, from 33, 1,450 XP + 6 kills): Gemmil in Grom'gol sends you just outside camp for six Carnivorous Weeds (36-38), turned in to Nerrist in Grom'gol. Recordings show 55 players completing it solo.",
+				"issue": "-"
+			},
+			{
+				"q": 6027,
+				"after": [
+					"turnin",
+					5381
+				],
+				"reason": "Horde 30-40: Book of the Ancients (6027, level 38, from 30, 3,550 XP): previously skipped on 30-40/02 at level 34 because Lord Kragaru is 38. On the second Desolace visit in 30-40/04 at 37, the loop already passes Ethel Rethor and Sar'theris Strand right beside Ranazjar Isle. Recordings show 136 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 5386,
+				"after": [
+					"turnin",
+					5361
+				],
+				"reason": "Horde 30-40: Catch of the Day (5386, level 37, from 32, 2,100 XP): taken from Nataka Longhorn at Ghost Walker Post when turning in Family Tree, fulfilled at Jinar'Zillen on the Shadowprey Village stop, and turned in on the next Ghost Walker Post pass for zero extra travel. Recordings show 20 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 1069,
+				"after": [
+					"turnin",
+					865
+				],
+				"reason": "Horde 12-30: Deepmoss Spider Eggs (1069, level 20, 1,950 XP + kills): taken from Mebok Mizzyrix in Ratchet on 02-the-barrens, collected along the Webwinder Path in Stonetalon beside Blood Feeders, and handed in to Mebok on 04-the-barrens' existing Ratchet stop for zero extra travel. Recordings show 84 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 1088,
+				"after": [
+					"turnin",
+					1087
+				],
+				"reason": "Horde 12-30 -> 30-40: Ordanus (1088, level 29, 2,350 XP + kills): taken from Braelyn Firehand after Cenarius' Legacy (1087) in 04-the-barrens, completed at Raynewood Retreat right beside Shadumbra in 07-ashenvale, and handed in to Braelyn on 30-40/02's Sun Rock Retreat arrival for zero extra travel. Recordings show 42 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 671,
+				"after": [
+					"turnin",
+					655
+				],
+				"reason": "Horde 30-40: Foul Magics (671, level 33, 2,650 XP + kills): now that 30-40/01-hillsbrad-foothills visits Hammerfall for the 30-31 Highland Striders loop, Tor'gan offers Foul Magics there; its Syndicate at Northfold Manor lie directly on the road east in 30-40/05-arathi-highlands, handing in at Hammerfall with zero backtrack. Recordings show 71 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 97663,
+				"after": [
+					"accept",
+					1419
+				],
+				"reason": "Horde 30-40: Supplies and Studies (97663, level 40, 3,150 XP + kills): Mus'hale at Kargath sends you to Dustbelcher Ogres (38-39) east of Agmond's End on 30-40/06-badlands' existing loop, handing in on the final Kargath stop. Recordings show 9 completions.",
+				"issue": "-"
 			}
 		],
 		"skip": [
@@ -13445,12 +13590,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 5501,
-				"faction": "Horde",
-				"reason": "Horde 30-40 re-order (2026-11-07): Bone Collector (level 39) is offered by Bibbly F'utzbuckle at Kormek's Hut, on the road into Desolace north of the Kodo Graveyard where its bones lie. The 34-36 Desolace visit rides past Bibbly at about 33 (five levels under it), and taking it later means a walk back north from the graveyard and back for 2,250 XP. Left out.",
-				"issue": ""
-			},
-			{
 				"q": 1361,
 				"faction": "Horde",
 				"reason": "Horde 30-40 re-order (2026-11-07): Regthar Deathgate (640 XP) was handed in on a trip from Orgrimmar to the Crossroads and up to the Forgotten Pools at the end of the old Arathi guide; the new order passes the Crossroads by flight only, so it is left out with its follow-up The Kolkar of Desolace (1362).",
@@ -13706,18 +13845,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 671,
-				"faction": "Horde",
-				"reason": "Horde level tidy (2026-11-15): Foul Magics (671) is given by Tor'gan in Hammerfall, and Hammerfall's first stop is now on 30-40/05 (about 38), after the road in from Tarren Mill past Northfold Manor, where its Syndicate are; the route doesn't come back west of Hammerfall before Faldir's Cove, and its follow-up (673) is an elite group quest. Left out.",
-				"issue": "-"
-			},
-			{
-				"q": 6027,
-				"faction": "Horde",
-				"reason": "Horde level tidy (2026-11-15): Book of the Ancients (6027): Lord Kragaru (38) rises from the Serpent Statue on Ranazjar Isle at about 34 on 30-40/02 (recorded 25th percentile 34.2), four levels over, and no later Horde visit passes Azore's tower. Left out; Rackmore's chest beside the statue is still opened.",
-				"issue": "-"
-			},
-			{
 				"q": 3381,
 				"faction": "Horde",
 				"reason": "A Meeting with the Master is no longer a quest on Forever: Sanath Lim-yo's gossip teleports you to Archmage Xylem's tower for free, with no Undamaged Hippogryph Feathers asked (g4dz1n4's report, #2460). The quest data's era rules mark it removed, and no recorded player took or handed it in. Left out of the Horde Azshara guide (40-50/06) too.",
@@ -13828,6 +13955,18 @@
 				"q": 89038,
 				"faction": "Alliance",
 				"reason": "Alliance 50-60 rework: Mark of the Queen sits right beside level 54-55 Spitelash Enchantresses on the southern island while Alliance finishes Azshara at 51.3, so the Saria Fairmoon chain stops cleanly at Murloc Thieves (89037).",
+				"issue": "-"
+			},
+			{
+				"q": 1065,
+				"faction": "Horde",
+				"reason": "The Elder Crone (1063) and Forsaken Aid (1064) now turn in on the existing Thunder Bluff stop in 04-the-barrens (and 06-hillsbrad-foothills for Druids) instead of taking the 6-10 minute Zoram'gar -> Thunder Bluff detour in 05-stonetalon-mountains. Because 06-hillsbrad-foothills comes before 04-the-barrens, Journey to Tarren Mill (1065) and Blood of Innocents (1066) are left out rather than flying back to Tarren Mill.",
+				"issue": "-"
+			},
+			{
+				"q": 1164,
+				"faction": "Horde",
+				"reason": "Horde 30-40, agreed with Horde 40-60: To Steal From Thieves (1164) is left out of 30-40/05-arathi-highlands because 40-50/01 and 40-50/02 cut their Kargath -> Undercity and Stonard -> Undercity detours, so Horde no longer returns to Undercity until 50-60/01.",
 				"issue": "-"
 			}
 		],
@@ -18571,12 +18710,6 @@
 				"issue": "#2635"
 			},
 			{
-				"q": 1366,
-				"guide": "forever/horde/30-40/04-dustwallow-marsh",
-				"reason": "The work for Khan Dez'hepah (1365: Khan Dez'hepah's Head) is not on this visit's route: bringing it back is a separate trip.",
-				"issue": "#2635"
-			},
-			{
 				"q": 533,
 				"guide": "forever/horde/30-40/05-arathi-highlands",
 				"reason": "The Rescue (498, level 22) pays only 50% at 37, this visit's arrival level.",
@@ -18838,6 +18971,18 @@
 				"q": 3781,
 				"guide": "forever/alliance/50-60/04-western-plaguelands",
 				"reason": "Alliance 50-60 rework (2026-12-11): Morrowgrain Research (3781) on 04-western-plaguelands is a fallback when complete 3764 turn-in for characters who received Un'Goro Soil (3764) later; route characters who already handed 3764 in on 02-felwood skip it cleanly.",
+				"issue": "-"
+			},
+			{
+				"q": 6027,
+				"guide": "forever/horde/30-40/04-dustwallow-marsh",
+				"reason": "Book of the Ancients (6027) needs Sceptre of Light (5741), which is completed on the first Desolace visit in forever/horde/30-40/02-thousand-needles; a character starting directly at 30-40/04 without 5741 simply skips it.",
+				"issue": "-"
+			},
+			{
+				"q": 701,
+				"guide": "forever/horde/30-40/05-arathi-highlands",
+				"reason": "Guile of the Raptor (701) follows Raising Spirits (672-675), now worked on the 30-31 Hammerfall visit in forever/horde/30-40/01-hillsbrad-foothills; a character starting directly at 30-40/05 without 675 simply skips it.",
 				"issue": "-"
 			}
 		]
