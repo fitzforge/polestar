@@ -2477,6 +2477,22 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 	let mut carried: FxHashSet<Key> = FxHashSet::default();
 	for si in 0..cx.steps.len() {
 		let s = &cx.steps[si];
+		if s.lines.iter().any(|l| head(&l.text) == Some("loop")) && s.lines.iter().any(|l| twice.contains(&l.key())) {
+			// Search work takes the circuit before a roaming NPC; a pinned goal keeps its own point.
+			let target = |remaining: bool| {
+				s.lines
+					.iter()
+					.filter(|l| !remaining || (!twice.contains(&l.key()) && !cx.dropped_line(&l.text, Some(l.key()))))
+					.filter_map(|l| crate::guide::loop_goal(&l.text))
+					.max()
+					.is_some_and(|(_, takes)| takes)
+			};
+			if target(false) && !target(true) {
+				twice.extend(s.lines.iter().filter(|l| is_head_ws(&l.text, "goto")).map(Line::key));
+				cx.steps[si].lines.retain(|l| head(&l.text) != Some("loop"));
+			}
+		}
+		let s = &cx.steps[si];
 		let goals: Vec<Line> = s.lines.iter().filter(|l| l.kind == Kind::Goal && !cx.dropped_line(&l.text, Some(l.key())) && !twice.contains(&l.key())).cloned().collect();
 		let named_in: Vec<Line> = goals.iter().filter(|l| cx.named.contains(&l.key())).cloned().collect();
 		let mut pend: Vec<Line> = Vec::new();
