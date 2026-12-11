@@ -1798,8 +1798,8 @@ pub fn along_before_label(text: &str) -> String {
 		let label_step = |name: &str| spans.iter().position(|&(s, e)| (s + 1..e).any(|k| label(&lines[k]).as_deref() == Some(name)));
 		let fix = spans.iter().enumerate().find_map(|(hi, &(s, e))| {
 			let (ak, ind, l) = (s + 1..e).find_map(|k| re!(r"^(\s+)along\s+until\s+(\S+)\s*$").captures(split_comment(&lines[k]).0).map(|m| (k, m[1].to_string(), m[2].to_string())))?;
-			let li = label_step(&l).filter(|&li| li <= hi)?;
-			Some((hi, s, e, ak, ind, l, li))
+			let li = label_step(&l);
+			li.is_none_or(|li| li <= hi).then_some((hi, s, e, ak, ind, l, li))
 		});
 		let Some((hi, s, e, ak, ind, l, li)) = fix else { break };
 		let qs: Vec<u32> = (s + 1..e).filter_map(|k| quest_of(split_comment(&lines[k]).0)).collect();
@@ -1830,7 +1830,7 @@ pub fn along_before_label(text: &str) -> String {
 		lines[ak] = format!("{ind}along until {name}");
 		// (The target comes after the along step and the old label's: the insert leaves the old line where it is.)
 		lines.insert(ts + 1, format!("{ind}label {name}"));
-		if !named_elsewhere {
+		if let Some(li) = li.filter(|_| !named_elsewhere) {
 			let (ls, le) = spans[li];
 			if let Some(k) = (ls + 1..le).find(|&k| label(&lines[k]).as_deref() == Some(l.as_str())) {
 				lines.remove(k);
@@ -4751,6 +4751,14 @@ mod tests {
 		// (In order already: as it is.)
 		let ok = "guide a\n\nstep On the way\n  along until q5\n  kill 1 quest 5\n\nstep Ruins\n  label q5\n  kill 2 quest 5";
 		assert_eq!(along_before_label(ok), ok);
+	}
+
+	#[test]
+	fn an_along_whose_label_left_the_guide_uses_the_next_quest_step_or_lists_its_goals_until_done() {
+		let t = "guide a\n\nstep On the way\n  along until camp\n  background\n  kill 1 quest 5";
+		assert_eq!(along_before_label(t), "guide a\n\nstep On the way\n  along\n  kill 1 quest 5");
+		let t = format!("{t}\n\nstep Camp\n  turnin 5");
+		assert_eq!(along_before_label(&t), "guide a\n\nstep On the way\n  along until camp\n  background\n  kill 1 quest 5\n\nstep Camp\n  label camp\n  turnin 5");
 	}
 
 	#[test]
