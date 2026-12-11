@@ -2855,19 +2855,6 @@
 			"evidence": "route level 39.7; Tethis 43-43; recordings (2026-11-11): done by 1 people at 40-40 (median 40), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/horde/40-50/04-tanaris.guide|collect 82.1|rare",
-			"guide": "forever/horde/40-50/04-tanaris.guide",
-			"goal": "collect 82.1",
-			"kind": "rare",
-			"title": "The Noxious Lair",
-			"level": 46.4,
-			"mobs": [
-				"Soriid the Devourer 50-50"
-			],
-			"reason": "a rare near the goal with no recorded deaths at the spot",
-			"evidence": "route level 46.4; Soriid the Devourer 50-50; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/horde/40-50/04-tanaris.guide|collect 82.1|pack",
 			"guide": "forever/horde/40-50/04-tanaris.guide",
 			"goal": "collect 82.1",
@@ -3029,20 +3016,6 @@
 			"evidence": "route level 47.1; Slave Master Blackheart 50-50; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/horde/40-50/04-tanaris.guide|collect 3443.1|over",
-			"guide": "forever/horde/40-50/04-tanaris.guide",
-			"goal": "collect 3443.1",
-			"kind": "over",
-			"title": "The Steamsmiths' furnaces",
-			"level": 47.4,
-			"mobs": [
-				"Firelands Drudge 56-57 x3",
-				"Flamebringer Stalker 55-56 x5"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 47.4; Firelands Drudge 56-57 x3, Flamebringer Stalker 55-56 x5; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/horde/40-50/04-tanaris.guide|collect 3443.1|elite",
 			"guide": "forever/horde/40-50/04-tanaris.guide",
 			"goal": "collect 3443.1",
@@ -3055,19 +3028,6 @@
 			],
 			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
 			"evidence": "route level 47.4; Obsidion 52-52, Lathoric the Black 52-52; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/04-tanaris.guide|collect 3443.1|pack",
-			"guide": "forever/horde/40-50/04-tanaris.guide",
-			"goal": "collect 3443.1",
-			"kind": "pack",
-			"title": "The Steamsmiths' furnaces",
-			"level": 47.4,
-			"mobs": [
-				"16 spawns 49+"
-			],
-			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
-			"evidence": "route level 47.4; 16 spawns 49+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/horde/40-50/04-tanaris.guide|collect 7722.1|rare",
@@ -3327,19 +3287,6 @@
 			"evidence": "route level 50.5; Shore Strider 48-49 x4, Deep Strider 47-49; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/horde/50-60/01-un-goro-crater.guide|collect 4504.1|pack",
-			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
-			"goal": "collect 4504.1",
-			"kind": "pack",
-			"title": "Lakkari Tar Pits",
-			"level": 50.8,
-			"mobs": [
-				"10 spawns 52+"
-			],
-			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
-			"evidence": "route level 50.8; 10 spawns 52+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/horde/50-60/01-un-goro-crater.guide|collect 3882.1|elite",
 			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
 			"goal": "collect 3882.1",
@@ -3379,19 +3326,6 @@
 			"evidence": "route level 51; 7 spawns 53+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/horde/50-60/01-un-goro-crater.guide|collect 4503.1|mixed",
-			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
-			"goal": "collect 4503.1",
-			"kind": "mixed",
-			"title": "Lakkari Tar Pits: kill these as you meet them",
-			"level": 51,
-			"mobs": [
-				"Elder Diemetradon 53-55"
-			],
-			"reason": "warned at the step: its tip names Elder Diemetradon",
-			"evidence": "route level 51; Elder Diemetradon 53-55; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/horde/50-60/01-un-goro-crater.guide|kill 4501.2|rare",
 			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
 			"goal": "kill 4501.2",
@@ -3403,20 +3337,6 @@
 			],
 			"reason": "warned at the step: its tip names Gruff",
 			"evidence": "route level 51; Gruff 57-57; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/01-un-goro-crater.guide|kill 4145.2|elite",
-			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
-			"goal": "kill 4145.2",
-			"kind": "elite",
-			"title": "Lakkari Tar Pits: kill these as you meet them",
-			"level": 51,
-			"mobs": [
-				"Plated Stegodon 52-54 x2",
-				"Spiked Stegodon 53-54"
-			],
-			"reason": "warned at the step: its tip names Plated Stegodon",
-			"evidence": "route level 51; Plated Stegodon 52-54 x2, Spiked Stegodon 53-54; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/horde/50-60/01-un-goro-crater.guide|use 3883.1|rare",
@@ -3547,58 +3467,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
 			"evidence": "route level 54.4; Grizzle Snowpaw 59-59; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/03-winterspring.guide|collect 3783.1|pack",
-			"guide": "forever/horde/50-60/03-winterspring.guide",
-			"goal": "collect 3783.1",
-			"kind": "pack",
-			"title": "Ice Thistle yetis",
-			"level": 54.6,
-			"mobs": [
-				"6 spawns 56+"
-			],
-			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
-			"evidence": "route level 54.6; 6 spawns 56+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/03-winterspring.guide|collect 3783.1|mixed",
-			"guide": "forever/horde/50-60/03-winterspring.guide",
-			"goal": "collect 3783.1",
-			"kind": "mixed",
-			"title": "Ice Thistle yetis",
-			"level": 54.6,
-			"mobs": [
-				"Ice Thistle Patriarch 57-58"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 54.6; Ice Thistle Patriarch 57-58; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/03-winterspring.guide|collect 4809.1|mixed",
-			"guide": "forever/horde/50-60/03-winterspring.guide",
-			"goal": "collect 4809.1",
-			"kind": "mixed",
-			"title": "Chillwind chimaeras",
-			"level": 55,
-			"mobs": [
-				"Chillwind Ravager 57-59"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 55; Chillwind Ravager 57-59; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|collect 5154.1|over",
-			"guide": "forever/horde/50-60/05-eastern-plaguelands.guide",
-			"goal": "collect 5154.1",
-			"kind": "over",
-			"title": "The Annals of Darrowshire",
-			"level": 55.8,
-			"mobs": [
-				"Fallen Hero 58-59 x2"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 55.8; Fallen Hero 58-59 x2; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|collect 6164.1|over",
@@ -4031,32 +3899,6 @@
 			],
 			"reason": "a pack of higher spawns near the goal: recorded players do the Misty Reed murlocs at about 46 with at most one death at the spot.",
 			"evidence": "route level 44.8 (level model run-rested, Horde, 2026-11-20); 14 spawns 46+; recordings (2026-11-20): done by 6 (median 46.52), deaths 0, abandons 0"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 1428.3|over",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 1428.3",
-			"kind": "over",
-			"title": "Continued Threat",
-			"level": 44.8,
-			"mobs": [
-				"Swamp Talker 50-50 x17"
-			],
-			"reason": "recorded players do the Misty Reed murlocs at about 46 with at most one death at the spot; the strand step's tip names the Methuselah Crab.",
-			"evidence": "route level 44.8 (level model run-rested, Horde, 2026-11-20); Swamp Talker 50-50 x17; recordings (2026-11-20): done by 6 (median 46.52), deaths 0, abandons 0"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 1428.3|pack",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 1428.3",
-			"kind": "pack",
-			"title": "Continued Threat",
-			"level": 44.8,
-			"mobs": [
-				"17 spawns 46+"
-			],
-			"reason": "a pack of higher spawns near the goal: recorded players do the Misty Reed murlocs at about 46 with at most one death at the spot.",
-			"evidence": "route level 44.8 (level model run-rested, Horde, 2026-11-20); 17 spawns 46+; recordings (2026-11-20): done by 6 (median 46.52), deaths 0, abandons 0"
 		},
 		{
 			"key": "forever/horde/50-60/01-un-goro-crater.guide|collect 4503.2|rare",
@@ -8627,19 +8469,6 @@
 			"evidence": "route level 52.6 (level model on the 0.4.2 danger-gate branch, 2026-11-20); Volchan 60-60 x2; recordings (2026-11-20 index): done by 22 (median 53.06), deaths 1, abandons 0; 14 of the 22 people at 53.6 or under; Volchan killed nobody in the recordings"
 		},
 		{
-			"key": "forever/horde/50-60/01-un-goro-crater.guide|kill 4145.2|rare",
-			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
-			"goal": "kill 4145.2",
-			"kind": "rare",
-			"title": "Lakkari Tar Pits: kill these as you meet them",
-			"level": 51.1,
-			"mobs": [
-				"Gruff 57-57"
-			],
-			"reason": "a rare (Gruff, 57) not needed for the goal; the step's tip names him ('Avoid Gruff')",
-			"evidence": "route level 51.1 (level model on the 0.4.2 danger-gate branch, 2026-11-20); Gruff 57-57; recordings (2026-11-20 index): done by 15 (median 52.61), deaths 0, abandons 1; 6 of the 15 people at 52.1 or under; Gruff met by 3 people, killed nobody"
-		},
-		{
 			"key": "forever/alliance/50-60/02-felwood.guide|kill 5155.1|elite",
 			"guide": "forever/alliance/50-60/02-felwood.guide",
 			"goal": "kill 5155.1",
@@ -10441,19 +10270,6 @@
 			],
 			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 52.8 (0.4.4 model None); Blackmaw Thrall 55-57; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
-		},
-		{
-			"key": "forever/horde/50-60/03-winterspring.guide|collect 4809.1|rare",
-			"guide": "forever/horde/50-60/03-winterspring.guide",
-			"goal": "collect 4809.1",
-			"kind": "rare",
-			"title": "Chillwind chimaeras",
-			"level": 53.6,
-			"mobs": [
-				"Azurous 59-59"
-			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 53.6 (0.4.4 model 53.82); Azurous 59-59; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
 		},
 		{
 			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|use 5901.1|over",

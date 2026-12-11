@@ -2043,8 +2043,7 @@ test('Horde 40-60 accept levels: quests are taken where the route reaches their 
 	assert.ok(at(fer2, 'accept 586', is('accept', 586)) < at(fer2, 'kill 586', (x) => x.t === 'kill' && x.quest === 586), '586 taken before its Skullsplitters');
 	assert.ok(!g('40-50/03-feralas').some(({ goal }) => is('accept', 4120)(goal)), 'The Strength of Corruption is not taken at 46');
 	const azs = g('40-50/06-azshara');
-	// (#3529's sweep: Uzer'i's Testing the Vessel hand-in is a step of its own, shown with the muisek ready, right before.)
-	assert.equal(step(azs, 'accept', 4120), step(azs, 'turnin', 3123) + 1, "The Strength of Corruption from Talo on the Mojache stop at 49-50");
+	assert.ok(!azs.some(({ goal }) => is('accept', 4120)(goal)), '4120 left out so 50-60/03 avoids the Bloodvenom -> Camp Mojache hop');
 	// Since the 0.4.0 level tidy there is no grind to 50 in Azshara for one delivery: March of the Silithid is taken in
 	// Orgrimmar only once you are 50 (50-60/04's Orgrimmar stop offers it again).
 	const t50z = azs.findIndex(({ goal }) => goal.t === 'level' && goal.level === 50);
@@ -3133,7 +3132,8 @@ test('Egan in Terrordale: the step warns of the Nerubian Overseer (#3796)', { sk
 // #4102 (Myringains, 0.4.2.2): Miblon Snarltooth guards the Evoroot's door, and Gregan's Bait draws him off (players'
 // recordings: 6 of the 12 people who looted the Evoroot used it). The step names that way as well as the broken wall.
 test('Evoroot: the step names the Bait for Miblon as well as the wall (#4102)', { skip }, () => {
-	for (const guide of ['forever/alliance/50-60/02-felwood.guide', 'forever/horde/50-60/03-winterspring.guide']) {
+	// Horde cuts the Bloodvenom -> Camp Mojache / Gregan detour (3909/4041); Alliance keeps Evoroot in 50-60/02-felwood.
+	for (const guide of ['forever/alliance/50-60/02-felwood.guide']) {
 		const list = goals(guide);
 		const { step } = list[at(list, 'collect 11242', (g) => g.t === 'collect' && g.item === 11242)];
 		assert.match([].concat(step.note || []).join(' '), /front door/, guide);

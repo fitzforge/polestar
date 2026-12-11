@@ -3400,6 +3400,171 @@
 				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
 			],
 			"issue": 3996
+		},
+		{
+			"id": "horde-40-50-marsh-oracle-strand",
+			"faction": "Horde",
+			"quest": 1428,
+			"objective": 3,
+			"at": { "map": 1435, "x": 94.9, "y": 60.1, "frame": "era" },
+			"note": "Continued Threat: Marsh Oracles (44-45) spawn along Misty Reed Strand well clear of the level-50 Swamp Talkers in the western swamp.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Marsh Oracle (752) spawns at 94.9,60.1 on Misty Reed Strand (map 1435, era frame), separated from Swamp Talker (922, level 50)" }
+			]
+		},
+		{
+			"id": "horde-40-50-noxious-lair-tunnelers",
+			"faction": "Horde",
+			"quest": 82,
+			"objective": 1,
+			"at": { "map": 1446, "x": 32.0, "y": 45.6, "frame": "era" },
+			"note": "Noxious Lair Investigation: Centipaar Tunnelers (47-48) around the western rim of the Noxious Lair drop Insect Parts without pulling level-50 Stingers or Sandreavers deeper in the hive.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Centipaar Tunneler (5459, level 47-48) spawns at 32.0,45.6 on map 1446 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-40-50-searing-gorge-taskmasters",
+			"faction": "Horde",
+			"quest": 7729,
+			"objective": 1,
+			"at": { "map": 1427, "x": 38.6, "y": 45.1, "frame": "era" },
+			"note": "JOB OPPORTUNITY: Culling the Competition: Dark Iron Taskmasters around the southern cauldron rim (38.6,45.1) stay well south of Lieutenant Skarresh (level 58-60) on the Thorium Point ramp.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Dark Iron Taskmaster (5846) spawns at 38.6,45.1 on map 1427 (era frame), south of Lieutenant Skarresh" }
+			]
+		},
+		{
+			"id": "horde-40-50-searing-gorge-slavers",
+			"faction": "Horde",
+			"quest": 7729,
+			"objective": 2,
+			"at": { "map": 1427, "x": 38.6, "y": 45.1, "frame": "era" },
+			"note": "JOB OPPORTUNITY: Culling the Competition: Dark Iron Slavers share the southern cauldron rim (38.6,45.1) clear of Lieutenant Skarresh.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Dark Iron Slaver (5844) spawns at 38.6,45.1 on map 1427 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-40-50-searing-gorge-spiders",
+			"faction": "Horde",
+			"quest": 7724,
+			"objective": 1,
+			"at": { "map": 1427, "x": 26.4, "y": 75.4, "frame": "era" },
+			"note": "Fiery Menace!: Greater Lava Spiders on the south-western slopes (26.4,75.4) stay well clear of Lieutenant Skarresh and northern Thorium Point.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Greater Lava Spider (5858) spawns at 26.4,75.4 on map 1427 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-40-50-searing-gorge-daggers",
+			"faction": "Horde",
+			"quest": 3443,
+			"objective": 1,
+			"at": { "map": 1427, "x": 40.0, "y": 48.3, "frame": "era" },
+			"note": "Forging the Shaft: Slag Pit Dark Iron dwarves at 40.0,48.3 drop Thorium Plated Daggers clear of Lieutenant Skarresh above.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Dark Iron Steamsmith (5840) spawns at 40.0,48.3 on map 1427 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-40-50-blasted-lands-ashmane-boar-lungs",
+			"faction": "Horde",
+			"quest": 2583,
+			"objective": 1,
+			"at": { "map": 1419, "x": 58.3, "y": 27.3, "frame": "era" },
+			"note": "A Boar's Vitality: Ashmane Boars (48-49) in the northern fields drop Blasted Boar Lungs without pulling level 52-53 Helboars further south.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Ashmane Boar (5992, level 48-49) spawns at 58.3,27.3 on map 1419 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-40-50-blasted-lands-ashmane-boar-jowls",
+			"faction": "Horde",
+			"quest": 2581,
+			"objective": 2,
+			"at": { "map": 1419, "x": 58.3, "y": 27.3, "frame": "era" },
+			"note": "Snickerfang Jowls: Ashmane Boars (48-49) in the northern fields supply Blasted Boar Lungs without sending players into level 52-53 Helboars.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Ashmane Boar (5992, level 48-49) spawns at 58.3,27.3 on map 1419 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-40-50-blasted-lands-ashmane-boar-striker",
+			"faction": "Horde",
+			"quest": 2585,
+			"objective": 3,
+			"at": { "map": 1419, "x": 58.3, "y": 27.3, "frame": "era" },
+			"note": "The Decisive Striker: Ashmane Boars (48-49) in the northern fields supply Blasted Boar Lungs away from level 52-53 Helboars.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Ashmane Boar (5992, level 48-49) spawns at 58.3,27.3 on map 1419 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-50-60-ungoro-diemetradons",
+			"faction": "Horde",
+			"quest": 4503,
+			"objective": 1,
+			"at": { "map": 1449, "x": 52.3, "y": 59.0, "frame": "era" },
+			"note": "Shizzle's Flyer: Diemetradons (51-52) in the south-central basin drop Webbed Diemetradon Scales without leading players into level 53-55 Elder Diemetradons.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Diemetradon (9163, level 51-52) spawns at 52.3,59.0 on map 1449 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-50-60-ungoro-tar-beasts",
+			"faction": "Horde",
+			"quest": 4504,
+			"objective": 1,
+			"at": { "map": 1449, "x": 46.6, "y": 33.4, "frame": "era" },
+			"note": "Super Sticky: Tar Beasts (50-51) on the western edge of Lakkari Tar Pits drop Super Sticky Tar safely without pulling 53-54 Tar Lurkers and Tar Lords.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Tar Beast (6517, level 50-51) spawns at 46.6,33.4 on map 1449 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-50-60-winterspring-rogue-yetis",
+			"faction": "Horde",
+			"quest": 3783,
+			"objective": 1,
+			"at": { "map": 1452, "x": 33.8, "y": 44.0, "frame": "era" },
+			"note": "Are We There, Yeti?: Rogue Ice Thistles (53-55) west of Lake Kel'Theril drop Thick Yeti Fur without pulling level 56-58 Matriarchs and Patriarchs east of Everlook.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Rogue Ice Thistle (7457, level 53-55) spawns at 33.8,44.0 on map 1452 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-50-60-winterspring-fledgling-chillwinds",
+			"faction": "Horde",
+			"quest": 4809,
+			"objective": 1,
+			"at": { "map": 1452, "x": 33.8, "y": 44.6, "frame": "era" },
+			"note": "Chillwind Horns: Fledgling Chillwinds (53-55) west of Lake Kel'Theril drop Uncracked Chillwind Horns without pulling level 55-59 adult chimaeras further east.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Fledgling Chillwind (7447, level 53-55) spawns at 33.8,44.6 on map 1452 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-50-60-andorhal-annals",
+			"faction": "Horde",
+			"quest": 5154,
+			"objective": 1,
+			"at": { "map": 1422, "x": 43.4, "y": 70.0, "frame": "era" },
+			"note": "The Annals of Darrowshire: entering the Andorhal town hall from the south-west doorway (43.4,70.0) avoids the Fallen Heroes patrolling the northern ruins.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Musty Tome (176150) inside Andorhal town hall, approached via 43.4,70.0 on map 1422 (era frame)" }
+			]
+		},
+		{
+			"id": "horde-50-60-felwood-putrescent-wolf-organs",
+			"faction": "Horde",
+			"quest": 86577,
+			"objective": 2,
+			"at": { "map": 1448, "x": 52.7, "y": 27.5, "frame": "era" },
+			"note": "A Sampling of Putrescence: Felpaw Ravagers (51-52) in Irontree Woods drop Putrescent Wolf Organs right on the step's ground, away from Shadow Lord Fel'dan (57) in Jaedenar.",
+			"source": [
+				{ "kind": "pfquest", "ref": "Felpaw Ravager (8961, level 51-52) spawns at 52.7,27.5 on map 1448 (era frame)" }
+			]
 		}
 	]
 }
