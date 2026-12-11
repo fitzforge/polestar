@@ -1310,10 +1310,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		if r then return r end
 		r = CreateFrame("Frame", nil, f)
 		r.Icon = glyph(r, "note", 12, "warning")
-		r.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PAD + 2, -7)
 		r.Text = W.Text(r, "small", "warning")
 		r.Text:SetWordWrap(true)
 		r.psMeasure = function(self, w)
+			self.Icon:ClearAllPoints()
+			self.Icon:SetPoint("TOPLEFT", self, "TOPLEFT", PAD + 2, -7)
 			self.Text:ClearAllPoints()
 			self.Text:SetPoint("TOPLEFT", self, "TOPLEFT", TEXT_X, -6)
 			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
@@ -2230,6 +2231,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("DISENCHANT_BAG_CHANGED", function() if GF.RegionShown("disenchant") then again() end end)
 		-- The areas: their ranking, the arrow's area, the mined-out line (Engine's AREA_CHANGED).
 		ns.On("AREA_CHANGED", function() if GF.RegionShown("get") or GF.RegionShown("areas") then again() end end)
+		-- Bag space on a get step (#3650): freeing or filling unrelated bag slots skips Engine's ItemsChanged check.
+		ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
+			if not GF.RegionShown("get") then return end
+			local m = GF.RegionModel("get")
+			local was = m and m.bagShort
+			local now = m and KC() and KC().BagShortage and KC().BagShortage(m.items)
+			if (was and was.need) ~= (now and now.need) or (was and was.free) ~= (now and now.free) then
+				again()
+			end
+		end)
 		-- Open <Profession> (secure) shows or hides only out of combat: once the fight ends.
 		ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 			if secure and secure.psSlot then placeSecure(secure.psSlot) end

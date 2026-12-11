@@ -89,6 +89,7 @@ local function bagShortage(list)
 	if need > free then return { need = need, free = free } end
 	return nil
 end
+KC.BagShortage = bagShortage
 
 -- A profession's name in the client's language.
 function KC.SkillName(line)

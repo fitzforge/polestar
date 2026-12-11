@@ -244,3 +244,32 @@ fn get_step_warns_when_bags_cannot_hold_materials_3650() {
 	assert_eq!(out["full"], json!("Needs 2 bag slots (bags are full)"));
 	assert_eq!(out["enough"], json!(false));
 }
+
+#[test]
+fn freeing_unrelated_bag_slot_clears_get_step_warning_automatically_3650() {
+	let out = run(r#"
+		local GF = Polestar.UI.GuideFrame
+		local free = 1
+		C_Container = C_Container or {}
+		C_Container.GetContainerNumFreeSlots = function(bag) return bag == 0 and free or 0, 0 end
+		-- Step 2 gathers 40 Linen Cloth (2 stacks of 20 = 2 slots needed).
+		E.Goto(2); stub.advance(0.5)
+		local function shownWarn()
+			local f = GF.RegionFrame("get")
+			local bw = f and rawget(f, "BagWarn")
+			return bw and bw:IsShown() and plain(bw.Text:GetText()) or false
+		end
+		r.initial = shownWarn()
+		-- Free an unrelated bag slot without touching Linen Cloth: BAG_UPDATE_DELAYED must clear the warning.
+		free = 2
+		stub.fire("BAG_UPDATE_DELAYED"); stub.advance(0.5)
+		r.afterFree = shownWarn()
+		-- Fill bags back up with unrelated items: BAG_UPDATE_DELAYED must show the full warning again.
+		free = 0
+		stub.fire("BAG_UPDATE_DELAYED"); stub.advance(0.5)
+		r.afterFull = shownWarn()
+		"#);
+	assert_eq!(out["initial"], json!("Needs 2 bag slots (1 free)"));
+	assert_eq!(out["afterFree"], json!(false), "freeing an unrelated bag slot clears the warning without manual GF.Render()");
+	assert_eq!(out["afterFull"], json!("Needs 2 bag slots (bags are full)"), "filling unrelated bag slots refreshes the warning automatically");
+}
