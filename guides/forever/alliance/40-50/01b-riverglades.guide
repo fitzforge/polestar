@@ -2,7 +2,7 @@
 guide forever/alliance/40-50/01b-riverglades
 title Riverglades
 faction Alliance
-levels 41-45
+levels 41-44
 zone Riverglades
 coords live
 why About 90 quests in Forever's new zone, from Farholde Keep: the level for its port and Western Front.
@@ -628,6 +628,11 @@ step Turner's Logging Camp
   turnin 95330                          -- Halligan Turner
   collect 271877 x10 quest 96009.1      -- Wood Bundle
 
+step The Western Front
+  when level<44
+  tip Careful: the Western Front is written for level 44 and up. Its Twilight Champions are 43-44 and its Thralls 44, Twilight Enforcers (elites, 45) patrol through the camps, and Overlord Kilgar (46, elite) is for a group only. Below 44, top up on the Eastsea pirates by the port first, or come back with a friend.
+  goto 30.6,49.0 "Sergeant Riftan"
+
 step Sergeant Riftan
   tip North up the long valley towards Twilight's Shroud: Sergeant Riftan holds a small camp below the Twilight cult's fortress.
   turnin 94886                          -- Sergeant Riftan
@@ -635,13 +640,11 @@ step Sergeant Riftan
   accept 94889                          -- Carving a Path
   accept 96015                          -- A Miner Problem
 
-step The Twilight camps
-  tip The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts in the southern camp first, and kill a Twilight Thrall for Ashe: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. Overlord Kilgar and Executioner Morg (elites, 46) hold the fortress at the valley's head: stay south of them.
-  kill 256795 x8 quest 94889.1          -- Twilight Fanatic
-  kill 256797 x8 quest 94889.2          -- Twilight Corrupter
-  kill 256799 x8 quest 94889.3          -- Twilight Champion
-  complete 94888 @27.2,46.7             -- free five captive Farholde Scouts in the southern camp
-  complete 94907 @27.6,48.0             -- kill a Twilight Thrall
+step The ogre mine
+  tip North of the camps the cult works ogre miners (42-43) in a mine, driven by the Twilight Subjugators (41-42). Do the mine first before the tougher Twilight camps.
+  tip Careful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you.
+  kill 260995 x5 quest 96015.1          -- Ogre Miner
+  kill 260996 x5 quest 96015.2          -- Twilight Subjugator
 
 step Marshal Ryan
   when onquest 94887
@@ -651,16 +654,20 @@ step Marshal Ryan
   turnin 94887
   accept 94892                          -- Dying Wish: for Demar Brant in Farholde Keep
 
-step The ogre mine
-  tip North of the camps the cult works ogre miners in a mine, driven by the Twilight Subjugators.
-  tip Careful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you.
-  kill 260995 x5 quest 96015.1          -- Ogre Miner
-  kill 260996 x5 quest 96015.2          -- Twilight Subjugator
+step Sergeant Riftan
+  turnin 96015
+
+step The Twilight camps
+  tip The cult's camps fill the valley north and west of Riftan. Work the eastern and southern camp edges first so you stay clear of the patrolling elites. Free the captive Farholde Scouts in the southern camp, and kill a Twilight Thrall for Ashe: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. Overlord Kilgar and Executioner Morg (elites, 46) hold the fortress at the valley's head: stay south of them.
+  kill 256795 x8 quest 94889.1 @32.2,49.7 map 2548 -- Twilight Fanatic
+  kill 256797 x8 quest 94889.2 @32.7,46.6 map 2548 -- Twilight Corrupter
+  kill 256799 x8 quest 94889.3 @33.4,46.5 map 2548 -- Twilight Champion
+  complete 94888 @27.2,46.7             -- free five captive Farholde Scouts in the southern camp
+  complete 94907 @27.6,48.0             -- kill a Twilight Thrall
 
 step Sergeant Riftan
   turnin 94888
   turnin 94889
-  turnin 96015
 
 step Bring Me His Head
   when group 94890
@@ -689,6 +696,7 @@ step Powderfuse Port
   accept 95124                          -- Admiral Lamora
   turnin 95294                          -- Friz Frazzlespark
   accept 95219                          -- From Port to Port: for Feathermoon Stronghold, keep it
+  accept 95295                          -- I Know a Guy: for Caravaneer Ruzzgot in Booty Bay on 40-50/05, keep it
   accept 95296                          -- Shipping and Handling: for Steamwheedle Port in Tanaris, keep it
 
 step The pirates' ships
@@ -700,17 +708,13 @@ step The pirates' ships
   use 268505 quest 95165.1 @88.3,25.8 "Plant a Remote Explosive Charge on the northern ship" -- on board, at the arrow
 
 step Powderfuse Port
-  tip Down to the port to hand in Whizzbuzz's ship jobs, then hearth back to Farholde Keep.
+  tip Down to the port to hand in Whizzbuzz's ship jobs, then head back to Farholde Keep (your Hearthstone is set at Farholde Keep's inn).
   turnin 95165                          -- Wharfmaster Whizzbuzz
   turnin 95124
 
-step Back to Farholde Keep
-  tip Hearth back to Farholde Keep's inn.
-  hearth "Farholde Keep"
-  zone Riverglades
-
 step Farholde Keep
-  tip From the inn: Bertrand Ironbrow on the way in, then Demar Brant and Ashe Amberhall in the keep.
+  zone Riverglades
+  tip Your Hearthstone is set at Farholde Keep's inn: hearth back to the inn, then turn in to Bertrand Ironbrow on the way in and Demar Brant and Ashe Amberhall in the keep.
   turnin 96009                          -- Bertrand Ironbrow
   turnin 94907                          -- Ashe Amberhall
 

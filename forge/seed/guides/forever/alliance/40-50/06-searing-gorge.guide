@@ -17,16 +17,15 @@ next forever/alliance/40-50/07-un-goro-crater
 # (3453, 3454), Squire Maltrake (3462), Set Them Ablaze! (3463: the four Sentry Braziers on the southern rim, handed
 # in on the way back to Thorium Point) and Trinkets... (3481), 13,710 XP.
 
-step Hearth to Ironforge
+step To Ironforge
   when !zone "Ironforge"
   when !zone "Loch Modan"
   zone Ironforge
-  tip Hearth back to Ironforge (bound on the Hinterlands guide) for the short gryphon flight to Thelsamar.
-  hearth "Ironforge"
+  tip Your Hearthstone is set at Ironforge (the Hinterlands guide binds it there): hearth back to the inn for the short gryphon flight to Thelsamar.
+  goto 18.15,51.45 "Ironforge inn"
 
 step Fly to Thelsamar
   zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
   fly "Thelsamar"
   zone Loch Modan
 
@@ -122,10 +121,9 @@ step Dark Iron Taskmasters
   tip Pull Taskmasters (46-47) singly on the open ledges around the Cauldron first; if you still need a few, take the lift (the scaffold cars) down into the Slag Pit below, where four more stand.
   loop
   goto 43.12,40.38 map 1427 r 12
-  goto 45.68,39.66 map 1427 r 12
-  goto 49.15,39.93 map 1427 r 12
   goto 44.79,51.93 map 1427 r 12
-  goto 39.6,50.8 map 1427 r 12
+  goto 34.28,46.33 map 1427 r 12
+  goto 40.52,51.14 map 1427 r 12
   goto 40.6,53.6 map 1427 r 12
   kill 5846 quest 7729                -- Dark Iron Taskmaster
 

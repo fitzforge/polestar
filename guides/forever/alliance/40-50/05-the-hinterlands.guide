@@ -94,7 +94,7 @@ step OOX-09/HL
 
 step The Overlook Cliffs and eastern beach
   zone The Hinterlands
-  tip Ride east down to the shore past the Overlook Cliffs. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range and use the Super Snapper FX to take her picture without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach.
+  tip Ride east down to the shore past the Overlook Cliffs. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach.
   use 9328 quest 2944.1 @80.4,58.2 map 1425 -- Super Snapper FX on Gammerita: no kill
   collect 3900 x12 quest 580.1 @78.7,70.6 map 1425 -- Pupellyverbos Port
 
@@ -148,6 +148,16 @@ step Fin Fizracket
   tip At 47-48 the gorillas (41-42) and Mokk the Savage (44, non-elite) are well below you: collect ten Gorilla Fangs before triggering Unbagwa's three waves.
   accept 348                          -- Fin Fizracket, beside the inn
 
+step Caravaneer Ruzzgot
+  when onquest 95295
+  zone Stranglethorn Vale
+  turnin 95295                        -- Caravaneer Ruzzgot: I Know a Guy, from Friz in Riverglades
+
+step Caravaneer Ruzzgot
+  when turnedin 95295
+  zone Stranglethorn Vale
+  accept 95322                        -- Get the Goods: Bloodsail Trunk just outside Booty Bay
+
 step Oglethorpe Obnoticus
   when complete 2767
   tip Only if you escorted the Feralas robot: its reward waits with Oglethorpe Obnoticus here in Booty Bay.
@@ -187,6 +197,12 @@ step Booty Bay
   turnin 608                          -- Fleet Master Seahorn, top floor
 
 # ---------------------------------------------------------------- Stranglethorn's coast, at 48
+
+step Bloodsail Trunk
+  when onquest 95322
+  zone Stranglethorn Vale
+  tip Just outside Booty Bay's tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga.
+  complete 95322 @29.9,71.1 map 1434
 
 step Naga Explorers
   tip Leave town by the tunnel and ride north along the coast past the Bloodsail camp: the naga comb the beaches beyond it and drop the reeds.
@@ -228,6 +244,11 @@ step Booty Bay
 step Fin Fizracket
   when complete 348
   turnin 348                          -- Fin Fizracket, by the inn
+
+step Caravaneer Ruzzgot
+  when onquest 95322
+  zone Stranglethorn Vale
+  turnin 95322                        -- Caravaneer Ruzzgot
 
 step Monogrammed Sash
   when group 8552
