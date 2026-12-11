@@ -2331,21 +2331,84 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		}
 		_ => true,
 	};
-	// A background goal and its plain finish before the hand-in each stay in their own step.
+	// A background goal and the plain finishes its audience needs stay in their own steps.
 	let mut background_pair = FxHashSet::default();
-	for s in cx.steps.iter().filter(|s| s.lines.iter().any(|l| head(&l.text) == Some("background"))) {
-		for l in &s.lines {
-			let Some(g) = obj_sig(&l.text) else { continue };
-			let who = audience(s, l);
-			let q = quest_of(&l.text);
-			let later = cx.steps[s.k + 1..].iter().take_while(|st| st.file == s.file && !st.lines.iter().any(|x| is_head_ws(&x.text, "turnin") && quest_of(&x.text) == q));
-			let finish = later
-				.filter(|st| !st.lines.iter().any(|x| head(&x.text) == Some("along")))
-				.flat_map(|st| st.lines.iter().filter(move |x| x.kind == Kind::Goal).map(move |x| (st, x)))
-				.filter(|(st, x)| obj_sig(&x.text).as_ref() == Some(&g) && overlap(&who, &audience(st, x)))
-				.min_by_key(|(_, x)| !cx.named.contains(&x.key()));
-			if let Some((_, finish)) = finish {
-				background_pair.extend([l.key(), finish.key()]);
+	let mut background_finishes = BTreeMap::new();
+	let signature = |goal: &forge_guide::js::V| {
+		let verb = goal.get("verb").to_js_string();
+		let target = match verb.as_str() {
+			"collect" | "use" => goal.get("item"),
+			"interact" => goal.get("object"),
+			"kill" | "talk" => goal.get("npc"),
+			_ => return None,
+		};
+		let (q, oi) = (goal.get("quest"), goal.get("oi"));
+		(!target.is_undef() && !q.is_undef() && !oi.is_undef()).then(|| (verb, target.num() as u32, q.num() as u32, oi.num() as u32))
+	};
+	for (file, path) in chain.iter().enumerate() {
+		if !cx.steps[guide_steps[file].clone()].iter().any(|s| s.lines.iter().any(|l| head(&l.text).is_some_and(|h| h.eq_ignore_ascii_case("background")))) {
+			continue;
+		}
+		let parsed = forge_guide::parse::parse_guide(read(path)?, path, &mut forge_guide::diag::Diagnostics::new());
+		let steps = parsed.get("steps").items();
+		let header = parsed.get("header");
+		let guide_audience = Audience::of_compiled(&header);
+		let faction = header.get("faction");
+		let key = |goal: &forge_guide::js::V| (file, goal.get("line").num() as u32);
+		let audience = |step: &forge_guide::js::V, goal: &forge_guide::js::V| Audience::of_compiled(&step.get("only")).and(&Audience::of_compiled(&goal.get("only")));
+		for (i, step) in steps.iter().enumerate().filter(|(_, s)| s.get("background").truthy()) {
+			for goal in step.get("goals").items() {
+				let Some(sig) = signature(&goal) else { continue };
+				let start = key(&goal);
+				let later = &steps[i + 1..];
+				let hand_in = |g: &forge_guide::js::V| g.get("verb").as_str() == Some("turnin") && g.get("quest").num() == f64::from(sig.2);
+				// The pack checks for a finish only when the hand-in is in this guide.
+				let Some((end, turn)) = later.iter().enumerate().find_map(|(j, s)| s.get("goals").items().iter().find(|g| hand_in(g)).map(|g| (j, key(g)))) else { continue };
+				let turn = turn_key.get(&sig.2).copied().unwrap_or(turn);
+				if turn.0 != file {
+					continue;
+				}
+				let turn_at = key_at.get(&turn);
+				let who = audience(step, &goal);
+				let mut uncovered = Vec::new();
+				for race in forge_guide::races::RACE_FILES {
+					for side in forge_guide::conditions::race_sides(race).into_iter().filter(|side| faction.as_str().is_none_or(|f| f == side)) {
+						for class in CLASSES {
+							if guide_audience.admits(race, class, &side) && who.admits(race, class, &side) {
+								uncovered.push((race, class, side.clone()));
+							}
+						}
+					}
+				}
+				let mut finishes = Vec::new();
+				for (j, st) in later.iter().enumerate().filter(|(_, s)| !s.get("along").truthy()) {
+					for g in st.get("goals").items().iter().filter(|g| signature(g).as_ref() == Some(&sig)) {
+						let finish = key(g);
+						if !cx.step_line(finish).is_some_and(|l| l.kind == Kind::Goal && !cx.dropped_line(&l.text, Some(finish))) {
+							continue;
+						}
+						let at = key_at.get(&finish);
+						let in_route = at.is_some_and(|f| key_at.get(&start).is_none_or(|b| b < f) && turn_at.is_none_or(|t| f < t));
+						if j == end || (j > end && !in_route) {
+							continue;
+						}
+						let who = audience(st, g);
+						let full = uncovered.iter().all(|(r, c, f)| who.admits(r, c, f));
+						finishes.push(((at.is_some() && !in_route, !full, at.is_none()), finish, who));
+					}
+				}
+				finishes.sort_by_key(|(rank, _, _)| *rank);
+				for (_, finish, who) in finishes {
+					let remaining = uncovered.len();
+					uncovered.retain(|(r, c, f)| !who.admits(r, c, f));
+					if uncovered.len() < remaining {
+						background_pair.extend([start, finish]);
+						background_finishes.insert(finish, (start, turn));
+					}
+					if uncovered.is_empty() {
+						break;
+					}
+				}
 			}
 		}
 	}
@@ -4458,7 +4521,6 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 	}
 
 	// ---- guide boundaries: fewest pieces outside their own guide ----
-	let n = pieces.len();
 	let ng = chain.len();
 	// A cut between two pieces at one place, with no travel between them, splits a town visit over two
 	// guides (Shady Rest's 1268 closing one guide, 1251 and 1269 opening the next, FlowDiag 6): it costs
@@ -4613,6 +4675,46 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			i = at + n_run;
 		}
 	}
+	// A finish can have waited for a route visit after its hand-in. Write the finish before it.
+	for (finish, (start, turn)) in background_finishes {
+		let holds = |p: &Piece, key: Key| match &p.kind {
+			PieceKind::Orphan(s) => cx.step_of.get(&key) == Some(s) && !cx.carried.contains(&key),
+			PieceKind::Step { step, keys } => keys.contains(&key) || (cx.step_of.get(&key) == Some(step) && anchor_of.get(&key).is_some_and(|k| keys.contains(k))),
+			PieceKind::Ins { .. } => false,
+		};
+		let Some(t) = pieces.iter().position(|p| holds(p, turn)) else { continue };
+		let Some(f) = pieces.iter().position(|p| holds(p, finish)) else { continue };
+		let dst = if f > t {
+			t
+		} else if let Some(b) = pieces[..t].iter().position(|p| holds(p, start)).filter(|&b| f < b) {
+			b + 1
+		} else {
+			continue;
+		};
+		// Leave other route goals and the incoming leg at the original visit.
+		let mut moved = pieces[f].clone();
+		moved.items = None;
+		if let PieceKind::Step { keys, .. } = &mut moved.kind {
+			let anchor = if keys.contains(&finish) { finish } else { anchor_of[&finish] };
+			keys.retain(|k| *k == anchor);
+			if let PieceKind::Step { keys, .. } = &mut pieces[f].kind {
+				keys.retain(|k| *k != anchor);
+				if keys.is_empty() && pieces[f].items.is_some() {
+					pieces[f].kind = PieceKind::Ins { pt: cx.key_pt.get(&anchor).copied(), map: None, title: None, lines: Vec::new(), q: None, t: None, to_way: false };
+				}
+			}
+		}
+		let remove = match &pieces[f].kind {
+			PieceKind::Orphan(_) => true,
+			PieceKind::Step { keys, .. } => keys.is_empty(),
+			PieceKind::Ins { .. } => false,
+		};
+		if remove {
+			pieces.remove(f);
+		}
+		pieces.insert(dst - usize::from(remove && f < dst), moved);
+	}
+	let n = pieces.len();
 	let mid_visit: Vec<bool> = (0..=n)
 		.map(|p| {
 			// (Around v1's steps the route does not place, written between: the route's own pieces.)
@@ -10550,6 +10652,88 @@ mod tests {
 		let goals: Vec<_> = text.lines().filter(|l| l.contains("quest 95261.1") || l.trim() == "turnin 95261").collect();
 		assert_eq!(goals, [guide[9].as_str(), &guide[12], &guide[17]], "{text}");
 		assert!(text.contains("step Finish the Beast Entrails\n  when !has 268632 x15\n  collect"), "{text}");
+	}
+
+	fn write_background_route(guides: &[(&str, &str)], events: &[(&str, &str, &str)]) -> BTreeMap<String, String> {
+		let order: Vec<_> = events
+			.iter()
+			.map(|(event, file, line)| {
+				let guide = guides.iter().find(|(name, _)| name == file).unwrap().1;
+				let n = guide.lines().position(|l| l.trim() == *line).unwrap() + 1;
+				serde_json::json!({ "t": event, "q": 95261, "from": format!("guides/{file}:{n}") })
+			})
+			.collect();
+		let route = serde_json::from_value(serde_json::json!({ "diff": {}, "order": order })).unwrap();
+		apply_route(&Inputs {
+			route: &route,
+			guides: &guides.iter().map(|(name, text)| (name.to_string(), text.to_string())).collect(),
+			world: &World::default(),
+			data: &Data::default(),
+			frames: &MapFrames::default(),
+			area_at: None,
+			level_fraction: false,
+			route_travel: true,
+			solo_fallback: true,
+			walks: None,
+			borders: None,
+			fresh_openers: post::FreshOpeners::Flag,
+			pass_by: false,
+			nearby_fp: false,
+			dungeon_runs: None,
+		})
+		.unwrap()
+		.files
+		.into_iter()
+		.collect()
+	}
+
+	const BACKGROUND_GOAL: &str = "collect 268632 x15 quest 95261.1";
+	const BACKGROUND_GUIDE: &str = "guide t/a\ntitle A\nlevels 40-50\nzone Riverglades\nstep Argo\n  accept 95261\nstep Gather\n  along until argo\n  background\n";
+
+	#[test]
+	fn background_finish_uses_route_order() {
+		let a = "forever/a.guide";
+		let early = "collect 268632 x15 quest 95261.1 @78.7,49.8";
+		let late = "collect 268632 x15 quest 95261.1 @78.8,49.8";
+		for named_only in [false, true] {
+			let first = if named_only { String::new() } else { format!("step Finish early\n  {early}\n") };
+			let guide = format!("{BACKGROUND_GUIDE}  {BACKGROUND_GOAL}\n{first}step Finish named\n  {late}\nstep Port\n  label argo\n  turnin 95261\n");
+			let out = write_background_route(&[(a, &guide)], &[("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("turnin", a, "turnin 95261"), ("task", a, late)]);
+			let text = &out[a];
+			let finish = if named_only { late } else { early };
+			assert!(matches!((text.find(BACKGROUND_GOAL), text.find(finish), text.find("turnin 95261")), (Some(b), Some(f), Some(t)) if b < f && f < t), "{text}");
+		}
+	}
+
+	#[test]
+	fn background_finish_covers_the_whole_audience() {
+		let a = "forever/a.guide";
+		let open = "collect 268632 x15 quest 95261.1 @78.7,49.8";
+		let restricted = "collect 268632 x15 quest 95261.1 @78.8,49.8";
+		for (who, other, keep_open, keep_restricted) in [("", "Paladin", true, false), (" only Mage", "!Paladin", false, true), ("", "Paladin", true, true)] {
+			let goal = format!("{BACKGROUND_GOAL}{who}");
+			let open_only = if keep_open && keep_restricted { "  only !Paladin\n" } else { "" };
+			let guide =
+				format!("{BACKGROUND_GUIDE}  {goal}\nstep Restricted finish\n  only {other}\n  {restricted}\nstep Other finish\n{open_only}  {open}\nstep Port\n  label argo\n  turnin 95261\n");
+			let out = write_background_route(&[(a, &guide)], &[("accept", a, "accept 95261"), ("task", a, &goal), ("turnin", a, "turnin 95261")]);
+			let text = &out[a];
+			assert_eq!(text.contains(&format!("  {open}")), keep_open, "{text}");
+			assert_eq!(text.contains(&format!("  {restricted}")), keep_restricted, "{text}");
+		}
+	}
+
+	#[test]
+	fn background_finish_requires_a_hand_in_in_its_guide() {
+		let (a, b) = ("forever/a.guide", "forever/b.guide");
+		let guide = format!(
+			"{}step Argo marker\n  label argo\n  goto 78.7,49.8\n",
+			BACKGROUND_GUIDE.replace("zone Riverglades\n", "zone Riverglades\nnext forever/b\n")
+				+ "  collect 268632 x15 quest 95261.1\nstep Finish locally\n  collect 268632 x15 quest 95261.1 @78.7,49.8\n"
+		);
+		let next = "guide forever/b\ntitle B\nlevels 40-50\nzone Riverglades\nstep Port\n  turnin 95261\n";
+		let out = write_background_route(&[(a, &guide), (b, next)], &[("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("turnin", b, "turnin 95261")]);
+		assert_eq!(out[a].matches(BACKGROUND_GOAL).count(), 1, "{}", out[a]);
+		assert!(out[b].contains("turnin 95261"), "{}", out[b]);
 	}
 
 	#[test]
