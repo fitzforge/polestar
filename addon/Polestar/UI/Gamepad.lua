@@ -1604,7 +1604,7 @@ local function paint(e)
 	local hints = ns.Get("gamepad.hints")
 	local chip = theBadge()
 	local close = hints and closeButton(e)
-	-- The header's tools keep clear of the chip (Widgets' closeRoom): they
+	-- The header's tools keep clear of the chip (Widgets' CloseRoom): they
 	-- stand 14 left of the close button, the chip 4 left of it.
 	local room = nil
 	if close then
