@@ -1,7 +1,7 @@
 //! A hover in the settings window is instant: the pointer on a card, a row or a part of the preview only lights
 //! it (a highlight, a border, the preview's lights for that setting, its tooltip); nothing is laid out or redrawn,
 //! nothing is left running and nothing is allocated. Against the whole addon on the stubbed world, a guide open
-//! and its window shown, the settings window on Theme > Colour, the pointer crossing in turn:
+//! and its window shown, the settings window on Theme > Skin (the skin cards) and Theme > Colour (the rows), the pointer crossing in turn:
 //!
 //!   - the skin cards, one after another as along their row;
 //!   - every row of the tab, the accent's and the class colour's among them (they light every part of the
@@ -144,17 +144,19 @@ local function best(key, r)
 end
 
 UI.ShowOptions("theme")
-O.Select("theme", "Colour")
+O.Select("theme", "Skin")
 stub.advance(0.5)
-local controls = O.Controls("theme", "Colour")
--- The skin cards, in their row's order.
-local skin = controls["ui.skin"]
+-- The skin cards, in their row's order (the Skin tab).
+local skin = O.Controls("theme", "Skin")["ui.skin"]
 assert(skin and skin.psCardBy and skin:IsVisible(), "the skin cards are on screen")
 local cards = {}
 for _, ch in ipairs(T.SkinChoices()) do
 	local c = skin.psCardBy[ch.value]
 	if c and c:IsVisible() then cards[#cards + 1] = c end
 end
+O.Select("theme", "Colour")
+stub.advance(0.5)
+local controls = O.Controls("theme", "Colour")
 -- Every hoverable row of the tab (excluding W.Cards containers whose blank space does not hover), the accent's (which lights every accent part of the settings window too) among them.
 local rows = {}
 for _, row in pairs(controls) do
@@ -167,7 +169,7 @@ for _, f in ipairs(stub.frames) do
 	if rawget(f, "psSpot") and f:IsVisible() then spots[#spots + 1] = f end
 end
 out.counts = { cards = #cards, rows = #rows, spots = #spots }
-assert(#cards >= 6 and #rows >= 7 and #spots >= 4, "the tab's widgets found")
+assert(#cards >= 6 and #rows >= 5 and #spots >= 4, "the tab's widgets found")
 
 -- Warm-up: first-time builds (the lights' frames, the tooltip) out of the way.
 sweep(cards); sweep(rows); sweep(spots)

@@ -179,9 +179,9 @@ fn buttons_page_registers_every_button_look_with_defaults_new_badges_search_and_
 			local since = c.key == "buttons.listUp" and "0.4.1" or "0.3.8"
 			if not (c.search and c.search ~= "" and c.help and c.help ~= "") or (fresh and c.new ~= since) then r.bare[#r.bare + 1] = c.key end
 		end
-		-- The deep tabs' registrations (Essentials stands for their rows: settings-essentials.rs).
+		-- The deep tabs' registrations (the Presets cards are covered by their own test below).
 		for _, spec in ipairs(Polestar.Widgets.OptionsRegistry) do
-			if spec.page == "Buttons" and spec.tab ~= "Essentials" then
+			if spec.page == "Buttons" and spec.section ~= "Presets" then
 				if spec.key then r.head = { spec.key, spec.order, spec.group } end
 				r.sections[#r.sections + 1] = spec.section
 				if spec.toggle then r.toggles = r.toggles + 1 end
@@ -376,55 +376,6 @@ fn buttons_previews_draw_the_real_faces_on_plain_frames_and_make_no_secure_frame
 	);
 }
 
-// Essentials, a band: the action button set as the player laid it out, a column by default and a row
-// when set, the names on their side; a button turned off is not drawn; centred on the buttons, the names hanging
-// to the side. Its dropdown picks the floating button or the minimap button instead, each alone.
-#[test]
-fn the_essentials_band_draws_the_button_set_as_laid_out_centred_on_its_buttons() {
-	let out = run_ui(
-		r#"
-		-- The single target button (beside the target list, #1704, its mark and rows stand in its place).
-		Polestar.Set("qol.targetSimple", true)
-		local f = B.EssentialsPreview(UIParent)
-		f:Show()
-		local faces = f.Faces()
-		local function shape()
-			f:Layout(900)
-			local xs, ys, shown = {}, {}, {}
-			local x0, x1 = math.huge, -math.huge
-			local g = faces.item:GetParent():GetScale()
-			local _, _, _, gx = faces.item:GetParent():GetPoint(1)
-			for _, kind in ipairs({ "bag", "hearth", "item", "target", "rare" }) do
-				local b = faces[kind]
-				if b:IsShown() then
-					local _, _, _, x, y = b:GetPoint(1)
-					xs[#xs + 1], ys[#ys + 1], shown[#shown + 1] = x, y, kind
-					local h = b:GetWidth() / 2
-					x0, x1 = math.min(x0, x - h), math.max(x1, x + h)
-				end
-			end
-			local same = function(t) for i = 2, #t do if math.abs(t[i] - t[1]) > 0.5 then return false end end return true end
-			-- The buttons' middle on the band's middle.
-			local mid = gx * g + (x0 + x1) / 2 * g
-			return { column = same(xs), row = same(ys), shown = table.concat(shown, " "), centred = math.abs(mid - 450) <= 1 }
-		end
-		local out = { column = shape() }
-		Polestar.Set("buttons.layout", "row")
-		out.row = shape()
-		Polestar.Set("qol.rareButton", false)
-		out.off = shape().shown
-		f.Pick("launcher")
-		f:Layout(900)
-		local _, launcher, minimap = f.Faces()
-		out.launcher = { launcher:IsShown(), faces.item:GetParent():IsShown(), minimap:IsShown() }
-		emit(out)"#,
-	);
-	assert_eq!(out["column"], json!({ "column": true, "row": false, "shown": "bag hearth item target rare", "centred": true }), "{out}");
-	assert_eq!(out["row"], json!({ "column": false, "row": true, "shown": "bag hearth item target rare", "centred": true }), "{out}");
-	assert_eq!(out["off"], "bag hearth item target", "a button turned off is not drawn");
-	assert_eq!(out["launcher"], json!([true, false, false]), "the floating button alone");
-}
-
 // The Action buttons preview draws the target list where the screen has it (#1704): beside the target face, the
 // Polestar mark in its place and the rows (Buttons.NewListFaces: plain frames, drawn by the live rows' code), the
 // first one close in green, the rare button moved clear of them; in a row (buttons.layout) under it. Simple target
@@ -486,7 +437,7 @@ fn move_frames_box_for_the_quest_buttons_covers_the_target_list_s_rows_while_the
 	assert_eq!(d(1), 26.0, "{out}");
 }
 
-// The Essentials preset cards draw the set as the screen has it (#1704): beside the target list (Simple target
+// The Presets cards (first on Action buttons) draw the set as the screen has it (#1704): beside the target list (Simple target
 // button off, the default) the Polestar mark and the rows stand in the target face's place, beside it in a column
 // and under it in the Row preset's row, and the card fits them in; Simple target button brings back the single face.
 #[test]
@@ -494,8 +445,8 @@ fn buttons_preset_cards_draw_the_target_list_in_a_column_and_a_row_and_the_singl
 	let out = run_ui(
 		r#"
 		UI.ShowOptions("buttons")
-		O.Select("buttons", "Essentials")
-		local cards = O.Controls("buttons", "Essentials")["Presets"]
+		O.Select("buttons", "Action buttons")
+		local cards = O.Controls("buttons", "Action buttons")["Presets"]
 		local function card(value)
 			local g = cards.psCardBy[value].Art.psGroup
 			local t, list = g.faces[3], g.rows

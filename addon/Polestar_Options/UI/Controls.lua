@@ -488,7 +488,9 @@ end
 -- picture's size (a registered control's `art`), W.CARD_W - 2 x W.CARD_ART
 -- else; opts.grid = true: the cards share the row's width, as many a line
 -- as fit at opts.art's width or more (up to GRID_MAX), the picture keeping
--- opts.art's proportions.
+-- opts.art's proportions. opts.onCardRight(value) -> true: a right-click on
+-- a card is the row's own (a saved setup's delete), not the default put back.
+-- A choice's remove(value): a trash button in its card's corner on hover.
 ---------------------------------------------------------------------------
 
 local CARD_W, CARD_ART, CARD_NAME, CARD_GAP = 156, 88, 30, 12
@@ -525,16 +527,38 @@ local function cardEnter(card)
 	card.psHover = true
 	paintCard(card)
 	simpleTip(card)
+	if card.Remove and card.psRemove then card.Remove:Show() end
 	local row = card.psRow
 	if row and row.psOnCardEnter then row.psOnCardEnter(card) end
 end
 
 local function cardLeave(card)
+	-- Onto its trash button: still the card's hover.
+	if card.Remove and card.Remove:IsShown() and card.Remove:IsMouseOver() then return end
 	card.psHover = nil
 	paintCard(card)
 	hideTip(card)
+	if card.Remove then card.Remove:Hide() end
 	local row = card.psRow
 	if row and row.psOnCardLeave then row.psOnCardLeave(card) end
+end
+
+-- A card that can go (ch.remove, a saved setup): a trash button in its
+-- corner while the pointer is on it; a click calls ch.remove(value).
+local function removeButton(card)
+	local b = W.IconButton(card, "trash", 22, L["Delete"], function(self)
+		local c = self:GetParent()
+		if c.psRemove and W.Enabled(c.psRow) then c.psRemove(c.psValue) end
+	end, 13)
+	W.Fill(b, "panel", "BACKGROUND")
+	b:SetPoint("TOPRIGHT", card, "TOPRIGHT", -5, -5)
+	b:SetFrameLevel(card.Art:GetFrameLevel() + 6)
+	b.psOnLeave = function(self)
+		local c = self:GetParent()
+		if not c:IsMouseOver() then cardLeave(c) end
+	end
+	b:Hide()
+	return b
 end
 
 local function pickCard(row, value)
@@ -558,7 +582,10 @@ end
 local function cardClick(card, button)
 	local row = card.psRow
 	if not W.Enabled(row) then return end
-	if button == "RightButton" then return resetCards(row) end
+	if button == "RightButton" then
+		if row.psCardRight and row.psCardRight(card.psValue) then return end
+		return resetCards(row)
+	end
 	if card.psOff then return end
 	pickCard(row, card.psValue)
 end
@@ -606,6 +633,7 @@ local function cardFor(row, ch)
 	tag.Text:SetPoint("CENTER", tag, "CENTER", 0, 0)
 	tag:Hide()
 	card.Tag = tag
+	card.Remove = removeButton(card)
 	card.psRow, card.psValue = row, ch.value
 	card:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	card:SetScript("OnClick", cardClick)
@@ -706,6 +734,8 @@ local function cardsBelow(row, width, y)
 			card.Note:SetShown(noted)
 			card.Note:SetWidth(max(1, min(noteRoom, math.ceil(textWidth(card.Note)))))
 			card.psOff = cardOff(ch)
+			card.psRemove = ch.remove
+			if not ch.remove then card.Remove:Hide() end
 			local lines = {}
 			if ch.tip then lines[#lines + 1] = ch.tip end
 			if note ~= "" then lines[#lines + 1] = note end
@@ -733,7 +763,7 @@ end
 function W.Cards(parent, label, path, choices, desc, opts)
 	local row = settingRow(parent, label, desc, true)
 	row.psChoices = choices
-	row.psGet, row.psSet = opts and opts.get, opts and opts.set
+	row.psGet, row.psSet, row.psCardRight = opts and opts.get, opts and opts.set, opts and opts.onCardRight
 	-- opts.art = { w, h }: bigger pictures (the skin cards' miniatures);
 	-- opts.grid: the cards share the row's width (cardsBelow).
 	if opts and type(opts.art) == "table" then row.psCardW, row.psCardArt = opts.art[1] + 2, opts.art[2] end

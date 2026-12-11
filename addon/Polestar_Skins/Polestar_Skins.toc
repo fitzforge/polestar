@@ -30,7 +30,6 @@
 ## X-Polestar-Skin: vellum, lumen, beacon, aurora, hairline, umbra, waymark, lanterns, sheen, atlas
 ## X-Polestar-Layout: atlas
 ## X-Polestar-Layout-Preset: atlas = Atlas
-## X-Polestar-Layout-Stage: beta
 
 Skins\Vellum\Vellum.lua
 Skins\Lumen\Lumen.lua

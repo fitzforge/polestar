@@ -3830,10 +3830,12 @@ end
 -- the scrim close it; Enter takes the action of a dialog that destroys
 -- nothing. typeToConfirm = word (a wipe of what more than this character
 -- uses): a field under the text, and the action (and Enter) wait until it
--- holds that word, in any case.
+-- holds that word, in any case. input = { text, hint }: a field for a name
+-- under the text, holding `text` (selected) or showing `hint` while empty;
+-- the action waits for something in it and onAccept gets it, trimmed.
 --   W.Modal({ title, text, icon = glyph, action = label, danger = true,
---             onAccept = fn, cancel = label, onCancel = fn,
---             alt = label, onAlt = fn, typeToConfirm = word,
+--             onAccept = fn(name?), cancel = label, onCancel = fn,
+--             alt = label, onAlt = fn, typeToConfirm = word, input = { text, hint },
 --             unasked = true, onReplaced = fn }) -> the dialog
 -- onReplaced: another W.Modal took the dialog while this one was up (its
 -- onCancel does not run then).
@@ -3854,13 +3856,15 @@ function W.ModalShown()
 	return modal ~= nil and modal:IsShown()
 end
 
--- Does the typed word unlock the action (or is there none to type)?
+-- Does the typed word unlock the action (or is there none to type)? A
+-- name field (input) wants something in it. -> on, the field's text trimmed
 local function wordTyped()
+	local text = ((modal.Box.Word:GetText() or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 	local spec = modal.psSpec
+	if spec and spec.input then return text ~= "", text end
 	local word = spec and spec.typeToConfirm
-	if not word then return true end
-	local typed = modal.Box.Word:GetText() or ""
-	return ns.Upper((typed:gsub("^%s+", ""):gsub("%s+$", ""))) == ns.Upper(word)
+	if not word then return true, text end
+	return ns.Upper(text) == ns.Upper(word), text
 end
 
 local function paintAction()
@@ -3886,7 +3890,7 @@ local function closeModal(accept)
 	-- Answered: a dialog its choice opens does not replace it (onReplaced).
 	modal.psAnswered = spec
 	local ok, err = true, nil
-	if fn then ok, err = pcall(fn) end
+	if fn then ok, err = pcall(fn, accept == true and spec.input and select(2, wordTyped()) or nil) end
 	if modalSerial == serial then modal:Hide() end
 	if not ok then geterrorhandler()(err) end
 end
@@ -4017,13 +4021,15 @@ function W.Modal(spec)
 	box.Text:SetText(spec.text or "")
 	box.Text:SetShown((spec.text or "") ~= "")
 	local body = box.Text:IsShown() and math.ceil(box.Text:GetStringHeight()) + 8 or 0
-	-- The word field under the text, its own text saying what to type.
+	-- The word field under the text, its own text saying what to type; or
+	-- the name field (input), holding its name.
 	local word = box.Word
-	word:SetShown(spec.typeToConfirm ~= nil)
-	word:SetText("")
-	word.Hint:Show()
-	if spec.typeToConfirm then
-		word.Hint:SetText(string.format(L["Type %s to go ahead."], spec.typeToConfirm))
+	local input = spec.input
+	word:SetShown(spec.typeToConfirm ~= nil or input ~= nil)
+	word:SetText(input and input.text or "")
+	word.Hint:SetShown(word:GetText() == "")
+	if spec.typeToConfirm or input then
+		word.Hint:SetText(input and (input.hint or "") or string.format(L["Type %s to go ahead."], spec.typeToConfirm))
 		word:ClearAllPoints()
 		word:SetPoint("TOPLEFT", box, "TOPLEFT", MODAL_PAD, -(MODAL_PAD + th + 8 + body + 4))
 		body = body + 4 + 28 + 4
@@ -4042,7 +4048,8 @@ function W.Modal(spec)
 	paintAction()
 	modal:Show()
 	modal:Raise()
-	if spec.typeToConfirm then word:SetFocus() end
+	if spec.typeToConfirm or input then word:SetFocus() end
+	if input and word.HighlightText then word:HighlightText() end
 	if old and old ~= spec and old.onReplaced then
 		local ok, err = pcall(old.onReplaced)
 		if not ok then geterrorhandler()(err) end
