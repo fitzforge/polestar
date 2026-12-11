@@ -6905,7 +6905,6 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 
 -- UI/TrainerPanel.lua
 -- L["Lower rank kept on your bars"] = ""
--- L["Not on your action bars"] = ""
 -- L["Skipped by you"] = ""
 -- L["%s (Rank %d)"] = ""
 -- L["%s · Lv %d"] = ""
@@ -6926,6 +6925,11 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["Riding at %d (%s): covered (%s to spare)."] = ""
 -- L["Riding at %d (%s): %s left after visit, %s to go."] = ""
 -- L["Show the class trainer plan"] = ""
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/GoTo.lua
 -- L["Polestar_Codex is not installed: showing towns and travel hubs only."] = ""
