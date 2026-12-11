@@ -14,6 +14,8 @@ local function label(parent, text, x, y)
  local f = parent:CreateFontString(nil, "OVERLAY", "GameFontNormal")
  f:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
  f:SetText(text)
+ -- A FontString centres its lines by default: the score and the key lists would stand ragged against the board.
+ f:SetJustifyH("LEFT")
  return f
 end
 
