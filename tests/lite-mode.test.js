@@ -409,3 +409,102 @@ test('/polestar report includes Full Mode or Lite Mode on the version line and D
 	assert.equal(parsedLite.details.locale, 'enUS');
 	assert.ok(parsedLite.details.client && parsedLite.details.build, 'client/build still parsed in Lite Mode');
 });
+
+test('Lite Mode stamp and badges: hidden in Full Mode, live-toggle in Lite Mode, and click jumps to Mode settings', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ALL }],
+		script: `Polestar.UI.LoadOptions()
+			uistub.install()
+			stub.login()
+			local UI, O, P, QS = Polestar.UI, Polestar.UI.Options, Polestar.UI.Picker, Polestar.UI.QuickSettings
+
+			-- Open Picker, Settings (on Guide), and QuickSettings in Full Mode.
+			UI.ShowPicker()
+			UI.ShowOptions("guide")
+			QS.Show()
+
+			local fullPicker = P.frame.LiteStamp:IsShown()
+			local fullOptions = O.frame.LiteStamp:IsShown()
+			local fullQS = PolestarQuickSettings.LiteBadge:IsShown()
+			local fullTipTitle
+			do
+				local owner = CreateFrame("Button", nil, UIParent)
+				Polestar.Maps.ButtonTip(owner)
+				fullTipTitle = GameTooltip.lines and GameTooltip.lines[1]
+			end
+
+			-- Live switch to Lite Mode without reload: all badges appear immediately.
+			Polestar.SetLiteMode(true)
+			local litePicker = P.frame.LiteStamp:IsShown()
+			local liteOptions = O.frame.LiteStamp:IsShown()
+			local liteQS = PolestarQuickSettings.LiteBadge:IsShown()
+			local liteTipTitle
+			do
+				local owner = CreateFrame("Button", nil, UIParent)
+				Polestar.Maps.ButtonTip(owner)
+				liteTipTitle = GameTooltip.lines and GameTooltip.lines[1]
+			end
+
+			-- Folding Settings sidebar to icons hides LiteStamp; expanding restores it.
+			Polestar.Widgets.ShellNavRail(O.frame, true)
+			local railHidden = O.frame.LiteStamp:IsShown()
+			Polestar.Widgets.ShellNavRail(O.frame, false)
+			local railRestored = O.frame.LiteStamp:IsShown()
+
+			-- Clicking Picker LiteStamp jumps Settings to Setup > General ("language").
+			UI.ShowOptions("guide")
+			local beforePickerClick = O.page and O.page.key
+			P.frame.LiteStamp:Click("LeftButton")
+			local afterPickerClick = O.page and O.page.key
+
+			-- Clicking Settings LiteStamp jumps Settings from Guide to Setup > General.
+			UI.ShowOptions("guide")
+			O.frame.LiteStamp:Click("LeftButton")
+			local afterOptionsClick = O.page and O.page.key
+
+			-- Clicking QuickSettings LiteBadge hides QuickSettings and opens Setup > General.
+			UI.ShowOptions("guide")
+			QS.Show()
+			PolestarQuickSettings.LiteBadge:Click("LeftButton")
+			local qsHiddenAfterClick = not QS.Shown()
+			local afterQSClick = O.page and O.page.key
+
+			-- Live switch back to Full Mode: all badges hide immediately.
+			QS.Show()
+			Polestar.SetLiteMode(false)
+			local backFullPicker = P.frame.LiteStamp:IsShown()
+			local backFullOptions = O.frame.LiteStamp:IsShown()
+			local backFullQS = PolestarQuickSettings.LiteBadge:IsShown()
+
+			emit({
+				fullPicker = fullPicker, fullOptions = fullOptions, fullQS = fullQS, fullTipTitle = fullTipTitle,
+				litePicker = litePicker, liteOptions = liteOptions, liteQS = liteQS, liteTipTitle = liteTipTitle,
+				railHidden = railHidden, railRestored = railRestored,
+				beforePickerClick = beforePickerClick, afterPickerClick = afterPickerClick,
+				afterOptionsClick = afterOptionsClick,
+				qsHiddenAfterClick = qsHiddenAfterClick, afterQSClick = afterQSClick,
+				backFullPicker = backFullPicker, backFullOptions = backFullOptions, backFullQS = backFullQS,
+				stampTex = P.frame.LiteStamp.Art:GetTexture(),
+			})`,
+	}).emitted;
+	assert.equal(out.fullPicker, false, 'Picker LiteStamp hidden in Full Mode');
+	assert.equal(out.fullOptions, false, 'Settings LiteStamp hidden in Full Mode');
+	assert.equal(out.fullQS, false, 'QuickSettings LiteBadge hidden in Full Mode');
+	assert.equal(out.fullTipTitle, 'Polestar', 'Minimap tooltip header is Polestar in Full Mode');
+	assert.equal(out.litePicker, true, 'Picker LiteStamp shown live in Lite Mode');
+	assert.equal(out.liteOptions, true, 'Settings LiteStamp shown live in Lite Mode');
+	assert.equal(out.liteQS, true, 'QuickSettings LiteBadge shown live in Lite Mode');
+	assert.equal(out.liteTipTitle, 'Polestar (Lite Mode)', 'Minimap tooltip header shows Lite Mode');
+	assert.equal(out.railHidden, false, 'Settings LiteStamp hides when sidebar folds to icon rail');
+	assert.equal(out.railRestored, true, 'Settings LiteStamp restores when sidebar expands');
+	assert.equal(out.beforePickerClick, 'guide');
+	assert.equal(out.afterPickerClick, 'language', 'Picker LiteStamp navigates to Setup > General');
+	assert.equal(out.afterOptionsClick, 'language', 'Settings LiteStamp navigates to Setup > General');
+	assert.equal(out.qsHiddenAfterClick, true, 'QuickSettings closes when LiteBadge is clicked');
+	assert.equal(out.afterQSClick, 'language', 'QuickSettings LiteBadge navigates to Setup > General');
+	assert.equal(out.backFullPicker, false, 'Picker LiteStamp hides live when returning to Full Mode');
+	assert.equal(out.backFullOptions, false, 'Settings LiteStamp hides live when returning to Full Mode');
+	assert.equal(out.backFullQS, false, 'QuickSettings LiteBadge hides live when returning to Full Mode');
+	assert.ok(String(out.stampTex).includes('lite-stamp'), 'LiteStamp uses lite-stamp texture');
+});

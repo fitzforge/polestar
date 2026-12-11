@@ -1288,6 +1288,15 @@ function mergeCodex(inputs) {
 			// The standing its rewards need (questRep): an unmet one blocks its reward row.
 			const gate = questRep(q);
 			if (gate) Object.assign(quests[id], { repFaction: gate.faction, repStanding: gate.standing });
+			const min = q.minRep;
+			if (min && Number.isInteger(min.faction) && min.faction > 0 && typeof min.value === 'number') {
+				const standing = standingOf(min.value);
+				const points = min.value - STANDING_FLOOR[standing - 1];
+				if (standing > 1 || points > 0) {
+					quests[id].acceptRep = { faction: min.faction, standing };
+					if (points > 0) quests[id].acceptRep.points = points;
+				}
+			}
 			continue;
 		}
 		const d = dungeonQuests[id];
