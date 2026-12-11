@@ -77,6 +77,18 @@ emit({ list = list, why = why, skill = { DB.SkillFor(12), DB.SkillFor(21), DB.Sk
 	assert.deepEqual(out[0].skill, [1, 25, 25, 50, 200, 300]);
 });
 
+test('a green shirt or tabard is never offered: Disenchant does not take them (#5935)', () => {
+	const out = qol(`
+q.items[120] = { name = "Green Silk Shirt", quality = 2, classID = 4, level = 20, equipLoc = "INVTYPE_BODY" }
+q.items[121] = { name = "Green Tabard", quality = 2, classID = 4, level = 20, equipLoc = "INVTYPE_TABARD" }
+q.items[122] = { name = "Green Vest", quality = 2, classID = 4, level = 20, equipLoc = "INVTYPE_CHEST" }
+q.addItem(0, 12, 120); q.addItem(0, 13, 121); q.addItem(0, 14, 122)
+local why = {}
+for slot = 12, 14 do local e, reason = DB.Eligible(0, slot, 4); why[#why + 1] = reason or "ok" end
+emit(why)`);
+	assert.deepEqual(out[0], ['kind', 'kind', 'ok']);
+});
+
 test('a worn green is never offered: only the bags are read', () => {
 	const out = qol(`
 -- Gloves worn (not in the bags): the client's worn slots are never read.
