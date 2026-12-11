@@ -17,8 +17,9 @@ pitch The Bulwark and both Plaguelands, then Felwood and Winterspring.
 # pinned to the south-west town hall entrance, A Matter of Time 4971, watchtowers 5098, Counting Out Time 4972 ->
 # Brother Carlin 5210) -> the Bulwark -> one complete Eastern Plaguelands loop (Tirion, Light's Hope Chapel, Zaeldarr,
 # Lake Mereldar, Nathanos, Terrordale, Plaguewood, Pestilent Scar, Corin's Crossing, Carlin, Nathanos, Tirion) ->
-# Kirsta and Northridge -> Gahrron's Withering -> the Bulwark -> hearth to Orgrimmar -> Felwood (including Salve via
-# Hunting 5887), Moonglade and Winterspring -> Mount Hyjal from Everlook.
+# Kirsta and Northridge -> Gahrron's Withering -> the Bulwark -> hearth to Orgrimmar -> Felwood (including A Strange
+# Red Key -> Rescue From Jaedenar 5202 -> 5203 on Shadow Hold's second clear at 55.7+, and Salve via Hunting 5887),
+# Moonglade and Winterspring -> Mount Hyjal from Everlook.
 # Left out: Heroes of Darrowshire (5168, a group quest at Hearthglen, handed back at Light's Hope), The Ranger Lord's
 # Behest (6133, Rangers 59-60), Of Lost Honor (5845, the Mossflayers' lake), Kirsta's Hearthglen look-out (6025,
 # Scarlets 58-60).
@@ -570,16 +571,17 @@ step Greta Mosshoof
   accept 5242
 
 step A Final Blow
-  tip Moora, Salia and Shadow Lord Fel'dan (57) wait at the back of Shadow Hold, the cave in Jaedenar's north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The cultists drop Corrupted Soul Shards only while you carry a Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done: without one, the shards are not there to get.
+  tip Moora, Salia and Shadow Lord Fel'dan (57) wait at the back of Shadow Hold, the cave in Jaedenar's north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The Shadow Hold cultists also drop the Blood Red Key for Arko'narin's rescue on the way out. The cultists drop Corrupted Soul Shards only while you carry a Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done: without one, the shards are not there to get.
   kill 9861 quest 5242.1              -- Below ground
   kill 9860 quest 5242.2              -- Below ground
   collect 13207 quest 5242.3          -- Below ground
+  collect 13140                       -- Blood Red Key
   collect 11515 x6 optional           -- Corrupted Soul Shards from the cultists, for Maybess' Salve via Hunting
 
 step A Strange Red Key
   when has 13140
-  tip A Blood Red Key dropped: the Jaedenar Enforcers, Darkweavers, Warlocks and Legionnaires of Shadow Hold carry one now and then. Use it to start the quest, then free Arko'narin from her cage in the cave's south end on your way out.
-  accept 5202 optional
+  tip Use the Blood Red Key from Shadow Hold's cultists to start the quest, then free Arko'narin from her cage in the cave's south end on your way out.
+  accept 5202
 
 step Captured Arko'narin
   when onquest 5202

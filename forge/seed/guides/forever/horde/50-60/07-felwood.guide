@@ -7,11 +7,13 @@ zone Felwood
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Hearthstone: no bind: the guide ends where it grinds, and Everlook's two stops are a short walk apart.
+# Hearthstone: no bind: the guide ends at the Emerald Sanctuary, and Everlook's two stops are a short walk apart.
 # Left out: A Strange One (6605).
 # Added here: Shroud of the Winter Wilds (92859, Evie Whirlbrew in Everlook: Chimaera Fur and Owl Feathers on the
-# Frostwhisper/Everlook loop). The closing level 59.72 grind on Rabid Shardtooths is removed: the route now reaches
-# 60 on quests. Linken's Memory (3942) and Silver Heart (4084) stay gated on characters who already carry them.
+# Frostwhisper/Everlook loop), plus Retribution of the Light -> The Remains of Trey Lightforge (5204 -> 5385, completing
+# the Blood Red Key chain started in 50-60/05's Shadow Hold clear). The closing level 59.72 grind on Rabid Shardtooths
+# is removed: the route now reaches 60 on quests. Linken's Memory (3942) and Silver Heart (4084) stay gated on
+# characters who already carry them.
 # Flow (2026-11-20): the finisher after Silithus: 50-60/06 ends in Orgrimmar -> Splintertree Post -> Eridan (Linken's
 # Memory) -> Bloodvenom Post (Trull's Wild Guardians) -> Irontree Woods (Toxic Horrors) -> Moonglade (Umber, Rabine) ->
 # Winterspring (Donova: Strange Sources, Winterfall Runners; Salfa; Mau'ari's Luck Be With You, whose shards lie among
