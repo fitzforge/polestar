@@ -758,29 +758,52 @@ end
 
 -- An order: a list's parts top to bottom, a comma list in the setting (super
 -- compact's ui.minimalOrder), one line each under the label: a grip, the
--- name, up and down. A line drags to its new place, or its arrows move it a
--- step; right-click on the row, the default order.
+-- name, an eye, up and down. A line drags to its new place, or its arrows move
+-- it a step; its eye hides the part (its name after "-" in the setting) or
+-- shows it again; right-click on the row, the default order. A fixed item (the
+-- goal) has no grip, eye or arrows and never moves itself: the others move over
+-- or under it.
 local ORDER_H, ORDER_GAP, ORDER_W = 24, 2, 300
 
 -- The setting's names in its order, an unknown or repeated one left out, a
--- missing one after the rest in the items' order.
+-- missing one after the rest in the items' order. -> the names, the hidden ones as a set
 local function orderList(row)
-	local out, seen = {}, {}
+	local out, seen, hidden = {}, {}, {}
 	for k in tostring(ns.Get(row.psPath) or ""):gmatch("[^,%s]+") do
-		if row.psNames[k] and not seen[k] then seen[k] = true; out[#out + 1] = k end
+		local off = k:sub(1, 1) == "-"
+		if off then k = k:sub(2) end
+		local it = row.psNames[k]
+		if it and not seen[k] then
+			seen[k] = true; out[#out + 1] = k
+			if off and not it.fixed then hidden[k] = true end
+		end
 	end
 	for _, it in ipairs(row.psItems) do
 		if not seen[it.value] then out[#out + 1] = it.value end
 	end
-	return out
+	return out, hidden
+end
+
+local function orderSave(row, list, hidden)
+	local t = {}
+	for i, k in ipairs(list) do t[i] = hidden[k] and "-" .. k or k end
+	ns.Set(row.psPath, table.concat(t, ","))
 end
 
 -- The part at `from` moved to `to` (1 .. n), saved.
 local function orderMove(row, from, to)
-	local list = orderList(row)
+	local list, hidden = orderList(row)
 	if not W.Enabled(row) or from == to or to < 1 or to > #list or not list[from] then return end
 	table.insert(list, to, table.remove(list, from))
-	ns.Set(row.psPath, table.concat(list, ","))
+	orderSave(row, list, hidden)
+end
+
+-- Part k hidden, or shown again, saved.
+local function orderEye(row, k)
+	local list, hidden = orderList(row)
+	if not W.Enabled(row) or row.psNames[k].fixed then return end
+	hidden[k] = not hidden[k] or nil
+	orderSave(row, list, hidden)
 end
 
 -- Where the dragged line lands: after every other line whose middle is over the pointer.
@@ -839,7 +862,7 @@ local function orderLine(row, it)
 	line.Grip:SetSize(12, 12)
 	line.Grip:SetPoint("LEFT", line, "LEFT", 8, 0)
 	W.Color(line.Grip, "textDim")
-	line.Name = W.Text(line, "label", "text")
+	line.Name = W.Text(line, "label", it.fixed and "accent" or "text")
 	line.Name:SetPoint("LEFT", line, "LEFT", 28, 0)
 	line.Name:SetText(it.text)
 	line.Down = W.IconButton(line, "chevron-down", 20, L["Move down"], function(self)
@@ -850,15 +873,26 @@ local function orderLine(row, it)
 		orderMove(row, self:GetParent().psIndex, self:GetParent().psIndex - 1)
 	end, 12)
 	line.Up:SetPoint("RIGHT", line.Down, "LEFT", -2, 0)
-	line.Name:SetPoint("RIGHT", line.Up, "LEFT", -4, 0)
+	line.Eye = W.IconButton(line, "eye", 20, L["Show or hide"], function(self)
+		orderEye(row, self:GetParent().psValue)
+	end, 12)
+	line.Eye:SetPoint("RIGHT", line.Up, "LEFT", -6, 0)
+	line.Name:SetPoint("RIGHT", line.Eye, "LEFT", -4, 0)
 	line.psTip, line.psTipLines = it.text, it.tip and { it.tip } or nil
+	line.psFixed = it.fixed or nil
+	if it.fixed then
+		line.Grip:Hide()
+		line.Eye:Hide()
+		line.Up:Hide()
+		line.Down:Hide()
+	end
 	line:SetScript("OnEnter", simpleTip)
 	line:SetScript("OnLeave", hideTip)
 	line:RegisterForClicks("RightButtonUp")
 	line:SetScript("OnClick", function() if W.Enabled(row) then W.ResetSetting(row.psPath) end end)
 	line:RegisterForDrag("LeftButton")
 	line:SetScript("OnDragStart", function(self)
-		if not W.Enabled(row) then return end
+		if self.psFixed or not W.Enabled(row) then return end
 		row.psDragging = self.psIndex
 		self:SetAlpha(0.5)
 		row:SetScript("OnUpdate", orderTrack)
@@ -871,8 +905,8 @@ end
 local function orderBelow(row, width, y)
 	row.psBelowAt = { width, y }
 	for _, line in pairs(row.psLineBy) do line:Hide() end
-	local list = orderList(row)
-	row.psOrder = list
+	local list, hidden = orderList(row)
+	row.psOrder, row.psHidden = list, hidden
 	local inset, n = row.psInset or 12, #list
 	for i, k in ipairs(list) do
 		local line = orderLine(row, row.psNames[k])
@@ -884,6 +918,9 @@ local function orderBelow(row, width, y)
 		line.Down:SetEnabled(i < n)
 		W.Color(line.Up.Icon, "icon", i > 1 and 1 or 0.35)
 		W.Color(line.Down.Icon, "icon", i < n and 1 or 0.35)
+		-- A hidden part: its eye and name dimmed.
+		W.Color(line.Eye.Icon, "icon", hidden[k] and 0.35 or 1)
+		line.Name:SetAlpha(hidden[k] and 0.45 or 1)
 		line:Show()
 	end
 	return n * ORDER_H + max(0, n - 1) * ORDER_GAP

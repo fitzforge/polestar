@@ -191,7 +191,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local mini = GF.Minimal()
 		local here = GF.here
 		local body = here.Body
-		if not ((list and list[1]) or nOff > 0) then
+		-- Hidden in super compact (the eye on its line in Settings > Order): as with nothing to show.
+		if mini and GF.MiniHidden("here") or not ((list and list[1]) or nOff > 0) then
 			local was = here.psKey
 			here.psKey = nil
 			for _, r in ipairs(here.Rows) do r.psView, r.psOff = nil, nil end

@@ -1950,6 +1950,20 @@ local function otherTabLook(part, width)
 end
 
 on("guidePlace", function(name, part, width, height)
+	-- Super compact: the journey, the notices (the class quest's heads-up aside) and another tab's step are
+	-- plain lines Polestar stacks around the goal in the player's order (ui.minimalOrder). The journey keeps its
+	-- style's rows and the folded style's one line with its bar; a notice its own look.
+	if Core.setting("ui.minimal") and (name == "journey" or name == "otherTab" or (name == "banner" and part.psKind ~= "classQuest")) then
+		if name == "journey" then
+			local style = journeyStyle()
+			journeyFrames[part] = true
+			journeyRowsLook(style == "rail", part)
+			foldedHead(style == "folded", part)
+		elseif name == "banner" then
+			bannerLook(part, nil)
+		end
+		return nil
+	end
 	if name == "here" then
 		-- Super compact: While you're here is plain text by the goal (GF.LayoutHere); Polestar places and paints
 		-- it (GF.HereLook: its panel, edge and heading, which hereLook gives back solid).

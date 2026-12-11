@@ -472,7 +472,6 @@ GF.Part(function(GF)
 	-- marks with the light alone, in every look (the house's share, else
 	-- MARK_WASH); the transparent style keeps the bar instead.
 	local MARK_WASH = 0.16
-	local MINI_LIT = 0.5
 	local function markWash() return GF.Shows and GF.Shows("markWash", false) or false end
 	local function litShare() return Theme.House("lit") or (markWash() and MARK_WASH) or nil end
 
@@ -498,18 +497,9 @@ GF.Part(function(GF)
 	-- house look (or under a layout's guideShows "markWash"), made on the first
 	-- mark there (not at login), over the bar's height to the row's right edge.
 	function GF.ShowMark(r, on)
-		-- The pill bar marks the live goal with its pill's rim (UI/GuideFramePill.lua).
+		-- Super compact marks the live goal with the rim of its ground (UI/GuideFramePill.lua).
 		on = on and not (GF.PillOn and GF.PillOn()) and true or false
 		local mark = r.Mark
-		-- Super compact: the goal's row is the window, so the mark stands in from its edge and short of its
-		-- corners, inside a rounded window (Lanterns' 12px corner on a 24px bar).
-		local inset = (on and minimal()) and 3 or 0
-		if on and mark.psInset ~= inset then
-			mark.psInset = inset
-			mark:ClearAllPoints()
-			mark:SetPoint("TOPLEFT", r, "TOPLEFT", inset, -3 - inset)
-			mark:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", inset, 3 + inset)
-		end
 		mark:SetShown(on)
 		local lit = mark.psLit
 		if on and not lit and litShare() then
@@ -522,11 +512,8 @@ GF.Part(function(GF)
 		end
 		-- A row the game look lights with its own art (Theme.KitRowLit,
 		-- r.psKitLit) keeps that art alone: the wash over it ran out past the
-		-- art's inset. Super compact: the goal's row is the window, so its light at half (MINI_LIT).
-		if lit then
-			lit:SetShown(on and not rawget(r, "psKitLit"))
-			lit:SetAlpha(minimal() and MINI_LIT or 1)
-		end
+		-- art's inset.
+		if lit then lit:SetShown(on and not rawget(r, "psKitLit")) end
 	end
 
 	-- The goal rows' mark (GF.ShowMark) on frame r, a row a layout or a card

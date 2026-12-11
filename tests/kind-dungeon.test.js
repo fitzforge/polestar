@@ -367,7 +367,7 @@ emit(ready())
 // right over it, out of the card, "Wailing Caverns  ·  Level 15: come back at 17"; the goal's dim detail in its
 // tooltip. Grow upward keeps the line right over the goal.
 test('super compact: the place and level warning are one plain line right over the goal\'s pill, its detail in the tooltip', () => {
-	const [compact, pill, up, phase] = run(OUTSIDE + `
+	const [compact, pill, up, slim, phase] = run(OUTSIDE + `
 Polestar.Set("ui.shown", true)
 w.level = 15
 Polestar.Dungeons.PickUp("wailing-caverns")
@@ -404,6 +404,11 @@ Polestar.Set("ui.minimalPill", true)
 emit(look())
 Polestar.Set("ui.growUp", true)
 emit(look())
+-- The slim bar: the same, its goal's ground square.
+Polestar.Set("ui.growUp", false)
+Polestar.Set("ui.minimalPill", false)
+emit(look())
+Polestar.Set("ui.minimalPill", true)
 -- At the floor: what the step does in the warning's place; the way in on the last step; Compact keeps the name.
 w.level = 19
 Polestar.Set("ui.growUp", false)
@@ -416,7 +421,7 @@ phase.compact = plain(GF.RegionFrame("brief").Line.Text:GetText())
 emit(phase)
 `);
 	assert.ok(compact.sub !== '', 'Compact: the goal has a detail line');
-	for (const [name, o] of [['pill', pill], ['grow upward', up]]) {
+	for (const [name, o] of [['pill', pill], ['grow upward', up], ['slim', slim]]) {
 		assert.equal(o.line, 'Wailing Caverns  ·  Level 15: come back at 17', `${name}: the place and the warning on one line`);
 		assert.deepEqual([o.ready, o.out, o.over], [false, true, true], `${name}: no line of the warning's own; the line out of the card, right over it`);
 		assert.deepEqual([o.card, o.goal], [false, true], `${name}: the goal on a pill of its own, the line on none`);

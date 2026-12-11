@@ -95,11 +95,11 @@ return {
 		["ui.compact"] = function() return { snapshot().person, snapshot().height } end,
 		-- Super compact: the navigator, the tabs, the progress bar and the step's header go; the window shrinks.
 		["ui.minimal"] = function() local s = snapshot(); return { s.nav, s.strip, s.foot, s.person, s.height } end,
-		-- The pill bar: the window bare, the goal on its pill.
+		-- The pill bar: the goal's ground rounded (square without it).
 		["ui.minimalPill"] = { with = { ["ui.minimal"] = true },
 			probe = function()
 				local p = rawget(firstRow(), "psPill")
-				return { F.psBare or false, p and p.rim.top:IsShown() or false }
+				return p and p.rim.psRound or false
 			end },
 		-- Super compact's order: another tab's step 10 yd off (given, then put back) over the goal, or under it.
 		["ui.minimalOrder"] = { value = "notice,goal,here,journey,otherTab", with = { ["ui.minimal"] = true },

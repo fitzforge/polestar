@@ -248,17 +248,34 @@ res.mine = look()
 Polestar.Set("ui.growUp", true)
 res.up = look()
 Polestar.Set("ui.growUp", false)
+-- Hidden by their eyes: the notice, While you're here and the journey; a notice the guide waits on still shows.
+Polestar.Set("ui.minimalOrder", "otherTab,-notice,goal,-here,-journey")
+res.hidden = look()
+-- (The closed tab's notice, which comes first, out of the way: its tab open again.)
+local lost, tabIds = E.LostQuestion, E.TabIds
+E.TabIds = function() local t = {}; for k, v in pairs(tabIds()) do t[k] = v end; t["test/gone"] = true; return t end
+E.LostQuestion = function() return 33, "Wolves Across the Border" end
+res.waits = look()
+E.LostQuestion, E.TabIds = lost, tabIds
+Polestar.Set("ui.minimalOrder", "-otherTab")
+res.noOther = look()
+Polestar.Set("ui.minimalOrder", "otherTab")
+res.other = look()
 Polestar.Set("ui.minimalOrder", nil)
 Polestar.Set("ui.minimal", false)
 res.back = look()
 emit(res)`) }).emitted.at(-1);
-	const { full, default: def, mine, up, back } = out;
+	const { full, default: def, mine, up, back, hidden, waits, noOther, other } = out;
 	const order = (s, keys) => keys.every((k, i) => i === 0 || (s[keys[i - 1]] !== false && s[k] !== false && s[keys[i - 1]] > s[k]));
 	assert.deepEqual([full.inCard, full.plain, full.wash], [true, false, true], 'the full window: the card on the step card, its own look');
 	assert.deepEqual([def.inCard, def.plain, def.wash], [false, true, false], 'super compact: in the stack, plain text');
 	assert.ok(order(def, ['other', 'notice', 'goal', 'here', 'journey']), `default: other tab, notice, goal, While you're here, journey top down ${JSON.stringify(def)}`);
 	assert.ok(order(mine, ['journey', 'goal', 'here', 'notice', 'other']), `the player's order ${JSON.stringify(mine)}`);
 	assert.ok(order(up, ['other', 'notice', 'here', 'journey', 'goal']), `growing upward: under the goal mirrored over it, then what was over it ${JSON.stringify(up)}`);
+	assert.deepEqual([hidden.notice, hidden.here, hidden.journey], [false, false, false], `hidden: the notice, While you're here and the journey ${JSON.stringify(hidden)}`);
+	assert.ok(hidden.other !== false && hidden.goal !== false, 'hidden: the other tab and the goal still there');
+	assert.ok(waits.notice !== false && waits.notice > waits.goal, `a notice the guide waits on shows with Notices hidden, in its place ${JSON.stringify(waits)}`);
+	assert.deepEqual([noOther.other, noOther.notice !== false, other.other !== false], [false, true, true], 'the other tab hidden by its eye, back when shown again');
 	assert.deepEqual([back.inCard, back.plain, back.wash], [true, false, true], 'back in the full window: as it was');
 });
 
@@ -284,8 +301,8 @@ emit({ mini = mini, big = big })`) }).emitted.at(-1);
 });
 
 // The goal's row is the whole bar: a press and drag on it moves the window there (its click skipped), not in the
-// full window nor locked; the live goal's light at half, the row being the window.
-test("super compact moves the window by its goal's row and lights the goal at half", () => {
+// full window nor locked; the live goal marked by the rim of its ground, not the row's light.
+test("super compact moves the window by its goal's row and marks the goal by its ground's rim, not a light", () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 local function drag()
 	GF.Layout()
@@ -325,13 +342,14 @@ res.locked = drag()
 emit(res)`) }).emitted.at(-1);
 	assert.deepEqual(out.mini, { moved: true, skipped: true, menu: true }, 'super compact: the goal row drags the window, its click skipped; a right-click after still opens its menu');
 	assert.deepEqual([out.full, out.locked], [{ moved: false, skipped: false, menu: true }, { moved: false, skipped: false, menu: true }], 'not in the full window, nor locked: a click there aims');
-	assert.deepEqual([out.fullLit, out.miniLit], [1, 0.5], "the live goal's light at half in super compact");
+	assert.deepEqual([out.fullLit, out.miniLit], [1, false], "no light on the live goal in super compact: its ground's rim marks it");
 });
 
-// The pill bar (ui.minimalPill, UI/GuideFramePill.lua): the window bare, the goal on a pill and While you're
-// here plain text, the menu button (Polestar's star, as on the slim bar) at the goal's right edge, its tick box
-// before it; off, the slim bar as it was; with no step on screen, the window's ground again.
-test('the pill bar puts each goal on a pill over a bare window, the star at its right edge', () => {
+// Super compact's goal bar (UI/GuideFramePill.lua): the window bare, the goal on a ground of its own and While
+// you're here plain text, the menu button (Polestar's star) at the goal's right edge, its tick box before it. The
+// Pill bar (ui.minimalPill) rounds the ground's corners; off, they are square. With no step on screen, the
+// window's ground again.
+test('super compact puts each goal on a ground over a bare window, rounded with the pill bar, the star at its right edge', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 local function pills()
 	GF.Layout()
@@ -362,7 +380,7 @@ local function pills()
 	GF.Layout()
 	local drawn = 0
 	for _, t in ipairs({ GF.mini:GetRegions() }) do if t:IsShown() then drawn = drawn + 1 end end
-	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, lit = p and p.lit or false, alt = alt, drawn = drawn,
+	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, round = p and p.rim.c.TOPLEFT:GetTexture() ~= p.rim.top:GetTexture() or false, lit = p and p.lit or false, alt = alt, drawn = drawn,
 		starGap = starGap, altGap = altGap,
 		menuAtEdge = rel == r and menuX == -(m.pad - 3), tickLeft = px(checkLeft + m.check + 4) <= px(F:GetWidth() - (m.pad - 3) - 24),
 		fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
@@ -395,11 +413,11 @@ Polestar.Set("ui.minimalPill", false)
 res.back = pills()
 emit(res)`) }).emitted.at(-1);
 	const { slim, pill, back } = out;
-	assert.deepEqual([slim.bare, slim.pill, slim.menuAtEdge, slim.fullW], [false, false, true, true], 'the slim bar: a ground, no pills, the star at the goal\'s edge as on the pill bar');
-	assert.deepEqual([pill.bare, pill.pill, pill.lit], [true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
+	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtEdge, slim.fullW], [true, true, false, true, true, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star at its edge');
+	assert.deepEqual([pill.bare, pill.pill, pill.round, pill.lit], [true, true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
 	assert.deepEqual([pill.menuAtEdge, pill.tickLeft, pill.fullW], [true, true, true], 'the menu button at the edge, the tick box left of it, the goal full width');
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
-	assert.deepEqual([slim.mid, pill.mid, back.mid], ['TOPLEFT/RIGHT', 'LEFT/RIGHT', 'TOPLEFT/RIGHT'], "the tick box on the goal's middle on both bars; the glyph on the pill's middle, on the first line again when it goes");
+	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
 	assert.deepEqual([slim.starMid, back.starMid, slim.starSize], [true, true, 20], "the slim bar's star on the goal's middle, with the tick box, and a size up");
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
 	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
@@ -411,9 +429,9 @@ emit(res)`) }).emitted.at(-1);
 	assert.ok(pill.hereRows >= 1 && pill.herePills === 0, `no While you are here row on a pill (${pill.herePills}/${pill.hereRows})`);
 	assert.deepEqual([pill.panel, pill.ring, slim.panel, slim.ring], [0, true, 0, true], 'no panel behind them on either bar; a ring by their heading');
 	assert.equal(out.noguide, false, 'with no step on screen the window has its ground');
-	assert.deepEqual([back.bare, back.pill, back.icon], [false, false, 'emblem'], 'off again: the slim bar as it was');
+	assert.deepEqual([back.bare, back.pill, back.round, back.icon], [true, true, false, 'emblem'], 'off again: the square ground');
 	assert.equal(back.textW, slim.textW);
-	assert.deepEqual([slim.mark, out.fullMark], ['3/-6', '0/-3'], "the arrow's mark in from the edge and short of the corners in super compact (a rounded window's), at the edge in the full window");
+	assert.deepEqual([slim.mark, out.fullMark], [false, '0/-3'], "no arrow's mark in super compact (the ground's rim marks the goal); at the edge in the full window");
 });
 
 // Two people in one step: the full window reads the second on a "Then:" line;

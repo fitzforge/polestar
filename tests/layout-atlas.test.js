@@ -1296,6 +1296,45 @@ emit(out)`,
 	assert.equal(out.minimal.under, 0, 'Atlas super compact ends on its goal: no room under it');
 });
 
+// Super compact under Atlas: the journey is Polestar's to stack in the player's order (ui.minimalOrder), not
+// Atlas's card joined to the window's foot; the folded style keeps its one line naming the leg.
+test("Atlas super compact stacks the journey in the Order setting, its folded line kept", () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF = Polestar.Theme, Polestar.UI.GuideFrame
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200, from = { c = 0, wx = 0, wy = 0 }, to = { c = 0, wx = 200, wy = 0 } },
+	{ kind = "walk", label = "Walk to the inn", seconds = 30, rest = 0, yards = 200, from = { c = 0, wx = 200, wy = 0 }, to = { c = 0, wx = 400, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+Polestar.Nav.travel.Active = function() return true end
+Polestar.Set("ui.shown", true)
+Polestar.Set("ui.skin", "atlas")
+T.SetLayout("atlas")
+Polestar.Set("ui.minimal", true)
+Polestar.Set("nav.journeyOpen", false)
+Polestar.Fire("ROUTE_CHANGED", route)
+local JF = Polestar.UI.JourneyPanel.frame
+local function look()
+	GF.Layout(); stub.advance(1); GF.Layout()
+	local _, rel, _, _, jy = JF:GetPoint(1)
+	local cy = select(5, GF.parts.card:GetPoint(1))
+	return { shown = JF:IsShown(), inBody = rel == GF.parts.body, over = jy > cy, head = JF.Head.Label:GetText() }
+end
+local out = { default = look() }
+Polestar.Set("ui.minimalOrder", "otherTab,notice,journey,here,goal")
+out.mine = look()
+out.failed = T.LayoutInfo("atlas").failed or false
+emit(out)`,
+	}).emitted;
+	assert.equal(out.failed, false, 'no hook failed');
+	assert.deepEqual([out.default.shown, out.default.inBody, out.default.over], [true, true, false], 'the default order: the journey under the goal, in the window');
+	assert.deepEqual([out.mine.shown, out.mine.inBody, out.mine.over], [true, true, true], 'the goal last: the journey over it');
+	assert.match(out.mine.head, /pier/, `the folded line names the leg (${out.mine.head})`);
+});
+
 // The Atlas card in Presets carries a Beta tag, from its TOC
 // (## X-Polestar-Layout-Stage: beta), loaded or not.
 test('the Atlas layout preset is tagged beta', () => {

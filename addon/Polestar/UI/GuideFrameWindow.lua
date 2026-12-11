@@ -185,7 +185,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The bars and the band go or come back (ApplyStyle), the grip with them (ApplyLock).
 		["ui.minimal"] = function() GF.ApplyStyle(); GF.ApplyLock(); GF.ApplyCompact() end,
 		["ui.minimalPill"] = function() GF.ApplyStyle(); GF.ApplyCompact() end,
-		["ui.minimalOrder"] = function() GF.Layout() end,
+		-- A part hidden or shown again (While you're here fills again: GF.FillHere).
+		["ui.minimalOrder"] = function() GF.Render(); GF.Layout() end,
 		["ui.width"] = function() GF.ApplyWidth() end,
 		-- With Grow upward the room above the bottom edge sets the window's height.
 		["ui.pos"] = function() GF.ApplyPosition(); if ns.Get("ui.growUp") or ns.Get("ui.heightMode") == "auto" then GF.Layout() end end,

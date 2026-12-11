@@ -1,6 +1,7 @@
 'use strict';
 // Settings > Guide window > Super compact > Order (W.Order, ui.minimalOrder): one line per part under the label,
-// moved by its arrows or dragged to its place; off while super compact is.
+// moved by its arrows or dragged to its place; the goal's line fixed, the others moving over or under it; off
+// while super compact is.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
@@ -70,6 +71,23 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 			-- Right-click on the row: the default order.
 			row:GetScript("OnClick")(row, "RightButton")
 			res.reset = Polestar.Get("ui.minimalOrder")
+			-- The goal's line: no grip or arrows, a drag on it does nothing; the line under it moves over it.
+			res.fixed = { lines.goal.Grip:IsShown(), lines.goal.Up:IsShown(), lines.goal.Down:IsShown(), lines.goal.Eye:IsShown() }
+			lines.goal:GetScript("OnDragStart")(lines.goal)
+			res.goalDrag = row:GetScript("OnUpdate") ~= nil
+			lines.goal:GetScript("OnDragStop")(lines.goal)
+			res.goalAfter = Polestar.Get("ui.minimalOrder")
+			click(lines.here.Up)
+			res.over = Polestar.Get("ui.minimalOrder")
+			-- The journey's eye hides it; a move keeps it hidden; the eye again shows it.
+			click(lines.journey.Eye)
+			res.hide = Polestar.Get("ui.minimalOrder")
+			res.dim = lines.journey.Name:GetAlpha() < 1
+			click(lines.journey.Up)
+			res.moved = Polestar.Get("ui.minimalOrder")
+			click(lines.journey.Eye)
+			res.show = Polestar.Get("ui.minimalOrder")
+			res.tip = lines.notice.psTipLines and lines.notice.psTipLines[1] or ""
 			emit(res)`,
 	}).emitted[0];
 	assert.deepEqual(out.first, ['Other tab', 'Notices', 'The goal', "While you're here", 'Journey'], 'the default order, top to bottom');
@@ -82,4 +100,11 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 	assert.equal(out.drag, 'otherTab,goal,journey,here,notice', 'dropped under the last line: it goes last');
 	assert.equal(out.markAfter, false, 'the mark goes with the drop');
 	assert.equal(out.reset, 'otherTab,notice,goal,here,journey', 'right-click: the default');
+	assert.deepEqual(out.fixed, [false, false, false, false], "the goal's line: no grip, no arrows, no eye");
+	assert.deepEqual([out.goalDrag, out.goalAfter], [false, 'otherTab,notice,goal,here,journey'], "a drag on the goal's line does nothing");
+	assert.equal(out.over, 'otherTab,notice,here,goal,journey', 'Up on the line under the goal puts it over the goal');
+	assert.deepEqual([out.hide, out.dim], ['otherTab,notice,here,goal,-journey', true], "the eye hides the part, its name dimmed");
+	assert.equal(out.moved, 'otherTab,notice,here,-journey,goal', 'a hidden part moves and stays hidden');
+	assert.equal(out.show, 'otherTab,notice,here,journey,goal', 'the eye again shows it');
+	assert.match(out.tip, /for example/, 'a line explains its part on hover, with examples');
 });

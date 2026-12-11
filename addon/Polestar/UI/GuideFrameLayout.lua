@@ -10,20 +10,34 @@ ns.UI.GuideFrame.Part(function(GF)
 	local barsBottom = GF.BarsBottom
 
 	-- Super compact's parts top to bottom (ui.minimalOrder, a comma list of MINI_PARTS): an unknown or repeated name
-	-- left out, a missing one after the rest in MINI_PARTS's order (the default's).
+	-- left out, a missing one after the rest in MINI_PARTS's order (the default's). A name after "-" is hidden (the
+	-- eye on its line in Settings); the goal never is. -> the names, the hidden ones as a set
 	local MINI_PARTS = { "otherTab", "notice", "goal", "here", "journey" }
 	local MINI_KNOWN = {}
 	for _, k in ipairs(MINI_PARTS) do MINI_KNOWN[k] = true end
 	function GF.MiniOrder()
-		local out, seen = {}, {}
+		local out, seen, hidden = {}, {}, {}
 		for k in tostring(ns.Get("ui.minimalOrder") or ""):gmatch("[^,%s]+") do
-			if MINI_KNOWN[k] and not seen[k] then seen[k] = true; out[#out + 1] = k end
+			local off = k:sub(1, 1) == "-"
+			if off then k = k:sub(2) end
+			if MINI_KNOWN[k] and not seen[k] then
+				seen[k] = true; out[#out + 1] = k
+				if off and k ~= "goal" then hidden[k] = true end
+			end
 		end
 		for _, k in ipairs(MINI_PARTS) do
 			if not seen[k] then out[#out + 1] = k end
 		end
-		return out
+		return out, hidden
 	end
+	-- Part k hidden in super compact (GF.MiniOrder).
+	function GF.MiniHidden(k)
+		if not GF.Minimal() then return false end
+		local _, hidden = GF.MiniOrder()
+		return hidden[k] or false
+	end
+	-- The notices the guide stops and waits on (UI/GuideFrameBanner.lua): shown with Notices hidden.
+	local NOTICE_WAITS = { lost = true, group = true, dungeon = true }
 
 	-- The guide kinds' regions super compact stands right over the goal, out of its card, plain (GF.LiftRegions): a
 	-- profession's or reputation's meter (UI/GuideFrameKindCraft.lua); a dungeon step's place and level warning, on
@@ -883,10 +897,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		local SL = UI.StepList
 		local gearRow = mini and (state ~= "steps" or (SL and SL.On and SL.On())) and true or false
 		local y = gearRow and (6 + MINI_BTN + 2) or 0
+		-- Super compact on a step: the parts around the goal in the player's order (ui.minimalOrder, GF.MiniOrder),
+		-- some of them hidden there (the guide's waiting notices still shown).
+		local by = mini and not gearRow and state == "steps"
+		local order, hidden
+		if by then order, hidden = GF.MiniOrder() else hidden = {} end
 		-- With no guide open, only the tab just closed (its Reopen) and a newer
 		-- Polestar show.
 		local kind, notice = bannerNotice()
-		if kind and ((state ~= "noguide" and state ~= "noguides") or kind == "closedTab" or kind == "update") then
+		if kind and ((state ~= "noguide" and state ~= "noguides") or kind == "closedTab" or kind == "update")
+			and not (hidden.notice and not NOTICE_WAITS[kind]) then
 			banner:Show()
 		else
 			banner:Hide()
@@ -906,23 +926,30 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not banner:IsShown() then return at end
 			return place("banner", banner, at, GF.LayoutBanner(width, true, kind, notice), width)
 		end
-		-- Super compact on a step: the parts around the goal in the player's order (ui.minimalOrder, GF.MiniOrder),
-		-- plain text over and under it; while the window grows upward (ui.growUp) all of them go over it, those
-		-- under it mirrored, so the goal keeps the edge that stays put.
-		local by = mini and not gearRow and state == "steps"
+		-- Super compact on a step: plain text over and under the goal; while the window grows upward (ui.growUp)
+		-- all of them go over it, those under it mirrored, so the goal keeps the edge that stays put.
 		local up = by and ns.Get("ui.growUp") and true or false
 		if not by then y = placeBanner(y) end
 		local over, under = {}, {}
 		if by then
 			local seen
-			for _, k in ipairs(GF.MiniOrder()) do
-				if k == "goal" then seen = true elseif seen then under[#under + 1] = k else over[#over + 1] = k end
+			for _, k in ipairs(order) do
+				if k == "goal" then seen = true
+				elseif not hidden[k] or (k == "notice" and banner:IsShown()) then
+					if seen then under[#under + 1] = k else over[#over + 1] = k end
+				end
 			end
 			if up then
 				local all = {}
 				for i = #under, 1, -1 do all[#all + 1] = under[i] end
 				for _, k in ipairs(over) do all[#all + 1] = k end
 				over, under = all, {}
+			end
+			if hidden.here then GF.here:Hide() end
+			if hidden.journey then
+				local s = GF.journeySample
+				local jf = GF.live and UI.JourneyPanel and UI.JourneyPanel.frame or (s and s.frame)
+				if jf then jf:Hide() end
 			end
 		end
 		-- Another tab's step close by (UI/OtherTab.lua), out of the card into the stack, its own offsets kept.

@@ -95,10 +95,10 @@ test('the heads-up card sits a gap off the window edge and counts against the he
 	assert.ok(Math.abs(gone.h - before.h) < 0.5, `dismissed, the window takes its room back: ${JSON.stringify(gone)}`);
 });
 
-// Super compact's pill bar (GF.PillBare): the card on the window is text on the world, as the window's lines are
-// (only the goal stands on a pill), the window's art and its stripe gone; on its own spot, or off the pill bar, it
-// keeps its look.
-test('on the pill bar the heads-up card on the window is bare text; on its own spot it keeps its look', () => {
+// Super compact's goal bar (GF.PillBare): the card on the window is text on the world, as the window's lines are
+// (only the goal stands on a ground), the window's art and its stripe gone, the Pill bar on or off; on its own
+// spot, or out of super compact, it keeps its look.
+test('in super compact the heads-up card on the window is bare text; on its own spot it keeps its look', () => {
 	const [out] = run(`
 		local function look()
 			local c = CT.frame
@@ -121,12 +121,16 @@ test('on the pill bar the heads-up card on the window is bare text; on its own s
 		Polestar.Set("ui.minimalPill", false)
 		stub.advance(1)
 		res.slim = look()
+		Polestar.Set("ui.minimal", false)
+		stub.advance(1)
+		res.full = look()
 		emit(res)`);
 	assert.deepEqual([out.plain.pill, out.plain.bare], [false, false], 'the full window: the card in its own look');
 	assert.deepEqual(out.pill, { pill: false, bare: true, stripe: false }, 'the pill bar: no pill, no window art, no stripe');
 	assert.deepEqual(out.free, out.plain, 'on its own spot: its own look');
 	assert.deepEqual(out.back, out.pill, 'back on the window: bare again');
-	assert.deepEqual(out.slim, out.plain, 'the slim bar: its own look again, without a new placing');
+	assert.deepEqual(out.slim, out.pill, 'the square bar: bare text too');
+	assert.deepEqual(out.full, out.plain, 'out of super compact: its own look again, without a new placing');
 });
 
 // The compact card (toasts.headsup.compact): a long action label is cut short at 45% of the card, so the title

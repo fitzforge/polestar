@@ -122,11 +122,11 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 // Super compact: the skill is a plain line right over the goal, out of the card, as the journey's: its glyph and
 // name, the value and the cap at the right edge, and under them a bar the whole width. The card holds the get step
 // alone: the star on its right edge on its middle, the item's count a glyph gap (8) before the star's glyph, at the
-// skill's numbers' size. On the pill bar the card is one pill; the skill's line on none.
+// skill's numbers' size. The card is one ground (a pill on the pill bar); the skill's line on none.
 test('super compact: the skill is a plain line with its bar right over the get step, which is the pill alone', () => {
 	const out = run('Polestar.Set("ui.minimal", true)', `
 local function size(fs) local _, s = fs:GetFont(); return s end
-local function pillOn(f) local pp = rawget(f, "psPill"); return pp and pp.ground.top:IsShown() or false end
+local function pillOn(f) local pp = rawget(f, "psPill"); return pp and pp.ground.top:IsShown() and (pp.ground.psRound and "round" or "square") or false end
 local function bar()
 	GF.Layout(); stub.advance(1); GF.Layout()
 	local card, body, star = GF.parts.card, GF.parts.body, GF.mini.Menu
@@ -165,8 +165,8 @@ emit(res)`);
 		assert.deepEqual(bar.bar, ['TOPLEFT', 14, -24, true, true, true], `${name}: under it the bar the whole width, filled to the skill's progress`);
 		assert.equal(new Set(bar.sizes).size, 1, `${name}: the skill's numbers at the count's size (${bar.sizes})`);
 	}
-	assert.deepEqual([out.slim.card, out.slim.meter, out.slim.get], [false, false, false], 'the slim bar: no pills');
-	assert.deepEqual([out.pill.card, out.pill.meter, out.pill.get], [true, false, false], 'the pill bar: one pill, the card\'s; the skill\'s line on none');
+	assert.deepEqual([out.slim.card, out.slim.meter, out.slim.get], ['square', false, false], 'the slim bar: one square ground, the card\'s; the skill\'s line on none');
+	assert.deepEqual([out.pill.card, out.pill.meter, out.pill.get], ['round', false, false], 'the pill bar: one pill, the card\'s; the skill\'s line on none');
 	assert.equal(out.full, true, 'the full window: the skill line in the card again');
 });
 

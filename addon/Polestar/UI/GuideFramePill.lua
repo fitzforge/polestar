@@ -1,6 +1,6 @@
--- Super compact's pill bar (ui.minimalPill, UI/GuideFrame.lua): the window drawn bare and each goal of the step,
--- the banner over them and While you're here's rows on a rounded ground of their own over the world, edged in
--- the live goal's accent fading to grey across it.
+-- Super compact's goal bar (UI/GuideFrame.lua): the window drawn bare and each goal of the step on a ground of its
+-- own over the world, edged in the live goal's accent fading to grey across it; the parts around it plain text.
+-- The Pill bar switch (ui.minimalPill) rounds that ground into a pill; off, its corners are square.
 
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
@@ -10,7 +10,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.PILL_R = 12 -- the corners' radius: a one-line goal (24 px) is a whole pill
 	GF.PILL_GAP = 4 -- between two pills
 
-	function GF.PillOn() return GF.Minimal() and ns.Get("ui.minimalPill") and true or false end
+	function GF.PillOn() return GF.Minimal() end
+	-- The goal's ground rounded (ui.minimalPill), else square.
+	function GF.PillRound() return GF.PillOn() and ns.Get("ui.minimalPill") and true or false end
 	-- The window draws no ground of its own while the pills stand on the world: a step's goals. The other states
 	-- (no guide, the guide's end, the step list) keep the window's ground.
 	function GF.PillBare()
@@ -36,9 +38,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		return s
 	end
-	-- The shape `i` px in from f's edges, its corners R round.
-	local function place(s, f, R, i, h)
+	-- The shape `i` px in from f's edges, its corners R round (round), or square.
+	local function place(s, f, R, i, h, round)
 		local c = R - i
+		if s.psRound ~= round then
+			s.psRound = round
+			for _, t in pairs(s.c) do t:SetTexture(round and DISC or WHITE) end
+		end
 		for corner, t in pairs(s.c) do
 			t:ClearAllPoints()
 			t:SetSize(c, c)
@@ -113,8 +119,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local h = f:GetHeight()
 		local R = min(GF.PILL_R, floor(h / 2))
-		place(p.rim, f, R, 0, h)
-		place(p.ground, f, R, 1, h)
+		local round = GF.PillRound()
+		place(p.rim, f, R, 0, h, round)
+		place(p.ground, f, R, 1, h, round)
 		lit = lit and true or false
 		if p.lit ~= lit then
 			p.lit = lit
