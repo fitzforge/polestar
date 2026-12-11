@@ -4073,6 +4073,7 @@ describe('alliance-40-50 route rework', () => {
 		const a1395 = at(list, 'accept 1395', is('accept', 1395));
 		const t1395 = at(list, 'turnin 1395', is('turnin', 1395));
 		assert.ok(a1395 < t1395, 'Supplies for Nethergarde runs Darkshire -> Nethergarde Keep');
+		assert.match([list[a1395].step.tip, list[a1395].step.note].flat().filter(Boolean).join(' '), /1-hour/, 'Darkshire step warns of the 1-hour real-time crate timer');
 		const t1457 = list[at(list, 'turnin 1457', is('turnin', 1457))];
 		const t1467 = list[at(list, 'turnin 1467', is('turnin', 1467))];
 		assert.ok(holdsQuest(t1457.step, 1457), 'turnin 1457 gated with when onquest 1457');
@@ -4145,7 +4146,12 @@ describe('alliance-40-50 route rework', () => {
 		at(list, 'turnin 2988', is('turnin', 2988));
 		at(list, 'use 9328 (2944)', (g) => g.t === 'use' && g.quest === 2944);
 		at(list, 'turnin 580', is('turnin', 580));
-		at(list, 'turnin 594', is('turnin', 594));
+		const a594 = list[at(list, 'accept 594', is('accept', 594))];
+		const t594 = list[at(list, 'turnin 594', is('turnin', 594))];
+		assert.ok(a594.goal.optional, '594 accept is optional (25% bottle drop)');
+		assert.ok(holdsQuest(t594.step, 594), '594 turn-in gated with when onquest 594');
+		const a624 = list[at(list, 'accept 624', is('accept', 624))];
+		assert.ok(a624.goal.optional, '624 accept is optional (shared world scroll)');
 		at(list, 'turnin 95322', is('turnin', 95322));
 		const a348 = list[at(list, 'accept 348', is('accept', 348))];
 		assert.ok(!(a348.step.when || []).some((p) => p.k === 'group'), 'Stranglethorn Fever runs solo at 47-48');
@@ -4184,10 +4190,18 @@ describe('alliance-40-50 route rework', () => {
 		assert.ok(hold && hold.goal.level === 50 && !hold.goal.frac, 'final Un\'Goro hold set to 50');
 	});
 
-	test('01-stv and 05-hinterlands: take Partial Mystical Notes (95384) and Torn Mystical Scroll (95385) on-path', { skip }, () => {
+	test('01-stv and 05-hinterlands: optional Partial Mystical Notes (95384) and Torn Mystical Scroll (95385) with onquest turn-ins', { skip }, () => {
 		const stv = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
-		assert.ok(at(stv, 'accept 95384', is('accept', 95384)) < at(stv, 'turnin 95384', is('turnin', 95384)), '95384 accepted at Zul\'Mamwe and turned in at Booty Bay');
+		const a95384 = at(stv, 'accept 95384', is('accept', 95384));
+		const t95384 = at(stv, 'turnin 95384', is('turnin', 95384));
+		assert.ok(a95384 < t95384, '95384 accepted at Zul\'Mamwe and turned in at Booty Bay');
+		assert.ok(stv[a95384].goal.optional, '95384 accept is optional (unknown drop rate)');
+		assert.ok(holdsQuest(stv[t95384].step, 95384), '95384 turn-in gated with when onquest 95384');
 		const hin = goals('forever/alliance/40-50/05-the-hinterlands.guide');
-		assert.ok(at(hin, 'accept 95385', is('accept', 95385)) < at(hin, 'turnin 95385', is('turnin', 95385)), '95385 accepted on Wild Shore and turned in at Booty Bay');
+		const a95385 = at(hin, 'accept 95385', is('accept', 95385));
+		const t95385 = at(hin, 'turnin 95385', is('turnin', 95385));
+		assert.ok(a95385 < t95385, '95385 accepted on Wild Shore and turned in at Booty Bay');
+		assert.ok(hin[a95385].goal.optional, '95385 accept is optional (unknown drop rate)');
+		assert.ok(holdsQuest(hin[t95385].step, 95385), '95385 turn-in gated with when onquest 95385');
 	});
 });

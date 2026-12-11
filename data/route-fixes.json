@@ -12810,7 +12810,7 @@
 					"turnin",
 					1477
 				],
-				"reason": "Alliance 40-50 route rework: Supplies for Nethergarde (2,900 XP, 57 Alliance turn-ins in recordings): lifted skip because 40-50/01-stranglethorn-vale rides straight from Watchmaster Sorigal in Darkshire through the Swamp of Sorrows to Quartermaster Lungertz in Nethergarde Keep well within the 1-hour timer.",
+				"reason": "Alliance 40-50 route rework: Supplies for Nethergarde (2,900 XP, 57 Alliance turn-ins in recordings): lifted skip because 40-50/01-stranglethorn-vale rides straight from Watchmaster Sorigal in Darkshire through the Swamp of Sorrows to Quartermaster Lungertz in Nethergarde Keep in 27.6 min on the strict route (well within the 1-hour real-time timer, with a clear tip on the pickup step).",
 				"issue": "-"
 			},
 			{
@@ -12874,7 +12874,7 @@
 			},
 			{
 				"q": 594,
-				"reason": "Alliance 40-50 route rework: Message in a Bottle (2,900 XP, 24 Alliance turn-ins in recordings): Half-Buried Bottles right on the Wild Shore during 40-50/05-the-hinterlands's Booty Bay stop, handed in to Princess Poobah on Jaguero Isle (skipping elite follow-up 630).",
+				"reason": "Alliance 40-50 route rework: Message in a Bottle (2,900 XP, 24 Alliance turn-ins in recordings): optional collect/accept from Half-Buried Bottles (25% drop) on the Wild Shore during 40-50/05-the-hinterlands's Booty Bay stop, with when onquest 594 hand-in at Princess Poobah on Jaguero Isle (skipping elite follow-up 630).",
 				"issue": "-"
 			},
 			{
@@ -12909,12 +12909,12 @@
 			},
 			{
 				"q": 95384,
-				"reason": "Alliance 40-50 route rework: Partial Mystical Notes (3,150 XP; 109 Alliance turn-ins across all 9 classes at median 40.2 in recordings): drops from Skullsplitter Mystics (39-40) already hunted for Troll Witchery (205) on 40-50/01, handed in to Dudd Fizzlescroll in Booty Bay.",
+				"reason": "Alliance 40-50 route rework: Partial Mystical Notes (3,150 XP; 109 Alliance turn-ins across all 9 classes at median 40.2 in recordings): optional collect/accept from Skullsplitter Mystics (39-40, null drop rate in data) already hunted for Troll Witchery (205) on 40-50/01, with when onquest 95384 hand-in at Dudd Fizzlescroll in Booty Bay.",
 				"issue": "-"
 			},
 			{
 				"q": 95385,
-				"reason": "Alliance 40-50 route rework: Torn Mystical Scroll (3,600 XP; 58 Alliance turn-ins across all 9 classes in recordings): drops from Bloodsail Warlocks (41-43) already hunted on the Wild Shore on 40-50/05, handed in to Dudd Fizzlescroll in Booty Bay.",
+				"reason": "Alliance 40-50 route rework: Torn Mystical Scroll (3,600 XP; 58 Alliance turn-ins across all 9 classes in recordings): optional collect/accept from Bloodsail Warlocks (41-43, null drop rate in data) already hunted on the Wild Shore on 40-50/05, with when onquest 95385 hand-in at Dudd Fizzlescroll in Booty Bay.",
 				"issue": "-"
 			},
 			{
@@ -12929,7 +12929,7 @@
 			},
 			{
 				"q": 624,
-				"reason": "Alliance 40-50 route rework: Cortello's Riddle part one (3,600 XP; 23 Alliance turn-ins in recordings): taken on 40-50/05's level-48 Bloodsail ship visit (not at 40) and handed in at A Soggy Scroll on 40-50/06's Swamp of Sorrows pass alongside Jarquia (4450).",
+				"reason": "Alliance 40-50 route rework: Cortello's Riddle part one (3,600 XP; 23 Alliance turn-ins in recordings): optional collect/accept on 40-50/05's level-48 Bloodsail ship visit (shared scroll across the three ships; never at 40), with when onquest 624 hand-in at A Soggy Scroll on 40-50/06's Swamp of Sorrows pass alongside Jarquia (4450).",
 				"issue": "#3144"
 			},
 			{
