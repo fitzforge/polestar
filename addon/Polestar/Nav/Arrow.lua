@@ -1368,11 +1368,13 @@ end
 -- Shortest Path Forever's own arrow guides while the target is handed to it (Nav/Handoff.lua),
 -- TomTom's while it is used and can point at the target (Nav.TomTomArrowGuides). Hiding
 -- Polestar takes it unless the arrow is kept (ns.ArrowHidden). With nav.arrowToFollower, an
--- addon that shows the target itself (Nav.API.Follow with `shows`) does.
+-- addon that shows the target itself (Nav.API.Follow with `shows`) does; with nav.gameMarker,
+-- the game's own marker while it shows the way (Nav.GameMarkerShows, Nav/Bridges.lua).
 local function shouldShow()
 	return ns.Get("nav.arrow") and not ns.ArrowHidden() and not Nav.HiddenWithGuide() and Nav.GetTarget() ~= nil
 		and not Nav.TomTomArrowGuides() and not Nav.HandedOff()
 		and not (ns.Get("nav.arrowToFollower") and Nav.FollowerShows and Nav.FollowerShows())
+		and not (Nav.GameMarkerShows and Nav.GameMarkerShows())
 end
 
 -- With no target and nav.arrowNoTarget "dim", the arrow stays as a faint
