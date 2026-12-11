@@ -280,6 +280,16 @@ local function buildCard(parent, spec, index, opts, onPick)
 	return c
 end
 
+-- The title beside its chip, or, when the chip would cut it short, the title's whole width with the chip under it.
+-- -> true when the chip goes under the title
+local function fitTitle(c, width)
+	local availW = max(40, width - (PAD + 14 + 8) - PAD)
+	local chipW = c.Chip:IsShown() and (c.Chip:GetWidth() + 8) or 0
+	local below = chipW > 0 and W.TextWidth(c.Title) + chipW > availW
+	c.Title:SetWidth(below and availW or max(40, availW - chipW))
+	return below
+end
+
 local function paintCard(c, selected)
 	c.psSelected = selected
 	local pr, pg, pb = Theme.Color("panel")
@@ -315,10 +325,7 @@ local function paintCard(c, selected)
 		W.SetChip(c.Chip, c.psSpec.badge, "textMuted")
 	end
 	local w = c:GetWidth() or 0
-	if w > 0 then
-		local chipW = c.Chip:IsShown() and (c.Chip:GetWidth() + 8) or 0
-		c.Title:SetWidth(max(40, w - (PAD + 14 + 8) - PAD - chipW))
-	end
+	if w > 0 then fitTitle(c, w) end
 
 	local sucR, sucG, sucB = Theme.Color("success")
 	local mutR, mutG, mutB = Theme.Color("textMuted")
@@ -340,16 +347,21 @@ local function layoutCard(c, width)
 	c.Stage.Art.Layout(stageW)
 
 	local y = 8 + STAGE_H + 12
-	local chipW = c.Chip:IsShown() and (c.Chip:GetWidth() + 8) or 0
 	local titleX = PAD + 14 + 8
 	c.Ring:ClearAllPoints()
 	c.Ring:SetPoint("CENTER", c, "TOPLEFT", PAD + 7, -(y + 9))
 	c.Title:ClearAllPoints()
 	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -y)
-	c.Title:SetWidth(max(40, width - titleX - PAD - chipW))
+	local below = fitTitle(c, width)
+	y = y + max(18, floor(c.Title:GetStringHeight() + 0.5))
 	c.Chip:ClearAllPoints()
-	c.Chip:SetPoint("RIGHT", c, "TOPRIGHT", -PAD, -(y + 9))
-	y = y + max(18, floor(c.Title:GetStringHeight() + 0.5)) + 5
+	if below then
+		c.Chip:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -(y + 4))
+		y = y + 4 + W.CHIP_H
+	else
+		c.Chip:SetPoint("RIGHT", c, "TOPRIGHT", -PAD, -(8 + STAGE_H + 12 + 9))
+	end
+	y = y + 5
 
 	c.Tagline:ClearAllPoints()
 	c.Tagline:SetPoint("TOPLEFT", c, "TOPLEFT", PAD, -y)

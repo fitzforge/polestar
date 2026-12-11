@@ -719,13 +719,17 @@ local function layPicks(pk, y)
 	local pad = 14
 	local titleX = pad + 14 + 8
 	local bodyH = 0
+	local availW = max(40, w - titleX - pad)
 	for _, c in ipairs(pk.cards) do
 		paintPick(c)
 		local chip = rawget(c, "Chip")
 		local chipW = chip and chip:IsShown() and (chip:GetWidth() + 8) or 0
-		c.Title:SetWidth(max(40, w - titleX - pad - chipW))
+		-- A title the chip would cut short keeps its whole width and takes the chip under it.
+		c.psChipBelow = chipW > 0 and W.TextWidth(c.Title) + chipW > availW
+		c.Title:SetWidth(c.psChipBelow and availW or max(40, availW - chipW))
 		c.Desc:SetWidth(max(40, w - pad * 2))
-		local h = max(18, floor(c.Title:GetStringHeight() + 0.5)) + 6 + floor(c.Desc:GetStringHeight() + 0.5)
+		local h = max(18, floor(c.Title:GetStringHeight() + 0.5)) + (c.psChipBelow and (W.CHIP_H + 4) or 0) + 6
+			+ floor(c.Desc:GetStringHeight() + 0.5)
 		bodyH = max(bodyH, h)
 	end
 	local cardH = 8 + MEDIA_H + 12 + bodyH + pad
@@ -738,13 +742,19 @@ local function layPicks(pk, y)
 		c.Ring:SetPoint("CENTER", c, "TOPLEFT", pad + 7, -(ty + 9))
 		c.Title:ClearAllPoints()
 		c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -ty)
+		local titleH = max(18, floor(c.Title:GetStringHeight() + 0.5))
 		local chip = rawget(c, "Chip")
 		if chip then
 			chip:ClearAllPoints()
-			chip:SetPoint("RIGHT", c, "TOPRIGHT", -pad, -(ty + 9))
+			if c.psChipBelow then
+				chip:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -(ty + titleH + 4))
+				titleH = titleH + W.CHIP_H + 4
+			else
+				chip:SetPoint("RIGHT", c, "TOPRIGHT", -pad, -(ty + 9))
+			end
 		end
 		c.Desc:ClearAllPoints()
-		c.Desc:SetPoint("TOPLEFT", c, "TOPLEFT", pad, -(ty + max(18, floor(c.Title:GetStringHeight() + 0.5)) + 6))
+		c.Desc:SetPoint("TOPLEFT", c, "TOPLEFT", pad, -(ty + titleH + 6))
 	end
 	return y + cardH
 end
