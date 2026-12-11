@@ -209,9 +209,12 @@ SKIN_PALETTES.blizzard = gamePalette({
 -- 0.09 0.09 0.19, as its grey tile draws it) under the guide window and the
 -- toasts, the dialog box's black over it on the big windows; gold labels
 -- (GameFontNormal), the quest log's gold title highlight for selection and
--- its silver one under the cursor; the resting chat tab's muted gold.
+-- its silver one under the cursor; the resting chat tab's muted gold. The
+-- big windows' detail panes (pane) take the dialog box's black as it reads
+-- over the ground (#05050b in game), not the tooltip colour.
 SKIN_PALETTES.classic = gamePalette({
 	bg = hex("0D0D1C", 0.92), bgBottom = hex("0D0D1C", 0.92), panel = hex("171730", 0.95), menuBg = hex("171730"), sidebar = hex("000000", 0),
+	pane = hex("05050B", 0.95),
 	icon = hex("FFD100"), iconHover = hex("FFFFFF"), tabRest = hex("B8A14F"), rowLabel = hex("FFD100"), navRest = hex("FFD100"),
 	cardTitle = hex("FFD100"),
 	separator = hex("969696", 0.35), divider = hex("969696", 0.25), accentLine = hex("969696", 0.6),
@@ -726,9 +729,12 @@ local HOUSE_EXTRA = {
 	-- Polestar's experimental guides' chip: a scheme or skin without its own
 	-- shows it in its dungeon violet.
 	experimental = "dungeon",
+	-- The ground of a window's detail pane (the guide menu's and Lookup's
+	-- right side): the panel colour, unless the look's windows read darker.
+	pane = "panel",
 }
 -- Those a non-house skin falls back on too.
-local SKIN_EXTRA = { "closeFill", "closeEdge", "closeGlyph", "experimental" }
+local SKIN_EXTRA = { "closeFill", "closeEdge", "closeGlyph", "experimental", "pane" }
 
 -- Menus and popups open over other frames (a panel marked psMenu: the
 -- dropdown menus, a setting's cog, Quick settings; the tooltip too): their
