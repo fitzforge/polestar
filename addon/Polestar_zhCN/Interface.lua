@@ -1174,6 +1174,7 @@ L["Nothing matches."] = "没有匹配项。"
 L["Type %s to go ahead."] = "输入“%s”以继续。"
 L["Reset to default"] = "恢复默认"
 L["Reset to default (%s)"] = "恢复默认（%s）"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "路径点"
@@ -1731,6 +1732,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "管理"
 L["Adjust weights"] = "调整权重"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "提高或降低 Polestar 为当前专精设定的属性权重。“恢复默认”将还原 Polestar 的默认权重。"
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "地下城与旅行"
@@ -1888,6 +1891,7 @@ L["1 earlier level saved: /polestar xp all"] = "已保存 1 个之前的等级�
 L["%d earlier levels saved: /polestar xp all"] = "已保存 %d 个之前的等级：/polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "尚未保存已完成的等级：每个等级会在你升到下一级时保存。"
 L["%d levels: %s, %s, %s"] = "%d 个等级：%s，%s，%s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "金钱不足，无法修理（%s）。"
@@ -2129,6 +2133,8 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 L["One-Hand"] = "单手"
 
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在游戏的经验条及其鼠标提示中显示可交还的已完成任务的经验值。右键点击经验条可选择计入哪些任务。"
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "仅限联盟"
@@ -2826,6 +2832,11 @@ L["%d skipped"] = "已跳过 %d 步"
 L["Takes the guide's check off the list."] = "清除这份指南在列表中的完成标记。"
 L["Moved on before its end? The list shows it finished."] = "还没走完就换指南了？点这里可在列表中标记为已完成。"
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "仅调整「指南」窗口的缩放和文字大小。右键点击可重置缩放。"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "宠物"
@@ -3730,6 +3741,8 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "团队通知"
@@ -3945,6 +3958,7 @@ L["Demonology"] = "恶魔学识"
 L["Destruction"] = "毁灭"
 L["Balance"] = "平衡"
 L["Feral"] = "野性战斗"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "右键点击：菜单"
@@ -3959,6 +3973,7 @@ L["Settings"] = "设置"
 L["Polestar is paused: right-click to resume"] = "Polestar 已暂停：右键点击以恢复"
 L["Pause"] = "暂停"
 L["Go to…"] = "前往…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "方向键上"
@@ -4533,9 +4548,6 @@ L["Last played"] = "最近游戏"
 L["Most rested"] = "休息经验最多"
 L["None yet"] = "暂无"
 L["Gold"] = "金币"
-L["Fully rested (%s levels)"] = "休息充足（%s级）"
-L["+%d%% · not at an inn, slower"] = "+%d%% · 不在旅店，较慢"
-L["+%s rested"] = "+%s 休息经验"
 L["Playing"] = "游戏中"
 L["Level %d %s %s"] = "%d级 %s %s"
 L["Playing now"] = "正在游戏"

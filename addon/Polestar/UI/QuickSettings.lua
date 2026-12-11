@@ -199,6 +199,7 @@ end
 -- under the rows; the popover's height follows.
 local function layoutMainRows()
 	local lite = ns.LiteMode and ns.LiteMode()
+	if pop.LiteBadge then pop.LiteBadge:SetShown(lite and true or false) end
 	local y = W.CARD_HEADER + 1
 	for _, c in ipairs(QS.ROWS) do
 		local w = c.key and pop.rows[c.key]
@@ -268,6 +269,35 @@ local function build()
 	local y
 	pop, y = popover("PolestarQuickSettings", L["Quick settings"], QS.ROWS)
 	pop.psRowsY = y
+	-- Compact clickable "Lite Mode" pill beside the header while Lite Mode is
+	-- active; hidden in Full Mode. Clicking jumps to Setup > General.
+	local badge = CreateFrame("Button", nil, pop)
+	badge:SetHeight(W.CHIP_H)
+	badge:SetPoint("RIGHT", pop, "TOPRIGHT", -12, -floor(W.CARD_HEADER / 2))
+	badge.Chip = W.Chip(badge)
+	badge.Chip:SetAllPoints(badge)
+	local function paintBadge(self)
+		local w = W.SetChip(self.Chip, L["Lite Mode"], "accent")
+		self:SetWidth(w)
+		local r, g, b = Theme.Accent()
+		self.Chip.Bg:SetColor(r, g, b, self.psHover and 0.28 or 0.16)
+	end
+	W.Painter(badge, paintBadge)
+	badge:SetScript("OnEnter", function(self)
+		self.psHover = true
+		paintBadge(self)
+		W.Tooltip(self, "ANCHOR_RIGHT", L["Lite Mode"], { L["Lite Mode is active. Click to switch to Full Mode."] })
+	end)
+	badge:SetScript("OnLeave", function(self)
+		self.psHover = nil
+		paintBadge(self)
+		W.HideTooltip(self)
+	end)
+	badge:SetScript("OnClick", ns.Hook("click QuickSettings LiteBadge", function()
+		QS.Hide()
+		if UI.ShowOptions then UI.ShowOptions("language") else ns.Fire("SHOW_OPTIONS", "language") end
+	end))
+	pop.LiteBadge = badge
 	-- All settings…: the settings window, where everything else is.
 	local all = W.Button(pop, L["All settings\226\128\166"], function()
 		QS.Hide()
@@ -275,6 +305,7 @@ local function build()
 	end, { width = WIDTH - 32 })
 	pop.All = all
 	placeFoot()
+	ns.On("MODE_CHANGED", function() if pop then placeFoot() end end)
 	-- A click anywhere else closes it.
 	local catcher = CreateFrame("Button", nil, ns.UIParent)
 	catcher:SetAllPoints(UIParent)

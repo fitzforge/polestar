@@ -1316,6 +1316,7 @@ L["Nothing matches."] = "No hay coincidencias."
 L["Type %s to go ahead."] = "Escribe %s para continuar."
 L["Reset to default"] = "Restablecer el valor predeterminado"
 L["Reset to default (%s)"] = "Restablecer el valor predeterminado (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "Punto de ruta"
@@ -1873,6 +1874,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Gestionar"
 L["Adjust weights"] = "Ajustar pesos"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Da a un atributo más o menos peso que Polestar para tu especialización. Restablecer predeterminados devuelve los pesos de Polestar."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "Mazmorras y viajes"
@@ -2030,6 +2033,7 @@ L["1 earlier level saved: /polestar xp all"] = "1 nivel anterior guardado: /pole
 L["%d earlier levels saved: /polestar xp all"] = "%d niveles anteriores guardados: /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "Aún no hay ningún nivel terminado guardado: cada nivel se guarda al alcanzar el siguiente."
 L["%d levels: %s, %s, %s"] = "%d niveles: %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "No tienes suficiente dinero para reparar (%s)."
@@ -2270,6 +2274,8 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 L["One-Hand"] = "Una mano"
 
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Muestra la PX de las misiones completadas que puedes entregar en la barra de PX del juego y en su descripción. Haz clic derecho en la barra para elegir qué misiones cuentan."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Solo Alianza"
@@ -2967,6 +2973,11 @@ L["%d steps skipped"] = "%d pasos saltados"
 L["Takes the guide's check off the list."] = "Quita la comprobación de la guía de la lista."
 L["Moved on before its end? The list shows it finished."] = "¿Lo dejaste antes de terminarlo? La lista lo muestra como terminado."
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "Solo la ventana de guías: su escala y su tamaño de texto. Clic derecho restablece la escala."
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "Mascota"
@@ -3871,6 +3882,8 @@ L["Turkish"] = "Turco"
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Aviso de la banda"
@@ -4086,6 +4099,7 @@ L["Demonology"] = "Demonología"
 L["Destruction"] = "Destrucción"
 L["Balance"] = "Equilibrio"
 L["Feral"] = "Combate feral"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "Clic derecho: menú"
@@ -4100,6 +4114,7 @@ L["Settings"] = "Ajustes"
 L["Polestar is paused: right-click to resume"] = "Polestar está en pausa: clic derecho para reanudar"
 L["Pause"] = "Pausar"
 L["Go to…"] = "Ir a…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Cruceta arriba"
@@ -4674,9 +4689,6 @@ L["Last played"] = "Última partida"
 L["Most rested"] = "Más descansado"
 L["None yet"] = "Ninguno aún"
 L["Gold"] = "Oro"
-L["Fully rested (%s levels)"] = "Totalmente descansado (%s niveles)"
-L["+%d%% · not at an inn, slower"] = "+%d%% · fuera de una posada, más lento"
-L["+%s rested"] = "+%s descansado"
 L["Playing"] = "Jugando"
 L["Level %d %s %s"] = "Nivel %d %s %s"
 L["Playing now"] = "Jugando ahora"

@@ -2201,13 +2201,16 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup-codex.rs", "test": "rek_s_report_krol_dok_s_ogre_miners_goal_stands_on_the_mine_s_floor_4752" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752" }
 		] },
+		"5890": { "tests": [
+			{ "cargo": "forge-writer", "target": "guide_fixes", "file": "rust/crates/forge-writer/tests/guide_fixes.rs", "test": "scaring_shaky_loops_reach_the_northern_mistvale_spawns_5890" }
+		] },
 		"5753": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_rows_and_the_mark_take_the_buttons_page_look_and_a_skin_s_action_button_hook" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_preview_rows_and_their_models_keep_the_page_s_opacity_with_the_buttons_at_0_5753" }
 		] },
 		"5880": {"same": 5753},
-		"5890": { "tests": [
-			{ "cargo": "forge-writer", "target": "guide_fixes", "file": "rust/crates/forge-writer/tests/guide_fixes.rs", "test": "scaring_shaky_loops_reach_the_northern_mistvale_spawns_5890" }
+		"5945": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quests.rs", "test": "a_mob_whose_objective_line_does_not_name_it_reads_as_the_quest_log_words_it_not_kill_5945" }
 		] }
 	},
 	"seedDrift": {
