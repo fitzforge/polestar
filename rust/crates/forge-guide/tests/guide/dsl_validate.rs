@@ -171,6 +171,20 @@ fn direct_turnin_needs_no_accept_and_is_checked_for_availability_and_prerequisit
 }
 
 #[test]
+fn direct_turnin_only_conflicts_with_an_accept_on_a_playable_route() {
+	let start = text("t/start", &["step S", "  accept 783 only Warrior"], &["race Orc", "next t/shared"]).replace("faction Alliance", "faction Horde");
+	let shared = text("t/shared", &["step S", "  level 2"], &["next t/horde, t/alliance"]).replace("faction Alliance\n", "");
+	let alliance = text("t/alliance", &["step S", "  turnin 783 direct"], &["next t/end"]);
+	let horde = text("t/horde", &["step S", "  turnin 783 direct only Mage", "  turnin 783 direct only Troll", "  turnin 783 direct only Warrior"], &[]).replace("Alliance", "Horde");
+	let end = text("t/end", &["step S", "  turnin 783 direct"], &[]).replace("faction Alliance\n", "");
+	let r = compile_map(&[("start.guide", &start), ("shared.guide", &shared), ("alliance.guide", &alliance), ("horde.guide", &horde), ("end.guide", &end)]);
+	assert_eq!(
+		only(&r.errors, "drop `direct`"),
+		[format!("horde.guide:{}: `turnin` for quest 783 is marked `direct`, but the chain accepts that quest earlier: drop `direct`", line_of(&horde, "  turnin 783 direct only Warrior"))]
+	);
+}
+
+#[test]
 fn direct_contradicts_an_earlier_accept_and_a_direct_quest_carries_no_objectives() {
 	let both = guide_text(&["step S", "  accept 783", "  turnin 783 direct"]);
 	assert_eq!(
