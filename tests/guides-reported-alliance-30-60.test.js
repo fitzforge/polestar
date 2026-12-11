@@ -395,17 +395,14 @@ test('Alliance 40-60: listening and questioning are talk goals, the yeti scares 
 		at(list, `${guide}: talk ${npc} for ${quest}`, (g) => g.t === 'talk' && g.npc === npc && g.quest === quest);
 		assert.ok(!list.some(({ goal }) => goal.t === 'kill' && goal.npc === npc), `${guide}: no "Kill" of ${npc}`);
 	}
-	// Are We There, Yeti? part 3 (5163, the scares) is worked on 06-silithus (Legacki in Everlook, Sprinkle in
-	// Gadgetzan, Quixxil at Marshal's Refuge): every scare says what it is.
-	let scareCount = 0;
+	// Are We There, Yeti? part 3 (5163) was cut in the 50-60 rework (extra Silithus -> Everlook flyback for one quest):
+	// if any scare goal ever returns, it must say what it is.
 	for (const file of ['alliance/50-60/03-winterspring', 'alliance/50-60/04-western-plaguelands', 'alliance/50-60/06-silithus']) {
 		const text = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever', `${file}.guide`), 'utf8');
 		for (const line of text.split('\n').filter((l) => /^\s*kill \d+ quest 5163\./.test(l))) {
 			assert.match(line, /"Scare [^"]+ with Umi's Mechanical Yeti"/, `${file}: ${line.trim()}`);
-			scareCount++;
 		}
 	}
-	assert.equal(scareCount, 3, 'all three Mechanical Yeti scares in 06-silithus say what they are');
 });
 
 
@@ -535,11 +532,12 @@ test('Alliance 50-60 (0.4.3): Davil\'s Libram on the Silithus guide\'s Hearthgle
 // the 0.4.3 fix round Winterspring is done at 55-57 and the route leaves Strange Sources out (its header says so): no
 // Alliance 50-60 guide sends a player to the gorge.
 test('Alliance 50-60 (0.4.3): Darkwhisper Gorge is touched at its mouth, the Frostmaul and Hederine elites avoided', { skip }, () => {
-	for (const name of ['03-winterspring', '04-western-plaguelands', '06-silithus']) {
-		const list = goals(`forever/alliance/50-60/${name}.guide`);
-		assert.ok(!list.some(({ goal }) => goal.quest === 4842), `${name}: no Strange Sources step`);
-	}
-	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever', 'alliance/50-60/03-winterspring.guide'), 'utf8'), /Left out: [^]*Strange Sources \(4842: [^)]*elite/, 'the header says why');
+	// Strange Sources (4842) is taken at Donova in 03-winterspring and touched only at the gorge mouth at 58+ in 06-silithus,
+	// with a Careful tip warning of the Frostmaul and Hederine elites (never worked at 53 in 03-winterspring).
+	assert.ok(!goals('forever/alliance/50-60/03-winterspring.guide').some(({ goal }) => goal.t === 'complete' && goal.quest === 4842), '03-winterspring does not enter Darkwhisper Gorge');
+	const six = goals('forever/alliance/50-60/06-silithus.guide');
+	const gorge = six[at(six, 'complete 4842', (g) => g.t === 'complete' && g.quest === 4842)];
+	assert.match(gorge.step.note || '', /Frostmaul.*Hederine|Hederine.*Frostmaul/i, 'warns of the Frostmaul and Hederine elites');
 });
 
 
@@ -621,7 +619,6 @@ test('Alliance Ratchet departure: approach the flight master in the current zone
 	assert.ok(approach, 'approach the Everlook flight master from Winterspring');
 	assert.deepEqual(approach.step.goals.map((g) => g.t), ['goto', 'fly']);
 	assert.equal(approach.s, fly.s, 'the flight from the same step');
-	assert.ok(!list.some(({ goal }) => goal.quest === 4842), 'no gorge step in the Silithus guide');
 });
 
 
@@ -1226,13 +1223,13 @@ test("forever/alliance/50-60/03-winterspring.guide: flow re-order: the four reli
 });
 
 
-// Flow review (2026-11-07): Alliance Western Plaguelands fetched the Annals from Andorhal and came back to the same
-// town for the Temporal Parasites on a later loop; Chromie takes both together. Since #3046 the parasites have the
-// silo step of their own (its `loop` would pull the Annals and the fragments onto the silos), right after the Annals'.
-test('forever/alliance/50-60/04-western-plaguelands.guide: flow re-order: the Temporal Parasites on the Annals visit to Andorhal', { skip }, () => {
+// Alliance 50-60 rework: the Annals (5154) are taken from the town hall south door on the first Andorhal stop at 54.4,
+// while the Temporal Parasites (4971, 55-57) are batched right after Skeletal Fragments (5537) on the return pass through
+// Andorhal after Eastern Plaguelands at 55.3+ so the silo pack is at level.
+test('forever/alliance/50-60/04-western-plaguelands.guide: flow re-order: the Temporal Parasites batched with Skeletal Fragments on the return pass at 55.3+', { skip }, () => {
 	const list = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	const stepOf = (what, pred) => list[at(list, what, pred)].s;
-	assert.equal(stepOf('the parasites (4971)', (g) => g.t === 'kill' && g.quest === 4971) - stepOf('the Annals (5154)', (g) => g.t === 'collect' && g.quest === 5154), 1, 'one Andorhal visit: the silos straight after the town hall');
+	assert.equal(stepOf('the parasites (4971)', (g) => g.t === 'kill' && g.quest === 4971) - stepOf('Skeletal Fragments (5537)', (g) => g.t === 'collect' && g.quest === 5537), 1, 'silos straight after Skeletal Fragments on the return pass');
 });
 
 
@@ -2117,7 +2114,7 @@ const ALLIANCE_5060_VOLUME = {
 	'forever/alliance/50-60/02-felwood.guide': [2844, 2845], // The Giant Guardian; Wandering Shay
 	'forever/alliance/50-60/03-winterspring.guide': [5083, 5084], // Winterfall Firewater; Falling to Corruption
 	'forever/alliance/50-60/04-western-plaguelands.guide': [5211, 5781, 5845], // Defenders of Darrowshire; Of Forgotten Memories; Of Lost Honor
-	'forever/alliance/50-60/06-silithus.guide': [939, 4441, 4442, 5085, 5086, 5087], // Flute of Xavaric; Felbound Ancients -> Purified!; Mystery Goo; Toxic Horrors; Winterfall Runners
+	'forever/alliance/50-60/06-silithus.guide': [939, 4842, 5085, 5086, 5087, 88812], // Flute of Xavaric; Strange Sources; Mystery Goo; Toxic Horrors; Winterfall Runners; Reclaiming Ravencrest
 };
 
 for (const [guide, quests] of Object.entries(ALLIANCE_5060_VOLUME)) test(`${guide}: Alliance 50-60 quest volume: its quests are handed in as part of the route`, { skip }, () => {
@@ -4067,8 +4064,10 @@ describe('alliance-50-60 route rework', () => {
 		for (const q of [5086, 5087, 4864]) assert.ok(!ws.some(({ goal }) => goal.quest === q), `03 defers ${q} to 06-silithus`);
 		assert.ok(!ws.some(({ goal }) => goal.quest === 5085 && goal.t !== 'accept'), '03 defers Mystery Goo turn-in to 06-silithus');
 		assert.ok(!ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 4301), '03 leaves U\'cha for 06');
+		assert.ok(!ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 4292), '03 leaves Lar\'korwi (56) for 06');
 		assert.ok(!ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 977), '03 leaves Pristine Yeti Horns for 06');
 		assert.ok(!ws.some(({ goal }) => goal.t === 'kill' && goal.quest === 8464), '03 leaves Winterfall Activity kills for 06');
+		assert.ok(ws.some(({ goal }) => goal.t === 'accept' && goal.quest === 4842), '03 takes Strange Sources (4842) for 06');
 		assert.ok(ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 3764 && goal.item === 11018), '03 collects Un\'Goro Soil (3764) during the Un\'Goro loop');
 		assert.ok(at(ws, 'turnin 4421', is('turnin', 4421)) < at(ws, 'turnin 5082', is('turnin', 5082)), 'Felwood pass before Winterspring loop');
 	});
@@ -4083,17 +4082,21 @@ describe('alliance-50-60 route rework', () => {
 		assert.deepEqual([annals.x, annals.y], [43.4, 69.9], 'Annals pinned at town hall south door');
 		for (const q of [5211, 6021, 5781, 5845, 5846, 5904, 6389]) assert.ok(wpl.some(({ goal }) => goal.t === 'turnin' && goal.quest === q), `solo EPL turnin ${q}`);
 		assert.ok(at(wpl, 'turnin 5845', is('turnin', 5845)) < at(wpl, 'turnin 5222', is('turnin', 5222)), 'Writhing Haunt cauldron deferred after Eastern Plaguelands at 55.3+');
-		assert.ok(at(wpl, 'turnin 5222', is('turnin', 5222)) < at(wpl, 'turnin 5060', is('turnin', 5060)), 'Dalson\'s Tears cabinet deferred after Eastern Plaguelands at 55.5+');
+		assert.ok(at(wpl, 'turnin 5222', is('turnin', 5222)) < at(wpl, 'turnin 4971', is('turnin', 4971)), 'Andorhal grain silos (4971) deferred after Eastern Plaguelands at 55.3+');
+		assert.ok(at(wpl, 'turnin 4972', is('turnin', 4972)) < at(wpl, 'turnin 5060', is('turnin', 5060)), 'Dalson\'s Tears cabinet after Andorhal return at 55.5+');
 		assert.ok(at(wpl, 'turnin 5904', is('turnin', 5904)) < at(wpl, 'accept 6004', is('accept', 6004)), 'single Northridge sweep batches Termite Barrel with Kirsta Deepshadow');
 	});
 
-	test('06-silithus: finishes Winterspring, Felwood, Un\'Goro, Moonglade and Darnassus chains to 60', { skip }, () => {
+	test('06-silithus: finishes Winterspring, Felwood, Azshara, Un\'Goro, Moonglade and Darnassus chains in one sweep to 60', { skip }, () => {
 		const si = goals('forever/alliance/50-60/06-silithus.guide');
 		const pos = (t, q) => at(si, `${t} ${q}`, is(t, q));
-		for (const q of [93406, 969, 92859, 977, 4864, 5085, 5086, 5087, 8464, 4906, 939, 5204, 5385, 5242, 4005, 3961, 4301, 4507, 5163, 5527, 6844, 6845, 1185, 4901, 4902, 4508, 4510, 4986, 4441, 4442]) {
+		for (const q of [93406, 969, 92859, 977, 4864, 4842, 5085, 5086, 5087, 8464, 4906, 939, 5204, 5385, 5242, 86799, 86804, 86925, 86926, 86927, 86812, 86813, 86752, 86791, 86777, 86792, 88812, 89038, 89053, 89470, 4005, 3961, 4292, 4301, 6844, 6845, 1185, 4901, 4902, 4986]) {
 			assert.ok(si.some(({ goal }) => goal.t === 'turnin' && goal.quest === q), `06 hands in ${q}`);
 		}
-		assert.ok(pos('turnin', 969) < pos('turnin', 5242) && pos('turnin', 5242) < pos('turnin', 3961), 'Winterspring -> Felwood -> Un\'Goro order');
-		assert.ok(pos('turnin', 3961) < pos('turnin', 5527) && pos('turnin', 5527) < pos('turnin', 4442), 'Un\'Goro -> Silithus/Moonglade -> Darnassus/Emerald Sanctuary');
+		for (const q of [5163, 5527, 4441, 4442, 4507, 4508, 4510]) {
+			assert.ok(!si.some(({ goal }) => goal.quest === q), `06 drops low-XP/min detour ${q}`);
+		}
+		assert.ok(pos('turnin', 969) < pos('turnin', 5242) && pos('turnin', 5242) < pos('turnin', 88812) && pos('turnin', 88812) < pos('turnin', 3961), 'Winterspring -> Felwood -> Azshara -> Un\'Goro order');
+		assert.ok(pos('turnin', 3961) < pos('turnin', 6845) && pos('turnin', 6845) < pos('turnin', 4986), 'Un\'Goro -> Silithus -> Moonglade -> Darnassus order');
 	});
 });

@@ -10,16 +10,22 @@ pitch Silithus: Cenarion Hold's quests, to 60.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Hearthstone: no bind at Everlook: Cenarion Hold is bound on arrival in Silithus, and Everlook's opening loop returns on foot.
-# Order: after Mount Hyjal, finishes the high-level Winterspring errands right from Everlook at 58-59 (A Little Luck
-# 6606 -> Luck Be With You 969, Shroud of the Winter Wilds 92859, Missing Mail 93406, Yetis part 2 977 -> part 3 5163,
-# Winterfall Activity 8464 east of town, Enraged Wildkin 4864 and Ranshalla 979 -> 4901 at Mazthoril, Frostmaul Shards
-# 969 in Frostwhisper Gorge, handing in at Everlook, Starfall Village, Donova 5087 and Salfa), dips into Moonglade to
-# take A Reliquary of Purity (5527), rides south through Felwood at 59+ (Further Corruption 4906/939, Rakaiah 5204/5385
-# and A Final Blow 5242), flies south for Aquementas (4005 -> 3961), The Mighty U'cha (4301) and Pawn Captures Queen
-# (4507 -> 4508) in Tanaris and Un'Goro before Silithus (Layo Starstrike, Cenarion Hold, Twilight dig, Hive'Ashi,
-# Southwind Village + Reliquary 5527, Hermit Ortell and Twilight Keepers), then finishes at Everlook (5163), Moonglade
-# (5527, 6844 -> 6845 -> 1185) and Darnassus (4901 -> 4902, 4508 -> 4510, 4986).
-# Left out: Deathclasp (8283: an elite scorpid).
+# Order: after Mount Hyjal, finishes Winterspring in one loop from Everlook at 58-59 (A Little Luck 6606 -> Luck Be With
+# You 969, Shroud of the Winter Wilds 92859, Missing Mail 93406, Yetis part 2 977, Winterfall Activity 8464 east of town,
+# Enraged Wildkin 4864 and Ranshalla 979 -> 4901 at Mazthoril, Frostmaul Shards 969 and Strange Sources 4842 at the southern
+# gorges, handing in at Everlook, Starfall Village, Donova 4842/5085 -> 5086 -> 5087 and Salfa), rides south through
+# Felwood in one pass (Further Corruption 4906/939, Rakaiah 5204/5385 and A Final Blow 5242 to Emerald Sanctuary), clears
+# Azshara's 53-55 follow-ups on the way out south-east to Talrendis Point (Reclaiming Ravencrest 88812, Ursolan and the
+# Legashi Cauldron 86799-86813, Korsa at Legashi Stronghold 86752-86792, and Saria Fairmoon's finale 89038-89470), flies
+# south once for Tanaris, Un'Goro and Silithus in one straight line (Aquementas 4005 -> 3961, Lar'korwi 4292, The Mighty
+# U'cha 4301, then straight into Silithus for Layo Starstrike, Cenarion Hold, Hive'Ashi, Southwind Village, Hermit Ortell
+# and the Twilight Keepers), then flies north once straight to Moonglade (6844 -> 6845 -> 1185) and Darnassus (4901 -> 4902,
+# 4986) to 60.
+# Left out: Deathclasp (8283: an elite scorpid), Are We There, Yeti? part 3 (5163: extra Silithus -> Everlook flyback for
+# one quest), A Reliquary of Purity (5527: extra Timbermaw -> Moonglade -> Timbermaw bounce before Felwood), Felbound
+# Ancients / Purified! (4441/4442: extra Darnassus -> Astranaar -> Emerald Sanctuary flyback at the end), Pawn Captures
+# Queen / Calm Before the Storm (4507-4510: extra Slithering Scar detour and Tanaris revisit), and The Head of the Serpent
+# (88813: extra Talrendis -> Eldarath -> Talrendis round trip for one quest).
 
 # ---------------------------------------------------------------- Everlook
 
@@ -88,12 +94,13 @@ step Escort Ranshalla
   tip Escort Ranshalla into Owl Wing Thicket to light the five braziers at the Altar of Elune.
   complete 4901 @64.85,63.73 map 1452 -- Escort Ranshalla to the Altar of Elune
 
-step Frostwhisper Gorge
-  when onquest 969
+step Frostwhisper Gorge and Darkwhisper Gorge
+  when onquest 969,4842
   zone Winterspring
-  tip Ride south from Mazthoril to the lip of Frostwhisper Gorge and pick up four Frostmaul Shards from the ground.
-  tip Careful: Frostmaul Giants and Preservers (59-60, elite) patrol the gorge: pick up shards at the edge without pulling them.
+  tip Ride south from Mazthoril to the lip of Frostwhisper Gorge for four Frostmaul Shards, then skirt the road south to Darkwhisper Gorge's mouth for Strange Sources.
+  tip Careful: Frostmaul Giants and Preservers (59-60, elite) patrol Frostwhisper Gorge and Hederine demons (59-60, elite) hold Darkwhisper Gorge: stay at the edge and turn back as soon as discovery ticks.
   collect 12334 x4 quest 969.1 @58.7,63.6 map 1452 -- Frostmaul Shards, northern lip of the gorge
+  complete 4842 @59.8,74.2 map 1452   -- Discover Darkwhisper Gorge
 
 step Winterspring Owls
   when onquest 92859
@@ -111,27 +118,20 @@ step Everlook hand-ins
 step Umi Rumplesnicker
   when complete 977
   zone Winterspring
-  tip Hand the Pristine Yeti Horns to Umi Rumplesnicker, take her Mechanical Yeti and scare Legacki right here in Everlook (Sprinkle and Quixxil come on the way south).
+  tip Hand the Pristine Yeti Horns to Umi Rumplesnicker.
   turnin 977                          -- Umi Rumplesnicker
-  accept 5163                         -- Are We There, Yeti? part 3: scare Legacki right here, then Sprinkle and Quixxil on the way south
-
-step Umi Rumplesnicker: Mechanical Yeti
-  when turnedin 977
-  when available 5163
-  zone Winterspring
-  accept 5163                         -- Are We There, Yeti? part 3
-
-step Scare Legacki
-  when onquest 5163
-  zone Winterspring
-  use 12928 quest 5163.1 @61.5,38.6 map 1452
-  kill 10978 quest 5163.1 @61.5,38.6 map 1452 "Scare Legacki with Umi's Mechanical Yeti"
+  note Umi's third part (scaring goblins in Everlook, Gadgetzan and Un'Goro) sends you back to Everlook after Silithus for one turn-in: skip it.
 
 step Starfall Village
   when onquest 4864
   zone Winterspring
   tip Ride west along the road to Jaron Stoneshaper in Starfall Village.
   turnin 4864                         -- Jaron Stoneshaper
+
+step Donova Snowden: Strange Sources
+  when complete 4842
+  zone Winterspring
+  turnin 4842                         -- Donova Snowden
 
 step Donova Snowden: Mystery Goo
   when onquest 5085
@@ -175,13 +175,6 @@ step Donova Snowden: Winterfall Runners
   collect 12829 quest 5087.1 @27.9,34.5 map 1452
   turnin 5087
 
-step Moonglade: A Reliquary of Purity
-  when !zone "Un'Goro Crater"
-  when !zone "Silithus"
-  zone Moonglade
-  tip Step into Timbermaw Hold and take the north branch into Moonglade to pick up A Reliquary of Purity from Rabine Saturna before riding south through Felwood.
-  accept 5527                         -- Rabine Saturna: looted in Southwind Village in Silithus
-
 step Jadefire Run
   when onquest 4906
   zone Felwood
@@ -214,27 +207,123 @@ step Remains of Trey Lightforge
 step The Emerald Sanctuary
   when onquest 4906,939,5242,5385
   zone Felwood
-  tip Back to the Emerald Sanctuary to hand in Felwood's last quests before flying south from Astranaar. Take Felbound Ancients from Eridan Bluewind to fill the vial at Darnassus at the end of this guide.
+  tip Back to the Emerald Sanctuary to hand in Felwood's last quests before riding south-east into Azshara.
   turnin 5242                         -- Greta Mosshoof
   turnin 5385                         -- Jessir Moonbow
   turnin 4906                         -- Eridan Bluewind, inside
   turnin 939                          -- Eridan Bluewind, inside
-  accept 4441                         -- Felbound Ancients: dipped at the Temple of the Moon in Darnassus at the end of this guide
+  note Eridan's follow-up chain (Felbound Ancients, and his next task, {quest:4261}, escorting Arei to {npc:3848} at Forest Song) sends you back to Darnassus and Emerald Sanctuary: skip it.
+
+# ---------------------------------------------------------------- Azshara (53-55 finale)
+
+step Into Azshara: Talrendis Point
+  when turnedin 88807
+  zone Azshara
+  tip Ride south out of Felwood into Ashenvale and east along the road to Talrendis Point in Azshara.
+  accept 88812                        -- Commander Truesong: Reclaiming Ravencrest
+
+step Ekkal: Report to Rageroar
+  when turnedin 86746
+  zone Azshara
+  tip On the road north-east toward Ursolan, stop by Ekkal to pick up Report to Rageroar.
+  accept 86752                        -- Ekkal
+
+step Ursolan
+  when turnedin 88807
+  zone Azshara
+  tip Ride north-east up the road to the furbolg camp at Ursolan: take Encroaching Corruption from Furze and speak with Elder Bramblesnap just north-west of him.
+  accept 86799                        -- Furze
+  turnin 86799                        -- Elder Bramblesnap
+  accept 86804                        -- Elder Bramblesnap: Legashi Cauldron to the east
+
+step Gatekeeper Rageroar
+  when onquest 86752
+  zone Azshara
+  turnin 86752                        -- Gatekeeper Rageroar, beside Elder Bramblesnap
+  accept 86791                        -- Gatekeeper Rageroar: Korsa at Legashi Stronghold
+
+step Legashi Encampment
+  when onquest 86804
+  zone Azshara
+  tip Ride east to the Legashi Cauldron in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five Satyrweed and a Fel Mote right around the camp.
+  turnin 86804                        -- Legashi Cauldron
+  accept 86925                        -- Legashi Cauldron
+  collect 235645 quest 86925.1        -- Legashi Firewater Recipe
+  turnin 86925                        -- Legashi Cauldron
+  accept 86926                        -- Legashi Cauldron
+  collect 235470 quest 86926.1        -- Satyrweed
+  collect 235471 quest 86926.2        -- Fel Mote
+  turnin 86926                        -- Legashi Cauldron
+  accept 86927                        -- Running Firewater: back to Elder Bramblesnap at Ursolan
+
+step Korsa: Legashi Stronghold
+  when onquest 86791
+  zone Azshara
+  tip Step east to Korsa outside Legashi Stronghold for Master Feardred (53) and Thinning Their Forces (53-54).
+  turnin 86791                        -- Korsa
+  accept 86777                        -- Korsa: Master Feardred
+  accept 86792                        -- Korsa: Thinning Their Forces
+  collect 235334 quest 86777.1        -- Feardred's Amulet
+  kill 236874 quest 86792.1           -- Legashi Hellraiser
+  kill 236867 quest 86792.2           -- Legashi Soulstealer
+  kill 236876 quest 86792.3           -- Legashi Blackguard
+  turnin 86777                        -- Korsa
+  turnin 86792                        -- Korsa
+
+step Elder Bramblesnap: Tincture and Panacea
+  when onquest 86927
+  zone Azshara
+  tip Ride west back to Elder Bramblesnap at Ursolan: test his tincture on three weakened beasts right beside camp, then deliver the panacea to Furze.
+  turnin 86927                        -- Elder Bramblesnap
+  accept 86812                        -- Transmuted Tincture
+  use 235509 quest 86812.1 @46.3,18.9 map 1447
+  complete 86812 @46.3,18.9 map 1447
+  turnin 86812                        -- Elder Bramblesnap
+  accept 86813                        -- Potential Panacea
+  use 235510 quest 86813.1 @45.3,22.3 map 1447
+  complete 86813 @45.3,22.3 map 1447
+  turnin 86813                        -- Elder Bramblesnap
+
+step Saria Fairmoon
+  when turnedin 89037
+  zone Azshara
+  tip Ride south to Saria Fairmoon overlooking the Shattered Strand for A Monumental Task.
+  accept 89038                        -- Saria Fairmoon: Mark of the Queen at Ravencrest Monument
+
+step Ravencrest Monument
+  when onquest 88812,89038
+  zone Azshara
+  tip Ride south-east to the ruins of Ravencrest Monument: slay five Spitelash Battlemasters (53-54) and five Enchantresses (54-55), nullify the three Naga Power Stones with Commander Truesong's ward, and loot the Mark of the Queen.
+  kill 7885 quest 88812.1             -- Spitelash Battlemaster
+  kill 7886 quest 88812.2             -- Spitelash Enchantress
+  collect 238517 quest 89038.1        -- Mark of the Queen
+
+step Saria Fairmoon: Your Final Reward
+  when complete 89038
+  zone Azshara
+  tip Ride back north-west to Saria Fairmoon: she springs an ambush on Your Final Reward, then loot her knapsack beside camp for Commander Truesong.
+  turnin 89038                        -- Saria Fairmoon
+  accept 89053                        -- Saria Fairmoon
+  turnin 89053                        -- Saria's Knapsack
+  accept 89470                        -- Saria's Knapsack: Ill Tidings
+
+step Talrendis Point
+  when complete 88812
+  zone Azshara
+  tip Ride west back to Commander Truesong at Talrendis Point, then fly south to Gadgetzan in Tanaris.
+  turnin 88812                        -- Commander Truesong
+
+step Talrendis Point: Ill Tidings
+  when onquest 89470
+  zone Azshara
+  turnin 89470                        -- Commander Truesong
 
 step Fly to Gadgetzan
   when onquest 4005
-  zone Felwood
-  tip Ride up to Talonbranch Glade and fly south to Gadgetzan in Tanaris.
+  zone Azshara
+  tip Fly south from Talrendis Point to Gadgetzan in Tanaris.
   fly "Gadgetzan"
   zone Tanaris
-
-step Gadgetzan: Sprinkle and Pawn Captures Queen
-  when turnedin 4496
-  zone Tanaris
-  tip Scare Sprinkle with Umi's Mechanical Yeti in Gadgetzan and pick up Pawn Captures Queen from Alchemist Pestlezugg inside before riding out for Aquementas.
-  kill 7583 quest 5163.2 "Scare Sprinkle with Umi's Mechanical Yeti"
-  use 12928 quest 5163.2 @51.1,26.9 map 1446
-  accept 4507                         -- Alchemist Pestlezugg, inside
 
 step Aquementas
   when onquest 4005
@@ -243,26 +332,31 @@ step Aquementas
   use 11617 quest 4005.1 @70.4,49.9 map 1446
   collect 11522 quest 4005.1 @70.4,49.9 map 1446 -- Silver Totem of Aquementas
 
-step Pawn Captures Queen
-  when onquest 4507
+step The Bait for Lar'korwi
+  when onquest 4292
   zone Un'Goro Crater
-  tip Ride west from Tanaris down the ramp into Un'Goro Crater and south-west into the Slithering Scar to summon the Gorishi Hive Queen (56).
-  use 11833 quest 4507.1 @43.5,81.0 map 1449
-  collect 11835 quest 4507.1 @43.9,81.4 map 1449 -- Gorishi Queen Brain
+  tip Ride west from Tanaris down the ramp into Un'Goro Crater and north to Lar'korwi's lair (56) in the eastern jungle to draw him out and claim his head.
+  use 11568 @79.7,49.8 map 1449
+  use 11569 quest 4292.1 @79.7,49.8 map 1449
+  use 11570 quest 4292.1 @79.7,49.8 map 1449
+  collect 11510 quest 4292.1
 
 step The Mighty U'cha
   when onquest 4301
   zone Un'Goro Crater
-  tip Ride north-east to Ironstone Plateau's deepest cave for U'cha (55), then hand his pelt to Torwa Pathfinder by the ramp.
+  tip Ride north-west to Ironstone Plateau's deepest cave for U'cha (55), then hand his pelt to Torwa Pathfinder by the ramp.
   collect 11476 quest 4301.1          -- Below ground
   turnin 4301                         -- Torwa Pathfinder
 
-step Marshal's Refuge: Linken's Adventure and Quixxil
+step Torwa Pathfinder: Lar'korwi
+  when complete 4292
+  zone Un'Goro Crater
+  turnin 4292                         -- Torwa Pathfinder
+
+step Marshal's Refuge: Linken's Adventure
   when complete 4005
   zone Un'Goro Crater
-  tip Ride north to Marshal's Refuge: scare Quixxil with Umi's Mechanical Yeti, then hand in Aquementas to J.D. Collie in the cave behind Linken.
-  use 12928 quest 5163.3 @43.7,9.4 map 1449
-  kill 10977 quest 5163.3 "Scare Quixxil with Umi's Mechanical Yeti"
+  tip Ride north-west to Marshal's Refuge and hand in Aquementas to J.D. Collie in the cave behind Linken, then ride straight west into Silithus.
   turnin 4005                         -- J.D. Collie, below ground
   accept 3961
   turnin 3961                         -- Linken
@@ -273,26 +367,6 @@ step J.D. Collie: Linken's Adventure
   zone Un'Goro Crater
   accept 3961                         -- J.D. Collie, below ground
   turnin 3961                         -- Linken
-
-step Fly to Gadgetzan for Pestlezugg
-  when complete 4507
-  zone Un'Goro Crater
-  goto 45.3,6.0 "Marshal's Refuge flight master"
-  fly "Gadgetzan"
-  zone Tanaris
-
-step Alchemist Pestlezugg
-  when complete 4507
-  zone Tanaris
-  turnin 4507                         -- Alchemist Pestlezugg, inside
-  accept 4508                         -- Calm Before the Storm: for Gracina Spiritmight in Darnassus at the end of this guide
-
-step Fly to Marshal's Refuge from Gadgetzan
-  when turnedin 4507
-  zone Tanaris
-  goto 51.0,29.3 "Gadgetzan flight master"
-  fly "Marshal's Refuge"
-  zone Un'Goro Crater
 
 step Fly to Marshal's Refuge
   when zone "Winterspring"
@@ -390,11 +464,10 @@ step Cenarion Hold
 # ---------------------------------------------------------------- Southwind Village and the south
 
 step Southwind Village
-  when onquest 1125,5527
-  tip The tortured druids and sentinels haunt the ruined village east of the hold; Rabine's Reliquary of Purity sits in a dusty reliquary inside the ruins.
+  when onquest 1125
+  tip The tortured druids and sentinels haunt the ruined village east of the hold.
   kill 12178 quest 1125.1             -- Tortured Druid
   kill 12179 quest 1125.2             -- Tortured Sentinel
-  collect 22201 quest 5527.1          -- Reliquary of Purity
 
 step Layo Starstrike
   when complete 1125
@@ -459,38 +532,26 @@ step Cenarion Hold
   turnin 8304                         -- Commander Mar'alith
   turnin 8287                         -- Commander Mar'alith
 
-# ---------------------------------------------------------------- Everlook, Moonglade and Darnassus finish
-
-step Fly to Everlook
-  when complete 5163
-  zone Silithus
-  tip Fly north to Everlook to turn in Umi's Mechanical Yeti, then hop to Moonglade and Darnassus for your remaining deliveries to hit 60.
-  fly "Everlook"
-  zone Winterspring
-
-step Everlook: Are We There, Yeti?
-  when complete 5163
-  zone Winterspring
-  turnin 5163                         -- Umi Rumplesnicker
+# ---------------------------------------------------------------- Moonglade and Darnassus finish
 
 step Fly to Moonglade
-  when onquest 6844,5527
-  zone Winterspring
+  when onquest 6844
+  zone Silithus
+  tip Fly north from Cenarion Hold to Moonglade, then hop to Darnassus for your final deliveries to hit 60.
   fly "Moonglade"
   zone Moonglade
 
 step Nighthaven
-  when onquest 6844,5527
+  when onquest 6844
   zone Moonglade
   tip Umber stands near the south side of Nighthaven and Rabine Saturna stands in the village to the east.
-  turnin 5527                         -- Rabine Saturna
   turnin 6844                         -- Umber
   accept 6845
   turnin 6845                         -- Rabine Saturna
   turnin 1185 direct                  -- Umber
 
 step Fly to Rut'theran Village
-  when onquest 4508,4901,4986
+  when onquest 4901,4986
   zone Moonglade
   fly "Rut'theran Village"
   zone Teldrassil
@@ -502,19 +563,9 @@ step Erelas Ambersky
   accept 4902                         -- Wildkin of Elune: for Arch Druid Fandral Staghelm in Darnassus
 
 step Portal to Darnassus
-  when onquest 4508,4902,4986
+  when onquest 4902,4986
   zone Teldrassil
   goto 55.9,89.3 "Portal to Darnassus"
-
-step Gracina Spiritmight and Idriana
-  when onquest 4508,4441
-  zone Darnassus
-  tip Hand Pestlezugg's report to Gracina Spiritmight in the Temple of the Moon, dip Eridan's Vial in the moonwell beside Tyrande for Felbound Ancients, then collect Idriana's reward in the bank.
-  turnin 4508                         -- Gracina Spiritmight
-  accept 4510
-  use 11682 quest 4441.1 @39.2,85.6 map 1457 -- Eridan's Vial at the Temple of the Moon pool
-  collect 5646 quest 4441.1 @39.2,85.6 map 1457 -- Vial of Blessed Water
-  turnin 4510                         -- Idriana
 
 step Cenarion Enclave
   keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
@@ -537,23 +588,6 @@ step Mathrengyl Bearwalker
   when onquest 4986
   zone Darnassus
   turnin 4986                         -- Mathrengyl Bearwalker, upstairs
-
-step Fly to Astranaar for Eridan Bluewind
-  when complete 4441
-  zone Teldrassil
-  tip Take the portal back to Rut'theran Village and fly south to Astranaar to finish Eridan Bluewind's Felbound Ancients in southern Felwood.
-  goto 58.4,93.9 "Rut'theran Village flight master"
-  fly "Astranaar"
-  zone Ashenvale
-
-step Emerald Sanctuary: Purified!
-  when complete 4441
-  zone Felwood
-  tip Ride north out of Astranaar to Eridan Bluewind at the Emerald Sanctuary.
-  turnin 4441                         -- Eridan Bluewind, inside
-  accept 4442
-  turnin 4442                         -- Eridan Bluewind, inside
-  note Eridan's next task, {quest:4261}, escorts Arei to {npc:3848} at Forest Song: skip it.
 
 step Level 60
   zone Silithus

@@ -342,23 +342,12 @@ step Chromie
   tip North to Chromie in the ruined inn on the west side of Andorhal.
   turnin 5153                         -- Upstairs
   accept 5154
-  accept 4971
+  accept 4971                         -- Grain silos cleared on the return pass through Andorhal after Eastern Plaguelands at 55.3+
 
 step Andorhal
   tip The Annals of Darrowshire is one of the musty tomes in the town hall: enter from the south side to avoid the Fallen Hero (58-60, elite) patrolling outside the northern door.
   tip Careful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets, and Araj the Summoner (61, elite) stands in the middle of town: stay to the western side and let them pass.
   collect 12900 quest 5154.1 @43.4,69.9 map 1422 -- Annals of Darrowshire
-
-step Andorhal's grain silos
-  loop
-  tip Use the Temporal Displacer by each grain silo on the north side of town to draw out Temporal Parasites, one silo after another.
-  tip Careful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets.
-  goto 45.15,62.28 r 8
-  goto 46.38,62.33 r 8
-  goto 47.83,63.45 r 8
-  goto 48.45,62.81 r 8
-  use 12627 quest 4971.1              -- Temporal Displacer
-  kill 10717 quest 4971.1             -- Temporal Parasite
 
 step Araj the Summoner
   when group 211
@@ -368,19 +357,8 @@ step Araj the Summoner
   collect 17114 quest 211.1           -- Araj's Phylactery Shard
 
 step Chromie
-  turnin 4971                         -- Upstairs
-  accept 4972
-  turnin 5154
+  turnin 5154                         -- Upstairs
   accept 5210                         -- Brother Carlin, at Light's Hope Chapel: keep it
-
-step Sorrow Hill: kill these as you meet them
-  zone Western Plaguelands
-  tip Small lockboxes lie in the rubble all over Andorhal; each holds a watch.
-  tip Careful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth.
-  collect 12638 quest 4972.1
-
-step Chromie
-  turnin 4972                         -- Upstairs
 
 # ---------------------------------------------------------------- Eastern Plaguelands
 
@@ -555,6 +533,37 @@ step Andorhal: Skeletal Fragments
   zone Western Plaguelands
   tip Ride north past the southern edge of Andorhal on your way to Dalson's Tears and Northridge: every skeleton here drops Skeletal Fragments. Stay clear of the elites in the center of town.
   collect 14619 quest 5537.1          -- Skeletal Fragments
+
+step Andorhal's grain silos
+  when onquest 4971
+  loop
+  zone Western Plaguelands
+  tip Stand by each grain silo on the north side of town to draw out Temporal Parasites (55-57), one silo after another, now at 55.3+.
+  tip Careful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets.
+  goto 45.15,62.28 r 8
+  goto 46.38,62.33 r 8
+  goto 47.83,63.45 r 8
+  goto 48.45,62.81 r 8
+  use 12627 quest 4971.1              -- Temporal Displacer
+  kill 10717 quest 4971.1             -- Temporal Parasite
+
+step Chromie: Counting Out Time
+  when complete 4971
+  zone Western Plaguelands
+  turnin 4971                         -- Upstairs
+  accept 4972
+
+step Andorhal: Attuned Dampener watches
+  when onquest 4972
+  zone Western Plaguelands
+  tip Small lockboxes lie in the rubble all over Andorhal; each holds a watch.
+  tip Careful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth.
+  collect 12638 quest 4972.1
+
+step Chromie: Counting Out Time hand-in
+  when complete 4972
+  zone Western Plaguelands
+  turnin 4972                         -- Upstairs
 
 step Dalson's Tears
   zone Western Plaguelands
