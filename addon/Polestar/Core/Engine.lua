@@ -21971,7 +21971,7 @@ end
 -- mined-out line (`out`: the area the arrow is on found mined out, the next one). nil for another goal.
 function Engine.AreaChoices(stepIndex, goalIndex)
 	local goal = Own.areaGoalAt(stepIndex, goalIndex)
-	if not goal then return nil end
+	if not goal or Own.takenFrom(goal) then return nil end
 	if not player then refreshPlayer() end
 	local p = pickFor(goal)
 	local index = {}
