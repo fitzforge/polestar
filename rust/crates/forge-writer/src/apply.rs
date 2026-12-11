@@ -5418,7 +5418,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		let at = |i: usize| piece_lvl.get(i).copied().flatten();
 		let lv = if range.is_empty() { [cut[gi].checked_sub(1).and_then(at), None] } else { [range.clone().find_map(at), at(range.end - 1)] };
 		let lv = lv.into_iter().flatten();
-		wr.done.push((with_levels(header, route_levels(lv)).into_iter().chain(note).collect(), body));
+		wr.done.push((with_levels(header, route_levels(lv), cx.fac).into_iter().chain(note).collect(), body));
 		moved_total += moved;
 	}
 	// (Each quest task's first work point on the route, and the quest's first, for the area steps.)
@@ -10465,14 +10465,22 @@ fn route_levels(lv: impl IntoIterator<Item = f64>) -> Option<(u32, u32)> {
 }
 
 /// `header` (the seed's keys, with its notes) as written: its keys alone, `levels` saying `levels`
-/// (the seed's without them).
-fn with_levels(header: &[String], levels: Option<(u32, u32)>) -> Vec<String> {
+/// (the seed's without them). `levels` are the levels of the route's faction (`fac`). Where the
+/// seed gives that faction its own line (`levels <min>-<max> Alliance|Horde`), that line takes
+/// them; else the plain line does. The other faction's line stays the seed's.
+fn with_levels(header: &[String], levels: Option<(u32, u32)>, fac: char) -> Vec<String> {
+	let ours = if fac == 'H' { "horde" } else { "alliance" };
+	let is_levels = |l: &str| l.starts_with("levels ");
+	// A `levels` line's faction word, lowercased (None: a plain line). A `#` comment after the range is not read.
+	let side = |l: &str| l.split_whitespace().skip(1).take_while(|w| !w.starts_with('#')).last().filter(|w| w.chars().all(char::is_alphabetic)).map(str::to_lowercase);
+	let own_line = header.iter().any(|l| is_levels(l) && side(l).as_deref() == Some(ours));
 	header
 		.iter()
 		.filter(|l| !l.starts_with('#'))
 		.skip_while(|l| l.trim().is_empty())
-		.map(|l| match levels {
-			Some((lo, hi)) if l.starts_with("levels ") => format!("levels {lo}-{hi}"),
+		.map(|l| match (levels, side(l)) {
+			(Some((lo, hi)), Some(s)) if is_levels(l) && s == ours => format!("levels {lo}-{hi} {}", if fac == 'H' { "Horde" } else { "Alliance" }),
+			(Some((lo, hi)), None) if is_levels(l) && !own_line => format!("levels {lo}-{hi}"),
 			_ => l.clone(),
 		})
 		.collect()
@@ -10792,7 +10800,7 @@ mod tests {
 		// c19p NightElf: its own Darkshore part (11.6-13.8 on the route) said the shared Darkshore's
 		// `levels 16-21`, and the Orc's own Barrens stop (11.9-12.8) the shared Barrens' 11-17.
 		let head = v(&["guide forever/alliance/nightelf/02-darkshore", "title Darkshore", "levels 16-21", "zone Darkshore"]);
-		assert_eq!(with_levels(&head, route_levels([11.6, 12.4, 13.77]))[2], "levels 12-14");
+		assert_eq!(with_levels(&head, route_levels([11.6, 12.4, 13.77]), 'A')[2], "levels 12-14");
 		assert_eq!(route_levels([11.92, 12.84]), Some((12, 13)));
 		// (The shared Barrens from 12.0 to 15.7; a grind's target counts; a whole level stays.)
 		assert_eq!(route_levels([12.02, 15.69]), Some((12, 16)));
@@ -10802,10 +10810,30 @@ mod tests {
 		assert_eq!(route_levels([1.0, 12.04]), Some((1, 12)));
 		// (No level on the route: the seed's header stays.)
 		assert_eq!(route_levels([]), None);
-		assert_eq!(with_levels(&head, None), head);
+		assert_eq!(with_levels(&head, None, 'A'), head);
 		// (The seed's notes above its keys go too.)
 		let noted = [v(&["# Desolace: the consensus route's deviations.", "#", ""]), head.clone()].concat();
-		assert_eq!(with_levels(&noted, None), head);
+		assert_eq!(with_levels(&noted, None, 'A'), head);
+	}
+
+	#[test]
+	fn a_written_guide_both_factions_play_keeps_a_levels_line_per_faction() {
+		// (40-50/shendralas: `levels 45-45 Alliance` and `levels 46-47 Horde` were both written
+		// `levels 47-47` on a Horde route, a duplicate header key.)
+		let both = v(&["guide forever/40-50/shendralas", "title Shen'dralas", "levels 45-45 Alliance", "levels 46-47 Horde", "zone Shen'dralas"]);
+		let horde = with_levels(&both, route_levels([46.6, 47.2]), 'H');
+		assert_eq!(horde[2..4], ["levels 45-45 Alliance", "levels 47-47 Horde"]);
+		let alliance = with_levels(&both, route_levels([47.8, 49.1]), 'A');
+		assert_eq!(alliance[2..4], ["levels 48-49 Alliance", "levels 46-47 Horde"]);
+		// (No level on the route: both of the seed's lines stay.)
+		assert_eq!(with_levels(&both, None, 'H'), both);
+		// (One faction's own line and a plain one for the other: each route writes its own.)
+		let plain = v(&["guide g", "title G", "levels 30-32", "levels 34-35 horde", "zone Z"]);
+		assert_eq!(with_levels(&plain, route_levels([33.0, 36.0]), 'H')[2..4], ["levels 30-32", "levels 33-36 Horde"]);
+		assert_eq!(with_levels(&plain, route_levels([29.0, 31.0]), 'A')[2..4], ["levels 29-31", "levels 34-35 horde"]);
+		// (A comment after the range names no faction: a Horde guide's plain line stays plain.)
+		let noted = v(&["guide g", "title G", "faction Horde", "levels 45-46 # Horde", "zone Z"]);
+		assert_eq!(with_levels(&noted, route_levels([47.0, 48.0]), 'H')[3], "levels 47-48");
 	}
 
 	#[test]
