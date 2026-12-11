@@ -8,8 +8,8 @@ use crate::common::{play, release_or_skip, Play};
 use crate::questlog::empty;
 use serde_json::{json, Value};
 
-/// Lua: the run's first login. Walks Install (the usual on How you play, One button on Targeting) and emits what
-/// it saw, and the saved variables after logout.
+/// Lua: the run's first login. Walks Install (Full Polestar, Guided Routes, flips Alerts & Advice off on Helpers,
+/// Look, Start) and emits what it saw, and the saved variables after logout.
 const FIRST: &str = r#"
 local atLogin = Scene.since(Scene.atLogin)
 local s = Scene.snap()
@@ -30,21 +30,19 @@ local pages, picked, betaNote = {}, nil, nil
 if shown then
 	for _ = 1, 15 do
 		local key, at, count, title = Polestar.UI.Welcome.Page()
-		local pk = F.Picks and F.Picks[key]
-		local last = not pk and not F.Next:IsShown()
+		local last = not F.Next:IsShown()
 		-- The last page's beta note (0.4.2.1: the routes are out of beta).
 		local note = last and F.pages and F.pages.finish and F.pages.finish.Body.Beta
 		if note then betaNote = note.Chip:IsShown() or note.Head:IsShown() end
-		local click = pk and "Pick" or last and "Close" or "Next"
+		local click = last and "Close" or "Next"
 		local cost = Scene.work(function()
-			if pk then
-				pk.cards[key == "targeting" and 2 or 1]:Click()
-			else
-				(last and F.Close or F.Next):Click()
+			if key == "helpers" then
+				F.Tiles[2]:Click()
 			end
+			(last and F.Close or F.Next):Click()
 			stub.advance(0.3)
 		end)
-		if key == "targeting" then picked = Polestar.Get("qol.targetSimple") end
+		if key == "helpers" then picked = Polestar.Get("qol.oldRanks") == false end
 		pages[#pages + 1] = { key = tostring(key), at = at, count = count, title = tostring(title), click = click, ms = cost.ms, kb = cost.kb }
 		if not F:IsShown() then break end
 	end
@@ -81,7 +79,7 @@ fn a_new_character_gets_install_and_every_page_through_the_last_works_2592() {
 	let keys: Vec<&str> = pages.iter().filter_map(|p| p["key"].as_str()).collect();
 	let count = pages.first().and_then(|p| p["count"].as_u64()).unwrap_or(0) as usize;
 	assert!(count >= 5 && pages.len() == count, "clicked through {} of {count} pages ({keys:?}): {shown}", pages.len());
-	assert!(keys.contains(&"targeting"), "no Targeting page (#2592's): {keys:?}");
+	assert!(keys.contains(&"playstyle"), "no How you level page: {keys:?}");
 	assert!(keys.contains(&"helpers"), "no Helpers page: {keys:?}");
 	assert_eq!(pages.last().map(|p| p["click"].clone()), Some(Value::from("Close")), "the last page closes it: {shown}");
 	assert_eq!(out["open"], false, "Install is still open after its close: {shown}");
@@ -99,8 +97,8 @@ fn a_new_character_gets_install_and_every_page_through_the_last_works_2592() {
 		out["account"],
 		out["char"]
 	);
-	assert_eq!(out["picked"], true, "One button on Targeting writes qol.targetSimple: {shown}");
-	assert!(saved.contains("targetSimple=true"), "the targeting chosen in Install is not in the saved PolestarDB: {saved}");
+	assert_eq!(out["picked"], true, "Alerts & Advice on Helpers writes qol.oldRanks: {shown}");
+	assert!(saved.contains("oldRanks=false"), "the helper chosen in Install is not in the saved PolestarDB: {saved}");
 	for p in &pages {
 		let ms = p["ms"].as_f64().unwrap_or(f64::NAN);
 		// Each page is built the first time it shows.
@@ -112,10 +110,10 @@ fn a_new_character_gets_install_and_every_page_through_the_last_works_2592() {
 	// The next login, with what the first one saved: Install stays closed, the choice is kept.
 	let again = new_character(
 		vec![("Polestar".into(), saved)],
-		"stub.advance(10)\nemit({ open = PolestarWelcome ~= nil and PolestarWelcome:IsShown(), simple = Polestar.Get('qol.targetSimple'), lines = Scene.since(Scene.atLogin).lines })",
+		"stub.advance(10)\nemit({ open = PolestarWelcome ~= nil and PolestarWelcome:IsShown(), oldRanks = Polestar.Get('qol.oldRanks'), lines = Scene.since(Scene.atLogin).lines })",
 	);
 	assert_eq!(again["open"], false, "Install opened again at the next login: {again}");
-	assert_eq!(again["simple"], true, "the targeting chosen in Install was not kept: {again}");
+	assert_eq!(again["oldRanks"], false, "the helper choice in Install was not kept: {again}");
 	assert!(empty(&again["lines"]), "chat lines at the next login: {again}");
 }
 

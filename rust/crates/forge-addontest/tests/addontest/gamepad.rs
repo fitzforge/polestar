@@ -830,7 +830,7 @@ fn button_names_follow_the_gamepad_xbox_letters_playstation_shapes_when_it_says_
 #[test]
 fn the_welcome_turns_its_pages_with_lb_rb_its_pick_page_holds_the_focus_and_the_next_page_starts_on_continue() {
 	let out = run(r#"
-		UI.Welcome.Show("welcome")
+		UI.Welcome.Show("playstyle")
 		stub.advance(0.3)
 		local held = G.Focused(PolestarWelcome) == nil
 		local _, at = UI.Welcome.Page()
@@ -842,7 +842,7 @@ fn the_welcome_turns_its_pages_with_lb_rb_its_pick_page_holds_the_focus_and_the_
 		local _, at3 = UI.Welcome.Page()
 		emit({ held = held, at = at, at2 = at2, next = next, at3 = at3 })
 	"#);
-	assert_eq!(out[0], json!({ "held": true, "at": 1, "at2": 2, "next": true, "at3": 1 }));
+	assert_eq!(out[0], json!({ "held": true, "at": 2, "at2": 3, "next": true, "at3": 2 }));
 }
 
 #[test]
@@ -883,9 +883,9 @@ fn the_report_window_starts_on_copy_report_the_way_to_report_on_discord_once_the
 fn installs_pick_cards_the_first_press_lands_on_the_first_the_d_pad_moves_on_a_picks_one_and_the_page_turns() {
 	let out = run(r#"
 		Polestar.Free = { IsOn = function() return false end, Toggle = function() end } -- Lookup/Free.lua, not loaded here
-		UI.Welcome.Show("welcome")
+		UI.Welcome.Show("playstyle")
 		stub.advance(0.3)
-		local cards = PolestarWelcome.Picks.welcome.cards
+		local cards = PolestarWelcome.Picks.playstyle.cards
 		stub.press("PADDDOWN")
 		local first = G.Focused(PolestarWelcome) == cards[1]
 		for _ = 1, 4 do
@@ -895,28 +895,28 @@ fn installs_pick_cards_the_first_press_lands_on_the_first_the_d_pad_moves_on_a_p
 		local reached = G.Focused(PolestarWelcome) == cards[2]
 		stub.press("PAD1")
 		local picked = { Polestar.Get("behavior.autoAccept"), cards[2].psSelected or false }
-		stub.advance(0.5)
+		stub.press("PADRSHOULDER")
 		emit({ first = first, reached = reached, picked = picked, page = (UI.Welcome.Page()) })
 	"#);
-	assert_eq!(out[0], json!({ "first": true, "reached": true, "picked": [false, true], "page": "look" }), "A picks Free mode and the page turns after its beat");
+	assert_eq!(out[0], json!({ "first": true, "reached": true, "picked": [false, true], "page": "helpers" }), "A picks Free Mode and RB advances to Helpers");
 }
 
 #[test]
 fn installs_helper_tiles_the_d_pad_reaches_them_and_a_switches_one() {
 	let out = run(r#"
-		Polestar.RegisterDefaults("qol", { skipGossip = true, stepGossip = true, instantQuestText = true, autoRepair = true })
+		Polestar.RegisterDefaults("qol", { oldRanks = true, levelUpSpells = true, trainerPanel = true, ridingReminder = true })
 		UI.Welcome.Show("helpers")
 		stub.advance(0.3)
 		local tile
 		for _ = 1, 20 do
 			local w = G.Focused(PolestarWelcome)
-			if w and rawget(w, "Name") and w.Name:GetText() == "Repair" then tile = w break end
+			if w and rawget(w, "Name") and w.Name:GetText() == "Alerts & Advice" then tile = w break end
 			stub.press("PADDDOWN")
 		end
 		stub.press("PAD1")
-		emit({ reached = tile ~= nil, repair = Polestar.Get("qol.autoRepair"), lit = tile and tile.psOn })
+		emit({ reached = tile ~= nil, oldRanks = Polestar.Get("qol.oldRanks"), train = Polestar.Get("behavior.trainReminder"), lit = tile and tile.psOn })
 	"#);
-	assert_eq!(out[0], json!({ "reached": true, "repair": false, "lit": false }));
+	assert_eq!(out[0], json!({ "reached": true, "oldRanks": false, "train": "off", "lit": false }));
 }
 
 // Make room in your quest log with a log of thirty quests (UI/QuestRoom.lua): its rows scroll inside the window,

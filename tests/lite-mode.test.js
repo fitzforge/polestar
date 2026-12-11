@@ -155,57 +155,66 @@ test('Lite Mode strips Picker hub sections, GuideFrame header buttons and QuickS
 	assert.equal(out.qsRoute, true, 'Route lines toggle stays in QuickSettings');
 });
 
-test('first-launch Install offers Full vs Lite Mode and trims install pages live when Lite Mode is chosen', () => {
+test('first-launch Install offers Full Polestar vs Polestar Lite and trims Lite to Setup -> Pathing -> Look & layout -> Start', () => {
 	const [out] = run(`
 		local Wel = Polestar.UI.Welcome
 		Wel.Show("mode")
 		local keyFull, atFull, countFull = Wel.Page()
 		local picker = Wel.frame.ModePicker
-		-- Click Lite Mode card (second card)
+		local cardTitles = { picker.Cards[1].Title:GetText(), picker.Cards[2].Title:GetText() }
+		-- Click Polestar Lite card (second card): trims to 4 pages, Continue > moves to Pathing.
 		picker.Cards[2]:Click("LeftButton")
 		local modeAfterClick = Polestar.Mode()
 		local keyLite, atLite, countLite = Wel.Page()
-
-		-- Step to next page (questing -> adapted to Guides in Lite Mode)
 		Wel.frame.Next:Click()
-		local qKey, _, _, qTitle = Wel.Page()
-		local autoShown = Wel.frame.AutoQuest:IsShown()
-		local skipShown = Wel.frame.SkipGrey:IsShown()
-		local guideShown = Wel.frame.AutoGuide:IsShown()
-
-		-- Step forward again: should jump straight to route (skipping targeting and groups)
+		local routeKey, routeAt, routeCount, routeTitle = Wel.Page()
 		Wel.frame.Next:Click()
-		local afterGuidesKey = Wel.Page()
+		local lookKey, lookAt, lookCount, lookTitle = Wel.Page()
 
-		-- Switch back to Full Mode: targeting & groups return and page count grows
+		-- Step forward from Look & layout -> Start (finish)
+		Wel.frame.Next:Click()
+		local finishKey, finishAt, finishCount = Wel.Page()
+
+		-- Switch back to Full Polestar: full 6-step install returns
 		Wel.Show("mode")
 		picker.Cards[1]:Click("LeftButton")
 		local _, _, countRestored = Wel.Page()
+		Wel.frame.Next:Click()
+		local afterFullKey = Wel.Page()
 		Wel.Hide()
 
 		emit({
+			cardTitles = cardTitles,
 			keyFull = keyFull, atFull = atFull, countFull = countFull,
 			modeAfterClick = modeAfterClick,
 			keyLite = keyLite, atLite = atLite, countLite = countLite,
-			qKey = qKey, qTitle = qTitle,
-			autoShown = autoShown, skipShown = skipShown, guideShown = guideShown,
-			afterGuidesKey = afterGuidesKey,
-			countRestored = countRestored,
+			routeKey = routeKey, routeAt = routeAt, routeCount = routeCount, routeTitle = routeTitle,
+			lookKey = lookKey, lookAt = lookAt, lookCount = lookCount, lookTitle = lookTitle,
+			finishKey = finishKey, finishAt = finishAt, finishCount = finishCount,
+			countRestored = countRestored, afterFullKey = afterFullKey,
 		})
 	`);
-	assert.equal(out.keyFull, 'mode');
-	assert.equal(out.atFull, 2);
+	assert.deepEqual(out.cardTitles, ['Full Polestar', 'Polestar Lite']);
+	assert.equal(out.keyFull, 'welcome');
+	assert.equal(out.atFull, 1);
+	assert.equal(out.countFull, 6);
 	assert.equal(out.modeAfterClick, 'lite');
-	assert.equal(out.keyLite, 'mode');
-	assert.equal(out.atLite, 2);
-	assert.ok(out.countLite < out.countFull, `Lite Mode trims install steps (${out.countLite} < ${out.countFull})`);
-	assert.equal(out.qKey, 'questing');
-	assert.equal(out.qTitle, 'Guides');
-	assert.equal(out.autoShown, false, 'Auto-accept hidden on Guides page in Lite Mode');
-	assert.equal(out.skipShown, true, 'Skip grey quests kept in Lite Mode');
-	assert.equal(out.guideShown, true, 'Auto-load guide kept in Lite Mode');
-	assert.equal(out.afterGuidesKey, 'route', 'Targeting and Groups pages skipped in Lite Mode');
-	assert.equal(out.countRestored, out.countFull, 'Switching back to Full Mode restores full install steps');
+	assert.equal(out.keyLite, 'welcome');
+	assert.equal(out.atLite, 1);
+	assert.equal(out.countLite, 4, 'Polestar Lite trims Install to 4 pages (Setup -> Pathing -> Look & layout -> Start)');
+	assert.equal(out.routeKey, 'route', 'Polestar Lite goes straight to Pathing');
+	assert.equal(out.routeAt, 2);
+	assert.equal(out.routeCount, 4);
+	assert.equal(out.routeTitle, 'Pathing');
+	assert.equal(out.lookKey, 'look');
+	assert.equal(out.lookAt, 3);
+	assert.equal(out.lookCount, 4);
+	assert.equal(out.lookTitle, 'Look & layout');
+	assert.equal(out.finishKey, 'finish');
+	assert.equal(out.finishAt, 4);
+	assert.equal(out.finishCount, 4);
+	assert.equal(out.countRestored, out.countFull, 'Switching back to Full Polestar restores all 6 steps');
+	assert.equal(out.afterFullKey, 'playstyle', 'Full Polestar advances to How you level');
 });
 
 test('Settings exposes Mode on Setup > General, trims non-Lite pages/sections in Lite Mode, and restores them in Full Mode', () => {
@@ -289,7 +298,7 @@ test('Settings exposes Mode on Setup > General, trims non-Lite pages/sections in
 			})`,
 	}).emitted;
 	assert.equal(out.modePage, 'language', 'options mode alias opens Setup > General');
-	assert.equal(out.hasModeCards, true, 'Mode comparison cards rendered on Setup > General');
+	assert.equal(out.hasModeCards, true, 'Mode choice cards rendered on Setup > General');
 	assert.equal(out.fullHasQol, true);
 	for (const hidden of ['questing', 'discovery', 'qualityoflife', 'groupfinder', 'groundtrail', 'alerts', 'trackers', 'buttons']) {
 		assert.equal(out.litePages[hidden], undefined, `${hidden} page hidden in Lite Mode`);

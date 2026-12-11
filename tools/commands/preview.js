@@ -2164,12 +2164,13 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 	},
 	{
 		file: 'welcome.svg',
-		title: 'Install, once per new character after login: How you play, Targeting, Helpers and Your look (on the account\'s first), then You\'re all set with the first guide',
+		title: 'Install, once per new character after login: Setup (Full Polestar vs Polestar Lite), How you level, Helpers & targeting, Pathing and Look & layout, then You\'re all set with the first guide',
 		panels: [
-			{ roots: ['PolestarWelcome'], script: 'Polestar.UI.Welcome.Show("welcome")' },
-			{ roots: ['PolestarWelcome'], files: WELCOME_FILES, script: 'Polestar.UI.Welcome.Show("targeting")' },
-			{ roots: ['PolestarWelcome'], files: WELCOME_FILES, script: 'Polestar.UI.Welcome.Show("helpers")' },
-			{ roots: ['PolestarWelcome'], script: 'Polestar.UI.Welcome.Show("look")' },
+			{ roots: ['PolestarWelcome'], get script() { return `${clientArtLua()}Polestar.UI.Welcome.Show("welcome")`; } },
+			{ roots: ['PolestarWelcome'], script: 'Polestar.UI.Welcome.Show("playstyle")' },
+			{ roots: ['PolestarWelcome'], files: MODULE_FILES, script: 'Polestar.UI.Welcome.Show("helpers")' },
+			{ roots: ['PolestarWelcome'], files: WELCOME_ROUTE_FILES, get script() { return `${clientArtLua()}Polestar.UI.Welcome.Show("route")`; } },
+			{ roots: ['PolestarWelcome'], addons: SKINS_ADDON, script: `${ATLAS_LAYOUT}; Polestar.UI.Welcome.Show("look")` },
 			{ roots: ['PolestarWelcome'], get script() { return `${clientArtLua()}Polestar.UI.Welcome.Show("finish")`; } },
 		],
 	},
