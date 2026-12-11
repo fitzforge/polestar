@@ -109,6 +109,7 @@
 	"groupFinder.openNear",
 	"groupFinder.partyBox",
 	"groupFinder.partyBoxStyle",
+	"groupFinder.sameZoneOnly",
 	"groupFinder.shareCoords",
 	"guideWindow.allStepsButton",
 	"guideWindow.animSpeed",

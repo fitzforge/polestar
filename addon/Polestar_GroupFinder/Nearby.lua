@@ -39,7 +39,8 @@ end
 -- One look: opens the panel when it should; returns true when it did.
 function Nearby.Check()
 	if not (ns.Get("enabled") and ns.Get("openNear")) then return false end
-	if (InCombatLockdown and InCombatLockdown()) or (IsInInstance and IsInInstance()) then return false end
+	if ns.P.Hidden and ns.P.Hidden() then return false end
+	if (InCombatLockdown and InCombatLockdown()) or (IsInInstance and IsInInstance()) or (ns.OnTaxi and ns.OnTaxi()) then return false end
 	if ns.UI.IsShown() or (ns.QuestUI and ns.QuestUI.IsShown()) then return false end
 	local quests, key = stepQuests()
 	if #quests == 0 or opened[key] then return false end

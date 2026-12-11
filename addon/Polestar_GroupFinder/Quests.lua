@@ -7,8 +7,9 @@
 --   k  mobs to kill (a "monster" objective)
 --   l  items to loot (an "item" objective; the client does not say whether
 --      they drop from mobs or lie on the ground, so all item objectives count)
--- The quests of Polestar's live step come first (ns.PolestarStepQuests,
--- Polestar.lua) when Polestar runs; then the rest of the log.
+-- Only the open quests of Polestar's live step (ns.PolestarStepQuests,
+-- Step.lua) are searched automatically; idle quests sitting elsewhere in the
+-- quest log are never pulled in.
 
 local _, ns = ...
 
@@ -16,7 +17,6 @@ local Quests = {}
 ns.Quests = Quests
 
 local MAX_SENT = 12 -- quests in one search (keeps the message under 255 bytes)
-local KIND_ORDER = { g = 1, n = 2, k = 3, l = 4 }
 local GROUP_TAGS = { "(Elite)", "(Élite)", "(Group)", "(Groupe)", "[Elite]", "[Élite]" }
 
 -- Reads the log through whichever API this client has.
@@ -176,30 +176,29 @@ function Quests.Title(id)
 	return "#" .. tostring(id)
 end
 
--- The quests to search for: { { id, kind, step = bool } }, Polestar's live
--- step first, then group, named, kill, loot; at most MAX_SENT.
+-- True when `id` is an open quest on Polestar's current live step.
+function Quests.OnStep(id)
+	if not Quests.Pending(id) then return false end
+	local step = ns.PolestarStepQuests and ns.PolestarStepQuests() or {}
+	for _, sid in ipairs(step) do
+		if sid == id then return true end
+	end
+	return false
+end
+
+-- The quests to search for: { { id, kind, step = true } } from Polestar's live
+-- step only, at most MAX_SENT. Never pulls idle quests from the rest of the log.
 function Quests.Relevant()
 	local log = Quests.Log()
 	local list, seen = {}, {}
 	local step = ns.PolestarStepQuests and ns.PolestarStepQuests() or {}
 	for _, id in ipairs(step) do
 		local q = log[id]
-		local kind = q and kindOf(q)
-		if q and not seen[id] and (kind or not q.complete) then
-			list[#list + 1] = { id = id, kind = kind or "k", step = true }
+		if q and not seen[id] and Quests.Pending(id) then
+			list[#list + 1] = { id = id, kind = kindOf(q) or "k", step = true }
 			seen[id] = true
 		end
 	end
-	local rest = {}
-	for id, q in pairs(log) do
-		local kind = not seen[id] and kindOf(q)
-		if kind then rest[#rest + 1] = { id = id, kind = kind } end
-	end
-	table.sort(rest, function(a, b)
-		if KIND_ORDER[a.kind] ~= KIND_ORDER[b.kind] then return KIND_ORDER[a.kind] < KIND_ORDER[b.kind] end
-		return a.id < b.id
-	end)
-	for _, e in ipairs(rest) do list[#list + 1] = e end
 	while #list > MAX_SENT do table.remove(list) end
 	return list
 end
