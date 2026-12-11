@@ -108,6 +108,7 @@ ns.RegisterDefaults("qol", defaults)
 local paths = {}
 -- Setting "qol.<key>" as a boolean.
 function QoL.On(key)
+	if ns.LiteMode and ns.LiteMode() then return false end
 	local p = paths[key]
 	if not p then
 		p = "qol." .. key
@@ -172,7 +173,7 @@ ns.OnInit(function()
 end)
 
 ns.On("SETTING_CHANGED", function(path)
-	if not initialized or not (path == "" or path == "qol" or path:sub(1, 4) == "qol.") then return end
+	if not initialized or not (path == "" or path == "qol" or path == "ui" or path == "ui.mode" or path:sub(1, 4) == "qol.") then return end
 	for i = 1, #watches do sync(watches[i]) end
 end)
 

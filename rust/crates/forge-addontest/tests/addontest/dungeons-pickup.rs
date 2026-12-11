@@ -3894,7 +3894,8 @@ fn an_ender_who_stands_only_inside_a_dungeon_is_its_entrance_2582() {
 
 // Secret (#3774): the hand-in guide's stop for Daewyn Songblade was the Excavation Site's entrance, and only the
 // step's tip, folded away with the tips, said he is inside: the player read it as a point in the open world. Each
-// hand-in line to an ender inside a dungeon says so itself.
+// hand-in line to an ender inside a dungeon says so itself (on single-quest carried/<id> guides and on carried/log
+// while inside that dungeon; outside, carried/log omits the routed stop and notes it instead, #5670).
 #[test]
 fn a_hand_in_line_to_an_ender_inside_a_dungeon_says_he_is_inside_3774() {
 	let (mut codex, inputs) = fixture_parts();
@@ -3908,17 +3909,44 @@ fn a_hand_in_line_to_an_ender_inside_a_dungeon_says_he_is_inside_3774() {
 		&pack,
 		r#"
 		Polestar.Codex.Load(); stub.advance(1)
-		-- The quest is finished and no open route hands it in (RoutePlan.Carried's list, settled).
-		Polestar.RoutePlan.Carried = function() return { { quest = 9101, title = "Handed In Inside" } } end
-		local def, why = Polestar.Lookup.BuildGuide("carried", "log")
-		local notes = {}
-		for _, s in ipairs(def and def.steps or {}) do
-			for _, g in ipairs(s.goals) do if g.quest == 9101 then notes[#notes + 1] = g.note or false end end
+		local function goalNotes(def)
+			local notes = {}
+			for _, s in ipairs(def and def.steps or {}) do
+				for _, g in ipairs(s.goals) do if g.quest == 9101 then notes[#notes + 1] = g.note or false end end
+			end
+			return notes
 		end
-		emit({ why = why or false, notes = notes })"#,
+		local function noteTexts(def)
+			local texts = {}
+			for _, s in ipairs(def and def.steps or {}) do
+				for _, g in ipairs(s.goals) do if g.t == "note" then texts[#texts + 1] = g.text or false end end
+			end
+			return texts
+		end
+		-- Single-quest hand-in guide (carried/9101) outside the dungeon keeps the turn-in goal's inside note.
+		local single, whySingle = Polestar.Lookup.BuildGuide("carried", 9101)
+		-- Multi-quest carried/log outside the dungeon omits the routed stop and notes that it is inside (#5670).
+		local logOut, whyLogOut = Polestar.Lookup.BuildGuide("carried", "log")
+		-- Inside Shadowfang Keep, carried/log includes the turn-in goal with its inside note (#3774).
+		local sfk = Polestar.Dungeons.Get("shadowfang-keep")
+		Polestar.Compat.IsInInstance = function() return true, "party" end
+		Polestar.Compat.GetInstanceMapID = function() return sfk and sfk.map or 33 end
+		local logIn, whyLogIn = Polestar.Lookup.BuildGuide("carried", "log")
+		emit({
+			whySingle = whySingle or false,
+			singleNotes = goalNotes(single),
+			whyLogOut = whyLogOut or false,
+			logOutGoals = goalNotes(logOut),
+			logOutTexts = noteTexts(logOut),
+			whyLogIn = whyLogIn or false,
+			logInNotes = goalNotes(logIn),
+		})"#,
 		Opts { whole: true, ready: vec![9101], ..Default::default() },
 	);
-	assert_eq!(out[0]["notes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
+	assert_eq!(out[0]["singleNotes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
+	assert_eq!(out[0]["logOutGoals"], json!({}), "outside the dungeon, carried/log does not emit a routed turn-in: {}", out[0]);
+	assert!(out[0]["logOutTexts"][0].as_str().is_some_and(|t| t.contains("Inside Ender: inside Shadowfang Keep.")), "outside the dungeon, carried/log notes who is inside: {}", out[0]);
+	assert_eq!(out[0]["logInNotes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
 }
 
 // #2338 (Stompsville, 0.3.7.2): the Mallet of Zul'Farrak calls Gahz'rilla, and nothing in the pick-up guide said

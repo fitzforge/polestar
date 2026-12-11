@@ -75,9 +75,7 @@ end
 local function paintLit(r, on)
 	r.Lit:SetShown(on)
 	r.Bar:SetShown(on)
-	-- Use "listLit" so game skins with unboxed guide rows (Forever) still draw
-	-- their menu/list selection highlight on the search dropdown.
-	if Theme.KitRowLit(r, on, "listLit", 4) then
+	if Theme.KitRowLit(r, on, nil, 4) then
 		r.Lit:Hide()
 		r.Bar:Hide()
 	end

@@ -183,8 +183,8 @@ test('every rule matches its examples and passes the plain uses it lists', () =>
 		assert.ok(SCOPES.includes(r.scope), `${r.id}: scope ${r.scope}`);
 		assert.ok(r.match.length, `${r.id} has an example`);
 		const set = { hashed: [], rules: [r] };
-		for (const s of r.match) assert.equal(hits(s, set).length, 1, `${r.id} misses its example ${r.match.indexOf(s) + 1}`);
-		for (const s of r.pass) assert.deepEqual(hits(s, set), [], `${r.id} matches its plain use ${r.pass.indexOf(s) + 1}`);
+		for (const s of r.match) assert.equal(hits(s, set, SCOPES).length, 1, `${r.id} misses its example ${r.match.indexOf(s) + 1}`);
+		for (const s of r.pass) assert.deepEqual(hits(s, set, SCOPES), [], `${r.id} matches its plain use ${r.pass.indexOf(s) + 1}`);
 	}
 });
 

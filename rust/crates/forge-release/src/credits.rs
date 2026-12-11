@@ -13,7 +13,7 @@ use unicode_normalization::UnicodeNormalization;
 
 pub const SOURCE: &str = "data/credits.json";
 pub const OUT: &str = "addon/Polestar/Core/Credits.lua";
-pub const REPO: &str = "fitzforge/polestar";
+pub const REPO: &str = "Polestar-Guides/polestar";
 /// How many bug reporters the page lists, so the three columns stay a readable length.
 pub const REPORTERS_SHOWN: usize = 40;
 
@@ -62,19 +62,21 @@ pub fn read_source(file: &Path) -> Result<Source, String> {
 	Ok(Source { supporters, exclude: strings("exclude")?, names, ideas })
 }
 
-/// One merged pull request (or one the release carries): its number, its author's login and when it
-/// merged (ISO time).
-#[derive(Clone, Debug)]
+/// One merged pull request (or one the release carries): its number, its author's login, when it
+/// merged (ISO time), and (when fetched from GitHub) its head and merge commit ids (lower case).
+#[derive(Clone, Debug, Default)]
 pub struct Merged {
 	pub number: Option<u64>,
 	pub login: Option<String>,
 	pub merged_at: Option<String>,
+	pub head: Option<String>,
+	pub merge_commit: Option<String>,
 }
 
 /// Every merged pull request of `repo`, through the GitHub CLI (`gh`, logged in).
 pub fn fetch_merged(repo: &str) -> Result<Vec<Merged>, String> {
 	let out = std::process::Command::new("gh")
-		.args(["pr", "list", "--repo", repo, "--state", "merged", "--limit", "5000", "--json", "number,author,mergedAt"])
+		.args(["pr", "list", "--repo", repo, "--state", "merged", "--limit", "5000", "--json", "number,author,mergedAt,headRefOid,mergeCommit"])
 		.output()
 		.map_err(|e| format!("gh (the GitHub CLI) could not run: {e}"))?;
 	if !out.status.success() {
@@ -83,7 +85,7 @@ pub fn fetch_merged(repo: &str) -> Result<Vec<Merged>, String> {
 	parse_merged(&String::from_utf8_lossy(&out.stdout))
 }
 
-/// `gh pr list --json number,author,mergedAt` output.
+/// `gh pr list --json number,author,mergedAt,headRefOid,mergeCommit` output.
 pub fn parse_merged(json: &str) -> Result<Vec<Merged>, String> {
 	let doc: Value = serde_json::from_str(json).map_err(|e| format!("gh pr list: {e}"))?;
 	let list = doc.as_array().ok_or("gh pr list: not a list")?;
@@ -93,6 +95,8 @@ pub fn parse_merged(json: &str) -> Result<Vec<Merged>, String> {
 			number: pr.get("number").and_then(Value::as_u64),
 			login: pr.pointer("/author/login").and_then(Value::as_str).map(str::to_string),
 			merged_at: pr.get("mergedAt").and_then(Value::as_str).map(str::to_string),
+			head: pr.get("headRefOid").and_then(Value::as_str).map(str::to_lowercase),
+			merge_commit: pr.pointer("/mergeCommit/oid").and_then(Value::as_str).map(str::to_lowercase),
 		})
 		.collect())
 }
@@ -169,7 +173,7 @@ pub fn folded(closed: &[Closed], on_ref: &[(String, String)]) -> Vec<Merged> {
 				!head.is_empty() && on_ref.iter().any(|(e, s)| e == email && s.starts_with(head))
 			})
 		})
-		.map(|pr| Merged { number: Some(pr.number), login: pr.login.clone(), merged_at: pr.closed_at.clone() })
+		.map(|pr| Merged { number: Some(pr.number), login: pr.login.clone(), merged_at: pr.closed_at.clone(), ..Default::default() })
 		.collect()
 }
 
@@ -229,7 +233,7 @@ pub fn ref_ids(root: &Path, rev: &str) -> Result<Vec<(String, String)>, String> 
 /// on after the merge doesn't. Each counts as one pull request, at its head commit's date.
 pub fn folded_open(open: &[Open], on_ref: &[(String, String)]) -> Vec<Merged> {
 	let at: std::collections::HashMap<&str, &str> = on_ref.iter().map(|(id, at)| (id.as_str(), at.as_str())).collect();
-	open.iter().filter_map(|pr| at.get(pr.head.as_str()).map(|t| Merged { number: Some(pr.number), login: pr.login.clone(), merged_at: Some(t.to_string()) })).collect()
+	open.iter().filter_map(|pr| at.get(pr.head.as_str()).map(|t| Merged { number: Some(pr.number), login: pr.login.clone(), merged_at: Some(t.to_string()), ..Default::default() })).collect()
 }
 
 /// The issues the release closes before GitHub does: those an open pull request folded into the ref
@@ -483,7 +487,7 @@ mod tests {
 	use super::*;
 
 	fn pr(login: &str, at: &str) -> Merged {
-		Merged { number: None, login: Some(login.into()), merged_at: Some(at.into()) }
+		Merged { number: None, login: Some(login.into()), merged_at: Some(at.into()), ..Default::default() }
 	}
 
 	#[test]

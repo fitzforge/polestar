@@ -72,16 +72,23 @@ to.
 ## After merging contributor PRs
 
 Contributors edit source files and run only the tests for what they changed.
-They do not compile `Guides.lua`, regenerate the UI previews, sync locale
-files or rebuild the textures. After merging a PR that touches any of those
-sources, run:
+For guide changes, contributors with reference data (`data/forever`) run
+`forge i18n guides sync` and `forge guide compile` and commit the output in
+the same pull request; if a contributor lacks reference data, they say so in
+the PR and a maintainer pushes the compile before merging (or runs `regen`
+after merge). Contributors do not commit UI previews (`docs/preview/*.svg`),
+interface locale files (`addon/Polestar_<locale>/Interface.lua`) or rebuilt
+textures (`addon/Polestar/Media/*.tga`) unless changing their generator. After
+merging a PR that touches any of those sources — or a guide PR that lacked
+reference data — run:
 
 ```sh
 node tools/polestar.js regen
 ```
 
 This runs `compile + i18n sync + preview + media` in order. Pass
-`--no-<step>` to skip one you know is unaffected. `compile` needs the
+`--no-<step>` to skip one you know is unaffected (for example `--no-compile`
+when the merged PR already compiled its guides). `compile` needs the
 reference data (`data/forever`); the other three do not.
 
 Run `regen` once per merge or batch, then push the regenerated files on
@@ -365,6 +372,15 @@ version throughout.
    (spawn jumps, moved points and hand-ins, roles gained or lost) is
    explained or fixed before the release goes on. A fix is a correction
    record or a data-build rule, never an entry that silences the gate.
+   The review is kept with the table: the sha256 of the `data-diff.json` it
+   read. A rebuild whose table is byte for byte the reviewed one needs no
+   second review; new rows, or a source bump, do.
+
+   Once the data is built on the frozen tree, a fact found wrong is a
+   correction record and one rebuild, run with `--accept` from the start
+   (`forge data build --accept ...` with the same options): the correction is
+   why the statistics move, so a build stopped by them and run again proves
+   nothing. The data diff and its review still read the rebuild.
 
 3. Run the whole suite with the data built (nothing skips for missing data
    now):
@@ -399,7 +415,7 @@ version throughout.
 
    Then the reported-problems gate: every player-reported problem that was
    fixed stays fixed. It runs the tests `tests/reported-gate.json` names for
-   each confirmed report, the whole of `tests/guides-reported.test.js`, the
+   each confirmed report, the whole of `tests/guides-reported-*.test.js`, the
    judge's player-report seeds on the shipped guides and the danger gate
    (`tools/danger-gate.js`) on the candidate's calibrated level model, and
    names the reports whose tests fail:
@@ -588,11 +604,13 @@ version throughout.
    line break of a release's notes:
 
    ```sh
-   forge release notes 0.2.0
+   forge release notes 0.2.0 --discord-limit 3900
    ```
 
    It writes `notes-0.2.0.md` (GitHub), `notes-curseforge-0.2.0.md` and
-   `notes-discord-0.2.0.txt`. Each starts with a `[[REPLACE ...]]` line:
+   `notes-discord-0.2.0.txt` (posts of at most 3,900 characters, filled in
+   order; without `--discord-limit` they stop at 2,000, Discord's limit
+   without Nitro). Each starts with a `[[REPLACE ...]]` line:
    write the opening paragraph there, saying what changes for players. The
    drafts carry every player and author entry word for word; cut them
    down to what changed for players first (guides, routes, features,
@@ -667,6 +685,12 @@ version throughout.
     (`polestar flow-diff --base-data`): on newer data they may name quests
     the data has dropped since, and the release's side would not compile.
     Without the folder the run says the flow check did not run.
+
+    Then point the runner's data (`$POLESTAR_DATA`: `forever/`, and the
+    shipped zip's `Polestar_Codex` and `Polestar_QuestDB`) at the release's,
+    and set `.github/runner-data.json` to the release and its data's
+    `builtAt` (`data/forever/meta.json`) in a pull request: the post-merge
+    gates refuse any other data (CI.md, "After a merge").
 
 
 ## Patch releases

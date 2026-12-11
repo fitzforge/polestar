@@ -181,6 +181,7 @@ end
 
 -- The game the guide menu opens: the choice, else the first there.
 function Arcade.MenuGame()
+	if ns.LiteMode and ns.LiteMode() then return nil end
 	return Arcade.Choice() or Arcade.Games()[1]
 end
 
@@ -499,7 +500,7 @@ local trip -- this flight: { asked, warned, closedByUs, game }
 local driver, acc
 
 local function wanted()
-	return ns.Get("arcade.game") ~= "none"
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("arcade.game") ~= "none"
 end
 
 -- May a game be offered now, with `left` seconds of flight to go?

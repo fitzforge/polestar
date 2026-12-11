@@ -73,10 +73,10 @@ function mapSpawns(ctx, map) {
 			const level = hi - lo > SCALING ? lo : hi;
 			for (const [x, y] of allPoints(s)) out.push({ id: n.id, pt: ctx.project.point(map, x, y, s.f), level, faction: n.faction || null, elite: !n.faction && ELITE.has(n.rank) });
 		}
-		for (const s of out) {
-			if (s.faction !== 'A' && s.faction !== 'H') continue;
+		const sided = out.filter((s) => s.faction === 'A' || s.faction === 'H');
+		for (const s of sided) {
 			const mates = new Set();
-			for (const o of out) if (o.id !== s.id && o.faction === s.faction && dist(o.pt, s.pt) < ENEMY_YARDS && mates.add(o.id).size >= TOWN_MATES) break;
+			for (const o of sided) if (o.id !== s.id && o.faction === s.faction && dist(o.pt, s.pt) < ENEMY_YARDS && mates.add(o.id).size >= TOWN_MATES) break;
 			s.town = mates.size >= TOWN_MATES;
 		}
 		byMap.set(map, out);
@@ -84,39 +84,101 @@ function mapSpawns(ctx, map) {
 	return byMap.get(map);
 }
 
-// The spawns of `map` by ENEMY_YARDS grid cell (every spawn within ENEMY_YARDS of a point lies in its
-// cell or the eight around it).
+// Pack integer cell coordinates into one safe integer key (avoids per-lookup string allocation).
+const CELL_BIAS = 32768;
+const CELL_STRIDE = 65536;
+const cellKey = (c, gx, gy) => ((c * CELL_STRIDE + (gx + CELL_BIAS)) * CELL_STRIDE) + (gy + CELL_BIAS);
+const ENEMY_CUTOFF_SQ = (ENEMY_YARDS + 1) * (ENEMY_YARDS + 1);
+const FAR_CUTOFF_SQ = (FAR_YARDS + 1) * (FAR_YARDS + 1);
+const MOB_SAFE_SQ = (MOB_YARDS - 1) * (MOB_YARDS - 1);
+
+// The spawns of `map` split into two spatial indexes: hostile mobs on a FAR_YARDS grid (only mobs
+// within FAR_YARDS affect levelAt) and enemy town NPCs on an ENEMY_YARDS grid per faction.
 const gridCache = new WeakMap();
 function spawnGrid(ctx, map) {
 	let byMap = gridCache.get(ctx.data);
 	if (!byMap) gridCache.set(ctx.data, (byMap = new Map()));
 	if (!byMap.has(map)) {
-		const grid = new Map();
+		const mobs = new Map();
+		const townsA = new Map();
+		const townsH = new Map();
+		const put = (grid, c, gx, gy, s) => {
+			const k = cellKey(c, gx, gy);
+			let list = grid.get(k);
+			if (!list) grid.set(k, (list = []));
+			list.push(s);
+		};
 		for (const s of mapSpawns(ctx, map)) {
-			const k = `${s.pt.c}|${Math.floor(s.pt.wx / ENEMY_YARDS)}|${Math.floor(s.pt.wy / ENEMY_YARDS)}`;
-			if (!grid.has(k)) grid.set(k, []);
-			grid.get(k).push(s);
+			const pt = s.pt;
+			if (s.faction) {
+				if (s.town && (s.faction === 'A' || s.faction === 'H')) {
+					put(s.faction === 'A' ? townsA : townsH, pt.c, Math.floor(pt.wx / ENEMY_YARDS), Math.floor(pt.wy / ENEMY_YARDS), pt);
+				}
+			} else {
+				put(mobs, pt.c, Math.floor(pt.wx / FAR_YARDS), Math.floor(pt.wy / FAR_YARDS), s);
+			}
 		}
-		byMap.set(map, grid);
+		byMap.set(map, { mobs, townsA, townsH });
 	}
 	return byMap.get(map);
 }
 
-// The level a place asks (pointLevels) from the map's spawn grid (the safety rule above), or null.
-function levelAt(grid, pt, other) {
+// The level a place asks (pointLevels) from the map's spawn grids (the safety rule above), or null.
+function levelAt(grids, pt, other) {
+	const c = pt.c;
+	const px = pt.wx;
+	const py = pt.wy;
+	if (other) {
+		const towns = other === 'A' ? grids.townsA : grids.townsH;
+		if (towns.size) {
+			const tx = Math.floor(px / ENEMY_YARDS);
+			const ty = Math.floor(py / ENEMY_YARDS);
+			for (let dx = -1; dx <= 1; dx++) {
+				for (let dy = -1; dy <= 1; dy++) {
+					const list = towns.get(cellKey(c, tx + dx, ty + dy));
+					if (!list) continue;
+					for (let i = 0; i < list.length; i++) {
+						const t = list[i];
+						const ux = t.wx - px;
+						const uy = t.wy - py;
+						if (ux * ux + uy * uy < ENEMY_CUTOFF_SQ && Math.hypot(ux, uy) < ENEMY_YARDS) return null;
+					}
+				}
+			}
+		}
+	}
 	let top = 1;
-	const gx = Math.floor(pt.wx / ENEMY_YARDS);
-	const gy = Math.floor(pt.wy / ENEMY_YARDS);
-	for (let dx = -1; dx <= 1; dx++) {
-		for (let dy = -1; dy <= 1; dy++) {
-			for (const s of grid.get(`${pt.c}|${gx + dx}|${gy + dy}`) || []) {
-				const d = dist(s.pt, pt);
-				if (other && s.faction === other && s.town && d < ENEMY_YARDS) return null;
-				if (s.faction || d >= FAR_YARDS) continue;
-				if (d < MOB_YARDS) {
-					if (s.elite) return null;
-					top = Math.max(top, s.level - ABOVE);
-				} else top = Math.max(top, Math.ceil(s.level + AGGRO_YARDS - d));
+	const mobs = grids.mobs;
+	if (mobs.size) {
+		const mx = Math.floor(px / FAR_YARDS);
+		const my = Math.floor(py / FAR_YARDS);
+		for (let dx = -1; dx <= 1; dx++) {
+			for (let dy = -1; dy <= 1; dy++) {
+				const list = mobs.get(cellKey(c, mx + dx, my + dy));
+				if (!list) continue;
+				for (let i = 0; i < list.length; i++) {
+					const s = list[i];
+					const ux = s.pt.wx - px;
+					const uy = s.pt.wy - py;
+					const d2 = ux * ux + uy * uy;
+					if (d2 >= FAR_CUTOFF_SQ) continue;
+					if (d2 < MOB_SAFE_SQ) {
+						if (s.elite) return null;
+						const req = s.level - ABOVE;
+						if (req > top) top = req;
+						continue;
+					}
+					const d = Math.hypot(ux, uy);
+					if (d >= FAR_YARDS) continue;
+					if (d < MOB_YARDS) {
+						if (s.elite) return null;
+						const req = s.level - ABOVE;
+						if (req > top) top = req;
+					} else {
+						const req = Math.ceil(s.level + AGGRO_YARDS - d);
+						if (req > top) top = req;
+					}
+				}
 			}
 		}
 	}
@@ -128,8 +190,8 @@ function levelAt(grid, pt, other) {
 // other faction (never safe).
 function pointLevels(ctx, map, points, faction = null) {
 	const other = faction ? (SIDE[faction] === 'A' ? 'H' : 'A') : null;
-	const grid = spawnGrid(ctx, map);
-	return points.map((p) => levelAt(grid, p.pt, other));
+	const grids = spawnGrid(ctx, map);
+	return points.map((p) => levelAt(grids, p.pt, other));
 }
 
 module.exports = { pointLevels };
