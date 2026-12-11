@@ -98,13 +98,9 @@ function Wish.RewardPick()
 	return (ns.Get("free.wishlist") and ns.Get("free.wishlistReward")) and true or false
 end
 
-local wishedSet -- the wished ids as a set, until a list changes
-function Wish.IsWished(id)
-	id = tonumber(id)
-	if not id then return false end
-	if not wishedSet then wishedSet = readItems() end
-	return wishedSet[id] == true
-end
+-- The wished ids as a set, until a list changes, and the API table they were
+-- read from (another, or the API appearing late, reads them again).
+local wishedSet, wishedFrom
 
 -- The API's OnWishListChanged, listened to once per API table: the ids are
 -- read again, and WISHLIST_CHANGED tells Free mode and the reward marks.
@@ -117,6 +113,17 @@ local function listen()
 		wishedSet = nil
 		ns.Fire("WISHLIST_CHANGED")
 	end)
+end
+
+function Wish.IsWished(id)
+	id = tonumber(id)
+	if not id then return false end
+	local t = api()
+	if not wishedSet or wishedFrom ~= t then
+		wishedSet, wishedFrom = readItems(), t
+		listen()
+	end
+	return wishedSet[id] == true
 end
 -- Forever Leveling BiS loads first (Polestar's OptionalDeps); at login its API is there.
 listen()
