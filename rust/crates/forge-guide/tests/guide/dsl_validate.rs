@@ -182,6 +182,13 @@ fn direct_turnin_only_conflicts_with_an_accept_on_a_playable_route() {
 		only(&r.errors, "drop `direct`"),
 		[format!("horde.guide:{}: `turnin` for quest 783 is marked `direct`, but the chain accepts that quest earlier: drop `direct`", line_of(&horde, "  turnin 783 direct only Warrior"))]
 	);
+	let gnome = text("t/gnome", &["step S", "  only Gnome", "  accept 783"], &["next t/handin"]);
+	let handin = text("t/handin", &["step S", "  turnin 783 direct only Paladin", "  turnin 783 direct only Mage"], &[]);
+	let r = compile_map(&[("gnome.guide", &gnome), ("handin.guide", &handin)]);
+	assert_eq!(
+		only(&r.errors, "drop `direct`"),
+		[format!("handin.guide:{}: `turnin` for quest 783 is marked `direct`, but the chain accepts that quest earlier: drop `direct`", line_of(&handin, "  turnin 783 direct only Mage"))]
+	);
 }
 
 #[test]

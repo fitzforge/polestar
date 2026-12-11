@@ -994,10 +994,19 @@ impl Ctx<'_> {
 		let turnin = &goals[index];
 		let quest = turnin.goal.get("quest");
 		let accepts = |t: &QuestGoal| t_of(&t.goal) == "accept" && t.goal.get("quest").strict_eq(&quest);
-		if goals[..index].iter().any(|t| accepts(t) && meets(&t.chars, &turnin.chars)) {
-			return true;
-		}
 		turnin.chars.iter().any(|character| {
+			let mut parts = character.splitn(3, '|');
+			let (Some(side), Some(race), Some(class)) = (parts.next(), parts.next(), parts.next()) else {
+				return false;
+			};
+			// As with next checks, an empty class list means availability is unknown.
+			let classes = self.data.race_classes(race, side).items();
+			if !classes.is_empty() && !classes.iter().any(|c| c.as_str() == Some(class)) {
+				return false;
+			}
+			if goals[..index].iter().any(|t| accepts(t) && t.chars.contains(character)) {
+				return true;
+			}
 			let mut seen = FxHashSet::default();
 			let mut stack = self.preds_of(g);
 			while let Some(p) = stack.pop() {
