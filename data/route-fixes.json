@@ -12912,9 +12912,18 @@
 				"q": 671,
 				"after": [
 					"turnin",
-					655
+					675
 				],
-				"reason": "Horde 30-40: Foul Magics (671, level 33, 2,650 XP + kills): now that 30-40/01-hillsbrad-foothills visits Hammerfall for the 30-31 Highland Striders loop, Tor'gan offers Foul Magics there; its Syndicate at Northfold Manor lie directly on the road east in 30-40/05-arathi-highlands, handing in at Hammerfall with zero backtrack. Recordings show 71 completions.",
+				"reason": "Horde 30-40: Foul Magics (671, level 33, 2,650 XP + kills): accepted from Tor'gan on 30-40/05-arathi-highlands' second Hammerfall stop, worked at Northfold Manor right beside the Circle of West Binding on the counter-clockwise Arathi sweep, and turned in on the final Hammerfall stop. Recordings show 71 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 79624,
+				"after": [
+					"accept",
+					678
+				],
+				"reason": "Horde 30-40: Anyone Can Cook (79624, level 40, from 32, 1,550 XP): Illegible Recipe drops from the Boulderfist ogres killed for 676 and 678 in 30-40/05-arathi-highlands, and Skonk waits right on the walk east from Boulderfist Hall to Go'shek Farm. Recordings show 72 Horde and 39 Alliance completions.",
 				"issue": "-"
 			},
 			{
