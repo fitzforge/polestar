@@ -6770,6 +6770,18 @@
 				],
 				"faction": "Horde",
 				"why": "06-hillsbrad-foothills: run Durnholde Keep (549, 498) before Battle of Hillsbrad part 2 (528) so players reach 24.5-25+ before fighting the Hillsbrad Peasants (23-25) near Magistrate Burnside."
+			},
+			{
+				"a": [
+					"task",
+					546
+				],
+				"b": [
+					"task",
+					552
+				],
+				"faction": "Horde",
+				"why": "30-40/01-hillsbrad-foothills: run Helcular's Rod (552) after Azurelode Mine (539, 567, 546) at the lower Cave Yeti mouth (46.4,34.0) so players arrive near 31 instead of 30.2 and avoid Ferocious Yetis and Hulking Mountain Lions."
 			}
 		],
 		"notes": [

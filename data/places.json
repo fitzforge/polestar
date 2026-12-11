@@ -569,8 +569,14 @@
 				"map": 1443,
 				"frame": "era",
 				"points": [
-					[71.5, 45.5],
-					[71.7, 41.6]
+					[
+						71.5,
+						45.5
+					],
+					[
+						71.7,
+						41.6
+					]
 				]
 			},
 			"note": "Centaur Bounty and Carved Centaur Totems share this step. Work the two Kolkar camps on the way to Nijel's Point: both have Centaurs, Scouts, Maulers, Windchasers and Battle Lords (30-35). A point by itself also offers other clans' camps nearby or on the map, including the Magram village with its level 39-43 guards. The loop keeps both goals and their target buttons in Kolkar Village. Anchor it on the ears so it does not change the later visit's separate totem step.",
@@ -671,11 +677,11 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1424,
-				"x": 44.5,
-				"y": 29.4,
+				"x": 46.4,
+				"y": 34.0,
 				"frame": "era"
 			},
-			"note": "Helcular's Rod drops from every yeti of the Hillsbrad hills (about one in sixteen), so the goal toured eleven spots, eight of them in the northern cave of Mountain and Giant Yetis (32-34) around the Flame of Uzel. The quest is taken at 29 on the 29-33 Hillsbrad guide, so players were sent to farm mobs 3-5 levels above them (#1695). The Cave and Ferocious Yetis (30-32) of the Foothill Caverns west of Tarren Mill carry it as often: the arrow now points at their densest spot (16 of their 33 spawns within 2.5 map units). Players' recordings: 18 people got the rod, 15 of them in the caverns, at levels 29-34 (median 31); the three who got it in the northern cave did so at 29 and 32.",
+			"note": "Helcular's Rod drops from every yeti of the Hillsbrad hills (about one in sixteen), so the goal toured eleven spots, eight of them in the northern cave of Mountain and Giant Yetis (32-34) around the Flame of Uzel. The quest is taken at 29 on the 29-33 Hillsbrad guide, so players were sent to farm mobs 3-5 levels above them (#1695). The Cave and Ferocious Yetis (30-32) of the Foothill Caverns west of Tarren Mill carry it as often: the arrow now points at their densest spot (16 of their 33 spawns within 2.5 map units). Players' recordings: 18 people got the rod, 15 of them in the caverns, at levels 29-34 (median 31); the three who got it in the northern cave did so at 29 and 32. Shifted south-east to the lower cave mouth (46.4,34.0) where Cave Yetis (30-31) spawn without the Ferocious Yetis (31-32) and Hulking Mountain Lions (33-34) around 44.5,29.4.",
 			"source": [
 				{
 					"kind": "pfquest",
@@ -1938,99 +1944,187 @@
 			"id": "zephras-aamelia-92679-ender",
 			"quest": 92679,
 			"objective": "ender",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players hand this quest in at the farmhouse; the arrow led to the other spawn, about 115 yd away.",
-			"source": { "kind": "recording", "ref": "turn-in windows of 92679 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)" },
+			"source": {
+				"kind": "recording",
+				"ref": "turn-in windows of 92679 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92682-ender",
 			"quest": 92682,
 			"objective": "ender",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players hand this quest in at the farmhouse; the arrow led to the other spawn, about 115 yd away.",
-			"source": { "kind": "recording", "ref": "turn-in windows of 92682 on map 2521: 10 of 13 at 46.4-47.0,81.6-82.2 (12 people), the rest at 47.5,78.6" },
+			"source": {
+				"kind": "recording",
+				"ref": "turn-in windows of 92682 on map 2521: 10 of 13 at 46.4-47.0,81.6-82.2 (12 people), the rest at 47.5,78.6"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92683-ender",
 			"quest": 92683,
 			"objective": "ender",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players hand this quest in at the farmhouse; the arrow led to the other spawn, about 115 yd away.",
-			"source": { "kind": "recording", "ref": "turn-in windows of 92683 on map 2521: 11 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6" },
+			"source": {
+				"kind": "recording",
+				"ref": "turn-in windows of 92683 on map 2521: 11 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92684-ender",
 			"quest": 92684,
 			"objective": "ender",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players hand this quest in at the farmhouse; the arrow led to the other spawn, about 115 yd away.",
-			"source": { "kind": "recording", "ref": "turn-in windows of 92684 on map 2521: 10 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6" },
+			"source": {
+				"kind": "recording",
+				"ref": "turn-in windows of 92684 on map 2521: 10 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92685-ender",
 			"quest": 92685,
 			"objective": "ender",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players hand this quest in at the farmhouse; the arrow led to the other spawn, about 115 yd away.",
-			"source": { "kind": "recording", "ref": "turn-in windows of 92685 on map 2521: 11 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6" },
+			"source": {
+				"kind": "recording",
+				"ref": "turn-in windows of 92685 on map 2521: 11 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92698-ender",
 			"quest": 92698,
 			"objective": "ender",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players hand this quest in at the farmhouse; the arrow led to the other spawn, about 115 yd away.",
-			"source": { "kind": "recording", "ref": "turn-in windows of 92698 on map 2521: 9 of 13 at 46.4-47.0,81.6-82.2 (12 people), the rest at 47.5,78.6" },
+			"source": {
+				"kind": "recording",
+				"ref": "turn-in windows of 92698 on map 2521: 9 of 13 at 46.4-47.0,81.6-82.2 (12 people), the rest at 47.5,78.6"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92682-giver",
 			"quest": 92682,
 			"objective": "giver",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players take this quest at the farmhouse.",
-			"source": { "kind": "recording", "ref": "accept windows of 92682 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)" },
+			"source": {
+				"kind": "recording",
+				"ref": "accept windows of 92682 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92683-giver",
 			"quest": 92683,
 			"objective": "giver",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players take this quest at the farmhouse.",
-			"source": { "kind": "recording", "ref": "accept windows of 92683 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)" },
+			"source": {
+				"kind": "recording",
+				"ref": "accept windows of 92683 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92684-giver",
 			"quest": 92684,
 			"objective": "giver",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players take this quest at the farmhouse.",
-			"source": { "kind": "recording", "ref": "accept windows of 92684 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)" },
+			"source": {
+				"kind": "recording",
+				"ref": "accept windows of 92684 on map 2521: 12 of 12 at 46.4-47.0,81.6-82.2 (11 people)"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92685-giver",
 			"quest": 92685,
 			"objective": "giver",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players take this quest at the farmhouse.",
-			"source": { "kind": "recording", "ref": "accept windows of 92685 on map 2521: 9 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6" },
+			"source": {
+				"kind": "recording",
+				"ref": "accept windows of 92685 on map 2521: 9 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6"
+			},
 			"pr": 1415
 		},
 		{
 			"id": "zephras-aamelia-92693-giver",
 			"quest": 92693,
 			"objective": "giver",
-			"at": { "map": 2521, "x": 46.7, "y": 81.95, "frame": "live" },
+			"at": {
+				"map": 2521,
+				"x": 46.7,
+				"y": 81.95,
+				"frame": "live"
+			},
 			"note": "Aamelia Windfield (npc 252800) has two spawns: by her farmhouse (46.7,81.95) and up the field (47.41,78.94, where Standing Our Ground ends). Players take Standing Our Ground at the farmhouse; its hand-in, after the fight, stays up the field with the data.",
-			"source": { "kind": "recording", "ref": "accept windows of 92693 on map 2521: 11 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6" },
+			"source": {
+				"kind": "recording",
+				"ref": "accept windows of 92693 on map 2521: 11 of 14 at 46.4-47.0,81.6-82.2 (13 people), the rest at 47.5,78.6"
+			},
 			"pr": 1415
 		},
 		{
@@ -3005,10 +3099,22 @@
 				"map": 1452,
 				"frame": "era",
 				"points": [
-					[62.3, 67.0],
-					[62.1, 69.5],
-					[61.2, 71.4],
-					[59.8, 74.2]
+					[
+						62.3,
+						67.0
+					],
+					[
+						62.1,
+						69.5
+					],
+					[
+						61.2,
+						71.4
+					],
+					[
+						59.8,
+						74.2
+					]
 				]
 			},
 			"note": "Strange Sources (0.4.3 route round, Alliance 50-60/06): the gorge's explore point (59.8,74.2) lies just south of the Frostmaul Giants' and Preservers' camp (59-60, elite; spawns on both sides of the road at 58.1-65.7,65.1-73.0), and the straight line from Ranshalla's altar cut through it. The arrow keeps to the road on the camp's east side, the line every recorded crosser rode, to the mouth, which is about 50 yards short of the first Hederine Slayers: the step's tip says to turn back there.",
@@ -3050,8 +3156,8 @@
 			"objective": 1,
 			"at": {
 				"map": 1441,
-				"x": 33.3,
-				"y": 33.4,
+				"x": 33.4,
+				"y": 33.9,
 				"frame": "era"
 			},
 			"note": "Sacred Fire's Incendia Agave: the arrow leads to the three plants close together at the Grimtotem camps' north-western edge (33.29,32.94; 33.31,33.45; 33.36,33.93), 45-55 yd farther from the elementals' ground than the earlier point (34.2,33.8). Players' recordings place the Ravaging Tempests and Ailgrha Splittusk (elites, 38-40) only at 36-41,37-43; the spawn data's north-western points for both are dropped in forever-db/corrections/npcs.json.",
@@ -3202,7 +3308,7 @@
 				},
 				{
 					"kind": "in-game-check",
-					"ref": "#3400 (Stö, 0.4.2): standing at 70.25,70.90 with the seed bag, nothing to plant on"
+					"ref": "#3400 (St\u00f6, 0.4.2): standing at 70.25,70.90 with the seed bag, nothing to plant on"
 				}
 			],
 			"issue": 3400
@@ -3214,8 +3320,14 @@
 			"label": "Plant a Remote Explosive Charge on the southern ship",
 			"note": "See Ya, Scallywags!: each charge is planted on board one of the three pirate ships, but the lines read only \"Use Remote Explosive Charge\", which a player took for a use anywhere in the port (#3731, gidi_). Each line names its ship, south to north as the step plants them.",
 			"source": [
-				{ "kind": "recording", "ref": "data/recorded quests.json 95165: 78 people tick each line on the charge's cast (1282576), the casts at 91,39 (line 3), 91,30 (line 2) and 88,26 (line 1)" },
-				{ "kind": "in-game-check", "ref": "#3731: gidi_'s follow-up on Discord" }
+				{
+					"kind": "recording",
+					"ref": "data/recorded quests.json 95165: 78 people tick each line on the charge's cast (1282576), the casts at 91,39 (line 3), 91,30 (line 2) and 88,26 (line 1)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#3731: gidi_'s follow-up on Discord"
+				}
 			],
 			"issue": 3731
 		},
@@ -3226,7 +3338,10 @@
 			"label": "Plant a Remote Explosive Charge on the middle ship",
 			"note": "See Ya, Scallywags!: the middle ship's charge (as 3731-95165-3).",
 			"source": [
-				{ "kind": "recording", "ref": "data/recorded quests.json 95165 line 2: the casts at 91,30" }
+				{
+					"kind": "recording",
+					"ref": "data/recorded quests.json 95165 line 2: the casts at 91,30"
+				}
 			],
 			"issue": 3731
 		},
@@ -3237,7 +3352,10 @@
 			"label": "Plant a Remote Explosive Charge on the northern ship",
 			"note": "See Ya, Scallywags!: the northern ship's charge (as 3731-95165-3).",
 			"source": [
-				{ "kind": "recording", "ref": "data/recorded quests.json 95165 line 1: the casts at 88,26" }
+				{
+					"kind": "recording",
+					"ref": "data/recorded quests.json 95165 line 1: the casts at 88,26"
+				}
 			],
 			"issue": 3731
 		},
@@ -3248,7 +3366,10 @@
 			"label": "Use the Soul Gem on Yenniku",
 			"note": "Saving Yenniku: the Filled Soul Gem comes from using the Soul Gem on Yenniku while he is alive (mechanics-public 592); the data lists it as his drop, so the line read \"Kill Yenniku for Filled Soul Gem\" (#3825, Meta).",
 			"source": [
-				{ "kind": "in-game-check", "ref": "#3825: Meta used the gem on Yenniku alive and the quest completed" }
+				{
+					"kind": "in-game-check",
+					"ref": "#3825: Meta used the gem on Yenniku alive and the quest completed"
+				}
 			],
 			"issue": 3825
 		},
@@ -3256,10 +3377,18 @@
 			"id": "3868-573-2",
 			"quest": 573,
 			"objective": 2,
-			"at": { "map": 1434, "x": 28.9, "y": 61.96, "frame": "era" },
+			"at": {
+				"map": 1434,
+				"x": 28.9,
+				"y": 61.96,
+				"frame": "era"
+			},
 			"note": "Mok'thardin's Enchantment: the Holy Spring itself, on the hilltop, where players fill the water. The point the step had (29.0,61.9) lies on the rocks above the spring, ground no walk reaches, so from the beach the arrow drew a straight line at the cliff; at the spring the walk goes up the hill by the way players take from the south-west (#3868, gidi_).",
 			"source": [
-				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-11-25): 11 people looted Holy Spring Water at a median of 28.91,61.98, each walking up from 27.1,62.9 by 27.9,62.75 and 28.55,62.35" }
+				{
+					"kind": "recording",
+					"ref": "players' in-game recordings (to 2026-11-25): 11 people looted Holy Spring Water at a median of 28.91,61.98, each walking up from 27.1,62.9 by 27.9,62.75 and 28.55,62.35"
+				}
 			],
 			"issue": 3868
 		},
@@ -3268,11 +3397,22 @@
 			"faction": "Horde",
 			"quest": 4506,
 			"objective": "complete",
-			"at": { "map": 1448, "x": 34.26, "y": 52.32, "frame": "era" },
+			"at": {
+				"map": 1448,
+				"x": 34.26,
+				"y": 52.32,
+				"frame": "era"
+			},
 			"note": "Corrupted Sabers: the kitten is let go at the Jadefire moonwell (the use line, which claims the objective), and the saber it turns into is clicked beside Winna Hazzard at Bloodvenom Post. With no place of its own the complete line's arrow fell back to the moonwell while the player stood at Winna (#4095, Gripps).",
 			"source": [
-				{ "kind": "questie", "ref": "quest 4506 objective 1 (event, Return the corrupted cat to Winna Hazzard) at 1448 34.26,52.32; Winna Hazzard 9996 at 34.22,52.29 live" },
-				{ "kind": "recording", "ref": "quest 4506: 9 of 10 recorded players completed it and handed it in to Winna Hazzard (npc 9996) right after" }
+				{
+					"kind": "questie",
+					"ref": "quest 4506 objective 1 (event, Return the corrupted cat to Winna Hazzard) at 1448 34.26,52.32; Winna Hazzard 9996 at 34.22,52.29 live"
+				},
+				{
+					"kind": "recording",
+					"ref": "quest 4506: 9 of 10 recorded players completed it and handed it in to Winna Hazzard (npc 9996) right after"
+				}
 			],
 			"issue": 4095
 		},
@@ -3281,10 +3421,18 @@
 			"faction": "Alliance",
 			"quest": 944,
 			"objective": 1,
-			"at": { "map": 1439, "x": 38.48, "y": 86.45, "frame": "era" },
+			"at": {
+				"map": 1439,
+				"x": 38.48,
+				"y": 86.45,
+				"frame": "era"
+			},
 			"note": "The Master's Glaive: entering the glaive is done at the bottom of the crater, where the Scrying Bowl appears. With no place of its own the complete line's arrow led to the Moonstalker pelts' spot in the same step, about 240 yards north (found in #4095's sweep of complete lines without a place).",
 			"source": [
-				{ "kind": "questie", "ref": "quest 944 objective 1 (event, Enter the Master's Glaive) at 1439 38.48,86.45; the Scrying Bowl 10076 spawns at 38.35-39.5,85.45-87.61 live" }
+				{
+					"kind": "questie",
+					"ref": "quest 944 objective 1 (event, Enter the Master's Glaive) at 1439 38.48,86.45; the Scrying Bowl 10076 spawns at 38.35-39.5,85.45-87.61 live"
+				}
 			],
 			"issue": 4095
 		},
@@ -3293,11 +3441,22 @@
 			"faction": "Horde",
 			"quest": 98252,
 			"objective": 1,
-			"at": { "map": 1440, "x": 38.2, "y": 58.1, "frame": "era" },
+			"at": {
+				"map": 1440,
+				"x": 38.2,
+				"y": 58.1,
+				"frame": "era"
+			},
 			"note": "A Void Path: the one objective is steering Va'xug's Eye of Kilrogg out of the ravine to the main road, where the quest is handed in to the Eye of Kilrogg (271181, 38.2,58.1). The data has no place for it, so the step's bare complete had no arrow while the player steered (#4115, ItsSaulx).",
 			"source": [
-				{ "kind": "in-game-check", "ref": "#4115: the reporter's /polestar report, Arrow: none on Complete A Void Path" },
-				{ "kind": "recording", "ref": "players' recordings: 'Eye of Kilrogg guided to the road' ticks, then the hand-in at npc 271181 on the road" }
+				{
+					"kind": "in-game-check",
+					"ref": "#4115: the reporter's /polestar report, Arrow: none on Complete A Void Path"
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings: 'Eye of Kilrogg guided to the road' ticks, then the hand-in at npc 271181 on the road"
+				}
 			],
 			"issue": 4115
 		},
@@ -3306,11 +3465,22 @@
 			"faction": "Horde",
 			"quest": 99144,
 			"objective": "giver",
-			"at": { "map": 1420, "x": 31.8, "y": 45.9, "frame": "era" },
+			"at": {
+				"map": 1420,
+				"x": 31.8,
+				"y": 45.9,
+				"frame": "era"
+			},
 			"note": "Seeking Refuge: Bareth Dawnstone (275954) offers it held on the top floor of the Crusader's Outpost tower (31.76,45.89, height 40.3). The merged data's nearest spawn to the route was 33.28,47.65 on the ground outside, where the escort ends, so the arrow led below and away from him (#4381).",
 			"source": [
-				{ "kind": "tdb", "ref": "creature 275954: five spawns, 31.76,45.89 at z 40.3 on the tower's top floor; 33.28,47.65 at z 31.9 on the ground" },
-				{ "kind": "in-game-check", "ref": "#4381 (GustavoCampos1999, 0.4.3.1): the quest is taken up on the tower, the reporter standing at 31.99,46.36" }
+				{
+					"kind": "tdb",
+					"ref": "creature 275954: five spawns, 31.76,45.89 at z 40.3 on the tower's top floor; 33.28,47.65 at z 31.9 on the ground"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#4381 (GustavoCampos1999, 0.4.3.1): the quest is taken up on the tower, the reporter standing at 31.99,46.36"
+				}
 			],
 			"issue": 4381
 		},
@@ -3319,10 +3489,18 @@
 			"faction": "Alliance",
 			"quest": 97923,
 			"objective": "complete",
-			"at": { "map": 1453, "x": 58.95, "y": 37.79, "frame": "live" },
+			"at": {
+				"map": 1453,
+				"x": 58.95,
+				"y": 37.79,
+				"frame": "live"
+			},
 			"note": "Camping 101: Mining is finished by talking to Gelman Stonehand. His spawn's numbers were typed with no frame, so the guide read them in the Era frame, which differs from the game's map on Stormwind: the arrow led about 210 yd from him. The point is his spawn in the live frame.",
 			"source": [
-				{ "kind": "questie", "ref": "npcs.json: Gelman Stonehand 5513 at 58.95,37.79 on map 1453, live frame" }
+				{
+					"kind": "questie",
+					"ref": "npcs.json: Gelman Stonehand 5513 at 58.95,37.79 on map 1453, live frame"
+				}
 			],
 			"issue": 4863
 		},
@@ -3331,10 +3509,18 @@
 			"faction": "Alliance",
 			"quest": 97918,
 			"objective": "complete",
-			"at": { "map": 1453, "x": 61.76, "y": 30.48, "frame": "live" },
+			"at": {
+				"map": 1453,
+				"x": 61.76,
+				"y": 30.48,
+				"frame": "live"
+			},
 			"note": "Camping 101: Engineering is finished by talking to Sprite Jumpsprocket. His spawn's numbers were typed with no frame and read in the Era frame: the arrow led about 220 yd from him. The point is his spawn in the live frame.",
 			"source": [
-				{ "kind": "questie", "ref": "npcs.json: Sprite Jumpsprocket 11026 at 61.76,30.48 on map 1453, live frame" }
+				{
+					"kind": "questie",
+					"ref": "npcs.json: Sprite Jumpsprocket 11026 at 61.76,30.48 on map 1453, live frame"
+				}
 			],
 			"issue": 4863
 		},
@@ -3343,10 +3529,18 @@
 			"faction": "Alliance",
 			"quest": 97917,
 			"objective": "complete",
-			"at": { "map": 1453, "x": 52.92, "y": 73.96, "frame": "live" },
+			"at": {
+				"map": 1453,
+				"x": 52.92,
+				"y": 73.96,
+				"frame": "live"
+			},
 			"note": "Camping 101: Enchanting is finished by talking to Betty Quin. Her spawn's numbers were typed with no frame and read in the Era frame: the arrow led about 160 yd from her. The point is her spawn in the live frame.",
 			"source": [
-				{ "kind": "questie", "ref": "npcs.json: Betty Quin 11068 at 52.92,73.96 on map 1453, live frame" }
+				{
+					"kind": "questie",
+					"ref": "npcs.json: Betty Quin 11068 at 52.92,73.96 on map 1453, live frame"
+				}
 			],
 			"issue": 4863
 		},
@@ -3355,10 +3549,18 @@
 			"faction": "Alliance",
 			"quest": 6185,
 			"objective": "complete",
-			"at": { "map": 1423, "x": 22.49, "y": 63.58, "frame": "live" },
+			"at": {
+				"map": 1423,
+				"x": 22.49,
+				"y": 63.58,
+				"frame": "live"
+			},
 			"note": "The Eastern Plagues: The Blightcaller Uncovered is done in front of the Marris Stead's house, where Nathanos Blightcaller stands. The objective's point was typed with no frame and read in the Era frame, about 330 yd from him. The point is the objective's own place, in the live frame, about 11 yd from Nathanos.",
 			"source": [
-				{ "kind": "questie", "ref": "quests.json 6185 objective 4 (event 2726, The Blightcaller Uncovered) at 22.49,63.58 on map 1423, live frame; npcs.json Nathanos Blightcaller 11878 at 22.23,63.51, live frame" }
+				{
+					"kind": "questie",
+					"ref": "quests.json 6185 objective 4 (event 2726, The Blightcaller Uncovered) at 22.49,63.58 on map 1423, live frame; npcs.json Nathanos Blightcaller 11878 at 22.23,63.51, live frame"
+				}
 			],
 			"issue": 4863
 		},
@@ -3367,11 +3569,22 @@
 			"faction": "Horde",
 			"quest": 5211,
 			"objective": 1,
-			"at": { "map": 1423, "x": 53.4, "y": 56.8, "frame": "live" },
+			"at": {
+				"map": 1423,
+				"x": 53.4,
+				"y": 56.8,
+				"frame": "live"
+			},
 			"note": "Defenders of Darrowshire: the spirits are freed on Corin's Crossing's step, among the Gibbering Ghouls the same step kills for Living Rot. With no place of its own the talk line's arrow took the first spot a spirit was seen at, 57.3,33.7 among the Diseased Flayers about 25 map percent to the north-east, and said Arrived there, away from the step's town (a follow-up to #3309).",
 			"source": [
-				{ "kind": "in-game-check", "ref": "Iroh Hulk (Horde Hunter 57, 0.4.3 with next at c352d8ff8): on Corin's Crossing's step the arrow left the town for 57.3,33.7, in the north-east, and said Arrived there with no spirit in sight" },
-				{ "kind": "questie", "ref": "Darrowshire Spirit (11064) has no spawn of its own: one rises where a Cannibal Ghoul (8530), Gibbering Ghoul (8531) or Diseased Flayer (8532) dies; the step's Gibbering Ghoul kill line has its spots at 53.4,56.8 and 52.2,62.1, in Corin's Crossing" }
+				{
+					"kind": "in-game-check",
+					"ref": "Iroh Hulk (Horde Hunter 57, 0.4.3 with next at c352d8ff8): on Corin's Crossing's step the arrow left the town for 57.3,33.7, in the north-east, and said Arrived there with no spirit in sight"
+				},
+				{
+					"kind": "questie",
+					"ref": "Darrowshire Spirit (11064) has no spawn of its own: one rises where a Cannibal Ghoul (8530), Gibbering Ghoul (8531) or Diseased Flayer (8532) dies; the step's Gibbering Ghoul kill line has its spots at 53.4,56.8 and 52.2,62.1, in Corin's Crossing"
+				}
 			],
 			"issue": 3309
 		},
@@ -3379,11 +3592,22 @@
 			"id": "5004-venture-co-singing-blue-crystals",
 			"quest": 600,
 			"objective": 1,
-			"at": { "map": 1434, "x": 41.7, "y": 43.9, "frame": "era" },
+			"at": {
+				"map": 1434,
+				"x": 41.7,
+				"y": 43.9,
+				"frame": "era"
+			},
 			"note": "The arrow the data derives lands on Foreman Cozzle's camp on the Lake Nazferiti shore (42.6, 18.4): the Geologists there drop Tumbled Crystals for quest 213, and no Singing Blue Crystals farm there. The crystals drop from the Venture Co. Strip Miners, Surveyors, Foremen and Tinkerers at the camp by the Crystalvein Mine.",
 			"source": [
-				{ "kind": "in-game-check", "ref": "PR #5004 (YamanNekon, in game, 2026-12-02): quest 600's goal showed 42.6, 18.4 in Stranglethorn Vale and led to the Lake Nazferiti shore" },
-				{ "kind": "pfquest", "ref": "item 3917 drops: Venture Co. Strip Miner 674, Foreman 675, Surveyor 676 and Tinkerer 677 (about 40-44 % each); their spawns on map 1434 centre near 41.7, 43.9 by the Crystalvein Mine (era frame). Foreman Cozzle 4723 at 42.6, 18.4 is listed with no drop rate" }
+				{
+					"kind": "in-game-check",
+					"ref": "PR #5004 (YamanNekon, in game, 2026-12-02): quest 600's goal showed 42.6, 18.4 in Stranglethorn Vale and led to the Lake Nazferiti shore"
+				},
+				{
+					"kind": "pfquest",
+					"ref": "item 3917 drops: Venture Co. Strip Miner 674, Foreman 675, Surveyor 676 and Tinkerer 677 (about 40-44 % each); their spawns on map 1434 centre near 41.7, 43.9 by the Crystalvein Mine (era frame). Foreman Cozzle 4723 at 42.6, 18.4 is listed with no drop rate"
+				}
 			],
 			"pr": 5004
 		},
@@ -3392,12 +3616,26 @@
 			"faction": "Horde",
 			"quest": 3822,
 			"objective": 1,
-			"at": { "map": 1428, "x": 79.7, "y": 47.4, "frame": "era" },
+			"at": {
+				"map": 1428,
+				"x": 79.7,
+				"y": 47.4,
+				"frame": "era"
+			},
 			"note": "Sha'ni's Nose-Ring drops from Krom'Grul, who stands inside the caves of Dreadmaul Rock at his spawn (79.7,47.4, on the cave floor). The goal's point sat on the hill above the cave (83.04,45.97), and the arrow led on top of the rock.",
 			"source": [
-				{ "kind": "in-game-check", "ref": "#3996 (Meta, 0.4.2.2): the arrow led onto Dreadmaul Rock above the cave; the cave entrance at 82.71,38.86 and Krom'Grul inside at 79.82,47.49, read with /polestar where" },
-				{ "kind": "pfquest", "ref": "Krom'Grul (8977) spawns in the Burning Steppes at 79.66,47.43 (our NPC data)" },
-				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
+				{
+					"kind": "in-game-check",
+					"ref": "#3996 (Meta, 0.4.2.2): the arrow led onto Dreadmaul Rock above the cave; the cave entrance at 82.71,38.86 and Krom'Grul inside at 79.82,47.49, read with /polestar where"
+				},
+				{
+					"kind": "pfquest",
+					"ref": "Krom'Grul (8977) spawns in the Burning Steppes at 79.66,47.43 (our NPC data)"
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50"
+				}
 			],
 			"issue": 3996
 		},
@@ -3406,38 +3644,73 @@
 			"faction": "Horde",
 			"quest": 761,
 			"objective": 1,
-			"at": { "map": 1412, "x": 52.0, "y": 62.1, "frame": "era" },
+			"at": {
+				"map": 1412,
+				"x": 52.0,
+				"y": 62.1,
+				"frame": "era"
+			},
 			"note": "Swoop Hunting is done at level 6-7 south of Bloodhoof Village. Without a pin the tour reached level 8-10 Taloned Swoops farther north; Wiry Swoops (5-7) fly right around 52.0,62.1.",
-			"source": { "kind": "client", "ref": "Wiry Swoop (2969, levels 5-7) spawns on map 1412 at 51.99,62.13 (era frame), clear of Taloned Swoops (2971, levels 8-10)" }
+			"source": {
+				"kind": "client",
+				"ref": "Wiry Swoop (2969, levels 5-7) spawns on map 1412 at 51.99,62.13 (era frame), clear of Taloned Swoops (2971, levels 8-10)"
+			}
 		},
 		{
 			"id": "mulgore-wiry-swoops-766",
 			"faction": "Horde",
 			"quest": 766,
 			"objective": 4,
-			"at": { "map": 1412, "x": 52.0, "y": 62.1, "frame": "era" },
+			"at": {
+				"map": 1412,
+				"x": 52.0,
+				"y": 62.1,
+				"frame": "era"
+			},
 			"note": "Mazzranache's Swoop Gizzard is collected alongside Swoop Hunting at level 6-7 south of Bloodhoof Village. Pinning to Wiry Swoops (5-7) keeps players away from level 8-10 Taloned Swoops.",
-			"source": { "kind": "client", "ref": "Wiry Swoop (2969, levels 5-7) spawns on map 1412 at 51.99,62.13 (era frame), clear of Taloned Swoops (2971, levels 8-10)" }
+			"source": {
+				"kind": "client",
+				"ref": "Wiry Swoop (2969, levels 5-7) spawns on map 1412 at 51.99,62.13 (era frame), clear of Taloned Swoops (2971, levels 8-10)"
+			}
 		},
 		{
 			"id": "ashenvale-outrunners-6503",
 			"faction": "Horde",
 			"quest": 6503,
 			"objective": 1,
-			"at": { "map": 1440, "x": 71.0, "y": 72.6, "frame": "era" },
+			"at": {
+				"map": 1440,
+				"x": 71.0,
+				"y": 72.6,
+				"frame": "era"
+			},
 			"note": "Ashenvale Outrunners (23-24) patrol the woods south-west of the Warsong lumber camp. The previous pin at 72.5,69.5 sat right on Sharptalon (31) and close to Severed Sleepers (28-29); 71.0,72.6 stays clear of both.",
-			"source": { "kind": "client", "ref": "Ashenvale Outrunner (12856, levels 23-24) spawns on map 1440 at 70.97,72.60 (era frame), clear of Sharptalon (12676, 31) and Severed Sleeper (3801, 28-29)" }
+			"source": {
+				"kind": "client",
+				"ref": "Ashenvale Outrunner (12856, levels 23-24) spawns on map 1440 at 70.97,72.60 (era frame), clear of Sharptalon (12676, 31) and Severed Sleeper (3801, 28-29)"
+			}
 		},
 		{
 			"id": "hillsbrad-peasants-528",
 			"faction": "Horde",
 			"quest": 528,
 			"objective": 1,
-			"at": { "map": 1424, "x": 35.4, "y": 42.0, "frame": "era" },
+			"at": {
+				"map": 1424,
+				"x": 35.4,
+				"y": 42.0,
+				"frame": "era"
+			},
 			"note": "Battle of Hillsbrad's peasants work the eastern fields north of the road, away from Hillsbrad town hall where Magistrate Burnside (30) stands and caused repeated player deaths.",
 			"source": [
-				{ "kind": "client", "ref": "Hillsbrad Peasant (2267, levels 23-25) spawns on map 1424 at 35.4,42.0 (era frame), clear of Magistrate Burnside (2335, 30)" },
-				{ "kind": "recording", "ref": "players' recordings: 47 players died within 60 yd around Hillsbrad Fields on 528.1 (9 directly to Magistrate Burnside)" }
+				{
+					"kind": "client",
+					"ref": "Hillsbrad Peasant (2267, levels 23-25) spawns on map 1424 at 35.4,42.0 (era frame), clear of Magistrate Burnside (2335, 30)"
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings: 47 players died within 60 yd around Hillsbrad Fields on 528.1 (9 directly to Magistrate Burnside)"
+				}
 			]
 		},
 		{
@@ -3445,27 +3718,68 @@
 			"faction": "Horde",
 			"quest": 846,
 			"objective": 1,
-			"at": { "map": 1413, "x": 48.5, "y": 83.8, "frame": "era" },
+			"at": {
+				"map": 1413,
+				"x": 48.5,
+				"y": 83.8,
+				"frame": "era"
+			},
 			"note": "Revenge of Gann's items drop from Bael'dun Soldiers (23-24) and Riflemen (24-25) on the outer western ramparts, keeping solo players clear of General Twinbraid (30) inside the fortress.",
-			"source": { "kind": "client", "ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range" }
+			"source": {
+				"kind": "client",
+				"ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range"
+			}
 		},
 		{
 			"id": "barrens-baeldun-ramparts-846-2",
 			"faction": "Horde",
 			"quest": 846,
 			"objective": 2,
-			"at": { "map": 1413, "x": 48.5, "y": 83.8, "frame": "era" },
+			"at": {
+				"map": 1413,
+				"x": 48.5,
+				"y": 83.8,
+				"frame": "era"
+			},
 			"note": "Revenge of Gann's items drop from Bael'dun Soldiers (23-24) and Riflemen (24-25) on the outer western ramparts, keeping solo players clear of General Twinbraid (30) inside the fortress.",
-			"source": { "kind": "client", "ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range" }
+			"source": {
+				"kind": "client",
+				"ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range"
+			}
 		},
 		{
 			"id": "barrens-baeldun-ramparts-846-3",
 			"faction": "Horde",
 			"quest": 846,
 			"objective": 3,
-			"at": { "map": 1413, "x": 48.5, "y": 83.8, "frame": "era" },
+			"at": {
+				"map": 1413,
+				"x": 48.5,
+				"y": 83.8,
+				"frame": "era"
+			},
 			"note": "Revenge of Gann's items drop from Bael'dun Soldiers (23-24) and Riflemen (24-25) on the outer western ramparts, keeping solo players clear of General Twinbraid (30) inside the fortress.",
-			"source": { "kind": "client", "ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range" }
+			"source": {
+				"kind": "client",
+				"ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range"
+			}
+		},
+		{
+			"id": "ashenvale-felmusk-satyrs-6441",
+			"faction": "Horde",
+			"quest": 6441,
+			"objective": 1,
+			"at": {
+				"map": 1440,
+				"x": 66.8,
+				"y": 52.6,
+				"frame": "era"
+			},
+			"note": "Satyr Horns are collected from the Felmusk satyrs (25-27) north-west of Splintertree Post, avoiding higher-level satyr droppers elsewhere in the zone.",
+			"source": {
+				"kind": "client",
+				"ref": "Felmusk Satyr (3758, 25-26) and Felmusk Felsworn (3762, 25-26) spawn on map 1440 around 66.8,52.6 (era frame)"
+			}
 		}
 	]
 }

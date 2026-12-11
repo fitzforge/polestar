@@ -306,21 +306,16 @@ step Tarren Mill
   zone Hillsbrad Foothills
   turnin 509                          -- Apothecary Lydon, inside
   accept 513                          -- for Master Apothecary Faranell, on the Undercity stop at the end of this guide
-  accept 552                          -- Novice Thaivand, in the town: Helcular's Rod, from the yetis on the way to the town hall
+  accept 552                          -- Novice Thaivand, in the town: Helcular's Rod, worked after Azurelode Mine at the end of this guide
   accept 546                          -- Deathguard Samsa, beside Christoph Jeffcoat: Hillsbrad Human Skulls, from the townsfolk and miners this guide fights next
 
-# ---------------------------------------------------------------- The yeti caves and the town hall
-
-step Helcular's Rod
-  zone Hillsbrad Foothills
-  tip West of Tarren Mill, the Cave and Ferocious Yetis (30-32) fill the Foothill Caverns in the hills; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north carry it too, but they hit hard and come in pairs.
-  collect 3708 quest 552 @44.5,29.4
+# ---------------------------------------------------------------- The town hall
 
 step Hillsbrad Peasants
   when onquest 528
   zone Hillsbrad Foothills
-  tip South-west from the caverns to the fields east of Hillsbrad town: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa.
-  kill 2267 quest 528.1
+  tip West to the eastern fields north of the road, away from Hillsbrad town hall. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa.
+  kill 2267 quest 528.1 @35.4,42.0 map 1424
 
 step Town hall
   when onquest 532
@@ -352,11 +347,6 @@ step High Executor Darthalia
   tip Back east to Tarren Mill.
   turnin 532                          -- High Executor Darthalia
   accept 539
-
-step Tarren Mill
-  zone Hillsbrad Foothills
-  turnin 552                          -- Novice Thaivand
-  note Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside Southshore: leave it.
 
 step Melisara
   when dungeon "City of Dalaran"
@@ -393,6 +383,11 @@ step Foreman Bonds
   kill 2269 quest 539.2
   kill 2305 quest 539.1               -- Inside Azurelode Mine
 
+step Helcular's Rod
+  zone Hillsbrad Foothills
+  tip On your way back north-east to Tarren Mill, work the lower mouth of the Foothill Caverns where Cave Yetis (30-31) spawn without the higher Ferocious Yetis (31-32) or Mountain Lions (33-34) deeper in the hills; about one in sixteen carries the rod.
+  collect 3708 quest 552 @46.4,34.0 map 1424
+
 step Finish the Turtle Meat
   when onquest 7321
   when !has 3712 x10
@@ -419,6 +414,8 @@ step Tarren Mill
   turnin 7321                         -- Christoph Jeffcoat
   turnin 567
   turnin 546                          -- Deathguard Samsa
+  turnin 552                          -- Novice Thaivand
+  note Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside Southshore: leave it.
   accept 533                          -- Krusk, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)
   note Keep Infiltration in your log: its Syndicate (32-35) are over you now, and the 38-39 guide (Alterac and Arathi) works it on its first Tarren Mill loop.
 

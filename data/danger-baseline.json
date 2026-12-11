@@ -2124,33 +2124,6 @@
 			"evidence": "route level 28; Stormheart 30-30, Ravaging Tempest 40-40, Ailgrha Splittusk 38-38; recordings (2026-11-13): done by 44 people (median 29.3), 1 died within 60 yd, 1 abandoned. the storm elementals (Stormheart 30, Ravaging Tempest 40, Ailgrha Splittusk 38, all elite) roam the canyon floor around the Galak camps; the 13 people who died there (recordings) were killed by Grimtotem and Galak where the killer is known, none by these; the step's tip now names them"
 		},
 		{
-			"key": "forever/horde/30-40/01-hillsbrad-foothills.guide|collect 552.1|over",
-			"guide": "forever/horde/30-40/01-hillsbrad-foothills.guide",
-			"goal": "collect 552.1",
-			"kind": "over",
-			"title": "Helcular's Rod",
-			"level": 29.4,
-			"mobs": [
-				"Mountain Lion 32-33 x2",
-				"Hulking Mountain Lion 33-34 x4"
-			],
-			"reason": "mountain lions (32-34) wander past the caverns' mouth; the rod is pinned to the caverns (#1698); 18 people did it (median 31), 1 died there",
-			"evidence": "route level 29.4; Mountain Lion 32-33 x2, Hulking Mountain Lion 33-34 x4; recordings (2026-11-11): done by 18 people at 29-34 (median 31), 1 people died within 60 yd (median level 31), 1 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/01-hillsbrad-foothills.guide|collect 552.1|pack",
-			"guide": "forever/horde/30-40/01-hillsbrad-foothills.guide",
-			"goal": "collect 552.1",
-			"kind": "pack",
-			"title": "Helcular's Rod",
-			"level": 29.4,
-			"mobs": [
-				"38 spawns 31+"
-			],
-			"reason": "the caverns' yetis (30-32) stand close; the rod is pinned to them (#1698); 18 people did it (median 31), 1 died there",
-			"evidence": "route level 29.4; 38 spawns 31+; recordings (2026-11-11): done by 18 people at 29-34 (median 31), 1 people died within 60 yd (median level 31), 1 abandoned"
-		},
-		{
 			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1175.2|rare",
 			"guide": "forever/horde/30-40/02-thousand-needles.guide",
 			"goal": "kill 1175.2",
@@ -3695,37 +3668,6 @@
 			],
 			"reason": "Stormheart walks the canyon floor east of Freewind Post (data: 48-50,41-43), far from the Gravelsnout hills (about 13,15) where the step sends the player; the ore drops from the kobolds (28-29).",
 			"evidence": "route level 28.7 (level model run-rested, Horde, 2026-11-20); Stormheart 30-30; recordings (2026-11-20): done by 11 (median 30.04), deaths 0, abandons 5"
-		},
-		{
-			"key": "forever/horde/07-ashenvale.guide|collect 5062.1|over",
-			"guide": "forever/horde/07-ashenvale.guide",
-			"goal": "collect 5062.1",
-			"kind": "over",
-			"title": "Incendia Agave",
-			"level": 28.7,
-			"mobs": [
-				"Ravaging Tempest 40-40 x5",
-				"Ailgrha Splittusk 38-38 x11",
-				"Ravaging Storm Elemental 38-38 x11",
-				"Ravaging Quake Elemental 38-38 x9",
-				"Ravaging Flood Elemental 38-38 x12",
-				"Ravaging Drought Elemental 38-38 x10"
-			],
-			"reason": "the step picks the agave on the camps' north-western side and its tip names the Ravaging elementals and Ailgrha Splittusk; players' recordings place them at 36-41,35-43 only (26, 22 and 26 people saw them hostile), none north-west of 36,35, where the goal points.",
-			"evidence": "route level 28.7 (level model run-rested, Horde, 2026-11-20); Ravaging Tempest 40-40 x5, Ailgrha Splittusk 38-38 x11, Ravaging Storm Elemental 38-38 x11, Ravaging Quake Elemental 38-38 x9, Ravaging Flood Elemental 38-38 x12, Ravaging Drought Elemental 38-38 x10; recordings (2026-11-20): done by 24 (median 30.16), deaths 3, abandons 5"
-		},
-		{
-			"key": "forever/horde/07-ashenvale.guide|collect 5062.1|pack",
-			"guide": "forever/horde/07-ashenvale.guide",
-			"goal": "collect 5062.1",
-			"kind": "pack",
-			"title": "Incendia Agave",
-			"level": 28.7,
-			"mobs": [
-				"58 spawns 30+"
-			],
-			"reason": "the step picks the agave on the camps' north-western side and its tip names the Ravaging elementals and Ailgrha Splittusk; players' recordings place them at 36-41,35-43 only (26, 22 and 26 people saw them hostile), none north-west of 36,35, where the goal points.",
-			"evidence": "route level 28.7 (level model run-rested, Horde, 2026-11-20); 58 spawns 30+; recordings (2026-11-20): done by 24 (median 30.16), deaths 3, abandons 5"
 		},
 		{
 			"key": "forever/horde/30-40/02-thousand-needles.guide|collect 1366.1|over",
@@ -8677,20 +8619,6 @@
 			],
 			"reason": "a rare (Ghost Howl, 12) not needed for the goal; the step's Careful tip names it",
 			"evidence": "route level 8.6 (level model on the 0.4.2 danger-gate branch, 2026-11-20); Ghost Howl 12-12; recordings (2026-11-20 index): done by 32 (median 8.29), deaths 0, abandons 0; 30 of the 32 people at 9.6 or under; Ghost Howl met by 10 people, killed nobody"
-		},
-		{
-			"key": "forever/horde/07-ashenvale.guide|collect 5062.1|elite",
-			"guide": "forever/horde/07-ashenvale.guide",
-			"goal": "collect 5062.1",
-			"kind": "elite",
-			"title": "Incendia Agave",
-			"level": 28.7,
-			"mobs": [
-				"Ailgrha Splittusk 38-38 x7",
-				"Ravaging Tempest 40-40 x3"
-			],
-			"reason": "the step picks the agave on the camps' north-western side and its Careful tip names the Ravaging elementals and Ailgrha Splittusk (38, elite) south and east of the camps (as the over row for this goal: players' recordings place them at 36-41,35-43 only)",
-			"evidence": "route level 28.7 (level model on the 0.4.2 danger-gate branch, 2026-11-20); Ailgrha Splittusk 38-38 x7, Ravaging Tempest 40-40 x3; recordings (2026-11-20 index): done by 35 (median 30.23), deaths 2, abandons 12; 9 of the 35 people at 29.7 or under; in the whole archive Ailgrha Splittusk killed 1 player and the Ravaging Tempests 3"
 		},
 		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 662.2|pack",

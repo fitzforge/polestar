@@ -179,8 +179,8 @@ step Warsong lumber camp
   accept 6503                         -- Kuray'bin
 
 step Ashenvale Outrunners
-  tip The night elf Ashenvale Outrunners (23-24) stalk the woods south and south-east of the lumber camp; they stealth, so watch for them.
-  kill 12856 quest 6503 @72.5,69.5 map 1440
+  tip The night elf Ashenvale Outrunners (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts.
+  kill 12856 quest 6503 @71.0,72.6 map 1440
 
 step Warsong lumber camp
   tip Back to Kuray'bin at the lumber camp, on the road north to Splintertree.
@@ -209,8 +209,8 @@ step Splintertree Post
   vendor nearest
 
 step Felmusk satyrs
-  tip North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning.
-  collect 5481 quest 6441
+  tip North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning.
+  collect 5481 quest 6441 @66.8,52.6 map 1440
 
 step Shadumbra
   when turnedin 6383
@@ -580,7 +580,7 @@ step Incendia Agave
   zone Thousand Needles
   tip Back east past Whitereach Post: the Incendia Agave grows on the ground among the Grimtotem camps below Darkcloud Pinnacle. Start with the three plants close together at the camps' north-western edge, where the arrow points, and stay on that side; the agave comes back while you work.
   tip Careful: the Ravaging elementals (38-40) and Ailgrha Splittusk (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them.
-  collect 12732 x10 quest 5062 @33.3,33.4 map 1441 -- Incendia Agave
+  collect 12732 x10 quest 5062 @33.4,33.9 map 1441 -- Incendia Agave
 
 step Roguefeather Den
   zone Thousand Needles
