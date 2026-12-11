@@ -1,7 +1,8 @@
 ---
 section: players
 ---
-- Group Finder: auto-group now only matches players within reach (the same
-  zone or within 10 levels), keeping players further away in the list for a
-  manual invite, and a new "Same zone only" switch filters both the match list
-  and auto-group to your current zone (thanks alazare619 (Discord)).
+- Group Finder: it now lists and groups you only with players in your own
+  zone, on the quest you are doing there ("Same zone only", on by default;
+  turn it off to also see players elsewhere). With it off, auto-group still
+  only matches players within reach: your zone, or within 10 levels (thanks
+  alazare619 (Discord)).
