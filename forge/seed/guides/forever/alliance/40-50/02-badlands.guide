@@ -17,8 +17,10 @@ next forever/40-50/shendralas
 # Opens at Thelsamar, where the Riverglades guide's flight lands (Ghak's mushrooms for the Uldaman dig), then Hammertoe's
 # Digsite and Garek. Scrounging (733) is handed to Sigrun on 30-40/06, so the digsite stop here is only for the optional
 # Fiery Blaze Enchantments (fix round 1, 0.4.0: 40-50/01 no longer flies Ironforge -> Thelsamar -> back for Ghak).
-# Safety Checks (97617), taken from Dorgaron on 30-40/06's Badlands loop: its Pristine Mattock lies at Agmond's End among
-# the Stonevault Shamans (40-41) beside Murdaloc (42), taken here with him, and Dorgaron takes the quest on the ride north.
+# Safety Checks (97617) and Indurium (1108), taken on 30-40/06's Badlands loop: Agmond's End's Stonevault troggs
+# (39-41) drop the Indurium Flakes and remaining Unstudied Artifacts beside Murdaloc (42) and the Pristine Mattock;
+# Martek takes Indurium in the Valley of Fangs and opens News for Fizzle (1137) for 40-50/04, and Dorgaron takes Safety
+# Checks on the ride north.
 
 step Thelsamar
   zone Loch Modan
@@ -42,16 +44,29 @@ step Garek
 
 step Agmond's End
   zone Badlands
-  tip Dorgaron's Pristine Mattock lies in the middle of the Stonevault trogg camp, where Murdaloc walks.
+  tip Dorgaron's Pristine Mattock lies in the middle of the Stonevault trogg camp, where Murdaloc walks; the Stonevault troggs here also drop Indurium Flakes for Martek and any remaining Unstudied Artifacts for Dorgaron.
   tip Careful: Zaricotl (level 55-56, rare) patrols the southern ridge above Agmond's End: work the northern excavation entrance first and pull troggs one at a time away from the ridge.
   kill 2945 quest 739 @49.6,66.3 map 1418 -- Murdaloc
   kill 2893 quest 739 @49.7,64.3 map 1418 -- Stonevault Bonesnapper
+  collect 5797 quest 1108 @47.3,69.9 map 1418 -- Indurium Flake
+  collect 278402 quest 97617 @47.3,69.9 map 1418 -- Unstudied Artifact
   collect 278404 quest 97617 @49.3,68.3 map 1418 -- Pristine Mattock
 
 step Valley of Fangs
   when complete 705
   turnin 705                          -- Rigglefuzz: Blue Pearls from Stranglethorn
   note Rigglefuzz's next quest pays no experience: skip it.
+
+step Martek the Exiled
+  when onquest 1108
+  zone Badlands
+  tip Martek the Exiled camps right beside Rigglefuzz in the Valley of Fangs.
+  turnin 1108                         -- Martek the Exiled
+
+step Martek the Exiled
+  when turnedin 1108
+  zone Badlands
+  accept 1137                         -- News for Fizzle: for Fizzle Brassbolts at the Mirage Raceway in Tanaris, keep it
 
 step Lotwil Veriatus
   zone Badlands

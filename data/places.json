@@ -3771,6 +3771,44 @@
 					"ref": "Dark Iron Lookout (8566) cluster at 51.9-53.6, 58.0-58.8 vs Dark Iron Sentry (8504) towers in data/forever/npcs.json."
 				}
 			]
+		},
+		{
+			"id": "al4050-1108-west-slope",
+			"faction": "Alliance",
+			"quest": 1108,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 47.3,
+				"y": 69.9,
+				"frame": "era"
+			},
+			"note": "Agmond's End: pin Indurium Flakes to the western Stonevault Bonesnapper slope (47.3,69.9), over 100 yards clear of Zaricotl on the eastern ridge.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Stonevault Bonesnapper (2893) spawn at 47.3,69.9 drops Indurium Flake (5797) at 21.0% in data/forever/items.json; 107.2 yd from nearest Zaricotl (2931) point."
+				}
+			]
+		},
+		{
+			"id": "al4050-97617-west-slope",
+			"faction": "Alliance",
+			"quest": 97617,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 47.3,
+				"y": 69.9,
+				"frame": "era"
+			},
+			"note": "Agmond's End: pin remaining Unstudied Artifacts to the western Stonevault Bonesnapper slope (47.3,69.9), over 100 yards clear of Zaricotl.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Stonevault Bonesnapper (2893) spawn at 47.3,69.9 drops Unstudied Artifact (278402) in data/forever/items.json; 107.2 yd from nearest Zaricotl (2931) point."
+				}
+			]
 		}
 	]
 }

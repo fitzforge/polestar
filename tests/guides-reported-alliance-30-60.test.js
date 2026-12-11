@@ -1461,7 +1461,7 @@ test('forever/alliance/30-40/06-badlands.guide: final review: Rigglefuzz on the 
 		const i = at(list, `turnin ${q}`, is('turnin', q));
 		assert.ok(chest < i && i < theldurin, `turnin ${q} between the chest and Theldurin`);
 	}
-	assert.ok(!goals('forever/alliance/40-50/02-badlands.guide').some(({ goal }) => is('turnin', 1108)(goal) || is('turnin', 703)(goal)), 'not carried to 40-50');
+	assert.ok(!goals('forever/alliance/40-50/02-badlands.guide').some(({ goal }) => is('turnin', 703)(goal)), '703 not carried to 40-50');
 });
 
 // Final route review, 30-40 (2026-11-07): Alliance Wetlands & Hillsbrad put Druid training between Elling Trias's
@@ -4050,7 +4050,7 @@ test("forever/alliance/50-60/01-burning-steppes.guide: Feeshy's report: Ravencre
 });
 
 describe('alliance-40-50 route rework', () => {
-	test('01-stranglethorn-vale: adds 1182/97420/1395/580 and runs northern loop before Bloodsail and gorillas', { skip }, () => {
+	test('01-stranglethorn-vale: adds 1182/97420/1395/580, runs northern loop before Bloodsail/gorillas, and gates Desolace hand-ins 1457/1467', { skip }, () => {
 		const list = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 		const kur = at(list, 'turnin 622', is('turnin', 622));
 		const gor = at(list, 'collect 606', (g) => g.t === 'collect' && g.quest === 606);
@@ -4062,6 +4062,10 @@ describe('alliance-40-50 route rework', () => {
 		const a1395 = at(list, 'accept 1395', is('accept', 1395));
 		const t1395 = at(list, 'turnin 1395', is('turnin', 1395));
 		assert.ok(a1395 < t1395, 'Supplies for Nethergarde runs Darkshire -> Nethergarde Keep');
+		const t1457 = list[at(list, 'turnin 1457', is('turnin', 1457))];
+		const t1467 = list[at(list, 'turnin 1467', is('turnin', 1467))];
+		assert.ok(holdsQuest(t1457.step, 1457), 'turnin 1457 gated with when onquest 1457');
+		assert.ok(holdsQuest(t1467.step, 1467), 'turnin 1467 gated with when onquest 1467');
 	});
 
 	test('01b-riverglades: removes level 44 grind, promotes 94885/96081/95267 solo, defers pirate wave 2 after Western Front', { skip }, () => {
@@ -4077,13 +4081,22 @@ describe('alliance-40-50 route rework', () => {
 		at(list, 'accept 95296', is('accept', 95296));
 	});
 
-	test('02-badlands: cuts early Hinterlands detour, adds 712, pins 739 away from Zaricotl', { skip }, () => {
+	test('02-badlands: cuts early Hinterlands detour, adds 712 and deferred 1108/1137/97617 trogg work, pins Agmond\'s End north of Zaricotl', { skip }, () => {
 		const list = goals('forever/alliance/40-50/02-badlands.guide');
 		assert.ok(!list.some(({ goal }) => goal.t === 'fly' && goal.location === 'Southshore'), 'no early Southshore/Aerie Peak detour');
 		assert.ok(!list.some(({ goal }) => goal.quest === 2880 || goal.quest === 2988), 'Witherbark quests moved to 05-the-hinterlands');
 		at(list, 'turnin 712', is('turnin', 712));
 		const k739 = list[at(list, 'kill 2893 (739)', (g) => g.t === 'kill' && g.quest === 739 && g.npc === 2893)];
 		assert.ok(k739.goal.y && k739.goal.y < 66, 'Stonevault Bonebreakers pinned to northern entrance');
+		const c1108 = at(list, 'collect 5797 (1108)', (g) => g.t === 'collect' && g.quest === 1108 && g.item === 5797);
+		const t1108 = at(list, 'turnin 1108', is('turnin', 1108));
+		const a1137 = at(list, 'accept 1137', is('accept', 1137));
+		assert.equal(list[c1108].s, k739.s, 'Indurium Flakes collected on the Agmond\'s End trogg step');
+		assert.ok(c1108 < t1108 && t1108 < a1137, 'Indurium flakes -> turnin 1108 -> accept 1137 at Martek');
+		assert.ok(holdsQuest(list[t1108].step, 1108), 'Martek turnin 1108 gated with when onquest 1108');
+		assert.ok((list[a1137].step.when || []).some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(1108)), 'Martek accept 1137 gated with when turnedin 1108');
+		const c97617 = at(list, 'collect 278402 (97617)', (g) => g.t === 'collect' && g.quest === 97617 && g.item === 278402);
+		assert.equal(list[c97617].s, k739.s, 'remaining Unstudied Artifacts finished on the Agmond\'s End step');
 	});
 
 	test('03-feralas: takes 95219 and 2741 egg, runs Darnassus then Isle of Dread after Thalanaar', { skip }, () => {
