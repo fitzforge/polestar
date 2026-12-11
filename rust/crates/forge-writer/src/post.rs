@@ -3222,7 +3222,7 @@ pub fn prereq_order(files: &mut [String], data: &Data, route_q: &FxHashSet<u32>,
 			else {
 				continue;
 			};
-			// (The quest's lines in this guide, each with its step's title, `only` and zone.)
+			// (The quest's lines in this guide, each with its step's conditions. A whole step keeps its tips and images.)
 			let mut block: Vec<String> = Vec::new();
 			let mut last_step: Option<usize> = None;
 			for x in k..lines.len() {
@@ -3236,7 +3236,8 @@ pub fn prereq_order(files: &mut [String], data: &Data, route_q: &FxHashSet<u32>,
 					}
 					block.push(lines[s].clone());
 					let e = (s + 1..lines.len()).find(|&y| is_step(&lines[y]) || starts_nonspace(&lines[y])).unwrap_or(lines.len());
-					block.extend(lines[s + 1..e].iter().filter(|l| matches!(head_ws(l), Some("only" | "zone"))).cloned());
+					let whole = (s + 1..e).all(|y| !is_goal(&lines[y]) || (y >= k && refs(&lines[y], q)));
+					block.extend(lines[s + 1..e].iter().filter(|l| matches!(head_ws(l), Some("only" | "zone" | "when")) || (whole && matches!(head_ws(l), Some("tip" | "image")))).cloned());
 					last_step = Some(s);
 				}
 				block.push(lines[x].clone());
@@ -3897,6 +3898,20 @@ mod tests {
 		assert!(!files[0].contains("1511") && files[1].find("accept 1511").unwrap() > files[1].find("turnin 1510").unwrap(), "{files:#?}");
 		// (Its hand-in already in that guide before the prerequisite's goes after its accept, with its step's `when`.)
 		assert!(files[1].find("step Far\n  when onquest 1511\n  turnin 1511").unwrap() > files[1].find("accept 1511").unwrap(), "{files:#?}");
+	}
+
+	#[test]
+	fn cross_guide_group_steps_keep_their_conditions() {
+		let mut data = Data::default();
+		data.quests.insert(99052, serde_json::from_value(serde_json::json!({ "pre": [99051] })).unwrap());
+		let mut files = vec![
+			"step Camp\n  when group 99052\n  tip At camp.\n  accept 99052\n  accept 2\n\nstep Aggor\n  when group 99052\n  tip Aggor is elite.\n  collect 286009 quest 99052.1".to_string(),
+			"step Hand in\n  turnin 99051".to_string(),
+		];
+		prereq_order(&mut files, &data, &FxHashSet::default(), &|_, _| true);
+		assert!(files[0].contains("when group 99052\n  tip At camp.\n  accept 2"), "{}", files[0]);
+		assert!(files[1].contains("step Camp\n  when group 99052\n  accept 99052"), "{}", files[1]);
+		assert!(files[1].contains("step Aggor\n  when group 99052\n  tip Aggor is elite.\n  collect 286009 quest 99052.1"), "{}", files[1]);
 	}
 
 	#[test]
