@@ -561,7 +561,7 @@ local SPECS = {
 			disabled = function() return not ns.Get("ui.minimal") end,
 			help = L["In super compact the goal's bar is rounded into a pill; off, its corners are square."],
 			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
-		{ kind = "toggle", key = "ui.minimalDetailTip", label = L["Details on hover"], child = true, new = "0.4.5",
+		{ kind = "toggle", key = "ui.minimalDetailTip", label = L["Hide details"], child = true, new = "0.4.5",
 			disabled = function() return not ns.Get("ui.minimal") end,
 			help = L["In super compact the dim line under the goal (the quest it starts or is for, where its item drops, its drop chance, the guide's note) moves into the goal's tooltip, so the bar holds the goal alone. Warnings stay on the bar."],
 			search = "details, detail line, second line, sub line, subline, note, hover, tooltip, hide, clean, super compact" },

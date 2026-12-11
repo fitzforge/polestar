@@ -309,6 +309,16 @@ GF.Part(function(GF)
 	-- slim bar (GuideFrameLayout.lua placeMini); every compact mode trim holds in it too, so it counts as compact.
 	local function minimal() return ns.Get("ui.minimal") and true or false end
 	local function compact() return (ns.Get("ui.compact") or minimal()) and true or false end
+	-- Super compact on a dungeon's step, or with "Hide details" (ui.minimalDetailTip): the goal alone on its
+	-- line, the detail under it in its tooltip (paintRow, goalTooltip). A layout adding lines under the goal
+	-- (Atlas: the objective's quest) leaves them out too.
+	local function detailsAway()
+		if not minimal() then return false end
+		if ns.Get("ui.minimalDetailTip") then return true end
+		local E = Engine()
+		return E and E.GuideKind and E.GuideKind() == "dungeon" or false
+	end
+	GF.DetailsAway = detailsAway
 	local function transparent() return ns.Get("ui.style") == "transparent" end
 
 	-- A string that follows the window's style (outlined when the window is bare on the world: the transparent
@@ -686,7 +696,7 @@ GF.Part(function(GF)
 		-- A region row's whole sub-line, which the row may cut short to keep one line (a gathering step with no area
 		-- safe yet: "No safe water yet  ·  Zephras Isle from level 8").
 		if row.psSubTip then lines[#lines + 1] = { row.psSubTip, Theme.Color("textDim") } end
-		-- Super compact's goal on a dungeon's step or with Details on hover: the detail its line leaves out (paintRow).
+		-- Super compact's goal on a dungeon's step or with Hide details: the detail its line leaves out (paintRow).
 		if row.psSubAway then lines[#lines + 1] = { row.psSubAway, Theme.Color("textDim") } end
 		if goal.quest then
 			local title = UI.QuestTitle(goal.quest) or (goal.subjectKind == "quest" and goal.subject) or nil
@@ -1244,17 +1254,13 @@ GF.Part(function(GF)
 		end
 		local sub = UI.GoalSubline(goal, person.Where:IsShown() and person.psPlace and person.psPlace.map or nil, noParty, noMissing, noEscort, noFinder)
 		if goal.unavailable and noReason then sub = nil end
-		-- Super compact on a dungeon's step, or with "Details on hover" (ui.minimalDetailTip): the goal alone on
-		-- its line, its dim detail ("Prerequisite quests first, about 5 min.", "Starts the quest …", "Needed
-		-- for …") in its tooltip (goalTooltip); the warnings stay on it.
+		-- Super compact's goal alone on its line (detailsAway): its dim detail ("Prerequisite quests first, about
+		-- 5 min.", "Starts the quest …", "Needed for …") in its tooltip (goalTooltip); the warnings stay on it.
 		local away
-		if minimal() and (sub or who) then
-			local E = Engine()
-			if ns.Get("ui.minimalDetailTip") or E and E.GuideKind and E.GuideKind() == "dungeon" then
-				away = sub
-				if who and not goal.unavailable then away = away and (who .. "  \194\183  " .. away) or who end
-				sub, who = nil, nil
-			end
+		if (sub or who) and detailsAway() then
+			away = sub
+			if who and not goal.unavailable then away = away and (who .. "  \194\183  " .. away) or who end
+			sub, who = nil, nil
 		end
 		r.psSubAway = away
 		if warn then

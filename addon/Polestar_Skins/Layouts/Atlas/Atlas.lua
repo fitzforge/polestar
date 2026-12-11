@@ -1611,11 +1611,11 @@ end)
 local BANNER_ROLE = { bags = "warning", away = "npc", train = "npc", riding = "npc", skipped = "textMuted", questSkip = "textMuted" }
 local function bannerLook(banner, mode)
 	local W = P.Widgets
-	if banner.Fill then banner.Fill:SetShown(mode == nil) end
-	-- Super compact's banner is plain text (the live window, either bar: GF.Minimal): no tint, edge or rule.
+	-- Super compact's banner is plain text (the live window, either bar: GF.Minimal): no fill, tint, edge or rule.
 	local G = P.UI and P.UI.GuideFrame
 	local w = windowOf(banner)
 	local plain = G and w ~= nil and w == G.frame and G.Minimal and G.Minimal() or false
+	if banner.Fill then banner.Fill:SetShown(mode == nil and not plain) end
 	if banner.Rule then
 		banner.Rule:SetShown(mode ~= "card" and not plain and (not G or not G.On or G.On("rules")))
 	end
@@ -2775,6 +2775,9 @@ local function goalRow(row, goal, info)
 	-- on the line under it, with no level (#3438, #3876: the guide window
 	-- shows no quest level anywhere).
 	if goal.t == "accept" or goal.t == "turnin" then return end
+	-- Super compact with the goal alone on its line (GF.DetailsAway): the quest is in its tooltip already.
+	local G = frame()
+	if G and G.DetailsAway and G.DetailsAway() then return end
 	local title = Core.questTitle(goal.quest)
 	if not (title and row.Sub) then return end
 	local sub = row.Sub:IsShown() and row.Sub:GetText() or nil

@@ -124,7 +124,7 @@ test('While you are here stays as plain text under the goal in super compact, fo
 	assert.equal(back.height, full.height, 'the window as it was');
 });
 
-test("super compact's Details on hover moves the line under the goal into its tooltip, only while it is on", () => {
+test("super compact's Hide details moves the line under the goal into its tooltip, only while it is on", () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'],
 		script: SCRIPT.replace('x = 60, y = 60 }', 'x = 60, y = 60, note = "By the farm fence" }').replace(/-- Up by the vermin[\s\S]*emit\(out\)/, `
 local function line()

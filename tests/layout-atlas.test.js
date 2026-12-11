@@ -515,6 +515,52 @@ emit(out)`,
 	assert.equal(out.skipLabel, false, 'Skip is its glyph alone under Atlas');
 });
 
+// Super compact under Atlas: Hide details leaves the goal alone on its line (Atlas adds no quest line back), and a
+// notice stays plain text (Atlas shows no fill behind it).
+test('super compact under Atlas: Hide details keeps the quest line off, and a notice has no fill', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `
+local w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.setZone("Elwynn Forest", "")
+w.moveTo(1429, 47.6, 37.6)
+w.onQuest(7, { { required = 10, fulfilled = 8 } }, "Kobold Camp Cleanup")
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/mini", pack = "test", title = "Mini", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Vermin", goals = { { t = "kill", target = "Kobold Vermin", npc = 6, count = 10, quest = 7, oi = 1, map = 1429, x = 47.6, y = 35.1 } } },
+} })
+Polestar.CharState().welcomeSeen = 1
+stub.login()
+Polestar.Engine.SetGuide("test/mini")
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.6)
+Polestar.Set("ui.shown", true)
+Polestar.Theme.SetLayout("atlas")
+local GF = Polestar.UI.GuideFrame
+local function sub()
+	GF.Render(); GF.Layout(); stub.advance(1)
+	local r = GF.rows[1]
+	return r.Sub:IsShown() and r.Sub:GetText() or false
+end
+local out = { full = sub() }
+Polestar.Set("ui.minimal", true)
+out.mini = sub()
+Polestar.Set("ui.minimalDetailTip", true)
+out.tip = sub()
+Polestar.Fire("TAB_CLOSED", "test/gone")
+sub()
+local banner = GF.parts.banner
+out.banner = { banner:IsShown(), banner.Fill:IsShown(), banner.Rule:IsShown() }
+emit(out)`,
+	}).emitted;
+	assert.match(String(out.full), /Kobold Camp Cleanup/, 'the full window: Atlas names the quest under its objective');
+	assert.match(String(out.mini), /Kobold Camp Cleanup/, 'super compact, details shown: the quest line stays');
+	assert.equal(out.tip, false, 'Hide details: the goal alone on its line');
+	assert.deepEqual(out.banner, [true, false, false], 'the closed tab notice: plain text, no fill or rule');
+});
+
 // The layout's hooks, captured from a stand-in RegisterLayout, with the
 // window on screen: `h` the hooks, `parts` the window's parts.
 const HOOKS = `${GUIDE}

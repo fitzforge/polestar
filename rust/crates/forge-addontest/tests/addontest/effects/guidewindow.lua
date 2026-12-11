@@ -142,7 +142,7 @@ return {
 				local p = rawget(firstRow(), "psPill")
 				return p and p.rim.psRound or false
 			end },
-		-- Super compact's Details on hover: a note on each of the step's goals, under the goal or in its tooltip.
+		-- Super compact's Hide details: a note on each of the step's goals, under the goal or in its tooltip.
 		["ui.minimalDetailTip"] = { with = { ["ui.minimal"] = true },
 			probe = function()
 				local notes = {}

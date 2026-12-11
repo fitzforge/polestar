@@ -15,7 +15,7 @@ section: players
   the goal's bar too, to move it. The goal stands on a bar of its own over
   the world, with no window behind it; the notices and a heads-up card on
   the window stand there as text. Its Pill bar switch rounds that bar into
-  a pill; Details on hover (off by default) moves the dim line under the
+  a pill; Hide details (off by default) moves the dim line under the
   goal into its tooltip. Its menu
   starts with Open tabs:
   rest the pointer on it to list your guides, switch, or close the one you
