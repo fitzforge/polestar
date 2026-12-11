@@ -685,3 +685,50 @@ emit(r)`);
 	assert.equal(out.picked.names[0], 'Red Cloud Mesa', 'the player\'s pick comes first, however far behind');
 	assert.equal(out.picked.picked, 1);
 });
+
+test('banked gathering-area material (#6049): the arrow points to the banker with the take label, no areaCand or place, and no node markers', () => {
+	const LAKE_A = withMiddle(area(1412, 'Lordamere Lake', 1, box(40, 78, 50, 90), ', aid = 404, stands = "40,80;50,88"'));
+	const LAKE_B = withMiddle(area(1412, 'Fenris Isle', 1, box(20, 30, 28, 40), ', stands = "22,32;26,38"'));
+	const out = engine([LAKE_A, LAKE_B], { level: 20, at: [1411, 32, 29] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 130, 150 end end
+local itemName = Polestar.Compat.GetItemName
+Polestar.Compat.GetItemName = function(id) if id == 6289 then return "Raw Longjaw Mud Snapper" end return itemName(id) end
+Polestar.Materials.Nearest = function(kind)
+	if kind == "bank" then return { id = 8123, name = "Rickle Goldgrubber", map = 1411, x = 26.51, y = 76.47 } end
+end
+Polestar.RegisterGuide({ id = "test/fishbank", pack = "test", title = "Fishing + Cooking 1-300", category = "Professions", kind = "profession", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Fish 28 Raw Longjaw Mud Snapper", goals = {
+		{ t = "collect", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28, gather = { rank = 130, skill = "Fishing", skillLine = 356 }, candidates = { ${LAKE_A}, ${LAKE_B} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+w.bank[6289] = 28
+E.SetGuide("test/fishbank"); stub.advance(0.6)
+local function snap()
+	local t = N.GetTarget()
+	return {
+		map = t and t.map or false, x = t and t.x or false, y = t and t.y or false,
+		label = t and t.label or false,
+		areaCand = t and t.areaCand ~= nil or false,
+		place = t and t.place or false,
+		wants = #E.StepNodeWants(1),
+	}
+end
+local banked = snap()
+E.PickArea(1, 1, 2); stub.advance(0.6)
+local afterPick = snap()
+w.bank[6289] = 0
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); stub.advance(0.6)
+local fishing = snap()
+emit({ banked = banked, afterPick = afterPick, fishing = fishing })`);
+	assert.deepEqual(out.banked, {
+		map: 1411, x: 26.51, y: 76.47,
+		label: 'Take Raw Longjaw Mud Snapper',
+		areaCand: false, place: false, wants: 0,
+	});
+	assert.deepEqual(out.afterPick, out.banked, 'picking another fishing area still keeps the waypoint cleanly on the banker');
+	assert.equal(out.fishing.areaCand, true, 'with the bank empty, the arrow switches to the fishing area');
+	assert.equal(out.fishing.place, 'Fenris Isle');
+	assert.match(out.fishing.label, /^Fish for Raw Longjaw Mud Snapper in /);
+	assert.equal(out.fishing.wants, 1);
+});

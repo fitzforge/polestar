@@ -1269,3 +1269,70 @@ emit({ text = plain(row.Text:GetText()), person = GF.parts.person:IsShown(), hea
 		assert.deepEqual(rest, { person: false, head: true, node: true, titleSize: true, meterOut: true, meterTop: -8 }, name);
 	}
 });
+
+test('a gathering-area material held in the bank or mail (#6049): the get step shows the banker or mailbox instead of the areas', () => {
+	const FISHING = `{ id = "test/fishbank", pack = "test", title = "Fishing + Cooking 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		steps = {
+			{ title = "Fish 28 Raw Longjaw Mud Snapper", goals = {
+				{ t = "collect", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28, gather = { rank = 130, skill = "Fishing", skillLine = 356 }, candidates = {
+					{ map = 1429, x = 44, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 10, count = 7, area = "Lordamere Lake", poly = "40,60;48,60;48,68;40,68", stands = "42,62" },
+					{ map = 1429, x = 54, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 9, count = 10, area = "Fenris Isle", poly = "50,60;58,60;58,68;50,68", stands = "52,62" },
+				} },
+			} },
+		} }`;
+	const out = run(`
+C.GetSkillRank = function(line) if line == 356 then return 130, 150 end end
+C.GetSkillLineName = function(line) return line == 356 and "Fishing" or nil end
+local itemName = C.GetItemName
+C.GetItemName = function(id) if id == 6289 then return "Raw Longjaw Mud Snapper" end return itemName(id) end
+Polestar.Materials.Nearest = function(kind)
+	if kind == "bank" then return { id = 8123, name = "Rickle Goldgrubber", map = 1429, x = 48, y = 42 } end
+	if kind == "mailbox" then return { id = 144118, name = "Mailbox", map = 1429, x = 49, y = 42 } end
+end
+w.bank[6289] = 28
+`, `${GET_ROWS}
+local function shownAreas()
+	local f, n = GF.RegionFrame("get"), 0
+	for _, r in ipairs(f and f.Areas or {}) do if r:IsShown() then n = n + 1 end end
+	return n, f and f.psSpawns and f.psSpawns:IsShown() or false
+end
+GF.Layout(); stub.advance(1)
+local view = E.GetStepView(E.GetStepIndex())
+local bankModel = E.KindModel("get", view, "profession")
+local bankRows = getRows()
+local bankAreas, bankSpawns = shownAreas()
+w.bank[6289] = 0
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED")
+function GetInboxNumItems() return 1 end
+function GetInboxHeaderInfo() return nil, nil, nil, 0, 0, 0, 0, 1 end
+function GetInboxItem(i, a) if i == 1 and a == 1 then return "Raw Longjaw Mud Snapper", 6289, nil, 28 end end
+stub.fire("MAIL_INBOX_UPDATE"); stub.advance(1); GF.Layout(); stub.advance(0.5)
+view = E.GetStepView(E.GetStepIndex())
+local mailModel = E.KindModel("get", view, "profession")
+local mailRows = getRows()
+local mailAreas, mailSpawns = shownAreas()
+emit({
+	bank = { ways = bankModel.items[1].ways, rows = bankRows, areas = bankAreas, spawns = bankSpawns },
+	mail = { ways = mailModel.items[1].ways, rows = mailRows, areas = mailAreas, spawns = mailSpawns },
+})`, FISHING, 'test/fishbank');
+	assert.deepEqual(out.bank.ways, [{ way: 'bank', npc: 'Rickle Goldgrubber', map: 1429, goalIndex: 1, current: true }]);
+	assert.equal(out.bank.areas, 0, 'no fishing areas listed when held in bank');
+	assert.equal(out.bank.spawns, false, 'no node spawns row when held in bank');
+	assert.deepEqual(out.bank.rows, [{
+		text: 'Get Raw Longjaw Mud Snapper',
+		sub: 'Take it from your bank  ·  Rickle Goldgrubber  ·  Elwynn Forest',
+		way: 'bank',
+		on: false,
+		button: 'Guide me',
+	}]);
+	assert.deepEqual(out.mail.ways, [{ way: 'mail', map: 1429, goalIndex: 1, current: true }]);
+	assert.equal(out.mail.areas, 0, 'no fishing areas listed when held in mail');
+	assert.equal(out.mail.spawns, false, 'no node spawns row when held in mail');
+	assert.deepEqual(out.mail.rows, [{
+		text: 'Get Raw Longjaw Mud Snapper',
+		sub: 'Take it from your mail  ·  Elwynn Forest',
+		way: 'mail',
+		on: false,
+		button: 'Guide me',
+	}]);
+});
