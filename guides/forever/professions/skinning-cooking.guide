@@ -574,7 +574,6 @@ step Use Recipe: Big Bear Steak
   use 3734
 
 step Train Expert Skinning
-  when !knows 3397
   only Alliance
   train Skinning Expert
 
@@ -708,7 +707,6 @@ step Use Recipe: Strider Stew
   use 5486
 
 step Train Journeyman Skinning
-  when !knows 6416
   only Horde
   train Skinning Journeyman
 
@@ -1290,7 +1288,6 @@ step Use Recipe: Roast Raptor
   use 12228
 
 step Train Artisan Skinning
-  when !knows 15855
   train Skinning Artisan
 
 step Go to a cooking fire

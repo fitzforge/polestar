@@ -267,3 +267,34 @@ test('a side draft keeps its steps\' gates (Fishing + Cooking: a recipe known al
 	assert.deepEqual(ownLines(buy, true), ['  when !knows 7751', '  tip The next Cooking recipe.', '  buy 6325 x1 nearest']);
 	assert.deepEqual(ownLines(buy, false), ['  tip The next Cooking recipe.', '  buy 6325 x1 nearest']);
 });
+
+// Needs no reference data.
+test('the steps the blend adds itself take a routed step\'s fork way\'s lines, never the step\'s own gate (#5848)', () => {
+	const { wayOf } = require('../tools/lib/professions/pairs');
+	// A recipe step on a fork way: its `!knows` is its own.
+	assert.deepEqual(wayOf({ when: ['knows 9964', '!knows 3763'], onWay: ['knows 9964'] }), ['knows 9964']);
+	// Off every fork: the blend's steps carry nothing.
+	assert.equal(wayOf({ when: ['!knows 3763'], onWay: [] }), null);
+	// A draft's block: its `when` lines are its forks, as before.
+	assert.deepEqual(wayOf({ when: ['!knows 7751'] }), ['!knows 7751']);
+	assert.equal(wayOf({ when: [] }), null);
+});
+
+// Needs no reference data: it reads the committed guides.
+test('a gathering rank\'s training step never carries the gates of the recipe step before it (#5848)', () => {
+	// The blend trains the gathering rank on a crafting trainer's visit ("Train Expert Skinning" after "Learn Fine
+	// Leather Belt"): the rank's step is on the visit's fork way, never under the recipe's own gate. A recipe step
+	// always holds one of its own, so a rank's step that carries them all copied them: a player who knew the recipe
+	// already never saw the rank trained, and the skill stayed at its cap.
+	const gated = [];
+	for (const [file, G] of PAIRS) {
+		const all = steps(read(file));
+		all.forEach((s, i) => {
+			const p = all[i - 1];
+			if (!s.title.startsWith('Train ') || !s.title.endsWith(` ${G}`) || !p || !p.lines.some((l) => /^(learn|use) [0-9]+/.test(l))) return;
+			const own = p.lines.filter((l) => l.startsWith('when '));
+			if (own.length && own.every((l) => s.lines.includes(l))) gated.push(`${file}: "${s.title}" carries ${own.join(' & ')} from "${p.title}"`);
+		});
+	}
+	assert.deepEqual(gated, []);
+});
