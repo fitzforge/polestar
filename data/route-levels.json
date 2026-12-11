@@ -22,72 +22,72 @@
 				57.94
 			],
 			"forever/alliance/02-westfall": [
-				12.08,
-				18
+				12.07,
+				17.47
 			],
 			"forever/alliance/03-darkshore": [
-				16.08,
-				19.52
+				15.7,
+				19.32
 			],
 			"forever/alliance/03-darkshore-return": [
-				21.58,
-				23.45
+				21.24,
+				23.34
 			],
 			"forever/alliance/03-loch-modan": [
-				18.56,
-				22.24
+				18.18,
+				22.07
 			],
 			"forever/alliance/04-redridge-mountains": [
-				25.79,
+				25.66,
 				27.66
 			],
 			"forever/alliance/05-duskwood": [
-				27.32,
-				28.99
+				27.21,
+				28.92
 			],
 			"forever/alliance/06-ashenvale": [
-				22.88,
-				26.22
+				22.6,
+				26.21
 			],
 			"forever/alliance/06-wetlands": [
-				28.68,
-				31.51
+				28.52,
+				31.54
 			],
 			"forever/alliance/07-thousand-needles": [
-				31.28,
-				32.1
+				31.23,
+				32.13
 			],
 			"forever/alliance/30-40/01-hillsbrad-foothills": [
-				31.87,
-				32.89
+				31.83,
+				32.85
 			],
 			"forever/alliance/30-40/02-desolace": [
-				34.5,
-				35.7
+				34.26,
+				35.48
 			],
 			"forever/alliance/30-40/03-ashenvale": [
-				32.67,
-				33.63
+				32.57,
+				33.52
 			],
 			"forever/alliance/30-40/04-stranglethorn-vale": [
-				33.44,
-				34.66
+				33.25,
+				34.51
 			],
 			"forever/alliance/30-40/04b-stranglethorn-vale": [
-				35.56,
-				36.52
+				35.25,
+				36.26
 			],
 			"forever/alliance/30-40/05-arathi-highlands": [
-				36.34,
-				38.14
+				36.05,
+				37.85
 			],
 			"forever/alliance/30-40/06-badlands": [
-				38.01,
-				38.85
+				37.66,
+				38.39
 			],
 			"forever/alliance/30-40/06b-desolace": [
-				38.41,
-				38.97
+				38.22,
+				38.93
 			],
 			"forever/alliance/40-50/01-stranglethorn-vale": [
 				38.82,
@@ -143,27 +143,27 @@
 			],
 			"forever/alliance/dwarf/01-dun-morogh": [
 				1,
-				14.16
+				13.985
 			],
 			"forever/alliance/gnome/01-dun-morogh": [
 				1,
-				14.03
+				13.87
 			],
 			"forever/alliance/human/01-elwynn-forest": [
 				1,
-				12.08
+				12.07
 			],
 			"forever/alliance/nightelf/01-teldrassil": [
 				1,
-				12.94
+				12.61
 			],
 			"forever/alliance/nightelf/02-darkshore": [
-				12.94,
-				15.71
+				12.61,
+				15.32
 			],
 			"forever/alliance/skyborne/01-zephras-isle": [
 				1,
-				14.87
+				14.74
 			]
 		},
 		"Horde": {
