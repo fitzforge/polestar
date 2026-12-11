@@ -1021,7 +1021,7 @@ step Maerion Thaelemaches
 
 step Blind Vengeance
   when onquest 97010
-  tip South-west to the Horde Mage Tower, on the way to Mazzogore: climb to the top and throw Maerion's Explosive Runeshard to signal the attack.
+  tip South-west to the Horde Mage Tower, on the way to Mazzogore: climb to the top floor to signal the attack.
   tip Careful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly.
   use 276145 quest 97010.1 @53.5,33.4   -- Explosive Runeshards detonated
 
