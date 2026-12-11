@@ -36,8 +36,8 @@
 --   * Tracker title: the block's OnEnter (HookScript, once per block): the
 --     lines on the tooltip the client shows there, else a tooltip of its own.
 --   * Quest details: QuestInfo_Display; the mark after QuestInfoTitleHeader
---     when template.elements holds QuestInfo_ShowTitle, and a section under
---     the last element.
+--     with the lines on hover when template.elements holds
+--     QuestInfo_ShowTitle, and a section under the last element.
 --   * Gossip and greeting quest buttons: the mark after the title and the
 --     lines on hover (GossipAvailableQuestButtonMixin / GossipActiveQuestButtonMixin
 --     Setup, QuestFrameGreetingPanel's OnShow).
@@ -445,6 +445,29 @@ end
 ---------------------------------------------------------------------------
 
 local section
+local titleHover
+
+local function syncTitleHover()
+	if not (enabled and QuestInfoTitleHeader and ourText[QuestInfoTitleHeader]) then
+		if titleHover then
+			titleHover:Hide()
+			onLeave(titleHover)
+		end
+		return
+	end
+	if not titleHover then
+		titleHover = ns.CreateFrameUnder("Frame", nil, QuestInfoFrame)
+		titleHover:EnableMouse(true)
+		titleHover:Hide()
+		hoverable(titleHover, function() return questOf[QuestInfoTitleHeader] end)
+	end
+	local parent = (QuestInfoTitleHeader.GetParent and QuestInfoTitleHeader:GetParent()) or QuestInfoFrame
+	if parent and titleHover:GetParent() ~= parent then titleHover:SetParent(parent) end
+	titleHover:ClearAllPoints()
+	titleHover:SetAllPoints(QuestInfoTitleHeader)
+	titleHover:Show()
+end
+QG.TitleHover = function() return titleHover end
 
 local function lowestShown(frame, low)
 	for _, r in ipairs({ frame:GetRegions() }) do
@@ -511,6 +534,7 @@ local function onInfoDisplay(template, _, _, material)
 	local parchment = isParchmentMaterial(material)
 	if QuestInfoTitleHeader and hasTitleElement(template) then
 		mark(QuestInfoTitleHeader, q, parchment and KIND_DETAIL or KIND_DETAIL_DARK)
+		syncTitleHover()
 	end
 	if not enabled then return end
 	local text = detailText(q, parchment)
@@ -656,6 +680,7 @@ function redraw()
 		restore(obj)
 		if enabled then apply(obj) end
 	end
+	syncTitleHover()
 end
 
 local function sync()
@@ -668,6 +693,7 @@ local function sync()
 		for obj in pairs(ourText) do restore(obj) end
 		if section then section:Hide() end
 	end
+	syncTitleHover()
 end
 
 ns.On("SETTING_CHANGED", function(path)
