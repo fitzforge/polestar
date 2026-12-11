@@ -6786,14 +6786,86 @@
 			{
 				"a": [
 					"turnin",
-					134
+					324
 				],
 				"b": [
 					"task",
-					323
+					1249
 				],
 				"faction": "Alliance",
-				"why": "Work Proving Your Worth on the Duskwood return (07-thousand-needles) at about level 31 on the northern graves away from Mor'Ladim, instead of at level 28 in 05-duskwood."
+				"why": "Run Deepwater Tavern (Tapoke Jahn, level 34) after Lightforge Ingots on the Glorin Steelbrow turn-in visit in 30-40/03-ashenvale so the fight happens at a slightly higher level with no extra walking."
+			},
+			{
+				"a": [
+					"task",
+					605
+				],
+				"b": [
+					"task",
+					187
+				],
+				"faction": "Alliance",
+				"why": "Run The Savage Coast (Crystal Spine Basilisks 32-34 and haunted island) before Elder Stranglethorn Tigers (34-35) in 30-40/04-stranglethorn-vale so players reach 34+ before the elder tigers."
+			},
+			{
+				"a": [
+					"turnin",
+					1455
+				],
+				"b": [
+					"task",
+					1456
+				],
+				"faction": "Alliance",
+				"why": "Complete Karnitol's Satchel (1456 -> 1457) on the first Desolace visit (30-40/02) at Sar'theris Strand and turn in 1457 at Ironforge at the end of 30-40/05, retiring the second Desolace revisit (30-40/06b)."
+			},
+			{
+				"a": [
+					"turnin",
+					97329
+				],
+				"b": [
+					"task",
+					601
+				],
+				"faction": "Alliance",
+				"why": "Work Water Elementals (601, level 36-37) after Zul'Kunda and Escort Zimmix in 30-40/04b-stranglethorn-vale so players are close to 36 before fighting them while keeping the western coast sweep linear."
+			},
+			{
+				"a": [
+					"turnin",
+					195
+				],
+				"b": [
+					"task",
+					188
+				],
+				"faction": "Alliance",
+				"why": "Hunt Sin'Dall (188, level 37) right after handing in Lashtail Raptors (195) at Nesingwary's Expedition so players cross level 36 before climbing the hilltop beside camp."
+			},
+			{
+				"a": [
+					"turnin",
+					1421
+				],
+				"b": [
+					"turnin",
+					322
+				],
+				"faction": "Alliance",
+				"why": "Hand Blessed Arm (322) to Grimand Elmore beside the Dwarven District tram on 30-40/05-arathi-highlands' Stormwind stop instead of detouring across Stormwind during 30-40/04's harbor transit."
+			},
+			{
+				"a": [
+					"turnin",
+					732
+				],
+				"b": [
+					"task",
+					1108
+				],
+				"faction": "Alliance",
+				"why": "Defer Agmond's End Stonevault trogg combat (Indurium 1108, Murdaloc's Bonesnappers 739, and Safety Checks' remaining artifacts 97617 against level 39-41 troggs) from 30-40/06-badlands to 40-50/02-badlands, which already clears Agmond's End at 43-44."
 			}
 		],
 		"notes": [
@@ -6993,7 +7065,7 @@
 					151,
 					0
 				],
-				"why": "c14 review (shared Alliance, Dwarf/Gnome/NightElf/Skyborne): the Jansen Stead well vial for Testing the Wells is filled with Poor Old Blanchy's oats in the same fields, on the return to the Jansen Stead after the north loop, as v1 and #416's road-in design have it. c14 sent these starts from the first Sentinel Hill stop back north to the Jansen Stead for the vial alone (02-westfall.guide:178-182), then south to Molsen Farm and Sentinel Hill, then north again for the loop: about 1,000 yd walked twice Chained the other way (vial, then oats) so it meets #621's oats\u2192Blanchy hand-in record: well vial, oats, hand-in in one go (c15 RECORD CONFLICT)."
+				"why": "c14 review (shared Alliance, Dwarf/Gnome/NightElf/Skyborne): the Jansen Stead well vial for Testing the Wells is filled with Poor Old Blanchy's oats in the same fields, on the return to the Jansen Stead after the north loop, as v1 and #416's road-in design have it. c14 sent these starts from the first Sentinel Hill stop back north to the Jansen Stead for the vial alone (02-westfall.guide:178-182), then south to Molsen Farm and Sentinel Hill, then north again for the loop: about 1,000 yd walked twice Chained the other way (vial, then oats) so it meets #621's oats→Blanchy hand-in record: well vial, oats, hand-in in one go (c15 RECORD CONFLICT)."
 			},
 			{
 				"a": [
@@ -7463,7 +7535,7 @@
 					"task",
 					93172
 				],
-				"why": "c14 review: Unwelcome Spirits' Wind Hollow Essences drop from the Wind Hollows (npc 251676), which spawn only around Windsong Lake's refugee camp (56.6-59.8, 26.6-35.3), the same mobs Free the Hollows kills. c14 took Endaria's quest at Valanaar at 10, walked ~1450 yd north to the lake for the hollows (order 122, written 'Wind Hollows drift over the lowlands around Valanaar', 01-zephras-isle:400-402) and came back to the same camp at 13.9 for Free the Hollows (:677). One camp visit with the hermit's quests; Endaria takes it beside Ayessa at the end Chained the other way (essences, then the Hollows) so it meets the earlier review's Hollows\u2192belongings\u2192heirloom records: one camp visit in that order (c15 RECORD CONFLICT)."
+				"why": "c14 review: Unwelcome Spirits' Wind Hollow Essences drop from the Wind Hollows (npc 251676), which spawn only around Windsong Lake's refugee camp (56.6-59.8, 26.6-35.3), the same mobs Free the Hollows kills. c14 took Endaria's quest at Valanaar at 10, walked ~1450 yd north to the lake for the hollows (order 122, written 'Wind Hollows drift over the lowlands around Valanaar', 01-zephras-isle:400-402) and came back to the same camp at 13.9 for Free the Hollows (:677). One camp visit with the hermit's quests; Endaria takes it beside Ayessa at the end Chained the other way (essences, then the Hollows) so it meets the earlier review's Hollows→belongings→heirloom records: one camp visit in that order (c15 RECORD CONFLICT)."
 			},
 			{
 				"a": [
@@ -12777,6 +12849,60 @@
 				],
 				"reason": "Chasing A-Me 01 (4245): the escort from Ironstone Plateau back to Karna Remtravel at Marshal's Refuge, offered once 4244 is handed in. Players' recordings to 2026-12-07: 29 people handed it in to Karna (#5517).",
 				"issue": 5517
+			},
+			{
+				"q": 161,
+				"after": [
+					"turnin",
+					199
+				],
+				"reason": "A Dark Threat Looms (161, 1,350 XP, zero combat): taken from Chief Engineer Hinderweir VII right after 199 on 03-loch-modan and handed to Ashlan Stonesmirk in Dun Modr on 06-wetlands (players' recordings: 39 completions).",
+				"issue": "-"
+			},
+			{
+				"q": 686,
+				"after": [
+					"turnin",
+					683
+				],
+				"reason": "A King's Tribute (686 -> 689 -> 700, 6,200 XP, zero combat): taken from King Magni on 06-wetlands' Ironforge stop, Alterac Granite gathered on 30-40/05's walk north from Southshore to Gavin's Naze, and handed in at Ironforge at the end of 30-40/05.",
+				"issue": "-"
+			},
+			{
+				"q": 689,
+				"after": [
+					"turnin",
+					686
+				],
+				"reason": "A King's Tribute (689, 2,500 XP, zero combat): five Alterac Granite slabs at 41.5,91.3 on the road north from Southshore in 30-40/05.",
+				"issue": "-"
+			},
+			{
+				"q": 700,
+				"after": [
+					"turnin",
+					689
+				],
+				"reason": "A King's Tribute (700, 2,500 XP, zero combat): Grand Mason Marblesten to King Magni Bronzebeard right next door in Ironforge at the end of 30-40/05.",
+				"issue": "-"
+			},
+			{
+				"q": 98071,
+				"after": [
+					"turnin",
+					98219
+				],
+				"reason": "Brewer's Trade (98071, 2,200 XP, zero combat): Brewmeister Bilger in Southshore to friendly Dun Garok right beside the Daggerspine naga shore in 30-40/01 (players' recordings: 19 solo completions).",
+				"issue": "-"
+			},
+			{
+				"q": 1382,
+				"after": [
+					"turnin",
+					1465
+				],
+				"reason": "Strange Alliance (1382, 2,050 XP + Magram kills): taken from Captain Pentigast in Nijel's Point, worked on the north-west edge of Magram Village (32-34 scouts/wranglers) and handed to Uthek the Wise in Gelkis Village on the single Desolace visit (30-40/02) so the late-30s second Desolace revisit can be retired.",
+				"issue": "-"
 			}
 		],
 		"skip": [

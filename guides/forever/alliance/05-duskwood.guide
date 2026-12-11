@@ -47,12 +47,14 @@ next forever/alliance/06-wetlands
 #   27-28) is taken there and worked with Abercrombie's ghoul ribs, which the
 #   same ghouls drop.
 # - Proving Your Worth (323, Skeletal Raiders 27-28, Healers 26-27, Warders
-#   28-29) is accepted here from Sven Yorgen and worked on the Duskwood return
-#   (07-thousand-needles) at about 31 on the northern graves away from Mor'Ladim
-#   (35, elite) and Commander Felstrom (32, rare). The Totem of Infliction
-#   (101) finishes its Ghoul Fangs and Skeleton Fingers here at about 28 on
-#   Flesh Eaters (24-25) and Skeletal Fiends/Horrors (23-25), instead of at
-#   about 26 in 04-redridge-mountains.
+#   28-29 just east of Sven's camp) is worked on the spot from level 28
+#   (`when level>=28`) on the northern graves away from Mor'Ladim's southern
+#   patrol, and Seeking Wisdom (269) goes to Bishop Farthing on the Stormwind
+#   walk: his The Doomed Fleet (270) opens Lightforge Iron in Menethil on
+#   06-wetlands. Below 28 it waits for the Duskwood return. The Totem of
+#   Infliction (101) finishes its Ghoul Fangs and Skeleton Fingers here at about
+#   28 on Flesh Eaters (24-25) and Skeletal Fiends/Horrors (23-25), instead of
+#   at about 26 in 04-redridge-mountains.
 # - Wolves at Our Heels (226) is turned in on the second visit to Sven's camp
 #   (Lars stands beside Sven) instead of walking back west for it.
 # - Hearthstone: the second loop's Moonbrook footlocker is followed by the
@@ -246,9 +248,23 @@ step Jitters
   turnin 240
 
 step Sven's Camp
-  note Next: training, then the flight from Stormwind to Menethil Harbor for the Wetlands. Keep Proving Your Worth for the Duskwood return at about 31.
   turnin 268                              -- Sven Yorgen
-  accept 323                              -- Sven Yorgen: keep it for the Duskwood return (07-thousand-needles)
+  accept 323                              -- Sven Yorgen
+
+step Skeletal Raiders
+  when level>=28
+  tip From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of Raven Hill Cemetery, just east of Sven's camp.
+  tip Careful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.
+  tip Careful: Mor'Ladim, an elite (35), wanders the southern graves, and Commander Felstrom (32, rare) haunts the west part: watch for both.
+  kill 1110 quest 323 @16.9,31.3 map 1431 era -- Skeletal Raider (northern graves)
+  kill 787 quest 323 @16.8,29.0 map 1431 era  -- Skeletal Healer (northern graves)
+  kill 785 quest 323 @16.8,30.1 map 1431 era  -- Skeletal Warder (northern graves)
+
+step Sven Yorgen
+  when level>=28
+  note Next: training, then the flight from Stormwind to Menethil Harbor for the Wetlands.
+  turnin 323                              -- Sven Yorgen
+  accept 269                              -- For Bishop Farthing in Stormwind's Cathedral, on the walk north
 
 step Westfall
   only Rogue

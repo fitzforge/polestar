@@ -33,6 +33,10 @@ next forever/alliance/30-40/02-desolace
 # Route review 0.4.3: Kebok's Hostile Takeover (213) is taken, worked and handed in on 40-50/01-stranglethorn-vale at about
 # 41: Venture Co. Agents (39) walk among Lake Nazferiti's Geologists, three over players on 04b's loop.
 # Goblin Sponsorship's Booty Bay part (1180, 1181) is handed in on arrival.
+# Since 2026-12-11: Bad Medicine's Jungle Remedy (204.1) is pinned to the west edge of Kurzen's Compound (away from the
+# eastern 35-36 camp); The Savage Coast (605, 578) runs before the Elder Stranglethorn Tigers (187) so players meet the
+# 34-35 tigers at 34+; Stormwind's turn-ins (322 -> 05-arathi-highlands beside the tram, 1078 -> 04b-stranglethorn-vale)
+# and class training (04b-stranglethorn-vale) move off this Stormwind Harbor transit stop.
 
 step Boat to Booty Bay
   when !zone "Stranglethorn Vale"
@@ -140,7 +144,7 @@ step Kurzen's Compound: kill these as you meet them
   tip The Kurzen rebels hold the camp east of the Rebel Camp; work its outer edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. Bookie Herod's records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side.
   turnin 200                          -- Bookie Herod's Records, in the hut
   accept 328                          -- The strongbox is deeper in, by the cave: on the northern loop (04b)
-  collect 2633 quest 204.1            -- Jungle Remedy
+  collect 2633 quest 204.1 @44.1,9.4 map 1434 era -- Jungle Remedy, from Kurzen Medicine Men on the west edge
   kill 937 quest 203                  -- Kurzen Jungle Fighter
   collect 2634 quest 204.2            -- Venom Fern Extract, from a Kurzen Supplies crate
 
@@ -154,8 +158,16 @@ step Rebel Camp
   turnin 203                          -- Sergeant Yohwa
   turnin 204
 
+step The Savage Coast
+  zone Stranglethorn Vale
+  tip West from the Rebel Camp to the Crystalvein Mine near the coast; the Crystal Spine Basilisks around it drop the shards.
+  tip The haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop.
+  collect 3918 quest 605 @24.2,17.7 map 1434 -- Singing Crystal Shard
+  complete 578 @21.9,22.4             -- The haunted island
+
 step Stranglethorn Vale: kill these as you meet them
   zone Stranglethorn Vale
+  tip East from the coast into the hills south-west of Nesingwary's camp for the elder tigers and raptors.
   tip Careful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.
   tip Careful: The raptor nest has young raptors that join the fight when you attack the adults.
   kill 1085 quest 187                 -- Elder Stranglethorn Tiger
@@ -171,13 +183,6 @@ step Nesingwary's Expedition
   accept 188                          -- Keep it for another visit: Sin'Dall (37) prowls the Lashtail hill.
   turnin 194                          -- Hemet Nesingwary
   accept 195                          -- keep it: the Lashtail Raptors come on the second loop (04b), around Sin'Dall's hill
-
-step The Savage Coast
-  zone Stranglethorn Vale
-  tip From Nesingwary's camp head west to the Crystalvein Mine near the coast; the Crystal Spine Basilisks around it drop the shards.
-  tip The haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop.
-  collect 3918 quest 605 @24.2,17.7 map 1434 -- Singing Crystal Shard
-  complete 578 @21.9,22.4             -- The haunted island
 
 step Booty Bay
   tip Hearth back to Booty Bay.
@@ -198,21 +203,9 @@ step Fly to Stormwind
   fly "Stormwind"
   zone Stormwind City
 
-step Grimand Elmore
-  turnin 322
-
-step Collin Mauren
-  when complete 1078
-  tip Collin Mauren is in the Slaughtered Lamb, in the Mage Quarter.
-  turnin 1078
-
-step Class training
-  zone Stormwind City
-  tip Your level 34 ranks: the class trainers stand around the Trade District, Old Town, the Cathedral and the Mage Quarter; Sheldras Moontree, the druid trainer, stands north-west of the Mage Quarter. Shamans train in Ironforge, later in 30-40.
-  train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid
-
 step Boat to Auberdine
   zone Stormwind City
+  tip Walk straight from the flight master to Stormwind Harbor for the boat to Auberdine; Blessed Arm, Collin Mauren's scales and class training wait for your return through Stormwind.
   goto 22.71,56.69 "Boat to Auberdine" live
 
 # ---------------------------------------------------------------- To Desolace

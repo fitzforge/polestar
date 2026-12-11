@@ -328,7 +328,8 @@ step Longbraid the Grim
   turnin 472                              -- Longbraid the Grim
 
 step Dun Modr
-  tip Rhag Garmason stands beside Longbraid in the dwarves' camp at Dun Modr, east of the road; keep out of the Dark Iron ruins west of it, where Modr (32, elite) walks.
+  tip Rhag Garmason and Ashlan Stonesmirk stand beside Longbraid in the dwarves' camp at Dun Modr, east of the road; keep out of the Dark Iron ruins west of it, where Modr (32, elite) walks.
+  turnin 161                              -- Ashlan Stonesmirk, from Chief Engineer Hinderweir VII in Loch Modan
   accept 631                              -- Rhag Garmason
 
 step Ebenezer Rustlocke
@@ -352,8 +353,8 @@ step The Cache of Explosives
 
 step Waterlogged Envelope
   tip In the river under the Arathi end of the span, a Waterlogged Envelope lies on the bottom: Sara Balloo in Ironforge, at the end of this guide, takes it.
-  collect 4433 x1 optional @44.3,92.9 map 1417 -- Underwater
-  accept 637 optional
+  collect 4433 x1 @44.3,92.9 map 1417 -- Underwater
+  accept 637
 
 step Rhag Garmason again
   zone Wetlands
@@ -734,6 +735,14 @@ step King Magni Bronzebeard
   when onquest 683
   tip King Magni Bronzebeard holds court in the High Seat.
   turnin 683
+  accept 686                          -- King Magni Bronzebeard: for Grand Mason Marblesten, next door in Ironforge
+
+step Grand Mason Marblesten
+  zone Ironforge
+  when onquest 686
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance: his Alterac Granite lies on the road out of Southshore in the Arathi Highlands guide.
+  turnin 686
+  accept 689                          -- Grand Mason Marblesten: keep it for the Alterac Mountains trip in 30-40/05
 
 step Tram to Stormwind
   zone Ironforge

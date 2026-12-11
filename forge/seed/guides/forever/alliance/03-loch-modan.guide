@@ -46,7 +46,7 @@ next forever/alliance/03-darkshore-return
 # (1788) at the Cathedral of Light on its last Stormwind stop, at about 20-21 instead of 04's Elwynn road and
 # 05's Stormwind stop at about 26 (those steps stay for a Paladin still carrying the quests).
 # Left out:
-# A Dark Threat Looms (161) goes on to Ashlan Stonesmirk at Whelgar's dig, three levels later.
+# A Dark Threat Looms (161) is taken from Chief Engineer Hinderweir VII and handed to Ashlan Stonesmirk in Dun Modr on 06-wetlands.
 # Mountaineer Stormpike's Task and Stormpike's Order (1339, 1338): Kadrell's breadcrumb, and
 # the route reaches Stormpike from the north first (Filthy Paws, 307, has no prerequisite).
 # The tunnel post's trogg chain (224, 237, 263, 217): sixty trogg kills and four trips between
@@ -115,6 +115,7 @@ step The Suspicious Barrel
 
 step Stonewrought Dam
   turnin 199                                  -- Chief Engineer Hinderweir VII
+  accept 161                                  -- Chief Engineer Hinderweir VII: for Ashlan Stonesmirk in Dun Modr, on the Wetlands visit
 
 # ---------------------------------------------------------------- Thelsamar
 

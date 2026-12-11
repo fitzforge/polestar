@@ -34,6 +34,10 @@ pitch Swamp of Sorrows first, then north to Southshore, Alterac and Arathi. For 
 # Overwhelming (92456, 92489: Shylamiir and High Sorcerer Andromath in Stormwind, whose next visit comes after
 # Dalaran), Friend of the Kirin Tor (92459: 270 XP for a walk to Archmage Celindra) and Unstable Magic (96603,
 # level 60).
+# Since 2026-12-11: Encroaching Wildlife's Swamp Jaguars (1396.3) pin near Watcher Biggs away from Molt Thorn (42), and
+# Noble Deaths (512) pins to Strahnbrad's western Syndicate Sentries away from Narillasanz (44); Blessed Arm (322) turns
+# in to Grimand Elmore beside the Dwarven District tram; A King's Tribute (689 -> 700, Alterac Granite on the road north
+# out of Southshore) and The Karnitol Shipwreck (1457, Roetten Stonehammer) turn in on the Ironforge stop.
 
 # ---------------------------------------------------------------- Swamp of Sorrows
 
@@ -57,7 +61,7 @@ step The western swamp
   tip Young crocolisks, Sorrow Spinners and Swamp Jaguars all roam the swamp around the road.
   kill 1084 quest 1396.1              -- Young Sawtooth Crocolisk
   kill 858 quest 1396.2               -- Sorrow Spinner
-  kill 767 quest 1396.3               -- Swamp Jaguar
+  kill 767 quest 1396.3 @26.3,60.7 map 1435 era -- Swamp Jaguar, around Watcher Biggs away from Molt Thorn (42)
 
 step Watcher Biggs
   turnin 1396
@@ -99,7 +103,6 @@ step The Harborage
   tip West along the road from Galen's strongbox to the Harborage.
   turnin 1392                         -- Magtoor: Noboru's cudgel
   turnin 1389
-  accept 93464                        -- Magtoor: The Visiting Mage, for Azore Aldamort in Desolace, on the Desolace guide at the end of 30-40
   turnin 93429                        -- Karana
   turnin 93430                        -- Pelluk
 
@@ -143,7 +146,6 @@ step The Binding
 step Stormwind
   zone Stormwind City
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid
-  accept 6141                         -- Brother Crowley, Cathedral of Light
 
 step Count Remington Ridgewell
   when group 543
@@ -154,6 +156,12 @@ step Stormwind
   accept 538 optional -- Milton Sheaf, the Royal Library in the keep
 
 # ---------------------------------------------------------------- Southshore
+
+step Grimand Elmore
+  when onquest 322
+  zone Stormwind City
+  tip Grimand Elmore works at the forge in the Dwarven District, right beside the Deeprun Tram.
+  turnin 322                          -- Grimand Elmore: Blessed Arm
 
 step Tram to Ironforge
   zone Stormwind City
@@ -387,6 +395,12 @@ step Alterac Mountains
   zone Alterac Mountains
   goto 45.0,77.2 "Gavin's Naze"
 
+step Alterac Granite
+  when onquest 689
+  zone Alterac Mountains
+  tip Just south-west of Gavin's Naze, on the way up from Southshore: gather five slabs of Alterac Granite for Grand Mason Marblesten in Ironforge.
+  collect 4521 quest 689 @41.5,91.3 map 1416 era -- Alterac Granite
+
 # ---------------------------------------------------------------- Alterac Mountains
 
 step Gavin's Naze
@@ -413,7 +427,7 @@ step Strahnbrad: kill these as you meet them
   zone Alterac Mountains
   tip Careful: Syndicate Spies and Assassins can be stealthed. Assassins also poison you.
   tip Careful: Baron Vardus (40) turns up in one spot at a time: the cellar of Strahnbrad's inn, or one of the Syndicate tent camps north of the village. Leave him be.
-  collect 3505 quest 512              -- Alterac Signet Ring
+  collect 3505 quest 512 @57.3,31.0 map 1416 era -- Alterac Signet Ring, from Syndicate Sentries in Strahnbrad away from Narillasanz (44)
 
 step Crushridge ogres
   tip The Crushridge ogres hold the hills north of Strahnbrad. Careful: Nagaz (40) stands far to the north-west by a worn wooden chest, with Syndicate guards: stay with the ogres.
@@ -494,6 +508,24 @@ step Ironforge
   turnin 514                          -- Prospector Stormpike, Hall of Explorers
   accept 707                          -- Prospector Stormpike: for Prospector Ironband in Loch Modan, next
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Shaman,Mage,Warlock
+
+step Roetten Stonehammer
+  when onquest 1457
+  zone Ironforge
+  tip Roetten Stonehammer stands in the Reclaimers' hall beside the Hall of Explorers.
+  turnin 1457                         -- Roetten Stonehammer: The Karnitol Shipwreck, from Desolace
+
+step Grand Mason Marblesten
+  when complete 689
+  zone Ironforge
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance.
+  turnin 689                          -- Grand Mason Marblesten
+  accept 700                          -- For King Magni Bronzebeard, next door in the High Seat
+
+step King Magni Bronzebeard
+  when onquest 700
+  zone Ironforge
+  turnin 700                          -- King Magni Bronzebeard, High Seat
 
 step Fly to Thelsamar
   when taxi "Thelsamar"

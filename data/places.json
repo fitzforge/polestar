@@ -282,7 +282,7 @@
 			"at": {
 				"map": 1412,
 				"x": 50.2,
-				"y": 67.0,
+				"y": 67,
 				"frame": "era"
 			},
 			"note": "Poison Water and Mazzranache, Bloodhoof's first loop at about 6 (recorded 25th percentile 6.3, 25 people): without a point the goal led among the Elder Plainstriders (8-9), Prairie Wolf Alphas (9-10) and Taloned Swoops (8-10) around the village, 2-4 levels over. The arrow points at the plains just south of Bloodhoof, toward the well, where the same drops come from the 5-8s only (0.4.0 level tidy).",
@@ -301,7 +301,7 @@
 			"at": {
 				"map": 1412,
 				"x": 50.2,
-				"y": 67.0,
+				"y": 67,
 				"frame": "era"
 			},
 			"note": "Poison Water and Mazzranache, Bloodhoof's first loop at about 6 (recorded 25th percentile 6.3, 25 people): without a point the goal led among the Elder Plainstriders (8-9), Prairie Wolf Alphas (9-10) and Taloned Swoops (8-10) around the village, 2-4 levels over. The arrow points at the plains just south of Bloodhoof, toward the well, where the same drops come from the 5-8s only (0.4.0 level tidy).",
@@ -495,7 +495,7 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1443,
-				"x": 55.0,
+				"x": 55,
 				"y": 26.5,
 				"frame": "era"
 			},
@@ -599,8 +599,8 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1443,
-				"x": 33.0,
-				"y": 54.0,
+				"x": 33,
+				"y": 54,
 				"frame": "era"
 			},
 			"note": "Carved Centaur Totems (93225): every Desolace centaur clan drops the totem, so the goal pointed at the Magram's village in the south-east, among Magram Necromancers (42-43) and Guardians (39-41), at a route level of 37. The step is the Valley of Spears west of Ghost Walker Post, whose Maraudine (36-39) drop it as well: the arrow points at the valley's eastern camps (where players' recordings show the totems collected), clear of the elite Rock Borers and Worms and the rare Cursed Centaur (40-43) at its south-western end.",
@@ -1660,8 +1660,8 @@
 			"faction": "Alliance",
 			"at": {
 				"map": 1417,
-				"x": 66.0,
-				"y": 70.0,
+				"x": 66,
+				"y": 70,
 				"frame": "era"
 			},
 			"note": "Worth Its Weight in Gold: the Witherbark Medicine Pouches drop only from Witherbark Witch Doctors; 21 stand in Witherbark Village, 3 west of Refuge Pointe. #3681: among the huts (17 of the 21 at 61-74,62-77), on the way back out of the valley after the far end.",
@@ -1700,7 +1700,7 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1444,
-				"x": 68.0,
+				"x": 68,
 				"y": 47.5,
 				"frame": "era"
 			},
@@ -1720,7 +1720,7 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1444,
-				"x": 54.0,
+				"x": 54,
 				"y": 47.2,
 				"frame": "era"
 			},
@@ -2175,7 +2175,7 @@
 			"at": {
 				"map": 1411,
 				"x": 58.9,
-				"y": 27.0,
+				"y": 27,
 				"frame": "era"
 			},
 			"note": "Threat from Below: the Naga Spinefins drop from the Spitelash Scouts and Attendants on the beach below Drygulch Ravine. The goal's nearest spawn from Razor Hill was a lone Attendant point at 53.8,34.6, inland by the road, where no recorded player ever saw, killed or looted a naga, so the arrow led there first.",
@@ -2323,7 +2323,7 @@
 			"faction": "Alliance",
 			"at": {
 				"map": 1434,
-				"x": 38.0,
+				"x": 38,
 				"y": 3.4,
 				"frame": "era"
 			},
@@ -2665,7 +2665,7 @@
 						52.5
 					],
 					[
-						32.0,
+						32,
 						51.9
 					],
 					[
@@ -2744,7 +2744,7 @@
 						69.3
 					],
 					[
-						54.0,
+						54,
 						58.6
 					],
 					[
@@ -2775,8 +2775,8 @@
 			"objective": 1,
 			"at": {
 				"map": 1428,
-				"x": 81.0,
-				"y": 28.0,
+				"x": 81,
+				"y": 28,
 				"frame": "era"
 			},
 			"note": "Broodling Essence: the Draco-Incarcinatrix is used on a Black Broodling, whose spawns are on the slopes east of Flame Crest (81-92,26-39); the Alliance guide's point at 72.4,28.2 stood among Fel Interlopers (55) and Flamekin (54) with no broodling near. 81.0,28.0 is beside a broodling spawn (81.0,28.2), where the Horde guide's point already is (#1575 sweep, 0.4.0 audit).",
@@ -3101,7 +3101,7 @@
 				"points": [
 					[
 						62.3,
-						67.0
+						67
 					],
 					[
 						62.1,
@@ -3248,7 +3248,7 @@
 			"objective": 1,
 			"at": {
 				"map": 1451,
-				"x": 22.0,
+				"x": 22,
 				"y": 14.5,
 				"frame": "era"
 			},
@@ -3273,7 +3273,7 @@
 			"at": {
 				"map": 1425,
 				"x": 31.9,
-				"y": 58.0,
+				"y": 58,
 				"frame": "era"
 			},
 			"note": "Grim Message: Nimboya's Laden Pike can only be planted inside one of the Witherbark villages within reach of the village's area marker. The step previously pointed to 29.5,58.5 between Zun'watha and Hiri'watha where the spell fails; move the point into Hiri'watha at 31.9,58.0.",
@@ -3308,7 +3308,7 @@
 				},
 				{
 					"kind": "in-game-check",
-					"ref": "#3400 (St\u00f6, 0.4.2): standing at 70.25,70.90 with the seed bag, nothing to plant on"
+					"ref": "#3400 (Stö, 0.4.2): standing at 70.25,70.90 with the seed bag, nothing to plant on"
 				}
 			],
 			"issue": 3400
@@ -3685,7 +3685,7 @@
 			"at": {
 				"map": 1436,
 				"x": 60.6,
-				"y": 30.0,
+				"y": 30,
 				"frame": "era"
 			},
 			"note": "Westfall Stew: pin Goretusk Snout to the Young Goretusks (level 12-13) east of Saldean's Farm, clear of Vultros (level 26 rare) and Foe Reaper 4000.",
@@ -3853,7 +3853,7 @@
 			"at": {
 				"map": 1431,
 				"x": 16.8,
-				"y": 29.0,
+				"y": 29,
 				"frame": "era"
 			},
 			"note": "Proving Your Worth: pin Skeletal Healers to the northern graves of Raven Hill Cemetery (~150 yd north of Mor'Ladim and ~94 yd from Commander Felstrom).",
@@ -3880,6 +3880,120 @@
 				{
 					"kind": "client",
 					"ref": "npcs.json map 1431: Skeletal Warder (785, level 28-29) at 16.8,30.12"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-stv-bad-medicine-west",
+			"faction": "Alliance",
+			"quest": 204,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 44.1,
+				"y": 9.4,
+				"frame": "era"
+			},
+			"note": "Bad Medicine: pin Jungle Remedy to the Kurzen Medicine Men (32-33) on the west edge of Kurzen's Compound, away from the eastern camp's higher-level rebels (35-36).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1434: Kurzen Medicine Man (940, level 32-33) on the west side of Kurzen's Compound"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-desolace-strange-alliance-magram",
+			"faction": "Alliance",
+			"quest": 1382,
+			"objective": 1,
+			"at": {
+				"map": 1443,
+				"x": 66.5,
+				"y": 69.1,
+				"frame": "era"
+			},
+			"note": "Strange Alliance: pin to the north-west edge of Magram Village (Magram Scouts, Outrunners and Wranglers 32-34), well clear of the Magram Guardians (39-41) and Necromancers (42-43) deeper south-east.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1443: Magram Scout (4638), Outrunner (4639) and Wrangler (4640) at 65.6-67.1,69.1-70.3"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-desolace-karnitol-satchel-seawitch",
+			"faction": "Alliance",
+			"quest": 1456,
+			"objective": 1,
+			"at": {
+				"map": 1443,
+				"x": 34.97,
+				"y": 16.77,
+				"frame": "era"
+			},
+			"note": "The Karnitol Shipwreck: pin Karnitol's Satchel to the Slitherblade Sea Witches (34-36) on the inner Sar'theris Strand shore, away from deeper-water Tidehunters (36-37).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1443: Slitherblade Sea Witch (4719, level 34-36) at 34.97,16.77"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-swamp-encroaching-jaguars",
+			"faction": "Alliance",
+			"quest": 1396,
+			"objective": 3,
+			"at": {
+				"map": 1435,
+				"x": 26.3,
+				"y": 60.7,
+				"frame": "era"
+			},
+			"note": "Encroaching Wildlife: pin Swamp Jaguars right beside Watcher Biggs in the western Swamp of Sorrows, clear of Molt Thorn (42) further east.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1435: Swamp Jaguar (767, level 36-37) at 26.3,60.7"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-alterac-granite-south",
+			"faction": "Alliance",
+			"quest": 689,
+			"objective": 1,
+			"at": {
+				"map": 1416,
+				"x": 41.5,
+				"y": 91.3,
+				"frame": "era"
+			},
+			"note": "A King's Tribute: pin Alterac Granite on the southern slope up from Southshore toward Gavin's Naze, well clear of Araga (35 rare).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "objects.json map 1416: Alterac Granite (2714) at 41.5,91.3"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-alterac-noble-deaths-strahnbrad",
+			"faction": "Alliance",
+			"quest": 512,
+			"objective": 1,
+			"at": {
+				"map": 1416,
+				"x": 57.3,
+				"y": 31,
+				"frame": "era"
+			},
+			"note": "Noble Deaths: pin Alterac Signet Rings to the Syndicate Sentries (36-37) in Strahnbrad, well clear of Narillasanz (44) to the south-east.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1416: Syndicate Sentry (2242, level 36-37) at 57.3,31.0"
 				}
 			]
 		}
