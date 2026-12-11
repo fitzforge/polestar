@@ -1176,16 +1176,8 @@ fn a_measured_swim_across_a_closed_border_beats_a_long_crossing_detour_6004() {
 	);
 	assert_eq!(out["onTheWay"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Past Gate"]), "an on-the-way crossing is never bypassed");
 	assert_eq!(out["area"], "no route", "portal-only area is never bypassed");
-	assert_eq!(
-		out["lift"],
-		json!(["walk|Take the lift to East Vale", "walk|Take the lift to East Vale", "walk|Bluff"]),
-		"a lift crossing is never bypassed even when directCost < dist[goal]: {out}"
-	);
-	assert_eq!(
-		out["withHook"],
-		json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]),
-		"walkHooks disables the cross-border direct bypass: {out}"
-	);
+	assert_eq!(out["lift"], json!(["walk|Take the lift to East Vale", "walk|Take the lift to East Vale", "walk|Bluff"]), "a lift crossing is never bypassed even when directCost < dist[goal]: {out}");
+	assert_eq!(out["withHook"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]), "walkHooks disables the cross-border direct bypass: {out}");
 	assert_eq!(out["emptyHooks"], json!(["walk|Across Lake"]), "an empty walkHooks table still allows the cross-border direct bypass: {out}");
 }
 
