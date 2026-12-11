@@ -2084,6 +2084,171 @@ end
 TL.goalOf, TL.more, TL.moreMark = {}, {}, {}
 TL.all, TL.allRaw, TL.toTake, TL.sigParts, TL.sigInfo, TL.stepSideParts = {}, {}, {}, {}, {}, {}
 TL.macroOrder, TL.macroLines, TL.EMPTY = {}, {}, {}
+TL.macroPool, TL.macroPoolSeen = {}, {}
+TL.macroPrefix, TL.macroCmds, TL.macroTargets = {}, {}, {}
+-- Length-preserving 2-byte UTF-8 case fold (Latin-1, Latin-A, Cyrillic) so
+-- byte offsets and codepoint boundaries match between original and folded names.
+TL.utf8Lower = {}
+do
+	local t = TL.utf8Lower
+	for b = 0x80, 0x96 do t["\195" .. string.char(b)] = "\195" .. string.char(b + 0x20) end
+	for b = 0x98, 0x9E do t["\195" .. string.char(b)] = "\195" .. string.char(b + 0x20) end
+	t["\197\146"], t["\197\184"] = "\197\147", "\195\191"
+	t["\197\160"], t["\197\189"] = "\197\161", "\197\190"
+	for b = 0x90, 0x9F do t["\208" .. string.char(b)] = "\208" .. string.char(b + 0x20) end
+	for b = 0xA0, 0xAF do t["\208" .. string.char(b)] = "\209" .. string.char(b - 0x20) end
+	t["\208\129"] = "\209\145"
+end
+function TL.lowerUtf8(s)
+	s = string.lower(s)
+	if s:find("[\128-\255]") then s = s:gsub("[\195\197\208][\128-\191]", TL.utf8Lower) end
+	return s
+end
+function TL.utf8Next(s, i)
+	local b = string.byte(s, i)
+	if not b then return #s + 1 end
+	if b < 0xC0 then return i + 1 end
+	if b < 0xE0 then return math.min(i + 2, #s + 1) end
+	if b < 0xF0 then return math.min(i + 3, #s + 1) end
+	return math.min(i + 4, #s + 1)
+end
+function TL.addPoolName(name, pool, seen)
+	if type(name) ~= "string" or name == "" then return end
+	local folded = TL.lowerUtf8(name)
+	if not seen[folded] then
+		seen[folded] = true
+		pool[#pool + 1] = folded
+	end
+end
+function TL.collectMacroPool(order)
+	local pool, seen = wipe(TL.macroPool), wipe(TL.macroPoolSeen)
+	for i = 1, #order do TL.addPoolName(order[i], pool, seen) end
+	local C, Codex = ns.Compat, ns.Codex
+	if Codex and Codex.IsLoaded and Codex.IsLoaded() and Codex.ZoneNpcNames then
+		local rawMap = C_Map and C_Map.GetBestMapForUnit and C and C.Readable(C_Map.GetBestMapForUnit("player"))
+		local mapID = (rawMap and C.GetUnitZone and C.Readable(C.GetUnitZone("player")))
+			or rawMap
+			or (C and C.GetPlayerMapPosition and (C.GetPlayerMapPosition()))
+		if mapID then
+			local zoneNames = Codex.ZoneNpcNames(mapID)
+			for i = 1, zoneNames and #zoneNames or 0 do TL.addPoolName(zoneNames[i], pool, seen) end
+		end
+	end
+	if UnitName and C and C.Readable then
+		local NP = C_NamePlate
+		local plates = NP and NP.GetNamePlates and NP.GetNamePlates()
+		if plates then
+			for i = 1, #plates do
+				local unit = plates[i].namePlateUnitToken or (plates[i].UnitFrame and plates[i].UnitFrame.unit)
+				if type(unit) == "string" then TL.addPoolName(C.Readable(UnitName(unit)), pool, seen) end
+			end
+		elseif UnitExists then
+			for i = 1, 40 do
+				local unit = "nameplate" .. i
+				if C.Readable(UnitExists(unit)) then TL.addPoolName(C.Readable(UnitName(unit)), pool, seen) end
+			end
+		end
+	end
+	return pool
+end
+-- Shortest UTF-8 prefix (>= 4 codepoints, no trailing space) of name that does
+-- not case-insensitively prefix-match any other name in pool; nil when name is
+-- itself a prefix of another known NPC (keep /targetexact for it).
+function TL.uniquePrefix(name, folded, pool)
+	local len, needChars = #folded, 4
+	for p = 1, #pool do
+		local other = pool[p]
+		if other ~= folded then
+			if #other >= len and other:sub(1, len) == folded then return nil end
+			local i, chars, maxI = 1, 0, math.min(len, #other)
+			while i <= maxI do
+				local ni, no = TL.utf8Next(folded, i), TL.utf8Next(other, i)
+				if ni ~= no or folded:sub(i, ni - 1) ~= other:sub(i, no - 1) then break end
+				chars = chars + 1
+				i = ni
+			end
+			if chars + 1 > needChars then needChars = chars + 1 end
+		end
+	end
+	local pos, count = 1, 0
+	while pos <= #name and count < needChars do
+		pos = TL.utf8Next(name, pos)
+		count = count + 1
+	end
+	-- WoW strips trailing spaces from /tar lines; extend past any trailing space.
+	while pos <= #name and name:sub(pos - 1, pos - 1):match("%s") do
+		pos = TL.utf8Next(name, pos)
+	end
+	local prefix = name:sub(1, pos - 1)
+	if prefix:match("%s$") then return nil end
+	return prefix
+end
+function TL.buildMacro(order, count, leadingKills, keep, word, tail, cmds, targets)
+	local lines = wipe(TL.macroLines)
+	if not keep then lines[1] = "/cleartarget [nocombat][dead]" end
+	for k = 1, count do
+		local condition = k == 1 and "" or k <= leadingKills and "[dead][noharm] " or "[noexists] "
+		local cmd = cmds and cmds[k] or "/targetexact "
+		local name = targets and targets[k] or order[k]
+		lines[#lines + 1] = cmd .. condition .. name
+		if k <= leadingKills then
+			if k == 1 then lines[#lines + 1] = cmd .. "[noharm] " .. name end
+			if k == count or k == leadingKills then lines[#lines + 1] = "/cleartarget [dead][noharm]" end
+		else
+			lines[#lines + 1] = "/cleartarget [dead]"
+		end
+	end
+	return concat(lines, "\n") .. word .. tail
+end
+-- Adaptive /tar prefix fallback when plain /targetexact drops names past
+-- MACRO_LIMIT (#6047): uses minimal unique UTF-8 prefixes against zone NPCs,
+-- visible nameplates and the target list, promotes leading entries back to
+-- /targetexact while byte budget allows, and keeps plain /targetexact unless
+-- strictly more names fit.
+function TL.adaptiveMacro(order, exactText, exactCount, exactKills, origKills, keep, tail)
+	local pool = TL.collectMacroPool(order)
+	local prefixes, cmds, targets = wipe(TL.macroPrefix), wipe(TL.macroCmds), wipe(TL.macroTargets)
+	for k = 1, #order do
+		local name = order[k]
+		local prefix = TL.uniquePrefix(name, TL.lowerUtf8(name), pool)
+		prefixes[k] = prefix or false
+		if prefix then
+			cmds[k], targets[k] = "/tar ", prefix
+		else
+			cmds[k], targets[k] = "/targetexact ", name
+		end
+	end
+	local bestText, bestCount, bestKills = nil, exactCount, exactKills
+	local function fitWith(lk)
+		for c = #order, bestCount + 1, -1 do
+			local cand = TL.buildMacro(order, c, lk, keep, "", tail, cmds, targets)
+			if #cand <= MACRO_LIMIT then
+				bestText, bestCount, bestKills = cand, c, lk
+				return
+			end
+		end
+	end
+	if exactKills > 0 then
+		fitWith(origKills)
+	else
+		if origKills > 0 then fitWith(origKills) end
+		fitWith(0)
+	end
+	if not bestText then return exactText end
+	-- Promote leading entries back to /targetexact while byte budget allows.
+	for k = 1, bestCount do
+		if cmds[k] == "/tar " then
+			cmds[k], targets[k] = "/targetexact ", order[k]
+			local promoted = TL.buildMacro(order, bestCount, bestKills, keep, "", tail, cmds, targets)
+			if #promoted <= MACRO_LIMIT then
+				bestText = promoted
+			else
+				cmds[k], targets[k] = "/tar ", prefixes[k]
+			end
+		end
+	end
+	return bestText
+end
 TL.rowFriendlyFirst = function(k) return "mob", k == 1 and nil or "kill" end
 function TL.extras(n)
 	local more, marks, of = TL.more, TL.moreMark, TL.goalOf
@@ -2672,8 +2837,10 @@ end
 -- own corpse line.
 -- Past MACRO_LIMIT, what goes first: the group word (a convenience), then
 -- names from the end; the preferred name, its kill retry, the ping and the
--- mark stay. If even the first name and its retry exceed the limit, the list
--- is fitted with the plain lookups.
+-- mark stay. If plain /targetexact drops names, TL.adaptiveMacro tries
+-- zone-disambiguated /tar prefixes and keeps that macro only when strictly
+-- more names fit (#6047). If even the first name and its retry exceed the
+-- limit, the list is fitted with the plain lookups.
 function Buttons.TargetMacro(list, preferred, mark, ping, keep, goal, group)
 	local n = #list
 	if n == 0 then return nil end
@@ -2691,24 +2858,13 @@ function Buttons.TargetMacro(list, preferred, mark, ping, keep, goal, group)
 	end
 	local count = #order
 	if count == 0 then return nil end
+	local origKills = leadingKills
 	local word = Buttons.MacroSafeName(group) and ("\n/target [noexists] " .. group .. "\n/cleartarget [dead]") or ""
 	local tail = (ping and ("\n" .. ping) or "") .. (mark and ("\n" .. mark) or "")
-	local text
-	local lines = TL.macroLines
+	local text, heldCount
 	repeat
-		wipe(lines)
-		if not keep then lines[1] = "/cleartarget [nocombat][dead]" end
-		for k = 1, count do
-			local condition = k == 1 and "" or k <= leadingKills and "[dead][noharm] " or "[noexists] "
-			lines[#lines + 1] = "/targetexact " .. condition .. order[k]
-			if k <= leadingKills then
-				if k == 1 then lines[#lines + 1] = "/targetexact [noharm] " .. order[k] end
-				if k == count or k == leadingKills then lines[#lines + 1] = "/cleartarget [dead][noharm]" end
-			else
-				lines[#lines + 1] = "/cleartarget [dead]"
-			end
-		end
-		text = concat(lines, "\n") .. word .. tail
+		text = TL.buildMacro(order, count, leadingKills, keep, word, tail)
+		heldCount = count
 		if #text > MACRO_LIMIT and word ~= "" then
 			-- Over the limit: the group word goes first, the names and the retry stay.
 			word = ""
@@ -2719,12 +2875,20 @@ function Buttons.TargetMacro(list, preferred, mark, ping, keep, goal, group)
 			end
 		end
 	until #text <= MACRO_LIMIT or count == 0
+	if #text <= MACRO_LIMIT and heldCount < #order then
+		return TL.adaptiveMacro(order, text, heldCount, leadingKills, origKills, keep, tail)
+	end
 	return text
 end
 
 -- The number of names held, and whether the first kill has a retry.
 function Buttons.MacroNameCount(text)
-	local _, count = text:gsub("/targetexact", "")
+	local count = 0
+	for line in text:gmatch("[^\n]+") do
+		if line:sub(1, 13) == "/targetexact " or line:sub(1, 5) == "/tar " then
+			count = count + 1
+		end
+	end
 	local retry = text:find("\n/cleartarget [dead][noharm]", 1, true) ~= nil
 	return count - (retry and 1 or 0), retry
 end
