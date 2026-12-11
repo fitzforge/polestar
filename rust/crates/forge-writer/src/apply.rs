@@ -10466,10 +10466,13 @@ fn route_levels(lv: impl IntoIterator<Item = f64>) -> Option<(u32, u32)> {
 	Some((lo, (hi.round() as u32).max(lo)))
 }
 
-/// The faction word of a header's `levels` line. A line without a known faction is plain.
+/// A valid `levels` line is either faction-specific or plain. Leave invalid lines for the pack check.
 fn levels_side(l: &str) -> Option<Option<&'static str>> {
 	let value = header_value(l, "levels")?;
-	Some(levels_value_parts(&value).and_then(|(_, _, side)| side).and_then(side_named))
+	match levels_value_parts(&value)?.2 {
+		Some(side) => side_named(side).map(Some),
+		None => Some(None),
+	}
 }
 
 /// `alliance` or `horde` for a faction's name in any case.
@@ -10901,8 +10904,16 @@ mod tests {
 		assert_eq!(header_side(&v(&["guide g", "race Skyborne,NightElf"])), Some("alliance"));
 		assert_eq!(header_side(&both), None);
 		assert_eq!(header_side(&v(&["guide g", "race Orc # the starter", "levels 20-21", "levels 11-12 Horde"])), Some("horde"));
-		// (A word after the range that names no faction: still the plain line, as before.)
-		assert_eq!(with_levels(&v(&["guide g", "levels unknown"]), route_levels([3.0, 4.0]), 'H')[1], "levels 3-4");
+	}
+
+	#[test]
+	fn header_syntax_invalid_levels_stay_visible_to_the_pack_check() {
+		for invalid in ["levels 46-47 Hordee", "levels unknown", "levels 47-46"] {
+			let header = v(&["levels 45-45 Alliance", invalid]);
+			assert_eq!(with_levels(&header, Some((47, 47)), 'H'), header);
+			let header = v(&[invalid, "levels 46-47"]);
+			assert_eq!(with_levels(&header, Some((47, 47)), 'H'), [invalid, "levels 47-47"]);
+		}
 	}
 
 	#[test]
