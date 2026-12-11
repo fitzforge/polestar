@@ -229,7 +229,10 @@ do
 		if not (itemID and data.meta) then return false end
 		local hit = held[itemID]
 		if hit ~= nil then return hit end
-		if not logQuests then logQuests = ns.Compat.GetLogQuests() end
+		if not logQuests then
+			local getLog = ns.Compat and ns.Compat.GetLogQuests
+			logQuests = getLog and getLog() or {}
+		end
 		hit = false
 		for i = 1, #logQuests do
 			if Q.HandsOver(logQuests[i], itemID) then
