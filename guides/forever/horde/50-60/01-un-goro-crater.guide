@@ -588,12 +588,6 @@ step Genavie Callow
   tip Only if you still carry To Steal From Thieves from Arathi: Genavie Callow stands beside the flight master.
   turnin 1164
 
-step Keeper Bel'dugur
-  when complete 728
-  zone Undercity
-  tip Only if you carry Yagyin's Digest from Theldurin in the Badlands.
-  turnin 728
-
 step Oran Snakewrithe
   tip Oran stands in the Magic Quarter.
   turnin 2782

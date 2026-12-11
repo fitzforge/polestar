@@ -34,9 +34,8 @@ step Gilveradin's camp
   accept 77
 
 step Highvale records
-  when onquest 2995
   zone The Hinterlands
-  tip Only if you carry Lines of Communication: burn the report, the notes and the records in the Highvale camps around Quel'Danil Lodge.
+  tip Burn the report, the notes and the records in the Highvale camps around Quel'Danil Lodge.
   interact 144073 quest 2995.3          -- Highvale Report
   interact 144072 quest 2995.2          -- Highvale Notes
   interact 144071 quest 2995.1          -- Highvale Records

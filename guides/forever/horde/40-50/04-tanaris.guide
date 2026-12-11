@@ -283,7 +283,6 @@ step OOX-17/TN
   complete 648
 
 step Tanaris Field Sampling
-  when turnedin 379
   tip A sample can fail, so it can take several tries to get eight of each.
   accept 841 optional                   -- Only without a power source (Tanaris Field Sampling abandoned, or its two hours ran out): Chief Engineer Bilgewhizzle
   collect 8483 x10 quest 841.1 optional -- Wastewander Water Pouches, from the Wastewander camps east of Gadgetzan
@@ -300,7 +299,6 @@ step Tanaris Field Sampling
   collect 9438 quest 654.3 @53.2,31.2 map 1446
 
 step Chief Engineer Bilgewhizzle
-  when complete 654
   zone Tanaris
   turnin 654                            -- Chief Engineer Bilgewhizzle
   accept 864                            -- for Apothecary Zinge in the Undercity, around level 52
