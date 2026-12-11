@@ -50,7 +50,7 @@ step Neutral to Friendly: Frostsaber Provisions, then Winterfall Intrusion
   rep 589 Friendly
 
 step Friendly to Honored
-  tip Friendly to Honored is 6,000: 120 turn-ins. Winterfall Intrusion is the quickest; do Frostsaber Provisions when the village is crowded or you pass the bears and chimaeras anyway. Every Winterfall furbolg you kill counts for Timbermaw Hold too: 50 Timbermaw reputation per Winterfall Intrusion up to the end of Honored with them, and about four Winterfall Spirit Beads. Take Salfa's Winterfall Activity (the Timbermaw guide) the first time you are in the village, and keep the beads until your Timbermaw kills stop counting: then each 5 pay 50. You will reach Exalted with the Timbermaw long before the Wintersaber Trainers.
+  tip Friendly to Honored is 6,000: 120 turn-ins. Winterfall Intrusion is the quickest; do Frostsaber Provisions when the village is crowded or you pass the bears and chimaeras anyway. Every Winterfall furbolg you kill counts for Timbermaw Hold too: 50 Timbermaw reputation per Winterfall Intrusion up to the end of Honored with them, and about four Winterfall Spirit Beads. Take and hand in Salfa's Winterfall Activity (the Timbermaw guide) on your first trip to the village so Winterfall Spirit Beads start dropping, and keep the beads until your Timbermaw kills stop counting: then each 5 pay 50. You will reach Exalted with the Timbermaw long before the Wintersaber Trainers.
   accept 4970 optional
   accept 5201 optional
   collect 12622 x5 quest 4970.1 optional

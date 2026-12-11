@@ -76,8 +76,9 @@ For guide changes, contributors with reference data (`data/forever`) run
 `forge i18n guides sync` and `forge guide compile` and commit the output in
 the same pull request; if a contributor lacks reference data, they say so in
 the PR and a maintainer pushes the compile before merging (or runs `regen`
-after merge). Contributors do not commit UI previews (`docs/preview/*.svg`),
-interface locale files (`addon/Polestar_<locale>/Interface.lua`) or rebuilt
+after merge). Contributors do not commit UI previews (only `picker-packs.svg`
+and `options-packs.svg` are tracked; the rest of `docs/preview/*.svg` is
+gitignored), interface locale files (`addon/Polestar_<locale>/Interface.lua`) or rebuilt
 textures (`addon/Polestar/Media/*.tga`) unless changing their generator. After
 merging a PR that touches any of those sources — or a guide PR that lacked
 reference data — run:
