@@ -1791,6 +1791,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Gerenciar"
 L["Adjust weights"] = "Ajustar pesos"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Dê a um atributo mais ou menos peso do que o Polestar dá para sua especialização. Restaurar padrão traz de volta os pesos do Polestar."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "Masmorras e viagem"
@@ -4004,6 +4006,7 @@ L["Demonology"] = "Demonologia"
 L["Destruction"] = "Destruição"
 L["Balance"] = "Equilíbrio"
 L["Feral"] = "Combate Feral"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "Clique direito: menu"
@@ -6783,7 +6786,6 @@ L["Group Finder: the panel; search, stop, announce, test, debug"] = "Localizador
 L["Messages"] = "Mensagens"
 L["Enable the group finder"] = "Ativar o localizador de grupos"
 L["Group automatically (same quest)"] = "Agrupar automaticamente (mesma missão)"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após buscar, com um jogador que tem uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem clique.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado."
 L["Let others find me when they search"] = "Deixar que outros me encontrem nas buscas"
 L["Show others my distance"] = "Mostrar minha distância aos outros"
 L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "Sua posição no mapa, nunca no canal do localizador (esse canal é público: qualquer um pode entrar e ler o que é dito lá), mas sussurrada a qualquer jogador que diga estar em uma missão da sua busca. Qualquer um pode dizer isso.\n\nAtivado: esses jogadores veem a que distância você está (ex.: 32 m).\nDesativado: eles só veem se você está na mesma zona.\n\nPadrão: desativado."
@@ -9147,3 +9149,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "O localizador de grupos não pode ser carregado: a pasta Polestar_GroupFinder está ausente ou desativada."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "O Polestar não usa mais estas pastas (%s): desde a 0.4.3 elas estão dentro de Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde e Polestar_Skins. Feche o jogo e apague-as de Interface/AddOns."
 -- L["The language Polestar shows."] = "O idioma que o Polestar mostra."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Após buscar, com um jogador que tem uma missão em comum com você. Os dois jogadores precisam ativar isto.\n\nAtivado: o localizador convida o jogador, ou aceita o convite dele, sem clique.\nDesativado: você escolhe na lista (Sussurrar, Convidar).\n\nPadrão: desativado."
