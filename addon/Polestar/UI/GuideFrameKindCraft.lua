@@ -31,7 +31,8 @@ local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, L = ns.UI, ns.Theme, ns.Widgets, ns.L
 	local ceil, floor, max, min, format = math.ceil, math.floor, math.max, math.min, string.format
-	local DOT = "  \194\183  "
+	-- No-break spaces before the dot: a wrapped line ends on the dot, never starts with it.
+	local DOT = "\194\160\194\160\194\183  "
 	-- The addons a price can come from (Materials.Price's source), by their own names.
 	local PRICE_FROM = { auctionator = "Auctionator", broker = "Forever Price Broker", profiteer = "Forever Profiteer", tsm = "TSM" }
 	local PAD, TEXT_X = 14, 38
