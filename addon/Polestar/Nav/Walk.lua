@@ -1305,6 +1305,28 @@ function Walk.AtNode(c, x, y, z)
 	end
 end
 
+-- A lift city's floor side from the cell's decoded surfaces when the client gives no height:
+-- returns a surface height when every walkable surface at (c, x, y) lies strictly on one
+-- side of `middle`, else nil. Never decodes a cluster.
+function Walk.SurfaceSideZ(c, x, y, middle)
+	local P = engine()
+	if not (P and P.SurfacesAt and c and x and y and middle) then return nil end
+	local ok, n = pcall(P.SurfacesAt, c, x, y, surf, surfArea)
+	if not (ok and n and n > 0) then return nil end
+	local above, below, sample = false, false, nil
+	for i = 1, n do
+		local z = surf[i]
+		if type(z) == "number" then
+			if z > middle then above = true
+			elseif z < middle then below = true
+			else return nil end
+			sample = z
+		end
+	end
+	if above ~= below then return sample end
+	return nil
+end
+
 -- The router may drop the cluster the floor reads (at rest it keeps only
 -- that one): no target, or no Walk.Aim for FRESH seconds.
 release = function()

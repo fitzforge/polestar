@@ -708,29 +708,35 @@ Travel.LIFT_CITIES = {
 	{ map = 1456, ground = 1412, c = 1, middle = 102, above = true, shafts = { -1032.7, -38.8, -1297.3, 187.5 } },
 	{ map = 1458, ground = 1420, c = 0, middle = 7.45, above = false, shafts = { 1595.3, 188.6, 1544.2, 240.8, 1596.2, 291.8 } },
 }
--- -> the city's map or its ground zone's for a point (height z) within the footprint of a lift city's shafts; nil elsewhere.
-function Travel.LiftSide(c, wx, wy, z)
-	if type(z) ~= "number" or not (c and wx and wy) then return nil end
+-- -> the lift city entry for (c, wx, wy) within its shafts' footprint (or on its own map when given); nil elsewhere.
+function Travel.LiftCity(c, wx, wy, map)
+	if not (c and wx and wy) then return nil end
 	local r2 = Travel.LIFT_FOOTPRINT * Travel.LIFT_FOOTPRINT
 	for _, city in ipairs(Travel.LIFT_CITIES) do
 		if city.c == c then
+			if map and city.map == map then return city end
 			local s = city.shafts
 			for i = 1, #s - 1, 2 do
 				local dx, dy = wx - s[i], wy - s[i + 1]
-				if dx * dx + dy * dy <= r2 then
-					if (z > city.middle) == city.above then return city.map end
-					return city.ground
-				end
+				if dx * dx + dy * dy <= r2 then return city end
 			end
 		end
 	end
 	return nil
 end
+-- -> the city's map or its ground zone's for a point (height z) within the footprint of a lift city's shafts; nil elsewhere.
+function Travel.LiftSide(c, wx, wy, z, map)
+	if type(z) ~= "number" then return nil end
+	local city = Travel.LiftCity(c, wx, wy, map)
+	if not city then return nil end
+	if (z > city.middle) == city.above then return city.map end
+	return city.ground
+end
 -- sideZ: the height Travel.LiftSide sides the point by when it is not z (false: none).
 function Travel.ZoneOf(map, c, wx, wy, target, z, area, sideZ)
 	local zone = mapZoneOf(map, c, wx, wy, target)
 	if sideZ == nil then sideZ = z end
-	local side = zone and Travel.LiftSide(c, wx, wy, sideZ or nil)
+	local side = zone and Travel.LiftSide(c, wx, wy, sideZ or nil, zone)
 	if side and zoneInfo[side] then zone = side end
 	local list = zone and areasIn[zone]
 	if list then
@@ -3079,8 +3085,14 @@ local function plan(target, held)
 		end
 	end
 	local live = W and W.LiveLeft and W.LiveLeft(tc, twx, twy) or nil
+	local pmap = playerMap()
+	local clientZ = Travel.ObservedFloor(pc)
+	if not clientZ and W and W.SurfaceSideZ then
+		local city = Travel.LiftCity(pc, px, py, pmap)
+		if city then clientZ = W.SurfaceSideZ(pc, px, py, city.middle) end
+	end
 	local plan = {
-		c = pc, wx = px, wy = py, map = playerMap(), z = pz, clientZ = Travel.ObservedFloor(pc), floors = pfloors, place = Travel.Inside(pc, px, py),
+		c = pc, wx = px, wy = py, map = pmap, z = pz, clientZ = clientZ, floors = pfloors, place = Travel.Inside(pc, px, py),
 		target = { c = tc, wx = twx, wy = twy, z = tz, label = target.label, place = target.place, map = target.map, x = target.x, y = target.y, f = target.f, kind = target.kind },
 		liveLeft = live,
 		-- The player's walk into the target, and other places', as the walking engine's paths measured them (#3920).

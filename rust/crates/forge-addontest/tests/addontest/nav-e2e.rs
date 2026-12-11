@@ -2476,6 +2476,53 @@ fn undercity_from_the_entrance_hall_down_to_the_trade_quarter_on_the_same_spot_t
 	assert!(ring.iter().any(|l| l == "lift|Ride the elevator up"), "and up it: {}", ring.join(", "));
 }
 
+// #6004: on a client with no height (Forever's z = 0), standing outside Undercity on map 1458 (33.2, 45.1) or under
+// Thunder Bluff on Mulgore's ground on map 1456 still has unambiguous single-side walking surfaces (all > 7.45 in
+// Tirisfal, all < 102 in Mulgore). Without siding by those surfaces, Travel treated the player as inside the city and
+// sent them down/up a lift just to ride back out.
+#[test]
+fn lift_cities_outside_undercity_and_under_thunder_bluff_with_zero_height_walk_directly_without_riding_lifts_6004() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(31)
+		IsIndoors = function() return nil end
+		local function settle(n) for _ = 1, n do aim() stub.advance(0.05) end end
+		local function route()
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label:match("^[^\n]+") end
+			return out
+		end
+		-- 1. Outside Undercity above ground on map 1458 @ 33.2, 45.1, z = 0, heading for the Scarlet Key in Tirisfal.
+		w.faction = "Alliance"
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		w.moveTo(1458, 33.2, 45.1)
+		w.z = 0
+		w.setZone("Undercity", "Tirisfal Glades")
+		N.SetTarget(1420, 85.30, 32.10, "Collect The Scarlet Key", "l")
+		settle(200)
+		local uc = route()
+
+		-- 2. Under Thunder Bluff on Mulgore's ground on map 1456 (foot of south lift), z = 0, heading to Bloodhoof Village.
+		N.ClearTarget()
+		w.faction = "Horde"
+		place(1456, -1320, 195, 0)
+		w.setZone("Thunder Bluff", "")
+		N.SetTarget(1412, 47.0, 60.0, "Bloodhoof Village", "e")
+		settle(200)
+		local tb = route()
+		emit({ uc = uc, tb = tb })"#,
+		true,
+	);
+	let uc = strs(&out["uc"]);
+	let tb = strs(&out["tb"]);
+	assert!(!uc.iter().any(|l| l.starts_with("lift|")), "outside Undercity above ground must not ride the lift down and back up: {}", uc.join(", "));
+	assert_eq!(uc.first().map(String::as_str), Some("walk|Collect The Scarlet Key"), "direct walk in Tirisfal: {}", uc.join(", "));
+	assert!(!tb.iter().any(|l| l.starts_with("lift|")), "under Thunder Bluff on Mulgore ground must not ride the lift up and back down: {}", tb.join(", "));
+	assert_eq!(tb.first().map(String::as_str), Some("walk|Bloodhoof Village"), "direct walk in Mulgore: {}", tb.join(", "));
+}
+
 // Following the arrow into the Undercity from Brill, as a client with no height (Forever's): the client's map is the
 // Undercity's from the Ruins of Lordaeron's gate on, its subzone the walking maps' area of the surface under the player
 // (the last one named while none is, in the lift's shaft), indoors under the Ruins; 7 yd a second toward the arrow's aim

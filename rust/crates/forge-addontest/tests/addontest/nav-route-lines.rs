@@ -2098,3 +2098,93 @@ fn danger_lines_on_a_walk_with_no_detour_draws_no_stretch_and_no_label() {
 	assert_eq!(out["kinds"], "walk");
 	assert_eq!(out["labels"], "");
 }
+
+// #6004: minimap addons resize, rescale and zoom the minimap out past Blizzard's standard range. The route line and
+// pins must stay aligned with the terrain at every live zoom, size and scale, and start at the player even after
+// straying past LIVE_REACH with no SightAim/LastAim.
+#[test]
+fn minimap_route_matches_resized_rescaled_and_extended_zoom_minimap_and_starts_at_player_6004() {
+	let out = painted_line(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("ui.reduceMotion", true) -- no draw-in
+		local m, x, y = nav.mapPoint(0, -600)
+		N.SetTarget(m, x, y, "T")
+		-- Walk running 200 yd east then 200 yd north from the origin.
+		geom.legs = { { kind = "walk", pts = { { 0, 0, 0 }, { 0, 0, -200 }, { 0, 200, -200 } }, current = true } }
+		local W = N.walk
+		W.SightAim = function() return nil end
+		W.LastAim = function() return nil end
+		nav.place(0, 0)
+
+		-- 1. Extended zoom without C_Minimap.GetViewRadius: negative zoom-out (outdoor and indoor) and fractional zoom.
+		nav.viewRadius = nil
+		nav.indoors = false
+		stub.minimapZoom = -2
+		Polestar.Fire("NAV_ROUTE_GEOMETRY")
+		stub.advance(0.2)
+		local r = {}
+		r.outNeg2 = (Pins.MinimapView())
+		stub.minimapZoom = 0.5
+		stub.advance(0.2)
+		r.outHalf = (Pins.MinimapView())
+		nav.indoors = true
+		stub.minimapZoom = -1
+		stub.advance(0.2)
+		r.inNeg1 = (Pins.MinimapView())
+
+		-- 2. Live C_Minimap.GetViewRadius zoomed far out (600 yd) on a resized rectangular square-shaped minimap (280x200).
+		nav.indoors = false
+		nav.viewRadius = 600
+		function GetMinimapShape() return "SQUARE" end
+		Minimap:SetSize(280, 200)
+		stub.advance(0.2)
+		-- End of walk at (200 north, 200 east): isotropic half = min(280, 200)/2 = 100 -> +33.33 px east, +33.33 px north of centre (140, -100).
+		local s = R.GetStrokes("minimap")
+		local endX, endY = s.x2[s.n], s.y2[s.n]
+		r.rectEnd = { endX - 140, endY - (-100) }
+		-- Pin at the same spot through Pins.Project with the minimap's live half.
+		local rad = Pins.MinimapView()
+		local px, py = Pins.Project(200, -200, nil, rad, math.min(Minimap:GetWidth(), Minimap:GetHeight()) / 2, false, true, nil)
+		r.rectPin = { px, py }
+
+		-- 3. Rescaling Minimap while standing still must redraw RouteLines with the new effective scale.
+		Minimap:SetSize(300, 300)
+		Minimap:SetScale(1)
+		stub.advance(0.2)
+		local w1 = R.GetStrokes("minimap").width[1]
+		Minimap:SetScale(2)
+		stub.advance(0.2)
+		local w2 = R.GetStrokes("minimap").width[1]
+		r.scaleWidths = { w1, w2 }
+
+		-- 4. Straying past LIVE_REACH (60 yd) after live was established must still start the route line at the player.
+		Minimap:SetScale(1)
+		nav.viewRadius = 300
+		nav.place(0, -100) -- on the walk -> sets live
+		stub.advance(0.2)
+		nav.place(120, -100) -- 120 yd north of the walk (> LIVE_REACH), LastAim is nil
+		stub.advance(0.2)
+		local s2 = R.GetStrokes("minimap")
+		local cx, cy = Minimap:GetWidth() / 2, -Minimap:GetHeight() / 2
+		local best = math.huge
+		for i = 1, s2.n do
+			for _, p in ipairs({ { s2.x1[i], s2.y1[i] }, { s2.x2[i], s2.y2[i] } }) do
+				best = math.min(best, math.sqrt((p[1] - cx) ^ 2 + (p[2] - cy) ^ 2))
+			end
+		end
+		r.strayDist = best
+		GetMinimapShape = nil
+		emit(r)"#,
+	);
+	assert!(near(f(&out["outNeg2"]), 300.0), "zoom -2 outdoors extends radius past 233.33 to 300 yd: {}", out["outNeg2"]);
+	assert!(near(f(&out["outHalf"]), (466.6666666667 + 400.0) / 4.0), "fractional zoom 0.5 interpolates: {}", out["outHalf"]);
+	assert!(near(f(&out["inNeg1"]), 180.0), "zoom -1 indoors extends radius past 150 to 180 yd: {}", out["inNeg1"]);
+	let (ex, ey) = (f(&out["rectEnd"][0]), f(&out["rectEnd"][1]));
+	let (px, py) = (f(&out["rectPin"][0]), f(&out["rectPin"][1]));
+	assert!((ex - px).abs() < 0.5 && (ey - py).abs() < 0.5, "rectangular minimap route end ({ex}, {ey}) must match isotropic pin ({px}, {py})");
+	assert!((ex - ey).abs() < 0.5, "rectangular minimap must not stretch north vs east ({ex} vs {ey})");
+	let (w1, w2) = (f(&out["scaleWidths"][0]), f(&out["scaleWidths"][1]));
+	assert!((w2 - w1 / 2.0).abs() < 0.05, "rescaling Minimap 1 -> 2 while still must halve frame-unit stroke width ({w1} -> {w2})");
+	assert!(f(&out["strayDist"]) < 15.0, "after straying past LIVE_REACH the line must still start at the player ({} px from centre)", out["strayDist"]);
+}

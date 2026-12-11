@@ -789,6 +789,14 @@ local function advance(pc, px, py)
 		live, liveC, liveX, liveY = i, pc, px, py
 		return moved
 	end
+	if live then
+		if first.c[live] == pc then
+			liveC, liveX, liveY = pc, px, py
+		else
+			live = nil
+			return true
+		end
+	end
 	return false
 end
 
@@ -1121,10 +1129,11 @@ local function minimapSparkle(wx, wy, k, nx, ny, fade)
 	local s = st.size * scale * d.size
 	local shift = side * st.jitter * s / d.perYard
 	local x, y = Strokes.Project(wx + nx * shift, wy + ny * shift, d.px, d.py, d.radius, d.cosine, d.sine)
-	if Sparkle.OnFace(x, y, d.square, d.inset) then
+	local on = d.square and (abs(x) <= d.limX and abs(y) <= d.limY) or (not d.square and Sparkle.OnFace(x, y, false, d.inset))
+	if on then
 		local used = d.used + 1
 		d.used = used
-		sparkle(d.owner, used, (x + 1) * d.width / 2, (y - 1) * d.height / 2, s, alpha, rotation, d.color)
+		sparkle(d.owner, used, d.width / 2 + x * d.half, -d.height / 2 + y * d.half, s, alpha, rotation, d.color)
 		if used >= st.max then return false end
 	end
 end
@@ -1136,7 +1145,8 @@ end
 local function minimapSparkles(owner, runList, froms, pc, px, py, radius, facing, square, width, height, size, alpha)
 	local d = minimapDraw
 	d.used = 0
-	local half = width / 2
+	local side = height > 0 and height < width and height or width
+	local half = side / 2
 	if pc and radius and radius > 0 and half > 0 and #runList > 0 then
 		local st = sparkleStyle
 		local now = sparkleClock()
@@ -1144,12 +1154,14 @@ local function minimapSparkles(owner, runList, froms, pc, px, py, radius, facing
 		local perYard = half / radius
 		local spacing = st.spacing / perYard
 		d.owner, d.size, d.alpha = owner, size, alpha
-		d.now, d.perYard, d.px, d.py, d.radius, d.square, d.width, d.height = now, perYard, px, py, radius, square, width, height
-		d.inset = 1 - st.size * size / 2 / half
+		d.now, d.perYard, d.px, d.py, d.radius, d.square, d.width, d.height, d.half = now, perYard, px, py, radius, square, width, height, half
+		local margin = st.size * size / 2 / half
+		d.inset = 1 - margin
+		d.limX, d.limY = width / (2 * half) - margin, (height > 0 and height / (2 * half) or 1) - margin
 		d.cosine, d.sine = cos(facing or 0), sin(facing or 0)
 		-- Only the stretches near the player: the face, turned any way, lies
-		-- within radius * sqrt(2), and a sparkle on it up to its jitter off the run.
-		local reach = radius * 1.415 + st.jitter * 1.2 * st.size * size / perYard + 1
+		-- within radius * hypot(spanX, spanY), and a sparkle on it up to its jitter off the run.
+		local reach = radius * math.sqrt((width / (2 * half)) ^ 2 + (height / (2 * half)) ^ 2) + st.jitter * 1.2 * st.size * size / perYard + 1
 		local x1, x2, y1, y2 = px - reach, px + reach, py - reach, py + reach
 		local budget = SPARKLE_SCAN
 		for i = 1, #runList do
@@ -1275,7 +1287,8 @@ local function tick(_, elapsed)
 			progressAt = now
 			sparkleProgress()
 		end
-	elseif not growing and crawling() and last.revision == revision then
+	elseif not growing and crawling() and last.revision == revision
+		and Minimap:GetWidth() == last.width and Minimap:GetHeight() == last.height and mm:GetEffectiveScale() == last.scale then
 		-- Nothing but the flow changed since the layout (a change to the view, the
 		-- route or a setting lays it out at once): the dots move along it.
 		local phase = trailPhase()
