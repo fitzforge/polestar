@@ -12269,11 +12269,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 96797,
-				"reason": "Alliance 50-60 fix round 2 (0.4.0): The Orphan (4,100 XP, talk only): Orphan Matron Aria stands by Dalaran's walls, off 50-60/01's ride from Southshore north to Chillwind Camp, and Lieutenant Connar takes it inside Nethergarde Keep, where the same guide's flight lands. Players' recordings: 6 Alliance hand-ins.",
-				"issue": "-"
-			},
-			{
 				"q": 87295,
 				"reason": "Alliance 50-60 fix round 2 (0.4.0): Deflective Surface (5,100 XP): Bernie Heisten stands in Nethergarde Keep, where 50-60/01 lands; the Redstone Basilisk Scales drop from the basilisks the guide already kills for the bloodmages, and he takes them on the way back, before the hearth.",
 				"issue": "-"
@@ -13064,6 +13059,91 @@
 				"q": 4287,
 				"reason": "Alliance 40-50 route rework: The Eastern Pylon (3,950 XP): non-combat pylon click moved from 50-60/03-winterspring into 40-50/07-un-goro-crater after Crystals of Power (4284), keeping surroundings within +1.",
 				"issue": "-"
+			},
+			{
+				"q": 89013,
+				"reason": "Alliance 50-60 rework: Gettin' Buzzed (level 47-49 Honey Wasps north of Talrendis Point, 22 recorded Alliance hand-ins) lifts SW Azshara before Blasted Lands and Burning Steppes.",
+				"issue": "-"
+			},
+			{
+				"q": 88821,
+				"reason": "Alliance 50-60 rework: Saria Fairmoon chain (88821 -> 88917 -> 88884 -> 89037, 13-23 recorded Alliance hand-ins) runs in Azshara so players reach Dreadmaul Rock at 51+.",
+				"issue": "-"
+			},
+			{
+				"q": 4084,
+				"reason": "Alliance 50-60 rework: Silver Heart -> Aquementas -> Linken's Adventure (4084 -> 4005 -> 3961) runs across Felwood, Tanaris and Un'Goro without extra continent crossings.",
+				"issue": "-"
+			},
+			{
+				"q": 5211,
+				"reason": "Alliance 50-60 rework: Defenders of Darrowshire (15 Alliance and 12 Horde recorded hand-ins) uses the level 54-56 ghouls around Infectis Scar and Blackwood Lake alongside Villains of Darrowshire, avoiding Corin's Crossing.",
+				"issue": "-"
+			},
+			{
+				"q": 6021,
+				"reason": "Alliance 50-60 rework: Zaeldarr the Outcast (level 54-55 non-elite in the Undercroft, 16 recorded Alliance hand-ins, 0 deaths) runs alongside Villains of Darrowshire.",
+				"issue": "-"
+			},
+			{
+				"q": 5781,
+				"reason": "Alliance 50-60 rework: Of Forgotten Memories -> Of Lost Honor -> Of Love and Family (5781 -> 5845 -> 5846; Mercutio Filthgorger is level 57 non-elite, 31 recorded Alliance hand-ins, 0 deaths) turns in at Caer Darrow on the ride back to Chillwind Camp.",
+				"issue": "-"
+			},
+			{
+				"q": 5904,
+				"reason": "Alliance 50-60 rework: A Plague Upon Thee parts 2-3 (5904 -> 6389, 16 recorded Alliance hand-ins) finish at Northridge Lumber Mill alongside the final Andorhal skeleton sweep.",
+				"issue": "-"
+			},
+			{
+				"q": 4986,
+				"reason": "Alliance 50-60 rework: Glyphed Oaken Branch (13 recorded Alliance hand-ins) turns in at Mathrengyl Bearwalker on the Silithus guide's Darnassus finish.",
+				"issue": "-"
+			},
+			{
+				"q": 979,
+				"reason": "Alliance 50-60 rework: Find Ranshalla -> Guardians of the Altar -> Wildkin of Elune (979 -> 4901 -> 4902) runs on the Silithus guide's Everlook loop at 58+ and turns in at Rut'theran and Darnassus.",
+				"issue": "-"
+			},
+			{
+				"q": 92859,
+				"reason": "Alliance 50-60 rework: Shroud of the Winter Wilds (27 recorded Alliance hand-ins, 1 abandon) collects Chimaera Fur and Winterspring Owl Feathers around Everlook at 58+.",
+				"issue": "-"
+			},
+			{
+				"q": 8464,
+				"reason": "Alliance 50-60 rework: Winterfall Activity (35 recorded Alliance hand-ins) moves to 06-silithus's Everlook loop at 58.3+ where the 56-58 furbolgs are at level, pinned to the western village entrance.",
+				"issue": "-"
+			},
+			{
+				"q": 4864,
+				"reason": "Alliance 50-60 rework: Enraged Wildkin (32 recorded Alliance hand-ins) moves to 06-silithus's Everlook loop at 58.3+ where the Mazthoril owlbeasts are at level.",
+				"issue": "-"
+			},
+			{
+				"q": 5163,
+				"reason": "Alliance 50-60 rework: Are We There, Yeti? part 3 (17 recorded Alliance hand-ins, zero combat) scares Legacki, Sprinkle and Quixxil on 06-silithus's Everlook -> Gadgetzan -> Un'Goro -> Everlook loop.",
+				"issue": "-"
+			},
+			{
+				"q": 5527,
+				"reason": "Alliance 50-60 rework: A Reliquary of Purity (11 Alliance and 18 Horde recorded hand-ins) is picked up in Moonglade, looted in Southwind Village alongside Spirits of Southwind, and handed back to Rabine Saturna with Umber's archive chain.",
+				"issue": "-"
+			},
+			{
+				"q": 5242,
+				"reason": "Alliance 50-60 rework: A Final Blow (Moora 52, Salia 54, Shadow Lord Fel'dan 57, all non-elite; 19 recorded Alliance hand-ins) runs on 06-silithus's Felwood pass at 59+ alongside Rakaiah (5204).",
+				"issue": "-"
+			},
+			{
+				"q": 4507,
+				"reason": "Alliance 50-60 rework: Pawn Captures Queen -> Calm Before the Storm (4507 -> 4508 -> 4510; Gorishi Hive Queen 56 non-elite) runs on 06-silithus's Tanaris/Un'Goro pass at 59+ and turns in at Darnassus.",
+				"issue": "-"
+			},
+			{
+				"q": 6844,
+				"reason": "Alliance 50-60 rework: Umber, Archivist -> Uncovering Past Secrets -> Under the Chitin Was... (6844 -> 6845 -> 1185, zero combat) turns in at Nighthaven on 06-silithus's Moonglade finish.",
+				"issue": "-"
 			}
 		],
 		"skip": [
@@ -13536,12 +13616,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 5211,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 50-60, minimum fixes): Defenders of Darrowshire's spirits rise from the Scourge of Corin's Crossing (Crypt Slayers 58-59, Diseased Flayers 57-59, Scourge Champions 59-60), three to five over the 55 player of the Winterspring guide's Light's Hope stop; the later Eastern Plaguelands stop (50-60/04) is at about 56.5, still two to four under them. Left out.",
-				"issue": "-"
-			},
-			{
 				"q": 3381,
 				"faction": "Alliance",
 				"reason": "A Meeting with the Master is no longer a quest on Forever: Sanath Lim-yo's gossip teleports you to Archmage Xylem's tower for free, with no Undamaged Hippogryph Feathers asked (g4dz1n4's report, #2460, Dwarf Shaman 50 at Sanath on 0.3.7.2). The quest data's era rules mark it removed, and no recorded player took or handed it in. Left out; the Thunderhead Hippogryph top-up at Sanath's camp stays.",
@@ -13715,24 +13789,6 @@
 				"issue": "#3001"
 			},
 			{
-				"q": 8464,
-				"faction": "Alliance",
-				"reason": "0.4.2 danger gate: Winterfall Activity sends the player into Winterfall Village east of Everlook for eight Ursa (57-58) and eight Shaman (56-57); the Alliance route reaches it at about 54.4 by the level model (Tanaris, Un'Goro Crater, Felwood & Winterspring guide), so the Ursa stand about three levels over the player. Players' recordings agree it doesn't fit there: 26 people took it (at 49.7-55.5), 6 finished it (at 54.1-59.6) and 7 abandoned it. The route has no later Winterspring stop near Salfa, so it is left out with its follow-up 8469 (the Horde route does it in its last Felwood guide at about 59).",
-				"issue": "-"
-			},
-			{
-				"q": 8469,
-				"faction": "Alliance",
-				"reason": "0.4.2 danger gate: Winterfall Spirit Beads is offered only after Winterfall Activity (8464), which the Alliance route leaves out.",
-				"issue": "-"
-			},
-			{
-				"q": 4864,
-				"faction": "Alliance",
-				"reason": "0.4.2 danger gate: Jaron's Supplies asks for the Blue-feathered Amulet, which drops only from the owlbeasts around Jaron's wagon at Mazthoril: Crazed 56-57, Moontouched 57-58, Berserk 58-59. The Alliance route stands there at about 54.6 by the level model, two to four levels under them, and players' recordings have 4 people taking it (at 55.2-59.9) and 3 finishing it. Left out; Jaron's crate and wagon (4861, 4863) stay, as they ask for no fight.",
-				"issue": "-"
-			},
-			{
 				"q": 98240,
 				"faction": "Alliance",
 				"reason": "Crimson Crate Delivery (29, 1,200 XP) is James Halloran's breadcrumb to Howin Kindfeather, whose follow-up is Razormaw Needling (98245). Three players on 0.4.2.2 (#3782, #3783, #3786) found Halloran no longer offers it once Needling is done, and the route takes and hands in Needling at Howin on 06-wetlands' east loop before Crocs of the Sky (98072, its prerequisite) is handed in. Taking it before Needling would mean leaving Howin's raptors until after the last Menethil stop and walking back east, so it is left out of 06-wetlands and 30-40/01-hillsbrad-foothills.",
@@ -13766,6 +13822,12 @@
 				"q": 1469,
 				"faction": "Alliance",
 				"reason": "Alliance 40-50 route rework: Rhapsody's Tale (2,700 XP) requires Rhapsody's Kalimdor Kocktail (1452), which is skipped after removing the early Hinterlands detour from 40-50/02-badlands.",
+				"issue": "-"
+			},
+			{
+				"q": 89038,
+				"faction": "Alliance",
+				"reason": "Alliance 50-60 rework: Mark of the Queen sits right beside level 54-55 Spitelash Enchantresses on the southern island while Alliance finishes Azshara at 51.3, so the Saria Fairmoon chain stops cleanly at Murloc Thieves (89037).",
 				"issue": "-"
 			}
 		],
@@ -16507,18 +16569,6 @@
 			},
 			{
 				"a": [
-					"task",
-					3661
-				],
-				"b": [
-					"accept",
-					5092
-				],
-				"faction": "Alliance",
-				"why": "Alliance 40-60 order (2026-11-08, #1228): the first Western Plaguelands stop (Clear the Way, the Felstone Field cauldron, Janice Felstone; level 52-53 quests at 51) follows the Hinterlands feathers: Aerie Peak flies to Southshore, and Chillwind Camp is a short ride north from there."
-			},
-			{
-				"a": [
 					"turnin",
 					5217
 				],
@@ -18740,6 +18790,54 @@
 				"q": 712,
 				"guide": "forever/alliance/40-50/02-badlands",
 				"reason": "Study of the Elements: Rock (part 3) needs part 2 (711) from 30-40/06-badlands; a character starting at 40-50/02 without 711 is not offered it and does not redo the lower-level rock elementals.",
+				"issue": "-"
+			},
+			{
+				"q": 4864,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): Enraged Wildkin's wagon and owlbeasts (4864, level 56-59) follow Jaron's earlier chain (6604 -> 4861 -> 4863) completed on 03-winterspring at 53-54 and are deferred to 06-silithus at 58+ so the owlbeasts are at level; a fresh character starting at 06 without 4863 does not need the whole earlier Winterspring chain brought back.",
+				"issue": "-"
+			},
+			{
+				"q": 5163,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): Are We There, Yeti? part 3 (5163) follows Pristine Yeti Horns (977), which is accepted on 03-winterspring and worked on 06-silithus at 58+ when the Matriarchs (56-58) are at level; a fresh character starting at 06 without 3783/977 skips it cleanly via when complete 977.",
+				"issue": "-"
+			},
+			{
+				"q": 5385,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): The Remains of Trey Lightforge (5385) follows Retribution of the Light (5204), accepted after Arko'narin's escort (5203) on 03-winterspring and deferred to 06-silithus at 59+ so Rakaiah (56) is safe solo; a fresh character starting at 06 without 5204 skips it via when onquest 5204,5242.",
+				"issue": "-"
+			},
+			{
+				"q": 4507,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): Pawn Captures Queen (4507, Gorishi Hive Queen 56) follows Bungle in the Jungle (4496) completed on 03-winterspring at 52-53 and is worked on 06-silithus at 59+ via when turnedin 4496; a fresh character starting at 06 without 4496 skips it cleanly.",
+				"issue": "-"
+			},
+			{
+				"q": 4906,
+				"guide": "forever/alliance/50-60/03-winterspring",
+				"reason": "Alliance 50-60 rework (2026-12-11): Further Corruption (4906) follows The Corruption of the Jadefire (4421), which is accepted on 02-felwood and worked on 03-winterspring at 53+ so Jadefire Glen's 52-54 satyrs are at level; a fresh character starting at 03 without 4421 skips it cleanly.",
+				"issue": "-"
+			},
+			{
+				"q": 8465,
+				"guide": "forever/alliance/50-60/03-winterspring",
+				"reason": "Alliance 50-60 rework (2026-12-11): Speak to Salfa (8465) follows Deadwood of the North (8461), which is accepted at Nafien on 02-felwood and worked at Felpaw Village on 03-winterspring at 53.5+ so the 53-55 furbolgs are at level; a fresh character starting at 03 without 8461 skips it cleanly.",
+				"issue": "-"
+			},
+			{
+				"q": 979,
+				"guide": "forever/alliance/50-60/04-western-plaguelands",
+				"reason": "Alliance 50-60 rework (2026-12-11): Find Ranshalla (979) follows Moontouched Wildkin (978), which is accepted at Erelas on 02-felwood, collected in Winterspring on 03-winterspring, and turned in at Erelas at the start of 04-western-plaguelands before 06-silithus runs the Mazthoril escort at 58+.",
+				"issue": "-"
+			},
+			{
+				"q": 3781,
+				"guide": "forever/alliance/50-60/04-western-plaguelands",
+				"reason": "Alliance 50-60 rework (2026-12-11): Morrowgrain Research (3781) on 04-western-plaguelands is a fallback when complete 3764 turn-in for characters who received Un'Goro Soil (3764) later; route characters who already handed 3764 in on 02-felwood skip it cleanly.",
 				"issue": "-"
 			}
 		]

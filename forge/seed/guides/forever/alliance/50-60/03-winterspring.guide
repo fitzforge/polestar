@@ -2,7 +2,7 @@
 guide forever/alliance/50-60/03-winterspring
 title Winterspring, Felwood, Tanaris & Un'Goro Crater
 faction Alliance
-levels 53-55
+levels 52-54
 zone Winterspring
 next forever/alliance/50-60/04-western-plaguelands
 pitch Everlook first, then Un'Goro, then Felwood and Winterspring again.
@@ -12,24 +12,21 @@ pitch Everlook first, then Un'Goro, then Felwood and Winterspring again.
 # into this file.
 # Hearthstone: kept at Ironforge, not Everlook: the Plaguelands guide's way to Chillwind Camp starts from Ironforge
 # (the Southshore flight).
-# Order (0.4.3 fix round): Donova's camp in western Winterspring (Gregan's elixir for The Videre Elixir, the
-# Frostfire furbolgs at 53-55) and Felpaw Village's cauldron on the way out by Talonbranch Glade; Ratchet and
-# Gadgetzan (Gaeriyan's grave), Un'Goro Crater's second visit (Linken and J.D. Collie, the pylons, the expedition,
-# Torwa, Krakle and Ringo) at about 53-54, Gadgetzan's and Ratchet's hand-ins on the way out, then Felwood's south (Greta's
-# corruption, Eridan's vial and Linken's memory, Arko'narin and Shadow Hold) and Winterspring's main loop (Donova,
-# the furbolg runners, Kel'Theril, Starfall and Mazthoril) at about 54-55, ending in
-# Moonglade. All of it used to wait for the Western Plaguelands and Silithus guides at 56.6-59.7, while this guide
-# opened on a top-up from 53.6 to 55 at Frostfire Hot Springs.
-# Left out: Pawn Captures Queen (4507: Gorishi Hive Queen 56 in the Slithering Scar, and no Gadgetzan stop after it on
-# the route), Strange Sources (4842: its point is at Darkwhisper Gorge's mouth among elite Frostmaul giants and
-# Hederine), Ancient Spirit (4261: Kayneth's hand-in at Forest Song is south of the route once Felwood is done), Silver
-# Heart (4084: the Irontree Stompers are north of the route's last Emerald Sanctuary stop), Are We There, Yeti? part 3
-# (5163: its scares are in Gadgetzan and Un'Goro, behind the route), A Reliquary of Purity (5527: level 56, and
-# Rabine's hand-in needs another Moonglade trip after Silithus), Find Ranshalla (979: Erelas gives it for the
-# feathers on the Plaguelands guide's way through Rut'theran, after Winterspring), Winterfall Activity (8464, Salfa's
-# furbolg village east of Everlook: Ursa 57-58 and Shaman 56-57, two or more levels over the route there; with its
-# follow-up 8469, the Winterfall Spirit Beads) and Jaron's Supplies (4864: the amulet drops from the owlbeasts around
-# Jaron's wagon, 56-59).
+# Order: Everlook first (from Thalanaar) to pick up Meggi's letter and Umi's Yeti furs, then Donova's camp for Videre
+# Elixir (3909 -> 3912) and Threat of the Winterfall (5082, held for the return at 54+), straight through Timbermaw
+# Hold to Talonbranch Glade; Ratchet and Gadgetzan (Gaeriyan's grave), Un'Goro Crater's second visit (Linken and J.D.
+# Collie, the pylons, the expedition, Torwa, Krakle and Ringo — holding U'cha 4301 for 06-silithus at 59+), Gadgetzan's
+# and Ratchet's hand-ins on the way out, then Felwood's main pass (Greta's corruption, Jadefire Glen 4421 at 53+,
+# Eridan's Silver Heart 4084, Arko'narin and Shadow Hold, holding Further Corruption 4906 and Rakaiah 5204 for
+# 06-silithus at 59+, and Felpaw Village 8461 at 54+) and Winterspring's main loop (Salfa, Donova's Threat of the
+# Winterfall 5082 -> 5086 at 54+, holding Winterfall Runners 5087 and Yetis part 2 977 for 06-silithus at 58+, Kel'Theril,
+# Starfall and Mazthoril, taking Winterfall Activity 8464 from Salfa on the way into Moonglade for 06-silithus at 58+).
+# Left out: Strange Sources (4842: its point is at Darkwhisper Gorge's mouth among elite Frostmaul giants and
+# Hederine) and Ancient Spirit (4261: Kayneth's hand-in at Forest Song is south of the route once Felwood is done).
+# Deferred to 06-silithus at 58-59+: The Mighty U'cha (4301, level 55), Further Corruption (4906, Xavaric 55), Retribution
+# of the Light (5204, Rakaiah 56), Winterfall Runners (5087, level 57), Are We There, Yeti? parts 2 and 3 (977/5163,
+# Matriarchs 56-58), Winterfall Activity (8464, 56-58), Jaron's Supplies (4864, 56-59) and Pawn Captures Queen (4507,
+# Hive Queen 56).
 
 # ---------------------------------------------------------------- Donova Snowden
 
@@ -43,14 +40,10 @@ step Everlook
   accept 6603                         -- Meggi Peppinrocker, for Donova: walks around Everlook, look inside the circle on the map
   accept 3783                         -- Umi Rumplesnicker: the Rogue Ice Thistles on the road west carry the furs
 
-step The road west: feathers, furs and horns
+step The road west: feathers
   zone Winterspring
-  tip Moontouched Feathers lie on the ground all along the road west to Donova, where the Ragged Owlbeasts (53) roam: pick them up as you ride.
-  tip The same road crosses the Rogue Ice Thistles' ground (about one in three drops a Thick Yeti Fur for Umi) and the Fledgling Chillwinds' (about one in five drops an Uncracked Chillwind Horn for Felnok): work both here, around the road's middle.
-  tip Careful: both are 53-55: pull the lower ones and take them one at a time.
+  tip Moontouched Feathers lie on the ground all along the road west to Donova, where the Ragged Owlbeasts (53) roam: pick them up as you ride. Leave the Rogue Ice Thistles and Fledgling Chillwinds for the return pass at 54+.
   collect 12383 quest 978.1           -- Moontouched Feather
-  collect 12366 quest 3783.1 @45.8,37.4 map 1452 -- Thick Yeti Fur, from the Rogue Ice Thistles
-  collect 12444 quest 4809.1 @45.0,36.3 map 1452 -- Uncracked Chillwind Horn, from the Fledgling Chillwinds
 
 step Donova Snowden
   zone Winterspring
@@ -60,46 +53,19 @@ step Donova Snowden
 
 step Donova Snowden
   zone Winterspring
-  tip Donova camps beside the hot springs at the western end of the road.
+  tip Take Threat of the Winterfall now and clear the Winterfall camp on the return pass at 54+; head through Timbermaw Hold to Talonbranch Glade for Ratchet and Un'Goro first.
   turnin 6603
-  accept 5082
+  accept 5082                         -- Worked on the return pass at 54+: keep it
   accept 3912                         -- Gaeriyan, at the graveyard just east of Gadgetzan, later in this guide
-
-step Frostfire Hot Springs: kill these as you meet them
-  zone Winterspring
-  tip The western Winterfall camp sits in the hills between Donova and the tunnel. Any furbolg here can drop an Empty Firewater Flask (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty) and Runecloth, which only matter if you are Neutral (the totem) or Friendly (Meilosh's Runecloth) with the Timbermaw: keep them then.
-  tip Careful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time.
-  collect 12771                       -- Empty Firewater Flask
-  accept 5083
-  kill 7442 quest 5082.1              -- Winterfall Pathfinder
-  kill 7440 quest 5082.2              -- Winterfall Den Watcher
-  kill 7441 quest 5082.3              -- Winterfall Totemic
-  collect 14047 x30 optional          -- Runecloth, for Meilosh, if you are Friendly with the Timbermaw
-
-step Winterfall Ritual Totem
-  when has 20742
-  when rep "Timbermaw Hold" Neutral
-  tip Kernda takes the totem only from Neutral with the Timbermaw; otherwise skip it.
-  accept 8471 item 20742              -- For Kernda in Timbermaw Hold, later in this guide: keep it
-
-step Donova Snowden
-  turnin 5082
-  turnin 5083
-  accept 5084                         -- The Deadwood cauldron in Felpaw Village, at the Felwood end of the tunnel
 
 step Felwood
   zone Felwood
-  tip Through Timbermaw Hold's tunnel, just north of Donova, to Felwood.
+  tip Through Timbermaw Hold's tunnel, just north of Donova, to Felwood and south to Talonbranch Glade.
   goto 64.7,8.2 "Timbermaw Hold, Felwood side"
-
-step Deadwood Cauldron
-  tip The Deadwood cauldron stands at the top of Felpaw Village, just west of the cave mouth.
-  turnin 5084                         -- Deadwood Cauldron
-  accept 5085                         -- Mystery Goo: Donova Snowden, on this guide's Winterspring loop: keep it
 
 step Talonbranch Glade
   zone Felwood
-  tip Ride south from the cave to Talonbranch Glade, the night elves' camp on the road.
+  tip Ride south to Talonbranch Glade, the night elves' camp on the road.
   getfp "Talonbranch Glade"
 
 # ---------------------------------------------------------------- Ratchet
@@ -181,22 +147,37 @@ step Fly to Marshal's Refuge
 
 step Marshal's Refuge
   zone Un'Goro Crater
-  tip Fly from Gadgetzan to Marshal's Refuge. Spraggle Frock's friend Ringo has gone missing; Linken stands at the back of the refuge, with J.D. Collie in the cave behind him; Karna Remtravel stands just outside, on the way out east.
+  tip Fly from Gadgetzan to Marshal's Refuge. Spraggle Frock's friend Ringo has gone missing; J.D. Collie waits in the cave at the back of the refuge; Karna Remtravel stands just outside, on the way out east.
   accept 4492
   accept 4501                         -- The wooden sign beside Spraggle Frock
+  accept 4243                         -- Karna Remtravel
+
+step J.D. Collie: Northern Pylon
+  when !turnedin 4285
+  zone Un'Goro Crater
+  accept 4285                         -- J.D. Collie, below ground: catch-up if not done on the first Un'Goro visit
+
+step Linken
+  when onquest 3914
+  zone Un'Goro Crater
+  tip Linken stands at the back of the refuge, with J.D. Collie in the cave behind him.
   turnin 3914                         -- Linken
   accept 3941
   turnin 3941                         -- J.D. Collie, below ground
   accept 3942                         -- For Eridan Bluewind in Felwood, later in this guide: keep it
-  accept 4285                         -- J.D. Collie, below ground
-  accept 4243                         -- Karna Remtravel
 
-step Northern Pylon
-  tip The pylon stands on the slope east of the refuge. Pterrordax circle the slopes around it: they count for Spraggle.
+step Pterrordax
+  zone Un'Goro Crater
+  tip Pterrordax circle the slopes east of the refuge: they count for Spraggle.
   tip Careful: King Mosh (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away.
-  interact 164955 quest 4285.1
   kill 9166 quest 4501                -- Pterrordax
   kill 9167 quest 4501                -- Frenzied Pterrordax
+
+step Northern Pylon
+  when onquest 4285
+  zone Un'Goro Crater
+  tip The pylon stands on the slope east of the refuge.
+  interact 164955 quest 4285.1
 
 step A-Me 01
   tip Ride east to Ironstone Plateau, where the robot stands among the gorillas. Stay out of the deep cave there.
@@ -229,8 +210,12 @@ step Marshal's Refuge
   accept 3882                         -- Spark Nilminer
   accept 3883                         -- Hol'anyee Marshal
   accept 3881                         -- Williden Marshal
-  accept 4287                         -- J.D. Collie, below ground
-  accept 4288
+  accept 4288                         -- J.D. Collie, below ground
+
+step J.D. Collie: Eastern Pylon
+  when !turnedin 4287
+  zone Un'Goro Crater
+  accept 4287                         -- J.D. Collie, below ground: catch-up if not done on the first Un'Goro visit
 
 step Lakkari Tar Pits: kill these as you meet them
   zone Un'Goro Crater
@@ -276,12 +261,9 @@ step Ironstone Plateau: kill these as you meet them
 
 step Torwa Pathfinder
   when onquest 4289
+  tip Hold The Mighty U'cha (level 55) for the Silithus guide's Un'Goro stop at 59+.
   turnin 4289
-  accept 4301
-
-step U'cha
-  tip Ride north along the east side to the gorilla plateau. U'cha, a level 55 gorilla, sits in its deepest cave: clear the gorillas at the cave mouth first.
-  collect 11476 quest 4301.1          -- Below ground
+  accept 4301                         -- Worked on 06-silithus at 59+: keep it
 
 step Lar'korwi
   tip Lar'korwi is level 56, a level or two above you here, and raptors surround his lair.
@@ -290,15 +272,20 @@ step Lar'korwi
   use 11570 quest 4292.1 @79.7,49.8 map 1449
   collect 11510 quest 4292.1
 
-step Eastern Pylon and the crate
-  tip The pylon stands on the eastern cliffs above Lar'korwi's lair; the expedition's Crate of Foodstuffs sits at the abandoned camp in the eastern jungle.
-  interact 164957 quest 4287.1
+step The abandoned camp
+  zone Un'Goro Crater
+  tip The expedition's Crate of Foodstuffs sits at the abandoned camp in the eastern jungle.
   collect 11113 quest 3881            -- Crate of Foodstuffs
 
+step Eastern Pylon
+  when onquest 4287
+  zone Un'Goro Crater
+  tip The pylon stands on the eastern cliffs above Lar'korwi's lair.
+  interact 164957 quest 4287.1
+
 step Torwa Pathfinder
-  when onquest 4301,4292
+  when onquest 4292
   tip Cross the south of the crater to Torwa by the ramp.
-  turnin 4301
   turnin 4292
 
 step The Marshlands: kill these as you meet them
@@ -350,14 +337,22 @@ step Escort Ringo
   use 11804 quest 4491.1 @51.8,49.9 map 1449
   complete 4491
 
+step J.D. Collie: Northern Pylon hand-in
+  when onquest 4285
+  zone Un'Goro Crater
+  turnin 4285                         -- J.D. Collie, below ground
+
+step J.D. Collie: Eastern Pylon hand-in
+  when onquest 4287
+  zone Un'Goro Crater
+  turnin 4287                         -- J.D. Collie, below ground
+
 step Spraggle Frock
   turnin 4491
   turnin 3882                         -- Spark Nilminer
   turnin 3883                         -- Hol'anyee Marshal
   turnin 3881                         -- Williden Marshal
-  turnin 4285                         -- J.D. Collie, below ground
-  turnin 4287
-  turnin 4288
+  turnin 4288                         -- J.D. Collie, below ground
   accept 4321
   turnin 4321
 
@@ -398,25 +393,24 @@ step Felwood
   tip Ride north out of Astranaar into Felwood to the Emerald Sanctuary, the druids' camp by the road.
   goto 51.2,82.1 "The Emerald Sanctuary"
 
-step Eridan Bluewind
-  zone Felwood
-  when complete 4441
-  tip Eridan Bluewind stands inside, in the Emerald Sanctuary.
-  turnin 4441                         -- Eridan Bluewind, inside
-
 step The Emerald Sanctuary
   zone Felwood
   turnin 5159                         -- Greta Mosshoof
   accept 5165
   accept 5249                         -- Ivy Leafrunner: for Wynd Nightchaser in Starfall Village, later in this guide; keep it
-  accept 4442
-  turnin 4442                         -- Wait a moment for Eridan
-  note Eridan's next task, {quest:4261}, ends with Kayneth Stillwind at Forest Song, south of the route once Felwood is done: skip it.
   turnin 3942                         -- Eridan Bluewind
-  note Eridan's next task, Silver Heart, sends you to the Irontree Stompers in the north and back here: skip it.
+  accept 4084                         -- Silver Heart: Silvery Claws from the bears and Irontree Heart from Irontree Woods north of Shadow Hold
+
+step Jadefire Glen and Ruins of Constellas
+  zone Felwood
+  tip The Jadefire satyrs hold the glen west of the road, with Xavathras (54) at the back of the Ruins of Constellas around 32.2,67.1. Clear the stealthed Shadowstalkers around him first, then pull Xavathras alone at full health.
+  kill 7109 quest 4421.1              -- Jadefire Felsworn
+  kill 7110 quest 4421.2              -- Jadefire Shadowstalker
+  kill 7106 quest 4421.3              -- Jadefire Rogue
+  kill 9454 quest 4421.4              -- Xavathras
 
 step Shadow Hold braziers
-  tip Shadow Hold is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the Blood Red Key about once in thirty kills, and it opens Arko'narin's cell.
+  tip Shadow Hold is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the Blood Red Key about once in thirty kills, and it opens Arko'narin's cell. Keep six Corrupted Soul Shards for Arathandris by the Sanctuary.
   use 12906 quest 5165.2 @37.7,52.7 map 1448
   interact 176159 quest 5165.2        -- Brazier of Malice, below ground
   use 12906 quest 5165.3 @36.7,53.3 map 1448
@@ -426,7 +420,7 @@ step Shadow Hold braziers
   use 12906 quest 5165.4 @36.5,55.2 map 1448
   interact 176161 quest 5165.4        -- Brazier of Hatred, below ground
   collect 13140                       -- Blood Red Key
-  collect 11515 x6 optional           -- Corrupted Soul Shard, from the same cultists: Arathandris takes six by the Sanctuary if you did Cleansing Felwood
+  collect 11515 x6                    -- Corrupted Soul Shard, from the same cultists for Arathandris
   accept 5202
   turnin 5202                         -- Captured Arko'narin, in her cell; below ground
   accept 5203
@@ -437,52 +431,56 @@ step Arko'narin
   goto 35.4,59.1
   complete 5203
 
+step Irontree Woods: Silver Heart
+  zone Felwood
+  tip Ride north-east to the northern edge of Irontree Woods for an Irontree Heart from the Irontree Stompers (52-53), staying north of the Ancient Irontree Walkers (59, elite), and take Silvery Claws from the Angerclaw bears along the road back south.
+  collect 11173 quest 4084.2 @50.3,18.6 map 1448 -- Irontree Heart, from Irontree Stompers
+  collect 11172 quest 4084.1          -- Silvery Claws, from Angerclaw Bears and Felpaw Wolves
+
 step The Emerald Sanctuary
+  tip Ride back south to the Sanctuary. Hold Further Corruption (Xavaric 55), Retribution of the Light (Rakaiah 56) and A Final Blow (Shadow Lord Fel'dan 57) for the Silithus guide's Felwood pass at 59+.
   turnin 5165                         -- Greta Mosshoof
+  accept 5242                         -- A Final Blow: worked on 06-silithus at 59+: keep it
   turnin 5203                         -- Jessir Moonbow
-  accept 5204
-
-step Greta Mosshoof: A Final Blow
-  when group 5242
-  tip A Final Blow is a group quest at this level: Moora (52), Salia (54) and Shadow Lord Fel'dan (57) fight together at the back of Shadow Hold. Grouping up is encouraged, look for people to do it with. Skip it if you are alone.
-  accept 5242
-
-step Rakaiah
-  tip Back into Shadow Hold: the succubus Rakaiah (56) waits on the way to its deepest chamber, with Trey Lightforge's remains beside her.
-  tip Careful: Rakaiah is level 56: clear the cultists around her first and fight her at full health.
-  kill 9518 quest 5204.1 @38.3,50.5 map 1448 -- Rakaiah, below ground
-  turnin 5204                         -- Remains of Trey Lightforge, below ground
-  accept 5385
-
-step A Final Blow
-  when group 5242
-  when onquest 5242
-  tip Moora and Salia guard Shadow Lord Fel'dan in Shadow Hold's deepest chamber, just past Rakaiah.
-  tip Careful: The three bosses fight as a group. Kill the nearby mobs first so you don't pull extra enemies.
-  kill 9861 quest 5242.1              -- Moora, below ground
-  kill 9860 quest 5242.2              -- Salia, below ground
-  collect 13207 quest 5242.3          -- Shadow Lord Fel'dan; below ground
-
-step The Emerald Sanctuary
-  tip Ride back south-east to the Sanctuary.
-  turnin 5385                         -- Jessir Moonbow
+  accept 5204                         -- Retribution of the Light: worked alongside 5242 on 06-silithus at 59+: keep it
+  turnin 4421                         -- Eridan Bluewind, inside
+  accept 4906                         -- Further Corruption: worked on 06-silithus at 59+: keep it
+  turnin 4084                         -- Eridan Bluewind, inside
+  accept 4005                         -- Aquementas: summoned in Tanaris on the Silithus guide's way south: keep it
 
 step Arathandris Silversky
   when turnedin 4101
   when has 11515 x6
-  tip Arathandris is in the ruins just down the road from the Sanctuary: he takes the six Corrupted Soul Shards (from both trips into Shadow Hold) on the spot.
+  tip Arathandris is in the ruins just down the road from the Sanctuary: he takes the six Corrupted Soul Shards from Shadow Hold on the spot.
   turnin 5882 direct
-
-step Greta Mosshoof
-  when group 5242
-  when onquest 5242
-  turnin 5242                         -- Greta Mosshoof
 
 # ---------------------------------------------------------------- Timbermaw Hold
 
+step Felpaw Village
+  zone Felwood
+  tip Ride north up the road to Felpaw Village, west of Timbermaw Hold's cave mouth.
+  tip Careful: Den Watchers are level 53-54 and the Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.
+  kill 7156 quest 8461.1              -- Deadwood Den Watcher
+  kill 7157 quest 8461.2              -- Deadwood Avenger
+  kill 7158 quest 8461.3              -- Deadwood Shaman
+
+step Deadwood Ritual Totem
+  when rep "Timbermaw Hold" Neutral
+  tip Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a Deadwood Ritual Totem about one kill in thirty, and Kernda just inside Timbermaw Hold takes it. Below Neutral she refuses the quest: skip it.
+  collect 20741                       -- Deadwood Ritual Totem
+  accept 8470 item 20741
+
+step Nafien
+  turnin 8461
+  accept 8465                         -- Salfa stands at the Winterspring end of the tunnel
+
+step Nafien: Feathers
+  when has 21377 x5
+  turnin 8467 direct
+
 step Timbermaw Hold
   zone Felwood
-  tip Ride north up the road to the cave mouth of Timbermaw Hold.
+  tip Step into the cave mouth of Timbermaw Hold.
   goto 64.7,8.2 "Timbermaw Hold"
 
 step Kernda
@@ -491,15 +489,11 @@ step Kernda
   tip Kernda stands just inside the Timbermaw Hold cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   turnin 8470                         -- Kernda: walks around here: look inside the circle on the map
 
-step Kernda
-  when onquest 8471
-  when rep "Timbermaw Hold" Neutral
-  turnin 8471                         -- Kernda: walks around here: look inside the circle on the map
-
 step Meilosh
   when has 14047 x30
   when rep "Timbermaw Hold" Friendly
   tip Meilosh, just inside the cave beside Kernda, takes thirty Runecloth only from Friendly with the Timbermaw; otherwise skip it.
+  collect 14047 x30 optional          -- Runecloth, for Meilosh, if you are Friendly with the Timbermaw
   accept 6031                         -- Meilosh; below ground
   turnin 6031
 
@@ -510,47 +504,29 @@ step Into Winterspring
   tip Through Timbermaw Hold's tunnel to its Winterspring end.
   goto 28.0,34.6 "Into Winterspring"
 
+step Salfa
+  tip Salfa stands right at the Winterspring exit of Timbermaw Hold's tunnel, where you come out.
+  turnin 8465
+
 step Donova Snowden
-  tip Ride on to Donova's camp beside the hot springs.
+  tip Ride on to Donova's camp beside the hot springs: hand in Krakle's note, then ride east along the road for Everlook and Starfall before clearing the Winterfall camp at 54+.
   turnin 980
   note The New Springs' follow-up, Strange Sources, is at Darkwhisper Gorge's mouth among elite giants and Hederine: skip it.
-  turnin 5085
-  accept 5086                         -- The Toxic Horrors are just back through the tunnel, in Felwood
-
-step Felwood
-  zone Felwood
-  tip Back through the tunnel to Felwood and south past Talonbranch Glade: the Toxic Horrors (53) roam the north-eastern tip of Irontree Woods.
-  goto 50.6,22.4 "The Toxic Horrors"
-
-step Toxic Horrors
-  tip Careful: Ancient Irontree Walkers, level 59 elites, stand among the Toxic Horrors: work the Horrors at the camp's north-east tip (about 50.6,22.4), one at a time, and look for a walker before each pull.
-  collect 12822 quest 5086.1 @50.6,22.4 map 1448
-
-step Winterspring
-  zone Winterspring
-  tip Back north through Timbermaw Hold's tunnel to Donova.
-  goto 31.3,45.2 "Donova Snowden"
-
-step Donova Snowden
-  turnin 5086
-  accept 5087
-
-step Winterspring: kill these as you meet them
-  zone Winterspring
-  tip The Winterfall Runners (57) carry their crates along the road between Frostfire Hot Springs and Felwood's tunnel.
-  tip Careful: Turning in spawns three or four level 56-57 Winterfall ambushers that attack you; you can escape them while mounted, in stealth or with Feign Death, and they then gather by the lake so you can take the next quest.
-  tip Careful: the Winterfall Runners are 57, over you here: pull one at a time, away from the camp.
-  collect 12829 quest 5087.1 @27.9,34.5 map 1452
-
-step Donova Snowden
-  when onquest 5087
-  turnin 5087
 
 # ---------------------------------------------------------------- East along the road
 
+step The road to Everlook: furs and horns
+  zone Winterspring
+  tip The Rogue Ice Thistles and the Fledgling Chillwinds (both 53-55) live along the road east toward Everlook. The hills east of Everlook hold only the Ice Thistle Yetis (55-56), Matriarchs and Patriarchs, and the Chillwind Chimaeras (55-57) and Ravagers (57-59): don't hunt the furs and horns there.
+  collect 12366 quest 3783.1 @45.8,37.4 map 1452 -- Thick Yeti Fur, from the Rogue Ice Thistles
+  collect 12444 quest 4809.1 @45.0,36.3 map 1452 -- Uncracked Chillwind Horn, from the Fledgling Chillwinds
+
 step Everlook
   zone Winterspring
-  tip Ride east along the road to Everlook.
+  tip Ride east into Everlook: hold Are We There, Yeti? part 2 (Matriarchs 56-58) for the Silithus guide's Everlook pass at 58+.
+  turnin 4809                         -- Felnok Steelspring
+  turnin 3783                         -- Umi Rumplesnicker
+  accept 977                          -- Worked on 06-silithus at 58+: keep it
   accept 6604                         -- Harlo Wigglesworth: for Jaron Stoneshaper in Starfall Village, just back up the road
   accept 6028                         -- Gregor Greystone: keep it for the Plaguelands, on the next guide; inside
   accept 6030
@@ -576,41 +552,57 @@ step The Ruins of Kel'Theril
   use 12891 quest 5245.2 @50.9,41.7 map 1452
   collect 12897 quest 5245.2          -- Second Relic Fragment
 
-step The road to Everlook: furs and horns
-  zone Winterspring
-  tip Still short of Thick Yeti Furs or Uncracked Chillwind Horns? The Rogue Ice Thistles and the Fledgling Chillwinds (both 53-55) live along the road west of Everlook, toward Donova. The hills east of Everlook hold only the Ice Thistle Yetis (55-56), Matriarchs and Patriarchs, and the Chillwind Chimaeras (55-57) and Ravagers (57-59): don't hunt the furs and horns there.
-  collect 12366 quest 3783.1 @45.8,37.4 map 1452 -- Thick Yeti Fur, from the Rogue Ice Thistles
-  collect 12444 quest 4809.1 @45.0,36.3 map 1452 -- Uncracked Chillwind Horn, from the Fledgling Chillwinds
-
-step Everlook
-  zone Winterspring
-  turnin 4809                         -- Felnok Steelspring
-  turnin 3783                         -- Umi Rumplesnicker
-  accept 977
-
-step Pristine Yeti Horns
-  tip Check the two outdoor Matriarchs (56) on the western slope of the yetis' hills. Leave the Patriarchs (57) and the cave alone. If you don't get both horns on this pass, skip the hunt and Umi's hand-in.
-  loop
-  goto 65.88,43.57 map 1452 r 12
-  goto 66.67,41.84 map 1452 r 12
-  collect 12367 quest 977.1 npc 7459 -- Loot the horns from Ice Thistle Matriarchs
-
-step Everlook
-  when complete 977
-  turnin 977
-  note Umi's next task scares three goblins in Everlook, Gadgetzan and Un'Goro, behind the route now: skip it.
-
 # ---------------------------------------------------------------- The south
 
 step Jaron's camp
-  tip Ride south-east from Everlook down the valley to Jaron's damaged crate in the snow at Mazthoril, with his wrecked wagon just east of it.
+  tip Ride south-east down the valley to Jaron's damaged crate in the snow at Mazthoril, with his wrecked wagon just east of it.
   turnin 4861                         -- Damaged Crate
   accept 4863
   turnin 4863                         -- Jaron's Wagon
 
-# ---------------------------------------------------------------- Moonglade
+# ---------------------------------------------------------------- Western Winterspring and Moonglade
+
+step Frostfire Hot Springs: kill these as you meet them
+  zone Winterspring
+  tip Ride back north up the valley and west along the road to the Winterfall camp beside Donova. Any furbolg here can drop an Empty Firewater Flask (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty), which Kernda takes inside Timbermaw Hold if you are Neutral with the Timbermaw.
+  tip Careful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time.
+  collect 12771                       -- Empty Firewater Flask
+  accept 5083
+  kill 7442 quest 5082.1              -- Winterfall Pathfinder
+  kill 7440 quest 5082.2              -- Winterfall Den Watcher
+  kill 7441 quest 5082.3              -- Winterfall Totemic
+
+step Winterfall Ritual Totem
+  when has 20742
+  when rep "Timbermaw Hold" Neutral
+  tip Kernda takes the totem only from Neutral with the Timbermaw; otherwise skip it.
+  accept 8471 item 20742              -- For Kernda in Timbermaw Hold on the way into Moonglade
+
+step Donova Snowden
+  zone Winterspring
+  turnin 5082
+  turnin 5083
+  accept 5084                         -- The Deadwood cauldron in Felpaw Village, just outside the Felwood end of the tunnel
+
+step Salfa: Winterfall Activity
+  zone Winterspring
+  tip On the way north into Timbermaw Hold, take Winterfall Activity from Salfa at the tunnel mouth for the Silithus guide's Everlook pass at 58+.
+  accept 8464                         -- Worked from Everlook on 06-silithus at 58+: keep it
+
+step Deadwood Cauldron
+  zone Felwood
+  tip Step into Timbermaw Hold's tunnel to the Deadwood cauldron at the top of Felpaw Village, just west of the cave mouth, then take the Moonglade branch straight down to Moonglade (Donova takes Mystery Goo on the Silithus guide's return through Winterspring).
+  turnin 5084                         -- Deadwood Cauldron
+  accept 5085                         -- Mystery Goo: handed to Donova on 06-silithus at 58+: keep it
+
+step Kernda: Winterfall totem
+  when onquest 8471
+  when rep "Timbermaw Hold" Neutral
+  zone Felwood
+  tip Hand the Winterfall Ritual Totem to Kernda inside Timbermaw Hold on your way into Moonglade.
+  turnin 8471                         -- Kernda: walks around here: look inside the circle on the map
 
 step Sindrayl
   zone Moonglade
-  tip Ride back north up the valley and west along the road to the tunnel at Winterspring's western end, where Salfa stands. Walk into Timbermaw Hold and take the Moonglade branch of the tunnel down to Moonglade. Sindrayl, Moonglade's flight master, stands south of the lake, outside Nighthaven: learn the flight path from him. The flight master in Nighthaven itself flies only Druids, from her gossip, and has no flight path to learn. The next guide flies on from here.
+  tip Take the Moonglade branch of Timbermaw Hold's tunnel down to Moonglade. Sindrayl, Moonglade's flight master, stands south of the lake, outside Nighthaven: learn the flight path from him. The flight master in Nighthaven itself flies only Druids, from her gossip, and has no flight path to learn. The next guide flies on from here.
   getfp "Moonglade"

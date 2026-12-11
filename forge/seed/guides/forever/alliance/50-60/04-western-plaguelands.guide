@@ -2,31 +2,29 @@
 guide forever/alliance/50-60/04-western-plaguelands
 title Western & Eastern Plaguelands
 faction Alliance
-levels 55-56
+levels 54-56
 zone Western Plaguelands
 next forever/50-60/mount-hyjal
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Order (0.4.3 fix round): from Moonglade's flight to Rut'theran Village and Darnassus (Erelas, Fandral and
-# Mathrengyl), the flight to Auberdine and the boat, Ironforge, then the Plaguelands in one sweep at 55-56:
-# Chillwind Camp and Felstone Field, Darrowshire, the Marris Stead and Light's Hope Chapel, the farms and cauldrons,
-# Andorhal and Chromie, Northridge (Kirsta's Radley, Durgen and the Hearthglen overlook), Tirion, Gahrron's Withering,
-# the Plaguewood and Terrordale, and back to Chillwind Camp, with a flight to Stormwind and back in the middle for
-# Bolvar's errand from level 56; Stormwind last, on the way to the boat for Theramore and Mount Hyjal. The
-# Plaguelands used to be four separate trips (51.7, 55.6, 55.7-56.5 and 59.9-60).
+# Order: from Moonglade's flight to Rut'theran Village and Darnassus (Erelas, Fandral and Mathrengyl), hearth straight
+# back to Ironforge (saving the Rut'theran -> Auberdine -> Menethil boat backtrack), then the Plaguelands in one sweep
+# at 55-57: Southshore -> Haggerdin -> Chillwind Camp (Clear the Way 5090/5092/5215/5216 and the cauldrons), Felstone
+# Field, Darrowshire, the Writhing Haunt, Dalson's Tears, Andorhal and Chromie, Northridge (Kirsta's Radley, Durgen
+# and the Hearthglen overlook), Tirion, Gahrron's Withering, Light's Hope Chapel (Zaeldarr 6021, Defenders of
+# Darrowshire 5211, Villains 5181), the Plaguewood and Terrordale, Tirion's solo chain (5742, 5781, 5845, 5846 to
+# Artist Renfray at Caer Darrow), Chillwind Camp (including A Plague Upon Thee 5904/6389), and Stormwind once at the
+# end on the way to the boat for Theramore and Mount Hyjal (no mid-Plaguelands Stormwind ping-pong).
 # Fix pass 2026-11-20: Rabine Saturna (6762, from Mathrengyl) takes her letter on Mount Hyjal's Moonglade errand, so
-# the guide no longer flies Rut'theran -> Moonglade -> Auberdine for her (all three flights run by way of Auberdine:
-# about 8,500 yards of flight and Nighthaven's walk less); a character who loads this guide without the Burning
-# Steppes guide's Chillwind quests gets their first parts (5090, 5092, 5215) on its own Ironforge and Chillwind stops.
+# the guide no longer flies Rut'theran -> Moonglade -> Auberdine for her.
 # Left out: Felstone Field Cauldron (5218), Dalson's Tears Cauldron (5221), Writhing Haunt Cauldron (5224).
 # Left out: Glyphed Oaken Branch (4986: for Darnassus, which the route has left), Mold Rhymes With... (5538: Gadgetzan
-# and Un'Goro are behind the route), the termite barrel at Northridge (5904: Dumah gives it after the Plaguewood's
-# termites, with Northridge behind the route by then), Good Luck Charm (5050: back to Janice from Stormwind), Hameya's
-# Plea (6024: Infiltrator Hameya is level 60), Defenders of Darrowshire (5211: Corin's Crossing's Scourge are 57-60).
-# Davil's Libram (Heroes of Darrowshire, 5168): the town hall's Scarlet Paladins are 55-56 elites, with elite priests
-# and two level 63 High Clerists: a group step.
+# and Un'Goro are behind the route), Good Luck Charm (5050: back to Janice from Stormwind), Hameya's Plea (6024:
+# Infiltrator Hameya is level 60), Bolvar's chain (6182-6186: requires a mid-Plaguelands Stormwind round trip).
+# Alas, Andorhal (211: Araj the Summoner is a level 61 elite) and Davil's Libram (Heroes of Darrowshire, 5168: elite
+# Scarlet Paladins and level 63 High Clerists) are group steps.
 
 # ---------------------------------------------------------------- Teldrassil, Darnassus and Moonglade
 
@@ -42,7 +40,7 @@ step Rut'theran Village
   when complete 978
   tip The flight lands in Rut'theran Village. Erelas Ambersky stands a short walk north-west of the flight master.
   turnin 978                          -- Erelas Ambersky
-  note Erelas' next task sends you back to Ranshalla in Winterspring, behind the route now: skip it.
+  accept 979                          -- Find Ranshalla: worked from Everlook on the Silithus guide at 59+: keep it
 
 step Portal to Darnassus
   skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
@@ -59,55 +57,57 @@ step Herald Moonstalker
 # inside it: the arrow led onto a ledge outside, behind the wall, from the ground and from each other's floor alike
 # (#1338). Before each of them, a goto at the building's door on its south side, 35.8,11.6 (players' recordings walk
 # in there), makes the arrow point straight at him from there.
+step Jenal: Un'Goro Soil
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
+  when complete 3764
+  zone Darnassus
+  tip Jenal waits in the Cenarion Enclave, west of the druids' building.
+  turnin 3764                         -- Jenal, in the Cenarion Enclave: Un'Goro Soil
+
 step Cenarion Enclave
   keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
 step Arch Druid Fandral Staghelm
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Darnassus
   tip Fandral stands at the top of the druids' building of the Cenarion Enclave; Mathrengyl, next, is lower down inside it.
   turnin 1047                         -- Arch Druid Fandral Staghelm, upstairs
   accept 6761
 
+step Fandral: Morrowgrain Research
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
+  when turnedin 3764
+  when !turnedin 3781
+  zone Darnassus
+  accept 3781                         -- Arch Druid Fandral Staghelm, upstairs
+
 step Cenarion Enclave
   keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
 step Mathrengyl Bearwalker
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Darnassus
   turnin 6761                         -- Mathrengyl Bearwalker, upstairs
   accept 6762                         -- Rabine Saturna in Moonglade: Mount Hyjal's Moonglade errand takes you to her, in the next guide; keep it
   train class only Druid              -- Ironforge has no druid trainer
 
-step Portal to Teldrassil
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+step Mathrengyl: Morrowgrain Research
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
+  when onquest 3781
   zone Darnassus
-  goto 29.1,41.2 "Portal to Teldrassil"
+  turnin 3781                         -- Mathrengyl Bearwalker, upstairs
 
-step Fly to Auberdine
+step To Ironforge
   skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
-  zone Teldrassil
-  goto 58.4,93.9 "Rut'theran Village flight master"
-  fly "Auberdine"
-  zone Darkshore
-
-step Boat to Menethil Harbor
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
-  zone Darkshore
-  goto 32.4,43.8 "Boat to Menethil Harbor"
-
-step Fly to Ironforge
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
-  zone Wetlands
-  goto 9.5,59.7 "Menethil Harbor flight master"
-  fly "Ironforge"
   zone Ironforge
+  tip Your Hearthstone is bound at Ironforge: hearth straight back to the inn from Darnassus instead of flying back to Auberdine and taking the boat.
+  goto 18.15,51.45 "Ironforge inn"
 
 # ---------------------------------------------------------------- Ironforge
 
@@ -117,12 +117,16 @@ step Laris Geardawdle
   turnin 4512                         -- Laris Geardawdle, Hall of Explorers
   note Laris' next task fills his jars in Un'Goro, behind the route now: skip it.
 
+step Tymor
+  when onquest 3461
+  zone Ironforge
+  turnin 3461                         -- Tymor, Mystic Ward: fallback if not turned in on 01-burning-steppes
+
 step Ironforge
   skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
   zone Ironforge
   tip Bubulo Acerbus and Mistina Steelshield each take sixty Wool, sixty Silk and sixty Mageweave, then sixty Runecloth: hand in what you carry (or buy at the Auction House), skip the rest.
   accept 8275                         -- Cenarion Emissary Jademoon, by the flight master where you land: for Windcaller Proudhorn in Silithus, on the last guide; keep it
-  turnin 3461                         -- Tymor, Mystic Ward
   accept 7261                         -- Lieutenant Rotimer: for Lieutenant Haggerdin, on the way to Chillwind Camp
   collect 2592 x60 optional @24.2,74.7 map 1455 -- Wool Cloth, from your bags
   collect 4306 x60 optional @24.2,74.7 map 1455 -- Silk Cloth, from your bags
@@ -144,9 +148,8 @@ step Ironforge
 
 step Courier Hammerfall
   skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
-  when !turnedin 5090
   zone Ironforge
-  tip Without the Burning Steppes guide's Chillwind Camp quests: Courier Hammerfall walks the ring of Ironforge and sends you to Commander Ashlam Valorfist, whose camp this guide visits next. Chillwind's chain starts with it.
+  tip Courier Hammerfall walks the ring of Ironforge and sends you to Commander Ashlam Valorfist at Chillwind Camp.
   accept 5090                         -- Courier Hammerfall
 
 step Fly to Southshore
@@ -170,16 +173,13 @@ step Lieutenant Haggerdin
 # ---------------------------------------------------------------- Chillwind Camp
 
 step Chillwind Camp: Clear the Way
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
-  when !turnedin 5092
   zone Western Plaguelands
-  tip Without the Burning Steppes guide's Chillwind Camp quests: Commander Ashlam Valorfist stands in the middle of the camp. His Clear the Way opens the camp's chain.
+  tip Commander Ashlam Valorfist stands in the middle of the camp. His Clear the Way opens the camp's chain.
   getfp "Chillwind Camp"
   turnin 5090                         -- Commander Ashlam Valorfist
   accept 5092
 
 step Sorrow Hill: Clear the Way
-  when onquest 5092
   zone Western Plaguelands
   tip Skeletal Flayers and Slavering Ghouls (50) roam the fields just north of the camp.
   tip Careful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.
@@ -187,14 +187,12 @@ step Sorrow Hill: Clear the Way
   kill 1791 quest 5092.2              -- Slavering Ghoul
 
 step Chillwind Camp: the cauldrons
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
-  when !turnedin 5215
   zone Western Plaguelands
   tip Back to the camp: Valorfist, then High Priestess MacDonnell beside him.
   turnin 5092                         -- Commander Ashlam Valorfist
   accept 5215
   turnin 5215                         -- High Priestess MacDonnell
-  accept 5216                         -- Felstone Field's cauldron, later in this guide
+  accept 5216                         -- Felstone Field's cauldron, next on this loop
 
 step Chillwind Camp
   label chillwind
@@ -235,7 +233,12 @@ step Chillwind Camp
   turnin 5217                         -- High Priestess MacDonnell
   accept 5219                         -- The cauldron is at Dalson's Tears
   turnin 5097                         -- Commander Ashlam Valorfist
-  accept 211 optional                 -- Araj the Summoner is a level 61 elite
+
+step Commander Ashlam Valorfist: Alas, Andorhal
+  when group 211
+  zone Western Plaguelands
+  tip Alas, Andorhal is a group quest: Araj the Summoner is a level 61 elite surrounded by level 60 Spectral Attendants in the center of Andorhal. Skip it if you are alone.
+  accept 211
 
 step Sorrow Hill: kill these as you meet them
   zone Western Plaguelands
@@ -305,15 +308,10 @@ step Diseased Grizzlies
 
 step Mulgris Deepriver
   turnin 4985                         -- Inside
-  note Mulgris' next task goes to the druids of Darnassus, behind the route now: skip it.
+  accept 4986                         -- Glyphed Oaken Branch: for Mathrengyl Bearwalker on the Silithus guide's Darnassus finish: keep it
 
-step Dalson's Tears
-  tip Ride north-west to the Dalson farm. The diary lies in the barn; a wandering skeleton carries the outhouse key, and Farmer Dalson waits in the outhouse with the cabinet key. The Scourge Cauldron stands just south-west of the farmhouse, and its Cauldron Lord beside it carries the key.
-  turnin 5058 direct
-  collect 12738 @47.7,49.9 map 1422 -- Dalson Outhouse Key
-  turnin 5059 direct
-  collect 12739 @48.2,49.7 map 1422 -- Dalson Cabinet Key
-  turnin 5060 direct -- Locked Cabinet, in the farmhouse; inside
+step Dalson's Tears cauldron
+  tip Ride north-west to Dalson's Tears: the Scourge Cauldron stands just south-west of the farmhouse, and its Cauldron Lord beside it carries the key. Save the farmhouse's diary and outhouse keys for the pass back north at 55+.
   collect 13195 quest 5219.1 @46.1,52.6 map 1422 -- Dalson's Tears Cauldron Key
   turnin 5219                         -- Scourge Cauldron
   accept 5220
@@ -333,10 +331,6 @@ step Chillwind Camp
   tip Ride back south from Dalson's Tears to the camp.
   turnin 5220                         -- High Priestess MacDonnell
   accept 5222
-  level 55
-  accept 5533                         -- Commander Ashlam Valorfist (from level 55)
-  turnin 5533                         -- Alchemist Arbington
-  accept 5537                         -- The skeletons of Andorhal, next on this guide
 
 step Chromie
   tip North to Chromie in the ruined inn on the west side of Andorhal.
@@ -345,12 +339,9 @@ step Chromie
   accept 4971
 
 step Andorhal
-  tip The Annals of Darrowshire is one of the musty tomes in the town hall. Every skeleton in town drops Skeletal Fragments.
-  tip Careful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets: let them pass.
-  tip Araj the Summoner is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal.
-  collect 12900 quest 5154.1          -- Annals of Darrowshire
-  collect 14619 quest 5537.1          -- Skeletal Fragments
-  collect 17114 quest 211.1 optional  -- Araj's Phylactery Shard
+  tip The Annals of Darrowshire is one of the musty tomes in the town hall: enter from the south side to avoid the Fallen Hero (58-60, elite) patrolling outside the northern door.
+  tip Careful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets, and Araj the Summoner (61, elite) stands in the middle of town: stay to the western side and let them pass.
+  collect 12900 quest 5154.1 @43.4,69.9 map 1422 -- Annals of Darrowshire
 
 step Andorhal's grain silos
   loop
@@ -362,6 +353,13 @@ step Andorhal's grain silos
   goto 48.45,62.81 r 8
   use 12627 quest 4971.1              -- Temporal Displacer
   kill 10717 quest 4971.1             -- Temporal Parasite
+
+step Araj the Summoner
+  when group 211
+  when onquest 211
+  zone Western Plaguelands
+  tip Araj the Summoner is a level 61 elite with level 60 Spectral Attendants in the center of Andorhal: fight him with a group and loot his phylactery.
+  collect 17114 quest 211.1           -- Araj's Phylactery Shard
 
 step Chromie
   turnin 4971                         -- Upstairs
@@ -378,77 +376,198 @@ step Sorrow Hill: kill these as you meet them
 step Chromie
   turnin 4972                         -- Upstairs
 
+# ---------------------------------------------------------------- Eastern Plaguelands
+
+step Tirion Fordring
+  zone Eastern Plaguelands
+  tip Ride east across the river border to Tirion's hut on the bank: take his hunts before riding on to Light's Hope Chapel.
+  accept 5542
+  accept 5543
+  accept 5544
+
+# ---------------------------------------------------------------- Light's Hope Chapel
+
+step Eastern Plaguelands: kill these as you meet them
+  zone Eastern Plaguelands
+  tip Ride east along the southern road across the Eastern Plaguelands to Light's Hope Chapel: Plaguehound Runts and Plaguebats roam beside it.
+  tip Careful: Gargantuan Plaguebats (60) fly among the smaller bats near the western border: take the Plaguebats of your level.
+  kill 8600 quest 5543.1              -- Plaguebat
+  kill 8596 quest 5542.1              -- Plaguehound Runt
+
+step Light's Hope Chapel
+  zone Eastern Plaguelands
+  getfp "Light's Hope Chapel"
+  turnin 5241                         -- Carlin Redpath
+  accept 5211                         -- Carlin Redpath: Defenders of Darrowshire, free 15 spirits from ghouls around Infectis Scar and Blackwood Lake
+  turnin 5210                         -- Carlin Redpath
+  accept 5181
+  turnin 6030                         -- Duke Nicholas Zverenhoff
+  accept 6021                         -- Caretaker Alen: Zaeldarr the Outcast (54-55), in the Undercroft south-west of Darrowshire
+
+step Carlin Redpath: Heroes of Darrowshire
+  when group 5168
+  tip The libram is inside Hearthglen among elite Scarlet guards, and Redpath's Shield among Haunting Visions at Gahrron's Withering: a group quest.
+  accept 5168
+
+step Villains and Defenders of Darrowshire
+  tip West into the middle of the zone: Marduk's sword lies in the Infectis Scar and Horgus' skull at Blackwood Lake, north of it, each where ghosts fight; grown Plaguehounds hunt the plains between. Talk to the Darrowshire Spirits that rise when you slay Cannibal Ghouls, Gibbering Ghouls and Diseased Flayers around the Scar and Blackwood Lake (stay clear of Corin's Crossing's higher-level Scourge).
+  collect 12957 quest 5181.2          -- Shattered Sword of Marduk
+  kill 8597 quest 5542.2              -- Plaguehound
+  collect 13853 quest 5544.1
+  collect 12956 quest 5181.1          -- Skull of Horgus; underwater
+  talk 11064 quest 5211.1             -- Darrowshire Spirit
+
+step Zaeldarr the Outcast
+  zone Eastern Plaguelands
+  tip Ride south-west to the Undercroft, south-west of Darrowshire: Zaeldarr the Outcast (54-55) waits inside the crypt.
+  collect 15785 quest 6021.1          -- Zaeldarr's Head; below ground
+
+step Light's Hope Chapel
+  tip Back east to Carlin Redpath and Caretaker Alen at the chapel.
+  turnin 5181                         -- Carlin Redpath
+  turnin 5211                         -- Carlin Redpath
+  turnin 6021                         -- Caretaker Alen
+  accept 5281                         -- Caretaker Alen, by the graves south of the chapel: Egan is in Terrordale, ahead on this ride
+
+# ---------------------------------------------------------------- The Plaguewood and Terrordale
+
+step Aurora Skycaller
+  when complete 5245
+  tip Ride north-west to Quel'Lithien Lodge, at the edge of the Plaguewood.
+  turnin 5245
+
+step Augustus the Touched
+  tip Ride west into Terrordale: Augustus lives in the ruined hut, and his receipt book lies in the ruined inn nearby. Egan stands by Augustus' hut.
+  tip Careful: a Nerubian Overseer (60, elite) walks Terrordale and the Terrorweb Tunnel south-west of it. Look for him before you ride in, and wait for him to pass.
+  accept 6164                         -- Inside
+  turnin 5281                         -- Egan
+
+step Augustus the Touched
+  collect 15884 quest 6164.1 @14.0,24.2 map 1423 live -- Upstairs
+  turnin 6164                         -- Inside
+
+step Plaguewood: kill these as you meet them
+  zone Eastern Plaguelands
+  tip Ride east into the Plaguewood for Dumah's termite mounds, the Frenzied Plaguehounds and any last Carrion Worm meat.
+  tip Careful: The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous.
+  use 15042 quest 5903.1 @42.2,23.9 map 1423 live
+  collect 15043 quest 5903.1          -- Plagueland Termites
+  kill 8598 quest 5542.3              -- Frenzied Plaguehound
+  collect 13853 quest 5544.1          -- Slab of Carrion Worm Meat
+
+step The Marris Stead
+  when onquest 6185
+  zone Eastern Plaguelands
+  tip Ride south-west to the Marris Stead, north-west of Darrowshire. The three agents' remains are bone outlines on the ground: one by the road south of the farm, one on the hill east of the house, one on the mound in front of it.
+  tip Careful: Nathanos Blightcaller (level 62 elite) and his elite hounds stand in front of the house: take the remains on the mound from the side and do not pull him. You don't have to fight him.
+  collect 16003 quest 6185.1          -- SI:7 Insignia (Rutger)
+  collect 16002 quest 6185.3          -- SI:7 Insignia (Turyen)
+  collect 16001 quest 6185.2          -- SI:7 Insignia (Fredo)
+  complete 6185 @22.49,63.58 map 1423 live -- Close enough to see the Blightcaller in front of the house
+
+step Tirion Fordring
+  zone Eastern Plaguelands
+  tip Cross the river west to Tirion's hut.
+  tip Careful: the short way from Terrordale to Tirion is the Terrorweb Tunnel, whose south mouth opens by his hut: Crypt Fiends, Walkers, Horrors and Slayers (53-58) stand close together inside. Pull them one at a time, or ride round by the road outside it.
+  turnin 5543
+  turnin 5544
+  turnin 5542
+  accept 5742
+
+step Redemption
+  talk 1855 quest 5742.1 @5.2,35.6 map 1423 live
+
+step Tirion Fordring
+  zone Eastern Plaguelands
+  turnin 5742                         -- Listen to his story
+  accept 5781                         -- Of Forgotten Memories: Mercutio Filthgorger (57) in the Undercroft
+
+step The Undercroft
+  zone Eastern Plaguelands
+  tip Cross the river south-east to the Undercroft, the crypt in the south-west of the zone. Click the loose dirt mound to summon Mercutio Filthgorger (57) and his four non-elite adds.
+  tip Careful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot: clear the ghouls nearby first and pull carefully.
+  collect 14613 quest 5781.1          -- Taelan's Hammer, from Mercutio Filthgorger
+
+step Tirion Fordring
+  zone Eastern Plaguelands
+  turnin 5781
+  accept 5845                         -- Of Lost Honor: the symbol lies underwater in the lake south of the Plaguewood
+
+step Eastern Plaguelands
+  when onquest 5845
+  zone Eastern Plaguelands
+  tip Ride to the lake south of the Plaguewood, north-west of Light's Hope Chapel.
+  goto 71.3,34.0 "The lake for Of Lost Honor"
+
+step Of Lost Honor
+  collect 14625 quest 5845.1 @62.5,26.8 map 1423 live -- Underwater
+
+step Tirion Fordring
+  zone Eastern Plaguelands
+  tip West across the zone to Tirion's hut on the way back to the Western Plaguelands.
+  turnin 5845
+  accept 5846                         -- Of Love and Family: Artist Renfray stands at Caer Darrow, south of Andorhal on the way back to Chillwind Camp
+
+# ---------------------------------------------------------------- Writhing Haunt, Chillwind Camp, Dalson's Tears, Northridge and Gahrron's Withering
+
 step Writhing Haunt cauldron
-  tip The cauldron sits at the Writhing Haunt, by Mulgris' farm, east of Andorhal.
+  zone Western Plaguelands
+  tip Cross back west into the Western Plaguelands to the Writhing Haunt cauldron beside Mulgris' farm (now at 55.4+ for Cauldron Lord Razarch).
   collect 13197 quest 5222.1          -- Writhing Haunt Cauldron Key
   turnin 5222                         -- Scourge Cauldron
   accept 5223
 
+step Artist Renfray
+  zone Western Plaguelands
+  tip Ride south-west to Caer Darrow, the island in Darrowmere Lake: Artist Renfray stands outside the ruins.
+  turnin 5846                         -- Artist Renfray
+
+step Western Plaguelands
+  zone Western Plaguelands
+  tip Ride west from Caer Darrow to Chillwind Camp.
+  goto 43.4,84.8 "Chillwind Camp"
+
 step Chillwind Camp
+  zone Western Plaguelands
   turnin 5223                         -- High Priestess MacDonnell
-  accept 5225                         -- Gahrron's Withering's cauldron, on this guide's ride north-east
-  turnin 211 optional
-  turnin 5537                         -- Alchemist Arbington
-  note Arbington's next task goes to Gadgetzan, behind the route now: skip it.
+  accept 5225                         -- Gahrron's Withering's cauldron, on the single northern sweep ahead
+  turnin 5903                         -- Nathaniel Dumah
+  accept 5904                         -- A Plague Upon Thee: place the termite barrel at Northridge Lumber Mill
+  level 55
+  accept 5533                         -- Commander Ashlam Valorfist (from level 55)
+  turnin 5533                         -- Alchemist Arbington
+  accept 5537                         -- The skeletons at the south edge of Andorhal on your way north
   vendor nearest
 
-# ---------------------------------------------------------------- Stormwind
-# From level 56 only: Highlord Bolvar's The First and the Last (6182) needs 56, and the level model reaches this stop
-# at about 55.9. Without it the flight pays only Janice's parcel and Emma's errand (5022, 5048), so a player under 56
-# rides on and hands those in on the last Stormwind stop; Flint Shadowmore's chain (6182-6186) is then left out.
-
-step Fly to Stormwind
-  when level>=56
+step Commander Ashlam Valorfist: Alas, Andorhal hand-in
+  when group 211
+  when complete 211
   zone Western Plaguelands
-  tip Fly to Stormwind for Highlord Bolvar's errand for SI:7 and Janice's parcel, then straight back.
-  goto 42.9,85.0 "Chillwind Camp flight master"
-  fly "Stormwind"
-  zone Stormwind City
+  turnin 211
 
-step Stormwind Keep
-  when level>=56
-  zone Stormwind City
-  accept 6182                         -- Highlord Bolvar Fordragon
-  turnin 6182                         -- Master Mathias Shaw, in SI:7
-  accept 6183
-  turnin 6183
-  accept 6184                         -- Flint Shadowmore at Chillwind Camp, on the flight back
-
-step Stormwind
-  when level>=56
-  zone Stormwind City
-  tip Clavicus takes sixty Silk, sixty Mageweave and sixty Runecloth: hand in what you carry (or buy at the Auction House), skip the rest.
-  turnin 5022                         -- Royal Factor Bathrilor
-  accept 5048
-  turnin 5048                         -- Ol' Emma, who walks the canals
-  note Emma's charm goes back to Janice in the Western Plaguelands, out of the way now: skip it.
-  train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid
-  collect 4306 x60 optional @61.2,71.3 map 1453 live -- Silk Cloth, from your bags
-  collect 4338 x60 optional @61.2,71.3 map 1453 live -- Mageweave Cloth, from your bags
-  turnin 7793 direct optional -- Clavicus Knavingham, in the Trade District
-  turnin 7794 direct optional
-  collect 2592 x60 optional @61.2,71.3 map 1453 live -- Wool Cloth, from your bags
-  turnin 7791 direct optional
-  collect 14047 x60 optional @61.2,71.3 map 1453 live -- Runecloth, from your bags
-  turnin 7795 direct optional
-
-step Fly to Chillwind Camp
-  when level>=56
-  zone Stormwind City
-  goto 66.3,62.1 "Stormwind flight master"
-  fly "Chillwind Camp"
+step Andorhal: Skeletal Fragments
   zone Western Plaguelands
+  tip Ride north past the southern edge of Andorhal on your way to Dalson's Tears and Northridge: every skeleton here drops Skeletal Fragments. Stay clear of the elites in the center of town.
+  collect 14619 quest 5537.1          -- Skeletal Fragments
 
-step Flint Shadowmore
-  when level>=56
+step Dalson's Tears
   zone Western Plaguelands
-  turnin 6184                         -- Flint Shadowmore
-  accept 6185                         -- The agents' remains lie at the Marris Stead in the Eastern Plaguelands, on this guide's ride east
+  tip Continue north past Andorhal to Dalson's Tears (now at 55.6+ for Farmer Dalson): the diary lies in the barn; a wandering skeleton carries the outhouse key, and Farmer Dalson (56) waits in the outhouse with the cabinet key.
+  turnin 5058 direct
+  collect 12738 @47.7,49.9 map 1422 -- Dalson Outhouse Key
+  turnin 5059 direct
+  collect 12739 @48.2,49.7 map 1422 -- Dalson Cabinet Key
+  turnin 5060 direct -- Locked Cabinet, in the farmhouse; inside
 
-# ---------------------------------------------------------------- Northridge, Tirion and Gahrron's Withering
+step Northridge Lumber Mill: Termite Barrel
+  zone Western Plaguelands
+  tip Ride north from Dalson's Tears to the center of Northridge Lumber Mill and set Dumah's termite barrel down.
+  turnin 5904                         -- Termite Barrel
+  accept 6389
 
 step Kirsta Deepshadow
-  tip Ride north up the road to the Northridge lumber mill; Kirsta hides at the camp's edge.
+  zone Western Plaguelands
+  tip Kirsta hides at the southern edge of Northridge Lumber Mill.
   accept 6004
 
 step The Scarlet Crusade
@@ -481,127 +600,13 @@ step Hearthglen overlook
 step Kirsta Deepshadow
   turnin 6025
 
-step Tirion Fordring
-  zone Eastern Plaguelands
-  tip Ride east to the border river: Tirion lives in a small hut on the bank. His hunts are in the Plaguewood and Terrordale, at the end of this guide's ride east.
-  accept 5542
-  accept 5543
-  accept 5544
-
 step Gahrron's Withering
   zone Western Plaguelands
-  tip Ride south from Tirion's hut to Gahrron's Withering. Cauldron Lord Soulwrath (58) guards the cauldron.
-  tip Careful: Soulwrath is level 58, a level over you here: clear the ghouls around the cauldron first and pull him alone.
+  tip Ride south-east from Northridge to Gahrron's Withering. Cauldron Lord Soulwrath (58) guards the cauldron.
+  tip Careful: Soulwrath is level 58: clear the ghouls around the cauldron first and pull him alone.
   collect 13196 quest 5225.1          -- Gahrron's Withering Cauldron Key
   turnin 5225                         -- Scourge Cauldron
-  accept 5226                         -- For High Priestess MacDonnell at Chillwind Camp, at the end of this guide
-
-step The Marris Stead
-  when onquest 6185
-  zone Eastern Plaguelands
-  tip Ride east into the Eastern Plaguelands: the Marris Stead is the farm north of the southern road, north-west of Darrowshire. The three agents' remains are bone outlines on the ground: one by the road south of the farm, one on the hill east of the house, one on the mound in front of it.
-  tip Careful: Nathanos Blightcaller (level 62 elite) and his elite hounds stand in front of the house: take the remains on the mound from the side and do not pull him. You don't have to fight him.
-  collect 16003 quest 6185.1          -- SI:7 Insignia (Rutger)
-  collect 16002 quest 6185.3          -- SI:7 Insignia (Turyen)
-  collect 16001 quest 6185.2          -- SI:7 Insignia (Fredo)
-  complete 6185 @22.49,63.58 map 1423 live -- Close enough to see the Blightcaller in front of the house
-
-# ---------------------------------------------------------------- Light's Hope Chapel
-
-step Eastern Plaguelands: kill these as you meet them
-  zone Eastern Plaguelands
-  tip Ride east along the southern road across the Eastern Plaguelands to Light's Hope Chapel: Plaguehound Runts and Plaguebats roam beside it.
-  tip Careful: Gargantuan Plaguebats (60) fly among the smaller bats near the western border: take the Plaguebats of your level.
-  kill 8600 quest 5543.1              -- Plaguebat
-  kill 8596 quest 5542.1              -- Plaguehound Runt
-
-step Light's Hope Chapel
-  zone Eastern Plaguelands
-  getfp "Light's Hope Chapel"
-  turnin 5241                         -- Carlin Redpath
-  note Carlin's next task, at Corin's Crossing, is among Scourge of 57-60: skip it.
-  turnin 5210                         -- Carlin Redpath
-  accept 5181
-  turnin 6030                         -- Duke Nicholas Zverenhoff
-  accept 5281                         -- Caretaker Alen, by the graves south of the chapel: Egan is in Terrordale, at the end of this ride: keep it
-  note Caretaker Alen's Zaeldarr the Outcast is a group quest in the Undercroft (a level 54 elite).
-
-step Carlin Redpath: Heroes of Darrowshire
-  when group 5168
-  tip The libram is inside Hearthglen among elite Scarlet guards, and Redpath's Shield among Haunting Visions at Gahrron's Withering: a group quest.
-  accept 5168
-
-step Villains of Darrowshire
-  tip West into the middle of the zone: Marduk's sword lies in the Infectis Scar and Horgus' skull at Blackwood Lake, north of it, each where ghosts fight; grown Plaguehounds hunt the plains between.
-  collect 12957 quest 5181.2          -- Shattered Sword of Marduk
-  kill 8597 quest 5542.2              -- Plaguehound
-  collect 13853 quest 5544.1
-  collect 12956 quest 5181.1          -- Skull of Horgus; underwater
-
-step Light's Hope Chapel
-  tip Back east to Carlin at the chapel.
-  turnin 5181                         -- Carlin Redpath
-
-# ---------------------------------------------------------------- The Plaguewood and Terrordale
-
-step Aurora Skycaller
-  when complete 5245
-  tip Ride north-west to Quel'Lithien Lodge, at the edge of the Plaguewood.
-  turnin 5245
-
-step Plaguewood: kill these as you meet them
-  zone Eastern Plaguelands
-  tip The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous.
-  use 15042 quest 5903.1 @42.2,23.9 map 1423 live
-  collect 15043 quest 5903.1          -- Plagueland Termites
-  kill 8598 quest 5542.3              -- Frenzied Plaguehound
-  collect 13853 quest 5544.1          -- Slab of Carrion Worm Meat
-
-step Augustus the Touched
-  tip Augustus lives in the ruined hut in Terrordale, and his receipt book lies in the ruined inn nearby. Egan stands by Augustus' hut.
-  tip Careful: a Nerubian Overseer (60, elite) walks Terrordale and the Terrorweb Tunnel south-west of it. Look for him before you ride in, and wait for him to pass.
-  accept 6164                         -- Inside
-  turnin 5281                         -- Egan
-
-step Augustus the Touched
-  collect 15884 quest 6164.1 @14.0,24.2 map 1423 live -- Upstairs
-  turnin 6164                         -- Inside
-
-step Tirion Fordring
-  zone Eastern Plaguelands
-  tip Cross the river west to Tirion's hut.
-  tip Careful: the short way from Terrordale to Tirion is the Terrorweb Tunnel, whose south mouth opens by his hut: Crypt Fiends, Walkers, Horrors and Slayers (53-58) stand close together inside. Pull them one at a time, or ride round by the road outside it.
-  turnin 5543
-  turnin 5544
-  turnin 5542
-  accept 5742
-
-step Redemption
-  talk 1855 quest 5742.1 @5.2,35.6 map 1423 live
-
-step Tirion Fordring
-  zone Eastern Plaguelands
-  turnin 5742                         -- Listen to his story
-
-step Tirion Fordring: Of Forgotten Memories
-  when group 5781
-  tip Of Forgotten Memories is a group quest: Mercutio Filthgorger (57, elite) and his adds in the Undercroft.
-  accept 5781
-
-step The Undercroft
-  when group 5781
-  when onquest 5781
-  zone Eastern Plaguelands
-  tip Cross the river south-east to the Undercroft, the crypt in the south-west of the zone.
-  tip Careful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot.
-  collect 14613 quest 5781.1 -- Taelan's Hammer, from Mercutio Filthgorger (57, elite)
-
-step Tirion Fordring
-  when group 5781
-  when complete 5781
-  turnin 5781
-  accept 5845
-  note Of Lost Honor's symbol lies in the lake south of the Plaguewood: your group fetches it before the ride back to Chillwind Camp.
+  accept 5226                         -- For High Priestess MacDonnell at Chillwind Camp, next
 
 step Davil's Libram
   when group 5168
@@ -624,35 +629,16 @@ step Carlin Redpath
   tip Back to Carlin at Light's Hope Chapel with your group.
   turnin 5168
 
-step Eastern Plaguelands
-  when onquest 5845
-  zone Eastern Plaguelands
-  tip Ride to the lake south of the Plaguewood, north-west of Light's Hope Chapel.
-  goto 71.3,34.0 "The lake for Of Lost Honor"
-
-step Of Lost Honor
-  when onquest 5845
-  collect 14625 quest 5845.1 @62.5,26.8 map 1423 live -- Underwater
-
-step Tirion Fordring
-  when onquest 5845
-  zone Eastern Plaguelands
-  tip West across the zone to Tirion's hut on the way back to Chillwind Camp.
-  turnin 5845
-
 # ---------------------------------------------------------------- Back to Chillwind Camp
 
-step Western Plaguelands
+step Chillwind Camp: Final hand-ins
   zone Western Plaguelands
-  tip Ride south-west through the Western Plaguelands to Chillwind Camp.
-  goto 43.4,84.8 "Chillwind Camp"
-
-step Chillwind Camp
-  zone Western Plaguelands
-  turnin 5903                         -- Nathaniel Dumah
-  note Dumah's next task sets a barrel down at Northridge, behind you now: skip it.
+  tip Ride south-west from Gahrron's Withering back to Chillwind Camp for your last turn-ins before Stormwind.
   turnin 5226                         -- High Priestess MacDonnell
-  turnin 5237 direct -- Commander Ashlam Valorfist
+  turnin 5237 direct                  -- Commander Ashlam Valorfist
+  turnin 6389                         -- Nathaniel Dumah
+  turnin 5537                         -- Alchemist Arbington
+  note Arbington's next task goes to Gadgetzan, behind the route now: skip it.
 
 step Flint Shadowmore
   when onquest 6185
@@ -672,9 +658,8 @@ step Stormwind City
   turnin 6186                         -- Highlord Bolvar Fordragon, in Stormwind Keep
 
 step Stormwind
-  when onquest 5022
   zone Stormwind City
-  tip Without the flight to Stormwind at 56 earlier in this guide: Janice's parcel goes to Royal Factor Bathrilor in the Trade District, then Ol' Emma takes her own errand on the canals. Clavicus takes sixty Silk, sixty Mageweave and sixty Runecloth: hand in what you carry (or buy at the Auction House), skip the rest.
+  tip Janice's parcel goes to Royal Factor Bathrilor in the Trade District, then Ol' Emma takes her own errand on the canals. Clavicus takes sixty Silk, sixty Mageweave and sixty Runecloth: hand in what you carry (or buy at the Auction House), skip the rest.
   turnin 5022                         -- Royal Factor Bathrilor
   accept 5048
   turnin 5048                         -- Ol' Emma, who walks the canals

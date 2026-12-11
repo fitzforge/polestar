@@ -2,7 +2,7 @@
 guide forever/alliance/50-60/02-felwood
 title Felwood & Feralas
 faction Alliance
-levels 51-53
+levels 51-52
 zone Felwood
 next forever/alliance/50-60/03-winterspring
 pitch Felwood and a stop in Everlook, then Darnassus and Feralas.
@@ -10,15 +10,14 @@ pitch Felwood and a stop in Everlook, then Darnassus and Feralas.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Order (0.4.3 fix round): Felwood's first pass from the south (the ride in from Azshara's Talrendis Point), up to
-# Timbermaw Hold; through the tunnel to western Winterspring on the way to Everlook (Salfa, Donova's first errands,
-# Everlook's flight path and Felnok's Chillwind Horns); the flight to Rut'theran Village and Darnassus (Eridan's vial,
-# the druids' quests, and since the 2026-11-20 fix pass Erelas' feathers, Jenal's soil, Fandral's errand and Gracina's
-# Rise of the Silithid, which the Burning Steppes guide's own Darnassus trip used to take); Feralas' second visit
-# (Zorbin's zapping on the Forgotten Coast, Gregan, Rockbiter and Shay),
-# ending at Thalanaar. The Winterspring guide used to open with a top-up from 53.6 to 55 at Frostfire (about 246k XP
-# for the level model's player) because Winterspring's quests waited for 55-59; Feralas, Un'Goro and the rest of
-# Felwood waited for 56-58.
+# Order: Felwood's first pass from the south (the ride in from Azshara's Talrendis Point: Deadwood Village, Cursed Ooze
+# jar, Jaedenar, Shatter Scar Vale, Irontree Woods), up to Nafien at Timbermaw Hold (accept The Corruption of the
+# Jadefire 4421 and Deadwood of the North 8461 now, work both on 03-winterspring's Felwood return at 53-54+ so
+# Xavathras 54 and Felpaw's 54-55 Avengers are at most +1); through the tunnel to western Winterspring (Donova's Videre
+# Elixir, Everlook's flight path and Felnok's Chillwind Horns); the flight to Rut'theran Village and Darnassus (Erelas'
+# feathers, Astarii, Gracina's Rise of the Silithid, Jenal's soil, Fandral and Mathrengyl); Feralas' second visit
+# (Zorbin's zapping on the Forgotten Coast, Gregan's Evoroot and Videre Elixir, Rockbiter and Shay), ending at
+# Thalanaar.
 
 step Felwood
   zone Felwood
@@ -54,19 +53,6 @@ step Grazle
 
 # ---------------------------------------------------------------- The south
 
-step Jadefire Glen
-  tip The Jadefire satyrs hold the glen west of the road, with Xavathras at its back, and Cursed Oozes roam its streams. Jadefire Shadowstalkers (level 51-52) are stealthed and use Sneak and Slowing Poison, so they often join fights uninvited.
-  kill 7109 quest 4421.1              -- Jadefire Felsworn
-  use 11912 @40.4,72.5 map 1448
-  use 11914 quest 4512.1 @40.4,72.5 map 1448
-  collect 11947 quest 4512.1          -- Filled Cursed Ooze Jar
-
-step Ruins of Constellas
-  tip Careful: Xavathras (54) stands at the back of the Ruins of Constellas, at about 32.2,67.1, with Shadowstalkers around him: clear them one at a time, then pull him alone at full health.
-  kill 7110 quest 4421.2              -- Jadefire Shadowstalker
-  kill 7106 quest 4421.3              -- Jadefire Rogue
-  kill 9454 quest 4421.4              -- Xavathras
-
 step Jaedenar
   tip Jaedenar is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the Spirit of Trey Lightforge (53, elite) haunts the west end around 35,60.
   kill 7125 quest 5155.1 @38.7,61.9   -- Jaedenar Hound
@@ -82,12 +68,6 @@ step Putrescent organs: kill these as you meet them
   collect 277958 quest 86577          -- Putrescent Bear Organs
   collect 277959 quest 86577          -- Putrescent Wolf Organs
 
-step The Emerald Sanctuary
-  turnin 5155                         -- Greta Mosshoof
-  accept 5157
-  turnin 4421                         -- Eridan Bluewind, inside
-  accept 4906
-
 step Shatter Scar Vale
   tip Follow the road north to the cratered vale and walk to each crater, killing the Entropic Beasts and Horrors between them.
   tip Careful: an Infernal Sentry (53, elite) stands among the craters: walk round it.
@@ -98,77 +78,39 @@ step Shatter Scar Vale
   kill 9878 quest 5156.1              -- Entropic Beast
   kill 9879 quest 5156.2              -- Entropic Horror
 
-# ---------------------------------------------------------------- The north
-
 step Irontree Woods
   tip The Warpwood treants of Irontree Woods, east of Jadefire Run, carry the Blood Amber.
   collect 11503 quest 4101.1          -- Below ground
 
-step Jadefire Run: kill these as you meet them
-  zone Felwood
-  tip Jadefire Run is the satyr valley in the north-west, with Xavaric at its far end. He drops the Flute of Xavaric; every Jadefire satyr can drop Jadefire Felbind.
-  tip Careful: Xavaric (55) stands at the valley's far end with Hellcallers (53-54) around him: clear them one at a time before you pull him.
-  kill 10648 quest 4906.4             -- Xavaric
-  collect 11668                       -- Flute of Xavaric
-  accept 939
-  kill 7107 quest 4906.3              -- Jadefire Trickster
-  kill 7108 quest 4906.2              -- Jadefire Betrayer
-  kill 7111 quest 4906.1              -- Jadefire Hellcaller
-  collect 11674 quest 939.1           -- Jadefire Felbind
+step The Emerald Sanctuary
+  tip Ride back south to the Sanctuary to hand in Jaedenar, Shatter Scar Vale, Irontree Woods and Kelek's organs. Hold The Corruption of the Jadefire for the next guide's Felwood pass at 53+.
+  turnin 5155                         -- Greta Mosshoof
+  accept 5157
+  turnin 5156                         -- Taronn Redfeather
+  turnin 86577                        -- Kelek Skykeeper
+  turnin 4101                         -- Arathandris Silversky
+
+step Cursed Oozes
+  tip Cursed Oozes roam the streams in the ruins west of the road: fill the Cursed Ooze Jar here before dipping back into Jaedenar.
+  use 11912 @40.4,72.5 map 1448
+  use 11914 quest 4512.1 @40.4,72.5 map 1448
+  collect 11947 quest 4512.1          -- Filled Cursed Ooze Jar
 
 step Jaedenar again
   tip Use the Empty Canteen at the corrupted moonwell in the middle of Jaedenar.
   use 12922 quest 5157.1 @35.2,59.8 map 1448
   collect 12907 quest 5157.1
 
-# ---------------------------------------------------------------- Back south
-
 step The Emerald Sanctuary
-  tip Ride south-east from Jaedenar to the Emerald Sanctuary, the druids' camp by the road in southern Felwood.
-  turnin 5156                         -- Taronn Redfeather
-  turnin 86577                        -- Kelek Skykeeper
-
-step The Emerald Sanctuary
-  turnin 939
-  accept 4441                         -- The vial is filled in Darnassus, later in this guide: keep it; inside
-  turnin 4906                         -- Eridan Bluewind
   turnin 5157                         -- Greta Mosshoof
   accept 5158                         -- Ends in Ratchet, on the next guide: keep it
-  turnin 4101                         -- Arathandris Silversky
 
 # ---------------------------------------------------------------- Timbermaw Hold
 
 step Nafien
-  tip Ride north up the road from the Sanctuary, all the way to the cave mouth of Timbermaw Hold; Nafien guards it.
+  tip Ride north up the road from the Sanctuary, all the way to the cave mouth of Timbermaw Hold; Nafien guards it. Take Deadwood of the North now and work Felpaw Village on the next guide's Felwood return at 54+.
   turnin 8462
-  accept 8461
-
-step Felpaw Village
-  tip The Deadwood furbolgs of Felpaw Village fill the hills west of the cave.
-  tip Careful: Den Watchers are level 53-54 and the Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.
-  kill 7156 quest 8461.1              -- Deadwood Den Watcher
-  kill 7157 quest 8461.2              -- Deadwood Avenger
-  kill 7158 quest 8461.3              -- Deadwood Shaman
-
-step Deadwood Ritual Totem
-  when rep "Timbermaw Hold" Neutral
-  tip Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a Deadwood Ritual Totem about one kill in thirty, and Kernda just inside Timbermaw Hold takes it. Below Neutral she refuses the quest: skip it.
-  collect 20741                       -- Deadwood Ritual Totem
-  accept 8470 item 20741
-
-step Nafien
-  turnin 8461
-  accept 8465                         -- Salfa stands at the Winterspring end of the tunnel
-
-step Nafien
-  when has 21377 x5
-  turnin 8467 direct
-
-step Timbermaw Hold
-  when rep "Timbermaw Hold" Neutral
-  when onquest 8470
-  tip Step into the cave: Kernda stands just inside. She takes the totem only from Neutral with the Timbermaw; otherwise skip it.
-  turnin 8470                         -- Kernda: walks around here: look inside the circle on the map
+  accept 8461                         -- Worked on 03-winterspring's Felwood return at 54+: keep it
 
 # ---------------------------------------------------------------- Western Winterspring
 
@@ -176,10 +118,6 @@ step Into Winterspring
   zone Winterspring
   tip Walk through Timbermaw Hold's tunnel to its Winterspring end.
   goto 28.0,34.6 "Into Winterspring"
-
-step Salfa
-  tip Salfa stands right at the Winterspring exit of Timbermaw Hold's tunnel, where you come out.
-  turnin 8465
 
 step Donova Snowden
   tip Ride south to Donova's camp beside the hot springs.
@@ -201,37 +139,26 @@ step Fly to Rut'theran Village
 
 # ---------------------------------------------------------------- Teldrassil and Darnassus
 
-step Erelas Ambersky
+step Rut'theran Village
   zone Teldrassil
   when complete 3661
   turnin 3661                         -- Erelas Ambersky: Favored of Elune?, the feathers from the Hinterlands
 
-step Rut'theran Village
+step Erelas Ambersky: Handle With Care
   zone Teldrassil
-  accept 978                          -- Erelas Ambersky: the wildkin feathers lie along Winterspring's road, on the next guide; Erelas takes them on the Plaguelands guide's way through: keep it
+  when onquest 3022
+  turnin 3022                         -- Erelas Ambersky: Handle With Care, from Curgle Cranklehop in Tanaris
 
 step Daryn Lightwind
   tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart.
-  when group 2944
   when complete 2944
   zone Teldrassil
   turnin 2944
-
-step Daryn Lightwind
-  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart.
-  when group 2944
-  zone Teldrassil
-  accept 2943
+  accept 2943                         -- Return to Troyas: Feathermoon Stronghold, next on this guide
 
 step Portal to Darnassus
   zone Teldrassil
   goto 55.9,89.3 "Portal to Darnassus"
-
-step The Temple Gardens
-  zone Darnassus
-  tip Fill Eridan's Vial at the moonwell inside the Temple of the Moon.
-  use 11682 quest 4441.1 @39.2,85.6 map 1457
-  collect 5646 quest 4441.1 @39.2,85.6 map 1457 -- Vial of Blessed Water
 
 step Astarii Starseeker
   when complete 3378
@@ -251,11 +178,19 @@ step Jenal
   tip Jenal waits in the Cenarion Enclave, west of the druids' building.
   turnin 3764                         -- Jenal, in the Cenarion Enclave: Un'Goro Soil
 
+step Jenal: Un'Goro Soil
+  zone Darnassus
+  when !turnedin 3764
+  when !onquest 3764
+  tip Jenal waits in the Cenarion Enclave: take Un'Goro Soil now if you didn't have it at 47, and hand it in on the Plaguelands guide's Darnassus stop after Un'Goro.
+  accept 3764                         -- Jenal, in the Cenarion Enclave
+
 # Fandral (at the top) and Mathrengyl (upstairs) stand in the druids' building, and the walking maps have no way up
 # inside it: the arrow led onto a ledge outside, behind the wall, from the ground and from each other's floor alike
 # (#1338). Before each of them, a goto at the building's door on its south side, 35.8,11.6 (players' recordings walk
 # in there), makes the arrow point straight at him from there.
 step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -265,6 +200,7 @@ step Arch Druid Fandral Staghelm
   accept 3781                         -- Arch Druid Fandral Staghelm, upstairs
 
 step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -279,6 +215,11 @@ step Portal to Teldrassil
   zone Darnassus
   goto 29.1,41.2 "Portal to Teldrassil"
 
+step Erelas Ambersky: Moontouched Wildkin
+  zone Teldrassil
+  tip On the way from the portal to the flight master, take Moontouched Wildkin (from level 52) from Erelas Ambersky.
+  accept 978                          -- Erelas Ambersky: the wildkin feathers lie along Winterspring's road, on the next guide; Erelas takes them on the Plaguelands guide's way through: keep it
+
 # ---------------------------------------------------------------- Feralas
 
 step Rut'theran Village flight master
@@ -291,8 +232,10 @@ step Feathermoon Stronghold
   fly "Feathermoon"
 
 step Feathermoon Stronghold
-  when group 2944
-  turnin 2943
+  when onquest 2943
+  zone Feralas
+  turnin 2943                         -- Troyas Moonbreeze
+  accept 2879                         -- The Stave of Equinex: the four flames and monolith stand in the Ruins of Ravenwind beside Shay Leafrunner
 
 step Boat to The Forgotten Coast
   zone Feralas
@@ -328,6 +271,18 @@ step Evoroot
   tip The Evoroot grows inside a ruined building north of Rockbiter: climb in through the break in its wall from the ledge beside it.
   tip Or the front door: Miblon Snarltooth guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall.
   collect 11242 @44.5,10.2 map 1444 -- Evoroot
+
+step The Stave of Equinex
+  when onquest 2879
+  zone Feralas
+  tip On the way into the Ruins of Ravenwind: gather the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then charge the stave at the Equinex Monolith in the middle and turn it in.
+  collect 9258 @38.4,15.7 map 1444 -- Byltan Essence, from Flame of Byltan
+  collect 9255 @37.7,12.2 map 1444 -- Lahassa Essence, from Flame of Lahassa
+  collect 9256 @39.9,9.4 map 1444  -- Imbel Essence, from Flame of Imbel
+  collect 9257 @40.5,12.7 map 1444 -- Samha Essence, from Flame of Samha
+  use 9263 quest 2879.1 @38.9,13.1 map 1444     -- Troyas' Stave at the Equinex Monolith
+  collect 9306 quest 2879.1 @38.9,13.1 map 1444 -- Stave of Equinex
+  turnin 2879                         -- Equinex Monolith
 
 step Shay Leafrunner
   tip Ride west into the Ravenwind Ruins: Shay hides in the small round building at the back. Open the chest beside her for Shay's Bell: it lasts 15 minutes, like the quest.

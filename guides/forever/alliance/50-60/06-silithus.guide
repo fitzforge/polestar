@@ -9,11 +9,16 @@ pitch Silithus: Cenarion Hold's quests, to 60.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Order (0.4.3 fix round): after Mount Hyjal (level model about 58 at its end), one visit to Silithus: Layo
-# Starstrike at Valor's Rest, Cenarion Hold's two rounds, the Twilight dig, Hive'Zora, Southwind Village, Hermit
-# Ortell and the Twilight Keepers. Felwood, Winterspring, Moonglade, Darnassus, Stormwind and the Plaguelands, which
-# this guide used to tour at 58-60, are done on their first visits at 54-58 now (the Felwood, Winterspring and Western
-# Plaguelands guides), and Silithus is one visit instead of two.
+# Hearthstone: no bind at Everlook: Cenarion Hold is bound on arrival in Silithus, and Everlook's opening loop returns on foot.
+# Order: after Mount Hyjal, finishes the high-level Winterspring errands right from Everlook at 58-59 (A Little Luck
+# 6606 -> Luck Be With You 969, Shroud of the Winter Wilds 92859, Missing Mail 93406, Yetis part 2 977 -> part 3 5163,
+# Winterfall Activity 8464 east of town, Enraged Wildkin 4864 and Ranshalla 979 -> 4901 at Mazthoril, Frostmaul Shards
+# 969 in Frostwhisper Gorge, handing in at Everlook, Starfall Village, Donova 5087 and Salfa), dips into Moonglade to
+# take A Reliquary of Purity (5527), rides south through Felwood at 59+ (Further Corruption 4906/939, Rakaiah 5204/5385
+# and A Final Blow 5242), flies south for Aquementas (4005 -> 3961), The Mighty U'cha (4301) and Pawn Captures Queen
+# (4507 -> 4508) in Tanaris and Un'Goro before Silithus (Layo Starstrike, Cenarion Hold, Twilight dig, Hive'Ashi,
+# Southwind Village + Reliquary 5527, Hermit Ortell and Twilight Keepers), then finishes at Everlook (5163), Moonglade
+# (5527, 6844 -> 6845 -> 1185) and Darnassus (4901 -> 4902, 4508 -> 4510, 4986).
 # Left out: Deathclasp (8283: an elite scorpid).
 
 # ---------------------------------------------------------------- Everlook
@@ -25,21 +30,233 @@ step Innkeeper Vizzie
   tip Back from Mount Hyjal in Everlook: Innkeeper Vizzie's mail went astray in the hills east of town, where the Ice Thistle yetis carry it off.
   accept 93406                        -- Innkeeper Vizzie
 
-step Missing Mail
-  when onquest 93406
+step Everlook
+  when zone "Winterspring"
   zone Winterspring
-  tip The Ice Thistle yetis (53-57) in the hills east of Everlook carry the Missing Mail: take it from the ones at the edge of the hills.
+  tip Take Harlo's A Little Luck to Witch Doctor Mau'ari for Luck Be With You, and Evie Whirlbrew's Shroud of the Winter Wilds before heading east and south.
+  accept 6606                         -- Harlo Wigglesworth
+  turnin 6606                         -- Witch Doctor Mau'ari
+  accept 969                          -- Witch Doctor Mau'ari
+  accept 92859                        -- Evie Whirlbrew: Chimaera Fur and Owl Feathers
+
+step Missing Mail and Chimaera Fur
+  when zone "Winterspring"
+  zone Winterspring
+  tip East of Everlook: loot Missing Mail from the Ice Thistle yetis and Chillwind Chimaera Fur from the chimaeras along the hills.
   collect 258323 x4 quest 93406       -- Missing Mail
+  collect 281241 x5 quest 92859.1     -- Chillwind Chimaera Fur
 
-step Innkeeper Vizzie
-  when onquest 93406
+step Pristine Yeti Horns
+  when onquest 977
   zone Winterspring
-  turnin 93406
+  tip Loot two Pristine Yeti Horns from the Ice Thistle Matriarchs and Patriarchs in the same hills east of Everlook.
+  collect 12367 quest 977.1           -- Pristine Yeti Horn, from Ice Thistle Matriarchs and Patriarchs
 
-# ---------------------------------------------------------------- To Silithus
+step Winterfall Village
+  when onquest 8464
+  zone Winterspring
+  tip Clear Winterfall Village just east of the yetis for Salfa (55-58), working the western entrance away from High Chief Winterfall. Keep five Winterfall Spirit Beads if they drop for Salfa.
+  kill 7439 quest 8464.1 @67.4,35.2 map 1452 -- Winterfall Shaman, western entrance away from High Chief Winterfall
+  kill 7440 quest 8464.2              -- Winterfall Den Watcher
+  kill 7438 quest 8464.3              -- Winterfall Ursa
+  collect 21383 x5 optional           -- Winterfall Spirit Beads, for Salfa
+
+step Jaron's Wagon
+  when zone "Winterspring"
+  zone Winterspring
+  tip Ride south-east from Winterfall Village to Jaron's wrecked wagon at Mazthoril: click the wagon to start Enraged Wildkin, loot Jaron's Supplies beside it, and kill the owlbeasts (56-59) west of the ruins for the Blue-feathered Amulet.
+  accept 4864                         -- Jaron's Wagon
+  collect 12525 quest 4864.1          -- Jaron's Supplies
+  collect 12524 quest 4864.2 @58.9,59.0 map 1452 -- Blue-feathered Amulet, from the owlbeasts west of Mazthoril
+
+step Ranshalla
+  when onquest 979
+  zone Winterspring
+  tip Just east of Mazthoril: find Ranshalla by the campfire and escort her into Owl Wing Thicket to light the five braziers at the Altar of Elune.
+  turnin 979                          -- Ranshalla
+  accept 4901                         -- Guardians of the Altar
+  complete 4901 @64.85,63.73 map 1452 -- Escort Ranshalla to the Altar of Elune
+
+step Frostwhisper Gorge
+  when onquest 969
+  zone Winterspring
+  tip Ride south from Mazthoril to the lip of Frostwhisper Gorge and pick up four Frostmaul Shards from the ground.
+  tip Careful: Frostmaul Giants and Preservers (59-60, elite) patrol the gorge: pick up shards at the edge without pulling them.
+  collect 12334 x4 quest 969.1 @58.7,63.6 map 1452 -- Frostmaul Shards, northern lip of the gorge
+
+step Winterspring Owls
+  when onquest 92859
+  zone Winterspring
+  tip On the way back into Everlook, kill the Winterspring Owls (54-56) just west of town for five Winterspring Owl Feathers.
+  collect 281242 x5 quest 92859.2 @57.2,37.6 map 1452 -- Winterspring Owl Feather
+
+step Everlook hand-ins
+  when zone "Winterspring"
+  zone Winterspring
+  turnin 93406                        -- Innkeeper Vizzie
+  turnin 969                          -- Witch Doctor Mau'ari
+  turnin 92859                        -- Evie Whirlbrew
+
+step Umi Rumplesnicker
+  when complete 977
+  zone Winterspring
+  tip Hand the Pristine Yeti Horns to Umi Rumplesnicker, take her Mechanical Yeti and scare Legacki right here in Everlook (Sprinkle and Quixxil come on the way south).
+  turnin 977                          -- Umi Rumplesnicker
+  accept 5163                         -- Are We There, Yeti? part 3: scare Legacki right here, then Sprinkle and Quixxil on the way south
+  use 12928 quest 5163.1 @61.5,38.6 map 1452
+  kill 10978 quest 5163.1 @61.5,38.6 map 1452 "Scare Legacki with Umi's Mechanical Yeti"
+
+step Starfall Village
+  when onquest 4864
+  zone Winterspring
+  tip Ride west along the road to Jaron Stoneshaper in Starfall Village.
+  turnin 4864                         -- Jaron Stoneshaper
+
+step Donova Snowden: Mystery Goo
+  when onquest 5085
+  zone Winterspring
+  tip Ride west along the road to Donova's camp beside Frostfire Hot Springs to hand in Mystery Goo and pick up Toxic Horrors.
+  turnin 5085                         -- Donova Snowden
+  accept 5086                         -- Toxic Horrors: just south of Timbermaw Hold's Felwood mouth
+
+step Salfa
+  when onquest 8464
+  zone Winterspring
+  tip Ride north to Salfa outside Timbermaw Hold's tunnel.
+  turnin 8464                         -- Salfa
+
+step Salfa: Beads
+  when has 21383 x5
+  when turnedin 8464
+  zone Winterspring
+  turnin 8469 direct
+
+step Toxic Horrors
+  when onquest 5086
+  zone Felwood
+  tip Step through Timbermaw Hold into Felwood to the north-eastern tip of Irontree Woods, just south of the tunnel.
+  tip Careful: Ancient Irontree Walkers, level 59 elites, stand among the Toxic Horrors: work the Horrors at the camp's north-east tip (about 50.6,22.4), one at a time, and look for a walker before each pull.
+  collect 12822 quest 5086.1 @50.6,22.4 map 1448
+
+step Donova Snowden: Winterfall Runners
+  when complete 5086
+  zone Winterspring
+  tip Step back through the tunnel to Donova: kill Winterfall Runners along the road outside her camp and hand the crate straight back.
+  tip Careful: Turning in Winterfall Runners spawns three or four level 56-57 Winterfall ambushers: mount up or slip aside as they spawn.
+  turnin 5086
+  accept 5087
+  collect 12829 quest 5087.1 @27.9,34.5 map 1452
+  turnin 5087
+
+step Moonglade: A Reliquary of Purity
+  when !zone "Un'Goro Crater"
+  when !zone "Silithus"
+  zone Moonglade
+  tip Step into Timbermaw Hold and take the north branch into Moonglade to pick up A Reliquary of Purity from Rabine Saturna before riding south through Felwood.
+  accept 5527                         -- Rabine Saturna: looted in Southwind Village in Silithus
+
+step Jadefire Run
+  when onquest 4906
+  zone Felwood
+  tip Ride back through Timbermaw Hold into Felwood and south to Jadefire Run for Xavaric (55) and his satyrs.
+  kill 10648 quest 4906.4             -- Xavaric
+  collect 11668                       -- Flute of Xavaric
+  accept 939
+  kill 7107 quest 4906.3              -- Jadefire Trickster
+  kill 7108 quest 4906.2              -- Jadefire Betrayer
+  kill 7111 quest 4906.1              -- Jadefire Hellcaller
+  collect 11674 quest 939.1           -- Jadefire Felbind
+
+step Shadow Hold: Rakaiah and A Final Blow
+  when onquest 5204,5242
+  zone Felwood
+  tip Ride south into Shadow Hold: kill Rakaiah (56) beside Trey Lightforge's remains, then continue into the deepest chamber for Moora (52), Salia (54) and Shadow Lord Fel'dan (57). Clear nearby cultists first.
+  kill 9518 quest 5204.1 @38.3,50.5 map 1448 -- Rakaiah, below ground
+  turnin 5204                         -- Remains of Trey Lightforge, below ground
+  accept 5385
+  kill 9861 quest 5242.1              -- Moora, below ground
+  kill 9860 quest 5242.2              -- Salia, below ground
+  collect 13207 quest 5242.3          -- Shadow Lord Fel'dan; below ground
+
+step The Emerald Sanctuary
+  when onquest 4906,939,5242,5385
+  zone Felwood
+  tip Back to the Emerald Sanctuary to hand in Felwood's last quests before flying south from Astranaar. Take Felbound Ancients from Eridan Bluewind to fill the vial at Darnassus at the end of this guide.
+  turnin 5242                         -- Greta Mosshoof
+  turnin 5385                         -- Jessir Moonbow
+  turnin 4906                         -- Eridan Bluewind, inside
+  turnin 939                          -- Eridan Bluewind, inside
+  accept 4441                         -- Felbound Ancients: dipped at the Temple of the Moon in Darnassus at the end of this guide
+
+step Fly to Gadgetzan
+  when onquest 4005
+  zone Felwood
+  tip Ride up to Talonbranch Glade and fly south to Gadgetzan in Tanaris.
+  fly "Gadgetzan"
+  zone Tanaris
+
+step Gadgetzan: Sprinkle and Pawn Captures Queen
+  when turnedin 4496
+  zone Tanaris
+  tip Scare Sprinkle with Umi's Mechanical Yeti in Gadgetzan and pick up Pawn Captures Queen from Alchemist Pestlezugg inside before riding out for Aquementas.
+  kill 7583 quest 5163.2 "Scare Sprinkle with Umi's Mechanical Yeti"
+  use 12928 quest 5163.2 @51.1,26.9 map 1446
+  accept 4507                         -- Alchemist Pestlezugg, inside
+
+step Aquementas
+  when onquest 4005
+  zone Tanaris
+  tip Ride south-east from Gadgetzan to the stone circle in the desert to summon Aquementas (54).
+  use 11617 quest 4005.1 @70.4,49.9 map 1446
+  collect 11522 quest 4005.1 @70.4,49.9 map 1446 -- Silver Totem of Aquementas
+
+step Pawn Captures Queen
+  when onquest 4507
+  zone Un'Goro Crater
+  tip Ride west from Tanaris down the ramp into Un'Goro Crater and south-west into the Slithering Scar to summon the Gorishi Hive Queen (56).
+  use 11833 quest 4507.1 @43.5,81.0 map 1449
+  collect 11835 quest 4507.1 @43.9,81.4 map 1449 -- Gorishi Queen Brain
+
+step The Mighty U'cha
+  when onquest 4301
+  zone Un'Goro Crater
+  tip Ride north-east to Ironstone Plateau's deepest cave for U'cha (55), then hand his pelt to Torwa Pathfinder by the ramp.
+  collect 11476 quest 4301.1          -- Below ground
+  turnin 4301                         -- Torwa Pathfinder
+
+step Marshal's Refuge: Linken's Adventure and Quixxil
+  when complete 4005
+  zone Un'Goro Crater
+  tip Ride north to Marshal's Refuge: scare Quixxil with Umi's Mechanical Yeti, then hand in Aquementas to J.D. Collie in the cave behind Linken.
+  use 12928 quest 5163.3 @43.7,9.4 map 1449
+  kill 10977 quest 5163.3 "Scare Quixxil with Umi's Mechanical Yeti"
+  turnin 4005                         -- J.D. Collie, below ground
+  accept 3961
+  turnin 3961                         -- Linken
+
+step Fly to Gadgetzan for Pestlezugg
+  when complete 4507
+  zone Un'Goro Crater
+  goto 45.3,6.0 "Marshal's Refuge flight master"
+  fly "Gadgetzan"
+  zone Tanaris
+
+step Alchemist Pestlezugg
+  when complete 4507
+  zone Tanaris
+  turnin 4507                         -- Alchemist Pestlezugg, inside
+  accept 4508                         -- Calm Before the Storm: for Gracina Spiritmight in Darnassus at the end of this guide
+
+step Fly to Marshal's Refuge from Gadgetzan
+  when turnedin 4507
+  zone Tanaris
+  goto 51.0,29.3 "Gadgetzan flight master"
+  fly "Marshal's Refuge"
+  zone Un'Goro Crater
 
 step Fly to Marshal's Refuge
   when zone "Winterspring"
+  when !onquest 4005
   zone Winterspring
   tip Fly to Marshal's Refuge in Un'Goro Crater, the way into Silithus.
   goto 62.33,36.61 "Maethrya, the Alliance flight master"
@@ -133,10 +350,11 @@ step Cenarion Hold
 # ---------------------------------------------------------------- Southwind Village and the south
 
 step Southwind Village
-  when onquest 1125
-  tip The tortured druids and sentinels haunt the ruined village east of the hold.
+  when onquest 1125,5527
+  tip The tortured druids and sentinels haunt the ruined village east of the hold; Rabine's Reliquary of Purity sits in a dusty reliquary inside the ruins.
   kill 12178 quest 1125.1             -- Tortured Druid
   kill 12179 quest 1125.2             -- Tortured Sentinel
+  collect 22201 quest 5527.1          -- Reliquary of Purity
 
 step Layo Starstrike
   when complete 1125
@@ -152,7 +370,7 @@ step The Hive'Ashi tower
 step Layo Starstrike
   when complete 1126
   turnin 1126
-  note Layo's next task goes to Moonglade: skip it.
+  accept 6844                         -- Umber, Archivist: for Nighthaven, Moonglade at the end of this guide
 
 step Hermit Ortell
   tip The hermit hides among the rocks south-east of Southwind Village.
@@ -200,6 +418,102 @@ step Cenarion Hold
   turnin 8282                         -- Noggle Ficklespragg
   turnin 8304                         -- Commander Mar'alith
   turnin 8287                         -- Commander Mar'alith
+
+# ---------------------------------------------------------------- Everlook, Moonglade and Darnassus finish
+
+step Fly to Everlook
+  when complete 5163
+  zone Silithus
+  tip Fly north to Everlook to turn in Umi's Mechanical Yeti, then hop to Moonglade and Darnassus for your remaining deliveries to hit 60.
+  fly "Everlook"
+  zone Winterspring
+
+step Everlook: Are We There, Yeti?
+  when complete 5163
+  zone Winterspring
+  turnin 5163                         -- Umi Rumplesnicker
+
+step Fly to Moonglade
+  when onquest 6844,5527
+  zone Winterspring
+  fly "Moonglade"
+  zone Moonglade
+
+step Nighthaven
+  when onquest 6844,5527
+  zone Moonglade
+  tip Umber stands near the south side of Nighthaven and Rabine Saturna stands in the village to the east.
+  turnin 5527                         -- Rabine Saturna
+  turnin 6844                         -- Umber
+  accept 6845
+  turnin 6845                         -- Rabine Saturna
+  turnin 1185 direct                  -- Umber
+
+step Fly to Rut'theran Village
+  when onquest 4508,4901,4986
+  zone Moonglade
+  fly "Rut'theran Village"
+  zone Teldrassil
+
+step Erelas Ambersky
+  when complete 4901
+  zone Teldrassil
+  turnin 4901                         -- Erelas Ambersky
+  accept 4902                         -- Wildkin of Elune: for Arch Druid Fandral Staghelm in Darnassus
+
+step Portal to Darnassus
+  when onquest 4508,4902,4986
+  zone Teldrassil
+  goto 55.9,89.3 "Portal to Darnassus"
+
+step Gracina Spiritmight and Idriana
+  when onquest 4508,4441
+  zone Darnassus
+  tip Hand Pestlezugg's report to Gracina Spiritmight in the Temple of the Moon, dip Eridan's Vial in the moonwell beside Tyrande for Felbound Ancients, then collect Idriana's reward in the bank.
+  turnin 4508                         -- Gracina Spiritmight
+  accept 4510
+  use 11682 quest 4441.1 @39.2,85.6 map 1457 -- Eridan's Vial at the Temple of the Moon pool
+  collect 5646 quest 4441.1 @39.2,85.6 map 1457 -- Vial of Blessed Water
+  turnin 4510                         -- Idriana
+
+step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
+  when onquest 4902,4986
+  zone Darnassus
+  goto 35.8,11.6 "Cenarion Enclave"
+
+step Arch Druid Fandral Staghelm
+  when onquest 4902
+  zone Darnassus
+  turnin 4902                         -- Arch Druid Fandral Staghelm, upstairs
+
+step Cenarion Enclave: Mathrengyl
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
+  when onquest 4986
+  zone Darnassus
+  goto 35.8,11.6 "Cenarion Enclave"
+
+step Mathrengyl Bearwalker
+  when onquest 4986
+  zone Darnassus
+  turnin 4986                         -- Mathrengyl Bearwalker, upstairs
+
+step Fly to Astranaar for Eridan Bluewind
+  when complete 4441
+  zone Teldrassil
+  tip Take the portal back to Rut'theran Village and fly south to Astranaar to finish Eridan Bluewind's Felbound Ancients in southern Felwood.
+  goto 58.4,93.9 "Rut'theran Village flight master"
+  fly "Astranaar"
+  zone Ashenvale
+
+step Emerald Sanctuary: Purified!
+  when complete 4441
+  zone Felwood
+  tip Ride north out of Astranaar to Eridan Bluewind at the Emerald Sanctuary.
+  turnin 4441                         -- Eridan Bluewind, inside
+  accept 4442
+  turnin 4442                         -- Eridan Bluewind, inside
+  note Eridan's next task, {quest:4261}, escorts Arei to {npc:3848} at Forest Song: skip it.
 
 step Level 60
   zone Silithus
