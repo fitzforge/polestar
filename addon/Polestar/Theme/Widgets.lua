@@ -3167,7 +3167,7 @@ end
 -- The label's column and the gap to its control; under BESIDE.MIN the half
 -- keeps the right-aligned layout. One table each, for the main chunk's
 -- locals budget.
-local BESIDE = { COL = 196, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
+local BESIDE = { COL = 196, WIDE = 248, WIDE_FROM = 560, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
 -- The extras' columns right of the zone, left to right, and their widths.
 local COLUMNS = { order = { "swatch", "switch", "cog", "move" },
 	w = { swatch = COMPACT_CHIP, switch = TOGGLE_W + 8, cog = COMPACT_CHIP, move = COMPACT_CHIP } }
@@ -3241,7 +3241,11 @@ function W.LayoutCompact(row, width)
 	-- (#4312): trim its label column by the same amount so its slider or
 	-- control lines up with the unindented rows above and below it.
 	local indent = rawget(row, "psIndent") or 0
-	local labelW = min(BESIDE.COL - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
+	-- A wide half (the settings window's two columns at its usual size) gives
+	-- its label more room: at 196 px the longer names wrapped to two cramped
+	-- lines while the control stood in a half more than half empty.
+	local col = width >= BESIDE.WIDE_FROM and BESIDE.WIDE or BESIDE.COL
+	local labelW = min(col - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
 	local info = rawget(row, "Info")
 	local lw
 	if row.psAligned and labelW >= 1 and labelW + indent >= BESIDE.MIN then
