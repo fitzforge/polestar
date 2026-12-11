@@ -14154,18 +14154,50 @@ local function evaluate(now, fromFlush)
 	Own.announce()
 end
 
+-- scheduled: the GetTime() the coming evaluation is due at, false while none
+-- is. One still not run FLUSH_LATE seconds after it was due is lost (#5999:
+-- a timer armed after login never ran, and every quest accept, hand-in and
+-- log update after it waited for it until a reload): the next request, or
+-- the watch below, arms another. Each arm is its generation's function, so a
+-- lost one that runs after all does nothing.
+local FLUSH_LATE = 1
 local scheduled = false
+local flushGen = 0
+local flushWatch
 local function flush()
 	scheduled = false
+	flushWatch:Hide()
 	evaluate(nil, true)
 end
 
+local function armFlush(wait)
+	flushGen = flushGen + 1
+	local mine = flushGen
+	scheduled = GetTime() + wait
+	flushWatch:Show()
+	ns.After(wait, function()
+		if mine == flushGen then flush() end
+	end)
+end
+
+-- The watch: while an evaluation is due, a look each frame for a lost one
+-- when no event asks again. Hidden at rest.
+flushWatch = CreateFrame("Frame")
+flushWatch:Hide()
+flushWatch:SetScript("OnUpdate", ns.Safe(function(self)
+	if not scheduled then
+		self:Hide()
+	elseif GetTime() - scheduled >= FLUSH_LATE then
+		armFlush(0)
+	end
+end))
+
 function Own.requestTickUpdate()
 	ns.NewMoment() -- a shared step view (Engine.GetStepView) is read again
-	if scheduled or #tabs == 0 or not ns.IsLoggedIn() then return end
-	scheduled = true
+	if #tabs == 0 or not ns.IsLoggedIn() then return end
+	if scheduled and GetTime() - scheduled < FLUSH_LATE then return end
 	local wait = lastEval + MIN_INTERVAL - GetTime()
-	ns.After(wait > 0 and wait or 0, flush)
+	armFlush(wait > 0 and wait or 0)
 end
 
 requestUpdate = function()
