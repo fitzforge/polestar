@@ -9,7 +9,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { deflate } = require('../tools/preview/deflate');
+const { command, tool } = require('./helpers/commands');
+const [deflateMod, skipDeflate] = tool('preview/deflate.js');
+const { deflate } = deflateMod || {};
 
 // Bytes from a fixed linear congruential sequence: incompressible but repeatable.
 function noise(n, seed = 7) {
@@ -34,14 +36,14 @@ const CASES = {
 };
 
 for (const [name, data] of Object.entries(CASES)) {
-	test(`deflate: ${name} inflates back to the same bytes`, () => {
+	test(`deflate: ${name} inflates back to the same bytes`, { skip: skipDeflate }, () => {
 		const out = deflate(data);
 		assert.deepEqual(zlib.inflateSync(out), data);
 		assert.deepEqual(deflate(data), out, 'the same input gives the same bytes');
 	});
 }
 
-test('deflate: compresses what repeats', () => {
+test('deflate: compresses what repeats', { skip: skipDeflate }, () => {
 	assert.ok(deflate(CASES['a long run']).length < 400);
 	assert.ok(deflate(CASES['a repeated phrase']).length < 600);
 });

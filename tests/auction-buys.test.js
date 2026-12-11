@@ -310,3 +310,68 @@ test('a bag update that changes nothing the lists say announces nothing; a count
 	});
 	assert.deepEqual(emitted, [{ first: 1, need: 10, canBuy: true, idle: 0, idleNeed: 10, bought: 1, boughtNeed: 7 }]);
 });
+
+// Each step change judged the lists again and refilled the guide window 0.2 s later, though a step change mostly
+// leaves them as they were (#4082: about 6 ms a step on the Barrens playthrough, for nothing). When every list
+// handed out still reads the same, AUCTION_BUYS_CHANGED is not fired and the guide window keeps its card; it still
+// fires when a list changed in the burst or when a previously read list was not re-read.
+test('a step change that leaves the lists as they were announces nothing, and the guide window keeps its card', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local ns, w = Polestar, stub.world
+			local E, Q, U = ns.Engine, ns.QuestDB, ns.UI
+			local AB, GF = ns.AuctionBuys, U.GuideFrame
+			Q.AddChunk("quests", 9011, 9011, "\\n9011\\t'Materials for supper;30;1;;;;;;;;;{2,3712,10\\n")
+			Q.AddChunk("items", 3712, 3712, "\\n3712\\t'Turtle Meat;1;2408;40;0\\n")
+			Q.SetMeta({})
+			w.itemInfo[3712] = { name = "Turtle Meat", classID = 7 }
+			w.onQuest(9011, { { type = "item", required = 10, text = "Turtle Meat" } })
+			ns.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+			ns.RegisterGuide({
+				id = "test/auction-steps", pack = "test", title = "Auction Steps", minLevel = 1, maxLevel = 60,
+				steps = {
+					{ title = "Look around", goals = { { t = "goto", map = 1411, x = 50, y = 50, text = "Look around" } } },
+					{ title = "Look again", goals = { { t = "goto", map = 1411, x = 51, y = 51, text = "Look again" } } },
+					{ title = "Look once more", goals = { { t = "goto", map = 1411, x = 52, y = 52, text = "Look once more" } } },
+					{ title = "Look a last time", goals = { { t = "goto", map = 1411, x = 53, y = 53, text = "Look a last time" } } },
+					{ title = "Cook supper", goals = { { t = "complete", quest = 9011, title = "Materials for supper" } } },
+				},
+			})
+			E.SetGuide("test/auction-steps")
+			stub.advance(4)
+			local fired, refills = {}, 0
+			ns.On("AUCTION_BUYS_CHANGED", function(arrived, same) fired[#fired + 1] = { arrived = arrived, same = same or false } end)
+			local refill = GF.Refill
+			GF.Refill = function(...) refills = refills + 1; return refill(...) end
+			local function need() local l = AB.List("guide"); return l[1] and l[1].need or 0 end
+			local out = { need = need(), step = E.GetStepIndex() }
+			-- A reader asks for the list after the step change (as a row that can be bought does).
+			E.Skip()
+			need()
+			stub.advance(0.5)
+			out.moved = { step = E.GetStepIndex(), need = need(), fired = fired, refills = refills }
+			fired, refills = {}, 0
+			E.Skip()
+			need()
+			w.addItem(3712, 4) -- in the same burst: the list reads otherwise
+			stub.fire("BAG_UPDATE_DELAYED")
+			stub.advance(0.5)
+			out.bought = { step = E.GetStepIndex(), need = need(), fired = fired, refills = refills }
+			-- No reader since the change: the lists are not judged again only to compare, the window refills.
+			fired, refills = {}, 0
+			E.Skip()
+			stub.advance(0.5)
+			out.unread = { step = E.GetStepIndex(), fired = fired, refills = refills }
+			emit(out)
+		`,
+	});
+	assert.deepEqual(emitted, [{
+		need: 10, step: 1,
+		moved: { step: 2, need: 10, fired: {}, refills: 0 },
+		bought: { step: 3, need: 6, fired: [{ arrived: false, same: false }], refills: 1 },
+		unread: { step: 4, fired: [{ arrived: false, same: false }], refills: 1 },
+	}]);
+});

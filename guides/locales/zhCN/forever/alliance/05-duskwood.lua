@@ -11,6 +11,8 @@ return {
 	["Fly to {area:42}"] = "飞往{area:42}",
 	-- {area:42} Darkshire · {zone:1431} Duskwood · {area:69} Lakeshire
 	["Fly to {area:42} for {zone:1431}'s second loop: from {area:69}'s gryphon master if you come from the Redridge guide."] = "飞往{area:42}，进行{zone:1431}的第二轮：如果你来自赤脊山指南，从{area:69}的狮鹫管理员处起飞。",
+	-- {npc:6790} Innkeeper Trelayne
+	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}，血鸦旅店",
 
 	-- Step 2: Blind Mary
 	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery
@@ -147,7 +149,7 @@ return {
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil
 	["{quest:2607}: {npc:7207}, in the cellar of the Barracks"] = "{quest:2607}：{npc:7207}，在兵营地下室",
 	-- {npc:7207} Doc Mixilpixil
-	["/lay down beside {npc:7207}"] = "在{npc:7207}旁边 /lay down",
+	["/lay down beside {npc:7207}"] = "选中{npc:7207}，输入 /lay",
 	-- {item:3372} Leaded Vial · {npc:1313} Maria Lumere
 	["{item:3372}: {npc:1313}, Alchemy Supplies"] = "{item:3372}：{npc:1313}，炼金用品",
 	-- {item:4371} Bronze Tube · {object:2096} Trade District · {npc:5519} Billibub Cogspinner

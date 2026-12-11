@@ -3,7 +3,7 @@
 //! on quest choices and its tooltip line, racials, every spec's shipped weights, laziness (no ItemDB load at
 //! login) and the cost of one tooltip show.
 
-use forge_addontest::{emitted, fake_locale, is_match, text, truthy, Addon, RunAddon};
+use forge_addontest::{emitted, fake_locale, is_match, text, truthy, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::{json, Value};
 
 // Items in the generated ItemDB format (forge-data gear/leveling.rs encode, `forge data itemdb`).
@@ -105,7 +105,7 @@ fn every_spec_an_item_of_its_best_stats_outscores_one_of_its_worst_at_10_30_and_
 		emit(res)
 	"#);
 	let out = out[0].as_array().unwrap();
-	assert_eq!(out.len(), 27 * 3);
+	assert_eq!(out.len(), 28 * 3);
 	for e in out {
 		assert!(truthy(&e[1]), "{}", text(&e[0]));
 	}
@@ -282,7 +282,7 @@ fn reward_item_tooltips_best_pick_on_an_upgrade_pick_reward_pick_naming_it_on_th
 	assert_eq!(off.as_array().unwrap().len(), 2, "{}", off);
 	// The weights' line closes every tooltip with an upgrade line or a pick.
 	for lines in [best, other, none, off] {
-		assert_eq!(lines.as_array().unwrap().last().map(text), Some("Scored for Arms until you spend talent points"), "{}", lines);
+		assert_eq!(lines.as_array().unwrap().last().map(text), Some("Scored for Arms · Dungeon until you spend talent points"), "{}", lines);
 	}
 }
 
@@ -346,7 +346,7 @@ fn a_hunters_melee_weapon_says_it_while_its_skill_is_under_half_its_cap_whatever
 			}
 		}
 		assert_eq!(out[i]["score"], out[0]["score"]);
-		assert_eq!(out[i]["pick"], 9110);
+		assert_eq!(out[i]["pick"], 9140);
 	}
 }
 
@@ -469,4 +469,68 @@ fn cost_a_tooltip_show_stays_under_1_ms_cold_and_cached_per_item_spec_and_level(
 	println!("tooltip show: {cold:.4} ms cold, {warm:.4} ms cached");
 	forge_addontest::assert_timing!(cold < 1.0, "cold {cold} ms");
 	forge_addontest::assert_timing!(warm < 1.0, "cached {warm} ms");
+}
+
+#[test]
+fn route_upgrades_lists_upcoming_quest_rewards_that_beat_equipped_gear_with_step_5076() {
+	let before = r#"
+		w = stub.world; g = stub.gear
+		w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+		w.moveTo(1429, 42.5, 36.0)
+		w.class, w.className, w.classID, w.level = "WARRIOR", "Warrior", 1, 22
+		w.race, w.raceName, w.raceID, w.faction = "Troll", "Troll", 8, "Horde"
+	"#;
+	let script = format!(
+		r#"{TEST_PACK}
+{TEST_SOURCE}
+Polestar.ItemDB.Register({{ schema = 1, build = "test" }}, {ITEMS})
+Polestar.ItemDB.RegisterLeveling({{ source = "test" }}, {LEVELING})
+Polestar.Gear.RefreshPlayer()
+Polestar.RegisterGuide({{ id = "test/a", pack = "test", title = "Elwynn", faction = "Horde", minLevel = 15, maxLevel = 25, next = "test/b", steps = {{
+	{{ title = "Walk", goals = {{ {{ t = "goto", map = 1429, x = 70, y = 70 }} }} }},
+	{{ title = "Helm turnin", goals = {{ {{ t = "turnin", quest = 5001, title = "Alliance Choice" }} }} }},
+}} }})
+Polestar.RegisterGuide({{ id = "test/b", pack = "test", title = "Barrens", faction = "Horde", minLevel = 20, maxLevel = 30, steps = {{
+	{{ title = "Axe turnin", goals = {{ {{ t = "turnin", quest = 5002, title = "Hunter Choice" }} }} }},
+}} }})
+Polestar.Engine.SetGuide("test/a")
+stub.advance(0.6)
+local list = Polestar.Gear.RouteUpgrades()
+local menu = Polestar.UI.Upgrades.MenuItem()
+Polestar.UI.ShowUpgrades()
+local shown = PolestarUpgrades and PolestarUpgrades:IsShown() or false
+local row1Name = PolestarUpgrades.rows[1] and PolestarUpgrades.rows[1].Name:GetText() or false
+local row1Where = PolestarUpgrades.rows[1] and PolestarUpgrades.rows[1].Where:GetText() or false
+local row2Where = PolestarUpgrades.rows[2] and PolestarUpgrades.rows[2].Where:GetText() or false
+local hint = PolestarUpgrades.Hint:GetText()
+g.equip(1, "item:9101")
+Polestar.Gear.Invalidate("equipment")
+local after = Polestar.Gear.RouteUpgrades()
+emit({{
+	count = #list,
+	first = list[1] and {{ item = list[1].item, slot = list[1].slotName, step = list[1].stepNumber, guide = list[1].guideId }} or false,
+	second = list[2] and {{ item = list[2].item, slot = list[2].slotName, step = list[2].stepNumber, guide = list[2].guideId }} or false,
+	menu = menu and menu.text or false,
+	shown = shown,
+	row1Name = row1Name,
+	row1Where = row1Where,
+	row2Where = row2Where,
+	hint = hint,
+	afterCount = #after,
+	afterItem = after[1] and after[1].item or false,
+}})"#
+	);
+	let out =
+		emitted(&RunAddon { stubs: vec!["stub_world.lua", "stub_gear.lua"], before: before.to_string(), addons: vec![Addon::name("Polestar")], login: true, script, ..Default::default() }).remove(0);
+	assert_eq!(out["count"], 2, "both upcoming quest reward upgrades are listed: {out}");
+	assert_eq!(out["first"], json!({ "item": 9101, "slot": "Head", "step": 2, "guide": "test/a" }), "{out}");
+	assert_eq!(out["second"], json!({ "item": 9110, "slot": "Main hand", "step": 1, "guide": "test/b" }), "{out}");
+	assert_eq!(out["menu"], "Upgrades within reach (2)", "{out}");
+	assert_eq!(out["shown"], true, "{out}");
+	assert_eq!(out["row1Name"], "Militia Helm", "{out}");
+	assert_eq!(out["row1Where"], "Head  \u{b7}  Step 2  \u{b7}  Alliance Choice", "{out}");
+	assert_eq!(out["row2Where"], "Main hand  \u{b7}  Barrens \u{b7} step 1  \u{b7}  Hunter Choice", "{out}");
+	assert!(!out["hint"].as_str().unwrap_or("").starts_with("Open a guide"), "a guide is open: the hint says what the list holds: {out}");
+	assert_eq!(out["afterCount"], 1, "equipping the helm removes it from upgrades within reach: {out}");
+	assert_eq!(out["afterItem"], 9110, "{out}");
 }

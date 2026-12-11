@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Fishing
 	-- {skill:356} Fishing
 	["Learn {skill:356}"] = "學習{skill:356}",
-	["No character level needed."] = "",
+	["No character level needed."] = "無需角色等級。",
 
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
@@ -84,7 +84,7 @@ return {
 	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
 
 	-- Step 15: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "達到35級",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quest needs level 35."] = "",
 

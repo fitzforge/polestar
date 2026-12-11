@@ -118,8 +118,7 @@ return {
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "Gelkis: {quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
-	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Aus den Questdaten: {npc:5397} gibt dir ihren Stab und {item:6071}. Füge sie zu {item:256061} zusammen, bring ihn zum Ritualplatz am Teich gleich östlich des Dorfes und brich den Fluch auf {item:255945}. Dann wieder nach Osten zu {npc:253177}."
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
+	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Aus den Questdaten: {npc:5397} gibt dir ihren Stab und ein {item:6071}. Setze sie zu {item:258661} zusammen, nimm es zur Ritualstätte am Teich direkt östlich des Dorfes und löse den Fluch auf dem {item:255945}. Dann wieder nach Osten zu {npc:253177}.",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "Brich den Fluch auf {item:255945} am Teich",
 
@@ -133,7 +132,7 @@ return {
 	["Gelkis: the heart of the valley"] = "Gelkis: das Herz des Tals",
 	-- {npc:253446} Haggard Bones
 	-- plural, as words: Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["The {npc:253446} are failed summons stuck in the ground. Corpsefeeders and Magram Necrokhans, level 45 elites, patrol the valley and attack friends of the Gelkis."] = "",
+	["The {npc:253446} are failed summons stuck in the ground. Corpsefeeders and Magram Necrokhans, level 45 elites, patrol the valley and attack friends of the Gelkis."] = "Die {npc:253446} sind gescheiterte Beschwörungen, die im Boden stecken. Leichnamfresser und Magram-Nekrokhane, Eliten der Stufe 45, patrouillieren das Tal und greifen Freunde der Gelkis an.",
 	-- {npc:253446} Haggard Bones
 	["Lay {npc:253446} to rest"] = "Bring {npc:253446} zur Ruhe",
 	-- plural, as words: Gelkis Captives = {npc:253431} Gelkis Captive
@@ -247,9 +246,9 @@ return {
 	["Magram: {quest:92873}"] = "Magram: {quest:92873}",
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
-	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "",
+	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "Aus den Questdaten: Das {item:254870} von {npc:253136} erweckt die beiden Skelette, die er auf dem Hügel direkt östlich seines Standorts angelegt hat, und die entstehenden untoten Verheerer geben die gut verfluchten Knochen.",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
-	["Well Cursed Bones: Nascent Undead Ravagers"] = "Gut verfluchte Knochen: Nascent Undead Ravagers",
+	["Well Cursed Bones: Nascent Undead Ravagers"] = "Gut verfluchte Knochen: Entstehende untote Verheerer",
 
 	-- Step 34: Magram: Orgrul's next tasks
 	-- {npc:253136} Orgrul
@@ -261,7 +260,7 @@ return {
 	["Magram: the heart of the valley"] = "Magram: das Herz des Tals",
 	-- {npc:253446} Haggard Bones
 	-- plural, as words: Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["The {npc:253446} are failed summons stuck in the ground, and some fight back once raised. Corpsefeeders (level 45 elites) attack anyone, while the elite Magram Necrokhans leave friends of the Magram alone."] = "",
+	["The {npc:253446} are failed summons stuck in the ground, and some fight back once raised. Corpsefeeders (level 45 elites) attack anyone, while the elite Magram Necrokhans leave friends of the Magram alone."] = "Die {npc:253446} sind gescheiterte Beschwörungen, die im Boden stecken, und manche kämpfen nach dem Erwecken. Leichnamfresser (Eliten der Stufe 45) greifen an, während die Elite-Magram-Nekrokhane Freunde der Magram in Ruhe lassen.",
 	-- {npc:253446} Haggard Bones
 	["Raise or slay {npc:253446}"] = "Erwecke oder töte {npc:253446}",
 

@@ -19,7 +19,10 @@
 // sessions, u32 passes), trips.json (walks between stops), gaps.json (grid holes), stats.json, graph.json (the graph's
 // box, to check the gate builds the same one). People are split by a hash of their contributor id: 1 in 5 held out
 // (`test`), never counted in the training counts. PRIVATE outputs.
+// An area (areas.js: a building's box) is matched the same way on its box's graph, from its maps'
+// <priv>/<uiMap>.jsonl, each piece cut to the runs inside the box; it writes <priv>/<area id>/.
 //
+//   matchArea({ map, area, grid, frames, spawnz, priv, log }) -> stats (area: { id, c, box } or null for the map)
 //   segmentsOf(session, map, frames, npcZ, cut, { stops }) -> pieces of continuous on-foot movement: [{ t, wx, wy, flags,
 //     z (an anchor's NPC height), kind, npc, stop }]; stops: extra event kinds that end a walk (world trips: objective
 //     ticks, gathering) besides NPC windows and flights
@@ -312,20 +315,41 @@ function tripOf(g, seg, pc, full, at, lastStop, i) {
 	};
 }
 
-function matchArea({ map, grid, frames, spawnz, priv, log = () => {} }) {
+// An area's pieces of movement: the runs of each piece inside the area's graph (a walk in and out of a building's box is
+// two pieces, its steps outside dropped).
+function cropTo(segs, g) {
+	const out = [];
+	for (const seg of segs) {
+		let run = [];
+		for (const smp of seg) {
+			if (g.colIndex(smp.wx, smp.wy) >= 0) run.push(smp);
+			else if (run.length) {
+				out.push(run);
+				run = [];
+			}
+		}
+		if (run.length) out.push(run);
+	}
+	return out.filter((r) => r.length > 1);
+}
+
+function matchArea({ map, area = null, grid, frames, spawnz, priv, log = () => {} }) {
 	const t0 = Date.now();
 	const city = CITIES[map];
-	const out = path.join(priv, String(map));
+	const out = path.join(priv, String(area ? area.id : map));
 	fs.mkdirSync(out, { recursive: true });
-	const g = AreaGraph.forMap(map, { grid, frames });
+	const g = area ? new AreaGraph({ c: area.c, ...area.box }, { grid }) : AreaGraph.forMap(map, { grid, frames });
 	const npcZ = spawnHeight(spawnz, g.c);
-	log(`${city ? city.name : map}: graph ${g.n} nodes, ${g.m} edges`);
-	const sessions = fs.readFileSync(path.join(priv, `${map}.jsonl`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+	log(`${area ? area.id : city ? city.name : map}: graph ${g.n} nodes, ${g.m} edges`);
+	const sessions = (area ? area.maps : [map]).flatMap((m) => fs.readFileSync(path.join(priv, `${m}.jsonl`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
 	sessions.sort((a, b) => (a.who < b.who ? -1 : a.who > b.who ? 1 : a.sid < b.sid ? -1 : 1));
 	const whoIdx = new Map();
 	for (const s of sessions) if (!whoIdx.has(s.who)) whoIdx.set(s.who, whoIdx.size);
 	const cut = blankCut();
-	const segsOf = sessions.map((s) => segmentsOf(s, map, frames, npcZ, cut));
+	const segsOf = sessions.map((s) => {
+		const segs = segmentsOf(s, map, frames, npcZ, cut);
+		return area ? cropTo(segs, g) : segs;
+	});
 
 	function run(pass, prior) {
 		const m = makeMatcher(g, { prior });
@@ -400,7 +424,7 @@ function matchArea({ map, grid, frames, spawnz, priv, log = () => {} }) {
 	fs.writeFileSync(path.join(out, 'density.bin'), buf);
 	fs.writeFileSync(path.join(out, 'trips.json'), JSON.stringify(trips));
 	fs.writeFileSync(path.join(out, 'gaps.json'), JSON.stringify(gaps));
-	fs.writeFileSync(path.join(out, 'graph.json'), JSON.stringify({ map, c: g.c, n: g.n, W: g.W, H: g.H, gi0: g.gi0, gj0: g.gj0, grid: path.resolve(grid) }));
+	fs.writeFileSync(path.join(out, 'graph.json'), JSON.stringify({ map, id: area ? area.id : null, box: area ? area.box : null, c: g.c, n: g.n, W: g.W, H: g.H, gi0: g.gi0, gj0: g.gj0, grid: path.resolve(grid) }));
 	const stats = {
 		map, sessions: sessions.length, people: whoIdx.size, ...st, ...cut, breaks: { ...cut.breaks, nomatch: st.breaks.nomatch, anchor: st.breaks.anchor }, pass1,
 		hoursMoving: Math.round(cut.seconds / 3600), trips: trips.length, testTrips: trips.filter((x) => x.test).length, gaps: gaps.length, nodes: g.n,

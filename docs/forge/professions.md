@@ -7,8 +7,13 @@ Polestar's profession guides (`guides/forever/professions/`) are generated, neve
 | Alchemy, Blacksmithing, Enchanting, Engineering, Leatherworking, Tailoring | `node tools/polestar.js profession draft <Profession> --out` | its route file, `tools/lib/professions/routes/<profession>.json`, through `route.js` (see "Route files") |
 | Mining, Herbalism, Skinning, Fishing, Lockpicking | `node tools/polestar.js profession gathering build` | their gathering route files, `tools/lib/professions/routes/<profession>.json`, through `gathering/steps.js` (see "Gathering route files"), with the areas (Fishing: the rounds) of `tools/lib/professions/gathering/` |
 | Cooking, First Aid | `node tools/polestar.js profession gathering build` | their route files through `route.js`, like the crafting professions |
-| Herbalism + Alchemy, Mining + Blacksmithing, Mining + Engineering, Skinning + Leatherworking, Fishing + Cooking, Tailoring + Enchanting | `node tools/polestar.js profession gathering build` | `tools/lib/professions/pairs.js` over the two above (Fishing + Cooking: `pair-fishing.js` over `gathering/fish-rounds.js`) |
+| Herbalism + Alchemy, Mining + Blacksmithing, Mining + Engineering, Skinning + Leatherworking, Skinning + Cooking, Fishing + Cooking, Tailoring + Enchanting | `node tools/polestar.js profession gathering build` | `tools/lib/professions/pairs.js` over the two above (Fishing + Cooking: `pair-fishing.js` over `gathering/fish-rounds.js`) |
 | Herbalism + Mining | `node tools/polestar.js profession gathering build` | `tools/lib/professions/gathering/pair-gathering.js`: bands of both skills, the areas over both kinds' nodes (`areas.js`), ranked by the time both skills take to their targets; one skill goal per profession sharing a step's areas (`tests/profession-herbalism-mining.test.js`) |
+
+`profession gathering build --only fishing,skinning` (or `check --only ...`) builds just the guides named,
+by file name without `.guide`, each exactly as the whole build writes it, and leaves the others alone:
+the quick loop while changing one profession's route or areas (`tests/profession-only.test.js`). Run the
+whole build before committing a change to a shared generator file, which can move every guide.
 
 Every rule below is held by a test (`tests/profession-route.test.js`, `tests/profession-audit.test.js`,
 `tests/profession-pairs.test.js`, `tests/profession-gathering.test.js`, `tests/profession-getit.test.js`)
@@ -35,7 +40,7 @@ one, so no step could lead a player to it), a rank book or quest the data does n
 | `tools` | `{ item, at: "learn", vendors: { Alliance, Horde } }`: a tool bought on the first trainer visit; the vendors are the ones by each trainer (checked; the step itself takes the nearest seller). `{ item, at: "craft" }`: a tool the profession makes itself (Arclight Spanner, the runed rods); a band or make crafts it before the first recipe that needs it, or the build stops |
 | `recipes` | recipe item -> `{ Alliance: [vendors], Horde: [vendors], note? }`: patterns, formulas, schematics, cookbook recipes and manuals vendors sell (checked: each sells it and serves the side; both sides need one) |
 | `sections` | One per rank: `{ rank, from, to, level, cost?, teachers: { Alliance, Horde }, route }`. `teachers` are the trainers who teach that rank's recipes: the trainer a player starts with teaches only the first ones (Blacksmithing: up to 50), and a recipe may be taught by fewer trainers than its rank (Mithril Coif: Brikk Keencraft only). A rank from a book: `by: { book, vendors: { Alliance, Horde } }` (`level` is the route's: the data's is Classic's); from a quest: `by: { quest: { Alliance, Horde } }` (`level` is the quest's). A rank only a trainer inside a dungeon teaches: `dungeon: true` (or the dungeon's name), with `outside: { Alliance, Horde }` when someone outside trains it too; `dungeonTip` is the trainer step's heads-up (Annora appears once her room is cleared) |
-| band | `{ from, to, recipe, count, mats, keep?, note?, quests?, alternative? }`: craft `count` of `recipe` from `from` to `to`; `mats` is item -> count (checked); `keep` and `note` are its one-line tip; `quests` hand over its plans (their items join the get); `alternative` is another recipe for the same points, kept for reference |
+| band | `{ from, to, recipe, count, mats, keep?, note?, quests?, alternative? }`: craft `count` of `recipe` from `from` to `to`; `mats` is item -> count (checked); `keep` and `note` are its one-line tip (a kept band is done on its count, and when the route also gets its product, Light Leather, on its `to` skill too, #5401); `quests` hand over its plans (their items join the get); `alternative` is another recipe for the same points, kept for reference |
 | make | `{ make, count, mats, for }`: parts crafted for a later band (no skill points) |
 | fork | `{ fork, ways: [{ name, plans?, why?, route }] }`: from here the route goes one of several ways; a way with `plans` (world drops) is taken when the player buys them at the Auction House, the last way is the one that always works |
 | `materials` | item -> its ways in order: `gather` (the gathering guides' areas; a bar: its ore's; areas of one faction only gather for that faction, the other buys), `drop` (farm spots), `disenchant`, `vendor`, `auction`. A material listed here is got; when an earlier band crafted some (Light Leather 1-30), what the bags hold comes off the next gets |
@@ -43,6 +48,8 @@ one, so no step could lead a player to it), a rank book or quest the data does n
 | `npcMaps` | NPC -> map: a pinned seller who stands where two zone maps overlap (Werg Thickblade at the Tirisfal Glades border) is pinned on the map of the zone it is in (checked: a spawn of it is on that map) |
 | `taught` | Recipes the data marks as from an item that trainers teach (Enchant Boots - Minor Stamina): learned from the section's teachers |
 | disenchant band | `{ disenchant: true, from, to, skip? }` (Enchanting): disenchanting the green items in the bags first, since each gives a point below 20 and fewer up to 60; the crafts after it carry on from wherever it leaves the skill. `skip` words the way out for a player with no greens |
+| `ways` | The route's choice of ways, asked before its first section (Cooking: "Cook what you kill while leveling" or "Fish / Auction House"): `{ title, note?, options: [{ way, label, gives, item?, intro? }] }`, a `way` goal per option (its label, its icon item, `gives` the line under it, at most 40 characters, no colon or parenthesis) and the note once. Every section's route is then a fork whose ways name an option each (`way`): its steps carry `when way <key>` (docs/GUIDE_FORMAT.md, "Ways"); ranks and their books and quests come before the fork, every way's. `intro` heads a paired guide down that way (pairs.js `way`) |
+| band `only` | A band for some characters only: a starting area's races (`"Undead"`, `"Human,Dwarf,Gnome,Orc,Troll,Tauren,Skyborne"`) or a faction (`"Horde"`); its gets, recipe buys, station and craft carry the `only` (a seller of the other faction is left out), and bands of other characters stand beside it in the same sections. A recipe item needs vendors only for the sides whose bands craft it. Vendor goods of every character's bands are bought with each set's where the sets cover every race |
 
 The steps, one action each, each answering on its own what to do, where (a place the arrow and the map
 pin lead to, or any station with the nearest pinned), how many, and what finishes it:
@@ -51,7 +58,10 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
 - **Get N <material>**: one material, its ways as the window's choice rows; sized to the crafts up to the
   next trainer visit (bands of one material that only a recipe visit separates share it). A fork way's
   steps and every band have their own section, so a get's count is what the bags must hold.
-- **Buy N <vendor good>**: a section's vendor goods at one stop.
+- **Buy N <vendor good>**: a section list's vendor goods at one stop, before its first craft; then in each later
+  group's section the goods of that group's crafts again, `when !has <item> xN` (that group's need): a player
+  who bought up front still holds them and passes it, one who joined past the first section (the engine passes a
+  section once the skill is past its end) is told to buy them there.
 - **Train <Rank> <Profession>** after the first gets of its section (one trip trains it and learns the
   first recipe), with the rank's level gate as a goal of the step (`level N`: the data's Journeyman 10, Expert 20,
   Artisan 35, or the route's where higher), so the step holds and says so until then; **Learn <recipe>** (`learn
@@ -59,7 +69,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   On that visit the player also learns every recipe a later band of the rank uses that the skill already
   allows (outside forks), so no recipe takes a second trip that the first could have taught.
 - A rank from a book: the section's recipes the trainers already teach at its start first (**Learn** on the
-  trainer visit before the trip), **Buy <book> · <vendor>**, then **Read <book>** (`train <Profession> <Rank>`)
+  trainer visit before the trip), **Buy <book> · <vendor>**, then **Read <book>** (`train <Profession> <Rank>`;
+  it carries `label read-<rank>-<profession>`, and each Buy step `when !done` of it, so a character who knows the
+  rank already is not sent to buy the book, #4969)
   and, on the same visit, the section's patterns the book's sellers also sell; from a
   quest: **Get N <item>** for each item the quest asks, the feeder each side's trainer hands out (**Accept** and
   **Hand in** it: the data shows the quest only after it), then **Accept**, **Complete** (an event or kill
@@ -71,8 +83,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   **Use <Pattern: X>** (`use <item>`, the guide window's item button; the step holds `when !knows <spell>`, so
   it passes once the recipe is known). Every recipe from an item (plans, patterns, formulas, manuals) is used
   this way. A recipe first learned in an earlier section is learned or used again in each later section that
-  crafts it, for a player who starts there; that step too holds `when !knows <spell>`, so a player who knows the
-  recipe never sees it.
+  crafts it, for a player who starts there; that step too holds `when !knows <spell>`, so a player who knows
+  the recipe never sees it. A recipe vendors sell whose Use (a repeat, or the first after a book seller's
+  visit) is in a later section than its last Buy is bought again first, in that section, held the same way.
 - **Go to an anvil** (`goto … nearest` over the stations of the recipe's spell focus, `stations.json`, in
   towns with a trainer or tool seller), before a craft that needs one unless the step before was a craft
   there; the engine finishes it on arrival at any of them. A cooking fire's step is also finished by placing a
@@ -136,7 +149,7 @@ the build (`note: … has no safe area`) when none is safe. Fishing keeps its ro
 | `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Gather / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing: **Fish … until N** on the rounds of the named waters (`fish-rounds.js`), with the band's `level` (never under the zone's own) and `how` as a note line |
 | `{ lure: <item> }` | **Buy N <lures>**: enough for the next fishing step's catches below its waters' no-getaway skill |
 | `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure: no step, a `use <lure> optional lure` row on the section's fishing steps), **Reach level N** |
-| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`) |
+| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`); the Buy step holds `when !done` of the Read step's label, so a character who knows the rank passes it (#4969) |
 | `{ pagle: true, where }` | Artisan Fishing: the fishing trainer's quest, Nat Pagle's, a step per fish, the hand-in and the rank |
 | `{ spell, name, minLevel }` | **Learn <class spell>** at the class trainer, skipped once known (Pick Lock) |
 | `{ pick: N, at: [{ object, map, boxes, place, only?, tip? }] }` | **Pick the <boxes> until N · <place>** at the boxes' spawns on that map; one step per side where the sides' boxes differ |
@@ -170,7 +183,7 @@ below).
 | `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Pick / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing (`gather: N, waters: { minFull, maxFull, maxLevel }, how?`): **Fish lakes and coasts until N** on every water of each side (`fish-waters.js`) whose no-getaway skill lies in `minFull`-`maxFull` and that is safe by `maxLevel`; each water's `skill` is that skill less the lure the section put on the pole, and the build fails on a water that would open only at N or later, or a side with none |
 | `{ lure: <item> }` | **Buy N <lures>**: one for every ten minutes of the section's fishing step (its catches); the build fails on a lure the skill cannot use yet |
 | `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure: no step of its own; its bonus counts in the section's waters' `skill`, and each fishing step after it carries `use <lure> optional lure`, a row the window shows only at the step's waters while the pole wears none, so a ten-minute lure is never put on before the trip), **Reach level N** |
-| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`) |
+| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`); the Buy step holds `when !done` of the Read step's label, so a character who knows the rank passes it (#4969) |
 | `{ pagle: true }` | Artisan Fishing (`fishing.js` artisanSteps): the fishing trainer's quest while the data makes it Nat Pagle's prerequisite, his quest, **Fish a <fish> · <zone>** at the waters of each fish's fishing location (where the water loses fish at 225, **Buy 2 Bright Baubles** before it and a Bright Bauble lure row on it), the hand-in and the rank |
 | `{ spell, name, minLevel }` | **Learn <class spell>** at the class trainer, skipped once known (Pick Lock) |
 | `{ pick: N, at: [{ object, map, boxes, place, only?, tip? }] }` | **Pick the <boxes> until N · <place>** at the boxes' spawns on that map; one step per side where the sides' boxes differ |
@@ -278,6 +291,13 @@ professions' ranks trained on one visit when both are due.
   Enchanting 225-300 (a way may stop short of 300). Each Enchanting get of a dust or essence says how much the
   bracket's own Tailoring greens give when disenchanted (`data/disenchant.json`: the client's disenchant bands
   with the server's loot; `tailoring-item-levels.json`: the client's item levels); the rest is looted or bought.
+- **Skinning + Cooking** is the Cooking guide's meat way (its route's `ways`, pairs.js `way`: each fork gives that way's
+  bands, no choice asked) blended with the Skinning track. The beasts' meat is what the track gives besides their skins:
+  per area, each beast's drop chance of each of the route's `drop` materials (items.json), added to the area's yield
+  and the band's rate (pairs.js `addDrops`), so a stretch's meat is gathered in the Skinning areas whose beasts drop
+  it, raising Skinning on the way ("Skin beasts for 55 Chunks of Boar Meat"). A meat no Skinning area gives to every
+  side the stretch is for (Westfall's coyotes) keeps the Cooking guide's get (its farm and the Auction House). Each
+  band group's `only` is a variant, as Fishing + Cooking's starting areas are.
 - **Fishing + Cooking** (`pair-fishing.js`) is blended the same way. Its track is the Fishing bands
   (`gathering/fish-rounds.js`): per band and faction, the planned water (the band's zone's water that gives
   most of its fish) and every water of the side that gives the fish the band cooks, safe by the band's level and

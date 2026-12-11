@@ -84,6 +84,18 @@ HOOKS.trackerPlace, LAYOUT_HOOKS.trackerPlace = true, true
 -- "nextrun", ...).
 HOOKS.guideKindRow, HOOKS.guideMeter = true, true
 LAYOUT_HOOKS.guideKindRow, LAYOUT_HOOKS.guideMeter = true, true
+-- Two parts write or lay themselves out between two layouts of the window too, where no guideLayout follows: the
+-- Journey (UI/JourneyPanel.lua: a leg done, a new route of the same shape) and While you're here
+-- (UI/GuideFrameHere.lua: a distance changed). guideJourney(journey) runs after the Journey wrote its rows (not
+-- on its once-a-second countdown),
+-- guideHere(here, width) after While you're here laid its rows out. A skin or a layout may set them; the Journey's
+-- frame is in Theme.GuideParts() (capability "guideParts.journey").
+HOOKS.guideJourney, HOOKS.guideHere = true, true
+LAYOUT_HOOKS.guideJourney, LAYOUT_HOOKS.guideHere = true, true
+-- The heads-up card (UI/ClassToast.lua) lays its pieces out each time it is placed on the window's edge, filled or
+-- repainted: cardLayout(frame, kind, width) runs after, kind "headsup". The `card` hook is the card's look and a
+-- skin's alone; this one is its structure, so a layout may set it too.
+HOOKS.cardLayout, LAYOUT_HOOKS.cardLayout = true, true
 
 local CAPABILITIES = {}
 for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontSizes", "textShadow", "icons", "media.band",
@@ -92,7 +104,7 @@ for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontS
 	"variants", "resolve", "shadow", "artTint", "media.dart", "tokens.accent2", "tokens.glow", "tokens.pins",
 	"kit.glow", "kit.gameArt", "kit.crossfade", "kit.tintArt", "kit.gradient.horizontal", "kit.color",
 	"media.pins", "arrow.parts", "pin.parts", "skins.installed", "theme.functions", "layouts", "layouts.preset", "guideReach",
-	"guideParts.kind" }) do CAPABILITIES[c] = true end
+	"guideParts.kind", "guideParts.journey" }) do CAPABILITIES[c] = true end
 for kind in pairs(PAINT_KINDS) do CAPABILITIES["surfaces." .. kind] = true end
 for name in pairs(HOOKS) do CAPABILITIES["surfaces." .. name] = true end
 
@@ -238,17 +250,41 @@ local layoutId, layoutHooks
 -- settings show it. A setting the player set keeps its value.
 local liveDefaults
 local function applyDefaults(defs)
-	if not ns.SetLayoutDefaults then return end
+	if not ns.SetLayoutDefaults then return nil end
 	local paths, old = {}, {}
 	for p in pairs(liveDefaults or {}) do paths[p] = true end
 	for p in pairs(defs or {}) do paths[p] = true end
 	for p in pairs(paths) do old[p] = ns.Get(p) end
 	ns.SetLayoutDefaults(defs)
 	liveDefaults = defs
+	local changed
 	for p in pairs(paths) do
-		local v = ns.Get(p)
-		if v ~= old[p] and ns.Fire then ns.Fire("SETTING_CHANGED", p, v) end
+		if ns.Get(p) ~= old[p] then
+			changed = changed or {}
+			changed[#changed + 1] = p
+		end
 	end
+	return changed
+end
+
+-- Announce every changed default key on SETTING_CHANGED (the layout defaults
+-- contract) inside Theme's batch so Theme.Refresh, GuideFrame and Widgets
+-- coalesce into a single pass at the end instead of repainting once per key.
+-- -> true when Theme.Refresh already ran at batch end.
+local function fireDefaults(changed)
+	if not (changed and #changed > 0 and ns.Fire) then return false end
+	if #changed == 1 then
+		local p = changed[1]
+		ns.Fire("SETTING_CHANGED", p, ns.Get(p))
+		return Theme.IsLook ~= nil and Theme.IsLook(p) and not (ns.SettingLive and ns.SettingLive())
+	end
+	local _, _, refreshed = I.batch(function()
+		for i = 1, #changed do
+			local p = changed[i]
+			ns.Fire("SETTING_CHANGED", p, ns.Get(p))
+		end
+	end)
+	return refreshed == true
 end
 
 -- A layout's hook or its onApply or onLeave failed: noted, and the layout is
@@ -261,7 +297,7 @@ local function failLayout(id, err)
 	if ns.NoteError then ns.NoteError(format("layout %s (%s): %s", tostring(id), l and tostring(l.addon) or "?", tostring(err))) end
 	if layoutId == id then
 		layoutId, layoutHooks = nil, nil
-		applyDefaults(nil)
+		fireDefaults(applyDefaults(nil))
 		if ns.After then ns.After(0, function() Theme.Refresh() end) end
 	end
 end
@@ -371,7 +407,8 @@ end
 -- capability "guideParts"): window, strip (tabs), nav (the step bar), body,
 -- card (the step), last (the steps before, over the header: Rows), person (its header), goals (the scroll of goal rows), rows
 -- (the goal rows, pooled), tip, after ("Then:"), along, upnext, empty, banner,
--- foot (the progress), here (While you're here). Frames to place things by
+-- foot (the progress), here (While you're here), journey (the Journey, once
+-- it is built: Head, Dest, More, Rows). Frames to place things by
 -- and to restyle; nil before the window is built. One table, made once. The
 -- live window's: the guide hooks run for every guide window (the settings
 -- preview's copy too, and a preset card's drawn with the layout it picks),
@@ -590,10 +627,10 @@ local function switchLayout()
 	local want = get("ui.layout")
 	local l = type(want) == "string" and not LAYOUT_FAILED[want] and LAYOUTS[want] or nil
 	local id = l and want or nil
-	if id == layoutId then return false end
+	if id == layoutId then return false, false end
 	local was = layoutId and LAYOUTS[layoutId]
 	layoutId, layoutHooks = id, l and l.hooks or nil
-	applyDefaults(l and l.defaults or nil)
+	local changed = applyDefaults(l and l.defaults or nil)
 	-- The layout leaving: onLeave(id, parts, live) once per guide window it
 	-- dressed, the live window's parts first, then each copy's that draws
 	-- with the layout in use (UI.GuideFrame.copies); once with no parts
@@ -620,18 +657,23 @@ local function switchLayout()
 		local ok, err = pcall(l.onApply, l.id)
 		if not ok then failLayout(l.id, err) end
 	end
-	return true
+	local refreshed = fireDefaults(changed)
+	return true, refreshed
 end
 -- The checks call it when the saved layout registers (its addon loaded late).
 I.layoutRegistered = function(id)
-	if get("ui.layout") == id and not (ns.IsLoggedIn and not ns.IsLoggedIn()) and switchLayout() then Theme.Refresh() end
+	if get("ui.layout") == id and not (ns.IsLoggedIn and not ns.IsLoggedIn()) then
+		local changed, refreshed = switchLayout()
+		if changed and not refreshed then Theme.Refresh() end
+	end
 end
 
 -- The saved layout: its addon loaded when it is not yet, and put in use.
 local function wantLayout()
 	local id = get("ui.layout")
 	if type(id) == "string" and not LAYOUTS[id] then Theme.LoadLayoutAddon(id) end
-	if switchLayout() then Theme.Refresh() end
+	local changed, refreshed = switchLayout()
+	if changed and not refreshed then Theme.Refresh() end
 end
 if ns.OnLogin then ns.OnLogin(wantLayout) end
 if ns.On then

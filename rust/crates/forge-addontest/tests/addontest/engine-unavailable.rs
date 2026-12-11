@@ -1108,6 +1108,123 @@ Polestar.RegisterGuide({ id = "test/xr", pack = "test", title = "Darkshore", fac
 	assert_eq!(out["lakeAt16"], json!(["active:nil:nil", "active:nil:nil", "active:nil:nil", "active:nil:nil"]), "{out}");
 }
 
+// #5352 (Gnome Priest 52, 0.4.4.2): Felwood's Jadefire Glen step opens the Package of Empty Ooze Containers (11912)
+// on a row of its own, before A Little Slime Goes a Long Way's (4512) jar rows; the quest is taken in Searing Gorge,
+// so the step has no accept for it. A player who never took it was told to use a package they never had. The
+// untied use waits with the first later goal of its step whose quest hands the item over.
+#[test]
+fn an_item_a_quest_hands_over_waits_with_its_later_goal_when_the_quest_was_taken_elsewhere_5352() {
+	let guide = r#"
+Polestar.RegisterGuide({ id = "test/xr", pack = "test", title = "Felwood", faction = "Alliance", minLevel = 50, maxLevel = 54, steps = {
+	{ title = "Jadefire Glen", goals = {
+		{ t = "use", item = 11912, itemName = "Package of Empty Ooze Containers", map = 1413, x = 40, y = 72 },
+		{ t = "use", item = 11914, itemName = "Empty Cursed Ooze Jar", quest = 4512, oi = 1, map = 1413, x = 40, y = 72 },
+		{ t = "collect", item = 11947, itemName = "Filled Cursed Ooze Jar", count = 6, quest = 4512, oi = 1 },
+	} },
+	{ title = "Trainer", goals = { { t = "train", npc = 3353, npcName = "Trainer", map = 1413, x = 52, y = 31 } } },
+} })
+"#;
+	let script = r#"
+			AddRecords("quests", {
+				[4512] = { "A Little Slime Goes a Long Way", 52, 48, nil, nil, nil, { 9616 }, { 9616 }, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, { 11912, 11914, 11948 } },
+			})
+			Polestar.QuestDB.SetMeta({})
+			stub.fire("QUEST_LOG_UPDATE"); flush()
+			local r = { live = E.GetLiveStep(), glen = brief(1) }
+			stub.world.onQuest(4512, { 6, 6 }); stub.fire("QUEST_LOG_UPDATE"); flush()
+			r.liveOn, r.glenOn = E.GetLiveStep(), brief(1)
+			emit(r)
+		"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::name("Polestar")],
+		script: format!("{}\n{TEST_PACK}\n{TEST_SOURCE}\n{guide}\n{HELPERS}{script}", forge_addontest::questdb::ADD_RECORDS_LUA),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["live"], 2, "nothing in the glen without the quest: {out}");
+	assert_eq!(out["glen"][0], "na:nil:nil", "the package waits with A Little Slime Goes a Long Way: {out}");
+	assert_eq!(out["liveOn"], 1, "on the quest: the glen: {out}");
+	assert_eq!(out["glenOn"][0], "active:nil:nil", "{out}");
+}
+
+// #5328 (Gnome Warlock 53, 0.4.4.2): the Alliance Winterspring guide's Gaeriyan step reads "use Videre Elixir", then
+// Meet at the Grave's (3912) hand-in. The elixir comes with Meet at the Grave, taken in an earlier step; with that
+// accept out of reach the hand-in was passed, but the use stayed and sent the player to Gadgetzan's graveyard with no
+// elixir. The use goes with the hand-in.
+#[test]
+fn an_item_a_quest_hands_over_is_passed_with_its_hand_in_when_the_accept_is_out_of_reach_5328() {
+	let guide = r#"
+Polestar.RegisterGuide({ id = "test/xr", pack = "test", title = "Winterspring", faction = "Alliance", minLevel = 10, maxLevel = 20, steps = {
+	{ title = "Greta", goals = {
+		{ t = "accept", quest = 3912, title = "Meet at the Grave", npc = 9298, npcName = "Donova Snowden", minLevel = 16, map = 1413, x = 56, y = 30 },
+	} },
+	{ title = "Gaeriyan", goals = {
+		{ t = "use", item = 11243, itemName = "Videre Elixir", map = 1413, x = 54, y = 28 },
+		{ t = "turnin", quest = 3912, title = "Meet at the Grave", npc = 9299, npcName = "Gaeriyan", map = 1413, x = 54, y = 23 },
+	} },
+	{ title = "Trainer", goals = { { t = "train", npc = 3353, npcName = "Trainer", map = 1413, x = 52, y = 31 } } },
+} })
+"#;
+	let script = r#"
+			AddRecords("quests", {
+				[3912] = { "Meet at the Grave", 16, 16, nil, nil, nil, { 9298 }, { 9299 }, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, { 11136, 11243 } },
+			})
+			Polestar.QuestDB.SetMeta({})
+			stub.fire("QUEST_LOG_UPDATE"); flush()
+			emit({ live = E.GetLiveStep(), grave = brief(2) })
+		"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::name("Polestar")],
+		script: format!("{}\n{TEST_PACK}\n{TEST_SOURCE}\n{guide}\n{HELPERS}{script}", forge_addontest::questdb::ADD_RECORDS_LUA),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["live"], 3, "no trip to the graveyard without Meet at the Grave: {out}");
+	assert_ne!(out["grave"][0], json!("active:nil:nil"), "no elixir to drink without Meet at the Grave: {out}");
+}
+
+// #5430 (Tauren Shaman 9, 0.4.4.2): Mulgore's Thunderhorn Water Well step collects the Tender Strider Meat with no
+// quest of its own; the next step gives it to Kyle for Kyle's Gone Missing! (99411), which uses the meat without
+// asking for it. With the meat already given and the quest ready to hand in, the well still asked for meat. An
+// untied collect is done once a quest of a later step that uses its item is ready to hand in or handed in.
+#[test]
+fn an_untied_collect_is_done_once_a_later_step_s_quest_that_uses_the_item_is_ready_5430() {
+	let guide = r#"
+Polestar.RegisterGuide({ id = "test/xr", pack = "test", title = "Mulgore", faction = "Horde", minLevel = 5, maxLevel = 12, steps = {
+	{ title = "Thunderhorn Water Well", goals = {
+		{ t = "collect", item = 287505, itemName = "Tender Strider Meat", count = 1, map = 1413, x = 53, y = 55 },
+	} },
+	{ title = "Bloodhoof Village", goals = {
+		{ t = "use", item = 287505, itemName = "Tender Strider Meat", quest = 99411, oi = 1, map = 1413, x = 47, y = 63 },
+		{ t = "turnin", quest = 99411, title = "Kyle's Gone Missing!", npc = 277182, npcName = "Ahab Wheathoof", map = 1413, x = 47, y = 62 },
+	} },
+	{ title = "Trainer", goals = { { t = "train", npc = 3353, npcName = "Trainer", map = 1413, x = 52, y = 31 } } },
+} })
+"#;
+	let script = r#"
+			AddRecords("quests", {
+				[99411] = { "Kyle's Gone Missing!", 7, 5, nil, nil, nil, { 277182 }, { 277182 }, nil, nil, nil, { 1, 277154, 1 }, nil, nil, nil, nil, nil, nil, 287505 },
+			})
+			Polestar.QuestDB.SetMeta({})
+			stub.world.onQuest(99411, { { required = 1, fulfilled = 1 } }); stub.fire("QUEST_LOG_UPDATE"); flush()
+			emit({ live = E.GetLiveStep(), well = brief(1) })
+		"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::name("Polestar")],
+		script: format!("{}\n{TEST_PACK}\n{TEST_SOURCE}\n{guide}\n{HELPERS}{script}", forge_addontest::questdb::ADD_RECORDS_LUA),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["well"][0], "done:nil:nil", "Kyle has his meat: {out}");
+	assert_eq!(out["live"], 2, "on to Ahab: {out}");
+}
+
 // Players' recordings: the game holds a breadcrumb's target back while the breadcrumb is in the log (The Forgotten
 // Pools 870 was refused to 12 people while The Barrens Oases 886 was in their log, and offered to 30 who never had
 // it). An accept whose breadcrumb (`crumbs`) is in the log, when the guide no longer hands that breadcrumb in (its

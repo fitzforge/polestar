@@ -236,9 +236,12 @@ end
 local function guideList()
 	local G = ns.Guides
 	local list = G and G.List and G.List() or {}
-	local source = G and G.SuggestSource and G.SuggestSource() or "guides"
-	if guideIndex and guideCount == #list and guideSource == source then return guideIndex end
-	guideCount, guideSource = #list, source
+	local selected = G and G.SuggestSelected and G.SuggestSelected() or { "guides" }
+	local sourceKey = table.concat(selected, "\0")
+	if guideIndex and guideCount == #list and guideSource == sourceKey then return guideIndex end
+	guideCount, guideSource = #list, sourceKey
+	local curatedPacks = { guides = true }
+	for i = 1, #selected do curatedPacks[selected[i]] = true end
 	guideIndex = {}
 	curated = {}
 	local player = ns.Compat.GetPlayerInfo()
@@ -246,7 +249,7 @@ local function guideList()
 		local id = h.id
 		local fits = G.GuideMatches(h, player) or G.OtherStart(h, player)
 		if fits and type(id) == "string" and sub(id, 1, 7) ~= "lookup/" and type(h.collects) == "table"
-			and (h.pack == source or h.pack == "guides") then
+			and curatedPacks[h.pack] then
 			for i = 1, #h.collects do curated[h.collects[i]] = true end
 		end
 		if fits and type(id) == "string" and sub(id, 1, 7) ~= "lookup/" and type(h.title) == "string" then
@@ -328,22 +331,10 @@ end
 -- English length). Match both languages at each tier: name prefixes, then (2+
 -- letters) word prefixes (" " .. q), anywhere, and (several words) lines
 -- holding every word. A line counts once, at its best tier. -> matches, more
-local function scanBlob(base, extra, kind, body, short, words, cap, top)
-	local seen, ids, n, reads = {}, {}, 0, 0
-	local blen = #body
-	local function hit(blob, e, key, t)
-		seen[key] = true
-		local id, _, st, len = match(blob, META, e + 1)
-		-- An id found by its English and its localised name counts once, at
-		-- the better tier (the tiers run best first).
-		if ids[id] then return end
-		ids[id] = true
-		n = n + 1
-		local standing = st ~= "" and 0 or curated[tonumber(id)] and 2 or 1
-		keep(top, cap, score(t, kind, tonumber(len) or 0, standing), key)
-	end
-	-- -> true when the budget ran out with candidates left
-	local function each(q, tier)
+local scanBlob
+do
+	local seen, ids = {}, {}
+	local function scanTier(base, extra, kind, q, tier, blen, words, cap, top, state)
 		for part = 1, extra and 2 or 1 do
 			local blob, offset = base, 0
 			if part == 2 then blob, offset = extra, #base end
@@ -358,10 +349,21 @@ local function scanBlob(base, extra, kind, body, short, words, cap, top)
 				else
 					local key = e + offset
 					if not seen[key] then
-						if reads >= BUDGET then return true end
-						reads = reads + 1
+						if state.reads >= BUDGET then return true end
+						state.reads = state.reads + 1
 						local t = matchTier(tier, at, e, blob, blen, words)
-						if t then hit(blob, e, key, t) end
+						if t then
+							seen[key] = true
+							local id, _, st, len = match(blob, META, e + 1)
+							-- An id found by its English and its localised name counts once, at
+							-- the better tier (the tiers run best first).
+							if not ids[id] then
+								ids[id] = true
+								state.n = state.n + 1
+								local standing = st ~= "" and 0 or curated[tonumber(id)] and 2 or 1
+								keep(top, cap, score(t, kind, tonumber(len) or 0, standing), key)
+							end
+						end
 					end
 					at = find(blob, q, e, true)
 				end
@@ -369,16 +371,24 @@ local function scanBlob(base, extra, kind, body, short, words, cap, top)
 		end
 		return false
 	end
-	if each("\2" .. body, PREFIX) then return n, true end
-	if short then return n, false end
-	if each(" " .. body, WORD) then return n, true end
-	if each(body, SUBSTRING) then return n, true end
-	if words then
-		local longest = words[1]
-		for i = 2, #words do if #words[i] > #longest then longest = words[i] end end
-		if each(longest, WORDS) then return n, true end
+	local state = { n = 0, reads = 0 }
+	function scanBlob(base, extra, kind, body, short, words, cap, top)
+		for k in pairs(seen) do seen[k] = nil end
+		for k in pairs(ids) do ids[k] = nil end
+		state.n, state.reads = 0, 0
+		local blen = #body
+		local capped = scanTier(base, extra, kind, "\2" .. body, PREFIX, blen, words, cap, top, state)
+		if not capped and not short then
+			capped = scanTier(base, extra, kind, " " .. body, WORD, blen, words, cap, top, state)
+			if not capped then capped = scanTier(base, extra, kind, body, SUBSTRING, blen, words, cap, top, state) end
+			if not capped and words then
+				local longest = words[1]
+				for i = 2, #words do if #words[i] > #longest then longest = words[i] end end
+				capped = scanTier(base, extra, kind, longest, WORDS, blen, words, cap, top, state)
+			end
+		end
+		return state.n, capped
 	end
-	return n, false
 end
 
 local function wants(kinds, kind)

@@ -20,7 +20,7 @@ return {
 
 	-- Step 2: Dalson's Tears
 	-- {area:199} Felstone Field · {npc:11077} Cauldron Lord Malvinious · {area:200} Dalson's Tears
-	["East along the road past {area:199}, {npc:11077} carries the key to the cauldron at {area:200}."] = "",
+	["East along the road past {area:199}, {npc:11077} carries the key to the cauldron at {area:200}."] = "沿路向东，经过 {area:199} 后可找到 {npc:11077}。他带着 {area:200} 的瘟疫之锅钥匙。",
 
 	-- Step 4: Andorhal watchtowers and silos
 	["Andorhal watchtowers and silos"] = "安多哈尔的哨塔和粮仓",
@@ -93,7 +93,7 @@ return {
 
 	-- Step 24: Pamela's Doll
 	-- {npc:10926} Pamela Redpath
-	["The doll's head and its two sides are in the houses around {npc:10926}."] = "",
+	["The doll's head and its two sides are in the houses around {npc:10926}."] = "洋娃娃的头、左半身和右半身都在 {npc:10926} 附近的房子里。",
 
 	-- Step 25: Pamela Redpath
 	-- {npc:11063} Carlin Redpath · {area:2268} Light's Hope Chapel
@@ -110,6 +110,7 @@ return {
 	-- {npc:10411} Eye of Naxxramas
 	-- plural, as words: Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
 	["Careful: {npc:10411} goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min."] = "小心：{npc:10411}脱离战斗时会隐形，战斗开始后会召唤岩翼石像鬼。它们只有3只，每15分钟刷新一次。",
+	["Scourgestones drop only while you wear it"] = "",
 
 	-- Step 28: Back to Light's Hope Chapel
 	-- {area:2268} Light's Hope Chapel
@@ -192,7 +193,7 @@ return {
 	["{area:2627}: kill these as you meet them"] = "{area:2627}：遇到就顺手击杀",
 	-- {area:2627} Terrordale
 	-- plural, as words: Ziggurat Protectors = {npc:12262} Ziggurat Protector
-	["The undead in {area:2627} are level 54-56, and elite level 58 Ziggurat Protectors guard the ziggurats east and north-east of town."] = "",
+	["The undead in {area:2627} are level 54-56, and elite level 58 Ziggurat Protectors guard the ziggurats east and north-east of town."] = "{area:2627} 的亡灵是 54-56 级。镇子东边和东北边的通灵塔由 58 级精英通灵塔保护者看守。",
 	-- {quest:5510} Minion's Scourgestones · {area:2627} Terrordale · {item:12846} Argent Dawn Commission
 	["{quest:5510}: the {area:2627} undead drop them while you wear the {item:12846}"] = "{quest:5510}：佩戴{item:12846}时，{area:2627}的亡灵会掉落",
 
@@ -216,7 +217,9 @@ return {
 	-- Step 46: Corin's Crossing
 	-- {item:15447} Living Rot
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant
-	["{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs."] = "",
+	["{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs."] = "{item:15447} 会在 10 分钟内变质。无影仆从的生命值降到 40% 时会向 25 码内的怪物求援，脱离战斗时会隐形。在镇里触发求援，可能会引来一大群怪物。",
+	-- {npc:8530} Cannibal Ghoul · {npc:8531} Gibbering Ghoul · {npc:8532} Diseased Flayer
+	["each spirit rises where a {npc:8530}, {npc:8531} or {npc:8532} dies: talk to it before it fades"] = "击杀{npc:8530}、{npc:8531}或{npc:8532}后，灵魂会在原地出现。趁它消失前与它交谈。",
 	-- plural, as words: Darrowshire Spirits = {npc:11064} Darrowshire Spirit
 	["Free Darrowshire Spirits: talk to them"] = "解放达隆郡之魂：与它们交谈",
 	-- {npc:8530} Cannibal Ghoul · {npc:11064} Darrowshire Spirit
@@ -265,7 +268,7 @@ return {
 	-- Step 58: Scarlet Crusade
 	["Scarlet Crusade"] = "血色十字军",
 	-- {area:192} Northridge Lumber Camp · {npc:11615} Mickey Levine · {object:177491} Termite Barrel · {quest:5902} A Plague Upon Thee · {npc:10996} Fallen Hero · {zone:1422} Western Plaguelands
-	["Back north-east at the {area:192}, knights and magi work the camp, and the medics and hunters camp south of it. {npc:11615}'s barrel of termites goes on the crate in the middle of the lumber mill, and the {object:177491} that appears finishes {quest:5902} and gives the next part for {npc:11615}. Careful: a {npc:10996}, a level 58-59 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}."] = "",
+	["Back north-east at the {area:192}, knights and magi work the camp, and the medics and hunters camp south of it. {npc:11615}'s barrel of termites goes on the crate in the middle of the lumber mill, and the {object:177491} that appears finishes {quest:5902} and gives the next part for {npc:11615}. Careful: a {npc:10996}, a level 58-59 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}."] = "返回东北方的 {area:192}。骑士和法师在营地活动，医师和猎人驻扎在营地南边。把 {npc:11615} 的白蚁桶放到锯木厂中央的木箱上，等 {object:177491} 出现后，在那里交掉 {quest:5902}，再接下一步去找 {npc:11615}。小心，{npc:10996} 是 58-59 级精英，可能出现在伐木场，也可能出现在 {zone:1422} 的许多其他地方。",
 
 	-- Step 60: Radley and Durgen
 	["Radley and Durgen"] = "猎人莱德雷和骑士杜尔根",
@@ -278,7 +281,7 @@ return {
 
 	-- Step 62: Target: Gahrron's Withering
 	-- {area:201} Gahrron's Withering · {npc:11078} Cauldron Lord Soulwrath
-	["{area:201} is the farm under the eastern hills to the south-east, and {npc:11078} (58) carries the key to its cauldron.\nCareful: Soulwrath is about two levels over you here, and ghouls stand around the cauldron."] = "",
+	["{area:201} is the farm under the eastern hills to the south-east, and {npc:11078} (58) carries the key to its cauldron.\nCareful: Soulwrath is about two levels over you here, and ghouls stand around the cauldron."] = "{area:201} 是东南方、东边山脚下的农场，{npc:11078}（58 级）带着那里的瘟疫之锅钥匙。\n小心，索瓦斯大约比你高两级，瘟疫之锅周围还有食尸鬼。",
 
 	-- Step 63: Skeletal Fragments
 	-- {area:200} Dalson's Tears · {area:199} Felstone Field
@@ -341,7 +344,7 @@ return {
 
 	-- Step 75: Dousing the Flames of Protection
 	-- {area:1770} Shadow Hold · {item:12906} Purified Moonwell Water
-	["{area:1770} is full of level 53-55 Shadow Council mobs, often in linked groups, and many of them can stun. The braziers take Greta's {item:12906}."] = "",
+	["{area:1770} is full of level 53-55 Shadow Council mobs, often in linked groups, and many of them can stun. The braziers take Greta's {item:12906}."] = "{area:1770} 到处都是 53-55 级的暗影议会怪物，经常成群联动，其中不少会击晕你。用格雷塔·苔蹄给的 {item:12906} 熄灭火盆。",
 
 	-- Step 76: Greta Mosshoof
 	["Back south to the Sanctuary, a short ride."] = "向南回到翡翠圣地，路程很短。",
@@ -386,8 +389,8 @@ return {
 	["Ride north up the whole {zone:1448} road, past {area:1997}. The cauldron stands in {area:1762}, just south-west of {area:1769}; the Deadwood furbolgs there are hostile."] = "沿{zone:1448}的道路一路向北，经过{area:1997}。大锅在{area:1762}，就在{area:1769}西南不远处。那里的死木熊怪会主动攻击。",
 
 	-- Step 85: Kernda
-	-- {quest:8471} Winterfall Ritual Totem · {area:1769} Timbermaw Hold · {npc:11558} Kernda · {zone:1448} Felwood
-	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "只有捡到{quest:8471}且木喉要塞声望达到中立时才做。按{area:1769}声望指南可升到中立。{npc:11558}在{zone:1448}一侧通往{area:1769}的入口等着。",
+	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood · {area:1769} Timbermaw Hold
+	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "只有捡到{quest:8471}且木喉要塞声望达到中立时才做：{npc:11558}在{zone:1448}一侧通往{area:1769}的入口等着。",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",
 
@@ -456,6 +459,7 @@ return {
 	-- ["Level 56"] = "56级",
 	-- ["On to {zone:1451}"] = "继续前往{zone:1451}",
 	-- ["On {area:1641}. Have the Wool, Silk and Mageweave in your bags."] = "在{area:1641}。把毛料、丝绸和魔纹布带在背包里。",
+	-- ["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "只有捡到{quest:8471}且木喉要塞声望达到中立时才做。按{area:1769}声望指南可升到中立。{npc:11558}在{zone:1448}一侧通往{area:1769}的入口等着。",
 	-- ["Only if a {quest:8471} dropped for you: {npc:11558} waits at the {zone:1448} entrance of {area:1769}, and speaks to you only at Neutral with the Timbermaw."] = "仅当你掉落了{quest:8471}时：{npc:11558}在{area:1769}的{zone:1448}入口处等候，只有你在木喉要塞声望达到中立时才会和你说话。",
 	-- ["Only if you found a {item:12820} flask in {area:618}: ride north up the road. The cauldron stands in {area:1762}, just south-west of {area:1769}; the Deadwood furbolgs there are hostile."] = "仅当你在{area:618}找到了一瓶{item:12820}时：沿道路向北骑行。大锅在{area:1769}西南不远的{area:1762}；那里的死木熊怪是敌对的。",
 	-- ["Only if you still carry {quest:2741}: ride south from {area:1099}; the hippogryph nests are in the south of {zone:1444}, each holds an egg for the Egg-O-Matic."] = "仅当你还带着{quest:2741}时：从{area:1099}向南骑行；角鹰兽的巢在{zone:1444}南部，每个巢里都有一个蛋，用于超级蛋蛋机。",

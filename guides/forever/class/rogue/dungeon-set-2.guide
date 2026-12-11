@@ -39,7 +39,7 @@ why The level 60 upgrade of your Shadowcraft Armor: a long chain, most of it dun
 step Deliana
   only Alliance
   zone Ironforge
-  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, a summoned Duke in Silithus, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Deliana stands in the High Seat, King Magni's throne room.
+  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, Executor Asharell in the Burning Steppes, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Deliana stands in the High Seat, King Magni's throne room.
   note Before you start, gather what can be bought or crafted, so you never ride back for it: a Delicate Arcanite Converter (engineers make it), 4 Greater Eternal Essence, 10 Stonescale Oil (alchemists make it), a stack of Goblin Rocket Fuel, 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a Flask of Supreme Power. Gold: 20, then 40, then 40 for the Fel Elemental Rod, and about 120-133 for the Hallowed Brazier, which needs Honored with the Argent Dawn.
   note Your eight Shadowcraft Armor pieces are handed in along the way (bracers first, then belt and gloves, then boots, legs and shoulders, then helm and chest): bank spares, a hand-in takes the one in your bags. Where a hand-in offers a choice of pieces, each is cut for a different spec: take the one you play.
   level 59
@@ -48,7 +48,7 @@ step Deliana
 step Mokvar
   only Horde
   zone Orgrimmar
-  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, a summoned Duke in Silithus, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Mokvar stands in Grommash Hold, in the Valley of Wisdom.
+  tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, Executor Asharell in the Burning Steppes, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Mokvar stands in Grommash Hold, in the Valley of Wisdom.
   note Before you start, gather what can be bought or crafted, so you never ride back for it: a Delicate Arcanite Converter (engineers make it), 4 Greater Eternal Essence, 10 Stonescale Oil (alchemists make it), a stack of Goblin Rocket Fuel, 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a Flask of Supreme Power. Gold: 20, then 40, then 40 for the Fel Elemental Rod, and about 120-133 for the Hallowed Brazier, which needs Honored with the Argent Dawn.
   note Your eight Shadowcraft Armor pieces are handed in along the way (bracers first, then belt and gloves, then boots, legs and shoulders, then helm and chest): bank spares, a hand-in takes the one in your bags. Where a hand-in offers a choice of pieces, each is cut for a different spec: take the one you play.
   level 59
@@ -119,7 +119,7 @@ step Scorched Ectoplasm
 
 step Frozen Ectoplasm and the Fel Elemental Rod
   zone Winterspring
-  tip The Suffering and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
+  tip The Suffering Highborne and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
   level 59
   use 21946 quest 8924.2 @52.9,42.8 map 1452
   collect 21936 quest 8924.2
@@ -321,7 +321,7 @@ step Mokvar: Bodley's Unfortunate Fate
 step Bodley
   when group 9015
   zone Burning Steppes
-  tip Bodley's ghost stands on the ledge before the Blackrock Spire portal, high inside Blackrock Mountain, and only the Ghost Revealer shows him. Three Kings of Flame needs the Incendicite of Incendius (Lord Incendius, Blackrock Depths), the Ember of Emberseer (Pyroguard Emberseer, Upper Blackrock Spire), the Cinder of Cynders (the Duke of Cynders, Silithus) and a Hallowed Brazier from the Argent Dawn.
+  tip Bodley's ghost stands on the ledge before the Blackrock Spire portal, high inside Blackrock Mountain, and only the Ghost Revealer shows him. Three Kings of Flame needs the Incendicite of Incendius (Lord Incendius, Blackrock Depths), the Ember of Emberseer (Pyroguard Emberseer, Upper Blackrock Spire), the Ash of Asharell (Executor Asharell, Burning Steppes) and a Hallowed Brazier from the Argent Dawn.
   use 22115 @32.2,25.8 map 1428
   turnin 8960 only Alliance
   turnin 9032 only Horde
@@ -356,13 +356,13 @@ step Blackrock Depths and Upper Blackrock Spire
   kill 9816 @34.8,85.3 live group 10  -- Pyroguard Emberseer, Upper Blackrock Spire
   collect 21988 quest 8961.2 @34.8,85.3 live
 
-step The Duke of Cynders
+step Executor Asharell
   when group 8961
-  zone Silithus
-  tip The Duke (level 62 elite, bring a group of five) only comes when someone summons him at one of the Twilight's Greater Wind Stones in Silithus: the summoner wears the full Twilight Cultist set (Cowl, Mantle and Robe, from the Twilight cultists of the Silithus camps), carries a Twilight Cultist Medallion of Station (Aurel Goldleaf at Cenarion Hold: three Abyssal Crests from summoned Templars and a Large Brilliant Shard) and a Signet of Beckoning: Fire, which calls the Duke of Cynders rather than a random Duke. Joining someone else's summon is the quick way: every player with the quest loots their own Cinder.
+  zone Burning Steppes
+  tip Executor Asharell (level 62 elite) stands in the south-east of the Burning Steppes: bring a group of five. He drops the Ash of Asharell, the quest's third piece.
   level 60
-  kill 15206 group 5  -- The Duke of Cynders
-  collect 21989 quest 8961.3
+  kill 270451 @72.6,68.8 live group 5  -- Executor Asharell
+  collect 279415 quest 8961.3 @72.6,68.8 live
 
 step Bodley: Components of Importance
   when group 8961

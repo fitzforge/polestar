@@ -41,6 +41,7 @@
 -- cursor. -> slots upgraded (nil when it waits)
 --
 -- Client: GetActionInfo, PlaceAction, HasAction / C_ActionBar.HasAction,
+-- GetMacroSpell, GetMacroBody, GetMacroInfo, GetFlyoutInfo, GetFlyoutSlotInfo,
 -- C_Spell.PickupSpell / PickupSpell, ClearCursor, GetCursorInfo,
 -- C_Spell.GetSpellSubtext / GetSpellSubtext, C_Spell.GetSpellName,
 -- C_SpellBook (GetNumSpellBookSkillLines, GetSpellBookSkillLineInfo,
@@ -59,11 +60,14 @@ local sort, concat = table.sort, table.concat
 local Spells = {}
 QoL.Spells = Spells
 
-ns.RegisterDefaults("qol", { levelUpSpells = true, oldRanks = true })
+ns.RegisterDefaults("qol", { levelUpSpells = true, oldRanks = true, trainerPanel = true, trainerSaveRiding = true })
 
 Spells.SLOTS = 180       -- action slots read
 Spells.SETTLE = 1        -- seconds after the last spellbook change
 Spells.LOGIN_DELAY = 6   -- seconds after login, after the other heads-ups
+Spells.NEXT_VISITS = 3   -- upcoming training levels listed in the trainer panel
+Spells.RIDING_40 = 1000000   -- 100g Apprentice riding training at 40 (first mount is free)
+Spells.RIDING_60 = 10000000  -- 1,000g Journeyman riding training at 60
 
 ---------------------------------------------------------------------------
 -- Class spell data (QoL/ClassSpells.lua), unpacked for one class at a time
@@ -183,6 +187,19 @@ end
 -- New at a level
 ---------------------------------------------------------------------------
 
+-- Whether the rank below (`prev`, a spell id) is known or will be by `level`: known now, or a
+-- trainer entry at or below `level` for this race whose own rank below holds the same way. A
+-- rank that comes from a talent (a previous id the trainer does not list) stays out until the
+-- talent is known, so a rank 3 does not show for a talent the player never took (#4700).
+local function priorOk(d, prev, level, rid, seen)
+	if known(prev) then return true end
+	local p = d.byId[prev]
+	if not p or p.level > level or not raceOk(p, rid) or seen[prev] then return false end
+	if p.prev == 0 then return true end
+	seen[prev] = true
+	return priorOk(d, p.prev, level, rid, seen)
+end
+
 -- The spells the class trainer has for the character at exactly `level`:
 -- { { id, rank, cost } }, by spell id.
 function Spells.NewAt(level, class)
@@ -196,9 +213,8 @@ function Spells.NewAt(level, class)
 		if raceOk(e, rid) and not known(e.id) then
 			local ok = true
 			if e.rank > 1 then
-				local p = e.prev ~= 0 and d.byId[e.prev]
 				if e.prev ~= 0 then
-					ok = known(e.prev) or (p and p.level <= level and raceOk(p, rid)) or false
+					ok = priorOk(d, e.prev, level, rid, {})
 				else
 					book = book or Spells.BookBest()
 					local name = spellName(e.id)
@@ -428,6 +444,461 @@ function Spells.Upgrade()
 end
 
 ---------------------------------------------------------------------------
+-- Class trainer panel plan (UI/TrainerPanel.lua)
+---------------------------------------------------------------------------
+
+local TRAINER_STATES = { available = true, unavailable = true, used = true, header = true }
+
+local function trainerServiceState(i)
+	if not GetTrainerServiceInfo then return nil end
+	local name, a, b, reqLevel = GetTrainerServiceInfo(i)
+	if not name then return nil end
+	if TRAINER_STATES[a] then return name, a, tonumber(reqLevel) or 0 end
+	if TRAINER_STATES[b] then return name, b, tonumber(reqLevel) or 0 end
+	return name, nil, 0
+end
+
+local function trainerServiceSpellId(i)
+	local T = C_TooltipInfo
+	if not (T and T.GetTrainerService) then return nil end
+	local ok, data = pcall(T.GetTrainerService, i)
+	if ok and type(data) == "table" then return tonumber(data.id) end
+	return nil
+end
+
+-- Live trainer services from the open ClassTrainerFrame, without touching the
+-- player's trainer filters. -> { byId = { [spellId] = info }, byName = { [name] = info } }
+local function liveTrainerServices()
+	local out = { byId = {}, byName = {} }
+	if not (GetNumTrainerServices and GetTrainerServiceInfo) then return out end
+	for i = 1, GetNumTrainerServices() or 0 do
+		local name, kind = trainerServiceState(i)
+		if kind and kind ~= "header" then
+			local cost = tonumber(GetTrainerServiceCost and GetTrainerServiceCost(i)) or 0
+			local sid = trainerServiceSpellId(i)
+			local info = { index = i, cost = cost, state = kind, name = name, id = sid }
+			if sid then out.byId[sid] = info end
+			if name and not out.byName[name] then out.byName[name] = info end
+		end
+	end
+	return out
+end
+
+-- Whether the open trainer window belongs to a class trainer of this character's class.
+function Spells.IsClassTrainerOpen()
+	if IsTradeskillTrainer and IsTradeskillTrainer() then return false end
+	local C = ns.Compat
+	local npc = C and C.GetNpcID and C.GetNpcID("npc")
+	local E = ns.Engine
+	if npc and E and E.IsClassTrainer and E.IsClassTrainer(npc) then return true end
+	-- Fallback for unlisted/custom class trainers: check if any non-header service
+	-- matches a spell in this class's training table.
+	local class = player().class
+	if not (class and GetNumTrainerServices and GetTrainerServiceInfo) then return false end
+	local d = Spells.Data(class)
+	local knownNames
+	for i = 1, GetNumTrainerServices() or 0 do
+		local name, kind = trainerServiceState(i)
+		if kind and kind ~= "header" then
+			local sid = trainerServiceSpellId(i)
+			if sid and d.byId[sid] then return true end
+			if not knownNames then
+				knownNames = {}
+				for id in pairs(d.byId) do
+					local n = spellName(id)
+					if n then knownNames[n] = true end
+				end
+			end
+			if name and knownNames[name] then return true end
+		end
+	end
+	return false
+end
+
+-- Per-character buy/skip overrides at the trainer: true = buy, false = skip, nil = auto.
+function Spells.TrainerChoice(id)
+	local t = QoL.State().trainerChoice
+	if type(t) ~= "table" then return nil end
+	return t[id]
+end
+
+function Spells.SetTrainerSkip(id, skip)
+	if not id then return end
+	local t = state("trainerChoice")
+	if skip == nil then
+		t[id] = nil
+	else
+		t[id] = not skip
+	end
+	ns.Fire("TRAINER_PLAN_CHANGED")
+end
+
+function Spells.ClearTrainerSkips()
+	QoL.State().trainerChoice = nil
+	ns.Fire("TRAINER_PLAN_CHANGED")
+end
+
+-- Slash commands in macros that never cast a spell (ignored when scanning
+-- macro bodies for spell names).
+local NON_CAST_CMDS = {
+	target = true, tar = true, focus = true, assist = true, cleartarget = true,
+	targetlasttarget = true, targetenemy = true, say = true, s = true, yell = true,
+	y = true, party = true, p = true, raid = true, ra = true, rw = true, guild = true,
+	g = true, emote = true, e = true, dance = true, script = true, run = true,
+	console = true, stopcasting = true, stopattack = true, startattack = true,
+	petattack = true, petfollow = true, petstay = true, petpassive = true,
+	petdefensive = true, petaggressive = true, dismount = true, cancelaura = true,
+	equip = true, equipslot = true, ping = true, wm = true, cwm = true, click = true,
+}
+
+-- Addons whose buttons or bindings live outside Blizzard action slots 1..180:
+-- when any is present, absence from slots 1..180 does not prove a spell is unused.
+local NON_SLOT_BAR_ADDONS = { "Neuron", "BindPad", "Clique", "OPie", "ConsolePort" }
+
+local function addBarName(names, n)
+	if type(n) == "string" and n ~= "" then
+		names[n] = true
+		names[n:lower()] = true
+		return true
+	end
+	return false
+end
+
+-- Extract spell names referenced by #showtooltip / #show / cast-like lines in a
+-- macro body (handles conditionals, multi-branch ";", sequences "," and rank
+-- suffixes in any client language). -> true if any spell-like name was found.
+local function extractMacroSpells(body, names)
+	local found = false
+	for line in body:gmatch("[^\r\n]+") do
+		local trimmed = line:match("^%s*(.-)%s*$")
+		local rest
+		if trimmed:sub(1, 1) == "#" then
+			rest = trimmed:match("^#[Ss][Hh][Oo][Ww][Tt][Oo][Oo][Ll][Tt][Ii][Pp]%s+(.+)$")
+				or trimmed:match("^#[Ss][Hh][Oo][Ww]%s+(.+)$")
+		elseif trimmed:sub(1, 1) == "/" then
+			local cmd, arg = trimmed:match("^/([^%s]+)%s+(.+)$")
+			if cmd and not NON_CAST_CMDS[cmd:lower()] then rest = arg end
+		end
+		if rest then
+			rest = rest:gsub("%b[]", "")
+			for part in rest:gmatch("[^;]+") do
+				part = part:gsub("^%s*[Rr][Ee][Ss][Ee][Tt]=%S+%s*", "")
+				for piece in part:gmatch("[^,]+") do
+					piece = piece:match("^%s*(.-)%s*$")
+					piece = piece:gsub("^!%s*", "")
+					piece = piece:gsub("%s*%b()%s*$", "")
+					piece = piece:match("^%s*(.-)%s*$")
+					if piece ~= "" and not tonumber(piece) then
+						if addBarName(names, piece) then found = true end
+					end
+				end
+			end
+		end
+	end
+	return found
+end
+
+-- Inspect action slots 1..SLOTS (spells, macros and flyouts).
+-- -> { names = { [name] = true, [lower] = true }, count = n, confident = bool }
+-- `confident` is true only when action bar APIs work, at least one spell was
+-- seen, no occupied slot failed to read, and no non-slot bar addon is active.
+local function actionBarUsage()
+	local hasFn = (C_ActionBar and C_ActionBar.HasAction) or HasAction
+	if not (GetActionInfo and hasFn) then
+		return { names = {}, count = 0, confident = false }
+	end
+	local names, count, uncertain = {}, 0, false
+	for slot = 1, Spells.SLOTS do
+		local okHas, present = pcall(hasFn, slot)
+		if not okHas then
+			uncertain = true
+		elseif present then
+			local ok, kind, id = pcall(GetActionInfo, slot)
+			if not ok or not kind then
+				uncertain = true
+			elseif kind == "spell" then
+				if type(id) == "number" and addBarName(names, spellName(id)) then
+					count = count + 1
+				else
+					uncertain = true
+				end
+			elseif kind == "macro" then
+				local readable, gotSpell = false, false
+				if GetMacroSpell and id ~= nil then
+					local okS, a, _, c = pcall(GetMacroSpell, id)
+					if okS then
+						if type(a) == "number" then
+							if addBarName(names, spellName(a)) then readable, gotSpell = true, true end
+						elseif type(a) == "string" and a ~= "" then
+							if addBarName(names, a) then readable, gotSpell = true, true end
+							if type(c) == "number" then addBarName(names, spellName(c)) end
+						end
+					end
+				end
+				local body
+				if id ~= nil then
+					if GetMacroBody then
+						local okB, b = pcall(GetMacroBody, id)
+						if okB and type(b) == "string" then body = b end
+					end
+					if body == nil and GetMacroInfo then
+						local okI, _, _, b = pcall(GetMacroInfo, id)
+						if okI and type(b) == "string" then body = b end
+					end
+				end
+				if type(body) == "string" then
+					readable = true
+					if extractMacroSpells(body, names) then gotSpell = true end
+				end
+				if gotSpell then
+					count = count + 1
+				elseif not readable then
+					uncertain = true
+				end
+			elseif kind == "flyout" then
+				local readable = false
+				if GetFlyoutInfo and GetFlyoutSlotInfo and type(id) == "number" then
+					local okF, _, _, numSlots = pcall(GetFlyoutInfo, id)
+					if okF and type(numSlots) == "number" then
+						readable = true
+						for k = 1, numSlots do
+							local okSlot, sid, _, isKnown = pcall(GetFlyoutSlotInfo, id, k)
+							if okSlot and type(sid) == "number" and isKnown ~= false then
+								if addBarName(names, spellName(sid)) then count = count + 1 end
+							end
+						end
+					end
+				end
+				if not readable then uncertain = true end
+			end
+		end
+	end
+	local confident = (not uncertain) and count > 0
+	if confident and ns.Compat and ns.Compat.AddOnPresent then
+		for _, addonName in ipairs(NON_SLOT_BAR_ADDONS) do
+			if ns.Compat.AddOnPresent(addonName) then
+				confident = false
+				break
+			end
+		end
+	end
+	return { names = names, count = count, confident = confident }
+end
+
+local function isOnBars(bar, name)
+	if not (name and bar and bar.names) then return false end
+	return bar.names[name] == true or bar.names[name:lower()] == true
+end
+
+local function knowsPrior(d, e, getBook, name)
+	if e.rank <= 1 then return false end
+	local cur = e.prev
+	for _ = 1, 16 do
+		if not (cur and cur ~= 0) then break end
+		if known(cur) then return true end
+		local p = d.byId[cur]
+		if not (p and p.prev ~= cur) then break end
+		cur = p.prev
+	end
+	local b = getBook()
+	return name ~= nil and b[name] ~= nil
+end
+
+-- Decide whether trainable entry `e` should be skipped, and why (nil = Buy).
+local function skipReasonFor(e, name, class, d, choices, bar, getBook)
+	local choice
+	if type(choices) == "table" then choice = choices[e.id] end
+	if choice == false then return "manual" end
+	if choice == true then return nil end
+
+	if e.rank > 1 and e.prev ~= 0 and Spells.Kept(e.prev) then
+		return "kept"
+	end
+
+	local SV = QoL.SpellValue
+	local tier, valReason
+	if SV and SV.Lookup then tier, valReason = SV.Lookup(class, e.id, d) end
+
+	if tier == "core" then return nil end
+	if tier == "skip" then return valReason or "skip" end
+
+	local prior = knowsPrior(d, e, getBook, name)
+	if tier == "situational" then
+		if prior and (isOnBars(bar, name) or not bar.confident) then return nil end
+		return valReason or "situational"
+	end
+
+	if prior and bar.confident and not isOnBars(bar, name) then
+		return "unused"
+	end
+	return nil
+end
+
+-- The next riding training milestone the character has not learned yet:
+-- 100g at 40 (Apprentice) or 1,000g at 60 (Journeyman), at the riding banner's
+-- price (QoL/Riding.lua: 10% off at Honored with the home faction); nil once
+-- both are learned.
+function Spells.RidingTarget(level)
+	local R = QoL.Riding
+	local function target(tier, at, base)
+		local cost = base
+		if R and R.EffectiveCost then
+			local info = ns.Compat.GetPlayerInfo and ns.Compat.GetPlayerInfo() or {}
+			local trainer = R.TrainerFor and R.TrainerFor(info.race, info.faction)
+			cost = R.EffectiveCost(tier, trainer and trainer.faction) or base
+		end
+		return { tier = tier, level = at, cost = cost }
+	end
+	local has1 = R and R.HasRiding and R.HasRiding(1) or false
+	if not has1 then return target(1, 40, Spells.RIDING_40) end
+	local has2 = R and R.HasRiding and R.HasRiding(2) or false
+	if not has2 then return target(2, 60, Spells.RIDING_60) end
+	return nil
+end
+
+local function sortSpellRows(a, b)
+	if a.level ~= b.level then return a.level < b.level end
+	if a.name ~= b.name then return a.name < b.name end
+	if a.rank ~= b.rank then return a.rank < b.rank end
+	return a.id < b.id
+end
+
+-- Complete trainer visit plan for the character at `level`:
+--   buy, skip        = { { id, name, rank, level, cost, icon, serviceIndex, skipReason } }
+--   buyCost, skipCost, money, afterBuy, shortNow
+--   nextVisits       = { { level, count, cost, spells } } (up to NEXT_VISITS)
+--   nextVisit        = nextVisits[1]
+--   shortNext        = copper short of nextVisit after buying `buy` (0 when covered)
+--   riding           = { tier, level, cost, afterBuy, short, dips, levelsLeft } | nil
+function Spells.TrainerPlan(level, class, money)
+	local p = player()
+	level = tonumber(level) or tonumber(p.level) or 1
+	class = class or p.class
+	money = tonumber(money) or Client.Money() or 0
+
+	local buy, skip = {}, {}
+	local buyCost, skipCost = 0, 0
+	local nextVisits = {}
+
+	if class then
+		local d = Spells.Data(class)
+		local rid = raceBit()
+		local book
+		local function getBook()
+			if not book then book = Spells.BookBest() end
+			return book
+		end
+		local live = liveTrainerServices()
+		local bar = actionBarUsage()
+		local choices = QoL.State().trainerChoice
+		local C = ns.Compat
+
+		for lvl = 1, level do
+			for _, e in ipairs(d.byLevel[lvl] or {}) do
+				if raceOk(e, rid) and not known(e.id) then
+					local liveInfo = live.byId[e.id]
+					if not (liveInfo and liveInfo.state == "used") then
+						local ok = true
+						if e.rank > 1 then
+							if e.prev ~= 0 then
+								ok = priorOk(d, e.prev, level, rid, {})
+							else
+								local b = getBook()
+								local name = spellName(e.id)
+								ok = name ~= nil and b[name] ~= nil
+							end
+						end
+						if ok then
+							local name = spellName(e.id) or (liveInfo and liveInfo.name) or ("#" .. e.id)
+							local cost = (liveInfo and liveInfo.cost) or e.cost or 0
+							local item = {
+								id = e.id,
+								name = name,
+								rank = e.rank,
+								level = lvl,
+								cost = cost,
+								icon = C and C.SpellIcon and C.SpellIcon(e.id) or nil,
+								serviceIndex = liveInfo and liveInfo.state == "available" and liveInfo.index or nil,
+							}
+							local skipReason = skipReasonFor(e, name, class, d, choices, bar, getBook)
+							if skipReason then
+								item.skipReason = skipReason
+								skip[#skip + 1] = item
+								skipCost = skipCost + cost
+							else
+								buy[#buy + 1] = item
+								buyCost = buyCost + cost
+							end
+						end
+					end
+				end
+			end
+		end
+
+		sort(buy, sortSpellRows)
+		sort(skip, sortSpellRows)
+
+		for lvl = level + 1, 60 do
+			if #nextVisits >= Spells.NEXT_VISITS then break end
+			local list = Spells.NewAt(lvl, class)
+			if #list > 0 then
+				local kept, total = {}, 0
+				for _, s in ipairs(list) do
+					local e = d.byId[s.id]
+					local name = spellName(s.id) or ("#" .. s.id)
+					local reason = e and skipReasonFor(e, name, class, d, choices, bar, getBook) or nil
+					if not reason then
+						kept[#kept + 1] = s
+						total = total + (s.cost or 0)
+					end
+				end
+				if #kept > 0 then
+					nextVisits[#nextVisits + 1] = { level = lvl, count = #kept, cost = total, spells = kept }
+				end
+			end
+		end
+	end
+
+	local afterBuy = money - buyCost
+	local shortNow = buyCost > money and (buyCost - money) or 0
+	local nextVisit = nextVisits[1]
+	local shortNext = (nextVisit and afterBuy < nextVisit.cost) and (nextVisit.cost - afterBuy) or 0
+
+	local riding
+	if QoL.On("trainerSaveRiding") then
+		local target = Spells.RidingTarget(level)
+		if target then
+			local left = math.max(0, afterBuy)
+			riding = {
+				tier = target.tier,
+				level = target.level,
+				cost = target.cost,
+				afterBuy = left,
+				short = math.max(0, target.cost - left),
+				dips = money >= target.cost and afterBuy < target.cost,
+				levelsLeft = math.max(0, target.level - level),
+			}
+		end
+	end
+
+	return {
+		level = level,
+		class = class,
+		money = money,
+		buy = buy,
+		skip = skip,
+		buyCost = buyCost,
+		skipCost = skipCost,
+		afterBuy = afterBuy,
+		shortNow = shortNow,
+		nextVisits = nextVisits,
+		nextVisit = nextVisit,
+		shortNext = shortNext,
+		riding = riding,
+	}
+end
+
+---------------------------------------------------------------------------
 -- Events
 ---------------------------------------------------------------------------
 
@@ -466,18 +937,23 @@ end
 ns.RegisterEvent("LEARNED_SPELL_IN_TAB", spellbookChanged)
 ns.RegisterEvent("SPELLS_CHANGED", spellbookChanged)
 
-ns.RegisterEvent("ACTIONBAR_SLOT_CHANGED", function(_, slot) ns.SafeCall(Spells.OnSlotChanged, slot) end)
+ns.RegisterEvent("ACTIONBAR_SLOT_CHANGED", function(_, slot)
+	if ns.LiteMode and ns.LiteMode() then return end
+	ns.SafeCall(Spells.OnSlotChanged, slot)
+end)
 
 local loggedIn = false
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()
 	if loggedIn then return end
 	loggedIn = true
 	ns.After(Spells.LOGIN_DELAY, function()
+		if ns.LiteMode and ns.LiteMode() then return end
 		snapshot()
 		ns.SafeCall(Spells.CheckRanks)
 	end)
 end)
 
 ns.On("SETTING_CHANGED", function(path)
-	if path == "qol.oldRanks" and not QoL.On("oldRanks") then ns.Fire("OLD_RANKS", nil) end
+	if (path == "qol.oldRanks" or path == "" or path == "ui.mode") and not QoL.On("oldRanks") then ns.Fire("OLD_RANKS", nil) end
+	if (path == "qol.levelUpSpells" or path == "" or path == "ui.mode") and not QoL.On("levelUpSpells") then ns.Fire("LEVELUP_SPELLS", nil) end
 end)

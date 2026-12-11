@@ -228,7 +228,7 @@ local ONLY = rec({ classes = LS, races = LS, factions = LS })
 local REWARD_ITEM = rec({ item = N, itemName = S, quality = N })
 local GOAL = rec({
 	t = S, class = B, zone = N, spell = N, spellName = S, faction = N, factionName = S, standing = N, achievement = N, achievementName = S, criteria = N,
-	quest = N, title = S, target = S, logLine = B, npc = N, npcName = S, object = N, objName = S, item = N, itemName = S, count = N, oi = N, skill = S, skillLine = N,
+	quest = N, title = S, target = S, logLine = B, npc = N, npcName = S, npcFaction = S, object = N, objName = S, item = N, itemName = S, count = N, oi = N, skill = S, skillLine = N,
 	-- A collect's `gather` (format 10): true, or what its gather way takes.
 	gather = { bool = true, rec = { skill = S, skillLine = N, rank = N, min = N, max = N } },
 	rank = NS, rankMax = N, level = N, frac = N, grind = N, money = N, untilSkill = N, yellow = N, grey = N,
@@ -239,7 +239,7 @@ local GOAL = rec({
 	map = N, x = N, y = N, z = N, f = S, r = N,
 	spots = list(rec({ x = N, y = N, z = N, r = N, n = N, alt = B, lvl = N })),
 	spread = B, lvl = N, optional = B, only = ONLY, profLine = N, profName = S, profRank = N, note = S,
-	from = S, fromKind = S, fromRank = N, fromFaction = S, fromAlso = S, fromId = N, fromAlsoId = N,
+	from = S, fromKind = S, fromRank = N, fromFaction = S, fromAlso = S, fromId = N, fromAlsoId = N, fromMore = N,
 	fromNpcs = list(rec({ npc = N, npcName = S })), fromNpcsAt = S,
 	-- A gathering area (`area <zone> "<name>" …`, Polestar 0.4.4): its respawn, starter flag, name (`area`, `aid`, `near`),
 	-- nodes up (`count`), beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`),
@@ -254,11 +254,13 @@ local GOAL = rec({
 	direct = B, repeatable = B, escort = B, escortSecs = N, escortFail = N, gossip = N, seconds = N, either = B, lure = B, off = B, points = N, upto = N,
 	-- A `spec` goal's spells, of which a character learns one (format 12).
 	specs = LN,
+	-- A `way` goal's key (format 13).
+	way = S,
 	objs = list(rec({ text = S, count = N })), startItem = N, startItemName = S, carriedTo = S,
 })
 -- A step's `when` predicates and a `next` option's (format 4; Guides.Validate checks each kind's keys).
 local WHEN = rec({ k = S, neg = B, op = S, n = N, frac = N, q = NL, item = N, spell = N, name = S, label = S, area = N, node = N, map = N, skillLine = N, minLevel = N, pre = LN, preAll = LN, closedBy = LN, parent = N,
-	faction = N, standing = N, points = N, specs = LN })
+	faction = N, standing = N, points = N, specs = LN, way = S })
 -- A step's picture: read so a string carries the guide as its addon does, but
 -- an imported guide has no addon folder holding the file, so it shows none.
 local IMAGE = rec({ file = S, w = N, h = N })

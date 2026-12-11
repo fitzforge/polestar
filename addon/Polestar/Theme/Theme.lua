@@ -1117,11 +1117,25 @@ end
 -- moved toward the text colour until it reads at 4.5:1 on the lightest
 -- ground (the subject colours' floor), and on the darker of the window and
 -- panel grounds too, where a light skin's dark text reads worst. -> r, g, b
-function Theme.Legible(r, g, b)
-	local pal = Theme.Palette()
-	r, g, b = liftTo(lightestOf(pal), pal.text, { r, g, b })
-	local bg, panel, black = pal.bg, pal.panel, { 0, 0, 0 }
-	return liftTo(Theme.Contrast(bg, black) <= Theme.Contrast(panel, black) and bg or panel, pal.text, { r, g, b })
+do
+	local groundsByPal = setmetatable({}, { __mode = "k" })
+	local black, scratch = { 0, 0, 0 }, { 0, 0, 0 }
+	function Theme.Legible(r, g, b)
+		local pal = Theme.Palette()
+		local gnd = groundsByPal[pal]
+		if not gnd then
+			local bg, panel = pal.bg, pal.panel
+			gnd = {
+				light = lightestOf(pal),
+				dark = Theme.Contrast(bg, black) <= Theme.Contrast(panel, black) and bg or panel,
+			}
+			groundsByPal[pal] = gnd
+		end
+		scratch[1], scratch[2], scratch[3] = r, g, b
+		r, g, b = liftTo(gnd.light, pal.text, scratch)
+		scratch[1], scratch[2], scratch[3] = r, g, b
+		return liftTo(gnd.dark, pal.text, scratch)
+	end
 end
 
 -- The game's tooltip keeps its own dark ground in every look (the client's
@@ -1544,12 +1558,15 @@ function Theme.FontKey()
 	return f
 end
 
--- The text size against every role's own (ui.textSize, 0.8 to 1.4): the
+-- The text size against every role's own (ui.textSize, 0.5 to 1.5): the
 -- window scale leaves the text as it is, this only the text. `key` names
--- another setting of the same kind (a window's own, Theme.TextScope).
+-- another setting of the same kind (a window's own, Theme.TextScope); one in
+-- ui.menuTextSize (the settings window's) sizes against the general size
+-- instead of in its place: the general Text size is set there.
 function Theme.TextScale(key)
 	local v = tonumber(get(key or "ui.textSize")) or 1
-	return math.max(0.8, math.min(1.4, v))
+	if key == "ui.menuTextSize" then v = v * (tonumber(get("ui.textSize")) or 1) end
+	return math.max(0.5, math.min(1.5, v))
 end
 
 -- The text scopes (Theme.TextScope) and the font repaint check (Fonts.moved) in one table: this
@@ -1575,43 +1592,56 @@ function Theme.TextScope(frame, key)
 	for f in pairs(Fonts.outside) do Fonts.outside[f] = nil end
 end
 
--- The size setting a string follows: its scoped window's, else nil. Found
--- from the scoped windows down (their own child frames), never by walking up
--- from the string: Polestar's strings on the world map would read the map's
--- frames (Nav/MapCanvas reads only what it must there). A parent seen
--- outside every scope stays outside: the guide window reparents nothing.
+-- The size setting a string follows: its scoped window's, else nil. Walks up
+-- from the string's parent until it hits a cached frame, a scope root, or a
+-- boundary (UIParent / WorldMapFrame / its canvas), caching every visited
+-- frame so creating hundreds of rows (StepList, Options, Lookup) stays O(1)
+-- amortized without ever calling methods on Blizzard's world map frames.
 do
-	local markChildren
-	local function markScope(frame, key)
-		local own = Fonts.scopes[frame]
-		if own ~= nil then key = own end
-		Fonts.frames[frame] = key
-		markChildren(key, frame:GetChildren())
-	end
-	-- The children as GetChildren returns them, with no table made: a lookup
-	-- that misses walks every scoped window, and the settings window's rows miss
-	-- often as they are built. Within a pass over every string (Fonts.pass:
-	-- false until its walk, true after it) the frames stand still, so the pass
-	-- walks once and a parent the walk did not reach is outside: a look
-	-- setting changed with the settings window open walked the scoped windows
-	-- once for each of its hundreds of rows' parents (Fitz's 0.4.3-rc probe,
-	-- 427 ms frames).
-	function markChildren(key, ...)
-		for i = 1, select("#", ...) do markScope((select(i, ...)), key) end
-	end
+	local chain = {}
 	function Fonts.scopeOf(region)
 		local p = region.GetParent and region:GetParent()
 		if not p then return nil end
 		local key = Fonts.frames[p]
 		if key ~= nil then return key or nil end
 		if Fonts.outside[p] then return nil end
-		if Fonts.pass ~= true then
-			for frame, k in pairs(Fonts.scopes) do markScope(frame, k) end
-			if Fonts.pass == false then Fonts.pass = true end
+		local scopes, frames, outside = Fonts.scopes, Fonts.frames, Fonts.outside
+		if next(scopes) == nil then return nil end
+		local wm = WorldMapFrame
+		local wmScroll = wm and wm.ScrollContainer
+		local wmCanvas = wm and wm.GetCanvas and wm:GetCanvas()
+		local cur, n, found = p, 0, nil
+		while cur and n < 24 do
+			local own = scopes[cur]
+			if own ~= nil then
+				found = own
+				break
+			end
+			local cached = frames[cur]
+			if cached ~= nil then
+				found = cached
+				break
+			end
+			if cur == UIParent or cur == wm or cur == wmScroll or cur == wmCanvas or outside[cur]
+				or (cur.IsForbidden and cur:IsForbidden()) then
+				break
+			end
+			n = n + 1
+			chain[n] = cur
+			cur = cur.GetParent and cur:GetParent()
 		end
-		key = Fonts.frames[p]
-		if key == nil then Fonts.outside[p] = true end
-		return key or nil
+		if found ~= nil then
+			for i = 1, n do
+				frames[chain[i]] = found
+				chain[i] = nil
+			end
+			return found or nil
+		end
+		for i = 1, n do
+			outside[chain[i]] = true
+			chain[i] = nil
+		end
+		return nil
 	end
 end
 
@@ -1676,7 +1706,8 @@ function Theme.FontSpec(role, scale)
 	local bump = r ~= role and 1 or 0
 	local k = scale or Theme.TextScale()
 	if HEADING_ROLES[role] then k = k * nudge("ui.headingSize") elseif SMALL_ROLES[role] then k = k * nudge("ui.smallSize") end
-	local size = math.floor((spec[2] + bump) * k * 2 + 0.5) / 2
+	-- Never under 6 px: the game draws smaller faces badly (a small role at 50 %).
+	local size = math.max(6, math.floor((spec[2] + bump) * k * 2 + 0.5) / 2)
 	local outline = Theme.OutlineFlags()
 	-- Headings may take a face of their own; "body" (the default) is the
 	-- body's, EllesmereUI's included.
@@ -1694,6 +1725,12 @@ function Theme.FontSpec(role, scale)
 	-- Only when the skin picks the face: a font the player chose stays.
 	local f = heading or get("ui.font")
 	if (face == "game" or face == "opensans") and locale == "ruRU" and (f == nil or f == "skin") then face = "fira" end
+	-- Turkish has no client: it is shown with the Language setting, on a
+	-- client whose Latin font (FRIZQT__) has no ğ, ş, ı or İ. Fira Sans has them
+	-- (and the dot and the arrow). Only when the skin picks the face, as above.
+	local names = ns.Names
+	local shown = names and names.Language and names.Language()
+	if face == "game" and shown == "trTR" and locale ~= "ruRU" and (f == nil or f == "skin") then face = "fira" end
 	return facePath(face, spec[1]), size, outline
 end
 
@@ -1867,10 +1904,19 @@ end
 -- that, and strings that take it later are left alone. The client's own
 -- fonts are always loaded. Font strings only: an edit box's text set again
 -- would run its search.
+-- Behind the loading screen of a login or reload that frame is not always
+-- enough: the faces load while it shows, and at a first login most of the
+-- guide window's text stayed blank until a tab switch set it again (#5293).
+-- So every string that takes an addon's face before the loading screen goes
+-- (LOADING_SCREEN_DISABLED, the first after the addon loads) is set again
+-- once it has gone: a frame later, and once more Fonts.SETTLE seconds on.
 Fonts.ready = {} -- addon font file -> true: its first frame has passed
 Fonts.waiting = {} -- addon font file -> true: strings wait for it
 Fonts.strings = setmetatable({}, { __mode = "k" }) -- fontString -> true: its text to set again
 Fonts.queued = false
+Fonts.loading = true -- the loading screen the addon loaded behind has not gone yet
+Fonts.early = setmetatable({}, { __mode = "k" }) -- fontString -> true: took an addon face behind it
+Fonts.SETTLE = 1
 function Fonts.again()
 	Fonts.queued = false
 	for path in pairs(Fonts.waiting) do
@@ -1884,7 +1930,9 @@ function Fonts.again()
 	end
 end
 function Fonts.later(fs, path)
-	if type(path) ~= "string" or Fonts.ready[path] or not path:find("^Interface\\AddOns\\") then return end
+	if type(path) ~= "string" or not path:find("^Interface\\AddOns\\") then return end
+	if Fonts.loading then Fonts.early[fs] = true end
+	if Fonts.ready[path] then return end
 	if not Fonts.queued then
 		if not (C_Timer and C_Timer.After) then return end
 		Fonts.queued = true
@@ -1893,6 +1941,23 @@ function Fonts.later(fs, path)
 	Fonts.waiting[path] = true
 	Fonts.strings[fs] = true
 end
+-- The strings that took an addon face behind the loading screen, set again.
+function Fonts.afterLoading()
+	for fs in pairs(Fonts.early) do
+		if fs.GetObjectType and fs:GetObjectType() == "FontString" then textAgain(fs) end
+	end
+end
+function Fonts.loaded()
+	if not Fonts.loading then return end
+	Fonts.loading = false
+	if not (C_Timer and C_Timer.After) then return end
+	ns.After(0, Fonts.afterLoading)
+	ns.After(Fonts.SETTLE, function()
+		Fonts.afterLoading()
+		Fonts.early = setmetatable({}, { __mode = "k" })
+	end)
+end
+if ns.RegisterEvent then ns.RegisterEvent("LOADING_SCREEN_DISABLED", Fonts.loaded) end
 
 -- Keep a widget's typography when the face already matches (e.g. a colour
 -- refresh or a reused map pin). A missing font may return false or raise.
@@ -2072,8 +2137,8 @@ function Theme.Font(fs, role)
 	if type(fs) ~= "table" or not fs.SetFont then return fs end
 	role = ROLES[role] and role or "body"
 	if fonted[fs] == nil and hooksecurefunc and fs.GetText then
-		hooksecurefunc(fs, "SetText", retext)
-		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", retext) end
+		hooksecurefunc(fs, "SetText", ns.Hook("hook SetText Theme", retext))
+		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", ns.Hook("hook SetFormattedText Theme", retext)) end
 	end
 	fonted[fs] = role
 	paintFont(fs, role)
@@ -2114,14 +2179,30 @@ end
 -- Pixel-exact lines
 ---------------------------------------------------------------------------
 
--- One physical pixel in a region's coordinate space.
-function Theme.Pixel(region)
-	local scale = region and region.GetEffectiveScale and region:GetEffectiveScale() or 1
-	if PixelUtil and PixelUtil.GetNearestPixelSize then
-		local ok, v = pcall(PixelUtil.GetNearestPixelSize, 1, scale, 1)
-		if ok and v and v > 0 then return v end
+-- One physical pixel in a region's coordinate space (cached by effective scale;
+-- cleared on UI_SCALE_CHANGED / DISPLAY_SIZE_CHANGED).
+do
+	local pixelCache = {}
+	local function clearPixels()
+		for k in pairs(pixelCache) do pixelCache[k] = nil end
 	end
-	return 1
+	if ns.RegisterEvent then
+		ns.RegisterEvent("UI_SCALE_CHANGED", clearPixels)
+		ns.RegisterEvent("DISPLAY_SIZE_CHANGED", clearPixels)
+	end
+	function Theme.Pixel(region)
+		local scale = region and region.GetEffectiveScale and region:GetEffectiveScale() or 1
+		local hit = pixelCache[scale]
+		if hit then return hit end
+		if PixelUtil and PixelUtil.GetNearestPixelSize then
+			local ok, v = pcall(PixelUtil.GetNearestPixelSize, 1, scale, 1)
+			if ok and v and v > 0 then
+				pixelCache[scale] = v
+				return v
+			end
+		end
+		return 1
+	end
 end
 
 -- A border as four edge textures, kept on frame.psBorder: one physical
@@ -2559,8 +2640,11 @@ local SKIN_PAINT = {
 		inset = function(f)
 			fill(f):SetVertexColor(1, 1, 1, 0.04)
 		end,
+		-- Over its own window a faint wash; psOnWorld (the travel button under
+		-- the arrow, Nav/Prompts.lua) stands on the game world, bright ground
+		-- too: Halo's solid menu ground, so its words read there.
 		button = function(f)
-			fill(f):SetVertexColor(Theme.Color("control"))
+			fill(f):SetVertexColor(Theme.Color(f.psOnWorld and "menuBg" or "control"))
 			Theme.Border(f, Theme.Color("border"))
 			hoverWash(f)
 		end,
@@ -2745,10 +2829,10 @@ local function kitGameArt(f, o)
 		st[key] = a
 		ARTINFO[a] = { frame = f }
 		if f.HookScript then
-			f:HookScript("OnSizeChanged", function()
+			f:HookScript("OnSizeChanged", ns.Hook("size Theme f", function()
 				local info = ARTINFO[a]
 				if info and info.opts and a.tex:IsShown() then artLayout(a.tex, a.twin, info) end
-			end)
+			end))
 		end
 	end
 	local info = ARTINFO[a]
@@ -3297,7 +3381,7 @@ function Theme.RetextLater(frame)
 end
 
 local LOOKS = {
-	["ui.accent"] = true, ["ui.font"] = true, ["ui.textSize"] = true, ["ui.guideTextSize"] = true, ["ui.skin"] = true, ["ui.scheme"] = true, ["ui.bgColor"] = true, ["ui.bgOpacity"] = true,
+	["ui.accent"] = true, ["ui.font"] = true, ["ui.textSize"] = true, ["ui.guideTextSize"] = true, ["ui.pickerTextSize"] = true, ["ui.menuTextSize"] = true, ["ui.skin"] = true, ["ui.scheme"] = true, ["ui.bgColor"] = true, ["ui.bgOpacity"] = true,
 	["ui.brightness"] = true, ["ui.matchAccent"] = true, ["ui.classAccent"] = true, ["ui.matchFont"] = true,
 	["ui.border"] = true, ["ui.borderColor"] = true, ["ui.borderAccent"] = true, ["ui.borderSize"] = true,
 	["ui.band"] = true, ["ui.shadow"] = true, ["nav.arrowColor"] = true, ["nav.arrowNearColor"] = true, ["nav.mapIcons"] = true,
@@ -3384,7 +3468,7 @@ local RIVALS = {
 
 -- A skin's preset applies many settings at once (Theme.ApplySkinPreset):
 -- the palette is repainted once at its end, not once per setting.
-local batching, batchRefresh = false, false
+local Batch = { active = false, refresh = false, ends = {} }
 if ns.On then
 	ns.On("SETTING_CHANGED", function(path, value)
 		local rivals = RIVALS[path]
@@ -3395,8 +3479,8 @@ if ns.On then
 			if changed then return end
 		end
 		if Theme.IsLook(path) then
-			if batching then
-				batchRefresh = true
+			if Batch.active then
+				Batch.refresh = true
 			elseif LIVE[path] and ns.SettingLive and ns.SettingLive() then
 				queueLive()
 			else
@@ -3515,18 +3599,34 @@ if ns.RegisterEvent then
 	ns.RegisterEvent("DISPLAY_SIZE_CHANGED", function() Theme.Refresh() end)
 end
 
--- Settings written together (a skin's preset and its undo, Theme/SkinApi.lua):
--- the palette is repainted once at the end, not once per setting. -> pcall's
--- ok, err
-local function batch(fn)
-	batching, batchRefresh = true, false
+-- Settings written together (a skin's preset, its undo, a layout switch's
+-- defaults): Theme.Refresh() and listeners that register via Theme.OnBatchEnd
+-- (GuideFrame, Widgets) coalesce into one pass at the end instead of running
+-- once per setting. -> pcall's ok, err, refreshed
+function Theme.IsBatching() return Batch.active end
+function Theme.OnBatchEnd(fn)
+	if type(fn) == "function" then Batch.ends[#Batch.ends + 1] = fn end
+end
+function Batch.run(fn)
+	if Batch.active then
+		local ok, err = pcall(fn)
+		return ok, err, false
+	end
+	Batch.active, Batch.refresh = true, false
 	local ok, err = pcall(fn)
-	batching = false
-	if batchRefresh then
-		batchRefresh = false
+	Batch.active = false
+	local ends = Batch.ends
+	for i = 1, #ends do
+		local hok, herr = pcall(ends[i])
+		if not hok and geterrorhandler then geterrorhandler()(herr) end
+	end
+	local refreshed = false
+	if Batch.refresh then
+		Batch.refresh = false
+		refreshed = true
 		Theme.Refresh()
 	end
-	return ok, err
+	return ok, err, refreshed
 end
 
 -- For Theme/SkinApi.lua (the Skin API), which loads right after this file and
@@ -3567,7 +3667,7 @@ ns.ThemeInternal = {
 	veilAlpha = veilAlpha,
 	switchSkin = switchSkin,
 	type = type,
-	batch = batch,
+	batch = Batch.run,
 	field = field,
 	variantOf = variantOf,
 	previewing = previewing,

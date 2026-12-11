@@ -75,9 +75,9 @@ return {
 	["{item:3467}, from {npc:2427}"] = "{item:3467}, de {npc:2427}",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
 	["{item:3499}, from {npc:2428}"] = "{item:3499}, de {npc:2428}",
-	["Drull's ball and chain"] = "La bola y cadena de Drull",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain"] = "La bola y cadena de {npc:2238}",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "",
+	["Drull's ball and chain, on the way back west"] = "",
 	-- {item:5620} Vial of Innocent Blood
 	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
 	["{item:5620}, from the Syndicate Shadow Mages"] = "{item:5620}, de los magos oscuros de la Hermandad",
@@ -203,6 +203,7 @@ return {
 	-- ["Darthalia's next {quest:528} and Lydon's Elixir of Agony are for the next visit, at about 30."] = "La siguiente {quest:528} de Darthalia y el Elixir de agonía de Lydon son para la próxima visita, hacia el nivel 30.",
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Drull y {npc:2238} están encadenados en los edificios del patio de {area:275}. Sus cerrojos necesitan llaves: {npc:2427} lleva {item:3467} y {npc:2428}, {item:3499}; ambos están en el castillo. Mátalos y luego abre ambos cerrojos.\nDesde {area:272}, ve al sureste por las colinas de camino a {area:275}. Pícaros y vigilantes del Sindicato ocupan los campamentos del camino.",
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings; open both locks."] = "Drull y {npc:2238} están encadenados en los edificios del patio de {area:275}; abre ambos cerrojos.",
+	-- ["Drull's ball and chain"] = "La bola y cadena de Drull",
 	-- ["Follow the road south to the dwarf dig site at {area:359}. {npc:3421} hides at the south edge of the dig; {object:3646} sits at the bottom of the excavation."] = "Sigue el camino hacia el sur hasta la excavación enana de {area:359}. {npc:3421} se esconde en el borde sur de la excavación; {object:3646} está en el fondo.",
 	-- ["From {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Desde {area:272}, ve al sureste por las colinas de camino a {area:275}. Pícaros y vigilantes del Sindicato ocupan los campamentos del camino.",
 	-- ["From {zone:1454} (zeppelin from the towers outside the {zone:1458}) fly to {area:1638} and train on {area:1639}, then fly on to {area:378}."] = "Desde {zone:1454} (zepelín desde las torres a las afueras de {zone:1458}), vuela a {area:1638} y entrena en {area:1639}; luego sigue volando a {area:378}.",
@@ -240,6 +241,7 @@ return {
 	-- ["{npc:2055}, in the {object:36072}"] = "{npc:2055}, en {object:36072}",
 	-- ["{npc:2055}, in the {zone:1458}"] = "{npc:2055}, en {zone:1458}",
 	-- ["{npc:2215}: orders for {npc:270438}, on the way to Durnholde"] = "{npc:2215}: órdenes para {npc:270438}, de camino al Castillo de Durnholde",
+	-- ["{npc:2238}'s ball and chain"] = "La bola y cadena de {npc:2238}",
 	-- ["{npc:2388}: the last guide binds here, so this usually ticks at once"] = "{npc:2388}: la guía anterior te vincula aquí, así que esto suele marcarse al instante",
 	-- ["{npc:3442}, by the docks in {area:392}"] = "{npc:3442}, junto a los muelles de {area:392}",
 	-- ["{npc:5899}'s hut stands on the ridge above the quilboar watering hole, south of {area:378}, on the way to {area:359}."] = "La choza de {npc:5899} está en la cresta sobre el abrevadero de los jabaespines, al sur de {area:378}, de camino a {area:359}.",

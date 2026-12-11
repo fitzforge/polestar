@@ -68,6 +68,11 @@ fn lua_str(s: &str) -> String {
 	format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n").replace('\r', ""))
 }
 
+/// Single-line payload for LuaChunks (newlines would split a record).
+fn chunk_val(s: &str) -> String {
+	s.replace('\r', "").replace('\n', " ")
+}
+
 /// An ItemDB record; the scalar fields as JS values (`String(x)` prints them).
 #[derive(Clone)]
 pub struct Rec {
@@ -84,6 +89,9 @@ pub struct Rec {
 	pub dmin: Option<f64>,
 	pub dmax: Option<f64>,
 	pub speed: Option<f64>,
+	/// The profession skill line and rank the item requires (ItemSparse RequiredSkill,
+	/// RequiredSkillRank): `skill<line> skillRank<rank>`.
+	pub skill: Option<(f64, f64)>,
 }
 
 impl Rec {
@@ -125,6 +133,10 @@ pub fn encode(rec: &Rec) -> String {
 	if rec.unique {
 		parts.push("uniq1".into());
 	}
+	if let Some((line, rank)) = rec.skill {
+		parts.push(format!("skill{}", num_str(line)));
+		parts.push(format!("skillRank{}", num_str(rank)));
+	}
 	parts.join(" ")
 }
 
@@ -132,7 +144,8 @@ pub fn encode(rec: &Rec) -> String {
 pub fn decode(id: f64, s: &str) -> Result<Rec, String> {
 	let parts: Vec<&str> = s.split(' ').collect();
 	let n = |i: usize| V::Num(parts.get(i).map(|p| str_to_num(p)).unwrap_or(f64::NAN));
-	let mut rec = Rec { id, inv: n(0), ilvl: n(1), req: n(2), quality: n(3), cls: n(4), sub: n(5), allow: V::Num(0.0), unique: false, stats: Vec::new(), dmin: None, dmax: None, speed: None };
+	let mut rec =
+		Rec { id, inv: n(0), ilvl: n(1), req: n(2), quality: n(3), cls: n(4), sub: n(5), allow: V::Num(0.0), unique: false, stats: Vec::new(), dmin: None, dmax: None, speed: None, skill: None };
 	for tok in parts.iter().skip(6) {
 		let split = tok.find(|c: char| !c.is_ascii_alphabetic()).unwrap_or(tok.len());
 		let (name, num) = tok.split_at(split);
@@ -149,16 +162,29 @@ pub fn decode(id: f64, s: &str) -> Result<Rec, String> {
 			"speed" => rec.speed = Some(v),
 			"cls" => rec.allow = V::Num(v),
 			"uniq" => rec.unique = v == 1.0,
+			"skill" => rec.skill = Some((v, rec.skill.map_or(0.0, |s| s.1))),
+			"skillRank" => rec.skill = Some((rec.skill.map_or(0.0, |s| s.0), v)),
 			_ => rec.set_stat(untoken(name), v),
 		}
 	}
 	Ok(rec)
 }
 
-/// Era Items.lua text -> id -> record.
+/// Era Items.lua text -> id -> record (reads LuaChunks `<id>\t<entry>` lines or legacy `[id]="..."` lines).
 pub fn read_era_items(text: &str) -> Result<FxHashMap<u64, Rec>, String> {
-	let re = regex::Regex::new(r#"\[(\d+)\]="([^"]*)""#).unwrap();
 	let mut out = FxHashMap::default();
+	for line in text.lines() {
+		if let Some((id_s, body)) = line.split_once('\t') {
+			if !id_s.is_empty() && id_s.bytes().all(|b| b.is_ascii_digit()) {
+				let id = str_to_num(id_s);
+				out.insert(id as u64, decode(id, body)?);
+			}
+		}
+	}
+	if !out.is_empty() {
+		return Ok(out);
+	}
+	let re = regex::Regex::new(r#"\[(\d+)\]="([^"]*)""#).unwrap();
 	for m in re.captures_iter(text) {
 		let id = str_to_num(&m[1]);
 		out.insert(id as u64, decode(id, &m[2])?);
@@ -398,7 +424,13 @@ pub fn build_forever_pack(overlay: &[Rec], overlay_counts: Overlay, gear: &FxHas
 
 	let codex_build = codex.meta.get("build").and_then(Value::as_str).unwrap_or("?");
 	let built = codex.meta.get("builtAt").and_then(Value::as_str).map(|s| s.chars().take(10).collect::<String>()).unwrap_or_default();
-	let mut lines: Vec<String> = vec![
+	let overlay_recs: Vec<(i64, String)> = overlay.iter().map(|r| (r.id as i64, encode(r))).collect();
+	let name_recs: Vec<(i64, String)> = item_names.iter().map(|(id, n)| (*id as i64, chunk_val(n))).collect();
+	let src_recs: Vec<(i64, String)> = src.iter().map(|(id, s)| (*id as i64, chunk_val(s))).collect();
+	let quest_recs: Vec<(i64, String)> = quests.iter().map(|(id, s)| (*id as i64, chunk_val(s))).collect();
+	let npc_recs: Vec<(i64, String)> = npcs.iter().map(|(id, n)| (*id as i64, chunk_val(n))).collect();
+	let zone_recs: Vec<(i64, String)> = zones.iter().map(|(id, n)| (*id as i64, chunk_val(n))).collect();
+	let lines: Vec<String> = vec![
 		forge_guide::emit::header("lua", "forge data gear", &format!("the Forever client's item tables ({build}) and the Codex ({built})")),
 		"-- See THIRD_PARTY.md. Facts only: Forever's item stats over the Era table, computed from".into(),
 		"-- the Forever client's tables as its tooltips are, and which quests reward which gear, from".into(),
@@ -408,49 +440,20 @@ pub fn build_forever_pack(overlay: &[Rec], overlay_counts: Overlay, gear: &FxHas
 		"--   quests  \"<level> <req> <side> <zone> <reqRace> <reqClass> <dungeon>|<choices>|<items>|<name>\"".into(),
 		String::new(),
 		"local DB = Polestar and Polestar.ItemDB".into(),
-		"if not (DB and DB.Register and DB.RegisterLeveling) then return end".into(),
+		"if not (DB and DB.RegisterChunks and DB.RegisterLevelingChunks) then return end".into(),
 		String::new(),
-		"DB.Register(nil, {".into(),
+		format!("DB.RegisterChunks(nil, {})", crate::itemdb::emit_chunks(&overlay_recs)),
+		String::new(),
+		format!("DB.RegisterLevelingChunks({{ source = \"Codex\", version = {}, generated = {}, items = {}, quests = {} }}, {{", lua_str(codex_build), lua_str(&built), item_names.len(), quests.len()),
+		format!("professions = {{ {} }},", PROFESSIONS.iter().map(|p| lua_str(p)).collect::<Vec<_>>().join(", ")),
+		format!("names = {},", crate::itemdb::emit_chunks(&name_recs)),
+		format!("src = {},", crate::itemdb::emit_chunks(&src_recs)),
+		format!("quests = {},", crate::itemdb::emit_chunks(&quest_recs)),
+		format!("npcs = {},", crate::itemdb::emit_chunks(&npc_recs)),
+		format!("zones = {},", crate::itemdb::emit_chunks(&zone_recs)),
+		"})".into(),
+		String::new(),
 	];
-	for r in overlay {
-		lines.push(format!("[{}]={},", num_str(r.id), lua_str(&encode(r))));
-	}
-	lines.push("})".into());
-	lines.push(String::new());
-	lines.push(format!(
-		"DB.RegisterLeveling({{ source = \"Codex\", version = {}, generated = {}, items = {}, quests = {} }}, {{",
-		lua_str(codex_build),
-		lua_str(&built),
-		item_names.len(),
-		quests.len()
-	));
-	lines.push(format!("professions = {{ {} }},", PROFESSIONS.iter().map(|p| lua_str(p)).collect::<Vec<_>>().join(", ")));
-	lines.push("names = {".into());
-	for (id, n) in &item_names {
-		lines.push(format!("[{id}]={},", lua_str(n)));
-	}
-	lines.push("},".into());
-	lines.push("src = {".into());
-	for (id, s) in &src {
-		lines.push(format!("[{id}]={},", lua_str(s)));
-	}
-	lines.push("},".into());
-	lines.push("quests = {".into());
-	for (id, s) in &quests {
-		lines.push(format!("[{id}]={},", lua_str(s)));
-	}
-	lines.push("},".into());
-	for (name, map) in [("npcs", &npcs), ("zones", &zones)] {
-		lines.push(format!("{name} = {{"));
-		let mut ids: Vec<(&u64, &String)> = map.iter().collect();
-		ids.sort();
-		for (id, n) in ids {
-			lines.push(format!("[{id}]={},", lua_str(n)));
-		}
-		lines.push("},".into());
-	}
-	lines.push("})".into());
-	lines.push(String::new());
 	Ok(Pack { lua: lines.join("\n"), counts, warnings })
 }
 
@@ -485,10 +488,21 @@ mod tests {
 		};
 		let gear: FxHashSet<u64> = [100, 101, 102].into_iter().collect();
 		let p = build_forever_pack(&[], Overlay::default(), &gear, &FxHashMap::default(), &codex, "1.60.1.1").unwrap();
-		assert!(p.lua.contains("[7]=\"10 8 1 12 0 0 0|101,100||Seven\",\n},"), "{}", p.lua);
-		assert!(p.lua.contains("[100]=\"q7 d5x13z12\",\n[101]=\"q7 c9p6s50\",\n},"), "{}", p.lua);
-		assert!(p.lua.contains("npcs = {\n[5]=\"Wolf\",\n},\nzones = {\n[12]=\"Elwynn Forest\",\n},"), "{}", p.lua);
-		assert!(!p.lua.contains("Old list only") && !p.lua.contains("[8]="), "{}", p.lua);
+		assert!(p.lua.contains("7\t10 8 1 12 0 0 0|101,100||Seven\n]]"), "{}", p.lua);
+		assert!(p.lua.contains("100\tq7 d5x13z12\n101\tq7 c9p6s50\n]]"), "{}", p.lua);
+		assert!(p.lua.contains("npcs = {\n5, 5, [[\n\n5\tWolf\n]],\n},\nzones = {\n12, 12, [[\n\n12\tElwynn Forest\n]],\n},"), "{}", p.lua);
+		assert!(!p.lua.contains("Old list only") && !p.lua.contains("\n8\t"), "{}", p.lua);
 		assert_eq!((p.counts.quests, p.counts.items, p.counts.not_shipped), (1, 2, 1));
+	}
+
+	#[test]
+	fn read_era_items_reads_both_luachunks_and_legacy_tables() {
+		let rec = decode(1482.0, "21 24 19 3 2 7 dmin33 dmax63 speed2700").unwrap();
+		let chunked = crate::itemdb::emit_lua(std::slice::from_ref(&rec), "1.15.9.70003");
+		let from_chunks = read_era_items(&chunked).unwrap();
+		assert_eq!(encode(&from_chunks[&1482]), encode(&rec));
+		let legacy = "DB.Register({ schema = 1 }, {\n[1482]=\"21 24 19 3 2 7 dmin33 dmax63 speed2700\",\n})\n";
+		let from_legacy = read_era_items(legacy).unwrap();
+		assert_eq!(encode(&from_legacy[&1482]), encode(&rec));
 	}
 }

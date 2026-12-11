@@ -68,13 +68,16 @@ O.Grouped = G
 -- are, so saved keys, search jumps, pins and LB / RB keep working.
 G.TREE = {
 	{ key = "guiding", label = L["Guiding"], icon = "star",
-		pages = { "guide", "questing", "map", "discovery" } },
+		pages = { "guide", "questing", "map", "groundtrail", "discovery" } },
 	{ key = "qol", label = L["Quality of Life"], iconPage = "qualityoflife",
 		pages = { "qualityoflife" } },
+	-- The group finder (Polestar_Options/Quests/GroupFinder.lua), right under Quality of Life.
+	{ key = "groupfinder", label = L["Group Finder"], iconPage = "groupfinder",
+		pages = { "groupfinder" } },
 	{ key = "look", label = L["Look"], iconPage = "theme",
 		pages = { "guidewindow", "theme", "arrow", "mappins", "routelines", "buttons", "alerts", "trackers" } },
 	{ key = "setup", label = L["Setup"], iconPage = "profiles",
-		pages = { "language", "profiles", "gamepad" } },
+		pages = { "language", "sounds", "profiles", "gamepad" } },
 	-- What Polestar works with from outside it: other addons, other
 	-- players' guides, and the recorder that feeds guide authors.
 	{ key = "addons", label = L["Add-ons"], iconPage = "integrations",
@@ -99,7 +102,7 @@ local SUBTITLES = {
 	guiding = L["What Polestar does for you while you level: suggestions, quests, rewards, buttons, rares."],
 	arrowmap = L["The arrow, its routes, and what Polestar draws on the world map and the minimap."],
 	look = L["The theme every Polestar window wears, the action buttons, the alert cards and the trackers."],
-	setup = L["Language, profiles and gamepad."],
+	setup = L["Language, sounds, profiles and gamepad."],
 	addons = L["Other addons, community guides and the recorder."],
 }
 
@@ -518,45 +521,51 @@ function G.NavItems()
 				if pageShown(p) or p == B.page then foot[#foot + 1] = p end
 			end
 		else
-			local open = not hits and shown and not rail and (all or g.key == st.group)
-			local it = { key = "b:" .. g.key, label = g.label, icon = g.icon, open = open or nil, rowH = rail and 48 or 44 }
-			if hits then
-				it.count = hits[g.key] or 0
-			else
-				local _, fresh = groupCounts(g)
-				it.new = fresh > 0 or nil
-				it.markTip = it.new and L["New settings in this group"] or nil
+			local hasPage = false
+			for _, p in ipairs(g.pages) do
+				if pageShown(p) or p == B.page then hasPage = true; break end
 			end
-			if rail then
-				it.open = (not hits and shown and g.key == st.group) or nil
-				local fly = { { heading = true, label = g.label } }
-				local fp = flatPage(g)
-				if fp then
-					for _, t in ipairs(pageTabs(fp)) do fly[#fly + 1] = { key = tabKey(fp, t), label = t.name } end
+			if hasPage then
+				local open = not hits and shown and not rail and (all or g.key == st.group)
+				local it = { key = "b:" .. g.key, label = g.label, icon = g.icon, open = open or nil, rowH = rail and 48 or 44 }
+				if hits then
+					it.count = hits[g.key] or 0
 				else
-					for _, p in ipairs(g.pages) do
-						if pageShown(p) or p == B.page then fly[#fly + 1] = { key = p.key, label = p.name } end
+					local _, fresh = groupCounts(g)
+					it.new = fresh > 0 or nil
+					it.markTip = it.new and L["New settings in this group"] or nil
+				end
+				if rail then
+					it.open = (not hits and shown and g.key == st.group) or nil
+					local fly = { { heading = true, label = g.label } }
+					local fp = flatPage(g)
+					if fp then
+						for _, t in ipairs(pageTabs(fp)) do fly[#fly + 1] = { key = tabKey(fp, t), label = t.name } end
+					else
+						for _, p in ipairs(g.pages) do
+							if pageShown(p) or p == B.page then fly[#fly + 1] = { key = p.key, label = p.name } end
+						end
 					end
+					it.flyout = fly
 				end
-				it.flyout = fly
-			end
-			items[#items + 1] = it
-			-- An open group lists its pages, each with its changed count.
-			local fp = open and flatPage(g)
-			if fp then
-				for _, t in ipairs(pageTabs(fp)) do
-					local n, fresh = tabCounts(fp, t)
-					local new = (not hits and fresh > 0) or nil
-					items[#items + 1] = { key = tabKey(fp, t), label = t.name, indent = true,
-						count = n > 0 and n or nil, dot = n == 0 and G.TabDot(t) or nil, new = new, markTip = marksTip(n, new) }
-				end
-			elseif open then
-				for _, p in ipairs(g.pages) do
-					if pageShown(p) or p == B.page then
-						local n, fresh = pageCounts(p)
+				items[#items + 1] = it
+				-- An open group lists its pages, each with its changed count.
+				local fp = open and flatPage(g)
+				if fp then
+					for _, t in ipairs(pageTabs(fp)) do
+						local n, fresh = tabCounts(fp, t)
 						local new = (not hits and fresh > 0) or nil
-						items[#items + 1] = { key = p.key, label = p.name, indent = true,
-							count = n > 0 and n or nil, dot = p.dot and p.dot() or nil, new = new, markTip = marksTip(n, new) }
+						items[#items + 1] = { key = tabKey(fp, t), label = t.name, indent = true,
+							count = n > 0 and n or nil, dot = n == 0 and G.TabDot(t) or nil, new = new, markTip = marksTip(n, new) }
+					end
+				elseif open then
+					for _, p in ipairs(g.pages) do
+						if pageShown(p) or p == B.page then
+							local n, fresh = pageCounts(p)
+							local new = (not hits and fresh > 0) or nil
+							items[#items + 1] = { key = p.key, label = p.name, indent = true,
+								count = n > 0 and n or nil, dot = p.dot and p.dot() or nil, new = new, markTip = marksTip(n, new) }
+						end
 					end
 				end
 			end
@@ -1321,8 +1330,8 @@ local function tabView(p, t)
 	local refresh = v.Refresh
 	v.Refresh = function()
 		v.psReveal = B.reveal
-		-- An Essentials row's link to its home, in its row before the layout.
-		if rawget(t, "psEssentials") and G.EssentialsLinks then G.EssentialsLinks(v, t) end
+		-- A reference's link to its home (an Essentials row, a Tooltips row), in its row before the layout.
+		if G.EssentialsLinks then G.EssentialsLinks(v, t) end
 		for _, sec in ipairs(t.sections) do
 			local tg = sec.toggle
 			if tg and tg.key then B.depKeys[tg.key] = true end
@@ -1532,18 +1541,23 @@ end
 -- Reload UI beside it (the current page keeps its own)
 ---------------------------------------------------------------------------
 
--- Reload UI and ··· (made the first time the new page shows), first of the
--- header's tools: right to left, ···, Reload UI, Fold, Peek, (Move frames),
--- the switch, the search.
+-- Reload UI, ··· and the size button (made the first time the new page shows),
+-- first of the header's tools: right to left, ···, Reload UI, the size button
+-- (the window's scale and text size, as the Guides window's), Fold, Peek,
+-- (Move frames), the switch, the search.
 local function newTools()
 	local w = win()
 	if B.Menu then return end
 	B.Reload = W.IconButton(w.Header, "reload", 24, L["Reload UI"], function() if ReloadUI then ReloadUI() end end, W.HEAD_GLYPH)
 	B.Menu = W.HeaderMenu(w.Header, function() return G.MenuItems() end)
-	w.HeaderMenu, w.ReloadButton = B.Menu, B.Reload
+	B.Size = W.SizeButton(w.Header, 24, W.HEAD_GLYPH, w, "ui.menuScale", L["Settings scale"],
+		L["The settings window only; applies when you let go. Right-click to reset."], "ui.menuTextSize", L["Text size"],
+		L["The settings window's text: it multiplies Polestar's general text size."])
+	w.HeaderMenu, w.ReloadButton, w.SizeButton = B.Menu, B.Reload, B.Size
 	w.psHeadTools = w.psHeadTools or {}
 	table.insert(w.psHeadTools, 1, B.Menu)
 	table.insert(w.psHeadTools, 2, B.Reload)
+	table.insert(w.psHeadTools, 3, B.Size)
 end
 
 -- The window's header and footer for the new page (on) or the current one.
@@ -1559,6 +1573,8 @@ local function headerMode(on)
 	w.psSearchFirst = on or nil
 	B.Menu:SetShown(on)
 	B.Reload:SetShown(on)
+	B.Size:SetShown(on)
+	if not on and rawget(B.Size, "Sizes") then B.Size.Sizes:Hide() end
 	local move = rawget(w, "MoveButton")
 	if move then move:SetShown(not on) end
 	if rawget(w, "HeaderTools") then w.HeaderTools.Place() end
@@ -1566,12 +1582,9 @@ local function headerMode(on)
 	if not on then K.renderFooter(nil) end
 end
 
--- What ··· holds: Settings scale (a slider in the menu itself, written when the
--- drag ends: it rescales the window and the menu it sits in), Move frames,
--- then the two resets, each asking first and naming its scope (the page on
--- screen; the profile in use).
-local MENU_SCALE = { kind = "slider", key = "ui.menuScale", label = L["Settings scale"], icon = "sliders",
-	min = 0.7, max = 1.4, step = 0.05, release = true, format = function(v) return floor(v * 100 + 0.5) .. "%" end }
+-- What ··· holds: Move frames, then the two resets, each asking first and
+-- naming its scope (the page on screen; the profile in use). The scale is the
+-- header's size button (B.Size).
 function G.MenuItems()
 	local M = ns.Movers
 	local p = G.Current() or O.page
@@ -1579,7 +1592,6 @@ function G.MenuItems()
 	-- on screen for Reset this page to name.
 	local hidden = st.filter == "changed"
 	return {
-		{ text = L["Settings scale"], slider = MENU_SCALE },
 		{ text = L["Move frames"], icon = "resize", disabled = not (M and M.Unlock) or nil, onClick = function() O.MoveFrame(nil) end },
 		{ text = L["Reset this page\226\128\166"], icon = "reset", danger = true,
 			disabled = (hidden or not (p and K.pageShowsSetting(p))) or nil, onClick = function() O.AskResetPage(p) end },
@@ -1941,18 +1953,17 @@ ns.On("SETTING_CHANGED", function()
 	end
 end)
 
--- The pages whose settings offer a reload when the window closes (some of
--- a look's parts are drawn once, at login): the guide window and the look
--- pages. One of them changed while the window was up: on its close a
--- reload is offered, recommended, and may be skipped. Not when the window
--- only steps aside for Move frames (O.MoveFrame), whose own bar brings it
--- back.
-G.RELOAD_PAGES = { guidewindow = true, theme = true, buttons = true, alerts = true, trackers = true }
+-- A setting whose change only shows in full after a reload says so in its
+-- spec (`reload = true`): one of them changed while the window was up, and
+-- on its close a reload is offered, recommended, and may be skipped. Settings
+-- that apply live (nearly every Guide window and Look setting does) never ask.
+-- Not when the window only steps aside for Move frames (O.MoveFrame), whose
+-- own bar brings it back.
 local reloadAsk = false
 ns.On("SETTING_CHANGED", function(path)
 	if not (shown and G.On() and type(path) == "string") then return end
 	local c = O.HomeControl(path)
-	if c and c.page and G.RELOAD_PAGES[c.page.key] then reloadAsk = true end
+	if c and c.reload then reloadAsk = true end
 end)
 
 local function offerReload()

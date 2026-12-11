@@ -79,6 +79,8 @@ Polestar.Set("behavior.autoAccept", false)
 stub.login()
 E.SetGuide("test/wf")
 stub.advance(0.5)
+-- The guide index builds in the background after login (a few guides a frame); here at once.
+Polestar.Unlocks.BuildNow()
 function row(q, t)
 	for _, r in ipairs(GF.rows) do
 		if r:IsShown() and r.psGoal and r.psGoal.quest == q and r.psGoal.t == (t or "accept") then return r end

@@ -1,4 +1,4 @@
--- The dungeon heads-up (#836): the class quest heads-up's card (UI/ClassToast.lua)
+-- The dungeon heads-up (#836): the heads-up card (UI/ClassToast.lua)
 -- for a dungeon whose quests have opened to this character. "LEVEL 18 ·
 -- DUNGEON", "Ragefire Chasm is open to you", how many quests there are to
 -- pick up and where, and what they are worth ("+1.4 LEVELS", Dungeons.QuestXP),
@@ -31,10 +31,10 @@
 -- quests" opens the guide as the dungeon's page does, with every quest the
 -- game gives now: the player chose the run, so a quest two levels up comes
 -- along (Fitz, #3063); the button counts the guide's. At a level-up, after
--- DELAY seconds so the class quest heads-up goes first; at login, only for a
+-- DELAY seconds, once the game has the new level; at login, only for a
 -- dungeon that came due (its best-at level and its first quest's offer level
--- were reached) within LOGIN_LEVELS levels, after the class
--- quest heads-up and the class guide banner; after a quest of a dungeon's
+-- were reached) within LOGIN_LEVELS levels, after the class guide banner;
+-- after a quest of a dungeon's
 -- page is handed in (a prerequisite: its follow-ups there may open), only for
 -- that dungeon, after DELAY seconds so the completed flag has caught up.
 -- Only a level-up loads the Codex (the dungeons' pages and levels): the login
@@ -65,7 +65,7 @@ UI.DungeonToast = DT
 local LOGIN_LEVELS = 2 -- on login, dungeons that came due within this many levels
 local MIN_OPEN = 3 -- with quests still to open at later levels, this many open now
 local MIN_WORTH = 0.1 -- the quests to take now are worth at least this share of a level
-local DELAY = 1.5 -- after a level-up, so the class quest heads-up has the card first
+local DELAY = 1.5 -- after a level-up or a hand-in, once the game's level and quest flags have caught up
 local SIDE = { Alliance = "A", Horde = "H" }
 
 local function D() return ns.Dungeons end
@@ -323,52 +323,58 @@ local function checkable(mode)
 	return not ((C.InCombat and C.InCombat()) or (T and T.current))
 end
 
--- A check prices the quests' givers and enders from where the player stands
--- (Dungeons.PickupPlan -> ns.TravelCost -> Nav.EstimateTravel): each answer
--- Nav's cache lacks is a whole route plan, and a level-up empties the cache
--- (the walk's danger is the level's). Ragefire Chasm's at 15 was 12 plans in
--- one frame, 12-21 ms, 1.5 s after the level-up. So a check first works its
--- candidates out with at most PLANS_PER_FRAME new plans a frame (the others
--- answer nil and the pass is thrown away), a frame at a time, until a pass
--- needs none; then DT.Check runs as before on the cached answers and finds
--- the same card (Nav keeps them CACHE_SECONDS, 5 s). Without Nav (straight
--- lines, no plans) or after MAX_PASSES, DT.Check at once.
+-- A check prices the quests' givers and enders from where the player stands,
+-- each answer Nav's cache lacks a whole route plan, and a level-up empties
+-- the cache (the walk's danger is the level's). Ragefire Chasm's at 15 was
+-- 12 plans in one frame, 12-21 ms, 1.5 s after the level-up. So a check makes
+-- at most PLANS_PER_FRAME new plans a frame and keeps every answer it got
+-- (Dungeons.WithKept) until it is done: a pass works its candidates out,
+-- an estimate it may not make this frame answers nil and goes on a queue; the
+-- next frames make the queued plans, PLANS_PER_FRAME a frame, and then a pass
+-- runs again on the answers kept, until a pass needs none; then DT.Check runs
+-- on those answers and finds the same card. Through 0.4.4.2 a pass was thrown
+-- away at its first refusal and the next one asked again: at level 60 the
+-- plans needed outnumbered both the passes (MAX_PASSES, two plans each) and
+-- Nav's cache, so every login worked every candidate out 30 times (100-200
+-- ms frames) and then made the rest in one frame of over a second (harness).
+-- Without Nav (straight lines, no plans) or after MAX_PASSES passes, DT.Check
+-- at once.
 local PLANS_PER_FRAME, MAX_PASSES = 2, 30
-
--- One pass: true when it needed no plan past the frame's share.
-local function warmPass(level, mode, questId)
-	local Nav, real = ns.Nav, ns.TravelCost
-	if not (Nav and Nav.EstimateKnown and Nav.EstimateTravel and real) then return true end
-	local planned, short = 0, false
-	ns.TravelCost = function(from, to)
-		if not Nav.EstimateKnown(from, to) then
-			if planned >= PLANS_PER_FRAME then
-				short = true
-				return nil
-			end
-			planned = planned + 1
-		end
-		return real(from, to)
-	end
-	local ok, err = pcall(DT.Candidates, level, mode, questId)
-	ns.TravelCost = real
-	if not ok then error(err, 0) end
-	return not short
-end
 
 -- DT.Check after its plans are made, a few a frame; done(shown) after it.
 local function checkSoon(level, mode, questId, done)
+	local Dg = D()
 	local passes = 0
-	local function pass()
-		passes = passes + 1
-		if passes < MAX_PASSES and checkable(mode) and not warmPass(level, mode, questId) then
-			ns.After(0, pass)
+	-- No Dungeons module (it didn't load): nothing to plan, DT.Check at once.
+	local kept = Dg and Dg.Kept()
+	local planning = Dg and Dg.CanBudget() or false
+	local function step()
+		if not (planning and checkable(mode)) then
+			local shown = DT.Check(level, mode, questId)
+			if done then done(shown) end
 			return
 		end
-		local shown = DT.Check(level, mode, questId)
+		if #kept.queue > 0 then
+			Dg.PlanQueued(kept, PLANS_PER_FRAME)
+			ns.After(0, step)
+			return
+		end
+		passes = passes + 1
+		if passes < MAX_PASSES then
+			local cands, whole = Dg.WithKept(kept, PLANS_PER_FRAME, DT.Candidates, level, mode, questId)
+			if not whole then
+				ns.After(0, step)
+				return
+			end
+			local c = type(cands) == "table" and cands[1] or nil
+			local shown = c ~= nil and DT.Show(c) or false
+			if done then done(shown) end
+			return
+		end
+		local shown = Dg.WithKept(kept, nil, DT.Check, level, mode, questId)
 		if done then done(shown) end
 	end
-	pass()
+	step()
 end
 
 -- Runs the waiting checks until one shows a card (the rest are dropped, as
@@ -559,6 +565,74 @@ function DT.GrindLine(guide, view, goal)
 	return c.pick
 end
 
+-- When the grind would take long (#4948, a player 1.3 levels behind the
+-- route at 5,800 XP an hour: nearly 23 hours to level 44), the dungeon leads
+-- the step: its line comes before the level goal's row and says what its
+-- quests give toward the level ("Run Wailing Caverns (17–24) with a group: 2
+-- quests, +1.4 levels toward level 21."), and the goal's row follows with the
+-- grind's time at the player's pace (UI.GoalSubline,
+-- DT.GrindLeadSeconds). Long: the XP still to grind (the goal's XP to go less
+-- what the finished quests give) at the XP tracker's rate (QoL.GetXPStats:
+-- none while it is off or has no rate yet) takes over LEAD seconds; once it
+-- leads for a goal, it keeps leading until under LEAD_BACK, so a rate that
+-- moves a little around the hour does not swap the rows at every kill. Under
+-- that, or with no dungeon to run, the step stays as it was: the grind, then
+-- "Or run ...".
+--
+--   UI.DungeonToast.GrindSeconds(goal) -> seconds | nil     the grind's time at the player's pace
+--   UI.DungeonToast.GrindLead(guide, view, goal) -> pick | nil   pick.lead: the leading line's text
+--   UI.DungeonToast.GrindLeadSeconds(goal) -> seconds | nil  the time, for the goal GrindLead last led with
+DT.LEAD, DT.LEAD_BACK = 3600, 3000
+
+function DT.GrindSeconds(goal)
+	if type(goal) ~= "table" or goal.t ~= "level" or type(goal.xpLeft) ~= "number" then return nil end
+	local xp = goal.xpLeft - (goal.readyXp or 0)
+	local Q = ns.QoL
+	if xp <= 0 or not (Q and Q.GetXPStats) then return nil end
+	local st = Q.GetXPStats()
+	local rate = type(st) == "table" and type(st.rate) == "number" and st.rate or 0
+	if rate <= 0 then return nil end
+	return xp / rate * 3600
+end
+
+-- The leading line's text for pick, grinding to level `to`: what the
+-- quests to take now give (Dungeons.QuestXP's ready ones, as the dungeon's
+-- page counts them), when known.
+local function leadText(pick, to)
+	local Dg, LT = D(), UI.LevelTip
+	local range = UI.LevelRange(pick.minLevel, pick.maxLevel)
+	if pick.take == 0 then return format(L["Run %s (%s) with a group for a faster climb to level %d."], pick.name, range, to) end
+	local xs = Dg.QuestXP and Dg.QuestXP(pick.key)
+	local levels = xs and not xs.maxed and xs.ready and xs.ready.levels or 0
+	if levels > 0 and LT and LT.Text then
+		local worth = LT.Text(levels)
+		if pick.take == 1 then return format(L["Run %s (%s) with a group: 1 quest, %s toward level %d."], pick.name, range, worth, to) end
+		return format(L["Run %s (%s) with a group: %d quests, %s toward level %d."], pick.name, range, pick.take, worth, to)
+	end
+	if pick.take == 1 then return format(L["Run %s (%s) with a group: 1 quest to pick up first."], pick.name, range) end
+	return format(L["Run %s (%s) with a group: %d quests to pick up first."], pick.name, range, pick.take)
+end
+
+function DT.GrindLead(guide, view, goal)
+	local c = grind
+	local pick = DT.GrindLine(guide, view, goal)
+	local to = tonumber(goal.level)
+	local seconds = pick and to and DT.GrindSeconds(goal)
+	local led = c.ledGoal ~= nil and c.ledStep == c.step and c.ledIndex == c.goal and c.ledGuide == c.guide
+	if not (seconds and seconds > (led and DT.LEAD_BACK or DT.LEAD)) then
+		c.ledGoal, c.ledSeconds = nil, nil
+		return nil
+	end
+	if pick.lead == nil or pick.leadTo ~= to then pick.lead, pick.leadTo = leadText(pick, to), to end
+	c.ledGoal, c.ledSeconds, c.ledGuide, c.ledStep, c.ledIndex = goal, seconds, c.guide, c.step, c.goal
+	return pick
+end
+
+function DT.GrindLeadSeconds(goal)
+	local c = grind
+	return goal ~= nil and c.ledGoal == goal and c.ledSeconds or nil
+end
+
 function DT.GrindOpen(key)
 	local Dg = D()
 	return Dg and Dg.Open and Dg.Open(key) or false
@@ -568,17 +642,31 @@ end
 -- level-up or the settings: worked out again, and the card filled again
 -- when it shows the grind step last asked about (no other card can gain or
 -- lose the line). grindSeen: the level-up's level (UnitLevel can lag the event).
-local function grindAgain()
-	grindGen = grindGen + 1
+local GRIND_DELAY = 0.6 -- defer level-up grind-line refill off the PLAYER_LEVEL_UP burst frame (#4082)
+local grindPending = false
+local function grindRefill()
 	local GF, E = UI.GuideFrame, ns.Engine
 	if not (grind.guide and GF and GF.Refill and GF.ShownStep and E and E.GetGuide) then return end
 	if GF.ShownStep() == grind.step and E.GetGuide() == grind.guide then GF.Refill() end
+end
+local function grindAgain()
+	grindGen = grindGen + 1
+	grindRefill()
+end
+local function grindLater()
+	grindGen = grindGen + 1
+	if grindPending then return end
+	grindPending = true
+	ns.After(GRIND_DELAY, function()
+		grindPending = false
+		if grind.gen ~= grindGen then grindRefill() end
+	end)
 end
 ns.On("CODEX_LOADED", grindAgain)
 ns.On("NAMES_LOADED", grindAgain)
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	grindSeen = math.max(grindSeen, tonumber(level) or 0)
-	grindAgain()
+	grindLater()
 end)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "dungeons.headsUp" or path == "dungeons.enabled" or path == "" then grindAgain() end
@@ -588,7 +676,7 @@ end)
 -- Events and the command
 ---------------------------------------------------------------------------
 
--- After the class quest heads-up (2 s) and the class guide banner (3 s);
+-- After the class guide banner (3 s);
 -- without the Codex loaded, once something loads it.
 local loggedIn, loginDue = false, false
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()
@@ -609,12 +697,22 @@ ns.On("CODEX_LOADED", function()
 	ns.After(DELAY, function() checkSoon(nil, "login") end)
 end)
 
--- A level-up's check covers a login check still due.
+-- A level-up's check covers a login check still due; back-to-back level-ups
+-- coalesce into one check at the highest level reached.
+local levelUpPending, levelUpSeq = nil, 0
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	local n = tonumber(level)
 	if not n then return end
 	loginDue = false
-	ns.After(DELAY, function() checkSoon(n, "levelup") end)
+	levelUpPending = math.max(levelUpPending or 0, n)
+	levelUpSeq = levelUpSeq + 1
+	local seq = levelUpSeq
+	ns.After(DELAY, function()
+		if levelUpSeq ~= seq then return end
+		local target = levelUpPending
+		levelUpPending = nil
+		if target then checkSoon(target, "levelup") end
+	end)
 end)
 
 -- A quest of a dungeon's page handed in may open its follow-ups there.

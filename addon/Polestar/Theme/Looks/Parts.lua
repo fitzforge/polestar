@@ -39,18 +39,24 @@ for _, k in ipairs({ "forever", "blizzard", "classic" }) do
 	METRICS[k] = GAME_METRICS
 	I.SKIN_ROLES[k] = GAME_ROLES
 end
+-- GameSkins.panel draws common-dropdown-bg 8px above the card's top edge in
+-- forever/blizzard (top border sits ~1-4px above y = 0) and a thicker tooltip
+-- rope edge in classic; legendEdge/legendEdgeY tell W.LegendHeader where to
+-- break the card's top border (#4312).
 METRICS.forever = setmetatable({ guidePad = 18, guideLitInset = 10, guideRowPad = 4, guideCheckIn = 10, guideCheckMiddle = true, guideTabs = 30,
-	guideTabInset = 5 }, { __index = GAME_METRICS })
-METRICS.blizzard = setmetatable({ guideTabClosePad = 22 }, { __index = GAME_METRICS })
-METRICS.classic = setmetatable({ guideTabCloseRest = 1 }, { __index = GAME_METRICS })
+	guideTabInset = 5, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
+METRICS.blizzard = setmetatable({ guideTabClosePad = 22, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
+METRICS.classic = setmetatable({ guideTabCloseRest = 1, legendEdge = 8, legendEdgeY = 2 }, { __index = GAME_METRICS })
 
 -- Each game look's waypoint arrow and map pins: its dart and the medallion
 -- under the map pins' glyphs (while the map icons follow the skin), mostly
 -- the client's own art ("atlas:<name>": an atlas as the client draws it,
 -- Theme.SetArt). A dart of the client's (dartArt) shows in the art's own
 -- colours while far, tinted up close and when the player picks an arrow
--- colour, with no Polestar edge round it. WoW Forever: its quest arrow and
--- the campaign quest's shield. Classic: the world map's arrow (the vanilla
+-- colour, with no Polestar edge round it. WoW Forever: its quest arrow,
+-- redrawn at 128 px on Polestar's dart (dart-forever, tools/media/skins.js:
+-- the client's is a small icon and showed soft scaled up, #3064), and the
+-- campaign quest's shield. Classic: the world map's arrow (the vanilla
 -- silver arrow, at 64 px the client's sharpest) and the minimap's dark
 -- disc. Blizzard: Polestar's own dart in the accent, the damage meter's
 -- light grey (the client has no crisp neutral arrow; its navigation arrow
@@ -63,7 +69,7 @@ METRICS.classic = setmetatable({ guideTabCloseRest = 1 }, { __index = GAME_METRI
 -- size (a dart's picture is 0.82 of its square tall, a medallion the whole
 -- of it).
 local PARTS = {
-	forever = { dart = "atlas:Minimap-QuestArrow", dartArt = true, dartScale = 1.3,
+	forever = { dart = Theme.Media("dart-forever"), dartArt = true,
 		medallion = "atlas:UI-QuestPoiCampaign-QuestNumber", medallionScale = 1.35 },
 	blizzard = { dart = Theme.Media("dart"), dartEdgeTint = { 0.08, 0.08, 0.08 }, medallion = "atlas:UI-QuestPoi-QuestNumber", medallionScale = 1.55 },
 	classic = { dart = "atlas:UI-WorldMapArrow", dartArt = true, dartScale = 1.1, medallion = "Interface\\Minimap\\UI-Minimap-Background" },

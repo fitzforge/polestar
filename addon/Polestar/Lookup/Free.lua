@@ -17,7 +17,7 @@
 --   Free.MenuItems() ; Free.RowItems(q) ; Free.ReturnTitle() ; Free.Stop()
 --   Free.Pinned() ; Free.Pin(q, on)                   -- the quest Free mode takes first (the world map's click)
 --   Free.Say(reason)                                  -- why it could not start, in chat
---   Free.State() -> CharState().free                  -- { pin, out = { [questID] = true }, from = guideId }
+--   Free.State() -> CharState().free                  -- { pin, out = { [questID] = true }, skip = { [questID] = true } | nil, from = guideId }
 --   Free.IsBackTarget(guideId) -> bool                -- a guide of a pack, not one Polestar builds
 --
 -- The way back: while any tab is active, the last guide of a pack the player
@@ -35,8 +35,12 @@ ns.RegisterDefaults("free", {
 	-- "balanced": the XP for the trip, quests started and stops shared (Polestar_FreeMode/Order.lua);
 	-- "near": the nearest quest first; "xp": the most XP a minute first
 	pick = "balanced",
-	hints = true, -- with no quest near, the zone with the most quests for your level first
+	hints = true, -- with no quest in the log to lead to, the zone with the most quests for your level first
 	details = true, -- the XP of each hand-in and a collect's low drop rate on its line
+	sound = true, -- the quest log's open and close sounds as the mode turns on and off (Polestar_FreeMode/Free.lua)
+	-- Dungeon, raid and group quests: "party" (first only while a party member has it too, else after the
+	-- quests one player does) or "normal" (ordered as any other)
+	group = "party",
 })
 
 -- The orders, in the order the window's switch steps through them.
@@ -116,6 +120,7 @@ function door.Pin(q, on) return via("Pin", q, on) end
 function door.RowItems() return nil end
 function door.Why() return nil end
 function door.MenuItems()
+	if ns.LiteMode and ns.LiteMode() then return {} end
 	return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
 		onClick = function() Free.Toggle() end } }
 end
@@ -134,15 +139,32 @@ function Free.NextPick(rule)
 	return Free.ORDERS[i % #Free.ORDERS + 1]
 end
 
+-- At the level cap XP is worth nothing: the third order ("xp") is the best
+-- rewards a minute (gold, reputation, gear upgrades), and Balanced weighs
+-- the rewards with the time (Polestar_FreeMode/Free.lua). Below it, as ever.
+function Free.Maxed()
+	local K, Lv = ns.Compat, ns.Levels
+	local level = K.GetPlayerLevel and K.GetPlayerLevel() or (UnitLevel and UnitLevel("player")) or 1
+	return Lv ~= nil and Lv.MAX_LEVEL ~= nil and level >= Lv.MAX_LEVEL
+end
+
 function Free.PickLabel(rule)
-	return (rule == "balanced" and L["Balanced"]) or (rule == "xp" and L["Most XP a minute first"]) or L["Nearest first"]
+	if rule == "xp" then return Free.Maxed() and L["Best rewards first"] or L["Most XP a minute first"] end
+	return (rule == "balanced" and L["Balanced"]) or L["Nearest first"]
 end
 
 -- What an order does, in one line (the page, under its switch).
 function Free.PickRule(rule)
-	return (rule == "balanced" and L["The best trip first: XP for the walk, quests started and stops shared."])
-		or (rule == "xp" and L["The most XP for each minute of walking and work first."])
-		or L["The quest you reach soonest first, its neighbours after it."]
+	local maxed = Free.Maxed()
+	if rule == "balanced" then
+		return maxed and L["The best trip first: rewards for the walk, quests started and stops shared."]
+			or L["The best trip first: XP for the walk, quests started and stops shared."]
+	end
+	if rule == "xp" then
+		return maxed and L["The best rewards (gold, reputation, gear upgrades) for each minute of walking and work first."]
+			or L["The most XP for each minute of walking and work first."]
+	end
+	return L["The quest you reach soonest first, its neighbours after it."]
 end
 
 function Free.SetPick(rule)
@@ -159,4 +181,4 @@ ns.RegisterCommand("free", function(arg)
 	local ok, why = Free.Load()
 	if not ok then return Free.Say(why) end
 	Free.Command(arg)
-end, L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"])
+end, L["Free mode: follow your own quests (on, off, balanced, nearest, xp, rewards)"])

@@ -56,7 +56,7 @@ return {
 	-- Step 11: Reagent Pouch
 	-- {spell:348} Immolate · {area:371} Dustwind Cave · {area:362} Razor Hill · {area:817} Skull Rock · {zone:1454} Orgrimmar
 	-- plural, as words: Burning Blade Cultists = {npc:3199} Burning Blade Cultist
-	["The Burning Blade Cultists (level 10-11, they call imps and cast {spell:348}) live deep in {area:371} north of {area:362}: climb the ramp just north-east of town and stay on the high ground above the ravines. The orcs at the cave mouth are not cultists; the cultists are further in, off to the left. Three kills in four drop a pouch. {area:817} by {zone:1454} is the wrong cave."] = "Die Burning Blade Cultists (Stufe 10-11, sie rufen Wichtel und wirken {spell:348}) leben tief in {area:371} nördlich von {area:362}: Steig die Rampe direkt nordöstlich der Stadt hinauf und bleib auf dem hohen Gelände über den Schluchten. Die Orcs am Höhleneingang sind keine Kultisten; die Kultisten sind weiter drinnen, links. Drei von vier Kills lassen einen Beutel fallen. {area:817} bei {zone:1454} ist die falsche Höhle.",
+	["The Burning Blade Cultists (level 10-11, they call imps and cast {spell:348}) live deep in {area:371} north of {area:362}: climb the ramp just north-east of town and stay on the high ground above the ravines. The orcs at the cave mouth are not cultists; the cultists are further in, off to the left. Three kills in four drop a pouch. {area:817} by {zone:1454} is the wrong cave."] = "Die Kultisten der Burning Blade (Stufe 10-11, sie rufen Wichtel und wirken {spell:348}) leben tief in {area:371} nördlich von {area:362}: Steig die Rampe direkt nordöstlich der Stadt hinauf und bleib auf dem hohen Gelände über den Schluchten. Die Orcs am Höhleneingang sind keine Kultisten; die Kultisten sind weiter drinnen, links. Drei von vier Kills lassen einen Beutel fallen. {area:817} bei {zone:1454} ist die falsche Höhle.",
 
 	-- Step 12: Telf Joolam
 	-- {npc:5900} Telf Joolam · {quest:1464} Fire Sapta
@@ -82,7 +82,7 @@ return {
 	-- {object:61934} Brazier of the Dormant Flame
 	["The {object:61934}"] = "{object:61934}",
 	-- {object:61934} Brazier of the Dormant Flame · {item:277329} Torch of Eternal Flame
-	["The {object:61934} on the plateau takes the ember with the torch in the bags. The next quest, the lit {item:277329}, does not open by itself: it takes a second click."] = "",
+	["The {object:61934} on the plateau takes the ember with the torch in the bags. The next quest, the lit {item:277329}, does not open by itself: it takes a second click."] = "Der {object:61934} auf dem Plateau nimmt die Glut mit der Fackel in den Taschen auf. Die nächste Quest, das entzündete {item:277329}, öffnet sich nicht von selbst: Sie braucht einen zweiten Klick.",
 
 	-- Step 16: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {item:5176} Fire Totem
@@ -109,7 +109,7 @@ return {
 	-- Step 21: Kuramaa
 	-- {object:660848} Kuramaa's Stump (no name in this language: may be words) · {area:16638} Valanaar · {npc:268605} Kuramaa · {spell:8050} Flame Shock
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
-	["{object:660848} is the twisted stump on the hilltop by the Shen'dar Highlands Anchor Pylon, west of {area:16638}, in the hills south of the Windsong Crawlers' lakes. Knock on it to call {npc:268605} (level 10). The spirit shrugs off most magic: only fire hurts it, so keep {spell:8050} on it. Take its wooden mask."] = "{object:660848} ist der verdrehte Baumstumpf auf der Hügelkuppe beim Shen'dar-Highlands-Ankerpylon, westlich von {area:16638}, in den Hügeln südlich der Seen der Windsong Crawlers. Klopf darauf, um {npc:268605} (Stufe 10) zu rufen. Der Geist wehrt die meiste Magie ab: Nur Feuer verletzt ihn, also halte {spell:8050} auf ihm. Nimm seine Holzmaske.",
+	["{object:660848} is the twisted stump on the hilltop by the Shen'dar Highlands Anchor Pylon, west of {area:16638}, in the hills south of the Windsong Crawlers' lakes. Knock on it to call {npc:268605} (level 10). The spirit shrugs off most magic: only fire hurts it, so keep {spell:8050} on it. Take its wooden mask."] = "{object:660848} ist der verdrehte Baumstumpf auf der Hügelkuppe beim Shen'dar-Highlands-Ankerpylon, westlich von {area:16638}, in den Hügeln südlich der Seen der Windweisenkriecher. Klopf darauf, um {npc:268605} (Stufe 10) zu rufen. Der Geist wehrt die meiste Magie ab: Nur Feuer verletzt ihn, also halte {spell:8050} auf ihm. Nimm seine Holzmaske.",
 	-- {object:660848} Kuramaa's Stump (no name in this language: may be words)
 	["{object:660848}: knock on the bark"] = "{object:660848}: klopf auf die Rinde",
 
@@ -117,7 +117,7 @@ return {
 	-- {object:148418} Eternal Flame
 	["The {object:148418}"] = "{object:148418}",
 	-- {object:148418} Eternal Flame · {npc:268679} Brazier of Eternal Flame · {npc:252382} Sessaria Skystride · {area:16638} Valanaar · {npc:268592} Olariaan Swiftburn
-	["Once taken, the {object:148418} lasts six minutes, so the walk to the {npc:268679} beside {npc:252382} in {area:16638} has no room for detours. If it runs out, the quest can be taken again from {npc:268592}."] = "",
+	["Once taken, the {object:148418} lasts six minutes, so the walk to the {npc:268679} beside {npc:252382} in {area:16638} has no room for detours. If it runs out, the quest can be taken again from {npc:268592}."] = "Einmal angenommen hält {object:148418} sechs Minuten, der Weg zum {npc:268679} neben {npc:252382} in {area:16638} lässt also keine Umwege zu. Wenn die Zeit abläuft, kannst du die Quest bei {npc:268592} erneut annehmen.",
 	-- {npc:268679} Brazier of Eternal Flame · {area:16638} Valanaar
 	["the ritual, then the {npc:268679} in {area:16638}"] = "das Ritual, dann {npc:268679} in {area:16638}",
 

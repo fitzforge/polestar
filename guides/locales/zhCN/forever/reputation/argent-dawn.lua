@@ -16,13 +16,13 @@ return {
 	-- {quest:5401} Argent Dawn Commission
 	["{quest:5401} (Alliance)"] = "{quest:5401}（联盟）",
 	-- {npc:10840} Argent Officer Pureheart · {area:3197} Chillwind Camp · {zone:1422} Western Plaguelands · {object:2160} The Argent Dawn · {npc:11039} Duke Nicholas Zverenhoff · {area:2268} Light's Hope Chapel
-	["{npc:10840} stands in {area:3197}, in the south of the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "",
+	["{npc:10840} stands in {area:3197}, in the south of the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "{npc:10840} 在 {zone:1422} 南部的 {area:3197}。所有人的 {object:2160} 初始声望都是中立200点。只有装备银色黎明委任徽章时，才会掉落天灾石。{area:2268} 的 {npc:11039} 也会给同样的徽章，只能选一处领取。",
 
 	-- Step 2: Argent Dawn Commission (Horde)
 	-- {quest:5405} Argent Dawn Commission
 	["{quest:5405} (Horde)"] = "{quest:5405}（部落）",
 	-- {npc:10839} Argent Officer Garush · {area:152} Bulwark · {zone:1420} Tirisfal Glades · {zone:1422} Western Plaguelands · {object:2160} The Argent Dawn · {npc:11039} Duke Nicholas Zverenhoff · {area:2268} Light's Hope Chapel
-	["{npc:10839} stands at the {area:152}, on the road from {zone:1420} into the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "",
+	["{npc:10839} stands at the {area:152}, on the road from {zone:1420} into the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "{npc:10839} 在 {area:152}，就在从 {zone:1420} 通往 {zone:1422} 的路上。所有人的 {object:2160} 初始声望都是中立200点。只有装备银色黎明委任徽章时，才会掉落天灾石。{area:2268} 的 {npc:11039} 也会给同样的徽章，只能选一处领取。",
 
 	-- Step 3: Neutral to Friendly: Scourge of the Western Plaguelands
 	-- {zone:1422} Western Plaguelands
@@ -30,6 +30,7 @@ return {
 	-- {area:199} Felstone Field · {area:200} Dalson's Tears · {area:202} Writhing Haunt · {area:201} Gahrron's Withering · {quest:5510} Minion's Scourgestones · {npc:10838} Commander Ashlam Valorfist · {area:3197} Chillwind Camp
 	-- plural, as words: Scourge Cauldrons = {object:176392} Scourge Cauldron
 	["Every Scourge kill in the Plaguelands gives 5 reputation (named ones 15), from the level 50 ghouls and skeletons up; at level 60 pick the level 53 and up ones, since in Classic grey mobs give only about a fifth. Neutral to Friendly is 2,800: about 560 kills, fewer with the Plaguelands quests on the way. The densest Scourge stand around the four Scourge Cauldrons: {area:199} west of Andorhal (skeletons, 50-53), {area:200} north of Andorhal (zombies and ghouls, 52-55), the {area:202} in the south (ghouls, 54-55) and {area:201} in the east (ghosts, 56-57). Keep every Scourgestone and every quest you can save: turn-ins never stop counting, kills do. {quest:5510} drop from about four in ten of these Scourge, Invader's from about a third of the level 56 and up ones. If you die, take the Commission off and put it back on: it can lose its effect. Paladins (Human and Dwarf): {npc:10838} at {area:3197} asks 20 {quest:5510} once for Dispelling Evil, 100 reputation instead of 25. The Legacy perk Diplomat adds up to 10% to every gain."] = "在瘟疫之地，每击杀一只天灾怪物获得5声望（有名字的怪物15），从50级食尸鬼和骷髅起都算；60级时应选53级及以上的，因为经典旧世中灰色怪物只提供约五分之一声望。从中立到友善需要2,800声望：大约560次击杀，沿途做瘟疫之地任务可减少所需击杀数。天灾最密集的地方在四口瘟疫之锅周围：安多哈尔西面的 {area:199}（骷髅，50—53级）、安多哈尔北面的 {area:200}（僵尸和食尸鬼，52—55级）、南面的 {area:202}（食尸鬼，54—55级）和东面的 {area:201}（幽灵，56—57级）。保留所有天灾石，并尽可能留着任务：交还始终能获得声望，击杀则有上限。这些天灾怪物掉落 {quest:5510} 的概率约为十分之四；56级及以上怪物掉落侵略者的天灾石的概率约为三分之一。如果死亡，请卸下委任徽章再重新装备：它可能会失效。圣骑士（人类和矮人）：{area:3197} 的 {npc:10838} 会在“驱散邪恶”中一次性索要20个 {quest:5510}，奖励100声望，而非25。传承特权外交家会使每次声望获取最多提高10%。",
+	["Scourgestones drop only while you wear it"] = "",
 	-- {quest:5510} Minion's Scourgestones
 	["{quest:5510}: keep them"] = "{quest:5510}：留着它们",
 	-- {area:201} Gahrron's Withering

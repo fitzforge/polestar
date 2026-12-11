@@ -1084,6 +1084,33 @@ emit({ text = plain(r.Text:GetText()), icon = r.Icon:GetTexture(), coord = r.Ico
 	assert.deepEqual(out.tip, { link: 'enchant:7418', spell: false, owner: true, shown: true });
 });
 
+test('an enchant craft row and its tooltip use the client spell name, with the authored name as a fallback', () => {
+	const { emitted: [out] } = runAddon({
+		before: 'GetLocale = function() return "zhCN" end',
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', { name: 'Polestar_zhCN', files: ['Interface.lua'] }],
+		script: script(`${ICONS}
+${ENCHANTER}
+local name = "附魔护腕 - 劣质耐力"
+C_Spell.GetSpellName = function(id) if id == 7418 then return name end end
+`, `${ROW_OF}
+at(4); GF.Layout(); stub.advance(1)
+local row = GF.RegionFrame("stretch").Row
+local tip = hover(row)
+local lines = {}
+for _, line in ipairs(GameTooltip.lines) do lines[#lines + 1] = plain(line) end
+local text = plain(row.Text:GetText())
+name = nil
+local fallback = E.KindModel("stretch", E.GetStepView(4), "profession").name
+emit({ text = text, lines = lines, link = tip.link, fallback = fallback })
+`, ENCHANTING, 'test/enchant'),
+	});
+	assert.match(out.text, /^制作附魔护腕 - 劣质耐力/);
+	assert.ok(out.lines.some((line) => line.startsWith('制作附魔护腕 - 劣质耐力')), 'the tooltip repeats the localized row');
+	assert.equal(out.link, 'enchant:7418');
+	assert.equal(out.fallback, 'Enchant Bracer - Inferior Stamina');
+});
+
 test('a recipe the client has no enchant: link for hovers as its spell\'s own tooltip', () => {
 	const out = enchant(`
 at(4); GF.Layout(); stub.advance(1)
@@ -1210,7 +1237,8 @@ GF.Layout(); stub.advance(1); GF.Layout()
 local head = GF.TitleRow()
 local window = Polestar.Theme.GuideParts().window
 local node = false
-for _, child in ipairs({ window:GetChildren() }) do
+-- The rail lives in the window's body (its scroll child, #3007).
+for _, child in ipairs({ (Polestar.Theme.GuideParts().body or window):GetChildren() }) do
 	for _, t in ipairs({ child:GetRegions() }) do
 		local _, rel = t:GetPoint(1)
 		if head and rel == head.Text and t:IsShown() then node = true end
@@ -1237,7 +1265,7 @@ at(3); GF.Layout(); stub.advance(1); GF.Layout()
 local row, head = GF.rows[1], GF.TitleRow()
 local window = Polestar.Theme.GuideParts().window
 local node = false
-for _, child in ipairs({ window:GetChildren() }) do
+for _, child in ipairs({ (Polestar.Theme.GuideParts().body or window):GetChildren() }) do
 	for _, t in ipairs({ child:GetRegions() }) do
 		local _, rel = t:GetPoint(1)
 		if rel == row.Text and t:IsShown() then node = true end

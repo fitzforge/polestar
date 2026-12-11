@@ -169,6 +169,17 @@ local function newEntry(q)
 			}
 		end
 	end
+	-- The creatures an objective's target rises from (F.RAISED_BY): its `from`.
+	local raised = r and r[F.RAISED_BY]
+	if type(raised) == "table" then
+		for i = 1, #raised - 1, 2 do
+			local o = e.objs[raised[i]]
+			if o then
+				o.from = o.from or {}
+				o.from[#o.from + 1] = raised[i + 1]
+			end
+		end
+	end
 	return e
 end
 
@@ -412,6 +423,57 @@ local function push(t, id, o)
 	list[#list + 1] = o
 end
 
+-- An item objective's droppers and the objects that give it.
+local function indexItem(o)
+	push(index.item, o.id, o)
+	local r = Q.ItemRecord(o.id)
+	if not r then return end
+	local nd = r[2] or 0
+	for k = 1, nd do push(index.npc, r[1 + 2 * k], o) end
+	local j = 3 + 2 * nd
+	for k = 1, (r[j] or 0) do
+		local obj = r[j + 2 * k - 1]
+		push(index.object, obj, o)
+		-- Matched against the object tooltip's name: the client's language.
+		-- A record can have no name (QuestieDB lacks some): nothing to match.
+		local name = Q.EntityName(-obj)
+		if name then push(index.objectName, name, o) end
+	end
+end
+
+-- The items Polestar's current guide step still collects for a quest in the
+-- log that works with them without asking for them (no objective counts them:
+-- the step's `collect` names no quest, QuestDB.UsesOnly). Grim Message's only
+-- objective is placing the pike; the twenty Witherbark Skulls it takes are the
+-- step's, so their trolls had no nameplate icon or tooltip line (#4386; the
+-- spawn markers read the same, Maps/MobMarkers.lua stepUses). Each is an item
+-- objective of that quest for the indexes, counted as the step counts it, until
+-- the collect is done or skipped. -> { o, ... } and a key that changes with them.
+local stepUsed, stepUsedKey = {}, ""
+local function readStepUses()
+	for i = #stepUsed, 1, -1 do stepUsed[i] = nil end
+	local E = ns.Engine
+	local s = E and E.GetStepIndex and E.GetStepIndex()
+	local view = s and next(entries) and E.GetStepView(s, true)
+	if not view then return "" end
+	local key = ""
+	for _, g in ipairs(view.goals or {}) do
+		if g.t == "collect" and g.item and not g.quest and g.status ~= "done" and g.status ~= "skipped" and g.status ~= "na" then
+			for q, e in pairs(entries) do
+				if Q.UsesOnly(q, g.item) then
+					local p = g.progress
+					local cur, max = p and p.cur or 0, p and p.max or 1
+					stepUsed[#stepUsed + 1] = { q = q, entry = e, kind = KIND_ITEM, id = g.item, count = max,
+						name = entityName(KIND_ITEM, g.item), cur = cur, max = max, done = false, used = true }
+					key = key .. q .. ":" .. g.item .. ":" .. cur .. "/" .. max .. ";"
+					break
+				end
+			end
+		end
+	end
+	return key
+end
+
 local function rebuildIndex()
 	for _, t in pairs(index) do
 		for k in pairs(t) do t[k] = nil end
@@ -425,6 +487,10 @@ local function rebuildIndex()
 		end
 		for i = 1, #e.objs do
 			local o = e.objs[i]
+			-- A mob whose death raises the objective's target is the one to
+			-- look for: its tooltip and nameplate name the objective (#4745:
+			-- Defenders of Darrowshire's spirits rise from ghouls and flayers).
+			for k = 1, o.from and #o.from or 0 do push(index.npc, o.from[k], o) end
 			if o.kind == KIND_KILL then
 				push(index.npc, o.id, o)
 			elseif o.kind == KIND_TALK then
@@ -433,25 +499,23 @@ local function rebuildIndex()
 				push(index.object, o.id, o)
 				if o.name then push(index.objectName, o.name, o) end
 			elseif o.kind == KIND_ITEM then
-				push(index.item, o.id, o)
-				local r = Q.ItemRecord(o.id)
-				if r then
-					local nd = r[2] or 0
-					for k = 1, nd do push(index.npc, r[1 + 2 * k], o) end
-					local j = 3 + 2 * nd
-					for k = 1, (r[j] or 0) do
-						local obj = r[j + 2 * k - 1]
-						push(index.object, obj, o)
-						-- Matched against the object tooltip's name: the client's language.
-						-- A record can have no name (QuestieDB lacks some): nothing to match.
-						local name = Q.EntityName(-obj)
-						if name then push(index.objectName, name, o) end
-					end
-				end
+				indexItem(o)
 			end
 		end
 	end
+	stepUsedKey = readStepUses()
+	for i = 1, #stepUsed do indexItem(stepUsed[i]) end
 end
+
+-- The guide's step moved or its counts changed: what it collects for the log's
+-- quests is read again, and tooltips and nameplates with it.
+local function stepMoved()
+	if not running or not Q.IsLoaded() then return end
+	if readStepUses() == stepUsedKey then return end
+	rebuildIndex()
+	ns.Fire("QUESTDB_UPDATED")
+end
+for _, msg in ipairs({ "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED" }) do ns.On(msg, stepMoved) end
 
 -- Objectives (in the log) an NPC / item / object is for; nil when none.
 function Q.ObjectivesForNpc(id) return id and index.npc[id] or nil end
@@ -498,13 +562,20 @@ function Q.PinnedQuest(pin)
 	return pinned
 end
 
+-- Whether a click on a pin shown by `owner` (its frame; nil: an objective
+-- area or hull, which have none) is the world map's: the minimap's copies of
+-- the pins take no Free mode click.
+local function onWorldMap(owner)
+	local P = ns.Pins
+	return not owner or (P and P.WorldPinOf and P.WorldPinOf(owner)) ~= nil
+end
+
 -- A left click on a held quest's objective area or pin (a mouse on the world
 -- map; not with a modifier, Journey's) while Free mode is on makes it Free
 -- mode's first quest (the existing Pin to the top); clicked again, it is unpinned.
 function Q.PinClick(pin, button, owner)
 	if button ~= "LeftButton" or IsShiftKeyDown() or IsAltKeyDown() or IsControlKeyDown() then return end
-	local P = ns.Pins
-	if owner and not (P and P.WorldPinOf and P.WorldPinOf(owner)) then return end
+	if not onWorldMap(owner) then return end
 	local q, pinned = clickQuest(pin)
 	if q and Q.PinnedQuest(pin) ~= nil then ns.Free.Pin(q, not pinned) end
 end
@@ -530,8 +601,10 @@ local function addTooltipLines(tt, pin)
 			tt:AddLine("  " .. what .. Q.ProgressText(ref), dim.r, dim.g, dim.b)
 		end
 	end
-	-- A held quest's pin: a click pins it in Free mode (Q.PinClick).
-	local free = pin.kind ~= "available" and Q.PinnedQuest(pin)
+	-- A held quest's pin on the world map: a click pins it in Free mode
+	-- (Q.PinClick); the minimap's tooltip promises no click.
+	local free
+	if pin.kind ~= "available" and onWorldMap(tt.GetOwner and tt:GetOwner()) then free = Q.PinnedQuest(pin) end
 	if free ~= nil then
 		tt:AddLine(free and ns.L["Click to unpin it from Free mode"] or ns.L["Click to make it Free mode's first quest"], dim.r, dim.g, dim.b)
 	end
@@ -744,7 +817,8 @@ end
 -- (Nav/Regions.lua, as the guide's spawn regions). qol.objectiveSpots picks
 -- how they draw:
 --   "groups" (default): a region of GROUP_MIN or more spots is one soft area
---     in the theme's accent with one marker at its centre; fewer stay markers.
+--     in the theme's accent with one marker at its centre. Sources that fit
+--     inside one minimum-radius spot share a compact icon. Fewer stay markers.
 --   "icons": every spot its own marker, no areas.
 --   "areas": every region an area and no marker (vendors and event points,
 --     which spread over nothing, stay markers).
@@ -766,6 +840,7 @@ end
 -- keys of its spots and reused while a rebuild still has the region. A step
 -- change or a setting only restyles.
 local GROUP_MIN, GROUP_WORK = 3, 250000
+local COMPACT_SPOT_SCALE = 0.75
 local SPOT_MODES = { groups = true, icons = true, areas = true }
 Q.GROUP_MIN = GROUP_MIN
 
@@ -793,10 +868,22 @@ end
 -- Scratch for addRegion: refs already listed, names already in the header.
 local hasRef, heads, named = {}, {}, {}
 
+-- The packed database lists each creature's clusters separately. Nearby
+-- sources for one objective can share the same physical spot.
+local function fitsOneSpot(region, members, radius)
+	for i = 1, #members do
+		local pin = members[i]
+		local reach = radius - (pin.radius or 0)
+		local dx, dy = pin.wx - region.wx, pin.wy - region.wy
+		if reach < 0 or dx * dx + dy * dy > reach * reach then return false end
+	end
+	return true
+end
+
 -- One region of member pins: the area, and its centre marker under the
 -- glyph of the highest-ranked member, naming every member's mob or object
 -- and listing every quest objective they serve. Kept in regionPool by sig.
-local function addRegion(cr, members)
+local function addRegion(cr, members, minRadius)
 	local rg, n = cr.rg, #members
 	local g = regionPool[cr.sig]
 	if not g then
@@ -832,6 +919,7 @@ local function addRegion(cr, members)
 	end
 	if n >= GROUP_MIN then
 		for m = 1, n do grouped[members[m]] = true end
+		g.compact = fitsOneSpot(rg, members, minRadius)
 		local s = STYLE[style]
 		local pin = g.pin
 		if not pin then
@@ -927,7 +1015,7 @@ local function buildRegions()
 					local idx = cr.rg.members
 					for m = 1, #idx do members[m] = pins[idx[m]] end
 					for m = #members, #idx + 1, -1 do members[m] = nil end
-					addRegion(cr, members)
+					addRegion(cr, members, R.MIN_RADIUS)
 				end
 			end
 		end
@@ -1258,14 +1346,16 @@ local function flatten(layer)
 			if pin or mode == "areas" then
 				local focus
 				if pin then
-					stylePin(pin, highlight, dim, sizeK)
+					stylePin(pin, highlight, dim, g.compact and sizeK * COMPACT_SPOT_SCALE or sizeK)
 					out[#out + 1] = pin
 					focus = pin.focus
 				else
 					focus = focusWith(g.area, highlight, dim)
 				end
-				g.area.color = focus == "dim" and faded or plain
-				out[#out + 1] = g.area
+				if not pin or not g.compact then
+					g.area.color = focus == "dim" and faded or plain
+					out[#out + 1] = g.area
+				end
 			end
 		end
 	end
@@ -1556,3 +1646,4 @@ ns.OnInit(function()
 end)
 
 ns.OnLogin(enable)
+ns.On("MODE_CHANGED", enable)

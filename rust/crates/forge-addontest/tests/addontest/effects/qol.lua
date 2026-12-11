@@ -59,6 +59,7 @@ local SPELLS = {
 }
 local flashes = 0
 local ridings = 0
+local marksShown = 0
 return {
 	setup = function()
 		q, QoL = stub.qol, Polestar.QoL
@@ -83,6 +84,7 @@ return {
 		}
 		FlashClientIcon = function() flashes = flashes + 1 end
 		Polestar.On("RIDING_DUE", function() ridings = ridings + 1 end)
+		Polestar.On("SHOW_MARKS", function() marksShown = marksShown + 1 end)
 	end,
 	probes = {
 		-- A flight master's gossip (a taxi option among others): the flight map opened.
@@ -246,6 +248,15 @@ return {
 			stub.advance(0.1)
 			return flashes - before
 		end,
+		-- Breath runs under the ten-second mark with the warning on: the raid warning sound.
+		["qol.breathWarningSound"] = { with = { ["qol.breathWarning"] = true }, probe = function()
+			local before = #stub.sounds
+			stub.fire("MIRROR_TIMER_START", "BREATH", 9000, 30000, -1, false, "Breath")
+			stub.advance(0.5)
+			stub.fire("MIRROR_TIMER_STOP", "BREATH")
+			stub.advance(0.1)
+			return #stub.sounds - before
+		end },
 		["qol.autoReleasePvP"] = function()
 			q.calls = {}
 			s.battleground = true
@@ -352,6 +363,8 @@ return {
 			M.Set(3, nil)
 			return mark
 		end,
+		-- Marked items' Show: the marks' window asked for (SHOW_MARKS; UI/Marks.lua, not in this environment, draws it).
+		["Quality of Life:Marked items"] = { press = true, probe = function() return marksShown end },
 		-- The flight map on a step flying to Lakeshire, its node marked: the flight taken.
 		["qol.flightAutoTake"] = function()
 			q.step({ { t = "fly", location = "Lakeshire" } })
@@ -392,6 +405,15 @@ return {
 			local said = stub.messages[#stub.messages] or ""
 			if said:find("tracker is off", 1, true) then return "the tracker is off" end
 			return said:find("Level %d+: ") and "the session's pace" or said
+		end,
+		-- Enchanting your own item over an enchant: the game's question answered.
+		["qol.autoReplaceEnchant"] = function()
+			q.calls = {}
+			q.showPopup("REPLACE_ENCHANT")
+			stub.fire("REPLACE_ENCHANT", "Minor Stamina", "Lesser Agility")
+			stub.runTimers()
+			q.shownPopups.REPLACE_ENCHANT = nil
+			return calls("ReplaceEnchant")
 		end,
 		["Quality of Life:Reset session"] = { press = true, prepare = function() q.gainXP(50); stub.advance(0.2) end,
 			probe = function() local st = QoL.GetXPStats(); return st and st.sessionXP or false end },

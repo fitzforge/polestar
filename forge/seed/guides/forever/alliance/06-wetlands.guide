@@ -149,7 +149,7 @@ step Menethil Harbor
   accept 98221                            -- Captain Stoutfist: From the Ashes, the Attack Plans in the Angerfang Encampment
   accept 281                              -- Karl Boran, on the pier north of the inn
   accept 471                              -- James Halloran, by the docks
-  accept 98208                            -- Sylessa Duskwhisper, beside James Halloran by the docks
+  accept 98208                            -- Sylessa Duskwhisper, upstairs in the building beside James Halloran by the docks
 
 step Harlo Barnaby
   zone Wetlands
@@ -208,7 +208,7 @@ step Menethil Harbor
   tip In from the north: James Halloran by the docks, Karl Boran on the pier, Captain Stoutfist in the keep, then First Mate Fitzsimmons in the inn.
   turnin 471                              -- James Halloran
   accept 98072
-  turnin 98208                            -- Sylessa Duskwhisper, beside him
+  turnin 98208                            -- Sylessa Duskwhisper, upstairs in the building beside him
   accept 98209                            -- For Thundris Windweaver in Auberdine, on this guide's boat trip: keep it
   turnin 286                              -- Karl Boran
   accept 98189 npc 1242                   -- Karl Boran: for Captain Stoutfist in the keep

@@ -10,10 +10,12 @@
 --
 --   stub.fire(event, ...)    deliver a game event to every frame registered for it (a frame registered with
 --                            RegisterUnitEvent only when the event's first argument is one of its units)
---   stub.advance(seconds)    move the clock frame by frame (0.05 s): OnUpdate scripts, then the timers due as
---                            the frame starts; one a timer makes for now (C_Timer.After(0)) runs next frame,
---                            as in the client
+--   stub.advance(seconds[, step]) move the clock frame by frame (0.05 s, or `step`): OnUpdate scripts, then the
+--                            timers due as the frame starts; one a timer makes for now (C_Timer.After(0)) runs
+--                            next frame, as in the client
 --   stub.runTimers()         run timers due now, and the ones they make for now, to the end
+--   stub.clock("real"|"frame") debugprofilestop runs within a frame too (CPU time), or reads game time alone
+--                            (the default); stub.spend(ms) charges a frame's work to it (see debugprofilestop)
 --   stub.addonLoaded(name)   fire ADDON_LOADED(name)
 --   stub.login()             PLAYER_LOGIN then PLAYER_ENTERING_WORLD(true, false)
 --   stub.messages            every chat line the addon printed
@@ -23,10 +25,18 @@
 --   stub.mouseClick(f, ran[, mouse]) the client's mouse click: OnEnter, then the press and the release
 --   stub.keyClick(f, ran)    a CLICK binding's key press and release (no hover)
 --   stub.forbidden           every RegisterEvent the client forbids addon code ("RegisterEvent:<event>")
+--   stub.serialize(value)    -> Lua source for a SavedVariables round trip
 --
 -- Animation groups finish synchronously: Play() runs OnPlay then OnFinished.
 -- WoW's global trig helpers (sin, cos, atan2, ...) take and return degrees, as
 -- in the client; use math.* for radians.
+--
+-- Strict mode (POLESTAR_STUB_STRICT=warn|throw, at the end of this file) checks what addon code calls against the
+-- evidence that Forever has it.
+
+-- The globals Lua starts with: everything the stubs add after them is theirs (strict mode).
+local luaGlobals = {}
+for k in pairs(_G) do luaGlobals[k] = true end
 
 stub = {
 	frames = {},
@@ -52,6 +62,8 @@ stub = {
 }
 
 local function noop() end
+-- Strict mode's check of a method name (nil when strict mode is off).
+local strictMethod
 
 ---------------------------------------------------------------------------
 -- Objects
@@ -63,8 +75,14 @@ stub.Methods = Methods
 local ObjectMT = {
 	__index = function(_, key)
 		local m = Methods[key]
-		if m then return m end
-		if type(key) == "string" and key:match("^%u") then return noop end
+		if m then
+			if strictMethod then strictMethod(key) end
+			return m
+		end
+		if type(key) == "string" and key:match("^%u") then
+			if strictMethod then strictMethod(key) end
+			return noop
+		end
 		return nil
 	end,
 }
@@ -561,8 +579,14 @@ local AnimMethods = {}
 local AnimMT = {
 	__index = function(_, key)
 		local m = AnimMethods[key]
-		if m then return m end
-		if type(key) == "string" and key:match("^%u") then return noop end
+		if m then
+			if strictMethod then strictMethod(key) end
+			return m
+		end
+		if type(key) == "string" and key:match("^%u") then
+			if strictMethod then strictMethod(key) end
+			return noop
+		end
 	end,
 }
 function AnimMethods.SetScript(self, name, fn) self.scripts[name] = fn end
@@ -667,8 +691,8 @@ function stub.frameTimers()
 	end
 end
 
-function stub.advance(seconds)
-	local step = 0.05
+function stub.advance(seconds, step)
+	step = step or 0.05
 	local remaining = seconds or 0
 	repeat
 		local dt = math.min(step, remaining)
@@ -797,6 +821,7 @@ function stub.newMapCanvas(name)
 		local canvas = self.canvas
 		if not canvas then
 			canvas = CreateFrame("Frame", nil, self.ScrollContainer)
+			function canvas.GetScale(c) return c.scale or self.ScrollContainer.currentScale or 1 end
 			self.canvas, self.ScrollContainer.Child = canvas, canvas
 		end
 		return canvas
@@ -1240,7 +1265,27 @@ function date(fmt, t)
 	if fmt:sub(1, 1) ~= "!" then fmt = "!" .. fmt end
 	return os.date(fmt, t or (stub.epoch + math.floor(stub.now)))
 end
-function debugprofilestop() return stub.now * 1000 end
+-- The client's profile clock (ms). By default it reads the stub's game time, so it stands still within a frame:
+-- every timing test comes out the same on every machine, but a slicer that stops at its budget never sees one
+-- spent, and a frame over budget can't be seen. A test that needs the clock to run within a frame says so:
+--   stub.clock("real")  it also runs with this process's CPU time, as the client's runs during a frame's work
+--   stub.clock("frame") back to game time alone (the default)
+--   stub.spend(ms)      work that costs `ms`, in either mode: the same on every machine, for a test that sets
+--                       what each call costs
+-- Both change this function's answer, not the function, so addon files that keep debugprofilestop in a local at
+-- load read them too. POLESTAR_STUB_CLOCK=real starts every run on the real clock (a probe of which frames go
+-- over their budget). GetTime stays the frame's time, as in the client.
+local clockReal, clockBase, clockSpent = os.getenv("POLESTAR_STUB_CLOCK") == "real", os.clock(), 0
+function stub.clock(mode)
+	assert(mode == "real" or mode == "frame", 'stub.clock: "real" or "frame"')
+	clockReal, clockBase = mode == "real", os.clock()
+end
+function stub.spend(ms) clockSpent = clockSpent + ms end
+function debugprofilestop()
+	local t = stub.now * 1000 + clockSpent
+	if clockReal then t = t + (os.clock() - clockBase) * 1000 end
+	return t
+end
 function GetFramerate() return 60 end
 function GetBuildInfo() return "1.60.1", stub.clientBuild or "70338", "Oct  1 2026", 16001 end
 function GetLocale() return "enUS" end
@@ -1331,6 +1376,45 @@ function UpdateAddOnMemoryUsage()
 	end
 end
 function GetAddOnMemoryUsage(name) return memoryRead[name] or 0 end
+
+---------------------------------------------------------------------------
+-- SavedVariables round trip
+---------------------------------------------------------------------------
+
+local function serialize(v, out)
+	local t = type(v)
+	if t == "table" then
+		out[#out + 1] = "{"
+		local keys = {}
+		for k in pairs(v) do keys[#keys + 1] = k end
+		table.sort(keys, function(a, b)
+			if type(a) == type(b) then return a < b end
+			return type(a) == "number"
+		end)
+		for _, k in ipairs(keys) do
+			out[#out + 1] = "["
+			serialize(k, out)
+			out[#out + 1] = "]="
+			serialize(v[k], out)
+			out[#out + 1] = ","
+		end
+		out[#out + 1] = "}"
+	elseif t == "string" then
+		out[#out + 1] = ("%q"):format(v)
+	elseif t == "number" then
+		out[#out + 1] = ("%.17g"):format(v)
+	elseif t == "boolean" then
+		out[#out + 1] = tostring(v)
+	else
+		out[#out + 1] = "nil"
+	end
+end
+
+function stub.serialize(v)
+	local out = {}
+	serialize(v, out)
+	return table.concat(out)
+end
 
 ---------------------------------------------------------------------------
 -- A fake EllesmereUI, matching its SKINNING_API.md (apiVersion 3)
@@ -1454,8 +1538,12 @@ function emit(v) io.write("@@JSON ", stub.json(v), "\n") end
 -- its mouse arguments for an addon's button (SecureTemplates.xml), so mouse
 -- and key alike act on the press when useOnKeyDown -- the attribute, else the
 -- ActionButtonUseKeyDown CVar (stub.cvars) -- is true, else on the release;
--- "type1".."typeN" answers only that button, "type" any. Each action goes in
--- ran as { type, macrotext or item or spell }; PreClick and PostClick run on
+-- Attributes are looked up as SecureButton_GetModifiedAttribute does, with
+-- the held modifiers (stub.keys, "alt-ctrl-shift-") and the button's digit:
+-- "<mod>type1", "*type1", "<mod>type*", "*type*", then "type". So "type1"
+-- alone answers only that button with no modifier held, "type" any click.
+-- Each action goes in ran as { type, macrotext or item or spell }; PreClick
+-- and PostClick run on
 -- every event delivered. A plain button gets OnClick per event while enabled.
 -- A mouse click enters the button first (OnEnter; the cursor stays on it).
 local registerForClicks = Methods.RegisterForClicks
@@ -1477,9 +1565,16 @@ local function deliver(f, ran, mouse)
 				local onDown
 				if attr == nil then onDown = GetCVarBool("ActionButtonUseKeyDown") else onDown = attr and true or false end
 				if onDown == down then
-					local kind = f:GetAttribute("type" .. (digit or "")) or f:GetAttribute("type")
+					local prefix = (stub.keys.alt and "alt-" or "") .. (stub.keys.ctrl and "ctrl-" or "") .. (stub.keys.shift and "shift-" or "")
+					local suffix = digit or ""
+					local function attr(k)
+						for _, name in ipairs({ prefix .. k .. suffix, "*" .. k .. suffix, prefix .. k .. "*", "*" .. k .. "*", k }) do
+							local v = f:GetAttribute(name)
+							if v ~= nil then return v end
+						end
+					end
+					local kind = attr("type")
 					if kind then
-						local function attr(k) return digit and f:GetAttribute(k .. digit) or f:GetAttribute(k) end
 						ran[#ran + 1] = { kind, attr("macrotext") or attr("item") or attr("spell") or false }
 					end
 				end
@@ -1500,6 +1595,106 @@ end
 
 function stub.keyClick(f, ran)
 	deliver(f, ran, "LeftButton")
+end
+
+---------------------------------------------------------------------------
+-- Strict mode
+---------------------------------------------------------------------------
+-- The stub answers more than the client does: a capitalised method it lacks is a no-op, and it defines the game
+-- functions the tests need. POLESTAR_STUB_STRICT=warn|throw checks what addon code calls against the evidence that
+-- Forever has it (tests/lua/wow_api_evidence.lua, written by tools/wow-api.js): a game function (a capitalised global
+-- the stubs or a test's setup define before the first addon file loads), a C_ namespace's function, or a widget
+-- method, with no evidence there or with "absent" evidence, is reported with the addon file and line that called it.
+-- "warn" writes each one once (appended to the file POLESTAR_STUB_STRICT_LOG, else to stderr); "throw" raises an
+-- error, on every call, that pcall and xpcall pass on, so code that guards its calls can't hide one. Only addon code
+-- counts (stub.addonSources): the stubs' and the tests' own calls don't, nor what a test defines once the addons have
+-- loaded. A method the stub answers for a child key it lacks (`PlayerFrame.LevelFrame`) is reported as a method.
+--   stub.strict           "warn" | "throw" | nil (off, the default)
+--   stub.strictReports    { "<kind> <name> <file>:<line>", ... }: this run's, each once
+do
+	local mode = os.getenv("POLESTAR_STUB_STRICT")
+	if mode == "warn" or mode == "throw" then
+		local here = debug.getinfo(1, "S").source:match("^@(.*[/\\])") or ""
+		local evidence = dofile(here .. "wow_api_evidence.lua")
+		local logPath = os.getenv("POLESTAR_STUB_STRICT_LOG")
+		local seen = { ["function"] = {}, method = {} }
+		stub.strict, stub.strictReports = mode, {}
+		local function known(tag) return tag ~= nil and not tag:match("^absent") end
+		-- `level` 1 is report's caller, 2 the code that called that, and so on. In "warn", a name reported once
+		-- costs nothing more (no table made: the tests that count a frame's allocations still hold).
+		local function report(kind, name, level)
+			if mode == "warn" and seen[kind][name] then return end
+			local info = debug.getinfo(level + 1, "Sl")
+			if not (info and stub.addonSources[info.source]) then return end
+			local file = info.source:sub(2):gsub("\\", "/")
+			local line = ("%s %s %s:%d"):format(kind, name, file:match("addon/(.*)$") or file, info.currentline or 0)
+			if not seen[kind][name] then
+				seen[kind][name] = true
+				stub.strictReports[#stub.strictReports + 1] = line
+				if mode == "warn" then
+					local out = logPath and io.open(logPath, "a") or io.stderr
+					out:write("strict ", line, "\n")
+					if out ~= io.stderr then out:close() end
+				end
+			end
+			if mode == "throw" then error("strict stub: " .. line, 0) end
+		end
+		-- From __index: strictMethod is 1, __index 2, the code that asked 3.
+		strictMethod = function(key)
+			if not known(evidence.methods[key]) then report("method", key, 3) end
+		end
+		local function wrap(name, fn)
+			if known(evidence.functions[name]) then return fn end
+			return function(...)
+				report("function", name, 2)
+				return fn(...)
+			end
+		end
+		local function wrapAll()
+			for k, v in pairs(_G) do
+				if type(k) == "string" and not luaGlobals[k] then
+					if type(v) == "function" and k:match("^%u") then
+						_G[k] = wrap(k, v)
+					elseif type(v) == "table" and k:match("^C_") then
+						for fk, fv in pairs(v) do
+							if type(fk) == "string" and type(fv) == "function" then v[fk] = wrap(k .. "." .. fk, fv) end
+						end
+					end
+				end
+			end
+		end
+		-- The first addon file to load wraps the stubs' functions, before it runs; the table stays as it was.
+		setmetatable(stub.addonSources, {
+			__newindex = function(t, k, v)
+				setmetatable(t, nil)
+				wrapAll()
+				t[k] = v
+			end,
+		})
+		if mode == "throw" then
+			local rawPcall, rawXpcall, select, unpack = pcall, xpcall, select, unpack
+			local function isStrict(e) return type(e) == "string" and e:sub(1, 13) == "strict stub: " end
+			local function pack(...) return select("#", ...), { ... } end
+			local function pass(ok, ...)
+				if not ok and isStrict((...)) then error((...), 0) end
+				return ok, ...
+			end
+			function pcall(fn, ...) return pass(rawPcall(fn, ...)) end
+			function xpcall(fn, handler, ...)
+				local n, args = pack(...)
+				local caught
+				local rn, res = pack(rawXpcall(function() return fn(unpack(args, 1, n)) end, function(e)
+					if isStrict(e) then
+						caught = e
+						return e
+					end
+					return handler(e)
+				end))
+				if caught then error(caught, 0) end
+				return unpack(res, 1, rn)
+			end
+		end
+	end
 end
 
 return stub

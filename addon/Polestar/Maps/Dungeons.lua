@@ -56,7 +56,7 @@ end
 local function waypoint(rec)
 	local N, e = ns.Nav, rec.entrance
 	if not (N and N.SetTarget) then return end
-	N.StartTrip(N.SetTarget(e.map, e.x, e.y, rec.name, e.f, "dungeon"), rec.name, rec.kind == "raid" and L["Raid"] or L["Dungeon"], "instance")
+	N.StartTrip(N.SetTarget(e.map, e.x, e.y, rec.name, e.f, "dungeon", e.z), rec.name, rec.kind == "raid" and L["Raid"] or L["Dungeon"], "instance")
 end
 
 local function tooltip(rec, page)
@@ -130,7 +130,7 @@ end
 function Maps.RefreshDungeonPins()
 	local Pins = ns.Pins
 	if not (Pins and Pins.SetLayer) then return end
-	local list = ns.Get("maps.dungeonPins") and codexInstances()
+	local list = not (ns.LiteMode and ns.LiteMode()) and ns.Get("maps.dungeonPins") and codexInstances()
 	local pins = list and Maps.BuildDungeonPins({ instances = list, page = canOpen() })
 	if pins and #pins > 0 then
 		Pins.SetLayer(LAYER, pins, { world = true, minimap = false, edge = false })
@@ -142,16 +142,16 @@ end
 -- "Show on map" on a dungeon's page (#2780: it opened the entrance's zone with nothing on it): the entrance's
 -- own pin, in focus with a glow, on the world map that opened, whether or not every entrance is shown; it
 -- goes when the map closes. Its tooltip and click are the entrances layer's (a click sets a waypoint). The
--- point is the page's (Dungeons.Entrance: this character's own way in).
+-- point is the page's (this character's own way in).
 local SHOWN = "maps.dungeonShown"
 local shown = false
-function Maps.ShowDungeonEntrance(key, map, x, y, f)
+function Maps.ShowDungeonEntrance(key, map, x, y, f, z)
 	local X, Pins = ns.Codex, ns.Pins
 	local rec = X and X.Instance and X.Instance(key)
 	if not (Pins and Pins.SetLayer and type(rec) == "table" and map and x and y) then return false end
 	local at = {}
 	for k, v in pairs(rec) do at[k] = v end
-	at.entrance = { map = map, x = x, y = y, f = f }
+	at.entrance = { map = map, x = x, y = y, f = f, z = z }
 	local pin = Maps.BuildDungeonPins({ instances = { at }, page = false })[1]
 	pin.state, pin.glow, pin.pulse, pin.priority = "focus", true, true, 3
 	Pins.SetLayer(SHOWN, { pin }, { world = true, minimap = false, edge = false })
@@ -168,7 +168,7 @@ end
 
 -- The world map opened: load the Codex the first time pins are wanted.
 local function onMapShown()
-	if not ns.Get("maps.dungeonPins") then return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.dungeonPins") then return end
 	local X = ns.Codex
 	if X and X.IsLoaded and not X.IsLoaded() and X.Load then X.Load() end -- fires CODEX_LOADED
 end

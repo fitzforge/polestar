@@ -6,7 +6,7 @@
 // and the names of people and projects are kept as they are).
 //
 //   tocLines(addon) -> ['## Title-deDE: ...', '## Notes-deDE: ...', ...]
-//     for every locale (LOCALE_CODES order). addon: the folder name;
+//     for every client locale (CLIENT_LOCALE_CODES order). addon: the folder name;
 //     the language folders Polestar_<locale> name their own language.
 //   languageAddon(locale) -> 'Polestar_<locale>': our guides' texts
 //     (Texts.lua) and the game's names (Names.lua) in that language, one
@@ -18,7 +18,7 @@
 // ones (Codex, QuestDB, ItemDB, Guides, the language folders) get them from their
 // builders. tests/i18n-toc.test.js checks every TOC under addon/.
 
-const { LOCALES, LOCALE_CODES } = require('./locales');
+const { LOCALES, CLIENT_LOCALE_CODES: LOCALE_CODES } = require('./locales');
 const { GENERATED_MARKER } = require('../pack/format');
 
 const TEXT = {
@@ -150,6 +150,38 @@ const TEXT = {
 		},
 	},
 
+	// The ground trail (#705): its painter and introduction, loaded when the trail is turned on or its introduction opens.
+	Polestar_GroundTrail: {
+		title: { deDE: 'Polestar-Bodenspur', esES: 'Polestar: rastro en el suelo', esMX: 'Polestar: rastro en el suelo', frFR: 'Polestar : traînée au sol', koKR: 'Polestar 지면 길잡이', ptBR: 'Polestar: rastro no chão', ruRU: 'Polestar: след на земле', zhCN: 'Polestar 地面轨迹', zhTW: 'Polestar 地面軌跡' },
+		notes: {
+			deDE: 'Teil von Polestar: die Bodenspur, Funken vor dir entlang deiner Route. Wird geladen, wenn du sie einschaltest.',
+			esES: 'Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.',
+			esMX: 'Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.',
+			frFR: 'Fait partie de Polestar : la traînée au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l\'activez.',
+			koKR: 'Polestar의 일부: 지면 길잡이, 경로를 따라 앞쪽 바닥에 반짝임을 그립니다. 켤 때 불러옵니다.',
+			ptBR: 'Parte do Polestar: o rastro no chão, brilhos à sua frente ao longo da rota. Carregado ao ativá-lo.',
+			ruRU: 'Часть Polestar: след на земле, искры впереди вдоль вашего маршрута. Загружается, когда вы его включаете.',
+			zhCN: 'Polestar 的组成部分：地面轨迹，沿你的路线在前方地面上闪烁。开启时加载。',
+			zhTW: 'Polestar 的一部分：地面軌跡，沿你的路線在前方地面上閃爍。開啟時載入。',
+		},
+	},
+
+	// The Language setting's early copy (Polestar_Language): loaded before Polestar, so its files load in that language.
+	Polestar_Language: {
+		title: { deDE: 'Polestar-Sprache', esES: 'Polestar: idioma', esMX: 'Polestar: idioma', frFR: 'Polestar : langue', koKR: 'Polestar 언어', ptBR: 'Polestar: idioma', ruRU: 'Polestar: язык', zhCN: 'Polestar 语言', zhTW: 'Polestar 語言' },
+		notes: {
+			deDE: 'Teil von Polestar: hält die in den Einstellungen gewählte Sprache bereit, schon während Polestar lädt, damit ganz Polestar in ihr erscheint.',
+			esES: 'Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.',
+			esMX: 'Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.',
+			frFR: 'Fait partie de Polestar : garde la langue choisie dans les réglages pour que Polestar la lise dès son chargement et s\'affiche entièrement dans cette langue.',
+			koKR: 'Polestar의 일부: 설정에서 고른 언어를 보관해 Polestar가 불러오는 순간부터 읽게 하여, Polestar 전체가 그 언어로 표시됩니다.',
+			ptBR: 'Parte do Polestar: guarda o idioma escolhido nas configurações para que o Polestar o leia já ao carregar e apareça todo nele.',
+			ruRU: 'Часть Polestar: хранит язык, выбранный в настройках, чтобы Polestar читал его уже при загрузке и весь отображался на нём.',
+			zhCN: 'Polestar 的组成部分：保存在设置中选择的语言，让 Polestar 加载时就能读取，使整个 Polestar 都以该语言显示。',
+			zhTW: 'Polestar 的一部分：保存在設定中選擇的語言，讓 Polestar 載入時就能讀取，使整個 Polestar 都以該語言顯示。',
+		},
+	},
+
 	// Polestar's ten skins and the Atlas layout (one folder since 0.4.3, #3507): loaded with the first one used or listed.
 	Polestar_Skins: {
 		title: { deDE: 'Polestar-Skins', esES: 'Polestar: aspectos', esMX: 'Polestar: aspectos', frFR: 'Polestar : skins', koKR: 'Polestar 스킨', ptBR: 'Polestar: aparências', ruRU: 'Polestar: облики', zhCN: 'Polestar 皮肤', zhTW: 'Polestar 外觀主題' },
@@ -208,6 +240,21 @@ const TEXT = {
 			zhTW: 'Polestar 的一部分：飛行途中可玩的遊戲。點擊「開始遊戲」時載入。',
 		},
 	},
+	// Polestar Diagnostics (a maintainer's addon): in the repository only, never in a release.
+	Polestar_Diagnostics: {
+		title: { deDE: 'Polestar: Diagnose', esES: 'Polestar: diagnóstico', esMX: 'Polestar: diagnóstico', frFR: 'Polestar : diagnostic', koKR: 'Polestar 진단', ptBR: 'Polestar: diagnóstico', ruRU: 'Polestar: диагностика', zhCN: 'Polestar 诊断', zhTW: 'Polestar 診斷' },
+		notes: {
+			deDE: 'Zeichnet während einer Spielsitzung Bildzeiten, CPU und Speicher jedes Addons, Garbage Collection und Spielereignisse auf, um die Ursache von Rucklern zu finden. /psdiag',
+			esES: 'Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag',
+			esMX: 'Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag',
+			frFR: 'Enregistre pendant une session de jeu la durée des images, le processeur et la mémoire de chaque addon, le ramasse-miettes et les événements du jeu, pour trouver la cause des saccades. /psdiag',
+			koKR: '플레이 세션 동안 프레임 시간, 애드온별 CPU와 메모리, 가비지 컬렉션, 게임 이벤트를 기록해 끊김의 원인을 찾습니다. /psdiag',
+			ptBR: 'Grava durante uma sessão de jogo os tempos de quadro, a CPU e a memória de cada addon, a coleta de lixo e os eventos do jogo, para achar a causa dos travamentos. /psdiag',
+			ruRU: 'Записывает за игровую сессию время кадров, процессор и память каждого аддона, сборку мусора и игровые события, чтобы найти причину подтормаживаний. /psdiag',
+			zhCN: '在一次游戏过程中记录帧时间、每个插件的 CPU 和内存、垃圾回收和游戏事件，用于找出卡顿的原因。/psdiag',
+			zhTW: '在一次遊戲過程中記錄影格時間、每個插件的 CPU 與記憶體、垃圾回收和遊戲事件，用於找出卡頓的原因。/psdiag',
+		},
+	},
 	// The Skin API's example (docs/SKINS-API.md): in the repository only, never in a release.
 	Polestar_Skin_Example: {
 		title: { deDE: 'Polestar: Design-Beispiel', esES: 'Polestar: tema de ejemplo', esMX: 'Polestar: tema de ejemplo', frFR: "Polestar : habillage d'exemple", koKR: 'Polestar 스킨 예제', ptBR: 'Polestar: tema de exemplo', ruRU: 'Polestar: пример оформления', zhCN: 'Polestar 皮肤示例', zhTW: 'Polestar 皮膚範例' },
@@ -221,6 +268,20 @@ const TEXT = {
 			ruRU: 'Пример оформления для Polestar (Moonlit) для авторов оформлений. Не входит в выпуск Polestar.',
 			zhCN: '供皮肤作者参考的 Polestar 示例皮肤（Moonlit）。不属于 Polestar 的发行版。',
 			zhTW: '供皮膚作者參考的 Polestar 範例皮膚（Moonlit）。不屬於 Polestar 的發行版本。',
+		},
+	},
+	Polestar_trTR: {
+		title: { deDE: 'Polestar - Türkisch', esES: 'Polestar - turco', esMX: 'Polestar - turco', frFR: 'Polestar - turc', koKR: 'Polestar - 터키어', ptBR: 'Polestar - turco', ruRU: 'Polestar - турецкий', zhCN: 'Polestar - 土耳其语', zhTW: 'Polestar - 土耳其語' },
+		notes: {
+			deDE: 'Oberfläche und Guide-Texte für Polestar. Sprache: Türkisch. Es gibt keinen türkischen Client: wird mit Polestars Spracheinstellung gewählt, die Spielnamen bleiben die des Clients.',
+			esES: 'Interfaz y textos de las guías de Polestar. Idioma: turco. No hay cliente en turco: se elige con el ajuste de idioma de Polestar y los nombres del juego siguen los del cliente.',
+			esMX: 'Interfaz y textos de las guías de Polestar. Idioma: turco. No hay cliente en turco: se elige con el ajuste de idioma de Polestar y los nombres del juego siguen los del cliente.',
+			frFR: 'Interface et textes des guides de Polestar. Langue : turc. Il n\'y a pas de client turc : se choisit avec le réglage de langue de Polestar, les noms du jeu restent ceux du client.',
+			koKR: 'Polestar 인터페이스와 가이드 텍스트. 언어: 터키어. 터키어 클라이언트가 없으므로 Polestar의 언어 설정에서 선택하며, 게임 이름은 클라이언트의 이름을 따릅니다.',
+			ptBR: 'Interface e textos dos guias do Polestar. Idioma: turco. Não há cliente em turco: escolhido na configuração de idioma do Polestar; os nomes do jogo continuam os do cliente.',
+			ruRU: 'Интерфейс и тексты гайдов Polestar. Язык: турецкий. Турецкого клиента нет: выбирается в настройке языка Polestar, названия из игры остаются как в клиенте.',
+			zhCN: 'Polestar 的界面和指南文本。语言：土耳其语。没有土耳其语客户端：在 Polestar 的语言设置中选择，游戏名称保持客户端的名称。',
+			zhTW: 'Polestar 的介面與指南文字。語言：土耳其語。沒有土耳其語用戶端：在 Polestar 的語言設定中選擇，遊戲名稱保持用戶端的名稱。',
 		},
 	},
 };

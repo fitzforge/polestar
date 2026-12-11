@@ -1976,3 +1976,371 @@ fn walking_on_and_beside_the_path_every_style_always_shows_marks_by_the_arrow() 
 		assert!(f(&out[style]) >= 1.0, "{style}: a frame with no mark within 40 px of the arrow");
 	}
 }
+
+// The red stretch through a hostile town a walk goes round (nav.dangerLine, the geometry leg's `danger`): round dots
+// with a cross at its middle in every style, in its own colour, never a dash (a guessed walk's), named on the world
+// map, and only on a walk that has one.
+#[test]
+fn a_danger_stretch_is_red_dots_with_a_cross_never_a_dash() {
+	let out = strokes(
+		r#"
+		local RED = { 1, 0, 0 }
+		local out = {}
+		for _, style in ipairs({ "line", "dots" }) do
+			local buf = S.New()
+			S.Map(buf, { path("danger", { { 100, 500 }, { 900, 500 } }) }, view({ style = style ~= "dots" and style or nil, colors = { danger = RED } }))
+			local r = { n = buf.n, dots = 0, red = 0, crossX = 0, crossStrokes = 0 }
+			for i = 1, buf.n do
+				if buf.dot[i] then r.dots = r.dots + 1 else
+					r.crossStrokes = r.crossStrokes + 1
+					r.crossX = r.crossX + (buf.x1[i] + buf.x2[i]) / 2
+				end
+				if buf.color[i] == RED then r.red = r.red + 1 end
+			end
+			if r.crossStrokes > 0 then r.crossX = r.crossX / r.crossStrokes end
+			out[style] = r
+		end
+		emit(out)"#,
+	);
+	for style in ["line", "dots"] {
+		let r = &out[style];
+		assert!(f(&r["dots"]) > 10.0, "{style}: a run of round dots ({})", r["dots"]);
+		assert_eq!(r["crossStrokes"], 2, "{style}: one cross, two strokes, besides the dots");
+		assert_eq!(r["red"], r["n"], "{style}: every stroke in the danger colour");
+		// The map's units are fractions of the width (1000 here): the cross sits at the middle of 100..900.
+		assert!((f(&r["crossX"]) - 500.0).abs() < 1.0, "{style}: the cross at the middle of the stretch ({})", r["crossX"]);
+	}
+}
+
+const DANGER_GEOMETRY: &str = r#"
+local function geometry(danger)
+	return { legs = { { kind = "walk", pts = { { 0, 0, 0 }, { 0, 0, -200 }, { 0, 0, -400 } }, current = true, danger = danger } } }
+end
+local function route(geom)
+	N.GetRouteGeometry = function() return geom end
+	Polestar.Fire("NAV_ROUTE_GEOMETRY")
+	stub.advance(0.3)
+end
+local function kinds()
+	local out = {}
+	for _, p in ipairs(R.GetPaths()) do out[#out + 1] = p.kind end
+	return table.concat(out, ",")
+end
+local function labels()
+	local pin, out = R.GetWorldFrame(), {}
+	for i = 1, pin and pin.labelsShown or 0 do
+		if pin.labels[i]:IsShown() then out[#out + 1] = pin.labels[i]:GetText() end
+	end
+	return table.concat(out, "|")
+end
+local STRETCH = { { name = "Southshore", c = 0, x1 = 0, y1 = -150, x2 = 0, y2 = -250 } }
+"#;
+
+#[test]
+fn danger_lines_are_off_by_default_the_walk_alone_is_drawn_whatever_its_geometry_carries() {
+	let out = painted(&format!(
+		"{DANGER_GEOMETRY}{}",
+		r#"
+		Polestar.Set("nav.travel", false)
+		nav.place(0, 0)
+		target(0, -400)
+		nav.showWorldMap(9000)
+		route(geometry(STRETCH))
+		emit({ default = Polestar.Get("nav.dangerLine"), kinds = kinds(), labels = labels() })"#
+	));
+	assert_eq!(out["default"], false);
+	assert_eq!(out["kinds"], "walk");
+	assert_eq!(out["labels"], "");
+}
+
+#[test]
+fn danger_lines_on_the_stretch_is_drawn_red_dashed_on_both_maps_and_named_on_the_world_map() {
+	let out = painted(&format!(
+		"{DANGER_GEOMETRY}{}",
+		r#"
+		Polestar.Set("nav.travel", false)
+		nav.viewRadius = 400
+		nav.place(0, 0)
+		target(0, -400)
+		nav.showWorldMap(9000)
+		route(geometry(nil))
+		local r = { plainWorld = R.GetStrokes("world").n, plainMinimap = R.GetStrokes("minimap").n }
+		Polestar.Set("nav.dangerLine", true)
+		route(geometry(STRETCH))
+		r.kinds, r.labels = kinds(), labels()
+		r.world, r.minimap = R.GetStrokes("world").n, R.GetStrokes("minimap").n
+		Polestar.Set("nav.dangerLine", false)
+		stub.advance(0.3)
+		r.offKinds, r.offLabels = kinds(), labels()
+		emit(r)"#
+	));
+	assert_eq!(out["kinds"], "walk,danger", "the stretch is drawn after the walk");
+	assert_eq!(out["labels"], "Danger: Southshore");
+	assert!(f(&out["world"]) > f(&out["plainWorld"]) + 3.0, "dashes on the world map: {} strokes over {}", out["world"], out["plainWorld"]);
+	assert!(f(&out["minimap"]) > f(&out["plainMinimap"]), "and on the minimap: {} over {}", out["minimap"], out["plainMinimap"]);
+	assert_eq!(out["offKinds"], "walk", "the option off again: the walk alone");
+	assert_eq!(out["offLabels"], "");
+}
+
+#[test]
+fn danger_lines_on_a_walk_with_no_detour_draws_no_stretch_and_no_label() {
+	let out = painted(&format!(
+		"{DANGER_GEOMETRY}{}",
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("nav.dangerLine", true)
+		nav.place(0, 0)
+		target(0, -400)
+		nav.showWorldMap(9000)
+		route(geometry(nil))
+		emit({ kinds = kinds(), labels = labels() })"#
+	));
+	assert_eq!(out["kinds"], "walk");
+	assert_eq!(out["labels"], "");
+}
+
+// #6004: minimap addons resize, rescale and zoom the minimap out past Blizzard's standard range. The route line and
+// pins must stay aligned with the terrain at every live zoom, size and scale, and start at the player even after
+// straying past LIVE_REACH with no SightAim/LastAim.
+#[test]
+fn minimap_route_matches_resized_rescaled_and_extended_zoom_minimap_and_starts_at_player_6004() {
+	let out = painted_line(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("ui.reduceMotion", true) -- no draw-in
+		local m, x, y = nav.mapPoint(0, -600)
+		N.SetTarget(m, x, y, "T")
+		-- Walk running 200 yd east then 200 yd north from the origin.
+		geom.legs = { { kind = "walk", pts = { { 0, 0, 0 }, { 0, 0, -200 }, { 0, 200, -200 } }, current = true } }
+		local W = N.walk
+		W.SightAim = function() return nil end
+		W.LastAim = function() return nil end
+		nav.place(0, 0)
+
+		-- 1. Extended zoom without C_Minimap.GetViewRadius: negative zoom-out (outdoor and indoor) and fractional zoom.
+		nav.viewRadius = nil
+		nav.indoors = false
+		stub.minimapZoom = -2
+		Polestar.Fire("NAV_ROUTE_GEOMETRY")
+		stub.advance(0.2)
+		local r = {}
+		r.outNeg2 = (Pins.MinimapView())
+		stub.minimapZoom = 0.5
+		stub.advance(0.2)
+		r.outHalf = (Pins.MinimapView())
+		nav.indoors = true
+		stub.minimapZoom = -1
+		stub.advance(0.2)
+		r.inNeg1 = (Pins.MinimapView())
+
+		-- 2. Live C_Minimap.GetViewRadius zoomed far out (600 yd) on a resized rectangular square-shaped minimap (280x200).
+		nav.indoors = false
+		nav.viewRadius = 600
+		function GetMinimapShape() return "SQUARE" end
+		Minimap:SetSize(280, 200)
+		stub.advance(0.2)
+		-- End of walk at (200 north, 200 east): isotropic half = min(280, 200)/2 = 100 -> +33.33 px east, +33.33 px north of centre (140, -100).
+		local s = R.GetStrokes("minimap")
+		local endX, endY = s.x2[s.n], s.y2[s.n]
+		r.rectEnd = { endX - 140, endY - (-100) }
+		-- Pin at the same spot through Pins.Project with the minimap's live half.
+		local rad = Pins.MinimapView()
+		local px, py = Pins.Project(200, -200, nil, rad, math.min(Minimap:GetWidth(), Minimap:GetHeight()) / 2, false, true, nil)
+		r.rectPin = { px, py }
+
+		-- 3. Rescaling Minimap while standing still must redraw RouteLines with the new effective scale.
+		Minimap:SetSize(300, 300)
+		Minimap:SetScale(1)
+		stub.advance(0.2)
+		local w1 = R.GetStrokes("minimap").width[1]
+		Minimap:SetScale(2)
+		stub.advance(0.2)
+		local w2 = R.GetStrokes("minimap").width[1]
+		r.scaleWidths = { w1, w2 }
+
+		-- 4. Straying past LIVE_REACH (60 yd) after live was established must still start the route line at the player.
+		Minimap:SetScale(1)
+		nav.viewRadius = 300
+		nav.place(0, -100) -- on the walk -> sets live
+		stub.advance(0.2)
+		nav.place(120, -100) -- 120 yd north of the walk (> LIVE_REACH), LastAim is nil
+		stub.advance(0.2)
+		local s2 = R.GetStrokes("minimap")
+		local cx, cy = Minimap:GetWidth() / 2, -Minimap:GetHeight() / 2
+		local best = math.huge
+		for i = 1, s2.n do
+			for _, p in ipairs({ { s2.x1[i], s2.y1[i] }, { s2.x2[i], s2.y2[i] } }) do
+				best = math.min(best, math.sqrt((p[1] - cx) ^ 2 + (p[2] - cy) ^ 2))
+			end
+		end
+		r.strayDist = best
+		GetMinimapShape = nil
+		emit(r)"#,
+	);
+	assert!(near(f(&out["outNeg2"]), 300.0), "zoom -2 outdoors extends radius past 233.33 to 300 yd: {}", out["outNeg2"]);
+	assert!(near(f(&out["outHalf"]), (466.6666666667 + 400.0) / 4.0), "fractional zoom 0.5 interpolates: {}", out["outHalf"]);
+	assert!(near(f(&out["inNeg1"]), 180.0), "zoom -1 indoors extends radius past 150 to 180 yd: {}", out["inNeg1"]);
+	let (ex, ey) = (f(&out["rectEnd"][0]), f(&out["rectEnd"][1]));
+	let (px, py) = (f(&out["rectPin"][0]), f(&out["rectPin"][1]));
+	assert!((ex - px).abs() < 0.5 && (ey - py).abs() < 0.5, "rectangular minimap route end ({ex}, {ey}) must match isotropic pin ({px}, {py})");
+	assert!((ex - ey).abs() < 0.5, "rectangular minimap must not stretch north vs east ({ex} vs {ey})");
+	let (w1, w2) = (f(&out["scaleWidths"][0]), f(&out["scaleWidths"][1]));
+	assert!((w2 - w1 / 2.0).abs() < 0.05, "rescaling Minimap 1 -> 2 while still must halve frame-unit stroke width ({w1} -> {w2})");
+	assert!(f(&out["strayDist"]) < 15.0, "after straying past LIVE_REACH the line must still start at the player ({} px from centre)", out["strayDist"]);
+}
+
+// #5995: when a map addon scales the world map canvas (ScrollContainer.Child) directly without updating
+// ScrollContainer.currentScale, WorldMapFrame:GetCanvasScale() stays at 1 while canvas:GetScale() rises.
+// MapCanvas must read canvas:GetScale() and derive zoom percent cleanly so both world pins and route strokes
+// keep their screen size instead of blowing up 3x.
+#[test]
+fn world_map_canvas_scale_override_rescales_pins_and_route_strokes_when_getcanvasscale_is_stale() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("nav.lineStyle", "line")
+		Polestar.Set("nav.drawIn", false)
+		nav.place(0, 0)
+		target(0, -600)
+		Pins.SetLayer("marks", {
+			{ map = 9000, x = 50, y = 50, icon = "map:kill", size = 16, tooltip = "Kill" },
+		})
+		stub.guardMap(WorldMapFrame)
+		nav.showWorldMap(9000)
+		stub.advance(0.3)
+		local canvas = WorldMapFrame:GetCanvas()
+		local view = Polestar.MapCanvas.Get(WorldMapFrame)
+		local function measure()
+			local pin
+			for _, fr in ipairs(Pins.GetWorldFrames("pins")) do
+				if fr.data and fr.data.pin and fr.data.pin.tooltip == "Kill" then pin = fr end
+			end
+			local wp = R.GetWorldFrame()
+			local st = R.GetStrokes("world")
+			local eff = wp and wp:GetEffectiveScale() or 1
+			return {
+				mapScale = WorldMapFrame:GetCanvasScale(),
+				canvasScale = canvas:GetScale(),
+				viewScale = view.scale,
+				viewZoom = view.zoom,
+				pinScale = pin and pin:GetScale() or 0,
+				pinMedalScreen = pin and (pin.medal.width * pin:GetEffectiveScale()) or 0,
+				strokeWidth = st.n > 0 and st.width[1] or 0,
+				strokeScreen = st.n > 0 and (st.width[1] * eff) or 0,
+				strokeCount = st.n,
+			}
+		end
+		local r = { base = measure() }
+		-- Direct canvas scaling without updating ScrollContainer.currentScale (no min/max zoom helpers).
+		canvas:SetScale(3.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledFallback = measure()
+		-- With ScrollContainer min/max zoom helpers, zoom percent interpolates cleanly between them.
+		local sc = WorldMapFrame.ScrollContainer
+		sc.GetScaleForMinZoom = function() return 1.0 end
+		sc.GetScaleForMaxZoom = function() return 3.0 end
+		canvas:SetScale(2.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledHalf = measure()
+		canvas:SetScale(3.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledMax = measure()
+		canvas:SetScale(6.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledClamped = measure()
+		r.writes = table.concat(stub.mapWrites, "; ")
+		emit(r)"#,
+	);
+	assert_eq!(out["writes"], "", "zero writes to Blizzard map tables");
+	let base_screen = f(&out["base"]["strokeScreen"]);
+	assert!(base_screen > 0.0, "baseline world route stroke drawn: {}", out["base"]);
+	assert!((f(&out["base"]["pinMedalScreen"]) - 22.0 * 0.7).abs() < 1e-4, "baseline 16px kill mark medal at 0.7: {}", out["base"]);
+
+	// Fallback zoom interpolation when GetScaleForMinZoom/MaxZoom are absent.
+	let fb = &out["scaledFallback"];
+	assert_eq!(f(&fb["mapScale"]), 1.0, "WorldMapFrame:GetCanvasScale() stays stale at 1.0");
+	assert_eq!(f(&fb["canvasScale"]), 3.0);
+	assert!((f(&fb["viewScale"]) - 3.0).abs() < 1e-6, "MapCanvas detects canvas:GetScale() = 3.0: {fb}");
+	assert!(f(&fb["viewZoom"]) > 0.0 && f(&fb["viewZoom"]) <= 1.0, "zoom percent interpolates instead of staying 0: {fb}");
+	assert!(f(&fb["pinMedalScreen"]) >= 22.0 * 0.7 && f(&fb["pinMedalScreen"]) <= 22.0 * 0.9 + 1e-4, "pin rescales cleanly with no 3x blow-up: {fb}");
+	assert!((f(&fb["strokeScreen"]) - base_screen).abs() < 1e-4, "route stroke keeps constant screen thickness ({} vs {base_screen}): {fb}", fb["strokeScreen"]);
+
+	// Exact interpolation when ScrollContainer min/max zoom helpers exist.
+	let half = &out["scaledHalf"];
+	assert!((f(&half["viewScale"]) - 2.0).abs() < 1e-6 && (f(&half["viewZoom"]) - 0.5).abs() < 1e-6, "half zoom: {half}");
+	assert!((f(&half["pinMedalScreen"]) - 22.0 * 0.8).abs() < 1e-4, "half zoom pin medal at 0.8: {half}");
+	let max = &out["scaledMax"];
+	assert!((f(&max["viewScale"]) - 3.0).abs() < 1e-6 && (f(&max["viewZoom"]) - 1.0).abs() < 1e-6, "max zoom: {max}");
+	assert!((f(&max["pinMedalScreen"]) - 22.0 * 0.9).abs() < 1e-4, "max zoom pin medal at 0.9: {max}");
+	assert!((f(&max["strokeScreen"]) - base_screen).abs() < 1e-4, "max zoom stroke thickness stays constant: {max}");
+	let clamped = &out["scaledClamped"];
+	assert!((f(&clamped["viewScale"]) - 6.0).abs() < 1e-6 && (f(&clamped["viewZoom"]) - 1.0).abs() < 1e-6, "zoom percent clamped to 1 past max zoom: {clamped}");
+	assert!((f(&clamped["pinMedalScreen"]) - 22.0 * 0.9).abs() < 1e-4, "clamped pin medal stays at 0.9: {clamped}");
+	assert!((f(&clamped["strokeScreen"]) - base_screen).abs() < 1e-4, "6x stroke thickness stays constant: {clamped}");
+}
+
+// When a minimap addon parks Blizzard's Minimap at alpha 0 while keeping Minimap:IsVisible() true, RouteLines must
+// hide/clear its minimap strokes and stop ticking, then redraw cleanly when alpha returns to 1.
+#[test]
+fn minimap_route_lines_hide_and_stop_drawing_when_minimap_effective_alpha_is_zero_and_resume_at_one() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("nav.drawIn", false)
+		Polestar.Set("ui.reduceMotion", false) -- animated flowing dots keep the minimap driver ticking
+		nav.viewRadius = 200
+		nav.place(0, 0)
+		target(0, -600)
+		stub.advance(0.5)
+		local mm = R.GetMinimapFrame()
+		local driver
+		for _, fr in ipairs(stub.frames) do
+			if fr.parent == mm and fr.scripts.OnUpdate then driver = fr end
+		end
+		local runs, script = 0, driver.scripts.OnUpdate
+		driver.scripts.OnUpdate = function(...) runs = runs + 1; return script(...) end
+		local S, draws = Polestar.RouteStrokes, 0
+		local layout, flow = S.Minimap, S.Flow
+		S.Minimap = function(...) draws = draws + 1; return layout(...) end
+		S.Flow = function(...) draws = draws + 1; return flow(...) end
+		local r = {
+			before = { mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) },
+		}
+		-- Minimap stays shown/visible, but its effective alpha drops to 0.
+		Minimap:SetAlpha(0)
+		stub.advance(0.2)
+		r.alphaZero = {
+			minimapVisible = Minimap:IsVisible(),
+			minimapAlpha = Minimap:GetEffectiveAlpha(),
+			mmShown = mm:IsShown(),
+			strokes = R.GetStrokes("minimap").n,
+			lines = shown(mm),
+		}
+		runs, draws = 0, 0
+		for i = 1, 20 do
+			nav.place(0, -i * 2)
+			stub.advance(0.05)
+		end
+		r.whileHidden = { runs = runs, draws = draws, mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n }
+		-- Alpha returns to 1 with no further movement: strokes redraw and animation resumes.
+		Minimap:SetAlpha(1)
+		stub.advance(0.2)
+		r.resumed = { mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) }
+		runs, draws = 0, 0
+		stub.advance(0.5)
+		r.afterResume = { runs = runs, draws = draws }
+		emit(r)"#,
+	);
+	assert_eq!(out["before"]["mmShown"], true, "baseline minimap route shown: {}", out["before"]);
+	assert!(f(&out["before"]["strokes"]) > 3.0 && out["before"]["lines"] == out["before"]["strokes"], "baseline strokes painted: {}", out["before"]);
+	assert_eq!(out["alphaZero"]["minimapVisible"], true, "Minimap:IsVisible() stays true");
+	assert_eq!(f(&out["alphaZero"]["minimapAlpha"]), 0.0, "Minimap:GetEffectiveAlpha() is 0");
+	assert_eq!(out["alphaZero"]["mmShown"], false, "minimap route frame hides at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(f(&out["alphaZero"]["strokes"]), 0.0, "minimap strokes cleared at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(f(&out["alphaZero"]["lines"]), 0.0, "minimap line textures hidden at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(f(&out["whileHidden"]["runs"]), 0.0, "driver stops ticking at alpha 0: {}", out["whileHidden"]);
+	assert_eq!(f(&out["whileHidden"]["draws"]), 0.0, "no minimap route redraws while alpha is 0: {}", out["whileHidden"]);
+	assert_eq!(out["resumed"]["mmShown"], true, "minimap route frame returns at alpha 1: {}", out["resumed"]);
+	assert!(f(&out["resumed"]["strokes"]) > 3.0 && out["resumed"]["lines"] == out["resumed"]["strokes"], "strokes redraw at alpha 1: {}", out["resumed"]);
+	assert!(f(&out["afterResume"]["runs"]) > 0.0 && f(&out["afterResume"]["draws"]) > 0.0, "flowing animation resumes at alpha 1: {}", out["afterResume"]);
+}

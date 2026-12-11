@@ -50,6 +50,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function watch()
 		-- Fixed or Automatic with Grow upward: the grip stands just over the window (GF.PlaceGrip); over it is over the window.
 		if F:IsMouseOver(4, -4, -4, 4) or (GF.grip and GF.grip:IsMouseOver()) then return end
+		-- The tabs a style draws outside the window (the side strip, the edge row) are the window too (#4687).
+		if GF.TabStyleMouseOver and GF.TabStyleMouseOver() then return end
 		hovering = false
 		watcher:SetScript("OnUpdate", nil)
 		if transparent() then fadeChrome(0) end
@@ -153,11 +155,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.QueueShades()
 		if GF.shadesQueued or not (GF.shadesOn or GF.SoftShade()) then return end
 		GF.shadesQueued = true
-		GF.shadeFrame:SetScript("OnUpdate", function(self)
+		GF.shadeFrame:SetScript("OnUpdate", ns.Hook("update GuideFrameLook GF.shadeFrame", function(self)
 			self:SetScript("OnUpdate", nil)
 			GF.shadesQueued = nil
 			GF.PaintShades()
-		end)
+		end))
 	end
 
 	function GF.ShadeAlpha(fs, a)
@@ -174,9 +176,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			if on and not GF.shadeHooked[fs] then
 				GF.shadeHooked[fs] = true
 				for _, m in ipairs({ "SetText", "SetFormattedText", "SetWidth", "Show", "Hide", "SetShown" }) do
-					if fs[m] then hooksecurefunc(fs, m, GF.QueueShades) end
+					if fs[m] then hooksecurefunc(fs, m, ns.Hook("hook " .. m .. " GuideFrameLook", GF.QueueShades)) end
 				end
-				hooksecurefunc(fs, "SetAlpha", GF.ShadeAlpha)
+				hooksecurefunc(fs, "SetAlpha", ns.Hook("hook SetAlpha GuideFrameLook", GF.ShadeAlpha))
 			end
 			GF.ShadeText(fs, on)
 		end

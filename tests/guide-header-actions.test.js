@@ -51,11 +51,12 @@ ${script}`,
 const MOVED = ['settingsButton', 'quickSettingsButton', 'handInButton', 'chooseGuideButton'];
 
 test('by default Lookup and Nearby services are in the header, the menu has Settings, Quick settings, Hand in and Choose guide', () => {
-	const [out] = run('emit(snap())');
+	// One finished quest, so the hand-in row has something to do (no Lookup loaded here).
+	const [out] = run('Polestar.Handins = { Ready = function() return { 901 } end }\nemit(snap())');
 	for (const k of ['Lookup', 'Nearby']) assert.ok(out.shown.includes(k), `${k} in the header: ${out.shown}`);
 	for (const k of ['Settings', 'QuickSettings', 'HandIn', 'ChooseGuide']) assert.ok(!out.shown.includes(k), `${k} not in the header: ${out.shown}`);
 	for (const t of ['Settings', 'Quick settings', 'Choose guide']) assert.ok(out.rows.includes(t), `${t} in the menu: ${out.rows}`);
-	assert.ok(out.rows.some((t) => t.startsWith('Hand in') || t === 'None to hand in'), `a hand-in row: ${out.rows}`);
+	assert.ok(out.rows.some((t) => t.startsWith('Hand in')), `a hand-in row: ${out.rows}`);
 	assert.ok(!out.rows.includes('Lookup'), 'Lookup is in the header, not the menu');
 	assert.ok(!out.rows.some((t) => t.startsWith('Nearby services')), 'Nearby is in the header, not the menu');
 });
@@ -71,7 +72,7 @@ test('each switch moves its action between the header and the menu, and the head
 	for (const k of ['Settings', 'QuickSettings', 'HandIn', 'ChooseGuide']) assert.ok(out.shown.includes(k), `${k} in the header: ${out.shown}`);
 	assert.ok(out.rows.includes('Lookup'), `Lookup in the menu: ${out.rows}`);
 	assert.ok(out.rows.some((t) => t.startsWith('Nearby services')), `Nearby services in the menu: ${out.rows}`);
-	for (const t of ['Settings', 'Quick settings', 'Choose guide', 'None to hand in']) assert.ok(!out.rows.includes(t), `${t} left the menu: ${out.rows}`);
+	for (const t of ['Settings', 'Quick settings', 'Choose guide']) assert.ok(!out.rows.includes(t), `${t} left the menu: ${out.rows}`);
 	assert.ok(!out.rows.some((t) => t.startsWith('Hand in')), `no hand-in row: ${out.rows}`);
 	// No gap: each shown button sits left of the one shown before it, the first left of the menu.
 	let prev = 'Menu';

@@ -61,8 +61,13 @@ function Core.gap(key, px)
 	if v and v >= 0 then return math.floor(v + 0.5) end
 	return px
 end
--- Polestar's own strings (its locale table), English when it has none.
-function Core.tr(s) local L = P.L; return (L and L[s]) or s end
+-- Polestar's own strings, with an optional shorter English label.
+function Core.tr(s, fallback)
+	local L = P.L
+	local translated = L and L[s]
+	if translated and translated ~= s then return translated end
+	return fallback or s
+end
 -- Capitals as the client's language writes them (Polestar.Upper): Lua's
 -- upper() knows ASCII alone, so "Fällig" would read "FäLLIG".
 function Core.upper(s) return (P.Upper and P.Upper(s)) or string.upper(s or "") end
@@ -250,16 +255,35 @@ local function onLeave(fn) leaving[#leaving + 1] = fn end
 
 local tr, compact = Core.tr, Core.compact
 
--- A role's face, size and flags, read off a probe of Atlas's own.
-local probeFs
+-- A role's face, size and flags, cached per theme generation (cleared on
+-- Theme.OnChanged), plus a SetFont guard so unchanged strings never thrash
+-- C++ font layout or re-run Theme.Font hooks on every layout pass.
+local probeFs = { gen = 0, probe = {} }
+if Theme.OnChanged then
+	Theme.OnChanged(function()
+		probeFs.gen = probeFs.gen + 1
+		for k in pairs(probeFs.probe) do probeFs.probe[k] = nil end
+		probeFs.aim = nil
+	end)
+end
+function probeFs.set(fs, path, size, flags)
+	if not (path and size) then return end
+	local cur, curSize, curFlags = fs:GetFont()
+	if cur == path and curSize and math.abs(curSize - size) < 0.05 and (curFlags or "") == (flags or "") then return end
+	fs:SetFont(path, size, flags)
+end
 local function probe(role)
-	if not probeFs then
-		probeFs = UIParent:CreateFontString(nil, "OVERLAY")
-		probeFs:Hide()
+	local hit = probeFs.probe[role]
+	if hit then return hit[1], hit[2], hit[3] end
+	if not probeFs.fs then
+		probeFs.fs = UIParent:CreateFontString(nil, "OVERLAY")
+		probeFs.fs:Hide()
 	end
-	Theme.Font(probeFs, role)
-	local path, size, flags = probeFs:GetFont()
-	return path, size or 12, flags
+	Theme.Font(probeFs.fs, role)
+	local path, size, flags = probeFs.fs:GetFont()
+	size = size or 12
+	probeFs.probe[role] = { path, size, flags }
+	return path, size, flags
 end
 
 -- The semibold face: the "number" role's.
@@ -267,10 +291,14 @@ local function semibold() return (probe("number")) end
 
 -- Atlas's small caps labels, over its cards.
 local function capsLabel(fs)
-	Theme.Font(fs, "small")
-	local path, size, flags = fs:GetFont()
-	local bold = semibold()
-	if (bold or path) and size then fs:SetFont(bold or path, size, flags) end
+	local own = store(fs)
+	if own._capsGen ~= probeFs.gen then
+		Theme.Font(fs, "small")
+		local path, size, flags = fs:GetFont()
+		local bold = semibold()
+		if (bold or path) and size then probeFs.set(fs, bold or path, size, flags) end
+		own._capsGen = probeFs.gen
+	end
 	fs:SetTextColor(Theme.Color("textMuted"))
 end
 
@@ -279,9 +307,16 @@ end
 -- the label's left edge, in the accent.
 local hereFont
 local function rowFont(fs)
-	if hereFont and hereFont[1] then fs:SetFont(hereFont[1], hereFont[2], hereFont[3]) else Theme.Font(fs, "goal") end
+	if hereFont and hereFont[1] then
+		probeFs.set(fs, hereFont[1], hereFont[2], hereFont[3])
+	else
+		local own = store(fs)
+		if own._rowGen ~= probeFs.gen then
+			Theme.Font(fs, "goal")
+			own._rowGen = probeFs.gen
+		end
+	end
 end
-
 local function pixel(f) return Theme.Pixel and Theme.Pixel(f) or 1 end
 
 ---------------------------------------------------------------------------
@@ -325,6 +360,7 @@ local function navBack(nav)
 	local own = nav and stores[nav]
 	if not (own and own.atlas) then return end
 	own.atlas = nil
+	own._titleGen, own._fitGen = nil, nil
 	if own.emblem then own.emblem:Hide() end
 	nav.psFitTitle = nil
 	stepsMode(nav, own, 0)
@@ -407,7 +443,15 @@ local function fitRow(nav, own, prev)
 		if b:IsShown() then right = right + b:GetWidth() end
 	end
 	local room = navW - (10 + 16 + 8) - right - 8
-	local base = math.floor(40 * Core.scale("stepNumberSize") + 0.5)
+	local scale = Core.scale("stepNumberSize")
+	local titleText = title:GetText()
+	if own._fitGen == probeFs.gen and own._fitFull == full and own._fitText == text
+		and own._fitRoom == room and own._fitScale == scale and own._fitTitle == titleText then
+		return
+	end
+	own._fitGen, own._fitFull, own._fitText = probeFs.gen, full, text
+	own._fitRoom, own._fitScale, own._fitTitle = room, scale, titleText
+	local base = math.floor(40 * scale + 0.5)
 	local function width(t)
 		count:SetText(t)
 		return math.max(base, math.ceil(count:GetUnboundedStringWidth()) + 1)
@@ -501,14 +545,16 @@ local function header(parts)
 	-- wide at that size, so the arrows hold still as the number changes.
 	local path, size, flags = probe("goal")
 	local k = Core.scale("stepNumberSize")
-	nav.Steps.Count:SetFont(path, math.floor(size * Core.scale("barTextSize") * k + 0.5), flags)
+	probeFs.set(nav.Steps.Count, path, math.floor(size * Core.scale("barTextSize") * k + 0.5), flags)
 	local cw = math.max(math.floor(40 * k + 0.5), math.ceil(nav.Steps.Count:GetUnboundedStringWidth()) + 1)
 	nav.Steps.Count:SetWidth(cw)
 	nav.Steps:SetWidth(24 + cw + 24)
 	navRow(nav)
-	Theme.Font(nav.Title, "goal")
+	if own._titleGen ~= probeFs.gen then
+		Theme.Font(nav.Title, "goal")
+		own._titleGen = probeFs.gen
+	end
 	nav.Title:SetTextColor(Theme.Color("textDim"))
-	nav.Title:SetJustifyH("LEFT")
 	nav.Title:SetWordWrap(false)
 	local text = nav.Title:GetText()
 	if text == nil or text == "" then nav.Title:Hide() end
@@ -533,7 +579,7 @@ on("guideLayout", function() return 8 end)
 -- moves on), Optional (this step's extras), Training due, the party line
 -- (the group on this very step, its wait). 5 apart, each on the window's own
 -- ground (a frame painted as the guide window, so the skin in use colours
--- it), each with a close ×. The class quest heads-up sits on top of them
+-- it), each with a close ×. The heads-up card sits on top of them
 -- (guideAnchor). The Journey is a card joined to the window's foot.
 ---------------------------------------------------------------------------
 
@@ -546,6 +592,10 @@ local function seamOf(window)
 	return (window and not window.psBare and Theme.KitSeam) and Theme.KitSeam(window) or 0
 end
 local function gapOf(window) return GAP - 2 * seamOf(window) end
+-- Where the cards stand (guideWindow.cardsPlace): "above" the window (the
+-- default) or "below" it, under the Journey's card when that shows, the
+-- card nearest the step on top.
+function Core.cardsBelow() return Core.setting("guideWindow.cardsPlace") == "below" end
 local OPT_ROW, OPT_PAD = 23, 14
 -- Optional's heading this far under its card's top; the card's foot this far under its last row.
 local OPT_TOP, OPT_FOOT = 9, 6
@@ -643,8 +693,10 @@ local function foldedHead(on, f)
 	local head = JP and JP.head
 	if not head then return end
 	local own = store(head)
-	local leg, k, n = currentLeg(f)
-	local show = on and leg and not P.Get("nav.journeyOpen")
+	local want = on and not P.Get("nav.journeyOpen")
+	local leg, k, n
+	if want then leg, k, n = currentLeg(f) end
+	local show = want and leg ~= nil
 	if not show then
 		if own.folded then
 			own.folded = nil
@@ -860,17 +912,48 @@ local function stackFrame(window)
 		own.stack:SetHeight(1)
 		own.stack.cards = {}
 	end
-	-- Above the window's own parts past its top edge (the On the top edge
-	-- tabs: Theme.GuideReach, set before this layout), its gap over them.
-	local reach = Theme.GuideReach and Theme.GuideReach(window) or 0
-	local at = gapOf(window) + reach
-	if own.stackAt ~= at then
-		own.stackAt = at
-		own.stack:ClearAllPoints()
-		own.stack:SetPoint("BOTTOMLEFT", window, "TOPLEFT", 0, at)
-		own.stack:SetPoint("BOTTOMRIGHT", window, "TOPRIGHT", 0, at)
-	end
 	return own.stack
+end
+
+-- Above: over the window's own parts past its top edge (the On the top edge
+-- tabs: Theme.GuideReach, set before this layout), its gap over them.
+-- Below: its gap under the Journey's card when that shows (layoutBottom,
+-- so this runs after it), else under the window's own parts past its foot.
+function Core.anchorStack(window)
+	local own = store(window)
+	local stack = own.stack
+	if not stack then return end
+	local below = Core.cardsBelow()
+	local edge, at = window, nil
+	if below then
+		local b = own.bottom
+		if b and b:IsShown() then
+			edge, at = b, -gapOf(window)
+		else
+			at = -(gapOf(window) + (tonumber(window.psBottomReach) or 0))
+		end
+	else
+		at = gapOf(window) + (Theme.GuideReach and Theme.GuideReach(window) or 0)
+	end
+	-- Whether it hangs from the Journey's card, not the edge frame itself: the
+	-- store's frames all hide when the layout is left (hideAll), the window too.
+	local onCard = edge ~= window
+	if own.stackAt ~= at or own.stackOnCard ~= onCard or own.stackBelow ~= below then
+		own.stackAt, own.stackOnCard, own.stackBelow = at, onCard, below
+		stack:ClearAllPoints()
+		if below then
+			stack:SetPoint("TOPLEFT", edge, "BOTTOMLEFT", 0, at)
+			stack:SetPoint("TOPRIGHT", edge, "BOTTOMRIGHT", 0, at)
+		else
+			stack:SetPoint("BOTTOMLEFT", edge, "TOPLEFT", 0, at)
+			stack:SetPoint("BOTTOMRIGHT", edge, "TOPRIGHT", 0, at)
+		end
+	end
+	-- Below, the room it takes under the window (GF.Below) grows by it.
+	if below and stack:IsShown() then
+		local under = edge == window and -at or ((tonumber(window.psBelow) or 0) - at)
+		window.psBelow = under + (stack:GetHeight() or 0)
+	end
 end
 
 local function closeButton(parent)
@@ -932,7 +1015,8 @@ local function foldButton(b)
 	return f
 end
 
--- A folded card: its heading and count, a chevron; a click opens it.
+-- A folded card: its heading and count, a chevron at its right edge; a
+-- click opens it.
 local function foldStrip(stack, key, text, count, info)
 	stack.folds = stack.folds or {}
 	local f = stack.folds[key]
@@ -958,9 +1042,11 @@ local function foldStrip(stack, key, text, count, info)
 	capsLabel(f.Label)
 	f.Label:SetText(Core.upper(text or "") .. ((count and count > 0) and ("  \194\183  " .. count) or ""))
 	local y = cardHead(f, f.Label)
+	-- At the right edge, level with the card's × (shown on hover): its 10 px icon in an 18 px button 4 in from the
+	-- corner, so its top 8 down; the chevron stands left of it.
 	f.Chevron:SetVertexColor(Theme.Color("textMuted"))
 	f.Chevron:ClearAllPoints()
-	f.Chevron:SetPoint("LEFT", f.Label, "LEFT", math.ceil(f.Label:GetStringWidth() or 0) + 6, 0)
+	f.Chevron:SetPoint("TOPRIGHT", f, "TOPRIGHT", -24, -8)
 	f:SetHeight(cardFoot(y))
 	return f
 end
@@ -983,7 +1069,10 @@ local function backing(stack, i)
 		-- The × and the heading's chevron show while the pointer is on the card.
 		b.Close:SetAlpha(0)
 		b.Fold.Chevron:SetAlpha(0)
-		b:SetScript("OnUpdate", function(self)
+		b:SetScript("OnUpdate", function(self, elapsed)
+			local acc = (self.psHoverElapsed or 0) + elapsed
+			if acc < 0.05 then self.psHoverElapsed = acc; return end
+			self.psHoverElapsed = 0
 			local over = self:IsMouseOver() and true or false
 			if over == self.psOver then return end
 			self.psOver = over
@@ -1077,13 +1166,25 @@ end
 local function aimColor()
 	local G = frame()
 	local pr, pg, pb = G and G.Rgb and G.Rgb("targetBarColor")
-	if pr then return { pr, pg, pb } end
+	if pr then
+		local c = probeFs.aimCustom
+		if not c then c = {}; probeFs.aimCustom = c end
+		c[1], c[2], c[3] = pr, pg, pb
+		return c
+	end
+	if probeFs.aim then return probeFs.aim end
 	local ar, ag, ab = Theme.Accent()
 	local ref = { ar, ag, ab }
 	local q = palColor("quest")
-	if not alike(q, ref) then return q end
-	local c = apartFrom({ palColor("npc"), palColor("text") }, ref)
-	return dist3(c, ref) >= dist3(q, ref) and c or q
+	local res
+	if not alike(q, ref) then
+		res = q
+	else
+		local c = apartFrom({ palColor("npc"), palColor("text") }, ref)
+		res = dist3(c, ref) >= dist3(q, ref) and c or q
+	end
+	probeFs.aim = res
+	return res
 end
 
 -- The arrow's target on a card row: the goal rows' mark (GuideFrame.MarkRow),
@@ -1125,6 +1226,7 @@ local function hereLook(here, on)
 		here.Label:SetText(Core.upper(own._label or ""))
 		infoIcon(here, here.Label, tr("Get ahead, if possible"))
 	elseif own._label then
+		store(here.Label)._capsGen = nil
 		Theme.Font(here.Label, "small")
 		here.Label:SetText(own._label)
 		here.Label:SetTextColor(Theme.Accent())
@@ -1275,6 +1377,7 @@ local function alongLook(along, on)
 		-- Where every card's heading stands (cardHead, at the rows' layout).
 		if not own._labelAt then own._labelAt = { label:GetPoint(1) } end
 	elseif own._label then
+		store(label)._capsGen = nil
 		Theme.Font(label, "small")
 		label:SetText(own._label)
 		label:SetTextColor(Theme.Color("textMuted"))
@@ -1309,14 +1412,15 @@ local function alongView(m)
 	local card = m.psView
 	local over = card and card:IsMouseOver() and true or false
 	local lit = over and m:GetParent():IsMouseOver() and true or false
-	if m.psOver == over and m.psLit == lit then return end
-	m.psOver, m.psLit = over, lit
-	local right = OPT_PAD
+	local base = m.psRight or OPT_PAD
+	if m.psOver == over and m.psLit == lit and m.psBase == base then return end
+	m.psOver, m.psLit, m.psBase = over, lit, base
+	local right = base
 	if rawget(m, "ViewLabel") then
 		m.ViewLabel:SetShown(over)
 		if over then
 			m.ViewLabel:ClearAllPoints()
-			m.ViewLabel:SetPoint("RIGHT", m:GetParent(), "TOPRIGHT", -OPT_PAD, m.psMid or 0)
+			m.ViewLabel:SetPoint("RIGHT", m:GetParent(), "TOPRIGHT", -right, m.psMid or 0)
 			m.ViewLabel:SetTextColor(Theme.Color(lit and "text" or "textDim"))
 			right = right + (m.psViewW or 0)
 		end
@@ -1354,7 +1458,7 @@ end
 -- Optional's measures (layoutOptional): its rows, and the room under its
 -- heading and at its foot.
 local ALONG_ROW = OPT_ROW
-local function alongRows(along, height)
+local function alongRows(along, width, height)
 	local y, inset
 	local label = along.Label
 	local labelShown = label and label:IsShown()
@@ -1377,7 +1481,9 @@ local function alongRows(along, height)
 		if type(facts) == "table" and (facts.quest or facts.text) then
 			own._orig = own._orig or text
 			-- The finished quests carried: the card's heading says they are still to do.
-			local carried = facts.count and (facts.count == 1 and Core.tr("1 quest off-guide") or string.format(Core.tr("%d quests off-guide"), facts.count))
+			local carried = facts.count and (facts.count == 1
+				and Core.tr("1 quest isn't part of your route", "1 quest off-guide")
+				or string.format(Core.tr("%d quests aren't part of your route", "%d quests off-guide"), facts.count))
 			-- A click lists them (QuestRoom "carried"): one line, as Optional's
 			-- rows are, its View on the right while the pointer is on the card.
 			own.view = carried and not facts.quest and true or nil
@@ -1385,7 +1491,7 @@ local function alongRows(along, height)
 			if facts.zone then
 				factsMeta = facts.yards and (facts.zone .. "  \194\183  " .. (Core.distanceText(facts.yards) or "")) or facts.zone
 			elseif facts.xp and P.Thousands then
-				factsMeta = P.Thousands(facts.xp) .. " XP"
+				factsMeta = string.format(Core.tr("%s XP"), P.Thousands(facts.xp))
 			end
 		end
 		r.Text:SetTextColor(Theme.Color("text"))
@@ -1413,7 +1519,10 @@ local function alongRows(along, height)
 		m.Text:SetTextColor(Theme.Color("textMuted"))
 		m.psPaint = view and paint or nil
 		local meta = paint()
-		m:SetShown(meta ~= nil)
+		local close = rawget(r, "Close")
+		local hasClose = close and close:IsShown() and true or false
+		local closeW = hasClose and 18 or 0
+		m:SetShown(meta ~= nil or own.view == true)
 		local w = r.Text:GetWidth() or 0
 		local viewW = 0
 		if own.view then
@@ -1428,7 +1537,9 @@ local function alongRows(along, height)
 			m.ViewLabel:Hide()
 		end
 		m.psView = own.view and along or nil
-		if (meta or own.view) and w > 0 then
+		if width and width > 0 then
+			r.Text:SetWidth(math.max(40, width - ox - OPT_PAD - closeW - (meta and math.ceil(m.Text:GetStringWidth()) + 12 or 0) - viewW))
+		elseif (meta or own.view) and w > 0 then
 			-- Room for the widest the meta grows to as the distance changes, and
 			-- for View beside it.
 			r.Text:SetWidth(math.max(40, w - (meta and math.ceil(m.Text:GetStringWidth()) + 18 or 0) - viewW))
@@ -1441,7 +1552,12 @@ local function alongRows(along, height)
 		r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", ox, -inset)
 		r.Icon:ClearAllPoints()
 		r.Icon:SetPoint("LEFT", r, "TOPLEFT", OPT_PAD, mid)
-		m.psMid, m.psViewW, m.psOver = mid, viewW, nil
+		if hasClose then
+			close:ClearAllPoints()
+			close:SetPoint("RIGHT", r, "TOPRIGHT", -(OPT_PAD - 4), mid)
+			close:SetFrameLevel(r:GetFrameLevel() + 2)
+		end
+		m.psMid, m.psViewW, m.psRight, m.psOver, m.psBase = mid, viewW, OPT_PAD + closeW, nil, nil
 		alongView(m)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", rel, "TOPLEFT", rx or 0, y)
@@ -1662,11 +1778,19 @@ local function optMeta(r)
 	local count = Core.goalProgress(goal)
 	local dist = yards and Core.distanceText(yards)
 	local meta = count and dist and (count .. "  \194\183  " .. dist) or count or dist
-	r.Meta:SetText(meta or "")
-	r.Meta:SetShown(meta ~= nil)
-	local right = r.psMetaRight + (meta and math.ceil(r.Meta:GetUnboundedStringWidth()) + 6 or 0)
-	r.Text:SetWidth(math.max(40, r.psWidth - (OPT_PAD + 13 + 8) - right - 2))
-	markRow(r, aimed)
+	local metaText = meta or ""
+	if r._lastMeta ~= metaText or r._lastMetaRight ~= r.psMetaRight or r._lastWidth ~= r.psWidth then
+		r._lastMeta, r._lastMetaRight, r._lastWidth = metaText, r.psMetaRight, r.psWidth
+		r.Meta:SetText(metaText)
+		r.Meta:SetShown(meta ~= nil)
+		local right = r.psMetaRight + (meta and math.ceil(r.Meta:GetUnboundedStringWidth()) + 6 or 0)
+		r.Text:SetWidth(math.max(40, r.psWidth - (OPT_PAD + 13 + 8) - right - 2))
+	end
+	local aimFlag = aimed and true or false
+	if r._lastAimed ~= aimFlag then
+		r._lastAimed = aimFlag
+		markRow(r, aimFlag)
+	end
 end
 
 -- Skip shows while the pointer is on the card; the count and distance keep the right edge without it.
@@ -1691,18 +1815,26 @@ local function optRow(c, i)
 	r = CreateFrame("Button", nil, c)
 	r:EnableMouse(true)
 	r:RegisterForClicks("LeftButtonUp")
-	r:SetScript("OnClick", function(self)
+	-- The left button only: the item icon (Polestar's UI/RowItems.lua) hands the row its other clicks too.
+	r:SetScript("OnClick", function(self, mouse)
+		if mouse and mouse ~= "LeftButton" then return end
 		local goal = self._goal
 		if not goal or goal.previewOnly or goal.dismissed or goal.status == "done" or goal.status == "skipped" then return end
 		self._point = Core.aim(goal)
 		optMeta(self)
 	end)
 	r:SetScript("OnUpdate", function(self, elapsed)
-		local over = c:IsMouseOver() and true or false
-		if over ~= self.psHover and self._goal then
-			self.psHover = over
-			optRight(self)
-			optMeta(self)
+		local hacc = (self.psHoverElapsed or 0) + elapsed
+		if hacc >= 0.05 then
+			self.psHoverElapsed = 0
+			local over = c:IsMouseOver() and true or false
+			if over ~= self.psHover and self._goal then
+				self.psHover = over
+				optRight(self)
+				optMeta(self)
+			end
+		else
+			self.psHoverElapsed = hacc
 		end
 		self.psElapsed = (self.psElapsed or 0) + elapsed
 		if self.psElapsed < 0.25 or not self._goal then return end
@@ -1749,7 +1881,7 @@ local function fillOptional(view, parts)
 		end
 	end
 	-- The render comes after the layout: lay out again when the card's content changed.
-	local now = (o.step or 0) .. ":" .. table.concat(sig, ",")
+	local now = #sig > 0 and ((o.step or 0) .. ":" .. table.concat(sig, ",")) or ""
 	if now ~= o.sig then
 		o.sig = now
 		local live = Theme.GuideParts and Theme.GuideParts()
@@ -1803,10 +1935,22 @@ local function layoutOptional(stack, window, step)
 		r:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -lh)
 		r:SetPoint("TOPRIGHT", c, "TOPRIGHT", 0, -lh)
 		r:SetHeight(OPT_ROW)
-		r.Icon:SetTexture(done and Theme.Media("check") or (dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
-		if done then r.Icon:SetVertexColor(Theme.Color("success"))
-		elseif dismissed then r.Icon:SetVertexColor(Theme.Color("textMuted"))
-		else r.Icon:SetVertexColor(Theme.Accent()) end
+		-- The item a Use or collect goal names wears its own icon, greyed while not in the bags, with its tooltip, link
+		-- and (on the live window) its use on the icon: Polestar's UI/RowItems.lua, as on the goal rows.
+		local RI = P.UI and P.UI.RowItems
+		local art = not (done or dismissed) and RI and RI.Art(goal)
+		if art then
+			r.Icon:SetTexture(art)
+			r.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+			r.Icon:SetVertexColor(1, 1, 1)
+		else
+			r.Icon:SetTexture(done and Theme.Media("check") or (dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
+			r.Icon:SetTexCoord(0, 1, 0, 1)
+			if done then r.Icon:SetVertexColor(Theme.Color("success"))
+			elseif dismissed then r.Icon:SetVertexColor(Theme.Color("textMuted"))
+			else r.Icon:SetVertexColor(Theme.Accent()) end
+		end
+		if RI then RI.Dress(r, goal, window == rawget(_G, "PolestarGuideFrame")) end
 		rowFont(r.Text)
 		r.Text:SetText((done or dismissed) and Core.plainGoalText(goal) or Core.goalText(goal))
 		r.Text:SetTextColor(Theme.Color((done or dismissed) and "textMuted" or "text"))
@@ -1817,6 +1961,7 @@ local function layoutOptional(stack, window, step)
 		r.psCanSkip = (not done and not goal.previewOnly and Core.canSkip()) and true or false
 		r.psHover, r.psDismissed = c:IsMouseOver() and true or false, dismissed and true or false
 		r.psWidth = width
+		r._lastMeta, r._lastAimed = nil, nil
 		optRight(r)
 		r.Text:ClearAllPoints()
 		r.Text:SetPoint("LEFT", r.Icon, "RIGHT", 8, 0)
@@ -1966,7 +2111,7 @@ on("guidePlace", function(name, part, width, height)
 	if name == "along" then
 		alongViews = alongViews or Core.alongGoals()
 		alongLook(part, true)
-		part:SetHeight(alongRows(part, height))
+		part:SetHeight(alongRows(part, width, height))
 		slots.along = part
 		return true
 	end
@@ -2010,8 +2155,19 @@ end)
 -- The arrow's target on While you're here's and Along the way's rows (their
 -- clicks are Polestar's own), looked at a few times a second while shown.
 local MARK_EVERY = 0.2
-local function markRows(stack)
+local function markRows(stack, force)
 	local t = Core.target()
+	if not force and stack.psMarkT == t
+		and (t == nil or (stack.psMarkS == t.stepIndex and stack.psMarkG == t.goalIndex
+			and stack.psMarkM == t.map and stack.psMarkX == t.x and stack.psMarkY == t.y)) then
+		return
+	end
+	stack.psMarkT = t
+	if t then
+		stack.psMarkS, stack.psMarkG, stack.psMarkM, stack.psMarkX, stack.psMarkY = t.stepIndex, t.goalIndex, t.map, t.x, t.y
+	else
+		stack.psMarkS, stack.psMarkG, stack.psMarkM, stack.psMarkX, stack.psMarkY = nil, nil, nil, nil, nil
+	end
 	local here = stack.psHere
 	if here and here:IsShown() then
 		for _, r in ipairs(rawget(here, "Rows") or {}) do
@@ -2022,13 +2178,13 @@ local function markRows(stack)
 	local along = stack.psAlong
 	if along and along:IsShown() then
 		alongViews = alongViews or Core.alongGoals()
-		for _, r in ipairs(alongRowList(along)) do
+		local rows = stack.psAlongRows or alongRowList(along)
+		for _, r in ipairs(rows) do
 			local view = alongViews and r.psStep and r.psGoal and alongViews[r.psStep .. ":" .. r.psGoal] or nil
 			markRow(r, aimedAt(t, r.psStep, r.psGoal, view))
 		end
 	end
 end
-
 local function layoutStack(parts)
 	local window = parts.window
 	local stack = stackFrame(window)
@@ -2051,13 +2207,19 @@ local function layoutStack(parts)
 	for _, strip in pairs(stack.folds or {}) do strip:Hide() end
 	-- A card that folds (While you're here, Along the way, Optional, Party):
 	-- folded, its heading alone on a strip of Atlas's own; open, its heading
-	-- folds it. `count`: its rows.
+	-- folds it. `count`: its rows. A folded card goes under a hidden frame,
+	-- still shown: the window places only its shown parts, so a hidden one
+	-- would drop out of the stack, strip and all, on the next layout.
 	local function fold(key, f, close, label, count)
 		local info = stores[f] and stores[f].info and stores[f].info.psTip or nil
 		if not (label and label:IsShown()) then
 			add(f, close)
 		elseif folded(key) then
-			f:Hide()
+			if not stack.psAway then
+				stack.psAway = CreateFrame("Frame", nil, stack)
+				stack.psAway:Hide()
+			end
+			f:SetParent(stack.psAway)
 			add(foldStrip(stack, key, label:GetText(), count, info), close)
 		else
 			add(f, close)
@@ -2090,11 +2252,22 @@ local function layoutStack(parts)
 			fold("here", s.here, function() closedOn.here = step relay() end, s.here.Label, shown(rawget(s.here, "Rows")))
 		end
 	end
+	local alongRowsNow
 	if s.along and isUnder(s.along, window) then
 		if closedOn.along == step then
 			s.along:Hide()
 		else
-			fold("along", s.along, function() closedOn.along = step relay() end, s.along.Label, #alongRowList(s.along))
+			alongRowsNow = alongRowList(s.along)
+			local onlyCarried = #alongRowsNow == 1 and alongRowsNow[1].psCarried and true or false
+			local close
+			if onlyCarried then
+				if folded("along") then
+					close = function() if P.UI and P.UI.GuideFrame and P.UI.GuideFrame.DismissCarried then P.UI.GuideFrame.DismissCarried() end end
+				end
+			else
+				close = function() closedOn.along = step relay() end
+			end
+			fold("along", s.along, close, s.along.Label, #alongRowsNow)
 		end
 	end
 	local optional = layoutOptional(stack, window, step)
@@ -2124,15 +2297,23 @@ local function layoutStack(parts)
 	if not (s.party and stack.party and s.party:GetParent() == stack.party) and stack.party then stack.party:Hide() end
 	stack.psHere = s.here and isUnder(s.here, window) and s.here or nil
 	stack.psAlong = s.along and isUnder(s.along, window) and s.along or nil
+	stack.psAlongRows = alongRowsNow
 	slots = {}
 	local width = window:GetWidth() or 300
 	local y, gap = 0, gapOf(window)
+	-- Nearest the window first: up from the stack's foot above it, down from
+	-- its top below it.
+	local below = Core.cardsBelow()
 	for i = #list, 1, -1 do
 		local f = list[i].f
 		local h = f:GetHeight() or 0
 		local b = backing(stack, i)
 		b:ClearAllPoints()
-		b:SetPoint("BOTTOMLEFT", stack, "BOTTOMLEFT", 0, y)
+		if below then
+			b:SetPoint("TOPLEFT", stack, "TOPLEFT", 0, -y)
+		else
+			b:SetPoint("BOTTOMLEFT", stack, "BOTTOMLEFT", 0, y)
+		end
 		b:SetSize(width, h)
 		dress(b, window)
 		b:Show()
@@ -2171,7 +2352,7 @@ local function layoutStack(parts)
 	if #list > 0 then
 		stack:SetHeight(y - gap)
 		stack:Show()
-		markRows(stack)
+		markRows(stack, true)
 	else
 		stack:Hide()
 	end
@@ -2279,6 +2460,7 @@ on("guideLayout", function(parts)
 	local journey, foot = slots.journey, slots.journeyFoot
 	layoutStack(parts)
 	layoutBottom(parts, journey, foot)
+	Core.anchorStack(parts.window)
 end)
 
 -- The folded header follows the leg you are on, once a second with the panel.
@@ -2291,8 +2473,10 @@ do
 	end
 end
 
--- The heads-up card stands on the stack, over the cards.
+-- The heads-up card stands on the stack, over the cards (with the cards
+-- below the window, on the window as Polestar places it).
 on("guideAnchor", function()
+	if Core.cardsBelow() then return end
 	local parts = Theme.GuideParts and Theme.GuideParts()
 	local own = parts and parts.window and stores[parts.window]
 	if own and own.stack and own.stack:IsShown() then return own.stack end
@@ -2332,7 +2516,7 @@ local function headerBack(person)
 	local own = person and stores[person]
 	local was = own and own._header
 	if not was then return end
-	own._header = nil
+	own._header, own._whereRole, own._whereGen = nil, nil, nil
 	person.Name:SetFont(was.font[1], was.font[2], was.font[3])
 	person.Name:SetWordWrap(was.wrap)
 	person.Name:ClearAllPoints()
@@ -2362,9 +2546,7 @@ local function stepHeader(person, width)
 	end
 	local _, goalSize, flags = probe("goal")
 	local path = semibold() or own._header.font[1]
-	person.Name:SetFont(path, math.floor((goalSize + TITLE_UP) * Core.scale("titleSize") + 0.5), flags)
-	Theme.Font(person.Where, "goal")
-	person.Where:SetTextColor(Theme.Color("textMuted"))
+	probeFs.set(person.Name, path, math.floor((goalSize + TITLE_UP) * Core.scale("titleSize") + 0.5), flags)
 	person.Name:SetWordWrap(false)
 	if person.Icon then person.Icon:SetAlpha(0) end
 	-- The level line (gone from next since #3438) only where the window has one
@@ -2380,6 +2562,11 @@ local function stepHeader(person, width)
 	-- row); else it is a line under the title (a profession step's "Disenchant: Professions tab (K by default)").
 	local whereW, below = 0, false
 	if person.Where:IsShown() then
+		if own._whereRole ~= "goal" or own._whereGen ~= probeFs.gen then
+			Theme.Font(person.Where, "goal")
+			own._whereRole, own._whereGen = "goal", probeFs.gen
+		end
+		person.Where:SetTextColor(Theme.Color("textMuted"))
 		local whereFull = math.ceil(person.Where:GetUnboundedStringWidth() + 1)
 		local nameFull = math.ceil(person.Name:GetUnboundedStringWidth() + 1)
 		if whereFull <= math.floor(width * 0.45) and nameFull + 10 + whereFull <= width then
@@ -2389,7 +2576,10 @@ local function stepHeader(person, width)
 		else
 			-- Under the title, in the window's own small type for a line under a title (Polestar's where line).
 			below = true
-			Theme.Font(person.Where, "small")
+			if own._whereRole ~= "small" or own._whereGen ~= probeFs.gen then
+				Theme.Font(person.Where, "small")
+				own._whereRole, own._whereGen = "small", probeFs.gen
+			end
 			person.Where:SetTextColor(Theme.Color("textMuted"))
 			person.Where:SetWidth(width)
 			person.Where:SetJustifyH("LEFT")
@@ -2447,10 +2637,10 @@ on("guideRender", function(view, parts) underline(parts.person) end)
 -- before Atlas is kept under _font, and the one Atlas gave it under _set: it
 -- goes back only while the row still wears Atlas's (a font Polestar gave it
 -- since, a text size changed, stays).
-local function rowBack(row)
+local function rowBack(row, keepFont)
 	local own = stores[row]
 	if not own then return end
-	if own._font then
+	if own._font and not keepFont then
 		local set = own._set
 		local path, size = row.Text:GetFont()
 		if set and path == set[1] and size and math.abs(size - set[2]) < 0.05 then
@@ -2482,11 +2672,21 @@ onLeave(function(parts)
 end)
 
 -- Sub-text `sub` without its line `line` (both as shown, colours aside):
--- nil when nothing is left.
+-- nil when nothing is left. A line that starts with it and goes on (the
+-- spots line, then the drop chance: UI.GoalSubline) keeps the rest, its
+-- first letter raised.
 local function dropLine(sub, line)
 	local want, out = plainText(line), {}
+	local sep = "  \194\183  "
 	for l in (sub .. "\n"):gmatch("(.-)\n") do
-		if plainText(l) ~= want then out[#out + 1] = l end
+		local p = plainText(l)
+		if p:sub(1, #want + #sep) == want .. sep then
+			local rest = p:sub(#want + #sep + 1)
+			local first = rest:match("^[%z\1-\127\194-\244][\128-\191]*") or ""
+			out[#out + 1] = Core.upper(first) .. rest:sub(#first + 1)
+		elseif p ~= want then
+			out[#out + 1] = l
+		end
 	end
 	return #out > 0 and table.concat(out, "\n") or nil
 end
@@ -2510,18 +2710,25 @@ end
 
 local function goalRow(row, goal, info)
 	local own = store(row)
-	rowBack(row)
+	local live = info.current and not info.done and not info.skipped
+	rowBack(row, live)
 	spotsOff(row, goal, own)
 	local text = row.Text:GetText() or ""
-	local live = info.current and not info.done and not info.skipped
 	-- Full size, up to two lines (a cut line hid the goal's end).
-	local path, size, flags = row.Text:GetFont()
-	if live and path and size then
-		own._font = { path, size, flags }
-		-- The step's title row (Polestar's info.title: a profession guide's task): the step title's size.
-		if info.title then size = math.floor((size + TITLE_UP) * Core.scale("titleSize") + 0.5) end
-		own._set = { semibold() or path, size }
-		row.Text:SetFont(own._set[1], size, flags)
+	if live then
+		local path, size, flags = row.Text:GetFont()
+		if own._font and own._set and path == own._set[1] and size and math.abs(size - own._set[2]) < 0.05 then
+			path, size, flags = own._font[1], own._font[2], own._font[3]
+		elseif path and size then
+			own._font = { path, size, flags }
+		end
+		if path and size then
+			-- The step's title row (Polestar's info.title: a profession guide's task): the step title's size.
+			if info.title then size = math.floor((size + TITLE_UP) * Core.scale("titleSize") + 0.5) end
+			local face = semibold() or path
+			own._set = { face, size }
+			probeFs.set(row.Text, face, size, flags)
+		end
 	end
 	if live and goal.progress then
 		text = text:gsub("|c%x%x%x%x%x%x%x%x(%d+/%d+)|r", "|c" .. Theme.Hex("accent") .. "%1|r")
@@ -2582,7 +2789,7 @@ local function countColumn(row, goal, info)
 		own.count:SetJustifyH("RIGHT")
 	end
 	local path, size, flags = row.Text:GetFont()
-	own.count:SetFont(path, size, flags)
+	probeFs.set(own.count, path, size, flags)
 	own.count:SetText(count)
 	-- textDim while open, success once met (the accent is the one pick's alone, never a count's).
 	local cur, max = count:match("^(%d+)/(%d+)$")
@@ -2605,8 +2812,8 @@ on("guideMeter", function(f, info)
 	local path = semibold() or (f.Name:GetFont())
 	if not (path and goalSize) then return end
 	local size = math.floor((goalSize + TITLE_UP + 1) * Core.scale("titleSize") + 0.5)
-	f.Name:SetFont(path, size, flags)
-	f.Value:SetFont(path, size, flags)
+	probeFs.set(f.Name, path, size, flags)
+	probeFs.set(f.Value, path, size, flags)
 end)
 
 on("guideRow", function(row, goal, info)
@@ -2634,10 +2841,9 @@ on("guideLayout", function(parts)
 	end
 end)
 
--- The top bar fills as the guide goes: a soft wash in the accent, a 2px
--- accent edge along its foot, in place of Polestar's bar under the window
--- (GF.Shows "progressFoot"); the progress bar setting turns it off. The
--- transparent window has no bar to fill.
+-- The top bar fills as the guide goes, except in Journey's foot style where
+-- the accent edge runs along the visible foot. The progress bar setting
+-- turns it off; the transparent window has no bar to fill.
 on("guideProgress", function(foot, frac)
 	local parts = Theme.GuideParts and Theme.GuideParts()
 	local nav = parts and parts.nav
@@ -2660,7 +2866,9 @@ on("guideProgress", function(foot, frac)
 	local nr, wr = nav:GetRight(), parts.window:GetRight()
 	local l = (nl and wl) and math.max(0, seam - (nl - wl)) or 0
 	local rt = (nr and wr) and math.max(0, seam - (wr - nr)) or 0
-	local w = math.max(0.01, ((nav:GetWidth() or 0) - l - rt) * math.min(1, math.max(0, tonumber(frac) or 0)))
+	local inFoot = journeyStyle() == "foot"
+	local width = inFoot and ((parts.window:GetWidth() or 0) - 2 * seam) or ((nav:GetWidth() or 0) - l - rt)
+	local w = math.max(0.01, width * math.min(1, math.max(0, tonumber(frac) or 0)))
 	local r, g, b = Theme.Accent()
 	own.fill:ClearAllPoints()
 	local nt, wt = nav:GetTop(), parts.window:GetTop()
@@ -2670,10 +2878,16 @@ on("guideProgress", function(foot, frac)
 	own.fill:SetWidth(w)
 	own.fill:SetVertexColor(r, g, b, 0.10)
 	own.edge:ClearAllPoints()
-	own.edge:SetPoint("BOTTOMLEFT", nav, "BOTTOMLEFT", l, 0)
+	if inFoot then
+		local bottom = store(parts.window).bottom
+		local visibleFoot = bottom and bottom:IsShown() and bottom or parts.window
+		own.edge:SetPoint("BOTTOMLEFT", visibleFoot, "BOTTOMLEFT", seam, seam)
+	else
+		own.edge:SetPoint("BOTTOMLEFT", nav, "BOTTOMLEFT", l, 0)
+	end
 	own.edge:SetSize(w, 2 * pixel(nav))
 	own.edge:SetVertexColor(r, g, b, 1)
-	own.fill:Show()
+	if inFoot then own.fill:Hide() else own.fill:Show() end
 	own.edge:Show()
 end)
 
@@ -3017,10 +3231,12 @@ on("guideLayout", function(parts)
 					hooksecurefunc(mark, m, function() rowAim(row) end)
 				end
 			end
-			rowAim(row)
 		end
 	end
-	if person then railRows[person] = rows end
+	if person then
+		railRows[person] = rows
+		if railNode[person] then edgeNode(person) end
+	end
 end)
 onLeave(function(parts)
 	for _, row in ipairs(parts.rows or {}) do
@@ -3071,12 +3287,17 @@ end
 local function rail(parts)
 	local window, person = parts.window, parts.person
 	local own = store(window)
+	-- In the window's body (its scroll child, where the step's rows are): past the
+	-- height cap the body scrolls in its area, and the rail's nodes and line with
+	-- it, clipped there, never drawn over the bars or past the window (#3007).
+	local host = parts.body or window
 	if not own.rail then
-		own.rail = CreateFrame("Frame", nil, window)
+		own.rail = CreateFrame("Frame", nil, host)
 		own.rail:SetAllPoints(window)
 		own.rail.dots = {}
 	end
 	local layer = own.rail
+	if layer:GetParent() ~= host then layer:SetParent(host) end
 	layer:SetFrameLevel(window:GetFrameLevel() + 8)
 	local parent = person and person:GetParent()
 	-- With the step's header aside, its title row (a profession guide's task, Polestar's GF.TitleRow) takes the node.
@@ -3483,10 +3704,13 @@ local function spec(hooks)
 			["guideWindow.lookupButton"] = false,
 			-- Up next starts open on the rail; folded, the rail shows its heading.
 			["ui.upcomingOpen"] = true,
+			-- Transparent: the title and the tabs stay on screen, not only under the pointer.
+			["ui.barShown"] = true,
 			["guideWindow.allStepsButton"] = true,
 			["guideWindow.lastSteps"] = 1,
 			["guideWindow.stepNumberSize"] = 0.75,
 			["guideWindow.journeyStyle"] = "folded",
+			["guideWindow.cardsPlace"] = "above",
 			["guideWindow.foldDone"] = false,
 			["guideWindow.bannerLinks"] = "right",
 			-- The step card's air out of compact mode, each gap's whole size in
@@ -3532,3 +3756,52 @@ if not ok and tostring(message):find("is a skin's", 1, true) then
 	ok, message = Theme.RegisterLayout("atlas", spec(hooksOf(false)))
 end
 check("layout atlas", ok, message)
+
+-- Atlas settings (QS.RegisterPanel, on a Polestar that has it): the settings
+-- only Atlas draws, and the step card's air it sets, in a dialog from Quick
+-- settings while Atlas is the layout in use. They
+-- stay in the settings window too. A row whose setting this Polestar lacks
+-- (Cards, before it has it) is left out. In a function of its own, so its
+-- locals stay out of the main chunk's (syntax.rs: 190 at most).
+;(function()
+	local QS = P and P.UI and P.UI.QuickSettings
+	if QS and QS.RegisterPanel then
+		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
+		QS.RegisterPanel("atlas", {
+			label = tr("Atlas settings"),
+			page = "guidewindow",
+			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
+			-- One entry a setting, under its section's header; a new Atlas setting is a row here.
+			rows = {
+				{ kind = "header", label = tr("Journey") },
+				{ kind = "dropdown", key = "guideWindow.journeyStyle", label = tr("Journey style"),
+					help = tr("Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."),
+					choices = {
+						{ value = "inside", label = tr("Under the step") },
+						{ value = "joined", label = tr("Under the window") },
+						{ value = "folded", label = tr("Under the window, folded") },
+						{ value = "rail", label = tr("On the timeline") },
+						{ value = "foot", label = tr("In the foot") },
+					} },
+				{ kind = "header", label = tr("Cards") },
+				{ kind = "dropdown", key = "guideWindow.cardsPlace", label = tr("Place"),
+					help = tr("Where the cards stand: above the guide window or below it."),
+					choices = {
+						{ value = "above", label = tr("Above the window") },
+						{ value = "below", label = tr("Below the window") },
+					} },
+				{ kind = "header", label = tr("Step card spacing") },
+				{ kind = "slider", key = "guideWindow.stepSpace", label = tr("Above the title"), min = 0, max = 30, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's title.") },
+				{ kind = "slider", key = "guideWindow.titleSpace", label = tr("Under the title"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room between the title and the line under it.") },
+				{ kind = "slider", key = "guideWindow.tipSpace", label = tr("Above the tip"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's tip.") },
+				{ kind = "slider", key = "guideWindow.tipPadding", label = tr("Tip padding"), min = 0, max = 16, step = 1, format = px,
+					help = tr("Out of compact mode: the room round the tip's text.") },
+				{ kind = "slider", key = "guideWindow.xpRowHeight", label = tr("XP row height"), min = 16, max = 40, step = 1, format = px,
+					help = tr("Out of compact mode: the XP row's height.") },
+			},
+		})
+	end
+end)()

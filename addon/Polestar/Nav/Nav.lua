@@ -218,8 +218,8 @@ function Nav.RegisterModule(m)
 	modules[#modules + 1] = m
 end
 
-function Nav.Refresh()
-	notify("Refresh")
+function Nav.Refresh(reason)
+	notify("Refresh", reason)
 end
 
 ---------------------------------------------------------------------------
@@ -239,6 +239,11 @@ local arrived = false
 local wetBounds, wetNew
 local viaTold    -- the via target whose reaching was told (NAV_VIA_REACHED), once per target
 local wetReach, exactPoint, pointAnnounced -- shared one-shot announcement for a measured visit
+-- The point the arrival last chimed at, until the player leaves it (Nav.Sample) or the arrow has no target (apply):
+-- a new target at that very point (the next recipe at the same trainer, the next goal at the same NPC, the same
+-- waypoint taken again at login) is no new arrival, so no second chime (#4689: a chime per recipe while standing at
+-- the trainer). Only the sound: the arrival itself (NAV_ARRIVED, a trip's end) is the new target's as before.
+local chimed -- { c, x, y, z, leave }
 local function number(v)
 	return not (issecretvalue and issecretvalue(v)) and type(v) == "number" and v > -math.huge and v < math.huge
 end
@@ -320,9 +325,13 @@ end
 -- While a target exists, re-check the situation once a second: hidden
 -- frames run no OnUpdate, so this is what brings them back after a taxi
 -- ride, a boat to another continent or leaving an instance.
+local function tickRefresh()
+	notify("Refresh", "tick")
+end
+
 local function updateTicker()
 	if target and not ticker and C_Timer and C_Timer.NewTicker then
-		ticker = ns.NewTicker(1, Nav.Refresh)
+		ticker = ns.NewTicker(1, tickRefresh)
 	elseif not target and ticker then
 		ticker:Cancel()
 		ticker = nil
@@ -363,6 +372,7 @@ local function apply(shouldAnnounce)
 	-- Arrived in an area goal's spawn area, the goal moving on to another of its areas: still arrived while the
 	-- player is near it (Nav.Sample), no second chime.
 	arrived = arrived and sameAreaGoal(target, new) or false
+	if not new then chimed = nil end
 	target = new
 	resolve()
 	updateTicker()
@@ -535,16 +545,18 @@ local function inInstance()
 end
 
 -- `t`: what Nav.SetTarget just returned; `name`: the place, said on arrival;
--- `label`: what it is ("Repair", "Dungeon"). -> the trip, or nil when `t`
--- is not the arrow's own waypoint.
-function Nav.StartTrip(t, name, label, ends)
+-- `label`: what it is ("Repair", "Dungeon"); `npc`: { name, id } of the NPC
+-- the trip goes to, when it goes to one (the target button names it first,
+-- #4872). -> the trip, or nil when `t` is not the arrow's own waypoint.
+function Nav.StartTrip(t, name, label, ends, npc)
 	if not (t and Nav.IsOverride() and target == t) then return nil end
-	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance() }
+	trip = { target = t, name = name or t.label, label = label, ends = ends == "instance" and "instance" or "arrive", inside = inInstance(),
+		npc = type(npc) == "table" and type(npc.name) == "string" and npc or nil }
 	ns.Fire("NAV_TRIP", trip)
 	return trip
 end
 
--- The trip under way: { target, name, label, ends, inside }, or nil.
+-- The trip under way: { target, name, label, ends, inside, npc }, or nil.
 function Nav.Trip()
 	if trip and not (Nav.IsOverride() and target == trip.target) then trip = nil end
 	return trip
@@ -597,18 +609,28 @@ end
 --   when facing is unknown)
 ---------------------------------------------------------------------------
 
-local function playArrival()
+local SAME_POINT = 1 -- yards: goals at one NPC or object are at the same point (chimed)
+
+-- `here`: a chime for the target's point (tC, tX, tY, tZ) with radius `r`; nil for a gathering area's.
+local function playArrival(here, r)
+	if here then
+		if chimed and chimed.c == tC and (chimed.x - tX) ^ 2 + (chimed.y - tY) ^ 2 <= SAME_POINT * SAME_POINT
+			and not (chimed.z and tZ and abs(chimed.z - tZ) > FLOOR_GAP) then return end
+		r = r or Nav.DEFAULT_RADIUS
+		chimed = { c = tC, x = tX, y = tY, z = tZ, leave = r + max(5, r * 0.5) }
+	end
 	if not ns.Get("nav.arrivalSound") or (Nav.HandedOff and Nav.HandedOff()) then return end
 	-- The arrow's own sound: it plays while hiding Polestar keeps the arrow, not while the arrow is off or hidden
 	-- with the guide (the route lines sample then, Nav/Journey.lua: #3828).
 	if not ns.Get("nav.arrow") or (Nav.HiddenWithGuide and Nav.HiddenWithGuide()) then return end
-	ns.PlaySound((SOUNDKIT and SOUNDKIT.MAP_PING) or 3175, "SFX", true)
+	ns.PlaySound((SOUNDKIT and SOUNDKIT.MAP_PING) or 3175, "SFX", "arrow")
 end
 
-local function toward(C, px, py, ax, ay)
+local function toward(C, px, py, ax, ay, pf)
 	local dn, dw = ax - px, ay - py
 	local angle
-	local facing = C.GetPlayerFacing and C.GetPlayerFacing()
+	local facing = pf
+	if facing == nil then facing = C.GetPlayerFacing and C.GetPlayerFacing() end
 	if facing then angle = wrap(atan2(dw, dn) - facing) end
 	return sqrt(dn * dn + dw * dw), angle, dn, dw
 end
@@ -687,7 +709,7 @@ end
 local function announcePoint()
 	if pointAnnounced then return end
 	pointAnnounced = true
-	playArrival()
+	playArrival(true, target.r)
 	pcall(ns.Fire, "NAV_ARRIVED", target)
 end
 
@@ -753,7 +775,10 @@ local function groundAim(C,pc,px,py,d,angle,dn,dw,measured)
 	return "travel",d,angle,dn,dw,measured,Nav.danger.NearEnemyGround(pc,px,py,C.GetPlayerFaction())
 end
 
-local function sample()
+-- Verified per-continent reuse of an outdoor UnitPosition reading already taken in the same tick.
+local unitCache = { verified = {} }
+
+local function sample(ux, uy, uc, pf)
 	floorHint, Nav.noWalk = nil, nil
 	if not target then return "none" end
 	local C = ns.Compat
@@ -764,7 +789,26 @@ local function sample()
 		resolve()
 		if not tC then return "unknown" end
 	end
-	local ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
+	local ok, pc, px, py
+	if uc ~= nil and ux ~= nil and uy ~= nil and C.IsIndoors and C.IsIndoors() == false then
+		local wpFn, mpFn, mwFn = C.GetPlayerWorldPosition, C.GetPlayerMapPosition, C.MapToWorld
+		if UnitPosition ~= unitCache.uFn or wpFn ~= unitCache.wFn or mpFn ~= unitCache.mpFn or mwFn ~= unitCache.mwFn then
+			for k in pairs(unitCache.verified) do unitCache.verified[k] = nil end
+			unitCache.uFn, unitCache.wFn, unitCache.mpFn, unitCache.mwFn = UnitPosition, wpFn, mpFn, mwFn
+		end
+		if unitCache.verified[uc] == true then
+			ok, pc, px, py = true, uc, ux, uy
+		elseif unitCache.verified[uc] == nil then
+			ok, pc, px, py = pcall(wpFn)
+			if ok and number(pc) and number(px) and number(py) then
+				unitCache.verified[uc] = (pc == uc and abs(px - ux) <= 5 and abs(py - uy) <= 5)
+			end
+		else
+			ok, pc, px, py = pcall(wpFn)
+		end
+	else
+		ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
+	end
 	if not (ok and number(pc) and number(px) and number(py)) then
 		-- No position, nothing to measure. A ride, flight or hearth on the
 		-- route is still what to do (the tram ride itself); else say so.
@@ -773,6 +817,8 @@ local function sample()
 		if leg and leg.kind ~= "walk" then return "instruction" end
 		return "nopos"
 	end
+	-- Left the point the arrival chimed at: the next arrival there chimes again.
+	if chimed and (pc ~= chimed.c or (px - chimed.x) ^ 2 + (py - chimed.y) ^ 2 > chimed.leave * chimed.leave) then chimed = nil end
 
 	-- A gathering area (the Engine's waypoint `areaCand`): arrived anywhere in it (its subzone, or open ground near
 	-- its nodes: Engine.InArea, which keeps the player in it a little past where they left it), however they got
@@ -800,16 +846,16 @@ local function sample()
 		local mode, ac, ax, ay, left = T.Aim(pc, px, py)
 		-- The leg's walk still to come: straight to the leg's end meanwhile.
 		if mode == "routing" then
-			if ac == pc then return "routing", toward(C, px, py, ax, ay) end
+			if ac == pc then return "routing", toward(C, px, py, ax, ay, pf) end
 			return "routing"
 		end
 		if mode == "unmapped" then return mode end
 		if mode == "instruction" then
-			if ac == pc then return "instruction", toward(C, px, py, ax, ay) end
+			if ac == pc then return "instruction", toward(C, px, py, ax, ay, pf) end
 			return "instruction"
 		elseif mode == "walk" then
 			if ac ~= pc then return "far" end
-			local dist, angle, dn, dw = toward(C, px, py, ax, ay)
+			local dist, angle, dn, dw = toward(C, px, py, ax, ay, pf)
 			return groundAim(C,pc,px,py,left or dist,angle,dn,dw,left ~= nil)
 		end
 		-- nil: the last leg, straight to the target
@@ -819,17 +865,18 @@ local function sample()
 	if T and T.Waiting and T.Waiting() then
 		local W = Nav.walk
 		if W and W.Clear then W.Clear() end
-		if pc == tC then return "routing", toward(C, px, py, tX, tY) end
+		if pc == tC then return "routing", toward(C, px, py, tX, tY, pf) end
 		return "routing"
 	end
 
 	if pc ~= tC then return "far" end
-	local dist, angle, dn, dw = toward(C, px, py, tX, tY)
+	local dist, angle, dn, dw = toward(C, px, py, tX, tY, pf)
 	local area = tonumber(target.area)
 	if area and area > 0 then dist = dist > area and dist - area or 0 end
 	local r = target.r or Nav.DEFAULT_RADIUS
-	-- No height to use: as before heights were checked (heightless).
-	local flat = (exactPoint or wetReach ~= nil) and not (T and T.place) and heightless(C, pc)
+	-- No height to use: as before heights were checked (heightless). Only queried when close enough to matter.
+	local nearHeight = wetReach ~= nil or arrived or pointAnnounced or dist <= max(r * 2, 20)
+	local flat = nearHeight and (exactPoint or wetReach ~= nil) and not (T and T.place) and heightless(C, pc)
 	local wet = wetReach ~= nil and not (T and T.place) and not flat
 	if wet then
 		if dist <= 20 then return submergedSample(C) end
@@ -891,7 +938,8 @@ local function sample()
 		arrived = true
 		-- One chime per visit, measured with a height or without (pointAnnounced: the visit the height measured).
 		if not (flat and pointAnnounced) then
-			playArrival()
+			-- A spawn area is reached anywhere in it, not at its point: no same-point rule (chimed).
+			if area and area > 0 then playArrival() else playArrival(true, r) end
 			-- NAV_ARRIVED(target): once per arrival (Nav/Nearby.lua ends its trip).
 			pcall(ns.Fire, "NAV_ARRIVED", target)
 		end
@@ -936,7 +984,7 @@ local function sample()
 				end
 			end
 			if wet and (not left or (wx-tX)^2 + (wy-tY)^2 <= 20^2) then return "unmapped" end
-			local _, a2, dn2, dw2 = toward(C, px, py, wx, wy)
+			local _, a2, dn2, dw2 = toward(C, px, py, wx, wy, pf)
 			if area and area > 0 then return groundAim(C,pc,px,py,dist,a2,dn2,dw2) end
 			return groundAim(C,pc,px,py,left,a2,dn2,dw2,true)
 		end
@@ -1036,8 +1084,8 @@ local function toWork(state, dist, ...)
 	return state, dist, ...
 end
 
-function Nav.Sample()
-	return recordSample(target, toWork(sample()))
+function Nav.Sample(ux, uy, uc, pf)
+	return recordSample(target, toWork(sample(ux, uy, uc, pf)))
 end
 
 -- "up" or "down" while the player is near the target but a floor below or
@@ -1237,6 +1285,20 @@ end
 function Nav.HiddenWithGuide()
 	if ns.GuideWindowOn() or not ns.Get("nav.hideArrowWithGuide") then return false end
 	return hold == nil
+end
+
+-- Polestar hidden with nothing of its way on screen (#4841): the arrow hidden
+-- with it (ns.ArrowHidden) and no other addon following the target
+-- (Nav.Followed, Nav/Journey.lua). The walking router then starts no search
+-- (Nav/Walk.lua: what it would have asked is owed, as in combat) and the
+-- Engine ranks no candidates again (Own.onContextEvent); showing it, or
+-- keeping the arrow, asks what the way shown needs. Never idle while the
+-- flight map takes the route's flight by itself (qol.flightAutoTake): the
+-- route is acted on then, and a flight picked on straight estimates can be
+-- the wrong one (#1728).
+function Nav.Idle()
+	if ns.Get("qol.flightAutoTake") then return false end
+	return ns.ArrowHidden() and not (Nav.Followed and Nav.Followed())
 end
 
 -- The same for the guide's pins and route lines on the world map and the

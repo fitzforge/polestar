@@ -147,7 +147,7 @@ fn the_language_folders_name_only_areas_the_walking_maps_carry() {
 		let block = &block[..block.find("\n\t},").unwrap()];
 		ids.extend(block.lines().filter_map(|l| area.captures(l)).map(|c| c[1].parse::<i64>().unwrap()));
 	}
-	for l in forge_guide::locales::LOCALE_CODES {
+	for l in forge_guide::locales::CLIENT_LOCALE_CODES {
 		let text = read(&addons_dir().join(forge_guide::toc::language_addon(l)).join("Subzones.lua"));
 		let named: Vec<i64> = text.lines().filter_map(|line| line.split_once('\t')).map(|(id, _)| id.parse().unwrap()).collect();
 		assert!(named.len() > 500, "{l}: {} rows named", named.len());
@@ -434,6 +434,69 @@ emit({ worst = worst / 100000, budget = Path.budget, pumps = pumps, decodes = (P
 	forge_addontest::assert_timing!(worst <= budget * 1.5, "a frame ran {worst:.2} ms of router work, budget {budget} ms: {got}");
 }
 
+// A drawn walk's hostile-town report (job.hubs, job.avoided: the towns of the other faction the line enters or goes
+// round) runs in the search's last slice, between two slice checks. Every segment of the line was tried against every
+// disk of the continent's towns (Kalimdor: about 1,800), so a long walk's report took one frame 20-40 ms past the
+// budget (0.4.5 RC3's probe: a slice of 22.9 ms). Long Horde walks on Kalimdor, through Thousand Needles, the Barrens,
+// Astranaar and Bael Modan, on the instruction clock above: no frame runs past Path.budget by more than half of it, and
+// the towns are the ones each walk enters or goes round.
+#[test]
+fn c17_a_long_drawn_walk_s_hostile_town_report_stays_within_the_frame_budget() {
+	let got = run(
+		r#"
+local Path = Polestar_NavEngine
+GetFramerate = function() return 240 end
+local ticks, STEP = 0, 100
+local function hook() ticks = ticks + STEP end
+debug.sethook(hook, "", STEP)
+local create = coroutine.create
+coroutine.create = function(f) local co = create(f) debug.sethook(co, hook, "", STEP) return co end
+for _, name in ipairs({ "DecodeBase64", "DecompressString" }) do
+	local f = C_EncodingUtil[name]
+	C_EncodingUtil[name] = function(...) local t = ticks local r = f(...) ticks = t return r end
+end
+Path.clock = function() return ticks / 100000 end
+local frames, worst = {}, 0
+Path.after = function(fn) frames[#frames + 1] = fn end
+local walks = {
+	{ { x = -5462.7, y = -2457 }, { x = -6606.7, y = -4305 } },
+	{ { x = -6606.7, y = -4305 }, { x = -4846.7, y = -961 } },
+	{ { x = -4846.7, y = -961 }, { x = -450, y = -2650 } },
+	{ { x = 2470, y = -900 }, { x = 2560, y = -100 } },
+	{ { x = -4150, y = -2650 }, { x = -4050, y = -1950 } },
+	{ { x = 2100, y = -1300 }, { x = 3200, y = 150 } },
+}
+local out = {}
+for i, w in ipairs(walks) do
+	local n
+	local job = Path.Find(1, w[1], w[2], function(points) n = points and #points or 0 end, { profile = "Horde" })
+	while #frames > 0 do
+		local t = ticks
+		table.remove(frames, 1)()
+		if ticks - t > worst then worst = ticks - t end
+	end
+	local on, round = {}, {}
+	for _, h in ipairs(job.hubs or {}) do on[#on + 1] = h.id end
+	for _, h in ipairs(job.avoided or {}) do round[#round + 1] = h.id end
+	out[i] = { points = n, on = table.concat(on, ","), round = table.concat(round, ",") }
+end
+debug.sethook()
+emit({ worst = worst / 100000, budget = Path.budget, walks = out })"#,
+		"",
+		vec![Addon::name("Polestar_Nav")],
+	);
+	let (worst, budget) = (got["worst"].as_f64().unwrap(), got["budget"].as_f64().unwrap());
+	let walks = got["walks"].as_array().unwrap();
+	assert!(walks.iter().all(|w| w["points"].as_i64().unwrap_or(0) > 1), "every walk drawn: {got}");
+	let towns: Vec<(&str, &str)> = walks.iter().map(|w| (w["on"].as_str().unwrap(), w["round"].as_str().unwrap())).collect();
+	assert_eq!(
+		towns,
+		[("", ""), ("", ""), ("", ""), ("", "alliance-astranaar"), ("alliance-bael-modan", ""), ("", "alliance-silverwind-refuge,alliance-astranaar")],
+		"the towns each walk enters and goes round: {got}"
+	);
+	assert!(worst <= budget * 1.5, "a frame ran {worst:.2} ms of router work, budget {budget} ms: {got}");
+}
+
 // A search leaves its decoded clusters for the next one (a walk or measure from nearby reads the same clusters): a
 // second search over them, once the first is done and the queue empty, decodes nothing. After Path.restSeconds with
 // no search they are dropped (but the one the player stands in), and the same search decodes them again. Five minutes
@@ -522,27 +585,32 @@ end
 table.sort(keys)
 assert(#keys >= 3)
 local function left() local n = 0 for _ in pairs(d.regions) do n = n + 1 end return n end
+local function unpacked() local n = 0 for _ in pairs(d.unpacked or {}) do n = n + 1 end return n end
 local all = left()
 InCombatLockdown = function() return true end
-assert(not g.unpackField(d, "floor", keys[1]) and left() == all)
+assert(not g.unpackField(d, "floor", keys[1]) and left() == all and unpacked() == 0)
 -- A promised obstruction page that cannot be unpacked is not a clear body ray.
 local a,b,c = string.byte(d.solidColumns.directory,1,3)
 local key = (a*256+b)*256+c
 local x, y = (511.5-math.floor(key/1024))*100/3, (511.5-key%1024)*100/3
-assert(Polestar_NavEngine.FinalBodyBlocked(0,x,y,502,x+2,y,2) and left() == all)
+assert(Polestar_NavEngine.FinalBodyBlocked(0,x,y,502,x+2,y,2) and left() == all and unpacked() == 0)
 InCombatLockdown = function() return false end
 -- A region's string missing (a damaged install): its pages are unavailable, and a later request retries them.
 local id = d.packed.floor[keys[1]]
 local blob = d.regions[id]
 d.regions[id] = nil
-assert(not g.unpackField(d, "floor", keys[1]) and left() == all - 1)
+assert(not g.unpackField(d, "floor", keys[1]) and left() == all - 1 and unpacked() == 0)
 d.regions[id] = blob
-assert(#g.unpackField(d, "floor", keys[1]) > 0 and d.regions[id] == nil and left() == all - 1, "unpacked, its string dropped")
-assert(#g.unpackField(d, "floor", keys[2]) > 0 and left() == all - 2)
+assert(#g.unpackField(d, "floor", keys[1]) > 0 and d.regions[id] == blob and unpacked() == 1, "unpacked while retaining its blob for Idle eviction")
+assert(#g.unpackField(d, "floor", keys[2]) > 0 and unpacked() == 2)
 assert(type(d.packed.floor[keys[3]]) == "number")
 assert(d.solidColumns[key] == nil, "a coarse floor search does not page in detailed body geometry")
 d.floor[keys[1]] = nil
-assert(#g.unpackField(d, "floor", keys[1]) > 0 and left() == all - 2, "revisiting reuses that region's unpacked pages")
+assert(#g.unpackField(d, "floor", keys[1]) > 0 and unpacked() == 2, "revisiting reuses that region's unpacked pages")
+-- Idle evicts unpacked regions back to their region IDs, and revisiting re-unpacks from the retained blob.
+g.Idle()
+assert(unpacked() == 0 and d.packed.floor[keys[1]] == id and type(d.packed.floor[keys[2]]) == "number", "Idle evicts unpacked regions")
+assert(#g.unpackField(d, "floor", keys[1]) > 0 and unpacked() == 1, "revisiting after Idle re-unpacks from retained blob")
 emit(true)"#,
 		"",
 		vec![addon],
@@ -644,7 +712,7 @@ end
 local first = walk({ x = -24.96, y = -878.613 }, { x = 2246.1, y = 239.8, z = 34.3 })
 local pooled = #pool()
 stub.advance(5)
-if EMPTY then S.Rest() end
+if EMPTY then local p = pool() for i = #p, 1, -1 do p[i] = nil end end
 local step = walk({ x = -651.7, y = 1270.2 }, { x = -635.2, y = 1186.6 })
 emit({ first = first, pooled = pooled, step = step })"#;
 
@@ -732,7 +800,7 @@ local most = 0
 for _ = 1, 30 do local cpu = job.cpu frame() most = math.max(most, job.cpu - cpu) end
 local done = job.done == true
 Path.Cancel(job)
-emit({{ most = most, done = done, budget = Path.budget, rushBudget = Path.rushBudget, slowScale = Path.slowScale, sliceMax = Path.sliceMax }})"#,
+emit({{ most = most, done = done, budget = Path.budget, rushBudget = Path.rushBudget, lowFpsBudget = Path.lowFpsBudget, lowFpsRushBudget = Path.lowFpsRushBudget, sliceMax = Path.sliceMax }})"#,
 			fight = if fight { "stub.fire(\"PLAYER_REGEN_ENABLED\")" } else { "" },
 			rush = if rush { "Path.Rush(true)" } else { "" },
 		),
@@ -741,9 +809,9 @@ emit({{ most = most, done = done, budget = Path.budget, rushBudget = Path.rushBu
 	)
 }
 
-// Fitz, 0.4.2.1 ("it takes forever for the arrow to find a path"): the client runs at 30 fps in the background, and a
-// frame's budget was the same 3 ms at any rate, so a walk took twice the time there. Below 60 fps a frame takes the
-// same share of its time (6 ms at 30 fps, at most Path.slowScale times the budget); at 60 fps and up, Path.budget.
+// Below 60 fps, when the game's own frame already exceeds the display period, foreground slices are capped to
+// Path.lowFpsBudget (2.5 ms) rather than scaled up, so slow frames are never stretched into a visible hitch; at 60 fps
+// and up, Path.budget (3 ms).
 #[test]
 fn below_60_fps_a_frame_searches_the_same_share_of_its_time_so_a_walk_takes_as_long_at_30_fps() {
 	let at60 = slice_budget(60, false, false);
@@ -754,13 +822,14 @@ fn below_60_fps_a_frame_searches_the_same_share_of_its_time_so_a_walk_takes_as_l
 	assert_eq!(at60["done"], false, "the walk outlasts the frames measured: {at60}");
 	assert!(ms(&at60) >= 2.5 && ms(&at60) <= 3.5, "60 fps: Path.budget a frame: {at60}");
 	assert!(ms(&at144) >= 2.5 && ms(&at144) <= 3.5, "144 fps: Path.budget a frame, never less: {at144}");
-	assert!(ms(&at30) >= 5.5 && ms(&at30) <= 6.5, "30 fps: twice the budget, the same path work a second: {at30}");
-	assert!(ms(&at10) <= 6.5, "10 fps: at most Path.slowScale times the budget: {at10}");
-	assert_eq!(at30["slowScale"], 2, "{at30}");
+	assert!(ms(&at30) >= 2.0 && ms(&at30) <= 3.0, "30 fps: capped at Path.lowFpsBudget: {at30}");
+	assert!(ms(&at10) <= 3.0, "10 fps: never past Path.lowFpsBudget: {at10}");
+	assert_eq!(at30["lowFpsBudget"], 2.5, "{at30}");
 }
 
 // The kill that completes a step is the step change the player waits on: a new goal's rush (Path.Rush, Nav/Walk.lua
-// on any new target, spot or leg) comes before the calm after the fight (0.4.2: 1 ms a frame for that second).
+// on any new target, spot or leg) comes before the calm after the fight (0.4.2: 1 ms a frame for that second), while
+// staying within Path.rushBudget (4 ms) at 60 fps and Path.lowFpsRushBudget (3 ms) on slow frames.
 #[test]
 fn a_new_goals_rush_comes_before_the_calm_after_a_fight() {
 	let ms = |v: &Value| v["most"].as_f64().unwrap();
@@ -769,11 +838,12 @@ fn a_new_goals_rush_comes_before_the_calm_after_a_fight() {
 	let both = slice_budget(60, true, true);
 	let both30 = slice_budget(30, true, true);
 	assert!(ms(&calm) <= 1.5, "a fight just over, no new goal: Path.calmBudget: {calm}");
-	assert!(ms(&rush) >= 5.5 && ms(&rush) <= 6.5, "a new goal: Path.rushBudget: {rush}");
-	assert!(ms(&both) >= 5.5 && ms(&both) <= 6.5, "a new goal just after a fight: still Path.rushBudget: {both}");
-	assert!(ms(&both30) >= 5.5 && ms(&both30) <= 6.5, "the same at 30 fps, never past Path.sliceMax: {both30}");
-	assert_eq!(rush["rushBudget"], 6, "{rush}");
-	assert_eq!(both30["sliceMax"], 6, "{both30}");
+	assert!(ms(&rush) >= 3.5 && ms(&rush) <= 4.5, "a new goal: Path.rushBudget: {rush}");
+	assert!(ms(&both) >= 3.5 && ms(&both) <= 4.5, "a new goal just after a fight: still Path.rushBudget: {both}");
+	assert!(ms(&both30) >= 2.5 && ms(&both30) <= 3.5, "the same at 30 fps, capped at Path.lowFpsRushBudget: {both30}");
+	assert_eq!(rush["rushBudget"], 4, "{rush}");
+	assert_eq!(both30["sliceMax"], 4, "{both30}");
+	assert_eq!(both30["lowFpsRushBudget"], 3, "{both30}");
 }
 
 // The router on a machine whose own frame leaves little room (#3640, Fitz's 0.4.2.2 report: 15.67 ms game frames, a
@@ -866,13 +936,13 @@ fn a_new_goals_rush_on_a_loaded_machine_takes_one_bigger_slice_in_four_for_two_s
 			} else {
 				late += 1
 			}
-			assert!(slices[i] <= 4.5 + 0.3, "a burst stays within Path.burstBudget: frame {i} {} ms", slices[i]);
+			assert!(slices[i] <= 3.5 + 0.3, "a burst stays within Path.burstBudget: frame {i} {} ms", slices[i]);
 		}
 	}
 	eprintln!("rush, 15 ms game frames: {bursts} bursts in the first 2 s, {late} frames past the period after");
 	assert!((25..=40).contains(&bursts), "about one frame in four for two seconds: {bursts}");
 	assert_eq!(late, 0, "after the rush, the period holds");
-	assert_eq!(got["burst"], 4.5, "{got}");
+	assert_eq!(got["burst"], 3.5, "{got}");
 	assert_eq!(got["every"], 4, "{got}");
 }
 
@@ -1411,6 +1481,14 @@ emit(got)"#,
 	assert_eq!(avoided.len(), 1);
 	assert_eq!((&avoided[0]["id"], &avoided[0]["name"], &avoided[0]["areaId"]), (&json!("alliance-southshore"), &json!("Southshore"), &json!(271)));
 	assert!(avoided[0]["x"].is_number() && avoided[0]["y"].is_number(), "the town has a place, for the walk piece that passes it");
+	// The straight way the walk did not take: the stretch of the line from start to goal inside the town, in the walk's
+	// own direction (the route lines draw it red).
+	let seg: Vec<f64> = avoided[0]["seg"].as_array().expect("a straight stretch through the town").iter().map(|v| v.as_f64().unwrap()).collect();
+	assert_eq!(seg.len(), 4);
+	let (x1, y1, x2, y2) = (seg[0], seg[1], seg[2], seg[3]);
+	assert!(x1 < -500.0 && x2 < x1 && x2 > -1200.0, "inside the walk, in its direction: {seg:?}");
+	assert!(((y2 - y1) / (x2 - x1) - (-540.0 - -560.0) / (-1200.0 - -500.0)).abs() < 1e-6, "on the straight line between its ends: {seg:?}");
+	assert!(((y1 - -560.0) / (x1 - -500.0) - (-540.0 - -560.0) / (-1200.0 - -500.0)).abs() < 1e-6, "on the straight line between its ends: {seg:?}");
 	assert_eq!(got["alliance"]["avoided"], json!({}), "the Alliance's own town is no detour");
 	assert_eq!(got["into"]["hubs"], json!([{ "id": "alliance-southshore", "name": "Southshore", "areaId": 271 }]));
 	assert_eq!(got["into"]["avoided"], json!({}), "a town the walk enters is not one it goes round");

@@ -17,7 +17,9 @@ const { planRoute, plannerLua } = require('../tools/lib/travel/route');
 const { ROOT, runAddon } = require('./helpers/lua');
 const { tmpdir } = require('./helpers/tmp');
 const { quiet, fakeAddons } = require('./helpers/cli');
-const install = require('../tools/commands/install');
+const { command } = require('./helpers/commands');
+const [install, skipInstall] = command('install');
+const [, skipTravel] = command('travel');
 
 const FIX = path.join(__dirname, 'fixtures', 'travel');
 const CROSSINGS = path.join(FIX, 'crossings.json');
@@ -239,7 +241,7 @@ test('zone changes in recordings become crossings in TravelData.lua, which only 
 	assert.match(lua, /learned path nodes: continent, wx, wy, gateway \(1 = zone-border crossing\), uiMap/);
 });
 
-test('the local crossings file builds Polestar_Travel (never TravelData.lua), and the planner walks through it', async () => {
+test('the local crossings file builds Polestar_Travel (never TravelData.lua), and the planner walks through it', { skip: skipTravel }, async () => {
 	const dir = tmpdir('polestar-crossings-');
 	try {
 		const result = await buildTravel(opts({ crossingsFile: CROSSINGS }));
@@ -280,7 +282,7 @@ test('the local crossings file builds Polestar_Travel (never TravelData.lua), an
 	}
 });
 
-test('Polestar_Travel installs when built and is never a release addon', async () => {
+test('Polestar_Travel installs when built and is never a release addon', { skip: skipInstall }, async () => {
 	const { RELEASE_ADDONS, RELEASE_DATA_ADDONS } = require('../tools/lib/dsl/project');
 	assert.ok(![...RELEASE_ADDONS, ...RELEASE_DATA_ADDONS].includes('Polestar_Travel'));
 	const src = fakeAddons(tmpdir('polestar-crossings-'));
@@ -345,7 +347,8 @@ test('travel import keeps the open borders of the file it replaces, and says whe
 // The shipped crossings (data/crossings.json, in TravelData.lua),
 // on the real maps when this checkout has them built.
 const SHIPPED = require('../tools/lib/travel/build').SHIPPED_CROSSINGS;
-const realData = fs.existsSync(path.join(DATA, 'map-frames.json')) || 'data/forever not built (forge data build)';
+// (the planner reads travel.json too, which the public data does not have)
+const realData = require('./helpers/data').needs('map-frames.json', 'zones.json', 'travel.json') || true;
 
 // Fitz, 2026-10-16: from the Barrens (61.66,35.46) to his map marker by
 // Astranaar (Ashenvale 41.21,47.97), a Horde character who knows Ratchet,
@@ -392,4 +395,28 @@ test('shipped crossings: Elwynn Forest to Duskwood walks over their border, not 
 		const legs = planRoute({ from, to });
 		assert.deepEqual(legs.map((l) => [l.kind, l.to.map]), [['walk', 1431]], legText(legs));
 	}
+});
+
+// Fitz (#4756): from north Mulgore (44.4,18.7 on the live map: 44.79,6.64 on
+// the Era frame) to Grimtotem Post (Stonetalon Mountains 75.6,86.8), a level
+// 55 Horde character with Kalimdor's Horde flight paths walked to the pass,
+// turned back to Thunder Bluff and flew to Sun Rock Retreat: Mulgore had no
+// crossing to the Stonetalon Mountains. The pass is a few hundred yards short
+// of the camp.
+test('shipped crossings: from north Mulgore to Grimtotem Post the walk goes through the north pass, not by flight (#4756)', { skip: realData === true ? false : realData }, () => {
+	const mapFrames = JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8'));
+	const real = new Frames(mapFrames.era, JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8'))).withForever(mapFrames.forever);
+	const v = validateCrossings(JSON.parse(fs.readFileSync(SHIPPED, 'utf8')), real);
+	assert.deepEqual(v.errors, []);
+	const known = ['Thunder Bluff', 'Orgrimmar', 'Crossroads', 'Sun Rock Retreat', 'Freewind Post', 'Shadowprey Village', 'Gadgetzan', 'Camp Mojache', 'Valormok', 'Bloodvenom Post', 'Everlook', 'Brackenwall Village', "Zoram'gar Outpost", 'Splintertree Post', 'Moonglade', 'Cenarion Hold', 'Camp Taurajo', "Marshal's Refuge", 'Ratchet'];
+	// (11.2 yd/s: a level 55's riding speed, 60% over the 7 yd/s run)
+	const legs = planRoute({ from: { map: 1412, x: 44.79, y: 6.64 }, to: { map: 1442, x: 75.6, y: 86.8 }, faction: 'Horde', known, speed: 11.2 });
+	assert.ok(!legs.some((l) => l.kind === 'fly'), legText(legs));
+	const pass = v.crossings.find((c) => c.a.map === 1412 && c.b.map === 1442);
+	assert.ok(pass, 'a Mulgore - Stonetalon Mountains crossing');
+	const at = (p, end) => Math.hypot(p.wx - end.wx, p.wy - end.wy) < 1;
+	const through = legs.findIndex((l) => l.kind === 'walk' && at(l.to, pass.a));
+	assert.ok(through >= 0, `a walk reaches the Mulgore side of the pass: ${legText(legs)}`);
+	assert.ok(at(legs[through + 1].to, pass.b), 'and goes on to its Stonetalon side');
+	assert.ok(legs.every((l) => l.kind === 'walk' && (l.to.map === 1412 || l.to.map === 1442)), legText(legs));
 });

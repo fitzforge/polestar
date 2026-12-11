@@ -281,6 +281,33 @@ fn fonts_keep_skin_and_user_choices_with_client_fonts_for_cjk_and_fira_for_russi
 	assert_eq!(en["inter"], INTER, "enUS with Inter picked");
 }
 
+// Turkish has no client: it is shown with the Language setting on another client, whose Latin font has no ğ, ş, ı
+// or İ. With the skin's font left unset the face is Fira Sans, as for Russian; a font the player picked stays.
+#[test]
+fn turkish_shown_on_an_english_client_draws_the_skins_game_face_in_fira_and_keeps_a_picked_font() {
+	const GAME: &str = "Fonts\\FRIZQT__.TTF";
+	const FIRA: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\FiraSans-SemiBold.ttf";
+	const INTER: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\Inter-SemiBold.ttf";
+	let out = run(r#"
+		local out = {}
+		out.english = (T.FontSpec("title"))
+		Polestar.Names.SetLanguage("trTR")
+		out.default = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "blizzard")
+		out.blizzard = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "polestar")
+		Polestar.Set("ui.font", "game")
+		out.game = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "inter")
+		out.inter = (T.FontSpec("title"))
+		emit(out)"#);
+	assert_eq!(out["english"], GAME, "English: the game font");
+	assert_eq!(out["default"], FIRA, "Turkish, the skin's font: Fira Sans");
+	assert_eq!(out["blizzard"], FIRA, "Turkish on a game skin: Fira Sans");
+	assert_eq!(out["game"], GAME, "Turkish with \"the game's\" font picked");
+	assert_eq!(out["inter"], INTER, "Turkish with Inter picked");
+}
+
 #[test]
 fn font_application_keeps_size_and_outline_on_failure_and_skips_unchanged_fonts() {
 	let out = run(r#"
@@ -1505,7 +1532,8 @@ fn blizzard_s_tab_close_glyph_stays_shown_after_a_look_that_hid_it_and_dims_with
 // art (no fill under it), its header flat charcoal over the tab strip and the navigator, its parts parted by grey
 // hairlines, its selected row (the active tab, the current goal) flat grey, the navigator's buttons, a tab's close
 // and a heads-up card's close their glyphs alone, nothing under the focus; WoW Forever keeps its black body, its
-// square plates, its bronze rods and its gold-lit goal.
+// square plates, its bronze rods and its gold-lit goal, and in the Transparent style, as every look, neither its
+// ground nor its line.
 #[test]
 fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() {
 	let out = run_with(
@@ -1550,6 +1578,8 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 		local out = { blizzard = look() }
 		Polestar.Set("ui.skin", "forever")
 		out.forever = look()
+		Polestar.Set("ui.style", "transparent")
+		out.foreverClear = { fill = F.psSkin.bg:IsShown(), edge = F.psSkin.kit.edge:IsShown() }
 		emit(out)"#,
 		r#"C_Texture = { GetAtlasInfo = function(name)
 			return { file = "atlas:" .. name, leftTexCoord = 0, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 1, width = 110, height = 110 }
@@ -1567,10 +1597,11 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 			"card": "art", "pct": 100, "separator": "ae9d81~" }),
 		"the Settings panel's parts"
 	);
+	assert_eq!(out["foreverClear"], json!({ "fill": false, "edge": false }), "Transparent on: Forever's guide window floats frameless");
 }
 
 #[test]
-fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_80_to_140_percent() {
+fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_50_to_150_percent() {
 	let out = run(r#"
 		local fs = UIParent:CreateFontString()
 		T.Font(fs, "title")
@@ -1583,7 +1614,7 @@ fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_80_to_
 		emit({ grown = bigger / base, spec = spec == bigger, capped = capped / base, scale = Polestar.Get("ui.scale") })"#);
 	assert!((out["grown"].as_f64().unwrap() - 1.2).abs() < 0.05, "a text already drawn grows with the setting: {}", out["grown"]);
 	assert_eq!(out["spec"], true);
-	assert!((out["capped"].as_f64().unwrap() - 1.4).abs() < 0.05, "at most 140%: {}", out["capped"]);
+	assert!((out["capped"].as_f64().unwrap() - 1.5).abs() < 0.05, "at most 150%: {}", out["capped"]);
 	assert_eq!(out["scale"], 1, "the window scale is left alone");
 }
 
@@ -1643,7 +1674,7 @@ fn the_guide_window_s_text_takes_its_own_size_and_the_rest_of_polestar_s_text_th
 	assert_eq!(out["otherKept"], 1, "the rest of Polestar's text is left alone");
 	assert!((out["guideKept"].as_f64().unwrap() - 1.2).abs() < 0.05, "the general size leaves the guide window alone: {}", out["guideKept"]);
 	assert!((out["otherShrunk"].as_f64().unwrap() - 0.8).abs() < 0.05, "the general size still sizes the rest: {}", out["otherShrunk"]);
-	assert!((out["guideCapped"].as_f64().unwrap() - 1.4).abs() < 0.05, "at most 140%: {}", out["guideCapped"]);
+	assert!((out["guideCapped"].as_f64().unwrap() - 1.5).abs() < 0.05, "at most 150%: {}", out["guideCapped"]);
 }
 
 // A migration (Core/Profiles.lua's registry): once per account, over the settings in use and every stored profile,

@@ -158,7 +158,13 @@ pub fn pack_refusal(errors: &[String]) -> String {
 /// not know is an error, a step title's object of the step's own goals before a lower-case word a warning; ->
 /// tokens.js's stats.
 pub fn localise(guides: &[V], data: &Data, diag: &mut Diagnostics) -> V {
-	let r = crate::tokens::tokenise_guides(guides, data);
+	localise_in(guides, data, crate::tokens::common_words(guides), diag)
+}
+
+/// [`localise`] for some guides of a pack, `common` the [`crate::tokens::common_words`] of all of it: each guide's
+/// `_localised` as localising the whole pack gives it.
+pub fn localise_in(guides: &[V], data: &Data, common: rustc_hash::FxHashSet<String>, diag: &mut Diagnostics) -> V {
+	let r = crate::tokens::tokenise_guides_in(guides, data, common);
 	let loc = r.get("guides");
 	for (i, g) in guides.iter().enumerate() {
 		g.set_hidden("_localised", loc.at(i));
@@ -812,6 +818,7 @@ pub fn build_pack_files(
 	// legs in that faction's races' (#3360), as a guide of that faction with those legs.
 	let mut parts: Vec<(String, Vec<V>)> = Vec::new();
 	let mut leg_parts: Vec<(String, Vec<V>)> = Vec::new();
+	let mut leg_entries: Vec<(V, Vec<String>)> = Vec::new();
 	let add = |m: &mut Vec<(String, Vec<V>)>, r: String, g: &V| match m.iter_mut().find(|(k, _)| *k == r) {
 		Some((_, l)) => l.push(g.clone()),
 		None => m.push((r, vec![g.clone()])),
@@ -835,9 +842,10 @@ pub fn build_pack_files(
 					h
 				}
 			};
-			for r in races {
-				add(&mut leg_parts, r, &holder);
+			for r in &races {
+				add(&mut leg_parts, r.clone(), &holder);
 			}
+			leg_entries.push((holder, races));
 		}
 		match race_part(g) {
 			None => match faction_part(g).filter(|_| lean) {
@@ -936,27 +944,46 @@ pub fn build_pack_files(
 	if let Some(l) = license {
 		files.push(("LICENSE.txt".into(), t(l.to_string())));
 	}
-	// Polestar's own pack: a race's own guides and baked legs go into the faction part of each side they are for,
-	// as Guides_<race>.lua and Legs_<race>.lua, each returning at once for a player of another race (emit.rs
-	// race_guard; #3507: two faction folders instead of nine race folders). Any other pack keeps an addon per race.
+	// Polestar's own pack: a faction's race-specific guides go into Guides_<race>.lua, baked legs shared by
+	// every race of that faction go once into Legs.lua (emit.rs faction_guard), and race-specific baked legs
+	// stay in Legs_<race>.lua (emit.rs race_guard; #3507: two faction folders instead of nine race folders).
+	// Any other pack keeps an addon per race.
 	let mut races: Vec<String> = parts.iter().chain(leg_parts.iter()).map(|(r, _)| r.clone()).collect();
 	races.sort_by(|a, b| crate::js::cmp_utf16(a, b));
 	races.dedup();
 	let mut faction_files: Vec<(&'static str, String, String)> = Vec::new();
 	if ours {
-		for race in &races {
-			for faction in FACTION_PARTS {
-				let pick = |m: &Vec<(String, Vec<V>)>| -> Vec<V> {
-					m.iter().find(|(r, _)| r == race).map(|(_, l)| l.iter().filter(|g| sides(race, g).contains(&faction)).cloned().collect()).unwrap_or_default()
-				};
-				let own = pick(&parts);
+		for faction in FACTION_PARTS {
+			for race in &races {
+				let own: Vec<V> = parts.iter().find(|(r, _)| r == race).map(|(_, l)| l.iter().filter(|g| sides(race, g).contains(&faction)).cloned().collect()).unwrap_or_default();
 				if !own.is_empty() {
 					let es: Vec<V> = own.iter().map(entry).collect();
 					faction_files.push((faction, format!("Guides_{race}.lua"), crate::emit::race_guard(crate::emit::emit_guides_with(&es, true, ours), race)));
 				}
-				let legs = pick(&leg_parts);
-				if !legs.is_empty() {
-					faction_files.push((faction, format!("Legs_{race}.lua"), crate::emit::race_guard(crate::emit::emit_legs(&id, &legs), race)));
+			}
+			let faction_races: Vec<&'static str> =
+				crate::races::RACE_FILES.iter().copied().filter(|r| crate::races::race_by_file_ref(r).is_some_and(|x| x.sides.iter().any(|s| s.0 == faction))).collect();
+			let mut shared_legs: Vec<V> = Vec::new();
+			let mut race_legs: Vec<(String, Vec<V>)> = Vec::new();
+			for (holder, leg_races) in &leg_entries {
+				let applicable: Vec<&String> = leg_races.iter().filter(|r| sides(r, holder).contains(&faction)).collect();
+				if applicable.is_empty() {
+					continue;
+				}
+				if faction_races.iter().all(|fr| applicable.iter().any(|r| r.as_str() == *fr)) {
+					shared_legs.push(holder.clone());
+				} else {
+					for r in applicable {
+						add(&mut race_legs, r.clone(), holder);
+					}
+				}
+			}
+			if !shared_legs.is_empty() {
+				faction_files.push((faction, "Legs.lua".into(), crate::emit::faction_guard(crate::emit::emit_legs(&id, &shared_legs), faction)));
+			}
+			for race in &races {
+				if let Some((_, legs)) = race_legs.iter().find(|(r, _)| r == race) {
+					faction_files.push((faction, format!("Legs_{race}.lua"), crate::emit::race_guard(crate::emit::emit_legs(&id, legs), race)));
 				}
 			}
 		}

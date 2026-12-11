@@ -194,3 +194,78 @@ test('fishing guides: from where each side levels, the nearest water its skill a
 		if (not) assert.notEqual(near[0].x.zone, not);
 	}
 });
+
+// #4968 (georg-nikola): Nat Pagle's fish bite only at their fishing location's spots, which carry no recorded stand,
+// so every water of a fish step tied at no catches and the first by name was taken: Stranglethorn's Blue Sailfin went
+// to the Gurubashi Arena shore, where no Sailfin is recorded, while the reporter caught it on the coast by Grom'gol
+// (31.9,32.1), the spot with the most recorded Sailfin. A water of those spots now counts that fish's recorded catches
+// within reach of them (fish-waters.js recordedCatches), and the most fished comes first.
+test('Nat Pagle\'s fish: a water of its fishing location counts that fish\'s recorded catches by its spots (#4968)', { skip }, () => {
+	const FW = require('../tools/lib/professions/gathering/fish-waters');
+	const { PAGLE_FISH } = require('../tools/lib/professions/gathering/fishing');
+	const { ctx } = world();
+	const f = PAGLE_FISH.find((x) => x.item === 16969);
+	const s = ctx.data.objects[String(f.object)].spawns[String(f.zone)];
+	const spots = (pts) => pts.map(([x, y]) => ({ pt: ctx.project.point(f.zone, x, y, s.f) }));
+	const gromgol = FW.recordedCatches(ctx, f.zone, spots([[31.9, 32.1]]), f.item);
+	const arena = FW.recordedCatches(ctx, f.zone, spots([[25.3, 45.2], [25.4, 49.3], [26.2, 48.5], [27, 39.7], [27.1, 40.5]]), f.item);
+	assert.ok(gromgol.catches >= 6 && gromgol.people > 0, `by Grom'gol: ${JSON.stringify(gromgol)}`);
+	assert.deepEqual(arena, { catches: 0, people: 0 }, 'the Gurubashi Arena shore');
+});
+
+// The committed guides, once rebuilt: every side's waters for each of Nat Pagle's fish include one where that fish is
+// recorded (a stand on its line within reach of a recorded catch). Before #4968 the Blue Sailfin waters (Gurubashi
+// Arena, Nek'mani Wellspring, The Vile Reef) had none.
+test('fishing guides: each side\'s waters for each of Nat Pagle\'s fish include one where players caught it (#4968)', { skip }, () => {
+	const W = require('../tools/lib/professions/gathering/waters');
+	const { PAGLE_FISH } = require('../tools/lib/professions/gathering/fishing');
+	const { dist } = require('../tools/lib/route/geo');
+	const w = world();
+	const bad = [];
+	for (const [file, steps] of Object.entries(w.guides)) {
+		for (const f of PAGLE_FISH) {
+			const s = steps.find((st) => st.collect && st.collect.item === f.item);
+			assert.ok(s, `${file}: no step for ${f.item}`);
+			const caught = ((W.load()[f.zone] || {}).stands || []).filter((x) => (x.fish || {})[f.item]).map((x) => w.ctx.project.point(f.zone, x.x, x.y, x.f || 'e'));
+			for (const faction of ['Alliance', 'Horde']) {
+				const mine = s.waters.filter((x) => RACES[faction].some((r) => takes(x.only, r, faction)));
+				const at = (x) => x.stands.some(([sx, sy]) => caught.some((c) => dist(c, w.ctx.project.point(f.zone, sx, sy, x.live ? 'l' : 'e')) <= 40));
+				if (!mine.some(at)) bad.push(`${file}: ${s.title}: ${faction}: ${mine.map((x) => x.name).join(', ')}`);
+			}
+		}
+	}
+	assert.deepEqual(bad, []);
+});
+
+// badwater37's report (and cross-zone sweep): the third-party node-import table conflated coastal and freshwater
+// fishing pools, injecting Sagefish Schools off the Barrens/Ratchet, Westfall, Darkshore and Silverpine coasts,
+// Oily Blackmouth Schools in Loch Modan and Silverpine's Lordamere Lake, and Firefin/Oily Blackmouth in Stonetalon's
+// Mirkfallon Lake. Fishing pools come from Forever's world DB alone: Ratchet and The Merchant Coast (y < 55) have
+// Oily Blackmouth School and Floating Debris, Firefin Snapper School only south on the Barrens coast (y >= 55), and
+// no bogus cross-biome pool kinds anywhere.
+test('fishing pool spawns match Forever biomes: Ratchet/Barrens coast has Oily Blackmouth (no Sagefish, no Firefin off Ratchet), and no cross-biome pools in any zone (badwater37)', { skip }, () => {
+	const N = require('../tools/lib/professions/gathering/nodes');
+	const table = N.load();
+	const ptsOf = (map, kind) => {
+		const k = table.maps[String(map)] && table.maps[String(map)].kinds[kind];
+		return k && k.pts ? k.pts.split(' ').filter(Boolean).map((s) => s.split(',').slice(0, 2).map(Number)) : [];
+	};
+	// The Barrens (1413): Oily Blackmouth off Ratchet/Merchant Coast (y < 55) and south coast; Firefin only south (y >= 55); no Sagefish.
+	const barrensBlackmouth = ptsOf(1413, 'Oily Blackmouth School');
+	const barrensFirefin = ptsOf(1413, 'Firefin Snapper School');
+	assert.ok(barrensBlackmouth.filter(([, y]) => y < 55).length >= 18, `Oily Blackmouth off Ratchet & Merchant Coast: ${barrensBlackmouth.length}`);
+	assert.ok(barrensFirefin.length > 0 && barrensFirefin.every(([, y]) => y >= 55), `Firefin only on south Barrens coast: ${JSON.stringify(barrensFirefin)}`);
+	assert.deepEqual(ptsOf(1413, 'Sagefish School'), [], 'no Sagefish School on The Barrens coast');
+	// Sweep: no cross-biome pools in Loch Modan, Westfall, Darkshore, Stonetalon Mountains, or Silverpine Forest.
+	assert.deepEqual(ptsOf(1432, 'Oily Blackmouth School'), [], 'no Oily Blackmouth School in freshwater Loch Modan');
+	assert.deepEqual(ptsOf(1436, 'Sagefish School'), [], 'no Sagefish School on Westfall coast');
+	assert.deepEqual(ptsOf(1439, 'Sagefish School'), [], 'no Sagefish School on Darkshore coast');
+	assert.deepEqual(ptsOf(1442, 'Firefin Snapper School'), [], 'no Firefin Snapper School in Stonetalon');
+	assert.deepEqual(ptsOf(1442, 'Oily Blackmouth School'), [], 'no Oily Blackmouth School in Stonetalon');
+	assert.ok(ptsOf(1421, 'Oily Blackmouth School').every(([x]) => x < 50), 'Silverpine Oily Blackmouth only on west ocean coast');
+	assert.ok(ptsOf(1421, 'Sagefish School').every(([x]) => x >= 50), 'Silverpine Sagefish only in Lordamere Lake');
+	// importPoints leaves fishing pools (line 356) out of third-party merges so a future rebuild cannot re-inject them.
+	const kinds = new Map([['Copper Vein', { line: 186, skill: 1 }], ['Sagefish School', { line: 356, skill: 1 }]]);
+	const imported = { maps: { 1413: { 'Copper Vein': [[50, 50]], 'Sagefish School': [[63.5, 38.8]] } } };
+	assert.deepEqual(N.importPoints(imported, kinds), [{ map: '1413', name: 'Copper Vein', x: 50, y: 50 }]);
+});

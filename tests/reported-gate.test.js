@@ -55,7 +55,9 @@ test('every test the map names exists where it says', () => {
 
 test('the gate runs guides-reported whole, each named node file once and one cargo run per crate and test target', () => {
 	const files = nodeFiles(gate);
-	assert.ok(files.includes('tests/guides-reported.test.js'));
+	const reported = fs.readdirSync(path.join(ROOT, 'tests')).filter((f) => /^guides-reported(?:-[\w-]+)?\.test\.js$/.test(f)).sort().map((f) => `tests/${f}`);
+	assert.ok(reported.length > 0, 'at least one guides-reported test file');
+	for (const f of reported) assert.ok(files.includes(f), f);
 	assert.equal(new Set(files).size, files.length);
 	const groups = cargoGroups(gate);
 	assert.equal(new Set(groups.map((g) => `${g.crate} ${g.target}`)).size, groups.length);

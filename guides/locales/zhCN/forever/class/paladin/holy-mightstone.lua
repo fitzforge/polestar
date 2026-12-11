@@ -25,7 +25,7 @@ return {
 	-- {quest:5401} Argent Dawn Commission
 	["The {quest:5401}"] = "{quest:5401}",
 	-- {quest:5401} Argent Dawn Commission · {npc:10840} Argent Officer Pureheart · {area:2268} Light's Hope Chapel
-	["The Scourge drop no Scourgestones unless an {quest:5401} is worn. {npc:10840} gives one through her quest, {quest:5401}, handed in straight away (one from {area:2268} works the same). It shows as a buff that never runs out, and it stays on until the 20 stones are in."] = "",
+	["The Scourge drop no Scourgestones unless an {quest:5401} is worn. {npc:10840} gives one through her quest, {quest:5401}, handed in straight away (one from {area:2268} works the same). It shows as a buff that never runs out, and it stays on until the 20 stones are in."] = "佩戴 {quest:5401} 后，天灾军团的敌人才会掉落天灾石。找 {npc:10840} 接取任务 {quest:5401} 并当场交还，就能获得一枚徽章（从 {area:2268} 获取的同样有效）。佩戴后会显示一个没有时限的增益，持续到凑齐 20 块天灾石。",
 	-- {quest:5401} Argent Dawn Commission
 	["the {quest:5401} trinket: equip it"] = "{quest:5401}饰品：装备上",
 
@@ -35,6 +35,7 @@ return {
 	-- {zone:1422} Western Plaguelands · {item:12840} Minion's Scourgestone · {area:197} Sorrow Hill · {area:3197} Chillwind Camp · {area:196} Uther's Tomb · {spell:120} Cone of Cold · {spell:1449} Arcane Explosion
 	-- plural, as words: Flesh Golems = {npc:1805} Flesh Golem · Skeletal Guardians = {npc:10390} Skeletal Guardian · Dark Summoners = {npc:8551} Dark Summoner
 	["Kill the Scourge of the {zone:1422} with the Commission on: skeletons, ghouls and cultists (level 50-58) drop a {item:12840} about two kills in five. {area:197}, just east of {area:3197} around {area:196}, is the closest farm. Avoid the Flesh Golems that patrol the fields; Skeletal Guardians cast {spell:120} and {spell:1449} up close, Dark Summoners run for help at low health."] = "佩戴委任徽章，击杀{zone:1422}的天灾军团：骷髅、食尸鬼和教徒（50-58级）掉落{item:12840}的概率约为五只出两个。最近的刷怪地点是{area:197}，就在{area:3197}东边、{area:196}周围。避开在田野中巡逻的血肉傀儡；骷髅守护者会在近距离施放{spell:120}和{spell:1449}，黑暗召唤师则会在生命值低时逃跑求援。",
+	["Scourgestones drop only while you wear it"] = "",
 	-- {item:12840} Minion's Scourgestone
 	["{item:12840} x20"] = "{item:12840} × 20",
 
@@ -61,8 +62,7 @@ return {
 
 	-- Step 9: Forging the Mightstone
 	-- {area:3197} Chillwind Camp · {item:20620} Holy Mightstone · {item:20505} Chivalrous Signet · {item:20504} Lightforged Blade · {item:20512} Sanctified Orb · {area:2279} Stratholme · {area:2057} Scholomance
-	-- was: ["Back to Ashlam in {area:3197}: he forges the {item:20620}. Look at the reward window before you hand in: Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. Use the stone before a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "回到 {area:3197} 找阿什拉姆：他会铸成 {item:20620}。交还前先查看奖励窗口：经典怀旧服还可以选择 {item:20505}、{item:20504} 或 {item:20512}，而无限的说明称这项选择可能已取消。与亡灵作战前使用这块石头（{area:2279}、{area:2057}）：效果持续十分钟，使用一次就会消失。"
-	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "",
+	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "回到 {area:3197} 找阿什拉姆，他会铸造 {item:20620}。经典怀旧服还可选 {item:20505}、{item:20504} 或 {item:20512}，无限服的说明提到这项选择可能已经取消。这块石头用于对抗亡灵（如在 {area:2279}、{area:2057} 作战），效果持续 10 分钟，使用一次后就会消失。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A one-use stone that makes you much stronger against undead for 10 minutes; the old choice rewards are gone."] = "一次性石头，10分钟内大幅增强你对亡灵的战斗力；旧的可选奖励已经取消。",

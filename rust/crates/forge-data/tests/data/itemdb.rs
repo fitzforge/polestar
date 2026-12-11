@@ -20,6 +20,8 @@ fn sparse(id: i64, name: &str, inv: i64, over: &[(&str, &str)], stats: &[(i64, i
 		("MaxCount", "0".into()),
 		("ItemDelay", "0".into()),
 		("Resistances_0", "0".into()),
+		("RequiredSkill", "0".into()),
+		("RequiredSkillRank", "0".into()),
 	]
 	.into_iter()
 	.map(|(k, v)| (k.to_string(), v))
@@ -72,15 +74,16 @@ fn tables(dir: &std::path::Path) {
 		sparse(3005, "Shirt", 4, &[], &[], &[]),
 		sparse(3006, "No Item Row", 1, &[], &[], &[]),
 		sparse(3007, "Every Class", 1, &[("AllowableClass", "1503")], &[], &[]),
+		sparse(2263, "Phytoblade", 21, &[("ItemLevel", "25"), ("RequiredLevel", "0"), ("ItemDelay", "2800"), ("RequiredSkill", "182"), ("RequiredSkillRank", "100")], &[], &[(25, 47)]),
 	];
 	std::fs::write(dir.join("ItemSparse.csv"), csv(&items)).unwrap();
-	let item: Vec<String> = [1482, 2041, 16922, 3001, 3002, 3003, 3004, 210000, 3005, 3007]
+	let item: Vec<String> = [1482, 2041, 16922, 3001, 3002, 3003, 3004, 210000, 3005, 3007, 2263]
 		.iter()
 		.map(|&id: &i64| {
 			format!(
 				"{id},{},{}",
-				if id == 1482 || id == 3003 { 2 } else { 4 },
-				if id == 1482 {
+				if id == 1482 || id == 3003 || id == 2263 { 2 } else { 4 },
+				if id == 1482 || id == 2263 {
 					7
 				} else if id == 3002 {
 					6
@@ -135,23 +138,24 @@ fn itemdb_entries_what_is_left_out_and_the_build_offline_the_same_on_rerun() {
 	o.out = root.join("Polestar_ItemDB");
 	o.offline = true;
 	let r = build(&o, &|_| panic!("offline: nothing is fetched")).unwrap();
-	assert_eq!((r.build.as_str(), r.count), ("1.15.9.1", 6));
+	assert_eq!((r.build.as_str(), r.count), ("1.15.9.1", 7));
 	assert_eq!(r.skipped.iter().map(|(k, v)| (*k, *v)).collect::<Vec<_>>(), [("name", 2), ("no-item-row", 1), ("season", 1), ("slot", 1)]);
 	let lua = std::fs::read_to_string(o.out.join("Items.lua")).unwrap();
 	let entries: BTreeMap<i64, String> = lua
 		.lines()
 		.filter_map(|l| {
-			let (id, rest) = l.strip_prefix('[')?.split_once("]=\"")?;
-			Some((id.parse().ok()?, rest.trim_end_matches("\",").to_string()))
+			let (id, rest) = l.split_once('\t')?;
+			Some((id.parse().ok()?, rest.to_string()))
 		})
 		.collect();
-	assert_eq!(entries.keys().copied().collect::<Vec<_>>(), [1482, 2041, 3001, 3002, 3007, 16922]);
+	assert_eq!(entries.keys().copied().collect::<Vec<_>>(), [1482, 2041, 2263, 3001, 3002, 3007, 16922]);
 	assert_eq!(entries[&1482], "21 24 19 3 2 7 dmin33 dmax63 speed2700", "summed weapon damage over the schools");
 	assert_eq!(entries[&2041], "5 24 0 2 4 1 agi11 sta5 armor92 ap18", "a melee and a ranged AP aura of one size are plain AP");
 	assert_eq!(entries[&16922], "7 10 5 2 4 1 sta16 int21 spi21 armor101 heal46 mpr7 cls16 uniq1");
 	assert_eq!(entries[&3001], "11 10 5 2 4 1 sp12 spFire10 spellCrit1 spellHit2");
 	assert_eq!(entries[&3002], "14 10 5 2 4 6 armor550 rap10 crit1 hit1 hp5 defense7 block2 blockValue15".replace("hp5", "hpr3"));
 	assert_eq!(entries[&3007], "1 10 5 2 4 1", "all nine classes: no class mask");
+	assert_eq!(entries[&2263], "21 25 0 2 2 7 dmin25 dmax47 speed2800 skill182 skillRank100", "the profession skill it requires (#5404)");
 	for (id, s) in &entries {
 		for tok in s.split(' ').skip(6) {
 			let k = tok.find(|c: char| c == '-' || c.is_ascii_digit()).unwrap();
@@ -159,7 +163,7 @@ fn itemdb_entries_what_is_left_out_and_the_build_offline_the_same_on_rerun() {
 		}
 		assert_eq!(&encode(&decode(*id as f64, s).unwrap()), s, "round trip");
 	}
-	assert!(lua.contains("DB.Register({ schema = 1, build = \"1.15.9.1\", count = 6 }, {\n"));
+	assert!(lua.contains("DB.RegisterChunks({ schema = 1, build = \"1.15.9.1\", count = 7 }, {\n"));
 	let toc = std::fs::read_to_string(o.out.join("Polestar_ItemDB.toc")).unwrap();
 	for line in ["## Interface: 16001", "## LoadOnDemand: 1", "## Dependencies: Polestar", "Items.lua"] {
 		assert!(toc.lines().any(|l| l == line), "{line}");

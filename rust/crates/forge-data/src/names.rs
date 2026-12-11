@@ -768,7 +768,7 @@ impl Options {
 	pub fn new(root: &Path) -> Options {
 		Options {
 			root: root.to_path_buf(),
-			locales: forge_guide::locales::LOCALE_CODES.map(String::from).to_vec(),
+			locales: forge_guide::locales::CLIENT_LOCALE_CODES.map(String::from).to_vec(),
 			offline: false,
 			no_questie: false,
 			no_tables: false,
@@ -809,7 +809,7 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Report, String> {
 	let wanted: Vec<&str> = o.locales.iter().map(String::as_str).collect();
 	for l in &wanted {
 		if locale_info(l).is_none() {
-			return Err(format!("unknown locale {l} (one of {})", forge_guide::locales::LOCALE_CODES.join(", ")));
+			return Err(format!("unknown locale {l} (one of {})", forge_guide::locales::CLIENT_LOCALE_CODES.join(", ")));
 		}
 	}
 	let used = used_ids(&o.guides, &o.questdb, &o.codex)?;

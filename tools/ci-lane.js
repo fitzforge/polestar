@@ -2,33 +2,47 @@
 'use strict';
 // CI lanes (.github/workflows/ci.yml and forge.yml, docs/CI.md "Lanes"): a pull request runs the checks for what it
 // changes. Each changed file falls in an area: documentation, a guide (with its compiled output), the addon's Lua,
-// data, Rust, a changelog fragment, a Node test file; anything else (the Node tools, the tests' helpers and
+// data, the addon's Rust tests, Rust, a changelog fragment, a Node test file; anything else (the Node tools, the tests' helpers and
 // fixtures, workflows, the apps) has none.
 //
 // ci.yml's Tests job takes one of four lanes:
 //   docs   documentation alone: the checks every tracked file gets (DOCS_TESTS: wording, names, SVGs)
 //   bot    the Discord bot alone (BOT_PATHS): DOCS_TESTS and the bot's own tests (tests/discord-*.test.js), nothing
 //          else; the bot is not shipped in the addon, so no guide, data or forge check has anything to say about it
-//   part   guides, Lua, data, fragments, test files and documentation only: forge from the cache, the Node tests
-//          the changes can break (tools/testsel.js's selection, a changed test file itself, plus DOCS_TESTS), the
-//          changelog and translation checks, and each area's own checks (AREAS below, `areas=` on the output)
+//   part   guides, Lua, data, the addon's Rust tests, fragments, test files and documentation only: forge from the
+//          cache, the Node tests the changes can break (tools/testsel.js's selection, a changed test file itself, plus
+//          DOCS_TESTS), the changelog and translation checks, and each area's own checks (AREAS below, `areas=` on the
+//          output)
 //   full   Rust, the Node tools, the tests' helpers and fixtures, workflows, anything unsure, every push: the whole
 //          Node suite and every check (a Rust change can change what forge's commands answer, which the Node tests
 //          check)
-// forge.yml's Format, lints, tests takes one of three:
+// forge.yml's Format, lints, tests takes one of four:
 //   run    Rust (RUST_PATHS): format, Clippy, the Rust tests, the documented commands, MSRV, wasm32 and the
 //          addon's Lua tests (forge-addontest)
+//   tests  the Rust it changes is addontest's own tests alone (ADDONTEST_TESTS: no other crate, no forge-addontest
+//          source, manifest or lock file) with anything else in the addon lane: those tests' format and Clippy and
+//          the addon's Lua tests; nothing else of Rust reads them
 //   addon  any other path the addon's Lua tests read (FORGE_PATHS: the addon, the guides, the data): those tests
 //          alone, from the test binary next's runs cached; no Rust is built unless the cache has none for this code
 //   skip   none of them: the check passes at once
 // Both checks report on every pull request either way, so a required check never waits on a job that never started.
+// A push to next whose tree a batch pre-test's forge.yml run already passed (pretestedRun) takes a fifth, pretested:
+// the jobs on the maintainers' runner are skipped (the same files ran them there), the addon tests' build still runs
+// on GitHub's runners to save its cache for the pull requests. Any other push runs everything.
 //
 //   node tools/ci-lane.js <file>...         the lane and why
 //   node tools/ci-lane.js --files <list>    the changed paths from a file, one a line (git diff --name-only)
-//   --forge                                 forge.yml's lane instead: run, addon or skip
+//   --forge                                 forge.yml's lane instead: run, tests, addon, skip (or draft)
+//   --draft                                 a draft pull request: docs (with --forge, draft: the Rust format alone)
 //   --github                                also lane=<lane>, areas=<list> and tests=<files> (with --forge,
-//                                           forge=<run|addon|skip>) to $GITHUB_OUTPUT, the reasons to
+//                                           forge=<run|tests|addon|skip>) to $GITHUB_OUTPUT, the reasons to
 //                                           $GITHUB_STEP_SUMMARY
+//   node tools/ci-lane.js --forge-commit <ref> [--git-dir <dir>]
+//                                           the commit on <ref> whose push last started forge.yml (forgePushCommit)
+//   node tools/ci-lane.js --pretested <tree> --runs <file> [--github]
+//                                           the train/ push run of forge.yml that passed on <tree>, from the API's
+//                                           workflow runs list in <file> (pretestedRun); exit 1 when there is none
+//                                           (with --github, forge=pretested and train=<what> to $GITHUB_OUTPUT)
 //
 // A changed file is documentation when it is under docs/ or .github/ISSUE_TEMPLATE/, or a .md at the
 // repository's root or under .github/, and nothing the full lane runs reads it: no Node test
@@ -38,6 +52,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 // Run in every lane (`npm test` holds them too): each reads every tracked file, documentation included.
 const DOCS_TESTS = ['tests/wording.test.js', 'tests/nameguard.test.js', 'tests/svg-assets.test.js'];
@@ -49,13 +64,15 @@ const NOT_READERS = ['tests/ci-lane.test.js'];
 // workflows. A pull request that changes only these takes the bot lane.
 const BOT_PATHS = ['tools/discord-bot/**', 'tests/discord-*.test.js', 'tests/helpers/discord-fakes.js', 'changes/*bot*', '.github/workflows/discord-*.yml'];
 // The documents the Rust tests read (tests/ci-lane.test.js holds this list to every document a Rust test reads).
-const RUST_DOCS = ['docs/FORGE.md', 'docs/forge/**', 'docs/API.md', 'docs/GUIDE_FORMAT.md', 'docs/PACK_FORMAT.md', 'docs/PACKS.md', 'README.md', 'THIRD_PARTY.md'];
+const RUST_DOCS = ['docs/FORGE.md', 'docs/forge/**', 'docs/API.md', 'docs/GUIDE_FORMAT.md', 'docs/PACK_FORMAT.md', 'docs/PACKS.md', 'README.md', 'THIRD_PARTY.md', 'CHANGELOG.md'];
 // What makes forge.yml run everything, as GitHub path globs (`*` within a folder, `**` across folders): the Rust
 // code, the compiler's fixtures, the documents the Rust tests read and the workflow itself.
 const RUST_PATHS = ['rust/**', 'tests/fixtures/dsl/**', ...RUST_DOCS, '.github/workflows/forge.yml'];
 // Everything forge.yml's suites read: RUST_PATHS and what the addon's Lua tests read (the addon and its client stub,
 // the committed data and guides). forge.yml's push trigger lists the same paths (tests/ci-lane.test.js holds them
 // equal).
+// forge-addontest's own tests (addontest, scenes and their helpers): no other crate builds or reads them.
+const ADDONTEST_TESTS = 'rust/crates/forge-addontest/tests/**';
 const FORGE_PATHS = ['rust/**', 'addon/**', 'data/**', 'forever-db/**', 'guides/**', 'tests/lua/**', 'tests/fixtures/dsl/**', ...RUST_DOCS, '.github/workflows/forge.yml'];
 
 // The areas of the part lane, first match wins. A guide's compile output (the guide packs, Polestar's experimental
@@ -64,6 +81,9 @@ const AREAS = [
 	{ area: 'guides', re: /^(guides\/|experimental\/|forge\/seed\/|addon\/Polestar_Guides[^/]*\/|addon\/Polestar\/Experimental\/Guides\.lua$|addon\/Polestar_[a-z]{2}[A-Z]{2}\/Texts\.lua$)/ },
 	{ area: 'lua', re: /^(addon\/|tests\/lua\/)/ },
 	{ area: 'data', re: /^(data\/|forever-db\/)/ },
+	// forge-addontest's own tests (addontest, scenes): nothing forge builds or runs reads them (the forge cache key
+	// leaves them out), so the Node tests that read them (tools/testsel.js) are all they can break here.
+	{ area: 'addontest', re: /^rust\/crates\/forge-addontest\/tests\// },
 	{ area: 'rust', re: /^(rust\/|tests\/fixtures\/dsl\/)/ },
 	{ area: 'changes', re: /^changes\/[^/]+\.md$/ },
 	{ area: 'tests', re: /^tests\/[^/]+\.test\.js$/ },
@@ -76,6 +96,7 @@ const globRe = (g) => new RegExp(`^${g.replace(/[.+^${}()|[\]\\]/g, '\\$&').repl
 const BOT_RES = BOT_PATHS.map(globRe);
 const FORGE_RES = FORGE_PATHS.map(globRe);
 const RUST_RES = RUST_PATHS.map(globRe);
+const ADDONTEST_TESTS_RE = globRe(ADDONTEST_TESTS);
 
 const changedList = (files) => [...new Set(files.map((f) => f.trim()).filter(Boolean))];
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -122,12 +143,14 @@ function lane(files, { select = require('./testsel').select, exists = (rel) => f
 	return { lane: 'part', areas: list, reasons, tests: [...tests].sort() };
 }
 
-// files: changed paths -> { forge: 'run' | 'addon' | 'skip', reasons: [string] }. No list runs it.
+// files: changed paths -> { forge: 'run' | 'tests' | 'addon' | 'skip', reasons: [string] }. No list runs it.
 function forgeLane(files) {
 	const changed = changedList(files);
 	if (!changed.length) return { forge: 'run', reasons: ['no changed files listed'] };
 	const rust = changed.filter((f) => RUST_RES.some((re) => re.test(f)));
-	if (rust.length) return { forge: 'run', reasons: rust.map((f) => `${f}: Rust, or read by the Rust tests`) };
+	const beyond = rust.filter((f) => !ADDONTEST_TESTS_RE.test(f));
+	if (beyond.length) return { forge: 'run', reasons: beyond.map((f) => `${f}: Rust, or read by the Rust tests`) };
+	if (rust.length) return { forge: 'tests', reasons: rust.map((f) => `${f}: the addon tests alone (${ADDONTEST_TESTS})`) };
 	const hits = changed.filter((f) => FORGE_RES.some((re) => re.test(f)));
 	if (hits.length) return { forge: 'addon', reasons: hits.map((f) => `${f}: read by the addon's Lua tests`) };
 	return { forge: 'skip', reasons: [`no path forge.yml's suites read (${plural(changed.length, 'file')})`] };
@@ -148,12 +171,73 @@ function guideTextLocales(files) {
 	return [...out].sort();
 }
 
+// The commit on `ref` (next) whose push last started forge.yml: the newest commit on its first-parent line that changes
+// a FORGE_PATHS path (forge.yml's push trigger lists the same). A push to next is one of its own merge commits, the
+// first-parent line. Without --first-parent git simplifies away a merge whose tree equals its pull request's head (the
+// pull request had merged next in) and names the pull request's own commit, which no push ran on: whoever waits for
+// that run waits for ever. gitDir: the repository (default: the current one).
+function forgePushCommit(ref, gitDir = null) {
+	const args = [...(gitDir ? ['--git-dir', gitDir] : []), 'log', '-1', '--first-parent', '--format=%H', ref, '--', ...FORGE_PATHS];
+	return execFileSync('git', args, { encoding: 'utf8' }).trim();
+}
+
+// A draft pull request: the cheap checks alone (ci.yml: those every tracked file gets, as documentation; forge.yml: the
+// Rust format). Marking it ready for review starts both workflows again, on its changes' lanes.
+function draftLane(forge) {
+	const why = 'a draft: the rest when it is marked ready for review';
+	return forge ? { forge: 'draft', reasons: [`${why} (the Rust format only)`] } : { lane: 'docs', areas: [], reasons: [`${why} (the checks every tracked file gets)`], tests: DOCS_TESTS };
+}
+
+// A push to next whose tree a merge-queue group or a train/ batch pre-test already passed: next's tree is then the
+// exact tree that ran there, so forge.yml's test suites need not run a second time on the same files (only the addon
+// tests' build runs to save its cache for pull requests). runs: the API's list of forge.yml's workflow runs; tree: the
+// pushed commit's tree. The newest passing merge_group run for next or train/ push run on exactly this tree, else null.
+function pretestedRun(runs, tree) {
+	if (!/^[0-9a-f]{40}$/.test(tree || '')) return null;
+	const ok = (r) => r && r.status === 'completed' && r.conclusion === 'success'
+		&& r.path === '.github/workflows/forge.yml'
+		&& ((r.event === 'push' && /^train\//.test(r.head_branch || ''))
+			|| (r.event === 'merge_group' && /^gh-readonly-queue\/next\//.test(r.head_branch || '')))
+		&& r.head_commit && r.head_commit.tree_id === tree;
+	return (runs || []).filter(ok).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0] || null;
+}
+
 function main(argv) {
+	const fc = argv.indexOf('--forge-commit');
+	if (fc >= 0) {
+		const gd = argv.indexOf('--git-dir');
+		console.log(forgePushCommit(argv[fc + 1], gd >= 0 ? argv[gd + 1] : null));
+		return 0;
+	}
+	const pt = argv.indexOf('--pretested');
+	if (pt >= 0) {
+		const tree = argv[pt + 1];
+		const ri = argv.indexOf('--runs');
+		let runs = [];
+		try {
+			runs = JSON.parse(fs.readFileSync(argv[ri + 1], 'utf8')).workflow_runs;
+		} catch (e) {
+			console.log(`forge: no pre-test run read (${e.message}): every job runs`);
+			return 1;
+		}
+		const r = pretestedRun(runs, tree);
+		if (!r) {
+			console.log(`forge: no merge-queue or train/ run passed on tree ${String(tree).slice(0, 10)}: every job runs`);
+			return 1;
+		}
+		const what = `${r.head_branch} (run ${r.id})`;
+		console.log(`forge: pretested: same tree as ${what}, passed: ${r.html_url}`);
+		if (argv.includes('--github')) {
+			fs.appendFileSync(process.env.GITHUB_OUTPUT, `forge=pretested\ntrain=${what}\n`);
+			fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Forge lane: pretested\n\n- Forge: same tree as ${what}, passed: ${r.html_url}\n- The Rust and addon test suites are skipped; the addon tests' build runs to save its cache.\n`);
+		}
+		return 0;
+	}
 	const github = argv.includes('--github');
 	const forge = argv.includes('--forge');
 	const at = argv.indexOf('--files');
 	const files = at >= 0 ? fs.readFileSync(argv[at + 1], 'utf8').split('\n') : argv.filter((a) => !a.startsWith('--'));
-	const r = forge ? forgeLane(files) : lane(files);
+	const r = argv.includes('--draft') ? draftLane(forge) : forge ? forgeLane(files) : lane(files);
 	const name = forge ? `forge: ${r.forge}` : `lane: ${r.lane}${r.areas.length ? ` (${r.areas.join(', ')})` : ''}`;
 	console.log(name);
 	for (const why of r.reasons) console.log(`  ${why}`);
@@ -170,4 +254,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS };
+module.exports = { lane, forgeLane, forgePushCommit, pretestedRun, draftLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, CI_READS, FORGE_PATHS, RUST_PATHS, BOT_PATHS, ADDONTEST_TESTS };

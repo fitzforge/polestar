@@ -2,13 +2,13 @@ name: Forge
 
 # The Rust pipeline (rust/): format, lints, tests, the minimum Rust version, the wasm32 build of
 # the crates the addon's browser tools use, and release builds of the forge binary on Linux,
-# Windows and macOS (on pushes to main and next and on tags only, not on pull requests: they test
-# nothing the check job doesn't, and the Windows build added 10-15 minutes to every pull request). A
-# tag `forge-v*` also attaches the builds to a GitHub release. push and
+# Windows and macOS (on pushes to main and on tags only: they test nothing the check job doesn't, the
+# Windows build added 10-15 minutes to every pull request, and on next a macOS build waited hours for a
+# hosted runner after every merge). A tag `forge-v*` also attaches the builds to a GitHub release. push and
 # pull_request only: a pull request's code never runs with this repository's secrets or write token.
 # The addon's Lua tests (forge-addontest: addon/ on the client stub tests/lua) read the addon, the
 # stub, the guides and the committed data (data/, forever-db/); they run from one set of test
-# binaries in four shards at once. The binaries are cached by the code they are built from, so a
+# binaries in three shards at once. The binaries are cached by the code they are built from, so a
 # pull request that changes no Rust runs the ones next's run built and builds none.
 # Every pull request and merge group (the merge queue's run on top of next, docs/CI.md "Merge queue")
 # runs this workflow: "Format, lints, tests" is a required check, so it always reports.
@@ -19,20 +19,26 @@ name: Forge
 # push runs everything, on the same paths (the push paths below are FORGE_PATHS; tests/ci-lane.test.js
 # holds them equal).
 # ci.yml builds forge on every push and on every pull request but a documentation-only one.
+# Every job in this workflow runs on GitHub's hosted runners so Rust suites, MSRV, wasm32 and the
+# three addon-test shards all run in parallel on pushes to next as well as on pull requests and
+# merge groups. A push to train/** runs as a push to next does, with no release build and no cache saved.
 on:
   push:
-    branches: [main, next]
+    branches: [main, next, "train/**"]
     tags: ["forge-v*"]
-    paths: ["rust/**", "addon/**", "data/**", "forever-db/**", "guides/**", "tests/lua/**", "tests/fixtures/dsl/**", "docs/FORGE.md", "docs/forge/**", "docs/API.md", "docs/GUIDE_FORMAT.md", "docs/PACK_FORMAT.md", "docs/PACKS.md", "README.md", "THIRD_PARTY.md", ".github/workflows/forge.yml"]
+    paths: ["rust/**", "addon/**", "data/**", "forever-db/**", "guides/**", "tests/lua/**", "tests/fixtures/dsl/**", "docs/FORGE.md", "docs/forge/**", "docs/API.md", "docs/GUIDE_FORMAT.md", "docs/PACK_FORMAT.md", "docs/PACKS.md", "README.md", "THIRD_PARTY.md", "CHANGELOG.md", ".github/workflows/forge.yml"]
+  # ready_for_review: a draft runs the cheap checks alone (tools/ci-lane.js --draft); marked ready, everything.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
 
 permissions:
   contents: read
 
+# As ci.yml: a newer push to a pull request or to next replaces the older run.
 concurrency:
   group: forge-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/next' }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -49,13 +55,20 @@ defaults:
 jobs:
   # The lane: `forge=run`, `forge=addon` or `forge=skip`, from the base's own copy of the lane script
   # (and testsel's mapping it reads), so a pull request cannot choose. Every push, and a base without
-  # the script, runs everything.
+  # the script, runs everything, but a push to next whose tree a merge group or train/ pre-test passed
+  # (`forge=pretested`, tools/ci-lane.js --pretested): the suites are not run again on the same tree,
+  # only the addon tests' build runs to save its cache for pull requests.
   lane:
     name: Forge lane
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # actions: read lists forge.yml's runs (a pre-test's on the same tree).
+    permissions:
+      contents: read
+      actions: read
     outputs:
       forge: ${{ steps.lane.outputs.forge }}
+      train: ${{ steps.lane.outputs.train }}
     defaults:
       run:
         shell: bash
@@ -78,15 +91,23 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           changed="$RUNNER_TEMP/changed.txt" base="$RUNNER_TEMP/base" from=
           case "$EVENT" in
             pull_request) from=$(git rev-parse HEAD^1) || from= ;;
             merge_group) git fetch --no-tags --quiet --depth=1 origin "$GROUP_BASE" && from=$GROUP_BASE ;;
           esac
-          if [ -n "$from" ] && git diff --no-renames --name-only "$from" HEAD > "$changed" \
+          # A push to next: the merge_group or train/ run that passed on this very tree, if any (none read: every job runs).
+          if [ "$EVENT" = push ] && [ "$GITHUB_REF" = refs/heads/next ] \
+            && curl -fsS --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              -o "$RUNNER_TEMP/runs.json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/forge.yml/runs?status=success&per_page=50" \
+            && node tools/ci-lane.js --pretested "$(git rev-parse 'HEAD^{tree}')" --runs "$RUNNER_TEMP/runs.json" --github; then
+            :
+          elif [ -n "$from" ] && git diff --no-renames --name-only "$from" HEAD > "$changed" \
             && git worktree add --detach --quiet "$base" "$from" && [ -f "$base/tools/ci-lane.js" ]; then
-            node "$base/tools/ci-lane.js" --forge --github --files "$changed"
+            node "$base/tools/ci-lane.js" --forge --github --files "$changed" $([ "$DRAFT" = true ] && echo --draft)
           else
             echo "forge=run" >> "$GITHUB_OUTPUT"
             printf '## Forge lane: run\n\n- %s\n' "$EVENT: every check" >> "$GITHUB_STEP_SUMMARY"
@@ -113,7 +134,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
-
+          save-if: ${{ !startsWith(github.ref, 'refs/heads/train/') }}
       - name: Format
         run: cargo fmt --all --check
 
@@ -135,12 +156,14 @@ jobs:
 
   # forge-addontest's test binaries (its unit tests, addontest, scenes), cached by the code they are
   # built from: rust/ and the stub's simulate.lua, which they embed (the tests read the data and the
-  # guides when they run). A hit (any pull request that changes neither, once next's run has built
   # them) builds nothing. A miss builds them; pushes save them for the pull requests after.
+  # The tests lane (only addontest's own tests changed, under crates/forge-addontest/tests/): their format and
+  # Clippy run here too, in place of the Rust suites. The pretested lane: the build and its cache alone (the train/
+  # runs save none), no shards.
   addontest-bin:
     name: Addon tests build
     needs: lane
-    if: needs.lane.outputs.forge == 'run' || needs.lane.outputs.forge == 'addon'
+    if: needs.lane.outputs.forge == 'run' || needs.lane.outputs.forge == 'addon' || needs.lane.outputs.forge == 'tests' || needs.lane.outputs.forge == 'pretested'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -154,7 +177,10 @@ jobs:
 
       - name: Cache key
         id: key
-        run: echo "key=addontest-bin-${{ runner.os }}-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git rev-parse HEAD:rust)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=addontest-bin-${{ runner.os }}-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Test binaries (cache)
         id: cache
@@ -164,15 +190,24 @@ jobs:
           key: ${{ steps.key.outputs.key }}
 
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-hit != 'true' || needs.lane.outputs.forge == 'tests'
         with:
           toolchain: stable
+          components: rustfmt, clippy
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-hit != 'true' || needs.lane.outputs.forge == 'tests'
         with:
           workspaces: rust
           key: addontest
+          # A batch pre-test's (train/) caches would only crowd out next's in the repository's cache.
+          save-if: ${{ !startsWith(github.ref, 'refs/heads/train/') }}
+
+      - name: Format and Clippy (the addon tests)
+        if: needs.lane.outputs.forge == 'tests'
+        run: |
+          cargo fmt -p forge-addontest --check
+          cargo clippy -p forge-addontest --all-targets --profile quick --locked -- -D warnings
 
       # The executables cargo test would run, each under its target's name (forge_addontest: the unit
       # tests; addontest; scenes).
@@ -187,31 +222,33 @@ jobs:
           test -x target/addontest-bin/addontest
 
       - name: Test binaries (save)
-        if: steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push'
+        if: steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push' && !startsWith(github.ref, 'refs/heads/train/')
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: rust/target/addontest-bin
           key: ${{ steps.key.outputs.key }}
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: needs.lane.outputs.forge != 'pretested'
         with:
           name: addontest-bin
           path: rust/target/addontest-bin
           retention-days: 1
           if-no-files-found: error
 
-  # The addon's Lua tests in four shards: the crate's unit tests and the scenes in the first (about three
-  # minutes on their own), addontest's tests dealt out in turn (its --list order) over the other three. Run
-  # from the crate's folder, as cargo test does.
+  # The addon's Lua tests in three shards: addontest's tests dealt out in turn (its --list order), so each
+  # runs in exactly one, and the crate's unit tests and the scenes in the first as well (seconds in CI: the
+  # scenes skip without a release build of the addon). Run from the crate's folder, as cargo test does.
   addontest:
-    name: Addon tests ${{ matrix.shard }}/4
+    name: Addon tests ${{ matrix.shard }}/3
     needs: [lane, addontest-bin]
+    if: needs.lane.outputs.forge != 'pretested'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3]
     defaults:
       run:
         shell: bash
@@ -232,16 +269,17 @@ jobs:
         run: |
           bin=../../target/addontest-bin
           chmod +x "$bin"/*
+          rc=0
           if [ "$SHARD" = 1 ]; then
             for t in "$bin"/*; do
-              case "${t##*/}" in addontest) ;; *) "$t" ;; esac
+              case "${t##*/}" in addontest) ;; *) "$t" || rc=1 ;; esac
             done
-            exit 0
           fi
           mapfile -t names < <("$bin/addontest" --list --format terse | sed -n 's/: test$//p' | awk -v k="$SHARD" 'NR % 3 == k % 3')
           echo "addontest: ${#names[@]} tests in shard $SHARD"
           test "${#names[@]}" -gt 0
-          "$bin/addontest" --exact "${names[@]}"
+          "$bin/addontest" --exact "${names[@]}" || rc=1
+          exit "$rc"
 
   # The required check. It runs whatever the lane job did, so it always reports: it fails when the lane
   # job did not finish or a job its lane runs did not pass, and passes at once when the lane is skip.
@@ -252,6 +290,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # A draft: the Rust format alone (rustfmt reads the sources, nothing is built).
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: needs.lane.outputs.forge == 'draft'
+        with:
+          persist-credentials: false
+
+      - name: Format (a draft)
+        if: needs.lane.outputs.forge == 'draft'
+        working-directory: rust
+        run: cargo fmt --all --check
+
       - name: Lane
         working-directory: .
         env:
@@ -260,11 +309,16 @@ jobs:
           RUST: ${{ needs.rust.result }}
           BIN: ${{ needs.addontest-bin.result }}
           ADDON: ${{ needs.addontest.result }}
+          TRAIN: ${{ needs.lane.outputs.train }}
         run: |
           if [ "$LANE" != success ]; then echo "::error::The Forge lane job did not finish ($LANE)."; exit 1; fi
           bad=0
           need() { if [ "$2" != success ]; then echo "::error::$1: $2"; bad=1; fi; }
           case "$FORGE" in
+            draft)
+              echo "A draft: the Rust format alone; everything when it is marked ready for review."
+              printf '## Format, lints, tests: a draft\n\nThe Rust format alone; the suites run when it is marked ready for review.\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
             skip)
               echo "No path the Rust and Lua suites read changed: nothing to run."
               printf '## Format, lints, tests: skipped\n\nNo path the suites read changed (tools/ci-lane.js, FORGE_PATHS).\n' >> "$GITHUB_STEP_SUMMARY"
@@ -273,6 +327,16 @@ jobs:
               need "Addon tests build" "$BIN"
               need "Addon tests" "$ADDON"
               printf '## Format, lints, tests: the Lua tests\n\nNo Rust changed: the Rust suites, MSRV and wasm32 are skipped.\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            pretested)
+              need "Addon tests build" "$BIN"
+              echo "::notice::Forge: same tree as $TRAIN, passed"
+              printf '## Format, lints, tests: pretested\n\nForge: same tree as %s, passed. The Rust and addon test suites are not run again; the addon tests'"'"' build saves its cache.\n' "$TRAIN" >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            tests)
+              need "Addon tests build (with the addon tests' format and Clippy)" "$BIN"
+              need "Addon tests" "$ADDON"
+              printf '## Format, lints, tests: the Lua tests\n\nOnly the addon tests under crates/forge-addontest/tests/ changed among the Rust: their format and Clippy, the addon tests; the Rust suites, MSRV and wasm32 are skipped.\n' >> "$GITHUB_STEP_SUMMARY"
               ;;
             *)
               need "Rust suites" "$RUST"
@@ -306,7 +370,7 @@ jobs:
         with:
           workspaces: rust
           key: msrv
-
+          save-if: ${{ !startsWith(github.ref, 'refs/heads/train/') }}
       - name: Check
         run: cargo +${{ steps.rv.outputs.version }} check --locked --workspace
 
@@ -330,7 +394,7 @@ jobs:
         with:
           workspaces: rust
           key: wasm32
-
+          save-if: ${{ !startsWith(github.ref, 'refs/heads/train/') }}
       # Every crate but the native-only ones (forge and forge-data: vendored Lua, the client
       # install), without their `native` feature.
       - name: Check
@@ -340,9 +404,11 @@ jobs:
           -p forge-writer -p forge-gamedata -p forge-wasm
 
       # The browser planner's package (forge-wasm's wasm-bindgen glue, wasm-opt), as www-build/build.sh
-      # makes it; the page itself needs local data and is not built here.
-      - name: Install wasm-pack
-        run: cargo install --locked wasm-pack --version 0.15.1
+      # makes it; the page itself needs local data and is not built here. wasm-pack is the release's
+      # prebuilt binary, checksum-checked by install-action, not built from source.
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: wasm-pack@0.15.1
 
       - name: wasm-pack
         working-directory: rust/crates/forge-wasm
@@ -351,7 +417,7 @@ jobs:
   build:
     name: Build ${{ matrix.name }}
     needs: check
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
@@ -375,6 +441,7 @@ jobs:
         with:
           workspaces: rust
           key: ${{ matrix.target }}
+          save-if: ${{ !startsWith(github.ref, 'refs/heads/train/') }}
 
       # The release's version is the workspace's (rust/Cargo.toml).
       - name: Version matches the tag
@@ -391,7 +458,7 @@ jobs:
           cargo build --release --locked --target ${{ matrix.target }}
           --bin forge
 
-      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-about@0.9.3
 

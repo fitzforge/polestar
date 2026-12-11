@@ -144,6 +144,55 @@ fn maraudon_lists_rot_and_regret_with_its_existing_quest_facts() {
 	}
 }
 
+#[test]
+fn gnomeregan_lists_the_ring_follow_ups_for_both_sides() {
+	// #4279: Gnome Improvement (Alliance) and Nogg's Ring Redo (Horde) follow Return of the Ring,
+	// whose ring comes from Gnomeregan's Sparklematic; their givers, enders and objectives are in
+	// Ironforge and Orgrimmar, so no rule places them and the hand-in guide left them out.
+	// Facts from Forever's quest data (2947-2950).
+	let mut c = codex();
+	c["instances"]["gnomeregan"] = json!({ "name": "Gnomeregan", "map": 90 });
+	c["quests"]["2948"] = json!({
+		"title": "Gnome Improvement", "level": 35, "pre": [2947],
+		"start": { "npc": [6826] }, "end": { "npc": [6826] },
+		"objectives": [{ "type": "item", "id": 2842 }, { "type": "item", "id": 1206 }]
+	});
+	c["quests"]["2947"] = json!({
+		"title": "Return of the Ring", "level": 34, "pre": [2945],
+		"start": { "object": [142487] }, "end": { "npc": [6826] }
+	});
+	c["quests"]["2950"] = json!({
+		"title": "Nogg's Ring Redo", "level": 35, "pre": [2949],
+		"start": { "npc": [3412] }, "end": { "npc": [3412] },
+		"objectives": [{ "type": "item", "id": 2842 }, { "type": "item", "id": 1206 }]
+	});
+	c["quests"]["2949"] = json!({
+		"title": "Return of the Ring", "level": 34, "pre": [2945],
+		"start": { "object": [142487] }, "end": { "npc": [3412] }
+	});
+	c["npcs"]["6826"] = json!({ "name": "Talvash del Kissel" });
+	c["npcs"]["3412"] = json!({ "name": "Nogg" });
+	c["items"]["2842"] = json!({ "name": "Silver Bar" });
+	c["items"]["1206"] = json!({ "name": "Moss Agate" });
+	let mut i = inputs();
+	let before = journal_json(&i, &c);
+	assert_eq!(ids(&before["dungeons"]["gnomeregan"]["quests"]), json!([]));
+	let table: Value = serde_json::from_str(&std::fs::read_to_string(forge_addontest::run::root().join("data/codex/journal-quests.json")).unwrap()).unwrap();
+	i["journalQuests"] = table["quests"].clone();
+	let after = journal_json(&i, &c);
+	let page = &after["dungeons"]["gnomeregan"];
+	assert_eq!(ids(&page["quests"]), json!([2948, 2950]));
+	for (id, giver, pre) in [(2948, 6826, 2947), (2950, 3412, 2949)] {
+		let q = page_quest(page, id);
+		assert_eq!(q["start"]["id"], giver, "giver of {id}");
+		assert_eq!(q["finish"]["id"], giver, "ender of {id}");
+		assert_eq!(q["chain"], json!([pre]), "lead-in of {id}");
+	}
+	for key in before["dungeons"].as_object().unwrap().keys().filter(|k| *k != "gnomeregan") {
+		assert_eq!(after["dungeons"][key], before["dungeons"][key], "unrelated page {key}");
+	}
+}
+
 fn num(x: f64) -> Value {
 	if x.fract() == 0.0 && x.abs() < 1e15 {
 		json!(x as i64)
@@ -752,6 +801,83 @@ emit({ near = near, get = { get.map, get.x, get.y }, main = main, away = away, n
 	assert_eq!(out["nav"], json!([[1436, 60, 20]]), "and the arrow");
 	assert_eq!(out["main"], json!([1436, 42.5, 71.7]), "beside the main door: the main door");
 	assert_eq!(out["away"], json!([1436, 42.5, 71.7]), "on another continent: the main door");
+}
+
+// #5460: Dire Maul's wings each have their own portal in the courtyard (East 64.8,30.0, West 60.3,30.1, North
+// 62.7,24.9), and Lookup sent every Dire Maul target to one point by the North portal: Lethtendris's Web pointed there,
+// though Lethtendris is behind the East portal. The doors carry their wing, the Codex's NPCs and objects theirs
+// (entrances.json `wings`, from CMaNGOS classic-db's spawns), and every target goes to its wing's door, from wherever
+// the player stands; a target in no known wing (A Dusty Tome lies in all three) goes to the nearest door.
+#[test]
+fn a_dire_maul_target_goes_to_its_wing_s_door_an_unknown_one_to_the_nearest_5460() {
+	let mut c = codex();
+	c["frames"]["1444"] = json!({ "c": 1, "left": 5441.667, "right": -1508.333, "top": -2366.667, "bottom": -7000 });
+	c["zones"]["1444"] = json!({ "id": 1444, "name": "Feralas" });
+	c["instances"]["dire-maul"] = json!({
+		"key": "dire-maul", "name": "Dire Maul", "kind": "dungeon", "forever": false, "areaId": 2557, "map": 429, "levels": [54, 55, 60],
+		"entrance": { "map": 1444, "x": 62.3, "y": 25.5, "f": null, "doors": [
+			{ "map": 1444, "x": 64.8, "y": 30, "wing": "east" },
+			{ "map": 1444, "x": 60.3, "y": 30.1, "wing": "west" },
+			{ "map": 1444, "x": 62.7, "y": 24.9, "wing": "north" },
+		] },
+		"bosses": [{ "name": "Lethtendris", "npc": 14327, "items": [18426] }, { "name": "King Gordok", "npc": 11501, "items": [] }],
+	});
+	let boss = |id: u32, name: &str, wing: &str| json!({ "id": id, "name": name, "level": 60, "levelMax": null, "faction": null, "rare": false, "elite": true, "boss": true, "instance": "dire-maul", "wing": wing, "roles": [], "spawns": [] });
+	c["npcs"]["14327"] = boss(14327, "Lethtendris", "east");
+	c["npcs"]["11501"] = boss(11501, "King Gordok", "north");
+	c["npcs"]["7877"] = json!({ "id": 7877, "name": "Latronicus Moonspear", "level": 62, "levelMax": null, "faction": "A", "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "spawns": [{ "map": 1444, "x": 30.4, "y": 46.2, "f": "e" }] });
+	c["objects"]["179548"] = json!({ "id": 179548, "name": "A Dusty Tome", "treasure": false, "instance": "dire-maul", "spawns": [] });
+	c["items"]["18426"] = json!({ "id": 18426, "name": "Lethtendris's Web", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [{ "type": "drop", "npc": 14327, "chance": 100, "instance": "dire-maul", "from": ["curated"] }] });
+	c["quests"]["7488"] = json!({
+		"id": 7488, "title": "Lethtendris's Web", "level": 57, "minLevel": 54, "faction": "A", "races": null, "classes": null,
+		"start": { "npc": [7877], "object": [], "item": [] }, "end": { "npc": [7877], "object": [] },
+		"objectives": [{ "type": "item", "id": 18426, "count": 1 }], "pre": [], "zone": 1444, "rewards": [], "choices": [], "preAny": [],
+	});
+	let text = emit_journal(&journal(&inputs(), &c));
+	let pack = write_codex_pack(&c, &CodexOpts { extra_files: vec![("Dungeons1.lua".into(), text)], ..Default::default() });
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: pack.stub_lua.clone(),
+		addons: vec![Addon::files("Polestar", &FILES)],
+		script: r#"stub.login()
+local D, L, w = Polestar.Dungeons, Polestar.Lookup, stub.world
+w.addMap(1444, { name = "Feralas", c = 1, left = 5441.667, right = -1508.333, top = -2366.667, bottom = -7000 })
+w.level, w.faction = 57, "Alliance"
+D.Load()
+local function pt(p) return p and { p.map, p.x, p.y } or false end
+local function goal(def, t)
+	for _, s in ipairs(def and def.steps or {}) do
+		for _, g in ipairs(s.goals) do if g.t == t then return g end end
+	end
+end
+local out = {}
+for _, at in ipairs({ { "west", 60.4, 30.3 }, { "north", 62.6, 25 } }) do
+	w.moveTo(1444, at[2], at[3])
+	out[at[1]] = {
+		web = pt(goal(L.BuildGuide("quest", 7488), "collect")),
+		drop = pt(goal(L.BuildGuide("item", 18426), "goto")),
+		lethtendris = pt(D.InsideEntrance("npc", 14327)),
+		gordok = pt(D.InsideEntrance("npc", 11501)),
+		tome = pt(D.InsideEntrance("object", 179548)),
+		east = { D.Entrance("dire-maul", "east") },
+	}
+end
+emit(out)"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let (east, west, north) = (json!([1444, 64.8, 30]), json!([1444, 60.3, 30.1]), json!([1444, 62.7, 24.9]));
+	for at in ["west", "north"] {
+		let o = &out[at];
+		assert_eq!(o["web"], east, "from the {at} portal, Lethtendris's Web: the East door: {out}");
+		assert_eq!(o["drop"], east, "the web's drop row: the East door: {out}");
+		assert_eq!(o["lethtendris"], east, "{out}");
+		assert_eq!(o["east"], east, "{out}");
+		assert_eq!(o["gordok"], north, "a North boss: the North door, from the {at} portal: {out}");
+	}
+	assert_eq!(out["west"]["tome"], west, "in no known wing: the nearest door: {out}");
+	assert_eq!(out["north"]["tome"], north, "{out}");
 }
 
 #[test]

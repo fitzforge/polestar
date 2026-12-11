@@ -38,12 +38,12 @@ fn an_item_s_ratings_count_at_the_client_s_points_per_1_percent_and_plain_hit_an
 }
 
 #[test]
-fn every_spec_weighs_haste_melee_specs_expertise_and_armor_penetration_casters_neither() {
+fn stat_keys_keep_haste_expertise_and_armor_penetration_while_built_in_weights_leave_them_out() {
 	let out = run(r#"
 		local out = {}
 		for class, specs in pairs(G.WEIGHTS) do
 			for key, w in pairs(specs) do
-				out[class .. "." .. key] = { haste = w.haste or 0, expertise = w.expertise or 0, armorPen = w.armorPen or 0, crit = w.crit or 0 }
+				out[class .. "." .. key] = { haste = w.haste or 0, expertise = w.expertise or 0, armorPen = w.armorPen or 0 }
 			end
 		end
 		local stat = {}
@@ -51,37 +51,20 @@ fn every_spec_weighs_haste_melee_specs_expertise_and_armor_penetration_casters_n
 		emit({ specs = out, keys = { stat.haste or false, stat.expertise or false, stat.armorPen or false } })
 	"#);
 	let specs = out[0]["specs"].as_object().unwrap();
-	assert_eq!(specs.len(), 27);
+	assert_eq!(specs.len(), 28);
 	assert_eq!(out[0]["keys"], json!([true, true, true]));
-	let melee = [
-		"WARRIOR.arms",
-		"WARRIOR.fury",
-		"WARRIOR.protection",
-		"PALADIN.protection",
-		"PALADIN.retribution",
-		"ROGUE.assassination",
-		"ROGUE.combat",
-		"ROGUE.subtlety",
-		"SHAMAN.enhancement",
-		"DRUID.feral",
-	];
 	for (name, w) in specs {
-		assert!(w["haste"].as_f64().unwrap() > 0.0, "{name} weighs haste");
-		let is_melee = melee.contains(&name.as_str());
-		let hunter = name.starts_with("HUNTER.");
-		assert_eq!(w["expertise"].as_f64().unwrap() > 0.0, is_melee || hunter, "{name}: expertise");
-		assert_eq!(w["armorPen"].as_f64().unwrap() > 0.0, is_melee || hunter, "{name}: armor penetration");
-		if is_melee && name != "WARRIOR.protection" && name != "PALADIN.protection" {
-			assert!(w["haste"].as_f64().unwrap() < w["crit"].as_f64().unwrap(), "{name}: specials are not hasted, so haste is worth less than crit");
-		}
+		assert_eq!(w["haste"], 0, "{name} should not inject haste");
+		assert_eq!(w["expertise"], 0, "{name} should not inject expertise");
+		assert_eq!(w["armorPen"], 0, "{name} should not inject armorPen");
 	}
 }
 
 #[test]
-fn a_level_band_keeps_its_own_numbers_and_works_out_forever_s_ratings_from_its_crit_and_hit() {
+fn a_level_band_keeps_its_own_numbers_without_injecting_haste_expertise_or_armor_penetration() {
 	// The formula weights' every rule, for every spec and level: gear_weights::every_spec_s_weights_are_its_band_*.
 	let out = run(r#"
-		local FORMULA = { health = true, mana = true, haste = true, expertise = true, armorPen = true }
+		local FORMULA = { health = true, mana = true }
 		local diff, banded = {}, 0
 		for class, specs in pairs(G.WEIGHTS) do
 			for key, w in pairs(specs) do
@@ -99,22 +82,18 @@ fn a_level_band_keeps_its_own_numbers_and_works_out_forever_s_ratings_from_its_c
 					end
 					for k, v in pairs(own) do if not FORMULA[k] and got[k] ~= v then bad(k) end end
 					for _, k in ipairs({ "haste", "expertise", "armorPen" }) do
-						if (own[k] or w[k]) and not got[k] then bad(k) end
+						if got[k] ~= nil then bad("injected:" .. k) end
 					end
 				end
 			end
 		end
 		local arms = G.WeightsFor("WARRIOR", "arms", 60)
 		emit({ n = #diff, first = diff[1] or false, banded = banded,
-			arms = { haste = arms.haste, crit = arms.crit, expertise = arms.expertise, hit = arms.hit, armorPen = arms.armorPen, share = G.ArmorShare(60) } })
+			arms = { haste = arms.haste or false, expertise = arms.expertise or false, armorPen = arms.armorPen or false } })
 	"#);
 	assert_eq!(out[0]["n"], 0, "first difference: {}", out[0]["first"]);
-	assert_eq!(out[0]["banded"], 27, "every spec has bands");
-	let a = &out[0]["arms"];
-	let f = |k: &str| a[k].as_f64().unwrap();
-	assert!((f("haste") - f("crit") * 6.0 / 10.0).abs() < 1e-9, "Arms at 60: haste at Weights.lua's 6 per 10 crit: {a}");
-	assert!((f("expertise") - f("hit") * 8.1 / 9.0).abs() < 1e-9, "expertise at 8.1 per 9 hit: {a}");
-	assert!((f("armorPen") - f("crit") * f("share")).abs() < 1e-9, "armor penetration: crit times a level 60 mob's armor share: {a}");
+	assert_eq!(out[0]["banded"], 28, "every spec has bands");
+	assert_eq!(out[0]["arms"], json!({ "haste": false, "expertise": false, "armorPen": false }));
 }
 
 #[test]
@@ -125,4 +104,43 @@ fn pawn_s_haste_expertise_and_armor_penetration_map_to_the_new_keys() {
 		emit({ w = w, mapped = mapped, ignored = ignored })
 	"#);
 	assert_eq!(out[0], json!({ "w": { "haste": 30, "expertise": 20, "armorPen": 10, "crit": 56 }, "mapped": 4, "ignored": {} }), "per rating point in Pawn, per 1% in Polestar");
+}
+
+#[test]
+fn spell_penetration_is_read_one_for_one_weighed_by_no_spec_and_counts_once_the_player_weighs_it() {
+	let out = run(r#"
+		g.defineItem("item:9102", { equipLoc = "INVTYPE_WRIST", classID = 4, subclassID = 1, minLevel = 20, stats = {
+			ITEM_MOD_INTELLECT_SHORT = 5, ITEM_MOD_SPELL_PENETRATION_SHORT = 10 } })
+		emit(G.GetItemInfo("item:9102").stats)
+		local known, weighed = false, {}
+		for _, k in ipairs(G.STAT_KEYS) do known = known or k == "spellPen" end
+		for class, specs in pairs(G.WEIGHTS) do
+			for key in pairs(specs) do
+				if (G.WeightsFor(class, key, 60) or {}).spellPen then weighed[#weighed + 1] = class .. "." .. key end
+			end
+		end
+		emit({ known = known, weighed = weighed })
+		Polestar.Set("gear.spec.WARRIOR", "arms")
+		local before = G.ScoreItem("item:9102")
+		emit({ G.Adjust.Set("WARRIOR", "arms", "spellPen", 0.5) })
+		emit({ before = before, after = G.ScoreItem("item:9102"), w = G.GetWeights().spellPen })
+	"#);
+	assert_eq!(out[0], json!({ "int": 5, "spellPen": 10 }), "points of resistance, not a rating");
+	assert_eq!(out[1], json!({ "known": true, "weighed": {} }), "a stat key, with no built-in weight");
+	assert_eq!(out[2], json!([true]), "Adjust weights takes it");
+	assert_eq!(out[3]["w"], 0.5);
+	let (before, after) = (out[3]["before"].as_f64().unwrap(), out[3]["after"].as_f64().unwrap());
+	assert!((after - before - 5.0).abs() < 1e-9, "10 spell penetration at 0.5 each: {before} -> {after}");
+}
+
+#[test]
+fn pawn_s_spell_penetration_maps_to_spell_pen_one_for_one_and_exports_back() {
+	let out = run(r#"
+		local p = assert(G.Pawn.Parse('( Pawn: v1: "R": SpellPenetration=0.4, SpellDamage=1 )'))
+		local w, mapped, ignored = G.Pawn.Weights(p)
+		emit({ w = w, mapped = mapped, ignored = ignored })
+		emit({ G.Pawn.Build("R", "MAGE", w):find("SpellPenetration=0.4", 1, true) ~= nil, G.Pawn.NameOf("spellPen") })
+	"#);
+	assert_eq!(out[0], json!({ "w": { "spellPen": 0.4, "sp": 1 }, "mapped": 2, "ignored": {} }), "no rating rate: Pawn's points are Polestar's");
+	assert_eq!(out[1], json!([true, "SpellPenetration"]));
 }

@@ -900,3 +900,10 @@ ns.RegisterEvent("AUCTION_HOUSE_CLOSED", function()
 	searching, keyWait, pending, waiting, failed = {}, nil, nil, nil, {}
 	changed()
 end)
+
+-- Drop per-steps indexes when Guides.Release frees a deferred guide's steps
+-- (Lua 5.1 weak-keyed tables do not collect entries whose values reference steps/goals).
+ns.On("GUIDE_RELEASED", function(_, oldSteps)
+	indexes[oldSteps] = nil
+	itemSets[oldSteps] = nil
+end)
