@@ -136,6 +136,7 @@ end
 
 -- Loaded and switched on.
 function Q.IsEnabled()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	return data.meta ~= nil and ns.Get("qol.questDB") and true or false
 end
 
@@ -931,6 +932,7 @@ local NEEDS = { "mapObjectives", "minimapObjectives", "availableQuests", "turnIn
 	"auctionBuys" } -- Quests/AuctionBuys.lua: what drops a quest's items, and who sells them
 
 function Q.IsWanted()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	if not ns.Get("qol.questDB") then return false end
 	for i = 1, #NEEDS do
 		if ns.Get("qol." .. NEEDS[i]) then return true end

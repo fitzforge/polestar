@@ -284,6 +284,11 @@ end
 -- the toast's while the window is hidden. A line the toast shows follows its
 -- count; once it goes, so does the toast.
 ns.On("WHILE_HERE_CHANGED", function()
+	if ns.LiteMode and ns.LiteMode() then
+		shownKey = nil
+		T.Hide()
+		return
+	end
 	local E = ns.Engine
 	local list = E and E.GetWhileHereList and E.GetWhileHereList() or {}
 	local new, cur = nil, nil

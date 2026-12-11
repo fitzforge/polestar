@@ -18,6 +18,7 @@ login; `polestar install` deletes them).
 | `Polestar_Layout_Atlas` | `Polestar_Skins/Layouts/Atlas/` |
 | `Polestar_Skin_Vellum`, `Polestar_Skin_Lumen`, `Polestar_Skin_Beacon`, `Polestar_Skin_Aurora`, `Polestar_Skin_Hairline`, `Polestar_Skin_Umbra`, `Polestar_Skin_Waymark`, `Polestar_Skin_Lanterns`, `Polestar_Skin_Sheen`, `Polestar_Skin_Atlas` | `Polestar_Skins/Skins/<Name>/` |
 | `Polestar_Guides_Human`, `Polestar_Guides_Orc`, `Polestar_Guides_Dwarf`, `Polestar_Guides_NightElf`, `Polestar_Guides_Scourge`, `Polestar_Guides_Tauren`, `Polestar_Guides_Gnome`, `Polestar_Guides_Troll`, `Polestar_Guides_Skyborne` | `Polestar_Guides_Alliance/` and `Polestar_Guides_Horde/` (`Guides_<Race>.lua`, `Legs_<Race>.lua`) |
+| `Polestar_GroupFinder` (folded later, since Group Finder is on by default) | `Polestar/GroupFinder/` |
 
 ## Never deleted
 

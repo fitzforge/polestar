@@ -821,6 +821,7 @@ function stub.newMapCanvas(name)
 		local canvas = self.canvas
 		if not canvas then
 			canvas = CreateFrame("Frame", nil, self.ScrollContainer)
+			function canvas.GetScale(c) return c.scale or self.ScrollContainer.currentScale or 1 end
 			self.canvas, self.ScrollContainer.Child = canvas, canvas
 		end
 		return canvas

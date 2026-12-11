@@ -136,10 +136,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The kind's skill meter (UI/GuideFrameKindCraft.lua) says it instead while it shows.
 		local skill = GF.KindHas("skillBar") and GF.SkillInRow() and GF.SkillText()
 		if skill then parts[#parts + 1] = skill end
+		local lite = ns.LiteMode and ns.LiteMode()
 		-- The XP line (XP an hour, time to level, the pace) unless turned off
 		-- (guideWindow.xpLine, #3304) or the guide's kind has none; Boosted
 		-- Rest keeps its own line.
-		local xpLine = GF.KindHas("xp", "xpLine")
+		local xpLine = not lite and GF.KindHas("xp", "xpLine")
 		if xpLine and type(stats) == "table" and not stats.maxed and Q then
 			local short = Q.XP and Q.XP.Short
 			if type(stats.rate) == "number" and stats.rate > 0 and short then
@@ -150,7 +151,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 		end
 		local restLine
-		if not (type(stats) == "table" and stats.maxed) then
+		if not lite and not (type(stats) == "table" and stats.maxed) then
 			-- The pace line, unless turned off (guideWindow.pace, #2371, #2379).
 			local pace = xpLine and GF.KindHas("pace", "pace") and GF.PaceText(stats)
 			if pace then parts[#parts + 1] = pace end
@@ -208,6 +209,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	if GF.live then
 		ns.On("QOL_XP_UPDATED", whenReady(function(stats) GF.UpdateXP(stats) end))
 		ns.On("QOL_REST_UPDATED", whenReady(function() GF.UpdateXP() end))
+		ns.On("MODE_CHANGED", whenReady(function() GF.UpdateXP(); GF.UpdateParty() end))
 		ns.OnLogin(function() GF.UpdateXP() end)
 		ns.On("STEP_CHANGED", whenReady(function() GF.UpdateXP() end))
 		-- A profession guide's skill line follows the skill.
