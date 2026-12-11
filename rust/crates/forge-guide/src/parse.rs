@@ -1504,6 +1504,18 @@ fn parse_positional(verb: &str, goal: &V, toks: &[Tok], line: &[u16], lex: &Lex,
 	}
 }
 
+/// Parse a standalone goal without its step or zone context.
+pub fn parse_goal_line(text: &str) -> Option<V> {
+	let line: Vec<u16> = text.encode_utf16().collect();
+	let lex = lex_units(&line);
+	let verb = lex.tokens.first().filter(|t| !t.quoted)?.text.to_lowercase();
+	mods(&verb)?;
+	if lex.error.is_some() || lex.tokens.iter().any(|t| t.quoted && js_trim(&t.text).is_empty()) {
+		return None;
+	}
+	parse_goal(&verb, &line, &lex, 1.0, &mut Cx { file: "", diag: &mut Diagnostics::new() })
+}
+
 fn parse_goal(verb: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 	let toks = &lex.tokens;
 	let goal = V::Obj(obj! { "line" => ln, "verb" => verb });

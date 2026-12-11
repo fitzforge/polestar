@@ -287,6 +287,10 @@ pub fn tag_quest_collects(files: &mut [String], data: &Data, in_route: &FxHashSe
 				}
 				let Some(m) = re.captures(l).filter(|_| !crate::re!(r"\bquest\s+\d").is_match(split_comment(l).0)) else { return l.to_string() };
 				let Some(&[q]) = m[2].parse::<u32>().ok().and_then(|id| by_item.get(&id)).map(Vec::as_slice).filter(|v| taken.contains(&v[0])) else { return l.to_string() };
+				let Some(goal) = forge_guide::parse::parse_goal_line(l) else { return l.to_string() };
+				if ["anywhere", "nearest", "gather"].iter().any(|flag| goal.get(flag).truthy()) {
+					return l.to_string();
+				}
 				changed = true;
 				let code = trim_end(&m[1]);
 				let (code, opt) = match code.strip_suffix(" optional") {
@@ -4280,6 +4284,19 @@ mod tests {
 		let mut files = vec!["step A\n  collect 5075 x1\n\nstep Camp\n  accept 5052\n\nstep Camps\n  collect 5075 x1 -- shards".to_string()];
 		tag_quest_collects(&mut files, &data, &route);
 		assert_eq!(files[0], "step A\n  collect 5075 x1\n\nstep Camp\n  accept 5052\n\nstep Camps\n  collect 5075 x1 quest 5052 -- shards");
+	}
+
+	#[test]
+	fn explicit_bag_counts_stay_unbound_after_a_matching_accept() {
+		let q: crate::input::Quest = serde_json::from_value(serde_json::json!({ "objectives": [{ "type": "item", "id": 4338 }] })).unwrap();
+		let mut data = Data::default();
+		data.quests.insert(96081, q);
+		let route = [96081].into_iter().collect();
+		let guide = "step Camp\n  accept 96081\n  collect 4338 x20 anywhere -- Mageweave Cloth\n  collect 4338 x20 nearest\n  collect 4338 x20 gather\n\tcollect 4338 GaThEr\tx20";
+		let mut files = vec![guide.to_string(), "  collect 4338 \"gather\" x20 optional -- nearest\n  collect 4338 x20 only anywhere".to_string()];
+		tag_quest_collects(&mut files, &data, &route);
+		assert_eq!(files[0], guide);
+		assert_eq!(files[1], "  collect 4338 \"gather\" x20 quest 96081 optional -- nearest\n  collect 4338 x20 only anywhere quest 96081");
 	}
 
 	#[test]
