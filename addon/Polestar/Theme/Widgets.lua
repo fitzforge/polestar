@@ -1206,6 +1206,7 @@ function W.Bind(control, path, depends)
 	control.psDepends = depends
 	if path then track(bound, path, control) end
 	if depends then track(dependents, depends, control) end
+	W.FollowRefresh(control)
 	control:Refresh()
 	return control
 end
@@ -1872,6 +1873,7 @@ do
 		end))
 		switchEvents(b, simpleTip, hideTip)
 		b.Refresh = toggleRefresh
+		W.FollowRefresh(b)
 		return W.Painter(b, toggleRefresh)
 	end
 end
@@ -5786,7 +5788,7 @@ end
 -- own. (Its state is W's: off the main chunk's locals.)
 W.FOLLOW = {
 	keep = { Color = true, Uncolor = true, Recolor = true, HoldColorAlpha = true, Painter = true, RepaintIn = true,
-		Shell = true, FollowScopes = true, Modal = true, HideModal = true, ModalShown = true, SizePopover = true,
+		Shell = true, FollowScopes = true, FollowRefresh = true, Modal = true, HideModal = true, ModalShown = true, SizePopover = true,
 		Tooltip = true, TooltipLines = true, Tip = true, TipHide = true, TipShown = true, ShowRowTip = true,
 		ItemTip = true, SpellTip = true, RecipeTip = true, QuestTip = true },
 	wrapped = setmetatable({}, { __mode = "k" }),
@@ -5803,5 +5805,17 @@ function W.FollowScopes()
 			W[k] = follow
 		end
 	end
+end
+-- A control's Refresh (W.Bind, W.Switch) follows the control too, whoever
+-- calls it (a setting's change, a page shown, its own click): a switch's
+-- check box, a dropdown's arrow and their sizes come from the look the
+-- control is in, not the skin in use. -> control
+function W.FollowRefresh(control)
+	local fn, wrapped = rawget(control, "Refresh"), W.FOLLOW.wrapped
+	if type(fn) ~= "function" or wrapped[fn] then return control end
+	local function follow(self, ...) return Theme.Within(self, fn, self, ...) end
+	wrapped[follow] = true
+	control.Refresh = follow
+	return control
 end
 W.FollowScopes()

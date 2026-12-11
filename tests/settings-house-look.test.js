@@ -102,3 +102,39 @@ test('#5976: the Accent picker colours the settings window too', () => {
 	assert.ok(r > g && r > b, `a red accent stays red there: ${out.accentAfter}`);
 	assert.ok(close(out.accentOutside, [1, 0.2, 0.2]), 'the guide window takes the colour as picked');
 });
+
+test("#5976: under classic, the settings window's switches and dropdowns stay the house's after a refresh", () => {
+	const out = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "grouped" }' },
+		addons: [{ name: 'Polestar', files: ALL }],
+		script: `Polestar.UI.LoadOptions()
+			uistub.install()
+			stub.login()
+			local Theme, O = Polestar.Theme, Polestar.UI.Options
+			Polestar.Set("ui.skin", "classic")
+			Polestar.Set("ui.optionsSize", { 1500, 900 })
+			Polestar.UI.ShowOptions()
+			O.Select("general")
+			-- A setting's change refreshes every control, from outside the window.
+			Polestar.Set("ui.compact", not Polestar.Get("ui.compact"))
+			stub.advance(0.5)
+			local art = {}
+			local function walk(f, n)
+				if n > 40 or not f:IsVisible() then return end
+				if Theme.Housed(f) then
+					for _, r in ipairs({ f:GetRegions() }) do
+						local tx = r:GetObjectType() == "Texture" and r:IsVisible() and tostring(r.texture or "")
+						if tx and (tx:find("Interface\\\\Buttons\\\\", 1, true) or tx:find("Interface\\\\ChatFrame\\\\", 1, true)) then art[#art + 1] = tx end
+					end
+				end
+				local cardArt = rawget(f, "Art")
+				for _, c in ipairs({ f:GetChildren() }) do
+					if c ~= cardArt then walk(c, n + 1) end
+				end
+			end
+			walk(O.frame, 0)
+			emit({ art = art, n = #art })`,
+	}).emitted[0];
+	assert.equal(out.n, 0, `the game's control art inside the window: ${JSON.stringify(out.art)}`);
+});
