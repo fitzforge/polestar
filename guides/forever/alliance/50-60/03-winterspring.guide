@@ -293,6 +293,12 @@ step The Marshlands: kill these as you meet them
   collect 11018 quest 4496.2          -- Un'Goro Soil
   collect 11829 quest 4502.1          -- Un'Goro Ash
 
+step Un'Goro Soil
+  when onquest 3764
+  zone Un'Goro Crater
+  tip Gather twenty Un'Goro Soil from dirt piles and creatures around the crater for Jenal in Darnassus (handed in on the next guide).
+  collect 11018 quest 3764.1          -- Un'Goro Soil, 20 for Jenal in Darnassus
+
 step The Gorishi hive
   tip West along the south of the crater: the Gorishi hive fills it. Use the Scraping Vial on a hatchery, a chamber with hanging larvae.
   use 11132 quest 3883.1 @48.7,85.3 map 1449

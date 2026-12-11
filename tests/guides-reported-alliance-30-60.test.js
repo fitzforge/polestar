@@ -4058,6 +4058,8 @@ describe('alliance-50-60 route rework', () => {
 		for (const q of [3022, 2944, 2943, 2879, 3764]) assert.ok(fw.some(({ goal }) => goal.quest === q), `02 carries ${q}`);
 		assert.ok(at(fw, 'turnin 2944', is('turnin', 2944)) < at(fw, 'turnin 2879', is('turnin', 2879)), 'Super Snapper FX -> Stave of Equinex in Feralas');
 		assert.ok(at(fw, 'turnin 3781', is('turnin', 3781)) < at(fw, 'accept 978', is('accept', 978)), 'Moontouched Wildkin (minLevel 52) taken after Darnassus hand-ins');
+		const acc3781 = fw[at(fw, 'accept 3781', is('accept', 3781))];
+		assert.ok(whenQuestOf(acc3781.step, ['turnedin'], 3764), 'Morrowgrain Research (3781) waits for Un\'Goro Soil (3764) turn-in');
 	});
 
 	test('03-winterspring: no tunnel ping-pong and defers 55-59 targets to 06-silithus', { skip }, () => {
@@ -4067,6 +4069,7 @@ describe('alliance-50-60 route rework', () => {
 		assert.ok(!ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 4301), '03 leaves U\'cha for 06');
 		assert.ok(!ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 977), '03 leaves Pristine Yeti Horns for 06');
 		assert.ok(!ws.some(({ goal }) => goal.t === 'kill' && goal.quest === 8464), '03 leaves Winterfall Activity kills for 06');
+		assert.ok(ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 3764 && goal.item === 11018), '03 collects Un\'Goro Soil (3764) during the Un\'Goro loop');
 		assert.ok(at(ws, 'turnin 4421', is('turnin', 4421)) < at(ws, 'turnin 5082', is('turnin', 5082)), 'Felwood pass before Winterspring loop');
 	});
 

@@ -29,7 +29,7 @@ next forever/50-60/mount-hyjal
 # ---------------------------------------------------------------- Teldrassil, Darnassus and Moonglade
 
 step Fly to Rut'theran Village
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   tip The Darnassus, Moonglade and Ironforge stops are for players coming from the previous guides with their quests; opened with none of those quests in the log, the guide starts at Chillwind Camp.
   zone Moonglade
   fly "Rut'theran Village"
@@ -43,12 +43,12 @@ step Rut'theran Village
   accept 979                          -- Find Ranshalla: worked from Everlook on the Silithus guide at 59+: keep it
 
 step Portal to Darnassus
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Teldrassil
   goto 55.9,89.3 "Portal to Darnassus"
 
 step Herald Moonstalker
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Darnassus
   tip Herald Moonstalker stands by the Temple of the Moon.
   accept 1047
@@ -104,7 +104,7 @@ step Mathrengyl: Morrowgrain Research
   turnin 3781                         -- Mathrengyl Bearwalker, upstairs
 
 step To Ironforge
-  skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
+  skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Ironforge
   tip Your Hearthstone is bound at Ironforge: hearth straight back to the inn from Darnassus instead of flying back to Auberdine and taking the boat.
   goto 18.15,51.45 "Ironforge inn"
