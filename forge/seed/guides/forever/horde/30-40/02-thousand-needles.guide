@@ -323,7 +323,7 @@ step The Rustmaul Dig Site
   tip Careful: Hive Drones call for help when they fall to 20% health, and the Silithid Ravager (37, rare) walks the dig: take the Searchers and Drones (32-34) outside first, then pull the Invaders (34-35) one at a time from the cave mouth.
   kill 4130 quest 1147.1 @69.8,83.3 map 1441
   kill 4133 quest 1147.2 @68.0,85.7 map 1441
-  kill 4131 quest 1147.3 @64.8,86.0 map 1441
+  kill 4131 quest 1147.3 @66.22,86.18 map 1441 live
   collect 5877 x1
   accept 1148 item 5877
 

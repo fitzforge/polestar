@@ -622,6 +622,26 @@ test('Horde 40-50: Feralas & Tanaris opens from Stonard or from Kargath, and eve
 });
 
 
+// Malifax's report (#4524): from Stonard the Undercity flight goes the long way round (about 12½ minutes with the
+// flight paths a level 47 player knows), and its tip still named Kargath. Grom'gol's flight and zeppelin take about
+// 8 minutes on average (the travel planner, addon/Polestar/Nav/TravelData.lua's flight and zeppelin times).
+test("Horde 40-50/02: from Stonard to the Undercity, Grom'gol's zeppelin with its flight path, the flight without it, and no tip names Kargath (#4524)", { skip }, () => {
+	const taxi = (st, neg) => (st.when || []).some((p) => p.k === 'taxi' && !!p.neg === neg && p.name === "Grom'gol");
+	const list = goals(H40('02-feralas'));
+	const stonard = at(list, 'turnin 1430 (Dar, Stonard)', is('turnin', 1430));
+	const zinge = at(list, 'accept 232 (Apothecary Zinge)', is('accept', 232));
+	const between = list.slice(stonard + 1, zinge);
+	const toGromgol = between.findIndex(({ goal }) => goal.t === 'fly' && goal.location === "Grom'gol");
+	assert.ok(toGromgol >= 0 && taxi(between[toGromgol].step, false), "the flight to Grom'gol, for characters who know its flight path");
+	const zeppelin = between.findIndex(({ goal }) => goal.t === 'goto' && /Zeppelin to the Undercity/.test(goal.label || goal.text || ''));
+	assert.ok(zeppelin > toGromgol && taxi(between[zeppelin].step, false), "then Grom'gol's zeppelin to the Undercity");
+	const toUndercity = between.findIndex(({ goal }) => goal.t === 'fly' && goal.location === 'Undercity');
+	assert.ok(toUndercity >= 0 && taxi(between[toUndercity].step, true), "the Undercity flight only without Grom'gol's flight path");
+	const tips = between.flatMap(({ step }) => [step.tip].flat()).filter(Boolean).join(' ');
+	assert.doesNotMatch(tips, /Kargath/, 'no tip on the way names Kargath');
+});
+
+
 test('Horde 40-50/01: the classes the Undercity trains do their level 40 training there on the way to Grom\'gol (R17)', { skip }, () => {
 	// No class trainer between 30-40/05's Undercity (~38) and 40-50/02's Orgrimmar (~43) before this.
 	const list = goals(H40('01-stranglethorn-vale'));
@@ -670,6 +690,22 @@ test('Horde 40-50/06: Stonard flies straight to Booty Bay, and Nimboya is passed
 	const nimboya = at(list, 'turnin 2932', is('turnin', 2932));
 	const zeppelin = at(list, 'the zeppelin to Orgrimmar', (g) => g.t === 'goto' && /Zeppelin to Orgrimmar/.test(g.label || g.text || ''));
 	assert.ok(seahorn < nimboya && nimboya < zeppelin, 'Booty Bay, then Nimboya, then the zeppelin');
+});
+
+
+// #4857: Message in a Bottle (594) was handed in to Princess Poobah on Jaguero Isle and its second part (630), King
+// Mukla (level 51, elite) on the same island for 7,350 XP, was never offered.
+test('Horde 40-50/06: King Mukla (Message in a Bottle, 630) is a group choice right after 594\'s hand-in on Jaguero Isle (#4857)', { skip }, () => {
+	const list = goals(H40('06-azshara'));
+	const poobah = at(list, 'turnin 594', is('turnin', 594));
+	const take = at(list, 'accept 630', is('accept', 630));
+	const key = at(list, 'the Shackle Key (630.1)', (g) => g.t === 'collect' && g.quest === 630);
+	const back = at(list, 'turnin 630', is('turnin', 630));
+	assert.equal(list[take].s, list[poobah].s + 1, 'on the step right after the 594 hand-in');
+	assert.ok(take < key && key < back && list[back].s === list[take].s, 'accept, the key and the hand-in on that one step');
+	const when = list[take].step.when || [];
+	assert.ok(when.some((p) => p.k === 'group' && !p.neg && p.q === 630), 'a group choice');
+	assert.ok(when.some((p) => p.k === 'turnedin' && !p.neg && [p.q].flat().includes(594)), 'only once 594 is handed in');
 });
 
 
@@ -3564,3 +3600,25 @@ for (const [guide, quest] of [['forever/horde/50-60/02-felwood.guide', 8470], ['
 		assert.ok(when.some((p) => p.k === 'rep' && !p.neg), 'only at Neutral with the Timbermaw');
 	});
 }
+
+
+// #5818 (Fitz, 0.4.5 Beta): The Swarm Grows' Silithid Invader objective (quest 1147.3, npc 4131) pointed at 64.8,86.0
+// (and its spots inside the hive at 65.21,85.89), past the entrance. Fitz's /polestar where put the hive mouth at
+// map 1441, 66.22,86.18 live (data/places.json 5818-rustmaul-invader-hive-entrance). Assert both the compiled guide
+// goal and the Horde place record point at the hive mouth in live coordinates.
+test("forever/horde/30-40/02-thousand-needles.guide: Fitz's report: the Invader arrow points at the Rustmaul hive entrance (#5818)", { skip }, () => {
+	const list = goals('forever/horde/30-40/02-thousand-needles.guide');
+	const found = list[at(list, 'kill 4131 quest 1147.3 (Silithid Invader)', (g) => g.t === 'kill' && g.quest === 1147 && g.npc === 4131)];
+	assert.match(found.step.note || '', /pull the Invaders .* one at a time from the cave mouth/);
+	const entrance = { map: 1441, x: 66.22, y: 86.18 };
+	assert.ok(
+		close(found.goal, entrance, 0.01) && (found.goal.f || 'l') === 'l',
+		`the compiled Invader goal (${found.goal.map} @${found.goal.x},${found.goal.y}, frame=${found.goal.f || 'l'}) must point at the Rustmaul hive entrance (1441 @66.22,86.18 live)`,
+	);
+	const places = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'places.json'), 'utf8')).places;
+	const rec = places.find((p) => p.faction === 'Horde' && p.quest === 1147 && p.objective === 3);
+	assert.ok(
+		rec && rec.at && close(rec.at, entrance, 0.01) && rec.at.frame === 'live',
+		'data/places.json must keep the Horde 1147.3 hive entrance record (1441 @66.22,86.18 live)',
+	);
+});
