@@ -11174,15 +11174,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 6185,
-				"after": [
-					"turnin",
-					6184
-				],
-				"reason": "Quest volume, Alliance 50-60 (2026-11-08): The Eastern Plagues (60, from 56, 8300 XP) is taken from Flint Shadowmore when Flint Shadowmore is handed in at Chillwind Camp; the three remains are at the Marris Stead on the way back from Egan, and it goes back to Flint with A Plague Upon Thee on the last Chillwind stop, before the route's last top-up would have ground the same XP. Nathanos is not fought.",
-				"issue": "-"
-			},
-			{
 				"q": 5202,
 				"reason": "Quest volume, Alliance 40-60 (0.3.7, 2026-11-09): A Strange Red Key is taken from the Blood Red Key on the 58-60 guide's first Shadow Hold visit (06, the braziers): the Jaedenar Darkweavers, Warlocks and Enforcers that drop it (3.5% each, TDB) live inside Shadow Hold, which that guide clears twice and calls group-level at 58; at 53 (02) the key was optional and the cave too hard alone.",
 				"issue": "-"
@@ -14116,6 +14107,12 @@
 				"q": 4507,
 				"faction": "Alliance",
 				"reason": "Alliance 50-60 rework (2026-12-11): Pawn Captures Queen (4507) -> Calm Before the Storm (4508/4510) adds a Slithering Scar detour and a second Gadgetzan visit after Silithus, so Pestlezugg's chain stops at Bungle in the Jungle (4496).",
+				"issue": "-"
+			},
+			{
+				"q": 6185,
+				"faction": "Alliance",
+				"reason": "Alliance 50-60 rework (2026-12-11): The Eastern Plagues (6185, minLevel 56) and The Blightcaller Cometh (6186) follow the cut mid-Plaguelands Stormwind round trip (6182-6184), and Marris Stead's level 58-59 Blighthounds are too high at 54-55 with no later Eastern Plaguelands pass.",
 				"issue": "-"
 			}
 		],

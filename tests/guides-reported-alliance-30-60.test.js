@@ -2125,14 +2125,11 @@ for (const [guide, quests] of Object.entries(ALLIANCE_5060_VOLUME)) test(`${guid
 const topUp04 = ({ goal }, i, list) => goal.t === 'level' && !(goal.level === 55 && !goal.grind && list[i + 1]?.goal.t === 'accept' && list[i + 1].goal.quest === 5533);
 
 
-// The mid-WPL Stormwind hop (6182-6184) is cut; The Eastern Plagues (6185) remains gated for anyone already holding it,
-// and 04-western-plaguelands has no grind top-up.
-test('Alliance 50-60: 04-western-plaguelands keeps The Eastern Plagues as a fallback and has no grind top-up', { skip }, () => {
+// The mid-WPL Stormwind hop (6182-6184) and Marris Stead (6185-6186: level 58-59 Blighthounds at 54-55 with no later
+// Eastern Plaguelands pass) are left out, and 04-western-plaguelands has no grind top-up.
+test('Alliance 50-60: 04-western-plaguelands leaves out Bolvar\'s Stormwind/Marris Stead chain (6182-6186) and has no grind top-up', { skip }, () => {
 	const g = goals('forever/alliance/50-60/04-western-plaguelands.guide');
-	const work = at(g, 'complete 6185', (x) => x.t === 'complete' && x.quest === 6185);
-	const hand = at(g, 'turnin 6185', is('turnin', 6185));
-	assert.ok(holdsQuest(g[work].step, 6185) && holdsQuest(g[hand].step, 6185), '6185 only for players who already hold it');
-	assert.ok(work < hand, 'the Marris Stead before the hand-in');
+	for (const q of [6182, 6183, 6184, 6185, 6186]) assert.ok(!g.some(({ goal }) => goal.quest === q), `no ${q} in 04`);
 	assert.ok(!g.some(topUp04), 'no top-up on the Plaguelands guide');
 });
 
@@ -3384,7 +3381,8 @@ test('Alliance 50-60/06: the last top-up right after Egan, before the Marris Ste
 	const six = goals('forever/alliance/50-60/06-silithus.guide').filter(({ goal }) => goal.t === 'level');
 	assert.ok(six.every(({ goal }) => !goal.grind && goal.level === 60), '06: only the level-60 dungeon step, no grind camp');
 	const g = goals('forever/alliance/50-60/04-western-plaguelands.guide');
-	assert.ok(at(g, 'turnin 5281', is('turnin', 5281)) < at(g, 'turnin 6185', is('turnin', 6185)), 'Egan before the Marris Stead hand-in');
+	assert.ok(at(g, 'turnin 5281', is('turnin', 5281)) < at(g, 'turnin 5226', is('turnin', 5226)), 'Egan before the final Chillwind hand-ins');
+	assert.ok(!g.some(({ goal }) => goal.quest === 6185), 'Marris Stead (6185) left out');
 });
 
 
