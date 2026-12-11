@@ -14,12 +14,13 @@
 --
 -- The index: every guide Guides.List() lists that is for this character
 -- (Guides.GuideMatches), its steps and goals filtered by `only` as the route
--- reads them; quest -> guide -> roles. Built a few guides per frame
--- (BUDGET ms) after login and again when guides register or packs change.
--- Each guide is read once a session (its quests and roles kept per guide
--- table: a guide's steps never change once it registered), a deferred guide
--- as its source writes it (Guides.ReadSteps: nothing prepared, nothing kept)
--- and not at all when its source has no quest key. Reading in and
+-- reads them; quest -> guide -> roles. Built a share of a frame at a time
+-- (BUDGET ms, Guides.Pace: a large source is compiled in a frame of its own
+-- and run in the next) after login and again when guides register or packs
+-- change. Each guide is read once a session (its quests and roles kept per
+-- guide table: a guide's steps never change once it registered), a deferred
+-- guide as its source writes it (Guides.ReadSteps: nothing prepared, nothing
+-- kept) and not at all when its source has no quest key. Reading in and
 -- preparing every guide's steps after each login and each pack load was a
 -- quarter of a second and 26 MB of garbage in the harness.
 --
@@ -72,15 +73,13 @@ local scanned = setmetatable({}, { __mode = "k" })
 local scannedFor
 local NONE = {}
 
-local function now() return debugprofilestop and debugprofilestop() or 0 end
-
 -- A deferred guide's source without a `quest =` key (the compiler's way of
 -- writing it: tools/lib/dsl/emit.js) has no goal with a quest.
 local MARKS = { "quest =", "quest=" }
 
-local function scan(G, def, player)
+-- A guide's steps (Guides.ReadSteps) -> { [quest] = roles }.
+local function scan(G, steps, player)
 	local found = {}
-	local steps = G.ReadSteps(def, MARKS)
 	local function applies(only) return not G.Matches or G.Matches(only, player) end
 	for _, step in ipairs(type(steps) == "table" and steps or NONE) do
 		if applies(step.only) and type(step.goals) == "table" then
@@ -106,14 +105,16 @@ local function build()
 		scannedFor = who
 	end
 	local into, headers, ranks = {}, {}, {}
-	local start = now()
+	local pace = G.Pace(BUDGET)
 	for i, h in ipairs(G.List()) do
 		if not G.GuideMatches or G.GuideMatches(h, player) then
 			headers[h.id], ranks[h.id] = h, i
 			local def = G.Get(h.id)
 			local found = def and scanned[def]
 			if def and not found then
-				local ok, got = pcall(scan, G, def, player)
+				-- Read outside the pcall: the pace yields there (a yield can't
+				-- cross a pcall).
+				local ok, got = pcall(scan, G, G.ReadSteps(def, MARKS, pace), player)
 				if ok then
 					found = got
 					scanned[def] = got
@@ -129,10 +130,7 @@ local function build()
 				end
 				byGuide[h.id] = roles
 			end
-			if now() - start > BUDGET then
-				coroutine.yield()
-				start = now()
-			end
+			pace()
 		end
 	end
 	index, headerOf, rankOf = into, headers, ranks

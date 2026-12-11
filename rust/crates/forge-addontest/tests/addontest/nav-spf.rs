@@ -2917,6 +2917,8 @@ fn review_2_a_measure_that_sends_the_route_through_another_crossing_replaces_it_
 		N.Sample()
 		r.before = crossing()
 		fake.settle(fake.of(true)[1], function(x, y)
+			-- A direct walk from West Vale goes through the south gate, not straight across the closed border.
+			if y > 0 then return 1800 end
 			if math.abs(x - 600) < 1 and math.abs(y + 20) < 1 then return 2400 end
 			return math.floor(math.sqrt((x - 100) ^ 2 + (y + 500) ^ 2) * 1.1)
 		end)

@@ -850,6 +850,86 @@ function engrave({ capH, bold, tracking, W = 256, H = 32 }) {
 const wordmark = () => engrave({ capH: 22, bold: 0.8, tracking: 0.15 });
 const wordmarkSmall = () => engrave({ capH: 15, bold: 0.6, tracking: 0.16 });
 
+// The angled "LITE MODE" stamp shown beside the sidebar wordmark while Lite
+// Mode is active: bold uppercase Inter inside a rounded stamp frame tilted
+// -9 degrees, white-on-transparent so SetVertexColor(Theme.Accent()) tints it
+// to match every skin. Drawn 256x128 with 4x4 supersampling so diagonals and
+// small caps stay crisp across UI scales 0.64, 1.0 and 1.5.
+function liteStamp(addonRoot) {
+	const { Font } = require('../preview/font');
+	const font = new Font(path.join(addonRoot || path.join(__dirname, '..', '..', 'addon', 'Polestar'), 'Media', 'Fonts', 'Inter-SemiBold.ttf'));
+	const W = 256, H = 128;
+	const text = 'LITE MODE';
+	const capH = 24.5, bold = 0.9, tracking = 0.12;
+	const scale = capH / 1490; // Inter cap height in 2048 UPM
+	const track = tracking * capH;
+	let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+	let cx = 0;
+	const rawEdges = [];
+	for (const ch of text) {
+		const gid = font.glyphId(ch.codePointAt(0));
+		const adv = font.advance(gid) * scale;
+		if (ch !== ' ') {
+			const e = flatten(font.contours(gid), scale, cx, 0);
+			for (const [x0, y0, x1, y1] of e) {
+				if (x0 < minX) minX = x0; if (x0 > maxX) maxX = x0;
+				if (x1 < minX) minX = x1; if (x1 > maxX) maxX = x1;
+				if (y0 < minY) minY = y0; if (y0 > maxY) maxY = y0;
+				if (y1 < minY) minY = y1; if (y1 > maxY) maxY = y1;
+			}
+			rawEdges.push(...e);
+		}
+		cx += adv + track;
+	}
+	const midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
+	const textW = maxX - minX, textH = maxY - minY;
+	const localEdges = rawEdges.map(([x0, y0, x1, y1]) => [x0 - midX, y0 - midY, x1 - midX, y1 - midY]);
+
+	const hw = textW / 2 + capH * 0.62;
+	const hh = textH / 2 + capH * 0.44;
+	const borderW = 4.4, radius = 9.5, fillA = 0.16;
+	const boxOuter = sdf.box(0, 0, hw, hh, radius);
+	const boxInner = sdf.box(0, 0, hw - borderW, hh - borderW, radius - borderW);
+
+	const ang = (-9 * Math.PI) / 180;
+	const cosA = Math.cos(ang), sinA = Math.sin(ang);
+	const ox = W / 2, oy = H / 2;
+	const txLim = textW / 2 + bold + 2, tyLim = textH / 2 + bold + 2;
+
+	const c = new Canvas(W, H);
+	const S = 4, invS2 = 1 / (S * S);
+	for (let py = 0; py < H; py++) {
+		for (let px = 0; px < W; px++) {
+			let acc = 0;
+			for (let sy = 0; sy < S; sy++) {
+				for (let sx = 0; sx < S; sx++) {
+					const qx = px + (sx + 0.5) / S - ox;
+					const qy = py + (sy + 0.5) / S - oy;
+					const lx = qx * cosA + qy * sinA;
+					const ly = -qx * sinA + qy * cosA;
+					const dOut = boxOuter(lx, ly);
+					if (dOut > 0.5) continue;
+					let a = 0;
+					if (dOut <= 0) a = boxInner(lx, ly) >= 0 ? 0.92 : fillA;
+					if (lx >= -txLim && lx <= txLim && ly >= -tyLim && ly <= tyLim) {
+						if (winding(localEdges, lx, ly) !== 0 || nearEdge(localEdges, lx, ly, bold)) a = 1;
+					}
+					acc += a;
+				}
+			}
+			const alpha = acc * invS2;
+			if (alpha > 0.001) {
+				const i = (py * W + px) * 4;
+				c.px[i] = 1;
+				c.px[i + 1] = 1;
+				c.px[i + 2] = 1;
+				c.px[i + 3] = alpha > 1 ? 1 : alpha;
+			}
+		}
+	}
+	return c;
+}
+
 // The catch-up's hourglass, in place of the arrow while the guide window goes
 // over the steps (Nav/Arrow.lua, Arrow.SetBusy): two white masks on a 64-unit
 // grid drawn at 128 px, the glass tinted in text and its sand in the accent.
@@ -929,6 +1009,7 @@ function generate(addonRoot) {
 	written.push(bandStars().write(path.join(dir, 'band-stars.tga')));
 	written.push(wordmark().write(path.join(dir, 'wordmark.tga')));
 	written.push(wordmarkSmall().write(path.join(dir, 'wordmark-small.tga')));
+	written.push(liteStamp(addonRoot).write(path.join(dir, 'lite-stamp.tga')));
 	return written;
 }
 

@@ -36,6 +36,7 @@ fn level_fit_on_a_rounds_routes() {
 		objects: read_json(&dir.join("objects.json")).unwrap(),
 		items: read_json(&dir.join("items.json")).unwrap(),
 		zones: read_json(&dir.join("zones.json")).unwrap(),
+		..Data::default()
 	};
 	let frames = MapFrames::from_json(&std::fs::read(dir.join("map-frames.json")).unwrap()).unwrap();
 	let checkout = std::env::var("LEVEL_FIT_CHECKOUT").map_or_else(|_| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.."), PathBuf::from);
