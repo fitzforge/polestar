@@ -22250,6 +22250,13 @@
 		],
 		"note": "Players can take Greater Friend of the Library (82208) only from level 35 on Forever; the data had 30."
 	},
+	"86752": {
+		"set": {
+			"minRep": { "faction": 576, "value": 0 }
+		},
+		"source": [{ "kind": "in-game-check", "ref": "#5737, comment 7602223191" }],
+		"note": "Ekkal offers Report to Rageroar once the character has reached Neutral with Timbermaw Hold."
+	},
 	"86757": {
 		"set": { "minLevel": 25, "level": 30 },
 		"source": [

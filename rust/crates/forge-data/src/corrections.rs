@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 33] = [
+const QUEST_FIELDS: [&str; 34] = [
 	"title",
 	"level",
 	"minLevel",
@@ -547,6 +547,7 @@ const QUEST_FIELDS: [&str; 33] = [
 	"skill",
 	// The profession rank it needs (the Codex's `l<line>,<rank>`: Lookup's pick-up guides check it, #2752).
 	"skillLevel",
+	"minRep",
 	"event",
 	"escort",
 	// Handed in on the spot from the giver's window, never in the log (the server's QuestType 0).
@@ -903,6 +904,15 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 				"rotation" => {
 					if !(v.as_str().is_some_and(|s| !s.trim().is_empty()) || v.is_nullish()) {
 						ck.err(&a, "rotation is the set's name (text) or null");
+					}
+				}
+				"minRep" => {
+					if !v.is_nullish() {
+						ck.keys(&a, &v, &["faction", "value"]);
+						let whole = |x: V| x.as_num().filter(|n| n.fract() == 0.0);
+						if !(whole(v.get("faction")).is_some_and(|n| n > 0.0) && whole(v.get("value")).is_some()) {
+							ck.err(&a, "minRep is { faction, value }: a positive faction ID and a whole reputation value");
+						}
 					}
 				}
 				"next" | "breadcrumbFor" => {
