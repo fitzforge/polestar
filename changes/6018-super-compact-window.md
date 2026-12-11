@@ -1,7 +1,8 @@
 ---
 section: players
 ---
-- Added a Super compact window (Settings > Guide > Window, or the window's
+- Added a Super compact window (Settings > Guide window > Compact, the
+  Essentials Mode cards, or the window's
   menu): only the goal in front of you in one slim bar, the next one taking
   its place once it is done. While you're here, and the journey of a trip
   while Show the journey is on, stand by it as plain text: under it, or over
@@ -26,6 +27,8 @@ section: players
   waits on still shows, and resting the pointer on a line says what it is.
   Growing upward puts them all over the goal, mirrored. Another tab's step
   shows as plain text there. The order works under the Atlas layout too.
+- On the Guide window's Compact tab, Compact and Super compact are each
+  their section's on/off switch, the rows under it greyed while it is off.
 - A press that moves the mouse a pixel or two is a click, not a drag: it
   no longer moves a window or puts the heads-up card on its own spot.
 - The guide window's menu lists each group's entries in A to Z order, and
