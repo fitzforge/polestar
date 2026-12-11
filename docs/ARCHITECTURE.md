@@ -1372,7 +1372,10 @@ them raises the version and says so on that page and in the changelog.
 UI, Nav and Engine read the client's quests, map, units and items through
 `Polestar.Compat`, with these exceptions that call the client themselves:
 Nav's Blizzard user waypoint (`C_Map`, `C_SuperTrack`, and Waypoint UI's
-`WaypointUIAPI.Navigation` when that addon is loaded; `Nav/Bridges.lua`),
+`WaypointUIAPI.Navigation` when that addon is loaded; `Nav/Bridges.lua`) and
+the game's marker in the world for it (`SuperTrackedFrame`'s
+`SetTargetAlphaForState`, raised for the "invalid" state Forever gives the
+marker while `nav.gameMarker` is on, so it draws; `Nav/Bridges.lua`),
 the minimap's radius, shape, rotation and indoors state (`Nav/Pins.lua`;
 `Maps/RouteLines.lua` reads them through `Pins.MinimapView()`), the gamepad's
 map cursor and A (`SoftCursor`, `IsKeyDown`; `Nav/Pins.lua`), the map frames
@@ -4242,6 +4245,9 @@ Polestar.Theme.Band(parent, layer, sub) -> sky texture  -- the night-sky band (s
 Polestar.Theme.GroundAlpha() -> a          -- ui.bgOpacity, every Polestar window's ground
 Polestar.Theme.Font(fontString, role)     -- role: "hero","display","title","heading","body","label","note","small","number","caption","goal","name","mono"
 Polestar.Theme.FontSpec(role) -> path, size, flags
+Polestar.Theme.FontLanguage() -> locale   -- the language whose game font Polestar's text uses: the shown one
+   -- (Names.Language) when the client's font can't draw it (Theme.LANGUAGE_FONTS: ruRU, koKR, zhCN, zhTW on a client
+   -- of another language), else the client's
 Polestar.Theme.SetOutline(fontString, on)   -- true: OUTLINE, "thick": THICKOUTLINE, nil: follow ui.fontOutline
 Polestar.Theme.SetFontScale(fontString, k)  -- one string's own size against its role's (nil/1: the role's)
 Polestar.Theme.FontChoices() -> { { value, label, font = path }, ... }   -- the faces ui.font offers
@@ -4511,11 +4517,14 @@ scheme.
 - Ground opacity: `ui.bgOpacity` for every window skin.
 - Font: EllesmereUI's when `ui.matchFont` (default off) and installed, else
   `ui.font` (`skin` by default: the skin's | `opensans` | `game` | `inter` |
-  `fira`; CJK clients use the game font for bundled faces). A string holding Hangul, kana or Chinese
-  characters on a client whose locale does not draw that script (a player's
-  name in Chinese on an English client) takes the client's font for it
-  (`Theme.ScriptFont`: Fonts\2002.TTF, Fonts\ARKai_T.ttf), checked again
-  whenever the text changes.
+  `fira`; CJK clients, and Korean or Chinese shown on another client, use
+  that language's game font for bundled faces; Russian shown on another
+  client follows a Russian client's rules: `Theme.FontLanguage`). A string
+  holding Hangul, kana or Chinese characters in a game font that does not
+  draw that script (a player's name in Chinese on an English client) takes
+  the game's font for it (`Theme.ScriptFont`: Fonts\2002.TTF,
+  Fonts\ARKai_T.ttf, or the shown language's), checked again whenever the
+  text changes.
 - Text size: `ui.textSize` (0.8–1.4, default 1; Theme > Type) scales
   every role's size in `Theme.FontSpec` (`Theme.TextScale()`, rounded to half
   a point), apart from `ui.scale`; `ui.headingSize` (hero, display, title,

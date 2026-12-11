@@ -308,6 +308,75 @@ fn turkish_shown_on_an_english_client_draws_the_skins_game_face_in_fira_and_keep
 	assert_eq!(out["inter"], INTER, "Turkish with Inter picked");
 }
 
+// Russian, Korean or Chinese chosen with the Language setting on a client of another language: the client's own
+// game font has no letters for them (an English client's FRIZQT__ has no Cyrillic, Hangul or Chinese), and a font
+// set by its file keeps none of the game's fallback, so the text came out as boxes. Polestar's text then takes the
+// game's font for the shown language, as that language's client does: Russian keeps Fira Sans where the skin picks
+// the face and the game's Cyrillic font where the player picked the game's; Korean and Chinese take the game's
+// Korean, Simplified or Traditional Chinese font, also for a string with a name in that script.
+#[test]
+fn russian_korean_or_chinese_shown_on_another_client_draws_in_the_game_font_for_that_language() {
+	const FIRA: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\FiraSans-SemiBold.ttf";
+	const INTER: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\Inter-SemiBold.ttf";
+	let shown = |client: &str, language: &str| {
+		run_with(
+			&format!(
+				r#"
+		Polestar.Names.SetLanguage("{language}")
+		local out = {{ language = T.FontLanguage() }}
+		out.default = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "blizzard")
+		out.blizzard = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "polestar")
+		Polestar.Set("ui.font", "game")
+		out.game = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "inter")
+		out.inter = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "skin")
+		local fs = W.Text(UIParent, "title", "x")
+		fs:SetText("김민준"); out.hangul = (fs:GetFont())
+		fs:SetText("張偉"); out.han = (fs:GetFont())
+		fs:SetText("Привет"); out.cyrillic = (fs:GetFont())
+		emit(out)"#
+			),
+			&format!("function GetLocale() return \"{client}\" end"),
+		)
+	};
+
+	let ru = shown("enUS", "ruRU");
+	assert_eq!(ru["language"], "ruRU");
+	assert_eq!(ru["default"], FIRA, "Russian on an English client, the skin's font: Fira Sans");
+	assert_eq!(ru["blizzard"], FIRA, "Russian on a game skin: Fira Sans");
+	assert_eq!(ru["game"], "Fonts\\FRIZQT___CYR.TTF", "Russian with the game's font picked: the game's Cyrillic font");
+	assert_eq!(ru["inter"], INTER, "Russian with Inter picked");
+	assert_eq!(ru["cyrillic"], FIRA, "a Russian string");
+	assert_eq!(ru["hangul"], "Fonts\\2002.TTF", "a Korean name in it");
+
+	for (client, language, font) in [
+		("enUS", "koKR", "Fonts\\2002.TTF"),
+		("deDE", "zhCN", "Fonts\\ARKai_T.ttf"),
+		("enUS", "zhTW", "Fonts\\blei00d.TTF"),
+		("ruRU", "koKR", "Fonts\\2002.TTF"),
+		("zhCN", "zhTW", "Fonts\\blei00d.TTF"),
+	] {
+		let out = shown(client, language);
+		let at = format!("{language} on a {client} client");
+		assert_eq!(out["language"], language, "{at}");
+		for key in ["default", "blizzard", "game", "inter"] {
+			assert_eq!(out[key], font, "{at}: {key}");
+		}
+		let script = if language == "koKR" { "hangul" } else { "han" };
+		assert_eq!(out[script], font, "{at}: a string in its script");
+		assert_eq!(out["cyrillic"], font, "{at}: a Cyrillic string, which its font draws too");
+	}
+
+	let own = shown("koKR", "koKR");
+	assert_eq!(own["language"], "koKR");
+	assert_eq!(own["hangul"], own["default"], "Korean on a Korean client: the client's own font, as before");
+	let english = shown("enUS", "enUS");
+	assert_eq!(english["default"], "Fonts\\FRIZQT__.TTF", "English on an English client: the game font, as before");
+}
+
 #[test]
 fn font_application_keeps_size_and_outline_on_failure_and_skips_unchanged_fonts() {
 	let out = run(r#"
