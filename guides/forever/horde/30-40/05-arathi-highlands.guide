@@ -11,8 +11,11 @@ next forever/horde/30-40/06-badlands
 # into this file.
 # Added here: Ward Restocking (92519), Foul Magics (671, accepted at Hammerfall and worked at
 # Northfold Manor right beside the Circle of West Binding on the counter-clockwise Arathi sweep),
-# Anyone Can Cook (79624, Illegible Recipe from Boulderfist ogres handed to Skonk on the way to
-# Go'shek Farm), and from the 29-31 Hillsbrad guide (level tidy 2026-11-15):
+# Anyone Can Cook -> A Quick Grocery Run -> Taste Testing (79624 -> 79677 -> 79678: Illegible
+# Recipe from the Boulderfist ogres handed to Skonk right after Witherbark Village, Hybrid Haunch
+# from the Wild Gryphon just north of Circle of West Binding, Smuggler's Spice Blend from the
+# vein in The Drowned Reef, and turned in to Skonk on the way out of Faldir's Cove), and from the
+# 29-31 Hillsbrad guide (level tidy 2026-11-15):
 # Infiltration (533, 535), Prison Break In (544), Stone Tokens (556), Key to the City (93680), and
 # Hammerfall's chain (655, 672, 674, 675, 676, 677, Silky Sutures 97539).
 # Left out: Lord Aliden Perenolde (507, 508) and WANTED: Baron Vardus (566): Perenolde (41) and
@@ -182,9 +185,11 @@ step Thoradin's Wall
 
 step Boulderfist camp
   zone Arathi Highlands
-  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there.
+  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an Illegible Recipe for Skonk later in this guide.
   kill 2562 quest 676.1
   kill 2564 quest 676.2               -- Below ground
+  collect 213422 x1
+  accept 79624 item 213422
 
 step The Shards of Myzrael
   zone Arathi Highlands
@@ -245,6 +250,13 @@ step Witherbark Village
   kill 2554 quest 677.1
   kill 2555 quest 677.3
 
+step Skonk
+  when onquest 79624
+  zone Arathi Highlands
+  tip Just south-west of Witherbark Village, Skonk stands on the hill overlooking the southern highlands: hand him the Illegible Recipe and take his shopping list for the loop ahead.
+  turnin 79624                        -- Skonk
+  accept 79677                        -- Skonk: Hybrid Haunch north of West Binding and Smuggler's Spice Blend at Faldir's Cove
+
 step Highland raptors and Plains Creepers
   when onquest 672,97539
   zone Arathi Highlands
@@ -279,6 +291,11 @@ step Circle of West Binding
   tip The western circle is near Thoradin's Wall, north-west of the outer one.
   collect 4483 quest 651              -- Burning Key
 
+step Wild Gryphon
+  zone Arathi Highlands
+  tip Just north of the western circle on the ridge above Thoradin's Wall, kill a Wild Gryphon (40) for Skonk's Hybrid Haunch.
+  collect 213526 quest 79677.1 @23.9,14.8 map 1417 -- Hybrid Haunch, from Wild Gryphon
+
 step Northfold Manor
   zone Arathi Highlands
   tip Just east of the western circle, Syndicate Highwaymen and Mercenaries (30-33) hold Northfold Manor: loot ten Bloodstone Amulets for Tor'gan before heading south to the inner circle.
@@ -292,22 +309,14 @@ step The Stone of Inner Binding
 
 step Boulderfist Hall
   zone Arathi Highlands
-  tip South-east to Boulderfist Hall: the Brutes camp outside and the Magus stand among them. Pull them one at a time. Any Boulderfist ogre can drop the Illegible Recipe for Skonk, just east of the hall.
+  tip South-east to Boulderfist Hall: the Brutes camp outside and the Magus stand among them. Pull them one at a time.
   kill 2566 quest 678.1
   kill 2567 quest 678.2
-  collect 213422 x1
-  accept 79624 item 213422
 
 step Fleshstalker raptors
   zone Arathi Highlands
   tip Highland Fleshstalkers (36-37) hunt the southern highlands, a pack north of Boulderfist Hall and another on the plain to its west. Pull them one at a time.
   collect 4513 quest 701
-
-step Skonk
-  when onquest 79624
-  zone Arathi Highlands
-  tip East of Boulderfist Hall, Skonk stands on the hill on your way north-east to Go'shek Farm.
-  turnin 79624                        -- Skonk
 
 step Go'shek Farm
   zone Arathi Highlands
@@ -374,7 +383,7 @@ step Doctor Draxlegauge
 
 step The Drowned Reef: kill these as you meet them
   zone Arathi Highlands
-  tip Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.
+  tip Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks, and Skonk's Smuggler's Spice Blend sits on the reef edge at 21.3,84.0.
   tip Careful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy.
   kill 2595 quest 664.1 @18.9,85.0 map 1417 -- Underwater, clear of Prince Nazjak
   collect 4492 quest 666              -- Underwater
@@ -383,6 +392,7 @@ step The Drowned Reef: kill these as you meet them
   collect 4487 quest 662.1            -- Underwater
   collect 4490 quest 662.4            -- Underwater
   collect 4488 quest 662.3            -- Underwater
+  collect 213527 quest 79677.2 @21.28,83.98 map 1417 -- Smuggler's Spice Blend
 
 step Faldir's Cove
   zone Arathi Highlands
@@ -392,6 +402,13 @@ step Faldir's Cove
   accept 668
   turnin 668                          -- Shakes O'Breen
   accept 669                          -- for Fleet Master Seahorn in Booty Bay, around level 41
+
+step Skonk: Taste Testing
+  zone Arathi Highlands
+  tip Head north-east out of Faldir's Cove to Skonk's hill to hand in his ingredients and taste his stew before heading south-west to the Thandol Span.
+  turnin 79677                        -- Skonk
+  accept 79678                        -- Skonk
+  turnin 79678                        -- Skonk
   note The next guide crosses the Thandol Span into the Wetlands and heads for the Badlands.
 
 step Back to Hammerfall: Sigil of Strom
