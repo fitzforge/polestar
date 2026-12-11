@@ -25,7 +25,7 @@ one into the other. The addons:
 
 | Addon | What it holds | Built by (`node tools/polestar.js …`) | In git | Ships |
 |---|---|---|---|---|
-| `Polestar` (`addon/Polestar/`) | The addon: engine, navigation, quests, gear, maps, quality of life, Lookup, Dungeons, Rares and every window; also, each its own addon before 0.4.3 (#3507): the Skin API's checks for a skin or colour scheme from another addon (`Theme/SkinCheck.lua`: its fields, colours, legibility, variants, preset, `docs/skins/reference.md`), the game looks (WoW Forever, Blizzard, Classic: their kits, art tables and painters, `Theme/Looks/GameSkins.lua`, `GameArt.lua`; their own waypoint arrow and map pin medallion in the client's art, `Parts.lua`) and Hearth's painters (`Hearth.lua`), the guide window's tab styles past the strip above the step bar (`UI/TabStyles/`: the title switcher, the top edge's and the left and right sides' icon tabs, the switcher's menu rows, `W.MenuRows`) and Polestar's experimental pack (`Experimental/`, below) | hand-written, plus a few generated data files | yes | yes |
+| `Polestar` (`addon/Polestar/`) | The addon: engine, navigation, quests, gear, maps, quality of life, Lookup, Dungeons, Rares, Group Finder (`GroupFinder/`, folded in from its old `Polestar_GroupFinder` folder) and every window; also, each its own addon before 0.4.3 (#3507): the Skin API's checks for a skin or colour scheme from another addon (`Theme/SkinCheck.lua`: its fields, colours, legibility, variants, preset, `docs/skins/reference.md`), the game looks (WoW Forever, Blizzard, Classic: their kits, art tables and painters, `Theme/Looks/GameSkins.lua`, `GameArt.lua`; their own waypoint arrow and map pin medallion in the client's art, `Parts.lua`) and Hearth's painters (`Hearth.lua`), the guide window's tab styles past the strip above the step bar (`UI/TabStyles/`: the title switcher, the top edge's and the left and right sides' icon tabs, the switcher's menu rows, `W.MenuRows`) and Polestar's experimental pack (`Experimental/`, below) | hand-written, plus a few generated data files | yes | yes |
 | `Polestar_Guides` (`addon/Polestar_Guides/`, with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`) | Polestar's own pack (pack id `guides`): the factionless guides, and each faction's in a part loaded on demand, the player's faction's with the pack (PACK_FORMAT, "Format 8"); each faction part also carries its races' guides and baked legs (`Guides_<Race>.lua`, `Legs_<Race>.lua`, each returning at once unless `Polestar.IsPlayerRace` names the player's race; their own `Polestar_Guides_<Race>` parts before 0.4.3) | `compile`, from `guides/` | yes (generated) | yes |
 | Polestar Experimental (`addon/Polestar/Experimental/`, inside `Polestar` since 0.4.3) | Polestar's experimental pack (pack id `polestar-experimental`): guides for Forever's new zones in testing (alpha), none at the moment (Mount Hyjal joined both routes in 0.4.3); `Polestar.toc` lists its `Pack.lua`, `MapFrames.lua` and `Guides.lua`, whose guides `Polestar.DeferGuides` holds until the pack is shown (out of combat) unless the player switches it off (`behavior.experimentalGuides`, Options > Guide > Show experimental guides, on by default; before 0.4.0 it was off until switched on under Community guides), listed with our guides with an Experimental chip, never suggested, picked or put in a route; the experimental index of the guides our route choices offer is in Polestar_Guides (PACK_FORMAT, "Polestar's own extra packs") | `forge guide compile experimental` and `forge release pack`, from `experimental/` | yes (generated) | yes |
 | community addons | Addons by other authors (`X-Polestar-Pack` in their TOC; `docs/PACKS.md`, `docs/PACK_FORMAT.md`) | the same compiler, from their own repositories | in their own repositories | by their authors |
@@ -39,6 +39,7 @@ one into the other. The addons:
 | `Polestar_Options` (`addon/Polestar_Options/`) | The settings window, its Look pages and previews, the Profiles page and profile strings, Move frames; loaded on demand the first time the settings open (`UI/OptionsLoader.lua` is its door in the core) | hand-written | yes | yes |
 | `Polestar_FreeMode` (`addon/Polestar_FreeMode/`) | The quest-log modes: Free mode (`Free.lua`, #3701) and the finished-quest guide's planner (`Route.lua`, `Handins.lua`, #2486). Opening or restoring either guide loads it; the core keeps their doors (`Lookup/Free.lua`, `Lookup/Handins.lua`) and the guide menu's count of ready quests. | hand-written | yes | yes |
 | `Polestar_GroundTrail` (`addon/Polestar_GroundTrail/`) | The ground trail (#705): its camera math (`Math.lua`), heights and line of sight from the walking maps (`Terrain.lua`), the painter (`Render.lua`) and its introduction (`Intro.lua`). Loaded when the trail is on at login or is turned on, or its introduction is asked for, never in combat; the core keeps its door (`Nav/WorldTrail.lua`: the settings, the looks, `/polestar trail`), so with the trail off none of it is in memory and it has no frame or event. | hand-written | yes | yes |
+| `Polestar_Language` (`addon/Polestar_Language/`) | The Language setting's early copy, `PolestarLanguageEarly`: loads before Polestar, so Polestar's files load in the chosen language (Localisation, "The Language setting"). | hand-written | yes | yes |
 | `Polestar_Skins` (`addon/Polestar_Skins/`) | The ten skins that ship (`Skins/<Name>/`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen, Atlas, on the Skin API, named in its TOC's `## X-Polestar-Skin`) and the guide window's layout Atlas on Skin API 2 (`Layouts/Atlas/`, `## X-Polestar-Layout`: the step on a timeline with cards above the window, a beta), each its own addon before 0.4.3; loaded on demand when one of them is wanted (`Theme.LoadSkinAddon`: the saved skin or layout at login, a pick, the settings listing the skins); `Polestar_Skin_Example` never ships (docs/SKINS-API.md) | hand-written | yes | yes |
 | `Polestar_Arcade` (`addon/Polestar_Arcade/`) | The games offered on flights by `Maps/Arcade.lua` (one picker, `arcade.game`), loaded on demand the first time Play is pressed. Freedoom Arcade by petllama, a program of its own (GPL-2.0-or-later, its `LICENSE` and `CREDITS.md`): his DOOM engine port and three Freedoom levels; Polestar talks to it only through `LoadAddOn` and `FreedoomArcadeAPI`. Sky Jewels by RikyZ90 (`games/skyjewels/`, GPL-3.0-only, its `CREDITS.md`), a match-three game with 60 levels, progress in `PolestarCharDB.skyJewels`; Tetris by beemerwt (`games/tetris/`, GPL-3.0-only, its `LICENSE`), its run and best score in `Polestar_TetrisDB`. Each hands `Arcade.Register` its `Open`, `Close` and `IsOpen`. The folder is never loaded when the standalone `FreedoomArcade` addon is installed and enabled (one engine, the same globals): then Freedoom Arcade is the only game offered | `git subtree` of github.com/petllama/FreedoomArcade with our commits on top; assets by its `tools/build_assets.py` and `tools/subset.py`; Sky Jewels' levels by `tools/sky-jewels.lua`, its textures by `tools/media/sky-jewels.js` | yes | yes |
 | `Polestar_Recorder` (`addon/Polestar_Recorder/`) | The optional standalone recorder of play sessions, for authoring | hand-written | yes | yes, as its own zip |
@@ -58,7 +59,7 @@ table; [tools/README.md](../tools/README.md) lists the commands, every
 generated file and the rebuild order; [tests/README.md](../tests/README.md)
 describes the test layers and the fake client.
 
-`addon/Polestar/Polestar.toc` loads thirteen XML manifests in this order. Each
+`addon/Polestar/Polestar.toc` loads fourteen XML manifests in this order. Each
 module's manifest lists that module's files.
 The module sections below follow this order.
 
@@ -165,8 +166,7 @@ Messages:
 | `PLAYER_UNSKIPPED_QUEST` | questID | Engine, after `SkipQuest(questID, false)` (a quest's line, the banner's Undo, the step list's Unskip it): the open step list redraws |
 | `WAYPOINT_CHANGED` | waypoint or nil | Engine (and Nav when an override is set/cleared) |
 | `GUIDE_COMPLETED` | guideId | Engine |
-| `GUIDE_END` | guideId, `{ guideId, undone, live, next, choose }` | Engine, after the evaluation, with `behavior.guideEnd = "ask"` (default): the player reached the end of a leveling guide (its last step for the character done, and no step before it still holding required work: skipped, optional and carried work does not), once per guide per character (`CharState().guideEnds`); `undone` the open steps left, `live` the live step (nil when all are done), `next` the guide the hand-off goes to (nil with none or a choice to make), `choose` a route choice the player makes. The guide-end window asks (UI/GuideEnd.lua); see "End of a leveling guide" |
-| `GUIDE_STEPS_LEFT` | guideId, `{ guideId, left, live, next, choose }` | Engine, after the evaluation, with `behavior.guideEnd = "ask"`: a leveling guide's last step done while `left` other steps still hold required work (#3517), once, when that step was seen open this session; `live` the live step, `next` and `choose` as `GUIDE_END`'s. No end and nothing recorded: the guide-end window says how many steps are left with "Back to step N" (UI/GuideEnd.lua), and `GUIDE_END` comes once they are done or skipped |
+| `GUIDE_END` | guideId, `{ guideId, next, choose }` | Engine, after the evaluation, with `behavior.guideEnd = "ask"` (default): the player reached the end of a leveling guide (its last step for the character done, steps still open before it or not: they stay in the step list), once per guide per character (`CharState().guideEnds`); `next` the guide the hand-off goes to (nil with none or a choice to make), `choose` a route choice the player makes. The guide-end window asks (UI/GuideEnd.lua) when the guide is the one in the tab the player is in, else once they switch to it; see "End of a leveling guide" |
 | `GUIDE_CONTINUED` | fromId, toId, carried | Engine, after the evaluation, with `behavior.guideEnd = "continue"`: a finished leveling guide handed off by itself (the guide window's banner says so, chat while it is hidden; `carried`: Engine.CarriedQuests(fromId), said in chat) |
 | `GUIDE_PLACED` | guideId, stepIndex or nil, `{ guideId, ... }` | Engine, active tab, once placement of a guide just opened ends (see "Placement"; not for a guide a login or /reload brings back): where the guide resumes, and the guides passed whole on the way; the guide window goes over the steps before it, titles and count rolling (`GF.PlayCatchUp`, after `PLAYER_ENTERING_WORLD`) |
 | `CATCH_UP` | true \| false | Guide window, while its catch-up goes over the steps (`GF.PlayCatchUp`): the arrow shows an hourglass turning over in its dial's place (`Arrow.SetBusy`; Media/UI `hourglass`, `hourglass-sand`, tools/media/ui.js) |
@@ -227,7 +227,7 @@ bug report
 keeps yards for whoever reads it.
 
 `PolestarDB = { schema = 1, settings = { [section] = { ... } }, packs = { [packId] = { off = true } }, imports = { [guideId] = { format, license, guide, frames } }, gearAdjust = { [CLASS] = { [spec] = { [stat] = { x } | { v } } } }, welcomeSeen = 1, gamepad = { chords = { [action] = "PADRSHOULDER+PADDUP" } } }`
-`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
+`PolestarCharDB = { schema = 1, guide = id|nil, tabs = { guideId, ... }, activeTab = n, absentAt = { [guideId] = place }, closedTabs = { { id, at }, ... }, manual = { [guideId] = { ["s:g"] = true|"tick" } }, skipped = { [guideId] = { [stepIndex] = true, ["s:g"] = true } }, pins = { [guideId] = { step, done } }, offers = { [questID] = true }, skippedQuests = { [questID] = true }, shapes = { [guideId] = shape }, stepKeys = { [guideId] = { hash, ... } }, guideDone = { [guideId] = true }, guideMarked = { [guideId] = true }, questXPOff = { [questID] = true }, guidePassed = { [guideId] = true }, flags = { fp = { [name] = true }, ... }, dungeons = { [mapId] = true }, welcomeSeen = 0|1 }`
 
 `packs[<id>].off` hides a pack's guides account-wide (the Community guides page's
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
@@ -308,7 +308,9 @@ place (`Own.passAdded`: the first step that holds for content the old guide
 had, by the step's own rule, `Own.holds`: a vendor check-off beside other
 work never holds it, nor does work of a quest not taken whose every accept
 the update added, `Own.addedWork`, #3464: a kept kill step whose quest the
-update moved before it), as `gone` steps and goals that no longer apply; nothing shows as
+update moved before it; nor such work the update moved back, #5637: left as
+the place, the update's later accept of the quest's next part stayed and
+`Own.replan` planned its chain back in behind the player), as `gone` steps and goals that no longer apply; nothing shows as
 skipped, and what of it the player has done is not passed: it shows done (a
 step passes whole while work of it is open). An accept passed takes its
 quest's later goals with it (orphaned). A quest the player carries whose remaining work is among them (its
@@ -435,10 +437,10 @@ back and on a control whose category is not its page's.
 | Skin & colours (`skin`) | Theme: Colour, Names and Frames (the skin, its variant `ui.skinVariants.*`, the accent, backgrounds, names' colours, frames and motion); the game menu's button (`ui.gameMenuButton`); EllesmereUI's accent |
 | Fonts & text size (`fonts`) | Theme: Text (fonts, sizes, outline, shadow, text colours); EllesmereUI's font (`ui.matchFont`) |
 | Guide window (`window`) | The Guide window page (what it shows, when it hides, show and hide, lock and growth); Guide > While you play > Pause; Guide > Automation > Profession guides; Setup > Profiles > Install & updates; Buttons > Launcher & minimap; Gamepad; the guide menu's scale and faction |
-| Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom |
-| Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert; Shortest Path Forever |
-| Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing; Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
-| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers) |
+| Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom; the arrival sound (`nav.arrivalSound`) |
+| Route lines & travel (`routes`) | The Route lines page; the Ground trail page; Guide > Arrow & routes > Routes, Along the route, Getting around; Quality of Life > Travel; Trackers > Travel (flight timer, journey); Alerts & toasts > Transport alert, its sound too (`nav.alertSound`); Shortest Path Forever |
+| Quests & automation (`quests`) | Guide > Automation (but the two below); Guide > While you play > Dynamic Questing, its sound too (`behavior.whileHereSound`); Questing > Quests and Group (the quests-new-in-Forever mark too); Quality of Life > Quests, Social, Game; guide suggestions; the other integrations |
+| Buttons, alerts & trackers (`hud`) | Buttons > Action buttons; Questing > Buttons; Alerts & toasts (Rare alert, Heads-up card, Class quest card); Trackers > Instances & XP, Party panel; Discovery > Rares; Quality of Life > Leveling (less Trainers); Setup > Sounds (but the three sounds above) |
 | Gear & rewards (`gear`) | Questing > Rewards & gear (and Talents); Quality of Life > Vendors (merchants, restock, bags) and Leveling > Trainers; `talents.*` |
 | Dungeons & lookup (`dungeons`) | Discovery > Lookup and Dungeons; Dungeons in my route (`behavior.dungeons`) and Group quests (`behavior.groupQuests`); `dungeons.*` |
 | Window positions (`positions`) | Every registered position (the guide window, the arrow, the floating button, the alerts, the trackers, the party panel); Move frames' snap and grid (`movers.*`); the minimap button's angle; the settings window's size |
@@ -705,7 +707,7 @@ Polestar.SetHideKeepsArrow(on)
 Polestar.ArrowHidden() -> bool     -- hidden and not keeping the arrow: the arrow, its travel button and arrival chime go
 Polestar.GuideShown() -> bool      -- the guide window's state shown, Polestar not hidden and not paused
 Polestar.GuideWindowOn() -> bool   -- the window's own state (ui.shown, the instance wait), hidden or not
-Polestar.PlaySound(kit, channel, arrow) / Polestar.PlaySoundFile(file, channel, arrow)
+Polestar.PlaySound(kit, channel, kind) / Polestar.PlaySoundFile(file, channel, kind)   -- kind: nil, "arrow" or "game"
 ```
 
 One switch per character hides everything Polestar shows and brings it back
@@ -783,7 +785,7 @@ How each surface hides:
   none of Polestar's buttons while it is hidden (`mayForce`), and its key
   catcher hangs off the layer.
 - Sounds go through `Polestar.PlaySound` / `PlaySoundFile`: silent while
-  hidden; one passed `arrow` (the arrival chime) is silent only while
+  hidden; one passed `"arrow"` (the arrival chime) is silent only while
   `ArrowHidden()`. Toasts and banners showing as Polestar hides are taken
   down (the rare and while-here toasts, the transport banner and notices,
   open menus), and none shows while hidden (a rare spotted, a while-here
@@ -815,6 +817,40 @@ call: a new one fails the test until it is listed, so a new surface is
 decided on. New frames on the screen take `Polestar.UIParent` as their
 parent, new sounds go through `Polestar.PlaySound`, new toasts check
 `Polestar.Hidden()`, and new map drawings hang off `view.frame`.
+
+### Sounds
+
+Every sound Polestar plays goes through `Polestar.PlaySound` /
+`PlaySoundFile` (Core/Init.lua) and has its own switch, all of them on
+Setup > Sounds (`Polestar_Options/UI/Sounds.lua`, their home; the
+pages of the features they sound for show references) after one for them
+all, the section's first row, "Polestar sounds" (`ui.sounds`, on by
+default): off, the wrappers play nothing, whatever the sound's own switch
+says, and every sound's switch is greyed, here and in its references ("Turn
+on Polestar sounds first.").
+
+| Sound | When | Its switch |
+|---|---|---|
+| The arrival chime (`MAP_PING`, `"arrow"`) | the arrow reaches a waypoint (Nav/Nav.lua) | `nav.arrivalSound` |
+| `while-here.ogg` | a new While you're here line (UI/WhileHere.lua) | `behavior.whileHereSound` |
+| The rare alert's sound (`rares.soundKit`) | a rare or treasure alert (Rares/Rares.lua) | `rares.sound` |
+| The ship's bell, zeppelin's horn, tram | the transport alert (Nav/Alerts.lua) | `nav.alertSound` |
+| `IG_QUEST_LIST_COMPLETE` | a class quest chain's card the first time (UI/ClassCard.lua); a heads-up card as it comes in, but a quiet one (UI/ClassToast.lua) | `ui.classCardSound` |
+| `IG_QUEST_LIST_COMPLETE` | a guide's end (UI/GuideEnd.lua) | `ui.guideEndSound` |
+| `RAID_WARNING` | a timed quest at 5 minutes, 1 minute, failed (Quests/Timed.lua) | `qol.questTimerSound` |
+| `RAID_WARNING` | breath at 10 and 4 seconds (QoL/Breath.lua) | `qol.breathWarningSound` |
+| `IG_QUEST_LOG_OPEN` / `_CLOSE` | Free mode on and off (Polestar_FreeMode/Free.lua) | `free.sound` |
+| `IG_MAINMENU_OPTION` | Polestar's button in the game menu clicked (UI/GameMenu.lua) | `ui.gameMenuSound` |
+
+The settings window's previews (a rare sound's speaker in its list, an
+alert's Play, which plays only while that sound's switch is on) go through
+the wrappers too. The Arcade's games keep the
+Sound switch in each game: Sky Jewels plays through the wrappers as
+`"game"` (silent while Polestar is hidden, whatever `ui.sounds` says), and
+Freedoom Arcade's engine plays its own (`Polestar_Arcade/src/sound.lua`, its
+aggro pause's raid warning in `main.lua`). `settings-effects.rs` plays each
+sound's moment with Polestar sounds on and off, and `hide-all.rs` fails on a
+sound played around the wrappers in any of our addons.
 
 ### Out of sight
 
@@ -1064,9 +1100,17 @@ another language than the client's empties `L`, `Names.SetLanguage` and
 `GuideTexts.SetLanguage` drop what the client's folder brought, and the
 chosen folder loads (none for English), its `Interface.lua` checking
 `Polestar.Names.Language()` rather than `GetLocale()`. A change takes effect
-at the next /reload, which the setting says, and what is read while the files
-load (key binding names, the options' labels) is read before the setting is,
-so it stays in the client's language. With another language shown, Names gives the pack's names only:
+at the next /reload, which the setting says. What is read while the files
+load (the sidebar, the tabs, Travel's leg labels, key binding names, the
+options' labels) comes before the game hands `PolestarLanguage` over, so the
+choice is kept a second time in `PolestarLanguageEarly`, the saved variable
+of `Polestar_Language`, a folder that loads before Polestar (Polestar's TOC
+lists it in OptionalDeps): `Core/Names.lua` starts in that language, and
+`Core/Locale.lua` writes it in `Language.Set` and at every ADDON_LOADED (nil
+while following the game), and goes back to the client's language when the
+setting no longer wants the copy's. That matters most for Turkish, which no
+client ships; without the folder those texts stay in the client's language
+and the rest changes at ADDON_LOADED as before. With another language shown, Names gives the pack's names only:
 the client's own (quest titles, learned NPC names, spells, areas) are in its
 language. `Polestar.Language.Set(name)` (one of `Language.CHOICES`: `game`,
 `enUS`, the shipped locales) and `/polestar language <name>` change it until
@@ -1328,7 +1372,10 @@ them raises the version and says so on that page and in the changelog.
 UI, Nav and Engine read the client's quests, map, units and items through
 `Polestar.Compat`, with these exceptions that call the client themselves:
 Nav's Blizzard user waypoint (`C_Map`, `C_SuperTrack`, and Waypoint UI's
-`WaypointUIAPI.Navigation` when that addon is loaded; `Nav/Bridges.lua`),
+`WaypointUIAPI.Navigation` when that addon is loaded; `Nav/Bridges.lua`) and
+the game's marker in the world for it (`SuperTrackedFrame`'s
+`SetTargetAlphaForState`, raised for the "invalid" state Forever gives the
+marker while `nav.gameMarker` is on, so it draws; `Nav/Bridges.lua`),
 the minimap's radius, shape, rotation and indoors state (`Nav/Pins.lua`;
 `Maps/RouteLines.lua` reads them through `Pins.MinimapView()`), the gamepad's
 map cursor and A (`SoftCursor`, `IsKeyDown`; `Nav/Pins.lua`), the map frames
@@ -2680,7 +2727,7 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   `WHILE_HERE_CHANGED` (a line came, its count changed, it went) and
   `WHILE_HERE_MOVED(yards, i)`. The window draws them between the step's goals and
   "Then:" (`GF.FillHere`, in every mode and style), the toast says it with the window hidden
-  (UI/WhileHere.lua), and a line that appears (a new `appeared`, a line
+  (UI/WhileHere.lua; off with `behavior.whileHereToast`), and a line that appears (a new `appeared`, a line
   coming back too, whichever row it takes) plays a soft chime, "star twinkle"
   (`behavior.whileHereSound`, `Media/Sounds/while-here.ogg`, our own
   synthesized file, `tools/sounds/while-here-chime.py`, on the SFX channel, at least 5 s apart so several at once chime once; a line already up never chimes again). Nav/Layers
@@ -3121,8 +3168,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
 - **Missable quests** (`Core/Closes.lua`, setting `behavior.warnClosing`,
   default off). `Closes.For(q, title)` lists what taking `q` closes for good
   for this character: the guide accepts whose `closedBy` names `q`, across
-  every shown guide (indexed once, rebuilt on `GUIDES_REGISTERED` and
-  `PACKS_CHANGED`), and, with the quest database loaded, the quests whose
+  every shown guide (an index built as `Unlocks`' is: a few guides per frame
+  (4 ms), never in combat and never in `Closes.For`, started a few seconds
+  after login with the setting on or when it is turned on, built again on
+  `GUIDES_REGISTERED` and `PACKS_CHANGED` while the last one keeps
+  answering, each guide read once a session; `For` is nil until the first
+  one is built; `Closes.BuildNow()` builds it at once), and, with the quest
+  database loaded, the quests whose
   `excl` lists `q` (`QuestDB.ClosedBy`; `excl` is one-way for about one link
   in fifteen, so it is read from the closed quest's side). Left out: quests
   done or in the log, an accept whose guide is not for this character
@@ -3139,11 +3191,23 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   guide accept tells (its giver, the distance to the giver's point on this
   continent, its XP at the player's level), and Automation leaves that
   accept to the player; with nothing left it says nothing and holds nothing.
+  Before the first index is built the setting holds every offered accept
+  (what it closes is not known yet) and says nothing.
 - **What a quest unlocks** (`Core/Unlocks.lua`, the guide window's quest
   tooltips). `Unlocks.For(q)` lists `q`'s follow-ups for this character: the
   guide accepts whose `pre`/`preAll` names `q`, across every shown guide
-  (indexed once with each quest's accepts and turn-ins, rebuilt on
-  `GUIDES_REGISTERED` and `PACKS_CHANGED`), then, with the quest database
+  (an index of each quest's accepts and turn-ins, built a few guides per
+  frame (4 ms) a few seconds after login, never in combat and never in a
+  tooltip; `For` is nil until it is built, so the first tooltips of a session
+  may lack these lines. `GUIDES_REGISTERED` and `PACKS_CHANGED` build it
+  again the same way while the last index keeps answering, and each guide is
+  read once a session, so a rebuild reads only the guides that came in;
+  a side shelf's steps are read from its source and nothing of them kept
+  (`Guides.ReadSteps`), and not at all when the source has no accept or
+  turn-in (most profession guides; `Closes`: no `closedBy`); a large source
+  (a profession guide's, up to 400 KB) is compiled in a frame of its own and
+  run in the next (`Guides.Pace`), so no frame goes far past the 4 ms;
+  `Unlocks.BuildNow()` builds it at once), then, with the quest database
   loaded, the quests whose `pre`/`preAll` lists `q` (`QuestDB.FollowUps`,
   read from the follow-up's side, built on the first ask). Left out: quests
   done or in the log, and ones the character can never take (as in
@@ -3648,53 +3712,42 @@ and both of its values start on `"ask"`.
   of each goal of its work, names classes or races, or the quest database
   says its quest is a class quest, as Cat Form closing The Barrens for
   Druids, done in the class guide too)
-  done ahead of the live step, once no step before it still holds required
-  work (below). With the live step past that step, such own steps still to come are
-  no end; the end comes with them (completion). It counts once the guide
-  was seen unfinished after placement this
-  session (`Own.endOpen`), and for the last step done ahead, that same step
-  seen open (`Own.lastOpen`), so a guide opened, or brought back by a login,
-  already at its end does not ask, nor does a last step that reads done from
-  the start (its quest not offered yet) until the rest is done; and once per
+  done ahead of the live step (`Own.endReached`): reaching a guide's last
+  step is its end (Fitz, 2026-12-02), whether steps before it are still open
+  or not: the live step goes, the guide is finished (its complete page, its
+  check in the guide list) and the end flows as any end; the steps still
+  open stay open in the step list, where the player can look at them. With
+  the live step past that step, a class's or race's own steps still to come
+  are no end; the end comes with them (completion), and so does the last
+  step itself held for a level or the group. Carried work is no work for the
+  end at all: a guide's last steps of only such work are not its last step
+  (`Own.lastWork`'s `uncarried`). It does not matter how the step got done: a
+  hand-in a "While you're here" line offered (#3501) and a player who went
+  ahead to the last NPC on purpose are the same case. It counts once the
+  guide was seen unfinished after placement this session (`Own.endOpen`),
+  and for the last step done ahead, that same step seen open
+  (`Own.lastOpen`), so a guide opened, or brought back by a login, already
+  at its end does not ask, nor does a last step that reads done from the
+  start (its quest not offered yet) until the rest is done; and once per
   guide per character (`CharState().guideEnds`). The last step's work must
   be really done (`Own.endWorkDone`, #998): a goal only passed over as
   unavailable for now (a level, a missing prerequisite, a giver's refusal)
   comes back, so it is no end; out for good (closed, skipped by the player)
-  passes, but a step of nothing else is void.
-- **Steps left** (`Own.stepsLeft`, #3517): the last step done ahead while
-  other steps still hold required work (from the live step on, a class's or
-  race's own steps after it too: applying, not skipped, not done, with a
-  goal that holds the route, `Own.holds`, is not carried to a later guide,
-  its compiled `carriedTo`, and is not unavailable for now; a step waiting
-  for the player's answer, a group quest or a dungeon, counts, and so does a
-  live step done but held, on a level, `Own.levelHold`, or on the group,
-  `Own.partyHold`) is no end. The last step itself held for the group is no
-  end yet either. Carried
-  work is no work for the end at all: a guide's last steps of only such
-  work are not its last step (`Own.lastWork`'s `uncarried`). It does not matter how the step got done: a
-  hand-in a "While you're here" line offered (#3501) and a player who went
-  ahead to the last NPC on purpose are the same case. `GUIDE_STEPS_LEFT`
-  says how many, once per guide per session (`Own.leftTold`), and only when
-  that step was seen open (`Own.lastOpen`); seen so first (a login, a
-  reload, the guide opened again) it says nothing. Nothing is recorded: the
-  end comes as above once the steps are done or skipped (a player who left
-  one behind for good skips it). Up to 0.4.2.2 the end fired here, as
-  "You've reached the end" with the next guide, and players read it as a
-  bug (#2474, #2785, #3517).
-- **The record** (`CharState().guideEnds`) is not the end itself: with a live
-  step it stands only while the end still holds (`Own.endHolds`, judged as
-  above at every evaluation); one that no longer does (a quest of the last
-  step abandoned) is forgotten, and reached again it asks again. So is an
-  end an older version saved with steps left (#3517), with either
-  `behavior.guideEnd`, so the banner below does not offer the next guide
-  early: Init.lua lists the records it finds from 0.3.6 up to 0.4.2.2
-  (`guideEndsV` 2) in `guideEndsOld`, and the Engine looks at each once,
-  so an end this version told stands when a skipped step is brought back
-  later (Unskip), over a reload too. Reset guide progress
-  (`Engine.ResetProgress`) forgets it, so does a pack update that changes
-  the guide's steps (checkShape), and every record saved before 0.3.6 is
-  dropped once on load (`guideEndsV` unset): 0.3.5 reused guide ids and
-  ended guides by where the player stood.
+  passes, but a step of nothing else is void. From 0.4.3 to 0.4.4 such an
+  end waited for the steps left (`GUIDE_STEPS_LEFT`, "2 steps left in
+  <guide>", and the guide window's "You've reached the end of this guide"
+  banner); both are gone.
+- **The record** (`CharState().guideEnds`) is the end reached: it stands
+  only while the end still holds (`Own.endHolds`, judged at every
+  evaluation); one that no longer does (a quest of the last step abandoned)
+  is forgotten, the live step comes back, and reached again it asks again.
+  A step brought back later (Unskip) stays in the step list; the guide stays
+  finished. With "continue" the end done ahead is recorded too, so a reload
+  keeps the guide finished. Reset guide progress (`Engine.ResetProgress`)
+  forgets it, so does a pack update that changes the guide's steps
+  (checkShape), and every record saved before 0.3.6 is dropped once on load
+  (`guideEndsV` unset): 0.3.5 reused guide ids and ended guides by where the
+  player stood. Records saved up to 0.4.2.2 (`guideEndsV` 2) stand as any.
 - **Ahead of the live step** (`Own.endDoneAhead`), by what the game keeps:
   quest state, level, bags, flight paths, spells. Never by where the player
   is or has been, nor by an NPC's window (`Own.byPresence`: goto, explore,
@@ -3704,8 +3757,8 @@ and both of its values start on `"ask"`.
   on the way. Such a goal counts once its step is on screen, when it is
   ticked, or when work after it in the step is done (the walk to the last
   turn-in). tests/addontest/guides-end.rs plays every leveling guide's last
-  step ahead (with the reference data: the steps left told, no end, then the
-  end once they are skipped), a class's or race's own last steps
+  step ahead (with the reference data: the end, the steps left open in the
+  step list), a class's or race's own last steps
   first (no end), and lists the guides whose last step is a place
   (no end ahead); guides-end-early.rs plays every one in order, each
   hand-in after its giver's window and each move in its map's zone (no end
@@ -3714,20 +3767,18 @@ and both of its values start on `"ask"`.
 - **Ask:** no hand-off by itself (the catch-up still passes guides done
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
-  <guide>" or "You've reached the end of <guide>" with the open steps left,
-  and names the next guide, with where the character stands against its
-  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  <guide>" and names the next guide ("Next: <guide>", no painting and no
+  quest lists: the Guide complete page behind it has those), with where the
+  character stands against its levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
   under its start through its top level, "N levels ahead" past that, "N
   levels behind: …" further under); its footer offers Start <next guide>
-  (`StartNext`, #4836) as the main action when there is one, beside Close (or
-  Back to step N), which keeps the guide; a route choice or the route's end
-  keeps the one button. For `GUIDE_STEPS_LEFT` the same window says
-  "2 steps left in <guide>" and what follows once they are done or skipped
-  (the next guide, a route choice, or the guide's end), with Back to step N
-  (the guide's tab at its live step), no next guide shown or started, no
-  quest lists and no chime; it closes once the live step moves on. The guide
-  window offers the next guide too, for a player who closed this one: while
-  steps are open its banner (`GF.EndOffer`) until dismissed, and a finished
+  (`StartNext`, #4836) as the main action when there is one, beside Close,
+  which keeps the guide; a route choice or the route's end keeps the one
+  button. It opens only for the guide in the tab the player is in: a guide
+  that ends in another tab (worked on in the background while the player is
+  in Free mode or another guide) waits until they switch to that tab, for
+  the session (its complete page says it either way). The guide window
+  offers the next guide too, for a player who closed this one: a finished
   guide's completed state.
 - **Continue:** the hand-off at completion as under "At completion", and
   `GUIDE_CONTINUED(fromId, toId, carried)`: the guide window's banner reads
@@ -3735,11 +3786,33 @@ and both of its values start on `"ask"`.
   the window is hidden), and chat names the quests still in the log that a
   later guide hands in (`carried`, `Engine.CarriedQuests(fromId)`).
 - **Carried quests:** `Engine.CarriedQuests(id)` -> `{ { quest, title,
-  guideId } }`, the guide's quests still in the log whose quest work carries
-  `carriedTo` for this character, in step order; the guide-end window lists
-  them under "Carried to later guides", and the guide window's end card says
-  how many ("10 quests in your log carry on to later guides", a link opening
-  that list in the Quest room, `UI.ShowQuestRoom("later", id)`).
+  guideId } }` (`RoutePlan.CarriedOn(id)`), the quests in the log that a
+  guide after `id` in its route hands in (`guideId`), guide `id` done: the
+  route plan's hand-ins in the guides after it, else the compiled
+  `carriedTo` of its quest work where the plan does not reach that guide; an
+  accept kept for a later guide counts as well as quest work (#5156:
+  Stranglethorn Vale (35-36)'s Raptor Mastery and Troll Witchery), in log
+  order. The guide window's Guide complete page shows them under its
+  next-zone card (UI/GuideFramePlayNext.lua, `GF.PlayNext.Carried`): three
+  rows at most (the quest glyph, the title in the quest colour, the later
+  guide's zone and levels muted at the right, "Hillsbrad Foothills
+  (29–31)"), "+5 more" for the rest, nothing with none; a row and "+N more"
+  open the Quest room's `UI.ShowQuestRoom("end", id)`: "Quests in your log",
+  the section "Carried on", each with "Finished in <zone> (<levels>)" and no
+  Abandon, then "Not part of your route" below; a section with no quests is
+  left out. The page names no step the route left out ("Left out: ..."):
+  the step list does, on each step. The guide-end window lists none of them:
+  it is the moment and the decision (its heading, where the character
+  stands against the next guide, Close and Start).
+- **The next-zone card** (UI/NextCard.lua, `UI.NextCard`): the guide to play
+  next over its zone's painting (`UI.ZoneArt`, framed on where it starts,
+  behind the whole card under a scrim from the left, as the Dungeons page's
+  header), its name and levels, why it is next, what it holds ("24 quests ·
+  34 steps") and Start. The Guide complete page shows it ("Next in your
+  route · your level 29"; a route choice as "Choose your path"), and Guides
+  › Home's Play next (UI/Picker.lua) one step quieter ("Fits level 29 · +1.6
+  levels · 24 quests", "Then: Thousand Needles (30–34)"), with Start and
+  Open in new tab.
 - **Quests not part of the route:** `RoutePlan.OffRoute(id)` -> `{ { quest,
   title, ready } }` | nil, the quests in the log that no guide of the route
   of guide `id` (its unambiguous predecessors, it, and every guide after it,
@@ -3749,18 +3822,17 @@ and both of its values start on `"ask"`.
   skips (`Engine.DungeonAnswer` false), nor any other open tab's chain or a
   dungeon open in a tab; nil when a guide of a chain is not loaded. The
   chains' quest sets are kept until `RoutePlan.Invalidate` (also on
-  `DUNGEON_ANSWERED` and a change of `behavior.dungeons`). Read when the end
-  card is painted and when the guide-end window opens, never on a frame
-  tick: the card's second line ("2 quests aren't part of your route") opens
-  `UI.ShowQuestRoom("offroute", id)`, each row with its Abandon button (the
-  game's own confirmation; the line off with `guideWindow.questLogNotices`,
-  #4112); the guide-end window lists them under "Not part
-  of your route" with "Keep or abandon them". Nothing is abandoned by itself.
+  `DUNGEON_ANSWERED` and a change of `behavior.dungeons`). Read when the
+  Guide complete page is painted, never on a frame tick: its line ("2
+  quests aren't part of your route") opens the same
+  `UI.ShowQuestRoom("end", id)`, each of these rows with its Abandon button
+  (the game's own confirmation; the line off with
+  `guideWindow.questLogNotices`, #4112). Nothing is abandoned by itself.
   On the step view a goal's `carriedTo`
   is set once per quest and step (`Own.carriedTo`: its last such goal there
   that applies), and `UI.CarriedLine` reads "Keep this: you hand it in later
   in <guide> (<levels>)" (`UI.GuideLabel`, as the guide-end window names
-  guides), on its own line after the goal's subline (`UI.GoalSubline`).
+  the next guide), on its own line after the goal's subline (`UI.GoalSubline`).
 
 #### Tabs (several guides at once)
 
@@ -3920,8 +3992,8 @@ holds at its opening, see "Not yet available"):
   it; While you're here offers it as a pick-up at its giver (`Own.hereBuild`
   lets such a step behind the live one in), and a later guide's plan puts it
   in again. One that does not fit waits on. The skip notice says which
-  (`Own.waitText`), and the guide-end window and "Continue automatically"
-  list the ones still waiting (`Engine.WaitingQuests`).
+  (`Own.waitText`), and "Continue automatically"'s banner lists the ones
+  still waiting (`Engine.WaitingQuests`).
   The goals of its quest further on keep their "Requires level" line. Where
   the route waits on it instead (`Own.waitsOnLevel`: computeCurrent's own
   rule, the level hold with nothing else open there and the next open step
@@ -4009,7 +4081,12 @@ placed the same way, even when it finished earlier in the session (another
 try): only a guide passed on the same run stops it (`Own.chainSeen`), against
 a loop of `next`. The picker's "done" check (`GetGuideState`) for a guide
 placement passed whole needs every quest the character can take in it turned
-in, so a guide passed with grey quests never done is not checked; a guide
+in; a guide passed with quests never done is "passed" (#5389:
+`CharState().guidePassed`, kept over a reload as `guideDone` is): the guide
+list shows a muted check and "Passed" with "Passed: 4 of its quests not
+done" in its tooltip, and its Guide complete page reads "You're past this
+guide" over "Durotar (1–12)" and "4 quests not done"; done once every one is
+turned in. A guide
 finished in play is done as before, and stays done over a reload or relog
 (`CharState().guideDone`, forgotten by Reset guide progress and by a pack
 update that changes its steps); a save from before that record checks a
@@ -4070,7 +4147,12 @@ step with quest progress the game shows (`anchorStep`, read with every mark
 gone); the player's own marks and skips before it stay, so a step skipped
 long ago, its quests never taken, does not become the start and send the
 guide back (#1764); `Goto` brings one back. With the quest log not read yet,
-everything is cleared.
+everything is cleared. `Engine.ResetProgress(true)` (Reset everything, `/ps
+resetall`, #4111) keeps nothing: it also clears the marks before the last quest
+progress, the saved view (`pins`) and the quests held for the player's
+answer (`lostQuests`), so the guide starts at the first quest the player can
+still take. Reset guide progress (`/ps reset`) is the call without the
+argument.
 
 Waypoint:
 
@@ -4163,6 +4245,9 @@ Polestar.Theme.Band(parent, layer, sub) -> sky texture  -- the night-sky band (s
 Polestar.Theme.GroundAlpha() -> a          -- ui.bgOpacity, every Polestar window's ground
 Polestar.Theme.Font(fontString, role)     -- role: "hero","display","title","heading","body","label","note","small","number","caption","goal","name","mono"
 Polestar.Theme.FontSpec(role) -> path, size, flags
+Polestar.Theme.FontLanguage() -> locale   -- the language whose game font Polestar's text uses: the shown one
+   -- (Names.Language) when the client's font can't draw it (Theme.LANGUAGE_FONTS: ruRU, koKR, zhCN, zhTW on a client
+   -- of another language), else the client's
 Polestar.Theme.SetOutline(fontString, on)   -- true: OUTLINE, "thick": THICKOUTLINE, nil: follow ui.fontOutline
 Polestar.Theme.SetFontScale(fontString, k)  -- one string's own size against its role's (nil/1: the role's)
 Polestar.Theme.FontChoices() -> { { value, label, font = path }, ... }   -- the faces ui.font offers
@@ -4239,7 +4324,9 @@ skin brings:
   list; the tooltip), is never see-through: the panel colour at full
   opacity in the house style, solid in the other built-in looks (the game
   looks lay their menu art over it at the game's own 92.5 %), a skin's own
-  held at 0.97 at least;
+  held at 0.97 at least; `pane`, the ground of a window's detail pane (the
+  guide menu's and Lookup's right side), is the panel colour except in
+  Classic, whose big windows read as the dialog box's black;
   `ember` (the firelight) is read by Hearth's own painters alone;
 - its paints (`Theme.SKIN_PAINT`, falling back to the house paint): Halo's
   veil (Media/UI/veil-soft, nine slices laid 24 units out); Hearth's board (a
@@ -4278,9 +4365,12 @@ with Theme.lua's own paint and font calls (`ThemeInternal.paint`,
 `paintFont`, which register nothing for the live repaint) while
 `ThemeInternal.drawing` names the card's skin and palette: `Theme.SkinId`
 and `Theme.Palette` answer with them, so every painter, metric, font, kit
-part and the arrow's dial (`Nav.ReadPalette`, `Arrow.ReadSkin` before and
-after) draw that skin whatever skin is in use; a painter that raises there
-stands down to the base look's paint without failing the skin. The cards
+part and the arrow draw that skin whatever skin is in use; a painter that raises there
+stands down to the base look's paint without failing the skin.
+`Theme.DrawAs(id, scheme, fn, ...)` sets `drawing` the same way around
+`fn` (its palettes kept while the live one is, each fresh while ns.Get
+answers other values: a profile's card); the waypoint arrow draws in its own
+theme through it. The cards
 draw again after every repaint (`Theme.OnChanged`; a card off screen when
 it shows next). `UI.SkinWindow(frame, id)` draws the window alone, filling
 `frame`, once: the Profiles page's cards draw it under a profile's values
@@ -4323,11 +4413,20 @@ shifting (`nav.arrowNearRange`, colour only), turning speed, the distance,
 label and time's size, colour, font, outline, position (under or over the
 dial), label lines and width, a backing plate, opacity in combat, and a faint
 ring with no goal (`nav.arrowNoTarget` "dim", mode `idle`, no OnUpdate work).
+The arrow's theme (`nav.arrowTheme`, `nav.arrowScheme`; "" the windows'):
+everything the arrow paints (its colours through its own palette,
+`Nav.ReadPalette(pal)`, never Nav's; the skin's dart, edge and glow; the
+style "skin" stands for; its text's fonts) is read under
+`Theme.DrawAs(theme, scheme)` into a context, the live arrow's on each
+theme change (`OnTheme`, and `OnSettings` when the theme changes), a sandbox
+dial's as it paints. The pins, route lines and the arrow's `arrow` skin hook
+stay the windows' skin's. A theme skin from an addon not loaded yet loads
+with the saved skin (`Theme/SkinApi.lua`, `wantSaved`).
 Region construction is `Arrow.BuildDial(parent)`; the paint functions take a
 dial, so the page's preview builds sandbox dials and paints them through
-`Arrow.PaintDial` / `Arrow.PulseDial` with no target, sampling or Nav hook;
-the skin picker's cards paint theirs in another skin after `Nav.ReadPalette`
-and `Arrow.ReadSkin` (the colours, the skin's dart and glow, read again).
+`Arrow.PaintDial` / `Arrow.PulseDial` with no target, sampling or Nav hook,
+each in its look's theme (`lk.theme`, `lk.scheme`: the Dedicated theme tab's cards
+set their own; a profile's card its arrow theme, else its windows' skin).
 
 **The game's looks** (Theme/Looks/GameSkins.lua, with the core since 0.4.3) draw Polestar in the client's art,
 the three looks EllesmereUI offers on the Forever client (its visual spec
@@ -4432,11 +4531,14 @@ scheme.
 - Ground opacity: `ui.bgOpacity` for every window skin.
 - Font: EllesmereUI's when `ui.matchFont` (default off) and installed, else
   `ui.font` (`skin` by default: the skin's | `opensans` | `game` | `inter` |
-  `fira`; CJK clients use the game font for bundled faces). A string holding Hangul, kana or Chinese
-  characters on a client whose locale does not draw that script (a player's
-  name in Chinese on an English client) takes the client's font for it
-  (`Theme.ScriptFont`: Fonts\2002.TTF, Fonts\ARKai_T.ttf), checked again
-  whenever the text changes.
+  `fira`; CJK clients, and Korean or Chinese shown on another client, use
+  that language's game font for bundled faces; Russian shown on another
+  client follows a Russian client's rules: `Theme.FontLanguage`). A string
+  holding Hangul, kana or Chinese characters in a game font that does not
+  draw that script (a player's name in Chinese on an English client) takes
+  the game's font for it (`Theme.ScriptFont`: Fonts\2002.TTF,
+  Fonts\ARKai_T.ttf, or the shown language's), checked again whenever the
+  text changes.
 - Text size: `ui.textSize` (0.8–1.4, default 1; Theme > Type) scales
   every role's size in `Theme.FontSpec` (`Theme.TextScale()`, rounded to half
   a point), apart from `ui.scale`; `ui.headingSize` (hero, display, title,
@@ -4662,7 +4764,7 @@ Polestar.Materials.Pick(guideId, item) -> "gather" | "buy" | nil  -- the player'
 Polestar.Materials.SetWay(guideId, item, "gather" | "buy" | nil) -- a pick from the get step's ways (nil: back to the automatic way); MATERIALS_CHANGED, Engine.RefreshMaterials
 Polestar.Materials.Have(item) -> total, { bags, bank, mail, coming, alts = { { name, count } }, altsCounted }
 Polestar.Materials.Stored(item) -> bank, mail, coming
-Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator", short }
+Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator" | "broker" | "profiteer" | "tsm", short }
 Polestar.Materials.NoteSearch(item, rows)                        -- a search's listings: { { price, quantity } }
 Polestar.Materials.BuyRows() -> { { guide, guideTitle, section, item, name, toBuy, need, have, price, info } }  -- the running guide's materials whose way is Buy, still to buy, the earliest section first (the shopping list at the Auction House)
 Polestar.Materials.Search(item, count) -> bool                   -- at the open Auction House: the game's own buy view of the item, the count filled in once its listings come; one native search out at a time, a click meanwhile waits (the last one wins)
@@ -4713,9 +4815,19 @@ Polestar.Engine.RefreshMaterials()                               -- the ways cha
   listings, up to 40, so a count is priced for that many ("only N listed" past
   them), kept per auction house (realm and faction; the faction alone while
   the client does not give the realm, "Unknown realm") for 14 days and dropped at
-  login after; else Auctionator's (`Auctionator.API.v1.GetAuctionPriceByItemID`
-  and `GetAuctionAgeByItemID`, caller "Polestar") when it is installed. Shown
-  with their age, never a gate.
+  login after; else the newer of Auctionator's
+  (`Auctionator.API.v1.GetAuctionPriceByItemID` and `GetAuctionAgeByItemID`,
+  caller "Polestar"; labelled "Forever Price Broker" when `ForeverBagValue`
+  provides the shim without Auctionator loaded) and Forever Profiteer's
+  (`ForeverProfiteer.Market.Current`: its scans, its desktop app's hourly
+  prices and Auctionator's; it has no public API, so every call is guarded,
+  and a listing a newer snapshot no longer has is skipped), comparing
+  Auctionator's whole-day age at its midpoint (days + 12 h) and letting one
+  with no age lose; else TSM's
+  (`TSM_API.GetCustomPriceValue("DBMarket", "i:<item>")`, falling back to
+  `"DBMinBuyout"`, no age). Each is read only while its addon is installed.
+  Shown with their age and the addon they came from ("Forever Profiteer
+  estimate: …"), never a gate.
 - **Searching.** `Materials.Search` does at the open Auction House what a click
   on the item in the game's browse list does
   (`AuctionHouseFrame:SelectBrowseResult` with `C_AuctionHouse.MakeItemKey`,
@@ -5547,7 +5659,7 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   screen), so hiding Polestar hides the trail with everything else;
   `POLESTAR_HIDDEN` stops the painter and starts it again.
   `WorldTrail.Settings()` returns a normalized, detached runtime snapshot;
-  `WorldTrail.DEFAULTS` is the look a trail first turned on has: 20 yd long
+  `WorldTrail.DEFAULTS` is the look a trail first turned on has: 30 yd long
   from 6.5 yd ahead of the character (so it never covers them), 2.6 yd wide
   at the feet, a sparkle every 1.4 yd, half faded at its far end, drifting
   toward the goal at 70%.
@@ -6331,7 +6443,14 @@ of 100 frames 3.6 degrees apart, is drawn between frames (`Nav.ArrowBlend`):
 the nearest whole and the one on the heading's other side over it at its
 share, half at most, so where both are solid the arrow is their blend and
 never shows through; the highlights, added light, cross-fade exactly. It
-turns without 3.6° steps, and its textures change only while it turns.
+turns without 3.6° steps, and its textures change only while it turns. Its
+cells are 102 pixels; drawn larger than 128 pixels on screen (1440p, a big
+arrow scale, 1080p at the game's own UI scale; `Theme.PixelsPerUnit`) it
+takes the same sheet at twice the size, `arrow3d-hd` (#5223), else the small
+one, since a big sheet drawn small shimmers. `dialSharp` picks the sheet when
+the arrow's scale or style changes or the screen's does (`UI_SCALE_CHANGED`,
+`DISPLAY_SIZE_CHANGED`), never per frame, and only the 3D style loads the big
+sheets (20 MB of texture against 5 MB).
 A path is straightened once as it is taken (0.3.8; Fitz: "that first
 waypoint shouldn't make 90° bends"), a searched one when it lands and a
 baked leg when it is picked (`Follow.Smooth`, called by `Walk.lua`): from
@@ -6937,10 +7056,10 @@ Hearthstone coming off cooldown, binding, the flight map opening, a flight
 path learned (`UI_INFO_MESSAGE` `ERR_NEWTAXIPATH`: the flight master within
 60 yd is marked known), and, with crossing data, on arriving at a crossing or
 chain waypoint and on moving more than 50 yd from where a plan at least 30 s
-old was made (checked at most once a second). A subzone or indoor change on
-the map the plan was made on, within 50 yd of where it was made, plans nothing
-(`Travel.SameSpot`: a doorway or a building's stairs send both events with each
-step in or out, #5019). A plan made again for a zone or
+old was made (checked at most once a second). A subzone or indoor change
+plans again even at a doorway: in the Undercity a subzone change on the same
+spot of the map is a change of floor (the entrance hall over the Trade Quarter),
+and a route kept from the floor above never took the lift. A plan made again for a zone or
 subzone change or for walking on keeps the live route while its current leg is
 a walk the player follows (not a crossing's own walk; within 25 yd of the
 arrow's path to it and 50 yd or more from its end) unless the fresh plan goes
@@ -6960,16 +7079,28 @@ window re-reads it each second; `STEP_UPDATED` only at the end) and the
 arrow count it down (`Travel.LegLabel`: "Wait 4:12 for your Hearthstone, then
 hearth to Razor Hill"; `Travel.WaitText`: "Hearthstone ready in 4:12"). A
 hearth or teleport leg shows the Hearthstone's or the spell's own icon in the
-Journey and the arrow (`Travel.LegIcon`), and the Hearthstone button's slot
-offers its cast (QoL/Buttons.lua `Buttons.RouteCast`; a guide's `hearth`
-goal first). The arrow's icon casts it too: the travel button
-(`Nav/Prompts.lua`, #4975) is a see-through secure button over the dial's
-icon while the arrow is in its "instruction" mode, castable by the same rule as
-the slot (`Transit.Teleports`: known, with the reagent or a talent that does
-away with it), and stays when the slot offers the same cast. While the dial
-doesn't show the leg's icon (another addon's arrow guiding, an instance, the
-arrow not shown) it is a tile of its own just under the arrow's spot, so the
-button and its "Use the travel button" binding work on every cast leg.
+Journey (`Travel.LegIcon`); the arrow's dial never shows the game's icon: every
+leg to act on wears the house's glyph for its way of travel
+(`Arrow.LegGlyph`: Media/UI travel-hearth, -recall for Astral Recall,
+-moonglade for Teleport: Moonglade, -teleport, -portal, -fly, -boat,
+-zeppelin, -airship, -tram, -lift; `tools/media/travel.js`, 64 px), in the
+arrow's colour with the dial's glow behind it, drawn at `Arrow.LEG_ICON_SIZE`
+(0.6) of the dial, greyed while the leg waits. The
+Hearthstone button's slot offers its cast (QoL/Buttons.lua `Buttons.RouteCast`;
+a guide's `hearth` goal first), and so does the travel button
+(`Nav/Prompts.lua`, #4975), castable by the same rule as the slot
+(`Transit.Teleports`: known, with the reagent or a talent that does away with
+it), which stays when the slot offers the same cast: a secure house button just
+past the arrow's text (`Arrow.TextExtent`; over the text with
+`nav.arrowTextPos` "above", under the arrow's foot while it is hidden) saying
+what it does ("Hearth", the spell's name, "Use <item>") with its key (a
+gamepad button's chip while the gamepad is in use). While the leg waits it
+greys and counts down (`Travel.WaitText`) and the arrow's caption keeps the
+leg's own words (`Prompts.Shown`). It is filled, moved, sized, shown and hidden
+only out of combat; in a fight its words and colours still follow: greyed while
+the game won't take the cast (IsUsableItem / IsUsableSpell) or the route asks
+for another one, the change landing as the fight ends. Its "Use the travel
+button" binding works on every cast leg, whichever arrow guides.
 
 **Data.** `node tools/polestar.js travel build` writes TravelData.lua
 (committed: flight masters and flight times, boats, zeppelins, the tram and
@@ -7650,7 +7781,10 @@ moves the goal off, so a walk "found" to it ends elsewhere (Scarlet
 Monastery's way in, #4368, was "found" so). A move of at most 5 yd
 (`ARRIVE`) still reaches the place; one of at most 15 yd on its level is
 counted apart, "beside" (the walk ends a few yards short: a counter, a
-stall). An unreachable place is looked at again: its floor walking out, a
+stall). An area goal (a kill or collect's spawn place, an area to explore, a
+gathering spot) whose point is on ground no walk reaches is "near" when a
+walk reaches connected ground inside its spread (its spawn place's radius,
+else 25 yd), counted apart. An unreachable place is looked at again: its floor walking out, a
 walk out of it and its cell without its height; its
 cause is one of off the maps, a wrong floor (a height none of the maps'
 floors there has), a pocket with no link, a missing stair or door link
@@ -7728,7 +7862,9 @@ Polestar.QuestDB.LogHandsOver(itemID) -> bool   -- a quest in the log hands the 
 `LogHandsOver` is the one rule the bag upgrade arrow, Gear's tooltip upgrade
 line and the offer to wear new gear (QoL/Wear) read to leave alone gear a
 quest in the log hands over (the Enchanted Moonstalker Cloak, A Lost Master,
-#5269); gear a quest only asks for (`Asks`) is not in it. It never loads the
+#5269); gear a quest only asks for (`Asks`) is not in it. `IsItemNeeded`
+(Quests/BagMarks.lua) reads it too, so such an item gets the bag quest mark and
+the sell and delete guards while the quest is in the log (#5557). It never loads the
 database. The log's quest ids and each item's answer are kept until
 `QUEST_LOG_UPDATE`, `QUEST_ACCEPTED`, `QUEST_REMOVED`, `QUEST_TURNED_IN`,
 `BAG_UPDATE_DELAYED` or `QUESTDB_LOADED`.
@@ -7759,9 +7895,11 @@ spots' keys and reused. A step change or a setting only restyles.
 `hull` pin (`areaOnly`) in the accent at `qol.objectiveAreaAlpha` (0.2–1,
 default 0.6; times the dim 0.6 when its marker is dimmed) and one marker at
 its centre (`spots` = its spot count, the members' names as header, every
-objective they serve in its tooltip) in place of its members; `icons` draws
-every spot's marker and no area; `areas` draws every region as an area and no
-objective marker (vendors and event points stay markers). The layer is set
+objective they serve in its tooltip) in place of its members. If the spawn
+clusters all fit inside one minimum-radius spot, the centre marker is smaller
+and the group draws as an icon only. `icons` draws every spot's marker and no
+area. `areas` draws every region as an area and no objective marker (vendors
+and event points stay markers). The layer is set
 with `minimapAreas` unless `icons`, so the areas follow it onto the minimap.
 Over the shipped database `groups` cuts every quest's objective markers from
 about 122,000 to 41,000. `qol.questMarkerSize` (0.6–1.6) scales every quest
@@ -7896,9 +8034,16 @@ until a step, the guide, the log, a skill, the Codex, an item the client
 sent, the setting changes, or a price cache updates; the counts are taken again when only the bags
 change (`BAG_UPDATE_DELAYED`, `MATERIALS_COUNTS`), so a merchant's or a
 mailbox's run of bag updates costs a count, never the rule. A pass decodes
-each quest's objectives once. `AUCTION_BUYS_CHANGED(arrived)` fires once
+each quest's objectives once. `AUCTION_BUYS_CHANGED(arrived, same)` fires once
 after a burst of those; `arrived` is true when something a judgement waited
-for came (an item, the quest database, the Codex).
+for came (an item, the quest database, the Codex). A burst of bag updates
+only fires when a list read before it now reads otherwise; a burst that
+judged again (a step, the log) always fires, with `same` true when every
+list handed out before or during it reads the same now (only a list a
+reader had judged again since: the compare never judges by itself, which
+asks the client for items and may load the Codex). The guide window
+refills its card only without `same` (#4082: a step change judged the lists
+again and refilled the card each time, though they mostly read the same).
 
 On screen (`UI/AuctionBuys.lua`), both cards on the heads-up card
 (`UI/ClassToast.lua`; its icon row carries items: the game's tooltip, the
@@ -8226,6 +8371,177 @@ asks Party.lua only whether every member runs Polestar.
   dropped unless `party.chatEcho` is on; with `party.chatHideOthers` on,
   other players' are dropped too. Every other line passes untouched.
 
+### Group Finder — Quests/GroupFinder.lua, GroupFinder/
+
+Players on the same quests who run Polestar, found and grouped with by a
+click. On by default since 0.5.0 (`groupFinder.enabled` and
+`groupFinder.autoReply`, Settings > Group Finder > Essentials; profiles
+saved before 0.5.0 keep their off state via the `groupFinderOn` migration);
+auto-grouping, auto-retrying, sharing your position and opening near a quest
+stay off by default, and chat messages only ever run on a click or a key.
+
+- **The door and module** (`Quests/GroupFinder.lua` and `GroupFinder/`,
+  folded into `Polestar` from its old `Polestar_GroupFinder` folder): the
+  settings (`groupFinder.*`, below), the guide menu's Group Finder row (the
+  panel), five key bindings (Find a group, the panel, Announce, Say hello,
+  Goodbye and leave) and `/polestar finder [search | stop | announce | on |
+  off | test | reset | debug]`. The files under `GroupFinder/` keep their own
+  isolated namespace (`Polestar.GroupFinder.Private`), and `GroupFinder/Door.lua`
+  wires the entry points as Polestar loads. Settings' Group Finder page
+  (Polestar_Options/Quests/GroupFinder.lua) reads the languages offered from
+  `GroupFinder` and draws the message box's pictures. Off, nothing of it runs:
+  no channel joined, nothing listened to or sent.
+- **Finding.** A search (`S`) leaves only on Find a group (a click or the key,
+  then every 10 s while nobody is found for 5 minutes with
+  `groupFinder.autoRetry`, off by default; asked out with nobody found, the
+  search ends, and with it auto-group's answers and expected invitations):
+  the quests of the live step first,
+  then the log's worth a group (kill, named, loot, group), each with its
+  objective counts, the map, level, class, group size, flags (auto-group,
+  faction) and the client's language; never the position. It goes over the
+  finder's channel, `PSGroupFinder`, joined 6 s after the finder turns on and
+  taken out of every chat window. The channel is hidden, not private: anyone
+  can join it and read the searches said there (name, level, class, zone,
+  quests). Answers (`R`) and the search's updates (a quest done, the search
+  over) are whispered; the position (`shareCoords`, off by default) goes
+  only in those whispers, to any player who says they are on a quest of our
+  search (anyone can claim one). The messages are below; the prefix is
+  `PSGF`. **This
+  is the one place Polestar sends CHANNEL addon messages** (Party.lua's rule
+  above keeps to the group, the guild and whispers): strangers can't be
+  reached otherwise, and the channel exists only while the player has the
+  finder on. Another player's search is answered by itself while
+  `autoReply` ("Let others find me", on by default) is on, or, while our own
+  search runs, for one of its quests, between two players who both turned
+  auto-group on.
+- **The channel can be taken.** A custom channel belongs to whoever made it
+  first, who can set a password, ban or kick: one player can lock the finder
+  out for everyone on the realm. The finder can't prevent it; it says it:
+  `ChatFilter.lua` hides only our own join, leave and change, and as the game
+  may not show notices for a channel no chat window lists, the finder prints
+  every other one itself (a wrong password, a ban, a kick, a new owner, a
+  password set: `Channels.OnNotice`), a failed join prints a line 3 s after
+  it (`Channels.Join`), and if all 10 chat channel slots are already full,
+  `Channels.Join` skips joining and prints a clear message instead of
+  touching the player's channels.
+- **The list** (`Matcher.lua`): players who share a quest, best first (more
+  quests in common, the live step's, nearer, not grouped, fresh), filtered by
+  the languages searched (`langs.<letter>`, `acceptAll`; the door offers the
+  region's and your own) and by your current zone (`sameZoneOnly`, on by
+  default since 0.5.0). Whisper and Invite on each row; Invite on a player in a group
+  whispers the ask message instead. In a group, only its leader with room
+  invites; the list folds when you can't.
+- **Grouping** (`Group.lua`): with `autoGroup` (off by default) on both
+  sides and our own search running, both clients exchange their position
+  privately (`P` whisper to that matched player only, never on the public
+  channel). Only a player in the same zone (whatever `sameZoneOnly` says)
+  measured within 200 yards (`AUTO_GROUP_YARDS`) with a fresh position
+  (`POS_TTL`, re-checked at invite and at `PARTY_INVITE_REQUEST`) is invited,
+  asked to invite (`G`), or auto-accepted. Never acts while either player is
+  on a taxi (`t` flag), or while you are dead, a ghost, in an instance, or in
+  combat (retries once clear). Players outside 200 yd, in another zone, with
+  an unknown position, or on an older 0.4.5.x client stay in the list for a
+  manual invite.
+- **Messages** (`Messages.lua`): announce, invite, ask, hello, goodbye, each
+  a switch (`<kind>On`) and a text (`announceMsg`, ..., in English for every
+  client, Options' text rows); `{quests}` and `{progress}` are filled when
+  said. Only ever said from a click or a key: Announce (a public channel,
+  `announceTo`), Invite and Ask (whispered), and the message box
+  (`UI/PartyBox.lua`, `partyBox`): when a group formed through the finder
+  gets together it offers Say hello for 5 s, its button's colour draining
+  (paused under the pointer); when that group's quests are done, Goodbye &
+  leave for 30 s. Leaving through the game says nothing.
+- **The goal rows' button** (UI/GuideFrame.lua's `r.Finder`, `GroupFinder.RowWanted`): on an open kill,
+  collect or complete goal of a quest, only while the finder is on; it opens the panel
+  and searches for that quest alone (`GroupFinder.FindFor`). The door repaints the guide window as the finder
+  turns on or off. The quest menus (UI/QuestLinks.lua: the quest log's and the tracker's right-click, the quest
+  details' Polestar button) get "Find a group for this quest" for any quest of the log, whatever the route,
+  while the finder is on (`GroupFinder.QuestMenuWanted`).
+- **The panel** (`UI/Panel.lua`, `Dock.lua`): a window of its own, first
+  opened beside the guide window on the side the screen has room for, then
+  where the player drags it (`panelPos`), its width set by its corner grip
+  (`panelWidth`); it hides with the guide window. Find a group, Announce, the
+  players found; its cog opens the finder's quick
+  settings, a popover made by `UI.QuickSettings.New` as the guide window's.
+  `Nearby.lua` opens it near the live step's objective (`openNear`, off).
+
+#### What goes over the wire, what is read, how often, and on whose word
+
+Every addon message has the prefix `PSGF`, is at most 255 bytes, and counts
+against `Throttle.lua`'s bucket (4, refilled at 0.8 a second): a search goes
+out at once, so its click can say whether it went; answers, updates and
+group requests wait in its queue (30 at most, the rest dropped; one the
+client throttles is tried again, three times at most). Chat lines a player can read are listed apart, below.
+
+**The messages** (`Protocol.lua`). S and R share one header:
+`<kind>|<sid>|<map>|<x>|<y>|<level>|<class>|<group size>|<flags>|<lang>|<list>`.
+
+| Kind | Carries | Sent | When, and on whose word |
+|---|---|---|---|
+| `S` search | the header with no position; `<list>`: quest ids, each with its kind (`g` group, `n` named, `k` kill, `l` loot) and objective counts (`@have/need;...`, numbers only, 4 at most) | the channel | Find a group, its key, a goal row's button or a quest menu's row: a click. Again every 10 s while nobody is found, 5 minutes at most, only with Keep searching (`autoRetry`, off). Never more than once per 10 s from a click. |
+| `S` update | the same, with the quests left; the whispered copies carry the position with `shareCoords` | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
+| `X` over | `X\|<sid>` | as an update | the search ends: its quests done, the group full, or Stop |
+| `R` answer | the header (the position only to a player who says they are on a quest of our search, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, while Let others find me (`autoReply`, on by default) is on, or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
+| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, once the private `P` handshake confirms same zone and within 200 yd, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
+| `P` position check | `P\|<sid>\|<q\|a>\|<map>\|<x>\|<y>\|<flags>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, to a listed peer in the same zone: `q` asks for a fresh position (carrying ours), `a` answers (never replies again). Carries position while `autoGroup` is on (even with `shareCoords` off), empty coords while on a taxi or unknown. 0.4.5.x clients ignore `P` and stay manual-only. |
+| `T` probe | `T\|<sid>\|<nonce>` | the channel | the channel test (`/polestar finder test`) only; nobody answers it |
+
+`<sid>` is a random id drawn at each login (a message carrying ours is our
+own echo). `<x>`, `<y>` are 0-1000 on `<map>`, empty on the channel and, on
+`S`/`R`, whenever Show others my distance (`shareCoords`, off by default) is
+off; on `P` they go only by whisper to a matched auto-group player in the same
+zone. `<flags>`: `g` when Auto group is on, `t` when on a taxi (omitted when
+not on a taxi so `S`/`R` stay compatible with 0.4.5.x), `A` or `H` the
+faction. `<lang>`: the
+client's language, one letter. Nothing else leaves: no name typed by the
+player, no free text, no item, no money. Profile strings never carry the
+finder's switches that act or speak for the player (`enabled`, `autoGroup`,
+`autoReply`, `shareCoords`) nor its message texts (Core/Profiles.lua,
+`NOT_SHARED`).
+
+**What a received message may do** (`Comm.lua`, `onMessage`). Read only
+while the finder is on, only from `CHANNEL` and `WHISPER`, only with the
+prefix `PSGF`; the sender and the text pass `ns.Readable` (no secret values).
+`Protocol.Decode` takes a message only if it matches its kind's whole
+pattern (digits, hex, one uppercase class token, the known flags and kinds;
+counts are numbers, 4 at most, each need 255 at most; a level is read as
+1-60, a group size as 0-5); anything else is dropped. Then, in order:
+our own echo only marks the channel as working; a probe is ignored; a player
+on the ignore list, or any message while we are in an instance, is dropped;
+`X` takes its sender off the list; `G` is handled as below; a player of the
+other faction, or whose language is not searched, is dropped (and taken off
+the list). A quest id counts only if that quest is in our own log and not
+done: the panel names it, and its objectives, from our log, never from the
+message. An `R` lists its sender only while our own search runs: an answer
+nobody asked for lists nobody. What a message adds to the screen is the
+sender's name (the game's), a level, a class colour, a distance, "in a
+group" and objective counts. Everything in it is the sender's claim: a
+claimed position ranks a player at most a little above the same zone
+(`Matcher.lua`, `placeScore`). The list holds a player for 5 minutes after
+their search and 10 after their answer, and at most 40 players. A
+whispered `S` updates a player already listed and is never answered.
+
+**Group invitations** (`Group.lua`). An invitation goes out from Invite on a
+row (a click), or, with Auto group on and while our search runs, to a player
+found whose message said `g` too, when we are the one to invite (solo with the
+lower session id, or the leader with room), once per player per 90 s; or on a
+`G` from a player that search lists, under the session id they listed with,
+naming one of its quests. An invitation is accepted without a click only when
+all hold: Auto group is on, our own search runs, the inviter is a player we
+answered or asked within the last 3 minutes because their search said `g`
+and named a quest of ours, we are solo, not in an instance, and not on the
+gamepad interface. The search ending forgets every expected player. Any
+other invitation is left to the game's popup.
+
+**Chat lines** (`Messages.lua`): Announce (one line in General,
+LookingForGroup, Say or Yell, each channel found by its name, never whatever
+is at /1: without General joined it says so and stays quiet; at most once a
+minute), the Invite and Ask whispers, Say hello and Goodbye: each only from
+its button, its row's click or its key, never from a received message. Each
+has a switch and a text; one switch (`partyBox`) turns them all off with the
+message box.
+
+
 ## Gear — item stats, stat weights, upgrade tooltips, reward picks
 
 Gear's part in quest reward choices: QoL, "Quest reward marks".
@@ -8331,20 +8647,24 @@ Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPD
 
 ### Weights and Forever's ratings — Gear/Weights.lua, Gear.lua
 
-- **Weights by level band.** `Gear.WeightsFor` gives the spec's band for
-  the level (`Gear.WEIGHT_BANDS`, generated SpecData.lua: Classic and
-  Season of Discovery simulations blended with Polestar's own), else its
-  table in Weights.lua. No simulation has Forever's own ratings, so a band
-  takes `haste`, `expertise` and `armorPen` from Weights.lua (#1529).
+- **Weights by level band and weight mode.** `Gear.WeightsFor(class, key, level, mode)`
+  gives the spec's band for the level and selected weight mode
+  (`gear.mode.<CLASS>`, `"dungeon"` default, `"questing"`, or `"healing"` for
+  healing-capable classes `DRUID`, `PALADIN`, `PRIEST`, `SHAMAN`):
+  `Gear.WEIGHT_BANDS` (5-man Dungeon DPS/Tank/Healing), `Gear.QUESTING_BANDS`
+  (solo levelling), and `Gear.HEALING_BANDS` (off-spec dungeon healing, with
+  primary healers aliasing `Gear.WEIGHT_BANDS`), generated in `SpecData.lua`
+  from PoleSim v2 WoW: Forever simulations, else its table in `Weights.lua`.
+  `DRUID` also offers `feral_tank` (`Feral (Bear)`) as an explicit spec choice
+  (`trees = 3` keeps 3-column talent detection intact). Built-in weights no
+  longer auto-inject `haste`, `expertise`, or `armorPen`.
 - **Formula weights.** On that band, at the player's level, `Gear.WeightsFor`
-  works out health (Stamina / 10), mana (Intellect less its spell crit, over
-  15), haste and expertise (the band's crit and hit at the spec's own ratios in
-  Weights.lua) and armor penetration (the band's crit times a same-level
-  mob's armor share, `Gear.ArmorShare`); a formula whose input the spec does
-  not weigh leaves the value. Cached per band and level. Every rule, the
-  game numbers behind them (`Gear.HEALTH_PER_STA`, `Gear.MANA_PER_INT`,
-  `Gear.IntPerSpellCrit`, the creature armor table) and every spec's weights
-  at levels 10 to 60: docs/gear-weights.md; addon tests `gear_weights::*`.
+  works out health (Stamina / 15, Forever's 1 Dec 2026 hotfix) and mana
+  (Intellect less its spell crit, over 15); a formula whose input the spec does
+  not weigh leaves the value. Cached per band and level. Every rule, the game
+  numbers behind them (`Gear.HEALTH_PER_STA`, `Gear.MANA_PER_INT`,
+  `Gear.IntPerSpellCrit`) and every spec's weights at levels 10 to 60:
+  docs/gear-weights.md; addon tests `gear_weights::*`.
 - **The off hand.** A one-hander in the off hand counts at the weights'
   `ohDps` where they have one (Pawn's OffHandDps, Forever Leveling BiS's
   weights), else at half of `dps`.
@@ -8554,8 +8874,9 @@ flight timer and the instance tracker are set under Quality of Life.
   are retained for coordinate projection and navigation. Optional escaped
   `t<title>` NPC, `m<faction>` mailbox and `i<instance>` object tails (the
   instance an object lies in: the pick-up guides leave out a prerequisite that
-  uses one) extend the packed records; older readers skip these comma-free
-  fields, and older packs stay readable.
+  uses one), and the `w<wing>` NPC and object tail (the wing of its instance it
+  is in: Dire Maul's east, west or north) extend the packed records; older
+  readers skip these comma-free fields, and older packs stay readable.
   Reads run in batches of 100 outside combat, the first time the world map
   opens with the layer on (at once when its minimap icons are on), never at
   login, so the Codex stays unloaded until then; filters reuse the records
@@ -8653,6 +8974,54 @@ Polestar's registers for the left and the right button only: the game's ping
 key can be a mouse button, and any other button pressed over one used to fire
 its click, its PreClick/PostClick hooks and their calls (#4252).
 
+When the search starts with a kill, a second `/targetexact [noharm]` tries
+the same name while the friendly namesake is still selected. Whether the
+client cycles from an enslaved creature to its hostile namesake is unverified.
+Further leading kills are tried on `[dead][noharm]`, assuming `[noharm]`
+matches when there is no target. A final `/cleartarget [dead][noharm]`
+clears a rejected unit before the next name, ping or mark. The retry repeats
+the first kill's name, so a kill-first list on the single Target button, the
+step key or a target row (its goal's other names, #4126) can fit one fewer
+trailing name within 255 bytes. Clickable guide names target a single name.
+If even the first kill with its retry exceeds the limit, the whole list uses
+plain lookups. It also uses plain lookups if adding the second kind's mark
+would drop that kind's name from the retry macro. From the first non-kill
+onward the usual corpse checks apply. A friendly namesake of a later kill can
+stay selected. The harm-only mob mark skips it; a mixed macro also has the
+friendly NPC mark described above.
+
+A kill whose NPC is friendly to the character's side is not a leading kill:
+its name keeps the plain lookups, so a friendly unit alone is still targeted
+(Lazy Peon, Mountaineer Dolf). The side comes from the kill goal itself: the
+guide compiler writes `npcFaction` ("A", "H" or "AH") on a kill whose NPC the
+data marks friendly to Alliance, Horde or both (`resolve.rs`, the data's npc
+`faction`), and Lookup's guides do the same from the Codex record they are
+built from. `Buttons.KillVerb(verb, side)` gives no kill for "AH" or the
+character's own side and reads nothing else: the Codex is not loaded for it,
+so the first step after login has its answer. Each name carries its goal's
+side beside its NPC id (`addName`, `TL.goalSides`, `TL.nameSide`,
+`TL.hereSide`), and a reorder (`arrowFirst`, `moveBehind`) moves it with its
+name. Only a kill goal's own NPC, its first name, has one, so a target row's
+other names of its goal (#4126) never do. `Buttons.TargetNames` and
+`Buttons.HereNames` return the sides, and the target button
+(`target.sides`), its rows, the step key (`Buttons.stepSides`, its While
+you're here mobs too) and clickable guide names (the goal's own
+`npcFaction`) pass them to `KillVerb`.
+
+These kill goals carry no mark, so their names keep the retry:
+
+- a hostile NPC, and the other side's;
+- an NPC the data gives no faction (`merge_npc` and `npc_faction` in
+  `rust/crates/forge-data/src/merge.rs`: pfQuest's faction first; from
+  QuestieDB's `friendlyToFaction`, which reads wildlife as "AH", "AH" is left
+  out for an NPC with no services that starts or ends no quest);
+- a kill's other credited creatures (`fromNpcs`);
+- a pinned or own quest's objective (`Own.objectiveGoal`, Core/Engine.lua),
+  built from the QuestDB, which has no factions;
+- guides compiled by the Node compiler (`tools/lib/dsl`: export, install,
+  dev, play), which does not write `npcFaction`;
+- guides compiled without NPC data, and packs built by an older Forge.
+
 After a press, the icon cycle (`Buttons.AdvanceMark`) uses the kind of the name
 the press acquired (`Buttons.AcquiredIndex`: the target's readable name against
 the button's applied list), so a fallback advances its own kind's cycle; a step
@@ -8660,10 +9029,14 @@ change queued in combat while the old secure macro still runs does not change
 it. A missing, secret or unmatched name falls back to the applied first name's
 kind.
 
-In a fight the macro leaves a living target alone (clearing it cuts melee
-swings and Auto Shot), so a press that finds none of its names keeps the unit
-the player had, and the `/tm` line marks it (#2968: the skull on a Harvest
-Sentry); the skull stays. The mark is the secure macro's own `/tm` line: no
+In a fight a kill-first press with the retry clears the player's friendly
+target if it finds no quest mob. Once that target is cleared, later
+`[noexists]` lookups can target and mark a collect mob or the step NPC in
+combat. If only a friendly namesake is in range, its lookup also displaces
+a hostile target the player had, as the plain lookup did. A living opponent
+otherwise stays selected when no name matches, so melee swings and Auto Shot
+continue, and the `/tm` line marks that opponent (#2968: the skull on a
+Harvest Sentry); the skull stays. The mark is the secure macro's own `/tm` line: no
 Polestar code calls `SetRaidTarget`, which the game forbids to addon code in
 more cases than combat lockdown (#4201, #4449: `InCombatLockdown()` was false
 on a press that still drew ADDON_ACTION_FORBIDDEN). The put-back that did
@@ -8686,7 +9059,7 @@ the clear (`TargetMacro`'s `keep`), so it takes the next one of that name;
 the corpse lines, the other names, the ping and the mark stay. A corpse, a
 unit of another name or no target keeps the clear. `PostClick` puts the
 applied macro back. In a fight nothing changes: the attribute cannot, and the
-clear is `[nocombat][dead]` anyway (a living target stays). A row's mark kind
+opening clear is `[nocombat][dead]`. A row's mark kind
 for that press comes from the macro it ran (`pressedKind`, `pressedMixed`).
 
 ### Clickable objectives
@@ -9337,6 +9710,42 @@ Polestar.QoL.XPMark.frame                                -- the mark, once made
   and under Atlas the level and percent; Boosted Rest keeps its line).
   Re-read with the XP row, on those switches and on `STEP_CHANGED`.
 
+### Completed quest XP on the XP bar — QoL/QuestXP
+
+```lua
+Polestar.QoL.QuestXP.total, .count, .left              -- XP and number of the ready quests that count; how many are left out
+Polestar.QoL.QuestXP.Refresh()                           -- scan (when the log changed) and draw now
+Polestar.QoL.QuestXP.SetCounted(questID, counted)        -- count a ready quest again, or leave it out
+Polestar.QoL.QuestXP.MenuItems() -> items                -- the right-click menu's rows (Widgets.ShowMenu)
+Polestar.QoL.QuestXP.CanChoose() -> bool                 -- the menu would open: quest XP on, Polestar shown, a ready quest with XP
+Polestar.QoL.QuestXP.ShowMenu(owner)                     -- open the menu over `owner`
+```
+
+- **Overlay** (`qol.questXPOverlay`, Quality of Life > Leveling >
+  Experience): the reward XP of every quest in the log ready to hand in, as
+  a sage tint on the game's XP bar after its fill, "+1 level" over it when
+  it reaches the next level, and lines in the bar's tooltip (completed
+  quests, pending XP, XP after turn-ins).
+- **Which quests count**: right-clicking the bar (or its rested tick) opens
+  Polestar's own menu (`Widgets.ShowMenu`, never the game's dropdown) with
+  the ready quests and their XP, each ticked while it counts. A click flips
+  one and opens the menu again. A quest left out drops from the tint and the
+  totals; the tooltip says "N left out" and, while any quest is ready,
+  "Right-click to choose which quests count". The choices are per character
+  (`PolestarCharDB.questXPOff`, quest id -> true) and go when the quest
+  leaves the log (handed in or abandoned; a log read with no entries, at
+  login, forgets nothing). The bar gets hooked `OnEnter`, `OnLeave` and
+  `OnMouseUp` scripts only; no secure frame is touched.
+- **The guide window's XP line** opens the same menu on a right-click, and
+  its tooltip ends with "Right-click to choose which quests count" while
+  the menu would open (`CanChoose`): a UI that draws its own XP bars with
+  the mouse off leaves the player no other way to it. So the ready quests
+  are listed even with the game's bar hidden by another UI, or none: only
+  the tint waits for a bar.
+- **Updates**: a quest-log change marks the list dirty; the log is listed
+  again only when a quest comes or goes, and a kill's `QUEST_LOG_UPDATE`
+  reuses the list and the rewards read (nothing made per event).
+
 ### Boosted Rest status — QoL/Rest
 
 ```lua
@@ -9720,7 +10129,7 @@ room's **Guide me** both call `UI.GuideCarried()`, which opens the guide through
 `Polestar.Handins.Start()`. Building or restoring the guide loads
 `Polestar_FreeMode` (the quest-log modes' folder), which holds its route planner and quest-log listeners.
 The menu counts ready quests even without a selected guide or cleanup
-candidates. At zero it shows a disabled **None to hand in**. `/polestar questlog` opens
+candidates. At zero the row is left out. `/polestar questlog` opens
 the quest room even when its cleanup list is empty; its finished-quest
 button reaches this guide. It considers the
 whole quest log, including quests outside the current zone and leveling
@@ -9741,7 +10150,13 @@ used by prerequisites and `turnedin` predicates is unchanged; Core does
 not recognize a particular generated guide's ID.
 
 The generated guide keeps its existing ID, `lookup/carried/log`, and groups
-quests at a shared ender from `RoutePlan.Ender`. `Polestar_FreeMode/Route.lua`
+quests at a shared ender from `RoutePlan.Ender`. Each turn-in's note carries
+the quest's `how` (the Codex's public words). A quest whose ender an item in
+the bags calls up wherever it is used (the Codex's `endItem`, #5239: Find the
+Gems at the bowl Talvash's Phial of Scrying calls up) is a step of its own
+first: use the item where you stand, then the turn-in, no waypoint. An
+ender inside a dungeon keeps the entrance's door floor (`z`, #5452: the
+Excavation Site's door over Thelgen Rock). `Polestar_FreeMode/Route.lua`
 supplies a quick provisional order using
 direct-distance estimates from the player's position. It refines a sparse
 set of travel costs: the player to each stop, and each stop to its two
@@ -9749,7 +10164,12 @@ nearest neighbors and its provisional successor. Other pairs use the
 direct-distance approximation. `Nav.EstimateTravelCooperative` runs the
 real transport planner with a yielding CPU clock; suspended time does not
 consume the search's CPU allowance. It does not consume the public API's
-estimate budget or short-lived cache. The final stop-order search uses
+estimate budget or short-lived cache. The edges from the player may use the
+Hearthstone and class teleports; the edges from a stop use the class
+teleports only (`later`: the route spends the Hearthstone once, a class
+teleport has no cooldown), so a teleport serves the stops after the near
+ones too (#5429: Teleport: Moonglade no longer pulls Teldrassil ahead of two
+hand-ins in Tanaris). The final stop-order search uses
 `Dungeons.PlanStops` with the same cooperative clock in `opts.pause`,
 alongside its existing capacity and seed options. Existing synchronous
 callers keep their behavior. The job targets three milliseconds of work
@@ -9899,7 +10319,9 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
 - **Why** (`Order.Why`, `Free.Why`, `Free.Reasons`). The 1-3 strongest reasons
   a quest comes where it does, against the quests after it: pinned; N
   hand-ins at one stop; ready to hand in; N of your quests here; hand-in on
-  the way; started; nearest; most XP for the trip (the order's own score:
+  the way; started; in your party too (a group's quest in its place because a
+  party member has it too); waits for a group (a group's quest in the last
+  tier; never on the first quest); nearest; most XP for the trip (the order's own score:
   Balanced's with its weights); kept while you walk (the hold, when nothing
   else says it). The first quest's step carries them as `chosen` ("Why first:
   …"), the Engine's view passes it on and the guide window shows it as one dim
@@ -9969,10 +10391,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   state by each step's key wherever it moved, `Own.matchKeys`). A click on the
   step (which pins it), the skip's Undo or a pin brings it back.
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
-  is on the menu holds "Free mode page" (the page's Your quests), "Turn off
-  Free mode" (its tooltip the guide it goes back to), the three orders
-  ("Order: balanced", "Order: nearest first", "Order: most XP a minute first",
-  the one in use checked) and "Bring back left-out quests (N)"; with no guide
+  is on the menu holds "Free mode settings" (the page's Your quests), the
+  order in use ("Order: balanced", "Order: nearest first" or "Order: most XP
+  a minute first"; a click moves on to the next, `Free.NextPick`, the menu
+  kept open by the row's `keepOpen`), "Bring back
+  left-out quests (N)" and "Turn off Free mode" (its tooltip the guide it
+  goes back to); with no guide
   open, the empty card's "Or follow your own quests: Free mode".
   Starting Free mode shows no banner: its tab and the step's "Why first:" line
   say it. Free mode's tab and, in Atlas, the window's header glyph are the
@@ -10822,7 +11246,8 @@ module's setting of the same label that the words asked about match alike
 (half a point), then the filler decides: "text size", or a German "Wo ist
 die Textgröße?", finds Theme's Text size before a toast's or a tracker's. A control
 named whole, every word of its label or of one of its search terms of two
-words or more asked for (filler aside; whole or its start, or through a
+words or more asked for (filler and the word Polestar aside: "sounds" names
+Polestar sounds; whole or its start, or through a
 word's other forms or synonyms, never a typo: "slow" is not "Glow"), adds 50: "where is the xp
 tracker" puts XP tracker before the tracker's other rows, "arrow" Show
 arrow before the rows that only hold the word. A question asking to switch something
@@ -11140,7 +11565,9 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
                -- made: the recipe's casts counted (never guessed from the skill); left: the crafts the skill still takes
   get      = { items = { { item, name, quality, need, have, goalIndex, done,
                ways = { { way = "gather"|"buy"|"vendor", current, goalIndex, verb = "mine"|"herb"|"skin"|"fish"|
-                          "disenchant"|"make"|"farm", npc, map, minutes, rate, levels, copper, areas } } } } }
+                          "disenchant"|"make"|"farm", npc, map, minutes, rate, levels, copper, priceFrom, areas } } } } }
+               -- priceFrom: Materials.Price's source; a buy way's line names the addon ("about 3g from TSM"), else
+               --   "at your last search"
                -- areas (a gathering area goal: KC.Areas over Engine.AreaChoices) = { verb, list = up to 3 of
                --   { i, name, count, levels, safeFrom, minutes, here, best, current }, safeFrom, safeZone (with none
                --   safe yet: "No safe veins yet  ·  Durotar from level 8"), out = { name, next, i }, what (the
@@ -11292,9 +11719,12 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   `UI.WhileHereToast`) says a new line once, slides down into place as it
   fades in, and leaves after 8 s (`toasts.whilehere.seconds`, Stays for in
   the Guide page's Dynamic Questing section; held under the cursor) or with
+  the line; with `behavior.whileHereToast` off ("Toast for a new
+  suggestion" there) it never shows and the window's panel alone lists
   the line. It has no look of its own (0.3.8): the theme's and the shared
-  toast style (`UI.Toasts.Attach(..., { shared = true })`); only its time and
-  its place (`toasts.whilehere.point`, a mover) are the player's. In the
+  toast style (`UI.Toasts.Attach(..., { shared = true })`); only whether it
+  shows, its time and its place (`toasts.whilehere.point`, a mover) are the
+  player's. In the
   house look (`Theme.House("toastBand")`) a band over the card says it in the
   alerts' anatomy (`W.Night`, the glyph in a ring, the rim): 360 wide,
   "While you're here · 15 yd" over the line, which wraps onto a second one;
@@ -11330,9 +11760,20 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   of the screen's height (0.5; 0.3 to 1 in Options > Guide window > Window,
   read in pixels and typed in pixels there, in the window's own units, so
   its scale and the UI scale count), less the class quest card's room while
-  it shows above or below the window (`ClassToast.Reserved`, #1066), the goals
+  it shows above or below the window (`ClassToast.Reserved`, #1066) and what
+  a layout hangs under the window (`GF.Below`: Atlas's joined Journey), the goals
   area giving up the difference (never below 72 px), the header, the tip
-  and everything under the card staying whole. `ui.heightMode` (#1067):
+  and everything under the card staying whole. The cap holds the whole window
+  (#3007, Fitz: "cap the whole window"): when the parts around the goals (an
+  open tip, the class card, the journey, While you're here, Up next) leave the
+  goals area less than its 72 px (or less than it needs), the goals show
+  whole and the whole body scrolls inside the cap instead, one scroll at a
+  time: the body is the scroll child of `GF.bodyView` (`parts.view`, a
+  `W.Scroll` between the bars, which clips it), with the wheel while there is
+  more to see, its bar, the current goal (or an opened "Then:" line) kept in
+  sight (`followCurrent`), the name targets and the gamepad's focus only on
+  what shows (the gamepad scrolls every area holding its focus, innermost
+  first). Under the cap the area is the body's own size and nothing moves. `ui.heightMode` (#1067):
   "fit" (Follows the step, the default) as above; "fixed" keeps the window
   at that height for a short step too (the progress bar under the last goal
   or, `ui.footAt` "edge", on the window's edge), resized by the grip; "auto"
@@ -13154,7 +13595,16 @@ was already built without it.
   gives it to the arrow, so the walk ends at the door. Every
   NPC placed in an instance (`npcs.json` `instances`, from QuestieDB and
   recordings, or the web database's `location` naming an `AreaTable` area of the
-  instance's map) belongs to it: its drops carry the instance. An instance's
+  instance's map) belongs to it: its drops carry the instance. Where an
+  instance's wings each have their own way in (Dire Maul's East, West and
+  North portals), the table entry's `doors` carry their `wing` and its
+  `wings` list which wing each NPC and object is in (CMaNGOS classic-db's
+  spawns, cross-checked against warcraft.wiki.gg and players' recordings);
+  the Codex's records of that instance take it (`wing`, packed as a `w<wing>`
+  tail), and `Dungeons.EntranceFor(key, wings)` sends Lookup's targets
+  (`Dungeons.InsideEntrance`, the instance drop rows) and the pick-up guide
+  (`Dungeons.QuestWings`) to that wing's door, the nearest door only when
+  the wing is unknown. An instance's
   boss or mob the data ranks rare is not a rare unless RareScanner lists it.
   `--local-extras` takes the instances from AtlasLoot and `dungeons.json`
   instead.
@@ -13265,6 +13715,10 @@ was already built without it.
   the pack's quest record carries them as `l<line>,<rank>`), `parent` = a
   child quest's parent, which must be in the log for its giver to offer it
   (`u<quest>` in the pack; Lookup's pick-up accepts carry it as `parent`),
+  `endItem` = the item that calls the quest's ender up wherever it is used
+  (`E<item>` in the pack, from a `quests.json` correction: Talvash's Phial of
+  Scrying for Find the Gems, #5239; the hand-in guide hands it in where the
+  player stands while the bags hold it),
   and `web` on each quest Forever's zone,
   dungeon and raid lists carry: `{ zone, type, side, choices, items, money,
   rep }`, the zone or instance category and the list's rewards, read by the

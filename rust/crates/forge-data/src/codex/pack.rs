@@ -237,6 +237,13 @@ fn coord(v: &V) -> String {
 	num_str(math_round(v.num() * 10.0))
 }
 
+/// A spawn point's coordinate, in tenths like `coord` but kept to hundredths ("269.7", decoded as 26.97): a place
+/// moved onto a spawn (heights.rs, #4752) stands on its floor only at the spawn's own point, and a tenth of a
+/// percent is up to 5 yd; places from the clusters have one decimal and pack as before.
+fn spawn_coord(v: &V) -> String {
+	num_str(math_round(v.num() * 100.0) / 10.0)
+}
+
 fn from_letters(from: &V) -> Result<String, String> {
 	let mut out = String::new();
 	for f in from.items() {
@@ -306,9 +313,9 @@ fn encode_item(rec: &V) -> Result<String, String> {
 	Ok(parts.join(";"))
 }
 
-/// A record's spawns as "map,f,x,y,x,y" groups (one per map and frame, in first-seen order), then its heights
-/// field: `z` and one height per point in the groups' order ("" for a point without one), only when some point
-/// has one (#1024; Lookup/Codex.lua decodeSpawns).
+/// A record's spawns as "map,f,x,y,x,y" groups (one per map and frame, in first-seen order; `spawn_coord`), then
+/// its heights field: `z` and one height per point in the groups' order ("" for a point without one), only when
+/// some point has one (#1024; Lookup/Codex.lua decodeSpawns).
 fn encode_spawns(spawns: &V) -> Result<Vec<String>, String> {
 	let mut groups: Vec<(String, Vec<String>, Vec<String>)> = Vec::new();
 	let mut any_z = false;
@@ -323,8 +330,8 @@ fn encode_spawns(spawns: &V) -> Result<Vec<String>, String> {
 				groups.len() - 1
 			}
 		};
-		groups[i].1.push(coord(&s.get("x")));
-		groups[i].1.push(coord(&s.get("y")));
+		groups[i].1.push(spawn_coord(&s.get("x")));
+		groups[i].1.push(spawn_coord(&s.get("y")));
 		let z = num(&s.get("z"))?;
 		any_z |= !z.is_empty();
 		groups[i].2.push(z);
@@ -358,9 +365,17 @@ fn encode_npc(rec: &V) -> Result<String, String> {
 	if rec.get("subName").truthy() {
 		parts.push(format!("t{}", esc(&rec.get("subName"))));
 	}
-	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>, last.
+	// The quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants): v<quest>.
 	if rec.get("vendorAfter").num() > 0.0 {
 		parts.push(format!("v{}", num(&rec.get("vendorAfter"))?));
+	}
+	// How many spawn points it has (#5242): c<count>, after v.
+	if rec.get("spawnCount").num() > 0.0 {
+		parts.push(format!("c{}", num(&rec.get("spawnCount"))?));
+	}
+	// The wing of its instance it is in (Dire Maul's east, west or north, #5460): w<wing>, last.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }
@@ -376,6 +391,10 @@ fn encode_object(rec: &V) -> Result<String, String> {
 	// number, so a reader before it reads no point from it.
 	if rec.get("instance").truthy() {
 		parts.push(format!("i{}", esc(&rec.get("instance"))));
+	}
+	// The wing of that instance it is in (Dire Maul's, #5460): w<wing>, after it.
+	if rec.get("wing").truthy() {
+		parts.push(format!("w{}", esc(&rec.get("wing"))));
 	}
 	Ok(parts.join(";"))
 }
@@ -464,6 +483,13 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("repFaction").truthy() && rec.get("repStanding").truthy() {
 		parts.push(format!("r{},{}", num(&rec.get("repFaction"))?, num(&rec.get("repStanding"))?));
 	}
+	// Acceptance reputation: G<faction>,<standing>[,<points into standing>].
+	let accept_rep = rec.get("acceptRep");
+	if accept_rep.truthy() {
+		let gate = format!("G{},{}", num(&accept_rep.get("faction"))?, num(&accept_rep.get("standing"))?);
+		let points = accept_rep.get("points");
+		parts.push(if points.truthy() { format!("{gate},{}", num(&points)?) } else { gate });
+	}
 	if rec.get("xp").num() > 0.0 {
 		parts.push(format!("x{}", num(&rec.get("xp"))?));
 	}
@@ -487,6 +513,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("how").truthy() {
 		parts.push(format!("h{}", esc(&rec.get("how"))));
 	}
+	// The facts about taking it, shown on its accept (merge.rs `public_how_accept`, #4898): q<text>. An older reader
+	// skips it (no objective kind or quest field is q; d is `direct` below, b `byLetter`).
+	if rec.get("howAccept").truthy() {
+		parts.push(format!("q{}", esc(&rec.get("howAccept"))));
+	}
 	// Handed in at one talk, never in the log (#2686: Bloodpetal Sprouts): `d`. An older reader skips it (no objective
 	// kind is d).
 	if rec.get("direct").truthy() {
@@ -503,6 +534,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("unseen").truthy() {
 		parts.push("n".into());
 	}
+	// The item that calls its ender up wherever it is used (merge.rs, quests.json `endItem`: Talvash's Phial of
+	// Scrying for Find the Gems, #5239): E<item> (not `b`, byLetter's). An older reader skips it (no objective kind is E).
+	if rec.get("endItem").num() > 0.0 {
+		parts.push(format!("E{}", num(&rec.get("endItem"))?));
+	}
 	// Done before something wears off (merge.rs `public_timed`: Mother's Milk's poison): `w`. An older reader skips it
 	// (no objective kind is w).
 	if rec.get("timed").truthy() {
@@ -517,6 +553,22 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	// kind is y).
 	if rec.get("repeatable").truthy() {
 		parts.push("y".into());
+	}
+	// The instance whose first visit opens its offer (merge.rs `public_enter_first`, #5278: A Reliquary of Purity after a
+	// Dire Maul visit): V<instance map id>. Upper case: an older reader skips it (no objective kind is upper case).
+	if rec.get("enterFirst").num() > 0.0 {
+		parts.push(format!("V{}", num(&rec.get("enterFirst"))?));
+	}
+	// What it needs in the bags that it does not give (merge.rs `public_bring`, #5218: Fire Plume Forged's 2 Thorium
+	// Bars): B<item>,<count>,<item>,<count>... Upper case, as above.
+	let bring = rec.get("bring").items();
+	if !bring.is_empty() {
+		let mut v = Vec::new();
+		for b in bring.iter() {
+			v.push(num(&b.get("item"))?);
+			v.push(num(&b.get("count"))?);
+		}
+		parts.push(format!("B{}", v.join(",")));
 	}
 	// What kind of quest it is (questlog.rs): K<code>, none for solo. Upper case, as every field below: an older reader
 	// skips them (no objective kind is upper case).
@@ -1068,6 +1120,12 @@ mod tests {
 	}
 
 	#[test]
+	fn a_spawn_point_moved_onto_a_spawn_keeps_its_hundredths_and_a_cluster_s_packs_as_before_4752() {
+		let spawns = forge_guide::js::parse_json(r#"[{ "map": 2548, "x": 26.97, "y": 34.68, "f": null, "z": 181.6 }, { "map": 2548, "x": 26.6, "y": 34.3, "f": null }]"#).unwrap();
+		assert_eq!(encode_spawns(&spawns).unwrap(), vec!["2548,,269.7,346.8,266,343".to_string(), "z181.6,".to_string()]);
+	}
+
+	#[test]
 	fn a_quest_record_ends_with_the_profession_it_needs_1913() {
 		let line = |extra: &str| {
 			let rec = forge_guide::js::parse_json(&format!(
@@ -1079,6 +1137,14 @@ mod tests {
 		assert!(line(r#", "skill": 171, "skillLevel": 210"#).ends_with(";x4950;l171,210"), "Badlands Reagent Run II: Alchemy 210");
 		assert!(line(r#", "skill": 171, "skillLevel": null"#).ends_with(";x4950;l171,"), "no rank in the data");
 		assert!(line("").ends_with(";x4950"), "no profession: no field");
+	}
+
+	#[test]
+	fn quest_accept_reputation_packs_separately_from_reward_reputation() {
+		let rec = forge_guide::js::parse_json(r#"{ "id": 86752, "repFaction": 42, "repStanding": 6, "acceptRep": { "faction": 576, "standing": 4 } }"#).unwrap();
+		assert!(encode_quest(&rec).unwrap().ends_with(";r42,6;G576,4"));
+		rec.get("acceptRep").set("points", 100.0);
+		assert!(encode_quest(&rec).unwrap().ends_with(";r42,6;G576,4,100"));
 	}
 
 	#[test]
@@ -1106,6 +1172,8 @@ mod tests {
 		};
 		assert!(line(r#", "direct": true"#).ends_with(";x5300;d"), "Bloodpetal Sprouts: handed in at one talk");
 		assert!(line("").ends_with(";x5300"), "taken into the log: no field");
+		assert!(line(r#", "endItem": 7667"#).ends_with(";x5300;E7667"), "an ender an item calls up (#5239)");
+		assert!(line(r#", "endItem": 7667, "byLetter": true"#).ends_with(";x5300;E7667;b"), "beside byLetter's `b`");
 	}
 
 	#[test]

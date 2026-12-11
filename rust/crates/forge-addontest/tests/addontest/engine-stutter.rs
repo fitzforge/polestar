@@ -290,12 +290,16 @@ fn the_while_here_build_reads_the_quest_log_once() {
 		C_QuestLog.GetNumQuestLogEntries = function(...) reads = reads + 1 return n(...) end
 		local list = {{}}
 		stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.5)
+		local noopReads = reads
+		reads = 0
+		stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.5)
 		for _, e in ipairs(E.GetWhileHereList and E.GetWhileHereList() or {{}}) do list[#list + 1] = e.quest or (e.goal and e.goal.quest) or e.kind end
-		emit({{ reads = reads, step = E.GetStepIndex(), lines = #list }})"#
+		emit({{ noopReads = noopReads, reads = reads, step = E.GetStepIndex(), lines = #list }})"#
 		),
 	);
-	// Base: 7 reads of the log over the update.
-	assert_eq!(out, json!({ "reads": 3, "step": 1, "lines": 3 }));
+	// Base: 7 reads of the log over the update. An unchanged QUEST_LOG_UPDATE skips hereBuild (2 reads);
+	// a real hereBuild (triggered here by ZONE_CHANGED_NEW_AREA) still reads the log once per pass (3 reads).
+	assert_eq!(out, json!({ "noopReads": 2, "reads": 3, "step": 1, "lines": 3 }));
 }
 
 // Background tabs and While-here candidate scans wait during combat (Compat.InCombat),
@@ -493,4 +497,72 @@ fn in_combat_the_map_layer_waits_and_catches_up_on_leaving_combat() {
 		),
 	);
 	assert_eq!(out, json!({ "stepInCombat": 1, "updatesInCombat": 0, "updatesAfterRegen": 1 }));
+}
+
+#[test]
+fn quest_log_refresh_reads_the_end_of_each_burst_and_allows_an_update_during_refresh() {
+	let out = run(
+		vec![Addon::files("Polestar", &["Core/Init.lua"])],
+		r#"
+		local events, seen = 0, {}
+		Polestar.RegisterEvent("QUEST_LOG_UPDATE", function() events = events + 1 end)
+		Polestar.On("QUEST_LOG_REFRESH", function()
+			seen[#seen + 1] = events
+			if #seen == 1 then stub.fire("QUEST_LOG_UPDATE") end
+		end)
+		for _ = 1, 50 do stub.fire("QUEST_LOG_UPDATE") end
+		local immediate = { events, #seen }
+		stub.advance(0.1)
+		stub.fire("QUEST_LOG_UPDATE")
+		stub.advance(0.1)
+		emit({ immediate, seen })
+		"#,
+	);
+	assert_eq!(out, json!([[50, 0], [50, 51, 52]]));
+}
+
+// Fitz's 0.4.3-rc probe (#4121): the kill that completed the Charred Vale's step, still in the fight, planned the next
+// step's route in the kill's frame (WAYPOINT_CHANGED -> Travel.Replan, ~2.4 ms of the 8.1 ms the step change cost),
+// with the Engine's evaluation and the step's render. In a fight the plan is made a few frames later
+// (Travel.FIGHT_PLAN_DELAY), once, and it is the route planned at once out of a fight.
+#[test]
+fn a_target_set_in_a_fight_is_planned_a_few_frames_later_to_the_same_route_4121() {
+	let Some(out) = crate::mage_teleports::run(
+		"Alliance",
+		"Human",
+		"Warrior",
+		30,
+		r#"
+		flights("all")
+		local function route()
+			local legs, ci = N.GetRoute()
+			if not legs then return false end
+			local out = {}
+			for i = ci or 1, #legs do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label end
+			return out
+		end
+		local plans, real = 0, N.PlanRoute
+		N.PlanRoute = function(...) plans = plans + 1 return real(...) end
+		local ironforge = { 1455, 30, 60 }
+		w.moveTo(1429, 42, 65)
+		N.SetTarget(ironforge[1], ironforge[2], ironforge[3], "Target"); stub.advance(0.1)
+		local calm = route()
+		N.SetTarget(1429, 45, 65, "Near"); stub.advance(0.1)
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED"); stub.advance(0.1)
+		plans = 0
+		N.SetTarget(ironforge[1], ironforge[2], ironforge[3], "Target")
+		local kill = plans
+		stub.advance(0.05)
+		local next = plans
+		for _ = 1, 3 do stub.advance(0.05) end
+		emit({ calm = calm, kill = kill, nextFrame = next, soon = route(), plans = plans })"#,
+	) else {
+		return;
+	};
+	assert!(out["calm"].as_array().is_some_and(|l| l.len() > 1), "out of a fight the target has a route: {out}");
+	assert_eq!(out["kill"], 0, "the frame that set the target in the fight plans nothing: {out}");
+	assert_eq!(out["nextFrame"], 0, "nor the frame after it, the step's render's: {out}");
+	assert_eq!(out["soon"], out["calm"], "0.2 s later, still in the fight: the route planned out of a fight: {out}");
+	assert_eq!(out["plans"], 1, "one plan: {out}");
 }

@@ -209,9 +209,12 @@ SKIN_PALETTES.blizzard = gamePalette({
 -- 0.09 0.09 0.19, as its grey tile draws it) under the guide window and the
 -- toasts, the dialog box's black over it on the big windows; gold labels
 -- (GameFontNormal), the quest log's gold title highlight for selection and
--- its silver one under the cursor; the resting chat tab's muted gold.
+-- its silver one under the cursor; the resting chat tab's muted gold. The
+-- big windows' detail panes (pane) take the dialog box's black as it reads
+-- over the ground (#05050b in game), not the tooltip colour.
 SKIN_PALETTES.classic = gamePalette({
 	bg = hex("0D0D1C", 0.92), bgBottom = hex("0D0D1C", 0.92), panel = hex("171730", 0.95), menuBg = hex("171730"), sidebar = hex("000000", 0),
+	pane = hex("05050B", 0.95),
 	icon = hex("FFD100"), iconHover = hex("FFFFFF"), tabRest = hex("B8A14F"), rowLabel = hex("FFD100"), navRest = hex("FFD100"),
 	cardTitle = hex("FFD100"),
 	separator = hex("969696", 0.35), divider = hex("969696", 0.25), accentLine = hex("969696", 0.6),
@@ -726,9 +729,12 @@ local HOUSE_EXTRA = {
 	-- Polestar's experimental guides' chip: a scheme or skin without its own
 	-- shows it in its dungeon violet.
 	experimental = "dungeon",
+	-- The ground of a window's detail pane (the guide menu's and Lookup's
+	-- right side): the panel colour, unless the look's windows read darker.
+	pane = "panel",
 }
 -- Those a non-house skin falls back on too.
-local SKIN_EXTRA = { "closeFill", "closeEdge", "closeGlyph", "experimental" }
+local SKIN_EXTRA = { "closeFill", "closeEdge", "closeGlyph", "experimental", "pane" }
 
 -- Menus and popups open over other frames (a panel marked psMenu: the
 -- dropdown menus, a setting's cog, Quick settings; the tooltip too): their
@@ -1083,6 +1089,52 @@ function Theme.Palette()
 	return P
 end
 
+-- Skin `id` (its saved variant; `scheme` for the player's on a look drawn
+-- on Polestar's own) answering for the skin in use while fn(...) runs, as on
+-- a picker card: Theme.SkinId, SkinKey, Palette, Color, SkinMedia,
+-- SkinToken and the fonts give that skin's; nothing is switched, saved or
+-- repainted. The waypoint arrow draws in a theme of its own this way
+-- (nav.arrowTheme, Nav/Arrow.lua). A skin not registered (its addon not
+-- loaded yet), failed or hidden stands for the skin in use, an unknown
+-- scheme for the player's. Its palettes are kept while the live one is,
+-- unless ns.Get answers other values (a profile's card): then each is its
+-- own. -> fn's results
+-- (In a block of its own: off the main chunk's locals.)
+do
+	local drawnAs = { pals = {}, get = ns.Get }
+	local function drawnAsDone(wasId, wasPal, ok, ...)
+		drawing.id, drawing.pal = wasId, wasPal
+		if not ok then error((...), 0) end
+		return ...
+	end
+	function Theme.DrawAs(id, scheme, fn, ...)
+		local live = Theme.SkinId()
+		if not (type(id) == "string" and SKINS[id] and not FAILED[id] and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then id = live end
+		-- A scheme only on a look drawn on Polestar's own that brings none of its own (as the player's scheme).
+		local s = SKINS[id]
+		if s and (baseOf(s) ~= "polestar" or (not s.builtin and field(s, "scheme"))) then scheme = nil end
+		if not (type(scheme) == "string" and (SCHEMES[scheme] or (scheme == "ellesmere" and S))) then scheme = nil end
+		local real = ns.Get == drawnAs.get
+		if real and id == live and not scheme then return fn(...) end
+		local pal
+		if real then
+			local base = Theme.Palette()
+			if drawnAs.base ~= base then drawnAs.base, drawnAs.pals = base, {} end
+			local key = scheme and (id .. "\n" .. scheme) or id
+			pal = drawnAs.pals[key]
+			if not pal then
+				pal = resolve(id, scheme)
+				drawnAs.pals[key] = pal
+			end
+		else
+			pal = resolve(id, scheme)
+		end
+		local wasId, wasPal = drawing.id, drawing.pal
+		drawing.id, drawing.pal = id, pal
+		return drawnAsDone(wasId, wasPal, pcall(fn, ...))
+	end
+end
+
 function Theme.Accent()
 	local c = Theme.Palette().accent
 	return c[1], c[2], c[3]
@@ -1117,11 +1169,25 @@ end
 -- moved toward the text colour until it reads at 4.5:1 on the lightest
 -- ground (the subject colours' floor), and on the darker of the window and
 -- panel grounds too, where a light skin's dark text reads worst. -> r, g, b
-function Theme.Legible(r, g, b)
-	local pal = Theme.Palette()
-	r, g, b = liftTo(lightestOf(pal), pal.text, { r, g, b })
-	local bg, panel, black = pal.bg, pal.panel, { 0, 0, 0 }
-	return liftTo(Theme.Contrast(bg, black) <= Theme.Contrast(panel, black) and bg or panel, pal.text, { r, g, b })
+do
+	local groundsByPal = setmetatable({}, { __mode = "k" })
+	local black, scratch = { 0, 0, 0 }, { 0, 0, 0 }
+	function Theme.Legible(r, g, b)
+		local pal = Theme.Palette()
+		local gnd = groundsByPal[pal]
+		if not gnd then
+			local bg, panel = pal.bg, pal.panel
+			gnd = {
+				light = lightestOf(pal),
+				dark = Theme.Contrast(bg, black) <= Theme.Contrast(panel, black) and bg or panel,
+			}
+			groundsByPal[pal] = gnd
+		end
+		scratch[1], scratch[2], scratch[3] = r, g, b
+		r, g, b = liftTo(gnd.light, pal.text, scratch)
+		scratch[1], scratch[2], scratch[3] = r, g, b
+		return liftTo(gnd.dark, pal.text, scratch)
+	end
 end
 
 -- The game's tooltip keeps its own dark ground in every look (the client's
@@ -1522,10 +1588,31 @@ function Theme.Metric(key, house)
 end
 
 -- The bundled fonts cover Latin, Greek and Cyrillic; these locales need
--- the client font.
+-- the game's font for their language.
 local CJK = { zhCN = true, zhTW = true, koKR = true }
 
+-- The game's text font for each language the Latin clients' font (FRIZQT__)
+-- has no letters for, as the game's own fonts name it
+-- (Blizzard_Fonts_Shared/Shared/GameFonts.xml); every client has these files.
+Theme.LANGUAGE_FONTS = {
+	koKR = "Fonts\\2002.TTF", zhCN = "Fonts\\ARKai_T.ttf", zhTW = "Fonts\\blei00d.TTF", ruRU = "Fonts\\FRIZQT___CYR.TTF",
+}
+
+-- The language whose game font Polestar's text is drawn in: the one the
+-- Language setting shows when it is one of those (Russian or Korean chosen
+-- on an English client: the client's own font draws them as boxes), else
+-- the client's.
+function Theme.FontLanguage()
+	local client = GetLocale and GetLocale()
+	local names = ns.Names
+	local shown = names and names.Language and names.Language()
+	if shown ~= client and Theme.LANGUAGE_FONTS[shown] then return shown end
+	return client
+end
+
 local function gameFont()
+	local lang = Theme.FontLanguage()
+	if lang ~= (GetLocale and GetLocale()) then return Theme.LANGUAGE_FONTS[lang] end
 	return STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF"
 end
 
@@ -1578,43 +1665,56 @@ function Theme.TextScope(frame, key)
 	for f in pairs(Fonts.outside) do Fonts.outside[f] = nil end
 end
 
--- The size setting a string follows: its scoped window's, else nil. Found
--- from the scoped windows down (their own child frames), never by walking up
--- from the string: Polestar's strings on the world map would read the map's
--- frames (Nav/MapCanvas reads only what it must there). A parent seen
--- outside every scope stays outside: the guide window reparents nothing.
+-- The size setting a string follows: its scoped window's, else nil. Walks up
+-- from the string's parent until it hits a cached frame, a scope root, or a
+-- boundary (UIParent / WorldMapFrame / its canvas), caching every visited
+-- frame so creating hundreds of rows (StepList, Options, Lookup) stays O(1)
+-- amortized without ever calling methods on Blizzard's world map frames.
 do
-	local markChildren
-	local function markScope(frame, key)
-		local own = Fonts.scopes[frame]
-		if own ~= nil then key = own end
-		Fonts.frames[frame] = key
-		markChildren(key, frame:GetChildren())
-	end
-	-- The children as GetChildren returns them, with no table made: a lookup
-	-- that misses walks every scoped window, and the settings window's rows miss
-	-- often as they are built. Within a pass over every string (Fonts.pass:
-	-- false until its walk, true after it) the frames stand still, so the pass
-	-- walks once and a parent the walk did not reach is outside: a look
-	-- setting changed with the settings window open walked the scoped windows
-	-- once for each of its hundreds of rows' parents (Fitz's 0.4.3-rc probe,
-	-- 427 ms frames).
-	function markChildren(key, ...)
-		for i = 1, select("#", ...) do markScope((select(i, ...)), key) end
-	end
+	local chain = {}
 	function Fonts.scopeOf(region)
 		local p = region.GetParent and region:GetParent()
 		if not p then return nil end
 		local key = Fonts.frames[p]
 		if key ~= nil then return key or nil end
 		if Fonts.outside[p] then return nil end
-		if Fonts.pass ~= true then
-			for frame, k in pairs(Fonts.scopes) do markScope(frame, k) end
-			if Fonts.pass == false then Fonts.pass = true end
+		local scopes, frames, outside = Fonts.scopes, Fonts.frames, Fonts.outside
+		if next(scopes) == nil then return nil end
+		local wm = WorldMapFrame
+		local wmScroll = wm and wm.ScrollContainer
+		local wmCanvas = wm and wm.GetCanvas and wm:GetCanvas()
+		local cur, n, found = p, 0, nil
+		while cur and n < 24 do
+			local own = scopes[cur]
+			if own ~= nil then
+				found = own
+				break
+			end
+			local cached = frames[cur]
+			if cached ~= nil then
+				found = cached
+				break
+			end
+			if cur == UIParent or cur == wm or cur == wmScroll or cur == wmCanvas or outside[cur]
+				or (cur.IsForbidden and cur:IsForbidden()) then
+				break
+			end
+			n = n + 1
+			chain[n] = cur
+			cur = cur.GetParent and cur:GetParent()
 		end
-		key = Fonts.frames[p]
-		if key == nil then Fonts.outside[p] = true end
-		return key or nil
+		if found ~= nil then
+			for i = 1, n do
+				frames[chain[i]] = found
+				chain[i] = nil
+			end
+			return found or nil
+		end
+		for i = 1, n do
+			outside[chain[i]] = true
+			chain[i] = nil
+		end
+		return nil
 	end
 end
 
@@ -1644,11 +1744,10 @@ local function resolveFace(v)
 end
 
 -- A family's file at a weight ("regular", "medium", "semibold"); the game's
--- font for "game" and on clients the bundled faces cannot draw.
+-- font for "game" and for languages the bundled faces cannot draw.
 local function facePath(face, weight)
-	local locale = GetLocale and GetLocale()
 	local fam = FAMILIES[face]
-	if not fam or CJK[locale] then return gameFont() end
+	if not fam or CJK[Theme.FontLanguage()] then return gameFont() end
 	return fam[weight or "medium"] or fam.medium
 end
 
@@ -1690,23 +1789,32 @@ function Theme.FontSpec(role, scale)
 		local ok, path, flag = pcall(S.GetFont)
 		if ok and type(path) == "string" then return path, size, outline ~= "" and outline or flag or "" end
 	end
-	local locale = GetLocale and GetLocale()
+	local locale = Theme.FontLanguage()
 	local face = heading and resolveFace(heading) or Theme.FontKey()
-	-- The ruRU client font (FRIZQT___CYR) has no middle dot, which the UI and
-	-- guide text use as a separator, and Open Sans has no arrow (U+2192), which
-	-- the Russian guide texts use; Fira Sans has both and covers Cyrillic.
+	-- The Russian game font (FRIZQT___CYR: a ruRU client's, or Russian shown
+	-- on another) has no middle dot, which the UI and guide text use as a
+	-- separator, and Open Sans has no arrow (U+2192), which the Russian guide
+	-- texts use; Fira Sans has both and covers Cyrillic.
 	-- Only when the skin picks the face: a font the player chose stays.
 	local f = heading or get("ui.font")
 	if (face == "game" or face == "opensans") and locale == "ruRU" and (f == nil or f == "skin") then face = "fira" end
+	-- Turkish has no client: it is shown with the Language setting, on a
+	-- client whose Latin font (FRIZQT__) has no ğ, ş, ı or İ. Fira Sans has them
+	-- (and the dot and the arrow). Only when the skin picks the face, as above.
+	local names = ns.Names
+	local shown = names and names.Language and names.Language()
+	if face == "game" and shown == "trTR" and locale ~= "ruRU" and (f == nil or f == "skin") then face = "fira" end
 	return facePath(face, spec[1]), size, outline
 end
 
--- Polestar's faces, and a Latin or Cyrillic client's own font, have no
--- Hangul, kana or Chinese characters, and a font set by its file keeps none
--- of the game's per-script fallback, so a Chinese name came out as boxes
--- (#353). Text with them takes the client's font for that script, as the
--- game's own font families name it (Blizzard_Fonts_Shared/Shared/Fonts.xml),
--- unless the client's own locale already draws that script. -> path | nil
+-- Polestar's faces, and a Latin or Cyrillic game font, have no Hangul, kana
+-- or Chinese characters, and a font set by its file keeps none of the game's
+-- per-script fallback, so a Chinese name came out as boxes (#353). Text with
+-- them takes the game's font for that script, as the game's own font
+-- families name it (Blizzard_Fonts_Shared/Shared/Fonts.xml): the shown
+-- language's when it writes that script (Traditional Chinese's for Chinese
+-- shown in it), none when that is the client's own (its font draws it).
+-- -> path | nil
 -- UTF-8 lead bytes E3-E9: U+3000-U+9FFF (CJK punctuation, kana, Chinese);
 -- EA-ED: U+A000-U+DFFF (Hangul syllables).
 local SCRIPT_FONTS = {
@@ -1719,8 +1827,11 @@ function Theme.ScriptFont(text)
 	if not at then return nil end
 	local b = text:byte(at)
 	local script = SCRIPT_FONTS[b >= 234 and "hangul" or "han"]
-	local locale = GetLocale and GetLocale()
-	if script.locales[locale] then return nil end
+	local lang = Theme.FontLanguage()
+	if script.locales[lang] then
+		if lang == (GetLocale and GetLocale()) then return nil end
+		return Theme.LANGUAGE_FONTS[lang]
+	end
 	return script.path
 end
 
@@ -1871,10 +1982,19 @@ end
 -- that, and strings that take it later are left alone. The client's own
 -- fonts are always loaded. Font strings only: an edit box's text set again
 -- would run its search.
+-- Behind the loading screen of a login or reload that frame is not always
+-- enough: the faces load while it shows, and at a first login most of the
+-- guide window's text stayed blank until a tab switch set it again (#5293).
+-- So every string that takes an addon's face before the loading screen goes
+-- (LOADING_SCREEN_DISABLED, the first after the addon loads) is set again
+-- once it has gone: a frame later, and once more Fonts.SETTLE seconds on.
 Fonts.ready = {} -- addon font file -> true: its first frame has passed
 Fonts.waiting = {} -- addon font file -> true: strings wait for it
 Fonts.strings = setmetatable({}, { __mode = "k" }) -- fontString -> true: its text to set again
 Fonts.queued = false
+Fonts.loading = true -- the loading screen the addon loaded behind has not gone yet
+Fonts.early = setmetatable({}, { __mode = "k" }) -- fontString -> true: took an addon face behind it
+Fonts.SETTLE = 1
 function Fonts.again()
 	Fonts.queued = false
 	for path in pairs(Fonts.waiting) do
@@ -1888,7 +2008,9 @@ function Fonts.again()
 	end
 end
 function Fonts.later(fs, path)
-	if type(path) ~= "string" or Fonts.ready[path] or not path:find("^Interface\\AddOns\\") then return end
+	if type(path) ~= "string" or not path:find("^Interface\\AddOns\\") then return end
+	if Fonts.loading then Fonts.early[fs] = true end
+	if Fonts.ready[path] then return end
 	if not Fonts.queued then
 		if not (C_Timer and C_Timer.After) then return end
 		Fonts.queued = true
@@ -1897,6 +2019,23 @@ function Fonts.later(fs, path)
 	Fonts.waiting[path] = true
 	Fonts.strings[fs] = true
 end
+-- The strings that took an addon face behind the loading screen, set again.
+function Fonts.afterLoading()
+	for fs in pairs(Fonts.early) do
+		if fs.GetObjectType and fs:GetObjectType() == "FontString" then textAgain(fs) end
+	end
+end
+function Fonts.loaded()
+	if not Fonts.loading then return end
+	Fonts.loading = false
+	if not (C_Timer and C_Timer.After) then return end
+	ns.After(0, Fonts.afterLoading)
+	ns.After(Fonts.SETTLE, function()
+		Fonts.afterLoading()
+		Fonts.early = setmetatable({}, { __mode = "k" })
+	end)
+end
+if ns.RegisterEvent then ns.RegisterEvent("LOADING_SCREEN_DISABLED", Fonts.loaded) end
 
 -- Keep a widget's typography when the face already matches (e.g. a colour
 -- refresh or a reused map pin). A missing font may return false or raise.
@@ -2076,8 +2215,8 @@ function Theme.Font(fs, role)
 	if type(fs) ~= "table" or not fs.SetFont then return fs end
 	role = ROLES[role] and role or "body"
 	if fonted[fs] == nil and hooksecurefunc and fs.GetText then
-		hooksecurefunc(fs, "SetText", retext)
-		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", retext) end
+		hooksecurefunc(fs, "SetText", ns.Hook("hook SetText Theme", retext))
+		if fs.SetFormattedText then hooksecurefunc(fs, "SetFormattedText", ns.Hook("hook SetFormattedText Theme", retext)) end
 	end
 	fonted[fs] = role
 	paintFont(fs, role)
@@ -2118,14 +2257,30 @@ end
 -- Pixel-exact lines
 ---------------------------------------------------------------------------
 
--- One physical pixel in a region's coordinate space.
-function Theme.Pixel(region)
-	local scale = region and region.GetEffectiveScale and region:GetEffectiveScale() or 1
-	if PixelUtil and PixelUtil.GetNearestPixelSize then
-		local ok, v = pcall(PixelUtil.GetNearestPixelSize, 1, scale, 1)
-		if ok and v and v > 0 then return v end
+-- One physical pixel in a region's coordinate space (cached by effective scale;
+-- cleared on UI_SCALE_CHANGED / DISPLAY_SIZE_CHANGED).
+do
+	local pixelCache = {}
+	local function clearPixels()
+		for k in pairs(pixelCache) do pixelCache[k] = nil end
 	end
-	return 1
+	if ns.RegisterEvent then
+		ns.RegisterEvent("UI_SCALE_CHANGED", clearPixels)
+		ns.RegisterEvent("DISPLAY_SIZE_CHANGED", clearPixels)
+	end
+	function Theme.Pixel(region)
+		local scale = region and region.GetEffectiveScale and region:GetEffectiveScale() or 1
+		local hit = pixelCache[scale]
+		if hit then return hit end
+		if PixelUtil and PixelUtil.GetNearestPixelSize then
+			local ok, v = pcall(PixelUtil.GetNearestPixelSize, 1, scale, 1)
+			if ok and v and v > 0 then
+				pixelCache[scale] = v
+				return v
+			end
+		end
+		return 1
+	end
 end
 
 -- A border as four edge textures, kept on frame.psBorder: one physical
@@ -2563,8 +2718,11 @@ local SKIN_PAINT = {
 		inset = function(f)
 			fill(f):SetVertexColor(1, 1, 1, 0.04)
 		end,
+		-- Over its own window a faint wash; psOnWorld (the travel button under
+		-- the arrow, Nav/Prompts.lua) stands on the game world, bright ground
+		-- too: Halo's solid menu ground, so its words read there.
 		button = function(f)
-			fill(f):SetVertexColor(Theme.Color("control"))
+			fill(f):SetVertexColor(Theme.Color(f.psOnWorld and "menuBg" or "control"))
 			Theme.Border(f, Theme.Color("border"))
 			hoverWash(f)
 		end,
@@ -2749,10 +2907,10 @@ local function kitGameArt(f, o)
 		st[key] = a
 		ARTINFO[a] = { frame = f }
 		if f.HookScript then
-			f:HookScript("OnSizeChanged", function()
+			f:HookScript("OnSizeChanged", ns.Hook("size Theme f", function()
 				local info = ARTINFO[a]
 				if info and info.opts and a.tex:IsShown() then artLayout(a.tex, a.twin, info) end
-			end)
+			end))
 		end
 	end
 	local info = ARTINFO[a]
@@ -3388,7 +3546,7 @@ local RIVALS = {
 
 -- A skin's preset applies many settings at once (Theme.ApplySkinPreset):
 -- the palette is repainted once at its end, not once per setting.
-local batching, batchRefresh = false, false
+local Batch = { active = false, refresh = false, ends = {} }
 if ns.On then
 	ns.On("SETTING_CHANGED", function(path, value)
 		local rivals = RIVALS[path]
@@ -3399,8 +3557,8 @@ if ns.On then
 			if changed then return end
 		end
 		if Theme.IsLook(path) then
-			if batching then
-				batchRefresh = true
+			if Batch.active then
+				Batch.refresh = true
 			elseif LIVE[path] and ns.SettingLive and ns.SettingLive() then
 				queueLive()
 			else
@@ -3519,18 +3677,34 @@ if ns.RegisterEvent then
 	ns.RegisterEvent("DISPLAY_SIZE_CHANGED", function() Theme.Refresh() end)
 end
 
--- Settings written together (a skin's preset and its undo, Theme/SkinApi.lua):
--- the palette is repainted once at the end, not once per setting. -> pcall's
--- ok, err
-local function batch(fn)
-	batching, batchRefresh = true, false
+-- Settings written together (a skin's preset, its undo, a layout switch's
+-- defaults): Theme.Refresh() and listeners that register via Theme.OnBatchEnd
+-- (GuideFrame, Widgets) coalesce into one pass at the end instead of running
+-- once per setting. -> pcall's ok, err, refreshed
+function Theme.IsBatching() return Batch.active end
+function Theme.OnBatchEnd(fn)
+	if type(fn) == "function" then Batch.ends[#Batch.ends + 1] = fn end
+end
+function Batch.run(fn)
+	if Batch.active then
+		local ok, err = pcall(fn)
+		return ok, err, false
+	end
+	Batch.active, Batch.refresh = true, false
 	local ok, err = pcall(fn)
-	batching = false
-	if batchRefresh then
-		batchRefresh = false
+	Batch.active = false
+	local ends = Batch.ends
+	for i = 1, #ends do
+		local hok, herr = pcall(ends[i])
+		if not hok and geterrorhandler then geterrorhandler()(herr) end
+	end
+	local refreshed = false
+	if Batch.refresh then
+		Batch.refresh = false
+		refreshed = true
 		Theme.Refresh()
 	end
-	return ok, err
+	return ok, err, refreshed
 end
 
 -- For Theme/SkinApi.lua (the Skin API), which loads right after this file and
@@ -3571,7 +3745,7 @@ ns.ThemeInternal = {
 	veilAlpha = veilAlpha,
 	switchSkin = switchSkin,
 	type = type,
-	batch = batch,
+	batch = Batch.run,
 	field = field,
 	variantOf = variantOf,
 	previewing = previewing,

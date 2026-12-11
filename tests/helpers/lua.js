@@ -9,6 +9,7 @@
 //     saved: { Polestar: 'PolestarDB = { schema = 1, settings = {} }' },  // restored before ADDON_LOADED
 //     login: true,                           // fire PLAYER_LOGIN / PLAYER_ENTERING_WORLD after loading
 //     script: 'emit(Polestar.Engine.GetStepIndex())',
+//     env: { POLESTAR_STUB_STRICT: 'warn' },  // this run's environment over the process's (a value '' clears one)
 //   }).emitted;
 //
 // Addons load the way the client loads them: every file listed by the TOC, XML
@@ -156,7 +157,8 @@ function runAddon(opts = {}) {
 	const file = path.join(os.tmpdir(), `polestar-test-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.lua`);
 	fs.writeFileSync(file, program);
 	try {
-		const r = spawnSync(findLua(), [file], { encoding: 'utf8', cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+		const env = opts.env ? { ...process.env, ...opts.env } : undefined;
+		const r = spawnSync(findLua(), [file], { encoding: 'utf8', cwd: ROOT, maxBuffer: 64 * 1024 * 1024, env });
 		if (r.error) throw r.error;
 		if (r.status !== 0) {
 			const err = new Error(`Lua failed (exit ${r.status}):\n${r.stderr}\n${r.stdout}`);

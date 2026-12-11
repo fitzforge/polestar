@@ -114,7 +114,12 @@ function Gear.TooltipLine(link)
 		right = right .. " " .. L["at level"] .. " " .. r.minLevel
 		cr, cg, cb = color("warning", 0.98, 0.75, 0.3)
 	end
+	-- A piece for one hand weighed against a worn two-hander: "Off Hand" read
+	-- as if an off hand were worn and being replaced. The game's own word for
+	-- what it is measured against, "Two-Hand", says it.
 	local slotName = r.slot and not r.empty and Gear.SlotName(r.slot)
+	local twoHand = r.twoHand and _G.INVTYPE_2HWEAPON
+	if type(twoHand) == "string" and twoHand ~= "" then slotName = twoHand end
 	if slotName then right = right .. " · " .. slotName end
 	return PREFIX, right, cr, cg, cb, true
 end

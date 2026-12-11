@@ -323,91 +323,31 @@ local function checkable(mode)
 	return not ((C.InCombat and C.InCombat()) or (T and T.current))
 end
 
--- A check prices the quests' givers and enders from where the player stands
--- (Dungeons.PickupPlan -> ns.TravelCost -> Nav.EstimateTravel): each answer
--- Nav's cache lacks is a whole route plan, and a level-up empties the cache
--- (the walk's danger is the level's). Ragefire Chasm's at 15 was 12 plans in
--- one frame, 12-21 ms, 1.5 s after the level-up. So a check makes at most
--- PLANS_PER_FRAME new plans a frame, and keeps every answer it got (`kept`)
--- until it is done: a pass works its candidates out, an estimate it may not
--- make this frame answers nil and goes on a queue; the next frames make the
--- queued plans, PLANS_PER_FRAME a frame, and then a pass runs again on the
--- answers kept, until a pass needs none; then DT.Check runs on those answers
--- and finds the same card. A pickup plan made without a refused estimate is
--- kept too, as DT.Check would make it. Through 0.4.4.2 a pass was thrown away
--- at its first refusal and the next one asked again: at level 60 the plans
--- needed outnumbered both the passes (MAX_PASSES, two plans each) and Nav's
--- cache, so every login worked every candidate out 30 times (100-200 ms
--- frames) and then made the rest in one frame of over a second (harness).
+-- A check prices the quests' givers and enders from where the player stands,
+-- each answer Nav's cache lacks a whole route plan, and a level-up empties
+-- the cache (the walk's danger is the level's). Ragefire Chasm's at 15 was
+-- 12 plans in one frame, 12-21 ms, 1.5 s after the level-up. So a check makes
+-- at most PLANS_PER_FRAME new plans a frame and keeps every answer it got
+-- (Dungeons.WithKept) until it is done: a pass works its candidates out,
+-- an estimate it may not make this frame answers nil and goes on a queue; the
+-- next frames make the queued plans, PLANS_PER_FRAME a frame, and then a pass
+-- runs again on the answers kept, until a pass needs none; then DT.Check runs
+-- on those answers and finds the same card. Through 0.4.4.2 a pass was thrown
+-- away at its first refusal and the next one asked again: at level 60 the
+-- plans needed outnumbered both the passes (MAX_PASSES, two plans each) and
+-- Nav's cache, so every login worked every candidate out 30 times (100-200
+-- ms frames) and then made the rest in one frame of over a second (harness).
 -- Without Nav (straight lines, no plans) or after MAX_PASSES passes, DT.Check
 -- at once.
 local PLANS_PER_FRAME, MAX_PASSES = 2, 30
 
-local function pointKey(p)
-	if p == nil then return "player" end
-	return format("%s:%s:%s:%s:%s", tostring(p.map), tostring(p.x), tostring(p.y), tostring(p.f), tostring(p.z))
-end
-
--- fn(...) with ns.TravelCost and Dungeons.PickupPlan answering from the
--- check's `kept` answers: kept.costs (estimate key -> seconds or false), and
--- kept.offer and kept.all (dungeon key -> { plan, why }). `planning`: at most
--- PLANS_PER_FRAME new estimates, the rest queued (kept.queue) and answered
--- nil; without it every estimate is made (DT.Check).
-local function withKept(kept, planning, fn, ...)
-	local Dg, real, realPlan = D(), ns.TravelCost, D().PickupPlan
-	local Nav = ns.Nav
-	local planned, refused = 0, 0
-	ns.TravelCost = function(from, to, coarse)
-		local key = pointKey(from) .. ">" .. pointKey(to) .. (coarse and ":c" or "")
-		local v = kept.costs[key]
-		if v ~= nil then return v or nil end
-		if planning and not Nav.EstimateKnown(from, to) then
-			if planned >= PLANS_PER_FRAME then
-				refused = refused + 1
-				if not kept.queued[key] then
-					kept.queued[key] = true
-					kept.queue[#kept.queue + 1] = { key, from, to, coarse }
-				end
-				return nil
-			end
-			planned = planned + 1
-		end
-		v = real(from, to, coarse)
-		kept.costs[key] = v or false
-		return v
-	end
-	Dg.PickupPlan = function(key, offer)
-		local byKey = offer and kept.offer or kept.all
-		local hit = byKey[key]
-		if hit then return hit[1], hit[2] end
-		local before = refused
-		local plan, why = realPlan(key, offer)
-		if refused == before then byKey[key] = { plan, why } end
-		return plan, why
-	end
-	local ok, out = pcall(fn, ...)
-	ns.TravelCost, Dg.PickupPlan = real, realPlan
-	if not ok then error(out, 0) end
-	return out, refused == 0
-end
-
--- The queued estimates, PLANS_PER_FRAME of them.
-local function planQueued(kept)
-	local q, real = kept.queue, ns.TravelCost
-	for _ = 1, PLANS_PER_FRAME do
-		local e = table.remove(q, 1)
-		if not e then break end
-		local v = real(e[2], e[3], e[4])
-		kept.costs[e[1]] = v or false
-	end
-end
-
 -- DT.Check after its plans are made, a few a frame; done(shown) after it.
 local function checkSoon(level, mode, questId, done)
+	local Dg = D()
 	local passes = 0
-	local kept = { costs = {}, queue = {}, queued = {}, offer = {}, all = {} }
-	local Nav = ns.Nav
-	local planning = Nav and Nav.EstimateKnown and Nav.EstimateTravel and ns.TravelCost and true or false
+	-- No Dungeons module (it didn't load): nothing to plan, DT.Check at once.
+	local kept = Dg and Dg.Kept()
+	local planning = Dg and Dg.CanBudget() or false
 	local function step()
 		if not (planning and checkable(mode)) then
 			local shown = DT.Check(level, mode, questId)
@@ -415,19 +355,23 @@ local function checkSoon(level, mode, questId, done)
 			return
 		end
 		if #kept.queue > 0 then
-			planQueued(kept)
+			Dg.PlanQueued(kept, PLANS_PER_FRAME)
 			ns.After(0, step)
 			return
 		end
 		passes = passes + 1
 		if passes < MAX_PASSES then
-			local _, whole = withKept(kept, true, DT.Candidates, level, mode, questId)
+			local cands, whole = Dg.WithKept(kept, PLANS_PER_FRAME, DT.Candidates, level, mode, questId)
 			if not whole then
 				ns.After(0, step)
 				return
 			end
+			local c = type(cands) == "table" and cands[1] or nil
+			local shown = c ~= nil and DT.Show(c) or false
+			if done then done(shown) end
+			return
 		end
-		local shown = withKept(kept, false, DT.Check, level, mode, questId)
+		local shown = Dg.WithKept(kept, nil, DT.Check, level, mode, questId)
 		if done then done(shown) end
 	end
 	step()
@@ -698,17 +642,31 @@ end
 -- level-up or the settings: worked out again, and the card filled again
 -- when it shows the grind step last asked about (no other card can gain or
 -- lose the line). grindSeen: the level-up's level (UnitLevel can lag the event).
-local function grindAgain()
-	grindGen = grindGen + 1
+local GRIND_DELAY = 0.6 -- defer level-up grind-line refill off the PLAYER_LEVEL_UP burst frame (#4082)
+local grindPending = false
+local function grindRefill()
 	local GF, E = UI.GuideFrame, ns.Engine
 	if not (grind.guide and GF and GF.Refill and GF.ShownStep and E and E.GetGuide) then return end
 	if GF.ShownStep() == grind.step and E.GetGuide() == grind.guide then GF.Refill() end
+end
+local function grindAgain()
+	grindGen = grindGen + 1
+	grindRefill()
+end
+local function grindLater()
+	grindGen = grindGen + 1
+	if grindPending then return end
+	grindPending = true
+	ns.After(GRIND_DELAY, function()
+		grindPending = false
+		if grind.gen ~= grindGen then grindRefill() end
+	end)
 end
 ns.On("CODEX_LOADED", grindAgain)
 ns.On("NAMES_LOADED", grindAgain)
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	grindSeen = math.max(grindSeen, tonumber(level) or 0)
-	grindAgain()
+	grindLater()
 end)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "dungeons.headsUp" or path == "dungeons.enabled" or path == "" then grindAgain() end
@@ -739,12 +697,22 @@ ns.On("CODEX_LOADED", function()
 	ns.After(DELAY, function() checkSoon(nil, "login") end)
 end)
 
--- A level-up's check covers a login check still due.
+-- A level-up's check covers a login check still due; back-to-back level-ups
+-- coalesce into one check at the highest level reached.
+local levelUpPending, levelUpSeq = nil, 0
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	local n = tonumber(level)
 	if not n then return end
 	loginDue = false
-	ns.After(DELAY, function() checkSoon(n, "levelup") end)
+	levelUpPending = math.max(levelUpPending or 0, n)
+	levelUpSeq = levelUpSeq + 1
+	local seq = levelUpSeq
+	ns.After(DELAY, function()
+		if levelUpSeq ~= seq then return end
+		local target = levelUpPending
+		levelUpPending = nil
+		if target then checkSoon(target, "levelup") end
+	end)
 end)
 
 -- A quest of a dungeon's page handed in may open its follow-ups there.

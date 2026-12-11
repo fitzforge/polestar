@@ -6,7 +6,11 @@
 --     slots and the cheapest junk in all the bags, the reagent bag too: a
 --     grey item, or one marked as junk (QoL/Marks.lua) of common quality or
 --     below; never one marked to keep, one a later step needs, or a quest's
---     item or one that begins a quest (Client.SlotQuest). Its worth is the
+--     item or one that begins a quest (Client.SlotQuest), unless it is a
+--     leftover quest item no quest in the log asks for (red border,
+--     Q.IsDeletableLeftover, #4272): those count as junk too, but only
+--     once no grey or junk item is left (a quest item has no sell price, so
+--     it would always be the cheapest). Its worth is the
 --     higher of what a merchant pays for the stack (Client.SlotSellPrice: less
 --     for a damaged item, #3997; an item without a price is worth nothing) and
 --     what the auction house gives for that many (Materials.Price: a search the
@@ -73,7 +77,11 @@ local function candidate(info, bag, slot)
 	if not info or info.isLocked or not info.itemID then return false end
 	local Marks = QoL.Marks
 	if Marks.Protected(info.itemID) then return false end
-	if Client.SlotQuest(bag, slot) then return false end -- a quest's item or a quest starter (#1557)
+	if Client.SlotQuest(bag, slot) then -- a quest's item or a quest starter (#1557)
+		local Q = ns.QuestDB
+		if Client.SlotStartsQuest(bag, slot) then return false end -- the game says it begins a quest
+		return Q and Q.IsDeletableLeftover and Q.IsDeletableLeftover(info.itemID) and "leftover" or false -- a leftover (#4272)
+	end
 	if info.quality == Client.QUALITY_POOR then return true end
 	return Marks.Junk(info.itemID) and info.quality ~= nil and info.quality <= Client.QUALITY_COMMON
 end
@@ -87,12 +95,16 @@ local function auctionValue(id, count)
 end
 
 -- The cheapest junk in the bags: { bag, slot, id, count, value, link } or nil.
+-- A leftover quest item only when no grey or junk item is left.
 function Space.Cheapest(pending)
-	local best, bestValue
+	local best, bestValue, left
 	for bag = 0, Client.NumBags() do
 		for slot = 1, Client.NumSlots(bag) do
 			local info = Client.SlotInfo(bag, slot)
-			if candidate(info, bag, slot) then
+			local kind = candidate(info, bag, slot)
+			if kind == "leftover" then
+				left = left or { bag = bag, slot = slot, id = info.itemID, count = info.stackCount or 1, value = 0, link = info.hyperlink }
+			elseif kind then
 				local count = info.stackCount or 1
 				local value
 				if info.hasNoValue then
@@ -112,7 +124,7 @@ function Space.Cheapest(pending)
 			end
 		end
 	end
-	return best
+	return best or left
 end
 
 local CLASS_CONTAINER, SUBCLASS_BAG = 1, 0 -- Enum.ItemClass.Container, a bag that takes any item

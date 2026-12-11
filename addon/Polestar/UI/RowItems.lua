@@ -31,7 +31,7 @@ local function count(item)
 end
 
 function RowItems.Of(goal)
-	if type(goal) ~= "table" then return nil end
+	if (ns.LiteMode and ns.LiteMode()) or type(goal) ~= "table" then return nil end
 	local item = goal.item
 	if type(item) ~= "number" or goal.status == "done" or goal.status == "skipped" or goal.dismissed then return nil end
 	-- The collect that stands for a quest its item starts (`starterOf`): the item, not yet in the bags.
@@ -119,11 +119,11 @@ local function newButton(name)
 		if not locked() and not fighting and self ~= padButton then RowItems.Release(self) end
 	end)
 	-- OnClick belongs to SecureActionButtonTemplate: "type1" answers only an unmodified left click, the rest is ours.
-	b:HookScript("PostClick", function(self, mouse, down)
+	b:HookScript("PostClick", ns.Hook("click RowItems b PostClick", function(self, mouse, down)
 		if down then return end
 		local hit = self.psHit
 		if hit then click(hit, mouse, true) end
-	end)
+	end))
 	return b
 end
 
@@ -244,10 +244,10 @@ local function blocker(b)
 	if k then return k end
 	k = CreateFrame("Button", nil, UIParent)
 	k:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
-	k:SetScript("OnClick", function(_, mouse)
+	k:SetScript("OnClick", ns.Hook("click RowItems k", function(_, mouse)
 		local row, hit = under()
 		if hit then click(hit, mouse, false) elseif row then rowScript(row, "OnClick", mouse) end
-	end)
+	end))
 	k:SetScript("OnEnter", function(self)
 		local row, hit = under()
 		self.psRow = row
@@ -300,12 +300,12 @@ local function watch(on)
 	if on and not watcher then
 		watcher = CreateFrame("Frame")
 		local elapsed = 0
-		watcher:SetScript("OnUpdate", function(self, dt)
+		watcher:SetScript("OnUpdate", ns.Hook("update RowItems watcher", function(self, dt)
 			elapsed = elapsed + dt
 			if elapsed < 0.1 then return end
 			elapsed = 0
 			if not check() then self:Hide() end
-		end)
+		end))
 	end
 	if watcher then watcher:SetShown(on and true or false) end
 end
@@ -350,7 +350,7 @@ local function newHit(row)
 		enter(b or self, self)
 	end)
 	hit:SetScript("OnLeave", function(self) leave(self, self) end)
-	hit:SetScript("OnClick", function(self, mouse) click(self, mouse, false) end)
+	hit:SetScript("OnClick", ns.Hook("click RowItems hit", function(self, mouse) click(self, mouse, false) end))
 	row.ItemHit = hit
 	return hit
 end

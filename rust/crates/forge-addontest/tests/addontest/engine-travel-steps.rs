@@ -242,9 +242,12 @@ Polestar.RegisterGuide({ id = "test/away", pack = "test", title = "Felwood", min
 } })
 "#;
 	let back = r#"{ title = "Everlook", goals = { { t = "accept", quest = 9002, title = "B", npc = 11118, map = 1452, x = 61.36, y = 38.83 } } },"#;
-	let keep = |later: &str| {
-		run(NIGHTHAVEN, "w.bind(\"Everlook\")\nw.addItem(6948, 1)", &away.replace("BACK", later), "known(26, 27, 49, 52, 64, 65)\nE.SetGuide(\"test/away\"); stub.advance(1)\nemit(look())").unwrap()
-	};
+	// The flight paths are the character's from before login (saved): the only guide registered starts at login, and
+	// known() after it found step 1 led as travel to a landing Polestar took as missing (no flight map seen, Felwood
+	// never explored, #5044); learning its flight path then passed the step, as it should in play.
+	let saved = "PolestarCharDB = { flags = { taxi = { [26] = true, [27] = true, [49] = true, [52] = true, [64] = true, [65] = true }, taxiSeen = { [0] = true, [1] = true } } }";
+	let keep =
+		|later: &str| run(NIGHTHAVEN, &format!("w.bind(\"Everlook\")\nw.addItem(6948, 1)\n{saved}"), &away.replace("BACK", later), "E.SetGuide(\"test/away\"); stub.advance(1)\nemit(look())").unwrap();
 	let (with, without) = (keep(back), keep(""));
 	assert_eq!(json!([with["map"], with["keep"]]), json!([1448, true]), "{with}");
 	assert_eq!(json!([without["map"], without["keep"]]), json!([1448, false]), "{without}");
@@ -282,4 +285,31 @@ fn a_walk_to_a_boat_leads_to_its_far_end_and_reads_the_planners_way_3922() {
 	assert_eq!(hearth["lead"]["legs"][0], "hearth", "{hearth}");
 	assert_eq!(hearth["lead"]["title"], "Hearth to Auberdine", "{hearth}");
 	assert_eq!(hearth["across"]["step"], 2, "across in Auberdine by the Hearthstone: the step is behind: {hearth}");
+}
+
+#[test]
+fn a_flight_before_a_zeppelin_names_the_next_crossing_to_silverpine_5196() {
+	let Some(out) = run(
+		"w.moveTo(1440,73.26,61.67)\nw.setZone(\"Ashenvale\",\"Splintertree Post\")",
+		"w.race,w.raceName,w.faction=\"Orc\",\"Orc\",\"Horde\"",
+		&hyjal(""),
+		r#"
+		E.SetGuide("test/hyjal"); stub.advance(1)
+		local network = N.GetTravelData()
+		local post, sepulcher = network.taxiById[61], network.taxiById[10]
+		local known = {}
+		for id in pairs(network.taxiById) do known[id] = true end
+		local legs = N.PlanRoute({ c=post.c, map=post.map, wx=post.wx, wy=post.wy, faction=2, level=30, speed=7,
+			known=known, target={c=sepulcher.c, map=sepulcher.map, wx=sepulcher.wx, wy=sepulcher.wy, label="Apothecary Renferrel"} })
+		local current = 1
+		N.GetTarget = function() return {travel=true,stepIndex=1,goalIndex=2,place="Silverpine Forest"} end
+		N.GetRoute = function() return legs,current end
+		local before = look().title
+		current = 2
+		emit({before,look().title})
+		"#,
+	) else {
+		return;
+	};
+	assert_eq!(out, json!(["Fly to Orgrimmar, then take the zeppelin to Undercity", "Take the zeppelin to Undercity, then fly to The Sepulcher"]));
 }

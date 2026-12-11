@@ -118,6 +118,9 @@ Travel.LEARN_FP = LEARN_FP -- the planner's copy (planBody is at Lua 5.1's upval
 -- yards: a flight master this close to the target is the target's own, the one a trip there lands at. A flight away
 -- from it never leaves it behind for that target (#5001): flying back to it is no going round in circles.
 Travel.TARGET_FP = 300
+-- The cost factor of a walk into the target nobody measured once the walking engine found no walk from the player
+-- to it (planBody's #3482 rule): a way whose walk in was measured wins over it unless it is three times as long.
+Travel.NO_WALK = 3
 -- The near walk over a zone border the crossing data closes (Nav.PlanRoute's p.nearWalk, #1543): a target within
 -- CROSS straight yards (Walk.lua's MEASURE_NEAR: so near, no walk is measured) is walked to straight once the walking
 -- engine has found that walk at most SLACK x the straight yards + PAD long, or longer but within the hold all the way
@@ -705,29 +708,35 @@ Travel.LIFT_CITIES = {
 	{ map = 1456, ground = 1412, c = 1, middle = 102, above = true, shafts = { -1032.7, -38.8, -1297.3, 187.5 } },
 	{ map = 1458, ground = 1420, c = 0, middle = 7.45, above = false, shafts = { 1595.3, 188.6, 1544.2, 240.8, 1596.2, 291.8 } },
 }
--- -> the city's map or its ground zone's for a point (height z) within the footprint of a lift city's shafts; nil elsewhere.
-function Travel.LiftSide(c, wx, wy, z)
-	if type(z) ~= "number" or not (c and wx and wy) then return nil end
+-- -> the lift city entry for (c, wx, wy) within its shafts' footprint (or on its own map when given); nil elsewhere.
+function Travel.LiftCity(c, wx, wy, map)
+	if not (c and wx and wy) then return nil end
 	local r2 = Travel.LIFT_FOOTPRINT * Travel.LIFT_FOOTPRINT
 	for _, city in ipairs(Travel.LIFT_CITIES) do
 		if city.c == c then
+			if map and city.map == map then return city end
 			local s = city.shafts
 			for i = 1, #s - 1, 2 do
 				local dx, dy = wx - s[i], wy - s[i + 1]
-				if dx * dx + dy * dy <= r2 then
-					if (z > city.middle) == city.above then return city.map end
-					return city.ground
-				end
+				if dx * dx + dy * dy <= r2 then return city end
 			end
 		end
 	end
 	return nil
 end
+-- -> the city's map or its ground zone's for a point (height z) within the footprint of a lift city's shafts; nil elsewhere.
+function Travel.LiftSide(c, wx, wy, z, map)
+	if type(z) ~= "number" then return nil end
+	local city = Travel.LiftCity(c, wx, wy, map)
+	if not city then return nil end
+	if (z > city.middle) == city.above then return city.map end
+	return city.ground
+end
 -- sideZ: the height Travel.LiftSide sides the point by when it is not z (false: none).
 function Travel.ZoneOf(map, c, wx, wy, target, z, area, sideZ)
 	local zone = mapZoneOf(map, c, wx, wy, target)
 	if sideZ == nil then sideZ = z end
-	local side = zone and Travel.LiftSide(c, wx, wy, sideZ or nil)
+	local side = zone and Travel.LiftSide(c, wx, wy, sideZ or nil, zone)
 	if side and zoneInfo[side] then zone = side end
 	local list = zone and areasIn[zone]
 	if list then
@@ -1620,8 +1629,25 @@ local function planBody(p, S)
 		end
 		return false
 	end
+	-- A ride that lands within 30 yd of where an earlier ride of this way left from goes back round in circles: with
+	-- no walk known from the player to Archmage Xylem (#5358), the way walked to Nyrill on the plateau, took his
+	-- teleport down to Sanath Lim-yo's camp and Sanath's back up beside him.
+	local function ridesBack(to)
+		local s, x, y = cur, vx[to], vy[to]
+		while s do
+			local p = prev[s]
+			if p and via[s] == RIDE then
+				local v = (p - 1) % n + 1
+				if vc[v] == vc[to] and (vx[v] - x) * (vx[v] - x) + (vy[v] - y) * (vy[v] - y) <= 900 then return true end
+			end
+			s = p
+		end
+		return false
+	end
 	local function relax(v, d, t, how)
 		if d >= dist[v] or (passV[v] and how ~= FLY) then return end
+		-- (A walk to a dock whose ride goes back: its one on-foot arrival is kept for a way that doesn't.)
+		if how == WALK and rideTo[v] and ridesBack(rideTo[v]) then return end
 		local s = v
 		if how == WALK then
 			s = v + n
@@ -1666,22 +1692,30 @@ local function planBody(p, S)
 	-- Yendi (ding-travel 2bccf01). The factor is at least 1, so a walk that
 	-- cannot beat v's cost unscaled is not looked at (unless a hook may lower it).
 	local walkDanger = p.walkDanger
-	local function straight(u, v, s, du, tu)
+	local function straight(u, v, s, du, tu, k)
 		local cost = s
-		if walkDanger and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
+		-- A direct walk between a start and target in the same zone stays in that zone (which Danger.Table already
+		-- excludes): do not penalize a straight chord that clips a concave higher-level neighbour (Felwood across
+		-- Mount Hyjal, Thousand Needles across Tanaris/Feralas, Feralas across Silithus/Un'Goro).
+		local sameZone = u == 1 and v == 2 and vzone[1] ~= nil and vzone[1] == vzone[2]
+		if walkDanger and not sameZone and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
 			local road = vkind[u] == CROSS and vkind[v] == CROSS and (vzone[u] ~= nil and vzone[u] == vzone[v] or vref[u].partner == vref[v])
 			local f = walkDanger(vc[u], vx[u], vy[u], vx[v], vy[v], road)
 			if type(f) == "number" and f > 1 and f < huge then cost = s * f end
 		end
-		walk(u, v, cost, s, du, tu)
+		walk(u, v, cost * (k or 1), s, du, tu)
 	end
 	-- #3482: where the walking engine found no walk from the player to the target (nw[1]), a walk into the target
 	-- that nobody measured is no surer than the player's own straight walk to it, so it never costs less than that
 	-- (the straight x WALK_DETOUR), and the player's straight walk is offered at that price: a goal 20 yd off on
 	-- Auberdine's pier, which no walk reaches, was planned by the flight master and the pass to Felwood, ending in an
-	-- unmeasured walk priced from its own end. A way whose walk into the target was measured competes as before.
+	-- unmeasured walk priced from its own end. A way whose walk into the target was measured competes as before,
+	-- against those unmeasured walks at NO_WALK times their cost (never their time): no walk is known there, and the
+	-- straight line beat Sanath Lim-yo's teleport and the measured walk from its landing to Archmage Xylem, up a
+	-- cliff no walk climbs (#5358). With nothing measured the straight walk still wins, as before.
 	local unmeasured = nw[1] and yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) or nil
 	if unmeasured == huge then unmeasured = nil end
+	local noWalkK = unmeasured and not p.noWalkScale and Travel.NO_WALK or nil
 	-- The target's own map, where it is a zone of the crossing data other than the one the walking maps put its
 	-- point in (#3018; below).
 	local mapZone = tg.map and tg.map ~= vzone[2] and zoneInfo[tg.map] and tg.map or nil
@@ -1703,7 +1737,7 @@ local function planBody(p, S)
 				local dx, dy = vx[v] - xu, vy[v] - yu
 				local d = sqrt(dx * dx + dy * dy)
 				if v == 2 and unmeasured and d < unmeasured then d = unmeasured end
-				straight(u, v, d * walkRate, du, tu)
+				straight(u, v, d * walkRate, du, tu, v == 2 and noWalkK or nil)
 			end
 		end
 	end
@@ -1790,7 +1824,7 @@ local function planBody(p, S)
 						local dx, dy = vx[v] - xu, vy[v] - yu
 						local d = sqrt(dx * dx + dy * dy)
 						if v == 2 and unmeasured and d < unmeasured then d = unmeasured end
-						straight(u, v, d * walkRate, du, tu)
+						straight(u, v, d * walkRate, du, tu, v == 2 and noWalkK or nil)
 					end
 				end
 			else
@@ -1859,7 +1893,7 @@ local function planBody(p, S)
 					local wait, ride = departure(dockOf[u], dockSide[u], tu)
 					if wait and ride then cost = wait + ride end
 				end
-				if cost then relax(rideTo[u], du + cost, tu + cost, RIDE) end
+				if cost and not ridesBack(rideTo[u]) then relax(rideTo[u], du + cost, tu + cost, RIDE) end
 			elseif kind == START then
 				-- Each selectable destination is one ticket from the player's spot.
 				-- The graph prices the ticket. Only the open map authorizes boarding.
@@ -2159,7 +2193,7 @@ local function planBody(p, S)
 		legs[k].rest = rest
 		rest = rest + legs[k].seconds
 	end
-	return legs, nil, discounted
+	return legs, nil, discounted, noWalkK ~= nil
 end
 
 -- A plan (planBody) on the kept arrays, or on its own while another runs.
@@ -2168,14 +2202,14 @@ local function planRoute(p)
 	local S = planScratch
 	if p.work or S.busy then return planBody(p, nil) end
 	S.busy = true
-	local ok, legs, why, discounted = pcall(planBody, p, S)
+	local ok, legs, why, discounted, noWalk = pcall(planBody, p, S)
 	S.busy = false
 	if not ok then
 		-- A plan stopped part way: the next cleans every vertex written.
 		S.n, S.vn = #S.vc, #S.vc
 		error(legs, 0)
 	end
-	return legs, why, discounted
+	return legs, why, discounted, noWalk
 end
 
 ---------------------------------------------------------------------------
@@ -3019,8 +3053,17 @@ local function plan(target, held)
 	-- No walk straight to the target while the engine found none from the player
 	-- (Travel.WalkUnreachable) and its measure from where they stand agrees:
 	-- from Rut'theran Village, under the tree, the way to Teldrassil's top is
-	-- the portal up, not a walk drawn straight up the trunk (#989).
-	local direct = noWalkFor == target and noDirect and walkCost and walkCost(pc, px, py, true, pz) == false
+	-- the portal up, not a walk drawn straight up the trunk (#989). A target
+	-- within Walk.lua's MEASURE_NEAR is never measured: there the arrow's own
+	-- search from within NO_DIRECT_NEAR yards of where the player stands is the
+	-- answer. At Sanath Lim-yo's camp under Archmage Xylem's tower, 345 yd off,
+	-- the plan kept the straight walk up the cliff over Sanath's teleport (#5358).
+	local direct = false
+	if noWalkFor == target and noDirect then
+		local m, at = walkCost and walkCost(pc, px, py, true, pz), Travel.noDirectAt
+		direct = m == false or (m == nil and at ~= nil and at.c == pc
+			and (px - at.x) * (px - at.x) + (py - at.y) * (py - at.y) <= Travel.NO_DIRECT_NEAR * Travel.NO_DIRECT_NEAR)
+	end
 	-- The near walk over a closed zone border (Nav.PlanRoute's p.nearWalk,
 	-- #1543): offered only once the walking engine has found it short from where
 	-- the player stood (Travel.NearWalk). Until then the plan is the one without
@@ -3042,8 +3085,14 @@ local function plan(target, held)
 		end
 	end
 	local live = W and W.LiveLeft and W.LiveLeft(tc, twx, twy) or nil
+	local pmap = playerMap()
+	local clientZ = Travel.ObservedFloor(pc)
+	if not clientZ and W and W.SurfaceSideZ then
+		local city = Travel.LiftCity(pc, px, py, pmap)
+		if city then clientZ = W.SurfaceSideZ(pc, px, py, city.middle) end
+	end
 	local plan = {
-		c = pc, wx = px, wy = py, map = playerMap(), z = pz, clientZ = Travel.ObservedFloor(pc), floors = pfloors, place = Travel.Inside(pc, px, py),
+		c = pc, wx = px, wy = py, map = pmap, z = pz, clientZ = clientZ, floors = pfloors, place = Travel.Inside(pc, px, py),
 		target = { c = tc, wx = twx, wy = twy, z = tz, label = target.label, place = target.place, map = target.map, x = target.x, y = target.y, f = target.f, kind = target.kind },
 		liveLeft = live,
 		-- The player's walk into the target, and other places', as the walking engine's paths measured them (#3920).
@@ -3082,6 +3131,19 @@ local function plan(target, held)
 		places = places,
 	}
 	local route = Nav.PlanRoute(plan)
+	-- A target no measured walk reaches from anywhere (heightless, its batch priced no place: Walk.Dry, #5160): a way
+	-- of walks alone is only the straight line, and there the arrow points straight and says why (Nav.noWalk, #3409,
+	-- Fitz's ruling), with no route offered. A ride towards it stays: the flight, then the last stretch straight.
+	if route and W and W.Dry and W.Dry(tc, twx, twy, ghost, tz) then
+		local rides = false
+		for _, leg in ipairs(route) do
+			if leg.kind ~= "walk" then
+				rides = true
+				break
+			end
+		end
+		if not rides then route = nil end
+	end
 	Travel.FlightHint(plan, route)
 	-- The route rides to a landing and walks on from there, the walk still the
 	-- straight estimate while the target's walks are measured (a landing past
@@ -3136,9 +3198,30 @@ local function plan(target, held)
 end
 
 local keepLive -- (old, i, progress, fresh, target, pc, px, py) -> keep the live route against the fresh plan (below sameWay)
-function Travel.Replan()
+-- In a fight a plan is made FIGHT_PLAN_DELAY seconds after it was asked for, once for every ask in between, off the
+-- frame that asked: the kill that completed a step planned the next step's route in the frame of its evaluation and
+-- of the step's render (Fitz's 0.4.3-rc probe, #4121, the Charred Vale's step and Sun Rock's turn-ins). The route
+-- shown until then is the one before it, as through that frame; the plan is the one the ask would have made then
+-- (dirty as it was: a soft one stays soft).
+Travel.FIGHT_PLAN_DELAY = 0.1
+-- The plan asked for in a fight: pending until it is made (one local for both: the main chunk's locals are at the limit).
+local soon = { pending = false }
+function soon.run()
+	soon.pending = false
+	if dirty then Travel.Replan(true) end
+end
+function Travel.Replan(now)
 	if onTaxi() then
 		dirty = true
+		return
+	end
+	local C = ns.Compat
+	if not now and C and C.InCombat and C.InCombat() then
+		dirty = dirty or true
+		if not soon.pending then
+			soon.pending = true
+			ns.After(Travel.FIGHT_PLAN_DELAY, soon.run)
+		end
 		return
 	end
 	-- Planned again for a zone change or for walking on (dirty "zone", not for anything that changed the way):
@@ -3160,7 +3243,7 @@ function Travel.Replan()
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
-		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		return
 	end
 	-- The same way as the live route (a zone or a building crossed on the way): the live route stays and takes the
@@ -3169,7 +3252,7 @@ function Travel.Replan()
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
-		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
 			ns.Fire("ROUTE_CHANGED", legs)
@@ -3177,7 +3260,7 @@ function Travel.Replan()
 		return
 	end
 	legsFor = target
-	if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+	if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 	pricePaths()
 	Travel.version = Travel.version + 1
 	if old or legs then ns.Fire("ROUTE_CHANGED", legs) end
@@ -3355,8 +3438,13 @@ end
 -- Internal coroutine-only estimate. work() yields at the caller's slice
 -- boundary and returns accumulated active CPU milliseconds, not wall time.
 -- Checkpoints are outside protected callbacks, so yielding is legal in 5.1.
-function Nav.EstimateTravelCooperative(from, to, work)
-	return Nav.EstimateTravel(from, to, false, false, work)
+-- later = true: from `from` as the player will be there later on a route
+-- (EstimateTravel's `later`), with the class teleports and without the
+-- Hearthstone, which the route's first leg may spend once (#5429: a druid in
+-- Gadgetzan sent to Teldrassil first by Teleport: Moonglade, the two Tanaris
+-- hand-ins after it, when the teleport serves as well from them).
+function Nav.EstimateTravelCooperative(from, to, work, later)
+	return Nav.EstimateTravel(from, to, false, later == true, work, later == true)
 end
 
 -- The Engine's candidate ranking (pickFor: the trainers, vendors, anvils a goal may use) prices up to Own.PLANNED
@@ -3570,7 +3658,8 @@ function Travel.WaitText(leg)
 end
 
 -- The icon of what a leg casts: the teleport's spell, the Hearthstone; nil for other legs or while the client
--- gives none (the caller keeps its glyph). The Journey and the arrow show it.
+-- gives none (the caller keeps its glyph). The Journey shows it; the arrow's dial wears the house's glyph
+-- (Nav/Arrow.lua Arrow.LegGlyph).
 function Travel.LegIcon(leg)
 	if type(leg) ~= "table" then return nil end
 	local C = ns.Compat
@@ -3840,13 +3929,28 @@ local function total(legs)
 	return legs[1].seconds + legs[1].rest
 end
 function Nav.PlanRoute(p)
-	local legs, _, discounted = planRoute(p)
+	local legs, _, discounted, noWalk = planRoute(p)
 	if discounted and legs and legs[1] and not p.walkOnly and walksOnly(legs) then
 		local q = {}
 		for k, v in pairs(p) do q[k] = v end
 		q.timeWalks, q.places = true, nil -- places: the first plan listed them
 		local timed = planRoute(q)
 		if timed and timed[1] and not walksOnly(timed) and total(timed) < total(legs) then legs, p = timed, q end
+	end
+	-- Travel.NO_WALK (x3 on unmeasured walks into the target) lets a local portal climb a cliff (#5358),
+	-- but must not make a player standing on an off-mesh spot take a flight detour slower than walking directly.
+	if noWalk and legs and legs[1] and not p.walkOnly then
+		local flies = false
+		for _, l in ipairs(legs) do
+			if l.kind == "fly" then flies = true; break end
+		end
+		if flies then
+			local q = {}
+			for k, v in pairs(p) do q[k] = v end
+			q.noWalkScale, q.places = true, nil
+			local plain = planRoute(q)
+			if plain and plain[1] and walksOnly(plain) and total(legs) >= total(plain) then legs, p = plain, q end
+		end
 	end
 	local first = legs and legs[1]
 	if first and (first.kind == "hearth" or first.bind) then
@@ -4203,12 +4307,21 @@ end
 -- there, the portal is noted the same way; plan() leaves it out while the
 -- player can walk to the target. Rides keep their walks: a ship's deck need
 -- not join its pier on the maps. -> true when the route changed.
+Travel.NO_DIRECT_NEAR = 50 -- yards from where the arrow's search found no walk to the target: that answer stands (plan)
 function Travel.WalkUnreachable(c, x, y)
 	local target = Nav.GetTarget()
 	local tc, tx, ty = Nav.GetTargetWorld()
 	if target and tc == c and (tx - x) * (tx - x) + (ty - y) * (ty - y) <= 1 then
 		if noWalkFor ~= target then noWalkFor, noWalk, noDirect = target, {}, false end
-		if noDirect then return false end
+		-- Where the player stood when the search found none (Travel.noDirectAt: plan() trusts it there). Found none
+		-- again from elsewhere, the plan is made again from there.
+		local C = ns.Compat
+		local pc, px, py
+		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+		local at, near = Travel.noDirectAt, Travel.NO_DIRECT_NEAR
+		local same = at ~= nil and pc == at.c and (px - at.x) * (px - at.x) + (py - at.y) * (py - at.y) <= near * near
+		Travel.noDirectAt = pc and { c = pc, x = px, y = py } or nil
+		if noDirect and same then return false end
 		noDirect = true
 		return Travel.Remeasured()
 	end
@@ -4875,7 +4988,7 @@ function Travel.Remeasured()
 		return false
 	else
 		legs, ci, boarded, progressYards, legSince, board.ownMove = fresh, 1, false, nil, GetTime(), nil
-		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
+		planAt, planC, planX, planY = GetTime(), pc, px, py
 		legsFor = target
 		pricePaths()
 	end
@@ -5012,27 +5125,7 @@ local function onInfoMessage(_, _, message)
 	Travel.LearnAt(pc, px, py)
 end
 
--- A subzone or indoor change in the zone the route was planned from (Travel.Spot), within REPLAN_MOVED of where it was planned: a
--- doorway or a building's stairs, where both events come with each step in or out (#5019: Southshore's Town Hall,
--- the whole journey to Silverpine planned twice a step). The route stands; walking on past REPLAN_MOVED, another map
--- or any other reason to plan (Travel:Refresh) plans as before.
--- The player's zone as a plan starts from it there: the map the client puts them on (playerMap) and the walking maps'
--- zone at the spot (Nav.danger.ZoneAt); a change in either is a change of where the plan starts (#1359).
-function Travel.Spot(pc, px, py)
-	local D = Nav.danger
-	local at = pc and D and D.ZoneAt and D.ZoneAt(pc, px, py)
-	return tostring(playerMap()) .. ":" .. tostring(at)
-end
-function Travel.SameSpot(event)
-	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
-	if not (legs and planC and Travel.planSpot) then return false end
-	local C = ns.Compat
-	local pc, px, py
-	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
-	return pc ~= nil and yards(pc, px, py, planC, planX, planY) < REPLAN_MOVED and Travel.Spot(pc, px, py) == Travel.planSpot
-end
-
-local function onZone(event)
+local function onZone()
 	-- A new subzone may be newly explored: flight masters not explored yet are asked again (Travel.TaxiExplored).
 	local explored = Travel.exploredTaxi
 	for id, e in pairs(explored) do
@@ -5051,7 +5144,7 @@ local function onZone(event)
 			return
 		end
 	end
-	if not dirty and not Travel.SameSpot(event) then dirty = "zone" end
+	if not dirty then dirty = "zone" end
 	Travel:Refresh()
 end
 

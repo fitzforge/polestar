@@ -37,23 +37,60 @@ local function guideTitle(quest)
 	return quest and questTitle(quest) or L["Hand in your finished quests"]
 end
 
+local function currentInstance()
+	local D, C = ns.Dungeons, ns.Compat
+	if not (D and D.ForMap and C and C.IsInInstance and C.GetInstanceMapID) then return nil end
+	if not C.IsInInstance() then return nil end
+	return D.ForMap(C.GetInstanceMapID())
+end
+
+local function enderInstance(at)
+	local X = ns.Codex
+	if not (at and X) then return nil end
+	if at.npc and X.Npc then
+		local r = X.Npc(at.npc)
+		if r and r.instance then return r.instance end
+	end
+	if at.object and X.Object then
+		local r = X.Object(at.object)
+		if r and r.instance then return r.instance end
+	end
+	return nil
+end
+
 local function collect(ids, quest)
-	local p = { title = guideTitle(quest), signature = signature(ids), stops = {}, unplaced = {}, from = ns.PlayerPoint() }
+	local here = currentInstance()
+	local p = { title = guideTitle(quest), signature = signature(ids), instance = here, stops = {}, inside = {}, unplaced = {}, anywhere = {}, from = ns.PlayerPoint() }
 	local byKey = {}
 	for _, id in ipairs(ids) do
-		local q = { id = id, title = quest and p.title or questTitle(id) }
+		-- How it is done beyond its objectives (the Codex's `how`, our public
+		-- words: Find the Gems' phial, #5239), the note of its turn-in.
+		local rec = ns.Codex.Quest(id)
+		local how = rec and type(rec.how) == "string" and rec.how ~= "" and rec.how or nil
+		local q = { id = id, title = quest and p.title or questTitle(id), how = how }
 		-- Recipient selection is cheap; transport-aware ordering is refined
 		-- across frames after the guide opens. Other-faction fallbacks are not
 		-- hand-in destinations for this character.
 		local at = ns.RoutePlan.Ender(id)
-		if at then
-			local key = table.concat({ at.npc and "npc" or "object", at.npc or at.object, at.map, at.x, at.y, at.f or "l" }, ":")
-			local stop = byKey[key]
-			if not stop then
-				stop = { key = key, at = at, inP = at, outP = at, deps = {}, quests = {} }
-				byKey[key], p.stops[#p.stops + 1] = stop, stop
+		if at and at.anywhere then
+			-- Called up where the player stands (an item's): a step first, no travel.
+			p.anywhere[#p.anywhere + 1] = { at = at, quests = { q } }
+		elseif at then
+			local inst = enderInstance(at)
+			if not quest and (at.inside or inst) and (not here or inst ~= here) then
+				-- #5670: "Hand in your finished quests" skips turn-ins inside dungeons
+				-- unless the player is already in that dungeon; single-quest guides
+				-- (carried/<quest id>) still show the entrance when asked directly.
+				p.inside[#p.inside + 1] = { quest = q, at = at }
+			else
+				local key = table.concat({ at.npc and "npc" or "object", at.npc or at.object, at.map, at.x, at.y, at.f or "l" }, ":")
+				local stop = byKey[key]
+				if not stop then
+					stop = { key = key, at = at, inP = at, outP = at, deps = {}, quests = {} }
+					byKey[key], p.stops[#p.stops + 1] = stop, stop
+				end
+				stop.quests[#stop.quests + 1] = q
 			end
-			stop.quests[#stop.quests + 1] = q
 		else
 			p.unplaced[#p.unplaced + 1] = q
 		end
@@ -64,8 +101,24 @@ local function collect(ids, quest)
 	return p
 end
 
+-- A note line and what follows it, either may be nil.
+local function join(a, b)
+	if a and b then return a .. " " .. b end
+	return a or b
+end
+
 local function render(p, quest)
 	local steps = {}
+	-- An ender an item calls up (RoutePlan.Ender's `anywhere`): use it where
+	-- you stand, then hand the quest in, no waypoint.
+	for _, s in ipairs(p.anywhere) do
+		local at, q = s.at, s.quests[1]
+		local itemName = ns.Codex.Name("item", at.item) or (L["Item"] .. " " .. at.item)
+		local g = { t = "turnin", quest = q.id, title = q.title, currentLog = true, note = q.how }
+		if at.npc then g.npc, g.npcName = at.npc, at.name else g.object, g.objName = at.object, at.name end
+		steps[#steps + 1] = { title = at.name or L["Quest giver"], note = string.format(L["Use %s where you stand, then hand the quest in."], itemName),
+			goals = { { t = "use", item = at.item, itemName = itemName, anywhere = true }, g } }
+	end
 	for _, i in ipairs(p.order) do
 		local s = p.stops[i]
 		local at, goals = s.at, {}
@@ -74,7 +127,7 @@ local function render(p, quest)
 		local hint = at.inside and string.format(L["%s: inside %s."], at.name or "?", at.zone or "?") or nil
 		for _, q in ipairs(s.quests) do
 			local g = { t = "turnin", quest = q.id, title = q.title, currentLog = true, map = at.map, x = at.x, y = at.y, f = at.f, z = at.z }
-			g.note = hint
+			g.note = join(hint, q.how)
 			if at.npc then g.npc, g.npcName = at.npc, at.name else g.object, g.objName = at.object, at.name end
 			goals[#goals + 1] = g
 		end
@@ -89,11 +142,24 @@ local function render(p, quest)
 		-- These are still live quest-log attempts. A generic task could retain
 		-- its check-off when the same repeatable is accepted again immediately.
 		unplaced[#unplaced + 1] = { t = "turnin", quest = q.id, title = q.title, currentLog = true,
-			note = (L["Where it is turned in is not known: %s"]):format(ns.Quoted(q.title)) }
+			note = join((L["Where it is turned in is not known: %s"]):format(ns.Quoted(q.title)), q.how) }
 	end
 	if #unplaced > 0 then
 		steps[#steps + 1] = { title = L["Hand-ins without a known location"], goals = unplaced,
 			note = #p.stops == 0 and L["None of these has a known place to hand it in."] or nil }
+	end
+	if #p.inside > 0 then
+		local target = steps[#steps]
+		if not target then
+			target = { title = p.title, goals = {} }
+			steps[1] = target
+		end
+		for _, item in ipairs(p.inside) do
+			local q, at = item.quest, item.at
+			local text = string.format(L["Turned in inside the dungeon: %s."], ns.Quoted(q.title))
+			if at.name and at.zone then text = join(text, string.format(L["%s: inside %s."], at.name, at.zone)) end
+			target.goals[#target.goals + 1] = { t = "note", text = join(text, q.how) }
+		end
 	end
 	if #steps == 0 then steps[1] = note(p.title, Handins.NotReady(quest)) end
 	if p.refining then
@@ -108,7 +174,7 @@ local function render(p, quest)
 end
 
 local function same(plan, ids)
-	return plan and not plan.cancelled and plan.signature == signature(ids)
+	return plan and not plan.cancelled and plan.signature == signature(ids) and plan.instance == currentInstance()
 end
 
 function Handins.BuildGuide(quest)
@@ -209,8 +275,9 @@ ns.On("TAB_CLOSED", function(guideId)
 	if id then plans[id] = nil end
 end)
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()
+	local here = currentInstance()
 	for id, plan in pairs(plans) do
-		if not plan.from then plans[id] = nil end
+		if not plan.from or plan.instance ~= here then plans[id] = nil end
 	end
 	soon()
 end)

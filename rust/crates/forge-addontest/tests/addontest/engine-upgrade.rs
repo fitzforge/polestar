@@ -634,6 +634,68 @@ emit({{ live = E.GetLiveStep(), moved = E.GetStepView(2).status, new = E.GetStep
 	assert_eq!(json!([out["moved"], out["new"]]), json!(["na", "na"]), "the moved and the new accept pass behind the player: {out}");
 }
 
+// #5637 (0.4.1.1 -> 0.4.5, Duskwood): the save's guide had Raven Hill's kills for The Night Watch with no accept of it
+// (orphaned for the player, who walked past them). The update brought the quest's accept (in Duskwood Redridge's
+// chain, planned in as feeder steps; here a step of the guide), moved the kills back before a step they had followed
+// (a goal moved back, Own.noteAdded: its old place in the new numbers) and added the accept of the next part after
+// them, all behind the player. The moved-back kills read as the player's place (Own.passAdded's second pass over the
+// steps), so the next part's accept stayed in play, and the re-plan (Own.replan) brought the passed accept back as a
+// step on the way to it (here Own.goneSource; in Duskwood Redridge's Darkshire step), behind the player, where it
+// held them. Work of a quest whose every accept here the update added is no sign of the place there either: the
+// player stays at 103's hand-in, both accepts pass, and nothing is planned back in.
+#[test]
+fn work_an_update_moved_back_for_a_quest_it_brought_never_reads_as_the_player_s_place_5637() {
+	let saved = saved("").replace(
+		r#"local OLD = { "accept:100", "turnin:100", "accept:102", "goto:1429", "turnin:102", "accept:103", "turnin:103" }"#,
+		r#"local OLD = { "accept:100", "turnin:100", "accept:102", "kill:150", "turnin:102", "accept:103", "turnin:103" }"#,
+	);
+	let guide = r#"
+local M = 1429
+local function a(q, x, pre) return { t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50, pre = pre } end
+local function t(q, x) return { t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+Polestar.RegisterGuide({ id = "test/up", pack = "test", title = "Upgraded", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Start", goals = { a(100) } },
+	{ title = "The Night Watch, new", goals = { a(150, 40) } },
+	{ title = "Raven Hill: kill these as you meet them", goals = { { t = "kill", target = "Skeletal Warrior", npc = 9, count = 3, quest = 150, oi = 1, map = M, x = 40, y = 40 } } },
+	{ title = "Hand in 100", goals = { t(100) } },
+	{ title = "Darkshire, new", goals = { t(150, 45), a(151, 45, { 150 }) } },
+	{ title = "Take 102", goals = { a(102) } },
+	{ title = "Hand in 102", goals = { t(102) } },
+	{ title = "Take 103", goals = { a(103) } },
+	{ title = "Hand in 103", goals = { t(103) } },
+	{ title = "Hand in 151", goals = { t(151, 45) } },
+} })"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), saved)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{guide}
+E = Polestar.Engine
+Polestar.LegacyStepsLoad = function() return {{}} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local g = E.GetGuide()
+local feeders, accepts = {{}}, {{}}
+for i, step in ipairs(g.steps) do
+	if step.feeder then feeders[#feeders + 1] = i .. " " .. step.title end
+	for k, goal in ipairs(step.goals) do
+		if goal.t == "accept" and (goal.quest == 150 or goal.quest == 151) and not step.feeder then accepts[tostring(goal.quest)] = E.GetStepView(i).goals[k].status end
+	end
+end
+emit({{ title = g.steps[E.GetLiveStep()].title, feeders = table.concat(feeders, "; "), accepts = accepts }})"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["title"], "Hand in 103", "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["feeders"], "", "nothing planned back in behind the player: {out}");
+	assert_eq!(out["accepts"], json!({ "150": "na", "151": "na" }), "both accepts the update added behind the player pass: {out}");
+}
+
 // 0.4.1.1 -> 0.4.3, Alliance Burning Steppes: the guide's Azshara part moved from the start to the end, and of the
 // Ironforge, Western Plaguelands and Burning Steppes part it came before, some steps changed. The save kept 37 of
 // its 89 steps in order: the guide reads as reworked (Own.reworked) and its tab is placed from the quest log
@@ -796,3 +858,121 @@ emit({{ live = E.GetLiveStep() or false, status = status, done = (PolestarCharDB
 	assert_eq!(out["status"][8], "upcoming", "the rest of the guide stays: {out}");
 	assert_eq!(out["done"], false, "{out}");
 }
+
+// #3465 (0.4.1.1 -> 0.4.2.1, Horde Stranglethorn Vale 40-50 at 25 and 50%: 6 and 26 steps back): a save keeps the
+// keys of the steps its plan put in from the guides leading here (Own.feederPlan: the guide before's accept of 500,
+// its kill and hand-in, cut from that guide's steps to 500's goals), which neither the guide nor any release lists.
+// Read as unknown, their stretch noted nothing the update added, and its new accept at the camp (600) held the
+// player there. Read as the cut steps they are, 600 passes behind the player.
+const FEED_A: &str = r#"
+local M = 1429
+local function a(q, x) return { t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+local function t(q, x) return { t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+Polestar.RegisterGuide({ id = "test/a", pack = "test", title = "Before", faction = "Alliance", minLevel = 1, maxLevel = 10, next = "test/b", steps = {
+	{ title = "Camp", goals = { a(502, 52), a(500, 52) } },
+	{ title = "Wolves", goals = { { t = "goto", map = M, x = 53, y = 50 }, WOLVES, t(500, 52) } },
+} })
+"#;
+const WOLVES: &str = r#"{ t = "kill", target = "Wolf", npc = 299, count = 5, quest = 500, oi = 1, map = M, x = 53, y = 50 }"#;
+
+fn feed_b(camp: &str) -> String {
+	format!(
+		r#"
+local M = 1429
+local function a(q, x, pre) return {{ t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50, pre = pre }} end
+local function t(q, x) return {{ t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 }} end
+Polestar.RegisterGuide({{ id = "test/b", pack = "test", title = "After", faction = "Alliance", minLevel = 10, maxLevel = 20, steps = {{
+	{{ title = "Start", goals = {{ a(100, 20) }} }},
+	{{ title = "Hand in 100", goals = {{ t(100) }} }},
+	{{ title = "Camp", goals = {{ {camp} }} }},
+	{{ title = "Take 103", goals = {{ a(103) }} }},
+	{{ title = "Hand in 103", goals = {{ t(103) }} }},
+}} }})
+"#
+	)
+}
+
+/// The release the save was made with: 501 needs 500, which only the guide before gives, so the plan put 500's
+/// steps in before the camp. Then the update, with the guide before's Wolves kill as `wolves` and the earlier
+/// releases' steps `legacy` (Lua, entries of LegacyStepsLoad's table): a new accept (600) at the camp. The player
+/// took 500 and 501 on the way and is at 103's hand-in. `tabs`: the saved tabs, test/b's first.
+fn feeder_update(wolves: &str, legacy: &str, tabs: &str) -> Value {
+	let before = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })", "w.complete({ 100 })"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), r#"PolestarCharDB = { schema = 1, tabs = { "test/b" }, activeTab = 1 }"#.to_string())],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{}
+{}
+E = Polestar.Engine
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local feeders = {{}}
+for i, step in ipairs(E.GetGuide().steps) do
+	if step.feeder then feeders[#feeders + 1] = i end
+end
+stub.fire("PLAYER_LOGOUT")
+emit({{ feeders = feeders, shapes = PolestarCharDB.shapes["test/b"], keys = PolestarCharDB.stepKeys["test/b"] }})"#,
+			FEED_A.replace("WOLVES", WOLVES),
+			feed_b("a(501, 50, { 500 })")
+		),
+	})
+	.remove(0);
+	assert_eq!(before["feeders"].as_array().map_or(0, |a| a.len()), 2, "500's two steps planned in: {before}");
+	let saved = format!(
+		r#"PolestarCharDB = {{ schema = 1, tabs = {{ {tabs} }}, activeTab = 1, shapes = {{ ["test/b"] = {} }}, stepKeys = {{ ["test/b"] = {} }} }}"#,
+		forge_addontest::lua_value(&before["shapes"]),
+		forge_addontest::lua_value(&before["keys"])
+	);
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })", "w.complete({ 100, 500, 501 })"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), saved)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{}
+{}
+E = Polestar.Engine
+local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+Polestar.LegacyStepsLoad = function() return {{ ["test/b"] = {{ [h("accept:501")] = "accept:501" }}, {legacy} }} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local g = E.GetGuide()
+local tabs = {{}}
+for id in pairs(E.TabIds()) do tabs[#tabs + 1] = id end
+table.sort(tabs)
+emit({{ guide = g.id, title = g.steps[E.GetLiveStep() or 1].title, new = E.GetStepView(3).goals[2].status, tabs = tabs }})"#,
+			FEED_A.replace("WOLVES", wolves),
+			feed_b("a(501, 50, { 500 }), a(600, 51)")
+		),
+	})
+	.remove(0)
+}
+
+#[test]
+fn a_saved_feeder_step_from_the_guide_before_is_read_as_its_cut_step_and_never_holds_the_player_back_3465() {
+	let out = feeder_update(WOLVES, "", r#""test/b""#);
+	assert_eq!(out["title"], "Hand in 103", "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["new"], "na", "600, added at the camp behind the player, passes: {out}");
+}
+
+// #3465: the guide before changed too (its Wolves step has the pups to kill as well now), so the save's feeder
+// step is cut from that step as the earlier release had it (Core/LegacySteps.lua). A saved tab of the guide before
+// stays.
+#[test]
+fn a_saved_feeder_step_from_a_step_the_guide_before_changed_is_read_from_its_release_3465() {
+	let now = r#"{ t = "kill", target = "Wolf", npc = 299, count = 5, quest = 500, oi = 1, map = M, x = 53, y = 50 }, { t = "kill", target = "Wolf Pup", npc = 300, count = 3, quest = 500, oi = 2, map = M, x = 53, y = 50 }"#;
+	let out = feeder_update(now, LEGACY_WOLVES, r#""test/b", "test/a""#);
+	assert_eq!(out["guide"], "test/b", "{out}");
+	assert_eq!(out["title"], "Hand in 103", "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["new"], "na", "600, added at the camp behind the player, passes: {out}");
+	assert_eq!(out["tabs"], json!(["test/a", "test/b"]), "{out}");
+}
+const LEGACY_WOLVES: &str = r#"["test/a"] = { [h("goto:1429,kill:500,turnin:500")] = "goto:1429,kill:500,turnin:500" }"#;

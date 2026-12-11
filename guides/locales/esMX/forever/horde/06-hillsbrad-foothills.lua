@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Tarren Mill
 	-- {area:272} Tarren Mill
-	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "",
+	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "{area:272} es la base de esta guía, y se vuelve aquí entre cada vuelta. Todos están alrededor de la plaza del pueblo.",
 	-- {item:7768} Empty Red Waterskin · {object:107045} Spring Well
 	["Fill the {item:7768} at the {object:107045} beside the inn"] = "Llena el {item:7768} en el {object:107045} junto a la posada",
 	-- {npc:2216} Apothecary Lydon
@@ -73,9 +73,9 @@ return {
 	["{item:3467}, from {npc:2427}"] = "{item:3467}, de {npc:2427}",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
 	["{item:3499}, from {npc:2428}"] = "{item:3499}, de {npc:2428}",
-	["Drull's ball and chain"] = "Bola y cadena de Drull",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain"] = "Bola y cadena de {npc:2238}",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "",
+	["Drull's ball and chain, on the way back west"] = "",
 	-- {item:5620} Vial of Innocent Blood
 	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
 	["{item:5620}, from the Syndicate Shadow Mages"] = "{item:5620}, de los magos oscuros de la Hermandad",
@@ -162,7 +162,7 @@ return {
 
 	-- Step 30: Trial of the Sea Lion
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "",
+	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "{npc:11802} está en el piso de arriba de su edificio en {area:2361}, y la flecha no distingue los pisos.",
 	-- {item:15885} Pendant of the Sea Lion · {area:2362} Shrine of Remulos
 	["{item:15885}: use a half at the {area:2362}"] = "{item:15885}: usa una mitad en {area:2362}",
 
@@ -202,6 +202,7 @@ return {
 	-- ["Darthalia's next {quest:528} and Lydon's Elixir of Agony are for the next visit, at about 30."] = "La siguiente {quest:528} de Darthalia y el Elixir de agonía de Lydon son para la próxima visita, a nivel 30 aprox.",
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Drull y {npc:2238} están encadenados en los edificios del patio de {area:275}. Sus candados necesitan llaves: {npc:2427} lleva la {item:3467} y {npc:2428}, la {item:3499}, ambos en la fortaleza. Mátalos y luego abre ambos candados.\nDesde {area:272} ve al sureste por las colinas camino a {area:275}. Pícaros y Veladores ocupan los campamentos del camino.",
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings; open both locks."] = "Drull y {npc:2238} están encadenados en los edificios del patio de {area:275}; abre ambos candados.",
+	-- ["Drull's ball and chain"] = "Bola y cadena de Drull",
 	-- ["East along the foothills, then down into {area:272}."] = "Al este por las estribaciones, luego baja hasta {area:272}.",
 	-- ["Follow the road south to the dwarf dig site at {area:359}. {npc:3421} hides at the south edge of the dig; {object:3646} sits at the bottom of the excavation."] = "Sigue el camino al sur hasta la excavación enana de {area:359}. {npc:3421} se esconde en el borde sur de la excavación; {object:3646} está en el fondo.",
 	-- ["From {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Desde {area:272} ve al sureste por las colinas camino a {area:275}. Pícaros y Veladores ocupan los campamentos del camino.",
@@ -252,6 +253,7 @@ return {
 	-- ["{npc:2215}: orders for {npc:270438}, on the way to Durnholde"] = "{npc:2215}: órdenes para {npc:270438}, camino al Castillo de Durnholde",
 	-- ["{npc:2216}, inside: the {item:3502} grow south-west of Durnholde, on the walk there"] = "{npc:2216}, adentro: {item:3502} crecen al suroeste de Durnholde, en el camino hacia allá",
 	-- ["{npc:2230}, next to Lydon"] = "{npc:2230}, junto a Lydon",
+	-- ["{npc:2238}'s ball and chain"] = "Bola y cadena de {npc:2238}",
 	-- ["{npc:2388}: the last guide binds here, so this usually ticks at once"] = "{npc:2388}: la guía anterior te vincula aquí, así que esto suele marcarse de inmediato",
 	-- ["{npc:2451} walks around {area:286}: look inside the circle on the map"] = "{npc:2451} da vueltas por {area:286}: búscalo dentro del círculo del mapa",
 	-- ["{npc:270438}, once {quest:98094} is in"] = "{npc:270438}, una vez entregada {quest:98094}",

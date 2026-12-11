@@ -79,6 +79,7 @@ local function clientItem(button)
 end
 
 local function paintSlot(button, view, id, link, owner)
+	if ns.LiteMode and ns.LiteMode() then id, link = nil, nil end
 	for _, entry in ipairs(painters) do
 		if owner == nil or entry.owner == owner then ns.SafeCall(entry.fn, button, view, id, link) end
 	end
@@ -110,7 +111,7 @@ local function hook()
 	if not hooksecurefunc then return end
 	for _, frame in ipairs(containerFrames()) do
 		if not hooked[frame] and type(frame.UpdateItems) == "function" then
-			hooksecurefunc(frame, "UpdateItems", onUpdateItems)
+			hooksecurefunc(frame, "UpdateItems", ns.Hook("hook UpdateItems BagSlots", onUpdateItems))
 			hooked[frame] = true
 		end
 	end
@@ -162,6 +163,7 @@ end
 
 local function registerSpec(API, name, spec)
 	API.RegisterCornerWidget(spec.label, spec.id, function(_, details)
+		if ns.LiteMode and ns.LiteMode() then return false end
 		return spec.show(details)
 	end, spec.make, { corner = spec.corner, priority = 1 }, nil, name == "BagSmith" and { listRows = true } or nil)
 	registered[name][spec.id] = true
@@ -227,5 +229,6 @@ hook()
 ns.OnLogin(hook)
 registerWith("Baganator")
 registerWith("BagSmith")
+ns.On("MODE_CHANGED", function() Slots.Redraw() end)
 ns.RegisterEvent("ADDON_LOADED", onAddonLoaded)
 if not registerEllesmere() then ns.RegisterEvent("ADDON_LOADED", onEllesmereLoaded) end

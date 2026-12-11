@@ -64,7 +64,8 @@ end
 
 -- The items the current step wants found in the bags, and those later
 -- steps keep (itemID -> step).
-local items, kept = {}, {}
+local EMPTY = {}
+local items, kept, keptSrc = {}, {}, nil
 
 function BagGlow.Items(view, raw)
 	local out = {}
@@ -251,14 +252,22 @@ end
 -- The step's items and the kept ones again; a repaint only when they changed.
 local function refresh()
 	if not glowing() then return end -- reset already clears both sets when hidden or switched off
-	local view, raw = QoL.CurrentStep()
+	local view, raw = QoL.CurrentStep(true)
 	local now = BagGlow.Items(view, raw)
-	local keep = {}
 	local E = ns.Engine
 	local all = E and E.KeptItems and E.KeptItems()
-	if all then for id, s in pairs(all) do keep[id] = s end end
-	if same(now, items) and same(keep, kept) then return end
-	items, kept = now, keep
+	local keptSame = all == keptSrc or same(all or EMPTY, kept)
+	if same(now, items) and keptSame then
+		keptSrc = all
+		return
+	end
+	items = now
+	if not keptSame then
+		local keep = {}
+		if all then for id, s in pairs(all) do keep[id] = s end end
+		kept = keep
+	end
+	keptSrc = all
 	BagGlow.Redraw()
 end
 local refreshSoon, refreshOnLog = QoL.Coalesce(refresh)
@@ -266,9 +275,9 @@ BagGlow.Refresh = refresh
 
 QoL.OnStep(refreshSoon)
 QoL.WhileOn("bagGlow", "BAG_UPDATE_DELAYED", refreshSoon)
-QoL.WhileOn("bagGlow", "QUEST_LOG_UPDATE", refreshOnLog)
+ns.On("QUEST_LOG_REFRESH", function() if QoL.On("bagGlow") then refreshOnLog() end end)
 local function reset()
-	items, kept = {}, {}
+	items, kept, keptSrc = {}, {}, nil
 	if glowing() then refreshSoon() end
 	BagGlow.Redraw()
 end

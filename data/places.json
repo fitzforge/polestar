@@ -2768,7 +2768,7 @@
 				"y": 32.93,
 				"frame": "era"
 			},
-			"note": "Test of Faith (1149): taking it from Dorn Plainstalker puts the player on a high cliff in western Thousand Needles, and the leap counts only from the end of the wooden planks there (the game's area trigger 246, the objective's point). The complete goal had no point, so the arrow led back to Dorn, 1,250 yd east, and a player jumped from the wrong spot and died.",
+			"note": "Test of Faith (1149): taking it from Dorn Plainstalker puts the player on a high cliff in western Thousand Needles, and the leap counts only from the end of the wooden planks there (the game's area trigger 246, the objective's point). The complete goal had no point, so the arrow led back to Dorn, 1,250 yd east, and a player jumped from the wrong spot and died. #5519: the Thousand Needles guide's catch-up step (`when !turnedin 1149`) had the same bare complete and a tip putting the planks beside Dorn; its seed copy now has the point too.",
 			"source": [
 				{
 					"kind": "in-game-check",
@@ -3400,6 +3400,18 @@
 				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
 			],
 			"issue": 3996
+		},
+		{
+			"id": "5818-rustmaul-invader-hive-entrance",
+			"faction": "Horde",
+			"quest": 1147,
+			"objective": 3,
+			"at": { "map": 1441, "x": 66.22, "y": 86.18, "frame": "live" },
+			"note": "The Swarm Grows: the Silithid Invaders stay inside the Rustmaul hive. The objective's old point at 64.8,86.0 sent the arrow past the entrance; use the hive mouth checked in game so players arrive there before pulling the Invaders.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5818 (Fitz, 0.4.5 Beta): the hive entrance for the Silithid Invaders is at 66.22,86.18 live on map 1441, read with /polestar where" }
+			],
+			"issue": 5818
 		}
 	]
 }

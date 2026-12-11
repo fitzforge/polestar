@@ -268,12 +268,13 @@ end
 -- without Polestar is not known to have it, so a group forming or breaking
 -- moves nothing else). Else it ranks after the quests one player does
 -- (Order.lua's last tier), pinned or not: a pin goes first whatever it is.
+-- -> may come first, and "party" when that is a party member's doing.
 local function groupFirst(q)
 	if ns.Get("free.group") == "normal" then return true end
 	local P = ns.Party
 	if not (P and P.Members and IsInGroup and IsInGroup()) then return false end
 	for _, m in ipairs(P.Members()) do
-		if type(m.quests) == "table" and m.quests[q] then return true end
+		if type(m.quests) == "table" and m.quests[q] then return true, "party" end
 	end
 	return false
 end
@@ -444,7 +445,10 @@ local function questRow(q, from, p, details)
 		local kind, name = groupKind(q, rec)
 		if kind then
 			row.group, row.tag = kind, groupTag(kind, name)
-			row.later = not groupFirst(q) or nil
+			local first, why = groupFirst(q)
+			row.later = not first or nil
+			-- Its why line says what lifted it, or that it waits (Order.Why "party", "later").
+			row.party = why == "party" or nil
 			local note = row.step.note
 			row.step.note = note and (row.tag .. ". " .. note) or row.tag
 		end
@@ -491,6 +495,8 @@ local WHY = {
 	shared = function(n) return format(L["%d of your quests here"], n) end,
 	way = function() return L["hand-in on the way"] end,
 	started = function() return L["started"] end,
+	party = function() return L["in your party too"] end,
+	later = function() return L["waits for a group"] end,
 	nearest = function() return L["nearest"] end,
 	xp = function() return Free.Maxed() and L["best rewards for the trip"] or L["most XP for the trip"] end,
 	held = function() return L["kept while you walk"] end,
@@ -502,7 +508,10 @@ local function reasonList(rows, i, rule, pin)
 	local rest = {}
 	for k = i, #rows do rest[#rest + 1] = rows[k] end
 	local out = {}
-	for _, e in ipairs(Order.Why(rest, rule, pin)) do out[#out + 1] = { key = e.key, text = WHY[e.key](e.n) } end
+	for _, e in ipairs(Order.Why(rest, rule, pin)) do
+		-- The first quest is first: it waits for nothing (all that is left are group quests).
+		if not (i == 1 and e.key == "later") then out[#out + 1] = { key = e.key, text = WHY[e.key](e.n) } end
+	end
 	return out
 end
 
@@ -577,8 +586,11 @@ local function giverOf(q, p)
 	return nil
 end
 
+-- A quest no recording has shown on Forever (the Codex's unseen) is none to take:
+-- Field Captain Palandar's Nightmare Incursion missions sent the hint to an
+-- empty camp in Duskwood (#5061).
 local function takeable(q, p, grey)
-	if type(q) ~= "table" or not q.level then return false end
+	if type(q) ~= "table" or not q.level or q.unseen then return false end
 	if q.level <= grey or q.level > p.level + HINT_ABOVE then return false end
 	if Lookup.QuestBlock(q, p) then return false end
 	-- Not seen on Forever yet (the Codex's `unseen`, #5391): its giver may not offer it.
@@ -1134,6 +1146,7 @@ end)
 -- them), so every way to turn it on or off sounds it once, and only then.
 -- The quest log's open and close, as the Classic Era client names them.
 local function chime(on)
+	if not ns.Get("free.sound") then return end
 	local kit = SOUNDKIT or {}
 	pcall(ns.PlaySound, on and (kit.IG_QUEST_LOG_OPEN or 844) or (kit.IG_QUEST_LOG_CLOSE or 845), "SFX")
 end
@@ -1362,30 +1375,37 @@ end
 -- The guide window's rows (UI/GuideFrameMenu.lua, UI/GuideFrame.lua)
 ---------------------------------------------------------------------------
 
--- The guide window menu's rows. Off: Turn on Free mode. On: its Your quests
--- page, Turn off Free mode (the guide it goes back to in its tooltip), the
--- three orders with the one in use checked, and the quests left out.
+-- The guide window menu's rows. Off: Turn on Free mode. On: its settings
+-- (the Your quests page), the order in use (a click moves on to the next,
+-- the menu kept open and the row relabelled), the quests left out, and Turn
+-- off Free mode (the guide it goes back to in its tooltip).
 function Free.MenuItems()
 	if not Free.IsOn() then
 		return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
 			onClick = function() Free.Toggle() end } }
 	end
-	local items = {}
-	items[1] = { text = L["Free mode page"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
-		onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end }
-	local back = Free.ReturnTitle()
-	items[2] = { text = L["Turn off Free mode"], icon = "close", onClick = Free.Stop,
-		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
-	local rule = Free.Pick()
 	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"],
 		xp = Free.Maxed() and L["Order: best rewards first"] or L["Order: most XP a minute first"] }
-	for _, r in ipairs(Free.ORDERS) do
-		items[#items + 1] = { text = ORDER_ROW[r], icon = "sliders", checked = r == rule, tip = Free.PickRule(r), onClick = function() Free.SetPick(r) end }
+	local order = { icon = "reload", keepOpen = true }
+	local function show(rule) order.rule, order.text, order.tip = rule, ORDER_ROW[rule], Free.PickRule(rule) end
+	show(Free.Pick())
+	order.onClick = function()
+		local rule = Free.NextPick(order.rule)
+		Free.SetPick(rule)
+		show(rule)
 	end
+	local items = {
+		{ text = L["Free mode settings"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
+			onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end },
+		order,
+	}
 	local out = Free.LeftOut()
 	if #out > 0 then
 		items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = Free.BringBack }
 	end
+	local back = Free.ReturnTitle()
+	items[#items + 1] = { text = L["Turn off Free mode"], icon = "power", onClick = Free.Stop,
+		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
 	return items
 end
 

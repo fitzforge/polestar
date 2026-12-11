@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Reiten lernen",
 	-- {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village · {zone:1412} Mulgore · {skill:762} Riding · {faction:81} Thunder Bluff · {quest:97204} Learning to Ride
-	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:3690} und die Kodos von {npc:3685} stehen in {area:222}, {zone:1412}. Auf Stufe 40 lehrt {npc:3690} Tauren {skill:762} für 100g (10% weniger bei Wohlwollend mit {faction:81}). Nimm die Quest von {npc:3690}, {quest:97204}, beim Training an: Sie schickt dich zu {npc:3685} für deinen kostenlosen ersten Kodo. Andere Rassen lernen {skill:762} und bekommen ihr eigenes kostenloses erstes Reittier beim Reitlehrer ihrer eigenen Rasse.",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}, Reitlehrer",
 
 	-- Step 2: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "Dein kostenloser Kodo",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride · {quest:96982} Your First Riding Kodo
-	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685} takes {quest:97204} and offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character."] = "{npc:3685} nimmt {quest:97204} an und bietet {quest:96982} an: Sprich mit jedem Kodo neben ihm, geh dann zu {npc:3685} zurück und wähle den aus, der dir als Belohnung gefällt. Es ist ein kostenloses Reittier pro Charakter.",
+	["pick your kodo"] = "wähle deinen Kodo aus",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Wähle eine Farbe",
 	-- {npc:3685} Harb Clawhoof
-	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Dein erster Kodo ist kostenlos über die Quest oben. {npc:3685} verkauft die anderen Farben (je 20g im Forever-Client): Kauf, welche du willst, oder keine.",
 	-- {item:15277} Gray Kodo
 	["{item:15277}, 20g"] = "{item:15277}, 20g",
 	-- {item:15290} Brown Kodo

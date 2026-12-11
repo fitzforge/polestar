@@ -81,7 +81,16 @@ unit tests and the scenes in `1/3` as well, a few seconds here since the
 scenes skip without a release build) from one build (`Addon tests
 build`); `Format, lints, tests` waits for every job its lane runs and fails
 when one did not pass. Pushes to `main` and `next` run everything on
-`FORGE_PATHS` and save the caches the pull requests after them read.
+`FORGE_PATHS` and save the caches the pull requests after them read, with
+one exception: a push to `next` whose tree is exactly the tree a batch
+pre-test's `forge.yml` run passed on its `train/` branch takes a fifth
+lane, **pretested** (`tools/ci-lane.js --pretested`). The jobs on the
+maintainers' runner (the Rust suites, the minimum Rust version, wasm32, the
+addon test shards) ran on those same files already and are skipped;
+`Addon tests build` still runs to save its cache, and `Format, lints,
+tests` notes `Forge: same tree as train/<branch> (run N), passed`. Any
+other tree on `next` (a batch that stopped part way, any other merge) runs
+everything.
 
 | Change | `Tests` | `forge.yml` | Other |
 |---|---|---|---|
@@ -218,7 +227,30 @@ figures move by 5 KiB at most.
 Between the 0.4.4 and 0.4.5 freezes the core at login's budget went from
 16,728 to 16,792 KiB (+64; Fitz's OK, 7 Dec 2026): next 9813554ac7 read
 16,728 on the runner, over nothing but its own budget, after the PRs merged
-that day used up its last room. The 0.4.5 freeze sets it anew.
+that day used up its last room. Then 16,792 to 16,900 KiB, Fitz's OK, 8
+Dec: one raise covering the 0.4.5 queue (batches measured 16,800–16,813);
+re-tighten to measured + 20 after the release. The 0.4.5 freeze sets it anew. Fitz's OK,
+7 Dec: #5104 Group Finder settings page beside the ground trail: the
+settings' addon loaded went from 2,815 to 2,847 KiB (+32); the runner read
+2,838. The finder itself is off by default; the Group Finder page's build on
+its first visit is the trim for later. Fitz's OK, 8 Dec, one raise each for
+three PRs together, #5104's Group Finder page, #5499's While you're here
+switch and #5552's Sounds section, with a small margin: the settings' peak
+went from 6,059 to 6,185 KiB (#5104 +96, #5552 +11; the runner read 6,157
+with #5104 and #5499) and the session's two rounds from 78,000 to 79,800
+(the runner read 79,140 with #5104 and #5499; 79,657 with #5552 too, on a
+local run that reads the runner's figure to the KiB). Then, Fitz's OK, 8
+Dec, the peak from 6,185 to 6,210 KiB and loaded from 2,847 to 2,870:
+Sounds + Group Finder pages measured 6,198 on next 56425bb1ea, loaded 2,861
+on the runner; trim issue filed (#5689: 41 KiB of the peak and about 19 of
+what stays loaded is Sounds.lua itself, most of the peak the addon's
+bytecode). More than that is a question for a review, not another raise.
+
+0.4.5 release: budgets not blocking (Fitz, 8 Dec); re-tighten after release.
+Every memory budget of the tests (the core at login, the settings' addon
+loaded, opened and at peak, the session's rounds, the guide, name, nav,
+quest and item databases, the legs, and the per-action allocations below)
+went up 25% over its limit for the 0.4.5 rollup.
 
 Not budgets of this kind: what one action allocates (a drag step, a hover,
 a lookup, a step change: `settings_session`, `settings_perf`,
@@ -290,14 +322,12 @@ sources and is never published: it stays on the maintainers' machine, where
 two self-hosted runners hold a read-only copy: one for pull requests
 (labels `self-hosted`, `polestar-data`) and one for the gates on the merged
 tree (`polestar-gates`: [After a merge](#after-a-merge) and the weekly
-route run), so the gates never queue behind pull requests. Two more take
-a push to `next`'s `forge.yml` jobs (`polestar-next`) but the addon tests'
-build, whose binaries the pull requests reuse on GitHub's runners: `next`'s
-run, which the next batch of merges waits for, never queues behind pull
-requests' runs there. A push to a `train/` branch is a batch pre-test: the
-next batch of merges merged onto `next` and tested before any of it
-merges. It runs `ci.yml` and `forge.yml` as a push to `next` does, but
-builds no release and saves no cache. Only code from
+route run), so the gates never queue behind pull requests. `forge.yml`'s
+jobs all run on GitHub's hosted runners so Rust suites, MSRV, wasm32 and
+the three addon-test shards run in parallel on `next` as well as on pull
+requests and merge groups; when a merge group or `train/` pre-test already
+passed on the exact tree pushed to `next`, `forge.yml` skips re-running the
+test suites and only saves the addon test binaries cache. Only code from
 this repository's own branches runs there: the `Release data` job runs for
 a pull request whose head branch is in this repository and that changes
 the data (`data/`, `forever-db/`) once it is not a draft (marking a draft
@@ -430,10 +460,12 @@ together.
 
 | Gate | What fails it |
 |---|---|
+| Release data | the runner's data is not the live release's: its `data/forever/meta.json` and Codex `Meta.lua` must carry the `builtAt` `.github/runner-data.json` names (set with each release, RELEASING.md step 11); every other gate then has nothing to run on |
 | Node suite on the release data | any failing test among those that read the data: the guide suites, danger, levels, guide ends, while-here (`tools/ci-data-tests.js`; `ci.yml`'s push run has the rest), all but `perf.test.js` |
 | Perf budgets | `tests/perf.test.js` alone, its timing budgets enforced ([Timing budgets](#timing-budgets)): a figure over its scaled budget, but one `POLESTAR_PERF_WARN` names while its issue is open (now `burst`, #4066) |
 | Guide lint | a lint error, leveling or experimental guides |
-| Addon tests | any of forge-addontest's tests, all of them (the cached test binaries) |
+| Addon tests | any of forge-addontest's tests but the Codex and data ones below (the cached test binaries) |
+| Codex and data tests | a failing test, or one that skips although the release data and the runner's Codex and quest database packs are in place: the addon tests that print "skipped: Codex pack not built", "skipped: no Codex pack" or "skipped: no reference data" pass without running elsewhere, so the modules that hold one run here on their own, with their output shown (#4854) |
 | Playtest | a guide stuck or failing, leveling or experimental |
 | Route speed | a time to the arrow's first walking route over 5 s in its 10 cases, a settled route that differs from 0.4.2's, or a case whose Lua interpreter dies on all of its runs (a "lua5.1 died" row: a case that dies is run again, up to 5 times, and a death that a rerun clears is listed under the table, not counted) |
 | Arrow corner cadence | a case whose corner lag is worse than 0.4.1.1's (mean over 3 degrees worse and 6 or more, max over 45 and 10 worse), 24 cases |

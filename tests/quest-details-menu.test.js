@@ -30,7 +30,10 @@ test('quest details show the existing Polestar actions for the currently viewed 
 			Compat = { Readable = function(value) return value end },
 			Get = function(key) return key == "lookup.enabled" end,
 			Hidden = function() return hidden end, GamepadUI = function() return gamepad end,
-			On = function(event, fn) assert(event == "POLESTAR_HIDDEN"); onHidden = fn end,
+			On = function(event, fn)
+				assert(event == "POLESTAR_HIDDEN" or event == "MODE_CHANGED")
+				if event == "POLESTAR_HIDDEN" then onHidden = fn end
+			end,
 			CreateFrameUnder = function(_, _, parent)
 				assert(parent == header)
 				return { HookScript = noop, SetFrameLevel = noop, SetSize = noop,
@@ -44,6 +47,8 @@ test('quest details show the existing Polestar actions for the currently viewed 
 			OnLogin = function(fn) fn() end,
 			-- Core/Init.lua's timer (loaded before UI/ in the TOC), through the stub C_Timer.
 			After = function(seconds, fn) return C_Timer.After(seconds, fn) end,
+			-- Core/Init.lua's handler wrapper (#5783): the handler itself, as with no probe running.
+			Hook = function(_, fn) return fn end,
 		}
 		local loadQuestLinks = assert(loadfile("addon/Polestar/UI/QuestLinks.lua"))
 		loadQuestLinks("Polestar", ns)

@@ -563,16 +563,19 @@ function textsDirRefusal(dir, packId) {
 // folders last (our guides' texts and the game's names, `forge guide
 // compile` and `forge data names`, committed; the client loads only its own).
 const RELEASE_ADDONS = ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options'];
-// forge-release addons.rs SKINS, ARCADE and GROUND_TRAIL.
+// forge-release addons.rs LANGUAGE (the Language setting's early copy, loaded
+// before Polestar), SKINS, ARCADE and GROUND_TRAIL.
+const LANGUAGE = 'Polestar_Language';
 const SKINS = 'Polestar_Skins';
 const ARCADE = 'Polestar_Arcade';
 const GROUND_TRAIL = 'Polestar_GroundTrail';
-// The folders 0.4.3 folded into others (#3507; forge-release addons.rs FOLDED_ADDONS, Core/Data.lua's FOLDED):
+// The folders folded into others (#3507 in 0.4.3 and Polestar_GroupFinder; forge-release addons.rs FOLDED_ADDONS, Core/Data.lua's FOLDED):
 // never shipped, removed by install where it finds them.
 const FOLDED_ADDONS = [
 	'Polestar_Looks', 'Polestar_SkinAPI', 'Polestar_TabStyles', 'Polestar_Experimental', 'Polestar_Layout_Atlas',
 	...['Vellum', 'Lumen', 'Beacon', 'Aurora', 'Hairline', 'Umbra', 'Waymark', 'Lanterns', 'Sheen', 'Atlas'].map((s) => `Polestar_Skin_${s}`),
 	...['Human', 'Orc', 'Dwarf', 'NightElf', 'Scourge', 'Tauren', 'Gnome', 'Troll', 'Skyborne'].map((r) => `Polestar_Guides_${r}`),
+	'Polestar_GroupFinder',
 ];
 const RELEASE_DATA_ADDONS = [
 	'Polestar_QuestDB', 'Polestar_ItemDB', 'Polestar_Codex',
@@ -587,7 +590,7 @@ function releaseAddons(addonsDir) {
 	// release_addons).
 	const walking = navParts(path.join(addonsDir, 'Polestar_Nav'));
 	const guides = ['Alliance', 'Horde'].map((r) => partAddon(OWN_FOLDER, r));
-	const parts = [SKINS, ARCADE, GROUND_TRAIL, ...walking, ...guides].filter((n) => fs.existsSync(path.join(addonsDir, n, `${n}.toc`)));
+	const parts = [LANGUAGE, SKINS, ARCADE, GROUND_TRAIL, ...walking, ...guides].filter((n) => fs.existsSync(path.join(addonsDir, n, `${n}.toc`)));
 	return { names: [...RELEASE_ADDONS, ...parts, ...RELEASE_DATA_ADDONS.filter((n) => !skipped.includes(n))], skipped };
 }
 

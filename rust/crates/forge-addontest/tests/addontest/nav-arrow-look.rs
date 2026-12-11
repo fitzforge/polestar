@@ -288,18 +288,24 @@ fn the_preview_paints_its_own_dials_with_the_arrows_code_never_the_live_arrow_an
 	assert_eq!(out["shownAgain"], json!([true, false, 0.9]));
 	assert_eq!(out["noPulse"], Value::Null, "nothing animates without the pulse");
 	assert_eq!(out["page"], json!({ "key": "arrow", "order": 22, "group": "look" }));
-	assert!(out["controls"].as_i64().unwrap() >= 33, "a full page: {}", out["controls"]);
+	assert!(out["controls"].as_i64().unwrap() >= 35, "a full page: {}", out["controls"]);
 	assert_eq!(out.get("missing"), None, "every control has search words and help (its tooltip)");
 	assert_eq!(out.get("unformatted"), None, "every slider says its value in its unit (percent, yards, px)");
 	assert_eq!(out.get("long"), None, "labels are 1-3 words");
 	assert!(out["infos"].as_i64().unwrap() <= 2, "at most two (i) marks");
 	assert_eq!(out.get("crowded"), None, "at most one switch and one swatch beside a control");
 	assert_eq!(out.get("thin"), None, "no one-row sections");
-	assert_eq!(out["sections"], json!(["Look/Arrow [nav.arrow]", "Look/Arrival", "Look/Visibility", "Text/Text"]), "the arrow, its arrival and when it shows, then its text in one card");
+	assert_eq!(
+		out["sections"],
+		json!(["Look/Arrow [nav.arrow]", "Look/Arrival", "Look/Visibility", "Text/Text", "Dedicated theme/Theme"]),
+		"the arrow, its arrival and when it shows, its text in one card, then its own theme"
+	);
 	let keys = out["keys"].as_str().unwrap();
 	for k in [
 		"nav.arrow",
 		"nav.arrowStyle",
+		"nav.arrowTheme",
+		"nav.arrowScheme",
 		"nav.arrowScale",
 		"nav.arrowAlpha",
 		"nav.arrowColor",
@@ -404,6 +410,43 @@ fn the_backing_plate_is_as_wide_as_the_widest_line_it_backs_2588() {
 	assert_eq!(out["long"]["right"].as_f64().unwrap(), left, "both sides alike");
 	assert_eq!(out["short"], json!({ "left": 0, "right": 0 }), "a short label: the frame's width");
 	assert_eq!(-out["above"]["left"].as_f64().unwrap(), left, "the same over the dial");
+}
+
+// #5223: the 3D arrow drawn larger on screen than its sheet's cells (1440p, a big arrow scale) takes the sheets at
+// twice the size, and the small ones again when it is drawn small; it keeps its heading, frame and tint through the
+// swap, and the other styles never load the big sheets.
+#[test]
+fn the_3d_arrow_takes_the_sharp_sheets_when_drawn_large_on_screen_5223() {
+	let out = run(r#"
+		local screenH = 768
+		function GetPhysicalScreenSize() return screenH * 16 / 9, screenH end
+		Polestar.Set("nav.arrowStyle", "3d")
+		target(0, 300)
+		stub.advance(1)
+		local function state()
+			return { body = tostring(A.sheet:GetTexture()):match("[^\\]+$"), spec = tostring(A.sheetSpec:GetTexture()):match("[^\\]+$"),
+				frame = A.GetFrame() or false, coords = { A.sheet:GetTexCoord() }, tint = rgba(A.sheet), angle = A.GetAngle() }
+		end
+		local out = { small = state() }
+		screenH = 1440
+		stub.fire("DISPLAY_SIZE_CHANGED")
+		out.qhd = state()
+		screenH = 768
+		stub.fire("UI_SCALE_CHANGED")
+		out.back = state()
+		Polestar.Set("nav.arrowScale", 2)
+		out.scaled = state()
+		Polestar.Set("nav.arrowStyle", "halo")
+		out.halo = state()
+		emit(out)"#);
+	assert_eq!((&out["small"]["body"], &out["small"]["spec"]), (&json!("arrow3d"), &json!("arrow3d-spec")), "{out}");
+	assert_eq!((&out["qhd"]["body"], &out["qhd"]["spec"]), (&json!("arrow3d-hd"), &json!("arrow3d-hd-spec")), "1440p: {out}");
+	assert_eq!((&out["qhd"]["frame"], &out["qhd"]["coords"]), (&out["small"]["frame"], &out["small"]["coords"]), "the same frame on the big sheet: {out}");
+	assert_eq!(out["qhd"]["tint"], out["small"]["tint"], "{out}");
+	assert_eq!(out["qhd"]["angle"], out["small"]["angle"], "{out}");
+	assert_eq!(out["back"]["body"], "arrow3d", "drawn small again: {out}");
+	assert_eq!(out["scaled"]["body"], "arrow3d-hd", "arrow scale 2: {out}");
+	assert_eq!(out["halo"]["body"], "arrow3d", "another style: {out}");
 }
 
 // #5248: with its combat opacity at 0 the arrow is gone in a fight, and so is its mouse: a panicked click goes through

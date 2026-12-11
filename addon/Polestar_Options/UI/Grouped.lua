@@ -71,10 +71,13 @@ G.TREE = {
 		pages = { "guide", "questing", "map", "groundtrail", "discovery" } },
 	{ key = "qol", label = L["Quality of Life"], iconPage = "qualityoflife",
 		pages = { "qualityoflife" } },
+	-- The group finder (Polestar_Options/Quests/GroupFinder.lua), right under Quality of Life.
+	{ key = "groupfinder", label = L["Group Finder"], iconPage = "groupfinder",
+		pages = { "groupfinder" } },
 	{ key = "look", label = L["Look"], iconPage = "theme",
 		pages = { "guidewindow", "theme", "arrow", "mappins", "routelines", "buttons", "alerts", "trackers" } },
 	{ key = "setup", label = L["Setup"], iconPage = "profiles",
-		pages = { "language", "profiles", "gamepad" } },
+		pages = { "language", "sounds", "profiles", "gamepad" } },
 	-- What Polestar works with from outside it: other addons, other
 	-- players' guides, and the recorder that feeds guide authors.
 	{ key = "addons", label = L["Add-ons"], iconPage = "integrations",
@@ -99,7 +102,7 @@ local SUBTITLES = {
 	guiding = L["What Polestar does for you while you level: suggestions, quests, rewards, buttons, rares."],
 	arrowmap = L["The arrow, its routes, and what Polestar draws on the world map and the minimap."],
 	look = L["The theme every Polestar window wears, the action buttons, the alert cards and the trackers."],
-	setup = L["Language, profiles and gamepad."],
+	setup = L["Language, sounds, profiles and gamepad."],
 	addons = L["Other addons, community guides and the recorder."],
 }
 
@@ -518,45 +521,51 @@ function G.NavItems()
 				if pageShown(p) or p == B.page then foot[#foot + 1] = p end
 			end
 		else
-			local open = not hits and shown and not rail and (all or g.key == st.group)
-			local it = { key = "b:" .. g.key, label = g.label, icon = g.icon, open = open or nil, rowH = rail and 48 or 44 }
-			if hits then
-				it.count = hits[g.key] or 0
-			else
-				local _, fresh = groupCounts(g)
-				it.new = fresh > 0 or nil
-				it.markTip = it.new and L["New settings in this group"] or nil
+			local hasPage = false
+			for _, p in ipairs(g.pages) do
+				if pageShown(p) or p == B.page then hasPage = true; break end
 			end
-			if rail then
-				it.open = (not hits and shown and g.key == st.group) or nil
-				local fly = { { heading = true, label = g.label } }
-				local fp = flatPage(g)
-				if fp then
-					for _, t in ipairs(pageTabs(fp)) do fly[#fly + 1] = { key = tabKey(fp, t), label = t.name } end
+			if hasPage then
+				local open = not hits and shown and not rail and (all or g.key == st.group)
+				local it = { key = "b:" .. g.key, label = g.label, icon = g.icon, open = open or nil, rowH = rail and 48 or 44 }
+				if hits then
+					it.count = hits[g.key] or 0
 				else
-					for _, p in ipairs(g.pages) do
-						if pageShown(p) or p == B.page then fly[#fly + 1] = { key = p.key, label = p.name } end
+					local _, fresh = groupCounts(g)
+					it.new = fresh > 0 or nil
+					it.markTip = it.new and L["New settings in this group"] or nil
+				end
+				if rail then
+					it.open = (not hits and shown and g.key == st.group) or nil
+					local fly = { { heading = true, label = g.label } }
+					local fp = flatPage(g)
+					if fp then
+						for _, t in ipairs(pageTabs(fp)) do fly[#fly + 1] = { key = tabKey(fp, t), label = t.name } end
+					else
+						for _, p in ipairs(g.pages) do
+							if pageShown(p) or p == B.page then fly[#fly + 1] = { key = p.key, label = p.name } end
+						end
 					end
+					it.flyout = fly
 				end
-				it.flyout = fly
-			end
-			items[#items + 1] = it
-			-- An open group lists its pages, each with its changed count.
-			local fp = open and flatPage(g)
-			if fp then
-				for _, t in ipairs(pageTabs(fp)) do
-					local n, fresh = tabCounts(fp, t)
-					local new = (not hits and fresh > 0) or nil
-					items[#items + 1] = { key = tabKey(fp, t), label = t.name, indent = true,
-						count = n > 0 and n or nil, dot = n == 0 and G.TabDot(t) or nil, new = new, markTip = marksTip(n, new) }
-				end
-			elseif open then
-				for _, p in ipairs(g.pages) do
-					if pageShown(p) or p == B.page then
-						local n, fresh = pageCounts(p)
+				items[#items + 1] = it
+				-- An open group lists its pages, each with its changed count.
+				local fp = open and flatPage(g)
+				if fp then
+					for _, t in ipairs(pageTabs(fp)) do
+						local n, fresh = tabCounts(fp, t)
 						local new = (not hits and fresh > 0) or nil
-						items[#items + 1] = { key = p.key, label = p.name, indent = true,
-							count = n > 0 and n or nil, dot = p.dot and p.dot() or nil, new = new, markTip = marksTip(n, new) }
+						items[#items + 1] = { key = tabKey(fp, t), label = t.name, indent = true,
+							count = n > 0 and n or nil, dot = n == 0 and G.TabDot(t) or nil, new = new, markTip = marksTip(n, new) }
+					end
+				elseif open then
+					for _, p in ipairs(g.pages) do
+						if pageShown(p) or p == B.page then
+							local n, fresh = pageCounts(p)
+							local new = (not hits and fresh > 0) or nil
+							items[#items + 1] = { key = p.key, label = p.name, indent = true,
+								count = n > 0 and n or nil, dot = p.dot and p.dot() or nil, new = new, markTip = marksTip(n, new) }
+						end
 					end
 				end
 			end

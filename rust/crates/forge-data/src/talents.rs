@@ -21,9 +21,15 @@ use rustc_hash::FxHashMap;
 
 use crate::jsv::{col_num, col_str, Rows};
 
-/// The Forever client build the trees are read from. Raise it, rebuild, and review the diff when
-/// the client's talents change.
+/// The default Forever client build for plans that still need a refresh.
 pub const BUILD: &str = "1.60.1.70450";
+/// Classes whose plans have been checked against newer client tables.
+pub const CLASS_BUILDS: &[(&str, &str)] = &[("WARRIOR", "1.60.1.70959")];
+
+pub fn class_build(class: &str) -> &'static str {
+	CLASS_BUILDS.iter().find(|&&(name, _)| name == class).map_or(BUILD, |&(_, build)| build)
+}
+
 /// Whether an arrow needs the talent before it at full rank ("full") or one rank ("started").
 pub const PREREQ_RULE: &str = "full";
 pub const COMMAND: &str = "forge data talents build";
@@ -306,54 +312,62 @@ fn lua_str(s: &str) -> String {
 	format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n"))
 }
 
-/// One class's T.Register({ ... }) call. The summary and the per-level notes are literal L["..."]
-/// keys, so `i18n keys` lists them.
+/// One class's T.Register(class, packed, textsFn) call. The numeric tree and picks stay in a single
+/// compact string decoded lazily on first T.Data() call; the source, summary, specs and per-level
+/// notes stay literal Lua / L["..."] keys inside a tiny thunk so `i18n keys` and `settings-coverage`
+/// read them directly without allocating tables at login.
 fn emit_register(f: &Facts, source: &V, order: &[String], builds: &[Build], prereq: &str) -> Vec<String> {
 	let s = |k: &str| lua_str(&source.get(k).to_js_string());
-	let mut l = vec!["T.Register({".to_string()];
-	l.push(format!("\tclass = {}, tree = {}, prereq = {},", s("class"), fmt(f.tree), lua_str(prereq)));
-	l.push(format!("\tsource = L[{}], url = {},", s("source"), s("sourceUrl")));
+	let cls = source.get("class").to_js_string();
+	let url = source.get("sourceUrl").to_js_string();
+	let mut packed = vec![format!("{}|{prereq}|{url}", fmt(f.tree))];
+	for (id, n) in &f.nodes {
+		packed.push(format!("N{id}|{}|{}|{}|{}|{}|{}|{}", fmt(n.entry), fmt(n.max), fmt(n.spell), n.spec, n.row, n.col, n.name));
+	}
+	for (id, gs) in &f.gates {
+		if !gs.is_empty() {
+			packed.push(format!("G{id}|{}", gs.iter().map(|g| format!("{}:{}", fmt(g.group), fmt(g.need))).collect::<Vec<_>>().join(",")));
+		}
+	}
+	for (g, m) in &f.groups {
+		if !m.is_empty() {
+			packed.push(format!("M{g}|{}", m.iter().map(i64::to_string).collect::<Vec<_>>().join(",")));
+		}
+	}
+	if !f.edges.is_empty() {
+		packed.push(format!("E{}", f.edges.iter().map(|e| format!("{},{}", e.0, e.1)).collect::<Vec<_>>().join(";")));
+	}
+	for b in builds {
+		let spec = order.iter().position(|o| *o == b.spec).map_or(0, |i| i + 1);
+		let picks = b.picks.iter().map(|p| format!("{}:{}", p.node, p.rank)).collect::<Vec<_>>().join(",");
+		packed.push(format!("B{}|{spec}|{}|{}|{picks}", b.key, b.split, b.link));
+	}
+	let payload = packed.join("\n");
+	let mut eq = 1usize;
+	while payload.contains(&format!("]{}]", "=".repeat(eq))) {
+		eq += 1;
+	}
+	let eqs = "=".repeat(eq);
+	let mut l = vec![format!("T.Register({}, [{eqs}[", lua_str(&cls))];
+	l.push(payload);
+	l.push(format!("]{eqs}], function() return {{"));
+	l.push(format!("\tsource = L[{}],", s("source")));
 	l.push(format!("\tsummary = L[{}],", s("summary")));
 	l.push(format!("\tspecs = {{ {} }},", order.iter().map(|o| lua_str(o)).collect::<Vec<_>>().join(", ")));
-	l.push("\t-- node = { entry, max ranks, spell, spec column, row, column, name }".into());
-	l.push("\tnodes = {".into());
-	for (id, n) in &f.nodes {
-		l.push(format!("\t\t[{id}] = {{ {}, {}, {}, {}, {}, {}, {} }},", fmt(n.entry), fmt(n.max), fmt(n.spell), n.spec, n.row, n.col, lua_str(&n.name)));
-	}
-	l.push("\t},".into());
-	l.push("\t-- node = { { counted group, points }, ... }".into());
-	l.push("\tgates = {".into());
-	for (id, gs) in &f.gates {
-		l.push(format!("\t\t[{id}] = {{ {} }},", gs.iter().map(|g| format!("{{ {}, {} }}", fmt(g.group), fmt(g.need))).collect::<Vec<_>>().join(", ")));
-	}
-	l.push("\t},".into());
-	l.push("\tgroups = {".into());
-	for (g, m) in &f.groups {
-		l.push(format!("\t\t[{g}] = {{ {} }},", m.iter().map(i64::to_string).collect::<Vec<_>>().join(", ")));
-	}
-	l.push("\t},".into());
-	l.push("\t-- { from, to }: the arrow's target needs its source first".into());
-	l.push(format!("\tedges = {{ {} }},", f.edges.iter().map(|e| format!("{{ {}, {} }}", e.0, e.1)).collect::<Vec<_>>().join(", ")));
-	l.push("\tbuilds = {".into());
+	l.push("\tnotes = {".into());
 	for b in builds {
-		l.push("\t\t{".into());
-		let spec = order.iter().position(|o| *o == b.spec).map_or(0, |i| i + 1);
-		l.push(format!("\t\t\tkey = {}, spec = {spec}, split = {}, link = {},", lua_str(&b.key), lua_str(&b.split), lua_str(&b.link)));
-		l.push("\t\t\t-- in order, one point each: { node, rank }".into());
-		l.push("\t\t\tpicks = {".into());
-		for chunk in b.picks.chunks(6) {
-			l.push(format!("\t\t\t\t{}", chunk.iter().map(|p| format!("{{ {}, {} }},", p.node, p.rank)).collect::<Vec<_>>().join(" ")));
+		if b.notes.is_empty() {
+			l.push("\t\t{},".into());
+		} else {
+			l.push("\t\t{".into());
+			for (lv, note) in &b.notes {
+				l.push(format!("\t\t\t[{lv}] = L[{}],", lua_str(note)));
+			}
+			l.push("\t\t},".into());
 		}
-		l.push("\t\t\t},".into());
-		l.push("\t\t\tnotes = {".into());
-		for (lv, note) in &b.notes {
-			l.push(format!("\t\t\t\t[{lv}] = L[{}],", lua_str(note)));
-		}
-		l.push("\t\t\t},".into());
-		l.push("\t\t},".into());
 	}
 	l.push("\t},".into());
-	l.push("})".into());
+	l.push("} end)".into());
 	l
 }
 
@@ -371,6 +385,10 @@ pub struct Output {
 
 /// Several classes' plans -> one Builds.lua, sorted by class (one plan file per class).
 pub fn build_all(sources: &[V], t: &Tables, header: &str, prereq: &str) -> Result<Output, String> {
+	build_with_facts(sources, header, prereq, |class| tree_facts(t, class))
+}
+
+fn build_with_facts(sources: &[V], header: &str, prereq: &str, facts_for: impl Fn(&str) -> Result<Facts, String>) -> Result<Output, String> {
 	let mut sorted: Vec<&V> = sources.iter().collect();
 	sorted.sort_by(|a, b| forge_guide::js::cmp_utf16(&a.get("class").to_js_string(), &b.get("class").to_js_string()));
 	let mut errors = Vec::new();
@@ -384,7 +402,7 @@ pub fn build_all(sources: &[V], t: &Tables, header: &str, prereq: &str) -> Resul
 			continue;
 		}
 		seen.push(class.clone());
-		let facts = tree_facts(t, &class)?;
+		let facts = facts_for(&class)?;
 		let order: Vec<String> = source.get("order").items().iter().map(V::to_js_string).collect();
 		let mut builds = Vec::new();
 		for b in source.get("builds").items() {
@@ -409,19 +427,13 @@ pub struct Options {
 	pub plans: PathBuf,
 	pub out: PathBuf,
 	pub sources: PathBuf,
-	pub build: String,
+	pub build: Option<String>,
 	pub offline: bool,
 }
 
 impl Options {
 	pub fn new(root: &Path) -> Options {
-		Options {
-			plans: root.join("talents").join("forever"),
-			out: root.join("addon").join("Polestar").join("Talents"),
-			sources: root.join("data").join("sources"),
-			build: BUILD.to_string(),
-			offline: false,
-		}
+		Options { plans: root.join("talents").join("forever"), out: root.join("addon").join("Polestar").join("Talents"), sources: root.join("data").join("sources"), build: None, offline: false }
 	}
 }
 
@@ -444,10 +456,31 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<(Output, Vec<String>), Str
 	} else {
 		format!("talents/forever/{{{}}}.json", files.iter().map(|f| f.trim_end_matches(".json")).collect::<Vec<_>>().join(","))
 	};
-	let (_, tables, warnings) = crate::sources::client_tables(&o.sources, &crate::tables::ERA, Some(&o.build), &TABLES, o.offline, log)?;
-	let t: Tables = tables.into_iter().collect();
-	let header = forge_guide::emit::header("lua", COMMAND, &format!("{from} and the Forever {} trait tables (wago.tools)", o.build));
-	Ok((build_all(&plans, &t, &header, PREREQ_RULE)?, warnings))
+	let mut build_of = BTreeMap::new();
+	let mut tables_by_build = BTreeMap::<&str, Tables>::new();
+	let mut warnings = Vec::new();
+	for plan in &plans {
+		let class = plan.get("class").to_js_string();
+		let build = o.build.as_deref().unwrap_or_else(|| class_build(&class));
+		build_of.insert(class, build);
+		if let std::collections::btree_map::Entry::Vacant(entry) = tables_by_build.entry(build) {
+			let (_, tables, table_warnings) = crate::sources::client_tables(&o.sources, &crate::tables::ERA, Some(build), &TABLES, o.offline, log)?;
+			entry.insert(tables.into_iter().collect());
+			warnings.extend(table_warnings);
+		}
+	}
+	let table_source = if tables_by_build.len() == 1 {
+		format!("the Forever {} trait tables (wago.tools)", tables_by_build.keys().next().unwrap())
+	} else {
+		let builds = tables_by_build.keys().map(|&build| {
+			let classes = build_of.iter().filter_map(|(class, &b)| (b == build).then_some(class.as_str())).collect::<Vec<_>>().join(", ");
+			format!("{build} for {classes}")
+		});
+		format!("the Forever trait tables from wago.tools ({})", builds.collect::<Vec<_>>().join(" and "))
+	};
+	let header = forge_guide::emit::header("lua", COMMAND, &format!("{from} and {table_source}"));
+	let output = build_with_facts(&plans, &header, PREREQ_RULE, |class| tree_facts(&tables_by_build[build_of[class]], class))?;
+	Ok((output, warnings))
 }
 
 #[cfg(test)]
@@ -493,7 +526,7 @@ mod tests {
 		);
 		let out = build_all(&[ok], &tables(), "-- H", PREREQ_RULE).unwrap();
 		assert!(out.errors.is_empty(), "{:?}", out.errors);
-		assert!(out.lua.contains("\t\t[3] = { { 7, 2 } },\n") && out.lua.contains("\tedges = { { 1, 2 } },\n") && out.lua.contains("\t\t\t\t[11] = L[\"N\"],\n"));
+		assert!(out.lua.contains("G3|7:2\n") && out.lua.contains("E1,2\n") && out.lua.contains("\t\t\t[11] = L[\"N\"],\n"));
 		let bad = plan(r#"{"level":10,"tree":"Balance","talent":"Swipe","rank":1},{"level":12,"tree":"Feral","talent":"Moonkin","rank":1},{"level":13,"tree":"Feral","talent":"Bash","rank":1}"#);
 		let out = build_all(&[bad], &tables(), "-- H", PREREQ_RULE).unwrap();
 		assert_eq!(out.errors, vec!["DRUID k pick 3 (level 13, Bash): no Feral talent named \"Bash\""]);

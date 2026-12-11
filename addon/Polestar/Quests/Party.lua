@@ -574,6 +574,33 @@ function Party.StepFor(g, at)
 	return nil
 end
 
+-- A guide id without a converter's "-<8 hex>" tail
+-- ("pack/24-27-duskwood-redridge-e1e97a06" -> "pack/24-27-duskwood-redridge"),
+-- its pack part kept. A tail of digits alone is a date ("-20261128"), kept
+-- too: a hash with no letter in it then goes unmatched, as before.
+local function idBase(id)
+	if type(id) ~= "string" then return nil end
+	local base, tail = id:match("^(.-)%-(%x%x%x%x%x%x%x%x)$")
+	if base and base:find("/", 1, true) and tail:find("%a") then return base end
+	return id
+end
+
+-- Whether a member on guide `id`, at step key `key`, is on your guide g: the
+-- same id, or another build of it (a pack converted again, or by another
+-- player: its ids differ in the tail) whose step key is a step of g. Another
+-- build has g's id once the tails are gone (idBase), so the same pack and
+-- path; installed, it is in g's pack. Step keys are hashes of goals, so two
+-- guides of one zone share some: the key alone never makes a guide yours.
+function Party.SameGuide(g, id, key)
+	if type(g) ~= "table" or type(id) ~= "string" then return false end
+	if id == g.id then return true end
+	if not Party.StepAt(g, key) then return false end
+	if idBase(id) ~= idBase(g.id) then return false end
+	local G = ns.Guides
+	local tg = G and G.Get and G.Get(id)
+	return not tg or tg.pack == g.pack
+end
+
 -- Steps from step a to step b of guide g that are steps of their own for
 -- both you and `who` (a member's { class, race, faction }; Engine.
 -- StepHiddenFor): b's place minus a's, counting only those. Steps one of
@@ -595,7 +622,12 @@ end
 -- Your quest log
 ---------------------------------------------------------------------------
 
--- quest id -> its counts as sent ("5/8,0/1"; "" without objectives).
+-- quest id -> its counts as sent ("5/8,0/1"; "" without objectives). A line
+-- that is done goes out whole, as the Engine counts it done (objectiveState):
+-- finished, or its quest ready to hand in (Compat.IsQuestReadyForTurnIn: no
+-- item or kill line short). A line that reads 0/1 while done went out as
+-- 0/1, and a member who waits for the group read that as still needed
+-- (#5425).
 function Party.ReadLog()
 	local out = {}
 	local Q = C_QuestLog
@@ -607,10 +639,12 @@ function Party.ReadLog()
 		if q and q > 0 and not out[q] and kept < MAX_QUESTS then
 			kept = kept + 1
 			local objs = ns.Compat.GetQuestObjectives(q) or {}
+			local ready = #objs > 0 and ns.Compat.IsQuestReadyForTurnIn(q)
 			local parts = {}
 			for j = 1, math.min(#objs, MAX_OBJECTIVES) do
 				local o = objs[j]
-				parts[j] = math.min(o.numFulfilled, MAX_COUNT) .. "/" .. math.min(o.numRequired, MAX_COUNT)
+				local cur = (o.finished or ready) and o.numRequired or o.numFulfilled
+				parts[j] = math.min(cur, MAX_COUNT) .. "/" .. math.min(o.numRequired, MAX_COUNT)
 			end
 			out[q] = concat(parts, ",")
 		end
@@ -1262,6 +1296,9 @@ end
 function Party.SyncOffer(at, who)
 	local G, E, C = ns.Guides, ns.Engine, ns.Compat
 	local g = type(at) == "table" and G and G.Get and G.Get(at.guide)
+	-- Another build of the guide you are on (Party.SameGuide): yours.
+	local on = E.GetGuide and E.GetGuide()
+	if type(at) == "table" and on and on.id ~= at.guide and (not g or not Party.StepAt(g, at.key)) and Party.SameGuide(on, at.guide, at.key) then g = on end
 	if not g then return nil, "g" end
 	local me = C.GetPlayerInfo()
 	if not (G.GuideMatches(g, me) or G.OtherStart(g, me)) then return nil, "c" end
@@ -2150,8 +2187,9 @@ end
 -- snapshot when the party has counts of ours, so it drops them rather than
 -- showing them frozen; a setting turned back on resyncs.
 function Party.Apply()
-	local share, show = ns.Get("party.share") and true or false, ns.Get("party.show") and true or false
-	local wait = ns.Get("party.waitForGroup") and true or false
+	local lite = ns.LiteMode and ns.LiteMode()
+	local share, show = not lite and ns.Get("party.share") and true or false, not lite and ns.Get("party.show") and true or false
+	local wait = not lite and ns.Get("party.waitForGroup") and true or false
 	local any = share or show
 	-- After a reload in a party, the others may still hold counts sent before it.
 	if wasShare == nil and share and grouped() then shared = true end
@@ -2261,7 +2299,7 @@ end
 -- (0.3.5), its number on the same pack version. nil when neither.
 local function theirStep(m, g, mine)
 	local at = m.at
-	if at and at.guide == g.id then
+	if at and Party.SameGuide(g, at.guide, at.key) then
 		local i = Party.StepFor(g, at)
 		if i then return i end
 	end
@@ -2352,7 +2390,7 @@ function Party.StepLine(paneled)
 		elseif d and d < -1 then
 			parts[#parts + 1] = L["%s: %d steps behind"]:format(m.name, -d)
 			marks["behind:" .. m.name] = true
-		elseif p and p.guide ~= (mine and mine.guide) then
+		elseif p and not theirs and p.guide ~= (mine and mine.guide) then
 			parts[#parts + 1] = L["%s: other guide"]:format(m.name)
 			marks["other:" .. m.name] = true
 		end
@@ -2439,7 +2477,7 @@ function Party.Roster()
 			if v and release(ns.version) and v ~= ns.version then row.version = v end
 			if m then
 				local p = m.pos
-				if p and g and p.guide == g.id then
+				if p and g and (p.guide == g.id or (m.at and Party.SameGuide(g, m.at.guide, m.at.key))) then
 					local s = theirStep(m, g, mine) or (not m.at and p.step) or nil
 					local st = s and g.steps and g.steps[s]
 					row.step = st and st.title or (s and L["Step %d"]:format(E.StepNumberOf and (E.StepNumberOf(g, s)) or s)) or nil

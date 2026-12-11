@@ -209,6 +209,7 @@ step Kharanos
   tip Then go in: Tannok, the innkeeper, Maxan and Ragnar. Gremlock's Cooking lesson waits for the return with the ribs, when the copper is there for it.
   accept 384                                  -- Ragnar Thunderbrew
   turnin 2160                                 -- Tannok Frosthammer, inside
+  sethome "Thunderbrew Distillery"            -- Innkeeper Belm, upstairs
   accept 99158                                -- Maxan Anvol, upstairs
   turnin 5626 only Priest                     -- Maxan Anvol, upstairs
   accept 5625 only Priest                     -- Maxan Anvol: heal Mountaineer Dolf south of Kharanos
@@ -286,7 +287,6 @@ step Thunderbrew Distillery
   turnin 96629                                -- Gremlock Pilsnor
   turnin 384                                  -- Ragnar Thunderbrew
   turnin 5625 reward 16605 only Priest        -- Maxan Anvol, upstairs: Friar's Robes of the Light
-  sethome "Thunderbrew Distillery"    -- Upstairs
 
 step Kharanos and the depot
   tip The pilots stand at the depot; Razzle Sprysprocket is on the road back west, north of Kharanos.

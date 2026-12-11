@@ -403,10 +403,15 @@ end
 -- may roam yet: a later step in the step list): every area of the step and every kind they hold, whatever the rank,
 -- so its line names its kinds as the current step's does rather than the title's one sentence. -> { name } (maybe
 -- empty), { NodeData index } beside it
-local function nodeKinds(view, line, whole)
+local function nodeKinds(view, line, whole, only)
 	local N = ns.Nodes
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
-	if whole then
+	if only then
+		-- One area's own kinds (its `nodes`, KC.AreaAction).
+		local kinds = {}
+		for name in tostring(only):gmatch("[^,]+") do kinds[#kinds + 1] = name end
+		wants = { { line = line, kinds = kinds } }
+	elseif whole then
 		local G = access().guide()
 		local step = G and view and G.steps[view.index]
 		local kinds, seen = {}, {}
@@ -576,6 +581,32 @@ function KC.GatherAction(view, goal, areas)
 	if line == 393 then return string.format(L["Skin %s"], words) end
 	if line == 182 then return string.format(L["Gather %s"], words) end
 	return string.format(L["Mine %s"], words)
+end
+
+-- The action a herb or ore gathering goal's chosen area offers, by that area's own kinds (its `nodes`): "Gather
+-- Kingsblood and Wild Steelbloom" where the step's first herbs grow elsewhere (#5471: the arrow's label named Royal
+-- Mage, Briarthorn and Stranglekelp, and led to Terral's Watch, where Kingsblood and Wild Steelbloom grow). nil
+-- without nodes, or none the client can name.
+function KC.AreaAction(goal, c)
+	local line = goal and goal.skillLine
+	if not (c and c.nodes and (line == 182 or line == 186)) then return nil end
+	local names = nodeKinds(nil, line, true, c.nodes)
+	if #names == 0 then return nil end
+	local words
+	if line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") then
+		-- As KC.GatherObject words them: "Copper and Tin Veins", else each plural ("Chunks of Amber").
+		local stems, veins = {}, true
+		for i, n in ipairs(names) do
+			stems[i] = n:match("^(.-) Vein$")
+			if not stems[i] then veins = false end
+		end
+		if veins then
+			words = andList(stems) .. " Veins"
+		else
+			for i, n in ipairs(names) do names[i] = plural(n) end
+		end
+	end
+	return string.format(line == 182 and ns.L["Gather %s"] or ns.L["Mine %s"], words or andList(names))
 end
 
 -- What a gathering skill goal yields, the item its action row wears (never the profession's icon, which is the skill
@@ -804,7 +835,8 @@ end
 -- item's goals in the step allow, each a choice: { way = "gather", verb, npc, map, minutes (for the rest at the
 -- chosen spot), rate (an hour there), levels (a disenchant's green items: { min, max } Requires Level), areas (a
 -- gathering area goal's choices: KC.Areas) } |
--- { way = "buy", toGet (what the bags, bank and mail still lack), copper } | { way = "vendor", npc, map };
+-- { way = "buy", toGet (what the bags, bank and mail still lack), copper, priceFrom (Materials.Price's source) } |
+-- { way = "vendor", npc, map };
 -- `current` the way the guide takes now (the goal that applies: the player's pick, else the guide's way). The
 -- Auction House is no way for a Self-Found character, nor in a guide that levels one gathering profession (its own
 -- material is gathered: GuideKinds.GatheringOnly), whatever the data says; there gathering is always the way. A
@@ -863,7 +895,10 @@ M.get = function(view, kind)
 				if not (selfFound or gatherOnly) then
 					local toGet = max(0, a.needOf(goal) - Materials.Have(goal.item))
 					w = { way = "buy", toGet = toGet }
-					if toGet > 0 then w.copper = Materials.Price(goal.item, toGet) end
+					if toGet > 0 then
+						local copper, info = Materials.Price(goal.item, toGet)
+						w.copper, w.priceFrom = copper, info and info.source
+					end
 				end
 			else
 				local npc, map = placeOf(goal)
@@ -1273,5 +1308,10 @@ M.more = function(view, kind)
 	end
 	return finish()
 end
+
+-- Drop cached stretch goal refs when Guides.Release frees a deferred guide's steps.
+ns.On("GUIDE_RELEASED", function(def)
+	if cache.guide == def then cache.guide, cache.gen, cache.list = nil, nil, nil end
+end)
 
 return KC

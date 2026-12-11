@@ -122,6 +122,9 @@ options:
   --update-baseline leaks: write data/i18n/leaks-baseline.json: add the
                     names no source has that the runs showed in English,
                     drop the entries that no longer show
+  --backlog         leaks, with --update-baseline: take every other English
+                    text the runs showed too, as each language's backlog
+                    (once, when a language's check starts; fixed ones drop)
   --offline         audit: no downloads; the cached client tables
   --build <version> audit: this Forever client build (default the newest
                     wago.tools lists)
@@ -158,7 +161,7 @@ fn wrap_words(text: &str, indent: usize) -> String {
 }
 
 const VALUES: [&str; 10] = ["--root", "--addon", "--pack", "--data", "--scene", "--guide", "--jobs", "--build", "--sources", "--only"];
-const FLAGS: [&str; 4] = ["--json", "--markdown", "--update-baseline", "--offline"];
+const FLAGS: [&str; 5] = ["--json", "--markdown", "--update-baseline", "--backlog", "--offline"];
 
 pub fn main() -> ExitCode {
 	let args: Vec<String> = super::args().skip(1).collect();
@@ -622,9 +625,10 @@ fn run_leaks(o: &Opts, positional: &[String]) -> Result<u8, Fail> {
 			return Err(Fail::Run(format!("{}: fix them before the baseline is written", plural(errors.len(), "scene error"))));
 		}
 		let mut reason = leaks::baseline_reason(&o.root);
-		let next = leaks::updated_baseline(&results, &baseline, &mut reason);
+		let backlog = o.flag("--backlog");
+		let next = leaks::updated_baseline(&results, &baseline, &mut reason, backlog);
 		std::fs::write(&file, leaks::baseline_text(&next)).map_err(|e| format!("{}: {e}", file.display()))?;
-		let left: usize = results.iter().map(|r| leaks::run_leaks(r).iter().filter(|l| l.get("names").is_empty() && !l.get("textKey").truthy()).count()).sum();
+		let left: usize = if backlog { 0 } else { results.iter().map(|r| leaks::run_leaks(r).iter().filter(|l| l.get("names").is_empty() && !l.get("textKey").truthy()).count()).sum() };
 		println!(
 			"{}: {} -> {} names; {} it cannot take (not a missing name: fix the code or translation)",
 			rel(&file),

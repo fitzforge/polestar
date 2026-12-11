@@ -3,6 +3,7 @@
 	<Script file="Gamepad.lua"/>
 	<Script file="ZoneArt.lua"/>
 	<Script file="ZoneArtOverlays.lua"/>
+	<Script file="NextCard.lua"/>
 	<Script file="NameTargets.lua"/>
 	<Script file="RowItems.lua"/>
 	<Script file="GuideFrame.lua"/>
@@ -48,10 +49,12 @@
 	<Script file="FreeMode.lua"/>
 	<Script file="RouteChoice.lua"/>
 	<Script file="GuideEnd.lua"/>
+	<Script file="Mode.lua"/>
 	<Script file="Welcome.lua"/>
 	<Script file="WhatsNew.lua"/>
 	<Script file="LayoutCard.lua"/>
 	<Script file="Copy.lua"/>
+	<Script file="GoTo.lua"/>
 	<Script file="CommandBox.lua"/>
 	<Script file="QuestRoom.lua"/>
 	<Script file="Upgrades.lua"/>

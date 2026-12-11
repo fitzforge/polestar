@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "学习骑术",
 	-- {npc:4752} Kildar · {npc:3362} Ogunaro Wolfrunner · {faction:76} Orgrimmar · {object:172958} Valley of Honor · {skill:762} Riding · {quest:97194} Learning to Ride
-	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 40 {npc:4752} teaches {skill:762} to Orcs for 100g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:97194}, as you train: it sends you to {npc:3362} for your free first wolf. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 40 {npc:4752} teaches {skill:762} to Orcs for 100g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:97194}, as you train: it sends you to {npc:3362} for your free first wolf. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4752}和{npc:3362}的狼舍都在{faction:76}的{object:172958}。兽人达到40级后，可花100金币向{npc:4752}学习{skill:762}，{faction:76}声望达到尊敬可优惠10%。学骑术时接取{npc:4752}的{quest:97194}，再去找{npc:3362}免费领取第一只狼。其他种族可向本族的骑术训练师学习{skill:762}，并免费领取本族的第一只坐骑。",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}，骑术训练师",
 
 	-- Step 2: Your free wolf
-	["Your free wolf"] = "",
+	["Your free wolf"] = "免费领取狼",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride · {quest:96994} Your First Riding Wolf
-	["{npc:3362} takes {quest:97194} and offers {quest:96994}: talk to each wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your wolf"] = "",
+	["{npc:3362} takes {quest:97194} and offers {quest:96994}: talk to each wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward. It's one free mount per character."] = "向{npc:3362}交还{quest:97194}，再接取{quest:96994}。与狼舍里的每只狼交谈，再回去找{npc:3362}选一只作为奖励。每个角色只能免费领取一只坐骑。",
+	["pick your wolf"] = "选择一只狼",
 
 	-- Step 3: Wolf Riding for other races
 	-- {spell:825} Wolf Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:3362} Ogunaro Wolfrunner
-	["Your first wolf is free through the quest above. {npc:3362} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first wolf is free through the quest above. {npc:3362} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一只狼。{npc:3362}也卖其他颜色的狼，无限服客户端标价为每只20金币，可按需购买。",
 	-- {item:1132} Horn of the Timber Wolf
 	["{item:1132}, 20g"] = "{item:1132}，20金",
 	-- {item:5665} Horn of the Dire Wolf

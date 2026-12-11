@@ -437,6 +437,7 @@ fn run() -> Result<(), Fail> {
 		"talents" => return talents(args.collect()),
 		"maps" => return maps(args.collect()),
 		"newquests" => return newquests(args.collect()),
+		"escorts" => return escorts(args.collect()),
 		"diff" => return diff(args.collect()),
 		_ => {}
 	}
@@ -1033,7 +1034,7 @@ options:
   --plans DIR      plan sources (default <root>/talents/forever/)
   --out DIR        output folder (default <root>/addon/Polestar/Talents/)
   --sources DIR    source cache (default <root>/data/sources/)
-  --build V        client build (default the pinned one)
+  --build V        use this client build for every plan (default the pinned builds)
   --offline        use cached tables only";
 
 fn talents(args: Vec<String>) -> Result<(), Fail> {
@@ -1055,9 +1056,7 @@ fn talents(args: Vec<String>) -> Result<(), Fail> {
 	if let Some(p) = get("--sources") {
 		o.sources = abs(p);
 	}
-	if let Some(b) = get("--build") {
-		o.build = b;
-	}
+	o.build = get("--build");
 	o.offline = !fl.is_empty();
 	let (r, warnings) = forge_data::talents::run(&o, &|m| println!("{m}"))?;
 	for w in &warnings {
@@ -1209,6 +1208,40 @@ fn newquests(args: Vec<String>) -> Result<(), Fail> {
 	Ok(())
 }
 
+pub(super) const ESCORTS_USAGE: &str = "usage: forge data escorts [options]
+
+Every known escort quest id (data/forever/quests.json with forever-db/corrections/quests.json
+overlaid), for Core/Engine.lua's group auto-accept guard -> addon/Polestar/Core/EscortQuests.lua.
+  --data DIR         data/forever (quests.json)
+  --corrections PATH corrections folder or quests.json (default: <root>/forever-db/corrections)
+  --check            fail when the file is out of date instead of writing it
+  --lua FILE         output (default: <root>/addon/Polestar/Core/EscortQuests.lua)
+  --root DIR         the checkout (default: the one above the current folder)";
+
+fn escorts(args: Vec<String>) -> Result<(), Fail> {
+	let (kv, fl, pos) = opts(args, &["--root", "--data", "--corrections", "--lua"], &["--check"])?;
+	if let Some(p) = pos.first() {
+		return Err(usage(format!("unexpected argument {p}")));
+	}
+	let get = |k: &str| kv.iter().rev().find(|(a, _)| a == k).map(|(_, v)| v.clone());
+	let root = root_of(&kv)?;
+	let data = get("--data").map(abs).unwrap_or_else(|| root.join("data").join("forever"));
+	let corr = get("--corrections").map(abs).unwrap_or_else(|| forge_data::corrections::locate(&root));
+	let out = get("--lua").map(abs).unwrap_or_else(|| root.join("addon/Polestar/Core/EscortQuests.lua"));
+	let (ids, lua) = forge_data::escorts::build(&data, Some(&corr))?;
+	println!("escorts: {} escort quests ({} bytes)", ids.len(), lua.len());
+	if fl.iter().any(|f| f == "--check") {
+		if std::fs::read_to_string(&out).ok().as_deref() != Some(lua.as_str()) {
+			return Err(format!("{} is out of date ({})", rel(&out), forge_data::escorts::COMMAND).into());
+		}
+		println!("1 files up to date");
+		return Ok(());
+	}
+	std::fs::write(&out, &lua).map_err(|e| format!("{}: {e}", out.display()))?;
+	println!("wrote {}", rel(&out));
+	Ok(())
+}
+
 /// The help of `forge data <sub>`, for the subcommands with one of their own.
 pub(super) fn sub_usage(sub: &str) -> Option<&'static str> {
 	Some(match sub {
@@ -1222,6 +1255,7 @@ pub(super) fn sub_usage(sub: &str) -> Option<&'static str> {
 		"talents" => TALENTS_USAGE,
 		"maps" => MAPS_USAGE,
 		"newquests" => NEWQUESTS_USAGE,
+		"escorts" => ESCORTS_USAGE,
 		"diff" => DIFF_USAGE,
 		"build" => USAGE,
 		_ => return None,
@@ -1351,6 +1385,12 @@ fn check_corrections(args: Vec<String>) -> Result<(), Fail> {
 	let data = forge_data::corrections::Tables::load(&data_dir)?;
 	if data.is_none() {
 		eprintln!("forge data check-corrections: no {} (run `forge data build`): shapes checked, ids not", data_dir.join("quests.json").display());
+	} else if let Some(built_at) =
+		read(&data_dir.join("meta.json"))?.and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok()).and_then(|v| v.get("builtAt").and_then(|b| b.as_str()).map(str::to_owned))
+	{
+		// Name the vintage up front: ids are checked against this build, so a checkout built from another
+		// data snapshot reports errors that are not this tree's (the no-data guard run above has none either way).
+		eprintln!("forge data check-corrections: data built {built_at} ({}): ids checked against this build", data_dir.display());
 	}
 	let label = |p: &Path| p.strip_prefix(&root).map(|r| r.display().to_string()).unwrap_or_else(|_| p.display().to_string());
 	let ct = if corrections.exists() { Some(forge_data::corrections::read_text(&corrections)?) } else { None };

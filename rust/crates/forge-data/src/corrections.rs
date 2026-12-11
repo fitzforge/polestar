@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 32] = [
+const QUEST_FIELDS: [&str; 34] = [
 	"title",
 	"level",
 	"minLevel",
@@ -547,6 +547,7 @@ const QUEST_FIELDS: [&str; 32] = [
 	"skill",
 	// The profession rank it needs (the Codex's `l<line>,<rank>`: Lookup's pick-up guides check it, #2752).
 	"skillLevel",
+	"minRep",
 	"event",
 	"escort",
 	// Handed in on the spot from the giver's window, never in the log (the server's QuestType 0).
@@ -578,6 +579,9 @@ const QUEST_FIELDS: [&str; 32] = [
 	"kind",
 	// The AreaTable id the quest log files it under (QuestieDB's zoneOrSort): the Codex's logArea and logZone.
 	"area",
+	// The item that calls the quest's ender up wherever it is used (#5239: Talvash's Phial of Scrying, whose scrying
+	// bowl takes Find the Gems). The Codex's `E<item>`: the hand-in guide hands it in where the player stands.
+	"endItem",
 ];
 
 struct Ck<'a> {
@@ -902,12 +906,21 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.err(&a, "rotation is the set's name (text) or null");
 					}
 				}
+				"minRep" => {
+					if !v.is_nullish() {
+						ck.keys(&a, &v, &["faction", "value"]);
+						let whole = |x: V| x.as_num().filter(|n| n.fract() == 0.0);
+						if !(whole(v.get("faction")).is_some_and(|n| n > 0.0) && whole(v.get("value")).is_some()) {
+							ck.err(&a, "minRep is { faction, value }: a positive faction ID and a whole reputation value");
+						}
+					}
+				}
 				"next" | "breadcrumbFor" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "quests", &v);
 					}
 				}
-				"sourceItem" => {
+				"sourceItem" | "endItem" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "items", &v);
 					}
@@ -941,10 +954,10 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 				}
 				"rewards" => {
 					if !v.is_obj() {
-						ck.err(&a, "rewards is { items, choices, money }");
+						ck.err(&a, "rewards is { items, choices, money, rep }");
 						continue;
 					}
-					ck.keys(&a, &v, &["items", "choices", "money"]);
+					ck.keys(&a, &v, &["items", "choices", "money", "rep"]);
 					for kk in ["items", "choices"] {
 						if v.has(kk) {
 							ck.ids(&format!("{a}.{kk}"), "items", &v.get(kk));
@@ -953,6 +966,17 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 					let m = v.get("money");
 					if !(m.is_nullish() || m.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(format!("{a}.money"), format!("{} must be a whole number or null", show(&m)));
+					}
+					// Reputation rewards, for `forge data publish`'s quest_reward rows.
+					let rep = v.get("rep");
+					if v.has("rep") && !rep.is_arr() {
+						ck.err(format!("{a}.rep"), "rep is a list of { faction, count }");
+					}
+					for (i, r) in rep.items().iter().enumerate() {
+						let whole = |x: V| x.as_num().filter(|n| n.fract() == 0.0);
+						if !(whole(r.get("faction")).is_some_and(|n| n > 0.0) && whole(r.get("count")).is_some_and(|n| n != 0.0)) {
+							ck.err(format!("{a}.rep[{i}]"), "a reputation reward is { faction, count }: whole numbers, faction above 0, count not 0");
+						}
 					}
 				}
 				_ => ck.err(&a, format!("not a quest field (fields: {})", QUEST_FIELDS.join(", "))),
@@ -1154,7 +1178,7 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 		let mut ns: Vec<String> = Vec::new();
 		for (i, st) in e.get("steps").items().iter().enumerate() {
 			let a = format!("{at}.steps[{i}]");
-			ck.keys(&a, st, &["n", "action", "target", "item", "count", "place", "fact", "confidence"]);
+			ck.keys(&a, st, &["n", "action", "target", "raises", "item", "count", "place", "fact", "confidence"]);
 			if !is_id(&st.get("n")) {
 				ck.err(format!("{a}.n"), "n is the step's number (1, 2, ...)");
 			} else {
@@ -1182,6 +1206,18 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 					Some(tb) if !t.get("id").is_nullish() => ck.refers(&format!("{a}.target.id"), tb, &t.get("id")),
 					Some(_) => {}
 					None => ck.err(format!("{a}.target.type"), "target type is npc, object or item"),
+				}
+			}
+			// What rises where the step's target dies (#4745: a Darrowshire Spirit from each ghoul and flayer).
+			let r = st.get("raises");
+			if r.truthy() {
+				if r.get("type").as_str() != Some("npc") || !is_id(&r.get("id")) {
+					ck.err(format!("{a}.raises"), "raises is { type: \"npc\", id }: the creature that rises where the target dies");
+				} else {
+					ck.refers(&format!("{a}.raises.id"), "npcs", &r.get("id"));
+				}
+				if t.get("type").as_str() != Some("npc") {
+					ck.err(format!("{a}.raises"), "raises needs a target of type npc: the creature whose death raises it");
 				}
 			}
 			let it = st.get("item");
@@ -2445,6 +2481,22 @@ mod tests {
 		assert_eq!(st, vec![("quests 10".into(), "applied"), ("items 40".into(), "applied"), ("items 41".into(), "redundant")]);
 	}
 
+	// Find the Gems (2201, #5239): Talvash's Phial of Scrying calls the scrying bowl up wherever it is used. `endItem`
+	// is a quest field the check accepts, naming an item the data has; the correction sets it.
+	#[test]
+	fn end_item_is_a_quest_field_naming_an_item_5239() {
+		let src = r#""source": [{ "kind": "recording", "ref": "8 people" }], "note": "the phial calls the bowl up""#;
+		let ok = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 40 }}, {src} }} }}, "items": {{ "40": {{ "addDrops": {{ "npc": [20] }}, {src} }} }} }}"#);
+		assert_eq!(findings(Some(&ok), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "endItem": 41 }}, {src} }} }} }}"#)), None, None);
+		assert!(bad.iter().any(|f| f.contains("quests.10.set.endItem")), "{bad:?}");
+		let c = parse_json(r#"{ "quests": { "10": { "set": { "endItem": 40 } } } }"#).unwrap();
+		let quests = parse_json(r#"{ "10": { "id": 10 } }"#).unwrap();
+		let Some(q) = quests.as_obj() else { panic!() };
+		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
+		assert_eq!(q.get("10").get("endItem").num(), 40.0);
+	}
+
 	#[test]
 	fn source_item_and_add_drops_name_ids_the_data_has() {
 		let src = r#""source": [{ "kind": "eg", "ref": "objective records" }, { "kind": "recording", "ref": "3 people" }], "note": "handed over""#;
@@ -2459,6 +2511,25 @@ mod tests {
 		assert!(bad.iter().any(|f| f.contains("quests.10.set.sourceItem")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.npc")), "{bad:?}");
 		assert!(bad.iter().any(|f| f.contains("items.40.addDrops.creature")), "{bad:?}");
+	}
+
+	// #4745: a step's `raises` names the creature that rises where its target dies; both are NPCs the data has.
+	#[test]
+	fn a_step_s_raises_is_an_npc_the_data_has_raised_by_an_npc_target_4745() {
+		let m = |steps: &str| format!(r#"{{ "schema": 1, "quests": {{ "10": {{ "steps": [{steps}], "note": "x" }} }} }}"#);
+		let ok = m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 20 }, "fact": "It rises." }"#);
+		assert_eq!(findings(None, Some(&ok), None), Vec::<String>::new());
+		let bad = findings(
+			None,
+			Some(&m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 21 }, "fact": "a" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "object", "id": 30 }, "fact": "b" },
+				{ "n": 3, "action": "interact", "target": { "type": "object", "id": 30 }, "raises": { "type": "npc", "id": 20 }, "fact": "c" }"#)),
+			None,
+		);
+		assert_eq!(bad.len(), 3, "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[0].raises.id")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[1].raises") && f.contains("type: \"npc\"")), "{bad:?}");
+		assert!(bad.iter().any(|f| f.contains("steps[2].raises") && f.contains("target of type npc")), "{bad:?}");
 	}
 
 	#[test]

@@ -37,6 +37,7 @@ ns.RegisterDefaults("free", {
 	pick = "balanced",
 	hints = true, -- with no quest in the log to lead to, the zone with the most quests for your level first
 	details = true, -- the XP of each hand-in and a collect's low drop rate on its line
+	sound = true, -- the quest log's open and close sounds as the mode turns on and off (Polestar_FreeMode/Free.lua)
 	-- Dungeon, raid and group quests: "party" (first only while a party member has it too, else after the
 	-- quests one player does) or "normal" (ordered as any other)
 	group = "party",
@@ -119,6 +120,7 @@ function door.Pin(q, on) return via("Pin", q, on) end
 function door.RowItems() return nil end
 function door.Why() return nil end
 function door.MenuItems()
+	if ns.LiteMode and ns.LiteMode() then return {} end
 	return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
 		onClick = function() Free.Toggle() end } }
 end

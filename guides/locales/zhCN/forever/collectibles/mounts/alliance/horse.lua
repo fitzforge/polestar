@@ -12,21 +12,21 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "学习骑术",
 	-- {npc:4732} Randal Hunter · {npc:384} Katie Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {skill:762} Riding · {faction:72} Stormwind · {quest:97170} Learning to Ride
-	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 40 {npc:4732} teaches {skill:762} to Humans for 100g (10% less at Honored with {faction:72}). Take his quest, {quest:97170}, as you train: it sends you to {npc:384} for your free first horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 40 {npc:4732} teaches {skill:762} to Humans for 100g (10% less at Honored with {faction:72}). Take his quest, {quest:97170}, as you train: it sends you to {npc:384} for your free first horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4732}和{npc:384}的马圈都在{zone:1429}东部的{area:88}。人类达到40级后，可花100金币向{npc:4732}学习{skill:762}，{faction:72}声望达到尊敬可优惠10%。学骑术时接取他的任务{quest:97170}，再去找{npc:384}免费领取第一匹马。其他种族可向本族的骑术训练师学习{skill:762}，并免费领取本族的第一只坐骑。",
 	-- {npc:4732} Randal Hunter
 	["{npc:4732}, riding trainer"] = "{npc:4732}，骑术训练师",
 
 	-- Step 2: Learning to Ride to Katie Hunter
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
-	["{quest:97170} to {npc:384}"] = "",
+	["{quest:97170} to {npc:384}"] = "将{quest:97170}交给{npc:384}",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
-	["{npc:384}, at the horse pen, takes {quest:97170} and then gives you your first horse for free through her quest."] = "",
+	["{npc:384}, at the horse pen, takes {quest:97170} and then gives you your first horse for free through her quest."] = "在马圈找{npc:384}交还{quest:97170}，再做她给的任务，免费领取第一匹马。",
 
 	-- Step 3: Your free horse
-	["Your free horse"] = "",
+	["Your free horse"] = "免费领取马匹",
 	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:268313} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
-	["{npc:384}'s {quest:97045}: talk to each of the three horses in her pen, then go back to her and pick the one you like as your reward. It's one free mount per character. Want the {npc:268313}? It isn't one of hers: skip this step and take {npc:1460}'s {quest:97045} in {area:150} instead (the next-but-one step)."] = "",
-	["pick your horse"] = "",
+	["{npc:384}'s {quest:97045}: talk to each of the three horses in her pen, then go back to her and pick the one you like as your reward. It's one free mount per character. Want the {npc:268313}? It isn't one of hers: skip this step and take {npc:1460}'s {quest:97045} in {area:150} instead (the next-but-one step)."] = "接取{npc:384}的{quest:97045}，与她马圈里的三匹马逐一交谈，再回去找她选一匹作为奖励。每个角色只能免费领取一只坐骑。想要{npc:268313}？她这里没有。跳过这一步，到{area:150}找{npc:1460}接取他的{quest:97045}（往后隔一步）。",
+	["pick your horse"] = "选择一匹马",
 
 	-- Step 4: Horse Riding for other races
 	-- {spell:824} Horse Riding
@@ -37,7 +37,7 @@ return {
 	-- Step 5: Pick a colour
 	["Pick a colour"] = "挑选颜色",
 	-- {npc:384} Katie Hunter
-	["Your first horse is free through {npc:384}'s quest. She sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first horse is free through {npc:384}'s quest. She sells the other colours (20g each in the Forever client): buy any you want, or none."] = "完成{npc:384}的任务可免费领取第一匹马。她也卖其他颜色的马，无限服客户端标价为每匹20金币，可按需购买。",
 	-- {item:2414} Pinto Bridle
 	["{item:2414}, 20g"] = "{item:2414}，20金",
 	-- {item:5655} Chestnut Mare Bridle
@@ -47,18 +47,17 @@ return {
 
 	-- Step 6: Your free Black Stallion
 	-- {npc:268313} Black Stallion
-	["Your free {npc:268313}"] = "",
+	["Your free {npc:268313}"] = "免费领取{npc:268313}",
 	-- {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands · {quest:97171} Your First Horse · {npc:268313} Black Stallion · {npc:384} Katie Hunter
-	["{npc:1460}, at the stables of {area:150} in the {zone:1437}, gives his own {quest:97171}, with the {npc:268313} among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped {npc:384}'s."] = "",
+	["{npc:1460}, at the stables of {area:150} in the {zone:1437}, gives his own {quest:97171}, with the {npc:268313} among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped {npc:384}'s."] = "{npc:1460}在{zone:1437}的{area:150}马厩，可以接取他给的{quest:97171}。与他的每匹马交谈后，回去找他选{npc:268313}。每个角色只能免费领取一只坐骑，跳过了{npc:384}的任务才能在这里领。",
 	-- {npc:268313} Black Stallion
-	["pick the {npc:268313}"] = "",
+	["pick the {npc:268313}"] = "选择{npc:268313}",
 
 	-- Step 7: Black Stallion in Menethil Harbor
 	-- {npc:268313} Black Stallion · {area:150} Menethil Harbor
-	["{npc:268313} in {area:150}"] = "",
+	["{npc:268313} in {area:150}"] = "{area:150}的{npc:268313}",
 	-- {npc:268313} Black Stallion · {npc:384} Katie Hunter · {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	-- was: ["The {npc:5404} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:5404}不在{npc:384}处出售：出售者是{npc:1460}，位于{zone:1437}的{area:150}马厩（无限客户端售价20金币）。除非你想要这种颜色，否则跳过。"
-	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "",
+	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:384}不卖{npc:268313}。要买这匹马，去{zone:1437}的{area:150}马厩找{npc:1460}，无限服客户端标价为20金币。想买这个颜色时再去。",
 	-- {item:2411} Black Stallion Bridle · {npc:1460} Unger Statforth
 	["{item:2411}, 20g, {npc:1460}"] = "{item:2411}，20金币，{npc:1460}",
 

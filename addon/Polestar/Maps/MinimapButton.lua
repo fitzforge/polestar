@@ -92,7 +92,8 @@ function Maps.ButtonTip(owner, drag)
 	if ns.Paused() then lines[#lines + 1] = { L["Polestar is paused: right-click to resume"], T.Accent() } end
 	lines[#lines + 1] = L["Right-click: menu"]
 	lines[#lines + 1] = drag
-	ns.Widgets.Tooltip(owner, "ANCHOR_LEFT", "Polestar", lines)
+	local title = (ns.LiteMode and ns.LiteMode()) and L["Polestar (Lite Mode)"] or "Polestar"
+	ns.Widgets.Tooltip(owner, "ANCHOR_LEFT", title, lines)
 end
 
 local function showTip(self)
@@ -136,7 +137,10 @@ function Maps.ShowMenu(anchor)
 		onClick = function() ns.TogglePaused() end }
 	items[#items + 1] = { separator = true }
 	items[#items + 1] = { text = L["Guides"], icon = "guides", onClick = open("SHOW_PICKER") }
-	items[#items + 1] = { text = L["Lookup"], icon = "search", onClick = open("SHOW_LOOKUP") }
+	if not (ns.LiteMode and ns.LiteMode()) then
+		items[#items + 1] = { text = L["Lookup"], icon = "search", onClick = open("SHOW_LOOKUP") }
+		items[#items + 1] = { text = L["Go to\226\128\166"], icon = "icon-goto", onClick = open("SHOW_GOTO") }
+	end
 	items[#items + 1] = { text = L["Settings"], icon = "sliders", onClick = open("SHOW_OPTIONS") }
 	-- With the gamepad interface there are no slash commands: the command box (UI/CommandBox.lua) runs them.
 	if ns.GamepadUI() then
@@ -229,7 +233,7 @@ local function build()
 	-- _G[name .. "Icon"]; without it they took the last small region, the
 	-- hover's plain circle, and showed that as Polestar's icon.
 	Maps.MinimapButtonFace(button, "PolestarMinimapButtonIcon")
-	button:SetScript("OnClick", function(self, which)
+	button:SetScript("OnClick", ns.Hook("click MinimapButton button", function(self, which)
 		if which == "RightButton" then
 			W.HideTooltip(self)
 			Maps.ShowMenu(self)
@@ -238,7 +242,7 @@ local function build()
 			-- The tooltip under the cursor says what the next click does.
 			if GameTooltip and GameTooltip:GetOwner() == self then showTip(self) end
 		end
-	end)
+	end))
 	button:SetScript("OnEnter", showTip)
 	button:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	button:SetScript("OnDragStart", function(self)
@@ -252,9 +256,9 @@ local function build()
 		ns.Set("maps.minimapButtonAngle", cursorAngle())
 	end)
 	-- A resized minimap (Edit Mode, minimap addons) moves its edge.
-	Minimap:HookScript("OnSizeChanged", function()
+	Minimap:HookScript("OnSizeChanged", ns.Hook("size MinimapButton Minimap", function()
 		if button:IsShown() then place(angle()) end
-	end)
+	end))
 	button:Hide()
 	return button
 end

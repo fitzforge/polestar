@@ -354,6 +354,8 @@ mod nav_e2e;
 mod nav_escort;
 #[path = "nav-floor-tie.rs"]
 mod nav_floor_tie;
+#[path = "nav-goto.rs"]
+mod nav_goto;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
 #[path = "nav-hearth.rs"]
@@ -453,6 +455,8 @@ mod qol;
 mod qol_bagglow;
 #[path = "qol-disenchant.rs"]
 mod qol_disenchant;
+#[path = "qol-dock.rs"]
+mod qol_dock;
 #[path = "qol-items.rs"]
 mod qol_items;
 #[path = "qol-loot-track.rs"]
@@ -534,6 +538,7 @@ mod skins_login;
 mod skins_sweep;
 mod stranded;
 mod syntax;
+mod taint;
 mod talents;
 mod tetris;
 mod theme;
@@ -629,6 +634,8 @@ mod ui_steplist;
 mod ui_switch;
 #[path = "ui-thanks.rs"]
 mod ui_thanks;
+#[path = "ui-train-row-faction.rs"]
+mod ui_train_row_faction;
 #[path = "ui-transparent.rs"]
 mod ui_transparent;
 #[path = "ui-update.rs"]

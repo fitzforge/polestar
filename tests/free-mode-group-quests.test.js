@@ -146,3 +146,20 @@ emit({ titles = titles() })`, { at: AT });
 	assert.equal(pinned.live, "Mother's Milk");
 	assert.notEqual(ready.titles.at(-1), "Mother's Milk", 'ready: its hand-in is ordered as any other');
 });
+
+test('the why line says what lifted a group\'s quest, or that it waits for a group (#5117)', () => {
+	const [solo, shared] = run(`
+local function reasons()
+	local rows, out = F.Route(), {}
+	for i, r in ipairs(rows) do out[r.quest] = F.Reasons(rows, i) or false end
+	return out
+end
+emit({ why = F.Why(), milk = reasons()[7003] })
+grouped, party = true, { { name = "Ana", quests = { [7003] = { { 0, 1 } } } } }
+Polestar.Fire("PARTY_PROGRESS")
+stub.advance(1)
+emit({ why = F.Why(), milk = reasons()[7003] })`, { at: AT });
+	assert.match(solo.milk, /waits for a group/, 'alone, the page row says it waits');
+	assert.doesNotMatch(solo.why, /Mother's Milk/);
+	assert.match(shared.why, /^Why Mother's Milk first: in your party too/, shared.why);
+});

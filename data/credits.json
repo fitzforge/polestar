@@ -78,16 +78,24 @@
 		"Max",
 		"CSM",
 		"Eskro",
-		"Pirlo"
+		"Pirlo",
+		"Smaptastic",
+		"Rammie",
+		"Doomaga",
+		"Popeye",
+		"Asalteador Trigun",
+		"tim nachname"
 	],
 	"exclude": [
 		"fitzforge",
+		"Fitz",
 		"Fitz | Polestar",
 		"Twerkjob",
 		"butthole"
 	],
 	"names": {
 		"YamanNekon": "山猫",
+		"shaunmau": "山猫",
 		"AURUM": "AurumTitanos",
 		"Conjure": "c0njure",
 		"tor": "Tor",

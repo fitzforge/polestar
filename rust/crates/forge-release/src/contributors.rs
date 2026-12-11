@@ -7,8 +7,9 @@
 //! A login is tagged for:
 //!
 //! - the author of a pull request merged into the range (a commit of the range, or the commit it was
-//!   cherry-picked from, belongs to it), of a closed one whose commit was folded into the range with its
-//!   authorship kept, and of an open one whose head commit is in the range;
+//!   cherry-picked from, belongs to it, or a merge commit of the range merged it: one merged into a
+//!   rollup branch that merged into next counts too), of a closed one whose commit was folded into the
+//!   range with its authorship kept, and of an open one whose head commit is in the range;
 //! - a `Co-authored-by` trailer of a commit of the range that GitHub resolves to an account (a person's
 //!   own commits are their pull requests; a tool's no-reply trailer, such as an assistant's, is no one);
 //! - the reporter of an issue the release closes whose report counts ([`credits::useful_report`]): one a
@@ -160,6 +161,54 @@ pub fn refs(subject: &str, body: &str) -> Vec<u64> {
 	out
 }
 
+/// The pull request a merge commit merged: GitHub's "Merge pull request #123 from owner/branch".
+pub fn merged_pr(subject: &str) -> Option<u64> {
+	static MERGE: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"^Merge pull request #(\d+) from ").unwrap());
+	MERGE.captures(subject)?[1].parse().ok()
+}
+
+/// The pull requests the range's merge commits merged ([`merged_pr`]), through whichever parent they
+/// came (a pull request merged into a rollup branch, then the rollup into next), each once. Only those
+/// whose own commits (the merge's first parent to its second) include a commit of the range that
+/// carries work: a pull request whose commits the previous release already had (picked into a hotfix)
+/// still has its merge commit here.
+pub fn merged_prs(root: &Path, commits: &[Commit]) -> Result<Vec<u64>, String> {
+	let work: HashSet<&str> = commits.iter().filter(|c| !c.merge).map(|c| c.sha.as_str()).collect();
+	let mut out = Vec::new();
+	for c in commits.iter().filter(|c| c.merge) {
+		let Some(n) = merged_pr(&c.subject).filter(|n| !out.contains(n)) else { continue };
+		let own = git(root, &["rev-list", "--no-merges", &format!("{0}^1..{0}^2", c.sha)])?;
+		if own.lines().any(|s| work.contains(s)) {
+			out.push(n);
+		}
+	}
+	Ok(out)
+}
+
+/// Merged pull requests whose head commit is a work commit of the range, or whose GitHub merge commit
+/// is an active merge commit of the range (one whose second-parent commits include a work commit of
+/// the range). Catches contributor pull requests carried inside a maintainer's carrier or rollup PR
+/// (where GitHub marks the contributor's PR merged on the same merge commit, but `Commit.associatedPullRequests`
+/// reports only the carrier PR).
+pub fn folded_merged(merged: &[Merged], commits: &[Commit], active_merges: &HashSet<&str>) -> Vec<Merged> {
+	let work: HashSet<&str> = commits.iter().filter(|c| !c.merge).map(|c| c.sha.as_str()).collect();
+	merged.iter().filter(|m| m.head.as_deref().is_some_and(|h| work.contains(h)) || m.merge_commit.as_deref().is_some_and(|mc| active_merges.contains(mc))).cloned().collect()
+}
+
+/// Resolves active merge commits of `commits` in `root` and returns all [`folded_merged`] pull requests.
+pub fn carried_merged(root: &Path, commits: &[Commit], merged: &[Merged]) -> Result<Vec<Merged>, String> {
+	let work: HashSet<&str> = commits.iter().filter(|c| !c.merge).map(|c| c.sha.as_str()).collect();
+	let mut active = Vec::new();
+	for c in commits.iter().filter(|c| c.merge) {
+		let own = git(root, &["rev-list", "--no-merges", &format!("{0}^1..{0}^2", c.sha)])?;
+		if own.lines().any(|s| work.contains(s)) {
+			active.push(c.sha.as_str());
+		}
+	}
+	let active_set: HashSet<&str> = active.into_iter().collect();
+	Ok(folded_merged(merged, commits, &active_set))
+}
+
 /// `gh api graphql` for the commits' accounts and pull requests, in batches.
 pub fn fetch_commit_info(repo: &str, shas: &[String]) -> Result<HashMap<String, CommitInfo>, String> {
 	let (owner, name) = repo.split_once('/').ok_or_else(|| format!("\"{repo}\" is not owner/name"))?;
@@ -208,7 +257,7 @@ pub fn parse_commit_info(doc: &Value, shas: &[String]) -> Result<HashMap<String,
 			.map(|p| {
 				let login =
 					p.pointer("/author/login").and_then(Value::as_str).map(|l| if p.pointer("/author/__typename").and_then(Value::as_str) == Some("Bot") { format!("app/{l}") } else { l.to_string() });
-				Merged { number: p.get("number").and_then(Value::as_u64), login, merged_at: p.get("mergedAt").and_then(Value::as_str).map(str::to_string) }
+				Merged { number: p.get("number").and_then(Value::as_u64), login, merged_at: p.get("mergedAt").and_then(Value::as_str).map(str::to_string), ..Default::default() }
 			})
 			.collect();
 		out.insert(sha.clone(), CommitInfo { co_authors, prs });
@@ -239,6 +288,13 @@ pub struct Credit {
 	pub why: Vec<String>,
 }
 
+impl Credit {
+	/// Tagged for work of their own: a pull request (translations included) or a co-authored commit.
+	pub fn contributed(&self) -> bool {
+		self.why.iter().any(|w| w.starts_with("PR #") || w == "co-author")
+	}
+}
+
 /// Everything [`credits_for`] reads.
 pub struct Input<'a> {
 	pub src: &'a Source,
@@ -248,7 +304,9 @@ pub struct Input<'a> {
 	pub commits: &'a [Commit],
 	/// What GitHub knows of those commits and of the commits `cherry-pick -x` took them from.
 	pub info: &'a HashMap<String, CommitInfo>,
-	/// The closed and open pull requests folded into the range ([`credits::folded`], [`credits::folded_open`]).
+	/// The pull requests the range carries that no commit's GitHub record names: those a merge commit of
+	/// the range merged ([`merged_prs`]), and the closed and open ones folded into it
+	/// ([`credits::folded`], [`credits::folded_open`]).
 	pub folded: &'a [Merged],
 	/// Every issue; `fixed_on_ref` set for those an open pull request of the range closes.
 	pub issues: &'a [Issue],
@@ -352,6 +410,8 @@ pub struct Collected {
 	pub until: String,
 	pub commits: usize,
 	pub credits: Vec<Credit>,
+	/// data/credits.json, whose `exclude` and `names` apply to every name the notes show.
+	pub source: Source,
 }
 
 /// The contributors of `version` in the checkout `root`, through git and the GitHub CLI (`gh`, logged
@@ -384,6 +444,10 @@ pub fn collect(root: &Path, version: &str, since: Option<&str>, until: Option<&s
 	let open: Vec<Open> = credits::fetch_open(credits::REPO)?;
 	let mut folded = credits::folded(&closed, &subjects);
 	folded.extend(credits::folded_open(&open, &on_ref));
+	for n in merged_prs(root, &commits)? {
+		folded.extend(merged.iter().find(|m| m.number == Some(n)).cloned());
+	}
+	folded.extend(carried_merged(root, &commits, &merged)?);
 	let fixed = credits::fixed_on_ref(&open, &on_ref);
 	let mut issues = credits::fetch_issues(credits::REPO)?;
 	for issue in issues.iter_mut().filter(|x| fixed.contains(&x.number)) {
@@ -405,7 +469,7 @@ pub fn collect(root: &Path, version: &str, since: Option<&str>, until: Option<&s
 	shas.dedup();
 	let info = fetch_commit_info(credits::REPO, &shas)?;
 	let credits = credits_for(&Input { src: &src, relayed: &relayed, commits: &commits, info: &info, folded: &folded, issues: &issues, known: &known, picks: &picks });
-	Ok(Collected { since, until, commits: commits.len(), credits })
+	Ok(Collected { since, until, commits: commits.len(), credits, source: src })
 }
 
 #[cfg(test)]
@@ -426,7 +490,7 @@ mod tests {
 	}
 
 	fn pr(number: u64, login: &str) -> Merged {
-		Merged { number: Some(number), login: Some(login.into()), merged_at: Some("2026-11-20T00:00:00Z".into()) }
+		Merged { number: Some(number), login: Some(login.into()), merged_at: Some("2026-11-20T00:00:00Z".into()), ..Default::default() }
 	}
 
 	fn ci(co_authors: &[&str], prs: &[Merged]) -> CommitInfo {
@@ -505,7 +569,7 @@ mod tests {
 
 	#[test]
 	fn folded_closed_and_open_pull_requests_count() {
-		let folded = [pr(20, "Ann"), Merged { number: Some(21), login: Some("bob".into()), merged_at: None }];
+		let folded = [pr(20, "Ann"), Merged { number: Some(21), login: Some("bob".into()), merged_at: None, ..Default::default() }];
 		assert_eq!(run(&src(&[], &[], &[]), &[], &[], &[], &folded, &[], &[]), ["Ann", "bob"]);
 	}
 
@@ -740,6 +804,59 @@ mod tests {
 	}
 
 	#[test]
+	fn pull_requests_merged_inside_a_rollup_count_and_those_the_previous_hotfix_shipped_do_not() {
+		let dir = std::env::temp_dir().join(format!("forge-contributors-rollup-{}", std::process::id()));
+		let _ = std::fs::remove_dir_all(&dir);
+		std::fs::create_dir_all(&dir).unwrap();
+		let git = |args: &[&str]| {
+			let out = std::process::Command::new("git")
+				.arg("-C")
+				.arg(&dir)
+				.args(["-c", "user.name=T", "-c", "user.email=t@x.org", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"])
+				.args(args)
+				.output()
+				.unwrap();
+			assert!(out.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&out.stderr));
+		};
+		let commit = |file: &str, msg: &str| {
+			std::fs::write(dir.join(file), file).unwrap();
+			git(&["add", file]);
+			git(&["commit", "-q", "-m", msg, "--date", "2026-01-02T03:04:05Z"]);
+		};
+		let merge = |branch: &str, msg: &str| git(&["merge", "-q", "--no-ff", branch, "-m", msg]);
+		git(&["init", "-q", "-b", "next"]);
+		commit("base.txt", "base");
+		git(&["tag", "v1.0.0"]);
+		// The hotfix picked pull request 22's fix; next merges it later, with its merge commit.
+		git(&["switch", "-q", "-c", "fix"]);
+		commit("fix.txt", "Fix the arrow (#9)");
+		git(&["switch", "-q", "-c", "hotfix", "v1.0.0"]);
+		commit("fix.txt", "Fix the arrow (#9)\n\n(cherry picked from commit 0123456789abcdef0123456789abcdef01234567)");
+		git(&["tag", "v1.0.0.1"]);
+		// Pull requests 20 and 24 merge into a rollup branch; the rollup (21) merges into next.
+		for (branch, file) in [("label", "label.txt"), ("tr", "tr.txt")] {
+			git(&["switch", "-q", "-c", branch, "v1.0.0"]);
+			commit(file, branch);
+		}
+		git(&["switch", "-q", "-c", "rollup", "v1.0.0"]);
+		merge("label", "Merge pull request #20 from dee/label");
+		merge("tr", "Merge pull request #24 from ivo-tr/tr");
+		git(&["switch", "-q", "next"]);
+		merge("fix", "Merge pull request #22 from eve/fix");
+		merge("rollup", "Merge pull request #21 from fitzforge/rollup");
+		merge("hotfix", "Merge hotfix back");
+		let commits = range_commits(&dir, "v1.0.0.1", "next", Some("v1.0.0")).unwrap();
+		let mut got = merged_prs(&dir, &commits).unwrap();
+		got.sort();
+		assert_eq!(got, [20, 21, 24]);
+		assert_eq!(
+			(merged_pr("Merge pull request #5793 from fitzforge/train/rollup-rc5"), merged_pr("Merge branch 'next' into x"), merged_pr("Revert \"Merge pull request #3 from a/b\"")),
+			(Some(5793), None, None)
+		);
+		let _ = std::fs::remove_dir_all(&dir);
+	}
+
+	#[test]
 	fn what_the_previous_hotfix_fixed_is_not_this_releases_even_through_a_pull_request_they_shared() {
 		// A maintainer's batch pull request (7) gave the hotfix its picks and this release the rest.
 		// #1 is named by a pick and #2 is closed by pull request 7 (nothing names it): both were
@@ -759,5 +876,30 @@ mod tests {
 		assert_eq!(at(&picks), ["cid", "dee", "dev", "newdev"]);
 		// without the hotfix's picks (a release after a full release) nothing is held back
 		assert_eq!(at(&[]), ["ann", "bob", "cid", "dee", "dev", "newdev"]);
+	}
+
+	#[test]
+	fn carrier_and_rollup_merged_prs_credit_the_original_contributor_by_head_or_merge_commit() {
+		// #4482 (GeoffreySanchez) was carried inside #5104 (fitzforge): GitHub marks #4482 MERGED with
+		// head = h4482 and mergeCommit = m5104, while associatedPullRequests on the commits lists only #5104.
+		// #5685 (AlverezYari) landed inside rollup #5793 with mergeCommit = m5793.
+		// #4000 (olddev) was already shipped in the previous hotfix, so neither its head nor its merge is active.
+		let commits = [
+			Commit { sha: "m5104".into(), merge: true, ..commit("m5104", "Merge pull request #5104 from fitzforge/carry/4482", "") },
+			commit("h4482", "Group Finder: find players on your quests", ""),
+			Commit { sha: "m5793".into(), merge: true, ..commit("m5793", "Merge pull request #5793 from fitzforge/train/rollup", "") },
+			commit("c5793", "Rollup commit", ""),
+		];
+		let merged = [
+			Merged { number: Some(5104), login: Some("fitzforge".into()), merged_at: Some("2026-12-08T05:54:05Z".into()), head: Some("c5104".into()), merge_commit: Some("m5104".into()) },
+			Merged { number: Some(4482), login: Some("GeoffreySanchez".into()), merged_at: Some("2026-12-08T05:54:07Z".into()), head: Some("h4482".into()), merge_commit: Some("m5104".into()) },
+			Merged { number: Some(5685), login: Some("AlverezYari".into()), merged_at: Some("2026-12-09T12:53:25Z".into()), head: Some("h5685".into()), merge_commit: Some("m5793".into()) },
+			Merged { number: Some(4000), login: Some("olddev".into()), merged_at: Some("2026-12-01T00:00:00Z".into()), head: Some("h4000".into()), merge_commit: Some("m4000".into()) },
+		];
+		let active: HashSet<&str> = ["m5104", "m5793"].into_iter().collect();
+		let folded = folded_merged(&merged, &commits, &active);
+		let info = [("h4482", ci(&[], &[pr(5104, "fitzforge")])), ("c5793", ci(&[], &[pr(5793, "fitzforge")]))];
+		let got = run(&src(&["fitzforge"], &[], &[]), &[], &commits, &info, &folded, &[], &[]);
+		assert_eq!(got, ["AlverezYari", "GeoffreySanchez"]);
 	}
 }

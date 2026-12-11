@@ -431,6 +431,14 @@ local function eliteGroup(npc)
 	return { kind = "elite", rank = npc.boss and 3 or (npc.rare and 2) or 1, lvl = npc.level }
 end
 
+-- A kill goal's `npcFaction`, as the guide compiler writes it: the NPC's
+-- side when it is friendly to Alliance, Horde or both, else nil (the target
+-- button searches a friendly kill target by its plain name, #4433).
+function Lookup.NpcSide(npc)
+	local f = npc and npc.faction
+	return (f == "A" or f == "H" or f == "AH") and f or nil
+end
+
 -- An objective's hostile elites for the character's side, as the Codex build
 -- marked them (objective.elites[side] = { rank, lvl }: an object to use, or
 -- an item only objects give, among elites; forge-data codex/elites.rs) ->
@@ -577,6 +585,11 @@ local function questChain(questId, player, avoid)
 end
 
 function Lookup.AcceptPre(goal, q)
+	-- What to know about taking it (the Codex's howAccept, our public words: Rabine Saturna offers A Reliquary
+	-- of Purity only after a visit inside Dire Maul, #4898): on the accept, not the step's note, which goes
+	-- with the objectives and may be a later step.
+	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and q.howAccept or nil
+	if how then goal.note = goal.note and (how .. " " .. goal.note) or how end
 	local all, any = q and q.pre or nil, q and q.preAny or nil
 	local titles
 	local function title(id)
@@ -776,6 +789,14 @@ local function questStep(q, from, isTarget, opts)
 	-- Skyborne Blade is in the bags, and takes it at once).
 	local handIn = q.direct and giver and giver.npc and true or false
 	if not handIn then goals[1] = accept end
+	-- What the quest needs in the bags that it does not give (the Codex's `bring`, from our public mechanics:
+	-- Fire Plume Forged's 2 Thorium Bars, #5218): a goal each before its work, counted in the bags, so the
+	-- arrow does not lead to the lava lake without them.
+	for _, b in ipairs(type(q.bring) == "table" and q.bring or {}) do
+		if type(b.item) == "number" then
+			goals[#goals + 1] = { t = "collect", item = b.item, itemName = itemName(b.item), count = b.count or 1, title = q.title, bringFor = q.id }
+		end
+	end
 	local here = giver and giver.spawn or from
 	local event, eventAt = nil, nil
 	-- Objectives with no target the data names (events) share one `complete`
@@ -842,6 +863,7 @@ local function questStep(q, from, isTarget, opts)
 				-- use-item-on-mob mechanic). The engine then says Use. A tame
 				-- (Taming the Beast) stays a kill the engine words as Tame.
 				local goal = { target = target, npc = not credit and o.id or nil, logLine = credit or nil, quest = q.id, oi = oi, count = count, title = q.title, group = eliteGroup(npc) }
+				if not credit then goal.npcFaction = Lookup.NpcSide(npc) end
 				if not summon and type(o.useItem) == "number" and o.useItem > 0 and not o.tame then
 					goal.t = "use"
 					goal.item = o.useItem
@@ -1006,6 +1028,26 @@ local function rewardQuestFor(itemId, count, player, self)
 	return nil
 end
 
+local function reputationStep(faction, standing, points)
+	local f = Codex().Faction(faction)
+	local name = f and f.name or (L["Faction"] .. " " .. faction)
+	return { title = name, goals = {
+		{ t = "rep", faction = faction, factionName = name, standing = standing, points = points },
+	} }
+end
+
+local function pickupReputationStep(q)
+	local gate = q.acceptRep
+	local K = ns.Compat
+	if not gate or K.IsOnQuest(q.id) or K.IsQuestCompleted(q.id) then return nil end
+	local standing, value, barMin = K.GetFactionStanding(gate.faction)
+	if standing and (standing > gate.standing or
+		(standing == gate.standing and (not gate.points or (value - barMin) >= gate.points))) then
+		return nil
+	end
+	return reputationStep(gate.faction, gate.standing, gate.points)
+end
+
 -- Steps for a quest and its unfinished prerequisites; a quest started from an
 -- item gets that item first (startItemGoal), and an item objective only
 -- another quest's reward gives gets that quest's steps first
@@ -1035,6 +1077,10 @@ local function questSteps(questId, player, from, visiting)
 		local step, err = questStep(q, from, q.id == questId, opts)
 		if not step then return nil, err end
 		local first = step.goals[1]
+		if first and first.t ~= "note" then
+			local rep = pickupReputationStep(q)
+			if rep then steps[#steps + 1] = rep end
+		end
 		local get = first and first.t == "accept" and first.item and startItemGoal(q, from)
 		if get then table.insert(step.goals, 1, get) end
 		steps[#steps + 1] = step
@@ -1067,13 +1113,14 @@ end
 -- one questChain would pick) and forward through its follow-ups while there is
 -- one for this character. Unlike questChain, done quests stay in it.
 --   -> { quests = { { id, title, state, why, skipped } }, step, total, done,
---        branches = { { id, title } } | nil } | nil when the quest stands alone.
+--        branches = { { id, title, state, why } } | nil } | nil when the quest stands alone.
 -- state: "done", "log" (in the quest log), "open" (can be taken now) or
 -- "later" (why: what it waits for). skipped: not done or in the log, though a
 -- later quest in the line that needs it (its `pre`, or the `preAny` pick in
 -- the line) is done, in the log or skipped itself.
 -- step: the first quest neither done nor skipped; done: there is none left
--- (step is then total); skippedCount: how many quests are skipped.
+-- (step is then total); skippedCount: how many quests are skipped. Follow-ups
+-- carry the same live states but are outside this part's progress count.
 -- The walk is the costly part (it decodes and judges every quest in the line
 -- and each one's follow-ups), so its answer is kept per quest until a quest
 -- is turned in or taken, a level is gained, or the Codex loads: what decides
@@ -1135,7 +1182,7 @@ local function chainLine(questId, player)
 		if #next ~= 1 then
 			if #next > 1 then
 				branches = {}
-				for i, f in ipairs(next) do branches[i] = { id = f.id, title = f.title } end
+				for i, f in ipairs(next) do branches[i] = f end
 			end
 			break
 		end
@@ -1152,8 +1199,31 @@ local function chainLine(questId, player)
 	return order, branches, needs
 end
 
+-- The same live state for a quest in the current line or a follow-up.
+-- Follow-ups stay separate: their existence alone does not say whether
+-- they are alternatives or independent quests the character can all do.
+local function chainQuestState(q, player)
+	local K = ns.Compat
+	local e = { id = q.id, title = q.title }
+	if K.IsQuestCompleted(q.id) then
+		e.state = "done"
+	elseif K.IsOnQuest and K.IsOnQuest(q.id) then
+		e.state = "log"
+	else
+		local why, text = Lookup.QuestBlock(q, player)
+		if why then
+			e.state, e.why = "later", text
+		elseif not prereqsDone(q) then
+			e.state, e.why = "later", L["After an earlier quest"]
+		else
+			e.state = "open"
+		end
+	end
+	return e
+end
+
 function Lookup.ChainProgress(questId, player)
-	local C, K = Codex(), ns.Compat
+	local C = Codex()
 	if not (C and C.Quest and C.Quest(questId)) then return nil end
 	player = player or Lookup.PlayerInfo()
 	local line = chainLines[questId]
@@ -1166,22 +1236,8 @@ function Lookup.ChainProgress(questId, player)
 	if #order < 2 and not branches then return nil end
 	local quests, at = {}, {}
 	for i, q in ipairs(order) do
-		local e = { id = q.id, title = q.title }
+		local e = chainQuestState(q, player)
 		at[q.id] = e
-		if K.IsQuestCompleted(q.id) then
-			e.state = "done"
-		elseif K.IsOnQuest and K.IsOnQuest(q.id) then
-			e.state = "log"
-		else
-			local why, text = Lookup.QuestBlock(q, player)
-			if why then
-				e.state, e.why = "later", text
-			elseif not prereqsDone(q) then
-				e.state, e.why = "later", L["After an earlier quest"]
-			else
-				e.state = "open"
-			end
-		end
 		quests[i] = e
 	end
 	-- A quest needs only quests before it in the line, so one pass from the
@@ -1203,9 +1259,14 @@ function Lookup.ChainProgress(questId, player)
 			step = i
 		end
 	end
+	local followUps
+	if branches then
+		followUps = {}
+		for i, q in ipairs(branches) do followUps[i] = chainQuestState(q, player) end
+	end
 	return {
 		quests = quests, step = step or #quests, total = #quests, done = step == nil,
-		skippedCount = skippedCount, branches = branches,
+		skippedCount = skippedCount, branches = followUps,
 	}
 end
 
@@ -1219,6 +1280,10 @@ function Lookup.ChainTooltipText(questId)
 	if not (C and C.IsLoaded and C.IsLoaded()) then return nil end
 	local ch = Lookup.ChainProgress(questId)
 	if not ch then return nil end
+	if ch.done and ch.branches and #ch.branches > 0 then
+		if ch.skippedCount > 0 then return format(L["Chain: this part finished, %d skipped"], ch.skippedCount) end
+		return L["Chain: this part finished"]
+	end
 	if ch.done and ch.skippedCount > 0 then
 		return format(L["Chain: finished, %d skipped"], ch.skippedCount)
 	end
@@ -1340,13 +1405,7 @@ local function purchaseSteps(item, npcId, purchase)
 	local steps = {}
 	if type(item) ~= "table" then return steps end
 	local faction, standing = Lookup.PurchaseRep(item, npcId, purchase)
-	if faction then
-		local f = Codex().Faction(faction)
-		local name = f and f.name or (L["Faction"] .. " " .. faction)
-		steps[#steps + 1] = { title = name, goals = {
-			{ t = "rep", faction = faction, factionName = name, standing = standing },
-		} }
-	end
+	if faction then steps[#steps + 1] = reputationStep(faction, standing) end
 	if not purchase then return steps end
 	if item.reqSkill and item.reqSkillRank then
 		local name = Lookup.ProfessionName(item.reqSkill) or L["Profession"]
@@ -1388,7 +1447,7 @@ builders.drop = function(ctx, row)
 	local steps, err = dropSteps(ctx, row)
 	if not steps then return nil, err end
 	local inst = row.instance and C.Instance(row.instance)
-	local kill = { t = "kill", target = npc.name, npc = npc.id, optional = true }
+	local kill = { t = "kill", target = npc.name, npc = npc.id, npcFaction = Lookup.NpcSide(npc), optional = true }
 	local collect = { t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }
 	local step = { title = npc.name, goals = {} }
 	if row.chance then step.note = L["Drop chance"] .. " " .. percent(row.chance) end
@@ -1518,7 +1577,10 @@ builders.spawn = function(ctx, row)
 	local goals = { at({ t = "goto", text = ctx.name }, row) }
 	local e = ctx.entity
 	if ctx.kind == "rare" or (e and e.rare) then
-		goals[2] = at({ t = "kill", target = e.name, npc = e.id, optional = true }, row)
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e), optional = true }, row)
+	elseif ctx.kind == "npc" and e and Lookup.HostileNpc(e, ctx.player) then
+		-- A manual kill keeps the farm open after reaching the spawn.
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e) }, row)
 	elseif ctx.kind == "object" or ctx.kind == "treasure" then
 		goals[2] = at({ t = "interact", object = e.id, objName = e.name, optional = true }, row)
 	end
@@ -1687,6 +1749,19 @@ end
 
 -- Saved tabs of generated guides come back after /reload: rebuild them
 -- before the Engine reopens the saved tabs at login.
+local function replanPickupsAtWorldEntry(pickups)
+	local E = ns.Engine
+	if not (E and ns.PlayerPoint()) then return end
+	for _, tab in ipairs(E.GetTabs()) do
+		local gid = tab.guideId
+		if pickups[gid] and ns.Guides.Get(gid) == pickups[gid] then
+			local kind, id = Lookup.ParseGuideId(gid)
+			local def = Lookup.BuildGuide(kind, id)
+			if def and register(def) then E.ReloadTab(gid) end
+		end
+	end
+end
+
 ns.OnInit(function()
 	local s = ns.CharState()
 	local ids = {}
@@ -1695,12 +1770,23 @@ ns.OnInit(function()
 	end
 	ids[#ids + 1] = s.guide
 	local C = Codex()
+	local pickups = {}
 	for _, gid in ipairs(ids) do
 		local kind, id = Lookup.ParseGuideId(gid)
 		if kind and (planners[kind] or enabled()) and C and not ns.Guides.Get(gid) and C.Load() then
+			local missingPosition = kind == "pickup" and not ns.PlayerPoint()
 			local def = Lookup.BuildGuide(kind, id)
-			if def and def.id == gid then register(def) end
+			if def and def.id == gid and register(def) and missingPosition then pickups[gid] = def end
 		end
+	end
+	if next(pickups) then
+		-- At a cold login the pickup planner can only use the saved stop order.
+		-- Replan once after the world opens, where the client can give a position.
+		local function onWorldEntry()
+			ns.UnregisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
+			ns.After(0, function() replanPickupsAtWorldEntry(pickups) end)
+		end
+		ns.RegisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
 	end
 end)
 

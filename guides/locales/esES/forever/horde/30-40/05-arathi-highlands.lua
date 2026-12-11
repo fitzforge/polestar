@@ -118,7 +118,8 @@ return {
 	["Boulderfist camp"] = "Campamento Puño de Roca",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Sal de {area:272} hacia el este por {area:1057} y sigue el camino al este. Los ogros y los ejecutores Puño de Roca (32-34) acampan al sur del camino, al sur de {area:313}; los ejecutores se quedan en la cueva de ahí.",
+	-- was: ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Sal de {area:272} hacia el este por {area:1057} y sigue el camino al este. Los ogros y los ejecutores Puño de Roca (32-34) acampan al sur del camino, al sur de {area:313}; los ejecutores se quedan en la cueva de ahí."
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "",
 	["Below ground"] = "Bajo tierra",
 
 	-- Step 20: Dabyrie's Farmstead
@@ -260,6 +261,7 @@ return {
 	["Only if you ran Stromgarde with a group: back to {area:321} for its hand-ins, then on to the {area:880}."] = "Solo si hiciste Stromgarde en grupo: de vuelta a {area:321} para sus entregas, y luego sigue hasta {area:880}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp south of the road, south of {area:313}; the Enforcers stay in the cave there."] = "Sal de {area:272} hacia el este por {area:1057} y sigue el camino al este. Los ogros y los ejecutores Puño de Roca (32-34) acampan al sur del camino, al sur de {area:313}; los ejecutores se quedan en la cueva de ahí.",
 	-- ["The {object:1763} poster by the inn"] = "El cartel de {object:1763} junto a la posada",
 	-- ["West of the cove the Daggerspine Raiders and Sorceresses (38-40) hold the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks."] = "Al oeste de la cala, los Asaltantes Espinadaga y las hechiceras (38-40) ocupan la orilla: atráelos de uno en uno. Los dos naufragios están en las aguas poco profundas, con las cartas y los diarios dentro; las gemas están en el fondo del mar alrededor de los naufragios.",
 }

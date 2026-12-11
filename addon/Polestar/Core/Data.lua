@@ -26,10 +26,11 @@
 --     (Polestar_Nav_R<map>_<row>_<col>) are still installed; their maps are
 --     inside Polestar_Nav_EK and Polestar_Nav_Kalimdor since 0.4.2.1, and
 --     nothing loads them.
---     folded: the names of the folders 0.4.3 folded into others (#3507:
---     Polestar_Looks, Polestar_SkinAPI, Polestar_TabStyles,
---     Polestar_Experimental, our Polestar_Skin_* and Polestar_Layout_Atlas,
---     the Polestar_Guides_<race> parts) still installed; nothing loads them.
+--     folded: the names of the folders folded into others (#3507 in 0.4.3 and
+--     Polestar_GroupFinder: Polestar_Looks, Polestar_SkinAPI, Polestar_TabStyles,
+--     Polestar_Experimental, Polestar_GroupFinder, our Polestar_Skin_* and
+--     Polestar_Layout_Atlas, the Polestar_Guides_<race> parts) still installed;
+--     nothing loads them.
 --     At login a non-empty result prints one line saying to reinstall: a
 --     player who copied only some folders, or an old zip over a new one,
 --     finds out; the old folders get a line of their own saying to delete
@@ -121,26 +122,29 @@ end
 -- of every release); our skins and layouts (Polestar_Skins: a player on none
 -- of them never loads it), the ground trail (Polestar_GroundTrail: without it the
 -- trail can't be turned on, and says so), the walking routes (Polestar_Nav), Freedoom Arcade
--- (Polestar_Arcade: without it there is no game to offer), quest and item
+-- (Polestar_Arcade: without it there is no game to offer), the
+-- Language setting's early copy (Polestar_Language: without it what loads
+-- with the files stays in the client's language), quest and item
 -- packs and the language folder of the client's language (Names.PackName(),
 -- none in English) are optional (the arrow falls back to straight lines, the
 -- interface, names and guide texts to English; a
 -- source install may not build the packs), but when present they must be the
 -- same version.
-local COMPANIONS = { "Polestar_Guides", "Polestar_Codex", "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_Options", "Polestar_Skins", "Polestar_Nav", "Polestar_Arcade", "Polestar_QuestDB", "Polestar_ItemDB" }
+local COMPANIONS = { "Polestar_Guides", "Polestar_Codex", "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_Options", "Polestar_Skins", "Polestar_Nav", "Polestar_Arcade", "Polestar_Language", "Polestar_QuestDB", "Polestar_ItemDB" }
 local REQUIRED = { Polestar_Guides = true, Polestar_Codex = true, Polestar_FreeMode = true, Polestar_Options = true }
 
--- The folders 0.4.3 folded into others (#3507): the game's looks, the Skin
--- API's checks, the tab styles and the experimental guides into Polestar;
--- the race parts into their faction's Polestar_Guides_Alliance and _Horde;
--- our skins and the Atlas layout into Polestar_Skins. Polestar never
--- loads them; one still installed gets a line saying to delete it.
+-- The folders folded into others (#3507 in 0.4.3, and Polestar_GroupFinder):
+-- the game's looks, the Skin API's checks, the tab styles, the experimental
+-- guides and the group finder into Polestar; the race parts into their
+-- faction's Polestar_Guides_Alliance and _Horde; our skins and the Atlas
+-- layout into Polestar_Skins. Polestar never loads them; one still installed
+-- gets a line saying to delete it.
 local FOLDED = {}
-for _, name in ipairs({ "Polestar_Looks", "Polestar_SkinAPI", "Polestar_TabStyles", "Polestar_Experimental", "Polestar_Layout_Atlas" }) do FOLDED[name] = true end
+for _, name in ipairs({ "Polestar_Looks", "Polestar_SkinAPI", "Polestar_TabStyles", "Polestar_Experimental", "Polestar_Layout_Atlas", "Polestar_GroupFinder" }) do FOLDED[name] = true end
 for _, skin in ipairs({ "Vellum", "Lumen", "Beacon", "Aurora", "Hairline", "Umbra", "Waymark", "Lanterns", "Sheen", "Atlas" }) do FOLDED["Polestar_Skin_" .. skin] = true end
 for _, race in ipairs({ "Human", "Orc", "Dwarf", "NightElf", "Scourge", "Tauren", "Gnome", "Troll", "Skyborne" }) do FOLDED["Polestar_Guides_" .. race] = true end
 
--- Is `name` one of the folders 0.4.3 folded into others?
+-- Is `name` one of the folders folded into others?
 function Data.Folded(name)
 	return FOLDED[name] == true
 end
@@ -285,7 +289,7 @@ ns.OnLogin(function()
 		ns.Print(string.format(ns.L["Polestar no longer uses its %d walking map folders named Polestar_Nav_R (Polestar_Nav_R0_6_6 and the like): Polestar_Nav_EK and Polestar_Nav_Kalimdor hold those maps now. Close the game and delete the Polestar_Nav_R folders from Interface/AddOns."], regions))
 	end
 	if #folded > 0 then
-		ns.Print(string.format(ns.L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."],
+		ns.Print(string.format(ns.L["Polestar no longer uses these folders (%s): they are now inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."],
 			table.concat(folded, ", ")))
 	end
 	if #missing == 0 and #stale == 0 then return end

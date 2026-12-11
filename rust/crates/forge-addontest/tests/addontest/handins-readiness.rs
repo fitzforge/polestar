@@ -101,6 +101,8 @@ emit({rawFrame=raw.f, enderFrame=at.f or false, goalFrame=goal.f or false,
 	}
 }
 
+// The entrance's door floor goes with it (#5452: Daewyn Songblade in the Excavation Site, whose door stands over
+// Thelgen Rock; without the floor the arrow walked into the spider cave below).
 #[test]
 fn dungeon_recipients_keep_the_entrance_and_inside_note_through_travel_refinement() {
 	let mut data = codex();
@@ -113,9 +115,12 @@ fn dungeon_recipients_keep_the_entrance_and_inside_note_through_travel_refinemen
 		r#"
 Polestar.Dungeons.Get = function(key)
 	if key == 'test-dungeon' then
-		return {name='Synthetic Dungeon',entrance={map=9001,x=40,y=60,f='e'}}
+		return {name='Synthetic Dungeon',entrance={map=9001,x=40,y=60,f='e',z=140}}
 	end
 end
+Polestar.Dungeons.ForMap = function(mapId) if mapId == 9901 then return 'test-dungeon' end end
+Polestar.Compat.IsInInstance = function() return true, 'party' end
+Polestar.Compat.GetInstanceMapID = function() return 9901 end
 Polestar.Nav = {EstimateTravelCooperative=function() return nil,'unknown' end}
 local id = assert(H.Start())
 local initial = Polestar.Guides.Get(id).steps[1].note or ''
@@ -123,7 +128,7 @@ settle()
 local step = E.GetGuide().steps[1]
 local goal = step.goals[1]
 emit({initial=initial,note=step.note or '',goalNote=goal.note or '',quest=goal.quest,currentLog=goal.currentLog,
-	map=goal.map,x=goal.x,y=goal.y,f=goal.f})
+	map=goal.map,x=goal.x,y=goal.y,f=goal.f,z=goal.z or false})
 "#,
 	);
 	for stage in ["initial", "note", "goalNote"] {
@@ -136,6 +141,7 @@ emit({initial=initial,note=step.note or '',goalNote=goal.note or '',quest=goal.q
 	assert_eq!(out["x"], 40);
 	assert_eq!(out["y"], 60);
 	assert_eq!(out["f"], "e");
+	assert_eq!(out["z"], 140, "the door's floor, not the cave under it");
 }
 
 #[test]
@@ -229,4 +235,89 @@ emit({publishes=publishes, same=initial==Polestar.Guides.Get(id), quests=ids(E.G
 "#,
 	);
 	assert_eq!(out, json!({"publishes":0, "same":true, "quests":[7101]}));
+}
+
+// #5670 (imp): "Hand in your finished quests" (carried/log) skips turn-ins inside dungeons while the player
+// is outside that dungeon, listing them as a note instead of routing to the dungeon door; single-quest guides
+// (carried/<id>) still show the entrance when asked directly, and zoning into that dungeon includes them.
+#[test]
+fn dungeon_interior_handins_are_excluded_from_finished_quests_outside_the_dungeon_5670() {
+	let mut data = codex();
+	data["npcs"]["5001"]["instance"] = json!("test-dungeon");
+	data["npcs"]["5001"]["spawns"] = json!([]);
+	let out = run_with(
+		&data,
+		"w.onQuest(7101,{}); w.onQuest(7103,{})",
+		None,
+		r#"
+local inside = false
+Polestar.Dungeons.Get = function(key)
+	if key == 'test-dungeon' then
+		return {name='Synthetic Dungeon',entrance={map=9001,x=40,y=60,f='e',z=140}}
+	end
+end
+Polestar.Dungeons.ForMap = function(mapId) if mapId == 9901 then return 'test-dungeon' end end
+Polestar.Compat.IsInInstance = function() return inside, inside and 'party' or 'none' end
+Polestar.Compat.GetInstanceMapID = function() return inside and 9901 or 0 end
+
+local id = assert(H.Start())
+settle()
+local g = E.GetGuide()
+local notes = {}
+for _, s in ipairs(g.steps) do
+	for _, goal in ipairs(s.goals) do
+		if goal.t == 'note' then notes[#notes + 1] = goal.text end
+	end
+end
+local outsideBoth = { steps = #g.steps, turnins = ids(g), notes = notes }
+
+-- Single-quest guide (carried/7101) still shows the dungeon entrance when asked directly.
+local singleId = assert(H.Start(7101))
+local sg = Polestar.Guides.Get(singleId)
+local single = { turnins = ids(sg), map = sg.steps[1].goals[1].map, z = sg.steps[1].goals[1].z, note = sg.steps[1].note or '' }
+
+-- Zoning into the dungeon refreshes the open carried/log tab to include 7101.
+inside = true
+stub.fire('PLAYER_ENTERING_WORLD')
+settle()
+local inDungeon = { turnins = ids(Polestar.Guides.Get(id)) }
+
+emit({ outsideBoth = outsideBoth, single = single, inDungeon = inDungeon })
+"#,
+	);
+	assert_eq!(out["outsideBoth"]["steps"], 1, "only the outdoor stop is routed: {out}");
+	assert_eq!(out["outsideBoth"]["turnins"], json!([7103]), "dungeon turn-in is excluded from routed stops: {out}");
+	let note = out["outsideBoth"]["notes"][0].as_str().unwrap_or("");
+	assert!(note.contains("Turned in inside the dungeon"), "notes explain why it was omitted: {note}");
+	assert!(note.contains("Mira Saddler: inside Synthetic Dungeon."), "notes name NPC and dungeon: {note}");
+	assert_eq!(out["single"]["turnins"], json!([7101]), "single-quest guide still shows the dungeon turn-in");
+	assert_eq!(out["single"]["map"], 9001);
+	assert_eq!(out["single"]["z"], 140);
+	assert!(out["single"]["note"].as_str().unwrap().contains("Mira Saddler: inside Synthetic Dungeon."));
+	assert_eq!(out["inDungeon"]["turnins"], json!([7101, 7103]), "inside the dungeon, its turn-in is included");
+
+	// When all finished quests are inside dungeons while outside, no waypoint or travel refinement is created.
+	let only_inside = run_with(
+		&data,
+		"w.onQuest(7101,{})",
+		None,
+		r#"
+local refines = 0
+Polestar.Dungeons.Get = function(key)
+	if key == 'test-dungeon' then
+		return {name='Synthetic Dungeon',entrance={map=9001,x=40,y=60,f='e',z=140}}
+	end
+end
+Polestar.Nav = {EstimateTravelCooperative=function() refines = refines + 1 return 10 end}
+local id = assert(H.Start())
+settle()
+local g = E.GetGuide()
+emit({ steps = #g.steps, turnins = ids(g), firstType = g.steps[1].goals[1].t, text = g.steps[1].goals[1].text or '', refines = refines })
+"#,
+	);
+	assert_eq!(only_inside["steps"], 1);
+	assert_eq!(only_inside["turnins"], json!({}));
+	assert_eq!(only_inside["firstType"], "note");
+	assert!(only_inside["text"].as_str().unwrap().contains("Turned in inside the dungeon"));
+	assert_eq!(only_inside["refines"], 0, "no route refinement for a note-only guide");
 }

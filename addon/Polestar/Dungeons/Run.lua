@@ -28,6 +28,10 @@
 --       ("<name> has been reset.", Maps' run record), another dungeon entered, or another guide opened since
 --       (GUIDE_PLACED).
 --   Dungeons.Run.RESUME
+--   Dungeons.Entered(key) -> bool   -- the character has been inside dungeon `key`: once seen inside
+--       (CharState().dungeonsEntered[key], kept for good), or by Maps' run history of its instance. A giver
+--       who offers a quest only after a first visit (the Codex's `enterFirst`: Rabine Saturna's A Reliquary
+--       of Purity after Dire Maul, #5278) needs it; the pick-up guide goes in once before them.
 --
 -- A boss dies: ENCOUNTER_END with success, by its `encounter` id; a boss
 -- without one: UNIT_DIED of its npc (listened to only inside an instance whose
@@ -309,8 +313,23 @@ local function backInChanged()
 	if E and E.RequestUpdate then E.RequestUpdate() end
 end
 
+function Dungeons.Entered(k)
+	local cs = ns.CharState()
+	if type(cs.dungeonsEntered) == "table" and cs.dungeonsEntered[k] then return true end
+	local d = Dungeons.Get(k)
+	for _, run in ipairs(d and type(cs.instanceRuns) == "table" and cs.instanceRuns or {}) do
+		if type(run) == "table" and run.id == d.map then return true end
+	end
+	return false
+end
+
 local function check()
 	local was = key
+	if ns.LiteMode and ns.LiteMode() then
+		key = nil
+		if was then changed() end
+		return
+	end
 	key = where()
 	if key then
 		local s = state()
@@ -321,6 +340,9 @@ local function check()
 			loot = {}
 		end
 		s.left = nil
+		local cs = ns.CharState()
+		if type(cs.dungeonsEntered) ~= "table" then cs.dungeonsEntered = {} end
+		cs.dungeonsEntered[key] = true
 		local needDeaths = false
 		for _, b in ipairs(Dungeons.Bosses(key)) do
 			if b.npc and not b.encounter then needDeaths = true; break end
@@ -397,6 +419,7 @@ end)
 
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", check)
 ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", check)
+ns.On("MODE_CHANGED", check)
 ns.RegisterEvent("ENCOUNTER_START", function()
 	if not key then return end
 	if #loot > 0 then

@@ -44,6 +44,7 @@ ns.RegisterDefaults("ui", {
 	instance = "hide", -- "show" | "hide": in dungeons, raids, battlegrounds and arenas, until the player opens it there; hidden by default, a healer asked for it out of the way
 	reduceMotion = false,
 	classCardSound = true, -- the class-quest card's and the heads-up card's chime (UI/ClassCard.lua, UI/ClassToast.lua)
+	guideEndSound = true, -- the chime as a guide ends (UI/GuideEnd.lua)
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
 	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
@@ -825,7 +826,7 @@ function UI.SourceLine(goal)
 	if goal.status == "done" or goal.status == "skipped" then return nil end
 	if src.kind == "object" and src.name == goal.subject then return nil end
 	local who = sourceName(src)
-	if type(src.also) == "string" then who = format(L["%s or %s"], who, src.also) end
+	if type(src.also) == "string" then who = src.more and format(L["%s, %s or %d more"], who, src.also, src.more) or format(L["%s or %s"], who, src.also) end
 	return format(src.enemy and L["Kill %s"] or L["From %s"], who)
 end
 

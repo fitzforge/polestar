@@ -59,6 +59,13 @@ test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit
 	assert.match(step.fact, /inside Dire Maul once/);
 });
 
+test("Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)", () => {
+	const [step] = require('../data/mechanics-public.json').quests[4903].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 9077]);
+	assert.match(step.fact, /Warlord Goretooth's Command/);
+	assert.match(step.fact, /from your bags/);
+});
+
 test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)', () => {
 	assert.equal(corrections.quests[78270].set.direct, true);
 	const [step] = require('../data/mechanics-public.json').quests[78270].steps;
@@ -68,6 +75,19 @@ test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of X
 
 test('Burbik Gearspanner sells no Fishing Pole: off its vendor list (#3037)', () => {
 	assert.deepEqual(corrections.items[6256].removeVendors, [5163]);
+});
+
+test('Service NPCs only QuestieDB has, whom no recorded player met where they would stand, have no place and no role (#5418 sweep)', () => {
+	// Rune Broker (five capitals), Grizzby (Ratchet), Marcy Baker's QuestieDB twin (Forever's is 256390, kept), the
+	// capital guards sold as vendors. (The Nightmare Incursion quartermasters have their own correction, #4750.)
+	for (const id of [233428, 211653, 214101, 230565, 230566]) {
+		assert.deepEqual(corrections.npcs[id].set, { roles: [], spawns: {} }, `npc ${id}`);
+	}
+	assert.equal(corrections.npcs[256390], undefined, 'Forever\'s Marcy Baker is left alone');
+});
+
+test('The Shadowtooth Emissary, not in Forever, has no place and sells nothing (#5418)', () => {
+	assert.deepEqual(corrections.npcs[222408].set, { roles: [], spawns: {} });
 });
 
 test('Child of Nature starts only with Alfina Nightgaze, and each A Thief\'s Reward only with its own side\'s festival NPC (#4225 sweep)', () => {
@@ -908,6 +928,15 @@ test("Burkrum's stock at Splintertree Post has no ammunition or ammo bags (#3189
 	}
 });
 
+// #5894 (Insom): Lookup for Jagged Arrow (11285) in Darnassus led to Ellandrieth (4170), a general goods vendor who
+// does not sell it. Her recorded windows (27 people) and Mydrannul's (4241, 16 people) never list it; Landria (4173),
+// the bow merchant, does and stays on the list.
+test('Jagged Arrow is off the Darnassus general goods vendors, Landria still sells it (#5894)', () => {
+	const gone = corrections.items[11285].removeVendors;
+	for (const npc of [4170, 4241]) assert.ok(gone.includes(npc), `npc ${npc} still sells Jagged Arrow`);
+	assert.ok(!gone.includes(4173), 'Landria keeps it');
+});
+
 test("Champion's Hall quartermasters sell and repair gear, but offer no inn or auction services (#2984, #3168)", () => {
 	for (const npc of [12777, 12782]) assert.deepEqual(corrections.npcs[npc].set.roles, ['repair', 'vendor']);
 });
@@ -934,6 +963,12 @@ test('Zixil, who walks the Hillsbrad road, is no sell or repair stop (#5282)', (
 // Children's Week foods; 36 people's recorded windows with her had no merchant window.
 test('Orphan Matron Nightingale is no everyday vendor (#3032)', () => {
 	assert.deepEqual(corrections.npcs[14450].set.roles, []);
+});
+
+// #5141: While you're here offered "Sell before heading out" beside Nat Pagle, whom the merged data had as a vendor;
+// 60 people's 177 recorded windows with him had no merchant window.
+test('Nat Pagle sells nothing (#5141)', () => {
+	assert.deepEqual(corrections.npcs[12919].set.roles, []);
 });
 
 // #3241: Lookup's step for Powering the Pylons (96018) said "Elite: group advised" at the Mana Sieve's altar. The
@@ -1068,6 +1103,33 @@ test("MgM's report: the corrections leave Nalpak and Verna Furlbrow as the only 
 	assert.deepEqual([quests[1486].start, quests[151].start], [{ npc: [5767], object: [], item: [] }, { npc: [238], object: [], item: [] }]);
 });
 
+// Mateojr007 (#4593): QuestieDB's Forever store lists each library book's object (the Book in Lost Rigger Cove,
+// 441248, for Legends of the Tidesages) as a second giver, so a guide built from the data said to accept the quest at
+// the book. The book only gives the item (its StartQuestID is 0 in the client); the librarian (Owen Thadd, Garion
+// Wendell), or for the level 60 books Oran Snakewrithe or Jennea Cannon, offers the quest while it is in your bags.
+// The published data carries the corrections, so every quest those four NPCs give is checked there for any giver but
+// them: a new book listed the same way fails here too. The corrections keep it so when a publish merges the sources
+// again.
+test("Mateojr007's report: library books are given by the librarian or Oran Snakewrithe and Jennea Cannon, never by the book's object (#4593)", (t) => {
+	const rows = (table) => fs.readFileSync(path.join(PUBLIC_DIR, '..', 'data', `${table}.jsonl`), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+	const givers = new Set([211022, 211033, 5497, 7825]); // Owen Thadd, Garion Wendell, Jennea Cannon, Oran Snakewrithe
+	const starts = rows('quest_start');
+	const theirs = new Set(starts.filter((r) => r.kind === 'npc' && givers.has(r.id)).map((r) => r.quest));
+	assert.ok(theirs.has(81949), 'Legends of the Tidesages is one of their quests');
+	assert.deepEqual(starts.filter((r) => r.kind !== 'npc' && theirs.has(r.quest)).map((r) => `${r.quest}: ${r.kind} ${r.id}`), [], 'givers in the published data');
+	const books = [...theirs].filter((q) => corrections.quests[q] && corrections.quests[q].set.start);
+	assert.ok(books.includes(81949), 'Legends of the Tidesages is corrected');
+	for (const q of books) {
+		const npc = starts.filter((r) => r.quest === q && r.kind === 'npc').map((r) => r.id);
+		assert.deepEqual(corrections.quests[q].set.start, { npc, object: [], item: [] }, `${q} in the corrections`);
+	}
+	const file = path.join(__dirname, '..', 'data', 'forever', 'quests.json');
+	if (!fs.existsSync(file)) return t.skip('no data/forever');
+	const quests = JSON.parse(fs.readFileSync(file, 'utf8'));
+	if (books.every((q) => !quests[q] || quests[q].start.object.length)) return t.skip('data/forever predates the library book corrections: rebuild it');
+	for (const q of books) assert.deepEqual(quests[q].start.object, [], `${q} in the release data`);
+});
+
 // --- Reports fixed in earlier releases that had no test of their own (regression audit after 0.4.0).
 
 // Indexmatch, Bennistrov (#1410, #1411, #1572): the Image of Archmage Modera stands only at the Kirin Tor camp on the
@@ -1189,6 +1251,11 @@ test('Seeking the Kor Gem counts as done by An Underrated Talent; Zorbin sells a
 	assert.equal(corrections.npcs[14637].set.vendorAfter, 7003);
 	for (const q of [96075, 96076, 96087, 96088]) assert.equal(corrections.quests[q].set.rotation, 'pix-weekly', `quest ${q}`);
 	assert.equal(corrections.npcs[8888].set.ghostOnly, true);
+});
+
+// #4705: Gaeriyan (Meet at the Grave) is seen only by the dead, so the death arrow leads to him, not the corpse.
+test('Gaeriyan is a ghost (#4705)', () => {
+	assert.equal(corrections.npcs[9299].set.ghostOnly, true);
 });
 
 // Everlast (#3301): Melizza offers her escort in the Maraudine camp, not along its path.
@@ -1345,4 +1412,16 @@ test('Bloodpetal Sprouts says what the sprouts are for and that Muigin takes the
 	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'object', 164958, 11315, 3]);
 	assert.match(step.fact, /follow-up to Haze of Evil/);
 	assert.match(step.fact, /never shows in your log/);
+});
+
+// badwater37's report: the merged object data only carried 3 Oily Blackmouth School (180582) and Floating Debris
+// (180655) spawns on The Barrens coast (around 63.0,52.8), missing all 18 Ratchet & Merchant Coast spawns.
+test('Oily Blackmouth School (180582) and Floating Debris (180655) carry all 21 Ratchet and Barrens coast spawns (badwater37)', () => {
+	for (const id of [180582, 180655]) {
+		const sp = corrections.objects[id]?.addSpawns?.['1413'];
+		assert.ok(sp && sp.f === 'e', `object ${id} Barrens addSpawns`);
+		assert.equal(sp.pts.length, 21, `object ${id} has all 21 Ratchet and Merchant Coast spawns`);
+		assert.ok(sp.pts.some(([x, y]) => x >= 62.5 && x <= 65 && y >= 36 && y <= 40), `object ${id} covers Ratchet coast`);
+		assert.ok(sp.pts.some(([x, y]) => x >= 63 && x <= 65.5 && y >= 45 && y <= 51), `object ${id} covers Merchant Coast`);
+	}
 });

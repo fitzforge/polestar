@@ -339,8 +339,22 @@ local function rolePlaces(role)
 	return list
 end
 
+-- A neutral object (Forever's mailboxes are "AH": anyone may use them) on the
+-- other side's ground is no place to send the player: one in the other side's
+-- capital (the spawn's map), or, with the ground data loaded (Nav.danger), in
+-- one of its towns or guard posts (#5445: an Alliance paladin at Talrendis
+-- Point was sent to a mailbox in Orgrimmar).
+local CAPITAL_SIDE = { [1453] = "A", [1455] = "A", [1457] = "A", [1454] = "H", [1456] = "H", [1458] = "H" }
+local function enemyGround(s, c, wx, wy, info, code)
+	local own = CAPITAL_SIDE[s.map]
+	if own and own ~= code then return true end
+	local D = Nav.danger
+	return (D and D.NearEnemyGround and info and D.NearEnemyGround(c, wx, wy, info.faction)) and true or false
+end
+
 -- The spawns of the Codex objects carrying `flag` (the mailbox) on the
--- player's side: their side is A, H or AH, none when unknown or hostile.
+-- player's side: their side is A, H or AH, none when unknown or hostile; a
+-- both-sides one's spawns on the other side's ground left out (enemyGround).
 local function objectPlaces(flag)
 	local key = "object:" .. flag
 	local list = index[key]
@@ -353,9 +367,10 @@ local function objectPlaces(flag)
 		X.Each("object", function(id)
 			local o = X.Object(id)
 			if o and o[flag] and o.faction and o.faction ~= "" and friendly(o.faction, code) then
+				local both = o.faction == "AH"
 				for _, s in ipairs(o.spawns or {}) do
 					local c, wx, wy = C.MapToWorld(s.map, s.x, s.y, s.f)
-					if c then
+					if c and not (both and enemyGround(s, c, wx, wy, info, code)) then
 						list[#list + 1] = { id = id, name = L["Mailbox"], map = s.map, x = s.x, y = s.y, f = s.f, z = s.z, c = c, wx = wx, wy = wy }
 					end
 				end
@@ -691,7 +706,7 @@ end
 
 -- Not while Polestar is hidden: no entry of Polestar's in the game's menus.
 local function addMenu(_, root)
-	if ns.Hidden() or not ns.Get("nav.nearbyMenu") then return end
+	if ns.Hidden() or (ns.LiteMode and ns.LiteMode()) or not ns.Get("nav.nearbyMenu") then return end
 	local sub = root:CreateButton(L["Nearby services"])
 	for _, k in ipairs(KINDS) do
 		if k.key == "trainer" then

@@ -17,6 +17,9 @@ const ROOT = path.join(__dirname, '..');
 const T = 1600 / 3;
 const lua = ['luajit', 'lua5.1'].find((b) => spawnSync(b, ['-e', 'io.write(_VERSION)'], { encoding: 'utf8' }).status === 0);
 const noLua = lua ? false : 'no luajit or lua5.1';
+// The two CLI tests below spawn `tools/polestar.js nav eval`, which needs tools/commands/nav.js: not in every
+// checkout (a sparse one has no tools/commands), where the dispatcher only answers 'unknown command "nav"'.
+const noNavCli = fs.existsSync(path.join(ROOT, 'tools', 'commands', 'nav.js')) ? false : 'tools/commands/nav.js is not in this checkout (sparse?) - the nav eval CLI tests need it';
 
 // Map 0 with two clusters side by side (x 0..T, y 0..2T), every cell open
 // ground joined to its neighbours; only the maps (Nav/): the router comes
@@ -113,6 +116,20 @@ test('nav eval --reach: guide goals within 3 yd and 3 yd of height are one place
 	assert.deepEqual(ground.steps, { Alliance: 1, Horde: 3 });
 	assert.deepEqual(ground.factions, ['Alliance', 'Horde']);
 	assert.deepEqual(places.find((p) => p.z === 30).steps, { Alliance: 1, Horde: 1 });
+});
+
+test('nav eval --reach: an area goal carries the radius of its spawn place nearest its point as its spread; an explore goal 25 yd; an NPC none', () => {
+	const { collectPlaces } = require('../tools/lib/nav/eval/reach');
+	const geo = { toWorld: (map, x, y) => ({ c: 0, wx: x * 100, wy: y * 100 }), toMap: () => null, containing: () => [], zoneName: () => null };
+	const guides = [{ id: 'g', steps: [{ goals: [
+		{ t: 'kill', map: 1, x: 10, y: 10, spotsPacked: '10.1,10,,40,5;30,30,,90,2' },
+		{ t: 'explore', map: 1, x: 50, y: 50 },
+		{ t: 'turnin', map: 1, x: 70, y: 70, z: 1, npc: 1, npcName: 'N' },
+	] }] }];
+	const spread = (x) => collectPlaces({ guides, geo, spawnz: { npc: {}, object: {} } }).find((p) => p.x === x * 100).spread;
+	assert.equal(spread(10), 40);
+	assert.equal(spread(50), 25);
+	assert.equal(spread(70), 0);
 });
 
 test('eval harness: an error reported during a query makes that query not ok and never reaches the next one', { skip: noLua }, () => {
@@ -510,6 +527,16 @@ test('compare: a hub route with an end inside a hostile hub is held to its yards
 	assert.equal(evaluateExpectations(route(0, []))[0].pass, false, 'both ends outside: every hostile yard fails');
 });
 
+test('nav eval --reach --baseline: a place walked to before (reachable, a detour, ending short beside, an area goal near) and unreachable now is lost', () => {
+	const { compareReach } = require('../tools/lib/nav/eval/reach');
+	const run = (verdicts) => ({ places: verdicts.map((verdict, i) => ({ id: String(i), verdict })) });
+	const r = compareReach(run(['reachable', 'beside', 'near', 'unreachable', 'reachable']), run(['unreachable', 'unreachable', 'unreachable', 'reachable', 'detour']));
+	assert.deepEqual(r.lost, ['0', '1', '2']);
+	assert.deepEqual(r.gained, ['3']);
+	assert.deepEqual(r.longer, ['4']);
+	assert.equal(r.pass, false);
+});
+
 test('compare: A1 fails when a route that was ok becomes unreachable; the same maps pass; checks without data are n/a', () => {
 	const { compare } = require('../tools/lib/nav/eval/compare');
 	const route = (ok) => ({ id: 'raptor-horns', kind: 'reported', profile: null, expect: [{ type: 'ok' }], result: { ok, reason: ok ? null : 'unreachable', cost: ok ? 140 : null, ms: 10, pts: ok ? [[0, 0, 0], [140, 0, 0]] : [] }, metrics: ok ? { yards: 140, seconds: 20, blocked: 0.05, offRoad: null, hubYards: null, maxClimbDeg: 10, indoorYards: null } : null });
@@ -653,13 +680,13 @@ test('the route corpus: a hub route marked `outside` has both ends at least that
 	}
 });
 
-test('nav eval refuses a route style that is none of the three', () => {
+test('nav eval refuses a route style that is none of the three', { skip: noNavCli }, () => {
 	const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/polestar.js'), 'nav', 'eval', '--style', 'sideways'], { encoding: 'utf8' });
 	assert.equal(r.status, 2);
 	assert.match(r.stderr, /--style: fastest, balanced or roads/);
 });
 
-test('nav eval refuses a saved baseline report in another route style', () => {
+test('nav eval refuses a saved baseline report in another route style', { skip: noNavCli }, () => {
 	const dir = tmpdir('nav-eval-style-');
 	const file = path.join(dir, 'base.json');
 	fs.writeFileSync(file, JSON.stringify({ summary: { style: 'balanced' }, routes: [], sweep: [] }));

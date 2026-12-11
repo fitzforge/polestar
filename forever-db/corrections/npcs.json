@@ -5009,6 +5009,22 @@
 		],
 		"note": "Franclorn Forgewright (Blackrock Mountain), giver and ender of Dark Iron Legacy, is a ghost only a dead character can see (#558, #3009)."
 	},
+	"9299": {
+		"set": {
+			"ghostOnly": true
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4705 (seeze, Orc Hunter): Meet at the Grave (3912) is handed in to Gaeriyan while dead, in the hills north of the graveyard east of Gadgetzan (Tanaris 53.96,23.36); the guide's step tip for the same quest says only a ghost sees him"
+			},
+			{
+				"kind": "tdb",
+				"ref": "creature_template_addon auras 10848 9617 9036, the same as Franclorn Forgewright (8888)"
+			}
+		],
+		"note": "Gaeriyan (Tanaris, north of the graveyard east of Gadgetzan), who takes in Meet at the Grave (3912) after the Videre Elixir kills the character, is seen only by a dead character (#4705). Marked like Franclorn Forgewright so the death arrow leads to him instead of the corpse."
+	},
 	"14637": {
 		"set": {
 			"vendorAfter": 7003
@@ -5564,6 +5580,350 @@
 		],
 		"note": "Boulupulo is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
 	},
+	"207743": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Netali Proudwind (npc 207743), though its points are at Thunder Bluff 28.4,18.2, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 207743" }
+		],
+		"note": "Netali Proudwind (npc 207743) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"208920": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Penny Hawkins (npc 208920), though its points are at Tirisfal Glades 61.8,52, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 208920" }
+		],
+		"note": "Penny Hawkins (npc 208920) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"209889": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Barebones (npc 209889); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 209889" }
+		],
+		"note": "Barebones (npc 209889) is not in Forever: only QuestieDB has this repair. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"211653": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Grizzby (npc 211653), though its points are at The Barrens 61.8,39.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 211653" }
+		],
+		"note": "Grizzby (npc 211653) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"213077": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Elaine Compton (npc 213077); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 213077" }
+		],
+		"note": "Elaine Compton (npc 213077) is not in Forever: only QuestieDB has this vendor; Forever's Elaine Compton is npc 256391, whom players meet. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"214070": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Jornah (npc 214070), though its points are at Orgrimmar 51.4,63.8, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 214070" }
+		],
+		"note": "Jornah (npc 214070) is not in Forever: only QuestieDB has this vendor; Forever's Jornah is npc 256388, whom players meet. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"214096": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Dokimi (npc 214096), though its points are at Thunder Bluff 39.4,53.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 214096" }
+		],
+		"note": "Dokimi (npc 214096) is not in Forever: only QuestieDB has this vendor; Forever's Dokimi is npc 256386, whom players meet. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"214098": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Gishah (npc 214098), though its points are at Undercity 64.4,38.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 214098" }
+		],
+		"note": "Gishah (npc 214098) is not in Forever: only QuestieDB has this vendor; Forever's Gishah is npc 256384, whom players meet. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"214099": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Tamelyn Aldridge (npc 214099), though its points are at Ironforge 24.4,67.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 214099" }
+		],
+		"note": "Tamelyn Aldridge (npc 214099) is not in Forever: only QuestieDB has this vendor; Forever's Tamelyn Aldridge is npc 256389, whom players meet. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"214101": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Marcy Baker (npc 214101), though its points are at Darnassus 59.2,56.6, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 214101" }
+		],
+		"note": "Marcy Baker (npc 214101) is not in Forever: only QuestieDB has this vendor; Forever's Marcy Baker is npc 256390, whom players meet. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"216672": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Namdo Bizzfizzle (npc 216672); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 216672" }
+		],
+		"note": "Namdo Bizzfizzle (npc 216672) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"216902": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Wulmort Jinglepocket (npc 216902), though its points are at Ironforge 32.4,67.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 216902" }
+		],
+		"note": "Wulmort Jinglepocket (npc 216902) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"216924": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Kaymard Copperpinch (npc 216924), though its points are at Orgrimmar 53.2,66.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 216924" }
+		],
+		"note": "Kaymard Copperpinch (npc 216924) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"217689": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Ziri \"The Wrench\" Littlesprocket (npc 217689); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 217689" }
+		],
+		"note": "Ziri \"The Wrench\" Littlesprocket (npc 217689) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"218115": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Mai'zin (npc 218115), though its points are at Stranglethorn Vale 31.2,48.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 218115" }
+		],
+		"note": "Mai'zin (npc 218115) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"222261": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Maximillian \"The Greaser\" (npc 222261), though its points are at Thousand Needles 79.8,77.2, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 222261" }
+		],
+		"note": "Maximillian \"The Greaser\" (npc 222261) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"222413": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Zalgo the Explorer (npc 222413), though its points are at Stranglethorn Vale 15.2,15.6, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 222413" }
+		],
+		"note": "Zalgo the Explorer (npc 222413) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"224328": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Zalgo the Explorer (npc 224328); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 224328" }
+		],
+		"note": "Zalgo the Explorer (npc 224328) is not in Forever: only QuestieDB has this repair. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"228614": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Archmage Bones (npc 228614); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 228614" }
+		],
+		"note": "Archmage Bones (npc 228614) is not in Forever: only QuestieDB has this repair. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"228615": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Harrison Bones (npc 228615); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 228615" }
+		],
+		"note": "Harrison Bones (npc 228615) is not in Forever: only QuestieDB has this repair. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"228616": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Doctor Bones (npc 228616); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 228616" }
+		],
+		"note": "Doctor Bones (npc 228616) is not in Forever: only QuestieDB has this repair. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"230565": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Ironforge Guard (npc 230565), though its points are at Ironforge 42.4,53.8, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 230565" }
+		],
+		"note": "Ironforge Guard (npc 230565) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"230566": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Kor'kron Elite (npc 230566), though its points are at Orgrimmar 34.8,38.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 230566" }
+		],
+		"note": "Kor'kron Elite (npc 230566) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"233428": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Rune Broker (npc 233428), though its points are at Durotar 42.8,68; Tirisfal Glades 31.4,66.4; Orgrimmar 49.2,46.8; Thunder Bluff 22.6,12.8; Undercity 79.2,19.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 233428" }
+		],
+		"note": "Rune Broker (npc 233428) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"235251": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Bubbles (npc 235251), though its points are at Stranglethorn Vale 28.4,75.4, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 235251" }
+		],
+		"note": "Bubbles (npc 235251) is not in Forever: only QuestieDB has this repair. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"238376": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Brother Luctus (npc 238376); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 238376" }
+		],
+		"note": "Brother Luctus (npc 238376) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240248": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Bryon Steelblade (npc 240248); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240248" }
+		],
+		"note": "Bryon Steelblade (npc 240248) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240568": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Haunted Anvil (npc 240568), though its points are at Deadwind Pass 48.4,78, where players pass" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240568" }
+		],
+		"note": "Haunted Anvil (npc 240568) is not in Forever: only QuestieDB has this repair and vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240604": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Carrie Hearthfire (npc 240604); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240604" }
+		],
+		"note": "Carrie Hearthfire (npc 240604) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240607": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Devon Woods (npc 240607); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240607" }
+		],
+		"note": "Devon Woods (npc 240607) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240631": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Taylor Stitchings (npc 240631); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240631" }
+		],
+		"note": "Taylor Stitchings (npc 240631) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240632": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Tanya Hyde (npc 240632); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240632" }
+		],
+		"note": "Tanya Hyde (npc 240632) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240633": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Smith (npc 240633); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240633" }
+		],
+		"note": "Smith (npc 240633) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"240654": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Fizzlefuse (npc 240654); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 240654" }
+		],
+		"note": "Fizzlefuse (npc 240654) is not in Forever: only QuestieDB has this vendor; Forever's Fizzlefuse is npc 248200, whom players meet. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"241019": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Johnny (npc 241019); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 241019" }
+		],
+		"note": "Johnny (npc 241019) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"241659": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Markus Hearthfire (npc 241659); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 241659" }
+		],
+		"note": "Markus Hearthfire (npc 241659) is not in Forever: only QuestieDB has this innkeeper. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"241663": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Gerald (npc 241663); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 241663" }
+		],
+		"note": "Gerald (npc 241663) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"241664": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Malorie (npc 241664); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 241664" }
+		],
+		"note": "Malorie (npc 241664) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"242183": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Abatha Rainwater (npc 242183); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 242183" }
+		],
+		"note": "Abatha Rainwater (npc 242183) is not in Forever: only QuestieDB has this vendor. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"242954": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Anvil (npc 242954); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 242954" }
+		],
+		"note": "Anvil (npc 242954) is not in Forever: only QuestieDB has this repair. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"260567": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Tuppins Coppercheck (npc 260567); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 260567" }
+		],
+		"note": "Tuppins Coppercheck (npc 260567) is not in Forever: only QuestieDB has this banker. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"269230": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Kur'gok (npc 269230); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 269230" }
+		],
+		"note": "Kur'gok (npc 269230) is not in Forever: only QuestieDB has this innkeeper. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
+	"269234": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (32,752 sessions to 2026-12-01): nobody met Ettina Humblerange (npc 269234); the data has no place for it" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template row for 269234" }
+		],
+		"note": "Ettina Humblerange (npc 269234) is not in Forever: only QuestieDB has this innkeeper. No place and no service role, so nothing sends players to it (the #5418 sweep)."
+	},
 	"261662": {
 		"set": { "rank": 0 },
 		"source": [
@@ -5587,6 +5947,14 @@
 			{ "kind": "questie", "ref": "QuestieDB 1.1.5: rank 2 (1.1.2: none)" }
 		],
 		"note": "Sabella No-Eyes is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
+	},
+	"222408": {
+		"set": { "roles": [], "spawns": {} },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-06): nobody met the Shadowtooth Emissary (npc 222408), though its one point is at the Emerald Sanctuary in Felwood (51.4,82.0), a stop every Felwood guide makes" },
+			{ "kind": "tdb", "ref": "Forever's world DB: no creature_template, creature or npc_vendor row for 222408" }
+		],
+		"note": "The Shadowtooth Emissary is not in Forever: only QuestieDB places this vendor, at the Emerald Sanctuary in Felwood, and \"sell before heading out\" sent a Horde player to an empty spot there (#5418). No place and no vendor role, so nothing sends players to it."
 	},
 	"10856": {
 		"set": { "faction": "H" },
@@ -5614,6 +5982,13 @@
 			}
 		],
 		"note": "Empyrean Galestrider, one of the Galestriders on show at Genn Fairweather's stables in Valanaar, is there for every Skyborne, Horde and Alliance; the merged data had it as an Alliance NPC, so a guide for both sides could not send a Horde Skyborne to it."
+	},
+	"12919": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 177 windows of Nat Pagle (npc 12919) from 60 people, all quest windows, and no merchant window from anyone" }
+		],
+		"note": "Nat Pagle, Dustwallow Marsh's fisherman, gives quests and sells nothing; pfQuest and QuestieDB made him a vendor, so While you're here offered a stop to sell to him (#5141)."
 	},
 	"259013": {
 		"set": { "faction": "AH" },
