@@ -12,19 +12,12 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { filesUnder } = require('./helpers/files');
 
 const BASE = path.join(__dirname, '..', 'guides', 'locales');
 const LINE = /^\s*(--\s*)?\["((?:[^"\\]|\\.)*)"\]\s*=\s*"((?:[^"\\]|\\.)*)",?\s*$/;
 
-function luaFiles(dir) {
-	const out = [];
-	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-		const p = path.join(dir, e.name);
-		if (e.isDirectory()) out.push(...luaFiles(p));
-		else if (e.name.endsWith('.lua')) out.push(p);
-	}
-	return out;
-}
+const luaFiles = (dir) => filesUnder(dir, '.lua');
 
 test('a guide text left empty takes no English its language already translates one way', () => {
 	const missed = [];

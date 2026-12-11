@@ -9,21 +9,14 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { filesUnder } = require('./helpers/files');
 
 const root = path.join(__dirname, '..');
 const PITCH_MAX = 60;
 const LINE_MAX = 38;
 
 /** Every .guide file under `dir`, recursively. */
-function guideFiles(dir) {
-	const out = [];
-	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-		const f = path.join(dir, e.name);
-		if (e.isDirectory()) out.push(...guideFiles(f));
-		else if (e.name.endsWith('.guide')) out.push(f);
-	}
-	return out;
-}
+const guideFiles = (dir) => filesUnder(dir, '.guide');
 
 /** A guide's header (the lines before its first step): id, faction, next ids, pitch, pros, cons. */
 function header(file) {
