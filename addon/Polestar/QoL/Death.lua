@@ -20,7 +20,8 @@
 -- does not flicker.
 --
 --   Polestar.QoL.GetDeathAdvice() -> { choice = "corpse"|"healer"|"inside", corpseYards, healerYards,
---                                      corpseSeconds, healerSeconds, sickness, note, via } | nil
+--                                      corpseSeconds, healerSeconds, sickness, note, via,
+--                                      reached (within resurrect range of the corpse) } | nil
 --
 -- Died in a dungeon or raid and released outside it, the corpse is on no map
 -- the client answers for: the instance's entrance (the Codex) stands for it,
@@ -47,6 +48,13 @@
 -- Lookup off and the Codex not loaded (as for an entrance), no NPC is known to
 -- be one and the arrow stays on the corpse.
 --
+-- Within the game's resurrect range of the corpse (about 40 yards) the run is
+-- over where the ghost stands, though the walk to the corpse's own spot be
+-- long (around tree roots, #3013): the arrow rests as arrived, saying you can
+-- resurrect here, and the line is said once. Not for a corpse inside a
+-- dungeon (the run is to its entrance), nor while the arrow goes to an NPC
+-- only the dead see.
+--
 -- Client: UnitIsGhost, C_DeathInfo.GetCorpseMapPosition, GetUnitSpeed,
 -- C_UnitAuras.GetPlayerAuraBySpellID (AuraData.duration), IsInInstance,
 -- GetInstanceInfo (through Compat, and its name) (Forever API docs).
@@ -65,6 +73,8 @@ local RUN_SPEED = 7
 local HYSTERESIS = 5      -- seconds the other choice must win by to flip
 local INTERVAL = 1
 local LAYER = "qol.death"
+local RESURRECT_RANGE = 40 -- yards a ghost may retrieve its corpse from (about; #3013)
+local REACHED_LEAVE = RESURRECT_RANGE + 5 -- once there, the run is taken up again only this far out
 
 local SICKNESS_SPELL = 15007 -- Resurrection Sickness
 local SICKNESS = 600         -- Forever, from level 11 on
@@ -233,6 +243,8 @@ local heldNpc          -- that NPC: its note is not said again for its next goal
 local heldX, heldY     -- the Spirit Healer it holds (world yards): a nearer one the advice names moves it (#3610)
 local ticker
 local noted = false
+local reached = false      -- the ghost is within resurrect range of the corpse (#3013)
+local heldReached = false  -- the corpse the arrow holds is one the ghost is within reach of
 
 -- Pure decision, for tests and the tick: choice, corpseSeconds, healerSeconds, sickness.
 -- `seen` as for Death.Sickness.
@@ -311,9 +323,10 @@ local function point(a)
 	local gg, key = a.ghost, a.ghostKey
 	-- The same goal still held: the choice behind it may swap, the point stays.
 	if mine and key and key == heldGhost then current = a.choice; return end
-	if mine and a.choice == current and key == heldGhost and (a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
+	if mine and a.choice == current and key == heldGhost and a.reached == heldReached
+		and (a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
 	local C = ns.Compat
-	heldGhost, heldNpc = nil, nil
+	heldGhost, heldNpc, heldReached = nil, nil, false
 	if gg then
 		mine = Nav.Hold(gg.map, gg.x, gg.y, gg.text, gg.f, gg.z)
 		if mine then
@@ -324,7 +337,13 @@ local function point(a)
 		end
 	end
 	if a.choice == "corpse" then
-		mine = Nav.Hold(a.corpseMap, a.corpseX, a.corpseY, a.via and format(L["%s (your corpse is inside)"], a.via) or L["Your corpse"], nil, a.corpseZ)
+		-- Within reach (#3013): anywhere in the range is the end of the run, with no floor to be on.
+		if a.reached then
+			mine = Nav.Hold(a.corpseMap, a.corpseX, a.corpseY, L["You can resurrect here"], nil, nil, RESURRECT_RANGE)
+			heldReached = mine and true or false
+		else
+			mine = Nav.Hold(a.corpseMap, a.corpseX, a.corpseY, a.via and format(L["%s (your corpse is inside)"], a.via) or L["Your corpse"], nil, a.corpseZ)
+		end
 	else
 		-- Live percent on the healer's own map; Era frame if the client cannot convert.
 		local x, y = C.WorldToMap(a.healerC, a.healerWX, a.healerWY, a.healerMap)
@@ -422,11 +441,18 @@ function Death.Update()
 	advice.healerC, advice.healerWX, advice.healerWY = hc, hwx, hwy
 	advice.healerMap, advice.healerEX, advice.healerEY = hmap, hx, hy
 	advice.ghost, advice.ghostKey = ghostGoal(pc)
-	advice.note = advice.ghost
+	-- Within the game's resurrect range of the corpse (#3013): the run is over where the ghost stands, though
+	-- the walk to the corpse's own spot be long. Left only from REACHED_LEAVE out, so the arrow does not
+	-- flicker at the edge of the range.
+	reached = choice == "corpse" and via == nil and not advice.ghost and corpseYards ~= nil
+		and (reached and corpseYards <= REACHED_LEAVE or corpseYards <= RESURRECT_RANGE) or false
+	advice.reached = reached
+	advice.note = reached and L["You can resurrect here."]
+		or advice.ghost
 		and format(L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."], advice.ghost.npcName or advice.ghost.subject or L["NPC"])
 		or noteFor(advice)
 	local npc = advice.ghost and advice.ghost.npc or nil
-	local changed = npc ~= heldNpc or (not npc and choice ~= current)
+	local changed = npc ~= heldNpc or (not npc and (choice ~= current or reached ~= heldReached))
 	point(advice)
 	pins(advice)
 	if not noted or changed then
@@ -451,6 +477,7 @@ local function release()
 	-- before dying on the same step) shows again.
 	if mine and Nav and Nav.Unhold then Nav.Unhold() end
 	mine, current, noted, heldX, heldY, heldGhost, heldNpc = nil, nil, false, nil, nil, nil, nil
+	reached, heldReached = false, false
 	if ns.Pins and ns.Pins.ClearLayer then ns.Pins.ClearLayer(LAYER) end
 	pinned.choice, pinned.hx, pinned.cx = nil, nil, nil
 end

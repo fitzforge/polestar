@@ -177,6 +177,50 @@ fn the_way_back_to_a_corpse_ends_on_the_floor_the_character_died_on() {
 	assert_eq!(out[0]["unknown"], json!({ "target": "Your corpse", "z": false }), "{}", out[0]);
 }
 
+// #3013 (Ashenvale): 35 yards from the corpse, behind tree roots, the arrow still routed the 212-yard walk round to
+// the corpse's own spot. Within the game's resurrect range (about 40 yards) the run is over where the ghost stands.
+#[test]
+fn within_resurrect_range_of_the_corpse_the_arrow_rests_and_says_you_can_resurrect_here_3013() {
+	let out = run(r#"
+		Nav.walk.Floor = function() return 12 end
+		local function die(corpse)
+			stub.world.moveTo(1429, corpse[1], corpse[2])
+			corpseAt = corpse
+			dead = true; stub.fire("PLAYER_DEAD"); flush()
+			dead, ghost = false, true; stub.world.moveTo(1429, 60, 60); stub.fire("PLAYER_ALIVE"); flush()
+		end
+		-- The arrow's state; the held corpse's label, radius and height; the advice's reached flag and line.
+		local function arrow()
+			local t = Nav.GetTarget()
+			local _, _, _, z = Nav.GetTargetWorld()
+			local a = Polestar.QoL.GetDeathAdvice()
+			return { state = Nav.Sample(), label = t and t.label or false, r = t and t.r or false, z = z or false,
+				reached = a and a.reached or false, said = a and a.note == Polestar.L["You can resurrect here."] or false }
+		end
+		die({ 46, 46 })
+		local r = {}
+		r.far = arrow()                                  -- about 590 yards off: the walk to the corpse, on its floor
+		stub.world.moveTo(1429, 46.9, 46); flush()       -- 31 yards: within resurrect range
+		r.inRange = arrow()
+		stub.world.moveTo(1429, 47.2, 46); flush()       -- 42 yards: 5 yards past the range, still at rest
+		r.edge = arrow()
+		stub.world.moveTo(1429, 47.5, 46); flush()       -- 52 yards: the walk is taken up again
+		r.out = arrow()
+		ghost, corpseAt = false, nil; stub.fire("PLAYER_UNGHOST"); flush()
+		r.alive = { held = Nav.IsHeld(), advice = Polestar.QoL.GetDeathAdvice() and true or false }
+		emit(r)"#);
+	assert_eq!(out[0]["far"], json!({ "state": "travel", "label": "Your corpse", "r": 8, "z": 12, "reached": false, "said": false }), "far: the walk to the corpse, {}", out[0]["far"]);
+	assert_eq!(out[0]["inRange"], json!({ "state": "arrived", "label": "You can resurrect here", "r": 40, "z": false, "reached": true, "said": true }), "in range: at rest, {}", out[0]["inRange"]);
+	assert_eq!(
+		out[0]["edge"],
+		json!({ "state": "arrived", "label": "You can resurrect here", "r": 40, "z": false, "reached": true, "said": true }),
+		"5 yards past the range: still at rest, {}",
+		out[0]["edge"]
+	);
+	assert_eq!(out[0]["out"], json!({ "state": "travel", "label": "Your corpse", "r": 8, "z": 12, "reached": false, "said": false }), "out of reach: the walk again, {}", out[0]["out"]);
+	assert_eq!(out[0]["alive"], json!({ "held": false, "advice": false }), "alive: nothing held, {}", out[0]["alive"]);
+}
+
 // #4705 (Meet at the Grave, Silithus & Un'Goro): the Videre Elixir kills the character, and Gaeriyan, who takes the
 // quest in, is seen only by the dead, in the hills north of the graveyard; the arrow stayed on the corpse. A step whose
 // open accept or hand-in is at an NPC the Codex marks ghostOnly takes the arrow from the corpse until it is done;
