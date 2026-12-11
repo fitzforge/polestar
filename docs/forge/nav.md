@@ -657,8 +657,8 @@ forge nav prepare --dir data/local/nav4
   continent's CCH bundle (`<c>-0-<graph sha>.cch`) and, for the Alliance and Horde walk profiles, each edge's
   yards and zone cells (`<bundle>.<ground key>.yards` and `.cells`). Without these files, walks take the slow
   per-row path.
-- Every file is byte-identical to the Node builders' output (router.js prepare, cch.js prepare and
-  prepareYards). `forge build` runs it as its `prepare` stage, keyed by the grid and layers.
+- Every file is byte-identical to the Node builders' output (router.js prepare, and prepare and
+  prepareYards of the removed cch.js). `forge build` runs it as its `prepare` stage, keyed by the grid and layers.
 - Times on 6 threads, under 8 GB, for Eastern Kingdoms and Kalimdor:
   - walk graphs: about 18 minutes;
   - bundles: about 2 minutes each;
