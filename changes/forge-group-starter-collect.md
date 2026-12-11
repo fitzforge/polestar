@@ -1,5 +1,5 @@
 ---
 section: forge
 ---
-- A player who chooses a group quest keeps the arrow to collect the rare
-  item that starts it.
+- A group quest keeps the arrow to collect its rare starter item when the
+  step would otherwise have only optional goals.

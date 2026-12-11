@@ -3398,6 +3398,37 @@ fn group_step_keeps_its_rare_starter_collect_required() {
 }
 
 #[test]
+fn group_starter_guard_parses_conditions() {
+	for (group, expected) in [("  when Group\t10 # choice", "  collect 100 x1"), ("  when !Group 10", "  collect 100 x1 optional")] {
+		let c = Case {
+			files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when level>=2", group, "  collect 100 x1", "  accept 10 optional", ""])],
+			route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 10) }] }),
+			quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+			items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+			..Case::default()
+		};
+		let g = run(&c, None).read("a");
+		assert_eq!(pick(&g, r"^\s+collect"), [expected], "{g:#?}");
+	}
+}
+
+#[test]
+fn group_starter_guard_allows_optional_collect_with_another_required_goal() {
+	for goals in [["  collect 100 x1 # the book", "  collect 101 x1"], ["  collect 101 x1", "  collect 100 x1 # the book"]] {
+		let c = Case {
+			files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when group 10", goals[0], goals[1], "  accept 10", ""])],
+			route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 10) }] }),
+			quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+			items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+			..Case::default()
+		};
+		let g = run(&c, None).read("a");
+		assert_eq!(pick(&g, r"^\s+collect 100"), ["  collect 100 x1 optional # the book"], "{g:#?}");
+		assert_eq!(pick(&g, r"^\s+collect 101"), ["  collect 101 x1"], "{g:#?}");
+	}
+}
+
+#[test]
 fn quests_after_a_rare_drop_start_are_optional_too() {
 	// PR322: the Nibbled-On Book drops rarely; Book Inventory (after it) is as optional as the book.
 	let c = Case {
