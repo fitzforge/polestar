@@ -99,7 +99,7 @@ local queue
 
 -- -> offer | nil; false when the planner is busy and the look is queued again.
 function Liminal.Find()
-	if not ns.Get("nav.liminalScroll") or not isMage() or not (IsResting and IsResting()) then return nil end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("nav.liminalScroll") or not isMage() or not (IsResting and IsResting()) then return nil end
 	if InCombatLockdown and InCombatLockdown() then return nil end
 	local base = wayAhead()
 	if not base or base < Nav.HEARTH_MIN_TRIP then return nil end

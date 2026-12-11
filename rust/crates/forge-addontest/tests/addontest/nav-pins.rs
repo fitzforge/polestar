@@ -1320,3 +1320,69 @@ fn moving_minimap_pins_dots_areas_and_hulls_moves_each_one_s_single_anchor_with_
 	assert_eq!(out["hidden"], 0, "every drawn region is shown");
 	assert_eq!(out["quest"], json!([0, 29.75]), "85 yd north at 0.35 px a yard");
 }
+
+// When a minimap addon parks Blizzard's Minimap at alpha 0 while keeping Minimap:IsVisible() true, Polestar treats it
+// as hidden: pins and trail hide, no position reads or draws run while walking, and everything redraws at the player's
+// current position once alpha returns to 1. Stubs lacking GetEffectiveAlpha keep drawing as before.
+#[test]
+fn an_alpha_zero_minimap_hides_pins_reads_no_position_and_redraws_when_alpha_returns() {
+	let out = run(&(READS.to_string()
+		+ r#"
+		nav.viewRadius = 200                             -- 140 px minimap: 0.35 px a yard
+		local pins = { at(100, 0) }
+		Pins.SetLayer("quests", pins, { world = false, minimap = true })
+		Pins.SetTrail({ { live = true, { c = 0, wx = 50, wy = 0 }, { c = 0, wx = 150, wy = 0 } } }, { world = false })
+		local watched, lastPx = 0, nil
+		Pins.WatchMinimapView("probe", function(_, px) watched = watched + 1; lastPx = px end)
+		stub.advance(1)                                  -- settle
+		local r = {
+			before = { pins = frames("quests"), dots = #Pins.GetTrailFrames("minimap") },
+		}
+		Minimap:SetAlpha(0)
+		stub.advance(0.2)
+		r.alphaZero = {
+			visible = Minimap:IsVisible(),
+			alpha = Minimap:GetEffectiveAlpha(),
+			pins = frames("quests"),
+			dots = #Pins.GetTrailFrames("minimap"),
+		}
+		stub.fire("PLAYER_STARTED_MOVING")
+		reads, watched = 0, 0
+		local draws = Pins.stats.draws
+		for i = 1, 120 do nav.place(i, 0); stub.advance(1 / 60) end -- 2 s, 120 yd north while alpha is 0
+		r.whileHidden = { reads, Pins.stats.draws - draws, watched, frames("quests") }
+		-- Alpha returns to 1 with no further movement: pins, trail and watchers update at x = 120.
+		reads, draws, watched = 0, Pins.stats.draws, 0
+		Minimap:SetAlpha(1)
+		stub.advance(0.2)
+		r.resumed = {
+			pins = frames("quests"),
+			dots = #Pins.GetTrailFrames("minimap"),
+			draws = Pins.stats.draws - draws,
+			watched = watched,
+			lastPx = lastPx,
+		}
+		-- Guard check: a minimap stub without GetEffectiveAlpha still counts as visible and draws.
+		local origGetAlpha = stub.Methods.GetEffectiveAlpha
+		stub.Methods.GetEffectiveAlpha = nil
+		nav.place(140, 0)
+		stub.advance(0.2)
+		local noMethodPins = frames("quests")
+		local noMethodVisible = Pins.MinimapVisible and Pins.MinimapVisible() or false
+		stub.Methods.GetEffectiveAlpha = origGetAlpha
+		r.noMethodPins, r.noMethodVisible = noMethodPins, noMethodVisible
+		emit(r)"#));
+	assert_eq!(out["before"]["pins"], 1, "baseline minimap pin drawn");
+	assert!(num(&out["before"]["dots"]) > 0.0, "baseline minimap trail drawn");
+	assert_eq!(out["alphaZero"]["visible"], true, "Minimap:IsVisible() stays true");
+	assert_eq!(num(&out["alphaZero"]["alpha"]), 0.0, "Minimap:GetEffectiveAlpha() is 0");
+	assert_eq!(out["alphaZero"]["pins"], 0, "minimap pins hide at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(out["alphaZero"]["dots"], 0, "minimap trail hides at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(out["whileHidden"], json!([0, 0, 0, 0]), "no position read, draw, watcher call or pins while alpha is 0");
+	assert_eq!(out["resumed"]["pins"], 1, "minimap pins return at alpha 1: {}", out["resumed"]);
+	assert!(num(&out["resumed"]["dots"]) > 0.0, "minimap trail returns at alpha 1: {}", out["resumed"]);
+	assert!(num(&out["resumed"]["draws"]) >= 1.0, "minimap redrew at alpha 1: {}", out["resumed"]);
+	assert!(num(&out["resumed"]["watched"]) >= 1.0 && num(&out["resumed"]["lastPx"]) == 120.0, "watchers hear updated player position: {}", out["resumed"]);
+	assert_eq!(out["noMethodPins"], 1, "missing GetEffectiveAlpha still draws pins");
+	assert_eq!(out["noMethodVisible"], true, "missing GetEffectiveAlpha defaults to visible");
+}

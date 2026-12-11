@@ -54,6 +54,7 @@ end
 
 -- The rows to show (Party.Roster), or false when the panel should not show.
 local function wanted()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	local P = ns.Party
 	if not (ns.Get("party.panel") and P and P.IsLive and P.IsLive()) then return false end
 	if not ns.GuideShown() then return false end

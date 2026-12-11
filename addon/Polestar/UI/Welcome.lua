@@ -852,6 +852,9 @@ PAGES[#PAGES + 1] = {
 			c.Desc:SetPoint("TOPLEFT", c.Title, "BOTTOMLEFT", 0, -4)
 		end
 		y = y + 6 + MEDIA_H + 10 + textH + 12 + 18
+		p.Follow:SetText((ns.LiteMode and ns.LiteMode())
+			and L["The arrow follows the route step you're on."]
+			or L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."])
 		place(p.Follow, 0, y)
 		y = y + p.Follow:GetStringHeight() + 10
 		-- A later character's settings are the account's: only its own choices follow.
@@ -1426,6 +1429,44 @@ do
 	end
 end
 
+-- 1b. Mode -------------------------------------------------------------------
+
+PAGES[#PAGES + 1] = {
+	key = "mode",
+	shown = function() return full and UI.Mode ~= nil end,
+	build = function(P)
+		compactHero(P.Hero, L["Choose your mode"], L["Pick how much Polestar does for you. You can switch anytime in Settings."], true)
+		local p = P.Body
+		p.Picker = UI.Mode.Create(p, {
+			note = function(mode)
+				if mode == "lite" then
+					return L["Next: guide choices, route style and look. Quality of life, alerts and extras stay off until you switch back to Full Mode."]
+				end
+				return L["Next: questing, targeting, groups, route style and look."]
+			end,
+			onChange = function()
+				if F and F:IsShown() and not F.psRendering and WEL._render then
+					F.psRendering = true
+					local ok, err = pcall(WEL._render)
+					F.psRendering = nil
+					if not ok then error(err, 0) end
+				end
+			end,
+		})
+		F.ModePicker = p.Picker
+		p.Keep = keepLine(p)
+	end,
+	layout = function(P)
+		local heroH = layoutCompactHero(P.Hero)
+		local p = P.Body
+		place(p.Picker, 0, 0)
+		local y = p.Picker:Layout(CW) + 14
+		place(p.Keep, 0, y)
+		return heroH, y + p.Keep:GetStringHeight()
+	end,
+	title = function(P) return P.Hero.Title:GetText() end,
+}
+
 -- 2. Questing ----------------------------------------------------------------
 
 -- Gear advice's stat weights for the character's class (gear.spec.<CLASS>,
@@ -1457,8 +1498,8 @@ end
 
 PAGES[#PAGES + 1] = {
 	key = "questing",
-	-- A later character: its stat weights alone.
-	shown = function() return full or gearClass() ~= nil end,
+	-- A later character: its stat weights alone (skipped in Lite Mode).
+	shown = function() return full or (not (ns.LiteMode and ns.LiteMode()) and gearClass() ~= nil) end,
 	build = function(P)
 		compactHero(P.Hero, L["Questing"], L["How Polestar helps with your quests."], true)
 		local p = P.Body
@@ -1483,10 +1524,17 @@ PAGES[#PAGES + 1] = {
 		p.Keep = keepLine(p)
 	end,
 	layout = function(P)
+		local lite = ns.LiteMode and ns.LiteMode()
+		P.Hero.Title:SetText(lite and L["Guides"] or L["Questing"])
+		P.Hero.Sub:SetText(lite and L["How Polestar picks and trims your routes."] or L["How Polestar helps with your quests."])
 		local heroH = layoutCompactHero(P.Hero)
 		local p = P.Body
-		local y = layRows({ F.AutoQuest, F.SkipGrey, F.AutoGuide }, 0, function() return full end)
-		local gear = gearClass() ~= nil
+		local y = layRows({ F.AutoQuest, F.SkipGrey, F.AutoGuide }, 0, function(row)
+			if not full then return false end
+			if lite and row == F.AutoQuest then return false end
+			return true
+		end)
+		local gear = not lite and gearClass() ~= nil
 		y = layGroup(F.Gear, (gear and y > 0) and y + 16 or y, gear) + 14
 		place(p.Keep, 0, y)
 		return heroH, y + p.Keep:GetStringHeight()
@@ -1635,7 +1683,7 @@ do
 
 	PAGES[#PAGES + 1] = {
 		key = "targeting",
-		shown = function() return full and targetShown() end,
+		shown = function() return full and not (ns.LiteMode and ns.LiteMode()) and targetShown() end,
 		build = function(P)
 			compactHero(P.Hero, L["Targeting"], L["Target the mobs and NPCs of your step with one click."])
 			local p = P.Body
@@ -1856,7 +1904,7 @@ end
 
 PAGES[#PAGES + 1] = {
 	key = "groups",
-	shown = function() return full and (dungeonsShown() or groupQuestsShown() or groupFinderShown()) end,
+	shown = function() return full and not (ns.LiteMode and ns.LiteMode()) and (dungeonsShown() or groupQuestsShown() or groupFinderShown()) end,
 	build = function(P)
 		compactHero(P.Hero, groupsHero())
 		local p = P.Body
@@ -2932,7 +2980,10 @@ PAGES[#PAGES + 1] = {
 		else
 			nextLine = (L["%s opens the guide window on the right. The arrow points at your first stop."]):format(cmd(g and L["Start guide"] or L["Choose a guide"]))
 		end
-		p.Next.Text:SetText(L["Everything you chose works already, with no reload."] .. " " .. nextLine)
+		local modeLine = (ns.LiteMode and ns.LiteMode())
+			and (" " .. (L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."]):format(cmd("/polestar full")))
+			or ""
+		p.Next.Text:SetText(L["Everything you chose works already, with no reload."] .. " " .. nextLine .. modeLine)
 		place(p.Next, 0, y)
 		p.Next:SetHeight(10 + p.Next.Head:GetStringHeight() + 3 + p.Next.Text:GetStringHeight() + 12)
 		y = y + p.Next:GetHeight() + 14
@@ -2970,9 +3021,6 @@ end
 -- The window
 ---------------------------------------------------------------------------
 
-local render -- forward
-
--- The hero settles 8px up as it fades in (on open).
 local function settle(P)
 	Anim.Anchor(P.Hero, "TOPLEFT", P, "TOPLEFT", 0, 0)
 	Anim.To(P.Hero, "alpha", 0, 1, Anim.BASE, "out")
@@ -2989,7 +3037,7 @@ local function go(delta)
 	if list[to].key == current then return end
 	local from = current
 	current = list[to].key
-	render(from)
+	WEL._render(from)
 end
 
 local DOT, DOT_ON, DOT_GAP = 4, 16, 6
@@ -3236,7 +3284,7 @@ end
 -- in it), and a page with no preview keeps its last line ("Skip install
 -- keeps these as they are.") on the footer's edge, so no blank band opens
 -- under the hero. The look page's looks load as it first shows.
-function render(from)
+function WEL._render(from)
 	local list = pageList()
 	local at
 	for i, pg in ipairs(list) do if pg.key == current then at = i end end
@@ -3371,7 +3419,7 @@ local function open(why, deferred)
 	end
 	if not F then build() end
 	unasked = deferred and true or false
-	render()
+	WEL._render()
 	F:Show()
 	F:Raise()
 end
@@ -3506,6 +3554,15 @@ ns.On("SHOW_WELCOME", function(page) WEL.Show(page) end)
 -- cards and the looks follow their settings however they change.
 ns.On("SETTING_CHANGED", function(path)
 	if not F then return end
+	if (path == "ui.mode" or path == "ui" or path == "") and F.ModePicker then
+		F.ModePicker:Refresh()
+		if F:IsShown() and not F.psRendering then
+			F.psRendering = true
+			local ok, err = pcall(WEL._render)
+			F.psRendering = nil
+			if not ok then error(err, 0) end
+		end
+	end
 	if path == "behavior.autoTurnin" and F.AutoQuest then F.AutoQuest:Refresh() end
 	if (path == "nav.routeStyle" or path == "nav" or path == "") and F.Styles then
 		for _, c in ipairs(F.Styles) do paintStyle(c) end
@@ -3529,7 +3586,7 @@ Theme.OnChanged(function()
 	if not F then return end
 	if F:IsShown() and not F.psRendering then
 		F.psRendering = true
-		local ok, err = pcall(render)
+		local ok, err = pcall(WEL._render)
 		F.psRendering = nil
 		if not ok then error(err, 0) end
 	elseif F.psAt then

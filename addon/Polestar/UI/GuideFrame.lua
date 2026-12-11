@@ -307,6 +307,7 @@ GF.Part(function(GF)
 	end
 	local function compact() return ns.Get("ui.compact") and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
+
 	-- A string that follows the window's style (outlined when transparent).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
@@ -2185,11 +2186,7 @@ GF.Part(function(GF)
 		person.psWhereTip = hint
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
-		-- Remember the step kind so skin switches can recolour person.Name;
-		-- kits with goldHeader draw the focus title in gold like the Quest Tracker.
-		person.psKind = kind
-		local kit = Theme.Kit and Theme.Kit()
-		W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (kind == "here" and "text" or (kind == "object" and "object" or "npc")))
+		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
@@ -2563,7 +2560,7 @@ GF.Part(function(GF)
 			end
 			-- Or no guide at all: the quests the player picks up themselves (Free mode,
 			-- Lookup/Free.lua; its link made the first time it shows).
-			if ns.Free then
+			if ns.Free and not (ns.LiteMode and ns.LiteMode()) then
 				if not rawget(empty, "FreeLink") then
 					empty.FreeLink = W.Link(empty, "", empty.act, { role = "note" })
 					empty.FreeLink.psTip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."]
@@ -2942,8 +2939,8 @@ GF.Part(function(GF)
 		local n, count = 0, E.GetStepCount and E.GetStepCount() or 0
 		local i = index + 1
 		while n < want and i <= count do
-			local v = E.GetStepView(i, true)
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(i, E) then
+			local v = not UI.StepHidden(i, E) and E.GetStepView(i, true) or nil
+			if v and v.status ~= "na" and not v.along then
 				n = n + 1
 				local r = upRow(n)
 				r.psIndex = i
@@ -2989,11 +2986,11 @@ GF.Part(function(GF)
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0
 		for s = index + 1, count do
-			local v = E.GetStepView(s, true)
+			local v = not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) and E.GetStepView(s, true) or nil
 			-- An along step never holds the route: "Then:" names the next step that does. Nor does one the character
 			-- already meets ("Reach level 20" at 27, a rank trained, the items in the bags): the route passes over it
 			-- when it gets there (Engine.StepPasses), so it is never the step named.
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) then
+			if v and v.status ~= "na" and not v.along then
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
 				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. Its
 				-- action alone, as its row says it: no "until 25", no count ("Next step: Craft Rough Sharpening
@@ -3805,7 +3802,9 @@ GF.Part(function(GF)
 		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
 		if trainStep then
 			if rows[1].psGoal.t ~= "train" then GF.PaintGoalRow(rows[1], trainGoal, true) end
-			n, m = 1, 0
+			rows[1].psFold, rows[1].psK = nil, nil
+			rows[1]:SetAlpha(1)
+			n, m, area.n, area.items[1], rows[1].psAt = 1, 0, 1, rows[1], 1
 		end
 		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
 		local foldedTrain = false
@@ -4376,19 +4375,8 @@ GF.Part(function(GF)
 		person.Hover:SetTexture(Theme.Media("white"))
 		person.Hover:SetAllPoints(person)
 		W.Painter(person.Hover, function(t)
-			local kit = Theme.Kit and Theme.Kit()
-			t:ClearAllPoints()
-			if kit and kit.headerSub then
-				-- Keep Forever's focus hover wash inside the indented Tier 2
-				-- subheader and strictly above its bottom bronze bar (+8).
-				t:SetPoint("TOPLEFT", person, "TOPLEFT", 6, -2)
-				t:SetPoint("BOTTOMRIGHT", person, "BOTTOMRIGHT", -4, 8)
-				t:SetVertexColor(1, 1, 1, 0.08)
-			else
-				t:SetAllPoints(person)
-				local r, g, b, a = Theme.Wash("hover")
-				t:SetVertexColor(r, g, b, a * 0.7)
-			end
+			local r, g, b, a = Theme.Wash("hover")
+			t:SetVertexColor(r, g, b, a * 0.7)
 		end)
 		person.Hover:Hide()
 		-- The arrow on this person: the accent selection bar (GF.PaintMark).

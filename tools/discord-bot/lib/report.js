@@ -66,6 +66,10 @@ function parseVersions(line, out) {
 		out.client = client[1];
 		out.build = client[2];
 	}
+	for (const p of parts.slice(2, -1)) {
+		if (/^lite mode$/i.test(p)) out.mode = 'lite';
+		else if (/^full mode$/i.test(p)) out.mode = 'full';
+	}
 	out.locale = parts[parts.length - 1];
 }
 

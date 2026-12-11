@@ -1675,10 +1675,37 @@ end
 -- reward, buttons upgraded, junk sold): silent with Settings > Guide >
 -- Window > Show and hide > Chat messages off (#2527). Errors and command replies use
 -- ns.Print.
+-- Mode: "full" (everything Polestar ships) or "lite" (routes, guide window and
+-- pathing only; QoL, alerts, gear advice, Lookup, Group Finder and other
+-- extras stay off). Stored in PolestarDB.settings.ui.mode so switching back to
+-- Full Mode keeps every previous setting intact. MODE_CHANGED(lite) fires
+-- whenever the effective mode flips (a toggle, a profile switch or a reset).
 ns.RegisterDefaults("ui", {
+	mode = "full",
 	chatMessages = true,
 	sounds = true, -- "Polestar sounds": every sound ns.PlaySound plays (the Arcade's games apart)
 })
+local lastLite = false
+function ns.LiteMode()
+	return ns.Get("ui.mode") == "lite"
+end
+function ns.Mode()
+	return ns.LiteMode() and "lite" or "full"
+end
+function ns.SetLiteMode(on)
+	ns.Set("ui.mode", on and "lite" or "full")
+end
+ns.OnInit(function()
+	lastLite = ns.LiteMode()
+end)
+ns.On("SETTING_CHANGED", function(path)
+	if not (path == "" or path == "ui" or path == "ui.mode") then return end
+	local now = ns.LiteMode()
+	if now == lastLite then return end
+	lastLite = now
+	ns.Fire("MODE_CHANGED", now)
+	if path ~= "" then ns.Fire("SETTING_CHANGED", "", nil) end
+end)
 function ns.Notice(...)
 	if ns.Get("ui.chatMessages") == false then return end
 	ns.Print(...)
