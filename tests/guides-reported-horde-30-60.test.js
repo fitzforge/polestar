@@ -3565,6 +3565,9 @@ describe('horde-40-60 route rework', () => {
 		const mining = at(stv, 'Venture Co. Mining (600)', (g) => g.t === 'collect' && g.quest === 600);
 		assert.ok(mining > stalkers, 'Venture Co. Mining comes after Jungle Stalkers');
 		assert.ok(Math.abs(stv[mining].goal.x - 41.7) < 0.5 && Math.abs(stv[mining].goal.y - 43.9) < 0.5, 'pinned to Crystalvein Mine camp');
+		const skulls = at(stv, 'turnin 585 at Grom\'gol', is('turnin', 585));
+		const riding = at(stv, 'accept 97194 (Orc riding)', is('accept', 97194));
+		assert.ok(riding > skulls, 'Riding at 40 comes after Booty Bay and Zul\'Mamwe (level 40+)');
 	});
 
 	test('40-50/02: Stonard -> Grom\'gol -> zeppelin Undercity; Marsh Oracles on Misty Reed Strand; Steamwheedle turn-ins before Waterspring Field', { skip }, () => {
@@ -3652,6 +3655,9 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(dalson < pamela && pamela < temporal, 'Dalson\'s Tears and Darrowshire precede Andorhal');
 		assert.ok(Math.abs(epl[annals].s - epl[temporal].s) <= 2, 'Annals and Temporal Parasites done in one Andorhal visit');
 		assert.ok(Math.abs(epl[annals].goal.x - 43.4) < 0.5 && Math.abs(epl[annals].goal.y - 70.0) < 0.5, 'Annals pinned to south-west town hall entrance');
+		const key = at(epl, 'collect 13140 (Blood Red Key)', (g) => g.t === 'collect' && g.item === 13140);
+		const redKeyAccept = at(epl, 'accept 5202', is('accept', 5202));
+		assert.ok(key < redKeyAccept && !epl[redKeyAccept].goal.optional, 'collects Blood Red Key on Shadow Hold clear and activates 5202-5385');
 
 		const f7 = goals('forever/horde/50-60/07-felwood.guide');
 		assert.ok(!f7.some(({ goal }) => goal.t === 'level'), 'no closing grind in 07-felwood');
