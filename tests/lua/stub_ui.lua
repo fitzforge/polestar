@@ -9,7 +9,7 @@
 --   uistub.openTabs(list, a)  open { { id, step }, ... } as tabs, tab `a` active
 --   uistub.setStep(i), uistub.complete()
 --   uistub.goal(s, g)         the mutable goal table behind step s, goal g (active tab)
---   uistub.update()           fire STEP_UPDATED for the current step
+--   uistub.update()           fire STEP_UPDATED for the current step and run the next frame (the window updates then, #5789)
 --   uistub.guides             the sample guides, by id
 --   uistub.instance           the instance type the player is in ("party", "raid", ...); nil outside
 --   uistub.install({ noNav = true, noTabs = true })  leave Nav / the tabs API out
@@ -927,7 +927,7 @@ function uistub.complete()
 end
 
 function uistub.goal(s, g) return guide.steps[s].goals[g] end
-function uistub.update() Polestar.Fire("STEP_UPDATED", current) end
+function uistub.update() Polestar.Fire("STEP_UPDATED", current); stub.advance(0.02) end
 
 -- Frames the UI created so far.
 function uistub.frameCount() return #stub.frames end

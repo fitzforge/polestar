@@ -256,22 +256,10 @@ emit(out)"#
 		let o = &out["looks"][look];
 		let plain = o["plain"].as_object().unwrap();
 		let fill = if plain.contains_key("statusFill") { "statusFill" } else { "fill" };
-		// Forever floats unboxed goal rows (no kit rowLit card); Blizzard and Classic draw one.
-		if look == "forever" {
-			assert_eq!(plain.get("lit"), Some(&Value::Bool(false)), "{look}: unboxed goal rows draw no lit card: {o}");
-		} else {
-			assert!(plain.get("lit").is_some_and(Value::is_array), "{look}: the lit drawn: {o}");
-		}
-		for part in [fill, "ground"] {
+		for part in ["lit", fill, "ground"] {
 			assert!(plain.get(part).is_some_and(Value::is_array), "{look}: the {part} drawn: {o}");
 		}
 		for (part, p0) in plain {
-			if p0.is_boolean() {
-				for when in ["dim", "again"] {
-					assert_eq!(&o[when][part], p0, "{look} ({when}): {part} stays {p0}: {o}");
-				}
-				continue;
-			}
 			assert!(near(&p0[4], 0.0), "{look}: the {part} drawn in the look's own colours: {p0}");
 			for when in ["dim", "again"] {
 				let p = &o[when][part];
