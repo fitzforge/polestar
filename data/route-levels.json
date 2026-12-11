@@ -176,52 +176,52 @@
 				57.98
 			],
 			"forever/horde/02-the-barrens": [
-				15.13,
-				23.14
+				15.05,
+				23.32
 			],
 			"forever/horde/03-silverpine-forest": [
-				12.59,
+				12.46,
 				17.04
 			],
 			"forever/horde/04-the-barrens": [
-				24.48,
-				27.52
+				24.41,
+				27.82
 			],
 			"forever/horde/05-stonetalon-mountains": [
-				22.3,
-				23.89
+				22.34,
+				24.08
 			],
 			"forever/horde/06-hillsbrad-foothills": [
-				23.14,
-				25.11
+				23.19,
+				25.18
 			],
 			"forever/horde/07-ashenvale": [
-				27.08,
-				29.98
+				27.24,
+				30.41
 			],
 			"forever/horde/30-40/01-hillsbrad-foothills": [
-				29.63,
-				30.9
+				29.97,
+				31.21
 			],
 			"forever/horde/30-40/02-thousand-needles": [
-				30.58,
-				32.96
+				30.79,
+				33.07
 			],
 			"forever/horde/30-40/03-stranglethorn-vale": [
-				32.96,
-				35.82
+				33.07,
+				35.8
 			],
 			"forever/horde/30-40/04-dustwallow-marsh": [
-				35.82,
-				37.37
+				35.8,
+				37.34
 			],
 			"forever/horde/30-40/05-arathi-highlands": [
-				37.37,
-				38.8
+				37.34,
+				38.89
 			],
 			"forever/horde/30-40/06-badlands": [
-				38.8,
-				39.53
+				38.89,
+				39.58
 			],
 			"forever/horde/40-50/01-stranglethorn-vale": [
 				39.27,
@@ -281,7 +281,7 @@
 			],
 			"forever/horde/orc/01-durotar": [
 				1,
-				12.635
+				12.485
 			],
 			"forever/horde/skyborne/01-zephras-isle": [
 				1,
@@ -289,15 +289,15 @@
 			],
 			"forever/horde/tauren/01-mulgore": [
 				1,
-				13.15
+				13.18
 			],
 			"forever/horde/troll/01-durotar": [
 				1,
-				12.59
+				12.46
 			],
 			"forever/horde/undead/01-tirisfal-glades": [
 				1,
-				13.35
+				13.415
 			]
 		}
 	},

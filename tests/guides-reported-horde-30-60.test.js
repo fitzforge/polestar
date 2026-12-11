@@ -3648,4 +3648,29 @@ describe('horde-1-40 route rework', () => {
 		const stv = goals('forever/horde/30-40/03-stranglethorn-vale.guide');
 		assert.ok(stv.some(({ goal }) => is('turnin', 79235)(goal)) && stv.some(({ goal }) => is('turnin', 79236)(goal)), '79235->79236 in 30-40/03 Booty Bay');
 	});
+
+	test('Round 6: Barrens named patrols (883-885), Desolace Corrupter chain (1480-1484), and Arathi Skonk follow-ups (79677-79678)', { skip }, () => {
+		const b04 = goals('forever/horde/04-the-barrens.guide');
+		for (const q of [883, 884, 885]) {
+			assert.ok(b04.some(({ goal }) => is('accept', q)(goal) && !goal.optional) && b04.some(({ goal }) => is('turnin', q)(goal) && !goal.optional), `${q} accepted and turned in to Jorn Skyseer in 04-the-barrens`);
+		}
+		const tn = goals('forever/horde/30-40/02-thousand-needles.guide');
+		const ti1480 = at(tn, 'turnin 1480', is('turnin', 1480));
+		const ac1481 = at(tn, 'accept 1481', is('accept', 1481));
+		const scalp = at(tn, 'collect 6441 quest 1481', (g) => g.t === 'collect' && g.quest === 1481);
+		const ti1481 = at(tn, 'turnin 1481', is('turnin', 1481));
+		const ac1482 = at(tn, 'accept 1482', is('accept', 1482));
+		assert.ok(ti1480 < ac1481 && ac1481 < scalp && scalp < ti1481 && ti1481 < ac1482, '1480 -> 1481 -> Sargeron scalp -> 1482 in 30-40/02');
+		const dm = goals('forever/horde/30-40/04-dustwallow-marsh.guide');
+		const oracle = at(dm, 'collect 6442 quest 1482', (g) => g.t === 'collect' && g.quest === 1482);
+		const ti1482 = at(dm, 'turnin 1482', is('turnin', 1482));
+		const ti1484 = at(dm, 'turnin 1484', is('turnin', 1484));
+		assert.ok(oracle < ti1482 && ti1482 < ti1484, '1482 Oracle Crystal -> 1484 at Ghost Walker Post in 30-40/04');
+		const arathi = goals('forever/horde/30-40/05-arathi-highlands.guide');
+		const ac79677 = at(arathi, 'accept 79677', is('accept', 79677));
+		const haunch = at(arathi, 'collect 213526 quest 79677', (g) => g.t === 'collect' && g.item === 213526);
+		const spice = at(arathi, 'collect 213527 quest 79677', (g) => g.t === 'collect' && g.item === 213527);
+		const ti79678 = at(arathi, 'turnin 79678', is('turnin', 79678));
+		assert.ok(ac79677 < haunch && haunch < spice && spice < ti79678, '79677 -> Wild Gryphon -> Drowned Reef -> 79678 at Skonk in 30-40/05');
+	});
 });
