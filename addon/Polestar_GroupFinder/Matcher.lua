@@ -34,13 +34,20 @@ local function stepQuests()
 end
 
 -- Copies what a message says about its sender into entry `e`.
+-- A later channel search carries no coords: keep a previously known position
+-- in the same zone, and clear it on a zone change.
 local function fill(e, m, source)
 	e.level, e.class, e.size = m.level, m.class, m.size or 0
-	e.map, e.x, e.y = m.map, m.x, m.y
+	if m.map ~= e.map then
+		e.map, e.x, e.y, e.posAt = m.map, m.x, m.y, nil
+	elseif m.x ~= nil and m.y ~= nil then
+		e.x, e.y = m.x, m.y
+	end
 	e.source = source
 	e.sid = m.sid
 	e.flags = m.flags or ""
 	e.autoGroup = e.flags:find("g", 1, true) ~= nil
+	e.onTaxi = e.flags:find("t", 1, true) ~= nil
 	e.faction = e.flags:match("[AH]")
 	e.langs = m.langs
 	e.langTag = ns.Lang.Summary(m.langs)
@@ -63,6 +70,13 @@ local function placeScore(e, here, now)
 	return score - (now - e.at) / 10
 end
 
+-- Whether `e` (a peer entry or decoded message) is in our current zone.
+function Matcher.SameZone(e)
+	if not (e and e.map) then return false end
+	local map = ns.Quests.Position()
+	return map ~= nil and map == e.map
+end
+
 function Matcher.Add(sender, m, common, source)
 	if not peers[sender] then makeRoom() end
 	local e = fill(peers[sender] or { name = sender }, m, source)
@@ -79,12 +93,47 @@ function Matcher.Add(sender, m, common, source)
 		ns.Debug(ns.L["%s is on %s (%s)."], ns.ShortName(sender), ns.Quests.Title(common[1]),
 			source == "asking" and ns.L["is looking too"] or "")
 	end
+	local visible = not ns.Get("sameZoneOnly") or Matcher.SameZone(e)
 	ns.Fire("PEERS")
-	if isNew then ns.Fire("PEER_NEW", e) end
+	if isNew and visible then ns.Fire("PEER_NEW", e) end
 	if ns.Group then ns.Group.Consider(e) end
 end
 
 function Matcher.Get(sender) return peers[sender] end
+
+-- Updates a listed player's position and flags from the private auto-group
+-- handshake (P). Records `posAt` only when map and coordinates are known.
+function Matcher.SetPosition(sender, m)
+	local e = peers[sender]
+	if not e then return nil end
+	e.map = m.map
+	if m.map and m.x ~= nil and m.y ~= nil then
+		e.x, e.y = m.x, m.y
+		e.posAt = ns.Now()
+	else
+		e.x, e.y, e.posAt = nil, nil, nil
+	end
+	if m.flags then
+		e.flags = m.flags
+		e.autoGroup = e.flags:find("g", 1, true) ~= nil
+		e.onTaxi = e.flags:find("t", 1, true) ~= nil
+		e.faction = e.flags:match("[AH]") or e.faction
+	end
+	e.at = ns.Now()
+	ns.Fire("PEERS")
+	return e
+end
+
+-- Finds a peer by exact sender name or realm-stripped NameKey.
+function Matcher.Find(name)
+	if type(name) ~= "string" then return nil end
+	if peers[name] then return peers[name] end
+	local want = ns.NameKey(name)
+	for k, e in pairs(peers) do
+		if ns.NameKey(k) == want then return e end
+	end
+	return nil
+end
 
 function Matcher.Remove(sender)
 	if peers[sender] then
@@ -120,11 +169,13 @@ local function inMyGroup(name)
 end
 Matcher.InGroup = function(name) local ok, r = pcall(inMyGroup, name) return ok and r end
 
--- What counts as "my" quests: those of the active search, else any with an
--- open objective in the log.
+-- What counts as "my" quests: those of the active search (the live step or an
+-- explicit single quest), else the open quests of the live step. Idle quests
+-- elsewhere in the quest log never match.
 function Matcher.Mine(id)
+	if not ns.Quests.Pending(id) then return false end
 	if ns.Session and ns.Session.Active() then return ns.Session.Has(id) end
-	return ns.Quests.Pending(id)
+	return ns.Quests.OnStep(id)
 end
 
 -- The list to show: entries with `yards` (or nil), `sameZone` and `score`.
@@ -132,6 +183,7 @@ function Matcher.List()
 	local now = ns.Now()
 	local here = { ns.Quests.Position() }
 	local step = stepQuests()
+	local sameZoneOnly = ns.Get("sameZoneOnly")
 	local list = {}
 	for name, e in pairs(peers) do
 		local ok, grouped = pcall(inMyGroup, name)
@@ -143,11 +195,14 @@ function Matcher.List()
 			for _, id in ipairs(e.quests) do if Matcher.Mine(id) then still[#still + 1] = id end end
 			if #still > 0 then
 				e.quests = still
-				-- More quests in common first, Polestar's live step above all.
-				local score = #still * 100
-				for _, id in ipairs(still) do if step[id] then score = score + 150 end end
-				e.score = score + placeScore(e, here, now)
-				list[#list + 1] = e
+				local pScore = placeScore(e, here, now)
+				if not sameZoneOnly or e.sameZone then
+					-- More quests in common first, Polestar's live step above all.
+					local score = #still * 100
+					for _, id in ipairs(still) do if step[id] then score = score + 150 end end
+					e.score = score + pScore
+					list[#list + 1] = e
+				end
 			else
 				peers[name] = nil -- nothing in common any more
 			end
@@ -167,4 +222,5 @@ end
 
 ns.RegisterEvent("GROUP_ROSTER_UPDATE", function() ns.Fire("PEERS") end)
 ns.On("SESSION", function() ns.Fire("PEERS") end)
+ns.On("POLESTAR_STEP", function() ns.Fire("PEERS") end)
 ns.On("ENABLED", function(on) if not on then Matcher.Clear() end end)

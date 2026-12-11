@@ -171,7 +171,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				person.Why:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
 				h = h + 3 + person.Why:GetStringHeight()
 			end
-			h = floor(h + GF.Gap("titleSpace", Theme.Metric("guideTitleSpace", 8)) + 0.5)
+			h = floor(h + GF.Gap("titleSpace", 8) + 0.5)
 			-- A skin may lay the step's header out its own way (Skin API 2,
 			-- hooks.guidePerson(person, width, height)): its answer is the height.
 			local ran, skinH = GF.HookValue("guidePerson", person, cw, h)

@@ -309,7 +309,7 @@ local function pill(frame, kit, key, rim, layer, sub)
 			t:SetTexture(WHITE)
 			t:SetPoint(p1, l, p1 == "TOPLEFT" and "TOPRIGHT" or "BOTTOMRIGHT", 0, 0)
 			t:SetPoint(p2, r, p2 == "TOPRIGHT" and "TOPLEFT" or "BOTTOMLEFT", 0, 0)
-			if y then t:SetHeight(1) end
+			if y then t:SetHeight(Theme.Pixel and Theme.Pixel(frame) or 1) end
 			set[#set + 1] = t
 		end
 		if rim then

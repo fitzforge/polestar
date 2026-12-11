@@ -1058,8 +1058,17 @@ function Buttons.Alpha(inCombat, hover)
 	return num(inCombat and "buttons.alpha" or "buttons.idleAlpha", 0, 1, 1)
 end
 
+-- A row's 3D model takes an alpha of its own, the client's model not fading with
+-- its row (#5753): `a`, a finished tile's dimming in it. (On TL: the main chunk's
+-- locals are at their limit.)
+function TL.modelAlpha(b, a)
+	if type(b.Model) == "table" then b.Model:SetAlpha(a * (b.psGrey and 0.45 or 1)) end
+end
+
 local function applyAlpha(b)
-	b:SetAlpha(Buttons.Alpha(nil, b.psHover))
+	local a = Buttons.Alpha(nil, b.psHover)
+	b:SetAlpha(a)
+	TL.modelAlpha(b, a)
 end
 
 -- An item button's item ready now: in the bags, usable, off cooldown and not
@@ -3173,8 +3182,9 @@ do
 			r.psGrey = grey
 			paintBorder(r, r.psHover)
 		end
-		-- (A preview's plain row has no model.)
-		if type(r.Model) == "table" then r.Model:SetAlpha(grey and 0.45 or 1) end
+		-- A live row's model at the row's opacity; a preview's model at full, its
+		-- row's opacity set by the page that shows it (a preview's plain row has no model).
+		TL.modelAlpha(r, r.psLive and Buttons.Alpha(nil, r.psHover) or 1)
 	end
 
 	-- Faces: the creature's model by id once the client has the creature in

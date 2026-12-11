@@ -51,16 +51,18 @@
 --       Forever Leveling BiS (Arcane)" while its scores decide
 --   Gear.ShowWeightsSetting(): Settings > Questing > Rewards & gear, Gear advice
 --   Gear.GetWeights() -> weights (read-only): the spec's band for this level
---       (Gear.WEIGHT_BANDS, generated SpecData.lua), else the authored table
---       (Weights.lua); Forever's own ratings, which no band weighs (haste,
---       expertise, armorPen), come from the authored table; the formula
---       weights (health, mana, haste, expertise, armorPen) worked out for the
---       band at the player's level (Gear.WeightsFor, docs/gear-weights.md);
---       a small melee weapon DPS weight is added where the spec has none
---       (Feral's is 14x its attack power weight), the share of a stat that a
---       talent turns into another (Gear.TALENT_STATS: Mental Dexterity), and
---       the player's own changes on top (Gear.Adjust, Adjust.lua). While
---       Forever Leveling BiS's scores decide: its weights, where it gives them
+--       and weight mode (Gear.WEIGHT_BANDS for Dungeon default,
+--       Gear.QUESTING_BANDS for Questing, Gear.HEALING_BANDS for Healing;
+--       generated SpecData.lua), else the authored table (Weights.lua); the
+--       formula weights (health, mana) worked out for the band at the player's
+--       level (Gear.WeightsFor, docs/gear-weights.md); a small melee weapon
+--       DPS weight is added where the spec has none (Feral's is 14x its attack
+--       power weight), the share of a stat that a talent turns into another
+--       (Gear.TALENT_STATS: Mental Dexterity), and the player's own changes on
+--       top (Gear.Adjust, Adjust.lua). While Forever Leveling BiS's scores
+--       decide: its weights, where it gives them
+--   Gear.GetMode([class]) -> "dungeon" | "questing" | "healing" (default "dungeon")
+--   Gear.CanHeal([class]) -> bool: whether the class can pick "healing" mode
 --   Gear.GetWeightsInfo() -> { source, note, upTo, level } of the weights in use
 --       (source "flbis" for Forever Leveling BiS's)
 --   Gear.GetPlayer() -> { class, classID, level, race, raceID, faction } (read-only)
@@ -104,8 +106,11 @@ local RACIALS = Gear.RACIALS or {}
 ---------------------------------------------------------------------------
 
 do
-	local spec = {}
-	for class in pairs(CLASSES) do spec[class] = "auto" end
+	local spec, mode = {}, {}
+	for class in pairs(CLASSES) do
+		spec[class] = "auto"
+		mode[class] = "dungeon"
+	end
 	ns.RegisterDefaults("gear", {
 		enabled = true,
 		tooltip = true,
@@ -117,6 +122,7 @@ do
 		useBags = true,
 		minUpgrade = 1, -- percent
 		spec = spec, -- per class: "auto" or a spec key
+		mode = mode, -- per class: "dungeon" (default), "questing", or "healing" (healing classes)
 	})
 end
 
@@ -734,7 +740,7 @@ end
 ---------------------------------------------------------------------------
 
 local player = { class = nil, classID = nil, level = 1, race = nil, raceID = nil, faction = nil }
-local specKey, specSource, specReport, weights, weightsInfo, customLabel, customName, adjusted
+local specKey, specSource, specReport, weights, weightsInfo, weightMode, customLabel, customName, adjusted
 local scoredBy -- "flbis" while Forever Leveling BiS's scores decide (resolveSpec)
 local flbLabel -- the label of a spec of Forever Leveling BiS's that Polestar folds into its own (its Bear)
 local scoredText = {} -- Gear.ScoredFor's text by `short`, for the spec resolved now
@@ -808,7 +814,8 @@ local function specKeyOf(meta, name, index)
 			end
 		end
 	end
-	return meta.specs[index] and meta.specs[index].key
+	local trees = meta.trees or #meta.specs
+	return index and index <= trees and meta.specs[index] and meta.specs[index].key or nil
 end
 
 -- The spec whose column or tab has the most points: name first (enUS),
@@ -855,9 +862,10 @@ function Gear.DetectSpec(class, classID, all)
 		local k = list and mostPoints(meta, list)
 		if k and not key then key, r.reader, r.config = k, reader, config end
 	end
+	local trees = meta.trees or #meta.specs
 	for _, config in ipairs(r.configs) do
 		if key and not all then break end
-		r.ranks[config] = Client.TalentRanks(config, #meta.specs)
+		r.ranks[config] = Client.TalentRanks(config, trees)
 		take("ranks", r.ranks[config], config)
 	end
 	for _, config in ipairs(r.configs) do
@@ -867,7 +875,7 @@ function Gear.DetectSpec(class, classID, all)
 	end
 	if all or not key then
 		local tabs = {}
-		for i = 1, Client.NumSpecs(classID) or #meta.specs do
+		for i = 1, Client.NumSpecs(classID) or trees do
 			local name, points = Client.SpecInfo(i)
 			tabs[i] = { name = name, points = points }
 		end
@@ -901,45 +909,20 @@ local function withMeleeDps(w, class, key)
 	if not c then
 		c = {}
 		for k, v in pairs(w) do c[k] = v end
-		c.dps = (class == "DRUID" and key == "feral" and w.ap) and AP_PER_DPS * w.ap or MELEE_DPS
+		c.dps = (class == "DRUID" and (key == "feral" or key == "feral_tank") and w.ap) and AP_PER_DPS * w.ap or MELEE_DPS
 		withMelee[w] = c
 	end
 	return c
 end
 
--- Forever's own ratings (#1529): the Classic and Season of Discovery sims the
--- bands come from have none, so a band takes the authored table's weight.
-local FOREVER_ONLY = { "haste", "expertise", "armorPen" }
-local withForever = setmetatable({}, { __mode = "k" }) -- band weights -> with Forever's ratings
-
-local function withForeverRatings(w, authored)
-	if not (w and authored) then return w end
-	local c = withForever[w]
-	if c then return c end
-	c = w
-	for _, k in ipairs(FOREVER_ONLY) do
-		if w[k] == nil and authored[k] then
-			if c == w then
-				c = {}
-				for kk, v in pairs(w) do c[kk] = v end
-			end
-			c[k] = authored[k]
-		end
-	end
-	withForever[w] = c
-	return c
-end
-
 -- Polestar's formula weights (Weights.lua's header, docs/gear-weights.md), on
 -- the band in use at the player's level: health and mana from Stamina's and
--- Intellect's weights, haste and expertise from the band's crit and hit at the
--- spec's own ratios in the authored table, armor penetration from its crit and
--- a same-level mob's armor. A formula whose input the spec does not weigh
--- leaves the value as it is. Cached per band and level.
+-- Intellect's weights. A formula whose input the spec does not weigh leaves
+-- the value as it is. Cached per band and level.
 local withFormula = setmetatable({}, { __mode = "k" }) -- band weights -> { [level] = weights }
 
-local function withFormulaStats(w, class, authored, level)
-	if not (w and authored) then return w end
+local function withFormulaStats(w, class, level)
+	if not w then return w end
 	local byLevel = withFormula[w]
 	if not byLevel then
 		byLevel = {}
@@ -952,26 +935,54 @@ local function withFormulaStats(w, class, authored, level)
 	if (c.sta or 0) > 0 then c.health = c.sta / Gear.HEALTH_PER_STA end
 	local perCrit = Gear.IntPerSpellCrit(class, level)
 	if perCrit and (c.int or 0) > 0 then c.mana = math.max(0, c.int - (c.spellCrit or 0) / perCrit) / Gear.MANA_PER_INT end
-	-- Haste follows crit for weapon specs, spell crit for casters and healers.
-	local crit, ref = "crit", authored.crit or 0
-	if ref <= 0 then crit, ref = "spellCrit", authored.spellCrit or 0 end
-	if authored.haste and ref > 0 and (c[crit] or 0) > 0 then c.haste = c[crit] * authored.haste / ref end
-	if authored.expertise and (authored.hit or 0) > 0 and (c.hit or 0) > 0 then c.expertise = c.hit * authored.expertise / authored.hit end
-	if (authored.crit or 0) > 0 and (c.crit or 0) > 0 then c.armorPen = c.crit * Gear.ArmorShare(level) end
 	byLevel[level] = c
 	return c
 end
 
--- The spec's weights at a level: the first band whose upTo covers it (the
--- last band past the end), with Forever's own ratings from the authored
--- table, else the authored table; with the formula weights (above) and a
--- melee DPS weight where the spec has none.
+local MODE_LABELS = { dungeon = "Dungeon", questing = "Questing", healing = "Healing" }
+
+function Gear.CanHeal(class)
+	class = class or Gear.GetPlayer().class
+	local meta = class and CLASSES[class]
+	return meta and meta.canHeal == true or false
+end
+
+function Gear.GetMode(class)
+	class = class or Gear.GetPlayer().class
+	local m = class and ns.Get("gear.mode." .. class) or nil
+	if m == "questing" then return "questing" end
+	if m == "healing" and Gear.CanHeal(class) then return "healing" end
+	return "dungeon"
+end
+
+function Gear.ModeLabel(mode)
+	local label = MODE_LABELS[mode] or MODE_LABELS.dungeon
+	return L[label]
+end
+
+local function bandsFor(class, key, mode)
+	if mode == "questing" then
+		local q = Gear.QUESTING_BANDS and Gear.QUESTING_BANDS[class] and Gear.QUESTING_BANDS[class][key]
+		if q and #q > 0 then return q end
+	elseif mode == "healing" then
+		local h = Gear.HEALING_BANDS and Gear.HEALING_BANDS[class] and Gear.HEALING_BANDS[class][key]
+		if h and #h > 0 then return h end
+	end
+	local d = Gear.WEIGHT_BANDS and Gear.WEIGHT_BANDS[class] and Gear.WEIGHT_BANDS[class][key]
+	return d and #d > 0 and d or nil
+end
+
+-- The spec's weights at a level and weight mode ("dungeon" default, "questing",
+-- or "healing"): the first band whose upTo covers the level (the last band
+-- past the end), else the authored table; with the formula weights (health,
+-- mana) and a melee DPS weight where the spec has none.
 -- -> weights, info { source, note, upTo }
-function Gear.WeightsFor(class, key, level)
+function Gear.WeightsFor(class, key, level, mode)
 	level = tonumber(level) or 60
+	mode = mode or "dungeon"
 	local authored = WEIGHTS[class] and WEIGHTS[class][key]
-	local bands = BANDS[class] and BANDS[class][key]
-	if bands and #bands > 0 then
+	local bands = bandsFor(class, key, mode)
+	if bands then
 		local pick = bands[#bands]
 		for i = 1, #bands do
 			if level <= bands[i].upTo then
@@ -979,10 +990,10 @@ function Gear.WeightsFor(class, key, level)
 				break
 			end
 		end
-		return withMeleeDps(withFormulaStats(withForeverRatings(pick.weights, authored), class, authored, level), class, key), pick
+		return withMeleeDps(withFormulaStats(pick.weights, class, level), class, key), pick
 	end
 	local w = authored
-	return withMeleeDps(withFormulaStats(w, class, authored, level), class, key), w and { source = "polestar", upTo = 60 } or nil
+	return withMeleeDps(withFormulaStats(w, class, level), class, key), w and { source = "polestar", upTo = 60 } or nil
 end
 
 -- Talents that turn one stat into another, which Polestar's weights' sources
@@ -1072,7 +1083,8 @@ local function resolveSpec()
 			end
 		end
 	end
-	weights, weightsInfo = Gear.WeightsFor(class, specKey, player.level)
+	weightMode = Gear.GetMode(class)
+	weights, weightsInfo = Gear.WeightsFor(class, specKey, player.level, weightMode)
 	if not (weightsInfo and weightsInfo.includesTalents) then
 		weights, weightTalents = withTalentStats(weights, class)
 	end
@@ -1127,6 +1139,7 @@ local function scoredFor(short, key, label, source)
 		if short then return L["Scored by Forever Leveling BiS"] end
 		return (L["Scored by Forever Leveling BiS (%s)"]):format(name)
 	end
+	name = name .. " · " .. Gear.ModeLabel(weightMode)
 	if short then return (L["Scored for %s"]):format(name) end
 	if source == "setting" then return (L["Scored for %s, as chosen in Settings"]):format(name) end
 	if source == "talents" then return (L["Scored for %s, from your talents"]):format(name) end
@@ -1245,6 +1258,17 @@ local function canDualWield()
 	local prof = PROFICIENCY[player.class]
 	if prof and prof.dualWield and player.level >= prof.dualWield then return true end
 	return Client.KnowsSpell(DUAL_WIELD_SPELL) and true or false
+end
+
+-- Whether this character's spec and weight mode use an off-hand weapon rather
+-- than a shield: a Protection Warrior in Dungeon mode (with built-in weights)
+-- keeps a shield in the off hand even after learning Dual Wield (#5928).
+local function wantsDualWield()
+	if not canDualWield() then return false end
+	if player.class == "WARRIOR" and Gear.GetSpec() == "protection" and weightMode == "dungeon" and specSource ~= "custom" then
+		return false
+	end
+	return true
 end
 
 -- Weapon subclass -> weapon skill line (SkillLine.db2). The class may be able
@@ -1386,7 +1410,7 @@ local function refreshBags(w)
 	bagDirty = false
 	for i = 1, 4 do bagMain[i], bagOff[i] = nil, nil end
 	if not ns.Get("gear.useBags") then return end
-	local dw = canDualWield()
+	local dw = wantsDualWield()
 	for b = 0, 4 do
 		for s = 1, Client.BagSlots(b) do
 			local link = Client.BagLink(b, s)
@@ -1447,7 +1471,8 @@ local function flbPlaces(info)
 	if inv == 13 or inv == 21 or OFFHAND_INV[inv] then
 		local out = {}
 		if inv == 13 or inv == 21 then out[#out + 1] = { slot = MAIN, off = false, worn = { { MAIN, false } } } end
-		if OFFHAND_INV[inv] or (inv == 13 and canDualWield()) then
+		local dw = wantsDualWield()
+		if (OFFHAND_INV[inv] and (inv ~= 22 or dw)) or (inv == 13 and dw) then
 			out[#out + 1] = { slot = OFF, off = true, worn = { twoHander and { MAIN, false } or { OFF, true } } }
 		end
 		return out
@@ -1591,7 +1616,8 @@ local function compare(link)
 				option(r, MAIN, eqScore[MAIN], r.score, not eqLink[MAIN])
 			end
 		end
-		if OFFHAND_INV[inv] or (inv == 13 and canDualWield()) then
+		local dw = wantsDualWield()
+		if (OFFHAND_INV[inv] and (inv ~= 22 or dw)) or (inv == 13 and dw) then
 			local asOffScore = OFFHAND_INV[inv] and r.score or scoreWith(info, w, true)
 			if twoHander then
 				option(r, OFF, eqScore[MAIN], asOffScore + bagBest(bagMain, link), false, true)
@@ -1705,7 +1731,7 @@ for _, ev in ipairs({ "TRAIT_CONFIG_LIST_UPDATED", "ACTIVE_COMBAT_CONFIG_CHANGED
 end
 
 ns.On("SETTING_CHANGED", function(path)
-	if path == "" or (type(path) == "string" and path:sub(1, 5) == "gear.") then invalidate("spec") end
+	if path == "" or path == "gear" or (type(path) == "string" and path:sub(1, 5) == "gear.") then invalidate("spec") end
 end)
 ns.On("ITEMDB_LOADED", function() invalidate("items") end)
 
@@ -1773,7 +1799,8 @@ function Gear.PrintSpecReport()
 	end
 	local _, label, source = Gear.GetSpec()
 	if label and source ~= "custom" then label = L[label] end
-	ns.Print(L["Gear weights"] .. ": " .. tostring(label) .. " (" .. (SPEC_SOURCE[source] or tostring(source)) .. ")")
+	local modeSuffix = (source ~= "custom" and not scoredBy) and (" · " .. Gear.ModeLabel(weightMode)) or ""
+	ns.Print(L["Gear weights"] .. ": " .. tostring(label) .. modeSuffix .. " (" .. (SPEC_SOURCE[source] or tostring(source)) .. ")")
 	local key, how, r = Gear.DetectSpec(p.class, p.classID, true)
 	local function line(s) DEFAULT_CHAT_FRAME:AddMessage("  " .. s) end
 	local none = L["none"]
@@ -1854,7 +1881,8 @@ ns.RegisterCommand("gear", function(rest)
 	end
 	if label and source ~= "custom" then label = L[label] end
 	if rest == nil or rest == "" then
-		ns.Print(L["Gear weights"] .. ": " .. tostring(label) .. " (" .. (SPEC_SOURCE[source] or tostring(source)) .. ")")
+		local modeSuffix = (source ~= "custom" and not scoredBy) and (" · " .. Gear.ModeLabel(weightMode)) or ""
+		ns.Print(L["Gear weights"] .. ": " .. tostring(label) .. modeSuffix .. " (" .. (SPEC_SOURCE[source] or tostring(source)) .. ")")
 		if scoredBy then DEFAULT_CHAT_FRAME:AddMessage("  " .. Gear.ScoredFor()) end
 		DEFAULT_CHAT_FRAME:AddMessage("  " .. L["Choose them in Settings > Questing > Rewards & gear > Stat weights. /polestar gear spec: how Automatic picks them."])
 		return

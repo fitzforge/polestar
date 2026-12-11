@@ -33,6 +33,24 @@ end
 
 local playerClass
 
+local function modeDisabled()
+	if not ns.Get("gear.enabled") then return true end
+	if playerClass and Gear.Scales.FromSetting(playerClass, ns.Get("gear.spec." .. playerClass)) then return true end
+	if Gear.UsesFLB and Gear.UsesFLB(2) then return true end
+	return false
+end
+
+local function modeChoices()
+	local out = {
+		{ value = "dungeon", label = L["Dungeon"] },
+		{ value = "questing", label = L["Questing"] },
+	}
+	if Gear.CanHeal and Gear.CanHeal(playerClass) then
+		out[#out + 1] = { value = "healing", label = L["Healing"] }
+	end
+	return out
+end
+
 -- The built-in specs (marked when adjusted), then this class's custom scales.
 local function choices()
 	local out = {}
@@ -71,6 +89,9 @@ local function register()
 		controls = {
 			{ kind = "dropdown", key = "gear.spec." .. class, label = L["Stat weights"], choices = choices, disabled = disabled,
 				help = L["Which levelling weights score your items. Automatic follows the talent tree with the most points."] },
+			{ kind = "dropdown", key = "gear.mode." .. class, label = L["Weight mode"], choices = modeChoices, disabled = modeDisabled,
+				search = "weight mode, dungeon, questing, healing, solo, leveling, levelling, stat weights",
+				help = L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] },
 			{ kind = "toggle", key = "gear.useFlbis", label = L["Use Forever Leveling BiS when installed"], disabled = disabled,
 				needs = function() return ns.Compat.AddOnPresent("ForeverLevelingBiS") end,
 				search = "forever leveling bis, flbis, bis, upgrades, stat weights",

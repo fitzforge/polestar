@@ -307,6 +307,7 @@ GF.Part(function(GF)
 	end
 	local function compact() return ns.Get("ui.compact") and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
+
 	-- A string that follows the window's style (outlined when transparent).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
@@ -2185,11 +2186,7 @@ GF.Part(function(GF)
 		person.psWhereTip = hint
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
-		-- Remember the step kind so skin switches can recolour person.Name;
-		-- kits with goldHeader draw the focus title in gold like the Quest Tracker.
-		person.psKind = kind
-		local kit = Theme.Kit and Theme.Kit()
-		W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (kind == "here" and "text" or (kind == "object" and "object" or "npc")))
+		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
@@ -3780,11 +3777,16 @@ GF.Part(function(GF)
 		-- waits for under it.
 		-- A train step (its trainer, and maybe the level it needs) is the train's one row whatever the card would show
 		-- for it: "Reach level 10" over the trainer's line, the level's "✓ 1 done" beside the trainer, or the trainer
-		-- alone (the level it needs goes beside the place, below).
+		-- alone (the level it needs goes beside the place, below). Never a trainer the character's faction does not use
+		-- (#5944: `train ... only Horde` beside the Alliance one, an Alliance character's row said Undercity).
 		local profession = E.GuideKind and E.GuideKind() == "profession"
 		local trainGoal, others = nil, 0
 		for _, gv in ipairs(view.goals) do
-			if gv.t == "train" then trainGoal = gv elseif gv.t ~= "level" and gv.t ~= "note" then others = others + 1 end
+			if gv.t == "train" then
+				if gv.status ~= "na" then trainGoal = gv end
+			elseif gv.t ~= "level" and gv.t ~= "note" then
+				others = others + 1
+			end
 		end
 		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
 		if trainStep then
@@ -3952,7 +3954,21 @@ GF.Part(function(GF)
 
 	-- Render, then a skin's own (Skin API 2, hooks.guideRender(view, parts)):
 	-- the step on screen, nil when there is none.
+	-- GF.Update on the next frame (STEP_UPDATED), once however often it is asked.
+	local updateDue = false
+	local function updateNow()
+		if not updateDue then return end
+		updateDue = false
+		if F and F:IsShown() and ns.IsLoggedIn() then GF.Update() end
+	end
+	function GF.UpdateSoon()
+		if updateDue then return end
+		updateDue = true
+		ns.After(0, updateNow)
+	end
+
 	function GF.Render()
+		updateDue = false
 		render()
 		if F then GF.Hook("guideRender", state == "steps" and view or nil, GF.SkinParts()) end
 	end
@@ -3979,7 +3995,10 @@ GF.Part(function(GF)
 		GF.FillHere(E)
 		GF.Layout()
 		GF.PaintProgress(true)
-		followCurrent(false)
+		-- The step list in place of the card leaves the goals area unmeasured
+		-- (Layout lays out the card only): nothing to scroll to, and the rows
+		-- it just rebuilt have no heights yet.
+		if not (UI.StepList and UI.StepList.On and UI.StepList.On()) then followCurrent(false) end
 	end
 
 	-- The card again from the view it shows: a summary line opened or closed,
@@ -4351,19 +4370,8 @@ GF.Part(function(GF)
 		person.Hover:SetTexture(Theme.Media("white"))
 		person.Hover:SetAllPoints(person)
 		W.Painter(person.Hover, function(t)
-			local kit = Theme.Kit and Theme.Kit()
-			t:ClearAllPoints()
-			if kit and kit.headerSub then
-				-- Keep Forever's focus hover wash inside the indented Tier 2
-				-- subheader and strictly above its bottom bronze bar (+8).
-				t:SetPoint("TOPLEFT", person, "TOPLEFT", 6, -2)
-				t:SetPoint("BOTTOMRIGHT", person, "BOTTOMRIGHT", -4, 8)
-				t:SetVertexColor(1, 1, 1, 0.08)
-			else
-				t:SetAllPoints(person)
-				local r, g, b, a = Theme.Wash("hover")
-				t:SetVertexColor(r, g, b, a * 0.7)
-			end
+			local r, g, b, a = Theme.Wash("hover")
+			t:SetVertexColor(r, g, b, a * 0.7)
 		end)
 		person.Hover:Hide()
 		-- The arrow on this person: the accent selection bar (GF.PaintMark).
@@ -4873,7 +4881,10 @@ GF.Part(function(GF)
 			GF.Render()
 		end))
 		ns.On("STEP_CHANGED", whenReady(GF.Render))
-		ns.On("STEP_UPDATED", whenReady(GF.Update))
+		-- A kill or a loot: the Engine's evaluation and the window's update shared
+		-- that frame (#5789), so the update follows in the next one, once for any
+		-- number of updates in a frame. A render first (STEP_CHANGED) draws it all.
+		ns.On("STEP_UPDATED", whenReady(GF.UpdateSoon))
 		-- Not when every auction list reads as it did (`same`): a step change
 		-- judges them again, and they mostly read the same (a card refill each).
 		ns.On("AUCTION_BUYS_CHANGED", whenReady(function(arrived, same)

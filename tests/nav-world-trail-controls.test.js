@@ -46,6 +46,44 @@ emit(true)
 	assert.equal(result[0], true);
 }
 
+test('ground trail anchors and clips to WorldFrame (not full UIParent) when a viewport addon like Offhand shrinks or offsets the 3D screen', () => {
+	runtime(`
+-- Simulate Offhand: UIParent spans two monitors (3840x1080), while WorldFrame is the left monitor (1920x1080).
+UIParent:SetSize(3840, 1080)
+local clipped = false
+WorldFrame = CreateFrame("Frame", "WorldFrame")
+WorldFrame:SetSize(1920, 1080)
+local origCreate = CreateFrame
+-- Check left-half WorldFrame: gr gets 1920x1080 (centered at x=960, not x=1920 seam) and SetClipsChildren(true).
+enable(); frame(2.1)
+local gr = R.GroundFrame()
+near(gr:GetWidth(), 1920, 'gr width matches WorldFrame, not dual-screen UIParent', 1e-4)
+near(gr:GetHeight(), 1080, 'gr height matches WorldFrame', 1e-4)
+ok(gr.used > 0, 'trail renders inside WorldFrame')
+-- Every placed sparkle must sit inside WorldFrame's [0, 1920] horizontal bounds, centered around 960 (not 1920).
+local sumX, count = 0, 0
+for i = 1, gr.used do
+	local _, _, _, x = gr.stars[i]:GetPoint(1)
+	ok(x >= 0 and x <= 1920, 'sparkle x inside WorldFrame: ' .. tostring(x))
+	sumX, count = sumX + x, count + 1
+end
+ok(count > 0 and math.abs(sumX / count - 960) < 120, 'trail centered on left monitor (~960), got ' .. tostring(sumX / count))
+-- Simulate right-half WorldFrame (GetLeft() = 1920): marker screen-space x shifts into gr-local coordinates.
+gr.GetLeft = function() return 1920 end
+gr.GetBottom = function() return 0 end
+local navFrame = C_Navigation.GetFrame()
+local origCenter = navFrame.GetCenter
+navFrame.GetCenter = function() return 1920 + 960, 540 end
+W.marker = true; W.pin = { uiMapID = 1, position = { x = 0.5, y = 1.0 } }; W.markerAt = { 200, 0 }
+W.clamped = false
+frame(0.1)
+local st = R.CameraState()
+near(st.ax, 960, 'marker x subtracts WorldFrame GetLeft() offset', 1e-3)
+near(st.ay, 540, 'marker y subtracts WorldFrame GetBottom() offset', 1e-3)
+navFrame.GetCenter = origCenter
+`);
+});
+
 test('dragging a UI window or slider with LeftButton never hides the trail or marks camera adrift', () => {
 	runtime(`
 local slider = {}
@@ -84,6 +122,34 @@ near(R.CameraState().offset, 0.45, 'measured again', 1e-2)
 W.marker = false; W.speed = 7
 for i = 1, 20 do frame(0.05) end
 near(R.CameraState().offset, 0.45, 'Never-follow keeps yaw offset', 1e-2)
+`);
+});
+
+test('a controller orbit with no marker yet decays back behind the character when running', () => {
+	runtime(`
+local pad = { cx = 0, cy = 0 }
+C_GamePad = {
+	IsEnabled = function() return true end,
+	GetActiveDeviceID = function() return 1 end,
+	StickIndexToConfigName = function(i) return i == 0 and "Camera" or nil end,
+	GetDeviceMappedState = function()
+		return { stickCount = 1, sticks = { { x = pad.cx, y = pad.cy, len = math.sqrt(pad.cx * pad.cx + pad.cy * pad.cy) } }, buttons = {} }
+	end,
+}
+stub.cvars.GamePadCameraYawSpeed = "1.3"
+stub.cvars.gamepadInvertYaw = "0"
+stub.cvars.GamePadTurnWithCamera = "3" -- standing still orbits the camera
+stub.cvars.cameraSmoothStyle = "1"
+enable(); frame(2.1)
+-- Orbit with the right stick while no game waypoint has been read.
+pad.cx = 0.8
+for i = 1, 6 do frame(0.05) end
+ok(math.abs(R.CameraState().offset) > 0.3, 'the orbit left a yaw offset: ' .. tostring(R.CameraState().offset))
+pad.cx = 0; frame(0.05); frame(0.05)
+-- Running in a follow camera: the view recentres, so the offset decays.
+W.speed = 7
+for i = 1, 40 do frame(0.05) end
+ok(math.abs(R.CameraState().offset) < 0.05, 'yaw offset decayed toward 0 while running: ' .. tostring(R.CameraState().offset))
 `);
 });
 

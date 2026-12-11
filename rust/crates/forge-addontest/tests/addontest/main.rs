@@ -633,6 +633,8 @@ mod ui_steplist;
 mod ui_switch;
 #[path = "ui-thanks.rs"]
 mod ui_thanks;
+#[path = "ui-train-row-faction.rs"]
+mod ui_train_row_faction;
 #[path = "ui-transparent.rs"]
 mod ui_transparent;
 #[path = "ui-update.rs"]

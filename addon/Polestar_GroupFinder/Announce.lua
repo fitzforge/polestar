@@ -73,8 +73,8 @@ function Announce.Resolve(target)
 	return "CHANNEL", id
 end
 
--- The quests to name: those of the search in progress, else the relevant
--- ones of the log; `id` names one quest only (the quest panel).
+-- The quests to name: those of the search in progress, else the open quests of
+-- the live step; `id` names one quest only (the quest panel).
 function Announce.Quests(id)
 	if id then return { tonumber(id) } end
 	local out = {}
@@ -97,7 +97,7 @@ function Announce.Send(id)
 	if wait > 0 then ns.Debug(L["Wait %d s before announcing again."], math.ceil(wait)) return false end
 	if not ns.Messages.On("announce") then ns.Print(L["The announce message is turned off or empty: see Messages."]) return false end
 	local text = Announce.Text(Announce.Quests(id))
-	if not text then ns.Print(L["No quest to search for: kill, named, loot or group quests in progress."]) return false end
+	if not text then ns.Print(L["No quest to group for on your current step."]) return false end
 	local chatType, target = Announce.Resolve(Announce.Target())
 	if not chatType then ns.Print(target) return false end
 	if not ns.SendChat(text, chatType, target) then return false end

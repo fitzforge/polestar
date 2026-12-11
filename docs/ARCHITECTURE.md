@@ -4243,6 +4243,9 @@ Polestar.Theme.Band(parent, layer, sub) -> sky texture  -- the night-sky band (s
 Polestar.Theme.GroundAlpha() -> a          -- ui.bgOpacity, every Polestar window's ground
 Polestar.Theme.Font(fontString, role)     -- role: "hero","display","title","heading","body","label","note","small","number","caption","goal","name","mono"
 Polestar.Theme.FontSpec(role) -> path, size, flags
+Polestar.Theme.FontLanguage() -> locale   -- the language whose game font Polestar's text uses: the shown one
+   -- (Names.Language) when the client's font can't draw it (Theme.LANGUAGE_FONTS: ruRU, koKR, zhCN, zhTW on a client
+   -- of another language), else the client's
 Polestar.Theme.SetOutline(fontString, on)   -- true: OUTLINE, "thick": THICKOUTLINE, nil: follow ui.fontOutline
 Polestar.Theme.SetFontScale(fontString, k)  -- one string's own size against its role's (nil/1: the role's)
 Polestar.Theme.FontChoices() -> { { value, label, font = path }, ... }   -- the faces ui.font offers
@@ -4319,7 +4322,9 @@ skin brings:
   list; the tooltip), is never see-through: the panel colour at full
   opacity in the house style, solid in the other built-in looks (the game
   looks lay their menu art over it at the game's own 92.5 %), a skin's own
-  held at 0.97 at least;
+  held at 0.97 at least; `pane`, the ground of a window's detail pane (the
+  guide menu's and Lookup's right side), is the panel colour except in
+  Classic, whose big windows read as the dialog box's black;
   `ember` (the firelight) is read by Hearth's own painters alone;
 - its paints (`Theme.SKIN_PAINT`, falling back to the house paint): Halo's
   veil (Media/UI/veil-soft, nine slices laid 24 units out); Hearth's board (a
@@ -4423,36 +4428,27 @@ change hides them:
 - the big windows (shells, dialogs) are the template's Bg: its metal frame
   lies outside them, with the title bar above (a drag strip and the title on
   it) and the close button on its corner; the sidebar an inset, gold setting
-  labels and list rows (`rowLabel`, `navRest`), and `128-RedButton` text
-  buttons. Under the content: Forever wears the Options panel's translucent
-  dark warm ground (no rock, no streaks, and a clean translucent dark sidebar
-  without marble, `flatInset`), Blizzard the rock with its top streaks and
-  marble insets;
-- the guide window and the toasts (`psLight`): Forever wears the client's
-  Quest Tracker parts, the primary double-rod header
-  (`UI-QuestTracker-Primary-Objective-Header`, `Theme.KitNav`) behind the
-  navigator and bare gold icons (`kit.bareIcons`), the single-rod subheader
-  (`headerSub`) and gold title (`goldHeader`) on the focus row, clean gold tab
-  labels over `Options_HorizontalDivider` (`flushBare`, `flushPlain`), and
-  unboxed goal rows (`rowLit = false`); the guide window, its toasts
-  (`psLight`) and standalone docked cards wear a translucent dark warm ground
-  at the window's opacity inside `UI-Frame-Inner`'s thin bronze line, and in
-  the Transparent style the guide window floats frameless over the world
-  like the Quest Tracker (no ground, border or headers, outlined text, as
-  every look's transparent window); Blizzard's own
-  damage meter, apart from Forever's look (its window's ground cut at its
-  slices with no other fill, its flat charcoal header over the tab strip and
-  navigator, `kit.headerFill`, grey hairlines, its selected row flat grey,
-  `kit.rowFlat`, for the active tab and the current goal, the header's buttons
-  and a tab's or card's close as their glyphs alone, `kit.bareIcons`, no
-  ornament under the focus, `header = false`), the toasts and cards in the
-  alert toasts' frame; Classic's chat frame (the tooltip tile in the window
-  colour under the chat tab's rim, its tabs cut from the chat tab sheet) with
-  a toast as the game's tooltip. A tab's red close button is 14 high in
-  Classic, on the middle of its tab's art (Forever and Blizzard draw bare
-  close glyphs); the tab's text ends 6 clear of the close in every game look
-  (metric `guideTabClosePad`), and Classic's rests at full strength
-  (`guideTabCloseRest`);
+  labels and list rows (`rowLabel`, `navRest`). Under the content: Forever
+  the Settings panel's flat black ground (SettingsFrameTemplate, where the
+  Settings tabs and controls are at home), Blizzard the rock with its top
+  streaks;
+- the guide window and the toasts (`psLight`): Forever's bronze micro menu
+  line round the whole window, tab strip included, with the Settings tabs on
+  the Settings divider at the strip's foot (each tab's outline stops
+  `tabClear` under the window's edge and `tabGap` in from its sides, so it
+  closes as a tab does: #312); Blizzard's own damage meter, apart from
+  Forever's look (its window's ground cut at its slices with no other fill,
+  its flat charcoal header over the tab strip and navigator, `kit.headerFill`,
+  grey hairlines, its selected row flat grey, `kit.rowFlat`, for the active
+  tab and the current goal, the header's buttons and a tab's or card's close
+  as their glyphs alone, `kit.bareIcons`, no ornament under the focus,
+  `header = false`), the toasts and cards in the alert toasts' frame;
+  Classic's chat frame (the tooltip tile in the window colour under the chat
+  tab's rim, its tabs cut from the chat tab sheet) with a toast as the
+  game's tooltip. A tab's red close button is 14 high in Forever and
+  Classic, on the middle of its tab's art; the tab's text ends 6 clear of
+  the close in every game look (metric `guideTabClosePad`), and Classic's
+  rests at full strength (`guideTabCloseRest`);
 - atlases the client draws sliced (UiTextureAtlasElementSliceData) are cut at
   the same margins (`ns.GameArtSlice`);
 - the waypoint arrow and the map marks: each look's own dart and medallion
@@ -4521,11 +4517,14 @@ scheme.
 - Ground opacity: `ui.bgOpacity` for every window skin.
 - Font: EllesmereUI's when `ui.matchFont` (default off) and installed, else
   `ui.font` (`skin` by default: the skin's | `opensans` | `game` | `inter` |
-  `fira`; CJK clients use the game font for bundled faces). A string holding Hangul, kana or Chinese
-  characters on a client whose locale does not draw that script (a player's
-  name in Chinese on an English client) takes the client's font for it
-  (`Theme.ScriptFont`: Fonts\2002.TTF, Fonts\ARKai_T.ttf), checked again
-  whenever the text changes.
+  `fira`; CJK clients, and Korean or Chinese shown on another client, use
+  that language's game font for bundled faces; Russian shown on another
+  client follows a Russian client's rules: `Theme.FontLanguage`). A string
+  holding Hangul, kana or Chinese characters in a game font that does not
+  draw that script (a player's name in Chinese on an English client) takes
+  the game's font for it (`Theme.ScriptFont`: Fonts\2002.TTF,
+  Fonts\ARKai_T.ttf, or the shown language's), checked again whenever the
+  text changes.
 - Text size: `ui.textSize` (0.8–1.4, default 1; Theme > Type) scales
   every role's size in `Theme.FontSpec` (`Theme.TextScale()`, rounded to half
   a point), apart from `ui.scale`; `ui.headingSize` (hero, display, title,
@@ -8343,10 +8342,27 @@ asks Party.lua only whether every member runs Polestar.
   `CHAT_MSG_PARTY_LEADER`, `CHAT_MSG_INSTANCE_CHAT` and
   `CHAT_MSG_INSTANCE_CHAT_LEADER` knows a Polestar line by any language's
   marker (`PartyChat.MarkerToken`: `{rt1}` or `{звезда}`, then
-  " Polestar: " or " Polestar : ") and shows it with Polestar's logo
-  (`Media/UI/logo`, `|T…:0|t`) in place of the token. Your own lines are
-  dropped unless `party.chatEcho` is on; with `party.chatHideOthers` on,
-  other players' are dropped too. Every other line passes untouched.
+  " Polestar: " or " Polestar : "). Your own lines are dropped unless
+  `party.chatEcho` is on; with `party.chatHideOthers` on, other players' are
+  dropped too. The filter returns `true` to drop a line and nothing
+  otherwise, so every line it keeps, Polestar's included, shows as the client
+  sent it, with the game's star for the token. It never rewrites a line
+  (#4684): `ChatFrameUtil.ProcessMessageEventFilters` takes a filter's
+  returns as all fourteen arguments, so a rewrite hands the line id back
+  through addon code, the chat history keeps it tainted, and reporting any
+  player (`FCF_RemoveAllMessagesFromChanSender`, on
+  `PLAYER_REPORT_SUBMITTED`) fails comparing it.
+- Polestar's star instead goes beside the sender's name: a sender-name
+  filter (`ChatFrameUtil.AddSenderNameFilter`; none on a client without it)
+  gets `(event, name, text, author, …)`, the line's arguments after the
+  message filters (`ChatFrameUtil.GetDecoratedSenderName`, Mainline
+  `ChatFrameOverrides.lua`). The client runs it for every channel, so it
+  answers only on those four events and only for a line
+  `PartyChat.MarkerToken` knows, and returns `PartyChat.ICON`
+  (`Media/UI/logo`, `|T…:0|t`) before the name; for any other line, a
+  secret text or a secret name it returns nothing and the client keeps the
+  name. It hands back the name alone, never the line's arguments. The
+  message keeps the game's star for the token.
 
 ### Group Finder — Quests/GroupFinder.lua, the folder Polestar_GroupFinder
 
@@ -8608,20 +8624,24 @@ Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPD
 
 ### Weights and Forever's ratings — Gear/Weights.lua, Gear.lua
 
-- **Weights by level band.** `Gear.WeightsFor` gives the spec's band for
-  the level (`Gear.WEIGHT_BANDS`, generated SpecData.lua: Classic and
-  Season of Discovery simulations blended with Polestar's own), else its
-  table in Weights.lua. No simulation has Forever's own ratings, so a band
-  takes `haste`, `expertise` and `armorPen` from Weights.lua (#1529).
+- **Weights by level band and weight mode.** `Gear.WeightsFor(class, key, level, mode)`
+  gives the spec's band for the level and selected weight mode
+  (`gear.mode.<CLASS>`, `"dungeon"` default, `"questing"`, or `"healing"` for
+  healing-capable classes `DRUID`, `PALADIN`, `PRIEST`, `SHAMAN`):
+  `Gear.WEIGHT_BANDS` (5-man Dungeon DPS/Tank/Healing), `Gear.QUESTING_BANDS`
+  (solo levelling), and `Gear.HEALING_BANDS` (off-spec dungeon healing, with
+  primary healers aliasing `Gear.WEIGHT_BANDS`), generated in `SpecData.lua`
+  from PoleSim v2 WoW: Forever simulations, else its table in `Weights.lua`.
+  `DRUID` also offers `feral_tank` (`Feral (Bear)`) as an explicit spec choice
+  (`trees = 3` keeps 3-column talent detection intact). Built-in weights no
+  longer auto-inject `haste`, `expertise`, or `armorPen`.
 - **Formula weights.** On that band, at the player's level, `Gear.WeightsFor`
-  works out health (Stamina / 10), mana (Intellect less its spell crit, over
-  15), haste and expertise (the band's crit and hit at the spec's own ratios in
-  Weights.lua) and armor penetration (the band's crit times a same-level
-  mob's armor share, `Gear.ArmorShare`); a formula whose input the spec does
-  not weigh leaves the value. Cached per band and level. Every rule, the
-  game numbers behind them (`Gear.HEALTH_PER_STA`, `Gear.MANA_PER_INT`,
-  `Gear.IntPerSpellCrit`, the creature armor table) and every spec's weights
-  at levels 10 to 60: docs/gear-weights.md; addon tests `gear_weights::*`.
+  works out health (Stamina / 15, Forever's 1 Dec 2026 hotfix) and mana
+  (Intellect less its spell crit, over 15); a formula whose input the spec does
+  not weigh leaves the value. Cached per band and level. Every rule, the game
+  numbers behind them (`Gear.HEALTH_PER_STA`, `Gear.MANA_PER_INT`,
+  `Gear.IntPerSpellCrit`) and every spec's weights at levels 10 to 60:
+  docs/gear-weights.md; addon tests `gear_weights::*`.
 - **The off hand.** A one-hander in the off hand counts at the weights'
   `ohDps` where they have one (Pawn's OffHandDps, Forever Leveling BiS's
   weights), else at half of `dps`.

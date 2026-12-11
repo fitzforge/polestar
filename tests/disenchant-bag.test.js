@@ -77,6 +77,34 @@ emit({ list = list, why = why, skill = { DB.SkillFor(12), DB.SkillFor(21), DB.Sk
 	assert.deepEqual(out[0].skill, [1, 25, 25, 50, 200, 300]);
 });
 
+test('shirts and tabards never get a Disenchants into tooltip line or bag offer (#5935)', () => {
+	const out = qol(`
+q.items[201] = { name = "Green Shirt", quality = 2, classID = 4, equipLoc = "INVTYPE_BODY", level = 12 }
+q.items[202] = { name = "Rare Tabard", quality = 3, classID = 4, equipLoc = "INVTYPE_TABARD", level = 20 }
+q.items[203] = { name = "Green Tabard", quality = 2, classID = 4, equipLoc = "INVTYPE_TABARD", level = 12 }
+q.addItem(0, 12, 201)
+q.addItem(0, 13, 203)
+local D = Polestar.QoL
+local _, whyShirt = DB.Eligible(0, 12, 4)
+local _, whyTabard = DB.Eligible(0, 13, 4)
+emit({
+	gloves = D.DisenchantLine(101) ~= nil,
+	shirt = D.DisenchantLine(201) ~= nil,
+	rareTabard = D.DisenchantLine(202) ~= nil,
+	greenTabard = D.DisenchantLine(203) ~= nil,
+	whyShirt = whyShirt,
+	whyTabard = whyTabard,
+})`);
+	assert.deepEqual(out[0], {
+		gloves: true,
+		shirt: false,
+		rareTabard: false,
+		greenTabard: false,
+		whyShirt: 'kind',
+		whyTabard: 'kind',
+	});
+});
+
 test('a worn green is never offered: only the bags are read', () => {
 	const out = qol(`
 -- Gloves worn (not in the bags): the client's worn slots are never read.

@@ -256,22 +256,10 @@ emit(out)"#
 		let o = &out["looks"][look];
 		let plain = o["plain"].as_object().unwrap();
 		let fill = if plain.contains_key("statusFill") { "statusFill" } else { "fill" };
-		// Forever floats unboxed goal rows (no kit rowLit card); Blizzard and Classic draw one.
-		if look == "forever" {
-			assert_eq!(plain.get("lit"), Some(&Value::Bool(false)), "{look}: unboxed goal rows draw no lit card: {o}");
-		} else {
-			assert!(plain.get("lit").is_some_and(Value::is_array), "{look}: the lit drawn: {o}");
-		}
-		for part in [fill, "ground"] {
+		for part in ["lit", fill, "ground"] {
 			assert!(plain.get(part).is_some_and(Value::is_array), "{look}: the {part} drawn: {o}");
 		}
 		for (part, p0) in plain {
-			if p0.is_boolean() {
-				for when in ["dim", "again"] {
-					assert_eq!(&o[when][part], p0, "{look} ({when}): {part} stays {p0}: {o}");
-				}
-				continue;
-			}
 			assert!(near(&p0[4], 0.0), "{look}: the {part} drawn in the look's own colours: {p0}");
 			for when in ["dim", "again"] {
 				let p = &o[when][part];
@@ -403,6 +391,41 @@ out.opacity = { window = groundAlpha(win), panel = groundAlpha(panel), own = mat
 	assert_eq!(o["window"], 0.5, "a window at the window opacity: {o}");
 	assert!(o["own"].as_f64().unwrap() > 0.5, "the panel token's own opacity: {o}");
 	assert_eq!(o["panel"], o["own"], "a panel in its own opacity, not the window's: {o}");
+}
+
+// Lanterns is built on base "polestar" (Theme.SkinKey() == "polestar"), so the house primary button's straight top
+// highlight (psTopHi) used to draw across its rounded pill buttons (#5869). Only the house skin itself draws psTopHi.
+#[test]
+fn lanterns_primary_button_hides_the_house_top_highlight() {
+	let addon = "Lanterns";
+	let out = run(
+		"lanterns",
+		&[],
+		"",
+		r#"
+local W = Polestar.Widgets
+local function topHi(b)
+	local hi = rawget(b, "psTopHi")
+	return hi ~= nil and hi:IsShown() or false
+end
+local b = W.Button(UIParent, "Open in new tab", nil, { height = 32, icon = "plus" })
+b.psPrimary = true
+W.RepaintButton(b)
+local inLanterns = topHi(b)
+Polestar.Set("ui.skin", "polestar")
+stub.advance(1)
+local inPolestar = topHi(b)
+Polestar.Set("ui.skin", "lanterns")
+stub.advance(1)
+local backInLanterns = topHi(b)
+out.topHi = { inLanterns = inLanterns, inPolestar = inPolestar, backInLanterns = backInLanterns }
+"#,
+	);
+	loads_and_paints(&out, addon, &[]);
+	let h = &out["topHi"];
+	assert_eq!(h["inLanterns"], false, "Lanterns primary pill has no house top highlight: {h}");
+	assert_eq!(h["inPolestar"], true, "Polestar house primary keeps its top highlight: {h}");
+	assert_eq!(h["backInLanterns"], false, "switching back to Lanterns hides the top highlight again: {h}");
 }
 
 #[test]
