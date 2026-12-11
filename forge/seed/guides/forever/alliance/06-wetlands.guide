@@ -9,7 +9,8 @@ next forever/alliance/07-thousand-needles
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Daily Delivery (469: Einar Stonegrip by Howin to James Halloran); Velinde Starsong, Velinde's Effects and The Barrens Port (1037-1039: Melyria at the end of the Ashenvale trip, then a Rut'theran hop from Auberdine to Thyn'tel Bladeweaver in Darnassus before the boat; 1039 goes to Ratchet in 30-40).
+# Added here: Daily Delivery (469: Einar Stonegrip by Howin to James Halloran). Left out: Velinde Starsong (1037-1039)
+# and the Caravan Road chain, which required an Auberdine -> Rut'theran -> Darnassus -> Auberdine ping-pong for 1,200 XP.
 # Hand-ins for quests carried from an older route (0.3.4's Darkshore before the 0.3.5 re-order, or a
 # guide left early): Therylune's Escape (945), Trek to Ashenvale (990), The Tower of Althalaxx (967) and
 # Expanding Horizons (97914) on the stops this guide already makes at their enders, each only while
@@ -327,7 +328,8 @@ step Longbraid the Grim
   turnin 472                              -- Longbraid the Grim
 
 step Dun Modr
-  tip Rhag Garmason stands beside Longbraid in the dwarves' camp at Dun Modr, east of the road; keep out of the Dark Iron ruins west of it, where Modr (32, elite) walks.
+  tip Rhag Garmason and Ashlan Stonesmirk stand beside Longbraid in the dwarves' camp at Dun Modr, east of the road; keep out of the Dark Iron ruins west of it, where Modr (32, elite) walks.
+  turnin 161                              -- Ashlan Stonesmirk, from Chief Engineer Hinderweir VII in Loch Modan
   accept 631                              -- Rhag Garmason
 
 step Ebenezer Rustlocke
@@ -351,8 +353,8 @@ step The Cache of Explosives
 
 step Waterlogged Envelope
   tip In the river under the Arathi end of the span, a Waterlogged Envelope lies on the bottom: Sara Balloo in Ironforge, at the end of this guide, takes it.
-  collect 4433 x1 optional @44.3,92.9 map 1417 -- Underwater
-  accept 637 optional
+  collect 4433 x1 @44.3,92.9 map 1417 -- Underwater
+  accept 637
 
 step Rhag Garmason again
   zone Wetlands
@@ -644,7 +646,6 @@ step Krolg
 step Melyria and Illiyana
   tip West from Krolg along the southern hills to the Shrine of Aessina: Melyria and Illiyana stand together by it.
   turnin 1022                         -- Sentinel Melyria Frostshadow
-  accept 1037                         -- Sentinel Melyria Frostshadow: for Thyn'tel Bladeweaver in Darnassus, a hop from Auberdine on the way to the boat
 
 step Illiyana
   when complete 1031
@@ -687,46 +688,6 @@ step Astranaar
 step Fly to Auberdine
   zone Ashenvale
   goto 34.5,48.0 "Astranaar flight master"
-  fly "Auberdine"
-  zone Darkshore
-
-# ---------------------------------------------------------------- Darnassus: Velinde Starsong
-
-step Fly to Rut'theran Village
-  zone Darkshore
-  when onquest 1037
-  tip From Auberdine's flight master, a short flight over the water to Rut'theran Village.
-  goto 36.4,45.6 "Auberdine flight master"
-  fly "Rut'theran Village"
-
-step Into Darnassus
-  zone Darnassus
-  when onquest 1037
-  tip Through the pink portal at Rut'theran Village, up into Darnassus.
-  goto 85.7,35.9 "Into Darnassus"
-
-step Thyn'tel Bladeweaver
-  zone Darnassus
-  when onquest 1037
-  tip Thyn'tel Bladeweaver stands on the Warrior's Terrace in the north of the city; Velinde's Locker is in the south of it.
-  turnin 1037                         -- Thyn'tel Bladeweaver
-  accept 1038
-
-step Velinde's Locker
-  zone Darnassus
-  when onquest 1038
-  collect 5520 quest 1038             -- Velinde's Journal, in Velinde's Locker
-
-step Thyn'tel Bladeweaver
-  zone Darnassus
-  when complete 1038
-  turnin 1038                         -- Thyn'tel Bladeweaver
-  accept 1039                         -- Thyn'tel Bladeweaver: for Wharfmaster Dizzywig in Ratchet, on your Dustwallow Marsh trip at about 33 (30-40)
-
-step Fly to Auberdine
-  zone Darnassus
-  when zone "Darnassus"
-  tip Back through the portal to Rut'theran Village and fly to Auberdine for the boat.
   fly "Auberdine"
   zone Darkshore
 
@@ -774,6 +735,14 @@ step King Magni Bronzebeard
   when onquest 683
   tip King Magni Bronzebeard holds court in the High Seat.
   turnin 683
+  accept 686                          -- King Magni Bronzebeard: for Grand Mason Marblesten, next door in Ironforge
+
+step Grand Mason Marblesten
+  zone Ironforge
+  when onquest 686
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance: his Alterac Granite lies on the road out of Southshore in the Arathi Highlands guide.
+  turnin 686
+  accept 689                          -- Grand Mason Marblesten: keep it for the Alterac Mountains trip in 30-40/05
 
 step Tram to Stormwind
   zone Ironforge

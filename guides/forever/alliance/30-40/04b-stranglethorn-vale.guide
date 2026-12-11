@@ -26,39 +26,28 @@ pitch For characters of 35 to 36, but several quests here are level 37-38: on pu
 # 41): Venture Co. Agents (39) walk among Lake Nazferiti's Geologists, three over players here at about 35.7.
 # On the Lam (79235), from Bibbly at Kormek's Hut in 30-40/02-desolace, goes to Tokal by Booty Bay's Salty Sailor Tavern
 # on the last stop, with his Cherry for Your Thoughts? (79236: a Cherry Grog from Nixxrax Fillamug in the tavern).
-# The Caravan Road (2026-11-20 round): The Caravan Road (1041) and The Carevin Family (1042) go in on the Darkshire
-# landing, which gives The Scythe of Elune (1043) for 30-40/05's Swamp of Sorrows leg.
 # Hearthstone (#4479): the first loop's Booty Bay bind stands through Desolace (30-40/02 no longer binds at Nijel's
 # Point), so the walk from the Snapjaw Crocolisks down to Booty Bay, about 8 minutes on foot, goes by Hearthstone.
+# Since 2026-12-11: Stormwind class training runs here on arrival from Desolace instead of on 04's Stormwind transit;
+# Water Elementals (601, 36-37) moves after Zul'Kunda and Escort Zimmix so the coast sweep stays linear while arriving
+# near 36 before fighting them, and Sin'Dall (188, level 37) stays optional on the raptor hill from level 36.
 
 step Collin Mauren
   when complete 1078
   zone Stormwind City
+  tip Collin Mauren is in the Slaughtered Lamb, in the Mage Quarter.
   turnin 1078                         -- In the Slaughtered Lamb, if you still carry it
+
+step Class training
+  zone Stormwind City
+  tip Your level 34 ranks: the class trainers stand around the Trade District, Old Town, the Cathedral and the Mage Quarter; Sheldras Moontree, the druid trainer, stands north-west of the Mage Quarter. Shamans train in Ironforge, later in 30-40.
+  train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid
 
 step Fly to Darkshire
   zone Stormwind City
   goto 66.3,62.7 "Stormwind flight master"
   fly "Darkshire"
   zone Duskwood
-
-step Clerk Daltry
-  when onquest 1041
-  zone Duskwood
-  tip Clerk Daltry works in Darkshire's town hall, a short walk from the flight master; Jonathan Carevin stands just east of it.
-  turnin 1041                         -- Clerk Daltry
-  accept 1042
-  turnin 1042                         -- Jonathan Carevin
-  accept 1043                         -- Jonathan Carevin: the evidence lies in the Tranquil Gardens Cemetery, on the next guide's way to the Swamp of Sorrows: keep it
-
-step Clerk Daltry
-  when turnedin 1041
-  when available 1042
-  zone Duskwood
-  tip Clerk Daltry works in Darkshire's town hall; Jonathan Carevin stands just east of it.
-  accept 1042
-  turnin 1042                         -- Jonathan Carevin
-  accept 1043                         -- Jonathan Carevin: the evidence lies in the Tranquil Gardens Cemetery, on the next guide's way to the Swamp of Sorrows: keep it
 
 step Stranglethorn Vale
   zone Stranglethorn Vale
@@ -105,10 +94,6 @@ step The jungle ruins
   collect 2005 quest 207.1            -- The First Troll Legend: Moon Over the Vale
   collect 2006 quest 207.2            -- The Second Troll Legend: Gri'lek the Wanderer; underwater
 
-step Water Elementals
-  tip The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it.
-  collect 3923 quest 601              -- Water Elemental Bracers
-
 step The Ruins of Zul'Kunda
   zone Stranglethorn Vale
   tip North along the coast to the ruins on the hill: the last two tablets lie there. Zimmix Sputterspark, a goblin, is caged beside the third tablet: any Bloodscalp can drop his Primitive Key. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.
@@ -131,22 +116,13 @@ step Escort Zimmix
   accept 97331                        -- For Wharfmaster Lozgil in Booty Bay, at the end of this loop
   complete 97331 @26.8,11.4
 
-step Sin'Dall on the raptor hill
-  when level>=36
-  when onquest 188
-  when !complete 188
-  tip Check the hilltop on your way to the raptors. If Sin'Dall isn't here or you can't pull her alone, keep moving; Ajeck can take the paw on the later visit.
-  goto 31.47,15.50 map 1434 era "Sin'Dall's hill"
-  collect 3879 quest 188 optional     -- Sin'Dall (37) prowls the hilltop.
+step Water Elementals
+  tip South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time.
+  collect 3923 quest 601              -- Water Elemental Bracers
 
 step The Lashtail raptors
-  tip East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have Tiger Mastery, are at least 36 and see Sin'Dall (37) alone, you can take her paw here or leave the hunt for your next visit.
+  tip East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp.
   kill 686 quest 195                  -- Lashtail Raptor
-
-step Ajeck Rouack
-  when complete 188
-  along until rebel
-  turnin 188 optional                 -- Hand the paw to Ajeck beside Hemet.
 
 step Nesingwary's Expedition
   label hunters
@@ -157,6 +133,19 @@ step Nesingwary's Expedition
   turnin 338 optional
   turnin 195                          -- Hemet Nesingwary
   accept 196                          -- Hemet Nesingwary: the Jungle Stalkers come in 40-50
+
+step Sin'Dall on the raptor hill
+  when level>=36
+  when onquest 188
+  when !complete 188
+  tip Just south-west of Nesingwary's camp on the hilltop: pull Sin'Dall (37) alone and bring her paw back to Ajeck. If she isn't up, Ajeck also takes it on the later visit.
+  goto 31.47,15.50 map 1434 era "Sin'Dall's hill"
+  collect 3879 quest 188              -- Sin'Dall (37) prowls the hilltop.
+
+step Ajeck Rouack
+  when complete 188
+  along until rebel
+  turnin 188                          -- Hand the paw to Ajeck beside Hemet.
 
 step Rebel Camp
   label rebel

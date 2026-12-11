@@ -2122,9 +2122,10 @@ test(`05-duskwood: flow audit: no walk back into Darkshire for The Night Watch, 
 	assert.equal(viktori, first + 1, 'Look to the Stars handed in on the first Darkshire visit, right after its main step');
 	assert.equal(stepIn(one, 'accept 175', 'accept', 175), viktori + 1, 'and its second part taken there');
 	assert.equal(stepOf('turnin 175', 'turnin', 175), stepOf('turnin 149', 'turnin', 149), '175 handed to Blind Mary with Ghost Hair Thread');
-	const big = stepIn(one, 'turnin 101', 'turnin', 101);
-	assert.equal(stepIn(one, 'turnin 56', 'turnin', 56), big - 1, 'The Night Watch handed in on the Darkshire visit with the Totem of Infliction (the town hall, then Madame Eva)');
-	assert.equal(stepIn(one, 'accept 57', 'accept', 57), big - 1, 'and 57 taken there');
+	// Since 2026-12-11: The Totem of Infliction (101) finishes its Ghoul Fangs and Skeleton Fingers in 05-duskwood at ~28
+	// instead of entering Raven Hill Cemetery at ~26 in 04-redridge-mountains.
+	assert.equal(stepIn(one, 'turnin 56', 'turnin', 56), stepIn(one, 'accept 57', 'accept', 57), 'The Night Watch handed in and 57 taken on the Darkshire visit');
+	assert.equal(stepOf('turnin 101', 'turnin', 101), stepOf('turnin 262', 'turnin', 262), 'Totem of Infliction handed in to Madame Eva in 05-duskwood');
 	const venom = one.find(({ goal }) => goal.t === 'collect' && goal.item === 1130);
 	const spiders = one.find(({ goal }) => goal.t === 'kill' && goal.quest === 245);
 	assert.equal(venom.s, spiders.s, 'the spider venom with the Pygmy Venom Web Spiders');
@@ -2252,7 +2253,7 @@ test('Redridge level gap (PR #1052): Redridge\'s Gath\'Ilzogg, Gar\'im and Fango
 		assert.ok(ts <= list[back].s && list[back].s - ts <= 2, `${q} is handed in on the stop back in Lakeshire (${ts} vs ${list[back].s})`);
 	}
 	const dusk = goals('forever/alliance/05-duskwood.guide');
-	assert.ok(!dusk.some(({ goal }) => goal.quest === 101 || goal.quest === 174), 'the first loop is in 04-redridge-mountains');
+	assert.ok(!dusk.some(({ goal }) => goal.quest === 174), 'the first loop is in 04-redridge-mountains');
 	assert.ok(!dusk.some(({ goal }) => [19, 115, 169, 95999, 180].includes(goal.quest)), 'no second Redridge pass (19 and 115 are left out)');
 });
 

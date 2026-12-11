@@ -48,9 +48,13 @@ next forever/alliance/06-wetlands
 #   same ghouls drop.
 # - Proving Your Worth (323, Skeletal Raiders 27-28, Healers 26-27, Warders
 #   28-29 just east of Sven's camp) is worked on the spot from level 28
-#   (`when level>=28`), and Seeking Wisdom (269) goes to Bishop Farthing on the
-#   Stormwind walk: his The Doomed Fleet (270) opens Lightforge Iron in Menethil
-#   on 06-wetlands. Below 28 it waits for the Duskwood return.
+#   (`when level>=28`) on the northern graves away from Mor'Ladim's southern
+#   patrol, and Seeking Wisdom (269) goes to Bishop Farthing on the Stormwind
+#   walk: his The Doomed Fleet (270) opens Lightforge Iron in Menethil on
+#   06-wetlands. Below 28 it waits for the Duskwood return. The Totem of
+#   Infliction (101) finishes its Ghoul Fangs and Skeleton Fingers here at about
+#   28 on Flesh Eaters (24-25) and Skeletal Fiends/Horrors (23-25), instead of
+#   at about 26 in 04-redridge-mountains.
 # - Wolves at Our Heels (226) is turned in on the second visit to Sven's camp
 #   (Lars stands beside Sven) instead of walking back west for it.
 # - Hearthstone: the second loop's Moonbrook footlocker is followed by the
@@ -140,7 +144,9 @@ step Abercrombie
 
 step Raven Hill Cemetery: kill these as you meet them
   zone Duskwood
-  tip On the way west to Sven: Skeletal Fiends and Skeletal Horrors walk the cemetery's southern half, north of Raven Hill. Mor'Ladim, an elite, wanders the graves: keep away from him.
+  tip On the way west to Sven: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of Raven Hill for Skeleton Fingers and The Night Watch. Mor'Ladim (35, elite) wanders the western graves: keep away from him.
+  collect 1129 quest 101 @23.8,39.2 map 1431 era -- Ghoul Fang, from the Flesh Eaters on the eastern edge
+  collect 2378 quest 101 @16.8,47.1 map 1431 era -- Skeleton Finger, from the Skeletal Fiends and Horrors
   kill 531 quest 57                       -- Skeletal Fiend
   kill 202 quest 57                       -- Skeletal Horror
 
@@ -173,6 +179,7 @@ step Moonbrook
 
 step Back to Darkshire
   tip Hearth back to Darkshire if you bound at the Scarlet Raven Tavern on the first loop, or head back east along the road.
+  turnin 101                              -- Madame Eva, inside
   turnin 262                              -- Madame Eva, inside
   accept 265
   turnin 265                              -- Clerk Daltry, in the town hall
@@ -246,12 +253,12 @@ step Sven's Camp
 
 step Skeletal Raiders
   when level>=28
-  tip From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the Raven Hill Cemetery, just east of Sven's camp.
+  tip From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of Raven Hill Cemetery, just east of Sven's camp.
   tip Careful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.
-  tip Careful: Mor'Ladim, an elite (35), wanders these graves too, and Commander Felstrom (32, rare) haunts the west part: keep away from both.
-  kill 1110 quest 323                     -- Skeletal Raider
-  kill 787 quest 323                      -- Skeletal Healer
-  kill 785 quest 323                      -- Skeletal Warder
+  tip Careful: Mor'Ladim, an elite (35), wanders the southern graves, and Commander Felstrom (32, rare) haunts the west part: watch for both.
+  kill 1110 quest 323 @16.9,31.3 map 1431 era -- Skeletal Raider (northern graves)
+  kill 787 quest 323 @16.8,29.0 map 1431 era  -- Skeletal Healer (northern graves)
+  kill 785 quest 323 @16.8,30.1 map 1431 era  -- Skeletal Warder (northern graves)
 
 step Sven Yorgen
   when level>=28

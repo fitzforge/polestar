@@ -15,7 +15,9 @@ next forever/alliance/nightelf/02-darkshore
 # (98067) and Mist (938), with an early Darnassus visit on the west loop.
 # Also added: Tallonkai's second Twisted Hatred (98403), a group quest (Xethorr the Wicked is a level 12 elite), its
 # webwoods and Xethorr on the walk from Dolanaar to the Oracle Glade; Shayla's bounty (490) is handed in on the walk south
-# from the glade to Ursal, which is shorter for everyone (306 yd less without the webwoods).
+# from the glade to Dolanaar. Seek Redemption! (489) and Ferocitas (2459) come before Ban'ethil Barrow Den so players reach
+# level 9+ before Rageclaw (10), and Ursal the Mauler (486) with level 10 training comes before the Oracle Glade so players
+# reach level 11 before Lady Sathrah (12).
 
 # ---------------------------------------------------------------- Shadowglen
 
@@ -29,14 +31,14 @@ step Aldrassil
 
 step Shadowglen: kill these as you meet them
   zone Teldrassil
-  tip Young Nightsabers and Young Thistle Boars (level 1-2) roam around Aldrassil: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done.
+  tip Young Nightsabers and Young Thistle Boars (level 1-2) roam around Aldrassil: kill them first before heading west into the Grells.
   kill 2031 quest 456.1
   kill 1984 quest 456.2
-  collect 279082 quest 97977.1
 
 step The grells west of the tree
   zone Teldrassil
-  tip Grells (level 2-3) carry Fel Moss in the woods west of the tree, by the totems. The Grellkin further north are level 3-4: the Grells by the totems are enough.
+  tip Grells (level 2-3) carry Fel Moss in the woods west of the tree, by the Gnarlpine Totems. The Grellkin further north are level 3-4: the Grells by the totems are enough.
+  collect 279082 quest 97977.1
   collect 3297 quest 459.1
 
 step Back at Aldrassil
@@ -309,6 +311,22 @@ step Dolanaar
   train class
   turnin 5621 reward 16604 only Priest        -- Laurna Morninglight: Moon Robes of Elune
 
+step Seek Redemption!
+  tip Fel Cones lie under the trees all around Dolanaar and Zenn: pick them up on the road east and hand them to Zenn on the way to Ferocitas.
+  collect 3418 quest 489.1 @61.6,53.4 map 1438
+  turnin 489                                  -- Zenn Foulhoof
+
+step Ferocitas the Dream Eater
+  tip Gnarlpine Mystics and Ferocitas camp north-east of Starbreeze Village. Ferocitas drops the Gnarlpine Necklace: open it for the jewel.
+  tip Careful: Ferocitas waits near the camp fire with mystics around him, so pulling him without adds is hard.
+  kill 7235 quest 2459.1
+  collect 8049                                -- Gnarlpine Necklace, from Ferocitas
+  collect 8050 quest 2459.2 @69.4,53.4
+
+step Dolanaar
+  tip Back west to Dolanaar before heading into Ban'ethil Barrow Den: hand Tallonkai the jewel on the way.
+  turnin 2459                                 -- Tallonkai Swiftroot, upstairs
+
 # ---------------------------------------------------------------- West: Fel Rock to Gnarlpine Hold
 
 # Fel Rock's mouth: the last outdoor ground before the walk in from Dolanaar
@@ -416,21 +434,20 @@ step Dolanaar
   turnin 933                                  -- Corithras Moonrage
   accept 7383
 
-step Seek Redemption!
-  tip Fel Cones lie under the trees all around Dolanaar and Zenn: pick them up on the road east and hand them to Zenn on the way to Ferocitas.
-  collect 3418 quest 489.1 @61.6,53.4 map 1438
-  turnin 489                                  -- Zenn Foulhoof
+step Lake Al'Ameth
+  tip South-east of Dolanaar to Denalan on the way to Ursal: hand in the Strange Fruited Plant and take the Sprouted Fronds beside him.
+  turnin 930                                  -- Denalan
+  turnin 2399 direct
 
-step Ferocitas the Dream Eater
-  tip Gnarlpine Mystics and Ferocitas camp north-east of Starbreeze Village. Ferocitas drops the Gnarlpine Necklace: open it for the jewel.
-  tip Careful: Ferocitas waits near the camp fire with mystics around him, so pulling him without adds is hard.
-  kill 7235 quest 2459.1
-  collect 8049                                -- Gnarlpine Necklace, from Ferocitas
-  collect 8050 quest 2459.2 @69.4,53.4
+step Ursal the Mauler
+  tip South-west from Lake Al'Ameth, past the Pools of Arlithrien: Ursal prowls the far south of the island.
+  tip Careful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal.
+  kill 2039 quest 486.1
 
 step Dolanaar
-  tip The road west to the Oracle Glade runs through Dolanaar: hand Tallonkai the jewel on the way.
-  turnin 2459                                 -- Tallonkai Swiftroot, upstairs
+  tip North-east from Ursal's den back to Dolanaar: hand in Ursal and train your level 10 spells before heading north-west to the Oracle Glade.
+  turnin 486                                  -- Athridas Bearmantle
+  train class
 
 step Tallonkai Swiftroot
   when group 98403
@@ -517,19 +534,11 @@ step Tallonkai Swiftroot
 
 step Lake Al'Ameth
   tip South-east of Dolanaar, to Denalan. Lasher Sproutlings wander around him on the shore.
-  turnin 930                                  -- Denalan
-  turnin 931
-  turnin 2399 direct
+  turnin 931                                  -- Denalan
   collect 286017 quest 99050.1                -- Dewy Lasher Frond
 
-step Ursal the Mauler
-  tip South-west from Lake Al'Ameth, past the Pools of Arlithrien: Ursal prowls the far south of the island.
-  tip Careful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal.
-  kill 2039 quest 486.1
-
 step Dolanaar again
-  tip North-east from Ursal's den, back to Dolanaar. Byancie takes a Refreshing Spring Water with the fronds and the vial: if you drank yours, buy another from Innkeeper Keldamyr in this inn before you hand in.
-  turnin 486                                  -- Athridas Bearmantle
+  tip North-west from Lake Al'Ameth, back to Dolanaar. Byancie takes a Refreshing Spring Water with the fronds and the vial: if you drank yours, buy another from Innkeeper Keldamyr in this inn before you hand in.
   turnin 99050                                -- Byancie, inside
   accept 99073
 

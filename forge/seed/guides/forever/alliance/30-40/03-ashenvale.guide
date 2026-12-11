@@ -32,10 +32,19 @@ next forever/alliance/30-40/04-stranglethorn-vale
 # Hendel and Balos Jacken stand off this guide's path; Soothing Spices and The Orc Report (1218, 1219) at Swamplight
 # Manor, about 1,300 yards north of the road. Left out: Parts for Kravel (1112, back to the Raceway, which the route
 # next visits at 45) and The Crone of the Kraul (1101, inside Razorfen Kraul).
-# The Caravan Road (2026-11-20 round): Velinde's The Barrens Port (1039) goes to Ratchet's harbor on the last stop,
-# which gives Passage to Booty Bay (1040) for the next guide.
+
+# Since 2026-12-11: Stormwind -> Menethil takes the Deeprun Tram to Ironforge and flies from there instead of overflying
+# Ironforge from Stormwind, and Deepwater Tavern (Tapoke Jahn, 1249) runs after Lightforge Ingots on the Glorin turn-in visit.
+
+step Tram to Ironforge
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 64.5,7.5 "Tram to Ironforge"
 
 step Fly to Menethil Harbor
+  when !zone "Wetlands"
+  zone Ironforge
+  goto 55.9,47.9 "Ironforge flight master"
   fly "Menethil Harbor"
   zone Wetlands
 
@@ -50,18 +59,6 @@ step Glorin Steelbrow
   turnin 270                          -- Inside
   accept 321
 
-step Deepwater Tavern
-  tip Tapoke Jahn (34) slips out of the tavern once you take The Missing Diplomat: stay close behind him. He turns on you outside, a friend joins him, and he gives up once badly hurt. If you lose him the quest fails: abandon it and take it again from Mikhail.
-  turnin 1248                         -- Mikhail
-  accept 1249
-  kill 4962 quest 1249 @10.5,60.3 map 1437 -- Tapoke "Slim" Jahn
-  turnin 1249
-  accept 1250                         -- Tapoke "Slim" Jahn
-  turnin 1301                         -- Vincent Hyal
-  accept 1302
-  turnin 1250                         -- Mikhail
-  accept 1264
-
 step Waterlogged Chest
   tip The wreck of the Flying Osprey lies in the shallows south of the keep.
   turnin 321
@@ -73,7 +70,19 @@ step Lightforge Ingots
 
 step Glorin Steelbrow
   turnin 324                          -- Inside
-  accept 322                          -- For Grimand Elmore in Stormwind, after Stranglethorn
+  accept 322                          -- For Grimand Elmore in Stormwind, on the Arathi Highlands guide's Stormwind stop
+
+step Deepwater Tavern
+  tip Tapoke Jahn (34) slips out of the tavern once you take The Missing Diplomat: stay close behind him. He turns on you outside, a friend joins him, and he gives up once badly hurt. If you lose him the quest fails: abandon it and take it again from Mikhail.
+  turnin 1248                         -- Mikhail
+  accept 1249
+  kill 4962 quest 1249 @10.5,60.3 map 1437 -- Tapoke "Slim" Jahn
+  turnin 1249
+  accept 1250                         -- Tapoke "Slim" Jahn
+  turnin 1301                         -- Vincent Hyal
+  accept 1302
+  turnin 1250                         -- Mikhail
+  accept 1264
 
 step Boat to Theramore
   zone Wetlands
@@ -223,8 +232,6 @@ step Ratchet
   turnin 1178                         -- Gazlowe
   accept 1180                         -- Gazlowe: for Wharfmaster Lozgil, on Booty Bay's dock where the boat lands
   turnin 1111                         -- Wharfmaster Dizzywig
-  turnin 1039                         -- Wharfmaster Dizzywig: The Barrens Port, from Thyn'tel Bladeweaver in Darnassus
-  accept 1040                         -- Wharfmaster Dizzywig: for Caravaneer Ruzzgot in Booty Bay, where the boat lands
   note Dizzywig's next errand goes back to the Mirage Raceway, which the route next visits at 45: leave it.
 
 step Boat to Booty Bay

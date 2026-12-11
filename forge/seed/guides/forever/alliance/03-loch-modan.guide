@@ -46,7 +46,7 @@ next forever/alliance/03-darkshore-return
 # (1788) at the Cathedral of Light on its last Stormwind stop, at about 20-21 instead of 04's Elwynn road and
 # 05's Stormwind stop at about 26 (those steps stay for a Paladin still carrying the quests).
 # Left out:
-# A Dark Threat Looms (161) goes on to Ashlan Stonesmirk at Whelgar's dig, three levels later.
+# A Dark Threat Looms (161) is taken from Chief Engineer Hinderweir VII and handed to Ashlan Stonesmirk in Dun Modr on 06-wetlands.
 # Mountaineer Stormpike's Task and Stormpike's Order (1339, 1338): Kadrell's breadcrumb, and
 # the route reaches Stormpike from the north first (Filthy Paws, 307, has no prerequisite).
 # The tunnel post's trogg chain (224, 237, 263, 217): sixty trogg kills and four trips between
@@ -115,6 +115,7 @@ step The Suspicious Barrel
 
 step Stonewrought Dam
   turnin 199                                  -- Chief Engineer Hinderweir VII
+  accept 161                                  -- Chief Engineer Hinderweir VII: for Ashlan Stonesmirk in Dun Modr, on the Wetlands visit
 
 # ---------------------------------------------------------------- Thelsamar
 
@@ -190,10 +191,10 @@ step Thelsamar
 
 step Mountaineer Ylva
   tip South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then Headsplitter.
-  tip Careful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the Badlands: stay by the banner and don't chase troggs south.
+  tip Careful: Stonevault Cave Hunters (36, elite) patrol the Badlands pass just south of Ylva: stand north of the banner and pull Headsplitter north away from the pass.
   accept 86585                                -- Mountaineer Ylva
-  use 253247 quest 86585.1 @31.7,86.3         -- Banner of Ironforge: raise it beside Ylva, then hold the spot until Headsplitter comes
-  kill 269185 quest 86585                     -- Headsplitter
+  use 253247 quest 86585.1 @31.3,85.3 map 1432 era -- Banner of Ironforge: raise it north of Ylva, then hold the spot until Headsplitter comes
+  kill 269185 quest 86585 @30.9,83.6 map 1432 era  -- Headsplitter, pulled north away from the pass
 
 # Captain Rugelfuss stands inside Algaz Station, the dwarven bunker by the tunnel; the walking maps
 # have no way into it, so this goto is its door on the south-east side, where players' recordings

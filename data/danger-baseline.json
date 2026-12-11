@@ -108,21 +108,6 @@
 			"evidence": "route level 9.3; Elmpaw 12-12 x3; recordings (2026-11-15): done by 48 (median 10.53), deaths 0, abandons 7"
 		},
 		{
-			"key": "forever/alliance/02-westfall.guide|collect 38.3|rare",
-			"guide": "forever/alliance/02-westfall.guide",
-			"goal": "collect 38.3",
-			"kind": "rare",
-			"title": "Goretusk Snouts",
-			"level": 14.3,
-			"mobs": [
-				"Foe Reaper 4000 20-20",
-				"Leprithus 19-19",
-				"Vultros 26-26"
-			],
-			"reason": "players do it (58 people, median 14); the 1 who died there fought other mobs (Coyote), not Foe Reaper, Leprithus, Vultros",
-			"evidence": "route level 14.3; Foe Reaper 4000 20-20, Leprithus 19-19, Vultros 26-26; recordings (2026-11-11): done by 58 people at 12-17 (median 14), 1 people died within 60 yd (median level 11), 6 abandoned"
-		},
-		{
 			"key": "forever/alliance/02-westfall.guide|collect 22.1|rare",
 			"guide": "forever/alliance/02-westfall.guide",
 			"goal": "collect 22.1",
@@ -393,19 +378,6 @@
 			"evidence": "route level 18.2; Dark Strand Voidcaller 28-29 x6, Athrikus Narassin 31-31 x2; recordings (2026-11-11): done by 34 people at 17-23 (median 19), 3 people died within 60 yd (median level 22), 3 abandoned"
 		},
 		{
-			"key": "forever/alliance/03-darkshore.guide|collect 966.1|pack",
-			"guide": "forever/alliance/03-darkshore.guide",
-			"goal": "collect 966.1",
-			"kind": "pack",
-			"title": "The Tower of Althalaxx",
-			"level": 18.2,
-			"mobs": [
-				"8 spawns 20+"
-			],
-			"reason": "players do it (34 people, median 19); the 3 who died there fought other mobs (Athrikus Narassin, Dark Strand Fanatic), not ",
-			"evidence": "route level 18.2; 8 spawns 20+; recordings (2026-11-11): done by 34 people at 17-23 (median 19), 3 people died within 60 yd (median level 22), 3 abandoned"
-		},
-		{
 			"key": "forever/alliance/03-loch-modan.guide|collect 297.1|rare",
 			"guide": "forever/alliance/03-loch-modan.guide",
 			"goal": "collect 297.1",
@@ -512,19 +484,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
 			"evidence": "route level 25.8; Lord Malathrom 31-31 x2; recordings (2026-11-11): done by 31 people at 22-29 (median 24), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/04-redridge-mountains.guide|collect 101.1|rare",
-			"guide": "forever/alliance/04-redridge-mountains.guide",
-			"goal": "collect 101.1",
-			"kind": "rare",
-			"title": "Raven Hill Cemetery: kill these as you meet them",
-			"level": 25.9,
-			"mobs": [
-				"Lord Malathrom 31-31 x2"
-			],
-			"reason": "players do it (38 people, median 25); the 6 who died there fought other mobs (Eliza, Eliza's Guard, Bone Chewer, Plague Spreader), not Lord Malathrom",
-			"evidence": "route level 25.9; Lord Malathrom 31-31 x2; recordings (2026-11-11): done by 38 people at 22-31 (median 25), 6 people died within 60 yd (median level 25), 2 abandoned"
 		},
 		{
 			"key": "forever/alliance/04-redridge-mountains.guide|collect 91.1|elite",
@@ -764,19 +723,6 @@
 			"evidence": "route level 30; Mor'Ladim 35-35 x3, Morbent Fel 32-32; recordings (2026-11-11): done by 26 people at 24-31 (median 29), 6 people died within 60 yd (median level 25), 3 abandoned"
 		},
 		{
-			"key": "forever/alliance/07-thousand-needles.guide|kill 323.2|over",
-			"guide": "forever/alliance/07-thousand-needles.guide",
-			"goal": "kill 323.2",
-			"kind": "over",
-			"title": "Raven Hill Cemetery: kill these as you meet them",
-			"level": 30,
-			"mobs": [
-				"Mor'Ladim 35-35 x2"
-			],
-			"reason": "warned at the step: its tip names Mor'Ladim",
-			"evidence": "route level 30; Mor'Ladim 35-35 x2; recordings (2026-11-11): done by 26 people at 24-31 (median 29), 6 people died within 60 yd (median level 25), 3 abandoned"
-		},
-		{
 			"key": "forever/alliance/07-thousand-needles.guide|kill 323.2|elite",
 			"guide": "forever/alliance/07-thousand-needles.guide",
 			"goal": "kill 323.2",
@@ -818,19 +764,6 @@
 			],
 			"reason": "players do it (13 people, median 30); the 1 who died there fought other mobs (Dark Iron Tunneler), not Balgaras the Foul, Neru, Dragonmaw Reclaimer",
 			"evidence": "route level 30.5; Balgaras the Foul 34-34, Neru 32-32 x3, Dragonmaw Reclaimer 29-30, Dragonmaw Infiltrator 29-30; recordings (2026-11-11): done by 13 people at 28-33 (median 30), 1 people died within 60 yd (median level 25), 5 abandoned"
-		},
-		{
-			"key": "forever/alliance/30-40/04-stranglethorn-vale.guide|collect 204.1|pack",
-			"guide": "forever/alliance/30-40/04-stranglethorn-vale.guide",
-			"goal": "collect 204.1",
-			"kind": "pack",
-			"title": "Kurzen's Compound: kill these as you meet them",
-			"level": 33.1,
-			"mobs": [
-				"7 spawns 35+"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 33.1; 7 spawns 35+; recordings (2026-11-11): done by 9 people at 33-36 (median 35), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/alliance/30-40/04-stranglethorn-vale.guide|collect 605.1|pack",
@@ -1637,19 +1570,6 @@
 			"evidence": "route level 56.5; Plagued Swine 60-60 x2; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/dwarf/01-dun-morogh.guide|collect 384.1|rare",
-			"guide": "forever/alliance/dwarf/01-dun-morogh.guide",
-			"goal": "collect 384.1",
-			"kind": "rare",
-			"title": "Dun Morogh: kill these as you meet them",
-			"level": 6.7,
-			"mobs": [
-				"Bjarn 12-12"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 6.7; Bjarn 12-12; recordings (2026-11-11): done by 27 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/alliance/dwarf/01-dun-morogh.guide|collect 384.1|mixed",
 			"guide": "forever/alliance/dwarf/01-dun-morogh.guide",
 			"goal": "collect 384.1",
@@ -1661,19 +1581,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
 			"evidence": "route level 6.7; Scarred Crag Boar 9-10; recordings (2026-11-11): done by 27 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/dwarf/01-dun-morogh.guide|collect 317.1|rare",
-			"guide": "forever/alliance/dwarf/01-dun-morogh.guide",
-			"goal": "collect 317.1",
-			"kind": "rare",
-			"title": "Dun Morogh: kill these as you meet them",
-			"level": 6.7,
-			"mobs": [
-				"Bjarn 12-12"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 6.7; Bjarn 12-12; recordings (2026-11-11): done by 26 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/alliance/dwarf/01-dun-morogh.guide|collect 94466.2|pack",
@@ -1689,19 +1596,6 @@
 			"evidence": "route level 11.9; 26 spawns 13+; recordings (2026-11-11): done by 8 people at 10-13 (median 12), 1 people died within 60 yd (median level 14), 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/dwarf/01-dun-morogh.guide|collect 418.3|mixed",
-			"guide": "forever/alliance/dwarf/01-dun-morogh.guide",
-			"goal": "collect 418.3",
-			"kind": "mixed",
-			"title": "The west hills and the Algaz Station",
-			"level": 13.1,
-			"mobs": [
-				"Wood Lurker 17-18"
-			],
-			"reason": "players do it (17 people, median 13); the 2 who died there fought other mobs (Elder Black Bear, Mountain Boar, Mountaineer Kamdar), not Wood Lurker",
-			"evidence": "route level 13.1; Wood Lurker 17-18; recordings (2026-11-11): done by 17 people at 11-16 (median 13), 2 people died within 60 yd (median level 13), 1 abandoned"
-		},
-		{
 			"key": "forever/alliance/dwarf/01-dun-morogh.guide|kill 99160.1|over",
 			"guide": "forever/alliance/dwarf/01-dun-morogh.guide",
 			"goal": "kill 99160.1",
@@ -1713,19 +1607,6 @@
 			],
 			"reason": "Father Gavin, the level 15 mob counted here, is the quest's own friendly priest at the Misty Pine Refuge (he gives 99158 and 99160)",
 			"evidence": "route level 10; Father Gavin 15-15 x2; recordings (2026-11-13): done by 21 people (median 10.31), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/gnome/01-dun-morogh.guide|collect 384.1|rare",
-			"guide": "forever/alliance/gnome/01-dun-morogh.guide",
-			"goal": "collect 384.1",
-			"kind": "rare",
-			"title": "Dun Morogh: kill these as you meet them",
-			"level": 6.7,
-			"mobs": [
-				"Bjarn 12-12"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 6.7; Bjarn 12-12; recordings (2026-11-11): done by 27 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/alliance/gnome/01-dun-morogh.guide|collect 384.1|mixed",
@@ -1741,19 +1622,6 @@
 			"evidence": "route level 6.7; Scarred Crag Boar 9-10; recordings (2026-11-11): done by 27 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/gnome/01-dun-morogh.guide|collect 317.1|rare",
-			"guide": "forever/alliance/gnome/01-dun-morogh.guide",
-			"goal": "collect 317.1",
-			"kind": "rare",
-			"title": "Dun Morogh: kill these as you meet them",
-			"level": 6.7,
-			"mobs": [
-				"Bjarn 12-12"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 6.7; Bjarn 12-12; recordings (2026-11-11): done by 26 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/alliance/gnome/01-dun-morogh.guide|collect 94466.2|pack",
 			"guide": "forever/alliance/gnome/01-dun-morogh.guide",
 			"goal": "collect 94466.2",
@@ -1765,19 +1633,6 @@
 			],
 			"reason": "players do it (8 people, median 12); the 1 who died there fought other mobs (Stonesplinter Skullthumper), not ",
 			"evidence": "route level 11.5; 26 spawns 13+; recordings (2026-11-11): done by 8 people at 10-13 (median 12), 1 people died within 60 yd (median level 14), 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/gnome/01-dun-morogh.guide|collect 418.3|mixed",
-			"guide": "forever/alliance/gnome/01-dun-morogh.guide",
-			"goal": "collect 418.3",
-			"kind": "mixed",
-			"title": "The west hills and the Algaz Station",
-			"level": 12.9,
-			"mobs": [
-				"Wood Lurker 17-18"
-			],
-			"reason": "players do it (17 people, median 13); the 2 who died there fought other mobs (Elder Black Bear, Mountain Boar, Mountaineer Kamdar), not Wood Lurker",
-			"evidence": "route level 12.9; Wood Lurker 17-18; recordings (2026-11-11): done by 17 people at 11-16 (median 13), 2 people died within 60 yd (median level 13), 1 abandoned"
 		},
 		{
 			"key": "forever/alliance/gnome/01-dun-morogh.guide|kill 99160.1|over",
@@ -5443,19 +5298,6 @@
 			"evidence": "route level 45.1 (experimental route choices' model); Magram Necrokhan 45-45 x3, Corpsefeeder 45-45 x4; recordings (2026-11-15): done by 2 people (median 43.94), 1 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/30-40/05-arathi-highlands.guide|kill 1396.3|pack",
-			"guide": "forever/alliance/30-40/05-arathi-highlands.guide",
-			"goal": "kill 1396.3",
-			"kind": "pack",
-			"title": "The western swamp",
-			"level": 36.5,
-			"mobs": [
-				"6 spawns 38+"
-			],
-			"reason": "the Swamp Jaguars (36-37) the quest asks for, at the route's 36.5; a pack of six spawns of 38 and over nearby",
-			"evidence": "route level 36.5; 6 spawns 38+; recordings (2026-11-15): done by 26 (median 37.76), deaths 2, abandons 0"
-		},
-		{
 			"key": "forever/alliance/30-40/05-arathi-highlands.guide|collect 93430.1|rare",
 			"guide": "forever/alliance/30-40/05-arathi-highlands.guide",
 			"goal": "collect 93430.1",
@@ -5719,19 +5561,6 @@
 			"evidence": "route level 58.4 (Alliance route after fix round 1, rested level model); Xil'xix 62-62; recordings (2026-11-15): done by 0 (median null), deaths 0, abandons 0"
 		},
 		{
-			"key": "forever/alliance/30-40/06-badlands.guide|collect 1108.1|pack",
-			"guide": "forever/alliance/30-40/06-badlands.guide",
-			"goal": "collect 1108.1",
-			"kind": "pack",
-			"title": "Agmond's End: kill these as you meet them",
-			"level": 37.8,
-			"mobs": [
-				"16 spawns 39+"
-			],
-			"reason": "Agmond's End's trogg camp: the step's Careful tip names the Stonevault Bonesnappers (39-40) and Shamans (40-41) and says to pull from the camp's edge, one at a time; the level model puts players at 37.8, their recordings at 40.8 (32 people, 2 deaths)",
-			"evidence": "route level 37.8 (Alliance route after fix round 2, level model without grinding before an accept); 16 spawns 39+; recordings (2026-11-16): done by 32 (median 40.85), deaths 2, abandons 2"
-		},
-		{
 			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 87295.1|over",
 			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
 			"goal": "collect 87295.1",
@@ -5876,19 +5705,6 @@
 			"evidence": "route level 6; Ukorsbane 8-8; recordings (2026-11-16): done by 52 (median 6.02), deaths 1, abandons 1"
 		},
 		{
-			"key": "forever/alliance/02-westfall.guide|collect 38.3|over",
-			"guide": "forever/alliance/02-westfall.guide",
-			"goal": "collect 38.3",
-			"kind": "over",
-			"title": "Goretusk Snouts",
-			"level": 14.4,
-			"mobs": [
-				"Vultros 26-26 x2"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 14.4; Vultros 26-26 x2; data change: points Vultros(16->24); recordings (2026-11-17): done by 85 (median 13.68), deaths 2, abandons 7"
-		},
-		{
 			"key": "forever/alliance/02-westfall.guide|collect 92744.1|rare",
 			"guide": "forever/alliance/02-westfall.guide",
 			"goal": "collect 92744.1",
@@ -5926,20 +5742,6 @@
 			],
 			"reason": "Harvest Golem V000-A (60, elite) is a real Forever NPC players meet hostile in the middle of Westfall (around 50-54,37-44); it neither drops the meat nor stands at the vultures' camp: the goal's fourth spot moved next to one of its points when the 0.4.1 data added the Greater Fleshripper (16) as a source",
 			"evidence": "route level 15.5; Harvest Golem V000-A 60-60; its points come from QuestieDB's Forever data (13 -> 20, the one near this spot was there in 0.4.0.1); 4 people met it, nobody died to it; recordings (2026-11-17): done by 78 (median 14.22), deaths 3, abandons 7"
-		},
-		{
-			"key": "forever/alliance/02-westfall.guide|collect 153.1|over",
-			"guide": "forever/alliance/02-westfall.guide",
-			"goal": "collect 153.1",
-			"kind": "over",
-			"title": "Finish the Red Leather Bandanas",
-			"level": 17.2,
-			"mobs": [
-				"Vultros 26-26",
-				"Electrostatic Discharge Shielding 60-60"
-			],
-			"reason": "Vultros (26) is the road's rare, a kill-as-you-meet-them step; Electrostatic Discharge Shielding (211954, 60) is a Season of Discovery leftover players see as a hostile unit but never fight",
-			"evidence": "rec.py npc 211954 (live archive, 8 Dec): seen hostile by 8 people, killed 0 times by 0 people, at Sentinel Hill and Tirisfal; earlier review: route level 16; Vultros 26-26 x2; data change: points Vultros(16->24); recordings (2026-11-17): done by 85 (median 14.46), deaths 5, abandons 4"
 		},
 		{
 			"key": "forever/alliance/02-westfall.guide|collect 1644.1|over",
@@ -6086,19 +5888,6 @@
 			"evidence": "route level 31.1; Nightveiled Rotheap 31-32; data change: the mobs' spawn points re-derived (moved, same templates); recordings (2026-11-17): done by 50 (median 29.13), deaths 8, abandons 2"
 		},
 		{
-			"key": "forever/alliance/30-40/04b-stranglethorn-vale.guide|kill 195.1|over",
-			"guide": "forever/alliance/30-40/04b-stranglethorn-vale.guide",
-			"goal": "kill 195.1",
-			"kind": "over",
-			"title": "The Lashtail raptors",
-			"level": 35.5,
-			"mobs": [
-				"Grom'gol Ravager 55-55 x2"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 35.5; Grom'gol Ravager 55-55 x2; data change: points Grom'gol Ravager(13->15) rank Grom'gol Ravager(undefined->0); recordings (2026-11-17): done by 74 (median 36.23), deaths 2, abandons 4"
-		},
-		{
 			"key": "forever/alliance/30-40/05-arathi-highlands.guide|complete 93585|over",
 			"guide": "forever/alliance/30-40/05-arathi-highlands.guide",
 			"goal": "complete 93585",
@@ -6176,48 +5965,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 37.8; Anathemus 45-45, Zaricotl 55-56 x2; data change: the goal's spots re-derived points Anathemus(1->22) points Zaricotl(3->24); recordings (2026-11-17): done by 30 (median 40.56), deaths 2, abandons 4"
-		},
-		{
-			"key": "forever/alliance/30-40/06-badlands.guide|collect 1108.1|rare",
-			"guide": "forever/alliance/30-40/06-badlands.guide",
-			"goal": "collect 1108.1",
-			"kind": "rare",
-			"title": "Agmond's End: kill these as you meet them",
-			"level": 37.8,
-			"mobs": [
-				"Anathemus 45-45 x3",
-				"Zaricotl 55-56"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 37.8; Anathemus 45-45 x3, Zaricotl 55-56; data change: points Anathemus(1->22) points Zaricotl(3->24); recordings (2026-11-17): done by 32 (median 40.85), deaths 2, abandons 2"
-		},
-		{
-			"key": "forever/alliance/30-40/06-badlands.guide|kill 739.2|rare",
-			"guide": "forever/alliance/30-40/06-badlands.guide",
-			"goal": "kill 739.2",
-			"kind": "rare",
-			"title": "Agmond's End: kill these as you meet them",
-			"level": 37.8,
-			"mobs": [
-				"Anathemus 45-45 x3",
-				"Zaricotl 55-56"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 37.8; Anathemus 45-45 x3, Zaricotl 55-56; data change: points Anathemus(1->22) points Zaricotl(3->24); recordings (2026-11-17): done by 26 (median 40.88), deaths 2, abandons 3"
-		},
-		{
-			"key": "forever/alliance/30-40/06-badlands.guide|collect 97617.1|rare",
-			"guide": "forever/alliance/30-40/06-badlands.guide",
-			"goal": "collect 97617.1",
-			"kind": "rare",
-			"title": "Agmond's End: kill these as you meet them",
-			"level": 37.8,
-			"mobs": [
-				"Anathemus 45-45 x3",
-				"Zaricotl 55-56"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 37.8; Anathemus 45-45 x3, Zaricotl 55-56; data change: points Anathemus(1->22) points Zaricotl(3->24); recordings (2026-11-17): done by 4 (median 40.71), deaths 2, abandons 1"
 		},
 		{
 			"key": "forever/alliance/30-40/06-badlands.guide|collect 733.1|rare",
@@ -7477,7 +7224,7 @@
 				"Commander Felstrom 32-32 x8",
 				"Mor'Ladim 35-35 x2"
 			],
-			"reason": "warned at the step: its tip names Mor'Ladim (35, elite) and Commander Felstrom (32, rare); the step is held to level 28 and the skeletons it needs are 26-29. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); Commander Felstrom 32-32 x8, Mor'Ladim 35-35 x2; recordings (2026-11-20 index): done by 45 (median 29.25), deaths 2, abandons 5"
 		},
 		{
@@ -7491,7 +7238,7 @@
 				"Mor'Ladim 35-35 x2",
 				"Morbent Fel 32-32"
 			],
-			"reason": "warned at the step: its tip names Mor'Ladim (35, elite) and Commander Felstrom (32, rare); the step is held to level 28 and the skeletons it needs are 26-29. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); Mor'Ladim 35-35 x2, Morbent Fel 32-32; recordings (2026-11-20 index): done by 45 (median 29.25), deaths 2, abandons 5"
 		},
 		{
@@ -7504,7 +7251,7 @@
 			"mobs": [
 				"Commander Felstrom 32-32 x8"
 			],
-			"reason": "warned at the step: its tip names Commander Felstrom (32, rare), which the goal doesn't need. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); Commander Felstrom 32-32 x8; recordings (2026-11-20 index): done by 45 (median 29.25), deaths 2, abandons 5"
 		},
 		{
@@ -7517,7 +7264,7 @@
 			"mobs": [
 				"11 spawns 30+"
 			],
-			"reason": "the goal's skeletons stand close together (26-29, the tip says to pull one at a time); the step is held to level 28 and the 31+ spawns stand deeper in. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); 11 spawns 30+; recordings (2026-11-20 index): done by 45 (median 29.25), deaths 2, abandons 5"
 		},
 		{
@@ -7531,7 +7278,7 @@
 				"Mor'Ladim 35-35",
 				"Morbent Fel 32-32"
 			],
-			"reason": "warned at the step: its tip names Mor'Ladim (35, elite) and Commander Felstrom (32, rare); the step is held to level 28 and the skeletons it needs are 26-29. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); Mor'Ladim 35-35, Morbent Fel 32-32; recordings (2026-11-20 index): done by 45 (median 29.22), deaths 5, abandons 5"
 		},
 		{
@@ -7544,7 +7291,7 @@
 			"mobs": [
 				"Commander Felstrom 32-32 x12"
 			],
-			"reason": "warned at the step: its tip names Commander Felstrom (32, rare), which the goal doesn't need. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); Commander Felstrom 32-32 x12; recordings (2026-11-20 index): done by 45 (median 29.22), deaths 5, abandons 5"
 		},
 		{
@@ -7557,7 +7304,7 @@
 			"mobs": [
 				"14 spawns 30+"
 			],
-			"reason": "the goal's skeletons stand close together (26-29, the tip says to pull one at a time); the step is held to level 28 and the 31+ spawns stand deeper in. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); 14 spawns 30+; recordings (2026-11-20 index): done by 45 (median 29.22), deaths 5, abandons 5"
 		},
 		{
@@ -7570,7 +7317,7 @@
 			"mobs": [
 				"Mor'Ladim 35-35"
 			],
-			"reason": "warned at the step: its tip names Mor'Ladim (35, elite) and Commander Felstrom (32, rare); the step is held to level 28 and the skeletons it needs are 26-29. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); Mor'Ladim 35-35; recordings (2026-11-20 index): done by 45 (median 29.29), deaths 4, abandons 5"
 		},
 		{
@@ -7583,7 +7330,7 @@
 			"mobs": [
 				"Commander Felstrom 32-32 x12"
 			],
-			"reason": "warned at the step: its tip names Commander Felstrom (32, rare), which the goal doesn't need. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); Commander Felstrom 32-32 x12; recordings (2026-11-20 index): done by 45 (median 29.29), deaths 4, abandons 5"
 		},
 		{
@@ -7596,7 +7343,7 @@
 			"mobs": [
 				"13 spawns 30+"
 			],
-			"reason": "the goal's skeletons stand close together (26-29, the tip says to pull one at a time); the step is held to level 28 and the 31+ spawns stand deeper in. Since the 2026-11-20 round this work is on the guide's second Duskwood loop (about 28.3-28.8) instead of the Duskwood return guide (about 29.7).",
+			"reason": "single strong mob among normal spawns; players watch for it",
 			"evidence": "route level 28.8 (level model on the integrated Alliance route, 2026-11-20); 13 spawns 30+; recordings (2026-11-20 index): done by 45 (median 29.29), deaths 4, abandons 5"
 		},
 		{
@@ -9773,19 +9520,6 @@
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 16.5 (0.4.4 model 16.05); Harvest Golem V000-A 60-60; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
 		},
 		{
-			"key": "forever/alliance/02-westfall.guide|collect 153.1|pack",
-			"guide": "forever/alliance/02-westfall.guide",
-			"goal": "collect 153.1",
-			"kind": "pack",
-			"title": "Finish the Red Leather Bandanas",
-			"level": 17.2,
-			"mobs": [
-				"8 spawns 19+"
-			],
-			"reason": "the 19+ spawns west of Sentinel Hill are Electrostatic Discharge Shielding (211954, 60): a Season of Discovery leftover in QuestieDB's data that players see as a hostile unit but never fight; the Defias Trappers the step sends you to are 14-15",
-			"evidence": "rec.py npc 211954 (live archive, 8 Dec): seen hostile by 8 people, killed 0 times by 0 people; its spots at Sentinel Hill (Westfall 52-56,34-49) and Tirisfal; the pinned census (13,918 sessions) settled it \"not there\" (249 people ran by)"
-		},
-		{
 			"key": "forever/alliance/02-westfall.guide|complete 97923|rare",
 			"guide": "forever/alliance/02-westfall.guide",
 			"goal": "complete 97923",
@@ -9905,19 +9639,6 @@
 			],
 			"reason": "warned at the step: its tip names Mor'Ladim (Raven Hill Cemetery); Grant's Mace is an optional chance drop from the skeletons there since #4178",
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). The same step's other goals (323.1-3) are in the baseline with Mor'Ladim: done by 26 people at 24-31, 5-6 died within 60 yd (recordings 2026-11-11)"
-		},
-		{
-			"key": "forever/alliance/30-40/05-arathi-highlands.guide|collect 512.1|over",
-			"guide": "forever/alliance/30-40/05-arathi-highlands.guide",
-			"goal": "collect 512.1",
-			"kind": "over",
-			"title": "Strahnbrad: kill these as you meet them",
-			"level": 38.1,
-			"mobs": [
-				"Narillasanz 44-44"
-			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 38.1 (0.4.4 model 38.32); Narillasanz 44-44 x2; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
 		},
 		{
 			"key": "forever/alliance/40-50/01b-riverglades.guide|use 95642.1|elite",
