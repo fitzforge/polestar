@@ -2,7 +2,7 @@
 guide forever/alliance/50-60/01-burning-steppes
 title Azshara, Blasted Lands & Burning Steppes
 faction Alliance
-levels 50-52
+levels 50-51
 zone Burning Steppes
 next forever/alliance/50-60/02-felwood
 pitch South-west Azshara and Saria Fairmoon first, then the Blasted Lands and the Burning Steppes, then northern Azshara.
@@ -11,20 +11,21 @@ pitch South-west Azshara and Saria Fairmoon first, then the Blasted Lands and th
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Order: starts on Kalimdor from Un'Goro by flying to Astranaar for south-west Azshara's level 45-49 quests
-# (Shadowsong Shrine, Talrendis Point, Gettin' Buzzed 89013), Saria Fairmoon's chain (88821-89470) and Arcane Runes
-# (3449 -> 3461), then hearths to Ironforge (class quests, training, Archesonus), flies straight to Nethergarde Keep
-# for the Blasted Lands (45-51 beasts and Fallen Hero) and north to Morgan's Vigil for the Burning Steppes (Dreadmaul
-# Rock, Flame Crest, Cyrus) at 51+ instead of 50.1, then flies Menethil Harbor -> boat Auberdine -> Talrendis Point for
-# northern Azshara (Eldarath 88809, Ekkal 86746, Kim'jael 3601, Shattered Strand 5534, plus Priest and Mage class
-# chains) at 51.3+, ending at Talrendis Point beside Felwood.
+# (Shadowsong Shrine, Talrendis Point, Gettin' Buzzed 89013), Saria Fairmoon's chain (88821, 88917, 88884), Eldarath
+# Relics (88809.1) and Arcane Runes (3449 -> 3461), then hearths to Ironforge (class quests, training, Archesonus),
+# flies straight to Nethergarde Keep for the Blasted Lands (45-51 beasts and Fallen Hero) and north to Morgan's Vigil
+# for the Burning Steppes (Flame Crest broodlings 4726 before Dreadmaul Rock 3823, Cyrus 4022) at 51+ instead of 50.1,
+# then flies Menethil Harbor -> boat Auberdine -> Talrendis Point for northern Azshara (Lord Sarthiss 88809.2, Ekkal
+# 86746, Kim'jael 3601, Shattered Strand 5534, Razorgill 89037, plus Priest and Mage class chains) at 51.2+, ending at
+# Talrendis Point beside Felwood.
 # No Chillwind Camp detour: 50-60/04 does Clear the Way (5090, 5092, 5215, 5216) on its own Chillwind arrival; The
 # Orphan (96797) and its Blasted Lands follow-ups (96798-96812) are left out because Alterac is no longer crossed
 # before Nethergarde Keep.
 # Since the 2026-11-20 fix pass the guide no longer goes up to Darnassus: Erelas' feathers (3661), Jenal's soil (3764,
 # then Fandral's 3781) and Gracina's Rise of the Silithid (162) go in on the Felwood guide's Darnassus stop, which
 # walks past all three (Darnassus 3 visits -> 2).
-# Added here: A Taste of Flame (4023), Gettin' Buzzed (89013), and Saria Fairmoon's chain (88821, 88917, 88884, 89037,
-# 89038, 89053, 89470).
+# Added here: A Taste of Flame (4023), Gettin' Buzzed (89013), and Saria Fairmoon's chain (88821, 88917, 88884, 89037;
+# A Monumental Task 89038 is left out because Mark of the Queen sits right beside level 54-55 Spitelash Enchantresses).
 # A Taste of Flame (4022) instead for the group that did Velarok's chain to Trinkets... (3481) in 40-50/06: the hoard it
 # gives holds the Black Dragonflight Molt, so Cyrus takes it at once with no drake to fight.
 # Petty Squabbles (2783) and A Tale of Sorrow (2801), 5,100 XP: Ardalan in Nethergarde Keep, where the flight lands,
@@ -43,9 +44,7 @@ pitch South-west Azshara and Saria Fairmoon first, then the Blasted Lands and th
 step Fly to Astranaar
   when !zone "Azshara"
   when !zone "Ashenvale"
-  zone Un'Goro Crater
   tip From Marshal's Refuge, fly north to Astranaar to clear south-west Azshara's lower-level quests before heading to Ironforge.
-  goto 45.2,5.8 "Marshal's Refuge flight master"
   fly "Astranaar"
   zone Ashenvale
 
@@ -103,7 +102,7 @@ step Shadowsong Shrine
 
 step Honey Wasps
   zone Azshara
-  tip The Honey Wasps (47-49) swarm the hills north of Talrendis Point: use Berdun's Pellet Gun on the hives and kill the wasps for Wild Honey.
+  tip The Honey Wasps (47-49) swarm the hills north of Talrendis Point: knock down the hives and kill the wasps for Wild Honey.
   use 238501 quest 89013.1 @18.6,55.5 map 1447
   collect 238503 quest 89013.1        -- Wild Honey
 
@@ -152,7 +151,6 @@ step Saria Fairmoon
 
 step Ravencrest Monument
   when turnedin 3451
-  zone Azshara
   tip Swim to the small island off the southern tip of Azshara: if Pilot Xiggs Fuselighter isn't there, fire your Standard Issue Flare Gun to signal him, and wait for him to land. Then hearth to Ironforge.
   turnin 3449
   accept 3461                         -- Tymor in Ironforge, on the Western Plaguelands guide's Ironforge stop: keep it
@@ -318,14 +316,15 @@ step Blasted Lands: kill these as you meet them
   collect 8393 quest 2583
   collect 8393 quest 2585
   collect 280181 quest 87295.1 @60.9,27.8 map 1419 -- Redstone Basilisk Scale, from the Redstone Basilisks south-west of the keep
-  collect 10593                       -- Imperfect Draenethyst Fragment, for Kum'isha the Collector
 
 step Kum'isha the Collector
+  when has 10593
   zone Blasted Lands
   tip Kum'isha waits at the Rise of the Defiler, the hill south-west of the keep. The Blasted Lands mobs on the way drop the Imperfect Draenethyst Fragments; bring her what you have. Come at her hill straight from the keep, along the road, and leave by the same way.
   tip Careful: Felcular, Razelikh the Defiler and Ilifar are all level 60 elites. Razelikh casts Mana Burn, Strong Cleave and Decimate, and as its health drops it adds Razelikh's Tear, Flames of Chaos and then Enrage at 15%.
   tip Careful: Vek'zol, a level 55 elite, stands by Kum'isha's hill (about 50,35) and to the west (about 39,32), and the Dreadmaul and Shadowsworn camps around it are 53-55: take the fragments from the mobs on the way from the keep, not beside him.
   accept 3501                         -- Kum'isha the Collector walks around here: look inside the circle on the map
+  collect 10593 quest 3501.1
   turnin 3501
 
 step The bloodmages

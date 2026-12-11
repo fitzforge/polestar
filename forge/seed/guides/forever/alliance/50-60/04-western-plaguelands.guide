@@ -2,7 +2,7 @@
 guide forever/alliance/50-60/04-western-plaguelands
 title Western & Eastern Plaguelands
 faction Alliance
-levels 55-56
+levels 54-56
 zone Western Plaguelands
 next forever/50-60/mount-hyjal
 
@@ -339,13 +339,6 @@ step Andorhal
   tip Careful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets, and Araj the Summoner (61, elite) stands in the middle of town: stay to the western side and let them pass.
   collect 12900 quest 5154.1 @43.4,69.9 map 1422 -- Annals of Darrowshire
 
-step Araj the Summoner
-  when group 211
-  when onquest 211
-  zone Western Plaguelands
-  tip Araj the Summoner is a level 61 elite with level 60 Spectral Attendants in the center of Andorhal: fight him with a group and loot his phylactery.
-  collect 17114 quest 211.1           -- Araj's Phylactery Shard
-
 step Andorhal's grain silos
   loop
   tip Use the Temporal Displacer by each grain silo on the north side of town to draw out Temporal Parasites, one silo after another.
@@ -356,6 +349,13 @@ step Andorhal's grain silos
   goto 48.45,62.81 r 8
   use 12627 quest 4971.1              -- Temporal Displacer
   kill 10717 quest 4971.1             -- Temporal Parasite
+
+step Araj the Summoner
+  when group 211
+  when onquest 211
+  zone Western Plaguelands
+  tip Araj the Summoner is a level 61 elite with level 60 Spectral Attendants in the center of Andorhal: fight him with a group and loot his phylactery.
+  collect 17114 quest 211.1           -- Araj's Phylactery Shard
 
 step Chromie
   turnin 4971                         -- Upstairs
@@ -518,6 +518,7 @@ step Tirion Fordring
   accept 5845                         -- Of Lost Honor: the symbol lies underwater in the lake south of the Plaguewood
 
 step Eastern Plaguelands
+  when onquest 5845
   zone Eastern Plaguelands
   tip Ride to the lake south of the Plaguewood, north-west of Light's Hope Chapel.
   goto 71.3,34.0 "The lake for Of Lost Honor"

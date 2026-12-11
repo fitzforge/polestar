@@ -9,6 +9,7 @@ pitch Silithus: Cenarion Hold's quests, to 60.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: no bind at Everlook: Cenarion Hold is bound on arrival in Silithus, and Everlook's opening loop returns on foot.
 # Order: after Mount Hyjal, finishes the high-level Winterspring errands right from Everlook at 58-59 (A Little Luck
 # 6606 -> Luck Be With You 969, Shroud of the Winter Wilds 92859, Missing Mail 93406, Yetis part 2 977 -> part 3 5163,
 # Winterfall Activity 8464 east of town, Enraged Wildkin 4864 and Ranshalla 979 -> 4901 at Mazthoril, Frostmaul Shards
@@ -22,29 +23,39 @@ pitch Silithus: Cenarion Hold's quests, to 60.
 
 # ---------------------------------------------------------------- Everlook
 
+step Innkeeper Vizzie
+  when zone "Winterspring"
+  when turnedin 93197
+  zone Winterspring
+  tip Back from Mount Hyjal in Everlook: Innkeeper Vizzie's mail went astray in the hills east of town, where the Ice Thistle yetis carry it off.
+  accept 93406                        -- Innkeeper Vizzie
+
 step Everlook
   when zone "Winterspring"
   zone Winterspring
-  tip Back from Mount Hyjal in Everlook: take Harlo's A Little Luck to Witch Doctor Mau'ari for Luck Be With You, and Evie Whirlbrew's Shroud of the Winter Wilds before heading east and south.
+  tip Take Harlo's A Little Luck to Witch Doctor Mau'ari for Luck Be With You, and Evie Whirlbrew's Shroud of the Winter Wilds before heading east and south.
   accept 6606                         -- Harlo Wigglesworth
   turnin 6606                         -- Witch Doctor Mau'ari
   accept 969                          -- Witch Doctor Mau'ari
   accept 92859                        -- Evie Whirlbrew: Chimaera Fur and Owl Feathers
 
-step Innkeeper Vizzie
-  when zone "Winterspring"
-  when turnedin 93197
-  zone Winterspring
-  tip Innkeeper Vizzie's mail went astray in the hills east of town, where the Ice Thistle yetis carry it off.
-  accept 93406                        -- Innkeeper Vizzie
-
-step Missing Mail, Yetis, Chimaeras and Winterfall Village
+step Missing Mail and Chimaera Fur
   when zone "Winterspring"
   zone Winterspring
-  tip East of Everlook: loot Missing Mail from the Ice Thistle yetis, Pristine Yeti Horns from the Matriarchs (56-57) and Chillwind Chimaera Fur from the chimaeras along the hills, then clear Winterfall Village just east of them for Salfa (55-58). Keep five Winterfall Spirit Beads if they drop for Salfa.
+  tip East of Everlook: loot Missing Mail from the Ice Thistle yetis and Chillwind Chimaera Fur from the chimaeras along the hills.
   collect 258323 x4 quest 93406       -- Missing Mail
-  collect 12367 quest 977.1           -- Pristine Yeti Horn, from Ice Thistle Matriarchs and Patriarchs
   collect 281241 x5 quest 92859.1     -- Chillwind Chimaera Fur
+
+step Pristine Yeti Horns
+  when onquest 977
+  zone Winterspring
+  tip Loot two Pristine Yeti Horns from the Ice Thistle Matriarchs and Patriarchs in the same hills east of Everlook.
+  collect 12367 quest 977.1           -- Pristine Yeti Horn, from Ice Thistle Matriarchs and Patriarchs
+
+step Winterfall Village
+  when onquest 8464
+  zone Winterspring
+  tip Clear Winterfall Village just east of the yetis for Salfa (55-58), working the western entrance away from High Chief Winterfall. Keep five Winterfall Spirit Beads if they drop for Salfa.
   kill 7439 quest 8464.1 @67.4,35.2 map 1452 -- Winterfall Shaman, western entrance away from High Chief Winterfall
   kill 7440 quest 8464.2              -- Winterfall Den Watcher
   kill 7438 quest 8464.3              -- Winterfall Ursa
@@ -85,6 +96,11 @@ step Everlook hand-ins
   turnin 93406                        -- Innkeeper Vizzie
   turnin 969                          -- Witch Doctor Mau'ari
   turnin 92859                        -- Evie Whirlbrew
+
+step Umi Rumplesnicker
+  when complete 977
+  zone Winterspring
+  tip Hand the Pristine Yeti Horns to Umi Rumplesnicker, take her Mechanical Yeti and scare Legacki right here in Everlook (Sprinkle and Quixxil come on the way south).
   turnin 977                          -- Umi Rumplesnicker
   accept 5163                         -- Are We There, Yeti? part 3: scare Legacki right here, then Sprinkle and Quixxil on the way south
   use 12928 quest 5163.1 @61.5,38.6 map 1452
@@ -133,6 +149,8 @@ step Donova Snowden: Winterfall Runners
   turnin 5087
 
 step Moonglade: A Reliquary of Purity
+  when !zone "Un'Goro Crater"
+  when !zone "Silithus"
   zone Moonglade
   tip Step into Timbermaw Hold and take the north branch into Moonglade to pick up A Reliquary of Purity from Rabine Saturna before riding south through Felwood.
   accept 5527                         -- Rabine Saturna: looted in Southwind Village in Silithus
@@ -170,11 +188,10 @@ step The Emerald Sanctuary
   turnin 939                          -- Eridan Bluewind, inside
   accept 4441                         -- Felbound Ancients: dipped at the Temple of the Moon in Darnassus at the end of this guide
 
-step Astranaar
+step Fly to Gadgetzan
   when onquest 4005
-  zone Ashenvale
-  tip Ride south into Ashenvale to Astranaar and fly to Gadgetzan in Tanaris.
-  goto 34.4,48.0 "Astranaar flight master"
+  zone Felwood
+  tip Ride up to Talonbranch Glade and fly south to Gadgetzan in Tanaris.
   fly "Gadgetzan"
   zone Tanaris
 
@@ -189,14 +206,14 @@ step Gadgetzan: Sprinkle and Pawn Captures Queen
 step Aquementas
   when onquest 4005
   zone Tanaris
-  tip Ride south-east from Gadgetzan to the stone circle in the desert and use Eridan's Book of Aquor to summon Aquementas (54).
+  tip Ride south-east from Gadgetzan to the stone circle in the desert to summon Aquementas (54).
   use 11617 quest 4005.1 @70.4,49.9 map 1446
   collect 11522 quest 4005.1 @70.4,49.9 map 1446 -- Silver Totem of Aquementas
 
 step Pawn Captures Queen
   when onquest 4507
   zone Un'Goro Crater
-  tip Ride west from Tanaris down the ramp into Un'Goro Crater and south-west into the Slithering Scar: use the Gorishi Queen Lure on the crystal to summon the Gorishi Hive Queen (56).
+  tip Ride west from Tanaris down the ramp into Un'Goro Crater and south-west into the Slithering Scar to summon the Gorishi Hive Queen (56).
   use 11833 quest 4507.1 @43.5,81.0 map 1449
   collect 11835 quest 4507.1 @43.9,81.4 map 1449 -- Gorishi Queen Brain
 
@@ -430,8 +447,7 @@ step Nighthaven
   turnin 6844                         -- Umber
   accept 6845
   turnin 6845                         -- Rabine Saturna
-  accept 1185                         -- Umber
-  turnin 1185                         -- Umber
+  turnin 1185 direct                  -- Umber
 
 step Fly to Rut'theran Village
   when onquest 4508,4901,4986
@@ -456,8 +472,8 @@ step Gracina Spiritmight and Idriana
   tip Hand Pestlezugg's report to Gracina Spiritmight in the Temple of the Moon, dip Eridan's Vial in the moonwell beside Tyrande for Felbound Ancients, then collect Idriana's reward in the bank.
   turnin 4508                         -- Gracina Spiritmight
   accept 4510
-  use 11682 quest 4441.1 @38.9,81.4 map 1457 -- Eridan's Vial at the Temple of the Moon pool
-  collect 5646 quest 4441.1 @38.9,81.4 map 1457 -- Vial of Blessed Water
+  use 11682 quest 4441.1 @39.2,85.6 map 1457 -- Eridan's Vial at the Temple of the Moon pool
+  collect 5646 quest 4441.1 @39.2,85.6 map 1457 -- Vial of Blessed Water
   turnin 4510                         -- Idriana
 
 step Cenarion Enclave
@@ -497,6 +513,7 @@ step Emerald Sanctuary: Purified!
   turnin 4441                         -- Eridan Bluewind, inside
   accept 4442
   turnin 4442                         -- Eridan Bluewind, inside
+  note Eridan's next task, {quest:4261}, escorts Arei to {npc:3848} at Forest Song: skip it.
 
 step Level 60
   zone Silithus

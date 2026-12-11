@@ -1083,33 +1083,6 @@
 			"evidence": "route level 48.5; Dark Iron Sentry 48-48 x4, Clunk 48-48; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 5534.1|mixed",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 5534.1",
-			"kind": "mixed",
-			"title": "The Shattered Strand",
-			"level": 50.8,
-			"mobs": [
-				"Spitelash Battlemaster 53-54",
-				"Spitelash Enchantress 54-55"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 50.8; Spitelash Battlemaster 53-54, Spitelash Enchantress 54-55; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|kill 5092.2|rare",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "kill 5092.2",
-			"kind": "rare",
-			"title": "Sorrow Hill: kill these as you meet them",
-			"level": 51,
-			"mobs": [
-				"Lord Maldazzar 56-56"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 51; Lord Maldazzar 56-56; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/alliance/50-60/01-burning-steppes.guide|kill 3823.1|rare",
 			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
 			"goal": "kill 3823.1",
@@ -1231,59 +1204,6 @@
 			"evidence": "route level 52.3; Frenzied Black Drake 54-54; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|rare",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 3501.1",
-			"kind": "rare",
-			"title": "Kum'isha the Collector",
-			"level": 52.5,
-			"mobs": [
-				"Dreadscorn 57-57"
-			],
-			"reason": "a rare near the goal with no recorded deaths at the spot",
-			"evidence": "route level 52.5; Dreadscorn 57-57; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|pack",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 3501.1",
-			"kind": "pack",
-			"title": "Kum'isha the Collector",
-			"level": 52.5,
-			"mobs": [
-				"8 spawns 54+"
-			],
-			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
-			"evidence": "route level 52.5; 8 spawns 54+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|mixed",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 3501.1",
-			"kind": "mixed",
-			"title": "Kum'isha the Collector",
-			"level": 52.5,
-			"mobs": [
-				"Servant of Razelikh 57-57",
-				"Servant of Sevine 55-56"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 52.5; Servant of Razelikh 57-57, Servant of Sevine 55-56; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|elite",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 3501.1",
-			"kind": "elite",
-			"title": "Kum'isha the Collector",
-			"level": 52.5,
-			"mobs": [
-				"Vek'zol 55-55 x2"
-			],
-			"reason": "warned at the step: its tip names Vek'zol",
-			"evidence": "route level 52.5; Vek'zol 55-55 x2; recordings (2026-11-13): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/alliance/50-60/02-felwood.guide|kill 5156.1|elite",
 			"guide": "forever/alliance/50-60/02-felwood.guide",
 			"goal": "kill 5156.1",
@@ -1349,45 +1269,6 @@
 			"evidence": "route level 52.9; Dessecus 56-56; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/50-60/02-felwood.guide|kill 8461.2|over",
-			"guide": "forever/alliance/50-60/02-felwood.guide",
-			"goal": "kill 8461.2",
-			"kind": "over",
-			"title": "Felpaw Village",
-			"level": 53,
-			"mobs": [
-				"Chieftain Bloodmaw 56-56 x2"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 53; Chieftain Bloodmaw 56-56 x2; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/02-felwood.guide|kill 8461.2|pack",
-			"guide": "forever/alliance/50-60/02-felwood.guide",
-			"goal": "kill 8461.2",
-			"kind": "pack",
-			"title": "Felpaw Village",
-			"level": 53,
-			"mobs": [
-				"21 spawns 54+"
-			],
-			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
-			"evidence": "route level 53; 21 spawns 54+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/02-felwood.guide|kill 8461.3|pack",
-			"guide": "forever/alliance/50-60/02-felwood.guide",
-			"goal": "kill 8461.3",
-			"kind": "pack",
-			"title": "Felpaw Village",
-			"level": 53,
-			"mobs": [
-				"7 spawns 54+"
-			],
-			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
-			"evidence": "route level 53; 7 spawns 54+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/alliance/50-60/03-winterspring.guide|collect 978.1|over",
 			"guide": "forever/alliance/50-60/03-winterspring.guide",
 			"goal": "collect 978.1",
@@ -1399,19 +1280,6 @@
 			],
 			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
 			"evidence": "route level 53.3; Winterspring Screecher 57-59 x2; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/03-winterspring.guide|collect 4809.1|rare",
-			"guide": "forever/alliance/50-60/03-winterspring.guide",
-			"goal": "collect 4809.1",
-			"kind": "rare",
-			"title": "Ice Thistle Hills: kill these as you meet them",
-			"level": 53.4,
-			"mobs": [
-				"Azurous 59-59"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 53.4; Azurous 59-59; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/alliance/50-60/03-winterspring.guide|collect 5245.1|rare",
@@ -1518,19 +1386,6 @@
 			"evidence": "route level 55.8; Skeletal Warlord 56-57; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|collect 5154.1|over",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "collect 5154.1",
-			"kind": "over",
-			"title": "Andorhal",
-			"level": 55.8,
-			"mobs": [
-				"Fallen Hero 58-59 x2"
-			],
-			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
-			"evidence": "route level 55.8; Fallen Hero 58-59 x2; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/alliance/50-60/04-western-plaguelands.guide|collect 5537.1|elite",
 			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
 			"goal": "collect 5537.1",
@@ -1542,19 +1397,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
 			"evidence": "route level 56.1; Skeletal Warlord 56-57; recordings (2026-11-11): no objective ticks, 1 people died within 60 yd (median level 16), 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|collect 211.1|over",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "collect 211.1",
-			"kind": "over",
-			"title": "Sorrow Hill: kill these as you meet them",
-			"level": 56.1,
-			"mobs": [
-				"Spectral Attendant 60-60 x2"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 56.1; Spectral Attendant 60-60 x2; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/alliance/50-60/04-western-plaguelands.guide|collect 4972.1|elite",
@@ -8194,19 +8036,6 @@
 			"evidence": "route level 50.3 (level model on the integrated Alliance route, 2026-11-20); Clack the Reaver 53-53, Akubar the Seer 54-54; recordings (2026-11-20 index): done by 1 (median 47.35), deaths 0, abandons 0"
 		},
 		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|over",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 3501.1",
-			"kind": "over",
-			"title": "Kum'isha the Collector",
-			"level": 50.5,
-			"mobs": [
-				"Vek'zol 55-55 x2"
-			],
-			"reason": "warned at the step: its Careful tip names Vek'zol (55, elite) by Kum'isha's hill and says to take the fragments on the way from the keep",
-			"evidence": "route level 50.5 (level model on the integrated Alliance route, 2026-11-20); Vek'zol 55-55 x2; recordings (2026-11-20 index): done by 0 (median null), deaths 0, abandons 2"
-		},
-		{
 			"key": "forever/alliance/50-60/02-felwood.guide|kill 5156.1|pack",
 			"guide": "forever/alliance/50-60/02-felwood.guide",
 			"goal": "kill 5156.1",
@@ -8246,19 +8075,6 @@
 			"evidence": "route level 51.9 (level model on the integrated Alliance route, 2026-11-20); 8 spawns 53+; recordings (2026-11-20 index): done by 0 (median null), deaths 0, abandons 0"
 		},
 		{
-			"key": "forever/alliance/50-60/02-felwood.guide|kill 4906.1|pack",
-			"guide": "forever/alliance/50-60/02-felwood.guide",
-			"goal": "kill 4906.1",
-			"kind": "pack",
-			"title": "Jadefire Run: kill these as you meet them",
-			"level": 51.9,
-			"mobs": [
-				"19 spawns 53+"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight; its Careful tip names Xavaric (55) and his Hellcallers (53-54)",
-			"evidence": "route level 51.9 (level model on the integrated Alliance route, 2026-11-20); 19 spawns 53+; recordings (2026-11-20 index): done by 0 (median null), deaths 0, abandons 0"
-		},
-		{
 			"key": "forever/alliance/50-60/03-winterspring.guide|kill 5082.2|over",
 			"guide": "forever/alliance/50-60/03-winterspring.guide",
 			"goal": "kill 5082.2",
@@ -8270,19 +8086,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which furbolgs to fight; its Careful tip says to take the camp from its edge, one at a time",
 			"evidence": "route level 52.7 (level model on the integrated Alliance route, 2026-11-20); Winterfall Shaman 56-57 x2; recordings (2026-11-20 index): done by 4 (median 54.03), deaths 0, abandons 0"
-		},
-		{
-			"key": "forever/alliance/50-60/03-winterspring.guide|kill 5082.3|pack",
-			"guide": "forever/alliance/50-60/03-winterspring.guide",
-			"goal": "kill 5082.3",
-			"kind": "pack",
-			"title": "Frostfire Hot Springs: kill these as you meet them",
-			"level": 52.7,
-			"mobs": [
-				"13 spawns 54+"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which furbolgs to fight; its Careful tip says to take the camp from its edge, one at a time",
-			"evidence": "route level 52.7 (level model on the integrated Alliance route, 2026-11-20); 13 spawns 54+; recordings (2026-11-20 index): done by 4 (median 54.03), deaths 0, abandons 0"
 		},
 		{
 			"key": "forever/alliance/50-60/03-winterspring.guide|kill 4501.2|rare",
@@ -8322,32 +8125,6 @@
 			],
 			"reason": "warned at the step: its Careful tip names Gruff (57), a rare devilsaur, and where he prowls",
 			"evidence": "route level 53.5 (level model on the integrated Alliance route, 2026-11-20); Gruff 57-57; recordings (2026-11-20 index): done by 11 (median 51.96), deaths 0, abandons 1"
-		},
-		{
-			"key": "forever/alliance/50-60/03-winterspring.guide|collect 5086.1|over",
-			"guide": "forever/alliance/50-60/03-winterspring.guide",
-			"goal": "collect 5086.1",
-			"kind": "over",
-			"title": "Toxic Horrors",
-			"level": 54.7,
-			"mobs": [
-				"Ancient Irontree Walker 59-59 x9"
-			],
-			"reason": "warned at the step: its Careful tip names the Ancient Irontree Walkers (59, elites) and where to work the Horrors one at a time",
-			"evidence": "route level 54.7 (level model on the integrated Alliance route, 2026-11-20); Ancient Irontree Walker 59-59 x9; recordings (2026-11-20 index): done by 1 (median 56.38), deaths 0, abandons 0"
-		},
-		{
-			"key": "forever/alliance/50-60/03-winterspring.guide|collect 5086.1|elite",
-			"guide": "forever/alliance/50-60/03-winterspring.guide",
-			"goal": "collect 5086.1",
-			"kind": "elite",
-			"title": "Toxic Horrors",
-			"level": 54.7,
-			"mobs": [
-				"Ancient Irontree Walker 59-59 x9"
-			],
-			"reason": "warned at the step: its Careful tip names the Ancient Irontree Walkers (59, elites) and where to work the Horrors one at a time",
-			"evidence": "route level 54.7 (level model on the integrated Alliance route, 2026-11-20); Ancient Irontree Walker 59-59 x9; recordings (2026-11-20 index): done by 1 (median 56.38), deaths 0, abandons 0"
 		},
 		{
 			"key": "forever/alliance/50-60/06-silithus.guide|kill 8280.1|elite",
@@ -10074,45 +9851,6 @@
 			],
 			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 51.3 (0.4.4 model 51.27); Blackmaw Thrall 55-57 x3; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
-		},
-		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 8251.1|over",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 8251.1",
-			"kind": "over",
-			"title": "Kim'jael",
-			"level": 51.3,
-			"mobs": [
-				"Blackmaw Thrall 55-57"
-			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 51.3 (0.4.4 model 51.54); Blackmaw Thrall 55-57 x2; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
-		},
-		{
-			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 8251.1|elite",
-			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
-			"goal": "collect 8251.1",
-			"kind": "elite",
-			"title": "Kim'jael",
-			"level": 51.3,
-			"mobs": [
-				"Blackmaw Thrall 55-57"
-			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 51.3 (0.4.4 model 51.54); Blackmaw Thrall 55-57 x2; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
-		},
-		{
-			"key": "forever/alliance/50-60/02-felwood.guide|collect 939.1|pack",
-			"guide": "forever/alliance/50-60/02-felwood.guide",
-			"goal": "collect 939.1",
-			"kind": "pack",
-			"title": "Jadefire Run: kill these as you meet them",
-			"level": 51.9,
-			"mobs": [
-				"17 spawns 53+"
-			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 51.9 (0.4.4 model 52.13); 17 spawns 53+; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
 		},
 		{
 			"key": "forever/alliance/50-60/03-winterspring.guide|use 5245.1|rare",

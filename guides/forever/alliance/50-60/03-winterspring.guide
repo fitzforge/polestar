@@ -2,7 +2,7 @@
 guide forever/alliance/50-60/03-winterspring
 title Winterspring, Felwood, Tanaris & Un'Goro Crater
 faction Alliance
-levels 53-55
+levels 52-54
 zone Winterspring
 next forever/alliance/50-60/04-western-plaguelands
 pitch Everlook first, then Un'Goro, then Felwood and Winterspring again.
@@ -119,6 +119,7 @@ step Gadgetzan
   accept 4504                         -- Tran'rek, north side of town: the tar is in Un'Goro
 
 step Gaeriyan
+  when onquest 3912
   tip Gaeriyan is a ghost at the graveyard just east of town: drink a Videre Elixir there, which kills you, release your spirit and talk to him as a ghost. Then run back to your body to come back to life: the gravestone stands nearby.
   use 11243 @54.0,28.7 map 1446       -- Videre Elixir
   turnin 3912
@@ -146,15 +147,20 @@ step Fly to Marshal's Refuge
 
 step Marshal's Refuge
   zone Un'Goro Crater
-  tip Fly from Gadgetzan to Marshal's Refuge. Spraggle Frock's friend Ringo has gone missing; Linken stands at the back of the refuge, with J.D. Collie in the cave behind him; Karna Remtravel stands just outside, on the way out east.
+  tip Fly from Gadgetzan to Marshal's Refuge. Spraggle Frock's friend Ringo has gone missing; J.D. Collie waits in the cave at the back of the refuge; Karna Remtravel stands just outside, on the way out east.
   accept 4492
   accept 4501                         -- The wooden sign beside Spraggle Frock
+  accept 4285                         -- J.D. Collie, below ground
+  accept 4243                         -- Karna Remtravel
+
+step Linken
+  when onquest 3914
+  zone Un'Goro Crater
+  tip Linken stands at the back of the refuge, with J.D. Collie in the cave behind him.
   turnin 3914                         -- Linken
   accept 3941
   turnin 3941                         -- J.D. Collie, below ground
   accept 3942                         -- For Eridan Bluewind in Felwood, later in this guide: keep it
-  accept 4285                         -- J.D. Collie, below ground
-  accept 4243                         -- Karna Remtravel
 
 step Northern Pylon
   tip The pylon stands on the slope east of the refuge. Pterrordax circle the slopes around it: they count for Spraggle.

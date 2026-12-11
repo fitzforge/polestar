@@ -2,7 +2,7 @@
 guide forever/alliance/50-60/02-felwood
 title Felwood & Feralas
 faction Alliance
-levels 52-53
+levels 51-52
 zone Felwood
 next forever/alliance/50-60/03-winterspring
 pitch Felwood and a stop in Everlook, then Darnassus and Feralas.
@@ -274,7 +274,7 @@ step Evoroot
 step The Stave of Equinex
   when onquest 2879
   zone Feralas
-  tip On the way into the Ruins of Ravenwind: collect the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then use Troyas' Stave at the Equinex Monolith in the middle to charge it and turn it in.
+  tip On the way into the Ruins of Ravenwind: gather the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then charge the stave at the Equinex Monolith in the middle and turn it in.
   collect 9258 @38.4,15.7 map 1444 -- Byltan Essence, from Flame of Byltan
   collect 9255 @37.7,12.2 map 1444 -- Lahassa Essence, from Flame of Lahassa
   collect 9256 @39.9,9.4 map 1444  -- Imbel Essence, from Flame of Imbel
