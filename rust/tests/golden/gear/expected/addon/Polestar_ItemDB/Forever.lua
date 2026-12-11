@@ -7,68 +7,82 @@
 --   quests  "<level> <req> <side> <zone> <reqRace> <reqClass> <dungeon>|<choices>|<items>|<name>"
 
 local DB = Polestar and Polestar.ItemDB
-if not (DB and DB.Register and DB.RegisterLeveling) then return end
+if not (DB and DB.RegisterChunks and DB.RegisterLevelingChunks) then return end
 
-DB.Register(nil, {
-[2903]="15 15 0 2 2 2 agi1 dmin9 dmax18 speed2300",
-[2950]="17 25 0 2 2 10 int4 sp18 spFrost10 heal18 dmin37 dmax57 speed3800",
-[4302]="13 12 7 2 2 15 sta1 sp4 heal4 dmin4 dmax8 speed1500",
-[5404]="3 23 18 3 4 2 agi5 spi7 armor68",
-[5587]="21 13 0 2 2 4 sta1 sp6 heal6 dmin6 dmax13 speed2100",
-[279874]="21 24 1 2 2 4 sta3 sp10 heal30 dmin13 dmax26 speed2400",
-[279875]="9 24 1 2 4 2 agi3 sta3 armor37",
+DB.RegisterChunks(nil, {
+2903, 279875, [[
+
+2903	15 15 0 2 2 2 agi1 dmin9 dmax18 speed2300
+2950	17 25 0 2 2 10 int4 sp18 spFrost10 heal18 dmin37 dmax57 speed3800
+4302	13 12 7 2 2 15 sta1 sp4 heal4 dmin4 dmax8 speed1500
+5404	3 23 18 3 4 2 agi5 spi7 armor68
+5587	21 13 0 2 2 4 sta1 sp6 heal6 dmin6 dmax13 speed2100
+279874	21 24 1 2 2 4 sta3 sp10 heal30 dmin13 dmax26 speed2400
+279875	9 24 1 2 4 2 agi3 sta3 armor37
+]],
 })
 
-DB.RegisterLeveling({ source = "Codex", version = "1.60.1.70532", generated = "2026-11-06", items = 12, quests = 9 }, {
+DB.RegisterLevelingChunks({ source = "Codex", version = "1.60.1.70532", generated = "2026-11-06", items = 12, quests = 9 }, {
 professions = { "Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring", "Jewelcrafting", "Mining", "Herbalism", "Skinning", "Cooking", "First Aid", "Fishing" },
 names = {
-[60]="Layered Tunic",
-[61]="Dwarven Leather Pants",
-[1171]="Well-stitched Robe",
-[2249]="Militia Buckler",
-[2903]="Daryl's Hunting Bow",
-[2950]="Icicle Rod",
-[3070]="Ensign Cloak",
-[4964]="Goblin Smasher",
-[5587]="Thornroot Club",
-[6076]="Tapered Pants",
-[279874]="The Stitcher",
-[279875]="Spare Part Bindings",
+60, 279875, [[
+
+60	Layered Tunic
+61	Dwarven Leather Pants
+1171	Well-stitched Robe
+2249	Militia Buckler
+2903	Daryl's Hunting Bow
+2950	Icicle Rod
+3070	Ensign Cloak
+4964	Goblin Smasher
+5587	Thornroot Club
+6076	Tapered Pants
+279874	The Stitcher
+279875	Spare Part Bindings
+]],
 },
 src = {
-[60]="q6",
-[61]="q183",
-[1171]="q59",
-[2249]="q11",
-[2903]="q257",
-[2950]="q286",
-[3070]="q6",
-[4964]="q765",
-[5587]="q486",
-[6076]="q6",
-[279874]="q92421",
-[279875]="q92421",
+60, 279875, [[
+
+60	q6
+61	q183
+1171	q59
+2249	q11
+2903	q257
+2950	q286
+3070	q6
+4964	q765
+5587	q486
+6076	q6
+279874	q92421
+279875	q92421
+]],
 },
 quests = {
-[6]="5 2 1 12 4294967373 0 0|60,3070,6076||Bounty on Garrick Padfoot",
-[11]="10 6 1 12 4294967373 0 0|2249||Riverpaw Gnoll Bounty",
-[59]="10 7 1 12 4294967373 0 0|1171||Cloth and Leather Armor",
-[183]="3 1 1 1 4294967373 0 0|61||The Boar Hunter",
-[257]="16 11 1 38 4294967373 0 0|2903||A Hunter's Boast",
-[286]="25 20 1 11 4294967373 0 0|2950||Return the Statuette",
-[486]="12 4 1 141 4294967373 0 0|5587||Ursal the Mauler",
-[765]="12 5 2 215 8589934770 0 0|4964||Supervisor Fizsprocket",
-[92421]="22 15 2 1497 8589934770 0 0|279874,279875||Light's Justice",
+6, 92421, [[
+
+6	5 2 1 12 4294967373 0 0|60,3070,6076||Bounty on Garrick Padfoot
+11	10 6 1 12 4294967373 0 0|2249||Riverpaw Gnoll Bounty
+59	10 7 1 12 4294967373 0 0|1171||Cloth and Leather Armor
+183	3 1 1 1 4294967373 0 0|61||The Boar Hunter
+257	16 11 1 38 4294967373 0 0|2903||A Hunter's Boast
+286	25 20 1 11 4294967373 0 0|2950||Return the Statuette
+486	12 4 1 141 4294967373 0 0|5587||Ursal the Mauler
+765	12 5 2 215 8589934770 0 0|4964||Supervisor Fizsprocket
+92421	22 15 2 1497 8589934770 0 0|279874,279875||Light's Justice
+]],
 },
-npcs = {
-},
+npcs = {},
 zones = {
-[1]="Dun Morogh",
-[11]="Wetlands",
-[12]="Elwynn Forest",
-[38]="Loch Modan",
-[141]="Teldrassil",
-[215]="Mulgore",
-[1497]="Undercity",
+1, 1497, [[
+
+1	Dun Morogh
+11	Wetlands
+12	Elwynn Forest
+38	Loch Modan
+141	Teldrassil
+215	Mulgore
+1497	Undercity
+]],
 },
 })

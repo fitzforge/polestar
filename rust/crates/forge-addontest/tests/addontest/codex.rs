@@ -462,9 +462,9 @@ fn a_missing_codex_and_a_guides_folder_from_an_old_zip_are_named_once_in_chat_wi
 fn the_folders_0_4_3_folded_left_from_an_older_install_get_one_line_to_delete_them_and_no_mixed_install() {
 	let out = emitted(&RunAddon {
 		before: r#"stub.addons = { { name = "Polestar" }, { name = "Polestar_Guides" }, { name = "Polestar_Codex" }, { name = "Polestar_FreeMode" }, { name = "Polestar_Options" },
-	{ name = "Polestar_Looks" }, { name = "Polestar_Skin_Vellum" }, { name = "Polestar_Guides_Orc" }, { name = "Polestar_Experimental" }, { name = "Polestar_Skin_Example" },
+	{ name = "Polestar_Looks" }, { name = "Polestar_Skin_Vellum" }, { name = "Polestar_Guides_Orc" }, { name = "Polestar_Experimental" }, { name = "Polestar_GroupFinder" }, { name = "Polestar_Skin_Example" },
 	{ name = "Polestar_Skin_Joes" } }
-for _, n in ipairs({ "Polestar_Looks", "Polestar_Skin_Vellum", "Polestar_Guides_Orc", "Polestar_Experimental", "Polestar_Skin_Example", "Polestar_Skin_Joes" }) do stub.addonMeta[n] = { Version = "0.4.2.2" } end"#
+for _, n in ipairs({ "Polestar_Looks", "Polestar_Skin_Vellum", "Polestar_Guides_Orc", "Polestar_Experimental", "Polestar_GroupFinder", "Polestar_Skin_Example", "Polestar_Skin_Joes" }) do stub.addonMeta[n] = { Version = "0.4.2.2" } end"#
 			.into(),
 		addons: vec![files()],
 		login: true,
@@ -472,17 +472,21 @@ for _, n in ipairs({ "Polestar_Looks", "Polestar_Skin_Vellum", "Polestar_Guides_
 local missing, stale, _, _, folded = Polestar.Data.CheckInstall()
 local said = {}
 for _, m in ipairs(stub.messages) do if m:find("Polestar no longer uses these folders", 1, true) or m:find("mixed", 1, true) then said[#said + 1] = m end end
-emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), folded = folded, said = said, vellum = Polestar.Data.Folded("Polestar_Skin_Vellum"), example = Polestar.Data.Folded("Polestar_Skin_Example"), joes = Polestar.Data.Folded("Polestar_Skin_Joes") })"#
+emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), folded = folded, said = said, vellum = Polestar.Data.Folded("Polestar_Skin_Vellum"), groupFinder = Polestar.Data.Folded("Polestar_GroupFinder"), example = Polestar.Data.Folded("Polestar_Skin_Example"), joes = Polestar.Data.Folded("Polestar_Skin_Joes") })"#
 			.into(),
 		..Default::default()
 	})
 	.remove(0);
 	assert_eq!(out["missing"], "");
 	assert_eq!(out["stale"], "");
-	assert_eq!(out["folded"], json!(["Polestar_Experimental", "Polestar_Guides_Orc", "Polestar_Looks", "Polestar_Skin_Vellum"]));
+	assert_eq!(out["folded"], json!(["Polestar_Experimental", "Polestar_GroupFinder", "Polestar_Guides_Orc", "Polestar_Looks", "Polestar_Skin_Vellum"]));
 	assert_eq!(out["said"].as_array().unwrap().len(), 1);
-	assert!(out["said"][0].as_str().unwrap().contains("(Polestar_Experimental, Polestar_Guides_Orc, Polestar_Looks, Polestar_Skin_Vellum): since 0.4.3 they are inside Polestar"));
-	assert_eq!((out["vellum"].as_bool(), out["example"].as_bool(), out["joes"].as_bool()), (Some(true), Some(false), Some(false)), "the example and another author's skin are not ours to delete");
+	assert!(out["said"][0].as_str().unwrap().contains("(Polestar_Experimental, Polestar_GroupFinder, Polestar_Guides_Orc, Polestar_Looks, Polestar_Skin_Vellum): they are now inside Polestar"));
+	assert_eq!(
+		(out["vellum"].as_bool(), out["groupFinder"].as_bool(), out["example"].as_bool(), out["joes"].as_bool()),
+		(Some(true), Some(true), Some(false), Some(false)),
+		"the example and another author's skin are not ours to delete"
+	);
 }
 
 // Our guides' part for the player's faction (format 8) ships in every release: without it the player has no

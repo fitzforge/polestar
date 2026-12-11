@@ -51,39 +51,125 @@ ns.RegisterDefaults("talents", {
 	reminder = true, -- a chat line when a point is waiting
 })
 
-function T.Get(key) return ns.Get("talents." .. key) end
+function T.Get(key)
+	if key == "enabled" and ns.LiteMode and ns.LiteMode() then return false end
+	return ns.Get("talents." .. key)
+end
 
 ---------------------------------------------------------------------------
 -- Plans
 ---------------------------------------------------------------------------
 
 local registry = {} -- class -> data
+local pendingPacked, pendingTexts = {}, {} -- class -> packed string, texts thunk
 
 local function playerClass()
 	local _, cls = UnitClass("player")
 	return cls
 end
 
--- Builds.lua's compact rows -> records. Builds.lua registers every class;
--- only the player's class is kept, so the other classes' plans (most of the
--- file) are left to the garbage collector instead of being expanded and held
--- for the session. When the client cannot name the class yet, every class is
--- kept, as before.
-function T.Register(data)
-	local mine = playerClass()
-	if mine and data.class ~= mine then return end
+local function expand(data)
 	for id, n in pairs(data.nodes) do
-		data.nodes[id] = { id = id, entry = n[1], max = n[2], spell = n[3], spec = n[4], row = n[5], col = n[6], name = n[7] }
+		if not n.id then
+			data.nodes[id] = { id = id, entry = n[1], max = n[2], spell = n[3], spec = n[4], row = n[5], col = n[6], name = n[7] }
+		end
 	end
 	for _, b in ipairs(data.builds) do
 		local picks = {}
-		for i, p in ipairs(b.picks) do picks[i] = { order = i, node = p[1], rank = p[2] } end
+		for i, p in ipairs(b.picks) do
+			picks[i] = p.order and p or { order = i, node = p[1], rank = p[2] }
+		end
 		b.picks, b.data, b.specName = picks, data, L[data.specs[b.spec]]
 	end
-	registry[data.class] = data
+	return data
 end
 
-function T.Data(cls) return registry[cls or playerClass()] end
+local function unpackClass(class, packed, textsFn)
+	local texts = textsFn()
+	local nodes, gates, groups, edges, builds = {}, {}, {}, {}, {}
+	local tree, prereq, url
+	local first = true
+	for line in packed:gmatch("[^\n]+") do
+		if first then
+			first = false
+			local t, pr, u = line:match("^([^|]*)|([^|]*)|(.*)$")
+			tree, prereq, url = tonumber(t), pr, u
+		else
+			local tag = line:sub(1, 1)
+			if tag == "N" then
+				local id, entry, mx, sp, spec, row, col, name = line:match("^N(%d+)|(%d+)|(%d+)|(%d+)|(%d+)|(%d+)|(%d+)|(.*)$")
+				id = tonumber(id)
+				nodes[id] = { id = id, entry = tonumber(entry), max = tonumber(mx), spell = tonumber(sp),
+					spec = tonumber(spec), row = tonumber(row), col = tonumber(col), name = name }
+			elseif tag == "G" then
+				local id, rest = line:match("^G(%d+)|(.*)$")
+				local gs = {}
+				for g, need in rest:gmatch("(%d+):(%d+)") do gs[#gs + 1] = { tonumber(g), tonumber(need) } end
+				gates[tonumber(id)] = gs
+			elseif tag == "M" then
+				local g, rest = line:match("^M(%d+)|(.*)$")
+				local ms = {}
+				for id in rest:gmatch("%d+") do ms[#ms + 1] = tonumber(id) end
+				groups[tonumber(g)] = ms
+			elseif tag == "E" then
+				for a, b in line:gmatch("(%d+),(%d+)") do edges[#edges + 1] = { tonumber(a), tonumber(b) } end
+			elseif tag == "B" then
+				local key, spec, split, link, rest = line:match("^B([^|]*)|(%d+)|([^|]*)|([^|]*)|(.*)$")
+				local bi = #builds + 1
+				local picks = {}
+				for nid, rk in rest:gmatch("(%d+):(%d+)") do
+					local o = #picks + 1
+					picks[o] = { order = o, node = tonumber(nid), rank = tonumber(rk) }
+				end
+				local specNum = tonumber(spec)
+				builds[bi] = {
+					key = key, spec = specNum, split = split, link = link,
+					picks = picks, notes = texts.notes and texts.notes[bi] or {},
+					specName = L[texts.specs[specNum]],
+				}
+			end
+		end
+	end
+	local data = {
+		class = class, tree = tree, prereq = prereq,
+		source = texts.source, url = url, summary = texts.summary,
+		specs = texts.specs, nodes = nodes, gates = gates,
+		groups = groups, edges = edges, builds = builds,
+	}
+	for _, b in ipairs(builds) do b.data = data end
+	return data
+end
+
+-- Builds.lua registers every class as a compact string and a small localized-texts thunk;
+-- only the player's class is kept (or every class when the client cannot name the class yet),
+-- and its tables are unpacked on the first T.Data() call so login keeps no talent tables.
+function T.Register(class, packed, texts)
+	if type(class) == "table" then
+		local data = class
+		local mine = playerClass()
+		if mine and data.class ~= mine then return end
+		pendingPacked[data.class], pendingTexts[data.class] = nil, nil
+		registry[data.class] = expand(data)
+		return
+	end
+	local mine = playerClass()
+	if mine and class ~= mine then return end
+	registry[class] = nil
+	pendingPacked[class], pendingTexts[class] = packed, texts
+end
+
+function T.Data(cls)
+	cls = cls or playerClass()
+	if not cls then return nil end
+	local d = registry[cls]
+	if not d and pendingPacked[cls] then
+		local p, t = pendingPacked[cls], pendingTexts[cls]
+		pendingPacked[cls], pendingTexts[cls] = nil, nil
+		d = unpackClass(cls, p, t)
+		registry[cls] = d
+	end
+	return d
+end
 
 -- The rank an arrow's source needs: data.prereq, from rust/crates/forge-data/src/talents.rs.
 function T.PrereqRank(data, node)
@@ -358,31 +444,33 @@ end
 
 function T.Refresh()
 	current, reason = nil, nil
-	local data = T.Data()
 	if T.SOON then
 		reason = "soon"
 	elseif not T.Get("enabled") then
 		reason = "off"
-	elseif not data then
-		reason = "class"
 	else
-		local live, why = T.Read(data)
-		if not live then
-			reason = why
+		local data = T.Data()
+		if not data then
+			reason = "class"
 		else
-			local valid = T.Validate(data, live)
-			local active = ranksOf(valid, live, "active")
-			local build = T.ActiveBuild(data, active)
-			local level = Client.Level()
-			-- Granted points do not change with staged ranks: the frame's
-			-- unspent count is granted minus the ranks it shows.
-			local granted = live.granted
-			current = { data = data, build = build, live = live, valid = valid, level = level, granted = granted }
-			if valid.ok then
-				current.state = T.State(build, active, level, granted)
-				current.staged = T.State(build, ranksOf(valid, live, "current"), level, granted)
+			local live, why = T.Read(data)
+			if not live then
+				reason = why
 			else
-				reason = "stale"
+				local valid = T.Validate(data, live)
+				local active = ranksOf(valid, live, "active")
+				local build = T.ActiveBuild(data, active)
+				local level = Client.Level()
+				-- Granted points do not change with staged ranks: the frame's
+				-- unspent count is granted minus the ranks it shows.
+				local granted = live.granted
+				current = { data = data, build = build, live = live, valid = valid, level = level, granted = granted }
+				if valid.ok then
+					current.state = T.State(build, active, level, granted)
+					current.staged = T.State(build, ranksOf(valid, live, "current"), level, granted)
+				else
+					reason = "stale"
+				end
 			end
 		end
 	end

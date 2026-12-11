@@ -266,9 +266,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		if rawget(b, "Ground") then b.Ground:SetAlpha(a) end
 		if rawget(b, "Selected") then b.Selected:SetAlpha(a) end
-		-- Frameless kits (Forever) float edge tabs over the world with no box outline.
-		local frameless = Theme.Kit and Theme.Kit() and Theme.Kit().frameless
-		for _, t in ipairs(rawget(b, "Edges") or {}) do t:SetShown(not F.psBare and not frameless) end
+		for _, t in ipairs(rawget(b, "Edges") or {}) do t:SetShown(not F.psBare) end
 	end
 
 	local function paintIconTab(b, active)

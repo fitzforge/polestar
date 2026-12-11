@@ -40,7 +40,7 @@ jobs:
           workspaces: rust
 
       - name: Lua
-        run: sudo apt-get update -q && sudo apt-get install -y -q lua5.1
+        run: (sudo apt-get update -q || true) && sudo apt-get install -y -q lua5.1
 
       - name: Build forge
         working-directory: rust
