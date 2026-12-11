@@ -1117,7 +1117,7 @@
 			"id": "undercity-south-lift",
 			"name": "Undercity",
 			"open": "both",
-			"note": "Polestar's fixed way in and out of the Undercity, by its south lift: the nodes follow Fitz's own walk (2026-10-23), their heights from Polestar's walking grid. The three nodes after the Ruins mouth cover the courtyard and gate the client already calls the Undercity (map 1458), so a player there is on the way out, not routed down and back up (Fitz, 2026-10-25). The courtyard's node is alone: no floor of the city lies under it, so with real paths off (no floor known) a player there is held too (#2224)",
+			"note": "Polestar's fixed way in and out of the Undercity, by its south lift: the nodes follow Fitz's own walk (2026-10-23), their heights from Polestar's walking grid. The three nodes after the Ruins mouth cover the courtyard and gate the client already calls the Undercity (map 1458), so a player there is on the way out, not routed down and back up (Fitz, 2026-10-25). The courtyard's node is alone: no floor of the city lies under it, so with real paths off (no floor known) a player there is held too (#2224). The throne-room node (66.5, 28.6) closes the 79-yard gap between nodes 5 and 6 so a player in the Ruins throne room is held by the chain instead of sent down and up the lift (#5154)",
 			"nodes": [
 				{
 					"map": 1420,
@@ -1154,6 +1154,13 @@
 					"y": 22.61,
 					"z": 64,
 					"radius": 12
+				},
+				{
+					"map": 1458,
+					"x": 66.5,
+					"y": 28.6,
+					"z": 63,
+					"radius": 15
 				},
 				{
 					"map": 1458,

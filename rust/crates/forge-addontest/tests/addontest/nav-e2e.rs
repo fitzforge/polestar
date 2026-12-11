@@ -2267,7 +2267,7 @@ fn t_234_floor_off_the_undercitys_south_lift_indoors_the_walk_to_the_plundering_
 // floor to Brill the walk went out through the sewers. The router joins the landings of Polestar_Nav's lift
 // chokepoints; the way in and out is one fixed chain (crossings.json, undercity-south-lift: Fitz's own walk), from the
 // south lift's bottom landing up through the entrance hall and out of the front, both ways (its three nodes over the
-// Ruins' courtyard and gate since 2026-10-25: three more legs out).
+// Ruins' courtyard and gate since 2026-10-25 and the throne-room node of #5154: nine legs out).
 #[test]
 fn lifts_from_the_undercitys_lower_floor_to_brill_the_walk_goes_to_the_south_lift_rides_it_up_and_follows_the_fixed_way_out_from_brill_in_the_same_way_down() {
 	skip_unless_ready!();
@@ -2329,6 +2329,7 @@ fn lifts_from_the_undercitys_lower_floor_to_brill_the_walk_goes_to_the_south_lif
 	let want = [
 		"walk|Walk to the lift",
 		"lift|Ride the elevator up",
+		"walk|Follow the path out",
 		"walk|Follow the path out",
 		"walk|Follow the path out",
 		"walk|Follow the path out",
@@ -6024,6 +6025,53 @@ fn t_5774_walking_dun_algaz_tunnel_from_wetlands_to_loch_modan_uses_real_path_an
 			assert!(wx < -4300.0, "{k}: current leg target must be south at the border/goal, not back at the north mouth (-4086): {}", out[k]);
 		}
 	}
+}
+
+/// #5154 (frFR reporter, 0.4.4.2): standing in the Ruins of Lordaeron throne room (1458 @ 65.99,29.45, tracked floor
+/// z 63, height zero from the client) fell into a 77-yard gap between nodes 5 and 6 of undercity-south-lift, so the
+/// planner dropped out of the chain and routed down the Undervator and right back up the lift before leaving.
+#[test]
+fn t_5154_outside_lordaeron_throne_room_leaves_through_the_ruins_not_down_and_up_the_lift() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.level = "Horde", 54
+		IsIndoors = function() return nil end
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = { [0] = true, [1] = true }
+		flags.taxi = {}
+		local function walkTo(map, x, y)
+			local _, p = C_Map.GetWorldPosFromMapPos(map, CreateVector2D(x / 100, y / 100))
+			place(map, p.x, p.y, nil)
+			N.Sample()
+			stub.advance(0.6)
+		end
+		-- Walk south from the outdoor courtyard (66.35, 4.5) in steps under JUMP (30 yd) into the Ruins throne room
+		-- (65.99, 29.45) with client height zero so the floor tracker holds the Ruins floor (~62-63), matching the
+		-- report's "z 63 · height zero". Then clear and set Nat Pagle fresh from the throne room.
+		N.SetTarget(1420, 61.9, 52.3, "Brill")
+		for _, pt in ipairs({
+			{ 66.35, 4.5 }, { 66.6, 7.5 }, { 67.0, 10.5 }, { 66.8, 13.5 }, { 66.5, 16.5 },
+			{ 66.8, 19.5 }, { 67.5, 22.5 }, { 67.0, 25.5 }, { 66.4, 27.5 }, { 65.99, 29.45 },
+		}) do
+			walkTo(1458, pt[1], pt[2])
+		end
+		N.ClearTarget()
+		N.SetTarget(1445, 58.50, 60.00, "Nat Pagle")
+		for _ = 1, 120 do N.Sample(); stub.advance(0.05) end
+		local _, p = C_Map.GetWorldPosFromMapPos(1458, CreateVector2D(65.99 / 100, 29.45 / 100))
+		local fz = N.walk.Floor(0, p.x, p.y)
+		local legs, ci = N.GetRoute()
+		local route = {}
+		for i = ci or 1, #(legs or {}) do route[#route + 1] = legs[i].kind .. "|" .. tostring(legs[i].label) end
+		emit({ fz = fz, route = route })"#,
+		true,
+	);
+	let fz = out["fz"].as_f64();
+	assert!(fz.is_some_and(|z| (55.0..=70.0).contains(&z)), "lordaeron throne room: floor tracker should hold the Ruins floor (~63): {out}");
+	let legs = strs(&out["route"]);
+	assert!(!legs.iter().any(|l| l.starts_with("lift|") || l.contains("Undervator")), "lordaeron throne room: must leave through the Ruins, never ride an elevator: {legs:?}");
+	assert!(legs.first().is_some_and(|l| l.starts_with("walk|Follow the path")), "lordaeron throne room: captured by the chain on the way out: {legs:?}");
 }
 
 /// A JSON value as a Lua table constructor.
