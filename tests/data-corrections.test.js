@@ -1425,3 +1425,14 @@ test('Oily Blackmouth School (180582) and Floating Debris (180655) carry all 21 
 		assert.ok(sp.pts.some(([x, y]) => x >= 63 && x <= 65.5 && y >= 45 && y <= 51), `object ${id} covers Merchant Coast`);
 	}
 });
+
+test('Lookup points to the recorded placements for all three Valuable Vantages vials (#5687)', () => {
+	const { mergeCodex } = require('../tools/lib/codex/build');
+	const quest = { id: 98095, title: 'Valuable Vantages', ...corrections.quests[98095].set };
+	const { objectives } = mergeCodex({ forever: { quests: { 98095: quest } } }).quests[98095];
+	assert.deepEqual(objectives.map(({ type, map, x, y, f }) => [type, map, x, y, f]), [
+		['event', 1416, 38.6, 94.8, 'l'],
+		['event', 1424, 71.6, 30.2, 'l'],
+		['event', 1424, 74.1, 73.4, 'l'],
+	]);
+});
