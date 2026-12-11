@@ -1333,11 +1333,40 @@ O.Control = makeControl
 
 -- A widget that shows several settings (c.watch = { [key] = true }: the
 -- presets' cards) repaints when one of them changes, or all of them do.
-ns.On("SETTING_CHANGED", function(path)
-	for w, keys in pairs(watching) do
-		if (path == nil or path == "" or keys[path] or not path:find(".", 1, true)) and w:IsVisible() and w.Refresh then w:Refresh() end
+-- Batched changes (layout defaults, presets) coalesce into one pass.
+do
+	local watchBatch, watchDirty = {}, false
+	local function matchesWatch(keys, path)
+		return path == nil or path == "" or keys[path] or not path:find(".", 1, true)
 	end
-end)
+	if Theme and Theme.OnBatchEnd then
+		Theme.OnBatchEnd(function()
+			if not watchDirty then return end
+			watchDirty = false
+			for w, keys in pairs(watching) do
+				if w:IsVisible() and w.Refresh then
+					for p in pairs(watchBatch) do
+						if matchesWatch(keys, p) then
+							w:Refresh()
+							break
+						end
+					end
+				end
+			end
+			for p in pairs(watchBatch) do watchBatch[p] = nil end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		if Theme and Theme.IsBatching and Theme.IsBatching() then
+			watchBatch[path or ""] = true
+			watchDirty = true
+			return
+		end
+		for w, keys in pairs(watching) do
+			if matchesWatch(keys, path) and w:IsVisible() and w.Refresh then w:Refresh() end
+		end
+	end)
+end
 
 ---------------------------------------------------------------------------
 -- New settings. A control's `new` (the release it came in: "0.3.8") puts a
@@ -5121,7 +5150,7 @@ end
 
 -- Lay everything on screen out again where it is (a new size or font): the
 -- sidebar, the page on screen and its preview, the scroll kept.
-local function relayout()
+local function relayout(fresh)
 	if not (win and win:IsShown()) then return end
 	W.ShellLayout(win)
 	O.RefreshNav()
@@ -5135,7 +5164,7 @@ local function relayout()
 		local scroll = win.Scroll:GetVerticalScroll()
 		local h = view.Refresh()
 		view:SetHeight(h)
-		placePreview(view, view.psTab)
+		placePreview(view, view.psTab, fresh)
 		W.ShellBody(win, h)
 		W.ScrollTo(win.Scroll, scroll)
 	end
@@ -5260,13 +5289,43 @@ local function build()
 	-- Install (UI/Welcome.lua) is on About ("Set Polestar up again") and in the
 	-- search, not in the header, where it read as installing the addon.
 	-- After the shell's own scale handler: the size follows the scale's room.
+	-- Batched changes (layout defaults, presets) coalesce into one pass.
+	local winBatch = { dirty = false, resize = false, paths = {} }
+	local function applyWinSetting(resize, paths)
+		if resize and applySize() then relayout() end
+		if win:IsShown() then
+			for p in pairs(paths) do
+				if type(p) == "string" and p ~= "" then O.CogCue(p) end
+			end
+			-- A section's shown() turned: the page lays out again.
+			local v = O.view
+			if query == "" and v and v:IsShown() and rawget(v, "psShownSig") and v.psShownSig ~= shownSig(v.psTab) then
+				relayout()
+			end
+			refreshMarks()
+		end
+	end
+	if Theme and Theme.OnBatchEnd then
+		Theme.OnBatchEnd(function()
+			if not winBatch.dirty then return end
+			local resize = winBatch.resize
+			winBatch.dirty, winBatch.resize = false, false
+			applyWinSetting(resize, winBatch.paths)
+			for p in pairs(winBatch.paths) do winBatch.paths[p] = nil end
+		end)
+	end
 	ns.On("SETTING_CHANGED", function(path)
 		-- A live change (a slider dragged) settles with a plain one: the marks, the
 		-- sections' shown() and the window's size wait for it.
 		if ns.SettingLive() then return end
-		if path == "ui.optionsSize" or path == "ui.menuScale" or path == "" or path == "ui" then
-			if applySize() then relayout() end
+		local resize = path == "ui.optionsSize" or path == "ui.menuScale" or path == "" or path == "ui"
+		if Theme and Theme.IsBatching and Theme.IsBatching() then
+			winBatch.dirty = true
+			if resize then winBatch.resize = true end
+			if type(path) == "string" and path ~= "" then winBatch.paths[path] = true end
+			return
 		end
+		if resize and applySize() then relayout() end
 		if win:IsShown() then
 			if type(path) == "string" and path ~= "" then O.CogCue(path) end
 			-- A section's shown() turned: the page lays out again.
@@ -5342,8 +5401,9 @@ end
 
 -- A new font measures every label, value and description anew: the
 -- sidebar and the page on screen are laid out again where they are
--- (other tabs lay out when selected).
-W.OnFontChanged(relayout)
+-- (other tabs lay out when selected). Bands already laid out for this
+-- width and room by Theme.Refresh keep their height without a second pass.
+W.OnFontChanged(function() relayout(true) end)
 
 -- The widgets on a page tab (tests and preview): key -> widget. Over a whole
 -- page a setting's home row wins over a reference to it (Essentials).

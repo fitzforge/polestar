@@ -1946,51 +1946,75 @@ function G.Jump(c)
 end
 
 -- A setting changed while the Changed view is open: it lays out again (a
--- card comes or goes). A live change (a slider dragged) waits to settle.
-ns.On("SETTING_CHANGED", function()
-	if shown and G.On() and st.filter == "changed" and K.query() == "" and not ns.SettingLive() and win() and win():IsShown() then
+-- card comes or goes). A live change (a slider dragged) waits to settle;
+-- batched changes coalesce into one render at batch end.
+do
+	local batchRender, batchRelayout = false, false
+	if ns.Theme and ns.Theme.OnBatchEnd then
+		ns.Theme.OnBatchEnd(function()
+			local doRender, doRelayout = batchRender, batchRelayout
+			batchRender, batchRelayout = false, false
+			if doRender and shown and G.On() and st.filter == "changed" and K.query() == "" and win() and win():IsShown() then
+				render({ keep = true })
+			elseif doRelayout and shown and G.On() and K.query() == "" and win() and win():IsShown() then
+				G.Relayout()
+			end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function()
+		if not (shown and G.On() and st.filter == "changed" and K.query() == "" and not ns.SettingLive() and win() and win():IsShown()) then return end
+		if ns.Theme and ns.Theme.IsBatching and ns.Theme.IsBatching() then
+			batchRender = true
+			return
+		end
 		render({ keep = true })
+	end)
+
+	-- A setting whose change only shows in full after a reload says so in its
+	-- spec (`reload = true`): one of them changed while the window was up, and
+	-- on its close a reload is offered, recommended, and may be skipped. Settings
+	-- that apply live (nearly every Guide window and Look setting does) never ask.
+	-- Not when the window only steps aside for Move frames (O.MoveFrame), whose
+	-- own bar brings it back.
+	local reloadAsk = false
+	ns.On("SETTING_CHANGED", function(path)
+		if not (shown and G.On() and type(path) == "string") then return end
+		local c = O.HomeControl(path)
+		if c and c.reload then reloadAsk = true end
+	end)
+
+	local function offerReload()
+		if not reloadAsk then return end
+		local M = ns.Movers
+		local w = win()
+		if (w and w:IsShown()) or (M and M.IsUnlocked and M.IsUnlocked()) then return end
+		reloadAsk = false
+		W.Modal({ title = L["Reload to finish?"], icon = "reload", action = L["Reload UI"], cancel = L["Not now"],
+			text = L["Some guide window and look changes only show in full after a reload. Recommended."],
+			onAccept = function() if ReloadUI then ReloadUI() end end })
 	end
-end)
+	G._offerReload = offerReload
 
--- A setting whose change only shows in full after a reload says so in its
--- spec (`reload = true`): one of them changed while the window was up, and
--- on its close a reload is offered, recommended, and may be skipped. Settings
--- that apply live (nearly every Guide window and Look setting does) never ask.
--- Not when the window only steps aside for Move frames (O.MoveFrame), whose
--- own bar brings it back.
-local reloadAsk = false
-ns.On("SETTING_CHANGED", function(path)
-	if not (shown and G.On() and type(path) == "string") then return end
-	local c = O.HomeControl(path)
-	if c and c.reload then reloadAsk = true end
-end)
-
-local function offerReload()
-	if not reloadAsk then return end
-	local M = ns.Movers
-	local w = win()
-	if (w and w:IsShown()) or (M and M.IsUnlocked and M.IsUnlocked()) then return end
-	reloadAsk = false
-	W.Modal({ title = L["Reload to finish?"], icon = "reload", action = L["Reload UI"], cancel = L["Not now"],
-		text = L["Some guide window and look changes only show in full after a reload. Recommended."],
-		onAccept = function() if ReloadUI then ReloadUI() end end })
+	-- A dependency's switch changed: the tab lays out again. A module's pill in
+	-- the search results: the results again (its hits dim or brighten).
+	ns.On("SETTING_CHANGED", function(path)
+		if not (G.On() and type(path) == "string" and win() and win():IsShown()) then return end
+		if K.query() == "" then
+			if shown and B.depKeys[path] then
+				if ns.Theme and ns.Theme.IsBatching and ns.Theme.IsBatching() then
+					batchRelayout = true
+				else
+					G.Relayout()
+				end
+			end
+			return
+		end
+		local sv = K.searchView()
+		for t, p in pairs(sv and rawget(sv, "psPills") or {}) do
+			if t.key == path and p:IsVisible() then return O.SetQuery(K.query()) end
+		end
+	end)
 end
-G._offerReload = offerReload
-
--- A dependency's switch changed: the tab lays out again. A module's pill in
--- the search results: the results again (its hits dim or brighten).
-ns.On("SETTING_CHANGED", function(path)
-	if not (G.On() and type(path) == "string" and win() and win():IsShown()) then return end
-	if K.query() == "" then
-		if shown and B.depKeys[path] then G.Relayout() end
-		return
-	end
-	local sv = K.searchView()
-	for t, p in pairs(sv and rawget(sv, "psPills") or {}) do
-		if t.key == path and p:IsVisible() then return O.SetQuery(K.query()) end
-	end
-end)
 
 ---------------------------------------------------------------------------
 -- The switch: "New settings page" in the header, in both layouts

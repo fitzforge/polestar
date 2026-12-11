@@ -129,44 +129,44 @@ function O.ApplyPreset(list, value)
 			LC.Take(string.format(L["Before %s (%s)"], tostring(p.label), date and date("%Y-%m-%d") or "?"))
 		end
 	end
-	if list.layouts then
-		local T = ns.Theme
-		if p.layout then
-			local ok, why = T.SetLayout(p.layout)
-			if not ok then
-				if ns.Print then ns.Print(string.format(L["The layout %s could not be chosen: %s."], tostring(p.label), tostring(why))) end
-				return
-			end
-			-- Its values from its spec, now that its addon is loaded.
-			local info = T.LayoutInfo(p.layout)
-			local spec = info and info.preset
-			if spec then
-				local was = p
-				p = {}
-				for k, v in pairs(was) do p[k] = v end
-				p.set = spec.set
-			end
-			-- A layout still in beta or alpha may not take over every part of
-			-- the window until the interface reloads.
-			if p.tag and ns.Print then
-				ns.Print(string.format(L["%s: /reload after picking it."], tostring(p.label)))
-			end
-		else
-			local id = layoutInUse() or ns.Get("ui.layout")
-			for _, x in ipairs(list) do
-				if x.layout and x.layout == id then
-					for k, v in pairs(x.set or {}) do
-						if same(ns.Get(k), v) then ns.Set(k, nil) end
+	local set, keys = unionOf(list)
+	local run = (ns.ThemeInternal and ns.ThemeInternal.batch) or ns.Batch
+	local ok, err = true, nil
+	local function apply()
+		if list.layouts then
+			local T = ns.Theme
+			if p.layout then
+				local lok, why = T.SetLayout(p.layout)
+				if not lok then
+					if ns.Print then ns.Print(string.format(L["The layout %s could not be chosen: %s."], tostring(p.label), tostring(why))) end
+					return
+				end
+				-- Its values from its spec, now that its addon is loaded.
+				local info = T.LayoutInfo(p.layout)
+				local spec = info and info.preset
+				if spec then
+					local was = p
+					p = {}
+					for k, v in pairs(was) do p[k] = v end
+					p.set = spec.set
+				end
+				-- A layout still in beta or alpha may not take over every part of
+				-- the window until the interface reloads.
+				if p.tag and ns.Print then
+					ns.Print(string.format(L["%s: /reload after picking it."], tostring(p.label)))
+				end
+			else
+				local id = layoutInUse() or ns.Get("ui.layout")
+				for _, x in ipairs(list) do
+					if x.layout and x.layout == id then
+						for k, v in pairs(x.set or {}) do
+							if same(ns.Get(k), v) then ns.Set(k, nil) end
+						end
 					end
 				end
+				if ns.Get("ui.layout") ~= nil then T.SetLayout() end
 			end
-			if ns.Get("ui.layout") ~= nil then T.SetLayout() end
 		end
-	end
-	local set, keys = unionOf(list)
-	-- One batch: the look and the window worked out again once (ns.Batch).
-	-- The layout is chosen before it, so its defaults are in place.
-	ns.Batch(function()
 		for _, k in ipairs(keys) do
 			local def = ns.GetDefault(k)
 			if def ~= nil then
@@ -183,7 +183,13 @@ function O.ApplyPreset(list, value)
 				if not set[k] and not same(ns.Get(k), v) then ns.Set(k, copy(v)) end
 			end
 		end
-	end)
+	end
+	if ns.ThemeInternal and ns.ThemeInternal.batch then
+		ok, err = run(apply)
+		if not ok then error(err, 0) end
+	else
+		run(apply)
+	end
 end
 
 -- A value as its control shows it: a slider's format, a choice's label,
@@ -268,15 +274,36 @@ end
 -- The cards drawn so far (art -> its draw): each is drawn again after every
 -- setting or theme change while it shows, after the elements' own repaints
 -- (this file registers after them), so a sandbox element a module repaints
--- from the live settings goes back to its preset's values.
+-- from the live settings goes back to its preset's values. Look changes
+-- repaint through Theme.OnChanged alone, and batched changes (layout defaults,
+-- skin presets) coalesce into a single pass at batch end.
 local arts = setmetatable({}, { __mode = "k" })
 local function redrawShown()
 	for art, draw in pairs(arts) do
 		if art:IsVisible() then draw() end
 	end
 end
-ns.On("SETTING_CHANGED", redrawShown)
-if ns.Theme and ns.Theme.OnChanged then ns.Theme.OnChanged(redrawShown) end
+do
+	local T = ns.Theme
+	local batchDirty = false
+	if T and T.OnBatchEnd then
+		T.OnBatchEnd(function(willRefresh)
+			if not batchDirty then return end
+			batchDirty = false
+			if not willRefresh then redrawShown() end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		if ns.SettingLive and ns.SettingLive() then return end
+		if T and T.IsBatching and T.IsBatching() then
+			batchDirty = true
+			return
+		end
+		if type(path) == "string" and T and T.IsLook and T.IsLook(path) then return end
+		redrawShown()
+	end)
+	if T and T.OnChanged then T.OnChanged(redrawShown, true) end
+end
 
 -- A layout's stage (Theme.LayoutPresets' stage): the tag on its card.
 local STAGES = {
