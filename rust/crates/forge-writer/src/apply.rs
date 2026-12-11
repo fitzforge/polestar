@@ -2331,6 +2331,24 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		}
 		_ => true,
 	};
+	// A background goal and its plain finish before the hand-in each stay in their own step.
+	let mut background_pair = FxHashSet::default();
+	for s in cx.steps.iter().filter(|s| s.lines.iter().any(|l| head(&l.text) == Some("background"))) {
+		for l in &s.lines {
+			let Some(g) = obj_sig(&l.text) else { continue };
+			let who = audience(s, l);
+			let q = quest_of(&l.text);
+			let later = cx.steps[s.k + 1..].iter().take_while(|st| st.file == s.file && !st.lines.iter().any(|x| is_head_ws(&x.text, "turnin") && quest_of(&x.text) == q));
+			let finish = later
+				.filter(|st| !st.lines.iter().any(|x| head(&x.text) == Some("along")))
+				.flat_map(|st| st.lines.iter().filter(move |x| x.kind == Kind::Goal).map(move |x| (st, x)))
+				.filter(|(st, x)| obj_sig(&x.text).as_ref() == Some(&g) && overlap(&who, &audience(st, x)))
+				.min_by_key(|(_, x)| !cx.named.contains(&x.key()));
+			if let Some((_, finish)) = finish {
+				background_pair.extend([l.key(), finish.key()]);
+			}
+		}
+	}
 	let mut sigs: FxHashMap<String, Vec<(usize, Option<Vec<String>>)>> = FxHashMap::default();
 	for s in &cx.steps {
 		for l in &s.lines {
@@ -2438,7 +2456,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 				continue;
 			}
 			let who = audience(s, l);
-			if sigs.get(&g).is_some_and(|fs| fs.iter().any(|(f, a)| cx.covers(*f, s.file) && overlap(a, &who))) {
+			if !background_pair.contains(&l.key()) && sigs.get(&g).is_some_and(|fs| fs.iter().any(|(f, a)| cx.covers(*f, s.file) && overlap(a, &who))) {
 				twice.insert(l.key());
 			} else {
 				sigs.entry(g).or_default().push((s.file, who));
@@ -2490,7 +2508,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			let key = l.key();
 			// A line of a quest the route works elsewhere goes with the quest's first work,
 			// else before its turn-in, so it never comes before the accept.
-			let q = if cx.named.contains(&key) { None } else { quest_of(&l.text) };
+			let q = if cx.named.contains(&key) || background_pair.contains(&key) { None } else { quest_of(&l.text) };
 			let dst = q.and_then(|q| work_key.get(&q).or(turn_key.get(&q)).copied());
 			// A quest the route gives no work of its own keeps its v1 line in its v1 step when
 			// that step comes after the accept (Grenka's Claw).
@@ -10484,6 +10502,54 @@ mod tests {
 
 	fn v(xs: &[&str]) -> Vec<String> {
 		xs.iter().map(|x| x.to_string()).collect()
+	}
+
+	#[test]
+	fn a_background_goal_keeps_its_finish_step_before_the_hand_in() {
+		let guide = v(&[
+			"guide t/a",
+			"title A",
+			"levels 40-50",
+			"zone Riverglades",
+			"step Argo",
+			"  accept 95261",
+			"step Gather as you go",
+			"  along until argo",
+			"  background",
+			"  collect 268632 x15 quest 95261.1",
+			"step Finish the Beast Entrails",
+			"  when !has 268632 x15",
+			"  collect 268632 x15 quest 95261.1 @78.7,49.8",
+			"step Repeated collect",
+			"  collect 268632 x15 quest 95261.1",
+			"step Powderfuse Port",
+			"  label argo",
+			"  turnin 95261",
+		]);
+		let event = |t: &str, n: usize| serde_json::json!({ "t": t, "q": 95261, "from": format!("guides/forever/a.guide:{n}") });
+		let route = serde_json::from_value(serde_json::json!({ "diff": {}, "order": [event("accept", 6), event("task", 10), event("turnin", 18)] })).unwrap();
+		let out = apply_route(&Inputs {
+			route: &route,
+			guides: &BTreeMap::from([("forever/a.guide".into(), guide.join("\n"))]),
+			world: &World::default(),
+			data: &Data::default(),
+			frames: &MapFrames::default(),
+			area_at: None,
+			level_fraction: false,
+			route_travel: true,
+			solo_fallback: true,
+			walks: None,
+			borders: None,
+			fresh_openers: post::FreshOpeners::Flag,
+			pass_by: false,
+			nearby_fp: false,
+			dungeon_runs: None,
+		})
+		.unwrap();
+		let text = &out.files[0].1;
+		let goals: Vec<_> = text.lines().filter(|l| l.contains("quest 95261.1") || l.trim() == "turnin 95261").collect();
+		assert_eq!(goals, [guide[9].as_str(), &guide[12], &guide[17]], "{text}");
+		assert!(text.contains("step Finish the Beast Entrails\n  when !has 268632 x15\n  collect"), "{text}");
 	}
 
 	#[test]
