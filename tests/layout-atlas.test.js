@@ -1424,7 +1424,7 @@ emit({ plain = plain, large = large, atlasLarge = atlasLarge, after = goalSize()
 // lights with its own selected card (Theme.KitRowLit) wears that card alone:
 // the mark's wash over it ran out past the card's inset.
 test('under Atlas a game look draws no title band and no wash over its lit goal', () => {
-	const run = (skin, layout) => runAddon({
+	const run = (layout) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
 		script: `${GUIDE}
@@ -1434,7 +1434,7 @@ local header
 local kitHeader = T.KitHeader
 T.KitHeader = function(f, shown) if f == T.GuideParts().person then header = shown end return kitHeader(f, shown) end
 Polestar.Set("ui.shown", true)
-Polestar.Set("ui.skin", "${skin}")
+Polestar.Set("ui.skin", "forever")
 ${layout ? `T.SetLayout("${layout}")` : ''}
 GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1)
 GF.ApplyStyle()
@@ -1456,21 +1456,17 @@ end
 emit({ kit = T.Kit() ~= nil, header = header, kitLit = rawget(r, "psKitLit") or false, wash = l and l:IsShown() or false, mark = r.Mark:IsShown(),
 	count = count, inset = T.Metric("guideLitInset", 4), litInset = GF.LookSpace("litInset", T.Metric("guideLitInset", 4)) })`,
 	}).emitted[0];
-	const atlas = run('forever', 'atlas');
+	const atlas = run('atlas');
 	assert.equal(atlas.kit, true, 'the Forever kit is in use');
 	assert.equal(atlas.header, false, 'Atlas: no quest tracker band behind the title');
+	assert.equal(atlas.kitLit, true, 'the kit lights the goal to do now');
+	assert.equal(atlas.mark, true, 'the goal is marked');
+	assert.equal(atlas.wash, false, 'no wash over the kit-lit goal');
 	assert.equal(atlas.count.top, true, "the count sits on the text's first line");
-	const plain = run('forever', null);
+	assert.equal(atlas.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
+	const plain = run(null);
 	assert.equal(plain.header, true, "Polestar's own layout keeps the band");
-	// A game look with a kit-lit goal (Blizzard, Classic): no wash over its art,
-	// and the layout sets its inset to the row's edges.
-	const lit = run('blizzard', 'atlas');
-	assert.equal(lit.kitLit, true, 'the kit lights the goal to do now');
-	assert.equal(lit.mark, true, 'the goal is marked');
-	assert.equal(lit.wash, false, 'no wash over the kit-lit goal');
-	assert.equal(lit.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
-	const litPlain = run('blizzard', null);
-	assert.equal(litPlain.litInset, litPlain.inset, "Polestar's own layout keeps the look's inset");
+	assert.equal(plain.litInset, plain.inset, "Polestar's own layout keeps the look's inset");
 });
 
 // Still to do's carried row reads as Optional's rows do: one line, the XP on

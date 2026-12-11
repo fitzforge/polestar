@@ -74,13 +74,13 @@ local NONE = {}
 
 local function now() return debugprofilestop and debugprofilestop() or 0 end
 
+-- A deferred guide's source without a `quest =` key (the compiler's way of
+-- writing it: tools/lib/dsl/emit.js) has no goal with a quest.
+local MARKS = { "quest =", "quest=" }
+
 local function scan(G, def, player)
 	local found = {}
-	-- A deferred guide's source without a `quest =` key (the compiler's way of
-	-- writing it: tools/lib/dsl/emit.js) has no goal with a quest.
-	local src = rawget(def, "steps") == nil and rawget(def, "stepsSrc")
-	if type(src) == "string" and not (string.find(src, "quest =", 1, true) or string.find(src, "quest=", 1, true)) then return found end
-	local steps = G.ReadSteps(def)
+	local steps = G.ReadSteps(def, MARKS)
 	local function applies(only) return not G.Matches or G.Matches(only, player) end
 	for _, step in ipairs(type(steps) == "table" and steps or NONE) do
 		if applies(step.only) and type(step.goals) == "table" then
@@ -259,7 +259,7 @@ QG.Shown = shown
 local enabled = false
 
 local function wanted()
-	return ns.Get("qol.questGuides") and not ns.Hidden() and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.questGuides") and not ns.Hidden() and true or false
 end
 
 local function markTexture(r, g, b)
@@ -637,8 +637,12 @@ ns.On("TABS_CHANGED", function() if enabled and index then redraw() end end)
 
 ns.OnInit(function()
 	enabled = wanted()
-	if ns.GamepadUI() then return end
+	if not enabled or ns.GamepadUI() then return end
 	if not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and not ns.GamepadUI() and not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+	sync()
 end)
 
 ns.OnLogin(function()

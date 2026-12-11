@@ -120,6 +120,7 @@ function door.Pin(q, on) return via("Pin", q, on) end
 function door.RowItems() return nil end
 function door.Why() return nil end
 function door.MenuItems()
+	if ns.LiteMode and ns.LiteMode() then return {} end
 	return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
 		onClick = function() Free.Toggle() end } }
 end

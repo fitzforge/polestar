@@ -154,7 +154,7 @@ local refresh, step
 local function publish()
 	Maps.HideServiceMenu()
 	if not (ns.Pins and ns.Pins.SetLayer) then return end
-	if not ns.Get("maps.servicePins") or not records then ns.Pins.ClearLayer(LAYER); return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.servicePins") or not records then ns.Pins.ClearLayer(LAYER); return end
 	ns.Pins.SetLayer(LAYER, Maps.BuildServicePins(records), {
 		world = true, minimap = ns.Get("maps.serviceMinimap") == true, edge = false,
 		minMapType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3,
@@ -198,7 +198,7 @@ end
 
 refresh = function()
 	if not ns.IsLoggedIn() or loading then return end
-	if not ns.Get("maps.servicePins") then publish(); return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.servicePins") then publish(); return end
 	if records then publish(); return end
 	-- Not before the world map has opened, unless minimap icons are on.
 	if not (wanted or ns.Get("maps.serviceMinimap")) then return end

@@ -205,6 +205,7 @@ function m.withMapCanvas()
 	m.canvas:SetSize(1000, 1000)
 	function map.GetMapID() return m.viewMap end
 	function map.GetCanvasScale() return m.canvasScale or 1 end
+	function m.canvas.GetScale(self) return self.scale or m.canvasScale or 1 end
 	function map.IsCanvasMouseFocus() return m.cursor ~= nil end
 	function map.GetNormalizedCursorPosition()
 		if not m.cursor then return nil end

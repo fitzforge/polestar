@@ -445,8 +445,8 @@ local function updateHere(world, minimap)
 					if button ~= "LeftButton" then return end
 					if ns.PauseHides("arrow") then
 						Nav.SetTarget(v.map, v.x, v.y, text, v.f)
-					elseif Engine.AimWhileHere then
-						Engine.AimWhileHere(i)
+					elseif Engine.AimWhileHere and Engine.AimWhileHere(i) then
+						Nav.ReleaseTarget()
 					end
 				end,
 			}

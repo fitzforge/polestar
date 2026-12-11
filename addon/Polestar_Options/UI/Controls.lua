@@ -786,6 +786,33 @@ function W.Cards(parent, label, path, choices, desc, opts)
 	return W.Bind(row, path)
 end
 
+-- Mode comparison cards (UI/Mode.lua): Full Mode vs Lite Mode side by side
+-- inside a standard Settings row (W.LayoutCompact's psBelow).
+function W.ModeCards(parent, label, path, desc, opts)
+	local row = settingRow(parent, label, desc, true)
+	local picker = ns.UI.Mode and ns.UI.Mode.Create(row, { note = opts and opts.note })
+	row.psMode = picker
+	row.psBelow = function(self, width, y)
+		if not picker then return 0 end
+		picker:ClearAllPoints()
+		picker:SetPoint("TOPLEFT", self, "TOPLEFT", 20, -y)
+		return picker:Layout(max(120, width - 4))
+	end
+	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	row:SetScript("OnClick", function(self, button)
+		if not W.Enabled(self) then return end
+		if button == "RightButton" then
+			ns.Set(path, "full")
+		else
+			ns.Set(path, ns.LiteMode() and "full" or "lite")
+		end
+	end)
+	row.Refresh = function(self)
+		if picker then picker:Refresh() end
+	end
+	return W.Bind(row, path)
+end
+
 -- Inline extras: small controls before a row's own, each its setting's,
 -- its own tooltip (title, then opts.tip(self) -> lines) and right-click reset.
 local function inlineRefreshEnabled(self)

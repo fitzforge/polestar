@@ -70,5 +70,15 @@ return {
 			probe = function() return Polestar.Language.Get() end,
 			cleanup = function() Polestar.Widgets.HideModal() end,
 		},
+		-- Setup > General > Mode (Core/Init.lua, UI/ClassToast.lua): Lite Mode turns off extras (blocking
+		-- heads-up cards, tooltip hooks, and non-Lite settings/UI) while keeping routes and pathing active.
+		["ui.mode"] = {
+			value = "lite",
+			probe = function()
+				local card = Polestar.UI.ClassToast.ShowCard({ head = "T", title = "T", quiet = true })
+				if card then Polestar.UI.ClassToast.Hide() end
+				return { lite = Polestar.LiteMode(), card = card }
+			end,
+		},
 	},
 }

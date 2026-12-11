@@ -166,6 +166,8 @@ local PAGES = {
 	groupfinder = "quests",
 	-- The update notices' switch (Install & updates), the guide window's.
 	profiles = "window",
+	-- Setup > General (Mode and Language): the guide window's part.
+	language = "window",
 	-- Setup > Sounds: the sounds go with the alerts (Setup > General's language is no setting).
 	sounds = "hud",
 }

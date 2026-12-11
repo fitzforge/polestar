@@ -227,14 +227,7 @@ do
 
 	-- W.RefreshShown for every control of a set (control -> true), the frames
 	-- above them looked at once.
-	function W.RefreshShownAll(set)
-		walked = walkMemo
-		local w = waitOn[staleRefresh]
-		for control in pairs(set) do
-			if not w[control] then defer(staleRefresh, control, refreshRow) end
-		end
-		walked = nil
-		for k in pairs(walkMemo) do walkMemo[k] = nil end
+	local function flushShown()
 		-- A frame found hidden that a refresh on the way showed: its rows now.
 		local n = 0
 		for frame in pairs(staleRefresh) do
@@ -245,6 +238,26 @@ do
 			shownNow[i] = nil
 			showStale(frame)
 		end
+	end
+	function W.RefreshShownAll(set)
+		walked = walkMemo
+		local w = waitOn[staleRefresh]
+		for control in pairs(set) do
+			if not w[control] then defer(staleRefresh, control, refreshRow) end
+		end
+		walked = nil
+		for k in pairs(walkMemo) do walkMemo[k] = nil end
+		flushShown()
+	end
+	-- Run fn(arg) with parent-visibility memoization shared across every list
+	-- refreshed during a section, full, or coalesced SETTING_CHANGED pass.
+	function W.RefreshShownBatch(fn, arg)
+		walked = walkMemo
+		local ok, err = pcall(fn, arg)
+		walked = nil
+		for k in pairs(walkMemo) do walkMemo[k] = nil end
+		flushShown()
+		if not ok then error(err, 0) end
 	end
 
 	local function fullPass()
@@ -1256,28 +1269,89 @@ function W.RefreshAll()
 	end
 end
 
-ns.On("SETTING_CHANGED", function(path)
-	path = path or ""
-	if path == "" or not path:find(".", 1, true) then
-		-- A section (or everything) was reset: the rows that show now, the
-		-- rest as they show.
+do
+	local seen = {}
+	local batchPaths = {}
+	local batchDirty = false
+	local function markList(list)
+		if not list then return end
+		for i = 1, #list do
+			local c = list[i]
+			if not seen[c] then
+				seen[c] = true
+				W.RefreshShown(c)
+			end
+		end
+	end
+	local function refreshSectionBody(prefix)
 		for p, list in pairs(bound) do
-			if path == "" or p:sub(1, #path + 1) == path .. "." then refreshListShown(list) end
+			if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
 		end
 		for p, list in pairs(dependents) do
-			if path == "" or p:sub(1, #path + 1) == path .. "." then refreshListShown(list) end
+			if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
 		end
-		return
+		for c in pairs(seen) do seen[c] = nil end
 	end
-	-- A live change (a drag) settles with a plain one: the rows bound to it
-	-- and those it may grey out wait for that (the dragged slider paints
-	-- its own thumb and value as it moves).
-	if ns.SettingLive and ns.SettingLive() then return end
-	refreshList(bound[path])
-	refreshList(dependents[path])
-	-- Those greyed out by a rule: what shows now, the rest as it shows.
-	W.RefreshShownAll(conditional)
-end)
+	local function flushBatchBody()
+		local anySpecific = false
+		for path in pairs(batchPaths) do
+			batchPaths[path] = nil
+			if path == "" or not path:find(".", 1, true) then
+				local prefix = path ~= "" and (path .. ".") or nil
+				for p, list in pairs(bound) do
+					if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
+				end
+				for p, list in pairs(dependents) do
+					if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
+				end
+			else
+				anySpecific = true
+				markList(bound[path])
+				markList(dependents[path])
+			end
+		end
+		if anySpecific then
+			for c in pairs(conditional) do
+				if not seen[c] then
+					seen[c] = true
+					W.RefreshShown(c)
+				end
+			end
+		end
+		for c in pairs(seen) do seen[c] = nil end
+	end
+	if Theme.OnBatchEnd then
+		Theme.OnBatchEnd(function()
+			if not batchDirty then return end
+			batchDirty = false
+			W.RefreshShownBatch(flushBatchBody)
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		path = path or ""
+		if Theme.IsBatching and Theme.IsBatching() then
+			if path ~= "" and path:find(".", 1, true) and ns.SettingLive and ns.SettingLive() then return end
+			batchPaths[path] = true
+			batchDirty = true
+			return
+		end
+		if path == "" or not path:find(".", 1, true) then
+			-- A section (or everything) was reset: the rows that show now, the
+			-- rest as they show, sharing one parent-visibility walk with zero
+			-- per-call table or closure allocations.
+			W.RefreshShownBatch(refreshSectionBody, path ~= "" and (path .. ".") or nil)
+			return
+		end
+		-- A live change (a drag) settles with a plain one: the rows bound to it
+		-- and those it may grey out wait for that (the dragged slider paints
+		-- its own thumb and value as it moves).
+		if ns.SettingLive and ns.SettingLive() then return end
+		refreshList(bound[path])
+		refreshList(dependents[path])
+		-- Those greyed out by a rule: what shows now, the rest as it shows.
+		W.RefreshShownAll(conditional)
+	end)
+end
 
 -- Every row again after a full refresh (a live repaint's colours reach
 -- theirs through W.Color).
@@ -2201,36 +2275,14 @@ local function paintMenuRow(row, lit)
 	if not item then return end
 	local off = item.disabled and 0.45 or 1
 	local on = (lit and not item.disabled) or item.checked
-	local kit = Theme.Kit and Theme.Kit()
-	local whiteMenu = kit and kit.menuWhiteText
-	-- Pick the label colour token in priority order: disabled rows without an
-	-- explicit colour take textMuted (at full alpha, since textMuted is already
-	-- dimmed); explicit item colours (e.g. danger) win next; kits with
-	-- menuWhiteText (Forever) draw headings in gold ("title") and resting rows
-	-- in crisp white ("text") instead of dimmed textDim.
-	local ink
-	if item.disabled and not item.color then
-		ink = "textMuted"
-	elseif item.color then
-		ink = item.color
-	elseif item.heading and whiteMenu then
-		ink = "title"
-	elseif on or whiteMenu then
-		ink = "text"
-	else
-		ink = "textDim"
-	end
-	-- Avoid double-dimming when ink already switched to textMuted.
+	-- A disabled row's text is textMuted at full strength, not faded: a fade
+	-- left it near-invisible on the menu ground (the skin audit's contrast).
+	local ink = item.disabled and not item.color and "textMuted" or item.color or (on and "text" or "textDim")
 	local textOff = (item.disabled and not item.color) and 1 or off
 	W.Color(row.Text, ink, textOff)
 	local face = rawget(row, "Face")
 	if face then W.Color(face, ink, textOff) end
-	-- Under menuWhiteText (Forever), icons take the gold icon/iconHover tokens
-	-- so they match vanilla menu glyphs rather than blending into white labels.
-	if item.icon then
-		local iconInk = item.color or (whiteMenu and (on and "iconHover" or "icon") or (on and "text" or "textDim"))
-		W.Color(row.Icon, iconInk, off)
-	end
+	if item.icon then W.Color(row.Icon, item.color or (on and "text" or "textDim"), off) end
 	if W.MenuRows then W.MenuRows.paint(row, item, lit) end
 end
 W.PaintMenuRow = paintMenuRow
@@ -2359,14 +2411,7 @@ local function menuRow(i)
 	if row then return row end
 	row = CreateFrame("Button", nil, menu)
 	row:SetHeight(MENU_ROW)
-	row.Hover = hoverTexture(row)
-	-- When a game kit provides its own menu hover art (e.g. Forever's golden
-	-- glow), silence the default flat hover wash so the two do not stack.
-	W.Painter(row, function(r)
-		if Theme.KitMenuRow and Theme.KitMenuRow(r) then
-			r.Hover:SetVertexColor(1, 1, 1, 0)
-		end
-	end)
+	hoverTexture(row)
 	row.Icon = row:CreateTexture(nil, "ARTWORK")
 	row.Icon:SetSize(14, 14)
 	row.Icon:SetPoint("LEFT", row, "LEFT", 10, 0)
@@ -2478,18 +2523,8 @@ function Bar.fill(bar, item)
 		b.psEntry = e
 		W.SetIcon(b, e.icon or "menu")
 		W.SetIconState(b, e.checked, not e.disabled)
-		-- Checked bar toggle: let a kit draw its own glow (uncoloured so W.Color
-		-- does not tint the atlas), or restore the flat accent fill when switching back.
-		if Theme.KitMenuToggle and Theme.KitMenuToggle(b.Lit, e.checked and true or false) then
-			W.Uncolor(b.Lit)
-		else
-			b.Lit:SetTexture(WHITE)
-			b.Lit:SetTexCoord(0, 1, 0, 1)
-			b.Lit:SetBlendMode("BLEND")
-			b.Lit:SetAlpha(1)
-			W.Color(b.Lit, "accent", 0.16)
-			b.Lit:SetShown(e.checked and true or false)
-		end
+		W.Color(b.Lit, "accent", 0.16)
+		b.Lit:SetShown(e.checked and true or false)
 		b:Show()
 		-- Room for the widest caption it can show.
 		bar.Caption:SetText(e.text or "")
@@ -2610,11 +2645,6 @@ function layoutMenu()
 					sep = menu:CreateTexture(nil, "BORDER")
 					sep:SetTexture(WHITE)
 					W.Painter(sep, function(tex)
-						-- Use the kit's fading divider when present; otherwise reset
-						-- back to a solid white hairline so atlas coords do not linger.
-						if Theme.KitDivider and Theme.KitDivider(tex) then return end
-						tex:SetTexture(WHITE)
-						tex:SetTexCoord(0, 1, 0, 1)
 						local r, g, b, a = Theme.Wash("divider")
 						if (a or 0) < 0.05 then r, g, b = Theme.Color("textMuted"); a = 0.22 end
 						tex:SetVertexColor(r, g, b, a)
@@ -2665,21 +2695,8 @@ function layoutMenu()
 			local textX, extra = anyIcon and 32 or 12, 0
 			if W.MenuRows then textX, extra = W.MenuRows.place(row, item, textX) end
 			paintMenuRow(row, false)
-			-- Checked mark: use the kit's atlas untinted when provided, or
-			-- restore Polestar's accent-tinted check glyph on other skins.
-			if item.checked then
-				if Theme.KitMenuCheck and Theme.KitMenuCheck(row.Check) then
-					W.Uncolor(row.Check)
-				else
-					row.Check:SetTexture(Theme.Media("check"))
-					row.Check:SetTexCoord(0, 1, 0, 1)
-					row.Check:SetSize(12, 12)
-					W.Color(row.Check, "accent")
-					row.Check:Show()
-				end
-			else
-				row.Check:Hide()
-			end
+			row.Check:SetShown(item.checked and true or false)
+			W.Color(row.Check, "accent")
 			-- A choice to hear first: its speaker at the right, the check left of it.
 			local speaker = rawget(row, "Speaker")
 			if item.preview then

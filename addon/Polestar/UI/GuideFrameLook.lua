@@ -223,12 +223,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		nav.Menu:ClearAllPoints()
 		nav.Menu:SetPoint("RIGHT", nav, "RIGHT", -(tonumber(title.menuRight) or 8), 0)
 		GF.PaintRule(nav.Rule)
-		-- Blizzard's damage meter header bar under the tabs; Forever's divider.
+		-- Blizzard's damage meter header bar under the tabs.
 		Theme.KitStrip(strip, not clear)
-		-- Forever's Tier 1 Quest Tracker primary header behind the navigator.
-		local navKit = Theme.KitNav and Theme.KitNav(nav, not clear) or false
-		-- The quest tracker's Tier 2 subheader behind the focus, unless the
-		-- layout leaves it out (GF.Shows "kitHeader").
+		-- The quest tracker's header behind the focus (Forever, Blizzard),
+		-- unless the layout leaves it out (GF.Shows "kitHeader").
 		Theme.KitHeader(person, not clear and GF.Shows("kitHeader", true))
 		-- The hairlines between the window's parts (guideWindow.rules): shown or hidden, never SetAlpha (their
 		-- strength is their colour's alpha, which SetAlpha replaces). The house look keeps them round the chrome and
@@ -236,16 +234,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- the party) breathe on spacing (Theme.House "openSections"). The
 		-- transparent window draws none: no fills or borders on the world.
 		local rules = not clear and GF.On("rules")
-		local sections = rules and not Theme.House("openSections")
 		strip.Rule:SetShown(rules)
-		nav.Rule:SetShown(rules and not navKit)
+		nav.Rule:SetShown(rules)
+		local sections = rules and not Theme.House("openSections")
 		for _, part in ipairs({ after, along, upnext.Toggle, GF.party }) do part.Rule:SetShown(sections) end
 		GF.xp.Rule:SetShown(rules)
 		banner.Rule:SetShown(rules)
 		W.Painter(foot.Line.Track, paintTrack)
 		if GF.here then W.Painter(GF.here.Panel, GF.PaintHerePanel) end
 		if GF.PlayNext then GF.PlayNext.Style() end
-		local outline = (GF.OnWorld and GF.OnWorld() or clear) and GF.Outline()
+		local outline = clear and GF.Outline()
 		for i = 1, #texts do Theme.SetOutline(texts[i], outline) end
 		-- Tick boxes on the world: a scrim inside and an ink edge. The house
 		-- look's lit goal goes with the ground (GF.PaintMark).
@@ -470,15 +468,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(nav.Rule, GF.PaintRule)
 		-- Hearth: the person's name over a gold separator.
 		person.Rule:SetShown(skin == "hearth")
-		-- Recolour the focus title on skin change (gold under Forever, kind colour elsewhere).
-		if person.psKind then
-			W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (person.psKind == "here" and "text" or (person.psKind == "object" and "object" or "npc")))
-		end
-		-- The focus parts at the skin's paddings; stop the accent mark above
-		-- Forever's Tier 2 bottom bronze bar (+8) so it does not cross the rod.
-		person.Mark:ClearAllPoints()
-		person.Mark:SetPoint("TOPLEFT", person, "TOPLEFT", 0, -6)
-		person.Mark:SetPoint("BOTTOMLEFT", person, "BOTTOMLEFT", 0, (kit and kit.headerSub) and 8 or 4)
+		-- The focus parts at the skin's paddings.
 		person.Icon:SetSize(ICON + 1, ICON + 1)
 		person.Icon:SetPoint("TOPLEFT", person, "TOPLEFT", PAD - 1, -(11 + floor((GF.Num("titleSize") - 1) * 7 + 0.5)))
 		person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", TEXT_X, -10)

@@ -213,7 +213,8 @@ local function build()
 		if button == "RightButton" then
 			if E.DismissWhileHere then E.DismissWhileHere(shownIndex()) end
 		elseif E.AimWhileHere then
-			E.AimWhileHere(shownIndex())
+			-- Over a point picked by hand too, as the card's row.
+			if E.AimWhileHere(shownIndex()) and ns.Nav and ns.Nav.ReleaseTarget then ns.Nav.ReleaseTarget() end
 			T.Hide()
 		end
 	end))
@@ -296,6 +297,11 @@ end
 -- the toast's while the window is hidden. A line the toast shows follows its
 -- count; once it goes, so does the toast.
 ns.On("WHILE_HERE_CHANGED", function()
+	if ns.LiteMode and ns.LiteMode() then
+		shownKey = nil
+		T.Hide()
+		return
+	end
 	local E = ns.Engine
 	local list = E and E.GetWhileHereList and E.GetWhileHereList() or {}
 	local new, cur = nil, nil
