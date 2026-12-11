@@ -150,3 +150,30 @@ fn riverglades_bounties_share_the_first_board_visit_in_both_routes() {
 		assert_eq!(tree[&file], after, "{faction}: {rows:?}");
 	}
 }
+
+#[test]
+fn tanaris_rhapsody_cocktail_hand_in_waits_for_completion() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({
+		"fixes": all["fixes"].as_array().unwrap().iter().filter(|r| {
+			r["at"]["quest"] == 1452 && r["at"]["goal"] == "turnin" && r["at"]["guide"] == "forever/alliance/40-50/04-tanaris"
+		}).collect::<Vec<_>>()
+	});
+	let file = "forever/alliance/40-50/04-tanaris.guide".to_string();
+	let before = std::fs::read_to_string(root.join("forge/seed/guides").join(&file)).unwrap().replace("\r\n", "\n");
+	let mut tree = BTreeMap::from([(file.clone(), before)]);
+	let quests = HashSet::from([1452, 1469]);
+	let write = |tree: &mut BTreeMap<String, String>| apply(tree, std::slice::from_ref(&file), &quests, Some("Alliance"), Records { places: None, guide_fixes: Some(&records) }, None);
+	let rows = write(&mut tree);
+	assert_eq!(rows.len(), 2, "expected both the turn-in when and way.when records: {rows:?}");
+	assert!(rows.iter().all(|r| r.state == "applied"), "{rows:?}");
+	let after = tree[&file].clone();
+	let walk = after.split("\nstep ").find(|step| step.lines().any(|line| line.contains("26.9,48.6 \"Rhapsody Shindigger\""))).unwrap();
+	assert!(walk.lines().any(|line| line.trim() == "when complete 1452"), "walk step missing when complete 1452:\n{walk}");
+	let hand_in = after.split("\nstep ").find(|step| step.lines().any(|line| line.trim() == "turnin 1452")).unwrap();
+	assert!(hand_in.lines().any(|line| line.trim() == "when complete 1452"), "hand-in step missing when complete 1452:\n{hand_in}");
+	let again = write(&mut tree);
+	assert_eq!(tree[&file], after, "second pass should be a no-op");
+	assert!(again.iter().all(|r| r.state == "redundant"), "{again:?}");
+}
