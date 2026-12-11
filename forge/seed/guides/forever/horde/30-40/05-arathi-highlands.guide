@@ -11,11 +11,10 @@ next forever/horde/30-40/06-badlands
 # into this file.
 # Added here: Ward Restocking (92519), Foul Magics (671, accepted at Hammerfall and worked at
 # Northfold Manor right beside the Circle of West Binding on the counter-clockwise Arathi sweep),
-# Anyone Can Cook -> A Quick Grocery Run -> Taste Testing (79624 -> 79677 -> 79678: Illegible
-# Recipe from the Boulderfist ogres handed to Skonk right after Witherbark Village, Hybrid Haunch
-# from the Wild Gryphon just north of Circle of West Binding, Smuggler's Spice Blend from the
-# vein in The Drowned Reef, and turned in to Skonk on the way out of Faldir's Cove), and from the
-# 29-31 Hillsbrad guide (level tidy 2026-11-15):
+# No Honor Among Thieves (79242, carried from Tokal in Booty Bay and completed at Illari's farm
+# on the eastern Arathi coast after Hammerfall), optional Anyone Can Cook -> A Quick Grocery Run
+# -> Taste Testing (79624 -> 79677 -> 79678, only if an Illegible Recipe drops from Boulderfist
+# ogres), and from the 29-31 Hillsbrad guide (level tidy 2026-11-15):
 # Infiltration (533, 535), Prison Break In (544), Stone Tokens (556), Key to the City (93680), and
 # Hammerfall's chain (655, 672, 674, 675, 676, 677, Silky Sutures 97539).
 # Left out: Lord Aliden Perenolde (507, 508) and WANTED: Baron Vardus (566): Perenolde (41) and
@@ -185,11 +184,11 @@ step Thoradin's Wall
 
 step Boulderfist camp
   zone Arathi Highlands
-  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an Illegible Recipe for Skonk later in this guide.
+  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an Illegible Recipe for Skonk: take it if one drops, never farm for it.
   kill 2562 quest 676.1
   kill 2564 quest 676.2               -- Below ground
-  collect 213422 x1
-  accept 79624 item 213422
+  collect 213422 x1 optional
+  accept 79624 item 213422 optional
 
 step The Shards of Myzrael
   zone Arathi Highlands
@@ -253,8 +252,15 @@ step Witherbark Village
 step Skonk
   when onquest 79624
   zone Arathi Highlands
-  tip Just south-west of Witherbark Village, Skonk stands on the hill overlooking the southern highlands: hand him the Illegible Recipe and take his shopping list for the loop ahead.
+  tip Only if an Illegible Recipe dropped from the Boulderfist ogres: Skonk stands on the hill south-west of Witherbark Village and opens a quick follow-up for the loop ahead.
   turnin 79624                        -- Skonk
+  accept 79677 "A Quick Grocery Run"                        -- Skonk: Hybrid Haunch north of West Binding and Smuggler's Spice Blend at Faldir's Cove
+
+step Skonk: A Quick Grocery Run
+  when turnedin 79624
+  when available 79677
+  zone Arathi Highlands
+  tip If you already handed the Illegible Recipe to Skonk, pick up his shopping list for the loop ahead.
   accept 79677 "A Quick Grocery Run"                        -- Skonk: Hybrid Haunch north of West Binding and Smuggler's Spice Blend at Faldir's Cove
 
 step Highland raptors and Plains Creepers
@@ -292,6 +298,7 @@ step Circle of West Binding
   collect 4483 quest 651              -- Burning Key
 
 step Wild Gryphon
+  when onquest 79677
   zone Arathi Highlands
   tip Just north of the western circle on the ridge above Thoradin's Wall, kill a Wild Gryphon (40) for Skonk's Hybrid Haunch.
   collect 213526 quest 79677.1 @23.9,14.8 map 1417 -- Hybrid Haunch, from Wild Gryphon
@@ -335,6 +342,13 @@ step Back to Hammerfall
   accept 847
   turnin 847                          -- Tor'gan
   vendor nearest
+
+step No Honor Among Thieves
+  when onquest 79242
+  zone Arathi Highlands
+  tip South-east of Hammerfall on the eastern coast, speak with Illari Duskfeather (40) by the small farm to fight her for her Dropped Pouch and Illari's Key, then open Illari's Loot Cache right beside her.
+  collect 212347 quest 79242 @93.8,71.4 map 1417 -- Illari's Key, from Illari Duskfeather's Dropped Pouch
+  turnin 79242 @94.15,69.28 map 1417 -- Illari's Loot Cache
 
 step Boulderfist quests for a group
   when group 679
@@ -383,7 +397,7 @@ step Doctor Draxlegauge
 
 step The Drowned Reef: kill these as you meet them
   zone Arathi Highlands
-  tip Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks, and Skonk's Smuggler's Spice Blend sits on the reef edge at 21.3,84.0.
+  tip Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.
   tip Careful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy.
   kill 2595 quest 664.1 @18.9,85.0 map 1417 -- Underwater, clear of Prince Nazjak
   collect 4492 quest 666              -- Underwater
@@ -392,6 +406,11 @@ step The Drowned Reef: kill these as you meet them
   collect 4487 quest 662.1            -- Underwater
   collect 4490 quest 662.4            -- Underwater
   collect 4488 quest 662.3            -- Underwater
+
+step The Drowned Reef: Smuggler's Spice Blend
+  when onquest 79677
+  zone Arathi Highlands
+  tip Skonk's Smuggler's Spice Blend sits on the reef edge west of the cove.
   collect 213527 quest 79677.2 @21.28,83.98 map 1417 -- Smuggler's Spice Blend
 
 step Faldir's Cove
@@ -402,14 +421,20 @@ step Faldir's Cove
   accept 668
   turnin 668                          -- Shakes O'Breen
   accept 669                          -- for Fleet Master Seahorn in Booty Bay, around level 41
+  note The next guide crosses the Thandol Span into the Wetlands and heads for the Badlands.
 
 step Skonk: Taste Testing
+  when onquest 79677
   zone Arathi Highlands
   tip Head north-east out of Faldir's Cove to Skonk's hill to hand in his ingredients and taste his stew before heading south-west to the Thandol Span.
   turnin 79677 "A Quick Grocery Run"                        -- Skonk
   accept 79678 "Taste Testing"                        -- Skonk
   turnin 79678 "Taste Testing"                        -- Skonk
-  note The next guide crosses the Thandol Span into the Wetlands and heads for the Badlands.
+
+step Skonk: Taste Testing
+  when onquest 79678
+  zone Arathi Highlands
+  turnin 79678 "Taste Testing"                        -- Skonk
 
 step Back to Hammerfall: Sigil of Strom
   when complete 639
