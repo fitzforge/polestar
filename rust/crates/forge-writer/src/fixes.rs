@@ -271,7 +271,7 @@ fn at_of(v: &Value) -> Option<At> {
 /// The point typed on a line (`@x,y` on a goal, `x,y` after `goto`).
 fn typed_point(line: &str) -> Option<(f64, f64)> {
 	let code = split_comment(line).0;
-	let m = re!(r"^\s+goto\s+([\d.]+)\s*,\s*([\d.]+)").captures(code).or_else(|| re!(r"\s@\s*([\d.]+)\s*,\s*([\d.]+)").captures(code))?;
+	let m = re!(r"^\s+(?i:goto)\s+([\d.]+)\s*,\s*([\d.]+)").captures(code).or_else(|| re!(r"\s@\s*([\d.]+)\s*,\s*([\d.]+)").captures(code))?;
 	Some((m[1].parse().ok()?, m[2].parse().ok()?))
 }
 
@@ -362,6 +362,32 @@ fn labelled(line: &str, label: &str) -> String {
 	format!("{code}{rest}")
 }
 
+/// Compare each point in the zone and coordinate frame in force on its line.
+fn same_loop(lines: &[String], step: (usize, usize), pts: &[(f64, f64)], map: u64, frame: &str) -> bool {
+	let mut zone = None;
+	let mut coords = "era".to_string();
+	let mut points = pts.iter();
+	for (i, line) in lines[..step.1].iter().enumerate() {
+		let word = line.split_ascii_whitespace().next().unwrap_or_default();
+		if !(word.eq_ignore_ascii_case("zone") || word.eq_ignore_ascii_case("coords") || (i > step.0 && word.eq_ignore_ascii_case("goto"))) {
+			continue;
+		}
+		let tokens = forge_guide::lexer::lex_line(line).tokens;
+		let map_of = || tokens.windows(2).find(|p| !p[0].quoted && p[0].text.eq_ignore_ascii_case("map")).and_then(|p| p[1].text.parse::<u64>().ok());
+		if word.eq_ignore_ascii_case("zone") {
+			zone = if tokens.len() == 3 && tokens[1].text.eq_ignore_ascii_case("map") { map_of() } else { None };
+		} else if word.eq_ignore_ascii_case("coords") {
+			coords = tokens.get(1).map_or_else(String::new, |t| t.text.to_ascii_lowercase());
+		} else {
+			let point_frame = tokens.iter().find(|t| !t.quoted && (t.text.eq_ignore_ascii_case("live") || t.text.eq_ignore_ascii_case("era"))).map_or(coords.as_str(), |t| &t.text);
+			if map_of().or(zone) != Some(map) || !point_frame.eq_ignore_ascii_case(frame) || !points.next().zip(typed_point(line)).is_some_and(|(p, v)| close(*p, v)) {
+				return false;
+			}
+		}
+	}
+	points.next().is_none()
+}
+
 fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option<&Data>) -> Vec<usize> {
 	let mut changed = Vec::new();
 	let mut found = found.to_vec();
@@ -408,22 +434,21 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 		let pts: Vec<(f64, f64)> = path.get("points").and_then(Value::as_array).into_iter().flatten().filter_map(|p| Some((p[0].as_f64()?, p[1].as_f64()?))).collect();
 		let indent = |l: &str| l[..l.len() - l.trim_start().len()].to_string();
 		for &i in found.iter().rev() {
-			// The loop of gotos right before the goal, if any (replaced), and the goal without its own point.
 			let Some(step) = step_of(lines, i) else { continue };
-			let mut from = i;
-			while from > step.0 + 1 && re!(r"^\s+goto\s").is_match(&lines[from - 1]) {
-				from -= 1;
-			}
-			if from > step.0 + 1 && re!(r"^\s+loop\s*$").is_match(&lines[from - 1]) {
-				from -= 1;
+			if lines[step.0 + 1..step.1].iter().any(|l| crate::jsre::head(l).is_some_and(|w| w.eq_ignore_ascii_case("loop"))) {
+				if typed_point(&lines[i]).is_some() && same_loop(lines, step, &pts, map, frame) {
+					let (code, rest) = split_comment(&lines[i]);
+					lines[i] = format!("{}{rest}", trim_end(&strip_place(code)));
+					changed.push(i);
+				}
+				continue;
 			}
 			let ind = indent(&lines[i]);
 			let mut block = vec![format!("{ind}loop")];
 			block.extend(pts.iter().map(|&(x, y)| format!("{ind}goto {},{} map {map} {frame}", num(x), num(y))));
-			let old: Vec<(f64, f64)> = lines[from..i].iter().filter_map(|l| typed_point(l)).collect();
-			let same = old.len() == pts.len() && old.iter().zip(&pts).all(|(a, b)| close(*a, *b)) && typed_point(&lines[i]).is_none();
-			if same {
-				continue;
+			let mut from = i;
+			while from > step.0 + 1 && re!(r"^\s+goto\s").is_match(&lines[from - 1]) {
+				from -= 1;
 			}
 			let (code, rest) = split_comment(&lines[i]);
 			let goal = format!("{}{rest}", trim_end(&strip_place(code)));
@@ -1615,6 +1640,34 @@ mod tests {
 	}
 
 	const SEED: &str = "guide forever/a\nzone Azshara\n\nstep Magus Rimtori's camp\n  accept 3505\n  complete 3505\n  turnin 3505                 -- Magus\n\nstep Injured Deathguard\n  only Paladin\n  tip Old tip.\n  goto 31.8,63.9 \"Injured Deathguard\"\n  complete 90902\n\nstep Gordo\n  collect 286202 quest 99141.3 npc 10666 @43.1,54.7 -- Ask Gordo for his report\n";
+
+	#[test]
+	fn path_records_reuse_the_steps_loop() {
+		let seed = "guide forever/a\nzone map 1\nstep Camps\n  loop\n  goto 10,20 r 60\n  goto 30,40 r 50\n  kill 3\n  kill 5\n  collect 4 quest 1.1 @11,22\n";
+		let record = |frame| json!({"places":[{"id":"camp", "quest":1, "objective":1, "path":{"map":1, "frame":frame, "points":[[10,20],[30,40]]}}]});
+		for (text, frame, same) in [
+			(seed.to_string(), "era", true),
+			(seed.replace("step Camps", "step Camps\n  zone map 2"), "era", false),
+			(seed.replace("step Camps", "coords live\nstep Camps"), "era", false),
+			(seed.to_string(), "live", false),
+			(seed.replace("step Camps", "coords live\nstep Camps"), "live", true),
+		] {
+			let expected = if same { text.replace(" @11,22", "") } else { text.clone() };
+			assert_eq!(run(&text, record(frame), json!({}), &[1]).0, expected);
+		}
+	}
+
+	#[test]
+	fn path_records_keep_the_first_circuit() {
+		let seed = "guide forever/a\nzone map 1\nstep Camps\n  kill 2 quest 1.1\n  kill 3 quest 1.2 @55,65\n";
+		let places = json!({"places": [
+			{"id":"south", "quest":1, "objective":1, "path":{"map":1, "points":[[10,20],[30,40]]}},
+			{"id":"north", "quest":1, "objective":2, "path":{"map":1, "points":[[50,60],[70,80]]}}
+		]});
+		let expected = seed.replace("  kill 2", "  loop\n  goto 10,20 map 1 era\n  goto 30,40 map 1 era\n  kill 2");
+		assert_eq!(run(seed, places.clone(), json!({}), &[1]).0, expected);
+		assert_eq!(run(&expected, places, json!({}), &[1]).0, expected);
+	}
 
 	#[test]
 	fn places_put_the_point_on_the_goal_or_its_goto() {
