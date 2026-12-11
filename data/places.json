@@ -495,11 +495,11 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1443,
-				"x": 55.0,
-				"y": 26.5,
+				"x": 54.8,
+				"y": 23.5,
 				"frame": "era"
 			},
-			"note": "The Burning of Spirits (1435): the Infused Burning Gem is filled on any Burning Blade cultist, so the goal toured sixteen spots, half of them the Mannoroc Coven's Summoners and Invokers (38-40) in southern Desolace, at a route level of 33. The step is at Thunder Axe Fortress, whose cultists (30-33) are the ones meant: the arrow points at the fortress's densest spot.",
+			"note": "The Burning of Spirits (1435): pinned to the outer northern courtyard of Thunder Axe Fortress (Burning Blade Augurs 30-31), avoiding both Mannoroc Coven cultists (38-40) and the inner fortress's Hand of Iruxos Demon Spirit (37).",
 			"source": [
 				{
 					"kind": "pfquest",
@@ -3779,6 +3779,227 @@
 			"source": {
 				"kind": "client",
 				"ref": "Felmusk Satyr (3758, 25-26) and Felmusk Felsworn (3762, 25-26) spawn on map 1440 around 66.8,52.6 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-sargeron-1434-1",
+			"faction": "Horde",
+			"quest": 1434,
+			"objective": 1,
+			"at": {
+				"map": 1443,
+				"x": 73.6,
+				"y": 19.1,
+				"frame": "era"
+			},
+			"note": "Befouled by Satyr (1434): pin Hatefury Rogues (31-32) inside Sargeron ruins away from higher beasts (35-38) roaming the outer hills.",
+			"source": {
+				"kind": "client",
+				"ref": "Hatefury Rogue (4670, 31-32) spawns on map 1443 at 73.6,19.1 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-sargeron-1434-2",
+			"faction": "Horde",
+			"quest": 1434,
+			"objective": 2,
+			"at": {
+				"map": 1443,
+				"x": 74.7,
+				"y": 19.9,
+				"frame": "era"
+			},
+			"note": "Befouled by Satyr (1434): pin Hatefury Felsworns (31-32) inside Sargeron ruins away from higher beasts on the outer hills.",
+			"source": {
+				"kind": "client",
+				"ref": "Hatefury Felsworn (4672, 31-32) spawns on map 1443 at 74.7,19.9 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-sargeron-1434-3",
+			"faction": "Horde",
+			"quest": 1434,
+			"objective": 3,
+			"at": {
+				"map": 1443,
+				"x": 75.2,
+				"y": 25.9,
+				"frame": "era"
+			},
+			"note": "Befouled by Satyr (1434): pin Hatefury Betrayers (32-33) inside Sargeron ruins away from higher beasts on the outer hills.",
+			"source": {
+				"kind": "client",
+				"ref": "Hatefury Betrayer (4673, 32-33) spawns on map 1443 at 75.2,25.9 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-sargeron-1434-4",
+			"faction": "Horde",
+			"quest": 1434,
+			"objective": 4,
+			"at": {
+				"map": 1443,
+				"x": 76.8,
+				"y": 25.6,
+				"frame": "era"
+			},
+			"note": "Befouled by Satyr (1434): pin Hatefury Hellcallers (32-33) inside Sargeron ruins away from higher beasts on the outer hills.",
+			"source": {
+				"kind": "client",
+				"ref": "Hatefury Hellcaller (4675, 32-33) spawns on map 1443 at 76.8,25.6 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-rackmore-golden-key-6161-2",
+			"faction": "Horde",
+			"quest": 6161,
+			"objective": 2,
+			"at": {
+				"map": 1443,
+				"x": 36.2,
+				"y": 23.1,
+				"frame": "era"
+			},
+			"note": "Claim Rackmore's Treasure (6161): pin Rackmore's Golden Key to the southern Slitherblade Naga (32-33) on Sar'theris Strand, clear of northern Myrmidons and Tidehunters (34-37).",
+			"source": {
+				"kind": "client",
+				"ref": "Slitherblade Naga (4711, 32-33) spawns on map 1443 at 36.2,23.1 (era frame)"
+			}
+		},
+		{
+			"id": "needles-crystalhide-1175-2",
+			"faction": "Horde",
+			"quest": 1175,
+			"objective": 2,
+			"at": {
+				"map": 1441,
+				"x": 72.4,
+				"y": 80.1,
+				"frame": "era"
+			},
+			"note": "A Bump in the Road (1175): pin Saltstone Crystalhides (32-33) west of Ironeye the Invincible (37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Saltstone Crystalhide (4151, 32-33) spawns on map 1441 at 72.4,80.1 (era frame)"
+			}
+		},
+		{
+			"id": "needles-gazer-1175-3",
+			"faction": "Horde",
+			"quest": 1175,
+			"objective": 3,
+			"at": {
+				"map": 1441,
+				"x": 76.8,
+				"y": 86.7,
+				"frame": "era"
+			},
+			"note": "A Bump in the Road (1175): pin Saltstone Gazers (34-35) clear of Ironeye the Invincible (37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Saltstone Gazer (4150, 34-35) spawns on map 1441 at 76.8,86.7 (era frame)"
+			}
+		},
+		{
+			"id": "needles-rustmaul-1147-1",
+			"faction": "Horde",
+			"quest": 1147,
+			"objective": 1,
+			"at": {
+				"map": 1441,
+				"x": 71.7,
+				"y": 83.3,
+				"frame": "era"
+			},
+			"note": "The Swarm Grows (1147): pin Silithid Searchers (32-33) on the eastern edge of Rustmaul Dig Site, clear of the Silithid Ravager (36-37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Silithid Searcher (4130, 32-33) spawns on map 1441 at 71.7,83.3 (era frame)"
+			}
+		},
+		{
+			"id": "needles-rustmaul-1147-2",
+			"faction": "Horde",
+			"quest": 1147,
+			"objective": 2,
+			"at": {
+				"map": 1441,
+				"x": 67.9,
+				"y": 88.3,
+				"frame": "era"
+			},
+			"note": "The Swarm Grows (1147): pin Silithid Hive Drones (32-33) on the southern edge of Rustmaul Dig Site, clear of the Silithid Ravager (36-37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Silithid Hive Drone (4133, 32-33) spawns on map 1441 at 67.9,88.3 (era frame)"
+			}
+		},
+		{
+			"id": "needles-rustmaul-1147-3",
+			"faction": "Horde",
+			"quest": 1147,
+			"objective": 3,
+			"at": {
+				"map": 1441,
+				"x": 65.7,
+				"y": 86.2,
+				"frame": "era"
+			},
+			"note": "The Swarm Grows (1147): pin Silithid Invaders (34-35) at the southern cave mouth of Rustmaul Dig Site, clear of the Silithid Ravager (36-37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Silithid Invader (4131, 34-35) spawns on map 1441 at 65.7,86.2 (era frame)"
+			}
+		},
+		{
+			"id": "needles-rustmaul-1148-1",
+			"faction": "Horde",
+			"quest": 1148,
+			"objective": 1,
+			"at": {
+				"map": 1441,
+				"x": 67.9,
+				"y": 88.3,
+				"frame": "era"
+			},
+			"note": "Parts of the Swarm (1148): pin Silithid Heart to the southern Hive Drones at Rustmaul Dig Site, clear of the Silithid Ravager (36-37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Silithid Hive Drone (4133, 32-33) spawns on map 1441 at 67.9,88.3 (era frame)"
+			}
+		},
+		{
+			"id": "needles-rustmaul-1148-2",
+			"faction": "Horde",
+			"quest": 1148,
+			"objective": 2,
+			"at": {
+				"map": 1441,
+				"x": 67.9,
+				"y": 88.3,
+				"frame": "era"
+			},
+			"note": "Parts of the Swarm (1148): pin Silithid Talon to the southern Hive Drones at Rustmaul Dig Site, clear of the Silithid Ravager (36-37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Silithid Hive Drone (4133, 32-33) spawns on map 1441 at 67.9,88.3 (era frame)"
+			}
+		},
+		{
+			"id": "needles-rustmaul-1148-3",
+			"faction": "Horde",
+			"quest": 1148,
+			"objective": 3,
+			"at": {
+				"map": 1441,
+				"x": 67.9,
+				"y": 88.3,
+				"frame": "era"
+			},
+			"note": "Parts of the Swarm (1148): pin Intact Silithid Carapace to the southern Hive Drones at Rustmaul Dig Site, clear of the Silithid Ravager (36-37, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Silithid Hive Drone (4133, 32-33) spawns on map 1441 at 67.9,88.3 (era frame)"
 			}
 		}
 	]

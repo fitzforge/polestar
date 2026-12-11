@@ -6782,6 +6782,30 @@
 				],
 				"faction": "Horde",
 				"why": "30-40/01-hillsbrad-foothills: run Helcular's Rod (552) after Azurelode Mine (539, 567, 546) at the lower Cave Yeti mouth (46.4,34.0) so players arrive near 31 instead of 30.2 and avoid Ferocious Yetis and Hulking Mountain Lions."
+			},
+			{
+				"a": [
+					"turnin",
+					6142
+				],
+				"b": [
+					"task",
+					1175
+				],
+				"faction": "Horde",
+				"why": "30-40/02-thousand-needles: run Desolace's 30-33 loop (5561, 1432-1435, 5741, 6142, 6161) before Freewind Post and the Shimmering Flats (1175, 1147) so players reach 33+ before the Saltstone Gazers and Silithid Invaders (34-35), removing the level-32 grind and the Gadgetzan -> Freewind backtrack."
+			},
+			{
+				"a": [
+					"turnin",
+					1175
+				],
+				"b": [
+					"accept",
+					1365
+				],
+				"faction": "Horde",
+				"why": "30-40/02-thousand-needles -> 30-40/04-dustwallow-marsh: defer Khan Dez'hepah (1365, level 35), Centaur Bounty (1366) and Carved Centaur Totems (93225, level 40) from the first Desolace visit at 31-32 to the second Desolace visit at 37."
 			}
 		],
 		"notes": [
@@ -10656,9 +10680,9 @@
 				"q": 5361,
 				"after": [
 					"turnin",
-					1147
+					1150
 				],
-				"reason": "Horde 30-40 re-order (2026-11-07): Cliffwatcher Longhorn in Freewind Post (min level 32): Family Tree is taken on the walk back through Freewind to its flight master after the Shimmering Flats (not on the way out, below 32), and goes to Nataka Longhorn at Ghost Walker Post on the Desolace visit that follows.",
+				"reason": "Horde 30-40: Cliffwatcher Longhorn in Freewind Post (min level 32): Family Tree is taken at Freewind Post after Desolace's first loop (already above 32), and handed in to Nataka Longhorn at Ghost Walker Post on the second Desolace visit in 30-40/04-dustwallow-marsh.",
 				"issue": ""
 			},
 			{
