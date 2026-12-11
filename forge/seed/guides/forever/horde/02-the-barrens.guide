@@ -2,7 +2,7 @@
 guide forever/horde/02-the-barrens
 title The Barrens
 faction Horde
-levels 14-23
+levels 15-23
 zone The Barrens
 next forever/horde/05-stonetalon-mountains
 
@@ -98,7 +98,8 @@ next forever/horde/05-stonetalon-mountains
 #
 # Dropped: Chen's Empty Keg part 2 and 3 (821, 822): part 2's tusks, kidneys and horn are drops
 # spread over three areas of this guide, walked through and come back for. Deepmoss Spider Eggs
-# (1069): few recorded players hand it in.
+# (1069) is taken from Mebok in Ratchet, collected along Webwinder Path, and handed in on
+# 04-the-barrens' Ratchet stop (84 completions in recordings).
 #
 # Carried on, finished: Report to Kadrak (6541, the next guide's first stop) and The Ashenvale Hunt
 # (6382, Night Run). Carried on, to hand in: Further Instructions (1094), taken from Ziz with the
@@ -773,7 +774,7 @@ step The Crossroads
 # ---------------------------------------------------------------- Ratchet and Northwatch Hold before Orgrimmar
 
 step Ishamuhale
-  tip Head east from the Crossroads toward Ratchet. Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, then use it at the Dead Tree north-west of Ratchet, north of the road, and be ready when he arrives.
+  tip Head east from the Crossroads toward Ratchet. Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, lay it at the Dead Tree north-west of Ratchet, north of the road, and be ready when he arrives.
   collect 10338                       -- Fresh Zhevra Carcass, from any zhevra; Zhevra Chargers graze around the tree
   use 10338 quest 882.1 @59.95,30.21  -- At the Dead Tree: summons Ishamuhale
   collect 5101 quest 882.1
@@ -782,6 +783,7 @@ step Ratchet
   turnin 896                          -- Wharfmaster Dizzywig
   turnin 863                          -- Sputtervalve
   turnin 865                          -- Mebok Mizzyrix
+  accept 1069                         -- Mebok Mizzyrix: Deepmoss Eggs along the Webwinder Path at the end of this guide
   accept 891                          -- Captain Thalo'thas Brightsun
   vendor nearest
 
@@ -1179,11 +1181,12 @@ step Malaka'jin
 
 step Webwinder Path: kill these as you meet them
   zone Stonetalon Mountains
-  tip North up the road from Malaka'jin: Grundig Darkcloud and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up.
+  tip North up the road from Malaka'jin: Grundig Darkcloud and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up. Pick up Deepmoss Eggs among the webs for Mebok as you go.
   kill 11858 quest 6629.1
   kill 11912 quest 6629.2
   kill 4005 quest 6461.1
   kill 4007 quest 6461.2
+  collect 5570 quest 1069 @61.4,56.7 map 1442 -- Deepmoss Eggs, along the eastern Webwinder Path clear of Besseleth
 
 step Ziz Fizziks
   tip The road climbs north as the Webwinder Path. Ziz Fizziks has a hut where the road forks east to Windshear Crag.

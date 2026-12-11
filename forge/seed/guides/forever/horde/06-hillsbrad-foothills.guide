@@ -297,6 +297,16 @@ step The Elder Crone
   accept 1064                         -- Magatha Grimtotem
   turnin 1064                         -- Apothecary Zamah
 
+step Forsaken Aid
+  only Tauren,Skyborne,Druid
+  zone Thunder Bluff
+  when zone "Thunder Bluff"
+  when turnedin 1063
+  when available 1064
+  tip Magatha Grimtotem stands on Elder Rise near Turak Runetotem; Apothecary Zamah waits in the Pools of Vision under Spirit Rise.
+  accept 1064                         -- Magatha Grimtotem
+  turnin 1064                         -- Apothecary Zamah
+
 step Back to the Crossroads
   only Tauren,Skyborne,Druid
   zone Thunder Bluff

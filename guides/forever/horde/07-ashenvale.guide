@@ -249,6 +249,12 @@ step Ursangous
   collect 16303 @39.8,65.2
   accept 23 item 16303
 
+step Ordanus
+  when onquest 1088
+  zone Ashenvale
+  tip On the way back north-east to Splintertree, stop at the tower in Raynewood Retreat for Keeper Ordanus (29). Pull his guards first or burst him down and loot his head; Braelyn takes it at Sun Rock Retreat on the way into Desolace.
+  collect 5686 quest 1088 @62.1,51.4 map 1440 -- Ordanus' Head, in the tower at Raynewood Retreat
+
 # Sharptalon (31) shows only from level 30, and no later Horde guide comes back to Splintertree at a level that
 # fits her: a player who passes her woods below 30 leaves her claw (Sharptalon's Claw 2) and the board's last
 # quest, The Hunt Completed (247), behind (5,500 XP together). Senani's hand-ins for them wait for the quests.

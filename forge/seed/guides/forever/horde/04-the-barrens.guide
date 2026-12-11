@@ -94,6 +94,13 @@ step Elder Rise
   turnin 1063                         -- Magatha Grimtotem
   accept 1064                         -- Magatha Grimtotem: for Apothecary Zamah below
 
+step Elder Rise
+  zone Thunder Bluff
+  when turnedin 1063
+  when available 1064
+  tip Magatha Grimtotem stands on Elder Rise; take Forsaken Aid for Apothecary Zamah below.
+  accept 1064                         -- Magatha Grimtotem: for Apothecary Zamah below
+
 step Apothecary Zamah
   zone Thunder Bluff
   when onquest 1064
@@ -199,9 +206,6 @@ step Field to Clear
   kill 4128 quest 98093.1             -- Hecklefang Stalker walks around Southern Barrens: look inside the circle on the map
   kill 3238 quest 98093.2             -- Stormhide
 
-step Sulhasa
-  turnin 98093 @47.8,77.6             -- Sulhasa
-
 step Bael Modan
   tip South of Gann, the Bael'dun dwarves dig at Bael Modan. Excavators and Foremen work the pit; Prospector Khazgorm (26) carries the journal: pull him alone.
   tip Careful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight.
@@ -212,6 +216,7 @@ step Bael Modan
 step Gann Stonespire
   turnin 843                          -- Gann Stonespire walks around Blackthorn Ridge: look inside the circle on the map
   accept 846
+  turnin 98093 @47.8,77.6             -- Sulhasa, in the tree just east of Gann
 
 step Bael'dun fortress
   tip Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where General Twinbraid (30) and his Officers stand.
@@ -276,6 +281,12 @@ step Sputtervalve
   when available 1095
   tip Sputtervalve stands beside the flight master. His new orders go back to Ziz Fizziks on the Webwinder Path, later in this guide.
   accept 1095                         -- Sputtervalve: for Ziz Fizziks, on the way up the Webwinder Path
+
+step Mebok Mizzyrix: Deepmoss Spider Eggs
+  when complete 1069
+  zone The Barrens
+  tip Mebok Mizzyrix stands beside the WANTED poster, a few steps from Sputtervalve.
+  turnin 1069                         -- Mebok Mizzyrix
 
 step Mebok Mizzyrix
   when dungeon "Wailing Caverns"
@@ -370,7 +381,7 @@ step Sun Rock Retreat
   turnin 6301                         -- Tammra Windfield
   accept 6381
   turnin 1087                         -- Braelyn Firehand
-  note Braelyn's next quest, Ordanus, is on the Alliance side of Ashenvale. Skip it.
+  accept 1088                         -- Braelyn Firehand: Keeper Ordanus waits at Raynewood Retreat in Ashenvale, next guide
 
 step The Charred Vale: kill these as you meet them
   zone Stonetalon Mountains
