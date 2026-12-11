@@ -465,7 +465,7 @@ build. A recorded fact changes what the Codex says only once enough people back 
 inputs it merges the installed AtlasLoot (GPL-2.0) and RareScanner (no redistribution) and
 `data/forever/dungeons.json`, and it skips the cached web facts. It writes to
 `data/local/codex-extras` and `data/local/codex-extras/Polestar_Codex` unless you pass `--out` and
-`--pack`. Its meta says `localExtras`, its `LICENSE-DATA.txt` says not to share it, and `forge pack`
+`--pack`. Its meta says `localExtras`, its `LICENSE-DATA.txt` says not to share it, and `forge release pack`
 refuses it. A release build compares itself with this build when it exists (`meta.parity`).
 
 `forge build` runs the data stage itself: it runs the data build, then the travel, trainers and
