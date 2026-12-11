@@ -4256,6 +4256,159 @@
 				"kind": "client",
 				"ref": "Lord Kragaru (12369, 38) spawns on map 1443 at 28.2,6.7 (era frame)"
 			}
+		},
+		{
+			"id": "alterac-dalaran-tokens-556",
+			"faction": "Horde",
+			"quest": 556,
+			"objective": 1,
+			"at": {
+				"map": 1416,
+				"x": 17.6,
+				"y": 91.2,
+				"frame": "era"
+			},
+			"note": "Stone Tokens (556): pin Worn Stone Tokens to the southern Dalaran Shield Guards (31-32), clear of Arcane Sentries (55, elite) and Kirin Tor Enforcers (55) around the dome.",
+			"source": {
+				"kind": "client",
+				"ref": "Dalaran Shield Guard (2271, 31-32) spawns on map 1416 at 17.6,91.2 (era frame)"
+			}
+		},
+		{
+			"id": "arathi-daggerspine-664-1",
+			"faction": "Horde",
+			"quest": 664,
+			"objective": 1,
+			"at": {
+				"map": 1417,
+				"x": 18.9,
+				"y": 85.0,
+				"frame": "era"
+			},
+			"note": "Drowned Sorrows (664): pin Daggerspine Raiders (38-39) on the western Drowned Reef clear of Prince Nazjak (41, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Daggerspine Raider (2595, 38-39) spawns on map 1417 at 18.9,85.0 (era frame)"
+			}
+		},
+		{
+			"id": "arathi-daggerspine-664-2",
+			"faction": "Horde",
+			"quest": 664,
+			"objective": 2,
+			"at": {
+				"map": 1417,
+				"x": 18.2,
+				"y": 87.0,
+				"frame": "era"
+			},
+			"note": "Drowned Sorrows (664): pin Daggerspine Sorceresses (39-40) on the western Drowned Reef clear of Prince Nazjak (41, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Daggerspine Sorceress (2596, 39-40) spawns on map 1417 at 18.2,87.0 (era frame)"
+			}
+		},
+		{
+			"id": "badlands-lesser-rock-2258-3",
+			"faction": "Horde",
+			"quest": 2258,
+			"objective": 3,
+			"at": {
+				"map": 1418,
+				"x": 15.1,
+				"y": 37.6,
+				"frame": "era"
+			},
+			"note": "Badlands Reagent Run (2258): pin Rock Elemental Shards to Lesser Rock Elementals (37-39) west of the Dustbowl.",
+			"source": {
+				"kind": "client",
+				"ref": "Lesser Rock Elemental (2735, 37-39) spawns on map 1418 at 15.1,37.6 (era frame)"
+			}
+		},
+		{
+			"id": "badlands-coyotes-1419",
+			"faction": "Horde",
+			"quest": 1419,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 48.4,
+				"y": 49.8,
+				"frame": "era"
+			},
+			"note": "Coyote Thieves (1419): pin Crag Coyotes (35-36) on the central plains, clear of Rabid Crag Coyotes (42-43), Malevolent Mirages (42, elite) and Zaricotl (55, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Crag Coyote (2727, 35-36) spawns on map 1418 at 48.4,49.8 (era frame)"
+			}
+		},
+		{
+			"id": "badlands-coyote-fangs-2258-2",
+			"faction": "Horde",
+			"quest": 2258,
+			"objective": 2,
+			"at": {
+				"map": 1418,
+				"x": 48.4,
+				"y": 49.8,
+				"frame": "era"
+			},
+			"note": "Badlands Reagent Run (2258): pin Crag Coyote Fangs to Crag Coyotes (35-36) on the central plains, clear of Malevolent Mirages (42, elite) and Zaricotl (55, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Crag Coyote (2727, 35-36) spawns on map 1418 at 48.4,49.8 (era frame)"
+			}
+		},
+		{
+			"id": "badlands-buzzard-gizzards-2258-1",
+			"faction": "Horde",
+			"quest": 2258,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 48.6,
+				"y": 55.5,
+				"frame": "era"
+			},
+			"note": "Badlands Reagent Run (2258): pin Buzzard Gizzards to Buzzards (37-39) on the central plains, clear of Giant Buzzards (39-41) and Zaricotl (55, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Buzzard (2830, 37-39) spawns on map 1418 at 48.6,55.5 (era frame)"
+			}
+		},
+		{
+			"id": "badlands-stonevault-1108",
+			"faction": "Horde",
+			"quest": 1108,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 47.3,
+				"y": 69.9,
+				"frame": "era"
+			},
+			"note": "Indurium (1108): pin Stonevault Bonesnappers (39-40) north of Agmond's End, clear of Anathemus (45, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Stonevault Bonesnapper (2893, 39-40) spawns on map 1418 at 47.3,69.9 (era frame)"
+			}
+		},
+		{
+			"id": "badlands-buzzard-wings-703",
+			"faction": "Horde",
+			"quest": 703,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 60.8,
+				"y": 39.7,
+				"frame": "era"
+			},
+			"note": "Barbecued Buzzard Wings (703): pin Starving Buzzards (35-37) north-east of the Valley of Fangs, clear of Zaricotl (55, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Starving Buzzard (2829, 35-37) spawns on map 1418 at 60.8,39.7 (era frame)"
+			}
 		}
 	]
 }

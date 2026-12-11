@@ -47,11 +47,8 @@ next forever/horde/30-40/06-badlands
 #
 # Carried on: Trollbane (638) from Stranglethorn; Thundering Hearts (97985) from Thousand Needles,
 # for Calder Gray on the Undercity stop; Martek the Exiled (1106) and Sunken Treasure (669) for
-# later on the route; To Steal From Thieves (1164, 2026-11-20), for Warriors, Paladins, Rogues,
-# Priests, Mages and Warlocks: Genavie Callow gives it beside the Undercity flight master, the
-# Dabyrie farm lies on the road east between the Boulderfist camp and the Shards of Myzrael, and
-# forever/horde/40-50/01-stranglethorn-vale hands it in when those classes fly back to the
-# Undercity from Kargath for their level 40 training.
+# later on the route. To Steal From Thieves (1164) is left out now that 40-50/01 flies straight
+# from Kargath to Grom'gol without the Undercity detour.
 
 # ---------------------------------------------------------------- The Undercity
 
@@ -75,8 +72,6 @@ step Calder Gray
 
 step Fly to Tarren Mill
   zone Undercity
-  tip Warriors, Paladins, Rogues, Priests, Mages and Warlocks (not Hunters, Shamans or Druids): Genavie Callow stands beside the flight master. The Dabyrie family's farm lies on the road east through Arathi later in this guide, and your level 40 training brings you back to this flight master from Kargath: she takes the heads then.
-  accept 1164 only Warrior,Paladin,Rogue,Priest,Mage,Warlock -- Genavie Callow, beside the flight master
   goto 63.1,48.3 "Undercity flight master"
   fly "Tarren Mill"
   zone Hillsbrad Foothills
@@ -126,7 +121,7 @@ step The Dalaran crater
   collect 3690 quest 544.3            -- Alina
   collect 3688 quest 544.4            -- Kegan Darkmar
   collect 279469 quest 93680.1 @16.4,89.3 map 1416 -- Grimy Key: an object to loot, by the traitors
-  collect 3714 quest 556 @17.7,83.6 map 1416 -- Worn Stone Tokens, from the Shield Guards and Theurgists on the camp's west side
+  collect 3714 quest 556 @17.6,91.2 map 1416 -- Worn Stone Tokens, from the Shield Guards on the camp's southern edge, away from the violet dome
 
 step Hillsbrad Foothills
   zone Hillsbrad Foothills
@@ -189,14 +184,6 @@ step Boulderfist camp
   tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there.
   kill 2562 quest 676.1
   kill 2564 quest 676.2               -- Below ground
-
-step Dabyrie's Farmstead
-  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  zone Arathi Highlands
-  tip On along the road east: the Dabyrie farm lies just north of it. Marcel (34) and Fardel (33) Dabyrie walk the farm's western yard among their Laborers and Militia (30-32); Kenata (35) stands at the farm's north-eastern edge.
-  collect 5832 quest 1164.2 @54.2,38.1 map 1417 -- Marcel's Head, from Marcel Dabyrie
-  collect 5831 quest 1164.3 @54.8,38.2 map 1417 -- Fardel's Head, from Fardel Dabyrie
-  collect 5830 quest 1164.1 @56.4,36.1 map 1417 -- Kenata's Head, from Kenata Dabyrie
 
 step The Shards of Myzrael
   zone Arathi Highlands
@@ -329,11 +316,18 @@ step The Stone of Inner Binding
   turnin 651
   note The stone's next task needs Fozruk, a level 42 elite who roams west of Hammerfall: leave it.
 
-step Stromgarde
-  when onquest 639,679,680
+step Stromgarde: Sigil of Strom
+  when group 639
+  when onquest 639
   zone Arathi Highlands
-  tip West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi), the Boulderfist the west half by the Tower of Arathor (Or'Kalar waits in one of the roofless houses beside it).
+  tip West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi).
   collect 4440 quest 639 @27.3,63.8 map 1417
+
+step Stromgarde: Boulderfist
+  when group 679
+  when onquest 679,680
+  zone Arathi Highlands
+  tip In Stromgarde's western ogre quarter by the Tower of Arathor: kill Boulderfist Lords and Magi (38-40, elite) and Or'Kalar in one of the roofless houses beside the tower. Skip solo.
   kill 2570 quest 679.1 @20.0,67.4 map 1417
   kill 2571 quest 679.2 @19.0,67.8 map 1417
   collect 4551 quest 680 @19.5,67.2 map 1417
@@ -364,9 +358,9 @@ step The Drowned Reef: kill these as you meet them
   zone Arathi Highlands
   tip Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.
   tip Careful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy.
-  kill 2595 quest 664.1               -- Underwater
+  kill 2595 quest 664.1 @18.9,85.0 map 1417 -- Underwater, clear of Prince Nazjak
   collect 4492 quest 666              -- Underwater
-  kill 2596 quest 664.2               -- Underwater
+  kill 2596 quest 664.2 @18.2,87.0 map 1417 -- Underwater, clear of Prince Nazjak
   collect 4489 quest 662.2            -- Underwater
   collect 4487 quest 662.1            -- Underwater
   collect 4490 quest 662.4            -- Underwater

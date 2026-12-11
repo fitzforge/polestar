@@ -11791,11 +11791,6 @@
 				"issue": "#1933"
 			},
 			{
-				"q": 1164,
-				"reason": "Horde 30-40 (2026-11-20), agreed with the 40-50 slice: To Steal From Thieves (level 36, from 27, 2,800 XP) is taken from Genavie Callow beside the Undercity flight master on 30-40/05's Undercity stop at about 37.5; the Dabyrie family (33-35) farm lies just north of the road east through Arathi, between the Boulderfist camp and the Shards of Myzrael, which 30-40/05 walks; 40-50/01-stranglethorn-vale flies Warriors, Paladins, Rogues, Priests, Mages and Warlocks from Kargath to the Undercity for their level 40 training and hands it in beside the flight master they land at. Hunters, Shamans and Druids fly from Kargath straight to Grom'gol, so the steps are only for the other classes.",
-				"issue": "-"
-			},
-			{
 				"q": 3762,
 				"after": [
 					"accept",
@@ -13590,6 +13585,12 @@
 				"q": 1065,
 				"faction": "Horde",
 				"reason": "The Elder Crone (1063) and Forsaken Aid (1064) now turn in on the existing Thunder Bluff stop in 04-the-barrens (and 06-hillsbrad-foothills for Druids) instead of taking the 6-10 minute Zoram'gar -> Thunder Bluff detour in 05-stonetalon-mountains. Because 06-hillsbrad-foothills comes before 04-the-barrens, Journey to Tarren Mill (1065) and Blood of Innocents (1066) are left out rather than flying back to Tarren Mill.",
+				"issue": "-"
+			},
+			{
+				"q": 1164,
+				"faction": "Horde",
+				"reason": "Horde 30-40, agreed with Horde 40-60: To Steal From Thieves (1164) is left out of 30-40/05-arathi-highlands because 40-50/01 and 40-50/02 cut their Kargath -> Undercity and Stonard -> Undercity detours, so Horde no longer returns to Undercity until 50-60/01.",
 				"issue": "-"
 			}
 		],
