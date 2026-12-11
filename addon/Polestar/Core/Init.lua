@@ -1269,10 +1269,12 @@ end
 -- button, the timers, the rare alert; the action buttons through
 -- ns.StartDrag) move this way. opts: locked() (true: the press does
 -- nothing; the guide window's lock, ns.DragLocked), onStart(frame) (at the
--- first pixel it moves), onStop(frame) (after a move that changed it: save
+-- first pixel it moves past the click's slop), onStop(frame) (after a move that changed it: save
 -- the spot, re-record an Anim anchor). A handle with a click of its own
--- skips it after a move (ns.DragMoved).
-local dragging -- the move under way: { frame, handle, opts, x0, y0 (the pointer, physical px), left, top, moved }
+-- skips it after a move (ns.DragMoved). A press that wanders under DRAG_SLOP physical pixels in all is a click:
+-- the window follows it from the first pixel, and the release puts it back where it stood, nothing saved (a hand's
+-- jitter put the heads-up card on its own "free" spot and moved the guide window a pixel).
+local dragging -- the move under way: { frame, handle, opts, x0, y0 (the pointer, physical px), left, top, points, moved, past }
 local dragDriver = CreateFrame("Frame")
 dragDriver:Hide()
 local DRAG_SLOP = 4
@@ -1283,11 +1285,10 @@ local function dragTo(d)
 	if not s or s <= 0 then return end
 	local cx, cy = GetCursorPosition()
 	local dx, dy = (cx - d.x0) / s, (cy - d.y0) / s
-	-- A press that wanders under DRAG_SLOP physical pixels is a click, not a move: a hand's jitter put the heads-up
-	-- card on its own spot ("free") and moved the guide window a pixel.
-	if not d.moved and (cx - d.x0) ^ 2 + (cy - d.y0) ^ 2 < DRAG_SLOP * DRAG_SLOP then return end
-	if not d.moved then
-		d.moved = true
+	if dx == 0 and dy == 0 and not d.moved then return end
+	d.moved = true
+	if not d.past and (cx - d.x0) ^ 2 + (cy - d.y0) ^ 2 >= DRAG_SLOP * DRAG_SLOP then
+		d.past = true
 		d.handle.psDragMoved = true
 		if d.opts.onStart then d.opts.onStart(f) end
 	end
@@ -1308,7 +1309,13 @@ local function dragEnd()
 	if not d then return end
 	dragging = nil
 	dragDriver:Hide()
-	if d.moved and d.opts.onStop then d.opts.onStop(d.frame) end
+	if d.past then
+		if d.opts.onStop then d.opts.onStop(d.frame) end
+	elseif d.moved then
+		local f = d.frame
+		f:ClearAllPoints()
+		for _, p in ipairs(d.points) do f:SetPoint(unpack(p)) end
+	end
 end
 
 dragDriver:SetScript("OnUpdate", ns.Hook("update Init dragDriver", function()
@@ -1332,7 +1339,9 @@ function ns.StartDrag(handle, frame, opts, x0, y0)
 	if not (left and top) then return false end
 	if not (x0 and y0) then x0, y0 = GetCursorPosition() end
 	handle.psDragMoved = nil
-	dragging = { frame = frame, handle = handle, opts = opts or {}, x0 = x0, y0 = y0, left = left, top = top, moved = false }
+	local points = {}
+	for i = 1, frame:GetNumPoints() do points[i] = { frame:GetPoint(i) } end
+	dragging = { frame = frame, handle = handle, opts = opts or {}, x0 = x0, y0 = y0, left = left, top = top, points = points, moved = false }
 	dragDriver:Show()
 	return true
 end

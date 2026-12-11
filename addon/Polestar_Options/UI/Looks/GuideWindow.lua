@@ -354,7 +354,7 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
@@ -972,8 +972,9 @@ if O and O.PresetCards and O.Ref then
 	-- (false: Polestar's own, nil: the one in use, an id: that layout's
 	-- hooks, GF.Copy's opts.layout) and fed SAMPLE, under `with`; its width
 	-- fills the card, a short window sits in its middle, a tall one is cut at
-	-- the foot. A copy is made once per card.
-	local function drawCopy(art, layout, with)
+	-- the foot. A copy is made once per card. below: the copy starts at least
+	-- that far down (a stage tag over the picture's top-left corner).
+	local function drawCopy(art, layout, with, below)
 		local cw, ch = art:GetWidth(), art:GetHeight()
 		if not (cw and cw > 0) then cw = W.CARD_W - 2 end
 		if not (ch and ch > 0) then ch = W.CARD_ART end
@@ -994,6 +995,7 @@ if O and O.PresetCards and O.Ref then
 		local k = max(0.05, (cw - 12) / w)
 		local top = 8
 		if h and h > 0 and h * k < ch - 16 then top = (ch - h * k) / 2 end
+		top = max(top, below or 0)
 		F:SetScale(k)
 		F:ClearAllPoints()
 		F:SetPoint("TOPLEFT", art, "TOPLEFT", (cw / k - w) / 2, -top / k)
@@ -1038,8 +1040,9 @@ if O and O.PresetCards and O.Ref then
 		for k, v in pairs(info.preset and info.preset.set or {}) do with[k] = v end
 		drawCopy(art, p.layout, with)
 	end
-	-- A mode's card: the window in the layout in use, in that mode.
-	local function drawModeCard(art, _, values) drawCopy(art, nil, values or {}) end
+	-- A mode's card: the window in the layout in use, in that mode; a stage tag's card (Super compact's Alpha) has its
+	-- copy start under the tag.
+	local function drawModeCard(art, p, values) drawCopy(art, nil, values or {}, p and p.tag and 26 or nil) end
 	-- A saved setup's card: the window in the layout it was saved with, its values.
 	local function drawSetupCard(art, _, values)
 		local id = values and values["ui.layout"]

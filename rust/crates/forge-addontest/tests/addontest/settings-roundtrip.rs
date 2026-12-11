@@ -103,6 +103,14 @@ function other(c, cur)
 	end
 	-- A line typed (the group finder's messages): another line than the one it holds.
 	if c.kind == "text" then return cur == "A line" and "B line" or "A line" end
+	-- An order of parts (Super compact's): the first two swapped.
+	if c.kind == "order" then
+		local list = {}
+		for part in tostring(cur or ""):gmatch("[^,]+") do list[#list + 1] = part end
+		if #list < 2 then return nil end
+		list[1], list[2] = list[2], list[1]
+		return table.concat(list, ",")
+	end
 end
 function write(c, v)
 	if c.set then c.set(v) elseif c.key then Polestar.Set(c.key, v) end

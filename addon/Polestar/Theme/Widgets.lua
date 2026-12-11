@@ -2440,12 +2440,12 @@ local function menuRow(i, holder)
 	return row
 end
 
--- A list longer than MENU_MAX rows scrolls in an area under a filter box
+-- A list longer than MENU.MAX rows scrolls in an area under a filter box
 -- that narrows the rows to those holding what is typed. The box takes the
 -- keys only once clicked, never as the list opens (#3371: a player who
 -- opened a menu on the run typed "wwww" into it): Enter picks the first one
 -- left, Escape empties the box, then closes the list.
-local MENU_MAX, MENU_FILTER = 12, 26
+local MENU = { MAX = 12, FILTER = 26 } -- one local, the file near Lua's 200
 
 -- { bar = { entry, ... }, caption = text, captionColor = token }: a row of
 -- icon toggles across the menu, its caption under it (no caption, no row: a
@@ -2572,7 +2572,7 @@ local function menuLong()
 	menu.Scroll = sc
 	local f = CreateFrame("EditBox", nil, menu)
 	f:SetAutoFocus(false)
-	f:SetHeight(MENU_FILTER)
+	f:SetHeight(MENU.FILTER)
 	f:SetTextInsets(26, 8, 0, 0)
 	Theme.Font(f, "label")
 	W.Color(f, "text")
@@ -2625,7 +2625,7 @@ function layoutMenu(m)
 		if not (it.separator or it.bar) then total = total + 1 end
 	end
 	-- opts.short: a menu of actions, every row shown, never a filtered list.
-	local long = m == menu and not opts.short and total > MENU_MAX
+	local long = m == menu and not opts.short and total > MENU.MAX
 	local sc = long and menuLong() or rawget(m, "Scroll")
 	local room = long and W.ScrollBarRoom(sc) or 0
 	-- Rows hang from the menu, or from the scroll area's child in a long list.
@@ -2750,10 +2750,10 @@ function layoutMenu(m)
 		menu.Empty:SetPoint("TOPLEFT", sc.Child, "TOPLEFT", 12, -6)
 		menu.Empty:SetShown(shownRows == 0)
 		if shownRows == 0 then y = -rowH end
-		-- The view holds MENU_MAX rows whatever the filter leaves, so the list
+		-- The view holds MENU.MAX rows whatever the filter leaves, so the list
 		-- keeps its size as it narrows.
-		local top = pad + 4 + MENU_FILTER + 6
-		local viewH = MENU_MAX * rowH
+		local top = pad + 4 + MENU.FILTER + 6
+		local viewH = MENU.MAX * rowH
 		sc:ClearAllPoints()
 		sc:SetPoint("TOPLEFT", menu, "TOPLEFT", 0, -top)
 		sc:SetSize(width, viewH)
@@ -2775,7 +2775,7 @@ end -- the block with Bar
 function fly.get()
 	local f = fly.frame
 	if f then return f end
-	f = CreateFrame("Frame", nil, UIParent)
+	f = CreateFrame("Frame", nil, menu)
 	f:SetFrameStrata("FULLSCREEN_DIALOG")
 	f:SetFrameLevel(40)
 	f:SetClampedToScreen(true)

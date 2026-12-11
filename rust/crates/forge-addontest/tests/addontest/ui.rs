@@ -1365,7 +1365,9 @@ fn the_menu_lists_the_open_tabs_on_a_page_of_its_own_the_active_one_checked_a_cl
 	.remove(0);
 	let texts = |v: &Value| v.as_array().unwrap().iter().map(|r| r["text"].as_str().unwrap().to_string()).collect::<Vec<_>>();
 	let main = texts(&out["main"]);
-	assert_eq!(main[1], "Open tabs (3)  \u{203a}", "in New tab's place");
+	// In New tab's place, its group A to Z.
+	let at = main.iter().position(|t| t == "Open tabs (3)  \u{203a}").unwrap_or_else(|| panic!("Open tabs in New tab's place: {main:?}"));
+	assert!(at > 0 && main[at - 1] < main[at], "its group A to Z: {main:?}");
 	assert!(!main.contains(&"Open in new tab".to_string()));
 	assert_eq!(
 		out["page"],
@@ -1695,7 +1697,7 @@ fn the_nearby_menu_opens_the_vendor_page_a_pick_goes_to_the_nearest_seller_of_it
 		pick("Back")
 		emit({ page = page, go = go, nearest = nearest, back = rows()[1].Text:GetText() })"#)
 	.remove(0);
-	assert_eq!(out["page"], json!(["Back", "Nearest", "Food & drink", "Arrows"]));
+	assert_eq!(out["page"], json!(["Back", "Arrows", "Food & drink", "Nearest"]), "Back, then A to Z");
 	assert_eq!(out["go"], json!(["NearbyGo", "arrows"]));
 	assert_eq!(out["nearest"], json!(["NearbyGo", "vendor"]));
 	assert_eq!(out["back"], "Go to\u{2026}");
@@ -1728,7 +1730,7 @@ fn the_nearby_menu_opens_a_page_of_weapons_known_ones_and_those_not_yet_at_this_
 		local back = rows()[1].Text:GetText()
 		emit({ page = page, stillOpen = stillOpen, go = go, back = back })"#)
 	.remove(0);
-	assert_eq!(out["page"], json!([["Back", false], ["Swords", false], ["Daggers (known)", true], ["Polearms (from level 20)", true]]));
+	assert_eq!(out["page"], json!([["Back", false], ["Daggers (known)", true], ["Polearms (from level 20)", true], ["Swords", false]]), "Back, then A to Z");
 	assert_eq!(out["stillOpen"], true, "a weapon already known does nothing");
 	assert_eq!(out["go"], json!(["NearbyGo", "weapon", 43]));
 	assert_eq!(out["back"], "Go to\u{2026}", "Back shows the services again");
@@ -1971,7 +1973,7 @@ fn the_header_carries_nearby_services_between_skip_and_the_bug_its_menu_points_t
 	.remove(0);
 	assert_eq!(out["noGuide"], json!({ "shown": true, "rel": true }), "without a guide it sits by Lookup");
 	assert_eq!(out["order"], json!({ "skip": true, "nearby": true, "report": true }), "Skip, Nearby, the bug, Lookup, the menu");
-	assert_eq!(out["items"], json!(["Go to\u{2026}", "Vendor  \u{203a}", "Innkeeper", "Mining trainer", "Weapon master  \u{203a}", "Bank"]));
+	assert_eq!(out["items"], json!(["Go to\u{2026}", "Innkeeper", "Mining trainer", "Vendor  \u{203a}", "Weapon master  \u{203a}", "Bank"]), "the services A to Z, Bank in its own group");
 	assert_eq!(out["mining"], json!(["NearbyGo", "trainer", 186]));
 	assert_eq!(out["inn"], json!(["NearbyGo", "innkeeper"]));
 	assert_eq!(out["enabledInCombat"], 0, "in combat every entry is off");
@@ -2004,8 +2006,8 @@ fn the_header_menu_picker_new_tab_compact_transparent_lock_destructive_items_ask
 	.remove(0);
 	assert_eq!(
 		out["items"],
-		json!(["Choose guide", "Open in new tab", "Go to\u{2026}", "All steps", "Quick settings", "Settings", "Reset guide progress", "Reset everything"]),
-		"Skip, the bug and Lookup are in the header, so not in the menu; Go to\u{2026} and All steps, its header button not showing here, are; nothing to hand in, nothing to clean and the default size leave out their rows"
+		json!(["All steps", "Choose guide", "Go to\u{2026}", "Open in new tab", "Quick settings", "Settings", "Reset guide progress", "Reset everything"]),
+		"each group A to Z; Skip, the bug and Lookup are in the header, so not in the menu; Go to\u{2026} and All steps, its header button not showing here, are; nothing to hand in, nothing to clean and the default size leave out their rows"
 	);
 	assert_eq!(out["bar"], json!(["Compact mode", "Super compact", "Transparent", "Lock window", "Pause"]), "the window's toggles are the bar on top");
 	assert_eq!(out["locked"], true);
