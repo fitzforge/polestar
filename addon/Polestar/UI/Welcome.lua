@@ -24,7 +24,8 @@
 --   2. playstyle (How you level, Full Polestar only): Guided Routes vs
 --      Free Mode visual preview cards (Core/Automation.lua). When Guided
 --      Routes is active, a compact Group quests (Ask / Do / Skip) control
---      strip sits cleanly underneath.
+--      strip sits cleanly underneath, then Group Finder (On / Off,
+--      groupFinder.enabled; its autoReply stays in Settings).
 --   3. route (Pathing, both Full Polestar and Polestar Lite): live
 --      interactive Elwynn Forest map demo (Northshire Abbey to Westfall
 --      bridge) showing Fastest / Balanced (Recommended) / Roads with a
@@ -418,6 +419,11 @@ end
 
 local function groupQuestsShown()
 	return ns.GetDefault("behavior.groupQuests") ~= nil
+end
+
+-- Group Finder (Quests/GroupFinder.lua): while the door registered its defaults.
+local function groupFinderShown()
+	return ns.GetDefault("groupFinder.enabled") ~= nil
 end
 
 ---------------------------------------------------------------------------
@@ -1046,6 +1052,23 @@ PAGES[#PAGES + 1] = {
 				}
 			end,
 		})
+		F.GroupFinder = segControl(p, {
+			label = L["Group Finder"],
+			hint = function(v)
+				if v == "on" then return L["Finds players on the same quest and offers a group."] end
+				return L["No group search; turn it on in Settings any time."]
+			end,
+			get = function() return ns.Get("groupFinder.enabled") and "on" or "off" end,
+			set = function(v)
+				if v == nil then ns.Set("groupFinder.enabled", nil) else ns.Set("groupFinder.enabled", v == "on") end
+			end,
+			choices = function()
+				return {
+					{ value = "on", label = L["On"] },
+					{ value = "off", label = L["Off"] },
+				}
+			end,
+		})
 		F.Dungeons = segControl(p, {
 			label = L["Dungeons in route"],
 			hint = function(v)
@@ -1088,9 +1111,10 @@ PAGES[#PAGES + 1] = {
 		local y = layPicks(F.Picks.playstyle, 0)
 		local guided = not isFreeStyle()
 		local showGQ = guided and groupQuestsShown()
+		local showGF = groupFinderShown()
 		local showDG = guided and dungeonsShown()
 		local showSpec = gearSpecShown()
-		local showStrip = showGQ or showDG or showSpec
+		local showStrip = showGQ or showGF or showDG or showSpec
 		p.StripRule:SetShown(showStrip)
 		if showStrip then
 			y = y + 16
@@ -1105,6 +1129,12 @@ PAGES[#PAGES + 1] = {
 			else
 				laySeg(F.GroupQuests, y, false)
 			end
+			if showGF then
+				y = laySeg(F.GroupFinder, any and (y + 12) or y, true)
+				any = true
+			else
+				laySeg(F.GroupFinder, y, false)
+			end
 			if showDG then
 				y = laySeg(F.Dungeons, any and (y + 12) or y, true)
 				any = true
@@ -1118,6 +1148,7 @@ PAGES[#PAGES + 1] = {
 			end
 		else
 			laySeg(F.GroupQuests, y, false)
+			laySeg(F.GroupFinder, y, false)
 			laySeg(F.Dungeons, y, false)
 			laySeg(F.PlayGearSpec, y, false)
 		end
