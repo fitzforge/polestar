@@ -5,14 +5,52 @@ levels 53-54
 zone Winterspring
 next forever/horde/50-60/04-azshara
 pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
+
+# Forge's route search orders the quests of this guide and its guide writer writes the steps.
+# Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
+# into this file.
 # Hearthstone: no bind at Everlook: the Orgrimmar bind is kept for the hearth at the end of the guide.
+# Flow (2026-11-20): this guide starts where 50-60/02 ends, in the Timbermaw tunnel: Salfa -> Donova's accepts ->
+# Everlook (yetis, chimaeras, pinned to Rogue Ice Thistles 53-55 and Fledgling Chillwinds 53-55 west of Lake
+# Kel'Theril) -> Raging Owlbeasts and the Frostfire camps -> Donova -> Everlook -> fly to Splintertree Post ->
+# Felwood's southern hand-ins on one ride north (Ror, the Emerald Sanctuary, Winna's flasket at the Jadefire
+# moonwell, Bloodvenom Post, Winna's kitten) -> fly directly to Ratchet (Liv, Islen) -> fly Thunder Bluff (1000/1123,
+# Morrowgrain, Magatha). The cross-Kalimdor Bloodvenom -> Camp Mojache -> Gregan -> Shadowprey detour (4120, 3909/4041)
+# and the Thunder Bluff -> Ratchet -> Orgrimmar boomerang are gone. The older notes below describe the export.
+# Left out: A Little Luck (6606), A Strange One (6605), The Strength of Corruption (4120), The Videre Elixir (3909/4041:
+# avoids a 16-minute Bloodvenom -> Camp Mojache -> Gregan -> Shadowprey detour).
+
+step Into Winterspring
+  zone Winterspring
+  goto 28.0,34.6 "Into Winterspring"
+
+step Salfa
+  tip Salfa stands right at the Winterspring exit of Timbermaw Hold's tunnel, where you come out.
+  turnin 8465
+
+step Donova Snowden
+  tip Ride south from the tunnel: Donova camps among the steaming pools of Frostfire Hot Springs, in the west of the valley.
+  turnin 3908 -- Linken's Training Sword
+  accept 5082
+  turnin 980                          -- The New Springs, from Krakle in Un'Goro
+  note Leave The Videre Elixir (3909): it sends you all the way to northern Feralas for Gregan Brewspewer. Donova's next errand, Strange Sources, is at the mouth of Darkwhisper Gorge among level 59-60 elites: it waits for the last guide's Winterspring loop.
+
+step Winterspring
+  zone Winterspring
+  tip Ride east along the road past Lake Kel'Theril to Everlook first: its yeti and chimaera errands bring you about a quarter of a level, which the Frostfire furbolg camps want; Donova's camps come on the ride back west.
+  goto 60.7,38.2 "Everlook"
 # Built from the playthrough simulator's consensus route (Horde, visits
 # 74-79) and machine-checked with lint; not play-tested on Forever yet.
 #
-# Flow: (Speak to Salfa handed in at the tunnel's exit on the way in, in the
-# previous guide) -> Everlook (Gregor, Felnok, Harlo, Umi, Meggi) -> Ice
-# Thistle yetis -> Chillwind chimaeras -> Everlook -> ride west (Raging
-# Owlbeasts) -> Donova Snowden -> Frostfire Winterfall camps -> Salfa -> Donova ->
+# 0.3.7 (Horde 40-60 flow pass): west to east. Salfa -> Donova and the
+# Frostfire Hot Springs camps -> Raging Owlbeasts on the road east ->
+# Everlook (Umi's yetis, Felnok's chimaeras) -> Winterfall Village -> fly.
+# Meggi's Trouble in Winterspring! (6603), a pointer to Donova, is left out.
+# The older notes below describe the export's order.
+#
+# Flow: Everlook (Gregor, Felnok, Harlo, Umi, Meggi) -> Ice Thistle yetis ->
+# Chillwind chimaeras -> Everlook -> ride west (Raging Owlbeasts) -> Donova
+# Snowden -> Salfa -> Frostfire Winterfall camps -> Salfa -> Donova ->
 # Darkwhisper Gorge -> Winterfall Village -> Donova -> Salfa (beads) ->
 # hearth to Everlook -> grind to 55 -> Mau'ari -> fly to Camp Mojache
 # (Videre Elixir, Talo) -> Thunder Bluff (Morrowgrain, Hamuul, Nara, cloth
@@ -29,9 +67,13 @@ pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
 # - The Desolace stop (visit 77) is dropped: its only "objectives" are the
 #   Thunder Bluff cloth donations (7820-7822), which are just cloth carried in
 #   your bags. The same goes for the Mageweave donations the export
-#   "completes" in Azshara (7831, 7835).
+#   "completes" in Azshara (7831, 7835): every Thunder Bluff and Orgrimmar
+#   donation is handed in on the stop that takes it (final review, 0.3.5),
+#   so the Azshara guide has no second Orgrimmar stop for them.
 # - Binds immediately replaced are dropped (Camp Mojache, Thunder Bluff);
-#   the Orgrimmar bind is kept for the hearth at the end.
+#   the Orgrimmar bind is kept for the hearth at the end. No bind at
+#   Everlook (0.4.0): no step hearths back there. The trip to Camp Mojache is
+#   now a flight from Bloodvenom Post at the end of Felwood's ride north.
 # - Dropped: In Defense of Frostwolf (7241, a battleground quest); Return to
 #   Tinkee (4810: Burning Steppes, never on the later route) and Duke
 #   Hydraxis' Poisoned Water and Stormers and Rumblers (6804, 6805: the
@@ -65,61 +107,41 @@ pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
 
 step Everlook
   tip Everlook is the goblin town on the east side of the valley, past the owlbeast hills.
-  sethome "Everlook" npc 11118        -- Innkeeper Vizzie: the last guide binds here, so this usually ticks at once
-  accept 6029                         -- Gregor Greystone
+  getfp "Everlook"
+  note Gregor's quests lead to other zones: keep them.
+  accept 3783                         -- Umi Rumplesnicker
+  accept 6029                         -- Gregor Greystone, inside
   accept 6030
   turnin 4808                         -- Felnok Steelspring
   accept 4809
-  accept 6605                         -- Harlo Wigglesworth
-  accept 3783                         -- Umi Rumplesnicker
-  accept 6603                         -- Meggi Peppinrocker
-  note Gregor's and Harlo's quests lead to other zones: keep them.
 
 step Ice Thistle yetis
-  tip The yeti hills start just south-east of Everlook. Every yeti drops fur; only Matriarchs and Patriarchs drop horns, so keep those for after the turn-in.
-  collect 12366 quest 3783
-
-step Umi Rumplesnicker
-  turnin 3783
-  accept 977
-
-step Pristine Yeti Horns
-  tip Matriarchs and Patriarchs hit hard: pull them one at a time.
-  collect 12367 quest 977
-
-step Umi Rumplesnicker
-  turnin 977
-  accept 5163
-  note Umi's third prank targets goblins in Gadgetzan and Un'Goro: keep it for later.
+  tip Ride west toward Lake Kel'Theril: the Rogue Ice Thistles (53-55) in the hills west of the lake and the Ice Thistle Yetis (55-56) west of Everlook drop fur cleanly, avoiding the level 56-58 Matriarchs and Patriarchs east of town.
+  collect 12366 quest 3783 npc 7457 @33.8,44.0 map 1452
 
 step Chillwind chimaeras
-  tip The chimaeras roam the snowfields south and west of Everlook. Stay clear of Mazthoril's cave: its blue dragonkin are elite.
-  collect 12444 quest 4809
+  tip The Fledgling Chillwinds (53-55) roam the hills right beside Lake Kel'Theril and carry the horns safely without pulling the level 55-57 Chillwind Chimaeras further east. Stay clear of Mazthoril's cave: its blue dragonkin are elite.
+  collect 12444 quest 4809 npc 7447 @33.8,44.6 map 1452
 
-step Felnok Steelspring
-  turnin 4809
+step Everlook
+  turnin 3783                         -- Umi Rumplesnicker
+  accept 977                          -- Umi: keep it, the Pristine Yeti Horns come on the Eastern Plaguelands guide's Everlook stop at about 56
+  turnin 4809                         -- Felnok Steelspring
+  note The Matriarchs and Patriarchs that carry Umi's horns are 56-58: leave them for that later stop.
 
 # ---------------------------------------------------------------- Frostfire Hot Springs
 
 step Raging Owlbeasts
-  tip Raging Owlbeasts roam the hills north of Lake Kel'Theril, by the road between Frostfire Hot Springs and Everlook.
+  tip Ride back west: Raging Owlbeasts roam the hills north of Lake Kel'Theril, by the road between Everlook and Frostfire Hot Springs. Careful: the biggest are level 56: pull them one at a time.
   kill 7451 quest 4521.1
 
-step Donova Snowden
-  tip Donova camps among the steaming pools of Frostfire Hot Springs, in the west of the valley.
-  turnin 980                          -- From Krakle in Un'Goro
-  turnin 3908 -- Linken's Training Sword
-  turnin 6603
-  accept 3909
-  accept 4842
-  accept 5082
-  note The Videre Elixir comes from Gregan Brewspewer in Feralas, later in this guide.
-
-step Frostfire Winterfall camps
+step Frostfire Hot Springs: kill these as you meet them
+  zone Winterspring
   tip Pathfinders, Den Watchers and Totemics share the furbolg camps around the hot springs; Ragged Owlbeasts roam the slopes between them. Kill Totemics first. Save every Runecloth you loot for Meilosh.
+  tip Careful: the Den Watchers are 55-56: pull the 55s, one at a time, and keep clear of the camps' totems.
   kill 7442 quest 5082.1
-  kill 7440 quest 5082.2
   kill 7441 quest 5082.3
+  kill 7440 quest 5082.2
   kill 7450 quest 4521.2
   collect 12771                       -- Empty Firewater Flask: about one Winterfall furbolg in ten carries one; keep killing them until it drops
   accept 5083
@@ -132,126 +154,129 @@ step Donova Snowden
   accept 5084
   note Falling to Corruption is turned in at the Deadwood Cauldron in Felwood, on a later trip.
 
-# ---------------------------------------------------------------- Darkwhisper Gorge and Winterfall Village
+# ---------------------------------------------------------------- Southern Felwood, south to north
 
-step Darkwhisper Gorge
-  tip Ride east, then south down Frostwhisper Gorge. The Frostmaul giants there are elite level 59: keep to the middle and keep moving. The strange source is at the mouth of Darkwhisper Gorge, at the south end.
-  goto 59.8,74.2 "Darkwhisper Gorge"
-  complete 4842
+step Fly to Splintertree Post
+  zone Winterspring
+  tip Felwood's southern hand-ins are next: ride back east to Everlook's flight master, fly to Splintertree Post (by way of Valormok) and ride north into Felwood, so the forest is ridden once, south to north.
+  goto 60.5,36.3 "Everlook flight master"
+  fly "Splintertree Post"
+  zone Ashenvale
 
-step Winterfall Village
-  tip The furbolg village fills the valley north-east of Everlook. Kill Shamans first; they heal. High Chief Winterfall in the cave at the back is elite: stay out.
-  kill 7439 quest 8464.1
-  kill 7440 quest 8464.2
-  kill 7438 quest 8464.3
+step Overlord Ror
+  zone Felwood
+  tip Ride north-west along the road into Felwood. Ror stands at the far south end of Deadwood Village, just inside the border.
+  collect 15879 quest 6162 @48.2,94.3
 
-step Donova Snowden
-  tip Ride back west to Frostfire Hot Springs.
-  turnin 4842
+step Taronn Redfeather
+  when complete 5156
+  tip North to the druids' camp.
+  turnin 5156                         -- Taronn Redfeather
 
-step Salfa
-  turnin 8464
-  accept 8469
+step Greta Mosshoof
+  when complete 5157
+  turnin 5157                         -- Greta Mosshoof
 
-step Beads for Salfa
-  tip Any Winterfall furbolg can carry the beads; the camps just south of Salfa are the closest.
-  goto 31.6,36.6 "Frostfire Winterfall camp"
-  complete 8469
+step Maybess Riverbreeze
+  when complete 4102
+  turnin 4102                         -- Maybess Riverbreeze, on the west side of the Sanctuary
+  talk 9529 gossip 96156              -- Maybess: take a Cenarion Beacon for Salve via Hunting in Shadow Hold later
 
-step Salfa
-  turnin 8469
+step Kelek Skykeeper
+  when complete 86577
+  turnin 86577                        -- Kelek Skykeeper
 
-# ---------------------------------------------------------------- Back to Everlook
+step Emerald Sanctuary
+  tip North to the druids' camp.
+  accept 5158                         -- Greta Mosshoof
+  note Keep Seeking Spiritual Aid: Islen Waterseer is by Ratchet, on the next guide.
 
-step Back to Everlook
-  hearth "Everlook"
+step The Jadefire moonwell
+  tip Ride north-west past Jaedenar to the corrupted moonwell of the Jadefire satyrs and fill Winna's flasket there.
+  use 12566 quest 4505.1 @32.3,66.6 map 1448
+  collect 12567 quest 4505 @32.3,66.6
 
-step Grind to 55
-  level 55 grind 7440 -- grind on Winterfall Den Watcher at Winterfall Village, Winterspring
+step Bloodvenom Post
+  tip North up the road to Bloodvenom Post.
+  turnin 6162                         -- Dreka'Sur
+  turnin 4505
+  turnin 86612                        -- Winna Hazzard: the Stag Lord's Bauble
+  accept 4506
+  turnin 4521                         -- Trull Failbane
+  accept 4741
+  note Trull's Moontouched Owlbeasts are 57-58, in Winterspring: keep it for the Eastern Plaguelands guide's Winterspring stop.
 
-step A Little Luck
-  accept 6606                         -- Harlo Wigglesworth
-  turnin 6606                         -- Witch Doctor Mau'ari, beside him
+step Winna's kitten
+  tip Take the kitten back to the Jadefire moonwell and release it there with Winna's Kitten Carrier; once it has turned into a Corrupted Saber, bring it back to Winna and click on it to hand it over.
+  use 12565 quest 4506.1 @32.3,66.6 map 1448 -- Winna's Kitten Carrier, at the Jadefire moonwell
+  complete 4506 @34.26,52.32 map 1448 era -- Bring the Corrupted Saber to Winna Hazzard at Bloodvenom Post and click on it to hand it over.
 
-# ---------------------------------------------------------------- Feralas
+step Winna Hazzard
+  turnin 4506
 
-step Gregan Brewspewer
-  tip Gregan Brewspewer, a dwarf, camps in the Lower Wilds north-west of Camp Mojache. He brews the Videre Elixir only from an Evoroot you bring him.
-  accept 4041
+# ---------------------------------------------------------------- The Barrens
 
-step Evoroot
-  when onquest 3909
-  tip The Evoroot grows inside a ruined building north of Gregan's camp, east of the harpies' Ruins of Ravenwind: climb in through the broken part of its wall.
-  tip Or the front door: Miblon Snarltooth guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall.
-  collect 11242 quest 4041.1 @44.5,10.2 map 1444
+step Fly to Ratchet
+  zone Felwood
+  tip Fly from Bloodvenom Post to Ratchet for Liv Rizzlefix and Islen Waterseer, then on to Thunder Bluff.
+  goto 34.4,53.9 "Bloodvenom Post flight master"
+  fly "Ratchet"
+  zone The Barrens
 
-step Fly to Camp Mojache
-  zone Feralas
-  fly "Camp Mojache"
+step Liv Rizzlefix
+  tip Liv's workshop is at the north end of Ratchet's docks; Marvon's Chest stands inside it.
+  turnin 4147                         -- Inside
+  collect 10556 quest 3444.1          -- Stone Circle: Marvon's Chest
 
-step The Videre Elixir
-  tip Back south to Gregan. Keep the elixir and don't drink it yet: it kills you, and that is how you meet Gaeriyan by Gadgetzan later.
-  turnin 4041                           -- Gregan Brewspewer
-  collect 11243 quest 3909.1            -- Videre Elixir, Gregan's reward
+step Islen Waterseer
+  tip Islen camps on the shore just south of Ratchet, at the water's edge.
+  turnin 5158
+  accept 5159
+  note Cleansed Water goes to the Emerald Sanctuary in Felwood: keep it for later.
 
-step Talo Thornhoof
-  tip Back at Camp Mojache.
-  turnin 4120
+step Fly to Thunder Bluff
+  zone The Barrens
+  goto 63.1,37.1 "Ratchet flight master"
+  fly "Thunder Bluff"
+  zone Thunder Bluff
 
 # ---------------------------------------------------------------- Thunder Bluff
 
-step Fly to Thunder Bluff
-  zone Thunder Bluff
-  fly "Thunder Bluff"
-
-step Rumstag Proudstrider
-  tip He stands on Hunter Rise. Each donation takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest.
-  accept 7820 optional
-  turnin 7820 optional
-  accept 7821 optional
-  turnin 7821 optional
-  accept 7822 optional
-  turnin 7822 optional
-
 step Bluff Runner Windstrider
-  tip Bluff Runner Windstrider and Rumstag Proudstrider stand on the central rise, not on Hunter Rise. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest.
   accept 1000
+  tip Bluff Runner Windstrider and Rumstag Proudstrider stand on the central rise, not on Hunter Rise. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest.
+  turnin 7820 direct optional
+  turnin 7821 direct optional
+  turnin 7822 direct optional
+
+step Ghede
+  when complete 3761
+  tip Ghede stands on Elder Rise.
+  turnin 3761                         -- Ghede
 
 step Elder Rise
-  turnin 3761                         -- Ghede
   accept 3782                         -- Arch Druid Hamuul Runetotem
   turnin 1000
   accept 1123
-  turnin 4987                         -- Nara Wildmane
   train class only Druid,Paladin      -- Turak Runetotem on Elder Rise; Alodan the Hopeful
   note Rabine Saturna waits in Moonglade: keep it for later.
 
 step Bashana Runetotem
   tip Bashana takes the Seed Voucher for packets of Tharlendris Seeds. Morrowgrain Research gives the Evergreen Pouch, which grows a random herb, sometimes Morrowgrain, from a seed packet and two Un'Goro Soil once every ten minutes. She wants ten, so the quest is optional: worth it with spare Un'Goro Soil, growing it over the next guides.
   turnin 3782
-  accept 3786
-  complete 3786
+  accept 3786 optional
+  use 11020 quest 3786.1 optional
+  complete 3786 optional
   turnin 3786
-  accept 3804
-  complete 3804
-  turnin 3804
+  collect 11040 x10 optional
 
-# ---------------------------------------------------------------- Orgrimmar
+step Bashana Runetotem
+  when has 11040 x10
+  turnin 3804 direct
 
-step Fly to Orgrimmar
-  zone Orgrimmar
-  fly "Orgrimmar"
-  sethome "Orgrimmar"
-
-step Vehena
-  tip In the Valley of Spirits.
-  accept 7833 optional
-  accept 7834 optional
-  accept 7835 optional
-
-step Rashona Straglash
-  tip In the Valley of Honor.
-  accept 7826 optional
-  accept 7827 optional
-  accept 7831 optional
-
+step Magatha Grimtotem
+  when onquest 3518
+  zone Thunder Bluff
+  tip Magatha Grimtotem stands on Elder Rise.
+  turnin 3518                         -- Delivery to Magatha, from Jediga in Azshara
+  note Magatha's payment goes back to Jediga in Azshara, which the route doesn't pass again: leave it.

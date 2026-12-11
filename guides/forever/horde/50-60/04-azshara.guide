@@ -11,33 +11,16 @@ pitch Ratchet, Orgrimmar and the Undercity, then into the Plaguelands.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Flow (2026-11-20): Azshara moved to 50-60/02 (before Felwood, at 53-54, where its quests and mobs are at the
-# player's level). This guide picks up at Thunder Bluff: Ratchet (Liv, Islen) -> Orgrimmar
-# (bind, Silithus' emissary, training, cloth donations) -> zeppelin to the Undercity -> the Bulwark -> Felstone Field.
-
-# ---------------------------------------------------------------- The Barrens
-
-step Fly to Ratchet
-  fly "Ratchet"
-  zone The Barrens
-
-step Liv Rizzlefix
-  tip Liv's workshop is at the north end of Ratchet's docks; Marvon's Chest stands inside it.
-  turnin 4147                         -- Inside
-  collect 10556 quest 3444.1          -- Stone Circle: Marvon's Chest
-
-step Islen Waterseer
-  tip Islen camps on the shore just south of Ratchet, at the water's edge.
-  turnin 5158
-  accept 5159
-  note Cleansed Water goes to the Emerald Sanctuary in Felwood: keep it for later.
-
-step Fly to Orgrimmar
-  zone The Barrens
-  goto 63.1,37.1 "Ratchet flight master"
-  fly "Orgrimmar"
-  zone Orgrimmar
+# player's level). Ratchet (Liv, Islen) now runs before Thunder Bluff at the end of 50-60/03, so this guide flies
+# straight from Thunder Bluff to Orgrimmar (bind, Silithus' emissary, training, cloth donations) -> zeppelin to the
+# Undercity -> the Bulwark -> Felstone Field, without bouncing Thunder Bluff -> Ratchet -> Orgrimmar over Crossroads.
 
 # ---------------------------------------------------------------- Orgrimmar
+
+step Fly to Orgrimmar
+  zone Thunder Bluff
+  fly "Orgrimmar"
+  zone Orgrimmar
 
 step Jes'rimon
   zone Orgrimmar
