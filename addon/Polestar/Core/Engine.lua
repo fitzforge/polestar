@@ -8261,7 +8261,7 @@ local function goalText(goal, verb, subject, detail, kind, noBar)
 	-- a collect whose source is known says where the item comes from (the
 	-- game's objective only names the item); not an object named as the item
 	-- (the item lying there).
-	if goal.t == "collect" and subject and src and goal.from ~= goal.itemName then
+	if goal.t == "collect" and subject and src and goal.from ~= goal.itemName and not Own.takenFrom(goal) then
 		local item = counted and (count .. " " .. subject) or subject
 		local who = src.name
 		local rank = src.rank and ({ L["elite"], L["rare elite"], L["boss"], L["rare"] })[src.rank]
@@ -8729,9 +8729,10 @@ local function waypointOf(g, goal, at, s, held)
 	s = s or current
 	local map, x, y, f, area, z
 	local walk
+	local taken = Own.takenFrom(goal)
 	-- A gathering area goal leads into its area (Own.areaEntry) even in a group with a place of its own (not
 	-- "141 yd Collect Copper Ore" at a group's point while the player stood in Red Cloud Mesa).
-	if at and goal.candidates and Own.isAreaGoal(goal) then at = nil end
+	if at and not taken and goal.candidates and Own.isAreaGoal(goal) then at = nil end
 	if at then
 		map, x, y, f, z = at.map, at.x, at.y, at.f, at.z
 	else
@@ -8751,7 +8752,7 @@ local function waypointOf(g, goal, at, s, held)
 	local exact = area and Spots.exact(goal) or nil
 	-- A gathering area (Own.areaEntry): the area it leads into (`areaCand`), so the arrow arrives anywhere in it (its
 	-- subzone, or near its nodes: Engine.InArea) and rests there (Nav.Sample).
-	local ac = goal.candidates and Own.isAreaGoal(goal) and chosen(goal) or nil
+	local ac = not taken and goal.candidates and Own.isAreaGoal(goal) and chosen(goal) or nil
 	return {
 		map = map, x = x, y = y, f = f, z = z,
 		label = (ac and Own.areaLabel(goal, s, ac, subject))
@@ -14540,6 +14541,7 @@ Engine.KindAccess = {
 	chosen = function(goal) return chosen(goal) end,
 	farm = function(goal) return Own.farmView(goal) end,
 	needOf = function(goal) return Own.needOf(goal) end,
+	takenFrom = function(goal) return Own.takenFrom(goal) end,
 	materialWay = function(goal) return Own.materialWay(goal) end,
 	sectionOf = function(s) return Own.sectionOf(s) end,
 	generation = function() return generation end,
@@ -22396,8 +22398,8 @@ end
 function Own.nodeWant(goal)
 	local line = Own.gatherLine(goal)
 	if not (line == 186 or line == 182 or line == 356 or line == 393) then return nil end
-	-- A crafting guide's material gathered or bought (Materials.Way): bought, no markers.
-	if goal.t == "collect" and goal.gather and not Own.materialApplies(goal) then return nil end
+	-- A crafting guide's material gathered or bought (Materials.Way): bought, or taken from the bank/mail, no markers.
+	if goal.t == "collect" and goal.gather and (not Own.materialApplies(goal) or Own.takenFrom(goal)) then return nil end
 	local want = { line = line }
 	local list = goal.candidates and (Own.isAreaGoal(goal) and pickFor(goal).list or nil)
 	if line == 393 then

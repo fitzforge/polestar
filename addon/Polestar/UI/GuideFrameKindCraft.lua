@@ -797,6 +797,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function wayText(w)
 		if w.way == "buy" then return L["Buy it at the Auction House"] end
 		if w.way == "vendor" then return w.npc and format(L["Buy it from %s"], hexed("npc", w.npc)) or L["Buy it from a vendor"] end
+		if w.way == "bank" then return L["Take it from your bank"] end
+		if w.way == "mail" then return L["Take it from your mail"] end
 		local v = w.verb
 		if v == "mine" then return L["Mine it"] end
 		if v == "herb" then return L["Gather it"] end
@@ -955,7 +957,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			if w.levels then parts[#parts + 1] = format(L["Requires Level %d-%d"], w.levels[1], w.levels[2]) end
 			local zone = w.map and UI.MapName(w.map)
-			if w.way == "gather" and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
+			if (w.way == "gather" or w.way == "bank") and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
 			if zone then parts[#parts + 1] = zone end
 			if w.minutes and toGet > 0 then
 				parts[#parts + 1] = w.minutes <= 90 and format(L["about %d min for the rest"], w.minutes) or (w.rate and format(L["about %d an hour"], w.rate)) or nil
