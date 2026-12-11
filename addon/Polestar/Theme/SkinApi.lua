@@ -572,16 +572,24 @@ function Theme.LoadInstalledSkins()
 end
 
 -- The saved skin and scheme, and the player's pick, from an addon not loaded
--- yet: load it (it registers, and the choice shows).
+-- yet: load it (it registers, and the choice shows). The arrow's own skin
+-- and scheme too (nav.arrowTheme, nav.arrowScheme; "" is the windows').
+local function wantSkin(skin)
+	if type(skin) == "string" and skin ~= "" and not SKINS[skin] then Theme.LoadSkinAddon(skin) end
+end
+local function wantScheme(scheme)
+	if type(scheme) == "string" and scheme ~= "" and not SCHEME_INFO[scheme] and scheme ~= "ellesmere" then Theme.LoadSkinAddon(scheme) end
+end
 local function wantSaved()
-	local skin, scheme = get("ui.skin"), get("ui.scheme")
-	if type(skin) == "string" and not SKINS[skin] then Theme.LoadSkinAddon(skin) end
-	if type(scheme) == "string" and not SCHEME_INFO[scheme] and scheme ~= "ellesmere" then Theme.LoadSkinAddon(scheme) end
+	wantSkin(get("ui.skin"))
+	wantScheme(get("ui.scheme"))
+	wantSkin(get("nav.arrowTheme"))
+	wantScheme(get("nav.arrowScheme"))
 end
 if ns.OnLogin then ns.OnLogin(wantSaved) end
 if ns.On then
 	ns.On("SETTING_CHANGED", function(path)
-		if path == "ui.skin" or path == "ui.scheme" or path == "ui" or path == "" then
+		if path == "ui.skin" or path == "ui.scheme" or path == "nav.arrowTheme" or path == "nav.arrowScheme" or path == "ui" or path == "nav" or path == "" then
 			if not (ns.IsLoggedIn and not ns.IsLoggedIn()) then wantSaved() end
 		end
 	end)

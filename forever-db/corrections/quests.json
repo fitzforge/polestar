@@ -11754,16 +11754,26 @@
 				98094
 			],
 			"objectives": [
-				{ "type": "event", "id": null, "count": 1, "text": "Western vial placed", "map": 1416, "f": "l", "x": 38.37, "y": 87.21 },
-				{ "type": "event", "id": null, "count": 1, "text": "Northern vial placed", "map": 1424, "f": "l", "x": 72.3, "y": 31.16 },
-				{ "type": "event", "id": null, "count": 1, "text": "Southern vial placed", "map": 1424, "f": "l", "x": 73.78, "y": 72.73 }
+				{ "type": "event", "id": null, "count": 1, "text": "Western vial placed", "map": 1416, "f": "l", "x": 38.6, "y": 94.8 },
+				{ "type": "event", "id": null, "count": 1, "text": "Northern vial placed", "map": 1424, "f": "l", "x": 71.6, "y": 30.2 },
+				{ "type": "event", "id": null, "count": 1, "text": "Southern vial placed", "map": 1424, "f": "l", "x": 74.1, "y": 73.4 }
 			]
 		},
-		"source": {
-			"kind": "recording",
-			"ref": "players' in-game recordings (20261105T173728Z-2a82cac44db7bb61, 20261107T053108Z-0d2765f9112b8dda): the log lists Western, Northern and Southern vial placed at the accept; each line ticked where the player stood: Southern at Hillsbrad 73.68,72.86 and 73.87,72.59, Northern at 72.6,32.08 and 72.0,30.24, Western in Alterac 38.37,87.21. Both players were offered it right after handing in Scout Support (98094) and took it then (the prerequisite as PR #1161 proposed)"
-		},
-		"note": "Valuable Vantages (Deathstalker Masoj, Hillsbrad) follows Scout Support (98094), handed in to him: place an Apothecary Vial on three peaks, then return to him. The merged data had no objectives and no prerequisite, so the Horde Hillsbrad guide handed the quest in right after taking it (#1150, #1051)."
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (20261105T173728Z-2a82cac44db7bb61, 20261107T053108Z-0d2765f9112b8dda): the log lists Western, Northern and Southern vial placed at the accept; each line ticked where the player stood: Southern at Hillsbrad 73.68,72.86 and 73.87,72.59, Northern at 72.6,32.08 and 72.0,30.24, Western in Alterac 38.37,87.21. Both players were offered it right after handing in Scout Support (98094) and took it then (the prerequisite as PR #1161 proposed)"
+			},
+			{
+				"kind": "recording",
+				"ref": "Players' in-game recordings to 2026-11-09, as in data/places.json (1414-hillsbrad-vial-west/north/south): western 9 ticks by 9 people at 38.60,94.78 median; northern 10 ticks by 10 people at 71.64,30.18; southern 10 ticks by 10 people at 74.11,73.38."
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#1432, #1433 and #1467: western and northern placement spots."
+			}
+		],
+		"note": "Valuable Vantages (Deathstalker Masoj, Hillsbrad) follows Scout Support (98094), handed in to him: place an Apothecary Vial on three peaks, then return to him. The merged data had no objectives and no prerequisite, so the Horde Hillsbrad guide handed the quest in right after taking it (#1150, #1051). The later recorded placements already used by the leveling guide also apply to Lookup, which still pointed to the earlier coordinates (#5687)."
 	},
 	"98096": {
 		"set": {
@@ -22250,6 +22260,13 @@
 		],
 		"note": "Players can take Greater Friend of the Library (82208) only from level 35 on Forever; the data had 30."
 	},
+	"86752": {
+		"set": {
+			"minRep": { "faction": 576, "value": 0 }
+		},
+		"source": [{ "kind": "in-game-check", "ref": "#5737" }],
+		"note": "Ekkal offers Report to Rageroar once the character has reached Neutral with Timbermaw Hold."
+	},
 	"86757": {
 		"set": { "minLevel": 25, "level": 30 },
 		"source": [
@@ -24187,6 +24204,10 @@
 	"9339": { "set": {"start": {"npc": [16817], "object": [], "item": []}, "end": {"npc": [16817], "object": []}, "races": 4294967373},
 		"source": {"kind": "tdb", "ref": "creature_queststarter and creature_questender: Festival Loremaster (16817) only; quest_template AllowableRaces 77 (Alliance), as for its prerequisites Stealing Orgrimmar's Flame, Stealing Thunder Bluff's Flame and Stealing the Undercity's Flame (9324-9326)"},
 		"note": "A Thief's Reward (9339) is the Alliance's Midsummer reward for the three Horde capitals' flames: it starts and ends with the Festival Loremaster (npc 16817) and is for the Alliance. The merged data had the Horde's races on it and also listed the Festival Talespinner (npc 16818) as its giver and ender." },
+	"9364": { "set": {"pre": [90789], "preAny": [90789]},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (data/recorded/seen.json): Scalebeard (90789) and Fragmented Magic (9364) each count 4 players; Warlord Krellian (9362) has no entry"},
+			{"kind": "in-game-check", "ref": "#5843 (Rat.exe): the Prismatic Shell quest is now Scalebeard, not Warlord Krellian"}],
+		"note": "Fragmented Magic (9364, the Mage's pig Polymorph) follows Scalebeard (90789) on Forever: Xylem gives Scalebeard where Classic had Warlord Krellian (9362), both asking for the Prismatic Shell (23250), and players' recordings have 9364 and no 9362. That 90789 is the prerequisite is inferred: both quests are Xylem's, 90789 asks for the Prismatic Shell and 9364 hands it back on accepting (sourceItem 23250). The merged data still had 9362 as its prerequisite, so the guide's 9364 waited for a quest the recordings never show." },
 	"9365": { "set": {"start": {"npc": [16818], "object": [], "item": []}, "end": {"npc": [16818], "object": []}, "races": 8589934770},
 		"source": {"kind": "tdb", "ref": "creature_queststarter and creature_questender: Festival Talespinner (16818) only; quest_template AllowableRaces 178 (Horde), as for its prerequisites Stealing Stormwind's Flame, Stealing Ironforge's Flame and Stealing Darnassus's Flame (9330-9332)"},
 		"note": "A Thief's Reward (9365) is the Horde's Midsummer reward for the three Alliance capitals' flames: it starts and ends with the Festival Talespinner (npc 16818) and is for the Horde. The merged data had the Alliance's races on it and also listed the Festival Loremaster (npc 16817) as its giver and ender." },

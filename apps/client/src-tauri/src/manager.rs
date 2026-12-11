@@ -182,9 +182,11 @@ impl Engine {
 		if self.lock().catalog.is_none() && action != "uninstall" {
 			self.fetch_catalog().await;
 		}
-		let (dir, release) = {
+		let (flavor_dir, dir, release) = {
 			let mut state = self.lock();
-			let dir = state.install.as_ref().map(|i| i.addons_dir()).ok_or("Find the game folder first (Settings > Game).")?;
+			let install = state.install.as_ref().ok_or("Find the game folder first (Settings > Game).")?;
+			let flavor_dir = install.flavor_dir.clone();
+			let dir = install.addons_dir();
 			if state.busy.contains_key(product.id) {
 				return Err(format!("{} is busy already.", product.name));
 			}
@@ -200,7 +202,7 @@ impl Engine {
 				}
 			};
 			state.busy.insert(product.id, action);
-			(dir, release)
+			(flavor_dir, dir, release)
 		};
 		self.publish();
 		let before = addons::installed_version(&dir, product);
@@ -215,8 +217,9 @@ impl Engine {
 				self.publish();
 			}
 		};
+		let locales = if product.folders == addons::Folders::Polestar { addons::wanted_locales(&flavor_dir) } else { addons::LocaleFilter::All };
 		let result = match &release {
-			Some(release) => addons::install(&self.http(), product, release, &dir, &self.addons_fs_lock, &report).await.map(|(_, set_aside)| (release.version.clone(), set_aside)),
+			Some(release) => addons::install(&self.http(), product, release, &dir, &self.addons_fs_lock, locales, &report).await.map(|(_, set_aside)| (release.version.clone(), set_aside)),
 			None => {
 				report(addons::Progress::step("remove"));
 				let dir = dir.clone();

@@ -608,13 +608,14 @@ end
 -- lines "%s : %d/%d |4personnage tué:personnages tués;" (a grammar escape the
 -- log resolves by the count; the space before the colon at times a no-break
 -- one): the escape is not part of the name, the no-break space is a space.
-function Compat.ObjectiveLabel(text)
+-- keepSlain: the line's words to show, "Gnolls slain" kept whole (#5945).
+function Compat.ObjectiveLabel(text, keepSlain)
 	if type(text) ~= "string" then return "" end
 	local s = text:gsub("|4[^|;]*;", ""):gsub("\194\160", " ")
 	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("[%s:]+%d+%s*/%s*%d+%s*$", "")
 	s = s:gsub("^%s+", ""):gsub("%s+$", "")
 	if s == "slain" or s:match("^%d+%s*/%s*%d+$") then return "" end
-	return (s:gsub("%s+slain$", ""))
+	return keepSlain and s or (s:gsub("%s+slain$", ""))
 end
 
 function Compat.GetQuestTitle(questID)
