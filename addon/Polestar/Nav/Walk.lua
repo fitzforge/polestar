@@ -261,6 +261,11 @@ local function inCombat()
 	return InCombatLockdown ~= nil and InCombatLockdown() and true or false
 end
 
+function Walk.OnTaxi()
+	local C = ns.Compat
+	return C and C.IsOnTaxi and C.IsOnTaxi() and true or false
+end
+
 -- Load Polestar_Nav once (at login or later, never in combat: loading builds
 -- about 26 MB of packed map strings), and never while Shortest Path Forever
 -- guides instead (Nav/Handoff.lua): it walks its own maps.
@@ -1482,8 +1487,8 @@ local function ask(P, pc, px, py, flat, terminal)
 	-- Intent invalidates visuals even when combat retains the old arrow path.
 	Walk.trail.retire()
 	wanted, Walk.failHold = true, nil
-	-- After combat, or once Polestar shows its way again (Nav.Idle), on the next sample.
-	if inCombat() or Nav.Idle() then return end
+	-- After combat, on landing from a taxi, or once Polestar shows its way again (Nav.Idle), on the next sample.
+	if inCombat() or Walk.OnTaxi() or Nav.Idle() then return end
 	-- Carried (Transit.Carried: the skycutter to Dalaran): no walk from a point the ride leaves at once; on the
 	-- first sample after it.
 	local X = ns.Transit
@@ -1700,7 +1705,7 @@ end
 -- engine, the continent's maps not searchable, in combat).
 function Walk.Probe(pc, px, py, gx, gy, gz, callback, place, originZ)
 	local P = engine()
-	if not (P and pc and canSearch(P, pc)) or inCombat() or Nav.Idle() then return nil end
+	if not (P and pc and canSearch(P, pc)) or inCombat() or Walk.OnTaxi() or Nav.Idle() then return nil end
 	local ghost = Nav.travel and Nav.travel.IsGhost and Nav.travel.IsGhost() or false
 	local o = opts(ghost, pc, px, py, gx, gy)
 	local sz, tracked = originZ, false
@@ -1962,9 +1967,9 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		elseif wait >= (Walk.failHold or FAIL_RETRY) and dx * dx + dy * dy > FAIL_MOVED * FAIL_MOVED then ask(P, pc, px, py) end
 	elseif wanted then
 		ask(P, pc, px, py)
-	elseif token ~= nil and ns.Transit and ns.Transit.Carried and ns.Transit.Carried() then
-		-- Carried, the arrow's own search under way (asked before the ride was seen): from a point the ride has
-		-- left; dropped, so the router stops on it, and owed until the player is off (ask).
+	elseif token ~= nil and (Walk.OnTaxi() or (ns.Transit and ns.Transit.Carried and ns.Transit.Carried())) then
+		-- On a taxi or carried, the arrow's own search under way (asked before takeoff/ride was seen): from a point
+		-- the flight/ride has left; dropped, so the router stops on it, and owed until the player is off (ask).
 		cancel()
 		wanted = true
 	end
@@ -2113,7 +2118,7 @@ function Walk.RefineTerminal(c,px,py,x,y,z)
 		or ptsX.absoluteDry or inCombat() or Nav.Idle() or (px-x)^2+(py-y)^2>20^2 then return end
 	if city.refineX and (px-city.refineX)^2+(py-city.refineY)^2<=4^2 then return end
 	local P=engine()
-	if not P or not P.FinalDrySight or not canSearch(P,c) or (ns.Transit and ns.Transit.Carried and ns.Transit.Carried()) then return end
+	if not P or not P.FinalDrySight or not canSearch(P,c) or Walk.OnTaxi() or (ns.Transit and ns.Transit.Carried and ns.Transit.Carried()) then return end
 	city.refineX,city.refineY=px,py
 	ask(P,c,px,py,nil,true)
 end
@@ -2718,10 +2723,10 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 	end
 	local owed = Walk.owedHold or measureOwed
 	measureOwed, Walk.owedHold = nil, nil
-	-- Carried (Transit.Carried): nothing measured from a point the ride leaves (Walk:Refresh drops a measure under
-	-- way); the first plan once off measures.
+	-- On a taxi or carried (Transit.Carried): nothing measured from a point the flight/ride leaves (Walk:Refresh
+	-- drops a measure under way); the first plan once off measures.
 	local X = ns.Transit
-	if X and X.Carried and X.Carried() then return false end
+	if Walk.OnTaxi() or (X and X.Carried and X.Carried()) then return false end
 	if measuring then return true end
 	-- The nearest places within Walk.measureRange, nearest first.
 	local pick, far = {}, {}
@@ -3006,7 +3011,7 @@ pumpLegs = function()
 		return
 	end
 	-- After the plan settles and the arrow's own search (its answer pumps again).
-	if measuring or token or wanted or inCombat() or Nav.Idle() or arrowPending(legs, ci) then
+	if measuring or token or wanted or inCombat() or Walk.OnTaxi() or Nav.Idle() or arrowPending(legs, ci) then
 		legsWanted = true
 		return
 	end
@@ -3060,8 +3065,8 @@ pumpShapes = function()
 		nextLeg, nextKey, nextAt, whole = oneLeg, oneKey, oneAt, true
 	end
 	if not nextLeg then return end
-	-- Polestar hidden with nothing of its way shown (Nav.Idle): owed until it shows again (Walk:Refresh).
-	if Nav.Idle() then
+	-- Polestar hidden with nothing of its way shown (Nav.Idle) or on a taxi: owed until it shows/lands (Walk:Refresh).
+	if Nav.Idle() or Walk.OnTaxi() then
 		shapesOwed = true
 		return
 	end
@@ -3724,7 +3729,7 @@ end)
 -- for the target as it is now, if it is still the one owed.
 function Walk.MeasureOwed()
 	local o = measureOwed
-	if not o or inCombat() or Nav.Idle() or not engine() then return end
+	if not o or inCombat() or Walk.OnTaxi() or Nav.Idle() or not engine() then return end
 	local left = (Walk.quietUntil or 0) - GetTime()
 	if left > 0 then return ns.After(left, Walk.MeasureOwed) end
 	measureOwed = nil
@@ -3750,6 +3755,16 @@ function Walk:Refresh()
 		if shapeToken then cancelShape() end
 		return
 	end
+	-- On a taxi: drop any pre-takeoff arrow walk from the departure point and defer starting new searches
+	-- until landing. Any in-flight target measure stays paused in PathJobs and settles on landing.
+	if Walk.OnTaxi() then
+		if token ~= nil then
+			cancel()
+			wanted = true
+		end
+		return
+	end
+	if Nav.Path and Nav.Path.Wake then Nav.Path.Wake() end
 	-- Carried: the measure under way (asked before the ride was seen) has the player's walk from a point it has left.
 	local X = ns.Transit
 	if measuring and X and X.Carried and X.Carried() then cancelMeasure() end
