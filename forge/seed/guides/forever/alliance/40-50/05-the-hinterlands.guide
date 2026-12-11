@@ -9,9 +9,12 @@ next forever/alliance/40-50/06-searing-gorge
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: The Monogrammed Sash (8552), Treaty Obligations (86615, inside Wildhammer Keep), Whiskey Slim's Lost Grog
-# (580, bottles on the eastern beach handed in at Booty Bay), Message in a Bottle (594, Half-Buried Bottle on Wild Shore
-# to Princess Poobah), and The Super Snapper FX (2944, non-combat snapshot of Gammerita on the eastern shore).
+# Added here: The Monogrammed Sash (8552), Treaty Obligations (86615, inside Wildhammer Keep), Sprinkle's Secret Ingredient
+# (2641, Violet Tragan underwater at 40.5,59.8 on the way to the Altar of Zul), Whiskey Slim's Lost Grog (580, bottles on
+# the eastern beach handed in at Booty Bay), Message in a Bottle (594, Half-Buried Bottle on Wild Shore to Princess Poobah),
+# The Super Snapper FX (2944, non-combat snapshot of Gammerita on the eastern shore), Torn Mystical Scroll (95385, Bloodsail
+# Warlocks to Dudd Fizzlescroll), Get the Goods (95322, Bloodsail Trunk outside Booty Bay), and Cortello's Riddle (624,
+# picked up on the level-48 Bloodsail ship visit for 40-50/06's Swamp of Sorrows pass).
 # Stranglethorn Fever (348) now runs solo on the Booty Bay stop at 47-48, where the gorillas (41-42) and Mokk the Savage
 # (44, non-elite) are four to six levels below the player.
 # Order: Rhapsody Shindigger (1451), Troll Necklace Bounty (2880) and Witherbark Cages (2988) now run here on a west loop
@@ -61,6 +64,12 @@ step Aerie Peak
   turnin 2880                         -- Fraggar Thundermantle, inside
   turnin 2988                         -- Gryphon Master Talonaxe, inside
   accept 2989                         -- Gryphon Master Talonaxe: The Altar of Zul
+
+step Sprinkle's Secret Ingredient
+  when onquest 2641
+  zone The Hinterlands
+  tip On the ride south-east toward the Altar of Zul, dive into the lake at 40.5,59.8 and pick the Violet Tragan from the bottom.
+  collect 8526 quest 2641 @40.5,59.8 map 1425 -- Violet Tragan, underwater
 
 step Vilebranch Soothsayers
   tip Ride south-east to the west side of the Altar of Zul. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: Qiaga the Keeper and Morta'gya the Keeper (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it.
@@ -170,10 +179,12 @@ step Oglethorpe Obnoticus
 
 step Wild Shore: kill these as you meet them
   zone Stranglethorn Vale
-  tip The charts and orders lie in the pirate camp on the Wild Shore, just south of Booty Bay; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now. Half-Buried Bottles also wash up along this beach: loot them until you find a Carefully Folded Note for Princess Poobah on Jaguero Isle just off the coast.
+  tip The charts and orders lie in the pirate camp on the Wild Shore, just south of Booty Bay; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks also drop Torn Mystical Scroll for Dudd Fizzlescroll. Half-Buried Bottles also wash up along this beach: loot them until you find a Carefully Folded Note for Princess Poobah on Jaguero Isle just off the coast.
   collect 3920 quest 604              -- Bloodsail Charts
   collect 3921 quest 604              -- Bloodsail Orders
   kill 1563 quest 604                 -- Bloodsail Swashbuckler
+  collect 217161 x1 @26.8,82.6 map 1434 -- Torn Mystical Scroll, from the Bloodsail Warlocks
+  accept 95385 item 217161
   collect 4098 @33.7,75.0 map 1434    -- Carefully Folded Note, from Half-Buried Bottles along the shore
   accept 594 item 4098
 
@@ -185,13 +196,16 @@ step Princess Poobah
 step Booty Bay
   turnin 604                          -- Fleet Master Seahorn, top floor
   accept 608
+  turnin 95385                        -- Dudd Fizzlescroll: Torn Mystical Scroll
 
 step The Bloodsail captains
   zone Stranglethorn Vale
-  tip The three Bloodsail ships lie at anchor off the coast just south of Booty Bay: Captain Stillwater (45) and Captain Keelhaul (46) on the nearer decks, Fleet Master Firallon (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time.
+  tip The three Bloodsail ships lie at anchor off the coast just south of Booty Bay: Captain Stillwater (45) and Captain Keelhaul (46) on the nearer decks, Fleet Master Firallon (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time, and pick up Cortello's Riddle from the lower deck of one of the ships.
   kill 2550 quest 608.1 @32.9,88.2 map 1434 -- Captain Stillwater
   kill 2548 quest 608.2 @29.3,88.3 map 1434 -- Captain Keelhaul
   kill 2546 quest 608.3 @30.6,90.6 map 1434 -- Fleet Master Firallon
+  collect 4056 @29.2,88.3 map 1434    -- Cortello's Riddle, on a lower deck of one of the three ships
+  accept 624 item 4056
 
 step Booty Bay
   turnin 608                          -- Fleet Master Seahorn, top floor
