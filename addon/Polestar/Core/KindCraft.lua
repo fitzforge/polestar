@@ -835,7 +835,8 @@ end
 -- item's goals in the step allow, each a choice: { way = "gather", verb, npc, map, minutes (for the rest at the
 -- chosen spot), rate (an hour there), levels (a disenchant's green items: { min, max } Requires Level), areas (a
 -- gathering area goal's choices: KC.Areas) } |
--- { way = "buy", toGet (what the bags, bank and mail still lack), copper } | { way = "vendor", npc, map };
+-- { way = "buy", toGet (what the bags, bank and mail still lack), copper, priceFrom (Materials.Price's source) } |
+-- { way = "vendor", npc, map };
 -- `current` the way the guide takes now (the goal that applies: the player's pick, else the guide's way). The
 -- Auction House is no way for a Self-Found character, nor in a guide that levels one gathering profession (its own
 -- material is gathered: GuideKinds.GatheringOnly), whatever the data says; there gathering is always the way. A
@@ -894,7 +895,10 @@ M.get = function(view, kind)
 				if not (selfFound or gatherOnly) then
 					local toGet = max(0, a.needOf(goal) - Materials.Have(goal.item))
 					w = { way = "buy", toGet = toGet }
-					if toGet > 0 then w.copper = Materials.Price(goal.item, toGet) end
+					if toGet > 0 then
+						local copper, info = Materials.Price(goal.item, toGet)
+						w.copper, w.priceFrom = copper, info and info.source
+					end
 				end
 			else
 				local npc, map = placeOf(goal)
