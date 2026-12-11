@@ -3449,6 +3449,29 @@ fn group_starter_guard_counts_required_goals_that_cover_the_step_audience() {
 }
 
 #[test]
+fn group_starter_collects_keep_a_required_goal_for_each_audience() {
+	let warrior = "  collect 100 x1 only Warrior";
+	let mage = "  collect 100 x1 only Mage";
+	let all = "  collect 100 x1";
+	for (first, second, expected) in [
+		(warrior, mage, [warrior, mage]),
+		(mage, warrior, [mage, warrior]),
+		(warrior, all, ["  collect 100 x1 only Warrior optional", all]),
+		(all, warrior, [all, "  collect 100 x1 only Warrior optional"]),
+	] {
+		let c = Case {
+			files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when group 10", first, second, "  accept 10 optional", ""])],
+			route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 10) }] }),
+			quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+			items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+			..Case::default()
+		};
+		let g = run(&c, None).read("a");
+		assert_eq!(pick(&g, r"^\s+collect"), expected, "{g:#?}");
+	}
+}
+
+#[test]
 fn quests_after_a_rare_drop_start_are_optional_too() {
 	// PR322: the Nibbled-On Book drops rarely; Book Inventory (after it) is as optional as the book.
 	let c = Case {

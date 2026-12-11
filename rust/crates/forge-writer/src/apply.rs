@@ -5639,7 +5639,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 	Ok(Output { travel, files, added: added_list.iter().copied().filter(|q| !unwritable.contains(q)).collect(), unwritable, dropped: dropped_list, moved: moved_total, unplaced, log })
 }
 
-/// A group step keeps one rare starter collect required if nothing else holds the step.
+/// Keep a rare starter required unless another required goal covers its players.
 fn optional_group_starters(text: String, starters: &FxHashSet<u32>, data: &Data) -> String {
 	if starters.is_empty() {
 		return text;
@@ -5653,25 +5653,32 @@ fn optional_group_starters(text: String, starters: &FxHashSet<u32>, data: &Data)
 			continue;
 		}
 		let audience = Audience::of_compiled(&step.get("only"));
-		let mut required = false;
+		let mut required = Vec::new();
 		let mut candidates = Vec::new();
 		for goal in step.get("goals").items() {
 			if goal.get("verb").as_str() == Some("note") || goal.get("optional").truthy() {
 				continue;
 			}
 			let i = goal.get("line").num() as usize - 1;
+			let mut players = audience.and(&Audience::of_compiled(&goal.get("only")));
+			if players.every_class() {
+				players.classes = None;
+			}
 			let item = goal.get("item").num() as u32;
 			if goal.get("verb").as_str() == Some("collect") && goal.get("quest").is_undef() && starters.contains(&item) && groups.iter().any(|q| q.start_items().contains(&item)) {
-				candidates.push(i);
-			} else if !required {
-				let mut goal_audience = Audience::of_compiled(&goal.get("only"));
-				if goal_audience.every_class() {
-					goal_audience.classes = None;
-				}
-				required = audience.and(&goal_audience) == audience;
+				candidates.push((i, players));
+			} else {
+				required.push(players);
 			}
 		}
-		for i in candidates.into_iter().skip(usize::from(!required)) {
+		// Work backwards so equivalent starters keep the first line required. A broader
+		// starter can cover a narrower one in either order.
+		while let Some((i, players)) = candidates.pop() {
+			let mut others = required.iter().chain(candidates.iter().map(|(_, audience)| audience));
+			if !others.any(|other| players.and(other) == players) {
+				required.push(players);
+				continue;
+			}
 			let mut line: Vec<u16> = lines[i].encode_utf16().collect();
 			if let Some(last) = forge_guide::lexer::lex_units(&line).tokens.last() {
 				line.splice(last.end..last.end, " optional".encode_utf16());
