@@ -52,7 +52,7 @@ step Boat to Feathermoon Stronghold
 step Feathermoon Stronghold
   tip Feathermoon Stronghold stands on Sardor Isle, off the Forgotten Coast: the boat from the coast's dock crosses to it. Ginro Hearthkindle stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
   getfp "Feathermoon" npc 8019        -- Fyldren Moonfeather
-  turnin 95219                        -- Mardrack Greenwell, by the vendor stall
+  turnin 95219 "From Port to Port"                        -- Mardrack Greenwell, by the vendor stall
   accept 2821                         -- Pratt McGrubben
   accept 2866                         -- Shandris Feathermoon, beside him
   sethome "Feathermoon Stronghold" npc 7736 -- Innkeeper Shyria

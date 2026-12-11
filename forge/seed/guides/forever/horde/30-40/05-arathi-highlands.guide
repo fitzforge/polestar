@@ -255,7 +255,7 @@ step Skonk
   zone Arathi Highlands
   tip Just south-west of Witherbark Village, Skonk stands on the hill overlooking the southern highlands: hand him the Illegible Recipe and take his shopping list for the loop ahead.
   turnin 79624                        -- Skonk
-  accept 79677                        -- Skonk: Hybrid Haunch north of West Binding and Smuggler's Spice Blend at Faldir's Cove
+  accept 79677 "A Quick Grocery Run"                        -- Skonk: Hybrid Haunch north of West Binding and Smuggler's Spice Blend at Faldir's Cove
 
 step Highland raptors and Plains Creepers
   when onquest 672,97539
@@ -406,9 +406,9 @@ step Faldir's Cove
 step Skonk: Taste Testing
   zone Arathi Highlands
   tip Head north-east out of Faldir's Cove to Skonk's hill to hand in his ingredients and taste his stew before heading south-west to the Thandol Span.
-  turnin 79677                        -- Skonk
-  accept 79678                        -- Skonk
-  turnin 79678                        -- Skonk
+  turnin 79677 "A Quick Grocery Run"                        -- Skonk
+  accept 79678 "Taste Testing"                        -- Skonk
+  turnin 79678 "Taste Testing"                        -- Skonk
   note The next guide crosses the Thandol Span into the Wetlands and heads for the Badlands.
 
 step Back to Hammerfall: Sigil of Strom

@@ -64,7 +64,7 @@ step Revantusk Village
   accept 7828                           -- Huntsman Markhor
   accept 7841                           -- Otho Moji'ko
   accept 7844                           -- Mystic Yayo'jin
-  accept 98203                          -- Qujo: Witch Doctor Ti'ik, in the cave south of Hiri'watha
+  accept 98203 "Witch Doctor Ti'ik"                          -- Qujo: Witch Doctor Ti'ik, in the cave south of Hiri'watha
 
 step Revantusk Village
   when group 7816
@@ -231,7 +231,7 @@ step Aerie Peak
 
 step Revantusk Village
   turnin 7843                           -- Otho Moji'ko
-  turnin 98203                          -- Qujo
+  turnin 98203 "Witch Doctor Ti'ik"                          -- Qujo
 
 step Fly to Stonard
   when taxi "Stonard"

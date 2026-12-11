@@ -44,7 +44,7 @@ step Gadgetzan
   tip The flight lands beside Tran'rek. Take the town's quests before riding west to Sandsorrow Watch.
   accept 3362                           -- Tran'rek, beside the wind rider master
   accept 5863                           -- Andi Lynn: the Dunemaul Compound is on this guide's western loop
-  accept 97534                          -- Quinn: Gritty Business, Desert Debris lies along the western loop
+  accept 97534 "Gritty Business"                          -- Quinn: Gritty Business, Desert Debris lies along the western loop
   sethome "Gadgetzan" npc 7733          -- Innkeeper Fizzgrimble
   accept 2605                           -- Marin Noggenfogger
 
@@ -224,9 +224,9 @@ step Tooga's escort
 
 step Steamwheedle Port
   turnin 1560                           -- Torta, Steamwheedle Port
-  accept 97540                          -- Tooga, beside her: Oasis
-  turnin 97540
-  turnin 97530                          -- Security Chief Bilgewhizzle, inside
+  accept 97540 "Oasis"                          -- Tooga, beside her: Oasis
+  turnin 97540 "Oasis"
+  turnin 97530 "Dunemaul Dues"                          -- Security Chief Bilgewhizzle, inside
 
 step Yeh'kinya
   when complete 3520
@@ -248,7 +248,7 @@ step Andi Lynn
   turnin 5863                           -- Andi Lynn
 
 step Gadgetzan
-  turnin 97534                          -- Quinn: Gritty Business
+  turnin 97534 "Gritty Business"                          -- Quinn: Gritty Business
   turnin 2605                           -- Marin Noggenfogger
   accept 2606
   note Keep Tran'rek's Thistleshrub Valley: its Rootshapers (49-50) come at the Broken Pillar, on the way into Un'Goro at about 51.

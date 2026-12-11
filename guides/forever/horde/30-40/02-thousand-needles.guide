@@ -398,7 +398,7 @@ step Kormek's Hut
   zone Desolace
   tip South-west from Sargeron towards Ghost Walker Post: Bibbly F'utzbuckle waits beside Kormek's Hut right on the way.
   turnin 79229                        -- Bibbly F'utzbuckle
-  accept 79235                        -- Bibbly F'utzbuckle: for Tokal in Booty Bay, next guide
+  accept 79235 "On the Lam"                        -- Bibbly F'utzbuckle: for Tokal in Booty Bay, next guide
 
 step Ghost Walker Post
   zone Desolace
