@@ -6,7 +6,7 @@ against a fake game client written in Lua.
 
 ```sh
 node --test "tests/**/*.test.js"                                   # everything (npm test does the same)
-node --test rust/crates/forge-addontest/tests/addontest/engine.rs                                   # one file
+(cd rust && cargo test -p forge-addontest --test addontest engine::)                              # the Rust addon tests of one module
 node --test --test-name-pattern="hand-over" tests/playtest.test.js # the tests in a file whose name matches
 ```
 
