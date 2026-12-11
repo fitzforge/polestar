@@ -15,9 +15,9 @@ return {
 	-- {area:3137} Talrendis Point · {area:1237} Valormok · {npc:8395} Sanath Lim-yo · {npc:8379} Archmage Xylem · {zone:1447} Azshara · {area:1221} Ruins of Eldarath
 	["Fly to {area:3137} (Alliance) or {area:1237} (Horde). {npc:8395} camps below {npc:8379}'s tower, a short way east of {area:1237}: from the fork of {zone:1447}'s main road at the {area:1221}, head straight north to the cliffs. Dismount, and he teleports you up; a trail climbs to the Archmage at the top of the tower."] = "联盟飞往{area:3137}，部落飞往{area:1237}。{npc:8395}在{npc:8379}的高塔下扎营，位于{area:1237}稍东侧。从{zone:1447}主路在{area:1221}处的岔路口直向北走，前往峭壁。下坐骑后，他会把你传上去，再沿小径爬到塔顶找大法师。",
 
-	-- Step 2: Warlord Krellian
-	-- {npc:8408} Warlord Krellian · {spell:99} Demoralizing Roar · {area:1223} Temple of Zin-Malor · {area:1221} Ruins of Eldarath · {item:23250} Prismatic Shell
-	["{npc:8408} (level 55, not elite, Strike and {spell:99}) hides behind his Spitelash guards in the {area:1223}, the biggest building in the middle of the {area:1221}. He always drops the {item:23250} and is back 5 1/2 minutes after a kill. Leave any raid group first: a raid gets no credit, a party is fine."] = "55 级非精英{npc:8408}藏在{area:1221}中央最大建筑{area:1223}内的恶鞭守卫后方，会使用打击和{spell:99}。必定掉落{item:23250}，五分半刷新。先退出团队，团队状态下无法获得任务进度，小队状态可以。",
+	-- Step 2: Scalebeard
+	-- {quest:90789} Scalebeard · {item:23250} Prismatic Shell
+	["{quest:90789} (level 55) drops the {item:23250}; the arrow leads to where it spawns."] = "",
 
 	-- Step 3: Archmage Xylem
 	-- {npc:8395} Sanath Lim-yo
@@ -40,4 +40,5 @@ return {
 	-- ["Carry the {item:23250} back to the {area:1221}. Polymorph a Spitelash naga and wait a few seconds: it splits into small Polymorph Clones. Kill the clones quickly; the shell collects their essence."] = "把{item:23250}带回{area:1221}。对一只恶鞭纳迦施放变形术并等几秒：它会分裂成小型的{npc:16479}。迅速杀死克隆体；贝壳会收集它们的精华。",
 	-- ["Fly to {area:3137} (Alliance) or {area:1237} (Horde). {npc:8395} camps below {npc:8379}'s tower: from the fork of {zone:1447}'s main road at the {area:1221}, head straight north to the cliffs. He teleports you up to the Archmage."] = "飞往{area:3137}（联盟）或{area:1237}（部落）。{npc:8395}在{npc:8379}的塔下扎营：从{zone:1447}主路在{area:1221}的岔口一直向北走到悬崖。他会把你传送上去见大法师。",
 	-- ["Krellian hides behind his Spitelash guards in the {area:1223}, the biggest building in the middle of the {area:1221}. He drops the {item:23250}."] = "克雷利安躲在{area:1223}里他的恶鞭卫兵身后，那是{area:1221}中央最大的建筑。他会掉落{item:23250}。",
+	-- ["{npc:8408} (level 55, not elite, Strike and {spell:99}) hides behind his Spitelash guards in the {area:1223}, the biggest building in the middle of the {area:1221}. He always drops the {item:23250} and is back 5 1/2 minutes after a kill. Leave any raid group first: a raid gets no credit, a party is fine."] = "55 级非精英{npc:8408}藏在{area:1221}中央最大建筑{area:1223}内的恶鞭守卫后方，会使用打击和{spell:99}。必定掉落{item:23250}，五分半刷新。先退出团队，团队状态下无法获得任务进度，小队状态可以。",
 }
