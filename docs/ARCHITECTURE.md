@@ -8408,11 +8408,16 @@ stay off by default, and chat messages only ever run on a click or a key.
   whispers the ask message instead. In a group, only its leader with room
   invites; the list folds when you can't.
 - **Grouping** (`Group.lua`): with `autoGroup` (off by default) on both
-  sides and our own search running, a player within reach (same zone, or
-  within 10 levels while `sameZoneOnly` is off) is invited, or asked to
-  invite (`G`), and an invitation is accepted only from a player within reach
-  whom the finder expects for a quest of that search. With `sameZoneOnly`
-  off, players outside reach stay in the list for a manual invite.
+  sides and our own search running, both clients exchange their position
+  privately (`P` whisper to that matched player only, never on the public
+  channel). Only a player in the same zone (whatever `sameZoneOnly` says)
+  measured within 200 yards (`AUTO_GROUP_YARDS`) with a fresh position
+  (`POS_TTL`, re-checked at invite and at `PARTY_INVITE_REQUEST`) is invited,
+  asked to invite (`G`), or auto-accepted. Never acts while either player is
+  on a taxi (`t` flag), or while you are dead, a ghost, in an instance, or in
+  combat (retries once clear). Players outside 200 yd, in another zone, with
+  an unknown position, or on an older 0.4.5.x client stay in the list for a
+  manual invite.
 - **Messages** (`Messages.lua`): announce, invite, ask, hello, goodbye, each
   a switch (`<kind>On`) and a text (`announceMsg`, ..., in English for every
   client, Options' text rows); `{quests}` and `{progress}` are filled when
@@ -8453,13 +8458,17 @@ client throttles is tried again, three times at most). Chat lines a player can r
 | `S` update | the same, with the quests left; the whispered copies carry the position with `shareCoords` | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
 | `X` over | `X\|<sid>` | as an update | the search ends: its quests done, the group full, or Stop |
 | `R` answer | the header (the position only to a player who says they are on a quest of our search, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, while Let others find me (`autoReply`, on by default) is on, or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
-| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
+| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, once the private `P` handshake confirms same zone and within 200 yd, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
+| `P` position check | `P\|<sid>\|<q\|a>\|<map>\|<x>\|<y>\|<flags>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, to a listed peer in the same zone: `q` asks for a fresh position (carrying ours), `a` answers (never replies again). Carries position while `autoGroup` is on (even with `shareCoords` off), empty coords while on a taxi or unknown. 0.4.5.x clients ignore `P` and stay manual-only. |
 | `T` probe | `T\|<sid>\|<nonce>` | the channel | the channel test (`/polestar finder test`) only; nobody answers it |
 
 `<sid>` is a random id drawn at each login (a message carrying ours is our
-own echo). `<x>`, `<y>` are 0-1000 on `<map>`, empty on the channel and
-whenever Show others my distance (`shareCoords`, off by default) is off.
-`<flags>`: `g` when Auto group is on, `A` or `H` the faction. `<lang>`: the
+own echo). `<x>`, `<y>` are 0-1000 on `<map>`, empty on the channel and, on
+`S`/`R`, whenever Show others my distance (`shareCoords`, off by default) is
+off; on `P` they go only by whisper to a matched auto-group player in the same
+zone. `<flags>`: `g` when Auto group is on, `t` when on a taxi (omitted when
+not on a taxi so `S`/`R` stay compatible with 0.4.5.x), `A` or `H` the
+faction. `<lang>`: the
 client's language, one letter. Nothing else leaves: no name typed by the
 player, no free text, no item, no money. Profile strings never carry the
 finder's switches that act or speak for the player (`enabled`, `autoGroup`,

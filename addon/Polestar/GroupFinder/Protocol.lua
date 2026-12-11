@@ -18,18 +18,25 @@
 -- "@4/12;0/1" (have/need per objective, in the log's order, at most four),
 -- empty when unknown. The reader names them from its own log (same quest,
 -- same objectives).
--- and three short ones:
---   X|<sid>             the search is over: the players who listed us drop us
---   G|<sid>|<quest>,... auto-group: "you should invite me" (Group.lua)
---   T|<sid>|<nonce>     a channel probe: nobody answers, we listen for our echo
+-- and four short ones:
+--   X|<sid>                               the search is over: the players who listed us drop us
+--   G|<sid>|<quest>,...                   auto-group: "you should invite me" (Group.lua)
+--   P|<sid>|<q|a>|<map>|<x>|<y>|<flags>   auto-group private position handshake, whispered to a
+--                                         matched player only (q: query, a: answer). Carries
+--                                         position while autoGroup is on (even with shareCoords
+--                                         off), empty coords while on a taxi or unknown. 0.4.5.x
+--                                         clients ignore P and stay manual-only.
+--   T|<sid>|<nonce>                       a channel probe: nobody answers, we listen for our echo
 --
 -- <sid> is a random id for this session: a message carrying ours is our own
--- echo. <x>, <y> are 0-1000, and empty on the public channel: they go only in
--- a whisper to any player who says they are on a quest of our search, with shareCoords on (off by
--- default). <level> is read as 1-60, <group size> as 0-5.
--- <flags>: "g" auto-group on, "A" / "H" the faction. <lang>: the client's
--- language as one letter (Lang.lua). Quest kinds: g group, n named, k kill,
--- l loot (Quests.lua).
+-- echo. <x>, <y> are 0-1000, and empty on the public channel: on S/R they go
+-- only in a whisper to a listed player with shareCoords on (off by default);
+-- on P they go in a whisper to a matched auto-group player only. <level> is
+-- read as 1-60, <group size> as 0-5.
+-- <flags>: "g" auto-group on, "t" on a taxi (omitted when not on a taxi, so
+-- S/R stay compatible with 0.4.5.x), "A" / "H" the faction. <lang>: the
+-- client's language as one letter (Lang.lua). Quest kinds: g group, n named,
+-- k kill, l loot (Quests.lua).
 
 local ns = select(2, ...).GroupFinder.Private
 
@@ -49,9 +56,10 @@ local function coords(v, with)
 	return tostring(math.floor(v * 1000 + 0.5))
 end
 
--- "g" when auto-group is on, then "A" or "H" for the faction.
+-- "g" when auto-group is on, "t" while on a taxi, then "A" or "H" for the faction.
 function Protocol.Flags()
 	local f = ns.Get("autoGroup") and "g" or ""
+	if ns.OnTaxi and ns.OnTaxi() then f = f .. "t" end
 	local faction = UnitFactionGroup and select(1, UnitFactionGroup("player"))
 	if faction == "Alliance" then f = f .. "A" elseif faction == "Horde" then f = f .. "H" end
 	return f
@@ -120,6 +128,17 @@ function Protocol.GroupRequest(questIDs)
 	return (fit("G|" .. sid .. "|", ids(questIDs)))
 end
 
+-- Private auto-group position handshake, whispered to a matched player only
+-- (never on the channel): carries our position while autoGroup is on and we
+-- are not on a taxi, even with shareCoords off.
+function Protocol.Position(step)
+	local map, x, y = ns.Quests.Position()
+	local send = ns.Get("autoGroup") and not (ns.OnTaxi and ns.OnTaxi())
+	local xs = (send and x) and tostring(math.floor(x * 1000 + 0.5)) or ""
+	local ys = (send and y) and tostring(math.floor(y * 1000 + 0.5)) or ""
+	return table.concat({ "P", sid, step == "a" and "a" or "q", tostring(map or 0), xs, ys, Protocol.Flags() }, "|")
+end
+
 function Protocol.Stop()
 	return "X|" .. sid
 end
@@ -147,7 +166,7 @@ end
 function Protocol.Decode(text)
 	if type(text) ~= "string" or #text > Protocol.MAX then return nil end
 	local kind, msid, map, x, y, lvl, class, size, fl, lang, list =
-		text:match("^([SR])|(%x+)|(%d+)|(%d*)|(%d*)|(%d+)|(%u*)|(%d+)|([gAH]*)|([a-z]?)|(.*)$")
+		text:match("^([SR])|(%x+)|(%d+)|(%d*)|(%d*)|(%d+)|(%u*)|(%d+)|([gtAH]*)|([a-z]?)|(.*)$")
 	if not kind then
 		local tsid, nonce = text:match("^T|(%x+)|(%w+)$")
 		if tsid then return { kind = "T", sid = tsid, nonce = nonce } end
@@ -157,6 +176,13 @@ function Protocol.Decode(text)
 		if gsid then
 			local m = { kind = "G", sid = gsid, quests = {} }
 			for id in gids:gmatch("%d+") do m.quests[#m.quests + 1] = { id = tonumber(id) } end
+			return m
+		end
+		local psid, pstep, pmap, px, py, pfl = text:match("^P|(%x+)|([qa])|(%d+)|(%d*)|(%d*)|([gtAH]*)$")
+		if psid then
+			local m = { kind = "P", sid = psid, step = pstep, map = tonumber(pmap), flags = pfl }
+			if m.map == 0 then m.map = nil end
+			if px ~= "" and py ~= "" then m.x, m.y = math.min(1000, tonumber(px)) / 1000, math.min(1000, tonumber(py)) / 1000 end
 			return m
 		end
 		return nil
