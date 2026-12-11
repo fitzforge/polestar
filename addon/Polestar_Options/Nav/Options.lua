@@ -39,8 +39,11 @@ if Nav.journey then
 	register({
 		page = L["Guide"], tab = L["Arrow & routes"], section = L["Getting around"],
 		controls = {
-			H({ kind = "toggle", key = "nav.mapPlan", label = L["Shift-click a map to go there"],
-				help = L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] }),
+			H({ kind = "toggle", key = "nav.mapPlan", label = L["Click a map to go there"],
+				help = L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. With Ctrl-click enabled below, use Ctrl instead. Click the spot again to clear it."] }),
+			H({ kind = "toggle", key = "nav.mapPlanCtrl", label = L["Use Ctrl-click instead of Shift or Alt"],
+				help = L["Ctrl-click empty space on the world map or minimap to plan a temporary route. Ctrl-click the same spot or target pin to return to the guide. Shift and Alt no longer plan map routes. Turn off other addons’ Ctrl-click map markers to avoid conflicts."],
+				disabled = function() return not ns.Get("nav.mapPlan") end }),
 		},
 	})
 	register({

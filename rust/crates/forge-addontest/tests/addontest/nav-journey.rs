@@ -239,6 +239,75 @@ fn plan_anywhere_shift_click_on_the_minimap_goes_to_the_spot_under_the_cursor_of
 }
 
 #[test]
+fn plan_anywhere_ctrl_mode_replaces_shift_and_alt_sets_replaces_and_releases_a_temporary_target() {
+	let out = run(r#"
+		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Guide step", stepIndex = 1, goalIndex = 1, kind = "goto", r = 8 })
+		nav.showWorldMap(9000)
+		stub.canvas.cursor = { 0.7, 0.3 }
+		keys(false, false, true)
+		emit({ default = stub.canvasClick(), label = label() })
+		Polestar.Set("nav.mapPlanCtrl", true)
+		keys(true)
+		local shift = stub.canvasClick()
+		keys(false, true)
+		stub.fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+		emit({ shift = shift, label = label() })
+		keys(true, false, true)
+		emit({ mixed = stub.canvasClick(), label = label() })
+		keys(false, false, true)
+		stub.fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+		local took = stub.canvasClick()
+		local t = N.GetTarget()
+		emit({ took = took, x = t.x, y = t.y, mine = t.mine == true })
+		stub.canvas.cursor = { 0.2, 0.8 }
+		stub.canvasClick()
+		t = N.GetTarget()
+		emit({ x = t.x, y = t.y })
+		stub.canvasClick()
+		emit({ label = label(), override = N.IsOverride() })
+		stub.canvasClick()
+		local targetPin
+		for _, p in ipairs(nav.pins()) do if p.data.layer.name == "nav.target" then targetPin = p end end
+		nav.click(targetPin, "LeftButton")
+		emit({ pin = targetPin ~= nil, label = label(), override = N.IsOverride() })
+		ChatEdit_GetActiveWindow = function() return {} end
+		emit({ took = stub.canvasClick(), label = label() })
+		ChatEdit_GetActiveWindow = function() return nil end
+		Polestar.Set("nav.mapPlan", false)
+		emit({ took = stub.canvasClick(), label = label() })
+	"#);
+	assert_eq!(out[0], json!({ "default": false, "label": "Guide step" }));
+	assert_eq!(out[1], json!({ "shift": false, "label": "Guide step" }));
+	assert_eq!(out[2], json!({ "mixed": false, "label": "Guide step" }));
+	assert_eq!(out[3], json!({ "took": true, "x": 70, "y": 30, "mine": true }));
+	assert_eq!(out[4], json!({ "x": 20, "y": 80 }));
+	assert_eq!(out[5], json!({ "label": "Guide step", "override": false }));
+	assert_eq!(out[6], json!({ "pin": true, "label": "Guide step", "override": false }));
+	assert_eq!(out[7], json!({ "took": false, "label": "Guide step" }));
+	assert_eq!(out[8], json!({ "took": false, "label": "Guide step" }));
+}
+
+#[test]
+fn plan_anywhere_ctrl_mode_uses_ctrl_instead_of_shift_on_the_minimap() {
+	let out = run(r#"
+		Polestar.Set("nav.mapPlanCtrl", true)
+		nav.viewRadius = 200
+		stub.cursor = { 70 + 35, 70 }
+		keys(true)
+		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
+		emit(N.GetTarget() == nil)
+		keys(false, false, true)
+		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
+		emit(label())
+		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
+		emit(N.GetTarget() == nil)
+	"#);
+	assert_eq!(out[0], true);
+	assert_eq!(out[1], "Testshire 55, 50");
+	assert_eq!(out[2], true);
+}
+
+#[test]
 fn plan_anywhere_off_in_settings_map_clicks_are_the_map_s_own() {
 	let out = run(r#"
 		Polestar.Set("nav.mapPlan", false)

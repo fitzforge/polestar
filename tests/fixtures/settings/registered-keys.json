@@ -278,6 +278,7 @@
 	"nav.lineWidth",
 	"nav.mapIcons",
 	"nav.mapPlan",
+	"nav.mapPlanCtrl",
 	"nav.medalColor",
 	"nav.minimapArrowFade",
 	"nav.minimapDotsSize",
