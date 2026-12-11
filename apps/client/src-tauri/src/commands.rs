@@ -318,14 +318,27 @@ pub fn open_data_folder(app: AppHandle, engine: Engine_) -> Result<(), String> {
 	app.opener().open_path(engine.store.dir.display().to_string(), None::<&str>).map_err(|e| e.to_string())
 }
 
+/// Validates a URL for [`open_link`]: parsed with [`tauri::Url`], no control characters,
+/// with a host, using `https` (or `http` for a local community site on this PC).
+fn validate_open_link(url: &str) -> Result<tauri::Url, String> {
+	let err = || "Only https:// links open from here.".to_owned();
+	if url.chars().any(char::is_control) {
+		return Err(err());
+	}
+	let parsed = tauri::Url::parse(url).map_err(|_| err())?;
+	let allowed = parsed.has_host() && (parsed.scheme() == "https" || (parsed.scheme() == "http" && crate::packs::is_local(parsed.as_str())));
+	if !allowed {
+		return Err(err());
+	}
+	Ok(parsed)
+}
+
 /// Opens a web address in the browser (https only: the project's pages and
 /// the links in release notes; http for a community site on this PC).
 #[tauri::command]
 pub fn open_link(app: AppHandle, url: String) -> Result<(), String> {
-	if !url.starts_with("https://") && !(url.starts_with("http://") && crate::packs::is_local(&url)) {
-		return Err("Only https:// links open from here.".to_owned());
-	}
-	app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
+	let parsed = validate_open_link(&url)?;
+	app.opener().open_url(parsed.as_str(), None::<&str>).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -382,4 +395,45 @@ pub fn client_log(line: String) {
 #[tauri::command]
 pub fn smoke_fault(app: AppHandle, title: String, details: String) {
 	crate::smoke::fault(&app, &title, &details);
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn open_link_accepts_valid_https_and_local_http() {
+		let url = validate_open_link("https://polestar.guide/packs").unwrap();
+		assert_eq!(url.as_str(), "https://polestar.guide/packs");
+
+		let url = validate_open_link("HTTPS://GitHub.com/fitzforge/polestar/releases/tag/v0.4.3").unwrap();
+		assert_eq!(url.as_str(), "https://github.com/fitzforge/polestar/releases/tag/v0.4.3");
+
+		let local = validate_open_link("http://localhost:3100/packs").unwrap();
+		assert_eq!(local.as_str(), "http://localhost:3100/packs");
+
+		let local_ip = validate_open_link("http://127.0.0.1:3100/").unwrap();
+		assert_eq!(local_ip.as_str(), "http://127.0.0.1:3100/");
+	}
+
+	#[test]
+	fn open_link_rejects_disallowed_schemes_malformed_and_control_chars() {
+		for bad in [
+			"http://example.com",
+			"http://polestar.guide",
+			"file:///etc/passwd",
+			"javascript:alert(1)",
+			"data:text/html,hi",
+			"https://",
+			"https://:80",
+			"https://[invalid",
+			"https://example.com\nhttps://evil.com",
+			"https://example.com\r\n",
+			"https://example.com/\x00foo",
+			"https://example.com\tfoo",
+			"https://example.com/\x1b[31m",
+		] {
+			assert!(validate_open_link(bad).is_err(), "expected rejection for {bad:?}");
+		}
+	}
 }

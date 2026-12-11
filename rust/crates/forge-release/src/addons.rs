@@ -21,9 +21,6 @@ pub const ARCADE: &str = "Polestar_Arcade";
 /// The ground trail (#705): its painter and introduction, loaded on demand when the trail is turned on or its
 /// introduction opens; shipped when present (committed), right after Freedoom Arcade.
 pub const GROUND_TRAIL: &str = "Polestar_GroundTrail";
-/// The group finder (players on the same quests), loaded at login while it is on or when turned on; shipped when
-/// present (committed), right after Freedoom Arcade.
-pub const GROUP_FINDER: &str = "Polestar_GroupFinder";
 /// Parts of a shipped folder that stay in the repository and out of the release zip (archive paths; a name
 /// ending in `/` is a folder and everything in it): Freedoom Arcade's own build, test and publish scripts, its
 /// CurseForge page images, and the standalone addon's TOC under src/ (the client never reads a TOC there).
@@ -33,10 +30,11 @@ pub const NOT_SHIPPED: &[&str] = &["Polestar_Arcade/tools/", "Polestar_Arcade/cu
 pub const CODEX: &str = "Polestar_Codex";
 /// The optional recorder, in a zip of its own.
 pub const RECORDER: &str = "Polestar_Recorder";
-/// The folders 0.4.3 folded into others (#3507), which no release ships any more: the game looks, the Skin
-/// API's checks, the tab styles and the experimental guides went into Polestar; our skins and the Atlas
-/// layout into Polestar_Skins; the race parts into their faction parts (Polestar_Guides_Alliance,
-/// _Horde). Core/Data.lua's FOLDED has the same; the Polestar Client deletes them on update.
+/// The folders folded into others (#3507 in 0.4.3, and Polestar_GroupFinder), which no release ships any more:
+/// the game looks, the Skin API's checks, the tab styles, the experimental guides and the group finder went into
+/// Polestar; our skins and the Atlas layout into Polestar_Skins; the race parts into their faction parts
+/// (Polestar_Guides_Alliance, _Horde). Core/Data.lua's FOLDED has the same; the Polestar Client deletes them on
+/// update.
 pub const FOLDED_ADDONS: &[&str] = &[
 	"Polestar_Looks",
 	"Polestar_SkinAPI",
@@ -62,6 +60,7 @@ pub const FOLDED_ADDONS: &[&str] = &[
 	"Polestar_Guides_Gnome",
 	"Polestar_Guides_Troll",
 	"Polestar_Guides_Skyborne",
+	"Polestar_GroupFinder",
 ];
 
 /// The generated data addons, shipped when built: the quest and item databases, the Codex, then the
@@ -87,7 +86,7 @@ fn has_toc(addons: &Path, name: &str) -> bool {
 /// Leffe's, loaded on demand by Polestar_Nav's router).
 pub const NAV_PARTS: [&str; 2] = ["Polestar_Nav_EK", "Polestar_Nav_Kalimdor"];
 
-/// The release's folders: the five always shipped, our skins, Freedoom Arcade's and the ground trail's folders and the group finder when there, the walking
+/// The release's folders: the five always shipped, our skins, Freedoom Arcade's and the ground trail's folders when there, the walking
 /// maps' part addons when written, our guides' faction parts once built (with their races' guides and legs
 /// inside), then the data addons that are built (our guides' texts are in the language folders).
 pub fn release_addons(addons: &Path) -> Result<Release, String> {
@@ -95,7 +94,7 @@ pub fn release_addons(addons: &Path) -> Result<Release, String> {
 	let factions = forge_guide::project::FACTION_PARTS.iter().map(|f| forge_guide::project::part_addon(guides, f));
 	let (data, skipped): (Vec<String>, Vec<String>) = data_addons().into_iter().partition(|n| has_toc(addons, n));
 	let mut names: Vec<String> = RELEASE_ADDONS.iter().map(|s| s.to_string()).collect();
-	names.extend([LANGUAGE, SKINS, ARCADE, GROUND_TRAIL, GROUP_FINDER].iter().map(|s| s.to_string()).filter(|n| has_toc(addons, n)));
+	names.extend([LANGUAGE, SKINS, ARCADE, GROUND_TRAIL].iter().map(|s| s.to_string()).filter(|n| has_toc(addons, n)));
 	names.extend(NAV_PARTS.iter().map(|s| s.to_string()).filter(|n| has_toc(addons, n)));
 	names.extend(factions.filter(|n| has_toc(addons, n)));
 	names.extend(data);
@@ -235,6 +234,7 @@ mod tests {
 			"Polestar_Names_frFR",
 			"Polestar_Looks",
 			"Polestar_Skin_Sheen",
+			"Polestar_GroupFinder",
 		] {
 			addon(&root, n);
 		}
@@ -260,8 +260,8 @@ mod tests {
 		assert!(!r.skipped.contains(&"Polestar_Codex".to_string()));
 		// The folders the language folders replaced never ship; the release names them.
 		assert_eq!(retired_addons(&root), ["Polestar_Guides_deDE", "Polestar_Names_frFR"]);
-		// Nor do the ones 0.4.3 folded into others (#3507): a race part, the looks, a skin.
-		assert_eq!(folded_addons(&root), ["Polestar_Looks", "Polestar_Skin_Sheen", "Polestar_Guides_Orc"]);
+		// Nor do the folded ones (#3507 and Polestar_GroupFinder): a race part, the looks, a skin, the group finder.
+		assert_eq!(folded_addons(&root), ["Polestar_Looks", "Polestar_Skin_Sheen", "Polestar_Guides_Orc", "Polestar_GroupFinder"]);
 	}
 
 	// Our skins', Freedoom Arcade's and the ground trail's folders ship when they are there (all committed), after

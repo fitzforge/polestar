@@ -170,6 +170,7 @@ end
 -- before its bytes). The first page a walk needs from a region unpacks it into the map's page tables while keeping
 -- the compact blob in D.regions so Rest/Idle can evict distant regions and re-unpack them later.
 Path.restRegions = 6
+Path.evictPerFrame = 2
 local regionState = { stamp = 0, clearers = {} }
 
 local function resolveRegionTables(D, blob, colon)
@@ -284,27 +285,33 @@ local function compactDir(parent, field)
 	end
 end
 
-local function trimRegions(keep)
-	if not PolestarPathData then return end
-	if InCombatLockdown and InCombatLockdown() then return end
+local function trimRegions(keep, limit)
+	if not PolestarPathData then return false end
+	if InCombatLockdown and InCombatLockdown() then return false end
+	local capped = type(limit) == "number" and limit > 0
+	local evicted = 0
 	for _, D in pairs(PolestarPathData) do
 		if type(D) == "table" and D.regions then
 			local unpacked, unpacking = D.unpacked, D.unpacking
 			if keep <= 0 then
-				local had = false
 				if unpacking then
 					for id in pairs(unpacking) do
-						had = true
+						if capped and evicted >= limit then return true end
+						D.needsCompact = true
 						evictRegion(D, id)
+						evicted = evicted + 1
 					end
 				end
 				if unpacked then
 					for id in pairs(unpacked) do
-						had = true
+						if capped and evicted >= limit then return true end
+						D.needsCompact = true
 						evictRegion(D, id)
+						evicted = evicted + 1
 					end
 				end
-				if had then
+				if D.needsCompact and not (unpacking and next(unpacking) ~= nil) and not (unpacked and next(unpacked) ~= nil) then
+					D.needsCompact = nil
 					compactDir(D.localWalk, "ground")
 					compactDir(D.localWalk, "lines")
 					compactDir(D, "nativeTerrain")
@@ -321,13 +328,17 @@ local function trimRegions(keep)
 				end
 				if #ids > keep then
 					table.sort(ids, function(a, b) return unpacked[a] < unpacked[b] end)
-					for i = 1, #ids - keep do
+					local excess = #ids - keep
+					for i = 1, excess do
+						if capped and evicted >= limit then return true end
 						evictRegion(D, ids[i])
+						evicted = evicted + 1
 					end
 				end
 			end
 		end
 	end
+	return false
 end
 
 -- A promised page unavailable in combat is not absent terrain: a later request retries it. Regions unpack only out
@@ -384,25 +395,43 @@ local function unpackField(data, field, key)
 	if type(blocks) == "number" then
 		loadRegion(data.detailMap, blocks)
 		blocks = data.packed[field][key]
-		if type(blocks) ~= "table" then return nil end
+		if type(blocks) ~= "table" and type(blocks) ~= "string" then return nil end
 	end
 	if not blocks then
 		return nil
 	end
-	local chunks = #blocks > 1 and {} or nil
 	local raw
-	for i, block in ipairs(blocks) do
+	if type(blocks) == "string" then
 		slice()
+		local compressed = data.blocks == "zlib" and blocks or C_EncodingUtil.DecodeBase64(blocks)
+		raw = compressed and C_EncodingUtil.DecompressString(compressed, Enum.CompressionMethod.Zlib)
+		if not raw then
+			return nil
+		end
+		loose[key] = raw
+		slice()
+		return raw
+	end
+	if type(blocks) ~= "table" then
+		return nil
+	end
+	local chunks = #blocks > 1 and {} or nil
+	for i, block in ipairs(blocks) do
+		if i == 1 then slice() end
 		-- Maps format 5 may carry the zlib bytes themselves (D.blocks == "zlib") instead of base64.
 		local compressed = data.blocks == "zlib" and block or C_EncodingUtil.DecodeBase64(block)
 		raw = compressed and C_EncodingUtil.DecompressString(compressed, Enum.CompressionMethod.Zlib)
 		if not raw then
 			return nil
 		end
-		if chunks then chunks[i] = raw end
+		if chunks then
+			chunks[i] = raw
+			slice()
+		end
 	end
 	raw = chunks and table.concat(chunks) or raw or ""
 	loose[key] = raw
+	if not chunks then slice() end
 	return raw
 end
 
@@ -2197,7 +2226,7 @@ end
 -- the pool at every rest, so every search grew its first trees new: rehashes of up to 32,768 keys inside one frame's
 -- slice); the newest of the others keep their trees (a walk asked again to the same goal reads its tree).
 Path.restTrees = 2
-local function Rest(release)
+local function Rest(release, limit)
 	for _, st in pairs(states) do
 		if st.D.packed then
 			st.D.grid, st.D.height, st.D.floor = {}, {}, {}
@@ -2230,12 +2259,13 @@ local function Rest(release)
 		end
 	end
 	trimGraphs(math.min(Path.graphRestKB or Path.graphKB, Path.graphKB))
-	trimRegions(Path.restRegions or 6)
+	if limit == false then return false end
+	return trimRegions(Path.restRegions or 6, limit)
 end
 
 -- Rested Path.restSeconds with no search (PathJobs.lua): drop decoded grids (but the one Path.SurfacesAt reads: the
 -- player's), the decoder's scratch and local trees as well; exact endpoint costs stay.
-local function Idle()
+local function Idle(limit)
 	spare = nil
 	for _, st in pairs(states) do
 		for _, entry in ipairs(st.endTrees or {}) do
@@ -2250,9 +2280,9 @@ local function Idle()
 			end
 		end
 	end
-	Rest()
-	trimRegions(0)
+	Rest(nil, false)
 	for i = 1, #regionState.clearers do regionState.clearers[i]() end
+	return trimRegions(0, limit)
 end
 
 local function Reset()
@@ -2371,6 +2401,7 @@ ns.PathGrid = {
 	Rest = Rest,
 	Idle = Idle,
 	Reset = Reset,
+	TrimRegions = trimRegions,
 	TILE = TILE,
 	SNAP = SNAP,
 	ZTOL = ZTOL,
