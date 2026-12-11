@@ -2,14 +2,22 @@
 guide forever/alliance/40-50/04-tanaris
 title Tanaris
 faction Alliance
-levels 46-48
+levels 46-47
 zone Tanaris
 next forever/alliance/40-50/05-the-hinterlands
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: The Borrower (2941).
+# Added here: Goblin Sponsorship and The Eighteenth Pilot (1183, 1186, on the Mirage Raceway stop), The Super Egg-O-Matic
+# (2741, direct turn-in of Feralas's Hippogryph Egg), The Super Snapper FX (2944, non-combat snapshot of Gammerita on the
+# Hinterlands shore), Gnomish Garbage (97536, desert refuse drop between Gadgetzan and Steamwheedle Port), Challenge of
+# the Desert Wolf (95753, Odd Totem run on the way to Broken Pillar), and Friz's Steamwheedle Port / Gadgetzan chain
+# (95296, 95383, 95312, 95321).
+# Order: Rut'theran Village and Darnassus now run at the end of 40-50/03-feralas (with hearth back to Feathermoon), so
+# this guide flies straight from Gadgetzan to Theramore, takes the boat to Menethil Harbor, flies to Southshore for
+# Down the Scarlet Path (1052) and Loremaster Dibbs (95786), and rides up to Aerie Peak to take the Hinterlands quests
+# together (1449-1451, 2880, 2988, 2877, 86620, 86616, 86615).
 # Mirage Raceway (fix round 2026-11-20): Keeping Pace (1190), Zamek's Distraction (1191) and Rizzle's Schematics (1194)
 # are given by Pozzik, Zamek and Rizzle's plans within the raceway's two camps once News for Fizzle (1137) is handed in
 # there: a diversion and a click on the plans, no race to wait for; 3,300 XP on the stop the route already makes.
@@ -18,10 +26,7 @@ next forever/alliance/40-50/05-the-hinterlands
 # the crater: here at 47-48 Gor'marok and the Thistleshrub camps are still two over the player, with the Riverglades
 # and Shen'dralas in the route. Sprinkle's Secret Ingredient (2641) and its follow-ups need the Hinterlands water before
 # that landing and are left out.
-# Darnassus comes at the end of this guide, by the flight to Auberdine, before the boat to Menethil Harbor and the
-# Hinterlands: Troyas' answer (2939), Curgle's crate (3022), Tyrande (2972, 4267), Gracina (162) and Fandral's soil
-# errand (3763, 3764) are all Feralas and Tanaris errands, and Erelas' Favored of Elune? (3661) is then in the log for
-# the Hinterlands visit, where its feathers lie.
+# Left out: Rhapsody's Kalimdor Kocktail (1452) and Rhapsody's Tale (1469), dropped when the early Hinterlands detour left 40-50/02.
 #
 # Zul'Farrak (`when dungeon "Zul'Farrak"`, dungeons in the route): for a character who runs it, Gadgetzan's first stop
 # takes Tran'rek's Scarab Shells (2865, after Tran'rek, 2864, handed in there), Chief Engineer Bilgewhizzle's
@@ -43,6 +48,9 @@ step Mirage Raceway
   tip The Mirage Raceway lies on the Shimmering Flats in south-east Thousand Needles: Fizzle Brassbolts is in the gnomes' camp beside the track, Pozzik and Zamek by the goblins' camp. With News for Fizzle handed in, Pozzik has work: Pozzik first, then Zamek, who runs off to keep Rizzle busy; then take Rizzle's plans from the gnomes' camp and bring them back to Pozzik.
   turnin 2769
   turnin 1137                         -- Fizzle Brassbolts: News for Fizzle, from Martek in the Badlands
+  turnin 1183                         -- Pozzik: Goblin Sponsorship, from Baron Revilgaz in Booty Bay
+  accept 1186                         -- Pozzik
+  turnin 1186                         -- Razzeric, beside Pozzik
   accept 1190                         -- Pozzik
   turnin 1191 direct
   turnin 1190                         -- Rizzle's Unguarded Plans
@@ -68,7 +76,16 @@ step Gadgetzan
   accept 1707                         -- Spigot Operator Luglunket, next to him
   sethome "Gadgetzan" npc 7733        -- Innkeeper Fizzgrimble
   accept 5863                         -- Andi Lynn: keep it, the Dunemaul Compound waits for the same landing
+  accept 97536                        -- Jhordy Lapforge: Gnomish Garbage, dump the crate five times across the desert
+  turnin 2941                         -- Curgle Cranklehop
+  accept 2944                         -- Curgle Cranklehop: The Super Snapper FX, take Gammerita's photo on the Hinterlands coast
   accept 3022                         -- Curgle Cranklehop: his crate goes to Rut'theran Village, later
+
+step The Super Egg-O-Matic
+  when has 8564
+  zone Tanaris
+  tip Drop the Hippogryph Egg from Feralas into the Egg-O-Matic in the middle of Gadgetzan.
+  turnin 2741 direct                  -- Egg-O-Matic, in the middle of town
 
 step Gadgetzan
   when dungeon "Zul'Farrak"
@@ -82,6 +99,10 @@ step Gadgetzan
 
 step Steamwheedle Port
   tip Ride east across the dunes to the goblin harbour on the north-east coast.
+  turnin 95296                        -- Wharfmaster Steamfizzle, on the pier
+  accept 95383
+  turnin 95383                        -- Tazzik
+  accept 95312                        -- Tazzik: for Fizbuz Mithril in Gadgetzan
   accept 8365                         -- Haughty Modiste
   accept 2875 object 142122           -- The Wanted poster beside him
   accept 2781 object 142122           -- The same poster: Caliph comes much later, after Gadgetzan
@@ -89,6 +110,11 @@ step Steamwheedle Port
   accept 97530                        -- Security Chief Bilgewhizzle: Dunemaul Dues, the bangles come from the ogres on your way south
   turnin 2872                         -- Stoley, in the port's tavern; inside
   accept 2873
+
+step Gnomish Garbage
+  zone Tanaris
+  tip On the ride west back toward Gadgetzan, use Jhordy's Crate of Radioactive Refuse five times out in the open desert, away from town and away from earlier dumps.
+  use 278194 quest 97536.1 @59.7,26.5 map 1446 -- Crate of Radioactive Refuse
 
 step Noonshade Ruins: kill these as you meet them
   zone Tanaris
@@ -102,6 +128,9 @@ step Gadgetzan
   turnin 1707                         -- Spigot Operator Luglunket
   turnin 1690                         -- Chief Engineer Bilgewhizzle
   accept 1691
+  turnin 97536                        -- Jhordy Lapforge
+  turnin 95312                        -- Fizbuz Mithril
+  accept 95321                        -- Fizbuz Mithril: confront Tazzik back at Steamwheedle Port
 
 step Waterspring Field
   tip The tougher Wastewander rogues, shadow mages and assassins camp south-east of Gadgetzan, south of the bandits. Leave Caliph Scorpidsting in the middle of the southern camp for later.
@@ -129,6 +158,9 @@ step Steamwheedle Port
   turnin 2875                         -- Security Chief Bilgewhizzle, inside
   turnin 8366
   turnin 8365                         -- Haughty Modiste
+  talk 260857 quest 95321.1           -- Tazzik
+  turnin 95321                        -- Tazzik
+  note Tazzik's follow-up goes back to the Riverglades: skip it.
 
 step Ship Schedules
   when has 9250
@@ -193,23 +225,25 @@ step Trenton Lighthammer
 
 # ---------------------------------------------------------------- The deep desert
 
+step Challenge of the Desert Wolf
+  zone Tanaris
+  tip Ride south-west out of Gadgetzan to the Odd Totem at 43.0,41.3, take its challenge and run north-east to the second totem at 45.7,37.7.
+  accept 95753                        -- Odd Totem
+  complete 95753 @45.7,37.7 map 1446  -- Reach Old Totem
+  turnin 95753                        -- Odd Totem
+
 step The Broken Pillar
   tip The dig camp is at the Broken Pillar, to the south. Marvon's detector helm shows the Gahz'ridian mounds, which lie thick in the sand around the camp and south-west toward the ogres.
   accept 3161                         -- Marvon Rivetseeker
   turnin 3445                         -- Marvon Rivetseeker: The Sunken Temple, from Angelas in Feathermoon
-  accept 3444                         -- Marvon Rivetseeker: the Stone Circle is in Ratchet, on the Un'Goro guide's flight to Gadgetzan, which hands it in here: keep it
+  accept 3444                         -- Marvon Rivetseeker: the Stone Circle is in Ratchet, on the Winterspring guide's pass, which hands it in here: keep it
   equip 9978
   collect 8443 quest 3161             -- Gahz'ridian Ornament
   turnin 3161
 
-step Rhapsody's Kalimdor Kocktail
-  collect 6257 quest 1452.1 @43.5,40.6 map 1446
-
 step Dunemaul Compound
-  tip Ride south-west to the ogre compound and keep to its south end; the compound's quest waits for the Un'Goro guide.
-  tip Why the grind to 47: Tooga waits at the edge of the Thistleshrub Valley (mobs of 48-50). Grind it on the Dunemaul Ogres (45-46) at the compound's south end, the safer camp, not on the Brutes and Enforcers (46-48) inside.
+  tip Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide.
   collect 278186 quest 97530          -- Brilliantly Polished Bangle, from any Dunemaul ogre
-  level 47.06 grind 5471               -- grind on Dunemaul Ogre, at the compound's south end
 
 step Tooga
   tip The little turtle Tooga wanders the west edge of the Thistleshrub Valley between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone.
@@ -242,118 +276,54 @@ step Caliph Scorpidsting
 step Gadgetzan
   turnin 2781                         -- Chief Engineer Bilgewhizzle
 
-# ---------------------------------------------------------------- To Darnassus
+# ---------------------------------------------------------------- To The Hinterlands
 
-step Fly to Auberdine
+step Fly to Theramore
   zone Tanaris
-  tip Darnassus first, while you are on this side of the sea: Troyas' answer, Curgle's crate, Tyrande and the soil errand, then the boat from Auberdine to Menethil Harbor and the gryphon to Aerie Peak.
+  tip Fly north to Theramore for the boat to Menethil Harbor, then on to Southshore and Aerie Peak.
   goto 51.0,29.3 "Gadgetzan flight master"
-  fly "Auberdine"
-  zone Darkshore
-
-step Teldrassil
-  zone Teldrassil
-  tip Take the boat from Auberdine's dock to Rut'theran Village; Vesprystus, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village.
-  goto 58.4,93.9 "Rut'theran Village flight master"
-  getfp "Rut'theran Village"
-
-# ---------------------------------------------------------------- Rut'theran Village and Darnassus
-
-step Rut'theran Village
-  zone Teldrassil
-  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart.
-  turnin 2939                         -- Daryn Lightwind
-  note Daryn's next errand goes to Tanaris: skip it.
-  turnin 3022                         -- Erelas Ambersky
-  accept 3661                         -- Erelas Ambersky: the feathers lie in the Hinterlands, next
-  accept 2940 object 142958           -- the book on her table
-  turnin 2940
-  accept 2941
-
-step Portal to Darnassus
-  zone Teldrassil
-  goto 55.9,89.3 "Portal to Darnassus"
-
-step Temple of the Moon
-  zone Darnassus
-  tip Step through the portal into Darnassus. The Temple of the Moon is in the south of the city.
-  turnin 2972                         -- Tyrande Whisperwind
-  turnin 4267
-
-step Thyn'tel Bladeweaver
-  when onquest 1037
-  turnin 1037
-
-step Craftsmen's Terrace
-  accept 3763 lvl 47                  -- Innkeeper Saelienne
-
-# Fandral stands at the top of the druids' building, and the walking maps have no way up inside it:
-# the arrow led onto a ledge outside, behind the wall (#1338). A goto at the building's door on its
-# south side, 35.8,11.6 (players' recordings walk in there), makes the arrow point straight at him.
-step Cenarion Enclave
-  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
-  zone Darnassus
-  goto 35.8,11.6 "Cenarion Enclave"
-
-step Cenarion Enclave
-  turnin 3763                         -- Arch Druid Fandral Staghelm, at the top of the tree
-
-step Class trainer
-  only Druid
-  train class only Druid
-
-step Cenarion Enclave
-  accept 3764 lvl 47                  -- the soil comes from Un'Goro Crater, later
-
-step Portal to Teldrassil
-  zone Darnassus
-  goto 29.1,41.2 "Portal to Teldrassil"
-
-step Fly to Auberdine
-  zone Teldrassil
-  goto 58.4,93.9 "Rut'theran Village flight master"
-  fly "Auberdine"
-  zone Darkshore
+  fly "Theramore"
+  zone Dustwallow Marsh
 
 step Boat to Menethil Harbor
-  zone Darkshore
-  goto 32.39,43.87 "Boat to Menethil Harbor"
-
-# ---------------------------------------------------------------- The Hinterlands
-
-step Fly to Aerie Peak
-  when taxi "Aerie Peak"
-  zone Wetlands
-  goto 9.5,59.7 "Menethil Harbor flight master"
-  fly "Aerie Peak"
-  zone The Hinterlands
+  zone Dustwallow Marsh
+  goto 71.6,56.4 "Boat to Menethil Harbor"
 
 step Fly to Southshore
-  when !taxi "Aerie Peak"
   zone Wetlands
   goto 9.5,59.7 "Menethil Harbor flight master"
   fly "Southshore"
   zone Hillsbrad Foothills
 
+step Southshore
+  when onquest 1052
+  zone Hillsbrad Foothills
+  tip Raleigh the Devout preaches by the inn.
+  turnin 1052                         -- Raleigh the Devout, upstairs
+  note Raleigh's next errand is in the Scarlet Monastery: skip it.
+
+step Loremaster Dibbs
+  when onquest 95786
+  zone Hillsbrad Foothills
+  tip Loremaster Dibbs stands in Southshore, by the inn.
+  turnin 95786                        -- Loremaster Dibbs
+
 step The Hinterlands
-  when !taxi "Aerie Peak"
   zone The Hinterlands
-  tip No flight path to Aerie Peak yet: ride north-east out of Southshore on the road into the Hinterlands; Aerie Peak sits just past the border.
+  tip Ride north-east out of Southshore on the road into the Hinterlands; Aerie Peak sits just past the border.
   goto 11.8,46.8 "Aerie Peak"
 
 step Aerie Peak
   zone The Hinterlands
+  tip Falstad holds court at the top, Gryphon Master Talonaxe tends the aviary, Fraggar Thundermantle stands inside, and Tove Redstone waits in Wildhammer Keep.
   getfp "Aerie Peak"
-  accept 2989                         -- Gryphon Master Talonaxe, beside the flight master
+  turnin 1449                         -- Falstad Wildhammer
+  accept 1450
+  turnin 1450                         -- Gryphon Master Talonaxe, inside
+  accept 1451
+  accept 2988                         -- Gryphon Master Talonaxe: Witherbark Cages, opens The Altar of Zul
+  accept 2880                         -- Fraggar Thundermantle, inside
   accept 2877                         -- Fraggar Thundermantle, inside
   accept 86620                        -- Gryphon Master Talonaxe: Fledgling Rescue, the eggs in the hills just east of Aerie Peak
   accept 86616                        -- Farseer Maret Firetend, just east of the aviary: Repurposed Totems, from the Altar of Zul's Soothsayers
-
-step The Hinterlands
-  when onquest 1452
-  zone The Hinterlands
-  goto 26.9,48.6 "Rhapsody Shindigger"
-
-step Rhapsody Shindigger
-  turnin 1452
-  accept 1469
+  accept 86615                        -- Tove Redstone, inside Wildhammer Keep: Treaty Obligations

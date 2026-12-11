@@ -14,7 +14,13 @@ con Boats to and from the island
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Rise of the Silithid (4267).
+# Added here: Rise of the Silithid (4267), From Port to Port (95219, Friz's delivery from the Riverglades), and the
+# Hippogryph Egg pickup for The Super Egg-O-Matic (2741, handed in at the Egg-O-Matic in Gadgetzan on 40-50/04).
+# Order: the Isle of Dread (2870, Lord Shalzaru 47) runs after the eastern mainland loop so you face him at 46+, not 45.
+# Rut'theran Village and Darnassus (2939-2941, 2972, 4267, 3661) now run at the end of this guide from Feathermoon
+# Stronghold, hearthing straight back to Feathermoon before Thalanaar: this removes the cross-continent detour from
+# Gadgetzan to Auberdine in 40-50/04 and opens The Super Snapper FX (2944) on Gadgetzan's first stop.
+# Rhapsody's Kalimdor Kocktail (1452) is no longer carried here since the early Hinterlands detour was removed from 40-50/02.
 # The Sunken Temple (3445, fix round 2026-11-20): Angelas Moonbreeze's courier is taken on the last Feathermoon stop
 # and handed to Marvon Rivetseeker at the Broken Pillar on the Tanaris guide's dig stop (about 47.6), instead of on
 # the 50-60 Feralas stop at about 56; it needs level 46.
@@ -25,10 +31,12 @@ con Boats to and from the island
 # Gordunni (44-46) are done on the guide's own loop again.
 
 step Into The Barrens
+  when !turnedin 93394
   zone The Barrens
   goto 49.5,78.4 "Into The Barrens"
 
 step Thalanaar flight master
+  when !turnedin 93394
   zone Feralas
   goto 89.5,45.9 "Thalanaar flight master"
   getfp "Thalanaar"
@@ -42,6 +50,7 @@ step Boat to Feathermoon Stronghold
 step Feathermoon Stronghold
   tip Feathermoon Stronghold stands on Sardor Isle, off the Forgotten Coast: the boat from the coast's dock crosses to it. Ginro Hearthkindle stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
   getfp "Feathermoon" npc 8019        -- Fyldren Moonfeather
+  turnin 95219                        -- Mardrack Greenwell, by the vendor stall
   accept 2821                         -- Pratt McGrubben
   accept 2866                         -- Shandris Feathermoon, beside him
   sethome "Feathermoon Stronghold" npc 7736 -- Innkeeper Shyria
@@ -86,6 +95,11 @@ step The courier's boat
   turnin 4125                         -- Wrecked Row Boat
   accept 4127
 
+step Hippogryph nests
+  when available 2741
+  tip Ride south-east toward the Ruins of Isildien: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one Hippogryph Egg for the Egg-O-Matic in Gadgetzan; leave the Frayfeather hippogryphs (44-46) alone once you have it.
+  collect 8564 @56.6,75.9 map 1444    -- Hippogryph Egg, for the Egg-O-Matic in Gadgetzan
+
 step Gordunni ogres
   tip Ride east to the Gordunni camp in the hills south-east of the yeti valley: Warlocks and Shaman hold the camp, Brutes wander the slopes around it and further north.
   tip Careful: the Gordunni Shaman are 44-45 and the Warlocks 43-44, casters a level or two over you here: pull them one at a time from the camp's edge, and take the Brutes (42-43) on the slopes first.
@@ -96,17 +110,9 @@ step Gordunni ogres
 step Feral Scar Vale
   tip Ride north into the yeti valley. Every Feral Scar yeti can drop a thick hide; Bloodroar the Stalker (level 48) prowls the middle.
   collect 8973 quest 2821             -- Thick Yeti Hide
-  collect 6259 quest 1452.3 @57.5,56.5 map 1444 -- Groddoc Liver
-
-step Isle of Dread
-  tip The Isle of Dread is the island just south of Sardor Isle: swim over. Hatecrest Serpent Guards and Sorceresses hold it; Lord Shalzaru (level 47) waits in the cave at its south end. Pull his guards first.
-  collect 9248 quest 2870 @28.5,70.5 map 1444 -- Mysterious Relic; below ground
 
 step Feathermoon Stronghold
-  tip Coming from the south: Latronicus and Vestia first, then Angelas beside Ginro's building, then the stairs. Ginro Hearthkindle stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Pratt is by the flight master, on the way out.
-  turnin 2870                         -- Latronicus Moonspear
-  accept 2871
-  turnin 2871                         -- Vestia Moonspear
+  tip Ride back to the Forgotten Coast and take the boat to Feathermoon Stronghold. Angelas stands beside Ginro's building; Ginro Hearthkindle stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Pratt is by the flight master, on the way out.
   turnin 2982                         -- Angelas Moonbreeze
   turnin 4127                         -- Ginro Hearthkindle
   accept 4129
@@ -118,9 +124,16 @@ step Feathermoon Stronghold
   note Pratt's next order, Improved Quality, wants Rage Scar hides from yetis of 46-49: skip it.
 
 step Fly to Thalanaar
+  when taxi "Thalanaar"
   zone Feralas
   goto 30.3,43.3 "Feathermoon flight master"
   fly "Thalanaar"
+
+step Back to the coast
+  when !taxi "Thalanaar"
+  zone Feralas
+  tip You came into Feralas from Shen'dralas, so Thalanaar's flight path is still to learn: take the boat back to the coast and ride east along the road; you pick up the flight path when this guide ends at Thalanaar.
+  goto 43.3,42.7 "The Forgotten Coast"
 
 step Feralas
   zone Feralas
@@ -155,18 +168,25 @@ step The Writhing Deep
   accept 4265
   complete 4265
 
+step Thalanaar
+  when onquest 4281
+  zone Feralas
+  tip Ride north-east to Thalanaar on the Thousand Needles border to hand in the parcel and learn the flight path if you arrived from Shen'dralas.
+  turnin 4281                         -- Falfindel Waywarder walks around Thalanaar: look inside the circle on the map
+
+step Thalanaar flight master
+  when !taxi "Thalanaar"
+  zone Feralas
+  goto 89.5,45.9 "Thalanaar flight master"
+  getfp "Thalanaar"
+
 # ---------------------------------------------------------------- Level 45 in Feral Scar Vale
 
 step Grind to 45
+  when level<45
   zone Feralas
   tip Ride west into Feral Scar Vale: its yetis are 43-45. The Rage Scar yetis in the hills to the north are 46-49: leave them. Or, with a group, run the Zul'Farrak dungeon instead.
   level 45 grind 5292 -- grind on Feral Scar Yeti at Feral Scar Vale, Feralas
-
-step Ironfur bears
-  zone Feralas
-  tip Ride north out of Feral Scar Vale: the Ironfur Bears (41-42) at the foot of the High Wilderness drop Rhapsody's last liver.
-  tip Careful: Ironfur Patriarchs (48-49) and the Rage Scar yetis (46-49) roam the hills further north: stay at their edge.
-  collect 6258 quest 1452.2 @53.2,47.3 map 1444
 
 step OOX-22/FE Distress Beacon
   when has 8705
@@ -181,31 +201,120 @@ step Homing Robot OOX-22/FE
   accept 2767
   complete 2767
 
+step Fly to Feathermoon
+  zone Feralas
+  goto 89.5,45.9 "Thalanaar flight master"
+  fly "Feathermoon"
+
 step Feathermoon Stronghold
   tip Ginro Hearthkindle stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
   turnin 4265                         -- Ginro Hearthkindle
   accept 4266
   turnin 4266                         -- Shandris Feathermoon
-  accept 4267                         -- Shandris Feathermoon: Rise of the Silithid, for Gracina Spiritmight on the Tanaris guide's Darnassus stop: keep it
+  accept 4267                         -- Shandris Feathermoon: Rise of the Silithid, for Tyrande in Darnassus
 
 step Angelas Moonbreeze
   when level>=46
   tip Angelas Moonbreeze in Feathermoon Stronghold sends you to Marvon Rivetseeker at the Broken Pillar in Tanaris, where the Tanaris guide stops for his dig.
   accept 3445                         -- for Marvon Rivetseeker at the Broken Pillar in Tanaris: keep it
 
+# ---------------------------------------------------------------- Rut'theran Village and Darnassus
+
+step Fly to Rut'theran Village
+  when taxi "Rut'theran Village"
+  zone Feralas
+  tip Fly north to Rut'theran Village and Darnassus for Troyas' answer and Tyrande's hand-ins, then hearth straight back to Feathermoon Stronghold.
+  goto 30.3,43.3 "Feathermoon flight master"
+  fly "Rut'theran Village"
+  zone Teldrassil
+
+step Fly to Auberdine
+  when !taxi "Rut'theran Village"
+  zone Feralas
+  tip Fly north to Auberdine for the boat to Rut'theran Village and Darnassus (Troyas' answer and Tyrande's hand-ins), then hearth straight back to Feathermoon Stronghold.
+  goto 30.3,43.3 "Feathermoon flight master"
+  fly "Auberdine"
+  zone Darkshore
+
+step Teldrassil
+  when !taxi "Rut'theran Village"
+  zone Teldrassil
+  tip Take the boat from Auberdine's dock to Rut'theran Village; Vesprystus, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village.
+  goto 58.4,93.9 "Rut'theran Village flight master"
+  getfp "Rut'theran Village"
+
+step Rut'theran Village
+  zone Teldrassil
+  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart.
+  turnin 2939                         -- Daryn Lightwind
+  accept 3661                         -- Erelas Ambersky: the feathers lie in the Hinterlands, later
+  accept 2940 object 142958           -- the book on her table
+  turnin 2940
+  accept 2941                         -- Curgle Cranklehop in Gadgetzan: keep it
+
+step Portal to Darnassus
+  zone Teldrassil
+  goto 55.9,89.3 "Portal to Darnassus"
+
+step Temple of the Moon
+  zone Darnassus
+  tip Step through the portal into Darnassus. The Temple of the Moon is in the south of the city.
+  turnin 2972                         -- Tyrande Whisperwind
+  turnin 4267
+
+step Thyn'tel Bladeweaver
+  when onquest 1037
+  turnin 1037
+
+step Craftsmen's Terrace
+  when level>=47
+  accept 3763 lvl 47                  -- Innkeeper Saelienne
+
+# Fandral stands at the top of the druids' building, and the walking maps have no way up inside it:
+# the arrow led onto a ledge outside, behind the wall (#1338). A goto at the building's door on its
+# south side, 35.8,11.6 (players' recordings walk in there), makes the arrow point straight at him.
+step Cenarion Enclave
+  when onquest 3763
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
+  zone Darnassus
+  goto 35.8,11.6 "Cenarion Enclave"
+
+step Cenarion Enclave
+  when onquest 3763
+  turnin 3763                         -- Arch Druid Fandral Staghelm, at the top of the tree
+
+step Class trainer
+  only Druid
+  train class only Druid
+
+step Cenarion Enclave
+  when level>=47
+  when turnedin 3763
+  accept 3764 lvl 47                  -- the soil comes from Un'Goro Crater, later
+
+step Hearth to Feathermoon Stronghold
+  zone Feralas
+  tip Hearth straight back to Feathermoon Stronghold for the Isle of Dread, then fly east to Thalanaar and Tanaris.
+  hearth "Feathermoon Stronghold"
+
+step Isle of Dread
+  tip Swim south from Sardor Isle to the Isle of Dread. Hatecrest Serpent Guards and Sorceresses hold it; Lord Shalzaru (level 47) waits in the cave at its south end. Pull his guards first.
+  collect 9248 quest 2870 @28.5,70.5 map 1444 -- Mysterious Relic; below ground
+
+step Feathermoon Stronghold
+  tip Swim back north to Sardor Isle: Latronicus and Vestia stand near the entrance.
+  turnin 2870                         -- Latronicus Moonspear
+  accept 2871
+  turnin 2871                         -- Vestia Moonspear
+
+step Angelas Moonbreeze
+  when level>=46
+  when !onquest 3445
+  when !turnedin 3445
+  tip Angelas Moonbreeze in Feathermoon Stronghold sends you to Marvon Rivetseeker at the Broken Pillar in Tanaris, where the Tanaris guide stops for his dig.
+  accept 3445                         -- for Marvon Rivetseeker at the Broken Pillar in Tanaris: keep it
+
 step Fly to Thalanaar
-  when taxi "Thalanaar"
   zone Feralas
   goto 30.3,43.3 "Feathermoon flight master"
   fly "Thalanaar"
-
-step Ride to Thalanaar
-  when !taxi "Thalanaar"
-  zone Feralas
-  tip No flight path to Thalanaar yet: take the boat back to the coast and ride east along the road to Thalanaar, on the Thousand Needles border.
-  goto 89.5,45.9 "Thalanaar"
-
-step Thalanaar
-  when onquest 4281
-  tip Ride north-east to the night elf outpost on the Thousand Needles border.
-  turnin 4281                         -- Falfindel Waywarder walks around Thalanaar: look inside the circle on the map
