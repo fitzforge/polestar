@@ -363,30 +363,37 @@ fn labelled(line: &str, label: &str) -> String {
 	format!("{code}{rest}")
 }
 
-/// Compare each point in the zone and coordinate frame in force on its line.
-fn same_loop(lines: &[String], step: (usize, usize), pts: &[(f64, f64)], map: u64, frame: &str) -> bool {
+/// Compare each point in its map and frame. None if a point's map is unknown.
+fn same_loop(lines: &[String], step: (usize, usize), pts: &[(f64, f64)], map: u64, frame: &str, data: Option<&Data>) -> Option<bool> {
 	let mut zone = None;
 	let mut coords = "era".to_string();
 	let mut points = pts.iter();
+	let mut same = true;
 	for (i, line) in lines[..step.1].iter().enumerate() {
-		let word = line.split_ascii_whitespace().next().unwrap_or_default();
-		if !(word.eq_ignore_ascii_case("zone") || word.eq_ignore_ascii_case("coords") || (i > step.0 && word.eq_ignore_ascii_case("goto"))) {
-			continue;
-		}
 		let tokens = forge_guide::lexer::lex_line(line).tokens;
-		let map_of = || tokens.windows(2).find(|p| !p[0].quoted && p[0].text.eq_ignore_ascii_case("map")).and_then(|p| p[1].text.parse::<u64>().ok());
-		if word.eq_ignore_ascii_case("zone") {
-			zone = if tokens.len() == 3 && tokens[1].text.eq_ignore_ascii_case("map") { map_of() } else { None };
-		} else if word.eq_ignore_ascii_case("coords") {
-			coords = tokens.get(1).map_or_else(String::new, |t| t.text.to_ascii_lowercase());
-		} else {
-			let point_frame = tokens.iter().find(|t| !t.quoted && (t.text.eq_ignore_ascii_case("live") || t.text.eq_ignore_ascii_case("era"))).map_or(coords.as_str(), |t| &t.text);
-			if map_of().or(zone) != Some(map) || !point_frame.eq_ignore_ascii_case(frame) || !points.next().zip(typed_point(line)).is_some_and(|(p, v)| close(*p, v)) {
-				return false;
+		let Some(word) = tokens.first().filter(|t| !t.quoted).map(|t| t.text.to_ascii_lowercase()) else { continue };
+		match word.as_str() {
+			"zone" => {
+				let text = format!("guide forge/loop\n{}", line.trim_start());
+				let guide = forge_guide::parse::parse_guide(&text, "", &mut Default::default());
+				let spec = guide.get("header").get("zone");
+				zone = spec.get("map").as_num().map(|m| m as u64).or_else(|| {
+					let name = spec.get("name");
+					let name = name.as_str()?.to_lowercase();
+					data?.zones.iter().find(|(_, z)| z.name.to_lowercase() == name).map(|(&m, _)| u64::from(m))
+				});
 			}
+			"coords" => coords = tokens.get(1).map_or_else(String::new, |t| t.text.to_ascii_lowercase()),
+			"goto" if i > step.0 => {
+				let point_map = tokens.windows(2).find(|p| !p[0].quoted && p[0].text.eq_ignore_ascii_case("map")).and_then(|p| p[1].text.parse::<u64>().ok()).or(zone)?;
+				let point_frame = tokens.iter().find(|t| !t.quoted && (t.text.eq_ignore_ascii_case("live") || t.text.eq_ignore_ascii_case("era"))).map_or(coords.as_str(), |t| &t.text);
+				let point = points.next().zip(typed_point(line));
+				same &= point_map == map && point_frame.eq_ignore_ascii_case(frame) && point.is_some_and(|(p, v)| close(*p, v));
+			}
+			_ => {}
 		}
 	}
-	points.next().is_none()
+	Some(same && points.next().is_none())
 }
 
 fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option<&Data>, conflicts: &mut Vec<String>) -> Vec<usize> {
@@ -446,25 +453,46 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 			}
 			let Some(step) = step_of(lines, i) else { continue };
 			let body = step.0 + 1..step.1;
+			let mut from = i;
+			while from > body.start && has_keyword(&lines[from - 1], "goto") {
+				from -= 1;
+			}
+			// The adjacent points already satisfy a path when no map comparison is possible.
+			let adjacent_matches = || {
+				let old = lines[from..i].iter().filter_map(|l| typed_point(l)).collect::<Vec<_>>();
+				old.len() == pts.len() && old.iter().zip(&pts).all(|(a, b)| close(*a, *b)) && typed_point(&lines[i]).is_none()
+			};
 			if let Some(circuit) = body.clone().find(|&k| has_keyword(&lines[k], "loop")) {
-				if same_loop(lines, step, &pts, map, frame) {
-					if typed_point(&lines[i]).is_some() {
-						lines[i] = unplace(&lines[i]);
+				let same = same_loop(lines, step, &pts, map, frame, data);
+				if same.is_none() && adjacent_matches() {
+					continue;
+				}
+				let targets = body.clone().filter_map(|k| loop_goal(&lines[k]).map(|(kind, uses)| (k, kind, uses))).collect::<Vec<_>>();
+				let top = targets.iter().map(|&(_, kind, _)| kind).max();
+				let unpin = |lines: &mut [String], k: usize| {
+					let goal = unplace(&lines[k]);
+					if loop_goal(&goal).is_some_and(|(kind, uses)| Some(kind) == top && uses) && goal != lines[k] {
+						lines[k] = goal;
+						true
+					} else {
+						false
+					}
+				};
+				if same == Some(true) {
+					if typed_point(&lines[i]).is_some() && unpin(lines, i) {
 						changed.push(i);
 					}
 					continue;
 				}
 				handled = step.0;
-				let targets = body.clone().filter_map(|k| loop_goal(&lines[k]).map(|(kind, uses)| (k, kind, uses))).collect::<Vec<_>>();
-				let top = targets.iter().map(|&(_, kind, _)| kind).max();
 				let gotos = body.filter(|&k| has_keyword(&lines[k], "goto")).collect::<Vec<_>>();
-				if targets.iter().any(|&(k, kind, uses)| uses && Some(kind) == top && !found.contains(&k)) {
+				if same.is_some() && targets.iter().any(|&(k, kind, uses)| uses && Some(kind) == top && !found.contains(&k)) {
 					let first = gotos.first().map_or("", |&k| lines[k].trim());
 					conflicts.push(format!("the path conflicts with the loop in {} starting at {first}", lines[step.0]));
 					continue;
 				}
 				for &k in found.iter().filter(|&&k| k > step.0 && k < step.1) {
-					lines[k] = unplace(&lines[k]);
+					unpin(lines, k);
 				}
 				let first = gotos.first().copied().unwrap_or(circuit + 1);
 				let replacement = points(&indent(&lines[circuit]));
@@ -475,13 +503,12 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 				changed.push(first);
 				continue;
 			}
+			if adjacent_matches() {
+				continue;
+			}
 			let ind = indent(&lines[i]);
 			let mut block = vec![format!("{ind}loop")];
 			block.extend(points(&ind));
-			let mut from = i;
-			while from > step.0 + 1 && re!(r"^\s+goto\s").is_match(&lines[from - 1]) {
-				from -= 1;
-			}
 			let goal = unplace(&lines[i]);
 			let n = block.len();
 			lines.splice(from..=i, block.into_iter().chain(std::iter::once(goal)));
@@ -1675,7 +1702,8 @@ mod tests {
 	fn run_on(text: &str, places: Value, fixes: Value, quests: &[u32], objectives: Value) -> (String, Vec<FixRow>) {
 		let mut tree = BTreeMap::from([("forever/a.guide".to_string(), text.to_string())]);
 		let quest: crate::input::Quest = serde_json::from_value(json!({ "objectives": objectives })).unwrap();
-		let data = Data { quests: BTreeMap::from([(93461, quest)]), ..Default::default() };
+		let zones = serde_json::from_value(json!({"1432":{"name":"Loch Modan"}})).unwrap();
+		let data = Data { quests: BTreeMap::from([(93461, quest)]), zones, ..Default::default() };
 		let rows = apply(&mut tree, &["forever/a.guide".into()], &quests.iter().copied().collect(), Some("Horde"), Records { places: Some(&places), guide_fixes: Some(&fixes) }, Some(&data));
 		(tree["forever/a.guide"].clone(), rows)
 	}
@@ -1696,6 +1724,42 @@ mod tests {
 			let expected = if same { text.replace(" @11,22", "") } else { text.clone() };
 			assert_eq!(run(&text, record(frame), json!({}), &[1]).0, expected);
 		}
+	}
+
+	#[test]
+	fn path_records_resolve_named_zones() {
+		let seed = "guide forever/a\nzone map 1\nstep First\n  ZoNe\t\"Loch Modan\" # map in force after this step\n  kill 3\nstep Camps\n  loop\n  goto 50,60 r 60\n  goto 70,80 r 50\n  kill 5\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":3, "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_with_unknown_maps_keep_the_previous_status() {
+		let seed = "guide forever/a\nzone Unknown\nstep Camps\n  kill 5\n  loop\n  goto 50,60 r 60\n  goto 70,80 r 50\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":3, "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_keep_the_point_of_a_goal_outside_the_loop() {
+		let seed = "guide forever/a\nzone map 1432\nstep Camps\n  loop\n  goto 50,60 r 60\n  goto 70,80 r 50\n  accept 1 \"Quest\" @11,22\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":"giver", "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_leave_matching_waypoints_without_a_loop() {
+		let seed = "guide forever/a\nzone map 1432\nstep Camps\n  goto 50,60 r 60\n  goto 70,80 r 50\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":3, "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "redundant", "{rows:?}");
 	}
 
 	#[test]
