@@ -960,3 +960,50 @@ fn trainer_panel_opens_beside_class_trainer_and_closes_with_it() {
 	assert_eq!(out[2], json!({ "ridingAfterOff": false }));
 	assert_eq!(out[3], json!({ "afterClose": false }));
 }
+
+#[test]
+fn trainer_plan_hiding_already_known_filter_never_suggests_trained_spells_5883() {
+	let out = run_qol(
+		r#"
+		spell(591, "Smite", 2); spell(586, "Fade", 1); spell(139, "Renew", 2); spell(594, "Shadow Word: Pain", 2); spell(598, "Smite", 3)
+		-- Simulate an open class trainer where 586 (Fade) is already trained even though IsSpellKnown(586) is false.
+		local services = {}
+		local filters = { available = true, unavailable = false, used = false }
+		GetTrainerServiceTypeFilter = function(kind) return filters[kind] end
+		GetNumTrainerServices = function() return #services end
+		GetTrainerServiceInfo = function(i) local s = services[i]; if s then return s.name, s.state, nil, s.level end end
+		GetTrainerServiceCost = function(i) local s = services[i]; return s and s.cost or 0 end
+		C_TooltipInfo = { GetTrainerService = function(i) local s = services[i]; return s and { id = s.id } or nil end }
+		ClassTrainerFrame = { IsShown = function() return true end }
+		IsTradeskillTrainer = function() return false end
+		Polestar.Engine = { IsClassTrainer = function() return true end }
+		Polestar.Compat.GetNpcID = function() return 377 end
+		-- 1. Already Known filter OFF: only Smite (591) is returned as available; Fade (586) and other trained spells are hidden and must not be suggested.
+		services = { { id = 591, name = "Smite", state = "available", level = 10, cost = 100 } }
+		local pHidden = S.TrainerPlan(10, "PRIEST", 1500)
+		local hiddenUsed = { buy = ids(pHidden.buy), skip = #pHidden.skip }
+		-- 2. Already Known filter ON: Fade (586) appears as "used"; result matches.
+		filters.used = true
+		services = {
+			{ id = 591, name = "Smite", state = "available", level = 10, cost = 100 },
+			{ id = 586, name = "Fade", state = "used", level = 10, cost = 300 },
+		}
+		local pShown = S.TrainerPlan(10, "PRIEST", 1500)
+		local shownUsed = { buy = ids(pShown.buy), skip = #pShown.skip }
+		-- 3. Already Known filter OFF and 0 available spells left: buy and skip lists are empty.
+		filters.used = false
+		services = {}
+		local pNone = S.TrainerPlan(10, "PRIEST", 1500)
+		local noneLeft = #pNone.buy + #pNone.skip
+		-- 4. Offline (no trainer open) with Smite Rank 3 in spellbook: Smite Rank 2 (591) is treated as known.
+		GetNumTrainerServices = nil
+		BOOK[#BOOK + 1] = 598
+		local pHigher = S.TrainerPlan(10, "PRIEST", 1500)
+		local withHigher = { buy = ids(pHigher.buy), skip = ids(pHigher.skip) }
+		emit({ hiddenUsed = hiddenUsed, shownUsed = shownUsed, noneLeft = noneLeft, withHigher = withHigher })"#,
+	);
+	assert_eq!(out[0]["hiddenUsed"], json!({ "buy": [591], "skip": 0 }), "hiding Already Known never suggests hidden trained spells");
+	assert_eq!(out[0]["shownUsed"], json!({ "buy": [591], "skip": 0 }), "showing Already Known produces the same plan");
+	assert_eq!(out[0]["noneLeft"], json!(0), "zero available services at open trainer suggests nothing");
+	assert_eq!(out[0]["withHigher"], json!({ "buy": [139, 594], "skip": [586] }), "higher rank in spellbook suppresses lower rank");
+}
