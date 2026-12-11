@@ -75,9 +75,7 @@ fn scaring_shaky_loops_reach_the_northern_mistvale_spawns_5890() {
 	let all = document("data/guide-fixes.json");
 	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 5890).collect::<Vec<_>>() });
 	let mut tree = BTreeMap::from([(file.to_string(), before.clone())]);
-	let write = |tree: &mut BTreeMap<String, String>| {
-		apply(tree, &[file.into()], &HashSet::from([571, 606]), Some("Horde"), Records { places: None, guide_fixes: Some(&records) }, None)
-	};
+	let write = |tree: &mut BTreeMap<String, String>| apply(tree, &[file.into()], &HashSet::from([571, 606]), Some("Horde"), Records { places: None, guide_fixes: Some(&records) }, None);
 	let fixes = write(&mut tree);
 	assert!(fixes.iter().any(|r| r.state == "applied"), "{fixes:?}");
 	let after = tree[file].clone();
