@@ -15,7 +15,7 @@ next forever/horde/30-40/03-stranglethorn-vale
 # Added here: The Swarm Grows (1147), Parts of the Swarm (1148), Hardened Shells (1105), Load
 # Lightening (1176), A Bump in the Road (1175), Family Tree (5361), Alliance Relations (1436),
 # Martek the Exiled (1106), Rocket Car Parts (1110), Salt Flat Venom (1104), Hemet Nesingwary
-# (5762).
+# (5762), Highway Robbery (79229) and On the Lam (79235, carried to Tokal in Booty Bay next guide).
 # Left out: Bodyguard for Hire (5821), Gelkis Alliance (1368). Bone Collector (5501), Book of the
 # Ancients (6027), Hate the Hatefury (97265, #2785), Khan Dez'hepah (1365), Centaur Bounty (1366)
 # and Carved Centaur Totems (93225) are worked on the second Desolace visit (30-40/04) at about 37
@@ -355,6 +355,11 @@ step Takata and Maurin
   turnin 1433                         -- Maurin Bonesplitter
   accept 1435
 
+step Extinguished Campfire
+  zone Desolace
+  tip Just west of Ghost Walker Post at the edge of the Kodo Graveyard, click the Extinguished Campfire: Bibbly takes it on your walk back south-west from Sargeron.
+  accept 79229 object 417353 @47.46,54.55 map 1443 -- Highway Robbery: the Extinguished Campfire
+
 # ---------------------------------------------------------------- The north and the north-east
 
 step Ethel Rethor
@@ -379,6 +384,13 @@ step Sargeron
   kill 4672 quest 1434.2 @74.7,19.9 map 1443
   kill 4673 quest 1434.3 @75.2,25.9 map 1443
   kill 4675 quest 1434.4 @76.8,25.6 map 1443
+
+step Kormek's Hut
+  when onquest 79229
+  zone Desolace
+  tip South-west from Sargeron towards Ghost Walker Post: Bibbly F'utzbuckle waits beside Kormek's Hut right on the way.
+  turnin 79229                        -- Bibbly F'utzbuckle
+  accept 79235                        -- Bibbly F'utzbuckle: for Tokal in Booty Bay, next guide
 
 step Ghost Walker Post
   zone Desolace

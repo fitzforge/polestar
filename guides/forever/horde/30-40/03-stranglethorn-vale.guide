@@ -9,7 +9,8 @@ next forever/horde/30-40/04-dustwallow-marsh
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Weed Whacked (97453, Gemmil -> Nerrist in Grom'gol, 6 Carnivorous Weeds just south of camp).
+# Added here: Weed Whacked (97453, Gemmil -> Nerrist in Grom'gol, 6 Carnivorous Weeds just south of camp),
+# On the Lam (79235, from Bibbly in Desolace) and Cherry for Your Thoughts? (79236, Tokal at the Salty Sailor Tavern).
 
 step Fly to Orgrimmar
   only !Druid
@@ -62,6 +63,16 @@ step Boat to Booty Bay
   goto 63.4,38.5 "Boat to Booty Bay"
 
 # ---------------------------------------------------------------- Booty Bay
+
+step Tokal
+  when turnedin 79229
+  when !turnedin 79236
+  zone Stranglethorn Vale
+  tip Tokal, whom Bibbly sent you to find, waits by the Salty Sailor Tavern. He asks for a Cherry Grog: Nixxrax Fillamug sells it inside the tavern, a few steps away.
+  turnin 79235                        -- Tokal
+  accept 79236
+  buy 4600 x1 npc 2832                -- Cherry Grog, from Nixxrax Fillamug
+  turnin 79236                        -- Tokal
 
 step Booty Bay
   zone Stranglethorn Vale
