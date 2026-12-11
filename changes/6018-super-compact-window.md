@@ -18,7 +18,7 @@ section: players
   goal into its tooltip. Its menu
   starts with Open tabs:
   rest the pointer on it to list your guides, switch, or close the one you
-  are on.
+  are on (thanks Lele and Nikuya, #6018).
 - Super compact has an Order list under Pill bar: drag a line, or use its
   arrows, to set what stands over and under the goal (another tab's step
   close by, the notices, While you're here, the journey); the goal's line
