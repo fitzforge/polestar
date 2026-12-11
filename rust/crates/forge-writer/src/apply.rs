@@ -20,7 +20,7 @@
 //!   - A changed guide gets a comment block after its header naming the route, the quests added
 //!     and dropped there and how many goals moved in.
 
-use crate::guide::{is_goal, next_of, parse_guide, races_of, Key, Kind, Line, Step};
+use crate::guide::{is_goal, next_of, parse_guide, races_of, Key, Kind, Line, Step, GOAL_WORDS};
 use crate::input::{Data, Entity, Item, ItemT, Order, OrderT, Pt, Route, World};
 use crate::jsre::{head, head_ws, is_step, num, split_comment, split_sentences, starts_nonspace, starts_num, trim, trim_end};
 use crate::post;
@@ -1606,8 +1606,45 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		Some((*file_idx.get(&f)?, n))
 	};
 	let mut guides = Vec::new();
+	let mut background_guides = Vec::new();
+	let mut parsed_work = FxHashMap::default();
 	for (i, f) in chain.iter().enumerate() {
-		guides.push(parse_guide(i, read(f)?));
+		let source = read(f)?;
+		let mut g = parse_guide(i, source);
+		if g.steps.iter().any(|s| s.lines.iter().any(|l| head(&l.text).is_some_and(|h| h.eq_ignore_ascii_case("background")))) {
+			let parsed = forge_guide::parse::parse_guide(source, f, &mut forge_guide::diag::Diagnostics::new());
+			let mut kinds = FxHashMap::default();
+			for step in parsed.get("steps").items() {
+				for goal in step.get("goals").items() {
+					let line = goal.get("line").num() as u32;
+					let verb = goal.get("verb");
+					if verb.as_str().is_some_and(|v| GOAL_WORDS.contains(&v)) {
+						kinds.insert(line, Kind::Goal);
+					}
+					if matches!(verb.as_str(), Some("kill" | "collect" | "interact" | "use" | "talk" | "complete")) {
+						if let Some(q) = goal.get("quest").as_num() {
+							parsed_work.insert((i, line), q as u32);
+						}
+					}
+				}
+				for when in step.get("when").items() {
+					kinds.insert(when.get("line").num() as u32, Kind::Every);
+				}
+			}
+			for l in g.steps.iter_mut().flat_map(|s| &mut s.lines) {
+				if let Some(&kind) = kinds.get(&l.n) {
+					l.kind = kind;
+					// The writer's text passes read the canonical spellings.
+					let start = l.text.len() - l.text.trim_start_matches(forge_guide::lexer::is_js_space).len();
+					if let Some(word) = head(&l.text) {
+						let end = start + word.len();
+						l.text[start..end].make_ascii_lowercase();
+					}
+				}
+			}
+			background_guides.push((i, parsed));
+		}
+		guides.push(g);
 	}
 	// Who plays a guide: its `race` header (none: every race of the faction).
 	let guide_races: Vec<Vec<String>> = guides.iter().map(|g| races_of(&g.header)).collect();
@@ -1965,6 +2002,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			let line = r.and_then(|k| step_line(&steps, &step_of, k)).map_or(String::new(), |l| l.text);
 			let q = opt_num(o.q);
 			let work = crate::jsre::compile(&format!(r"^\s+(kill|collect|interact|use|talk|complete)\b.*\bquest\s+{q}(\.\d+)?\b|^\s+complete\s+{q}\b"));
+			let is_work = work.is_match(&line) || r.and_then(|k| parsed_work.get(&k).copied()).zip(o.q).is_some_and(|(a, b)| a == b);
 			let rq = o.q.and_then(quest);
 			let item_start = rq.is_some_and(|r| !r.start_items().is_empty());
 			let event = !wobjs.is_empty() && wobjs.iter().all(|x| x.kind.as_deref() == Some("event"));
@@ -1987,14 +2025,14 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			// A task the route names by v1's optional turn-in (a hand-in from the bags, "if you carry
 			// them": the 60 Wool Cloth in Stormwind) is that hand-in, not a farm of its own.
 			let bag_turnin = cx_route_travel && o.q.is_some_and(|q| crate::jsre::compile(&format!(r"^\s+turnin\s+{q}\b.*\boptional\b")).is_match(split_comment(&line).0));
-			if r.is_some() && (sourceless || wide_task || bag_turnin) && !work.is_match(&line) {
+			if r.is_some() && (sourceless || wide_task || bag_turnin) && !is_work {
 				carry.extend(o.items().iter().cloned());
 				if bag_turnin {
 					bag_worked.extend(o.q);
 				}
 				continue;
 			}
-			if let (Some(r), true) = (r, bought && !work.is_match(&line)) {
+			if let (Some(r), true) = (r, bought && !is_work) {
 				// An item that lasts a while (an Arcane Quickener, 30 minutes): v1's buy line goes where
 				// the route buys it, after the work before the turn-in that spends it (lint_timed).
 				let timed = rq
@@ -2083,7 +2121,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 				carry.extend(o.items().iter().filter(|x| !matches!(x.t, ItemT::Bind | ItemT::Getfp)).cloned());
 				continue;
 			}
-			if r.is_some() && !item_start && !event && !(wide && rq.is_some_and(|r| r.repeatable())) && !work.is_match(&line) {
+			if r.is_some() && !item_start && !event && !(wide && rq.is_some_and(|r| r.repeatable())) && !is_work {
 				let mut x = o.clone();
 				x.v1from = x.from.take();
 				x.from = Some("inserted".into());
@@ -2331,9 +2369,9 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		}
 		_ => true,
 	};
-	// A background goal and the plain finishes its audience needs stay in their own steps.
+	// Keep background goals and candidate finishes in their steps until their order is known.
 	let mut background_pair = FxHashSet::default();
-	let mut background_finishes = BTreeMap::new();
+	let mut background_finishes = Vec::new();
 	let signature = |goal: &forge_guide::js::V| {
 		let verb = goal.get("verb").to_js_string();
 		let target = match verb.as_str() {
@@ -2345,11 +2383,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		let (q, oi) = (goal.get("quest"), goal.get("oi"));
 		(!target.is_undef() && !q.is_undef() && !oi.is_undef()).then(|| (verb, target.num() as u32, q.num() as u32, oi.num() as u32))
 	};
-	for (file, path) in chain.iter().enumerate() {
-		if !cx.steps[guide_steps[file].clone()].iter().any(|s| s.lines.iter().any(|l| head(&l.text).is_some_and(|h| h.eq_ignore_ascii_case("background")))) {
-			continue;
-		}
-		let parsed = forge_guide::parse::parse_guide(read(path)?, path, &mut forge_guide::diag::Diagnostics::new());
+	for (file, parsed) in background_guides {
 		let steps = parsed.get("steps").items();
 		let header = parsed.get("header");
 		let guide_audience = Audience::of_compiled(&header);
@@ -2370,12 +2404,32 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 				}
 				let turn_at = key_at.get(&turn);
 				let who = audience(step, &goal);
-				let mut uncovered = Vec::new();
-				for race in forge_guide::races::RACE_FILES {
-					for side in forge_guide::conditions::race_sides(race).into_iter().filter(|side| faction.as_str().is_none_or(|f| f == side)) {
-						for class in CLASSES {
-							if guide_audience.admits(race, class, &side) && who.admits(race, class, &side) {
-								uncovered.push((race, class, side.clone()));
+				let mut characters = Vec::new();
+				let applicable = forge_guide::conditions::applicable(&[header.clone(), step.get("only"), goal.get("only")]);
+				let quest = quest(sig.2);
+				for race in applicable.get("races").items() {
+					let race = race.to_js_string();
+					for side in forge_guide::conditions::race_sides(&race).into_iter().filter(|side| faction.as_str().is_none_or(|f| f == side)) {
+						let race_bit = forge_guide::races::race_by_file_ref(&race).and_then(|r| r.sides.iter().find(|(f, _)| f == &side)).map(|(_, bit)| *bit);
+						let race_excluded = quest.and_then(|q| q.races).filter(|m| *m > 0.0).is_some_and(|m| {
+							race_bit.is_some_and(|bit| {
+								!forge_guide::races::has_bit(m, bit)
+									&& (bit < 4294967296.0
+										|| quest.is_some_and(|q| q.source.as_array().is_some_and(|sources| sources.iter().any(|s| s.as_str().is_some_and(|s| s.starts_with("questie"))))))
+							})
+						});
+						if race_excluded {
+							continue;
+						}
+						let available = data.races[&race][&side]["classes"].as_array().filter(|cs| !cs.is_empty());
+						for class in &forge_guide::races::CLASSES {
+							let class_excluded = quest.and_then(|q| q.classes).filter(|m| *m > 0.0).is_some_and(|m| !forge_guide::races::has_bit(m, class.bit));
+							if !class_excluded
+								&& available.is_none_or(|cs| cs.iter().any(|c| c.as_str() == Some(class.file)))
+								&& guide_audience.admits(&race, class.file, &side)
+								&& who.admits(&race, class.file, &side)
+							{
+								characters.push((race.clone(), class.file, side.clone()));
 							}
 						}
 					}
@@ -2392,22 +2446,14 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 						if j == end || (j > end && !in_route) {
 							continue;
 						}
-						let who = audience(st, g);
-						let full = uncovered.iter().all(|(r, c, f)| who.admits(r, c, f));
-						finishes.push(((at.is_some() && !in_route, !full, at.is_none()), finish, who));
+						let required = st.get("when").items().is_empty() && !g.get("optional").truthy() && !g.get("either").truthy();
+						finishes.push((finish, required, audience(st, g)));
 					}
 				}
-				finishes.sort_by_key(|(rank, _, _)| *rank);
-				for (_, finish, who) in finishes {
-					let remaining = uncovered.len();
-					uncovered.retain(|(r, c, f)| !who.admits(r, c, f));
-					if uncovered.len() < remaining {
-						background_pair.extend([start, finish]);
-						background_finishes.insert(finish, (start, turn));
-					}
-					if uncovered.is_empty() {
-						break;
-					}
+				if !finishes.is_empty() {
+					background_pair.insert(start);
+					background_pair.extend(finishes.iter().map(|(key, _, _)| *key));
+					background_finishes.push((start, turn, sig, characters, finishes));
 				}
 			}
 		}
@@ -4527,7 +4573,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 	// as much as this many pieces left out of their own guide.
 	const VISIT_CUT_COST: i64 = 4;
 	const VISIT_YD: f64 = 300.0;
-	let piece_pt = |p: &Piece| -> Option<Pt> {
+	let piece_pt = |cx: &Ctx, p: &Piece| -> Option<Pt> {
 		match &p.kind {
 			PieceKind::Step { keys, .. } => cx.w(keys.iter().find_map(|k| cx.key_pt.get(k).copied())),
 			PieceKind::Ins { pt, .. } => cx.w(*pt),
@@ -4590,8 +4636,8 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			let lead_travel = i0 > i;
 			i = i0;
 			let PieceKind::Orphan(os) = pieces[i].kind else { unreachable!() };
-			let here = if lead_travel { pieces[..i].iter().rev().find(|p| !matches!(p.kind, PieceKind::Orphan(_))).and_then(piece_pt) } else { piece_pt(&pieces[i - 1]) };
-			let place = piece_pt(&pieces[i]);
+			let here = if lead_travel { pieces[..i].iter().rev().find(|p| !matches!(p.kind, PieceKind::Orphan(_))).and_then(|p| piece_pt(&cx, p)) } else { piece_pt(&cx, &pieces[i - 1]) };
+			let place = piece_pt(&cx, &pieces[i]);
 			let own: FxHashSet<u32> = pieces[i..e].iter().flat_map(&quests_of).collect();
 
 			// (A recent piece at the step's own place, with no travel and none of its quests' lines
@@ -4618,7 +4664,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 					if !matches!(p.kind, PieceKind::Orphan(_)) {
 						routes_seen += 1;
 					}
-					if (!matches!(p.kind, PieceKind::Orphan(_)) && near(piece_pt(p), place)) || accepts_own(p) {
+					if (!matches!(p.kind, PieceKind::Orphan(_)) && near(piece_pt(&cx, p), place)) || accepts_own(p) {
 						found = Some(b);
 						break;
 					}
@@ -4640,11 +4686,11 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			// the Undead Priests' Aelthalyste between Faranell's hand-in and his next quest.)
 			let at = |a: Option<Pt>, b: Option<Pt>, yd: f64| matches!((a, b), (Some(a), Some(b)) if a.c == b.c && a.map == b.map && js_hypot(a.wx - b.wx, a.wy - b.wy) <= yd);
 			const SAME_NPC_YD: f64 = 30.0;
-			let splits_npc = k < pieces.len() && at(here, piece_pt(&pieces[k]), SAME_NPC_YD) && !at(here, place, SAME_NPC_YD);
+			let splits_npc = k < pieces.len() && at(here, piece_pt(&cx, &pieces[k]), SAME_NPC_YD) && !at(here, place, SAME_NPC_YD);
 			// (A leg that ends where the visit is, a few steps within the town, is no trip away: Shady
 			// Rest's 1251 after 1269 and 1268, the Warriors' Affray between them, c15 FlowWriter.)
-			let leaves = |p: &Piece| travels(p) && !near(here, piece_pt(p));
-			if k >= pieces.len() || all_way || leaves(&pieces[k]) || !near(here, piece_pt(&pieces[k])) || (near(here, place) && !splits_npc) || place.is_none() {
+			let leaves = |p: &Piece| travels(p) && !near(here, piece_pt(&cx, p));
+			if k >= pieces.len() || all_way || leaves(&pieces[k]) || !near(here, piece_pt(&cx, &pieces[k])) || (near(here, place) && !splits_npc) || place.is_none() {
 				i = k;
 				continue;
 			}
@@ -4665,7 +4711,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 				_ => false,
 			};
 			let mut j = k;
-			while j < pieces.len() && !leaves(&pieces[j]) && !way_out(&pieces[j]) && same_players(&pieces[j]) && near(here, piece_pt(&pieces[j])) && quests_of(&pieces[j]).is_disjoint(&own) {
+			while j < pieces.len() && !leaves(&pieces[j]) && !way_out(&pieces[j]) && same_players(&pieces[j]) && near(here, piece_pt(&cx, &pieces[j])) && quests_of(&pieces[j]).is_disjoint(&own) {
 				j += 1;
 			}
 			let run: Vec<Piece> = pieces.drain(i..e).collect();
@@ -4675,44 +4721,64 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			i = at + n_run;
 		}
 	}
-	// A finish can have waited for a route visit after its hand-in. Write the finish before it.
-	for (finish, (start, turn)) in background_finishes {
-		let holds = |p: &Piece, key: Key| match &p.kind {
-			PieceKind::Orphan(s) => cx.step_of.get(&key) == Some(s) && !cx.carried.contains(&key),
-			PieceKind::Step { step, keys } => keys.contains(&key) || (cx.step_of.get(&key) == Some(step) && anchor_of.get(&key).is_some_and(|k| keys.contains(k))),
-			PieceKind::Ins { .. } => false,
-		};
-		let Some(t) = pieces.iter().position(|p| holds(p, turn)) else { continue };
-		let Some(f) = pieces.iter().position(|p| holds(p, finish)) else { continue };
-		let dst = if f > t {
-			t
-		} else if let Some(b) = pieces[..t].iter().position(|p| holds(p, start)).filter(|&b| f < b) {
-			b + 1
-		} else {
-			continue;
-		};
-		// Leave other route goals and the incoming leg at the original visit.
-		let mut moved = pieces[f].clone();
-		moved.items = None;
-		if let PieceKind::Step { keys, .. } = &mut moved.kind {
-			let anchor = if keys.contains(&finish) { finish } else { anchor_of[&finish] };
-			keys.retain(|k| *k == anchor);
-			if let PieceKind::Step { keys, .. } = &mut pieces[f].kind {
-				keys.retain(|k| *k != anchor);
-				if keys.is_empty() && pieces[f].items.is_some() {
-					pieces[f].kind = PieceKind::Ins { pt: cx.key_pt.get(&anchor).copied(), map: None, title: None, lines: Vec::new(), q: None, t: None, to_way: false };
+	// Only required, unconditional finishes between the background goal and hand-in cover its audience.
+	let mut kept_finishes = FxHashSet::default();
+	let mut redundant_finishes = FxHashSet::default();
+	let mut keep_after_turnin = FxHashSet::default();
+	for (start, turn, sig, mut uncovered, finishes) in background_finishes {
+		let position = |key: Key| {
+			pieces.iter().position(|p| match &p.kind {
+				PieceKind::Orphan(s) => cx.step_of.get(&key) == Some(s) && !cx.carried.contains(&key),
+				PieceKind::Step { step, keys } => {
+					keys.contains(&key)
+						|| (cx.step_of.get(&key) == Some(step)
+							&& keys.iter().any(|k| cx.before.get(k).into_iter().flatten().chain(cx.after.get(k).into_iter().flatten()).any(|line| line.key() == key)))
 				}
+				PieceKind::Ins { .. } => false,
+			})
+		};
+		let bounds = position(start).zip(position(turn)).filter(|_| !uncovered.is_empty());
+		let mut coverage: Vec<_> = finishes
+			.iter()
+			.filter_map(|(key, required, who)| {
+				let (start, turn) = bounds?;
+				let at = position(*key)?;
+				(*required && start < at && at < turn).then_some((*key, who, at))
+			})
+			.collect();
+		coverage.sort_by_key(|(key, who, at)| (!cx.named.contains(key), !uncovered.iter().all(|(r, c, f)| who.admits(r, c, f)), *at));
+		for (key, who, _) in coverage {
+			let remaining = uncovered.len();
+			uncovered.retain(|(r, c, f)| !who.admits(r, c, f));
+			if uncovered.len() < remaining {
+				kept_finishes.insert(key);
 			}
 		}
-		let remove = match &pieces[f].kind {
-			PieceKind::Orphan(_) => true,
-			PieceKind::Step { keys, .. } => keys.is_empty(),
-			PieceKind::Ins { .. } => false,
-		};
-		if remove {
-			pieces.remove(f);
+		if !uncovered.is_empty() || bounds.is_none() || finishes.iter().any(|(_, required, _)| !required) {
+			keep_after_turnin.insert((start.0, sig));
 		}
-		pieces.insert(dst - usize::from(remove && f < dst), moved);
+		for (key, required, _) in finishes {
+			if !required || !uncovered.is_empty() || cx.named.contains(&key) || bounds.is_none() {
+				kept_finishes.insert(key);
+			} else {
+				redundant_finishes.insert(key);
+			}
+		}
+	}
+	redundant_finishes.retain(|key| !kept_finishes.contains(key));
+	if !redundant_finishes.is_empty() {
+		cx.carried.extend(&redundant_finishes);
+		for lines in cx.before.values_mut().chain(cx.after.values_mut()) {
+			lines.retain(|l| !redundant_finishes.contains(&l.key()));
+		}
+		pieces.retain(|p| {
+			let PieceKind::Orphan(si) = p.kind else { return true };
+			let step = &cx.steps[si];
+			let goals = || step.lines.iter().filter(|l| l.kind == Kind::Goal);
+			!goals().any(|l| redundant_finishes.contains(&l.key()))
+				|| !goals().all(|l| cx.carried.contains(&l.key()) || cx.dropped_line(&l.text, Some(l.key())))
+				|| step.lines.iter().any(|l| is_head_ws(&l.text, "label"))
+		});
 	}
 	let n = pieces.len();
 	let mid_visit: Vec<bool> = (0..=n)
@@ -4728,7 +4794,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 			if (a + 1..=b).any(|q| travels(&pieces[q])) {
 				return false;
 			}
-			matches!((piece_pt(&pieces[a]), piece_pt(&pieces[b])), (Some(a), Some(b)) if a.c == b.c && a.map == b.map && js_hypot(a.wx - b.wx, a.wy - b.wy) <= VISIT_YD)
+			matches!((piece_pt(&cx, &pieces[a]), piece_pt(&cx, &pieces[b])), (Some(a), Some(b)) if a.c == b.c && a.map == b.map && js_hypot(a.wx - b.wx, a.wy - b.wy) <= VISIT_YD)
 		})
 		.collect();
 	let mut cut: Vec<usize> = vec![0];
@@ -5680,7 +5746,19 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 	}
 	// Last: nothing ahead of the hand-in of a quest it depends on.
 	let route_q: FxHashSet<u32> = order.iter().filter(|o| o.t == OrderT::Accept).filter_map(|o| o.q).collect();
-	post::work_after_turnin(&mut texts);
+	let mut keep_work = FxHashSet::default();
+	for (fi, text) in texts.iter().enumerate() {
+		if !keep_after_turnin.iter().any(|(file, _)| *file == fi) {
+			continue;
+		}
+		let parsed = forge_guide::parse::parse_guide(text, &chain[fi], &mut forge_guide::diag::Diagnostics::new());
+		for goal in parsed.get("steps").items().iter().flat_map(|s| s.get("goals").items()) {
+			if signature(&goal).is_some_and(|sig| keep_after_turnin.contains(&(fi, sig))) {
+				keep_work.insert((fi, goal.get("line").num() as usize));
+			}
+		}
+	}
+	post::work_after_turnin(&mut texts, &keep_work);
 	for (fi, q) in post::prereq_order(&mut texts, data, &route_q, &|dst, src| cx.guide_races[dst] == cx.guide_races[src]) {
 		log.push(format!("after its prerequisite: {} {q}", chain[fi]));
 	}
@@ -10650,17 +10728,22 @@ mod tests {
 		.unwrap();
 		let text = &out.files[0].1;
 		let goals: Vec<_> = text.lines().filter(|l| l.contains("quest 95261.1") || l.trim() == "turnin 95261").collect();
-		assert_eq!(goals, [guide[9].as_str(), &guide[12], &guide[17]], "{text}");
+		assert_eq!(goals, [guide[9].as_str(), &guide[12], &guide[14], &guide[17]], "{text}");
 		assert!(text.contains("step Finish the Beast Entrails\n  when !has 268632 x15\n  collect"), "{text}");
 	}
 
 	fn write_background_route(guides: &[(&str, &str)], events: &[(&str, &str, &str)]) -> BTreeMap<String, String> {
+		write_background_route_with_data(guides, events, &Data::default())
+	}
+
+	fn write_background_route_with_data(guides: &[(&str, &str)], events: &[(&str, &str, &str)], data: &Data) -> BTreeMap<String, String> {
 		let order: Vec<_> = events
 			.iter()
 			.map(|(event, file, line)| {
 				let guide = guides.iter().find(|(name, _)| name == file).unwrap().1;
 				let n = guide.lines().position(|l| l.trim() == *line).unwrap() + 1;
-				serde_json::json!({ "t": event, "q": 95261, "from": format!("guides/{file}:{n}") })
+				let q = if *line == "turnin 95380" { 95380 } else { 95261 };
+				serde_json::json!({ "t": event, "q": q, "from": format!("guides/{file}:{n}") })
 			})
 			.collect();
 		let route = serde_json::from_value(serde_json::json!({ "diff": {}, "order": order })).unwrap();
@@ -10668,7 +10751,7 @@ mod tests {
 			route: &route,
 			guides: &guides.iter().map(|(name, text)| (name.to_string(), text.to_string())).collect(),
 			world: &World::default(),
-			data: &Data::default(),
+			data,
 			frames: &MapFrames::default(),
 			area_at: None,
 			level_fraction: false,
@@ -10700,8 +10783,13 @@ mod tests {
 			let guide = format!("{BACKGROUND_GUIDE}  {BACKGROUND_GOAL}\n{first}step Finish named\n  {late}\nstep Port\n  label argo\n  turnin 95261\n");
 			let out = write_background_route(&[(a, &guide)], &[("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("turnin", a, "turnin 95261"), ("task", a, late)]);
 			let text = &out[a];
-			let finish = if named_only { late } else { early };
-			assert!(matches!((text.find(BACKGROUND_GOAL), text.find(finish), text.find("turnin 95261")), (Some(b), Some(f), Some(t)) if b < f && f < t), "{text}");
+			let (background, turn) = (text.find(BACKGROUND_GOAL).unwrap(), text.find("turnin 95261").unwrap());
+			assert!(background < turn, "{text}");
+			if named_only {
+				assert!(matches!(text.find(late), Some(f) if turn < f), "{text}");
+			} else {
+				assert!(matches!((text.find(early), text.find(late)), (Some(e), Some(f)) if turn < e && e < f), "{text}");
+			}
 		}
 	}
 
@@ -10719,6 +10807,74 @@ mod tests {
 			let text = &out[a];
 			assert_eq!(text.contains(&format!("  {open}")), keep_open, "{text}");
 			assert_eq!(text.contains(&format!("  {restricted}")), keep_restricted, "{text}");
+		}
+	}
+
+	#[test]
+	fn background_finish_keeps_conditional_and_required_goals() {
+		let a = "forever/a.guide";
+		let early = "collect 268632 x15 quest 95261.1 @78.7,49.8";
+		let open = "collect 268632 x15 quest 95261.1 @78.8,49.8";
+		for (guard, modifier) in [("  when onquest 95380\n", ""), ("", " OPTIONAL")] {
+			let guide =
+				format!("{BACKGROUND_GUIDE}  {BACKGROUND_GOAL}\nstep Conditional finish\n{guard}  {early}{modifier}\nstep Required finish\n  {open}\nstep Port\n  label argo\n  turnin 95261\n");
+			let out = write_background_route(&[(a, &guide)], &[("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("turnin", a, "turnin 95261")]);
+			let text = &out[a];
+			assert!(text.contains(early) && text.contains(open), "{text}");
+		}
+	}
+
+	#[test]
+	fn background_finish_keeps_its_dependency_and_all_late_choices() {
+		let a = "forever/a.guide";
+		let guarded = "collect 268632 x15 quest 95261.1 @78.7,49.8";
+		let other = "collect 268632 x15 quest 95261.1 @78.8,49.8";
+		let guide = format!("{BACKGROUND_GUIDE}  {BACKGROUND_GOAL}\nstep Unlock\n  label unlock\n  turnin 95380\nstep Guarded finish\n  when done unlock\n  {guarded}\nstep Other finish\n  when onquest 95380\n  {other}\nstep Port\n  label argo\n  turnin 95261\n");
+		let out =
+			write_background_route(&[(a, &guide)], &[("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("turnin", a, "turnin 95261"), ("turnin", a, "turnin 95380"), ("task", a, guarded)]);
+		let text = &out[a];
+		assert!(matches!((text.find("turnin 95261"), text.find("label unlock"), text.find(guarded)), (Some(t), Some(u), Some(f)) if t < u && u < f), "{text}");
+		assert!(text.contains(other), "{text}");
+	}
+
+	#[test]
+	fn background_finish_accepts_an_unknown_race() {
+		let a = "forever/a.guide";
+		let finish = "collect 268632 x15 quest 95261.1 @78.7,49.8";
+		let header = BACKGROUND_GUIDE.replace("zone Riverglades", "zone Riverglades\nrace FutureRace");
+		let guide = format!("{header}  {BACKGROUND_GOAL}\nstep Finish\n  {finish}\nstep Port\n  label argo\n  turnin 95261\n");
+		let out = write_background_route(&[(a, &guide)], &[("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("turnin", a, "turnin 95261")]);
+		assert!(out[a].contains(finish), "{}", out[a]);
+	}
+
+	#[test]
+	fn background_finish_recognizes_a_named_uppercase_goal() {
+		let a = "forever/a.guide";
+		let finish = "COLLECT 268632 x15 quest 95261.1 @78.7,49.8";
+		let repeat = "collect 268632 x15 quest 95261.1 @78.8,49.8";
+		let guide = format!("{BACKGROUND_GUIDE}  {BACKGROUND_GOAL}\nstep Finish\n  {finish}\nstep Repeat\n  {repeat}\nstep Port\n  label argo\n  turnin 95261\n");
+		let out = write_background_route(&[(a, &guide)], &[("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("task", a, finish), ("turnin", a, "turnin 95261")]);
+		assert!(out[a].contains(&finish.replacen("COLLECT", "collect", 1)) && !out[a].contains(repeat), "{}", out[a]);
+	}
+
+	#[test]
+	fn background_finish_covers_only_available_characters() {
+		let a = "forever/a.guide";
+		let first = "collect 268632 x15 quest 95261.1 @78.7,49.8";
+		let second = "collect 268632 x15 quest 95261.1 @78.8,49.8";
+		let header = BACKGROUND_GUIDE.replace("zone Riverglades", "zone Riverglades\nrace Human,Dwarf");
+		let guide = format!("{header}  {BACKGROUND_GOAL}\nstep Human Paladin finish\n  only Human,Paladin\n  {first}\nstep Dwarf or Mage finish\n  only !Paladin\n  {second}\nstep Port\n  label argo\n  turnin 95261\n");
+		let events = [("accept", a, "accept 95261"), ("task", a, BACKGROUND_GOAL), ("turnin", a, "turnin 95261")];
+		for data in [
+			Data {
+				races: serde_json::json!({"Human": {"Alliance": {"classes": ["PALADIN"]}}, "Dwarf": {"Alliance": {"classes": ["MAGE"]}}}),
+				quests: BTreeMap::from([(95261, crate::input::Quest { races: Some(1.0), ..Default::default() })]),
+				..Default::default()
+			},
+			Data { quests: BTreeMap::from([(95261, crate::input::Quest { races: Some(1.0), classes: Some(2.0), ..Default::default() })]), ..Default::default() },
+		] {
+			let out = write_background_route_with_data(&[(a, &guide)], &events, &data);
+			assert!(out[a].contains(first) && !out[a].contains(second), "{}", out[a]);
 		}
 	}
 
