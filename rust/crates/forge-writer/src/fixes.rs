@@ -396,6 +396,26 @@ fn same_loop(lines: &[String], step: (usize, usize), pts: &[(f64, f64)], map: u6
 	Some(same && points.next().is_none())
 }
 
+/// A roaming giver followed immediately by its own search work needs two steps:
+/// search goals take the loop ahead of NPC goals. Keep the first step's tip and
+/// copy the circuit verbatim, including its radii, for the following work.
+fn split_giver_road(lines: &mut Vec<String>, step: (usize, usize), giver: usize, quest: u32) -> bool {
+	let bare = |line: &str| line.trim().is_empty() || line.trim_start().starts_with('#');
+	let circuit = |line: &str| has_keyword(line, "loop") || has_keyword(line, "goto");
+	let before = &lines[step.0 + 1..giver];
+	let after = &lines[giver + 1..step.1];
+	if split_comment(&lines[giver]).0.trim() != format!("accept {quest}")
+		|| !before.iter().all(|l| bare(l) || circuit(l) || has_keyword(l, "zone") || has_keyword(l, "tip"))
+		|| !after.iter().filter(|l| !bare(l)).all(|l| loop_goal(l) == Some((crate::guide::LoopGoal::Search, true)) && crate::apply::quest_of(l) == Some(quest))
+	{
+		return false;
+	}
+	let mut next = vec![String::new(), lines[step.0].clone()];
+	next.extend(before.iter().filter(|l| circuit(l) || has_keyword(l, "zone")).cloned());
+	lines.splice(giver + 1..giver + 1, next);
+	true
+}
+
 fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option<&Data>, conflicts: &mut Vec<String>) -> Vec<usize> {
 	let mut changed = Vec::new();
 	let mut found = found.to_vec();
@@ -462,13 +482,28 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 				let old = lines[from..i].iter().filter_map(|l| typed_point(l)).collect::<Vec<_>>();
 				old.len() == pts.len() && old.iter().zip(&pts).all(|(a, b)| close(*a, *b)) && typed_point(&lines[i]).is_none()
 			};
-			if let Some(circuit) = body.clone().find(|&k| has_keyword(&lines[k], "loop")) {
-				let same = same_loop(lines, step, &pts, map, frame, data);
+			let circuit = body.clone().find(|&k| has_keyword(&lines[k], "loop"));
+			let restricted = |line: &str| forge_guide::lexer::lex_line(line).tokens.iter().any(|t| !t.quoted && (t.text.eq_ignore_ascii_case("only") || t.text.eq_ignore_ascii_case("optional")));
+			if circuit.is_none() && adjacent_matches() && !lines[from..i].iter().any(|l| restricted(l)) && same_loop(lines, (from - 1, i), &pts, map, frame, data) == Some(true) {
+				// Plain waypoints can already lead to the objective, including a non-search goal.
+				continue;
+			}
+			let same = circuit.and_then(|_| same_loop(lines, step, &pts, map, frame, data));
+			let targets = body.clone().filter_map(|k| loop_goal(&lines[k]).map(|(kind, uses)| (k, kind, uses))).collect::<Vec<_>>();
+			let top = targets.iter().map(|&(_, kind, _)| kind).max();
+			let takes_path = |line: &str| loop_goal(&unplace(line)).is_some_and(|(kind, uses)| Some(kind) == top && uses);
+			if !takes_path(&lines[i]) {
+				if same == Some(true) && circuit.is_some() && r["objective"] == "giver" && r["quest"].as_u64().is_some_and(|q| split_giver_road(lines, step, i, q as u32)) {
+					changed.push(i);
+				} else {
+					conflicts.push(format!("the target cannot use the search path in {}", lines[step.0]));
+				}
+				continue;
+			}
+			if let Some(circuit) = circuit {
 				if same.is_none() && adjacent_matches() {
 					continue;
 				}
-				let targets = body.clone().filter_map(|k| loop_goal(&lines[k]).map(|(kind, uses)| (k, kind, uses))).collect::<Vec<_>>();
-				let top = targets.iter().map(|&(_, kind, _)| kind).max();
 				let unpin = |lines: &mut [String], k: usize| {
 					let goal = unplace(&lines[k]);
 					if loop_goal(&goal).is_some_and(|(kind, uses)| Some(kind) == top && uses) && goal != lines[k] {
@@ -503,7 +538,10 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 				changed.push(first);
 				continue;
 			}
-			if adjacent_matches() {
+			// A new loop consumes every goto in the step. Only replace an adjacent
+			// unrestricted run; other waypoints must keep their travel semantics.
+			if body.filter(|&k| has_keyword(&lines[k], "goto")).any(|k| !(from..i).contains(&k) || restricted(&lines[k])) {
+				conflicts.push(format!("the path would take a travel waypoint in {}", lines[step.0]));
 				continue;
 			}
 			let ind = indent(&lines[i]);
@@ -1750,7 +1788,7 @@ mod tests {
 		let places = json!({"places":[{"id":"camp", "quest":1, "objective":"giver", "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
 		let (out, rows) = run(seed, places, json!({}), &[1]);
 		assert_eq!(out, seed);
-		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+		assert_eq!(rows[0].state, "conflicting", "{rows:?}");
 	}
 
 	#[test]
@@ -1760,6 +1798,46 @@ mod tests {
 		let (out, rows) = run(seed, places, json!({}), &[1]);
 		assert_eq!(out, seed);
 		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_leave_unrelated_or_restricted_travel_alone() {
+		let record = json!({"places":[{"id":"camp","quest":33,"objective":1,"path":{"map":1429,"points":[[50,60],[70,80]]}}]});
+		for travel in ["  goto 45,45 map 1426\n  accept 33", "  goto 45,45 optional", "  goto 45,45 only Human"] {
+			let seed = format!("guide t/a\nzone map 1429\nstep Camp\n{travel}\n  collect 750 quest 33.1\n");
+			let (out, rows) = run(&seed, record.clone(), json!({}), &[33]);
+			assert_eq!(rows[0].state, "conflicting");
+			assert_eq!(out, seed);
+		}
+	}
+
+	#[test]
+	fn path_records_compare_the_map_and_frame_of_plain_waypoints() {
+		let record = json!({"places":[{"id":"camp","quest":33,"objective":1,"path":{"map":1429,"points":[[50,60],[70,80]]}}]});
+		for place in ["map 1426 era", "map 1429 live"] {
+			let seed = format!("guide t/a\nzone map 1429\nstep Camp\n  goto 50,60 {place}\n  goto 70,80 {place}\n  collect 750 quest 33.1\n");
+			let (out, rows) = run(&seed, record.clone(), json!({}), &[33]);
+			assert_eq!(rows[0].state, "applied");
+			assert!(out.contains("  loop\n  goto 50,60 map 1429 era\n  goto 70,80 map 1429 era\n"));
+			assert_eq!(run(&out, record.clone(), json!({}), &[33]).1[0].state, "redundant");
+		}
+	}
+
+	#[test]
+	fn path_records_give_a_roaming_giver_and_its_collect_the_same_road() {
+		let road = "  loop\n  goto 10,20 r 45\n  goto 30,40 r 60\n";
+		let seed = format!("guide t/a\nzone map 1420\nstep Gordo\n{road}  accept 5481\n  collect 12737 quest 5481.1\n");
+		let record = json!({"places":[{"id":"gordo","quest":5481,"objective":"giver","path":{"map":1420,"points":[[10,20],[30,40]]}}]});
+		let (out, rows) = run(&seed, record.clone(), json!({}), &[5481]);
+		assert_eq!(rows[0].state, "applied");
+		assert_eq!(out, seed.replace("  collect", &format!("\nstep Gordo\n{road}  collect")));
+		let (again, rows) = run(&out, record.clone(), json!({}), &[5481]);
+		assert_eq!(again, out);
+		assert_eq!(rows[0].state, "redundant");
+		let guarded = seed.replace("step Gordo\n", "step Gordo\n  when onquest 33\n");
+		let (out, rows) = run(&guarded, record, json!({}), &[5481]);
+		assert_eq!(out, guarded);
+		assert_eq!(rows[0].state, "conflicting");
 	}
 
 	#[test]
