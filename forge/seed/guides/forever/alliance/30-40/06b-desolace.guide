@@ -142,7 +142,7 @@ step Mannoroc Coven
 step Level 38.60
   when level<38.60
   zone Desolace
-  tip Short of 38.60 before the Valley of Bones? Top up on the Mana Eaters (37-38) along the Coven's north edge.
+  tip Short of 38.60 before the Valley of Bones? Top up on the Mana Eaters (37-38) along the Coven's north edge until level 38.60. Or, with a group, run the Razorfen Downs dungeon instead.
   goto 52.2,68.1 map 1443 "Mana Eater"
   level 38.60 grind 4678              -- grind on Mana Eater
 
