@@ -6899,7 +6899,6 @@ L["Yell"] = "Gritar"
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "Rango inferior mantenido en tus barras"
-L["Not on your action bars"] = "No está en tus barras de acción"
 L["Skipped by you"] = "Saltado por ti"
 L["%s (Rank %d)"] = "%s (Rango %d)"
 L["%s · Lv %d"] = "%s · Nv %d"
@@ -6920,6 +6919,11 @@ L["Level %d (%d spells): %s"] = "Nivel %d (%d hechizos): %s"
 L["Riding at %d (%s): covered (%s to spare)."] = "Equitación a nivel %d (%s): cubierta (sobran %s)."
 L["Riding at %d (%s): %s left after visit, %s to go."] = "Equitación a nivel %d (%s): quedan %s tras la visita, faltan %s."
 L["Show the class trainer plan"] = "Mostrar el plan del instructor de clase"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex no está instalado: solo se muestran ciudades y núcleos de viaje."
@@ -7600,6 +7604,7 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "Responde con un susurro oculto a las búsquedas de otros jugadores sobre tus misiones."
 -- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Tras tu búsqueda, con un jugador que comparte una misión contigo. Ambos jugadores deben tenerlo activado.\n\nActivado: el buscador lo invita, o acepta su invitación, sin clic.\nDesactivado: eliges en la lista (Susurrar, Invitar).\n\nPredeterminado: desactivado."
 -- L["After your search, with a player who shares a quest with you; both need it on."] = "Tras tu búsqueda, con un jugador que comparte una misión contigo; ambos deben tenerlo activado."
+-- L["Not on your action bars"] = "No está en tus barras de acción"
 -- L["The group finder opens after combat."] = "El buscador de grupos se abrirá tras el combate."
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "No se puede cargar el buscador de grupos: su carpeta Polestar_GroupFinder falta o está desactivada."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar ya no usa estas carpetas (%s): desde la 0.4.3 están dentro de Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde y Polestar_Skins. Cierra el juego y bórralas de Interface/AddOns."

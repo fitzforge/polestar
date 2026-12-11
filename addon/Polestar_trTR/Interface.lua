@@ -5810,7 +5810,6 @@ L["Open world-trail settings, or turn the trail on or off"] = "Dünya izi ayarla
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "Düşük rank çubuklarında tutuluyor"
-L["Not on your action bars"] = "Eylem çubuklarında değil"
 L["Skipped by you"] = "Sen atladın"
 L["%s (Rank %d)"] = "%s (Rank %d)"
 L["%s · Lv %d"] = "%s · Sv %d"
@@ -5831,6 +5830,11 @@ L["Level %d (%d spells): %s"] = "Seviye %d (%d büyü): %s"
 L["Riding at %d (%s): covered (%s to spare)."] = "%d. seviyede binicilik (%s): karşılanıyor (%s artıyor)."
 L["Riding at %d (%s): %s left after visit, %s to go."] = "%d. seviyede binicilik (%s): ziyaretten sonra %s kalıyor, %s daha gerekiyor."
 L["Show the class trainer plan"] = "Sınıf eğitmeni planını göster"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/Marks.lua
 L["Marked items"] = "İşaretli eşyalar"
@@ -6247,6 +6251,7 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["Answers other players' searches for your quests with a hidden whisper."] = "Diğer oyuncuların senin görevlerin için yaptığı aramalara gizli bir fısıltıyla yanıt verir."
 -- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Aramandan sonra, seninle aynı görevi paylaşan bir oyuncuyla. İki oyuncuda da açık olmalı.\n\nAçık: bulucu tıklamadan onu davet eder ya da davetini kabul eder.\nKapalı: listeden sen seçersin (Fısılda, Davet et).\n\nVarsayılan: kapalı."
 -- L["After your search, with a player who shares a quest with you; both need it on."] = "Aramandan sonra, seninle ortak görevi olan bir oyuncuyla; ikinizde de açık olmalı."
+-- L["Not on your action bars"] = "Eylem çubuklarında değil"
 -- L["The group finder opens after combat."] = "Grup bulucu savaştan sonra açılır."
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "Grup bulucu yüklenemiyor: Polestar_GroupFinder klasörü eksik veya kapalı."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar artık bu klasörleri kullanmıyor (%s): 0.4.3'ten beri bunlar Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde ve Polestar_Skins içinde. Oyunu kapat ve bunları Interface/AddOns klasöründen sil."
