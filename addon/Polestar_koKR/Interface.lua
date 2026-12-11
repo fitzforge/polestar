@@ -1316,6 +1316,7 @@ L["Nothing matches."] = "일치하는 항목이 없습니다."
 L["Type %s to go ahead."] = "계속하려면 '%s'(이)라고 입력하십시오."
 L["Reset to default"] = "기본값으로 초기화"
 L["Reset to default (%s)"] = "기본값으로 초기화 (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "경유지"
@@ -1873,6 +1874,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "관리"
 L["Adjust weights"] = "가중치 조절"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "능력치에 Polestar보다 더 크거나 작은 가중치를 줍니다. 기본값으로 되돌리기는 Polestar의 가중치를 되살립니다."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "던전 및 이동"
@@ -4086,6 +4089,7 @@ L["Demonology"] = "악마"
 L["Destruction"] = "파괴"
 L["Balance"] = "조화"
 L["Feral"] = "야성"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "우클릭: 메뉴"
@@ -4100,6 +4104,7 @@ L["Settings"] = "설정"
 L["Polestar is paused: right-click to resume"] = "Polestar 일시 정지 중: 우클릭하여 다시 시작"
 L["Pause"] = "일시 정지"
 L["Go to…"] = "이동…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "방향 패드 위"
