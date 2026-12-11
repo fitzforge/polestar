@@ -754,7 +754,7 @@ emit(accepted)
 	assert.equal(acceptedSameZone, 1, 'same-zone player invite is auto-accepted');
 });
 
-test('auto-group handles unknown/zero player level gracefully (same zone still works, other zone does not)', () => {
+test('with Same zone only off, auto-group handles unknown/zero player level gracefully (same zone still works, other zone does not)', () => {
 	const [otherZoneInvited, sameZoneInvited] = run(`
 w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -763,6 +763,7 @@ local origUnitLevel = UnitLevel
 UnitLevel = function() return 0 end
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
 stub.advance(8)
 GF.Private.Protocol.sid = "000000"
 GF.Search()
@@ -789,7 +790,6 @@ w.moveTo(1434, 35.0, 10.0)
 w.setLevel(40)
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
-Polestar.Set("groupFinder.sameZoneOnly", true)
 stub.advance(8)
 GF.Private.Protocol.sid = "000000"
 GF.Search()
