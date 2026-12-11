@@ -194,3 +194,23 @@ emit({ both = both, trail = { ours = N.bridges.OwnsPin(), shows = N.GameMarkerSh
 	assert.deepEqual(out.trail.ours, true, "the trail keeps its pin");
 	assert.equal(out.trail.shows, false);
 });
+
+test("Bridges:Refresh() sets the marker after a foreign pin is cleared with blizzardWaypoint and worldTrail off", () => {
+	const out = play(`
+nav.place(0, 0)
+local theirs = { uiMapID = 9000, position = CreateVector2D(0.2, 0.3) }
+game.pin, game.tracking = theirs, true
+Polestar.Set("nav.blizzardWaypoint", false)
+Polestar.Set("nav.worldTrail", false)
+Polestar.Set("nav.gameMarker", true)
+target(100)
+local blocked = { ours = N.bridges.OwnsPin(), shows = N.GameMarkerShows(), arrow = A.frame:IsShown() }
+C_Map.ClearUserWaypoint()
+N.bridges:Refresh()
+emit({
+	blocked = blocked,
+	after = { ours = N.bridges.OwnsPin(), tracking = game.tracking, shows = N.GameMarkerShows(), arrow = A.frame:IsShown() },
+})`);
+	assert.deepEqual(out.blocked, { ours: false, shows: false, arrow: true });
+	assert.deepEqual(out.after, { ours: true, tracking: true, shows: true, arrow: false });
+});
