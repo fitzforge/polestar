@@ -770,7 +770,10 @@ its source is in [apps/client](apps/client).
   map.
 - **Go anywhere.** Shift-click the world map or the minimap and the arrow
   takes you there, routed like any goal; Alt-click works over map icons.
-  Click the spot again to let it go.
+  Repeat the click to return to the guide. To use Ctrl instead, turn on
+  **Use Ctrl-click instead of Shift or Alt** under Guide > Arrow & routes >
+  Getting around. Ctrl-click empty map space to set or replace a destination,
+  then Ctrl-click the same spot or the target pin to clear it.
 - **Nearby services.** `/polestar near repair` (trainer, a profession,
   class, weapon, reagents, vendor, food, general, arrows, bullets, ranged,
   innkeeper, bank, mailbox, auction, flight, stable, battlemaster) points

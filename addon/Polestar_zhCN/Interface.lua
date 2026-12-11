@@ -1350,8 +1350,6 @@ L["/way is off: turn on Let other addons set waypoints in Polestar's settings."]
 L["Guide"] = "指南"
 L["Arrow & routes"] = "箭头与路线"
 L["Routes"] = "路线"
-L["Shift-click a map to go there"] = "Shift-点击地图前往该处"
-L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Shift-点击地图或微缩地图，箭头会带你前往；在地图图标上可用 Alt-点击。再次点击该点即可清除。"
 L["Other waypoints"] = "其他路径点"
 L["Let other addons set waypoints"] = "允许其他插件设置路径点"
 L["Without TomTom installed, waypoints other addons set through TomTom, and /way, point Polestar's arrow. Addons that expect TomTom's own settings may not work with it on."] = "未安装 TomTom 时，其他插件通过 TomTom 设置的路径点以及 /way 会由 Polestar 的箭头指引。开启后，依赖 TomTom 自身设置的插件可能无法正常工作。"
@@ -5831,6 +5829,10 @@ L["Polestar's settings could not be loaded (%s): is the Polestar_Options folder 
 -- Nav/Options.lua
 L["Getting around"] = "出行"
 L["Hearth and travel"] = "炉石与旅行"
+-- L["Plan routes with a map click"] = ""
+-- L["By default, Shift-click the world map or minimap to go there. Alt-click also works over world map icons. Repeat the click to return to the guide."] = ""
+-- L["Use Ctrl-click instead of Shift or Alt"] = ""
+-- L["Ctrl-click empty space on the world map or minimap to set or replace a temporary destination. Ctrl-click the same spot or the target pin to return to the guide. Turn off other addons' Ctrl-click markers to avoid conflicts."] = ""
 
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "稀有、旅行与地区"
@@ -7548,3 +7550,5 @@ L["Upgrades on your route (%d)"] = "路线上的装备提升（%d）"
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "队伍查找器无法加载：其文件夹Polestar_GroupFinder缺失或已禁用。"
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar 不再使用这些文件夹（%s）：自 0.4.3 起，它们已包含在 Polestar、Polestar_Guides_Alliance、Polestar_Guides_Horde 和 Polestar_Skins 中。请关闭游戏，并从 Interface/AddOns 中删除它们。"
 -- L["The language Polestar shows."] = "Polestar 显示的语言。"
+-- L["Shift-click a map to go there"] = "Shift-点击地图前往该处"
+-- L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Shift-点击地图或微缩地图，箭头会带你前往；在地图图标上可用 Alt-点击。再次点击该点即可清除。"

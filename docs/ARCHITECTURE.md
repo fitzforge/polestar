@@ -4920,8 +4920,10 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   Alt-clicking within 1.5% of the map's width (8% of the minimap's radius) of
   the shown pick, or Shift-clicking its pin (`Pins.OnWorldClick`; Polestar's
   pins are its own frames, `Pins.WorldPinOf` tells them under the mouse),
-  lets it go. With a chat edit box
-  open Shift-click stays Blizzard's (links into chat). A spot on no zone (open
+  lets it go. With `nav.mapPlanCtrl` on (off by default), Ctrl alone replaces
+  Shift and Alt. It works on empty space and the target pin on both maps.
+  Other icons keep their clicks. With a chat edit box open, Ctrl-click leaves
+  the target alone and Shift-click on the world map links into chat. A spot on no zone (open
   sea, the world map, the minimap's corner) prints one line and plans nothing.
 - **Ownership**: a target replaced by another is not the owner's while it is
   away; while the death helper holds the arrow (`Nav.Hold`) the owner's target

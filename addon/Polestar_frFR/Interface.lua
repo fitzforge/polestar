@@ -1498,8 +1498,6 @@ L["/way is off: turn on Let other addons set waypoints in Polestar's settings."]
 L["Guide"] = "Guide"
 L["Arrow & routes"] = "Flèche et itinéraires"
 L["Routes"] = "Itinéraires"
-L["Shift-click a map to go there"] = "Maj-clic sur une carte pour y aller"
-L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Maj-clic sur la carte ou la minicarte, et la flèche vous y emmène ; Alt-clic fonctionne sur les icônes de la carte. Cliquez de nouveau sur l'endroit pour l'effacer."
 L["Other waypoints"] = "Autres points de passage"
 L["Let other addons set waypoints"] = "Laisser d'autres addons placer des points de passage"
 L["Without TomTom installed, waypoints other addons set through TomTom, and /way, point Polestar's arrow. Addons that expect TomTom's own settings may not work with it on."] = "Sans TomTom installé, les points de passage que d'autres addons placent par TomTom, et /way, dirigent la flèche de Polestar. Les addons qui attendent les réglages propres à TomTom peuvent mal fonctionner avec cette option."
@@ -5979,6 +5977,10 @@ L["Polestar's settings could not be loaded (%s): is the Polestar_Options folder 
 -- Nav/Options.lua
 L["Getting around"] = "Déplacements"
 L["Hearth and travel"] = "Pierre de foyer et voyages"
+-- L["Plan routes with a map click"] = ""
+-- L["By default, Shift-click the world map or minimap to go there. Alt-click also works over world map icons. Repeat the click to return to the guide."] = ""
+-- L["Use Ctrl-click instead of Shift or Alt"] = ""
+-- L["Ctrl-click empty space on the world map or minimap to set or replace a temporary destination. Ctrl-click the same spot or the target pin to return to the guide. Turn off other addons' Ctrl-click markers to avoid conflicts."] = ""
 
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "Rares, voyages et zones"
@@ -7716,3 +7718,5 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["The language Polestar shows and the sounds it plays."] = "La langue qu'affiche Polestar et les sons qu'il joue."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar n'utilise plus ces dossiers (%s) : depuis la 0.4.3, ils sont inclus dans Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde et Polestar_Skins. Fermez le jeu et supprimez-les de Interface/AddOns."
 -- L["The language Polestar shows."] = "La langue qu'affiche Polestar."
+-- L["Shift-click a map to go there"] = "Maj-clic sur une carte pour y aller"
+-- L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Maj-clic sur la carte ou la minicarte, et la flèche vous y emmène ; Alt-clic fonctionne sur les icônes de la carte. Cliquez de nouveau sur l'endroit pour l'effacer."

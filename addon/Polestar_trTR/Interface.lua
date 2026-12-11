@@ -2744,8 +2744,6 @@ L["No zone called %s."] = "%s adında bölge yok."
 L["/way [zone] x y [title], with x and y from 0 to 100; /way reset clears it."] = "/way [bölge] x y [başlık] (x ve y 0 ile 100 arasında); /way reset hedef noktasını siler."
 L["No map %s."] = "%s adında bir harita yok."
 L["/way is off: turn on Let other addons set waypoints in Polestar's settings."] = "/way kapalı: Polestar ayarlarında “Diğer eklentilerin hedef noktası koymasına izin ver” seçeneğini aç."
-L["Shift-click a map to go there"] = "Oraya gitmek için haritaya Shift ile tıkla"
-L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Dünya haritasına ya da mini haritaya Shift ile tıkla, ok seni oraya götürsün; harita simgelerinin üzerinde Alt ile tıklama çalışır. Kaldırmak için aynı noktaya yeniden tıkla."
 L["Let other addons set waypoints"] = "Diğer eklentilerin hedef noktası koymasına izin ver"
 L["Without TomTom installed, waypoints other addons set through TomTom, and /way, point Polestar's arrow. Addons that expect TomTom's own settings may not work with it on."] = "TomTom kurulu değilken diğer eklentilerin TomTom üzerinden koyduğu hedef noktaları ve /way, Polestar'ın okunu yönlendirir. TomTom'un kendi ayarlarını bekleyen eklentiler bu seçenek açıkken düzgün çalışmayabilir."
 L["Follow TomTom's arrow"] = "TomTom'un okunu izle"
@@ -5045,6 +5043,10 @@ L["Polestar's settings could not be loaded (%s): is the Polestar_Options folder 
 -- Nav/Options.lua
 L["Getting around"] = "Gezinme"
 L["Hearth and travel"] = "Hearthstone ve yolculuk"
+-- L["Plan routes with a map click"] = ""
+-- L["By default, Shift-click the world map or minimap to go there. Alt-click also works over world map icons. Repeat the click to return to the guide."] = ""
+-- L["Use Ctrl-click instead of Shift or Alt"] = ""
+-- L["Ctrl-click empty space on the world map or minimap to set or replace a temporary destination. Ctrl-click the same spot or the target pin to return to the guide. Turn off other addons' Ctrl-click markers to avoid conflicts."] = ""
 
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "Nadir yaratıklar, yolculuk ve bölgeler"
@@ -6317,3 +6319,5 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "Grup bulucu yüklenemiyor: Polestar_GroupFinder klasörü eksik veya kapalı."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar artık bu klasörleri kullanmıyor (%s): 0.4.3'ten beri bunlar Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde ve Polestar_Skins içinde. Oyunu kapat ve bunları Interface/AddOns klasöründen sil."
 -- L["The language Polestar shows."] = "Polestar'ın gösterdiği dil."
+-- L["Shift-click a map to go there"] = "Oraya gitmek için haritaya Shift ile tıkla"
+-- L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Dünya haritasına ya da mini haritaya Shift ile tıkla, ok seni oraya götürsün; harita simgelerinin üzerinde Alt ile tıklama çalışır. Kaldırmak için aynı noktaya yeniden tıkla."

@@ -1,4 +1,4 @@
 ---
 section: players
 ---
-- Choose Ctrl-click instead of Shift- or Alt-click for temporary map routes under Guide > Arrow & routes > Getting around. Click the target again to return to the guide; the default controls stay the same.
+- Under Guide > Arrow & routes > Getting around, you can now choose Ctrl-click instead of Shift or Alt. Ctrl-click a new spot to move your destination or the same spot to return to the guide.
