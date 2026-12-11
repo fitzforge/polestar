@@ -2650,10 +2650,8 @@ test("jaff's report: a quest the route takes is handed in by a goal that holds",
 	assert.ok(stv && stv.goal.optional, 'accept 706 (Fiery Blaze Enchantments, a rare drop) is optional');
 	for (const file of allGuides().filter((f) => f.startsWith('forever/alliance/'))) {
 		const list = goals(file);
-		// Fix round 2026-11-20: Velinde Starsong is taken on 06-wetlands and handed in on the same guide's Darnassus hop
-		// (not carried 18 levels): a guide that takes it hands it in later in itself.
-		const take = list.findIndex(({ goal }) => is('accept', 1037)(goal));
-		if (take >= 0) assert.ok(file === A('06-wetlands') && list.slice(take).some(({ goal }) => is('turnin', 1037)(goal)), `${file}: Velinde Starsong is taken only where the same guide hands it in`);
+		// Since 2026-12-11: Velinde Starsong (1037) is left out of the Alliance route to avoid the Auberdine-Darnassus ping-pong.
+		assert.equal(list.findIndex(({ goal }) => is('accept', 1037)(goal)), -1, `${file}: Velinde Starsong is left out`);
 		// A copy a player still carries is handed in only while it is in the log.
 		for (const { step } of list.filter(({ goal }) => is('turnin', 1037)(goal))) {
 			assert.ok((step.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(1037)), `${file}: turnin 1037 only while carried`);
@@ -2662,7 +2660,7 @@ test("jaff's report: a quest the route takes is handed in by a goal that holds",
 	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
 	for (const q of [5845, 2479]) assert.ok(fixes.deliberate.keep.some((k) => k.q === q), `keep ${q} is a record`);
 	assert.ok(fixes.deliberate.optional.some((k) => k.q === 706), 'optional 706 is a record');
-	assert.ok(fixes.overrides.include.some((k) => k.q === 1037 && k.after && k.after[1] === 1022), 'include 1037 (taken with The Howling Vale, handed in on the same guide) is a record');
+	assert.ok(fixes.overrides.skip.some((k) => k.q === 1037 && k.faction === 'Alliance'), 'skip 1037 (Velinde Starsong left out to avoid the Auberdine-Darnassus ping-pong) is a record');
 });
 
 

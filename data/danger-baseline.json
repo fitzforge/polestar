@@ -792,6 +792,19 @@
 			"evidence": "route level 35.9; Gazban 40-40 x2; recordings (2026-11-11): done by 7 people at 34-38 (median 36), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
+			"key": "forever/alliance/30-40/04b-stranglethorn-vale.guide|kill 195.1|over",
+			"guide": "forever/alliance/30-40/04b-stranglethorn-vale.guide",
+			"goal": "kill 195.1",
+			"kind": "over",
+			"title": "The Lashtail raptors",
+			"level": 35.5,
+			"mobs": [
+				"Grom'gol Ravager 55-55 x2"
+			],
+			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
+			"evidence": "route level 35.5; Grom'gol Ravager 55-55 x2; data change: points Grom'gol Ravager(13->15) rank Grom'gol Ravager(undefined->0); recordings (2026-11-17): done by 74 (median 36.23), deaths 2, abandons 4"
+		},
+		{
 			"key": "forever/alliance/30-40/05-arathi-highlands.guide|kill 1396.1|rare",
 			"guide": "forever/alliance/30-40/05-arathi-highlands.guide",
 			"goal": "kill 1396.1",
