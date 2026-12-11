@@ -218,8 +218,8 @@ function Nav.RegisterModule(m)
 	modules[#modules + 1] = m
 end
 
-function Nav.Refresh()
-	notify("Refresh")
+function Nav.Refresh(reason)
+	notify("Refresh", reason)
 end
 
 ---------------------------------------------------------------------------
@@ -325,9 +325,13 @@ end
 -- While a target exists, re-check the situation once a second: hidden
 -- frames run no OnUpdate, so this is what brings them back after a taxi
 -- ride, a boat to another continent or leaving an instance.
+local function tickRefresh()
+	notify("Refresh", "tick")
+end
+
 local function updateTicker()
 	if target and not ticker and C_Timer and C_Timer.NewTicker then
-		ticker = ns.NewTicker(1, Nav.Refresh)
+		ticker = ns.NewTicker(1, tickRefresh)
 	elseif not target and ticker then
 		ticker:Cancel()
 		ticker = nil
@@ -622,10 +626,11 @@ local function playArrival(here, r)
 	ns.PlaySound((SOUNDKIT and SOUNDKIT.MAP_PING) or 3175, "SFX", "arrow")
 end
 
-local function toward(C, px, py, ax, ay)
+local function toward(C, px, py, ax, ay, pf)
 	local dn, dw = ax - px, ay - py
 	local angle
-	local facing = C.GetPlayerFacing and C.GetPlayerFacing()
+	local facing = pf
+	if facing == nil then facing = C.GetPlayerFacing and C.GetPlayerFacing() end
 	if facing then angle = wrap(atan2(dw, dn) - facing) end
 	return sqrt(dn * dn + dw * dw), angle, dn, dw
 end
@@ -770,7 +775,10 @@ local function groundAim(C,pc,px,py,d,angle,dn,dw,measured)
 	return "travel",d,angle,dn,dw,measured,Nav.danger.NearEnemyGround(pc,px,py,C.GetPlayerFaction())
 end
 
-local function sample()
+-- Verified per-continent reuse of an outdoor UnitPosition reading already taken in the same tick.
+local unitCache = { verified = {} }
+
+local function sample(ux, uy, uc, pf)
 	floorHint, Nav.noWalk = nil, nil
 	if not target then return "none" end
 	local C = ns.Compat
@@ -781,7 +789,26 @@ local function sample()
 		resolve()
 		if not tC then return "unknown" end
 	end
-	local ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
+	local ok, pc, px, py
+	if uc ~= nil and ux ~= nil and uy ~= nil and C.IsIndoors and C.IsIndoors() == false then
+		local wpFn, mpFn, mwFn = C.GetPlayerWorldPosition, C.GetPlayerMapPosition, C.MapToWorld
+		if UnitPosition ~= unitCache.uFn or wpFn ~= unitCache.wFn or mpFn ~= unitCache.mpFn or mwFn ~= unitCache.mwFn then
+			for k in pairs(unitCache.verified) do unitCache.verified[k] = nil end
+			unitCache.uFn, unitCache.wFn, unitCache.mpFn, unitCache.mwFn = UnitPosition, wpFn, mpFn, mwFn
+		end
+		if unitCache.verified[uc] == true then
+			ok, pc, px, py = true, uc, ux, uy
+		elseif unitCache.verified[uc] == nil then
+			ok, pc, px, py = pcall(wpFn)
+			if ok and number(pc) and number(px) and number(py) then
+				unitCache.verified[uc] = (pc == uc and abs(px - ux) <= 5 and abs(py - uy) <= 5)
+			end
+		else
+			ok, pc, px, py = pcall(wpFn)
+		end
+	else
+		ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
+	end
 	if not (ok and number(pc) and number(px) and number(py)) then
 		-- No position, nothing to measure. A ride, flight or hearth on the
 		-- route is still what to do (the tram ride itself); else say so.
@@ -819,16 +846,16 @@ local function sample()
 		local mode, ac, ax, ay, left = T.Aim(pc, px, py)
 		-- The leg's walk still to come: straight to the leg's end meanwhile.
 		if mode == "routing" then
-			if ac == pc then return "routing", toward(C, px, py, ax, ay) end
+			if ac == pc then return "routing", toward(C, px, py, ax, ay, pf) end
 			return "routing"
 		end
 		if mode == "unmapped" then return mode end
 		if mode == "instruction" then
-			if ac == pc then return "instruction", toward(C, px, py, ax, ay) end
+			if ac == pc then return "instruction", toward(C, px, py, ax, ay, pf) end
 			return "instruction"
 		elseif mode == "walk" then
 			if ac ~= pc then return "far" end
-			local dist, angle, dn, dw = toward(C, px, py, ax, ay)
+			local dist, angle, dn, dw = toward(C, px, py, ax, ay, pf)
 			return groundAim(C,pc,px,py,left or dist,angle,dn,dw,left ~= nil)
 		end
 		-- nil: the last leg, straight to the target
@@ -838,17 +865,18 @@ local function sample()
 	if T and T.Waiting and T.Waiting() then
 		local W = Nav.walk
 		if W and W.Clear then W.Clear() end
-		if pc == tC then return "routing", toward(C, px, py, tX, tY) end
+		if pc == tC then return "routing", toward(C, px, py, tX, tY, pf) end
 		return "routing"
 	end
 
 	if pc ~= tC then return "far" end
-	local dist, angle, dn, dw = toward(C, px, py, tX, tY)
+	local dist, angle, dn, dw = toward(C, px, py, tX, tY, pf)
 	local area = tonumber(target.area)
 	if area and area > 0 then dist = dist > area and dist - area or 0 end
 	local r = target.r or Nav.DEFAULT_RADIUS
-	-- No height to use: as before heights were checked (heightless).
-	local flat = (exactPoint or wetReach ~= nil) and not (T and T.place) and heightless(C, pc)
+	-- No height to use: as before heights were checked (heightless). Only queried when close enough to matter.
+	local nearHeight = wetReach ~= nil or arrived or pointAnnounced or dist <= max(r * 2, 20)
+	local flat = nearHeight and (exactPoint or wetReach ~= nil) and not (T and T.place) and heightless(C, pc)
 	local wet = wetReach ~= nil and not (T and T.place) and not flat
 	if wet then
 		if dist <= 20 then return submergedSample(C) end
@@ -956,7 +984,7 @@ local function sample()
 				end
 			end
 			if wet and (not left or (wx-tX)^2 + (wy-tY)^2 <= 20^2) then return "unmapped" end
-			local _, a2, dn2, dw2 = toward(C, px, py, wx, wy)
+			local _, a2, dn2, dw2 = toward(C, px, py, wx, wy, pf)
 			if area and area > 0 then return groundAim(C,pc,px,py,dist,a2,dn2,dw2) end
 			return groundAim(C,pc,px,py,left,a2,dn2,dw2,true)
 		end
@@ -1056,8 +1084,8 @@ local function toWork(state, dist, ...)
 	return state, dist, ...
 end
 
-function Nav.Sample()
-	return recordSample(target, toWork(sample()))
+function Nav.Sample(ux, uy, uc, pf)
+	return recordSample(target, toWork(sample(ux, uy, uc, pf)))
 end
 
 -- "up" or "down" while the player is near the target but a floor below or

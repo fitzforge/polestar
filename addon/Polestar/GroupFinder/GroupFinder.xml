@@ -1,0 +1,23 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="Core.lua"/>
+	<Script file="Lang.lua"/>
+	<Script file="Throttle.lua"/>
+	<Script file="Quests.lua"/>
+	<Script file="Session.lua"/>
+	<Script file="Protocol.lua"/>
+	<Script file="Channels.lua"/>
+	<Script file="ChatFilter.lua"/>
+	<Script file="Comm.lua"/>
+	<Script file="Matcher.lua"/>
+	<Script file="Group.lua"/>
+	<Script file="Messages.lua"/>
+	<Script file="Leave.lua"/>
+	<Script file="Announce.lua"/>
+	<Script file="Step.lua"/>
+	<Script file="UI\Widgets.lua"/>
+	<Script file="UI\Panel.lua"/>
+	<Script file="UI\PartyBox.lua"/>
+	<Script file="Dock.lua"/>
+	<Script file="Nearby.lua"/>
+	<Script file="Door.lua"/>
+</Ui>

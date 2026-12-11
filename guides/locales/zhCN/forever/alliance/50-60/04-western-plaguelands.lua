@@ -123,7 +123,7 @@ return {
 
 	-- Step 23: Argent Officer Pureheart
 	-- {quest:5401} Argent Dawn Commission
-	["No {quest:5401} yet? Pureheart gives you one here: the scourgestone quests need it."] = "还没有{quest:5401}？普尔哈特会在这里给你一枚，做天灾石任务需要它。",
+	["No {quest:5401} yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn."] = "",
 
 	-- Step 24: The Andorhal watchtowers
 	["The Andorhal watchtowers"] = "安多哈尔瞭望塔",
@@ -163,9 +163,10 @@ return {
 	-- Step 27: Sorrow Hill: kill these as you meet them
 	-- {area:197} Sorrow Hill
 	["{area:197}: kill these as you meet them"] = "{area:197}：沿途击杀以下目标",
-	-- {quest:5401} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
+	-- {item:12846} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul · Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
-	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {quest:5401} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髅剥皮者和被奴役的食尸鬼在营地北侧田野活动；佩戴{quest:5401}时，这里的天灾亡灵都会掉落天灾石（先把它装备为饰品）。\n注意：这些亡灵的警戒距离很远，拉到一只时，周围亡灵也会参战。\n注意：{npc:10411}有三个刷新点，每 15 分钟刷新一次，非战斗时会隐形，开战后召唤石翼石像鬼。",
+	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {item:12846} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髅剥皮者和被奴役的食尸鬼在营地北侧田野活动；佩戴{item:12846}时，这里的天灾亡灵都会掉落天灾石（先把它装备为饰品）。\n注意：这些亡灵的警戒距离很远，拉到一只时，周围亡灵也会参战。\n注意：{npc:10411}有三个刷新点，每 15 分钟刷新一次，非战斗时会隐形，开战后召唤石翼石像鬼。",
+	["Scourgestones drop only while you wear it"] = "",
 
 	-- Step 28: Marlene Redpath
 	-- {area:3197} Chillwind Camp · {npc:10927} Marlene Redpath · {area:197} Sorrow Hill · {quest:5142} Little Pamela · {area:2262} Darrowshire
@@ -216,8 +217,8 @@ return {
 	-- Step 35: Writhing Haunt: kill these as you meet them
 	-- {area:202} Writhing Haunt
 	["{area:202}: kill these as you meet them"] = "{area:202}：沿途击杀以下目标",
-	-- {item:12841} Invader's Scourgestone · {quest:5401} Argent Dawn Commission
-	["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}：击杀时佩戴{quest:5401}",
+	-- {item:12841} Invader's Scourgestone · {item:12846} Argent Dawn Commission
+	["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}：击杀时佩戴{item:12846}",
 
 	-- Step 37: Diseased Grizzlies
 	["Diseased Grizzlies"] = "生病的灰熊",
@@ -530,6 +531,7 @@ return {
 	-- ["MacDonnell's next task, {area:201}'s cauldron, waits for the {zone:1451} guide's Plaguelands leg: take it then."] = "玛多妮尔的后续任务（{area:201}的大锅）留到{zone:1451}指南的瘟疫之地部分再接。",
 	-- ["More watches"] = "更多怀表",
 	-- ["No {quest:5401} yet ({spell:437801} gives it on the {zone:1452} guide's way through)? Pureheart gives you one here: the scourgestone quests need it."] = "还没有{quest:5401}？{zone:1452}指南途中会通过{spell:437801}获得；这里也可向银色黎明军官普尔哈特领取，天灾石任务需要它。",
+	-- ["No {quest:5401} yet? Pureheart gives you one here: the scourgestone quests need it."] = "还没有{quest:5401}？普尔哈特会在这里给你一枚，做天灾石任务需要它。",
 	-- ["North to the refuge, for the quests the first Un'Goro visit left: {npc:9618} stands just outside and {npc:9117} in the cave at the back; the expedition's other three wait for your next stop here."] = "向北去避难所，处理第一次来安戈洛时留下的任务：{npc:9618}就站在外面，{npc:9117}在后面的洞穴里；考察队的另外三人等你下次来这里再找。",
 	-- ["Northern Pylon"] = "北部水晶塔",
 	-- ["On {npc:7583}"] = "对{npc:7583}使用",
@@ -560,6 +562,7 @@ return {
 	-- ["Ride west past {area:541} and south down the western side to {area:543}: {npc:10302} the goblin sits by the water."] = "向西经过{area:541}，再沿西侧向南到{area:543}：地精{npc:10302}坐在水边。",
 	-- ["Ride west to {area:2627}. Plaguehound Runts, Plaguebats and Carrion Grubs roam its woods; fill the {item:15042} at the big termite mounds and kill the Frenzied Plaguehounds further north."] = "向西骑到{area:2627}。{npc:8596}、{npc:8600}和{npc:8603}在树林里游荡；在大白蚁丘装满{item:15042}，然后击杀更北边的{npc:8598}。",
 	-- ["Scare {npc:7583} with {item:12928}"] = "用{item:12928}吓唬{npc:7583}",
+	-- ["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {quest:5401} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髅剥皮者和被奴役的食尸鬼在营地北侧田野活动；佩戴{quest:5401}时，这里的天灾亡灵都会掉落天灾石（先把它装备为饰品）。\n注意：这些亡灵的警戒距离很远，拉到一只时，周围亡灵也会参战。\n注意：{npc:10411}有三个刷新点，每 15 分钟刷新一次，非战斗时会隐形，开战后召唤石翼石像鬼。",
 	-- ["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones."] = "{npc:1783}和{npc:1791}在营地北边的田野里游荡；这里的所有天灾军团都会掉落天灾石。",
 	-- ["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones.\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髅剥皮者和被奴役的食尸鬼在营地北侧田野活动，这里的天灾亡灵都会掉落天灾石。\n注意：这些亡灵的警戒距离很远，拉到一只时，周围亡灵也会参战。\n注意：{npc:10411}有三个刷新点，每 15 分钟刷新一次，非战斗时会隐形，开战后召唤石翼石像鬼。",
 	-- ["Small lockboxes lie in the rubble all over Andorhal; each holds a watch."] = "安多哈尔各处的瓦砾中散落着小箱子；每个里面有一块怀表。",
@@ -624,6 +627,7 @@ return {
 	-- ["{item:11478}; below ground"] = "{item:11478}：在地下",
 	-- ["{item:11479}; below ground"] = "{item:11479}：在地下",
 	-- ["{item:11480}; below ground"] = "{item:11480}：在地下",
+	-- ["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}：击杀时佩戴{quest:5401}",
 	-- ["{item:12954} lies in the town hall of {area:190}, west of {npc:1855}: the Scarlet guards stand close together."] = "{item:12954}在{npc:1855}西边{area:190}的市政厅里：血色卫兵站得很近。",
 	-- ["{item:12955} lies east of the barn at {area:201}."] = "{item:12955}在{area:201}谷仓东边。",
 	-- ["{item:13320}, from {npc:11056}"] = "{item:13320}，来自{npc:11056}",

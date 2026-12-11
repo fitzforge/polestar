@@ -19,6 +19,11 @@ const { makeProjector } = require('../tools/lib/route/geo');
 const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
 const hasData = fs.existsSync(path.join(DATA, 'professions.json')) && fs.existsSync(path.join(DATA, 'objects.json'));
+let cachedDataCtx;
+function sharedContext() {
+	if (!cachedDataCtx) cachedDataCtx = require('../tools/lib/professions/gathering/common').context(DATA);
+	return cachedDataCtx;
+}
 
 test('node colors follow the Classic +25/+50/+100 steps', () => {
 	assert.equal(T.color(64, 65), null);
@@ -316,10 +321,9 @@ test('a rare herb that becomes common after a split is in no area before its ski
 
 test('no Herbalism area holds a herb its range\'s starting skill cannot pick (#2892)', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { plan } = require('../tools/lib/professions/gathering/build');
-	const { context } = require('../tools/lib/professions/gathering/common');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
 	const bad = [];
-	for (const e of plan(context(DATA), SPECS.find((s) => s.file === 'herbalism'))) {
+	for (const e of plan(sharedContext(), SPECS.find((s) => s.file === 'herbalism'))) {
 		if (e.kind !== 'band') continue;
 		for (const l of e.areas) for (const p of l.area.on) if (p.req > e.from) bad.push(`${e.from}-${e.to} ${l.zone}: ${p.name} (${p.req})`);
 	}
@@ -330,9 +334,8 @@ test('no Herbalism area holds a herb its range\'s starting skill cannot pick (#2
 // giants, Hailspite and the Hederine elites, so its safe areas now rank below other zones'.
 test('a band also offers its densest zones for a character past every zone\'s level: Mining 245-275 has an area for level 45 and up', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { plan } = require('../tools/lib/professions/gathering/build');
-	const { context } = require('../tools/lib/professions/gathering/common');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
-	const band = plan(context(DATA), SPECS.find((s) => s.file === 'mining')).find((e) => e.kind === 'band' && e.from === 245);
+	const band = plan(sharedContext(), SPECS.find((s) => s.file === 'mining')).find((e) => e.kind === 'band' && e.from === 245);
 	assert.ok(band.areas.some((l) => l.area.level >= 45), String(band.areas.map((l) => `${l.zone}:${l.area.level}`)));
 });
 
@@ -469,21 +472,51 @@ test('the spawn merge: on a map whose two frames differ, each import point is in
 
 // The spawn markers' points (addon/Polestar/Core/NodeData.lua) in world yards, as the addon draws them: Era-frame maps
 // through their Era bounds, the rest through Forever's (the client's own).
-function markerPoints(frames, map, name) {
-	const { DIGITS } = require('../tools/lib/professions/gathering/spots');
-	const text = fs.readFileSync(path.join(ROOT, 'addon', 'Polestar', 'Core', 'NodeData.lua'), 'utf8');
-	const kinds = [...text.slice(text.indexOf('kinds = {'), text.indexOf('maps = {')).matchAll(/^\t\t\{ "([^"]+)", /gm)].map((m) => m[1]);
-	const index = new Set(kinds.map((k, i) => (k === name || k.replace(/^(Poor|Wilted|Stunted|Large|Ooze Covered) /, '') === name ? i + 1 : 0)).filter(Boolean));
-	const line = text.match(new RegExp(`^\\t\\t\\[${map}\\] = "([el]);([^"]*)",$`, 'm'));
-	if (!line) return [];
-	const b = (line[1] === 'e' ? frames.era : frames.forever)[map];
+function parseLuaBinStr(s) {
 	const out = [];
-	for (const part of line[2].split(';')) {
-		const [i, digits] = part.split(':');
-		if (!index.has(Number(i))) continue;
-		for (let j = 0; j < digits.length; j += 4) {
-			const v = (k) => DIGITS.indexOf(digits[j + k]) * 60 + DIGITS.indexOf(digits[j + k + 1]);
-			out.push({ wx: b.top + ((b.bottom - b.top) * v(2)) / 3599, wy: b.left + ((b.right - b.left) * v(0)) / 3599 });
+	for (let i = 0; i < s.length; i++) {
+		if (s[i] === '\\') {
+			out.push(Number(s.slice(i + 1, i + 4)));
+			i += 3;
+		} else {
+			out.push(s.charCodeAt(i));
+		}
+	}
+	return out;
+}
+
+function markerPoints(frames, map, name) {
+	const text = fs.readFileSync(path.join(ROOT, 'addon', 'Polestar', 'Core', 'NodeData.lua'), 'utf8');
+	const kindsMatch = text.match(/local kindsSrc = \[(=+)\[\n([\s\S]*?)\n\]\1\]/);
+	const kinds = kindsMatch ? kindsMatch[2].split('\n').map((l) => l.split('|')[0]) : [];
+	const index = new Set(kinds.map((k, i) => (k === name || k.replace(/^(Poor|Wilted|Stunted|Large|Ooze Covered) /, '') === name ? i + 1 : 0)).filter(Boolean));
+	const mapsMatch = text.match(/local mapsSrc = "([^"]*)"/);
+	if (!mapsMatch) return [];
+	const bytes = parseLuaBinStr(mapsMatch[1]);
+	const target = Number(map);
+	const out = [];
+	let pos = 0;
+	while (pos < bytes.length) {
+		const mid = (bytes[pos] << 8) | bytes[pos + 1];
+		const fr = bytes[pos + 2] === 0 ? 'e' : 'l';
+		const nk = bytes[pos + 3];
+		pos += 4;
+		const b = (fr === 'e' ? frames.era : frames.forever)[map];
+		for (let k = 0; k < nk; k++) {
+			const ki = bytes[pos];
+			const n = (bytes[pos + 1] << 8) | bytes[pos + 2];
+			pos += 3;
+			if (mid === target && index.has(ki)) {
+				for (let j = 0; j < n; j++) {
+					const b1 = bytes[pos], b2 = bytes[pos + 1], b3 = bytes[pos + 2];
+					pos += 3;
+					const vx = (b1 << 4) | (b2 >> 4);
+					const vy = ((b2 & 0x0f) << 8) | b3;
+					out.push({ wx: b.top + ((b.bottom - b.top) * vy) / 3599, wy: b.left + ((b.right - b.left) * vx) / 3599 });
+				}
+			} else {
+				pos += n * 3;
+			}
 		}
 	}
 	return out;
@@ -653,10 +686,10 @@ test('an ingredient held in a container (clam meat in clams) is farmed as the co
 
 test('generated profession guides are up to date and compile', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { buildAll } = require('../tools/lib/professions/gathering/build');
-	const { context, OUT_DIR } = require('../tools/lib/professions/gathering/common');
+	const { OUT_DIR } = require('../tools/lib/professions/gathering/common');
 	const { compileSources } = require('../tools/lib/dsl/project');
 	const { format } = require('../tools/lib/dsl/diag');
-	const ctx = context(DATA);
+	const ctx = sharedContext();
 	const files = buildAll(ctx);
 	assert.deepEqual(Object.keys(files).sort(), [
 		'cooking.guide',
@@ -705,13 +738,13 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 // neither (a water with no pools) is checked at its outline's corners drawn halfway to its middle. With the walking
 // grid on disk (areas.js zoneAt), no ground inside an outline is another zone's (areas.js samples).
 test('every gathering area names a level its nodes are safe at and holds none by an elite or the other faction\'s town', { skip: hasData ? false : 'data/forever not built' }, () => {
-	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
+	const { zoneName } = require('../tools/lib/professions/gathering/common');
 	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	const { DEFAULTS, samples, zoneAt, homeOf } = require('../tools/lib/professions/gathering/areas');
 	const { GRID_DIR } = require('../tools/lib/nav/router');
 	const N = require('../tools/lib/professions/gathering/nodes');
 	const { beastsOf } = require('../tools/lib/professions/gathering/spawns');
-	const ctx = context(DATA);
+	const ctx = sharedContext();
 	const zoneOf = fs.existsSync(path.join(GRID_DIR, 'index.json')) ? zoneAt(ctx) : null;
 	const beasts = beastsOf(ctx);
 	const table = N.load();
@@ -788,11 +821,10 @@ test('every gathering area names a level its nodes are safe at and holds none by
 // Herbalism and Skinning, where its nodes or beasts are: a level 3 Tauren gets Red Cloud Mesa, never an area
 // asking level 7 or 8 (Fitz's fresh Tauren, 0.4.4).
 test('every starting area has a starter area of level 5 or less in the first band of each gathering profession', { skip: hasData ? false : 'data/forever not built' }, () => {
-	const { context } = require('../tools/lib/professions/gathering/common');
 	const { plan, STARTER_LEVEL } = require('../tools/lib/professions/gathering/build');
 	const { RACE_GROUPS } = require('../tools/lib/professions/gathering/groups');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
-	const ctx = context(DATA);
+	const ctx = sharedContext();
 	const missing = [];
 	for (const file of ['mining', 'herbalism', 'skinning']) {
 		const prof = SPECS.find((p) => p.file === file);
@@ -812,10 +844,9 @@ test('every starting area has a starter area of level 5 or less in the first ban
 // Mulgore's copper (about 29 nodes up at once safe by level 3) and Durotar's (about 27) are several areas for a low
 // level, not one small patch; a level 26 in Durotar has areas there beyond the Valley of Trials.
 test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa round Camp Narache for a new Tauren, more than the Valley in Durotar', { skip: hasData ? false : 'data/forever not built' }, () => {
-	const { context } = require('../tools/lib/professions/gathering/common');
 	const { plan } = require('../tools/lib/professions/gathering/build');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
-	const ctx = context(DATA);
+	const ctx = sharedContext();
 	const first = plan(ctx, SPECS.find((p) => p.file === 'mining')).find((e) => e.kind === 'band' && e.band.scope === 'start');
 	const of = (zone) => first.areas.filter((l) => l.zone === zone && l.factions.includes('Horde'));
 	const mulgore = of(1412).filter((l) => l.area.level <= 3);
@@ -852,11 +883,10 @@ test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa round Camp 
 // race's next zone (the Barrens for the Kalimdor Horde) for a character past the starting area; Zephras Isle's areas
 // are the Skyborne's (nobody else reaches the island). The guides' area lines say so.
 test('starter areas are marked, the first band offers the next zones, Zephras Isle\'s areas are the Skyborne\'s', { skip: hasData ? false : 'data/forever not built' }, () => {
-	const { context } = require('../tools/lib/professions/gathering/common');
 	const { plan, STARTER_LEVEL } = require('../tools/lib/professions/gathering/build');
 	const { RACE_GROUPS } = require('../tools/lib/professions/gathering/groups');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
-	const ctx = context(DATA);
+	const ctx = sharedContext();
 	const starts = new Set(Object.values(RACE_GROUPS).flatMap((gs) => gs.map((g) => g.start[0])));
 	const prof = SPECS.find((p) => p.file === 'mining');
 	const first = plan(ctx, prof).filter((e) => e.kind === 'band' && e.band.scope === 'start');
@@ -871,8 +901,7 @@ test('starter areas are marked, the first band offers the next zones, Zephras Is
 
 test('the gathering areas as data for the crafting guides: one entry per area and item it gives', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { gatherAreas } = require('../tools/lib/professions/gathering/build');
-	const { context } = require('../tools/lib/professions/gathering/common');
-	const areas = gatherAreas(context(DATA));
+	const areas = gatherAreas(sharedContext());
 	for (const l of areas) assert.deepEqual(Object.keys(l), ['item', 'kind', 'skill', 'factions', 'picked', 'rec']);
 	// Every area of a range's zones, not only the gathering step's: the Horde's Tin in the Barrens' Dry Hills, which
 	// the skill ranks below the zone's copper areas.

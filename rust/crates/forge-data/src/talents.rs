@@ -312,54 +312,62 @@ fn lua_str(s: &str) -> String {
 	format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n"))
 }
 
-/// One class's T.Register({ ... }) call. The summary and the per-level notes are literal L["..."]
-/// keys, so `i18n keys` lists them.
+/// One class's T.Register(class, packed, textsFn) call. The numeric tree and picks stay in a single
+/// compact string decoded lazily on first T.Data() call; the source, summary, specs and per-level
+/// notes stay literal Lua / L["..."] keys inside a tiny thunk so `i18n keys` and `settings-coverage`
+/// read them directly without allocating tables at login.
 fn emit_register(f: &Facts, source: &V, order: &[String], builds: &[Build], prereq: &str) -> Vec<String> {
 	let s = |k: &str| lua_str(&source.get(k).to_js_string());
-	let mut l = vec!["T.Register({".to_string()];
-	l.push(format!("\tclass = {}, tree = {}, prereq = {},", s("class"), fmt(f.tree), lua_str(prereq)));
-	l.push(format!("\tsource = L[{}], url = {},", s("source"), s("sourceUrl")));
+	let cls = source.get("class").to_js_string();
+	let url = source.get("sourceUrl").to_js_string();
+	let mut packed = vec![format!("{}|{prereq}|{url}", fmt(f.tree))];
+	for (id, n) in &f.nodes {
+		packed.push(format!("N{id}|{}|{}|{}|{}|{}|{}|{}", fmt(n.entry), fmt(n.max), fmt(n.spell), n.spec, n.row, n.col, n.name));
+	}
+	for (id, gs) in &f.gates {
+		if !gs.is_empty() {
+			packed.push(format!("G{id}|{}", gs.iter().map(|g| format!("{}:{}", fmt(g.group), fmt(g.need))).collect::<Vec<_>>().join(",")));
+		}
+	}
+	for (g, m) in &f.groups {
+		if !m.is_empty() {
+			packed.push(format!("M{g}|{}", m.iter().map(i64::to_string).collect::<Vec<_>>().join(",")));
+		}
+	}
+	if !f.edges.is_empty() {
+		packed.push(format!("E{}", f.edges.iter().map(|e| format!("{},{}", e.0, e.1)).collect::<Vec<_>>().join(";")));
+	}
+	for b in builds {
+		let spec = order.iter().position(|o| *o == b.spec).map_or(0, |i| i + 1);
+		let picks = b.picks.iter().map(|p| format!("{}:{}", p.node, p.rank)).collect::<Vec<_>>().join(",");
+		packed.push(format!("B{}|{spec}|{}|{}|{picks}", b.key, b.split, b.link));
+	}
+	let payload = packed.join("\n");
+	let mut eq = 1usize;
+	while payload.contains(&format!("]{}]", "=".repeat(eq))) {
+		eq += 1;
+	}
+	let eqs = "=".repeat(eq);
+	let mut l = vec![format!("T.Register({}, [{eqs}[", lua_str(&cls))];
+	l.push(payload);
+	l.push(format!("]{eqs}], function() return {{"));
+	l.push(format!("\tsource = L[{}],", s("source")));
 	l.push(format!("\tsummary = L[{}],", s("summary")));
 	l.push(format!("\tspecs = {{ {} }},", order.iter().map(|o| lua_str(o)).collect::<Vec<_>>().join(", ")));
-	l.push("\t-- node = { entry, max ranks, spell, spec column, row, column, name }".into());
-	l.push("\tnodes = {".into());
-	for (id, n) in &f.nodes {
-		l.push(format!("\t\t[{id}] = {{ {}, {}, {}, {}, {}, {}, {} }},", fmt(n.entry), fmt(n.max), fmt(n.spell), n.spec, n.row, n.col, lua_str(&n.name)));
-	}
-	l.push("\t},".into());
-	l.push("\t-- node = { { counted group, points }, ... }".into());
-	l.push("\tgates = {".into());
-	for (id, gs) in &f.gates {
-		l.push(format!("\t\t[{id}] = {{ {} }},", gs.iter().map(|g| format!("{{ {}, {} }}", fmt(g.group), fmt(g.need))).collect::<Vec<_>>().join(", ")));
-	}
-	l.push("\t},".into());
-	l.push("\tgroups = {".into());
-	for (g, m) in &f.groups {
-		l.push(format!("\t\t[{g}] = {{ {} }},", m.iter().map(i64::to_string).collect::<Vec<_>>().join(", ")));
-	}
-	l.push("\t},".into());
-	l.push("\t-- { from, to }: the arrow's target needs its source first".into());
-	l.push(format!("\tedges = {{ {} }},", f.edges.iter().map(|e| format!("{{ {}, {} }}", e.0, e.1)).collect::<Vec<_>>().join(", ")));
-	l.push("\tbuilds = {".into());
+	l.push("\tnotes = {".into());
 	for b in builds {
-		l.push("\t\t{".into());
-		let spec = order.iter().position(|o| *o == b.spec).map_or(0, |i| i + 1);
-		l.push(format!("\t\t\tkey = {}, spec = {spec}, split = {}, link = {},", lua_str(&b.key), lua_str(&b.split), lua_str(&b.link)));
-		l.push("\t\t\t-- in order, one point each: { node, rank }".into());
-		l.push("\t\t\tpicks = {".into());
-		for chunk in b.picks.chunks(6) {
-			l.push(format!("\t\t\t\t{}", chunk.iter().map(|p| format!("{{ {}, {} }},", p.node, p.rank)).collect::<Vec<_>>().join(" ")));
+		if b.notes.is_empty() {
+			l.push("\t\t{},".into());
+		} else {
+			l.push("\t\t{".into());
+			for (lv, note) in &b.notes {
+				l.push(format!("\t\t\t[{lv}] = L[{}],", lua_str(note)));
+			}
+			l.push("\t\t},".into());
 		}
-		l.push("\t\t\t},".into());
-		l.push("\t\t\tnotes = {".into());
-		for (lv, note) in &b.notes {
-			l.push(format!("\t\t\t\t[{lv}] = L[{}],", lua_str(note)));
-		}
-		l.push("\t\t\t},".into());
-		l.push("\t\t},".into());
 	}
 	l.push("\t},".into());
-	l.push("})".into());
+	l.push("} end)".into());
 	l
 }
 
@@ -518,7 +526,7 @@ mod tests {
 		);
 		let out = build_all(&[ok], &tables(), "-- H", PREREQ_RULE).unwrap();
 		assert!(out.errors.is_empty(), "{:?}", out.errors);
-		assert!(out.lua.contains("\t\t[3] = { { 7, 2 } },\n") && out.lua.contains("\tedges = { { 1, 2 } },\n") && out.lua.contains("\t\t\t\t[11] = L[\"N\"],\n"));
+		assert!(out.lua.contains("G3|7:2\n") && out.lua.contains("E1,2\n") && out.lua.contains("\t\t\t[11] = L[\"N\"],\n"));
 		let bad = plan(r#"{"level":10,"tree":"Balance","talent":"Swipe","rank":1},{"level":12,"tree":"Feral","talent":"Moonkin","rank":1},{"level":13,"tree":"Feral","talent":"Bash","rank":1}"#);
 		let out = build_all(&[bad], &tables(), "-- H", PREREQ_RULE).unwrap();
 		assert_eq!(out.errors, vec!["DRUID k pick 3 (level 13, Bash): no Feral talent named \"Bash\""]);

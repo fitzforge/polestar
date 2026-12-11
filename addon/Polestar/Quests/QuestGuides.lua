@@ -259,7 +259,7 @@ QG.Shown = shown
 local enabled = false
 
 local function wanted()
-	return ns.Get("qol.questGuides") and not ns.Hidden() and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.questGuides") and not ns.Hidden() and true or false
 end
 
 local function markTexture(r, g, b)
@@ -637,8 +637,12 @@ ns.On("TABS_CHANGED", function() if enabled and index then redraw() end end)
 
 ns.OnInit(function()
 	enabled = wanted()
-	if ns.GamepadUI() then return end
+	if not enabled or ns.GamepadUI() then return end
 	if not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and not ns.GamepadUI() and not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+	sync()
 end)
 
 ns.OnLogin(function()

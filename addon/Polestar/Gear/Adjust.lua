@@ -73,7 +73,7 @@ end
 
 -- The built-in weight of a stat at a level (no edits): 0 when the spec has none.
 local function default(class, spec, key, lv)
-	local w = Gear.WeightsFor(class, spec, level(lv))
+	local w = Gear.WeightsFor(class, spec, level(lv), Gear.GetMode and Gear.GetMode(class))
 	return w and w[key] or 0
 end
 
@@ -163,7 +163,7 @@ end
 
 function Adjust.Rows(class, spec, lv)
 	if not isSpec(class, spec) then return {} end
-	local base = Gear.WeightsFor(class, spec, level(lv)) or {}
+	local base = Gear.WeightsFor(class, spec, level(lv), Gear.GetMode and Gear.GetMode(class)) or {}
 	local edits = Adjust.Edits(class, spec) or {}
 	local rows = {}
 	for _, key in ipairs(Gear.STAT_KEYS) do
