@@ -151,15 +151,8 @@ step Wrongly Blamed, Justly Corrected
   kill 268622 quest 97250.1 @48.8,77.0
   kill 268623 quest 97250.2 @48.8,77.0
 
-step Bael Modan
-  tip South of Gann, the Bael'dun dwarves dig at Bael Modan. Excavators and Foremen work the pit; Prospector Khazgorm (26) carries the journal: pull him alone.
-  tip Careful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight.
-  kill 3374 quest 843.1
-  kill 3375 quest 843.2               -- Bael'dun Foreman walks around Bael Modan: look inside the circle on the map
-  collect 5006 quest 843.3
-
 step Blackthorn Ridge
-  tip West of Gann, the Razormane hold Blackthorn Ridge. Kuz is on the east side, Nak to the south, Lok Orcbane at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; Hagg Taurenbane, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. Washte Pawne, a rare red wind serpent, flies over the ridge: its feather starts a quest.
+  tip West of Gann, the Razormane hold Blackthorn Ridge. Kuz is on the east side, Nak to the south, Lok Orcbane at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; Hagg Taurenbane, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. Washte Pawne, a rare red wind serpent, flies over the ridge: its feather starts a quest.
   tip Careful: Razormane Stalkers move around in stealth and hit with Sinister Strike, so they can join a fight without warning.
   collect 5073 quest 879.2
   collect 5092 quest 893.2
@@ -176,17 +169,26 @@ step Field to Clear
   kill 4128 quest 98093.1             -- Hecklefang Stalker walks around Southern Barrens: look inside the circle on the map
   kill 3238 quest 98093.2             -- Stormhide
 
+step Sulhasa
+  turnin 98093 @47.8,77.6             -- Sulhasa
+
+step Bael Modan
+  tip South of Gann, the Bael'dun dwarves dig at Bael Modan. Excavators and Foremen work the pit; Prospector Khazgorm (26) carries the journal: pull him alone.
+  tip Careful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight.
+  kill 3374 quest 843.1
+  kill 3375 quest 843.2               -- Bael'dun Foreman walks around Bael Modan: look inside the circle on the map
+  collect 5006 quest 843.3
+
 step Gann Stonespire
   turnin 843                          -- Gann Stonespire walks around Blackthorn Ridge: look inside the circle on the map
   accept 846
-  turnin 98093 @47.8,77.6             -- Sulhasa
 
 step Bael'dun fortress
-  tip The Bael'dun Soldiers, Riflemen and Officers guard the fortress on the east side of the dig; all three items drop from them. General Twinbraid (30) and his Officers stand on the bottom floor: work the soldiers and riflemen on the upper levels and keep away from him.
+  tip Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where General Twinbraid (30) and his Officers stand.
   tip Careful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range.
-  collect 5017 quest 846.1
-  collect 5018 quest 846.2
-  collect 5019 quest 846.3
+  collect 5017 quest 846.1 @48.5,83.8 map 1413
+  collect 5018 quest 846.2 @48.5,83.8 map 1413
+  collect 5019 quest 846.3 @48.5,83.8 map 1413
 
 step Gann Stonespire
   turnin 846                          -- Gann Stonespire walks around Blackthorn Ridge: look inside the circle on the map

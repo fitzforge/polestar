@@ -4045,11 +4045,65 @@
 				"faction": "Horde",
 				"why": "Feralas in two visits (fix round 2026-11-20): Natural Materials (3128) and Improved Quality (7734) are worked on 40-50/06's Feralas loop at about 51 with the Muisek chain, not on a 48 loop of their own in 40-50/03. The materials come from the hippogryphs, sprite darters and forest walkers of the chain's first three hunts and go to Uzer'i on the return after the forest walkers; the Rage Scar yetis are on the ride back from the Northspring harpies, and Jangdor takes their hides on the last Camp Mojache stop."
 			},
-			{ "a": ["turnin", 1172], "b": ["task", 7003], "faction": "Horde", "why": "Feralas in two visits (fix round 2026-11-20): Zorbin's first round (Zapped Giants 7003, Fuel for the Zapping 7721) is done on 40-50/06's Forgotten Coast stay at about 51, right before his second round (7725, 7726, which need the first), instead of a coast stay at 48 after Dustwallow (40-50/03) and another at 51. All four are level 48-50." },
-			{ "a": ["task", 3520], "b": ["turnin", 2980], "faction": "Horde", "why": "Feralas in two visits (fix round 2026-11-20): Screecher Spirits' Rogue Vale screechers (44-46) are worked on 40-50/02's west sweep, north of Feral Scar Vale on the way back to Camp Mojache, instead of on a later Feralas loop; Yeh'kinya takes them on the Tanaris guide's Steamwheedle Port stop as before." },
-			{ "a": ["turnin", 573], "b": ["task", 1426], "faction": "Horde", "why": "Fix round 2026-11-20: the Swamp of Sorrows' second stay (Misty Reed Post's murlocs 41-45, Fresh Meat's crawlers 42-44, Stonard) comes on 40-50/02 right after Stranglethorn's errands, by the Grom'gol -> Stonard flight, at about 44.7 (level model), instead of on 40-50/03 at 47 by Orgrimmar -> zeppelin to the Undercity -> zeppelin to Grom'gol -> flight to Stonard -> hearth to Camp Mojache: two transport legs and the Eastern Kingdoms round trip fewer, about 12 minutes less over 02-03 in the level model." },
-			{ "a": ["turnin", 1430], "b": ["accept", 232], "faction": "Horde", "why": "Fix round 2026-11-20: the Undercity (Apothecary Zinge's errands 232/238/243, Keeper Bel'dugur's 728, Lines of Communication 2995, the Undercity's classes' training) is on the way from Stonard to Orgrimmar: the flight from Stonard to the Undercity, then the zeppelin to Orgrimmar, where 40-50/02 goes on to Tanaris and Feralas." },
-			{ "a": ["turnin", 3123], "b": ["accept", 3063], "faction": "Horde", "why": "Feralas in two visits (fix round 2026-11-20): Vengeance on the Northspring (3063, harpies 48-50) is taken from Talo on 40-50/06's Camp Mojache stop, with Uzer'i's Muisek hand-in, and done at that loop's far end, instead of being taken on 40-50/03's stop at 47.5 and carried three guides (Talo stands about 120 yards from Uzer'i, off that stop's path)."
+			{
+				"a": [
+					"turnin",
+					1172
+				],
+				"b": [
+					"task",
+					7003
+				],
+				"faction": "Horde",
+				"why": "Feralas in two visits (fix round 2026-11-20): Zorbin's first round (Zapped Giants 7003, Fuel for the Zapping 7721) is done on 40-50/06's Forgotten Coast stay at about 51, right before his second round (7725, 7726, which need the first), instead of a coast stay at 48 after Dustwallow (40-50/03) and another at 51. All four are level 48-50."
+			},
+			{
+				"a": [
+					"task",
+					3520
+				],
+				"b": [
+					"turnin",
+					2980
+				],
+				"faction": "Horde",
+				"why": "Feralas in two visits (fix round 2026-11-20): Screecher Spirits' Rogue Vale screechers (44-46) are worked on 40-50/02's west sweep, north of Feral Scar Vale on the way back to Camp Mojache, instead of on a later Feralas loop; Yeh'kinya takes them on the Tanaris guide's Steamwheedle Port stop as before."
+			},
+			{
+				"a": [
+					"turnin",
+					573
+				],
+				"b": [
+					"task",
+					1426
+				],
+				"faction": "Horde",
+				"why": "Fix round 2026-11-20: the Swamp of Sorrows' second stay (Misty Reed Post's murlocs 41-45, Fresh Meat's crawlers 42-44, Stonard) comes on 40-50/02 right after Stranglethorn's errands, by the Grom'gol -> Stonard flight, at about 44.7 (level model), instead of on 40-50/03 at 47 by Orgrimmar -> zeppelin to the Undercity -> zeppelin to Grom'gol -> flight to Stonard -> hearth to Camp Mojache: two transport legs and the Eastern Kingdoms round trip fewer, about 12 minutes less over 02-03 in the level model."
+			},
+			{
+				"a": [
+					"turnin",
+					1430
+				],
+				"b": [
+					"accept",
+					232
+				],
+				"faction": "Horde",
+				"why": "Fix round 2026-11-20: the Undercity (Apothecary Zinge's errands 232/238/243, Keeper Bel'dugur's 728, Lines of Communication 2995, the Undercity's classes' training) is on the way from Stonard to Orgrimmar: the flight from Stonard to the Undercity, then the zeppelin to Orgrimmar, where 40-50/02 goes on to Tanaris and Feralas."
+			},
+			{
+				"a": [
+					"turnin",
+					3123
+				],
+				"b": [
+					"accept",
+					3063
+				],
+				"faction": "Horde",
+				"why": "Feralas in two visits (fix round 2026-11-20): Vengeance on the Northspring (3063, harpies 48-50) is taken from Talo on 40-50/06's Camp Mojache stop, with Uzer'i's Muisek hand-in, and done at that loop's far end, instead of being taken on 40-50/03's stop at 47.5 and carried three guides (Talo stands about 120 yards from Uzer'i, off that stop's path)."
 			},
 			{
 				"a": [
@@ -5288,7 +5342,18 @@
 				"faction": "Horde",
 				"why": "Horde Swamp of Sorrows: see turnin 1393 before turnin 1389 (the pool on the ride east, before Misty Reed Post)."
 			},
-			{ "a": ["turnin", 1389], "b": ["task", 1424], "faction": "Horde", "why": "Horde Swamp of Sorrows, first stay: Magtoor's hand-ins at the Harborage before the one ride east to the Pool of Tears, Misty Reed Post and Stonard's flight master (see turnin 1393 before turnin 1389)." },
+			{
+				"a": [
+					"turnin",
+					1389
+				],
+				"b": [
+					"task",
+					1424
+				],
+				"faction": "Horde",
+				"why": "Horde Swamp of Sorrows, first stay: Magtoor's hand-ins at the Harborage before the one ride east to the Pool of Tears, Misty Reed Post and Stonard's flight master (see turnin 1393 before turnin 1389)."
+			},
 			{
 				"a": [
 					"turnin",
@@ -6558,15 +6623,154 @@
 				"faction": "Horde",
 				"why": "#3145: take Bone-Bladed Weapons from Jes'rimon on the first Orgrimmar pass, before visiting Loh'atu in Azshara. A character eligible for March of the Silithid also takes it on that pass."
 			},
-			{ "a": ["turnin", 213], "b": ["accept", 209], "faction": "Horde", "why": "#3145: Kebok takes the crystals and offers the tusks upstairs. Take the tusks there if he already has the ears, before heading down to the docks." },
-			{ "a": ["task", 604], "b": ["accept", 2864], "faction": "Horde", "why": "#3145: on the way south from the naga coast, finish the Wild Shore beach work before entering Booty Bay for Krazek and the wind rider when the character is already 42." },
-			{ "a": ["turnin", 598], "b": ["turnin", 95770], "faction": "Horde", "why": "#3145: give Kin'weelay the necklaces and news of the lost city together on the return from the trophy skulls. If only one is ready, he still takes it." },
-			{ "a": ["turnin", 589], "b": ["turnin", 573], "faction": "Horde", "why": "#3145: pay Kin'weelay and Far Seer Mok'thardin at Grom'gol on the way from the flight master to the Orgrimmar zeppelin. Either ready reward can be taken without waiting for the other." },
-			{ "a": ["task", 209, 0], "b": ["task", 598, 0], "faction": "Horde", "why": "#3124: carry both drop counts at the first Skullsplitter warrior camp (the warriors drop tusks and necklaces). The trophy piles remain on their own route." },
-			{ "a": ["accept", 2987], "b": ["turnin", 2981], "faction": "Horde", "why": "#3023: Camp Mojache is walked once on the first visit: the flight master, Orwin (2987) and the inn (sethome Camp Mojache, Innkeeper Greul) on the camp's south side, then Rok Orhan (2981), Uzer'i and Jangdor, Hadoken and Krueg to the north. The bind was taken between Jangdor and Hadoken, both on the north side, which walked the camp twice (npcs.json: Greul 74.73,45.26, Rok Orhan 73.46,45.86, Jangdor 74.39,42.92, Hadoken 74.87,42.54)." },
-			{ "a": ["turnin", 417], "b": ["turnin", 413], "faction": "Alliance", "why": "#3846: the Dun Morogh starts (Dwarf, Gnome) go to Pilot Hammerfoot at the North Gate Outpost (83.8,39.3; the corpse 79.7,36.2) on the road east, then down to the South Gate Outpost (86.3,48.9) and its tunnel into Loch Modan, instead of South Gate, North Gate and back to the South Gate. Nothing at the North Gate needs the Loch Modan side (94466's items come from the Loch Modan steps)." },
-			{ "a": ["accept", 303], "b": ["accept", 87491], "faction": "Alliance", "issue": "#3871", "why": "#3871 (Merkanex): Motley Garmason (The Dark Iron War) stands beside Rhag in the Dun Modr camp, so the group takes his quest on arrival, before Spark of Freedom's escort through the same elite Dark Iron ruins; taken after it, every Dark Iron killed on the escort counted for nothing. Players' recordings: of 49 people who took both, 48 took the war first; 21 Dark Iron kills (npc 1051-1054) fell between the escort's accept and the war's." },
-			{ "a": ["accept", 88756], "b": ["accept", 87491], "faction": "Alliance", "issue": "#3871", "why": "#3871 (Merkanex): Ashlan Stonesmirk (Bring Back a Bang) stands beside Rhag and Motley in the Dun Modr camp, so the group takes his quest on the same arrival, before Spark of Freedom's escort and Modr, rather than walking back into the camp for it afterwards." }
+			{
+				"a": [
+					"turnin",
+					213
+				],
+				"b": [
+					"accept",
+					209
+				],
+				"faction": "Horde",
+				"why": "#3145: Kebok takes the crystals and offers the tusks upstairs. Take the tusks there if he already has the ears, before heading down to the docks."
+			},
+			{
+				"a": [
+					"task",
+					604
+				],
+				"b": [
+					"accept",
+					2864
+				],
+				"faction": "Horde",
+				"why": "#3145: on the way south from the naga coast, finish the Wild Shore beach work before entering Booty Bay for Krazek and the wind rider when the character is already 42."
+			},
+			{
+				"a": [
+					"turnin",
+					598
+				],
+				"b": [
+					"turnin",
+					95770
+				],
+				"faction": "Horde",
+				"why": "#3145: give Kin'weelay the necklaces and news of the lost city together on the return from the trophy skulls. If only one is ready, he still takes it."
+			},
+			{
+				"a": [
+					"turnin",
+					589
+				],
+				"b": [
+					"turnin",
+					573
+				],
+				"faction": "Horde",
+				"why": "#3145: pay Kin'weelay and Far Seer Mok'thardin at Grom'gol on the way from the flight master to the Orgrimmar zeppelin. Either ready reward can be taken without waiting for the other."
+			},
+			{
+				"a": [
+					"task",
+					209,
+					0
+				],
+				"b": [
+					"task",
+					598,
+					0
+				],
+				"faction": "Horde",
+				"why": "#3124: carry both drop counts at the first Skullsplitter warrior camp (the warriors drop tusks and necklaces). The trophy piles remain on their own route."
+			},
+			{
+				"a": [
+					"accept",
+					2987
+				],
+				"b": [
+					"turnin",
+					2981
+				],
+				"faction": "Horde",
+				"why": "#3023: Camp Mojache is walked once on the first visit: the flight master, Orwin (2987) and the inn (sethome Camp Mojache, Innkeeper Greul) on the camp's south side, then Rok Orhan (2981), Uzer'i and Jangdor, Hadoken and Krueg to the north. The bind was taken between Jangdor and Hadoken, both on the north side, which walked the camp twice (npcs.json: Greul 74.73,45.26, Rok Orhan 73.46,45.86, Jangdor 74.39,42.92, Hadoken 74.87,42.54)."
+			},
+			{
+				"a": [
+					"turnin",
+					417
+				],
+				"b": [
+					"turnin",
+					413
+				],
+				"faction": "Alliance",
+				"why": "#3846: the Dun Morogh starts (Dwarf, Gnome) go to Pilot Hammerfoot at the North Gate Outpost (83.8,39.3; the corpse 79.7,36.2) on the road east, then down to the South Gate Outpost (86.3,48.9) and its tunnel into Loch Modan, instead of South Gate, North Gate and back to the South Gate. Nothing at the North Gate needs the Loch Modan side (94466's items come from the Loch Modan steps)."
+			},
+			{
+				"a": [
+					"accept",
+					303
+				],
+				"b": [
+					"accept",
+					87491
+				],
+				"faction": "Alliance",
+				"issue": "#3871",
+				"why": "#3871 (Merkanex): Motley Garmason (The Dark Iron War) stands beside Rhag in the Dun Modr camp, so the group takes his quest on arrival, before Spark of Freedom's escort through the same elite Dark Iron ruins; taken after it, every Dark Iron killed on the escort counted for nothing. Players' recordings: of 49 people who took both, 48 took the war first; 21 Dark Iron kills (npc 1051-1054) fell between the escort's accept and the war's."
+			},
+			{
+				"a": [
+					"accept",
+					88756
+				],
+				"b": [
+					"accept",
+					87491
+				],
+				"faction": "Alliance",
+				"issue": "#3871",
+				"why": "#3871 (Merkanex): Ashlan Stonesmirk (Bring Back a Bang) stands beside Rhag and Motley in the Dun Modr camp, so the group takes his quest on the same arrival, before Spark of Freedom's escort and Modr, rather than walking back into the camp for it afterwards."
+			},
+			{
+				"a": [
+					"turnin",
+					891
+				],
+				"b": [
+					"accept",
+					1823
+				],
+				"faction": "Horde",
+				"why": "02-the-barrens: finish Ishamuhale and Ratchet/Northwatch Hold before flying Ratchet -> Orgrimmar for level 20 training and hearthing back to the Crossroads, removing the Crossroads -> Orgrimmar -> Ratchet overflight."
+			},
+			{
+				"a": [
+					"turnin",
+					98093
+				],
+				"b": [
+					"task",
+					843
+				],
+				"faction": "Horde",
+				"why": "04-the-barrens: do Blackthorn Ridge (879, 893) and Field to Clear (98093) before Bael Modan (843) so players pass level 25 before fighting Prospector Khazgorm (26)."
+			},
+			{
+				"a": [
+					"turnin",
+					549
+				],
+				"b": [
+					"task",
+					528
+				],
+				"faction": "Horde",
+				"why": "06-hillsbrad-foothills: run Durnholde Keep (549, 498) before Battle of Hillsbrad part 2 (528) so players reach 24.5-25+ before fighting the Hillsbrad Peasants (23-25) near Magistrate Burnside."
+			}
 		],
 		"notes": [
 			"Yendi's report (Herble's Bronze Tube before Look to the Stars) is the quest's own order: its buy is a task of 174, before the turn-in.",
@@ -6765,7 +6969,7 @@
 					151,
 					0
 				],
-				"why": "c14 review (shared Alliance, Dwarf/Gnome/NightElf/Skyborne): the Jansen Stead well vial for Testing the Wells is filled with Poor Old Blanchy's oats in the same fields, on the return to the Jansen Stead after the north loop, as v1 and #416's road-in design have it. c14 sent these starts from the first Sentinel Hill stop back north to the Jansen Stead for the vial alone (02-westfall.guide:178-182), then south to Molsen Farm and Sentinel Hill, then north again for the loop: about 1,000 yd walked twice Chained the other way (vial, then oats) so it meets #621's oats→Blanchy hand-in record: well vial, oats, hand-in in one go (c15 RECORD CONFLICT)."
+				"why": "c14 review (shared Alliance, Dwarf/Gnome/NightElf/Skyborne): the Jansen Stead well vial for Testing the Wells is filled with Poor Old Blanchy's oats in the same fields, on the return to the Jansen Stead after the north loop, as v1 and #416's road-in design have it. c14 sent these starts from the first Sentinel Hill stop back north to the Jansen Stead for the vial alone (02-westfall.guide:178-182), then south to Molsen Farm and Sentinel Hill, then north again for the loop: about 1,000 yd walked twice Chained the other way (vial, then oats) so it meets #621's oats\u2192Blanchy hand-in record: well vial, oats, hand-in in one go (c15 RECORD CONFLICT)."
 			},
 			{
 				"a": [
@@ -7235,7 +7439,7 @@
 					"task",
 					93172
 				],
-				"why": "c14 review: Unwelcome Spirits' Wind Hollow Essences drop from the Wind Hollows (npc 251676), which spawn only around Windsong Lake's refugee camp (56.6-59.8, 26.6-35.3), the same mobs Free the Hollows kills. c14 took Endaria's quest at Valanaar at 10, walked ~1450 yd north to the lake for the hollows (order 122, written 'Wind Hollows drift over the lowlands around Valanaar', 01-zephras-isle:400-402) and came back to the same camp at 13.9 for Free the Hollows (:677). One camp visit with the hermit's quests; Endaria takes it beside Ayessa at the end Chained the other way (essences, then the Hollows) so it meets the earlier review's Hollows→belongings→heirloom records: one camp visit in that order (c15 RECORD CONFLICT)."
+				"why": "c14 review: Unwelcome Spirits' Wind Hollow Essences drop from the Wind Hollows (npc 251676), which spawn only around Windsong Lake's refugee camp (56.6-59.8, 26.6-35.3), the same mobs Free the Hollows kills. c14 took Endaria's quest at Valanaar at 10, walked ~1450 yd north to the lake for the hollows (order 122, written 'Wind Hollows drift over the lowlands around Valanaar', 01-zephras-isle:400-402) and came back to the same camp at 13.9 for Free the Hollows (:677). One camp visit with the hermit's quests; Endaria takes it beside Ayessa at the end Chained the other way (essences, then the Hollows) so it meets the earlier review's Hollows\u2192belongings\u2192heirloom records: one camp visit in that order (c15 RECORD CONFLICT)."
 			},
 			{
 				"a": [
@@ -9262,9 +9466,21 @@
 	"overrides": {
 		"about": "Route overrides: one line each, honoured by every cut as hard constraints, shown as `override` in the skip and edit ledgers. include: {q, after: [accept|task|turnin, quest] (optional), reason, issue}: the quest is in the route (after that step when given). skip: {q, reason, issue}: never in the route. revert: {s: [accept|task|turnin, quest, task index (optional)], reason, issue} keeps that step between v1's neighbours (undoes a move); {q, edit: \"drop\"} keeps a quest the cut dropped; {q, edit: \"insert\"} undoes an insert (as skip). pairs: {a, b: [accept|task|turnin, quest], why, source}: a before b. leftout: {q, guide, reason, issue}: an accept of that guide whose prerequisite only an earlier visit to the zone brings, left out for characters without it instead of brought back (read by forge guide lint, not the route build). Lines whose reason or source starts F<n> come from player reports (forge judge feedback, data/local/research/RouteFeedback.json).",
 		"include": [
-			{ "q": 1182, "reason": "Horde route, fix round 2026-11-20: Goblin Sponsorship part 4 (1182, 2,850 XP) on 40-50/01 at about 40: Baron Revilgaz gives it on the first Booty Bay stop (after Gazlowe's letter, 1180/1181), Foreman Cozzle's footlocker is in his house by Lake Nazferiti, about 9 map units off the ride from Grom'gol north to Nesingwary's camp (Cozzle 38, Venture Co. Agents 39: at or under the player there; on 30-40/03 at 33.6 they were four and five over), and the second Booty Bay stop takes it back with 1183, which Pozzik takes on 40-50/02's Mirage Raceway stop with 1186 (Razzeric, beside him).", "issue": "-" },
-			{ "q": 2876, "reason": "Horde route, fix round 2026-11-20: Ship Schedules (2876, 4,850 XP) starts from a Ship Schedule in a Pirate's Footlocker dropped by Lost Rigger Cove's Southsea pirates, which 40-50/02 works at about 45.6; Security Chief Bilgewhizzle takes it on the Steamwheedle Port stop right after. Optional (a drop); players' recordings: 11 people took and handed it in at levels 43-51.", "issue": "-" },
-			{ "q": 1261, "reason": "Horde route, fix round 2026-11-20: Marg Speaks (1261, 3,150 XP) is offered by the Bubbling Cauldron beside Kin'weelay once The Troll Witchdoctor (1240) is handed in on 40-50/01's first Grom'gol stop: taken there (the route stands at the cauldron). Its Jeweled Pendant drops from the Muckshell crabs just north of Dustwallow's dragon caves, on 40-50/03's ride back from the eggs, and Nazeer Bloodpike takes it in Brackenwall Village on that guide's last stop; Report to Zor (1262) and Service to the Horde (7541) go to Zor Lonetree on 40-50/06's first Orgrimmar stop (7,850 XP in all).", "issue": "-" },
+			{
+				"q": 1182,
+				"reason": "Horde route, fix round 2026-11-20: Goblin Sponsorship part 4 (1182, 2,850 XP) on 40-50/01 at about 40: Baron Revilgaz gives it on the first Booty Bay stop (after Gazlowe's letter, 1180/1181), Foreman Cozzle's footlocker is in his house by Lake Nazferiti, about 9 map units off the ride from Grom'gol north to Nesingwary's camp (Cozzle 38, Venture Co. Agents 39: at or under the player there; on 30-40/03 at 33.6 they were four and five over), and the second Booty Bay stop takes it back with 1183, which Pozzik takes on 40-50/02's Mirage Raceway stop with 1186 (Razzeric, beside him).",
+				"issue": "-"
+			},
+			{
+				"q": 2876,
+				"reason": "Horde route, fix round 2026-11-20: Ship Schedules (2876, 4,850 XP) starts from a Ship Schedule in a Pirate's Footlocker dropped by Lost Rigger Cove's Southsea pirates, which 40-50/02 works at about 45.6; Security Chief Bilgewhizzle takes it on the Steamwheedle Port stop right after. Optional (a drop); players' recordings: 11 people took and handed it in at levels 43-51.",
+				"issue": "-"
+			},
+			{
+				"q": 1261,
+				"reason": "Horde route, fix round 2026-11-20: Marg Speaks (1261, 3,150 XP) is offered by the Bubbling Cauldron beside Kin'weelay once The Troll Witchdoctor (1240) is handed in on 40-50/01's first Grom'gol stop: taken there (the route stands at the cauldron). Its Jeweled Pendant drops from the Muckshell crabs just north of Dustwallow's dragon caves, on 40-50/03's ride back from the eggs, and Nazeer Bloodpike takes it in Brackenwall Village on that guide's last stop; Report to Zor (1262) and Service to the Horde (7541) go to Zor Lonetree on 40-50/06's first Orgrimmar stop (7,850 XP in all).",
+				"issue": "-"
+			},
 			{
 				"q": 5726,
 				"after": [
@@ -10744,15 +10960,6 @@
 					6027
 				],
 				"reason": "Quest volume and flow (0.3.6, Horde 30-40/02): Claim Rackmore's Treasure (level 36, from 30, 2,800 XP). Rackmore's Log (36.1,30.4) lies beside Azore's tower; the silver key drops (15%) from the Drysnap crabs on the clam beds (31-35,27-35), the golden key (55%) from every Slitherblade on Sar'theris Strand, and Rackmore's Chest (30.0,8.7) stands beside the Serpent Statue. The coast is now walked once, north after Thunder Axe Fortress (log, clams, strand, statue and chest, back to Azore), about 500 yd shorter than the old coast-first order that went north twice. Every source agrees (page, Questie, TDB loot, any race); three recorded players of three races completed it.",
-				"issue": "-"
-			},
-			{
-				"q": 1063,
-				"after": [
-					"turnin",
-					1062
-				],
-				"reason": "Horde 0.4.0 audit, round 2: The Elder Crone chain (1063, 1064, 1065, 1066, 1067, 1086; 7,915 XP, levels 18-23, all at or under the players) is taken from Seereth Stonebreak with 1062's hand-in at the end of 02-the-barrens and done on stops the route makes: 05 flies back from Zoram'gar by Thunder Bluff (Magatha, Zamah) on its way to Orgrimmar, 06 takes Lydon's vials from the Syndicate Shadow Mages (21-22) on its Durnholde walk, 04's Thunder Bluff stop hands in Lydon's toxin and takes the Toxic Fogger, placed on the Venture Co. Copter Pad beside Gerenzo's tower on 04's Windshear trip, and 07's Thunder Bluff stop hands it in. Level model: route about 20 minutes shorter, the 12-30 band ends about 0.2 level higher.",
 				"issue": "-"
 			},
 			{
@@ -12319,7 +12526,10 @@
 			},
 			{
 				"q": 3378,
-				"after": ["turnin", 3377],
+				"after": [
+					"turnin",
+					3377
+				],
 				"reason": "#2915 (Soggy): Prayer to Elune's second part (5,900 XP), taken from Zamael Lunthistle right after the first part's hand-in, under the same group choice (when group 3377). Its page drops from the Twilight elites of his camp (Dark Shamans, Fire Guards, Geomancers and Idolaters, about one in five), so the group gets it on the same run, and Astarii Starseeker takes it on the 50-60 Felwood guide's Darnassus stop, which walks through the Temple of the Moon anyway. Left out, the guide suggested abandoning it after the group's first part.",
 				"issue": "#2915"
 			},
@@ -12582,13 +12792,19 @@
 			},
 			{
 				"q": 4244,
-				"after": ["turnin", 4243],
+				"after": [
+					"turnin",
+					4243
+				],
 				"reason": "Chasing A-Me 01 (4244): A-Me 01 takes a Mithril Casing (10561) right where part 1 is handed in; the guides' Gadgetzan tip tells players to buy one for this chain, which the route then never took (#5517). Players' recordings to 2026-12-07: 71 people took 4244 at A-Me 01. Its step holds only a player with the casing (guide-fixes 5517-a-me-casing).",
 				"issue": 5517
 			},
 			{
 				"q": 4245,
-				"after": ["turnin", 4244],
+				"after": [
+					"turnin",
+					4244
+				],
 				"reason": "Chasing A-Me 01 (4245): the escort from Ironstone Plateau back to Karna Remtravel at Marshal's Refuge, offered once 4244 is handed in. Players' recordings to 2026-12-07: 29 people handed it in to Karna (#5517).",
 				"issue": 5517
 			}
@@ -13264,8 +13480,8 @@
 				"q": 4973,
 				"reason": "#3001 (Edet): the second Counting Out Time is repeatable (575 XP for five more watches), and the game never flags a repeatable quest as completed, so after a relog the guide could not tell it had been handed in and went back to it. The repeat leaves the leveling route; the first Counting Out Time (4972) stays.",
 				"issue": "#3001"
-		},
-		{
+			},
+			{
 				"q": 8464,
 				"faction": "Alliance",
 				"reason": "0.4.2 danger gate: Winterfall Activity sends the player into Winterfall Village east of Everlook for eight Ursa (57-58) and eight Shaman (56-57); the Alliance route reaches it at about 54.4 by the level model (Tanaris, Un'Goro Crater, Felwood & Winterspring guide), so the Ursa stand about three levels over the player. Players' recordings agree it doesn't fit there: 26 people took it (at 49.7-55.5), 6 finished it (at 54.1-59.6) and 7 abandoned it. The route has no later Winterspring stop near Salfa, so it is left out with its follow-up 8469 (the Horde route does it in its last Felwood guide at about 59).",
@@ -13294,6 +13510,18 @@
 				"faction": "Alliance",
 				"reason": "To Serve Kum'isha (2521) is the old version of the quest: in players' recordings Kum'isha the Collector refused it to 51 people of level 45 or more (38 established) and gave her Forever version (93685) only after The Found One (93684, from Magtoor in the Swamp of Sorrows). The Burning Steppes guide asked for 2521 when a Flawless Draenethyst Sphere dropped, a quest she never gives; the chain behind 93685 is not on the route.",
 				"issue": "#4597"
+			},
+			{
+				"q": 1063,
+				"faction": "Horde",
+				"reason": "Dropping The Elder Crone (1063) removes the 6-10 minute Zoram'gar -> Thunder Bluff -> Orgrimmar flight detour in 05-stonetalon-mountains for 1,015 XP on the spot; Horde flies direct Zoram'gar -> Orgrimmar instead and visits Thunder Bluff naturally in 04-the-barrens and 07-ashenvale.",
+				"issue": "-"
+			},
+			{
+				"q": 3923,
+				"faction": "Horde",
+				"reason": "Rilli Greasygob (3923, 340 XP) is skipped; in 02-the-barrens players finish Ishamuhale and Ratchet/Northwatch first, fly Ratchet -> Orgrimmar for level 20 training, and hearth back to the Crossroads without overflying the Crossroads.",
+				"issue": "-"
 			}
 		],
 		"revert": [

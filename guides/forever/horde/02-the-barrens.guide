@@ -713,7 +713,6 @@ step Wenikee Boltbucket
   zone The Barrens
   tip West from the mine to Wenikee's camp, then south down the road to the Crossroads.
   turnin 3922
-  accept 3923 only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- Keep it: Rilli Greasygob is in Orgrimmar's Valley of Honor, on the Orgrimmar trip at 20
 
 step the Crossroads
   zone The Barrens
@@ -760,14 +759,6 @@ step Agama'gor
   collect 5099 optional               -- Hoof of Lakota'mani
   accept 883 optional
 
-step Level 20
-  only Warrior,Rogue,Priest,Shaman,Warlock
-  when level<20
-  zone The Barrens
-  tip Orgrimmar's level 20 class quests come right after the Crossroads, and they are offered only from 20. Still short of 20? The Bristleback Geomancers (19-20) hold Agama'gor around you: kill them until level 20. Or, with a group, run the Wailing Caverns dungeon instead.
-  goto 41.6,45.8 map 1413 "Bristleback Geomancers"
-  level 20 grind 3263                 -- grind on Bristleback Geomancer
-
 step The Crossroads
   zone The Barrens
   tip North up the Gold Road to the Crossroads: Tonga Runetotem at the south gate, Mankrik by the inn, Korran west of the north gate. Keep the Blood Shard: Mangletooth takes it on the next stop in Camp Taurajo.
@@ -778,12 +769,55 @@ step The Crossroads
   accept 95774                        -- Mankrik offers Her Name Is Olgra once Lost in Battle is handed in
   note Korran's Egg Hunt waits for this guide's last Crossroads stop: its eggs come on the next Barrens guide's walk south, at about 25.
 
+# ---------------------------------------------------------------- Ratchet and Northwatch Hold before Orgrimmar
+
+step Ishamuhale
+  tip Head east from the Crossroads toward Ratchet. Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, then use it at the Dead Tree north-west of Ratchet, north of the road, and be ready when he arrives.
+  collect 10338                       -- Fresh Zhevra Carcass, from any zhevra; Zhevra Chargers graze around the tree
+  use 10338 quest 882.1 @59.95,30.21  -- At the Dead Tree: summons Ishamuhale
+  collect 5101 quest 882.1
+
+step Ratchet
+  turnin 896                          -- Wharfmaster Dizzywig
+  turnin 863                          -- Sputtervalve
+  turnin 865                          -- Mebok Mizzyrix
+  accept 891                          -- Captain Thalo'thas Brightsun
+  vendor nearest
+
+step Northwatch Hold: kill these as you meet them
+  zone The Barrens
+  tip South along the beach past the pirate camp to Northwatch Hold, on the coast. The Theramore Marines and Preservers (15-16) drop the medals; Captain Fairmount (20) and the two cannoneers (19) stand in the keep and on its walls.
+  tip Careful: Each named target is linked to a healer and guards, and Fairmount has three extra marines with her. Killing the healer first makes the fight easier.
+  collect 5078 quest 891.4
+  kill 3393 quest 891.1               -- On the top floor
+  kill 3455 quest 891.2               -- On the top floor
+  kill 3454 quest 891.3               -- Upstairs
+
+step Free From the Hold
+  tip Gilthares Firebough is chained inside the hold. Talk to him to start the escort and stay close: Theramore soldiers attack on the way out. He walks you back to Ratchet.
+  accept 898                          -- Inside
+
+step Ratchet
+  goto 62.3,39.1
+  complete 898
+
+step Ratchet
+  turnin 898                          -- Captain Thalo'thas Brightsun
+  turnin 891
+
+step Ratchet: Wailing Caverns quests
+  when dungeon "Wailing Caverns"
+  tip Your Wailing Caverns quests, if you have not taken them yet: Mebok Mizzyrix beside the WANTED poster, Crane Operator Bigglefuzz on the dock by the flight master. The run is later in this guide, after Hezrul.
+  accept 1491                         -- Mebok Mizzyrix
+  accept 959                          -- Crane Operator Bigglefuzz
+
 # ---------------------------------------------------------------- Orgrimmar at 20
 
 step Fly to Orgrimmar
   only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
   zone The Barrens
-  tip Train your level 20 ranks in Orgrimmar now: fly from Devrak on the Crossroads' tower.
+  tip Train your level 20 ranks in Orgrimmar now: fly from Bragok in Ratchet, then hearth back to the Crossroads.
+  goto 63.1,37.1 "Ratchet flight master"
   fly "Orgrimmar"
   zone Orgrimmar
 
@@ -794,13 +828,6 @@ step Orgrimmar
   train class
   accept 1823 only Warrior            -- Sorek
   accept 1528 only Shaman             -- Searn Firewarder
-
-step Valley of Honor
-  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
-  zone Orgrimmar
-  when onquest 3923
-  tip Rilli Greasygob stands by the Valley of Honor's water, east of the Drag.
-  turnin 3923                         -- Rilli Greasygob
 
 step Shenthul
   only Rogue
@@ -833,10 +860,10 @@ step Ur'kyo
   turnin 5680 direct only Troll -- Ur'kyo: Shadowguard
   accept 5646 only Undead             -- Ur'kyo: Aelthalyste in the Undercity, two guides on
 
-step Crossroads flight master
+step Ratchet flight master
   only Paladin
   zone The Barrens
-  goto 51.5,30.4 "Crossroads flight master"
+  goto 63.1,37.1 "Ratchet flight master"
 
 step Thunder Bluff
   only Paladin
@@ -846,15 +873,15 @@ step Thunder Bluff
   getfp "Thunder Bluff" npc 2995      -- Tal
   train class
 
-step Crossroads flight master
+step Ratchet flight master
   only Druid
   zone The Barrens
-  goto 51.5,30.4 "Crossroads flight master"
+  goto 63.1,37.1 "Ratchet flight master"
 
 step The Great Cat Spirit
   only Druid
   zone Thunder Bluff
-  tip Fly from the Crossroads to Thunder Bluff and train your level 20 ranks: Turak Runetotem is on Elder Rise. Cat Form and Cure Poison follow in Moonglade on the same trip, then Bunthen Plainswind flies you back here and on to Ratchet.
+  tip Fly from Ratchet to Thunder Bluff and train your level 20 ranks: Turak Runetotem is on Elder Rise. Cat Form and Cure Poison follow in Moonglade on the same trip, then Bunthen Plainswind flies you back here and you hearth to the Crossroads.
   fly "Thunder Bluff"
   train class
   level 20
@@ -922,68 +949,23 @@ step Turak Runetotem
   turnin 98362 only Skyborne,Tauren -- Turak Runetotem: Cat Form
 
 step Fly to Ratchet
-  only Druid,Paladin
-  zone Thunder Bluff
-  tip Fly from Thunder Bluff on to Ratchet.
-  goto 46.7,49.9 "Thunder Bluff flight master"
-  fly "Ratchet"
-  zone The Barrens
-
-step Fly to Ratchet
-  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
+  only Shaman
   zone Orgrimmar
-  tip Fly on to Ratchet from Doras on the tower in the Valley of Strength.
+  tip Fly to Ratchet for Islen Waterseer on the hill south of town, then hearth back to the Crossroads.
   goto 45.3,63.7 "Orgrimmar flight master"
   fly "Ratchet"
   zone The Barrens
 
-step Ratchet
-  turnin 896                          -- Wharfmaster Dizzywig
-  turnin 863                          -- Sputtervalve
-  turnin 865                          -- Mebok Mizzyrix
-  accept 891                          -- Captain Thalo'thas Brightsun
-  vendor nearest
-
-# ---------------------------------------------------------------- Northwatch Hold at 21
-
-step Northwatch Hold: kill these as you meet them
-  zone The Barrens
-  tip South along the beach past the pirate camp to Northwatch Hold, on the coast. The Theramore Marines and Preservers (15-16) drop the medals; Captain Fairmount (20) and the two cannoneers (19) stand in the keep and on its walls.
-  tip Careful: Each named target is linked to a healer and guards, and Fairmount has three extra marines with her. Killing the healer first makes the fight easier.
-  collect 5078 quest 891.4
-  kill 3393 quest 891.1               -- On the top floor
-  kill 3455 quest 891.2               -- On the top floor
-  kill 3454 quest 891.3               -- Upstairs
-
-step Free From the Hold
-  tip Gilthares Firebough is chained inside the hold. Talk to him to start the escort and stay close: Theramore soldiers attack on the way out. He walks you back to Ratchet.
-  accept 898                          -- Inside
-
-step Ratchet
-  goto 62.3,39.1
-  complete 898
-
-step Ratchet
-  turnin 898                          -- Captain Thalo'thas Brightsun
-  turnin 891
-
-step Ratchet: Wailing Caverns quests
-  when dungeon "Wailing Caverns"
-  tip Your Wailing Caverns quests, if you have not taken them yet: Mebok Mizzyrix beside the WANTED poster, Crane Operator Bigglefuzz on the dock by the flight master. The run is later in this guide, after Hezrul.
-  accept 1491                         -- Mebok Mizzyrix
-  accept 959                          -- Crane Operator Bigglefuzz
-
 step Islen Waterseer
   only Shaman
-  tip Islen waits on the hill south of Ratchet, on your way north.
+  tip Islen waits on the hill south of Ratchet.
   turnin 1528
   accept 1530
 
-step Ishamuhale
-  tip Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, then use it at the Dead Tree north-west of Ratchet, north of the road to the Crossroads, and be ready when he arrives.
-  collect 10338                       -- Fresh Zhevra Carcass, from any zhevra; Zhevra Chargers graze around the tree
-  use 10338 quest 882.1 @59.95,30.21  -- At the Dead Tree: summons Ishamuhale
-  collect 5101 quest 882.1
+step Hearth to the Crossroads
+  zone The Barrens
+  tip Hearth back to the Crossroads (if your hearthstone is on cooldown, fly to the Crossroads instead).
+  hearth "The Crossroads"
 
 step Gazrog
   only Warlock
@@ -1241,7 +1223,6 @@ step Seereth Stonebreak
   zone The Barrens
   tip East along the road to Seereth and Makaba's camp, on the way back out of Stonetalon.
   turnin 1062                         -- Seereth Stonebreak
-  accept 1063                         -- Seereth Stonebreak: The Elder Crone, Magatha in Thunder Bluff, on the next guide's way back from Zoram'gar
   turnin 6629                         -- Makaba Flathoof
   turnin 6523                         -- Makaba Flathoof
   accept 6401                         -- Makaba Flathoof: keep it, Tammra Windfield at Sun Rock Retreat in the Barrens & Stonetalon guide

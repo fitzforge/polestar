@@ -3418,6 +3418,54 @@
 			"at": { "map": 1412, "x": 52.0, "y": 62.1, "frame": "era" },
 			"note": "Mazzranache's Swoop Gizzard is collected alongside Swoop Hunting at level 6-7 south of Bloodhoof Village. Pinning to Wiry Swoops (5-7) keeps players away from level 8-10 Taloned Swoops.",
 			"source": { "kind": "client", "ref": "Wiry Swoop (2969, levels 5-7) spawns on map 1412 at 51.99,62.13 (era frame), clear of Taloned Swoops (2971, levels 8-10)" }
+		},
+		{
+			"id": "ashenvale-outrunners-6503",
+			"faction": "Horde",
+			"quest": 6503,
+			"objective": 1,
+			"at": { "map": 1440, "x": 71.0, "y": 72.6, "frame": "era" },
+			"note": "Ashenvale Outrunners (23-24) patrol the woods south-west of the Warsong lumber camp. The previous pin at 72.5,69.5 sat right on Sharptalon (31) and close to Severed Sleepers (28-29); 71.0,72.6 stays clear of both.",
+			"source": { "kind": "client", "ref": "Ashenvale Outrunner (12856, levels 23-24) spawns on map 1440 at 70.97,72.60 (era frame), clear of Sharptalon (12676, 31) and Severed Sleeper (3801, 28-29)" }
+		},
+		{
+			"id": "hillsbrad-peasants-528",
+			"faction": "Horde",
+			"quest": 528,
+			"objective": 1,
+			"at": { "map": 1424, "x": 35.4, "y": 42.0, "frame": "era" },
+			"note": "Battle of Hillsbrad's peasants work the eastern fields north of the road, away from Hillsbrad town hall where Magistrate Burnside (30) stands and caused repeated player deaths.",
+			"source": [
+				{ "kind": "client", "ref": "Hillsbrad Peasant (2267, levels 23-25) spawns on map 1424 at 35.4,42.0 (era frame), clear of Magistrate Burnside (2335, 30)" },
+				{ "kind": "recording", "ref": "players' recordings: 47 players died within 60 yd around Hillsbrad Fields on 528.1 (9 directly to Magistrate Burnside)" }
+			]
+		},
+		{
+			"id": "barrens-baeldun-ramparts-846-1",
+			"faction": "Horde",
+			"quest": 846,
+			"objective": 1,
+			"at": { "map": 1413, "x": 48.5, "y": 83.8, "frame": "era" },
+			"note": "Revenge of Gann's items drop from Bael'dun Soldiers (23-24) and Riflemen (24-25) on the outer western ramparts, keeping solo players clear of General Twinbraid (30) inside the fortress.",
+			"source": { "kind": "client", "ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range" }
+		},
+		{
+			"id": "barrens-baeldun-ramparts-846-2",
+			"faction": "Horde",
+			"quest": 846,
+			"objective": 2,
+			"at": { "map": 1413, "x": 48.5, "y": 83.8, "frame": "era" },
+			"note": "Revenge of Gann's items drop from Bael'dun Soldiers (23-24) and Riflemen (24-25) on the outer western ramparts, keeping solo players clear of General Twinbraid (30) inside the fortress.",
+			"source": { "kind": "client", "ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range" }
+		},
+		{
+			"id": "barrens-baeldun-ramparts-846-3",
+			"faction": "Horde",
+			"quest": 846,
+			"objective": 3,
+			"at": { "map": 1413, "x": 48.5, "y": 83.8, "frame": "era" },
+			"note": "Revenge of Gann's items drop from Bael'dun Soldiers (23-24) and Riflemen (24-25) on the outer western ramparts, keeping solo players clear of General Twinbraid (30) inside the fortress.",
+			"source": { "kind": "client", "ref": "Bael'dun Soldier (3376, 23-24) spawns on map 1413 at 48.5,83.8 (era frame), outside General Twinbraid's (3414, 30) range" }
 		}
 	]
 }

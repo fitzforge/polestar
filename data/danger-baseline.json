@@ -2043,45 +2043,6 @@
 			"evidence": "route level 25.3; Bloodfury Ripper 26-26; recordings (2026-11-11): done by 33 people at 22-30 (median 26), 2 people died within 60 yd (median level 24), 6 abandoned"
 		},
 		{
-			"key": "forever/horde/04-the-barrens.guide|collect 846.1|over",
-			"guide": "forever/horde/04-the-barrens.guide",
-			"goal": "collect 846.1",
-			"kind": "over",
-			"title": "Bael'dun fortress",
-			"level": 25.2,
-			"mobs": [
-				"General Twinbraid 30-30 x4"
-			],
-			"reason": "warned at the step: its tip names General Twinbraid",
-			"evidence": "route level 25.2 (the southern Barrens first since the Horde 21-30 audit); General Twinbraid 30-30 x4; recordings (2026-11-13): done by 27 people at 21-28 (median 26), 4 people died within 60 yd (median level 23, to Bael'dun Riflemen), 2 abandoned"
-		},
-		{
-			"key": "forever/horde/04-the-barrens.guide|collect 846.2|over",
-			"guide": "forever/horde/04-the-barrens.guide",
-			"goal": "collect 846.2",
-			"kind": "over",
-			"title": "Bael'dun fortress",
-			"level": 25.2,
-			"mobs": [
-				"General Twinbraid 30-30 x4"
-			],
-			"reason": "warned at the step: its tip names General Twinbraid",
-			"evidence": "route level 25.2 (the southern Barrens first since the Horde 21-30 audit); General Twinbraid 30-30 x4; recordings (2026-11-13): done by 27 people at 21-28 (median 26), 4 people died within 60 yd (median level 23, to Bael'dun Riflemen), 2 abandoned"
-		},
-		{
-			"key": "forever/horde/04-the-barrens.guide|collect 846.3|over",
-			"guide": "forever/horde/04-the-barrens.guide",
-			"goal": "collect 846.3",
-			"kind": "over",
-			"title": "Bael'dun fortress",
-			"level": 25.2,
-			"mobs": [
-				"General Twinbraid 30-30 x4"
-			],
-			"reason": "warned at the step: its tip names General Twinbraid",
-			"evidence": "route level 25.2 (the southern Barrens first since the Horde 21-30 audit); General Twinbraid 30-30 x4; recordings (2026-11-13): done by 27 people at 21-28 (median 26), 4 people died within 60 yd (median level 23, to Bael'dun Riflemen), 2 abandoned"
-		},
-		{
 			"key": "forever/horde/05-stonetalon-mountains.guide|kill 95981.2|over",
 			"guide": "forever/horde/05-stonetalon-mountains.guide",
 			"goal": "kill 95981.2",
@@ -2106,19 +2067,6 @@
 			],
 			"reason": "warned at the step: its tip names High Order Mage",
 			"evidence": "route level 22.7; High Order Mage 30-30 x3; recordings (2026-11-13): done by 29 people (median 20.78), 2 died within 60 yd, 9 abandoned. Forever's spawn data puts High Order Mages (30) along the Ambermill road among the Dalaran Watchers and Wizards; none of the named killers of the 30 people who died on that stretch (recordings, all versions) is a High Order Mage (Dalaran Mages, Wizards, Serpents, Conjurors 14-20); the step's tip now names them"
-		},
-		{
-			"key": "forever/horde/06-hillsbrad-foothills.guide|kill 528.1|over",
-			"guide": "forever/horde/06-hillsbrad-foothills.guide",
-			"goal": "kill 528.1",
-			"kind": "over",
-			"title": "Hillsbrad Fields: kill these as you meet them",
-			"level": 24.1,
-			"mobs": [
-				"Magistrate Burnside 30-30 x2"
-			],
-			"reason": "players do it (27 people, median 26); the 8 who died there fought other mobs (Hillsbrad Councilman, Hillsbrad Peasant, Hillsbrad Footman, Clerk Horrace Whitesteed), not Magistrate Burnside",
-			"evidence": "route level 24.1; Magistrate Burnside 30-30 x2; recordings (2026-11-11): done by 27 people at 23-33 (median 26), 8 people died within 60 yd (median level 25), 2 abandoned"
 		},
 		{
 			"key": "forever/horde/06-hillsbrad-foothills.guide|collect 30.1|over",
@@ -6523,19 +6471,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 26.2; Vengeful Ancient 29-30; data change: points Vengeful Ancient(1->12) level Vengeful Ancient(30->29); recordings (2026-11-17): done by 49 (median 26.12), deaths 3, abandons 11"
-		},
-		{
-			"key": "forever/horde/05-stonetalon-mountains.guide|kill 6503.1|over",
-			"guide": "forever/horde/05-stonetalon-mountains.guide",
-			"goal": "kill 6503.1",
-			"kind": "over",
-			"title": "Ashenvale Outrunners",
-			"level": 22.2,
-			"mobs": [
-				"Severed Sleeper 28-29 x2"
-			],
-			"reason": "the Severed druids' camp (28-30) sits at the south-east edge of the Ashenvale Outrunners' woods (23-24), off to the side of the goal's point at 72.5,69.5; one of the goal's spots lies beside it, and the tip sends the player south and south-east of the lumber camp",
-			"evidence": "route level 22.2; Severed Sleeper 28-29 x2; no Horde player in the archive died to a Severed mob (2 Alliance deaths at 77,74); the step is new since 0.4.0.1 (`when onquest 6503`); recordings (2026-11-17): done by 62 (median 26.23), deaths 3, abandons 5"
 		},
 		{
 			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1147.3|over",
