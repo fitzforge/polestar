@@ -2033,6 +2033,7 @@ L["1 earlier level saved: /polestar xp all"] = "이전 레벨 1개 저장됨: /p
 L["%d earlier levels saved: /polestar xp all"] = "이전 레벨 %d개 저장됨: /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "아직 저장된 완료 레벨이 없습니다. 각 레벨은 다음 레벨에 도달하면 저장됩니다."
 L["%d levels: %s, %s, %s"] = "%d 레벨: %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "수리비가 부족합니다 (%s)."
@@ -2273,6 +2274,8 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 L["One-Hand"] = "한손"
 
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "제출할 수 있는 완료된 퀘스트의 경험치를 게임 경험치 바와 툴팁에 표시합니다. 바를 오른쪽 클릭해 포함할 퀘스트를 선택하세요."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "얼라이언스 전용"
@@ -2970,6 +2973,11 @@ L["%d steps skipped"] = "%d개 단계 건너뜀"
 L["Takes the guide's check off the list."] = "가이드의 완료 표시를 목록에서 지웁니다."
 L["Moved on before its end? The list shows it finished."] = "끝나기 전에 넘어갔나요? 목록에는 완료로 표시됩니다."
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "가이드 창 전용: 크기 비율과 글자 크기. 우클릭하면 크기 비율이 초기화됩니다."
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "애완동물"
@@ -3874,6 +3882,8 @@ L["Turkish"] = "터키어"
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "공격대 경보"
