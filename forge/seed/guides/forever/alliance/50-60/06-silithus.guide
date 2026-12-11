@@ -72,9 +72,20 @@ step Jaron's Wagon
 step Ranshalla
   when onquest 979
   zone Winterspring
-  tip Just east of Mazthoril: find Ranshalla by the campfire and escort her into Owl Wing Thicket to light the five braziers at the Altar of Elune.
+  tip Just east of Mazthoril: find Ranshalla by the campfire.
   turnin 979                          -- Ranshalla
   accept 4901                         -- Guardians of the Altar
+
+step Ranshalla: Guardians of the Altar
+  when turnedin 979
+  when available 4901
+  zone Winterspring
+  accept 4901                         -- Guardians of the Altar
+
+step Escort Ranshalla
+  when onquest 4901
+  zone Winterspring
+  tip Escort Ranshalla into Owl Wing Thicket to light the five braziers at the Altar of Elune.
   complete 4901 @64.85,63.73 map 1452 -- Escort Ranshalla to the Altar of Elune
 
 step Frostwhisper Gorge
@@ -103,6 +114,16 @@ step Umi Rumplesnicker
   tip Hand the Pristine Yeti Horns to Umi Rumplesnicker, take her Mechanical Yeti and scare Legacki right here in Everlook (Sprinkle and Quixxil come on the way south).
   turnin 977                          -- Umi Rumplesnicker
   accept 5163                         -- Are We There, Yeti? part 3: scare Legacki right here, then Sprinkle and Quixxil on the way south
+
+step Umi Rumplesnicker: Mechanical Yeti
+  when turnedin 977
+  when available 5163
+  zone Winterspring
+  accept 5163                         -- Are We There, Yeti? part 3
+
+step Scare Legacki
+  when onquest 5163
+  zone Winterspring
   use 12928 quest 5163.1 @61.5,38.6 map 1452
   kill 10978 quest 5163.1 @61.5,38.6 map 1452 "Scare Legacki with Umi's Mechanical Yeti"
 
@@ -117,6 +138,12 @@ step Donova Snowden: Mystery Goo
   zone Winterspring
   tip Ride west along the road to Donova's camp beside Frostfire Hot Springs to hand in Mystery Goo and pick up Toxic Horrors.
   turnin 5085                         -- Donova Snowden
+  accept 5086                         -- Toxic Horrors: just south of Timbermaw Hold's Felwood mouth
+
+step Donova Snowden: Toxic Horrors
+  when turnedin 5085
+  when available 5086
+  zone Winterspring
   accept 5086                         -- Toxic Horrors: just south of Timbermaw Hold's Felwood mouth
 
 step Salfa
@@ -178,6 +205,12 @@ step Shadow Hold: Rakaiah and A Final Blow
   kill 9860 quest 5242.2              -- Salia, below ground
   collect 13207 quest 5242.3          -- Shadow Lord Fel'dan; below ground
 
+step Remains of Trey Lightforge
+  when turnedin 5204
+  when available 5385
+  zone Felwood
+  accept 5385                         -- Remains of Trey Lightforge, below ground
+
 step The Emerald Sanctuary
   when onquest 4906,939,5242,5385
   zone Felwood
@@ -232,6 +265,13 @@ step Marshal's Refuge: Linken's Adventure and Quixxil
   kill 10977 quest 5163.3 "Scare Quixxil with Umi's Mechanical Yeti"
   turnin 4005                         -- J.D. Collie, below ground
   accept 3961
+  turnin 3961                         -- Linken
+
+step J.D. Collie: Linken's Adventure
+  when turnedin 4005
+  when available 3961
+  zone Un'Goro Crater
+  accept 3961                         -- J.D. Collie, below ground
   turnin 3961                         -- Linken
 
 step Fly to Gadgetzan for Pestlezugg

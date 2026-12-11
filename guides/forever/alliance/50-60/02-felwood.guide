@@ -156,6 +156,13 @@ step Daryn Lightwind
   turnin 2944
   accept 2943                         -- Return to Troyas: Feathermoon Stronghold, next on this guide
 
+step Daryn Lightwind: Return to Troyas
+  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart.
+  when turnedin 2944
+  when available 2943
+  zone Teldrassil
+  accept 2943                         -- Return to Troyas: Feathermoon Stronghold, next on this guide
+
 step Portal to Darnassus
   zone Teldrassil
   goto 55.9,89.3 "Portal to Darnassus"

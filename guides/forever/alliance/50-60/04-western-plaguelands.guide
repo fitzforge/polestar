@@ -42,6 +42,12 @@ step Rut'theran Village
   turnin 978                          -- Erelas Ambersky
   accept 979                          -- Find Ranshalla: worked from Everlook on the Silithus guide at 59+: keep it
 
+step Erelas Ambersky: Find Ranshalla
+  zone Teldrassil
+  when turnedin 978
+  when available 979
+  accept 979                          -- Find Ranshalla: worked from Everlook on the Silithus guide at 59+: keep it
+
 step Portal to Darnassus
   skipto chillwind when !onquest 978,3461,3764,4512,5216,5245,6028,6030,96812
   zone Teldrassil
@@ -644,6 +650,12 @@ step Flint Shadowmore
   when onquest 6185
   zone Western Plaguelands
   turnin 6185                         -- Flint Shadowmore
+  accept 6186                         -- Highlord Bolvar in Stormwind, on the way out of this guide
+
+step Flint Shadowmore: The Blightcaller Cometh
+  when turnedin 6185
+  when available 6186
+  zone Western Plaguelands
   accept 6186                         -- Highlord Bolvar in Stormwind, on the way out of this guide
 
 step Fly to Stormwind
