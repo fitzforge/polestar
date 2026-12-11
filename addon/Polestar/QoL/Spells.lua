@@ -243,11 +243,15 @@ function Spells.CheckLevel(level, from)
 	if held then
 		from, held = math.min(from, held), nil
 	end
+	if waiting then
+		-- A ding already waiting for the fight to end keeps its levels even if a
+		-- second ding's timer fires out of combat before PLAYER_REGEN_ENABLED.
+		from, level, waiting = math.min(from, waiting.from), math.max(level, waiting.level), nil
+	end
 	if C.InCombat() then
 		waiting = { from = from, level = level }
 		return false
 	end
-	waiting = nil
 	local list = {}
 	for l = from, level do
 		for _, s in ipairs(Spells.NewAt(l)) do list[#list + 1] = s end
