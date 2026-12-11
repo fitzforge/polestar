@@ -12,10 +12,10 @@ next forever/alliance/30-40/01-hillsbrad-foothills
 # Added here: Look to the Stars (181), The Weathered Grave (225).
 # Since 2026-11-07 the Wetlands and Ashenvale's 27-32 quests come before this guide (06-wetlands).
 # Thousand Needles' Mirage Raceway is done at 33-34 with Dustwallow Marsh, in 30-40/03.
-# Fix round 2026-11-20: 05-duskwood finishes The Night Watch (57), the Insane Ghoul (177) and, from level 28, Proving
-# Your Worth (323) on Duskwood's second visit, and takes The Night Watch's third part (58) and Look to the Stars (181)
-# there: this guide hands 58 in on its first Darkshire stop when it is done, and keeps every step of those quests for a
-# character who arrives without them.
+# Fix round 2026-11-20: 05-duskwood finishes The Night Watch (57) and the Insane Ghoul (177) on Duskwood's second visit,
+# and takes The Night Watch's third part (58), Look to the Stars (181) and Proving Your Worth (323) there: this guide
+# hands 58 in on its first Darkshire stop when it is done, works 323 on the northern graves away from Mor'Ladim (35,
+# elite), and keeps every step of those quests for a character who arrives without them.
 
 step Duskwood
   zone Duskwood
@@ -99,13 +99,12 @@ step Abercrombie
 
 step Raven Hill Cemetery: kill these as you meet them
   zone Duskwood
-  tip The Plague Spreaders walk the northern half of the Raven Hill Cemetery. Mor'Ladim, an elite, wanders the graves: keep away from him.
-  tip Skeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of Sven's camp.
-  tip Careful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs.
+  tip The Plague Spreaders walk the northern half of the Raven Hill Cemetery. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of Mor'Ladim's (35, elite) southern patrol loop and away from Commander Felstrom (32, rare).
+  tip Careful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge.
   kill 604 quest 58                       -- Plague Spreader
-  kill 785 quest 323                      -- Skeletal Warder
-  kill 1110 quest 323                     -- Skeletal Raider
-  kill 787 quest 323                      -- Skeletal Healer
+  kill 785 quest 323 @16.8,30.1 map 1431 era  -- Skeletal Warder (northern graves, away from Mor'Ladim)
+  kill 1110 quest 323 @16.9,31.3 map 1431 era -- Skeletal Raider (northern graves)
+  kill 787 quest 323 @16.8,29.0 map 1431 era  -- Skeletal Healer (northern graves)
   accept 79362 item 281147 optional       -- Only if a Lost Knight dropped Grant's Shield: right-click it
   collect 281146 quest 79362.1 optional   -- Grant's Mace, from the skeletons
 

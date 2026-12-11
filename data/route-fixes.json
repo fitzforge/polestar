@@ -6770,6 +6770,30 @@
 				],
 				"faction": "Alliance",
 				"why": "Finish Ursal the Mauler and level 10 training before heading north-west to the Oracle Glade so players reach level 11 before fighting Lady Sathrah (level 12)."
+			},
+			{
+				"a": [
+					"turnin",
+					148
+				],
+				"b": [
+					"turnin",
+					101
+				],
+				"faction": "Alliance",
+				"why": "Finish The Totem of Infliction's Ghoul Fangs and Skeleton Fingers in 05-duskwood at about level 28 (alongside The Night Watch 57) instead of entering Raven Hill Cemetery at level 26 in 04-redridge-mountains."
+			},
+			{
+				"a": [
+					"turnin",
+					134
+				],
+				"b": [
+					"task",
+					323
+				],
+				"faction": "Alliance",
+				"why": "Work Proving Your Worth on the Duskwood return (07-thousand-needles) at about level 31 on the northern graves away from Mor'Ladim, instead of at level 28 in 05-duskwood."
 			}
 		],
 		"notes": [

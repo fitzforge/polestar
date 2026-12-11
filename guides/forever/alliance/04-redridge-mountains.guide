@@ -265,16 +265,9 @@ step The Hushed Bank: kill these as you meet them
   collect 2251 x6                         -- Gooey Spider Leg: keep the ones these spiders drop, for Chef Grual in Darkshire
 
 step Abercrombie
-  tip The hermit's shack stands in the woods north-east of the Raven Hill Cemetery.
+  tip The hermit's shack stands in the woods north-east of the Raven Hill Cemetery. Leave the cemetery's ghouls and skeletons for the next Duskwood guide.
   turnin 165
   accept 148
-
-step Raven Hill Cemetery: kill these as you meet them
-  zone Duskwood
-  tip The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. Mor'Ladim, an elite, wanders the graves: keep away from him.
-  tip Careful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it.
-  collect 1129 quest 101                  -- Ghoul Fang
-  collect 2378 quest 101                  -- Skeleton Finger
 
 # ---------------------------------------------------------------- Back east
 
@@ -299,7 +292,6 @@ step Darkshire
   accept 173                              -- Calor, by the town hall
 
 step Madame Eva
-  turnin 101                              -- Madame Eva, inside
   turnin 148
   accept 149
   vendor nearest optional

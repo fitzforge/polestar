@@ -3779,6 +3779,109 @@
 					"ref": "players' recordings (v0.4+): 5 deaths within 60 yd at 31.7,86.3 including kills by Stonevault Cave Hunters"
 				}
 			]
+		},
+		{
+			"id": "alliance-1-40-duskwood-totem-ghoul-fang",
+			"faction": "Alliance",
+			"quest": 101,
+			"objective": 1,
+			"at": {
+				"map": 1431,
+				"x": 23.8,
+				"y": 39.2,
+				"frame": "era"
+			},
+			"note": "The Totem of Infliction: pin Ghoul Fang to the Flesh Eaters (level 24-25) on the eastern edge of Raven Hill Cemetery in 05-duskwood (around level 28), away from Mor'Ladim (35 elite) and deeper 27-30 ghouls.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1431: Flesh Eater (3, level 24-25) at 23.81,39.21; clear of Mor'Ladim (522) and Eliza"
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings (v0.4+): 11 deaths within 60 yd when worked at level 26 in 04-redridge-mountains"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-duskwood-totem-skeleton-finger",
+			"faction": "Alliance",
+			"quest": 101,
+			"objective": 3,
+			"at": {
+				"map": 1431,
+				"x": 16.8,
+				"y": 47.1,
+				"frame": "era"
+			},
+			"note": "The Totem of Infliction: pin Skeleton Finger to the Skeletal Fiends and Horrors (level 23-25) on the southern edge of Raven Hill Cemetery in 05-duskwood, away from Mor'Ladim.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1431: Skeletal Fiend (531, level 24-25) at 16.81,47.1"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-duskwood-proving-worth-raider",
+			"faction": "Alliance",
+			"quest": 323,
+			"objective": 1,
+			"at": {
+				"map": 1431,
+				"x": 16.9,
+				"y": 31.3,
+				"frame": "era"
+			},
+			"note": "Proving Your Worth: pin Skeletal Raiders to the northern graves of Raven Hill Cemetery (~108 yd north of Mor'Ladim 35 elite and clear of Commander Felstrom 32 rare).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1431: Skeletal Raider (1110, level 27-28) at 16.89,31.34; Mor'Ladim (522, level 35 elite) at 16.67,37.35"
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings: 16 deaths to Mor'Ladim on Proving Your Worth before pinning to the northern graves"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-duskwood-proving-worth-healer",
+			"faction": "Alliance",
+			"quest": 323,
+			"objective": 2,
+			"at": {
+				"map": 1431,
+				"x": 16.8,
+				"y": 29.0,
+				"frame": "era"
+			},
+			"note": "Proving Your Worth: pin Skeletal Healers to the northern graves of Raven Hill Cemetery (~150 yd north of Mor'Ladim and ~94 yd from Commander Felstrom).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1431: Skeletal Healer (787, level 26-27) at 16.84,28.99"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-duskwood-proving-worth-warder",
+			"faction": "Alliance",
+			"quest": 323,
+			"objective": 3,
+			"at": {
+				"map": 1431,
+				"x": 16.8,
+				"y": 30.1,
+				"frame": "era"
+			},
+			"note": "Proving Your Worth: pin Skeletal Warders to the northern graves of Raven Hill Cemetery (~130 yd north of Mor'Ladim and ~75 yd from Commander Felstrom).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1431: Skeletal Warder (785, level 28-29) at 16.8,30.12"
+				}
+			]
 		}
 	]
 }
