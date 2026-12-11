@@ -1999,8 +1999,8 @@ test('Horde 1-30: no unfinished zone quests carried into the next zone', { skip 
 		};
 		const lastWork = new Map();
 		list.forEach(({ goal }, i) => { if (WORK.has(goal.t) && goal.quest != null && !goal.optional) lastWork.set(goal.quest, i); });
-		// Pick up now, do later: Egg Hunt (868) from 02's last Crossroads stop to 04; Ordanus (1088) from Braelyn in 04 to Raynewood Retreat in 07.
-		const pickedUpEarly = new Set([868, 1088]);
+		// Pick up now, do later: Egg Hunt (868) from 02's last Crossroads stop to 04; Ordanus (1088) from Braelyn in 04 to Raynewood Retreat in 07; The Sacred Flame (1195) from Zangen in 04/06 to Raynewood Retreat in 07.
+		const pickedUpEarly = new Set([868, 1088, 1195]);
 		const open = new Map();
 		list.forEach(({ goal, g }, i) => {
 			if (goal.t === 'accept' && !goal.optional && !classQuest(goal.quest) && !delivery(goal.quest) && !skillLevel(goal.quest) && !pickedUpEarly.has(goal.quest)) open.set(goal.quest, g);
