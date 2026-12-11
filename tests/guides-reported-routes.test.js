@@ -1325,15 +1325,17 @@ test('Leveling 1-30: a class walk to a carried class quest waits for that quest 
 });
 
 
-// Since the 0.4.3 fix round Silithus is the Alliance route's last stop (one visit, after Mount Hyjal, at about 59.5)
-// and Rabine Saturna's Moonglade is behind it: A Reliquary of Purity is left out, said in the header, and no guide
-// sends anyone to Southwind Village for the reliquary.
+// Alliance 50-60 rework: A Reliquary of Purity (5527) is accepted at Rabine Saturna in Moonglade on 06-silithus's way
+// south through Felwood, looted in Southwind Village alongside Spirits of Southwind (1125), and handed back to Rabine
+// on 06-silithus's Moonglade finish alongside Umber's archive chain (6844 -> 6845 -> 1185).
 test('Southwind Village: the reliquary can go back with Umber, with a later fallback', { skip }, () => {
-	for (const name of ['03-winterspring', '04-western-plaguelands', '06-silithus']) {
-		const list = goals(`forever/alliance/50-60/${name}.guide`);
-		assert.ok(!list.some(({ goal }) => goal.item === 22201 || goal.quest === 5527), `${name}: no reliquary trip`);
-	}
-	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever', 'alliance/50-60/03-winterspring.guide'), 'utf8'), /Left out: [^]*A Reliquary of Purity \(5527/, 'the header says why');
+	const six = goals('forever/alliance/50-60/06-silithus.guide');
+	const acc = at(six, 'accept 5527', is('accept', 5527));
+	const col = at(six, 'collect 22201', (g) => g.t === 'collect' && g.item === 22201);
+	const ti = at(six, 'turnin 5527', is('turnin', 5527));
+	const umber = at(six, 'turnin 6844', is('turnin', 6844));
+	assert.ok(acc < col && col < ti, '5527 accepted in Moonglade, looted in Southwind Village, handed back to Rabine');
+	assert.equal(six[ti].s, six[umber].s, 'turned in on the same Nighthaven stop as Umber');
 });
 
 
@@ -2351,7 +2353,7 @@ test('#1415: no quest- or group-gated step in the Alliance 1-30 guides is made o
 // quest-volume fix holds for the players who can take it.
 test('Felwood, both sides: the Deadwood Ritual Totem is worked in the Felpaw Village step and handed in to Kernda on the later pass', { skip }, () => {
 	for (const [felwood, later] of [
-		['forever/alliance/50-60/02-felwood.guide', 'forever/alliance/50-60/03-winterspring.guide'], // the later pass is 03's way north (0.4.3 fix round)
+		['forever/alliance/50-60/03-winterspring.guide', 'forever/alliance/50-60/03-winterspring.guide'], // Felpaw Village deferred to 03 at 53-54+
 		['forever/horde/50-60/02-felwood.guide', 'forever/horde/50-60/07-felwood.guide'],
 	]) {
 		const list = goals(felwood);
@@ -2873,9 +2875,9 @@ test('Alliance 50-60: 05 folded into 06, the training stops at 55 and 57', { ski
 	assert.ok([hy.next, ...(hy.nextChoices || [])].includes('forever/alliance/50-60/06-silithus'), 'then 06');
 	const wpl = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	const p = (t, q) => at(wpl, `${t} ${q}`, is(t, q));
-	for (const [t, q] of [['turnin', 5022], ['turnin', 6183], ['turnin', 5281]]) assert.ok(p(t, q) >= 0, `${t} ${q} in 04`);
+	for (const [t, q] of [['turnin', 5022], ['turnin', 5281]]) assert.ok(p(t, q) >= 0, `${t} ${q} in 04`);
 	const six = goals('forever/alliance/50-60/06-silithus.guide');
-	assert.ok(!six.some(({ goal }) => [1453, 1455, 1422, 1423, 1448].includes(goal.map)), 'no city, Plaguelands or Felwood stop on the Silithus guide');
+	assert.ok(!six.some(({ goal }) => [1453, 1455, 1422, 1423].includes(goal.map)), 'no EK city or Plaguelands stop on the Silithus guide');
 	const trains = wpl.filter(({ goal }) => goal.t === 'train');
 	assert.ok(trains.some(({ step, goal }) => [step.only, goal.only].some((o) => o && o.classes && o.classes.includes('WARRIOR'))), 'Ironforge trains its classes');
 	assert.ok(trains.some(({ step, goal }) => [step.only, goal.only].some((o) => o && o.classes && o.classes.includes('DRUID'))), 'Darnassus trains Druids');
@@ -3206,7 +3208,6 @@ const FRESH_OPEN = [
 	'forever/horde/40-50/03-feralas.guide',
 	'forever/alliance/06-ashenvale.guide',
 	'forever/alliance/40-50/07-un-goro-crater.guide',
-	'forever/alliance/50-60/01-burning-steppes.guide',
 	'forever/alliance/50-60/04-western-plaguelands.guide',
 ];
 
@@ -3289,7 +3290,7 @@ emit({ i = i, title = E.GetGuide().steps[i].title, maps = maps })`,
 // naga), the Ironfur Liver (the Ironfur bears) and the Thunder Lizard Horn (the thunder lizards).
 test('#3578: a collect a rare and common mobs both drop leads to the common mobs', { skip }, () => {
 	const cases = [
-		['forever/alliance/50-60/02-felwood.guide', 11674, 14340],
+		['forever/alliance/50-60/06-silithus.guide', 11674, 14340],
 		['forever/alliance/30-40/02-desolace.guide', 15881, 14229],
 		['forever/horde/30-40/02-thousand-needles.guide', 15881, 14229],
 		['forever/alliance/40-50/03-feralas.guide', 6258, 5352],
