@@ -39,82 +39,86 @@ return {
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {quest:8552} braucht eine Gruppe von 2. Überspring sie, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.",
 
-	-- Step 12: Fly to Grom'gol
+	-- Step 12: King Mukla
+	-- {npc:1559} King Mukla · {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {item:4103} Shackle Key
+	["{npc:1559} (level 51, elite) sits on {area:297} a short walk south-east of {npc:2634}, with his gorillas around him: grouping up is advised. Clear the gorillas first, then pull him: he carries the {item:4103}."] = "",
+
+	-- Step 13: Fly to Grom'gol
 	-- {object:3202} Grom'gol (no name in this language: may be words)
 	["Fly to {object:3202}"] = "Flieg nach {object:3202}",
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "Flugmeister von {area:35}",
 
-	-- Step 13: Grom'gol Base Camp
+	-- Step 14: Grom'gol Base Camp
 	-- {area:117} Grom'gol Base Camp · {npc:2497} Nimboya · {object:2076} Bubbling Cauldron
 	["The flight lands at {area:117}; {npc:2497} stands by the {object:2076}."] = "Der Flug landet bei {area:117}; {npc:2497} steht bei {object:2076}.",
 
-	-- Step 14: Back to Grom'gol
+	-- Step 15: Back to Grom'gol
 	-- {object:3202} Grom'gol (no name in this language: may be words)
 	["Back to {object:3202}"] = "Zurück nach {object:3202}",
 
-	-- Step 15: The Mind's Eye
+	-- Step 16: The Mind's Eye
 	-- {npc:818} Mai'Zoth
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:818} (level 47 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back.\nCareful: Two elite caster guards, around level 45, stand with {npc:818} and join the fight together with him."] = "Das sind Elite-Mobs: Sich zu gruppieren ist empfohlen, such dir Leute dafür. {npc:818} (Elite, Stufe 47) braucht eine Gruppe von 2. Überspring ihn, wenn du allein bist: Die Route lässt dich die EP wieder erarbeiten.\nVorsicht: Zwei Elite-Zauberwirker-Wachen, ungefähr Stufe 45, stehen bei {npc:818} und greifen gemeinsam mit ihm in den Kampf ein.",
 	["Below ground"] = "Unter der Erde",
 
-	-- Step 17: Saving Yenniku
+	-- Step 18: Saving Yenniku
 	["while he is alive: the gem fills; don't kill him"] = "solange er lebt: das Edelstein füllt sich; töte ihn nicht",
 	-- {item:3912} Soul Gem
 	["Use the {item:3912} on Yenniku"] = "Benutze das {item:3912} auf Yenniku",
 
-	-- Step 19: Zeppelin to Orgrimmar
+	-- Step 20: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Zeppelin to {zone:1454}"] = "Zeppelin nach {zone:1454}",
 
-	-- Step 20: Zilzibin Drumlore
+	-- Step 21: Zilzibin Drumlore
 	-- {zone:1454} Orgrimmar · {npc:7010} Zilzibin Drumlore · {zone:1446} Tanaris
 	["On the way through {zone:1454} to the flight master, step into the Drag: {npc:7010} takes the insect report from {zone:1446}."] = "Geh auf dem Weg durch {zone:1454} zum Flugmeister in die Gasse: {npc:7010} nimmt den Insektenbericht aus {zone:1446} an.",
 	-- {npc:7010} Zilzibin Drumlore
 	["{npc:7010}, the Drag"] = "{npc:7010}, die Gasse",
 
-	-- Step 21: Zilzibin Drumlore
+	-- Step 22: Zilzibin Drumlore
 	-- {quest:4494} March of the Silithid · {npc:7010} Zilzibin Drumlore · {zone:1447} Azshara · {area:1237} Valormok
 	["{quest:4494} needs level 50: {npc:7010}, in the Drag, gives it from then on. Under 50, it waits: if you reach 50 in {zone:1447}, this guide brings you back for it from {area:1237}; else the {zone:1447} guide at 55 offers it again."] = "{quest:4494} braucht Stufe 50: {npc:7010} im Drag gibt sie von da an. Unter 50 wartet sie: Wenn du in {zone:1447} Stufe 50 erreichst, bringt dich dieser Guide von {area:1237} dafür zurück; sonst bietet sie der {zone:1447}-Guide mit 55 wieder an.",
 
-	-- Step 22: Dran Droffers
+	-- Step 23: Dran Droffers
 	["The Droffers' shop is a few steps further into the Drag."] = "Der Laden der Droffers ist ein paar Schritte weiter in der Gasse.",
 	-- {npc:6986} Dran Droffers
 	["{npc:6986}, the Drag"] = "{npc:6986}, die Gasse",
 
-	-- Step 23: Orgrimmar
+	-- Step 24: Orgrimmar
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag · {quest:4300} Bone-Bladed Weapons · {zone:1447} Azshara
 	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1447}."] = "{npc:8659}, in {object:172959}, oben in einem der höchsten Gebäude, hat {quest:4300} für später; danach dein Klassenlehrer, bevor du nach {zone:1447} aufbrichst.",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659}, upstairs in {object:172959}"] = "{npc:8659}, oben in {object:172959}",
 
-	-- Step 24: Zor Lonetree
+	-- Step 25: Zor Lonetree
 	-- {npc:4047} Zor Lonetree · {object:172957} Valley of Wisdom · {npc:4791} Nazeer Bloodpike · {zone:1445} Dustwallow Marsh
 	["{npc:4047} stands in the {object:172957}: {npc:4791}'s report from {zone:1445}."] = "{npc:4047} steht im {object:172957}: {npc:4791}s Bericht aus {zone:1445}.",
 
-	-- Step 26: Ride into Azshara
+	-- Step 27: Ride into Azshara
 	-- {zone:1447} Azshara
 	["Ride into {zone:1447}"] = "Reite nach {zone:1447}",
 	-- {npc:11548} Loh'atu · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Azshara Sentinels = {npc:11276} Azshara Sentinel
 	["Ride east along the road out of Splintertree. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "Reite auf der Straße vom Splintertreeposten aus nach Osten. {npc:11548} wartet am {area:1235} gleich neben der Straße, ein paar Schritte westlich der {area:3137} der Allianz: Komm von Westen und halte dich von den Azshara-Schildwachen und Jarrodenus (Elite) fern.",
 
-	-- Step 27: Haldarr Encampment: kill these as you meet them
+	-- Step 28: Haldarr Encampment: kill these as you meet them
 	-- {area:1236} Haldarr Encampment
 	["{area:1236}: kill these as you meet them"] = "{area:1236}: töte diese, wenn du sie triffst",
 	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "Die Geister der Hochgeborenen spuken in den Ruinen gleich nördlich des Schreins; die Satyrn der Haldarr lagern etwas weiter nördlich.",
 	-- {npc:6117} Highborne Lichling · {area:1235} Shadowsong Shrine
 	["{npc:6117} walks around {area:1235}: look inside the circle on the map"] = "{npc:6117} läuft um {area:1235} herum: schau in den Kreis auf der Karte",
 
-	-- Step 28: Loh'atu
+	-- Step 29: Loh'atu
 	-- {npc:11548} Loh'atu · {area:3137} Talrendis Point
 	["Back to {npc:11548} at the shrine; stay west of the {area:3137} guards."] = "Zurück zu {npc:11548} am Schrein; bleib westlich der Wachen an der {area:3137}.",
 
-	-- Step 29: Valormok
+	-- Step 30: Valormok
 	-- {area:1237} Valormok
 	["Follow the road north to {area:1237}, the Horde camp."] = "Folge der Straße nach Norden nach {area:1237}, dem Lager der Horde.",
 
-	-- Step 30: Fly to Orgrimmar
+	-- Step 31: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "Flieg nach {area:1637}",
 	-- {zone:1447} Azshara · {area:1637} Orgrimmar · {quest:4493} March of the Silithid · {zone:1456} Thunder Bluff
@@ -122,17 +126,17 @@ return {
 	-- {area:1237} Valormok
 	["{area:1237} flight master"] = "Flugmeister in {area:1237}",
 
-	-- Step 31: Zilzibin Drumlore
+	-- Step 32: Zilzibin Drumlore
 	-- {npc:7010} Zilzibin Drumlore
 	["{npc:7010} is in the Drag; your class trainer next."] = "{npc:7010} ist im Drag; als Nächstes dein Klassentrainer.",
 
-	-- Step 32: Fly to Thunder Bluff
+	-- Step 33: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "Flieg nach {area:1638}",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "Flugmeister: {zone:1454}",
 
-	-- Step 34: Thunder Bluff
+	-- Step 35: Thunder Bluff
 	-- {zone:1456} Thunder Bluff · {area:1099} Camp Mojache · {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:1639} Elder Rise · {npc:3033} Turak Runetotem · {npc:246344} Alodan the Hopeful
 	["Fly to {zone:1456}; it is on the way to {area:1099}. No flight path there yet? Fly to {area:378} and ride west through {zone:1412}. Hamuul and Magatha are on the {area:1639}; Druids and Paladins train here ({npc:3033}, {npc:246344})."] = "Flieg nach {zone:1456}; es liegt auf dem Weg nach {area:1099}. Noch keine Flugroute dort? Flieg nach {area:378} und reite nach Westen durch {zone:1412}. Hamuul und Magatha sind im Gebiet {area:1639}; Druiden und Paladine trainieren hier ({npc:3033}, {npc:246344}).",
 	-- {npc:6746} Innkeeper Pala
@@ -140,17 +144,17 @@ return {
 	-- {npc:5769} Arch Druid Hamuul Runetotem · {area:1639} Elder Rise
 	["{npc:5769}, on the {area:1639}"] = "{npc:5769}, auf der {area:1639}",
 
-	-- Step 35: Thunder Bluff
+	-- Step 36: Thunder Bluff
 	-- {quest:3761} Un'Goro Soil
 	["{quest:3761} is gathered in the next guide."] = "{quest:3761} wird im nächsten Guide gesammelt.",
 
-	-- Step 36: Fly to Camp Mojache
+	-- Step 37: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Fly to {area:1099}"] = "Flieg zum {area:1099}",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "Flugmeister von {zone:1456}",
 
-	-- Step 38: Camp Mojache
+	-- Step 39: Camp Mojache
 	-- {npc:8115} Witch Doctor Uzer'i
 	["{npc:8115}, if you don't carry it yet: the materials come on this loop"] = "{npc:8115}, falls du es noch nicht dabei hast: die Materialien kommen auf dieser Schleife",
 	-- {npc:7776} Talo Thornhoof · {zone:1448} Felwood
@@ -158,39 +162,39 @@ return {
 	-- {npc:7776} Talo Thornhoof
 	["{npc:7776}: the Northspring harpies, at the far end of this loop"] = "{npc:7776}: die Northspring-Harpyien, am Ende dieser Runde",
 
-	-- Step 39: Talo Thornhoof
+	-- Step 40: Talo Thornhoof
 	-- {quest:3062} Dark Heart · {npc:8075} Edana Hatetalon
 	["{quest:3062}: {npc:8075} (level 50, elite) roosts above the Northspring harpies this loop ends at. Grouping up is advised: skip it if you are alone."] = "{quest:3062}: {npc:8075} (Stufe 50, Elite) sitzt über den Nordspring-Harpyen, wo dieser Loop endet. Eine Gruppe wird empfohlen: Überspringe es, wenn du allein bist.",
 
-	-- Step 40: Frayfeather Hippogryphs
+	-- Step 41: Frayfeather Hippogryphs
 	-- plural, as words: Frayfeather Hippogryphs = {npc:5300} Frayfeather Hippogryph
 	["Frayfeather Hippogryphs"] = "Fransenfederhippogryphen",
 	-- {quest:3128} Natural Materials
 	["The hippogryphs nest on the hills south-west of the camp. Kill one, then use the Muisek Vessel on its body. Nearly every one also drops the sinew and metallic fragments for {quest:3128}."] = "Die Hippogryphen nisten auf den Hügeln südwestlich des Lagers. Töte einen und benutze das Muisek Vessel auf seinen Körper. Fast jeder lässt auch die Sehne und die metallenen Fragmente für {quest:3128} fallen.",
 
-	-- Step 41: Hippogryph nests
+	-- Step 42: Hippogryph nests
 	["Hippogryph nests"] = "Hippogryphennester",
 	-- {area:2522} Ruins of Isildien · {object:142071} Egg-O-Matic
 	["The hippogryph nests are on the hills to the south, around the {area:2522}; each holds an egg for the {object:142071}."] = "Die Hippogryphennester liegen auf den Hügeln im Süden, rund um {area:2522}; jedes enthält ein Ei für den {object:142071}.",
 
-	-- Step 43: Sprite Darters
+	-- Step 44: Sprite Darters
 	-- plural, as words: Sprite Darters = {npc:5278} Sprite Darter
 	["Sprite Darters"] = "Grimmlingflitzer",
 	-- {item:9589} Encrusted Minerals
 	["The faerie dragons flit around the woods just west of the camp. Use the vessel on each one you kill; they carry the {item:9589} too."] = "Die Feendrachen flattern im Wald direkt westlich des Lagers umher. Benutze das Gefäß bei jedem, den du tötest; sie tragen auch den {item:9589}.",
 
-	-- Step 45: Wandering Forest Walkers
+	-- Step 46: Wandering Forest Walkers
 	-- plural, as words: Wandering Forest Walkers = {npc:7584} Wandering Forest Walker
 	["Wandering Forest Walkers"] = "Wandernde Waldgänger",
 	-- {zone:1444} Feralas · {npc:272401} Vale Screamer
 	-- plural, as words: Splintered Logs = {item:9590} Splintered Log
 	["The treants wander the forest roads between the camp and the middle of {zone:1444}; there are only a few, so look along the paths. They carry the Splintered Logs too.\nCareful: a {npc:272401} (level 60) flies over the forest west of the camp: keep clear of it."] = "Die Treants ziehen über die Waldwege zwischen dem Lager und der Mitte von {zone:1444}; es gibt nur wenige, such also entlang der Pfade. Sie lassen auch die Zersplitterten Baumstämme fallen.\nVorsicht: Ein {npc:272401} (Stufe 60) fliegt über den Wald westlich des Lagers: halt dich von ihm fern.",
 
-	-- Step 47: Zorbin Fandazzle
+	-- Step 48: Zorbin Fandazzle
 	-- {area:1108} Forgotten Coast · {npc:14637} Zorbin Fandazzle
 	["Ride north-west to the {area:1108}; {npc:14637} waits on the dock."] = "Reite nach Nordwesten zum Ort {area:1108}; {npc:14637} wartet am Steg.",
 
-	-- Step 48: Forgotten Coast: the water and the shore
+	-- Step 49: Forgotten Coast: the water and the shore
 	-- {area:1108} Forgotten Coast
 	["{area:1108}: the water and the shore"] = "{area:1108}: das Wasser und das Ufer",
 	-- {item:18904} Zorbin's Ultra-Shrinker · {npc:14637} Zorbin Fandazzle
@@ -203,71 +207,71 @@ return {
 	-- plural, as words: Deep Striders = {npc:5360} Deep Strider
 	["{item:18904}, on the Wave and Deep Striders in the water"] = "{item:18904}, auf die Wellen- und Tiefenschreiter im Wasser",
 
-	-- Step 50: Forgotten Coast: the giants' hills
+	-- Step 51: Forgotten Coast: the giants' hills
 	-- {area:1108} Forgotten Coast
 	["{area:1108}: the giants' hills"] = "{area:1108}: die Riesenberge",
 	-- {item:18904} Zorbin's Ultra-Shrinker
 	-- plural, as words: Land Walkers = {npc:5357} Land Walker · Cliff Giants = {npc:5358} Cliff Giant · Sea Elementals = {npc:5461} Sea Elemental · Sea Sprays = {npc:5462} Sea Spray
 	["The Land Walkers and Cliff Giants roam the hills north of the dock. Zap each one with {item:18904} first: shrunken, they are no longer elite. Every zapped giant drops residue; use the Muisek Vessel on its body too.\nThe Sea Elementals and Sea Sprays along the shore have the last cores."] = "Die Landgänger und Klippenriesen streifen durch die Hügel nördlich des Docks. Schockiere jeden zuerst mit {item:18904}: Geschrumpft sind sie nicht mehr elite. Jeder geschockte Riese lässt Rückstand fallen; benutze das Muisek-Gefäß auch auf seinen Körper.\nDie Meereselementare und Meeresschauer entlang der Küste haben die letzten Kerne.",
 
-	-- Step 52: Northspring harpies
+	-- Step 53: Northspring harpies
 	["Northspring harpies"] = "Harpyien der Nordschwingen",
 	["The Northspring harpies nest on the ridges in the far north-west, past the giants' hills. The Windcallers heal, so kill them first and pull one at a time."] = "Die Harpyien der Northspring nisten auf den Graten ganz im Nordwesten, hinter den Hügeln der Riesen. Die Windrufer heilen, also töte sie zuerst und zieh sie einzeln.",
 
-	-- Step 53: Edana Hatetalon
+	-- Step 54: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
 	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075} (Stufe 50, Elite) sitzt auf der Klippe direkt nördlich der Harpyiennester, umgeben von Harpyien.",
 
-	-- Step 54: Rage Scar yetis
+	-- Step 55: Rage Scar yetis
 	["Rage Scar yetis"] = "Wutschrammyetis",
 	-- {quest:7738} Perfect Yeti Hide
 	["On the way back south-east towards the camp, the Rage Scar yetis live around the caves in the hills by the road. Any of them can also drop a {quest:7738}, which starts a quest of its own."] = "Auf dem Weg zurück nach Südosten zum Lager leben die Rage Scar Yetis in den Höhlen in den Hügeln an der Straße. Jeder von ihnen kann auch {quest:7738} fallen lassen, was eine eigene Quest startet.",
 	-- {quest:7738} Perfect Yeti Hide
 	["{quest:7738}, a rare drop"] = "{quest:7738}, eine seltene Beute",
 
-	-- Step 55: Back to Camp Mojache
+	-- Step 56: Back to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Back to {area:1099}"] = "Zurück nach {area:1099}",
 	-- {npc:7854} Jangdor Swiftstrider
 	["{npc:7854}, inside"] = "{npc:7854}, drinnen",
 
-	-- Step 57: Fly to Gadgetzan
+	-- Step 58: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "Flieg nach {area:976}",
 	-- {area:1099} Camp Mojache
 	["{area:1099} flight master"] = "Flugmeister in {area:1099}",
 
-	-- Step 58: Gadgetzan
+	-- Step 59: Gadgetzan
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, drinnen",
 
-	-- Step 61: Gadgetzan
+	-- Step 62: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
 	["{area:976}'s Auction House is the last one before Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "Der Auktionshaus von {area:976} ist das letzte vor Un'Goro. Dort bittet {npc:9623} (Chasing {npc:9623}) um ein {item:10561}, ein {skill:202}-Item, vor ihrem Gefährte: kaufe eines hier, wenn du diese Kette haben willst.",
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, beside the wind rider master"] = "{npc:7876}, neben dem Windreitermeister",
 
-	-- Step 62: The Egg-O-Matic
+	-- Step 63: The Egg-O-Matic
 	-- {object:142071} Egg-O-Matic
 	["The {object:142071}"] = "Der {object:142071}",
 	-- {object:142071} Egg-O-Matic
 	["The {object:142071}, in the middle of town"] = "Der {object:142071}, mitten im Ort",
 
-	-- Step 63: Marin Noggenfogger
+	-- Step 64: Marin Noggenfogger
 	-- {zone:1449} Un'Goro Crater
 	["Pestlezugg's samples come from {zone:1449}."] = "Pestlezuggs Proben stammen aus {zone:1449}.",
 
-	-- Step 64: Marvon Rivetseeker
+	-- Step 65: Marvon Rivetseeker
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {zone:1449} Un'Goro Crater
 	["Ride south along the road to the {area:1938}; {npc:7771} camps beside it. From here the road west leads down into {zone:1449}, where the next guide starts."] = "Reite auf der Straße nach Süden zur {area:1938}; {npc:7771} lagert daneben. Von hier führt die Straße nach Westen hinab in {zone:1449}, wo der nächste Guide beginnt.",
 	-- {quest:3444} The Stone Circle · {npc:7771} Marvon Rivetseeker
 	["Keep {quest:3444}: {npc:7771}'s chest is opened on a later visit."] = "Behalte {quest:3444}: {npc:7771}s Truhe wird bei einem späteren Besuch geöffnet.",
 
-	-- Step 65: The Dunemaul Compound
+	-- Step 66: The Dunemaul Compound
 	-- {area:1938} Broken Pillar · {npc:12046} Gor'marok the Ravager · {npc:11758} Andi Lynn · {zone:1446} Tanaris
 	["South of the {area:1938} the Dunemaul ogres hold their compound, with {npc:12046} at its eastern end: {npc:11758}'s quest, if you still carry it from {zone:1446}."] = "Südlich der {area:1938} halten die Dunemaul-Oger ihr Lager, mit {npc:12046} am östlichen Ende: {npc:11758}s Quest, falls du sie noch aus {zone:1446} dabei hast.",
 
-	-- Step 66: Thistleshrub Valley
+	-- Step 67: Thistleshrub Valley
 	-- {quest:3362} Thistleshrub Valley · {npc:7876} Tran'rek · {zone:1446} Tanaris · {area:976} Gadgetzan
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
 	["West from the compound, on the way to Un'Goro's ramp: {quest:3362}'s Gnarled Thistleshrubs and Rootshapers (49-50) are {npc:7876}'s, carried from your second {zone:1446} visit. They wander a lot: pull them one at a time. {npc:7876} takes them on the next guide's {area:976} stop."] = "Westlich des Lagers, auf dem Weg zur Rampe nach Un'Goro: {quest:3362}'s Knorrige Distelwandler und Rootshapers (49-50) sind für {npc:7876}, die du vom zweiten {zone:1446}-Besuch mitbringst. Sie wandern viel: ziehe sie einzeln. {npc:7876} nimmt sie beim {area:976}-Stopp des nächsten Guides an.",

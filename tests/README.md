@@ -48,8 +48,9 @@ requests) installs Lua 5.1, runs `npm test`, the translations check and
 `node tools/polestar.js media --offline` when a generator or its inputs
 change; the client tables it reads come from the Actions cache that
 `wago-cache.yml` fills weekly from wago.tools. The committed copies in
-`addon/Polestar/Media` and `docs/preview` are refreshed by the maintainer
-(`polestar regen`).
+`addon/Polestar/Media` and the two doc-embedded renders in `docs/preview`
+(`picker-packs.svg`, `options-packs.svg`; the rest are gitignored) are refreshed
+by the maintainer (`polestar regen`).
 
 The whole suite, the guide playtests and the gates also run on GitHub on any
 pushed branch, started by hand once per batch of work (the `ondemand-*.yml`

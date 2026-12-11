@@ -413,7 +413,11 @@ end
 
 local function quoteText(price, info)
 	local money = ns.MoneyText(price)
-	if info and info.source == "auctionator" then return format(L["Auctionator estimate: %s"], money) end
+	local source = info and info.source
+	if source == "auctionator" then return format(L["Auctionator estimate: %s"], money) end
+	if source == "broker" then return format(L["Forever Price Broker estimate: %s"], money) end
+	if source == "profiteer" then return format(L["Forever Profiteer estimate: %s"], money) end
+	if source == "tsm" then return format(L["TSM estimate: %s"], money) end
 	local estimate = Theme.Approx() .. " " .. money
 	if info and info.short then return format(L["%s (%d still unpriced)"], estimate, info.short) end
 	return estimate

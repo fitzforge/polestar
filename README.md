@@ -382,8 +382,9 @@ Polestar's own windows, rendered from the addon on a game scene (game art
 
 Lookup, Dungeons and Rares read the Codex, a data pack that ships in the
 release as `Polestar_Codex` ([Lookup, Dungeons and
-Rares](#lookup-dungeons-and-rares)). Renders of every window and state, drawn
-without the game, are in [docs/preview](docs/preview).
+Rares](#lookup-dungeons-and-rares)). To render every window and state locally
+without the game, run `node tools/polestar.js preview` (writes SVGs into
+`docs/preview/`).
 
 ## polestar.guide
 
