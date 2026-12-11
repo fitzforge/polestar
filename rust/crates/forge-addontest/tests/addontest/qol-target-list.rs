@@ -1551,7 +1551,11 @@ fn target_list_folded_names_of_one_kind_keep_the_single_mark_line_and_the_row_s_
 		q.click(r, true); q.click(r, false)
 		emit(kinds)
 	"#);
-	assert_eq!(out[0], format!("{VERMIN}\n/targetexact [noexists] Kobold Worker\n/cleartarget [dead]\n/tar [noexists] Kobold L\n/cleartarget [dead]\n/tm [@target,harm,nodead] ~2"), "one mob mark after the names that fit");
+	assert_eq!(
+		out[0],
+		format!("{VERMIN}\n/targetexact [noexists] Kobold Worker\n/cleartarget [dead]\n/tar [noexists] Kobold L\n/cleartarget [dead]\n/tm [@target,harm,nodead] ~2"),
+		"one mob mark after the names that fit"
+	);
 	assert_eq!(out[1], json!(["Kobold Vermin", "Kobold Worker", "Kobold Laborer"]), "the retry adds no folded name");
 	assert_eq!(out[2], json!(["mob"]));
 }
