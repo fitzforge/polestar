@@ -33,7 +33,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local ceil, floor, max, min, format = math.ceil, math.floor, math.max, math.min, string.format
 	local DOT = "  \194\183  "
 	-- The addons a price can come from (Materials.Price's source), by their own names.
-	local PRICE_FROM = { auctionator = "Auctionator", profiteer = "Forever Profiteer", tsm = "TSM" }
+	local PRICE_FROM = { auctionator = "Auctionator", broker = "Forever Price Broker", profiteer = "Forever Profiteer", tsm = "TSM" }
 	local PAD, TEXT_X = 14, 38
 	GF.Bind(function(_, m) PAD, TEXT_X = m.PAD, m.TEXT_X end)
 

@@ -22,8 +22,8 @@
 --   Materials.Stored(item) -> bank, mail, coming: this character's, out of the bags
 --   Materials.Nearest("mailbox" | "bank") -> place | nil: where the arrow fetches a material from
 --   Materials.Index(guide) -> { [item] = { gather = { { goal, step } }, auction = { ... } } }
---   Materials.Price(item, count) -> copper | nil, info { each, age, source = "search" | "auctionator" | "profiteer" |
---     "tsm", short }
+--   Materials.Price(item, count) -> copper | nil, info { each, age, source = "search" | "auctionator" | "broker" |
+--     "profiteer" | "tsm", short }
 --   Materials.NoteSearch(item, rows): rows { { price = unit copper, quantity } } a search the player made showed
 --   Materials.Tracked() -> { [item] = true }: the materials counted
 --   Materials.OwnCounts() -> { [item] = n } | nil: this character's (bags, bank, mail), for the Characters page
@@ -47,9 +47,10 @@
 --
 -- Prices: what the searches made through Polestar's shopping list showed (Materials.NoteSearch), the cheapest
 -- listings, so a count is priced for that many, kept per auction house (realm and faction; the faction alone while
--- the client does not give the realm) for PRICE_DAYS; else the newer of Auctionator's (its public API) and Forever
--- Profiteer's (its own scans, its desktop app's hourly prices and Auctionator's, newest first); else TSM's minimum
--- buyout (its public API), which gives no age.
+-- the client does not give the realm) for PRICE_DAYS; else the newer of Auctionator's (or Forever Price Broker's
+-- Auctionator shim) and Forever Profiteer's (its own scans, its desktop app's hourly prices and Auctionator's, newest
+-- first; Auctionator's whole-day age compared at its midpoint); else TSM's market value or minimum buyout (its public
+-- API), which gives no age.
 -- Shown with their age; they decide nothing.
 
 local _, ns = ...
@@ -538,10 +539,20 @@ function Materials.NoteSearch(item, rows)
 	ns.Fire("MATERIALS_PRICES", item)
 end
 
--- Auctionator's price of one and its age in seconds (its days since the scan), or nil.
+local TSM_SOURCES = { "DBMarket", "DBMinBuyout" }
+
+local function addonLoaded(name)
+	local fn = C_AddOns and C_AddOns.IsAddOnLoaded
+	if not fn then return nil end
+	return fn(name) and true or false
+end
+
+-- Auctionator's price of one, its age in seconds (its days since the scan), and its source
+-- ("auctionator", or "broker" when Forever Price Broker provides the shim without Auctionator), or nil.
 local function auctionator(item)
 	local api = Auctionator and Auctionator.API and Auctionator.API.v1
 	if not (api and api.GetAuctionPriceByItemID) then return nil end
+	local source = (addonLoaded("Auctionator") == false and addonLoaded("ForeverBagValue")) and "broker" or "auctionator"
 	local ok, price = pcall(api.GetAuctionPriceByItemID, CALLER, item)
 	if not (ok and type(price) == "number" and price > 0) then return nil end
 	local days
@@ -549,7 +560,7 @@ local function auctionator(item)
 		local okAge, d = pcall(api.GetAuctionAgeByItemID, CALLER, item)
 		days = okAge and type(d) == "number" and d or nil
 	end
-	return price, days and days * 86400 or nil
+	return price, days and days * 86400 or nil, source
 end
 
 -- Forever Profiteer's lowest listing at this faction's auction house and its age in seconds, or nil (also when a
@@ -562,12 +573,15 @@ local function profiteer(item)
 	return price, type(age) == "number" and age or nil
 end
 
--- TSM's minimum buyout of one (its public API), or nil.
+-- TSM's market value of one, or its minimum buyout when it has no market value (its public API), or nil.
 local function tsm(item)
 	local api = type(TSM_API) == "table" and TSM_API
 	if not (api and type(api.GetCustomPriceValue) == "function") then return nil end
-	local ok, price = pcall(api.GetCustomPriceValue, "DBMinBuyout", "i:" .. item)
-	if ok and type(price) == "number" and price > 0 then return price end
+	local itemString = "i:" .. item
+	for _, source in ipairs(TSM_SOURCES) do
+		local ok, price = pcall(api.GetCustomPriceValue, source, itemString)
+		if ok and type(price) == "number" and price > 0 then return price end
+	end
 	return nil
 end
 
@@ -586,10 +600,12 @@ function Materials.Price(item, count)
 		return total, { each = rec.rows[1].p, age = now - rec.t, source = "search", short = left > 0 and left or nil }
 	end
 	-- The newer of Auctionator's and Forever Profiteer's; one with no age loses to one with an age.
+	-- Auctionator reports whole days (0 = sometime in the last 24 h), so compare it at the midpoint
+	-- of its day (age + 12 h) against Forever Profiteer's exact seconds.
 	local each, age, source = auctionator(item)
-	if each then source = "auctionator" end
+	local atrCompare = age and (age + 43200) or nil
 	local fp, fpAge = profiteer(item)
-	if fp and (not each or (fpAge and (not age or fpAge < age))) then each, age, source = fp, fpAge, "profiteer" end
+	if fp and (not each or (fpAge and (not atrCompare or fpAge < atrCompare))) then each, age, source = fp, fpAge, "profiteer" end
 	if not each then
 		each = tsm(item)
 		source = "tsm"
