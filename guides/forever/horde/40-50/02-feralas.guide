@@ -10,6 +10,8 @@ pitch Stranglethorn Vale and Stonard first, then Tanaris and Feralas.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: bound at Camp Mojache on arrival in Feralas, not Grom'gol: Grom'gol's return visits are short flights
+# from Booty Bay and Stonard, and Camp Mojache's bind carries through Shen'dralas and Dustwallow Marsh.
 # Added here: A Threat in Feralas (2981), News for Fizzle (1137), Keeping Pace (1190), Zamek's Distraction (1191),
 # Rizzle's Schematics (1194), Dunemaul Dues (97530, taken at Steamwheedle Port for 40-50/04's Dunemaul Compound).
 # Stonard to Undercity: flies Stonard -> Grom'gol -> zeppelin Undercity (~6.9m instead of the 12.9m 4-hop Stonard ->
@@ -38,7 +40,7 @@ step Fly to Grom'gol
 # ---------------------------------------------------------------- Stranglethorn Vale
 
 step Grom'gol Base Camp
-  skipto feralas when !onquest 209,348,573,576,587,604,609,617,621,624,1137,1183,1426,1430,2872,95033,95296
+  skipto feralas when !onquest 209,348,573,576,587,604,609,617,621,624,728,1137,1183,1426,1430,2872,95033,95296
   zone Stranglethorn Vale
   tip The flight lands at Grom'gol. Stranglethorn's harder errands, carried from your first visit, fit you now: the Skullsplitter chief, Zanzil's camps, Booty Bay's pirates, the naga coast and Mokk, before the Swamp of Sorrows and the Undercity. The Bubbling Cauldron beside Nimboya has the Skullsplitter chief's quest.
   accept 586                          -- the Bubbling Cauldron: Speaking with Gan'zulah
@@ -155,7 +157,7 @@ step Fin Fizracket
   turnin 348                          -- Fin Fizracket, by the inn
 
 step Whiskey Slim and Fin Fizracket
-  skipto feralas when !onquest 209,348,573,576,587,604,609,617,621,624,1137,1183,1426,1430,2872,95033,95296
+  skipto feralas when !onquest 209,348,573,576,587,604,609,617,621,624,728,1137,1183,1426,1430,2872,95033,95296
   when !onquest 348
   when !turnedin 348
   tip Under 40 on your first Booty Bay visit? Whiskey Slim, in the inn, and "Sea Wolf" MacKinley, on the top floor, have their quests for you now.
@@ -358,7 +360,7 @@ step Apothecary Zinge
 step Undercity
   zone Undercity
   accept 2995                           -- Oran Snakewrithe, the Royal Quarter
-  train class only Warrior,Paladin,Rogue,Priest,Mage,Warlock
+  train class only Warrior,Rogue,Priest,Mage,Warlock
 
 step Riding at 40
   only Undead,!Warlock
@@ -443,8 +445,8 @@ step Orgrimmar
 # Class quests: Warlocks pick up the Felsteed (3631, 4490) in Orgrimmar and
 # Ratchet on the way in, as in the earlier Feralas guide.
 #
-# Class training: the Undercity at about 45 for its classes (Warriors, Paladins, Rogues, Priests, Mages, Warlocks),
-# Orgrimmar for Hunters and Shamans, Thunder Bluff for Druids (and Paladins on the way). Riding at 40: each race's own
+# Class training: the Undercity at about 45 for its classes (Warriors, Rogues, Priests, Mages, Warlocks),
+# Orgrimmar for Hunters and Shamans, Thunder Bluff for Druids and Paladins. Riding at 40: each race's own
 # riding trainer (Kildar in Orgrimmar for Orcs, Genn Fairweather on Zephras Isle for Skyborne, Xar'Ti in
 # Sen'jin Village, Kar Stormsinger in Bloodhoof Village, Velma Warnam in
 # Brill), all optional.
@@ -551,7 +553,7 @@ step Your free raptor
   turnin 96989                        -- pick your raptor
 
 step Fly to Thunder Bluff
-  only Druid
+  only Druid,Paladin
   zone Orgrimmar
   goto 45.3,63.7 "Orgrimmar flight master"
   fly "Thunder Bluff"
@@ -566,9 +568,9 @@ step Fly to Thunder Bluff
   fly "Thunder Bluff"
 
 step Thunder Bluff
-  only Druid
+  only Druid,Paladin
   zone Thunder Bluff
-  tip Your trainer is in Thunder Bluff: Turak Runetotem on Elder Rise.
+  tip Your trainer is in Thunder Bluff: Turak Runetotem (Druids) on Elder Rise, Alodan the Hopeful (Paladins).
   train class
 
 step Mulgore
