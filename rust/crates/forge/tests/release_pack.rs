@@ -154,6 +154,48 @@ fn pack_zips_polestar_guides_nav_and_codex_and_the_recorder_separately_reproduci
 }
 
 #[test]
+fn pack_leaves_polestar_arcade_out_of_the_release_even_when_present() {
+	let mut addons = RELEASE.to_vec();
+	addons.push("Polestar_Arcade");
+	let root = checkout("with-arcade", &addons);
+	// Polestar_Arcade lives in its own repository with its own version numbers: pack neither ships it nor
+	// checks its TOC version.
+	let arcade_toc = root.join("addon/Polestar_Arcade/Polestar_Arcade.toc");
+	std::fs::write(&arcade_toc, "## Interface: 16001\n## Title: Polestar Arcade\n## Version: 0.5.0\n\nMain.lua\n").unwrap();
+	let dists = [root.join("dist1"), root.join("dist2")];
+	let want_files = [format!("Polestar-{VERSION}.zip"), format!("Polestar_Recorder-{VERSION}.zip"), "SHA256SUMS".into()];
+	for d in &dists {
+		let r = pack_ours(&root, d);
+		assert_eq!(r.status, 0, "{}", r.out());
+		assert_eq!(list(d), want_files);
+		assert!(!r.stderr.contains("Polestar_Arcade.toc"), "{}", r.stderr);
+	}
+	for f in &want_files {
+		assert_eq!(std::fs::read(dists[0].join(f)).unwrap(), std::fs::read(dists[1].join(f)).unwrap(), "{f} differs between runs");
+	}
+	// Main release zip never contains Polestar_Arcade, and no Polestar_Arcade zip is written.
+	assert!(!dists[0].join(format!("Polestar_Arcade-{VERSION}.zip")).exists());
+	let main_zip = dists[0].join(format!("Polestar-{VERSION}.zip"));
+	assert!(!names(&main_zip).iter().any(|n| n.starts_with("Polestar_Arcade/")));
+	let main_files = read_zip(&std::fs::read(&main_zip).unwrap(), u64::MAX).unwrap();
+	let readme = String::from_utf8(main_files.iter().find(|e| e.name == "Polestar/README.txt").unwrap().data.clone()).unwrap();
+	assert!(!readme.contains("     Polestar_Arcade\r\n"));
+	assert!(readme.contains("\r\nPolestar Arcade is a separate optional addon (Polestar Client or CurseForge).\r\n"));
+	assert!(!readme.contains("Polestar_Arcade (a separate zip)"));
+	// SHA256SUMS covers only Polestar and Polestar_Recorder.
+	let sums = std::fs::read_to_string(dists[0].join("SHA256SUMS")).unwrap();
+	assert!(!sums.contains("Polestar_Arcade"));
+	let want_sums: String = [format!("Polestar-{VERSION}.zip"), format!("Polestar_Recorder-{VERSION}.zip")]
+		.iter()
+		.map(|f| format!("{}  {f}\n", forge_release::pack::sha256_hex(&std::fs::read(dists[0].join(f)).unwrap())))
+		.collect();
+	assert_eq!(sums, want_sums);
+	if Command::new("sha256sum").arg("--version").output().is_ok() {
+		assert!(Command::new("sha256sum").arg("-c").arg("SHA256SUMS").current_dir(&dists[0]).output().unwrap().status.success());
+	}
+}
+
+#[test]
 fn the_polestar_folder_carries_the_gpl_and_install_steps_naming_every_folder_shipped() {
 	let mut addons = RELEASE.to_vec();
 	addons.extend(["Polestar_QuestDB", "Polestar_ItemDB"]);

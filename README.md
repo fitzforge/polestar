@@ -127,7 +127,7 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
      under *Assets* (not "Source code").
 2. **Unzip it into the game's AddOns folder**, so the 24 Polestar folders (`Polestar`, `Polestar_Language`, `Polestar_Options`,
    `Polestar_FreeMode`, `Polestar_GroundTrail`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
-   `Polestar_Nav` with its two walking maps, the item and quest data packs, `Polestar_Arcade`, and one
+   `Polestar_Nav` with its two walking maps, the item and quest data packs, and one
    `Polestar_<language>` folder per client language such as `Polestar_deDE`) sit directly inside it:
    `World of Warcraft/_classic_beta_/Interface/AddOns/` on the beta client,
    `_forever_/Interface/AddOns/` on the `_forever_` client. The same zip
@@ -169,12 +169,16 @@ Good to know:
 - **Memory:** the arrow's walking routes (`Polestar_Nav`) load after login,
   never in combat, and each continent's walking maps load when you get there.
   **Walk real paths** (Options, Arrow & routes) off never loads them.
-- **Optional:** `Polestar_Recorder` (`Polestar_Recorder-<version>.zip` in the
-  same release, or from the Polestar Client) records your play for the
-  recording program that improves the routes. With the Polestar Client it
-  records while sharing is on, which it is by default (one click in the
-  Client stops it, and `/psrec off` always wins); on its own it stays off
-  until you type `/psrec on`.
+- **Optional:** [Polestar Arcade](https://github.com/Polestar-Guides/polestar-arcade)
+  (`Polestar_Arcade`) is a separate optional addon that adds the flight arcade
+  games (Freedoom Arcade, Sky Jewels and Tetris), loaded on demand only when
+  you press Play — install it from the Polestar Client's Add-ons page,
+  CurseForge, or its own GitHub releases. `Polestar_Recorder`
+  (`Polestar_Recorder-<version>.zip` in the same release, or from the Polestar
+  Client) records your play for the recording program that improves the routes.
+  With the Polestar Client it records while sharing is on, which it is by
+  default (one click in the Client stops it, and `/psrec off` always wins); on
+  its own it stays off until you type `/psrec on`.
 - **Community guides** are routes other players publish for Polestar, on
   [polestar.guide](https://polestar.guide/community): see
   [Community guides](#community-guides).
@@ -473,7 +477,7 @@ can cover one zone or the whole climb, under a license of your choice
 ([Data and licensing](#data-and-licensing)).
 
 ```sh
-git clone https://github.com/fitzforge/polestar.git
+git clone --recurse-submodules https://github.com/fitzforge/polestar.git
 cd polestar
 npm link               # puts `polestar` on your PATH
 cd rust && cargo build --release -p forge && cd ..   # or a prebuilt forge from the Releases page
@@ -1741,6 +1745,7 @@ these recordings.
 | [`addon/Polestar_ItemDB`](addon/Polestar_ItemDB) | Item stats for gear advice: `Items.lua` from `forge data itemdb`, `Forever.lua` from `forge data gear` |
 | [`addon/Polestar_Nav`](addon/Polestar_Nav) | The arrow's walking routes: Polestar's walking router, started from Shortest Path Forever's by Cillian Berragan (GPL-3.0-or-later), on Polestar's walking maps of Eastern Kingdoms, Kalimdor and Zephras Isle, grown from his format (`nav pack`; [CREDITS.md](addon/Polestar_Nav/CREDITS.md)) |
 | [`addon/Polestar_Recorder`](addon/Polestar_Recorder) | The optional session recorder |
+| `addon/Polestar_Arcade` | Git submodule of [Polestar-Guides/polestar-arcade](https://github.com/Polestar-Guides/polestar-arcade), the separate optional flight arcade addon (checked out here for tests; run `git submodule update --init` if empty) |
 | [`guides/forever`](guides/forever) | The guide sources: leveling (with the Riverglades, Shen'dralas and Mount Hyjal), class, professions, reputation, exploration, Legacy, collectibles |
 | [`experimental`](experimental) | Polestar Experimental's guide sources (none at the moment: Mount Hyjal joined both routes in 0.4.2), compiled into `addon/Polestar/Experimental` |
 | [`tools`](tools) | The command line (`polestar.js`), the guide compiler, the simulator, data importers, texture and preview renderers, the playground ([tools/README.md](tools/README.md)) |

@@ -29,7 +29,8 @@ forge changelog --help
 
 The version lives in `package.json`, in `guides/pack.json` (the compiler writes it into
 `Polestar_Guides.toc`), in `experimental/pack.json` (into `Polestar/Experimental/Pack.lua`) and in the
-`## Version` line of every addon TOC.
+`## Version` line of every Polestar addon TOC (`Polestar_Arcade` is a submodule of its own repository
+with its own versions, so `forge release version` skips it).
 
 ```sh
 forge release version            # print it; exit 1 if a pack.json or a TOC disagrees
@@ -47,9 +48,9 @@ and Polestar's experimental pack (`experimental/`, with our guides as context) i
 
 | File | Contents |
 |---|---|
-| `Polestar-<version>.zip` | `Polestar` (with `LICENSE` and the players' `README.txt`; inside it, `Experimental/`, Polestar's experimental pack, which `Polestar.toc` lists: off in game only when a player switches it off; left out without `experimental/pack.json`), `Polestar_Guides` and its faction parts, `Polestar_Nav` and its continent parts, `Polestar_Options`, `Polestar_Skins` (our skins and the Atlas layout), `Polestar_Arcade` (Freedoom Arcade by petllama, when there; without its `tools/` scripts, its `curseforge/` images and the standalone addon's `src/FreedoomArcade.toc`: `NOT_SHIPPED` in forge-release's `addons.rs`), `Polestar_QuestDB` and `Polestar_ItemDB` when built, `Polestar_Codex`, the language folders `Polestar_<locale>` (guide texts and names). The old `Polestar_Guides_<locale>` and `Polestar_Names_<locale>`, and the folders folded into others (`FOLDED_ADDONS` in forge-release's `addons.rs`: `Polestar_Looks`, `Polestar_SkinAPI`, `Polestar_TabStyles`, `Polestar_Experimental`, `Polestar_Layout_Atlas`, our `Polestar_Skin_*`, the race parts `Polestar_Guides_<Race>`, and `Polestar_GroupFinder`), are never shipped: `pack` names any left in `addon/` so they get deleted |
+| `Polestar-<version>.zip` | `Polestar` (with `LICENSE` and the players' `README.txt`; inside it, `Experimental/`, Polestar's experimental pack, which `Polestar.toc` lists: off in game only when a player switches it off; left out without `experimental/pack.json`), `Polestar_Guides` and its faction parts, `Polestar_Nav` and its continent parts, `Polestar_FreeMode`, `Polestar_Options`, `Polestar_Skins` (our skins and the Atlas layout), `Polestar_GroundTrail`, `Polestar_QuestDB` and `Polestar_ItemDB` when built, `Polestar_Codex`, the language folders `Polestar_<locale>` (guide texts and names). The old `Polestar_Guides_<locale>` and `Polestar_Names_<locale>`, and the folders folded into others (`FOLDED_ADDONS` in forge-release's `addons.rs`: `Polestar_Looks`, `Polestar_SkinAPI`, `Polestar_TabStyles`, `Polestar_Experimental`, `Polestar_Layout_Atlas`, our `Polestar_Skin_*`, the race parts `Polestar_Guides_<Race>`, and `Polestar_GroupFinder`), are never shipped: `pack` names any left in `addon/` so they get deleted. `Polestar_Arcade` is a separate optional addon in its own repository and is never shipped here |
 | `Polestar_Recorder-<version>.zip` | `Polestar_Recorder` with `LICENSE` |
-| `SHA256SUMS` | both zips' checksums, as `sha256sum -c` reads them |
+| `SHA256SUMS` | checksums of every written zip, as `sha256sum -c` reads them |
 
 It stops before writing anything when the Codex is not built (`forge data codex`), was built with local
 extras, names a local-only source, or names ForeverLevelingBiS (a Codex built before it left, 2026-11);

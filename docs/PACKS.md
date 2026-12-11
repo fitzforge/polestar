@@ -28,8 +28,9 @@ A pack lives in its own folder (usually its own git repository). The tools
 come from a clone of Polestar:
 
 ```sh
-git clone <Polestar's repository URL> polestar
+git clone --recurse-submodules <Polestar's repository URL> polestar
 cd polestar
+# in an existing clone without submodules: git submodule update --init
 npm link                 # puts `polestar` on your PATH
 polestar doctor          # checks everything below and prints the fix for each
 cd ..                    # back out: your pack gets its own folder beside the clone, not inside it

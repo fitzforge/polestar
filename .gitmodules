@@ -1,0 +1,3 @@
+[submodule "addon/Polestar_Arcade"]
+	path = addon/Polestar_Arcade
+	url = https://github.com/Polestar-Guides/polestar-arcade

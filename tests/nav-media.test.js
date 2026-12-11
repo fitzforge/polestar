@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { command, tool } = require('./helpers/commands');
 const [media, skipMedia] = tool('media/nav.js');
+const [tgaLib] = tool('lib/tga.js');
 const { ROOT, runAddon } = require('./helpers/lua');
 const { tmpdir } = require('./helpers/tmp');
 
@@ -15,14 +16,13 @@ const isPow2 = (n) => n > 0 && (n & (n - 1)) === 0;
 
 function readTGA(file) {
 	const b = fs.readFileSync(file);
-	const width = b.readUInt16LE(12);
-	const height = b.readUInt16LE(14);
-	const at = (x, y) => 18 + (y * width + x) * 4;
+	const t = tgaLib.decodeTGA(b);
+	const at = (x, y) => (y * t.width + x) * 4;
 	return {
-		idLength: b[0], colorMapType: b[1], imageType: b[2], bpp: b[16], descriptor: b[17],
-		width, height, size: b.length,
-		alpha: (x, y) => b[at(x, y) + 3],
-		rgb: (x, y) => [b[at(x, y) + 2], b[at(x, y) + 1], b[at(x, y)]],
+		idLength: t.idLength, colorMapType: t.colorMapType, imageType: t.imageType, bpp: t.bpp, descriptor: t.descriptor,
+		width: t.width, height: t.height, size: b.length,
+		alpha: (x, y) => t.rgba[at(x, y) + 3],
+		rgb: (x, y) => [t.rgba[at(x, y)], t.rgba[at(x, y) + 1], t.rgba[at(x, y) + 2]],
 	};
 }
 
@@ -30,7 +30,7 @@ function tmpRoot() {
 	return tmpdir('polestar-nav-media-');
 }
 
-test('generate() writes uncompressed 32-bit power-of-two TGAs into Media/Nav', { skip: skipMedia }, () => {
+test('generate() writes 32-bit power-of-two TGAs (uncompressed or lossless RLE) into Media/Nav', { skip: skipMedia }, () => {
 	const root = tmpRoot();
 	try {
 		const files = media.generate(root);
@@ -42,11 +42,11 @@ test('generate() writes uncompressed 32-bit power-of-two TGAs into Media/Nav', {
 			const name = path.basename(file);
 			assert.equal(t.idLength, 0, name);
 			assert.equal(t.colorMapType, 0, name);
-			assert.equal(t.imageType, 2, `${name}: uncompressed true-colour`);
+			assert.ok(t.imageType === 2 || t.imageType === 10, `${name}: true-colour (uncompressed or RLE), got ${t.imageType}`);
 			assert.equal(t.bpp, 32, name);
 			assert.equal(t.descriptor, 0x28, `${name}: 8 alpha bits, top-left origin`);
 			assert.ok(isPow2(t.width) && isPow2(t.height), `${name}: ${t.width}x${t.height}`);
-			assert.equal(t.size, 18 + t.width * t.height * 4, `${name}: pixel data length`);
+			assert.ok(t.size <= 18 + t.width * t.height * 4, `${name}: RLE never grows past raw size`);
 		}
 	} finally {
 		fs.rmSync(root, { recursive: true, force: true });
@@ -206,4 +206,61 @@ test('every texture the Nav UI puts on screen is shipped in the addon', { skip: 
 		const rel = tex.replace(/^Interface\\AddOns\\/, '').replace(/\\/g, '/');
 		assert.ok(fs.existsSync(path.join(ROOT, 'addon', `${rel}.tga`)), `${rel}.tga is shipped`);
 	}
+});
+
+test('tga.js lossless RLE encoder round-trips runs, scanline boundaries, and noisy fallback', { skip: skipMedia }, () => {
+	const { encodeTGA, decodeTGA } = tgaLib;
+	const w = 256, h = 8;
+	const make = (fill) => {
+		const bgra = Buffer.alloc(w * h * 4);
+		for (let y = 0; y < h; y++) {
+			for (let x = 0; x < w; x++) {
+				const [b, g, r, a] = fill(x, y);
+				const i = (y * w + x) * 4;
+				bgra[i] = b; bgra[i + 1] = g; bgra[i + 2] = r; bgra[i + 3] = a;
+			}
+		}
+		return bgra;
+	};
+	const expectedRgba = (bgra) => {
+		const out = Buffer.alloc(bgra.length);
+		for (let i = 0; i < bgra.length; i += 4) {
+			out[i] = bgra[i + 2]; out[i + 1] = bgra[i + 1]; out[i + 2] = bgra[i]; out[i + 3] = bgra[i + 3];
+		}
+		return out;
+	};
+	// Long runs (> 128 pixels), short runs (2 pixels), mixed raw + RLE, and scanline boundaries.
+	const mixed = make((x, y) => {
+		if (y === 0) return [10, 20, 30, 255]; // 256-pixel run -> two 128-pixel packets
+		if (y === 1) return [x % 2 === 0 ? 1 : 2, x, y, 255]; // alternating pixels
+		if (y === 2) return [x < 2 || x >= 254 ? 77 : x, 0, 0, 255]; // 2-pixel runs at row edges
+		return [x & 0xfc, y * 17, 200, 128]; // 4-pixel runs across row
+	});
+	const rleBuf = encodeTGA(w, h, mixed);
+	assert.equal(rleBuf[2], 10, 'compressible texture uses RLE type 10');
+	assert.ok(rleBuf.length < 18 + mixed.length, 'RLE shrinks compressible texture');
+	// Verify no packet crosses a scanline boundary and stream ends cleanly.
+	let src = 18, pix = 0;
+	while (pix < w * h) {
+		const hdr = rleBuf[src++];
+		const count = (hdr & 0x7f) + 1;
+		assert.ok((pix % w) + count <= w, `packet at pixel ${pix} (len ${count}) stays within scanline`);
+		src += (hdr & 0x80) ? 4 : count * 4;
+		pix += count;
+	}
+	assert.equal(src, rleBuf.length, 'exact RLE byte length');
+	const decoded = decodeTGA(rleBuf);
+	assert.deepEqual([decoded.width, decoded.height, decoded.bpp, decoded.descriptor], [w, h, 32, 0x28]);
+	assert.deepEqual(decoded.rgba, expectedRgba(mixed), 'pixel-for-pixel lossless RLE decode');
+
+	// Pure high-entropy noise: RLE would grow due to packet headers, so encoder falls back to type 2.
+	let s = 1234567;
+	const noise = make(() => {
+		s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+		return [s & 255, (s >>> 8) & 255, (s >>> 16) & 255, (s >>> 24) & 255];
+	});
+	const fallback = encodeTGA(w, h, noise);
+	assert.equal(fallback[2], 2, 'incompressible noise falls back to uncompressed type 2');
+	assert.equal(fallback.length, 18 + noise.length);
+	assert.deepEqual(decodeTGA(fallback).rgba, expectedRgba(noise), 'pixel-for-pixel lossless fallback decode');
 });

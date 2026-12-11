@@ -74,13 +74,14 @@ test('qol media: power-of-two TGA glyphs under Media/UI with the qol- prefix', {
 	const written = media.generate(root);
 	assert.equal(media.name, 'qol');
 	assert.deepEqual(written.map((f) => path.basename(f, '.tga')).sort(), [...media.textures].sort());
+	const { decodeTGA } = require('../tools/lib/tga');
 	for (const f of written) {
 		assert.equal(path.dirname(f), path.join(root, 'Media', 'UI'));
-		const b = fs.readFileSync(f);
-		assert.equal(b[2], 2, 'uncompressed true-colour');
-		assert.deepEqual([b.readUInt16LE(12), b.readUInt16LE(14)], [32, 32]);
+		const t = decodeTGA(fs.readFileSync(f));
+		assert.ok(t.imageType === 2 || t.imageType === 10, `true-colour TGA (type 2 or 10), got ${t.imageType}`);
+		assert.deepEqual([t.width, t.height], [32, 32]);
 		let ink = 0;
-		for (let i = 18 + 3; i < b.length; i += 4) if (b[i] > 128) ink++;
+		for (let i = 3; i < t.rgba.length; i += 4) if (t.rgba[i] > 128) ink++;
 		assert.ok(ink > 40, `${path.basename(f)} draws something`);
 	}
 });

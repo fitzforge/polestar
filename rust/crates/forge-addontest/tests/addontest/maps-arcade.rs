@@ -204,15 +204,59 @@ fn the_setting_off_offers_nothing_and_dont_ask_again_turns_it_off() {
 	assert_eq!(never, json!({ "now": false, "later": false, "setting": "none", "calls": {} }));
 }
 
-// Neither copy there: no card, and /polestar arcade says why.
+// Neither copy there: no card, and /polestar arcade, jewels and tetris tell missing vs turned off apart.
 #[test]
 fn with_no_copy_of_the_game_nothing_is_offered() {
-	let out = run(r#"
+	let collect = r#"
+		local lines = {}
+		for _, s in ipairs(stub.messages) do
+			if s:find("Polestar Arcade", 1, true) then lines[#lines + 1] = (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+		end"#;
+	let missing = run(&format!(
+		r#"
 		takeoff(300)
 		local seen = card()
 		Polestar.RunCommand("arcade")
-		emit({ available = A.Available(), seen = seen, chat = chat() })"#);
-	assert_eq!(out, json!({ "available": false, "seen": false, "chat": ["Polestar: Freedoom Arcade can't open: its folder Polestar_Arcade is missing or turned off."] }));
+		Polestar.RunCommand("jewels")
+		Polestar.RunCommand("tetris")
+		{collect}
+		emit({{ available = A.Available(), seen = seen, chat = lines }})"#
+	));
+	assert_eq!(
+		missing,
+		json!({
+			"available": false,
+			"seen": false,
+			"chat": [
+				"Polestar: Freedoom Arcade needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.",
+				"Polestar: Sky Jewels needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.",
+				"Polestar: Tetris needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.",
+			]
+		})
+	);
+	let disabled = run(&format!(
+		r#"
+		present("Polestar_Arcade", {{ reason = "DISABLED" }})
+		takeoff(300)
+		local seen = card()
+		Polestar.RunCommand("arcade")
+		Polestar.RunCommand("jewels")
+		Polestar.RunCommand("tetris")
+		{collect}
+		emit({{ available = A.Available(), seen = seen, chat = lines }})"#
+	));
+	assert_eq!(
+		disabled,
+		json!({
+			"available": false,
+			"seen": false,
+			"chat": [
+				"Polestar: Freedoom Arcade needs Polestar Arcade: turn it on in the AddOns list at character select.",
+				"Polestar: Sky Jewels needs Polestar Arcade: turn it on in the AddOns list at character select.",
+				"Polestar: Tetris needs Polestar Arcade: turn it on in the AddOns list at character select.",
+			]
+		})
+	);
 }
 
 // In a fight or an instance the card waits.
@@ -914,7 +958,7 @@ fn with_the_standalone_addon_only_freedoom_arcade_is_offered() {
 	assert_eq!(
 		out,
 		json!({ "offered": ["freedoom"], "choice": "freedoom", "ours": false,
-			"said": ["Polestar: Sky Jewels can't open: its folder Polestar_Arcade is missing or turned off."] })
+			"said": ["Polestar: Sky Jewels needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] })
 	);
 }
 

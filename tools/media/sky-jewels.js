@@ -1,5 +1,7 @@
 'use strict';
 // Regenerate the Sky Jewels textures with node tools/polestar.js media sky-jewels.
+// Output lands in the addon/Polestar_Arcade git submodule (Polestar-Guides/polestar-arcade)
+// and is committed in that repository.
 
 const fs = require('node:fs');
 const path = require('node:path');

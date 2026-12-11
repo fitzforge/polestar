@@ -1,8 +1,8 @@
 //! A mixed install (Core/Data.lua, Data.CheckInstall): Polestar folders from different versions, the usual
 //! cause when something works for one player and not another until they reinstall. At login every Polestar_*
 //! folder in the AddOns list, loaded or not, is compared with Polestar's own version and one chat line names
-//! the odd ones; the report (UI/Report.lua) carries the same fact. Polestar_Recorder ships in a zip of its own
-//! and community addons are never named Polestar_*, so neither counts; a folder without a version is unknown,
+//! the odd ones; the report (UI/Report.lua) carries the same fact. Polestar_Recorder and Polestar_Arcade
+//! ship separately and community addons are never named Polestar_*, so none counts; a folder without a version is unknown,
 //! not a mismatch; the folders 0.4.3 folded into others have a line of their own (codex.rs). The stub's default
 //! TOC version is "0.1.0-test" for every addon, Polestar included.
 
@@ -40,7 +40,6 @@ const RELEASE: &[&str] = &[
 	"Polestar_FreeMode",
 	"Polestar_Options",
 	"Polestar_Skins",
-	"Polestar_Arcade",
 	"Polestar_deDE",
 	"Polestar_zhCN",
 ];
@@ -81,23 +80,22 @@ fn said(out: &Value) -> Vec<String> {
 #[test]
 fn a_mixed_install_names_every_folder_from_another_version_once_loaded_or_not_with_how_to_reinstall() {
 	// Folders Polestar loads only for another faction, another language or on demand, left from an older zip.
-	let out = login(&with(&["Polestar_Guides_Horde=0.3.4", "Polestar_Nav_EK=0.3.4", "Polestar_zhCN=0.3.3", "Polestar_Arcade=0.3.4"]));
+	let out = login(&with(&["Polestar_Guides_Horde=0.3.4", "Polestar_Nav_EK=0.3.4", "Polestar_zhCN=0.3.3"]));
 	let stale: Vec<&str> = out["stale"].as_str().unwrap().split(',').collect();
-	for s in ["Polestar_Guides_Horde 0.3.4", "Polestar_Nav_EK 0.3.4", "Polestar_zhCN 0.3.3", "Polestar_Arcade 0.3.4"] {
+	for s in ["Polestar_Guides_Horde 0.3.4", "Polestar_Nav_EK 0.3.4", "Polestar_zhCN 0.3.3"] {
 		assert!(stale.contains(&s), "{s} in {stale:?}");
 	}
-	assert_eq!(stale.len(), 4, "{stale:?}");
+	assert_eq!(stale.len(), 3, "{stale:?}");
 	let said = said(&out);
 	assert_eq!(said.len(), 1, "one line: {said:?}");
 	assert!(is_match(&said[0], r"Polestar\|r: Your install is mixed or incomplete \(Polestar 0\.1\.0-test, "), "{}", said[0]);
 	assert!(is_match(&said[0], r"Polestar_Guides_Horde 0\.3\.4") && is_match(&said[0], r"Polestar_Nav_EK 0\.3\.4") && is_match(&said[0], r"Polestar_zhCN 0\.3\.3"), "{}", said[0]);
-	assert!(is_match(&said[0], r"Polestar_Arcade 0\.3\.4"), "{}", said[0]);
 	assert!(is_match(&said[0], r#"delete every Polestar folder in Interface/AddOns.*Polestar Client.*CurseForge app.*not "Source code""#), "{}", said[0]);
 }
 
 #[test]
 fn an_install_of_one_version_says_nothing_whatever_version_the_recorder_or_a_community_addon_has() {
-	let out = login(&with(&["Polestar_Recorder=0.3.1", "PolestarPack_JoesRoutes=1.2.0", "PolestarPack_JoesRoutes_Horde=1.2.0"]));
+	let out = login(&with(&["Polestar_Recorder=0.3.1", "Polestar_Arcade=0.5.0", "PolestarPack_JoesRoutes=1.2.0", "PolestarPack_JoesRoutes_Horde=1.2.0"]));
 	assert_eq!(out["stale"], "");
 	assert_eq!(out["missing"], "");
 	assert!(said(&out).is_empty(), "{:?}", said(&out));

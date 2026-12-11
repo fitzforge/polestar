@@ -41,7 +41,8 @@ function walk(p) {
 // data packs). Outside a git checkout, every file under them.
 function repoFiles() {
 	const git = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...PATHS], { cwd: ROOT, encoding: 'utf8' });
-	if (git.status === 0) return git.stdout.split('\0').filter(Boolean).sort().map((rel) => path.join(ROOT, rel)).filter((f) => fs.existsSync(f));
+	// Skip submodule directories (e.g. addon/Polestar_Arcade), which `git ls-files` lists as gitlinks.
+	if (git.status === 0) return git.stdout.split('\0').filter(Boolean).sort().map((rel) => path.join(ROOT, rel)).filter((f) => fs.existsSync(f) && fs.statSync(f).isFile());
 	return PATHS.flatMap((rel) => walk(path.join(ROOT, rel)));
 }
 

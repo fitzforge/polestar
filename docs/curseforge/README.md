@@ -111,7 +111,8 @@ indicator.
 - **Changelog:** the version's "For players" section of CHANGELOG.md, in
   Markdown, each list item joined onto one line
 - **Not uploaded:** `Polestar_Recorder-<version>.zip` and `SHA256SUMS` stay on
-  the GitHub release.
+  the GitHub release (`Polestar_Arcade` is its own repository and CurseForge
+  project).
 
 ### The gallery
 

@@ -1,10 +1,9 @@
 //! `forge release pack`: the release archives. In the checkout: dist/Polestar-<version>.zip (Polestar with
 //! Polestar's own experimental pack built from experimental/ inside it, Polestar_Guides, Polestar_Nav,
-//! Polestar_FreeMode, Polestar_Options, Polestar_Skins, Polestar_Arcade, the Codex and the built data addons)
-//! and dist/Polestar_Recorder-<version>.zip, each with
-//! the GPL in its first folder (and the players' README.txt in Polestar/), plus dist/SHA256SUMS for both. Given
-//! another pack (a folder argument, --pack, or the nearest pack.json): <pack>/dist/<folder>-<version>.zip holding
-//! its built addon folder.
+//! Polestar_FreeMode, Polestar_Options, Polestar_Skins, Polestar_GroundTrail, Polestar_GroupFinder, the Codex and
+//! the built data addons) and dist/Polestar_Recorder-<version>.zip (with the GPL), plus dist/SHA256SUMS for
+//! every zip written. Given another pack (a folder argument, --pack, or the nearest pack.json):
+//! <pack>/dist/<folder>-<version>.zip holding its built addon folder.
 
 use super::release::{checkout, opt, positional};
 use forge_guide::data::Data;
@@ -25,13 +24,12 @@ In the checkout: compiles our guides into addon/Polestar_Guides and Polestar's o
 (experimental/, with our guides as context) into addon/Polestar/Experimental (inside Polestar), then writes
 dist/Polestar-<version>.zip (Polestar, Polestar_Guides with its faction parts (their races' guides and legs
 inside), Polestar_Nav, Polestar_FreeMode (Free mode and the finished-quest planner), Polestar_Options (the settings window),
-Polestar_Skins (our skins and layouts), Polestar_Arcade
-(Freedoom Arcade by petllama, when there), the walking maps' continent parts, Polestar_QuestDB and
-Polestar_ItemDB when built, Polestar_Codex, and the language folders Polestar_<locale>: our guides' texts
-and the game's names),
-dist/Polestar_Recorder-<version>.zip and dist/SHA256SUMS (the format `sha256sum -c` reads), the version
-taken from package.json. Polestar/ in the zip also carries LICENSE and README.txt (install steps),
-Polestar_Recorder/ the LICENSE. The Codex must be built first (forge data codex) from release-safe inputs:
+Polestar_Skins (our skins and layouts), Polestar_GroundTrail, Polestar_GroupFinder, the walking maps' continent parts,
+Polestar_QuestDB and Polestar_ItemDB when built, Polestar_Codex, and the language folders Polestar_<locale>: our guides'
+texts and the game's names), dist/Polestar_Recorder-<version>.zip and dist/SHA256SUMS (the format `sha256sum -c`
+reads), the version taken from package.json. Polestar/ in the zip also carries LICENSE and README.txt (install
+steps), and Polestar_Recorder/ the LICENSE.
+The Codex must be built first (forge data codex) from release-safe inputs:
 pack stops on a missing Codex or a local-extras one. The baked legs must be current: pack stops on a
 guide that changed since its legs were baked (guides/legs.json), or a leveling guide legs.json has no
 legs for, naming each, unless --bake bakes them. The reference data's professions.json must be this
@@ -291,7 +289,7 @@ fn pack_release(args: &[String], root: &Path, data_dir: &Path) -> Result<(), sup
 	}
 
 	let gpl = Entry::file("LICENSE", license);
-	let archives = [
+	let archives: Vec<(String, &[String], Vec<(&str, Vec<Entry>)>)> = vec![
 		(format!("Polestar-{version}.zip"), &product.names, vec![("Polestar", vec![gpl.clone(), Entry::file("README.txt", readme(&version, &product.names))])]),
 		(format!("Polestar_Recorder-{version}.zip"), &recorder, vec![(RECORDER, vec![gpl])]),
 	];
