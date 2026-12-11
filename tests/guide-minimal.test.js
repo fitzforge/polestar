@@ -645,3 +645,75 @@ emit(out)` }).emitted;
 	assert.ok(out.cw > 200, `the card has its width (${out.cw})`);
 	assert.ok(out.nameRight <= out.starLeft, `the title ends before the star (${out.nameRight} <= ${out.starLeft})`);
 });
+
+// Super compact has no tabs, navigator or goal highlight to dress: a game look's art for them (Blizzard's damage meter
+// header over the navigator, the highlight under the live goal, which a pill's round ends would stick out of) has
+// nothing to sit on there; the goal's own ground and its rim mark it.
+test('super compact leaves the game looks\' header bar and lit-goal art out', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local function art()
+	local kit = P.strip.psSkin and P.strip.psSkin.kit
+	local row = GF.rows[1].psSkin and GF.rows[1].psSkin.kit
+	return {
+		header = kit and kit.stripHost and kit.stripHost:IsShown() or false,
+		lit = GF.rows[1].psKitLit and true or false,
+		litShown = row and row.rowLit and row.rowLit:IsShown() or false,
+	}
+end
+local res = {}
+for _, skin in ipairs({ "blizzard", "classic" }) do
+	Polestar.Set("ui.minimal", false)
+	Polestar.Set("ui.skin", skin)
+	GF.Render(); GF.Layout(); stub.advance(1)
+	res[skin .. "Full"] = art()
+	Polestar.Set("ui.minimal", true)
+	GF.Render(); GF.Layout(); stub.advance(1)
+	res[skin .. "Mini"] = art()
+	Polestar.Set("ui.minimalPill", true)
+	GF.Render(); GF.Layout(); stub.advance(1)
+	res[skin .. "Pill"] = art()
+	Polestar.Set("ui.minimalPill", false)
+end
+emit(res)`) }).emitted[0];
+	assert.equal(out.blizzardFull.header, true, "the full window: Blizzard's header bar over the navigator");
+	for (const skin of ['blizzard', 'classic']) {
+		assert.deepEqual([out[`${skin}Full`].lit, out[`${skin}Full`].litShown], [true, true], `${skin}: the full window lights the live goal with the game's art`);
+		for (const bar of ['Mini', 'Pill']) {
+			const a = out[`${skin}${bar}`];
+			assert.deepEqual([a.header, a.lit, a.litShown], [false, false, false], `${skin} on the ${bar === 'Mini' ? 'slim' : 'pill'} bar: no header bar, no lit-goal art`);
+		}
+	}
+});
+
+// A skin's art for the window's title (Aurora's curtain over the band) is for a window with a title: on the bare
+// window (super compact on a step) it would hang over the world; where the window keeps its ground again (no guide
+// open) the curtain comes back.
+test('super compact leaves a skin\'s title art off the bare window and gives it back with the ground', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', { name: 'Polestar_Skins', files: ['Skins/Aurora/Aurora.lua'] }], script: SCRIPT.replace('emit(out)', `
+local function curtain()
+	local own = Polestar.Theme.SkinKit.store(F)
+	return own.curtain and own.curtain:IsShown() or false
+end
+local res = {}
+Polestar.Set("ui.skin", "aurora")
+GF.Render(); GF.Layout(); stub.advance(1)
+res.full = curtain()
+Polestar.Set("ui.minimal", true)
+GF.Render(); GF.Layout(); stub.advance(1)
+res.mini, res.bare = curtain(), F.psBare
+Polestar.Engine.SetGuide(nil)
+stub.advance(0.6)
+GF.Layout()
+res.noguide, res.noguideBare = curtain(), F.psBare
+Polestar.Engine.SetGuide("test/here")
+stub.advance(0.6)
+GF.Render(); GF.Layout(); stub.advance(1)
+res.again = curtain()
+res.failed = Polestar.Theme.SkinInfo and Polestar.Theme.SkinInfo("aurora") and Polestar.Theme.SkinInfo("aurora").failed or false
+emit(res)`) }).emitted[0];
+	assert.equal(out.full, true, "the full window: Aurora's curtain over the band");
+	assert.deepEqual([out.bare, out.mini], [true, false], 'super compact on a step: a bare window, no curtain');
+	assert.deepEqual([out.noguideBare, out.noguide], [false, true], 'no guide open: the window has its ground and its curtain back');
+	assert.equal(out.again, false, 'a step again: the curtain goes');
+	assert.equal(out.failed, false, 'no hook failed');
+});

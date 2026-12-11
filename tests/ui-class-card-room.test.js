@@ -133,6 +133,59 @@ test('in super compact the heads-up card on the window is bare text; on its own 
 	assert.deepEqual(out.full, out.plain, 'out of super compact: its own look again, without a new placing');
 });
 
+// A skin's card hook draws marks of its own over the card (Hairline's corner ticks, Sheen's glass). On the bare
+// card they stand over the world with the ground gone, so they come off with it; out of super compact they are
+// drawn again, not left off until the next theme change. A skin with no window painter (Hairline) leaves them
+// where the hook drew them; one whose painter hides its pieces on a bare frame (Sheen, Umbra) lost them for good.
+test('a skin\'s card marks come off the bare heads-up card and are drawn again with the ground', () => {
+	const [out] = run(`
+		local T = Polestar.Theme
+		local function hook(frame)
+			local own = T.SkinKit.store(frame)
+			if not own.mark then
+				own.mark = frame:CreateTexture(nil, "OVERLAY")
+				own.mark:SetTexture(T.Media("white"))
+			end
+			own.mark:Show()
+		end
+		T.RegisterSkin("marked", { name = "Marked", addon = "Test_Marked", api = 2, base = "polestar", hooks = { card = hook } })
+		T.RegisterSkin("glazed", { name = "Glazed", addon = "Test_Glazed", api = 2, base = "polestar", hooks = { card = hook },
+			paint = { window = function(frame, base, kit)
+				base(frame)
+				if frame.psBare then kit.bare(frame) end
+			end } })
+		local function mark()
+			local own = T.SkinKit.store(CT.frame)
+			return own.mark ~= nil and own.mark:IsShown()
+		end
+		local res = {}
+		for _, skin in ipairs({ "marked", "glazed" }) do
+			Polestar.Set("ui.minimal", false)
+			Polestar.Set("ui.skin", skin)
+			stub.advance(0.3)
+			CT.ShowCard(CARD)
+			stub.advance(1)
+			local r = { plain = mark() }
+			Polestar.Set("ui.minimal", true)
+			Polestar.Set("ui.minimalPill", true)
+			stub.advance(1)
+			r.bare, r.isBare = mark(), CT.frame.psBare or false
+			Polestar.Set("ui.minimal", false)
+			stub.advance(1)
+			r.back = mark()
+			r.failed = T.SkinInfo(skin).failed or false
+			res[skin] = r
+		end
+		emit(res)`);
+	for (const skin of ['marked', 'glazed']) {
+		const r = out[skin];
+		assert.equal(r.plain, true, `${skin}: the full window, the skin marks the card`);
+		assert.deepEqual([r.isBare, r.bare], [true, false], `${skin}: the bare card has no marks`);
+		assert.equal(r.back, true, `${skin}: out of super compact the marks are back`);
+		assert.equal(r.failed, false, `${skin}: no hook failed`);
+	}
+});
+
 // The compact card (toasts.headsup.compact): a long action label is cut short at 45% of the card, so the title
 // keeps the rest of the line; a short one keeps its own width.
 test('the compact heads-up card caps a long button and leaves a short one as it is', () => {

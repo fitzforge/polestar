@@ -1197,8 +1197,9 @@ GF.Part(function(GF)
 		-- The item a row names: its icon greyed while the item is not in the bags, the hit area over it (its tooltip,
 		-- its link, and on the live window its use).
 		if UI.RowItems then UI.RowItems.Dress(r, goal, GF.live) end
-		-- The game's looks light the goal to do now with their own art.
-		r.psKitLit = Theme.KitRowLit(r, current and not done and not skipped and not transparent(), nil, GF.LookSpace("litInset", Theme.Metric("guideLitInset", 4))) or nil
+		-- The game's looks light the goal to do now with their own art; not in super compact, where the goal's
+		-- ground and its rim (GuideFramePill.lua) mark it and the art's square ends would stick out of a pill.
+		r.psKitLit = Theme.KitRowLit(r, current and not done and not skipped and not transparent() and not (GF.PillOn and GF.PillOn()), nil, GF.LookSpace("litInset", Theme.Metric("guideLitInset", 4))) or nil
 		-- A profession guide's counted row (a skill row's "1/15": goal.countText, its text no "until 15"; a get's, a
 		-- smelt's "11/140") shows its count in a column at the right, on the text's first line, never inline where
 		-- the text could wrap it apart: textDim while it is to be done, success once met (measureRow keeps the text

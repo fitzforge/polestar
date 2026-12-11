@@ -643,6 +643,9 @@ local function dressBare(on)
 	if (f.psBare or false) ~= on then
 		f.psBare = on or nil
 		Theme.Repaint(f)
+		-- The skin's own marks over the card (its card hook) follow the ground: off with it, drawn again with it.
+		local TS = looks()
+		if TS and f.psToast then TS.SkinTouch(f) end
 	end
 	if on then f.Stripe:Hide() end
 	-- On the world its words take the window's outline (GF.Outline), as the window's lines do.
