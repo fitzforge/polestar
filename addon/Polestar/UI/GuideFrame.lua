@@ -3878,11 +3878,16 @@ GF.Part(function(GF)
 		-- waits for under it.
 		-- A train step (its trainer, and maybe the level it needs) is the train's one row whatever the card would show
 		-- for it: "Reach level 10" over the trainer's line, the level's "✓ 1 done" beside the trainer, or the trainer
-		-- alone (the level it needs goes beside the place, below).
+		-- alone (the level it needs goes beside the place, below). Never a trainer the character's faction does not use
+		-- (#5944: `train ... only Horde` beside the Alliance one, an Alliance character's row said Undercity).
 		local profession = E.GuideKind and E.GuideKind() == "profession"
 		local trainGoal, others = nil, 0
 		for _, gv in ipairs(view.goals) do
-			if gv.t == "train" then trainGoal = gv elseif gv.t ~= "level" and gv.t ~= "note" then others = others + 1 end
+			if gv.t == "train" then
+				if gv.status ~= "na" then trainGoal = gv end
+			elseif gv.t ~= "level" and gv.t ~= "note" then
+				others = others + 1
+			end
 		end
 		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
 		if trainStep then

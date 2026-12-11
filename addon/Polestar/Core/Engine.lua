@@ -3818,7 +3818,7 @@ end
 -- first one opens at (pickFor). Nil for no farm goal, no usable spot, or
 -- nothing left to farm.
 function Own.farmView(goal)
-	if not goal.candidates then return nil end
+	if not goal.candidates or Own.takenFrom(goal) then return nil end
 	local area = Own.isAreaGoal(goal) or nil
 	if not area and (goal.t ~= "collect" or goal.quest) then return nil end
 	local p = pickFor(goal)
@@ -4618,6 +4618,7 @@ end
 -- in it changed (inside or out, mined out or not), which areas are offered staying the same (the spawn markers skip
 -- those: Nav/Nodes.lua). -> true when the waypoint needs another look.
 function Own.areaTick(goal, pc, px, py)
+	if Own.takenFrom(goal) then return false end
 	local c = chosen(goal)
 	if not c then return false end
 	local now, changed, again, state = GetTime(), false, false, true
@@ -4689,7 +4690,7 @@ function Own.lureShown(s)
 	if not step then return false end
 	local at = false
 	for _, goal in ipairs(step.goals) do
-		if Own.areaIn[goal] then
+		if Own.areaIn[goal] and not Own.takenFrom(goal) then
 			at = true
 			break
 		end
@@ -5544,8 +5545,8 @@ end
 -- still to do: { way, reason, need, bags, bank, mail (with what is on its
 -- way by mail), alts = { { name, count } }, altsCounted, toGet, and for an
 -- Auction House goal with a known price: price (for the count still to
--- buy), each, age (seconds), source ("search" | "auctionator"), listed
--- (fewer are listed than that count) }; nil for other goals.
+-- buy), each, age (seconds), source ("search" | "auctionator" | "broker" |
+-- "profiteer" | "tsm"), listed (fewer are listed than that count) }; nil for other goals.
 function Own.materialView(goal, status)
 	local M = ns.Materials
 	if not (M and goal.item and (goal.t == "auction" or goal.gather)) or status == "na" or status == "done" then return nil end
@@ -8262,7 +8263,7 @@ local function goalText(goal, verb, subject, detail, kind, noBar)
 	-- a collect whose source is known says where the item comes from (the
 	-- game's objective only names the item); not an object named as the item
 	-- (the item lying there).
-	if goal.t == "collect" and subject and src and goal.from ~= goal.itemName then
+	if goal.t == "collect" and subject and src and goal.from ~= goal.itemName and not Own.takenFrom(goal) then
 		local item = counted and (count .. " " .. subject) or subject
 		local who = src.name
 		local rank = src.rank and ({ L["elite"], L["rare elite"], L["boss"], L["rare"] })[src.rank]
@@ -8393,8 +8394,9 @@ local function goalView(s, g, goal, stepStatus, group, skipPurpose)
 	local verb, subject, kind, detail = describe(goal, s)
 	local npc, npcName = npcOf(goal)
 	local map, x, y, f, _, z = posOf(goal)
+	local taken = Own.takenFrom(goal)
 	local alternatives
-	if goal.candidates then
+	if goal.candidates and not taken then
 		local n = #pickFor(goal).list
 		alternatives = n > 0 and n - 1 or 0
 	end
@@ -8461,7 +8463,7 @@ local function goalView(s, g, goal, stepStatus, group, skipPurpose)
 		makes = goal.makes,
 		alternatives = alternatives,
 		spots = goal.spots and #goal.spots or nil, spread = goal.spread or nil, exact = goal.spots and Spots.exact(goal) or nil,
-		lvl = goal.candidates and chosen(goal) and chosen(goal).lvl or nil,
+		lvl = not taken and goal.candidates and chosen(goal) and chosen(goal).lvl or nil,
 		-- A farm spot's kills, minutes, level gap and second choice (Own.farmView).
 		farm = (status == "active" or status == "pending") and Own.farmView(goal) or nil,
 		unavailable = unavail and unavail.reason or nil,
@@ -8730,9 +8732,10 @@ local function waypointOf(g, goal, at, s, held)
 	s = s or current
 	local map, x, y, f, area, z
 	local walk
+	local taken = Own.takenFrom(goal)
 	-- A gathering area goal leads into its area (Own.areaEntry) even in a group with a place of its own (not
 	-- "141 yd Collect Copper Ore" at a group's point while the player stood in Red Cloud Mesa).
-	if at and goal.candidates and Own.isAreaGoal(goal) then at = nil end
+	if at and not taken and goal.candidates and Own.isAreaGoal(goal) then at = nil end
 	if at then
 		map, x, y, f, z = at.map, at.x, at.y, at.f, at.z
 	else
@@ -8752,7 +8755,7 @@ local function waypointOf(g, goal, at, s, held)
 	local exact = area and Spots.exact(goal) or nil
 	-- A gathering area (Own.areaEntry): the area it leads into (`areaCand`), so the arrow arrives anywhere in it (its
 	-- subzone, or near its nodes: Engine.InArea) and rests there (Nav.Sample).
-	local ac = goal.candidates and Own.isAreaGoal(goal) and chosen(goal) or nil
+	local ac = not taken and goal.candidates and Own.isAreaGoal(goal) and chosen(goal) or nil
 	return {
 		map = map, x = x, y = y, f = f, z = z,
 		label = (ac and Own.areaLabel(goal, s, ac, subject))
@@ -9346,30 +9349,81 @@ Own.DELAY_YARDS, Own.DELAY_LEVELS = 40, 10 -- Own.fieldDelay
 -- A "kill these as you meet them" step (Own.MEET in its title) that mixes kill goals with objectives at places (a
 -- collect or interact not spread over mobs: Felix's three parts among the Frostmane whelps in Coldridge Valley,
 -- #3598): the kills are done as the player meets their mobs, so the arrow tours the place objectives, nearest first,
--- and a kill goal leads only once none of them is left on this continent. ->
--- the place objectives of step s's open field goals `fields` and Own.meetKills[step] the kills, while both are
--- there; nil (and no note) otherwise. Own.meetKills says under the arrow what to kill on the way.
+-- and a kill goal leads only once none of them is left on this continent.
+-- Any other multi-objective camp step that mixes unique/named goals (not a grind, count <= 1, not spread, <= 3
+-- spots) with mass goals (grind, count > 1, spread, or > 3 spots) within Own.NAMED_RANGE yards past the nearest
+-- mass goal (#5933): the arrow leads to the named/unique objective(s) first while listing the mass kill goals in
+-- Own.meetKills[step] ("kill X as you meet them"), honouring Spots.ABOVE level safety. Once the named goals are
+-- done, left after a dwell (Spots.isLeft), or beyond Own.NAMED_RANGE, nil (and no note) is returned so the arrow
+-- finishes the remaining mass goals.
 Own.meetKills = setmetatable({}, { __mode = "k" })
 Own.MEET = "kill these as you meet them" -- the step title's words that mark such a step (the guides' English titles)
+Own.NAMED_RANGE = 500 -- yards: max extra distance to prioritize a named/unique objective over nearby trash in the same camp
 function Own.pointFields(s, fields)
 	local step = guide.steps[s]
-	if type(step.title) ~= "string" or not step.title:find(Own.MEET, 1, true) then return nil end
 	local c, px, py = Compat().GetPlayerWorldPosition()
 	if not c then return nil end
-	local points, kills
+	local isMeet = type(step.title) == "string" and step.title:find(Own.MEET, 1, true) ~= nil
+	if isMeet then
+		local points, kills
+		for _, g in ipairs(fields) do
+			local goal = step.goals[g]
+			if goal.t == "kill" then
+				kills = kills or {}
+				kills[#kills + 1] = g
+			elseif not goal.spread and Own.fieldDistance(goal, c, px, py) then
+				points = points or {}
+				points[#points + 1] = g
+			end
+		end
+		if not (points and kills) then return nil end
+		Own.meetKills[step] = kills
+		return points
+	end
+	local top = player and player.level and player.level + Spots.ABOVE
+	local named, namedLow, mass, kills, killsLow, minN, minNL, minM, minML
 	for _, g in ipairs(fields) do
 		local goal = step.goals[g]
-		if goal.t == "kill" then
-			kills = kills or {}
-			kills[#kills + 1] = g
-		elseif not goal.spread and Own.fieldDistance(goal, c, px, py) then
-			points = points or {}
-			points[#points + 1] = g
+		local count = tonumber(goal.count) or 1
+		local manySpots = goal.spots and #goal.spots > 3
+		local d, dl = Own.fieldDistance(goal, c, px, py, top)
+		if goal.t ~= "level" and count <= 1 and not goal.spread and not manySpots then
+			if d then
+				named = named or {}
+				named[#named + 1] = g
+				if not minN or d < minN then minN = d end
+				if dl then
+					namedLow = namedLow or {}
+					namedLow[#namedLow + 1] = g
+					if not minNL or dl < minNL then minNL = dl end
+				end
+			end
+		elseif goal.t == "level" or count > 1 or goal.spread or manySpots then
+			mass = true
+			if d then
+				if not minM or d < minM then minM = d end
+				if dl and (not minML or dl < minML) then minML = dl end
+				if goal.t == "kill" then
+					kills = kills or {}
+					kills[#kills + 1] = g
+					if dl then
+						killsLow = killsLow or {}
+						killsLow[#killsLow + 1] = g
+					end
+				end
+			end
 		end
 	end
-	if not (points and kills) then return nil end
-	Own.meetKills[step] = kills
-	return points
+	local useNamed, nDist, mDist, useKills
+	if minML or minNL then
+		useNamed, nDist, mDist, useKills = namedLow, minNL, minML or minM, killsLow
+	else
+		useNamed, nDist, mDist, useKills = named, minN, minM, kills
+	end
+	if not (useNamed and mass and nDist and mDist) then return nil end
+	if (nDist - mDist) > Own.NAMED_RANGE then return nil end
+	if useKills then Own.meetKills[step] = useKills end
+	return useNamed
 end
 -- Whether every goal of step s in `list` is a kill: the field picks then measure to each spawn area's middle, not its
 -- edge, so one wide area of a step's mobs (a valley of whelps) does not read 0 yd from everywhere in it.
@@ -11835,7 +11889,7 @@ local function checkArrival()
 	local sg = Spots.waypointGoal()
 	if sg and Spots.repick(sg, c, px, py) then hit = true end
 	-- The waypoint's gathering area (Own.areaTick): in or out of it, gathers there, mined out, the way in.
-	if wg and Own.isAreaGoal(wg) and Own.areaTick(wg, c, px, py) then hit = true end
+	if wg and Own.isAreaGoal(wg) and not Own.takenFrom(wg) and Own.areaTick(wg, c, px, py) then hit = true end
 	-- A step with several open field goals: the nearest may have changed.
 	if guide and current and Own.nearPick[guide.steps[current]] then
 		Own.nearMoved = false
@@ -14155,18 +14209,50 @@ local function evaluate(now, fromFlush)
 	Own.announce()
 end
 
+-- scheduled: the GetTime() the coming evaluation is due at, false while none
+-- is. One still not run FLUSH_LATE seconds after it was due is lost (#5999:
+-- a timer armed after login never ran, and every quest accept, hand-in and
+-- log update after it waited for it until a reload): the next request, or
+-- the watch below, arms another. Each arm is its generation's function, so a
+-- lost one that runs after all does nothing.
+local FLUSH_LATE = 1
 local scheduled = false
+local flushGen = 0
+local flushWatch
 local function flush()
 	scheduled = false
+	flushWatch:Hide()
 	evaluate(nil, true)
 end
 
+local function armFlush(wait)
+	flushGen = flushGen + 1
+	local mine = flushGen
+	scheduled = GetTime() + wait
+	flushWatch:Show()
+	ns.After(wait, function()
+		if mine == flushGen then flush() end
+	end)
+end
+
+-- The watch: while an evaluation is due, a look each frame for a lost one
+-- when no event asks again. Hidden at rest.
+flushWatch = CreateFrame("Frame")
+flushWatch:Hide()
+flushWatch:SetScript("OnUpdate", ns.Safe(function(self)
+	if not scheduled then
+		self:Hide()
+	elseif GetTime() - scheduled >= FLUSH_LATE then
+		armFlush(0)
+	end
+end))
+
 function Own.requestTickUpdate()
 	ns.NewMoment() -- a shared step view (Engine.GetStepView) is read again
-	if scheduled or #tabs == 0 or not ns.IsLoggedIn() then return end
-	scheduled = true
+	if #tabs == 0 or not ns.IsLoggedIn() then return end
+	if scheduled and GetTime() - scheduled < FLUSH_LATE then return end
 	local wait = lastEval + MIN_INTERVAL - GetTime()
-	ns.After(wait > 0 and wait or 0, flush)
+	armFlush(wait > 0 and wait or 0)
 end
 
 requestUpdate = function()
@@ -14539,6 +14625,7 @@ Engine.KindAccess = {
 	rankCap = function(goal) return rankCap(goal) end,
 	craftsFrom = function(goal, start, k) return Own.craftsFrom(goal, start, k) end,
 	chosen = function(goal) return chosen(goal) end,
+	takenFrom = function(goal) return Own.takenFrom(goal) end,
 	farm = function(goal) return Own.farmView(goal) end,
 	needOf = function(goal) return Own.needOf(goal) end,
 	materialWay = function(goal) return Own.materialWay(goal) end,
@@ -16270,7 +16357,7 @@ function Own.travelWay(s)
 			main = leg
 		else
 			after = leg
-			walk = 0
+			break
 		end
 	end
 	local rides = Own.rides()
@@ -16284,7 +16371,8 @@ function Own.travelWay(s)
 	if not first then return nil end
 	if after then
 		local more = Own.WAY_THEN[after.kind]
-		if more then return more:format(first, place) end
+		local landing = more and T and (after.kind == "fly" and T.TaxiName(after.to, true) or T.PlaceName(after.to))
+		if landing then return more:format(first, landing) end
 		return first
 	end
 	-- The walk on is said only for a flight step's landing in another place than the ride's end: a crossing is
@@ -17480,7 +17568,7 @@ Own.HERE_INDEX_RETRY = 10 -- seconds before an index with goals of maps not know
 function Own.hereGoalsOn(c)
 	local idx = Own.hereIndex[guide]
 	if not idx or (idx.unplaced and GetTime() - idx.at >= Own.HERE_INDEX_RETRY) then
-		idx = { at = GetTime(), unplaced = false, by = {}, uses = {}, worked = {} }
+		idx = { at = GetTime(), unplaced = false, by = {}, uses = {}, worked = {}, completed = {} }
 		local verbs = Own.HERE_VERBS
 		for s, step in ipairs(guide.steps) do
 			for g, goal in ipairs(step.goals) do
@@ -17493,6 +17581,7 @@ function Own.hereGoalsOn(c)
 					items[goal.item] = true
 				end
 				if goal.quest and verbs[goal.t] then idx.worked[goal.quest] = true end
+				if goal.quest and goal.t == "complete" then idx.completed[goal.quest] = true end
 				if goal.map and goal.quest and goal.x and goal.y and not goal.candidates
 					and (verbs[goal.t] or goal.t == "turnin" or goal.t == "accept" or (goal.t == "complete" and not goal.escort))
 					-- A use its field goal counts is listed by that goal (Own.useCompanion).
@@ -18540,17 +18629,17 @@ Own.OFF_STEP = -4
 Own.offGoals, Own.offMap = {}, nil -- quest * 100 + line -> goal | false; the map
 
 -- Whether a step of the loaded guide from the live step on works quest q for
--- the character (a kill, collect, interact or use of it).
+-- the character (a kill, collect, interact, use or complete of it).
 function Own.workedAhead(q, live)
 	-- The guide's index of the quests it works anywhere (Own.hereGoalsOn): most held quests are none of them.
 	local idx = Own.hereIndex[guide]
-	if idx and idx.worked and not idx.worked[q] then return false end
+	if idx and idx.worked and not idx.worked[q] and not (idx.completed and idx.completed[q]) then return false end
 	local steps = guide.steps
 	for s = live, #steps do
 		local step = steps[s]
 		if stepApplies(step) and not isSkipped(s) then
 			for _, goal in ipairs(step.goals) do
-				if goal.quest == q and Own.HERE_VERBS[goal.t] and goalApplies(goal) then return true end
+				if goal.quest == q and (Own.HERE_VERBS[goal.t] or goal.t == "complete") and goalApplies(goal) then return true end
 			end
 		end
 	end
@@ -22284,7 +22373,7 @@ function Engine.CycleCandidate(stepIndex, goalIndex)
 	if not guide then return nil end
 	local step = guide.steps[stepIndex]
 	local goal = step and step.goals[goalIndex]
-	if not (goal and goal.candidates) then return nil end
+	if not (goal and goal.candidates) or Own.takenFrom(goal) then return nil end
 	if not player then refreshPlayer() end
 	local p = pickFor(goal)
 	if #p.list < 2 then return p.i > 0 and p.i or nil end
@@ -22329,6 +22418,7 @@ function Engine.AreaChoices(stepIndex, goalIndex)
 	local goal = Own.areaGoalAt(stepIndex, goalIndex)
 	if not goal then return nil end
 	if not player then refreshPlayer() end
+	if Own.takenFrom(goal) then return nil end
 	local p = pickFor(goal)
 	local index = {}
 	for i, c in ipairs(goal.candidates) do index[c] = i end
@@ -22368,7 +22458,7 @@ end
 -- (Own.setAreaPick), and the arrow leads there when the step is the current one. False for no such area.
 function Engine.PickArea(stepIndex, goalIndex, i)
 	local goal = Own.areaGoalAt(stepIndex, goalIndex)
-	local c = goal and goal.candidates[i]
+	local c = goal and not Own.takenFrom(goal) and goal.candidates[i]
 	if not c then return false end
 	Own.setAreaPick(goal, c)
 	if Own.areaOut[goal] ~= c then Own.areaOut[goal] = nil end
@@ -22397,8 +22487,8 @@ end
 function Own.nodeWant(goal)
 	local line = Own.gatherLine(goal)
 	if not (line == 186 or line == 182 or line == 356 or line == 393) then return nil end
-	-- A crafting guide's material gathered or bought (Materials.Way): bought, no markers.
-	if goal.t == "collect" and goal.gather and not Own.materialApplies(goal) then return nil end
+	-- A crafting guide's material gathered or bought (Materials.Way): bought or waiting in bank/mail, no markers.
+	if goal.t == "collect" and goal.gather and (not Own.materialApplies(goal) or Own.takenFrom(goal)) then return nil end
 	local want = { line = line }
 	local list = goal.candidates and (Own.isAreaGoal(goal) and pickFor(goal).list or nil)
 	if line == 393 then
@@ -22491,7 +22581,7 @@ end
 function Engine.AreaRoam()
 	if not (waypoint and guide and current and waypoint.stepIndex == current) then return nil end
 	local goal = guide.steps[current].goals[waypoint.goalIndex]
-	if not (goal and Own.isAreaGoal(goal)) then return nil end
+	if not (goal and Own.isAreaGoal(goal)) or Own.takenFrom(goal) then return nil end
 	local c = Own.areaIn[goal]
 	if not c or c ~= chosen(goal) then return nil end
 	local items
@@ -22516,7 +22606,7 @@ end
 function Engine.AreaBeasts(stepIndex, goalIndex)
 	local step = guide and guide.steps[stepIndex]
 	local goal = step and step.goals[goalIndex]
-	if not (goal and Own.isAreaGoal(goal) and Own.gatherLine(goal) == 393) then return nil end
+	if not (goal and Own.isAreaGoal(goal) and Own.gatherLine(goal) == 393) or Own.takenFrom(goal) then return nil end
 	local c = chosen(goal)
 	return c and Own.areaBeastIds(c) or nil
 end

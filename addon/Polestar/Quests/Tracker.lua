@@ -121,7 +121,8 @@ local dirtyLog, dirtyAvailable, dirtyPublish = false, false, false
 local pending = false
 
 -- Per-entity indexes over quests in the log: id -> { objective, ... }.
--- objective = { q, kind, id, count, name, cur, max, done, entry }
+-- objective = { q, kind, id, count, name, cur, max, done, entry, logText }
+-- logText: its log line's text at the read that gave cur and max (the tooltip's words, #5945).
 -- `talk`: NPCs a quest wants talked to, kept apart from `npc` (the mobs) so a
 -- friendly NPC gets a "Talk to" tooltip line and never a nameplate skull.
 -- `finish`: the NPCs and objects that take a quest's hand-in (Q.TurnInsAt).
@@ -326,8 +327,10 @@ local function readProgress(e)
 		if ci then
 			local c = client[ci]
 			cur, max, done = c.numFulfilled or 0, c.numRequired or o.max, c.finished and true or false
+			o.logText = c.text
 		else
 			cur, max, done = 0, o.max, ready
+			o.logText = nil
 		end
 		if ready then done = true end
 		if done ~= o.done then
