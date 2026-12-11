@@ -439,10 +439,17 @@ test('Alliance 40-60: tips point the right way (Linken, the Hive\'Ashi tower, A-
 // can't carry the chain (its hand-ins are in the Swamp of Sorrows' west and Dustwallow's Bloodfen Burrow), so the
 // Alliance route leaves Cortello's Riddle out: no guide of the band takes, works or hands in any of its parts.
 test('Alliance 40-50 (0.4.3): no Cortello\'s Riddle on the Bloodsail ships at 40', { skip }, () => {
-	for (const name of ['01-stranglethorn-vale', '02-badlands', '05-the-hinterlands']) {
+	for (const name of ['01-stranglethorn-vale', '02-badlands']) {
 		const list = goals(`forever/alliance/40-50/${name}.guide`);
-		assert.deepEqual(list.filter(({ goal }) => [624, 625, 626].includes(goal.quest) || goal.item === 4056).map(({ goal }) => `${goal.t} ${goal.quest || goal.item}`), [], `${name}: no Cortello's Riddle`);
+		assert.deepEqual(list.filter(({ goal }) => [624, 625, 626].includes(goal.quest) || goal.item === 4056).map(({ goal }) => `${goal.t} ${goal.quest || goal.item}`), [], `${name}: no Cortello's Riddle at 40`);
 	}
+	const hin = goals('forever/alliance/40-50/05-the-hinterlands.guide');
+	const sg = goals('forever/alliance/40-50/06-searing-gorge.guide');
+	const un = goals('forever/alliance/40-50/07-un-goro-crater.guide');
+	at(hin, 'accept 624', is('accept', 624));
+	assert.ok(at(sg, 'turnin 624', is('turnin', 624)) < at(sg, 'accept 625', is('accept', 625)), '624 -> 625 on 06 Swamp pass');
+	at(un, 'turnin 625', is('turnin', 625));
+	assert.ok(!un.some(({ goal }) => goal.quest === 626), 'part three (626) stays left out');
 	const stv = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	assert.ok(stv.some(({ goal }) => is('turnin', 93176)(goal) && goal.optional), "Amaryllis Webb's My Little Friends still handed in on the swamp stop");
 });
@@ -1811,14 +1818,14 @@ test('Alliance Thousand Needles: from the Raceway to Gadgetzan and a flight to T
 // ingredient ("the route never brings it back") right before accepting it. Level tidy 0.4.0: The Thirsty Goblin's
 // Thistleshrub Valley (48-50) waits for the Un'Goro guide's Gadgetzan landing, after the route's last Hinterlands
 // visit, so Sprinkle's Secret Ingredient is left out (route-fixes skip) and no step sends you for its water.
-test('forever/alliance/40-50/04-tanaris.guide: final review: Sprinkle\'s Secret Ingredient left out with a record, no stray step for it', { skip }, () => {
-	for (const g of ['04-tanaris', '05-the-hinterlands', '07-un-goro-crater']) {
-		assert.ok(!goals(`forever/alliance/40-50/${g}.guide`).some(({ goal }) => goal.quest === 2641), `no 2641 goal in ${g}`);
-	}
-	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8')).overrides;
-	assert.ok(rf.skip.some((e) => e.q === 2641 && e.faction === 'Alliance'), 'a route-fix skip says why');
+test('forever/alliance/40-50/04-tanaris.guide: final review: Sprinkle\'s Secret Ingredient runs across Tanaris, Hinterlands and Un\'Goro', { skip }, () => {
+	const tan = goals('forever/alliance/40-50/04-tanaris.guide');
+	const hin = goals('forever/alliance/40-50/05-the-hinterlands.guide');
 	const un = goals('forever/alliance/40-50/07-un-goro-crater.guide');
-	assert.ok(at(un, 'turnin 2606', is('turnin', 2606)) > at(un, 'turnin 2605', is('turnin', 2605)), 'In Good Taste handed to Sprinkle on the Un\'Goro guide\'s Gadgetzan stop');
+	assert.ok(at(tan, 'turnin 2605', is('turnin', 2605)) < at(tan, 'turnin 2606', is('turnin', 2606)), '2605 -> 2606 handed in at Gadgetzan on 04-tanaris');
+	assert.ok(at(tan, 'turnin 2606', is('turnin', 2606)) < at(tan, 'accept 2641', is('accept', 2641)), '2641 accepted at Sprinkle before leaving Tanaris');
+	at(hin, 'collect 8526 (2641)', (g) => g.t === 'collect' && g.quest === 2641 && g.item === 8526);
+	assert.ok(at(un, 'turnin 2641', is('turnin', 2641)) < at(un, 'turnin 2661', is('turnin', 2661)), '2641 -> 2661 -> 2662 finished on 07-un-goro-crater');
 });
 
 
@@ -4145,7 +4152,7 @@ describe('alliance-40-50 route rework', () => {
 		at(list, 'sethome Ironforge', (g) => g.t === 'sethome' && /Ironforge/.test(g.location || g.home || g.text || JSON.stringify(g)));
 	});
 
-	test('06-searing-gorge: returns to Ironforge before Thelsamar, runs 7729 solo, removes artificial grinds', { skip }, () => {
+	test('06-searing-gorge: returns to Ironforge before Thelsamar, runs 7729 solo, adds 4450 and 624->625, removes artificial grinds', { skip }, () => {
 		const list = goals('forever/alliance/40-50/06-searing-gorge.guide');
 		const toIf = at(list, 'goto Ironforge inn', (g) => g.t === 'goto' && /Ironforge inn/.test(g.label || g.text || JSON.stringify(g)));
 		const fly = at(list, 'fly Thelsamar', (g) => g.t === 'fly' && g.location === 'Thelsamar');
@@ -4154,13 +4161,19 @@ describe('alliance-40-50 route rework', () => {
 		assert.ok(!list.some(({ goal }) => goal.t === 'level'), 'no artificial group-compensation grinds');
 		const a7729 = list[at(list, 'accept 7729', is('accept', 7729))];
 		assert.ok(!(a7729.step.when || []).some((p) => p.k === 'group'), 'Culling the Competition (7729) runs solo');
+		assert.ok(at(list, 'accept 4450', is('accept', 4450)) < at(list, 'collect 11725 (4450)', (g) => g.t === 'collect' && g.quest === 4450 && g.item === 11725), '4450 accepted at outhouse before Glassweb Spiders');
+		assert.ok(at(list, 'collect 11723 (4450)', (g) => g.t === 'collect' && g.quest === 4450 && g.item === 11723) < at(list, 'turnin 624', is('turnin', 624)), 'Jarquia before A Soggy Scroll on Swamp pass');
 	});
 
-	test('07-un-goro-crater: cuts Ratchet bounce for 3444, adds pylons 4285/4287, holds at level 50', { skip }, () => {
+	test('07-un-goro-crater: cuts Ratchet bounce for 3444, finishes 2641/4450/625, adds pylons 4285/4287, holds at level 50', { skip }, () => {
 		const list = goals('forever/alliance/40-50/07-un-goro-crater.guide');
 		assert.ok(!list.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), 'no Theramore -> Ratchet bounce');
 		assert.ok(!list.some(({ goal }) => goal.quest === 3444), '3444 deferred to 50-60/03-winterspring');
 		assert.ok(!list.some(({ goal }) => goal.quest === 2954), '2954 (requires Uldaman 2946) not offered');
+		at(list, 'collect 11724 (4450)', (g) => g.t === 'collect' && g.quest === 4450 && g.item === 11724);
+		at(list, 'turnin 625', is('turnin', 625));
+		at(list, 'turnin 2641', is('turnin', 2641));
+		at(list, 'turnin 4450', is('turnin', 4450));
 		const t4284 = at(list, 'turnin 4284', is('turnin', 4284));
 		const i4285 = at(list, 'interact 164955 (4285)', (g) => g.t === 'interact' && g.quest === 4285 && g.oi === 1);
 		const i4287 = at(list, 'interact 164957 (4287)', (g) => g.t === 'interact' && g.quest === 4287 && g.oi === 1);
@@ -4169,5 +4182,12 @@ describe('alliance-40-50 route rework', () => {
 		assert.ok(t4284 < i4285 && i4285 < i4287 && i4287 < t4285 && t4285 < t4287, '4284 -> Northern Pylon -> Eastern Pylon -> turnins');
 		const hold = list.find(({ goal }) => goal.t === 'level');
 		assert.ok(hold && hold.goal.level === 50 && !hold.goal.frac, 'final Un\'Goro hold set to 50');
+	});
+
+	test('01-stv and 05-hinterlands: take Partial Mystical Notes (95384) and Torn Mystical Scroll (95385) on-path', { skip }, () => {
+		const stv = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
+		assert.ok(at(stv, 'accept 95384', is('accept', 95384)) < at(stv, 'turnin 95384', is('turnin', 95384)), '95384 accepted at Zul\'Mamwe and turned in at Booty Bay');
+		const hin = goals('forever/alliance/40-50/05-the-hinterlands.guide');
+		assert.ok(at(hin, 'accept 95385', is('accept', 95385)) < at(hin, 'turnin 95385', is('turnin', 95385)), '95385 accepted on Wild Shore and turned in at Booty Bay');
 	});
 });

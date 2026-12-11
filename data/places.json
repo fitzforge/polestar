@@ -3881,6 +3881,56 @@
 					"ref": "Twilight Champion (256799) spawn at 33.4,46.5 has 0 level-45+ spawns within 40 yd in data/forever/npcs.json."
 				}
 			]
+		},
+		{
+			"id": "al4050-2605-north-rim",
+			"faction": "Alliance",
+			"quest": 2605,
+			"objective": 1,
+			"at": {
+				"map": 1446,
+				"x": 28.2,
+				"y": 62.9,
+				"frame": "era"
+			},
+			"note": "Tanaris Thistleshrub Valley: pin Thistleshrub Dew Collectors (5481, level 47-48) to the northern valley entrance (28.2,62.9), clear of deeper 49-50 Rootshapers.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Thistleshrub Dew Collector (5481) spawn at 28.19,62.93 has 0 level-49+ spawns within 40 yd in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-4450-glassweb-se",
+			"faction": "Alliance",
+			"quest": 4450,
+			"objective": 2,
+			"path": {
+				"map": 1427,
+				"frame": "era",
+				"points": [
+					[
+						60.58,
+						68.75
+					],
+					[
+						62.43,
+						71.03
+					],
+					[
+						64.01,
+						67.98
+					]
+				]
+			},
+			"note": "Searing Gorge Ledger from Tanaris: sweep the clean south-eastern Glassweb Spider (5856, level 43-45) hills right outside Grimesilt Dig Site.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Glassweb Spider (5856) spawns at 60.58,68.75, 62.43,71.03 and 64.01,67.98 each have 0 level-50+ or elite spawns within 40 yd in data/forever/npcs.json."
+				}
+			]
 		}
 	]
 }
