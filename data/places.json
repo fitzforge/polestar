@@ -3400,6 +3400,24 @@
 				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
 			],
 			"issue": 3996
+		},
+		{
+			"id": "mulgore-wiry-swoops-761",
+			"faction": "Horde",
+			"quest": 761,
+			"objective": 1,
+			"at": { "map": 1412, "x": 52.0, "y": 62.1, "frame": "era" },
+			"note": "Swoop Hunting is done at level 6-7 south of Bloodhoof Village. Without a pin the tour reached level 8-10 Taloned Swoops farther north; Wiry Swoops (5-7) fly right around 52.0,62.1.",
+			"source": { "kind": "client", "ref": "Wiry Swoop (2969, levels 5-7) spawns on map 1412 at 51.99,62.13 (era frame), clear of Taloned Swoops (2971, levels 8-10)" }
+		},
+		{
+			"id": "mulgore-wiry-swoops-766",
+			"faction": "Horde",
+			"quest": 766,
+			"objective": 4,
+			"at": { "map": 1412, "x": 52.0, "y": 62.1, "frame": "era" },
+			"note": "Mazzranache's Swoop Gizzard is collected alongside Swoop Hunting at level 6-7 south of Bloodhoof Village. Pinning to Wiry Swoops (5-7) keeps players away from level 8-10 Taloned Swoops.",
+			"source": { "kind": "client", "ref": "Wiry Swoop (2969, levels 5-7) spawns on map 1412 at 51.99,62.13 (era frame), clear of Taloned Swoops (2971, levels 8-10)" }
 		}
 	]
 }

@@ -4320,32 +4320,6 @@
 			"evidence": "route level 14.3; Rohash 60-60 x2; recordings (2026-11-13): done by 0 people, 0 deaths within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/horde/tauren/01-mulgore.guide|collect 761.1|mixed",
-			"guide": "forever/horde/tauren/01-mulgore.guide",
-			"goal": "collect 761.1",
-			"kind": "mixed",
-			"title": "Poison Water",
-			"level": 6.2,
-			"mobs": [
-				"Taloned Swoop 8-10"
-			],
-			"reason": "players do it at the route's level: 17 people at median 7, 0 died there",
-			"evidence": "route level 6.2; Taloned Swoop 8-10; recordings (2026-11-11): done by 17 people at 6-9 (median 7), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/tauren/01-mulgore.guide|collect 766.4|mixed",
-			"guide": "forever/horde/tauren/01-mulgore.guide",
-			"goal": "collect 766.4",
-			"kind": "mixed",
-			"title": "Poison Water",
-			"level": 6.2,
-			"mobs": [
-				"Taloned Swoop 8-10"
-			],
-			"reason": "players do it at the route's level: 17 people at median 6, 0 died there",
-			"evidence": "route level 6.2; Taloned Swoop 8-10; recordings (2026-11-11): done by 17 people at 6-8 (median 6), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/horde/tauren/01-mulgore.guide|collect 99080.3|rare",
 			"guide": "forever/horde/tauren/01-mulgore.guide",
 			"goal": "collect 99080.3",
