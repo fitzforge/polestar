@@ -1233,13 +1233,6 @@ local function refreshList(list)
 	for i = 1, #list do list[i]:Refresh() end
 end
 
--- The same when every setting may have changed (a profile switched, a page
--- or section reset): the rows that show now, the rest as they show.
-local function refreshListShown(list)
-	if not list then return end
-	for i = 1, #list do W.RefreshShown(list[i]) end
-end
-
 -- A row hidden when every row refreshes waits for its next showing (its
 -- page, tab or window opened again) and refreshes then.
 local function refreshStale(control)

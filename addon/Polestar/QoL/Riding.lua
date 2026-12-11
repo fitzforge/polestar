@@ -137,12 +137,6 @@ function Riding.EffectiveCost(tier, factionID)
 	return effectiveCost(tier, factionID)
 end
 
-local function isHonored(factionID)
-	if not factionID then return false end
-	local standing = ns.Compat.GetFactionStanding(factionID)
-	return standing ~= nil and standing >= HONORED
-end
-
 ---------------------------------------------------------------------------
 -- Class routing  (tier 1 only)
 ---------------------------------------------------------------------------
