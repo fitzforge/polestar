@@ -2150,71 +2150,6 @@
 			"evidence": "route level 35.2; Gazban 40-40 x2; recordings (2026-11-11): done by 7 people at 35-37 (median 36), 0 people died within 60 yd, 1 abandoned"
 		},
 		{
-			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|collect 570.1|pack",
-			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
-			"goal": "collect 570.1",
-			"kind": "pack",
-			"title": "Stranglethorn Vale: kill these as you meet them",
-			"level": 35.7,
-			"mobs": [
-				"8 spawns 37+"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 35.7; 8 spawns 37+; recordings (2026-11-11): done by 5 people at 34-40 (median 37), 0 people died within 60 yd, 3 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|collect 570.2|pack",
-			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
-			"goal": "collect 570.2",
-			"kind": "pack",
-			"title": "Stranglethorn Vale: kill these as you meet them",
-			"level": 35.7,
-			"mobs": [
-				"8 spawns 37+"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 35.7; 8 spawns 37+; recordings (2026-11-11): done by 5 people at 36-40 (median 37), 0 people died within 60 yd, 3 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 192.1|pack",
-			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
-			"goal": "kill 192.1",
-			"kind": "pack",
-			"title": "Stranglethorn Vale: kill these as you meet them",
-			"level": 35.7,
-			"mobs": [
-				"10 spawns 37+"
-			],
-			"reason": "players do it (14 people, median 37); the 1 who died there fought other mobs (Stranglethorn Tigress), not ",
-			"evidence": "route level 35.7; 10 spawns 37+; recordings (2026-11-11): done by 14 people at 34-41 (median 37), 1 people died within 60 yd (median level 19), 1 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 569.1|rare",
-			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
-			"goal": "kill 569.1",
-			"kind": "rare",
-			"title": "Mosh'Ogg camp",
-			"level": 35.7,
-			"mobs": [
-				"Roloch 38-38 x2"
-			],
-			"reason": "a rare near the goal with no recorded deaths at the spot",
-			"evidence": "route level 35.7; Roloch 38-38 x2; recordings (2026-11-11): done by 4 people at 35-40 (median 37), 0 people died within 60 yd, 1 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 569.2|rare",
-			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
-			"goal": "kill 569.2",
-			"kind": "rare",
-			"title": "Mosh'Ogg camp",
-			"level": 35.7,
-			"mobs": [
-				"Roloch 38-38 x2"
-			],
-			"reason": "a rare near the goal with no recorded deaths at the spot",
-			"evidence": "route level 35.7; Roloch 38-38 x2; recordings (2026-11-11): done by 5 people at 35-40 (median 37), 0 people died within 60 yd, 1 abandoned"
-		},
-		{
 			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|collect 213.1|pack",
 			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
 			"goal": "collect 213.1",
@@ -5332,19 +5267,6 @@
 			"evidence": "route level 52.2 (Alliance route after fix round 2, level model without grinding before an accept); Snickerfang Matriarch 60-60 x2; recordings (2026-11-16): done by 1 (median 47.35), deaths 2, abandons 0"
 		},
 		{
-			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 568.1|over",
-			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
-			"goal": "kill 568.1",
-			"kind": "over",
-			"title": "Lashtail Raptors",
-			"level": 34.1,
-			"mobs": [
-				"Carnivorous Weed 36-38 x3"
-			],
-			"reason": "warned at the step: its tip names the Carnivorous Weeds (36-38) rooted south of the raptors; they are not targets and stand still, and the raptors are pulled away from them",
-			"evidence": "route level 34.1; Carnivorous Weed 36-38 x3; recordings (2026-11-16): done by 44 (median 36.07), deaths 3, abandons 2"
-		},
-		{
 			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|use 6134.1|elite",
 			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
 			"goal": "use 6134.1",
@@ -6136,19 +6058,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 26.2; Vengeful Ancient 29-30; data change: points Vengeful Ancient(1->12) level Vengeful Ancient(30->29); recordings (2026-11-17): done by 49 (median 26.12), deaths 3, abandons 11"
-		},
-		{
-			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 195.1|over",
-			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
-			"goal": "kill 195.1",
-			"kind": "over",
-			"title": "Lashtail Raptors",
-			"level": 34.1,
-			"mobs": [
-				"Carnivorous Weed 36-38 x3"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 34.1; Carnivorous Weed 36-38 x3; data change: rank Carnivorous Weed(undefined->0); recordings (2026-11-17): done by 74 (median 36.23), deaths 3, abandons 4"
 		},
 		{
 			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|use 6134.1|over",

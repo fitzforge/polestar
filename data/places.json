@@ -2416,11 +2416,11 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1434,
-				"x": 41.3,
-				"y": 34.8,
+				"x": 36.0,
+				"y": 34.0,
 				"frame": "era"
 			},
-			"note": "Panther Mastery (192): the Shadowmaw Panthers (684) spawn at Stranglethorn 35-51,20-45, median 41.2,34.8, east of the Mosh'Ogg hills by Grom'gol; the Horde guide kills them with the claws and fangs of Mok'thardin's Enchantment, one sweep (Horde 30-40 audit, 2026-11-09).",
+			"note": "Panther Mastery (192): pinned to the western Shadowmaw Panther spawns (37-38) south-east of Grom'gol, avoiding denser packs and Elder Shadowmaw Panthers further east.",
 			"source": {
 				"kind": "pfquest",
 				"ref": "npcs.json 684 spawns on map 1434 (spawn at 41.3,34.76)"
@@ -4000,6 +4000,159 @@
 			"source": {
 				"kind": "client",
 				"ref": "Silithid Hive Drone (4133, 32-33) spawns on map 1441 at 67.9,88.3 (era frame)"
+			}
+		},
+		{
+			"id": "stv-lashtail-raptors-195",
+			"faction": "Horde",
+			"quest": 195,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 32.0,
+				"y": 20.7,
+				"frame": "era"
+			},
+			"note": "Raptor Mastery (195): pin Lashtail Raptors (35-36) to the northern clearing north of Grom'gol, clear of the Carnivorous Weeds (36-38) further south.",
+			"source": {
+				"kind": "client",
+				"ref": "Lashtail Raptor (686, 35-36) spawns on map 1434 at 32.0,20.7 (era frame)"
+			}
+		},
+		{
+			"id": "stv-lashtail-raptors-568",
+			"faction": "Horde",
+			"quest": 568,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 32.0,
+				"y": 20.7,
+				"frame": "era"
+			},
+			"note": "The Defense of Grom'gol (568): pin Lashtail Raptors (35-36) to the northern clearing north of Grom'gol, clear of the Carnivorous Weeds (36-38) further south.",
+			"source": {
+				"kind": "client",
+				"ref": "Lashtail Raptor (686, 35-36) spawns on map 1434 at 32.0,20.7 (era frame)"
+			}
+		},
+		{
+			"id": "stv-moshogg-brutes-569-1",
+			"faction": "Horde",
+			"quest": 569,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 38.2,
+				"y": 30.1,
+				"frame": "era"
+			},
+			"note": "The Defense of Grom'gol (569): pin Mosh'Ogg Brutes (35-37) to the north-eastern edge of the camp, clear of Roloch (38, rare) and Carnivorous Weeds.",
+			"source": {
+				"kind": "client",
+				"ref": "Mosh'Ogg Brute (1142, 35-37) spawns on map 1434 near 38.2,30.1 (era frame)"
+			}
+		},
+		{
+			"id": "stv-moshogg-witchdoctors-569-2",
+			"faction": "Horde",
+			"quest": 569,
+			"objective": 2,
+			"at": {
+				"map": 1434,
+				"x": 38.2,
+				"y": 30.1,
+				"frame": "era"
+			},
+			"note": "The Defense of Grom'gol (569): pin Mosh'Ogg Witch Doctors (35-37) to the north-eastern edge of the camp, clear of Roloch (38, rare).",
+			"source": {
+				"kind": "client",
+				"ref": "Mosh'Ogg Witch Doctor (1144, 35-37) spawns on map 1434 at 38.2,30.1 (era frame)"
+			}
+		},
+		{
+			"id": "stv-headhunting-zulkunda-582",
+			"faction": "Horde",
+			"quest": 582,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 20.1,
+				"y": 13.5,
+				"frame": "era"
+			},
+			"note": "Headhunting (582): pin Bloodscalp Headhunters (36-37) to the southern shore of Ruins of Zul'Kunda, clear of Nezzliok (40) and Gan'zulah (41) in the northern ruins.",
+			"source": {
+				"kind": "client",
+				"ref": "Bloodscalp Headhunter (671, 36-37) spawns on map 1434 at 20.1,13.5 (era frame)"
+			}
+		},
+		{
+			"id": "stv-bloody-bone-zulkunda-596",
+			"faction": "Horde",
+			"quest": 596,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 20.1,
+				"y": 13.5,
+				"frame": "era"
+			},
+			"note": "Bloody Bone Necklaces (596): pin Bloodscalp trolls to the southern shore of Ruins of Zul'Kunda, clear of Nezzliok (40) and Gan'zulah (41).",
+			"source": {
+				"kind": "client",
+				"ref": "Bloodscalp Headhunter (671, 36-37) spawns on map 1434 at 20.1,13.5 (era frame)"
+			}
+		},
+		{
+			"id": "stv-mokthardin-570-1",
+			"faction": "Horde",
+			"quest": 570,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 36.0,
+				"y": 34.0,
+				"frame": "era"
+			},
+			"note": "Mok'thardin's Enchantment (570): pin Shadowmaw Claw to the western Shadowmaw Panther spawns (37-38) south-east of Grom'gol.",
+			"source": {
+				"kind": "client",
+				"ref": "Shadowmaw Panther (684, 37-38) spawns on map 1434 at 36.0,34.0 (era frame)"
+			}
+		},
+		{
+			"id": "stv-mokthardin-570-2",
+			"faction": "Horde",
+			"quest": 570,
+			"objective": 2,
+			"at": {
+				"map": 1434,
+				"x": 36.0,
+				"y": 34.0,
+				"frame": "era"
+			},
+			"note": "Mok'thardin's Enchantment (570): pin Pristine Tigress Fang to the western Shadowmaw/Tigress spawns south-east of Grom'gol.",
+			"source": {
+				"kind": "client",
+				"ref": "Stranglethorn Tigress and Shadowmaw Panther spawn on map 1434 around 36.0,34.0 (era frame)"
+			}
+		},
+		{
+			"id": "stv-weed-whacked-97453",
+			"faction": "Horde",
+			"quest": 97453,
+			"objective": 1,
+			"at": {
+				"map": 1434,
+				"x": 31.6,
+				"y": 30.5,
+				"frame": "era"
+			},
+			"note": "Weed Whacked (97453): Carnivorous Weeds (36-38) rooted just south-west of Grom'gol Base Camp.",
+			"source": {
+				"kind": "client",
+				"ref": "Carnivorous Weed (269175, 36-38) spawns on map 1434 at 31.6,30.5 (era frame)"
 			}
 		}
 	]

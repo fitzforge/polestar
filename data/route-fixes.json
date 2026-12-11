@@ -6806,6 +6806,30 @@
 				],
 				"faction": "Horde",
 				"why": "30-40/02-thousand-needles -> 30-40/04-dustwallow-marsh: defer Khan Dez'hepah (1365, level 35), Centaur Bounty (1366) and Carved Centaur Totems (93225, level 40) from the first Desolace visit at 31-32 to the second Desolace visit at 37."
+			},
+			{
+				"a": [
+					"turnin",
+					194
+				],
+				"b": [
+					"task",
+					187
+				],
+				"faction": "Horde",
+				"why": "30-40/03-stranglethorn-vale: finish Raptor Mastery part 1 (194, 33-34) and Tigers/Panthers (186, 191, 32-33) before Elder Stranglethorn Tigers (187, 34-35) and Venture Co. Geologists (213, 34-36)."
+			},
+			{
+				"a": [
+					"turnin",
+					569
+				],
+				"b": [
+					"task",
+					582
+				],
+				"faction": "Horde",
+				"why": "30-40/03-stranglethorn-vale: finish The Vile Reef (629), Snapjaw Crocolisks (577) and Mosh'Ogg camp (569) before Headhunting (582) and Bloody Bone Necklaces (596) at Zul'Kunda so players enter Zul'Kunda higher and work the southern shore away from Nezzliok and Gan'zulah."
 			}
 		],
 		"notes": [
@@ -12843,6 +12867,15 @@
 				],
 				"reason": "Chasing A-Me 01 (4245): the escort from Ironstone Plateau back to Karna Remtravel at Marshal's Refuge, offered once 4244 is handed in. Players' recordings to 2026-12-07: 29 people handed it in to Karna (#5517).",
 				"issue": 5517
+			},
+			{
+				"q": 97453,
+				"after": [
+					"turnin",
+					582
+				],
+				"reason": "Horde 30-40: Weed Whacked (97453, level 38, from 33, 1,450 XP + 6 kills): Gemmil in Grom'gol sends you just outside camp for six Carnivorous Weeds (36-38), turned in to Nerrist in Grom'gol. Recordings show 55 players completing it solo.",
+				"issue": "-"
 			}
 		],
 		"skip": [
