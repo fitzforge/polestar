@@ -345,7 +345,7 @@ return {
 	["Buy 44 Leaded Vials"] = "",
 
 	-- Step 83: Learn Stonescale Oil
-	["Taught at 250, earlier in the guide."] = "",
+	["Taught at 250, earlier in the guide."] = "Du lernst das schon früher im Guide bei 250.",
 
 	-- Step 84: Craft 44 Stonescale Oils
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil

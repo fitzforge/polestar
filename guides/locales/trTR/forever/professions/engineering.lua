@@ -780,7 +780,7 @@ return {
 	["Craft 20 {item:10505}"] = "",
 
 	-- Step 214: Learn Unstable Trigger
-	["Taught at 200, earlier in the guide."] = "",
+	["Taught at 200, earlier in the guide."] = "Bunu rehberde daha önce, 200'de öğrendin.",
 
 	-- Step 216: Craft 20 Unstable Triggers
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
@@ -887,7 +887,7 @@ return {
 	["For 14 {item:15992}, if yours are gone."] = "",
 
 	-- Step 241: Learn Dense Blasting Powder
-	["Taught at 250, earlier in the guide."] = "",
+	["Taught at 250, earlier in the guide."] = "Bunu rehberde daha önce, 250'de öğrendin.",
 
 	-- Step 242: Craft 14 Dense Blasting Powder
 	-- {item:15992} Dense Blasting Powder
