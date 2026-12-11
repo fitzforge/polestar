@@ -179,16 +179,17 @@ step Oglethorpe Obnoticus
 
 step Wild Shore: kill these as you meet them
   zone Stranglethorn Vale
-  tip The charts and orders lie in the pirate camp on the Wild Shore, just south of Booty Bay; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks also drop Torn Mystical Scroll for Dudd Fizzlescroll. Half-Buried Bottles also wash up along this beach: loot them until you find a Carefully Folded Note for Princess Poobah on Jaguero Isle just off the coast.
+  tip The charts and orders lie in the pirate camp on the Wild Shore, just south of Booty Bay; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop Torn Mystical Scroll for Dudd Fizzlescroll (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a Carefully Folded Note for Princess Poobah on Jaguero Isle (optional).
   collect 3920 quest 604              -- Bloodsail Charts
   collect 3921 quest 604              -- Bloodsail Orders
   kill 1563 quest 604                 -- Bloodsail Swashbuckler
-  collect 217161 x1 @26.8,82.6 map 1434 -- Torn Mystical Scroll, from the Bloodsail Warlocks
-  accept 95385 item 217161
-  collect 4098 @33.7,75.0 map 1434    -- Carefully Folded Note, from Half-Buried Bottles along the shore
-  accept 594 item 4098
+  collect 217161 x1 optional @26.8,82.6 map 1434 -- Torn Mystical Scroll, optional drop from the Bloodsail Warlocks
+  accept 95385 item 217161 optional
+  collect 4098 x1 optional @33.7,75.0 map 1434 -- Carefully Folded Note, optional from Half-Buried Bottles along the shore
+  accept 594 item 4098 optional
 
 step Princess Poobah
+  when onquest 594
   zone Stranglethorn Vale
   tip Swim east across the channel to Jaguero Isle and hand the note to Princess Poobah (skip her follow-up for King Mukla, a level 51 elite).
   turnin 594                          -- Princess Poobah
@@ -196,16 +197,20 @@ step Princess Poobah
 step Booty Bay
   turnin 604                          -- Fleet Master Seahorn, top floor
   accept 608
+
+step Dudd Fizzlescroll
+  when onquest 95385
+  zone Stranglethorn Vale
   turnin 95385                        -- Dudd Fizzlescroll: Torn Mystical Scroll
 
 step The Bloodsail captains
   zone Stranglethorn Vale
-  tip The three Bloodsail ships lie at anchor off the coast just south of Booty Bay: Captain Stillwater (45) and Captain Keelhaul (46) on the nearer decks, Fleet Master Firallon (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time, and pick up Cortello's Riddle from the lower deck of one of the ships.
+  tip The three Bloodsail ships lie at anchor off the coast just south of Booty Bay: Captain Stillwater (45) and Captain Keelhaul (46) on the nearer decks, Fleet Master Firallon (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for Cortello's Riddle (optional: one shared scroll across the three ships, skip it if already taken).
   kill 2550 quest 608.1 @32.9,88.2 map 1434 -- Captain Stillwater
   kill 2548 quest 608.2 @29.3,88.3 map 1434 -- Captain Keelhaul
   kill 2546 quest 608.3 @30.6,90.6 map 1434 -- Fleet Master Firallon
-  collect 4056 @29.2,88.3 map 1434    -- Cortello's Riddle, on a lower deck of one of the three ships
-  accept 624 item 4056
+  collect 4056 x1 optional @29.2,88.3 map 1434 -- Cortello's Riddle, shared scroll on a lower deck of one of the three ships (optional)
+  accept 624 item 4056 optional
 
 step Booty Bay
   turnin 608                          -- Fleet Master Seahorn, top floor
