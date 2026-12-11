@@ -599,11 +599,11 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1443,
-				"x": 33.0,
-				"y": 54.0,
+				"x": 67.1,
+				"y": 70.0,
 				"frame": "era"
 			},
-			"note": "Carved Centaur Totems (93225): every Desolace centaur clan drops the totem, so the goal pointed at the Magram's village in the south-east, among Magram Necromancers (42-43) and Guardians (39-41), at a route level of 37. The step is the Valley of Spears west of Ghost Walker Post, whose Maraudine (36-39) drop it as well: the arrow points at the valley's eastern camps (where players' recordings show the totems collected), clear of the elite Rock Borers and Worms and the rare Cursed Centaur (40-43) at its south-western end.",
+			"note": "Carved Centaur Totems (93225): pinned to the north-western edge of Magram Village (Magram Scouts and Outrunners 32-33), paired with Centaur Bounty (1366) on the second Desolace visit at 37, clear of Magram Guardians (39-41) and Necromancers (42-43).",
 			"source": {
 				"kind": "pfquest",
 				"ref": "items 254432 droppers include the Maraudine Scout, Mauler, Windchaser and Wrangler; npcs.json Maraudine spawns at Desolace 30-34, 50-62"
@@ -616,11 +616,11 @@
 			"faction": "Horde",
 			"at": {
 				"map": 1443,
-				"x": 64.4,
-				"y": 91.7,
+				"x": 66.0,
+				"y": 92.0,
 				"frame": "era"
 			},
-			"note": "Ghost-o-plasm Round Up (6134): the Valley of Bones is now part of Shen'dralas, and the old point (Desolace 63.5,91.6) put the Crate of Ghost Magnets among Magram Necrokhans and Corpsefeeders (45, elite) at a route level of 37; players' recordings show 8 deaths there. The crate works anywhere on the bone fields: players used it at this spot (Shen'dralas 33.6,28.9 on the zone's own map), on the valley's eastern side, kept on Desolace's map where the quest data places the spectres, with no elite or mob 3 levels over within 40 yd.",
+			"note": "Ghost-o-plasm Round Up (6134): pinned to the eastern rim of the Valley of Bones (Desolace 66.0,92.0), keeping the Crate of Ghost Magnets clear of Magram Necrokhans and Corpsefeeders (45, elite) further west.",
 			"source": {
 				"kind": "recording",
 				"ref": "players' recordings: Ghost-o-plasm objective ticks of 8 people on Shen'dralas, one of them at 33.6,28.9; danger gate recordings: 5 and 3 deaths at the old point"
@@ -4153,6 +4153,108 @@
 			"source": {
 				"kind": "client",
 				"ref": "Carnivorous Weed (269175, 36-38) spawns on map 1434 at 31.6,30.5 (era frame)"
+			}
+		},
+		{
+			"id": "dustwallow-mirefin-1177",
+			"faction": "Horde",
+			"quest": 1177,
+			"objective": 1,
+			"at": {
+				"map": 1445,
+				"x": 56.4,
+				"y": 23.0,
+				"frame": "era"
+			},
+			"note": "Hungry! (1177): pin Mirefin Heads to the southern Mirefin Murlocs and Puddlejumpers (35-36) east of Witch Hill, avoiding higher Mirefin camps further north.",
+			"source": {
+				"kind": "client",
+				"ref": "Mirefin Murloc (4359, 35-36) and Mirefin Puddlejumper (4358, 35-36) spawn on map 1445 around 56.4,23.0 (era frame)"
+			}
+		},
+		{
+			"id": "dustwallow-darkmist-1206",
+			"faction": "Horde",
+			"quest": 1206,
+			"objective": 1,
+			"at": {
+				"map": 1445,
+				"x": 34.4,
+				"y": 25.6,
+				"frame": "era"
+			},
+			"note": "Jarl Needs Eyes (1206): pin Unpopped Darkmist Eyes to the outer south-east Darkmist Spiders (35-36), clear of the Darkmist Widow (40, rare) and deeper Silkspinners (37-39).",
+			"source": {
+				"kind": "client",
+				"ref": "Darkmist Spider (4376, 35-36) spawns on map 1445 at 34.4,25.6 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-magram-1366",
+			"faction": "Horde",
+			"quest": 1366,
+			"objective": 1,
+			"at": {
+				"map": 1443,
+				"x": 67.1,
+				"y": 70.0,
+				"frame": "era"
+			},
+			"note": "Centaur Bounty (1366): pin Centaur Ears to the north-western edge of Magram Village (Scouts and Outrunners 32-33), clear of Magram Guardians (39-41) and Necromancers (42-43).",
+			"source": {
+				"kind": "client",
+				"ref": "Magram Outrunner (4639, 32-33) and Magram Scout (4638, 32-33) spawn on map 1443 at 67.1,70.0 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-khan-1365",
+			"faction": "Horde",
+			"quest": 1365,
+			"objective": 1,
+			"at": {
+				"map": 1443,
+				"x": 73.8,
+				"y": 49.3,
+				"frame": "era"
+			},
+			"note": "Khan Dez'hepah (1365): worked on the second Desolace visit at 37 on the east side of Kolkar Village on the way north to Sargeron.",
+			"source": {
+				"kind": "client",
+				"ref": "Khan Dez'hepah (5600, 35) spawns on map 1443 at 73.8,49.3 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-bone-collector-5501",
+			"faction": "Horde",
+			"quest": 5501,
+			"objective": 1,
+			"at": {
+				"map": 1443,
+				"x": 47.4,
+				"y": 57.8,
+				"frame": "era"
+			},
+			"note": "Bone Collector (5501): Kodo Bones collected in the western Kodo Graveyard right beside Hornizz Brimbuzzle on the second Desolace visit at 37.",
+			"source": {
+				"kind": "client",
+				"ref": "Kodo Bones (176751/176752) spawn on map 1443 at 47.4,57.8 (era frame)"
+			}
+		},
+		{
+			"id": "desolace-book-of-ancients-6027",
+			"faction": "Horde",
+			"quest": 6027,
+			"objective": 1,
+			"at": {
+				"map": 1443,
+				"x": 28.2,
+				"y": 6.7,
+				"frame": "era"
+			},
+			"note": "Book of the Ancients (6027): Lord Kragaru (38, non-elite) at the Serpent Statue on Ranazjar Isle, worked right after Sar'theris Strand on the second Desolace visit at 37.",
+			"source": {
+				"kind": "client",
+				"ref": "Lord Kragaru (12369, 38) spawns on map 1443 at 28.2,6.7 (era frame)"
 			}
 		}
 	]
