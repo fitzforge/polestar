@@ -1102,4 +1102,60 @@ fn the_undercity_and_thunder_bluff_are_sided_by_height_near_their_lifts_not_by_t
 	assert_eq!(out["footClient"], 1412, "the client's height sides the player");
 }
 
+// #6004 (Giribaldi_TTV): when the walking engine measures a direct swim/walk from the player to the target across a
+// closed zone border (e.g. from Lordamere Lake or the Dawning Isles straight across to Tirisfal Glades), it must beat
+// an all-foot detour through the zone crossings even when swimming inflates the direct router cost above the unmeasured
+// straight-line estimate to the crossing. Estimates (no walkCost), portal-only areas, lift crossings and cheaper
+// flights keep the existing routes.
+#[test]
+fn a_measured_swim_across_a_closed_border_beats_a_long_crossing_detour_6004() {
+	let out = run(r#"
+		crossings()
+		local function labels(legs)
+			if not legs then return "no route" end
+			local out = {}
+			for i, l in ipairs(legs) do out[i] = l.kind .. "|" .. l.label end
+			return out
+		end
+		-- Start in West Field (9002) at (-500, 300), target across the border in East Vale (9003) at (-500, -300):
+		-- 600 yd straight across water, while the road gate lies 1,100 yd north at (600, 0).
+		-- Direct swim: 600 yd walked, 1,800 cost (swim = 3x). From the gate's far end: 1,200 yd.
+		local function walkCost(_, wx, wy, start)
+			if start then return 1800, 600 end
+			return 1200, 1200
+		end
+		local r = {}
+		r.swim = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = walkCost, target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.estimate = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		-- A direct walk that goes through the gate (longer than raw crossing yards, even if shorter than WALK_DETOUR x1.25)
+		-- keeps the crossing.
+		r.longDirect = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 2400, 2400 end return 1200, 1200 end,
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		-- An on-the-way gate (start and target aligned with the crossing, e.g. Stormwind Trade District -> Gate -> Elwynn)
+		-- keeps the crossing even if the measured path grazes the gate's radius a few yards shorter than the center.
+		r.onTheWay = labels(N.PlanRoute({ c = 0, wx = 600, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 595, 595 end return 280, 280 end,
+			target = { c = 0, wx = 600, wy = -300, label = "Past Gate", map = 9003 } }))
+		-- Into a portal-only area: never bypassed (the start's walkCost does not bypass the crossing into an area).
+		N.RegisterTravelData({}, true)
+		nav.useTravelWorld()
+		crossings({ areas = { { id = "island-vault", name = "Vault", map = 9003, c = 0, top = -400, bottom = -600, left = -250, right = -350 } } })
+		r.area = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 1800, 600 end return nil end,
+			target = { c = 0, wx = -500, wy = -300, label = "Vault", map = 9003 } }))
+		emit(r)"#);
+	assert_eq!(out["swim"], json!(["walk|Across Lake"]), "short direct swim beats the long crossing detour: {out}");
+	assert_eq!(out["estimate"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]), "without a measure the crossing stays");
+	assert_eq!(
+		out["longDirect"],
+		json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]),
+		"when the direct walk is no shorter than the raw crossing yards, the crossing stays"
+	);
+	assert_eq!(out["onTheWay"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Past Gate"]), "an on-the-way crossing is never bypassed");
+	assert_eq!(out["area"], "no route", "portal-only area is never bypassed");
+}
+
 // KEPT IN JS:

@@ -5879,6 +5879,53 @@ fn floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildi
 	assert!(worse.is_empty(), "the floor while walking got worse: {worse:?}");
 }
 
+/// #6004 (Giribaldi_TTV, Alliance Gnome Priest 31, 0.4.5.1): from Misty Shore (Alterac Mountains) and the Dawning
+/// Isles (Silverpine Forest) in Lordamere Lake, the journey to The Scarlet Key in Tirisfal Glades forced "Walk to
+/// Silverpine Forest" and "Walk to Tirisfal Glades" (via the western road crossing) instead of swimming directly
+/// across the lake. When the walking engine proves a shorter direct swim/walk across a closed zone border, the planner
+/// must take it instead of detouring to the zone crossings.
+#[test]
+fn t_6004_from_lordamere_lake_and_the_dawning_isles_the_route_to_tirisfal_swims_direct_not_by_silverpine_crossings() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.race, w.raceName, w.class, w.className, w.faction, w.level = "Gnome", "Gnome", "PRIEST", "Priest", "Alliance", 31
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = { [0] = true }
+		flags.taxi = {}
+		for _, id in ipairs({ 19, 12, 6, 5, 7, 4, 14, 2, 8 }) do flags.taxi[id] = true end
+		local function check(smap, sx, sy, tmap, tx, ty, label)
+			N.ClearTarget()
+			local _, sp = C_Map.GetWorldPosFromMapPos(smap, CreateVector2D(sx / 100, sy / 100))
+			place(smap, sp.x, sp.y, nil)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			N.SetTarget(tmap, tx, ty, label)
+			for _ = 1, 200 do N.Sample(); stub.advance(0.05) end
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do
+				local l = legs[i]
+				out[#out + 1] = l.kind .. "|" .. tostring(l.label) .. (l.crossing and ("|" .. l.crossing) or "")
+			end
+			return out
+		end
+		emit({
+			misty = check(1416, 26.0, 41.0, 1420, 85.30, 32.10, "Collect The Scarlet Key"),
+			dawning = check(1421, 74.0, 26.0, 1420, 85.30, 32.10, "Collect The Scarlet Key"),
+			midlake = check(1421, 76.0, 15.0, 1420, 85.30, 32.10, "Collect The Scarlet Key"),
+			shore = check(1421, 74.0, 26.0, 1420, 72.0, 72.0, "Tirisfal Shore"),
+		})"#,
+		true,
+	);
+	for k in ["misty", "dawning", "midlake", "shore"] {
+		let legs = strs(&out[k]);
+		assert!(!legs.iter().any(|l| l.contains("Walk to Silverpine Forest") || l.contains("Walk to Tirisfal Glades")), "{k}: must swim/walk direct, no crossing detour: {legs:?}");
+		assert!(legs.last().is_some_and(|l| l.starts_with("walk|")), "{k}: ends with direct walk: {legs:?}");
+	}
+}
+
 /// A JSON value as a Lua table constructor.
 fn to_lua(v: &Value) -> String {
 	match v {
