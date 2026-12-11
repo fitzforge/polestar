@@ -5652,6 +5652,7 @@ fn optional_group_starters(text: String, starters: &FxHashSet<u32>, data: &Data)
 		if groups.is_empty() {
 			continue;
 		}
+		let audience = Audience::of_compiled(&step.get("only"));
 		let mut required = false;
 		let mut candidates = Vec::new();
 		for goal in step.get("goals").items() {
@@ -5662,8 +5663,12 @@ fn optional_group_starters(text: String, starters: &FxHashSet<u32>, data: &Data)
 			let item = goal.get("item").num() as u32;
 			if goal.get("verb").as_str() == Some("collect") && goal.get("quest").is_undef() && starters.contains(&item) && groups.iter().any(|q| q.start_items().contains(&item)) {
 				candidates.push(i);
-			} else {
-				required = true;
+			} else if !required {
+				let mut goal_audience = Audience::of_compiled(&goal.get("only"));
+				if goal_audience.every_class() {
+					goal_audience.classes = None;
+				}
+				required = audience.and(&goal_audience) == audience;
 			}
 		}
 		for i in candidates.into_iter().skip(usize::from(!required)) {
