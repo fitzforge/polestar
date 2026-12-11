@@ -153,12 +153,12 @@ return {
 	["For {npc:7775} in {zone:1444}: keep it"] = "{zone:1444}'taki {npc:7775} için: elinde tut",
 
 	-- Step 28: Northern Pylon
-	["Northern Pylon"] = "",
+	["Northern Pylon"] = "Northern Pylon",
 	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
 	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
 
 	-- Step 29: Eastern Pylon
-	["Eastern Pylon"] = "",
+	["Eastern Pylon"] = "Doğu pylon'u",
 	-- {object:164957} Eastern Crystal Pylon
 	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
 

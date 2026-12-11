@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Tram to Ironforge
 	-- {zone:1455} Ironforge
-	["Tram to {zone:1455}"] = "",
+	["Tram to {zone:1455}"] = "{zone:1455}'a giden tram",
 
 	-- Step 2: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor

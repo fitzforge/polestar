@@ -123,8 +123,7 @@ return {
 
 	-- Step 24: Saltwater Snapjaws
 	-- plural, as words: Saltwater Snapjaws = {npc:2505} Saltwater Snapjaw
-	-- was: ["Saltwater Snapjaws"] = "Mordeliscas de Água Salgada"
-	["Saltwater Snapjaws"] = "",
+	["Saltwater Snapjaws"] = "Mordeliscas de Água Salgada",
 	-- {area:3317} Revantusk Village · {npc:14740} Katoom the Angler
 	-- plural, as words: Saltwater Snapjaws = {npc:2505} Saltwater Snapjaw
 	["Now at about 49, clear the Saltwater Snapjaws (49-50) along the shore just outside {area:3317} and turn them in to {npc:14740}."] = "",

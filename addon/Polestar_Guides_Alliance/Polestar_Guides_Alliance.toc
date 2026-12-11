@@ -32,6 +32,8 @@
 
 Guides.lua
 Legs.lua
+Legs_Dwarf.lua
+Legs_Gnome.lua
 Legs_Human.lua
 Legs_NightElf.lua
 Legs_Skyborne.lua

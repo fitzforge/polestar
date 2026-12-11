@@ -122,8 +122,7 @@ return {
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar
 	["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "向西返回{area:340}。{npc:5394}在{area:340}的上层，远高于飞行管理员所在位置；沿坡道上去，箭头无法区分高度。",
 	-- {area:340} Kargath · {object:3202} Grom'gol
-	-- was: ["The next guide flies from {area:340} to {object:3202}."] = "下一份指南会从{area:340}飞往{object:3202}。"
-	["The next guide flies from {area:340} to {object:3202}."] = "",
+	["The next guide flies from {area:340} to {object:3202}."] = "下一份指南会从{area:340}飞往{object:3202}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Every rock elemental in the {zone:1418} drops {npc:6868}'s shards: the Lesser Rock Elementals (37) on the flats west of {npc:2921}'s camp are the safe ones, about one kill in five. Only the Greater Rock Elementals (42-44, well above you) in the south-western gulches drop {npc:2921}'s bracers, also about one kill in five: pull one at a time and rest between fights, or leave them. Keep killing coyotes and buzzards you still need on the way."] = "{zone:1418} 的所有石元素都会掉落 {npc:6868} 所需的碎片：{npc:2921} 营地西侧平地上的次级石元素（37 级）较为安全，掉落概率约为五分之一。只有西南部峡谷中的巨型石元素（42-44 级，远高于你当前等级）会掉落 {npc:2921} 所需的护腕，概率也约为五分之一：逐个拉怪，每次战斗后休息，或暂时不打。沿途继续击杀你还需要的土狼和秃鹫。",

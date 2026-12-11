@@ -539,8 +539,7 @@ return {
 
 	-- Step 120: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
-	-- was: ["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901}은(는) 북쪽으로 가는 길, {area:392} 남쪽 언덕에서 기다립니다."
-	["{npc:5901} waits on the hill south of {area:392}."] = "",
+	["{npc:5901} waits on the hill south of {area:392}."] = "{npc:5901}은(는) {area:392} 남쪽 언덕에서 기다립니다.",
 
 	-- Step 121: The Crossroads
 	-- {area:392} Ratchet

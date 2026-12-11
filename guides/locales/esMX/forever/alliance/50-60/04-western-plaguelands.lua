@@ -28,10 +28,9 @@ return {
 
 	-- Step 6: Jenal: Un'Goro Soil
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave
-	["{npc:9047} waits in the {area:1658}, west of the druids' building."] = "",
+	["{npc:9047} waits in the {area:1658}, west of the druids' building."] = "{npc:9047} espera en {area:1658}, al oeste del edificio de los druidas.",
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave · {quest:3764} Un'Goro Soil
-	-- was: ["{npc:9047}, in the {area:1658}"] = "{npc:9047}, en {area:1658}"
-	["{npc:9047}, in the {area:1658}: {quest:3764}"] = "",
+	["{npc:9047}, in the {area:1658}: {quest:3764}"] = "{npc:9047}, en {area:1658}: {quest:3764}",
 
 	-- Step 8: Arch Druid Fandral Staghelm
 	-- {area:1658} Cenarion Enclave · {npc:4217} Mathrengyl Bearwalker
@@ -53,11 +52,11 @@ return {
 
 	-- Step 13: To Ironforge
 	-- {zone:1455} Ironforge
-	["To {zone:1455}"] = "",
+	["To {zone:1455}"] = "A {zone:1455}",
 	-- {zone:1455} Ironforge · {zone:1457} Darnassus · {area:442} Auberdine
 	["Your Hearthstone is bound at {zone:1455}: hearth straight back to the inn from {zone:1457} instead of flying back to {area:442} and taking the boat."] = "",
 	-- {zone:1455} Ironforge
-	["{zone:1455} inn"] = "",
+	["{zone:1455} inn"] = "Posada de {zone:1455}",
 
 	-- Step 14: Laris Geardawdle
 	-- {npc:9616} Laris Geardawdle
@@ -238,8 +237,7 @@ return {
 
 	-- Step 42: Dalson's Tears cauldron
 	-- {area:200} Dalson's Tears
-	-- was: ["{area:200} cauldron"] = "Caldero de {area:200}"
-	["{area:200} cauldron"] = "",
+	["{area:200} cauldron"] = "Caldero de {area:200}",
 	-- {area:200} Dalson's Tears · {object:177289} Scourge Cauldron
 	["Ride north-west to {area:200}: the {object:177289} stands just south-west of the farmhouse, and its Cauldron Lord beside it carries the key. Save the farmhouse's diary and outhouse keys for the pass back north at 55+."] = "",
 
@@ -307,7 +305,7 @@ return {
 	-- {area:2261} Undercroft · {area:2262} Darrowshire · {quest:6021} Zaeldarr the Outcast
 	["Ride south-west to the {area:2261}, south-west of {area:2262}: {quest:6021} (54-55) waits inside the crypt."] = "",
 	-- {item:15785} Zaeldarr's Head
-	["{item:15785}; below ground"] = "",
+	["{item:15785}; below ground"] = "{item:15785}; bajo tierra",
 
 	-- Step 56: Light's Hope Chapel
 	-- {npc:11063} Carlin Redpath · {npc:11038} Caretaker Alen

@@ -56,36 +56,31 @@ return {
 	-- {npc:3430} Mangletooth
 	["{npc:3430}, in the cage"] = "{npc:3430}, в клетке",
 
-	-- Step 10: Lakota'mani
-	-- {area:378} Camp Taurajo · {quest:883} Lakota'mani · {area:1700} Agama'gor · {npc:3387} Jorn Skyseer
-	["Just north of {area:378}, {quest:883} (22) patrols the plains between {area:1700} and the camp: his Hoof starts a quest for {npc:3387}."] = "",
-
-	-- Step 11: Owatanka
-	-- {area:390} Field of Giants · {quest:884} Owatanka · {npc:3387} Jorn Skyseer
-	["South of Camp Taurajo on the way to the {area:390}, {quest:884} (24) patrols among the thunder lizards: his Tailspike starts a quest for {npc:3387}."] = "",
-
-	-- Step 12: Grunt Logmar
+	-- Step 10: Grunt Logmar
 	-- {npc:5911} Grunt Logmar · {npc:268623} Outraged Pillager
 	-- plural, as words: Encroaching Soldiers = {npc:268622} Encroaching Soldier
 	["{npc:5911} stands by the flight master. His {npc:268623} (23) is elite: grouping up is advised; the two Encroaching Soldiers are not."] = "",
 	-- {npc:5911} Grunt Logmar · {npc:3341} Gann Stonespire
 	["{npc:5911}: the soldiers and the pillager camp just east of {npc:3341}, on the way south"] = "",
 
-	-- Step 13: Field of Giants
+	-- Step 11: Field of Giants
+	-- {quest:884} Owatanka · {npc:3387} Jorn Skyseer
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "",
+	-- {item:5102} Owatanka's Tailspike
+	["{item:5102}, if you meet him"] = "",
 
-	-- Step 15: Brine
+	-- Step 13: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
 	["{npc:5899}'s hut stands on the ridge above the quilboar watering hole, south of {area:378}, on the way to {area:359}."] = "Хижина ({npc:5899}) стоит на гребне над водопоем свинобразов, к югу от места {area:378}, по пути в {area:359}.",
 	-- {npc:5899} Brine · {area:272} Tarren Mill
 	["{npc:5899}: the red waterskin from {area:272}"] = "{npc:5899}: красный бурдюк из места {area:272}",
 
-	-- Step 16: Brine
+	-- Step 14: Brine
 	-- {npc:5899} Brine · {zone:1440} Ashenvale
 	["{npc:5899}: the blue waterskin is filled in {zone:1440}, next guide"] = "{npc:5899}: синий бурдюк наполняется в зоне {zone:1440}, следующий гайд",
 
-	-- Step 17: Gann Stonespire
+	-- Step 15: Gann Stonespire
 	-- {npc:3341} Gann Stonespire · {area:359} Bael Modan · {npc:14242} Sulhasa
 	["{npc:3341} walks the road south toward {area:359}, between about 46,75 and 46,81: if he isn't at the arrow, follow the road until you meet him. {npc:14242} sits up in the tree just east of the road at 47.9,77.5."] = "",
 	-- {npc:3341} Gann Stonespire · {area:1701} Blackthorn Ridge
@@ -93,72 +88,74 @@ return {
 	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
 	["{npc:14242}, up in the tree just east of {npc:3341}"] = "{npc:14242}, на дереве чуть восточнее {npc:3341}",
 
-	-- Step 18: Wrongly Blamed, Justly Corrected
+	-- Step 16: Wrongly Blamed, Justly Corrected
 	-- {npc:14242} Sulhasa · {npc:268623} Outraged Pillager
 	-- plural, as words: Encroaching Soldiers = {npc:268622} Encroaching Soldier
 	["A few steps east of {npc:14242}'s tree, a small camp: two Encroaching Soldiers and the {npc:268623} for Logmar. The {npc:268623} is elite: grouping up is advised."] = "",
 
-	-- Step 19: Blackthorn Ridge
+	-- Step 17: Blackthorn Ridge
 	-- {area:1701} Blackthorn Ridge · {npc:3436} Kuz · {npc:3434} Nak · {npc:3435} Lok Orcbane · {npc:5859} Hagg Taurenbane · {quest:885} Washte Pawne · {npc:3387} Jorn Skyseer · {spell:1752} Sinister Strike
 	-- plural, as words: Razormane Stalkers = {npc:3457} Razormane Stalker
 	-- was: ["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "К западу от Ганна племя Иглогривых занимает {area:1701}. {npc:3436} – на восточной стороне, {npc:3434} – на юге, {npc:3435} – в западном конце. Лок (25) и бешенеры (24-25) на несколько уровней выше вас; по гребню иногда ходит редкий элитный {npc:5859}: не трогайте его. Кинжал падает с землепроходцев и ловчих, жезл – с ясновидцев, боевой щит – с бешенеров. Над гребнем летает редкий красный ветрокрылый змей {quest:885}: его перо начинает задание.\nОсторожно: ловчие Иглогривых передвигаются в незаметности и бьют приемом {spell:1752}, так что могут вмешаться в бой без предупреждения."
-	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, flies over the ridge: its feather starts a quest for {npc:3387}.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "",
+	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "",
+	-- {item:5103} Washte Pawne's Feather
+	["{item:5103}, if you meet it"] = "",
 
-	-- Step 20: Field to Clear
+	-- Step 18: Field to Clear
 	-- {npc:3341} Gann Stonespire · {npc:3238} Stormhide
 	-- plural, as words: Hecklefang Stalkers = {npc:4128} Hecklefang Stalker · Qiraji Lieutenants = {npc:15806} Qiraji Lieutenant
 	["On the way back east to {npc:3341}: Hecklefang Stalkers and {npc:3238} lizards roam the plain between the ridge and his camp. Careful: Qiraji Lieutenants (28, elite) sometimes stand on that plain: give them a wide berth."] = "",
 	-- {npc:4128} Hecklefang Stalker · {area:1156} Southern Barrens
 	["{npc:4128} walks around {area:1156}: look inside the circle on the map"] = "{npc:4128} ходит по месту {area:1156}: ищите внутри круга на карте",
 
-	-- Step 21: Bael Modan
+	-- Step 19: Bael Modan
 	-- {area:359} Bael Modan · {npc:3392} Prospector Khazgorm
 	["South of Gann, the Bael'dun dwarves dig at {area:359}. Excavators and Foremen work the pit; {npc:3392} (26) carries the journal: pull him alone.\nCareful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight."] = "К югу от Ганна дворфы Бейл'дана ведут раскопки ({area:359}). В котловане работают землечерпы и старшины; дневник – у NPC {npc:3392} (26): выманите его одного.\nОсторожно: землечерпы (21-22-й уровень) и старшины (22-23-й уровень) при 15% здоровья убегают за подмогой, так что в бой могут вступить другие дворфы.",
 	-- {npc:3375} Bael'dun Foreman · {area:359} Bael Modan
 	["{npc:3375} walks around {area:359}: look inside the circle on the map"] = "{npc:3375} ходит по месту {area:359}: ищите внутри круга на карте",
 
-	-- Step 22: Gann Stonespire
+	-- Step 20: Gann Stonespire
 	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
 	["{npc:14242}, in the tree just east of {npc:3341}"] = "",
 
-	-- Step 23: Bael'dun fortress
+	-- Step 21: Bael'dun fortress
 	["Bael'dun fortress"] = "Крепость Бейл'дана",
 	-- {npc:3414} General Twinbraid
 	-- plural, as words: Bael'dun Soldiers = {npc:3376} Bael'dun Soldier
 	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "",
 
-	-- Step 25: The flying machine
+	-- Step 23: The flying machine
 	["The flying machine"] = "Летательная машина",
 	-- {item:5021} Explosive Stick of Gann
 	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "",
 
-	-- Step 27: To Camp Taurajo
+	-- Step 25: To Camp Taurajo
 	-- {area:378} Camp Taurajo
 	["To {area:378}"] = "В место {area:378}",
 	-- {area:378} Camp Taurajo
 	["North up the road to {area:378}: your hearthstone takes you there if it is ready."] = "На север по дороге: {area:378}. Камень возвращения перенесет вас туда, если он готов.",
 
-	-- Step 29: Grunt Logmar
+	-- Step 30: Grunt Logmar
 	-- {npc:5911} Grunt Logmar
 	["{npc:5911}, beside the flight master"] = "",
 
-	-- Step 30: Fly to Crossroads
+	-- Step 31: Fly to Crossroads
 	["Fly to Crossroads"] = "Летите на Перекрёсток",
 	-- {area:378} Camp Taurajo
 	["{area:378} flight master"] = "Распорядитель полетов: {area:378}",
 
-	-- Step 31: The Crossroads
+	-- Step 32: The Crossroads
 	-- {npc:3429} Thork
 	["{npc:3429}, at the top of the tower"] = "{npc:3429}, на вершине башни",
 	-- {npc:3428} Korran
 	["{npc:3428}, west of the north gate"] = "{npc:3428}, к западу от северных ворот",
 
-	-- Step 32: Fly to Ratchet
+	-- Step 33: Fly to Ratchet
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "Лететь: {area:392}",
 	["Crossroads flight master"] = "Распорядитель полетов на Перекрестке",
 
-	-- Step 33: Sputtervalve
+	-- Step 34: Sputtervalve
 	-- {npc:3442} Sputtervalve · {npc:4201} Ziz Fizziks · {area:1076} Webwinder Path
 	["{npc:3442} stands beside the flight master you land at. His new orders go back to {npc:4201} on the {area:1076}, later in this guide."] = "{npc:3442} стоит рядом с распорядителем полетов, у которого вы приземлитесь. Его новые приказы позже в этом гайде вернутся к NPC {npc:4201} на тропе ({area:1076}).",
 	-- {npc:3442} Sputtervalve · {quest:1094} Further Instructions · {npc:4201} Ziz Fizziks
@@ -166,48 +163,48 @@ return {
 	-- {npc:3442} Sputtervalve · {npc:4201} Ziz Fizziks · {area:1076} Webwinder Path
 	["{npc:3442}: for {npc:4201}, on the way up the {area:1076}"] = "{npc:3442}: для NPC {npc:4201}, по пути вверх ({area:1076})",
 
-	-- Step 34: Sputtervalve
+	-- Step 35: Sputtervalve
 	-- {npc:3442} Sputtervalve · {npc:4201} Ziz Fizziks · {area:1076} Webwinder Path
 	["{npc:3442} stands beside the flight master. His new orders go back to {npc:4201} on the {area:1076}, later in this guide."] = "{npc:3442} стоит рядом с распорядителем полетов. Его новые приказы отправляются к NPC {npc:4201} ({area:1076}), позже в этом гайде.",
 
-	-- Step 35: Mebok Mizzyrix: Deepmoss Spider Eggs
+	-- Step 36: Mebok Mizzyrix: Deepmoss Spider Eggs
 	-- {npc:3446} Mebok Mizzyrix · {npc:3442} Sputtervalve
 	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "",
 
-	-- Step 36: Mebok Mizzyrix
+	-- Step 37: Mebok Mizzyrix
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix
 	["{area:718} quests still in your log: {npc:3446} stands beside the WANTED poster, Bigglefuzz on the dock by the flight master."] = "Задания для подземелья {area:718} еще в журнале: {npc:3446} стоит рядом с плакатом «РАЗЫСКИВАЕТСЯ», Бигглфазз – на причале у распорядителя полетов.",
 
-	-- Step 37: Crane Operator Bigglefuzz
+	-- Step 38: Crane Operator Bigglefuzz
 	-- {npc:3665} Crane Operator Bigglefuzz
 	["{npc:3665}, on the dock"] = "{npc:3665}, на пристани",
 
-	-- Step 38: Merchant Coast
+	-- Step 39: Merchant Coast
 	-- {quest:874} Mahren Skyseer · {area:392} Ratchet
 	["{quest:874} camps on the shore just north of {area:392}'s flight master."] = "",
 
-	-- Step 39: Isha Awak
+	-- Step 40: Isha Awak
 	-- {quest:873} Isha Awak · {area:391} Merchant Coast · {npc:3388} Mahren Skyseer
 	["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}, большой трешадон, плавает на мелководье у места {area:391}, к востоку от {npc:3388}.",
 
-	-- Step 41: Seereth Stonebreak
+	-- Step 42: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak
 	["Follow the road west past Regthar's bunkers: {npc:4049} camps beside it at the edge of Stonetalon."] = "Идите по дороге на запад мимо бункеров Регтара: {npc:4049} стоит лагерем у дороги на краю Когтистых гор.",
 	-- {npc:4049} Seereth Stonebreak · {npc:4074} XT:9 · {npc:4073} XT:4 · {npc:4201} Ziz Fizziks
 	["{npc:4049}: {npc:4074} and {npc:4073} roam east of {npc:4201}, on the way back down from Sun Rock"] = "{npc:4049}: {npc:4074} и {npc:4073} бродят к востоку от NPC {npc:4201}, по пути вниз от Солнечной скалы",
 
-	-- Step 42: The road west
+	-- Step 43: The road west
 	["The road west"] = "",
 	-- {npc:4049} Seereth Stonebreak
 	["The road west past {npc:4049}'s camp"] = "Дорога на запад мимо лагеря ({npc:4049})",
 
-	-- Step 43: Malaka'jin
+	-- Step 44: Malaka'jin
 	-- {npc:4049} Seereth Stonebreak · {npc:3995} Witch Doctor Jin'Zil · {area:2539} Malaka'jin · {area:1076} Webwinder Path
 	["Follow the road on west past {npc:4049}'s camp into Stonetalon: {npc:3995} waits below ground in {area:2539}, at the foot of the {area:1076}."] = "Идите дальше по дороге на запад мимо лагеря ({npc:4049}) в Когтистые горы: {npc:3995} ждет под землей здесь: {area:2539}, у подножия тропы ({area:1076}).",
 	-- {npc:3995} Witch Doctor Jin'Zil
 	["{npc:3995}, below ground"] = "{npc:3995}, под землей",
 
-	-- Step 44: Ziz Fizziks
+	-- Step 45: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {npc:4201} Ziz Fizziks · {area:461} Windshear Crag · {npc:3442} Sputtervalve
 	["Up the {area:1076} to {npc:4201}' hut, where the road forks east to {area:461}: {npc:3442}'s orders are for him."] = "Вверх по тропе ({area:1076}) к хижине NPC {npc:4201}, где дорога сворачивает на восток к месту {area:461}: приказы NPC {npc:3442} – для него.",
 	-- {npc:4201} Ziz Fizziks
@@ -217,7 +214,7 @@ return {
 	-- {npc:4202} Gerenzo Wrenchwhistle · {npc:4049} Seereth Stonebreak · {area:461} Windshear Crag
 	["Keep {npc:4202} (27) and {npc:4049}'s robots: {area:461} comes in one trip on the way back down from Sun Rock."] = "Оставьте NPC {npc:4202} (27) и роботов NPC {npc:4049}: {area:461} проходится за один заход по пути вниз от Солнечной скалы.",
 
-	-- Step 45: Sun Rock Retreat
+	-- Step 46: Sun Rock Retreat
 	-- {area:1076} Webwinder Path · {npc:4201} Ziz Fizziks · {area:460} Sun Rock Retreat
 	["On up the {area:1076} from {npc:4201}' hut to {area:460}."] = "Дальше вверх по тропе ({area:1076}) от хижины ({npc:4201}) к месту {area:460}.",
 	-- {npc:11862} Tsunaman · {npc:12736} Je'neu Sancrea
@@ -230,34 +227,34 @@ return {
 	-- {npc:4198} Braelyn Firehand
 	["{npc:4198}, outside the gate"] = "{npc:4198}, за воротами",
 
-	-- Step 46: Tammra Windfield
+	-- Step 47: Tammra Windfield
 	-- {npc:11864} Tammra Windfield
 	["{npc:11864} stands by the bonfire inside Sun Rock: Makaba's news that Kaya is alive is for her."] = "{npc:11864} стоит у костра в Солнечном Камне: весть Макабы о том, что Кайя жива, предназначена ей.",
 
-	-- Step 47: Gaea Seeds
+	-- Step 48: Gaea Seeds
 	-- plural, as words: Gaea Seeds = {item:16205} Gaea Seed
 	["Gaea Seeds"] = "Семена Геи ({item:16205})",
 	-- {area:464} Mirkfallon Lake
 	-- plural, as words: Gaea Seeds = {item:16205} Gaea Seed
 	["The Gaea Seeds lie in the grass around the southern shore of {area:464}, north of Sun Rock.\nCareful: Pridewings around the lake can aggro as a linked group."] = "",
 
-	-- Step 48: Mirkweed
+	-- Step 49: Mirkweed
 	-- {object:667362} Mirkweed · {area:464} Mirkfallon Lake
 	-- plural, as words: Dried Mirkweed Piles = {object:667364} Dried Mirkweed Pile
 	["The {object:667362} grows on the bottom of {area:464}, off the same southern shore: dive to the plants and the Dried Mirkweed Piles; both give pods. Watch your breath."] = "{object:667362} растет на дне озера ({area:464}), у того же южного берега: ныряйте к растениям и кучам сушеной мутной травы – и то и другое дает стручки. Следите за дыханием.",
 
-	-- Step 49: Stonetalon Mountains: kill these as you meet them
+	-- Step 50: Stonetalon Mountains: kill these as you meet them
 	-- {zone:1442} Stonetalon Mountains
 	["{zone:1442}: kill these as you meet them"] = "{zone:1442}: убивайте их по пути",
 	-- {area:467} Stonetalon Peak
 	-- plural, as words: Antlered Coursers = {npc:4018} Antlered Courser · Sap Beasts = {npc:4020} Sap Beast · Twilight Runners = {npc:4067} Twilight Runner · Fey Dragons = {npc:4016} Fey Dragon
 	["Follow the road north toward {area:467}. Antlered Coursers graze along the way; the Sap Beasts, Twilight Runners and Fey Dragons roam the woods below the Peak, and the Cenarion druids hold the grove there."] = "Идите по дороге на север к месту {area:467}. По пути пасутся беговые олени-рогачи ({npc:4018}); сокотвари ({npc:4020}), сумеречные бегуны ({npc:4067}) и волшебные дракончики ({npc:4016}) бродят в лесу под пиком, а кенарийские друиды занимают рощу там.",
 
-	-- Step 50: Sun Rock Retreat
+	-- Step 51: Sun Rock Retreat
 	-- {npc:4198} Braelyn Firehand · {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat · {zone:1440} Ashenvale
 	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "",
 
-	-- Step 51: The Charred Vale: kill these as you meet them
+	-- Step 52: The Charred Vale: kill these as you meet them
 	-- {area:465} The Charred Vale
 	["{area:465}: kill these as you meet them"] = "{area:465}: убивайте их по пути",
 	-- {area:465} The Charred Vale · {item:16312} Incendrites
@@ -268,37 +265,37 @@ return {
 	-- plural, as words: Gaea Dirt Mounds = {object:177929} Gaea Dirt Mound
 	["Gaea Dirt Mounds"] = "Земляные курганы Геи ({object:177929})",
 
-	-- Step 52: Sun Rock Retreat
+	-- Step 53: Sun Rock Retreat
 	-- {npc:11861} Mor'rogal · {npc:11862} Tsunaman
 	["{npc:11861}, beside {npc:11862}"] = "{npc:11861}, рядом с NPC {npc:11862}",
 	-- {npc:11862} Tsunaman
 	["{npc:11862}, up on the ledge"] = "{npc:11862}, наверху на уступе",
 
-	-- Step 53: Shredding Machines
+	-- Step 54: Shredding Machines
 	-- {area:1076} Webwinder Path · {npc:4201} Ziz Fizziks · {area:461} Windshear Crag · {npc:4074} XT:9 · {npc:4073} XT:4
 	["Back down the {area:1076} to {npc:4201}' hut, then east along the road toward {area:461}: {npc:4074} patrols the road just east of the fork, {npc:4073} the slopes further north-east below the crag. Both are lone shredder robots; they roam, so follow the road until you meet them."] = "Обратно вниз по тропе ({area:1076}) к хижине ({npc:4201}), затем на восток по дороге к месту {area:461}: {npc:4074} патрулирует дорогу чуть восточнее развилки, {npc:4073} – склоны дальше к северо-востоку под утесом. Оба – одиночные роботы-крошшеры; они бродят, так что идите по дороге, пока не встретите их.",
 
-	-- Step 54: Gerenzo Wrenchwhistle
+	-- Step 55: Gerenzo Wrenchwhistle
 	-- {area:461} Windshear Crag · {npc:4073} XT:4 · {quest:1096} Gerenzo Wrenchwhistle
 	["On east to {area:461}, past where {npc:4073} roams: {quest:1096} (27) stands at the top of the Venture Co. tower. Clear the Venture Co. on the way up. His Mechanical Arm is for Ziz."] = "Дальше на восток к месту {area:461}, мимо того места, где бродит {npc:4073}: на вершине башни Торговой компании стоит {quest:1096} (27). По пути наверх перебейте людей Торговой компании. Его механическая рука нужна Зизу.",
 	-- {item:5736} Gerenzo's Mechanical Arm · {quest:1096} Gerenzo Wrenchwhistle
 	["{item:5736}, from {quest:1096}"] = "{item:5736}, падает с цели {quest:1096}",
 
-	-- Step 55: The Flying Machine Airport
+	-- Step 56: The Flying Machine Airport
 	-- {zone:1456} Thunder Bluff
 	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "",
 	-- {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad
 	["Place the {item:5638} on the {object:19594}"] = "Установите {item:5638}: {object:19594}",
 
-	-- Step 56: Ziz Fizziks
+	-- Step 57: Ziz Fizziks
 	-- {npc:4201} Ziz Fizziks · {area:2539} Malaka'jin
 	["Back west to {npc:4201}' hut, on the way down to {area:2539}."] = "Назад на запад к хижине NPC {npc:4201}, по пути вниз к месту {area:2539}.",
 
-	-- Step 57: Malaka'jin
+	-- Step 58: Malaka'jin
 	-- {area:1076} Webwinder Path · {area:2539} Malaka'jin
 	["On down the {area:1076} to {area:2539}."] = "Дальше вниз по тропе ({area:1076}). Цель: {area:2539}.",
 
-	-- Step 58: Seereth Stonebreak
+	-- Step 59: Seereth Stonebreak
 	-- {area:2539} Malaka'jin · {npc:4049} Seereth Stonebreak
 	["East along the road from {area:2539} to {npc:4049}'s camp."] = "На восток по дороге от места {area:2539} к лагерю ({npc:4049}).",
 	-- {area:2897} Zoram'gar Outpost · {area:378} Camp Taurajo

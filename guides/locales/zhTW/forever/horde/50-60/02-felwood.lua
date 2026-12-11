@@ -72,26 +72,25 @@ return {
 
 	-- Step 15: Ride into Azshara
 	-- {zone:1447} Azshara
-	["Ride into {zone:1447}"] = "",
+	["Ride into {zone:1447}"] = "騎進{zone:1447}",
 	-- {npc:11548} Loh'atu · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Azshara Sentinels = {npc:11276} Azshara Sentinel
-	["Ride east along the road out of Splintertree. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "",
+	["Ride east along the road out of Splintertree. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "沿著道路從碎木崗哨向東騎。{npc:11548}在路旁不遠的{area:1235}等候，位於聯盟{area:3137}西邊幾步遠：從西邊過去，避開艾薩拉哨兵和加羅迪努斯（精英）。",
 
 	-- Step 16: Haldarr Encampment: kill these as you meet them
 	-- {area:1236} Haldarr Encampment
-	-- was: ["{area:2627}: kill these as you meet them"] = "{area:2627}：遇到就擊殺"
-	["{area:1236}: kill these as you meet them"] = "",
-	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "",
+	["{area:1236}: kill these as you meet them"] = "{area:1236}：遇到就殺",
+	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "精靈貴族的鬼魂在神殿北邊的遺跡中出沒；哈達爾薩特在更北邊一點紮營。",
 	-- {npc:6117} Highborne Lichling · {area:1235} Shadowsong Shrine
-	["{npc:6117} walks around {area:1235}: look inside the circle on the map"] = "",
+	["{npc:6117} walks around {area:1235}: look inside the circle on the map"] = "{npc:6117}在{area:1235}一帶走動：檢視地圖上的圓圈範圍",
 
 	-- Step 17: Loh'atu
 	-- {npc:11548} Loh'atu · {area:3137} Talrendis Point
-	["Back to {npc:11548} at the shrine; stay west of the {area:3137} guards."] = "",
+	["Back to {npc:11548} at the shrine; stay west of the {area:3137} guards."] = "回到神殿的{npc:11548}處；待在{area:3137}守衛的西邊。",
 
 	-- Step 18: Valormok
 	-- {area:1237} Valormok
-	["Follow the road north to {area:1237}, the Horde camp."] = "",
+	["Follow the road north to {area:1237}, the Horde camp."] = "沿著道路向北前往部落營地{area:1237}。",
 	-- {npc:3621} Kurll · {quest:91488} Home on the Range · {area:1237} Valormok
 	["{npc:3621}: {quest:91488}, Mosshoof hides on the flats outside {area:1237}"] = "",
 	-- {npc:247473} Izvi Gildfizz · {quest:91569} Blue Gold

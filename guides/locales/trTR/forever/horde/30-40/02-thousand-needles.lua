@@ -212,7 +212,7 @@ return {
 	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire · {npc:11438} Bibbly F'utzbuckle · {area:603} Sargeron
 	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it on your walk back south-west from {area:603}."] = "",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire
-	["{quest:79229}: the {object:417353}"] = "",
+	["{quest:79229}: the {object:417353}"] = "{quest:79229}: {object:417353}",
 
 	-- Step 39: Ethel Rethor
 	-- {area:2405} Ethel Rethor · {npc:11863} Azore Aldamort · {area:599} Thunder Axe Fortress

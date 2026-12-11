@@ -63,7 +63,7 @@ return {
 	["Take the boat to the {area:1108} and follow the shore south to the wrecked row boat on the beach."] = "乘船前往{area:1108}，沿海岸向南走到海滩上失事的小船。",
 
 	-- Step 12: Hippogryph nests
-	["Hippogryph nests"] = "",
+	["Hippogryph nests"] = "角鹰兽巢穴",
 	-- {area:2522} Ruins of Isildien · {item:8564} Hippogryph Egg · {area:976} Gadgetzan
 	["Ride south-east toward the {area:2522}: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one {item:8564} for the Egg-O-Matic in {area:976}; leave the Frayfeather hippogryphs (44-46) alone once you have it."] = "",
 	-- {item:8564} Hippogryph Egg · {area:976} Gadgetzan
@@ -159,42 +159,42 @@ return {
 
 	-- Step 31: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
-	["Fly to {area:702}"] = "",
+	["Fly to {area:702}"] = "飞往{area:702}",
 	-- {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
 	["Fly north to {area:702} and {zone:1457} for {npc:7764}' answer and Tyrande's hand-ins, then hearth straight back to {area:1116}."] = "",
 
 	-- Step 32: Fly to Auberdine
 	-- {area:442} Auberdine
-	["Fly to {area:442}"] = "",
+	["Fly to {area:442}"] = "飞往{area:442}",
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
 	["Fly north to {area:442} for the boat to {area:702} and {zone:1457} ({npc:7764}' answer and Tyrande's hand-ins), then hearth straight back to {area:1116}."] = "",
 
 	-- Step 33: Teldrassil
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {npc:3838} Vesprystus
-	["Take the boat from {area:442}'s dock to {area:702}; {npc:3838}, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village."] = "",
+	["Take the boat from {area:442}'s dock to {area:702}; {npc:3838}, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village."] = "从{area:442}的码头乘船前往{area:702}；角鹰兽管理员{npc:3838}站在登陆点东边的高地上：上村子的途中学习飞行路线。",
 	-- {area:702} Rut'theran Village
-	["{area:702} flight master"] = "",
+	["{area:702} flight master"] = "{area:702}的飞行管理员",
 
 	-- Step 34: Rut'theran Village
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky
 	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "",
 	-- {npc:7916} Erelas Ambersky · {zone:1425} Hinterlands
 	["{npc:7916}: the feathers lie in the {zone:1425}, later"] = "",
-	["the book on her table"] = "",
+	["the book on her table"] = "她桌上的书",
 	-- {npc:7763} Curgle Cranklehop · {area:976} Gadgetzan
 	["{npc:7763} in {area:976}: keep it"] = "",
 
 	-- Step 36: Temple of the Moon
-	["Temple of the Moon"] = "",
+	["Temple of the Moon"] = "月神殿",
 	-- {zone:1457} Darnassus
-	["Step through the portal into {zone:1457}. The Temple of the Moon is in the south of the city."] = "",
+	["Step through the portal into {zone:1457}. The Temple of the Moon is in the south of the city."] = "穿过传送门进入{zone:1457}。月神殿在城市南部。",
 
 	-- Step 40: Cenarion Enclave
 	-- {npc:3516} Arch Druid Fandral Staghelm
-	["{npc:3516}, at the top of the tree"] = "",
+	["{npc:3516}, at the top of the tree"] = "{npc:3516}，在树顶",
 
 	-- Step 41: Class trainer
-	["Class trainer"] = "",
+	["Class trainer"] = "职业训练师",
 
 	-- Step 42: Cenarion Enclave
 	-- {zone:1449} Un'Goro Crater

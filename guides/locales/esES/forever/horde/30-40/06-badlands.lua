@@ -122,8 +122,7 @@ return {
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar
 	["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "Regresa al oeste a {area:340}. {npc:5394} está en el nivel superior de {area:340}, muy por encima del maestro de vuelo: sube por las rampas, la flecha no distingue los niveles.",
 	-- {area:340} Kargath · {object:3202} Grom'gol (no name in this language: may be words)
-	-- was: ["The next guide flies from {area:340} to {object:3202}."] = "La siguiente guía vuela de {area:340} a {object:3202}."
-	["The next guide flies from {area:340} to {object:3202}."] = "",
+	["The next guide flies from {area:340} to {object:3202}."] = "La siguiente guía vuela de {area:340} a {object:3202}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Keep north on the road; the chest lies in the {area:1517} dig site, at the foot of the ruins north-west of the road."] = "Sigue al norte por el camino; el cofre está en la excavación de {area:1517}, al pie de las ruinas al noroeste del camino.",

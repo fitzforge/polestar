@@ -28,7 +28,7 @@ return {
 
 	-- Step 4: Pristine Yeti Horns
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
-	["Pristine Yeti Horns"] = "",
+	["Pristine Yeti Horns"] = "完美的雪人角",
 	-- {area:2255} Everlook
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn · Ice Thistle Matriarchs = {npc:7459} Ice Thistle Matriarch
 	["Loot two Pristine Yeti Horns from the Ice Thistle Matriarchs and Patriarchs in the same hills east of {area:2255}."] = "",
@@ -51,8 +51,10 @@ return {
 	["{item:12524}, from the owlbeasts west of {area:2245}"] = "",
 
 	-- Step 7: Ranshalla
-	-- {area:2245} Mazthoril · {npc:10300} Ranshalla
-	["Just east of {area:2245}: find {npc:10300} by the campfire."] = "",
+	-- {area:2245} Mazthoril · {npc:10300} Ranshalla · {quest:4901} Guardians of the Altar · {area:2250} Owl Wing Thicket
+	["Just east of {area:2245}: find {npc:10300} by the campfire. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "",
+	-- {quest:4901} Guardians of the Altar
+	["{quest:4901} (optional cave escort)"] = "",
 
 	-- Step 9: Escort Ranshalla
 	-- {npc:10300} Ranshalla
@@ -128,30 +130,23 @@ return {
 	-- {area:1770} Shadow Hold · {npc:9518} Rakaiah · {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan
 	["Ride south into {area:1770}: kill {npc:9518} (56) beside Trey Lightforge's remains, then continue into the deepest chamber for {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57). Clear nearby cultists first."] = "",
 	-- {npc:9518} Rakaiah
-	-- was: ["{npc:9518}, below ground"] = "{npc:9518}：在地下"
-	["{npc:9518}, below ground"] = "",
+	["{npc:9518}, below ground"] = "{npc:9518}：在地下",
 	-- {npc:11020} Remains of Trey Lightforge
-	-- was: ["{npc:11020}, below ground"] = "{npc:11020}：在地下"
-	["{npc:11020}, below ground"] = "",
+	["{npc:11020}, below ground"] = "{npc:11020}：在地下",
 	-- {npc:9861} Moora
-	-- was: ["{npc:9861}, below ground"] = "{npc:9861}：在地下"
-	["{npc:9861}, below ground"] = "",
+	["{npc:9861}, below ground"] = "{npc:9861}：在地下",
 	-- {npc:9860} Salia
-	-- was: ["{npc:9860}, below ground"] = "{npc:9860}：在地下"
-	["{npc:9860}, below ground"] = "",
+	["{npc:9860}, below ground"] = "{npc:9860}：在地下",
 	-- {npc:9517} Shadow Lord Fel'dan
-	-- was: ["{npc:9517}; below ground"] = "{npc:9517}：在地下"
-	["{npc:9517}; below ground"] = "",
+	["{npc:9517}; below ground"] = "{npc:9517}：在地下",
 
 	-- Step 25: The Emerald Sanctuary
 	-- {area:2479} Emerald Sanctuary
-	-- was: ["The {area:2479}"] = "{area:2479}"
-	["The {area:2479}"] = "",
+	["The {area:2479}"] = "{area:2479}",
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood · {zone:1447} Azshara
 	["Back to the {area:2479} to hand in {zone:1448}'s last quests before riding south-east into {zone:1447}."] = "",
 	-- {npc:9116} Eridan Bluewind
-	-- was: ["{npc:9116}, inside"] = "{npc:9116}：在屋内"
-	["{npc:9116}, inside"] = "",
+	["{npc:9116}, inside"] = "{npc:9116}：在屋内",
 	-- {npc:9116} Eridan Bluewind · {quest:4261} Ancient Spirit · {npc:3848} Kayneth Stillwind · {area:2358} Forest Song · {zone:1457} Darnassus · {area:2479} Emerald Sanctuary
 	["{npc:9116}'s follow-up chain (Felbound Ancients, and his next task, {quest:4261}, escorting Arei to {npc:3848} at {area:2358}) sends you back to {zone:1457} and {area:2479}: skip it."] = "",
 
@@ -161,102 +156,92 @@ return {
 	-- {zone:1448} Felwood · {zone:1440} Ashenvale · {area:3137} Talrendis Point · {zone:1447} Azshara
 	["Ride south out of {zone:1448} into {zone:1440} and east along the road to {area:3137} in {zone:1447}."] = "",
 
-	-- Step 27: Ekkal: Report to Rageroar
-	-- {area:1225} Ursolan · {npc:235903} Ekkal · {quest:86752} Report to Rageroar
-	["On the road north-east toward {area:1225}, stop by {npc:235903} to pick up {quest:86752}."] = "",
-
-	-- Step 28: Ursolan
-	-- {area:1225} Ursolan · {quest:86799} Encroaching Corruption · {npc:235909} Furze · {npc:235906} Elder Bramblesnap
-	["Ride north-east up the road to the furbolg camp at {area:1225}: take {quest:86799} from {npc:235909} and speak with {npc:235906} just north-west of him."] = "",
-	-- {npc:235906} Elder Bramblesnap · {object:506307} Legashi Cauldron (no name in this language: may be words)
-	["{npc:235906}: {object:506307} to the east"] = "",
-
-	-- Step 29: Gatekeeper Rageroar
-	-- {npc:236573} Gatekeeper Rageroar · {npc:235906} Elder Bramblesnap
-	["{npc:236573}, beside {npc:235906}"] = "",
-	-- {npc:236573} Gatekeeper Rageroar · {npc:236770} Korsa · {area:16234} Legashi Stronghold
-	["{npc:236573}: {npc:236770} at {area:16234}"] = "",
-
-	-- Step 30: Legashi Encampment
-	-- {object:506307} Legashi Cauldron (no name in this language: may be words) · {item:235470} Satyrweed · {item:235471} Fel Mote
-	["Ride east to the {object:506307} in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five {item:235470} and a {item:235471} right around the camp."] = "",
-	-- {quest:86927} Running Firewater · {npc:235906} Elder Bramblesnap · {area:1225} Ursolan
-	["{quest:86927}: back to {npc:235906} at {area:1225}"] = "",
-
-	-- Step 31: Korsa: Legashi Stronghold
-	-- {npc:236770} Korsa · {area:16234} Legashi Stronghold · {quest:86777} Master Feardred · {quest:86792} Thinning Their Forces
-	["Step east to {npc:236770} outside {area:16234} for {quest:86777} (53) and {quest:86792} (53-54)."] = "",
-
-	-- Step 32: Elder Bramblesnap: Tincture and Panacea
-	-- {npc:235906} Elder Bramblesnap
-	["{npc:235906}: Tincture and Panacea"] = "",
-	-- {npc:235906} Elder Bramblesnap · {area:1225} Ursolan · {npc:235909} Furze
-	["Ride west back to {npc:235906} at {area:1225}: test his tincture on three weakened beasts right beside camp, then deliver the panacea to {npc:235909}."] = "",
-
-	-- Step 33: Saria Fairmoon
+	-- Step 27: Saria Fairmoon
 	-- {npc:239831} Saria Fairmoon · {area:1228} Shattered Strand · {quest:89038} A Monumental Task
-	["Ride south to {npc:239831} overlooking the {area:1228} for {quest:89038}."] = "",
+	["Ride north-east to {npc:239831} overlooking the {area:1228} for {quest:89038}."] = "",
 	-- {npc:239831} Saria Fairmoon · {item:238517} Mark of the Queen · {area:1232} Ravencrest Monument
 	["{npc:239831}: {item:238517} at {area:1232}"] = "",
 
-	-- Step 34: Ravencrest Monument
+	-- Step 28: Ravencrest Monument
 	-- {area:1232} Ravencrest Monument · {npc:239822} Commander Truesong · {item:238517} Mark of the Queen
 	-- plural, as words: Spitelash Battlemasters = {npc:7885} Spitelash Battlemaster
 	["Ride south-east to the ruins of {area:1232}: slay five Spitelash Battlemasters (53-54) and five Enchantresses (54-55), nullify the three Naga Power Stones with {npc:239822}'s ward, and loot the {item:238517}."] = "",
 
-	-- Step 35: Saria Fairmoon: Your Final Reward
+	-- Step 29: Saria Fairmoon: Your Final Reward
 	-- {npc:239831} Saria Fairmoon · {quest:89053} Your Final Reward · {npc:239822} Commander Truesong
 	["Ride back north-west to {npc:239831}: she springs an ambush on {quest:89053}, then loot her knapsack beside camp for {npc:239822}."] = "",
 
-	-- Step 36: Talrendis Point
-	-- {npc:239822} Commander Truesong · {area:3137} Talrendis Point · {area:976} Gadgetzan · {zone:1446} Tanaris
-	["Ride west back to {npc:239822} at {area:3137}, then fly south to {area:976} in {zone:1446}."] = "",
+	-- Step 30: Talrendis Point
+	-- {npc:239822} Commander Truesong · {area:3137} Talrendis Point
+	["Ride west back to {npc:239822} at {area:3137}."] = "",
 
-	-- Step 38: Fly to Gadgetzan
+	-- Step 32: Commander Truesong: The Head of the Serpent
+	-- {npc:239822} Commander Truesong · {npc:8408} Warlord Krellian · {area:1221} Ruins of Eldarath
+	["{npc:239822}: {npc:8408} in the {area:1221}"] = "",
+
+	-- Step 33: Warlord Krellian
+	-- {area:1221} Ruins of Eldarath · {npc:8408} Warlord Krellian
+	["Ride east into the {area:1221} and slay {npc:8408} (55) for his head."] = "",
+
+	-- Step 34: Talrendis Point: The Head of the Serpent
+	-- {npc:239822} Commander Truesong · {area:976} Gadgetzan · {area:541} Marshal's Refuge
+	["Back west to {npc:239822}, then fly south to {area:976} or {area:541}."] = "",
+
+	-- Step 35: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
-	-- was: ["Fly to {area:976}"] = "飞往{area:976}"
-	["Fly to {area:976}"] = "",
+	["Fly to {area:976}"] = "飞往{area:976}",
 	-- {area:3137} Talrendis Point · {area:976} Gadgetzan · {zone:1446} Tanaris
 	["Fly south from {area:3137} to {area:976} in {zone:1446}."] = "",
 
-	-- Step 39: Aquementas
+	-- Step 36: Fly to Marshal's Refuge from Azshara
+	-- {area:541} Marshal's Refuge · {zone:1447} Azshara
+	["Fly to {area:541} from {zone:1447}"] = "",
+	-- {area:3137} Talrendis Point · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly south from {area:3137} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+
+	-- Step 37: Fly to Marshal's Refuge from Felwood
+	-- {area:541} Marshal's Refuge · {zone:1448} Felwood
+	["Fly to {area:541} from {zone:1448}"] = "",
+	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly south to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+
+	-- Step 38: Aquementas
 	-- {area:976} Gadgetzan · {quest:4005} Aquementas
 	["Ride south-east from {area:976} to the stone circle in the desert to summon {quest:4005} (54)."] = "",
 
-	-- Step 40: The Bait for Lar'korwi
+	-- Step 39: The Bait for Lar'korwi
 	-- {zone:1446} Tanaris · {zone:1449} Un'Goro Crater · {npc:9684} Lar'korwi
 	["Ride west from {zone:1446} down the ramp into {zone:1449} and north to {npc:9684}'s lair (56) in the eastern jungle to draw him out and claim his head."] = "",
 
-	-- Step 41: The Mighty U'cha
+	-- Step 40: The Mighty U'cha
 	-- {area:1943} Ironstone Plateau · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder
 	["Ride north-west to {area:1943}'s deepest cave for {npc:9622} (55), then hand his pelt to {npc:9619} by the ramp."] = "",
 	["Below ground"] = "在地下",
 
-	-- Step 43: Marshal's Refuge: Linken's Adventure
+	-- Step 42: Marshal's Refuge: Linken's Adventure
 	-- {area:541} Marshal's Refuge · {quest:4005} Aquementas · {npc:9117} J.D. Collie · {npc:8737} Linken · {zone:1451} Silithus
 	["Ride north-west to {area:541} and hand in {quest:4005} to {npc:9117} in the cave behind {npc:8737}, then ride straight west into {zone:1451}."] = "",
 	-- {npc:9117} J.D. Collie
-	-- was: ["{npc:9117}, below ground"] = "{npc:9117}：在地下"
-	["{npc:9117}, below ground"] = "",
+	["{npc:9117}, below ground"] = "{npc:9117}：在地下",
 
-	-- Step 45: Fly to Marshal's Refuge
+	-- Step 44: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "飞往{area:541}",
 	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
 	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "搭乘飞行路线前往{zone:1449}的{area:541}，从那里去{zone:1451}。",
 	["Maethrya, the Alliance flight master"] = "麦瑟蕾亚，联盟飞行管理员",
 
-	-- Step 46: Into Silithus
+	-- Step 45: Into Silithus
 	-- {zone:1451} Silithus
 	["Into {zone:1451}"] = "进入{zone:1451}",
 	-- {area:541} Marshal's Refuge · {zone:1451} Silithus
 	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "从{area:541}向西，经环形山西北的山口进入{zone:1451}。",
 
-	-- Step 47: Layo Starstrike
+	-- Step 46: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "{npc:13220}就在山口另一侧的{area:3077}。",
 
-	-- Step 50: Cenarion Hold
+	-- Step 49: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Ride on west to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "继续向西骑到{area:3425}。{npc:15189}在建筑的楼上：从屋内上楼，箭头无法区分楼层。",
 	-- {npc:15183} Geologist Larksbane
@@ -264,7 +249,7 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: his Twilight texts come from the dig"] = "{npc:15306}：到挖掘场收集他要的暮光密文",
 
-	-- Step 51: Silithus: kill these as you meet them
+	-- Step 50: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451}：沿途击杀以下目标",
 	-- {npc:15185} Brood of Nozdormu · {area:2300} Caverns of Time
@@ -272,19 +257,19 @@ return {
 	-- was: ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "掘泥打击者在要塞西北的沙丘挖掘，石鞭蝎和掠沙蜘蛛在四周游荡。\n注意：西南方约21,82处的时光之穴入口有{npc:15185}（62级精英）把守，别靠近。"
 	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "",
 
-	-- Step 52: Cenarion Hold
+	-- Step 51: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "回到{area:3425}。{npc:15189}在屋里楼上，进门上楼，箭头区分不了楼层。",
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189}, upstairs"] = "{npc:15189}：在楼上",
 
-	-- Step 53: Silithus: kill these as you meet them
+	-- Step 52: Silithus: kill these as you meet them
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher · Stonelash Pincers = {npc:11736} Stonelash Pincer · Rock Stalkers = {npc:11739} Rock Stalker
 	["From the hold, west into the sands: Dredge Crushers dig there; Stonelash Pincers, Flayers and Rock Stalkers hunt the same sands."] = "从要塞向西进入沙地：掘泥摧毁者在那里挖掘；石鞭巨钳蝎、剥皮者和石行蜘蛛也在同一片沙地上游荡。",
 	-- {npc:11741} Dredge Crusher
 	["{npc:11741} walks around here: look inside the circle on the map"] = "{npc:11741}在附近巡逻，请在地图标示的圆圈内寻找",
 
-	-- Step 54: Cenarion Hold
+	-- Step 53: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189}站在他所在建筑的楼上：从室内上楼，箭头无法区分楼层。",
 	-- {npc:15190} Noggle Ficklespragg · {npc:15189} Beetix Ficklespragg
@@ -292,7 +277,7 @@ return {
 	-- {npc:15181} Commander Mar'alith
 	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "{npc:15181}（58级起）：往南走时再去铜须营地",
 
-	-- Step 55: Hive'Ashi: kill these as you meet them
+	-- Step 54: Hive'Ashi: kill these as you meet them
 	-- {area:2742} Hive'Ashi
 	["{area:2742}: kill these as you meet them"] = "{area:2742}：沿途击杀以下目标",
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
@@ -304,73 +289,72 @@ return {
 	-- {quest:8323} True Believers
 	["Ten more for {quest:8323}"] = "再交十个用于{quest:8323}",
 
-	-- Step 57: Southwind Village
+	-- Step 56: Southwind Village
 	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "被折磨的德鲁伊和被折磨的哨兵在要塞东边的村庄废墟里游荡。",
 
-	-- Step 58: Layo Starstrike
+	-- Step 57: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["Ride north-east to {npc:13220} at {area:3077}."] = "往东北去{area:3077}找{npc:13220}。",
 
-	-- Step 59: The Hive'Ashi tower
+	-- Step 58: The Hive'Ashi tower
 	-- {area:2742} Hive'Ashi
 	["The {area:2742} tower"] = "{area:2742}高塔",
 	-- {area:2742} Hive'Ashi · {area:2738} Southwind Village
 	["Ride back south-west to the {area:2742} tower in {area:2738}; climb it and kill the ambushers that rise for the encrusted object."] = "向西南骑行返回{area:2738}的{area:2742}高塔；爬上去，杀死为硬壳物品涌出的伏击者。",
 
-	-- Step 60: Layo Starstrike
+	-- Step 59: Layo Starstrike
 	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
 	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
 
-	-- Step 61: Hermit Ortell
+	-- Step 60: Hermit Ortell
 	-- {area:2738} Southwind Village
 	["The hermit hides among the rocks south-east of {area:2738}."] = "隐士躲在{area:2738}东南方的岩石间。",
 
-	-- Step 62: Bronzebeard's Encampment
+	-- Step 61: Bronzebeard's Encampment
 	["Bronzebeard's Encampment"] = "铜须营地",
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper · {npc:15190} Noggle Ficklespragg
 	["Ride south-west to the dwarves' camp near the southern mountains and question {npc:15171} and {npc:15170}. {npc:15190}'s satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away."] = "向西南骑行到南部山脉附近的矮人营地，询问{npc:15171}和{npc:15170}。{npc:15190}的背包在营地东南方的沙子里，精英蝎子死亡弯钩在那里巡逻：趁它走开时拿走背包。",
 
-	-- Step 63: Brann Bronzebeard's Lost Letter
+	-- Step 62: Brann Bronzebeard's Lost Letter
 	-- {area:2742} Hive'Ashi · {npc:15170} Rutgar Glyphshaper
 	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "从{area:2742}的异种虫身上获得，交给铜须营地的{npc:15170}",
 
-	-- Step 65: The Twilight Post
+	-- Step 64: The Twilight Post
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
 	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "注意：暮光守护者是60级。先清掉每名守护者周围的信徒，再满血开打。\n{npc:11803}驻守在最西南边的信徒营地。",
 
-	-- Step 66: Twilight Keeper Mayna
+	-- Step 65: Twilight Keeper Mayna
 	["Ride north along the west side to Mayna's small camp.\nCareful: Mayna is level 60: clear her camp first and fight her at full health."] = "沿西侧向北骑行到玛伊娜的小营地。\n注意：玛伊娜是60级：先清理她的营地，满血再打她。",
 
-	-- Step 67: Twilight Keeper Havunth
+	-- Step 66: Twilight Keeper Havunth
 	-- {area:3425} Cenarion Hold
 	["Havunth's camp sits just west of {area:3425}.\nCareful: Havunth is level 60: clear his camp first and fight him at full health."] = "哈维斯的营地就在{area:3425}西边。\n注意：哈维斯是60级：先清理他的营地，满血再打他。",
 
-	-- Step 68: Hermit Ortell
+	-- Step 67: Hermit Ortell
 	["Ride back south-east to the hermit."] = "向东南骑回隐士处。",
 	["Hand him the ten texts you kept"] = "把你留下的十份文本交给他",
 
-	-- Step 69: Cenarion Hold
+	-- Step 68: Cenarion Hold
 	-- {npc:15190} Noggle Ficklespragg
 	["{npc:15190} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15190}站在他所在建筑的楼上：从室内上楼，箭头无法区分楼层。",
 
-	-- Step 70: Fly to Moonglade
+	-- Step 69: Fly to Moonglade
 	-- {area:493} Moonglade
-	["Fly to {area:493}"] = "",
+	["Fly to {area:493}"] = "飞往{area:493}",
 	-- {area:3425} Cenarion Hold · {area:493} Moonglade · {zone:1457} Darnassus
 	["Fly north from {area:3425} to {area:493}, then hop to {zone:1457} for your final deliveries to hit 60."] = "",
 
-	-- Step 71: Nighthaven
+	-- Step 70: Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
 	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
 
-	-- Step 72: Fly to Rut'theran Village
+	-- Step 71: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
-	-- was: ["Fly to {area:702}"] = "飞往{area:702}"
-	["Fly to {area:702}"] = "",
+	["Fly to {area:702}"] = "飞往{area:702}",
 
-	-- Step 73: Erelas Ambersky
+	-- Step 72: Erelas Ambersky
 	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
 	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
 
@@ -380,7 +364,7 @@ return {
 
 	-- Step 78: Mathrengyl Bearwalker
 	-- {npc:4217} Mathrengyl Bearwalker
-	["{npc:4217}, upstairs"] = "",
+	["{npc:4217}, upstairs"] = "{npc:4217}：在楼上",
 
 	-- Step 79: Level 60
 	["Level 60"] = "60级",

@@ -9164,11 +9164,11 @@ do
 				},
 				{
 					title = "Zul'Mamwe's Mystics and the Shadowmaw Panthers",
-					note = "Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and drop {quest:95384} for {npc:260873} in {area:35}. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed.",
+					note = "Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed.",
 					goals = {
 						{ t = "collect", quest = 205, title = "Troll Witchery", item = 2466, itemName = "Skullsplitter Fetish", count = 4, oi = 1, map = 1434, x = 45.5, y = 36.5, f = "e", spotsPacked = "45.5,36.5,,15,0;45.5,38,63.6,33,2,,40;44.88,34.24,42.2,15,1,,40;43.8,34.7,33.8,35,3,,40;47.2,39.2,59.8,51,6,,40;45.9,40.3,53.5,55,3,,40;47.2,33.3,51,36,3,,40;45.9,32,39.7,48,6,,40;42.2,35.7,29.6,41,6,,40;48.3,40.2,54.7,35,4,,40;45.1,42.1,52.8,54,6,,42;47.7,41.5,58.3,44,3,,40;43.6,37.2,39.2,39,3,1,40;43.8,39.7,61.3,27,5,1,40;48.7,37.5,52.9,15,1,1,40;43,33.1,36.5,36,2,1,40;46.8,30.4,36.9,28,2,1,40", note = "{item:2466}, from the Skullsplitter Mystics", from = "Skullsplitter Mystic", fromKind = "npc", fromAlso = "Skullsplitter Witch Doctor", fromId = 780, fromAlsoId = 670, fromNpcs = { { npc = 780, npcName = "Skullsplitter Mystic" }, { npc = 670, npcName = "Skullsplitter Witch Doctor" } } },
-						{ t = "collect", item = 213127, itemName = "Partial Mystical Notes", count = 1, map = 1434, x = 45.5, y = 36.5, f = "e", spotsPacked = "45.5,36.5,,15,0;45.5,38,63.6,40,2,1,40;44.6,34,42.2,40,2,1,40;43.7,37.5,41.2,40,2,1,40;43.6,35.5,36.9,42,3,1,40;47.2,39.2,59.8,51,6,1,40;45.9,40.3,53.5,55,3,1,40;43.8,39.7,61.3,40,5,1,40;47.2,33.3,51,40,3,1,40;45.9,32,39.7,48,6,1,40;48.7,37.5,52.9,40,1,1,40;42.2,35.7,29.6,41,6,1,40;43,33.1,36.5,40,2,1,40;48.3,40.2,54.7,40,4,1,40;47.7,41.5,58.3,44,3,1,40;46.8,30.4,36.9,40,2,1,40", note = "{quest:95384}, from the Skullsplitter Mystics", from = "Skullsplitter Mystic", fromKind = "npc", fromId = 780, fromNpcs = { { npc = 780, npcName = "Skullsplitter Mystic" } } },
-						{ t = "accept", quest = 95384, title = "Partial Mystical Notes", item = 213127, itemName = "Partial Mystical Notes", minLevel = 32, qlvl = 40 },
+						{ t = "collect", item = 213127, itemName = "Partial Mystical Notes", count = 1, map = 1434, x = 45.5, y = 36.5, f = "e", spotsPacked = "45.5,36.5,,15,0;45.5,38,63.6,40,2,1,40;44.6,34,42.2,40,2,1,40;43.7,37.5,41.2,40,2,1,40;43.6,35.5,36.9,42,3,1,40;47.2,39.2,59.8,51,6,1,40;45.9,40.3,53.5,55,3,1,40;43.8,39.7,61.3,40,5,1,40;47.2,33.3,51,40,3,1,40;45.9,32,39.7,48,6,1,40;48.7,37.5,52.9,40,1,1,40;42.2,35.7,29.6,41,6,1,40;43,33.1,36.5,40,2,1,40;48.3,40.2,54.7,40,4,1,40;47.7,41.5,58.3,44,3,1,40;46.8,30.4,36.9,40,2,1,40", optional = true, note = "{quest:95384}, optional drop from the Skullsplitter Mystics", from = "Skullsplitter Mystic", fromKind = "npc", fromId = 780, fromNpcs = { { npc = 780, npcName = "Skullsplitter Mystic" } } },
+						{ t = "accept", quest = 95384, title = "Partial Mystical Notes", item = 213127, itemName = "Partial Mystical Notes", minLevel = 32, qlvl = 40, optional = true },
 						{ t = "kill", quest = 192, title = "Panther Mastery", target = "Shadowmaw Panther", npc = 684, count = 10, oi = 1, map = 1434, x = 42.4, y = 32.5, f = "e", spotsPacked = "42.4,32.5,,15,0;41.3,35.6,18.5,43,2,,38;40.2,37.7,10.2,43,2,,38;38.5,37.4,32.9,71,5,,38;39.1,35.4,19.7,43,3,,38;38.5,33.5,17.4,60,4,,38;36.5,35.2,16.8,62,5,,38;35.8,37.2,5,57,5,,38;37.3,39.1,10.4,51,3,,38;39.7,40.5,13.1,54,5,,38;41.1,40.3,9.3,43,3,,38;41.9,38.4,15,43,3,,38;37.46,43.92,,15;40.3,31.7,16.5,43,1,1,38;45.9,26.6,17,63,5,1,38;47.2,28.2,31.5,61,5,1,38;39.5,42.2,13.8,43,2,1,38;47.7,22.5,36.5,80,6,1,38;39.4,44.9,10.1,43,2,1,38;49.6,24.1,33.2,60,7,1,38;37.3,45.3,-1.6,43,1,1,38;49,20.7,43.3,62,5,1,38;50.5,21.2,49.5,43,2,1,38", spread = true },
 					},
 				},
@@ -9385,7 +9385,6 @@ do
 						{ t = "turnin", quest = 209, title = "Skullsplitter Tusks", npc = 737, npcName = "Kebok", map = 1434, x = 26.96, y = 77.23, z = 26.4, note = "{npc:737}, upstairs" },
 						{ t = "turnin", quest = 600, title = "Venture Company Mining", npc = 2498, npcName = "Crank Fizzlebub", map = 1434, x = 27.05, y = 77.15, z = 15.2 },
 						{ t = "accept", quest = 2864, title = "Tran'rek", npc = 773, npcName = "Krazek", minLevel = 40, qlvl = 45, closedBy = { 2865 }, endNpcs = { 7876 }, xp = 390, preTitles = { [2865] = "Scarab Shells" }, map = 1434, x = 26.93, y = 77.2, z = 26.4, note = "{npc:773}: for {quest:2864} in {zone:1446}, keep it" },
-						{ t = "turnin", quest = 95384, title = "Partial Mystical Notes", npc = 260873, npcName = "Dudd Fizzlescroll", map = 1434, x = 28.28, y = 76.3, note = "{npc:260873}: {quest:95384}" },
 						{ t = "turnin", quest = 97048, title = "Returning to Port", npc = 218229, npcName = "Captain Aransas", map = 1434, x = 27.69, y = 76.66 },
 					},
 				},
@@ -9394,6 +9393,13 @@ do
 					when = { { k = "onquest", q = { 213 } }, { k = "complete", q = 213 } },
 					goals = {
 						{ t = "turnin", quest = 213, title = "Hostile Takeover", npc = 737, npcName = "Kebok", map = 1434, x = 26.96, y = 77.23, z = 26.4, note = "The crystals gathered at {area:37}" },
+					},
+				},
+				{
+					title = "{npc:260873}",
+					when = { { k = "onquest", q = { 95384 } } },
+					goals = {
+						{ t = "turnin", quest = 95384, title = "Partial Mystical Notes", npc = 260873, npcName = "Dudd Fizzlescroll", map = 1434, x = 28.28, y = 76.3, note = "{npc:260873}: {quest:95384}" },
 					},
 				},
 				{
@@ -9562,6 +9568,7 @@ do
 				},
 				{
 					title = "{area:42}",
+					note = "{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour).",
 					goals = {
 						{ t = "turnin", quest = 1477, title = "Vital Supplies", npc = 5464, npcName = "Watchmaster Sorigal", map = 1431, x = 75.76, y = 46.2, z = 27, spotsPacked = "75.8,46.2,27,15,2", note = "{npc:5464}, by the flight master" },
 						{ t = "accept", quest = 1395, title = "Supplies for Nethergarde", npc = 5464, npcName = "Watchmaster Sorigal", minLevel = 40, qlvl = 45, crumbs = { 1477 }, preTitles = { [1477] = "Vital Supplies" }, map = 1431, x = 75.62, y = 46.29, z = 27, spotsPacked = "75.8,46.2,27,15,2", note = "{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)" },
@@ -12201,20 +12208,21 @@ do
 				},
 				{
 					title = "{area:43}: kill these as you meet them",
-					note = "The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks also drop {quest:95385} for {npc:260873}. Half-Buried Bottles also wash up along this beach: loot them until you find a {item:4098} for {npc:2634} on {area:297} just off the coast.",
+					note = "The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional).",
 					goals = {
 						{ t = "collect", quest = 604, title = "The Bloodsail Buccaneers", item = 3920, itemName = "Bloodsail Charts", count = 1, oi = 2, map = 1434, x = 29.51, y = 80.81, z = 3.7, f = "e", spotsPacked = "26.96,82.5,2.4,0;27.11,82.77,4.3,0;27.7,83,0.6,0;29.51,80.81,3.7,0", from = "Bloodsail Charts", fromKind = "object", fromId = 2086 },
 						{ t = "collect", quest = 604, title = "The Bloodsail Buccaneers", item = 3921, itemName = "Bloodsail Orders", count = 1, oi = 3, map = 1434, x = 29.57, y = 80.94, z = 2.5, f = "e", spotsPacked = "26.91,82.51,2.2,0;27.21,82.68,4.2,0;27.67,83.09,0.2,0;29.57,80.94,2.5,0", from = "Bloodsail Orders", fromKind = "object", fromId = 2087 },
 						{ t = "kill", quest = 604, title = "The Bloodsail Buccaneers", target = "Bloodsail Swashbuckler", npc = 1563, count = 10, oi = 1, map = 1434, x = 30.96, y = 81.07, z = 0.7, f = "e", spotsPacked = "31.5,80.3,2.8,62,2,,43;33,77.3,4.9,62,1,,43;33.5,86.39,,24,,,43;29.46,87.22,,33;27.1,83.2,3.4,80,6,,43;23.79,53.88,7.4,70,3,,43", spread = true },
-						{ t = "collect", item = 217161, itemName = "Torn Mystical Scroll", count = 1, map = 1434, x = 26.8, y = 82.6, z = 1.3, f = "e", spotsPacked = "26.8,82.6,1.3,66,3;29.7,81.1,2.8,40,5,1;29.9,87.7,5.2,40,2,1;33.5,86.5,1.6,40,1,1;24.4,54.3,9.3,40,2,1;23.1,53.9,0.6,40,4,1;24.5,52.8,8.3,40,1,1", lvl = 43, note = "{quest:95385}, from the Bloodsail Warlocks", from = "Skullsplitter Mystic", fromKind = "npc", fromAlso = "Bloodsail Warlock", fromId = 780, fromAlsoId = 1564, fromNpcs = { { npc = 1564, npcName = "Bloodsail Warlock" } } },
-						{ t = "accept", quest = 95385, title = "Torn Mystical Scroll", item = 217161, itemName = "Torn Mystical Scroll", qlvl = 43 },
-						{ t = "collect", item = 4098, itemName = "Carefully Folded Note", map = 1434, x = 33.7, y = 75, z = 0.6, f = "e", spotsPacked = "32.79,78.7,0,0;33.12,77.88,1.6,0;33.72,75.01,0.6,0;33.76,77.68,-1,0;33.81,74.41,0.2,0;33.85,75.91,0.5,0;33.88,73.15,0.7,0;34.16,77.32,0.4,0;34.22,73.85,0.1,0;34.54,73,0.7,0;35.02,72.95,0.7,0;35.6,71.73,0.4,0;35.98,71.04,,0;36.11,80.47,0.8,0;36.2,70.61,-0.5,0;36.22,69.79,-0.1,0;36.56,77.09,-1.2,0;36.92,66.67,0.2,0;36.97,68.84,,0;37.04,67.74,-0.2,0;37.39,64.56,2.5,0;38.08,63.48,-1.2,0;38.28,62.93,-0.9,0;38.72,61.38,-0.1,0;38.83,60.38,0.3,0;39.46,59.95,0.4,0;39.73,77.42,1.2,0;39.88,59.61,-0.1,0;40.31,60.61,,0", note = "{item:4098}, from Half-Buried Bottles along the shore", from = "Half-Buried Bottle", fromKind = "object", fromId = 2560 },
-						{ t = "accept", quest = 594, title = "Message in a Bottle", item = 4098, itemName = "Carefully Folded Note", minLevel = 45, qlvl = 45 },
+						{ t = "collect", item = 217161, itemName = "Torn Mystical Scroll", count = 1, map = 1434, x = 26.8, y = 82.6, z = 1.3, f = "e", spotsPacked = "26.8,82.6,1.3,66,3;29.7,81.1,2.8,40,5,1;29.9,87.7,5.2,40,2,1;33.5,86.5,1.6,40,1,1;24.4,54.3,9.3,40,2,1;23.1,53.9,0.6,40,4,1;24.5,52.8,8.3,40,1,1", lvl = 43, optional = true, note = "{quest:95385}, optional drop from the Bloodsail Warlocks", from = "Skullsplitter Mystic", fromKind = "npc", fromAlso = "Bloodsail Warlock", fromId = 780, fromAlsoId = 1564, fromNpcs = { { npc = 1564, npcName = "Bloodsail Warlock" } } },
+						{ t = "accept", quest = 95385, title = "Torn Mystical Scroll", item = 217161, itemName = "Torn Mystical Scroll", qlvl = 43, optional = true },
+						{ t = "collect", item = 4098, itemName = "Carefully Folded Note", count = 1, map = 1434, x = 33.7, y = 75, z = 0.6, f = "e", spotsPacked = "32.79,78.7,0,0;33.12,77.88,1.6,0;33.72,75.01,0.6,0;33.76,77.68,-1,0;33.81,74.41,0.2,0;33.85,75.91,0.5,0;33.88,73.15,0.7,0;34.16,77.32,0.4,0;34.22,73.85,0.1,0;34.54,73,0.7,0;35.02,72.95,0.7,0;35.6,71.73,0.4,0;35.98,71.04,,0;36.11,80.47,0.8,0;36.2,70.61,-0.5,0;36.22,69.79,-0.1,0;36.56,77.09,-1.2,0;36.92,66.67,0.2,0;36.97,68.84,,0;37.04,67.74,-0.2,0;37.39,64.56,2.5,0;38.08,63.48,-1.2,0;38.28,62.93,-0.9,0;38.72,61.38,-0.1,0;38.83,60.38,0.3,0;39.46,59.95,0.4,0;39.73,77.42,1.2,0;39.88,59.61,-0.1,0;40.31,60.61,,0", optional = true, note = "{item:4098}, optional from Half-Buried Bottles along the shore", from = "Half-Buried Bottle", fromKind = "object", fromId = 2560 },
+						{ t = "accept", quest = 594, title = "Message in a Bottle", item = 4098, itemName = "Carefully Folded Note", minLevel = 45, qlvl = 45, optional = true },
 					},
 				},
 				{
 					title = "{npc:2634}",
 					note = "Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite).",
+					when = { { k = "onquest", q = { 594 } } },
 					goals = {
 						{ t = "turnin", quest = 594, title = "Message in a Bottle", npc = 2634, npcName = "Princess Poobah", map = 1434, x = 38.48, y = 80.64, z = 24.9 },
 					},
@@ -12224,18 +12232,24 @@ do
 					goals = {
 						{ t = "turnin", quest = 604, title = "The Bloodsail Buccaneers", npc = 2487, npcName = "Fleet Master Seahorn", map = 1434, x = 27.1, y = 76.89, z = 28.8, note = "{npc:2487}, top floor" },
 						{ t = "accept", quest = 608, title = "The Bloodsail Buccaneers", npc = 2487, npcName = "Fleet Master Seahorn", minLevel = 37, qlvl = 45, pre = { 604 }, preTitles = { [604] = "The Bloodsail Buccaneers" }, map = 1434, x = 27.1, y = 76.89, z = 28.8 },
+					},
+				},
+				{
+					title = "{npc:260873}",
+					when = { { k = "onquest", q = { 95385 } } },
+					goals = {
 						{ t = "turnin", quest = 95385, title = "Torn Mystical Scroll", npc = 260873, npcName = "Dudd Fizzlescroll", map = 1434, x = 28.28, y = 76.3, note = "{npc:260873}: {quest:95385}" },
 					},
 				},
 				{
 					title = "The Bloodsail captains",
-					note = "The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time, and pick up {quest:624} from the lower deck of one of the ships.",
+					note = "The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken).",
 					goals = {
 						{ t = "kill", quest = 608, title = "The Bloodsail Buccaneers", target = "Captain Stillwater", npc = 2550, count = 1, oi = 1, map = 1434, x = 32.9, y = 88.2, z = 7.5, f = "e" },
 						{ t = "kill", quest = 608, title = "The Bloodsail Buccaneers", target = "Captain Keelhaul", npc = 2548, count = 1, oi = 2, map = 1434, x = 29.3, y = 88.3, z = 8.1, f = "e" },
 						{ t = "kill", quest = 608, title = "The Bloodsail Buccaneers", target = "Fleet Master Firallon", npc = 2546, count = 1, oi = 3, map = 1434, x = 30.6, y = 90.6, z = 7.5, f = "e" },
-						{ t = "collect", item = 4056, itemName = "Cortello's Riddle", map = 1434, x = 29.2, y = 88.3, z = 8.2, f = "e", spotsPacked = "29.19,88.6,0.2,0;29.22,88.29,8.2,0;29.52,89.25,2.2,0;30.59,90.13,0.1,0;30.65,90.67,8.2,0;30.68,89.55,0.3,0;33.41,88.11,0.2,0;33.64,88.37,7.5,0", note = "{quest:624}, on a lower deck of one of the three ships", from = "Cortello's Riddle", fromKind = "object", fromId = 2554 },
-						{ t = "accept", quest = 624, title = "Cortello's Riddle", item = 4056, itemName = "Cortello's Riddle", minLevel = 35, qlvl = 43 },
+						{ t = "collect", item = 4056, itemName = "Cortello's Riddle", count = 1, map = 1434, x = 29.2, y = 88.3, z = 8.2, f = "e", spotsPacked = "29.19,88.6,0.2,0;29.22,88.29,8.2,0;29.52,89.25,2.2,0;30.59,90.13,0.1,0;30.65,90.67,8.2,0;30.68,89.55,0.3,0;33.41,88.11,0.2,0;33.64,88.37,7.5,0", optional = true, note = "{quest:624}, shared scroll on a lower deck of one of the three ships (optional)", from = "Cortello's Riddle", fromKind = "object", fromId = 2554 },
+						{ t = "accept", quest = 624, title = "Cortello's Riddle", item = 4056, itemName = "Cortello's Riddle", minLevel = 35, qlvl = 43, optional = true },
 					},
 				},
 				{
@@ -14333,9 +14347,9 @@ do
 			pitch = "{area:2255} first, then Un'Goro, then {zone:1448} and {zone:1452} again.",
 			author = "Polestar",
 			version = 1,
-			names = { ["area:1417"] = "Sunken Temple", ["area:1762"] = "Felpaw Village", ["area:1767"] = "Irontree Woods", ["area:1769"] = "Timbermaw Hold", ["area:1770"] = "Shadow Hold", ["area:1938"] = "Broken Pillar", ["area:1942"] = "The Marshlands", ["area:1943"] = "Ironstone Plateau", ["area:1998"] = "Talonbranch Glade", ["area:2245"] = "Mazthoril", ["area:2246"] = "Frostfire Hot Springs", ["area:2249"] = "Frostwhisper Gorge", ["area:2253"] = "Starfall Village", ["area:2255"] = "Everlook", ["area:2361"] = "Nighthaven", ["area:2479"] = "Emerald Sanctuary", ["area:2480"] = "Jadefire Glen", ["area:2481"] = "Ruins of Constellas", ["area:392"] = "Ratchet", ["area:415"] = "Astranaar", ["area:493"] = "Moonglade", ["area:537"] = "Fire Plume Ridge", ["area:538"] = "Lakkari Tar Pits", ["area:540"] = "Slithering Scar", ["area:541"] = "Marshal's Refuge", ["area:543"] = "Golakka Hot Springs", ["area:976"] = "Gadgetzan", ["item:10561"] = "Mithril Casing", ["item:11018"] = "Un'Goro Soil", ["item:11112"] = "Research Equipment", ["item:11113"] = "Crate of Foodstuffs", ["item:11114"] = "Dinosaur Bone", ["item:11172"] = "Silvery Claws", ["item:11173"] = "Irontree Heart", ["item:11243"] = "Videre Elixir", ["item:11478"] = "Un'Goro Gorilla Pelt", ["item:11479"] = "Un'Goro Stomper Pelt", ["item:11480"] = "Un'Goro Thunderer Pelt", ["item:11515"] = "Corrupted Soul Shard", ["item:11804"] = "Spraggle's Canteen", ["item:12366"] = "Thick Yeti Fur", ["item:12383"] = "Moontouched Feather", ["item:12444"] = "Uncracked Chillwind Horn", ["item:12472"] = "Krakle's Thermometer", ["item:12771"] = "Empty Firewater Flask", ["item:13140"] = "Blood Red Key", ["item:280417"] = "Damaged Blue Crystal", ["npc:10041"] = "Gorishi Hive Queen", ["npc:10301"] = "Jaron Stoneshaper", ["npc:10302"] = "Krakle", ["npc:10304"] = "Aurora Skycaller", ["npc:10305"] = "Umi Rumplesnicker", ["npc:10431"] = "Gregor Greystone", ["npc:10648"] = "Xavaric", ["npc:10897"] = "Sindrayl", ["npc:10924"] = "Ivy Leafrunner", ["npc:11016"] = "Captured Arko'narin", ["npc:11018"] = "Arko'narin", ["npc:11079"] = "Wynd Nightchaser", ["npc:11556"] = "Salfa", ["npc:11557"] = "Meilosh", ["npc:11558"] = "Kernda", ["npc:11754"] = "Meggi Peppinrocker", ["npc:11755"] = "Harlo Wigglesworth", ["npc:15395"] = "Nafien", ["npc:235912"] = "Ancient Irontree Walker", ["npc:5594"] = "Alchemist Pestlezugg", ["npc:5901"] = "Islen Waterseer", ["npc:6514"] = "Un'Goro Gorilla", ["npc:6517"] = "Tar Beast", ["npc:6519"] = "Tar Lord", ["npc:6552"] = "Gorishi Worker", ["npc:6584"] = "King Mosh", ["npc:7139"] = "Irontree Stomper", ["npc:7447"] = "Fledgling Chillwind", ["npc:7448"] = "Chillwind Chimaera", ["npc:7450"] = "Ragged Owlbeast", ["npc:7457"] = "Rogue Ice Thistle", ["npc:7458"] = "Ice Thistle Yeti", ["npc:7771"] = "Marvon Rivetseeker", ["npc:7876"] = "Tran'rek", ["npc:8496"] = "Liv Rizzlefix", ["npc:8737"] = "Linken", ["npc:8956"] = "Angerclaw Bear", ["npc:9116"] = "Eridan Bluewind", ["npc:9117"] = "J.D. Collie", ["npc:9166"] = "Pterrordax", ["npc:9298"] = "Donova Snowden", ["npc:9299"] = "Gaeriyan", ["npc:9454"] = "Xavathras", ["npc:9517"] = "Shadow Lord Fel'dan", ["npc:9518"] = "Rakaiah", ["npc:9528"] = "Arathandris Silversky", ["npc:9618"] = "Karna Remtravel", ["npc:9619"] = "Torwa Pathfinder", ["npc:9622"] = "U'cha", ["npc:9623"] = "A-Me 01", ["npc:9997"] = "Spraggle Frock", ["npc:9999"] = "Ringo", ["object:176091"] = "Deadwood Cauldron", ["object:176158"] = "Brazier of Pain", ["object:176159"] = "Brazier of Malice", ["object:176160"] = "Brazier of Suffering", ["object:176161"] = "Brazier of Hatred", ["quest:3444"] = "The Stone Circle", ["quest:3764"] = "Un'Goro Soil", ["quest:4005"] = "Aquementas", ["quest:4084"] = "Silver Heart", ["quest:4243"] = "Chasing A-Me 01", ["quest:4291"] = "The Scent of Lar'korwi", ["quest:4292"] = "The Bait for Lar'korwi", ["quest:4301"] = "The Mighty U'cha", ["quest:4842"] = "Strange Sources", ["quest:4906"] = "Further Corruption", ["quest:5082"] = "Threat of the Winterfall", ["quest:5085"] = "Mystery Goo", ["quest:5204"] = "Retribution of the Light", ["quest:5242"] = "A Final Blow", ["quest:5244"] = "The Ruins of Kel'Theril", ["quest:5250"] = "Starfall", ["quest:6031"] = "Runecloth", ["quest:8464"] = "Winterfall Activity", ["quest:8470"] = "Deadwood Ritual Totem", ["quest:8471"] = "Winterfall Ritual Totem", ["quest:87494"] = "Microcrystal Contamination", ["quest:977"] = "Are We There, Yeti?", ["skill:202"] = "Engineering", ["zone:1413"] = "The Barrens", ["zone:1423"] = "Eastern Plaguelands", ["zone:1446"] = "Tanaris", ["zone:1448"] = "Felwood", ["zone:1449"] = "Un'Goro Crater", ["zone:1451"] = "Silithus", ["zone:1452"] = "Winterspring", ["zone:1457"] = "Darnassus" },
+			names = { ["area:1219"] = "Legashi Encampment", ["area:1225"] = "Ursolan", ["area:1417"] = "Sunken Temple", ["area:16234"] = "Legashi Stronghold", ["area:1762"] = "Felpaw Village", ["area:1767"] = "Irontree Woods", ["area:1769"] = "Timbermaw Hold", ["area:1770"] = "Shadow Hold", ["area:1938"] = "Broken Pillar", ["area:1942"] = "The Marshlands", ["area:1943"] = "Ironstone Plateau", ["area:1998"] = "Talonbranch Glade", ["area:2245"] = "Mazthoril", ["area:2246"] = "Frostfire Hot Springs", ["area:2249"] = "Frostwhisper Gorge", ["area:2253"] = "Starfall Village", ["area:2255"] = "Everlook", ["area:2361"] = "Nighthaven", ["area:2479"] = "Emerald Sanctuary", ["area:2480"] = "Jadefire Glen", ["area:2481"] = "Ruins of Constellas", ["area:3137"] = "Talrendis Point", ["area:392"] = "Ratchet", ["area:493"] = "Moonglade", ["area:537"] = "Fire Plume Ridge", ["area:538"] = "Lakkari Tar Pits", ["area:540"] = "Slithering Scar", ["area:541"] = "Marshal's Refuge", ["area:543"] = "Golakka Hot Springs", ["area:976"] = "Gadgetzan", ["item:10561"] = "Mithril Casing", ["item:11018"] = "Un'Goro Soil", ["item:11112"] = "Research Equipment", ["item:11113"] = "Crate of Foodstuffs", ["item:11114"] = "Dinosaur Bone", ["item:11172"] = "Silvery Claws", ["item:11173"] = "Irontree Heart", ["item:11243"] = "Videre Elixir", ["item:11478"] = "Un'Goro Gorilla Pelt", ["item:11479"] = "Un'Goro Stomper Pelt", ["item:11480"] = "Un'Goro Thunderer Pelt", ["item:11515"] = "Corrupted Soul Shard", ["item:11804"] = "Spraggle's Canteen", ["item:12366"] = "Thick Yeti Fur", ["item:12383"] = "Moontouched Feather", ["item:12444"] = "Uncracked Chillwind Horn", ["item:12472"] = "Krakle's Thermometer", ["item:12771"] = "Empty Firewater Flask", ["item:13140"] = "Blood Red Key", ["item:235470"] = "Satyrweed", ["item:235471"] = "Fel Mote", ["item:280417"] = "Damaged Blue Crystal", ["npc:10041"] = "Gorishi Hive Queen", ["npc:10301"] = "Jaron Stoneshaper", ["npc:10302"] = "Krakle", ["npc:10304"] = "Aurora Skycaller", ["npc:10305"] = "Umi Rumplesnicker", ["npc:10431"] = "Gregor Greystone", ["npc:10648"] = "Xavaric", ["npc:10897"] = "Sindrayl", ["npc:10924"] = "Ivy Leafrunner", ["npc:11016"] = "Captured Arko'narin", ["npc:11018"] = "Arko'narin", ["npc:11079"] = "Wynd Nightchaser", ["npc:11556"] = "Salfa", ["npc:11557"] = "Meilosh", ["npc:11558"] = "Kernda", ["npc:11754"] = "Meggi Peppinrocker", ["npc:11755"] = "Harlo Wigglesworth", ["npc:15395"] = "Nafien", ["npc:235892"] = "Prince Halanox", ["npc:235903"] = "Ekkal", ["npc:235906"] = "Elder Bramblesnap", ["npc:235909"] = "Furze", ["npc:235912"] = "Ancient Irontree Walker", ["npc:236573"] = "Gatekeeper Rageroar", ["npc:236770"] = "Korsa", ["npc:250023"] = "Blackmaw Thrall", ["npc:5594"] = "Alchemist Pestlezugg", ["npc:5901"] = "Islen Waterseer", ["npc:6514"] = "Un'Goro Gorilla", ["npc:6517"] = "Tar Beast", ["npc:6519"] = "Tar Lord", ["npc:6552"] = "Gorishi Worker", ["npc:6584"] = "King Mosh", ["npc:7139"] = "Irontree Stomper", ["npc:7447"] = "Fledgling Chillwind", ["npc:7448"] = "Chillwind Chimaera", ["npc:7450"] = "Ragged Owlbeast", ["npc:7457"] = "Rogue Ice Thistle", ["npc:7458"] = "Ice Thistle Yeti", ["npc:7771"] = "Marvon Rivetseeker", ["npc:7876"] = "Tran'rek", ["npc:8496"] = "Liv Rizzlefix", ["npc:8737"] = "Linken", ["npc:8956"] = "Angerclaw Bear", ["npc:9116"] = "Eridan Bluewind", ["npc:9117"] = "J.D. Collie", ["npc:9166"] = "Pterrordax", ["npc:9298"] = "Donova Snowden", ["npc:9299"] = "Gaeriyan", ["npc:9454"] = "Xavathras", ["npc:9465"] = "Golhine the Hooded", ["npc:9517"] = "Shadow Lord Fel'dan", ["npc:9518"] = "Rakaiah", ["npc:9528"] = "Arathandris Silversky", ["npc:9618"] = "Karna Remtravel", ["npc:9619"] = "Torwa Pathfinder", ["npc:9622"] = "U'cha", ["npc:9623"] = "A-Me 01", ["npc:9997"] = "Spraggle Frock", ["npc:9999"] = "Ringo", ["object:176091"] = "Deadwood Cauldron", ["object:176158"] = "Brazier of Pain", ["object:176159"] = "Brazier of Malice", ["object:176160"] = "Brazier of Suffering", ["object:176161"] = "Brazier of Hatred", ["object:506307"] = "Legashi Cauldron", ["object:661778"] = "Statue of Malorne", ["quest:3444"] = "The Stone Circle", ["quest:3764"] = "Un'Goro Soil", ["quest:4005"] = "Aquementas", ["quest:4084"] = "Silver Heart", ["quest:4243"] = "Chasing A-Me 01", ["quest:4291"] = "The Scent of Lar'korwi", ["quest:4292"] = "The Bait for Lar'korwi", ["quest:4301"] = "The Mighty U'cha", ["quest:4842"] = "Strange Sources", ["quest:4906"] = "Further Corruption", ["quest:5082"] = "Threat of the Winterfall", ["quest:5085"] = "Mystery Goo", ["quest:5204"] = "Retribution of the Light", ["quest:5242"] = "A Final Blow", ["quest:5244"] = "The Ruins of Kel'Theril", ["quest:5250"] = "Starfall", ["quest:6031"] = "Runecloth", ["quest:8464"] = "Winterfall Activity", ["quest:8470"] = "Deadwood Ritual Totem", ["quest:8471"] = "Winterfall Ritual Totem", ["quest:86611"] = "Stag Lord's Bauble", ["quest:86752"] = "Report to Rageroar", ["quest:86777"] = "Master Feardred", ["quest:86792"] = "Thinning Their Forces", ["quest:86799"] = "Encroaching Corruption", ["quest:86812"] = "Transmuted Tincture", ["quest:86813"] = "Potential Panacea", ["quest:86927"] = "Running Firewater", ["quest:87494"] = "Microcrystal Contamination", ["quest:977"] = "Are We There, Yeti?", ["skill:202"] = "Engineering", ["zone:1413"] = "The Barrens", ["zone:1423"] = "Eastern Plaguelands", ["zone:1440"] = "Ashenvale", ["zone:1446"] = "Tanaris", ["zone:1447"] = "Azshara", ["zone:1448"] = "Felwood", ["zone:1449"] = "Un'Goro Crater", ["zone:1451"] = "Silithus", ["zone:1452"] = "Winterspring", ["zone:1457"] = "Darnassus" },
 			written = { ["From Theramore, ride west into the {zone:1413} and north up the coast to {area:392}."] = "From Theramore, ride west into the Barrens and north up the coast to Ratchet.", ["Moontouched Feathers lie on the ground all along the road west to {npc:9298}, where the Ragged Owlbeasts (53) roam: pick them up as you ride. Leave the Rogue Ice Thistles and Fledgling Chillwinds for the return pass at 54+."] = "Moontouched Feathers lie on the ground all along the road west to Donova, where the Ragged Owlbeasts (53) roam: pick them up as you ride. Leave the Rogue Ice Thistles and Fledgling Chillwinds for the return pass at 54+.", ["Ride back north up the valley and west along the road to the Winterfall camp beside {npc:9298}. Any furbolg here can drop an {item:12771} (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty), which {npc:11558} takes inside {area:1769} if you are Neutral with the Timbermaw.\nCareful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time."] = "Ride back north up the valley and west along the road to the Winterfall camp beside Donova. Any furbolg here can drop an Empty Firewater Flask (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty), which Kernda takes inside Timbermaw Hold if you are Neutral with the Timbermaw.\nCareful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time.", ["Ride back north-west to {area:2253} on its hill: {npc:11079} and {npc:10301} stand together."] = "Ride back north-west to Starfall Village on its hill: Wynd and Jaron stand together.", ["Ride on to {npc:9298}'s camp beside the hot springs: hand in {npc:10302}'s note and take {quest:4842} (worked at 58+ on the {zone:1451} guide), then ride east along the road for {area:2255} and {quest:5250} before clearing the Winterfall camp at 54+."] = "Ride on to Donova's camp beside the hot springs: hand in Krakle's note and take Strange Sources (worked at 58+ on the Silithus guide), then ride east along the road for Everlook and Starfall before clearing the Winterfall camp at 54+.", ["Ride south-east down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "Ride south-east down the valley to Jaron's damaged crate in the snow at Mazthoril, with his wrecked wagon just east of it.", ["Step into {area:1769}'s tunnel to the Deadwood cauldron at the top of {area:1762}, just west of the cave mouth, then take the {area:493} branch straight down to {area:493} ({npc:9298} takes {quest:5085} on the {zone:1451} guide's return through {zone:1452})."] = "Step into Timbermaw Hold's tunnel to the Deadwood cauldron at the top of Felpaw Village, just west of the cave mouth, then take the Moonglade branch straight down to Moonglade (Donova takes Mystery Goo on the Silithus guide's return through Winterspring).", ["The flight lands in {area:2255}: {npc:11754} and Umi stand around the town before you ride west."] = "The flight lands in Everlook: Meggi and Umi stand around the town before you ride west.", ["The {item:280417} is a short ride west of {npc:9619}'s camp."] = "The Damaged Blue Crystal is a short ride west of Torwa's camp.", ["Through {area:1769}'s tunnel, just north of {npc:9298}, to {zone:1448} and south to {area:1998}."] = "Through Timbermaw Hold's tunnel, just north of Donova, to Felwood and south to Talonbranch Glade.", ["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell. Keep six Corrupted Soul Shards for {npc:9528} by the Sanctuary."] = "Shadow Hold is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the Blood Red Key about once in thirty kills, and it opens Arko'narin's cell. Keep six Corrupted Soul Shards for Arathandris by the Sanctuary.", ["{item:11515}, from the same cultists for {npc:9528}"] = "Corrupted Soul Shard, from the same cultists for Arathandris", ["{npc:10301}'s camp"] = "Jaron's camp", ["{npc:11754}, for {npc:9298}: walks around {area:2255}, look inside the circle on the map"] = "Meggi Peppinrocker, for Donova: walks around Everlook, look inside the circle on the map", ["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "Marvon's next task, Into the Depths, is inside the Sunken Temple: skip it.", ["{npc:9166} circle the slopes east of the refuge: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "Pterrordax circle the slopes east of the refuge: they count for Spraggle.\nCareful: King Mosh (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away.", ["{npc:9298} camps beside the hot springs at the western end of the road."] = "Donova camps beside the hot springs at the western end of the road.", ["{npc:9528} is in the ruins just down the road from the Sanctuary: he takes the six Corrupted Soul Shards from {area:1770} on the spot."] = "Arathandris is in the ruins just down the road from the Sanctuary: he takes the six Corrupted Soul Shards from Shadow Hold on the spot.", ["{npc:9619} camps at the foot of the ramp into the crater. Hold {quest:4292} (level 56) for the {zone:1451} guide's Un'Goro stop at 58+."] = "Torwa camps at the foot of the ramp into the crater. Hold The Bait for Lar'korwi (level 56) for the Silithus guide's Un'Goro stop at 58+.", ["{quest:5085}: handed to {npc:9298} on 06-silithus at 58+: keep it"] = "Mystery Goo: handed to Donova on 06-silithus at 58+: keep it" },
-			fresh = { from = "forever/alliance/50-60/02-felwood", share = 41, xp = 224625, needs = { 3909, 4284, 5158, 8461, 4493, 87494, 4421, 4809 } },
+			fresh = { from = "forever/alliance/50-60/02-felwood", share = 35, xp = 266000, needs = { 3909, 4284, 5158, 8461, 4493, 87494, 4421, 4809 } },
 			steps = {
 				{
 					title = "Fly to {area:2255}",
@@ -14803,16 +14817,90 @@ do
 					},
 				},
 				{
-					title = "Fly to {area:415}",
+					title = "Fly to {area:3137}",
+					note = "Fly north to {area:3137} in {zone:1447} (on the same flight line to {zone:1448}) to clear northern {zone:1447}'s level 53-54 {area:1225} and Legashi quests at level before riding west into {zone:1448}.",
 					via = true,
 					goals = {
 						{ t = "goto", text = "{area:392} flight master", map = 1413, x = 63.1, y = 37.1, f = "e" },
-						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+						{ t = "fly", location = "Talrendis Point", node = 64, area = 3137 },
+					},
+				},
+				{
+					title = "{npc:235903}: {quest:86752}",
+					note = "Ride north-east up the road from {area:3137}: stop by {npc:235903} to pick up {quest:86752}.",
+					when = { { k = "turnedin", q = 86746 } },
+					goals = {
+						{ t = "accept", quest = 86752, title = "Report to Rageroar", npc = 235903, npcName = "Ekkal", minLevel = 47, qlvl = 53, map = 1447, x = 41.9, y = 38.87, z = 116.9 },
+					},
+				},
+				{
+					title = "{area:1225}",
+					note = "Ride north-east up the road to the furbolg camp at {area:1225}: take {quest:86799} from {npc:235909} and speak with {npc:235906} just north-west of him.",
+					goals = {
+						{ t = "accept", quest = 86799, title = "Encroaching Corruption", npc = 235909, npcName = "Furze", minLevel = 47, qlvl = 53, map = 1447, x = 45.29, y = 22.34, f = "e" },
+						{ t = "turnin", quest = 86799, title = "Encroaching Corruption", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
+						{ t = "accept", quest = 86804, title = "An Unlikely Source", npc = 235906, npcName = "Elder Bramblesnap", qlvl = 53, pre = { 86799 }, preTitles = { [86799] = "Encroaching Corruption" }, map = 1447, x = 41.67, y = 19.54, f = "e", note = "{npc:235906}: {object:506307} to the east" },
+					},
+				},
+				{
+					title = "{npc:236573}",
+					when = { { k = "onquest", q = { 86752 } } },
+					goals = {
+						{ t = "turnin", quest = 86752, title = "Report to Rageroar", npc = 236573, npcName = "Gatekeeper Rageroar", map = 1447, x = 42.28, y = 20.13, f = "e", note = "{npc:236573}, beside {npc:235906}" },
+						{ t = "accept", quest = 86791, title = "Missing Blackmaw Scouts", npc = 236573, npcName = "Gatekeeper Rageroar", minLevel = 47, qlvl = 53, pre = { 86752 }, preTitles = { [86752] = "Report to Rageroar" }, map = 1447, x = 42.28, y = 20.13, f = "e", note = "{npc:236573}: {npc:236770} at {area:16234}" },
+					},
+				},
+				{
+					title = "{area:1219}",
+					note = "Ride east to the {object:506307} in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five {item:235470} and a {item:235471} right around the camp.\nCareful: {npc:250023} (55-57, elite) patrols the western edge of the camp: steer around him while gathering {item:235470}.",
+					when = { { k = "onquest", q = { 86804 } } },
+					goals = {
+						{ t = "turnin", quest = 86804, title = "An Unlikely Source", object = 506307, objName = "Legashi Cauldron", map = 1447, x = 57.7, y = 21.02, f = "e" },
+						{ t = "accept", quest = 86925, title = "Toil and Trouble", object = 506307, objName = "Legashi Cauldron", minLevel = 47, qlvl = 53, pre = { 86804 }, preTitles = { [86804] = "An Unlikely Source" }, map = 1447, x = 57.7, y = 21.02, f = "e" },
+						{ t = "collect", quest = 86925, title = "Toil and Trouble", item = 235645, itemName = "Legashi Firewater Recipe", count = 1, oi = 1, map = 1447, x = 60.05, y = 24.34, z = 118.8, f = "e", spotsPacked = "61,24.5,128.6,49,10,,53;62.8,23.8,113,63,4;65,23,,58,9;65,20.3,,51,20;63.7,17.8,,59,19;61.8,17.2,,75,16;66.5,14.1,95.2,54,17;67.2,18,109.8,58,31;69.2,17.7,121.1,80,14;69.2,14.6,,40,3;67,24,,56,11;51.5,18.4,112.1,83,9,,53;62.1,26.2,137.7,50,5,1,53;62.3,19.7,,58,15,1;66.3,22.2,,40,11,1;65.3,18.2,105.1,56,18,1;64.2,15.6,,48,10,1;66.7,19.9,121,44,19,1;65.9,16,97.3,52,28,1;52,20.6,116.9,40,2,1,53;67.8,15.7,95.6,49,21,1", spread = true, lvl = 54, fromNpcs = { { npc = 6200, npcName = "Legashi Satyr" }, { npc = 6201, npcName = "Legashi Rogue" }, { npc = 6202, npcName = "Legashi Hellcaller" }, { npc = 236867, npcName = "Legashi Soulstealer" }, { npc = 236874, npcName = "Legashi Hellraiser" }, { npc = 236876, npcName = "Legashi Blackguard" } }, fromNpcsAt = "1,2,3,5,4,6;1,2,3,5,4,6;4,5,6,1,2,3;4,5,6,1,2,3;4,5,6,1,2,3;5,4,6,1,2,3;4,5,6,2,1,3;4,5,6,3,2,1;4,6,5,3,1,2;5,4,6,1,2,3;5,4,6,1,2,3;2,3,1;1,2,3,5,4,6;4,5,6,1,2,3;4,5,6,1,2,3;5,4,6,1,2,3;4,5,6,1,2,3;6,5,4,1,2,3;5,6,4,1,2,3;2,3,1;4,5,6,3,1,2" },
+						{ t = "turnin", quest = 86925, title = "Toil and Trouble", object = 506307, objName = "Legashi Cauldron", map = 1447, x = 57.7, y = 21.02, f = "e" },
+						{ t = "accept", quest = 86926, title = "Felfire Burn, Cauldron Bubble", object = 506307, objName = "Legashi Cauldron", minLevel = 47, qlvl = 53, pre = { 86925 }, preTitles = { [86925] = "Toil and Trouble" }, map = 1447, x = 57.7, y = 21.02, f = "e" },
+						{ t = "collect", quest = 86926, title = "Felfire Burn, Cauldron Bubble", item = 235470, itemName = "Satyrweed", count = 5, oi = 1, map = 1447, x = 57.94, y = 22.11, f = "e", spotsPacked = "56.07,21.13,,0;56.21,20.12,,0;56.6,21.9,,0;56.72,20.74,,0;56.9,19.69,,0;57.94,22.11,,0;58.16,22.81,,0;58.38,23.8,,0;58.78,21.98,,0;58.86,23.26,,0;58.88,20.35,,0;59.02,21.11,,0;59.02,24.27,,0;59.61,22.8,,0;59.8,24.39,,0;59.85,21.93,,0;60.42,21.44,,0;60.52,22.42,,0;60.85,24.87,,0;60.88,23.85,,0;61.31,25.68,,0;61.52,24.46,,0;61.64,22.51,,0;61.88,27.04,,0;62.28,23.58,,0;63.02,23.77,,0", from = "Satyrweed Bramble", fromKind = "object", fromId = 507746 },
+						{ t = "collect", quest = 86926, title = "Felfire Burn, Cauldron Bubble", item = 235471, itemName = "Fel Mote", count = 1, oi = 2, map = 1447, x = 61.45, y = 25.1, f = "e", from = "Fel Mote", fromKind = "object", fromId = 507731 },
+						{ t = "turnin", quest = 86926, title = "Felfire Burn, Cauldron Bubble", object = 506307, objName = "Legashi Cauldron", map = 1447, x = 57.7, y = 21.02, f = "e" },
+						{ t = "accept", quest = 86927, title = "Running Firewater", object = 506307, objName = "Legashi Cauldron", minLevel = 47, qlvl = 53, pre = { 86926 }, preTitles = { [86926] = "Felfire Burn, Cauldron Bubble" }, map = 1447, x = 57.7, y = 21.02, f = "e", note = "{quest:86927}: back to {npc:235906} at {area:1225}" },
+					},
+				},
+				{
+					title = "{npc:236770}: {area:16234}",
+					note = "Step east to {npc:236770} outside {area:16234} for {quest:86777} (53) and {quest:86792} (53-54).\nCareful: {npc:235892} (55, elite) stands deep inside the stronghold: pull the Hellraisers, Soulstealers and Blackguards at the outer edge away from him.",
+					when = { { k = "onquest", q = { 86791 } } },
+					goals = {
+						{ t = "turnin", quest = 86791, title = "Missing Blackmaw Scouts", npc = 236770, npcName = "Korsa", map = 1447, x = 63.01, y = 21.43, f = "e" },
+						{ t = "accept", quest = 86777, title = "Master Feardred", npc = 236770, npcName = "Korsa", minLevel = 47, qlvl = 53, map = 1447, x = 63.01, y = 21.43, f = "e", note = "{npc:236770}: {quest:86777}" },
+						{ t = "accept", quest = 86792, title = "Thinning Their Forces", npc = 236770, npcName = "Korsa", minLevel = 47, qlvl = 54, map = 1447, x = 63.01, y = 21.43, f = "e", note = "{npc:236770}: {quest:86792}" },
+						{ t = "collect", quest = 86777, title = "Master Feardred", item = 235334, itemName = "Feardred's Amulet", count = 1, oi = 1, map = 1447, x = 61.42, y = 22.83, f = "e", spotsPacked = "61.3,23.7,,39,5;61.3,25.4,,39,5;62.6,25.5,,30,4", lvl = 53, from = "Master Feardred", fromKind = "npc", fromId = 236496, fromNpcs = { { npc = 236496, npcName = "Master Feardred" } } },
+						{ t = "kill", quest = 86792, title = "Thinning Their Forces", target = "Legashi Hellraiser", npc = 236874, count = 6, oi = 1, map = 1447, x = 61.52, y = 20.25, f = "e", spotsPacked = "62.6,19.6,,60,7;61.7,18.4,,50,6;61.6,16.5,,35,4;64.4,20.2,,35,3;63.9,17.2,,66,12;64.7,23.1,,45,5;65.7,19.9,,50,9,1;66,16.4,,58,11,1;66.6,22.4,,59,8,1;67.3,18.6,,57,10,1;66.8,24.4,,31,4,1;66.7,14.5,,46,8,1;68.4,15.3,,60,7,1;69.1,18,,40,4,1", lvl = 54 },
+						{ t = "kill", quest = 86792, title = "Thinning Their Forces", target = "Legashi Soulstealer", npc = 236867, count = 4, oi = 2, map = 1447, x = 62.43, y = 20.73, f = "e", spotsPacked = "62.1,19.3,,67,10;64.8,19.9,,60,9;61.9,16.4,,55,5;64.2,17.1,,61,12;65.3,23,,64,7;66.4,20.3,,40,6;66.4,17.7,,44,8,1;67,23.5,,57,7,1;65.5,14.7,,51,5,1;67.8,18.4,,31,4,1;66.7,14.3,,56,6,1;67.9,15.8,,46,8,1;69,18,,27,3,1;69.6,15.7,,45,3,1", lvl = 54 },
+						{ t = "kill", quest = 86792, title = "Thinning Their Forces", target = "Legashi Blackguard", npc = 236876, count = 2, oi = 3, map = 1447, x = 64.14, y = 20.91, f = "e", spotsPacked = "65.4,20.2,,69,9;63.8,17.6,,59,7;66.8,20,,39,6;66.5,17.6,,64,9;65.9,15,,75,10;68.5,18.2,,34,5;67.6,15.5,,47,7,1;70.4,16.3,,15,1,1", lvl = 54 },
+						{ t = "turnin", quest = 86777, title = "Master Feardred", npc = 236770, npcName = "Korsa", map = 1447, x = 63.01, y = 21.43, f = "e" },
+						{ t = "turnin", quest = 86792, title = "Thinning Their Forces", npc = 236770, npcName = "Korsa", map = 1447, x = 63.01, y = 21.43, f = "e" },
+					},
+				},
+				{
+					title = "{npc:235906}: Tincture and Panacea",
+					note = "Ride west back to {npc:235906} at {area:1225}: test his tincture on three weakened beasts right beside camp, then deliver the panacea to {npc:235909}.",
+					when = { { k = "onquest", q = { 86927 } } },
+					goals = {
+						{ t = "turnin", quest = 86927, title = "Running Firewater", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
+						{ t = "accept", quest = 86812, title = "Transmuted Tincture", npc = 235906, npcName = "Elder Bramblesnap", minLevel = 47, qlvl = 53, pre = { 86927 }, preTitles = { [86927] = "Running Firewater" }, map = 1447, x = 41.67, y = 19.54, f = "e", note = "{quest:86812}" },
+						{ t = "use", quest = 86812, title = "Transmuted Tincture", item = 235509, itemName = "Satyrweed Tincture", oi = 1, map = 1447, x = 46.3, y = 18.9, f = "e" },
+						{ t = "complete", quest = 86812, title = "Transmuted Tincture", map = 1447, x = 46.3, y = 18.9, f = "e", objs = { { text = "Satyrweed Tincture tested", count = 3 } }, startItem = 235509, startItemName = "Satyrweed Tincture" },
+						{ t = "turnin", quest = 86812, title = "Transmuted Tincture", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
+						{ t = "accept", quest = 86813, title = "Potential Panacea", npc = 235906, npcName = "Elder Bramblesnap", minLevel = 47, qlvl = 53, pre = { 86812 }, preTitles = { [86812] = "Transmuted Tincture" }, map = 1447, x = 41.67, y = 19.54, f = "e", note = "{quest:86813}" },
+						{ t = "use", quest = 86813, title = "Potential Panacea", item = 235510, itemName = "Bramblesnap's Panacea", oi = 1, map = 1447, x = 45.3, y = 22.3, f = "e" },
+						{ t = "complete", quest = 86813, title = "Potential Panacea", map = 1447, x = 45.3, y = 22.3, f = "e", objs = { { text = "Panacea administered", count = 1 } }, startItem = 235510, startItemName = "Bramblesnap's Panacea" },
+						{ t = "turnin", quest = 86813, title = "Potential Panacea", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
 					},
 				},
 				{
 					title = "{zone:1448}",
-					note = "Ride north out of {area:415} into {zone:1448} to the {area:2479}, the druids' camp by the road.",
+					note = "Ride south-west out of {zone:1447} into {zone:1440} and north along the road into {zone:1448} to the {area:2479}, the druids' camp by the road.",
 					via = true,
 					goals = {
 						{ t = "goto", text = "The {area:2479}", map = 1448, x = 51.2, y = 82.1, z = 251.2, f = "e" },
@@ -14867,11 +14955,26 @@ do
 					},
 				},
 				{
+					title = "{object:661778}",
+					note = "On the ride north-east from {area:1770} toward {area:1767}, click the {object:661778} for {quest:86611}.",
+					goals = {
+						{ t = "accept", quest = 86611, title = "Stag Lord's Bauble", object = 661778, objName = "Statue of Malorne", minLevel = 48, qlvl = 55, map = 1448, x = 41.92, y = 47.16, note = "{object:661778}: for {npc:9465} at {area:1998}" },
+					},
+				},
+				{
 					title = "{area:1767}: {quest:4084}",
 					note = "Ride north-east to the northern edge of {area:1767} for an {item:11173} from the Irontree Stompers (52-53), staying north of the Ancient Irontree Walkers (59, elite), and take {item:11172} from the Angerclaw bears along the road back south.",
 					goals = {
 						{ t = "collect", quest = 4084, title = "Silver Heart", item = 11173, itemName = "Irontree Heart", count = 1, oi = 2, map = 1448, x = 50.3, y = 18.6, z = 382.5, f = "e", spotsPacked = "50.3,18.6,382.5,76,3;51,20.7,374.6,54,4,1;48.8,20.3,378.2,37,4,1;52.9,21.7,370.5,26,2,1;53.2,23.4,373,16,2,1;51.8,24.8,374.5,47,4,1;46.6,23.9,384.9,49,5,1;47.9,27.2,378.7,31,2,1;49.8,29.1,376.1,15,1,1;48.5,29.5,385.9,15,2,1", lvl = 53, note = "{item:11173}, from Irontree Stompers", from = "Irontree Wanderer", fromKind = "npc", fromAlso = "Irontree Stomper", fromId = 7138, fromAlsoId = 7139, fromNpcs = { { npc = 7139, npcName = "Irontree Stomper" }, { npc = 7138, npcName = "Irontree Wanderer" } } },
 						{ t = "collect", quest = 4084, title = "Silver Heart", item = 11172, itemName = "Silvery Claws", count = 11, oi = 1, map = 1448, x = 49.69, y = 16.29, z = 423.9, f = "e", spotsPacked = "50.4,15.7,440.1,55,3,,52;56.2,7.4,499,40,2,,52;64.7,20,572.3,40,2,,52;56.1,26.9,468,40,3,,52;48,38.5,382,40,1;37.6,39.3,374.2,43,3;41,24.9,408.1,41,2;38.1,56,337.5,40,1;44,65.3,326.1,40,7;50,77.1,343.3,40,1,,49;40.4,80.4,298.6,41,2;56.5,91.4,188.2,40,2,,48;47.7,16,435.5,40,1,1;50.6,12.5,456.4,63,6,1,52;52.6,16,439.6,40,2,1,52;46.3,15.6,440.3,40,1,1;46.8,19.6,425.8,40,1,1;53.9,14.4,466.9,40,2,1,52;45,18.3,423.1,40,2,1;45,24,407.5,40,1,1;55.8,10.8,474.9,40,3,1,52;43.8,22.3,418,40,2,1;56.2,20.9,453.7,61,5,1,52;56.7,12.9,477.7,40,1,1,52;55.1,24.1,440.4,46,3,1,52;57.7,17.8,499.3,48,3,1,52;53.7,27.4,427.5,57,6,1,52;42.9,24.1,423.8,40,1,1;56.5,24.5,477.7,40,2,1,52;41.2,23.6,411.4,40,1,1;51.8,30.9,421.9,42,7,1;60.2,14.9,536.9,40,1,1,52;50,32.7,404.2,55,4,1;61.6,16.8,543.5,59,3,1,52;61.9,13.5,547.6,40,1,1,52;62.4,19.7,554.5,40,3,1,52;49.3,35.7,404.3,40,2,1;63.6,13.5,551.8,40,1,1,52;39.5,30.9,395.2,40,2,1;40.7,33.5,379.4,57,6,1;39.3,38.8,364.8,40,1,1;38,43.7,363,71,7,1;38.8,45.4,354,41,4,1;38.8,47.2,327.9,40,2,1;39,51.1,324.3,50,3,1;38,53.6,335.7,40,2,1;42.2,58.1,301.3,40,2,1;44.4,63.3,338.3,40,2,1;42.9,63.1,313.1,41,5,1;44.6,68.2,306.4,52,5,1;45.2,70.2,318.6,47,7,1;41.6,70.1,262.9,40,1,1,48;39.7,70.1,272,40,1,1,48;46,73.3,307.6,63,8,1,48;47.9,75.1,319.9,40,3,1,49;37.5,73.4,302.6,57,3,1,48;41.9,75.6,262.3,40,3,1;46.7,76.6,289.2,49,3,1,48;43.3,76.6,258.5,40,1,1;48.4,77.9,295.4,43,3,1,49;46.4,78.6,280.1,40,1,1,48;41,78.1,280.2,40,4,1,48;49.7,80,281.5,40,3,1,48;47.8,80.5,266.1,42,3,1,48;44.3,80.7,257,57,3,1,48;52.1,82,245.5,66,4,1,48;45.6,82,250.3,40,1,1,48;42.1,81.4,288.7,40,6,1,48;49.3,82.4,263.6,62,5,1,48;44.2,82.9,274.5,42,3,1,48;53.5,83.7,235.2,43,5,1,48;47.1,84,243.3,40,1,1;56.2,83.9,259.5,51,3,1,48;45.5,84.7,246.6,40,3,1,48;49.5,85.1,227.6,40,2,1,48;54.6,84.9,219.6,46,4,1,48;51.3,86.4,208.5,73,4,1,48;48.3,86.8,241.2,40,2,1,48;45.9,87,246.9,40,2,1,48;58,87.1,264,40,3,1,48;52.6,88.1,202.5,40,2,1,48;55.9,89.4,202.7,47,3,1,49;54,91.2,178.2,40,2,1,48", spread = true, lvl = 50, note = "{item:11172}, from Angerclaw Bears and Felpaw Wolves", fromNpcs = { { npc = 8958, npcName = "Angerclaw Mauler" }, { npc = 8956, npcName = "Angerclaw Bear" }, { npc = 8957, npcName = "Angerclaw Grizzly" }, { npc = 8959, npcName = "Felpaw Wolf" }, { npc = 8960, npcName = "Felpaw Scavenger" }, { npc = 8961, npcName = "Felpaw Ravager" }, { npc = 14339, npcName = "Death Howl" }, { npc = 14344, npcName = "Mongress" } }, fromNpcsAt = "3,1,5,4,2,6,7,8;3,6,4,5,2,1,7,8;3,6,4,5,2,1,7,8;3,6,4,5,2,1,7,8;1,4,5,2,3,6,7,8;5,4,2,1,3,6,7,8;1,5,4,2,3,6,7,8;1,4,5,2,3,6,7,8;1,4,5,2,3,6,7,8;7,4,5,2,1,3,6,8;4,8,5,2,1,3,6,7;4,5,2,1,3,6,7,8;5,4,2,1,3,6,7,8;3,4,5,2,1,6,7,8;3,4,5,2,1,6,7,8;1,4,5,2,3,6,7,8;1,4,5,2,3,6,7,8;3,6,4,5,2,1,7,8;1,5,4,2,3,6,7,8;5,4,2,1,3,6,7,8;3,4,5,2,1,6,7,8;5,4,2,1,3,6,7,8;3,6,4,5,2,1,7,8;6,4,5,2,1,3,7,8;3,4,5,2,1,6,7,8;6,3,4,5,2,1,7,8;3,6,4,5,2,1,7,8;5,4,2,1,3,6,7,8;3,4,5,2,1,6,7,8;1,4,5,2,3,6,7,8;5,4,2,1,3,6,7,8;3,4,5,2,1,6,7,8;5,4,2,1,3,6,7,8;3,4,5,2,1,6,7,8;3,4,5,2,1,6,7,8;6,3,4,5,2,1,7,8;1,5,4,2,3,6,7,8;3,4,5,2,1,6,7,8;1,4,5,2,3,6,7,8;5,1,4,2,3,6,7,8;5,4,2,1,3,6,7,8;1,4,5,2,3,6,7,8;1,5,4,2,3,6,7,8;5,4,2,1,3,6,7,8;5,1,4,2,3,6,7,8;5,4,2,1,3,6,7,8;1,5,4,2,3,6,7,8;1,4,5,2,3,6,7,8;1,4,5,2,3,6,7,8;5,1,4,2,3,6,7,8;5,4,2,1,3,6,7,8;2,4,5,1,3,6,7,8;2,4,5,1,3,6,7,8;2,4,5,1,3,6,7,8;2,7,4,5,1,3,6,8;4,2,5,1,3,6,7,8;2,4,8,5,1,3,6,7;2,4,5,1,3,6,7,8;8,4,5,2,1,3,6,7;2,7,4,5,1,3,6,8;4,5,2,1,3,6,7,8;2,4,5,1,3,6,7,8;4,2,5,1,3,6,7,8;4,5,2,1,3,6,7,8;4,2,5,1,3,6,7,8;4,5,2,1,3,6,7,8;2,4,5,1,3,6,7,8;4,5,2,1,3,6,7,8;4,5,2,1,3,6,7,8;2,4,5,1,3,6,7,8;4,5,2,1,3,6,7,8;8,4,5,2,1,3,6,7;2,4,5,1,3,6,7,8;2,4,5,1,3,6,7,8;2,4,5,1,3,6,7,8;4,2,5,1,3,6,7,8;4,5,2,1,3,6,7,8;2,4,5,1,3,6,7,8;2,4,5,1,3,6,7,8;2,4,5,1,3,6,7,8;4,5,2,1,3,6,7,8;2,4,7,5,1,3,6,8;4,5,2,1,3,6,7,8" },
+					},
+				},
+				{
+					title = "{area:1998}: {quest:86611}",
+					note = "Step east into {area:1998} to hand the bauble to {npc:9465}.",
+					when = { { k = "onquest", q = { 86611 } } },
+					goals = {
+						{ t = "turnin", quest = 86611, title = "Stag Lord's Bauble", npc = 9465, npcName = "Golhine the Hooded", map = 1448, x = 61.95, y = 24.49, z = 569.6 },
 					},
 				},
 				{
@@ -15185,8 +15288,8 @@ do
 			pack = "guides",
 			title = "Western & {zone:1423}",
 			faction = "Alliance",
-			minLevel = 53,
-			maxLevel = 55,
+			minLevel = 54,
+			maxLevel = 56,
 			category = "Leveling",
 			zone = 1422,
 			zoneName = "Western Plaguelands",
@@ -16047,9 +16150,9 @@ do
 			pitch = "{zone:1451}: {area:3425}'s quests, to 60.",
 			author = "Polestar",
 			version = 1,
-			names = { ["area:1219"] = "Legashi Encampment", ["area:1225"] = "Ursolan", ["area:1228"] = "Shattered Strand", ["area:1232"] = "Ravencrest Monument", ["area:16234"] = "Legashi Stronghold", ["area:1658"] = "Cenarion Enclave", ["area:1767"] = "Irontree Woods", ["area:1769"] = "Timbermaw Hold", ["area:1770"] = "Shadow Hold", ["area:1943"] = "Ironstone Plateau", ["area:2057"] = "Scholomance", ["area:2244"] = "Winterfall Village", ["area:2245"] = "Mazthoril", ["area:2246"] = "Frostfire Hot Springs", ["area:2249"] = "Frostwhisper Gorge", ["area:2250"] = "Owl Wing Thicket", ["area:2253"] = "Starfall Village", ["area:2255"] = "Everlook", ["area:2256"] = "Darkwhisper Gorge", ["area:2268"] = "Light's Hope Chapel", ["area:2279"] = "Stratholme", ["area:2300"] = "Caverns of Time", ["area:2358"] = "Forest Song", ["area:2361"] = "Nighthaven", ["area:2479"] = "Emerald Sanctuary", ["area:2618"] = "Jadefire Run", ["area:2738"] = "Southwind Village", ["area:2742"] = "Hive'Ashi", ["area:3077"] = "Valor's Rest", ["area:3098"] = "Twilight Post", ["area:3137"] = "Talrendis Point", ["area:3197"] = "Chillwind Camp", ["area:3425"] = "Cenarion Hold", ["area:493"] = "Moonglade", ["area:541"] = "Marshal's Refuge", ["area:702"] = "Rut'theran Village", ["area:976"] = "Gadgetzan", ["item:12334"] = "Frostmaul Shards", ["item:12367"] = "Pristine Yeti Horn", ["item:12524"] = "Blue-feathered Amulet", ["item:12525"] = "Jaron's Supplies", ["item:20378"] = "Twilight Tablet Fragment", ["item:20404"] = "Encrypted Twilight Text", ["item:21383"] = "Winterfall Spirit Beads", ["item:235470"] = "Satyrweed", ["item:235471"] = "Fel Mote", ["item:238517"] = "Mark of the Queen", ["item:258323"] = "Missing Mail", ["item:281241"] = "Chillwind Chimaera Fur", ["item:281242"] = "Winterspring Owl Feather", ["npc:10300"] = "Ranshalla", ["npc:10301"] = "Jaron Stoneshaper", ["npc:10305"] = "Umi Rumplesnicker", ["npc:10307"] = "Witch Doctor Mau'ari", ["npc:10648"] = "Xavaric", ["npc:10738"] = "High Chief Winterfall", ["npc:11020"] = "Remains of Trey Lightforge", ["npc:11118"] = "Innkeeper Vizzie", ["npc:11188"] = "Evie Whirlbrew", ["npc:11556"] = "Salfa", ["npc:11735"] = "Stonelash Scorpid", ["npc:11736"] = "Stonelash Pincer", ["npc:11737"] = "Stonelash Flayer", ["npc:11738"] = "Sand Skitterer", ["npc:11739"] = "Rock Stalker", ["npc:11740"] = "Dredge Striker", ["npc:11741"] = "Dredge Crusher", ["npc:11744"] = "Dust Stormer", ["npc:11746"] = "Desert Rumbler", ["npc:11801"] = "Rabine Saturna", ["npc:11803"] = "Twilight Keeper Exeter", ["npc:11804"] = "Twilight Keeper Havunth", ["npc:11880"] = "Twilight Avenger", ["npc:11939"] = "Umber", ["npc:13220"] = "Layo Starstrike", ["npc:15170"] = "Rutgar Glyphshaper", ["npc:15171"] = "Frankal Stonebridge", ["npc:15181"] = "Commander Mar'alith", ["npc:15183"] = "Geologist Larksbane", ["npc:15185"] = "Brood of Nozdormu", ["npc:15189"] = "Beetix Ficklespragg", ["npc:15190"] = "Noggle Ficklespragg", ["npc:15194"] = "Hermit Ortell", ["npc:15200"] = "Twilight Keeper Mayna", ["npc:15201"] = "Twilight Flamereaver", ["npc:15306"] = "Bor Wildmane", ["npc:235903"] = "Ekkal", ["npc:235906"] = "Elder Bramblesnap", ["npc:235909"] = "Furze", ["npc:235912"] = "Ancient Irontree Walker", ["npc:236573"] = "Gatekeeper Rageroar", ["npc:236770"] = "Korsa", ["npc:239822"] = "Commander Truesong", ["npc:239831"] = "Saria Fairmoon", ["npc:3516"] = "Arch Druid Fandral Staghelm", ["npc:3848"] = "Kayneth Stillwind", ["npc:4217"] = "Mathrengyl Bearwalker", ["npc:7428"] = "Frostmaul Giant", ["npc:7439"] = "Winterfall Shaman", ["npc:7455"] = "Winterspring Owl", ["npc:7459"] = "Ice Thistle Matriarch", ["npc:7885"] = "Spitelash Battlemaster", ["npc:7916"] = "Erelas Ambersky", ["npc:8737"] = "Linken", ["npc:9116"] = "Eridan Bluewind", ["npc:9117"] = "J.D. Collie", ["npc:9298"] = "Donova Snowden", ["npc:9517"] = "Shadow Lord Fel'dan", ["npc:9518"] = "Rakaiah", ["npc:9619"] = "Torwa Pathfinder", ["npc:9622"] = "U'cha", ["npc:9684"] = "Lar'korwi", ["npc:9860"] = "Salia", ["npc:9861"] = "Moora", ["object:175586"] = "Jaron's Wagon", ["object:176498"] = "Portal to Darnassus", ["object:177404"] = "Altar of Elune", ["object:506307"] = "Legashi Cauldron", ["object:527828"] = "Saria's Knapsack", ["quest:3961"] = "Linken's Adventure", ["quest:4005"] = "Aquementas", ["quest:4261"] = "Ancient Spirit", ["quest:4292"] = "The Bait for Lar'korwi", ["quest:4301"] = "The Mighty U'cha", ["quest:4842"] = "Strange Sources", ["quest:4863"] = "Enraged Wildkin", ["quest:4901"] = "Guardians of the Altar", ["quest:4902"] = "Wildkin of Elune", ["quest:5085"] = "Mystery Goo", ["quest:5086"] = "Toxic Horrors", ["quest:5087"] = "Winterfall Runners", ["quest:5242"] = "A Final Blow", ["quest:6606"] = "A Little Luck", ["quest:6844"] = "Umber, Archivist", ["quest:8308"] = "Brann Bronzebeard's Lost Letter", ["quest:8323"] = "True Believers", ["quest:86752"] = "Report to Rageroar", ["quest:86777"] = "Master Feardred", ["quest:86792"] = "Thinning Their Forces", ["quest:86799"] = "Encroaching Corruption", ["quest:86812"] = "Transmuted Tincture", ["quest:86813"] = "Potential Panacea", ["quest:86927"] = "Running Firewater", ["quest:88812"] = "Reclaiming Ravencrest", ["quest:89038"] = "A Monumental Task", ["quest:89053"] = "Your Final Reward", ["quest:89470"] = "Ill Tidings", ["quest:92859"] = "Shroud of the Winter Wilds", ["quest:969"] = "Luck Be With You", ["zone:1440"] = "Ashenvale", ["zone:1446"] = "Tanaris", ["zone:1447"] = "Azshara", ["zone:1448"] = "Felwood", ["zone:1449"] = "Un'Goro Crater", ["zone:1451"] = "Silithus", ["zone:1457"] = "Darnassus", ["zone:2482"] = "Mount Hyjal" },
+			names = { ["area:1221"] = "Ruins of Eldarath", ["area:1228"] = "Shattered Strand", ["area:1232"] = "Ravencrest Monument", ["area:1658"] = "Cenarion Enclave", ["area:1767"] = "Irontree Woods", ["area:1769"] = "Timbermaw Hold", ["area:1770"] = "Shadow Hold", ["area:1943"] = "Ironstone Plateau", ["area:2057"] = "Scholomance", ["area:2244"] = "Winterfall Village", ["area:2245"] = "Mazthoril", ["area:2246"] = "Frostfire Hot Springs", ["area:2249"] = "Frostwhisper Gorge", ["area:2250"] = "Owl Wing Thicket", ["area:2253"] = "Starfall Village", ["area:2255"] = "Everlook", ["area:2256"] = "Darkwhisper Gorge", ["area:2268"] = "Light's Hope Chapel", ["area:2279"] = "Stratholme", ["area:2300"] = "Caverns of Time", ["area:2358"] = "Forest Song", ["area:2361"] = "Nighthaven", ["area:2479"] = "Emerald Sanctuary", ["area:2618"] = "Jadefire Run", ["area:2738"] = "Southwind Village", ["area:2742"] = "Hive'Ashi", ["area:3077"] = "Valor's Rest", ["area:3098"] = "Twilight Post", ["area:3137"] = "Talrendis Point", ["area:3197"] = "Chillwind Camp", ["area:3425"] = "Cenarion Hold", ["area:493"] = "Moonglade", ["area:541"] = "Marshal's Refuge", ["area:702"] = "Rut'theran Village", ["area:976"] = "Gadgetzan", ["item:12334"] = "Frostmaul Shards", ["item:12367"] = "Pristine Yeti Horn", ["item:12524"] = "Blue-feathered Amulet", ["item:12525"] = "Jaron's Supplies", ["item:20378"] = "Twilight Tablet Fragment", ["item:20404"] = "Encrypted Twilight Text", ["item:21383"] = "Winterfall Spirit Beads", ["item:238517"] = "Mark of the Queen", ["item:258323"] = "Missing Mail", ["item:281241"] = "Chillwind Chimaera Fur", ["item:281242"] = "Winterspring Owl Feather", ["npc:10300"] = "Ranshalla", ["npc:10301"] = "Jaron Stoneshaper", ["npc:10305"] = "Umi Rumplesnicker", ["npc:10307"] = "Witch Doctor Mau'ari", ["npc:10648"] = "Xavaric", ["npc:10738"] = "High Chief Winterfall", ["npc:11020"] = "Remains of Trey Lightforge", ["npc:11118"] = "Innkeeper Vizzie", ["npc:11188"] = "Evie Whirlbrew", ["npc:11556"] = "Salfa", ["npc:11735"] = "Stonelash Scorpid", ["npc:11736"] = "Stonelash Pincer", ["npc:11737"] = "Stonelash Flayer", ["npc:11738"] = "Sand Skitterer", ["npc:11739"] = "Rock Stalker", ["npc:11740"] = "Dredge Striker", ["npc:11741"] = "Dredge Crusher", ["npc:11744"] = "Dust Stormer", ["npc:11746"] = "Desert Rumbler", ["npc:11801"] = "Rabine Saturna", ["npc:11803"] = "Twilight Keeper Exeter", ["npc:11804"] = "Twilight Keeper Havunth", ["npc:11880"] = "Twilight Avenger", ["npc:11939"] = "Umber", ["npc:13220"] = "Layo Starstrike", ["npc:15170"] = "Rutgar Glyphshaper", ["npc:15171"] = "Frankal Stonebridge", ["npc:15181"] = "Commander Mar'alith", ["npc:15183"] = "Geologist Larksbane", ["npc:15185"] = "Brood of Nozdormu", ["npc:15189"] = "Beetix Ficklespragg", ["npc:15190"] = "Noggle Ficklespragg", ["npc:15194"] = "Hermit Ortell", ["npc:15200"] = "Twilight Keeper Mayna", ["npc:15201"] = "Twilight Flamereaver", ["npc:15306"] = "Bor Wildmane", ["npc:235912"] = "Ancient Irontree Walker", ["npc:239822"] = "Commander Truesong", ["npc:239831"] = "Saria Fairmoon", ["npc:3516"] = "Arch Druid Fandral Staghelm", ["npc:3848"] = "Kayneth Stillwind", ["npc:4217"] = "Mathrengyl Bearwalker", ["npc:7428"] = "Frostmaul Giant", ["npc:7439"] = "Winterfall Shaman", ["npc:7455"] = "Winterspring Owl", ["npc:7459"] = "Ice Thistle Matriarch", ["npc:7885"] = "Spitelash Battlemaster", ["npc:7916"] = "Erelas Ambersky", ["npc:8408"] = "Warlord Krellian", ["npc:8737"] = "Linken", ["npc:9116"] = "Eridan Bluewind", ["npc:9117"] = "J.D. Collie", ["npc:9298"] = "Donova Snowden", ["npc:9517"] = "Shadow Lord Fel'dan", ["npc:9518"] = "Rakaiah", ["npc:9619"] = "Torwa Pathfinder", ["npc:9622"] = "U'cha", ["npc:9684"] = "Lar'korwi", ["npc:9860"] = "Salia", ["npc:9861"] = "Moora", ["object:175586"] = "Jaron's Wagon", ["object:176498"] = "Portal to Darnassus", ["object:177404"] = "Altar of Elune", ["object:527828"] = "Saria's Knapsack", ["quest:3961"] = "Linken's Adventure", ["quest:4005"] = "Aquementas", ["quest:4261"] = "Ancient Spirit", ["quest:4292"] = "The Bait for Lar'korwi", ["quest:4301"] = "The Mighty U'cha", ["quest:4842"] = "Strange Sources", ["quest:4863"] = "Enraged Wildkin", ["quest:4901"] = "Guardians of the Altar", ["quest:4902"] = "Wildkin of Elune", ["quest:5085"] = "Mystery Goo", ["quest:5086"] = "Toxic Horrors", ["quest:5087"] = "Winterfall Runners", ["quest:5242"] = "A Final Blow", ["quest:6606"] = "A Little Luck", ["quest:6844"] = "Umber, Archivist", ["quest:8308"] = "Brann Bronzebeard's Lost Letter", ["quest:8323"] = "True Believers", ["quest:88812"] = "Reclaiming Ravencrest", ["quest:88813"] = "The Head of the Serpent", ["quest:89038"] = "A Monumental Task", ["quest:89053"] = "Your Final Reward", ["quest:89470"] = "Ill Tidings", ["quest:92859"] = "Shroud of the Winter Wilds", ["quest:969"] = "Luck Be With You", ["zone:1440"] = "Ashenvale", ["zone:1446"] = "Tanaris", ["zone:1447"] = "Azshara", ["zone:1448"] = "Felwood", ["zone:1449"] = "Un'Goro Crater", ["zone:1451"] = "Silithus", ["zone:1457"] = "Darnassus", ["zone:2482"] = "Mount Hyjal" },
 			written = { ["Ride north-east to {npc:13220} at {area:3077}."] = "Ride north-east to Layo at Valor's Rest.", ["Ride south-east from {area:2244} to {npc:10301}'s wrecked wagon at {area:2245}: click the wagon to start {quest:4863}, loot {item:12525} beside it, and kill the owlbeasts (56-59) west of the ruins for the {item:12524}."] = "Ride south-east from Winterfall Village to Jaron's wrecked wagon at Mazthoril: click the wagon to start Enraged Wildkin, loot Jaron's Supplies beside it, and kill the owlbeasts (56-59) west of the ruins for the Blue-feathered Amulet.", ["Ride south-west to the dwarves' camp near the southern mountains and question {npc:15171} and {npc:15170}. {npc:15190}'s satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away."] = "Ride south-west to the dwarves' camp near the southern mountains and question Frankal Stonebridge and Rutgar Glyphshaper. Noggle's satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away.", ["Ride west along the road to {npc:9298}'s camp beside {area:2246} to hand in {quest:5085} and pick up {quest:5086}."] = "Ride west along the road to Donova's camp beside Frostfire Hot Springs to hand in Mystery Goo and pick up Toxic Horrors.", ["Step back through the tunnel to {npc:9298}: kill {quest:5087} along the road outside her camp and hand the crate straight back.\nCareful: Turning in {quest:5087} spawns three or four level 56-57 Winterfall ambushers: mount up or slip aside as they spawn."] = "Step back through the tunnel to Donova: kill Winterfall Runners along the road outside her camp and hand the crate straight back.\nCareful: Turning in Winterfall Runners spawns three or four level 56-57 Winterfall ambushers: mount up or slip aside as they spawn.", ["{area:1658}: {npc:4217}"] = "Cenarion Enclave: Mathrengyl", ["{npc:15190}, upstairs beside {npc:15189}"] = "Noggle Ficklespragg, upstairs beside Beetix", ["{npc:9116}'s follow-up chain (Felbound Ancients, and his next task, {quest:4261}, escorting Arei to {npc:3848} at {area:2358}) sends you back to {zone:1457} and {area:2479}: skip it."] = "Eridan's follow-up chain (Felbound Ancients, and his next task, Ancient Spirit, escorting Arei to Kayneth Stillwind at Forest Song) sends you back to Darnassus and Emerald Sanctuary: skip it." },
-			fresh = { from = "forever/alliance/50-60/03-winterspring", share = 53, xp = 300050, needs = { 1124, 5085, 89037, 979, 5204, 5242, 4005, 4292 } },
+			fresh = { from = "forever/alliance/50-60/03-winterspring", share = 61, xp = 267125, needs = { 1124, 5085, 89037, 979, 5204, 5242, 4005, 4292 } },
 			steps = {
 				{
 					title = "{npc:11118}",
@@ -16110,18 +16213,18 @@ do
 				},
 				{
 					title = "{npc:10300}",
-					note = "Just east of {area:2245}: find {npc:10300} by the campfire.",
+					note = "Just east of {area:2245}: find {npc:10300} by the campfire. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}.",
 					when = { { k = "onquest", q = { 979 } } },
 					goals = {
 						{ t = "turnin", quest = 979, title = "Find Ranshalla", npc = 10300, npcName = "Ranshalla", map = 1452, x = 63.04, y = 59.41, z = 778.1 },
-						{ t = "accept", quest = 4901, title = "Guardians of the Altar", npc = 10300, npcName = "Ranshalla", minLevel = 52, qlvl = 59, pre = { 979 }, preTitles = { [979] = "Find Ranshalla" }, map = 1452, x = 63.04, y = 59.41, z = 778.1, note = "{quest:4901}", escort = true },
+						{ t = "accept", quest = 4901, title = "Guardians of the Altar", npc = 10300, npcName = "Ranshalla", minLevel = 52, qlvl = 59, pre = { 979 }, preTitles = { [979] = "Find Ranshalla" }, map = 1452, x = 63.04, y = 59.41, z = 778.1, optional = true, note = "{quest:4901} (optional cave escort)", escort = true },
 					},
 				},
 				{
 					title = "{npc:10300}: {quest:4901}",
 					when = { { k = "turnedin", q = 979 }, { k = "available", q = 4901, minLevel = 52, pre = { 979 } } },
 					goals = {
-						{ t = "accept", quest = 4901, title = "Guardians of the Altar", npc = 10300, npcName = "Ranshalla", minLevel = 52, qlvl = 59, pre = { 979 }, preTitles = { [979] = "Find Ranshalla" }, map = 1452, x = 63.04, y = 59.41, z = 778.1, note = "{quest:4901}", escort = true },
+						{ t = "accept", quest = 4901, title = "Guardians of the Altar", npc = 10300, npcName = "Ranshalla", minLevel = 52, qlvl = 59, pre = { 979 }, preTitles = { [979] = "Find Ranshalla" }, map = 1452, x = 63.04, y = 59.41, z = 778.1, optional = true, note = "{quest:4901} (optional cave escort)", escort = true },
 					},
 				},
 				{
@@ -16129,7 +16232,7 @@ do
 					note = "Escort {npc:10300} into {area:2250} to light the five braziers at the {object:177404}.",
 					when = { { k = "onquest", q = { 4901 } } },
 					goals = {
-						{ t = "complete", quest = 4901, title = "Guardians of the Altar", map = 1452, x = 64.85, y = 63.73, f = "e", note = "Escort {npc:10300} to the {object:177404}", escort = true, objs = { { text = "Discover the secret of the Altar of Elune", count = 1 } } },
+						{ t = "complete", quest = 4901, title = "Guardians of the Altar", map = 1452, x = 64.85, y = 63.73, f = "e", optional = true, note = "Escort {npc:10300} to the {object:177404}", escort = true, objs = { { text = "Discover the secret of the Altar of Elune", count = 1 } } },
 					},
 				},
 				{
@@ -16287,82 +16390,8 @@ do
 					},
 				},
 				{
-					title = "{npc:235903}: {quest:86752}",
-					note = "On the road north-east toward {area:1225}, stop by {npc:235903} to pick up {quest:86752}.",
-					when = { { k = "turnedin", q = 86746 } },
-					goals = {
-						{ t = "accept", quest = 86752, title = "Report to Rageroar", npc = 235903, npcName = "Ekkal", minLevel = 47, qlvl = 53, map = 1447, x = 41.9, y = 38.87, z = 116.9 },
-					},
-				},
-				{
-					title = "{area:1225}",
-					note = "Ride north-east up the road to the furbolg camp at {area:1225}: take {quest:86799} from {npc:235909} and speak with {npc:235906} just north-west of him.",
-					when = { { k = "turnedin", q = 88807 } },
-					goals = {
-						{ t = "accept", quest = 86799, title = "Encroaching Corruption", npc = 235909, npcName = "Furze", minLevel = 47, qlvl = 53, map = 1447, x = 45.29, y = 22.34, f = "e" },
-						{ t = "turnin", quest = 86799, title = "Encroaching Corruption", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
-						{ t = "accept", quest = 86804, title = "An Unlikely Source", npc = 235906, npcName = "Elder Bramblesnap", qlvl = 53, pre = { 86799 }, preTitles = { [86799] = "Encroaching Corruption" }, map = 1447, x = 41.67, y = 19.54, f = "e", note = "{npc:235906}: {object:506307} to the east" },
-					},
-				},
-				{
-					title = "{npc:236573}",
-					when = { { k = "onquest", q = { 86752 } } },
-					goals = {
-						{ t = "turnin", quest = 86752, title = "Report to Rageroar", npc = 236573, npcName = "Gatekeeper Rageroar", map = 1447, x = 42.28, y = 20.13, f = "e", note = "{npc:236573}, beside {npc:235906}" },
-						{ t = "accept", quest = 86791, title = "Missing Blackmaw Scouts", npc = 236573, npcName = "Gatekeeper Rageroar", minLevel = 47, qlvl = 53, pre = { 86752 }, preTitles = { [86752] = "Report to Rageroar" }, map = 1447, x = 42.28, y = 20.13, f = "e", note = "{npc:236573}: {npc:236770} at {area:16234}" },
-					},
-				},
-				{
-					title = "{area:1219}",
-					note = "Ride east to the {object:506307} in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five {item:235470} and a {item:235471} right around the camp.",
-					when = { { k = "onquest", q = { 86804 } } },
-					goals = {
-						{ t = "turnin", quest = 86804, title = "An Unlikely Source", object = 506307, objName = "Legashi Cauldron", map = 1447, x = 57.7, y = 21.02, f = "e" },
-						{ t = "accept", quest = 86925, title = "Toil and Trouble", object = 506307, objName = "Legashi Cauldron", minLevel = 47, qlvl = 53, pre = { 86804 }, preTitles = { [86804] = "An Unlikely Source" }, map = 1447, x = 57.7, y = 21.02, f = "e" },
-						{ t = "collect", quest = 86925, title = "Toil and Trouble", item = 235645, itemName = "Legashi Firewater Recipe", count = 1, oi = 1, map = 1447, x = 60.05, y = 24.34, z = 118.8, f = "e", spotsPacked = "61,24.5,128.6,49,10,,53;62.8,23.8,113,63,4;65,23,,58,9;65,20.3,,51,20;63.7,17.8,,59,19;61.8,17.2,,75,16;66.5,14.1,95.2,54,17;67.2,18,109.8,58,31;69.2,17.7,121.1,80,14;69.2,14.6,,40,3;67,24,,56,11;51.5,18.4,112.1,83,9,,53;62.1,26.2,137.7,50,5,1,53;62.3,19.7,,58,15,1;66.3,22.2,,40,11,1;65.3,18.2,105.1,56,18,1;64.2,15.6,,48,10,1;66.7,19.9,121,44,19,1;65.9,16,97.3,52,28,1;52,20.6,116.9,40,2,1,53;67.8,15.7,95.6,49,21,1", spread = true, lvl = 54, fromNpcs = { { npc = 6200, npcName = "Legashi Satyr" }, { npc = 6201, npcName = "Legashi Rogue" }, { npc = 6202, npcName = "Legashi Hellcaller" }, { npc = 236867, npcName = "Legashi Soulstealer" }, { npc = 236874, npcName = "Legashi Hellraiser" }, { npc = 236876, npcName = "Legashi Blackguard" } }, fromNpcsAt = "1,2,3,5,4,6;1,2,3,5,4,6;4,5,6,1,2,3;4,5,6,1,2,3;4,5,6,1,2,3;5,4,6,1,2,3;4,5,6,2,1,3;4,5,6,3,2,1;4,6,5,3,1,2;5,4,6,1,2,3;5,4,6,1,2,3;2,3,1;1,2,3,5,4,6;4,5,6,1,2,3;4,5,6,1,2,3;5,4,6,1,2,3;4,5,6,1,2,3;6,5,4,1,2,3;5,6,4,1,2,3;2,3,1;4,5,6,3,1,2" },
-						{ t = "turnin", quest = 86925, title = "Toil and Trouble", object = 506307, objName = "Legashi Cauldron", map = 1447, x = 57.7, y = 21.02, f = "e" },
-						{ t = "accept", quest = 86926, title = "Felfire Burn, Cauldron Bubble", object = 506307, objName = "Legashi Cauldron", minLevel = 47, qlvl = 53, pre = { 86925 }, preTitles = { [86925] = "Toil and Trouble" }, map = 1447, x = 57.7, y = 21.02, f = "e" },
-						{ t = "collect", quest = 86926, title = "Felfire Burn, Cauldron Bubble", item = 235470, itemName = "Satyrweed", count = 5, oi = 1, map = 1447, x = 57.94, y = 22.11, f = "e", spotsPacked = "56.07,21.13,,0;56.21,20.12,,0;56.6,21.9,,0;56.72,20.74,,0;56.9,19.69,,0;57.94,22.11,,0;58.16,22.81,,0;58.38,23.8,,0;58.78,21.98,,0;58.86,23.26,,0;58.88,20.35,,0;59.02,21.11,,0;59.02,24.27,,0;59.61,22.8,,0;59.8,24.39,,0;59.85,21.93,,0;60.42,21.44,,0;60.52,22.42,,0;60.85,24.87,,0;60.88,23.85,,0;61.31,25.68,,0;61.52,24.46,,0;61.64,22.51,,0;61.88,27.04,,0;62.28,23.58,,0;63.02,23.77,,0", from = "Satyrweed Bramble", fromKind = "object", fromId = 507746 },
-						{ t = "collect", quest = 86926, title = "Felfire Burn, Cauldron Bubble", item = 235471, itemName = "Fel Mote", count = 1, oi = 2, map = 1447, x = 61.45, y = 25.1, f = "e", from = "Fel Mote", fromKind = "object", fromId = 507731 },
-						{ t = "turnin", quest = 86926, title = "Felfire Burn, Cauldron Bubble", object = 506307, objName = "Legashi Cauldron", map = 1447, x = 57.7, y = 21.02, f = "e" },
-						{ t = "accept", quest = 86927, title = "Running Firewater", object = 506307, objName = "Legashi Cauldron", minLevel = 47, qlvl = 53, pre = { 86926 }, preTitles = { [86926] = "Felfire Burn, Cauldron Bubble" }, map = 1447, x = 57.7, y = 21.02, f = "e", note = "{quest:86927}: back to {npc:235906} at {area:1225}" },
-					},
-				},
-				{
-					title = "{npc:236770}: {area:16234}",
-					note = "Step east to {npc:236770} outside {area:16234} for {quest:86777} (53) and {quest:86792} (53-54).",
-					when = { { k = "onquest", q = { 86791 } } },
-					goals = {
-						{ t = "turnin", quest = 86791, title = "Missing Blackmaw Scouts", npc = 236770, npcName = "Korsa", map = 1447, x = 63.01, y = 21.43, f = "e" },
-						{ t = "accept", quest = 86777, title = "Master Feardred", npc = 236770, npcName = "Korsa", minLevel = 47, qlvl = 53, map = 1447, x = 63.01, y = 21.43, f = "e", note = "{npc:236770}: {quest:86777}" },
-						{ t = "accept", quest = 86792, title = "Thinning Their Forces", npc = 236770, npcName = "Korsa", minLevel = 47, qlvl = 54, map = 1447, x = 63.01, y = 21.43, f = "e", note = "{npc:236770}: {quest:86792}" },
-						{ t = "collect", quest = 86777, title = "Master Feardred", item = 235334, itemName = "Feardred's Amulet", count = 1, oi = 1, map = 1447, x = 61.42, y = 22.83, f = "e", spotsPacked = "61.3,23.7,,39,5;61.3,25.4,,39,5;62.6,25.5,,30,4", lvl = 53, from = "Master Feardred", fromKind = "npc", fromId = 236496, fromNpcs = { { npc = 236496, npcName = "Master Feardred" } } },
-						{ t = "kill", quest = 86792, title = "Thinning Their Forces", target = "Legashi Hellraiser", npc = 236874, count = 6, oi = 1, map = 1447, x = 61.52, y = 20.25, f = "e", spotsPacked = "62.6,19.6,,60,7;61.7,18.4,,50,6;61.6,16.5,,35,4;64.4,20.2,,35,3;63.9,17.2,,66,12;64.7,23.1,,45,5;65.7,19.9,,50,9,1;66,16.4,,58,11,1;66.6,22.4,,59,8,1;67.3,18.6,,57,10,1;66.8,24.4,,31,4,1;66.7,14.5,,46,8,1;68.4,15.3,,60,7,1;69.1,18,,40,4,1", lvl = 54 },
-						{ t = "kill", quest = 86792, title = "Thinning Their Forces", target = "Legashi Soulstealer", npc = 236867, count = 4, oi = 2, map = 1447, x = 62.43, y = 20.73, f = "e", spotsPacked = "62.1,19.3,,67,10;64.8,19.9,,60,9;61.9,16.4,,55,5;64.2,17.1,,61,12;65.3,23,,64,7;66.4,20.3,,40,6;66.4,17.7,,44,8,1;67,23.5,,57,7,1;65.5,14.7,,51,5,1;67.8,18.4,,31,4,1;66.7,14.3,,56,6,1;67.9,15.8,,46,8,1;69,18,,27,3,1;69.6,15.7,,45,3,1", lvl = 54 },
-						{ t = "kill", quest = 86792, title = "Thinning Their Forces", target = "Legashi Blackguard", npc = 236876, count = 2, oi = 3, map = 1447, x = 64.14, y = 20.91, f = "e", spotsPacked = "65.4,20.2,,69,9;63.8,17.6,,59,7;66.8,20,,39,6;66.5,17.6,,64,9;65.9,15,,75,10;68.5,18.2,,34,5;67.6,15.5,,47,7,1;70.4,16.3,,15,1,1", lvl = 54 },
-						{ t = "turnin", quest = 86777, title = "Master Feardred", npc = 236770, npcName = "Korsa", map = 1447, x = 63.01, y = 21.43, f = "e" },
-						{ t = "turnin", quest = 86792, title = "Thinning Their Forces", npc = 236770, npcName = "Korsa", map = 1447, x = 63.01, y = 21.43, f = "e" },
-					},
-				},
-				{
-					title = "{npc:235906}: Tincture and Panacea",
-					note = "Ride west back to {npc:235906} at {area:1225}: test his tincture on three weakened beasts right beside camp, then deliver the panacea to {npc:235909}.",
-					when = { { k = "onquest", q = { 86927 } } },
-					goals = {
-						{ t = "turnin", quest = 86927, title = "Running Firewater", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
-						{ t = "accept", quest = 86812, title = "Transmuted Tincture", npc = 235906, npcName = "Elder Bramblesnap", minLevel = 47, qlvl = 53, pre = { 86927 }, preTitles = { [86927] = "Running Firewater" }, map = 1447, x = 41.67, y = 19.54, f = "e", note = "{quest:86812}" },
-						{ t = "use", quest = 86812, title = "Transmuted Tincture", item = 235509, itemName = "Satyrweed Tincture", oi = 1, map = 1447, x = 46.3, y = 18.9, f = "e" },
-						{ t = "complete", quest = 86812, title = "Transmuted Tincture", map = 1447, x = 46.3, y = 18.9, f = "e", objs = { { text = "Satyrweed Tincture tested", count = 3 } }, startItem = 235509, startItemName = "Satyrweed Tincture" },
-						{ t = "turnin", quest = 86812, title = "Transmuted Tincture", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
-						{ t = "accept", quest = 86813, title = "Potential Panacea", npc = 235906, npcName = "Elder Bramblesnap", minLevel = 47, qlvl = 53, pre = { 86812 }, preTitles = { [86812] = "Transmuted Tincture" }, map = 1447, x = 41.67, y = 19.54, f = "e", note = "{quest:86813}" },
-						{ t = "use", quest = 86813, title = "Potential Panacea", item = 235510, itemName = "Bramblesnap's Panacea", oi = 1, map = 1447, x = 45.3, y = 22.3, f = "e" },
-						{ t = "complete", quest = 86813, title = "Potential Panacea", map = 1447, x = 45.3, y = 22.3, f = "e", objs = { { text = "Panacea administered", count = 1 } }, startItem = 235510, startItemName = "Bramblesnap's Panacea" },
-						{ t = "turnin", quest = 86813, title = "Potential Panacea", npc = 235906, npcName = "Elder Bramblesnap", map = 1447, x = 41.67, y = 19.54, f = "e" },
-					},
-				},
-				{
 					title = "{npc:239831}",
-					note = "Ride south to {npc:239831} overlooking the {area:1228} for {quest:89038}.",
+					note = "Ride north-east to {npc:239831} overlooking the {area:1228} for {quest:89038}.",
 					when = { { k = "turnedin", q = 89037 } },
 					goals = {
 						{ t = "accept", quest = 89038, title = "A Monumental Task", npc = 239831, npcName = "Saria Fairmoon", minLevel = 47, qlvl = 55, pre = { 89037 }, preTitles = { [89037] = "Murloc Thieves" }, map = 1447, x = 50.47, y = 42.64, z = 6.5, note = "{npc:239831}: {item:238517} at {area:1232}" },
@@ -16391,7 +16420,7 @@ do
 				},
 				{
 					title = "{area:3137}",
-					note = "Ride west back to {npc:239822} at {area:3137}, then fly south to {area:976} in {zone:1446}.",
+					note = "Ride west back to {npc:239822} at {area:3137}.",
 					when = { { k = "complete", q = 88812 } },
 					goals = {
 						{ t = "turnin", quest = 88812, title = "Reclaiming Ravencrest", npc = 239822, npcName = "Commander Truesong", map = 1447, x = 11.75, y = 78.25, z = 107.2 },
@@ -16405,12 +16434,53 @@ do
 					},
 				},
 				{
+					title = "{npc:239822}: {quest:88813}",
+					when = { { k = "turnedin", q = 88809 }, { k = "turnedin", q = 88812 }, { k = "turnedin", q = 89470 } },
+					goals = {
+						{ t = "accept", quest = 88813, title = "The Head of the Serpent", npc = 239822, npcName = "Commander Truesong", minLevel = 47, qlvl = 55, preAll = { 88809, 88812, 89470 }, preTitles = { [88809] = "Preserving Eldarath", [88812] = "Reclaiming Ravencrest", [89470] = "Ill Tidings" }, map = 1447, x = 11.75, y = 78.25, z = 107.2, note = "{npc:239822}: {npc:8408} in the {area:1221}" },
+					},
+				},
+				{
+					title = "{npc:8408}",
+					note = "Ride east into the {area:1221} and slay {npc:8408} (55) for his head.",
+					when = { { k = "onquest", q = { 88813 } } },
+					goals = {
+						{ t = "collect", quest = 88813, title = "The Head of the Serpent", item = 238057, itemName = "Krellian's Head", oi = 1, map = 1447, x = 41, y = 53.1, z = 107.6, f = "e", from = "Warlord Krellian", fromKind = "npc", fromId = 8408, fromNpcs = { { npc = 8408, npcName = "Warlord Krellian" } } },
+					},
+				},
+				{
+					title = "{area:3137}: {quest:88813}",
+					note = "Back west to {npc:239822}, then fly south to {area:976} or {area:541}.",
+					when = { { k = "complete", q = 88813 } },
+					goals = {
+						{ t = "turnin", quest = 88813, title = "The Head of the Serpent", npc = 239822, npcName = "Commander Truesong", map = 1447, x = 11.75, y = 78.25, z = 107.2 },
+					},
+				},
+				{
 					title = "Fly to {area:976}",
 					note = "Fly south from {area:3137} to {area:976} in {zone:1446}.",
-					when = { { k = "onquest", q = { 4005 } } },
+					when = { { k = "onquest", q = { 4005 } }, { k = "zone", neg = true, name = "Tanaris", area = 440 }, { k = "zone", neg = true, name = "Un'Goro Crater", area = 490 }, { k = "zone", neg = true, name = "Silithus", area = 1377 } },
 					via = true,
 					goals = {
 						{ t = "fly", location = "Gadgetzan", node = 39, area = 976 },
+					},
+				},
+				{
+					title = "Fly to {area:541} from {zone:1447}",
+					note = "Fly south from {area:3137} to {area:541} in {zone:1449}, the way into {zone:1451}.",
+					when = { { k = "zone", name = "Azshara", area = 16 }, { k = "onquest", neg = true, q = { 4005 } } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Marshal's Refuge", node = 79, area = 541 },
+					},
+				},
+				{
+					title = "Fly to {area:541} from {zone:1448}",
+					note = "Fly south to {area:541} in {zone:1449}, the way into {zone:1451}.",
+					when = { { k = "zone", name = "Felwood", area = 361 }, { k = "onquest", neg = true, q = { 4005 } } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Marshal's Refuge", node = 79, area = 541 },
 					},
 				},
 				{
@@ -16716,8 +16786,15 @@ do
 					title = "{npc:7916}",
 					when = { { k = "complete", q = 4901 } },
 					goals = {
-						{ t = "turnin", quest = 4901, title = "Guardians of the Altar", npc = 7916, npcName = "Erelas Ambersky", map = 1438, x = 55.45, y = 92.03, z = 14.2, spotsPacked = "55.4,92,14.2,15,2" },
-						{ t = "accept", quest = 4902, title = "Wildkin of Elune", npc = 7916, npcName = "Erelas Ambersky", minLevel = 52, qlvl = 57, pre = { 4901 }, preTitles = { [4901] = "Guardians of the Altar" }, map = 1438, x = 55.47, y = 92.18, z = 14.2, spotsPacked = "55.4,92,14.2,15,2", note = "{quest:4902}: for {npc:3516} in {zone:1457}" },
+						{ t = "turnin", quest = 4901, title = "Guardians of the Altar", npc = 7916, npcName = "Erelas Ambersky", map = 1438, x = 55.45, y = 92.03, z = 14.2, spotsPacked = "55.4,92,14.2,15,2", optional = true },
+						{ t = "accept", quest = 4902, title = "Wildkin of Elune", npc = 7916, npcName = "Erelas Ambersky", minLevel = 52, qlvl = 57, pre = { 4901 }, preTitles = { [4901] = "Guardians of the Altar" }, map = 1438, x = 55.47, y = 92.18, z = 14.2, spotsPacked = "55.4,92,14.2,15,2", optional = true, note = "{quest:4902}: for {npc:3516} in {zone:1457}" },
+					},
+				},
+				{
+					title = "{npc:7916}: {quest:4902}",
+					when = { { k = "turnedin", q = 4901 }, { k = "available", q = 4902, minLevel = 52, pre = { 4901 } } },
+					goals = {
+						{ t = "accept", quest = 4902, title = "Wildkin of Elune", npc = 7916, npcName = "Erelas Ambersky", minLevel = 52, qlvl = 57, pre = { 4901 }, preTitles = { [4901] = "Guardians of the Altar" }, map = 1438, x = 55.47, y = 92.18, z = 14.2, spotsPacked = "55.4,92,14.2,15,2", optional = true, note = "{quest:4902}: for {npc:3516} in {zone:1457}" },
 					},
 				},
 				{
@@ -16740,7 +16817,7 @@ do
 					title = "{npc:3516}",
 					when = { { k = "onquest", q = { 4902 } } },
 					goals = {
-						{ t = "turnin", quest = 4902, title = "Wildkin of Elune", npc = 3516, npcName = "Arch Druid Fandral Staghelm", map = 1457, x = 35.06, y = 9.55, z = 1367, spotsPacked = "34.8,8.9,1367,15,8", note = "{npc:3516}, upstairs" },
+						{ t = "turnin", quest = 4902, title = "Wildkin of Elune", npc = 3516, npcName = "Arch Druid Fandral Staghelm", map = 1457, x = 35.06, y = 9.55, z = 1367, spotsPacked = "34.8,8.9,1367,15,8", optional = true, note = "{npc:3516}, upstairs" },
 					},
 				},
 				{

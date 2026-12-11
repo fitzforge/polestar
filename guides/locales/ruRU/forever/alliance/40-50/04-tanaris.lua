@@ -14,7 +14,7 @@ return {
 	-- {npc:4630} Pozzik · {quest:1183} Goblin Sponsorship · {npc:2496} Baron Revilgaz · {area:35} Booty Bay
 	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "",
 	-- {npc:4706} Razzeric · {npc:4630} Pozzik
-	["{npc:4706}, beside {npc:4630}"] = "",
+	["{npc:4706}, beside {npc:4630}"] = "{npc:4706}, рядом: {npc:4630}",
 
 	-- Step 4: Gadgetzan
 	-- {area:439} Shimmering Flats · {zone:1446} Tanaris · {area:976} Gadgetzan
@@ -219,13 +219,13 @@ return {
 	-- {npc:3980} Raleigh the Devout
 	["{npc:3980} preaches by the inn."] = "",
 	-- {npc:3980} Raleigh the Devout
-	["{npc:3980}, upstairs"] = "",
+	["{npc:3980}, upstairs"] = "{npc:3980}, наверху",
 	-- {area:796} Scarlet Monastery
-	["Raleigh's next errand is in the {area:796}: skip it."] = "",
+	["Raleigh's next errand is in the {area:796}: skip it."] = "Следующее поручение Ролея – здесь: {area:796}. Пропустите его.",
 
 	-- Step 38: Loremaster Dibbs
 	-- {npc:2277} Loremaster Dibbs · {area:271} Southshore
-	["{npc:2277} stands in {area:271}, by the inn."] = "",
+	["{npc:2277} stands in {area:271}, by the inn."] = "{npc:2277} стоит в месте {area:271}, у таверны.",
 
 	-- Step 39: Hinterlands
 	-- {area:271} Southshore · {zone:1425} Hinterlands · {area:348} Aerie Peak
@@ -236,7 +236,7 @@ return {
 	-- {npc:5635} Falstad Wildhammer · {quest:1450} Gryphon Master Talonaxe · {npc:7884} Fraggar Thundermantle · {npc:270054} Tove Redstone · {area:349} Wildhammer Keep
 	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "",
 	-- {quest:1450} Gryphon Master Talonaxe
-	["{quest:1450}, inside"] = "",
+	["{quest:1450}, inside"] = "{quest:1450}, внутри",
 	-- {quest:1450} Gryphon Master Talonaxe · {quest:2988} Witherbark Cages · {area:355} The Altar of Zul
 	["{quest:1450}: {quest:2988}, opens {area:355}"] = "",
 	-- {npc:7884} Fraggar Thundermantle

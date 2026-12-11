@@ -72,26 +72,25 @@ return {
 
 	-- Step 15: Ride into Azshara
 	-- {zone:1447} Azshara
-	["Ride into {zone:1447}"] = "",
+	["Ride into {zone:1447}"] = "Въезжайте: {zone:1447}",
 	-- {npc:11548} Loh'atu · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Azshara Sentinels = {npc:11276} Azshara Sentinel
-	["Ride east along the road out of Splintertree. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "",
+	["Ride east along the road out of Splintertree. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "Езжайте на восток по дороге от Заставы Расщепленного Дерева. {npc:11548} ждет здесь: {area:1235}, чуть в стороне от дороги, в нескольких шагах к западу от места {area:3137} (Альянс): подходите с запада и держитесь подальше от часовых Азшары и Джарродена (элита).",
 
 	-- Step 16: Haldarr Encampment: kill these as you meet them
 	-- {area:1236} Haldarr Encampment
-	-- was: ["{area:2627}: kill these as you meet them"] = "{area:2627}: убивайте их по мере встречи"
-	["{area:1236}: kill these as you meet them"] = "",
-	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "",
+	["{area:1236}: kill these as you meet them"] = "{area:1236}: убивайте их по пути",
+	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "Призраки высокорожденных бродят по руинам чуть севернее святилища; сатиры из племени Халдарр стоят лагерем немного дальше на север.",
 	-- {npc:6117} Highborne Lichling · {area:1235} Shadowsong Shrine
-	["{npc:6117} walks around {area:1235}: look inside the circle on the map"] = "",
+	["{npc:6117} walks around {area:1235}: look inside the circle on the map"] = "{npc:6117} ходит по месту {area:1235}: ищите внутри круга на карте",
 
 	-- Step 17: Loh'atu
 	-- {npc:11548} Loh'atu · {area:3137} Talrendis Point
-	["Back to {npc:11548} at the shrine; stay west of the {area:3137} guards."] = "",
+	["Back to {npc:11548} at the shrine; stay west of the {area:3137} guards."] = "Вернитесь: {npc:11548}, у святилища; держитесь западнее стражи места {area:3137}.",
 
 	-- Step 18: Valormok
 	-- {area:1237} Valormok
-	["Follow the road north to {area:1237}, the Horde camp."] = "",
+	["Follow the road north to {area:1237}, the Horde camp."] = "Идите по дороге на север: {area:1237}, лагерь Орды.",
 	-- {npc:3621} Kurll · {quest:91488} Home on the Range · {area:1237} Valormok
 	["{npc:3621}: {quest:91488}, Mosshoof hides on the flats outside {area:1237}"] = "",
 	-- {npc:247473} Izvi Gildfizz · {quest:91569} Blue Gold

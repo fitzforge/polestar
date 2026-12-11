@@ -53,11 +53,11 @@ return {
 
 	-- Step 13: To Ironforge
 	-- {zone:1455} Ironforge
-	["To {zone:1455}"] = "",
+	["To {zone:1455}"] = "{zone:1455}(으)로",
 	-- {zone:1455} Ironforge · {zone:1457} Darnassus · {area:442} Auberdine
 	["Your Hearthstone is bound at {zone:1455}: hearth straight back to the inn from {zone:1457} instead of flying back to {area:442} and taking the boat."] = "",
 	-- {zone:1455} Ironforge
-	["{zone:1455} inn"] = "",
+	["{zone:1455} inn"] = "{zone:1455} 여관",
 
 	-- Step 14: Laris Geardawdle
 	-- {npc:9616} Laris Geardawdle
@@ -239,8 +239,7 @@ return {
 
 	-- Step 42: Dalson's Tears cauldron
 	-- {area:200} Dalson's Tears
-	-- was: ["{area:200} cauldron"] = "{area:200} 가마솥"
-	["{area:200} cauldron"] = "",
+	["{area:200} cauldron"] = "{area:200} 가마솥",
 	-- {area:200} Dalson's Tears · {object:177289} Scourge Cauldron
 	["Ride north-west to {area:200}: the {object:177289} stands just south-west of the farmhouse, and its Cauldron Lord beside it carries the key. Save the farmhouse's diary and outhouse keys for the pass back north at 55+."] = "",
 

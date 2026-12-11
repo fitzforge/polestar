@@ -130,7 +130,7 @@ return {
 
 	-- Step 23: Fly to Ratchet
 	-- {area:392} Ratchet
-	["Fly to {area:392}"] = "",
+	["Fly to {area:392}"] = "Vuela a {area:392}",
 	-- {area:1997} Bloodvenom Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer · {area:1099} Camp Mojache · {npc:7776} Talo Thornhoof · {npc:7775} Gregan Brewspewer
 	["Fly from {area:1997} to {area:392} for {npc:8496} and {npc:5901}, then south-west to {area:1099} for {npc:7776} and {npc:7775}."] = "",
 	-- {area:1997} Bloodvenom Post
@@ -138,20 +138,20 @@ return {
 
 	-- Step 24: Liv Rizzlefix
 	-- {area:392} Ratchet · {object:149036} Marvon's Chest
-	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "",
-	["Inside"] = "",
+	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "El taller de Liv está en el extremo norte de los muelles de {area:392}; {object:149036} está adentro.",
+	["Inside"] = "Adentro",
 
 	-- Step 25: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
-	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
+	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "{npc:5901} acampa en la orilla justo al sur de {area:392}, al borde del agua.",
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "",
+	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "El agua purificada va a {area:2479}, en {zone:1448}: guárdala para después.",
 
 	-- Step 26: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Fly to {area:1099}"] = "Vuela a {area:1099}",
 	-- {area:392} Ratchet
-	["{area:392} flight master"] = "",
+	["{area:392} flight master"] = "Maestro de vuelo de {area:392}",
 
 	-- Step 28: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth

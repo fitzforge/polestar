@@ -118,8 +118,7 @@ return {
 	["Boulderfist camp"] = "Boulderfist kampı",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor · {item:213422} Illegible Recipe · {npc:217300} Skonk
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	-- was: ["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "{area:272}'den doğuya çıkıp {area:1057}'dan geç ve yolu doğuya doğru takip et. Boulderfist Ogre ve Enforcer'lar (32-34) yolun kuzeyinde, {area:313} malikânesinin güneyinde kamp kurmuş; Enforcer'lar oradaki mağarada kalıyor."
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an {item:213422} for {npc:217300} later in this guide."] = "",
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an {item:213422} for {npc:217300}: take it if one drops, never farm for it."] = "",
 	["Below ground"] = "Yer altında",
 
 	-- Step 20: The Shards of Myzrael
@@ -163,12 +162,16 @@ return {
 	["South of Hammerfall, the Witherbark trolls hold the village in the hills. Axe Throwers guard the outer huts; the Witch Doctors and Headhunters hold the heart of the village. Careful: All three troll types flee for help at 15% health, which can pull more trolls from the nearby camps."] = "Hammerfall'un güneyinde Witherbark trolleri tepelerdeki köyü tutuyor. Axe Thrower'lar dıştaki kulübeleri koruyor; Witch Doctor ve Headhunter'lar köyün ortasını tutuyor. Dikkat: Üç trol türü de %15 canda yardım çağırmaya kaçar, bu da yakındaki kamplardan daha fazla trol çekebilir.",
 
 	-- Step 27: Skonk
-	-- {area:317} Witherbark Village · {npc:217300} Skonk · {item:213422} Illegible Recipe
-	["Just south-west of {area:317}, {npc:217300} stands on the hill overlooking the southern highlands: hand him the {item:213422} and take his shopping list for the loop ahead."] = "",
+	-- {item:213422} Illegible Recipe · {npc:217300} Skonk · {area:317} Witherbark Village
+	["Only if an {item:213422} dropped from the Boulderfist ogres: {npc:217300} stands on the hill south-west of {area:317} and opens a quick follow-up for the loop ahead."] = "",
 	-- {npc:217300} Skonk · {item:213526} Hybrid Haunch · {item:213527} Smuggler's Spice Blend · {area:327} Faldir's Cove
 	["{npc:217300}: {item:213526} north of West Binding and {item:213527} at {area:327}"] = "",
 
-	-- Step 28: Highland raptors and Plains Creepers
+	-- Step 28: Skonk: A Quick Grocery Run
+	-- {item:213422} Illegible Recipe · {npc:217300} Skonk
+	["If you already handed the {item:213422} to {npc:217300}, pick up his shopping list for the loop ahead."] = "",
+
+	-- Step 29: Highland raptors and Plains Creepers
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
 	["Highland raptors and Plains Creepers"] = "Highland raptorları ve Plains Creeper'lar",
 	-- {area:321} Hammerfall
@@ -178,7 +181,7 @@ return {
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
 	["{item:278225}, from Plains Creepers"] = "{item:278225}, Plains Creeper'lardan",
 
-	-- Step 29: Hammerfall
+	-- Step 30: Hammerfall
 	-- {area:321} Hammerfall
 	["Back north to {area:321}: the doctor stands at the south gate."] = "Kuzeye, {area:321}'a dön: doktor güney kapısında duruyor.",
 	-- {npc:12920} Doctor Gregory Victor
@@ -186,29 +189,29 @@ return {
 	-- {npc:2706} Tor'gan · {area:313} Northfold Manor
 	["{npc:2706}: {area:313} sits right beside the western circle on the loop ahead"] = "",
 
-	-- Step 30: The Stone of Outer Binding
+	-- Step 31: The Stone of Outer Binding
 	-- {object:2690} Stone of Outer Binding
 	["The {object:2690}"] = "{object:2690}",
 	["Head west; the outer circle stands in the middle of the highlands."] = "Batıya git; dış çember dağlık bölgenin ortasında duruyor.",
 
-	-- Step 31: Circle of West Binding
+	-- Step 32: Circle of West Binding
 	-- {area:1057} Thoradin's Wall
 	["The western circle is near {area:1057}, north-west of the outer one."] = "Batı çemberi, dış çemberin kuzeybatısında, {area:1057} yakınında.",
 
-	-- Step 32: Wild Gryphon
+	-- Step 33: Wild Gryphon
 	-- {area:1057} Thoradin's Wall · {npc:2347} Wild Gryphon · {npc:217300} Skonk · {item:213526} Hybrid Haunch
 	["Just north of the western circle on the ridge above {area:1057}, kill a {npc:2347} (40) for {npc:217300}'s {item:213526}."] = "",
 	-- {item:213526} Hybrid Haunch · {npc:2347} Wild Gryphon
 	["{item:213526}, from {npc:2347}"] = "",
 
-	-- Step 33: Northfold Manor
+	-- Step 34: Northfold Manor
 	-- {area:313} Northfold Manor · {npc:2706} Tor'gan
 	-- plural, as words: Bloodstone Amulets = {item:4495} Bloodstone Amulet
 	["Just east of the western circle, Syndicate Highwaymen and Mercenaries (30-33) hold {area:313}: loot ten Bloodstone Amulets for {npc:2706} before heading south to the inner circle."] = "",
 	-- {item:4495} Bloodstone Amulet
 	["{item:4495}, from Northfold Manor Syndicate"] = "",
 
-	-- Step 34: The Stone of Inner Binding
+	-- Step 35: The Stone of Inner Binding
 	-- {object:2702} Stone of Inner Binding
 	["The {object:2702}"] = "{object:2702}",
 	-- {area:313} Northfold Manor
@@ -216,23 +219,23 @@ return {
 	-- {area:321} Hammerfall
 	["The stone's next task needs Fozruk, a level 42 elite who roams west of {area:321}: leave it."] = "Taşın sıradaki görevi, {area:321}'un batısında dolaşan 42. seviye elit Fozruk'u gerektiriyor: alma.",
 
-	-- Step 35: Boulderfist Hall
+	-- Step 36: Boulderfist Hall
 	-- {area:316} Boulderfist Hall
 	["South-east to {area:316}: the Brutes camp outside and the Magus stand among them. Pull them one at a time."] = "",
 
-	-- Step 36: Fleshstalker raptors
+	-- Step 37: Fleshstalker raptors
 	["Fleshstalker raptors"] = "Fleshstalker raptorları",
 	-- {area:316} Boulderfist Hall
 	-- plural, as words: Highland Fleshstalkers = {npc:2561} Highland Fleshstalker
 	["Highland Fleshstalkers (36-37) hunt the southern highlands, a pack north of {area:316} and another on the plain to its west. Pull them one at a time."] = "Highland Fleshstalker'lar (36-37) dağlık bölgenin güneyinde avlanıyor: bir sürü {area:316}'un kuzeyinde, bir diğeri onun batısındaki ovada. Onları tek tek çek.",
 
-	-- Step 37: Go'shek Farm
+	-- Step 38: Go'shek Farm
 	["Go'shek Farm"] = "Go'shek Farm",
 	-- {npc:2733} Apothecary Jorell · {npc:217300} Skonk · {area:321} Hammerfall · {item:278462} Packaged Tonics
 	-- was: ["{npc:2733}'s lab shack stands at Go'shek Farm, north-east of the raptors' plain on the way back to {area:321}; the case of {item:278462} is inside."] = "{npc:2733}'in laboratuvar kulübesi, {area:321}'a dönüş yolunda raptor ovasının kuzeydoğusundaki Go'shek Farm'da; {item:278462} kutusu içeride."
 	["{npc:2733}'s lab shack stands at Go'shek Farm, north-east of {npc:217300} on the way back to {area:321}; the case of {item:278462} is inside."] = "",
 
-	-- Step 38: Back to Hammerfall
+	-- Step 39: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "{area:321} kasabasına geri dön",
 	-- {area:321} Hammerfall
@@ -242,63 +245,71 @@ return {
 	-- {npc:2792} Gor'mul
 	["{npc:2792}, by the gate"] = "{npc:2792}, kapının yanında",
 
-	-- Step 39: Boulderfist quests for a group
+	-- Step 40: No Honor Among Thieves
+	-- {npc:215655} Illari Duskfeather · {object:423569} Dropped Pouch · {item:212347} Illari's Key · {object:418855} Illari's Loot Cache
+	["South-east of Hammerfall on the eastern coast, speak with {npc:215655} (40) by the small farm to fight her for her {object:423569} and {item:212347}, then open {object:418855} right beside her."] = "",
+	-- {item:212347} Illari's Key · {npc:215655} Illari Duskfeather · {object:423569} Dropped Pouch
+	["{item:212347}, from {npc:215655}'s {object:423569}"] = "",
+
+	-- Step 41: Boulderfist quests for a group
 	["Boulderfist quests for a group"] = "Grup için Boulderfist görevleri",
 	-- {npc:2771} Drum Fel · {quest:678} Call to Arms · {npc:2772} Korin Fel · {quest:680} The Real Threat
 	["{npc:2771}'s next {quest:678} and {npc:2772}'s {quest:680} are the elite ogres (38-40) in Stromgarde's ogre quarter, on the same group trip as the Sigil."] = "{npc:2771}'in sıradaki {quest:678} görevi ve {npc:2772}'in {quest:680} görevi, Stromgarde'ın ogre mahallesindeki elit ogreler (38-40) için; Sigil ile aynı grup gezisinde yapılıyor.",
 	-- {npc:2772} Korin Fel
 	["{npc:2772}, beside him"] = "{npc:2772}, onun yanında",
 
-	-- Step 40: Stromgarde: Sigil of Strom
+	-- Step 42: Stromgarde: Sigil of Strom
 	-- {quest:639} Sigil of Strom
 	["Stromgarde: {quest:639}"] = "",
 	["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi)."] = "",
 
-	-- Step 41: Stromgarde: Boulderfist
+	-- Step 43: Stromgarde: Boulderfist
 	["Stromgarde: Boulderfist"] = "",
 	-- {area:325} Tower of Arathor · {npc:2773} Or'Kalar
 	-- plural, as words: Boulderfist Lords = {npc:2571} Boulderfist Lord
 	["In Stromgarde's western ogre quarter by the {area:325}: kill Boulderfist Lords and Magi (38-40, elite) and {npc:2773} in one of the roofless houses beside the tower. Skip solo."] = "",
 
-	-- Step 42: Faldir's Cove
+	-- Step 44: Faldir's Cove
 	-- {npc:2766} Lolo the Lookout
 	["Head south to the goblins' cove on the southern coast. {npc:2766} keeps watch on the cliff above it."] = "Güneye, güney kıyısındaki goblin koyuna git. {npc:2766} koyun üstündeki uçurumda nöbet tutuyor.",
 
-	-- Step 43: Professor Phizzlethorpe
+	-- Step 45: Professor Phizzlethorpe
 	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "Profesöre tepeden yukarı, koyun üstündeki mağaraya kadar eşlik et ve o çalışırken onu koru. Orada iki 40. seviye su elementali ona pusu kurar ve Frost hasarına bağışıklar. Onları ondan uzakta, mağara ağzında tut: dövüş mağaranın içinde olursa çalışmak yerine savaşa katılır ve daha fazla elemental gelmeye devam eder.",
 
-	-- Step 45: The Drowned Reef: kill these as you meet them
+	-- Step 47: The Drowned Reef: kill these as you meet them
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: karşına çıktıkça bunları öldür",
-	-- {npc:217300} Skonk · {item:213527} Smuggler's Spice Blend
 	-- plural, as words: Daggerspine Raiders = {npc:2595} Daggerspine Raider
-	-- was: ["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "Dikkat: Koyun batısında Daggerspine Raider ve Sorceress'ler (38-40) sahilde birbirine yakın duruyor: onları tek tek çek. İki batık gemi kıyının açığındaki sığ suda; haritalar ve seyir defterleri içlerinde, mücevherler ise batıkların çevresinde deniz tabanında.\nDikkat: Haritalar ve seyir defterleri batıkların derinlerinde: nefes çubuğunu izle ve aralarda yüzeye çık; bir su altında nefes iksiri işi kolaylaştırır."
-	["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks, and {npc:217300}'s {item:213527} sits on the reef edge at 21.3,84.0.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "Dikkat: Koyun batısında Daggerspine Raider ve Sorceress'ler (38-40) sahilde birbirine yakın duruyor: onları tek tek çek. İki batık gemi kıyının açığındaki sığ suda; haritalar ve seyir defterleri içlerinde, mücevherler ise batıkların çevresinde deniz tabanında.\nDikkat: Haritalar ve seyir defterleri batıkların derinlerinde: nefes çubuğunu izle ve aralarda yüzeye çık; bir su altında nefes iksiri işi kolaylaştırır.",
 	-- {npc:2779} Prince Nazjak
 	["Underwater, clear of {npc:2779}"] = "",
 	["Underwater"] = "Su altında",
 
-	-- Step 46: Faldir's Cove
+	-- Step 48: The Drowned Reef: Smuggler's Spice Blend
+	-- {npc:217300} Skonk · {item:213527} Smuggler's Spice Blend
+	["{npc:217300}'s {item:213527} sits on the reef edge west of the cove."] = "",
+
+	-- Step 49: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
 	["for {npc:2487} in {area:35}, around level 41"] = "{area:35}'deki {npc:2487} için, 41. seviye civarında",
-
-	-- Step 47: Skonk: Taste Testing
-	-- {area:327} Faldir's Cove · {npc:217300} Skonk · {area:880} Thandol Span
-	["Head north-east out of {area:327} to {npc:217300}'s hill to hand in his ingredients and taste his stew before heading south-west to the {area:880}."] = "",
 	-- {area:880} Thandol Span · {zone:1437} Wetlands · {zone:1418} Badlands
 	["The next guide crosses the {area:880} into the {zone:1437} and heads for the {zone:1418}."] = "Sonraki rehber {area:880} köprüsünden {zone:1437} bölgesine geçiyor ve {zone:1418} bölgesine yöneliyor.",
 
-	-- Step 48: Back to Hammerfall: Sigil of Strom
+	-- Step 50: Skonk: Taste Testing
+	-- {area:327} Faldir's Cove · {npc:217300} Skonk · {area:880} Thandol Span
+	["Head north-east out of {area:327} to {npc:217300}'s hill to hand in his ingredients and taste his stew before heading south-west to the {area:880}."] = "",
+
+	-- Step 52: Back to Hammerfall: Sigil of Strom
 	-- {area:321} Hammerfall · {quest:639} Sigil of Strom
 	["Back to {area:321}: {quest:639}"] = "",
 	-- {area:321} Hammerfall · {area:880} Thandol Span
 	["Only if you ran Stromgarde with a group: back to {area:321} for its hand-ins, then on to the {area:880}."] = "Yalnızca Stromgarde'ı bir grupla yaptıysan: teslimler için {area:321}'a dön, sonra {area:880} köprüsüne devam et.",
 
-	-- Step 49: Back to Hammerfall: Call to Arms
+	-- Step 53: Back to Hammerfall: Call to Arms
 	-- {area:321} Hammerfall · {quest:679} Call to Arms
 	["Back to {area:321}: {quest:679}"] = "",
 
-	-- Step 50: Back to Hammerfall: The Real Threat
+	-- Step 54: Back to Hammerfall: The Real Threat
 	-- {area:321} Hammerfall · {quest:680} The Real Threat
 	["Back to {area:321}: {quest:680}"] = "",
 

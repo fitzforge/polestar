@@ -41,6 +41,7 @@ return {
 
 	-- Step 6: Azshara: kill these as you meet them
 	-- {zone:1447} Azshara
+	-- was: ["{area:197}: kill these as you meet them"] = "{area:197}: 만나는 대로 처치하세요"
 	["{zone:1447}: kill these as you meet them"] = "",
 	-- {npc:222478} Sentinel Keldara Sunblade
 	["The Highborne ghosts haunt the ruins around the shrine; the Haldarr satyrs hold the camp just north of it. {npc:222478} is held in the satyrs' camp: free her and walk her out."] = "명가 유령들이 제단 주변 폐허를 떠돌고, 할다르 사티로스가 그 바로 북쪽 야영지를 차지하고 있습니다. {npc:222478}은(는) 사티로스 야영지에 붙잡혀 있습니다: 풀어 주고 밖까지 호위하세요.",
@@ -194,6 +195,7 @@ return {
 
 	-- Step 39: Blasted Lands: kill these as you meet them
 	-- {zone:1419} Blasted Lands
+	-- was: ["{area:197}: kill these as you meet them"] = "{area:197}: 만나는 대로 처치하세요"
 	["{zone:1419}: kill these as you meet them"] = "",
 	-- {zone:1419} Blasted Lands · {npc:5982} Black Slayer · {npc:221740} Calefactus the Unleashed · {npc:247015} Vek'zol · {npc:8301} Clack the Reaver · {npc:8298} Akubar the Seer · {area:1440} Serpent's Coil · {item:8244} Flawless Draenethyst Sphere
 	-- plural, as words: Starving Snickerfangs = {npc:5984} Starving Snickerfang · Scorpok Stingers = {npc:5988} Scorpok Stinger · Ashmane Boars = {npc:5992} Ashmane Boar · Redstone Basilisks = {npc:5990} Redstone Basilisk · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
@@ -226,7 +228,7 @@ return {
 	-- {area:2418} Morgan's Vigil
 	["Fly to {area:2418}"] = "{area:2418}(으)로 날아가기",
 	-- {area:1438} Nethergarde Keep
-	["{area:1438} flight master"] = "",
+	["{area:1438} flight master"] = "{area:1438} 비행 조련사",
 
 	-- Step 44: Fly to Lakeshire
 	-- {area:69} Lakeshire
@@ -297,7 +299,7 @@ return {
 
 	-- Step 62: Fly to Talrendis Point
 	-- {area:3137} Talrendis Point
-	["Fly to {area:3137}"] = "",
+	["Fly to {area:3137}"] = "{area:3137}(으)로 날아가기",
 	-- {area:442} Auberdine · {area:3137} Talrendis Point · {zone:1447} Azshara · {zone:1448} Felwood · {zone:1457} Darnassus
 	["The boat lands in {area:442}: fly straight to {area:3137} in {zone:1447}. Erelas, Jenal and Gracina take their deliveries on the {zone:1448} guide's {zone:1457} stop, which goes there anyway."] = "",
 	-- {area:442} Auberdine

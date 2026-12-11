@@ -70,11 +70,11 @@ step Tokal
   when !turnedin 79236
   zone Stranglethorn Vale
   tip Tokal, whom Bibbly sent you to find, waits by the Salty Sailor Tavern. He asks for a Cherry Grog: Nixxrax Fillamug sells it inside the tavern, a few steps away.
-  turnin 79235                        -- Tokal
-  accept 79236
+  turnin 79235 "On the Lam"                        -- Tokal
+  accept 79236 "Cherry for Your Thoughts?"
   buy 4600 x1 npc 2832                -- Cherry Grog, from Nixxrax Fillamug
-  turnin 79236                        -- Tokal
-  accept 79242                        -- Tokal: No Honor Among Thieves, on the eastern coast of Arathi Highlands in 30-40/05
+  turnin 79236 "Cherry for Your Thoughts?"                        -- Tokal
+  accept 79242 "No Honor Among Thieves"                        -- Tokal: No Honor Among Thieves, on the eastern coast of Arathi Highlands in 30-40/05
 
 step Booty Bay
   zone Stranglethorn Vale

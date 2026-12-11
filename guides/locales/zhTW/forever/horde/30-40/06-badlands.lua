@@ -122,8 +122,7 @@ return {
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar
 	["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "向西回到{area:340}。{npc:5394}在{area:340}的上層，就在飛行管理員上方高處：沿坡道上去，箭頭分不清層數。",
 	-- {area:340} Kargath · {object:3202} Grom'gol
-	-- was: ["The next guide flies from {area:340} to {object:3202}."] = "下一篇指南從{area:340}飛往{object:3202}。"
-	["The next guide flies from {area:340} to {object:3202}."] = "",
+	["The next guide flies from {area:340} to {object:3202}."] = "下一篇指南從{area:340}飛往{object:3202}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Keep north on the road; the chest lies in the {area:1517} dig site, at the foot of the ruins north-west of the road."] = "沿著道路繼續向北；箱子在{area:1517}挖掘場，位於道路西北方遺跡的底部。",

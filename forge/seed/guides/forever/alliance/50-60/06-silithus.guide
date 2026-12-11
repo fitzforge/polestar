@@ -32,7 +32,7 @@ step Innkeeper Vizzie
   when turnedin 93197
   zone Winterspring
   tip Back from Mount Hyjal in Everlook: Innkeeper Vizzie's mail went astray in the hills east of town, where the Ice Thistle yetis carry it off.
-  accept 93406                        -- Innkeeper Vizzie
+  accept 93406 "Unfrozen Deliveries"                        -- Innkeeper Vizzie
 
 step Everlook
   when zone "Winterspring"
@@ -41,7 +41,7 @@ step Everlook
   accept 6606                         -- Harlo Wigglesworth
   turnin 6606                         -- Witch Doctor Mau'ari
   accept 969                          -- Witch Doctor Mau'ari
-  accept 92859                        -- Evie Whirlbrew: Chimaera Fur and Owl Feathers
+  accept 92859 "Shroud of the Winter Wilds"                        -- Evie Whirlbrew: Chimaera Fur and Owl Feathers
 
 step Missing Mail and Chimaera Fur
   when zone "Winterspring"
@@ -109,9 +109,9 @@ step Winterspring Owls
 step Everlook hand-ins
   when zone "Winterspring"
   zone Winterspring
-  turnin 93406                        -- Innkeeper Vizzie
+  turnin 93406 "Unfrozen Deliveries"                        -- Innkeeper Vizzie
   turnin 969                          -- Witch Doctor Mau'ari
-  turnin 92859                        -- Evie Whirlbrew
+  turnin 92859 "Shroud of the Winter Wilds"                        -- Evie Whirlbrew
 
 step Umi Rumplesnicker
   when complete 977
@@ -218,13 +218,13 @@ step Into Azshara: Talrendis Point
   when turnedin 88807
   zone Azshara
   tip Ride south out of Felwood into Ashenvale and east along the road to Talrendis Point in Azshara.
-  accept 88812                        -- Commander Truesong: Reclaiming Ravencrest
+  accept 88812 "Reclaiming Ravencrest"                        -- Commander Truesong: Reclaiming Ravencrest
 
 step Saria Fairmoon
   when turnedin 89037
   zone Azshara
   tip Ride north-east to Saria Fairmoon overlooking the Shattered Strand for A Monumental Task.
-  accept 89038                        -- Saria Fairmoon: Mark of the Queen at Ravencrest Monument
+  accept 89038 "A Monumental Task"                        -- Saria Fairmoon: Mark of the Queen at Ravencrest Monument
 
 step Ravencrest Monument
   when onquest 88812,89038
@@ -238,28 +238,28 @@ step Saria Fairmoon: Your Final Reward
   when complete 89038
   zone Azshara
   tip Ride back north-west to Saria Fairmoon: she springs an ambush on Your Final Reward, then loot her knapsack beside camp for Commander Truesong.
-  turnin 89038                        -- Saria Fairmoon
-  accept 89053                        -- Saria Fairmoon
-  turnin 89053                        -- Saria's Knapsack
-  accept 89470                        -- Saria's Knapsack: Ill Tidings
+  turnin 89038 "A Monumental Task"                        -- Saria Fairmoon
+  accept 89053 "Your Final Reward"                        -- Saria Fairmoon
+  turnin 89053 "Your Final Reward"                        -- Saria's Knapsack
+  accept 89470 "Ill Tidings"                        -- Saria's Knapsack: Ill Tidings
 
 step Talrendis Point
   when complete 88812
   zone Azshara
   tip Ride west back to Commander Truesong at Talrendis Point.
-  turnin 88812                        -- Commander Truesong
+  turnin 88812 "Reclaiming Ravencrest"                        -- Commander Truesong
 
 step Talrendis Point: Ill Tidings
   when onquest 89470
   zone Azshara
-  turnin 89470                        -- Commander Truesong
+  turnin 89470 "Ill Tidings"                        -- Commander Truesong
 
 step Commander Truesong: The Head of the Serpent
   when turnedin 88809
   when turnedin 88812
   when turnedin 89470
   zone Azshara
-  accept 88813                        -- Commander Truesong: Warlord Krellian in the Ruins of Eldarath
+  accept 88813 "The Head of the Serpent"                        -- Commander Truesong: Warlord Krellian in the Ruins of Eldarath
 
 step Warlord Krellian
   when onquest 88813
@@ -271,7 +271,7 @@ step Talrendis Point: The Head of the Serpent
   when complete 88813
   zone Azshara
   tip Back west to Commander Truesong, then fly south to Gadgetzan or Marshal's Refuge.
-  turnin 88813                        -- Commander Truesong
+  turnin 88813 "The Head of the Serpent"                        -- Commander Truesong
 
 step Fly to Gadgetzan
   when onquest 4005

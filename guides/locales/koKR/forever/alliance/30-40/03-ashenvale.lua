@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Tram to Ironforge
 	-- {zone:1455} Ironforge
-	["Tram to {zone:1455}"] = "",
+	["Tram to {zone:1455}"] = "지하철을 타고 {zone:1455}(으)로",
 
 	-- Step 2: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor

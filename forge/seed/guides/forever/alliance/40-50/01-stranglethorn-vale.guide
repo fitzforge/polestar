@@ -639,7 +639,7 @@ step Fly to Darkshire
 
 step Darkshire
   zone Duskwood
-  tip Supplies for Nethergarde is a 1-hour real-time crate timer: the Swamp of Sorrows loop to Nethergarde Keep takes under 30 minutes, so take it when riding straight through now (leave it if you plan to log off or detour).
+  tip Supplies for Nethergarde is a 1-hour real-time crate timer: the Swamp of Sorrows loop to Nethergarde Keep takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour).
   turnin 1477                         -- Watchmaster Sorigal, by the flight master
   accept 1395                         -- Watchmaster Sorigal: Supplies for Nethergarde, handed in at Quartermaster Lungertz after the swamp (1-hour crate)
 

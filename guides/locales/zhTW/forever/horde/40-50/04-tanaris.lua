@@ -16,8 +16,7 @@ return {
 	-- {area:1099} Camp Mojache · {area:976} Gadgetzan
 	["Coming from {area:1099}: fly straight to {area:976}."] = "",
 	-- {area:1099} Camp Mojache
-	-- was: ["{area:1099} flight master"] = "{area:1099}飛行管理員"
-	["{area:1099} flight master"] = "",
+	["{area:1099} flight master"] = "{area:1099}飛行管理員",
 
 	-- Step 2: Fly to Gadgetzan
 	-- {zone:1445} Dustwallow Marsh · {area:496} Brackenwall Village · {area:976} Gadgetzan
@@ -87,7 +86,7 @@ return {
 	["South-west of the {area:1938}, on the way west to {quest:3362}, the Dunemaul ogres hold their compound: the Brutes (46-48) and Enforcers (45-47) fill it, {npc:12046} (49) stands at its eastern end. Any Dunemaul ogre can drop Bilgewhizzle's {item:278186}.\nCareful: {npc:12046} is one to two levels above you here, and the Ogre Mages and Warlocks (46-48) cast from range: pull from the compound's edge, one at a time, and leave {npc:12046} for last with full health."] = "",
 	["Below ground"] = "地下",
 	-- {item:278186} Brilliantly Polished Bangle
-	["{item:278186}, from any Dunemaul ogre"] = "",
+	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}，任何砂槌巨魔都會掉落",
 
 	-- Step 19: Thistleshrub Valley: kill these as you meet them
 	-- {quest:3362} Thistleshrub Valley
@@ -111,7 +110,7 @@ return {
 
 	-- Step 22: Steamwheedle Port
 	-- {npc:5955} Tooga
-	["{npc:5955}, beside her: Oasis"] = "",
+	["{npc:5955}, beside her: Oasis"] = "{npc:5955}，在她旁邊：綠洲",
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "",
 

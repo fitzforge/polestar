@@ -28,9 +28,9 @@ return {
 
 	-- Step 6: Jenal: Un'Goro Soil
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave
-	["{npc:9047} waits in the {area:1658}, west of the druids' building."] = "",
+	["{npc:9047} waits in the {area:1658}, west of the druids' building."] = "{npc:9047}, Druid binasının batısındaki {area:1658}'de bekliyor.",
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave · {quest:3764} Un'Goro Soil
-	["{npc:9047}, in the {area:1658}: {quest:3764}"] = "",
+	["{npc:9047}, in the {area:1658}: {quest:3764}"] = "{npc:9047}, {area:1658}'de: {quest:3764}",
 
 	-- Step 8: Arch Druid Fandral Staghelm
 	-- {area:1658} Cenarion Enclave · {npc:4217} Mathrengyl Bearwalker
@@ -52,11 +52,11 @@ return {
 
 	-- Step 13: To Ironforge
 	-- {zone:1455} Ironforge
-	["To {zone:1455}"] = "",
+	["To {zone:1455}"] = "{zone:1455}'a",
 	-- {zone:1455} Ironforge · {zone:1457} Darnassus · {area:442} Auberdine
 	["Your Hearthstone is bound at {zone:1455}: hearth straight back to the inn from {zone:1457} instead of flying back to {area:442} and taking the boat."] = "",
 	-- {zone:1455} Ironforge
-	["{zone:1455} inn"] = "",
+	["{zone:1455} inn"] = "{zone:1455} hanı",
 
 	-- Step 14: Laris Geardawdle
 	-- {npc:9616} Laris Geardawdle

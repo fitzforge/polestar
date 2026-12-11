@@ -319,7 +319,7 @@ return {
 
 	-- Step 67: Tram to Stormwind
 	-- {zone:1453} Stormwind
-	["Tram to {zone:1453}"] = "",
+	["Tram to {zone:1453}"] = "지하철을 타고 {zone:1453}(으)로",
 
 	-- Step 68: Elling Trias
 	-- {object:2096} Trade District

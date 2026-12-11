@@ -141,20 +141,20 @@ return {
 
 	-- Step 24: Liv Rizzlefix
 	-- {area:392} Ratchet · {object:149036} Marvon's Chest
-	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "",
-	["Inside"] = "",
+	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "Мастерская Лив – в северном конце пристани ({area:392}); {object:149036} стоит внутри.",
+	["Inside"] = "Внутри",
 
 	-- Step 25: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "",
+	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "Очищенную воду нужно отнести сюда: {area:2479} ({zone:1448}) – сохраните на потом.",
 
 	-- Step 26: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Fly to {area:1099}"] = "Летите сюда: {area:1099}",
 	-- {area:392} Ratchet
-	["{area:392} flight master"] = "",
+	["{area:392} flight master"] = "Распорядитель полетов: {area:392}",
 
 	-- Step 28: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth

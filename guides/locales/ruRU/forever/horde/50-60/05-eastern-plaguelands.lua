@@ -24,7 +24,7 @@ return {
 
 	-- Step 4: Dalson's Tears farmhouse
 	-- {area:200} Dalson's Tears
-	["{area:200} farmhouse"] = "",
+	["{area:200} farmhouse"] = "Дом фермы: {area:200}",
 	-- {area:200} Dalson's Tears · {npc:10816} Wandering Skeleton · {npc:10836} Farmer Dalson
 	["While at {area:200}, the diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A {npc:10816} (55) carries the outhouse key; {npc:10836} (56) comes out when you open the outhouse and carries the cabinet key."] = "",
 

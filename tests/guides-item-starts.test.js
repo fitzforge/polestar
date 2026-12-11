@@ -29,6 +29,7 @@ const skip = lua ? false : 'no Lua 5.1 (lua5.1 or luajit)';
 
 // "<guide id> <quest>": why that accept is not folded into a collect of its item.
 const UNFOLDED = {
+	'forever/40-50/shendralas 93568': 'the collar is collected on the Prowlers step right before Liranne and kept as the quest objective, so accept and turn-in sit together at Liranne',
 	'forever/alliance/02-westfall 184': 'a chance drop in Elwynn, optional: its note says to right-click it if it dropped',
 	'forever/alliance/02-westfall 1642': 'the tome comes from the hand-in right before it, at the same NPC: nothing to get first',
 	'forever/alliance/03-darkshore-return 968': 'a chance drop, optional: its note says to right-click it if it dropped',
@@ -36,7 +37,6 @@ const UNFOLDED = {
 	'forever/alliance/07-thousand-needles 79362': 'a chance drop of the Lost Knights (#4178), optional: its note says to right-click it if it dropped',
 	'forever/alliance/07-thousand-needles 79363': 'a chance drop of the Lost Defenders (#4178), optional: its note says to right-click it if it dropped',
 	'forever/alliance/30-40/04-stranglethorn-vale 635': "a rare's drop four levels over the player, optional: its note says to leave him unless grouped",
-	'forever/alliance/40-50/01b-riverglades 94885': 'a chance drop, optional: its note says to take it only if it dropped',
 	'forever/alliance/dwarf/01-dun-morogh 1646': 'the tome comes from the quest before it, handed over by its giver: nothing to get first',
 	'forever/horde/40-50/04-tanaris 654': 'the power source is handed over by a quest (Another Power Source? right before it): nothing to get first',
 };

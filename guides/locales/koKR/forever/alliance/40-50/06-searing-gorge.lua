@@ -8,12 +8,11 @@
 return {
 	-- Step 1: To Ironforge
 	-- {zone:1455} Ironforge
-	-- was: ["To {zone:1455}"] = "{zone:1455}(으)로"
-	["To {zone:1455}"] = "",
+	["To {zone:1455}"] = "{zone:1455}(으)로",
 	-- {zone:1455} Ironforge · {zone:1425} Hinterlands · {area:144} Thelsamar
 	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn for the short gryphon flight to {area:144}."] = "",
 	-- {zone:1455} Ironforge
-	["{zone:1455} inn"] = "",
+	["{zone:1455} inn"] = "{zone:1455} 여관",
 
 	-- Step 2: Fly to Thelsamar
 	-- {area:144} Thelsamar
@@ -172,12 +171,11 @@ return {
 
 	-- Step 46: Fly to Nethergarde Keep
 	-- {area:1438} Nethergarde Keep
-	["Fly to {area:1438}"] = "",
+	["Fly to {area:1438}"] = "{area:1438}(으)로 날아가기",
 	-- {area:1438} Nethergarde Keep · {npc:9916} Jarquia · {zone:1435} Swamp of Sorrows
 	["Fly down to {area:1438} to pick up {npc:9916}'s blade and Cortello's scroll in the {zone:1435} on your way to Kalimdor."] = "",
 	-- {zone:1455} Ironforge
-	-- was: ["{zone:1455} flight master"] = "{zone:1455} 비행 조련사"
-	["{zone:1455} flight master"] = "",
+	["{zone:1455} flight master"] = "{zone:1455} 비행 조련사",
 
 	-- Step 47: Jarquia
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:9916} Jarquia · {item:11723} Goodsteel's Balanced Flameberge
@@ -195,7 +193,7 @@ return {
 	-- {zone:1430} Deadwind Pass · {area:42} Darkshire · {area:150} Menethil Harbor
 	["Ride west through {zone:1430} to {area:42} for the flight to {area:150}."] = "",
 	-- {area:42} Darkshire
-	["{area:42} flight master"] = "",
+	["{area:42} flight master"] = "{area:42} 비행 조련사",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Carry the {object:149047} south along the rim of the Cauldron and light the four Sentry Braziers, from the south-west round to the south-east."] = "{object:149047}을(를) 들고 용광로 가장자리를 따라 남쪽으로 가서, 남서쪽부터 남동쪽까지 돌며 감시용 화로 네 개에 불을 붙이십시오.",

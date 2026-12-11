@@ -539,8 +539,7 @@ return {
 
 	-- Step 120: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
-	-- was: ["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901} ждет на холме к югу (ориентир: {area:392}), по пути на север."
-	["{npc:5901} waits on the hill south of {area:392}."] = "",
+	["{npc:5901} waits on the hill south of {area:392}."] = "{npc:5901} ждет на холме к югу (ориентир: {area:392}).",
 
 	-- Step 121: The Crossroads
 	-- {area:392} Ratchet

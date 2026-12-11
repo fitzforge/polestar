@@ -22,7 +22,7 @@ return {
 	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "",
 
 	-- Step 4: Witherbark villages
-	["Witherbark villages"] = "",
+	["Witherbark villages"] = "Aldeias Cascasseca",
 	-- {area:352} Zun'watha · {npc:5634} Rhapsody Shindigger · {area:1885} Hiri'watha · {npc:270772} Witch Doctor Ti'ik
 	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east. Every Witherbark troll can drop a necklace.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: take the necklaces from the trolls outside."] = "",
 
@@ -30,7 +30,7 @@ return {
 	-- {area:348} Aerie Peak · {quest:2989} The Altar of Zul
 	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "",
 	-- {npc:7884} Fraggar Thundermantle
-	["{npc:7884}, inside"] = "",
+	["{npc:7884}, inside"] = "{npc:7884}, lá dentro",
 	-- {npc:5636} Gryphon Master Talonaxe
 	["{npc:5636}, inside"] = "{npc:5636}, lá dentro",
 
@@ -149,42 +149,42 @@ return {
 	["{area:43}: kill these as you meet them"] = "{area:43}: vá matando estes pelo caminho",
 	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks also drop {quest:95385} for {npc:260873}. Half-Buried Bottles also wash up along this beach: loot them until you find a {item:4098} for {npc:2634} on {area:297} just off the coast."] = "",
+	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "",
 	-- {quest:95385} Torn Mystical Scroll
 	-- plural, as words: Bloodsail Warlocks = {npc:1564} Bloodsail Warlock
-	["{quest:95385}, from the Bloodsail Warlocks"] = "",
+	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "",
 	-- {item:4098} Carefully Folded Note
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["{item:4098}, from Half-Buried Bottles along the shore"] = "",
+	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "",
 
 	-- Step 27: Princess Poobah
 	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
 	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "",
 
-	-- Step 29: The Bloodsail captains
+	-- Step 30: The Bloodsail captains
 	["The Bloodsail captains"] = "Os capitães da Vela Sangrenta",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
 	-- was: ["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "Os três navios da Vela Sangrenta estão ancorados ao largo da costa, logo ao sul de {area:35}: {npc:2550} (45) e {npc:2548} (46) nos conveses mais próximos, {npc:2546} (48) na nau capitânia, cada um com uma tripulação de 42-45 piratas. Nade até lá, limpe cada convés a partir da borda e puxe um de cada vez."
-	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time, and pick up {quest:624} from the lower deck of one of the ships."] = "",
+	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "",
 	-- {quest:624} Cortello's Riddle
-	["{quest:624}, on a lower deck of one of the three ships"] = "",
+	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "",
 
-	-- Step 31: Bloodsail Trunk
+	-- Step 32: Bloodsail Trunk
 	["Bloodsail Trunk"] = "",
 	-- {area:35} Booty Bay
 	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "",
 
-	-- Step 32: Naga Explorers
+	-- Step 33: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "Exploradores Nagas",
 	["Leave town by the tunnel and ride north along the coast past the Bloodsail camp: the naga comb the beaches beyond it and drop the reeds."] = "Saia da cidade pelo túnel e cavalgue para o norte pela costa, passando o acampamento da Vela Sangrenta: as nagas vasculham as praias além dele e derrubam os juncos.",
 
-	-- Step 33: Zanzil's village
+	-- Step 34: Zanzil's village
 	["Zanzil's village"] = "Aldeia de Zanzil",
 	-- {npc:2537} Chucky "Ten Thumbs"
 	["Ride on north along the coast to Zanzil's village. Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "Siga para o norte pela costa até a aldeia de Zanzil. Qualquer seguidor de Zanzil pode derrubar a mistura; {npc:2537} anda pelo sul do acampamento.",
 
-	-- Step 34: Maury "Club Foot" Wilkins and Jon-Jon
+	-- Step 35: Maury "Club Foot" Wilkins and Jon-Jon
 	-- {npc:2535} Maury "Club Foot" Wilkins
 	-- was: ["{npc:2535} and {npc:2536}"] = "{npc:2535} e {npc:2536}"
 	["{npc:2535} and Jon-Jon"] = "",
@@ -193,20 +193,20 @@ return {
 	-- {item:3925} Jon-Jon's Golden Spyglass · {npc:2536} Jon-Jon the Crow
 	["{item:3925}, from {npc:2536}"] = "",
 
-	-- Step 35: Gorilla hills
+	-- Step 36: Gorilla hills
 	["Gorilla hills"] = "Colinas dos gorilas",
 	-- {area:35} Booty Bay · {npc:1449} Witch Doctor Unbagwa
 	-- plural, as words: Gorilla Fangs = {item:2799} Gorilla Fang · Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["Ride back south-east to the Mistvale gorilla hills above {area:35}. {npc:1449} sits among the gorillas: take ten Gorilla Fangs from the Elder Mistvale Gorillas first."] = "Volte para o sudeste até as colinas dos gorilas do Vale da Névoa, acima de {area:35}. {npc:1449} fica entre os gorilas: pegue antes dez Presas de Gorila dos Gorilas Anciãos do Vale da Névoa.",
 
-	-- Step 36: Unbagwa's ritual
+	-- Step 37: Unbagwa's ritual
 	["Unbagwa's ritual"] = "O ritual de Unbagwa",
 	-- {npc:1514} Mokk the Savage
 	["Hand in the fangs and stay: three waves of gorillas (41-42) come, {npc:1514} (44) last.\nCareful: three waves come back to back with little rest between: start at full health and mana near Unbagwa."] = "",
 	-- {npc:1449} Witch Doctor Unbagwa · {area:1742} Spirit Den
 	["{npc:1449}, inside {area:1742}"] = "{npc:1449}, dentro de {area:1742}",
 
-	-- Step 38: Booty Bay
+	-- Step 39: Booty Bay
 	["Ride back down to town."] = "Cavalgue de volta para baixo até a cidade.",
 	-- {npc:2616} Privateer Groy
 	["for {npc:2616} in Theramore: keep it, the Un'Goro guide lands there"] = "para {npc:2616} em Theramore: guarde-o, o guia de Un'Goro chega lá",
@@ -214,15 +214,15 @@ return {
 	["{npc:2498}'s next Zanzil errand starts in {zone:1441}: skip it."] = "A próxima tarefa de {npc:2498} sobre Zanzil começa em {zone:1441}: pule-a.",
 	["MacKinley's next task sends you after elite ogres: skip it."] = "A próxima tarefa de MacKinley manda você atrás de ogros elite: pule-a.",
 
-	-- Step 39: Fin Fizracket
+	-- Step 40: Fin Fizracket
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, by the inn"] = "",
 
-	-- Step 41: Monogrammed Sash
+	-- Step 42: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "São monstros elite: vale a pena formar grupo, procure gente para ir junto. {quest:8552} pede um grupo de 2. Se estiver sozinho, pule: a rota faz você recuperar a XP matando monstros.",
 
-	-- Step 45: Negolash's bait
+	-- Step 46: Negolash's bait
 	-- {npc:1494} Negolash
 	["{npc:1494}'s bait"] = "a isca de {npc:1494}",
 	-- {npc:1494} Negolash · {quest:619} Enticing Negolash · {area:35} Booty Bay · {item:4595} Junglevine Wine · {npc:2832} Nixxrax Fillamug
@@ -233,7 +233,7 @@ return {
 	-- {object:2289} Ruined Lifeboat · {npc:1494} Negolash
 	["{object:2289}: the food goes in, {npc:1494} comes"] = "{object:2289}: a comida vai nela, {npc:1494} vem",
 
-	-- Step 46: Facing Negolash
+	-- Step 47: Facing Negolash
 	-- {npc:1494} Negolash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "São monstros elite: vale a pena formar grupo, procure gente para ir junto. {npc:1494} (elite nível 52) pede um grupo de 2. Se estiver sozinho, pule: a rota faz você recuperar a XP matando monstros.",
 

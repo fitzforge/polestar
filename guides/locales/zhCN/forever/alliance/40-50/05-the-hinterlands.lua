@@ -22,7 +22,7 @@ return {
 	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "",
 
 	-- Step 4: Witherbark villages
-	["Witherbark villages"] = "",
+	["Witherbark villages"] = "枯木村庄",
 	-- {area:352} Zun'watha · {npc:5634} Rhapsody Shindigger · {area:1885} Hiri'watha · {npc:270772} Witch Doctor Ti'ik
 	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east. Every Witherbark troll can drop a necklace.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: take the necklaces from the trolls outside."] = "",
 
@@ -30,7 +30,7 @@ return {
 	-- {area:348} Aerie Peak · {quest:2989} The Altar of Zul
 	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "",
 	-- {npc:7884} Fraggar Thundermantle
-	["{npc:7884}, inside"] = "",
+	["{npc:7884}, inside"] = "{npc:7884}：在屋内",
 	-- {npc:5636} Gryphon Master Talonaxe
 	["{npc:5636}, inside"] = "{npc:5636}：在屋内",
 
@@ -150,42 +150,42 @@ return {
 	["{area:43}: kill these as you meet them"] = "{area:43}：沿途击杀以下目标",
 	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks also drop {quest:95385} for {npc:260873}. Half-Buried Bottles also wash up along this beach: loot them until you find a {item:4098} for {npc:2634} on {area:297} just off the coast."] = "",
+	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "",
 	-- {quest:95385} Torn Mystical Scroll
 	-- plural, as words: Bloodsail Warlocks = {npc:1564} Bloodsail Warlock
-	["{quest:95385}, from the Bloodsail Warlocks"] = "",
+	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "",
 	-- {item:4098} Carefully Folded Note
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["{item:4098}, from Half-Buried Bottles along the shore"] = "",
+	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "",
 
 	-- Step 27: Princess Poobah
 	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
 	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "",
 
-	-- Step 29: The Bloodsail captains
+	-- Step 30: The Bloodsail captains
 	["The Bloodsail captains"] = "血帆船长",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
 	-- was: ["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "三艘血帆海盗船停泊在{area:35}正南方的近海：{npc:2550}（45级）和{npc:2548}（46级）在较近的两艘船上，{npc:2546}（48级）在旗舰上，每艘船都有42-45级的海盗船员。游过去，从甲板边缘开始清理，一次引一个。"
-	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time, and pick up {quest:624} from the lower deck of one of the ships."] = "",
+	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "",
 	-- {quest:624} Cortello's Riddle
-	["{quest:624}, on a lower deck of one of the three ships"] = "",
+	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "",
 
-	-- Step 31: Bloodsail Trunk
+	-- Step 32: Bloodsail Trunk
 	["Bloodsail Trunk"] = "",
 	-- {area:35} Booty Bay
 	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "",
 
-	-- Step 32: Naga Explorers
+	-- Step 33: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "纳迦探险者",
 	["Leave town by the tunnel and ride north along the coast past the Bloodsail camp: the naga comb the beaches beyond it and drop the reeds."] = "从隧道出镇，沿海岸向北骑过血帆营地：更远处的海滩上有纳迦游荡，它们会掉落芦苇。",
 
-	-- Step 33: Zanzil's village
+	-- Step 34: Zanzil's village
 	["Zanzil's village"] = "赞吉尔的村子",
 	-- {npc:2537} Chucky "Ten Thumbs"
 	["Ride on north along the coast to Zanzil's village. Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "沿海岸继续向北骑到赞吉尔的村子。所有赞吉尔的信徒都可能掉落混合物；{npc:2537}在营地南部游荡。",
 
-	-- Step 34: Maury "Club Foot" Wilkins and Jon-Jon
+	-- Step 35: Maury "Club Foot" Wilkins and Jon-Jon
 	-- {npc:2535} Maury "Club Foot" Wilkins
 	["{npc:2535} and Jon-Jon"] = "{npc:2535}和火柴棍乔乔",
 	-- {npc:2535} Maury "Club Foot" Wilkins · {npc:2536} Jon-Jon the Crow
@@ -193,20 +193,20 @@ return {
 	-- {item:3925} Jon-Jon's Golden Spyglass · {npc:2536} Jon-Jon the Crow
 	["{item:3925}, from {npc:2536}"] = "从{npc:2536}身上取得{item:3925}。",
 
-	-- Step 35: Gorilla hills
+	-- Step 36: Gorilla hills
 	["Gorilla hills"] = "猩猩山丘",
 	-- {area:35} Booty Bay · {npc:1449} Witch Doctor Unbagwa
 	-- plural, as words: Gorilla Fangs = {item:2799} Gorilla Fang · Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["Ride back south-east to the Mistvale gorilla hills above {area:35}. {npc:1449} sits among the gorillas: take ten Gorilla Fangs from the Elder Mistvale Gorillas first."] = "向东南骑回{area:35}上方迷雾谷猩猩所在的山丘。{npc:1449}坐在猩猩群中：先从老迈的迷雾谷猩猩身上收集十颗猩猩牙。",
 
-	-- Step 36: Unbagwa's ritual
+	-- Step 37: Unbagwa's ritual
 	["Unbagwa's ritual"] = "安巴格瓦的仪式",
 	-- {npc:1514} Mokk the Savage
 	["Hand in the fangs and stay: three waves of gorillas (41-42) come, {npc:1514} (44) last.\nCareful: three waves come back to back with little rest between: start at full health and mana near Unbagwa."] = "",
 	-- {npc:1449} Witch Doctor Unbagwa · {area:1742} Spirit Den
 	["{npc:1449}, inside {area:1742}"] = "{npc:1449}，位于{area:1742}内部",
 
-	-- Step 38: Booty Bay
+	-- Step 39: Booty Bay
 	["Ride back down to town."] = "骑回镇上。",
 	-- {npc:2616} Privateer Groy
 	["for {npc:2616} in Theramore: keep it, the Un'Goro guide lands there"] = "交给塞拉摩的{npc:2616}：保留它，安戈洛指南会在那里开始",
@@ -214,15 +214,15 @@ return {
 	["{npc:2498}'s next Zanzil errand starts in {zone:1441}: skip it."] = "{npc:2498}的下一个赞吉尔差事从{zone:1441}开始：跳过。",
 	["MacKinley's next task sends you after elite ogres: skip it."] = "马克基雷的下一个任务要你对付精英食人魔：跳过。",
 
-	-- Step 39: Fin Fizracket
+	-- Step 40: Fin Fizracket
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, by the inn"] = "{npc:2486}在旅店旁",
 
-	-- Step 41: Monogrammed Sash
+	-- Step 42: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "这些是精英敌人，建议寻找其他玩家组队完成。{quest:8552}需要 2 人小队。独自一人时可跳过，路线会安排刷怪补回经验。",
 
-	-- Step 45: Negolash's bait
+	-- Step 46: Negolash's bait
 	-- {npc:1494} Negolash
 	["{npc:1494}'s bait"] = "{npc:1494}的诱饵",
 	-- {npc:1494} Negolash · {quest:619} Enticing Negolash · {area:35} Booty Bay · {item:4595} Junglevine Wine · {npc:2832} Nixxrax Fillamug
@@ -233,7 +233,7 @@ return {
 	-- {object:2289} Ruined Lifeboat · {npc:1494} Negolash
 	["{object:2289}: the food goes in, {npc:1494} comes"] = "{object:2289}：把食物放进去，{npc:1494}就会来",
 
-	-- Step 46: Facing Negolash
+	-- Step 47: Facing Negolash
 	-- {npc:1494} Negolash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "这些是精英敌人，建议寻找其他玩家组队完成。{npc:1494}（52 级精英）需要 2 人小队。独自一人时可跳过，路线会安排刷怪补回经验。",
 

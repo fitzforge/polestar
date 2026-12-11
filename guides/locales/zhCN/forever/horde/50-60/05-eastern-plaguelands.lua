@@ -24,7 +24,7 @@ return {
 
 	-- Step 4: Dalson's Tears farmhouse
 	-- {area:200} Dalson's Tears
-	["{area:200} farmhouse"] = "",
+	["{area:200} farmhouse"] = "{area:200}的农舍",
 	-- {area:200} Dalson's Tears · {npc:10816} Wandering Skeleton · {npc:10836} Farmer Dalson
 	["While at {area:200}, the diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A {npc:10816} (55) carries the outhouse key; {npc:10836} (56) comes out when you open the outhouse and carries the cabinet key."] = "",
 
@@ -36,7 +36,7 @@ return {
 	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt · {npc:11076} Cauldron Lord Razarch
 	["East past {area:200} to the {area:202}: {npc:11076} guards its cauldron."] = "向东经过{area:200}，前往{area:202}。{npc:11076}守着那里的大锅。",
 	-- {npc:11055} Shadow Priestess Vandis · {area:152} The Bulwark
-	["from the cauldron, for {npc:11055} at the {area:152}"] = "",
+	["from the cauldron, for {npc:11055} at the {area:152}"] = "从大锅处取得，交给{area:152}的{npc:11055}",
 
 	-- Step 8: Mulgris Deepriver
 	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。",

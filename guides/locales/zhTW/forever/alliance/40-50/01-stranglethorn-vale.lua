@@ -229,14 +229,13 @@ return {
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "祖瑪維的秘法師與深喉獵豹",
 	-- {npc:739} Brother Nimetz · {quest:95384} Partial Mystical Notes · {npc:260873} Dudd Fizzlescroll · {area:35} Booty Bay
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	-- was: ["East from the stalkers' slopes to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "從潛獵者的山坡向東前往祖瑪維廢墟：北半部的劈顱秘法師（39-40）身上有{npc:739}要的神像。小心：巫醫、狂戰士和獵頭者（41-44）佔據廢墟南半部：待在北邊。接著往西北朝海岸走：深喉獵豹（37-38）在廢墟西邊的叢林中徘徊，經常處於潛行狀態。"
-	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and drop {quest:95384} for {npc:260873} in {area:35}. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "",
+	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "",
 	-- {item:2466} Skullsplitter Fetish
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466}，從劈顱秘法師身上取得",
 	-- {quest:95384} Partial Mystical Notes
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
-	["{quest:95384}, from the Skullsplitter Mystics"] = "",
+	["{quest:95384}, optional drop from the Skullsplitter Mystics"] = "",
 
 	-- Step 40: Gnaz Blunderflame
 	-- {npc:2687} Gnaz Blunderflame · {area:37} Lake Nazferiti · {npc:737} Kebok · {npc:2496} Baron Revilgaz
@@ -304,7 +303,7 @@ return {
 	-- {item:5851} Cozzle's Key · {npc:4723} Foreman Cozzle
 	["{item:5851}, from {npc:4723}"] = "",
 	-- {item:5852} Fuel Regulator Blueprints · {object:20691} Cozzle's Footlocker
-	["{item:5852}, in {object:20691}"] = "",
+	["{item:5852}, in {object:20691}"] = "{item:5852}，在{object:20691}裡",
 
 	-- Step 53: Panther Mastery
 	-- {npc:728} Bhag'thera
@@ -368,42 +367,42 @@ return {
 	-- {area:37} Lake Nazferiti
 	["The crystals gathered at {area:37}"] = "",
 
-	-- Step 68: Fly to Stormwind
+	-- Step 69: Fly to Stormwind
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "{area:35}飛行管理員",
 
-	-- Step 69: Stormwind
+	-- Step 70: Stormwind
 	-- {npc:1141} Angus Stern · {object:2169} Blue Recluse · {npc:5384} Brohann Caskbelly · {object:28027} Dwarven District
 	["{npc:1141} cooks in the {object:2169}; {npc:5384} is in the {object:28027}."] = "{npc:1141}在{object:2169}烹飪；{npc:5384}在{object:28027}。",
 	-- {npc:5694} High Sorcerer Andromath · {npc:5464} Watchmaster Sorigal · {area:42} Darkshire
 	["{npc:5694}: for {npc:5464} in {area:42}, on the way to the swamp"] = "{npc:5694}：給{area:42}的{npc:5464}，在去沼澤的路上",
 
-	-- Step 70: Stormwind
+	-- Step 71: Stormwind
 	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
 	["{npc:1440}, the Royal Library in {object:2117}"] = "{npc:1440}，在{object:2117}的皇家圖書館",
 
-	-- Step 72: Paladin: The Tome of Nobility
+	-- Step 73: Paladin: The Tome of Nobility
 	-- {quest:1661} The Tome of Nobility
 	["Paladin: {quest:1661}"] = "聖騎士：{quest:1661}",
 	-- {npc:6171} Duthorian Rall
 	["{npc:6171}, in the Cathedral of Light"] = "{npc:6171}，在光明大教堂裡",
 
-	-- Step 73: Stormwind City
+	-- Step 74: Stormwind City
 	["Stormwind City"] = "暴風城",
 
-	-- Step 74: Warlock: Summon Felsteed
+	-- Step 75: Warlock: Summon Felsteed
 	-- {quest:4488} Summon Felsteed
 	["Warlock: {quest:4488}"] = "術士：{quest:4488}",
 	-- {npc:461} Demisette Cloyce · {object:2164} Slaughtered Lamb · {npc:6251} Strahad Farsan · {area:392} Ratchet
 	["{npc:461}, in the {object:2164}: {npc:6251} in {area:392} takes it at the end of the next guide"] = "{npc:461}，在{object:2164}：由{area:392}的{npc:6251}在下一份指南結尾接收",
 
-	-- Step 76: Fly to Rut'theran Village
+	-- Step 77: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "飛往{area:702}",
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "{area:442}飛行管理員",
 
-	-- Step 79: Riding at 40
+	-- Step 80: Riding at 40
 	-- {quest:97074} Learning to Ride · {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
 	-- {quest:97074} Learning to Ride
@@ -411,69 +410,71 @@ return {
 	-- {npc:4730} Lelanai
 	["{npc:4730}: other colours, 20g"] = "{npc:4730}：其他顏色，20金",
 
-	-- Step 80: Learning to Ride to Lelanai
+	-- Step 81: Learning to Ride to Lelanai
 	-- {quest:97074} Learning to Ride · {npc:4730} Lelanai
 	["{quest:97074} to {npc:4730}"] = "",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride
 	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "",
 
-	-- Step 81: Your free saber
+	-- Step 82: Your free saber
 	["Your free saber"] = "",
 	-- {npc:4730} Lelanai · {quest:95511} Your First Feline Friend
 	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your saber"] = "",
 
-	-- Step 83: Fly to Auberdine
+	-- Step 84: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "飛往{area:442}",
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "{area:702}飛行管理員",
 
-	-- Step 84: Boat to Stormwind Harbor
+	-- Step 85: Boat to Stormwind Harbor
 	-- {area:17203} Stormwind Harbor
 	["Boat to {area:17203}"] = "乘船前往{area:17203}",
 
-	-- Step 85: Fly to Darkshire
+	-- Step 86: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "飛往{area:42}",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453}飛行管理員",
 
-	-- Step 86: Darkshire
+	-- Step 87: Darkshire
+	-- {quest:1395} Supplies for Nethergarde · {zone:1435} Swamp of Sorrows · {area:1438} Nethergarde Keep
+	["{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour)."] = "",
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "{npc:5464}，在飛行管理員旁邊",
 	-- {npc:5464} Watchmaster Sorigal · {quest:1395} Supplies for Nethergarde · {npc:5393} Quartermaster Lungertz
 	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "",
 
-	-- Step 88: Misty Valley
+	-- Step 89: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "卷軸在比格斯北邊的沼澤裡。它北邊的沼澤漫步者可能會掉落卡德加的空間收斂研究筆記。",
 
-	-- Step 89: Amaryllis Webb
+	-- Step 90: Amaryllis Webb
 	-- {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends · {zone:1417} Arathi Highlands
 	["{npc:217412}: {quest:93176}, from the {zone:1417} guide"] = "",
 
-	-- Step 90: Watcher Biggs
+	-- Step 91: Watcher Biggs
 	-- {npc:5476} Watcher Biggs
 	["{npc:5476} stands by the road junction in the west of the swamp."] = "{npc:5476}站在沼澤西部的路口旁。",
 
-	-- Step 91: The sunken temple
+	-- Step 92: The sunken temple
 	["The sunken temple"] = "沉沒的神廟",
 	-- {area:74} Pool of Tears
 	-- plural, as words: Tangled Horrors = {npc:766} Tangled Horror
 	["Head east; the Tangled Horrors along the way also drop the essays. Search the edge of the {area:74}, where the temple's ruins break the water."] = "向東走；沿途的糾纏恐獸也會掉落研究筆記。在{area:74}邊緣搜尋，神廟遺跡就在那裡露出水面。",
 
-	-- Step 92: Misty Reed Strand
+	-- Step 93: Misty Reed Strand
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler · Monstrous Crawlers = {npc:1088} Monstrous Crawler
 	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and the driftwood washes up along it from there.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood without pulling them."] = "淤泥蟹（40-41）聚集在東岸北端，浮木也從那裡沿著海岸被沖上岸。\n小心：海岸更南邊的大型巨型淤泥蟹（43-44）等級比你高：在北端收集蟹腿，撿浮木時別引到牠們。",
 	-- {item:5938} Pristine Crawler Leg
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler
 	["{item:5938}, from the Silt Crawlers"] = "{item:5938}，從淤泥蟹身上取得",
 
-	-- Step 93: Watcher Biggs
+	-- Step 94: Watcher Biggs
 	-- {area:1438} Nethergarde Keep
 	["for {area:1438}, just south of the swamp"] = "",
 
-	-- Step 94: Into the Blasted Lands
+	-- Step 95: Into the Blasted Lands
 	-- {zone:1419} Blasted Lands
 	["Into the {zone:1419}"] = "",
 	-- {zone:1419} Blasted Lands · {area:75} Stonard · {area:1438} Nethergarde Keep · {npc:5982} Black Slayer
@@ -484,35 +485,35 @@ return {
 	-- {area:1438} Nethergarde Keep
 	["The road to {area:1438}"] = "",
 
-	-- Step 95: Nethergarde Keep
+	-- Step 96: Nethergarde Keep
 	-- {npc:5385} Watcher Mahar Ba · {npc:5393} Quartermaster Lungertz
 	["{npc:5385} is upstairs in the keep and {npc:5393} inside it; the gryphon master stands south of the keep."] = "",
 	-- {npc:5385} Watcher Mahar Ba
 	["{npc:5385}, upstairs"] = "{npc:5385}，樓上",
 
-	-- Step 96: Fly to Stormwind
+	-- Step 97: Fly to Stormwind
 	-- {area:1438} Nethergarde Keep
 	["{area:1438} flight master"] = "{area:1438}飛行管理員",
 
-	-- Step 97: Stormwind
+	-- Step 98: Stormwind
 	-- {npc:5635} Falstad Wildhammer · {area:348} Aerie Peak
 	["for {npc:5635} at {area:348}: keep it"] = "給{area:348}的{npc:5635}：保留此任務",
 
-	-- Step 98: Tram to Ironforge
+	-- Step 99: Tram to Ironforge
 	-- {zone:1455} Ironforge
 	["Tram to {zone:1455}"] = "乘地鐵前往{zone:1455}",
 
-	-- Step 100: Roetten Stonehammer
+	-- Step 101: Roetten Stonehammer
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
 	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
 
-	-- Step 102: Ironforge
+	-- Step 103: Ironforge
 	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
 	["{npc:2786} stands in the {object:32383}."] = "",
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453}沒有薩滿訓練師",
 
-	-- Step 104: Riding at 40
+	-- Step 105: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
 	-- {quest:97018} Learning to Ride
@@ -520,19 +521,19 @@ return {
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}：其他顏色，20金",
 
-	-- Step 105: Learning to Ride to Veron Amberstill
+	-- Step 106: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
 	["{quest:97018} to {npc:1261}"] = "",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
 	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
 
-	-- Step 106: Your free ram
+	-- Step 107: Your free ram
 	["Your free ram"] = "",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
 	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your ram"] = "",
 
-	-- Step 108: Riding at 40
+	-- Step 109: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
 	-- {quest:97188} Learning to Ride
@@ -540,13 +541,13 @@ return {
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}：其他顏色，20金",
 
-	-- Step 109: Learning to Ride to Milli Featherwhistle
+	-- Step 110: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
 	["{quest:97188} to {npc:7955}"] = "",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
 	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
 
-	-- Step 110: Your free mechanostrider
+	-- Step 111: Your free mechanostrider
 	["Your free mechanostrider"] = "",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
 	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",

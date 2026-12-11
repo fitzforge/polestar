@@ -48,7 +48,7 @@ return {
 
 	-- Step 10: Greater Rock Elementals
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
-	["Greater Rock Elementals"] = "",
+	["Greater Rock Elementals"] = "상급 바위 정령",
 	-- {zone:1418} Badlands · {npc:2944} Boss Tho'grun
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["The Greater Rock Elementals (42-44) roam the rocky hills in the south-west of the {zone:1418}, beside {npc:2944}'s patrol path."] = "",

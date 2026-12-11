@@ -225,7 +225,7 @@ return {
 	-- {area:2418} Morgan's Vigil
 	["Fly to {area:2418}"] = "{area:2418}'e uç",
 	-- {area:1438} Nethergarde Keep
-	["{area:1438} flight master"] = "",
+	["{area:1438} flight master"] = "{area:1438} uçuş ustası",
 
 	-- Step 44: Fly to Lakeshire
 	-- {area:69} Lakeshire

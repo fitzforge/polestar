@@ -243,8 +243,7 @@ return {
 
 	-- Step 45: Southshore Stout
 	-- {item:3703} Southshore Stout · {npc:2333} Henchman Valik
-	-- was: ["{item:3703}, for {npc:2333}"] = "{item:3703}, für {npc:2333}"
-	["{item:3703}, for {npc:2333}"] = "",
+	["{item:3703}, for {npc:2333}"] = "{item:3703}, für {npc:2333}",
 
 	-- Step 46: Henchman Valik
 	-- {area:272} Tarren Mill · {quest:535} Valik
@@ -309,8 +308,7 @@ return {
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider
 	["Head east out of {area:272} through {area:1057} and follow the road east to {area:321}, the orc stronghold. Take its flight path and its lower-level Arathi quests (Highland Striders 30-31); {npc:2706}'s {quest:671} ({area:313}) is worked on the way east in the 37-39 Arathi guide."] = "",
 	-- {npc:2792} Gor'mul
-	-- was: ["{npc:2792}, by the gate"] = "{npc:2792}, am Tor"
-	["{npc:2792}, by the gate"] = "",
+	["{npc:2792}, by the gate"] = "{npc:2792}, am Tor",
 	-- {npc:2706} Tor'gan
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider
 	["{npc:2706}: Highland Striders (30-31)"] = "",
@@ -332,8 +330,7 @@ return {
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "Flieg zur {area:1497}",
 	-- {area:321} Hammerfall
-	-- was: ["{area:321} flight master"] = "Flugmeister von {area:321}"
-	["{area:321} flight master"] = "",
+	["{area:321} flight master"] = "Flugmeister von {area:321}",
 
 	-- Step 60: Master Apothecary Faranell
 	-- {npc:2055} Master Apothecary Faranell · {object:36126} Royal Quarter

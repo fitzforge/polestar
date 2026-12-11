@@ -320,7 +320,7 @@ return {
 
 	-- Step 67: Tram to Stormwind
 	-- {zone:1453} Stormwind
-	["Tram to {zone:1453}"] = "",
+	["Tram to {zone:1453}"] = "Поезд до {zone:1453}",
 
 	-- Step 68: Elling Trias
 	-- {object:2096} Trade District

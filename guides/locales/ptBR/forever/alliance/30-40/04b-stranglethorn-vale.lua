@@ -11,14 +11,14 @@ return {
 
 	-- Step 1: Collin Mauren
 	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
-	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "",
+	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "{npc:4078} fica em {object:2164}, em {object:2101}.",
 	-- {object:2164} Slaughtered Lamb
 	["In the {object:2164}, if you still carry it"] = "Em {object:2164}, se você ainda estiver com isso",
 
 	-- Step 2: Class training
-	["Class training"] = "",
+	["Class training"] = "Treinamento de classe",
 	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
-	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "",
+	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "Suas habilidades de nível 34: os instrutores de classe ficam em volta de {object:2096}, {object:2100}, da Catedral e do {object:2101}; {npc:5504}, a instrutora de druida, fica a noroeste do {object:2101}. Xamãs treinam em {zone:1455}, mais adiante nos níveis 30-40.",
 
 	-- Step 3: Fly to Darkshire
 	-- {area:42} Darkshire

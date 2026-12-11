@@ -16,7 +16,7 @@ return {
 	["In the {object:2164}, if you still carry it"] = "",
 
 	-- Step 2: Class training
-	["Class training"] = "",
+	["Class training"] = "직업 수련",
 	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
 	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "",
 

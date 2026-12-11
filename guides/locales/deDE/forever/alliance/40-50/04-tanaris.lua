@@ -14,7 +14,7 @@ return {
 	-- {npc:4630} Pozzik · {quest:1183} Goblin Sponsorship · {npc:2496} Baron Revilgaz · {area:35} Booty Bay
 	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "",
 	-- {npc:4706} Razzeric · {npc:4630} Pozzik
-	["{npc:4706}, beside {npc:4630}"] = "",
+	["{npc:4706}, beside {npc:4630}"] = "{npc:4706}, neben {npc:4630}",
 
 	-- Step 4: Gadgetzan
 	-- {area:439} Shimmering Flats · {zone:1446} Tanaris · {area:976} Gadgetzan
@@ -198,7 +198,7 @@ return {
 	["{quest:2641}: {item:8526} in the {zone:1425} lake, next guide"] = "",
 
 	-- Step 34: Fly to Theramore
-	["Fly to Theramore"] = "",
+	["Fly to Theramore"] = "Flieg nach Theramore",
 	-- {area:150} Menethil Harbor · {area:271} Southshore · {area:348} Aerie Peak
 	["Fly north to Theramore for the boat to {area:150}, then on to {area:271} and {area:348}."] = "",
 	-- {area:976} Gadgetzan
@@ -216,15 +216,15 @@ return {
 
 	-- Step 37: Southshore
 	-- {npc:3980} Raleigh the Devout
-	["{npc:3980} preaches by the inn."] = "",
+	["{npc:3980} preaches by the inn."] = "{npc:3980} predigt beim Gasthaus.",
 	-- {npc:3980} Raleigh the Devout
-	["{npc:3980}, upstairs"] = "",
+	["{npc:3980}, upstairs"] = "{npc:3980}, oben",
 	-- {area:796} Scarlet Monastery
-	["Raleigh's next errand is in the {area:796}: skip it."] = "",
+	["Raleigh's next errand is in the {area:796}: skip it."] = "Raleighs nächster Auftrag ist im {area:796}: Überspring ihn.",
 
 	-- Step 38: Loremaster Dibbs
 	-- {npc:2277} Loremaster Dibbs · {area:271} Southshore
-	["{npc:2277} stands in {area:271}, by the inn."] = "",
+	["{npc:2277} stands in {area:271}, by the inn."] = "{npc:2277} steht in {area:271}, beim Gasthaus.",
 
 	-- Step 39: Hinterlands
 	-- {area:271} Southshore · {zone:1425} Hinterlands · {area:348} Aerie Peak
@@ -235,7 +235,7 @@ return {
 	-- {npc:5635} Falstad Wildhammer · {quest:1450} Gryphon Master Talonaxe · {npc:7884} Fraggar Thundermantle · {npc:270054} Tove Redstone · {area:349} Wildhammer Keep
 	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "",
 	-- {quest:1450} Gryphon Master Talonaxe
-	["{quest:1450}, inside"] = "",
+	["{quest:1450}, inside"] = "{quest:1450}, drinnen",
 	-- {quest:1450} Gryphon Master Talonaxe · {quest:2988} Witherbark Cages · {area:355} The Altar of Zul
 	["{quest:1450}: {quest:2988}, opens {area:355}"] = "",
 	-- {npc:7884} Fraggar Thundermantle

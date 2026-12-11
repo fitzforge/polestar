@@ -206,7 +206,7 @@ return {
 
 	-- Step 50: Zeppelin to Undercity
 	-- {zone:1458} Undercity
-	["Zeppelin to {zone:1458}"] = "",
+	["Zeppelin to {zone:1458}"] = "Zepelín a {zone:1458}",
 	-- {object:3202} Grom'gol (no name in this language: may be words) · {npc:12137} Squibby Overspeck · {zone:1458} Undercity
 	["Take the zeppelin from {object:3202}'s tower ({npc:12137}'s side) north to the {zone:1458}."] = "",
 

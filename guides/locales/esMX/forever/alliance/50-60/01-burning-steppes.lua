@@ -226,7 +226,7 @@ return {
 	-- {area:2418} Morgan's Vigil
 	["Fly to {area:2418}"] = "Vuela a {area:2418}",
 	-- {area:1438} Nethergarde Keep
-	["{area:1438} flight master"] = "",
+	["{area:1438} flight master"] = "Maestro de vuelo de {area:1438}",
 
 	-- Step 44: Fly to Lakeshire
 	-- {area:69} Lakeshire
@@ -298,7 +298,7 @@ return {
 
 	-- Step 62: Fly to Talrendis Point
 	-- {area:3137} Talrendis Point
-	["Fly to {area:3137}"] = "",
+	["Fly to {area:3137}"] = "Vuela a {area:3137}",
 	-- {area:442} Auberdine · {area:3137} Talrendis Point · {zone:1447} Azshara · {zone:1448} Felwood · {zone:1457} Darnassus
 	-- was: ["The boat lands in {area:442}: fly straight on to {area:415}. Erelas, Jenal and Gracina take their deliveries on the {zone:1448} guide's {zone:1457} stop, which goes there anyway."] = "El barco llega a {area:442}: vuela directo a {area:415}. Erelas, Jenal y Gracina reciben sus entregas en la parada de {zone:1457} de la guía de {zone:1448}, que pasa por ahí de todos modos."
 	["The boat lands in {area:442}: fly straight to {area:3137} in {zone:1447}. Erelas, Jenal and Gracina take their deliveries on the {zone:1448} guide's {zone:1457} stop, which goes there anyway."] = "",

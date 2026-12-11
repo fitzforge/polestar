@@ -87,7 +87,7 @@ return {
 	["South-west of the {area:1938}, on the way west to {quest:3362}, the Dunemaul ogres hold their compound: the Brutes (46-48) and Enforcers (45-47) fill it, {npc:12046} (49) stands at its eastern end. Any Dunemaul ogre can drop Bilgewhizzle's {item:278186}.\nCareful: {npc:12046} is one to two levels above you here, and the Ogre Mages and Warlocks (46-48) cast from range: pull from the compound's edge, one at a time, and leave {npc:12046} for last with full health."] = "",
 	["Below ground"] = "Sous terre",
 	-- {item:278186} Brilliantly Polished Bangle
-	["{item:278186}, from any Dunemaul ogre"] = "",
+	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}, sur n'importe quel ogre Cognedune",
 
 	-- Step 19: Thistleshrub Valley: kill these as you meet them
 	-- {quest:3362} Thistleshrub Valley
@@ -111,9 +111,9 @@ return {
 
 	-- Step 22: Steamwheedle Port
 	-- {npc:5955} Tooga
-	["{npc:5955}, beside her: Oasis"] = "",
+	["{npc:5955}, beside her: Oasis"] = "{npc:5955}, à côté d'elle : Oasis",
 	-- {npc:7882} Security Chief Bilgewhizzle
-	["{npc:7882}, inside"] = "",
+	["{npc:7882}, inside"] = "{npc:7882}, à l'intérieur",
 
 	-- Step 24: Slake That Thirst
 	-- {spell:686} Shadow Bolt

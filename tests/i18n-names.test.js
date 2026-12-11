@@ -51,7 +51,7 @@ const NAMED_AS_IN_GAME_KNOWN = {
 		'forever/alliance/30-40/04-stranglethorn-vale.lua': [1150],
 		'forever/alliance/30-40/05-arathi-highlands.lua': [247001, 247003, 254797],
 		'forever/alliance/30-40/06-badlands.lua': [4846, 4872],
-		'forever/alliance/30-40/06b-desolace.lua': [11560, 253272],
+		'forever/alliance/30-40/06b-desolace.lua': [11560],
 		'forever/alliance/50-60/03-winterspring.lua': [6519],
 		'forever/alliance/human/01-elwynn-forest.lua': [735],
 		'forever/alliance/nightelf/01-teldrassil.lua': [272096],

@@ -187,8 +187,8 @@ step Boulderfist camp
   tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of Northfold Manor; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an Illegible Recipe for Skonk: take it if one drops, never farm for it.
   kill 2562 quest 676.1
   kill 2564 quest 676.2               -- Below ground
-  collect 213422 x1 optional
-  accept 79624 item 213422 optional
+  collect 213422 "Illegible Recipe" x1 optional
+  accept 79624 "Anyone Can Cook" item 213422 optional
 
 step The Shards of Myzrael
   zone Arathi Highlands
@@ -253,7 +253,7 @@ step Skonk
   when onquest 79624
   zone Arathi Highlands
   tip Only if an Illegible Recipe dropped from the Boulderfist ogres: Skonk stands on the hill south-west of Witherbark Village and opens a quick follow-up for the loop ahead.
-  turnin 79624                        -- Skonk
+  turnin 79624 "Anyone Can Cook"                        -- Skonk
   accept 79677 "A Quick Grocery Run"                        -- Skonk: Hybrid Haunch north of West Binding and Smuggler's Spice Blend at Faldir's Cove
 
 step Skonk: A Quick Grocery Run
@@ -301,7 +301,7 @@ step Wild Gryphon
   when onquest 79677
   zone Arathi Highlands
   tip Just north of the western circle on the ridge above Thoradin's Wall, kill a Wild Gryphon (40) for Skonk's Hybrid Haunch.
-  collect 213526 quest 79677.1 @23.9,14.8 map 1417 -- Hybrid Haunch, from Wild Gryphon
+  collect 213526 "Hybrid Haunch" quest 79677.1 @23.9,14.8 map 1417 -- Hybrid Haunch, from Wild Gryphon
 
 step Northfold Manor
   zone Arathi Highlands
@@ -347,8 +347,8 @@ step No Honor Among Thieves
   when onquest 79242
   zone Arathi Highlands
   tip South-east of Hammerfall on the eastern coast, speak with Illari Duskfeather (40) by the small farm to fight her for her Dropped Pouch and Illari's Key, then open Illari's Loot Cache right beside her.
-  collect 212347 quest 79242 @93.8,71.4 map 1417 -- Illari's Key, from Illari Duskfeather's Dropped Pouch
-  turnin 79242 @94.15,69.28 map 1417 -- Illari's Loot Cache
+  collect 212347 "Illari's Key" quest 79242 @93.8,71.4 map 1417 -- Illari's Key, from Illari Duskfeather's Dropped Pouch
+  turnin 79242 "No Honor Among Thieves" @94.15,69.28 map 1417 -- Illari's Loot Cache
 
 step Boulderfist quests for a group
   when group 679
@@ -411,7 +411,7 @@ step The Drowned Reef: Smuggler's Spice Blend
   when onquest 79677
   zone Arathi Highlands
   tip Skonk's Smuggler's Spice Blend sits on the reef edge west of the cove.
-  collect 213527 quest 79677.2 @21.28,83.98 map 1417 -- Smuggler's Spice Blend
+  collect 213527 "Smuggler's Spice Blend" quest 79677.2 @21.28,83.98 map 1417 -- Smuggler's Spice Blend
 
 step Faldir's Cove
   zone Arathi Highlands
