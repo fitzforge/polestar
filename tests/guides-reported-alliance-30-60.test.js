@@ -4088,12 +4088,17 @@ describe('alliance-50-60 route rework', () => {
 	test('06-silithus: finishes Winterspring, Felwood, Azshara, Un\'Goro, Moonglade and Darnassus chains in one sweep to 60', { skip }, () => {
 		const si = goals('forever/alliance/50-60/06-silithus.guide');
 		const pos = (t, q) => at(si, `${t} ${q}`, is(t, q));
-		for (const q of [93406, 969, 92859, 977, 4864, 4842, 5085, 5086, 5087, 8464, 4906, 939, 5204, 5385, 5242, 86799, 86804, 86925, 86926, 86927, 86812, 86813, 86752, 86791, 86777, 86792, 88812, 89038, 89053, 89470, 4005, 3961, 4292, 4301, 6844, 6845, 1185, 4901, 4902, 4986]) {
+		for (const q of [93406, 969, 92859, 977, 4864, 4842, 5085, 5086, 5087, 8464, 4906, 939, 5204, 5385, 5242, 86799, 86804, 86925, 86926, 86927, 86812, 86813, 86752, 86791, 86777, 86792, 88812, 89038, 89053, 89470, 4005, 3961, 4292, 4301, 6844, 6845, 1185, 4986]) {
 			assert.ok(si.some(({ goal }) => goal.t === 'turnin' && goal.quest === q), `06 hands in ${q}`);
 		}
 		for (const q of [5163, 5527, 4441, 4442, 4507, 4508, 4510]) {
 			assert.ok(!si.some(({ goal }) => goal.quest === q), `06 drops low-XP/min detour ${q}`);
 		}
+		const acc4901 = si[at(si, 'accept 4901', is('accept', 4901))];
+		const comp4901 = si[at(si, 'complete 4901', (g) => g.t === 'complete' && g.quest === 4901)];
+		assert.equal(acc4901.goal.optional, true, 'Guardians of the Altar (4901) accept is optional');
+		assert.equal(comp4901.goal.optional, true, 'Guardians of the Altar (4901) escort is optional');
+		assert.ok(holdsQuest(comp4901.step, 4901), '4901 escort gated on when onquest 4901');
 		assert.ok(pos('turnin', 969) < pos('turnin', 5242) && pos('turnin', 5242) < pos('turnin', 88812) && pos('turnin', 88812) < pos('turnin', 3961), 'Winterspring -> Felwood -> Azshara -> Un\'Goro order');
 		assert.ok(pos('turnin', 3961) < pos('turnin', 6845) && pos('turnin', 6845) < pos('turnin', 4986), 'Un\'Goro -> Silithus -> Moonglade -> Darnassus order');
 	});

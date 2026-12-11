@@ -78,21 +78,21 @@ step Jaron's Wagon
 step Ranshalla
   when onquest 979
   zone Winterspring
-  tip Just east of Mazthoril: find Ranshalla by the campfire.
+  tip Just east of Mazthoril: find Ranshalla by the campfire. Her follow-up, Guardians of the Altar, is an optional cave escort into Owl Wing Thicket.
   turnin 979                          -- Ranshalla
-  accept 4901                         -- Guardians of the Altar
+  accept 4901 optional                -- Guardians of the Altar (optional cave escort)
 
 step Ranshalla: Guardians of the Altar
   when turnedin 979
   when available 4901
   zone Winterspring
-  accept 4901                         -- Guardians of the Altar
+  accept 4901 optional                -- Guardians of the Altar (optional cave escort)
 
 step Escort Ranshalla
   when onquest 4901
   zone Winterspring
   tip Escort Ranshalla into Owl Wing Thicket to light the five braziers at the Altar of Elune.
-  complete 4901 @64.85,63.73 map 1452 -- Escort Ranshalla to the Altar of Elune
+  complete 4901 optional @64.85,63.73 map 1452 -- Escort Ranshalla to the Altar of Elune
 
 step Frostwhisper Gorge and Darkwhisper Gorge
   when onquest 969,4842
@@ -578,8 +578,14 @@ step Fly to Rut'theran Village
 step Erelas Ambersky
   when complete 4901
   zone Teldrassil
-  turnin 4901                         -- Erelas Ambersky
-  accept 4902                         -- Wildkin of Elune: for Arch Druid Fandral Staghelm in Darnassus
+  turnin 4901 optional                -- Erelas Ambersky
+  accept 4902 optional                -- Wildkin of Elune: for Arch Druid Fandral Staghelm in Darnassus
+
+step Erelas Ambersky: Wildkin of Elune
+  when turnedin 4901
+  when available 4902
+  zone Teldrassil
+  accept 4902 optional                -- Wildkin of Elune: for Arch Druid Fandral Staghelm in Darnassus
 
 step Portal to Darnassus
   when onquest 4902,4986
@@ -595,7 +601,7 @@ step Cenarion Enclave
 step Arch Druid Fandral Staghelm
   when onquest 4902
   zone Darnassus
-  turnin 4902                         -- Arch Druid Fandral Staghelm, upstairs
+  turnin 4902 optional                -- Arch Druid Fandral Staghelm, upstairs
 
 step Cenarion Enclave: Mathrengyl
   keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
