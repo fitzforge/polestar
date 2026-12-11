@@ -2568,6 +2568,8 @@ local more
 
 local function buildMore()
 	more = CreateFrame("Frame", "PolestarOptionsMore", ns.UIParent)
+	-- Part of the settings window: in its look (Theme.HouseScope).
+	Theme.HouseScope(more, true)
 	more:SetFrameStrata("FULLSCREEN_DIALOG")
 	more:SetFrameLevel(10)
 	more:SetClampedToScreen(true)
@@ -5168,14 +5170,19 @@ end
 
 -- The settings window is a window of its own, beside the hub, not in its
 -- place: no hub rail, the lockup with "Settings" under it, its own tree;
--- dragged by its header (or sidebar), kept on the screen.
+-- dragged by its header (or sidebar), kept on the screen. It draws in
+-- Polestar's own look whatever the skin, in the skin's accent (#5976,
+-- Theme.HouseScope): a skin dresses the windows you play with, and these
+-- pages keep one layout every skin can trust.
 local function build()
-	win = W.Shell("PolestarOptions", {
+	-- The settings' own widgets (UI/Kit.lua, UI/Controls.lua...) follow the window's look too.
+	W.FollowScopes()
+	win = Theme.DrawHouse(W.Shell, "PolestarOptions", {
 		-- The box takes a question as well as a word: the longest wording that fits shows.
 		title = GUIDE, tagline = L["Settings"], scalePath = "ui.menuScale", scaleBase = W.SETTINGS_SCALE_BASE,
 		scaleLabel = L["Settings scale"], scaleTip = L["The settings window only; applies when you let go. Right-click to reset."],
 		searchPlaceholder = { L["Ask or search: how do I hide the arrow?"], L["Ask or search settings"], L["Search settings"], L["Search"] },
-		headerSearch = true,
+		headerSearch = true, house = true,
 		-- Typing opens the dropdown under the box; the page stays until a row
 		-- is picked, or Enter or See all opens the results page. An emptied
 		-- box closes the dropdown and leaves the results page.

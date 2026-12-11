@@ -112,15 +112,16 @@ emit(out)`,
 	assert.deepEqual(out.back, out.opaque, 'Transparent off again: as before');
 });
 
+// The guides window: the settings window keeps Polestar's own look in every skin (#5976, settings-house-look.test.js).
 test('Forever big windows: the flat black ground in the metal frame, the red panel buttons, cards on the dropdown box', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
-		addons: ['Polestar', 'Polestar_Options'],
+		addons: ['Polestar'],
 		script: `${SETUP}
 local Theme, W = Polestar.Theme, Polestar.Widgets
-Polestar.UI.ShowOptions()
-local win = Polestar.UI.Options.frame
-assert(win, "expected Options shell window")
+Polestar.UI.ShowPicker()
+local win = _G.PolestarPicker
+assert(win, "expected the guides window's shell")
 local wKit = win.psSkin and win.psSkin.kit or {}
 local wr, wg, wb, wa = win.psSkin.bg:GetVertexColor()
 local btn = W.Button(win, "Apply", function() end)
@@ -140,12 +141,12 @@ emit({
 	legibility = Theme.Legibility(Theme.Palette()),
 })`,
 	}).emitted;
-	assert.deepEqual(out.ground.slice(0, 3), [0, 0, 0], "the Settings panel's black");
+	assert.deepEqual(out.ground.slice(0, 3), [0, 0, 0], "the guides window's black");
 	assert.equal(out.ground[3], 1, `the ground at the window's opacity, whole by default (got ${out.ground[3]})`);
 	assert.equal(out.metal, true, "the window in Forever's bronze metal");
 	assert.match(out.button, /UI-Panel-Button-Up/, 'text buttons are the red panel button');
 	assert.equal(out.kitButton, false, 'no 128-RedButton on Forever');
-	assert.match(out.group, /common-dropdown-bg/, "a settings group on the dropdown's box");
+	assert.match(out.group, /common-dropdown-bg/, "a group on the dropdown's box");
 	assert.equal(out.groupFill, false, 'no ground of its own under the box');
 	assert.equal(out.groupEdge, false, 'no bronze line round a group');
 	assert.ok(out.legibility >= 1, `Forever palette meets legibility floor (got ${out.legibility})`);

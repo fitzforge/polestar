@@ -222,6 +222,7 @@ fn the_guide_window_s_paint_takes_away_a_big_window_s_title_bar_and_drag_strip()
 
 // The same class in the settings window: the Guide window page's preview of the window and its presets' pictures
 // are painted as the guide window. Unmarked, a preset's picture wore a big window's metal, title bar and drag strip.
+// The settings window itself keeps Polestar's own look in every skin (#5976): no big window frame of its own.
 #[test]
 fn the_settings_window_s_guide_window_pictures_wear_no_big_window_frame_in_the_game_s_looks() {
 	for look in ["forever", "blizzard", "classic"] {
@@ -258,7 +259,7 @@ fn the_settings_window_s_guide_window_pictures_wear_no_big_window_frame_in_the_g
 			..Default::default()
 		})
 		.remove(0);
-		assert_ne!(out["own"], "", "{look}: the settings window wears its own big window frame");
+		assert_eq!(out["own"], "", "{look}: the settings window keeps Polestar's own look, no game frame");
 		assert!(out["windows"].as_u64().unwrap() >= 1, "{look}: the page shows the guide window's pictures: {}", out["windows"]);
 		assert_eq!(out["inside"], "", "{look}: nothing inside it wears a big window's frame");
 	}

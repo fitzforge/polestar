@@ -53,7 +53,8 @@ local function swatchColor(self)
 	local c = ns.Get(self.psPath)
 	if type(c) == "table" and type(c[1]) == "number" then return c[1], c[2], c[3], true, c[4] or 1 end
 	if self.psShown then
-		local r, g, b, a = self.psShown()
+		-- The colour in effect in the windows it dresses, not the settings window's own look (Theme.HouseScope).
+		local r, g, b, a = Theme.Live(self.psShown)
 		return r, g, b, false, (self.psAlpha and a) or 1
 	end
 	c = ns.GetDefault(self.psPath)

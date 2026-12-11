@@ -522,6 +522,9 @@ end
 function P.Band(parent, opts)
 	opts = opts or {}
 	local f = CreateFrame("Frame", nil, parent)
+	-- A preview shows the windows as they look: in the skin in use, inside the
+	-- settings window's own look (Theme.HouseScope).
+	Theme.HouseScope(f, false)
 	bands[f] = true
 	f.Ground = W.Fill(f, "bg", "BACKGROUND", -8)
 	if opts.picker then

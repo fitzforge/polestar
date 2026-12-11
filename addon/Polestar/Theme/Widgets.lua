@@ -70,7 +70,7 @@ function W.Color(region, name, alpha)
 	end
 	file(region, name)
 	region.psAlpha = alpha
-	local r, g, b, a = Theme.Color(name)
+	local r, g, b, a = Theme.ColorIn(region, name)
 	a = region.psVeiled and 0 or (a or 1) * (alpha or 1)
 	if region:GetObjectType() == "Texture" then
 		region:SetVertexColor(r, g, b, a)
@@ -108,13 +108,14 @@ end
 -- Painters that lay something out (W.Painter's full): object -> true.
 local fullPainters = setmetatable({}, { __mode = "k" })
 
--- Run fn(obj) now and on every theme change. full: fn lays something out (a
--- preview's band), so a live repaint (Theme.LiveChanged: a slider dragged)
--- leaves it to the full refresh the change settles with.
+-- Run fn(obj) now and on every theme change, in the look obj is drawn in
+-- (Theme.Within: the settings window's house style). full: fn lays
+-- something out (a preview's band), so a live repaint (Theme.LiveChanged: a
+-- slider dragged) leaves it to the full refresh the change settles with.
 function W.Painter(obj, fn, full)
 	painters[obj] = fn
 	fullPainters[obj] = full and true or nil
-	fn(obj)
+	Theme.Within(obj, fn, obj)
 	return obj
 end
 
@@ -154,7 +155,7 @@ do
 
 	-- (A setting row's refresh waits the same way: staleRefresh, W.RefreshShown.)
 	local staleRefresh = setmetatable({}, WEAK_KEYS)
-	local function refreshRow(control) control:Refresh() end
+	local function refreshRow(control) Theme.Within(control, control.Refresh, control) end
 
 	-- What each waiting object waits on (stale table -> { [object] = frame }),
 	-- cleared as that frame shows: a full pass skips an object waiting already,
@@ -193,7 +194,7 @@ do
 	-- Paint obj (W.Color in colour `name`, else its painter fn) now when it
 	-- shows, else when the frame hiding it shows.
 	local function apply(obj, fn, name)
-		if name then W.Color(obj, name, obj.psAlpha) else fn(obj) end
+		if name then W.Color(obj, name, obj.psAlpha) else Theme.Within(obj, fn, obj) end
 	end
 	function defer(stale, obj, fn, name)
 		if not obj.IsShown then return apply(obj, fn, name) end
@@ -290,7 +291,7 @@ do
 				end
 			end
 			for obj, fn in pairs(painters) do
-				if not fullPainters[obj] and (not obj.IsVisible or obj:IsVisible()) then fn(obj) end
+				if not fullPainters[obj] and (not obj.IsVisible or obj:IsVisible()) then Theme.Within(obj, fn, obj) end
 			end
 			return
 		end
@@ -804,8 +805,8 @@ end
 -- again now that its close exists: the corner close is then there from the
 -- first paint, where only a repaint drew it, beside or over this one.
 function W.FrameClose(f, close)
-	close:SetShown(not Theme.Kit())
-	Theme.OnChanged(function() close:SetShown(not Theme.Kit()) end)
+	close:SetShown(not Theme.Within(close, Theme.Kit))
+	Theme.OnChanged(function() close:SetShown(not Theme.Within(close, Theme.Kit)) end)
 	Theme.Repaint(f)
 	return close
 end
@@ -1790,7 +1791,7 @@ do
 	local function switchHover(self, on)
 		self.psSwitchHover = on or nil
 		if not on and self.psPress and self.psPress > 0 then Anim.To(self.psSquish, "value", self.psPress, 0, PRESS, "out") end
-		if not self.psToneOn or Theme.GameSkin() then return end
+		if not self.psToneOn or Theme.Within(self, Theme.GameSkin) then return end
 		local enabled = W.Enabled(self)
 		local hover = (on or self.psPadFocus) and enabled or false
 		self.psToneOff, self.psToneOn = Theme.SwitchColors(false, hover, enabled), Theme.SwitchColors(true, hover, enabled)
@@ -2770,6 +2771,13 @@ end -- the block with Bar
 -- on Compact mode and Transparent, hiding Choose guide above them).
 function W.ShowMenu(anchor, items, opts)
 	if not menu then buildMenu() end
+	-- The settings window's dropdowns open their list in its look (Theme.HouseScope).
+	local housed = Theme.Housed(anchor) or nil
+	if menu.psHoused ~= housed then
+		menu.psHoused = housed
+		Theme.HouseScope(menu, housed)
+		W.RepaintIn(menu)
+	end
 	menu.psItems, menu.psOpts = items, opts or {}
 	opts = menu.psOpts
 	local f = rawget(menu, "Filter")
@@ -3607,8 +3615,8 @@ function W.Scroll(parent)
 	-- Escape can hide the window mid-drag, before any mouse-up arrives.
 	bar:SetScript("OnHide", function(self) self:SetScript("OnUpdate", nil) end)
 	-- The house thumb widens under the cursor; a game look's keeps its art.
-	bar:SetScript("OnEnter", function(self) if not Theme.Kit() then self.Thumb:SetWidth(4) end end)
-	bar:SetScript("OnLeave", function(self) if not Theme.Kit() then self.Thumb:SetWidth(2) end end)
+	bar:SetScript("OnEnter", function(self) if not Theme.Within(self, Theme.Kit) then self.Thumb:SetWidth(4) end end)
+	bar:SetScript("OnLeave", function(self) if not Theme.Within(self, Theme.Kit) then self.Thumb:SetWidth(2) end end)
 	bar:Hide()
 	sf.Bar = bar
 	Theme.Skin(bar, "scrollbar")
@@ -5110,12 +5118,16 @@ end
 -- grip in the bottom-right corner sizes the window (right-click: onReset);
 -- the shell lays itself out anew as it goes (W.ShellLayout), the caller
 -- when it ends (onResized).
+-- opts.house: the window draws in Polestar's own look whatever the skin
+-- (the settings window, #5976; Theme.HouseScope): its caller builds it in
+-- Theme.DrawHouse.
 function W.Shell(name, opts)
 	opts = opts or {}
 	local RAIL = opts.rail and SHELL.rail or 0
 	local Wd, Hd = opts.width or (SHELL.width + RAIL), opts.height or SHELL.height
 	local SB = opts.sidebar or SHELL.sidebar
 	local f = CreateFrame("Frame", name, ns.UIParent)
+	if opts.house then Theme.HouseScope(f, true) end
 	f.psSidebar = SB
 	f:SetSize(Wd, Hd)
 	f:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
@@ -5742,3 +5754,54 @@ function W.OnOptionsRegistered(fn)
 	registryListeners[#registryListeners + 1] = fn
 	for i = 1, #registry do fn(registry[i]) end
 end
+
+-- What lies under `root` drawn again in the look it is drawn in now (a
+-- frame moved in or out of the settings window's, Theme.HouseScope): its
+-- skinned frames and strings, coloured regions and painters.
+function W.RepaintIn(root)
+	Theme.RepaintIn(root)
+	local function under(o)
+		local n = 0
+		while o and n < 32 do
+			if o == root then return true end
+			o, n = o.GetParent and o:GetParent(), n + 1
+		end
+		return false
+	end
+	for region, name in pairs(colored) do
+		if under(region) then W.Color(region, name, region.psAlpha) end
+	end
+	for obj, fn in pairs(painters) do
+		if under(obj) then Theme.Within(obj, fn, obj) end
+	end
+end
+
+-- The kit's builders and layouts drawn in the look of the frame they are
+-- given (their first argument; Theme.Within): in the settings window, the
+-- house style's sizes, controls and colours whatever the skin (#5976). Run
+-- once Widgets has loaded and again as the settings window builds, so the
+-- settings' own (UI/Kit.lua, UI/Controls.lua) join; each is wrapped once.
+-- The colour and painter calls follow their region already; the tooltip,
+-- the modal, the size popover and the window itself (W.Shell) keep their
+-- own. (Its state is W's: off the main chunk's locals.)
+W.FOLLOW = {
+	keep = { Color = true, Uncolor = true, Recolor = true, HoldColorAlpha = true, Painter = true, RepaintIn = true,
+		Shell = true, FollowScopes = true, Modal = true, HideModal = true, ModalShown = true, SizePopover = true,
+		Tooltip = true, TooltipLines = true, Tip = true, TipHide = true, TipShown = true, ShowRowTip = true,
+		ItemTip = true, SpellTip = true, RecipeTip = true, QuestTip = true },
+	wrapped = setmetatable({}, { __mode = "k" }),
+}
+function W.FollowScopes()
+	local keep, wrapped = W.FOLLOW.keep, W.FOLLOW.wrapped
+	for k, fn in pairs(W) do
+		if type(fn) == "function" and not keep[k] and not wrapped[fn] then
+			local function follow(o, ...)
+				if type(o) == "table" and o.GetParent then return Theme.Within(o, fn, o, ...) end
+				return fn(o, ...)
+			end
+			wrapped[follow] = true
+			W[k] = follow
+		end
+	end
+end
+W.FollowScopes()

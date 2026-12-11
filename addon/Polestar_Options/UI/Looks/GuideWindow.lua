@@ -472,7 +472,7 @@ local function accentNow() return Theme.Color("accent") end
 local function accentSource() return L["Accent"] end
 -- Polestar's own progress line, which the game's looks (Theme.GameSkin) swap for the game's status bar: its
 -- thickness, colour and percent are off there, and say why (#4317: Thickness did nothing in WoW Forever).
-local function gameBar() return Theme.GameSkin() and true or false end
+local function gameBar() return Theme.GameSkin(Theme.ChosenSkinKey()) and true or false end
 local function gameBarWhy() return L["The game's looks keep their own bar."] end
 
 -- A row's `disabled` while a guide window setting is off (look(key) == false).
