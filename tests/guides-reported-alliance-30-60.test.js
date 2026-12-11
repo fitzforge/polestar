@@ -4097,4 +4097,30 @@ describe('alliance-50-60 route rework', () => {
 		assert.ok(pos('turnin', 969) < pos('turnin', 5242) && pos('turnin', 5242) < pos('turnin', 88812) && pos('turnin', 88812) < pos('turnin', 3961), 'Winterspring -> Felwood -> Azshara -> Un\'Goro order');
 		assert.ok(pos('turnin', 3961) < pos('turnin', 6845) && pos('turnin', 6845) < pos('turnin', 4986), 'Un\'Goro -> Silithus -> Moonglade -> Darnassus order');
 	});
+
+	test('06-silithus: a player leaving Azshara or Felwood without Aquementas (4005) still gets a flight to Marshal\'s Refuge before Into Silithus', { skip }, () => {
+		const file = 'forever/alliance/50-60/06-silithus.guide';
+		const src = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8');
+		const text = `${src.slice(0, src.indexOf('\nstep Layo Starstrike'))}\nstep Layo Starstrike\n  zone Silithus\n  task "Talk to Layo Starstrike" @81.76,18.92 live\n`;
+		const pack = buildSimPack([{ file, text }]);
+		try {
+			assert.deepEqual(pack.diag.errors, []);
+			const guide = pack.guides[0];
+			const intoIdx = guide.steps.findIndex((st) => st.title === 'Into Silithus') + 1;
+			assert.ok(intoIdx > 0, 'Into Silithus step exists');
+			for (const [label, map, x, y, zone] of [
+				['Azshara (Talrendis Point)', 1447, 11.8, 78.3, 'Azshara'],
+				['Felwood (Emerald Sanctuary)', 1448, 51.2, 82.1, 'Felwood'],
+			]) {
+				const [res] = playGuide(pack, guide, {
+					race: 'Human', faction: 'Alliance', cls: 'WARRIOR',
+					before: `w.level=59; w.moveTo(${map}, ${x}, ${y}); w.zone=${JSON.stringify(zone)}; w.complete({88807,88812,89037,89038,89053,89470,86746,86752,86791,86777,86792,86799,86804,86925,86926,86927,86812,86813})`,
+					script: 'local E = Polestar.Engine; local i = E.GetStepIndex(); local st = E.GetStep(); emit({ i, st and st.title or "", st and st.goals and st.goals[1] and st.goals[1].t or "", st and st.goals and st.goals[1] and st.goals[1].location or "" })',
+				});
+				assert.ok(res[0] < intoIdx, `${label}: hits flight step (${res[0]} "${res[1]}") before Into Silithus (${intoIdx})`);
+				assert.equal(res[2], 'fly', `${label}: lands on a fly goal`);
+				assert.equal(res[3], "Marshal's Refuge", `${label}: flies to Marshal's Refuge`);
+			}
+		} finally { pack.dispose(); }
+	});
 });

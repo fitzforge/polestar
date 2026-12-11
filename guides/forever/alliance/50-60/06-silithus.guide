@@ -320,10 +320,29 @@ step Talrendis Point: Ill Tidings
 
 step Fly to Gadgetzan
   when onquest 4005
+  when !zone "Tanaris"
+  when !zone "Un'Goro Crater"
+  when !zone "Silithus"
   zone Azshara
   tip Fly south from Talrendis Point to Gadgetzan in Tanaris.
   fly "Gadgetzan"
   zone Tanaris
+
+step Fly to Marshal's Refuge from Azshara
+  when zone "Azshara"
+  when !onquest 4005
+  zone Azshara
+  tip Fly south from Talrendis Point to Marshal's Refuge in Un'Goro Crater, the way into Silithus.
+  fly "Marshal's Refuge"
+  zone Un'Goro Crater
+
+step Fly to Marshal's Refuge from Felwood
+  when zone "Felwood"
+  when !onquest 4005
+  zone Felwood
+  tip Fly south to Marshal's Refuge in Un'Goro Crater, the way into Silithus.
+  fly "Marshal's Refuge"
+  zone Un'Goro Crater
 
 step Aquementas
   when onquest 4005
