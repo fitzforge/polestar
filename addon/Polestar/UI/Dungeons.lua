@@ -9,8 +9,8 @@
 -- the entrance, name, levels, where, quests for the faction filter, a
 -- Forever chip), two per line. The sidebar holds the level bands (For your
 -- level, All dungeons, 10-20 ... 50-60, Raids) with counts; the faction
--- filter sits at the right of the tab row. Only the cards in view get their
--- painting; the rest are painted as they scroll in. Each card has a checkbox
+-- filter sits at the right of the tab row. Cards get their painting and
+-- quest counts as they scroll into view. Each card has a checkbox
 -- in its painting's corner: the dungeons chosen (kept per character, in
 -- CharState().ui.dungeonsPicked) are one route. While two or more are, a bar
 -- at Home's foot says how many and offers "Pick up their quests"
@@ -327,11 +327,14 @@ local function bestAtFact(d)
 	return format(L["best at %d"], b)
 end
 
--- Quests on a page for the filter ("All": both factions).
+-- The player's filter counts the rows on their journal page. The catalog
+-- filters can use the pack summary because they show unfiltered quest rows.
 local function questCount(d, f)
 	local q = d.quests or {}
 	if f == "All" then return max(q.A or 0, q.H or 0), q.A or 0, q.H or 0 end
-	return q[SIDE[f]] or 0
+	local n = q[SIDE[f]] or 0
+	if n > 0 and f == UI.PlayerFaction() then return #D().JournalQuests(d.key, SIDE[f]) end
+	return n
 end
 
 -- For your level under the filter: a dungeon whose quests are all the other
@@ -1154,22 +1157,6 @@ local function paintDungeon(art, d, index, banner)
 	return nil
 end
 
--- Paint the cards in view (and one line past it); the rest wait.
-function DS.PaintVisible()
-	if not (home and home:IsShown()) then return end
-	local top = home.Scroll:GetVerticalScroll() or 0
-	local view = viewHeight()
-	for i = 1, (home.psCount or 0) do
-		local c = cards[i]
-		local key = c.psKey
-		if c.psPainted ~= key and c.psY < top + view + CARD_H and c.psY + CARD_H > top - CARD_H then
-			c.psArt = paintDungeon(c.Art, c.psEntry, i, true)
-			c.psPainted = key
-			shown.painted = (shown.painted or 0) + 1
-		end
-	end
-end
-
 -- q: the search (lower case) or nil; while searching, each entry counts its matches, as the guide categories do (#2776).
 local function navItems(plevel, f, q)
 	local items = {}
@@ -1227,10 +1214,7 @@ local function enemyWarning(d, f)
 	return text and ("|c" .. Theme.Hex("warning") .. text .. "|r") or nil
 end
 
-local function paintCard(c, d, f, plevel, key)
-	c.psKey, c.psEntry = d.key, d
-	c.Name:SetText(d.name)
-	c.Pick:SetChecked(DS.Choice.has(d.key))
+local function paintCardFacts(c, d, f, plevel, key)
 	local facts = {}
 	local lv = UI.LevelRange(d.minLevel, d.maxLevel)
 	if lv then facts[#facts + 1] = lv end
@@ -1249,7 +1233,13 @@ local function paintCard(c, d, f, plevel, key)
 			facts[#facts + 1] = format(a > 0 and L["%d Alliance quests"] or L["%d Horde quests"], k)
 		end
 	elseif n == 0 then
-		facts[#facts + 1] = f == "All" and L["No quests known"] or format(L["No %s quests"], ns.FactionName(f))
+		if f == "All" then
+			facts[#facts + 1] = L["No quests known"]
+		elseif d.quests and (d.quests[SIDE[f]] or 0) > 0 then
+			facts[#facts + 1] = L["No quests for you here"]
+		else
+			facts[#facts + 1] = format(L["No %s quests"], ns.FactionName(f))
+		end
 	else
 		facts[#facts + 1] = n == 1 and L["1 quest"] or format(L["%d quests"], n)
 	end
@@ -1283,6 +1273,28 @@ local function paintCard(c, d, f, plevel, key)
 	W.Color(c.Stats, n > 0 and "textDim" or "textMuted")
 end
 
+-- Draw the cards in view (and one line past it). The journal count needs
+-- the dungeon page, so don't work it out for every card in a long list.
+function DS.PaintVisible()
+	if not (home and home:IsShown()) then return end
+	local top = home.Scroll:GetVerticalScroll() or 0
+	local view = viewHeight()
+	for i = 1, (home.psCount or 0) do
+		local c = cards[i]
+		if c.psY < top + view + CARD_H and c.psY + CARD_H > top - CARD_H then
+			if not c.psFactsPainted then
+				paintCardFacts(c, c.psEntry, home.psFaction, home.psLevel, home.psBand)
+				c.psFactsPainted = true
+			end
+			if c.psPainted ~= c.psKey then
+				c.psArt = paintDungeon(c.Art, c.psEntry, i, true)
+				c.psPainted = c.psKey
+				shown.painted = (shown.painted or 0) + 1
+			end
+		end
+	end
+end
+
 local function renderHome(plevel)
 	home:Show()
 	pg:Hide()
@@ -1293,6 +1305,7 @@ local function renderHome(plevel)
 	local f = factionKey()
 	local key = (filter ~= "" and searchBand) or defaultBand(plevel)
 	local rows = entries(key, plevel, f)
+	home.psFaction, home.psLevel, home.psBand = f, plevel, filter ~= "" and "search" or key
 	-- The header: where you are and what the grid holds.
 	local title, sub
 	if filter ~= "" then
@@ -1337,7 +1350,10 @@ local function renderHome(plevel)
 			end
 		end
 		local c = card(i)
-		paintCard(c, d, f, plevel, filter ~= "" and "search" or key)
+		c.psKey, c.psEntry = d.key, d
+		c.psFactsPainted = false
+		c.Name:SetText(d.name)
+		c.Pick:SetChecked(DS.Choice.has(d.key))
 		c.psY = y
 		c:ClearAllPoints()
 		c:SetPoint("TOPLEFT", home.Body, "TOPLEFT", CARD_X + col * (cw + CARD_GAP), -y)
@@ -2817,10 +2833,10 @@ Theme.OnChanged(function() if root and root:IsVisible() then DS.Render() end end
 W.OnFontChanged(forget)
 local function questsChanged()
 	forget()
-	if root and root:IsVisible() and page then DS.Render() end
+	if root and root:IsVisible() then DS.Render() end
 end
 ns.On("QUESTDB_LOADED", forget)
-ns.RegisterEvent("SKILL_LINES_CHANGED", forget)
+ns.RegisterEvent("SKILL_LINES_CHANGED", questsChanged)
 for _, ev in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(ev, questsChanged)
 end

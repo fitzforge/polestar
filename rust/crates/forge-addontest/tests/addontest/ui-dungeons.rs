@@ -2233,7 +2233,7 @@ fn personal_quest_list_keeps_old_objectives_and_distinct_rewards_and_folds_outdo
 	let out = run(r#"
 		local D = Polestar.Dungeons
 		assert(D.Load())
-		D.Register("dungeon", { sample = { name = "Sample", kind = "dungeon" } }, { sample = [[return {
+		D.Register("dungeon", { sample = { name = "Sample", kind = "dungeon", minLevel = 20, maxLevel = 24, quests = { A = 6, H = 6 } } }, { sample = [[return {
 			quests = {
 				{ id = 91001, title = "An errand", start = { kind = "npc", map = 1413 }, finish = { kind = "npc", map = 1413 } },
 				{ id = 91002, title = "An objective", objective = "Do something", start = { kind = "npc", map = 1413 }, finish = { kind = "npc", map = 1413 } },
@@ -2250,14 +2250,24 @@ fn personal_quest_list_keeps_old_objectives_and_distinct_rewards_and_folds_outdo
 		end
 		local first = ids(D.JournalQuests("sample", "H"))
 		log[91005] = true
+		D.Open()
+		local card
+		for _, c in ipairs(DS.cards) do
+			if c:IsShown() and c.psKey == "sample" then card = c end
+		end
+		local stats = card.Stats:GetText()
+		card:Click()
 		emit({ first = first, logged = ids(D.JournalQuests("sample", "H")), all = ids(D.JournalQuests("sample")),
-			focus = ids(D.JournalQuests("sample", "H", 91001)), raw = ids(D.Quests("sample", "H")) })"#);
+			focus = ids(D.JournalQuests("sample", "H", 91001)), raw = ids(D.Quests("sample", "H")),
+			stats = stats, shown = DS.Shown().quests })"#);
 	let out = &out[0];
 	assert_eq!(out["first"], json!([91002, 91003, 91004, 91006]));
 	assert_eq!(out["logged"], json!([91002, 91003, 91005, 91006]));
 	assert_eq!(out["focus"], json!([91001, 91002, 91003, 91005, 91006]));
 	assert_eq!(out["all"], json!([91001, 91002, 91003, 91004, 91005, 91006]));
 	assert_eq!(out["raw"], out["all"]);
+	assert_eq!(out["shown"], 4);
+	assert!(is_match(out["stats"].as_str().unwrap(), "4 quests$"), "{}", out["stats"]);
 }
 
 // Fitz, 2026-11-13: never offer a dungeon too low. "For your level" starts at a dungeon's floor (the level its
