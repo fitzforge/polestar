@@ -165,6 +165,65 @@ emit({ guidedGQ = guidedGQ, afterSkip = afterSkip, freeGQ = freeGQ, backGQ = bac
 	assert.equal(out.backGQ, true);
 });
 
+test('Step 2 offers Group Finder On/Off right under Group quests, in either style; Off turns the finder off', () => {
+	const out = run(`local Wel = Polestar.UI.Welcome
+Wel.Show("playstyle")
+stub.advance(0.5)
+local F = Wel.frame
+local function y(seg) return select(5, seg:GetPoint()) end
+local function pressed(seg)
+	for _, b in ipairs(seg.Buttons) do if b:IsShown() and b.psSelected then return b.psValue end end
+	return false
+end
+local function click(seg, v)
+	for _, b in ipairs(seg.Buttons) do if b.psValue == v then b:Click() end end
+end
+local r = { shown = F.GroupFinder:IsShown(), label = F.GroupFinder.Label:GetText(), at = pressed(F.GroupFinder),
+	under = y(F.GroupFinder) < y(F.GroupQuests) }
+click(F.GroupFinder, "off")
+r.off, r.offHint = Polestar.Get("groupFinder.enabled"), F.GroupFinder.Hint:GetText()
+F.Picks.playstyle.cards[2]:Click()
+r.free = F.GroupFinder:IsShown()
+click(F.GroupFinder, "on")
+r.on, r.onPressed = Polestar.Get("groupFinder.enabled"), pressed(F.GroupFinder)
+emit(r)`);
+	assert.equal(out.shown, true, 'Group Finder row on Step 2');
+	assert.equal(out.label, 'Group Finder');
+	assert.equal(out.at, 'on', 'on by default');
+	assert.equal(out.under, true, 'right under Group quests');
+	assert.equal(out.off, false, 'Off writes groupFinder.enabled = false');
+	assert.equal(out.offHint, 'No group search; turn it on in Settings any time.');
+	assert.equal(out.free, true, 'still offered under Free Mode');
+	assert.equal(out.on, true);
+	assert.equal(out.onPressed, 'on');
+});
+
+test('a pick card whose chip would cut its title short shows the whole title with the chip under it', () => {
+	const out = run(`Polestar.L["Guided Routes"] = "Guided Routes, step by step"
+Polestar.UI.Mode.SPECS[1].title = "Full Polestar, all helpers on"
+local Wel = Polestar.UI.Welcome
+local r = {}
+local function card(c)
+	local chip = rawget(c, "Chip")
+	local point = chip and chip:IsShown() and chip:GetPoint() or false
+	r[#r + 1] = { title = c.Title:GetText(), cut = c.Title:IsTruncated(), chip = point, h = c:GetHeight() }
+end
+Wel.Show("playstyle")
+stub.advance(0.5)
+for _, c in ipairs(Wel.frame.Picks.playstyle.cards) do card(c) end
+Wel.Show("welcome")
+stub.advance(0.5)
+for _, c in ipairs(Wel.frame.ModePicker.Cards) do card(c) end
+emit(r)`);
+	const [guided, free, full, lite] = out;
+	assert.deepEqual([guided.title, guided.cut, guided.chip], ['Guided Routes, step by step', false, 'TOPLEFT'], 'Guided Routes whole, Recommended under it');
+	assert.deepEqual([free.cut, free.chip], [false, false]);
+	assert.equal(guided.h, free.h, 'both play-style cards keep one height');
+	assert.deepEqual([full.title, full.cut, full.chip], ['Full Polestar, all helpers on', false, 'TOPLEFT'], 'Full Polestar whole, its chip under it');
+	assert.deepEqual([lite.cut, lite.chip], [false, 'RIGHT'], 'a title with room keeps its chip at the right');
+	assert.equal(full.h, lite.h, 'both setup cards keep one height');
+});
+
 test('Finish page summarizes the 4 Full Polestar choices (Setup, How you level, Pathing, Look & layout)', () => {
 	const out = run(`local Wel = Polestar.UI.Welcome
 Wel.Show("finish")
