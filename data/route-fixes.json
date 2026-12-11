@@ -13587,15 +13587,9 @@
 				"issue": "#4597"
 			},
 			{
-				"q": 1063,
+				"q": 1065,
 				"faction": "Horde",
-				"reason": "Dropping The Elder Crone (1063) removes the 6-10 minute Zoram'gar -> Thunder Bluff -> Orgrimmar flight detour in 05-stonetalon-mountains for 1,015 XP on the spot; Horde flies direct Zoram'gar -> Orgrimmar instead and visits Thunder Bluff naturally in 04-the-barrens and 07-ashenvale.",
-				"issue": "-"
-			},
-			{
-				"q": 3923,
-				"faction": "Horde",
-				"reason": "Rilli Greasygob (3923, 340 XP) is skipped; in 02-the-barrens players finish Ishamuhale and Ratchet/Northwatch first, fly Ratchet -> Orgrimmar for level 20 training, and hearth back to the Crossroads without overflying the Crossroads.",
+				"reason": "The Elder Crone (1063) and Forsaken Aid (1064) now turn in on the existing Thunder Bluff stop in 04-the-barrens (and 06-hillsbrad-foothills for Druids) instead of taking the 6-10 minute Zoram'gar -> Thunder Bluff detour in 05-stonetalon-mountains. Because 06-hillsbrad-foothills comes before 04-the-barrens, Journey to Tarren Mill (1065) and Blood of Innocents (1066) are left out rather than flying back to Tarren Mill.",
 				"issue": "-"
 			}
 		],

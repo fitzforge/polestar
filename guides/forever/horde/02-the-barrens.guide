@@ -713,6 +713,7 @@ step Wenikee Boltbucket
   zone The Barrens
   tip West from the mine to Wenikee's camp, then south down the road to the Crossroads.
   turnin 3922
+  accept 3923 only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- Keep it: Rilli Greasygob is in Orgrimmar's Valley of Honor, on the Orgrimmar trip at 20
 
 step the Crossroads
   zone The Barrens
@@ -828,6 +829,13 @@ step Orgrimmar
   train class
   accept 1823 only Warrior            -- Sorek
   accept 1528 only Shaman             -- Searn Firewarder
+
+step Valley of Honor
+  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
+  zone Orgrimmar
+  when onquest 3923
+  tip Rilli Greasygob stands by the Valley of Honor's water, east of the Drag.
+  turnin 3923                         -- Rilli Greasygob
 
 step Shenthul
   only Rogue
@@ -1223,6 +1231,7 @@ step Seereth Stonebreak
   zone The Barrens
   tip East along the road to Seereth and Makaba's camp, on the way back out of Stonetalon.
   turnin 1062                         -- Seereth Stonebreak
+  accept 1063                         -- Seereth Stonebreak: The Elder Crone, Magatha in Thunder Bluff, on the Thunder Bluff stop ahead
   turnin 6629                         -- Makaba Flathoof
   turnin 6523                         -- Makaba Flathoof
   accept 6401                         -- Makaba Flathoof: keep it, Tammra Windfield at Sun Rock Retreat in the Barrens & Stonetalon guide

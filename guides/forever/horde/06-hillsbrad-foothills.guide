@@ -287,6 +287,16 @@ step Aquatic Form
   fly "Thunder Bluff"                   -- Bunthen Plainswind in Nighthaven flies druids there
   turnin 31                             -- Turak Runetotem: Aquatic Form
 
+step The Elder Crone
+  only Tauren,Skyborne,Druid
+  zone Thunder Bluff
+  when zone "Thunder Bluff"
+  when onquest 1063
+  tip Magatha Grimtotem stands on Elder Rise near Turak Runetotem; Apothecary Zamah waits in the Pools of Vision under Spirit Rise.
+  turnin 1063                         -- Magatha Grimtotem
+  accept 1064                         -- Magatha Grimtotem
+  turnin 1064                         -- Apothecary Zamah
+
 step Back to the Crossroads
   only Tauren,Skyborne,Druid
   zone Thunder Bluff

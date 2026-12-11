@@ -87,6 +87,19 @@ step Fly to Thunder Bluff
   tip Fly to Thunder Bluff (without its flight path the arrow goes by Camp Taurajo and Mulgore): two of its elders give quests worked on this guide's and the next guide's walks, and Apothecary Zamah takes Lydon's toxin.
   fly "Thunder Bluff"
 
+step Elder Rise
+  zone Thunder Bluff
+  when onquest 1063
+  tip Magatha Grimtotem stands on Elder Rise; Apothecary Zamah waits in the Pools of Vision under Spirit Rise.
+  turnin 1063                         -- Magatha Grimtotem
+  accept 1064                         -- Magatha Grimtotem: for Apothecary Zamah below
+
+step Apothecary Zamah
+  zone Thunder Bluff
+  when onquest 1064
+  tip Apothecary Zamah stands in the Pools of Vision, the caves under Spirit Rise, west of Tal.
+  turnin 1064                         -- Apothecary Zamah
+
 step Apothecary Zamah
   zone Thunder Bluff
   when onquest 1067
