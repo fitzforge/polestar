@@ -1261,10 +1261,12 @@ local function canDualWield()
 	return Client.KnowsSpell(DUAL_WIELD_SPELL) and true or false
 end
 
--- Dungeon tank Warriors wear a shield, never an off-hand weapon.
-local function wantsOffhandWeapon()
+-- Whether this character's spec and weight mode use an off-hand weapon rather
+-- than a shield: a Protection Warrior in Dungeon mode (with built-in weights)
+-- keeps a shield in the off hand even after learning Dual Wield (#5928).
+local function wantsDualWield()
 	if not canDualWield() then return false end
-	if player.class == "WARRIOR" and specKey == "protection" and weightMode == "dungeon" and specSource ~= "custom" then
+	if player.class == "WARRIOR" and Gear.GetSpec() == "protection" and weightMode == "dungeon" and specSource ~= "custom" then
 		return false
 	end
 	return true
@@ -1409,7 +1411,7 @@ local function refreshBags(w)
 	bagDirty = false
 	for i = 1, 4 do bagMain[i], bagOff[i] = nil, nil end
 	if not ns.Get("gear.useBags") then return end
-	local dw = wantsOffhandWeapon()
+	local dw = wantsDualWield()
 	for b = 0, 4 do
 		for s = 1, Client.BagSlots(b) do
 			local link = Client.BagLink(b, s)
@@ -1470,7 +1472,8 @@ local function flbPlaces(info)
 	if inv == 13 or inv == 21 or OFFHAND_INV[inv] then
 		local out = {}
 		if inv == 13 or inv == 21 then out[#out + 1] = { slot = MAIN, off = false, worn = { { MAIN, false } } } end
-		if OFFHAND_INV[inv] or (inv == 13 and canDualWield()) then
+		local dw = wantsDualWield()
+		if (OFFHAND_INV[inv] and (inv ~= 22 or dw)) or (inv == 13 and dw) then
 			out[#out + 1] = { slot = OFF, off = true, worn = { twoHander and { MAIN, false } or { OFF, true } } }
 		end
 		return out
@@ -1614,7 +1617,7 @@ local function compare(link)
 				option(r, MAIN, eqScore[MAIN], r.score, not eqLink[MAIN])
 			end
 		end
-		local dw = wantsOffhandWeapon()
+		local dw = wantsDualWield()
 		if (OFFHAND_INV[inv] and (inv ~= 22 or dw)) or (inv == 13 and dw) then
 			local asOffScore = OFFHAND_INV[inv] and r.score or scoreWith(info, w, true)
 			if twoHander then

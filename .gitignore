@@ -21,6 +21,12 @@ dist/
 guides/drafts/
 *.log
 
+# Generated UI preview renders (`node tools/polestar.js preview`); keep only
+# the two SVGs embedded in README.md and docs/GUIDE_PACKS.md.
+docs/preview/*.svg
+!docs/preview/picker-packs.svg
+!docs/preview/options-packs.svg
+
 # Tooling.
 # No trailing slash: a node_modules symlink (a worktree borrowing the clone's) is ignored too.
 node_modules
