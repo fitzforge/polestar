@@ -7015,6 +7015,7 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 
 -- GroupFinder/UI/Panel.lua
 -- L["After your search, with a player in your zone who shares a quest with you; both need it on."] = ""
+
 -- UI/Mode.lua
 -- L["Full Mode"] = ""
 -- L["Routes, pathing and every helper Polestar brings."] = ""
