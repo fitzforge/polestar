@@ -188,7 +188,7 @@ step Mulgore (1/2)
   zone Mulgore
   tip 16 areas to discover here, levels 5-10.
   note "Go back west across the Barrens; the road west from Camp Taurajo climbs through the only pass into Mulgore, tauren country with guards at Bloodhoof Village and Thunder Bluff."
-  explore 59.2,52.1 "The Venture Co. Mine" live
+  explore 58.5,52.5 "The Venture Co. Mine" live
   explore 52,52.6 "Ravaged Caravan" live
   explore 44.4,50 "Thunderhorn Water Well" live
   explore 49.5,39.8 "The Golden Plains" live
@@ -315,7 +315,7 @@ step Mulgore (2/2)
   zone Mulgore
   explore 57.8,31.6 "Red Rocks" live
   explore 49.5,39.8 "The Golden Plains" live
-  explore 59.2,52.1 "The Venture Co. Mine" live
+  explore 58.5,52.5 "The Venture Co. Mine" live
   explore 52,52.6 "Ravaged Caravan" live
   explore 44.4,50 "Thunderhorn Water Well" live
   explore 47,62.4 "Bloodhoof Village" live

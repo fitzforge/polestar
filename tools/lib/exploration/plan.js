@@ -6,7 +6,7 @@
 
 const { makeProjector, dist } = require('../route/geo');
 const { planTour } = require('../route/tour');
-const { TOWNS, CAUTIONS } = require('./spec');
+const { TOWNS, CAUTIONS, POINTS } = require('./spec');
 
 const MAX_GOALS_PER_STEP = 8;
 // Area levels this far above a guide's top level get a warning.
@@ -52,6 +52,8 @@ function placeFallbacks(areas, travel, project) {
 	for (const [map, list] of Object.entries(areas)) {
 		const b = project.bounds(map);
 		out[map] = list.map((o) => {
+			const over = o.areas.map((a) => POINTS[`${map}:${a.name}`]).find(Boolean);
+			if (over) return { ...o, x: over.x, y: over.y };
 			if (!o.fromTexture) return o;
 			const p = places.find((q) => String(q.map) === map && q.c === b.c && o.areas.some((a) => a.name === q.name));
 			if (!p) return o;

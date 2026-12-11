@@ -173,6 +173,23 @@ const FLOORS = [
 		target: (g) => g.t === 'collect' && g.item === 255662,
 		z: 169,
 	},
+	...['gnome', 'dwarf'].flatMap((race) => [
+		{
+			// Hawdyha (#5745): Frosthowl (npc 271587, no spawnz entry) stands at the back of The Grizzled Den beside
+			// Wendigo spawns at z 346.8; without a height the walk crosses the hill above the cave (z 418) instead of
+			// going down to the cave mouth.
+			guide: `forever/alliance/${race}/01-dun-morogh.guide`,
+			target: (g) => g.t === 'collect' && g.item === 280426 && g.quest === 98326,
+			z: 347,
+		},
+		{
+			// Same Grizzled Den step (#5745 sweep): Mountaineer Cornelius's goto (42.9,49.6 era) lies inside the cave
+			// under the hill (z 496 above vs indoor floor z 352, WMOAreaTable 20994 The Grizzled Den).
+			guide: `forever/alliance/${race}/01-dun-morogh.guide`,
+			target: (g) => g.t === 'goto' && g.map === 1426 && g.x === 42.9 && g.y === 49.6,
+			z: 352,
+		},
+	]),
 ];
 
 for (const c of FLOORS) {

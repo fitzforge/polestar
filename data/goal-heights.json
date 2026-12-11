@@ -390,6 +390,32 @@
 				"ref": "#5204: 25 Fleshflay Raveners killed within 1.5 map percent of the spot, in 22 sessions, every kill outdoors. The Raveners have no spawn heights; the walking grid's floors here are the ground (1322) and the furbolgs' cave under it (1153, 1163), and the report's walk went into the cave"
 			},
 			"note": "Mount Hyjal, Blight No More (quests 92449, 95026): the Fleshflay Raveners' spawn spot above the Deadwood furbolgs' cave."
+		},
+		{
+			"id": "5745-grizzled-den-frosthowl",
+			"map": 1426,
+			"x": 39.33,
+			"y": 48.79,
+			"frame": "era",
+			"z": 347,
+			"source": {
+				"kind": "in-game-check",
+				"ref": "#5745: Frosthowl (npc 271587, no spawnz entry) stands at the back of The Grizzled Den beside Wendigo spawns at z 346.8 (spawnz.json); the walking grid's floors at 39.33,48.79 (era) are the hilltop at 418 and the indoor cave floor at 347. Without z the walk from 43.76,50.26 crosses the hilltop (287 yd); with z 347 it goes down to the cave mouth (42.42,54.45) and inside (913 yd)"
+			},
+			"note": "01-dun-morogh (Gnome and Dwarf), step \"The Grizzled Den\": Sack of Fish from Frosthowl (quest 98326), at the back of the cave."
+		},
+		{
+			"id": "5745-grizzled-den-cornelius",
+			"map": 1426,
+			"x": 42.9,
+			"y": 49.6,
+			"frame": "era",
+			"z": 352,
+			"source": {
+				"kind": "in-game-check",
+				"ref": "#5745: Mountaineer Cornelius's goto (42.9,49.6 era) in the same Grizzled Den step lies inside the cave under the hilltop; the walking grid's floors there are the hilltop (496) and the indoor cave floor at 352 (WMOAreaTable 20994, The Grizzled Den)"
+			},
+			"note": "01-dun-morogh (Gnome and Dwarf), step \"The Grizzled Den\": Mountaineer Cornelius inside the cave."
 		}
 	]
 }

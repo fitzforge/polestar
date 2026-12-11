@@ -6074,6 +6074,68 @@ fn t_5154_outside_lordaeron_throne_room_leaves_through_the_ruins_not_down_and_up
 	assert!(legs.first().is_some_and(|l| l.starts_with("walk|Follow the path")), "lordaeron throne room: captured by the chain on the way out: {legs:?}");
 }
 
+/// #5745 (Hawdyha, 0.4.4.2): Frosthowl (npc 271587, quest 98326) stands at the back of The Grizzled Den (1426 @
+/// 39.33,48.79 era) with no spawnz entry, so the walk from the hilltop above the cave (43.76,50.26 live) crossed the
+/// ridge above the cave (z 418) instead of going down to the cave mouth (42.42,54.45) and inside (z 347).
+#[test]
+fn t_5745_grizzled_den_frosthowl_walks_down_to_cave_mouth_and_inside() {
+	skip_unless_ready!();
+	let repo = addons_dir().parent().unwrap().to_path_buf();
+	let gh: Value = serde_json::from_str(&std::fs::read_to_string(repo.join("data/goal-heights.json")).unwrap()).unwrap();
+	let z = gh["points"].as_array().unwrap().iter().find(|p| p["map"] == 1426 && p["x"] == 39.33 && p["y"] == 48.79 && p["frame"] == "era").and_then(|p| p["z"].as_f64());
+	let z_lua = z.map_or("nil".to_string(), |v| format!("{v}"));
+	let script = format!(
+		r#"
+		local _, start = C_Map.GetWorldPosFromMapPos(1426, CreateVector2D(43.76 / 100, 50.26 / 100))
+		local c, gx, gy = C.MapToWorld(1426, 39.33, 48.79, "e")
+		local _, mouth = C_Map.GetWorldPosFromMapPos(1426, CreateVector2D(42.42 / 100, 54.45 / 100))
+		local pts = E.FindSync(c, {{ x = start.x, y = start.y, z = 456 }}, {{ x = gx, y = gy, z = {z_lua} }}, {{ profile = "Alliance", style = "fastest", walkLevel = 10 }})
+		local yd, nearMouth = 0, 1e9
+		if pts then
+			for i = 1, #pts do
+				if i > 1 then yd = yd + dist(pts[i].x, pts[i].y, pts[i-1].x, pts[i-1].y) end
+				local dm = dist(pts[i].x, pts[i].y, mouth.x, mouth.y)
+				if dm < nearMouth then nearMouth = dm end
+			end
+		end
+		emit({{ ok = pts ~= nil, yd = floor(yd), endz = pts and pts[#pts].z or nil, nearMouth = floor(nearMouth), z = {z_lua} }})"#
+	);
+	let out = run(&script, true);
+	assert_eq!(out["ok"], true, "walk to Frosthowl must succeed: {out}");
+	assert!(out["endz"].as_f64().is_some_and(|ez| (340.0..=355.0).contains(&ez)), "must end on the cave floor (~347), not the hilltop (~418): {out}");
+	assert!(out["nearMouth"].as_f64().is_some_and(|d| d <= 35.0), "must pass through the Grizzled Den mouth (42.42,54.45): {out}");
+}
+
+/// #6007 (bron, 0.4.5.1): Mulgore exploration's point for The Venture Co. Mine sat on the mountain ridge above the
+/// mine (59.2,52.1 live, z 168), causing a 5,094 yd detour from Red Rocks (55.69,38.49). Moving it to the mine yard
+/// (58.5,52.5 live, single outdoor floor z 104, WMOAreaTable 29346 The Venture Co. Mine) routes directly in < 1,200 yd.
+#[test]
+fn t_6007_mulgore_venture_co_mine_exploration_walks_direct_from_red_rocks() {
+	skip_unless_ready!();
+	let repo = addons_dir().parent().unwrap().to_path_buf();
+	let guide = std::fs::read_to_string(repo.join("guides/forever/exploration/kalimdor-1-30.guide")).unwrap();
+	let line = guide.lines().find(|l| l.contains("\"The Venture Co. Mine\"")).expect("Venture Co. Mine explore line");
+	let coords = line.split_whitespace().nth(1).expect("x,y");
+	let (xs, ys) = coords.split_once(',').expect("x,y comma");
+	let (gx, gy): (f64, f64) = (xs.parse().unwrap(), ys.parse().unwrap());
+	let script = format!(
+		r#"
+		local c, start = C_Map.GetWorldPosFromMapPos(1412, CreateVector2D(55.69 / 100, 38.49 / 100))
+		local _, goal = C_Map.GetWorldPosFromMapPos(1412, CreateVector2D({gx} / 100, {gy} / 100))
+		local pts = E.FindSync(c, {{ x = start.x, y = start.y, z = 10 }}, {{ x = goal.x, y = goal.y }}, {{ profile = "Horde", style = "balanced", walkLevel = 41 }})
+		local yd = 0
+		if pts then for i = 2, #pts do yd = yd + dist(pts[i].x, pts[i].y, pts[i-1].x, pts[i-1].y) end end
+		local s, a = {{}}, {{}}
+		local n = E.SurfacesAt(c, goal.x, goal.y, s, a)
+		local areaName = (n and n >= 1 and a[1]) and E.AreaName(c, a[1]) or nil
+		emit({{ ok = pts ~= nil, yd = floor(yd), endz = pts and pts[#pts].z or nil, n = n, aid = a[1], areaName = areaName }})"#
+	);
+	let out = run(&script, true);
+	assert_eq!(out["ok"], true, "walk from Red Rocks to Venture Co. Mine must succeed: {out}");
+	assert!(out["yd"].as_f64().is_some_and(|d| d < 1200.0), "must walk directly to the mine yard (< 1,200 yd), not detour 5,094 yd over the mountains: {out}");
+	assert_eq!(out["areaName"], "The Venture Co. Mine", "point must lie on a Venture Co. Mine area surface: {out}");
+}
+
 /// A JSON value as a Lua table constructor.
 fn to_lua(v: &Value) -> String {
 	match v {
