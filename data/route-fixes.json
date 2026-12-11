@@ -10103,20 +10103,6 @@
 				"issue": ""
 			},
 			{
-				"q": 1452,
-				"reason": "Route grind review, fix 2: kept so Rhapsody's Tale (1469) has its prerequisite in the route; the cut already inserts it (three Kalimdor drops at 10-17%, no elite, no group type)",
-				"issue": ""
-			},
-			{
-				"q": 1469,
-				"after": [
-					"turnin",
-					1452
-				],
-				"reason": "Route grind review, fix 2: Rhapsody offers Rhapsody's Tale on the 1452 hand-in in the Hinterlands; a delivery (the tablet fragment is handed over at accept) to Brohann Caskbelly in Stormwind, where the route flies right after (v1 alliance/40-50/05-the-hinterlands 'Fly to Stormwind')",
-				"issue": ""
-			},
-			{
 				"q": 5845,
 				"after": [
 					"turnin",

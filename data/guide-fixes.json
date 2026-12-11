@@ -19608,7 +19608,7 @@
 			"at": {
 				"quest": 3763,
 				"goal": "turnin",
-				"guide": "forever/alliance/40-50/04-tanaris"
+				"guide": "forever/alliance/40-50/03-feralas"
 			},
 			"way": {
 				"keep": {
@@ -19627,9 +19627,51 @@
 			"id": "4467-keep-02-felwood-3781-accept",
 			"faction": "Alliance",
 			"at": {
-				"quest": 3781,
+				"quest": 3764,
 				"goal": "accept",
 				"guide": "forever/alliance/50-60/02-felwood"
+			},
+			"way": {
+				"keep": {
+					"kind": "door",
+					"reason": "the walking maps have no way up inside the druids' building: its south door first (#1338)"
+				}
+			},
+			"note": "#4467: a leveling step of places only is a hidden via on the way to the next step, and the travel planner picks the way there. This one stays a step of its own (a door or a mouth the walking maps can't see): the walking maps have no way up inside the druids' building: its south door first (#1338).",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "#1338"
+			},
+			"issue": 4467
+		},
+		{
+			"id": "4467-keep-06-silithus-4902-turnin",
+			"faction": "Alliance",
+			"at": {
+				"quest": 4902,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/06-silithus"
+			},
+			"way": {
+				"keep": {
+					"kind": "door",
+					"reason": "the walking maps have no way up inside the druids' building: its south door first (#1338)"
+				}
+			},
+			"note": "#4467: a leveling step of places only is a hidden via on the way to the next step, and the travel planner picks the way there. This one stays a step of its own (a door or a mouth the walking maps can't see): the walking maps have no way up inside the druids' building: its south door first (#1338).",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "#1338"
+			},
+			"issue": 4467
+		},
+		{
+			"id": "4467-keep-06-silithus-4986-turnin",
+			"faction": "Alliance",
+			"at": {
+				"quest": 4986,
+				"goal": "turnin",
+				"guide": "forever/alliance/50-60/06-silithus"
 			},
 			"way": {
 				"keep": {

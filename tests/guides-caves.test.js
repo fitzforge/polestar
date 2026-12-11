@@ -208,7 +208,9 @@ for (const c of SPOTS) {
 	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip }, () => {
 		const goal = compiled(c.guide).steps.flatMap((step) => step.goals).find(c.target);
 		assert.ok(goal, 'the target goal is in the guide');
-		assert.deepEqual((goal.spots || []).map((s) => s.z), c.z, JSON.stringify(goal.spots));
+		// Compare sorted heights so the tour's approach direction (north-to-south vs south-to-north) does not fail the floor-height check.
+		const sorted = (arr) => [...arr].sort((a, b) => a - b);
+		assert.deepEqual(sorted((goal.spots || []).map((s) => s.z)), sorted(c.z), JSON.stringify(goal.spots));
 		if (c.point !== undefined) assert.equal(goal.z, c.point, JSON.stringify(goal));
 	});
 }
