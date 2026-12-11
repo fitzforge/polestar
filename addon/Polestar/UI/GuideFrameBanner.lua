@@ -24,7 +24,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- moving on from a finished leveling guide (for SKIPPED_SECONDS); the group
 	-- quest the live step waits on
 	-- (`when group`: Skip it, the default, or Do it with a group; it cannot be
-	-- dismissed; after Skip it, its undo for SKIPPED_SECONDS); the dungeon it
+	-- dismissed; after Skip it, its undo for SKIPPED_SECONDS; an escort asks the
+	-- same way, Skip it or Do it; the first of either on an account, with the
+	-- answer still Ask me, also asks about the next ones: Ask me each time,
+	-- Always skip them, Always do them, under its links); the dungeon it
 	-- waits on ("Dungeons in my route": Ask me; Run
 	-- it or Skip it, never dismissed); the step the player just skipped, with
 	-- its undo; why the guide just moved past a quest (while that step's guide
@@ -420,6 +423,77 @@ ns.UI.GuideFrame.Part(function(GF)
 	local jumpUnder = false -- the first action went under the text at its right (too long for the right, #4314)
 	local jumpY = -4 -- the row (offset under the text) the first action was placed for
 	local closeRoom = 24 -- the ×'s room at the right; 0 for a notice shown without it
+	-- The first group quest or escort asked on an account (groupQuests "ask")
+	-- also asks about the next ones (PolestarDB.groupNextSeen: set once the row
+	-- was answered, or the quest itself was). The row is made on first use
+	-- and hidden by every other layout.
+	local extraH = 0 -- the height the row adds under the links
+	local function groupNextSeen() ns.DB().groupNextSeen = true end
+	local function groupNextShown()
+		return ns.Get("behavior.groupQuests") == "ask" and not ns.DB().groupNextSeen
+	end
+	local function nextRow()
+		local made = rawget(banner, "psGroupNext")
+		if made then return made end
+		local W = ns.Widgets
+		local row = { Q = GF.Text(banner, "label", "textDim"), links = {} }
+		row.Q:SetWordWrap(true)
+		row.Q:SetJustifyV("TOP")
+		row.Q:SetText(L["And the next group quests and escorts?"])
+		local choices = {
+			{ L["Ask me each time"], nil },
+			{ L["Always skip them"], "skip" },
+			{ L["Always do them"], "do" },
+		}
+		for i, c in ipairs(choices) do
+			local b = CreateFrame("Button", nil, banner)
+			b:SetHeight(18)
+			b.Label = GF.Text(b, "label", "textDim")
+			b.Label:SetPoint("LEFT", b, "LEFT", 0, 0)
+			b.Label:SetText(c[1])
+			b:SetScript("OnClick", ns.Hook("click GuideFrameBanner b", function()
+				groupNextSeen()
+				-- Always skip / Always do answer this quest too (Own.groupAnswer): the route moves on.
+				if c[2] then ns.Set("behavior.groupQuests", c[2]) end
+				GF.Layout()
+			end))
+			b:SetScript("OnEnter", function(self) W.Color(self.Label, "text"); GF.HoverIn() end)
+			b:SetScript("OnLeave", function(self) W.Color(self.Label, "textDim") end)
+			row.links[i] = b
+		end
+		banner.psGroupNext = row
+		return row
+	end
+	local function hideNextRow()
+		local row = rawget(banner, "psGroupNext")
+		if not row then return end
+		row.Q:Hide()
+		for _, b in ipairs(row.links) do b:Hide() end
+	end
+	-- Under the links already placed (rowsH: their height with the gap above
+	-- them): the question, then the three answers, wrapping onto the next row
+	-- when the banner is narrow. Sets extraH.
+	local function placeNextRow(rowsH)
+		local row = nextRow()
+		local w = banner.Text:GetWidth()
+		local top = -(rowsH + 2)
+		row.Q:SetWidth(w)
+		row.Q:ClearAllPoints()
+		row.Q:SetPoint("TOPLEFT", banner.Text, "BOTTOMLEFT", 0, top)
+		row.Q:Show()
+		local y, x = top - floor(row.Q:GetStringHeight() + 0.5) - 2, 0
+		for _, b in ipairs(row.links) do
+			local bw = floor(b.Label:GetStringWidth() + 16 + 0.5)
+			if x > 0 and x + bw > w then x, y = 0, y - 22 end
+			b:SetWidth(bw)
+			b:ClearAllPoints()
+			b:SetPoint("TOPLEFT", banner.Text, "BOTTOMLEFT", x, y)
+			b:Show()
+			x = x + bw + 10
+		end
+		extraH = -(y - 18) - rowsH
+	end
+
 	local function placeLink(link, text, x, y)
 		link.Label:SetWordWrap(false)
 		if link == banner.Later then laterPlaced = true end
@@ -485,6 +559,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		banner.Jump.psDefault = (kind == "group" or kind == "lost" or kind == "dungeon" or kind == "dungeonRun") or nil -- the gamepad's first focus (UI/GamepadGuide.lua)
 		banner.Text:SetWidth(width - PAD * 2 - 21 - closeRoom)
 		secondRow = false
+		extraH = 0
 		onRight, jumpUnder = 0, false
 		jumpY = -4
 		local oneLine = false -- no link row under the text
@@ -565,6 +640,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- Skip is the default answer, as for a group quest.
 			local w = placeLink(banner.Jump, L["Skip it"], 0, -4)
 			placeLink(banner.Later, L["Do it"], w + 10, -4)
+			if groupNextShown() then placeNextRow(secondRow and 44 or 22) end
 			banner.Close:Hide()
 		elseif kind == "group" then
 			banner.Icon:SetTexture(Theme.Media("icon-kill"))
@@ -572,6 +648,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- Skip is the default answer: the accent link, the banner's main action.
 			local w = placeLink(banner.Jump, L["Skip it"], 0, -4)
 			placeLink(banner.Later, L["Do it with a group"], w + 10, -4)
+			if groupNextShown() then placeNextRow(secondRow and 44 or 22) end
 			banner.Close:Hide()
 		elseif kind == "dungeon" then
 			-- "Ask me": the first step of a dungeon not answered yet holds the route until Run it or Skip it.
@@ -807,13 +884,14 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 		end
 		if noClose then banner.Close:Hide() end
-		local h = floor(9 + banner.Text:GetStringHeight() + (oneLine and 0 or 4 + 18) + (secondRow and laterPlaced and 4 + 18 or 0) + 9 + 0.5)
+		local h = floor(9 + banner.Text:GetStringHeight() + (oneLine and 0 or 4 + 18) + (secondRow and laterPlaced and 4 + 18 or 0) + extraH + 9 + 0.5)
 		banner:SetHeight(h)
 		return h
 	end
 
 	function GF.LayoutBanner(width, known, kind, n)
 		laterPlaced = false
+		hideNextRow()
 		local h = layoutBanner(width, known, kind, n)
 		if not laterPlaced then banner.Later:Hide() end
 		return h
@@ -840,6 +918,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif kind == "log" then
 			if UI.ShowQuestRoom then UI.ShowQuestRoom() end
 		elseif kind == "group" then
+			groupNextSeen()
 			if E and E.AnswerGroup then
 				E.AnswerGroup(n.quest, "skip")
 				if GF.live then groupSkipped(n.quest, n.title) end
@@ -921,6 +1000,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local kind, n = bannerNotice()
 		local E = Engine()
 		if kind == "group" then
+			groupNextSeen()
 			if E and E.AnswerGroup then E.AnswerGroup(n.quest, "do") end
 			GF.Layout()
 		elseif kind == "dungeon" then

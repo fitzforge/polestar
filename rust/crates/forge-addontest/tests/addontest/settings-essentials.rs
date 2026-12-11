@@ -254,7 +254,8 @@ fn a_page_opens_again_on_the_tab_last_opened_there() {
 }
 
 // The Atlas layout and skin installed as the release ships them: in our skins' folder (Polestar_Skins, since 0.4.3),
-// load on demand, named in its TOC, loaded from its files the first time Polestar asks (stub_packs.lua).
+// load on demand, named in its TOC, loaded from its files the first time Polestar asks (stub_packs.lua). The account
+// has had Install: it is on Polestar's own layout until it picks Atlas (a new account starts on Atlas).
 fn run_with_atlas(script: &str) -> Value {
 	let files = forge_addontest::run::toc_files("Polestar_Skins").unwrap().iter().map(|f| lua_string(&f.display().to_string())).collect::<Vec<_>>().join(", ");
 	let toc = std::fs::read_to_string(forge_addontest::run::addons_dir().join("Polestar_Skins/Polestar_Skins.toc")).unwrap();
@@ -278,6 +279,7 @@ stub.packs.Polestar_Skins = {{ {files} }}"#,
 		stubs: vec!["stub_ui.lua", "stub_packs.lua"],
 		before,
 		addons: vec![Addon::files("Polestar", &ALL)],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, welcomeSeen = 1 }".into())],
 		script: format!("Polestar.UI.LoadOptions()\nuistub.install()\nstub.login()\nlocal UI, O, W = Polestar.UI, Polestar.UI.Options, Polestar.Widgets\n{script}"),
 		..Default::default()
 	})

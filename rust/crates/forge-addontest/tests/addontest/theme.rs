@@ -1067,7 +1067,7 @@ fn fonts_a_chinese_or_korean_name_takes_the_client_s_font_for_its_script_and_bac
 		Polestar.UI.Welcome.Show("welcome")
 		for _, f in ipairs(stub.frames) do
 			for _, r in ipairs(f.regions) do
-				if r.text == "Hello, 张伟" or (r.GetText and r:GetText() == "Hello, 张伟" and r ~= fs) then out.welcome = (r:GetFont()) end
+				if r.text == "Welcome aboard, 张伟!" or (r.GetText and r:GetText() == "Welcome aboard, 张伟!" and r ~= fs) then out.welcome = (r:GetFont()) end
 			end
 		end
 		emit(out)"#);

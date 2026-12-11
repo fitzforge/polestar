@@ -285,6 +285,7 @@ local function build(art)
 	-- The accent, then the skin's own second accent and glow (what tells
 	-- its variants apart).
 	p.accent, p.accent2, p.glow = tex(foot, "ARTWORK", 0, "circle"), tex(foot, "ARTWORK", 0, "circle"), tex(foot, "ARTWORK", 0, "circle")
+
 	art.psSkinCard = p
 	return p
 end
@@ -355,7 +356,7 @@ end
 -- (`alone`) filling it.
 -- fit: a card too small for the least scale (Install's look thumbnails)
 -- shows the whole window shrunk to it, a picture, not a crop.
-local function paintMini(p, w, h, alone, fit)
+local function paintMini(p, w, h, alone, fit, clear)
 	local M = Theme.Metric
 	local pad = max(4, M("guidePad", 14))
 	local tabH, rowH = M("guideTabs", 28), M("guideRow", 24)
@@ -380,16 +381,23 @@ local function paintMini(p, w, h, alone, fit)
 	win:ClearAllPoints()
 	win:SetPoint("TOPLEFT", win:GetParent(), "TOPLEFT", floor((w - MINI_W * k) / 2 + 0.5) / k, -floor((h - winH * k) / 2 + 0.5) / k)
 	p.world:SetShown(not alone)
+	if clear then
+		p.world:SetVertexColor(0.11, 0.15, 0.14, 1)
+	else
+		p.world:SetVertexColor(0.055, 0.065, 0.085, 1)
+	end
+	win.psBare = clear and true or nil
 	paint(win, "window")
-	p.hint:SetShown(game)
-	for _, t in ipairs(p.hintEdge) do t:SetShown(game) end
-	if game then
+	local showHint = game and not clear
+	p.hint:SetShown(showHint)
+	for _, t in ipairs(p.hintEdge) do t:SetShown(showHint) end
+	if showHint then
 		p.hint:SetVertexColor(Theme.Color("panel"))
 		local er, eg, eb = Theme.Color("frameEdge")
 		for _, t in ipairs(p.hintEdge) do t:SetVertexColor(er, eg, eb, 1) end
 	end
 	-- The band: Polestar's own look's, its media the skin's.
-	local band = look == "polestar" and Theme.ShowsBand()
+	local band = not clear and look == "polestar" and Theme.ShowsBand()
 	p.sky:SetTexture(Theme.SkinMedia("band") or Theme.Media("band"))
 	p.stars:SetTexture(Theme.SkinMedia("bandStars") or Theme.Media("band-stars"))
 	p.sky:SetHeight(tabH)
@@ -405,7 +413,9 @@ local function paintMini(p, w, h, alone, fit)
 	-- The strip and its tab.
 	local strip, tab = p.strip, p.tab
 	strip:SetHeight(tabH)
-	Theme.KitStrip(strip, true)
+	strip:SetAlpha(clear and 0.45 or 1)
+	Theme.KitStrip(strip, not clear)
+	strip.Rule:SetShown(not clear)
 	strip.Rule:SetVertexColor(Theme.Wash("divider"))
 	strip.Rule:SetHeight(Theme.Pixel(strip))
 	tab:SetHeight(tabH)
@@ -414,15 +424,16 @@ local function paintMini(p, w, h, alone, fit)
 	tab.Icon:SetVertexColor(Theme.Color("accent"))
 	say(tab.Label, "small", ns.Names.Or("area", 12, "Elwynn Forest"), "text")
 	say(tab.Range, "small", "(1\226\128\14710)", "textDim")
-	local framed = Theme.KitTab(tab, true, nil, true)
-	tab.Frame:SetShown(hearth)
-	if hearth then gradient(tab.Frame, { 0.231, 0.176, 0.078 }, { 0.09, 0.067, 0.039 }) end
-	tab.Selected:SetShown(not (hearth or framed))
-	tab.Bar:SetShown(not (hearth or framed))
-	if hearth or framed then tab.Label:SetTextColor(Theme.Color("title")) end
+	local framed = not clear and Theme.KitTab(tab, true, nil, true)
+	if clear then Theme.KitTab(tab, false, nil, true) end
+	tab.Frame:SetShown(hearth and not clear)
+	if hearth and not clear then gradient(tab.Frame, { 0.231, 0.176, 0.078 }, { 0.09, 0.067, 0.039 }) end
+	tab.Selected:SetShown(not clear and not (hearth or framed))
+	tab.Bar:SetShown(not clear and not (hearth or framed))
+	if not clear and (hearth or framed) then tab.Label:SetTextColor(Theme.Color("title")) end
 	-- The person, over a game look's quest header; Hearth's gold separator.
 	local person = p.person
-	Theme.KitHeader(person, true)
+	Theme.KitHeader(person, not clear)
 	person.Icon:SetSize(icon + 1, icon + 1)
 	person.Icon:ClearAllPoints()
 	person.Icon:SetPoint("LEFT", person, "LEFT", pad - 1, 0)
@@ -431,7 +442,8 @@ local function paintMini(p, w, h, alone, fit)
 	person.Name:SetPoint("LEFT", person, "LEFT", textX, 0)
 	person.Name:SetPoint("RIGHT", person, "RIGHT", -pad, 0)
 	say(person.Name, "name", L["Marshal Dughan"], "personName")
-	person.Rule:SetShown(hearth)
+	if clear and Theme.SetOutline then Theme.SetOutline(person.Name, "OUTLINE") end
+	person.Rule:SetShown(hearth and not clear)
 	person.Rule:ClearAllPoints()
 	person.Rule:SetPoint("BOTTOMLEFT", person, "BOTTOMLEFT", pad, 0)
 	person.Rule:SetPoint("BOTTOMRIGHT", person, "BOTTOMRIGHT", -pad, 0)
@@ -446,7 +458,7 @@ local function paintMini(p, w, h, alone, fit)
 	row.Icon:SetPoint("CENTER", row, "LEFT", pad + icon / 2, 0)
 	row.Icon:SetTexture(Theme.VerbIcon(GOAL.t))
 	row.Icon:SetVertexColor(Theme.Color("accent"))
-	Theme.KitRowLit(row, true, nil, M("guideLitInset", 4))
+	Theme.KitRowLit(row, not clear, nil, M("guideLitInset", 4))
 	row.Check:SetSize(check, check)
 	row.Check:ClearAllPoints()
 	row.Check:SetPoint("RIGHT", row, "RIGHT", -(pad - 3), 0)
@@ -462,6 +474,7 @@ local function paintMini(p, w, h, alone, fit)
 	local line = UI and UI.GoalLine and UI.GoalLine(GOAL) or (GOAL.verb .. " " .. GOAL.subject)
 	row.Text:SetWordWrap(true)
 	say(row.Text, "goal", line, "text")
+	if clear and Theme.SetOutline then Theme.SetOutline(row.Text, "OUTLINE") end
 	local fs = row.Text
 	if (fs.GetUnboundedStringWidth and fs:GetUnboundedStringWidth() or fs:GetStringWidth()) > textW then
 		fs:SetText((line:gsub(" +(|c%x%x%x%x%x%x%x%x%d+/%d+|r)$", "\n%1")))
@@ -574,7 +587,8 @@ local function paintCard(art, id, scheme, alone)
 	local w, h = art:GetWidth() or 0, art:GetHeight() or 0
 	if w < 40 or h < 30 then w, h = (W and W.CARD_W or 156) - 2, W and W.CARD_ART or 88 end
 	if not alone and not p.card then hookCard(art, p) end
-	paintMini(p, w, h, alone, art.psCardFit)
+	local clear = art.psFollowStyle and ns.Get("ui.style") == "transparent" or false
+	paintMini(p, w, h, alone, art.psCardFit, clear)
 end
 
 -- Draw skin `id` (its `variant`; Polestar's own look in `scheme`) on `art`:

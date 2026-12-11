@@ -262,7 +262,7 @@ end
 
 local function install()
 	if PolestarOptions and PolestarOptions:IsShown() then PolestarOptions:Hide() end
-	for _, key in ipairs({ "welcome", "questing", "targeting", "groups", "route", "look", "finish" }) do
+	for _, key in ipairs({ "welcome", "playstyle", "route", "look", "finish" }) do
 		act(round == 1 and "install page (first)" or "install page", function() UI.Welcome.Show(key) end)
 	end
 	act("install close", function() UI.Welcome.Hide() end)

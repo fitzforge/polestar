@@ -95,8 +95,9 @@ emit(out)
 		"stub.world.race, stub.world.raceName, stub.world.class, stub.world.className, stub.world.faction = \
 		 'Tauren', 'Tauren', 'HUNTER', 'Hunter', 'Horde'\nstub.world.level = 18\n{before}"
 	);
-	// A character who has had Install: it neither opens over the skins' surfaces nor holds a heads-up card back.
-	let saved = vec![("Polestar".into(), "PolestarCharDB = { schema = 1, welcomeSeen = 1 }".into())];
+	// A character and an account that have had Install: it neither opens over the skins' surfaces nor holds a heads-up
+	// card back, and the account keeps Polestar's own layout (a new one starts on Atlas).
+	let saved = vec![("Polestar".into(), "PolestarCharDB = { schema = 1, welcomeSeen = 1 }\nPolestarDB = { schema = 1, welcomeSeen = 1 }".into())];
 	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, saved, script }).remove(0)
 }
 

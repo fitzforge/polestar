@@ -205,7 +205,8 @@ out.handover = { onAccent = onAccent > 0, inGap = inGap == onAccent, onNext = on
 
 -- Install's looks: the pointer across the look cards, each one's gap crossed
 -- in a few frames, draws each look under it once and never the look in use
--- between them; off the cards, the look in use comes back.
+-- between them; off the cards, the look in use comes back as the live guide
+-- window's copy.
 O.frame:Hide()
 UI.Welcome.Show("look")
 stub.advance(0.5)
@@ -235,7 +236,8 @@ end
 local between = draws
 stub.advance(0.3)
 T.DrawSkinCard = draw
-out.looks = { passed = passed, draws = between, back = page.PreviewName:GetText() == T.SkinInfo(inUse).name, inUseDrawn = drawn[#drawn] == inUse }
+out.looks = { passed = passed, draws = between, back = page.PreviewName:GetText() == T.SkinInfo(inUse).name,
+	inUseDrawn = rawget(page.Preview, "Live") ~= nil and page.Preview.Live:IsShown() and not page.Preview.Art:IsShown() }
 emit(out)
 "#;
 

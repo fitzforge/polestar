@@ -11,6 +11,8 @@ const run = (layout) => runAddon({
 	stubs: ['stub_world.lua', 'stub_party.lua', 'stub_groupfinder.lua'],
 	addons: ['Polestar', { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] }],
 	login: true,
+	// An account that has had Install: Polestar's own layout until it picks Atlas (a new account starts on Atlas).
+	saved: { Polestar: 'PolestarDB = { schema = 1, welcomeSeen = 1 }' },
 	script: `
 local w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })

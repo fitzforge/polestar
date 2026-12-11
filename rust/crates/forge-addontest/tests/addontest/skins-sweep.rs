@@ -173,8 +173,11 @@ end
 emit(out)
 "#;
 
+// An account that has had Install: the sweep is of Polestar's own layout (a new account starts on Atlas).
 fn run() -> Value {
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, script: SCRIPT.into(), ..Default::default() }).remove(0)
+	let saved = vec![("Polestar".into(), "PolestarDB = { schema = 1, welcomeSeen = 1 }".into())];
+	emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, saved, script: SCRIPT.into(), ..Default::default() })
+		.remove(0)
 }
 
 #[test]

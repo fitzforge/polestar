@@ -165,7 +165,9 @@ pub fn scene(root: &Path, name: &str, guides: &[String]) -> Result<Scene, String
 			script: format!(
 				r#"
 leaks.try("welcome", function() Polestar.UI.Welcome.Show("welcome"); stub.advance(0.5); leaks.hover() end)
-leaks.try("setup", function() Polestar.UI.Welcome.Show("setup"); stub.advance(0.5); leaks.hover() end)
+for _, key in ipairs({{ "playstyle", "route", "look", "finish" }}) do
+	leaks.try("install " .. key, function() Polestar.UI.Welcome.Show(key); stub.advance(0.5); leaks.hover() end)
+end
 leaks.try("route choice", function()
 	for _, id in ipairs({}) do
 		if Polestar.Engine.GetRouteChoice(id) then leaks.scene("route choice " .. id); Polestar.UI.ShowRouteChoice(id); stub.advance(0.3); leaks.hover() end

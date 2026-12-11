@@ -1,4 +1,4 @@
--- Mode comparison cards (Full Mode vs Lite Mode): shared by first-launch
+-- Mode choice cards (Full Polestar vs Polestar Lite): shared by first-launch
 -- Install (UI/Welcome.lua) and Settings (Setup > General, Polestar_Options).
 -- Two side-by-side interactive cards (stacked on narrow widths) with a
 -- night-sky miniature art stage, radio indicator, status chip, tagline and a
@@ -15,34 +15,28 @@ local floor, max, min, rad = math.floor, math.max, math.min, math.rad
 local Mode = {}
 UI.Mode = Mode
 
--- Single source of truth for the two modes shown in Install and Settings.
+-- Single source of truth for the two setups shown in Install and Settings.
 Mode.SPECS = {
 	{
 		value = "full",
-		title = L["Full Mode"],
+		title = L["Full Polestar"],
 		badge = L["Recommended"],
-		tagline = L["Routes, pathing and every helper Polestar brings."],
+		tagline = L["The full adventuring kit: routes, pathing, and every handy helper."],
 		items = {
-			{ on = true, text = L["Routes, guide window and step list"] },
-			{ on = true, text = L["Arrow, real terrain pathing and map lines"] },
-			{ on = true, text = L["Quest automation and action/target buttons"] },
-			{ on = true, text = L["Spell rank, trainer, riding and rare alerts"] },
-			{ on = true, text = L["Gear advice, reward scoring and bag helpers"] },
-			{ on = true, text = L["Dynamic Questing, Lookup, Dungeons and Group Finder"] },
+			{ on = true, text = L["Hand-tuned routes, live pathing and golden arrow"] },
+			{ on = true, text = L["Auto-questing, action buttons and target helper"] },
+			{ on = true, text = L["Gear advice, spell and rare alerts, Dynamic Questing"] },
 		},
 	},
 	{
 		value = "lite",
-		title = L["Lite Mode"],
-		badge = L["Routes & pathing"],
-		tagline = L["Just the routes, the guide window and the arrow."],
+		title = L["Polestar Lite"],
+		badge = L["Travel light"],
+		tagline = L["Travel light: just the guide, the map, and the arrow pointing the way."],
 		items = {
-			{ on = true, text = L["Routes, guide window and step list"] },
-			{ on = true, text = L["Arrow, real terrain pathing and map lines"] },
-			{ on = true, text = L["Guide pins on the world map and minimap"] },
-			{ on = false, text = L["No quest automation or action buttons"] },
-			{ on = false, text = L["No spell rank, trainer, riding or rare alerts"] },
-			{ on = false, text = L["No QoL, gear advice, Lookup or extras"] },
+			{ on = true, text = L["Hand-tuned routes, live pathing and golden arrow"] },
+			{ on = true, text = L["Clean map pins and terrain route lines"] },
+			{ on = false, text = L["Zero popups, automation or extra clutter"] },
 		},
 	},
 }
@@ -213,9 +207,10 @@ local function buildLiteArt(stage)
 	return art
 end
 
-local function buildCard(parent, spec, onPick)
+local function buildCard(parent, spec, index, opts, onPick)
 	local c = CreateFrame("Button", nil, parent)
 	c.psValue = spec.value
+	c.psPick = spec.value
 	c.psSpec = spec
 	c.Bg = solid(c, "BACKGROUND", -7)
 	c.Bg:SetAllPoints(c)
@@ -224,12 +219,12 @@ local function buildCard(parent, spec, onPick)
 	W.Hover(c)
 	outline(c)
 
-	-- 2px accent edge down the left when selected (Polestar's signature).
-	c.Bar = solid(c, "OVERLAY", 2)
-	c.Bar:SetPoint("TOPLEFT", c, "TOPLEFT", 0, 0)
-	c.Bar:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 0, 0)
-	c.Bar:SetWidth(2)
-	W.Color(c.Bar, "accent")
+	-- 2px accent underline along the foot when selected (no side-stripe).
+	c.Sel = solid(c, "OVERLAY", 2)
+	c.Sel:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 0, 0)
+	c.Sel:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", 0, 0)
+	c.Sel:SetHeight(2)
+	W.Color(c.Sel, "accent")
 
 	-- Top night-sky miniature stage.
 	local stage = CreateFrame("Frame", nil, c)
@@ -244,6 +239,11 @@ local function buildCard(parent, spec, onPick)
 	stage.Stars:SetAllPoints(stage)
 	outline(stage)
 	stage.Art = spec.value == "lite" and buildLiteArt(stage) or buildFullArt(stage)
+	if opts and opts.numbered then
+		c.Key = W.Text(stage, "caption", "textMuted")
+		c.Key:SetPoint("TOPRIGHT", stage, "TOPRIGHT", -7, -5)
+		c.Key:SetText(tostring(index))
+	end
 	c.Stage = stage
 
 	-- Radio ring + dot, Title, status/role Chip, Tagline.
@@ -275,9 +275,19 @@ local function buildCard(parent, spec, onPick)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	c:SetScript("OnClick", ns.Hook("click Mode card", function(self, button)
 		local want = button == "RightButton" and "full" or self.psValue
-		onPick(want)
+		onPick(want, button)
 	end))
 	return c
+end
+
+-- The title beside its chip, or, when the chip would cut it short, the title's whole width with the chip under it.
+-- -> true when the chip goes under the title
+local function fitTitle(c, width)
+	local availW = max(40, width - (PAD + 14 + 8) - PAD)
+	local chipW = c.Chip:IsShown() and (c.Chip:GetWidth() + 8) or 0
+	local below = chipW > 0 and W.TextWidth(c.Title) + chipW > availW
+	c.Title:SetWidth(below and availW or max(40, availW - chipW))
+	return below
 end
 
 local function paintCard(c, selected)
@@ -287,7 +297,7 @@ local function paintCard(c, selected)
 	c.Fill:SetVertexColor(Theme.Wash("selected"))
 	c.Fill:SetShown(selected)
 	c.Dot:SetShown(selected)
-	c.Bar:SetShown(selected)
+	c.Sel:SetShown(selected)
 
 	local ar, ag, ab = Theme.Accent()
 	if selected then
@@ -308,11 +318,14 @@ local function paintCard(c, selected)
 
 	W.Color(c.Title, selected and "text" or "textDim")
 	W.Color(c.Tagline, selected and "textDim" or "textMuted")
+	if rawget(c, "Key") then W.Color(c.Key, selected and "accent" or "textMuted") end
 	if selected then
-		W.SetChip(c.Chip, L["Active"], "accent")
+		W.SetChip(c.Chip, c.psSpec.badge, "accent")
 	else
 		W.SetChip(c.Chip, c.psSpec.badge, "textMuted")
 	end
+	local w = c:GetWidth() or 0
+	if w > 0 then fitTitle(c, w) end
 
 	local sucR, sucG, sucB = Theme.Color("success")
 	local mutR, mutG, mutB = Theme.Color("textMuted")
@@ -334,16 +347,21 @@ local function layoutCard(c, width)
 	c.Stage.Art.Layout(stageW)
 
 	local y = 8 + STAGE_H + 12
-	local chipW = c.Chip:IsShown() and (c.Chip:GetWidth() + 8) or 0
 	local titleX = PAD + 14 + 8
 	c.Ring:ClearAllPoints()
 	c.Ring:SetPoint("CENTER", c, "TOPLEFT", PAD + 7, -(y + 9))
 	c.Title:ClearAllPoints()
 	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -y)
-	c.Title:SetWidth(max(40, width - titleX - PAD - chipW))
+	local below = fitTitle(c, width)
+	y = y + max(18, floor(c.Title:GetStringHeight() + 0.5))
 	c.Chip:ClearAllPoints()
-	c.Chip:SetPoint("RIGHT", c, "TOPRIGHT", -PAD, -(y + 9))
-	y = y + max(18, floor(c.Title:GetStringHeight() + 0.5)) + 5
+	if below then
+		c.Chip:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -(y + 4))
+		y = y + 4 + W.CHIP_H
+	else
+		c.Chip:SetPoint("RIGHT", c, "TOPRIGHT", -PAD, -(8 + STAGE_H + 12 + 9))
+	end
+	y = y + 5
 
 	c.Tagline:ClearAllPoints()
 	c.Tagline:SetPoint("TOPLEFT", c, "TOPLEFT", PAD, -y)
@@ -379,17 +397,17 @@ function Mode.Create(parent, opts)
 	local host = CreateFrame("Frame", nil, parent)
 	host.Cards = {}
 
-	local function onPick(want)
+	local function onPick(want, button)
 		local cur = ns.Mode and ns.Mode() or "full"
 		if want ~= cur then
 			ns.Set("ui.mode", want)
 		end
 		host:Refresh()
-		if opts.onChange then opts.onChange(want) end
+		if opts.onChange then opts.onChange(want, button) end
 	end
 
 	for i, spec in ipairs(Mode.SPECS) do
-		host.Cards[i] = buildCard(host, spec, onPick)
+		host.Cards[i] = buildCard(host, spec, i, opts, onPick)
 	end
 
 	if opts.note then
@@ -402,7 +420,7 @@ function Mode.Create(parent, opts)
 		for _, c in ipairs(self.Cards) do
 			paintCard(c, c.psValue == cur)
 		end
-		if self.Note and self.psNoteFn then
+		if self.psNoteFn and self.Note then
 			local txt = self.psNoteFn(cur)
 			self.Note:SetText(txt or "")
 			self.Note:SetShown(txt ~= nil and txt ~= "")
@@ -434,7 +452,7 @@ function Mode.Create(parent, opts)
 			end
 			y = h
 		end
-		if self.Note and self.Note:IsShown() then
+		if self.psNoteFn and self.Note and self.Note:IsShown() then
 			y = y + 12
 			self.Note:ClearAllPoints()
 			self.Note:SetPoint("TOPLEFT", self, "TOPLEFT", 0, -y)

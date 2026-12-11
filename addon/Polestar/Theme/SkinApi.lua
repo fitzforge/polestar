@@ -676,6 +676,21 @@ I.layoutRegistered = function(id)
 	end
 end
 
+-- Brand-new accounts default to the Atlas layout when it is installed and
+-- loadable; existing accounts (saved PolestarDB from an earlier version) keep
+-- their layout untouched, and missing/disabled Polestar_Skins falls back
+-- cleanly to Standard (nil).
+local function defaultAtlasForNewAccount()
+	if not (ns.IsNewAccount and ns.IsNewAccount()) then return end
+	if ns.GetStored and ns.GetStored("ui.layout") ~= nil then return end
+	local db = ns.DB and ns.DB()
+	if db and db.layoutDefaultApplied then return end
+	if LAYOUTS["atlas"] or Theme.LoadLayoutAddon("atlas") then
+		ns.Set("ui.layout", "atlas")
+		if db then db.layoutDefaultApplied = true end
+	end
+end
+
 -- The saved layout: its addon loaded when it is not yet, and put in use.
 local function wantLayout()
 	local id = get("ui.layout")
@@ -683,7 +698,12 @@ local function wantLayout()
 	local changed, refreshed = switchLayout()
 	if changed and not refreshed then Theme.Refresh() end
 end
-if ns.OnLogin then ns.OnLogin(wantLayout) end
+if ns.OnLogin then
+	ns.OnLogin(function()
+		defaultAtlasForNewAccount()
+		wantLayout()
+	end)
+end
 if ns.On then
 	ns.On("SETTING_CHANGED", function(path)
 		if path == "ui.layout" or path == "ui" or path == "" then

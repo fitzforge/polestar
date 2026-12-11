@@ -111,7 +111,7 @@ function handleOf(f)
 end
 
 function windows()
-	Polestar.UI.Welcome.Show("route")
+	Polestar.UI.Welcome.Show("look")
 	Polestar.Fire("ROUTE_CHOICE", "elwynn")
 	-- The end window opens for the guide in the tab the player is in.
 	uistub.setGuide(uistub.elwynn, 1)
