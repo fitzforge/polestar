@@ -386,7 +386,7 @@ step Faldir's Cove
   note The next guide crosses the Thandol Span into the Wetlands and heads for the Badlands.
 
 step Back to Hammerfall
-  when onquest 639,679,680
+  when complete 639,679,680
   zone Arathi Highlands
   tip Only if you ran Stromgarde with a group: back to Hammerfall for its hand-ins, then on to the Thandol Span.
   turnin 639                          -- Zengu

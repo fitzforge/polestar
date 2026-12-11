@@ -24,12 +24,11 @@ const {
 // Dungeons in the route (0.4.0, the grind-tip rule): a grind step names a dungeon only when its run is in the route
 // in the same or the next guide, on the same continent: Razorfen Kraul in Thousand Needles; Scarlet Monastery,
 // Blackfathom Deeps and Razorfen Downs are not route dungeons in Horde 30-40. (Hillsbrad has no grind steps since the
-// level tidy, 2026-11-15.)
+// level tidy, 2026-11-15, and Dustwallow no longer has a grind step since the 2026-12-11 route pass.)
 test('forever/horde/30-40: the grind steps name only the dungeons the route runs nearby', { skip }, () => {
 	const want = {
 		'02-thousand-needles': ['Razorfen Kraul'],
 		'03-stranglethorn-vale': [],
-		'04-dustwallow-marsh': [],
 	};
 	for (const [file, names] of Object.entries(want)) {
 		const tips = compiled(`forever/horde/30-40/${file}.guide`).steps.filter((step) => step.goals.some((g) => g.t === 'level')).map((step) => [step.note, step.tip].flat().filter(Boolean).join(' '));

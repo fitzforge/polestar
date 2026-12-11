@@ -275,7 +275,7 @@ step Mirage Raceway
 step Level 32
   when level<32
   zone Thousand Needles
-  tip The southern flats, the silithid dig and Desolace ahead are 32-35. Still short of 32 after the raceway hand-ins? Kill Scorpid Reavers (31-32) north of the raceway until level 32.
+  tip The southern flats, the silithid dig and Desolace ahead are 32-35. Still short of 32 after the raceway hand-ins? Kill Scorpid Reavers (31-32) north of the raceway until level 32. Or, with a group, run the Razorfen Kraul dungeon instead.
   goto 75.0,60.0 map 1441 "Scorpid Reavers"
   level 32 grind 4140                 -- grind on Scorpid Reaver
 
