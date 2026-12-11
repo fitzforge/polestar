@@ -610,6 +610,7 @@ step The Bulwark
   accept 5096
   collect 12814 @83.08,69.09 map 1420 era -- Flame in a Bottle, from the Box of Incendiaries next to Derrington: Scarlet Diversions, done on the way back
   turnin 5405 direct
+  equip 12846
 # ---------------------------------------------------------------- Western Plaguelands
 
 step Scarlet forward camp

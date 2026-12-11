@@ -116,6 +116,8 @@ The data builders, one at a time (forge build's data stage runs the ones it need
                 [--build --sources --offline --lua]
   newquests     Quests/NewQuestIds.lua: the quests Forever added (the \"New in Forever\" mark)
                 [--root --data --sources --offline --check --lua]
+  escorts       Core/EscortQuests.lua: every known escort quest id (group auto-accept guard)
+                [--root --data --corrections --check --lua]
   diff          a data build against the live release's: per-NPC/object/quest changes and the
                 release invariants (friendly rares, leaders' spawns, spawn jumps, moved hand-ins)
                 [--old --new --root --corrections --out]

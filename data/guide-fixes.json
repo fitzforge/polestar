@@ -1,5 +1,5 @@
 {
-	"about": "Step content that is neither data nor route, anchored on a quest's goal: a step's tip (tip), a goal's inline note (goalNote), a goal that never holds the route (optional: true), a level gate before the goal (level), the goal's step shown only from a level (when: \"level>=N\"), a take on the way (early: { after: { quest, goal }, title, when?, tip? }, an along step right after the step of `after` listing the accept and its objectives until the quest's own step), a slow, zone-wide collection worked over the stay (background: { title, tip?, mobs, mention?, finish: { title, tip?, map, x, y } }, on an objective: an `along until … background` step from the accept to the hand-in, a finish step before the hand-in, the mention in the steps between that pass the mobs), or who a goal is for by race (races: \"all\" or a race list, the race part of the anchored lines' own `only`; at.goal \"quest\" anchors it on every goal line of the quest). Three kinds move what a step holds, after the others: follows: { quest, goal, objective? } (the goal line right after that goal's line), split: { title, tip? } (the goal and the lines after it in its step become a step of their own) and step: { after: { quest, goal, objective? }, guide?, copy?: true, way?: true, tip? } (the goal's whole step, or a copy, right after after's step in the guide `guide` names; way: its walk goes with it). way: { at?: { map, x, y, frame? }, label?, title?, when?, keep?: { kind, reason } } sets where the walk right before the goal's step ends (off a town of the other faction, at a camp's edge) and, with when (a condition or a list of them), holds every step of that walk for the players it names, after those; with keep (kind door, instance, boarding, phasing or safety, and the reason in one line) the step of places only right before the goal's step stays a step of its own (`keep <kind> <reason>`), where the compiler would make it a hidden via (#4467). levels: { top } on at: { goal: \"levels\", guide } raises the guide's header top level to where players leave it. rows: { before?: [line], after?: [line] } (alone on its record) puts goal lines (use, interact, talk, equip, collect, kill, accept, turnin, cast, buff, task, note or goto, no indent) right before and right after the anchored goal line in its step, each once: an action a tip used to describe, as a goal of its own (Tanaris Field Sampling's untested samples, looted and used before each count). at: { quest, goal: accept | turnin | complete | objective | quest | collect, objective?, item?, guide? } (guide: that guide only). A collect anchor names quest and item and carries a goalNote or rows. A sethome anchor names an inn (at: { goal: \"sethome\", sethome, guide? }) and carries a goalNote. forge-writer applies each record to the guides it writes, every build; forge data check-corrections checks this file. A record with faction (Alliance or Horde) holds for that side's routes only. Each record has a note, its source ({ kind, ref }) and its issue or pr.",
+	"about": "Step content that is neither data nor route, anchored on a quest's goal: a step's tip (tip), a goal's inline note (goalNote), a goal that never holds the route (optional: true), a level gate before the goal (level), the goal's step shown only from a level (when: \"level>=N\"), a take on the way (early: { after: { quest, goal }, title, when?, tip? }, an along step right after the step of `after` listing the accept and its objectives until the quest's own step), a slow, zone-wide collection worked over the stay (background: { title, tip?, mobs, mention?, finish: { title, tip?, map, x, y } }, on an objective: an `along until … background` step from the accept to the hand-in, a finish step before the hand-in, the mention in the steps between that pass the mobs), or who a goal is for by race (races: \"all\" or a race list, the race part of the anchored lines' own `only`; at.goal \"quest\" anchors it on every goal line of the quest). Three kinds move what a step holds, after the others: follows: { quest, goal, objective? } (the goal line right after that goal's line), split: { title, tip? } (the goal and the lines after it in its step become a step of their own) and step: { after: { quest, goal, objective? }, guide?, copy?: true, way?: true, tip? } (the goal's whole step, or a copy, right after after's step in the guide `guide` names; way: its walk goes with it). way: { at?: { map, x, y, frame? }, label?, title?, when?, keep?: { kind, reason } } sets where the walk right before the goal's step ends (off a town of the other faction, at a camp's edge) and, with when (a condition or a list of them), holds every step of that walk for the players it names, after those; with keep (kind door, instance, boarding, phasing or safety, and the reason in one line) the step of places only right before the goal's step stays a step of its own (`keep <kind> <reason>`), where the compiler would make it a hidden via (#4467). levels: { top } on at: { goal: \"levels\", guide } raises the guide's header top level to where players leave it. rows: { before?: [line], after?: [line] } (alone on its record) puts goal lines (use, interact, talk, equip, collect, kill, accept, turnin, cast, buff, task, note or goto, no indent) right before and right after the anchored goal line in its step, each once: an action a tip used to describe, as a goal of its own (Tanaris Field Sampling's untested samples, looted and used before each count). at: { quest, goal: accept | turnin | complete | objective | quest | collect, objective?, item?, guide? } (guide: that guide only). A collect anchor names quest and item and carries a goalNote or rows; it anchors on the item's `collect … quest Q` lines, or, in a guide that hands the quest in straight from the bags (`turnin Q direct`) and has no such line, on the item's collect lines that name no quest (the Scourgestones, #3917). A sethome anchor names an inn (at: { goal: \"sethome\", sethome, guide? }) and carries a goalNote. forge-writer applies each record to the guides it writes, every build; forge data check-corrections checks this file. A record with faction (Alliance or Horde) holds for that side's routes only. Each record has a note, its source ({ kind, ref }) and its issue or pr.",
 	"fixes": [
 		{
 			"id": "booty-bay-innkeeper-floor",
@@ -24331,6 +24331,72 @@
 				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 29 people handed 4245 in to Karna Remtravel (9618)" }
 			],
 			"issue": 5517
+		},
+		{
+			"id": "3917-pureheart-commission-equip",
+			"faction": "Alliance",
+			"at": { "quest": 5401, "goal": "turnin", "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"rows": { "after": ["equip 12846"] },
+			"note": "#3917: the Scourge drop Minion's and Invader's Scourgestones only while the Argent Dawn Commission (12846) is worn, and the guide said so only in a tip: players farmed Sorrow Hill for a hundred kills and more without a stone. Pureheart's Commission step ends with the trinket worn.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-pureheart-commission-tip",
+			"faction": "Alliance",
+			"at": { "quest": 5401, "goal": "turnin", "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"tip": "No Argent Dawn Commission yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn.",
+			"note": "#3917: the Commission step's tip says where the trinket goes and why, beside its `equip` row.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-minions-scourgestones-equip",
+			"faction": "Alliance",
+			"at": { "quest": 5402, "goal": "collect", "item": 12840, "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"rows": { "before": ["equip 12846 -- Scourgestones drop only while you wear it"] },
+			"note": "#3917: Sorrow Hill's 20 Minion's Scourgestones (for 5402, handed in straight from the bags) drop only while the Argent Dawn Commission is worn: the step asks for it worn, so a player who took it off is told.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-invaders-scourgestones-equip",
+			"faction": "Alliance",
+			"at": { "quest": 5403, "goal": "collect", "item": 12841, "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"rows": { "before": ["equip 12846 -- Scourgestones drop only while you wear it"] },
+			"note": "#3917: as Sorrow Hill's, the Writhing Haunt's 10 Invader's Scourgestones (for 5403) drop only while the Argent Dawn Commission is worn.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-garush-commission-equip",
+			"faction": "Horde",
+			"at": { "quest": 5405, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"rows": { "after": ["equip 12846"] },
+			"note": "#3917: the Horde's Argent Dawn Commission comes from Garush at the Bulwark; the step ends with the trinket worn, as Pureheart's does, since Scourgestones drop only while it is.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-horde-minions-scourgestones-equip",
+			"faction": "Horde",
+			"at": { "quest": 5510, "goal": "collect", "item": 12840, "guide": "forever/horde/50-60/05-eastern-plaguelands" },
+			"rows": { "before": ["equip 12846 optional -- Scourgestones drop only while you wear it"] },
+			"note": "#3917: the Eastern Plaguelands' Minion's Scourgestones (for 5510 at Light's Hope Chapel, handed in straight from the bags) are optional for the Horde, and so is the Commission row before each: it shows a player who took the trinket off what the stones need, without holding the step.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
 		}
 	]
 }

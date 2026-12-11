@@ -282,11 +282,11 @@ fn a_camp_chosen_for_a_row_from_afar_does_not_bend_the_tour() {
 	// the Stags' other camp, and the tour is planned over that one: the Den 50 yd west first, not the
 	// Cave 90 yd east as if the Stags were still 430 yd behind.
 	let goals = r#"
-{ t = "kill", target = "Gate", npc = 1, count = 1, map = 1429, x = 11, y = 50 },
+{ t = "kill", target = "Gate", npc = 1, count = 4, map = 1429, x = 11, y = 50 },
 { t = "kill", target = "Stags", npc = 2, count = 4, map = 1429, x = 12, y = 56,
 	spots = { { x = 12, y = 56, r = 0, n = 2 }, { x = 60, y = 50, r = 0, n = 2 } } },
-{ t = "kill", target = "Cave", npc = 3, count = 1, map = 1429, x = 64, y = 50 },
-{ t = "kill", target = "Den", npc = 4, count = 1, map = 1429, x = 50, y = 50 }
+{ t = "kill", target = "Cave", npc = 3, count = 4, map = 1429, x = 64, y = 50 },
+{ t = "kill", target = "Den", npc = 4, count = 4, map = 1429, x = 50, y = 50 }
 "#;
 	check(
 		goals,
@@ -546,7 +546,7 @@ assert(g == 2 or g == 3)
 // collect, kill or click of the step counts is neither a stop nor a barrier: the arrow tours that goal's spots.
 const USE: &str = r#"{ t = "use", item = 273015, itemName = "Toxin Extractor", quest = 96241, oi = 1, map = 1429, x = 51, y = 50 }"#;
 const SAMPLES: &str = r#"{ t = "collect", item = 273001, itemName = "Toxin Sample", count = 5, quest = 96241, oi = 1, map = 1429, x = 45, y = 50 }"#;
-const SPIDER: &str = r#"{ t = "kill", target = "Spider", npc = 3, count = 1, map = 1429, x = 60, y = 50 }"#;
+const SPIDER: &str = r#"{ t = "kill", target = "Spider", npc = 3, count = 5, map = 1429, x = 60, y = 50 }"#;
 
 #[test]
 fn a_use_whose_objective_a_collect_counts_is_never_the_arrows_stop() {

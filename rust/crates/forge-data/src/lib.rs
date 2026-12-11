@@ -16,6 +16,7 @@ pub mod credit;
 pub mod diff;
 pub mod dungeon_art;
 pub mod dungeons;
+pub mod escorts;
 pub mod extras;
 pub mod factions;
 pub mod gear;

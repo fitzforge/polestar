@@ -373,3 +373,33 @@ emit({ count = copy.parts.nav.Steps.Count:GetText(), side = copy.parts.tabSide ~
 	assert.equal(typeof out.count, 'string');
 	assert.equal(out.side, true);
 });
+
+// The strip's first cut after the window had no lines (the transparent
+// style, or a look change with no repaint after the cut): the pieces above
+// and below the lit tab, and the line given back afterwards, keep the
+// line's own alpha, not 1 (a bright line down the window's left edge).
+test('the side strip cut first made after the transparent style keeps the left line at its own alpha', () => {
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\); draw\(\)[\s\S]*$/, `
+		Polestar.Set("guideWindow.tabStyle", "strip")
+		Polestar.Set("ui.style", "transparent"); draw()
+		Polestar.Set("ui.style", "standard"); draw()
+		local border = F.psBorder
+		local left = border[3]
+		local own = {}
+		for _, t in ipairs(border) do own[t] = true end
+		local cut = { line = select(4, left:GetVertexColor()), pieces = {} }
+		for _, r in ipairs({ F:GetRegions() }) do
+			if not own[r] and r:IsShown() and r.GetVertexColor and r:GetWidth() == left:GetWidth() and r:GetLeft() == left:GetLeft()
+				and r:GetDrawLayer() == left:GetDrawLayer() and select(2, r:GetDrawLayer()) == select(2, left:GetDrawLayer()) then
+				cut.pieces[#cut.pieces + 1] = select(4, r:GetVertexColor())
+			end
+		end
+		Polestar.Set("guideWindow.tabStyle", "underline"); draw()
+		emit({ cut = cut, whole = select(4, left:GetVertexColor()), first = first.alpha })`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script }).emitted;
+	assert.ok(out.first > 0 && out.first < 1, `the line's own alpha: ${out.first}`);
+	assert.equal(out.cut.line, 0, 'the whole line is hidden beside the strip');
+	assert.equal(out.cut.pieces.length, 2, `two pieces stand for it: ${JSON.stringify(out)}`);
+	for (const a of out.cut.pieces) assert.equal(a, out.first, 'each piece at the line\'s own alpha');
+	assert.equal(out.whole, out.first, 'whole again with the underline style, at its own alpha');
+});

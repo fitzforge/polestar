@@ -2187,8 +2187,9 @@ end
 -- snapshot when the party has counts of ours, so it drops them rather than
 -- showing them frozen; a setting turned back on resyncs.
 function Party.Apply()
-	local share, show = ns.Get("party.share") and true or false, ns.Get("party.show") and true or false
-	local wait = ns.Get("party.waitForGroup") and true or false
+	local lite = ns.LiteMode and ns.LiteMode()
+	local share, show = not lite and ns.Get("party.share") and true or false, not lite and ns.Get("party.show") and true or false
+	local wait = not lite and ns.Get("party.waitForGroup") and true or false
 	local any = share or show
 	-- After a reload in a party, the others may still hold counts sent before it.
 	if wasShare == nil and share and grouped() then shared = true end

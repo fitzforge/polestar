@@ -297,7 +297,8 @@ end
 -- Listens while a setting is on and you are in a party; solo, only the
 -- roster events (with a setting on).
 local function apply()
-	local chat, loot = ns.Get("party.chat") and true or false, ns.Get("party.chatLoot") and true or false
+	local lite = ns.LiteMode and ns.LiteMode()
+	local chat, loot = not lite and ns.Get("party.chat") and true or false, not lite and ns.Get("party.chatLoot") and true or false
 	local enabled = chat or loot
 	if enabled then
 		ns.RegisterEvent("GROUP_ROSTER_UPDATE", apply)

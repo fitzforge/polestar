@@ -480,7 +480,7 @@ function Scales.CopyBuiltin(class, specKey)
 	if not meta then return false, "class" end
 	local list = Gear.Scales.List(class)
 	if #list >= MAX_SCALES then return false, "full" end
-	local weights = Gear.WeightsFor(class, specKey, Gear.GetPlayer().level)
+	local weights = Gear.WeightsFor(class, specKey, Gear.GetPlayer().level, Gear.GetMode and Gear.GetMode(class))
 	if not weights then return false, "class" end
 	local label
 	for _, spec in ipairs(meta.specs) do

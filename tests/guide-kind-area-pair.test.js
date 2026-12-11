@@ -89,9 +89,9 @@ emit({ rows = rows("areas"), shown = f:IsShown(), spawns = f.psSpawns and f.psSp
 		['Mine Copper', '23/50', true],
 	], 'Herbalism\'s row, then Mining\'s (the ore by its metal, as the step titles say it), each its own count and checkbox, no "until 50"');
 	assert.deepEqual(r.slice(2).map((a) => [a.text, a.sub]), [
-		['Red Cloud Mesa', '30 herbs and veins  ·  you\'re here'],
-		// One line at the default width: "safe from 6" gives way first (areaSubs), as for one kind's areas.
-		['The Golden Plains', '21 herbs and veins  ·  6 min'],
+		['Red Cloud Mesa', 'Peacebloom and 2 more  ·  you\'re here'],
+		// One line at the default width: the count, then "safe from 6", then the kinds past the first give way (areaSubs).
+		['The Golden Plains', 'Peacebloom and 2 more  ·  6 min'],
 	]);
 	assert.match(out.spawns, /^Herb and ore spawns/, 'the spawns line names both kinds, the herbs first');
 	assert.equal(out.only, true, 'gathering only: no Shopping list, no Auction House way');

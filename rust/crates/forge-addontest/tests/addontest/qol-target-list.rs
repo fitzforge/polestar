@@ -1831,9 +1831,9 @@ fn target_list_rows_and_the_mark_take_the_buttons_page_look_and_a_skin_s_action_
 		emit({ rgba(r.Bg), rgba(a.Bg) })
 		Polestar.Set("buttons.idleAlpha", 0.4)
 		Polestar.Set("buttons.alpha", 0.8)
-		local alpha = { r:GetAlpha(), a:GetAlpha() }
+		local alpha = { r:GetAlpha(), a:GetAlpha(), r.Model:GetAlpha() }
 		q.combat(true)
-		alpha[3], alpha[4] = r:GetAlpha(), a:GetAlpha()
+		alpha[4], alpha[5], alpha[6] = r:GetAlpha(), a:GetAlpha(), r.Model:GetAlpha()
 		q.combat(false)
 		emit(alpha)
 		-- Kobold Worker comes close: its row's green edge, the border off.
@@ -1852,7 +1852,7 @@ fn target_list_rows_and_the_mark_take_the_buttons_page_look_and_a_skin_s_action_
 	assert_eq!(out[3], json!([0, 0, [true, true, true, false], [true, true, true, false]]), "buttons.border off; both kinds reach the skin's hook");
 	assert_eq!(out[4], json!([false, false]), "no backing");
 	assert_eq!(out[5], json!([[0.2, 0.4, 0.6, 0.5], [0.2, 0.4, 0.6, 0.5]]));
-	assert_eq!(out[6], json!([0.4, 0.4, 0.8, 0.8]), "out of combat, in combat");
+	assert_eq!(out[6], json!([0.4, 0.4, 0.4, 0.8, 0.8, 0.8]), "out of combat, in combat; the row's 3D model with its row (#5753)");
 	assert_eq!(out[7], json!([true, 3]), "a close row's green edge stays with the border off, at the border's thickness (at least 2)");
 }
 
@@ -1883,6 +1883,23 @@ fn target_list_preview_faces_are_plain_frames_drawn_and_laid_out_by_the_live_lis
 	assert_eq!(out[1], json!(["Rot Hide Mongrel", "Mongrel Tooth", "3/8", "Executor Zygand", false]));
 	assert_eq!(out[2], json!([[1, 0, 0, 1], true, true, false, [1, 0, 0, 1]]), "the border setting; a close row's green edge and wash");
 	assert_eq!(out[3], json!(["TOPLEFT", true, "TOPRIGHT", 8, 0]), "beside the face as the live rows are beside the target button");
+}
+
+// #5753: a live row's 3D model takes the buttons' opacity; a preview's rows (the Install's Targeting page) keep the
+// opacity the page gives them, and their models stay at full, whatever the buttons' opacity.
+#[test]
+fn target_list_preview_rows_and_their_models_keep_the_page_s_opacity_with_the_buttons_at_0_5753() {
+	let out = run(r#"
+		Polestar.Set("buttons.idleAlpha", 0)
+		local face = B.NewFace(UIParent, "target")
+		local f = B.NewListFaces(UIParent, 2, true)
+		B.PaintListFaces(f, face, { { name = "Kobold Vermin", verb = "kill", id = 6 }, { name = "Kobold Worker", verb = "kill", id = 257 } })
+		local r = f.rows[1]
+		r:SetAlpha(0.35)
+		B.PlaceList(face, f.mark, f.rows, nil, "right")
+		emit({ type(r.Model) == "table", r:GetAlpha(), r.Model:GetAlpha() })
+	"#);
+	assert_eq!(out[0], json!([true, 0.35, 1]), "the row at the page's opacity, its model at full");
 }
 
 // #2036 (on dev-040): the target button marks what it targets by default, a skull on a mob and a star on a friendly

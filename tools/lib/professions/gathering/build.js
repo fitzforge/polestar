@@ -363,7 +363,14 @@ function starterAreas(ctx, prof, part, gaps = null) {
 // A trainer recipe is learned on a rank visit, or on a visit of its own at a
 // band start when its reagent is common there; else it is named in the
 // band's tip (`soon`).
+const planCache = new WeakMap();
 function plan(ctx, prof) {
+	let byProf = planCache.get(ctx);
+	if (!byProf) {
+		byProf = new Map();
+		planCache.set(ctx, byProf);
+	}
+	if (byProf.has(prof)) return byProf.get(prof);
 	const out = [{ kind: 'learn' }];
 	let prevFrom = 0;
 	for (const band of prof.bands) {
@@ -394,6 +401,7 @@ function plan(ctx, prof) {
 			from = stop;
 		}
 	}
+	byProf.set(prof, out);
 	return out;
 }
 

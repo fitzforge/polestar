@@ -672,3 +672,45 @@ emit({ soon = T.SOON, plan = c ~= nil, reason = reason, messages = #stub.message
 	});
 	assert_eq!(out[0], json!({ "soon": true, "plan": false, "reason": "soon", "messages": 0, "empty": "soon", "tabs": 0 }));
 }
+
+#[test]
+fn login_keeps_talent_tables_deferred_until_requested_and_unpacks_on_first_read() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_talents.lua"],
+		before: "stub.talents.class = \"WARRIOR\"".into(),
+		addons: vec![Addon::files("Polestar", CORE)],
+		login: true,
+		script: r#"
+local T = Polestar.Talents
+local function countTables(v, seen)
+	if type(v) ~= "table" then return 0 end
+	seen = seen or {}
+	if seen[v] then return 0 end
+	seen[v] = true
+	local n = 1
+	for k, val in pairs(v) do n = n + countTables(k, seen) + countTables(val, seen) end
+	return n
+end
+collectgarbage("collect"); collectgarbage("collect")
+local beforeKB = collectgarbage("count")
+local d = T.Data("WARRIOR")
+local nodes = 0
+for _ in pairs(d.nodes) do nodes = nodes + 1 end
+emit({
+	class = d.class,
+	nodes = nodes,
+	builds = #d.builds,
+	tables = countTables(d),
+	grewKB = collectgarbage("count") - beforeKB > 20,
+	other = T.Data("DRUID") ~= nil,
+})"#
+		.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0]["class"], "WARRIOR");
+	assert!(out[0]["nodes"].as_i64().unwrap() > 40);
+	assert_eq!(out[0]["builds"], 3);
+	assert!(out[0]["tables"].as_i64().unwrap() > 200);
+	assert_eq!(out[0]["grewKB"], true, "unpacking happens on first T.Data(), not at login");
+	assert_eq!(out[0]["other"], false);
+}
