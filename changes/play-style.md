@@ -7,9 +7,9 @@ section: players
 - Install is rebuilt around two clear, uncluttered paths with live previews:
   Full Polestar (Setup, How you level, Pathing, Look & layout, Start) or
   Polestar Lite (Setup, Pathing, Look & layout, Start). Guided Routes keeps
-  Polestar accepting and turning in guide quests (with inline Group quests and
-  Gear spec choices); Free Mode lets you pick your own quests while Polestar
-  plans the order.
+  Polestar accepting and turning in guide quests (with inline Group quests,
+  Group Finder and Gear spec choices); Free Mode lets you pick your own quests
+  while Polestar plans the order.
 - Pathing restores the live Elwynn Forest route demo (Fastest, Balanced, Roads
   and Line, Dots, Sparkles) for both Full Polestar and Polestar Lite. Look &
   layout previews the real live Guide Window as you switch between Atlas and
