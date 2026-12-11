@@ -1694,7 +1694,11 @@ local function planBody(p, S)
 	local walkDanger = p.walkDanger
 	local function straight(u, v, s, du, tu, k)
 		local cost = s
-		if walkDanger and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
+		-- A direct walk between a start and target in the same zone stays in that zone (which Danger.Table already
+		-- excludes): do not penalize a straight chord that clips a concave higher-level neighbour (Felwood across
+		-- Mount Hyjal, Thousand Needles across Tanaris/Feralas, Feralas across Silithus/Un'Goro).
+		local sameZone = u == 1 and v == 2 and vzone[1] ~= nil and vzone[1] == vzone[2]
+		if walkDanger and not sameZone and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
 			local road = vkind[u] == CROSS and vkind[v] == CROSS and (vzone[u] ~= nil and vzone[u] == vzone[v] or vref[u].partner == vref[v])
 			local f = walkDanger(vc[u], vx[u], vy[u], vx[v], vy[v], road)
 			if type(f) == "number" and f > 1 and f < huge then cost = s * f end
@@ -1711,7 +1715,7 @@ local function planBody(p, S)
 	-- cliff no walk climbs (#5358). With nothing measured the straight walk still wins, as before.
 	local unmeasured = nw[1] and yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) or nil
 	if unmeasured == huge then unmeasured = nil end
-	local noWalkK = unmeasured and Travel.NO_WALK or nil
+	local noWalkK = unmeasured and not p.noWalkScale and Travel.NO_WALK or nil
 	-- The target's own map, where it is a zone of the crossing data other than the one the walking maps put its
 	-- point in (#3018; below).
 	local mapZone = tg.map and tg.map ~= vzone[2] and zoneInfo[tg.map] and tg.map or nil
@@ -2189,7 +2193,7 @@ local function planBody(p, S)
 		legs[k].rest = rest
 		rest = rest + legs[k].seconds
 	end
-	return legs, nil, discounted
+	return legs, nil, discounted, noWalkK ~= nil
 end
 
 -- A plan (planBody) on the kept arrays, or on its own while another runs.
@@ -2198,14 +2202,14 @@ local function planRoute(p)
 	local S = planScratch
 	if p.work or S.busy then return planBody(p, nil) end
 	S.busy = true
-	local ok, legs, why, discounted = pcall(planBody, p, S)
+	local ok, legs, why, discounted, noWalk = pcall(planBody, p, S)
 	S.busy = false
 	if not ok then
 		-- A plan stopped part way: the next cleans every vertex written.
 		S.n, S.vn = #S.vc, #S.vc
 		error(legs, 0)
 	end
-	return legs, why, discounted
+	return legs, why, discounted, noWalk
 end
 
 ---------------------------------------------------------------------------
@@ -3925,13 +3929,28 @@ local function total(legs)
 	return legs[1].seconds + legs[1].rest
 end
 function Nav.PlanRoute(p)
-	local legs, _, discounted = planRoute(p)
+	local legs, _, discounted, noWalk = planRoute(p)
 	if discounted and legs and legs[1] and not p.walkOnly and walksOnly(legs) then
 		local q = {}
 		for k, v in pairs(p) do q[k] = v end
 		q.timeWalks, q.places = true, nil -- places: the first plan listed them
 		local timed = planRoute(q)
 		if timed and timed[1] and not walksOnly(timed) and total(timed) < total(legs) then legs, p = timed, q end
+	end
+	-- Travel.NO_WALK (x3 on unmeasured walks into the target) lets a local portal climb a cliff (#5358),
+	-- but must not make a player standing on an off-mesh spot take a flight detour slower than walking directly.
+	if noWalk and legs and legs[1] and not p.walkOnly then
+		local flies = false
+		for _, l in ipairs(legs) do
+			if l.kind == "fly" then flies = true; break end
+		end
+		if flies then
+			local q = {}
+			for k, v in pairs(p) do q[k] = v end
+			q.noWalkScale, q.places = true, nil
+			local plain = planRoute(q)
+			if plain and plain[1] and walksOnly(plain) and total(legs) >= total(plain) then legs, p = plain, q end
+		end
 	end
 	local first = legs and legs[1]
 	if first and (first.kind == "hearth" or first.bind) then
