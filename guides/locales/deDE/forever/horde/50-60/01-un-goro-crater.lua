@@ -89,7 +89,7 @@ return {
 	["Lar'korwi Mates"] = "Lar'korwi-Weibchen",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "Die Gefährten ({npc:9683}) streifen nicht umher: Räum die Ravasaurier rund um ein Ravasaurier-Eiernest westlich von {npc:9619}, geh dann auf die Eier, und ein Gefährte kommt heraus und greift an. Zwei Gefährten, zwei Drüsen.",
 
 	-- Step 17: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "Das Floß liegt am Ufer des südöstlichen Sees; das kleine Bündel liegt daneben im Wasser.",
@@ -126,17 +126,17 @@ return {
 	-- {npc:9623} A-Me 01
 	["{npc:9623}, the robot on the plateau; below ground"] = "{npc:9623}, der Roboter auf dem Plateau; unterirdisch",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "",
+	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "{npc:9623} will dann ein {item:10561}, einen Gegenstand von {skill:202}: Hast du eines in deinen Taschen, nimmt der nächste Schritt es.",
 
 	-- Step 24: A-Me 01
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
-	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "{npc:9623} nimmt dein {item:10561} und bittet dich dann, sie zurück zu {npc:9618} bei {area:541} zu begleiten.",
 
 	-- Step 25: Escort A-Me 01
 	-- {npc:9623} A-Me 01
-	["Escort {npc:9623}"] = "",
+	["Escort {npc:9623}"] = "{npc:9623} eskortieren",
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
-	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "Bleib bei {npc:9623} auf dem Weg hinunter nach {area:541}: Die Gorillas des Plateaus und die Tiere des Kraters greifen sie unterwegs an.",
 
 	-- Step 26: Un'Goro Crater: kill these as you meet them
 	-- {spell:8137} Silithid Pox · {spell:14120} Tunneler Acid
@@ -304,9 +304,9 @@ return {
 
 	-- Step 65: Krom'Grul
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
-	["{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "",
+	["{quest:3822} walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822} geht durch die Höhlen und Minentunnel von {quest:3821}, nicht auf dem Hügel darüber: Geh am Höhleneingang auf der Nordseite hinein. Ist er nicht zu Hause, räum die Oger um die Eingänge, bis er zurückkommt.",
 	-- {quest:3821} Dreadmaul Rock
-	["{quest:3821} cave"] = "",
+	["{quest:3821} cave"] = "{quest:3821}-Höhle",
 
 	-- Step 66: Cyrus Therepentous
 	-- {quest:3821} Dreadmaul Rock · {zone:1428} Burning Steppes · {object:149502} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous

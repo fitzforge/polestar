@@ -115,23 +115,23 @@ return {
 	-- {item:2835} Rough Stone
 	["Get 56 {item:2835}"] = "Besorge 56 {item:2835}",
 	-- {spell:3918} Rough Blasting Powder
-	["For 56 {spell:3918}, if yours are gone."] = "",
+	["For 56 {spell:3918}, if yours are gone."] = "Für 56 {spell:3918}, falls du keine mehr hast.",
 
 	-- Step 26: Craft 56 Rough Blasting Powder
 	-- {spell:3918} Rough Blasting Powder
-	["Craft 56 {spell:3918}"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 56 {spell:3918}"] = "Stelle 56 {spell:3918} her",
+	["Only if the ones made earlier are gone."] = "Nur, wenn die zuvor hergestellten weg sind.",
 
 	-- Step 27: Get 28 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
 	["Get 28 Copper Bars"] = "Besorge 28 Kupferbarren",
-	["For 28 Handfuls of Copper Bolts, if yours are gone."] = "",
+	["For 28 Handfuls of Copper Bolts, if yours are gone."] = "Für 28 Handvoll Kupferbolzen, falls du keine mehr hast.",
 
 	-- Step 28: Learn Handful of Copper Bolts
-	["Taught at 35, earlier in the guide."] = "",
+	["Taught at 35, earlier in the guide."] = "Wird bei 35 gelehrt, weiter vorn im Guide.",
 
 	-- Step 30: Craft 28 Handfuls of Copper Bolts
-	["Craft 28 Handfuls of Copper Bolts"] = "",
+	["Craft 28 Handfuls of Copper Bolts"] = "Stelle 28 Handvoll Kupferbolzen her",
 
 	-- Step 32: Craft 28 Rough Copper Bombs until 75
 	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
@@ -194,14 +194,14 @@ return {
 	-- {item:2836} Coarse Stone
 	["Get 51 {item:2836}"] = "Besorge 51 {item:2836}",
 	-- {spell:3929} Coarse Blasting Powder
-	["For 51 {spell:3929}, if yours are gone."] = "",
+	["For 51 {spell:3929}, if yours are gone."] = "Für 51 {spell:3929}, falls du keine mehr hast.",
 
 	-- Step 45: Learn Coarse Blasting Powder
 	["Taught at 75, earlier in the guide."] = "Du lernst das schon früher im Guide bei 75.",
 
 	-- Step 46: Craft 51 Coarse Blasting Powder
 	-- {spell:3929} Coarse Blasting Powder
-	["Craft 51 {spell:3929}"] = "",
+	["Craft 51 {spell:3929}"] = "Stelle 51 {spell:3929} her",
 
 	-- Step 48: Craft 17 Coarse Dynamites until 100
 	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
@@ -263,18 +263,18 @@ return {
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Get 20 Bronze Bars"] = "Besorge 20 Bronzebarren",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
-	["For 10 Bronze Tubes, if yours are gone."] = "",
+	["For 10 Bronze Tubes, if yours are gone."] = "Für {spell:3938} ×10, falls du keine mehr hast.",
 
 	-- Step 65: Buy 10 Weak Flux
 	-- {item:2880} Weak Flux
-	["Buy 10 {item:2880}"] = "",
+	["Buy 10 {item:2880}"] = "Kaufe 10 {item:2880}",
 
 	-- Step 66: Learn Bronze Tube
-	["Taught at 105, earlier in the guide."] = "",
+	["Taught at 105, earlier in the guide."] = "Wird bei 105 gelehrt, weiter vorn im Guide.",
 
 	-- Step 68: Craft 10 Bronze Tubes
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
-	["Craft 10 Bronze Tubes"] = "",
+	["Craft 10 Bronze Tubes"] = "Stelle {spell:3938} ×10 her",
 
 	-- Step 69: Learn Standard Scope
 	-- {spell:3978} Standard Scope
@@ -379,17 +379,17 @@ return {
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Get 30 Bronze Bars"] = "Besorge 30 Bronzebarren",
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["For 15 Whirring Bronze Gizmos, if yours are gone."] = "",
+	["For 15 Whirring Bronze Gizmos, if yours are gone."] = "Für {spell:3942} ×15, falls du keine mehr hast.",
 
 	-- Step 107: Craft 15 Whirring Bronze Gizmos
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["Craft 15 Whirring Bronze Gizmos"] = "",
+	["Craft 15 Whirring Bronze Gizmos"] = "Stelle {spell:3942} ×15 her",
 
 	-- Step 108: Get 30 Heavy Stone
 	-- {item:2838} Heavy Stone
 	["Get 30 {item:2838}"] = "Besorge 30 {item:2838}",
 	-- {spell:3945} Heavy Blasting Powder
-	["For 30 {spell:3945}, if yours are gone."] = "",
+	["For 30 {spell:3945}, if yours are gone."] = "Für 30 {spell:3945}, falls du keine mehr hast.",
 
 	-- Step 110: Craft 30 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
@@ -397,14 +397,14 @@ return {
 
 	-- Step 111: Get 30 Bronze Bars
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["For 15 Bronze Frameworks, if yours are gone."] = "",
+	["For 15 Bronze Frameworks, if yours are gone."] = "Für {spell:3953} ×15, falls du keine mehr hast.",
 
 	-- Step 114: Learn Bronze Framework
 	["Taught at 150, earlier in the guide."] = "Du lernst das schon früher im Guide bei 150.",
 
 	-- Step 115: Craft 15 Bronze Frameworks
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["Craft 15 Bronze Frameworks"] = "",
+	["Craft 15 Bronze Frameworks"] = "Stelle {spell:3953} ×15 her",
 
 	-- Step 118: Craft 15 Explosive Sheeps until 175
 	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
@@ -513,13 +513,13 @@ return {
 
 	-- Step 144: Get 3 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 3 {item:2838}"] = "",
+	["Get 3 {item:2838}"] = "Besorge 3 {item:2838}",
 	-- {spell:3945} Heavy Blasting Powder
-	["For 3 {spell:3945}, if yours are gone."] = "",
+	["For 3 {spell:3945}, if yours are gone."] = "Für 3 {spell:3945}, falls du keine mehr hast.",
 
 	-- Step 146: Craft 3 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
-	["Craft 3 {spell:3945}"] = "",
+	["Craft 3 {spell:3945}"] = "Stelle 3 {spell:3945} her",
 
 	-- Step 149: Craft 3 Iron Grenades until 195
 	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
@@ -875,13 +875,13 @@ return {
 
 	-- Step 254: Get 42 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 42 {item:7912}"] = "",
+	["Get 42 {item:7912}"] = "Besorge 42 {item:7912}",
 	-- {item:10505} Solid Blasting Powder
-	["For 21 {item:10505}, if yours are gone."] = "",
+	["For 21 {item:10505}, if yours are gone."] = "Für 21 {item:10505}, falls du keine mehr hast.",
 
 	-- Step 256: Craft 21 Solid Blasting Powder
 	-- {item:10505} Solid Blasting Powder
-	["Craft 21 {item:10505}"] = "",
+	["Craft 21 {item:10505}"] = "Stelle 21 {item:10505} her",
 
 	-- Step 258: Craft 21 Unstable Triggers · keep 20 for the bombs at 238
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
@@ -916,53 +916,53 @@ return {
 
 	-- Step 267: Get 20 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 20 Mithril Bars"] = "",
+	["Get 20 Mithril Bars"] = "Besorge {item:3860} ×20",
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
-	["For 20 Unstable Triggers, if yours are gone."] = "",
+	["For 20 Unstable Triggers, if yours are gone."] = "Für {item:10560} ×20, falls du keine mehr hast.",
 
 	-- Step 268: Get 20 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 20 {item:4338}"] = "",
+	["Get 20 {item:4338}"] = "Besorge 20 {item:4338}",
 
 	-- Step 269: Get 40 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 40 {item:7912}"] = "",
+	["Get 40 {item:7912}"] = "Besorge 40 {item:7912}",
 	-- {item:10505} Solid Blasting Powder
-	["For 20 {item:10505}, if yours are gone."] = "",
+	["For 20 {item:10505}, if yours are gone."] = "Für 20 {item:10505}, falls du keine mehr hast.",
 
 	-- Step 271: Craft 20 Solid Blasting Powder
 	-- {item:10505} Solid Blasting Powder
-	["Craft 20 {item:10505}"] = "",
+	["Craft 20 {item:10505}"] = "Stelle 20 {item:10505} her",
 
 	-- Step 272: Learn Unstable Trigger
 	["Taught at 200, earlier in the guide."] = "Du lernst das schon früher im Guide bei 200.",
 
 	-- Step 274: Craft 20 Unstable Triggers
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
-	["Craft 20 Unstable Triggers"] = "",
+	["Craft 20 Unstable Triggers"] = "Stelle {item:10560} ×20 her",
 
 	-- Step 275: Get 120 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 120 Mithril Bars"] = "Besorge 120 Mithrilbarren",
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
-	["For 40 Mithril Casings, if yours are gone."] = "",
+	["For 40 Mithril Casings, if yours are gone."] = "Für {item:10561} ×40, falls du keine mehr hast.",
 
 	-- Step 276: Learn Mithril Casing
-	["Taught at 215, earlier in the guide."] = "",
+	["Taught at 215, earlier in the guide."] = "Wird bei 215 gelehrt, weiter vorn im Guide.",
 
 	-- Step 278: Craft 40 Mithril Casings
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
-	["Craft 40 Mithril Casings"] = "",
+	["Craft 40 Mithril Casings"] = "Stelle {item:10561} ×40 her",
 
 	-- Step 279: Get 80 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 80 {item:7912}"] = "",
+	["Get 80 {item:7912}"] = "Besorge 80 {item:7912}",
 	-- {item:10505} Solid Blasting Powder
-	["For 40 {item:10505}, if yours are gone."] = "",
+	["For 40 {item:10505}, if yours are gone."] = "Für 40 {item:10505}, falls du keine mehr hast.",
 
 	-- Step 281: Craft 40 Solid Blasting Powder
 	-- {item:10505} Solid Blasting Powder
-	["Craft 40 {item:10505}"] = "",
+	["Craft 40 {item:10505}"] = "Stelle 40 {item:10505} her",
 
 	-- Step 282: Learn Hi-Explosive Bomb
 	-- {spell:12619} Hi-Explosive Bomb
@@ -1061,16 +1061,16 @@ return {
 
 	-- Step 307: Get 28 Dense Stone
 	-- {item:12365} Dense Stone
-	["Get 28 {item:12365}"] = "",
+	["Get 28 {item:12365}"] = "Besorge 28 {item:12365}",
 	-- {item:15992} Dense Blasting Powder
-	["For 14 {item:15992}, if yours are gone."] = "",
+	["For 14 {item:15992}, if yours are gone."] = "Für 14 {item:15992}, falls du keine mehr hast.",
 
 	-- Step 308: Learn Dense Blasting Powder
 	["Taught at 250, earlier in the guide."] = "Du lernst das schon früher im Guide bei 250.",
 
 	-- Step 309: Craft 14 Dense Blasting Powder
 	-- {item:15992} Dense Blasting Powder
-	["Craft 14 {item:15992}"] = "",
+	["Craft 14 {item:15992}"] = "Stelle 14 {item:15992} her",
 
 	-- Step 311: Craft 14 Thorium Shells until 300
 	-- {item:15997} Thorium Shells

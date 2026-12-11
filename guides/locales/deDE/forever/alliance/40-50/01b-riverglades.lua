@@ -144,7 +144,7 @@ return {
 	-- Step 30: The lost horse
 	["The lost horse"] = "Das verlorene Pferd",
 	-- {npc:259254} Lost Horse
-	["One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one {npc:259254}: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back."] = "",
+	["One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one {npc:259254}: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back."] = "Eines von Benjys Pferden ist den Fluss hinauf nach Norden an der Farm vorbeigelaufen. Gib ihm das Futter und führe es dann nach Hause. Es gibt nur ein {npc:259254}: Ist es nicht hier, führt es vielleicht ein anderer Spieler nach Hause, oder es spawnt gerade neu; warte also ein paar Minuten, bis es zurückkommt.",
 	-- {area:16725} Wheeler's Grange
 	["walk it back to {area:16725}"] = "führ es zurück nach {area:16725}",
 
@@ -308,7 +308,7 @@ return {
 	-- Step 59: Powderfuse Port
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:263120} Gray Dawnbright · {npc:255894} Innkeeper Zizplink · {npc:259962} Fimbo Greasemitz · {npc:260487} Gritta Chumwater · {npc:260565} Kor'gar · {npc:260560} Krikshank
 	-- was: ["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks; {npc:263120}, {npc:255894} and {npc:259962} are at the inn, and {npc:259961} works the north pier. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "Nach Osten die Straße hinunter nach {area:16727}, dem Hafen der Goblins. {npc:255897} hat einen Stand am Westende der Docks; {npc:263120}, {npc:255894} und {npc:259962} sind im Gasthaus, und {npc:259961} arbeitet am Nordpier. Zizplinks Getränk braucht drei Dinge, die die Händler des Hafens verkaufen: den Köder von {npc:260487}, den Fettlöser und das alte Gift von {npc:260565} und {npc:260560}, neben dem Stand von {npc:255897}."
-	["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks. {npc:263120}, {npc:255894} and {npc:259962} are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "",
+	["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks. {npc:263120}, {npc:255894} and {npc:259962} are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "Die Straße hinunter nach Osten zu {area:16727}, dem Hafen der Goblins. {npc:255897} hat einen Stand am Westende der Docks. {npc:263120}, {npc:255894} und {npc:259962} sind im Gasthaus. Zizplinks Getränk braucht drei Dinge, die die Händler des Hafens verkaufen: den Köder von {npc:260487}, den Entfetter und das alte Gift von {npc:260565} und {npc:260560}, beim Stand von {npc:255897}.",
 	-- {quest:95059} Frazzlespark's Crate · {npc:257558} Demar Brant · {area:16724} Farholde Keep
 	["{quest:95059}: for {npc:257558} in {area:16724}, keep it"] = "{quest:95059}: für {npc:257558} in {area:16724}, behalte es",
 	-- {item:271657} Fresh Chum · {npc:260487} Gritta Chumwater
@@ -327,9 +327,9 @@ return {
 	["The {object:628948} poster by the inn"] = "Das Plakat {object:628948} beim Gasthaus",
 
 	-- Step 61: The north pier
-	["The north pier"] = "",
+	["The north pier"] = "Der nördliche Pier",
 	-- {npc:259961} Wharfmaster Whizzbuzz
-	["Find {npc:259961} on the north pier."] = "",
+	["Find {npc:259961} on the north pier."] = "Finde {npc:259961} am nördlichen Pier.",
 
 	-- Step 62: The murlocs, south-west
 	["The murlocs, south-west"] = "Die Murlocs im Südwesten",
