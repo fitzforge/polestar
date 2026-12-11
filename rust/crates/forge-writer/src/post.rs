@@ -1784,12 +1784,13 @@ pub fn optional_by_fixes(files: &mut [String], optional: &FxHashSet<u32>) {
 
 /// `along until <label>` names a later step (the pack check). The route can put the labelled step first:
 /// Darkshore's Mathystra relics (`label q98013`) came before the walk that kills the naga on the way
-/// there (`along until q98013`) in the 0.4.0 round. The label then goes to the first later step that
+/// there (`along until q98013`) in the 0.4.0 round. The route can also put the label in another
+/// guide. In either case the label goes to the first later step that
 /// works or hands in one of the along step's quests (for a `background` step the first that hands one
 /// in, else one that works one): that step's own label, else the old name, moved when nothing else names
 /// it, else a new one. With no such step in the guide the along lists its goals until done (`along`,
 /// and no `background`, which needs an `until`).
-pub fn along_before_label(text: &str) -> String {
+pub fn along_before_label(text: &str, label_moved: impl Fn(&str) -> bool) -> String {
 	let mut lines: Vec<String> = text.split('\n').map(str::to_string).collect();
 	let label = |l: &str| re!(r"^\s+label\s+(\S+)\s*$").captures(split_comment(l).0).map(|m| m[1].to_string());
 	// (One along line a round: each round moves a label or drops an `until`, so a guide's along lines bound it.)
@@ -1799,7 +1800,7 @@ pub fn along_before_label(text: &str) -> String {
 		let fix = spans.iter().enumerate().find_map(|(hi, &(s, e))| {
 			let (ak, ind, l) = (s + 1..e).find_map(|k| re!(r"^(\s+)along\s+until\s+(\S+)\s*$").captures(split_comment(&lines[k]).0).map(|m| (k, m[1].to_string(), m[2].to_string())))?;
 			let li = label_step(&l);
-			li.is_none_or(|li| li <= hi).then_some((hi, s, e, ak, ind, l, li))
+			li.map_or_else(|| label_moved(&l), |li| li <= hi).then_some((hi, s, e, ak, ind, l, li))
 		});
 		let Some((hi, s, e, ak, ind, l, li)) = fix else { break };
 		let qs: Vec<u32> = (s + 1..e).filter_map(|k| quest_of(split_comment(&lines[k]).0)).collect();
@@ -4735,30 +4736,36 @@ mod tests {
 		// step. The label moves to the next step that works the naga quest.
 		let t = "guide a\n\nstep The naga\n  label q5\n  collect 9 quest 6\n\nstep On the way\n  along until q5\n  kill 1 quest 5\n\nstep Mist's Edge\n  kill 3 quest 7\n\nstep Ruins\n  kill 2 quest 5\n\nstep Arbal\n  turnin 5";
 		assert_eq!(
-			along_before_label(t),
+			along_before_label(t, |_| false),
 			"guide a\n\nstep The naga\n  collect 9 quest 6\n\nstep On the way\n  along until q5\n  kill 1 quest 5\n\nstep Mist's Edge\n  kill 3 quest 7\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep Arbal\n  turnin 5"
 		);
 		// (Named elsewhere too, `when done q5`: the old label stays and the later step gets a new one; a
 		// `background` step's label goes on the hand-in.)
 		let t = "guide a\n\nstep The naga\n  label q5\n  collect 9 quest 6\n\nstep Back\n  when done q5\n  turnin 6\n\nstep On the way\n  along until q5\n  background\n  kill 1 quest 5\n\nstep Ruins\n  kill 2 quest 5\n\nstep Arbal\n  turnin 5";
 		assert_eq!(
-			along_before_label(t),
+			along_before_label(t, |_| false),
 			"guide a\n\nstep The naga\n  label q5\n  collect 9 quest 6\n\nstep Back\n  when done q5\n  turnin 6\n\nstep On the way\n  along until q5-2\n  background\n  kill 1 quest 5\n\nstep Ruins\n  kill 2 quest 5\n\nstep Arbal\n  label q5-2\n  turnin 5"
 		);
 		// (No later step for its quest: the goals listed until done, and no `background`.)
 		let t = "guide a\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep On the way\n  along until q5\n  background\n  kill 1 quest 5";
-		assert_eq!(along_before_label(t), "guide a\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep On the way\n  along\n  kill 1 quest 5");
+		assert_eq!(along_before_label(t, |_| false), "guide a\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep On the way\n  along\n  kill 1 quest 5");
 		// (In order already: as it is.)
 		let ok = "guide a\n\nstep On the way\n  along until q5\n  kill 1 quest 5\n\nstep Ruins\n  label q5\n  kill 2 quest 5";
-		assert_eq!(along_before_label(ok), ok);
+		assert_eq!(along_before_label(ok, |_| false), ok);
 	}
 
 	#[test]
 	fn an_along_whose_label_left_the_guide_uses_the_next_quest_step_or_lists_its_goals_until_done() {
 		let t = "guide a\n\nstep On the way\n  along until camp\n  background\n  kill 1 quest 5";
-		assert_eq!(along_before_label(t), "guide a\n\nstep On the way\n  along\n  kill 1 quest 5");
+		assert_eq!(along_before_label(t, |name| name == "camp"), "guide a\n\nstep On the way\n  along\n  kill 1 quest 5");
 		let t = format!("{t}\n\nstep Camp\n  turnin 5");
-		assert_eq!(along_before_label(&t), "guide a\n\nstep On the way\n  along until camp\n  background\n  kill 1 quest 5\n\nstep Camp\n  label camp\n  turnin 5");
+		assert_eq!(along_before_label(&t, |name| name == "camp"), "guide a\n\nstep On the way\n  along until camp\n  background\n  kill 1 quest 5\n\nstep Camp\n  label camp\n  turnin 5");
+	}
+
+	#[test]
+	fn an_along_with_an_unknown_label_is_left_for_the_pack_check() {
+		let t = "guide a\n\nstep On the way\n  along until camp-typo\n  background\n  kill 1 quest 5\n\nstep Camp\n  turnin 5";
+		assert_eq!(along_before_label(t, |name| name == "camp"), t);
 	}
 
 	#[test]

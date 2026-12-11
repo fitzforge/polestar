@@ -385,8 +385,20 @@ pub fn run_paths(pin: &PathInputs, opts: &RunOpts, cache: &SharedCache) -> Resul
 			.map(|x| x.get("c").num() as i64)
 	};
 	let lands = crate::post::Lands { zone: &zone_land, map: &map_land, node: &node_land };
+	// Read the labels after placement, before the repair can add or move any.
+	let mut label_guides: BTreeMap<String, Vec<String>> = BTreeMap::new();
+	let mut diagnostics = forge_guide::diag::Diagnostics::new();
+	for (rel, text) in &ro.tree {
+		let guide = forge_guide::parse::parse_guide(text, rel, &mut diagnostics);
+		for step in guide.get("steps").items() {
+			if let Some(label) = step.get("label").as_str() {
+				label_guides.entry(label.to_string()).or_default().push(rel.clone());
+			}
+		}
+	}
 	for rel in &written {
-		let text = crate::post::along_before_label(&ro.tree[rel]);
+		let label_moved = |label: &str| label_guides.get(label).is_some_and(|files| !files.contains(rel));
+		let text = crate::post::along_before_label(&ro.tree[rel], label_moved);
 		let (text, hops) = crate::post::flight_hops(&text, route.faction.as_deref(), &lands);
 		ro.log.extend(hops.into_iter().map(|h| format!("{rel}: {h}")));
 		ro.tree.insert(rel.clone(), text);
