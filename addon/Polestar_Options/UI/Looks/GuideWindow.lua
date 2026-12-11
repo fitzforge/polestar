@@ -546,7 +546,7 @@ local SPECS = {
 			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
 			search = "party, group, sync, wait, go on without them, compact mode, party line" },
 		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
-			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."],
+			help = L["Only what to do now: the goal in front of you on a bar of its own, with While you're here and the notices as plain text by it; no tabs, step bar or progress bar. Polestar's star on the bar opens the window's menu; drag the bar to move it."],
 			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
 		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], child = true, new = "0.4.5",
 			disabled = function() return not ns.Get("ui.minimal") end,
