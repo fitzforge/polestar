@@ -8,6 +8,8 @@
 -- colour, then "<what> 3/8" indented under it in textDim (success once
 -- done), so it reads "<Quest>:" over "  Kill Kobold Vermin 3/10" on the mob,
 -- "  Large Candle 3/8" on a mob or object that drops it, "  3/8" on the item.
+-- A mob whose objective is not a kill reads as its quest-log line words it
+-- ("  Kodos Tamed 1/5", #5945), not "Kill".
 -- One line with the two halves side by side made the tooltip as wide as
 -- both together (#4945); stacked, it is only as wide as the longer one.
 --
@@ -42,15 +44,64 @@ local function mark(q)
 	return NQ and NQ.Mark(q) or ""
 end
 
+-- The client's difficulty colour for a quest level, as the quest log draws
+-- it (GetQuestDifficultyColor, else QuestDifficultyColors by level gap), or
+-- nil without a level or a player level.
+function Q.DifficultyColor(level)
+	local C = ns.Compat
+	local plevel = C.GetPlayerLevel and C.GetPlayerLevel()
+	if type(level) ~= "number" or not plevel then return nil end
+	if GetQuestDifficultyColor then
+		local ok, c = pcall(GetQuestDifficultyColor, level)
+		if ok and type(c) == "table" and type(c.r) == "number" and not C.IsSecret(c.r) then return c end
+	end
+	local t = QuestDifficultyColors
+	if type(t) ~= "table" then return nil end
+	local d = level - plevel
+	local key
+	if d >= 5 then key = "impossible"
+	elseif d >= 3 then key = "verydifficult"
+	elseif d >= -4 then key = "difficult"
+	else key = (C.IsQuestTrivial and C.IsQuestTrivial(level, plevel)) and "trivial" or "standard" end
+	local c = t[key]
+	return type(c) == "table" and type(c.r) == "number" and c or nil
+end
+
+-- A quest's name on a tooltip (mob, object, item, quest giver) and its colour: "[12] Kobold Camp
+-- Cleanup" (the level with qol.questLevels; the game's level for a quest in
+-- the log, else the database's) in the difficulty colour, else the quest colour.
+function Q.TooltipQuestName(q, title)
+	local C = ns.Compat
+	local level = C.GetQuestLevel and C.GetQuestLevel(q) or Q.GetQuestLevel(q)
+	local name = title or Q.GetQuestTitle(q) or tostring(q)
+	if level and ns.Get("qol.questLevels") then name = "[" .. level .. "] " .. name end
+	return name .. mark(q), Q.DifficultyColor(level) or Q.Color("quest")
+end
+
 -- A drop chance in percent as text, written as the Lookup window writes its
 -- sources' chances (UI/Lookup.lua, Percent): "66%", "4.5%", "0.25%".
 local function chanceText(chance)
 	return Q.ChanceText(chance)
 end
 
+-- A mob's objective in its quest-log line's words, without the counts, when
+-- that line does not name the mob: Kodo Roundup's "Kodos Tamed: 1/5" on an
+-- Aged Kodo, a kill of it in the data (#5945); a kill line keeps its verb
+-- ("Gnolls slain"). Nil otherwise: no line read, a secret one, one that names
+-- the mob, a frFR kill line (its verb is a grammar escape). The line is the
+-- one the tracker read the counts from (o.logText), never a later one.
+local function logWords(o)
+	local C = ns.Compat
+	local text = o.logText
+	if C.IsSecret(text) or type(text) ~= "string" or text:find("|4", 1, true) then return nil end
+	local name = C.ObjectiveLabel(text)
+	if name == "" or name:lower():find(o.name:lower(), 1, true) then return nil end
+	return C.ObjectiveLabel(text, true)
+end
+
 local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 	if not list then return 0 end
-	local qc, dim, ok = Q.Color("quest"), Q.Color("textDim"), Q.Color("success")
+	local dim, ok = Q.Color("textDim"), Q.Color("success")
 	local added = 0
 	for i = 1, #list do
 		local o = list[i]
@@ -58,7 +109,8 @@ local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 		local what = Q.ProgressText(o)
 		local isSelf = o.kind == selfKind and (o.id == selfID or (selfName ~= nil and o.name == selfName))
 		if isSelf and o.kind == 1 and o.name then
-			what = L["Kill"] .. " " .. o.name .. " " .. what
+			local words = logWords(o)
+			what = words and (words .. " " .. what) or (L["Kill"] .. " " .. o.name .. " " .. what)
 		elseif isSelf and o.kind == 5 and o.name then
 			what = L["Talk to"] .. " " .. o.name .. " " .. what
 		elseif not isSelf and o.name then
@@ -70,7 +122,8 @@ local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 			local chance = selfKind == 1 and Q.GetDropChance(o.id, selfID) or selfKind == 3 and Q.GetObjectDropChance(o.id, selfID)
 			if chance and chance > 0 then what = what .. "  " .. chanceText(chance) end
 		end
-		addLine(tt, (e.title or ("Quest " .. o.q)) .. mark(o.q) .. ":", what, qc, (o.done or e.ready) and ok or dim)
+		local name, nc = Q.TooltipQuestName(o.q, e.title)
+		addLine(tt, name .. ":", what, nc, (o.done or e.ready) and ok or dim)
 		added = added + 1
 	end
 	return added
@@ -79,12 +132,13 @@ end
 local function addStartLines(tt, itemID)
 	local list = Q.StartedBy(itemID)
 	if not list then return 0 end
-	local qc, tc = Q.Color("quest"), Q.Color("text")
+	local qc = Q.Color("quest")
 	local added = 0
 	for i = 1, #list do
 		local q = list[i]
 		if not ns.Compat.IsQuestCompleted(q) and not ns.Compat.IsOnQuest(q) then
-			addLine(tt, L["Starts a quest"] .. ":", (Q.GetQuestTitle(q) or tostring(q)) .. mark(q), qc, tc)
+			local name, nc = Q.TooltipQuestName(q)
+			addLine(tt, L["Starts a quest"] .. ":", name, qc, nc)
 			added = added + 1
 		end
 	end
@@ -143,38 +197,74 @@ end
 local function addAheadLines(tt, itemID)
 	local list = questsAhead()[itemID]
 	if not list then return 0 end
-	local qc, dim = Q.Color("quest"), Q.Color("textDim")
+	local dim = Q.Color("textDim")
 	for i = 1, #list do
 		local e = list[i]
 		local have = ns.Compat.GetItemCount and ns.Compat.GetItemCount(itemID) or 0
-		addLine(tt, (Q.GetQuestTitle(e.q) or tostring(e.q)) .. mark(e.q) .. ":", L["%d/%d (not accepted)"]:format(math.min(have, e.n), e.n), qc, dim)
+		local name, nc = Q.TooltipQuestName(e.q)
+		addLine(tt, name .. ":", L["%d/%d (not accepted)"]:format(math.min(have, e.n), e.n), nc, dim)
 	end
 	return #list
+end
+
+-- Quests in the log that handed the item over when taken (a letter to
+-- deliver, a rod to use) and are not already named by an objective line:
+-- "<Quest>: In your quest log", or "Turn in" once ready.
+local function addHandedLines(tt, itemID, objectives)
+	local list = Q.ItemQuests and Q.ItemQuests(itemID)
+	if not list then return 0 end
+	local C = ns.Compat
+	local dim, ok = Q.Color("textDim"), Q.Color("success")
+	local added = 0
+	for i = 1, #list do
+		local q = list[i]
+		local listed = false
+		for j = 1, objectives and #objectives or 0 do
+			if objectives[j].q == q then listed = true break end
+		end
+		if not listed and Q.HandsOver(q, itemID) and C.IsOnQuest(q) then
+			local name, nc = Q.TooltipQuestName(q)
+			local ready = C.IsQuestReadyForTurnIn and C.IsQuestReadyForTurnIn(q)
+			addLine(tt, name .. ":", ready and L["Turn in"] or L["In your quest log"], nc, ready and ok or dim)
+			added = added + 1
+		end
+	end
+	return added
 end
 
 ns.On("STEP_CHANGED", function() ahead = nil end)
 ns.On("GUIDE_CHANGED", function() ahead = nil end)
 ns.On("QUESTDB_UPDATED", function() ahead = nil end)
+-- An item's quests (Q.ItemQuests) are in a few frames after it is first
+-- asked: an item tooltip shown before then gets its lines now.
+ns.On("QUESTDB_ITEM_QUESTS", function()
+	local H = ns.Hooks
+	if not (H and H.HoveredItem and H.RefreshItem) then return end
+	local _, id = H.HoveredItem()
+	if id then H.RefreshItem(id) end
+end)
 
 -- An NPC's own quests (qol.questTooltipsNpc): the ready quests it takes,
 -- "<Quest>: Turn in", then the quests it has for this character now, "Starts
 -- a quest: <Quest>" as on an item that starts one.
 local function addNpcQuestLines(tt, npcID)
 	if not ns.Get("qol.questTooltipsNpc") then return 0 end
-	local qc, tc, ok = Q.Color("quest"), Q.Color("text"), Q.Color("success")
+	local qc, ok = Q.Color("quest"), Q.Color("success")
 	local added = 0
 	local taken = Q.TurnInsAt(npcID)
 	for i = 1, taken and #taken or 0 do
 		local e = taken[i]
 		if e.ready then
-			addLine(tt, (e.title or ("Quest " .. e.q)) .. mark(e.q) .. ":", L["Turn in"], qc, ok)
+			local name, nc = Q.TooltipQuestName(e.q, e.title)
+			addLine(tt, name .. ":", L["Turn in"], nc, ok)
 			added = added + 1
 		end
 	end
 	local given = Q.AvailableFrom(npcID)
 	for i = 1, given and #given or 0 do
 		local q = given[i]
-		addLine(tt, L["Starts a quest"] .. ":", (Q.GetQuestTitle(q) or tostring(q)) .. mark(q), qc, tc)
+		local name, nc = Q.TooltipQuestName(q)
+		addLine(tt, L["Starts a quest"] .. ":", name, qc, nc)
 		added = added + 1
 	end
 	return added
@@ -189,7 +279,9 @@ end
 
 function Q.AddItemLines(tt, itemID)
 	if not (itemID and tooltipsOn()) then return 0 end
-	return addObjectiveLines(tt, Q.ObjectivesForItem(itemID), 2, itemID) + addAheadLines(tt, itemID) + addStartLines(tt, itemID)
+	local objectives = Q.ObjectivesForItem(itemID)
+	return addObjectiveLines(tt, objectives, 2, itemID) + addHandedLines(tt, itemID, objectives)
+		+ addAheadLines(tt, itemID) + addStartLines(tt, itemID)
 end
 
 function Q.AddObjectLines(tt, objectID, name)

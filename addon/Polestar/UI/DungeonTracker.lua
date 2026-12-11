@@ -387,7 +387,7 @@ local function enabled() return TR() == nil or TR().Get("dungeon", "enabled") ~=
 
 local function wanted(m)
 	if sample then return sample == "float" end
-	if not m or windowShown() then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not m or windowShown() then return false end
 	if not enabled() or ns.Hidden() then return false end
 	return TR() == nil or TR().Allowed("dungeon") ~= false
 end
@@ -438,7 +438,7 @@ function DT.NewSandbox(parent)
 	f:SetSize(300, HEAD)
 	local v = DT.Build(f, 10, f)
 	local function fill(self)
-		DT.Paint(v, DT.SHORT, compactSetting())
+		DT.Paint(v, DT.Short(), compactSetting())
 		self:SetHeight(max(HEAD, DT.Layout(v, self.psWidth or self:GetWidth(), compactSetting())))
 	end
 	f.Fill = fill
@@ -455,7 +455,8 @@ ns.On("SETTING_CHANGED", function(path)
 end)
 
 local function current()
-	if sample then return DT.SAMPLE end
+	-- The sample, built once it first shows (its names then in the client's language) and kept: a test can change it.
+	if sample then DT.SAMPLE = DT.SAMPLE or DT.Sample(); return DT.SAMPLE end
 	local Dg = ns.Dungeons
 	return Dg and Dg.Run and Dg.Run.Model() or nil
 end
@@ -519,27 +520,37 @@ DT.CARD_HEADS = { loot = L["Loot now"], quests = L["%s · quests"] }
 -- The sample (a made-up run: the skins sweep, previews, Options)
 ---------------------------------------------------------------------------
 
-DT.SAMPLE = {
-	key = "wailing-caverns", name = "Wailing Caverns",
-	loot = { { item = 9738, itemName = "Gem of Cobrahn", boss = "Lord Cobrahn", quest = 914, questTitle = "Leaders of the Fang", how = "item" } },
-	quests = {
-		{ id = 914, title = "Leaders of the Fang", done = false, objectives = {
-			{ text = "Gem of Anacondra", cur = 1, max = 1, done = true, boss = "Lady Anacondra" },
-			{ text = "Gem of Cobrahn", cur = 0, max = 1, done = false, boss = "Lord Cobrahn", pending = true },
-			{ text = "Gem of Pythas", cur = 0, max = 1, done = false, boss = "Lord Pythas" },
-			{ text = "Gem of Serpentis", cur = 0, max = 1, done = false, boss = "Lord Serpentis" } } },
-		{ id = 1486, title = "Deviate Hides", done = false, objectives = { { text = "Deviate Hide", cur = 14, max = 20, done = false } } },
-		{ id = 1491, title = "Smart Drinks", done = true, objectives = {} },
-	},
-	use = {},
-}
+-- Its names are the game's in the client's language (Names.Or), read as it is shown: the names pack loads after this
+-- file.
+local function N(kind, id, english)
+	local Nm = ns.Names
+	return Nm and Nm.Or and Nm.Or(kind, id, english) or english
+end
+
+function DT.Sample()
+	local cobrahn, gem = N("npc", 3669, "Lord Cobrahn"), N("item", 9738, "Gem of Cobrahn")
+	local fang = N("quest", 914, "Leaders of the Fang")
+	return {
+		key = "wailing-caverns", name = N("map", 43, "Wailing Caverns"),
+		loot = { { item = 9738, itemName = gem, boss = cobrahn, quest = 914, questTitle = fang, how = "item" } },
+		quests = {
+			{ id = 914, title = fang, done = false, objectives = {
+				{ text = N("item", 9739, "Gem of Anacondra"), cur = 1, max = 1, done = true, boss = N("npc", 3671, "Lady Anacondra") },
+				{ text = gem, cur = 0, max = 1, done = false, boss = cobrahn, pending = true },
+				{ text = N("item", 9740, "Gem of Pythas"), cur = 0, max = 1, done = false, boss = N("npc", 3670, "Lord Pythas") },
+				{ text = N("item", 9741, "Gem of Serpentis"), cur = 0, max = 1, done = false, boss = N("npc", 3673, "Lord Serpentis") } } },
+			{ id = 1486, title = N("quest", 1486, "Deviate Hides"), done = false, objectives = { { text = N("item", 6443, "Deviate Hide"), cur = 14, max = 20, done = false } } },
+			{ id = 1491, title = N("quest", 1491, "Smart Drinks"), done = true, objectives = {} },
+		},
+		use = {},
+	}
+end
 -- The options' preview (a band at most 55% of the settings' body): the same
 -- run, one quest and its loot, the done one.
-DT.SHORT = {
-	key = DT.SAMPLE.key, name = DT.SAMPLE.name, loot = DT.SAMPLE.loot,
-	quests = { DT.SAMPLE.quests[1], DT.SAMPLE.quests[3] },
-	use = {},
-}
+function DT.Short()
+	local s = DT.Sample()
+	return { key = s.key, name = s.name, loot = s.loot, quests = { s.quests[1], s.quests[3] }, use = {} }
+end
 
 -- docked: in the guide window (its region) instead of floating, whether or
 -- not the window is shown.

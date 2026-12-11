@@ -101,7 +101,7 @@ local function opt(k)
 	if k == "preview" then return preview end
 	return ns.Get("mobMarkers." .. k)
 end
-local function on() return opt("enabled") and true or false end
+local function on() return not (ns.LiteMode and ns.LiteMode()) and opt("enabled") and true or false end
 
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local MAP_MEDIA = "Interface\\AddOns\\Polestar\\Media\\Map\\"
@@ -282,23 +282,42 @@ local function spawnsOf(kind, id)
 	return c
 end
 
--- The quests Polestar's current guide step works on: its open goals that name a quest, accepts and
--- hand-ins aside, in a set kept between calls. nil when Polestar runs no guide, so the whole log shows.
-local stepSet = {}
-local function currentView()
+-- What Polestar's current guide step works on, kept between calls: `quests`, its open goals that name a quest,
+-- accepts and hand-ins aside (`none`: Polestar runs no guide, so the whole log shows), and `items`, what its open
+-- collects that name no quest take (stepUses). Read when the Engine says the step moved on or changed (stepMoved:
+-- STEP_CHANGED, STEP_UPDATED), from the step view that message's other readers build at the same moment (the guide
+-- window's: Engine.GetStepView, shared), not from one of the markers' own in the rebuild 0.2 s later (#4082: that
+-- view was two thirds of a rebuild's time, and a rebuild follows every step update and quest-log change). A goal's
+-- state changes only with an evaluation that sends STEP_UPDATED, so what was read holds (`held`) for its guide and
+-- step until the next one; a rebuild with none held yet (no step announced since the markers came on, another
+-- guide's tab brought forward) reads it itself.
+local step = { quests = {}, items = {}, held = false }
+local function readStep(skipPurpose)
 	local E = ns.Engine
 	local i = E and E.GetStepView and E.GetStepIndex()
-	return i and E.GetStepView(i, true) -- shared: stepQuests and stepUses read one view
+	local view = i and E.GetStepView(i, true, skipPurpose)
+	wipe(step.quests)
+	wipe(step.items)
+	step.guide, step.i, step.none = E and E.GetGuide and E.GetGuide(), i, not view
+	for _, g in ipairs(view and view.goals or NONE) do
+		if g.status ~= "done" and g.status ~= "skipped" and g.status ~= "na" then
+			if g.quest and g.t ~= "accept" and g.t ~= "turnin" and g.t ~= "abandon" then step.quests[g.quest] = true end
+			if g.t == "collect" and g.item and not g.quest then step.items[#step.items + 1] = g.item end
+		end
+	end
+end
+local function stepNow()
+	local E = ns.Engine
+	local moment = ns.Moment()
+	if not ((step.held or step.at == moment) and E and E.GetGuide and step.guide == E.GetGuide() and step.i == E.GetStepIndex()) then
+		readStep(true)
+		step.held, step.at = false, moment -- once a rebuild
+	end
+	return step
 end
 local function stepQuests()
-	local view = currentView()
-	if not view then return nil end
-	wipe(stepSet)
-	for _, g in ipairs(view.goals or NONE) do
-		if g.quest and g.t ~= "accept" and g.t ~= "turnin" and g.t ~= "abandon"
-			and g.status ~= "done" and g.status ~= "skipped" and g.status ~= "na" then stepSet[g.quest] = true end
-	end
-	return stepSet
+	local s = stepNow()
+	return not s.none and s.quests or nil
 end
 
 -- The items the current guide step still collects for a quest of list that works with them without asking
@@ -311,20 +330,17 @@ local usesOut = {}
 local function stepUses(list)
 	wipe(usesOut)
 	local Q = ns.QuestDB
-	local view = #list > 0 and Q and Q.IsLoaded and Q.IsLoaded() and Q.UsesOnly and currentView()
-	if not view then return usesOut, "" end
+	local s = #list > 0 and Q and Q.IsLoaded and Q.IsLoaded() and Q.UsesOnly and stepNow()
+	if not s or s.none then return usesOut, "" end
 	local sig = ""
-	for _, g in ipairs(view.goals or NONE) do
-		if g.t == "collect" and g.item and not g.quest
-			and g.status ~= "done" and g.status ~= "skipped" and g.status ~= "na" then
-			for _, qid in ipairs(list) do
-				if Q.UsesOnly(qid, g.item) then
-					local l = usesOut[qid] or {}
-					usesOut[qid] = l
-					l[#l + 1] = g.item
-					sig = sig .. qid .. ":" .. g.item .. ";"
-					break
-				end
+	for _, item in ipairs(s.items) do
+		for _, qid in ipairs(list) do
+			if Q.UsesOnly(qid, item) then
+				local l = usesOut[qid] or {}
+				usesOut[qid] = l
+				l[#l + 1] = item
+				sig = sig .. qid .. ":" .. item .. ";"
+				break
 			end
 		end
 	end
@@ -1058,7 +1074,7 @@ ns.OnLogin(function()
 	apply()
 end)
 ns.RegisterEvent("QUEST_TURNED_IN", function(_, qid) pruneHidden(qid) end)
-ns.RegisterEvent("QUEST_LOG_UPDATE", queue)
+ns.On("QUEST_LOG_REFRESH", queue)
 -- The Codex loaded (by the guide's engine, Lookup or /polestar spawns): the marks build.
 ns.On("CODEX_LOADED", function() if on() then rebuild(true) end end)
 -- The quest database loaded: it ties the step's collects to the quests that use them (stepUses).
@@ -1071,8 +1087,20 @@ ns.RegisterEvent("ADDON_LOADED", function(_, name)
 end)
 -- Polestar's guide moving on changes which quests stepOnly shows, and which items the step still collects for
 -- them (stepUses), whatever stepOnly says.
-local function stepMoved() queue() end
-for _, msg in ipairs({ "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED" }) do ns.On(msg, stepMoved) end
+-- Read now, from the view the guide window builds for the same message (readStep: full, so it is the one it
+-- reuses); another guide's tab brought forward is read with the STEP_CHANGED that follows, or by the rebuild.
+local function stepMoved()
+	if not on() then return end
+	readStep(false)
+	step.held, step.at = true, ns.Moment()
+	queue()
+end
+ns.On("STEP_CHANGED", stepMoved)
+ns.On("STEP_UPDATED", stepMoved)
+ns.On("GUIDE_CHANGED", function()
+	step.held = false
+	queue()
+end)
 
 -- /polestar spawns: what the markers see, for when nothing shows; "preview": 20 of this zone's quests.
 local function command(msg)

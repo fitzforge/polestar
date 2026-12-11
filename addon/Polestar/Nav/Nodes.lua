@@ -793,31 +793,40 @@ local function drawView(v)
 		rec.xs[n], rec.ys[n], rec.ks[n] = u * v.width, w * v.height, key
 		return n < MAX_WORLD
 	end
-	for a = 1, #active do
-		local s = active[a]
-		if b then
-			-- The points in the grid squares the map's rectangle covers.
-			local gc = s.grid[b.c]
-			if gc then
-				local x0, x1 = min(b.top, b.bottom), math.max(b.top, b.bottom)
-				local y0, y1 = min(b.left, b.right), math.max(b.left, b.right)
-				for gx = floor(x0 / CELL), floor(x1 / CELL) do
-					local col = gc[gx]
-					if col then
-						for gy = floor(y0 / CELL), floor(y1 / CELL) do
-							local cell = col[gy]
-							if cell then
-								for j = 1, #cell do
-									if not place(s, cell[j]) then break end
+	-- Generic fishing pools (Floating Debris, Floating Wreckage, Oil Spill, School of Fish: no school fish item)
+	-- draw before fish schools so a fishing-pole icon never covers a school's fish icon on shared pool spots.
+	for pass = 1, 2 do
+		for a = 1, #active do
+			local s = active[a]
+			local k = s.key > 0 and list[s.key] or nil
+			local generic = k ~= nil and k.line == 356 and k.items[1] == nil
+			if (pass == 1) == generic then
+				if b then
+					-- The points in the grid squares the map's rectangle covers.
+					local gc = s.grid[b.c]
+					if gc then
+						local x0, x1 = min(b.top, b.bottom), math.max(b.top, b.bottom)
+						local y0, y1 = min(b.left, b.right), math.max(b.left, b.right)
+						for gx = floor(x0 / CELL), floor(x1 / CELL) do
+							local col = gc[gx]
+							if col then
+								for gy = floor(y0 / CELL), floor(y1 / CELL) do
+									local cell = col[gy]
+									if cell then
+										for j = 1, #cell do
+											if not place(s, cell[j]) then break end
+										end
+									end
 								end
 							end
 						end
 					end
+				else
+					for i = 1, s.n do
+						if not place(s, i) then break end
+					end
 				end
-			end
-		else
-			for i = 1, s.n do
-				if not place(s, i) then break end
+				if n >= MAX_WORLD then break end
 			end
 		end
 		if n >= MAX_WORLD then break end
@@ -828,6 +837,8 @@ local function drawView(v)
 end
 
 -- The marker under the cursor, said in the tooltip (no frame of ours takes the mouse: the map keeps its clicks).
+-- Shared pool spawn points stack several kinds at the same spot: list every kind sharing the spot, the topmost drawn
+-- icon first and generic debris/wreckage last, so the tooltip matches the icon and never hides a co-located school.
 local TIP_EVERY = 0.1
 local function hover(v, rec, elapsed)
 	rec.tipAt = (rec.tipAt or 0) + elapsed
@@ -846,17 +857,39 @@ local function hover(v, rec, elapsed)
 			for i = 1, rec.n do
 				local dx, dy = rec.xs[i] - x, rec.ys[i] - y
 				local d = dx * dx + dy * dy
-				if d <= reach * reach and (not bd or d < bd) then best, bd = i, d end
+				if d <= reach * reach and (not bd or d <= bd) then best, bd = i, d end
 			end
 		end
 	end
-	local k = best and rec.ks[best]
-	if k == rec.tipKind then return end
+	local keys, tipKey
+	if best then
+		local bx, by = rec.xs[best], rec.ys[best]
+		local seen = {}
+		keys = { rec.ks[best] }
+		seen[rec.ks[best]] = true
+		for i = rec.n, 1, -1 do
+			local ki = rec.ks[i]
+			if not seen[ki] then
+				local dx, dy = rec.xs[i] - bx, rec.ys[i] - by
+				if dx * dx + dy * dy <= 4 then
+					seen[ki] = true
+					keys[#keys + 1] = ki
+				end
+			end
+		end
+		tipKey = #keys == 1 and keys[1] or table.concat(keys, ",")
+	end
+	if tipKey == rec.tipKind then return end
 	if rec.tipKind and GameTooltip:GetOwner() == host then GameTooltip:Hide() end
-	rec.tipKind = k
-	if not k then return end
+	rec.tipKind = tipKey
+	if not keys then return end
+	local k = keys[1]
 	GameTooltip:SetOwner(host, "ANCHOR_CURSOR")
 	GameTooltip:SetText(Nodes.KindName(k) or "")
+	for j = 2, #keys do
+		local name = Nodes.KindName(keys[j])
+		if name then GameTooltip:AddLine(name, 1, 1, 1) end
+	end
 	if k < 0 then
 		local b = ns.NodeData and ns.NodeData.beasts and ns.NodeData.beasts[-k]
 		if b and (b[2] or 0) > 0 then GameTooltip:AddLine(string.format(L["Level %d"], b[2]), 1, 1, 1) end

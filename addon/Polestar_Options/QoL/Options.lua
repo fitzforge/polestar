@@ -293,37 +293,44 @@ do
 		local rr, rg, rb = col(rc or lc)
 		return { left, right, lr, lg, lb, rr, rg, rb, own = true }
 	end
-	local GREY, WHITE, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
+	local GREY, WHITE, UNCOMMON, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 0.12, 1, 0 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
 	local function title(text, c) return { text, c[1], c[2], c[3] } end
 	local function base(text) return { text, nil, 1, 1, 1 } end
+	-- The game's names in the client's language (Names.Or), as each sample is drawn.
+	local function nm(kind, id, english) return ns.Names.Or(kind, id, english) end
 	local SAMPLES = {
 		["qol.questTooltips"] = function()
-			return { title = title("Kobold Vermin", HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
-				own("Kobold Camp Cleanup:", L["Kill"] .. " Kobold Vermin 4/10", "quest", "textDim") } }
+			local mob = nm("npc", 6, "Kobold Vermin")
+			return { title = title(mob, HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
+				own(nm("quest", 7, "Kobold Camp Cleanup") .. ":", L["Kill"] .. " " .. mob .. " 4/10", "quest", "textDim") } }
 		end,
 		["qol.questDropChance"] = function()
-			return { title = title("Young Wolf", HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
-				own("Wolves Across the Border:", "Tough Wolf Meat 3/8  40%", "quest", "textDim") } }
+			return { title = title(nm("npc", 299, "Young Wolf"), HOSTILE), lines = { base(string.format(L["Level %d"], 2)),
+				own(nm("quest", 33, "Wolves Across the Border") .. ":", nm("item", 750, "Tough Wolf Meat") .. " 3/8  40%", "quest", "textDim") } }
 		end,
 		["qol.questTooltipsNpc"] = function()
-			return { title = title("Marshal McBride", FRIEND), lines = { own("Kobold Camp Cleanup:", L["Turn in"], "quest", "success") } }
+			return { title = title(nm("npc", 197, "Marshal McBride"), FRIEND), lines = { own(nm("quest", 7, "Kobold Camp Cleanup") .. ":", L["Turn in"], "quest", "success") } }
 		end,
 		["gear.tooltip"] = function()
-			return { title = title("Worn Shortsword", WHITE), lines = { base(_G.INVTYPE_WEAPON or "One-Hand"),
+			return { title = title(nm("item", 25, "Worn Shortsword"), WHITE), lines = { base(_G.INVTYPE_WEAPON or L["One-Hand"]),
 				own(L["Polestar"], (ns.Gear and ns.Gear.GainText and ns.Gear.GainText(12) or "+12%") .. " " .. L["upgrade"], "textDim", "success") } }
 		end,
 		["gear.pickTooltip"] = function()
-			return { title = title("Worn Shortsword", WHITE), lines = { base(_G.INVTYPE_WEAPON or "One-Hand"), own(L["Best pick"], "Kobold Camp Cleanup", "textDim", "success") } }
+			return { title = title(nm("item", 25, "Worn Shortsword"), WHITE), lines = { base(_G.INVTYPE_WEAPON or L["One-Hand"]), own(L["Best pick"], nm("quest", 7, "Kobold Camp Cleanup"), "textDim", "success") } }
 		end,
 		["lookup.tooltip"] = function()
-			return { title = title("Linen Cloth", WHITE), lines = { own(L["From"] .. " Defias Thug", nil, "textDim"), own(L["Alt-click: guide me"], nil, "textMuted") } }
+			return { title = title(nm("item", 2589, "Linen Cloth"), WHITE), lines = { own(L["From"] .. " " .. nm("npc", 38, "Defias Thug"), nil, "textDim"), own(L["Alt-click: guide me"], nil, "textMuted") } }
 		end,
 		["lookup.mounts"] = function()
 			return { title = title(UnitName and UnitName("player") or "", WHITE), lines = {
-				own(L["Mount"] .. ": Brown Horse", nil, "textDim"), own(L["/pole mount: how to get it"], nil, "textMuted") } }
+				own(L["Mount"] .. ": " .. nm("spell", 458, "Brown Horse"), nil, "textDim"), own(L["/pole mount: how to get it"], nil, "textMuted") } }
 		end,
 		["qol.itemMarks"] = function()
-			return { title = title("Broken Fang", GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
+			return { title = title(nm("item", 7073, "Broken Fang"), GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
+		end,
+		["qol.disenchantTooltip"] = function()
+			return { title = title(nm("item", 4314, "Double-stitched Woolen Shoulders"), UNCOMMON), lines = {
+				own(QoL.DisenchantText and QoL.DisenchantText(4, 2, 20) or string.format(L["Disenchants into: %s"], "2\226\128\1473 " .. nm("item", 10940, "Strange Dust")), nil, "textDim") } }
 		end,
 	}
 	-- Whether a setting's home is registered in this build: the talent plan's
@@ -349,7 +356,7 @@ do
 	-- Items, mounts and the talent plan in one section: a section of one row
 	-- breaks the page's layout rules (ui_options).
 	section(L["Items"], { { "gear.tooltip" }, { "gear.pickTooltip" }, { "lookup.tooltip" }, { "qol.itemMarks" },
-		{ "lookup.mounts" }, { "talents.tooltip" } })
+		{ "qol.disenchantTooltip" }, { "lookup.mounts" }, { "talents.tooltip" } })
 end
 
 -- Flight masters, after the flight timer (Maps/Options.lua). The route's
@@ -370,6 +377,8 @@ register(QOL, L["Travel"], L["Death"], {
 		help = L["As a ghost, points the arrow at the faster way back: your corpse or the nearest Spirit Healer."], search = "death, die, dead, ghost, corpse run, graveyard, spirit healer" },
 	{ kind = "toggle", key = "qol.breathWarning", label = L["Warn when out of breath"],
 		help = L["Under water, a red edge round the screen, a sound and a taskbar flash with 10 seconds of breath left, and again at 4."], search = "breath, drowning, underwater, swim" },
+	-- Its home is Setup > Sounds (UI/Sounds.lua).
+	Ref("toggle", "qol.breathWarningSound", { label = L["Sound"], child = true }),
 	{ kind = "toggle", key = "qol.autoReleasePvP", label = L["Release in battlegrounds"],
 		help = L["Releases your spirit at once when you die in a battleground, unless you can resurrect yourself or someone offers to. Hold Shift to stay."], search = "auto release, pvp, battleground, bg, release spirit" },
 })
@@ -504,7 +513,7 @@ register(GUIDE, L["While you play"], L["Level pace"], {
 local XP = L["Leveling"]
 register(QOL, XP, L["Experience"], {
 	{ kind = "toggle", key = "qol.questXPOverlay", label = L["Completed quest XP"],
-		help = L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."], search = "quest xp, experience bar, turn in" },
+		help = L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."], search = "quest xp, experience bar, turn in, right-click, leave out" },
 	{ kind = "toggle", key = "qol.boostedRest", label = L["Boosted Rest timer"],
 		help = L["How long the campfire's Boosted Rest lasts and the Cozy Sleeping Bag's cooldown, under the guide window's XP line; your party's Boosted Rest in the party panel."],
 		search = "boosted rest, campfire, sit, rested, sleeping bag, camp, cozy sleeping bag" },
@@ -562,8 +571,11 @@ register(QOL, L["Game"], L["Game options"], {
 		end,
 		set = setSharpen },
 	C.instantQuestText(), C.hideErrors(), C.fastLoot(), C.hideQuestTracker(),
-	-- Enchanting your own gear (QoL/Enchant.lua).
+	-- Enchanting your own gear (QoL/Enchant.lua) and what items disenchant into (QoL/Disenchant.lua).
 	{ kind = "toggle", key = "qol.autoReplaceEnchant", label = L["Replace enchants without asking"],
 		help = L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."],
 		search = "enchant, enchanting, replace enchant, overwrite, confirm, scroll, professions" },
+	{ kind = "toggle", key = "qol.disenchantTooltip", label = L["Disenchanting on item tooltips"],
+		help = L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."],
+		search = "disenchant, disenchanting, enchanting, dust, essence, shard, tooltip, item tooltip, professions" },
 })

@@ -115,7 +115,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		b:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 		if kind == "tab" then
-			b:SetScript("OnClick", GF.TabClick)
+			b:SetScript("OnClick", ns.Hook("click TabStyles b", GF.TabClick))
 			-- A resting tab's glyph lights a step on hover; a guide's own art comes up to its full colours.
 			b:SetScript("OnEnter", function(self)
 				if not self.psActive then
@@ -131,10 +131,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.psParts = { selected = b.Selected, bar = b.Bar, icon = b.Icon, style = style }
 		else
 			b.Icon:SetTexture(Theme.Media("plus"))
-			b:SetScript("OnClick", function(self, button)
+			b:SetScript("OnClick", ns.Hook("click TabStyles b", function(self, button)
 				if button ~= "LeftButton" or not self:IsEnabled() then return end
 				openPicker()
-			end)
+			end))
 			b:SetScript("OnEnter", function(self)
 				if self:IsEnabled() then W.Color(self.Icon, "text") end
 				if style == "edge" then GF.TipAbove(self, self.psTip or "") else W.Tooltip(self, "ANCHOR_LEFT", self.psTip or "") end
@@ -199,7 +199,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Badge.Text:SetPoint("CENTER", b.Badge, "CENTER", 0, 0)
 		b.Chevron = W.Tex(b, "ARTWORK", "chevron-down", "textMuted")
 		b.Chevron:SetSize(10, 10)
-		b:SetScript("OnClick", function(self, button)
+		b:SetScript("OnClick", ns.Hook("click TabStyles b", function(self, button)
 			local E = Engine()
 			if not E then return end
 			if button == "RightButton" then return GF.TabMenu(self) end
@@ -210,7 +210,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if W.MenuShown(self) then return W.HideMenu() end
 			W.HideTooltip(self)
 			switcherMenu(self)
-		end)
+		end))
 		b:SetScript("OnEnter", function(self)
 			W.Color(self.Label, "text")
 			if not W.MenuShown(self) then GF.TabTip(self, "ANCHOR_BOTTOM") end
@@ -347,7 +347,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					c.l:SetTexture(Theme.Media("white")); c.r:SetTexture(Theme.Media("white"))
 					cuts[t] = c
 					for _, m in ipairs({ "SetVertexColor", "Show", "Hide", "SetShown" }) do
-						hooksecurefunc(t, m, function() mirror(t) end)
+						hooksecurefunc(t, m, ns.Hook("hook " .. m .. " TabStyles", function() mirror(t) end))
 					end
 				end
 				local h = t:GetHeight()
@@ -396,7 +396,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			c.l:SetTexture(Theme.Media("white")); c.r:SetTexture(Theme.Media("white"))
 			cuts[t] = c
 			for _, m in ipairs({ "SetVertexColor", "Show", "Hide", "SetShown" }) do
-				hooksecurefunc(t, m, function() mirror(t) end)
+				hooksecurefunc(t, m, ns.Hook("hook " .. m .. " TabStyles", function() mirror(t) end))
 			end
 		end
 		local w = t:GetWidth()
@@ -408,11 +408,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		c.r:SetPoint("TOPLEFT", t, "TOPLEFT", 0, -(tt - bb - px))
 		c.r:SetPoint("BOTTOMLEFT", t, "BOTTOMLEFT", 0, 0)
 		c.r:SetWidth(w)
+		-- The line's own alpha, given back when the cut ends (a switch to the other side, another style).
+		if not c.on then c.alpha = select(4, t:GetVertexColor()) end
 		c.on = true
 		t:SetAlpha(0)
 		mirror(t)
 		for x, o in pairs(cuts) do
-			if x ~= t and o.on then o.on = false; o.l:Hide(); o.r:Hide(); x:SetAlpha(1) end
+			if x ~= t and o.on then o.on = false; o.l:Hide(); o.r:Hide(); x:SetAlpha(o.alpha or 1) end
 		end
 	end
 

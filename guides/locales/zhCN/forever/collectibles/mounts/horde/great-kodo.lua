@@ -13,15 +13,15 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "中级{skill:762}",
 	-- {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village · {zone:1412} Mulgore · {skill:762} Riding · {faction:81} Thunder Bluff · {quest:99202} Swift as the Wind
-	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 60 {npc:3690} teaches Journeyman {skill:762} to Tauren for 1,000g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:99202}, as you train: it sends you to {npc:3685} for your free first great kodo. Other races train it at their own race's riding trainer. More great kodos cost 200g each here."] = "",
+	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 60 {npc:3690} teaches Journeyman {skill:762} to Tauren for 1,000g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:99202}, as you train: it sends you to {npc:3685} for your free first great kodo. Other races train it at their own race's riding trainer. More great kodos cost 200g each here."] = "{npc:3690}和{npc:3685}的科多兽都在{zone:1412}的{area:222}。牛头人达到60级后，可花1,000金币向{npc:3690}学习中级{skill:762}，{faction:81}声望达到尊敬可优惠10%。学骑术时接取{npc:3690}的{quest:99202}，再去找{npc:3685}免费领取第一只大型科多兽。其他种族可向本族的骑术训练师学习。这里的大型科多兽每只售价200金币。",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}，骑术训练师",
 
 	-- Step 2: Your free great kodo
-	["Your free great kodo"] = "",
+	["Your free great kodo"] = "免费领取大型科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:99202} Swift as the Wind · {quest:99217} An Epic Ride
-	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "",
-	["pick your great kodo"] = "",
+	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "向{npc:3685}交还{quest:99202}，再接取{quest:99217}。与他旁边的每只披甲科多兽交谈，再回去找{npc:3685}选一只作为奖励。",
+	["pick your great kodo"] = "选择一只大型科多兽",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:3685} Harb Clawhoof
-	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一只大型科多兽。{npc:3685}也卖其他颜色的大型科多兽，无限服客户端标价为每只200金币，可按需购买。",
 	-- {item:18793} Great White Kodo
 	["{item:18793}, 200g"] = "{item:18793}，200金",
 	-- {item:18794} Great Brown Kodo

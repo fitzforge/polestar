@@ -190,3 +190,62 @@ emit({ lines = GameTooltip.lines, total = #QG.For(100) })`);
 	assert.equal(out.lines.length - at - 1, 4 * 2 + 1, out.lines.join('\n'));
 	assert.equal(out.lines[out.lines.length - 1], '+3 more');
 });
+
+// The index builds a share of a frame at a time after login. A profession guide's source is a few hundred KB:
+// compiling one takes more than the share on its own, so it must be the first source its frame compiles, never
+// one on top of other guides' (frames of 9-10 ms a few seconds after login). A source with no quest is not
+// compiled at all. The shipped guides, a level 33 Tauren.
+test('the build never compiles a guide source with no quest, and a large source is the first its frame compiles', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		before: `local w = stub.world
+w.race, w.raceName, w.raceID, w.faction = "Tauren", "Tauren", 6, "Horde"
+w.setLevel(33)`,
+		addons: ['Polestar', 'Polestar_Guides', 'Polestar_Guides_Horde'],
+		script: `
+local QG = Polestar.QuestGuides
+-- off through the login, so the build below is the first
+Polestar.Set("qol.questGuides", false)
+stub.login()
+Polestar.Set("qol.questGuides", true)
+-- The guide sources the index compiles, by frame.
+local compiled, frameNo = {}, 0
+local load = loadstring
+loadstring = function(src, name, ...)
+	if debug.traceback():find("Quests/QuestGuides.lua", 1, true) then
+		compiled[#compiled + 1] = { id = name, bytes = #src, frame = frameNo,
+			wanted = (src:find("quest =", 1, true) or src:find("quest=", 1, true)) ~= nil }
+	end
+	return load(src, name, ...)
+end
+-- The frame clock runs with what a frame allocates (1 ms per 256 KB), so the slices are the same on any machine.
+QG.Rebuild()
+local clock = debugprofilestop
+debugprofilestop = function() return collectgarbage("count") / 256 end
+collectgarbage("collect"); collectgarbage("stop")
+local frames = 0
+while not QG.Ready() and frames < 5000 do
+	frameNo = frameNo + 1; stub.now = stub.now + 0.016; stub.frameTimers()
+	frames = frames + 1
+end
+collectgarbage("restart")
+debugprofilestop = clock
+loadstring = load
+-- A large source (compiling it alone takes the index's 4 ms: 256 KB and up) is the first its frame compiles.
+local crowded, unwanted, large, last = {}, {}, 0, {}
+for _, c in ipairs(compiled) do
+	if c.bytes >= 256 * 1024 then
+		large = large + 1
+		if last.frame == c.frame then crowded[#crowded + 1] = { source = c.id, after = last.id } end
+	end
+	if not c.wanted then unwanted[#unwanted + 1] = c.id end
+	last = c
+end
+emit({ ready = QG.Ready(), frames = frames, compiled = #compiled, large = large, unwanted = unwanted, crowded = crowded })`,
+	}).emitted;
+	const list = (v) => (Array.isArray(v) ? v : Object.values(v ?? {}));
+	assert.equal(out.ready, true, `built after ${out.frames} frames`);
+	assert.ok(out.large > 0, `large sources compiled: ${out.large} of ${out.compiled}`);
+	assert.deepEqual(list(out.unwanted), [], 'sources with no quest compiled');
+	assert.deepEqual(list(out.crowded), [], 'large sources compiled after another in the same frame');
+});

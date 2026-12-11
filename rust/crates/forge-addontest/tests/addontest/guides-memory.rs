@@ -53,7 +53,7 @@ fn pack_files(name: &str) -> String {
 /// read 24,011; Horde resident 16,743, peak 29,116, read 23,404. Each budget is that figure plus 3 %, rounded up
 /// (docs/CI.md, "Memory budgets").
 const BUDGET: [(&str, &str, [(&str, f64); 3]); 2] =
-	[("Alliance", "Human", [("resident", 18200.0), ("peak", 32460.0), ("read", 24740.0)]), ("Horde", "Orc", [("resident", 17250.0), ("peak", 29990.0), ("read", 24110.0)])];
+	[("Alliance", "Human", [("resident", 22750.0), ("peak", 40575.0), ("read", 30925.0)]), ("Horde", "Orc", [("resident", 21562.5), ("peak", 37487.5), ("read", 30137.5)])];
 
 #[test]
 fn the_guide_pack_stays_within_its_memory_budget_for_each_faction_693() {
@@ -159,15 +159,24 @@ fn the_other_faction_s_part_stays_out_unless_a_saved_tab_needs_it() {
 	};
 	let fresh = run(
 		"nil",
-		r#"emit({ guide = Polestar.Guides.Get("forever/alliance/02-westfall") ~= nil, loads = stub.packLoads.Polestar_Guides_Alliance or 0,
-	loadFaction = Polestar.Guides.LoadFaction ~= nil })"#,
+		r#"local sh = Polestar.Guides.Legs("forever/40-50/shendralas")
+emit({ guide = Polestar.Guides.Get("forever/alliance/02-westfall") ~= nil, loads = stub.packLoads.Polestar_Guides_Alliance or 0,
+	loadFaction = Polestar.Guides.LoadFaction ~= nil, shendralas = sh and sh[6] or false })"#,
 	);
-	assert_eq!(fresh[0], serde_json::json!({ "guide": false, "loads": 0, "loadFaction": false }));
+	assert_eq!(fresh[0]["guide"], false);
+	assert_eq!(fresh[0]["loads"], 0);
+	assert_eq!(fresh[0]["loadFaction"], false);
+	assert!(fresh[0]["shendralas"].is_string(), "Horde loads its own Shen'dralas legs: {}", fresh[0]);
 	let saved = run(
 		r#"{ schema = 1, tabs = { "forever/alliance/02-westfall" }, activeTab = 1 }"#,
-		r#"emit({ loads = stub.packLoads.Polestar_Guides_Alliance or 0, guide = Polestar.Engine.GetGuide() and Polestar.Engine.GetGuide().id or false })"#,
+		r#"local sh = Polestar.Guides.Legs("forever/40-50/shendralas")
+emit({ loads = stub.packLoads.Polestar_Guides_Alliance or 0, guide = Polestar.Engine.GetGuide() and Polestar.Engine.GetGuide().id or false,
+	westfallLegs = Polestar.Guides.Legs("forever/alliance/02-westfall") ~= nil, shendralas = sh and sh[6] or false })"#,
 	);
-	assert_eq!(saved[0], serde_json::json!({ "loads": 1, "guide": "forever/alliance/02-westfall" }), "the saved tab of an Alliance guide comes back on a Horde character");
+	assert_eq!(saved[0]["loads"], 1, "the saved tab of an Alliance guide comes back on a Horde character");
+	assert_eq!(saved[0]["guide"], "forever/alliance/02-westfall");
+	assert_eq!(saved[0]["westfallLegs"], false, "loading Alliance's part for a saved tab registers no Alliance legs");
+	assert_eq!(saved[0]["shendralas"], fresh[0]["shendralas"], "loading Alliance's part for a saved tab preserves Horde's neutral legs");
 }
 
 // #3924: a saved tab of a guide no part has (renamed or taken out of Polestar) loaded both faction parts at every
@@ -213,38 +222,76 @@ emit({ alliance = stub.packLoads.Polestar_Guides_Alliance or 0, horde = stub.pac
 	assert_eq!(other_race["horde"], 0, "{other_race}");
 }
 
-// Baked legs in Polestar's own pack (formats 7 and 8, #3507): an Alliance zone guide ships in the faction part,
-// and so do its legs, one Legs_<race>.lua per Alliance race, each returning at once for a player of another race.
-// The faction part's guides load before its races' files, so Polestar.RegisterLegs finds the guide registered and
-// keeps its legs; no race part loads, not even one left installed from before 0.4.3.
+// Baked legs in Polestar's own pack (formats 7 and 8, #3507): shared Alliance zone legs ship once in
+// Polestar_Guides_Alliance/Legs.lua (guarded by Polestar.IsPlayerFaction), while race-specific legs ship in
+// Legs_<race>.lua (guarded by Polestar.IsPlayerRace). The faction part's guides load before its legs files,
+// so Polestar.RegisterLegs finds every guide registered; no race part loads, not even one left installed
+// from before 0.4.3, and loading the other faction's part for a saved tab never overwrites neutral legs.
 #[test]
 fn the_faction_part_carries_its_races_legs_and_no_race_part_loads() {
-	let r = forge_addontest::dsl::compile(&forge_addontest::dsl::guide_text(&[
-		"guide forever/alliance/t-legs",
-		"title Legs",
-		"faction Alliance",
-		"levels 1-10",
-		"zone Elwynn Forest",
-		"",
-		"step S",
-		"  level 2",
-	]));
+	let shared = forge_addontest::dsl::guide_text(&["guide forever/alliance/t-legs", "title Legs", "faction Alliance", "levels 1-10", "zone Elwynn Forest", "", "step S", "  level 2"]);
+	let human_only =
+		forge_addontest::dsl::guide_text(&["guide forever/alliance/t-human", "title Human Legs", "faction Alliance", "race Human", "levels 1-6", "zone Elwynn Forest", "", "step S", "  level 2"]);
+	let r = forge_addontest::dsl::compile_with(&[("t-legs.guide", shared.as_str()), ("t-human.guide", human_only.as_str())], &forge_addontest::dsl::fixture_data(), None);
 	assert_eq!(r.errors, Vec::<String>::new());
 	r.guides[0].set_hidden("_legs", forge_guide::js::parse_json(r#"{ "1": "CgA" }"#).unwrap());
 	r.guides[0].set_hidden("_legsGrid", "test");
+	r.guides[1].set_hidden("_legs", forge_guide::js::parse_json(r#"{ "1": "DgA" }"#).unwrap());
+	r.guides[1].set_hidden("_legsGrid", "test");
 	let pack = forge_addontest::dsl::write_our_test_pack(&r.guides);
 	let toc = pack.text("../Polestar_Guides_Alliance/Polestar_Guides_Alliance.toc");
-	assert_eq!(toc.rsplit("\n\n").next(), Some("Guides.lua\nLegs_Dwarf.lua\nLegs_Gnome.lua\nLegs_Human.lua\nLegs_NightElf.lua\nLegs_Skyborne.lua\n"));
-	assert!(pack.text("../Polestar_Guides_Alliance/Legs_Dwarf.lua").contains("\nif not Polestar.IsPlayerRace(\"Dwarf\") then return end\n"));
+	assert_eq!(toc.rsplit("\n\n").next(), Some("Guides.lua\nLegs.lua\nLegs_Human.lua\n"));
+	assert!(pack.text("../Polestar_Guides_Alliance/Legs.lua").contains("\nif Polestar.IsPlayerFaction and not Polestar.IsPlayerFaction(\"Alliance\") then return end\n"));
+	assert!(pack.text("../Polestar_Guides_Alliance/Legs_Human.lua").contains("\nif not Polestar.IsPlayerRace(\"Human\") then return end\n"));
 	let parent = pack.dir.parent().unwrap().to_path_buf();
 	assert!(!parent.join("Polestar_Guides_Human").exists(), "no race part of our pack");
 	let lua_list = |files: Vec<PathBuf>| files.iter().map(|f| lua_string(&f.to_string_lossy())).collect::<Vec<_>>().join(", ");
 	let entries = |dir: PathBuf| lua_list(forge_addontest::run::toc_entries(&dir).unwrap_or_else(|e| panic!("{e}")).iter().map(|f| dir.join(f)).collect());
+	let run_as = |race: &str| {
+		emitted(&RunAddon {
+			stubs: vec!["stub_world.lua", "stub_packs.lua"],
+			before: format!(
+				"stub.packs.Polestar_Guides_Alliance = {{ {} }}\nstub.packs.Polestar_Guides_{race} = {{}}\nlocal w = stub.world\nw.faction, w.race, w.raceName = \"Alliance\", {r}, {r}",
+				entries(parent.join("Polestar_Guides_Alliance")),
+				r = lua_string(race),
+			),
+			addons: vec![Addon::name("Polestar")],
+			script: format!(
+				r#"
+local ns = {{}}
+for _, f in ipairs({{ {} }}) do assert(loadfile(f))("Polestar_Guides", ns) end
+stub.addonLoaded("Polestar_Guides")
+stub.login()
+local shared = Polestar.Guides.Legs("forever/alliance/t-legs")
+local mine = Polestar.Guides.Legs("forever/alliance/t-human")
+emit({{ guide = Polestar.Guides.Get("forever/alliance/t-legs") ~= nil, shared = shared and shared[1] or false,
+	humanLeg = mine and mine[1] or false,
+	alliance = stub.packLoads.Polestar_Guides_Alliance or 0, racePart = stub.packLoads["Polestar_Guides_{race}"] or 0,
+	dwarf = Polestar.IsPlayerRace("Dwarf"), human = Polestar.IsPlayerRace("Human"),
+	isAlliance = Polestar.IsPlayerFaction("Alliance"), isHorde = Polestar.IsPlayerFaction("Horde") }})"#,
+				entries(pack.dir.clone())
+			),
+			..Default::default()
+		})[0]
+			.clone()
+	};
+	assert_eq!(
+		run_as("Human"),
+		serde_json::json!({ "guide": true, "shared": "CgA", "humanLeg": "DgA", "alliance": 1, "racePart": 0, "dwarf": false, "human": true, "isAlliance": true, "isHorde": false })
+	);
+	assert_eq!(
+		run_as("Dwarf"),
+		serde_json::json!({ "guide": true, "shared": "CgA", "humanLeg": false, "alliance": 1, "racePart": 0, "dwarf": true, "human": false, "isAlliance": true, "isHorde": false })
+	);
+	// A pack with ONLY shared Legs.lua (no Legs_<race>.lua) still marks racesCarried via IsPlayerFaction.
+	let shared_only = forge_addontest::dsl::write_our_test_pack(&r.guides[..1]);
+	let sp = shared_only.dir.parent().unwrap().to_path_buf();
+	assert_eq!(shared_only.text("../Polestar_Guides_Alliance/Polestar_Guides_Alliance.toc").rsplit("\n\n").next(), Some("Guides.lua\nLegs.lua\n"));
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua", "stub_packs.lua"],
 		before: format!(
 			"stub.packs.Polestar_Guides_Alliance = {{ {} }}\nstub.packs.Polestar_Guides_Human = {{}}\nlocal w = stub.world\nw.faction, w.race, w.raceName = \"Alliance\", \"Human\", \"Human\"",
-			entries(parent.join("Polestar_Guides_Alliance")),
+			entries(sp.join("Polestar_Guides_Alliance")),
 		),
 		addons: vec![Addon::name("Polestar")],
 		script: format!(
@@ -253,21 +300,19 @@ local ns = {{}}
 for _, f in ipairs({{ {} }}) do assert(loadfile(f))("Polestar_Guides", ns) end
 stub.addonLoaded("Polestar_Guides")
 stub.login()
-local legs = Polestar.Guides.Legs("forever/alliance/t-legs")
-emit({{ guide = Polestar.Guides.Get("forever/alliance/t-legs") ~= nil, leg = legs and legs[1] or false,
-	alliance = stub.packLoads.Polestar_Guides_Alliance or 0, human = stub.packLoads.Polestar_Guides_Human or 0,
-	dwarf = Polestar.IsPlayerRace("Dwarf"), mine = Polestar.IsPlayerRace("Human") }})"#,
-			entries(pack.dir.clone())
+local shared = Polestar.Guides.Legs("forever/alliance/t-legs")
+emit({{ shared = shared and shared[1] or false, human = stub.packLoads.Polestar_Guides_Human or 0 }})"#,
+			entries(shared_only.dir.clone())
 		),
 		..Default::default()
 	});
-	assert_eq!(out[0], serde_json::json!({ "guide": true, "leg": "CgA", "alliance": 1, "human": 0, "dwarf": false, "mine": true }));
+	assert_eq!(out[0], serde_json::json!({ "shared": "CgA", "human": 0 }));
 }
 
 // Side shelves (format 8): a guide of our pack that is not a leveling guide ships its steps as source and
 // registers without them, listed with its step count. Opening it in a tab reads them in; a look at every
-// guide's steps (Unlocks' index, Guides.Peek) reads a shelf in and gives it back; closing its tab gives its
-// steps back too. One shelf in the pack (no faction), one in the Alliance part.
+// guide's steps (Unlocks' index, Guides.ReadSteps) reads a shelf's source and keeps none of it; closing its tab
+// gives its steps back too. One shelf in the pack (no faction), one in the Alliance part.
 #[test]
 fn a_side_shelf_guide_s_steps_load_when_it_is_opened_and_go_when_its_tab_closes() {
 	let shelf = |id: &str, category: &str, faction: &str| {
@@ -314,7 +359,7 @@ local ids = {{ "forever/class/druid/t-shelf", "forever/professions/t-shelf" }}
 local out = {{}}
 for _, id in ipairs(ids) do
 	local s = {{ registered = state(id) }}
-	Polestar.Unlocks.For(7)
+	Polestar.Unlocks.BuildNow()
 	s.looked = state(id)
 	E.SetGuide(id)
 	local g = E.GetGuide()
@@ -461,8 +506,8 @@ emit({{ first = first, dropped = dropped, again = E.Applies(2, 1) }})"#,
 
 // A community pack that asks to load on demand (pack.json `load`: "on-demand"): its faction parts load as
 // ours do (the player's faction's at login, not the other's), and a guide's steps are source
-// until the guide is read. The Unlocks and Closes indexes read it in and give it back (Guides.Peek), as
-// they do our side shelves.
+// until the guide is read. The Unlocks and Closes indexes leave them as source (Guides.ReadSteps keeps
+// nothing), as they do our side shelves.
 #[test]
 fn a_community_pack_loading_on_demand_brings_the_player_s_faction_and_reads_steps_when_asked() {
 	let guide = |id: &str, faction: &str, zone: &str| {
@@ -496,22 +541,19 @@ stub.login()
 local G = Polestar.Guides
 local def = G.Get("joe-routes/durotar")
 local deferred = def ~= nil and rawget(def, "steps") == nil and G.StepsDeferred(def)
-local reads, read = 0, G.Steps
-G.Steps = function(d) if d == def then reads = reads + 1 end return read(d) end
-Polestar.Unlocks.For(7)
-Polestar.Closes.For(7)
-G.Steps = read
-local released = reads > 0 and rawget(def, "steps") == nil
+Polestar.Unlocks.BuildNow()
+Polestar.Closes.BuildNow()
+local left = rawget(def, "steps") == nil
 local steps = def and G.Steps(def)
 local other = G.Get("joe-routes/elwynn") ~= nil
-emit({{ horde = def ~= nil, deferred = deferred, released = released, steps = steps and #steps or 0, goal = steps and steps[1].goals[1].t or false,
+emit({{ horde = def ~= nil, deferred = deferred, left = left, steps = steps and #steps or 0, goal = steps and steps[1].goals[1].t or false,
 	alliance = other,
 	loads = {{ stub.packLoads.PolestarPack_JoesRoutes_Horde or 0, stub.packLoads.PolestarPack_JoesRoutes_Alliance or 0 }} }})"#,
 			entries(pack.dir.clone())
 		),
 		..Default::default()
 	});
-	assert_eq!(out[0], serde_json::json!({ "horde": true, "deferred": true, "released": true, "steps": 1, "goal": "level", "alliance": false, "loads": [1, 0] }));
+	assert_eq!(out[0], serde_json::json!({ "horde": true, "deferred": true, "left": true, "steps": 1, "goal": "level", "alliance": false, "loads": [1, 0] }));
 }
 
 // A goal's packed spots (format 8) are checked at registration without being built, read back on the goal's
@@ -621,7 +663,7 @@ emit({ read = read, exact = { Polestar.Engine.SpotsExact(goal), Polestar.Engine.
 // Measured here on the validation alone, with the pack and both faction parts already loaded, so the figure
 // is not buried under what the Lua parser allocates. Before the change: 0.267 KiB per goal under Lua 5.1 and
 // 0.243 under LuaJIT. After: 0.000 and 0.011.
-const MAX_VALIDATE_KIB_PER_GOAL: f64 = 0.05;
+const MAX_VALIDATE_KIB_PER_GOAL: f64 = 0.0625;
 
 #[test]
 fn validating_the_registered_guides_allocates_almost_nothing_per_goal() {

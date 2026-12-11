@@ -210,6 +210,7 @@ local SIGHT_AHEAD = 150 -- yards along the path past the projection the sight ai
 local SIGHT_GAP = 8    -- yards along the path between the closest sight candidates
 local SIGHT_MOVE = 2   -- yards the player moves before the sight aim is looked for again
 local REACH_MOVE = 1   -- yards the player or the corridor's aim moves before its reach is looked for again
+local REACH_RELEASE = 6.5 -- yards: release a wall-clamped aim ~0.9 s before reaching it so curved corners ease smoothly before arrival
 local SHUT_LOOKS = 4   -- looks running (REACH_MOVE yards apart) a point held in reach may be shut before the aim comes back from it (2 let posts in Goldshire swing it back)
 local SIGHT_HOLD = 12  -- yards the player may move with the point last seen in sight held while it is not seen again
 local SIGHT_NEAR = BODY - 5 -- yards beside the path: a point held in sight stays the sight aim until the player comes this near
@@ -765,7 +766,9 @@ function Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, re
 		-- corridor's stands, and the player on the next point, the piece after it
 		-- takes over (in Ban'ethil Barrow Den's hairpin the arrow swung between the
 		-- two, the player walking back and forth past the point).
-		if want and (wx - px) ^ 2 + (wy - py) ^ 2 > REACH * REACH then
+		local rel = start - far > REACH and want and want > next + 0.5 and REACH_RELEASE or REACH
+		local w2 = want and (wx - px) ^ 2 + (wy - py) ^ 2
+		if w2 and w2 > rel * rel then
 			S.reachHeld = want
 			qx, qy = wx, wy
 			qAlong, open, joined = want - S.along, false, false
@@ -777,7 +780,7 @@ function Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, re
 			end
 		else
 			S.reachHeld = far
-			if want then takeX, takeY = xs[idx], ys[idx] end
+			if w2 and w2 <= REACH * REACH then takeX, takeY = xs[idx], ys[idx] end
 		end
 	else
 		S.reachHeld = nil

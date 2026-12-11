@@ -679,3 +679,35 @@ fn a_held_quest_s_kill_done_with_an_item_reads_as_its_use_while_here_4408() {
 	"#);
 	assert_eq!(out["use"], json!([["use", "Use Umi's Mechanical Yeti, 1 more", 12928, 300]]), "{out}");
 }
+
+// #5983: a step that works a quest through `complete` (with a separate unlinked `kill` and a turn-in gated on
+// `when complete`) is already working that quest: While you're here must not duplicate it as an off-route quest.
+#[test]
+fn a_current_step_with_a_complete_goal_is_not_duplicated_as_off_route_while_here_5983() {
+	let out = run(r#"
+		Polestar.RegisterGuide({ id = "test/complete-step", pack = "test", title = "Complete Step", faction = "Alliance", minLevel = 1, maxLevel = 15, steps = {
+			{ title = "Prowler", goals = {
+				{ t = "kill", target = "Prowler", npc = 300, count = 1, map = 1429, x = 43.0, y = 36.5 },
+				{ t = "complete", quest = 42, title = "Not Done Yet", map = 1429, x = 43.0, y = 36.5 },
+			} },
+			{ title = "Turn in", when = { { k = "complete", q = 42 } }, goals = {
+				{ t = "turnin", quest = 42, title = "Not Done Yet", npc = 240, npcName = "Marshal Dughan", map = 1429, x = 42.0, y = 35.1 },
+			} },
+		} })
+		local QDB = Polestar.QuestDB
+		QDB.IsLoaded = function() return true end
+		QDB.GetQuest = function(q) if q == 42 then return { title = "Not Done Yet", objectives = { { kind = "kill", id = 300 } } } end end
+		QDB.GetNpc = function(id)
+			if id == 300 then return { name = "Prowler", spawns = { { map = 1429, x = 43.0, y = 36.5 } } } end
+		end
+		E.SetGuide("test/complete-step")
+		stub.fire("QUEST_LOG_UPDATE"); flush(); flush()
+		local seen = {}
+		for _, v in ipairs(E.GetWhileHereList()) do
+			if v.quest == 42 then seen[#seen + 1] = { v.step, v.hereText } end
+		end
+		emit({ step = E.GetStepIndex(), seen = seen })
+	"#);
+	assert_eq!(out["step"], 1);
+	assert_eq!(out["seen"], json!({}), "quest 42 is already on the current step: {out}");
+}

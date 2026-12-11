@@ -9,7 +9,9 @@
 -- under it, and while the NPC is in sight (Nav/Escort.lua) it stops pointing:
 -- the glyph in the dial, "Stay with her" and the yards left (mode "escort").
 --
--- Colour comes from Theme through Nav.RGB / Nav.Wash (repainted in OnTheme):
+-- Colour comes from Theme through the arrow's own palette (RGB, Nav.Wash;
+-- repainted in OnTheme), read in the arrow's theme (nav.arrowTheme,
+-- nav.arrowScheme: the windows' skin by default, or one of its own):
 -- the arrow in "arrow" far away and "arrowNear" up close and on arrival (the
 -- accent and success unless the player picked their own, nav.arrowColor /
 -- nav.arrowNearColor), text in those colours in their legible *Text forms;
@@ -17,9 +19,9 @@
 -- outlines and shadows in shade, the hover wash that says "movable" in the
 -- ink "mover" wash. No colour literals.
 --
--- Styles (nav.arrowStyle; "skin", the default, takes the skin's: 3D in the
--- house style, the Halo dart in Halo, the Hearth dart in Hearth and the
--- game's looks):
+-- Styles (nav.arrowStyle; "skin", the default, takes the arrow's theme's: 3D
+-- in the house style, the Halo dart in Halo, the Hearth dart in Hearth and
+-- the game's looks):
 --   "3d"   a pre-rendered arrow lying on the ground in front of you: a
 --          sprite sheet of FRAMES headings 3.6° apart (tools/media/nav/arrow3d.js),
 --          the body tinted with SetVertexColor and an untinted specular sheet
@@ -88,6 +90,10 @@ local SPRITE = DIAL * 1.5
 
 ns.RegisterDefaults("nav", {
 	arrowStyle = "skin",
+	-- The arrow's theme (Settings > Arrow > Dedicated theme): a skin and a
+	-- scheme of its own (a skin id, a scheme id), "" the windows'.
+	arrowTheme = "",
+	arrowScheme = "",
 	-- The arrow's look (Settings > Arrow, Nav/ArrowOptions.lua); every
 	-- default draws the arrow as it always looked. Colours: false follows
 	-- the theme (the arrival colour, text, the skin's label colour).
@@ -190,6 +196,10 @@ local function readLook(t)
 	t.labelWidth = clamp(ns.Get("nav.arrowLabelWidth"), 120, 400, LABEL_WIDTH)
 	t.backing = ns.Get("nav.arrowBacking") and true or false
 	t.backingAlpha = clamp(ns.Get("nav.arrowBackingAlpha"), 0, 1, 0.5)
+	t.metric = ns.Get("nav.distanceUnit") == "metres"
+	local theme, scheme = ns.Get("nav.arrowTheme"), ns.Get("nav.arrowScheme")
+	t.theme = type(theme) == "string" and theme ~= "" and theme or nil
+	t.scheme = type(scheme) == "string" and scheme ~= "" and scheme or nil
 	return t
 end
 
@@ -362,10 +372,8 @@ local function buildDial(parent)
 	backing:SetColorTexture(1, 1, 1, 1)
 	backing:Hide()
 	d.backing = backing
+	d.backingOn = false
 	d.plateTexts = { distText, timerText, labelText, etaText }
-	for _, fs in ipairs(d.plateTexts) do
-		hooksecurefunc(fs, "SetText", function() fitPlate(d) end)
-	end
 	return d
 end
 
@@ -378,6 +386,8 @@ local function isSkin(s) return s == "halo" or s == "hearth" end
 local function dialRotate(d, a)
 	local s = d.style
 	if isSkin(s) then
+		if d.lastRot == a then return end
+		d.lastRot = a
 		d.dart:SetRotation(a)
 		d.dartEdge:SetRotation(a)
 	elseif s == "3d" then
@@ -406,6 +416,8 @@ local function dialRotate(d, a)
 			d.sheetSpec2:SetVertexColor(1, 1, 1, w)
 		end
 	else
+		if d.lastRot == a then return end
+		d.lastRot = a
 		d.body:SetRotation(a)
 		d.facet:SetRotation(a)
 		d.glow:SetRotation(a)
@@ -436,26 +448,71 @@ local function dialSharp(d)
 	return true
 end
 
--- The skin in use's own dart and its edge (media.dart, media.dartEdge:
--- Skin API 2) and its glow (the glow token: the light under the flat
--- arrow, behind the arrival ring and a travel instruction's sign), read on
--- each change of theme (OnTheme); nil for Polestar's. A game look's dart is
--- the client's art (media.dartArt): in its own colours, with no edge, drawn
--- media.dartScale times the dart's square (the art's own margin). A game
--- look's edge may take a colour of its own (media.dartEdgeTint: r, g, b).
-local skinDart, skinDartEdge, skinDartArt, skinDartScale, skinDartEdgeTint
-local skinGlow = {} -- r, g, b of the skin's glow token, or empty
-local function readSkinDart()
+---------------------------------------------------------------------------
+-- The arrow's theme (nav.arrowTheme, nav.arrowScheme: a skin and a scheme
+-- of its own; "" the windows'). What a dial paints with is read in it
+-- (Theme.DrawAs) into a context: its colours (Nav.ReadPalette: the arrow's
+-- own, never Nav's, which the pins and route lines keep in the windows'
+-- skin), the skin's dart, edge and glow, its look's key and the style
+-- "skin" stands for. `contexts.live` is the live arrow's, read on each
+-- change of theme (OnTheme); a sandbox dial (Arrow.PaintDial) reads
+-- `contexts.sandbox` as it paints, in its look's theme; `cur` is the one
+-- being painted.
+--
+-- The skin's own dart and its edge (media.dart, media.dartEdge: Skin API 2)
+-- and its glow (the glow token: the light under the flat arrow, behind the
+-- arrival ring and a travel instruction's sign); nil for Polestar's. A game
+-- look's dart is the client's art (media.dartArt): in its own colours, with
+-- no edge, drawn media.dartScale times the dart's square (the art's own
+-- margin). A game look's edge may take a colour of its own
+-- (media.dartEdgeTint: r, g, b).
+---------------------------------------------------------------------------
+
+local contexts = {
+	live = { ink = {}, glow = {}, key = "polestar", style = "3d" },
+	sandbox = { ink = {}, glow = {}, key = "polestar", style = "3d" },
+}
+local cur = contexts.live
+
+-- A colour of the context being painted (Nav's own before its first read).
+local function RGB(name)
+	local ink = cur.ink
+	local c = ink[name] or ink.text
+	if not c then return Nav.RGB(name) end
+	return c[1], c[2], c[3]
+end
+
+-- fn(...) in the theme of look `lk` (readLook: lk.theme, lk.scheme), as it
+-- is with the windows'.
+local function themed(lk, fn, ...)
+	local T = ns.Theme
+	if not (lk.theme or lk.scheme) or not (T and T.DrawAs) then return fn(...) end
+	return T.DrawAs(lk.theme, lk.scheme, fn, ...)
+end
+
+-- The theme as it answers now, into context `ctx`.
+local function readSkin(ctx)
+	Nav.ReadPalette(ctx.ink)
 	local Theme = ns.Theme
 	local media = Theme and Theme.SkinMedia
-	skinDart = media and media("dart") or nil
-	skinDartEdge = media and media("dartEdge") or nil
-	skinDartArt = media and media("dartArt") or nil
-	skinDartScale = media and tonumber(media("dartScale")) or nil
-	skinDartEdgeTint = media and media("dartEdgeTint") or nil
+	ctx.dart = media and media("dart") or nil
+	ctx.dartEdge = media and media("dartEdge") or nil
+	ctx.dartArt = media and media("dartArt") or nil
+	ctx.dartScale = media and tonumber(media("dartScale")) or nil
+	ctx.dartEdgeTint = media and media("dartEdgeTint") or nil
 	local r, g, b
 	if Theme and Theme.SkinToken then r, g, b = Theme.SkinToken("glow") end
-	skinGlow[1], skinGlow[2], skinGlow[3] = r, g, b
+	ctx.glow[1], ctx.glow[2], ctx.glow[3] = r, g, b
+	ctx.key = Theme and Theme.SkinKey and Theme.SkinKey() or "polestar"
+	-- A registered skin's own pick first (docs/SKINS-API.md), else the look it extends.
+	ctx.style = Theme and Theme.SkinArrowStyle and Theme.SkinArrowStyle() or SKIN_ARROW[ctx.key] or "3d"
+end
+
+-- The style a setting stands for in context `ctx`: "skin" takes its skin's.
+local function styleIn(v, ctx)
+	if v == "skin" or v == nil then return ctx.style end
+	if v == "flat" or v == "halo" or v == "hearth" then return v end
+	return "3d"
 end
 
 -- Which arrow textures are up while travelling, for the dial's style.
@@ -472,12 +529,13 @@ local function dialShowArrow(d, on, lk)
 	d.sheetSpec:SetShown(solid)
 	d.sheetSpec2:SetShown(solid)
 	d.dart:SetShown(own)
-	d.dartEdge:SetShown(own and not skinDartArt)
+	d.dartEdge:SetShown(own and not cur.dartArt)
 end
 
 -- The glow's colour: the skin's glow token, else the colour given.
 local function glowRGB(r, g, b)
-	if skinGlow[1] then return skinGlow[1], skinGlow[2], skinGlow[3] end
+	local glow = cur.glow
+	if glow[1] then return glow[1], glow[2], glow[3] end
 	return r, g, b
 end
 
@@ -495,21 +553,21 @@ local function dialTint(d, r, g, b, lk)
 		-- baked gold for Hearth's design away from Hearth. Every other dart
 		-- (Hearth's, Halo's, a skin's own), and every dart up close, is tinted.
 		local own = type(ns.Get("nav.arrowColor")) == "table"
-		local baked = not d.near and not own and (skinDartArt or (s == "hearth" and not skinDart and ns.Theme.SkinKey() ~= "hearth"))
-		local tex = skinDart or (UI_DIR .. (baked and "dart-gold" or "dart"))
-		local k = tex == skinDart and skinDartScale or 1
+		local baked = not d.near and not own and (cur.dartArt or (s == "hearth" and not cur.dart and cur.key ~= "hearth"))
+		local tex = cur.dart or (UI_DIR .. (baked and "dart-gold" or "dart"))
+		local k = tex == cur.dart and cur.dartScale or 1
 		if d.dartTex ~= tex or d.dartScale ~= k then
 			d.dartTex, d.dartScale = tex, k
 			ns.Theme.SetArt(d.dart, tex)
 			d.dart:SetSize(DART * k, DART * k)
 		end
 		if baked then d.dart:SetVertexColor(1, 1, 1, 1) else d.dart:SetVertexColor(r, g, b, 1) end
-		local edge = skinDartEdge or (UI_DIR .. "dart-edge")
+		local edge = cur.dartEdge or (UI_DIR .. "dart-edge")
 		if d.dartEdgeTex ~= edge then
 			d.dartEdgeTex = edge
 			d.dartEdge:SetTexture(edge)
 		end
-		local e = skinDartEdgeTint or EDGE[s == "halo" and (d.near and "haloNear" or "halo") or "hearth"]
+		local e = cur.dartEdgeTint or EDGE[s == "halo" and (d.near and "haloNear" or "halo") or "hearth"]
 		d.dartEdge:SetVertexColor(e[1], e[2], e[3], 1)
 	end
 end
@@ -522,15 +580,15 @@ local function blend(style, dist, radius, lk)
 	local range = lk.nearRange
 	if isSkin(style) then
 		local near = dist <= (range == CLOSE_RANGE and DART_NEAR or DART_NEAR * range / CLOSE_RANGE)
-		local r, g, b = Nav.RGB(near and "arrowNear" or "arrow")
+		local r, g, b = RGB(near and "arrowNear" or "arrow")
 		return r, g, b, near
 	end
 	local t
 	if range > 0 then t = 1 - (dist - radius) / range else t = dist <= radius and 1 or 0 end
 	if t < 0 then t = 0 elseif t > 1 then t = 1 end
 	t = t * t * (3 - 2 * t)
-	local ar, ag, ab = Nav.RGB("arrow")
-	local sr, sg, sb = Nav.RGB("arrowNear")
+	local ar, ag, ab = RGB("arrow")
+	local sr, sg, sb = RGB("arrowNear")
 	return ar + (sr - ar) * t, ag + (sg - ag) * t, ab + (sb - ab) * t, false
 end
 
@@ -550,7 +608,7 @@ local function dialArrival(d, done, lk)
 	if done then
 		local r, g, b
 		local c = lk.ringColor
-		if c then r, g, b = c[1], c[2], c[3] else r, g, b = Nav.RGB("arrowNear") end
+		if c then r, g, b = c[1], c[2], c[3] else r, g, b = RGB("arrowNear") end
 		d.ring:SetVertexColor(r, g, b, 1)
 		d.ring:SetSize(DIAL, DIAL)
 		-- The halo: the player's ring colour, else the skin's glow token.
@@ -592,7 +650,7 @@ local function hudFont(fs, role, weight, size, lk)
 	else
 		fs:SetFont(path or STANDARD_TEXT_FONT, size, lk.outline)
 	end
-	local r, g, b = Nav.RGB("shade")
+	local r, g, b = RGB("shade")
 	fs:SetShadowColor(r, g, b, 0.8)
 	fs:SetShadowOffset(1, -1)
 end
@@ -607,7 +665,7 @@ local function dialText(d, lk)
 	hudFont(d.labelText, "body", "medium", textSize(12, lk.labelSize), lk)
 	hudFont(d.etaText, "small", "medium", textSize(skin and 11 or 12, lk.etaSize), lk)
 	local c = lk.labelColor
-	if c then d.labelText:SetTextColor(c[1], c[2], c[3]) else d.labelText:SetTextColor(Nav.RGB(skin and "npc" or "text")) end
+	if c then d.labelText:SetTextColor(c[1], c[2], c[3]) else d.labelText:SetTextColor(RGB(skin and "npc" or "text")) end
 	d.labelText:SetMaxLines(max(1, lk.lines))
 	d.labelText:SetWidth(lk.labelWidth)
 	local e = lk.etaColor
@@ -615,7 +673,7 @@ local function dialText(d, lk)
 		d.etaText:SetTextColor(e[1], e[2], e[3], 1)
 	else
 		-- The ETA / secondary line: text at 80%, a step behind the distance.
-		local r, g, b = Nav.RGB("text")
+		local r, g, b = RGB("text")
 		d.etaText:SetTextColor(r, g, b, 0.8)
 	end
 end
@@ -653,9 +711,19 @@ local function dialLayout(d, lk, showDist, noLabel)
 	eta:SetPoint(edge, prev, away, 0, sign * gap)
 	-- The plate covers the text's side of the frame, and any line wider (fitPlate).
 	local plate = d.backing
-	plate:SetShown(lk.backing)
-	if lk.backing then
-		local r, g, b = Nav.RGB("shade")
+	d.backingOn = lk.backing and true or false
+	plate:SetShown(d.backingOn)
+	if d.backingOn then
+		if not d.plateHooked then
+			d.plateHooked = true
+			local onSetText = ns.Hook("hook SetText Arrow", function()
+				if d.backingOn then fitPlate(d) end
+			end)
+			for _, fs in ipairs(d.plateTexts) do
+				hooksecurefunc(fs, "SetText", onSetText)
+			end
+		end
+		local r, g, b = RGB("shade")
 		plate:SetVertexColor(r, g, b, lk.backingAlpha)
 		d.plateAbove = lk.above
 		fitPlate(d)
@@ -871,6 +939,29 @@ local lastDist, closeMoving, closeNow, closeSum, closeWeight = nil, false, 0, CL
 local etaArrive, etaAt -- the eased arrival and when it was eased (GetTime); nil: the next estimate is taken as it is
 local etaShown         -- the seconds shown, nil: none
 local etaTarget, etaLeg, etaRun, etaTotal = nil, nil, 0, nil -- the trip the time is for
+local still = { at = nil, interval = 0.1, etaEasing = false, etaLeft = nil }
+
+-- Set the arrow's distance line with SetFormattedText (no per-yard Lua string)
+-- while matching ns.FormatDistance's unit and locale rules.
+function still.setDist(d, yards, isMetric)
+	local fs = d.distText
+	if not yards then
+		fs:SetText("")
+		return
+	end
+	if isMetric then
+		local m = yards * 0.9144
+		local n = floor(m + 0.5)
+		if n >= 1000 then
+			fs:SetFormattedText(L["%s km"], ns.Decimal(m / 1000, 1))
+		else
+			fs:SetFormattedText(L["%d m"], n)
+		end
+	else
+		fs:SetFormattedText(L["%d yd"], yards)
+	end
+	if d.backingOn then fitPlate(d) end
+end
 
 local function etaStep(secs)
 	if secs < 60 then return 1 elseif secs < 300 then return 5 elseif secs < 900 then return 15 end
@@ -885,7 +976,7 @@ local function runSpeed()
 end
 
 local function hideEta()
-	etaShown, etaArrive = nil, nil
+	etaShown, etaArrive, still.etaEasing, still.etaLeft = nil, nil, false, nil
 	etaText:Hide()
 end
 
@@ -904,7 +995,7 @@ end
 -- ("Escort Lakota Windsong"). Built when the label is set, not per frame.
 local ESCORT_GLYPH = "icon-group"
 local function escortGlyph()
-	local r, g, b = Nav.RGB("arrow")
+	local r, g, b = RGB("arrow")
 	return ("|T%s%s:0:0:0:0:32:32:0:32:0:32:%d:%d:%d|t"):format(UI_MEDIA, ESCORT_GLYPH, floor(r * 255 + 0.5), floor(g * 255 + 0.5), floor(b * 255 + 0.5))
 end
 
@@ -1070,7 +1161,7 @@ local function roamWidth(on)
 	end
 end
 
-local tintR, tintG, tintB = Nav.RGB("arrow")
+local tintR, tintG, tintB = RGB("arrow")
 
 -- The ETA / secondary line: text at 80%, or the player's (dialText).
 local function etaColor()
@@ -1078,7 +1169,7 @@ local function etaColor()
 	if e then
 		etaText:SetTextColor(e[1], e[2], e[3], 1)
 	else
-		local r, g, b = Nav.RGB("text")
+		local r, g, b = RGB("text")
 		etaText:SetTextColor(r, g, b, 0.8)
 	end
 end
@@ -1092,7 +1183,7 @@ local function showArrow(on) dialShowArrow(D, on, look) end
 -- The distance's colour on the way: text, or the player's (nav.arrowDistColor).
 local function travelDistColor()
 	local c = look.distColor
-	if c then distText:SetTextColor(c[1], c[2], c[3]) else distText:SetTextColor(Nav.RGB("text")) end
+	if c then distText:SetTextColor(c[1], c[2], c[3]) else distText:SetTextColor(RGB("text")) end
 end
 
 -- An instruction leg waiting on its cooldown (Travel.WaitText): the leg's glyph greyed and "Hearthstone ready in
@@ -1110,7 +1201,7 @@ local function syncWait(T)
 	local onButton = P and P.Shown and P.Shown() or false
 	if secs == waitShown and onButton == waitOnButton then return end
 	if (secs > 0) ~= (waitShown > 0) or waitShown < 0 then
-		local r, g, b = Nav.RGB(secs > 0 and "textDim" or "arrow")
+		local r, g, b = RGB(secs > 0 and "textDim" or "arrow")
 		legIcon:SetVertexColor(r, g, b, 1)
 	end
 	waitShown, waitOnButton = secs, onButton
@@ -1128,7 +1219,7 @@ local function restGlyph(name)
 	legIcon:SetTexture(UI_MEDIA .. name)
 	legIcon:SetSize(DIAL * Arrow.ROAM_GLYPH, DIAL * Arrow.ROAM_GLYPH)
 	legIcon:SetTexCoord(0, 1, 0, 1)
-	legIcon:SetVertexColor(Nav.RGB("arrowNear"))
+	legIcon:SetVertexColor(RGB("arrowNear"))
 	legIcon:SetAlpha(1)
 	legIcon:Show()
 	skinCheck:Hide()
@@ -1183,7 +1274,7 @@ local function setMode(m)
 		-- glyph in the core's place (the core under it read as a keyhole).
 		ring:SetTexture(MEDIA .. "arrived")
 		D.noCheck = nil
-		distText:SetTextColor(Nav.RGB("arrowNearText"))
+		distText:SetTextColor(RGB("arrowNearText"))
 		-- An area objective is never done by standing somewhere: look around,
 		-- then move on (a click on the arrow, or the next spot comes up by itself).
 		distText:SetText(m == "search" and L["Search here"] or m == "arrived-underwater" and L["Arrived underwater"] or L["Arrived"])
@@ -1223,27 +1314,27 @@ local function setMode(m)
 			restGlyph(ESCORT_GLYPH)
 		end
 	elseif m == "far" then
-		local r, g, b = Nav.RGB("place")
+		local r, g, b = RGB("place")
 		distText:SetTextColor(r, g, b, 1)
 		distText:SetText(Nav.GetTargetZoneName() or L["Unknown zone"])
 		etaColor()
 		etaText:SetText(L["On another continent"])
 		etaText:Show()
 	elseif m == "water-depth" then
-		distText:SetTextColor(Nav.RGB("text"))
+		distText:SetTextColor(RGB("text"))
 	elseif m == "submerged" then
-		distText:SetTextColor(Nav.RGB("text"))
+		distText:SetTextColor(RGB("text"))
 		distText:SetText(L["Under water nearby: swim down to it"])
 	elseif m == "routing" then
-		distText:SetTextColor(Nav.RGB("textDim"))
+		distText:SetTextColor(RGB("textDim"))
 		distText:SetText(L["Finding a walking route"])
 	elseif m == "unmapped" then
-		distText:SetTextColor(Nav.RGB("textDim"))
+		distText:SetTextColor(RGB("textDim"))
 		distText:SetText("")
 		lastYards = nil
 	elseif m == "nopos" then
 		-- Nothing to point at or measure; the label (target or route leg) stays.
-		distText:SetTextColor(Nav.RGB("textDim"))
+		distText:SetTextColor(RGB("textDim"))
 		distText:SetText(L["No position here"])
 	elseif act then
 		-- Act here: "Fly to Lakeshire", "Take the zeppelin to Undercity", "Hearth to Goldshire".
@@ -1254,10 +1345,10 @@ local function setMode(m)
 		-- syncWait), the glow behind it.
 		legIcon:SetTexture(UI_MEDIA .. legGlyph(leg))
 		legIcon:SetTexCoord(0, 1, 0, 1)
-		local r, g, b = Nav.RGB("arrow")
+		local r, g, b = RGB("arrow")
 		local hr, hg, hb = glowRGB(r, g, b)
 		halo:SetVertexColor(hr, hg, hb, min(1, 0.45 * look.glowStrength))
-		distText:SetTextColor(Nav.RGB("arrowText"))
+		distText:SetTextColor(RGB("arrowText"))
 		waitShown = -1
 		syncWait(T)
 		local target = Nav.GetTarget()
@@ -1266,7 +1357,7 @@ local function setMode(m)
 	elseif idle then
 		-- No target, with nav.arrowNoTarget "dim": a faint ring keeps the
 		-- arrow's place on screen.
-		local r, g, b = Nav.RGB("textDim")
+		local r, g, b = RGB("textDim")
 		local own = skinStyle()
 		local t = own and skinRing or ring
 		t:SetVertexColor(r, g, b, 0.35)
@@ -1293,7 +1384,7 @@ end
 -- The far colour away, the near colour up close (blend).
 local function applyColor(dist, radius)
 	local r, g, b, near = blend(style, dist, radius, look)
-	if near == D.near and r == tintR and g == tintG and b == tintB then return end
+	if near == D.near and abs(r - tintR) < MIX_STEP and abs(g - tintG) < MIX_STEP and abs(b - tintB) < MIX_STEP then return end
 	D.near = near
 	tint(r, g, b)
 end
@@ -1303,7 +1394,7 @@ local function applyStyle(new)
 	if new == style then return end
 	style = new
 	D.style = new
-	D.shownFrame, D.nextFrame, D.mix = -1, -1, -1
+	D.shownFrame, D.nextFrame, D.mix, D.lastRot = -1, -1, -1, nil
 	showArrow(mode == "travel")
 	setRotation(curAngle)
 	tint(tintR, tintG, tintB)
@@ -1332,11 +1423,13 @@ end
 -- Shortest Path Forever's own arrow guides while the target is handed to it (Nav/Handoff.lua),
 -- TomTom's while it is used and can point at the target (Nav.TomTomArrowGuides). Hiding
 -- Polestar takes it unless the arrow is kept (ns.ArrowHidden). With nav.arrowToFollower, an
--- addon that shows the target itself (Nav.API.Follow with `shows`) does.
+-- addon that shows the target itself (Nav.API.Follow with `shows`) does; with nav.gameMarker,
+-- the game's own marker while it shows the way (Nav.GameMarkerShows, Nav/Bridges.lua).
 local function shouldShow()
 	return ns.Get("nav.arrow") and not ns.ArrowHidden() and not Nav.HiddenWithGuide() and Nav.GetTarget() ~= nil
 		and not Nav.TomTomArrowGuides() and not Nav.HandedOff()
 		and not (ns.Get("nav.arrowToFollower") and Nav.FollowerShows and Nav.FollowerShows())
+		and not (Nav.GameMarkerShows and Nav.GameMarkerShows())
 end
 
 -- With no target and nav.arrowNoTarget "dim", the arrow stays as a faint
@@ -1349,16 +1442,20 @@ local function idleShown()
 end
 
 -- The trip time, `secs` from now (the route's whole time with `total`), as above.
-local function showSeconds(secs, total)
+local function showSeconds(secs, total, run)
 	local now = GetTime()
 	local T = Nav.travel
 	local leg = T and T.CurrentLeg and T.CurrentLeg() or false
-	local target, run = Nav.GetTarget(), runSpeed()
+	local target = Nav.GetTarget()
+	run = run or runSpeed()
 	if not etaArrive or target ~= etaTarget or leg ~= etaLeg or total ~= etaTotal or abs(run - etaRun) > 0.05 then
 		etaTarget, etaLeg, etaTotal, etaRun = target, leg, total, run
-		etaArrive, etaShown = now + secs, nil
+		etaArrive, etaShown, still.etaEasing, still.etaLeft = now + secs, nil, false, secs
 	else
 		etaArrive = etaArrive + (now + secs - etaArrive) * min(1, (now - etaAt) / ETA_EASE)
+		local curLeft = etaArrive - now
+		still.etaEasing = total == true and still.etaLeft ~= nil and abs(curLeft - still.etaLeft) > 0.05
+		still.etaLeft = curLeft
 	end
 	etaAt = now
 	local left = etaArrive - now
@@ -1369,6 +1466,7 @@ local function showSeconds(secs, total)
 		if q ~= etaShown then
 			etaShown = q
 			etaText:SetFormattedText(total and L["%d:%02d total"] or "%d:%02d", floor(q / 60), q % 60)
+			if D.backingOn then fitPlate(D) end
 		end
 	end
 	etaText:Show()
@@ -1411,8 +1509,8 @@ local function syncLabel(T, routed)
 end
 
 -- One world sample; returns false when the arrow has hidden itself.
-local function sample(elapsed)
-	if not shouldShow() then
+local function sample(elapsed, fromStill)
+	if fromStill == "hide" or (not fromStill and not shouldShow()) then
 		if idleShown() then
 			setMode("idle")
 			return true
@@ -1420,7 +1518,13 @@ local function sample(elapsed)
 		frame:Hide()
 		return false
 	end
-	local state, dist, angle, _, _, measured = Nav.Sample()
+	local useRead = fromStill and still.hasRead
+	local state, dist, angle, _, _, measured
+	if useRead then
+		state, dist, angle, _, _, measured = Nav.Sample(still.x, still.y, still.c, still.f or false)
+	else
+		state, dist, angle, _, _, measured = Nav.Sample()
+	end
 	if Nav.IsHiddenState(state) then
 		frame:Hide()
 		return false
@@ -1430,7 +1534,7 @@ local function sample(elapsed)
 		floorShown = hint
 		if hint then
 			floorIcon:SetTexture(UI_MEDIA .. (hint == "up" and "chevron-up" or "chevron-down"))
-			floorIcon:SetVertexColor(Nav.RGB("text"))
+			floorIcon:SetVertexColor(RGB("text"))
 		end
 		floorIcon:SetShown(hint ~= nil)
 	end
@@ -1442,6 +1546,7 @@ local function sample(elapsed)
 		if lastYards ~= yards then
 			lastYards = yards
 			distText:SetFormattedText(L["%d yd below you: swim down"], yards)
+			if D.backingOn then fitPlate(D) end
 		end
 		return true
 	end
@@ -1474,7 +1579,7 @@ local function sample(elapsed)
 			local yards = dn and floor(sqrt(dn * dn + dw * dw) + 0.5)
 			if yards ~= lastYards then
 				lastYards = yards
-				distText:SetText(yards and ns.FormatDistance(yards) or "")
+				still.setDist(D, yards, look.metric)
 			end
 		end
 		return true
@@ -1483,7 +1588,7 @@ local function sample(elapsed)
 		setMode("instruction")
 		syncWait(T)
 		local secs = showEta and T.Remaining(nil)
-		if secs then showSeconds(secs, true) else hideEta() end
+		if secs then showSeconds(secs, true, useRead and still.spd or nil) else hideEta() end
 		return true
 	end
 
@@ -1495,7 +1600,8 @@ local function sample(elapsed)
 		showArrow(true)
 	end
 	if angle then
-		local f = facing()
+		local f
+		if useRead then f = still.f else f = facing() end
 		local bearing = f and wrap(angle + f) or angle
 		if not hasAngle or byBearing ~= (f ~= nil) then
 			byBearing = f ~= nil
@@ -1511,16 +1617,16 @@ local function sample(elapsed)
 	local yards = floor(dist + 0.5)
 	if yards ~= lastYards then
 		lastYards = yards
-		distText:SetText(ns.FormatDistance(yards))
+		still.setDist(D, yards, look.metric)
 	end
-	local target = Nav.GetTarget()
-	applyColor(dist, target and target.r or Nav.DEFAULT_RADIUS)
+	applyColor(dist, t and t.r or Nav.DEFAULT_RADIUS)
 
 	if showEta then
+		local run = useRead and still.spd or runSpeed()
 		if routed then
 			-- Whole-route time: legs ahead plus this walk (`measured`: dist is along a path).
 			local secs = T.Remaining(dist, measured)
-			if secs then showSeconds(secs, true) else hideEta() end
+			if secs then showSeconds(secs, true, run) else hideEta() end
 			return true
 		end
 		-- Off a route: the distance over the speed the player closes in at, that is the run speed (a mount's
@@ -1533,7 +1639,6 @@ local function sample(elapsed)
 		-- away, under CLOSE_AWAY). Only samples a move went on through count (not the one it starts in, part
 		-- standing), and only timed ones: an out-of-band Refresh (sample(0)) would otherwise shorten the next
 		-- interval's distance without shortening its time, overestimating the closing speed.
-		local run = runSpeed()
 		if elapsed > 0 then
 			local moved = lastDist ~= nil and dist ~= lastDist
 			if moved and closeMoving then
@@ -1549,7 +1654,7 @@ local function sample(elapsed)
 			lastDist, closeMoving = dist, moved
 		end
 		if closeNow > CLOSE_SHOW or etaShown and closeNow > CLOSE_AWAY then
-			showSeconds(dist / (run * max(min(closeSum / closeWeight, 1), CLOSE_FLOOR)), false)
+			showSeconds(dist / (run * max(min(closeSum / closeWeight, 1), CLOSE_FLOOR)), false, run)
 		else
 			hideEta()
 		end
@@ -1557,22 +1662,58 @@ local function sample(elapsed)
 	return true
 end
 
--- Standing still (the same position, facing and target, the route unchanged, nothing being searched): sampled at
--- STILL_INTERVAL instead of every SAMPLE_INTERVAL, and the dial is not turned once it rests on its bearing (#3881:
--- the arrow's OnUpdate ran every frame of a 27-minute session). A target change, a setting or a zone event still
--- samples at once (Refresh).
-local STILL_INTERVAL = 0.1
-local still = { at = nil }
-local function stillSince()
-	if mode == "routing" then return false end
-	-- UnitPosition: four numbers, no table (Compat's map position builds a vector each call).
-	local x, y, _, c
-	if UnitPosition then x, y, _, c = UnitPosition("player") end
+-- Standing still (the same position, height, facing, run speed, target and route, with nothing ticking or
+-- easing): skip world sampling altogether while UnitPosition confirms stillness, or throttle to STILL_INTERVAL
+-- when the client gives no UnitPosition; and skip turning once the dial rests on its bearing (#3881).
+-- Movement, facing turns, mount/speed changes, target or route updates, and zone/setting events wake at once.
+local function stillState()
+	still.hasRead = false
+	if not shouldShow() then
+		still.at = nil
+		return "hide"
+	end
+	if mode == nil or mode == "routing" or mode == "instruction" or mode == "escort"
+		or mode == "water-depth" or mode == "submerged" then
+		still.at = nil
+		return "active"
+	end
+	local C = ns.Compat
+	if C and ((C.IsInInstance and C.IsInInstance()) or (C.IsOnTaxi and C.IsOnTaxi())) then
+		still.at = nil
+		return "active"
+	end
+	if warning and GetTime() >= warnUntil then
+		still.at = nil
+		return "active"
+	end
 	local T = Nav.travel
-	local f, t, v = facing(), Nav.GetTarget(), T and T.version
-	local same = still.at ~= nil and c == still.c and x == still.x and y == still.y and f == still.f and t == still.t and v == still.v
-	still.at, still.c, still.x, still.y, still.f, still.t, still.v = true, c, x, y, f, t, v
-	return same
+	local t = Nav.GetTarget()
+	if t and t.escort then
+		still.at = nil
+		return "active"
+	end
+	local x, y, z, c
+	if UnitPosition then
+		local ok, ux, uy, uz, uc = pcall(UnitPosition, "player")
+		if ok then
+			local r = C and C.Readable
+			if r then ux, uy, uz, uc = r(ux), r(uy), r(uz), r(uc) end
+			if type(ux) == "number" and type(uy) == "number" and uc ~= nil then
+				x, y, z, c = ux, uy, uz, uc
+			end
+		end
+	end
+	local f, v, spd = facing(), T and T.version, runSpeed()
+	local same = still.at ~= nil and c == still.c and x == still.x and y == still.y and z == still.z
+		and f == still.f and t == still.t and v == still.v and spd == still.spd
+	still.at, still.c, still.x, still.y, still.z, still.f, still.t, still.v, still.spd = true, c, x, y, z, f, t, v, spd
+	still.hasRead = true
+	if not same then return "active" end
+	if c ~= nil then
+		if closeMoving or (showEta and etaArrive ~= nil and still.etaEasing) then return "active" end
+		return "still"
+	end
+	return "blind"
 end
 
 frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
@@ -1580,17 +1721,36 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 	-- zone events bring the arrow back (Refresh).
 	if mode == "idle" then return end
 	accum = accum + elapsed
-	if accum >= SAMPLE_INTERVAL and (accum >= STILL_INTERVAL or not stillSince()) then
-		local step = accum
-		accum = 0
-		if not sample(step) then return end
+	local sampledF = false
+	if accum >= SAMPLE_INTERVAL then
+		local st = stillState()
+		if st == "still" then
+			accum = 0
+			if still.hasRead then sampledF = still.f end
+		elseif st == "hide" then
+			accum = 0
+			if not sample(0, "hide") then return end
+		elseif st == "active" or accum >= still.interval then
+			local step = accum
+			accum = 0
+			if still.hasRead then sampledF = still.f end
+			if not sample(step, true) then return end
+		end
 	end
 	if (mode == "travel" or mode == "routing") and hasAngle then
-		if not byBearing and abs(turnVel) < 1e-4 and abs(wrap(goalAngle - curBearing)) < 1e-4 then return end
+		local f
+		if byBearing then
+			if sampledF ~= false then f = sampledF else f = facing() end
+		end
+		if abs(turnVel) < 1e-4 and abs(wrap(goalAngle - curBearing)) < 1e-4 then
+			local shown = f and wrap(curBearing - f) or curBearing
+			if abs(wrap(shown - curAngle)) <= 1e-4 then return end
+		end
 		curBearing, turnVel = turnStep(curBearing, turnVel, goalAngle, elapsed, look.turnRate)
-		local f = byBearing and facing()
 		local shown = f and wrap(curBearing - f) or curBearing
-		if abs(wrap(shown - curAngle)) > 1e-4 then
+		-- ~0.14 deg deadband while moving; tightens to 5e-4 rad as the bearing settles at rest.
+		local eps = (abs(wrap(goalAngle - curBearing)) < 5e-4 and abs(turnVel) < 0.05) and 5e-4 or 0.0025
+		if abs(wrap(shown - curAngle)) > eps then
 			curAngle = shown
 			setRotation(curAngle)
 		end
@@ -1613,6 +1773,7 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 end))
 
 frame:SetScript("OnShow", function()
+	still.at, still.etaEasing, still.etaLeft = nil, false, nil
 	accum, hasAngle, etaArrive = 0, false, nil -- shown again (after a flight, a loading screen): the time is taken afresh
 end)
 -- Another addon taking the arrow out of sight is told once (ns.WatchSight).
@@ -1647,9 +1808,9 @@ frame:SetScript("OnEnter", function(self)
 	mover:SetShown(not ns.DragLocked())
 	GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
 	GameTooltip:SetText(L["Polestar arrow"])
-	GameTooltip:AddLine(ns.Get("ui.lockHud") and L["Shift-drag to move."] or L["Drag to move."], Nav.RGB("text"))
+	GameTooltip:AddLine(ns.Get("ui.lockHud") and L["Shift-drag to move."] or L["Drag to move."], RGB("text"))
 	local target = Nav.GetTarget()
-	if target and target.spots then GameTooltip:AddLine(L["Click for the next spot."], Nav.RGB("text")) end
+	if target and target.spots then GameTooltip:AddLine(L["Click for the next spot."], RGB("text")) end
 	if ns.Theme then ns.Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end)
@@ -1700,31 +1861,33 @@ end
 ns.RegisterEvent("UI_SCALE_CHANGED", sharpen)
 ns.RegisterEvent("DISPLAY_SIZE_CHANGED", sharpen)
 
-function Arrow:OnSettings()
-	frame:SetScale(clamp(ns.Get("nav.arrowScale"), 0.5, 2, 1))
-	applyAlpha()
-	lastYards = nil -- nav.distanceUnit: redraw the distance on the next sample
-	showEta = ns.Get("nav.arrowEta") and true or false
-	if not showEta and mode == "travel" then hideEta() end
-	applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
-	sharpen()
-	applyLook()
-	applyPosition()
-	self:Refresh()
+-- The settings and the theme read in the arrow's theme, each in a block of
+-- its own: off the main chunk's locals.
+do
+	local function onSettings(self)
+		frame:SetScale(clamp(ns.Get("nav.arrowScale"), 0.5, 2, 1))
+		applyAlpha()
+		lastYards = nil -- nav.distanceUnit: redraw the distance on the next sample
+		showEta = ns.Get("nav.arrowEta") and true or false
+		if not showEta and mode == "travel" then hideEta() end
+		applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
+		sharpen()
+		applyLook()
+		applyPosition()
+		self:Refresh(true)
+	end
+
+	function Arrow:OnSettings()
+		local theme, scheme = look.theme, look.scheme
+		readLook(look)
+		-- A theme of its own picked, or the windows' again: everything it paints read in it anew.
+		if look.theme ~= theme or look.scheme ~= scheme then self:OnTheme() end
+		themed(look, onSettings, self)
+	end
 end
 
--- The style a setting stands for: "skin" takes the skin's.
-function Arrow.StyleFor(v)
-	if v == "skin" or v == nil then
-		local Theme = ns.Theme
-		-- A registered skin's own pick first (docs/SKINS-API.md), else the look it extends.
-		local own = Theme and Theme.SkinArrowStyle and Theme.SkinArrowStyle()
-		if own then return own end
-		return SKIN_ARROW[Theme and Theme.SkinKey and Theme.SkinKey() or "polestar"] or "3d"
-	end
-	if v == "flat" or v == "halo" or v == "hearth" then return v end
-	return "3d"
-end
+-- The style a setting stands for on the live arrow: "skin" takes its theme's skin's.
+function Arrow.StyleFor(v) return styleIn(v, contexts.live) end
 
 -- The countdown line (timerText): while a timed quest's timer runs, the
 -- countdown of the arrow's target's quest, else of the timer that ends
@@ -1758,26 +1921,33 @@ end
 Arrow.SyncTimer = syncTimer
 ns.On("QUEST_TIMER", syncTimer)
 
-function Arrow:OnTheme()
-	readSkinDart()
-	applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
-	readLook(look)
-	dialText(D, look)
-	labelLines()
-	etaColor()
-	Nav.SetHudFont(timerText, "small", skinStyle() and 11 or 12)
-	-- Its colours are the theme's: set it afresh.
-	timerShown = nil
-	timerText:Hide()
-	D.timerOn = false
-	dialLayout(D, look, mode ~= "travel" or look.distance)
-	syncTimer()
-	mover:SetColorTexture(Nav.Wash("mover"))
-	local m = mode
-	mode = nil
-	if m then setMode(m) end
-	local Theme = ns.Theme
-	if Theme and Theme.SkinHook then Theme.SkinHook("arrow", frame, style, Arrow.skinParts) end
+do
+	local function onTheme()
+		readSkin(contexts.live)
+		applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
+		dialText(D, look)
+		labelLines()
+		etaColor()
+		Nav.SetHudFont(timerText, "small", skinStyle() and 11 or 12, contexts.live.ink)
+		-- Its colours are the theme's: set it afresh.
+		timerShown = nil
+		timerText:Hide()
+		D.timerOn = false
+		dialLayout(D, look, mode ~= "travel" or look.distance)
+		syncTimer()
+		mover:SetColorTexture(Nav.Wash("mover", contexts.live.ink))
+		local m = mode
+		mode = nil
+		if m then setMode(m) end
+	end
+
+	function Arrow:OnTheme()
+		readLook(look)
+		themed(look, onTheme)
+		-- The live frame is the windows' skin's and layout's to hook, whatever theme it is drawn in.
+		local Theme = ns.Theme
+		if Theme and Theme.SkinHook then Theme.SkinHook("arrow", frame, style, Arrow.skinParts) end
+	end
 end
 
 function Arrow:OnTarget(target)
@@ -1785,22 +1955,27 @@ function Arrow:OnTarget(target)
 	labelText:SetText(withTargetWarning(ownLabel(target)))
 	-- No escort to look for any more: the NPC's nameplates are not noted (Nav/Escort.lua).
 	if not (target and target.escort) and Nav.escort then Nav.escort.Stop() end
-	mode, hasAngle, routeSeen, loneSeen, warning = nil, false, -1, -1, nil
+	mode, hasAngle, routeSeen, loneSeen, warning, still.at = nil, false, -1, -1, nil, nil
 	syncTimer()
 	self:Refresh()
 end
 
 -- Show/hide from outside OnUpdate (target change, events, ticker).
-function Arrow:Refresh()
+function Arrow:Refresh(force)
 	if frame:IsShown() then
+		-- On the 1 s nav ticker, OnUpdate is already sampling the shown arrow.
+		if force == "tick" and mode ~= "idle" then return end
+		still.at = nil
 		sample(0)
 	elseif shouldShow() then
+		still.at = nil
 		local state = Nav.Sample()
 		if not Nav.IsHiddenState(state) then
 			frame:Show()
 			sample(0)
 		end
 	elseif idleShown() then
+		still.at = nil
 		frame:Show()
 		sample(0)
 	end
@@ -1809,7 +1984,8 @@ end
 -- The area or what it gives changed (the Engine's AREA_CHANGED): the roam line is written again.
 ns.On("AREA_CHANGED", function()
 	if mode == "roam" then mode = nil end
-	Arrow:Refresh()
+	still.at = nil
+	Arrow:Refresh(true)
 end)
 
 -- The catch-up (the guide window's CATCH_UP): the hourglass in the dial's
@@ -1819,8 +1995,8 @@ function Arrow.SetBusy(on)
 	if on == glass:IsShown() then return end
 	if on then
 		glassTime = 0
-		glassBody:SetVertexColor(Nav.RGB("text"))
-		glassSand:SetVertexColor(Nav.RGB("arrow"))
+		glassBody:SetVertexColor(RGB("text"))
+		glassSand:SetVertexColor(RGB("arrow"))
 	end
 	glass:SetShown(on)
 	local a = on and 0 or 1
@@ -1873,13 +2049,16 @@ Arrow.DIAL, Arrow.WIDTH, Arrow.HEIGHT = DIAL, WIDTH, DIAL + TEXT_H
 Arrow.BuildDial = buildDial          -- (parent) -> dial: `parent` is WIDTH x HEIGHT
 Arrow.ReadLook = readLook            -- (t) -> t: the look settings as the live arrow reads them
 Arrow.PulseDial = dialPulse          -- (dial, seconds): one frame of the arrival's animation
-Arrow.ReadSkin = readSkinDart       -- (): the skin's dart, edge and glow read again (a picker card draws another skin's)
 
 -- Paint a sandbox dial in one state: "travel" (pointing `angle` radians,
 -- `dist` yards from a goal of the default radius, with `eta` seconds) or
--- "arrived". `style` as Arrow.StyleFor gives it.
-function Arrow.PaintDial(d, lk, s, state, angle, dist, label, eta)
-	if s ~= d.style then d.style, d.shownFrame, d.nextFrame, d.mix = s, -1, -1, -1 end
+-- "arrived". `style` a nav.arrowStyle value ("skin": the skin's of the
+-- dial's theme). The theme is look `lk`'s (lk.theme, lk.scheme: the arrow's
+-- own as Arrow.ReadLook reads it, a card's other one), read as it paints.
+local function paintDial(d, lk, s, state, angle, dist, label, eta)
+	readSkin(contexts.sandbox)
+	s = styleIn(s, contexts.sandbox)
+	if s ~= d.style then d.style, d.shownFrame, d.nextFrame, d.mix, d.lastRot = s, -1, -1, -1, nil end
 	local travel = state == "travel"
 	d.dial:Show()
 	dialText(d, lk)
@@ -1892,11 +2071,11 @@ function Arrow.PaintDial(d, lk, s, state, angle, dist, label, eta)
 		d.near = near
 		dialRotate(d, angle or 0)
 		dialTint(d, r, g, b, lk)
-		d.distText:SetText(ns.FormatDistance(floor(dist + 0.5)))
+		still.setDist(d, floor(dist + 0.5), lk.metric)
 		local c = lk.distColor
-		if c then d.distText:SetTextColor(c[1], c[2], c[3]) else d.distText:SetTextColor(Nav.RGB("text")) end
+		if c then d.distText:SetTextColor(c[1], c[2], c[3]) else d.distText:SetTextColor(RGB("text")) end
 	else
-		d.distText:SetTextColor(Nav.RGB("arrowNearText"))
+		d.distText:SetTextColor(RGB("arrowNearText"))
 		d.distText:SetText(L["Arrived"])
 	end
 	d.labelText:SetText(label or "")
@@ -1906,6 +2085,14 @@ function Arrow.PaintDial(d, lk, s, state, angle, dist, label, eta)
 	else
 		d.etaText:Hide()
 	end
+end
+
+function Arrow.PaintDial(d, lk, s, state, angle, dist, label, eta)
+	local was = cur
+	cur = contexts.sandbox
+	local ok, err = pcall(themed, lk, paintDial, d, lk, s, state, angle, dist, label, eta)
+	cur = was
+	if not ok then error(err, 0) end
 end
 
 Nav.RegisterModule(Arrow)

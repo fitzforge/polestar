@@ -35,6 +35,7 @@ return {
 	-- {zone:1422} Western Plaguelands · {item:12840} Minion's Scourgestone · {area:197} Sorrow Hill · {area:3197} Chillwind Camp · {area:196} Uther's Tomb · {spell:120} Cone of Cold · {spell:1449} Arcane Explosion
 	-- plural, as words: Flesh Golems = {npc:1805} Flesh Golem · Skeletal Guardians = {npc:10390} Skeletal Guardian · Dark Summoners = {npc:8551} Dark Summoner
 	["Kill the Scourge of the {zone:1422} with the Commission on: skeletons, ghouls and cultists (level 50-58) drop a {item:12840} about two kills in five. {area:197}, just east of {area:3197} around {area:196}, is the closest farm. Avoid the Flesh Golems that patrol the fields; Skeletal Guardians cast {spell:120} and {spell:1449} up close, Dark Summoners run for help at low health."] = "佩戴委任徽章，击杀{zone:1422}的天灾军团：骷髅、食尸鬼和教徒（50-58级）掉落{item:12840}的概率约为五只出两个。最近的刷怪地点是{area:197}，就在{area:3197}东边、{area:196}周围。避开在田野中巡逻的血肉傀儡；骷髅守护者会在近距离施放{spell:120}和{spell:1449}，黑暗召唤师则会在生命值低时逃跑求援。",
+	["Scourgestones drop only while you wear it"] = "",
 	-- {item:12840} Minion's Scourgestone
 	["{item:12840} x20"] = "{item:12840} × 20",
 

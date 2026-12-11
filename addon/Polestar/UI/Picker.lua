@@ -1073,7 +1073,7 @@ local function folderRow(i)
 	f.Rule = W.Divider(f, false, 0.7)
 	f.Rule:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", TEXT_X, 0)
 	f.Rule:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -TEXT_X, 0)
-	f:SetScript("OnClick", folderClick)
+	f:SetScript("OnClick", ns.Hook("click Picker f", folderClick))
 	f:SetScript("OnEnter", folderEnter)
 	f:SetScript("OnLeave", folderLeave)
 	folderPool[i] = f
@@ -1213,7 +1213,7 @@ local function guideRow(i)
 	r.Forever.Mark:SetPoint("CENTER", r.Forever, "CENTER", 0, 0)
 	r.Forever:SetScript("OnEnter", foreverEnter)
 	r.Forever:SetScript("OnLeave", foreverLeave)
-	r.Forever:SetScript("OnClick", foreverClick)
+	r.Forever:SetScript("OnClick", ns.Hook("click Picker r.Forever", foreverClick))
 	r.Forever:SetScript("OnDoubleClick", foreverDoubleClick)
 	r.Forever:Hide()
 	-- A guide with group content (compiled `group`): "Group" after the range
@@ -1239,7 +1239,7 @@ local function guideRow(i)
 	r.Mini:SetPoint("RIGHT", r.Pct, "LEFT", -8, 0)
 	r.Mini:Hide()
 	r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	r:SetScript("OnClick", rowClick)
+	r:SetScript("OnClick", ns.Hook("click Picker r", rowClick))
 	r:SetScript("OnDoubleClick", rowDoubleClick)
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
@@ -1475,7 +1475,7 @@ local function heroCard()
 	c.Meta = W.Text(c.Front, "small", "textMuted")
 	c.Meta:SetPoint("LEFT", c, "BOTTOMLEFT", HERO_PAD, 14 + 12)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", heroClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", heroClick))
 	c:SetScript("OnDoubleClick", heroDoubleClick)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1603,7 +1603,7 @@ local function playNextCard()
 	c.Sel:SetAllPoints(c)
 	W.Painter(c.Sel, function(t) t:SetVertexColor(Theme.Wash("selected")) end)
 	c.psPlayNext = true
-	c:SetScript("OnClick", rowClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", rowClick))
 	c:SetScript("OnDoubleClick", playNextStart)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1811,7 +1811,7 @@ local function rewardTile(i)
 	t.Name:SetWidth(DETAIL_W - DPAD * 2 - FACT_W - REWARD_H - 8)
 	t:SetScript("OnEnter", rewardEnter)
 	t:SetScript("OnLeave", W.HideTip)
-	t:SetScript("OnClick", rewardClick)
+	t:SetScript("OnClick", ns.Hook("click Picker t", rewardClick))
 	details.Rewards[i] = t
 	return t
 end
@@ -1909,13 +1909,13 @@ local function buildDetails()
 	d:SetWidth(DETAIL_W)
 	d:SetFrameLevel(win.Content:GetFrameLevel() + 6)
 	d:EnableMouse(true)
-	W.Fill(d, "panel")
+	W.Fill(d, "pane")
 	local rule = W.Divider(d, true)
 	rule:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	rule:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", 0, 0)
 	local inner = DETAIL_W - DPAD * 2
 
-	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "panel")
+	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "pane")
 	d.Art.psZoom = 1.5 -- the wider band shows more of the zone
 	d.Art:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	ns.DragWindow(d.Art, win)
@@ -2249,11 +2249,42 @@ local function renderDetails(byId, tabs, active)
 		G.Unpeek(g.id, fresh)
 	end
 	if g.category == "Professions" then
-		-- A profession guide's facts are about the profession: its skill range and the tools it has you get. Its
-		-- levels are the chip above; steps, quests and the zones of both factions' loops say nothing here (Fitz, 0.4.4).
+		-- A profession guide's facts are about the profession: its skill range, the tools it has you get, and what its
+		-- materials come to (what you still need, before the guide is loaded: #3649). Its levels are the chip above;
+		-- steps, quests and the zones of both factions' loops say nothing here (Fitz, 0.4.4).
 		local lo, hi = (type(g.title) == "string" and g.title or ""):match("(%d+)%-(%d+)%s*$")
 		if lo then facts[#facts + 1] = { L["Skill"], lo .. "-" .. hi } end
 		if #info.tools > 0 then facts[#facts + 1] = { L["Tools"], rewards = info.tools } end
+		local M = ns.Materials
+		local ms = M and M.Summary and M.Summary(g.id)
+		if ms then
+			local text, tipLines
+			if ms.toGet == 0 then
+				text = L["All in hand"]
+			else
+				local parts = {}
+				if ms.buy > 0 then parts[#parts + 1] = string.format(L["%d to buy"], ms.buy) end
+				if ms.gather > 0 then parts[#parts + 1] = string.format(L["%d to gather"], ms.gather) end
+				text = table.concat(parts, ", ")
+				if ms.priced > 0 and ns.MoneyText then
+					local money = ns.MoneyText(ms.cost)
+					text = text .. DOT .. (ms.priced == ms.buy and string.format(L["about %s"], money)
+						or string.format(L["about %s (%d of %d priced)"], money, ms.priced, ms.buy))
+				end
+				tipLines = {}
+				local shown = 0
+				for _, e in ipairs(ms.items) do
+					if e.toGet > 0 then
+						shown = shown + 1
+						if shown <= 12 then
+							tipLines[#tipLines + 1] = string.format("%s %s", ns.Thousands and ns.Thousands(e.toGet) or tostring(e.toGet), e.name)
+						end
+					end
+				end
+				if shown > 12 then tipLines[#tipLines + 1] = string.format(L["+%d more"], shown - 12) end
+			end
+			facts[#facts + 1] = { L["Materials"], text, ms.toGet == 0 and "textDim" or nil, tip = tipLines and L["Materials"] or nil, tipLines = tipLines }
+		end
 	else
 		if g.stepCount then facts[#facts + 1] = { L["Steps"], tostring(g.stepCount) } end
 		if info.quests > 0 then facts[#facts + 1] = { L["Quests"], tostring(info.quests) } end
@@ -2363,10 +2394,12 @@ local function renderDetails(byId, tabs, active)
 			W.Color(row.Value, f[3] or "text")
 			local cut = false
 			if type(f[2]) == "table" then cut = fitZones(row.Value, f[2]) else row.Value:SetText(f[2]) end
-			row.Hit.psTip = cut and f[1] or nil
-			row.Hit.psTipLines = cut and { table.concat(f[2], ARROW) } or nil
-			row.Hit:SetShown(cut)
-			row.Hit:EnableMouse(cut)
+			local tip = cut and f[1] or f.tip
+			local tipLines = cut and { table.concat(f[2], ARROW) } or f.tipLines
+			row.Hit.psTip = tip
+			row.Hit.psTipLines = tipLines
+			row.Hit:SetShown(tip ~= nil)
+			row.Hit:EnableMouse(tip ~= nil)
 			at(row.Label, DPAD, y + 1)
 			row.Value:ClearAllPoints()
 			at(row.Value, DPAD + factW, y)
@@ -2615,7 +2648,7 @@ function P.Sections() return sections end
 function P.Section() return section or GUIDES.key end
 
 local function activeSection()
-	if not section then return nil end
+	if not section or (ns.LiteMode and ns.LiteMode()) then return nil end
 	for _, s in ipairs(sections) do if s.key == section and not s.builtin then return s end end
 	return nil
 end
@@ -2626,7 +2659,7 @@ function P.Query() return query end
 -- Show a section ("Guides" or nil: the guide list). The hub search starts
 -- empty in every section.
 function P.ShowSection(key)
-	if key == GUIDES.key then key = nil end
+	if key == GUIDES.key or (ns.LiteMode and ns.LiteMode()) then key = nil end
 	if key ~= section and win then
 		query = ""
 		win.Search:SetText("")
@@ -2690,9 +2723,10 @@ end
 -- a section with `foot = true` sits at the rail's foot instead, above
 -- Options (P.FootItems).
 function P.RailItems()
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = {}
 	for _, s in ipairs(sections) do
-		if not s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if not s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
@@ -2700,12 +2734,18 @@ end
 -- The rail's foot from the bottom up: Options (onOptions opens the settings;
 -- nil: the shell's own onSelect), then every `foot` section above it.
 function P.FootItems(onOptions)
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = { { key = "Options", label = L["Settings"], icon = "sliders", tip = L["Settings"], onClick = onOptions } }
 	for _, s in ipairs(sections) do
-		if s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
+ns.On("MODE_CHANGED", function(lite)
+	railItems, footItems = nil, nil
+	if lite then section = nil end
+	if win and win:IsShown() then P.Render() end
+end)
 
 -- The rail: every section, Options at its foot with the foot sections above it.
 local function openOptions() if UI.ShowOptions then UI.ShowOptions() end end
@@ -3426,3 +3466,5 @@ end
 ns.On("GUIDES_REGISTERED", guidesChanged)
 ns.On("PACKS_CHANGED", guidesChanged)
 ns.On("TABS_CHANGED", function() P.Render() end)
+ns.On("MATERIALS_CHANGED", function() if win and win:IsShown() then P.Render() end end)
+ns.On("MATERIALS_PRICES", function() if win and win:IsShown() then P.Render() end end)

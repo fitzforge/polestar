@@ -760,7 +760,8 @@ local last = parts.last
 -- rail node beside it; and whether they stack oldest on top.
 local function state()
 	local rows, nodes = {}, {}
-	for _, region in ipairs({ parts.window:GetChildren() }) do
+	-- The rail lives in the window's body (its scroll child, #3007).
+	for _, region in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ region:GetRegions() }) do
 			local p = t.GetPoint and { t:GetPoint(1) }
 			if p and p[2] and t:IsShown() then nodes[p[2]] = true end
@@ -923,14 +924,14 @@ test("Polestar's own layout keeps Along the way, the banner and the party line i
 const AIM = `
 local person = parts.person
 local function halo()
-	for _, child in ipairs({ parts.window:GetChildren() }) do
+	for _, child in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ child:GetRegions() }) do
 			if t:GetDrawLayer() == "OVERLAY" and select(2, t:GetDrawLayer()) == 0 and t:IsShown() and math.floor(t:GetWidth()) == 18 then return t end
 		end
 	end
 end
 local function plainRing()
-	for _, child in ipairs({ parts.window:GetChildren() }) do
+	for _, child in ipairs({ (parts.body or parts.window):GetChildren() }) do
 		for _, t in ipairs({ child:GetRegions() }) do
 			if t:GetDrawLayer() == "OVERLAY" and select(2, t:GetDrawLayer()) == 1 and t:IsShown() and math.floor(t:GetWidth()) == 16 then return t end
 		end
@@ -1735,7 +1736,7 @@ local function sweep(kind, pool, n)
 		if #num >= 3 and r.Num:IsShown() then
 			local _, _, _, x = r.Num:GetPoint(1)
 			local disc
-			for _, region in ipairs({ parts.window:GetChildren() }) do
+			for _, region in ipairs({ (parts.body or parts.window):GetChildren() }) do
 				for _, t in ipairs({ region:GetRegions() }) do
 					local p = t.GetPoint and { t:GetPoint(1) }
 					if p and p[2] == r and t:IsShown() and t:GetWidth() == 8 then disc = { x = p[4], w = t:GetWidth() } end

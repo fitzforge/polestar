@@ -585,8 +585,9 @@ pub struct Allow {
 
 /// The allow list (data/i18n/leaks-allow.json): products and terms that stay as they are, patterns
 /// (regular expressions in JavaScript's `u` syntax; {ARGS} and {COMMANDS} stand for the slash
-/// commands' arguments and the registered commands), and per locale the names the game keeps in
-/// English there.
+/// commands' arguments and the registered commands), per locale the names the game keeps in
+/// English there, and the credit lines' interface keys (creditKeys: a key starting with one of them),
+/// whose names and licences show as written.
 pub fn load_allow(root: &Path) -> Result<Allow, String> {
 	let file = allow_file(root);
 	let text = std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
@@ -619,10 +620,11 @@ pub fn load_allow(root: &Path) -> Result<Allow, String> {
 	static LATIN3: LazyLock<Regex> = LazyLock::new(|| Regex::new("[a-z]{3,}").unwrap());
 	let words = unique(products.iter().flat_map(|p| LATIN3.find_iter(&p.to_lowercase()).map(|m| m.as_str().to_string()).collect::<Vec<_>>()));
 	let lua = format!(
-		"products = {}, slashArgs = {{ {} }}, allowWords = {{ {} }}",
+		"products = {}, slashArgs = {{ {} }}, allowWords = {{ {} }}, creditKeys = {}",
 		lua_list(&products),
 		slash.iter().map(|a| format!("[{}] = true", s(a))).collect::<Vec<_>>().join(", "),
-		words.iter().map(|w| format!("[{}] = true", s(w))).collect::<Vec<_>>().join(", ")
+		words.iter().map(|w| format!("[{}] = true", s(w))).collect::<Vec<_>>().join(", "),
+		lua_list(&strs("creditKeys"))
 	);
 	Ok(Allow { all, locale, lua })
 }
@@ -1051,7 +1053,7 @@ pub fn check_run(locale: &str, scene: &str, dump: &V, allow: &Allow, opts: &Chec
 	let known = opts.baseline.get("entries").get(locale);
 	// A baseline name's English, kept in its entry: without the built data (CI) too.
 	for (key, e) in known.entries() {
-		if e.get("english").truthy() && !english.iter().any(|(k, v)| *k == *key && !v.is_empty()) && !key.starts_with("text:") {
+		if e.get("english").truthy() && !english.iter().any(|(k, v)| *k == *key && !v.is_empty()) && !key.starts_with("text:") && !key.starts_with("backlog:") {
 			put(&mut english, key.to_string(), e.get("english").to_js_string());
 		}
 	}
@@ -1102,6 +1104,16 @@ pub fn check_run(locale: &str, scene: &str, dump: &V, allow: &Allow, opts: &Chec
 		if words.is_empty() {
 			continue;
 		}
+		// A text the language's backlog lists (a guide text or interface string not translated yet, English in the
+		// code, a name shown without asking Polestar.Names), as it stood when the backlog was taken: known until it is
+		// fixed, and any other text still fails.
+		let backlog_key = format!("backlog:{}", squash(&plain));
+		if known_has(&backlog_key) {
+			if !used.contains(&backlog_key) {
+				used.push(backlog_key);
+			}
+			continue;
+		}
 		// Its English, once the baseline's names are cut, is all words a translation keeps, and the
 		// baseline has the text.
 		let kept = if all_kept(&words) { keeps.get(&words[0].to_lowercase()) } else { V::Null };
@@ -1141,6 +1153,7 @@ pub fn check_run(locale: &str, scene: &str, dump: &V, allow: &Allow, opts: &Chec
 		l.set("names", V::from(if takes { name_keys.iter().map(|k| V::from(*k)).collect::<Vec<_>>() } else { Vec::new() }));
 		l.set("nameEnglish", name_english);
 		l.set("textKey", if kept_text { V::from(text_key) } else { V::Null });
+		l.set("backlogKey", backlog_key);
 		leaks.push(l);
 	}
 	V::Obj(forge_guide::obj! {
@@ -1173,14 +1186,17 @@ pub fn stale_baseline(results: &[Run], baseline: &V) -> Vec<(String, String, V)>
 	out
 }
 
-/// A baseline name's reason: "kept-english" for a text, "same-as-english" when its every name in the
-/// language is the English one (the names build writes those ids), else "no-source".
+/// A baseline name's reason: "kept-english" for a text, "backlog" for a backlog text, "same-as-english" when its
+/// every name in the language is the English one (the names build writes those ids), else "no-source".
 pub fn baseline_reason(root: &Path) -> impl FnMut(&str, &str) -> String {
 	let same = std::fs::read_to_string(same_as_english_file(root)).ok().and_then(|t| parse_json(&t).ok()).unwrap_or_else(V::obj);
 	let mut sets: HashMap<String, HashSet<String>> = HashMap::new();
 	move |locale: &str, key: &str| {
 		if key.starts_with("text:") {
 			return "kept-english".into();
+		}
+		if key.starts_with("backlog:") {
+			return "backlog".into();
 		}
 		let (kind, id) = key.split_once(':').unwrap_or((key, ""));
 		let id = id.split(':').next().unwrap_or(id);
@@ -1264,8 +1280,9 @@ pub fn locale_compare(a: &str, b: &str, numeric: bool) -> std::cmp::Ordering {
 }
 
 /// The baseline after these runs: stale entries gone, every name-only leak (missed names no source
-/// has) added with the scenes it showed in.
-pub fn updated_baseline(results: &[Run], baseline: &V, reason_of: &mut dyn FnMut(&str, &str) -> String) -> V {
+/// has) added with the scenes it showed in; with `backlog`, every other leak's text too, as the language's
+/// backlog (`forge i18n leaks --update-baseline --backlog`: taken once, when a language's check starts).
+pub fn updated_baseline(results: &[Run], baseline: &V, reason_of: &mut dyn FnMut(&str, &str) -> String, backlog: bool) -> V {
 	let entries = baseline.get("entries").json_clone();
 	for (locale, key, _) in stale_baseline(results, baseline) {
 		if let Some(o) = entries.get(&locale).as_obj() {
@@ -1304,6 +1321,8 @@ pub fn updated_baseline(results: &[Run], baseline: &V, reason_of: &mut dyn FnMut
 			}
 			if l.get("textKey").truthy() {
 				add(&locale, &l.get("textKey").to_js_string(), &scene, None);
+			} else if backlog && l.get("names").is_empty() {
+				add(&locale, &l.get("backlogKey").to_js_string(), &scene, None);
 			}
 		}
 	}

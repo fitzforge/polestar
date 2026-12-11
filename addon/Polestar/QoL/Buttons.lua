@@ -133,6 +133,21 @@
 -- it, to its own saved spot (by default two slots above the item, where it
 -- sat in the set).
 --
+-- Docked (qol.buttonDock, off by default, #2242): while the guide window is
+-- shown, the set lies in a row along its bottom instead: the target button
+-- (or the target list's Polestar mark) at the left, the rare button beside it
+-- while one is up, then the name: the rare's while one is up, else the
+-- target's; the quest item, Hearthstone and bag at the right end, the bag
+-- outermost and its "press again" right-aligned beside them. The target
+-- list hangs under the row, outside the window. With the single button, the
+-- goal it takes next wears its crosshair in the guide window
+-- (Buttons.AimedGoal). The window keeps that strip free (Buttons.DockHeight,
+-- read by its layout). Nothing secure is anchored to the window, so it can
+-- still grow, fade or hide in a fight: the holder is placed at the window's
+-- corner by coordinates, out of combat only, whenever the window says it
+-- moved or changed size (GUIDE_WINDOW_PLACED). A drag does not move a
+-- docked set; with the window hidden it floats at its own saved spots.
+--
 -- Their look is the Buttons page's (QoL/ButtonsOptions.lua, the buttons.*
 -- settings): sizes, spacing and layout move protected frames, so they wait
 -- out combat with the rest (place()); backing, border, text, glow and
@@ -203,6 +218,7 @@ QoL.Buttons = Buttons
 -- while only the window's own on/off or its instance wait (ns.GuideWindowOn)
 -- hides it. Hiding Polestar and the pause take them either way.
 function Buttons.Shown()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	if ns.GuideShown() then return true end
 	return not QoL.On("hideButtonsWithGuide") and not ns.Hidden() and not ns.PauseHides("window")
 end
@@ -217,6 +233,13 @@ local DEFAULT_POS = { "CENTER", "CENTER", 260, -140 }
 local SLOT = { bag = 2, hearth = 1, item = 0, target = -1, rare = -2 }
 local BAG_LIFT = 2 * (SIZE + 8)
 local BAG_DEFAULT_POS = { DEFAULT_POS[1], DEFAULT_POS[2], DEFAULT_POS[3], DEFAULT_POS[4] + BAG_LIFT }
+
+-- Docked (qol.buttonDock): TL.DK.on while the set lies in the guide window's
+-- row (place(), out of combat); the kinds from the left and from the right
+-- end (bag outermost); the strip's padding round the row and the gap between
+-- two buttons, in button pixels; x0, x1: the room the names have between the
+-- two ends (holder units, set by the last placing).
+TL.DK = { on = false, LEFT = { "target", "rare" }, RIGHT = { "bag", "hearth", "item" }, PAD = 8, GAP = 6, x0 = 0, x1 = 0 }
 
 -- How the buttons look (the Buttons page, QoL/ButtonsOptions.lua). Sizes are
 -- pixels before qol.buttonScale; colours false for the theme's, else
@@ -392,6 +415,8 @@ end
 -- row (buttons.layout) under it, reaching away from the quest item button
 -- ("below": rightwards, "belowLeft": leftwards in a reversed row).
 function TL.side()
+	-- Docked: under the row, outside the window.
+	if TL.DK.on then return "below" end
 	local l = ns.Get("buttons.layout")
 	if l == "row" then return "below" elseif l == "rowReverse" then return "belowLeft" end
 	return ns.Get("qol.buttonTextSide") == "left" and "left" or "right"
@@ -400,7 +425,7 @@ end
 -- Whether the list grows up from the target button (buttons.listUp, #2590):
 -- beside it, the first row level with its bottom and each next one above;
 -- in a row, over it instead of under it.
-function TL.up() return ns.Get("buttons.listUp") == true end
+function TL.up() return ns.Get("buttons.listUp") == true and not TL.DK.on end
 
 -- The rows' box for n rows from the target button's centre, in button
 -- pixels before qol.buttonScale (y up): x0, x1, y0, y1; nil for none. The
@@ -538,14 +563,146 @@ end
 -- Buttons.Covers reads where they are without forcing that layout early.
 local placedSoon = QoL.Coalesce(function() ns.Fire("QUEST_BUTTONS_PLACED") end)
 
+---------------------------------------------------------------------------
+-- Docked in the guide window's row (qol.buttonDock)
+---------------------------------------------------------------------------
+
+-- The guide window the set docks to: with qol.buttonDock, while it is shown
+-- and placed; else nil.
+function TL.DK.window()
+	if not QoL.On("buttonDock") then return nil end
+	local GF = ns.UI and ns.UI.GuideFrame
+	local F = GF and GF.frame
+	if not (F and F:IsShown() and F:GetLeft() and F:GetBottom()) then return nil end
+	return F
+end
+
+-- The row's height: the largest button, so a button coming or going never
+-- changes the strip.
+function TL.DK.rowSize()
+	local m = 0
+	for _, kind in ipairs(TL.DK.LEFT) do m = math.max(m, Buttons.Size(kind)) end
+	for _, kind in ipairs(TL.DK.RIGHT) do m = math.max(m, Buttons.Size(kind)) end
+	return m
+end
+
+-- Whether the row has anything to show: a button, or the target list's mark.
+function TL.DK.anyShown()
+	for i = 1, set and #set or 0 do
+		if set[i]:IsShown() then return true end
+	end
+	return TL.anchor ~= nil and TL.anchor:IsShown() or false
+end
+
+-- The strip the guide window keeps free at its bottom for the row, in units
+-- of F (its scale may differ from the buttons'): 0 when the buttons do not
+-- dock or none is shown.
+function Buttons.DockHeight(F)
+	if not (F and set and QoL.On("buttonDock") and TL.DK.anyShown()) then return 0 end
+	local s = (ns.Get("qol.buttonScale") or 1) * UIParent:GetEffectiveScale()
+	return (TL.DK.rowSize() + 2 * TL.DK.PAD) * s / F:GetEffectiveScale()
+end
+
+-- Whether the set lies in the guide window's row now.
+function Buttons.Docked() return TL.DK.on end
+
+-- A tooltip's last line: what a click does (click: "next", "target" or
+-- "settings"; nil for none) and how to move the set; docked there is nothing
+-- to drag, so the click's alone (nil: no line).
+function TL.DK.hint(click)
+	local lock = ns.Get("ui.lockHud")
+	if click == "next" then
+		if TL.DK.on then return L["Click again for the next name."] end
+		return lock and L["Click again for the next name. Shift-drag to move."] or L["Click again for the next name. Drag to move."]
+	elseif click == "target" then
+		if TL.DK.on then return L["Click to target it."] end
+		return lock and L["Click to target it. Shift-drag to move."] or L["Click to target it. Drag to move."]
+	elseif click == "settings" then
+		if TL.DK.on then return L["Right-click for its settings."] end
+		return lock and L["Right-click for its settings. Shift-drag to move."] or L["Right-click for its settings. Drag to move."]
+	end
+	if TL.DK.on then return nil end
+	return lock and L["Shift-drag to move."] or L["Drag to move."]
+end
+
+-- The row in window F: the holder at its bottom-left corner inside the
+-- padding (in the holder's own units), the target and rare buttons packed
+-- from the left, the bag, Hearthstone and quest item from the right end; a
+-- hidden button leaves no gap (a button shows or hides only out of combat,
+-- QoL.Secure, so the row never shifts in a fight). Each centred on the row's
+-- height, over the window (same strata, higher level), so the window takes
+-- neither their clicks nor their hover. Secure, as placeNow.
+function TL.DK.placeRow(F, s)
+	local item = Buttons.Size("item")
+	holder:SetScale(s)
+	holder:SetSize(item, item)
+	holder:SetClampRectInsets(0, 0, 0, 0)
+	holder.psDragInsets = { 0, 0, 0, 0 }
+	holder:ClearAllPoints()
+	local k = F:GetEffectiveScale() / holder:GetEffectiveScale()
+	local pad, gap, row = TL.DK.PAD, TL.DK.GAP, TL.DK.rowSize()
+	holder:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", F:GetLeft() * k + pad, F:GetBottom() * k + pad)
+	local strata, level = F:GetFrameStrata(), F:GetFrameLevel() + 20
+	local byKind = {}
+	for i = 1, #set do byKind[set[i].psKind] = set[i] end
+	local function put(b, x)
+		local size = Buttons.Size(b.psKind)
+		b:SetScale(s)
+		b:SetSize(size, size)
+		b:ClearAllPoints()
+		b:SetPoint("BOTTOMLEFT", holder, "BOTTOMLEFT", x, (row - size) / 2)
+		b:SetFrameStrata(strata)
+		b:SetFrameLevel(level)
+		return size
+	end
+	local x = 0
+	for _, kind in ipairs(TL.DK.LEFT) do
+		local b = byKind[kind]
+		local size = put(b, x)
+		-- Beside the list the target button hides and its mark takes the slot.
+		if b:IsShown() or (kind == "target" and TL.anchor and TL.anchor:IsShown()) then x = x + size + gap end
+	end
+	local right = F:GetWidth() * k - 2 * pad
+	for _, kind in ipairs(TL.DK.RIGHT) do
+		local b = byKind[kind]
+		local size = put(b, right - Buttons.Size(kind))
+		if b:IsShown() then right = right - size - gap end
+	end
+	TL.DK.x0, TL.DK.x1 = x, right
+	if TL.anchor then
+		TL.anchor:SetFrameStrata(strata)
+		TL.anchor:SetFrameLevel(level + 1)
+	end
+end
+
 -- Holder position and scale, and the buttons at their sizes in their slots
 -- (Buttons.Offsets). The holder takes the button scale too, so the saved
 -- offsets and the slot spacing scale with the buttons; its clamp covers
 -- every slot of the set and the target list's rows. The bag button on its
 -- own spot, at its size and the same scale; the target list's mark and rows
--- beside the target button (Buttons.PlaceList). Secure: run it through
--- QoL.Secure (place), or from code that already is.
+-- beside the target button (Buttons.PlaceList). Docked, the row in the
+-- guide window instead (TL.DK.placeRow). Secure: run it through QoL.Secure
+-- (place), or from code that already is.
 local function placeNow()
+	local F = TL.DK.window()
+	local was = TL.DK.on
+	TL.DK.on = F ~= nil
+	if TL.DK.on then
+		TL.DK.placeRow(F, ns.Get("qol.buttonScale") or 1)
+		for i = 1, #set do placeLabel(set[i]) end
+		Buttons.PlaceList(Buttons.target, TL.anchor, TL.rows, ns.Get("qol.buttonScale") or 1)
+		placedSoon()
+		ns.Fire("TARGET_AIM")
+		-- The window may have measured its strip before the row settled (a
+		-- button shown later, a fight in between): when the strip it keeps is
+		-- not the row's height, it lays out again.
+		if F.psDock and F.psDock ~= math.floor(Buttons.DockHeight(F) + 0.5) then ns.Fire("ACTION_DOCK") end
+		return
+	end
+	if was then
+		for i = 1, #set do set[i]:SetFrameStrata("MEDIUM") end
+		ns.Fire("TARGET_AIM")
+	end
 	local p, s = savedPos(), ns.Get("qol.buttonScale") or 1
 	local n = TL.count()
 	local at, item = Buttons.Offsets(n), Buttons.Size("item")
@@ -599,6 +756,8 @@ local function place()
 	-- An Above name follows whether the bag button stands over the set.
 	if relabel then relabel() end
 end
+-- Docked: once a frame at most, however often the window moved in it.
+TL.DK.soon = QoL.Coalesce(place)
 
 -- The frame a drag carries (the holder, or the bag button) and where its
 -- spot is saved. It follows the pointer as ns.DragWindow moves a window (the
@@ -689,8 +848,9 @@ local function onDragStart(b)
 	if inCombat and b ~= TL.anchor then return end
 	b.dragging = true
 	if not inCombat then useOnKeyDown(b, true) end
-	-- Locked: still a drag, so its release uses nothing, but the set stays.
-	if ns.DragLocked() then return end
+	-- Locked, or docked in the guide window: still a drag, so its release
+	-- uses nothing, but the set stays.
+	if ns.DragLocked() or TL.DK.on then return end
 	if inCombat then TL.startCombatDrag(b); return end
 	local f = b == bag and bag or holder
 	if ns.StartDrag(b, f, nil, b.psPressX, b.psPressY) then moving = f end
@@ -778,6 +938,8 @@ local function bagOverSet()
 end
 
 function placeLabel(b)
+	-- Docked, the row's names (TL.DK.label); back as they were once undocked.
+	if b.psLive and TL.DK.label(b) then return end
 	local a = LABEL_SIDE[ns.Get("qol.buttonTextSide")] or LABEL_SIDE.right
 	local column = Buttons.Column()
 	-- The rare button sits under the target button, whose name has the space
@@ -897,8 +1059,17 @@ function Buttons.Alpha(inCombat, hover)
 	return num(inCombat and "buttons.alpha" or "buttons.idleAlpha", 0, 1, 1)
 end
 
+-- A row's 3D model takes an alpha of its own, the client's model not fading with
+-- its row (#5753): `a`, a finished tile's dimming in it. (On TL: the main chunk's
+-- locals are at their limit.)
+function TL.modelAlpha(b, a)
+	if type(b.Model) == "table" then b.Model:SetAlpha(a * (b.psGrey and 0.45 or 1)) end
+end
+
 local function applyAlpha(b)
-	b:SetAlpha(Buttons.Alpha(nil, b.psHover))
+	local a = Buttons.Alpha(nil, b.psHover)
+	b:SetAlpha(a)
+	TL.modelAlpha(b, a)
 end
 
 -- An item button's item ready now: in the bags, usable, off cooldown and not
@@ -1071,7 +1242,15 @@ local function wire(b, onEnter)
 		applyAlpha(self)
 		hoverStart(self)
 		if GameTooltip and onEnter then
-			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			-- Docked, the row's names sit to the right: the tooltip opens below
+			-- the row instead. The target list hangs there: its rows and its
+			-- mark keep theirs (beside the list the row has no name).
+			if TL.DK.on and self.psLive and self.psKind ~= "targetRow" and self.psKind ~= "targetMark" then
+				GameTooltip:SetOwner(self, "ANCHOR_NONE")
+				GameTooltip:SetPoint("TOPLEFT", self, "BOTTOMLEFT", 0, -(TL.DK.PAD + 4))
+			else
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			end
 			onEnter(self, GameTooltip)
 			if ns.Theme then ns.Theme.TipDots(GameTooltip) end
 			GameTooltip:Show()
@@ -1230,7 +1409,8 @@ local function itemTooltip(b, tip)
 		tip:AddLine(L["Click to disenchant it."], 1, 1, 1, true)
 	end
 	if b.itemID and b.itemID == b.glowID then tip:AddLine(L["You can take the quest this item starts. Click to read it."], 1, 1, 1, true) end
-	tip:AddLine(ns.Get("ui.lockHud") and L["Shift-drag to move."] or L["Drag to move."], 0.6, 0.6, 0.6)
+	local hint = TL.DK.hint()
+	if hint then tip:AddLine(hint, 0.6, 0.6, 0.6) end
 end
 
 local function newItemButton(name, kind)
@@ -1486,7 +1666,10 @@ local goalNames, goalIds, goalMarks, goalVerb, goalStep, goalIndex, goalPos, goa
 -- TL.info: what the target list shows beside each name (reused; the first
 -- goal that names it fills it in, later ones only what it lacks): { npc =
 -- creature id, item = item name, chance = %, progress = its goal's have/need
--- count }.
+-- count }. TL.goalSides: each open goal's names' sides (addName's side,
+-- false for none), as goalIds; TL.nameSide, TL.hereSide: the names'
+-- (TargetNames, HereNames). Fields, not locals: the file is at Lua's limit.
+TL.goalSides, TL.nameSide, TL.hereSide = {}, {}, {}
 
 -- A name the button may put after "/targetexact": a string with no control
 -- characters. Names come from guide packs, which anyone can write, and a line
@@ -1506,26 +1689,39 @@ local function newGoal(verb, s, g)
 	goalNames[goalCount] = wipe(goalNames[goalCount] or {})
 	goalIds[goalCount] = wipe(goalIds[goalCount] or {})
 	goalMarks[goalCount] = wipe(goalMarks[goalCount] or {})
+	TL.goalSides[goalCount] = wipe(TL.goalSides[goalCount] or {})
 	goalVerb[goalCount], goalStep[goalCount], goalIndex[goalCount], goalPos[goalCount] = verb, s, g, 1
 end
 
-local function addName(n, id, special, chance)
+-- side: a kill goal's own NPC's `npcFaction` ("A", "H" or "AH": friendly to
+-- that side; Buttons.KillVerb), else nil.
+local function addName(n, id, special, chance, side)
 	if not Buttons.MacroSafeName(n) then return end
 	local list = goalNames[goalCount]
 	local k = #list + 1
 	list[k] = n
 	goalIds[goalCount][k] = id or false
 	goalMarks[goalCount][k] = special and true or false
+	TL.goalSides[goalCount][k] = side or false
 	if not TL.keep then return end
 	local info = TL.info[n]
 	if not info then
-		TL.info[n] = { npc = id, item = TL.item, chance = chance, progress = TL.progress }
+		-- step, goal: the goal that named it first (Buttons.AimedGoal).
+		TL.info[n] = {
+			npc = id, item = TL.item, chance = chance, progress = TL.progress,
+			step = goalStep[goalCount], goal = goalIndex[goalCount],
+			progStep = TL.progress and goalStep[goalCount] or nil,
+			progGoal = TL.progress and goalIndex[goalCount] or nil,
+		}
 		return
 	end
 	-- A later source of the same mob fills in what the first one lacked: a
 	-- kill target that also drops the step's item shows the item.
 	if not info.npc then info.npc = id end
-	if not info.progress then info.progress = TL.progress end
+	if not info.progress and TL.progress then
+		info.progress = TL.progress
+		info.progStep, info.progGoal = goalStep[goalCount], goalIndex[goalCount]
+	end
 	if not info.item and TL.item then info.item, info.chance = TL.item, chance
 	elseif not info.chance and info.item == TL.item then info.chance = chance end
 end
@@ -1653,11 +1849,14 @@ local function arrowFirst(from)
 	for i = from + 1, goalCount do
 		if goalStep[i] == wp.stepIndex and goalIndex[i] == wp.goalIndex then
 			local n, ids, marks, verb, s, g = goalNames[i], goalIds[i], goalMarks[i], goalVerb[i], goalStep[i], goalIndex[i]
+			local sides = TL.goalSides
+			local side = sides[i]
 			for j = i, from + 1, -1 do
 				goalNames[j], goalIds[j], goalMarks[j] = goalNames[j - 1], goalIds[j - 1], goalMarks[j - 1]
-				goalVerb[j], goalStep[j], goalIndex[j] = goalVerb[j - 1], goalStep[j - 1], goalIndex[j - 1]
+				goalVerb[j], goalStep[j], goalIndex[j], sides[j] = goalVerb[j - 1], goalStep[j - 1], goalIndex[j - 1], sides[j - 1]
 			end
 			goalNames[from], goalIds[from], goalMarks[from], goalVerb[from], goalStep[from], goalIndex[from] = n, ids, marks, verb, s, g
+			sides[from] = side
 			return
 		end
 	end
@@ -1672,12 +1871,13 @@ local function addGoalNames(gv, rg, qdb)
 	TL.progress = type(p) == "table" and (p.kind == "count" or p.kind == "shared") and p or nil
 	if gv.t == "kill" then
 		-- /targetexact needs the name as the client writes it. Elite
-		-- work (compiled `group`) marks the mob.
+		-- work (compiled `group`) marks the mob; the compiled `npcFaction`
+		-- gives its side when it is friendly (Buttons.KillVerb).
 		local id = rg.npc or gv.npc
 		local group = rg.group or gv.party
 		-- A quest-log event may have a label but no mob for /targetexact.
 		if id or not rg.logLine then
-			addName((N and N.Npc(id)) or rg.target or gv.subject, id, type(group) == "table" and group.kind == "elite")
+			addName((N and N.Npc(id)) or rg.target or gv.subject, id, type(group) == "table" and group.kind == "elite", nil, rg.npcFaction or gv.npcFaction)
 		end
 		-- Every other creature its objective credits (#1614).
 		for i = 1, type(src) == "table" and #src or 0 do addSource(src[i], rg) end
@@ -1749,10 +1949,10 @@ local function loadedQuestDB()
 	return QDB and QDB.IsLoaded and QDB.IsLoaded() and QDB or nil
 end
 
--- The goals from `from` on into out (with their verbs, ids and marks, by
--- index): one name from each in order, then the next from each, up to
--- nameCap in all, never a name in seen. of: each name's goal, by index.
-local function interleave(from, out, verbs, ids, marks, seen, of)
+-- The goals from `from` on into out (with their verbs, ids, marks and
+-- sides, by index): one name from each in order, then the next from each,
+-- up to nameCap in all, never a name in seen. of: each name's goal, by index.
+local function interleave(from, out, verbs, ids, marks, sides, seen, of)
 	local more = true
 	while more and #out < TL.cap do
 		more = false
@@ -1763,6 +1963,7 @@ local function interleave(from, out, verbs, ids, marks, seen, of)
 				seen[list[p]] = true
 				local k = #out + 1
 				out[k], verbs[k], ids[k], marks[k] = list[p], goalVerb[i], goalIds[i][p] or nil, goalMarks[i][p]
+				sides[k] = TL.goalSides[i][p] or nil
 				if of then of[k] = i end
 				p = p + 1
 				more = true
@@ -1877,8 +2078,13 @@ end
 -- for its goal and tries them after its own name: Ferocious Grizzled Bears
 -- and Old Vicejaw drop the Grizzled Bear Hearts too, and with the rows taken
 -- by other goals the Giant Grizzled Bear's row was the only way to them
--- (#4126). A name two goals leave over rides with the first.
+-- (#4126). A name two goals leave over rides with the first. None has a side:
+-- only a kill goal's first name, its own NPC, carries one (addGoalNames), and
+-- a goal's left-over names come after the one placed.
 TL.goalOf, TL.more, TL.moreMark = {}, {}, {}
+TL.all, TL.allRaw, TL.toTake, TL.sigParts, TL.sigInfo, TL.stepSideParts = {}, {}, {}, {}, {}, {}
+TL.macroOrder, TL.macroLines, TL.EMPTY = {}, {}, {}
+TL.rowFriendlyFirst = function(k) return "mob", k == 1 and nil or "kill" end
 function TL.extras(n)
 	local more, marks, of = TL.more, TL.moreMark, TL.goalOf
 	for k = 1, n do
@@ -2032,10 +2238,10 @@ end
 -- verbs, npc ids (nil: not known), marks (true: elite, rare or boss by the
 -- guide's data), more (the names of each one's goal that took no place,
 -- TL.extras; in the target list's own call, on a group row's goal only that
--- row keeps them, TL.groups),
--- all by index. info: the target list's own call (the
--- refresh); only it sets what Buttons.TargetInfo has for each name, so the
--- step key's and the interact stage's calls leave the rows' records be.
+-- row keeps them, TL.groups), sides (a kill's NPC's `npcFaction`, nil:
+-- none), all by index. info: the target list's own call (the refresh); only
+-- it sets what Buttons.TargetInfo has for each name, so the step key's and
+-- the interact stage's calls leave the rows' records be.
 function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	TL.cap = math.max(1, math.min(TL.MAX, math.floor(tonumber(cap) or MAX_NAMES)))
 	TL.keep = info and true or false
@@ -2044,30 +2250,38 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	wipe(nameNpc)
 	wipe(nameSpecial)
 	wipe(nameSeen)
+	wipe(TL.nameSide)
 	if TL.keep then wipe(TL.info) end
 	goalCount = 0
 	if not view then view, raw = QoL.CurrentStep() end
 	if not view then
 		TL.keep = false
-		return names, nameVerb, nameNpc, nameSpecial
+		return names, nameVerb, nameNpc, nameSpecial, nil, TL.nameSide
 	end
 	local qdb = loadedQuestDB()
 	local E = ns.Engine
 	local stepIndex = view.index or (E and E.GetStepIndex and E.GetStepIndex())
 	-- The step's goals, then the Along the way list's (along steps and
 	-- pinned quests, #644: Engine.GetAlong), each with its raw goal.
-	local goals, raws = view.goals or {}, raw
+	local goals, raws = view.goals or TL.EMPTY, raw
 	local own = #goals
 	if E and E.GetAlong and E.AlongGoal then
-		local all, allRaw = {}, {}
-		for g = 1, #goals do all[g], allRaw[g] = goals[g], raw and raw[g] or goals[g] end
-		for _, s in ipairs(E.GetAlong()) do
-			for _, gv in ipairs(s.goals) do
-				all[#all + 1] = gv
-				allRaw[#all] = E.AlongGoal(gv.step, gv.index) or gv
+		local along = E.GetAlong()
+		if #along > 0 then
+			local all, allRaw = wipe(TL.all), wipe(TL.allRaw)
+			local n = own
+			for g = 1, own do all[g], allRaw[g] = goals[g], raw and raw[g] or goals[g] end
+			for a = 1, #along do
+				local ag = along[a].goals
+				for j = 1, #ag do
+					local gv = ag[j]
+					n = n + 1
+					all[n] = gv
+					allRaw[n] = E.AlongGoal(gv.step, gv.index) or gv
+				end
 			end
+			goals, raws = all, allRaw
 		end
-		goals, raws = all, allRaw
 	end
 	local named = false
 	-- The While you're here row the player aimed the arrow at, first (#2011).
@@ -2110,7 +2324,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	for g = 1, own do
 		local gv = goals[g]
 		if gv.t == "accept" and gv.quest and QoL.Open(gv) then
-			toTake = toTake or {}
+			if not toTake then toTake = wipe(TL.toTake) end
 			toTake[gv.quest] = true
 		end
 	end
@@ -2120,6 +2334,23 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		if QoL.Open(gv) and mobGoal(gv, rg) and not (toTake and gv.quest and toTake[gv.quest]) then
 			newGoal(gv.t, stepIndex, g)
 			addGoalNames(gv, rg, qdb)
+			named = named or #goalNames[goalCount] > 0
+		elseif npcs and QoL.Open(gv) and gv.t == "skill" and tonumber(rg.skillLine) == 393 then
+			local wp = E and E.GetWaypoint and E.GetWaypoint()
+			local area = wp and wp.stepIndex == stepIndex and wp.goalIndex == g and wp.areaCand
+			local rank = ns.Compat.GetSkillRank and ns.Compat.GetSkillRank(393)
+			local beasts = ns.NodeData and ns.NodeData.beasts or {}
+			local list = {}
+			for id, count in tostring(area and area.beasts or ""):gmatch("(%d+):(%d+)") do
+				id, count = tonumber(id), tonumber(count)
+				local b = beasts[id]
+				local level = b and tonumber(b[2])
+				local need = level and (level <= 10 and 1 or level <= 20 and (level - 10) * 10 or level * 5)
+				if rank and need and rank >= need then list[#list + 1] = { id = id, count = count, name = b[1] } end
+			end
+			table.sort(list, function(a, b) return a.count > b.count or (a.count == b.count and a.id < b.id) end)
+			newGoal("kill", stepIndex, g)
+			for _, b in ipairs(list) do addName((ns.Names and ns.Names.Npc(b.id)) or b.name, b.id) end
 			named = named or #goalNames[goalCount] > 0
 		end
 	end
@@ -2147,7 +2378,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	local first, npcEnd = 1, 0
 	if npcNamed then
 		arrowFirst(1)
-		interleave(1, names, nameVerb, nameNpc, nameSpecial, nameSeen, TL.goalOf)
+		interleave(1, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf)
 		first, npcEnd = goalCount + 1, #names
 	end
 	for g = own + 1, #goals do
@@ -2159,12 +2390,12 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		end
 	end
 	arrowFirst(first)
-	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen, TL.goalOf)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf)
 	if here then
 		first = goalCount + 1
 		addHereGoals(qdb, aimed)
 		arrowFirst(first)
-		interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen, TL.goalOf)
+		interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf)
 	end
 	TL.extras(#names)
 	-- The Along the way and While you're here mobs after the step's NPCs,
@@ -2173,12 +2404,12 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		npcSpots(goals, raws, own)
 		farWatch = npcsFar()
 		local firstStepNpc = aimedNpc and goalNames[1][1] and 2 or 1
-		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark, TL.goalOf) end
+		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark, TL.nameSide, TL.goalOf) end
 	end
 	TL.groups(names, #names)
 	if npcs then TL.tripFirst() end
 	TL.keep = false
-	return names, nameVerb, nameNpc, nameSpecial, TL.more
+	return names, nameVerb, nameNpc, nameSpecial, TL.more, TL.nameSide
 end
 
 -- Names for the General-tab PolestarTarget macro. Its five candidates are ordered
@@ -2193,6 +2424,7 @@ function Buttons.AccountTargetNames(view, raw)
 	wipe(nameVerb)
 	wipe(nameNpc)
 	wipe(nameSpecial)
+	wipe(TL.nameSide)
 	wipe(nameSeen)
 	goalCount = 0
 	if not view then view, raw = QoL.CurrentStep() end
@@ -2223,7 +2455,7 @@ function Buttons.AccountTargetNames(view, raw)
 		end
 	end
 	arrowFirst(1)
-	interleave(1, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	interleave(1, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen)
 	local first = goalCount + 1
 	for g = own + 1, #goals do
 		local gv, rg = goals[g], raws and raws[g] or goals[g]
@@ -2236,7 +2468,7 @@ function Buttons.AccountTargetNames(view, raw)
 		end
 	end
 	arrowFirst(first)
-	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen)
 	first = goalCount + 1
 	if E and E.GetWhileHereList and E.AlongGoal then
 		for _, gv in ipairs(E.GetWhileHereList()) do
@@ -2251,7 +2483,7 @@ function Buttons.AccountTargetNames(view, raw)
 		end
 	end
 	arrowFirst(first)
-	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen)
 	return names
 end
 
@@ -2264,12 +2496,13 @@ function Buttons.HereNames()
 	wipe(hereNpc)
 	wipe(hereSpecial)
 	wipe(hereSeen)
+	wipe(TL.hereSide)
 	TL.keep, TL.cap = false, MAX_NAMES
 	goalCount = 0
 	addHereGoals(loadedQuestDB())
 	arrowFirst(1)
-	interleave(1, hereNames, hereVerb, hereNpc, hereSpecial, hereSeen)
-	return hereNames, hereVerb, hereNpc, hereSpecial
+	interleave(1, hereNames, hereVerb, hereNpc, hereSpecial, TL.hereSide, hereSeen)
+	return hereNames, hereVerb, hereNpc, hereSpecial, TL.hereSide
 end
 
 -- NPCs: "exists" out of combat, not "help": a neutral NPC (Booty Bay,
@@ -2417,49 +2650,101 @@ end
 -- ("/cleartarget [nocombat][dead]"), so a target that is none of the names --
 -- a mob clicked by hand, the quest giver just turned in to -- or a corpse from
 -- the last kill cannot stop the chain, and a press that finds no name marks
--- nothing; in a fight a living target is left alone, since clearing it would
--- cut melee swings and Auto Shot. A plain /targetexact takes the nearest match,
--- corpse or not, so each line is followed by "/cleartarget [dead]", and every
--- later name is tried only while nothing is targeted ("[noexists]"): the
--- first living match is kept. A name that is not MacroSafeName never becomes
--- a line. ping: a /ping line (Buttons.PingLine) after the names; mark: a /tm
--- line (Buttons.MarkLine) for the end. Names past MACRO_LIMIT are dropped
--- from the end; the preferred name, the ping and the mark stay. keep: no
+-- nothing; in a fight that opening clear leaves a living target, since
+-- clearing it would cut melee swings and Auto Shot. A plain /targetexact
+-- takes the nearest match, corpse or not, so each line is followed by
+-- "/cleartarget [dead]", and every later name is tried only while nothing is
+-- targeted ("[noexists]"): the first living match is kept. A name that is not
+-- MacroSafeName never becomes a line. ping: a /ping line (Buttons.PingLine)
+-- after the names; mark: a /tm line (Buttons.MarkLine) for the end. keep: no
 -- "/cleartarget [nocombat][dead]", for a press on a living unit of the
 -- preferred name (Buttons.WireCycle): /targetexact then moves on to the next
--- unit of that name. group: a word the names start with (a target list row
--- that stands for its goal's other names, TL.groups, #4842): after the names,
--- "/target [noexists] <word>" takes any unit whose name starts with it (the
--- client's /target matches a name by its start), with its own corpse line;
--- it stays when names are dropped to fit.
-function Buttons.TargetMacro(list, preferred, mark, ping, keep, group)
+-- unit of that name. goal is a verb string or a function returning the kind
+-- and verb for a list index.
+-- With a leading kill, retry its name on [noharm], try further leading kills
+-- on [dead][noharm], then clear a dead or non-attackable target
+-- ("/cleartarget [dead][noharm]"): in a fight too, so a press that finds no
+-- quest mob clears a friendly target the player had (a party member); a
+-- living hostile target stays (#4433). group: a word the names start with (a
+-- target list row that stands for its goal's other names, TL.groups, #4842):
+-- after the names, "/target [noexists] <word>" takes any unit whose name
+-- starts with it (the client's /target matches a name by its start), with its
+-- own corpse line.
+-- Past MACRO_LIMIT, what goes first: the group word (a convenience), then
+-- names from the end; the preferred name, its kill retry, the ping and the
+-- mark stay. If even the first name and its retry exceed the limit, the list
+-- is fitted with the plain lookups.
+function Buttons.TargetMacro(list, preferred, mark, ping, keep, goal, group)
 	local n = #list
 	if n == 0 then return nil end
-	local order = {}
+	local order, leadingKills = wipe(TL.macroOrder), 0
 	for k = 0, n - 1 do
-		local name = list[(preferred - 1 + k) % n + 1]
-		if Buttons.MacroSafeName(name) then order[#order + 1] = name end
+		local i = (preferred - 1 + k) % n + 1
+		if Buttons.MacroSafeName(list[i]) then
+			if leadingKills == #order then
+				local verb = goal
+				if type(goal) == "function" then verb = select(2, goal(i)) end
+				if verb == "kill" then leadingKills = leadingKills + 1 end
+			end
+			order[#order + 1] = list[i]
+		end
 	end
 	local count = #order
 	if count == 0 then return nil end
-	local tail = (Buttons.MacroSafeName(group) and ("\n/target [noexists] " .. group .. "\n/cleartarget [dead]") or "")
-		.. (ping and ("\n" .. ping) or "") .. (mark and ("\n" .. mark) or "")
+	local word = Buttons.MacroSafeName(group) and ("\n/target [noexists] " .. group .. "\n/cleartarget [dead]") or ""
+	local tail = (ping and ("\n" .. ping) or "") .. (mark and ("\n" .. mark) or "")
 	local text
+	local lines = TL.macroLines
 	repeat
-		local lines = {}
+		wipe(lines)
 		if not keep then lines[1] = "/cleartarget [nocombat][dead]" end
 		for k = 1, count do
-			lines[#lines + 1] = (k == 1 and "/targetexact " or "/targetexact [noexists] ") .. order[k]
-			lines[#lines + 1] = "/cleartarget [dead]"
+			local condition = k == 1 and "" or k <= leadingKills and "[dead][noharm] " or "[noexists] "
+			lines[#lines + 1] = "/targetexact " .. condition .. order[k]
+			if k <= leadingKills then
+				if k == 1 then lines[#lines + 1] = "/targetexact [noharm] " .. order[k] end
+				if k == count or k == leadingKills then lines[#lines + 1] = "/cleartarget [dead][noharm]" end
+			else
+				lines[#lines + 1] = "/cleartarget [dead]"
+			end
 		end
-		text = concat(lines, "\n") .. tail
-		count = count - 1
+		text = concat(lines, "\n") .. word .. tail
+		if #text > MACRO_LIMIT and word ~= "" then
+			-- Over the limit: the group word goes first, the names and the retry stay.
+			word = ""
+		else
+			count = count - 1
+			if #text > MACRO_LIMIT and count == 0 and leadingKills > 0 then
+				count, leadingKills = #order, 0
+			end
+		end
 	until #text <= MACRO_LIMIT or count == 0
 	return text
 end
 
+-- The number of names held, and whether the first kill has a retry.
+function Buttons.MacroNameCount(text)
+	local _, count = text:gsub("/targetexact", "")
+	local retry = text:find("\n/cleartarget [dead][noharm]", 1, true) ~= nil
+	return count - (retry and 1 or 0), retry
+end
+
+-- The verb TargetMacro takes for a name of a goal of verb: nil for a kill
+-- whose NPC is friendly to the character's side by its compiled
+-- `npcFaction` (side: "AH", or the side's "A" or "H": Lazy Peon, Mountaineer
+-- Dolf), so that name keeps the plain lookups; else verb. A kill with no side
+-- (a hostile NPC, or a guide compiled without NPC data) or the other side's
+-- keeps verb.
+function Buttons.KillVerb(verb, side)
+	if verb ~= "kill" or not side then return verb end
+	if side == "AH" then return nil end
+	local own = ns.Compat.GetPlayerFaction()
+	if side == (own == "Alliance" and "A" or own == "Horde" and "H") then return nil end
+	return verb
+end
+
 -- The target button's and the step key's macro (Buttons.TargetMacro) for list
--- from first, kindOf(i) giving name i's kind ("mob" or "npc"), and the ping:
+-- from first, kindOf(i) giving name i's kind ("mob" or "npc") and verb, and the ping:
 -- the mark of the first name's kind, or, when the names the macro holds are of
 -- both kinds, both kinds' lines (Buttons.MixedMarkLines), so a fallback of the
 -- other kind gets its own kind's icon, not the first name's (#2152). One block
@@ -2469,12 +2754,18 @@ end
 function Buttons.MarkedMacro(list, first, kindOf, ping, keep)
 	local kind = kindOf(first)
 	local mark = Buttons.MarkLine(kind)
-	local text = Buttons.TargetMacro(list, first, mark, ping, keep)
+	local text = Buttons.TargetMacro(list, first, mark, ping, keep, kindOf)
 	if not (text and (mark or Buttons.MixedMarkLines())) then return text, kind, false end
-	local held = select(2, text:gsub("/targetexact", ""))
+	local held, retry = Buttons.MacroNameCount(text)
 	for k = 2, held do
 		if kindOf((first - 2 + k) % #list + 1) ~= kind then
-			return Buttons.TargetMacro(list, first, Buttons.MixedMarkLines(), ping, keep), kind, true
+			local mixed = Buttons.TargetMacro(list, first, Buttons.MixedMarkLines(), ping, keep, kindOf)
+			if retry and Buttons.MacroNameCount(mixed) < k then
+				-- Fit the whole list with plain lookups and choose its marks again (#2152).
+				local function kindOnly(i) return (kindOf(i)) end
+				return Buttons.MarkedMacro(list, first, kindOnly, ping, keep)
+			end
+			return mixed, kind, true
 		end
 	end
 	return text, kind, false
@@ -2491,25 +2782,40 @@ function Buttons.RareCardMacro(name)
 	return text
 end
 
--- list, verbs, ids, marks: the names and what Buttons.TargetNames says of
--- each (copies); namesSig: the names alone, for the chat note; info: name
--- -> the record Buttons.TargetInfo had for it; foldFirst: the name a
+-- list, verbs, ids, marks, sides: the names and what Buttons.TargetNames
+-- says of each (copies); namesSig: the names alone, for the chat note; info:
+-- name -> the record Buttons.TargetInfo had for it; foldFirst: the name a
 -- folded row's macro tries first (one that came close); rowsFolded: the fold
 -- the rows last took (applyRows); more: by index, { name, mark } for each
 -- name of its goal that took no row (Buttons.TargetNames' more); rowFirst:
 -- by row, the one of those a row's macro tries first (one that came close);
 -- group: by index, the word a row stands for its goal's other names by
 -- (TL.group), or false.
-local target = { list = {}, verbs = {}, ids = {}, marks = {}, sig = nil, namesSig = "", cycle = 1, info = {}, foldFirst = nil, more = {}, rowFirst = {}, group = {} }
+local target = { list = {}, verbs = {}, ids = {}, marks = {}, sides = {}, sig = nil, namesSig = "", cycle = 1, info = {}, foldFirst = nil, more = {}, rowFirst = {}, group = {} }
 
 -- The mark the target button's name i (default: the one the next
--- click tries first) takes: "npc" for an NPC goal's name, else "mob".
+-- click tries first) takes: "npc" for an NPC goal's name, else "mob"; and
+-- its verb for TargetMacro (Buttons.KillVerb).
 local function targetKind(i)
-	return NPC_VERBS[target.verbs[i or target.cycle]] and "npc" or "mob"
+	i = i or target.cycle
+	local verb = target.verbs[i]
+	return NPC_VERBS[verb] and "npc" or "mob", Buttons.KillVerb(verb, target.sides[i])
 end
 
 -- The single button that cycles (qol.targetSimple) instead of the list.
 local function simple() return QoL.On("targetSimple") end
+
+-- Docked, the goal the single target button takes next, for the guide
+-- window's crosshair: its step index and the goal's index. nil otherwise
+-- (beside the list the button takes the first name that is close, and the
+-- rows show who).
+function Buttons.AimedGoal()
+	local b = Buttons.target
+	if not (TL.DK.on and b and simple() and b:IsShown() and b.applied) then return nil end
+	local info = target.info[b.applied]
+	if not (info and info.step and info.goal) then return nil end
+	return info.step, info.goal
+end
 
 -- A fallback can acquire a different kind from the preferred name. Match
 -- against the macro's applied snapshot: desired names may change in combat
@@ -2544,8 +2850,8 @@ function Buttons.CycleIndex(list)
 end
 
 -- The macros a button applied, for its presses (Buttons.WireCycle): text is
--- Buttons.MarkedMacro(list, ..., kindOf), or with a single name and kindOf a
--- kind ("mob" or "npc"), TargetMacro's with that kind's mark; pingText: the
+-- Buttons.MarkedMacro(list, ..., kindOf), or with a single name and kindOf
+-- "kill", "mob" or "npc", TargetMacro's with that kind's mark; pingText: the
 -- same with Buttons.PingLine() for its right click (nil or false: the button
 -- has none, a right click runs nothing new). nil text: no macro. group: the
 -- word its macro also targets by (TargetMacro's group), so a press that
@@ -2561,10 +2867,11 @@ function Buttons.SetPress(b, list, kindOf, text, pingText, group)
 end
 
 -- The mark itself is the secure macro's own /tm line: no insecure code calls
--- SetRaidTarget. A press that finds none of its names in a fight keeps the
--- unit the player had (clearing it cuts melee swings and Auto Shot) and the
--- /tm line marks that unit (#2968, Emil: the skull on a Harvest Sentry); it
--- stays marked. Until 0.4.3.1 the PostClick hook put the old icon back with
+-- SetRaidTarget. A press that finds none of its names in a fight keeps a
+-- living hostile unit the player had (clearing it cuts melee swings and Auto
+-- Shot) and the /tm line marks that unit (#2968, Emil: the skull on a Harvest
+-- Sentry); it stays marked. A press whose names start with a kill clears a
+-- friendly target the player had (TargetMacro's "/cleartarget [dead][noharm]"). Until 0.4.3.1 the PostClick hook put the old icon back with
 -- SetRaidTarget, a protected function the game refused from addon code in
 -- more cases than combat lockdown (#4201: every press in a fight; #4449: a
 -- press that InCombatLockdown() let through, the reporter's mob already
@@ -2575,8 +2882,9 @@ end
 -- target and starts from its name (TargetMacro's keep), so the press takes
 -- the next one of that name; the corpse lines, the other names, the ping and
 -- the mark stay. PostClick puts the applied macros back. In a fight nothing
--- changes: macros cannot, and the clear is "[nocombat][dead]" anyway (a living
--- target stays). While a press is cycled, b.pressedKind and b.pressedMixed are
+-- changes: macros cannot, and the opening clear is "[nocombat][dead]" (a
+-- kill's "[dead][noharm]" clear still drops a friendly target the press did
+-- not move on to). While a press is cycled, b.pressedKind and b.pressedMixed are
 -- its macro's (the target list's rows mark by them).
 -- attr: the left click's macro attribute ("macrotext", or "macrotext1" for a
 -- left click only); a right click of a button whose press has a ping macro
@@ -2584,7 +2892,7 @@ end
 -- click keeps its ping with "Ping what they target" (Buttons.QuestPingLine).
 function Buttons.WireCycle(b, attr)
 	attr = attr or "macrotext"
-	b:HookScript("PreClick", function(self, mouse)
+	b:HookScript("PreClick", ns.Hook("click Buttons b PreClick", function(self, mouse)
 		local p = self.press
 		if not p or QoL.InLockdown() then return end
 		local right = mouse == "RightButton"
@@ -2594,22 +2902,22 @@ function Buttons.WireCycle(b, attr)
 		local text, kind, mixed
 		local ping = (right and Buttons.PingLine()) or (not right and p.ping and Buttons.QuestPingLine()) or nil
 		if type(p.kindOf) == "string" then
-			kind, mixed = p.kindOf, false
-			text = Buttons.TargetMacro(p.list, i, Buttons.MarkLine(kind), ping, true, p.group)
+			kind, mixed = p.kindOf == "kill" and "mob" or p.kindOf, false
+			text = Buttons.TargetMacro(p.list, i, Buttons.MarkLine(kind), ping, true, p.kindOf, p.group)
 		else
 			text, kind, mixed = Buttons.MarkedMacro(p.list, i, p.kindOf, ping, true)
 		end
 		if not text or #text > MACRO_LIMIT then return end
 		self:SetAttribute(right and "macrotext2" or attr, text)
 		self.pressed, self.pressedKind, self.pressedMixed = true, kind, mixed
-	end)
-	b:HookScript("PostClick", function(self)
+	end))
+	b:HookScript("PostClick", ns.Hook("click Buttons b PostClick", function(self)
 		local p = self.press
 		if not self.pressed or QoL.InLockdown() then return end
 		self.pressed, self.pressedKind, self.pressedMixed = nil, nil, nil
 		self:SetAttribute(attr, p and p.text)
 		if p and p.ping then self:SetAttribute("macrotext2", p.ping) end
-	end)
+	end))
 end
 
 -- Names seen in the world (the target, the mouseover, a nameplate) as an
@@ -2726,6 +3034,78 @@ function paintTarget(b)
 	placeLabel(b)
 end
 
+-- Docked: the row's one line of names between its two ends (TL.DK.x0..DK.x1,
+-- holder units; one line, cut with "..."): the rare's while one is up, else
+-- the single target button's, its next names' icons under it; the bag's
+-- "press again" (or "press to equip") right-aligned against the right end,
+-- the names giving way while it shows. The quest item and Hearthstone have
+-- no name. -> true while docked (the name is placed); undocked, a name the
+-- row had goes back to the button's own and false.
+function TL.DK.label(b)
+	local l, kind = b.Label, b.psKind
+	if not TL.DK.on then
+		if b.psDockLabel then
+			l:SetWidth(0)
+			l:SetJustifyH(b.psDockLabel)
+			l:SetWordWrap(true)
+			l:Show()
+			b.psDockLabel = nil
+			if b.psDockHidden then
+				b.psDockHidden = nil
+				paintTarget(b)
+			end
+		end
+		return false
+	end
+	if not b.psDockLabel then b.psDockLabel = l:GetJustifyH() or "CENTER" end
+	local bagB, rareB = Buttons.bag, Buttons.rare
+	local bagText = bagB and bagB:IsShown() and (bagB.Label:GetText() or "") ~= "" or false
+	local rareUp = rareB and rareB:IsShown() or false
+	local show = false
+	if kind == "bag" then
+		show = bagText
+	elseif kind == "rare" then
+		show = rareUp and not bagText
+	elseif kind == "target" then
+		show = not rareUp and not bagText
+	end
+	local row = TL.DK.rowSize()
+	l:ClearAllPoints()
+	l:SetWordWrap(false)
+	l:SetWidth(math.max(1, TL.DK.x1 - TL.DK.x0))
+	if kind == "bag" then
+		l:SetJustifyH("RIGHT")
+		l:SetPoint("RIGHT", holder, "BOTTOMLEFT", TL.DK.x1, row / 2)
+	else
+		-- The target's next names' icons on a second line: the name moves up
+		-- half of them, as beside a floating button.
+		local lift = (kind == "target" and (b.miniCount or 0) > 0) and math.floor(num("buttons.miniSize", 8, 32, MINI) / 2) or 0
+		l:SetJustifyH("LEFT")
+		l:SetPoint("LEFT", holder, "BOTTOMLEFT", TL.DK.x0, row / 2 + lift)
+	end
+	l:SetShown(show)
+	if kind ~= "target" then return true end
+	local minis = b.Minis
+	for k = 1, #minis do
+		local m = minis[k]
+		m:ClearAllPoints()
+		if k == 1 then m:SetPoint("TOPLEFT", l, "BOTTOMLEFT", 0, -3) else m:SetPoint("LEFT", minis[k - 1], "RIGHT", MINI_GAP, 0) end
+	end
+	if not show then
+		-- The next names' icons and their faces go with the name; the button's
+		-- own face stays.
+		for k = 1, #minis do minis[k]:Hide() end
+		for n, tex in pairs(portraits) do
+			if n ~= b.applied then tex:Hide() end
+		end
+		b.psDockHidden = true
+	elseif b.psDockHidden then
+		b.psDockHidden = nil
+		paintTarget(b)
+	end
+	return true
+end
+
 
 -- applyTarget: the target button and the list (secure: it runs through
 -- QoL.Secure), defined with the rows.
@@ -2822,8 +3202,9 @@ do
 			r.psGrey = grey
 			paintBorder(r, r.psHover)
 		end
-		-- (A preview's plain row has no model.)
-		if type(r.Model) == "table" then r.Model:SetAlpha(grey and 0.45 or 1) end
+		-- A live row's model at the row's opacity; a preview's model at full, its
+		-- row's opacity set by the page that shows it (a preview's plain row has no model).
+		TL.modelAlpha(r, r.psLive and Buttons.Alpha(nil, r.psHover) or 1)
 	end
 
 	-- Faces: the creature's model by id once the client has the creature in
@@ -3111,7 +3492,7 @@ do
 		m:HookScript("OnHide", characterLayoutChanged)
 		-- The pane can move while shown. This hook runs only on the visible
 		-- model and asks for a repaint only when its position or size changes.
-		m:HookScript("OnUpdate", characterLayoutChanged)
+		m:HookScript("OnUpdate", ns.Hook("update Buttons m", characterLayoutChanged))
 		characterLayoutChanged()
 	end
 	watchCharacterModel()
@@ -3331,7 +3712,7 @@ do
 	local newRow
 
 	local function applyRows()
-		local list = simple() and {} or target.list
+		local list = simple() and TL.EMPTY or target.list
 		-- The fold the rows took: in a fight the mark's click changes the
 		-- setting at once, the rows only after it.
 		target.rowsFolded = folded()
@@ -3339,15 +3720,16 @@ do
 		-- needs them, so a player who never sees the list, or only a short one,
 		-- never carries the rest.
 		for i = #TL.rows + 1, math.min(#list, TL.MAX) do TL.rows[i] = newRow(i) end
-		-- Each name takes its own kind's mark (targetKind).
-		local function markKind(k)
-			local kind = targetKind(k)
-			return kind, Buttons.MarkLine(kind)
-		end
 		local fold = folded() and #list > 1
+		local qping, ping = Buttons.QuestPingLine(), Buttons.PingLine()
+		local needPing = ping ~= nil and ping ~= qping
 		for i = 1, #TL.rows do
-			local r, name, text, pingText, kind, mixed, pressList, group = TL.rows[i], list[i], nil, nil, nil, false, nil, nil
-			r.names, r.all, r.infos, r.looks, r.tries, r.held, r.group, r.label = nil, nil, nil, {}, nil, nil, nil, nil
+			local r, name, text, pingText, kind, mixed, pressList, rowGoal, group = TL.rows[i], list[i], nil, nil, nil, false, nil, nil, nil
+			local looks = r.looks and wipe(r.looks) or {}
+			local lookPool = r.lookPool
+			if not lookPool then lookPool = {}; r.lookPool = lookPool end
+			local lookN = 0
+			r.names, r.all, r.infos, r.looks, r.tries, r.held, r.group, r.label = nil, nil, nil, looks, nil, nil, nil, nil
 			if fold then
 				-- Folded: the first row tries the names in the list's order, as the
 				-- target button does, from one that came close (target.foldFirst),
@@ -3361,13 +3743,16 @@ do
 					-- targets (Buttons.MarkedMacro), not the first name's. The
 					-- ping macro is the longer one: the row shows the names it
 					-- holds.
-					text, kind, mixed = Buttons.MarkedMacro(list, first, targetKind, Buttons.QuestPingLine())
-					pingText = Buttons.MarkedMacro(list, first, targetKind, Buttons.PingLine())
+					text, kind, mixed = Buttons.MarkedMacro(list, first, targetKind, qping)
+					pingText = needPing and Buttons.MarkedMacro(list, first, targetKind, ping) or text
 					if text and #text > MACRO_LIMIT then text, pingText = nil, nil end
 					if pingText and #pingText > MACRO_LIMIT then pingText = text end
 					if text then
-						local n = select(2, (pingText or text):gsub("/targetexact", ""))
-						r.names, r.all, r.infos = {}, {}, {}
+						local n = Buttons.MacroNameCount(pingText or text)
+						r.namesBuf = r.namesBuf and wipe(r.namesBuf) or {}
+						r.allBuf = r.allBuf and wipe(r.allBuf) or {}
+						r.infosBuf = r.infosBuf and wipe(r.infosBuf) or {}
+						r.names, r.all, r.infos = r.namesBuf, r.allBuf, r.infosBuf
 						for k = 1, #list do
 							r.all[k] = list[k]
 							r.infos[list[k]] = target.info[list[k]]
@@ -3375,31 +3760,65 @@ do
 						for k = 1, n do
 							local at = (first - 2 + k) % #list + 1
 							r.names[k] = list[at]
-							r.looks[list[at]] = { target.verbs[at], target.ids[at], target.marks[at] }
+							lookN = lookN + 1
+							local lk = lookPool[lookN]
+							if not lk then lk = {}; lookPool[lookN] = lk end
+							lk[1], lk[2], lk[3] = target.verbs[at], target.ids[at], target.marks[at]
+							looks[list[at]] = lk
 						end
 						name = r.names[1]
 					end
 				end
 			elseif name then
-				local mark
-				kind, mark = markKind(i)
-				r.looks[name] = { target.verbs[i], target.ids[i], target.marks[i] }
+				kind = targetKind(i)
+				local mark = Buttons.MarkLine(kind)
+				lookN = lookN + 1
+				local lk = lookPool[lookN]
+				if not lk then lk = {}; lookPool[lookN] = lk end
+				lk[1], lk[2], lk[3] = target.verbs[i], target.ids[i], target.marks[i]
+				looks[name] = lk
 				-- After its own name, the names of its goal that took no row
 				-- (#4126), from one of them that came close (target.rowFirst),
 				-- so the click targets the one the row shows. A group row
 				-- (TL.groups, #4842) holds only one of them, its own name or the
 				-- close one, then targets them all by their first word.
-				local more, tries, first = target.more[i], { name }, 1
+				local tries = r.triesBuf and wipe(r.triesBuf) or {}
+				r.triesBuf = tries
+				tries[1] = name
+				local more, first = target.more[i], 1
 				group = target.group[i] or nil
 				for k = 1, more and #more or 0 do
 					local n = more[k][1]
 					tries[k + 1] = n
-					r.looks[n] = { target.verbs[i], target.info[n] and target.info[n].npc, more[k][2] }
+					lookN = lookN + 1
+					local mlk = lookPool[lookN]
+					if not mlk then mlk = {}; lookPool[lookN] = mlk end
+					mlk[1], mlk[2], mlk[3] = target.verbs[i], target.info[n] and target.info[n].npc, more[k][2]
+					looks[n] = mlk
 					if n == target.rowFirst[i] then first = k + 1 end
 				end
-				local held = group and { tries[first] } or tries
-				text = Buttons.TargetMacro(held, group and 1 or first, mark, Buttons.QuestPingLine(), nil, group)
-				pingText = Buttons.TargetMacro(held, group and 1 or first, mark, Buttons.PingLine(), nil, group)
+				-- Each name's verb for TargetMacro (Buttons.KillVerb): one goal's
+				-- names share its verb; only its own name has a side (TL.more). A
+				-- group row's macro holds one name: its goal's verb by its own NPC's side.
+				local verb = target.verbs[i]
+				if verb == "kill" then
+					local kv = Buttons.KillVerb(verb, target.sides[i])
+					if group or kv == "kill" or #tries == 1 then
+						rowGoal = kv
+					else
+						rowGoal = TL.rowFriendlyFirst
+					end
+				end
+				local held
+				if group then
+					held = r.oneBuf or {}
+					r.oneBuf = held
+					held[1] = tries[first]
+				else
+					held = tries
+				end
+				text = Buttons.TargetMacro(held, group and 1 or first, mark, qping, nil, rowGoal, group)
+				pingText = needPing and Buttons.TargetMacro(held, group and 1 or first, mark, ping, nil, rowGoal, group) or text
 				if text and #text > MACRO_LIMIT then text, pingText = nil, nil end
 				if pingText and #pingText > MACRO_LIMIT then pingText = text end
 				if text and group then
@@ -3411,16 +3830,18 @@ do
 				elseif text and #tries > 1 then
 					-- The names its macro holds, in its order: the row shows the
 					-- first of them that is close (paintFaces).
-					local n = select(2, (pingText or text):gsub("/targetexact", ""))
-					r.tries, r.held = tries, {}
-					for k = 1, n do r.held[k] = tries[(first - 2 + k) % #tries + 1] end
-					name = r.held[1]
+					local n = Buttons.MacroNameCount(pingText or text)
+					local heldBuf = r.heldBuf and wipe(r.heldBuf) or {}
+					r.heldBuf = heldBuf
+					r.tries, r.held = tries, heldBuf
+					for k = 1, n do heldBuf[k] = tries[(first - 2 + k) % #tries + 1] end
+					name = heldBuf[1]
 				end
 				pressList = tries
 			end
 			Buttons.SetMacros(r, text, pingText)
 			-- Its presses: the folded row's names, or its own and its goal's (Buttons.WireCycle).
-			Buttons.SetPress(r, text and (fold and list or pressList), fold and targetKind or kind, text, pingText, group)
+			Buttons.SetPress(r, text and (fold and list or pressList), fold and targetKind or rowGoal or kind, text, pingText, group)
 			r.applied = text and name or nil
 			-- The mark the row's click puts on (Buttons.AdvanceMark).
 			r.kind = r.applied and kind or nil
@@ -3451,8 +3872,7 @@ do
 			tip:AddLine(L["Folded: targets the first of %d names that is close. Left-click the Polestar mark to show them all."]:format(#r.all), 1, 1, 1, true)
 		end
 		if Buttons.PingLine() then tip:AddLine(L["Right-click: target and ping for your group."], 1, 1, 1, true) end
-		tip:AddLine(ns.Get("ui.lockHud") and L["Click to target it. Shift-drag to move."]
-			or L["Click to target it. Drag to move."], 0.6, 0.6, 0.6)
+		tip:AddLine(TL.DK.hint("target"), 0.6, 0.6, 0.6)
 	end
 
 	-- A row's face: ground, the green wash and its flash, the crosshair, the
@@ -3672,7 +4092,7 @@ do
 		local T = Theme()
 		if T and T.OnChanged then T.OnChanged(function() if not (T.LiveHidden and T.LiveHidden(r)) then paintLook(r) end end) end
 		wire(r, rowTooltip)
-		r:HookScript("PostClick", function(self, _, down)
+		r:HookScript("PostClick", ns.Hook("click Buttons r PostClick", function(self, _, down)
 			if down or self.dragging then return end
 			-- A macro of both kinds: the mark of the kind it targeted. A press
 			-- that moved on from the target (Buttons.WireCycle) ran its own macro.
@@ -3687,7 +4107,7 @@ do
 				end
 			end
 			Buttons.AdvanceMark(kind)
-		end)
+		end))
 		Buttons.WireCycle(r)
 		return r
 	end
@@ -3706,8 +4126,7 @@ do
 		else
 			tip:AddLine(folded() and L["Left-click to show the whole list."] or L["Left-click to fold the list to one row."], 1, 1, 1, true)
 		end
-		tip:AddLine(ns.Get("ui.lockHud") and L["Right-click for its settings. Shift-drag to move."]
-			or L["Right-click for its settings. Drag to move."], 0.6, 0.6, 0.6)
+		tip:AddLine(TL.DK.hint("settings"), 0.6, 0.6, 0.6)
 		if QoL.InLockdown() then
 			tip:AddLine(L["Dragging the Polestar mark in combat places the buttons after the fight."], 1, 1, 1, true)
 		end
@@ -3733,7 +4152,7 @@ do
 		if T and T.OnChanged then T.OnChanged(function() if not (T.LiveHidden and T.LiveHidden(a)) then paintLook(a) end end) end
 
 		wire(a, anchorTooltip)
-		a:SetScript("OnClick", function(self, which)
+		a:SetScript("OnClick", ns.Hook("click Buttons a", function(self, which)
 			if self.dragging then return end
 			if which == "LeftButton" then
 				-- The rows change only out of combat: in a fight the fold waits.
@@ -3751,7 +4170,7 @@ do
 			if GameTooltip and GameTooltip:GetOwner() == self then GameTooltip:Hide() end
 			-- Settings > Questing > Buttons, where Targeting is.
 			ns.Fire("SHOW_OPTIONS", "targeting")
-		end)
+		end))
 		return a
 	end
 
@@ -3823,8 +4242,9 @@ do
 			-- right click pings what it finds, a mob and an NPC goal's NPC alike
 			-- (Fitz, 2026-11-13), and the left click too with "Ping what they
 			-- target" (Buttons.QuestPingLine).
-			local text = Buttons.MarkedMacro(list, cycle, targetKind, Buttons.QuestPingLine())
-			local pingText = Buttons.MarkedMacro(list, cycle, targetKind, Buttons.PingLine())
+			local qping, ping = Buttons.QuestPingLine(), Buttons.PingLine()
+			local text = Buttons.MarkedMacro(list, cycle, targetKind, qping)
+			local pingText = (ping and ping ~= qping) and Buttons.MarkedMacro(list, cycle, targetKind, ping) or text
 			Buttons.SetMacros(b, text, pingText)
 			Buttons.SetPress(b, list, targetKind, text, pingText)
 			b.applied = list[cycle]
@@ -3839,6 +4259,8 @@ do
 				if TL.anchor.wanted then TL.anchor:Show() else TL.anchor:Hide() end
 			end
 			applyRows()
+			-- Docked, the guide window's crosshair follows the next name.
+			if TL.DK.on then ns.Fire("TARGET_AIM") end
 		end)
 	end
 
@@ -3899,11 +4321,11 @@ ns.RegisterEvent("NAME_PLATE_UNIT_ADDED", function(_, unit) if type(unit) == "st
 
 local function targetTooltip(b, tip)
 	tip:SetText(L["Target"])
-	local locked = ns.Get("ui.lockHud")
 	if not simple() then
 		tip:AddLine(L["Targets the first name in the list that is close. Click a name to target that one."], 1, 1, 1, true)
 		if Buttons.PingLine() then tip:AddLine(L["Right-click: target and ping for your group."], 1, 1, 1, true) end
-		tip:AddLine(locked and L["Shift-drag to move."] or L["Drag to move."], 0.6, 0.6, 0.6)
+		local hint = TL.DK.hint()
+		if hint then tip:AddLine(hint, 0.6, 0.6, 0.6) end
 		return
 	end
 	local T = Theme()
@@ -3930,8 +4352,7 @@ local function targetTooltip(b, tip)
 		end
 	end
 	if Buttons.PingLine() then tip:AddLine(L["Right-click: target and ping for your group."], 1, 1, 1, true) end
-	tip:AddLine(locked and L["Click again for the next name. Shift-drag to move."]
-		or L["Click again for the next name. Drag to move."], 0.6, 0.6, 0.6)
+	tip:AddLine(TL.DK.hint("next"), 0.6, 0.6, 0.6)
 end
 
 ---------------------------------------------------------------------------
@@ -3994,8 +4415,7 @@ end
 local function rareTooltip(b, tip)
 	tip:SetText(isFounder(b.applied) and L["Target and wave"] or L["Target rare"])
 	for i = 1, #rare.list do tip:AddLine(rare.list[i], 1, 1, 1) end
-	tip:AddLine(ns.Get("ui.lockHud") and L["Click again for the next name. Shift-drag to move."]
-		or L["Click again for the next name. Drag to move."], 0.6, 0.6, 0.6)
+	tip:AddLine(TL.DK.hint("next"), 0.6, 0.6, 0.6)
 end
 
 ---------------------------------------------------------------------------
@@ -4035,6 +4455,8 @@ local function applyBag(b)
 			GameTooltip:Hide()
 		end
 	end
+	-- Docked, its "press again" takes the row's names' place, or gives it back.
+	if TL.DK.on and relabel then relabel() end
 end
 
 function bagTooltip(b, tip)
@@ -4051,7 +4473,8 @@ function bagTooltip(b, tip)
 		tip:AddLine(string.format(L["Cheapest junk: %s (%s)"], Space.ItemText(j), j.value < math.huge and QoL.Money(j.value) or "?"), 1, 1, 1)
 		tip:AddLine(L["Press twice to delete it."], 0.6, 0.6, 0.6)
 	end
-	tip:AddLine(ns.Get("ui.lockHud") and L["Shift-drag to move."] or L["Drag to move."], 0.6, 0.6, 0.6)
+	local hint = TL.DK.hint()
+	if hint then tip:AddLine(hint, 0.6, 0.6, 0.6) end
 end
 
 ---------------------------------------------------------------------------
@@ -4090,17 +4513,20 @@ function Buttons.GuideNameMacro(goal, raw)
 	end
 	if not Buttons.MacroSafeName(name) then return nil end
 	local kind = (t == "kill" or t == "collect") and "mob" or "npc"
-	local macro = Buttons.TargetMacro({ name }, 1, Buttons.MarkLine(kind))
+	-- A kill's side (`npcFaction`) goes with its own NPC: the raw goal's
+	-- only for the raw goal's NPC.
+	local side = goal.npcFaction
+	if side == nil and npc == raw.npc then side = raw.npcFaction end
+	local macro = Buttons.TargetMacro({ name }, 1, Buttons.MarkLine(kind), nil, nil, Buttons.KillVerb(t, side))
 	-- TargetMacro drops extra names to fit; a single long name cannot be trimmed.
 	if not macro or #macro > MACRO_LIMIT then return nil end
 	return macro, name, kind
 end
 
--- What the step key does now. view, raw: QoL.CurrentStep()'s, when the
--- caller has them. -> "item", itemID | "spell", spellID | "target", names (reused list), the
--- one NPC's name among them or nil | "npc", name | "disenchant", the bag entry (QoL/DisenchantBag.lua) | nil.
--- The route's own goals come first, in guide order, then
--- the optional ones, so an optional accept never takes the key.
+-- The first open goal the step key can use with the given optional flag.
+-- -> "item", itemID | "target", names, verbs, sides (the reused
+-- TargetNames lists) | "npc", name, verb | nil. StepAction checks the
+-- route's own goals before optional ones, in guide order within each group.
 local function stepGoal(view, raw, goals, optional)
 	for g = 1, #goals do
 		local gv = goals[g]
@@ -4115,17 +4541,29 @@ local function stepGoal(view, raw, goals, optional)
 				if canHearth() then return "item", Client.HEARTHSTONE end
 			elseif t == "kill" or t == "collect" then
 				-- This goal's own mobs decide; the key then cycles all the step's.
-				if #Buttons.TargetNames({ goals = { gv } }, { rg }) > 0 then return "target", Buttons.TargetNames(view, raw) end
+				if #Buttons.TargetNames({ goals = { gv } }, { rg }) > 0 then
+					local names, verbs, _, _, _, sides = Buttons.TargetNames(view, raw)
+					return "target", names, verbs, sides
+				end
 			elseif NPC_VERBS[t] then
 				-- A name that is not MacroSafeName is passed over, like no name.
 				local name = gv.npcName or rg.npcName
-				if Buttons.MacroSafeName(name) then return "npc", name end
+				if Buttons.MacroSafeName(name) then return "npc", name, t end
 			end
 		end
 	end
 end
 
 local stepNames, stepSeen = {}, {}
+-- The step key's names' verbs and sides (fields, not locals: the file is at
+-- Lua's local limit).
+Buttons.stepVerbs, Buttons.stepSides = {}, {}
+-- What the step key does now. view, raw: QoL.CurrentStep()'s, when the
+-- caller has them. -> "item", itemID | "spell", spellID | "target", names
+-- (reused list), the one NPC's name among them or nil, the names' verbs and
+-- sides | "npc", name | "disenchant", the bag entry (QoL/DisenchantBag.lua)
+-- | nil. The route's own goals come first, in guide order, then the optional
+-- ones, so an optional accept never takes the key.
 function Buttons.StepAction(view, raw)
 	-- The open flight map's marked node first: the press flies there.
 	local F = QoL.Flight
@@ -4133,8 +4571,8 @@ function Buttons.StepAction(view, raw)
 	if slot then return "fly", slot end
 	if not view then view, raw = QoL.CurrentStep() end
 	local goals = view and view.goals or {}
-	local kind, value
-	if view then kind, value = stepGoal(view, raw, goals, false) end
+	local kind, value, verbs, sides
+	if view then kind, value, verbs, sides = stepGoal(view, raw, goals, false) end
 	-- The route's teleport or hearth, once off cooldown (Buttons.RouteCast), before the step's mobs and NPCs: they
 	-- are where it leads. A use goal's item and a guide hearth goal keep the key. With no step, the route's cast alone.
 	if kind ~= "item" then
@@ -4142,7 +4580,7 @@ function Buttons.StepAction(view, raw)
 		if cast and castReady then kind, value = cast, id end
 	end
 	if not view then return kind, value end
-	if not kind then kind, value = stepGoal(view, raw, goals, true) end
+	if not kind then kind, value, verbs, sides = stepGoal(view, raw, goals, true) end
 	if not kind and not onTaxi() then
 		local item = Buttons.ChooseQuestItem(view, raw)
 		if item then kind, value = "item", item end
@@ -4161,32 +4599,35 @@ function Buttons.StepAction(view, raw)
 	if (kind == "target" or kind == "npc" or not kind) and ns.Get("behavior.whileHereStepKey") then
 		wipe(stepNames)
 		wipe(stepSeen)
+		wipe(Buttons.stepVerbs)
+		wipe(Buttons.stepSides)
 		local npc = kind == "npc" and value or nil
 		if npc then
-			stepNames[1], stepSeen[npc] = npc, true
+			stepNames[1], Buttons.stepVerbs[1], stepSeen[npc] = npc, verbs, true
 		else
 			for i = 1, kind and #value or 0 do
-				stepNames[i], stepSeen[value[i]] = value[i], true
+				stepNames[i], Buttons.stepVerbs[i], Buttons.stepSides[i], stepSeen[value[i]] = value[i], verbs[i], sides[i], true
 			end
 		end
 		local before = #stepNames
-		local here = Buttons.HereNames()
+		local here, hereVerbs, _, _, hereSides = Buttons.HereNames()
 		for i = 1, #here do
 			if not stepSeen[here[i]] then
 				stepSeen[here[i]] = true
 				stepNames[#stepNames + 1] = here[i]
+				Buttons.stepVerbs[#stepNames], Buttons.stepSides[#stepNames] = hereVerbs[i], hereSides[i]
 			end
 		end
 		if npc and #stepNames > before then
 			npcSpots(goals, raw, #goals)
 			local far = npcsFar()
 			farWatch = far
-			if far then moveBehind(1, before, #stepNames, stepNames) end
-			return "target", stepNames, npc
+			if far then moveBehind(1, before, #stepNames, stepNames, Buttons.stepVerbs, Buttons.stepSides) end
+			return "target", stepNames, npc, Buttons.stepVerbs, Buttons.stepSides
 		end
-		if not npc and #stepNames > 0 then return "target", stepNames end
+		if not npc and #stepNames > 0 then return "target", stepNames, nil, Buttons.stepVerbs, Buttons.stepSides end
 	end
-	return kind, value
+	return kind, value, nil, kind == "target" and verbs or nil, kind == "target" and sides or nil
 end
 
 -- npc: the one NPC's name in a "target" list (Buttons.StepAction), or nil.
@@ -4197,7 +4638,10 @@ local STEP_MARK = { target = "mob", npc = "npc" }
 -- The mark the step key's next press puts on: in a "target" list, the kind
 -- of the name it tries first.
 local function stepKind(i)
-	if step.kind == "target" then return step.list[i or step.cycle] == step.npc and "npc" or "mob" end
+	if step.kind == "target" then
+		i = i or step.cycle
+		return step.list[i] == step.npc and "npc" or "mob", Buttons.KillVerb(step.verbs[i], step.sides[i])
+	end
 	return STEP_MARK[step.kind]
 end
 
@@ -4208,13 +4652,19 @@ local function applyStep(b)
 			-- A fallback of the other kind takes its own kind's mark (#2152); the
 			-- right click's macro pings both kinds, the left one with "Ping what
 			-- they target" (Buttons.QuestPingLine).
-			text = Buttons.MarkedMacro(step.list, step.cycle, stepKind, Buttons.QuestPingLine())
-			pingText = Buttons.MarkedMacro(step.list, step.cycle, stepKind, Buttons.PingLine())
+			local qping, ping = Buttons.QuestPingLine(), Buttons.PingLine()
+			text = Buttons.MarkedMacro(step.list, step.cycle, stepKind, qping)
+			pingText = (ping and ping ~= qping) and Buttons.MarkedMacro(step.list, step.cycle, stepKind, ping) or text
 			Buttons.SetPress(b, step.list, stepKind, text, pingText)
 		elseif step.kind == "npc" then
-			text = Buttons.TargetMacro({ step.value }, 1, Buttons.MarkLine("npc"), Buttons.QuestPingLine())
-			pingText = Buttons.TargetMacro({ step.value }, 1, Buttons.MarkLine("npc"), Buttons.PingLine())
-			Buttons.SetPress(b, { step.value }, "npc", text, pingText)
+			local qping, ping = Buttons.QuestPingLine(), Buttons.PingLine()
+			local npcMark = Buttons.MarkLine("npc")
+			local npcList = step.npcList or {}
+			step.npcList = npcList
+			npcList[1] = step.value
+			text = Buttons.TargetMacro(npcList, 1, npcMark, qping)
+			pingText = (ping and ping ~= qping) and Buttons.TargetMacro(npcList, 1, npcMark, ping) or text
+			Buttons.SetPress(b, npcList, "npc", text, pingText)
 		elseif step.kind == "item" then
 			item = "item:" .. step.value
 		elseif step.kind == "spell" then
@@ -4304,6 +4754,7 @@ end
 -- owned by the step button), or back to the step key; out of combat only.
 local interactSig = ""
 local function applyInteract(stage)
+	if not stage and interactSig == "" then return end
 	local keys = { GetBindingKey and GetBindingKey(STEP_BINDING) }
 	local sig = stage and (stage .. "\n" .. concat(keys, "\n")) or ""
 	if sig == interactSig or not stepButton then return end
@@ -4367,10 +4818,168 @@ do
 	end
 end
 
+TL.fullDirty = true
+TL.bagDirty = false
+TL.snap = nil
+
+function TL.countProgress(p)
+	return type(p) == "table" and (p.kind == "count" or p.kind == "shared") and p or nil
+end
+
+function TL.findOtherProgress(E, ps, pg)
+	if not E then return nil end
+	if E.GetAlong then
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				if gv.step == ps and gv.index == pg then return TL.countProgress(gv.progress) end
+			end
+		end
+	end
+	if E.GetWhileHereList then
+		for _, v in ipairs(E.GetWhileHereList()) do
+			if v.step == ps and v.index == pg then return TL.countProgress(v.progress) end
+		end
+	end
+	return nil
+end
+
+-- Count-only fast path: when the guide, step, goal completion statuses and
+-- structural state are unchanged, only repaint changed objective counts and
+-- skip TargetNames / StepAction / macro / interact rebuilds.
+function TL.tryFastRefresh()
+	local snap = TL.snap
+	if TL.fullDirty or not snap then return false end
+	local view, raw = QoL.CurrentStep(true)
+	if not view then return false end
+	local guideShown = Buttons.Shown()
+	if guideShown ~= snap.guideShown then return false end
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
+	local guideId = g and g.id or false
+	local stepIdx = view.index or (E and E.GetStepIndex and E.GetStepIndex()) or false
+	local liveIdx = (E and E.GetLiveStep and E.GetLiveStep()) or false
+	if guideId ~= snap.guideId or stepIdx ~= snap.stepIdx or liveIdx ~= snap.liveIdx then return false end
+	if onTaxi() ~= snap.onTaxi then return false end
+	if farWatched ~= nil and npcsFar() ~= farWatched then return false end
+	if QoL.On("stepInteract") and UnitExists and UnitExists("target") and UnitIsDead and UnitIsDead("target") then return false end
+	local goals = view.goals
+	local gn = goals and #goals or 0
+	if gn ~= snap.goalN then return false end
+	local C = ns.Compat
+	for i = 1, gn do
+		local gv = goals[i]
+		local ready = gv.quest ~= nil and C.IsQuestReadyForTurnIn(gv.quest) or false
+		if gv.t ~= snap.goalTypes[i] or gv.status ~= snap.goalStatuses[i] or ready ~= snap.goalReady[i] then return false end
+	end
+	local an = 0
+	if E and E.GetAlong then
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				an = an + 1
+				if an > snap.alongN or gv.step ~= snap.alongSteps[an] or gv.index ~= snap.alongGoals[an] or gv.status ~= snap.alongStatuses[an] then return false end
+			end
+		end
+	end
+	if an ~= snap.alongN then return false end
+	local hn = 0
+	if E and E.GetWhileHereList then
+		for _, v in ipairs(E.GetWhileHereList()) do
+			hn = hn + 1
+			if hn > snap.hereN or v.step ~= snap.hereSteps[hn] or v.index ~= snap.hereGoals[hn] or v.status ~= snap.hereStatuses[hn] then return false end
+		end
+	end
+	if hn ~= snap.hereN then return false end
+	if TL.bagDirty then
+		local DT = ns.UI and ns.UI.DungeonTracker
+		local runItem = DT and DT.UseItem and DT.UseItem() or nil
+		local itemOn = QoL.On("itemButton") and (guideShown or runItem ~= nil) and not onTaxi()
+		local item = itemOn and (guideShown and view and Buttons.ChooseQuestItem(view, raw) or runItem) or nil
+		local DB = QoL.DisenchantBag
+		local de = itemOn and guideShown and not item and DB and DB.Offer(view) or nil
+		local QL = QoL.QuestLoot
+		local loot = itemOn and not item and not de and QL and QL.Current() or nil
+		local hearthOn = QoL.On("hearthButton") and guideShown
+		local wantsHearth = hearthOn and view and Buttons.WantsHearth(view) or false
+		if itemOn ~= snap.itemOn or item ~= snap.item or de ~= snap.de or loot ~= snap.loot
+			or hearthOn ~= snap.hearthOn or wantsHearth ~= snap.wantsHearth then
+			return false
+		end
+		applyBag(bagButton)
+		TL.bagDirty = false
+	end
+	for _, info in pairs(target.info) do
+		local ps, pg = info.progStep or info.step, info.progGoal or info.goal
+		if ps and pg then
+			if ps == stepIdx then
+				local gv = goals and goals[pg]
+				info.progress = gv and TL.countProgress(gv.progress) or nil
+			else
+				info.progress = TL.findOtherProgress(E, ps, pg)
+			end
+		end
+	end
+	TL.paintCountsChanged()
+	return true
+end
+
+function TL.saveSnap(view, guideShown, itemOn, item, de, loot, hearthOn, wantsHearth)
+	if not view then
+		TL.snap = nil
+		return
+	end
+	local snap = TL.snap
+	if not snap then
+		snap = {
+			goalTypes = {}, goalStatuses = {}, goalReady = {},
+			alongSteps = {}, alongGoals = {}, alongStatuses = {},
+			hereSteps = {}, hereGoals = {}, hereStatuses = {},
+		}
+		TL.snap = snap
+	end
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
+	snap.guideId = g and g.id or false
+	snap.stepIdx = view.index or (E and E.GetStepIndex and E.GetStepIndex()) or false
+	snap.liveIdx = (E and E.GetLiveStep and E.GetLiveStep()) or false
+	snap.guideShown = guideShown
+	snap.onTaxi = onTaxi()
+	snap.itemOn, snap.item, snap.de, snap.loot = itemOn, item, de, loot
+	snap.hearthOn, snap.wantsHearth = hearthOn, wantsHearth
+	local goals = view.goals
+	local gn = goals and #goals or 0
+	snap.goalN = gn
+	local C = ns.Compat
+	for i = 1, gn do
+		local gv = goals[i]
+		snap.goalTypes[i], snap.goalStatuses[i] = gv.t, gv.status
+		snap.goalReady[i] = gv.quest ~= nil and C.IsQuestReadyForTurnIn(gv.quest) or false
+	end
+	local an = 0
+	if E and E.GetAlong then
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				an = an + 1
+				snap.alongSteps[an], snap.alongGoals[an], snap.alongStatuses[an] = gv.step, gv.index, gv.status
+			end
+		end
+	end
+	snap.alongN = an
+	local hn = 0
+	if E and E.GetWhileHereList then
+		for _, v in ipairs(E.GetWhileHereList()) do
+			hn = hn + 1
+			snap.hereSteps[hn], snap.hereGoals[hn], snap.hereStatuses[hn] = v.step, v.index, v.status
+		end
+	end
+	snap.hereN = hn
+end
+
 local function refresh()
 	if not itemButton then return end
+	if TL.tryFastRefresh() then return end
+	TL.fullDirty, TL.bagDirty = false, false
 	-- One view of the current step for all three buttons.
-	local view, raw = QoL.CurrentStep()
+	local view, raw = QoL.CurrentStep(true)
 	farWatch = nil
 	local guideShown = Buttons.Shown() -- the guide window's, or kept without it (qol.hideButtonsWithGuide)
 	-- Inside a dungeon, the dungeon tracker's quest item (UI/DungeonTracker.lua)
@@ -4390,8 +4999,9 @@ local function refresh()
 	applyItem(itemButton, item or loot, loot, nil, de)
 	-- The Hearthstone's slot: a guide hearth goal first, else the route's current cast (Buttons.RouteCast).
 	local hearthOn = QoL.On("hearthButton") and guideShown
+	local wantsHearth = hearthOn and view and Buttons.WantsHearth(view) or false
 	local cast, castID, _, castLeft = Buttons.RouteCast()
-	if hearthOn and view and Buttons.WantsHearth(view) then
+	if wantsHearth then
 		applyItem(hearthButton, Client.HEARTHSTONE)
 	elseif hearthOn and cast then
 		applyItem(hearthButton, cast == "item" and castID or nil, nil, cast == "spell" and castID or nil)
@@ -4404,8 +5014,8 @@ local function refresh()
 	-- The list shows qol.targetRows names; the single button, the step key
 	-- and the interact stage keep MAX_NAMES.
 	local cap = not simple() and ns.Get("qol.targetRows") or MAX_NAMES
-	local list, verbs, ids, marks, more
-	if QoL.On("targetButton") and guideShown and view then list, verbs, ids, marks, more = Buttons.TargetNames(view, raw, true, true, cap, true) else list = {} end
+	local list, verbs, ids, marks, more, sides
+	if QoL.On("targetButton") and guideShown and view then list, verbs, ids, marks, more, sides = Buttons.TargetNames(view, raw, true, true, cap, true) else list = TL.EMPTY end
 	-- The mark settings and who may mark (Buttons.MarkRight) are part of both
 	-- signatures, so changing one re-applies; so is the left click's ping
 	-- (Buttons.QuestPingLine), on or off.
@@ -4413,13 +5023,15 @@ local function refresh()
 	mark = mark .. (Buttons.QuestPingLine() or "") .. "\n"
 	local namesSig = concat(list, "\n")
 	-- The list's portraits and notes too, so new data re-applies.
-	local parts = { simple() and "simple" or "list", mark }
+	local parts, sigInfo = wipe(TL.sigParts), wipe(TL.sigInfo)
+	parts[1], parts[2] = simple() and "simple" or "list", mark
 	for i = 1, #list do
 		local info = Buttons.TargetInfo(list[i])
+		sigInfo[i] = info
 		-- Its verb, mark and id too: a name that turns from an NPC goal's into a
 		-- mob's (or an elite) takes the other mark, ping and colour.
 		parts[#parts + 1] = list[i] .. "\t" .. tostring(info and info.npc) .. "\t" .. tostring(TL.rowNote(info))
-			.. "\t" .. tostring(verbs and verbs[i]) .. "\t" .. tostring(marks and marks[i]) .. "\t" .. tostring(ids and ids[i])
+			.. "\t" .. tostring(verbs and verbs[i]) .. "\t" .. tostring(marks and marks[i]) .. "\t" .. tostring(ids and ids[i]) .. "\t" .. tostring(sides and sides[i])
 			-- And the names of its goal that took no row: its row tries them (#4126),
 			-- or targets them by their first word (TL.group, #4842).
 			.. "\t" .. concat(more[i], ",") .. "\t" .. tostring(TL.group[i])
@@ -4427,12 +5039,12 @@ local function refresh()
 	local sig = concat(parts, "\n")
 	if sig ~= target.sig then
 		target.sig = sig
-		local copy, cv, ci, cm, info, cmore = {}, {}, {}, {}, {}, {}
+		local copy, cv, ci, cm, cs, info, cmore = {}, {}, {}, {}, {}, {}, {}
 		target.group = {}
 		for i = 1, #list do
-			copy[i], cv[i], ci[i], cm[i] = list[i], verbs[i], ids[i], marks[i]
+			copy[i], cv[i], ci[i], cm[i], cs[i] = list[i], verbs[i], ids[i], marks[i], sides[i]
 			target.group[i] = TL.group[i] or false
-			info[list[i]] = Buttons.TargetInfo(list[i])
+			info[list[i]] = sigInfo[i]
 			-- The names its row tries after it, each with its mark.
 			cmore[i] = {}
 			for k = 1, #more[i] do
@@ -4441,7 +5053,7 @@ local function refresh()
 				info[n] = info[n] or Buttons.TargetInfo(n)
 			end
 		end
-		target.list, target.verbs, target.ids, target.marks, target.info, target.more = copy, cv, ci, cm, info, cmore
+		target.list, target.verbs, target.ids, target.marks, target.sides, target.info, target.more = copy, cv, ci, cm, cs, info, cmore
 		target.cycle = 1
 		-- The optional chat note, once per new set of names (not for a mark setting).
 		if namesSig ~= target.namesSig then
@@ -4450,23 +5062,24 @@ local function refresh()
 		end
 		applyTarget(targetButton)
 		seeAll()
+	else
+		-- Counts change with every kill and loot, and a drop chance can arrive
+		-- with the QuestDB after the rows: not in the signature (the count is
+		-- painted in combat too, the chance read by the tooltip).
+		-- The list's own records: a row shares its name's record while it shows
+		-- this list (applyRows), and keeps an older one while a fight holds it on
+		-- an earlier step, so that one is left as it was.
+		for name, info in pairs(target.info) do
+			local fresh = Buttons.TargetInfo(name)
+			if fresh then info.progress, info.chance = fresh.progress, fresh.chance end
+		end
+		TL.paintCountsChanged()
 	end
-	-- Counts change with every kill and loot, and a drop chance can arrive
-	-- with the QuestDB after the rows: not in the signature (the count is
-	-- painted in combat too, the chance read by the tooltip).
-	-- The list's own records: a row shares its name's record while it shows
-	-- this list (applyRows), and keeps an older one while a fight holds it on
-	-- an earlier step, so that one is left as it was.
-	for name, info in pairs(target.info) do
-		local fresh = Buttons.TargetInfo(name)
-		if fresh then info.progress, info.chance = fresh.progress, fresh.chance end
-	end
-	TL.paintCountsChanged()
 	if QoL.UpdateTargetAccountMacro then QoL.UpdateTargetAccountMacro(view, raw) end
 
 	-- Not tied to the step: a rare can turn up on any of them.
 	local R = ns.Rares
-	local rares = QoL.On("rareButton") and guideShown and R and R.Nearby and R.Nearby() or {}
+	local rares = QoL.On("rareButton") and guideShown and R and R.Nearby and R.Nearby() or TL.EMPTY
 	local raresSig = concat(rares, "\n")
 	if raresSig ~= rare.sig then
 		rare.sig = raresSig
@@ -4479,24 +5092,30 @@ local function refresh()
 		applyRare(rareButton)
 	end
 
-	local kind, value, npc = Buttons.StepAction(view, raw)
-	local stepSig = mark .. (kind == "target" and ("target\n" .. tostring(npc) .. "\n" .. concat(value, "\n"))
+	local kind, value, npc, verbs, sides = Buttons.StepAction(view, raw)
+	local stepSideSig = ""
+	if kind == "target" and #value > 0 then
+		local sp = wipe(TL.stepSideParts)
+		for i = 1, #value do sp[i] = "\t" .. tostring(sides[i]) end
+		stepSideSig = concat(sp)
+	end
+	local stepSig = mark .. (kind == "target" and ("target\n" .. tostring(npc) .. "\n" .. concat(value, "\n") .. "\t" .. concat(verbs, "\n") .. stepSideSig)
 		or (tostring(kind) .. "\n" .. (kind == "disenchant" and DB.Macro(value) or tostring(value))))
 	if stepSig ~= step.sig then
 		step.sig, step.kind, step.npc, step.cycle = stepSig, kind, npc, 1
-		local copy = {}
+		local copy, cv, cs = {}, {}, {}
 		if kind == "target" then
-			for i = 1, #value do copy[i] = value[i] end
+			for i = 1, #value do copy[i], cv[i], cs[i] = value[i], verbs[i], sides[i] end
 		else
 			step.value = value
 		end
-		step.list = copy
+		step.list, step.verbs, step.sides = copy, cv, cs
 		applyStep(stepButton)
 	end
 	farWatched = farWatch
 	if farWatch ~= nil and not farTicker then
 		farTicker = ns.NewTicker(FAR_POLL, function()
-			if farWatched ~= nil and npcsFar() ~= farWatched then refresh() end
+			if farWatched ~= nil and npcsFar() ~= farWatched then Buttons.Refresh() end
 		end)
 	elseif farWatch == nil and farTicker then
 		farTicker:Cancel()
@@ -4505,10 +5124,21 @@ local function refresh()
 	applyInteract(Buttons.InteractStage(view, raw))
 
 	applyBag(bagButton)
+	TL.saveSnap(view, guideShown, itemOn, item, de, loot, hearthOn, wantsHearth)
 end
 local refreshSoon, refreshOnLog = QoL.Coalesce(refresh)
-Buttons.Refresh = refresh
-
+function TL.refreshFullSoon()
+	TL.fullDirty = true
+	refreshSoon()
+end
+function TL.refreshBagSoon()
+	TL.bagDirty = true
+	refreshSoon()
+end
+Buttons.Refresh = function()
+	TL.fullDirty = true
+	return refresh()
+end
 local function repaintItems()
 	if not itemButton then return end
 	if itemButton.itemID then paintItem(itemButton) end
@@ -4525,14 +5155,14 @@ local function create()
 	itemButton = newItemButton("PolestarQuestItemButton", "item")
 	hearthButton = newItemButton("PolestarHearthButton", "hearth")
 	-- A starter clicked on the button has been read: the next one takes its place.
-	itemButton:HookScript("PostClick", function(self, _, down)
+	itemButton:HookScript("PostClick", ns.Hook("click Buttons itemButton PostClick", function(self, _, down)
 		if down or self.dragging then return end
 		local id = self.itemID
 		if id and id == self.glowID and QoL.QuestLoot then QoL.QuestLoot.Used(id) end
-	end)
-	itemButton:HookScript("PreClick", Buttons.CheckDisenchant)
+	end))
+	itemButton:HookScript("PreClick", ns.Hook("click Buttons itemButton PreClick", Buttons.CheckDisenchant))
 	targetButton = newButton("PolestarTargetButton", "target", targetTooltip)
-	targetButton:HookScript("PostClick", function(self, _, down)
+	targetButton:HookScript("PostClick", ns.Hook("click Buttons targetButton PostClick", function(self, _, down)
 		if down or self.dragging then return end
 		-- Only the single button moves to the next name; the list keeps its order.
 		local n = simple() and #target.list or 0
@@ -4541,10 +5171,10 @@ local function create()
 		if n > 1 then target.cycle = target.cycle % n + 1 end
 		local marked = Buttons.AdvanceMark(kind)
 		if n > 1 and not marked then applyTarget(targetButton) end
-	end)
+	end))
 	Buttons.WireCycle(targetButton)
 	rareButton = newButton("PolestarRareButton", "rare", rareTooltip)
-	rareButton:HookScript("PostClick", function(self, button, down)
+	rareButton:HookScript("PostClick", ns.Hook("click Buttons rareButton PostClick", function(self, button, down)
 		-- A wave's mark lasts from its press to that press's release only.
 		if down then self.psWaved = nil end
 		-- The founder's wave ran on the press or the release, as the secure
@@ -4576,15 +5206,15 @@ local function create()
 			rare.cycle = rare.cycle % n + 1
 			applyRare(rareButton)
 		end
-	end)
+	end))
 	TL.anchor = TL.newAnchor()
 	bagButton = newButton("PolestarBagButton", "bag", bagTooltip)
-	bagButton:HookScript("PostClick", function(self, _, down)
+	bagButton:HookScript("PostClick", ns.Hook("click Buttons bagButton PostClick", function(self, _, down)
 		if down or self.dragging then return end
 		local Space = QoL.Space
 		if Space then Space.Press() end
 		applyBag(self)
-	end)
+	end))
 	-- On its own spot, moved by its own drag (onDragStart).
 	bag = bagButton
 	QoL.Secure("init:bagMove", function()
@@ -4598,8 +5228,8 @@ local function create()
 	stepButton = CreateFrame("Button", "PolestarStepButton", UIParent, "SecureActionButtonTemplate")
 	stepButton:RegisterForClicks("LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown")
 	QoL.Secure("init:PolestarStepButton", function() stepButton:Hide() end)
-	stepButton:HookScript("PreClick", Buttons.CheckDisenchant)
-	stepButton:HookScript("PostClick", function(self, _, down)
+	stepButton:HookScript("PreClick", ns.Hook("click Buttons stepButton PreClick", Buttons.CheckDisenchant))
+	stepButton:HookScript("PostClick", ns.Hook("click Buttons stepButton PostClick", function(self, _, down)
 		if down then return end
 		-- No secure action while it flies: the press takes the marked node.
 		if step.kind == "fly" then
@@ -4613,7 +5243,7 @@ local function create()
 		if names then step.cycle = step.cycle % n + 1 end
 		local marked = Buttons.AdvanceMark(kind)
 		if names and not marked then applyStep(self) end
-	end)
+	end))
 	Buttons.WireCycle(stepButton)
 	Buttons.item, Buttons.hearth, Buttons.target, Buttons.rare, Buttons.step, Buttons.bag = itemButton, hearthButton, targetButton, rareButton, stepButton, bagButton
 	Buttons.rows, Buttons.anchor = TL.rows, TL.anchor
@@ -4634,17 +5264,29 @@ local function create()
 	QB.Add(bagButton, { force = true, enabled = function() return QoL.On("bagSpace") end,
 		wanted = function(b) return b.junk ~= nil end, icon = useIcon })
 	-- An Above name moves when a button over it comes or goes, and the
-	-- heads-up card may take another side (Buttons.Covers).
+	-- heads-up card may take another side (Buttons.Covers). Docked, the row
+	-- packs again, and the guide window lays out again when the row comes or
+	-- goes (the first button shown, the last one hidden).
 	local function placeLabels() for i = 1, #set do placeLabel(set[i]) end end
 	local function cameOrWent()
 		placeLabels()
 		placedSoon()
+		if TL.DK.on then TL.DK.soon() end
+		local any = TL.DK.anyShown()
+		if any ~= TL.DK.any then
+			TL.DK.any = any
+			if QoL.On("buttonDock") then ns.Fire("ACTION_DOCK") end
+		end
 	end
 	for i = 1, #set do
 		set[i].psStack = set
 		set[i]:HookScript("OnShow", cameOrWent)
 		set[i]:HookScript("OnHide", cameOrWent)
 	end
+	-- Beside the list its mark stands in the target button's slot.
+	TL.anchor:HookScript("OnShow", cameOrWent)
+	TL.anchor:HookScript("OnHide", cameOrWent)
+	TL.DK.any = TL.DK.anyShown()
 	fighting = QoL.InLockdown()
 	for i = 1, #set do applyAlpha(set[i]) end
 	placeLabels()
@@ -4673,37 +5315,50 @@ local PLACE_KEYS = {
 }
 
 ns.OnLogin(function()
+	if ns.LiteMode and ns.LiteMode() then return end
 	create()
 	refresh()
 end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and not itemButton and ns.IsLoggedIn() then
+		create()
+		refresh()
+	elseif itemButton then
+		TL.refreshFullSoon()
+		ns.Fire("ACTION_DOCK")
+	end
+end)
 
-QoL.OnStep(refreshSoon)
+ns.On("STEP_CHANGED", TL.refreshFullSoon)
+ns.On("GUIDE_CHANGED", TL.refreshFullSoon)
+ns.On("TABS_CHANGED", refreshSoon)
+ns.On("STEP_UPDATED", refreshSoon)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
 	repaintItems()
-	refreshSoon()
+	TL.refreshBagSoon()
 end)
-ns.RegisterEvent("QUEST_LOG_UPDATE", refreshOnLog)
+ns.On("QUEST_LOG_REFRESH", refreshOnLog)
 -- The bags' green items for an Enchanting guide's disenchant (QoL/DisenchantBag.lua), and the way picked.
-ns.On("DISENCHANT_BAG_CHANGED", refreshSoon)
+ns.On("DISENCHANT_BAG_CHANGED", TL.refreshFullSoon)
 ns.RegisterEvent("BAG_UPDATE_COOLDOWN", repaintItems)
 -- The route's teleport in the Hearthstone's slot: its cooldown's sweep, and what the step key does with it.
 ns.RegisterEvent("SPELL_UPDATE_COOLDOWN", function()
 	if hearthButton and hearthButton.spellID then
 		paintSpell(hearthButton)
-		refreshSoon()
+		TL.refreshFullSoon()
 	end
 end)
 -- The route's current leg (Buttons.RouteCast), and a teleport learnt.
-ns.On("ROUTE_CHANGED", refreshSoon)
-ns.On("ROUTE_ADVANCED", refreshSoon)
-ns.RegisterEvent("SPELLS_CHANGED", refreshSoon)
+ns.On("ROUTE_CHANGED", TL.refreshFullSoon)
+ns.On("ROUTE_ADVANCED", TL.refreshFullSoon)
+ns.RegisterEvent("SPELLS_CHANGED", TL.refreshFullSoon)
 -- Who may mark (Buttons.MarkRight) follows the group.
-ns.RegisterEvent("GROUP_ROSTER_UPDATE", refreshSoon)
-ns.RegisterEvent("PARTY_LEADER_CHANGED", refreshSoon)
+ns.RegisterEvent("GROUP_ROSTER_UPDATE", TL.refreshFullSoon)
+ns.RegisterEvent("PARTY_LEADER_CHANGED", TL.refreshFullSoon)
 -- The quest item and Hearthstone buttons go when a flight starts and come
 -- back on landing; in combat QoL.Secure holds the change until it ends.
-ns.RegisterEvent("PLAYER_CONTROL_LOST", refreshSoon)
-ns.RegisterEvent("PLAYER_CONTROL_GAINED", refreshSoon)
+ns.RegisterEvent("PLAYER_CONTROL_LOST", TL.refreshFullSoon)
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", TL.refreshFullSoon)
 ns.RegisterEvent("UPDATE_BINDINGS", function()
 	if not itemButton then return end
 	refreshHotkey(itemButton)
@@ -4712,23 +5367,36 @@ ns.RegisterEvent("UPDATE_BINDINGS", function()
 	refreshHotkey(rareButton)
 	refreshHotkey(bagButton)
 end)
-ns.On("RARE_NEARBY", refreshSoon)
-ns.On("FLIGHT_MARK_CHANGED", refreshSoon)
-ns.On("QUESTDB_LOADED", refreshSoon)
-ns.On("NAME_LEARNED", refreshSoon)
-ns.On("BAG_SPACE", refreshSoon)
-ns.On("WHILE_HERE_CHANGED", refreshSoon)
-ns.On("QUEST_LOOT_CHANGED", refreshSoon)
-ns.On("DUNGEON_RUN_CHANGED", refreshSoon)
+ns.On("RARE_NEARBY", TL.refreshFullSoon)
+ns.On("FLIGHT_MARK_CHANGED", TL.refreshFullSoon)
+ns.On("QUESTDB_LOADED", TL.refreshFullSoon)
+ns.On("NAME_LEARNED", TL.refreshFullSoon)
+ns.On("BAG_SPACE", TL.refreshFullSoon)
+ns.On("WHILE_HERE_CHANGED", TL.refreshFullSoon)
+ns.On("QUEST_LOOT_CHANGED", TL.refreshFullSoon)
+ns.On("DUNGEON_RUN_CHANGED", TL.refreshFullSoon)
 -- The target button names the arrow's goal first.
-ns.On("WAYPOINT_CHANGED", refreshSoon)
+ns.On("WAYPOINT_CHANGED", TL.refreshFullSoon)
+ns.RegisterEvent("SKILL_LINES_CHANGED", TL.refreshFullSoon)
 -- A trip's NPC goes first among the names, and leaves with it (#4872).
-ns.On("NAV_TRIP", refreshSoon)
+ns.On("NAV_TRIP", TL.refreshFullSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if not itemButton or type(path) ~= "string" then return end
 	local all = path == ""
 	if PLACE_KEYS[path] or path == "qol.buttonTextSide" or path == "qol.targetListStyle" or path == "qol" or path == "buttons" or all then
 		place()
+	end
+	-- The guide window keeps the row's strip, or gives it back (a size or
+	-- the scale changes its height). A whole profile's or section's change
+	-- lays the window out again only when the strip it keeps is no longer
+	-- the row's height: with the dock off before and after, nothing moved.
+	if path == "qol.buttonDock" then
+		place()
+		ns.Fire("ACTION_DOCK")
+	elseif path == "qol" or all or (QoL.On("buttonDock") and (PLACE_KEYS[path] or path == "buttons")) then
+		local GF = ns.UI and ns.UI.GuideFrame
+		local F = GF and GF.frame
+		if F and (F.psDock or 0) ~= math.floor(Buttons.DockHeight(F) + 0.5) then ns.Fire("ACTION_DOCK") end
 	end
 	-- (And a whole profile's or section's change: path "" or "qol".)
 	local section = path == "" or path == "qol"
@@ -4749,13 +5417,20 @@ ns.On("SETTING_CHANGED", function(path)
 		seeAll()
 	end
 	if path:sub(1, 4) == "qol." or path == "qol" or path == "ui.shown" or path == "ui"
-		or path == "behavior.whileHereStepKey" or path == "behavior" or path == "" then refreshSoon() end
+		or path == "behavior.whileHereStepKey" or path == "behavior" or path == "" then TL.refreshFullSoon() end
 end)
-ns.On("GUIDE_SHOWN", function() if itemButton then refreshSoon() end end) -- an instance hide (ns.GuideShown)
+ns.On("GUIDE_SHOWN", function() if itemButton then TL.refreshFullSoon() end end) -- an instance hide (ns.GuideShown)
 -- With the window already hidden and the buttons kept (Buttons.Shown), hiding
 -- Polestar or the pause changes no GUIDE_SHOWN: they take the buttons too.
-ns.On("POLESTAR_HIDDEN", function() if itemButton then refreshSoon() end end)
-ns.On("POLESTAR_PAUSED", function() if itemButton then refreshSoon() end end)
+ns.On("POLESTAR_HIDDEN", function() if itemButton then TL.refreshFullSoon() end end)
+ns.On("POLESTAR_PAUSED", function() if itemButton then TL.refreshFullSoon() end end)
+-- The guide window moved, changed size, showed or hid: a docked set
+-- follows, out of combat. While the window is dragged this comes every
+-- frame (now), so the row moves with it rather than after it.
+ns.On("GUIDE_WINDOW_PLACED", function(now)
+	if not (itemButton and (QoL.On("buttonDock") or TL.DK.on)) then return end
+	if now then place() else TL.DK.soon() end
+end)
 
 -- Back to the default spots (options button): the set's and the bag button's.
 function Buttons.ResetPositions()

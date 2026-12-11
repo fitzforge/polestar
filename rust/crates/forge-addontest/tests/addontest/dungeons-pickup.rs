@@ -410,6 +410,53 @@ emit(z)"#),
 	assert_eq!(out["turnin:1010"], json!(false), "Apothecary Renferrel has no height in the Codex: none");
 }
 
+// #5460: Dire Maul's pick-up guide ended at the North portal for every quest. Its last step now goes to the door of
+// the wing its quests are done in: Lethtendris's Web (Lethtendris is behind the East portal) ends at the East door, even
+// for a player standing at the West one; a quest of no known wing keeps the nearest door.
+#[test]
+fn the_pick_up_guide_ends_at_the_door_of_the_wing_its_quests_are_in_5460() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	c["frames"]["1444"] = json!({ "c": 1, "left": 5441.667, "right": -1508.333, "top": -2366.667, "bottom": -7000 });
+	c["zones"]["1444"] = json!({ "id": 1444, "name": "Feralas" });
+	c["instances"]["dire-maul"] = json!({
+		"key": "dire-maul", "name": "Dire Maul", "kind": "dungeon", "forever": false, "areaId": 2557, "map": 429, "levels": [54, 55, 60],
+		"entrance": { "map": 1444, "x": 62.3, "y": 25.5, "f": null, "doors": [
+			{ "map": 1444, "x": 64.8, "y": 30, "wing": "east" },
+			{ "map": 1444, "x": 60.3, "y": 30.1, "wing": "west" },
+			{ "map": 1444, "x": 62.7, "y": 24.9, "wing": "north" },
+		] },
+		"bosses": [{ "name": "Lethtendris", "npc": 14327, "items": [18426] }],
+	});
+	c["npcs"]["14327"] = json!({ "id": 14327, "name": "Lethtendris", "level": 57, "levelMax": null, "faction": null, "rare": false, "elite": true, "boss": true, "instance": "dire-maul", "wing": "east", "roles": [], "spawns": [] });
+	c["npcs"]["7877"] = json!({ "id": 7877, "name": "Latronicus Moonspear", "level": 62, "levelMax": null, "faction": "A", "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "spawns": [{ "map": 1444, "x": 30.4, "y": 46.2, "f": "e" }] });
+	c["items"]["18426"] = json!({ "id": 18426, "name": "Lethtendris's Web", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [{ "type": "drop", "npc": 14327, "chance": 100, "instance": "dire-maul", "from": ["curated"] }] });
+	c["quests"]["7488"] = json!({
+		"id": 7488, "title": "Lethtendris's Web", "level": 57, "minLevel": 54, "faction": "A", "races": null, "classes": null,
+		"start": { "npc": [7877], "object": [], "item": [] }, "end": { "npc": [7877], "object": [] },
+		"objectives": [{ "type": "item", "id": 18426, "count": 1 }], "pre": [], "zone": 1444, "rewards": [], "choices": [], "preAny": [],
+	});
+	let wingless = {
+		let mut c = c.clone();
+		c["npcs"]["14327"]["wing"] = Value::Null;
+		c
+	};
+	let script = r#"
+stub.world.addMap(1444, { name = "Feralas", c = 1, left = 5441.667, right = -1508.333, top = -2366.667, bottom = -7000 })
+stub.world.moveTo(1444, 60.4, 30.3)
+local def = D.PickupGuide("dire-maul")
+local last = def and def.steps[#def.steps]
+local way
+for _, g in ipairs(last and last.goals or {}) do if g.entrance then way = { g.map, g.x, g.y } end end
+emit({ steps = describe(def), way = way or false })"#;
+	let alliance = || Opts { level: 57, race: "NightElf", faction: "Alliance", cls: "HUNTER", at: None, done: vec![], log: vec![], ..Default::default() };
+	let out = run(&pack_of(&c, &inputs), script, alliance()).remove(0);
+	assert_eq!(out["steps"][0]["goals"], "accept:7488", "{out}");
+	assert_eq!(out["way"], json!([1444, 64.8, 30]), "the East door, though the West one is nearer: {out}");
+	let out = run(&pack_of(&wingless, &inputs), script, alliance()).remove(0);
+	assert_eq!(out["way"], json!([1444, 60.3, 30.1]), "no known wing: the nearest door: {out}");
+}
+
 #[test]
 fn a_quest_several_npcs_of_both_sides_give_tabetha_s_task_the_character_s_side_s_giver_nearest_the_player_never_the_other_side_s_though_the_page_names_the_first() {
 	let (codex, inputs) = fixture_parts();
@@ -1982,6 +2029,51 @@ emit({ raw = raw, viewed = viewed, hex = Polestar.Theme and Polestar.Theme.Hex a
 	assert!(out["hex"].is_string(), "the whole addon knows the look's accent: {out}");
 	assert_eq!(out["raw"], json!([["Comes back at level 25: \u{201c}Quest 90680\u{201d}", true]]), "plain text, marked accent: {out}");
 	assert_eq!(out["viewed"], json!([true]), "the goal view carries the mark to the window: {out}");
+}
+
+// #5476 (大地瓜, Blackmaw Hold's pick-up guide) and #5151: Lorekeeper Nok and Gatekeeper Rageroar are Timbermaw and
+// give their quests only from Neutral, but the guide sent a Hostile character to them. A page quest whose Codex
+// record asks a standing (repFaction, repStanding) the character lacks is no pick-up yet: the guide does not lead
+// to its giver and says what it waits for; at that standing it is taken as before.
+#[test]
+fn a_quest_whose_giver_asks_a_standing_waits_for_it_5476() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["90612"] = json!({
+		"id": 90612, "name": "Lorekeeper Nok", "level": 55, "levelMax": null, "faction": "AH", "rare": false, "elite": false, "boss": false,
+		"instance": null, "roles": [], "spawns": [{ "map": 1421, "x": 42, "y": 42, "f": "e" }],
+	});
+	c["quests"]["90681"] = json!({
+		"id": 90681, "title": "Quest 90681", "level": 22, "minLevel": 15, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [90612], "object": [], "item": [] }, "end": { "npc": [90612], "object": [] },
+		"objectives": [{ "type": "kill", "id": 90611, "count": 1, "text": "Dark Iron Dwarf" }],
+		"pre": [], "zone": 1421, "rewards": [], "choices": [], "preAny": [], "repFaction": 576, "repStanding": 4,
+	});
+	i["forever"]["quests"]["90681"] = json!({ "area": 209 });
+	let pack = pack_of(&c, &i);
+	let script = |standing: i32| {
+		k(&format!(
+			r#"
+stub.world.factions[576] = {{ name = "Timbermaw Hold", standing = {standing}, barMin = 0, barMax = 3000, value = 0 }}
+D.PickUp("{{KEY}}")
+local g = Polestar.Engine.GetGuide()
+local accepts, notes = {{}}, {{}}
+for _, step in ipairs(g.steps) do
+	for _, goal in ipairs(step.goals) do
+		if goal.t == "accept" and goal.quest == 90681 then accepts[#accepts + 1] = goal.quest end
+		if goal.t == "note" and tostring(goal.text):find("90681", 1, true) then notes[#notes + 1] = goal.text end
+	end
+end
+emit({{ accepts = accepts, notes = notes }})"#
+		))
+	};
+	let hostile = run(&pack, &script(2), Opts { ..Default::default() }).remove(0);
+	assert_eq!(hostile["accepts"], json!({}), "no trip to a giver who won't talk: {hostile}");
+	let line = hostile["notes"][0].as_str().unwrap_or_default();
+	assert!(line.starts_with("Comes back at Neutral with ") && line.ends_with("\u{201c}Quest 90681\u{201d}"), "it says what it waits for: {hostile}");
+	let neutral = run(&pack, &script(4), Opts { ..Default::default() }).remove(0);
+	assert_eq!(neutral["accepts"], json!([90681]), "at Neutral it is a pick-up: {neutral}");
 }
 
 // The dungeon sweep (2026-11-08): the Stockade pick-up guide of an Alliance character who had not run the
@@ -3802,7 +3894,8 @@ fn an_ender_who_stands_only_inside_a_dungeon_is_its_entrance_2582() {
 
 // Secret (#3774): the hand-in guide's stop for Daewyn Songblade was the Excavation Site's entrance, and only the
 // step's tip, folded away with the tips, said he is inside: the player read it as a point in the open world. Each
-// hand-in line to an ender inside a dungeon says so itself.
+// hand-in line to an ender inside a dungeon says so itself (on single-quest carried/<id> guides and on carried/log
+// while inside that dungeon; outside, carried/log omits the routed stop and notes it instead, #5670).
 #[test]
 fn a_hand_in_line_to_an_ender_inside_a_dungeon_says_he_is_inside_3774() {
 	let (mut codex, inputs) = fixture_parts();
@@ -3816,17 +3909,44 @@ fn a_hand_in_line_to_an_ender_inside_a_dungeon_says_he_is_inside_3774() {
 		&pack,
 		r#"
 		Polestar.Codex.Load(); stub.advance(1)
-		-- The quest is finished and no open route hands it in (RoutePlan.Carried's list, settled).
-		Polestar.RoutePlan.Carried = function() return { { quest = 9101, title = "Handed In Inside" } } end
-		local def, why = Polestar.Lookup.BuildGuide("carried", "log")
-		local notes = {}
-		for _, s in ipairs(def and def.steps or {}) do
-			for _, g in ipairs(s.goals) do if g.quest == 9101 then notes[#notes + 1] = g.note or false end end
+		local function goalNotes(def)
+			local notes = {}
+			for _, s in ipairs(def and def.steps or {}) do
+				for _, g in ipairs(s.goals) do if g.quest == 9101 then notes[#notes + 1] = g.note or false end end
+			end
+			return notes
 		end
-		emit({ why = why or false, notes = notes })"#,
+		local function noteTexts(def)
+			local texts = {}
+			for _, s in ipairs(def and def.steps or {}) do
+				for _, g in ipairs(s.goals) do if g.t == "note" then texts[#texts + 1] = g.text or false end end
+			end
+			return texts
+		end
+		-- Single-quest hand-in guide (carried/9101) outside the dungeon keeps the turn-in goal's inside note.
+		local single, whySingle = Polestar.Lookup.BuildGuide("carried", 9101)
+		-- Multi-quest carried/log outside the dungeon omits the routed stop and notes that it is inside (#5670).
+		local logOut, whyLogOut = Polestar.Lookup.BuildGuide("carried", "log")
+		-- Inside Shadowfang Keep, carried/log includes the turn-in goal with its inside note (#3774).
+		local sfk = Polestar.Dungeons.Get("shadowfang-keep")
+		Polestar.Compat.IsInInstance = function() return true, "party" end
+		Polestar.Compat.GetInstanceMapID = function() return sfk and sfk.map or 33 end
+		local logIn, whyLogIn = Polestar.Lookup.BuildGuide("carried", "log")
+		emit({
+			whySingle = whySingle or false,
+			singleNotes = goalNotes(single),
+			whyLogOut = whyLogOut or false,
+			logOutGoals = goalNotes(logOut),
+			logOutTexts = noteTexts(logOut),
+			whyLogIn = whyLogIn or false,
+			logInNotes = goalNotes(logIn),
+		})"#,
 		Opts { whole: true, ready: vec![9101], ..Default::default() },
 	);
-	assert_eq!(out[0]["notes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
+	assert_eq!(out[0]["singleNotes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
+	assert_eq!(out[0]["logOutGoals"], json!({}), "outside the dungeon, carried/log does not emit a routed turn-in: {}", out[0]);
+	assert!(out[0]["logOutTexts"][0].as_str().is_some_and(|t| t.contains("Inside Ender: inside Shadowfang Keep.")), "outside the dungeon, carried/log notes who is inside: {}", out[0]);
+	assert_eq!(out[0]["logInNotes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
 }
 
 // #2338 (Stompsville, 0.3.7.2): the Mallet of Zul'Farrak calls Gahz'rilla, and nothing in the pick-up guide said
@@ -3981,6 +4101,32 @@ emit({ found = accept ~= nil, optional = accept and accept.optional or false, no
 		"on the goal, which compact mode shows"
 	);
 	assert_eq!(out["other"], false, "a quest with no letter keeps its accept as it was");
+}
+
+// #4898: the fact about taking a quest (Rabine Saturna offers A Reliquary of Purity only after a visit inside Dire
+// Maul) reaches the addon through the pack as the quest's `howAccept`, its own field: a quest that also has `how` and
+// is `direct` (#2686) keeps all three.
+#[test]
+fn the_fact_about_taking_a_quest_comes_through_the_pack_beside_its_other_fields_4898() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["9090"] = sideless_npc(9090, "Pix Xizzix", 1421, 60, 40);
+	c["quests"]["90900"] = page_quest(90900, "A Reliquary of Purity", Value::Null, 9090, 9090);
+	c["quests"]["90900"]["howAccept"] = json!("Offered only after a visit inside the dungeon.");
+	c["quests"]["90900"]["how"] = json!("Use the relic at the altar.");
+	c["quests"]["90900"]["direct"] = json!(true);
+	i["forever"]["quests"]["90900"] = json!({ "area": 209 });
+	let own = pack_of(&c, &i);
+	let out = run(
+		&own,
+		&k(r#"
+local q = Polestar.Codex.Quest(90900)
+emit({ howAccept = q.howAccept or false, how = q.how or false, direct = q.direct or false })"#),
+		Opts::default(),
+	)
+	.remove(0);
+	assert_eq!(out, json!({ "howAccept": "Offered only after a visit inside the dungeon.", "how": "Use the relic at the altar.", "direct": true }));
 }
 
 // #3138 (Meta): Zorbin Fandazzle sells only once Zapped Giants is handed in, and the bags-full stop sent a player to
@@ -4518,4 +4664,60 @@ table.sort(ids)
 emit(ids)"#;
 	let out = run(&pack, script, Opts { done: vec![1098, 1010], log: vec![1013, 1011], ..Default::default() }).remove(0);
 	assert_eq!(out, json!([1740, 2103]), "2103 is offered, 1014 waits for 1011: {out}");
+}
+
+// #5090: an outdoor elite prerequisite in a dungeon pick-up guide is gated `when group <prereq>`,
+// every downstream quest requiring it carries the same gate, and a shared giver step splits so
+// ungated accepts at the same NPC stay available when the player skips the elite quest.
+#[test]
+fn elite_prerequisite_gates_itself_and_dependents_and_splits_shared_giver_5090() {
+	let pack = pack_edited(|c, _| {
+		c["npcs"]["9555"] = json!({
+			"id": 9555, "name": "Darkfang Lord", "level": 22, "levelMax": null, "faction": null,
+			"rare": false, "elite": true, "boss": false, "instance": null, "roles": [],
+			"spawns": [{ "map": 1421, "x": 52, "y": 54, "f": "e" }],
+		});
+		c["quests"]["1011"]["objectives"] = json!([{ "type": "kill", "id": 9555, "count": 1, "text": "Darkfang Lord" }]);
+		c["quests"]["1098"]["start"]["npc"] = json!([1938]);
+	});
+	let script = k(r#"
+local g = D.PickupGuide("{KEY}")
+local summary = {}
+for i, s in ipairs(g.steps) do
+	local qs, w = {}, {}
+	for _, goal in ipairs(s.goals) do if goal.quest then qs[#qs + 1] = goal.t .. ":" .. goal.quest end end
+	for _, p in ipairs(s.when or {}) do w[#w + 1] = p.k .. ":" .. tostring(p.q) end
+	summary[i] = { goals = table.concat(qs, " "), when = table.concat(w, ",") }
+end
+D.PickUp("{KEY}")
+local E = Polestar.Engine
+local function activeQuests()
+	local out = {}
+	for s = 1, E.GetStepCount() do
+		local v = E.GetStepView(s)
+		if v and v.status ~= "na" and v.status ~= "skipped" then
+			for _, goal in ipairs(v.goals or {}) do
+				if goal.quest and goal.status ~= "na" then out[#out + 1] = goal.t .. ":" .. goal.quest end
+			end
+		end
+	end
+	return table.concat(out, " ")
+end
+E.AnswerGroup(1011, "skip"); stub.advance(0.1)
+local skipped = activeQuests()
+E.AnswerGroup(1011, "do"); stub.advance(0.1)
+local doneDo = activeQuests()
+emit({ summary = summary, skipped = skipped, doneDo = doneDo })"#);
+	let out = run(&pack, &script, Opts { whole: true, done: vec![1010], log: vec![1013], ..Default::default() }).remove(0);
+	let steps = out["summary"].as_array().unwrap();
+	let has_1011_gated = steps.iter().any(|s| s["goals"].as_str().unwrap_or("").contains("kill:1011") && s["when"] == "group:1011");
+	let has_1014_gated = steps.iter().any(|s| s["goals"].as_str().unwrap_or("").contains("accept:1014") && s["when"] == "group:1011");
+	let has_1098_ungated = steps.iter().any(|s| s["goals"].as_str().unwrap_or("").contains("accept:1098") && s["when"] == "");
+	assert!(has_1011_gated, "elite prerequisite 1011 is gated when group 1011: {out}");
+	assert!(has_1014_gated, "dependent quest 1014 accept is gated when group 1011: {out}");
+	assert!(has_1098_ungated, "shared giver 1938 splits so ungated 1098 stays ungated: {out}");
+	let skipped = out["skipped"].as_str().unwrap();
+	assert!(skipped.contains("accept:1098") && !skipped.contains("1011") && !skipped.contains("accept:1014"), "skipping 1011 drops 1011 and 1014 while keeping 1098: {skipped}");
+	let done_do = out["doneDo"].as_str().unwrap();
+	assert!(done_do.contains("accept:1098") && done_do.contains("kill:1011") && done_do.contains("accept:1014"), "doing 1011 keeps 1011, 1014, and 1098: {done_do}");
 }

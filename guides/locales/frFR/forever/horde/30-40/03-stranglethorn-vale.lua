@@ -74,6 +74,8 @@ return {
 	["Leave {area:35} through the tunnel and follow the road north to {object:3202}, the orc camp on the west side of the vale. Stay on the road: the jungle beside it is above your level."] = "Quittez {area:35} par le tunnel et suivez la route vers le nord jusqu'à {object:3202}, le camp orc à l'ouest de la vallée. Restez sur la route : la jungle alentour est au-dessus de votre niveau.",
 	-- {npc:2497} Nimboya
 	["{npc:2497}: for Arathi, later on the route"] = "{npc:2497} : pour les Hautes-terres Arathies, plus loin sur l'itinéraire",
+	-- {npc:5814} Innkeeper Thulbek
+	["{npc:5814}, by the flight master"] = "",
 
 	-- Step 11: Nesingwary's camp
 	["Nesingwary's camp"] = "Camp de Nesingwary",

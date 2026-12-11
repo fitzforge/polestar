@@ -25,7 +25,7 @@ return {
 	-- {quest:5401} Argent Dawn Commission
 	["The {quest:5401}"] = "{quest:5401}",
 	-- {quest:5401} Argent Dawn Commission · {npc:10840} Argent Officer Pureheart · {area:2268} Light's Hope Chapel
-	["The Scourge drop no Scourgestones unless an {quest:5401} is worn. {npc:10840} gives one through her quest, {quest:5401}, handed in straight away (one from {area:2268} works the same). It shows as a buff that never runs out, and it stays on until the 20 stones are in."] = "",
+	["The Scourge drop no Scourgestones unless an {quest:5401} is worn. {npc:10840} gives one through her quest, {quest:5401}, handed in straight away (one from {area:2268} works the same). It shows as a buff that never runs out, and it stays on until the 20 stones are in."] = "La Plaga no suelta piedras de la Plaga a menos que lleves puesto un {quest:5401}. {npc:10840} da uno con su misión, {quest:5401}, que se entrega enseguida (uno de {area:2268} funciona igual). Aparece como un beneficio que nunca se acaba, y se queda puesto hasta tener las 20 piedras.",
 	-- {quest:5401} Argent Dawn Commission
 	["the {quest:5401} trinket: equip it"] = "el abalorio {quest:5401}: equípalo",
 
@@ -35,6 +35,7 @@ return {
 	-- {zone:1422} Western Plaguelands · {item:12840} Minion's Scourgestone · {area:197} Sorrow Hill · {area:3197} Chillwind Camp · {area:196} Uther's Tomb · {spell:120} Cone of Cold · {spell:1449} Arcane Explosion
 	-- plural, as words: Flesh Golems = {npc:1805} Flesh Golem · Skeletal Guardians = {npc:10390} Skeletal Guardian · Dark Summoners = {npc:8551} Dark Summoner
 	["Kill the Scourge of the {zone:1422} with the Commission on: skeletons, ghouls and cultists (level 50-58) drop a {item:12840} about two kills in five. {area:197}, just east of {area:3197} around {area:196}, is the closest farm. Avoid the Flesh Golems that patrol the fields; Skeletal Guardians cast {spell:120} and {spell:1449} up close, Dark Summoners run for help at low health."] = "Mata a la Plaga de {zone:1422} con la Comisión puesta: esqueletos, necrófagos y sectarios (nivel 50-58) sueltan una {item:12840} más o menos dos de cada cinco veces. {area:197}, justo al este de {area:3197}, alrededor de {area:196}, es el lugar más cercano. Evita a los gólems de carne que patrullan los campos; los guardianes esqueléticos lanzan {spell:120} y {spell:1449} de cerca, y los invocadores oscuros huyen a pedir ayuda con poca salud.",
+	["Scourgestones drop only while you wear it"] = "",
 	-- {item:12840} Minion's Scourgestone
 	["{item:12840} x20"] = "{item:12840} x20",
 
@@ -61,8 +62,7 @@ return {
 
 	-- Step 9: Forging the Mightstone
 	-- {area:3197} Chillwind Camp · {item:20620} Holy Mightstone · {item:20505} Chivalrous Signet · {item:20504} Lightforged Blade · {item:20512} Sanctified Orb · {area:2279} Stratholme · {area:2057} Scholomance
-	-- was: ["Back to Ashlam in {area:3197}: he forges the {item:20620}. Look at the reward window before you hand in: Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. Use the stone before a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "De vuelta con Ashlam en {area:3197}: forja {item:20620}. Mira la ventana de recompensas antes de entregar: Classic también ofrecía {item:20505}, {item:20504} o {item:20512}, y las notas de Forever dicen que puede que esa elección ya no esté. Usa la piedra antes de una pelea contra no-muertos ({area:2279}, {area:2057}): dura diez minutos y desaparece tras un uso."
-	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "",
+	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "De vuelta con Ashlam en {area:3197}: forja {item:20620}. Classic también ofrecía {item:20505}, {item:20504} o {item:20512}, y las notas de Forever dicen que puede que esa elección ya no esté. La piedra es para una pelea contra no-muertos ({area:2279}, {area:2057}): dura diez minutos y desaparece tras un uso.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A one-use stone that makes you much stronger against undead for 10 minutes; the old choice rewards are gone."] = "Una piedra de un solo uso que te hace mucho más fuerte contra los no-muertos durante 10 minutos; las antiguas recompensas a elegir ya no existen.",

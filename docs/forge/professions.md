@@ -58,7 +58,10 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
 - **Get N <material>**: one material, its ways as the window's choice rows; sized to the crafts up to the
   next trainer visit (bands of one material that only a recipe visit separates share it). A fork way's
   steps and every band have their own section, so a get's count is what the bags must hold.
-- **Buy N <vendor good>**: a section's vendor goods at one stop.
+- **Buy N <vendor good>**: a section list's vendor goods at one stop, before its first craft; then in each later
+  group's section the goods of that group's crafts again, `when !has <item> xN` (that group's need): a player
+  who bought up front still holds them and passes it, one who joined past the first section (the engine passes a
+  section once the skill is past its end) is told to buy them there.
 - **Train <Rank> <Profession>** after the first gets of its section (one trip trains it and learns the
   first recipe), with the rank's level gate as a goal of the step (`level N`: the data's Journeyman 10, Expert 20,
   Artisan 35, or the route's where higher), so the step holds and says so until then; **Learn <recipe>** (`learn
@@ -66,7 +69,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   On that visit the player also learns every recipe a later band of the rank uses that the skill already
   allows (outside forks), so no recipe takes a second trip that the first could have taught.
 - A rank from a book: the section's recipes the trainers already teach at its start first (**Learn** on the
-  trainer visit before the trip), **Buy <book> · <vendor>**, then **Read <book>** (`train <Profession> <Rank>`)
+  trainer visit before the trip), **Buy <book> · <vendor>**, then **Read <book>** (`train <Profession> <Rank>`;
+  it carries `label read-<rank>-<profession>`, and each Buy step `when !done` of it, so a character who knows the
+  rank already is not sent to buy the book, #4969)
   and, on the same visit, the section's patterns the book's sellers also sell; from a
   quest: **Get N <item>** for each item the quest asks, the feeder each side's trainer hands out (**Accept** and
   **Hand in** it: the data shows the quest only after it), then **Accept**, **Complete** (an event or kill
@@ -144,7 +149,7 @@ the build (`note: … has no safe area`) when none is safe. Fishing keeps its ro
 | `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Gather / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing: **Fish … until N** on the rounds of the named waters (`fish-rounds.js`), with the band's `level` (never under the zone's own) and `how` as a note line |
 | `{ lure: <item> }` | **Buy N <lures>**: enough for the next fishing step's catches below its waters' no-getaway skill |
 | `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure: no step, a `use <lure> optional lure` row on the section's fishing steps), **Reach level N** |
-| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`) |
+| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`); the Buy step holds `when !done` of the Read step's label, so a character who knows the rank passes it (#4969) |
 | `{ pagle: true, where }` | Artisan Fishing: the fishing trainer's quest, Nat Pagle's, a step per fish, the hand-in and the rank |
 | `{ spell, name, minLevel }` | **Learn <class spell>** at the class trainer, skipped once known (Pick Lock) |
 | `{ pick: N, at: [{ object, map, boxes, place, only?, tip? }] }` | **Pick the <boxes> until N · <place>** at the boxes' spawns on that map; one step per side where the sides' boxes differ |
@@ -178,7 +183,7 @@ below).
 | `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Pick / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing (`gather: N, waters: { minFull, maxFull, maxLevel }, how?`): **Fish lakes and coasts until N** on every water of each side (`fish-waters.js`) whose no-getaway skill lies in `minFull`-`maxFull` and that is safe by `maxLevel`; each water's `skill` is that skill less the lure the section put on the pole, and the build fails on a water that would open only at N or later, or a side with none |
 | `{ lure: <item> }` | **Buy N <lures>**: one for every ten minutes of the section's fishing step (its catches); the build fails on a lure the skill cannot use yet |
 | `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure: no step of its own; its bonus counts in the section's waters' `skill`, and each fishing step after it carries `use <lure> optional lure`, a row the window shows only at the step's waters while the pole wears none, so a ten-minute lure is never put on before the trip), **Reach level N** |
-| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`) |
+| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`); the Buy step holds `when !done` of the Read step's label, so a character who knows the rank passes it (#4969) |
 | `{ pagle: true }` | Artisan Fishing (`fishing.js` artisanSteps): the fishing trainer's quest while the data makes it Nat Pagle's prerequisite, his quest, **Fish a <fish> · <zone>** at the waters of each fish's fishing location (where the water loses fish at 225, **Buy 2 Bright Baubles** before it and a Bright Bauble lure row on it), the hand-in and the rank |
 | `{ spell, name, minLevel }` | **Learn <class spell>** at the class trainer, skipped once known (Pick Lock) |
 | `{ pick: N, at: [{ object, map, boxes, place, only?, tip? }] }` | **Pick the <boxes> until N · <place>** at the boxes' spawns on that map; one step per side where the sides' boxes differ |

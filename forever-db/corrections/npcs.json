@@ -5009,6 +5009,22 @@
 		],
 		"note": "Franclorn Forgewright (Blackrock Mountain), giver and ender of Dark Iron Legacy, is a ghost only a dead character can see (#558, #3009)."
 	},
+	"9299": {
+		"set": {
+			"ghostOnly": true
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4705 (seeze, Orc Hunter): Meet at the Grave (3912) is handed in to Gaeriyan while dead, in the hills north of the graveyard east of Gadgetzan (Tanaris 53.96,23.36); the guide's step tip for the same quest says only a ghost sees him"
+			},
+			{
+				"kind": "tdb",
+				"ref": "creature_template_addon auras 10848 9617 9036, the same as Franclorn Forgewright (8888)"
+			}
+		],
+		"note": "Gaeriyan (Tanaris, north of the graveyard east of Gadgetzan), who takes in Meet at the Grave (3912) after the Videre Elixir kills the character, is seen only by a dead character (#4705). Marked like Franclorn Forgewright so the death arrow leads to him instead of the corpse."
+	},
 	"14637": {
 		"set": {
 			"vendorAfter": 7003
@@ -5966,6 +5982,13 @@
 			}
 		],
 		"note": "Empyrean Galestrider, one of the Galestriders on show at Genn Fairweather's stables in Valanaar, is there for every Skyborne, Horde and Alliance; the merged data had it as an Alliance NPC, so a guide for both sides could not send a Horde Skyborne to it."
+	},
+	"12919": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 177 windows of Nat Pagle (npc 12919) from 60 people, all quest windows, and no merchant window from anyone" }
+		],
+		"note": "Nat Pagle, Dustwallow Marsh's fisherman, gives quests and sells nothing; pfQuest and QuestieDB made him a vendor, so While you're here offered a stop to sell to him (#5141)."
 	},
 	"259013": {
 		"set": { "faction": "AH" },

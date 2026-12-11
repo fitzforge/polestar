@@ -431,6 +431,14 @@ local function eliteGroup(npc)
 	return { kind = "elite", rank = npc.boss and 3 or (npc.rare and 2) or 1, lvl = npc.level }
 end
 
+-- A kill goal's `npcFaction`, as the guide compiler writes it: the NPC's
+-- side when it is friendly to Alliance, Horde or both, else nil (the target
+-- button searches a friendly kill target by its plain name, #4433).
+function Lookup.NpcSide(npc)
+	local f = npc and npc.faction
+	return (f == "A" or f == "H" or f == "AH") and f or nil
+end
+
 -- An objective's hostile elites for the character's side, as the Codex build
 -- marked them (objective.elites[side] = { rank, lvl }: an object to use, or
 -- an item only objects give, among elites; forge-data codex/elites.rs) ->
@@ -577,6 +585,11 @@ local function questChain(questId, player, avoid)
 end
 
 function Lookup.AcceptPre(goal, q)
+	-- What to know about taking it (the Codex's howAccept, our public words: Rabine Saturna offers A Reliquary
+	-- of Purity only after a visit inside Dire Maul, #4898): on the accept, not the step's note, which goes
+	-- with the objectives and may be a later step.
+	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and q.howAccept or nil
+	if how then goal.note = goal.note and (how .. " " .. goal.note) or how end
 	local all, any = q and q.pre or nil, q and q.preAny or nil
 	local titles
 	local function title(id)
@@ -850,6 +863,7 @@ local function questStep(q, from, isTarget, opts)
 				-- use-item-on-mob mechanic). The engine then says Use. A tame
 				-- (Taming the Beast) stays a kill the engine words as Tame.
 				local goal = { target = target, npc = not credit and o.id or nil, logLine = credit or nil, quest = q.id, oi = oi, count = count, title = q.title, group = eliteGroup(npc) }
+				if not credit then goal.npcFaction = Lookup.NpcSide(npc) end
 				if not summon and type(o.useItem) == "number" and o.useItem > 0 and not o.tame then
 					goal.t = "use"
 					goal.item = o.useItem
@@ -1014,6 +1028,26 @@ local function rewardQuestFor(itemId, count, player, self)
 	return nil
 end
 
+local function reputationStep(faction, standing, points)
+	local f = Codex().Faction(faction)
+	local name = f and f.name or (L["Faction"] .. " " .. faction)
+	return { title = name, goals = {
+		{ t = "rep", faction = faction, factionName = name, standing = standing, points = points },
+	} }
+end
+
+local function pickupReputationStep(q)
+	local gate = q.acceptRep
+	local K = ns.Compat
+	if not gate or K.IsOnQuest(q.id) or K.IsQuestCompleted(q.id) then return nil end
+	local standing, value, barMin = K.GetFactionStanding(gate.faction)
+	if standing and (standing > gate.standing or
+		(standing == gate.standing and (not gate.points or (value - barMin) >= gate.points))) then
+		return nil
+	end
+	return reputationStep(gate.faction, gate.standing, gate.points)
+end
+
 -- Steps for a quest and its unfinished prerequisites; a quest started from an
 -- item gets that item first (startItemGoal), and an item objective only
 -- another quest's reward gives gets that quest's steps first
@@ -1043,6 +1077,10 @@ local function questSteps(questId, player, from, visiting)
 		local step, err = questStep(q, from, q.id == questId, opts)
 		if not step then return nil, err end
 		local first = step.goals[1]
+		if first and first.t ~= "note" then
+			local rep = pickupReputationStep(q)
+			if rep then steps[#steps + 1] = rep end
+		end
 		local get = first and first.t == "accept" and first.item and startItemGoal(q, from)
 		if get then table.insert(step.goals, 1, get) end
 		steps[#steps + 1] = step
@@ -1367,13 +1405,7 @@ local function purchaseSteps(item, npcId, purchase)
 	local steps = {}
 	if type(item) ~= "table" then return steps end
 	local faction, standing = Lookup.PurchaseRep(item, npcId, purchase)
-	if faction then
-		local f = Codex().Faction(faction)
-		local name = f and f.name or (L["Faction"] .. " " .. faction)
-		steps[#steps + 1] = { title = name, goals = {
-			{ t = "rep", faction = faction, factionName = name, standing = standing },
-		} }
-	end
+	if faction then steps[#steps + 1] = reputationStep(faction, standing) end
 	if not purchase then return steps end
 	if item.reqSkill and item.reqSkillRank then
 		local name = Lookup.ProfessionName(item.reqSkill) or L["Profession"]
@@ -1415,7 +1447,7 @@ builders.drop = function(ctx, row)
 	local steps, err = dropSteps(ctx, row)
 	if not steps then return nil, err end
 	local inst = row.instance and C.Instance(row.instance)
-	local kill = { t = "kill", target = npc.name, npc = npc.id, optional = true }
+	local kill = { t = "kill", target = npc.name, npc = npc.id, npcFaction = Lookup.NpcSide(npc), optional = true }
 	local collect = { t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }
 	local step = { title = npc.name, goals = {} }
 	if row.chance then step.note = L["Drop chance"] .. " " .. percent(row.chance) end
@@ -1545,7 +1577,10 @@ builders.spawn = function(ctx, row)
 	local goals = { at({ t = "goto", text = ctx.name }, row) }
 	local e = ctx.entity
 	if ctx.kind == "rare" or (e and e.rare) then
-		goals[2] = at({ t = "kill", target = e.name, npc = e.id, optional = true }, row)
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e), optional = true }, row)
+	elseif ctx.kind == "npc" and e and Lookup.HostileNpc(e, ctx.player) then
+		-- A manual kill keeps the farm open after reaching the spawn.
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e) }, row)
 	elseif ctx.kind == "object" or ctx.kind == "treasure" then
 		goals[2] = at({ t = "interact", object = e.id, objName = e.name, optional = true }, row)
 	end

@@ -19,9 +19,19 @@ notes). The list, with each language's status and translators, is
   American Spanish (`esMX`, CDVolvik), French (`frFR`, Yendi).
 - **ai**: made by a machine. On that client, Options > About says so and
   links to the Discord. Spanish of Spain (`esES`), Korean (`koKR`), Brazilian
-  Portuguese (`ptBR`), Russian (`ruRU`), Chinese (`zhCN`, `zhTW`). An AI-made
-  language may name translators who reviewed part of it (`zhCN`: 山猫, the
-  Westfall guide).
+  Portuguese (`ptBR`), Russian (`ruRU`), Turkish (`trTR`, mesutaltuncu),
+  Chinese (`zhCN`, `zhTW`). An AI-made language may name translators who
+  reviewed part of it (`zhCN`: 山猫, the Westfall guide; `trTR`: FurkanZhlp,
+  a native speaker's corrections).
+
+Turkish has no game client: a player picks it with `/polestar language trTR`
+(Options > Setup > General > Language). Its folder holds the interface strings
+and the guide texts only; the game's names (quests, NPCs, places) stay the
+client's, and Polestar's windows use Fira Sans for it, as the game's Latin font
+has no ğ, ş, ı or İ. `Polestar_Language` keeps the choice where Polestar reads
+it while its files load, so the texts read then (the sidebar, the tabs,
+Travel's leg labels, key binding names) are Turkish too, from the /reload
+after the choice (one more for a choice made before Polestar_Language came).
 
 Spain's and Latin America's clients use different words for game terms
 (mazmorra, calabozo), so `esES` and `esMX` are separate files. English clients
@@ -235,16 +245,21 @@ player has seen them, and `objective:<quest>`, a dungeon quest's objective
 text no source has for its event objective, which the Dungeons page then shows
 as the quest data's English objective lines; `same-as-english`: every source names it as in
 English, which `forge data names` records in `data/local/names-same-as-english.json`
-for the baseline), and texts as `"text:<the text>"` whose English a
-translation keeps (`kept-english`). A text whose only English is such is no
-finding.
+for the baseline), texts as `"text:<the text>"` whose English a
+translation keeps (`kept-english`), and texts as `"backlog:<the text>"`
+(`backlog`): the English each language showed when its check started, an
+interface string or guide text not translated yet, English in the code, a
+name shown without asking `Polestar.Names`. A backlog text passes only as it
+stood: translate it, or fix its code, and its entry goes. A text whose only
+English is such is no finding.
 
 It fails (exit 1) on any finding, on a scene that stops with an error, and on
 a baseline entry that no longer shows in English in scenes that all ran (so the file only shrinks: remove the
 entry, or run with `--update-baseline`, which also adds the names and kept
 texts a new guide leaves in English, and never takes English from the code
-or an untranslated string or guide text). `npm test` runs a part of it
-(the forge-i18n tests, `rust/crates/forge-i18n/tests/i18n/leaks.rs`: Russian and Simplified Chinese; the guide window
+or an untranslated string or guide text unless `--backlog` asks for it, once,
+when a language's check starts). `npm test` runs a part of it
+(the forge-i18n tests, `rust/crates/forge-i18n/tests/i18n/leaks.rs`: all nine languages; the guide window
 on three guides, Options, the picker, and Lookup, Dungeons and Rares where
 the Codex and quest database are built), and plants English to show the
 check finds it: an interface string "translated" as its English, English the

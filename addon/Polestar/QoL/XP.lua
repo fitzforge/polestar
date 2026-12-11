@@ -139,7 +139,7 @@ local function readClient()
 end
 
 local function closeLevel(s, level)
-	s.splits[level] = {
+	local sp = {
 		seconds = floor((s.levelSeconds or 0) + 0.5),
 		xp = s.levelXP or 0,
 		kills = s.levelKills or 0,
@@ -147,6 +147,8 @@ local function closeLevel(s, level)
 		at = GetServerTime and GetServerTime() or nil,
 		partial = s.partial,
 	}
+	s.splits[level] = sp
+	return sp
 end
 
 local function killSample(a)
@@ -158,6 +160,16 @@ local function killSample(a)
 end
 
 local function enabled() return QoL.On("xpTracker") end
+
+-- "1 kill", "12 kills"; "1 quest", "3 quests".
+local function killCount(n) return n == 1 and L["1 kill"] or format(L["%d kills"], n) end
+local function questCount(n) return n == 1 and L["1 quest"] or format(L["%d quests"], n) end
+
+-- Private local chat line on reaching a new level after a whole tracked level (#6034).
+local function announceLevel(newLevel, sp)
+	if not (enabled() and sp and not sp.partial) then return end
+	ns.Notice(format(L["Level %d in %s, %s, %s."], newLevel, QoL.Duration(sp.seconds), killCount(sp.kills), questCount(sp.quests)))
+end
 
 ---------------------------------------------------------------------------
 -- Events
@@ -204,17 +216,19 @@ local function onXP()
 	tick()
 	local s = levelState()
 	local d = 0
+	local leveled, sp
 	if last.level then
 		if level > last.level or xp < last.xp then
 			-- Levelled (UnitLevel can lag one event behind; XP never drops otherwise).
 			local newLevel = max(level, last.level + 1)
 			local carry = max(0, last.xpMax - last.xp)
 			s.levelXP = (s.levelXP or 0) + carry
-			closeLevel(s, last.level)
+			sp = closeLevel(s, last.level)
 			freshLevel(s, newLevel, false)
 			d = carry + xp
 			s.levelXP = xp
 			level = newLevel
+			leveled = newLevel
 		else
 			d = xp - last.xp
 			s.levelXP = (s.levelXP or 0) + d
@@ -226,6 +240,33 @@ local function onXP()
 		pushGain(now(), d)
 		classify(d)
 	end
+	if leveled then announceLevel(leveled, sp) end
+	fireUpdate()
+end
+
+local function onLevelUp(_, level)
+	level = readable(level)
+	if not (last.level and type(level) == "number" and level > last.level) then return end
+	local _, xp, xpMax = readClient()
+	xp, xpMax = xp or 0, xpMax or 0
+	tick()
+	local s = levelState()
+	local carry = max(0, last.xpMax - last.xp)
+	s.levelXP = (s.levelXP or 0) + carry
+	local sp = closeLevel(s, last.level)
+	freshLevel(s, level, false)
+	-- UnitXP/UnitXPMax may already be on the new level, or still on the old one until PLAYER_XP_UPDATE.
+	local wrapped = xp < last.xp or xpMax ~= last.xpMax or xp == 0
+	local newXP = wrapped and xp or 0
+	local d = carry + newXP
+	s.levelXP = newXP
+	last.level, last.xp, last.xpMax = level, newXP, xpMax
+	if d > 0 then
+		session.xp = session.xp + d
+		pushGain(now(), d)
+		classify(d)
+	end
+	announceLevel(level, sp)
 	fireUpdate()
 end
 
@@ -286,6 +327,7 @@ ns.OnLogin(start)
 ns.RegisterEvent("PLAYER_XP_UPDATE", function(_, unit)
 	if unit == nil or unit == "player" then onXP() end
 end)
+ns.RegisterEvent("PLAYER_LEVEL_UP", onLevelUp)
 ns.RegisterEvent("QUEST_TURNED_IN", onTurnedIn)
 ns.RegisterEvent("CHAT_MSG_COMBAT_XP_GAIN", onKillMessage)
 ns.RegisterEvent("UPDATE_EXHAUSTION", onExhaustion)
@@ -349,10 +391,6 @@ local function short(n)
 end
 XP.Short = short
 
--- "1 kill", "12 kills"; "1 quest", "3 quests".
-local function kills(n) return n == 1 and L["1 kill"] or format(L["%d kills"], n) end
-local function quests(n) return n == 1 and L["1 quest"] or format(L["%d quests"], n) end
-
 -- One line for chat or a compact footer.
 function XP.Summary(st)
 	st = st or XP.GetStats()
@@ -362,28 +400,44 @@ function XP.Summary(st)
 		parts[#parts + 1] = format(L["%s XP/h"], short(st.rate))
 		parts[#parts + 1] = format(L["%s to level"], QoL.Duration(st.timeToLevel))
 	end
-	if st.killsToLevel then parts[#parts + 1] = kills(st.killsToLevel) end
+	if st.killsToLevel then parts[#parts + 1] = killCount(st.killsToLevel) end
 	if st.rested > 0 then parts[#parts + 1] = format(L["rested %s"], short(st.rested)) end
 	return table.concat(parts, " · ")
 end
 
-ns.RegisterCommand("xp", function()
+-- /polestar xp: the summary, the session and the newest SPLITS_SHOWN levels;
+-- /polestar xp all: every saved level and their sum.
+local SPLITS_SHOWN = 5
+
+ns.RegisterCommand("xp", function(arg)
 	local st = QoL.GetXPStats()
 	if not st then
 		ns.Print(L["The XP tracker is off (Settings > Quality of Life > Leveling)."])
 		return
 	end
+	local all = (arg or ""):lower() == "all"
 	ns.Print(XP.Summary(st))
 	ns.Print(format(L["Session: %s XP in %s (%s XP/h), %s, %s"], short(st.sessionXP),
-		QoL.Duration(st.sessionSeconds), short(st.sessionRate), kills(st.sessionKills), quests(st.sessionQuests)))
-	local shown = 0
+		QoL.Duration(st.sessionSeconds), short(st.sessionRate), killCount(st.sessionKills), questCount(st.sessionQuests)))
+	local shown, more, seconds, nKills, nQuests = 0, 0, 0, 0, 0
 	for lvl = st.level - 1, 1, -1 do
 		local sp = st.splits[lvl]
 		if sp then
-			ns.Print(format(L["Level %d: %s, %s, %s%s"], lvl, QoL.Duration(sp.seconds), kills(sp.kills), quests(sp.quests),
-				sp.partial and L[" (partial)"] or ""))
-			shown = shown + 1
-			if shown >= 5 then break end
+			if all or shown < SPLITS_SHOWN then
+				ns.Print(format(L["Level %d: %s, %s, %s%s"], lvl, QoL.Duration(sp.seconds), killCount(sp.kills), questCount(sp.quests),
+					sp.partial and L[" (partial)"] or ""))
+				shown = shown + 1
+				seconds, nKills, nQuests = seconds + (sp.seconds or 0), nKills + (sp.kills or 0), nQuests + (sp.quests or 0)
+			else
+				more = more + 1
+			end
 		end
+	end
+	if more > 0 then
+		ns.Print(format(more == 1 and L["1 earlier level saved: /polestar xp all"] or L["%d earlier levels saved: /polestar xp all"], more))
+	elseif all and shown == 0 then
+		ns.Print(L["No finished level saved yet: each level is saved when you reach the next."])
+	elseif all and shown > 1 then
+		ns.Print(format(L["%d levels: %s, %s, %s"], shown, QoL.Duration(seconds), killCount(nKills), questCount(nQuests)))
 	end
 end, L["XP per hour, time to level and level splits"], true)

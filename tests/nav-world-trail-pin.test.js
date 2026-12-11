@@ -91,3 +91,60 @@ emit({ pin = pinAt(), quest = game.quest })`, 'PolestarCharDB = { trailPin = { 9
 	assert.equal(out.pin, false);
 	assert.equal(out.quest, 376);
 });
+
+test('multi-leg route without WaypointUI: ground trail places and tracks the current leg stop, then advances to the target (#5889)', () => {
+	const [out] = run(`
+Polestar.Set("nav.navRouting", false)
+Polestar.Set("nav.worldTrail", true)
+N.RegisterTravelData({ portals = { { id = "gate", name = "Far Gate portal", seconds = 5,
+	a = { "West Portal", 0, 0, 900, 9000, 5, 50 }, b = { "Far Gate", 1, 0, -400, 9001, 90, 50 } } } })
+game.quest = 376
+nav.place(0, 850)
+N.SetTarget(9001, 80, 60, "Farland Target")
+local onStop = {
+	map = game.pin and game.pin.uiMapID or false,
+	x = game.pin and game.pin.position.x or false,
+	y = game.pin and game.pin.position.y or false,
+	tracking = game.tracking,
+	owns = N.bridges.OwnsPin(),
+	savedMap = PolestarCharDB and PolestarCharDB.trailPin and PolestarCharDB.trailPin[1] or false,
+}
+nav.place(0, 899); N.Sample() -- at the portal
+nav.place(0, -400, 1); N.Sample() -- through the portal onto the target's continent
+local onTarget = {
+	map = game.pin and game.pin.uiMapID or false,
+	x = game.pin and game.pin.position.x or false,
+	y = game.pin and game.pin.position.y or false,
+	tracking = game.tracking,
+	owns = N.bridges.OwnsPin(),
+	savedMap = PolestarCharDB and PolestarCharDB.trailPin and PolestarCharDB.trailPin[1] or false,
+}
+Polestar.Set("nav.worldTrail", false)
+emit({ onStop = onStop, onTarget = onTarget, off = { pin = pinAt(), tracking = game.tracking, quest = game.quest } })`);
+	assert.deepEqual(out.onStop, { map: 9000, x: 0.05, y: 0.5, tracking: true, owns: true, savedMap: 9000 });
+	assert.deepEqual(out.onTarget, { map: 9001, x: 0.8, y: 0.6, tracking: true, owns: true, savedMap: 9001 });
+	assert.deepEqual(out.off, { pin: false, tracking: false, quest: 376 });
+});
+
+test('multi-leg route without WaypointUI: nav.blizzardWaypoint keeps the #1741 target pin when trail is off, and tracks the stop when trail is on (#5889)', () => {
+	const [out] = run(`
+Polestar.Set("nav.navRouting", false)
+Polestar.Set("nav.blizzardWaypoint", true)
+N.RegisterTravelData({ portals = { { id = "gate", name = "Far Gate portal", seconds = 5,
+	a = { "West Portal", 0, 0, 900, 9000, 5, 50 }, b = { "Far Gate", 1, 0, -400, 9001, 90, 50 } } } })
+nav.place(0, 850)
+N.SetTarget(9001, 80, 60, "Farland Target")
+local trailOff = { map = game.pin and game.pin.uiMapID or false, tracking = game.tracking }
+Polestar.Set("nav.worldTrail", true)
+local trailOn = { map = game.pin and game.pin.uiMapID or false, x = game.pin and game.pin.position.x or false, tracking = game.tracking, owns = N.bridges.OwnsPin() }
+-- Player puts their own pin down before the leg advances: refresh must not steal it.
+local theirs = { uiMapID = 9000, position = CreateVector2D(0.2, 0.3) }
+game.pin = theirs
+nav.place(0, 899); N.Sample()
+nav.place(0, -400, 1); N.Sample()
+local keptTheirs = game.pin == theirs
+emit({ trailOff = trailOff, trailOn = trailOn, keptTheirs = keptTheirs })`);
+	assert.deepEqual(out.trailOff, { map: 9001, tracking: false });
+	assert.deepEqual(out.trailOn, { map: 9000, x: 0.05, tracking: true, owns: true });
+	assert.equal(out.keptTheirs, true);
+});

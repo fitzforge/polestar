@@ -431,7 +431,7 @@ first.
 | `forge data travel` | `data/forever/travel.json`, `addon/Polestar/Nav/TravelData.lua`, `addon/Polestar/Maps/FlightPaths.lua`; the local `Polestar_Travel` addon when `data/local/crossings.json` exists | flight paths (the Classic Era client's, as they are, and the flight points the Forever client adds with their flights), boats and zeppelins with their timetables, inns, zone crossings (`data/crossings.json`), recorded paths, and the walking grid (`--grid DIR`, or `--grid none`) |
 | `forge data professions` | `data/forever/professions.json` (or `--out FILE`); `--check` writes nothing and fails when the data folder's file is not this build of it (`forge release pack` checks the same, RELEASING.md step 2) | the game's profession tables, items, NPCs and vendor stock |
 | `forge data dungeons` | `data/forever/dungeons.json` (or `--out FILE`) | a dungeon journal addon installed in your client (`--source DIR`); only facts (ids, names, levels, places, rewards, chains), none of its text |
-| `forge data codex` | `data/forever/codex/*.json` and `addon/Polestar_Codex` | `data/forever`, the game's tables, Polestar's guides and curated tables, the recorded item sources `data/codex/recorded.json` (`--recordings DIR` rewrites it first from a recordings folder) |
+| `forge data codex` | `data/forever/codex/*.json` and `addon/Polestar_Codex` | `data/forever`, the game's tables with the server's hotfix rows (`data/sources/hotfix/<build>/`, from `forge gamedata hotfix`, as `forge data gear` reads them; Classic Era's rows only for items neither has nor deleted; `meta.json`'s sources name the hotfix build and what it changed per table), Polestar's guides and curated tables, the recorded item sources `data/codex/recorded.json` (`--recordings DIR` rewrites it first from a recordings folder) |
 | `forge data gear` | `addon/Polestar_ItemDB/…`, `addon/Polestar/Gear/SpecData.lua`, `data/forever/gear/report.json` | the Forever client's tables (`--build`, cached wago.tools tables) with the server's hotfix rows (`data/sources/hotfix/<build>/`, from `forge gamedata hotfix`), the Codex (`data/forever/codex`: which quests reward which gear), Polestar's item database and weights |
 | `forge data sim-inputs --out DIR` | the game-table and server-fact files the simulator's world reads beside `data/forever`, in the `data/sources` layout | the installed client (or the cached tables) and the cached server facts |
 | `forge data extracts --out DIR` | the server-fact extracts, rebuilt from the pinned database dump in `data/sources` | for checking the cached extracts |
@@ -465,7 +465,7 @@ build. A recorded fact changes what the Codex says only once enough people back 
 inputs it merges the installed AtlasLoot (GPL-2.0) and RareScanner (no redistribution) and
 `data/forever/dungeons.json`, and it skips the cached web facts. It writes to
 `data/local/codex-extras` and `data/local/codex-extras/Polestar_Codex` unless you pass `--out` and
-`--pack`. Its meta says `localExtras`, its `LICENSE-DATA.txt` says not to share it, and `forge pack`
+`--pack`. Its meta says `localExtras`, its `LICENSE-DATA.txt` says not to share it, and `forge release pack`
 refuses it. A release build compares itself with this build when it exists (`meta.parity`).
 
 `forge build` runs the data stage itself: it runs the data build, then the travel, trainers and
@@ -632,6 +632,10 @@ pair of steps is read for its ids too: a `collect` step with an NPC `target`, an
 followed by a `use-item` step with no target, makes each of the quest's event objectives a use of the
 second step's item, with the gather before it (Powering the Pylons, 96018: four Coalesced Mana
 Crystals from the Unstable Mana Rifts before each pylon, then the Pile of Pylon Parts at it).
+Without that pair, a `use-item` step with an NPC `target` makes each event objective a use of its
+item, with nothing gathered, when every `use-item` step of the quest names that one item (Rot and
+Regret, 93404: "Woodwyrd extinguished" is the Vial of Earth Song Water used on Woodwyrd); a quest
+whose steps use other items too says nothing about which one an event is.
 
 Hand-checked fixes that win over every layer and always drive the route live in
 `forever-db/corrections/mechanics.json`, by quest id, each with its `source` and `note`: `params`

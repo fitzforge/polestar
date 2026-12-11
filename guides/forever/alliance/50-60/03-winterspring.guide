@@ -10,6 +10,8 @@ pitch Everlook first, then Un'Goro, then Felwood and Winterspring again.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: kept at Ironforge, not Everlook: the Plaguelands guide's way to Chillwind Camp starts from Ironforge
+# (the Southshore flight).
 # Order (0.4.3 fix round): Donova's camp in western Winterspring (Gregan's elixir for The Videre Elixir, the
 # Frostfire furbolgs at 53-55) and Felpaw Village's cauldron on the way out by Talonbranch Glade; Ratchet and
 # Gadgetzan (Gaeriyan's grave), Un'Goro Crater's second visit (Linken and J.D. Collie, the pylons, the expedition,
@@ -199,6 +201,19 @@ step Northern Pylon
 step A-Me 01
   tip Ride east to Ironstone Plateau, where the robot stands among the gorillas. Stay out of the deep cave there.
   turnin 4243                         -- Below ground
+
+step A-Me 01, with a Mithril Casing
+  when has 10561
+  tip A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.
+  accept 4244                         -- A-Me 01
+  turnin 4244
+
+step Escort A-Me 01
+  when turnedin 4244
+  tip Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.
+  accept 4245                         -- A-Me 01
+  complete 4245
+  turnin 4245                         -- Karna Remtravel, Marshal's Refuge
 
 step Ironstone Plateau: kill these as you meet them
   when onquest 4289
@@ -472,11 +487,13 @@ step Timbermaw Hold
 
 step Kernda
   when onquest 8470
+  when rep "Timbermaw Hold" Neutral
   tip Kernda stands just inside the Timbermaw Hold cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it.
   turnin 8470                         -- Kernda: walks around here: look inside the circle on the map
 
 step Kernda
   when onquest 8471
+  when rep "Timbermaw Hold" Neutral
   turnin 8471                         -- Kernda: walks around here: look inside the circle on the map
 
 step Meilosh

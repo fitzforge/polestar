@@ -46,13 +46,11 @@ return {
 
 	-- Step 8: Unfriendly to Neutral
 	["Unfriendly to Neutral"] = "Unfreundlich bis Neutral",
-	-- {quest:8464} Winterfall Activity · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village
+	-- {quest:8464} Winterfall Activity · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village · {item:21383} Winterfall Spirit Beads
 	-- was: ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "Von Unfreundlich bis Neutral sind es 3.000: nach diesen Quests etwa 540 weitere Kills. Drei Lager: das nördliche Deadwood an der Mündung des Tunnels bei {zone:1448}; die Winterquell-Lager um {area:2246} und {area:2243}, knapp südlich und südöstlich von {npc:11556} (Pathfinders geben 6 pro Kill, Den Watchers und Totemics 5, der kürzeste Weg zu einer Abgabe); und {area:2244} im Osten. Such dir das am wenigsten überfüllte aus. Behalte alle Federn und Perlen."
-	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "",
+	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers; {item:21383} do not drop until {quest:8464} is handed in."] = "",
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	["Deadwood Headdress Feathers: keep them"] = "Deadwood Headdress Feathers: behalte sie",
-	-- {item:21383} Winterfall Spirit Beads
-	["{item:21383}: keep them"] = "{item:21383}: behalte sie",
 	-- {area:2246} Frostfire Hot Springs
 	-- plural, as words: Winterfall Pathfinders = {npc:7442} Winterfall Pathfinder
 	["Winterfall Pathfinders, {area:2246}"] = "Winterquell-Pathfinders, {area:2246}",
@@ -161,48 +159,60 @@ return {
 	-- {npc:9462} Chieftain Bloodmaw
 	["{npc:9462} (55-56) leads the Deadwood of Felpaw Village, just west of the tunnel."] = "{npc:9462} (55-56) führt die Totenwaldfelle von Teufelspfotendorf, direkt westlich des Tunnels.",
 
-	-- Step 37: Gorn One Eye
-	-- {zone:1447} Azshara · {npc:235892} Prince Halanox
-	["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "Seine nächste Aufgabe, „Gegenoffensive der Schwarzmaul“, schickt dich zurück nach {zone:1447} gegen {npc:235892}, einen Elite der Stufe 55: Nimm einen Freund mit.",
+	-- Step 38: Blackmaw Counter-Offensive
+	-- {npc:11555} Gorn One Eye · {zone:1447} Azshara · {npc:235892} Prince Halanox
+	["{npc:11555}'s next task sends you back to {zone:1447} against {npc:235892}, a level 55 elite: grouping up is advised."] = "",
 
-	-- Step 38: Winterfall Village
-	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {item:21383} Winterfall Spirit Beads · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
-	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} liegt im Osten von {zone:1452}, direkt hinter {area:2255}. Behalte jedes {item:21383}, das du plünderst (später je 10 Ruf). Die Schamanen, Den Watchers und Ursas teilen ihre Spawnpunkte, töte also jeden Furbolg im Dorf, damit die, die du brauchst, erscheinen; weitere Ursas laufen auf dem Kamm südwestlich des Dorfes. {npc:10199} (selten) und {npc:10738}, in der Höhle im hinteren Teil, geben 25 bis Ehrfürchtig. Allianz: Winterfall Intrusion der Wintersäblerausbilder verlangt dieselben Schamanen und Ursas.",
+	-- Step 39: Prince Halanox
+	-- {npc:235892} Prince Halanox · {area:16234} Legashi Stronghold · {area:1225} Ursolan
+	["{npc:235892} is elite (level 55) and waits in the {area:16234}, east of {area:1225}: grouping up is advised."] = "",
+	-- {item:235518} Timbermaw War Banner
+	["{item:235518}: where players' recordings saw the objective done"] = "",
+
+	-- Step 40: Gatekeeper Rageroar
+	-- {area:1225} Ursolan · {npc:236573} Gatekeeper Rageroar · {area:1216} Blackmaw Hold
+	["Back west to {area:1225}. {npc:236573} takes the victory and then offers Blackmaw Reclamation, the {area:1216} dungeon quest."] = "",
+
+	-- Step 41: Winterfall Village
+	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
+	-- was: ["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} liegt im Osten von {zone:1452}, direkt hinter {area:2255}. Behalte jedes {item:21383}, das du plünderst (später je 10 Ruf). Die Schamanen, Den Watchers und Ursas teilen ihre Spawnpunkte, töte also jeden Furbolg im Dorf, damit die, die du brauchst, erscheinen; weitere Ursas laufen auf dem Kamm südwestlich des Dorfes. {npc:10199} (selten) und {npc:10738}, in der Höhle im hinteren Teil, geben 25 bis Ehrfürchtig. Allianz: Winterfall Intrusion der Wintersäblerausbilder verlangt dieselben Schamanen und Ursas."
+	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "",
 	-- {npc:10199} Grizzle Snowpaw
 	["{npc:10199}, rare"] = "{npc:10199}, selten",
 	-- {npc:10738} High Chief Winterfall
 	["{npc:10738}, elite"] = "{npc:10738}, Elite",
 
-	-- Step 39: Back to Salfa
+	-- Step 42: Back to Salfa
 	-- {npc:11556} Salfa
 	["Back to {npc:11556}"] = "Zurück zu {npc:11556}",
-	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa
-	["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} und {quest:8469} sind jetzt offen: 50 Ruf für 5 Federn oder 5 Perlen, beliebig oft. Gib sie noch nicht ab.",
+	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa · {item:21383} Winterfall Spirit Beads
+	-- was: ["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} und {quest:8469} sind jetzt offen: 50 Ruf für 5 Federn oder 5 Perlen, beliebig oft. Gib sie noch nicht ab."
+	["{quest:8466}, {quest:8467} and {quest:8469} are open now, so {item:21383} start dropping: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "",
 
-	-- Step 40: Neutral to Friendly
+	-- Step 43: Neutral to Friendly
 	["Neutral to Friendly"] = "Neutral bis Freundlich",
 	["Neutral to Friendly is 3,000: 600 kills. Keep all feathers and beads."] = "Von Neutral bis Freundlich sind es 3.000: 600 Kills. Behalte alle Federn und Perlen.",
 
-	-- Step 41: Meilosh
+	-- Step 44: Meilosh
 	-- {npc:11557} Meilosh · {zone:1448} Felwood · {item:13484} Recipe: Transmute Earth to Water · {item:22392} Formula: Enchant 2H Weapon - Agility · {item:20253} Pattern: Warbear Harness · {item:15065} Warbear Woolies · {quest:6031} Runecloth · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["{npc:11557} stands in the tunnel, near its {zone:1448} mouth. From Friendly he sells: {item:13484} (1 gold 50 silver), {item:22392} (2 gold 50 silver), {item:20253} (1 gold 60 silver) and {item:15065} (2 gold). He also takes 30 {quest:6031} once for 100 reputation and a choice of shoulders or gauntlets, and Tailors with skill 290 can bring him 2 {item:14342} for 100 more and the {item:15802} pattern."] = "{npc:11557} steht im Tunnel, nahe der Mündung bei {zone:1448}. Ab Freundlich verkauft er: {item:13484} (1 Gold 50 Silber), {item:22392} (2 Gold 50 Silber), {item:20253} (1 Gold 60 Silber) und {item:15065} (2 Gold). Er nimmt außerdem einmalig 30 {quest:6031} für 100 Ruf und die Wahl zwischen Schultern oder Handschuhen, und Schneider mit Fertigkeit 290 können ihm 2 {item:14342} für 100 mehr und das Muster {item:15802} bringen.",
 
-	-- Step 42: Runecloth for Meilosh
+	-- Step 45: Runecloth for Meilosh
 	-- {quest:6031} Runecloth · {npc:11557} Meilosh
 	["{quest:6031} for {npc:11557}"] = "{quest:6031} für {npc:11557}",
 	-- {quest:6031} Runecloth
 	["{quest:6031} drops from the humanoids of the level 50-60 zones, the Deadwood and Winterfall furbolgs among them."] = "{quest:6031} fällt von den Humanoiden der Zonen der Stufen 50-60, darunter die Deadwood- und Winterquell-Furbolgs.",
 
-	-- Step 43: Sacred Cloth
+	-- Step 46: Sacred Cloth
 	-- {npc:11557} Meilosh · {item:14342} Mooncloth · {item:15802} Mooncloth Boots
 	["Tailors with skill 290: {npc:11557} takes 2 {item:14342} once for 100 reputation and teaches the {item:15802}."] = "Schneider mit Fertigkeit 290: {npc:11557} nimmt einmalig 2 {item:14342} für 100 Ruf an und lehrt das {item:15802}.",
 
-	-- Step 44: Friendly to Honored
+	-- Step 47: Friendly to Honored
 	["Friendly to Honored"] = "Freundlich bis Wohlwollend",
 	-- {npc:11557} Meilosh · {item:19445} Formula: Enchant Weapon - Agility · {item:19202} Pattern: Heavy Timbermaw Belt · {item:19044} Might of the Timbermaw · {skill:165} Leatherworking · {item:19047} Wisdom of the Timbermaw · {skill:197} Tailoring
 	["Friendly to Honored is 6,000: 1,200 kills. Keep all feathers and beads. Honored opens at {npc:11557}: {item:19445} (3 gold), and for 2 gold 20 silver each {item:19202} and {item:19044} ({skill:165}) and {item:19047} ({skill:197})."] = "Von Freundlich bis Wohlwollend sind es 6.000: 1.200 Kills. Behalte alle Federn und Perlen. Wohlwollend öffnet bei {npc:11557}: {item:19445} (3 Gold), und für je 2 Gold 20 Silber {item:19202} und {item:19044} ({skill:165}) und {item:19047} ({skill:197}).",
 
-	-- Step 45: Honored to Revered
+	-- Step 48: Honored to Revered
 	["Honored to Revered"] = "Von Wohlwollend bis Respektvoll",
 	["Honored to Revered is 12,000: 2,400 kills, the last ones that count. Kills stop at 11,999 of 12,000 Honored and never tip you into Revered: when they stop, hand in one set of 5 feathers or beads to cross over. Saving every feather and bead pays off now: about 4,800 kills from the start to the end of Honored leave you with about 2,100 feathers and beads, and that is all of Revered to Exalted. Turning them in early would cost you about 2,400 more kills."] = "Von Wohlwollend bis Respektvoll sind es 12.000: 2.400 Kills, die letzten, die zählen. Kills hören bei 11.999 von 12.000 Wohlwollend auf und kippen dich nie in Respektvoll: Wenn sie aufhören, gib einen Satz von 5 Federn oder Perlen ab, um hinüberzukommen. Jetzt zahlt es sich aus, jede Feder und jede Perle aufgehoben zu haben: etwa 4.800 Kills vom Start bis zum Ende von Wohlwollend lassen dir etwa 2.100 Federn und Perlen, und das ist ganz Respektvoll bis Ehrfürchtig. Sie früh abzugeben würde dich etwa 2.400 Kills mehr kosten.",
 	-- {item:19445} Formula: Enchant Weapon - Agility · {skill:333} Enchanting
@@ -212,7 +222,7 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: or 5 beads"] = "{quest:8469}: oder 5 Perlen",
 
-	-- Step 46: Revered to Exalted
+	-- Step 49: Revered to Exalted
 	["Revered to Exalted"] = "Von Respektvoll bis Ehrfürchtig",
 	-- {npc:15395} Nafien · {npc:11554} Grazle · {npc:11556} Salfa · {npc:14342} Ragepaw · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall · {npc:11557} Meilosh · {item:19204} Pattern: Heavy Timbermaw Boots · {item:19049} Timbermaw Brawlers · {skill:165} Leatherworking · {item:19050} Mantle of the Timbermaw · {skill:197} Tailoring
 	["Kills stopped at the end of Honored. Revered to Exalted is 21,000: 420 turn-ins, 2,100 feathers and beads. Hand in the feathers to {npc:15395} at the tunnel or {npc:11554} in the south, the beads to {npc:11556}, five at a time. The named furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) still count. Revered opens at {npc:11557}, for 4 gold each: {item:19204} and {item:19049} ({skill:165}) and {item:19050} ({skill:197})."] = "Die Kills haben am Ende von Wohlwollend aufgehört. Von Respektvoll bis Ehrfürchtig sind es 21.000: 420 Abgaben, 2.100 Federn und Perlen. Gib die Federn bei {npc:15395} am Tunnel oder {npc:11554} im Süden ab, die Perlen bei {npc:11556}, je fünf auf einmal. Die benannten Furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) zählen weiter. Respektvoll öffnet bei {npc:11557}, für je 4 Gold: {item:19204} und {item:19049} ({skill:165}) und {item:19050} ({skill:197}).",
@@ -223,11 +233,11 @@ return {
 	-- {quest:8469} Beads for Salfa
 	["{quest:8469}: 5 beads, 50 reputation"] = "{quest:8469}: 5 Perlen, 50 Ruf",
 
-	-- Step 47: The Root of All Evil
+	-- Step 50: The Root of All Evil
 	-- {npc:11555} Gorn One Eye · {npc:11557} Meilosh · {quest:8481} The Root of All Evil · {item:21144} Demon Summoning Torch · {npc:10738} High Chief Winterfall · {npc:15623} Xandivious · {item:21326} Defender of the Timbermaw
 	["At Exalted, {npc:11555}, in the tunnel by {npc:11557}, gives {quest:8481}: his {item:21144}, planted in the mouth of {npc:10738}'s cave, calls the demon {npc:15623} (level 62, elite, a group's fight). The reward is {item:21326}, a trinket that calls a Timbermaw ally, and 200 reputation."] = "Bei Ehrfürchtig gibt {npc:11555} im Tunnel bei {npc:11557} {quest:8481}: Sein {item:21144}, am Eingang der Höhle von {npc:10738} aufgestellt, ruft den Dämon {npc:15623} (Stufe 62, Elite, ein Kampf für eine Gruppe). Die Belohnung ist {item:21326}, ein Schmuckstück, das einen Verbündeten der Holzschlundfeste ruft, und 200 Ruf.",
 
-	-- Step 48: Xandivious
+	-- Step 51: Xandivious
 	-- {area:2244} Winterfall Village · {npc:15623} Xandivious
 	["{area:2244}, the cave at the back, with furbolgs around its mouth. The torch planted there calls {npc:15623}, and the Essence is in his Demon Bag."] = "{area:2244}, die Höhle ganz hinten, mit Furbolgs um den Eingang. Die dort aufgestellte Fackel ruft {npc:15623}, und die Essenz liegt in seinem Dämonenbeutel.",
 	-- {npc:15623} Xandivious
@@ -242,6 +252,7 @@ return {
 	-- ["Feathers to Honored"] = "Federn bis Wohlwollend",
 	-- ["Friendly to Honored is 6,000: 1,200 kills. Keep all feathers and beads. Honored opens at {npc:11557}: {item:19445} (3 gold), and for 2 gold 20 silver each Pattern: {item:19043} and {item:19044} ({skill:165}) and {item:19047} ({skill:197})."] = "Von Freundlich bis Wohlwollend sind es 6.000: 1.200 Kills. Behalte alle Federn und Perlen. Wohlwollend öffnet bei {npc:11557}: {item:19445} (3 Gold), und für je 2 Gold 20 Silber Muster: {item:19043} und {item:19044} ({skill:165}) und {item:19047} ({skill:197}).",
 	-- ["Go through {faction:576} to its {zone:1452} exit; {npc:11556} stands just outside. The quests and kills so far usually reach Unfriendly, and then the Timbermaw let you pass. If they still show red, kill more Deadwood by the tunnel first."] = "Geh durch die {faction:576} zum Ausgang nach {zone:1452}; {npc:11556} steht gleich draußen. Die bisherigen Quests und Kills reichen meist für Unfreundlich, dann lassen dich die Furbolgs der Holzschlundfeste durch. Sind sie noch rot, töte zuerst mehr Totenwaldfelle am Tunnel.",
+	-- ["His next task, Blackmaw Counter-Offensive, sends you back to {zone:1447} against {npc:235892}, a level 55 elite: bring a friend."] = "Seine nächste Aufgabe, „Gegenoffensive der Schwarzmaul“, schickt dich zurück nach {zone:1447} gegen {npc:235892}, einen Elite der Stufe 55: Nimm einen Freund mit.",
 	-- ["Keep turning in feathers and beads until Exalted."] = "Gib weiter Federn und Perlen ab, bis Ehrfürchtig.",
 	-- ["Kills stopped at the end of Honored. Revered to Exalted is 21,000: 420 turn-ins, 2,100 feathers and beads. Hand in the feathers to {npc:15395} at the tunnel or {npc:11554} in the south, the beads to {npc:11556}, five at a time. The named furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) still count. Revered opens at {npc:11557}, for 4 gold each: Pattern: {item:19048} and {item:19049} ({skill:165}) and {item:19050} ({skill:197})."] = "Die Kills haben am Ende von Wohlwollend aufgehört. Von Respektvoll bis Ehrfürchtig sind es 21.000: 420 Abgaben, 2.100 Federn und Perlen. Gib die Federn bei {npc:15395} am Tunnel oder {npc:11554} im Süden ab, die Perlen bei {npc:11556}, je fünf auf einmal. Die benannten Furbolgs (Ror, Bloodmaw, {npc:14342}, {npc:10199}, {npc:10738}) zählen weiterhin. Respektvoll öffnet bei {npc:11557}, für je 4 Gold: Muster: {item:19048} und {item:19049} ({skill:165}) und {item:19050} ({skill:197}).",
 	-- ["The Mosshoof Coursers (52-53) and Thunderhead Skystormers (50-52) graze just east of {area:1225}: bring one low, then use the {item:221199} on it. Three times."] = "Die Mooshufrenner (52-53) und Donnerkopfhimmelsstürmer (50-52) grasen direkt östlich von {area:1225}: Schwäche einen und benutze dann den {item:221199} auf ihn. Dreimal.",
@@ -249,12 +260,15 @@ return {
 	-- ["The northern Deadwood (level 53-55) hold the camps just south of the tunnel. Keep their feathers too."] = "Die nördlichen Totenwaldfelle (Stufe 53-55) halten die Lager gleich südlich des Tunnels. Behalte auch ihre Federn.",
 	-- ["The northern Deadwood camps by the tunnel are the densest feather spot (35% drop chance there). Hand feathers to {npc:15395} at the tunnel, or to {npc:11554} in the south."] = "Die nördlichen Lager der Totenwaldfelle am Tunnel sind der beste Ort für Federn (dort 35 % Dropchance). Gib die Federn bei {npc:15395} am Tunnel oder bei {npc:11554} im Süden ab.",
 	-- ["Unfriendly to Neutral is 3,000: about 540 more kills after these quests. Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers and beads."] = "Von Unfreundlich bis Neutral sind es 3.000: nach diesen Quests etwa 540 weitere Kills. Drei Lager: das nördliche Deadwood an der Mündung des Tunnels bei {zone:1448}; die Winterquell-Lager um {area:2246} und {area:2243}, knapp südlich und südöstlich von {npc:11556} (Pathfinders geben 6 pro Kill, Den Watchers und Totemics 5, der kürzeste Weg zu einer Abgabe); und {area:2244} im Osten. Such dir das am wenigsten überfüllte aus. Behalte alle Federn und Perlen.",
+	-- ["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} liegt im Osten von {zone:1452}, direkt hinter {area:2255}. Behalte jedes {item:21383}, das du plünderst (später je 10 Ruf). Die Schamanen, Den Watchers und Ursas teilen ihre Spawnpunkte, töte also jeden Furbolg im Dorf, damit die, die du brauchst, erscheinen; weitere Ursas laufen auf dem Kamm südwestlich des Dorfes. {npc:10199} (selten) und {npc:10738}, in der Höhle im hinteren Teil, geben 25 bis Ehrfürchtig. Allianz: Winterfall Intrusion der Wintersäblerausbilder verlangt dieselben Schamanen und Ursas.",
 	-- ["{area:2244} sits on the eastern side of {zone:1452}. Keep every {item:21383} you loot: {npc:11556} takes them."] = "Das {area:2244} liegt auf der Ostseite von {zone:1452}. Behalte alle {item:21383}, die du erbeutest: {npc:11556} nimmt sie.",
 	-- ["{area:2244}, the cave at the back. Clear the furbolgs around the mouth first, plant the torch, kill {npc:15623} and loot the Essence from his Demon Bag."] = "{area:2244}, die Höhle im hinteren Teil. Räume zuerst die Furbolgs um die Mündung, pflanze die Fackel, töte {npc:15623} und plündere die Essenz aus seinem Dämonenbeutel.",
 	-- ["{faction:576} starts out Hostile, and its furbolgs in the tunnels attack until you reach Unfriendly. Every Deadwood and Winterfall furbolg you kill raises it, so the quests below pay twice. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:576} beginnt bei Feindselig, und ihre Furbolgs in den Tunneln greifen an, bis du Unfreundlich erreichst. Jeder Furbolg der Totenwaldfelle und der Winterfelle, den du tötest, erhöht ihn, die Quests unten zahlen sich also doppelt aus. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["{faction:576} to Exalted"] = "{faction:576} bis Ehrfürchtig",
 	-- ["{faction:576} to Revered"] = "{faction:576} bis Respektvoll",
+	-- ["{item:21383}: keep them"] = "{item:21383}: behalte sie",
 	-- ["{npc:11556}: Beads for {npc:11556}"] = "{npc:11556}: Perlen für {npc:11556}",
 	-- ["{npc:15395} waits in northern {zone:1448} at the tunnel into {faction:576}."] = "{npc:15395} wartet im nördlichen {zone:1448} am Tunnel zur {faction:576}.",
 	-- ["{npc:15395}: Feathers for {npc:15395}"] = "{npc:15395}: Federn für {npc:15395}",
+	-- ["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} und {quest:8469} sind jetzt offen: 50 Ruf für 5 Federn oder 5 Perlen, beliebig oft. Gib sie noch nicht ab.",
 }

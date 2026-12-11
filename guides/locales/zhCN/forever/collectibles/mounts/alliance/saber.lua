@@ -12,15 +12,15 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "学习骑术",
 	-- {npc:4753} Jartsam · {npc:4730} Lelanai · {area:1658} Cenarion Enclave · {faction:69} Darnassus · {skill:762} Riding · {quest:97074} Learning to Ride
-	["{npc:4753} and {npc:4730}'s sabers are in the {area:1658}'s riding grounds in {faction:69}. At 40 {npc:4753} teaches {skill:762} to Night Elves for 100g (10% less at Honored with {faction:69}). Take {npc:4753}'s quest, {quest:97074}, as you train: it sends you to {npc:4730} for your free first saber. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4753} and {npc:4730}'s sabers are in the {area:1658}'s riding grounds in {faction:69}. At 40 {npc:4753} teaches {skill:762} to Night Elves for 100g (10% less at Honored with {faction:69}). Take {npc:4753}'s quest, {quest:97074}, as you train: it sends you to {npc:4730} for your free first saber. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{npc:4753}和{npc:4730}的豹都在{faction:69}的{area:1658}骑术训练场。暗夜精灵达到40级后，可花100金币向{npc:4753}学习{skill:762}，{faction:69}声望达到尊敬可优惠10%。学骑术时接取{npc:4753}的{quest:97074}，再去找{npc:4730}免费领取第一只豹。其他种族可向本族的骑术训练师学习{skill:762}，并免费领取本族的第一只坐骑。",
 	-- {npc:4753} Jartsam
 	["{npc:4753}, riding trainer"] = "{npc:4753}，骑术训练师",
 
 	-- Step 2: Your free saber
-	["Your free saber"] = "",
+	["Your free saber"] = "免费领取豹",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride · {quest:95511} Your First Feline Friend
-	["{npc:4730} takes {quest:97074} and offers {quest:95511}: talk to each saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your saber"] = "",
+	["{npc:4730} takes {quest:97074} and offers {quest:95511}: talk to each saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward. It's one free mount per character."] = "向{npc:4730}交还{quest:97074}，再接取{quest:95511}。与训练场里的每只豹交谈，再回去找{npc:4730}选一只作为奖励。每个角色只能免费领取一只坐骑。",
+	["pick your saber"] = "选择一只豹",
 
 	-- Step 3: Tiger Riding for other races
 	-- {spell:828} Tiger Riding
@@ -31,7 +31,7 @@ return {
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "选择颜色",
 	-- {npc:4730} Lelanai
-	["Your first saber is free through the quest above. {npc:4730} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first saber is free through the quest above. {npc:4730} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "完成上面的任务可免费领取第一只豹。{npc:4730}也卖其他颜色的豹，无限服客户端标价为每只20金币，可按需购买。",
 	-- {item:8629} Reins of the Striped Nightsaber
 	["{item:8629}, 20g"] = "{item:8629}，20金",
 	-- {item:8631} Reins of the Striped Frostsaber

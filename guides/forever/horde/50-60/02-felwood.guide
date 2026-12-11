@@ -385,4 +385,4 @@ step Timbermaw Hold
   when onquest 8470
   when rep "Timbermaw Hold" Neutral
   tip Step into the cave: Kernda stands just inside. She speaks to you only from Neutral with the Timbermaw.
-  turnin 8470 optional                -- Kernda walks around here: look inside the circle on the map
+  turnin 8470                         -- Kernda walks around here: look inside the circle on the map

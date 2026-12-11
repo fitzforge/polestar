@@ -2896,6 +2896,31 @@ fn a_book_handed_in_is_collected_and_a_banked_one_is_not_4280_library_books() {
 	assert_eq!(state("w.complete({ 79093 })", false), json!([1, "active", "pending"]));
 }
 
+// #4280, the bank: a banked book still has to come out before the librarian offers its quest, so it is not
+// collected, but its row says so and leads to the nearest banker, as a material waiting in the bank does.
+#[test]
+fn a_banked_book_s_row_leads_to_the_bank_4280_library_books() {
+	let guides = format!("{NORTHSHIRE}{BOOKS}");
+	let script = r#"
+			local w = stub.world
+			{DB}
+			Polestar.Materials.Nearest = function(kind)
+				if kind == "bank" then return { id = 2455, name = "Olivia Burnside", map = 1453, x = 57.4, y = 72.6 } end
+			end
+			w.addItem(208860, 1); w.deposit(208860); w.removeItem(208860)
+			E.SetGuide("test/books"); flush()
+			local g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text, g.detail or false, g.npcName or false, g.map and { g.map, g.x, g.y } or false })
+			w.addItem(208860, 1); flush()
+			g = E.GetStepView(3).goals[1]
+			emit({ g.status, g.text })
+		"#
+	.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	assert_eq!(out[0], json!(["pending", "Take Rumi of Gnomeregan: The Collected Works", "from your bank", "Olivia Burnside", [1453, 57.4, 72.6]]));
+	assert_eq!(out[1][0], "done", "taken out: in the bags");
+}
+
 #[test]
 fn the_route_passes_a_book_handed_in_before_4280_library_books() {
 	let guides = format!("{NORTHSHIRE}{BOOKS}");
@@ -2916,6 +2941,57 @@ fn the_route_passes_a_book_handed_in_before_4280_library_books() {
 	// The second book handed in on an earlier visit: after the first book's hand-in the route passes the second
 	// book's step and its library step.
 	assert_eq!(json!(out), json!([1, 2, 5]));
+}
+
+// #5055 (launion12-svg, a community guide's library books): a book's untied collect sat behind quest work the player
+// had done further on (Thelsamar's errand here), so the route passed it like a stop on the way and latched it; at the
+// librarian later there was no quest to take. A collect of an item a later hand-in still asks for holds until the
+// item is in the bags or that quest is handed in, and a latch the route stored on it does not count; a hand-in that is
+// not the character's (another class's here) does not hold it.
+const BOOKS_ROUTE: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/books-route", pack = "test", title = "Books on the way", category = "Leveling", faction = "Alliance", minLevel = 1, maxLevel = 60, zone = 1432,
+	steps = {
+		{ title = "Loch Modan", goals = {
+			{ t = "collect", item = 208860, itemName = "Rumi of Gnomeregan: The Collected Works", map = 1432, x = 35.58, y = 48.92 },
+		} },
+		{ title = "Thelsamar", goals = {
+			{ t = "accept", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+			{ t = "turnin", quest = 9501, title = "Thelsamar's Errand", npc = 1340, npcName = "Mountaineer Kadrell", map = 1432, x = 37.2, y = 46.9 },
+		} },
+		{ title = "The library", only = { classes = { "{CLASS}" } }, goals = {
+			{ t = "accept", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.96, y = 86.35 },
+			{ t = "turnin", quest = 79093, title = "Rumi of Gnomeregan: The Collected Works", npc = 211033, npcName = "Garion Wendell", map = 1453, x = 48.91, y = 86.31 },
+		} },
+		{ goals = { { t = "level", level = 60 } } },
+	},
+})
+"#;
+
+#[test]
+fn a_book_a_later_hand_in_still_asks_for_holds_the_route_behind_later_quest_work_5055() {
+	let state = |class: &str, setup: &str| {
+		let guides = format!("{NORTHSHIRE}{}", BOOKS_ROUTE.replace("{CLASS}", class));
+		let script = r#"
+			local w = stub.world
+			{DB}
+			w.complete({ 9501 })
+			{SETUP}
+			E.SetGuide("test/books-route"); flush()
+			local first = E.GetStepIndex()
+			w.addItem(208860, 1); flush()
+			emit({ first, E.GetStepIndex() })
+		"#
+		.replace("{DB}", &format!("{}{BOOKS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA))
+		.replace("{SETUP}", setup);
+		run1(Run { guides: &guides, full: true, script: &script, ..Default::default() })
+	};
+	// The errand past the book done, no book: the route waits at the book; with it in the bags, on to the library.
+	assert_eq!(state("WARRIOR", ""), json!([1, 3]));
+	// A save the route had already latched the book in (the report's `manual["103:4"] = true`): still owed.
+	assert_eq!(state("WARRIOR", r#"Polestar.CharState().manual["test/books-route"] = { ["1:1"] = true }"#), json!([1, 3]));
+	// The library step is another class's: nothing on this character's route asks for the book, it passes.
+	assert_eq!(state("MAGE", ""), json!([4, 4]));
 }
 
 // A repeatable handed in straight from its giver's window (`turnin … direct`: Mortal Champions, one Qiraji Lord's
@@ -3318,9 +3394,8 @@ fn readers_of_one_moment_share_a_step_view_and_any_change_gives_a_fresh_one() {
 }
 
 // The Quality of Life refreshes of one frame (QoL.Coalesce: the bag glow, the buttons...) share the step view the
-// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; another timer of Polestar's
-// between two of them starts a new moment, so the second builds its own. Each refresh still runs once per frame,
-// in the order asked.
+// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; a message one of them sends starts
+// a new moment, so the next builds its own. Each refresh still runs once per frame, in the order asked.
 #[test]
 fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 	let out = run1(Run {
@@ -3334,25 +3409,57 @@ fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 				for _, g in ipairs(v.goals) do s[#s + 1] = tostring(g.status) .. ":" .. tostring(g.text) end
 				return table.concat(s, "|")
 			end
-			local function reader(name)
+			local function reader(name, after)
 				return QoL.Coalesce(function()
 					order[#order + 1] = name
 					got[name] = QoL.CurrentStep()
 					if statuses(got[name]) ~= statuses(E.GetStepView(E.GetStepIndex())) then fresh = false end
+					if after then after() end
 				end)
 			end
-			local a, b, c = reader("a"), reader("b"), reader("c")
+			local a, b, c = reader("a"), reader("b", function() Polestar.Fire("TEST_SAID") end), reader("c")
 			a(); b(); a(); stub.advance(0.02)
 			local r = { shared = got.a ~= nil and got.a == got.b }
 			got = {}
-			a(); Polestar.After(0, function() end); c(); stub.advance(0.02)
-			r.timer = got.a ~= nil and got.c ~= nil and got.a ~= got.c
+			b(); c(); stub.advance(0.02)
+			r.message = got.b ~= nil and got.c ~= nil and got.b ~= got.c
 			r.order, r.fresh = table.concat(order), fresh
 			emit(r)
 		"#,
 		..Default::default()
 	});
-	assert_eq!(out, json!({ "shared": true, "timer": true, "order": "abac", "fresh": true }), "{out}");
+	assert_eq!(out, json!({ "shared": true, "message": true, "order": "abbc", "fresh": true }), "{out}");
+}
+
+// Fitz's 0.4.5 RC3 probe: a kill and its loot asked for most of the refreshes in one frame or two (the step key and
+// item buttons, the bag glow, quest loot, bag space, gear: 2-8 ms each in the client), and they ran in that one frame.
+// They share one pass a frame, which runs them in the order asked for at most QoL.PASS_MS (debugprofilestop) and
+// leaves the rest to the next frame's pass; one always runs, and one asked again while it waits still runs once.
+#[test]
+fn the_quality_of_life_refreshes_spread_over_frames_within_their_budget() {
+	let out = run1(Run {
+		full: true,
+		script: r#"
+			local QoL = Polestar.QoL
+			flush()
+			local fake = 0
+			debugprofilestop = function() return fake end
+			local frames, frame = {}, 1
+			local function reader(name, ms)
+				return QoL.Coalesce(function()
+					fake = fake + ms
+					frames[#frames + 1] = frame .. name
+				end)
+			end
+			local a, b, c, d = reader("a", 1.5), reader("b", 1.5), reader("c", 0.2), reader("d", 3)
+			a(); b(); c(); d(); b()
+			for f = 1, 4 do frame = f; stub.advance(0.02) end
+			emit({ ran = table.concat(frames, " "), budget = QoL.PASS_MS })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["budget"], 2, "{out}");
+	assert_eq!(out["ran"], "1a 1b 2c 2d", "two of 1.5 ms fill a 2 ms pass, the rest go next frame, once each: {out}");
 }
 
 // The guide window reads the step views of a moment shared (Engine.GetStepView(i, true)), as the other readers do: a
@@ -3716,4 +3823,77 @@ fn shared_collect_does_not_charge_the_required_row_for_optional_or_skipped_work(
 	});
 	let open = json!([3, 6, true, false, false]);
 	assert_eq!(out, vec![open.clone(), json!([3, 6, true, false, true]), open]);
+}
+
+// #5183: the fishing guides buy and equip the Fishing Pole (6256), and both counted that item only, so a Strong
+// Fishing Pole in the bags or in hand held them at "Buy Fishing Pole". Any fishing pole does for both.
+#[test]
+fn any_fishing_pole_does_for_the_pole_s_buy_and_equip_5183() {
+	let guides = format!(
+		"{NORTHSHIRE}{}",
+		r#"
+Polestar.RegisterGuide({ id = "test/pole", pack = "test", title = "Fishing", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Buy a Fishing Pole", goals = { { t = "buy", item = 6256, itemName = "Fishing Pole", count = 1, map = 1429, x = 48, y = 40 } } },
+	{ title = "Equip it", goals = { { t = "equip", item = 6256, itemName = "Fishing Pole" } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+"#
+	);
+	let script = r#"
+			local w = stub.world
+			E.SetGuide("test/pole"); flush()
+			local at = { E.GetStepIndex() }
+			w.addItem(6365, 1); flush()
+			at[#at + 1] = E.GetStepIndex()
+			w.removeItem(6365); w.equip(6365, true); flush()
+			at[#at + 1] = E.GetStepIndex()
+			emit(at)
+		"#;
+	assert_eq!(run1(Run { guides: &guides, full: true, script, ..Default::default() }), json!([1, 2, 3]), "a Strong Fishing Pole in the bags, then in hand");
+}
+
+// #5999: an evaluation armed (ns.After) whose timer never ran left the Engine's flag set, so every later request
+// waited for it and the guide ignored quest accepts until a reload. Here the first request's timer is lost; the
+// accept comes `after` seconds later.
+fn lost_flush(after: f64) -> Value {
+	run1(Run {
+		script: &format!(
+			r#"
+			flush()
+			local real, held = Polestar.After, nil
+			Polestar.After = function(s, fn) held = fn Polestar.After = real end
+			E.RequestUpdate()
+			stub.advance({after})
+			local t0 = stub.now
+			stub.world.accept(783, {{}})
+			local at
+			for _ = 1, 60 do
+				stub.advance(0.05)
+				if E.GetStepIndex() == 2 then at = stub.now - t0 break end
+			end
+			local step = E.GetStepIndex()
+			if held then held() end
+			stub.advance(0.25)
+			emit({{ step = step, seconds = at, lost = held ~= nil, late = E.GetStepIndex() }})"#
+		),
+		..Default::default()
+	})
+}
+
+#[test]
+fn a_quest_accepted_long_after_an_evaluation_whose_timer_never_fired_still_moves_the_guide_on_5999() {
+	let got = lost_flush(5.0);
+	assert_eq!(got["lost"], true, "the first request's timer was held back: {got}");
+	assert_eq!(got["step"], 2, "the accept moves the guide on: {got}");
+	assert!(got["seconds"].as_f64().unwrap() <= 0.5, "at once: {got}");
+	assert_eq!(got["late"], 2, "the lost timer turning up after all changes nothing: {got}");
+}
+
+#[test]
+fn an_evaluation_whose_timer_never_fires_is_armed_again_by_the_watch_within_a_second_or_two_5999() {
+	// The accept comes while the lost evaluation is not yet late: no event asks again, the watch does.
+	let got = lost_flush(0.0);
+	assert_eq!(got["step"], 2, "the accept moves the guide on: {got}");
+	assert!(got["seconds"].as_f64().unwrap() <= 2.0, "within a second or two: {got}");
+	assert_eq!(got["late"], 2, "{got}");
 }

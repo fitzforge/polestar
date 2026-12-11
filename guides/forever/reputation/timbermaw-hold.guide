@@ -24,8 +24,9 @@ why Safe passage through the tunnels, agility enchants and furbolg recipes; the 
 # Honored, never into Revered: the step that ends at Revered needs a turn-in.
 # Overlord Ror and Chieftain Bloodmaw 15, Ragepaw, Grizzle Snowpaw, High Chief
 # Winterfall and Xandivious 25, until Exalted. Killing a Timbermaw costs 25.
-# Grazle, Nafien and Salfa talk to everyone; Kernda (the totems) needs Neutral,
-# Meilosh's recipes Friendly and up.
+# Grazle, Nafien and Salfa talk to everyone; Beads for Salfa (and Winterfall
+# Spirit Beads drops) open once Winterfall Activity is handed in; Kernda (the
+# totems) needs Neutral, Meilosh's recipes Friendly and up.
 # Drop chances (items.json): feathers about half the time from the northern
 # Deadwood, under a third from the southern ones; beads about four in ten;
 # totems 3-4%.
@@ -41,7 +42,8 @@ why Safe passage through the tunnels, agility enchants and furbolg recipes; the 
 # The Blackmaw part (Ursolan, Azshara; Gorn One Eye in the tunnel): order, places and XP from players'
 # recordings of the two characters who did it just past Neutral; every character below Neutral met the
 # Blackmaw hostile. The leveling routes pass Azshara before any Timbermaw quest (Neutral is out of reach
-# there), so the block lives here, behind the Neutral goal.
+# there), so the block lives here, behind the Neutral goal. Its last quest, Blackmaw Counter-Offensive
+# (Prince Halanox, a level 55 elite), is a group choice like the other elite quests (#4883).
 # INGAME: Formula: Enchant Shield - Law of Nature and Plans: Stormcarver and
 # Bagh Nakh need Revered with the Timbermaw in the Forever client, but no
 # vendor in Forever's data sells them. In-game check: Meilosh's list at Revered.
@@ -89,10 +91,9 @@ step Salfa
   accept 8464
 
 step Unfriendly to Neutral
-  tip Unfriendly to Neutral is 3,000: about 570 more kills after these quests (Winterfall Activity's 150 comes later, at 58). Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers and beads.
+  tip Unfriendly to Neutral is 3,000: about 570 more kills after these quests (Winterfall Activity's 150 comes later, at 58). Three camps: the northern Deadwood by the Felwood mouth of the tunnel; the Winterfall camps around Frostfire Hot Springs and Timbermaw Post, just south and south-east of Salfa (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and Winterfall Village in the east. Pick the least crowded. Keep all feathers; Winterfall Spirit Beads do not drop until Winterfall Activity is handed in.
   level 53
   collect 21377 x5 nearest optional   -- Deadwood Headdress Feathers: keep them
-  collect 21383 x5 nearest optional   -- Winterfall Spirit Beads: keep them
   kill 7442 optional @31.5,36.0       -- Winterfall Pathfinders, Frostfire Hot Springs
   rep 576 Neutral
 
@@ -291,11 +292,33 @@ step Gorn One Eye
   when onquest 87346
   zone Felwood
   turnin 87346
-  note His next task, Blackmaw Counter-Offensive, sends you back to Azshara against Prince Halanox, a level 55 elite: bring a friend.
+
+step Blackmaw Counter-Offensive
+  when group 86814
+  when turnedin 87346
+  zone Felwood
+  tip Gorn One Eye's next task sends you back to Azshara against Prince Halanox, a level 55 elite: grouping up is advised.
+  accept 86814                        -- Gorn One Eye
+
+step Prince Halanox
+  when group 86814
+  when onquest 86814
+  zone Azshara
+  level 55
+  tip Prince Halanox is elite (level 55) and waits in the Legashi Stronghold, east of Ursolan: grouping up is advised.
+  use 235518 quest 86814.1 @66.58,18.6  -- Timbermaw War Banner: where players' recordings saw the objective done
+  kill 235892 quest 86814.1           -- Prince Halanox
+
+step Gatekeeper Rageroar
+  when group 86814
+  when onquest 86814
+  zone Azshara
+  tip Back west to Ursolan. Gatekeeper Rageroar takes the victory and then offers Blackmaw Reclamation, the Blackmaw Hold dungeon quest.
+  turnin 86814
 
 step Winterfall Village
   zone Winterspring
-  tip Winterfall Village lies in the east of Winterspring, just past Everlook. Keep every Winterfall Spirit Beads you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
+  tip Winterfall Village lies in the east of Winterspring, just past Everlook. The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. Grizzle Snowpaw (rare) and High Chief Winterfall, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas.
   level 58
   kill 7439 quest 8464.1
   kill 7440 quest 8464.2
@@ -305,7 +328,7 @@ step Winterfall Village
 
 step Back to Salfa
   zone Winterspring
-  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
+  tip Feathers for Grazle, Feathers for Nafien and Beads for Salfa are open now, so Winterfall Spirit Beads start dropping: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet.
   turnin 8464
 
 step Neutral to Friendly

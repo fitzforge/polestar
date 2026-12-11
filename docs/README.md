@@ -42,8 +42,10 @@ and maintainers who release. Paths are from the repository root.
 | [docs/curseforge/README.md](curseforge/README.md) | maintainers | The CurseForge listing: the summary, the project settings, what to upload where, the gallery, and the description to paste ([description.html](curseforge/description.html), with a [local preview](curseforge/preview.html)) |
 | [THIRD_PARTY.md](../THIRD_PARTY.md) | guide authors, maintainers | Where every input comes from, its licence, and what may enter the repository or a release |
 
-`docs/preview/` holds renders of the addon's windows (`node tools/polestar.js
-preview`); `docs/assets/` holds the README's art and screenshots.
+`docs/preview/` is where `node tools/polestar.js preview` writes renders of the
+addon's windows (only `picker-packs.svg` and `options-packs.svg` are committed;
+the rest are generated on demand and gitignored); `docs/assets/` holds the
+README's art and screenshots.
 
 ## The moving parts
 

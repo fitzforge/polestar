@@ -146,6 +146,40 @@ function Trail.NearestIn(path, x, y, from, to)
 	return bestAlong, sqrt(best)
 end
 
+-- Local projection of (x, y) onto `path` strictly within `reach` yards along the curve of `hint`.
+-- Never falls back to a full-path scan, so a U-turn cannot jump to its return branch.
+function Trail.NearestLocal(path, x, y, hint, reach)
+	if not path or path.n < 2 or type(hint) ~= "number" then return nil end
+	local cum, xs, ys, n = path.cum, path.xs, path.ys, path.n
+	local loA = hint - reach
+	if loA < 0 then loA = 0 end
+	local hiA = hint + reach
+	if hiA > path.total then hiA = path.total end
+	local i1 = segmentAt(cum, n, loA)
+	local i2 = segmentAt(cum, n, hiA)
+	if i2 >= n then i2 = n - 1 end
+	local best, bestAlong = math.huge, hint
+	for i = i1, i2 do
+		local c0, c1 = cum[i], cum[i + 1]
+		local seg = c1 - c0
+		local ax, ay = xs[i], ys[i]
+		local dx, dy = xs[i + 1] - ax, ys[i + 1] - ay
+		local len2 = dx * dx + dy * dy
+		local t = len2 > 0 and ((x - ax) * dx + (y - ay) * dy) / len2 or 0
+		local tMin = seg > 0 and (loA - c0) / seg or 0
+		local tMax = seg > 0 and (hiA - c0) / seg or 1
+		if tMin < 0 then tMin = 0 end
+		if tMax > 1 then tMax = 1 end
+		if t < tMin then t = tMin elseif t > tMax then t = tMax end
+		local qx, qy = ax + dx * t, ay + dy * t
+		local d2 = (x - qx) * (x - qx) + (y - qy) * (y - qy)
+		if d2 < best then
+			best, bestAlong = d2, c0 + seg * t
+		end
+	end
+	return bestAlong, sqrt(best)
+end
+
 -- Shared map/world sparkle arithmetic; raw geometry and nearest differ above.
 local Sparkle = ns.RouteSparkle
 Trail.PointAt, Trail.Emit = Sparkle.PointAt, Sparkle.Emit

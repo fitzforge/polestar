@@ -199,7 +199,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Where:SetPoint("RIGHT", r, "RIGHT", 0, 0)
 		r:SetScript("OnEnter", rowEnter)
 		r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-		r:SetScript("OnClick", function() UI.ShowQuestRoom("end", carried.psFrom) end)
+		r:SetScript("OnClick", ns.Hook("click GuideFramePlayNext r", function() UI.ShowQuestRoom("end", carried.psFrom) end))
 		carried.rows[i] = r
 		return r
 	end

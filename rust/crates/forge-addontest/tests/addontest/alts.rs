@@ -146,7 +146,7 @@ emit({ other = Alts.Forget("Old-Test Realm"), gone = PolestarDB.alts.chars["Old-
 }
 
 #[test]
-fn project_rested_the_classic_rates_the_cap_and_the_level_cap() {
+fn project_rested_forever_s_measured_rates_the_cap_and_the_level_cap() {
 	let out = run(r#"
 local e = { level = 20, xp = 0, xpMax = 4000, rested = 0, seen = 1000, resting = true }
 local H = 3600
@@ -163,6 +163,87 @@ emit({
 	assert_eq!(out["added"], 1200);
 	assert_eq!(out["capped"], 6000, "1.5 levels at most");
 	assert!(nil(out.get("maxed")), "nil at the level cap");
+}
+
+fn approx(v: &Value, want: f64) -> bool {
+	v.as_f64().is_some_and(|x| (x - want).abs() < 0.01)
+}
+
+// Well Rested (the Legacy talent, 5 ranks): each rank 4% more rest and a 4% higher cap, as players' recordings show
+// (rates 1.04 to 1.20 of the base, caps held at 1.56 to 1.80 levels).
+#[test]
+fn project_rested_well_rested_ranks_raise_the_rate_and_the_cap() {
+	let out = run(r#"
+local H = 3600
+local e = { level = 20, xp = 0, xpMax = 4000, rested = 0, seen = 1000, resting = true, restRanks = 5 }
+local away = { level = 20, xp = 0, xpMax = 4000, rested = 0, seen = 1000, restRanks = 2 }
+emit({
+	rest8 = Alts.ProjectRested(e, 1000 + 8 * H),
+	away8 = Alts.ProjectRested(away, 1000 + 8 * H),
+	capped = Alts.ProjectRested(e, 1000 + 400 * 24 * H),
+	cap5 = Alts.RestCap(e), cap0 = Alts.RestCap({}),
+})"#);
+	assert!(approx(&out["rest8"], 240.0), "rank 5: 6% of the level in 8 h resting: {}", out["rest8"]);
+	assert!(approx(&out["away8"], 54.0), "rank 2: 1.08 times a quarter of that away: {}", out["away8"]);
+	assert!(approx(&out["capped"], 7200.0), "rank 5: 1.8 levels at most: {}", out["capped"]);
+	assert!(approx(&out["cap5"], 1.8) && approx(&out["cap0"], 1.5), "{out}");
+}
+
+#[test]
+fn learn_rest_rank_reads_whole_ranks_and_refuses_short_logouts_lumps_and_the_cap() {
+	let out = run(r#"
+local H = 3600
+local e = { level = 20, xpMax = 4000, rested = 1000, seen = 0, resting = true }
+local away = { level = 20, xpMax = 4000, rested = 0, seen = 0 }
+local full = { level = 20, xpMax = 4000, rested = 6000, seen = 0, resting = true }
+emit({
+	none = Alts.LearnRestRank(e, 1600, 24 * H), -- 600 base: no rank
+	three = Alts.LearnRestRank(e, 1672, 24 * H), -- 1.12 of the base
+	five = Alts.LearnRestRank(away, 900, 120 * H), -- away: 750 base, 1.2 of it
+	short = Alts.LearnRestRank(e, 1100, 8 * H), -- 200 base: under what tells a rank
+	lump = Alts.LearnRestRank(e, 3000, 24 * H), -- a sleeping bag's rest on top
+	capped = Alts.LearnRestRank(full, 6000, 24 * H), -- held at 1.5 levels: says nothing of the rate
+})"#);
+	assert_eq!(out["none"], 0);
+	assert_eq!(out["three"], 3);
+	assert_eq!(out["five"], 5);
+	assert!(nil(out.get("short")) && nil(out.get("lump")) && nil(out.get("capped")), "{out}");
+}
+
+// The session's first write reads what the game added while the character was logged out: a day in an inn gave
+// 1.12 times the base rest, so the character holds three ranks of Well Rested, and its projections use them.
+#[test]
+fn the_login_write_learns_the_well_rested_rank_from_the_logout_before_it() {
+	let out = run(r#"
+local k = "Testchar-Test Realm"
+local function seed(xp)
+	PolestarDB.alts = PolestarDB.alts or {}
+	PolestarDB.alts.chars = PolestarDB.alts.chars or {}
+	PolestarDB.alts.chars[k] = { key = k, name = "Testchar", level = 18, xp = xp, xpMax = 4000, rested = 1000, resting = true,
+		seen = Polestar.Compat.Now() - 24 * 3600 }
+end
+seed(1000)
+GetXPExhaustion = function() return 1672 end
+stub.advance(6)
+local e = PolestarDB.alts.chars[k]
+emit({ ranks = e.restRanks, rested = e.rested, later = Alts.ProjectRested(e, e.seen + 8 * 3600) })"#);
+	assert_eq!(out["ranks"], 3, "{out}");
+	assert_eq!(out["rested"], 1672, "the live value written after it");
+	assert!(approx(&out["later"], 1672.0 + 224.0), "8 h more in the inn at 1.12 times the base: {}", out["later"]);
+}
+
+#[test]
+fn the_login_write_learns_nothing_when_xp_moved_since_the_logout() {
+	let out = run(r#"
+local k = "Testchar-Test Realm"
+PolestarDB.alts = PolestarDB.alts or {}
+PolestarDB.alts.chars = PolestarDB.alts.chars or {}
+PolestarDB.alts.chars[k] = { key = k, name = "Testchar", level = 18, xp = 500, xpMax = 4000, rested = 1000, resting = true,
+	restRanks = 1, seen = Polestar.Compat.Now() - 24 * 3600 }
+GetXPExhaustion = function() return 1672 end
+stub.advance(6)
+emit({ ranks = PolestarDB.alts.chars[k].restRanks })"#);
+	assert_eq!(out["ranks"], 1, "played elsewhere since (XP 500, now 1000): the saved rank stays");
 }
 
 #[test]
@@ -299,9 +380,9 @@ local by = {}
 for i, key in ipairs(V.Shown().keys) do by[key] = { rest = V.Shown().rested[i], pct = V.rows[i].Pct:GetText() } end
 emit(by)"#,
 	);
-	assert!(is_match(text(&out["Away-Test Realm"]["rest"]), r"^\+\d+% .* slower$"));
+	assert!(is_match(text(&out["Away-Test Realm"]["rest"]), r"^Rested \d+% / 150% · outside, slower\|c\w{8} · full in \d+d \d+h\|r$"));
 	assert!(is_match(text(&out["Away-Test Realm"]["pct"]), r"^\d+% to 21$"));
-	assert_eq!(out["Full-Test Realm"]["rest"], "Fully rested (1.5 levels)");
+	assert!(is_match(text(&out["Full-Test Realm"]["rest"]), r"^\|c\w{8}Fully rested · 150% / 150%\|r"));
 	assert_eq!(out["Cap-Test Realm"]["pct"], "Max level");
 	assert_eq!(out["Zero-Test Realm"]["pct"], "", "no percentage below the cap without a level size");
 	assert_eq!(out["Zero-Test Realm"]["rest"], "");
@@ -398,7 +479,7 @@ local V = Polestar.UI.AltsSection
 V.OnNav("Alt-Test Realm")
 emit({ tabs = tabs, nav = nav, selected = V.Shown().selected })"#,
 	);
-	assert_eq!(out["tabs"], json!(["seen", "rested", "level"]));
+	assert_eq!(out["tabs"], json!(["cards", "list", "leveling"]));
 	assert_eq!(out["nav"], json!(["Testchar-Test Realm", "Alt-Test Realm"]));
 	assert_eq!(out["selected"], "Alt-Test Realm");
 }
@@ -628,4 +709,90 @@ local c = PolestarDB.alts.chars
 local e = c["Testchar Brightwood-Test Realm"]
 emit({ key = Alts.Key(), old = c["Testchar-Test Realm"] == nil, entryKey = e and e.key, name = e and e.name, current = Alts.IsCurrent(e) })"#);
 	assert_eq!(out, json!({ "key": "Testchar Brightwood-Test Realm", "old": true, "entryKey": "Testchar Brightwood-Test Realm", "name": "Testchar Brightwood", "current": true }));
+}
+
+/// Levels 15-17 saved by the XP tracker before the snapshot copied them: 15 partial.
+const OLD_SPLITS: &str = r#"PolestarCharDB = { qol = { xp = { level = 18, splits = {
+	[15] = { seconds = 300, xp = 1200, kills = 4, quests = 1, at = 100, partial = true },
+	[16] = { seconds = 2400, xp = 9000, kills = 30, quests = 6, at = 200 },
+	[17] = { seconds = 3000, xp = 9800, kills = 41, quests = 5, at = 300 },
+} } } }"#;
+
+#[test]
+fn the_snapshot_copies_the_saved_levels_and_the_leveling_tab_charts_them_beside_another_characters() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_ui.lua"],
+		before: WORLD.into(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "QoL/QoL.xml", "UI/UI.xml", "Alts/Alts.xml"])],
+		saved: vec![("Polestar".into(), OLD_SPLITS.into())],
+		login: true,
+		script: [
+			PRELUDE,
+			r#"
+stub.advance(6)
+local mine = PolestarDB.alts.chars["Testchar-Test Realm"].splits
+PolestarDB.alts.chars["Alt-Test Realm"] = { key = "Alt-Test Realm", name = "Alt", realm = "Test Realm", class = "WARRIOR", level = 19,
+	seen = Polestar.Compat.Now() - 60, splits = { [16] = { seconds = 1800, kills = 25, quests = 7 }, [18] = { seconds = 3900, kills = 48, quests = 6 } } }
+Polestar.Set("alts.view", "leveling")
+Polestar.Fire("SHOW_ALTS")
+local f = Polestar.UI.AltsLeveling.frame
+local levels = {}
+for i, row in ipairs(f.rows) do levels[i] = tonumber(row.Level:GetText()) end
+emit({ mine = mine, levels = levels, bars = #f.bars, other = f.rows[2].times[2]:GetText(), missing = f.rows[4].times[1]:GetText() })"#,
+		]
+		.concat(),
+	})
+	.remove(0);
+	assert_eq!(
+		out["mine"],
+		json!({
+			"15": { "seconds": 300, "kills": 4, "quests": 1, "partial": true },
+			"16": { "seconds": 2400, "kills": 30, "quests": 6 },
+			"17": { "seconds": 3000, "kills": 41, "quests": 5 },
+		}),
+		"seconds, kills, quests and partial: not the XP or the time"
+	);
+	assert_eq!(out["levels"], json!([15, 16, 17, 18]));
+	assert_eq!(out["bars"], 5);
+	assert_eq!(out["other"], "30m");
+	assert_eq!(out["missing"], "\u{2013}");
+}
+
+#[test]
+fn characters_page_shows_attunement_progress_and_does_not_load_codex_at_login_3964() {
+	let out = run_ui(
+		r#"
+local loads, loaded = 0, false
+Polestar.Codex = { IsLoaded = function() return loaded end }
+Polestar.Dungeons = {
+	Load = function() loads = loads + 1; loaded = true; return true end,
+	List = function() return { { key = "ony", attune = { A = 2, H = 2 } }, { key = "naxx", attune = { A = 1, H = 1 } } } end,
+	Attunements = function(key)
+		if key == "ony" then return { { id = "a1", open = true }, { id = "a2", open = true } } end
+		return { { id = "a3", open = false } }
+	end,
+	AttunementState = function(a) return { done = a.id == "a1" } end,
+}
+stub.advance(6)
+local loadsAtLogin = loads
+local attAtLogin = PolestarDB.alts.chars["Testchar-Test Realm"].attunes or false
+PolestarDB.alts.chars["Alt1-Test Realm"] = { key = "Alt1-Test Realm", name = "Alt1", realm = "Test Realm", class = "WARRIOR", race = "Human",
+	level = 60, seen = Polestar.Compat.Now() - 600, attunes = { done = 2, total = 3 } }
+PolestarDB.alts.chars["Alt2-Test Realm"] = { key = "Alt2-Test Realm", name = "Alt2", realm = "Test Realm", class = "PRIEST", race = "Human",
+	level = 20, seen = Polestar.Compat.Now() - 3600 }
+Polestar.Fire("SHOW_ALTS")
+local V = Polestar.UI.AltsSection
+emit({
+	loadsAtLogin = loadsAtLogin,
+	attAtLogin = attAtLogin,
+	loadsAfterShow = loads,
+	saved = PolestarDB.alts.chars["Testchar-Test Realm"].attunes,
+	attunes = V.Shown().attunes,
+})"#,
+	);
+	assert_eq!(out["loadsAtLogin"], 0, "background login write never loads Codex");
+	assert_eq!(out["attAtLogin"], false);
+	assert!(out["loadsAfterShow"].as_u64().unwrap_or(0) >= 1, "opening Characters loads Dungeons");
+	assert_eq!(out["saved"], json!({ "done": 1, "total": 2 }), "open attunements counted, unopened excluded");
+	assert_eq!(out["attunes"], json!(["1 of 2 done", "2 of 3 done", "\u{2014}"]));
 }

@@ -101,7 +101,7 @@ end
 -- a 25 % hover into an opaque disc (#1684). The colour goes back on after
 -- any SetAlpha.
 function W.HoldColorAlpha(tex)
-	hooksecurefunc(tex, "SetAlpha", W.Recolor)
+	hooksecurefunc(tex, "SetAlpha", ns.Hook("hook SetAlpha Widgets", W.Recolor))
 	return tex
 end
 
@@ -227,14 +227,7 @@ do
 
 	-- W.RefreshShown for every control of a set (control -> true), the frames
 	-- above them looked at once.
-	function W.RefreshShownAll(set)
-		walked = walkMemo
-		local w = waitOn[staleRefresh]
-		for control in pairs(set) do
-			if not w[control] then defer(staleRefresh, control, refreshRow) end
-		end
-		walked = nil
-		for k in pairs(walkMemo) do walkMemo[k] = nil end
+	local function flushShown()
 		-- A frame found hidden that a refresh on the way showed: its rows now.
 		local n = 0
 		for frame in pairs(staleRefresh) do
@@ -245,6 +238,26 @@ do
 			shownNow[i] = nil
 			showStale(frame)
 		end
+	end
+	function W.RefreshShownAll(set)
+		walked = walkMemo
+		local w = waitOn[staleRefresh]
+		for control in pairs(set) do
+			if not w[control] then defer(staleRefresh, control, refreshRow) end
+		end
+		walked = nil
+		for k in pairs(walkMemo) do walkMemo[k] = nil end
+		flushShown()
+	end
+	-- Run fn(arg) with parent-visibility memoization shared across every list
+	-- refreshed during a section, full, or coalesced SETTING_CHANGED pass.
+	function W.RefreshShownBatch(fn, arg)
+		walked = walkMemo
+		local ok, err = pcall(fn, arg)
+		walked = nil
+		for k in pairs(walkMemo) do walkMemo[k] = nil end
+		flushShown()
+		if not ok then error(err, 0) end
 	end
 
 	local function fullPass()
@@ -418,10 +431,10 @@ local function tipFrame()
 	tip:EnableMouse(false)
 	tip:Hide()
 	-- The owner hidden under the cursor (a repaint, the window closing) sends no OnLeave: the tip goes with it.
-	tip:SetScript("OnUpdate", function(self)
+	tip:SetScript("OnUpdate", ns.Hook("update W.Tip", function(self)
 		local o = self.psOwner
 		if not (o and o.IsVisible and o:IsVisible()) then W.TipHide() end
-	end)
+	end))
 	tip.Ground = tip:CreateTexture(nil, "BACKGROUND")
 	tip.Ground:SetTexture(WHITE)
 	tip.Ground:SetAllPoints(tip)
@@ -756,7 +769,7 @@ function W.IconButton(parent, icon, size, tip, onClick, glyphSize)
 	end)
 	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Icon:SetPoint("CENTER", self, "CENTER", 0, -1) end end)
 	b:SetScript("OnMouseUp", function(self) self.Icon:SetPoint("CENTER", self, "CENTER", 0, 0) end)
-	if onClick then b:SetScript("OnClick", onClick) end
+	if onClick then b:SetScript("OnClick", ns.Hook("click Widgets b", onClick)) end
 	return b
 end
 
@@ -815,6 +828,12 @@ function W.Button(parent, text, onClick, opts)
 	end
 	b.psPrimary, b.psGhost, b.psDanger = opts.primary, opts.ghost, opts.danger
 	b.psFixedWidth = opts.width
+	-- Set the button's own scripts before Theme.Skin so a skin's HookScript
+	-- (pressed art, hover highlight) is not wiped out by SetScript.
+	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, -1) end end)
+	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
+	b:SetScript("OnEnter", simpleTip)
+	b:SetScript("OnLeave", hideTip)
 	if opts.ghost then
 		hoverTexture(b)
 	else
@@ -873,10 +892,6 @@ function W.Button(parent, text, onClick, opts)
 		end
 		Theme.SetShadow(self.Label, not self.psPrimary)
 	end)
-	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, -1) end end)
-	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
-	b:SetScript("OnEnter", simpleTip)
-	b:SetScript("OnLeave", hideTip)
 	-- Through ns.SafeCall, so the perf probe times a click by the button's label: the game's addon profiler leaves
 	-- clicks out, so a slow one is a hitch no figure names.
 	if onClick then
@@ -931,7 +946,7 @@ function W.Link(parent, text, onClick, opts)
 		self.Line:Hide()
 		hideTip(self)
 	end)
-	if onClick then b:SetScript("OnClick", onClick) end
+	if onClick then b:SetScript("OnClick", ns.Hook("click Widgets b", onClick)) end
 	W.SetLinkText(b, text)
 	return b
 end
@@ -945,7 +960,7 @@ end
 -- Buttons that act only on a second click within three seconds.
 function W.Confirm(b, text, fn)
 	b.psConfirmText, b.psConfirmFn = text, fn
-	b:SetScript("OnClick", function(self)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 		local now = GetTime()
 		if self.psArmed and now - self.psArmed < 3 then
 			self.psArmed = nil
@@ -961,7 +976,7 @@ function W.Confirm(b, text, fn)
 				if self.psSetText then self.psSetText(self, self.psConfirmText) end
 			end
 		end)
-	end)
+	end))
 	return b
 end
 
@@ -970,7 +985,7 @@ function W.Checkbox(parent, onClick)
 	local c = CreateFrame("CheckButton", nil, parent)
 	c:SetSize(18, 18)
 	Theme.Skin(c, "checkbox")
-	if onClick then c:SetScript("OnClick", onClick) end
+	if onClick then c:SetScript("OnClick", ns.Hook("click Widgets c", onClick)) end
 	return c
 end
 
@@ -1104,23 +1119,28 @@ W.Capsule, W.Pill = capsule, capsule
 -- A small labelled capsule: level ranges, races, states. kind: "neutral" |
 -- "accent" | "success" | "warning" (the release stage) | "dungeon" (group
 -- content) | "experimental" (one of Polestar's experimental guides: its own
--- purple, the `experimental` token of every look).
+-- purple, the `experimental` token of every look). scale: its height,
+-- padding and text against the usual chip's (a tight row: 0.75).
 W.CHIP_H = 20
-function W.Chip(parent)
+function W.Chip(parent, scale)
 	local c = CreateFrame("Frame", nil, parent)
-	c:SetHeight(W.CHIP_H)
-	c.Bg = capsule(c, 40, W.CHIP_H)
+	c.psScale = scale or 1
+	local h = W.CHIP_H * c.psScale
+	c:SetHeight(h)
+	c.Bg = capsule(c, 40, h)
 	c.Bg:SetAllPoints(c)
 	c.Text = W.Text(c, "caption", "textDim")
+	if scale then Theme.SetFontScale(c.Text, scale) end
 	c.Text:SetPoint("CENTER", c, "CENTER", 0, 0)
 	return c
 end
 
 function W.SetChip(c, text, kind)
 	c.Text:SetText(text)
-	local w = floor(c.Text:GetStringWidth() + 18 + 0.5)
+	local k = c.psScale or 1
+	local w = floor(c.Text:GetStringWidth() + 18 * k + 0.5)
 	c:SetWidth(w)
-	c.Bg:SetSize(w, W.CHIP_H)
+	c.Bg:SetSize(w, W.CHIP_H * k)
 	if kind == "accent" then
 		local r, g, b = Theme.Accent()
 		c.Bg:SetColor(r, g, b, 0.16)
@@ -1254,28 +1274,89 @@ function W.RefreshAll()
 	end
 end
 
-ns.On("SETTING_CHANGED", function(path)
-	path = path or ""
-	if path == "" or not path:find(".", 1, true) then
-		-- A section (or everything) was reset: the rows that show now, the
-		-- rest as they show.
+do
+	local seen = {}
+	local batchPaths = {}
+	local batchDirty = false
+	local function markList(list)
+		if not list then return end
+		for i = 1, #list do
+			local c = list[i]
+			if not seen[c] then
+				seen[c] = true
+				W.RefreshShown(c)
+			end
+		end
+	end
+	local function refreshSectionBody(prefix)
 		for p, list in pairs(bound) do
-			if path == "" or p:sub(1, #path + 1) == path .. "." then refreshListShown(list) end
+			if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
 		end
 		for p, list in pairs(dependents) do
-			if path == "" or p:sub(1, #path + 1) == path .. "." then refreshListShown(list) end
+			if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
 		end
-		return
+		for c in pairs(seen) do seen[c] = nil end
 	end
-	-- A live change (a drag) settles with a plain one: the rows bound to it
-	-- and those it may grey out wait for that (the dragged slider paints
-	-- its own thumb and value as it moves).
-	if ns.SettingLive and ns.SettingLive() then return end
-	refreshList(bound[path])
-	refreshList(dependents[path])
-	-- Those greyed out by a rule: what shows now, the rest as it shows.
-	W.RefreshShownAll(conditional)
-end)
+	local function flushBatchBody()
+		local anySpecific = false
+		for path in pairs(batchPaths) do
+			batchPaths[path] = nil
+			if path == "" or not path:find(".", 1, true) then
+				local prefix = path ~= "" and (path .. ".") or nil
+				for p, list in pairs(bound) do
+					if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
+				end
+				for p, list in pairs(dependents) do
+					if not prefix or p:sub(1, #prefix) == prefix then markList(list) end
+				end
+			else
+				anySpecific = true
+				markList(bound[path])
+				markList(dependents[path])
+			end
+		end
+		if anySpecific then
+			for c in pairs(conditional) do
+				if not seen[c] then
+					seen[c] = true
+					W.RefreshShown(c)
+				end
+			end
+		end
+		for c in pairs(seen) do seen[c] = nil end
+	end
+	if Theme.OnBatchEnd then
+		Theme.OnBatchEnd(function()
+			if not batchDirty then return end
+			batchDirty = false
+			W.RefreshShownBatch(flushBatchBody)
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		path = path or ""
+		if Theme.IsBatching and Theme.IsBatching() then
+			if path ~= "" and path:find(".", 1, true) and ns.SettingLive and ns.SettingLive() then return end
+			batchPaths[path] = true
+			batchDirty = true
+			return
+		end
+		if path == "" or not path:find(".", 1, true) then
+			-- A section (or everything) was reset: the rows that show now, the
+			-- rest as they show, sharing one parent-visibility walk with zero
+			-- per-call table or closure allocations.
+			W.RefreshShownBatch(refreshSectionBody, path ~= "" and (path .. ".") or nil)
+			return
+		end
+		-- A live change (a drag) settles with a plain one: the rows bound to it
+		-- and those it may grey out wait for that (the dragged slider paints
+		-- its own thumb and value as it moves).
+		if ns.SettingLive and ns.SettingLive() then return end
+		refreshList(bound[path])
+		refreshList(dependents[path])
+		-- Those greyed out by a rule: what shows now, the rest as it shows.
+		W.RefreshShownAll(conditional)
+	end)
+end
 
 -- Every row again after a full refresh (a live repaint's colours reach
 -- theirs through W.Color).
@@ -1764,7 +1845,7 @@ do
 		end
 		-- Left-click flips it; right-click puts the setting back to its default.
 		row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		row:SetScript("OnClick", function(self, button)
+		row:SetScript("OnClick", ns.Hook("click Widgets row", function(self, button)
 			if not W.Enabled(self) then return end
 			if self.psSet then
 				if button == "RightButton" then W.ResetSetting(nil, function() return toggleValue(self) end, self.psSet) else self.psSet(not toggleValue(self)) end
@@ -1774,7 +1855,7 @@ do
 			else
 				ns.Set(self.psPath, not ns.Get(self.psPath))
 			end
-		end)
+		end))
 		switchEvents(row, rowEnter, hideTip)
 		row.Refresh = toggleRefresh
 		return W.Bind(row, path, depends)
@@ -1789,10 +1870,10 @@ do
 		switchParts(b)
 		b.Track:SetPoint("CENTER", b, "CENTER", 0, 0)
 		b.psGet, b.psTip = get, tip
-		b:SetScript("OnClick", function(self)
+		b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 			set(not toggleValue(self))
 			self:Refresh()
-		end)
+		end))
 		switchEvents(b, simpleTip, hideTip)
 		b.Refresh = toggleRefresh
 		return W.Painter(b, toggleRefresh)
@@ -2145,10 +2226,10 @@ function W.Slider(parent, label, path, lo, hi, stepSize, fmt, desc, depends, opt
 	hit.psTip = L["Click to type a value"]
 	hit:SetScript("OnEnter", simpleTip)
 	hit:SetScript("OnLeave", hideTip)
-	hit:SetScript("OnClick", function() W.EditSliderValue(row) end)
+	hit:SetScript("OnClick", ns.Hook("click Widgets hit", function() W.EditSliderValue(row) end))
 	-- Right-click puts the setting back to its default.
 	row:RegisterForClicks("RightButtonUp")
-	row:SetScript("OnClick", function(self, button)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", function(self, button)
 		if button == "RightButton" and W.Enabled(self) then
 			if self.psSet then
 				W.ResetSetting(nil, function() return sliderValue(self) end, function(v) sliderWrite(self, v) end)
@@ -2156,7 +2237,7 @@ function W.Slider(parent, label, path, lo, hi, stepSize, fmt, desc, depends, opt
 				W.ResetSetting(self.psPath)
 			end
 		end
-	end)
+	end))
 	row:SetScript("OnEnter", rowEnter)
 	row:SetScript("OnLeave", hideTip)
 	row.Refresh = sliderRefresh
@@ -2211,8 +2292,11 @@ local function paintMenuRow(row, lit)
 end
 W.PaintMenuRow = paintMenuRow
 
+local layoutMenu -- (): the open list's rows laid out anew (below)
+
 -- Items with confirm = true need a second click: the first relabels the row
--- and keeps the menu open.
+-- and keeps the menu open. keepOpen = true: the click runs and the menu
+-- stays, laid out again (the item may change its own text, tip or check).
 local function menuRowClick(self)
 	local item = self.psItem
 	if not item or item.disabled or item.heading then return end
@@ -2220,6 +2304,15 @@ local function menuRowClick(self)
 		self.psArmed = true
 		self.Text:SetText(L["Click again to confirm"])
 		W.Color(self.Text, "danger")
+		return
+	end
+	if item.keepOpen then
+		if item.onClick then item.onClick(item) end
+		if not menu:IsShown() then return end
+		layoutMenu()
+		-- Still under the pointer: lit, its tooltip the new one.
+		paintMenuRow(self, true)
+		if item.tip then W.Tooltip(self, "ANCHOR_RIGHT", item.text, { item.tip }) end
 		return
 	end
 	W.HideMenu()
@@ -2272,7 +2365,7 @@ local function buildMenu()
 	catcher:SetFrameStrata("FULLSCREEN_DIALOG")
 	catcher:SetFrameLevel(1)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() W.HideMenu() end)
+	catcher:SetScript("OnClick", ns.Hook("click Widgets catcher", function() W.HideMenu() end))
 	catcher:Hide()
 
 	menu = CreateFrame("Frame", "PolestarMenu", UIParent)
@@ -2333,7 +2426,7 @@ local function menuRow(i)
 	row.Check:SetTexture(Theme.Media("check"))
 	row.Check:SetSize(12, 12)
 	row.Check:SetPoint("RIGHT", row, "RIGHT", -10, 0)
-	row:SetScript("OnClick", menuRowClick)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", menuRowClick))
 	row:SetScript("OnEnter", menuRowEnter)
 	row:SetScript("OnLeave", menuRowLeave)
 	menu.rows[i] = row
@@ -2346,7 +2439,6 @@ end
 -- opened a menu on the run typed "wwww" into it): Enter picks the first one
 -- left, Escape empties the box, then closes the list.
 local MENU_MAX, MENU_FILTER = 12, 26
-local layoutMenu -- (): the open list's rows laid out anew (below)
 
 -- { bar = { entry, ... }, caption = text, captionColor = token }: a row of
 -- icon toggles across the menu, its caption under it (no caption, no row: a
@@ -2670,7 +2762,7 @@ function layoutMenu()
 end
 end -- the block with Bar
 
--- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview }, { separator = true },
+-- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview, keepOpen }, { separator = true },
 -- { bar = { { icon, text, checked, disabled, onClick }, ... }, caption, captionColor } (the toggle bar, above), ... }
 -- (W.MenuRows, when an addon sets it, places and paints rows of its own kinds:
 -- { place = fn(row, item, textX) -> textX, extra width; paint = fn(row, item, lit) })
@@ -2868,13 +2960,13 @@ function W.Dropdown(parent, label, path, choices, desc, depends, opts)
 	W.Color(b.Arrow, "textDim")
 	Theme.Skin(b, "dropdown")
 	b.psRow = row
-	b:SetScript("OnClick", openChoices)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", openChoices))
 	row.Button = b
 	fitLabel(row, b, dropdownSpan)
 	-- Right-click on the row puts the setting back to its default (state
 	-- that is no setting: its set(nil), with opts.reset).
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	row:SetScript("OnClick", function(_, button)
+	row:SetScript("OnClick", ns.Hook("click Widgets row", function(_, button)
 		if button == "RightButton" then
 			if not W.Enabled(row) then return end
 			W.HideMenu()
@@ -2889,7 +2981,7 @@ function W.Dropdown(parent, label, path, choices, desc, depends, opts)
 			return
 		end
 		openChoices(b)
-	end)
+	end))
 	row:SetScript("OnEnter", rowEnter)
 	row:SetScript("OnLeave", hideTip)
 	row.Refresh = dropdownRefresh
@@ -3301,7 +3393,7 @@ function W.SearchBox(parent, placeholder, onChange)
 	e.Placeholder = W.Text(deco, "label", "textMuted")
 	e.Placeholder:SetPoint("LEFT", e, "LEFT", PLACEHOLDER_X, 0)
 	W.SetSearchPlaceholder(e, placeholder)
-	e:HookScript("OnSizeChanged", fitPlaceholder)
+	e:HookScript("OnSizeChanged", ns.Hook("size W.SearchBox", fitPlaceholder))
 	W.Painter(e.Placeholder, function() fitPlaceholder(e) end)
 	e.Clear = W.IconButton(e, "close", 20, nil, function()
 		e:SetText("")
@@ -3499,7 +3591,7 @@ function W.Scroll(parent)
 		self:SetVerticalScroll(self:GetVerticalScroll() - delta * WHEEL_STEP)
 		scrollUpdate(self)
 	end)
-	sf:SetScript("OnSizeChanged", scrollUpdate)
+	sf:SetScript("OnSizeChanged", ns.Hook("size W.Scroll", scrollUpdate))
 	local bar = CreateFrame("Button", nil, sf)
 	bar:SetWidth(6)
 	bar:SetPoint("TOPRIGHT", sf, "TOPRIGHT", -BAR_IN, 0)
@@ -3668,7 +3760,7 @@ function W.Rim(frame, opts)
 	rim.Throw:SetTexture(Theme.Media("glow"))
 	rim.Throw:SetTexCoord(0, 1, 0.5, 1)
 	frame.psRim = rim
-	frame:HookScript("OnSizeChanged", function() layoutRim(rim) end)
+	frame:HookScript("OnSizeChanged", ns.Hook("size W.Rim", function() layoutRim(rim) end))
 	W.Painter(rim, paintRim)
 	return rim
 end
@@ -3805,7 +3897,7 @@ local function buildModal()
 	-- changes), never SetAlpha: in the client a texture's alpha is its vertex
 	-- colour's, so the repaint on a theme change made a SetAlpha'd scrim solid.
 	s.Scrim = W.Color(W.Fill(s, "scrim", "BACKGROUND"), "scrim", MODAL_SCRIM)
-	s:SetScript("OnClick", function() closeModal(false) end)
+	s:SetScript("OnClick", ns.Hook("click Widgets s", function() closeModal(false) end))
 	local box = CreateFrame("Frame", nil, s)
 	box:SetWidth(MODAL_W)
 	box:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
@@ -4126,7 +4218,7 @@ local function navButton(f, i)
 	b.Label:SetWordWrap(true)
 	b.Label:SetMaxLines(2)
 	b.Label:SetPoint("LEFT", b.Icon, "RIGHT", 12, 0)
-	b:SetScript("OnClick", function(self) if f.psOnNav and not self.psHeading then f.psOnNav(self.psKey) end end)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self) if f.psOnNav and not self.psHeading then f.psOnNav(self.psKey) end end))
 	-- A row with a mark (item.markTip) says what the mark means; the settings
 	-- window's rail and long names add to that (W.NavRowEnter). A one-line row
 	-- cut short (item.oneLine) reads whole in its tooltip.
@@ -4368,7 +4460,7 @@ local function shellTab(f, i)
 	t.Label = W.Text(t, "label", "textDim")
 	t.Label:SetPoint("CENTER", t, "CENTER", 0, 0)
 	Theme.Skin(t, "tab")
-	t:SetScript("OnClick", function(self) if f.psOnTab then f.psOnTab(self.psKey) end end)
+	t:SetScript("OnClick", ns.Hook("click Widgets t", function(self) if f.psOnTab then f.psOnTab(self.psKey) end end))
 	f.tabButtons[i] = t
 	return t
 end
@@ -4577,7 +4669,7 @@ function W.ShellFooter(f, left, right)
 	layoutBody(f)
 	if not rawget(f, "psFooterFits") then
 		f.psFooterFits = true
-		f.Footer:HookScript("OnSizeChanged", function() W.ShellFitFooter(f) end)
+		f.Footer:HookScript("OnSizeChanged", ns.Hook("size W.ShellFooter", function() W.ShellFitFooter(f) end))
 	end
 	for _, side in ipairs({ "left", "right" }) do
 		local specs
@@ -4607,7 +4699,7 @@ function W.ShellFooter(f, left, right)
 			if spec.opts and spec.opts.confirm then
 				W.Confirm(b, spec.label, spec.onClick)
 			else
-				b:SetScript("OnClick", spec.onClick)
+				b:SetScript("OnClick", ns.Hook("click Widgets b", spec.onClick))
 			end
 			W.RepaintButton(b)
 			b:ClearAllPoints()
@@ -4903,7 +4995,7 @@ function W.SizePopover(t, path, label, textPath, textLabel, textTip)
 	catcher:SetFrameStrata("DIALOG")
 	catcher:SetFrameLevel(29)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() pop:Hide() end)
+	catcher:SetScript("OnClick", ns.Hook("click Widgets catcher", function() pop:Hide() end))
 	catcher:Hide()
 	pop.Catcher = catcher
 	pop:SetScript("OnHide", function() catcher:Hide() end)
@@ -4925,7 +5017,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		local pop = rawget(t, "Sizes")
 		if pop then pop:Hide() end
 	end)
-	t:SetScript("OnClick", function(self, button)
+	t:SetScript("OnClick", ns.Hook("click Widgets t", function(self, button)
 		if button == "RightButton" then return ns.Set(path, nil) end
 		local pop = rawget(self, "Sizes")
 		if not pop then
@@ -4939,7 +5031,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		pop.Catcher:Show()
 		pop:Show()
 		pop:Raise()
-	end)
+	end))
 	t:EnableMouseWheel(true)
 	t:SetScript("OnMouseWheel", function(_, delta)
 		set(min(SCALE_HI, max(SCALE_LO, roundTo(W.ScaleSetting(path) + delta * SCALE_STEP, SCALE_STEP))))
@@ -5023,6 +5115,12 @@ end
 -- grip in the bottom-right corner sizes the window (right-click: onReset);
 -- the shell lays itself out anew as it goes (W.ShellLayout), the caller
 -- when it ends (onResized).
+function W.ShellLiteStamp(f)
+	local stamp = f and rawget(f, "LiteStamp")
+	if not stamp then return end
+	stamp:SetShown((ns.LiteMode and ns.LiteMode() and not rawget(f, "psNavRail")) and true or false)
+end
+
 function W.Shell(name, opts)
 	opts = opts or {}
 	local RAIL = opts.rail and SHELL.rail or 0
@@ -5117,6 +5215,38 @@ function W.Shell(name, opts)
 	f.Tagline = W.Text(side, "small", "textDim")
 	f.Tagline:SetPoint("TOPLEFT", side, "TOPLEFT", textX, -(WORD_TOP + 30))
 	f.Tagline:SetText(opts.tagline or L["A community project"])
+	-- Angled "LITE MODE" stamp near the wordmark, shown only while Lite Mode is
+	-- active (100 % hidden in Full Mode, or while the sidebar is folded to icons).
+	-- Clicking opens Setup > General where the Full / Lite cards live.
+	local liteStamp = CreateFrame("Button", nil, side)
+	liteStamp:SetSize(74, 37)
+	liteStamp:SetFrameLevel(side:GetFrameLevel() + 5)
+	if railFrame then
+		liteStamp:SetPoint("LEFT", f.Wordmark, "TOPLEFT", 132, -13)
+	else
+		liteStamp:SetPoint("LEFT", f.Wordmark, "TOPLEFT", 88, -41)
+	end
+	liteStamp.Art = W.Tex(liteStamp, "ARTWORK", "lite-stamp", "accent")
+	liteStamp.Art:SetAllPoints(liteStamp)
+	liteStamp.Glow = W.Tex(liteStamp, "BACKGROUND", "glow")
+	liteStamp.Glow:SetPoint("TOPLEFT", liteStamp, "TOPLEFT", -10, 6)
+	liteStamp.Glow:SetPoint("BOTTOMRIGHT", liteStamp, "BOTTOMRIGHT", 10, -6)
+	W.Painter(liteStamp.Glow, function(t) local r, g, b = Theme.Accent(); t:SetVertexColor(r, g, b, 0.22) end)
+	liteStamp.Glow:Hide()
+	liteStamp:SetScript("OnEnter", function(self)
+		self.Glow:Show()
+		W.Tooltip(self, "ANCHOR_RIGHT", L["Lite Mode"], { L["Lite Mode is active. Click to switch to Full Mode."] })
+	end)
+	liteStamp:SetScript("OnLeave", function(self)
+		self.Glow:Hide()
+		W.HideTooltip(self)
+	end)
+	liteStamp:SetScript("OnClick", ns.Hook("click Shell LiteStamp", function()
+		if ns.UI and ns.UI.ShowOptions then ns.UI.ShowOptions("language") else ns.Fire("SHOW_OPTIONS", "language") end
+	end))
+	f.LiteStamp = liteStamp
+	W.ShellLiteStamp(f)
+	ns.On("MODE_CHANGED", function() W.ShellLiteStamp(f) end)
 	if opts.headerSearch then
 		-- The search is in the header (below); the navigation starts under
 		-- the band, a hairline over it.
@@ -5269,11 +5399,11 @@ function W.Shell(name, opts)
 			W.ShellLayout(f)
 			if R.onResized then R.onResized(f:GetWidth(), f:GetHeight()) end
 		end)
-		grip:SetScript("OnClick", function(_, button)
+		grip:SetScript("OnClick", ns.Hook("click Widgets grip", function(_, button)
 			if button == "RightButton" and R.onReset then R.onReset() end
-		end)
+		end))
 		-- Only the frame follows the drag; the page lays out when it ends.
-		f:HookScript("OnSizeChanged", function(self) if self.psSizing then W.ShellLayout(self) end end)
+		f:HookScript("OnSizeChanged", ns.Hook("size W.Shell", function(self) if self.psSizing then W.ShellLayout(self) end end))
 		f.Grip = grip
 	end
 
@@ -5367,9 +5497,9 @@ local function railButton(f, i)
 	b.Label:SetJustifyH("CENTER")
 	b.Label:SetWidth(f.psRail - 4)
 	b.Label:SetPoint("TOP", b.Icon, "BOTTOM", 0, -6)
-	b:SetScript("OnClick", function(self)
+	b:SetScript("OnClick", ns.Hook("click Widgets b", function(self)
 		if self.psOnClick then self.psOnClick(self.psKey) end
-	end)
+	end))
 	b:SetScript("OnEnter", simpleTip)
 	b:SetScript("OnLeave", hideTip)
 	b.psTipAnchor = "ANCHOR_RIGHT"

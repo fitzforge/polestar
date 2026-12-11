@@ -96,6 +96,7 @@ fn run(c: &Case, area_at: Option<&dyn SubzoneOf>) -> Run {
 		objects: serde_json::from_value(c.objects.clone()).unwrap(),
 		items: serde_json::from_value(c.items.clone()).unwrap(),
 		zones: serde_json::from_value(c.zones.clone()).unwrap(),
+		..Data::default()
 	};
 	let frames = MapFrames::from_json(c.frames.to_string().as_bytes()).unwrap();
 	let borders = c.crossings.as_ref().and_then(forge_writer::borders::Borders::of);
@@ -700,6 +701,26 @@ fn bind_returned_to_twice_and_bought_item_is_the_work() {
 		..Case::default()
 	};
 	assert_eq!(pick(&run(&c, None).read("a"), r"^\s+(accept|turnin|buy|collect|sethome|goto|fly)"), vec!["  sethome \"Darkshire\"", "  accept 174", "  buy 4371 x1 npc 3133 optional", "  turnin 174"]);
+}
+
+// Fitz (2026-12-03): a levelling guide binds in the town it quests from. A town the route comes back to once is a hub:
+// its bind is written though no hearth of the route uses it (the arrow hearths back to it); a town passed once is not.
+#[test]
+fn bind_of_a_town_returned_to_once_is_written_and_a_one_pass_town_is_not() {
+	let case = |returns: u32| Case {
+		files: vec![("a", vec!["guide t/a", "title A", "levels 20-30", "zone Duskwood", "", "step Darkshire", "  accept 174", "", "step Viktori", "  turnin 174", ""])],
+		world: json!({ "points": [[1, 1, 0, 0, 1431], [1, 1, 5000, 5000, 1442]], "zones": { "1431": "Duskwood", "1442": "Stonetalon Mountains" }, "quests": [{ "id": 174, "objs": [{ "oi": 0, "type": "event", "task": 0 }] }], "inns": [{ "name": "Darkshire", "pt": 0 }], "nodes": [] }),
+		route: json!({ "diff": {}, "order": [
+            { "t": "accept", "q": 174, "pt": 0, "from": f("a", 7), "items": [{ "t": "bind", "inn": 0, "pt": 0, "used": false, "returns": returns }] },
+            { "t": "task", "q": 174, "task": 0, "pt": 1, "from": f("a", 10), "items": [{ "t": "network", "from": 0, "to": 1 }] },
+            { "t": "turnin", "q": 174, "pt": 0, "from": f("a", 10) }
+        ] }),
+		quests: json!({ "174": { "title": "Look to the Stars", "objectives": [{ "type": "event" }] } }),
+		..Case::default()
+	};
+	let binds = |returns| pick(&run(&case(returns), None).read("a"), r"^\s+sethome");
+	assert_eq!(binds(1), vec!["  sethome \"Darkshire\""], "a hub: the route comes back");
+	assert!(binds(0).is_empty(), "a town passed once");
 }
 
 #[test]

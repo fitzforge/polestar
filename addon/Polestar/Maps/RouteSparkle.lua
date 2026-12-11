@@ -240,9 +240,9 @@ function Sparkle.Twinkle(k, t, style, fade)
 end
 
 -- A point on the minimap's face (-1..1, Strokes.Project) within `inset` of
--- its round or square edge (insetY: a square face's up and down, else inset).
-function Sparkle.OnFace(x, y, square, inset, insetY)
+-- its round or square edge.
+function Sparkle.OnFace(x, y, square, inset)
 	inset = inset or 1
-	if square then return abs(x) <= inset and abs(y) <= (insetY or inset) end
+	if square then return abs(x) <= inset and abs(y) <= inset end
 	return x * x + y * y <= inset * inset
 end

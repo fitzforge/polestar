@@ -1,9 +1,16 @@
 -- Polestar.Dungeons, picking up a dungeon's quests: which of a page's quests
 -- this character can take before the run, what comes before each one, and a
--- guide that collects them on a travel route and ends at the entrance. The
+-- guide that collects them on a travel route and ends at the entrance (the
+-- door of the wing its quests are in, where the instance has one per wing). The
 -- guide is a Lookup planner kind ("pickup", Lookup/Guide.lua): registered as
 -- "lookup/pickup/<key>", opened in a new tab, rebuilt after /reload.
 --
+--   Dungeons.Kept() -> kept   -- a pick-up planning's travel answers, kept until it is done (below)
+--   Dungeons.WithKept(kept, budget, fn, ...) -> fn's first result, whole
+--       fn(...) with ns.TravelCost and Dungeons.PickupPlan answering from kept; budget: at most that many
+--       new travel estimates, the rest queued and answered nil (whole false); nil: every estimate made
+--   Dungeons.PlanQueued(kept, n)   -- makes n of the queued estimates
+--   Dungeons.CanBudget() -> bool   -- Nav can tell the estimates it holds (else every one is made at once)
 --   Dungeons.PickupPlan(key, offer) -> plan | nil, reason
 --       offer: the heads-up's rule (UI/DungeonToast.lua: whether a dungeon
 --       is due): a quest more than one level above the character
@@ -1041,7 +1048,7 @@ function Dungeons.PickupPlan(key, offer)
 	local quests = Dungeons.Quests(key)
 	local onPage = {}
 	for _, q in ipairs(quests) do onPage[q.id] = true end
-	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, closedBy = {}, skipped = {} }
+	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, standing = {}, closedBy = {}, skipped = {} }
 	local function wait(pq, level, needs)
 		plan.later = plan.later + 1
 		plan.waiting[#plan.waiting + 1] = { quest = pq, level = level, needs = needs }
@@ -1101,6 +1108,13 @@ function Dungeons.PickupPlan(key, offer)
 				-- One the player skipped, or whose chain they skipped: left out of the plan, listed (the window
 				-- says so and brings it back).
 				plan.skipped[#plan.skipped + 1] = { quest = pq, by = by }
+			elseif rec and rec.repFaction and rec.repStanding
+				and (tonumber((ns.Compat.GetFactionStanding(rec.repFaction))) or 4) < rec.repStanding then
+				-- A standing its giver asks first (the Codex's quest reputation gate): Blackmaw Hold's
+				-- Lorekeeper Nok and Gatekeeper Rageroar are Timbermaw and speak to you only from
+				-- Neutral (#5476, #5151). Not a pick-up yet; the guide says what it waits for.
+				plan.later = plan.later + 1
+				plan.standing[#plan.standing + 1] = { quest = pq, faction = rec.repFaction, standing = rec.repStanding }
 			elseif ((rec and rec.minLevel) or pq.minLevel or 1) > reach then
 				-- One that starts inside (no giver out here, no drop outside)
 				-- never comes to the pick-up guide: it does not wait for it.
@@ -1194,6 +1208,19 @@ function Dungeons.PickupPlan(key, offer)
 		plan.carried = carried
 	end
 	plan = crumbsFirst(dropDetours(plan, from, p), key)
+	-- The way in is the door of the wings the run's quests are done in, where the instance has one per wing
+	-- (Dire Maul's portals, #5460: Lethtendris's Web ends at the East portal, not the North one by the main point);
+	-- the nearest of those doors when they span several, the nearest door when no wing is known.
+	local wings
+	local function addWings(pq)
+		local qw = Dungeons.QuestWings(key, pq)
+		if not qw then return end
+		wings = wings or {}
+		for w in pairs(qw) do wings[w] = true end
+	end
+	for _, t in ipairs(plan.take) do addWings(t.quest) end
+	for _, pq in ipairs(plan.carried) do addWings(pq) end
+	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance end
 	-- A quest in the log whose items come from objects at its giver, missing
 	-- from the bags, still takes the guide to that giver (#4042: Blueleaf
 	-- Tubers carried, and the crate, manual and stick left in Ratchet). Not
@@ -1232,6 +1259,14 @@ function Dungeons.PickupLabel(plan)
 	return format(same and L["Pick up the quests (%d now · %d at level %d)"] or L["Pick up the quests (%d now · %d from level %d)"], take, n, lo)
 end
 
+-- A quest waiting for a standing with its giver's faction (plan.standing):
+-- "Comes back at Neutral with Timbermaw Hold: “The Twin Bears”".
+function Dungeons.StandingLine(w)
+	local f = ns.Codex and ns.Codex.Faction and ns.Codex.Faction(w.faction)
+	local name = f and f.name or (L["Faction"] .. " " .. w.faction)
+	return format(L["Comes back at %s with %s: %s"], ns.StandingName(w.standing) or "", name, ns.Quoted(w.quest.title) or "")
+end
+
 function Dungeons.WaitingLines(plan)
 	local out = {}
 	for _, w in ipairs(plan and plan.waiting or {}) do
@@ -1242,6 +1277,7 @@ function Dungeons.WaitingLines(plan)
 			out[#out + 1] = format(L["%s: level %d"], title, w.level)
 		end
 	end
+	for _, w in ipairs(plan and plan.standing or {}) do out[#out + 1] = Dungeons.StandingLine(w) end
 	return out
 end
 
@@ -2786,12 +2822,110 @@ local function titleTwice(a, b)
 end
 -- open: the route has no fixed end (several dungeons' pick-ups, Dungeons.PickupsGuide): it ends at its
 -- last stop, and the order is kept as CharState().dungeonPickups[key]. start: where it starts instead of
+local function hasEliteGoal(goals)
+	for _, g in ipairs(goals or {}) do
+		if type(g.group) == "table" and g.group.kind == "elite" then return true end
+	end
+	return false
+end
+
+-- Per-quest `when group` gates for outdoor elite prerequisites (#5090):
+--   gates[questId] -> sorted list of elite prerequisite quest IDs (or nil)
+local function eliteGates(plan, whole)
+	local recById, sets = {}, {}
+	local function addGate(qid, gid)
+		local s = sets[qid]
+		if not s then
+			s = {}
+			sets[qid] = s
+		end
+		if not s[gid] then
+			s[gid] = true
+			return true
+		end
+		return false
+	end
+	for _, s in ipairs(whole) do
+		if s.work and s.rec then
+			recById[s.rec.id] = s.rec
+			if hasEliteGoal(s.work.goals) then addGate(s.rec.id, s.rec.id) end
+		elseif s.giver then
+			for _, t in ipairs(s.accepts or {}) do
+				if t.rec then recById[t.quest.id] = t.rec end
+			end
+		elseif s.rec then
+			recById[s.rec.id] = s.rec
+			if hasEliteGoal(s.step and s.step.goals) then addGate(s.rec.id, s.rec.id) end
+		end
+	end
+	for _, t in ipairs(plan.take or {}) do
+		if t.rec then recById[t.quest.id] = t.rec end
+		for _, r in ipairs(t.pre or {}) do recById[r.id] = r end
+	end
+	if not next(sets) then return {} end
+	local changed = true
+	while changed do
+		changed = false
+		for qid, rec in pairs(recById) do
+			for _, pid in ipairs(rec.pre or {}) do
+				if sets[pid] then
+					for gid in pairs(sets[pid]) do
+						if addGate(qid, gid) then changed = true end
+					end
+				end
+			end
+			local any = rec.preAny
+			if type(any) == "table" and #any > 0 then
+				local free = false
+				for _, pid in ipairs(any) do
+					if done(pid) or (recById[pid] and not sets[pid]) then
+						free = true
+						break
+					end
+				end
+				if not free then
+					for _, pid in ipairs(any) do
+						if sets[pid] then
+							for gid in pairs(sets[pid]) do
+								if addGate(qid, gid) then changed = true end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	local out = {}
+	for qid, s in pairs(sets) do
+		local list = {}
+		for gid in pairs(s) do list[#list + 1] = gid end
+		table.sort(list)
+		out[qid] = list
+	end
+	return out
+end
+
+local function gateKey(list)
+	if not list or #list == 0 then return "" end
+	local out = {}
+	for i, gid in ipairs(list) do out[i] = tostring(gid) end
+	return table.concat(out, ",")
+end
+
+local function gateWhen(list)
+	if not list or #list == 0 then return nil end
+	local w = {}
+	for i, gid in ipairs(list) do w[i] = { k = "group", q = gid } end
+	return w
+end
+
 -- the player (the instance's door, for a dungeon to go inside once first, #5278).
 local function route(key, plan, outside, open, start)
 	local from = start or ns.PlayerPoint()
 	local whole = stopsOf(plan, from, outside)
 	local finish = not open and finishOf(plan) or nil
 	local stops, parts = splitStops(whole, from)
+	local gates = eliteGates(plan, stops)
 	local cached = cachedTravel()
 	local opts = { travel = cached }
 	if from then
@@ -2816,30 +2950,48 @@ local function route(key, plan, outside, open, start)
 	for _, i in ipairs(order) do
 		local s = stops[i]
 		if s.kind == "giver" then
-			local u = { npcKey = s.giverKey, lone = true, title = s.giver.name or L["Quest giver"], goals = {} }
-			if s.giver.kind == "drop" then u.goals[#u.goals + 1] = collectGoal(s.giver) end
+			-- Split accepts with different `when group` gates into separate steps (#5090).
+			local groups, byGate = {}, {}
 			for _, t in ipairs(s.accepts) do
-				-- A carried quest (plan.fetch) only collects its items here.
-				local a = not t.fetch and acceptGoal(t.quest, t.rec, s.giver) or nil
-				if a then
-					-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
-					-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
-					local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
-					if how then a.note = a.note and (a.note .. " " .. how) or how end
-					u.goals[#u.goals + 1] = a
+				local gl = gates[t.quest.id]
+				local gk = gateKey(gl)
+				local grp = byGate[gk]
+				if not grp then
+					grp = { key = gk, list = gl, accepts = {} }
+					byGate[gk] = grp
+					groups[#groups + 1] = grp
 				end
-				for _, g in ipairs(atGiver(t.rec, s.giver)) do u.goals[#u.goals + 1] = g end
-				-- One quest several NPCs give: the step is named after it, not after
-				-- the giver the Engine may pick another over (#3368).
-				if a and a.candidates and #s.accepts == 1 then u.title = t.quest.title or (t.rec and t.rec.title) or u.title end
+				grp.accepts[#grp.accepts + 1] = t
 			end
-			units[#units + 1] = u
+			for _, grp in ipairs(groups) do
+				local u = { npcKey = s.giverKey, lone = true, title = s.giver.name or L["Quest giver"], goals = {},
+					gateKey = grp.key, when = gateWhen(grp.list) }
+				if s.giver.kind == "drop" then u.goals[#u.goals + 1] = collectGoal(s.giver) end
+				for _, t in ipairs(grp.accepts) do
+					-- A carried quest (plan.fetch) only collects its items here.
+					local a = not t.fetch and acceptGoal(t.quest, t.rec, s.giver) or nil
+					if a then
+						-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
+						-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
+						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
+						if how then a.note = a.note and (a.note .. " " .. how) or how end
+						u.goals[#u.goals + 1] = a
+					end
+					for _, g in ipairs(atGiver(t.rec, s.giver)) do u.goals[#u.goals + 1] = g end
+					-- One quest several NPCs give: the step is named after it, not after
+					-- the giver the Engine may pick another over (#3368).
+					if a and a.candidates and #grp.accepts == 1 then u.title = t.quest.title or (t.rec and t.rec.title) or u.title end
+				end
+				units[#units + 1] = u
+			end
 			last = nil
 		elseif s.kind == "work" then
 			-- The quest's work out in the world: its goals as a step of their own.
 			local goals = {}
 			for _, g in ipairs(s.work.goals) do goals[#goals + 1] = g end
-			units[#units + 1] = { quest = s.rec.id, title = s.work.title, goals = goals, note = s.work.note }
+			local gl = gates[s.rec.id]
+			units[#units + 1] = { quest = s.rec.id, title = s.work.title, goals = goals, note = s.work.note,
+				gateKey = gateKey(gl), when = gateWhen(gl) }
 			last = nil
 		else
 			local r = s.rec
@@ -2857,8 +3009,9 @@ local function route(key, plan, outside, open, start)
 				u = last
 				u.lone = false
 			else
+				local gl = gates[r.id]
 				u = { quest = r.id, title = (s.step and s.step.title) or r.title, goals = {}, npcKey = s.npcKey,
-					lone = s.kind == "a" or s.kind == "t" }
+					lone = s.kind == "a" or s.kind == "t", gateKey = gateKey(gl), when = gateWhen(gl) }
 				units[#units + 1] = u
 			end
 			u.kind = s.kind
@@ -2912,11 +3065,12 @@ local function route(key, plan, outside, open, start)
 		end
 		local join = u.lone and prev and ((prev.lone and prev.npcKey and prev.npcKey == u.npcKey) or sameStop(prev.step.goals, u.goals))
 			and not titleTwice(prev.step.goals, u.goals)
+			and (prev.gateKey or "") == (u.gateKey or "")
 		if join then
 			for _, g in ipairs(u.goals) do prev.step.goals[#prev.step.goals + 1] = g end
 			if u.note then prev.step.note = prev.step.note and (prev.step.note .. " " .. u.note) or u.note end
 		else
-			local step = { title = (u.lone and u.quest and name) or u.title, goals = u.goals, note = u.note }
+			local step = { title = (u.lone and u.quest and name) or u.title, goals = u.goals, note = u.note, when = u.when }
 			steps[#steps + 1] = step
 			u.step = step
 			prev = u
@@ -2937,9 +3091,23 @@ end
 -- own steps (Dungeons.AttuneGuide, less its closing step: the way in is this guide's), else, where the page
 -- lists no steps for it, one step naming it. Dungeons.KeyMissing is the cheap check the Dungeons page uses: a
 -- missing key is something to pick up for (a guide is built for it, whatever the quests).
+local function itemGuide(a)
+	if a.kind ~= "item" or not a.item then return nil end
+	local Lk = LK()
+	local id = Lk.CuratedGuide and Lk.CuratedGuide("item", a.item.id)
+	return id and ns.Guides.Get(id) or nil
+end
+
+local function copyItemStep(value)
+	if type(value) ~= "table" then return value end
+	local out = {}
+	for k, v in pairs(value) do out[k] = copyItemStep(v) end
+	return out
+end
+
 function Dungeons.KeyMissing(key)
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then return true end
+		if (a.kind == "key" or a.kind == "attunement" or itemGuide(a)) and not Dungeons.AttunementState(a).done then return true end
 	end
 	return false
 end
@@ -2947,7 +3115,18 @@ end
 function Dungeons.KeySteps(key)
 	local steps = {}
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then
+		local curated = itemGuide(a)
+		if curated and not Dungeons.AttunementState(a).done then
+			-- Walk the item's curated chain before entering, stopping when it is obtained.
+			for _, s in ipairs(ns.Guides.Steps(curated)) do
+				steps[#steps + 1] = copyItemStep(s)
+				local made = false
+				for _, g in ipairs(s.goals or {}) do
+					if g.t == "collect" and g.item == a.item.id then made = true end
+				end
+				if made then break end
+			end
+		elseif (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then
 			local def = Dungeons.AttuneGuide(key, a.id)
 			if def and #def.steps > 0 then
 				for _, s in ipairs(def.steps) do
@@ -3042,6 +3221,9 @@ function Dungeons.PickupGuide(key)
 		watched[#watched + 1] = { id = w.quest.id, title = w.quest.title, level = w.level }
 	end
 	Dungeons.watch[key] = watched
+	for _, w in ipairs(plan.standing) do
+		last.goals[#last.goals + 1] = { t = "note", text = Dungeons.StandingLine(w), accent = true }
+	end
 	-- What the run uses that no quest gives (#2338: the Mallet of Zul'Farrak,
 	-- which calls Gahz'rilla): each of the page's `item` entries for this
 	-- character's side that is not in the bags, with its note on how to get it.
@@ -3205,6 +3387,7 @@ function Dungeons.PickupsGuide(id)
 				watched[#watched + 1] = { id = w.quest.id, title = w.quest.title, level = w.level }
 			end
 			Dungeons.watch[key] = watched
+			for _, w in ipairs(plan.standing) do note(format(L["%s: %s"], name, Dungeons.StandingLine(w)), true) end
 			local skipped = {}
 			for i, s in ipairs(plan.skipped or {}) do skipped[i] = ns.Quoted(s.quest.title) or "" end
 			if #skipped > 0 then note(format(L["%s: %s"], name, format(L["Left out because you skipped them: %s"], table.concat(skipped, ", ")))) end
@@ -3426,4 +3609,84 @@ function Dungeons.GiverTarget(key, questId)
 	local s = pq.start
 	if located(s) and (s.inside or s.kind == "item" or pq.startItem) then return s, s.name end
 	return nil
+end
+
+---------------------------------------------------------------------------
+-- Pick-up plans a few travel estimates at a time
+---------------------------------------------------------------------------
+
+-- A pick-up plan prices its quests' givers and enders from where the player
+-- stands (Dungeons.PickupPlan -> ns.TravelCost -> Nav.EstimateTravel): each
+-- answer Nav's cache lacks is a whole route plan (about 2.5 ms and 120 KB in
+-- the harness). Blackrock Depths' plan at 58 asks 118 of them: 14 MB and
+-- 290 ms in one frame. So a caller that may wait (the heads-up's checks,
+-- UI/DungeonToast.lua; While you're here's dungeon quests, Dungeons/Nearby.lua)
+-- makes at most `budget` new estimates a frame and keeps every answer it got
+-- (`kept`) until it is done: an estimate it may not make now answers nil and
+-- goes on a queue (whole false: the caller throws that result away), the next
+-- frames make the queued ones (PlanQueued), and fn runs again on the answers
+-- kept, until a run needs none. A pickup plan made without a refused estimate
+-- is kept too.
+local function pointKey(p)
+	if p == nil then return "player" end
+	return format("%s:%s:%s:%s:%s", tostring(p.map), tostring(p.x), tostring(p.y), tostring(p.f), tostring(p.z))
+end
+
+-- kept.costs: estimate key -> seconds or false; kept.offer, kept.all: dungeon key -> { plan, why }.
+function Dungeons.Kept()
+	return { costs = {}, queue = {}, queued = {}, offer = {}, all = {} }
+end
+
+function Dungeons.WithKept(kept, budget, fn, ...)
+	local real, realPlan = ns.TravelCost, Dungeons.PickupPlan
+	local Nav = ns.Nav
+	local planned, refused = 0, 0
+	ns.TravelCost = function(from, to, coarse)
+		local key = pointKey(from) .. ">" .. pointKey(to) .. (coarse and ":c" or "")
+		local v = kept.costs[key]
+		if v ~= nil then return v or nil end
+		if budget and not Nav.EstimateKnown(from, to) then
+			if planned >= budget then
+				refused = refused + 1
+				if not kept.queued[key] then
+					kept.queued[key] = true
+					kept.queue[#kept.queue + 1] = { key, from, to, coarse }
+				end
+				return nil
+			end
+			planned = planned + 1
+		end
+		v = real(from, to, coarse)
+		kept.costs[key] = v or false
+		return v
+	end
+	Dungeons.PickupPlan = function(key, offer)
+		local byKey = offer and kept.offer or kept.all
+		local hit = byKey[key]
+		if hit then return hit[1], hit[2] end
+		local before = refused
+		local plan, why = realPlan(key, offer)
+		if refused == before then byKey[key] = { plan, why } end
+		return plan, why
+	end
+	local ok, out = pcall(fn, ...)
+	ns.TravelCost, Dungeons.PickupPlan = real, realPlan
+	if not ok then error(out, 0) end
+	return out, refused == 0
+end
+
+function Dungeons.PlanQueued(kept, n)
+	local q, real = kept.queue, ns.TravelCost
+	for _ = 1, n do
+		local e = table.remove(q, 1)
+		if not e then break end
+		local v = real(e[2], e[3], e[4])
+		kept.costs[e[1]] = v or false
+	end
+end
+
+-- Whether Nav can say which estimates it holds (Dungeons.WithKept's budget needs it).
+function Dungeons.CanBudget()
+	local Nav = ns.Nav
+	return Nav and Nav.EstimateKnown and Nav.EstimateTravel and ns.TravelCost and true or false
 end

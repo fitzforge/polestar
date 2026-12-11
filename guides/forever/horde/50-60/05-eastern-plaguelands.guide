@@ -179,6 +179,7 @@ step Zaeldarr the Outcast
 
 step Pestilent Scar
   tip Careful: Eye of Naxxramas goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min.
+  equip 12846 optional -- Scourgestones drop only while you wear it
   collect 12840 x20 optional
 
 step Back to Light's Hope Chapel
@@ -330,6 +331,7 @@ step Terrordale: kill these as you meet them
   collect 15884 quest 6164 @17.4,31.1 -- Upstairs
   use 15042 quest 5901.1 @15.9,26.8 map 1423 live
   collect 15043 quest 5901
+  equip 12846 optional -- Scourgestones drop only while you wear it
   collect 12840 x20 optional -- Minion's Scourgestones: the Terrordale undead drop them while you wear the Argent Dawn Commission
 
 step Augustus the Touched
@@ -617,7 +619,7 @@ step Kernda
   when onquest 8471
   when rep "Timbermaw Hold" Neutral
   tip Only if a Winterfall Ritual Totem dropped for you and you are Neutral with the Timbermaw: Kernda waits at the Felwood entrance of Timbermaw Hold.
-  turnin 8471 optional                -- Kernda walks around here: look inside the circle on the map
+  turnin 8471                         -- Kernda walks around here: look inside the circle on the map
 
 step Moonglade
   zone Moonglade

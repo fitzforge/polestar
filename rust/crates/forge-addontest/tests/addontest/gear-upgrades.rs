@@ -105,7 +105,7 @@ fn every_spec_an_item_of_its_best_stats_outscores_one_of_its_worst_at_10_30_and_
 		emit(res)
 	"#);
 	let out = out[0].as_array().unwrap();
-	assert_eq!(out.len(), 27 * 3);
+	assert_eq!(out.len(), 28 * 3);
 	for e in out {
 		assert!(truthy(&e[1]), "{}", text(&e[0]));
 	}
@@ -282,7 +282,7 @@ fn reward_item_tooltips_best_pick_on_an_upgrade_pick_reward_pick_naming_it_on_th
 	assert_eq!(off.as_array().unwrap().len(), 2, "{}", off);
 	// The weights' line closes every tooltip with an upgrade line or a pick.
 	for lines in [best, other, none, off] {
-		assert_eq!(lines.as_array().unwrap().last().map(text), Some("Scored for Arms until you spend talent points"), "{}", lines);
+		assert_eq!(lines.as_array().unwrap().last().map(text), Some("Scored for Arms · Dungeon until you spend talent points"), "{}", lines);
 	}
 }
 
@@ -346,7 +346,7 @@ fn a_hunters_melee_weapon_says_it_while_its_skill_is_under_half_its_cap_whatever
 			}
 		}
 		assert_eq!(out[i]["score"], out[0]["score"]);
-		assert_eq!(out[i]["pick"], 9110);
+		assert_eq!(out[i]["pick"], 9140);
 	}
 }
 

@@ -177,6 +177,7 @@ end
 O.OnEnter = onEnter
 
 function O.Attach()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	local f = frame()
 	if attached or not f then return attached end
 	attached = true

@@ -769,7 +769,7 @@ local function closeButton(f, host, kit, size, point, x, y)
 	b:ClearAllPoints()
 	b:SetPoint(point, host, point, x, y)
 	if not b.psWired then
-		b:SetScript("OnClick", function() closeWindow(f) end)
+		b:SetScript("OnClick", ns.Hook("click GameSkins b", function() closeWindow(f) end))
 		b.psWired = true
 	end
 	closeArt(b, kit, size)
@@ -1115,7 +1115,7 @@ local function checkbox(f, kit)
 	local k = store(f)
 	if not k.checkSized then
 		k.checkSized = true
-		f:HookScript("OnSizeChanged", function() if k.check and k.check:IsShown() then size() end end)
+		f:HookScript("OnSizeChanged", ns.Hook("size GameSkins f", function() if k.check and k.check:IsShown() then size() end end))
 	end
 	-- The vanilla box lights up blue under the cursor (UI-CheckBox-Highlight,
 	-- additive); the atlas looks keep the house wash off.
@@ -1160,13 +1160,13 @@ local function scrollbar(bar, kit)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				if sf then
 					sf:SetVerticalScroll(max(0, sf:GetVerticalScroll() + dir * 40))
 					local fn = sf:GetScript("OnMouseWheel")
 					if fn then fn(sf, 0) end
 				end
-			end)
+			end))
 			b.psWired = true
 		end
 	end
@@ -1398,7 +1398,7 @@ function Theme.KitSlider(owner, s, thumb)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				local lo, hi = s:GetMinMaxValues()
 				local step = s:GetValueStep() or 1
 				local v = min(hi, max(lo, s:GetValue() + dir * (step > 0 and step or 1)))
@@ -1406,7 +1406,7 @@ function Theme.KitSlider(owner, s, thumb)
 				local fn = s:GetScript("OnValueChanged")
 				s:SetValue(v)
 				if fn then fn(s, v, true) end
-			end)
+			end))
 			b.psWired = true
 		end
 	end
@@ -1693,7 +1693,7 @@ function Theme.KitStatus(b)
 		if not k.fillHooked then
 			k.fillHooked = true
 			b:HookScript("OnValueChanged", paintFill)
-			b:HookScript("OnSizeChanged", paintFill)
+			b:HookScript("OnSizeChanged", ns.Hook("size GameSkins b", paintFill))
 		end
 		paintFill(b)
 		local o = child(b, "statusFrame", 2)

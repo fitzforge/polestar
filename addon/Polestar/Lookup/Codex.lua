@@ -351,11 +351,17 @@ local function decodeItem(group, id, s)
 end
 
 -- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
--- [;v<quest>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn Forgewright),
--- s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
--- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants).
+-- [;v<quest>][;c<count>][;w<wing>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn
+-- Forgewright), s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
+-- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants); c: how many spawn points it has
+-- (#5242: Lookup prices a drop from few spawns by their respawn); w: the wing of its instance it is in (Dire Maul's
+-- east, west or north, #5460).
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local wing
+	if n >= 8 and sub(t[n], 1, 1) == "w" then wing, n = unesc(sub(t[n], 2)), n - 1 end
+	local spawnCount
+	if n >= 8 and sub(t[n], 1, 1) == "c" then spawnCount, n = tonumber(sub(t[n], 2)), n - 1 end
 	local vendorAfter
 	if n >= 8 and sub(t[n], 1, 1) == "v" then vendorAfter, n = tonumber(sub(t[n], 2)), n - 1 end
 	local title
@@ -368,7 +374,7 @@ local function decodeNpc(group, id, s)
 		local r, m = split(t[6], ",")
 		for i = 1, m do roles[i] = unesc(r[i]) end
 	end
-	return {
+	local rec = {
 		id = id, name = nameOf(group, id),
 		level = tonumber(t[1]), levelMax = tonumber(t[2]),
 		faction = t[3] ~= "" and t[3] or nil,
@@ -384,13 +390,21 @@ local function decodeNpc(group, id, s)
 		loot = numbers(t[7]),
 		spawns = decodeSpawns(t, 8, n, heights),
 	}
+	-- Set after: a 17th key in the constructor doubles every record's hash part (16 to 32 slots, about 7 MiB with
+	-- every NPC decoded); set here they take slots nil fields above left free.
+	rec.spawnCount = spawnCount
+	rec.wing = wing
+	return rec
 end
 
--- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>] (the instance an
--- object lies in, last: Upper Blackrock Spire's Rookery Eggs).
+-- An object record: treasure;loot;spawn groups...[;z<heights>][;m<faction>][;i<instance>][;w<wing>] (the instance an
+-- object lies in: Upper Blackrock Spire's Rookery Eggs; the wing of it: Dire Maul's, #5460).
 local function decodeObject(group, id, s)
 	local t, n = split(s, ";")
-	local instance
+	local wing, instance
+	if n >= 3 and sub(t[n], 1, 1) == "w" then
+		wing, n = unesc(sub(t[n], 2)), n - 1
+	end
 	if n >= 3 and sub(t[n], 1, 1) == "i" then
 		instance, n = unesc(sub(t[n], 2)), n - 1
 	end
@@ -402,7 +416,7 @@ local function decodeObject(group, id, s)
 	end
 	local heights
 	heights, n = heightsField(t, n)
-	return { id = id, name = nameOf(group, id), treasure = t[1] == "1", mailbox = mailbox, instance = instance,
+	return { id = id, name = nameOf(group, id), treasure = t[1] == "1", mailbox = mailbox, instance = instance, wing = wing,
 		faction = faction, loot = numbers(t[2]), spawns = decodeSpawns(t, 3, n, heights) }
 end
 
@@ -429,6 +443,11 @@ local function decodeQuest(group, id, s)
 			-- The standing its rewards need: r<faction>,<standing> (1..8, Hated..Exalted).
 			local _, _, fid, standing = find(f, "^r(%d+),(%d+)$")
 			rec.repFaction, rec.repStanding = tonumber(fid), tonumber(standing)
+		elseif lead == "G" then
+			-- The standing to take the quest, with optional points into that standing.
+			local fields = split(sub(f, 2), ",")
+			local faction, standing, points = tonumber(fields[1]), tonumber(fields[2]), tonumber(fields[3])
+			if faction and standing then rec.acceptRep = { faction = faction, standing = standing, points = points } end
 		elseif lead == "x" then
 			-- Its full XP reward: x<xp>.
 			rec.xp = tonumber(sub(f, 2))
@@ -441,6 +460,9 @@ local function decodeQuest(group, id, s)
 		elseif lead == "h" then
 			-- How it is done beyond its objectives, in our words (#2714): h<text>.
 			rec.how = unesc(sub(f, 2))
+		elseif lead == "q" then
+			-- What to know about taking it, on its accept (#4898): q<text>.
+			rec.howAccept = unesc(sub(f, 2))
 		elseif lead == "l" then
 			-- The profession it needs (#1913): l<skill line>,<rank>, the rank
 			-- empty when the data names none (Snakestone of the Shadow

@@ -586,8 +586,11 @@ local function giverOf(q, p)
 	return nil
 end
 
+-- A quest no recording has shown on Forever (the Codex's unseen) is none to take:
+-- Field Captain Palandar's Nightmare Incursion missions sent the hint to an
+-- empty camp in Duskwood (#5061).
 local function takeable(q, p, grey)
-	if type(q) ~= "table" or not q.level then return false end
+	if type(q) ~= "table" or not q.level or q.unseen then return false end
 	if q.level <= grey or q.level > p.level + HINT_ABOVE then return false end
 	if Lookup.QuestBlock(q, p) then return false end
 	-- Not seen on Forever yet (the Codex's `unseen`, #5391): its giver may not offer it.
@@ -1143,6 +1146,7 @@ end)
 -- them), so every way to turn it on or off sounds it once, and only then.
 -- The quest log's open and close, as the Classic Era client names them.
 local function chime(on)
+	if not ns.Get("free.sound") then return end
 	local kit = SOUNDKIT or {}
 	pcall(ns.PlaySound, on and (kit.IG_QUEST_LOG_OPEN or 844) or (kit.IG_QUEST_LOG_CLOSE or 845), "SFX")
 end
@@ -1371,30 +1375,37 @@ end
 -- The guide window's rows (UI/GuideFrameMenu.lua, UI/GuideFrame.lua)
 ---------------------------------------------------------------------------
 
--- The guide window menu's rows. Off: Turn on Free mode. On: its Your quests
--- page, Turn off Free mode (the guide it goes back to in its tooltip), the
--- three orders with the one in use checked, and the quests left out.
+-- The guide window menu's rows. Off: Turn on Free mode. On: its settings
+-- (the Your quests page), the order in use (a click moves on to the next,
+-- the menu kept open and the row relabelled), the quests left out, and Turn
+-- off Free mode (the guide it goes back to in its tooltip).
 function Free.MenuItems()
 	if not Free.IsOn() then
 		return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
 			onClick = function() Free.Toggle() end } }
 	end
-	local items = {}
-	items[1] = { text = L["Free mode page"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
-		onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end }
-	local back = Free.ReturnTitle()
-	items[2] = { text = L["Turn off Free mode"], icon = "close", onClick = Free.Stop,
-		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
-	local rule = Free.Pick()
 	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"],
 		xp = Free.Maxed() and L["Order: best rewards first"] or L["Order: most XP a minute first"] }
-	for _, r in ipairs(Free.ORDERS) do
-		items[#items + 1] = { text = ORDER_ROW[r], icon = "sliders", checked = r == rule, tip = Free.PickRule(r), onClick = function() Free.SetPick(r) end }
+	local order = { icon = "reload", keepOpen = true }
+	local function show(rule) order.rule, order.text, order.tip = rule, ORDER_ROW[rule], Free.PickRule(rule) end
+	show(Free.Pick())
+	order.onClick = function()
+		local rule = Free.NextPick(order.rule)
+		Free.SetPick(rule)
+		show(rule)
 	end
+	local items = {
+		{ text = L["Free mode settings"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
+			onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end },
+		order,
+	}
 	local out = Free.LeftOut()
 	if #out > 0 then
 		items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = Free.BringBack }
 	end
+	local back = Free.ReturnTitle()
+	items[#items + 1] = { text = L["Turn off Free mode"], icon = "power", onClick = Free.Stop,
+		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
 	return items
 end
 

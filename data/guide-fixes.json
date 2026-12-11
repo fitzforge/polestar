@@ -1,5 +1,5 @@
 {
-	"about": "Step content that is neither data nor route, anchored on a quest's goal: a step's tip (tip), a goal's inline note (goalNote), a goal that never holds the route (optional: true), a level gate before the goal (level), the goal's step shown only from a level (when: \"level>=N\"), a take on the way (early: { after: { quest, goal }, title, when?, tip? }, an along step right after the step of `after` listing the accept and its objectives until the quest's own step), a slow, zone-wide collection worked over the stay (background: { title, tip?, mobs, mention?, finish: { title, tip?, map, x, y } }, on an objective: an `along until … background` step from the accept to the hand-in, a finish step before the hand-in, the mention in the steps between that pass the mobs), or who a goal is for by race (races: \"all\" or a race list, the race part of the anchored lines' own `only`; at.goal \"quest\" anchors it on every goal line of the quest). Three kinds move what a step holds, after the others: follows: { quest, goal, objective? } (the goal line right after that goal's line), split: { title, tip? } (the goal and the lines after it in its step become a step of their own) and step: { after: { quest, goal, objective? }, guide?, copy?: true, way?: true, tip? } (the goal's whole step, or a copy, right after after's step in the guide `guide` names; way: its walk goes with it). way: { at?: { map, x, y, frame? }, label?, title?, when?, keep?: { kind, reason } } sets where the walk right before the goal's step ends (off a town of the other faction, at a camp's edge) and, with when (a condition or a list of them), holds every step of that walk for the players it names, after those; with keep (kind door, instance, boarding, phasing or safety, and the reason in one line) the step of places only right before the goal's step stays a step of its own (`keep <kind> <reason>`), where the compiler would make it a hidden via (#4467). levels: { top } on at: { goal: \"levels\", guide } raises the guide's header top level to where players leave it. rows: { before?: [line], after?: [line] } (alone on its record) puts goal lines (use, interact, talk, equip, collect, kill, accept, turnin, cast, buff, task, note or goto, no indent) right before and right after the anchored goal line in its step, each once: an action a tip used to describe, as a goal of its own (Tanaris Field Sampling's untested samples, looted and used before each count). at: { quest, goal: accept | turnin | complete | objective | quest | collect, objective?, item?, guide? } (guide: that guide only). A collect anchor names quest and item and carries a goalNote or rows. A sethome anchor names an inn (at: { goal: \"sethome\", sethome, guide? }) and carries a goalNote. forge-writer applies each record to the guides it writes, every build; forge data check-corrections checks this file. A record with faction (Alliance or Horde) holds for that side's routes only. Each record has a note, its source ({ kind, ref }) and its issue or pr.",
+	"about": "Step content that is neither data nor route, anchored on a quest's goal: a step's tip (tip), a goal's inline note (goalNote), a goal that never holds the route (optional: true), a level gate before the goal (level), the goal's step shown only from a level (when: \"level>=N\"), a take on the way (early: { after: { quest, goal }, title, when?, tip? }, an along step right after the step of `after` listing the accept and its objectives until the quest's own step), a slow, zone-wide collection worked over the stay (background: { title, tip?, mobs, mention?, finish: { title, tip?, map, x, y } }, on an objective: an `along until … background` step from the accept to the hand-in, a finish step before the hand-in, the mention in the steps between that pass the mobs), or who a goal is for by race (races: \"all\" or a race list, the race part of the anchored lines' own `only`; at.goal \"quest\" anchors it on every goal line of the quest). Three kinds move what a step holds, after the others: follows: { quest, goal, objective? } (the goal line right after that goal's line), split: { title, tip? } (the goal and the lines after it in its step become a step of their own) and step: { after: { quest, goal, objective? }, guide?, copy?: true, way?: true, tip? } (the goal's whole step, or a copy, right after after's step in the guide `guide` names; way: its walk goes with it). way: { at?: { map, x, y, frame? }, label?, title?, when?, keep?: { kind, reason } } sets where the walk right before the goal's step ends (off a town of the other faction, at a camp's edge) and, with when (a condition or a list of them), holds every step of that walk for the players it names, after those; with keep (kind door, instance, boarding, phasing or safety, and the reason in one line) the step of places only right before the goal's step stays a step of its own (`keep <kind> <reason>`), where the compiler would make it a hidden via (#4467). levels: { top } on at: { goal: \"levels\", guide } raises the guide's header top level to where players leave it. rows: { before?: [line], after?: [line] } (alone on its record) puts goal lines (use, interact, talk, equip, collect, kill, accept, turnin, cast, buff, task, note or goto, no indent) right before and right after the anchored goal line in its step, each once: an action a tip used to describe, as a goal of its own (Tanaris Field Sampling's untested samples, looted and used before each count). at: { quest, goal: accept | turnin | complete | objective | quest | collect, objective?, item?, guide? } (guide: that guide only). A collect anchor names quest and item and carries a goalNote or rows; it anchors on the item's `collect … quest Q` lines, or, in a guide that hands the quest in straight from the bags (`turnin Q direct`) and has no such line, on the item's collect lines that name no quest (the Scourgestones, #3917). A sethome anchor names an inn (at: { goal: \"sethome\", sethome, guide? }) and carries a goalNote. forge-writer applies each record to the guides it writes, every build; forge data check-corrections checks this file. A record with faction (Alliance or Horde) holds for that side's routes only. Each record has a note, its source ({ kind, ref }) and its issue or pr.",
 	"fixes": [
 		{
 			"id": "booty-bay-innkeeper-floor",
@@ -7890,8 +7890,8 @@
 				"quest": 647,
 				"goal": "accept"
 			},
-			"tip": "South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge; jump down to him from its north end. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.",
-			"note": "MacKreel's Moonshine has a 15-minute limit; the Wetlands guide took it at the span and handed it in after Menethil and the boat, too late. 05-arathi-highlands takes it after Kor'gresh and hands it in straight off the Refuge Pointe flight (route-fixes pairs, #1319); the tip names the limit and the way.",
+			"tip": "South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, Travel Form, Aspect of the Cheetah, Ghost Wolf, or a Swiftness Potion for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.",
+			"note": "MacKreel's Moonshine has a 15-minute limit; the Wetlands guide took it at the span and handed it in after Menethil and the boat, too late. 05-arathi-highlands takes it after Kor'gresh and hands it in straight off the Refuge Pointe flight (route-fixes pairs, #1319); the tip names the limit and the way. The jump onto the broken span needs a speed boost (#4788, cameronmoten's #4043); every class takes it (players' recordings to 2026-12-07: 54 people of all nine classes handed it in), so the tip names a boost for each and a Swiftness Potion for the rest.",
 			"source": [
 				{
 					"kind": "in-game-check",
@@ -9492,8 +9492,8 @@
 				"objective": 1,
 				"guide": "forever/alliance/06-ashenvale"
 			},
-			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Pull his guards first.",
-			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran.",
+			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside Ilkrud (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt Ilkrud or kill him fast. If your class struggles at this level, bring a friend.",
+			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran. #4935: a level 24 Priest died to him more than once and finished him only with a second player, while the rest of the guide was easy; the step now warns, as other hard spots do. He is not elite: what makes him hard is the two Felslayers about ten yards from him and the voidwalkers he summons below half health.",
 			"source": [
 				{
 					"kind": "questie",
@@ -9502,8 +9502,17 @@
 				{
 					"kind": "recording",
 					"ref": "players' recordings to 2026-11-17: 35 people killed Ilkrud Magthrull, every kill at 25-26,60-63 in Ashenvale (the Fire Scar Shrine)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#4935: a level 24 Priest died to Ilkrud several times and killed him with a second player"
+				},
+				{
+					"kind": "tdb",
+					"ref": "Ilkrud Magthrull (3664): smart_scripts cast Ilkrud's Guardians (6487) at 0-50% health, every 66-76 s, and Shadow Bolt; two Felslayers (3774, 22-23) spawned about 10 yards from him, the next over a hundred yards away"
 				}
-			]
+			],
+			"issue": 4935
 		},
 		{
 			"id": "tome-of-divinity-redridge-when",
@@ -19302,6 +19311,130 @@
 			"issue": 4487
 		},
 		{
+			"id": "riverglades-alliance-wharfmaster-pickups",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95118,
+				"goal": "accept"
+			},
+			"split": {
+				"title": "The north pier",
+				"tip": "Find Wharfmaster Whizzbuzz on the north pier."
+			},
+			"note": "Separate the pier pickups from the inn's bounty board so the group bounty can sit between the two stops.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-wharfmaster-pickups",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95118,
+				"goal": "accept"
+			},
+			"split": {
+				"title": "The north pier",
+				"tip": "Find Wharfmaster Whizzbuzz on the north pier."
+			},
+			"note": "Separate the pier pickups from the inn's bounty board so the group bounty can sit between the two stops.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-alliance-wanted-board",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95120,
+				"goal": "accept"
+			},
+			"step": {
+				"after": {
+					"quest": 95254,
+					"goal": "accept"
+				}
+			},
+			"note": "Offer the group bounty on the first stop at the board. Players have picked up both bounties at level 36.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "AreChen's Riverglades report; Trapclaw (95254) and Old Rot-Chum (95120) both start at object 628948."
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings (to 2026-12-07, excluded contributors left out): 210 people took Trapclaw (95254) and 201 took Old Rot-Chum (95120), both at levels 36-47 with the same spread"
+				}
+			],
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-wanted-board",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95120,
+				"goal": "accept"
+			},
+			"step": {
+				"after": {
+					"quest": 95254,
+					"goal": "accept"
+				}
+			},
+			"note": "Offer the group bounty on the first stop at the board. Players have picked up both bounties at level 36.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "AreChen's Riverglades report; Trapclaw (95254) and Old Rot-Chum (95120) both start at object 628948."
+				},
+				{
+					"kind": "recording",
+					"ref": "players' recordings (to 2026-12-07, excluded contributors left out): 210 people took Trapclaw (95254) and 201 took Old Rot-Chum (95120), both at levels 36-47 with the same spread"
+				}
+			],
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-alliance-first-port-tip",
+			"faction": "Alliance",
+			"at": {
+				"guide": "forever/alliance/40-50/01b-riverglades",
+				"quest": 95254,
+				"goal": "accept"
+			},
+			"tip": "East down the road to Powderfuse Port, the goblins' harbour. Friz Frazzlespark keeps a stall at the west end of the docks. Gray Dawnbright, Innkeeper Zizplink and Fimbo Greasemitz are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from Gritta Chumwater, the degreaser and the old poison from Kor'gar and Krikshank, by Friz's stall.",
+			"note": "Keep the first port stop focused on the inn and the market. The separate pier step now locates the wharfmaster.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
+			"id": "riverglades-horde-first-port-tip",
+			"faction": "Horde",
+			"at": {
+				"guide": "forever/horde/40-50/01b-riverglades",
+				"quest": 95254,
+				"goal": "accept"
+			},
+			"tip": "South-east down out of the hills to Powderfuse Port, the goblins' harbour on the coast. Friz Frazzlespark keeps a stall at the west end of the docks. Fimbo Greasemitz cooks by the inn.",
+			"note": "Keep the first port stop focused on the inn and the market. The separate pier step now locates the wharfmaster.",
+			"source": {
+				"kind": "in-game-check",
+				"ref": "AreChen's Riverglades report; Trapclaw (95254) starts at object 628948, and Saltwater Savages (95118) starts at NPC 259961 on the north pier."
+			},
+			"pr": 3645
+		},
+		{
 			"id": "4467-keep-shendralas-96018-objective",
 			"at": {
 				"quest": 96018,
@@ -19879,9 +20012,9 @@
 		{
 			"id": "4238-azurelode-mine-mouth",
 			"faction": "Horde",
-			"at": { "quest": 539, "goal": "objective", "objective": 2, "guide": "forever/horde/30-40/01-hillsbrad-foothills" },
+			"at": { "quest": 567, "goal": "objective", "objective": 3, "guide": "forever/horde/30-40/01-hillsbrad-foothills" },
 			"tip": "Head south-west past Hillsbrad town to the Azurelode Mine. The miners work inside the Azurelode Mine, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; Foreman Bonds (30) and Miner Hackett (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most Hillsbrad humans drop one.",
-			"note": "Battle of Hillsbrad (539): the Hillsbrad Miners work in the Azurelode Mine's tunnels under the hill. The step's first point was 28.5,55.0 (#3642), which lies over the tunnel: the arrow could still end on the hill above the miners (#4238). The guide's goto (forge/seed) is the mine's south-west mouth at 27.6,59.6, where players walk in; from there the walk goes along the tunnel to them.",
+			"note": "Battle of Hillsbrad (539): the Hillsbrad Miners work in the Azurelode Mine's tunnels under the hill. The step's first point was 28.5,55.0 (#3642), which lies over the tunnel: the arrow could still end on the hill above the miners (#4238). The guide's goto (forge/seed) is the mine's south-west mouth at 27.6,59.6, where players walk in; from there the walk goes along the tunnel to them. Anchored on Miner Hackett (Dangerous!, 567.3) since #5241: the mine step is everyone's, and Battle of Hillsbrad's miners and foreman are a step of their own after it (`when onquest 539`).",
 			"source": [
 				{ "kind": "in-game-check", "ref": "#4238 (Darius): the right spot is the mine's entrance, 27.54,59.38; #3642 (Degen G.): left on the hill about 20 yards above the miners" },
 				{ "kind": "recording", "ref": "players' recordings to 2026-11-27: of 108 people's walks in the 3 minutes before their first Hillsbrad Miner kill, 98 pass within one map unit of 27.6,59.6 (86 within 0.6)" }
@@ -23984,6 +24117,62 @@
 			"issue": 4583
 		},
 		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-last",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 86616, "goal": "turnin" },
+			"note": "#4928: The Altar of Zul's hand-in goes last on the Aerie Peak stop, after the other hand-ins, so the next records can make it a step of its own with the altar before it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: a player took The Altar of Zul at Aerie Peak after Witherbark Cages; the guide's altar step had gone by and the stop showed its hand-in at 0/1" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-thadius-after-altar-hand-in",
+			"faction": "Alliance",
+			"at": { "quest": 2990, "goal": "accept", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 2989, "goal": "turnin" },
+			"note": "#4928: Thadius Grimshade is offered once The Altar of Zul is handed in, so its accept goes with that hand-in.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-split",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"split": { "title": "Gryphon Master Talonaxe" },
+			"note": "#4928: The Altar of Zul's hand-in (and Thadius Grimshade's accept) is a step of its own after the Aerie Peak stop, with a copy of the altar step before it (the next record).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-again",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "complete", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"step": { "copy": true, "after": { "quest": 86616, "goal": "turnin" } },
+			"note": "#4928: the guide does The Altar of Zul on its first step, `when onquest 2989`, for a player who took it in the Tanaris guide. One who takes it later, at Aerie Peak, has had that step go by: a copy of it right before the hand-in sends them to the altar first. A player who did it on the first step passes the copy at once, and one without the quest never sees it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4952-riverglades-lost-horse-respawn",
+			"faction": "Alliance",
+			"at": { "quest": 94618, "goal": "turnin", "guide": "forever/alliance/40-50/01b-riverglades" },
+			"tip": "One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one Lost Horse: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back.",
+			"note": "#4952: a player found no Lost Horse (259254) at the step's spot (53.7,66.3) and the step did not say it can be away; it appeared there later, so the spot is right. The horse is the hand-in for Wheeler's Fleeing Steeds (94618) and gives Rescue Roundup (94992), an escort back to Wheeler's Grange, and it has a single spawn, so while someone leads it home or it waits to respawn there is none to talk to. The step's tip keeps its directions and now says to wait.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4952: the Lost Horse was missing at 53.7,66.3 and appeared there later" },
+				{ "kind": "client", "ref": "forever-db/data/spawn.jsonl: npc 259254 has one spawn (data/forever/spawnz.json too); forever-db/corrections/quests.json 94618 ends and 94992 starts at it" }
+			],
+			"issue": 4952
+		},
+		{
 			"id": "darrowshire-spirits-rise-from-kills-note",
 			"faction": "Horde",
 			"at": { "quest": 5211, "goal": "objective", "objective": 1 },
@@ -24098,6 +24287,116 @@
 				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
 			],
 			"issue": 3996
+		},
+		{
+			"id": "4712-sylessa-upstairs-accept",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "accept", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside James Halloran by the docks",
+			"note": "Sylessa stands on the upper floor of the building next to James Halloran, not outside beside him; the reporter and a player's walking tour up the stairs show her there (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
+		},
+		{
+			"id": "4712-sylessa-upstairs-turnin",
+			"faction": "Alliance",
+			"at": { "quest": 98208, "goal": "turnin", "guide": "forever/alliance/06-wetlands" },
+			"goalNote": "Sylessa Duskwhisper, upstairs in the building beside him",
+			"note": "As the accept: Sylessa is on the upper floor of the building next to James Halloran (#4712).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4712: the reporter found her upstairs in the building next to James Halloran; rhldr's screenshots walk from the door up the stairs to her" }
+			],
+			"issue": 4712
+		},
+		{
+			"id": "5517-a-me-casing",
+			"at": { "quest": 4244, "goal": "accept" },
+			"when": "has 10561",
+			"tip": "A-Me 01 takes your Mithril Casing, then asks you to see her back to Karna Remtravel at Marshal's Refuge.",
+			"note": "Chasing A-Me 01's second part asks for a Mithril Casing (10561), an Engineering item the Gadgetzan tip says to buy for this chain: only a player who has one gets the step (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 71 people took 4244 at A-Me 01 (9623)" }
+			],
+			"issue": 5517
+		},
+		{
+			"id": "5517-a-me-escort",
+			"at": { "quest": 4245, "goal": "accept" },
+			"when": "turnedin 4244",
+			"tip": "Stay with A-Me 01 on the walk down to Marshal's Refuge: the plateau's gorillas and the crater's beasts go for her on the way.",
+			"note": "The escort (4245) is offered once the casing is handed in (4244): its step holds only that player (#5517).",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-07; excluded contributors left out): 29 people handed 4245 in to Karna Remtravel (9618)" }
+			],
+			"issue": 5517
+		},
+		{
+			"id": "3917-pureheart-commission-equip",
+			"faction": "Alliance",
+			"at": { "quest": 5401, "goal": "turnin", "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"rows": { "after": ["equip 12846"] },
+			"note": "#3917: the Scourge drop Minion's and Invader's Scourgestones only while the Argent Dawn Commission (12846) is worn, and the guide said so only in a tip: players farmed Sorrow Hill for a hundred kills and more without a stone. Pureheart's Commission step ends with the trinket worn.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-pureheart-commission-tip",
+			"faction": "Alliance",
+			"at": { "quest": 5401, "goal": "turnin", "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"tip": "No Argent Dawn Commission yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn.",
+			"note": "#3917: the Commission step's tip says where the trinket goes and why, beside its `equip` row.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-minions-scourgestones-equip",
+			"faction": "Alliance",
+			"at": { "quest": 5402, "goal": "collect", "item": 12840, "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"rows": { "before": ["equip 12846 -- Scourgestones drop only while you wear it"] },
+			"note": "#3917: Sorrow Hill's 20 Minion's Scourgestones (for 5402, handed in straight from the bags) drop only while the Argent Dawn Commission is worn: the step asks for it worn, so a player who took it off is told.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-invaders-scourgestones-equip",
+			"faction": "Alliance",
+			"at": { "quest": 5403, "goal": "collect", "item": 12841, "guide": "forever/alliance/50-60/04-western-plaguelands" },
+			"rows": { "before": ["equip 12846 -- Scourgestones drop only while you wear it"] },
+			"note": "#3917: as Sorrow Hill's, the Writhing Haunt's 10 Invader's Scourgestones (for 5403) drop only while the Argent Dawn Commission is worn.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-garush-commission-equip",
+			"faction": "Horde",
+			"at": { "quest": 5405, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"rows": { "after": ["equip 12846"] },
+			"note": "#3917: the Horde's Argent Dawn Commission comes from Garush at the Bulwark; the step ends with the trinket worn, as Pureheart's does, since Scourgestones drop only while it is.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
+		},
+		{
+			"id": "3917-horde-minions-scourgestones-equip",
+			"faction": "Horde",
+			"at": { "quest": 5510, "goal": "collect", "item": 12840, "guide": "forever/horde/50-60/05-eastern-plaguelands" },
+			"rows": { "before": ["equip 12846 optional -- Scourgestones drop only while you wear it"] },
+			"note": "#3917: the Eastern Plaguelands' Minion's Scourgestones (for 5510 at Light's Hope Chapel, handed in straight from the bags) are optional for the Horde, and so is the Commission row before each: it shows a player who took the trinket off what the stones need, without holding the step.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
+			],
+			"issue": 3917
 		}
 	]
 }

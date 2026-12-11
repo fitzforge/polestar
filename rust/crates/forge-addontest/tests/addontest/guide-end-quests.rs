@@ -182,10 +182,11 @@ fn the_complete_page_shows_the_carried_quests_as_rows_and_the_off_route_line_and
 		w.abandon(19); w.abandon(304); w.abandon(33); w.abandon(60); flush()
 		GF.Layout(); flush()
 		r.after = { rows = #carriedRows(), stray = empty.Stray:IsShown() }
-		-- None carried: no heading, no rows.
+		-- None carried: no heading, no rows on screen (the log's refresh comes a frame later, #4066: the page has
+		-- gone back to the steps by then, the section with it).
 		w.abandon(44); w.abandon(50); flush()
 		GF.Layout(); flush()
-		r.none = c:IsShown()
+		r.none = c:IsVisible()
 		emit(r)
 	"#);
 	assert_eq!(out["shown"], true, "{out}");
