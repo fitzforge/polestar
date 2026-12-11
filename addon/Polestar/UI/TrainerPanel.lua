@@ -21,6 +21,7 @@ local WIDTH = 340
 local PAD = 18
 local HEAD_H = 54
 local ROW_H = 26
+local ROW_H_SKIP = 36
 local BODY_MAX = 250
 local ICON = 20
 
@@ -43,8 +44,12 @@ local function colorText(token, str)
 end
 
 local function skipReasonText(reason)
+	if reason == "skip" then return L["Not needed while leveling"] end
+	if reason == "group" then return L["Group utility"] end
+	if reason == "spec" then return L["Specific specs only"] end
+	if reason == "situational" then return L["Situational while leveling"] end
 	if reason == "kept" then return L["Lower rank kept on your bars"] end
-	if reason == "unused" then return L["Not on your action bars"] end
+	if reason == "unused" then return L["Your bars don't use it"] end
 	return L["Skipped by you"]
 end
 
@@ -69,13 +74,13 @@ local function row(i)
 	r = CreateFrame("Button", nil, F.Body)
 	r:SetHeight(ROW_H)
 	r:RegisterForClicks("LeftButtonUp")
-	r:SetScript("OnClick", function()
+	r:SetScript("OnClick", ns.Hook("click TrainerPanel r", function()
 		local sp = S()
 		local id = r.psSpellId
 		if sp and id then
 			sp.SetTrainerSkip(id, r.Check:GetChecked() and true or false)
 		end
-	end)
+	end))
 
 	r.Check = W.Checkbox(r, function(c)
 		local sp = S()
@@ -108,9 +113,9 @@ local function row(i)
 		end)
 	end)
 	r.Spell:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	r.Spell:SetScript("OnClick", function()
+	r.Spell:SetScript("OnClick", ns.Hook("click TrainerPanel r.Spell", function()
 		if r.psSpellId then W.SpellClick(r.psSpellId) end
-	end)
+	end))
 
 	r.Cost = W.Text(r, "small", "textDim")
 	r.Cost:SetPoint("RIGHT", r, "RIGHT", 0, 0)
@@ -122,6 +127,11 @@ local function row(i)
 	r.Name:SetPoint("RIGHT", r.Cost, "LEFT", -8, 0)
 	r.Name:SetJustifyH("LEFT")
 	r.Name:SetWordWrap(false)
+
+	r.Reason = W.Text(r, "caption", "textDim")
+	r.Reason:SetJustifyH("LEFT")
+	r.Reason:SetWordWrap(false)
+	r.Reason:Hide()
 
 	F.rows[i] = r
 	return r
@@ -223,9 +233,9 @@ local function build()
 	F.RidingRow = CreateFrame("Button", nil, F)
 	F.RidingRow:SetHeight(20)
 	F.RidingRow:RegisterForClicks("LeftButtonUp")
-	F.RidingRow:SetScript("OnClick", function()
+	F.RidingRow:SetScript("OnClick", ns.Hook("click TrainerPanel F.RidingRow", function()
 		ns.Set("qol.trainerSaveRiding", not Q().On("trainerSaveRiding"))
-	end)
+	end))
 	F.RidingCheck = W.Checkbox(F.RidingRow, function(c)
 		ns.Set("qol.trainerSaveRiding", c:GetChecked() and true or false)
 	end)
@@ -263,12 +273,29 @@ local function placeRow(r, item, curLevel, y, checked)
 	r.Name:SetText(spellLabel(item, curLevel))
 	r.Cost:SetText(money(item.cost))
 	W.Color(r.Name, checked and "text" or "textDim")
+	local showReason = (not checked) and item.skipReason ~= nil
+	local h = showReason and ROW_H_SKIP or ROW_H
+	r:SetHeight(h)
+	r.Name:ClearAllPoints()
+	if showReason then
+		r.Name:SetPoint("TOPLEFT", r.Spell, "TOPRIGHT", 6, 3)
+		r.Name:SetPoint("RIGHT", r.Cost, "LEFT", -8, 0)
+		r.Reason:SetText(skipReasonText(item.skipReason))
+		r.Reason:ClearAllPoints()
+		r.Reason:SetPoint("TOPLEFT", r.Name, "BOTTOMLEFT", 0, -1)
+		r.Reason:SetPoint("RIGHT", r.Cost, "LEFT", -8, 0)
+		r.Reason:Show()
+	else
+		r.Name:SetPoint("LEFT", r.Spell, "RIGHT", 6, 0)
+		r.Name:SetPoint("RIGHT", r.Cost, "LEFT", -8, 0)
+		r.Reason:Hide()
+	end
 	r:SetAlpha(checked and 1 or 0.7)
 	r:ClearAllPoints()
 	r:SetPoint("TOPLEFT", F.Body, "TOPLEFT", 0, -y)
 	r:SetPoint("TOPRIGHT", F.Body, "TOPRIGHT", -W.ScrollBarRoom(F.Scroll), -y)
 	r:Show()
-	return y + ROW_H + 2
+	return y + h + 2
 end
 
 function TP.Layout()
@@ -547,9 +574,9 @@ ns.On("TRAINER_PLAN_CHANGED", function()
 end)
 
 ns.On("SETTING_CHANGED", function(path)
-	if not (path == "" or path == "qol" or path == "qol.trainerPanel" or path == "qol.trainerSaveRiding") then return end
+	if not (path == "" or path == "qol" or path == "qol.trainerPanel" or path == "qol.trainerSaveRiding" or path == "ui.mode") then return end
 	if not on() then
-		if F and (F.psDocked or F.psFromTrainer) then TP.Hide() end
+		if F and (F.psDocked or F.psFromTrainer or (ns.LiteMode and ns.LiteMode())) then TP.Hide() end
 		return
 	end
 	if F and F:IsShown() then TP.Layout() end

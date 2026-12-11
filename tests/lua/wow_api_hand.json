@@ -1,0 +1,5 @@
+{
+	"about": "In-game checks for tools/wow-api.js, kept when it runs again: a game function or widget method the API documentation and the UI code don't show. \"probe <what was seen>\": the client has it. \"absent <what was seen>\": it doesn't (strict mode, tests/lua/wow_stub.lua, reports a call of the stub's version).",
+	"functions": {},
+	"methods": {}
+}

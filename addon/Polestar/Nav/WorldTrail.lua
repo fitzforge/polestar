@@ -13,14 +13,13 @@ W.SETTINGS = {
 	-- Whether Polestar sets the game's waypoint for the trail to read the camera's angle from (Nav/Bridges.lua).
 	waypoint = "worldTrailWaypoint",
 }
--- The look a trail first turned on has: short and wide near the feet, starting
--- well ahead of the character so it never covers them, half faded at its far
--- end and drifting briskly toward the goal.
+-- The look a trail first turned on has: low and wide along the ground ahead
+-- of your feet, half faded at its far end and drifting briskly toward the goal.
 W.DEFAULTS = {
 	enabled = false, intensity = 0.75, subtlety = 0.35, size = 14, speed = 0.7,
-	maxSparkles = 200, color = "gold", groundLength = 20, groundFade = 0.5,
+	maxSparkles = 200, color = "gold", groundLength = 30, groundFade = 0.5,
 	groundIndoors = false, groundLift = 0, groundGap = 1.4, groundWidth = 2.6,
-	groundAhead = 6.5, groundSight = true, waypoint = true,
+	groundAhead = 4.5, groundSight = true, waypoint = true,
 }
 local defaults = { worldTrailCustomLook = {} }
 for key, setting in pairs(W.SETTINGS) do defaults[setting] = W.DEFAULTS[key] end
@@ -75,7 +74,7 @@ end
 -- W.db: the runtime snapshot of the settings (W.Settings, once the folder is loaded). atLogin: the login's own
 -- refresh (the painter then waits out the loading screen).
 function W.Refresh(atLogin)
-	local on = ns.Get("nav.worldTrail") and ns.IsLoggedIn()
+	local on = not (ns.LiteMode and ns.LiteMode()) and ns.Get("nav.worldTrail") and ns.IsLoggedIn()
 	if on then W.Load() end
 	if W.Settings then W.db = W.Settings() end
 	local R = W.Render

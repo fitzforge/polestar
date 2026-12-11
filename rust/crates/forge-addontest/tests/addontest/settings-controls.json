@@ -1,6 +1,6 @@
 {
  "_about": "Every control of the settings window in a release (its setting key, its binding's action, or the English label of a control without either), with where that release showed it. tests/addontest/settings-coverage.rs fails when one is no longer reachable in the settings window. A release's list is checked once this build is that release or later. Written from each release's own window (every page, tab and section it registered): `_recorded` is the last release written, by the coverage test with SETTINGS_CONTROLS_RECORD=1 (docs/RELEASING.md). `_retired`: the controls a release took out on purpose, each with that release, why, and `to`, the control that took its place: from 0.4.5 on, a settings search for the old label finds that control first and the release's notes name the old label.",
- "_recorded": "0.4.4.2",
+ "_recorded": "0.4.5.1",
  "_retired": {
   "qol.trainAll": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All); a saved value is ignored and Polestar never buys at a trainer", "to": null },
   "qol.trainAllButton": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All button)", "to": null },
@@ -2394,11 +2394,43 @@
  ],
  "0.4.5": [
   {
-   "id": "behavior.dungeons",
-   "kind": "dropdown",
-   "label": "Dungeons in my route",
+   "id": "action:POLESTAR_GF_ANNOUNCE",
+   "kind": "binding",
+   "label": "Announce my search",
    "at": [
-    "Guide > Automation > Quests"
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_GOODBYE",
+   "kind": "binding",
+   "label": "Goodbye and leave",
+   "at": [
+    "Group Finder > Messages > Goodbye"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_HELLO",
+   "kind": "binding",
+   "label": "Say hello to the group",
+   "at": [
+    "Group Finder > Messages > Hello"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_PANEL",
+   "kind": "binding",
+   "label": "Group Finder panel",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "action:POLESTAR_GF_SEARCH",
+   "kind": "binding",
+   "label": "Find a group",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
    ]
   },
   {
@@ -2423,6 +2455,616 @@
    "label": "Toast for a new suggestion",
    "at": [
     "Guide > Window > Dynamic Questing"
+   ]
+  },
+  {
+   "id": "free.group",
+   "kind": "dropdown",
+   "label": "Group and dungeon quests",
+   "at": [
+    "Questing > Group > Group"
+   ]
+  },
+  {
+   "id": "free.sound",
+   "kind": "toggle",
+   "label": "Free mode",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "groupFinder.acceptAll",
+   "kind": "toggle",
+   "label": "All languages",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.announceMsg",
+   "kind": "text",
+   "label": "Announce message",
+   "at": [
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "groupFinder.announceOn",
+   "kind": "toggle",
+   "label": "Show Announce",
+   "at": [
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "groupFinder.announceTo",
+   "kind": "dropdown",
+   "label": "Announce in",
+   "at": [
+    "Group Finder > Messages > Announce"
+   ]
+  },
+  {
+   "id": "groupFinder.askMsg",
+   "kind": "text",
+   "label": "Ask to join message",
+   "at": [
+    "Group Finder > Messages > Ask to join"
+   ]
+  },
+  {
+   "id": "groupFinder.askOn",
+   "kind": "toggle",
+   "label": "Whisper when I ask to join",
+   "at": [
+    "Group Finder > Messages > Ask to join"
+   ]
+  },
+  {
+   "id": "groupFinder.autoGroup",
+   "kind": "toggle",
+   "label": "Group automatically (same quest)",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.autoReply",
+   "kind": "toggle",
+   "label": "Let others find me when they search",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.autoRetry",
+   "kind": "toggle",
+   "label": "Keep searching until someone is found",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.enabled",
+   "kind": "toggle",
+   "label": "Enable the group finder",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.goodbyeOn",
+   "kind": "toggle",
+   "label": "Say goodbye when I leave",
+   "at": [
+    "Group Finder > Messages > Goodbye"
+   ]
+  },
+  {
+   "id": "groupFinder.helloMsg",
+   "kind": "text",
+   "label": "Hello message",
+   "at": [
+    "Group Finder > Messages > Hello"
+   ]
+  },
+  {
+   "id": "groupFinder.helloOn",
+   "kind": "toggle",
+   "label": "Offer to say hello",
+   "at": [
+    "Group Finder > Messages > Hello"
+   ]
+  },
+  {
+   "id": "groupFinder.inviteMsg",
+   "kind": "text",
+   "label": "Invite message",
+   "at": [
+    "Group Finder > Messages > Invite"
+   ]
+  },
+  {
+   "id": "groupFinder.inviteOn",
+   "kind": "toggle",
+   "label": "Whisper when I invite",
+   "at": [
+    "Group Finder > Messages > Invite"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.c",
+   "kind": "toggle",
+   "label": "Chinese (Simplified)",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.d",
+   "kind": "toggle",
+   "label": "German",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.e",
+   "kind": "toggle",
+   "label": "English",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.f",
+   "kind": "toggle",
+   "label": "French",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.i",
+   "kind": "toggle",
+   "label": "Italian",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.k",
+   "kind": "toggle",
+   "label": "Korean",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.p",
+   "kind": "toggle",
+   "label": "Portuguese",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.r",
+   "kind": "toggle",
+   "label": "Russian",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.s",
+   "kind": "toggle",
+   "label": "Spanish",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.langs.t",
+   "kind": "toggle",
+   "label": "Chinese (Traditional)",
+   "at": [
+    "Group Finder > Essentials > Search languages"
+   ]
+  },
+  {
+   "id": "groupFinder.leaveMsg",
+   "kind": "text",
+   "label": "Goodbye message",
+   "at": [
+    "Group Finder > Messages > Goodbye"
+   ]
+  },
+  {
+   "id": "groupFinder.openNear",
+   "kind": "toggle",
+   "label": "Open the finder near my quest",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "groupFinder.partyBox",
+   "kind": "toggle",
+   "label": "Messages and the message box",
+   "at": [
+    "Group Finder > Messages > Message box"
+   ]
+  },
+  {
+   "id": "groupFinder.partyBoxStyle",
+   "kind": "cards",
+   "label": "Style",
+   "at": [
+    "Group Finder > Messages > Message box"
+   ]
+  },
+  {
+   "id": "groupFinder.shareCoords",
+   "kind": "toggle",
+   "label": "Show others my distance",
+   "at": [
+    "Group Finder > Essentials > Group Finder"
+   ]
+  },
+  {
+   "id": "guideWindow.cardsPlace",
+   "kind": "dropdown",
+   "label": "Cards",
+   "at": [
+    "Guide window > Parts > Up next"
+   ]
+  },
+  {
+   "id": "label:Introduction",
+   "kind": "button",
+   "label": "Introduction",
+   "at": [
+    "Ground trail > Trail > Looks"
+   ]
+  },
+  {
+   "id": "label:Look",
+   "kind": "dropdown",
+   "label": "Look",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "label:Marked items",
+   "kind": "button",
+   "label": "Marked items",
+   "at": [
+    "Quality of Life > Vendors > Bags"
+   ]
+  },
+  {
+   "id": "label:Reset ground trail",
+   "kind": "button",
+   "label": "Reset ground trail",
+   "at": [
+    "Ground trail > Trail > Looks"
+   ]
+  },
+  {
+   "id": "label:Save custom look",
+   "kind": "button",
+   "label": "Save custom look",
+   "at": [
+    "Ground trail > Trail > Looks"
+   ]
+  },
+  {
+   "id": "label:Shopping list",
+   "kind": "button",
+   "label": "Shopping list",
+   "at": [
+    "Guide > Automation > Profession guides"
+   ]
+  },
+  {
+   "id": "label:The trail's waypoint is off. The trail reads the camera's angle from it, and without it the trail is drawn short once you have moved the camera.",
+   "kind": "button",
+   "label": "The trail's waypoint is off. The trail reads the camera's angle from it, and without it the trail is drawn short once you have moved the camera.",
+   "at": [
+    "Ground trail > Trail > The trail cannot read the camera"
+   ]
+  },
+  {
+   "id": "lookup.ctrlAltClick",
+   "kind": "toggle",
+   "label": "Require Ctrl+Alt-click",
+   "at": [
+    "Discovery > Lookup > How to get anything"
+   ]
+  },
+  {
+   "id": "nav.dangerLine",
+   "kind": "toggle",
+   "label": "Danger lines",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  },
+  {
+   "id": "nav.liminalScroll",
+   "kind": "toggle",
+   "label": "Liminal Passage tips",
+   "at": [
+    "Guide > Arrow & routes > Routes"
+   ]
+  },
+  {
+   "id": "nav.worldTrail",
+   "kind": "toggle",
+   "label": "Ground trail",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailAhead",
+   "kind": "slider",
+   "label": "Starts ahead of you",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailColor",
+   "kind": "dropdown",
+   "label": "Sparkle colour",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailFade",
+   "kind": "slider",
+   "label": "Fades away",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailFlow",
+   "kind": "slider",
+   "label": "Flow toward goal",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailGap",
+   "kind": "slider",
+   "label": "Sparkle spacing",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailIndoors",
+   "kind": "toggle",
+   "label": "Show indoors",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailIntensity",
+   "kind": "slider",
+   "label": "Brightness",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailLength",
+   "kind": "slider",
+   "label": "Maximum length",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailLift",
+   "kind": "slider",
+   "label": "Height offset",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "nav.worldTrailMax",
+   "kind": "slider",
+   "label": "Most sparkles shown",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailSight",
+   "kind": "toggle",
+   "label": "Fit to view",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailSize",
+   "kind": "slider",
+   "label": "Sparkle size",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailSubtlety",
+   "kind": "slider",
+   "label": "Sparkle subtlety",
+   "at": [
+    "Ground trail > Trail > Sparkles"
+   ]
+  },
+  {
+   "id": "nav.worldTrailWaypoint",
+   "kind": "toggle",
+   "label": "Use the game's waypoint for the trail",
+   "at": [
+    "Ground trail > Trail > Ground trail"
+   ]
+  },
+  {
+   "id": "nav.worldTrailWidth",
+   "kind": "slider",
+   "label": "Width at your feet",
+   "at": [
+    "Ground trail > Trail > Trail shape"
+   ]
+  },
+  {
+   "id": "pause.lasts",
+   "kind": "dropdown",
+   "label": "A pause outside a dungeon lasts",
+   "at": [
+    "Guide > While you play > Pause"
+   ]
+  },
+  {
+   "id": "qol.autoReplaceEnchant",
+   "kind": "toggle",
+   "label": "Replace enchants without asking",
+   "at": [
+    "Quality of Life > Game > Game options"
+   ]
+  },
+  {
+   "id": "qol.breathWarningSound",
+   "kind": "toggle",
+   "label": "Breath warning",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "qol.buttonDock",
+   "kind": "toggle",
+   "label": "Dock to window",
+   "at": [
+    "Buttons > Action buttons > Button set"
+   ]
+  },
+  {
+   "id": "qol.hideButtonsWithGuide",
+   "kind": "toggle",
+   "label": "Hide the buttons with the guide",
+   "at": [
+    "Questing > Buttons > Action buttons"
+   ]
+  },
+  {
+   "id": "qol.nameplateShow",
+   "kind": "dropdown",
+   "label": "Nameplate shows",
+   "at": [
+    "Map > Guide & quests > Quest markers"
+   ]
+  },
+  {
+   "id": "qol.questTimerSound",
+   "kind": "toggle",
+   "label": "Timed quest alerts",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "qol.targetMacro",
+   "kind": "toggle",
+   "label": "PolestarTarget macro",
+   "at": [
+    "Questing > Buttons > Targeting"
+   ]
+  },
+  {
+   "id": "qol.trainerPanel",
+   "kind": "toggle",
+   "label": "Class trainer panel",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "qol.trainerSaveRiding",
+   "kind": "toggle",
+   "label": "Set aside gold for riding",
+   "at": [
+    "Quality of Life > Leveling > Trainers"
+   ]
+  },
+  {
+   "id": "trackers.dungeon.style",
+   "kind": "dropdown",
+   "label": "Style",
+   "at": [
+    "Trackers > Dungeon tracker > Dungeon tracker"
+   ]
+  },
+  {
+   "id": "ui.compactParty",
+   "kind": "toggle",
+   "label": "Party line in compact mode",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
+   "id": "ui.gameMenuSound",
+   "kind": "toggle",
+   "label": "Game menu click",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "ui.goalDropChance",
+   "kind": "toggle",
+   "label": "Drop chance on goals",
+   "at": [
+    "Guide window > Parts > Step text"
+   ]
+  },
+  {
+   "id": "ui.guideEndSound",
+   "kind": "toggle",
+   "label": "Guide end chime",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  },
+  {
+   "id": "ui.sounds",
+   "kind": "toggle",
+   "label": "Polestar sounds",
+   "at": [
+    "Sounds >  > Sounds"
+   ]
+  }
+ ],
+ "0.4.6": [
+  {
+   "id": "behavior.dungeons",
+   "kind": "dropdown",
+   "label": "Dungeons in my route",
+   "at": [
+    "Guide > Automation > Quests"
    ]
   }
  ],

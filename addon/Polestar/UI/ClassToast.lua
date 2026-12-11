@@ -194,7 +194,7 @@ local function build()
 		-- layer, with the window still open) hides both and keeps the card.
 		w:HookScript("OnHide", function(self) if f and not self:IsShown() then f:Hide() end end)
 		w:HookScript("OnShow", function() if CT.current then CT.Place(true) end end)
-		w:HookScript("OnSizeChanged", function() if f:IsShown() then CT.Place(false) end end)
+		w:HookScript("OnSizeChanged", ns.Hook("size ClassToast w", function() if f:IsShown() then CT.Place(false) end end))
 	end
 	-- The gamepad (UI/Gamepad.lua): a card shows on its own, so it waits for
 	-- the focus binding before it takes the gamepad; then the D-pad walks its
@@ -896,7 +896,7 @@ end
 -- (Alerts & toasts), when set, is how long an unanswered card stays.
 -- -> true when shown
 function CT.ShowCard(m)
-	if not (m and window()) then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not (m and window()) then return false end
 	if not f then build() end
 	local wasShown = f:IsShown() and CT.current ~= nil
 	CT.current = m
@@ -958,7 +958,7 @@ function CT.SpellButton(i, c)
 		W.SpellTip(self, s.id, m.spellTip and function(tip) m.spellTip(tip, s) end or nil, place)
 	end)
 	b:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	b:SetScript("OnClick", function(self, button)
+	b:SetScript("OnClick", ns.Hook("click ClassToast b", function(self, button)
 		local m, s = c.psModel, self.spell
 		if c ~= f or not (m and s) then return end
 		if s.item then
@@ -968,7 +968,7 @@ function CT.SpellButton(i, c)
 		else
 			W.SpellClick(s.id)
 		end
-	end)
+	end))
 	-- An item's count, over its corner in white as on a bag slot: it sits on
 	-- the game's icon art, whatever the look's own colours.
 	b.Count = b:CreateFontString(nil, "OVERLAY")
@@ -1038,6 +1038,9 @@ function CT.Hide()
 	relayout()
 	if was and ns.Fire then ns.Fire("HEADS_UP_HIDDEN", was) end
 end
+ns.On("MODE_CHANGED", function(lite)
+	if lite then CT.Hide() end
+end)
 
 -- Another heads-up's action, its second button and its "stop these": the
 -- model's own.

@@ -48,10 +48,12 @@ function run(script) {
 				for _, card in ipairs(cards()) do if card.psPage and card.psPage.key == page then return card end end
 			end
 			-- The test login (an account from before them) stores a line style, turns the spawn markers off and keeps
-			-- Skip grey quests off; every setting starts at its default here.
+			-- Skip grey quests and Group Finder off; every setting starts at its default here.
 			Polestar.Set("nav.lineStyle", nil)
 			Polestar.Set("mobMarkers.enabled", nil)
 			Polestar.Set("behavior.skipGrey", nil)
+			Polestar.Set("groupFinder.enabled", nil)
+			Polestar.Set("groupFinder.autoReply", nil)
 			Polestar.UI.ShowOptions("qualityoflife")
 			${script}`,
 	}).emitted;
@@ -247,8 +249,8 @@ test('Reset this page leaves the settings homed on other pages alone', () => {
 		O.ResetPage(K.pageByKey("guide"))
 		local kept = { kit = Polestar.GetStored("rares.soundKit") ~= nil, chime = Polestar.GetStored("nav.arrivalSound") ~= nil }
 		O.ResetPage(K.pageByKey("discovery"))
-		O.ResetPage(K.pageByKey("language"))
+		O.ResetPage(K.pageByKey("sounds"))
 		emit({ kept = kept, cleared = { kit = Polestar.GetStored("rares.soundKit") ~= nil, chime = Polestar.GetStored("nav.arrivalSound") ~= nil } })`);
-	assert.deepEqual(out.kept, { kit: true, chime: true }, 'Alerts, Arrow and Guide keep what Discovery and General > Sounds hold');
+	assert.deepEqual(out.kept, { kit: true, chime: true }, 'Alerts, Arrow and Guide keep what Discovery and Setup > Sounds hold');
 	assert.deepEqual(out.cleared, { kit: false, chime: false }, 'their home pages put them back');
 });

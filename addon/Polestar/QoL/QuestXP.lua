@@ -88,7 +88,7 @@ local function attach(bar)
 		frame.LevelLabel:SetText(L["+1 level"])
 		frame.LevelLabel:SetTextColor(SAGE_R, SAGE_G, SAGE_B, 1)
 		frame.LevelLabel:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 0, 2)
-		frame:SetScript("OnSizeChanged", draw)
+		frame:SetScript("OnSizeChanged", ns.Hook("size QuestXP frame", draw))
 		QuestXP.frame = frame
 	end
 	local moved = frame.bar ~= bar
@@ -220,8 +220,14 @@ function QuestXP.SetCounted(questID, counted)
 	if QuestXP.menuOwner and #ready > 0 then QuestXP.ShowMenu(QuestXP.menuOwner) end
 end
 
+-- Whether the menu has rows to open on: quest XP on, Polestar shown, and a ready quest with an XP reward. The
+-- guide window's XP line (UI/GuideFrame.lua) opens it too, for a UI whose own XP bar takes no clicks.
+function QuestXP.CanChoose()
+	return QoL.On("questXPOverlay") and not ns.Hidden() and #ready > 0
+end
+
 local function rightClick(owner, button)
-	if button == "RightButton" and QoL.On("questXPOverlay") and not ns.Hidden() then QuestXP.ShowMenu(owner) end
+	if button == "RightButton" and QuestXP.CanChoose() then QuestXP.ShowMenu(owner) end
 end
 
 local function hookTooltip(owner)
@@ -294,13 +300,10 @@ function QuestXP.Refresh()
 		return
 	end
 	hookBars()
+	-- A bar another UI hides (its own XP bars drawn instead), or none: no overlay, but the ready quests are still
+	-- listed for the guide window's XP line's menu (QuestXP.CanChoose).
 	local bar = QoL.XPMark.Bar()
-	if not bar or hiddenByParent(bar) then
-		if frame then frame:Hide() end
-		QuestXP.total, QuestXP.count = 0, 0
-		dirty = true
-		return
-	end
+	if bar and hiddenByParent(bar) then bar = nil end
 	local xp = C.Readable(UnitXP and UnitXP("player"))
 	local limit = C.Readable(UnitXPMax and UnitXPMax("player"))
 	local level = C.Readable(UnitLevel and UnitLevel("player"))
@@ -308,6 +311,8 @@ function QuestXP.Refresh()
 	if type(xp) ~= "number" or type(limit) ~= "number" or limit <= 0 or (cap and level and level >= cap) then
 		if frame then frame:Hide() end
 		QuestXP.total, QuestXP.count, QuestXP.left = 0, 0, 0
+		for i = #ready, 1, -1 do ready[i] = nil end
+		dirty = true
 		return
 	end
 	if dirty then
@@ -352,7 +357,7 @@ function QuestXP.Refresh()
 		dirty = false
 	end
 	QuestXP.xp, QuestXP.limit = xp, limit
-	if QuestXP.total > 0 then attach(bar)
+	if bar and QuestXP.total > 0 then attach(bar)
 	elseif frame then frame:Hide() end
 end
 

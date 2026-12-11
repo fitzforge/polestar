@@ -194,10 +194,10 @@ local function card(i)
 		local DS = UI.DungeonsSection
 		if DS and DS.Attune then DS.Attune(self.psId, self.psKey) end
 	end, { height = 28, icon = "icon-goto" })
-	c:SetScript("OnClick", function(self)
+	c:SetScript("OnClick", ns.Hook("click Attunements c", function(self)
 		local DS = UI.DungeonsSection
 		if DS and DS.Show then DS.Show(self.psKey, "attune") end
-	end)
+	end))
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
 	c.psTip = L["Every step, on the dungeon's page"]

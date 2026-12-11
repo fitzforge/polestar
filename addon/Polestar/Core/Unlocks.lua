@@ -4,6 +4,8 @@
 -- docs/ARCHITECTURE.md, "Engine" (What a quest unlocks).
 --
 --   Unlocks.For(q) -> { next = { entry, ... }, last = entry | nil } | nil
+--     nil too while the guide index (below) is not built yet: a tooltip then
+--       simply has no unlock lines
 --     next: q's follow-ups for this character, the chain's next part first,
 --       then the guides', then the quest database's; nil when there is none
 --     last: the end of q's chain, when that is further than its next part
@@ -13,7 +15,7 @@
 --       rewards (last only: { choices, items, xp, money } as a turn-in's) | nil }
 --
 -- Sources, as in Closes: the `pre`/`preAll` of the accepts of every shown
--- guide (indexed once, rebuilt on GUIDES_REGISTERED and PACKS_CHANGED), and
+-- guide (the guide index, below), and
 -- the quest database's (QuestDB.FollowUps) when it is loaded, for quests no
 -- guide takes. Left out: follow-ups done or in the log, and ones this
 -- character can never take (the guide's faction, race and class, the
@@ -29,6 +31,19 @@
 -- least three quests: a count never stops at a branch it cannot follow.
 -- The last quest's rewards: a guide's turn-in of it, else the Codex's when
 -- Lookup has it loaded (never loaded for a tooltip).
+--
+-- The guide index is built a few guides per frame (BUDGET ms), never in
+-- combat and never in a tooltip: started a few seconds after login, and
+-- again when guides register or packs change, while the last index keeps
+-- answering until the new one is done. Each guide is read once a session
+-- (its entries kept per guide table: a guide's steps never change once it
+-- registered), so a rebuild reads only the guides that came in since.
+-- Built in one go on the first hover, it was a third of a second and 35 MB
+-- of garbage with every guide installed.
+--
+--   Unlocks.Rebuild()  starts a build (sliced; a running one builds again after)
+--   Unlocks.Ready() -> whether the index is built and no build is running
+--   Unlocks.BuildNow() builds it at once, for tests and slash commands
 
 local ADDON, ns = ...
 
@@ -39,17 +54,28 @@ local type, ipairs = type, ipairs
 
 local NONE = {}
 local MAX_CHAIN = 30
+local BUDGET = 4 -- ms of index building per frame
+local START = 4 -- s after login before the first build
 
 -- { follow = { [q] = { e, ... } }, accepts = { [q] = { e, ... } },
 --   turnins = { [q] = { e, ... } } }, e = { goal, only, guide }: the guide
 -- accepts that need q, and every accept and turn-in of q (`only`: the
--- step's). A guide with deferred steps (a side shelf: Guides.Peek) is read
--- in for the index and given back: its entries keep copies of the goal
--- fields the asks read, not its goals, and only a guide this character can
--- take is read (the asks leave out the rest).
+-- step's). A guide with deferred steps (a side shelf) is read from its
+-- source for the index (Guides.ReadSteps: nothing prepared, nothing kept),
+-- and not at all when its source has no accept or turn-in (most profession
+-- guides): its entries keep copies of the goal fields the asks read, not its
+-- goals, and only a guide this character can take is read (the asks leave
+-- out the rest).
 local index
+local building -- coroutine while building
+local again = false -- guides changed during the build: build once more after it
+local waiting = false -- a step came up in combat: go on when it ends
+-- guide table -> its entries { e, ... }, for the guides the last build listed.
+local entriesOf = {}
 
 local KEPT = { "t", "quest", "title", "only", "pre", "preAll", "npc", "npcName", "object", "objName", "rewards" }
+-- The goals the index wants, as the compiler writes them in a deferred source.
+local MARKS = { '"accept"', '"turnin"' }
 
 local function slim(goal)
 	local c = {}
@@ -66,48 +92,129 @@ local function push(map, q, e)
 	list[#list + 1] = e
 end
 
-local function guideIndex()
-	if index then return index end
-	local follow, accepts, turnins = {}, {}, {}
-	local Guides = ns.Guides
-	local player = ns.Compat.GetPlayerInfo()
-	for _, h in ipairs(Guides.List()) do
-		local g = Guides.Get(h.id)
-		local deferred = Guides.StepsDeferred(g)
-		local steps, fresh = NONE, false
-		if g and not (deferred and not Guides.GuideMatches(g, player)) then steps, fresh = Guides.Peek(h.id) end
-		for _, step in ipairs(steps or NONE) do
-			for _, goal in ipairs(step.goals) do
-				local q = goal.quest
-				if q and (goal.t == "accept" or goal.t == "turnin") then
-					local e = { goal = deferred and slim(goal) or goal, only = step.only, guide = g }
-					if goal.t == "accept" then
-						push(accepts, q, e)
-						for _, p in ipairs(type(goal.pre) == "table" and goal.pre or NONE) do push(follow, p, e) end
-						for _, p in ipairs(type(goal.preAll) == "table" and goal.preAll or NONE) do push(follow, p, e) end
-					else
-						push(turnins, q, e)
-					end
-				end
+-- A guide's accepts and turn-ins, as index entries.
+local function read(Guides, g, player, pace)
+	local out = {}
+	local deferred = Guides.StepsDeferred(g)
+	if deferred and not Guides.GuideMatches(g, player) then return out end
+	local steps, fromSource = Guides.ReadSteps(g, MARKS, pace)
+	-- Steps just read from the source: what an entry keeps of them is escaped
+	-- as a guide's steps are when read in (a table they share, once).
+	local seen = fromSource and {}
+	for _, step in ipairs(steps or NONE) do
+		for _, goal in ipairs(step.goals) do
+			if goal.quest and (goal.t == "accept" or goal.t == "turnin") then
+				local e = { goal = deferred and slim(goal) or goal, only = step.only }
+				if seen then Guides.Escape(e, seen) end
+				e.guide = g
+				out[#out + 1] = e
 			end
 		end
-		Guides.Unpeek(h.id, fresh)
 	end
-	index = { follow = follow, accepts = accepts, turnins = turnins }
-	return index
+	return out
 end
 
-ns.On("GUIDES_REGISTERED", function() index = nil end)
-ns.On("PACKS_CHANGED", function() index = nil end)
+local function build()
+	local follow, accepts, turnins, kept = {}, {}, {}, {}
+	local Guides = ns.Guides
+	local player = ns.Compat.GetPlayerInfo()
+	local pace = Guides.Pace(BUDGET)
+	for _, h in ipairs(Guides.List()) do
+		local g = Guides.Get(h.id)
+		if g then
+			local list = entriesOf[g] or read(Guides, g, player, pace)
+			kept[g] = list
+			for _, e in ipairs(list) do
+				local goal = e.goal
+				local q = goal.quest
+				if goal.t == "accept" then
+					push(accepts, q, e)
+					for _, p in ipairs(type(goal.pre) == "table" and goal.pre or NONE) do push(follow, p, e) end
+					for _, p in ipairs(type(goal.preAll) == "table" and goal.preAll or NONE) do push(follow, p, e) end
+				else
+					push(turnins, q, e)
+				end
+			end
+			pace()
+		end
+	end
+	index, entriesOf = { follow = follow, accepts = accepts, turnins = turnins }, kept
+end
+
+local function fighting() return InCombatLockdown and InCombatLockdown() end
+
+local function step()
+	if not building then return end
+	if fighting() then
+		waiting = true
+		return
+	end
+	local ok, err = coroutine.resume(building)
+	if not ok then
+		building = nil
+		if ns.NoteError then ns.NoteError(err) end
+		return
+	end
+	if coroutine.status(building) == "dead" then
+		building = nil
+		if again then
+			again = false
+			Unlocks.Rebuild()
+		end
+		return
+	end
+	ns.After(0, step)
+end
+
+function Unlocks.Rebuild()
+	if building then
+		again = true
+		return
+	end
+	building = coroutine.create(build)
+	ns.After(0, step)
+end
+
+function Unlocks.Ready() return index ~= nil and building == nil end
+
+function Unlocks.BuildNow()
+	local co = coroutine.create(build)
+	building, again, waiting = nil, false, false
+	while coroutine.status(co) ~= "dead" do
+		local ok, err = coroutine.resume(co)
+		if not ok then error(err) end
+	end
+end
+
+-- Guides came in: the last index answers until the new one is built.
+local function stale()
+	if index or building then Unlocks.Rebuild() end
+end
+ns.On("GUIDES_REGISTERED", stale)
+ns.On("PACKS_CHANGED", stale)
+ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
+	if waiting then
+		waiting = false
+		ns.After(0, step)
+	end
+end)
+ns.OnLogin(function()
+	ns.After(START, function() if not (index or building) then Unlocks.Rebuild() end end)
+end)
 
 -- One ask's context: the character, the guide index and, when loaded, the
--- quest database with this character's context.
+-- quest database with this character's context; nil while the index is not
+-- built (a build is started then, never run here).
 local function context()
+	if not index then
+		if not building and ns.IsLoggedIn() then Unlocks.Rebuild() end
+		return nil
+	end
 	local C = ns.Compat
 	local player = C.GetPlayerInfo()
 	local Q = ns.QuestDB
 	local db = Q and Q.IsLoaded and Q.IsLoaded() and Q or nil
-	return { C = C, player = player, idx = guideIndex(), Q = db, ctx = db and db.PlayerContext(player) or nil }
+	return { C = C, player = player, idx = index, Q = db, ctx = db and db.PlayerContext(player) or nil }
 end
 
 local function mine(s, e)
@@ -290,6 +397,7 @@ end
 function Unlocks.For(q)
 	if type(q) ~= "number" or q <= 0 then return nil end
 	local s = context()
+	if not s then return nil end
 	local direct = nextOf(s, q)
 	if #direct == 0 then return nil end
 	local C = s.C

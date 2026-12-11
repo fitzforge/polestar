@@ -129,3 +129,89 @@ test('ci-tests.sh: a failure the baseline has not run is run again in the base c
 	assert.equal(r.status, 0, r.stdout + r.stderr);
 	assert.match(r.stdout, /1 failure\(s\) next has too/);
 });
+
+test('compare: split guides-reported-*.test.js failures match pre-split tests/guides-reported.test.js in baseline, baseDir and baseRun', () => {
+	const pre = 'tests/guides-reported.test.js';
+	const h1 = 'tests/guides-reported-horde-1-30.test.js';
+	const a3 = 'tests/guides-reported-alliance-30-60.test.js';
+	// Pre-split baseline with both failing and passing tests.
+	const base = [
+		{ file: pre, name: 'known public-data failure' },
+		{ file: pre, name: 'passed on next', ok: true },
+	];
+	const run = [
+		{ file: h1, name: 'known public-data failure' },
+		{ file: a3, name: 'passed on next' },
+		{ file: a3, name: 'merged since baseline (fails)' },
+		{ file: a3, name: 'merged since baseline (passes)' },
+		{ file: h1, name: 'brand new test' },
+		// An unrelated file never falls back to tests/guides-reported.test.js.
+		{ file: 'tests/other.test.js', name: 'known public-data failure' },
+	];
+	const baseRun = [
+		{ file: pre, name: 'merged since baseline (fails)' },
+		{ file: pre, name: 'merged since baseline (passes)', ok: true },
+	];
+	assert.deepEqual(compare(base, run, { baseRun }), {
+		known: [
+			{ file: h1, name: 'known public-data failure' },
+			{ file: a3, name: 'merged since baseline (fails)' },
+		],
+		added: [
+			{ file: a3, name: 'passed on next' },
+			{ file: a3, name: 'merged since baseline (passes)' },
+		],
+		unseen: [
+			{ file: h1, name: 'brand new test' },
+			{ file: 'tests/other.test.js', name: 'known public-data failure' },
+		],
+	});
+	// Pre-split failures-only baseline falls back to baseDir/tests/guides-reported.test.js.
+	const baseDir = tmpdir('ci-failures-split-base-');
+	fs.mkdirSync(path.join(baseDir, 'tests'));
+	fs.writeFileSync(path.join(baseDir, pre), "test('existed pre-split', () => {});\n");
+	assert.deepEqual(
+		compare(
+			[{ file: pre, name: 'known public-data failure' }],
+			[{ file: h1, name: 'known public-data failure' }, { file: h1, name: 'existed pre-split' }, { file: h1, name: 'brand new test' }],
+			{ baseDir },
+		),
+		{
+			known: [{ file: h1, name: 'known public-data failure' }],
+			added: [{ file: h1, name: 'existed pre-split' }],
+			unseen: [{ file: h1, name: 'brand new test' }],
+		},
+	);
+	// Once the baseline has post-split records, exact-file match takes precedence over any pre-split entry.
+	assert.deepEqual(
+		compare(
+			[{ file: pre, name: 'known public-data failure' }, { file: h1, name: 'known public-data failure', ok: true }],
+			[{ file: h1, name: 'known public-data failure' }],
+		),
+		{ known: [], added: [{ file: h1, name: 'known public-data failure' }], unseen: [] },
+	);
+});
+
+test('rerunArgs: split guides-reported-*.test.js unseen failures fall back to pre-split tests/guides-reported.test.js when base checkout is pre-split', () => {
+	const preDir = tmpdir('ci-failures-split-pre-');
+	fs.mkdirSync(path.join(preDir, 'tests'));
+	fs.writeFileSync(path.join(preDir, 'tests', 'guides-reported.test.js'), '');
+	const args = rerunArgs([
+		{ file: 'tests/guides-reported-horde-1-30.test.js', name: 'horde case' },
+		{ file: 'tests/guides-reported-alliance-30-60.test.js', name: 'alliance case' },
+		{ file: 'tests/brand-new.test.js', name: 'unrelated new' },
+	], preDir);
+	assert.deepEqual(args, [
+		'--test-name-pattern=^horde case$',
+		'--test-name-pattern=^alliance case$',
+		'tests/guides-reported.test.js',
+	]);
+	// Once base checkout has the split file, rerun targets the split file directly.
+	const postDir = tmpdir('ci-failures-split-post-');
+	fs.mkdirSync(path.join(postDir, 'tests'));
+	fs.writeFileSync(path.join(postDir, 'tests', 'guides-reported-horde-1-30.test.js'), '');
+	assert.deepEqual(
+		rerunArgs([{ file: 'tests/guides-reported-horde-1-30.test.js', name: 'horde case' }], postDir),
+		['--test-name-pattern=^horde case$', 'tests/guides-reported-horde-1-30.test.js'],
+	);
+});

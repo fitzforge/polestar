@@ -899,6 +899,12 @@
 -- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
 --   From players' recordings: most start around %s and finish around %s.
 --   Expected from our route model: start around %s, finish around %s.
+
+-- Machine-translated, to be reviewed (Setup's own Sounds page, 9 Dec 2026): translated by an AI model (Claude
+-- Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its
+-- line below, and take its key off this list.
+--   Every sound Polestar plays, each with its own switch.
+--   Language, sounds, profiles and gamepad.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
 local L = ns.L
@@ -924,7 +930,7 @@ L["%s not installed"] = "%s 未安裝"
 L["Polestar no longer uses the old folders Polestar_Guides_<language> and Polestar_Names_<language> (%s): Polestar_<language> holds both now. Close the game and delete them from Interface/AddOns."] = "Polestar 已不再使用舊的資料夾 Polestar_Guides_<language> 和 Polestar_Names_<language>（%s）：現在兩者都已整合至 Polestar_<language>。請關閉遊戲，並將它們從 Interface/AddOns 中刪除。"
 L["Polestar no longer uses its %d walking map folders named Polestar_Nav_R (Polestar_Nav_R0_6_6 and the like): Polestar_Nav_EK and Polestar_Nav_Kalimdor hold those maps now. Close the game and delete the Polestar_Nav_R folders from Interface/AddOns."] = "Polestar 已不再使用名為 Polestar_Nav_R 的 %d 個步行地圖資料夾（例如 Polestar_Nav_R0_6_6）：這些地圖現在已整合至 Polestar_Nav_EK 和 Polestar_Nav_Kalimdor。請關閉遊戲，並將這些 Polestar_Nav_R 資料夾從 Interface/AddOns 中刪除。"
 L["Your install is mixed or incomplete (%s). Close the game, delete every Polestar folder in Interface/AddOns and install Polestar again: with the Polestar Client, the CurseForge app, or the latest zip from GitHub Releases (not \"Source code\")."] = "你的安裝混雜了不同版本或不完整（%s）。請關閉遊戲，刪除 Interface/AddOns 中所有 Polestar 資料夾，然後重新安裝 Polestar：使用 Polestar Client、CurseForge 應用程式，或 GitHub Releases 上最新的壓縮檔（不是「Source code」）。"
-L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar 已不再使用這些資料夾（%s）：自 0.4.3 起，它們已整合至 Polestar、Polestar_Guides_Alliance、Polestar_Guides_Horde 和 Polestar_Skins。請關閉遊戲，並將它們從 Interface/AddOns 中刪除。"
+-- L["Polestar no longer uses these folders (%s): they are now inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = ""
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "需要 Polestar %s 或更新版本。"
@@ -1264,6 +1270,16 @@ L["Go to a place"] = "前往某個地點"
 L["List gear upgrades ahead on your route"] = "列出你路線上即將取得的裝備升級"
 L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "已清除此指南的所有勾選、跳過與已儲存的步驟。指南將從你可接取的第一個任務開始。"
 L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "全部重置：清除目前指南的所有勾選與跳過，包括你最後任務進度之前的部分"
+-- L["This feature is off in Lite Mode. Switch to Full Mode in Settings or with /polestar full."] = ""
+-- L["Polestar is already in Lite Mode (routes, guide window and pathing only)."] = ""
+-- L["Polestar is already in Full Mode."] = ""
+-- L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."] = ""
+-- L["Switched to Full Mode: all quality-of-life features, alerts and extras are back on."] = ""
+-- L["Switch to Lite Mode (routes, guide window and pathing only)"] = ""
+-- L["Switch to Full Mode (all features and quality of life)"] = ""
+-- L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."] = ""
+-- L["Mode: Full Mode (all features). Use /polestar lite to switch."] = ""
+-- L["Show or switch mode (lite | full)"] = ""
 
 -- Theme/Theme.lua
 L["Dusk"] = "黃昏"
@@ -2053,6 +2069,7 @@ L["Run back to %s, your corpse is inside: %s (%s)."] = "跑回 %s，你的屍體
 L["%s (your corpse is inside)"] = "%s（你的屍體在裡面）"
 L["the dungeon"] = "地城"
 L["Your corpse is inside %s: run back in through its entrance."] = "你的屍體在 %s 裡面：從入口跑回去。"
+-- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
 
 -- QoL/Social.lua
 L["Accepted a summon from %s to %s."] = "已接受 %s 的召喚，前往 %s。"
@@ -2810,6 +2827,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "尋找進行此任務的玩家"
 L["Opens the group finder and searches for players on this quest."] = "開啟尋求組隊並搜尋進行此任務的玩家。"
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "你跳過了它的目標，但這些目標仍未完成：請先完成它們，或也跳過這一步。"
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -3338,6 +3356,15 @@ L["%s: /reload after picking it."] = "%s：選擇後請 /reload。"
 L["The step card, Up next under it."] = "步驟卡片，下方為「接下來」。"
 L["Alpha"] = "內測版"
 L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = "箭頭跟隨你目前所在的路線步驟；要前往你已有的任務，請在「查詢」中開啟它。"
+-- L["Find Polestar players on your quests, closest first. Nothing in chat unless you click."] = ""
+-- L["Shares your name, level, class and the shared quests, never your position."] = ""
+-- L["The arrow follows the route step you're on."] = ""
+-- L["Choose your mode"] = ""
+-- L["Pick how much Polestar does for you. You can switch anytime in Settings."] = ""
+-- L["Next: guide choices, route style and look. Quality of life, alerts and extras stay off until you switch back to Full Mode."] = ""
+-- L["Next: questing, targeting, groups, route style and look."] = ""
+-- L["How Polestar picks and trims your routes."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "已為你選取：用 Ctrl+C（Mac 為 Cmd+C）複製，然後按 Escape。"
@@ -3836,7 +3863,14 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "等待 Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "每次自動接受任務、繳交任務和選擇獎勵前等待 200 毫秒，讓 Wayfarer 有時間偵測並讀取視窗。"
 L["Turkish"] = "土耳其文"
-L["The language Polestar shows and the sounds it plays."] = "Polestar 顯示的語言和播放的音效。"
+-- L["Mode"] = ""
+-- L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."] = ""
+-- L["Full Mode is active: all quality-of-life helpers, alerts and extra panels are on. Switching to Lite Mode turns them off without erasing your settings."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on."] = ""
+-- L["Switch to Full Mode"] = ""
+-- L["switch between Lite Mode and Full Mode"] = ""
+-- L["Full or Lite mode, and the language Polestar shows."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "團隊警告"
@@ -6230,9 +6264,9 @@ L["New settings page"] = "新設定頁面"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "設定的預覽版面：分組顯示，附有分頁、篩選和列旁的預覽。設定相同；關閉即回到目前頁面。"
 L["New settings in this group"] = "此群組中的新設定"
 L["Add-ons"] = "插件"
-L["Language, profiles and gamepad."] = "語言、設定檔和手把。"
 L["Other addons, community guides and the recorder."] = "其他插件、社群指南和記錄器。"
 L["The settings window's text: it multiplies Polestar's general text size."] = "設定視窗的文字：會乘以 Polestar 的一般文字大小。"
+L["Language, sounds, profiles and gamepad."] = "語言、音效、設定檔和手把。"
 
 -- UI/Essentials.lua
 L["Most used"] = "常用設定"
@@ -6703,6 +6737,7 @@ L["Game menu click"] = "遊戲選單點擊音"
 L["The click of Polestar's button in the game menu, as the menu's own buttons click."] = "遊戲選單中 Polestar 按鈕的點擊音，與選單本身按鈕的點擊音相同。"
 L["A short chime as a heads-up card comes in, and the first time a class quest chain's card shows. Off while the game's sound effects are off."] = "提醒卡片出現時，以及職業任務鏈的卡片首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
 L["Rare alert sound"] = "稀有警示音效"
+L["Every sound Polestar plays, each with its own switch."] = "Polestar 播放的所有音效，每個都有各自的開關。"
 
 -- UI/Marks.lua
 L["Marked items"] = "已標記物品"
@@ -6817,8 +6852,6 @@ L["Italian"] = "義大利語"
 L["Portuguese"] = "葡萄牙語"
 L["Chinese (Simplified)"] = "簡體中文"
 L["Chinese (Traditional)"] = "繁體中文"
-L["The group finder opens after combat."] = "戰鬥結束後才會開啟隊伍搜尋器。"
-L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "隊伍搜尋器無法載入：其資料夾Polestar_GroupFinder遺失或已停用。"
 L["Group Finder"] = "隊伍搜尋器"
 L["Players on your quests: find a group, the players found and their progress."] = "進行你任務的玩家：尋找小隊、找到的玩家及其進度。"
 L["Find a group"] = "尋找小隊"
@@ -6829,11 +6862,8 @@ L["Goodbye and leave"] = "道別並離開"
 L["Group Finder: the panel; search, stop, announce, test, debug"] = "組隊搜尋器：面板；search、stop、announce、test、debug"
 L["Messages"] = "訊息"
 L["Enable the group finder"] = "啟用組隊搜尋器"
-L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "組隊搜尋器：找到與你進行相同任務且使用 Polestar 的玩家，點一下就能組隊。\n\n開啟：你可以搜尋，搜尋器會加入它的頻道。這個頻道在你的聊天視窗中隱藏，但它是公開的：任何人都能加入，並看到你的搜尋內容（名稱、等級、職業、地區和任務）。\n關閉：不傳送任何內容，也不回應任何人。\n\n預設：關閉。\n\n指令：/polestar finder（面板）、search、stop、announce、test（檢查頻道）、debug。"
 L["Group automatically (same quest)"] = "自動組隊（相同任務）"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜尋後，與和你有相同任務的玩家組隊。雙方都必須開啟此選項。\n\n開啟：搜尋器會自動邀請對方，或接受對方的邀請，不需點擊。\n關閉：由你在清單中選擇（密語、邀請）。\n\n預設：關閉。"
 L["Let others find me when they search"] = "其他人搜尋時讓他們找到我"
-L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "當其他玩家搜尋你也有的任務時。\n\n開啟：搜尋器會以隱藏密語自動回應對方，讓你出現在他們的清單中。\n關閉：你只會遇到與你同時搜尋的玩家。\n\n預設：關閉。"
 L["Show others my distance"] = "向其他人顯示我的距離"
 L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "你在地圖上的位置，絕不會發到搜尋器的頻道（該頻道是公開的：任何人都能加入並看到其中的內容），但會密語給任何聲稱正在進行你所搜尋任務的玩家。任何人都可以這樣聲稱。\n\n開啟：這些玩家會看到你的距離（例如 32 碼）。\n關閉：他們只會看到你是否在同一地區。\n\n預設：關閉。"
 L["Open the finder near my quest"] = "接近任務時開啟搜尋器"
@@ -6882,10 +6912,14 @@ L["General (zone)"] = "綜合（地區）"
 L["Looking for group"] = "尋求組隊"
 L["Say"] = "說"
 L["Yell"] = "大喊"
+-- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
+-- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["Same zone only"] = ""
+-- L["After your search, with a player in your zone within 200 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "快捷列上保留較低等級"
-L["Not on your action bars"] = "不在你的快捷列上"
 L["Skipped by you"] = "已由你跳過"
 L["%s (Rank %d)"] = "%s（等級 %d）"
 L["%s · Lv %d"] = "%s · 等級 %d"
@@ -6906,6 +6940,11 @@ L["Level %d (%d spells): %s"] = "等級 %d（%d 個法術）：%s"
 L["Riding at %d (%s): covered (%s to spare)."] = "等級 %d 騎術（%s）：已足夠（多出 %s）。"
 L["Riding at %d (%s): %s left after visit, %s to go."] = "等級 %d 騎術（%s）：造訪後剩下 %s，還差 %s。"
 L["Show the class trainer plan"] = "顯示職業訓練師計畫"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "未安裝 Polestar_Codex：僅顯示城鎮與交通樞紐。"
@@ -6959,6 +6998,8 @@ L["%s: refused (%s)."] = "%s：已拒絕（%s）。"
 L["%s: not available (%s)."] = "%s：無法使用（%s）。"
 L["Search channel in use: %s."] = "使用中的搜尋頻道：%s。"
 L["No channel answered. Only whisper replies will work."] = "沒有頻道回應。只有密語回覆有效。"
+-- L["all 10 chat channels are full"] = ""
+-- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua
 L["Searching is off inside an instance."] = "在副本內無法搜尋。"
@@ -7009,9 +7050,7 @@ L["done"] = "完成"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "請求加入（對方在小隊中：你無法邀請，因此會發送密語請求）"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "在你搜尋之後，與和你有相同任務的玩家；雙方都需開啟此選項。"
 L["Let others find me"] = "讓其他人找到我"
-L["Answers other players' searches for your quests with a hidden whisper."] = "以隱藏密語回應其他玩家對你任務的搜尋。"
 L["Keep searching"] = "持續搜尋"
 L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = "找不到人時每10秒重新搜尋一次，最多5分鐘。"
 L["Open near my quest"] = "在我的任務附近開啟"
@@ -7037,6 +7076,7 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "離開"
 L["Leaves the group without a word."] = "不發一語離開小隊。"
 L["The finder's channel is not working: type /polestar finder test to check it."] = "尋找器的頻道無法運作：輸入 /polestar finder test 進行檢查。"
+-- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "已完成任務"
@@ -7049,6 +7089,31 @@ L["Near %s: the finder is open, Find a group is one click away."] = "在%s附近
 L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = "除錯已開啟：尋找器的通訊與隱藏的聊天通知會顯示在聊天視窗。"
 L["Debug off."] = "除錯已關閉。"
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder：開啟面板。另有：search、stop、announce、on、off、test、reset、debug。"
+
+-- UI/Mode.lua
+-- L["Full Mode"] = ""
+-- L["Routes, pathing and every helper Polestar brings."] = ""
+-- L["Routes, guide window and step list"] = ""
+-- L["Arrow, real terrain pathing and map lines"] = ""
+-- L["Quest automation and action/target buttons"] = ""
+-- L["Spell rank, trainer, riding and rare alerts"] = ""
+-- L["Gear advice, reward scoring and bag helpers"] = ""
+-- L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = ""
+-- L["Lite Mode"] = ""
+-- L["Routes & pathing"] = ""
+-- L["Just the routes, the guide window and the arrow."] = ""
+-- L["Guide pins on the world map and minimap"] = ""
+-- L["No quest automation or action buttons"] = ""
+-- L["No spell rank, trainer, riding or rare alerts"] = ""
+-- L["No QoL, gear advice, Lookup or extras"] = ""
+-- L["Active"] = ""
+
+-- GroupFinder/Door.lua
+-- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
+
+-- GroupFinder/UI/Panel.lua
+-- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -7578,7 +7643,18 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."] = "在遊戲的經驗值條及其滑鼠提示中，顯示可繳交的已完成任務所給的經驗值。"
 -- L["Death Wish is a big cooldown for elites and a fear breaker; it also opens Flurry."] = "死亡之願是對精英怪物的強力冷卻技，也是驅除恐懼的手段；還開啟了風之怒。"
 -- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "以像素和螢幕比例表示：點擊數字輸入像素，或拖曳視窗角落的把手。在「自動」下更改會切換為「固定」。較長的步驟可捲動。"
--- L["The language Polestar shows."] = "Polestar 顯示的語言。"
 -- L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] = "職業任務鏈的卡片或提醒首次顯示時播放的短促提示音。遊戲音效關閉時不播放。"
 -- L["Then any of: %s"] = "然後任一：%s"
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "當指南視窗上方顯示提醒卡片時（地城開放、拍賣場採購、Polestar 有新版本），以及職業任務鏈卡片首次顯示在指南視窗中時，播放短提示音。升級法術和舊等級卡片不會發出聲音。遊戲音效關閉時不會播放。"
+-- L["The language Polestar shows and the sounds it plays."] = "Polestar 顯示的語言和播放的音效。"
+-- L["Language, profiles and gamepad."] = "語言、設定檔和手把。"
+-- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "組隊搜尋器：找到與你進行相同任務且使用 Polestar 的玩家，點一下就能組隊。\n\n開啟：你可以搜尋，搜尋器會加入它的頻道。這個頻道在你的聊天視窗中隱藏，但它是公開的：任何人都能加入，並看到你的搜尋內容（名稱、等級、職業、地區和任務）。\n關閉：不傳送任何內容，也不回應任何人。\n\n預設：關閉。\n\n指令：/polestar finder（面板）、search、stop、announce、test（檢查頻道）、debug。"
+-- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "當其他玩家搜尋你也有的任務時。\n\n開啟：搜尋器會以隱藏密語自動回應對方，讓你出現在他們的清單中。\n關閉：你只會遇到與你同時搜尋的玩家。\n\n預設：關閉。"
+-- L["Answers other players' searches for your quests with a hidden whisper."] = "以隱藏密語回應其他玩家對你任務的搜尋。"
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "在你搜尋後，與和你有相同任務的玩家組隊。雙方都必須開啟此選項。\n\n開啟：搜尋器會自動邀請對方，或接受對方的邀請，不需點擊。\n關閉：由你在清單中選擇（密語、邀請）。\n\n預設：關閉。"
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "在你搜尋之後，與和你有相同任務的玩家；雙方都需開啟此選項。"
+-- L["Not on your action bars"] = "不在你的快捷列上"
+-- L["The group finder opens after combat."] = "戰鬥結束後才會開啟隊伍搜尋器。"
+-- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "隊伍搜尋器無法載入：其資料夾Polestar_GroupFinder遺失或已停用。"
+-- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar 已不再使用這些資料夾（%s）：自 0.4.3 起，它們已整合至 Polestar、Polestar_Guides_Alliance、Polestar_Guides_Horde 和 Polestar_Skins。請關閉遊戲，並將它們從 Interface/AddOns 中刪除。"
+-- L["The language Polestar shows."] = "Polestar 顯示的語言。"

@@ -29,6 +29,7 @@ NS.Terrain = Terrain
 
 local TILE = 1600 / 3     -- yards a map tile (one decoded cluster) spans
 local CACHE_MAX = 6000    -- cells cached before the cache starts over
+local WATER = 1           -- Path.SURFACE_WATER
 local INDOOR = 2          -- Path.SURFACE_INDOOR
 local PROBE_EVERY = 0.25  -- seconds between reads of the player's own cell (Polestar's Walk.lua EVERY)
 local PROBE_MOVE = 1      -- yards moved before it is read again (Walk.lua MOVE)
@@ -142,14 +143,83 @@ function Terrain.Cell(x, y)
 	return store(key, n), key
 end
 
--- The surface of a cell nearest `ref` and at most `rise` above it (the lowest
--- when ref is nil), with its marks; nil when none.
-function Terrain.Nearest(cell, ref, rise)
+-- A cell by grid indices (gx, gy). With cachedOnly, reads only the cache and never touches the engine.
+local function cellAt(gx, gy, cachedOnly)
+	local h = here
+	if not (h and h.D) then return nil end
+	local D = h.D
+	local C = D.cells
+	if gx < 0 or gy < 0 or gx >= D.nx * C or gy >= D.ny * C then return nil end
+	local key = gx * 65536 + gy
+	local cell = cache[key]
+	if cell ~= nil then return cell, key end
+	if cachedOnly or not (h.allow and h.live) then return nil end
+	local kx, ky = floor(gx / C), floor(gy / C)
+	if kx ~= h.kx or ky ~= h.ky then return nil end
+	local cs = TILE / C
+	local ok, n = pcall(h.E.SurfacesAt, h.map, D.cx0 * TILE + (gx + 0.5) * cs, D.cy0 * TILE + (gy + 0.5) * cs, surf)
+	if not ok then return nil end
+	if n == nil then h.live = false return nil end
+	return store(key, n), key
+end
+
+local function water(marks) return marks and marks % (2 * WATER) >= WATER or false end
+local function indoor(marks) return marks and marks % (2 * INDOOR) >= INDOOR or false end
+Terrain.Water = water
+Terrain.Indoor = indoor
+
+-- Water is a floor only to a swimmer (a ghost walks on water: either; #2215, #5887).
+-- Returns true while swimming, false while dry, nil for a ghost.
+local function wantWater(swimming)
+	if swimming ~= nil then return swimming and true or false end
+	if UnitIsGhost then
+		local ok, ghost = pcall(UnitIsGhost, "player")
+		if ok and not (issecretvalue and issecretvalue(ghost)) and ghost then return nil end
+	end
+	local C = ns and ns.Compat
+	if C and C.IsSwimming then
+		local s = C.IsSwimming()
+		if s ~= nil then return s end
+	end
+	if IsSwimming then
+		local ok, s = pcall(IsSwimming)
+		if ok and not (issecretvalue and issecretvalue(s)) then return s and true or false end
+	end
+	return false
+end
+
+-- Whether `cell` holds any surface matching `wet` (true: water, false: dry).
+local function hasKind(cell, wet)
+	if wet == nil then return false end
+	for i = 1, cell.n do
+		if type(cell[i]) == "number" and water(cell[-i]) == wet then return true end
+	end
+	return false
+end
+
+local function closest(cell, ref, wet)
 	if not cell then return nil end
+	local filter = hasKind(cell, wet)
 	local best, gap, marks
 	for i = 1, cell.n do
 		local z = cell[i]
-		if type(z) == "number" and (not ref or z <= ref + rise) then
+		if type(z) == "number" and (not filter or water(cell[-i]) == wet) and (not gap or abs(z - ref) < gap) then
+			best, gap, marks = z, abs(z - ref), cell[-i]
+		end
+	end
+	return best, marks
+end
+
+-- The surface of a cell nearest `ref` and at most `rise` above it (the lowest
+-- when ref is nil), with its marks; nil when none.
+function Terrain.Nearest(cell, ref, rise, swimming)
+	if not cell then return nil end
+	local wet = wantWater(swimming)
+	local filter = hasKind(cell, wet)
+	local best, gap, marks
+	for i = 1, cell.n do
+		local z = cell[i]
+		if type(z) == "number" and (not filter or water(cell[-i]) == wet) and (not ref or z <= ref + rise) then
 			local g = ref and abs(z - ref) or z
 			if not gap or g < gap then best, gap, marks = z, g, cell[-i] end
 		end
@@ -158,38 +228,98 @@ function Terrain.Nearest(cell, ref, rise)
 end
 
 -- The surface of a cell nearest `ref` in either direction.
-function Terrain.Closest(cell, ref)
-	if not cell then return nil end
-	local best, gap, marks
-	for i = 1, cell.n do
-		local z = cell[i]
-		if type(z) == "number" and (not gap or abs(z - ref) < gap) then best, gap, marks = z, abs(z - ref), cell[-i] end
-	end
-	return best, marks
+function Terrain.Closest(cell, ref, swimming)
+	return closest(cell, ref, wantWater(swimming))
 end
 
-local function indoor(marks) return marks and marks % (2 * INDOOR) >= INDOOR or false end
-Terrain.Indoor = indoor
+-- Bilinear ground height across the 4 surrounding 4.17 yd cells, zero-allocation.
+-- Only blends neighbors matching the standing surface's water/indoor class and within
+-- BILINEAR_GAP yards vertically (handles 2 yd quantized steep slopes up to 4 yd/cell
+-- while keeping >= 5 yd cliffs, bridges, and multi-floor interiors completely crisp).
+local BILINEAR_GAP = 4.05
+local function bilinearFrom(x, y, z0, marks0, wet, cachedOnly)
+	local h = here
+	if not (h and h.D) then return z0 end
+	local D = h.D
+	local cs = TILE / D.cells
+	local fx = (x - D.cx0 * TILE) / cs - 0.5
+	local fy = (y - D.cy0 * TILE) / cs - 0.5
+	local gx0, gy0 = floor(fx), floor(fy)
+	local tx, ty = fx - gx0, fy - gy0
+	local wet0, in0 = water(marks0), indoor(marks0)
+	local sum, wsum = 0, 0
+	for dx = 0, 1 do
+		local wx = dx == 0 and (1 - tx) or tx
+		if wx > 0 then
+			for dy = 0, 1 do
+				local w = wx * (dy == 0 and (1 - ty) or ty)
+				if w > 0 then
+					local c = cellAt(gx0 + dx, gy0 + dy, cachedOnly)
+					if c then
+						local cz, cm = closest(c, z0, wet)
+						if cz and water(cm) == wet0 and indoor(cm) == in0 and abs(cz - z0) <= BILINEAR_GAP then
+							sum, wsum = sum + cz * w, wsum + w
+						end
+					end
+				end
+			end
+		end
+	end
+	return wsum > 0 and (sum / wsum) or z0
+end
+
+-- Smooth bilinear surface height at (x, y) continuous with refZ (or the unique surface when refZ is nil).
+-- Returns interpolated height and the primary cell's raw surface height, or nil when unknown/ambiguous.
+function Terrain.HeightBilinear(x, y, refZ, swimming, cachedOnly)
+	local h = here
+	if not (h and h.D) then return nil end
+	local gx, gy = cellOf(h.D, x, y)
+	if not gx then return nil end
+	local cell = cellAt(gx, gy, cachedOnly)
+	if not cell then return nil end
+	local wet = wantWater(swimming)
+	local z0, marks0
+	if refZ ~= nil then
+		z0, marks0 = closest(cell, refZ, wet)
+	elseif cell.n == 1 then
+		z0, marks0 = cell[1], cell[-1]
+	elseif wet ~= nil then
+		local nKind = 0
+		for i = 1, cell.n do
+			if type(cell[i]) == "number" and water(cell[-i]) == wet then
+				nKind, z0, marks0 = nKind + 1, cell[i], cell[-i]
+			end
+		end
+		if nKind ~= 1 then z0, marks0 = nil, nil end
+	end
+	if not z0 or (wet == false and water(marks0)) then return nil end
+	return bilinearFrom(x, y, z0, marks0, wet, cachedOnly), z0
+end
 
 local ZTOL = 10 -- yards: surfaces this close the router stands on alike (Polestar's Walk.lua seed)
 
 -- An unknown floor from a cell, as Polestar's own floor tracking seeds it:
--- the lowest when all its surfaces lie within ZTOL; else, by whether the
--- player is indoors, the lowest of the matching ones when those lie within
--- ZTOL; else nil (ambiguous: wait to walk somewhere clearer).
-function Terrain.Seed(cell, indoors)
+-- preferring dry surfaces while dry and water while swimming, the lowest when
+-- those surfaces lie within ZTOL; else, by whether the player is indoors, the
+-- lowest of the matching ones when those lie within ZTOL; else nil (ambiguous:
+-- wait to walk somewhere clearer).
+function Terrain.Seed(cell, indoors, swimming)
 	if not cell or cell.n == 0 then return nil end
+	local wet = wantWater(swimming)
+	local filter = hasKind(cell, wet)
 	local lo, hi, loM = huge, -huge, nil
 	for i = 1, cell.n do
-		local z = cell[i]
-		if z < lo then lo, loM = z, cell[-i] end
-		if z > hi then hi = z end
+		if not filter or water(cell[-i]) == wet then
+			local z = cell[i]
+			if z < lo then lo, loM = z, cell[-i] end
+			if z > hi then hi = z end
+		end
 	end
-	if hi - lo <= ZTOL then return lo, loM end
+	if hi >= lo and hi - lo <= ZTOL then return lo, loM end
 	if indoors == nil then return nil end
 	local mlo, mhi, mM = huge, -huge, nil
 	for i = 1, cell.n do
-		if indoor(cell[-i]) == indoors then
+		if (not filter or water(cell[-i]) == wet) and indoor(cell[-i]) == indoors then
 			local z = cell[i]
 			if z < mlo then mlo, mM = z, cell[-i] end
 			if z > mhi then mhi = z end
@@ -220,6 +350,7 @@ local PLACE_NEAR = 40
 local PLACE_SLACK = 4
 function Terrain.PlaceLift(map, px, py, now, allowRead, toward, away, feet, guess)
 	if type(feet) ~= "number" or type(away) ~= "number" or not Terrain.Begin(map, px, py, now, allowRead) then return nil end
+	local wet = wantWater()
 	local lift, flat = guess or 0, nil
 	-- The distance is through the air: the flat one follows from the height, and the height from where that puts the place.
 	for _ = 1, 3 do
@@ -227,7 +358,7 @@ function Terrain.PlaceLift(map, px, py, now, allowRead, toward, away, feet, gues
 		flat = flat2 > 1 and sqrt(flat2) or 1
 		if flat < PLACE_NEAR then return nil end
 		local cell = Terrain.Cell(px + flat * math.cos(toward), py + flat * math.sin(toward))
-		local z = cell and Terrain.Closest(cell, feet + lift)
+		local z = cell and closest(cell, feet + lift, wet)
 		if not z then return nil end
 		if abs(z - feet - lift) < 0.01 then break end
 		lift = z - feet
@@ -252,7 +383,12 @@ local RUN = 2               -- blocked cells in a row that block a ray (a lone t
 -- a cell on the way is unknown. eyeIndoor: whether the eye stands on an
 -- indoor or indoor-city surface (a ray over a surface of the other kind at its
 -- height goes through a wall the maps don't draw: a building's walls are
--- thinner than a cell). groundZ: the ground under the player. (bx, by): the
+-- thinner than a cell). It is the maps' mark of the player's surface nearest
+-- groundZ, in the same terms as every cell on the way; the argument (the
+-- client's IsIndoors) counts only where the maps have no surface under the
+-- player. The client's word is not the maps': a capital's streets are marked
+-- indoor city where the client says outdoors (Orgrimmar's), and taken from it
+-- every street ahead was a wall. groundZ: the ground under the player. (bx, by): the
 -- player, for a ray from the camera: samples on the camera's boom (within
 -- BOOM yards of the line from the camera to the player) are skipped, since
 -- the game keeps the boom clear; the rest of the ray, beside the player too,
@@ -267,6 +403,10 @@ local function isWall(solid, after, ground, lowest)
 	return lowest < ground + WALL
 end
 function Terrain.Sees(ex, ey, ez, tx, ty, tz, eyeIndoor, groundZ, bx, by)
+	if groundZ then
+		local _, marks = closest(Terrain.Cell(bx or ex, by or ey), groundZ, wantWater())
+		if marks then eyeIndoor = indoor(marks) end
+	end
 	local dx, dy = tx - ex, ty - ey
 	local len = sqrt(dx * dx + dy * dy)
 	local t = STEP
@@ -322,7 +462,7 @@ function Terrain.Sees(ex, ey, ez, tx, ty, tz, eyeIndoor, groundZ, bx, by)
 			end
 			local open
 			if top then
-				open = indoor(topMarks) == eyeIndoor
+				open = water(topMarks) or indoor(topMarks) == eyeIndoor
 			else
 				open = not above -- only ground far below: open air over a drop
 			end
@@ -371,8 +511,8 @@ end
 -- the slope again. A height depends only on the cells within that reach of
 -- it, never on where the strip begins or ends: sampled again further on, the
 -- same place has the same height, and nothing drawn moves.
-local STRIP_EVEN = 7     -- yards either side of a point its height is evened over
-local STRIP_BACK = 8     -- yards behind the player the strip begins: the evening's reach, so the feet's own height is whole
+local STRIP_EVEN = 9     -- yards either side of a point its height is evened over
+local STRIP_BACK = 10    -- yards behind the player the strip begins: the evening's reach, so the feet's own height is whole
 local STRIP_MORE = 30    -- yards past the trail's end it is sampled to
 local STRIP_RISE = 6     -- yards up or down the next cell's surface may lie from this one's (more for more cells between)
 local STRIP_GAP = 9      -- yards with nothing walkable under the route's line that are bridged
@@ -384,7 +524,7 @@ local CELL = TILE / 128  -- yards a cell spans
 local strip = {}         -- of (the route), path (the strip, as Trail.BakedPath gives one), first (yards along the route), hint, tried
 
 -- seed, back: the floor under the player, who stands `back` yards on from `first`; nil where it is not known.
-local function sampleStrip(route, c, first, last, seed, back, over)
+local function sampleStrip(route, c, first, last, seed, back, over, wet)
 	local Trail = NS.Trail
 	local xs, ys, cum, zs = {}, {}, {}, {}
 	local m, known = 0, 0
@@ -395,9 +535,26 @@ local function sampleStrip(route, c, first, last, seed, back, over)
 		local x, y = Trail.PointAt(route, first + k)
 		local cell, key = Terrain.Cell(x, y)
 		if cell == nil then unread = true break end
-		local z
+		local z, marks
 		if cell then
-			if ref then z = Terrain.Closest(cell, ref) elseif cell.n == 1 then z = cell[1] end
+			if ref then
+				z, marks = closest(cell, ref, wet)
+			elseif cell.n == 1 then
+				z, marks = cell[1], cell[-1]
+			elseif wet ~= nil then
+				-- One surface of the player's kind (e.g. a dock deck over bay water): unambiguous without a seed.
+				local nKind = 0
+				for i = 1, cell.n do
+					if type(cell[i]) == "number" and water(cell[-i]) == wet then
+						nKind, z, marks = nKind + 1, cell[i], cell[-i]
+					end
+				end
+				if nKind ~= 1 then z, marks = nil, nil end
+			end
+			-- A dry walker crossing a narrow water-only gap (a pier edge or smoothed corner over bay
+			-- water, #5887) has no dry ground here: bridge it with STRIP_GAP instead of plunging to
+			-- water level or ending the strip against STRIP_RISE.
+			if z and wet == false and water(marks) then z = nil end
 			-- Another cell's surface too far from the last height for the cells between: another floor.
 			if z and ref and key ~= cellOfRef and abs(z - ref) > STRIP_RISE * (1 + max(0, abs(k - refAt) - 1) / CELL) then break end
 		end
@@ -414,6 +571,21 @@ local function sampleStrip(route, c, first, last, seed, back, over)
 	end
 	if known < 2 then return nil end
 	for i = known + 1, m do xs[i], ys[i], cum[i], zs[i] = nil, nil, nil, nil end
+	-- Smooth each ground sample bilinearly across its 4 surrounding cells (cliff/bridge/water safe)
+	-- before evening out 2 yd quantization plateaus along the strip.
+	local h = here
+	if h and h.D then
+		for i = 1, known do
+			local gx, gy = cellOf(h.D, xs[i], ys[i])
+			local cell = gx and cache[gx * 65536 + gy]
+			if cell then
+				local z0, marks0 = closest(cell, zs[i], wet)
+				if z0 and not (wet == false and water(marks0)) and abs(z0 - zs[i]) <= BILINEAR_GAP then
+					zs[i] = bilinearFrom(xs[i], ys[i], z0, marks0, wet, unread and i > known - 4)
+				end
+			end
+		end
+	end
 	local even = {}
 	for i = 1, known do
 		local sum, weight = 0, 0
@@ -468,7 +640,10 @@ end
 function Terrain.Strip(route, c, px, py, now, ahead, length, allowed, floorZ)
 	local Trail = NS.Trail
 	if not (Trail and type(route) == "table" and route.c == c and route.kind == "walk") then return nil end
-	if strip.of ~= route then strip.of, strip.path, strip.first, strip.hint, strip.tried = route, nil, nil, nil, nil end
+	local wet = wantWater()
+	if strip.of ~= route or strip.wet ~= wet then
+		strip.of, strip.wet, strip.path, strip.first, strip.hint, strip.tried = route, wet, nil, nil, nil, nil
+	end
 	local along, off = Trail.Nearest(route, c, px, py, strip.hint)
 	if not along then return nil end
 	strip.hint = along
@@ -482,7 +657,7 @@ function Terrain.Strip(route, c, px, py, now, ahead, length, allowed, floorZ)
 		strip.tried = now
 		local from = max(0, floor(along - STRIP_BACK))
 		local fresh = sampleStrip(route, c, from, min(route.total, along + ahead + length + STRIP_MORE),
-			type(floorZ) == "number" and floorZ or nil, along - from, ahead + length + STRIP_OVER)
+			type(floorZ) == "number" and floorZ or nil, along - from, ahead + length + STRIP_OVER, wet)
 		-- Taken when more of it is read than of the one in use (not for a longer guess alone).
 		if fresh and from + fresh.real - along > read then
 			-- Where the strip in use has a height already, the new one starts from that and settles onto its

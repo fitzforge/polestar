@@ -33,16 +33,16 @@ return {
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
 	["Journeyman {skill:762} with {npc:265756}"] = "向{npc:265756}学习中级{skill:762}",
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g. Take his quest, {quest:99203}, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
+	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g. Take his quest, {quest:99203}, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "天裔可花1,000金币向{npc:265756}学习中级{skill:762}。学骑术时接取他的任务{quest:99203}，学会后就能做下一个任务，免费领取第一只迅捷疾风陆行鸟。他在{area:16638}的{area:17684}，靠近天空飞船码头。",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}，骑术训练师",
 
 	-- Step 5: Your free Swift Galestrider
-	["Your free Swift Galestrider"] = "免费的迅捷疾风陆行鸟",
+	["Your free Swift Galestrider"] = "免费领取迅捷疾风陆行鸟",
 	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
-	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "向{npc:265756}交付{quest:99203}并接取{quest:99216}：与他马厩里的每只披甲疾风陆行鸟交谈，然后回到他那里，挑选你喜欢的一只作为奖励。",
+	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "向{npc:265756}交还{quest:99203}，再接取{quest:99216}。与马厩里的每只披甲疾风陆行鸟交谈，再回去找他选一只作为奖励。",
 	["talk to each armored Galestrider at the stables"] = "与马厩里的每只披甲疾风陆行鸟交谈",
-	["pick your Swift Galestrider"] = "挑选你的迅捷疾风陆行鸟",
+	["pick your Swift Galestrider"] = "选择一只迅捷疾风陆行鸟",
 
 	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
@@ -52,7 +52,7 @@ return {
 
 	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g."] = "{npc:265756}位于岛上港口城镇{area:16638}的{area:17684}，靠近天空飞船码头。天裔的第一只迅捷疾风陆行鸟可通过他的上述任务免费获得；永久服客户端中每只迅捷疾风陆行鸟的售价为200金。",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g."] = "{npc:265756}在岛上港口城镇{area:16638}的{area:17684}，靠近天空飞船码头。天裔可通过上面的任务免费领取第一只迅捷疾风陆行鸟。无限服客户端标价为每只200金币。",
 	["200g"] = "200金",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

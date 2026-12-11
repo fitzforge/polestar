@@ -37,7 +37,7 @@ local LCOL = { level = 30, xp = 98, rested = 108, full = 62, gold = 74, seen = 7
 local SOON = 2 * 86400 -- "full within 2 days"
 local FOOT_PAD = 16
 local FOOT_H = 28 + FOOT_PAD * 2
-local ROW_H = 128
+local ROW_H = 144
 local ROW_GAP = 8
 local COL_X = 248 -- where a row's right column (bar and facts) starts
 local LABEL_W, LABEL_MAX = 124, 180 -- the facts' label column: at least, at most (labelWidth)
@@ -173,6 +173,11 @@ local function profLine(profs)
 	return table.concat(out, DOT)
 end
 
+local function attuneLine(att)
+	if type(att) ~= "table" or not att.total or att.total <= 0 then return "\226\128\148" end
+	return format(L["%d of %d done"], att.done or 0, att.total)
+end
+
 local function guideLine(e)
 	local t = e.tabs and (e.tabs[e.active or 1] or e.tabs[1])
 	if not (t and t.title) then return "" end
@@ -195,7 +200,7 @@ local function labelWidth(r)
 	if labelW then return labelW end
 	local probe = W.Text(r, "small", "textMuted")
 	local widest = 0
-	for _, s in ipairs({ L["Zone"], L["Hearthstone"], L["Gold"], L["Professions"] }) do widest = max(widest, W.TextWidth(probe, s)) end
+	for _, s in ipairs({ L["Zone"], L["Hearthstone"], L["Gold"], L["Attunements"], L["Professions"] }) do widest = max(widest, W.TextWidth(probe, s)) end
 	probe:Hide()
 	labelW = min(LABEL_MAX, max(LABEL_W, floor(widest + 0.5) + 12))
 	return labelW
@@ -277,10 +282,11 @@ local function row(i)
 	r.Zone = fact(r, 1, L["Zone"])
 	r.Hearth = fact(r, 2, L["Hearthstone"])
 	r.Gold = fact(r, 3, L["Gold"])
-	r.Profs = fact(r, 4, L["Professions"])
+	r.Attunes = fact(r, 4, L["Attunements"])
+	r.Profs = fact(r, 5, L["Professions"])
 	r.Profs:SetWordWrap(true) -- a long list takes a second line
 	r.Profs:SetJustifyV("TOP")
-	r:SetScript("OnClick", function(self) AV.Select(self.psKey) end)
+	r:SetScript("OnClick", ns.Hook("click View r", function(self) AV.Select(self.psKey) end))
 	rows[i] = r
 	return r
 end
@@ -366,8 +372,9 @@ local function paint(r, e, now, width, current)
 	r.Zone:SetText(e.zone or "")
 	r.Hearth:SetText(e.bind or "")
 	r.Gold:SetText(ns.MoneyText(e.money))
+	r.Attunes:SetText(attuneLine(e.attunes))
 	r.Profs:SetText(profLine(e.profs))
-	for _, fs in ipairs({ r.Zone, r.Hearth, r.Gold, r.Profs }) do fs:SetWidth(valueW) end
+	for _, fs in ipairs({ r.Zone, r.Hearth, r.Gold, r.Attunes, r.Profs }) do fs:SetWidth(valueW) end
 	r:Show()
 	return rt
 end
@@ -691,7 +698,7 @@ end
 -- With the module off nothing is written: what was saved is listed as it is.
 local function entries()
 	local on = Alts.Enabled()
-	if on then Alts.Write(true) end
+	if on then Alts.Write(true, false, true) end
 	return Alts.List(sortKey()), on
 end
 
@@ -797,7 +804,7 @@ function AV.Render()
 		y = 12 + floor(root.Note:GetStringHeight() + 0.5) + 12
 	end
 	if not leveling and #list > 0 then y = paintStrip(list, now, width, y, me) else strip:Hide() end
-	shown.keys, shown.rested, shown.tops = {}, {}, {}
+	shown.keys, shown.rested, shown.tops, shown.attunes = {}, {}, {}, {}
 	local cards = view == "cards" and list or NONE
 	for i, e in ipairs(cards) do
 		local r = row(i)
@@ -806,6 +813,7 @@ function AV.Render()
 		shown.rested[i] = paint(r, e, now, width, e.key == me)
 		shown.keys[i] = e.key
 		shown.tops[i] = y
+		shown.attunes[i] = r.Attunes:GetText()
 		y = y + ROW_H + ROW_GAP
 	end
 	for i = #cards + 1, #rows do rows[i]:Hide() end

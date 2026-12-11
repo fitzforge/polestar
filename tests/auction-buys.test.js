@@ -312,10 +312,10 @@ test('a bag update that changes nothing the lists say announces nothing; a count
 });
 
 // Each step change judged the lists again and refilled the guide window 0.2 s later, though a step change mostly
-// leaves them as they were (#4082: about 6 ms a step on the Barrens playthrough, for nothing). AUCTION_BUYS_CHANGED
-// still fires (the town reminder looks again), with `same` when every list handed out reads the same; the window
-// refills only without it, and does when a list changed in the burst.
-test('a step change that leaves the lists as they were says so, and the guide window keeps its card', () => {
+// leaves them as they were (#4082: about 6 ms a step on the Barrens playthrough, for nothing). When every list
+// handed out still reads the same, AUCTION_BUYS_CHANGED is not fired and the guide window keeps its card; it still
+// fires when a list changed in the burst or when a previously read list was not re-read.
+test('a step change that leaves the lists as they were announces nothing, and the guide window keeps its card', () => {
 	const { emitted } = runAddon({
 		stubs: ['stub_world.lua', 'stub_quests.lua'],
 		addons: ['Polestar'],
@@ -370,7 +370,7 @@ test('a step change that leaves the lists as they were says so, and the guide wi
 	});
 	assert.deepEqual(emitted, [{
 		need: 10, step: 1,
-		moved: { step: 2, need: 10, fired: [{ arrived: false, same: true }], refills: 0 },
+		moved: { step: 2, need: 10, fired: {}, refills: 0 },
 		bought: { step: 3, need: 6, fired: [{ arrived: false, same: false }], refills: 1 },
 		unread: { step: 4, fired: [{ arrived: false, same: false }], refills: 1 },
 	}]);

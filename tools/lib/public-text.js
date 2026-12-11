@@ -22,8 +22,12 @@ const path = require('node:path');
 
 const RULES_FILE = path.join(__dirname, 'public-text.json');
 // Narrowest last: tree rules hold everywhere, prose rules in the guides, the
-// fix records' words and messages, message rules in messages only.
-const SCOPES = ['tree', 'prose', 'message'];
+// fix records' words and messages, message rules in messages only, comment
+// rules in the maintainers' issue and pull request comments only
+// (tools/issue-comment.js). A check holds text to MESSAGE_SCOPES unless it says
+// otherwise.
+const SCOPES = ['tree', 'prose', 'message', 'comment'];
+const MESSAGE_SCOPES = ['tree', 'prose', 'message'];
 
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
@@ -88,7 +92,7 @@ function hashedHits(text, groups) {
 // `file` (a repository-relative path with forward slashes) lets the rules'
 // `allow` entries pass their phrase in the files they name; without a file
 // (a message, a branch name, a pull request) nothing is allowed.
-function hits(text, { hashed, rules, allow = [] }, scopes = SCOPES, file = null) {
+function hits(text, { hashed, rules, allow = [] }, scopes = MESSAGE_SCOPES, file = null) {
 	let out = hashedHits(text, hashed.filter((g) => scopes.includes(g.scope)));
 	for (const r of rules) {
 		if (!scopes.includes(r.scope)) continue;
@@ -123,4 +127,4 @@ function commitMessage(text, comment = '#') {
 	return out.join('\n');
 }
 
-module.exports = { RULES_FILE, SCOPES, loadRules, tokens, hashedHits, hits, phraseHashes, lineCol, commitMessage, sha256 };
+module.exports = { RULES_FILE, SCOPES, MESSAGE_SCOPES, loadRules, tokens, hashedHits, hits, phraseHashes, lineCol, commitMessage, sha256 };

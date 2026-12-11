@@ -1,0 +1,30 @@
+## Interface: 16001
+## Title: Polestar Language
+## Notes: Part of Polestar: keeps the language chosen in the settings where Polestar reads it as it loads, so all of Polestar shows in it.
+## Title-deDE: Polestar-Sprache
+## Notes-deDE: Teil von Polestar: hält die in den Einstellungen gewählte Sprache bereit, schon während Polestar lädt, damit ganz Polestar in ihr erscheint.
+## Title-esES: Polestar: idioma
+## Notes-esES: Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.
+## Title-esMX: Polestar: idioma
+## Notes-esMX: Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.
+## Title-frFR: Polestar : langue
+## Notes-frFR: Fait partie de Polestar : garde la langue choisie dans les réglages pour que Polestar la lise dès son chargement et s'affiche entièrement dans cette langue.
+## Title-koKR: Polestar 언어
+## Notes-koKR: Polestar의 일부: 설정에서 고른 언어를 보관해 Polestar가 불러오는 순간부터 읽게 하여, Polestar 전체가 그 언어로 표시됩니다.
+## Title-ptBR: Polestar: idioma
+## Notes-ptBR: Parte do Polestar: guarda o idioma escolhido nas configurações para que o Polestar o leia já ao carregar e apareça todo nele.
+## Title-ruRU: Polestar: язык
+## Notes-ruRU: Часть Polestar: хранит язык, выбранный в настройках, чтобы Polestar читал его уже при загрузке и весь отображался на нём.
+## Title-zhCN: Polestar 语言
+## Notes-zhCN: Polestar 的组成部分：保存在设置中选择的语言，让 Polestar 加载时就能读取，使整个 Polestar 都以该语言显示。
+## Title-zhTW: Polestar 語言
+## Notes-zhTW: Polestar 的一部分：保存在設定中選擇的語言，讓 Polestar 載入時就能讀取，使整個 Polestar 都以該語言顯示。
+## Author: Polestar
+## Version: 0.4.5.1
+## Category: Polestar
+## Group: Polestar
+## SavedVariables: PolestarLanguageEarly
+## X-License: GPL-3.0-only
+## X-Website: https://github.com/fitzforge/polestar
+
+Language.lua

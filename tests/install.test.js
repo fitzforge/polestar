@@ -95,10 +95,10 @@ test('--dest copies only the Polestar folders, replacing old copies and leaving 
 test('install removes the folders 0.4.3 folded into others and leaves another skin addon alone', async () => {
 	const src = compiledAddons();
 	const dest = liveAddOns();
-	fakeAddons(dest, ['Polestar_Looks', 'Polestar_Skin_Vellum', 'Polestar_Guides_Orc', 'Polestar_Experimental', 'Polestar_Skin_Example', 'Polestar_Skin_Joes']);
+	fakeAddons(dest, ['Polestar_Looks', 'Polestar_Skin_Vellum', 'Polestar_Guides_Orc', 'Polestar_Experimental', 'Polestar_GroupFinder', 'Polestar_Skin_Example', 'Polestar_Skin_Joes']);
 	const dry = await quiet(() => install.run(['--dest', dest, '--addons', src, '--dry-run'], {}));
 	assert.equal(dry.result, 0, dry.out);
-	assert.match(dry.out, /would remove Polestar_Looks \(inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins since 0\.4\.3\)/);
+	assert.match(dry.out, /would remove Polestar_Looks \(now inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins\)/);
 	assert.ok(fs.existsSync(path.join(dest, 'Polestar_Looks')), 'a dry run removes nothing');
 	const { result, out } = await quiet(() => install.run(['--dest', dest, '--addons', src], {}));
 	assert.equal(result, 0, out);

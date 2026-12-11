@@ -37,7 +37,7 @@ jobs:
       # The build's libraries (as in client.yml), and a virtual display to launch it on.
       - name: Linux libraries
         run: |
-          sudo apt-get update -q
+          sudo apt-get update -q || true
           sudo apt-get install -y -q libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libgtk-3-dev patchelf xvfb
 
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0

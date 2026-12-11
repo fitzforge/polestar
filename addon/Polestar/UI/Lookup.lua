@@ -227,24 +227,46 @@ end
 
 -- A quality's colour, lifted toward the text colour until it reads on the
 -- lightest ground at 4.5:1 (Theme.Legible, the floor for subject colours).
-local function qualityColor(q)
-	if type(q) ~= "number" or secret(q) then return nil end
-	local r, g, b
-	local C = C_Item
-	if C and C.GetItemQualityColor then
-		local ok, cr, cg, cb = pcall(C.GetItemQualityColor, q)
-		if ok and type(cr) == "number" and not secret(cr) then r, g, b = cr, cg, cb end
+-- Cached per resolved palette so row paints do no contrast math.
+local qualityColor
+do
+	local byPal = setmetatable({}, { __mode = "k" })
+	function qualityColor(q)
+		if type(q) ~= "number" or secret(q) then return nil end
+		local pal = Theme.Palette()
+		local cached = byPal[pal]
+		if cached then
+			local c = cached[q]
+			if c ~= nil then
+				if c == false then return nil end
+				return c[1], c[2], c[3]
+			end
+		else
+			cached = {}
+			byPal[pal] = cached
+		end
+		local r, g, b
+		local C = C_Item
+		if C and C.GetItemQualityColor then
+			local ok, cr, cg, cb = pcall(C.GetItemQualityColor, q)
+			if ok and type(cr) == "number" and not secret(cr) then r, g, b = cr, cg, cb end
+		end
+		if not r then
+			local t = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q]
+			if type(t) == "table" and type(t.r) == "number" then r, g, b = t.r, t.g, t.b end
+		end
+		if not r then
+			local t = QUALITY_RGB[q]
+			if not t then
+				cached[q] = false
+				return nil
+			end
+			r, g, b = t[1], t[2], t[3]
+		end
+		r, g, b = Theme.Legible(r, g, b)
+		cached[q] = { r, g, b }
+		return r, g, b
 	end
-	if not r then
-		local t = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q]
-		if type(t) == "table" and type(t.r) == "number" then r, g, b = t.r, t.g, t.b end
-	end
-	if not r then
-		local t = QUALITY_RGB[q]
-		if not t then return nil end
-		r, g, b = t[1], t[2], t[3]
-	end
-	return Theme.Legible(r, g, b)
 end
 LK.QualityColor = qualityColor
 
@@ -461,7 +483,7 @@ function LK.Select(k, id, res, auto)
 		sel = { kind = k, id = id, title = res.title, subtitle = res.subtitle, quality = res.quality, status = res.status, remember = not auto }
 	end
 	sourceSel = nil
-	LK.Render()
+	LK.Render("select")
 end
 
 -- The recent lookups, newest first.
@@ -484,7 +506,7 @@ end
 
 function LK.SelectSource(i)
 	sourceSel = i
-	LK.Render()
+	LK.Render("source")
 end
 
 local function setStatus(text)
@@ -622,7 +644,7 @@ local function sourceRow(i)
 	r.Guide = W.Button(r, L["Guide"], function(b) LK.Guide(b:GetParent().psIndex) end, { height = 24, icon = "icon-goto" })
 	r.Guide:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -8, 8)
 	r.Guide.psTip = L["Build a guide to this source and open it in a new tab."]
-	r:SetScript("OnClick", sourceRowClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", sourceRowClick))
 	r:SetScript("OnDoubleClick", sourceRowDouble)
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
@@ -701,6 +723,8 @@ local function buildDetails()
 	d.Head = makeFolder(d)
 	d.Head:SetWidth(INNER + TEXT_X * 2)
 	d.Scroll = W.Scroll(d)
+	d.Scroll:HookScript("OnMouseWheel", function() if d.psPaintSources then d.psPaintSources() end end)
+	d.Scroll:HookScript("OnVerticalScroll", function() if d.psPaintSources then d.psPaintSources() end end)
 	d.Rows = {}
 	d.NoSource = W.Text(d.Scroll.Child, "note", "textMuted")
 	d.NoSource:SetWordWrap(true)
@@ -779,7 +803,7 @@ local function chainRow(i)
 	r.Label:SetPoint("TOPLEFT", r, "TOPLEFT", 30, -6)
 	r.State = W.Text(r, "small", "textDim")
 	r.State:SetPoint("TOPLEFT", r, "TOPLEFT", 30, -23)
-	r:SetScript("OnClick", chainRowClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", chainRowClick))
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
 	d.ChainRows[i] = r
@@ -949,6 +973,85 @@ local function emptyDetails(title, note)
 	d.EmptyNote:Show()
 	LK.detail = { empty = title, note = note }
 end
+-- Draw only the source rows in view (plus a small buffer) from details.Rows,
+-- matching the results pane's virtualized pool so an entity with 100+ spawns
+-- or vendors never allocates 100+ Button frames synchronously on search.
+local function paintSources()
+	local d = details
+	if not (d and d.Scroll) then return end
+	local list = d.psSourceEntries
+	if not list or #list == 0 then
+		for i = 1, #d.Rows do d.Rows[i]:Hide() end
+		return
+	end
+	local top = d.Scroll:GetVerticalScroll() or 0
+	local viewH = d.psSourceViewH or 300
+	local lo, hi = top - 120, top + viewH + 120
+	local cw = d.psSourceCw or (INNER + 8)
+	local blocked = d.psSourceBlocked
+	local child = d.Scroll.Child
+	local nr = 0
+	for i = 1, #list do
+		local e = list[i]
+		if e.y + e.h >= lo and e.y <= hi then
+			nr = nr + 1
+			local r = sourceRow(nr)
+			local row = e.row
+			local on = sourceSel == e.index
+			local open = e.open
+			r.psIndex = e.index
+			r.Selected:SetShown(on)
+			r.Bar:SetShown(on)
+			setGlyph(r.Icon, SOURCE_ICON[row.type] or "icon-goto", on and "accent" or (open and "textDim" or "textMuted"))
+			r.Label:SetText(row.label or "?")
+			if not open then
+				W.Color(r.Label, "textDim")
+			elseif row.type == "quest" then
+				W.Color(r.Label, "quest")
+			elseif row.type == "craft" or row.type == "world" or row.type == "pvp" then
+				W.Color(r.Label, "text")
+			else
+				W.Color(r.Label, "npc")
+			end
+			r.Travel:SetText(e.travel)
+			r.Travel.psTip = nil
+			r.Detail:SetText(row.detail or "")
+			W.Color(r.Detail, open and "textDim" or "textMuted")
+			local facts, why = e.facts, e.why
+			r.Facts:SetText(facts or "")
+			r.Facts:SetShown(facts ~= nil)
+			r.Why:SetText(why or "")
+			-- Gone for good is a fact, not something to fix: muted.
+			W.Color(r.Why, (blocked or row.why == "retired") and "textMuted" or "warning")
+			r.Why:SetShown(why ~= nil)
+			r.Why:ClearAllPoints()
+			r.Why:SetPoint("TOPLEFT", r, "TOPLEFT", 30, facts and -59 or -43)
+			local guideBtn = e.guideBtn
+			r.Guide:SetShown(guideBtn)
+			local textW = cw - 30 - 10
+			local detailW = guideBtn and (textW - r.Guide:GetWidth() - 8) or textW
+			r.Label:SetWidth(max(60, min(textW - r.Travel:GetStringWidth() - 12, floor(r.Label:GetStringWidth() + 1))))
+			r.Detail:SetWidth(max(60, min(detailW, floor(r.Detail:GetStringWidth() + 1))))
+			r.Facts:SetWidth(max(60, min(detailW, floor(r.Facts:GetStringWidth() + 1))))
+			r.Why:SetWidth(max(60, min(detailW, floor(r.Why:GetStringWidth() + 1))))
+			r:SetHeight(e.h)
+			r:SetWidth(cw)
+			r:ClearAllPoints()
+			r:SetPoint("TOPLEFT", child, "TOPLEFT", 0, -e.y)
+			if e.tip == nil then
+				local tip = {}
+				if row.zone or row.map then tip[#tip + 1] = (row.zone or UI.MapName(row.map) or "") .. ((row.x and row.y) and format("  %.1f, %.1f", row.x, row.y) or "") end
+				if row.travel then tip[#tip + 1] = format(L["About %s from here"], e.travel) end
+				tip[#tip + 1] = (row.guideable and not blocked) and L["Select it, then Guide; or double-click."] or L["No guide can lead here."]
+				e.tip = table.concat(tip, "\n")
+			end
+			r.psTipTitle = row.label
+			r.psTip = e.tip
+			r:Show()
+		end
+	end
+	for i = nr + 1, #d.Rows do d.Rows[i]:Hide() end
+end
 
 -- The selection's sources, asked for once per selection (and again only
 -- when the Codex or the guides change).
@@ -960,7 +1063,6 @@ local function selectionSources(s)
 	end
 	return detailCache.list, detailCache.entity
 end
-
 local function renderDetails(loaded, reason)
 	local d = details
 	if not sel then
@@ -1174,64 +1276,28 @@ local function renderDetails(loaded, reason)
 		local cw = INNER + 8
 		child:SetWidth(cw)
 		local cy = 0
+		local srcEntries = {}
 		for i, row in ipairs(list) do
-			local r = sourceRow(i)
 			local on = sourceSel == i
 			local open = row.available ~= false
-			r.psIndex = i
-			r.Selected:SetShown(on)
-			r.Bar:SetShown(on)
-			setGlyph(r.Icon, SOURCE_ICON[row.type] or "icon-goto", on and "accent" or (open and "textDim" or "textMuted"))
-			r.Label:SetText(row.label or "?")
-			if not open then
-				W.Color(r.Label, "textDim")
-			elseif row.type == "quest" then
-				W.Color(r.Label, "quest")
-			elseif row.type == "craft" or row.type == "world" or row.type == "pvp" then
-				W.Color(r.Label, "text")
-			else
-				W.Color(r.Label, "npc")
-			end
-			r.Travel:SetText(LK.Travel(row.travel) or "")
-			r.Travel.psTip = nil
-			r.Detail:SetText(row.detail or "")
-			W.Color(r.Detail, open and "textDim" or "textMuted")
+			local travelText = LK.Travel(row.travel) or ""
 			local facts = sourceFacts(row)
 			local why = not open and (row.whyText or L["Not open to this character"]) or nil
-			r.Facts:SetText(facts or "")
-			r.Facts:SetShown(facts ~= nil)
-			r.Why:SetText(why or "")
-			-- Gone for good is a fact, not something to fix: muted.
-			W.Color(r.Why, (blocked or row.why == "retired") and "textMuted" or "warning")
-			r.Why:SetShown(why ~= nil)
-			r.Why:ClearAllPoints()
-			r.Why:SetPoint("TOPLEFT", r, "TOPLEFT", 30, facts and -59 or -43)
 			local guideBtn = on and row.guideable and not blocked and true or false
-			r.Guide:SetShown(guideBtn)
-			local textW = cw - 30 - 10
-			local detailW = guideBtn and (textW - r.Guide:GetWidth() - 8) or textW
-			r.Label:SetWidth(max(60, min(textW - r.Travel:GetStringWidth() - 12, floor(r.Label:GetStringWidth() + 1))))
-			r.Detail:SetWidth(max(60, min(detailW, floor(r.Detail:GetStringWidth() + 1))))
-			r.Facts:SetWidth(max(60, min(detailW, floor(r.Facts:GetStringWidth() + 1))))
-			r.Why:SetWidth(max(60, min(detailW, floor(r.Why:GetStringWidth() + 1))))
 			local lines = 2 + (facts and 1 or 0) + (why and 1 or 0)
 			local h = 27 + (lines - 2) * 16 + 11 + 9
 			if guideBtn then h = max(h, 27 + 24 + 8) end
-			r:SetHeight(h)
-			r:SetWidth(cw)
-			r:ClearAllPoints()
-			r:SetPoint("TOPLEFT", child, "TOPLEFT", 0, -cy)
-			local tip = {}
-			if row.zone or row.map then tip[#tip + 1] = (row.zone or UI.MapName(row.map) or "") .. ((row.x and row.y) and format("  %.1f, %.1f", row.x, row.y) or "") end
-			if row.travel then tip[#tip + 1] = format(L["About %s from here"], LK.Travel(row.travel)) end
-			tip[#tip + 1] = (row.guideable and not blocked) and L["Select it, then Guide; or double-click."] or L["No guide can lead here."]
-			r.psTipTitle = row.label
-			r.psTip = table.concat(tip, "\n")
-			r:Show()
+			srcEntries[i] = {
+				index = i, row = row, y = cy, h = h, open = open,
+				travel = travelText, facts = facts, why = why, guideBtn = guideBtn,
+			}
 			cy = cy + h + 2
-			rowsShown[i] = { label = row.label, detail = row.detail, travel = r.Travel:GetText(), facts = facts, why = why, available = open, guide = guideBtn }
+			rowsShown[i] = { label = row.label, detail = row.detail, travel = travelText, facts = facts, why = why, available = open, guide = guideBtn }
 		end
-		for i = #list + 1, #d.Rows do d.Rows[i]:Hide() end
+		d.psSourceEntries = srcEntries
+		d.psSourceCw = cw
+		d.psSourceBlocked = blocked
+		d.psPaintSources = paintSources
 		if #list == 0 then
 			d.NoSource:SetText(L["No source is known for this yet."])
 			d.NoSource:Show()
@@ -1278,10 +1344,14 @@ local function renderDetails(loaded, reason)
 			for _, r in ipairs(d.ChainRows) do r:Hide() end
 		end
 		LK.chainShown = chainShown
-		W.SetScrollContent(d.Scroll, cy + 4, shell:GetHeight() - SH.top - y - bottom)
+		local viewH = shell:GetHeight() - SH.top - y - bottom
+		d.psSourceViewH = viewH
+		W.SetScrollContent(d.Scroll, cy + 4, viewH)
+		paintSources()
 	else
 		d.Head:Hide()
 		d.Scroll:Hide()
+		d.psSourceEntries = nil
 		LK.chainShown = nil
 	end
 	LK.detail = {
@@ -1315,7 +1385,7 @@ local function resultRow(i)
 	local r = rowPool[i]
 	if r then return r end
 	r = makeRow(results.Child)
-	r:SetScript("OnClick", resultClick)
+	r:SetScript("OnClick", ns.Hook("click Lookup r", resultClick))
 	r:SetScript("OnDoubleClick", resultDouble)
 	rowPool[i] = r
 	return r
@@ -1329,13 +1399,22 @@ local function folderRow(i)
 	return f
 end
 
-local function selectFirst()
+local function selectFirst(render)
 	if sel then
 		for _, res in ipairs(visible) do
 			if res.kind == sel.kind and res.id == sel.id then return end
 		end
 	end
-	if visible[1] then LK.Select(visible[1].kind, visible[1].id, visible[1], true) end
+	if visible[1] then
+		local first = visible[1]
+		if render == false then
+			if not (sel and sel.kind == first.kind and sel.id == first.id) then detailCache = {} end
+			sel = { kind = first.kind, id = first.id, title = first.title, subtitle = first.subtitle, quality = first.quality, status = first.status, remember = false }
+			sourceSel = nil
+		else
+			LK.Select(first.kind, first.id, first, true)
+		end
+	end
 end
 
 -- Bumped when what a search finds may have changed (the Codex or the
@@ -1356,6 +1435,10 @@ local function current()
 		all, counts = search(query, nil, { perKind = GROUP_MAX, limit = GROUP_MAX * #kinds(), subtitles = false })
 		if kind == "all" then
 			list = all
+		elseif (counts[kind] or 0) <= GROUP_MAX then
+			for i = 1, #all do
+				if all[i].kind == kind then list[#list + 1] = all[i] end
+			end
 		else
 			list = (search(query, { [kind] = true }, { perKind = PAGE, limit = PAGE, offset = 0, subtitles = false }))
 		end
@@ -1469,11 +1552,16 @@ local function reveal()
 	end
 end
 
-function LK.Render()
+function LK.Render(only)
 	if not (root and root:IsVisible()) then return end
 	local c = current()
 	local list, counts, total, loaded, reason = c.list, c.counts, c.total, c.loaded, c.reason
-
+	-- Selection or source highlight alone: the results list is already laid out.
+	if only and cache.drawn == c and cache.drawnCount == #list then
+		if only ~= "source" then paintVisible() end
+		renderDetails(loaded, reason)
+		return
+	end
 	-- No tabs, so no tab row: the keys live in each row's tooltip. The row
 	-- comes back only to say why the Codex is not there to search (not while
 	-- it simply waits for the first search).
@@ -1584,6 +1672,11 @@ function LK.Render()
 	root.Watermark:SetShown(#entries == 0)
 	body:SetWidth(MID_W)
 	W.SetScrollContent(results, y + 16, viewHeight())
+	if cache.wantFirst then
+		cache.wantFirst = nil
+		if query ~= "" then selectFirst(false) end
+	end
+	cache.drawn, cache.drawnCount = c, #list
 	paintVisible()
 	renderDetails(loaded, reason)
 	LK.shown = { query = query, kind = kind, groups = groups, rows = #visible, empty = empty, total = total }
@@ -1613,8 +1706,13 @@ local function setQuery(text)
 	LK.message = nil
 	if not (root and root:IsVisible()) then return end
 	W.ScrollTo(results, 0)
+	local c = current()
+	if query ~= "" then c.wantFirst = true end
 	refresh()
-	if query ~= "" then selectFirst() end
+	if c.wantFirst then
+		c.wantFirst = nil
+		if query ~= "" then selectFirst() end
+	end
 end
 
 -- The hub's search box, while this section is shown: each keystroke
@@ -1648,8 +1746,13 @@ function LK.SetKind(k)
 	kind = k or "all"
 	if root and root:IsVisible() then
 		W.ScrollTo(results, 0)
+		local c = current()
+		if query ~= "" then c.wantFirst = true end
 		refresh()
-		if query ~= "" then selectFirst() end
+		if c.wantFirst then
+			c.wantFirst = nil
+			if query ~= "" then selectFirst() end
+		end
 	end
 end
 
@@ -1731,8 +1834,13 @@ local function sectionRender()
 	if not pending and not opening and hub ~= query then
 		query = hub
 		LK.message = nil
+		local c = current()
+		if query ~= "" then c.wantFirst = true end
 		LK.Render()
-		if query ~= "" then selectFirst() end
+		if c.wantFirst then
+			c.wantFirst = nil
+			if query ~= "" then selectFirst() end
+		end
 		return
 	end
 	LK.Render()
@@ -1787,8 +1895,13 @@ function UI.ShowLookup(opts)
 	end
 	cancelPending()
 	opening = false
+	local c = current()
+	if not sel and query ~= "" then c.wantFirst = true end
 	refresh()
-	if not sel and query ~= "" then selectFirst() end
+	if c.wantFirst then
+		c.wantFirst = nil
+		if not sel and query ~= "" then selectFirst() end
+	end
 	if P.search then P.search:SetFocus() end
 end
 
@@ -1891,7 +2004,7 @@ function UI.LookupRows(parent, y, q, width, x)
 		local r = pool.rows[n]
 		if not r then
 			r = makeRow(parent)
-			r:SetScript("OnClick", pickerClick)
+			r:SetScript("OnClick", ns.Hook("click Lookup r", pickerClick))
 			pool.rows[n] = r
 		end
 		r.psQuery = q

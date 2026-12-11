@@ -81,11 +81,11 @@ local function automationPaused()
 end
 
 local function canAccept()
-	return ns.Get("behavior.autoAccept") and not suppressed() and not automationPaused()
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("behavior.autoAccept") and not suppressed() and not automationPaused()
 end
 
 local function canTurnIn()
-	return ns.Get("behavior.autoTurnin") and not suppressed() and not automationPaused()
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("behavior.autoTurnin") and not suppressed() and not automationPaused()
 end
 
 local function wantsAccept(q)
@@ -404,6 +404,7 @@ local waitIsGossip = false
 -- windows, never closed (they are a turn-in under way).
 local function follow(handler, kind)
 	return function()
+		if ns.LiteMode and ns.LiteMode() then return end
 		windows = windows + 1
 		waits = waits + 1
 		local after = gameFollowUp()
