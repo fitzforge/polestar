@@ -437,6 +437,7 @@ fn run() -> Result<(), Fail> {
 		"talents" => return talents(args.collect()),
 		"maps" => return maps(args.collect()),
 		"newquests" => return newquests(args.collect()),
+		"escorts" => return escorts(args.collect()),
 		"diff" => return diff(args.collect()),
 		_ => {}
 	}
@@ -1207,6 +1208,40 @@ fn newquests(args: Vec<String>) -> Result<(), Fail> {
 	Ok(())
 }
 
+pub(super) const ESCORTS_USAGE: &str = "usage: forge data escorts [options]
+
+Every known escort quest id (data/forever/quests.json with forever-db/corrections/quests.json
+overlaid), for Core/Engine.lua's group auto-accept guard -> addon/Polestar/Core/EscortQuests.lua.
+  --data DIR         data/forever (quests.json)
+  --corrections PATH corrections folder or quests.json (default: <root>/forever-db/corrections)
+  --check            fail when the file is out of date instead of writing it
+  --lua FILE         output (default: <root>/addon/Polestar/Core/EscortQuests.lua)
+  --root DIR         the checkout (default: the one above the current folder)";
+
+fn escorts(args: Vec<String>) -> Result<(), Fail> {
+	let (kv, fl, pos) = opts(args, &["--root", "--data", "--corrections", "--lua"], &["--check"])?;
+	if let Some(p) = pos.first() {
+		return Err(usage(format!("unexpected argument {p}")));
+	}
+	let get = |k: &str| kv.iter().rev().find(|(a, _)| a == k).map(|(_, v)| v.clone());
+	let root = root_of(&kv)?;
+	let data = get("--data").map(abs).unwrap_or_else(|| root.join("data").join("forever"));
+	let corr = get("--corrections").map(abs).unwrap_or_else(|| forge_data::corrections::locate(&root));
+	let out = get("--lua").map(abs).unwrap_or_else(|| root.join("addon/Polestar/Core/EscortQuests.lua"));
+	let (ids, lua) = forge_data::escorts::build(&data, Some(&corr))?;
+	println!("escorts: {} escort quests ({} bytes)", ids.len(), lua.len());
+	if fl.iter().any(|f| f == "--check") {
+		if std::fs::read_to_string(&out).ok().as_deref() != Some(lua.as_str()) {
+			return Err(format!("{} is out of date ({})", rel(&out), forge_data::escorts::COMMAND).into());
+		}
+		println!("1 files up to date");
+		return Ok(());
+	}
+	std::fs::write(&out, &lua).map_err(|e| format!("{}: {e}", out.display()))?;
+	println!("wrote {}", rel(&out));
+	Ok(())
+}
+
 /// The help of `forge data <sub>`, for the subcommands with one of their own.
 pub(super) fn sub_usage(sub: &str) -> Option<&'static str> {
 	Some(match sub {
@@ -1220,6 +1255,7 @@ pub(super) fn sub_usage(sub: &str) -> Option<&'static str> {
 		"talents" => TALENTS_USAGE,
 		"maps" => MAPS_USAGE,
 		"newquests" => NEWQUESTS_USAGE,
+		"escorts" => ESCORTS_USAGE,
 		"diff" => DIFF_USAGE,
 		"build" => USAGE,
 		_ => return None,

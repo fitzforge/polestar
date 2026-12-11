@@ -127,6 +127,7 @@ do
 end
 
 function Gear.IsEnabled()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	return ns.Get("gear.enabled") and true or false
 end
 
@@ -1728,7 +1729,7 @@ for _, ev in ipairs({ "TRAIT_CONFIG_LIST_UPDATED", "ACTIVE_COMBAT_CONFIG_CHANGED
 end
 
 ns.On("SETTING_CHANGED", function(path)
-	if path == "" or path == "gear" or (type(path) == "string" and path:sub(1, 5) == "gear.") then invalidate("spec") end
+	if path == "" or path == "gear" or path == "ui" or path == "ui.mode" or (type(path) == "string" and path:sub(1, 5) == "gear.") then invalidate("spec") end
 end)
 ns.On("ITEMDB_LOADED", function() invalidate("items") end)
 

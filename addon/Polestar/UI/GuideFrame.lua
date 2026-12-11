@@ -2362,6 +2362,14 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
+		r.Close = W.IconButton(r, "close", 18, L["Dismiss"], function()
+			GF.DismissCarried()
+		end, 10)
+		r.Close.psTipLines = { L["Hides this line until another finished quest is off your route."] }
+		r.Close.psOnEnter = GF.HoverIn
+		r.Close.psBarIcon = true
+		Theme.KitIconButton(r.Close)
+		r.Close:Hide()
 		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self, button)
 			local E = Engine()
 			-- A quest's row (psQuest): a middle-click shows it in the quest log, a shift-click links it in chat (#2545).
@@ -2555,7 +2563,7 @@ GF.Part(function(GF)
 			end
 			-- Or no guide at all: the quests the player picks up themselves (Free mode,
 			-- Lookup/Free.lua; its link made the first time it shows).
-			if ns.Free then
+			if ns.Free and not (ns.LiteMode and ns.LiteMode()) then
 				if not rawget(empty, "FreeLink") then
 					empty.FreeLink = W.Link(empty, "", empty.act, { role = "note" })
 					empty.FreeLink.psTip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."]
@@ -2934,8 +2942,8 @@ GF.Part(function(GF)
 		local n, count = 0, E.GetStepCount and E.GetStepCount() or 0
 		local i = index + 1
 		while n < want and i <= count do
-			local v = E.GetStepView(i, true)
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(i, E) then
+			local v = not UI.StepHidden(i, E) and E.GetStepView(i, true) or nil
+			if v and v.status ~= "na" and not v.along then
 				n = n + 1
 				local r = upRow(n)
 				r.psIndex = i
@@ -2981,11 +2989,11 @@ GF.Part(function(GF)
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0
 		for s = index + 1, count do
-			local v = E.GetStepView(s, true)
+			local v = not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) and E.GetStepView(s, true) or nil
 			-- An along step never holds the route: "Then:" names the next step that does. Nor does one the character
 			-- already meets ("Reach level 20" at 27, a rank trained, the items in the bags): the route passes over it
 			-- when it gets there (Engine.StepPasses), so it is never the step named.
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) then
+			if v and v.status ~= "na" and not v.along then
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
 				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. Its
 				-- action alone, as its row says it: no "until 25", no count ("Next step: Craft Rough Sharpening
@@ -3043,7 +3051,12 @@ GF.Part(function(GF)
 	-- says so: "Along the way, until step 30" (#942: an along step has no card
 	-- of its own).
 	local function fillAlong(E)
-		for i = 1, #alongRows do alongRows[i]:Hide() end
+		for i = 1, #alongRows do
+			local r = alongRows[i]
+			r:Hide()
+			if r.Close then r.Close:Hide() end
+			r.psPadLabel, r.psPadXLabel, r.psPadX = nil, nil, nil
+		end
 		if not GF.Shows("along", not compact()) or not E.GetAlong then
 			along:Hide()
 			return
@@ -3085,16 +3098,19 @@ GF.Part(function(GF)
 		-- quest log: the live window's row only. Off with the quest log notices
 		-- too (guideWindow.questLogNotices, #4112).
 		local carried = stillToDo and GF.On("questLogNotices") and GF.live and ns.RoutePlan and ns.RoutePlan.Carried()
-		if carried and #carried > 0 and n < ALONG_MAX then
+		local dismissed = type(carried) == "table" and ns.RoutePlan.CarriedDismissed and ns.RoutePlan.CarriedDismissed(carried) or false
+		if carried and #carried > 0 and not dismissed and n < ALONG_MAX then
 			n, back = n + 1, back + 1
 			local r, xp = alongRow(n), 0
 			for _, c in ipairs(carried) do xp = xp + (c.xp or 0) end
 			r.psStep, r.psGoal, r.psTitle, r.psPin, r.psBehind, r.psQuest = nil, nil, L["Finished quests you're still carrying"], nil, nil, nil
 			r.psPlace, r.psCarried = nil, true
+			r.psPadLabel, r.psPadXLabel, r.psPadX = L["View"], L["Dismiss"], GF.DismissCarried
 			r.Icon:SetTexture(Theme.VerbIcon("turnin"))
 			local text = #carried == 1 and L["1 finished quest to hand in elsewhere"] or string.format(L["%d finished quests to hand in elsewhere"], #carried)
 			r.psFacts = { text = text, count = #carried, xp = xp > 0 and xp or nil }
 			r.Text:SetText(xp > 0 and string.format(L["%s (%s XP)"], text, ns.Thousands(xp)) or text)
+			if r.Close then r.Close:Show() end
 			r:Show()
 		end
 		local list, byKey = {}, {}
@@ -3789,7 +3805,9 @@ GF.Part(function(GF)
 		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
 		if trainStep then
 			if rows[1].psGoal.t ~= "train" then GF.PaintGoalRow(rows[1], trainGoal, true) end
-			n, m = 1, 0
+			rows[1].psFold, rows[1].psK = nil, nil
+			rows[1]:SetAlpha(1)
+			n, m, area.n, area.items[1], rows[1].psAt = 1, 0, 1, rows[1], 1
 		end
 		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
 		local foldedTrain = false
@@ -3990,6 +4008,15 @@ GF.Part(function(GF)
 		local off = model and model.offRoute
 		GF.offRouteClosed = type(off) == "table" and #off or math.huge
 		GF.Refill()
+	end
+
+	-- The carried finished quests row's ×: remembers the current carried quest
+	-- ids per character (RoutePlan.DismissCarried) until a new one joins them.
+	function GF.DismissCarried()
+		if ns.RoutePlan and ns.RoutePlan.DismissCarried then
+			ns.RoutePlan.DismissCarried()
+		end
+		GF.Update()
 	end
 
 	function GF.Refill(opened)

@@ -555,9 +555,8 @@ function textsDirRefusal(dir, packId) {
 // on demand; the game looks, the Skin API's checks
 // and the tab styles are inside Polestar since 0.4.3), Polestar_Skins (our
 // skins and layouts, loaded on demand), Polestar_Arcade
-// (Freedoom Arcade by petllama, loaded on demand), Polestar_GroundTrail (the
-// ground trail, loaded on demand) and Polestar_GroupFinder (the group finder,
-// loaded while it is on) when there, plus the generated
+// (Freedoom Arcade by petllama, loaded on demand) and Polestar_GroundTrail (the
+// ground trail, loaded on demand) when there, plus the generated
 // data addons when they have been built (each skipped while its folder or TOC
 // is missing; `pack` refuses a release without the Codex, which Lookup,
 // Dungeons and Rares read: forge-release's codex_refusal), the language
@@ -565,18 +564,18 @@ function textsDirRefusal(dir, packId) {
 // compile` and `forge data names`, committed; the client loads only its own).
 const RELEASE_ADDONS = ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options'];
 // forge-release addons.rs LANGUAGE (the Language setting's early copy, loaded
-// before Polestar), SKINS, ARCADE, GROUND_TRAIL and GROUP_FINDER.
+// before Polestar), SKINS, ARCADE and GROUND_TRAIL.
 const LANGUAGE = 'Polestar_Language';
 const SKINS = 'Polestar_Skins';
 const ARCADE = 'Polestar_Arcade';
 const GROUND_TRAIL = 'Polestar_GroundTrail';
-const GROUP_FINDER = 'Polestar_GroupFinder';
-// The folders 0.4.3 folded into others (#3507; forge-release addons.rs FOLDED_ADDONS, Core/Data.lua's FOLDED):
+// The folders folded into others (#3507 in 0.4.3 and Polestar_GroupFinder; forge-release addons.rs FOLDED_ADDONS, Core/Data.lua's FOLDED):
 // never shipped, removed by install where it finds them.
 const FOLDED_ADDONS = [
 	'Polestar_Looks', 'Polestar_SkinAPI', 'Polestar_TabStyles', 'Polestar_Experimental', 'Polestar_Layout_Atlas',
 	...['Vellum', 'Lumen', 'Beacon', 'Aurora', 'Hairline', 'Umbra', 'Waymark', 'Lanterns', 'Sheen', 'Atlas'].map((s) => `Polestar_Skin_${s}`),
 	...['Human', 'Orc', 'Dwarf', 'NightElf', 'Scourge', 'Tauren', 'Gnome', 'Troll', 'Skyborne'].map((r) => `Polestar_Guides_${r}`),
+	'Polestar_GroupFinder',
 ];
 const RELEASE_DATA_ADDONS = [
 	'Polestar_QuestDB', 'Polestar_ItemDB', 'Polestar_Codex',
@@ -591,7 +590,7 @@ function releaseAddons(addonsDir) {
 	// release_addons).
 	const walking = navParts(path.join(addonsDir, 'Polestar_Nav'));
 	const guides = ['Alliance', 'Horde'].map((r) => partAddon(OWN_FOLDER, r));
-	const parts = [LANGUAGE, SKINS, ARCADE, GROUND_TRAIL, GROUP_FINDER, ...walking, ...guides].filter((n) => fs.existsSync(path.join(addonsDir, n, `${n}.toc`)));
+	const parts = [LANGUAGE, SKINS, ARCADE, GROUND_TRAIL, ...walking, ...guides].filter((n) => fs.existsSync(path.join(addonsDir, n, `${n}.toc`)));
 	return { names: [...RELEASE_ADDONS, ...parts, ...RELEASE_DATA_ADDONS.filter((n) => !skipped.includes(n))], skipped };
 }
 

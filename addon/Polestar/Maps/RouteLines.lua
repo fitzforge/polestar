@@ -190,6 +190,7 @@ local lineStyle, lineWidth = "dots", Strokes.LINE_WIDTH
 local worldAlpha, laterAlpha, outlineK = 1, Strokes.LATER_ALPHA, 1
 local dotSize, dotSpacing = Strokes.DOT, Strokes.SPACING
 local tailOn, chevronsOn, dashOn = true, false, true
+local reduceMotion = ns.Get and ns.Get("ui.reduceMotion") and true or false
 
 -- Players from before the line style keep their dots: an account Polestar
 -- knew before (ns.IsNewAccount false) with no style of its own gets "dots"
@@ -378,8 +379,9 @@ local function restyle()
 		palette = colors
 	end
 	-- Sparkles move: with ui.reduceMotion on, the dots stand in for them.
+	reduceMotion = ns.Get("ui.reduceMotion") and true or false
 	local style = ns.Get("nav.lineStyle")
-	if style == "sparkle" and (Sparkle == nil or ns.Get("ui.reduceMotion")) then style = "dots" end
+	if style == "sparkle" and (Sparkle == nil or reduceMotion) then style = "dots" end
 	if style ~= "line" and style ~= "sparkle" then style = "dots" end
 	lineStyle = style
 	mmSize = limited(RouteLines.SIZE_KEYS[style])
@@ -500,7 +502,7 @@ end
 local function startDrawIn()
 	if goalC == drawnGoalC and goalX == drawnGoalX and goalY == drawnGoalY then return end
 	drawnGoalC, drawnGoalX, drawnGoalY = goalC, goalX, goalY
-	if goalC and not sparkling and not ns.Get("ui.reduceMotion") and ns.Get("nav.drawIn") ~= false then drawInAt = sparkleClock() end
+	if goalC and not sparkling and not reduceMotion and ns.Get("nav.drawIn") ~= false then drawInAt = sparkleClock() end
 end
 
 -- Position changes every frame; the appearance normally doesn't. Keep the
@@ -668,7 +670,7 @@ end
 -- (place, size, alpha, rotation); colour and Show only when they change.
 ---------------------------------------------------------------------------
 
-local rotates = true -- SetRotation on a texture; off for good once it fails
+local rotates -- nil until probed once; true/false thereafter
 
 local function sparkle(owner, i, x, y, size, alpha, rotation, c)
 	local star, halo = owner.stars[i], owner.halos[i]
@@ -687,16 +689,18 @@ local function sparkle(owner, i, x, y, size, alpha, rotation, c)
 		star:SetVertexColor(c[1], c[2], c[3])
 		halo:SetVertexColor(c[1], c[2], c[3])
 	end
-	star:ClearAllPoints()
 	star:SetPoint("CENTER", owner, "TOPLEFT", x, y)
 	star:SetSize(size, size)
 	star:SetAlpha(alpha)
-	if rotates and star.SetRotation and not pcall(star.SetRotation, star, rotation) then rotates = false end
+	if rotates == nil then
+		rotates = star.SetRotation ~= nil and pcall(star.SetRotation, star, rotation) and true or false
+	elseif rotates then
+		star:SetRotation(rotation)
+	end
 	if i > owner.sparkles then star:Show() end -- the last draw showed 1..owner.sparkles
 	local st = sparkleStyle
 	local h = st.alpha > 0 and st.halo * alpha / st.alpha or 0
 	if h > 0.01 then
-		halo:ClearAllPoints()
 		halo:SetPoint("CENTER", owner, "TOPLEFT", x, y)
 		halo:SetSize(size * 2.2, size * 2.2)
 		halo:SetAlpha(h)
@@ -1178,7 +1182,7 @@ end
 local TRAIL_INTERVAL = 1 / 20 -- flowing dots' redraws a second, at most
 local trailPace -- px a second
 local function crawling()
-	return lineStyle == "dots" and not ns.Get("ui.reduceMotion")
+	return lineStyle == "dots" and not reduceMotion
 end
 local function trailPhase()
 	if lineStyle ~= "dots" then return 0 end
@@ -1493,6 +1497,9 @@ local LOOK = {
 }
 for _, key in pairs(RouteLines.COLOR_KEYS) do LOOK["nav." .. key] = true end
 ns.On("SETTING_CHANGED", function(path)
+	if path == "ui.reduceMotion" or path == "ui" or path == "" then
+		reduceMotion = ns.Get("ui.reduceMotion") and true or false
+	end
 	if not ns.IsLoggedIn() then return end
 	if path == "ui.shown" then return guideShown() end
 	if WATCH[path] then

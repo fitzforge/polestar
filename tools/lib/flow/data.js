@@ -33,6 +33,7 @@ Polestar = setmetatable({
     end
   end,
   IsPlayerRace = function() return true end,
+  IsPlayerFaction = function() return true end,
   DeferGuides = function(_, fn) fn() end,
 }, { __index = function() return function() end end })
 `;

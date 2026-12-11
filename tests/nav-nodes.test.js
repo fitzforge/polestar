@@ -523,3 +523,40 @@ w.setLevel(5)`);
 	assert.ok(out.picked.x > 50.5 && out.picked.x < 53 && out.picked.y > 92 && out.picked.y < 94.5, `to the nearest cluster of its veins (the rim patch): ${out.picked.x},${out.picked.y}`);
 	assert.equal(out.byVeins.state, 'arrived', `by the area's veins the arrow rests, though the client names Red Cloud Mesa: ${JSON.stringify(out.byVeins)}`);
 });
+
+test('NodeData stays unmaterialized at login and decodes kinds, maps and beasts identically on first read', () => {
+	const { emitted: [r] } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local D = Polestar.NodeData
+local before = {
+	kinds = rawget(D, "kinds") ~= nil,
+	maps = rawget(D, "maps") ~= nil,
+	beasts = rawget(D, "beasts") ~= nil,
+}
+local k = D.kinds
+local m = D.maps
+local b = D.beasts
+local mapCount, beastCount = 0, 0
+for _ in pairs(m) do mapCount = mapCount + 1 end
+for _ in pairs(b) do beastCount = beastCount + 1 end
+emit({
+	before = before,
+	kinds = #k,
+	firstKind = k[1][1],
+	maps = mapCount,
+	durotarFrame = m[1411] and m[1411]:sub(1, 2) or false,
+	beasts = beastCount,
+	wolf = b[69] and b[69][1] or false,
+})`,
+	});
+	assert.deepEqual(r.before, { kinds: false, maps: false, beasts: false });
+	assert.equal(r.kinds, 75);
+	assert.equal(r.firstKind, 'Chunk of Amber');
+	assert.equal(r.maps, 50);
+	assert.equal(r.durotarFrame, 'e;');
+	assert.equal(r.beasts, 346);
+	assert.equal(r.wolf, 'Timber Wolf');
+});
