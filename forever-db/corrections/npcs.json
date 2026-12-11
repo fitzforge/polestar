@@ -5997,5 +5997,20 @@
 			{ "kind": "tdb", "ref": "creature_template 259013 faction 35, the faction template of Ealaane Nimbuswalker (259012), who gives The Fate of a Loved One (94897) to both factions" }
 		],
 		"note": "Resaan Nimbuswalker (npc 259013) lies dead in the Ruins of Ban'aethal on Zephras Isle; Resaan's Heirloom (266434) for The Fate of a Loved One (94897) is got by interacting with his body (#5405). The compiled collect goal carried no side for him, so the addon counted him as hostile, and both factions' Zephras Isle guides read \"Kill Resaan Nimbuswalker for Resaan's Heirloom\"."
+	},
+	"249491": {
+		"addSpawns": {
+			"2482": {
+				"f": "l",
+				"pts": [
+					[76.63, 46.59],
+					[70.23, 47.21]
+				]
+			}
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-11, data/recorded/quests.json quest 92017 line 1): Grand Hippogryph Feather (item 274287, dropped by Mountain Squallclimber) ticked at 76.63,46.59 (4 voters, status trusted) and 70.23,47.21 (2 voters)" }
+		],
+		"note": "Mountain Squallclimber (npc 249491) spawns on the Summit of Eternity slopes east and south-east of Marn Euhorn as well as in western Hyjal; QuestieDB carried only one spawn at 36.48,66.77, sending Cleansing Winds (92017) across the zone instead of to the slopes beside the Summit."
 	}
 }

@@ -1,7 +1,7 @@
 guide forever/40-50/shendralas
 title Shen'dralas
 levels 45-45 Alliance
-levels 46-47 Horde
+levels 46-46 Horde
 zone Shen'dralas
 coords live
 why About a dozen quests on a short trip into Forever's new zone (about 45-46 for the Alliance, 47 for the Horde), then on to Feralas.
@@ -36,11 +36,16 @@ next forever/alliance/40-50/03-feralas
 # Protectors guard the pylons, but killing one is no part of it (25 of those repairs had no kill before them). The
 # western repair step does not wait for the road step, so a player who repaired the pylon from elsewhere is not sent
 # back to the road (#4135).
+# Partially Digested Collar (93568, level 45, 3,900 XP): dropped by Prowlers (levels 41-43) between Evenshade's
+# Overlook and Liranne; players' recordings (to 2026-12-11) have 48 people handing it in (25 Alliance at median 47.0,
+# 23 Horde at median 47.5, 0 Horde abandons). The Prowler step collects the collar on the slope between Mordent and
+# Liranne, clear of the road's elite patrols, right before Liranne's hand-in.
 # Left out on purpose:
 # - The Gelkis and Magram quests of the Valley of Bones (Nerlokh, Orgrul, Hagiak, Rokren; Valley of Bones,
 #   Khan Jehn and the rest): each asks for Honored with its centaur clan (forever/reputation/centaur-clans).
-# - Vindael's Phantasmal Problems (93450), Spectral Iron Ore (93546) and Tempered Expectations (96060): only one to
-#   three players recorded them, and the data places none of the spectral ore deposits.
+# - Vindael's Phantasmal Problems (93450), Spectral Iron Ore (93546) and Tempered Expectations (96060): Phantasmal
+#   Problems has a 33% abandon rate in recordings (10 of 30 sessions abandoned around its spirit-realm step), and the
+#   Spectral Iron Deposits for 93546 sit among level 45 elite Outcast Necrokhans.
 # - Rot and Regret (93404, Maraudon), Passing the Blame (93601) after it, Agamaggan's Blood (93604, Razorfen Downs)
 #   and Not on Squealing Terms (93606): dungeon quests and their follow-ups; Kog'thug the Brave, who gives the last
 #   two, was hostile to every player who met him.
@@ -187,12 +192,20 @@ step Evenshade's Overlook
   turnin 93016
   accept 93394
 
+step Prowlers: Partially Digested Collar
+  when !turnedin 93568
+  tip Prowlers (levels 41-43) roam the slopes south-east of Evenshade's Overlook toward Liranne and drop a Partially Digested Collar. Keep clear of the elite Nascent Pylon Protectors that wander the road.
+  loop
+  goto 38.44,66.07 r 10
+  goto 50.19,61.76 r 10
+  collect 259461 npc 255207           -- Partially Digested Collar, from Prowlers
+
 # Liranne is not there before Mordent's pylons chain is done (#2946: she was missing for a player who had only found
 # the pylons, so While you're here sent the collar to an empty spot): the step waits for A Brief History Lesson.
 step Liranne
-  when has 259461
   when turnedin 93016
-  tip A Prowler gave up a Partially Digested Collar: Liranne, north of the temple, knows whose it was.
+  when !turnedin 93568
+  tip Liranne, north of the temple, knows whose collar the Prowler carried.
   accept 93568
   turnin 93568
 

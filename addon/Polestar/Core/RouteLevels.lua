@@ -9,8 +9,8 @@ local find, match, tonumber = string.find, string.match, tonumber
 
 local Levels = {
 	Alliance = [[
- forever/40-50/shendralas=45.18,45.46
- forever/50-60/mount-hyjal=56.1,57.94,56.9,59.96
+ forever/40-50/shendralas=45.3,45.66
+ forever/50-60/mount-hyjal=56.05,58.38,56.9,59.96
  forever/alliance/02-westfall=11.41,17.94,14.3,17.41
  forever/alliance/03-darkshore=15.59,19.54,17.51,19.69
  forever/alliance/03-darkshore-return=21.31,23.39,22.7,23.84
@@ -49,8 +49,8 @@ local Levels = {
  forever/alliance/skyborne/01-zephras-isle=1,15.11,1,14.61
 ]],
 	Horde = [[
- forever/40-50/shendralas=46.69,46.97,47.01,47.28
- forever/50-60/mount-hyjal=56.24,57.98,56.49,59.53
+ forever/40-50/shendralas=45.94,46.29,47.01,47.28
+ forever/50-60/mount-hyjal=55.97,58.19,56.49,59.53
  forever/horde/02-the-barrens=14.79,22.73,16.95,24.03
  forever/horde/03-silverpine-forest=12.46,16.95,13.07,16.84
  forever/horde/04-the-barrens=24.68,27.26,25.67,27.84

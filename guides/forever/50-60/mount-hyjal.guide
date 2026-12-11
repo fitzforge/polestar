@@ -430,9 +430,10 @@ step Ketharas
 #   an elite spirit, Last Wishes 96561) come back to Mount Hyjal.
 # - Ewe Wandered Off (96674): six sheep led back to Mirt one at a time, for little experience (the recorded
 #   player dropped it once and took six minutes over it later).
-# - The Horde's crafting deliveries (90854, 92433, 95769, 97119).
-# - Open Season (91696) and Barkskin Breakout (91698): not recorded, and the data has no hand-in for the first.
-# - The Horde's Sawyer errands (97001, 97006, 97007): the data has no giver or hand-in for them.
+# - The Horde's crafting deliveries (90854, 92433, 95769, 97119) and Alliance's (91564, 92189, 92433).
+# - The Barkskin Burrow Neutral/Friendly reputation quests (93828, 93830, 93832, 93833, 93834, 95107, 95108, 95273,
+#   96666): only a handful of players reached Neutral/Friendly to run them.
+# - The Horde's Sawyer errands (97001, 97006, 97007): 97001 sends you back to Undercity; 97006/97007 lack data.
 # Horde (0.4.3): Head Scratcher (92446) is a group choice: he is a level 60 elite in our data (eight Horde players in
 # the recordings handed his claws in at 57-58). Kal'tinzan's flags (91794) come from Dae'gun in part 3 and go back to
 # Elderwild on a Horde-only ride at the end, with Tribal Colors (96998).
@@ -593,7 +594,7 @@ step Examine the unmarked grave
   accept 90702                          -- Disturbed Grave
 
 step Mourning's Rest
-  tip The Scourge hold the ruins of Mourning's Rest, east of Elderwild: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.
+  tip The Scourge hold the ruins of Mourning's Rest, east of Elderwild: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them. Pull them one at a time along the western edge of the ruins.
   tip Careful: Death Wailers (61, rare elites) drift over Mourning's Rest: keep out of their way.
   tip Careful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room.
   kill 249247 x3 quest 92449.1 only Alliance  -- Forgotten Soldier
@@ -843,15 +844,27 @@ step Shalla'kal and Galvinquam
 # hand-in. The Shrine's Spear of the Skylord,
 # Highfeather Helper and Tarnished Treasures were offered before Taking to New Heights and Past Wing and Claw were
 # handed in (the windows in the recording): the breadcrumbs do not gate them.
+# Added from recordings (2026-12):
+# - Barkskin Breakout (91698) and Open Season (91696): 23 and 22 recorded players completed them solo around levels
+#   57.7-59.5 (0 abandons on Open Season; Deadwood Warden is level 58 non-elite, Brerufa takes the hand-in at Barkskin
+#   Burrow right after the Deadwood camps).
+# - Blind Vengeance (97010): 57 recorded players completed it solo around levels 58.5-59.8 (1 abandon) after Maerion's
+#   Misery; throws an Explosive Runeshard from the top of the Horde Mage Tower (53.5,33.4) on the way to Mazzogore.
+# - Cleansing Winds (92017, 51 recorded turn-ins) moved out of the Blackthorne group choice: Mountain Squallclimbers and
+#   Wildbreath Chimaeroks are level 58 non-elites on the slopes south and west of the camps, unlocking Arch Absolution
+#   (96302, 44 recorded turn-ins, 0 abandons, non-combat incense at Archimonde's remains 70.7,40.5).
 # Left out on purpose:
-# - Yashiro's Windwalk (96983): its Doomguard Xarkul is an elite (level 61); the recorded player dropped it.
+# - Yashiro's Windwalk (96983): its Doomguard Xarkul is an elite (level 61); high abandon rate in recordings.
 # - Gathering Storm (96494) and A Shaw Deal (96529): the first sends you to the Summit's far end and back to
 #   Johun, the second to Stormwind.
-# - Blind Vengeance (97010), the Summit's level 60 chain after Paying Back the Pact (Ve'han's Fall 92833 with an
-#   elite, Summit Sentries 93127, A Thorny Solution 93547, Challenger of the Gods 93521, Work Well Done 93848,
-#   Return to Jereman 99670), Marn's and Thisalee's Well of Eternity quests (92016, 96301, 96302, 96303),
-#   Blackthorne Blackout (93422, an elite courier), Drum Up Trouble (92329) and Bait the Beast (93444, both with
-#   Ghansurok, an elite chimaera): not recorded yet.
+# - Rootwork (92016): Well of Eternity edge at 74.4,36.5 is patrolled by level 60 elite Blackthorne Couriers.
+# - Power Wash (96301): follows Bait the Beast (93444), which kills the level 61 elite chimaera Ghansurok.
+# - Memory Mist (96303): follows the group choice Cult Closure (93584).
+# - The Summit's level 60 follow-ups behind the Blackthorne group choices: Ve'han's Fall (92833, inside the Blackthorne
+#   elite camp, after 92169) and its hand-ins Work Well Done (93848) and Return to Jereman (99670); Summit Sentries
+#   (93127) and A Thorny Solution (93547, both after group 93407); Challenger of the Gods (93521, bookshelf inside Ve'han's
+#   elite camp); Blackthorne Blackout (93422, level 60 elite courier); Drum Up Trouble (92329) and Bait the Beast (93444,
+#   both with Ghansurok, a level 61 elite chimaera).
 # - The Horde's Wrap Return (96999) is optional: Tai'tasi takes it in Sen'jin Village, Durotar, off this route.
 # Drawing Down the Malevolent (96003): Bethra'zel and Mazzogore are level 60 elites until Elaena's eye drains them;
 # drained, recorded players killed each of them.
@@ -908,8 +921,18 @@ step Head Scratcher
   tip Head Scratcher is elite (level 60 in our data): grouping up is advised. Put Zet'gan's rabbit carcass down in the woods at the camps' eastern end, where the Horde players in our recordings fought him, and take his claws.
   collect 251781 quest 92446.1 @35.4,71.3  -- Head Scratcher's Scratchers
 
+step Deadwood Den
+  tip North-west into Deadwood Den to the caged Barkskin Matriarch: take Barkskin Breakout, kill a Deadwood Warden (level 58) nearby for the key, free her and escort her out of the den.
+  tip Careful: stay on the upper path north of the den's bottom pond, where a level 59 elite Murkborn Elemental patrols.
+  accept 91698                          -- Barkskin Matriarch: Barkskin Breakout
+  collect 272936 quest 91698.1 @31.1,57.4  -- Deadwood Key, from Deadwood Warden
+  turnin 91698                          -- Barkskin Matriarch
+  accept 91696                          -- Open Season
+  complete 91696 @30.9,58.1             -- escort the Barkskin Matriarch out of Deadwood Den
+
 step Barkskin Burrow
-  tip Into the burrow for the elders, Suma and Thobon.
+  tip Back to Brerufa outside the burrow's mouth for Open Season, then inside to the elders, Suma and Thobon.
+  turnin 91696                          -- Brerufa
   turnin 93826                          -- Elder Pinespeaker
   turnin 93825                          -- Suma Mossmane
   turnin 93827 @20.6,78.8               -- Thobon Sapclaw
@@ -948,7 +971,7 @@ step Renalard
 
 step Dae'gun
   tip Work west back through Dae'gun: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of Renalard and the rest in the western half: Renalard's tuft of fur, used on a demon, distracts it while you take them.
-  tip Horde: the demons here also drop the Scraps of Horde Heraldry for Kal'tinzan, the old Horde Flag stands in the camp north of the south bonfire, and the Troll Remains at the camp's eastern edge start Tribal Colors.
+  tip Horde: the demons here also drop the Scraps of Horde Heraldry for Kal'tinzan, the old Horde Flag stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the Troll Remains at the camp's eastern edge start Tribal Colors.
   tip Careful: Legion Hulks (60, rare elites) stomp through Dae'gun's camps: give them room. Jezerelle the Swaying (61, rare) walks the camp north of the south bonfire: keep away from her.
   tip Careful: Doomguards (elites, 58-59) stand among the demons, and Doomguard Xarkul (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them.
   kill 249229 x12 quest 95793.1         -- Felguard Sentinel
@@ -994,6 +1017,13 @@ step Maerion Thaelemaches
   tip Careful: Legion Hulks (60, rare elites) stomp through Dae'gun's camps, and Doomguard Xarkul, an elite (level 61), walks this corner: give them room.
   collect 276100 x12 quest 97009.1      -- Felhound Spike
   turnin 97009
+  accept 97010                          -- Blind Vengeance
+
+step Blind Vengeance
+  when onquest 97010
+  tip South-west to the Horde Mage Tower, on the way to Mazzogore: climb to the top and throw Maerion's Explosive Runeshard to signal the attack.
+  tip Careful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly.
+  use 276145 quest 97010.1 @53.5,33.4   -- Explosive Runeshards detonated
 
 step Mazzogore
   when onquest 96003
@@ -1006,6 +1036,12 @@ step Elaena Moonwhisper
   turnin 96003
   accept 96025                          -- As the Crow Flies: for Thisalee Crow at the Summit
 
+step Maerion Thaelemaches
+  when onquest 97010
+  when complete 97010
+  tip East back across Dae'gun to Maerion Thaelemaches before heading south to Renalard.
+  turnin 97010
+
 step Renalard
   when onquest 96971
   tip South-east to Renalard.
@@ -1015,6 +1051,7 @@ step The Summit of Eternity
   tip East up to the Summit of Eternity, the druids' camp. Fayran Elthas, the flight master, stands at its north end; Marn Euhorn, Toron Rockhoof and Thisalee Crow along the path south; Tiala Whitemane indoors next to Thisalee; Sebelia, the innkeeper, at the south-east end.
   getfp "Summit of Eternity" @68.7,44.1  -- Fayran Elthas, at the flight point
   turnin 96991                          -- Marn Euhorn
+  accept 92017                          -- Marn Euhorn: Cleansing Winds
   accept 93197                          -- Sebelia: Mending Communications: for Innkeeper Vizzie in Everlook, at the end
   sethome "Summit of Eternity" npc 243815  -- Sebelia
 
@@ -1031,7 +1068,6 @@ step As the Crow Flies
 step The Summit's Blackthorne quests
   when group 93584
   tip A group stop: the Blackthorne camps north-east of the Summit hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60, elite) in the middle and Ghansurok (61, elite) on the ridge. Grouping up is encouraged, look for people to do it with. Skip these if you are alone.
-  accept 92017                          -- Marn Euhorn: Cleansing Winds
   accept 92533                          -- Toron Rockhoof: Twisted Tools
   accept 93584                          -- Thisalee Crow: Cult Closure
   accept 93407                          -- Tiala Whitemane: A Thorn in the Paw
@@ -1118,8 +1154,8 @@ step Zet'gan
   turnin 92446                          -- Head Scratcher's claws
 
 step Up to the Summit of Eternity
-  tip Back up to the Summit of Eternity: Bluebell, at the ancients' outpost, flies there, and your Hearthstone is bound there.
-  fly "Summit of Eternity"
+  tip Hearth back to the Summit of Eternity (or fly there from Bluebell at the ancients' outpost if your Hearthstone is on cooldown).
+  hearth "Summit of Eternity"
 
 step Tiala Whitemane
   when onquest 90647
@@ -1132,6 +1168,29 @@ step Thisalee Crow
   turnin 91688 only Alliance
   turnin 95248 only Horde
 
+step Cleansing Winds
+  when onquest 92017
+  tip Hunt Mountain Squallclimbers (level 58) on the slopes east of the Summit camp and Wildbreath Chimaeroks (level 58) west and south-west of the Blackthorne camps, staying clear of the Blackthorne cultists and their elites to the north.
+  loop
+  goto 76.6,46.6
+  goto 65.8,40.9
+  collect 274287 x5 quest 92017.1 @76.6,46.6  -- Grand Hippogryph Feather
+  collect 274288 x3 quest 92017.2       -- Oily Chimaera Hair
+
+step Marn Euhorn
+  when onquest 92017
+  turnin 92017
+  accept 96302                          -- Arch Absolution
+
+step Arch Absolution
+  when onquest 96302
+  tip Ride north-east to Archimonde's remains and let Marn's incense ward the air around them, keeping west of the Blackthorne elites.
+  complete 96302 @70.7,40.5
+
+step Marn Euhorn
+  when onquest 96302
+  turnin 96302
+
 step Tiala Whitemane
   when group 93584
   accept 92169                          -- Paying Back the Pact
@@ -1140,7 +1199,7 @@ step The Blackthorne camps
   when group 93584
   when onquest 92169
   tip The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). Ve'han Talongrasp, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.
-  tip Tiala's staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us.
+  tip Tiala's staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there.
   use 267079 quest 92169.2 @75.9,35.4
   complete 92169 @75.9,35.4             -- Paying Back the Pact
   kill 249551 x10 quest 93584.1         -- Blackthorne Cultist
@@ -1148,21 +1207,17 @@ step The Blackthorne camps
   collect 273832 quest 92533.1          -- Wicked Ritualist's Kris
   collect 273828 quest 92533.2          -- Recoiling Gnarlybark Staff
   collect 263227 x18 quest 93407.1 @74.3,40.2  -- Thorn Seed
-  collect 274287 x5 quest 92017.1       -- Grand Hippogryph Feather
-  collect 274288 x3 quest 92017.2       -- Oily Chimaera Hair
 
 step The Blackthorne camps
   when group 93584
   when !onquest 92169
   tip The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). Ve'han Talongrasp, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.
-  tip The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us.
+  tip The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there.
   kill 249551 x10 quest 93584.1         -- Blackthorne Cultist
   kill 264570 x10 quest 93584.2         -- Blackthorne Adept
   collect 273832 quest 92533.1          -- Wicked Ritualist's Kris
   collect 273828 quest 92533.2          -- Recoiling Gnarlybark Staff
   collect 263227 x18 quest 93407.1 @74.3,40.2  -- Thorn Seed
-  collect 274287 x5 quest 92017.1       -- Grand Hippogryph Feather
-  collect 274288 x3 quest 92017.2       -- Oily Chimaera Hair
 
 step Tiala Whitemane
   when group 93584
@@ -1174,7 +1229,6 @@ step The Summit of Eternity
   turnin 93584                          -- Thisalee Crow
   turnin 92533                          -- Toron Rockhoof
   turnin 93407                          -- Tiala Whitemane
-  turnin 92017                          -- Marn Euhorn
 
 step Fly to Everlook
   tip Fayran Elthas flies you to Everlook.

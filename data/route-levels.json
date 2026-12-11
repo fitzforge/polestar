@@ -14,12 +14,12 @@
 	"routes": {
 		"Alliance": {
 			"forever/40-50/shendralas": [
-				45.18,
-				45.46
+				45.3,
+				45.66
 			],
 			"forever/50-60/mount-hyjal": [
-				56.1,
-				57.94
+				56.05,
+				58.38
 			],
 			"forever/alliance/02-westfall": [
 				11.41,
@@ -168,12 +168,12 @@
 		},
 		"Horde": {
 			"forever/40-50/shendralas": [
-				46.69,
-				46.97
+				45.94,
+				46.29
 			],
 			"forever/50-60/mount-hyjal": [
-				56.24,
-				57.98
+				55.97,
+				58.19
 			],
 			"forever/horde/02-the-barrens": [
 				14.79,
