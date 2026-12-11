@@ -1325,17 +1325,16 @@ test('Leveling 1-30: a class walk to a carried class quest waits for that quest 
 });
 
 
-// Alliance 50-60 rework: A Reliquary of Purity (5527) is accepted at Rabine Saturna in Moonglade on 06-silithus's way
-// south through Felwood, looted in Southwind Village alongside Spirits of Southwind (1125), and handed back to Rabine
-// on 06-silithus's Moonglade finish alongside Umber's archive chain (6844 -> 6845 -> 1185).
-test('Southwind Village: the reliquary can go back with Umber, with a later fallback', { skip }, () => {
+// Alliance 50-60 rework: A Reliquary of Purity (5527) was dropped to cut the extra 7.5m Timbermaw -> Moonglade -> Timbermaw
+// detour before Felwood; Nighthaven still batches Umber's entire archive chain (6844 -> 6845 -> 1185) in one stop.
+test('Southwind Village: Nighthaven batches Umber\'s archive chain without a pre-Felwood Moonglade detour for 5527', { skip }, () => {
 	const six = goals('forever/alliance/50-60/06-silithus.guide');
-	const acc = at(six, 'accept 5527', is('accept', 5527));
-	const col = at(six, 'collect 22201', (g) => g.t === 'collect' && g.item === 22201);
-	const ti = at(six, 'turnin 5527', is('turnin', 5527));
-	const umber = at(six, 'turnin 6844', is('turnin', 6844));
-	assert.ok(acc < col && col < ti, '5527 accepted in Moonglade, looted in Southwind Village, handed back to Rabine');
-	assert.equal(six[ti].s, six[umber].s, 'turned in on the same Nighthaven stop as Umber');
+	assert.ok(!six.some(({ goal }) => goal.quest === 5527), 'no 5527 pre-Felwood Moonglade bounce');
+	const u1 = at(six, 'turnin 6844', is('turnin', 6844));
+	const u2 = at(six, 'turnin 6845', is('turnin', 6845));
+	const u3 = at(six, 'turnin 1185', is('turnin', 1185));
+	assert.equal(six[u1].s, six[u2].s, '6844 and 6845 turned in on the same Nighthaven stop');
+	assert.equal(six[u1].s, six[u3].s, '1185 turned in on the same Nighthaven stop');
 });
 
 

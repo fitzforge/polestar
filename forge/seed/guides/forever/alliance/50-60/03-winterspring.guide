@@ -21,12 +21,11 @@ pitch Everlook first, then Un'Goro, then Felwood and Winterspring again.
 # 06-silithus at 59+, and Felpaw Village 8461 at 54+) and Winterspring's main loop (Salfa, Donova's Threat of the
 # Winterfall 5082 -> 5086 at 54+, holding Winterfall Runners 5087 and Yetis part 2 977 for 06-silithus at 58+, Kel'Theril,
 # Starfall and Mazthoril, taking Winterfall Activity 8464 from Salfa on the way into Moonglade for 06-silithus at 58+).
-# Left out: Strange Sources (4842: its point is at Darkwhisper Gorge's mouth among elite Frostmaul giants and
-# Hederine) and Ancient Spirit (4261: Kayneth's hand-in at Forest Song is south of the route once Felwood is done).
-# Deferred to 06-silithus at 58-59+: The Mighty U'cha (4301, level 55), Further Corruption (4906, Xavaric 55), Retribution
-# of the Light (5204, Rakaiah 56), Winterfall Runners (5087, level 57), Are We There, Yeti? parts 2 and 3 (977/5163,
-# Matriarchs 56-58), Winterfall Activity (8464, 56-58), Jaron's Supplies (4864, 56-59) and Pawn Captures Queen (4507,
-# Hive Queen 56).
+# Left out: Ancient Spirit (4261: Kayneth's hand-in at Forest Song is south of the route once Felwood is done).
+# Deferred to 06-silithus at 58-59+: The Bait for Lar'korwi (4292, level 56), The Mighty U'cha (4301, level 55), Further
+# Corruption (4906, Xavaric 55), Retribution of the Light (5204, Rakaiah 56), Strange Sources (4842, Darkwhisper Gorge),
+# Toxic Horrors and Winterfall Runners (5086-5087, level 56-57), Are We There, Yeti? part 2 (977, Matriarchs 56-58),
+# Winterfall Activity (8464, 56-58) and Enraged Wildkin (4864, 56-59).
 
 # ---------------------------------------------------------------- Donova Snowden
 
@@ -229,9 +228,9 @@ step The crater
 
 step Torwa Pathfinder
   zone Un'Goro Crater
-  tip Torwa camps at the foot of the ramp into the crater.
+  tip Torwa camps at the foot of the ramp into the crater. Hold The Bait for Lar'korwi (level 56) for the Silithus guide's Un'Goro stop at 58+.
   turnin 4291 optional                -- The Scent of Lar'korwi, if you still carry it from the first visit
-  accept 4292
+  accept 4292                         -- Worked on 06-silithus at 58+: keep it
   accept 4289                         -- The pelts come from the gorillas on Ironstone Plateau
   turnin 87494 optional               -- Microcrystal Contamination, if a ravasaur dropped the scale since the first visit
   accept 87492
@@ -265,13 +264,6 @@ step Torwa Pathfinder
   turnin 4289
   accept 4301                         -- Worked on 06-silithus at 59+: keep it
 
-step Lar'korwi
-  tip Lar'korwi is level 56, a level or two above you here, and raptors surround his lair.
-  use 11568 @79.7,49.8 map 1449
-  use 11569 quest 4292.1 @79.7,49.8 map 1449
-  use 11570 quest 4292.1 @79.7,49.8 map 1449
-  collect 11510 quest 4292.1
-
 step The abandoned camp
   zone Un'Goro Crater
   tip The expedition's Crate of Foodstuffs sits at the abandoned camp in the eastern jungle.
@@ -280,18 +272,19 @@ step The abandoned camp
 step Eastern Pylon
   when onquest 4287
   zone Un'Goro Crater
-  tip The pylon stands on the eastern cliffs above Lar'korwi's lair.
+  tip The pylon stands on the eastern cliffs above the eastern jungle.
   interact 164957 quest 4287.1
-
-step Torwa Pathfinder
-  when onquest 4292
-  tip Cross the south of the crater to Torwa by the ramp.
-  turnin 4292
 
 step The Marshlands: kill these as you meet them
   zone Un'Goro Crater
   collect 11018 quest 4496.2          -- Un'Goro Soil
   collect 11829 quest 4502.1          -- Un'Goro Ash
+
+step Un'Goro Soil
+  when onquest 3764
+  zone Un'Goro Crater
+  tip Gather twenty Un'Goro Soil from dirt piles and creatures around the crater for Jenal in Darnassus (handed in on the next guide).
+  collect 11018 quest 3764.1          -- Un'Goro Soil, 20 for Jenal in Darnassus
 
 step The Gorishi hive
   tip West along the south of the crater: the Gorishi hive fills it. Use the Scraping Vial on a hatchery, a chamber with hanging larvae.
@@ -509,9 +502,9 @@ step Salfa
   turnin 8465
 
 step Donova Snowden
-  tip Ride on to Donova's camp beside the hot springs: hand in Krakle's note, then ride east along the road for Everlook and Starfall before clearing the Winterfall camp at 54+.
+  tip Ride on to Donova's camp beside the hot springs: hand in Krakle's note and take Strange Sources (worked at 58+ on the Silithus guide), then ride east along the road for Everlook and Starfall before clearing the Winterfall camp at 54+.
   turnin 980
-  note The New Springs' follow-up, Strange Sources, is at Darkwhisper Gorge's mouth among elite giants and Hederine: skip it.
+  accept 4842                         -- Strange Sources: worked from Frostwhisper Gorge on 06-silithus at 58+: keep it
 
 # ---------------------------------------------------------------- East along the road
 

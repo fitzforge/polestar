@@ -1110,6 +1110,59 @@
 			"evidence": "route level 52.3; Frenzied Black Drake 54-54; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
 		},
 		{
+			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|rare",
+			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
+			"goal": "collect 3501.1",
+			"kind": "rare",
+			"title": "Kum'isha the Collector",
+			"level": 52.5,
+			"mobs": [
+				"Dreadscorn 57-57"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 52.5; Dreadscorn 57-57; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|pack",
+			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
+			"goal": "collect 3501.1",
+			"kind": "pack",
+			"title": "Kum'isha the Collector",
+			"level": 52.5,
+			"mobs": [
+				"8 spawns 54+"
+			],
+			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
+			"evidence": "route level 52.5; 8 spawns 54+; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|mixed",
+			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
+			"goal": "collect 3501.1",
+			"kind": "mixed",
+			"title": "Kum'isha the Collector",
+			"level": 52.5,
+			"mobs": [
+				"Servant of Razelikh 57-57",
+				"Servant of Sevine 55-56"
+			],
+			"reason": "no recordings at this level yet: listed on #1702 for the next round with recordings",
+			"evidence": "route level 52.5; Servant of Razelikh 57-57, Servant of Sevine 55-56; recordings (2026-11-11): no objective ticks, 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|elite",
+			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
+			"goal": "collect 3501.1",
+			"kind": "elite",
+			"title": "Kum'isha the Collector",
+			"level": 52.5,
+			"mobs": [
+				"Vek'zol 55-55 x2"
+			],
+			"reason": "warned at the step: its tip names Vek'zol",
+			"evidence": "route level 52.5; Vek'zol 55-55 x2; recordings (2026-11-13): no objective ticks, 0 people died within 60 yd, 0 abandoned"
+		},
+		{
 			"key": "forever/alliance/50-60/02-felwood.guide|kill 5156.1|elite",
 			"guide": "forever/alliance/50-60/02-felwood.guide",
 			"goal": "kill 5156.1",
@@ -7150,6 +7203,19 @@
 			],
 			"reason": "warned at the step: its Careful tip names Clack the Reaver (53) and Akubar the Seer (54), the rares, and the Snickerfang Matriarch (60) with where each roams",
 			"evidence": "route level 50.3 (level model on the integrated Alliance route, 2026-11-20); Clack the Reaver 53-53, Akubar the Seer 54-54; recordings (2026-11-20 index): done by 1 (median 47.35), deaths 0, abandons 0"
+		},
+		{
+			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 3501.1|over",
+			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
+			"goal": "collect 3501.1",
+			"kind": "over",
+			"title": "Kum'isha the Collector",
+			"level": 50.5,
+			"mobs": [
+				"Vek'zol 55-55 x2"
+			],
+			"reason": "warned at the step: its Careful tip names Vek'zol (55, elite) by Kum'isha's hill and says to take the fragments on the way from the keep",
+			"evidence": "route level 50.5 (level model on the integrated Alliance route, 2026-11-20); Vek'zol 55-55 x2; recordings (2026-11-20 index): done by 0 (median null), deaths 0, abandons 2"
 		},
 		{
 			"key": "forever/alliance/50-60/02-felwood.guide|kill 5156.1|pack",

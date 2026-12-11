@@ -13993,12 +13993,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 89038,
-				"faction": "Alliance",
-				"reason": "Alliance 50-60 rework: Mark of the Queen sits right beside level 54-55 Spitelash Enchantresses on the southern island while Alliance finishes Azshara at 51.3, so the Saria Fairmoon chain stops cleanly at Murloc Thieves (89037).",
-				"issue": "-"
-			},
-			{
 				"q": 1065,
 				"faction": "Horde",
 				"reason": "The Elder Crone (1063) and Forsaken Aid (1064) now turn in on the existing Thunder Bluff stop in 04-the-barrens (and 06-hillsbrad-foothills for Druids) instead of taking the 6-10 minute Zoram'gar -> Thunder Bluff detour in 05-stonetalon-mountains. Because 06-hillsbrad-foothills comes before 04-the-barrens, Journey to Tarren Mill (1065) and Blood of Innocents (1066) are left out rather than flying back to Tarren Mill.",
@@ -14027,6 +14021,30 @@
 				"faction": "Alliance",
 				"reason": "Alliance 40-50 route rework: Cortello's Riddle part three (level 51, treasure in the far east of the Hinterlands) is left out because Alliance finishes parts one and two (624, 625) after 40-50/05 and never returns to the Hinterlands.",
 				"issue": "#3144"
+			},
+			{
+				"q": 5163,
+				"faction": "Alliance",
+				"reason": "Alliance 50-60 rework (2026-12-11): Are We There, Yeti? part 3 (5163) requires an extra Silithus -> Everlook flyback for one turn-in (7,750 XP, well below the band XP/min average), so the chain stops cleanly at Pristine Yeti Horns (977) in Everlook.",
+				"issue": "-"
+			},
+			{
+				"q": 5527,
+				"faction": "Alliance",
+				"reason": "Alliance 50-60 rework (2026-12-11): A Reliquary of Purity (5527) requires an extra Timbermaw -> Moonglade -> Timbermaw detour before Felwood just to accept it (6,600 XP for ~7.5 min extra travel), so it is left out.",
+				"issue": "-"
+			},
+			{
+				"q": 4441,
+				"faction": "Alliance",
+				"reason": "Alliance 50-60 rework (2026-12-11): Felbound Ancients (4441) and Purified! (4442) require an extra Darnassus -> Astranaar -> Emerald Sanctuary flyback at the end of 06-silithus (10,900 XP for ~12.2 min travel), so Eridan Bluewind's chain stops at Further Corruption (4906) and Flute of Xavaric (939).",
+				"issue": "-"
+			},
+			{
+				"q": 4507,
+				"faction": "Alliance",
+				"reason": "Alliance 50-60 rework (2026-12-11): Pawn Captures Queen (4507) -> Calm Before the Storm (4508/4510) adds a Slithering Scar detour and a second Gadgetzan visit after Silithus, so Pestlezugg's chain stops at Bungle in the Jungle (4496).",
+				"issue": "-"
 			}
 		],
 		"revert": [
@@ -18996,21 +19014,9 @@
 				"issue": "-"
 			},
 			{
-				"q": 5163,
-				"guide": "forever/alliance/50-60/06-silithus",
-				"reason": "Alliance 50-60 rework (2026-12-11): Are We There, Yeti? part 3 (5163) follows Pristine Yeti Horns (977), which is accepted on 03-winterspring and worked on 06-silithus at 58+ when the Matriarchs (56-58) are at level; a fresh character starting at 06 without 3783/977 skips it cleanly via when complete 977.",
-				"issue": "-"
-			},
-			{
 				"q": 5385,
 				"guide": "forever/alliance/50-60/06-silithus",
 				"reason": "Alliance 50-60 rework (2026-12-11): The Remains of Trey Lightforge (5385) follows Retribution of the Light (5204), accepted after Arko'narin's escort (5203) on 03-winterspring and deferred to 06-silithus at 59+ so Rakaiah (56) is safe solo; a fresh character starting at 06 without 5204 skips it via when onquest 5204,5242.",
-				"issue": "-"
-			},
-			{
-				"q": 4507,
-				"guide": "forever/alliance/50-60/06-silithus",
-				"reason": "Alliance 50-60 rework (2026-12-11): Pawn Captures Queen (4507, Gorishi Hive Queen 56) follows Bungle in the Jungle (4496) completed on 03-winterspring at 52-53 and is worked on 06-silithus at 59+ via when turnedin 4496; a fresh character starting at 06 without 4496 skips it cleanly.",
 				"issue": "-"
 			},
 			{
@@ -19071,6 +19077,24 @@
 				"q": 2661,
 				"guide": "forever/alliance/40-50/07-un-goro-crater",
 				"reason": "Delivery for Marin follows Sprinkle's Secret Ingredient (2641), taken on 40-50/04-tanaris and gathered in 40-50/05-the-hinterlands; a character starting at 40-50/07 without 2641 skips Sprinkle's hand-in.",
+				"issue": "-"
+			},
+			{
+				"q": 88812,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): Reclaiming Ravencrest (88812, level 55) follows Slay the Spitelash (88807) from 01-burning-steppes and is worked on 06-silithus's Azshara pass at 58+ so the 53-55 Spitelash naga are safe solo; a fresh character starting at 06 without 88807 skips it cleanly via when turnedin 88807.",
+				"issue": "-"
+			},
+			{
+				"q": 89038,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): A Monumental Task (89038, level 55) and Saria Fairmoon's finale (89053 -> 89470) follow Murloc Thieves (89037) from 01-burning-steppes and are batched with Reclaiming Ravencrest (88812) at Ravencrest Monument on 06-silithus at 58+; a fresh character starting at 06 without 89037 skips it cleanly via when turnedin 89037.",
+				"issue": "-"
+			},
+			{
+				"q": 86752,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): Report to Rageroar (86752) -> Missing Blackmaw Scouts (86791) -> Master Feardred (86777) / Thinning Their Forces (86792) follow The Legashi Threat (86746) from 01-burning-steppes and are batched with Ursolan and the Legashi Cauldron on 06-silithus at 58+; a fresh character starting at 06 without 86746 skips it cleanly via when turnedin 86746.",
 				"issue": "-"
 			}
 		]

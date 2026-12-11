@@ -156,6 +156,13 @@ step Daryn Lightwind
   turnin 2944
   accept 2943                         -- Return to Troyas: Feathermoon Stronghold, next on this guide
 
+step Daryn Lightwind: Return to Troyas
+  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart.
+  when turnedin 2944
+  when available 2943
+  zone Teldrassil
+  accept 2943                         -- Return to Troyas: Feathermoon Stronghold, next on this guide
+
 step Portal to Darnassus
   zone Teldrassil
   goto 55.9,89.3 "Portal to Darnassus"
@@ -178,13 +185,6 @@ step Jenal
   tip Jenal waits in the Cenarion Enclave, west of the druids' building.
   turnin 3764                         -- Jenal, in the Cenarion Enclave: Un'Goro Soil
 
-step Jenal: Un'Goro Soil
-  zone Darnassus
-  when !turnedin 3764
-  when !onquest 3764
-  tip Jenal waits in the Cenarion Enclave: take Un'Goro Soil now if you didn't have it at 47, and hand it in on the Plaguelands guide's Darnassus stop after Un'Goro.
-  accept 3764                         -- Jenal, in the Cenarion Enclave
-
 # Fandral (at the top) and Mathrengyl (upstairs) stand in the druids' building, and the walking maps have no way up
 # inside it: the arrow led onto a ledge outside, behind the wall, from the ground and from each other's floor alike
 # (#1338). Before each of them, a goto at the building's door on its south side, 35.8,11.6 (players' recordings walk
@@ -194,8 +194,16 @@ step Cenarion Enclave
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
+step Arch Druid Fandral Staghelm: Un'Goro Soil
+  zone Darnassus
+  when !turnedin 3764
+  when !onquest 3764
+  tip Fandral stands at the top of the druids' building: take Un'Goro Soil now if you didn't have it at 47, collect twenty soil on the Un'Goro loop next guide, and hand it in on the Plaguelands guide's Darnassus stop.
+  accept 3764                         -- Arch Druid Fandral Staghelm, upstairs
+
 step Arch Druid Fandral Staghelm
   zone Darnassus
+  when turnedin 3764
   tip Fandral stands at the top of the druids' building; Mathrengyl, next, is lower down inside it.
   accept 3781                         -- Arch Druid Fandral Staghelm, upstairs
 
@@ -204,10 +212,14 @@ step Cenarion Enclave
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
-step Mathrengyl Bearwalker
+step Mathrengyl Bearwalker: Morrowgrain Research
   zone Darnassus
+  when onquest 3781
   turnin 3781                         -- Mathrengyl Bearwalker, upstairs
   note Mathrengyl's next task grows ten Morrowgrain from a pouch over several hours: skip it.
+
+step Mathrengyl Bearwalker
+  zone Darnassus
   turnin 92345                        -- Mathrengyl Bearwalker, upstairs
   train class only Druid              -- Ironforge has no druid trainer
 
