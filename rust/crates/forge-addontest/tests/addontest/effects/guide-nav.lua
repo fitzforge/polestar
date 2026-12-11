@@ -183,6 +183,9 @@ return {
 		["nav.nearbyButton"] = function() local b = Polestar.UI.GuideFrame.nearbyButton; return b ~= nil and b:IsShown() and true or false end,
 		-- The game's own waypoint, mirrored from the goal.
 		["nav.blizzardWaypoint"] = function() target("Pinned " .. stub.now); return pin and pin[1] or false end,
+		-- The game's marker (nav.gameMarker): the game's own pin where the arrow leads (the leg's stop: the dock),
+		-- which the game draws its marker for.
+		["nav.gameMarker"] = function() target("Marked " .. stub.now); return pin and pin[1] or false end,
 		-- The ground trail's own switch for it (the Ground trail page): with the trail on, the same pin, whatever
 		-- the row above says.
 		["nav.worldTrailWaypoint"] = { with = { ["nav.worldTrail"] = true }, probe = function()

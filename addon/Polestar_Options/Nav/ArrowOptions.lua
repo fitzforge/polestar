@@ -1,5 +1,5 @@
 -- The settings window's Arrow page (look group, key "arrow"): the waypoint
--- arrow's style, size, colours, glow, arrival, text and when it shows, every
+-- arrow's style, theme, size, colours, glow, arrival, text and when it shows, every
 -- row with real effect on the live arrow (Nav/Arrow.lua reads them on
 -- SETTING_CHANGED and repaints in place).
 --
@@ -47,7 +47,7 @@ local Ref = W.Ref
 -- its real size, a label under each. Look: on its way, closing in (the near
 -- colour), arrived (its ring breathing while it shows), in combat (the
 -- combat opacity); Text one dial on its way, its distance, label and time
--- lines.
+-- lines; Dedicated theme on its way, closing in, arrived.
 local STATE = {
 	travel = { state = "travel", angle = 0.6, dist = 420, eta = 95, label = L["On its way"] },
 	near = { state = "travel", angle = -0.3, dist = 40, eta = 9, label = L["Closing in"], near = true },
@@ -57,11 +57,12 @@ local STATE = {
 local TABS = {
 	look = { "travel", "near", "arrived", "combat" },
 	text = { "travel" },
+	theme = { "travel", "near", "arrived" },
 }
 -- What each setting lights on a band: kind -> the parts of its dials.
 local LIGHTS = {
 	holders = { "nav.arrow", "nav.arrowScale", "nav.arrowAlpha", "nav.hideArrowWithGuide", "nav.arrowNoTarget" },
-	dials = { "nav.arrowStyle", "nav.arrowGlowStrength", "nav.arrowGlow" },
+	dials = { "nav.arrowStyle", "nav.arrowGlowStrength", "nav.arrowGlow", "nav.arrowTheme", "nav.arrowScheme" },
 	far = { "nav.arrowColor" },
 	near = { "nav.arrowNearColor", "nav.arrowNearRange" },
 	moving = { "nav.arrowTurn" },
@@ -145,7 +146,7 @@ local function buildBand(view, which)
 	local snap, gap = Preview.Snap, Preview.STATE_GAP
 	function f:Content()
 		Arrow.ReadLook(lk)
-		local style = Arrow.StyleFor(ns.Get("nav.arrowStyle"))
+		local style = ns.Get("nav.arrowStyle")
 		local g0 = clamp(ns.Get("nav.arrowScale"), 0.5, 2, 1) * self:TrueScale()
 		local alpha = clamp(ns.Get("nav.arrowAlpha"), 0.1, 1, 1)
 		local fight = clamp(ns.Get("nav.arrowCombatAlpha"), 0, 1, 1)
@@ -173,35 +174,60 @@ end
 
 local function buildLookBand(view) return buildBand(view, "look") end
 local function buildTextBand(view) return buildBand(view, "text") end
+local function buildThemeBand(view) return buildBand(view, "theme") end
 -- The previews, for the tests: ArrowPreview(parent) the Look tab's (every
 -- state), ArrowTextPreview the Text tab's -> f.
 Nav.ArrowPreview = buildLookBand
 Nav.ArrowTextPreview = buildTextBand
 
 ---------------------------------------------------------------------------
--- Style cards: each a sandbox dial in that style, pointing ahead-left.
+-- Style and theme cards: each a sandbox dial pointing ahead-left, a style
+-- card's in its style and the arrow's theme, a theme card's in the arrow's
+-- style and its theme. Each draws in the other's setting: both repaint as
+-- either changes, and on every theme change.
 ---------------------------------------------------------------------------
 
 local cardLook = {}
-local function paintCard(c)
+local function paintStyleCard(c)
 	Arrow.ReadLook(cardLook)
-	Arrow.PaintDial(c.dial, cardLook, Arrow.StyleFor(c.value), "travel", 0.5, 400)
+	Arrow.PaintDial(c.dial, cardLook, c.value, "travel", 0.5, 400)
+end
+local function paintThemeCard(c)
+	Arrow.ReadLook(cardLook)
+	cardLook.theme = c.value ~= "" and c.value or nil
+	Arrow.PaintDial(c.dial, cardLook, ns.Get("nav.arrowStyle"), "travel", 0.5, 400)
+end
+local function paintCard(c)
+	c.paint(c)
 	c.dial.distText:Hide()
 	c.dial.labelText:Hide()
 	c.dial.etaText:Hide()
 end
 
-local function drawCard(card, value)
+-- The cards' holders (holder:Refresh() paints its card): those on screen
+-- repaint at once, the others as they next show (W.RefreshShownAll), so a
+-- reset or a profile switch on another page paints none of them.
+local cards = setmetatable({}, { __mode = "k" })
+ns.On("SETTING_CHANGED", function(path)
+	if path == "nav.arrowStyle" or path == "nav.arrowTheme" or path == "nav.arrowScheme" or path == "nav" or path == "" then
+		W.RefreshShownAll(cards)
+	end
+end)
+
+local function drawCard(card, value, paint)
 	local c = card.psArrow
 	if c then
-		c.value = value
+		c.value, c.paint = value, paint
 		paintCard(c)
 		return
 	end
 	local holder = CreateFrame("Frame", nil, card)
 	holder:SetSize(Arrow.WIDTH, Arrow.HEIGHT)
-	c = { holder = holder, dial = Arrow.BuildDial(holder), value = value }
+	c = { holder = holder, dial = Arrow.BuildDial(holder), value = value, paint = paint }
 	card.psArrow = c
+	local function repaint() paintCard(c) end
+	holder.Refresh = repaint
+	cards[holder] = true
 	local function fit()
 		local h = card:GetHeight() or 0
 		local s = h > 0 and min(1.2, h * 0.6 / (Arrow.DIAL * 1.4)) or 0.8
@@ -213,7 +239,7 @@ local function drawCard(card, value)
 	card:HookScript("OnSizeChanged", fit)
 	fit()
 	-- Theme changes (the skin, the arrow colours) repaint it.
-	W.Painter(holder, function() paintCard(c) end)
+	W.Painter(holder, repaint)
 end
 
 local function styleChoices()
@@ -221,8 +247,34 @@ local function styleChoices()
 		{ value = "skin", label = L["The skin's arrow"] }, { value = "3d", label = L["3D"] }, { value = "flat", label = L["Flat"] },
 		{ value = "halo", label = L["Halo"] }, { value = "hearth", label = L["Hearth"] },
 	}
-	for _, c in ipairs(list) do c.draw = drawCard end
+	for _, c in ipairs(list) do c.draw = function(card, v) drawCard(card, v, paintStyleCard) end end
 	return list
+end
+
+-- The arrow's skin (nav.arrowTheme): the windows' (the default), or any skin
+-- installed; a skin addon's folder in its tooltip.
+local function themeChoices()
+	local list = { { value = "", label = L["The windows' skin"] } }
+	for _, c in ipairs(Theme.SkinChoices()) do
+		list[#list + 1] = { value = c.value, label = c.text, tip = c.addon and string.format(L["From the addon %s"], c.addon) or nil }
+	end
+	for _, c in ipairs(list) do c.draw = function(card, v) drawCard(card, v, paintThemeCard) end end
+	return list
+end
+
+local function schemeChoices()
+	local list = { { value = "", label = L["The windows' scheme"] } }
+	for _, c in ipairs(Theme.SchemeChoices()) do list[#list + 1] = { value = c.value, label = c.text } end
+	return list
+end
+
+-- A scheme only colours a look drawn on Polestar's own that brings none of its own (as the Theme page's).
+local function schemeOff()
+	local theme = ns.Get("nav.arrowTheme")
+	if not (Theme.DrawAs and type(theme) == "string" and theme ~= "") then theme = nil end
+	local function off() return Theme.SkinKey() ~= "polestar" or (Theme.SkinScheme ~= nil and Theme.SkinScheme() ~= nil) end
+	if not theme then return off() end
+	return Theme.DrawAs(theme, nil, off)
 end
 
 local function fontChoices()
@@ -401,6 +453,19 @@ local SPECS = {
 					search = "backing opacity, backing transparency, plate opacity, darker, lighter",
 					help = L["How dark the plate is."] },
 			} },
+	} },
+	-- Dedicated theme: the arrow in a skin of its own (its colours, dart, glow
+	-- and fonts); the windows, pins and route lines keep theirs.
+	{ page = PAGE, tab = L["Dedicated theme"], section = L["Theme"], preview = buildThemeBand, controls = {
+		{ kind = "cards", key = "nav.arrowTheme", label = L["Skin"], wide = true, new = "0.4.5",
+			search = "arrow theme, arrow skin, arrow look, dedicated theme, different skin, own skin, arrow colours, halo, hearth, blizzard, classic, forever",
+			help = L["The skin the arrow is drawn in: its colours, dart, glow and text. The windows' (the default), or another, so the arrow keeps one look whatever skin the windows wear."],
+			choices = themeChoices },
+		{ kind = "dropdown", key = "nav.arrowScheme", label = L["Scheme"], new = "0.4.5",
+			search = "arrow scheme, arrow colour scheme, dusk, night, graphite, darker arrow",
+			help = L["The colour scheme the arrow is drawn in, on Polestar's own look: the windows' (the default), or another. A skin that brings its own colours greys this out."],
+			disabled = schemeOff,
+			choices = schemeChoices },
 	} },
 }
 

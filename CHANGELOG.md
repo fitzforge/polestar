@@ -1,5 +1,134 @@
 # Changelog
 
+## 0.4.5.2 (2026-12-11)
+
+### For players
+
+- Reporting a player from chat no longer throws a Lua error blamed on
+  Polestar. Polestar's logo on its party chat lines now sits beside the
+  sender's name, and the line itself shows as the game sends it, with the
+  game's star: swapping the logo into the line left the game's chat history
+  unable to remove a reported player's lines (thanks joshvette001, #4684).
+- The target list's 3D portraits now fade with their rows: with the buttons'
+  Combat opacity at 0%, the creature faces no longer stay on screen in a fight
+  after the names are gone (thanks MCFBrandao and Guso).
+- Lanterns primary buttons (such as Open in new tab) no longer draw the
+  Polestar house skin's straight top highlight line across their rounded pill
+  caps, and Lanterns pill button rims now match in thickness around the caps
+  and edges (thanks Lele, #5869).
+- Protection Warriors no longer see off-hand weapons (or one-hand weapons in
+  the off-hand slot) flagged as upgrades over a shield after learning Dual
+  Wield (thanks Pontus, #5928).
+- Profession guides: a train step with a trainer for each faction shows your
+  own faction's trainer. Below the level the step needs, an Alliance
+  character's Train Expert Tailoring row said Undercity, and a click on it
+  pointed the arrow there (thanks haax, #5944).
+- Quest tooltips: a mob whose objective is not a kill shows the quest log's
+  words instead of Kill: Kodo Roundup's kodos read Kodos Tamed (thanks
+  Tiken54).
+- Fixed **While you're here** duplicating the current step's quest when that
+  step uses a `complete` objective and its turn-in step waits for completion
+  (thanks imp).
+- Key binding rows in Settings now accept mouse wheel scrolling (`Mouse Wheel
+  Up` / `Mouse Wheel Down`, with or without modifiers) and extra mouse buttons
+  (middle click, Button 4/5) (thanks Kars).
+- The guide no longer ignores quest accepts, hand-ins and quest log changes
+  until a /reload after some logins: when the guide's next update was never
+  run, it is started again within a second (thanks thmastin, #5999).
+- Minimap route lines and pins now follow resized, rescaled and extended-zoom
+  minimaps, keep starting at the player after straying off the walk, and
+  standing above Undercity or under Thunder Bluff no longer routes through the
+  elevators when the client reports no height (thanks Giribaldi_TTV).
+- Profession guides: a gathering-area material whose remaining count is
+  already in your bank or mail now leads to the banker or mailbox with the
+  Take label instead of listing the gathering spots or mixing their area names
+  onto the route (thanks Typical Villain, #6049).
+- Classic look: the right side of the guide menu and of Lookup now has the
+  window's own dark ground instead of a navy panel.
+- In a group, Polestar no longer auto-accepts any escort quest, also one your
+  current guide doesn't hold (a follow-up from another guide, say), so the
+  group can all take it before the escort sets off.
+- Fishing: fixed fishing pool markers off Ratchet and the Barrens coast (and
+  across Loch Modan, Westfall, Darkshore, Silverpine Forest, and Stonetalon
+  Mountains) so wrong pool types no longer appear and hovering shared pool
+  spots lists every pool that can spawn there (thanks badwater37).
+- The WoW Forever look is back to how it looked in 0.4.4: the guide window,
+  its tabs and buttons, the Settings window, the menus and the buttons.
+- Gear advice now defaults to **Dungeon** stat weights across all level bands
+  (Dungeon DPS, Dungeon Tank, and Dungeon Healing) and adds a **Weight mode**
+  dropdown under Settings > Questing > Rewards & gear > Gear advice to switch
+  between **Dungeon**, **Questing**, and (for Druids, Paladins, Priests, and
+  Shamans) off-spec **Healing**.
+- Druids can now choose **Feral (Bear)** in Stat weights for tanking in both
+  Dungeon and Questing modes without affecting automatic talent detection.
+- Polestar no longer auto-injects synthetic Haste, Expertise, or Armor
+  Penetration weights onto built-in specs; imported Pawn scales with those
+  ratings continue to score items normally.
+- Protection Warriors in Dungeon mode now compare one-handed weapons against
+  the main hand only and no longer receive off-hand weapon recommendations in
+  place of a shield.
+- Fixed the ground trail collapsing to a short stub after moving the camera on
+  multi-leg routes (such as crossings, bridges, portals, boats, and flights)
+  by keeping Polestar's map pin placed on and tracking the current leg's stop
+  (#5889, thanks cmcawesome).
+- Fixed the ground trail dropping out or floating over docks and piers built
+  above water (such as Booty Bay) by filtering water surfaces out while dry
+  and bridging narrow gaps over water (#5887, thanks bron).
+- The ground trail now anchors and clips to the 3D world viewport instead of
+  the full screen, so addons that shrink or shift the game view (such as
+  Offhand) keep the trail aligned on the play screen.
+- Group Finder now searches, lists, and replies strictly for open quests on
+  your current guide step (explicit single-quest searches still work), names
+  the current step's quest(s) in the panel, defaults to Same zone only,
+  auto-groups only with players in your zone within 350 yards via a private
+  position check, and pauses completely while on a flight path.
+- Hand in your finished quests no longer routes you to turn-ins inside a
+  dungeon while you are outside it, listing them as a note instead (thanks
+  imp).
+- Lookup's nearest-spawn search keeps fast cross-continent routes (boats,
+  portals, and Hearthstone) while pricing only a few spawns per dropper, and
+  item tooltips find the closest spawn faster.
+- Leveling up defers and coalesces dungeon-line and heads-up updates off the
+  level-up frame to reduce level-up hitches.
+- A kill or a loot that moves a goal on stutters less: the guide window
+  redraws on the frame after the guide is checked, not in the same one, and
+  once however many updates that frame brought.
+- Choosing Russian, Korean or Chinese in the Language setting on a client of
+  another language no longer draws Polestar's text as boxes: it uses the
+  game's font for that language, as that language's client does, in the
+  windows, the arrow and the map labels (#5853).
+- Lanterns look: the outline of a selected tab or a button is as thin at its
+  rounded ends as along its top and bottom (thanks Leon-Duif).
+- The level estimate for a route no longer counts the kills it asks for after
+  you reach level 60: they give no XP, so the "XP from kills" figure on a
+  route that ends at the cap was too high.
+- World map pins and route lines now keep their size when a map addon zooms
+  the map canvas directly, and minimap pins and route lines pause drawing
+  while the minimap is faded to invisible and resume as soon as it becomes
+  visible again.
+- Long Discord bug reports now keep your list of other addons by compacting
+  slow-login timings to one line and dropping login and perf timings before
+  shortening the addon list.
+- Gaining two levels in one fight no longer loses the first level's new
+  spells from the level-up card: it now lists the spells of both once the
+  fight ends.
+- Guide window: with the tabs down the left side, the window's left edge no
+  longer shows a bright white line after you leave the transparent style; the
+  line beside the strip keeps its own faint colour.
+- Ground trail: after you swing the camera round with a controller's right
+  stick before the game's waypoint marker has been in view, the trail swings
+  back behind you as you run, instead of staying turned to one side.
+- Travel planner: same-zone walks in curved zones like Felwood, Thousand
+  Needles and Feralas are no longer penalized as crossing neighbouring
+  higher-level zones, and standing on an unmapped spot no longer sends you
+  on a flight detour slower than walking directly.
+- Shirts and tabards no longer show a Disenchants into line on their tooltip
+  or get offered for disenchanting from your bags.
+- Bag-space cleanup no longer marks a quest-provided item for an active
+  quest in your log as a deletable leftover.
+- Reopening a Lookup guide for an NPC you already visited earlier now resets
+  the step instead of opening already complete.
+
 ## 0.4.5.1 (2026-12-10)
 
 ### For players

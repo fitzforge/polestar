@@ -153,3 +153,39 @@ emit({ seen = seen, tip = { tr, tg, tb }, own = { cr, cg, cb } })
 	assert_eq!(out["seen"][0], out["tip"], "the tooltip's lifted ink: {out}");
 	assert_ne!(out["tip"], out["own"], "Vellum's own dim ink, which would not read there: {out}");
 }
+
+#[test]
+fn turning_off_disenchant_tooltip_hides_the_line() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: ITEMS.into(),
+		addons: vec![Addon::name("Polestar")],
+		login: true,
+		script: r#"
+local P = Polestar
+stub.world.learnSkill(333, "Enchanting", 1, 75)
+local function line()
+	GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
+	GameTooltip:ClearLines()
+	P.Hooks.OnItemTooltip(GameTooltip, { id = 9001 })
+	for _, l in ipairs(GameTooltip.lines) do
+		if l:find("Disenchants into", 1, true) then return l end
+	end
+	return ""
+end
+local on = line()
+P.Set("qol.disenchantTooltip", false)
+local off = line()
+P.Set("qol.disenchantTooltip", true)
+local back = line()
+emit({ default = P.GetDefault("qol.disenchantTooltip"), on = on, off = off, back = back })
+"#
+		.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["default"], true);
+	assert_eq!(out["on"], "Disenchants into: 1\u{2013}2 Seltsamer Staub (or 1\u{2013}2 Lesser Magic Essence)");
+	assert_eq!(out["off"], "", "hidden when qol.disenchantTooltip is off");
+	assert_eq!(out["back"], out["on"], "restored when turned back on");
+}
