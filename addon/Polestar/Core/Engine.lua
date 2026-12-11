@@ -17479,7 +17479,7 @@ Own.HERE_INDEX_RETRY = 10 -- seconds before an index with goals of maps not know
 function Own.hereGoalsOn(c)
 	local idx = Own.hereIndex[guide]
 	if not idx or (idx.unplaced and GetTime() - idx.at >= Own.HERE_INDEX_RETRY) then
-		idx = { at = GetTime(), unplaced = false, by = {}, uses = {}, worked = {} }
+		idx = { at = GetTime(), unplaced = false, by = {}, uses = {}, worked = {}, completed = {} }
 		local verbs = Own.HERE_VERBS
 		for s, step in ipairs(guide.steps) do
 			for g, goal in ipairs(step.goals) do
@@ -17492,6 +17492,7 @@ function Own.hereGoalsOn(c)
 					items[goal.item] = true
 				end
 				if goal.quest and verbs[goal.t] then idx.worked[goal.quest] = true end
+				if goal.quest and goal.t == "complete" then idx.completed[goal.quest] = true end
 				if goal.map and goal.quest and goal.x and goal.y and not goal.candidates
 					and (verbs[goal.t] or goal.t == "turnin" or goal.t == "accept" or (goal.t == "complete" and not goal.escort))
 					-- A use its field goal counts is listed by that goal (Own.useCompanion).
@@ -18539,17 +18540,17 @@ Own.OFF_STEP = -4
 Own.offGoals, Own.offMap = {}, nil -- quest * 100 + line -> goal | false; the map
 
 -- Whether a step of the loaded guide from the live step on works quest q for
--- the character (a kill, collect, interact or use of it).
+-- the character (a kill, collect, interact, use or complete of it).
 function Own.workedAhead(q, live)
 	-- The guide's index of the quests it works anywhere (Own.hereGoalsOn): most held quests are none of them.
 	local idx = Own.hereIndex[guide]
-	if idx and idx.worked and not idx.worked[q] then return false end
+	if idx and idx.worked and not idx.worked[q] and not (idx.completed and idx.completed[q]) then return false end
 	local steps = guide.steps
 	for s = live, #steps do
 		local step = steps[s]
 		if stepApplies(step) and not isSkipped(s) then
 			for _, goal in ipairs(step.goals) do
-				if goal.quest == q and Own.HERE_VERBS[goal.t] and goalApplies(goal) then return true end
+				if goal.quest == q and (Own.HERE_VERBS[goal.t] or goal.t == "complete") and goalApplies(goal) then return true end
 			end
 		end
 	end
