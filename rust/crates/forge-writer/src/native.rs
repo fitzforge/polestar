@@ -8,7 +8,7 @@ use crate::RunOpts;
 use crate::RunOutput;
 use forge_core::frames::MapFrames;
 use forge_world::atlas::{GridSubzones, SubzoneOf};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 
@@ -385,19 +385,24 @@ pub fn run_paths(pin: &PathInputs, opts: &RunOpts, cache: &SharedCache) -> Resul
 			.map(|x| x.get("c").num() as i64)
 	};
 	let lands = crate::post::Lands { zone: &zone_land, map: &map_land, node: &node_land };
-	// Read the labels after placement, before the repair can add or move any.
-	let mut label_guides: BTreeMap<String, Vec<String>> = BTreeMap::new();
-	let mut diagnostics = forge_guide::diag::Diagnostics::new();
-	for (rel, text) in &ro.tree {
-		let guide = forge_guide::parse::parse_guide(text, rel, &mut diagnostics);
-		for step in guide.get("steps").items() {
-			if let Some(label) = step.get("label").as_str() {
-				label_guides.entry(label.to_string()).or_default().push(rel.clone());
-			}
+	// A local target moved only if its source lost the name and another guide gained it.
+	// An unchanged label of the same name in another guide is unrelated.
+	let labels = |rel: &str, text: &str| -> BTreeSet<String> {
+		let guide = forge_guide::parse::parse_guide(text, rel, &mut forge_guide::diag::Diagnostics::new());
+		guide.get("steps").items().iter().filter_map(|step| step.get("label").as_str().map(str::to_owned)).collect()
+	};
+	let mut lost = BTreeMap::<String, Vec<&String>>::new();
+	let mut gained = BTreeSet::new();
+	for rel in &written {
+		let before = guides.get(rel).map(|text| labels(rel, text)).unwrap_or_default();
+		let after = labels(rel, &ro.tree[rel]);
+		gained.extend(after.difference(&before).cloned());
+		for label in before.difference(&after) {
+			lost.entry(label.clone()).or_default().push(rel);
 		}
 	}
 	for rel in &written {
-		let label_moved = |label: &str| label_guides.get(label).is_some_and(|files| !files.contains(rel));
+		let label_moved = |label: &str| gained.contains(label) && lost.get(label).is_some_and(|sources| sources.as_slice() == [rel]);
 		let text = crate::post::along_before_label(&ro.tree[rel], label_moved);
 		let (text, hops) = crate::post::flight_hops(&text, route.faction.as_deref(), &lands);
 		ro.log.extend(hops.into_iter().map(|h| format!("{rel}: {h}")));
