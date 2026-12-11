@@ -3996,6 +3996,196 @@
 					"ref": "npcs.json map 1416: Syndicate Sentry (2242, level 36-37) at 57.3,31.0"
 				}
 			]
+		},
+		{
+			"id": "al4050-739-north-entrance",
+			"faction": "Alliance",
+			"quest": 739,
+			"objective": 2,
+			"at": {
+				"map": 1418,
+				"x": 49.7,
+				"y": 64.3,
+				"frame": "era"
+			},
+			"note": "Agmond's End: pin Stonevault Bonebreakers to the northern excavation entrance (49.7,64.3) away from Zaricotl (55-56) on the southern ridge.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Stonevault Bonebreaker (2893) spawns at the northern excavation entrance in data/forever/npcs.json; Zaricotl patrols the southern ridge."
+				}
+			]
+		},
+		{
+			"id": "al4050-95261-paletusk-ridge",
+			"faction": "Alliance",
+			"quest": 95261,
+			"objective": 1,
+			"at": {
+				"map": 2548,
+				"x": 73.1,
+				"y": 34,
+				"frame": "live"
+			},
+			"note": "It Takes Guts: pin Beast Entrails to the Mature Paletusks (37-39) on the western mushroom ridge (73.1,34.0) instead of the pirate cliffs near Gul'gash (49) and Powderfuse Bruisers.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Mature Paletusk spawns in data/forever/npcs.json along the ridge west of the Eastsea camp."
+				}
+			]
+		},
+		{
+			"id": "al4050-94888-south-scouts",
+			"faction": "Alliance",
+			"quest": 94888,
+			"objective": "complete",
+			"at": {
+				"map": 2548,
+				"x": 27.2,
+				"y": 46.7,
+				"frame": "live"
+			},
+			"note": "The Twilight camps: pin scouting to the southern camp perimeter (27.2,46.7) away from Overlord Kilgar (46, elite) and Executioner Morg (46, elite).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Overlord Kilgar and Executioner Morg spawns in data/forever/npcs.json sit north at 27.7,41.5."
+				}
+			]
+		},
+		{
+			"id": "al4050-94907-south-perimeter",
+			"faction": "Alliance",
+			"quest": 94907,
+			"objective": "complete",
+			"at": {
+				"map": 2548,
+				"x": 27.6,
+				"y": 48,
+				"frame": "live"
+			},
+			"note": "The Twilight camps: pin camp clearing to the southern perimeter (27.6,48.0) clear of the elite camp leaders to the north.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Twilight camp non-elite spawns in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-95122-east-ridge",
+			"faction": "Alliance",
+			"quest": 95122,
+			"objective": 1,
+			"at": {
+				"map": 2548,
+				"x": 79.1,
+				"y": 33.8,
+				"frame": "live"
+			},
+			"note": "Unchecked Expansion: pin Eastsea Raiders to the eastern ridge (79.1,33.8) beside the Bombardiers, east of Komuk's western patrol (x<=75.9).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Eastsea Raider (257915) and Komuk (259056) spawns in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-86616-west-soothsayers",
+			"faction": "Alliance",
+			"quest": 86616,
+			"objective": 1,
+			"at": {
+				"map": 1425,
+				"x": 44.6,
+				"y": 65.5,
+				"frame": "era"
+			},
+			"note": "Repurposed Totems: pin Vilebranch Soothsayers to the western foot of the Altar of Zul (44.6,65.5), clear of the level 50 elite keepers on the top and south-east side.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Vilebranch Soothsayer and Qiaga/Morta'gya spawns in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-7728-east-lookouts",
+			"faction": "Alliance",
+			"quest": 7728,
+			"objective": 2,
+			"at": {
+				"map": 1427,
+				"x": 52.5,
+				"y": 58.4,
+				"frame": "era"
+			},
+			"note": "STOLEN: Smithing Tuyere and Lookout's Spyglass: pin Dark Iron Lookouts to the south-eastern ridge (52.5,58.4), clear of the level 48 elite Dark Iron Sentries guarding the four sentry towers.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Dark Iron Lookout (8566) cluster at 51.9-53.6, 58.0-58.8 vs Dark Iron Sentry (8504) towers in data/forever/npcs.json."
+				}
+			]
+		},
+		{
+			"id": "al4050-1108-west-slope",
+			"faction": "Alliance",
+			"quest": 1108,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 47.3,
+				"y": 69.9,
+				"frame": "era"
+			},
+			"note": "Agmond's End: pin Indurium Flakes to the western Stonevault Bonesnapper slope (47.3,69.9), over 100 yards clear of Zaricotl on the eastern ridge.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Stonevault Bonesnapper (2893) spawn at 47.3,69.9 drops Indurium Flake (5797) at 21.0% in data/forever/items.json; 107.2 yd from nearest Zaricotl (2931) point."
+				}
+			]
+		},
+		{
+			"id": "al4050-97617-west-slope",
+			"faction": "Alliance",
+			"quest": 97617,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 47.3,
+				"y": 69.9,
+				"frame": "era"
+			},
+			"note": "Agmond's End: pin remaining Unstudied Artifacts to the western Stonevault Bonesnapper slope (47.3,69.9), over 100 yards clear of Zaricotl.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Stonevault Bonesnapper (2893) spawn at 47.3,69.9 drops Unstudied Artifact (278402) in data/forever/items.json; 107.2 yd from nearest Zaricotl (2931) point."
+				}
+			]
+		},
+		{
+			"id": "al4050-7733-outer-ridge",
+			"faction": "Alliance",
+			"quest": 7733,
+			"objective": 1,
+			"at": {
+				"map": 1444,
+				"x": 52.4,
+				"y": 29.7,
+				"frame": "era"
+			},
+			"note": "Rage Scar Hold: pin Improved Quality to the outer western Rage Scar Yeti (46-47) ridge at 52.4,29.7, over 110 yards clear of the inner-cave Elder Rage Scars (48-49).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Rage Scar Yeti (5296, level 46-47) spawns at 52.38,29.74 and 51.80,30.79 in data/forever/npcs.json; 113.2 yd from nearest Elder Rage Scar (5297, 48-49)."
+				}
+			]
 		}
 	]
 }

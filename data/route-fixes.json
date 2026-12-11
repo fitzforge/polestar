@@ -9510,7 +9510,7 @@
 			{
 				"q": 93584,
 				"size": 3,
-				"why": "Mount Hyjal (both factions): the Blackthorne camps north-east of the Summit of Eternity hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60 elite) in the middle and Ghansurok (61 elite) on the ridge; one recorded player stopped at 1/10. Cult Closure, Twisted Tools, A Thorn in the Paw and Paying Back the Pact (93584, 92533, 93407, 92169) are one group choice; Cleansing Winds (92017) hunts level 58 non-elite hippogryphs and chimaeras on the slopes outside the camps and runs solo."
+				"why": "Mount Hyjal (Alliance, fix round 1, 0.4.0): the Blackthorne camps north-east of the Summit of Eternity hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60 elite) in the middle and Ghansurok (61 elite) on the ridge; one recorded player stopped at 1/10. Cult Closure, Twisted Tools, A Thorn in the Paw, Cleansing Winds and Paying Back the Pact (93584, 92533, 93407, 92017, 92169) are one group choice."
 			},
 			{
 				"q": 95427,
@@ -9657,15 +9657,6 @@
 				"q": 3445,
 				"reason": "Fix round 2026-11-20 (Alliance 40-50): The Sunken Temple is a courier from Angelas Moonbreeze in Feathermoon Stronghold to Marvon Rivetseeker at the Broken Pillar in Tanaris (3,650 XP, minimum level 46): taken on 40-50/03's last Feathermoon stop (level model about 46.6, in a `when level>=46` step) and handed in on 40-50/04's dig stop at the Broken Pillar (about 47.6), two stops the route already makes, instead of on the 50-60 Feralas stop at about 56. Players' recordings (Alliance, all players): taken at 46 and handed in at 48 (25th percentile, 28 and 25 people).",
 				"issue": "-"
-			},
-			{
-				"q": 3444,
-				"reason": "Fix round 2026-11-20 (Alliance 40-60): The Stone Circle (minimum level 46, 4,900 XP, Marvon Rivetseeker's follow-up to The Sunken Temple, no mobs: a stone circle by Ratchet's flight master) is taken where 40-50/04 hands in The Sunken Temple at the Broken Pillar (about 47.6). Fix pass after the audit: 40-50/07's flight from Theramore to Gadgetzan stops at Ratchet for the circle (one more hop on a flight the guide takes anyway) and Marvon takes it on 07's ride south past the Broken Pillar to the Gaping Chasm, at about 49.5, instead of a five-guide carry and a Broken Pillar detour for one quest on 50-60/03 at about 53; 50-60/03 keeps its two `when onquest 3444` steps for a character who arrives with the quest.",
-				"issue": "-",
-				"after": [
-					"turnin",
-					3445
-				]
 			},
 			{
 				"q": 97924,
@@ -12856,12 +12847,18 @@
 			},
 			{
 				"q": 91696,
-				"after": ["turnin", 91698],
+				"after": [
+					"turnin",
+					91698
+				],
 				"reason": "Mount Hyjal (both factions): Open Season (level 58, 6,200 XP) escorts the Barkskin Matriarch out of Deadwood Den and hands in to Brerufa right outside Barkskin Burrow, where the route already turns in three quests. Players' recordings (to 2026-12-11): 22 people handed it in solo with 0 abandons (13 Alliance at median 59.5, 9 Horde at median 59.2)."
 			},
 			{
 				"q": 97010,
-				"after": ["turnin", 97009],
+				"after": [
+					"turnin",
+					97009
+				],
 				"reason": "Mount Hyjal (both factions): Blind Vengeance (level 59, 3,200 XP) follows Maerion's Misery and throws an Explosive Runeshard from the top of the Horde Mage Tower (53.5,33.4) on the way to Mazzogore. Players' recordings (to 2026-12-11): 57 people handed it in solo (27 Alliance at median 59.8, 30 Horde at median 59.2, 1 abandon)."
 			},
 			{
@@ -12870,12 +12867,18 @@
 			},
 			{
 				"q": 96302,
-				"after": ["turnin", 92017],
+				"after": [
+					"turnin",
+					92017
+				],
 				"reason": "Mount Hyjal (both factions): Arch Absolution (level 60, 3,300 XP) follows Cleansing Winds and wards Archimonde's remains (70.7,40.5) with Marn's incense, non-combat and clear of elites. Players' recordings (to 2026-12-11): 44 people handed it in solo with 0 abandons (22 Alliance at median 59.8, 22 Horde at median 59.5)."
 			},
 			{
 				"q": 93568,
-				"after": ["turnin", 93016],
+				"after": [
+					"turnin",
+					93016
+				],
 				"reason": "Shen'dralas (both factions): Partially Digested Collar (level 45, 3,900 XP) drops from level 41-43 Prowlers on the slopes between Evenshade's Overlook and Liranne and turns in at Liranne right after A Brief History Lesson. Players' recordings (to 2026-12-11): 48 people handed it in solo (25 Alliance at median 47.0, 23 Horde at median 47.5, 0 Horde abandons)."
 			},
 			{
@@ -12931,15 +12934,139 @@
 				],
 				"reason": "Strange Alliance (1382, 2,050 XP + Magram kills): taken from Captain Pentigast in Nijel's Point, worked on the north-west edge of Magram Village (32-34 scouts/wranglers) and handed to Uthek the Wise in Gelkis Village on the single Desolace visit (30-40/02) so the late-30s second Desolace revisit can be retired.",
 				"issue": "-"
+			},
+			{
+				"q": 3444,
+				"reason": "Alliance 40-50 route rework: The Stone Circle (4,900 XP, Marvon Rivetseeker's follow-up to The Sunken Temple) is taken at the Broken Pillar on 40-50/04-tanaris and completed on 50-60/03-winterspring's Ratchet and Broken Pillar pass instead of bouncing Theramore -> Ratchet -> Gadgetzan on 40-50/07-un-goro-crater for a single click.",
+				"issue": "-",
+				"after": [
+					"turnin",
+					3445
+				]
+			},
+			{
+				"q": 97420,
+				"reason": "Alliance 40-50 route rework: Reduce, Reuse, Reconcile (2,800 XP, 11 Alliance completions in recordings at 41-45): Gnaz Blunderflame on the Lake Nazferiti loop in 40-50/01-stranglethorn-vale, four crude oil drums right beside Foreman Cozzle's camp.",
+				"issue": "-"
+			},
+			{
+				"q": 1183,
+				"after": [
+					"turnin",
+					1182
+				],
+				"reason": "Alliance 40-50 route rework: Goblin Sponsorship part 5 (700 XP), handed in to Pozzik on 40-50/04-tanaris's Mirage Raceway stop.",
+				"issue": "-"
+			},
+			{
+				"q": 1186,
+				"after": [
+					"turnin",
+					1183
+				],
+				"reason": "Alliance 40-50 route rework: The Eighteenth Pilot (290 XP), handed in to Razzeric beside Pozzik on 40-50/04-tanaris's Mirage Raceway stop.",
+				"issue": "-"
+			},
+			{
+				"q": 1395,
+				"after": [
+					"turnin",
+					1477
+				],
+				"reason": "Alliance 40-50 route rework: Supplies for Nethergarde (2,900 XP, 57 Alliance turn-ins in recordings): lifted skip because 40-50/01-stranglethorn-vale rides straight from Watchmaster Sorigal in Darkshire through the Swamp of Sorrows to Quartermaster Lungertz in Nethergarde Keep well within the 1-hour timer.",
+				"issue": "-"
+			},
+			{
+				"q": 94885,
+				"reason": "Alliance 40-50 route rework: Field Marshal's Log -> Saving Marshal Ryan -> Dying Wish -> Delivering Closure (94885/94887/94892/94893, 13,650 XP, 128 Alliance takes in recordings at 39-42) promoted from optional to main solo route in 40-50/01b-riverglades to replace the level 44 grind.",
+				"issue": "-"
+			},
+			{
+				"q": 96081,
+				"reason": "Alliance 40-50 route rework: Brother Lowley's chain (96081/96082/96083/96084, 6,570 XP, 110 Alliance takes in recordings at 40-42) promoted from optional to main solo route in 40-50/01b-riverglades to replace the level 44 grind.",
+				"issue": "-"
+			},
+			{
+				"q": 95267,
+				"reason": "Alliance 40-50 route rework: The Monster Surfaces (3,450 XP, non-elite level 42 Monstrous Threshadon, 99 Alliance takes in recordings at 42-44) promoted from optional to main solo route in 40-50/01b-riverglades.",
+				"issue": "-"
+			},
+			{
+				"q": 95219,
+				"reason": "Alliance 40-50 route rework: From Port to Port (330 XP, 105 Alliance takes in recordings): Friz's delivery from 40-50/01b-riverglades handed in to Mardrack Greenwell on 40-50/03-feralas's Feathermoon arrival.",
+				"issue": "-"
+			},
+			{
+				"q": 712,
+				"reason": "Alliance 40-50 route rework: Study of the Elements: Rock (3,450 XP + kills, 27 Alliance takes in recordings at 40-48): Greater Rock Elementals (42-44) lie right along Boss Tho'grun's loop in 40-50/02-badlands.",
+				"issue": "-"
+			},
+			{
+				"q": 2741,
+				"reason": "Alliance 40-50 route rework: The Super Egg-O-Matic (4,200 XP, 10 Alliance turn-ins in recordings at 48-49): lifted skip because 40-50/03-feralas's southern mainland loop passes right beside the Hippogryph Egg nests (56.6,75.9) for direct turn-in at Gadgetzan's Egg-O-Matic in 40-50/04-tanaris.",
+				"issue": "-"
+			},
+			{
+				"q": 97536,
+				"reason": "Alliance 40-50 route rework: Gnomish Garbage (2,900 XP, 51 Alliance takes in recordings): non-combat desert drops on the ride between Gadgetzan and Steamwheedle Port in 40-50/04-tanaris.",
+				"issue": "-"
+			},
+			{
+				"q": 95753,
+				"reason": "Alliance 40-50 route rework: Challenge of the Desert Wolf (1,950 XP, 6 Alliance takes in recordings at 48-50): non-combat Odd Totem run right between Sandsorrow Watch and the Broken Pillar in 40-50/04-tanaris.",
+				"issue": "-"
+			},
+			{
+				"q": 2944,
+				"after": [
+					"turnin",
+					2941
+				],
+				"reason": "Alliance 40-50 route rework: The Super Snapper FX (4,400 XP, 56 Alliance takes in recordings): moving Darnassus to the end of 40-50/03-feralas opens 2944 on Gadgetzan's first stop in 40-50/04-tanaris for a non-combat photo of Gammerita on 40-50/05-the-hinterlands's eastern beach.",
+				"issue": "-"
+			},
+			{
+				"q": 86615,
+				"reason": "Alliance 40-50 route rework: Treaty Obligations (490 XP, 47 Alliance takes in recordings at 45-48): Diplomatic Satchel inside Wildhammer Keep right beside Aerie Peak in 40-50/05-the-hinterlands.",
+				"issue": "-"
+			},
+			{
+				"q": 348,
+				"reason": "Alliance 40-50 route rework: Stranglethorn Fever (5,850 XP + kills, 52 Alliance turn-ins in recordings, 36 at 46.5+): promoted from group to solo on 40-50/05-the-hinterlands's Booty Bay stop at 47-48, where the wave gorillas (41-42) and Mokk the Savage (44, non-elite) are four to six levels below the player.",
+				"issue": "-"
+			},
+			{
+				"q": 594,
+				"reason": "Alliance 40-50 route rework: Message in a Bottle (2,900 XP, 24 Alliance turn-ins in recordings): Half-Buried Bottles right on the Wild Shore during 40-50/05-the-hinterlands's Booty Bay stop, handed in to Princess Poobah on Jaguero Isle (skipping elite follow-up 630).",
+				"issue": "-"
+			},
+			{
+				"q": 7729,
+				"reason": "Alliance 40-50 route rework: JOB OPPORTUNITY: Culling the Competition (4,400 XP + kills, 64 completions in recordings): promoted from group to solo on 40-50/06-searing-gorge; Dark Iron Taskmasters (46-47) and Slavers (44-45) are non-elite and replace the artificial Searing Gorge grinds.",
+				"issue": "-"
+			},
+			{
+				"q": 2954,
+				"reason": "Alliance 40-50 route rework: The Stone Watcher (4,700 XP, 21 Alliance turn-ins in recordings at 48-50): non-combat Uldum Pedestal event right south of Thistleshrub Valley on 40-50/07-un-goro-crater.",
+				"issue": "-"
+			},
+			{
+				"q": 7733,
+				"reason": "Alliance 40-50 route rework: Improved Quality (4,400 XP + kills, 27 completions in recordings): lifted from skip and placed after Isle of Dread on 40-50/03-feralas at 46.1+, pinned to the outer western Rage Scar Yetis (5296, level 46-47 at 52.4,29.7, 113 yd clear of the inner-cave Elder Rage Scars 48-49).",
+				"issue": "#1999"
+			},
+			{
+				"q": 4285,
+				"reason": "Alliance 40-50 route rework: The Northern Pylon (3,950 XP): non-combat pylon click moved from 50-60/03-winterspring into 40-50/07-un-goro-crater after Crystals of Power (4284), keeping surroundings within +1.",
+				"issue": "-"
+			},
+			{
+				"q": 4287,
+				"reason": "Alliance 40-50 route rework: The Eastern Pylon (3,950 XP): non-combat pylon click moved from 50-60/03-winterspring into 40-50/07-un-goro-crater after Crystals of Power (4284), keeping surroundings within +1.",
+				"issue": "-"
 			}
 		],
 		"skip": [
-			{
-				"q": 1395,
-				"faction": "Alliance",
-				"reason": "Fix round 2026-11-20 (Alliance 40-50): Supplies for Nethergarde's Crate of Power Stones lasts an hour from Watchmaster Sorigal in Darkshire. 40-50/01 now closes the swamp's quests at Nethergarde Keep at about 41, with the whole swamp between Darkshire and the keep, and 40-50/05 no longer rides Darkshire -> Deadwind Pass -> the swamp -> the Blasted Lands only for it, Thadius Grimshade (2990) and the bloodmage accepts (those two moved to the Burning Steppes guide's Nethergarde and bloodmage stops). No Darkshire stop is left before a Nethergarde visit; 2,900 XP left out instead of a 15-20 minute leg.",
-				"issue": "-"
-			},
 			{
 				"q": 5088,
 				"faction": "Horde",
@@ -13190,12 +13317,6 @@
 				"issue": ""
 			},
 			{
-				"q": 2741,
-				"faction": "Alliance",
-				"reason": "c18 review (Alliance 50-60): the Super Egg-O-Matic's Hippogryph Egg is in southern Feralas, which the Alliance reach only at Feathermoon by boat or at Thalanaar, and v1 drops it for that (06-silithus header: 'Feralas (The Super Egg-O-Matic 2741 ...'). c18 inserted it: a flight to Thalanaar for the egg and a hearth back at 58 (Human 50-60/06-silithus:209-225; Human.json order[2215-2216])",
-				"issue": ""
-			},
-			{
 				"q": 5509,
 				"faction": "Horde",
 				"reason": "Level fit (#977): Invader's Scourgestones (optional) drop from Eastern Plaguelands Scourge of 57 (ground a median 58) at the route's 52.4 (c19r Orc order, 50-60/01-un-goro-crater); no later visit fits while it pays full XP. The writer's level fit leaves it out on its own",
@@ -13377,18 +13498,6 @@
 				"faction": "Alliance",
 				"reason": "Level tidy 0.4.0 (Alliance 40-50, mobs two or more over the player block a solo step; player level = the recorded 25th percentile where 5+ players are recorded, else the calibrated level model): Fuel for the Zapping: Sea Elementals 48-49 and Sea Sprays 47-48 at the Forgotten Coast, three or four over the 45 player there; the later Feralas stop is at about 57.",
 				"issue": "-"
-			},
-			{
-				"q": 7733,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 40-50, mobs two or more over the player block a solo step): Improved Quality: the Rage Scar yetis are 46-49 (Elder Rage Scar 48-49) in the High Wilderness, two or more over the 45 player of the Feralas guide when it was written (Bennistrov's #1999: the guide wanted 47-48 mobs at 43); with the Riverglades and Shen'dralas in the route players end Feralas at about 47, still under the Elder Rage Scars, and the later Feralas stop (50-60/04) is at about 57, nine over the quest.",
-				"issue": "#1999"
-			},
-			{
-				"q": 7735,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 40-50): Pristine Yeti Hide: a drop from the same Rage Scar yetis (46-49), left out with Improved Quality (7733).",
-				"issue": "#1999"
 			},
 			{
 				"q": 2641,
@@ -13639,6 +13748,24 @@
 				"q": 1037,
 				"faction": "Alliance",
 				"reason": "Velinde Starsong and the Caravan Road chain (1037-1043) forced an Auberdine -> Rut'theran -> Darnassus -> Auberdine ping-pong (~6.5m) for 1,200 XP right beside the Menethil boat.",
+				"issue": "-"
+			},
+			{
+				"q": 7735,
+				"faction": "Alliance",
+				"reason": "Level tidy 0.4.0 (Alliance 40-50): Pristine Yeti Hide: rare drop from Rage Scar yetis, left out as optional drop.",
+				"issue": "#1999"
+			},
+			{
+				"q": 1452,
+				"faction": "Alliance",
+				"reason": "Alliance 40-50 route rework: removing the early Southshore and Aerie Peak detour from 40-50/02-badlands moves Rhapsody Shindigger (1451) to 40-50/05-the-hinterlands, after Feralas and Tanaris, with no later Hinterlands visit to turn in Rhapsody's Kalimdor Kocktail (3,600 XP). Keeping it would force an extra 9.4m trip.",
+				"issue": "-"
+			},
+			{
+				"q": 1469,
+				"faction": "Alliance",
+				"reason": "Alliance 40-50 route rework: Rhapsody's Tale (2,700 XP) requires Rhapsody's Kalimdor Kocktail (1452), which is skipped after removing the early Hinterlands detour from 40-50/02-badlands.",
 				"issue": "-"
 			}
 		],
@@ -18250,12 +18377,6 @@
 				"issue": "#2635"
 			},
 			{
-				"q": 1469,
-				"guide": "forever/alliance/40-50/04-tanaris",
-				"reason": "It needs 5 quests from 02-badlands first (Rhapsody's Kalimdor Kocktail (1452), Rhapsody Shindigger (1451), Gryphon Master Talonaxe (1450), To The Hinterlands (1449), In Search of The Temple (1448); about 11,700 XP of work at this visit's level): too long to bring back.",
-				"issue": "#2635"
-			},
-			{
 				"q": 2990,
 				"guide": "forever/alliance/40-50/05-the-hinterlands",
 				"reason": "It only sends the player on to the Blasted Lands (2,100 XP), after two quests at the Witherbark village and the Altar of Zul.",
@@ -18607,6 +18728,18 @@
 				"q": 5385,
 				"guide": "forever/horde/50-60/07-felwood",
 				"reason": "Horde 50-60 fix pass (2026-11-20), the last guide's top-up: the Blood Red Key's chain (5202 -> 5203 -> 5204 -> 5385, 23,350 XP) follows the key's chance drop in Shadow Hold on 05: Arko'narin's escort and Jessir's hand-in there, Rakaiah and Trey's remains on 07's ride north past Jaedenar, Jessir again at 07's last stop. A character who starts at 07 without 5204 has nothing to bring back, so it stays out for them.",
+				"issue": "-"
+			},
+			{
+				"q": 1182,
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale",
+				"reason": "Goblin Sponsorship part 4 needs part 3 (1181) from 30-40/04-stranglethorn-vale (via Ratchet); a character starting at 40-50/01 without 1181 is not offered it and is not sent back to Ratchet for the breadcrumb.",
+				"issue": "-"
+			},
+			{
+				"q": 712,
+				"guide": "forever/alliance/40-50/02-badlands",
+				"reason": "Study of the Elements: Rock (part 3) needs part 2 (711) from 30-40/06-badlands; a character starting at 40-50/02 without 711 is not offered it and does not redo the lower-level rock elementals.",
 				"issue": "-"
 			}
 		]

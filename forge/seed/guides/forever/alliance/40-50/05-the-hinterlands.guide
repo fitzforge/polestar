@@ -9,7 +9,15 @@ next forever/alliance/40-50/06-searing-gorge
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: The Monogrammed Sash (8552).
+# Added here: The Monogrammed Sash (8552), Treaty Obligations (86615, inside Wildhammer Keep), Whiskey Slim's Lost Grog
+# (580, bottles on the eastern beach handed in at Booty Bay), Message in a Bottle (594, Half-Buried Bottle on Wild Shore
+# to Princess Poobah), and The Super Snapper FX (2944, non-combat snapshot of Gammerita on the eastern shore).
+# Stranglethorn Fever (348) now runs solo on the Booty Bay stop at 47-48, where the gorillas (41-42) and Mokk the Savage
+# (44, non-elite) are four to six levels below the player.
+# Order: Rhapsody Shindigger (1451), Troll Necklace Bounty (2880) and Witherbark Cages (2988) now run here on a west loop
+# from Aerie Peak (removing the early Hinterlands detour in 40-50/02 and facing the 45-47 Witherbark trolls at 47+), then
+# open The Altar of Zul (2989) for the east loop. Removed the duplicate Altar of Zul step and shifted the Vilebranch
+# Soothsayers pin west (44.6,65.5) away from the level 50 elite keepers. Rhapsody's Tale (1469) is no longer carried to Stormwind.
 # Hearthstone: set in Ironforge on the training stop, not Booty Bay: the Searing Gorge guide starts with it (and the gryphon to
 # Thelsamar), and the Burning Steppes guide hearths back there twice.
 # Booty Bay at 48: Akiris by the Bundle (617), Zanzil's Secret (621), Voodoo Dues (609), The Bloodsail Buccaneers
@@ -24,16 +32,46 @@ next forever/alliance/40-50/06-searing-gorge
 # hunted, and Supplies for Nethergarde (1395, an hour's crate from Darkshire) is left out. Stormwind flies straight to
 # Booty Bay.
 
-step The Altar of Zul
-  when onquest 2989
-  tip Ride south-east to the Altar of Zul, the stepped Vilebranch temple in the south of the Hinterlands, and climb to the top. Qiaga and Morta'gya the Keeper (elite, 50) stand up there: touch the top and come straight back down.
-  tip Careful: Elite trolls guard the top platform, including Qiaga the Keeper and Morta'gya the Keeper, along with several Vilebranch Soothsayers. The soothsayers cast spells and are linked to the rest of the group.
-  goto 49.0,68.7
-  complete 2989 @49.0,68.7
+step Wildhammer Keep
+  zone The Hinterlands
+  tip Tove Redstone's missing diplomatic satchel lies inside Wildhammer Keep, right beside Aerie Peak.
+  collect 279171 quest 86615 @13.5,42.6 map 1425 -- Diplomatic Satchel
+  turnin 86615                        -- Tove Redstone
+
+step Lost Gryphon Eggs
+  tip Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0.
+  collect 279229 quest 86620 @16.5,50.0 map 1425 -- Lost Gryphon Egg
+
+step Rhapsody Shindigger
+  tip Continue east along the road to Rhapsody Shindigger's camp.
+  turnin 1451
+  note Skip Rhapsody's Kalimdor Kocktail (it sends you back across Kalimdor).
+
+step Witherbark villages
+  tip The first two cages stand together in Zun'watha south of Rhapsody; the third is in Hiri'watha just east. Every Witherbark troll can drop a necklace.
+  tip Careful: Witch Doctor Ti'ik (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: take the necklaces from the trolls outside.
+  interact 144066 quest 2988          -- First Witherbark Cage
+  interact 144067 quest 2988          -- Second Witherbark Cage
+  collect 9259 quest 2880             -- Troll Tribal Necklace
+  interact 144068 quest 2988          -- Third Witherbark Cage
+
+step Aerie Peak
+  tip Return to Aerie Peak to turn in the west loop and pick up The Altar of Zul.
+  turnin 86620                        -- Gryphon Master Talonaxe
+  turnin 2880                         -- Fraggar Thundermantle, inside
+  turnin 2988                         -- Gryphon Master Talonaxe, inside
+  accept 2989                         -- Gryphon Master Talonaxe: The Altar of Zul
 
 step Vilebranch Soothsayers
-  tip The Vilebranch Soothsayers (46-47) walk the ground around the foot of the Altar of Zul: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them: pick those up too. Careful: Qiaga the Keeper and Morta'gya the Keeper (50, elites) stand on the altar's south-east side: take the Soothsayers on its west side, away from them, and stay off the altar.
-  collect 279225 quest 86616 @45.3,66.7 map 1425 -- Vilebranch Totem
+  tip Ride south-east to the west side of the Altar of Zul. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: Qiaga the Keeper and Morta'gya the Keeper (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it.
+  collect 279225 quest 86616 @44.6,65.5 map 1425 -- Vilebranch Totem
+
+step The Altar of Zul
+  when onquest 2989
+  tip Approach the Altar of Zul from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.
+  tip Careful: Elite trolls guard the top platform, including Qiaga the Keeper and Morta'gya the Keeper (50, elites), along with linked Vilebranch Soothsayers.
+  goto 49.0,68.7
+  complete 2989 @49.0,68.7
 
 step Skulk Rock
   tip Ride north to Skulk Rock in the middle of the Hinterlands. Green Sludges and Jade Oozes crawl all around it.
@@ -48,35 +86,27 @@ step OOX-09/HL Distress Beacon
 
 step OOX-09/HL
   when onquest 485,836
-  tip The robot sits at the head of the river west of Skulk Rock. Escort it east to the shore beyond the Overlook Cliffs, then ride back west for Aerie Peak; its reward waits with Oglethorpe Obnoticus in Booty Bay, later in this guide.
+  tip The robot sits at the head of the river west of Skulk Rock. Escort it east to the shore beyond the Overlook Cliffs, then work the eastern beach; its reward waits with Oglethorpe Obnoticus in Booty Bay, later in this guide.
   tip Careful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand.
   turnin 485                          -- Homing Robot OOX-09/HL
   accept 836
   complete 836
 
+step The Overlook Cliffs and eastern beach
+  zone The Hinterlands
+  tip Ride east down to the shore past the Overlook Cliffs. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range and use the Super Snapper FX to take her picture without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach.
+  use 9328 quest 2944.1 @80.4,58.2 map 1425 -- Super Snapper FX on Gammerita: no kill
+  collect 3900 x12 quest 580.1 @78.7,70.6 map 1425 -- Pupellyverbos Port
+
 step Wildkin feathers
   zone The Hinterlands
-  tip Erelas Ambersky's Wildkin Feathers lie on the ground across the Hinterlands, south and east of Aerie Peak, where the owlbeasts roam: pick them up as you ride between the altar and Skulk Rock.
+  tip Erelas Ambersky's Wildkin Feathers lie on the ground across the Hinterlands, south and east of Aerie Peak, where the owlbeasts roam: finish picking them up on the ride back west to Aerie Peak.
   collect 10819 quest 3661                    -- Wildkin Feather
-
-step Lost Gryphon Eggs
-  tip On the way back to Aerie Peak: the lost gryphon eggs lie in the hills just east of the aviary.
-  collect 279229 quest 86620 @16.5,50.0 map 1425 -- Lost Gryphon Egg
 
 step Aerie Peak
   turnin 2881 direct optional -- Inside
   turnin 2877                         -- Fraggar Thundermantle
-  turnin 86620                        -- Gryphon Master Talonaxe
   turnin 86616                        -- Farseer Maret Firetend, just east of the aviary
-
-step The Altar of Zul
-  when onquest 2989
-  tip Ride south-east to the Altar of Zul, the stepped Vilebranch temple in the south of the Hinterlands, and climb to the top. Qiaga and Morta'gya the Keeper (elite, 50) stand up there: touch the top and come straight back down.
-  tip Careful: Elite trolls guard the top platform, including Qiaga the Keeper and Morta'gya the Keeper, along with several Vilebranch Soothsayers. The soothsayers cast spells and are linked to the rest of the group.
-  goto 49.0,68.7
-  complete 2989 @49.0,68.7
-
-step Gryphon Master Talonaxe
   turnin 2989                         -- Gryphon Master Talonaxe, inside
   accept 2990                         -- for Thadius Grimshade at Nethergarde Keep: the Burning Steppes guide hands it in
 
@@ -99,10 +129,6 @@ step Tram to Stormwind
   zone Ironforge
   goto 78.0,51.4 "Tram to Stormwind"
 
-step Brohann Caskbelly
-  zone Stormwind City
-  turnin 1469
-
 step Fly to Booty Bay
   zone Stormwind City
   goto 66.3,62.7 "Stormwind flight master"
@@ -116,10 +142,10 @@ step Booty Bay
   accept 604                          -- Fleet Master Seahorn, top floor
   accept 617                          -- Privateer Bloads
   accept 621                          -- Crank Fizzlebub, inside
+  turnin 580                          -- Whiskey Slim, inside the inn
 
 step Fin Fizracket
-  when group 348
-  tip Group quest: Stranglethorn Fever ends at Witch Doctor Unbagwa in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then Mokk the Savage (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along.
+  tip At 47-48 the gorillas (41-42) and Mokk the Savage (44, non-elite) are well below you: collect ten Gorilla Fangs before triggering Unbagwa's three waves.
   accept 348                          -- Fin Fizracket, beside the inn
 
 step Oglethorpe Obnoticus
@@ -134,10 +160,17 @@ step Oglethorpe Obnoticus
 
 step Wild Shore: kill these as you meet them
   zone Stranglethorn Vale
-  tip The charts and orders lie in the pirate camp on the Wild Shore, just south of Booty Bay; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now.
+  tip The charts and orders lie in the pirate camp on the Wild Shore, just south of Booty Bay; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now. Half-Buried Bottles also wash up along this beach: loot them until you find a Carefully Folded Note for Princess Poobah on Jaguero Isle just off the coast.
   collect 3920 quest 604              -- Bloodsail Charts
   collect 3921 quest 604              -- Bloodsail Orders
   kill 1563 quest 604                 -- Bloodsail Swashbuckler
+  collect 4098 @33.7,75.0 map 1434    -- Carefully Folded Note, from Half-Buried Bottles along the shore
+  accept 594 item 4098
+
+step Princess Poobah
+  zone Stranglethorn Vale
+  tip Swim east across the channel to Jaguero Isle and hand the note to Princess Poobah (skip her follow-up for King Mukla, a level 51 elite).
+  turnin 594                          -- Princess Poobah
 
 step Booty Bay
   turnin 604                          -- Fleet Master Seahorn, top floor
@@ -170,19 +203,16 @@ step Maury and Jon-Jon
   collect 3925 quest 609              -- Jon-Jon's Golden Spyglass, from Jon-Jon the Crow
 
 step Gorilla hills
-  when group 348
   tip Ride back south-east to the Mistvale gorilla hills above Booty Bay. Witch Doctor Unbagwa sits among the gorillas: take ten Gorilla Fangs from the Elder Mistvale Gorillas first.
   collect 2799 x10 -- Gorilla Fang
 
 step Unbagwa's ritual
-  when group 348
   when has 2799 x10
-  tip Hand in the fangs and stay: three waves of gorillas come, Mokk the Savage last.
-  tip Careful: three waves of gorillas come one after another with little rest between, then Mokk the Savage. Start at full health and mana, and stay near Unbagwa. Some classes find it hard alone: a friend makes it easy.
+  tip Hand in the fangs and stay: three waves of gorillas (41-42) come, Mokk the Savage (44) last.
+  tip Careful: three waves come back to back with little rest between: start at full health and mana near Unbagwa.
   turnin 349 direct -- Witch Doctor Unbagwa, inside Spirit Den
 
 step Unbagwa's ritual
-  when group 348
   when turnedin 349
   collect 2797 quest 348              -- Heart of Mokk
 

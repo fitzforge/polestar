@@ -14,112 +14,112 @@
 	"routes": {
 		"Alliance": {
 			"forever/40-50/shendralas": [
-				45.18,
-				45.46
+				45.3,
+				45.66
 			],
 			"forever/50-60/mount-hyjal": [
-				56.1,
-				57.94
+				56.05,
+				58.38
 			],
 			"forever/alliance/02-westfall": [
-				12.08,
-				18
+				11.41,
+				17.94
 			],
 			"forever/alliance/03-darkshore": [
-				16.08,
-				19.52
+				15.59,
+				19.54
 			],
 			"forever/alliance/03-darkshore-return": [
-				21.58,
-				23.45
+				21.31,
+				23.39
 			],
 			"forever/alliance/03-loch-modan": [
-				18.56,
-				22.24
+				18.28,
+				22.19
 			],
 			"forever/alliance/04-redridge-mountains": [
-				25.79,
-				27.66
+				25.46,
+				27.64
 			],
 			"forever/alliance/05-duskwood": [
-				27.32,
-				28.99
+				27.21,
+				28.91
 			],
 			"forever/alliance/06-ashenvale": [
-				22.88,
-				26.22
+				22.64,
+				26.04
 			],
 			"forever/alliance/06-wetlands": [
-				28.68,
-				31.51
+				28.55,
+				30.87
 			],
 			"forever/alliance/07-thousand-needles": [
-				31.28,
-				32.1
+				30.57,
+				31.37
 			],
 			"forever/alliance/30-40/01-hillsbrad-foothills": [
-				31.87,
-				32.89
+				31.1,
+				32.19
 			],
 			"forever/alliance/30-40/02-desolace": [
-				34.5,
-				35.7
+				33.87,
+				35.33
 			],
 			"forever/alliance/30-40/03-ashenvale": [
-				32.67,
-				33.63
+				31.93,
+				33.09
 			],
 			"forever/alliance/30-40/04-stranglethorn-vale": [
-				33.44,
-				34.66
+				32.85,
+				34.09
 			],
 			"forever/alliance/30-40/04b-stranglethorn-vale": [
-				35.56,
-				36.52
+				35.14,
+				36.18
 			],
 			"forever/alliance/30-40/05-arathi-highlands": [
-				36.34,
-				38.14
+				36,
+				37.72
 			],
 			"forever/alliance/30-40/06-badlands": [
-				38.01,
-				38.85
+				37.56,
+				38.56
 			],
 			"forever/alliance/30-40/06b-desolace": [
 				38.41,
 				38.97
 			],
 			"forever/alliance/40-50/01-stranglethorn-vale": [
-				38.82,
-				41.11
+				39.22,
+				41.35
 			],
 			"forever/alliance/40-50/01b-riverglades": [
-				40.98,
-				44.6
+				41.26,
+				44.5
 			],
 			"forever/alliance/40-50/02-badlands": [
-				44.6,
-				45.18
+				44.42,
+				45.02
 			],
 			"forever/alliance/40-50/03-feralas": [
-				45.46,
-				46.28
+				45.31,
+				46.22
 			],
 			"forever/alliance/40-50/04-tanaris": [
-				46.28,
-				47.52
+				46.16,
+				47.29
 			],
 			"forever/alliance/40-50/05-the-hinterlands": [
-				47.52,
-				48.08
+				47.23,
+				48.04
 			],
 			"forever/alliance/40-50/06-searing-gorge": [
-				48.08,
-				49.09
+				47.97,
+				48.85
 			],
 			"forever/alliance/40-50/07-un-goro-crater": [
-				49.09,
-				50
+				48.8,
+				49.67
 			],
 			"forever/alliance/50-60/01-burning-steppes": [
 				50,
@@ -143,37 +143,37 @@
 			],
 			"forever/alliance/dwarf/01-dun-morogh": [
 				1,
-				14.16
+				13.65
 			],
 			"forever/alliance/gnome/01-dun-morogh": [
 				1,
-				14.03
+				13.66
 			],
 			"forever/alliance/human/01-elwynn-forest": [
 				1,
-				12.08
+				11.41
 			],
 			"forever/alliance/nightelf/01-teldrassil": [
 				1,
-				12.94
+				12.83
 			],
 			"forever/alliance/nightelf/02-darkshore": [
-				12.94,
-				15.71
+				12.83,
+				15.69
 			],
 			"forever/alliance/skyborne/01-zephras-isle": [
 				1,
-				14.87
+				15.11
 			]
 		},
 		"Horde": {
 			"forever/40-50/shendralas": [
-				46.69,
-				46.97
+				45.94,
+				46.29
 			],
 			"forever/50-60/mount-hyjal": [
-				56.24,
-				57.98
+				55.97,
+				58.19
 			],
 			"forever/horde/02-the-barrens": [
 				14.79,
