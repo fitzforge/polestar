@@ -367,7 +367,7 @@ emit(ready())
 // right over it, out of the card, "Wailing Caverns  ·  Level 15: come back at 17"; the goal's dim detail in its
 // tooltip. Grow upward keeps the line right over the goal.
 test('super compact: the place and level warning are one plain line right over the goal\'s pill, its detail in the tooltip', () => {
-	const [compact, pill, up] = run(OUTSIDE + `
+	const [compact, pill, up, phase] = run(OUTSIDE + `
 Polestar.Set("ui.shown", true)
 w.level = 15
 Polestar.Dungeons.PickUp("wailing-caverns")
@@ -404,6 +404,16 @@ Polestar.Set("ui.minimalPill", true)
 emit(look())
 Polestar.Set("ui.growUp", true)
 emit(look())
+-- At the floor: what the step does in the warning's place; the way in on the last step; Compact keeps the name.
+w.level = 19
+Polestar.Set("ui.growUp", false)
+local phase = { pickup = look().line }
+E.Goto(#E.GetGuide().steps); stub.advance(0.5)
+phase.enter = look().line
+Polestar.Set("ui.minimal", false)
+GF.Render() GF.Layout()
+phase.compact = plain(GF.RegionFrame("brief").Line.Text:GetText())
+emit(phase)
 `);
 	assert.ok(compact.sub !== '', 'Compact: the goal has a detail line');
 	for (const [name, o] of [['pill', pill], ['grow upward', up]]) {
@@ -413,6 +423,8 @@ emit(look())
 		assert.equal(o.sub, false, `${name}: no detail line under the goal`);
 		assert.ok(o.tip.includes(compact.sub), `${name}: the detail in the goal's tooltip (${o.tip})`);
 	}
+	assert.deepEqual(phase, { pickup: 'Wailing Caverns  ·  Picking up quests', enter: 'Wailing Caverns  ·  Go to the dungeon', compact: 'Wailing Caverns' },
+		'at the floor: what the step does after the place; Compact the name alone');
 });
 
 // The Codex's floor is to a tenth of a level (Maraudon 48.1, Gnomeregan 31.4: players' recorded entries): a level 48

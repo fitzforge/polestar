@@ -81,6 +81,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Color(r.Icon, token)
 	end
 	local function readyText(m) return col("warning", format(L["Level %d: come back at %d"], m.level, m.floor)) end
+	-- What the step does (the brief's phase), after the place in super compact.
+	local PHASE = { pickup = L["Picking up quests"], handin = L["Handing in quests"], enter = L["Go to the dungeon"],
+		before = L["Quests before the run"] }
 
 	---------------------------------------------------------------------------
 	-- brief
@@ -121,9 +124,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			local compact = mode == "compact"
 			f.Art:SetShown(not compact)
 			if compact then
-				-- Super compact: the level warning on the place's line ("ready" leaves its own), over the goal.
-				local ready = GF.StarInRow() and GF.RegionModel("ready")
-				f.Line.Text:SetText(ready and (m.name .. "  \194\183  " .. readyText(ready)) or m.name)
+				-- Super compact: on the place's line, over the goal, the level warning ("ready" leaves its own line),
+				-- else what the step does ("Picking up quests").
+				local mini = GF.StarInRow()
+				local ready = mini and GF.RegionModel("ready")
+				local say = ready and readyText(ready) or (mini and PHASE[m.phase] and col("textDim", PHASE[m.phase]))
+				f.Line.Text:SetText(say and (m.name .. "  \194\183  " .. say) or m.name)
 				return place(f.Line, f, 0, width)
 			end
 			f.Line:Hide()

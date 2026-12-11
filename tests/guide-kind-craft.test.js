@@ -119,34 +119,35 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 		'away from an Auction House the button leads the arrow there');
 });
 
-// Super compact: a get step's regions stand for every goal, on one line with the skill. The star stands on the
-// card's right edge on its middle; the skill's name and value a glyph gap (8) before the star's glyph, the item's
-// count a glyph gap before them, at the count's size; the skill's progress a thin fill along the card's bottom edge,
-// in from the pill's round ends. The meter's own line goes. On the pill bar the card is one pill, the regions on none.
-test('super compact: a get step is one line with the skill before the star, its progress along the bottom edge', () => {
+// Super compact: the skill is a plain line right over the goal, out of the card, as the journey's: its glyph and
+// name, the value and the cap at the right edge, and under them a bar the whole width. The card holds the get step
+// alone: the star on its right edge on its middle, the item's count a glyph gap (8) before the star's glyph, at the
+// skill's numbers' size. On the pill bar the card is one pill; the skill's line on none.
+test('super compact: the skill is a plain line with its bar right over the get step, which is the pill alone', () => {
 	const out = run('Polestar.Set("ui.minimal", true)', `
 local function size(fs) local _, s = fs:GetFont(); return s end
 local function pillOn(f) local pp = rawget(f, "psPill"); return pp and pp.ground.top:IsShown() or false end
 local function bar()
 	GF.Layout(); stub.advance(1); GF.Layout()
-	local card, star = GF.parts.card, GF.mini.Menu
-	local meter, get, sk = GF.RegionFrame("meter"), GF.RegionFrame("get"), GF.miniSkill
+	local card, body, star = GF.parts.card, GF.parts.body, GF.mini.Menu
+	local meter, get = GF.RegionFrame("meter"), GF.RegionFrame("get")
 	local p, rel, rp, x = star:GetPoint(1)
 	local _, _, _, gInset = get:GetPoint(2)
 	local row = get.List[1]
 	local _, _, _, cntX = row.psCountCol:GetPoint(2)
-	local sp, srel, srp, sx = sk.Text:GetPoint(1)
-	local bp, _, _, bx, by = sk.Bar:GetPoint(1)
-	local m = GF.InlineSkill()
+	local _, mrel, _, _, my = meter:GetPoint(1)
+	local _, _, _, _, cy = card:GetPoint(1)
+	local mp, _, mrp, mx = meter.Max:GetPoint(1)
+	local bp, _, _, bx, by = meter.Bar:GetPoint(1)
+	local m = GF.RegionModel("meter")
 	-- From the card's right edge (negative: left of it).
 	local glyph = x - star:GetWidth() / 2 - star.Icon:GetWidth() / 2
 	return { star = p .. " " .. (rel == card and "card" or "other") .. " " .. rp .. " " .. x,
-		skillAt = sp .. " " .. (srel == row.psCountCol and "count" or "other") .. " " .. srp .. " " .. sx,
-		countGap = glyph - (gInset + cntX) - 8 - math.ceil(sk.Text:GetStringWidth()),
-		text = plain(sk.Text:GetText()), sizes = { size(sk.Text), size(row.psCountCol) },
-		shown = { meter:IsShown(), sk:IsShown(), sk.Bar.Fill:IsShown() },
-		fill = { bp, bx, by, sk.Bar:GetWidth() == card:GetWidth() - 2 * bx, math.abs(sk.Bar.Fill:GetWidth() - sk.Bar:GetWidth() * m.frac) < 0.01 },
-		card = pillOn(card), get = pillOn(get) }
+		countGap = glyph - (gInset + cntX),
+		line = { mrel == body, my - meter:GetHeight() == cy, plain(meter.Name:GetText()), meter.Value:GetText(), meter.Max:GetText(), mp .. " " .. mrp .. " " .. mx },
+		bar = { bp, bx, by, meter.Bar:IsShown(), meter.Bar:GetWidth() == card:GetWidth() - 2 * bx, math.abs(meter.Bar.Fill:GetWidth() - meter.Bar:GetWidth() * m.frac) < 0.01 },
+		sizes = { size(meter.Value), size(meter.Max), size(row.psCountCol) },
+		card = pillOn(card), meter = pillOn(meter), get = pillOn(get) }
 end
 local res = {}
 res.slim = bar()
@@ -154,21 +155,19 @@ Polestar.Set("ui.minimalPill", true)
 res.pill = bar()
 Polestar.Set("ui.minimal", false)
 GF.Layout(); stub.advance(1)
-res.full = { GF.RegionFrame("meter"):IsShown(), GF.miniSkill:IsShown() }
+local _, mrel = GF.RegionFrame("meter"):GetPoint(1)
+res.full = mrel == GF.parts.card
 emit(res)`);
 	for (const [name, bar] of [['slim', out.slim], ['pill', out.pill]]) {
 		assert.equal(bar.star, 'RIGHT card RIGHT -11', `${name}: the star on the card's right edge, on its middle`);
-		assert.equal(bar.skillAt, 'LEFT count RIGHT 8', `${name}: the skill a glyph gap after the item's count, on its line`);
-		assert.equal(bar.countGap, 8, `${name}: the skill ends a glyph gap before the star`);
-		assert.equal(bar.text, 'Tailoring  87/150', `${name}: the skill's name and value`);
-		assert.equal(new Set(bar.sizes).size, 1, `${name}: the skill at the count's size (${bar.sizes})`);
-		assert.deepEqual(bar.shown, [false, true, true], `${name}: no meter line; the skill and its fill on the card`);
+		assert.equal(bar.countGap, 8, `${name}: the item's count a glyph gap before the star`);
+		assert.deepEqual(bar.line, [true, true, 'Tailoring', '87', '/150', 'RIGHT TOPRIGHT -14'], `${name}: the skill's line out of the card, right over it, its numbers at the right edge`);
+		assert.deepEqual(bar.bar, ['TOPLEFT', 14, -24, true, true, true], `${name}: under it the bar the whole width, filled to the skill's progress`);
+		assert.equal(new Set(bar.sizes).size, 1, `${name}: the skill's numbers at the count's size (${bar.sizes})`);
 	}
-	assert.deepEqual(out.slim.fill, ['BOTTOMLEFT', 14, 0, true, true], 'the slim bar: the fill on the card\'s bottom, in by its padding');
-	assert.deepEqual(out.pill.fill, ['BOTTOMLEFT', 12, 1, true, true], 'the pill bar: the fill inside the rim, in from the round ends');
-	assert.deepEqual([out.slim.card, out.slim.get], [false, false], 'the slim bar: no pills');
-	assert.deepEqual([out.pill.card, out.pill.get], [true, false], 'the pill bar: one pill, the card\'s');
-	assert.deepEqual(out.full, [true, false], 'the full window: the meter\'s own line again');
+	assert.deepEqual([out.slim.card, out.slim.meter, out.slim.get], [false, false, false], 'the slim bar: no pills');
+	assert.deepEqual([out.pill.card, out.pill.meter, out.pill.get], [true, false, false], 'the pill bar: one pill, the card\'s; the skill\'s line on none');
+	assert.equal(out.full, true, 'the full window: the skill line in the card again');
 });
 
 test('a way row\'s click picks it: the item takes that way, the arrow follows its goal, and the pick is kept', () => {

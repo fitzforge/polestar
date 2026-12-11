@@ -175,10 +175,12 @@ ns.UI.GuideFrame.Part(function(GF)
 	local lifting, lifted = nil, { n = 0 }
 
 	-- Lays region a out `width` wide; one the layout places itself (guidePlace by
-	-- its id) takes no room. -> its height in the card (0: none)
-	local function measure(a, width, m)
+	-- its id) takes no room, nor one super compact lifts out of the card (`full` wide, the card's width, then).
+	-- -> its height in the card (0: none)
+	local function measure(a, width, m, full)
 		local f = a.frame
-		local h = a.def.layout(f, a.model, width, m) or 0
+		local lift = lifting and lifting[a.id] or nil
+		local h = a.def.layout(f, a.model, lift and full or width, m) or 0
 		if h <= 0 then
 			f:Hide()
 			return 0
@@ -201,7 +203,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		f:ClearAllPoints()
 		-- One super compact lifts out of the card, right over it (GF.LiftRegions): no room in the card.
-		local lift = lifting and lifting[a.id] or nil
 		f.psLifted = lift
 		if lift then
 			lifted.n = lifted.n + 1
@@ -238,7 +239,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		for i = 1, active.n do
 			local a = active[i]
 			if not a.after and a.top == top then
-				local h = measure(a, width - inset, m)
+				local h = measure(a, width - inset, m, width)
 				if h > 0 then
 					a.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
 					a.frame:SetPoint("TOPRIGHT", card, "TOPRIGHT", -inset, -y)
