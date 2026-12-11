@@ -5574,6 +5574,67 @@ fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_telepor
 	assert!(!last("valormok").contains("Nyrill"), "never up to Nyrill and down again: {out}");
 }
 
+/// Felwood (Alliance 52, Talonbranch Glade flight path not yet known; Auberdine, Astranaar and Moonglade known):
+/// heading to Golhine the Hooded at Talonbranch Glade (61.95, 24.49) from Irontree Woods, south Felwood (55, 92)
+/// where the straight line clips Mount Hyjal, or the off-mesh spot at (55, 90) must walk directly instead of riding
+/// to Astranaar, flying to Moonglade, and walking back through Timbermaw Hold. Likewise, a level 25 Horde character
+/// in Thousand Needles (63.9, 77.4) heading to Freewind Post without its flight path must walk directly instead of
+/// riding to Gadgetzan, flying to Camp Taurajo, and walking back down the Great Lift.
+#[test]
+fn felwood_and_thousand_needles_walk_directly_instead_of_flying_loop_when_target_fp_unknown() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		local function routeStr()
+			local legs, ci = N.GetRoute()
+			local t, tot = {}, 0
+			for i = ci or 1, #(legs or {}) do
+				local l = legs[i]
+				tot = tot + (l.seconds or 0)
+				t[#t + 1] = l.kind .. (l.kind == "fly" and ">" .. l.from.id .. ">" .. l.to.id or "")
+			end
+			return table.concat(t, ","), tot
+		end
+		local function runCase(fac, lvl, known, map, sx, sy, tx, ty, tz, ticks)
+			w.faction = fac
+			w.setLevel(lvl)
+			local flags = Polestar.CharState().flags
+			flags.taxi, flags.taxiSeen = known, { [0] = true, [1] = true }
+			w.moveTo(map, sx, sy)
+			w.z = 0
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.SetTarget(map, tx, ty, "Target", nil, nil, tz)
+			local init, initS = routeStr()
+			for _ = 1, ticks or 160 do N.Sample(); stub.advance(0.1) end
+			local fin, finS = routeStr()
+			return { init = init, initS = initS, fin = fin, finS = finS }
+		end
+		-- Load Kalimdor's zone tiles before the initial plans so Danger.Along reads real zones on init.
+		C_AddOns.LoadAddOn("Polestar_Nav_Kalimdor")
+		local felKnown = { [26] = true, [27] = true, [28] = true, [49] = true }
+		local tnKnown = { [22] = true, [23] = true, [25] = true, [40] = true, [77] = true, [80] = true }
+		emit({
+			southRoad = runCase("Alliance", 52, felKnown, 1448, 55.0, 92.0, 61.95, 24.49, 569.6),
+			southOff = runCase("Alliance", 52, felKnown, 1448, 55.0, 90.0, 61.95, 24.49, 569.6),
+			irontree = runCase("Alliance", 52, felKnown, 1448, 48.5, 22.5, 61.95, 24.49, 569.6),
+			needles = runCase("Horde", 25, tnKnown, 1441, 63.9, 77.4, 45.02, 49.13, nil, 0),
+		})"#,
+		true,
+	);
+	for k in ["southRoad", "southOff", "irontree", "needles"] {
+		assert_eq!(out[k]["init"], "walk", "{k} initial plan must walk: {out}");
+		assert_eq!(out[k]["fin"], "walk", "{k} measured plan must walk: {out}");
+	}
+	assert!(out["irontree"]["finS"].as_f64().unwrap() < 240.0, "Irontree Woods to Talonbranch Glade under 4 min: {out}");
+	assert!(out["southOff"]["finS"].as_f64().unwrap() < 750.0, "South Felwood walk, not 17 min flight loop: {out}");
+	assert!(out["needles"]["initS"].as_f64().unwrap() < 300.0, "Thousand Needles walk, not 19 min flight loop: {out}");
+}
+
 // #4752 (Rek, Krol'dok Stronghold's pick-up guide): from the mine's mouth players use (27.60,36.84 in the
 // Riverglades), the Ogre Miners' goal was their Codex place, the middle of their spawns (26.6,34.3) with no height:
 // it lies in the rock between the mine's tunnels, where the grid has only the hill's floors (244 to 250), so the
