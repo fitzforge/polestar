@@ -1270,6 +1270,16 @@ L["Go to a place"] = "장소로 이동"
 L["List gear upgrades ahead on your route"] = "경로상의 장비 업그레이드 목록 보기"
 L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "이 가이드의 모든 체크, 건너뛰기, 저장된 단계를 지웠습니다. 받을 수 있는 첫 퀘스트부터 시작합니다."
 L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "전체 초기화: 현재 가이드의 모든 체크와 건너뛰기를 지웁니다. 마지막 퀘스트 진행 이전의 것도 포함합니다"
+-- L["This feature is off in Lite Mode. Switch to Full Mode in Settings or with /polestar full."] = ""
+-- L["Polestar is already in Lite Mode (routes, guide window and pathing only)."] = ""
+-- L["Polestar is already in Full Mode."] = ""
+-- L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."] = ""
+-- L["Switched to Full Mode: all quality-of-life features, alerts and extras are back on."] = ""
+-- L["Switch to Lite Mode (routes, guide window and pathing only)"] = ""
+-- L["Switch to Full Mode (all features and quality of life)"] = ""
+-- L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."] = ""
+-- L["Mode: Full Mode (all features). Use /polestar lite to switch."] = ""
+-- L["Show or switch mode (lite | full)"] = ""
 
 -- Theme/Theme.lua
 L["Dusk"] = "황혼"
@@ -3348,6 +3358,13 @@ L["Alpha"] = "알파"
 L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = "화살표는 현재 경로 단계를 따라갑니다. 이미 가진 퀘스트로 가려면 찾아보기에서 여십시오."
 -- L["Find Polestar players on your quests, closest first. Nothing in chat unless you click."] = ""
 -- L["Shares your name, level, class and the shared quests, never your position."] = ""
+-- L["The arrow follows the route step you're on."] = ""
+-- L["Choose your mode"] = ""
+-- L["Pick how much Polestar does for you. You can switch anytime in Settings."] = ""
+-- L["Next: guide choices, route style and look. Quality of life, alerts and extras stay off until you switch back to Full Mode."] = ""
+-- L["Next: questing, targeting, groups, route style and look."] = ""
+-- L["How Polestar picks and trims your routes."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "선택되어 있습니다: Ctrl+C(Mac은 Cmd+C)로 복사한 뒤 Esc를 누르십시오."
@@ -3846,7 +3863,14 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Wayfarer 기다리기"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "자동 퀘스트 수락, 제출, 보상 선택 전마다 200ms를 기다려 Wayfarer가 창을 감지하고 읽을 시간을 줍니다."
 L["Turkish"] = "터키어"
-L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
+-- L["Mode"] = ""
+-- L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."] = ""
+-- L["Full Mode is active: all quality-of-life helpers, alerts and extra panels are on. Switching to Lite Mode turns them off without erasing your settings."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on."] = ""
+-- L["Switch to Full Mode"] = ""
+-- L["switch between Lite Mode and Full Mode"] = ""
+-- L["Full or Lite mode, and the language Polestar shows."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "공격대 경보"
@@ -7072,6 +7096,26 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 
 -- GroupFinder/UI/Panel.lua
 -- L["After your search, with a player in your zone who shares a quest with you; both need it on."] = ""
+-- UI/Mode.lua
+-- L["Full Mode"] = ""
+-- L["Routes, pathing and every helper Polestar brings."] = ""
+-- L["Routes, guide window and step list"] = ""
+-- L["Arrow, real terrain pathing and map lines"] = ""
+-- L["Quest automation and action/target buttons"] = ""
+-- L["Spell rank, trainer, riding and rare alerts"] = ""
+-- L["Gear advice, reward scoring and bag helpers"] = ""
+-- L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = ""
+-- L["Lite Mode"] = ""
+-- L["Routes & pathing"] = ""
+-- L["Just the routes, the guide window and the arrow."] = ""
+-- L["Guide pins on the world map and minimap"] = ""
+-- L["No quest automation or action buttons"] = ""
+-- L["No spell rank, trainer, riding or rare alerts"] = ""
+-- L["No QoL, gear advice, Lookup or extras"] = ""
+-- L["Active"] = ""
+
+-- GroupFinder/Door.lua
+-- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
@@ -7615,3 +7659,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The group finder opens after combat."] = "파티 찾기는 전투가 끝난 후 열립니다."
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "파티 찾기를 불러올 수 없습니다: Polestar_GroupFinder 폴더가 없거나 꺼져 있습니다."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar는 더 이상 이 폴더들(%s)을 사용하지 않습니다. 0.4.3부터 Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde, Polestar_Skins 안에 들어 있습니다. 게임을 종료하고 Interface/AddOns에서 삭제하세요."
+-- L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."

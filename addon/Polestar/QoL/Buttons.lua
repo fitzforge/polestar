@@ -218,6 +218,7 @@ QoL.Buttons = Buttons
 -- while only the window's own on/off or its instance wait (ns.GuideWindowOn)
 -- hides it. Hiding Polestar and the pause take them either way.
 function Buttons.Shown()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	if ns.GuideShown() then return true end
 	return not QoL.On("hideButtonsWithGuide") and not ns.Hidden() and not ns.PauseHides("window")
 end
@@ -5304,8 +5305,18 @@ local PLACE_KEYS = {
 }
 
 ns.OnLogin(function()
+	if ns.LiteMode and ns.LiteMode() then return end
 	create()
 	refresh()
+end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and not itemButton and ns.IsLoggedIn() then
+		create()
+		refresh()
+	elseif itemButton then
+		TL.refreshFullSoon()
+		ns.Fire("ACTION_DOCK")
+	end
 end)
 
 ns.On("STEP_CHANGED", TL.refreshFullSoon)

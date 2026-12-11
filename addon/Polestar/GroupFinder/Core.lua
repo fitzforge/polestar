@@ -37,7 +37,10 @@ end
 -- Settings: Polestar's, under groupFinder. (defaults in the door)
 ---------------------------------------------------------------------------
 
-function ns.Get(key) return P.Get(ns.SECTION .. "." .. key) end
+function ns.Get(key)
+	if key == "enabled" and P.LiteMode and P.LiteMode() then return false end
+	return P.Get(ns.SECTION .. "." .. key)
+end
 function ns.Set(key, value) P.Set(ns.SECTION .. "." .. key, value) end
 
 -- The per-character memory (Leave.lua).
@@ -160,6 +163,10 @@ P.On("SETTING_CHANGED", function(path)
 	if path == nil or path == "" then
 		-- A profile switch or Reset all: every setting may have moved.
 		ns.Fire("SETTING", nil)
+		checkEnabled()
+		return
+	end
+	if path == "ui.mode" then
 		checkEnabled()
 		return
 	end

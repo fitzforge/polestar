@@ -755,6 +755,16 @@ L["Show Polestar's memory before and after a full garbage collection"] = "Polest
 -- L["List gear upgrades ahead on your route"] = ""
 -- L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = ""
 -- L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = ""
+-- L["This feature is off in Lite Mode. Switch to Full Mode in Settings or with /polestar full."] = ""
+-- L["Polestar is already in Lite Mode (routes, guide window and pathing only)."] = ""
+-- L["Polestar is already in Full Mode."] = ""
+-- L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."] = ""
+-- L["Switched to Full Mode: all quality-of-life features, alerts and extras are back on."] = ""
+-- L["Switch to Lite Mode (routes, guide window and pathing only)"] = ""
+-- L["Switch to Full Mode (all features and quality of life)"] = ""
+-- L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."] = ""
+-- L["Mode: Full Mode (all features). Use /polestar lite to switch."] = ""
+-- L["Show or switch mode (lite | full)"] = ""
 
 -- Core/Engine.lua
 L["Quest"] = "Quest"
@@ -1863,6 +1873,13 @@ L["Alpha"] = "Alpha"
 L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = "Der Pfeil folgt deinem aktuellen Routenschritt; für eine Quest aus deinem Questlog öffne sie in Nachschlagen."
 -- L["Find Polestar players on your quests, closest first. Nothing in chat unless you click."] = ""
 -- L["Shares your name, level, class and the shared quests, never your position."] = ""
+-- L["The arrow follows the route step you're on."] = ""
+-- L["Choose your mode"] = ""
+-- L["Pick how much Polestar does for you. You can switch anytime in Settings."] = ""
+-- L["Next: guide choices, route style and look. Quality of life, alerts and extras stay off until you switch back to Full Mode."] = ""
+-- L["Next: questing, targeting, groups, route style and look."] = ""
+-- L["How Polestar picks and trims your routes."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."] = ""
 
 -- New on the next branch
 L["%d of %d done"] = "%d von %d erledigt"
@@ -2456,7 +2473,14 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Wait for Wayfarer"] = ""
 -- L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = ""
 -- L["Turkish"] = ""
-L["The language Polestar shows."] = "Die Sprache, die Polestar anzeigt."
+-- L["Mode"] = ""
+-- L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."] = ""
+-- L["Full Mode is active: all quality-of-life helpers, alerts and extra panels are on. Switching to Lite Mode turns them off without erasing your settings."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on."] = ""
+-- L["Switch to Full Mode"] = ""
+-- L["switch between Lite Mode and Full Mode"] = ""
+-- L["Full or Lite mode, and the language Polestar shows."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Bereit zur Abgabe"
@@ -6841,6 +6865,26 @@ L["Rare alert sound"] = "Ton des Rare-Alarms"
 
 -- GroupFinder/UI/Panel.lua
 -- L["After your search, with a player in your zone who shares a quest with you; both need it on."] = ""
+-- UI/Mode.lua
+-- L["Full Mode"] = ""
+-- L["Routes, pathing and every helper Polestar brings."] = ""
+-- L["Routes, guide window and step list"] = ""
+-- L["Arrow, real terrain pathing and map lines"] = ""
+-- L["Quest automation and action/target buttons"] = ""
+-- L["Spell rank, trainer, riding and rare alerts"] = ""
+-- L["Gear advice, reward scoring and bag helpers"] = ""
+-- L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = ""
+-- L["Lite Mode"] = ""
+-- L["Routes & pathing"] = ""
+-- L["Just the routes, the guide window and the arrow."] = ""
+-- L["Guide pins on the world map and minimap"] = ""
+-- L["No quest automation or action buttons"] = ""
+-- L["No spell rank, trainer, riding or rare alerts"] = ""
+-- L["No QoL, gear advice, Lookup or extras"] = ""
+-- L["Active"] = ""
+
+-- GroupFinder/Door.lua
+-- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
@@ -7432,3 +7476,4 @@ L["Rare alert sound"] = "Ton des Rare-Alarms"
 -- L["The language Polestar shows and the sounds it plays."] = "Die Sprache, die Polestar anzeigt, und die Töne, die es abspielt."
 -- L["Language, profiles and gamepad."] = "Sprache, Profile und Gamepad."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar verwendet diese Ordner nicht mehr (%s): seit 0.4.3 sind sie in Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde und Polestar_Skins enthalten. Schließe das Spiel und lösche sie aus Interface/AddOns."
+-- L["The language Polestar shows."] = "Die Sprache, die Polestar anzeigt."

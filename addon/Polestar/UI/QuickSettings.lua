@@ -40,10 +40,10 @@ QS.ROWS = {
 	{ kind = "slider", key = "ui.opacity", label = L["Opacity"], min = 0.3, max = 1, step = 0.05, format = percent,
 		help = L["The whole guide window, text included."] },
 	{ kind = "toggle", key = "nav.arrow", label = L["Arrow"], help = L["Points to the current goal."] },
-	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Accepts the guide's quests when you talk to their givers."] },
-	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Hands in the guide's quests when you talk to their NPCs."] },
+	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Accepts the guide's quests when you talk to their givers."], fullOnly = true },
+	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Hands in the guide's quests when you talk to their NPCs."], fullOnly = true },
 	{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"],
-		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] },
+		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."], fullOnly = true },
 	{ kind = "toggle", key = "nav.routeLines", label = L["Route lines"], help = L["The way to the goal on the world map and the minimap."] },
 }
 
@@ -197,7 +197,26 @@ end
 
 -- The panels' buttons that show (each panel's shown()), then All settings…,
 -- under the rows; the popover's height follows.
+local function layoutMainRows()
+	local lite = ns.LiteMode and ns.LiteMode()
+	local y = W.CARD_HEADER + 1
+	for _, c in ipairs(QS.ROWS) do
+		local w = c.key and pop.rows[c.key]
+		if w then
+			local show = not (lite and c.fullOnly)
+			w:SetShown(show)
+			if show then
+				w:ClearAllPoints()
+				w:SetPoint("TOPLEFT", pop, "TOPLEFT", 0, -y)
+				y = y + W.LayoutRow(w, WIDTH)
+			end
+		end
+	end
+	pop.psRowsY = y
+end
+
 local function placeFoot()
+	layoutMainRows()
 	local y = pop.psRowsY
 	for _, id in ipairs(panelOrder) do
 		local p = panels[id]

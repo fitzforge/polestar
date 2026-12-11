@@ -127,7 +127,7 @@ end
 
 -- The guide window menu's row: the panel, where Find a group is; only while the finder is on.
 function GroupFinder.MenuItems()
-	if not ns.Get("groupFinder.enabled") then return {} end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("groupFinder.enabled") then return {} end
 	return { { text = L["Group Finder"], icon = "icon-group", tip = L["Players on your quests: find a group, the players found and their progress."],
 		onClick = function() GroupFinder.Show() end } }
 end
@@ -136,7 +136,7 @@ end
 -- or complete, only while the finder is loaded and on; gone otherwise.
 local ROW_VERBS = { kill = true, collect = true, complete = true }
 function GroupFinder.RowWanted(goal)
-	if not (GroupFinder.loaded and ns.Get("groupFinder.enabled")) then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not (GroupFinder.loaded and ns.Get("groupFinder.enabled")) then return false end
 	if type(goal) ~= "table" or not goal.quest or goal.status == "done" or goal.status == "skipped" then return false end
 	return ROW_VERBS[goal.t] == true
 end
@@ -144,7 +144,7 @@ end
 -- A quest menu's row (UI/QuestLinks.lua: the quest log's and the tracker's right-click, the quest details'
 -- Polestar button): a quest in the log, whatever the route, while the finder is on.
 function GroupFinder.QuestMenuWanted(questID)
-	return ns.Get("groupFinder.enabled") and type(questID) == "number" and ns.Compat.IsOnQuest(questID) and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("groupFinder.enabled") and type(questID) == "number" and ns.Compat.IsOnQuest(questID) and true or false
 end
 
 -- The guide window again, as the finder turns on or off (its rows' buttons).
@@ -165,14 +165,15 @@ ns.RegisterCommand("finder", function(arg) GroupFinder.Command(arg) end,
 
 local wasOn
 ns.OnLogin(function()
-	wasOn = ns.Get("groupFinder.enabled") and true or false
+	wasOn = not (ns.LiteMode and ns.LiteMode()) and ns.Get("groupFinder.enabled") and true or false
 end)
 -- Turned on or off (its switch, a profile switched or reset): repaint the guide window's rows only
 -- when the finder did change.
 ns.On("SETTING_CHANGED", function(path)
-	if path ~= "groupFinder.enabled" and path ~= "" then return end
-	local on = ns.Get("groupFinder.enabled") and true or false
+	if path ~= "groupFinder.enabled" and path ~= "ui.mode" and path ~= "" then return end
+	local on = not (ns.LiteMode and ns.LiteMode()) and ns.Get("groupFinder.enabled") and true or false
 	if on == wasOn then return end
 	wasOn = on
+	if not on and GroupFinder.Hide then pcall(GroupFinder.Hide) end
 	GroupFinder.Repaint()
 end)

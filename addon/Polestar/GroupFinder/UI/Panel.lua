@@ -376,6 +376,7 @@ local function build()
 end
 
 function UI.Show()
+	if ns.P.LiteMode and ns.P.LiteMode() then return end
 	if not panel then build() end
 	UI.Place()
 	panel:Show()
@@ -402,6 +403,10 @@ function UI.ForQuest() return widgets.forQuest end
 
 ns.TogglePanel = UI.Toggle
 ns.RegisterEvent("GROUP_ROSTER_UPDATE", function() listOpen = false end)
+
+ns.On("ENABLED", function(on)
+	if not on and ns.P.LiteMode and ns.P.LiteMode() then UI.Hide() end
+end)
 
 for _, msg in ipairs({ "PEERS", "CHANNELS", "SETTING", "ENABLED", "SEARCHED", "SEARCH_RETRY", "SESSION", "ANNOUNCED" }) do
 	ns.On(msg, UI.Refresh)
