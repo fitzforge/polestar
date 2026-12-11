@@ -1488,4 +1488,14 @@ describe('shared-zones: Mount Hyjal and Shen\'dralas', () => {
 		const hearth = at(list, 'hearth Summit of Eternity', (g) => g.t === 'hearth' && g.location === 'Summit of Eternity');
 		assert.ok(bind < hearth, 'binds at Summit of Eternity before hearthing back');
 	});
+
+	test('forever/40-50/shendralas.guide: collects Partially Digested Collar (93568) from Prowlers before Liranne', { skip }, () => {
+		const list = goals('forever/40-50/shendralas.guide');
+		const t93016 = at(list, 'turnin 93016', is('turnin', 93016));
+		const collar = at(list, 'collect 259461', (g) => g.t === 'collect' && g.item === 259461 && g.npc === 255207);
+		const a93568 = at(list, 'accept 93568', is('accept', 93568));
+		const t93568 = at(list, 'turnin 93568', is('turnin', 93568));
+		assert.ok(t93016 < collar && collar < a93568 && a93568 < t93568, 'history lesson -> collect collar -> Liranne accept+turnin');
+		assert.ok(!(list[a93568].step.when || []).some((p) => p.k === 'has' && p.item === 259461), 'Liranne is no longer passive-only');
+	});
 });

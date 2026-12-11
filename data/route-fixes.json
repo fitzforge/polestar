@@ -12614,6 +12614,11 @@
 				"q": 96302,
 				"after": ["turnin", 92017],
 				"reason": "Mount Hyjal (both factions): Arch Absolution (level 60, 3,300 XP) follows Cleansing Winds and wards Archimonde's remains (70.7,40.5) with Marn's incense, non-combat and clear of elites. Players' recordings (to 2026-12-11): 44 people handed it in solo with 0 abandons (22 Alliance at median 59.8, 22 Horde at median 59.5)."
+			},
+			{
+				"q": 93568,
+				"after": ["turnin", 93016],
+				"reason": "Shen'dralas (both factions): Partially Digested Collar (level 45, 3,900 XP) drops from level 41-43 Prowlers on the slopes between Evenshade's Overlook and Liranne and turns in at Liranne right after A Brief History Lesson. Players' recordings (to 2026-12-11): 48 people handed it in solo (25 Alliance at median 47.0, 23 Horde at median 47.5, 0 Horde abandons)."
 			}
 		],
 		"skip": [
