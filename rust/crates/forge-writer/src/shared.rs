@@ -343,10 +343,24 @@ pub fn with_tail(r: &Route, tail: &[Order]) -> Route {
 /// Stormwind's dock or the bears for the other starts' quests. `races`: the faction's starts' races.
 pub fn gate_ways(text: &str, races: &[String]) -> String {
 	let only_re = regex::Regex::new(r"\sonly\s+([!A-Za-z,]+)\s*$").unwrap();
-	let step_only_re = regex::Regex::new(r"^\s+only\s+([!A-Za-z,]+)\s*$").unwrap();
 	let race_list = |list: &str| -> Option<BTreeSet<String>> {
 		let rs: BTreeSet<String> = list.split(',').map(str::trim).filter(|x| races.iter().any(|r| r == x)).map(str::to_string).collect();
 		(!rs.is_empty()).then_some(rs)
+	};
+	let audience = |line: &str| -> Option<BTreeSet<String>> {
+		let tokens = forge_guide::lexer::lex_line(line).tokens;
+		if tokens.first().is_some_and(|t| t.text.eq_ignore_ascii_case("note") || t.text.eq_ignore_ascii_case("task")) && !tokens.get(1)?.quoted {
+			return None;
+		}
+		let start = tokens.iter().position(|t| !t.quoted && t.text.eq_ignore_ascii_case("only"))? + 1;
+		let mut list = tokens.get(start).filter(|t| !t.quoted)?.text.clone();
+		for t in &tokens[start + 1..] {
+			if t.quoted || !(list.ends_with(',') || t.text.starts_with(',')) {
+				break;
+			}
+			list.push_str(&t.text);
+		}
+		forge_guide::conditions::Audience::parse(&list).races?.iter().map(|name| races.iter().find(|r| r.eq_ignore_ascii_case(name)).cloned()).collect()
 	};
 	let lines: Vec<String> = text.split('\n').map(str::to_string).collect();
 	// Steps: (start, step-level races, has when, goal lines).
@@ -354,6 +368,7 @@ pub fn gate_ways(text: &str, races: &[String]) -> String {
 		s: usize,
 		races: Option<BTreeSet<String>>,
 		gated: bool,
+		circuit: bool,
 		goals: Vec<usize>,
 	}
 	let mut steps: Vec<S> = Vec::new();
@@ -364,7 +379,7 @@ pub fn gate_ways(text: &str, races: &[String]) -> String {
 			continue;
 		}
 		let mut e = i + 1;
-		while e < lines.len() && !is_step(&lines[e]) && !starts_nonspace(&lines[e]) {
+		while e < lines.len() && !is_step(&lines[e]) && (!starts_nonspace(&lines[e]) || lines[e].starts_with('#')) {
 			e += 1;
 		}
 		let mut races_s = None;
@@ -372,16 +387,22 @@ pub fn gate_ways(text: &str, races: &[String]) -> String {
 		let mut goals = Vec::new();
 		for k in i + 1..e {
 			let code = split_comment(&lines[k]).0;
-			if let Some(m) = step_only_re.captures(code) {
+			if crate::jsre::head(&lines[k]).is_some_and(|w| w.eq_ignore_ascii_case("only")) {
 				gated = true;
-				races_s = race_list(&m[1]);
+				races_s = audience(&lines[k]);
 			} else if matches!(head_ws(code), Some("when")) {
 				gated = true;
 			} else if is_goal(code) {
 				goals.push(k);
 			}
 		}
-		steps.push(S { s: i, races: races_s, gated, goals });
+		let circuit = lines[i + 1..e].iter().any(|l| crate::jsre::head(l).is_some_and(|w| w.eq_ignore_ascii_case("loop")));
+		if circuit {
+			// Loop points take the audience of the work.
+			goals =
+				(i + 1..e).filter(|&k| crate::jsre::head(&lines[k]).is_some_and(|w| !w.eq_ignore_ascii_case("goto") && forge_guide::parse::VERBS.iter().any(|v| w.eq_ignore_ascii_case(v)))).collect();
+		}
+		steps.push(S { s: i, races: races_s, gated, circuit, goals });
 		i = e;
 	}
 	let travel = |k: usize| matches!(head_ws(split_comment(&lines[k]).0), Some("goto" | "fly" | "hearth"));
@@ -407,6 +428,14 @@ pub fn gate_ways(text: &str, races: &[String]) -> String {
 	for (n, st) in steps.iter().enumerate() {
 		if st.gated || st.goals.is_empty() {
 			continue;
+		}
+		if st.circuit {
+			if let Some(r) = audience(&lines[st.goals[0]]) {
+				if r != all && st.goals.iter().all(|&k| audience(&lines[k]).as_ref() == Some(&r)) {
+					add_step_only.push((st.s, r));
+					continue;
+				}
+			}
 		}
 		let ways: Vec<usize> = st.goals.iter().copied().filter(|&k| travel(k) && line_races(k).is_none() && only_re.captures(split_comment(&lines[k]).0).is_none()).collect();
 		if ways.is_empty() {
@@ -1626,6 +1655,26 @@ mod tests {
 		let s = faction_tail(&starts, &facts).unwrap();
 		assert_eq!(s.by_quest[&21].iter().cloned().collect::<Vec<_>>(), ["Human"]);
 		assert_eq!(s.by_quest[&22].iter().cloned().collect::<Vec<_>>(), ["Human", "NightElf"]);
+	}
+
+	#[test]
+	fn loop_audience_includes_work_after_a_comment() {
+		let text = "step Camps\n  loop\n  goto 10,20\n  goto 30,40\n  kill 1 only Human\n# More work in this step\n  kill 2\n";
+		assert_eq!(gate_ways(text, &["Human".into(), "Dwarf".into()]), text);
+	}
+
+	#[test]
+	fn loop_points_keep_the_steps_work_audience() {
+		let races = ["Human".into(), "Dwarf".into(), "NightElf".into()];
+		let points = "  loop\n  goto 10,20\n  goto 30,40";
+		let text = format!("step Camps\n{points}\n  kill 1 only Human\n  collect 2 only Human\n");
+		assert_eq!(gate_ways(&text, &races), text.replace("step Camps\n", "step Camps\n  only Human\n"));
+		let mixed = text.replace("collect 2 only Human", "collect 2 only Dwarf");
+		assert_eq!(gate_ways(&mixed, &races), mixed);
+		for (step, goals, expected) in [("", "kill 1 # only Human", ""), ("", "kill 1 only Human,dwarf", "  only Dwarf,Human\n"), ("  only Human # comment\n", "kill 1 only Human", "")] {
+			let text = format!("step Camps\n{step}{points}\n  {goals}\n");
+			assert_eq!(gate_ways(&text, &races), format!("step Camps\n{expected}{step}{points}\n  {goals}\n"));
+		}
 	}
 
 	#[test]
