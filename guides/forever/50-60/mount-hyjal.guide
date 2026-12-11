@@ -1021,7 +1021,7 @@ step Maerion Thaelemaches
 
 step Blind Vengeance
   when onquest 97010
-  tip South-west to the Horde Mage Tower, on the way to Mazzogore: climb to the top and throw Maerion's Explosive Runeshard to signal the attack.
+  tip South-west to the Horde Mage Tower, on the way to Mazzogore: climb to the top floor to signal the attack.
   tip Careful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly.
   use 276145 quest 97010.1 @53.5,33.4   -- Explosive Runeshards detonated
 
@@ -1153,13 +1153,9 @@ step Zet'gan
   when complete 92446
   turnin 92446                          -- Head Scratcher's claws
 
-step Up to the Summit of Eternity
-  tip Hearth back to the Summit of Eternity (or fly there from Bluebell at the ancients' outpost if your Hearthstone is on cooldown).
-  hearth "Summit of Eternity"
-
 step Tiala Whitemane
   when onquest 90647
-  tip Indoors at the Summit, next to Thisalee Crow.
+  tip Back up to the Summit of Eternity: Tiala Whitemane waits indoors next to Thisalee Crow.
   turnin 90647
 
 step Thisalee Crow
