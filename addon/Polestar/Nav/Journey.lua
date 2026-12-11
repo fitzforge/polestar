@@ -170,7 +170,7 @@ local function releaseNear(c, wx, wy, yards)
 	return true
 end
 
--- A Shift- or Alt-click at (x, y) percent of a world map `map`.
+-- A click at (x, y) percent of a world map `map`.
 function Journey.OnMapClick(map, x, y, label)
 	local c, wx, wy = world(map, x, y)
 	local c1, top, left = world(map, 0, 0)
@@ -183,7 +183,7 @@ function Journey.OnMapClick(map, x, y, label)
 	return Journey.PlanTo(map, x, y, label)
 end
 
--- A Shift-click on the minimap, at (dNorth, dWest) yards from the player.
+-- A click on the minimap, at (dNorth, dWest) yards from the player.
 function Journey.OnMinimapClick(dNorth, dWest, radius)
 	local C = ns.Compat
 	local pc, px, py = C.GetPlayerWorldPosition()
@@ -211,15 +211,6 @@ local function planning()
 	return ns.Get("nav.mapPlan") and not Nav.HandedOff() and true or false
 end
 
-local function ctrlOnly()
-	return IsControlKeyDown() and not IsShiftKeyDown() and not IsAltKeyDown()
-end
-
-local function primaryMapModifier()
-	if ns.Get("nav.mapPlanCtrl") then return ctrlOnly() end
-	return IsShiftKeyDown() and not IsAltKeyDown() and not IsControlKeyDown()
-end
-
 -- With Shortest Path Forever installed, its own Shift- and Alt-click plan a journey of its own (its
 -- Journey/JourneyInput.lua) whichever addon hears the click first: one click planned in both, and once its journey
 -- ended Polestar's arrow stayed on the clicked spot instead of going back to the guide. So with it installed, `fn`
@@ -231,6 +222,8 @@ end
 -- it waits.
 local CLICK_WATCH, CLICK_EVERY = 20, 0.5
 local function leftToShortestPath(fn)
+	-- Only Shift and Alt are shared with Shortest Path Forever.
+	if ns.Get("nav.mapPlanCtrl") then return false end
 	local H = Nav.handoff
 	if not (H and H.Available and H.Available()) then return false end
 	ns.After(0, function()
@@ -250,6 +243,16 @@ end
 local function chatOpen()
 	local active = (ChatFrameUtil and ChatFrameUtil.GetActiveWindow) or ChatEdit_GetActiveWindow
 	return active ~= nil and active() ~= nil
+end
+
+local function ctrlClick()
+	return IsControlKeyDown() and not IsShiftKeyDown() and not IsAltKeyDown() and not chatOpen()
+end
+
+-- A world pin has always accepted Shift with Ctrl as well. The canvas requires Shift alone.
+local function worldClick(pin)
+	if ns.Get("nav.mapPlanCtrl") then return ctrlClick() end
+	return IsShiftKeyDown() and not IsAltKeyDown() and (pin or not IsControlKeyDown()) and not chatOpen()
 end
 
 local function foci()
@@ -281,25 +284,26 @@ end
 -- Canvas click handlers run before the map's own (zooming into a zone);
 -- true takes the click. Clicks on pins never reach them.
 local function onCanvasClick(canvas, button)
-	if button ~= "LeftButton" or not planning() or not primaryMapModifier() or chatOpen() then
+	if button ~= "LeftButton" or not planning() or not worldClick(false) then
 		return false
 	end
 	local mapID = canvas:GetMapID()
 	local x, y = canvas:GetNormalizedCursorPosition()
 	if not (mapID and x and y) then return false end
 	-- Left to Shortest Path Forever, the click goes on to its handler (and the map's own).
-	if not ns.Get("nav.mapPlanCtrl") and leftToShortestPath(function() Journey.OnMapClick(mapID, x * 100, y * 100) end) then return false end
+	if leftToShortestPath(function() Journey.OnMapClick(mapID, x * 100, y * 100) end) then return false end
 	Journey.OnMapClick(mapID, x * 100, y * 100)
 	return true
 end
 
--- A click with the selected modifier on the target's own pin lets it go
--- (Pins.OnWorldClick: Polestar's pins are its own frames, not the map's).
-local function onOwnPinClick(_, layer, button)
-	if button ~= "LeftButton" or not (layer and layer.name == "nav.target") or not planning()
-		or not primaryMapModifier() or chatOpen() or not Nav.IsOverride() then
+-- The target's own frame takes the click before the map underneath it.
+local function onOwnPinClick(_, layer, button, minimap)
+	if button ~= "LeftButton" or not (layer and layer.name == "nav.target") or not planning() or not Nav.IsOverride() then
 		return false
 	end
+	if minimap then
+		if not ns.Get("nav.mapPlanCtrl") or not ctrlClick() then return false end
+	elseif not worldClick(true) then return false end
 	Nav.ReleaseTarget()
 	return true
 end
@@ -329,13 +333,13 @@ end
 local function onMinimapUp(_, button)
 	if button ~= "LeftButton" or not planning() then return end
 	if ns.Get("nav.mapPlanCtrl") then
-		if not ctrlOnly() then return end
+		if not ctrlClick() then return end
 	elseif not IsShiftKeyDown() then return end
 	local P = ns.Pins
 	if not (P and P.MinimapCursor) then return end
 	local dNorth, dWest = P.MinimapCursor()
 	local radius = P.MinimapView()
-	if not ns.Get("nav.mapPlanCtrl") and leftToShortestPath(function() Journey.OnMinimapClick(dNorth, dWest, radius) end) then return end
+	if leftToShortestPath(function() Journey.OnMinimapClick(dNorth, dWest, radius) end) then return end
 	Journey.OnMinimapClick(dNorth, dWest, radius)
 end
 
@@ -362,6 +366,7 @@ ns.OnLogin(function()
 	hookMinimap()
 	ns.RegisterEvent("GLOBAL_MOUSE_DOWN", onGlobalMouseDown)
 	if ns.Pins and ns.Pins.OnWorldClick then ns.Pins.OnWorldClick(onOwnPinClick) end
+	if ns.Pins and ns.Pins.OnMinimapClick then ns.Pins.OnMinimapClick(onOwnPinClick) end
 	ns.MapCanvas.OnAdd(function(map)
 		added[#added + 1] = map
 		-- Another addon's own map: its click handlers are no game table (the

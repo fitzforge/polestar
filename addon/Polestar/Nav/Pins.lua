@@ -868,8 +868,23 @@ local function showTooltip(owner, p)
 	GameTooltip:Show()
 end
 
-local function click(p, button, owner)
-	if p and type(p.onClick) == "function" then ns.SafeCall(p.onClick, button, owner) end
+-- Mouse clicks on a pin go to the map's filters before the pin's own action.
+-- A filter returning true takes the click. Area and gamepad clicks skip the filters.
+local click
+do
+	local worldClicks, minimapClicks = {}, {}
+	function Pins.OnWorldClick(fn) worldClicks[#worldClicks + 1] = fn end
+	function Pins.OnMinimapClick(fn) minimapClicks[#minimapClicks + 1] = fn end
+
+	function click(p, button, owner, layer, minimap)
+		if layer then
+			local filters = minimap and minimapClicks or worldClicks
+			for i = 1, #filters do
+				if filters[i](p, layer, button, minimap) then return end
+			end
+		end
+		if p and type(p.onClick) == "function" then ns.SafeCall(p.onClick, button, owner) end
+	end
 end
 
 ---------------------------------------------------------------------------
@@ -1218,8 +1233,6 @@ local world, worlds
 do
 	local PIN_LEVEL, BLOB_LEVEL = "PIN_FRAME_LEVEL_SUPER_TRACKED_QUEST", "PIN_FRAME_LEVEL_QUEST_BLOB"
 	local PIN_ZOOMED = 1.25 -- trail dot scale zoomed in (1 zoomed out)
-	local clickFilters = {}
-	function Pins.OnWorldClick(fn) clickFilters[#clickFilters + 1] = fn end
 
 	-- OpenMap's switch: the trail on its map (once, for every world).
 	local omHooked = false
@@ -1332,9 +1345,6 @@ do
 	-- off the map under it; the right button passes through), its OnEnter
 	-- and OnLeave say which pin the pointer is on, and a click is a
 	-- GLOBAL_MOUSE_DOWN and a GLOBAL_MOUSE_UP of one button on that pin.
-	-- Pins.OnWorldClick(fn): fn(pin, layer, button) -> true takes a click
-	-- on a world map pin before the pin's onClick (Nav/Journey.lua: Shift
-	-- lets the target go).
 	-- Areas and hulls whose pin has an onClick (the objective areas of
 	-- Quests/Tracker.lua) take a left click where no pin is: they are no
 	-- frames the mouse reads (a map click must still pass them), so the
@@ -1417,10 +1427,7 @@ do
 		end
 		if not (f == mousePin and button == pressedButton and f:IsVisible()) then return end
 		local d = f.data
-		for i = 1, #clickFilters do
-			if clickFilters[i](d.pin, d.layer, button) then return end
-		end
-		click(d.pin, button, f)
+		click(d.pin, button, f, d.layer)
 	end)
 
 	local function worldPin(i)
@@ -2353,7 +2360,7 @@ local function acquireMinimap()
 		buildLook(f)
 		f:SetScript("OnEnter", function(self) showTooltip(self, self.pin) end)
 		f:SetScript("OnLeave", function() GameTooltip:Hide() end)
-		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self) end)
+		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self, self.layer, true) end)
 	end
 	mmActive[#mmActive + 1] = f
 	return f

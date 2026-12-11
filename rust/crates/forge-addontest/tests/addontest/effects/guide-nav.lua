@@ -153,7 +153,8 @@ return {
 			local now = math.floor(T.Now())
 			stub.fire("CHAT_MSG_ADDON", "PolestarT1", "Spath-292:" .. now .. ":12000", "GUILD", "Friend")
 			stub.advance(0.1)
-			return T.Caption("boat", "boat-menethil-theramore", T.Now(), "a") or false
+			-- Sample at the same offset from each whole-second sighting, regardless of earlier probes.
+			return T.Caption("boat", "boat-menethil-theramore", now + 0.1, "a") or false
 		end,
 		-- Alt-click on the world map open on Testshire: the arrow goes there.
 		["nav.mapPlan"] = function()
@@ -168,6 +169,17 @@ return {
 			WorldMapFrame:Hide()
 			target()
 			return out
+		end,
+		-- Ctrl-click east of the player's position on the minimap.
+		["nav.mapPlanCtrl"] = function()
+			local cursor = stub.cursor
+			stub.cursor, stub.keys.ctrl = { 105, 70 }, true
+			stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
+			stub.cursor, stub.keys.ctrl = cursor, false
+			local t = N.GetTarget()
+			local picked = t and t.mine == true
+			target()
+			return picked
 		end,
 		-- The game's tracking menu opened: Polestar's Nearby services in it.
 		["nav.nearbyMenu"] = function()

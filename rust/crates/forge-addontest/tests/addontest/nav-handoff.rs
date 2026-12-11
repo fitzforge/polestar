@@ -385,6 +385,10 @@ fn h3_nav_qa_with_it_installed_the_target_goes_as_one_stop_and_every_polestar_gu
 		stub.keys.shift = true
 		s.click = stub.canvasClick()
 		stub.keys.shift = false
+		Polestar.Set("nav.mapPlanCtrl", true)
+		stub.keys.ctrl = true
+		s.ctrlClick = stub.canvasClick()
+		stub.keys.ctrl = false
 		s.target = N.GetTarget().label
 		emit(s)
 	"#,
@@ -396,7 +400,7 @@ fn h3_nav_qa_with_it_installed_the_target_goes_as_one_stop_and_every_polestar_gu
 			"arrow": false, "route": 0, "lines": 0, "journey": false, "trail": false, "walk": false, "pack": false, "way": false, "shim": false,
 			"handedOff": true, "shown": true, "owner": "Polestar", "stops": 1,
 			"stop": { "map": 9001, "x": 0.5, "y": 0.2, "title": "Farland camp", "kind": false, "hold": false },
-			"sent": 1, "alert": false, "prompt": false, "click": false, "target": "Farland camp",
+			"sent": 1, "alert": false, "prompt": false, "click": false, "ctrlClick": false, "target": "Farland camp",
 		})
 	);
 }

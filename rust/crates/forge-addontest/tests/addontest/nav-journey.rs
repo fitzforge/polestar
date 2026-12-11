@@ -180,8 +180,14 @@ fn plan_anywhere_shift_click_on_the_planned_spot_s_own_pin_lets_it_go_pins_take_
 		for _, p in ipairs(nav.pins()) do if p.data.layer.name == "nav.target" then targetPin = p end end
 		nav.click(targetPin, "LeftButton")
 		emit({ pin = targetPin ~= nil, target = N.GetTarget() == nil })
+		-- Before Ctrl mode, holding Ctrl as well still released the pin, but never planned on the canvas.
+		stub.canvasClick()
+		keys(true, false, true)
+		for _, p in ipairs(nav.pins()) do if p.data.layer.name == "nav.target" then nav.click(p) end end
+		emit({ released = N.GetTarget() == nil, took = stub.canvasClick() })
 	"#);
 	assert_eq!(out[0], json!({ "pin": true, "target": true }));
+	assert_eq!(out[1], json!({ "released": true, "took": false }));
 }
 
 #[test]
@@ -239,72 +245,103 @@ fn plan_anywhere_shift_click_on_the_minimap_goes_to_the_spot_under_the_cursor_of
 }
 
 #[test]
-fn plan_anywhere_ctrl_mode_replaces_shift_and_alt_sets_replaces_and_releases_a_temporary_target() {
+fn plan_anywhere_ctrl_click_sets_replaces_and_releases_a_temporary_target() {
 	let out = run(r#"
 		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Guide step", stepIndex = 1, goalIndex = 1, kind = "goto", r = 8 })
 		nav.showWorldMap(9000)
 		stub.canvas.cursor = { 0.7, 0.3 }
 		keys(false, false, true)
-		emit({ default = stub.canvasClick(), label = label() })
+		emit(stub.canvasClick()) -- off by default
 		Polestar.Set("nav.mapPlanCtrl", true)
-		keys(true)
-		local shift = stub.canvasClick()
-		keys(false, true)
-		stub.fire("GLOBAL_MOUSE_DOWN", "LeftButton")
-		emit({ shift = shift, label = label() })
-		keys(true, false, true)
-		emit({ mixed = stub.canvasClick(), label = label() })
-		keys(false, false, true)
 		stub.fire("GLOBAL_MOUSE_DOWN", "LeftButton")
 		local took = stub.canvasClick()
 		local t = N.GetTarget()
 		emit({ took = took, x = t.x, y = t.y, mine = t.mine == true })
 		stub.canvas.cursor = { 0.2, 0.8 }
 		stub.canvasClick()
-		t = N.GetTarget()
-		emit({ x = t.x, y = t.y })
+		emit(label())
 		stub.canvasClick()
 		emit({ label = label(), override = N.IsOverride() })
 		stub.canvasClick()
-		local targetPin
-		for _, p in ipairs(nav.pins()) do if p.data.layer.name == "nav.target" then targetPin = p end end
-		nav.click(targetPin, "LeftButton")
-		emit({ pin = targetPin ~= nil, label = label(), override = N.IsOverride() })
-		ChatEdit_GetActiveWindow = function() return {} end
-		emit({ took = stub.canvasClick(), label = label() })
-		ChatEdit_GetActiveWindow = function() return nil end
-		Polestar.Set("nav.mapPlan", false)
-		emit({ took = stub.canvasClick(), label = label() })
+		for _, p in ipairs(nav.pins()) do if p.data.layer.name == "nav.target" then nav.click(p) end end
+		emit({ label = label(), override = N.IsOverride() })
+		emit(#nav.userWaypoints)
 	"#);
-	assert_eq!(out[0], json!({ "default": false, "label": "Guide step" }));
-	assert_eq!(out[1], json!({ "shift": false, "label": "Guide step" }));
-	assert_eq!(out[2], json!({ "mixed": false, "label": "Guide step" }));
-	assert_eq!(out[3], json!({ "took": true, "x": 70, "y": 30, "mine": true }));
-	assert_eq!(out[4], json!({ "x": 20, "y": 80 }));
-	assert_eq!(out[5], json!({ "label": "Guide step", "override": false }));
-	assert_eq!(out[6], json!({ "pin": true, "label": "Guide step", "override": false }));
-	assert_eq!(out[7], json!({ "took": false, "label": "Guide step" }));
-	assert_eq!(out[8], json!({ "took": false, "label": "Guide step" }));
+	assert_eq!(out[0], false);
+	assert_eq!(out[1], json!({ "took": true, "x": 70, "y": 30, "mine": true }));
+	assert_eq!(out[2], "Testshire 20, 80");
+	assert_eq!(out[3], json!({ "label": "Guide step", "override": false }));
+	assert_eq!(out[4], out[3], "clicking the target pin returns to the guide too");
+	assert_eq!(out[5], 0, "no native waypoint with the default settings");
 }
 
 #[test]
-fn plan_anywhere_ctrl_mode_uses_ctrl_instead_of_shift_on_the_minimap() {
+fn plan_anywhere_ctrl_mode_leaves_other_clicks_alone_on_both_maps() {
 	let out = run(r#"
 		Polestar.Set("nav.mapPlanCtrl", true)
-		nav.viewRadius = 200
-		stub.cursor = { 70 + 35, 70 }
+		nav.showWorldMap(9000)
+		stub.canvas.cursor = { 0.7, 0.3 }
+		stub.cursor = { 105, 70 }
+		local function check(what, button)
+			button = button or "LeftButton"
+			stub.fire("GLOBAL_MOUSE_DOWN", button)
+			assert(not N.GetTarget(), what .. " planned on mouse down")
+			assert(not stub.canvasClick(button) and not N.GetTarget(), what .. " took the canvas click")
+			stub.RunScript(Minimap, "OnMouseUp", button)
+			assert(not N.GetTarget(), what .. " planned on the minimap")
+		end
 		keys(true)
-		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
-		emit(N.GetTarget() == nil)
+		check("Shift")
+		keys(false, true)
+		check("Alt")
+		keys(true, false, true)
+		check("Ctrl+Shift")
+		keys(false, true, true)
+		check("Ctrl+Alt")
 		keys(false, false, true)
+		check("right-click", "RightButton")
+		ChatEdit_GetActiveWindow = function() return {} end
+		check("open chat")
+		ChatEdit_GetActiveWindow = function() return nil end
+		Polestar.Set("nav.mapPlan", false)
+		check("planning off")
+		Polestar.Set("nav.mapPlan", true)
+		emit(stub.canvasClick())
+	"#);
+	assert_eq!(out[0], true, "turning planning back on restores Ctrl mode");
+}
+
+#[test]
+fn plan_anywhere_ctrl_click_replaces_a_minimap_target_and_releases_it_by_spot_or_pin() {
+	let out = run(r#"
+		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Guide step", stepIndex = 1, goalIndex = 1, kind = "goto", r = 8 })
+		Polestar.Set("nav.mapPlanCtrl", true)
+		nav.viewRadius = 200
+		keys(false, false, true)
+		stub.cursor = { 70 + 35, 70 }
+		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
+		emit(label())
+		stub.cursor = { 70 - 35, 70 }
 		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
 		emit(label())
 		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
-		emit(N.GetTarget() == nil)
+		emit(label())
+		-- The target takes mouse input itself, so the parent Minimap never sees this click.
+		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
+		local pin = assert(Polestar.Pins.GetMinimapFrames("nav.target")[1])
+		nav.click(pin, "RightButton")
+		keys(false, true, true)
+		nav.click(pin)
+		emit(label())
+		keys(false, false, true)
+		nav.click(pin)
+		emit(label())
 	"#);
-	assert_eq!(out[0], true);
-	assert_eq!(out[1], "Testshire 55, 50");
-	assert_eq!(out[2], true);
+	assert_eq!(out[0], "Testshire 55, 50");
+	assert_eq!(out[1], "Testshire 45, 50");
+	assert_eq!(out[2], "Guide step");
+	assert_eq!(out[3], "Testshire 45, 50");
+	assert_eq!(out[4], "Guide step");
 }
 
 #[test]
