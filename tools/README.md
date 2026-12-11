@@ -11,7 +11,8 @@ node tools/polestar.js <command> --help  # the same; -h too
 
 Asking for help never runs a command: `--help` or `-h` anywhere after the
 command name prints its usage and exits, so nothing is built, rendered,
-downloaded or imported. `package.json` has one script, `npm test`; every
+downloaded or imported. `package.json` has a few scripts (`npm test`, `test:changed`,
+`test:reported`, `i18n:check`, `i18n:status`); every
 other command runs as `node tools/polestar.js <command>` (or `polestar
 <command>` after `npm link`).
 
