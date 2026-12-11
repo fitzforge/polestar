@@ -17880,6 +17880,11 @@
 		],
 		"leftout": [
 			{
+				"q": 700,
+				"guide": "forever/alliance/30-40/05-arathi-highlands",
+				"reason": "A King's Tribute (700) follows 689, which 30-40/01-hillsbrad-foothills takes in Ironforge and 30-40/05-arathi-highlands finishes in Alterac Mountains; a character who starts at 05-arathi-highlands without 689 is not offered it, while one who already handed 689 in picks up 700 at the catch-up step."
+			},
+			{
 				"q": 58,
 				"guide": "forever/alliance/05-duskwood",
 				"reason": "The Night Watch's third part needs its second (57), which 04-redridge-mountains' first Darkshire stop gives after the Tranquil Gardens' first part (56). 05-duskwood finishes 57 on its first west trip and takes 58 for its Raven Hill ghouls (fix round 2026-11-20); a character who starts at 05-duskwood without 57 is not offered it and takes it on 07-thousand-needles' Darkshire stop, which keeps the whole chain.",

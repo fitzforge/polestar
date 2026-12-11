@@ -484,6 +484,12 @@ step Grand Mason Marblesten
   turnin 689                          -- Grand Mason Marblesten
   accept 700                          -- For King Magni Bronzebeard, next door in the High Seat
 
+step Grand Mason Marblesten
+  when available 700
+  zone Ironforge
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance.
+  accept 700                          -- For King Magni Bronzebeard, next door in the High Seat
+
 step King Magni Bronzebeard
   when onquest 700
   zone Ironforge

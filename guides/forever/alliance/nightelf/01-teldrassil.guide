@@ -435,9 +435,8 @@ step Dolanaar
   accept 7383
 
 step Lake Al'Ameth
-  tip South-east of Dolanaar to Denalan on the way to Ursal: hand in the Strange Fruited Plant and take the Sprouted Fronds beside him.
+  tip South-east of Dolanaar to Denalan on the way to Ursal: hand in the Strange Fruited Plant.
   turnin 930                                  -- Denalan
-  turnin 2399 direct
 
 step Ursal the Mauler
   tip South-west from Lake Al'Ameth, past the Pools of Arlithrien: Ursal prowls the far south of the island.
@@ -533,8 +532,9 @@ step Tallonkai Swiftroot
   turnin 98403                                -- Tallonkai Swiftroot, upstairs
 
 step Lake Al'Ameth
-  tip South-east of Dolanaar, to Denalan. Lasher Sproutlings wander around him on the shore.
+  tip South-east of Dolanaar, to Denalan: hand in The Shimmering Frond and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore.
   turnin 931                                  -- Denalan
+  turnin 2399 direct
   collect 286017 quest 99050.1                -- Dewy Lasher Frond
 
 step Dolanaar again
