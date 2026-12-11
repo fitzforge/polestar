@@ -152,6 +152,7 @@ pub fn run_paths(pin: &PathInputs, opts: &RunOpts, cache: &SharedCache) -> Resul
 	let route: Route = read_route(&pin.route)?;
 	let world: World = read_json(&pin.world)?;
 	let data = Data {
+		races: read_json(&data_dir.join("races.json")).unwrap_or_default(),
 		quests: read_json(&data_dir.join("quests.json"))?,
 		npcs: read_json(&data_dir.join("npcs.json"))?,
 		objects: read_json(&data_dir.join("objects.json"))?,
