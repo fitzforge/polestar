@@ -56,7 +56,7 @@
 //! already say it: the seed carries the fix), `not for this start` (no line to anchor it on, and its
 //! quest is not in the route), `stale` (the quest is in the route but the written guides have no line
 //! to anchor it on) and
-//! `conflicting` (two records want different things on one anchor; neither is applied).
+//! `conflicting` (two records disagree on one anchor, or a path would replace another goal’s loop).
 
 use std::collections::{BTreeMap, HashSet};
 
@@ -65,6 +65,7 @@ use rustc_hash::FxHashSet;
 use serde::Serialize;
 use serde_json::Value;
 
+use crate::guide::{has_keyword, loop_goal};
 use crate::input::Data;
 use crate::jsre::{is_step, split_comment, trim, trim_end};
 use crate::re;
@@ -388,7 +389,7 @@ fn same_loop(lines: &[String], step: (usize, usize), pts: &[(f64, f64)], map: u6
 	points.next().is_none()
 }
 
-fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option<&Data>) -> Vec<usize> {
+fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option<&Data>, conflicts: &mut Vec<String>) -> Vec<usize> {
 	let mut changed = Vec::new();
 	let mut found = found.to_vec();
 	if r["write"] == true {
@@ -412,7 +413,6 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 			}
 		}
 	}
-	let found = &found[..];
 	if let Some(at) = at_of(&r["at"]) {
 		for &i in found.iter().rev() {
 			let step = step_of(lines, i);
@@ -430,28 +430,59 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 			changed.push(target);
 		}
 	} else if let Some(path) = r["path"].as_object() {
+		found.sort_unstable();
 		let (map, frame) = (path.get("map").and_then(Value::as_u64).unwrap_or(0), path.get("frame").and_then(Value::as_str).unwrap_or("era"));
 		let pts: Vec<(f64, f64)> = path.get("points").and_then(Value::as_array).into_iter().flatten().filter_map(|p| Some((p[0].as_f64()?, p[1].as_f64()?))).collect();
 		let indent = |l: &str| l[..l.len() - l.trim_start().len()].to_string();
+		let points = |ind: &str| pts.iter().map(|&(x, y)| format!("{ind}goto {},{} map {map} {frame}", num(x), num(y))).collect::<Vec<_>>();
+		let unplace = |line: &str| {
+			let (code, rest) = split_comment(line);
+			format!("{}{rest}", trim_end(&strip_place(code)))
+		};
+		let mut handled = lines.len();
 		for &i in found.iter().rev() {
+			if i >= handled {
+				continue;
+			}
 			let Some(step) = step_of(lines, i) else { continue };
-			if lines[step.0 + 1..step.1].iter().any(|l| crate::jsre::head(l).is_some_and(|w| w.eq_ignore_ascii_case("loop"))) {
-				if typed_point(&lines[i]).is_some() && same_loop(lines, step, &pts, map, frame) {
-					let (code, rest) = split_comment(&lines[i]);
-					lines[i] = format!("{}{rest}", trim_end(&strip_place(code)));
-					changed.push(i);
+			let body = step.0 + 1..step.1;
+			if let Some(circuit) = body.clone().find(|&k| has_keyword(&lines[k], "loop")) {
+				if same_loop(lines, step, &pts, map, frame) {
+					if typed_point(&lines[i]).is_some() {
+						lines[i] = unplace(&lines[i]);
+						changed.push(i);
+					}
+					continue;
 				}
+				handled = step.0;
+				let targets = body.clone().filter_map(|k| loop_goal(&lines[k]).map(|(kind, uses)| (k, kind, uses))).collect::<Vec<_>>();
+				let top = targets.iter().map(|&(_, kind, _)| kind).max();
+				let gotos = body.filter(|&k| has_keyword(&lines[k], "goto")).collect::<Vec<_>>();
+				if targets.iter().any(|&(k, kind, uses)| uses && Some(kind) == top && !found.contains(&k)) {
+					let first = gotos.first().map_or("", |&k| lines[k].trim());
+					conflicts.push(format!("the path conflicts with the loop in {} starting at {first}", lines[step.0]));
+					continue;
+				}
+				for &k in found.iter().filter(|&&k| k > step.0 && k < step.1) {
+					lines[k] = unplace(&lines[k]);
+				}
+				let first = gotos.first().copied().unwrap_or(circuit + 1);
+				let replacement = points(&indent(&lines[circuit]));
+				for k in gotos.into_iter().rev() {
+					lines.remove(k);
+				}
+				lines.splice(first..first, replacement);
+				changed.push(first);
 				continue;
 			}
 			let ind = indent(&lines[i]);
 			let mut block = vec![format!("{ind}loop")];
-			block.extend(pts.iter().map(|&(x, y)| format!("{ind}goto {},{} map {map} {frame}", num(x), num(y))));
+			block.extend(points(&ind));
 			let mut from = i;
 			while from > step.0 + 1 && re!(r"^\s+goto\s").is_match(&lines[from - 1]) {
 				from -= 1;
 			}
-			let (code, rest) = split_comment(&lines[i]);
-			let goal = format!("{}{rest}", trim_end(&strip_place(code)));
+			let goal = unplace(&lines[i]);
 			let n = block.len();
 			lines.splice(from..=i, block.into_iter().chain(std::iter::once(goal)));
 			changed.push(from + n);
@@ -1523,6 +1554,7 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			continue;
 		}
 		let (mut found_any, mut changed_any, mut guide_here) = (false, false, false);
+		let mut conflicts = Vec::new();
 		if x.r.get("step").is_some() {
 			// (Across guides: its source in one, its place in another.)
 			(found_any, changed_any, guide_here) = apply_step(tree, files, x.r, anchor);
@@ -1553,7 +1585,12 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 				continue;
 			}
 			let changed = if x.file == "places" {
-				apply_place(&mut lines, &found, x.r, data)
+				let first = conflicts.len();
+				let changed = apply_place(&mut lines, &found, x.r, data, &mut conflicts);
+				for detail in &mut conflicts[first..] {
+					detail.push_str(&format!(" ({f})"));
+				}
+				changed
 			} else if x.r.get("background").is_some() {
 				apply_background(&mut lines, x.r, data)
 			} else if x.r.get("early").is_some() {
@@ -1584,7 +1621,9 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			Some(q) => quests.is_empty() || quests.contains(&q),
 			None => guide_here && x.r["at"]["guide"].is_string(),
 		};
-		row.state = if !found_any && !in_route {
+		row.state = if !conflicts.is_empty() {
+			"conflicting"
+		} else if !found_any && !in_route {
 			"not for this start"
 		} else if !found_any {
 			"stale"
@@ -1594,7 +1633,9 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			"redundant"
 		}
 		.into();
-		if !found_any && !in_route {
+		if !conflicts.is_empty() {
+			row.detail = conflicts.join("; ");
+		} else if !found_any && !in_route {
 			row.detail = match anchor.quest() {
 				Some(q) => format!("quest {q} is not in the route"),
 				None => x.r["at"]["guide"].as_str().map_or_else(|| format!("{} is not in this start", anchor.describe()), |guide| format!("guide {guide} is not written here")),
@@ -1665,8 +1706,24 @@ mod tests {
 			{"id":"north", "quest":1, "objective":2, "path":{"map":1, "points":[[50,60],[70,80]]}}
 		]});
 		let expected = seed.replace("  kill 2", "  loop\n  goto 10,20 map 1 era\n  goto 30,40 map 1 era\n  kill 2");
-		assert_eq!(run(seed, places.clone(), json!({}), &[1]).0, expected);
-		assert_eq!(run(&expected, places, json!({}), &[1]).0, expected);
+		for (input, state) in [(seed, "applied"), (expected.as_str(), "redundant")] {
+			let (out, rows) = run(input, places.clone(), json!({}), &[1]);
+			assert_eq!(out, expected);
+			assert_eq!(rows[0].state, state);
+			assert_eq!(rows[1].state, "conflicting", "{rows:?}");
+			assert!(rows[1].detail.contains("step Camps") && rows[1].detail.contains("goto 10,20"), "{rows:?}");
+		}
+	}
+
+	#[test]
+	fn path_records_replace_a_loop_used_only_by_the_matching_goals() {
+		let seed = "guide forever/a\nzone map 1\nstep Camps\n  LOOP # search\n  GOTO 10,20\n  goto 30,40\n  kill 2 quest 1.1\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":1, "path":{"map":1, "points":[[50,60],[70,80]]}}]});
+		let expected = seed.replace("  GOTO 10,20\n  goto 30,40", "  goto 50,60 map 1 era\n  goto 70,80 map 1 era");
+		let (out, rows) = run(seed, places.clone(), json!({}), &[1]);
+		assert_eq!(out, expected);
+		assert_eq!(rows[0].state, "applied");
+		assert_eq!(run(&out, places, json!({}), &[1]).1[0].state, "redundant");
 	}
 
 	#[test]

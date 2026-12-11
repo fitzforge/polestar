@@ -1,5 +1,6 @@
 ---
 section: forge
 ---
-- Objectives reuse a step's matching search path and its camp radii. A
-  different path leaves the step and the objective's own point intact.
+- A prescribed search path keeps a matching loop and its camp radii. It can
+  replace a loop used only by the objectives it covers. If another goal uses
+  the loop, the writer keeps it and reports a conflict.
