@@ -1318,10 +1318,9 @@ test("forever/alliance/40-50/07-un-goro-crater.guide: final review: the pylon lo
 	];
 	assert.deepEqual([...loop].sort((a, b) => a - b), loop, 'east side, south, south-west, west');
 	const bs = goals('forever/alliance/50-60/01-burning-steppes.guide');
-	assert.ok(!bs.some(({ goal }) => is('turnin', 3461)(goal)), 'no Tymor on the Burning Steppes guide');
+	assert.ok(at(bs, 'turnin 3461', is('turnin', 3461)) < at(bs, 'accept 3702', is('accept', 3702)), 'Tymor before Archesonus on the Burning Steppes Ironforge stop');
 	const wpl = goals('forever/alliance/50-60/04-western-plaguelands.guide');
-	// (#3529's sweep: Laris's hand-in is a step of its own, shown with the oozes ready, right before the Ironforge stop.)
-	assert.equal(wpl[at(wpl, 'turnin 3461', is('turnin', 3461))].s, wpl[at(wpl, 'turnin 4512', is('turnin', 4512))].s + 1, 'Tymor on the one Ironforge stop');
+	assert.equal(wpl[at(wpl, 'turnin 3461', is('turnin', 3461))].s, wpl[at(wpl, 'turnin 4512', is('turnin', 4512))].s + 1, 'Tymor fallback on the Plaguelands Ironforge stop');
 });
 
 
@@ -1656,7 +1655,7 @@ test('Alliance 40-60 order: no Chillwind detour in 01, high accepts on the later
 	assert.ok(pos(ws, 'accept', 6604) < pos(ws, 'turnin', 4863), 'Jaron\'s chain through Jaron\'s Wagon on the Winterspring loop');
 	assert.ok(!ws.some(({ goal }) => goal.quest === 4864), '03 defers Jaron\'s Supplies (4864) to 06-silithus at 58+');
 	assert.ok(!goals(A('50-60/02-felwood')).some(({ goal }) => [6604, 4861, 4863, 4864].includes(goal.quest)), 'not on the first pass through Winterspring at 52');
-	assert.equal(wpl[pos(wpl, 'accept', 5281)].s, wpl[pos(wpl, 'turnin', 5210)].s, 'The Restless Souls from Caretaker Alen on the Light\'s Hope stop');
+	assert.equal(wpl[pos(wpl, 'accept', 5281)].s, wpl[pos(wpl, 'turnin', 6021)].s, 'The Restless Souls from Caretaker Alen on the second Light\'s Hope stop at 55+');
 	assert.ok(pos(wpl, 'turnin', 5281) > pos(wpl, 'accept', 5281), 'and handed to Egan in Terrordale');
 	assert.ok(!goals(A('40-50/02-badlands')).some(({ goal }) => is('accept', 2877)(goal)), 'Skulk Rock Clean-up not at 42.6');
 	assert.ok(goals(A('40-50/04-tanaris')).some(({ goal }) => is('accept', 2877)(goal)), 'but on the Aerie Peak landing after Tanaris');
@@ -1847,7 +1846,7 @@ test('forever/alliance/40-50/06-searing-gorge.guide: final review: the ride in i
 test('forever/alliance/50-60/06-silithus.guide: final review: Carlin Redpath\'s two hand-ins in one visit, then Caretaker Alen', { skip }, () => {
 	const list = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	const idx = (t, q) => at(list, `${t} ${q}`, is(t, q));
-	const [uncle, brother, villains, alen] = [idx('turnin', 5241), idx('turnin', 5210), idx('accept', 5181), idx('accept', 5281)];
+	const [uncle, brother, villains, alen] = [idx('turnin', 5241), idx('turnin', 5210), idx('accept', 5181), idx('accept', 6021)];
 	assert.ok(uncle < brother && brother < villains && villains < alen, 'Carlin, Carlin, Carlin, then Alen');
 	assert.ok(!list.slice(uncle, alen + 1).some(({ goal }) => !['accept', 'turnin', 'getfp', 'note'].includes(goal.t)), 'one chapel visit, no travel or other work between');
 	assert.ok(!list.slice(uncle, alen + 1).some(({ step }) => /Chillwind/.test(step.note || '')), 'no tip about riding to Chillwind Camp');
@@ -4047,6 +4046,7 @@ describe('alliance-50-60 route rework', () => {
 		assert.ok(pos('turnin', 89013) < pos('turnin', 2783), 'Azshara Talrendis before Blasted Lands');
 		assert.ok(pos('turnin', 88884) < pos('turnin', 2783), 'Saria Fairmoon tablets before Blasted Lands');
 		assert.ok(pos('turnin', 2801) < pos('accept', 3823), 'Blasted Lands before Dreadmaul Rock');
+		assert.ok(pos('turnin', 3461) < pos('accept', 3702), 'Return to Tymor (3461) in Ironforge before minLevel-50 quests');
 		assert.ok(pos('turnin', 4726) < at(bs, 'kill 3823.3', (g) => g.t === 'kill' && g.quest === 3823 && g.oi === 3), 'Broodling Essence before Firegut Brutes');
 		for (const q of [5090, 5092, 5216]) assert.ok(!bs.some(({ goal }) => goal.quest === q), `no Chillwind Camp detour (${q})`);
 	});
@@ -4057,6 +4057,7 @@ describe('alliance-50-60 route rework', () => {
 		for (const q of [4421, 8461]) assert.ok(!fw.some(({ goal }) => goal.quest === q && goal.t !== 'accept'), `02 defers work/turnin of ${q}`);
 		for (const q of [3022, 2944, 2943, 2879, 3764]) assert.ok(fw.some(({ goal }) => goal.quest === q), `02 carries ${q}`);
 		assert.ok(at(fw, 'turnin 2944', is('turnin', 2944)) < at(fw, 'turnin 2879', is('turnin', 2879)), 'Super Snapper FX -> Stave of Equinex in Feralas');
+		assert.ok(at(fw, 'turnin 3781', is('turnin', 3781)) < at(fw, 'accept 978', is('accept', 978)), 'Moontouched Wildkin (minLevel 52) taken after Darnassus hand-ins');
 	});
 
 	test('03-winterspring: no tunnel ping-pong and defers 55-59 targets to 06-silithus', { skip }, () => {
@@ -4078,6 +4079,9 @@ describe('alliance-50-60 route rework', () => {
 		const annals = wpl[at(wpl, 'collect 5154.1', (g) => g.t === 'collect' && g.quest === 5154)].goal;
 		assert.deepEqual([annals.x, annals.y], [43.4, 69.9], 'Annals pinned at town hall south door');
 		for (const q of [5211, 6021, 5781, 5845, 5846, 5904, 6389]) assert.ok(wpl.some(({ goal }) => goal.t === 'turnin' && goal.quest === q), `solo EPL turnin ${q}`);
+		assert.ok(at(wpl, 'turnin 5845', is('turnin', 5845)) < at(wpl, 'turnin 5222', is('turnin', 5222)), 'Writhing Haunt cauldron deferred after Eastern Plaguelands at 55.3+');
+		assert.ok(at(wpl, 'turnin 5222', is('turnin', 5222)) < at(wpl, 'turnin 5060', is('turnin', 5060)), 'Dalson\'s Tears cabinet deferred after Eastern Plaguelands at 55.5+');
+		assert.ok(at(wpl, 'turnin 5904', is('turnin', 5904)) < at(wpl, 'accept 6004', is('accept', 6004)), 'single Northridge sweep batches Termite Barrel with Kirsta Deepshadow');
 	});
 
 	test('06-silithus: finishes Winterspring, Felwood, Un\'Goro, Moonglade and Darnassus chains to 60', { skip }, () => {

@@ -117,12 +117,16 @@ step Laris Geardawdle
   turnin 4512                         -- Laris Geardawdle, Hall of Explorers
   note Laris' next task fills his jars in Un'Goro, behind the route now: skip it.
 
+step Tymor
+  when onquest 3461
+  zone Ironforge
+  turnin 3461                         -- Tymor, Mystic Ward: fallback if not turned in on 01-burning-steppes
+
 step Ironforge
   skipto chillwind when !onquest 978,3461,4512,5216,5245,6028,6030,96812
   zone Ironforge
   tip Bubulo Acerbus and Mistina Steelshield each take sixty Wool, sixty Silk and sixty Mageweave, then sixty Runecloth: hand in what you carry (or buy at the Auction House), skip the rest.
   accept 8275                         -- Cenarion Emissary Jademoon, by the flight master where you land: for Windcaller Proudhorn in Silithus, on the last guide; keep it
-  turnin 3461                         -- Tymor, Mystic Ward
   accept 7261                         -- Lieutenant Rotimer: for Lieutenant Haggerdin, on the way to Chillwind Camp
   collect 2592 x60 optional @24.2,74.7 map 1455 -- Wool Cloth, from your bags
   collect 4306 x60 optional @24.2,74.7 map 1455 -- Silk Cloth, from your bags
@@ -372,34 +376,6 @@ step Sorrow Hill: kill these as you meet them
 step Chromie
   turnin 4972                         -- Upstairs
 
-step Writhing Haunt cauldron
-  zone Western Plaguelands
-  tip Ride east from Andorhal to the Writhing Haunt cauldron beside Mulgris' farm.
-  collect 13197 quest 5222.1          -- Writhing Haunt Cauldron Key
-  turnin 5222                         -- Scourge Cauldron
-  accept 5223
-
-step Dalson's Tears
-  zone Western Plaguelands
-  tip Ride north-west from Writhing Haunt past Dalson's Tears: the diary lies in the barn; a wandering skeleton carries the outhouse key, and Farmer Dalson (56) waits in the outhouse with the cabinet key.
-  turnin 5058 direct
-  collect 12738 @47.7,49.9 map 1422 -- Dalson Outhouse Key
-  turnin 5059 direct
-  collect 12739 @48.2,49.7 map 1422 -- Dalson Cabinet Key
-  turnin 5060 direct -- Locked Cabinet, in the farmhouse; inside
-
-step Chillwind Camp
-  zone Western Plaguelands
-  turnin 5223                         -- High Priestess MacDonnell
-  accept 5225                         -- Gahrron's Withering's cauldron, after Eastern Plaguelands
-  vendor nearest
-
-step Commander Ashlam Valorfist: Alas, Andorhal hand-in
-  when group 211
-  when complete 211
-  zone Western Plaguelands
-  turnin 211
-
 # ---------------------------------------------------------------- Eastern Plaguelands
 
 step Tirion Fordring
@@ -426,7 +402,6 @@ step Light's Hope Chapel
   turnin 5210                         -- Carlin Redpath
   accept 5181
   turnin 6030                         -- Duke Nicholas Zverenhoff
-  accept 5281                         -- Caretaker Alen, by the graves south of the chapel: Egan is in Terrordale, at the end of this ride: keep it
   accept 6021                         -- Caretaker Alen: Zaeldarr the Outcast (54-55), in the Undercroft south-west of Darrowshire
 
 step Carlin Redpath: Heroes of Darrowshire
@@ -452,6 +427,7 @@ step Light's Hope Chapel
   turnin 5181                         -- Carlin Redpath
   turnin 5211                         -- Carlin Redpath
   turnin 6021                         -- Caretaker Alen
+  accept 5281                         -- Caretaker Alen, by the graves south of the chapel: Egan is in Terrordale, ahead on this ride
 
 # ---------------------------------------------------------------- The Plaguewood and Terrordale
 
@@ -532,11 +508,66 @@ step Tirion Fordring
   turnin 5845
   accept 5846                         -- Of Love and Family: Artist Renfray stands at Caer Darrow, south of Andorhal on the way back to Chillwind Camp
 
-# ---------------------------------------------------------------- Northridge and Gahrron's Withering
+# ---------------------------------------------------------------- Writhing Haunt, Chillwind Camp, Dalson's Tears, Northridge and Gahrron's Withering
+
+step Writhing Haunt cauldron
+  zone Western Plaguelands
+  tip Cross back west into the Western Plaguelands to the Writhing Haunt cauldron beside Mulgris' farm (now at 55.4+ for Cauldron Lord Razarch).
+  collect 13197 quest 5222.1          -- Writhing Haunt Cauldron Key
+  turnin 5222                         -- Scourge Cauldron
+  accept 5223
+
+step Artist Renfray
+  zone Western Plaguelands
+  tip Ride south-west to Caer Darrow, the island in Darrowmere Lake: Artist Renfray stands outside the ruins.
+  turnin 5846                         -- Artist Renfray
+
+step Western Plaguelands
+  zone Western Plaguelands
+  tip Ride west from Caer Darrow to Chillwind Camp.
+  goto 43.4,84.8 "Chillwind Camp"
+
+step Chillwind Camp
+  zone Western Plaguelands
+  turnin 5223                         -- High Priestess MacDonnell
+  accept 5225                         -- Gahrron's Withering's cauldron, on the single northern sweep ahead
+  turnin 5903                         -- Nathaniel Dumah
+  accept 5904                         -- A Plague Upon Thee: place the termite barrel at Northridge Lumber Mill
+  level 55
+  accept 5533                         -- Commander Ashlam Valorfist (from level 55)
+  turnin 5533                         -- Alchemist Arbington
+  accept 5537                         -- The skeletons at the south edge of Andorhal on your way north
+  vendor nearest
+
+step Commander Ashlam Valorfist: Alas, Andorhal hand-in
+  when group 211
+  when complete 211
+  zone Western Plaguelands
+  turnin 211
+
+step Andorhal: Skeletal Fragments
+  zone Western Plaguelands
+  tip Ride north past the southern edge of Andorhal on your way to Dalson's Tears and Northridge: every skeleton here drops Skeletal Fragments. Stay clear of the elites in the center of town.
+  collect 14619 quest 5537.1          -- Skeletal Fragments
+
+step Dalson's Tears
+  zone Western Plaguelands
+  tip Continue north past Andorhal to Dalson's Tears (now at 55.6+ for Farmer Dalson): the diary lies in the barn; a wandering skeleton carries the outhouse key, and Farmer Dalson (56) waits in the outhouse with the cabinet key.
+  turnin 5058 direct
+  collect 12738 @47.7,49.9 map 1422 -- Dalson Outhouse Key
+  turnin 5059 direct
+  collect 12739 @48.2,49.7 map 1422 -- Dalson Cabinet Key
+  turnin 5060 direct -- Locked Cabinet, in the farmhouse; inside
+
+step Northridge Lumber Mill: Termite Barrel
+  zone Western Plaguelands
+  tip Ride north from Dalson's Tears to the center of Northridge Lumber Mill and set Dumah's termite barrel down.
+  turnin 5904                         -- Termite Barrel
+  accept 6389
 
 step Kirsta Deepshadow
   zone Western Plaguelands
-  tip Ride north-west from Tirion's hut to the Northridge lumber mill; Kirsta hides at the camp's edge.
+  tip Kirsta hides at the southern edge of Northridge Lumber Mill.
   accept 6004
 
 step The Scarlet Crusade
@@ -575,7 +606,7 @@ step Gahrron's Withering
   tip Careful: Soulwrath is level 58: clear the ghouls around the cauldron first and pull him alone.
   collect 13196 quest 5225.1          -- Gahrron's Withering Cauldron Key
   turnin 5225                         -- Scourge Cauldron
-  accept 5226                         -- For High Priestess MacDonnell at Chillwind Camp, at the end of this guide
+  accept 5226                         -- For High Priestess MacDonnell at Chillwind Camp, next
 
 step Davil's Libram
   when group 5168
@@ -598,43 +629,13 @@ step Carlin Redpath
   tip Back to Carlin at Light's Hope Chapel with your group.
   turnin 5168
 
-step Artist Renfray
-  zone Western Plaguelands
-  tip Ride south-west into the Western Plaguelands to Caer Darrow, the island in Darrowmere Lake: Artist Renfray stands outside the ruins.
-  turnin 5846                         -- Artist Renfray
-
 # ---------------------------------------------------------------- Back to Chillwind Camp
 
-step Western Plaguelands
+step Chillwind Camp: Final hand-ins
   zone Western Plaguelands
-  tip Ride west from Caer Darrow to Chillwind Camp.
-  goto 43.4,84.8 "Chillwind Camp"
-
-step Chillwind Camp
-  zone Western Plaguelands
-  turnin 5903                         -- Nathaniel Dumah
-  accept 5904                         -- A Plague Upon Thee: place the termite barrel at Northridge Lumber Mill
+  tip Ride south-west from Gahrron's Withering back to Chillwind Camp for your last turn-ins before Stormwind.
   turnin 5226                         -- High Priestess MacDonnell
   turnin 5237 direct                  -- Commander Ashlam Valorfist
-  level 55
-  accept 5533                         -- Commander Ashlam Valorfist (from level 55)
-  turnin 5533                         -- Alchemist Arbington
-  accept 5537                         -- The skeletons at the south edge of Andorhal on your way north to Northridge
-
-step Andorhal: Skeletal Fragments
-  zone Western Plaguelands
-  tip Ride north past the southern edge of Andorhal on your way to Northridge Lumber Mill: every skeleton here drops Skeletal Fragments. Stay clear of the elites in the center of town.
-  collect 14619 quest 5537.1          -- Skeletal Fragments
-
-step Northridge Lumber Mill
-  zone Western Plaguelands
-  tip Continue north past Andorhal to the center of Northridge Lumber Mill and set Dumah's termite barrel down.
-  turnin 5904                         -- Termite Barrel
-  accept 6389
-
-step Chillwind Camp: A Plague Upon Thee
-  zone Western Plaguelands
-  tip Ride back south to Chillwind Camp for your last turn-ins before Stormwind.
   turnin 6389                         -- Nathaniel Dumah
   turnin 5537                         -- Alchemist Arbington
   note Arbington's next task goes to Gadgetzan, behind the route now: skip it.
