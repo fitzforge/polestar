@@ -4409,6 +4409,57 @@
 				"kind": "client",
 				"ref": "Starving Buzzard (2829, 35-37) spawns on map 1418 at 60.8,39.7 (era frame)"
 			}
+		},
+		{
+			"id": "stonetalon-deepmoss-eggs-1069",
+			"faction": "Horde",
+			"quest": 1069,
+			"objective": 1,
+			"at": {
+				"map": 1442,
+				"x": 61.4,
+				"y": 56.7,
+				"frame": "era"
+			},
+			"note": "Deepmoss Spider Eggs (1069): pin Deepmoss Eggs along the eastern Webwinder Path clear of Besseleth (21, elite).",
+			"source": {
+				"kind": "client",
+				"ref": "Deepmoss Eggs (19541/19542) spawn on map 1442 at 61.4,56.7 (era frame)"
+			}
+		},
+		{
+			"id": "ashenvale-ordanus-1088",
+			"faction": "Horde",
+			"quest": 1088,
+			"objective": 1,
+			"at": {
+				"map": 1440,
+				"x": 62.1,
+				"y": 51.4,
+				"frame": "era"
+			},
+			"note": "Ordanus (1088): Keeper Ordanus (29) in the tower at Raynewood Retreat right beside Shadumbra in 07-ashenvale.",
+			"source": {
+				"kind": "client",
+				"ref": "Keeper Ordanus (4273, 29) spawns on map 1440 at 62.1,51.4 (era frame)"
+			}
+		},
+		{
+			"id": "arathi-northfold-671",
+			"faction": "Horde",
+			"quest": 671,
+			"objective": 1,
+			"at": {
+				"map": 1417,
+				"x": 29.1,
+				"y": 28.4,
+				"frame": "era"
+			},
+			"note": "Foul Magics (671): Northfold Manor Syndicate Highwaymen and Mercenaries (30-32) just north of the road into Arathi Highlands.",
+			"source": {
+				"kind": "client",
+				"ref": "Syndicate Highwayman (2586, 30-31) spawns on map 1417 at 29.1,28.4 (era frame)"
+			}
 		}
 	]
 }

@@ -2043,6 +2043,45 @@
 			"evidence": "route level 25.3; Bloodfury Ripper 26-26; recordings (2026-11-11): done by 33 people at 22-30 (median 26), 2 people died within 60 yd (median level 24), 6 abandoned"
 		},
 		{
+			"key": "forever/horde/04-the-barrens.guide|collect 846.1|over",
+			"guide": "forever/horde/04-the-barrens.guide",
+			"goal": "collect 846.1",
+			"kind": "over",
+			"title": "Bael'dun fortress",
+			"level": 25.2,
+			"mobs": [
+				"General Twinbraid 30-30 x4"
+			],
+			"reason": "warned at the step: its tip names General Twinbraid",
+			"evidence": "route level 25.2 (the southern Barrens first since the Horde 21-30 audit); General Twinbraid 30-30 x4; recordings (2026-11-13): done by 27 people at 21-28 (median 26), 4 people died within 60 yd (median level 23, to Bael'dun Riflemen), 2 abandoned"
+		},
+		{
+			"key": "forever/horde/04-the-barrens.guide|collect 846.2|over",
+			"guide": "forever/horde/04-the-barrens.guide",
+			"goal": "collect 846.2",
+			"kind": "over",
+			"title": "Bael'dun fortress",
+			"level": 25.2,
+			"mobs": [
+				"General Twinbraid 30-30 x4"
+			],
+			"reason": "warned at the step: its tip names General Twinbraid",
+			"evidence": "route level 25.2 (the southern Barrens first since the Horde 21-30 audit); General Twinbraid 30-30 x4; recordings (2026-11-13): done by 27 people at 21-28 (median 26), 4 people died within 60 yd (median level 23, to Bael'dun Riflemen), 2 abandoned"
+		},
+		{
+			"key": "forever/horde/04-the-barrens.guide|collect 846.3|over",
+			"guide": "forever/horde/04-the-barrens.guide",
+			"goal": "collect 846.3",
+			"kind": "over",
+			"title": "Bael'dun fortress",
+			"level": 25.2,
+			"mobs": [
+				"General Twinbraid 30-30 x4"
+			],
+			"reason": "warned at the step: its tip names General Twinbraid",
+			"evidence": "route level 25.2 (the southern Barrens first since the Horde 21-30 audit); General Twinbraid 30-30 x4; recordings (2026-11-13): done by 27 people at 21-28 (median 26), 4 people died within 60 yd (median level 23, to Bael'dun Riflemen), 2 abandoned"
+		},
+		{
 			"key": "forever/horde/05-stonetalon-mountains.guide|kill 95981.2|over",
 			"guide": "forever/horde/05-stonetalon-mountains.guide",
 			"goal": "kill 95981.2",
@@ -2124,6 +2163,189 @@
 			"evidence": "route level 28; Stormheart 30-30, Ravaging Tempest 40-40, Ailgrha Splittusk 38-38; recordings (2026-11-13): done by 44 people (median 29.3), 1 died within 60 yd, 1 abandoned. the storm elementals (Stormheart 30, Ravaging Tempest 40, Ailgrha Splittusk 38, all elite) roam the canyon floor around the Galak camps; the 13 people who died there (recordings) were killed by Grimtotem and Galak where the killer is known, none by these; the step's tip now names them"
 		},
 		{
+			"key": "forever/horde/30-40/01-hillsbrad-foothills.guide|collect 552.1|over",
+			"guide": "forever/horde/30-40/01-hillsbrad-foothills.guide",
+			"goal": "collect 552.1",
+			"kind": "over",
+			"title": "Helcular's Rod",
+			"level": 29.4,
+			"mobs": [
+				"Mountain Lion 32-33 x2",
+				"Hulking Mountain Lion 33-34 x4"
+			],
+			"reason": "mountain lions (32-34) wander past the caverns' mouth; the rod is pinned to the caverns (#1698); 18 people did it (median 31), 1 died there",
+			"evidence": "route level 29.4; Mountain Lion 32-33 x2, Hulking Mountain Lion 33-34 x4; recordings (2026-11-11): done by 18 people at 29-34 (median 31), 1 people died within 60 yd (median level 31), 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/01-hillsbrad-foothills.guide|collect 552.1|pack",
+			"guide": "forever/horde/30-40/01-hillsbrad-foothills.guide",
+			"goal": "collect 552.1",
+			"kind": "pack",
+			"title": "Helcular's Rod",
+			"level": 29.4,
+			"mobs": [
+				"38 spawns 31+"
+			],
+			"reason": "the caverns' yetis (30-32) stand close; the rod is pinned to them (#1698); 18 people did it (median 31), 1 died there",
+			"evidence": "route level 29.4; 38 spawns 31+; recordings (2026-11-11): done by 18 people at 29-34 (median 31), 1 people died within 60 yd (median level 31), 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1175.3|pack",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "kill 1175.3",
+			"kind": "pack",
+			"title": "The southern flats",
+			"level": 31.8,
+			"mobs": [
+				"13 spawns 33+"
+			],
+			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; 13 spawns 33+; recordings (2026-11-11): done by 22 people at 31-36 (median 34), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1147.1|rare",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "kill 1147.1",
+			"kind": "rare",
+			"title": "The Rustmaul Dig Site",
+			"level": 31.8,
+			"mobs": [
+				"Silithid Ravager 36-36"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; Silithid Ravager 36-36; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1147.2|over",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "kill 1147.2",
+			"kind": "over",
+			"title": "The Rustmaul Dig Site",
+			"level": 31.8,
+			"mobs": [
+				"Silithid Ravager 36-36 x2"
+			],
+			"reason": "neighbouring mobs over the level; no recorded deaths at the spot (11 people did it, median 33)",
+			"evidence": "route level 31.8; Silithid Ravager 36-36 x2; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1147.2|rare",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "kill 1147.2",
+			"kind": "rare",
+			"title": "The Rustmaul Dig Site",
+			"level": 31.8,
+			"mobs": [
+				"Silithid Ravager 36-36 x2"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; Silithid Ravager 36-36 x2; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1147.2|pack",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "kill 1147.2",
+			"kind": "pack",
+			"title": "The Rustmaul Dig Site",
+			"level": 31.8,
+			"mobs": [
+				"7 spawns 33+"
+			],
+			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; 7 spawns 33+; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1147.3|pack",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "kill 1147.3",
+			"kind": "pack",
+			"title": "The Rustmaul Dig Site",
+			"level": 31.8,
+			"mobs": [
+				"10 spawns 33+"
+			],
+			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; 10 spawns 33+; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|collect 1148.1|rare",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "collect 1148.1",
+			"kind": "rare",
+			"title": "Parts of the Swarm",
+			"level": 31.8,
+			"mobs": [
+				"Silithid Ravager 36-36 x2"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; Silithid Ravager 36-36 x2; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|collect 1148.1|pack",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "collect 1148.1",
+			"kind": "pack",
+			"title": "Parts of the Swarm",
+			"level": 31.8,
+			"mobs": [
+				"23 spawns 33+"
+			],
+			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; 23 spawns 33+; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|collect 1148.2|rare",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "collect 1148.2",
+			"kind": "rare",
+			"title": "Parts of the Swarm",
+			"level": 31.8,
+			"mobs": [
+				"Silithid Ravager 36-36 x2"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; Silithid Ravager 36-36 x2; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|collect 1148.2|pack",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "collect 1148.2",
+			"kind": "pack",
+			"title": "Parts of the Swarm",
+			"level": 31.8,
+			"mobs": [
+				"23 spawns 33+"
+			],
+			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; 23 spawns 33+; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|collect 1148.3|rare",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "collect 1148.3",
+			"kind": "rare",
+			"title": "Parts of the Swarm",
+			"level": 31.8,
+			"mobs": [
+				"Silithid Ravager 36-36 x2"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; Silithid Ravager 36-36 x2; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 0 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|collect 1148.3|pack",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "collect 1148.3",
+			"kind": "pack",
+			"title": "Parts of the Swarm",
+			"level": 31.8,
+			"mobs": [
+				"23 spawns 33+"
+			],
+			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
+			"evidence": "route level 31.8; 23 spawns 33+; recordings (2026-11-11): done by 11 people at 32-35 (median 33), 0 people died within 60 yd, 0 abandoned"
+		},
+		{
 			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 6143.2|elite",
 			"guide": "forever/horde/30-40/02-thousand-needles.guide",
 			"goal": "kill 6143.2",
@@ -2148,6 +2370,71 @@
 			],
 			"reason": "players do it at the route's level: 7 people at median 36, 0 died there",
 			"evidence": "route level 35.2; Gazban 40-40 x2; recordings (2026-11-11): done by 7 people at 35-37 (median 36), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|collect 570.1|pack",
+			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
+			"goal": "collect 570.1",
+			"kind": "pack",
+			"title": "Stranglethorn Vale: kill these as you meet them",
+			"level": 35.7,
+			"mobs": [
+				"8 spawns 37+"
+			],
+			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
+			"evidence": "route level 35.7; 8 spawns 37+; recordings (2026-11-11): done by 5 people at 34-40 (median 37), 0 people died within 60 yd, 3 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|collect 570.2|pack",
+			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
+			"goal": "collect 570.2",
+			"kind": "pack",
+			"title": "Stranglethorn Vale: kill these as you meet them",
+			"level": 35.7,
+			"mobs": [
+				"8 spawns 37+"
+			],
+			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
+			"evidence": "route level 35.7; 8 spawns 37+; recordings (2026-11-11): done by 5 people at 36-40 (median 37), 0 people died within 60 yd, 3 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 192.1|pack",
+			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
+			"goal": "kill 192.1",
+			"kind": "pack",
+			"title": "Stranglethorn Vale: kill these as you meet them",
+			"level": 35.7,
+			"mobs": [
+				"10 spawns 37+"
+			],
+			"reason": "players do it (14 people, median 37); the 1 who died there fought other mobs (Stranglethorn Tigress), not ",
+			"evidence": "route level 35.7; 10 spawns 37+; recordings (2026-11-11): done by 14 people at 34-41 (median 37), 1 people died within 60 yd (median level 19), 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 569.1|rare",
+			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
+			"goal": "kill 569.1",
+			"kind": "rare",
+			"title": "Mosh'Ogg camp",
+			"level": 35.7,
+			"mobs": [
+				"Roloch 38-38 x2"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 35.7; Roloch 38-38 x2; recordings (2026-11-11): done by 4 people at 35-40 (median 37), 0 people died within 60 yd, 1 abandoned"
+		},
+		{
+			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|kill 569.2|rare",
+			"guide": "forever/horde/30-40/03-stranglethorn-vale.guide",
+			"goal": "kill 569.2",
+			"kind": "rare",
+			"title": "Mosh'Ogg camp",
+			"level": 35.7,
+			"mobs": [
+				"Roloch 38-38 x2"
+			],
+			"reason": "a rare near the goal with no recorded deaths at the spot",
+			"evidence": "route level 35.7; Roloch 38-38 x2; recordings (2026-11-11): done by 5 people at 35-40 (median 37), 0 people died within 60 yd, 1 abandoned"
 		},
 		{
 			"key": "forever/horde/30-40/03-stranglethorn-vale.guide|collect 213.1|pack",
@@ -2202,97 +2489,6 @@
 			"evidence": "route level 36.7; Young Murk Thresher 40-41 x2; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 679.1|over",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 679.1",
-			"kind": "over",
-			"title": "Stromgarde",
-			"level": 38.3,
-			"mobs": [
-				"Foulbelly 42-42 x5"
-			],
-			"reason": "too few recordings to judge (fewer than 3 people) and no recorded deaths: listed on #1702 for the next round with recordings",
-			"evidence": "route level 38.3; Foulbelly 42-42 x5; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 1 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 679.1|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 679.1",
-			"kind": "rare",
-			"title": "Stromgarde",
-			"level": 38.3,
-			"mobs": [
-				"Foulbelly 42-42 x5"
-			],
-			"reason": "a rare near the goal with no recorded deaths at the spot",
-			"evidence": "route level 38.3; Foulbelly 42-42 x5; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 1 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 679.2|over",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 679.2",
-			"kind": "over",
-			"title": "Stromgarde",
-			"level": 38.3,
-			"mobs": [
-				"Foulbelly 42-42 x4"
-			],
-			"reason": "too few recordings to judge (fewer than 3 people) and no recorded deaths: listed on #1702 for the next round with recordings",
-			"evidence": "route level 38.3; Foulbelly 42-42 x4; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 1 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 679.2|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 679.2",
-			"kind": "rare",
-			"title": "Stromgarde",
-			"level": 38.3,
-			"mobs": [
-				"Foulbelly 42-42 x4"
-			],
-			"reason": "a rare near the goal with no recorded deaths at the spot",
-			"evidence": "route level 38.3; Foulbelly 42-42 x4; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 1 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 680.1|over",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "collect 680.1",
-			"kind": "over",
-			"title": "Stromgarde",
-			"level": 38.3,
-			"mobs": [
-				"Foulbelly 42-42 x6"
-			],
-			"reason": "too few recordings to judge (fewer than 3 people) and no recorded deaths: listed on #1702 for the next round with recordings",
-			"evidence": "route level 38.3; Foulbelly 42-42 x6; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 680.1|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "collect 680.1",
-			"kind": "rare",
-			"title": "Stromgarde",
-			"level": 38.3,
-			"mobs": [
-				"Foulbelly 42-42 x6"
-			],
-			"reason": "a rare near the goal with no recorded deaths at the spot",
-			"evidence": "route level 38.3; Foulbelly 42-42 x6; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 680.1|pack",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "collect 680.1",
-			"kind": "pack",
-			"title": "Stromgarde",
-			"level": 38.3,
-			"mobs": [
-				"6 spawns 40+"
-			],
-			"reason": "a pack of higher spawns near the goal with no recorded deaths at the spot",
-			"evidence": "route level 38.3; 6 spawns 40+; recordings (2026-11-11): done by 1 people at 39-39 (median 39), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 664.1|rare",
 			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
 			"goal": "kill 664.1",
@@ -2306,19 +2502,6 @@
 			"evidence": "route level 38.7; Prince Nazjak 41-41 x8; recordings (2026-11-11): done by 4 people at 36-39 (median 38), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 664.1|pack",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 664.1",
-			"kind": "pack",
-			"title": "The Drowned Reef: kill these as you meet them",
-			"level": 38.7,
-			"mobs": [
-				"8 spawns 40+"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 38.7; 8 spawns 40+; recordings (2026-11-11): done by 4 people at 36-39 (median 38), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 666.1|rare",
 			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
 			"goal": "collect 666.1",
@@ -2330,19 +2513,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
 			"evidence": "route level 38.7; Prince Nazjak 41-41 x9; recordings (2026-11-11): done by 4 people at 36-39 (median 38), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 666.1|pack",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "collect 666.1",
-			"kind": "pack",
-			"title": "The Drowned Reef: kill these as you meet them",
-			"level": 38.7,
-			"mobs": [
-				"9 spawns 40+"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 38.7; 9 spawns 40+; recordings (2026-11-11): done by 4 people at 36-39 (median 38), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 664.2|rare",
@@ -2421,32 +2591,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
 			"evidence": "route level 38.7; Prince Nazjak 41-41; recordings (2026-11-11): done by 4 people at 36-39 (median 38), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/06-badlands.guide|collect 1419.1|mixed",
-			"guide": "forever/horde/30-40/06-badlands.guide",
-			"goal": "collect 1419.1",
-			"kind": "mixed",
-			"title": "Badlands: kill these as you meet them",
-			"level": 39.3,
-			"mobs": [
-				"Rabid Crag Coyote 42-43"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 39.3; Rabid Crag Coyote 42-43; recordings (2026-11-11): done by 2 people at 37-41 (median 41), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/06-badlands.guide|collect 2258.1|rare",
-			"guide": "forever/horde/30-40/06-badlands.guide",
-			"goal": "collect 2258.1",
-			"kind": "rare",
-			"title": "Badlands: kill these as you meet them",
-			"level": 39.3,
-			"mobs": [
-				"Anathemus 45-45"
-			],
-			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
-			"evidence": "route level 39.3; Anathemus 45-45; recordings (2026-11-11): done by 2 people at 37-41 (median 41), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
 			"key": "forever/horde/40-50/01-stranglethorn-vale.guide|collect 572.1|elite",
@@ -3354,6 +3498,37 @@
 			],
 			"reason": "Stormheart walks the canyon floor east of Freewind Post (data: 48-50,41-43), far from the Gravelsnout hills (about 13,15) where the step sends the player; the ore drops from the kobolds (28-29).",
 			"evidence": "route level 28.7 (level model run-rested, Horde, 2026-11-20); Stormheart 30-30; recordings (2026-11-20): done by 11 (median 30.04), deaths 0, abandons 5"
+		},
+		{
+			"key": "forever/horde/07-ashenvale.guide|collect 5062.1|over",
+			"guide": "forever/horde/07-ashenvale.guide",
+			"goal": "collect 5062.1",
+			"kind": "over",
+			"title": "Incendia Agave",
+			"level": 28.7,
+			"mobs": [
+				"Ravaging Tempest 40-40 x5",
+				"Ailgrha Splittusk 38-38 x11",
+				"Ravaging Storm Elemental 38-38 x11",
+				"Ravaging Quake Elemental 38-38 x9",
+				"Ravaging Flood Elemental 38-38 x12",
+				"Ravaging Drought Elemental 38-38 x10"
+			],
+			"reason": "the step picks the agave on the camps' north-western side and its tip names the Ravaging elementals and Ailgrha Splittusk; players' recordings place them at 36-41,35-43 only (26, 22 and 26 people saw them hostile), none north-west of 36,35, where the goal points.",
+			"evidence": "route level 28.7 (level model run-rested, Horde, 2026-11-20); Ravaging Tempest 40-40 x5, Ailgrha Splittusk 38-38 x11, Ravaging Storm Elemental 38-38 x11, Ravaging Quake Elemental 38-38 x9, Ravaging Flood Elemental 38-38 x12, Ravaging Drought Elemental 38-38 x10; recordings (2026-11-20): done by 24 (median 30.16), deaths 3, abandons 5"
+		},
+		{
+			"key": "forever/horde/07-ashenvale.guide|collect 5062.1|pack",
+			"guide": "forever/horde/07-ashenvale.guide",
+			"goal": "collect 5062.1",
+			"kind": "pack",
+			"title": "Incendia Agave",
+			"level": 28.7,
+			"mobs": [
+				"58 spawns 30+"
+			],
+			"reason": "the step picks the agave on the camps' north-western side and its tip names the Ravaging elementals and Ailgrha Splittusk; players' recordings place them at 36-41,35-43 only (26, 22 and 26 people saw them hostile), none north-west of 36,35, where the goal points.",
+			"evidence": "route level 28.7 (level model run-rested, Horde, 2026-11-20); 58 spawns 30+; recordings (2026-11-20): done by 24 (median 30.16), deaths 3, abandons 5"
 		},
 		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 662.1|pack",
@@ -6060,6 +6235,32 @@
 			"evidence": "route level 26.2; Vengeful Ancient 29-30; data change: points Vengeful Ancient(1->12) level Vengeful Ancient(30->29); recordings (2026-11-17): done by 49 (median 26.12), deaths 3, abandons 11"
 		},
 		{
+			"key": "forever/horde/05-stonetalon-mountains.guide|kill 6503.1|over",
+			"guide": "forever/horde/05-stonetalon-mountains.guide",
+			"goal": "kill 6503.1",
+			"kind": "over",
+			"title": "Ashenvale Outrunners",
+			"level": 22.2,
+			"mobs": [
+				"Severed Sleeper 28-29 x2"
+			],
+			"reason": "the Severed druids' camp (28-30) sits at the south-east edge of the Ashenvale Outrunners' woods (23-24), off to the side of the goal's point at 72.5,69.5; one of the goal's spots lies beside it, and the tip sends the player south and south-east of the lumber camp",
+			"evidence": "route level 22.2; Severed Sleeper 28-29 x2; no Horde player in the archive died to a Severed mob (2 Alliance deaths at 77,74); the step is new since 0.4.0.1 (`when onquest 6503`); recordings (2026-11-17): done by 62 (median 26.23), deaths 3, abandons 5"
+		},
+		{
+			"key": "forever/horde/30-40/02-thousand-needles.guide|kill 1147.3|rare",
+			"guide": "forever/horde/30-40/02-thousand-needles.guide",
+			"goal": "kill 1147.3",
+			"kind": "rare",
+			"title": "The Rustmaul Dig Site",
+			"level": 32,
+			"mobs": [
+				"Silithid Ravager 36-37 x2"
+			],
+			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
+			"evidence": "route level 32; Silithid Ravager 36-37 x2; data change: points Silithid Ravager(3->9) level Silithid Ravager(37->36); recordings (2026-11-17): done by 32 (median 34.02), deaths 0, abandons 1"
+		},
+		{
 			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|use 6134.1|over",
 			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
 			"goal": "use 6134.1",
@@ -6151,19 +6352,6 @@
 			"evidence": "route level 39.1; Zaricotl 55-56; data change: points Zaricotl(3->24); recordings (2026-11-17): done by 16 (median 41.07), deaths 0, abandons 2"
 		},
 		{
-			"key": "forever/horde/30-40/06-badlands.guide|collect 2258.2|elite",
-			"guide": "forever/horde/30-40/06-badlands.guide",
-			"goal": "collect 2258.2",
-			"kind": "elite",
-			"title": "Badlands: kill these as you meet them",
-			"level": 39.1,
-			"mobs": [
-				"Malevolent Mirage 42-42"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 39.1; Malevolent Mirage 42-42; data change: the mobs' spawn points re-derived (moved, same templates); recordings (2026-11-17): done by 16 (median 41.15), deaths 0, abandons 0"
-		},
-		{
 			"key": "forever/horde/30-40/06-badlands.guide|collect 2258.2|rare",
 			"guide": "forever/horde/30-40/06-badlands.guide",
 			"goal": "collect 2258.2",
@@ -6175,19 +6363,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 39.1; Zaricotl 55-56; data change: points Zaricotl(3->24); recordings (2026-11-17): done by 16 (median 41.15), deaths 0, abandons 0"
-		},
-		{
-			"key": "forever/horde/30-40/06-badlands.guide|collect 1108.1|over",
-			"guide": "forever/horde/30-40/06-badlands.guide",
-			"goal": "collect 1108.1",
-			"kind": "over",
-			"title": "Stonevault troggs",
-			"level": 39.1,
-			"mobs": [
-				"Anathemus 45-45 x3"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 39.1; Anathemus 45-45 x3; data change: points Anathemus(1->22); recordings (2026-11-17): done by 32 (median 40.85), deaths 3, abandons 2"
 		},
 		{
 			"key": "forever/horde/30-40/06-badlands.guide|collect 1108.1|rare",
@@ -6267,32 +6442,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 53; Spirit of Trey Lightforge 53-53; data change: first points for Spirit of Trey Lightforge; recordings (2026-11-17): done by 5 (median 53.76), deaths 0, abandons 0"
-		},
-		{
-			"key": "forever/horde/tauren/01-mulgore.guide|collect 748.2|rare",
-			"guide": "forever/horde/tauren/01-mulgore.guide",
-			"goal": "collect 748.2",
-			"kind": "rare",
-			"title": "Poison Water",
-			"level": 6.4,
-			"mobs": [
-				"Snagglespear 9-9"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 6.4; Snagglespear 9-9; data change: points Snagglespear(2->8); recordings (2026-11-17): done by 25 (median 6.79), deaths 1, abandons 0"
-		},
-		{
-			"key": "forever/horde/tauren/01-mulgore.guide|collect 766.3|rare",
-			"guide": "forever/horde/tauren/01-mulgore.guide",
-			"goal": "collect 766.3",
-			"kind": "rare",
-			"title": "Poison Water",
-			"level": 6.4,
-			"mobs": [
-				"Snagglespear 9-9"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 6.4; Snagglespear 9-9; data change: points Snagglespear(2->8); recordings (2026-11-17): done by 23 (median 6.71), deaths 1, abandons 1"
 		},
 		{
 			"key": "forever/horde/tauren/01-mulgore.guide|complete 5930|over",
@@ -8227,6 +8376,20 @@
 			"evidence": "route level 8.6 (level model on the 0.4.2 danger-gate branch, 2026-11-20); Ghost Howl 12-12; recordings (2026-11-20 index): done by 32 (median 8.29), deaths 0, abandons 0; 30 of the 32 people at 9.6 or under; Ghost Howl met by 10 people, killed nobody"
 		},
 		{
+			"key": "forever/horde/07-ashenvale.guide|collect 5062.1|elite",
+			"guide": "forever/horde/07-ashenvale.guide",
+			"goal": "collect 5062.1",
+			"kind": "elite",
+			"title": "Incendia Agave",
+			"level": 28.7,
+			"mobs": [
+				"Ailgrha Splittusk 38-38 x7",
+				"Ravaging Tempest 40-40 x3"
+			],
+			"reason": "the step picks the agave on the camps' north-western side and its Careful tip names the Ravaging elementals and Ailgrha Splittusk (38, elite) south and east of the camps (as the over row for this goal: players' recordings place them at 36-41,35-43 only)",
+			"evidence": "route level 28.7 (level model on the 0.4.2 danger-gate branch, 2026-11-20); Ailgrha Splittusk 38-38 x7, Ravaging Tempest 40-40 x3; recordings (2026-11-20 index): done by 35 (median 30.23), deaths 2, abandons 12; 9 of the 35 people at 29.7 or under; in the whole archive Ailgrha Splittusk killed 1 player and the Ravaging Tempests 3"
+		},
+		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 662.2|pack",
 			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
 			"goal": "collect 662.2",
@@ -8238,19 +8401,6 @@
 			],
 			"reason": "the step's Careful tip names the Daggerspine Raiders and Sorceresses (38-40) standing close together on the shore and says to pull them one at a time; the pack only just counts (8 spawns of 40 and up)",
 			"evidence": "route level 38.5 (level model on the 0.4.2 danger-gate branch, 2026-11-20); 8 spawns 40+; recordings (2026-11-20 index): done by 51 (median 39.21), deaths 10, abandons 3; 30 of the 51 people at 39.5 or under"
-		},
-		{
-			"key": "forever/horde/30-40/06-badlands.guide|collect 2258.1|over",
-			"guide": "forever/horde/30-40/06-badlands.guide",
-			"goal": "collect 2258.1",
-			"kind": "over",
-			"title": "Badlands: kill these as you meet them",
-			"level": 38.9,
-			"mobs": [
-				"Zaricotl 55-56 x2"
-			],
-			"reason": "the 55-56s are Zaricotl, a rare buzzard, not needed for the goal; the step's Careful tip names him",
-			"evidence": "route level 38.9 (level model on the 0.4.2 danger-gate branch, 2026-11-20); Zaricotl 55-56 x2; recordings (2026-11-20 index): done by 29 (median 41.16), deaths 0, abandons 1; 5 of the 29 people at 39.9 or under, none died within 60 yd; Zaricotl killed 3 Alliance players in the recordings, no Horde player"
 		},
 		{
 			"key": "forever/40-50/shendralas.guide@Alliance|use 96018.3|elite",
@@ -10120,6 +10270,32 @@
 			],
 			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 7.5 (0.4.4 model 9.4); Harvest Golem V000-A 60-60 x4; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
+		},
+		{
+			"key": "forever/horde/tauren/01-mulgore.guide|collect 748.2|rare",
+			"guide": "forever/horde/tauren/01-mulgore.guide",
+			"goal": "collect 748.2",
+			"kind": "rare",
+			"title": "Poison Water",
+			"level": 6.4,
+			"mobs": [
+				"Snagglespear 9-9"
+			],
+			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
+			"evidence": "route level 6.4; Snagglespear 9-9; data change: points Snagglespear(2->8); recordings (2026-11-17): done by 25 (median 6.79), deaths 1, abandons 0"
+		},
+		{
+			"key": "forever/horde/tauren/01-mulgore.guide|collect 766.3|rare",
+			"guide": "forever/horde/tauren/01-mulgore.guide",
+			"goal": "collect 766.3",
+			"kind": "rare",
+			"title": "Poison Water",
+			"level": 6.4,
+			"mobs": [
+				"Snagglespear 9-9"
+			],
+			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
+			"evidence": "route level 6.4; Snagglespear 9-9; data change: points Snagglespear(2->8); recordings (2026-11-17): done by 23 (median 6.71), deaths 1, abandons 1"
 		}
 	]
 }

@@ -12889,6 +12889,42 @@
 				],
 				"reason": "Horde 30-40: Catch of the Day (5386, level 37, from 32, 2,100 XP): taken from Nataka Longhorn at Ghost Walker Post when turning in Family Tree, fulfilled at Jinar'Zillen on the Shadowprey Village stop, and turned in on the next Ghost Walker Post pass for zero extra travel. Recordings show 20 completions.",
 				"issue": "-"
+			},
+			{
+				"q": 1069,
+				"after": [
+					"turnin",
+					865
+				],
+				"reason": "Horde 12-30: Deepmoss Spider Eggs (1069, level 20, 1,950 XP + kills): taken from Mebok Mizzyrix in Ratchet on 02-the-barrens, collected along the Webwinder Path in Stonetalon beside Blood Feeders, and handed in to Mebok on 04-the-barrens' existing Ratchet stop for zero extra travel. Recordings show 84 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 1088,
+				"after": [
+					"turnin",
+					1087
+				],
+				"reason": "Horde 12-30 -> 30-40: Ordanus (1088, level 29, 2,350 XP + kills): taken from Braelyn Firehand after Cenarius' Legacy (1087) in 04-the-barrens, completed at Raynewood Retreat right beside Shadumbra in 07-ashenvale, and handed in to Braelyn on 30-40/02's Sun Rock Retreat arrival for zero extra travel. Recordings show 42 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 671,
+				"after": [
+					"turnin",
+					655
+				],
+				"reason": "Horde 30-40: Foul Magics (671, level 33, 2,650 XP + kills): now that 30-40/01-hillsbrad-foothills visits Hammerfall for the 30-31 Highland Striders loop, Tor'gan offers Foul Magics there; its Syndicate at Northfold Manor lie directly on the road east in 30-40/05-arathi-highlands, handing in at Hammerfall with zero backtrack. Recordings show 71 completions.",
+				"issue": "-"
+			},
+			{
+				"q": 97663,
+				"after": [
+					"accept",
+					1419
+				],
+				"reason": "Horde 30-40: Supplies and Studies (97663, level 40, 3,150 XP + kills): Mus'hale at Kargath sends you to Dustbelcher Ogres (38-39) east of Agmond's End on 30-40/06-badlands' existing loop, handing in on the final Kargath stop. Recordings show 9 completions.",
+				"issue": "-"
 			}
 		],
 		"skip": [
@@ -13472,12 +13508,6 @@
 				"q": 566,
 				"faction": "Horde",
 				"reason": "Horde level tidy (2026-11-15): WANTED: Baron Vardus (566, level 40; Vardus 40, among the Syndicate of Strahnbrad and the uplands) at about 38 on 30-40/05 (recorded 25th percentile 38.5, 2 deaths). Declined by the 40-50 slice for its Tarren Mill landing (about 47) as a detour for 40% XP. Left out.",
-				"issue": "-"
-			},
-			{
-				"q": 671,
-				"faction": "Horde",
-				"reason": "Horde level tidy (2026-11-15): Foul Magics (671) is given by Tor'gan in Hammerfall, and Hammerfall's first stop is now on 30-40/05 (about 38), after the road in from Tarren Mill past Northfold Manor, where its Syndicate are; the route doesn't come back west of Hammerfall before Faldir's Cove, and its follow-up (673) is an elite group quest. Left out.",
 				"issue": "-"
 			},
 			{
@@ -18352,10 +18382,16 @@
 				"issue": "#2635"
 			},
 			{
-				"q": 1366,
+				"q": 6027,
 				"guide": "forever/horde/30-40/04-dustwallow-marsh",
-				"reason": "The work for Khan Dez'hepah (1365: Khan Dez'hepah's Head) is not on this visit's route: bringing it back is a separate trip.",
-				"issue": "#2635"
+				"reason": "Book of the Ancients (6027) needs Sceptre of Light (5741), which is completed on the first Desolace visit in forever/horde/30-40/02-thousand-needles; a character starting directly at 30-40/04 without 5741 simply skips it.",
+				"issue": "-"
+			},
+			{
+				"q": 701,
+				"guide": "forever/horde/30-40/05-arathi-highlands",
+				"reason": "Guile of the Raptor (701) follows Raising Spirits (672-675), now worked on the 30-31 Hammerfall visit in forever/horde/30-40/01-hillsbrad-foothills; a character starting directly at 30-40/05 without 675 simply skips it.",
+				"issue": "-"
 			},
 			{
 				"q": 533,
