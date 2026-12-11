@@ -286,53 +286,6 @@ local function build(art)
 	-- its variants apart).
 	p.accent, p.accent2, p.glow = tex(foot, "ARTWORK", 0, "circle"), tex(foot, "ARTWORK", 0, "circle"), tex(foot, "ARTWORK", 0, "circle")
 
-	-- Atlas layout miniature (shown when art.psFollowLayout and Atlas is active):
-	-- left vertical tab rail + timeline spine with glowing active step node,
-	-- active goal row and faded Up next node.
-	local atl = CreateFrame("Frame", nil, win)
-	atl:SetAllPoints(win)
-	atl.Rail = tex(atl, "BACKGROUND", -3)
-	atl.Rail:SetPoint("TOPLEFT", atl, "TOPLEFT", 1, -1)
-	atl.Rail:SetPoint("BOTTOMLEFT", atl, "BOTTOMLEFT", 1, 1)
-	atl.Rail:SetWidth(24)
-	atl.RailRule = tex(atl, "BORDER", 0)
-	atl.RailRule:SetPoint("TOPLEFT", atl.Rail, "TOPRIGHT", 0, 0)
-	atl.RailRule:SetPoint("BOTTOMLEFT", atl.Rail, "BOTTOMRIGHT", 0, 0)
-	atl.RailRule:SetWidth(1)
-	atl.TabSel = tex(atl, "BACKGROUND", -1)
-	atl.TabSel:SetPoint("TOPLEFT", atl.Rail, "TOPLEFT", 0, -4)
-	atl.TabSel:SetSize(24, 22)
-	atl.TabMark = tex(atl, "ARTWORK", 1)
-	atl.TabMark:SetPoint("TOPRIGHT", atl.TabSel, "TOPRIGHT", 0, -3)
-	atl.TabMark:SetSize(2, 16)
-	atl.TabIcon1 = tex(atl, "ARTWORK", 1, "icon-level")
-	atl.TabIcon1:SetSize(11, 11)
-	atl.TabIcon1:SetPoint("CENTER", atl.TabSel, "CENTER", -1, 0)
-	atl.TabIcon2 = tex(atl, "ARTWORK", 1, "icon-craft")
-	atl.TabIcon2:SetSize(10, 10)
-	atl.TabIcon2:SetPoint("CENTER", atl.Rail, "TOP", -1, -36)
-	atl.HeadLabel = text(atl, "small")
-	atl.HeadStep = text(atl, "small", "RIGHT")
-	atl.HeadRule = tex(atl, "BORDER", 0)
-	atl.HeadRule:SetHeight(1)
-	atl.Spine = tex(atl, "BORDER", 1)
-	atl.Spine:SetWidth(1)
-	atl.NodeGlow = tex(atl, "BORDER", 2, "glow")
-	atl.NodeGlow:SetSize(18, 18)
-	atl.NodeDot = tex(atl, "ARTWORK", 2, "circle")
-	atl.NodeDot:SetSize(7, 7)
-	atl.StepTitle = text(atl, "name")
-	atl.GoalBg = tex(atl, "BACKGROUND", -2)
-	atl.GoalIcon = atl:CreateTexture(nil, "ARTWORK")
-	atl.GoalText = text(atl, "goal")
-	atl.GoalCheck = CreateFrame("CheckButton", nil, atl)
-	atl.GoalCheck:EnableMouse(false)
-	atl.NextDot = tex(atl, "ARTWORK", 1, "circle")
-	atl.NextDot:SetSize(5, 5)
-	atl.NextText = text(atl, "small")
-	atl:Hide()
-	p.atlas = atl
-
 	art.psSkinCard = p
 	return p
 end
@@ -403,7 +356,7 @@ end
 -- (`alone`) filling it.
 -- fit: a card too small for the least scale (Install's look thumbnails)
 -- shows the whole window shrunk to it, a picture, not a crop.
-local function paintMini(p, w, h, alone, fit, clear, atlas)
+local function paintMini(p, w, h, alone, fit, clear)
 	local M = Theme.Metric
 	local pad = max(4, M("guidePad", 14))
 	local tabH, rowH = M("guideTabs", 28), M("guideRow", 24)
@@ -434,7 +387,6 @@ local function paintMini(p, w, h, alone, fit, clear, atlas)
 		p.world:SetVertexColor(0.055, 0.065, 0.085, 1)
 	end
 	win.psBare = clear and true or nil
-	win.psAtlas = atlas and true or nil
 	paint(win, "window")
 	local showHint = game and not clear
 	p.hint:SetShown(showHint)
@@ -448,8 +400,8 @@ local function paintMini(p, w, h, alone, fit, clear, atlas)
 	local band = not clear and look == "polestar" and Theme.ShowsBand()
 	p.sky:SetTexture(Theme.SkinMedia("band") or Theme.Media("band"))
 	p.stars:SetTexture(Theme.SkinMedia("bandStars") or Theme.Media("band-stars"))
-	p.sky:SetHeight(atlas and 22 or tabH)
-	local x0, x1, y0, y1 = Theme.BandCoords(MINI_W - 2, atlas and 22 or tabH, 30)
+	p.sky:SetHeight(tabH)
+	local x0, x1, y0, y1 = Theme.BandCoords(MINI_W - 2, tabH, 30)
 	p.sky:SetTexCoord(x0, x1, y0, y1)
 	p.stars:SetTexCoord(x0, x1, y0, y1)
 	local r, g, b = Theme.Color("sky")
@@ -458,97 +410,6 @@ local function paintMini(p, w, h, alone, fit, clear, atlas)
 	p.stars:SetVertexColor(sr, sg, sb, sa or 1)
 	p.sky:SetShown(band)
 	p.stars:SetShown(band)
-
-	-- Atlas layout: left vertical tab rail + timeline spine + glowing step node + Up next rail.
-	local atl = p.atlas
-	if atl then atl:SetShown(atlas and true or false) end
-	p.strip:SetShown(not atlas)
-	p.person:SetShown(not atlas)
-	p.rows[1]:SetShown(not atlas)
-	p.foot:SetShown(not atlas)
-	if atlas and atl then
-		local ar, ag, ab = Theme.Accent()
-		local sbr, sbg, sbb = Theme.Color("sidebar")
-		atl.Rail:SetShown(not clear)
-		atl.Rail:SetVertexColor(sbr, sbg, sbb, 0.92)
-		atl.RailRule:SetShown(not clear)
-		atl.RailRule:SetVertexColor(Theme.Wash("divider"))
-		atl.TabSel:SetShown(not clear)
-		atl.TabSel:SetVertexColor(Theme.Wash("selected"))
-		atl.TabMark:SetVertexColor(ar, ag, ab, 1)
-		atl.TabIcon1:SetVertexColor(ar, ag, ab, 1)
-		local mr, mg, mb = Theme.Color("textMuted")
-		atl.TabIcon2:SetVertexColor(mr, mg, mb, 0.55)
-		-- Guide title header right of rail
-		atl.HeadLabel:ClearAllPoints()
-		atl.HeadLabel:SetPoint("TOPLEFT", atl, "TOPLEFT", 33, -6)
-		say(atl.HeadLabel, "small", ns.Names.Or("area", 12, "Elwynn Forest"), "text")
-		if clear and Theme.SetOutline then Theme.SetOutline(atl.HeadLabel, "OUTLINE") end
-		atl.HeadStep:ClearAllPoints()
-		atl.HeadStep:SetPoint("TOPRIGHT", atl, "TOPRIGHT", -10, -6)
-		say(atl.HeadStep, "small", "8/29", "textDim")
-		if clear and Theme.SetOutline then Theme.SetOutline(atl.HeadStep, "OUTLINE") end
-		atl.HeadRule:SetShown(not clear)
-		atl.HeadRule:ClearAllPoints()
-		atl.HeadRule:SetPoint("TOPLEFT", atl, "TOPLEFT", 25, -22)
-		atl.HeadRule:SetPoint("TOPRIGHT", atl, "TOPRIGHT", -1, -22)
-		atl.HeadRule:SetVertexColor(Theme.Wash("divider"))
-		-- Timeline spine + active glowing node + Up next muted node
-		local spineX, nodeY, nextY = 38, 33, winH - 16
-		atl.Spine:ClearAllPoints()
-		atl.Spine:SetPoint("TOPLEFT", atl, "TOPLEFT", spineX, -nodeY)
-		atl.Spine:SetHeight(max(12, nextY - nodeY))
-		atl.Spine:SetVertexColor(ar, ag, ab, 0.35)
-		atl.NodeGlow:ClearAllPoints()
-		atl.NodeGlow:SetPoint("CENTER", atl, "TOPLEFT", spineX + 0.5, -nodeY)
-		atl.NodeGlow:SetVertexColor(ar, ag, ab, 0.42)
-		atl.NodeDot:ClearAllPoints()
-		atl.NodeDot:SetPoint("CENTER", atl, "TOPLEFT", spineX + 0.5, -nodeY)
-		atl.NodeDot:SetVertexColor(ar, ag, ab, 1)
-		atl.StepTitle:ClearAllPoints()
-		atl.StepTitle:SetPoint("LEFT", atl, "TOPLEFT", 50, -nodeY)
-		atl.StepTitle:SetWidth(MINI_W - 60)
-		say(atl.StepTitle, "name", ns.Names.Or("area", 87, "Goldshire"), "personName")
-		if clear and Theme.SetOutline then Theme.SetOutline(atl.StepTitle, "OUTLINE") end
-		-- Active goal card indented beside spine
-		local cardTop = nodeY + 13
-		local cardH = max(36, min(goalH + 6, nextY - cardTop - 13))
-		atl.GoalBg:SetShown(not clear)
-		atl.GoalBg:ClearAllPoints()
-		atl.GoalBg:SetPoint("TOPLEFT", atl, "TOPLEFT", 50, -cardTop)
-		atl.GoalBg:SetPoint("TOPRIGHT", atl, "TOPRIGHT", -10, -cardTop)
-		atl.GoalBg:SetHeight(cardH)
-		atl.GoalBg:SetVertexColor(Theme.Wash("selected"))
-		atl.GoalIcon:SetSize(13, 13)
-		atl.GoalIcon:ClearAllPoints()
-		atl.GoalIcon:SetPoint("LEFT", atl.GoalBg, "LEFT", 6, 0)
-		atl.GoalIcon:SetTexture(Theme.VerbIcon(GOAL.t))
-		atl.GoalIcon:SetVertexColor(ar, ag, ab, 1)
-		local chk = min(15, check)
-		atl.GoalCheck:SetSize(chk, chk)
-		atl.GoalCheck:ClearAllPoints()
-		atl.GoalCheck:SetPoint("RIGHT", atl.GoalBg, "RIGHT", -5, 0)
-		paint(atl.GoalCheck, "checkbox")
-		atl.GoalCheck:SetChecked(false)
-		atl.GoalText:ClearAllPoints()
-		atl.GoalText:SetPoint("LEFT", atl.GoalIcon, "RIGHT", 6, 0)
-		local gtw = max(40, (MINI_W - 60) - 6 - 13 - 6 - chk - 10)
-		atl.GoalText:SetWidth(gtw)
-		atl.GoalText:SetWordWrap(true)
-		local line = UI and UI.GoalLine and UI.GoalLine(GOAL) or (GOAL.verb .. " " .. GOAL.subject)
-		say(atl.GoalText, "goal", line, "text")
-		if clear and Theme.SetOutline then Theme.SetOutline(atl.GoalText, "OUTLINE") end
-		-- Faded Up next node on the rail
-		atl.NextDot:ClearAllPoints()
-		atl.NextDot:SetPoint("CENTER", atl, "TOPLEFT", spineX + 0.5, -nextY)
-		atl.NextDot:SetVertexColor(mr, mg, mb, 0.7)
-		atl.NextText:ClearAllPoints()
-		atl.NextText:SetPoint("LEFT", atl, "TOPLEFT", 50, -nextY)
-		atl.NextText:SetWidth(MINI_W - 60)
-		say(atl.NextText, "small", L["Up next"] .. " \194\183 " .. L["Marshal Dughan"], "textMuted")
-		if clear and Theme.SetOutline then Theme.SetOutline(atl.NextText, "OUTLINE") end
-		return
-	end
 	-- The strip and its tab.
 	local strip, tab = p.strip, p.tab
 	strip:SetHeight(tabH)
@@ -727,8 +588,7 @@ local function paintCard(art, id, scheme, alone)
 	if w < 40 or h < 30 then w, h = (W and W.CARD_W or 156) - 2, W and W.CARD_ART or 88 end
 	if not alone and not p.card then hookCard(art, p) end
 	local clear = art.psFollowStyle and ns.Get("ui.style") == "transparent" or false
-	local atlas = art.psFollowLayout and Theme.LayoutId and Theme.LayoutId() == "atlas" or false
-	paintMini(p, w, h, alone, art.psCardFit, clear, atlas)
+	paintMini(p, w, h, alone, art.psCardFit, clear)
 end
 
 -- Draw skin `id` (its `variant`; Polestar's own look in `scheme`) on `art`:

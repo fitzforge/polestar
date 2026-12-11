@@ -318,14 +318,14 @@ test('Install greets a new character on a profile that saw the beta notice, walk
 			seen = PolestarDB.welcomeSeen, char = PolestarCharDB.welcomeSeen, old = PolestarDB.betaNoticeSeen or false,
 			reopened = PolestarWelcome:IsShown(), title = select(4, Wel.Page()) })`, { saved });
 	assert.equal(out.first, true);
-	assert.deepEqual(out.pages, ['Hello, Testchar', 'How do you want to level?', 'Helpers & targeting', 'Pathing', 'Look & layout', out.guide], 'the last page names the suggested guide');
+	assert.deepEqual(out.pages, ['Welcome aboard, Testchar!', 'How do you want to level?', 'Pathing', 'Look & layout', out.guide], 'the last page names the suggested guide');
 	assert.equal(out.next, false, 'the last page has the guide buttons, not Continue');
 	assert.equal(out.closed, true);
 	assert.equal(out.seen, 1);
 	assert.equal(out.char, 1);
 	assert.equal(out.old, false);
 	assert.equal(out.reopened, true);
-	assert.equal(out.title, 'Hello, Testchar');
+	assert.equal(out.title, 'Welcome aboard, Testchar!');
 
 	const [again] = run('stub.advance(10)\nemit({ shown = PolestarWelcome ~= nil and PolestarWelcome:IsShown() })', {
 		saved: 'PolestarDB = { schema = 1, settings = {}, welcomeSeen = 1 }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }',

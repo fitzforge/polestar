@@ -74,7 +74,6 @@ pk.cards[2]:Click()
 F.Next:Click()
 F.Next:Click()
 F.Next:Click()
-F.Next:Click()
 r.last = UI.Welcome.Page()
 r.start, r.startShown = F.Start.Label:GetText(), F.Start:IsShown()
 F.Start:Click()
@@ -89,7 +88,7 @@ emit(r)`,
 	assert.equal(out.title, 'How do you want to level?');
 	assert.deepEqual(out.pages, ['Guided Routes', 'Free Mode']);
 	assert.equal(out.chosen, true, 'the pick shows chosen');
-	assert.equal(out.after, 'helpers', 'the pick turns to Helpers');
+	assert.equal(out.after, 'route', 'the pick turns to Pathing');
 	assert.equal(out.last, 'finish');
 	assert.deepEqual(out.settings, all(false));
 	assert.equal(out.start, 'Start Free Mode');

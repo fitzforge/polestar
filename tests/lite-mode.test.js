@@ -197,7 +197,7 @@ test('first-launch Install offers Full Polestar vs Polestar Lite and trims Lite 
 	assert.deepEqual(out.cardTitles, ['Full Polestar', 'Polestar Lite']);
 	assert.equal(out.keyFull, 'welcome');
 	assert.equal(out.atFull, 1);
-	assert.equal(out.countFull, 6);
+	assert.equal(out.countFull, 5);
 	assert.equal(out.modeAfterClick, 'lite');
 	assert.equal(out.keyLite, 'welcome');
 	assert.equal(out.atLite, 1);
@@ -213,7 +213,7 @@ test('first-launch Install offers Full Polestar vs Polestar Lite and trims Lite 
 	assert.equal(out.finishKey, 'finish');
 	assert.equal(out.finishAt, 4);
 	assert.equal(out.finishCount, 4);
-	assert.equal(out.countRestored, out.countFull, 'Switching back to Full Polestar restores all 6 steps');
+	assert.equal(out.countRestored, out.countFull, 'Switching back to Full Polestar restores all 5 steps');
 	assert.equal(out.afterFullKey, 'playstyle', 'Full Polestar advances to How you level');
 });
 

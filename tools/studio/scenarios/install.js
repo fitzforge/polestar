@@ -20,7 +20,7 @@ const skins = require('./skins');
 const LOOKS = { polestar: ['polestar', null], halo: ['halo', null] };
 for (const [name, look] of Object.entries(skins.SKINS)) if (!look[2]) LOOKS[name] = look;
 
-const PAGES = ['welcome', 'playstyle', 'helpers', 'route', 'look', 'finish'];
+const PAGES = ['welcome', 'playstyle', 'route', 'look', 'finish'];
 const SCALES = ['0.64', '1.0', '1.5'];
 
 const luaStr = (s) => JSON.stringify(String(s));
@@ -60,7 +60,6 @@ for (const [name, [id, folder, variant]] of Object.entries(LOOKS)) {
 	shots[`${name}-look-gamepad`] = { title: `${name}: Pick a look with the gamepad's button names`, lua: `${base}\n${page('1.0', 'look', `${ALL_SKINS}\n${GAMEPAD}`)}` };
 	shots[`${name}-look-transparent`] = { title: `${name}: Pick a look in Transparent style`, lua: `${base}\n${page('1.0', 'look', `${ALL_SKINS}\nPolestar.Set("ui.style", "transparent")`)}` };
 	shots[`${name}-lite-look`] = { title: `${name}: Polestar Lite Look step`, lua: `${base}\n${page('1.0', 'look', `${ALL_SKINS}\nPolestar.Set("ui.mode", "lite")`)}` };
-	shots[`${name}-helpers-off`] = { title: `${name}: Helpers with Alerts & Advice off`, lua: `${base}\n${page('1.0', 'helpers', '')}\nPolestarWelcome.Tiles[2]:Click()` };
 }
 
 module.exports = {

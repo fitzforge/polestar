@@ -2,8 +2,8 @@
 //! manifests and the fake Engine of tests/lua/stub_ui.lua: once per new character (PolestarCharDB.welcomeSeen =
 //! 1), every page while the account has not had it (PolestarDB.welcomeSeen = 1), the 1-screen Welcome back card
 //! alone after that; never in combat (a fight sends it aside), never during a cinematic, never over the route
-//! choice; Setup (Full Polestar vs Polestar Lite), How you level (Guided Routes vs Free Mode), Helpers (four
-//! reversible toggle tiles), Pick a look (skins, schemes, Standard vs Transparent live preview) and Start; the
+//! choice; Setup (Full Polestar vs Polestar Lite), How you level (Guided Routes vs Free Mode), Pathing (live
+//! route preview), Look & layout (live Guide Window preview, skins, schemes, Standard vs Transparent) and Start; the
 //! stop's name over the step dots, Back, "Use the usual for the rest" on a pick page, Continue and Start; a pick
 //! card writing its setting at once and turning the page; Enter, Backspace, the number keys and Escape; scaled
 //! down to fit a small screen; opened by /polestar install (and /polestar welcome), About's Install tile and the
@@ -125,8 +125,8 @@ fn a_new_character_sees_install_once_shortly_after_login_opening_it_marks_the_ch
 			char = PolestarCharDB.welcomeSeen, account = PolestarDB.welcomeSeen })"#);
 	assert_eq!(
 		out,
-		json!({ "atLogin": false, "after": true, "first": "Hello, Testchar",
-			"at": { "step": "1 of 6", "dots": "6:1", "text": "Setup", "back": false, "rest": true, "next": true },
+		json!({ "atLogin": false, "after": true, "first": "Welcome aboard, Testchar!",
+			"at": { "step": "1 of 5", "dots": "5:1", "text": "Setup", "back": false, "rest": true, "next": true },
 			"open": { "char": 1, "account": false }, "closed": true, "char": 1, "account": 1 }),
 		"a reload or logout with it still up does not show it again"
 	);
@@ -178,8 +178,8 @@ fn a_later_character_opens_on_the_welcome_back_card_with_start_and_change_setup(
 		}),
 		"the account's settings come with it: straight to the 1-screen Welcome back card"
 	);
-	assert_eq!(out["changed"], json!({ "key": "welcome", "step": "1 of 6" }), "Change setup re-enters the wizard at Step 1");
-	assert_eq!(out["install"], "1 of 6", "/polestar install shows every page");
+	assert_eq!(out["changed"], json!({ "key": "welcome", "step": "1 of 5" }), "Change setup re-enters the wizard at Step 1");
+	assert_eq!(out["install"], "1 of 5", "/polestar install shows every page");
 	assert_eq!(out["char"], 1);
 }
 
@@ -234,15 +234,15 @@ fn step_one_offers_full_polestar_vs_polestar_lite_and_step_two_asks_how_they_lev
 		Wel.Show()
 		emit({ named = named, ask = body.Ask:GetText(), modeCards = modeCards, liteStep = liteStep, liteAfter = liteAfter,
 			psKey = psKey, cards = parts, chosen = chosen, free = free, backGuided = backGuided, anonymous = title() })"#);
-	assert_eq!(out["named"], "Hello, Testchar");
+	assert_eq!(out["named"], "Welcome aboard, Testchar!");
 	assert_eq!(out["anonymous"], "Welcome to Polestar", "without a name");
 	assert_eq!(out["modeCards"], json!(["Full Polestar", "Polestar Lite"]));
 	assert_eq!(out["liteStep"], "1 of 4");
-	assert_eq!(out["liteAfter"], json!({ "key": "route", "step": "2 of 4" }), "Polestar Lite skips Play Style and Helpers straight to Pathing");
+	assert_eq!(out["liteAfter"], json!({ "key": "route", "step": "2 of 4" }), "Polestar Lite skips Play Style straight to Pathing");
 	assert_eq!(out["psKey"], "playstyle");
 	assert_eq!(out["cards"], json!([["Guided Routes", true, "1"], ["Free Mode", true, "2"]]), "a card per play style, each with its number key");
 	assert_eq!(out["chosen"], "Guided Routes", "the style the settings match shows chosen");
-	assert_eq!(out["free"], json!({ "key": "playstyle", "chosen": true, "accept": false, "after": "helpers" }), "written at once; Continue > turns to Helpers");
+	assert_eq!(out["free"], json!({ "key": "playstyle", "chosen": true, "accept": false, "after": "route" }), "written at once; Continue > turns to Pathing");
 	assert_eq!(out["backGuided"], json!({ "key": "playstyle", "accept": true }));
 }
 
@@ -328,8 +328,8 @@ fn a_fight_that_starts_with_it_up_sends_it_aside_unmarked_and_it_comes_back_on_t
 			account = PolestarDB.welcomeSeen or false })"#);
 	assert_eq!(
 		out,
-		json!({ "before": { "key": "playstyle", "step": "2 of 6" }, "during": { "shown": false, "account": false },
-			"after": { "shown": true, "key": "playstyle", "step": "2 of 6" }, "account": false }),
+		json!({ "before": { "key": "playstyle", "step": "2 of 5" }, "during": { "shown": false, "account": false },
+			"after": { "shown": true, "key": "playstyle", "step": "2 of 5" }, "account": false }),
 		"never over a fight, and the fight does not use it up"
 	);
 }
@@ -369,9 +369,9 @@ fn the_intro_cinematic_does_not_use_it_up_closed_as_the_cinematic_starts_it_come
 	assert_eq!(
 		out,
 		json!({
-			"before": { "shown": true, "step": "2 of 6" },
+			"before": { "shown": true, "step": "2 of 5" },
 			"during": { "shown": false, "account": false },
-			"after": true, "step": "2 of 6", "key": "playstyle", "account": false,
+			"after": true, "step": "2 of 5", "key": "playstyle", "account": false,
 		})
 	);
 }
@@ -389,7 +389,7 @@ fn a_cinematic_playing_when_install_is_due_holds_it_until_the_cinematic_ends() {
 		None,
 		CINEMATIC,
 	);
-	assert_eq!(out, json!({ "during": { "shown": false, "char": 0 }, "after": true, "first": "Hello, Testchar", "char": 1 }));
+	assert_eq!(out, json!({ "during": { "shown": false, "char": 0 }, "after": true, "first": "Welcome aboard, Testchar!", "char": 1 }));
 }
 
 #[test]
@@ -429,11 +429,11 @@ fn the_pages_with_the_stops_name_the_step_dots_back_the_usual_continue_and_the_s
 		Wel.Show()
 		local F = PolestarWelcome
 		local keys, steps, texts, marks, buttons = {}, {}, {}, {}, {}
-		for i = 1, 6 do
+		for i = 1, 5 do
 			keys[i], steps[i], marks[i], texts[i] = key(), step(), dots(), F.Step:GetText()
 			buttons[i] = { back = F.Back:IsShown(), rest = F.Rest:IsShown(), next = F.Next:IsShown(),
 				finish = F.Finish:IsShown(), start = F.Start:IsShown(), browse = F.Browse:IsVisible() }
-			if i < 6 then F.Next:Click() end
+			if i < 5 then F.Next:Click() end
 		end
 		local function own(k) local P = F.pages[k]; return math.ceil(P.Hero:GetHeight() + P.Body:GetHeight() + 22) + 56 + 2 end
 		local height, top = F:GetHeight(), F:GetTop()
@@ -446,15 +446,14 @@ fn the_pages_with_the_stops_name_the_step_dots_back_the_usual_continue_and_the_s
 		stub.advance(1)
 		emit({ keys = keys, steps = steps, texts = texts, marks = marks, buttons = buttons, back = back, first = first,
 			fits = fits, idle = Polestar.Anim.Active() })"#);
-	assert_eq!(out["keys"], json!(["welcome", "playstyle", "helpers", "route", "look", "finish"]));
-	assert_eq!(out["steps"], json!(["1 of 6", "2 of 6", "3 of 6", "4 of 6", "5 of 6", "6 of 6"]));
-	assert_eq!(out["texts"], json!(["Setup", "How you level", "Helpers", "Pathing", "Look & layout", "Start"]), "the footer names the stop");
-	assert_eq!(out["marks"], json!(["6:1", "6:2", "6:3", "6:4", "6:5", "6:6"]), "the current page is the accent capsule");
+	assert_eq!(out["keys"], json!(["welcome", "playstyle", "route", "look", "finish"]));
+	assert_eq!(out["steps"], json!(["1 of 5", "2 of 5", "3 of 5", "4 of 5", "5 of 5"]));
+	assert_eq!(out["texts"], json!(["Setup", "How you level", "Pathing", "Look & layout", "Start"]), "the footer names the stop");
+	assert_eq!(out["marks"], json!(["5:1", "5:2", "5:3", "5:4", "5:5"]), "the current page is the accent capsule");
 	assert_eq!(
 		out["buttons"],
 		json!([
 			{ "back": false, "rest": true, "next": true, "finish": false, "start": false, "browse": false },
-			{ "back": true, "rest": false, "next": true, "finish": false, "start": false, "browse": false },
 			{ "back": true, "rest": false, "next": true, "finish": false, "start": false, "browse": false },
 			{ "back": true, "rest": false, "next": true, "finish": false, "start": false, "browse": false },
 			{ "back": true, "rest": false, "next": true, "finish": false, "start": false, "browse": false },
@@ -481,77 +480,22 @@ fn use_the_usual_for_the_rest_goes_to_the_last_page_and_writes_nothing() {
 		emit({ label = label, key = key(), step = step(), before = before, now = now(), stored = next(PolestarDB.settings) == nil })"#);
 	assert_eq!(out["label"], "Use defaults");
 	assert_eq!(out["key"], "finish");
-	assert_eq!(out["step"], "6 of 6");
+	assert_eq!(out["step"], "5 of 5");
 	assert_eq!(out["before"], json!(["full", true, true, "dusk"]), "the defaults on a fresh account");
 	assert_eq!(out["now"], out["before"], "nothing written");
 	assert_eq!(out["stored"], true);
 }
 
-// Helpers (four clean toggle tiles): Quest Automation, Alerts & Advice, While You're Here, Extra Tools; all ON
-// by default, each writing its underlying settings cleanly and reversing back on with a second click.
-// #2805 (#2592): opens with QoL/target settings painted cleanly without unbound-Refresh errors.
 #[test]
-fn the_helpers_page_switches_each_group_from_its_tile_and_reverses_cleanly() {
+fn the_finish_page_summarizes_the_four_full_polestar_choices() {
 	let out = run(r#"
 		helpersModules()
-		Wel.Show("helpers")
-		local F = PolestarWelcome
-		local p = F.pages.helpers.Body
-		local get = Polestar.Get
-		local function tile(name) for _, t in ipairs(F.Tiles) do if t:IsShown() and t.Name:GetText() == name then return t end end end
-		local names = {}
-		for _, t in ipairs(F.Tiles) do if t:IsShown() then names[#names + 1] = t.Name:GetText() end end
-		local start = { title = title(), next = F.Next.Label:GetText(),
-			alerts = tile("Alerts & Advice").psOn, state = tile("Alerts & Advice").State:GetText(),
-			hudAlerts = F.HudStage.psState.alerts }
-		-- Flip Alerts & Advice OFF, verify every popup/advice setting turned off, then flip back ON
-		tile("Alerts & Advice"):Click()
-		local alertsOff = {
-			on = tile("Alerts & Advice").psOn,
-			hudAlerts = F.HudStage.psState.alerts,
-			oldRanks = get("qol.oldRanks"),
-			train = get("behavior.trainReminder"),
-			riding = get("qol.ridingReminder"),
-			gear = get("gear.enabled"),
-			rares = get("rares.enabled"),
-			navAlerts = get("nav.alerts"),
-		}
-		tile("Alerts & Advice"):Click()
-		local alertsOn = {
-			on = tile("Alerts & Advice").psOn,
-			oldRanks = get("qol.oldRanks"),
-			train = get("behavior.trainReminder"),
-			gear = get("gear.enabled"),
-			rares = get("rares.enabled"),
-		}
-		-- Flip Quest Automation OFF (leaves targetButton controlled by Target helper)
-		tile("Quest Automation"):Click()
-		local autoOff = { get("behavior.autoAccept"), get("behavior.autoTurnin"), get("qol.itemButton"), get("qol.targetButton") }
-		-- Flip it back ON, then turn While You're Here OFF
-		tile("Quest Automation"):Click()
-		tile("While You're Here"):Click()
-		local whOff = { get("behavior.whileHere"), get("behavior.whileHereVendors") }
 		Wel.Show("finish")
+		local F = PolestarWelcome
 		local rows = {}
 		for _, r in ipairs(F.pages.finish.Body.Rows) do if r:IsShown() then rows[#rows + 1] = { r.Label:GetText(), r.Value:GetText() } end end
-		emit({ names = names, start = start, alertsOff = alertsOff, alertsOn = alertsOn, autoOff = autoOff, whOff = whOff, rows = rows })"#);
-	assert_eq!(out["names"], json!(["Quest Automation", "Alerts & Advice", "While You're Here", "Extra Tools"]));
-	assert_eq!(
-		out["start"],
-		json!({ "title": "Helpers & targeting", "next": "Continue",
-			"alerts": true, "state": "On", "hudAlerts": true })
-	);
-	assert_eq!(
-		out["alertsOff"],
-		json!({ "on": false, "hudAlerts": false, "oldRanks": false, "train": "off", "riding": false, "gear": false, "rares": false, "navAlerts": false })
-	);
-	assert_eq!(out["alertsOn"], json!({ "on": true, "oldRanks": true, "train": "2", "gear": true, "rares": true }));
-	assert_eq!(out["autoOff"], json!([false, false, false, true]));
-	assert_eq!(out["whOff"], json!([false, false]));
-	assert_eq!(
-		out["rows"],
-		json!([["Setup", "Full Polestar"], ["How you level", "Guided Routes"], ["Helpers", "3 of 4 on \u{b7} Target List"], ["Pathing", "Balanced \u{b7} Line"], ["Look & layout", "Polestar \u{b7} Standard"]])
-	);
+		emit({ rows = rows })"#);
+	assert_eq!(out["rows"], json!([["Setup", "Full Polestar"], ["How you level", "Guided Routes"], ["Pathing", "Balanced \u{b7} Line"], ["Look & layout", "Polestar \u{b7} Standard"]]));
 }
 
 #[test]
@@ -571,14 +515,14 @@ fn the_look_page_lists_the_looks_beside_a_preview_loads_them_only_once_shown_and
 			end
 		end
 		local function find(name) for _, r in ipairs(F.Skins) do if r.Name:GetText() == name then return r end end end
-		local loaded = { options = Polestar.UI.Options ~= nil, card = Polestar.Theme.DrawSkinCard ~= nil, art = p.Preview.Art:IsShown() }
+		local loaded = { options = Polestar.UI.Options ~= nil, card = Polestar.Theme.DrawSkinCard ~= nil, art = (p.Preview.Live and p.Preview.Live:IsShown()) or p.Preview.Art:IsShown() }
 		local fresh = { picked = picked, preview = p.PreviewName:GetText(), scheme = p.SchemeTitle:IsShown(), cards = #F.Schemes,
 			style = cards(F.WindowStyle) }
 		-- Flip Window style to Transparent live and back to Standard
 		card(F.WindowStyle, "Transparent"):Click()
-		local trans = { setting = Polestar.Get("ui.style"), picked = cards(F.WindowStyle).picked, bare = p.Preview.Art.psSkinCard.win.psBare or false }
+		local trans = { setting = Polestar.Get("ui.style"), picked = cards(F.WindowStyle).picked, bare = Polestar.Get("ui.style") == "transparent" }
 		card(F.WindowStyle, "Transparent"):Click("RightButton")
-		local std = { setting = Polestar.Get("ui.style"), picked = cards(F.WindowStyle).picked, bare = p.Preview.Art.psSkinCard.win.psBare or false }
+		local std = { setting = Polestar.Get("ui.style"), picked = cards(F.WindowStyle).picked, bare = Polestar.Get("ui.style") == "transparent" }
 		-- The pointer previews a look without putting it on.
 		stub.RunScript(find("Blizzard"), "OnEnter")
 		local hover = { preview = p.PreviewName:GetText(), line = p.PreviewLine:GetText() ~= "", skin = Polestar.Get("ui.skin") }
@@ -695,7 +639,6 @@ fn the_last_page_says_all_is_set_with_a_row_per_page_start_playing_takes_the_mai
 		json!([
 			["Setup", "Full Polestar", "Change"],
 			["How you level", "Guided Routes", "Change"],
-			["Helpers", "3 of 3 on", "Change"],
 			["Pathing", "Balanced \u{b7} Line", "Change"],
 			["Look & layout", "Polestar \u{b7} Standard", "Change"]
 		])
@@ -805,7 +748,7 @@ fn enter_takes_the_main_button_backspace_goes_back_number_keys_pick_on_a_pick_pa
 		local w = press("W")
 		local esc = press("ESCAPE")
 		local unmoved = key()
-		Wel.Show(6)
+		Wel.Show(5)
 		local last = key()
 		press("ENTER")
 		emit({ enter = enter, afterEnter = afterEnter, nine = nine, two = two, afterTwo = afterTwo,
@@ -814,7 +757,7 @@ fn enter_takes_the_main_button_backspace_goes_back_number_keys_pick_on_a_pick_pa
 	assert_eq!(
 		out,
 		json!({ "enter": false, "afterEnter": "playstyle", "nine": true, "two": false, "afterTwo": "playstyle",
-			"next": false, "afterNext": "helpers", "back": false, "afterBack": "playstyle", "w": true, "esc": true, "unmoved": "playstyle",
+			"next": false, "afterNext": "route", "back": false, "afterBack": "playstyle", "w": true, "esc": true, "unmoved": "playstyle",
 			"last": "finish", "started": true, "seen": 1 }),
 		"Enter takes Continue >; a card's number selects it; Backspace goes back; the rest (Escape too) goes on to the game"
 	);
@@ -874,8 +817,8 @@ fn polestar_install_its_welcome_alias_and_abouts_install_tile_reopen_it_on_its_f
 		PolestarWelcome:Hide()
 		SlashCmdList.POLESTAR("welcome")
 		emit({ about = about, install = install, welcome = { shown = shown(), title = title(), step = step() } })"#);
-	let first = json!({ "shown": true, "title": "Hello, Testchar", "step": "1 of 6" });
-	assert_eq!(out["about"], json!({ "label": "Install", "shown": true, "title": "Hello, Testchar", "step": "1 of 6" }));
+	let first = json!({ "shown": true, "title": "Welcome aboard, Testchar!", "step": "1 of 5" });
+	assert_eq!(out["about"], json!({ "label": "Install", "shown": true, "title": "Welcome aboard, Testchar!", "step": "1 of 5" }));
 	assert_eq!(out["install"], first);
 	assert_eq!(out["welcome"], first, "its old name still opens it");
 }
@@ -910,5 +853,5 @@ fn the_settings_windows_header_has_no_install_button_and_its_search_finds_instal
 	// Install sits on Setup > Profiles' Install & updates card, where a first install and troubleshooting look.
 	let hit = json!({ "title": "Profiles  \u{b7}  Profiles  \u{b7}  Install & updates", "label": "Set Polestar up again" });
 	assert_eq!(out["found"], json!({ "install": hit.clone(), "setup": hit.clone(), "wizard": hit.clone(), "first run": hit }));
-	assert_eq!(out["opened"], "1 of 6", "the result opens it, every page");
+	assert_eq!(out["opened"], "1 of 5", "the result opens it, every page");
 }

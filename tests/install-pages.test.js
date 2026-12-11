@@ -107,7 +107,7 @@ F.Next:Click()
 r.lite3 = Wel.Page()
 F.Next:Click()
 r.lite4 = Wel.Page()
--- Back to Setup; clicking Full Polestar restores 6-step flow and Continue > moves to playstyle.
+-- Back to Setup; clicking Full Polestar restores 5-step flow and Continue > moves to playstyle.
 Wel.Show("welcome")
 F.ModePicker.Cards[1]:Click("LeftButton")
 r.restoredCount = select(3, Wel.Page())
@@ -127,14 +127,14 @@ emit(r)`);
 	assert.equal(out.stop, 'Setup');
 	assert.deepEqual(out.cards, ['Full Polestar', 'Polestar Lite']);
 	assert.deepEqual(out.cardRows, [3, 3], 'each setup card has 3 scannable highlights');
-	assert.equal(out.fullCount, 6);
+	assert.equal(out.fullCount, 5);
 	assert.equal(out.mode, 'lite');
 	assert.equal(out.at, 'welcome', 'selecting a setup card stays on Step 1 until Continue >');
 	assert.equal(out.liteCount, 4, 'Polestar Lite uses 4 steps (Setup -> Pathing -> Look & layout -> Start)');
 	assert.equal(out.lite2, 'route');
 	assert.equal(out.lite3, 'look');
 	assert.equal(out.lite4, 'finish');
-	assert.equal(out.restoredCount, 6);
+	assert.equal(out.restoredCount, 5);
 	assert.equal(out.fullNext, 'playstyle');
 	assert.equal(out.rested, 'finish');
 	assert.equal(out.stored, true);
@@ -165,116 +165,25 @@ emit({ guidedGQ = guidedGQ, afterSkip = afterSkip, freeGQ = freeGQ, backGQ = bac
 	assert.equal(out.backGQ, true);
 });
 
-test('Step 3 Helpers shows live mini-HUD, 4 horizontal switch rows all ON by default, and Target helper segmented control', () => {
+test('Finish page summarizes the 4 Full Polestar choices (Setup, How you level, Pathing, Look & layout)', () => {
 	const out = run(`local Wel = Polestar.UI.Welcome
-Wel.Show("helpers")
-stub.advance(0.5)
-local F = Wel.frame
-local byId = {}
-local names = {}
-for _, t in ipairs(F.Tiles) do
-	if t:IsShown() then
-		byId[t.psHelper.id] = t
-		names[#names + 1] = t.Name:GetText()
-	end
-end
-local r = {
-	names = names,
-	hudStart = F.HudStage.psState,
-	targetShown = F.TargetMode:IsShown(),
-}
--- Flip Alerts & Advice OFF then back ON
-byId.alerts:Click()
-r.alertsOff = {
-	tile = byId.alerts.psOn,
-	hudAlerts = F.HudStage.psState.alerts,
-	oldRanks = Polestar.Get("qol.oldRanks"),
-	trainReminder = Polestar.Get("behavior.trainReminder"),
-	riding = Polestar.Get("qol.ridingReminder"),
-	gear = Polestar.Get("gear.enabled"),
-	rares = Polestar.Get("rares.enabled"),
-	navAlerts = Polestar.Get("nav.alerts"),
-}
-byId.alerts:Click()
-r.alertsOn = {
-	tile = byId.alerts.psOn,
-	hudAlerts = F.HudStage.psState.alerts,
-	oldRanks = Polestar.Get("qol.oldRanks"),
-	trainReminder = Polestar.Get("behavior.trainReminder"),
-	riding = Polestar.Get("qol.ridingReminder"),
-	gear = Polestar.Get("gear.enabled"),
-	rares = Polestar.Get("rares.enabled"),
-	navAlerts = Polestar.Get("nav.alerts"),
-}
--- Switch Target helper: Single Button -> Off -> Target List
-for _, b in ipairs(F.TargetMode.Buttons) do if b.psValue == "simple" then b:Click() end end
-r.targetSimple = {
-	btn = Polestar.Get("qol.targetButton"),
-	simple = Polestar.Get("qol.targetSimple"),
-	hudTarget = F.HudStage.psState.target,
-	simpleShown = F.HudStage.Target.Simple:IsShown(),
-	listShown = F.HudStage.Target.List:IsShown(),
-}
-for _, b in ipairs(F.TargetMode.Buttons) do if b.psValue == "off" then b:Click() end end
-r.targetOff = {
-	btn = Polestar.Get("qol.targetButton"),
-	hudTarget = F.HudStage.psState.target,
-	offShown = F.HudStage.Target.OffText:IsShown(),
-}
-for _, b in ipairs(F.TargetMode.Buttons) do if b.psValue == "list" then b:Click() end end
--- Flip Quest Automation OFF (leaves targetButton untouched!)
-byId.automation:Click()
-r.autoOff = {
-	tile = byId.automation.psOn,
-	accept = Polestar.Get("behavior.autoAccept"),
-	turnin = Polestar.Get("behavior.autoTurnin"),
-	item = Polestar.Get("qol.itemButton"),
-	targetStillOn = Polestar.Get("qol.targetButton"),
-}
--- Flip While You're Here OFF & Extra Tools OFF then restore Extra Tools
-byId.whileHere:Click()
-byId.extras:Click()
-r.moreOff = {
-	whileHere = Polestar.Get("behavior.whileHere"),
-	vendors = Polestar.Get("behavior.whileHereVendors"),
-	lookup = Polestar.Get("lookup.enabled"),
-	dungeons = Polestar.Get("dungeons.enabled"),
-	groupFinder = Polestar.Get("groupFinder.enabled"),
-	reveal = Polestar.Get("maps.reveal"),
-}
-byId.extras:Click()
-r.extrasBack = {
-	tile = byId.extras.psOn,
-	lookup = Polestar.Get("lookup.enabled"),
-	dungeons = Polestar.Get("dungeons.enabled"),
-	groupFinder = Polestar.Get("groupFinder.enabled"),
-	reveal = Polestar.Get("maps.reveal"),
-}
 Wel.Show("finish")
 stub.advance(0.5)
-r.rows = {}
+local F = Wel.frame
+local rows = {}
+local order = {}
 for _, row in ipairs(F.pages.finish.Body.Rows) do
-	if row:IsShown() then r.rows[row.Label:GetText()] = row.Value:GetText() end
+	if row:IsShown() then
+		local k = row.Label:GetText()
+		order[#order + 1] = k
+		rows[k] = row.Value:GetText()
+	end
 end
-emit(r)`);
-	assert.deepEqual(out.names, ['Quest Automation', 'Alerts & Advice', "While You're Here", 'Extra Tools']);
-	assert.deepEqual(out.hudStart, { automation: true, alerts: true, whileHere: true, extras: true, target: 'list' });
-	assert.equal(out.targetShown, true);
-	assert.deepEqual(out.alertsOff, {
-		tile: false, hudAlerts: false, oldRanks: false, trainReminder: 'off', riding: false, gear: false, rares: false, navAlerts: false,
-	});
-	assert.deepEqual(out.alertsOn, {
-		tile: true, hudAlerts: true, oldRanks: true, trainReminder: '2', riding: true, gear: true, rares: true, navAlerts: true,
-	});
-	assert.deepEqual(out.targetSimple, { btn: true, simple: true, hudTarget: 'simple', simpleShown: true, listShown: false });
-	assert.deepEqual(out.targetOff, { btn: false, hudTarget: 'off', offShown: true });
-	assert.deepEqual(out.autoOff, { tile: false, accept: false, turnin: false, item: false, targetStillOn: true });
-	assert.deepEqual(out.moreOff, { whileHere: false, vendors: false, lookup: false, dungeons: false, groupFinder: false, reveal: 'off' });
-	assert.deepEqual(out.extrasBack, { tile: true, lookup: true, dungeons: true, groupFinder: true, reveal: 'tint' });
+emit({ order = order, rows = rows })`);
+	assert.deepEqual(out.order, ['Setup', 'How you level', 'Pathing', 'Look & layout']);
 	assert.equal(out.rows.Setup, 'Full Polestar');
-	assert.equal(out.rows.Helpers, '2 of 4 on \u00b7 Target List');
+	assert.equal(out.rows['How you level'], 'Guided Routes');
 	assert.equal(out.rows.Pathing, 'Balanced \u00b7 Line');
-	assert.equal(out.rows['How you level'], 'Free Mode');
 });
 
 test('a later character opens on the rich 1-screen Welcome back card with synced-setup pills, Class Spec picker, Start playing > and quiet Change setup', () => {
@@ -313,7 +222,7 @@ emit(r)`, 'PolestarDB = { schema = 1, settings = {}, welcomeSeen = 1 }\nPolestar
 	assert.equal(out.changeSetup, 'Change setup');
 	assert.equal(out.start, 'Choose a guide', 'without guides loaded, offers Choose a guide');
 	assert.equal(out.changed, 'welcome', 'Change setup re-enters the wizard at Step 1');
-	assert.equal(out.count, 6, 'Change setup brings every page back');
+	assert.equal(out.count, 5, 'Change setup brings every page back');
 });
 
 test('Step 4 Pathing switches routeStyle and lineStyle live; Step 5 Look & layout switches live preview between Atlas and Standard', () => {
@@ -335,11 +244,16 @@ test('Step 4 Pathing switches routeStyle and lineStyle live; Step 5 Look & layou
 		stub.advance(0.5)
 		local lookKey, _, _, lookTitle = Wel.Page()
 		local p = F.pages.look.Body
-		local atlasLive = {
-			layout = Polestar.Theme.LayoutId(),
-			previewAtlas = p.Preview.Art.psSkinCard and p.Preview.Art.psSkinCard.win.psAtlas or false,
-			layoutCards = {},
-		}
+		local function livePreviewState()
+			local copy = rawget(p.Preview, "psGuideCopy")
+			return {
+				liveShown = p.Preview.Live and p.Preview.Live:IsShown() or false,
+				hasCopy = type(copy) == "table" and copy.frame ~= nil,
+				layout = Polestar.Theme.LayoutId() or false,
+			}
+		end
+		local atlasLive = livePreviewState()
+		atlasLive.layoutCards = {}
 		for _, c in ipairs(F.LayoutPick.cards) do
 			if c:IsShown() then atlasLive.layoutCards[#atlasLive.layoutCards + 1] = c.Name:GetText() end
 		end
@@ -347,18 +261,12 @@ test('Step 4 Pathing switches routeStyle and lineStyle live; Step 5 Look & layou
 		for _, c in ipairs(F.LayoutPick.cards) do
 			if c:IsShown() and c.psValue == "" then c:Click("LeftButton") end
 		end
-		local stdLive = {
-			layout = Polestar.Theme.LayoutId() or false,
-			previewAtlas = p.Preview.Art.psSkinCard and p.Preview.Art.psSkinCard.win.psAtlas or false,
-		}
+		local stdLive = livePreviewState()
 		-- Switch back to Atlas
 		for _, c in ipairs(F.LayoutPick.cards) do
 			if c:IsShown() and c.psValue == "atlas" then c:Click("LeftButton") end
 		end
-		local backAtlas = {
-			layout = Polestar.Theme.LayoutId() or false,
-			previewAtlas = p.Preview.Art.psSkinCard and p.Preview.Art.psSkinCard.win.psAtlas or false,
-		}
+		local backAtlas = livePreviewState()
 		emit({ routeTitle = routeTitle, routeStyle = routeStyle, lineStyle = lineStyle,
 			lookKey = lookKey, lookTitle = lookTitle, atlasLive = atlasLive, stdLive = stdLive, backAtlas = backAtlas })
 	`, undefined, {
@@ -372,10 +280,11 @@ stub.addonMeta["Polestar_Skins"] = { ${meta} }`,
 	assert.equal(out.lookKey, 'look');
 	assert.equal(out.lookTitle, 'Look & layout');
 	assert.equal(out.atlasLive.layout, 'atlas');
-	assert.equal(out.atlasLive.previewAtlas, true, 'live preview shows Atlas layout');
+	assert.equal(out.atlasLive.liveShown, true, 'live preview shows real GuideFrame.Copy');
+	assert.equal(out.atlasLive.hasCopy, true, 'live preview uses real GuideFrame.Copy');
 	assert.deepEqual(out.atlasLive.layoutCards.slice(0, 2), ['Atlas', 'Standard']);
 	assert.equal(out.stdLive.layout, false);
-	assert.equal(out.stdLive.previewAtlas, false, 'live preview switches to Standard');
+	assert.equal(out.stdLive.liveShown, true, 'live preview stays real GuideFrame.Copy on Standard');
 	assert.equal(out.backAtlas.layout, 'atlas');
-	assert.equal(out.backAtlas.previewAtlas, true, 'live preview switches back to Atlas');
+	assert.equal(out.backAtlas.liveShown, true, 'live preview switches back cleanly to Atlas');
 });

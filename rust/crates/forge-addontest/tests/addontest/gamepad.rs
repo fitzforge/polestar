@@ -898,25 +898,24 @@ fn installs_pick_cards_the_first_press_lands_on_the_first_the_d_pad_moves_on_a_p
 		stub.press("PADRSHOULDER")
 		emit({ first = first, reached = reached, picked = picked, page = (UI.Welcome.Page()) })
 	"#);
-	assert_eq!(out[0], json!({ "first": true, "reached": true, "picked": [false, true], "page": "helpers" }), "A picks Free Mode and RB advances to Helpers");
+	assert_eq!(out[0], json!({ "first": true, "reached": true, "picked": [false, true], "page": "route" }), "A picks Free Mode and RB advances to Pathing");
 }
 
 #[test]
-fn installs_helper_tiles_the_d_pad_reaches_them_and_a_switches_one() {
+fn installs_pathing_cards_the_d_pad_reaches_them_and_a_switches_route_style() {
 	let out = run(r#"
-		Polestar.RegisterDefaults("qol", { oldRanks = true, levelUpSpells = true, trainerPanel = true, ridingReminder = true })
-		UI.Welcome.Show("helpers")
+		UI.Welcome.Show("route")
 		stub.advance(0.3)
-		local tile
+		local card
 		for _ = 1, 20 do
 			local w = G.Focused(PolestarWelcome)
-			if w and rawget(w, "Name") and w.Name:GetText() == "Alerts & Advice" then tile = w break end
+			if w and rawget(w, "psValue") == "fastest" then card = w break end
 			stub.press("PADDDOWN")
 		end
 		stub.press("PAD1")
-		emit({ reached = tile ~= nil, oldRanks = Polestar.Get("qol.oldRanks"), train = Polestar.Get("behavior.trainReminder"), lit = tile and tile.psOn })
+		emit({ reached = card ~= nil, style = Polestar.Get("nav.routeStyle") })
 	"#);
-	assert_eq!(out[0], json!({ "reached": true, "oldRanks": false, "train": "off", "lit": false }));
+	assert_eq!(out[0], json!({ "reached": true, "style": "fastest" }));
 }
 
 // Make room in your quest log with a log of thirty quests (UI/QuestRoom.lua): its rows scroll inside the window,

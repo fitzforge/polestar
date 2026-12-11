@@ -9,9 +9,9 @@
 -- and a clear primary Continue > button on every choice step (Start playing >
 -- or Finish on the last page). The gold rim (W.Rim) runs along the window's
 -- top. Each choice writes its real setting the moment it is made and shows
--- it on a live preview stage (mini-HUD, Elwynn Forest route map, guide
--- window preview), so nothing waits for the last page and nothing needs a
--- reload; the X (and Escape) leaves every setting as it is.
+-- it on a live preview stage (Elwynn Forest route map, real live Guide
+-- Window), so nothing waits for the last page and nothing needs a reload;
+-- the X (and Escape) leaves every setting as it is.
 --
 -- The pages, in order:
 --   1. welcome (Setup): a 188px hero with the start zone's painting
@@ -20,32 +20,25 @@
 --      it; Hello, <name>; two spacious Full Polestar vs Polestar Lite cards
 --      (UI/Mode.lua). Picking Polestar Lite trims Install to 4 steps
 --      (Setup -> Pathing -> Look & layout -> Start); Full Polestar walks
---      all 6 steps.
+--      all 5 steps.
 --   2. playstyle (How you level, Full Polestar only): Guided Routes vs
 --      Free Mode visual preview cards (Core/Automation.lua). When Guided
---      Routes is active, a compact Group quests (Ask / Do / Skip) and
---      Dungeons (Skip / Ask / Run, while ns.dungeonRoute is on) control
+--      Routes is active, a compact Group quests (Ask / Do / Skip) control
 --      strip sits cleanly underneath.
---   3. helpers (Helpers, Full Polestar only): a live interactive mini-HUD
---      preview stage on top (mini guide card with Extra Tools icons and
---      Quest Automation badges, live Target Helper switching between Target
---      List / Single Button / Off, Alerts & Advice chip, While You're Here
---      nearby chip) over 4 clean horizontal switch rows (all ON by default,
---      reversible) and a compact Target helper segmented control.
---   4. route (Pathing, both Full Polestar and Polestar Lite): live
+--   3. route (Pathing, both Full Polestar and Polestar Lite): live
 --      interactive Elwynn Forest map demo (Northshire Abbey to Westfall
 --      bridge) showing Fastest / Balanced (Recommended) / Roads with a
 --      dashed ghost of the previous route and Line / Dots / Sparkles live
 --      route line previews.
---   5. look (Look & layout, both Full Polestar and Polestar Lite): a large
---      live Guide Window preview that switches visibly between Atlas
---      (Recommended) and Standard layouts and Standard vs Transparent
---      window style, beside prominent Layout cards, Colour schemes (for
---      Polestar), built-in + skin-pack look thumbnails, Window style strip
---      and gamepad button names when a gamepad is active.
---   6. finish (Start / Welcome back): the suggested guide on its start-zone
+--   4. look (Look & layout, both Full Polestar and Polestar Lite): the real
+--      live Guide Window (UI.GuideFrame.Copy) switching cleanly between Atlas
+--      (Recommended) and Standard layouts and Standard vs Transparent window
+--      style, beside prominent Layout cards, Colour schemes (for Polestar),
+--      built-in + skin-pack look thumbnails, Window style strip and gamepad
+--      button names when a gamepad is active.
+--   5. finish (Start / Welcome back): the suggested guide on its start-zone
 --      painting; compact Class Spec selector (Full + Gear on); summary rows
---      with Change links (5 in Full, 3 in Lite) and Start playing >. On a
+--      with Change links (4 in Full, 3 in Lite) and Start playing >. On a
 --      later character of the same account, opens straight here as a rich
 --      1-screen Welcome back card with synced-setup pills, per-character
 --      Class Spec picker, quiet Change setup on the left and Start playing >
@@ -935,8 +928,8 @@ PAGES[#PAGES + 1] = {
 
 		local p = P.Body
 		p.Title = para(p, "hero", "text", CW, 2)
-		p.Ask = para(p, "body", "textDim", CW)
-		p.Ask:SetText(L["Choose your setup. You can switch anytime in Settings."])
+		p.Ask = para(p, "body", "textDim", CW, 2)
+		p.Ask:SetText(L["Ready to hit the road? Pick how much backup you want on the journey to 60. You can switch anytime in Settings."])
 		if UI.Mode then
 			p.Picker = UI.Mode.Create(p, {
 				numbered = true,
@@ -953,6 +946,8 @@ PAGES[#PAGES + 1] = {
 			for _, c in ipairs(p.Picker.Cards) do c.psGroup = pk end
 			F.Picks.welcome = pk
 		end
+		p.Reassure = para(p, "small", "textMuted", CW, 2)
+		p.Reassure:SetText(L["Not sure? Start with Full Polestar. One click in Settings switches to Lite anytime, and your choices stay safe."])
 	end,
 	layout = function(P)
 		local h, p = P.Hero, P.Body
@@ -969,15 +964,17 @@ PAGES[#PAGES + 1] = {
 		h.Dark:SetShown(painted)
 
 		local name = known(playerInfo().name)
-		p.Title:SetText(name and (L["Hello, %s"]):format(name) or L["Welcome to Polestar"])
+		p.Title:SetText(name and (L["Welcome aboard, %s!"]):format(name) or L["Welcome to Polestar"])
 		place(p.Title, 0, 0)
 		local y = p.Title:GetStringHeight() + 4
 		place(p.Ask, 0, y)
 		y = y + p.Ask:GetStringHeight() + 14
 		if p.Picker then
 			place(p.Picker, 0, y)
-			y = y + p.Picker:Layout(CW)
+			y = y + p.Picker:Layout(CW) + 12
 		end
+		place(p.Reassure, 0, y)
+		y = y + p.Reassure:GetStringHeight()
 		return HELLO_H, y
 	end,
 	title = function(P) return P.Body.Title:GetText() end,
@@ -1004,8 +1001,8 @@ PAGES[#PAGES + 1] = {
 		local w = floor((CW - PICK_GAP * (#A.STYLES - 1)) / #A.STYLES)
 		for _, s in ipairs(A.STYLES) do
 			local desc = s.value == "free"
-				and L["Pick your own quests and Polestar plans the order. Quest chat stays yours."]
-				or L["Step-by-step leveling routes. Polestar accepts and turns in guide quests automatically."]
+				and L["No fixed guide: roam the world and pick up your own quests. The arrow and live pathing still guide you between objectives."]
+				or L["Follow the trail from 1 to 60. Polestar handles quest accept, turn-ins, and chat skips along the way."]
 			local c = pickCard(p, pk, w, {
 				value = s.value,
 				name = styleName(s.value),
@@ -1056,6 +1053,20 @@ PAGES[#PAGES + 1] = {
 				}
 			end,
 		})
+		F.PlayGearSpec = segControl(p, {
+			label = L["Gear spec"],
+			hint = function() return L["Used to score quest rewards and upgrades for this character."] end,
+			stacked = true,
+			get = function()
+				local class = gearClass()
+				return class and (ns.Get("gear.spec." .. class) or "auto") or "auto"
+			end,
+			set = function(v)
+				local class = gearClass()
+				if class then ns.Set("gear.spec." .. class, v) end
+			end,
+			choices = gearChoices,
+		})
 	end,
 	layout = function(P)
 		local heroH = layoutCompactHero(P.Hero)
@@ -1068,7 +1079,8 @@ PAGES[#PAGES + 1] = {
 		local guided = not isFreeStyle()
 		local showGQ = guided and groupQuestsShown()
 		local showDG = guided and dungeonsShown()
-		local showStrip = showGQ or showDG
+		local showSpec = gearSpecShown()
+		local showStrip = showGQ or showDG or showSpec
 		p.StripRule:SetShown(showStrip)
 		if showStrip then
 			y = y + 16
@@ -1076,630 +1088,36 @@ PAGES[#PAGES + 1] = {
 			p.StripRule:SetPoint("TOPLEFT", p, "TOPLEFT", 0, -y)
 			p.StripRule:SetPoint("TOPRIGHT", p, "TOPRIGHT", 0, -y)
 			y = y + 14
+			local any = false
 			if showGQ then
 				y = laySeg(F.GroupQuests, y, true)
+				any = true
 			else
 				laySeg(F.GroupQuests, y, false)
 			end
 			if showDG then
-				y = laySeg(F.Dungeons, showGQ and (y + 12) or y, true)
+				y = laySeg(F.Dungeons, any and (y + 12) or y, true)
+				any = true
 			else
 				laySeg(F.Dungeons, y, false)
+			end
+			if showSpec then
+				y = laySeg(F.PlayGearSpec, any and (y + 12) or y, true)
+			else
+				laySeg(F.PlayGearSpec, y, false)
 			end
 		else
 			laySeg(F.GroupQuests, y, false)
 			laySeg(F.Dungeons, y, false)
+			laySeg(F.PlayGearSpec, y, false)
 		end
 		return heroH, y
 	end,
 	title = function(P) return P.Hero.Title:GetText() end,
 }
 
--- 3. Helpers & Targeting (Live Mini-HUD + 4 Horizontal Switch Rows) -----------
-
-local function normEntry(e)
-	if type(e) == "string" then return e, true, false end
-	return e.key, e.on, e.off
-end
-
--- The four helper groups, all ON by default in Full Polestar:
---   1. Quest Automation  : auto-accept, auto-turn-in and quest item buttons
---   2. Alerts & Advice   : 1-click anti-popup switch (spell ranks, trainer, riding, gear & rare popups)
---   3. While You're Here : dynamic nearby quests and vendor stops along your path
---   4. Extra Tools       : Lookup, Dungeons, Group Finder and map extras
-local HELPERS = {
-	{
-		id = "automation",
-		icon = "icon-accept",
-		entries = {
-			"behavior.autoAccept", "behavior.autoTurnin", "behavior.closeSkipped",
-			"qol.skipGossip", "qol.stepGossip", "qol.instantQuestText",
-			"qol.itemButton",
-		},
-	},
-	{
-		id = "alerts",
-		icon = "flag",
-		entries = {
-			"qol.oldRanks", "qol.levelUpSpells", "qol.trainerPanel",
-			{ key = "behavior.trainReminder", on = "2", off = "off" },
-			"qol.ridingReminder", "gear.enabled", "qol.wearOffer",
-			"qol.rewardHighlight", "rares.enabled", "behavior.offerClassQuests",
-			"dungeons.headsUp", "nav.alerts",
-		},
-	},
-	{
-		id = "whileHere",
-		icon = "icon-goto",
-		entries = {
-			"behavior.whileHere", "behavior.whileHereVendors",
-			"behavior.whileHereTurnins", "behavior.whileHereFlights",
-		},
-	},
-	{
-		id = "extras",
-		icon = "icon-group",
-		entries = {
-			"lookup.enabled", "dungeons.enabled", "groupFinder.enabled",
-			"maps.zoneLevels", "maps.coords", "maps.flightTimer",
-			"maps.instances", { key = "maps.reveal", on = "tint", off = "off" },
-		},
-	},
-}
-
-local function helperWords()
-	return {
-		{ L["Quest Automation"], L["Auto-accept, auto-turn-in and quest item buttons."] },
-		{ L["Alerts & Advice"], L["Silences spell rank, trainer, riding, gear and rare popups in one click."] },
-		{ L["While You're Here"], L["Dynamic nearby quests and vendor stops along your path."] },
-		{ L["Extra Tools"], L["Lookup, Dungeons, Group Finder and map extras."] },
-	}
-end
-
-local function helperShown(h)
-	for _, spec in ipairs(h.entries) do
-		local k = normEntry(spec)
-		if ns.GetDefault(k) ~= nil then return true end
-	end
-	return false
-end
-
-local function helpersShown()
-	for _, h in ipairs(HELPERS) do
-		if helperShown(h) then return true end
-	end
-	return false
-end
-
-local function helperOn(h)
-	local checked = 0
-	for _, spec in ipairs(h.entries) do
-		local k, _, off = normEntry(spec)
-		local def = ns.GetDefault(k)
-		if def ~= nil and def ~= off then
-			checked = checked + 1
-			if ns.Get(k) == off then return false end
-		end
-	end
-	return checked > 0
-end
-
-local function helperById(id)
-	for _, h in ipairs(HELPERS) do
-		if h.id == id then return h end
-	end
-end
-
-local function setHelper(h, on)
-	ns.Batch(function()
-		for _, spec in ipairs(h.entries) do
-			local k, onVal, offVal = normEntry(spec)
-			local def = ns.GetDefault(k)
-			if def ~= nil then
-				if on then
-					if def ~= offVal then ns.Set(k, onVal) end
-				else
-					ns.Set(k, offVal)
-				end
-			end
-		end
-	end)
-end
-
-local function helpersCount()
-	local on, n = 0, 0
-	for _, h in ipairs(HELPERS) do
-		if helperShown(h) then
-			n = n + 1
-			if helperOn(h) then on = on + 1 end
-		end
-	end
-	return on, n
-end
-
--- Targeting mode (Target List | Single Button | Off)
-local function targetModeShown()
-	return ns.GetDefault("qol.targetButton") ~= nil
-end
-
-local function targetModeGet()
-	if not targetModeShown() then return "list" end
-	if not ns.Get("qol.targetButton") then return "off" end
-	if ns.Get("qol.targetSimple") then return "simple" end
-	return "list"
-end
-
-local function targetModeSet(v)
-	if not targetModeShown() then return end
-	v = v or "list"
-	ns.Batch(function()
-		if v == "off" then
-			ns.Set("qol.targetButton", false)
-		elseif v == "simple" then
-			ns.Set("qol.targetButton", true)
-			if ns.GetDefault("qol.targetSimple") ~= nil then ns.Set("qol.targetSimple", true) end
-		else
-			ns.Set("qol.targetButton", true)
-			if ns.GetDefault("qol.targetSimple") ~= nil then ns.Set("qol.targetSimple", false) end
-		end
-	end)
-end
-
-local function targetModeLabel(v)
-	if v == "simple" then return L["Single Button"] end
-	if v == "off" then return L["Off"] end
-	return L["Target List"]
-end
-
--- Live Mini-HUD Preview Stage for Step 3 --------------------------------------
-
-local HUD_H = 128
-
-local function buildHudStage(p)
-	local s = CreateFrame("Frame", nil, p)
-	s:SetSize(CW, HUD_H)
-	if s.SetClipsChildren then s:SetClipsChildren(true) end
-	s.Ground = solid(s, "BACKGROUND", -7)
-	s.Ground:SetAllPoints(s)
-	s.Stars = s:CreateTexture(nil, "BACKGROUND", nil, -6)
-	s.Stars:SetTexture(Theme.Media("band-stars"))
-	s.Stars:SetAllPoints(s)
-	s.Stars:SetTexCoord(0.15, 0.15 + CW / Theme.BAND_W, 0.25, 0.25 + HUD_H / Theme.BAND_H)
-	outline(s)
-
-	-- Left-Top: Mini Guide Window card (shows Extra Tools icons + Quest Automation badge & quest-item button)
-	local gw = CreateFrame("Frame", nil, s)
-	gw:SetSize(252, 62)
-	gw:SetPoint("TOPLEFT", s, "TOPLEFT", 14, -12)
-	gw.Bg = solid(gw, "BACKGROUND", -5)
-	gw.Bg:SetAllPoints(gw)
-	outline(gw)
-	gw.HeadBg = solid(gw, "BACKGROUND", -4)
-	gw.HeadBg:SetPoint("TOPLEFT", gw, "TOPLEFT", 1, -1)
-	gw.HeadBg:SetPoint("TOPRIGHT", gw, "TOPRIGHT", -1, -1)
-	gw.HeadBg:SetHeight(19)
-	gw.HeadTitle = W.Text(gw, "caption", "text")
-	gw.HeadTitle:SetPoint("LEFT", gw.HeadBg, "LEFT", 8, 0)
-	gw.HeadTitle:SetText(ns.Names.Or("area", 87, "Goldshire"))
-	-- Extra Tools header icon cluster (Lookup, Dungeons, Group Finder)
-	gw.Extras = CreateFrame("Frame", nil, gw)
-	gw.Extras:SetPoint("RIGHT", gw.HeadBg, "RIGHT", -6, 0)
-	gw.Extras:SetSize(46, 14)
-	gw.ExtraIcons = {}
-	for i, ic in ipairs({ "icon-goto", "icon-group", "icon-level" }) do
-		local t = W.Tex(gw.Extras, "ARTWORK", ic, "accent")
-		t:SetSize(10, 10)
-		t:SetPoint("RIGHT", gw.Extras, "RIGHT", -((3 - i) * 14), 0)
-		gw.ExtraIcons[i] = t
-	end
-	-- Goal line inside mini guide card
-	gw.GoalIcon = W.Tex(gw, "ARTWORK", "icon-kill", "accent")
-	gw.GoalIcon:SetSize(11, 11)
-	gw.GoalIcon:SetPoint("TOPLEFT", gw, "TOPLEFT", 8, -26)
-	gw.GoalText = W.Text(gw, "small", "text")
-	gw.GoalText:SetPoint("LEFT", gw.GoalIcon, "RIGHT", 6, 0)
-	gw.GoalText:SetText(L["Kill"] .. " " .. ns.Names.Or("npc", 257, "Kobold Worker"))
-	gw.GoalCount = W.Text(gw, "caption", "success")
-	gw.GoalCount:SetPoint("TOPRIGHT", gw, "TOPRIGHT", -8, -26)
-	gw.GoalCount:SetText("3/8")
-	-- Quest Automation live strip inside guide card: [Auto] chip + miniature [Item] button
-	gw.AutoTag = CreateFrame("Frame", nil, gw)
-	gw.AutoTag:SetSize(74, 15)
-	gw.AutoTag:SetPoint("BOTTOMLEFT", gw, "BOTTOMLEFT", 8, 6)
-	gw.AutoTag.Bg = solid(gw.AutoTag, "BACKGROUND", -3)
-	gw.AutoTag.Bg:SetAllPoints(gw.AutoTag)
-	outline(gw.AutoTag)
-	gw.AutoTag.Text = W.Text(gw.AutoTag, "caption", "accent")
-	gw.AutoTag.Text:SetPoint("CENTER", gw.AutoTag, "CENTER", 0, 0)
-	gw.AutoTag.Text:SetText(L["Auto-accept"])
-
-	gw.ItemBtn = CreateFrame("Frame", nil, gw)
-	gw.ItemBtn:SetSize(66, 15)
-	gw.ItemBtn:SetPoint("LEFT", gw.AutoTag, "RIGHT", 6, 0)
-	gw.ItemBtn.Bg = solid(gw.ItemBtn, "BACKGROUND", -3)
-	gw.ItemBtn.Bg:SetAllPoints(gw.ItemBtn)
-	outline(gw.ItemBtn)
-	gw.ItemBtn.Icon = W.Tex(gw.ItemBtn, "ARTWORK", "icon-collect", "accent")
-	gw.ItemBtn.Icon:SetSize(9, 9)
-	gw.ItemBtn.Icon:SetPoint("LEFT", gw.ItemBtn, "LEFT", 5, 0)
-	gw.ItemBtn.Text = W.Text(gw.ItemBtn, "caption", "text")
-	gw.ItemBtn.Text:SetPoint("LEFT", gw.ItemBtn.Icon, "RIGHT", 4, 0)
-	gw.ItemBtn.Text:SetText(L["Item btn"])
-	s.Guide = gw
-
-	-- Right-Top: Live Target Helper area (switches cleanly between Target List, Single Button, and Off)
-	local tgt = CreateFrame("Frame", nil, s)
-	tgt:SetSize(262, 62)
-	tgt:SetPoint("TOPRIGHT", s, "TOPRIGHT", -14, -12)
-	tgt.Bg = solid(tgt, "BACKGROUND", -5)
-	tgt.Bg:SetAllPoints(tgt)
-	outline(tgt)
-	tgt.Head = W.Text(tgt, "caption", "textMuted")
-	tgt.Head:SetPoint("TOPLEFT", tgt, "TOPLEFT", 10, -6)
-	tgt.Head:SetText(L["Target helper"])
-
-	-- Target List view (2 compact target rows)
-	local tlist = CreateFrame("Frame", nil, tgt)
-	tlist:SetPoint("TOPLEFT", tgt, "TOPLEFT", 10, -20)
-	tlist:SetPoint("BOTTOMRIGHT", tgt, "BOTTOMRIGHT", -10, 6)
-	tlist.Rows = {}
-	local mobs = {
-		{ name = ns.Names.Or("npc", 257, "Kobold Worker"), count = "3/8" },
-		{ name = ns.Names.Or("npc", 6, "Kobold Vermin"), count = "6/10" },
-	}
-	for i, mob in ipairs(mobs) do
-		local r = CreateFrame("Frame", nil, tlist)
-		r:SetSize(242, 16)
-		r:SetPoint("TOPLEFT", tlist, "TOPLEFT", 0, -((i - 1) * 19))
-		r.Bg = solid(r, "BACKGROUND", -4)
-		r.Bg:SetAllPoints(r)
-		r.Icon = W.Tex(r, "ARTWORK", "qol-target", i == 1 and "accent" or "textDim")
-		r.Icon:SetSize(10, 10)
-		r.Icon:SetPoint("LEFT", r, "LEFT", 5, 0)
-		r.Name = W.Text(r, "caption", i == 1 and "text" or "textDim")
-		r.Name:SetPoint("LEFT", r.Icon, "RIGHT", 6, 0)
-		r.Name:SetText(mob.name)
-		r.Count = W.Text(r, "caption", "success")
-		r.Count:SetPoint("RIGHT", r, "RIGHT", -6, 0)
-		r.Count:SetText(mob.count)
-		tlist.Rows[i] = r
-	end
-	tgt.List = tlist
-
-	-- Single Button view (one square hotkey button + target nameplate)
-	local tbtn = CreateFrame("Frame", nil, tgt)
-	tbtn:SetPoint("TOPLEFT", tgt, "TOPLEFT", 10, -21)
-	tbtn:SetPoint("BOTTOMRIGHT", tgt, "BOTTOMRIGHT", -10, 6)
-	tbtn.Box = CreateFrame("Frame", nil, tbtn)
-	tbtn.Box:SetSize(32, 32)
-	tbtn.Box:SetPoint("LEFT", tbtn, "LEFT", 4, 0)
-	tbtn.Box.Bg = solid(tbtn.Box, "BACKGROUND", -3)
-	tbtn.Box.Bg:SetAllPoints(tbtn.Box)
-	outline(tbtn.Box)
-	tbtn.Box.Icon = W.Tex(tbtn.Box, "ARTWORK", "qol-target", "accent")
-	tbtn.Box.Icon:SetSize(16, 16)
-	tbtn.Box.Icon:SetPoint("CENTER", tbtn.Box, "CENTER", 0, 0)
-	tbtn.Box.Key = W.Text(tbtn.Box, "caption", "text")
-	tbtn.Box.Key:SetPoint("TOPRIGHT", tbtn.Box, "TOPRIGHT", -3, -2)
-	tbtn.Box.Key:SetText("T")
-	tbtn.Plate = W.Text(tbtn, "small", "npc")
-	tbtn.Plate:SetPoint("LEFT", tbtn.Box, "RIGHT", 10, 5)
-	tbtn.Plate:SetText(ns.Names.Or("npc", 257, "Kobold Worker"))
-	tbtn.Sub = W.Text(tbtn, "caption", "textMuted")
-	tbtn.Sub:SetPoint("LEFT", tbtn.Box, "RIGHT", 10, -7)
-	tbtn.Sub:SetText(L["Click or press key to cycle"])
-	tbtn:Hide()
-	tgt.Simple = tbtn
-
-	-- Off view
-	tgt.OffText = W.Text(tgt, "note", "textMuted")
-	tgt.OffText:SetPoint("CENTER", tgt, "CENTER", 0, -6)
-	tgt.OffText:SetText(L["Target helper hidden"])
-	tgt.OffText:Hide()
-	s.Target = tgt
-
-	-- Left-Bottom: Alerts & Advice floating chip
-	local al = CreateFrame("Frame", nil, s)
-	al:SetSize(252, 32)
-	al:SetPoint("BOTTOMLEFT", s, "BOTTOMLEFT", 14, 12)
-	al.Bg = solid(al, "BACKGROUND", -5)
-	al.Bg:SetAllPoints(al)
-	outline(al)
-	al.Icon = W.Tex(al, "ARTWORK", "qol-upgrade", "success")
-	al.Icon:SetSize(14, 14)
-	al.Icon:SetPoint("LEFT", al, "LEFT", 10, 0)
-	al.Text = W.Text(al, "small", "text")
-	al.Text:SetPoint("LEFT", al.Icon, "RIGHT", 8, 0)
-	al.Text:SetPoint("RIGHT", al, "RIGHT", -8, 0)
-	al.Text:SetWordWrap(false)
-	al.Text:SetJustifyH("LEFT")
-	al.Text:SetText(L["New spell rank · Gear upgrade"])
-	s.Alerts = al
-
-	-- Right-Bottom: While You're Here nearby chip
-	local wh = CreateFrame("Frame", nil, s)
-	wh:SetSize(262, 32)
-	wh:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", -14, 12)
-	wh.Bg = solid(wh, "BACKGROUND", -5)
-	wh.Bg:SetAllPoints(wh)
-	outline(wh)
-	wh.Icon = W.Tex(wh, "ARTWORK", "icon-accept", "quest")
-	wh.Icon:SetSize(13, 13)
-	wh.Icon:SetPoint("LEFT", wh, "LEFT", 10, 0)
-	wh.Text = W.Text(wh, "small", "text")
-	wh.Text:SetPoint("LEFT", wh.Icon, "RIGHT", 8, 0)
-	wh.Text:SetPoint("RIGHT", wh, "RIGHT", -8, 0)
-	wh.Text:SetWordWrap(false)
-	wh.Text:SetJustifyH("LEFT")
-	wh.Text:SetText(L["While you're here · Vendor 80 yd"])
-	s.WhileHere = wh
-
-	return s
-end
-
-local function paintHudStage(s)
-	if not s then return end
-	local sr, sg, sb = Theme.Color("scrim")
-	s.Ground:SetVertexColor(sr, sg, sb, 1)
-	local str, stg, stb = Theme.Color("star")
-	s.Stars:SetVertexColor(str, stg, stb, 0.35)
-	paintOutline(s, Theme.Wash("border"))
-
-	local ar, ag, ab = Theme.Accent()
-	local pr, pg, pb = Theme.Color("panel")
-	local br, bg, bb = Theme.Color("bg")
-
-	local autoOn = helperOn(helperById("automation"))
-	local alertsOn = helperOn(helperById("alerts"))
-	local whOn = helperOn(helperById("whileHere"))
-	local extrasOn = helperOn(helperById("extras"))
-	local tMode = targetModeGet()
-
-	-- Guide card + Extra Tools + Quest Automation badges
-	local gw = s.Guide
-	gw.Bg:SetVertexColor(br, bg, bb, 0.94)
-	gw.HeadBg:SetVertexColor(pr, pg, pb, 0.95)
-	paintOutline(gw, Theme.Wash("border"))
-	gw.Extras:SetAlpha(extrasOn and 1 or 0.16)
-	for _, ic in ipairs(gw.ExtraIcons) do
-		W.Color(ic, extrasOn and "accent" or "textMuted")
-	end
-	gw.AutoTag:SetAlpha(autoOn and 1 or 0.25)
-	gw.AutoTag.Bg:SetVertexColor(pr, pg, pb, 0.9)
-	gw.AutoTag.Text:SetText(autoOn and L["Auto-accept"] or L["Manual"])
-	W.Color(gw.AutoTag.Text, autoOn and "accent" or "textMuted")
-	if autoOn then
-		paintOutline(gw.AutoTag, ar, ag, ab, 0.7)
-	else
-		paintOutline(gw.AutoTag, Theme.Wash("border"))
-	end
-	gw.ItemBtn:SetAlpha(autoOn and 1 or 0.22)
-	gw.ItemBtn.Bg:SetVertexColor(pr, pg, pb, 0.9)
-	if autoOn then
-		paintOutline(gw.ItemBtn, ar, ag, ab, 0.6)
-	else
-		paintOutline(gw.ItemBtn, Theme.Wash("border"))
-	end
-
-	-- Target Helper area
-	local tgt = s.Target
-	tgt.Bg:SetVertexColor(br, bg, bb, tMode == "off" and 0.45 or 0.94)
-	if tMode == "off" then
-		paintOutline(tgt, Theme.Wash("border"))
-		tgt.List:Hide()
-		tgt.Simple:Hide()
-		tgt.OffText:Show()
-		tgt.Head:SetAlpha(0.45)
-	elseif tMode == "simple" then
-		paintOutline(tgt, ar, ag, ab, 0.6)
-		tgt.List:Hide()
-		tgt.Simple:Show()
-		tgt.OffText:Hide()
-		tgt.Head:SetAlpha(1)
-		tgt.Simple.Box.Bg:SetVertexColor(pr, pg, pb, 1)
-		paintOutline(tgt.Simple.Box, ar, ag, ab, 0.85)
-	else
-		paintOutline(tgt, ar, ag, ab, 0.6)
-		tgt.List:Show()
-		tgt.Simple:Hide()
-		tgt.OffText:Hide()
-		tgt.Head:SetAlpha(1)
-		for i, r in ipairs(tgt.List.Rows) do
-			r.Bg:SetVertexColor(Theme.Wash(i == 1 and "selected" or "hover"))
-		end
-	end
-
-	-- Alerts & Advice chip
-	local al = s.Alerts
-	al.Bg:SetVertexColor(pr, pg, pb, alertsOn and 0.96 or 0.42)
-	al:SetAlpha(alertsOn and 1 or 0.34)
-	if alertsOn then
-		paintOutline(al, ar, ag, ab, 0.6)
-		al.Text:SetText(L["New spell rank · Gear upgrade"])
-		W.Color(al.Text, "text")
-		W.Color(al.Icon, "success")
-	else
-		paintOutline(al, Theme.Wash("border"))
-		al.Text:SetText(L["Alerts & popups silenced"])
-		W.Color(al.Text, "textMuted")
-		W.Color(al.Icon, "textMuted")
-	end
-
-	-- While You're Here chip
-	local wh = s.WhileHere
-	wh.Bg:SetVertexColor(pr, pg, pb, whOn and 0.96 or 0.42)
-	wh:SetAlpha(whOn and 1 or 0.34)
-	if whOn then
-		paintOutline(wh, ar, ag, ab, 0.6)
-		wh.Text:SetText(L["While you're here · Vendor 80 yd"])
-		W.Color(wh.Text, "text")
-		W.Color(wh.Icon, "quest")
-	else
-		paintOutline(wh, Theme.Wash("border"))
-		wh.Text:SetText(L["Nearby quests & stops off"])
-		W.Color(wh.Text, "textMuted")
-		W.Color(wh.Icon, "textMuted")
-	end
-
-	s.psState = {
-		automation = autoOn,
-		alerts = alertsOn,
-		whileHere = whOn,
-		extras = extrasOn,
-		target = tMode,
-	}
-end
-
--- Horizontal tactile switch row (NO side-stripes, NO 2x2 card grid) ----------
-
-local SWITCH_W, SWITCH_H = 34, 18
-local ROW_PAD_Y = 9
-local ROW_TEXT_X = 10 + 18 + 12
-
-local function paintSwitchRow(r)
-	local on = helperOn(r.psHelper)
-	r.psOn = on
-	W.Color(r.Icon, on and "accent" or "textMuted")
-	W.Color(r.Name, on and "text" or "textDim")
-	W.Color(r.Desc, on and "textDim" or "textMuted")
-	r.State:SetText(on and L["On"] or L["Off"])
-	W.Color(r.State, on and "accent" or "textMuted")
-	if on then
-		local ar, ag, ab = Theme.Accent()
-		r.Track:SetColor(ar, ag, ab, 1)
-		local tr, tg, tb = Theme.Color("onAccent")
-		r.Thumb:SetVertexColor(tr, tg, tb, 1)
-		r.Thumb:ClearAllPoints()
-		r.Thumb:SetPoint("RIGHT", r.Track, "RIGHT", -3, 0)
-	else
-		local wr, wg, wb, wa = Theme.Wash("toggle")
-		r.Track:SetColor(wr, wg, wb, max(0.35, wa or 0.35))
-		local mr, mg, mb = Theme.Color("textMuted")
-		r.Thumb:SetVertexColor(mr, mg, mb, 0.9)
-		r.Thumb:ClearAllPoints()
-		r.Thumb:SetPoint("LEFT", r.Track, "LEFT", 3, 0)
-	end
-end
-
-local function helperSwitchRow(p, h, name, desc)
-	local r = CreateFrame("Button", nil, p)
-	r:SetWidth(CW)
-	r.psHelper = h
-	W.Hover(r)
-	r.Rule = W.Divider(r)
-	r.Rule:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 0, 0)
-	r.Rule:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", 0, 0)
-	r.Icon = W.Tex(r, "ARTWORK", h.icon, "accent")
-	r.Icon:SetSize(18, 18)
-	r.Name = W.Text(r, "label", "text")
-	r.Name:SetJustifyH("LEFT")
-	r.Name:SetWordWrap(false)
-	r.Name:SetText(name)
-	r.Desc = para(r, "note", "textDim", CW - ROW_TEXT_X - SWITCH_W - 44, 2)
-	r.Desc:SetText(desc)
-	r.State = W.Text(r, "caption", "textMuted")
-	r.Track = W.Pill(r, SWITCH_W, SWITCH_H)
-	r.Thumb = W.Tex(r.Track, "ARTWORK", "circle", nil, 2)
-	r.Thumb:SetSize(12, 12)
-	r:SetScript("OnClick", ns.Hook("click Welcome helperRow", function(self)
-		setHelper(self.psHelper, not helperOn(self.psHelper))
-	end))
-	W.Painter(r, paintSwitchRow)
-	return r
-end
-
-local function laySwitchRow(r, y)
-	r:SetWidth(CW)
-	r.State:SetText(L["Off"])
-	local sw = max(W.TextWidth(r.State), 22)
-	local textW = max(80, CW - ROW_TEXT_X - SWITCH_W - sw - 22)
-	r.Name:SetWidth(textW)
-	r.Desc:SetWidth(textW)
-	local nameH = r.Name:GetStringHeight()
-	local descH = r.Desc:GetStringHeight()
-	local h = max(46, floor(ROW_PAD_Y + nameH + 2 + descH + ROW_PAD_Y + 0.5))
-	r:SetHeight(h)
-	local top = floor((h - (nameH + 2 + descH)) / 2 + 0.5)
-	r.Icon:ClearAllPoints()
-	r.Icon:SetPoint("LEFT", r, "LEFT", 10, 0)
-	r.Name:ClearAllPoints()
-	r.Name:SetPoint("TOPLEFT", r, "TOPLEFT", ROW_TEXT_X, -top)
-	r.Desc:ClearAllPoints()
-	r.Desc:SetPoint("TOPLEFT", r.Name, "BOTTOMLEFT", 0, -2)
-	r.Track:ClearAllPoints()
-	r.Track:SetPoint("RIGHT", r, "RIGHT", -8, 0)
-	r.State:ClearAllPoints()
-	r.State:SetPoint("RIGHT", r.Track, "LEFT", -8, 0)
-	paintSwitchRow(r)
-	place(r, 0, y)
-	return y + h
-end
-
-PAGES[#PAGES + 1] = {
-	key = "helpers",
-	stop = function() return L["Helpers"] end,
-	shown = function() return full and not isLite() and helpersShown() end,
-	build = function(P)
-		compactHero(P.Hero, L["Helpers & targeting"],
-			L["Everything starts on. Flip any switch to see what changes on screen."], true)
-		local p = P.Body
-		F.HelpersPage = p
-		p.Stage = buildHudStage(p)
-		F.HudStage = p.Stage
-		F.Tiles = {}
-		local words = helperWords()
-		for i, h in ipairs(HELPERS) do
-			F.Tiles[i] = helperSwitchRow(p, h, words[i][1], words[i][2])
-		end
-		F.TargetMode = segControl(p, {
-			label = L["Target helper"],
-			hint = function(v)
-				if v == "simple" then return L["One square button cycling step targets."] end
-				if v == "off" then return L["Hidden. Your step keybind still targets."] end
-				return L["One-click rows for your step's mobs and NPCs."]
-			end,
-			get = targetModeGet,
-			set = targetModeSet,
-			onChange = function() paintHudStage(F.HudStage) end,
-			choices = function()
-				return {
-					{ value = "list", label = L["Target List"] },
-					{ value = "simple", label = L["Single Button"] },
-					{ value = "off", label = L["Off"] },
-				}
-			end,
-		})
-	end,
-	layout = function(P)
-		local heroH = layoutCompactHero(P.Hero)
-		local p = P.Body
-		place(p.Stage, 0, 0)
-		paintHudStage(p.Stage)
-		local y = HUD_H + 10
-		local lastShown
-		for _, r in ipairs(F.Tiles) do
-			local on = helperShown(r.psHelper)
-			r:SetShown(on)
-			if on then
-				r.Rule:Show()
-				y = laySwitchRow(r, y)
-				lastShown = r
-			end
-		end
-		if targetModeShown() then
-			y = y + 12
-			y = laySeg(F.TargetMode, y, true)
-		else
-			if lastShown then lastShown.Rule:Hide() end
-			laySeg(F.TargetMode, y, false)
-		end
-		return heroH, y
-	end,
-	title = function(P) return P.Hero.Title:GetText() end,
-}
-
--- 4. Pathing (Live Elwynn Forest map + Route style + Route line) --------------
--- Shown for BOTH Full Polestar (Step 4) and Polestar Lite (Step 2).
+-- 3. Pathing (Live Elwynn Forest map + Route style + Route line) --------------
+-- Shown for BOTH Full Polestar (Step 3) and Polestar Lite (Step 2).
 
 local SCHEME_GAP, PREVIEW_H, SCHEME_NAME_H = 12, 42, 22
 local NAV_MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Nav\\"
@@ -1958,7 +1376,7 @@ local function paintRouteStyleCard(c)
 	c.Sel:SetVertexColor(ar, ag, ab, 1)
 	W.Color(c.Name, on and "text" or "textDim")
 	W.Color(c.Desc, on and "textDim" or "textMuted")
-	if c.psChip then W.SetChip(c.psChip, L["Recommended"], on and "accent" or "textMuted") end
+	if c.psChip then W.SetChip(c.psChip, L["Default"], on and "accent" or "textMuted") end
 end
 
 local function routeStyleCard(p, st)
@@ -2367,30 +1785,28 @@ PAGES[#PAGES + 1] = {
 			paintRouteStyleCard(c)
 			c:SetWidth(cw)
 			local textX = pad + 14 + 6
-			c.Name:SetWidth(max(40, cw - textX - pad))
+			local chipW = c.psChip and (c.psChip:GetWidth() + 6) or 0
+			c.Name:SetWidth(max(40, cw - textX - pad - chipW))
 			c.Desc:SetWidth(max(40, cw - pad * 2))
-			local headH = max(16, floor(c.Name:GetStringHeight() + 0.5))
-			local chipH = c.psChip and (W.CHIP_H + 4) or 0
-			local ch = pad + headH + chipH + 4 + floor(c.Desc:GetStringHeight() + 0.5) + pad
+			local headH = max(18, floor(c.Name:GetStringHeight() + 0.5))
+			local ch = pad + headH + 6 + floor(c.Desc:GetStringHeight() + 0.5) + pad
 			maxH = max(maxH, ch)
 		end
 		for i, c in ipairs(F.Styles) do
 			local textX = pad + 14 + 6
 			place(c, (i - 1) * (cw + gap), y)
 			c:SetHeight(maxH)
-			local headH = max(16, floor(c.Name:GetStringHeight() + 0.5))
+			local headH = max(18, floor(c.Name:GetStringHeight() + 0.5))
 			c.Ring:ClearAllPoints()
 			c.Ring:SetPoint("CENTER", c, "TOPLEFT", pad + 7, -(pad + headH / 2))
 			c.Name:ClearAllPoints()
 			c.Name:SetPoint("LEFT", c, "TOPLEFT", textX, -(pad + headH / 2))
-			local dy = pad + headH + 4
 			if c.psChip then
 				c.psChip:ClearAllPoints()
-				c.psChip:SetPoint("TOPLEFT", c, "TOPLEFT", pad, -dy)
-				dy = dy + W.CHIP_H + 4
+				c.psChip:SetPoint("RIGHT", c, "TOPRIGHT", -pad, -(pad + headH / 2))
 			end
 			c.Desc:ClearAllPoints()
-			c.Desc:SetPoint("TOPLEFT", c, "TOPLEFT", pad, -dy)
+			c.Desc:SetPoint("TOPLEFT", c, "TOPLEFT", pad, -(pad + headH + 6))
 		end
 		y = y + maxH + 14
 		y = layLines(p, y)
@@ -2673,7 +2089,7 @@ end
 
 local loadLooks, previewLook, paintLookRow
 do
-	local PREVIEW_W, PREVIEW_ART_H = 262, 154
+	local PREVIEW_W, PREVIEW_ART_H = 262, 232
 	local LOOK_SIDE_X = PREVIEW_W + 18
 	local LOOK_COLS, LOOK_GAP, LOOK_THUMB_H, LOOK_NAME_H = 6, 8, 36, 18
 	local LOOK_W = floor((CW - LOOK_GAP * (LOOK_COLS - 1)) / LOOK_COLS)
@@ -2712,12 +2128,78 @@ do
 		return false
 	end
 
+	local function drawLiveGuidePreview(p)
+		if not (UI.GuideFrame and UI.GuideFrame.Copy and UI.GuideWindowSample and p.Preview and p.Preview.Live) then
+			return false
+		end
+		local live = p.Preview.Live
+		local G = rawget(p.Preview, "psGuideCopy")
+		if not G then
+			local ok, copy = pcall(UI.GuideFrame.Copy, live, UI.GuideWindowSample)
+			if not (ok and type(copy) == "table" and copy.frame) then return false end
+			p.Preview.psGuideCopy = copy
+			G = copy
+		end
+		local ok = pcall(G.Draw)
+		if not ok then return false end
+		local F = G.frame
+		local pw, ph = live:GetWidth() or (PREVIEW_W - 2), live:GetHeight() or (PREVIEW_ART_H - 2)
+		if pw < 40 then pw = PREVIEW_W - 2 end
+		if ph < 40 then ph = PREVIEW_ART_H - 2 end
+		local w = F:GetWidth()
+		if not (w and w > 0) then w = 340 end
+		local ol, ot = 0, 0
+		if G.TabsOutside then
+			local l, t = G.TabsOutside()
+			ol, ot = l or 0, t or 0
+		end
+		local k = min(0.88, max(0.05, (pw - 16) / max(1, w + ol)))
+		F:SetScale(k)
+		F:ClearAllPoints()
+		local fx = (pw / k - w - ol) / 2 + ol
+		local fy = 8 / k + ot
+		F:SetPoint("TOPLEFT", live, "TOPLEFT", fx, -fy)
+		F:Show()
+		local clear = ns.Get("ui.style") == "transparent"
+		if p.Preview.Ground then
+			if clear then
+				p.Preview.Ground:SetVertexColor(0.11, 0.15, 0.14, 1)
+			else
+				local r, g, b = Theme.Color("scrim")
+				p.Preview.Ground:SetVertexColor(r, g, b, 1)
+			end
+		end
+		if p.Preview.Fade then
+			local r, g, b
+			if clear then r, g, b = 0.11, 0.15, 0.14 else r, g, b = Theme.Color("scrim") end
+			if p.Preview.Fade.SetGradient and CreateColor then
+				p.Preview.Fade:SetGradient("VERTICAL", CreateColor(r, g, b, 1), CreateColor(r, g, b, 0))
+			else
+				p.Preview.Fade:SetVertexColor(r, g, b, 0.7)
+			end
+			p.Preview.Fade:SetShown((F:GetHeight() or 0) * k + 10 > ph)
+		end
+		return true
+	end
+
 	function previewLook(p, id, force)
 		if not (looksLoaded and p.Preview and id) or (not force and p.psPreviewed == id) then return end
 		p.psPreviewed = id
 		local info = Theme.SkinInfo and Theme.SkinInfo(id)
 		p.PreviewName:SetText(info and info.name or id)
 		p.PreviewLine:SetText(LOOK_LINES[id] or (info and known(info.desc)) or "")
+		-- Use the real live Guide Window copy whenever previewing the active skin
+		-- so Atlas, Standard, skins and Transparent render 100% faithfully.
+		local liveOk = false
+		if id == lookInUse() then
+			liveOk = drawLiveGuidePreview(p)
+		end
+		if p.Preview.Live then p.Preview.Live:SetShown(liveOk) end
+		if liveOk then
+			p.Preview.Art:Hide()
+			p.Preview.Plain:Hide()
+			return
+		end
 		local drawn = false
 		if Theme.DrawSkinCard and info then
 			drawn = pcall(Theme.DrawSkinCard, p.Preview.Art, id)
@@ -2815,7 +2297,8 @@ do
 			F.LookPage = p
 			F.Skins = {}
 			F.PackSkins = {}
-			-- Live Guide Window preview (follows BOTH ui.style AND ui.layout!)
+			-- Live Guide Window preview (real UI.GuideFrame.Copy for active skin/layout/style;
+			-- SkinPicker card fallback when hovering another skin)
 			p.Preview = CreateFrame("Frame", nil, p)
 			p.Preview:SetSize(PREVIEW_W, PREVIEW_ART_H)
 			outline(p.Preview)
@@ -2825,14 +2308,30 @@ do
 			p.Preview.Art:SetPoint("TOPLEFT", p.Preview, "TOPLEFT", 1, -1)
 			p.Preview.Art:SetSize(PREVIEW_W - 2, PREVIEW_ART_H - 2)
 			p.Preview.Art.psFollowStyle = true
-			p.Preview.Art.psFollowLayout = true
 			if p.Preview.Art.SetClipsChildren then p.Preview.Art:SetClipsChildren(true) end
+			p.Preview.Live = CreateFrame("Frame", nil, p.Preview)
+			p.Preview.Live:SetPoint("TOPLEFT", p.Preview, "TOPLEFT", 1, -1)
+			p.Preview.Live:SetSize(PREVIEW_W - 2, PREVIEW_ART_H - 2)
+			if p.Preview.Live.SetClipsChildren then p.Preview.Live:SetClipsChildren(true) end
+			p.Preview.Live:Hide()
+			local fadeOver = CreateFrame("Frame", nil, p.Preview.Live)
+			fadeOver:SetAllPoints(p.Preview.Live)
+			fadeOver:SetFrameLevel(p.Preview.Live:GetFrameLevel() + 30)
+			p.Preview.Fade = solid(fadeOver, "OVERLAY", 7)
+			p.Preview.Fade:SetPoint("BOTTOMLEFT", fadeOver, "BOTTOMLEFT", 0, 0)
+			p.Preview.Fade:SetPoint("BOTTOMRIGHT", fadeOver, "BOTTOMRIGHT", 0, 0)
+			p.Preview.Fade:SetHeight(26)
+			p.Preview.Fade:Hide()
 			p.Preview.Plain = W.Text(p.Preview, "title", "textDim")
 			p.Preview.Plain:SetPoint("CENTER", p.Preview, "CENTER", 0, 0)
 			W.Painter(p.Preview, function(self)
 				paintOutline(self, Theme.Wash("border"))
-				local r, g, b = Theme.Color("scrim")
-				self.Ground:SetVertexColor(r, g, b, 1)
+				if ns.Get("ui.style") == "transparent" and self.Live and self.Live:IsShown() then
+					self.Ground:SetVertexColor(0.11, 0.15, 0.14, 1)
+				else
+					local r, g, b = Theme.Color("scrim")
+					self.Ground:SetVertexColor(r, g, b, 1)
+				end
 			end)
 			p.PreviewName = W.Text(p, "display", "text")
 			p.PreviewName:SetJustifyH("LEFT")
@@ -2852,7 +2351,7 @@ do
 				choices = function()
 					if not atlasAvailable() then return {} end
 					local out = {
-						{ value = "atlas", name = "Atlas", badge = L["Recommended"] },
+						{ value = "atlas", name = "Atlas", badge = L["Default"] },
 						{ value = "", name = L["Standard"] },
 					}
 					for _, lp in ipairs(Theme.LayoutPresets and Theme.LayoutPresets() or {}) do
@@ -3238,15 +2737,6 @@ PAGES[#PAGES + 1] = {
 		p.Rows = {
 			sumRow(p, L["Setup"], "welcome", modeName),
 			sumRow(p, L["How you level"], "playstyle", function() return not isLite() and styleName(styleNow()) or nil end),
-			sumRow(p, L["Helpers"], "helpers", function()
-				if isLite() or not helpersShown() then return nil end
-				local on, n = helpersCount()
-				local base = (L["%d of %d on"]):format(on, n)
-				if targetModeShown() then
-					return base .. " \194\183 " .. targetModeLabel(targetModeGet())
-				end
-				return base
-			end),
 			sumRow(p, L["Pathing"], "route", pathingSummary),
 			sumRow(p, L["Look & layout"], "look", lookSummary),
 		}
@@ -3372,7 +2862,7 @@ PAGES[#PAGES + 1] = {
 				laySeg(F.GearSpec, y, false)
 			end
 		else
-			-- Full / Lite Start: compact summary rows, then Class Spec (when Full + Gear on).
+			-- Full / Lite Start: pure summary ("You're all set"), no extra choices asked here.
 			local labelW = 0
 			for _, r in ipairs(p.Rows) do labelW = max(labelW, W.TextWidth(r.Label)) end
 			for _, r in ipairs(p.Rows) do
@@ -3387,15 +2877,9 @@ PAGES[#PAGES + 1] = {
 					y = y + SUM_H
 				end
 			end
-			local showSpec = gearSpecShown()
 			p.SpecRule:SetShown(false)
-			if showSpec then
-				y = y + 12
-				y = laySeg(F.GearSpec, y, true) + 12
-			else
-				laySeg(F.GearSpec, y, false)
-				y = y + 12
-			end
+			laySeg(F.GearSpec, y, false)
+			y = y + 12
 		end
 
 		local beta = ns.routesBeta and true or false
@@ -3859,8 +3343,8 @@ local function open(why, deferred)
 	F:Raise()
 end
 
--- Open Install at `page` ("welcome", "playstyle", "helpers", "route", "look",
--- "finish"; "mode" aliases "welcome"; or its number among the pages shown).
+-- Open Install at `page` ("welcome", "playstyle", "route", "look", "finish";
+-- "mode" aliases "welcome"; or its number among the pages shown).
 function WEL.Show(page)
 	if page == "welcome-back" then
 		full = false
@@ -3987,10 +3471,6 @@ ns.On("SETTING_CHANGED", function(path)
 			for _, c in ipairs(pk.cards) do paintPick(c) end
 		end
 	end
-	for _, r in ipairs(F.Tiles or {}) do
-		if r:IsShown() then paintSwitchRow(r) end
-	end
-	if F.HudStage and F.HudStage:IsShown() then paintHudStage(F.HudStage) end
 	for _, seg in ipairs(F.Segs or {}) do
 		if seg:IsShown() then paintSeg(seg) end
 	end

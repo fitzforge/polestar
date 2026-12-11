@@ -36,13 +36,13 @@ if shown then
 		if note then betaNote = note.Chip:IsShown() or note.Head:IsShown() end
 		local click = last and "Close" or "Next"
 		local cost = Scene.work(function()
-			if key == "helpers" then
-				F.Tiles[2]:Click()
+			if key == "route" and F.Styles and F.Styles[1] then
+				F.Styles[1]:Click("LeftButton")
 			end
 			(last and F.Close or F.Next):Click()
 			stub.advance(0.3)
 		end)
-		if key == "helpers" then picked = Polestar.Get("qol.oldRanks") == false end
+		if key == "route" then picked = Polestar.Get("nav.routeStyle") == "fastest" end
 		pages[#pages + 1] = { key = tostring(key), at = at, count = count, title = tostring(title), click = click, ms = cost.ms, kb = cost.kb }
 		if not F:IsShown() then break end
 	end
@@ -80,7 +80,7 @@ fn a_new_character_gets_install_and_every_page_through_the_last_works_2592() {
 	let count = pages.first().and_then(|p| p["count"].as_u64()).unwrap_or(0) as usize;
 	assert!(count >= 5 && pages.len() == count, "clicked through {} of {count} pages ({keys:?}): {shown}", pages.len());
 	assert!(keys.contains(&"playstyle"), "no How you level page: {keys:?}");
-	assert!(keys.contains(&"helpers"), "no Helpers page: {keys:?}");
+	assert!(keys.contains(&"route"), "no Pathing page: {keys:?}");
 	assert_eq!(pages.last().map(|p| p["click"].clone()), Some(Value::from("Close")), "the last page closes it: {shown}");
 	assert_eq!(out["open"], false, "Install is still open after its close: {shown}");
 	assert_eq!(json!([out["layoutCard"], out["layoutCardSeen"]]), json!([false, "0.4.3"]), "#3629: a fresh install chooses its layout in Install, never on the card");
