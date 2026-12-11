@@ -1117,11 +1117,20 @@ test("Mateojr007's report: library books are given by the librarian or Oran Snak
 	const theirs = new Set(starts.filter((r) => r.kind === 'npc' && givers.has(r.id)).map((r) => r.quest));
 	assert.ok(theirs.has(81949), 'Legends of the Tidesages is one of their quests');
 	assert.deepEqual(starts.filter((r) => r.kind !== 'npc' && theirs.has(r.quest)).map((r) => `${r.quest}: ${r.kind} ${r.id}`), [], 'givers in the published data');
-	const books = [...theirs].filter((q) => corrections.quests[q] && corrections.quests[q].set.start);
+	// Keep the 40 books fixed in #4593 under test alongside any other corrected quest from these four NPCs.
+	const reportedBooks = [
+		78124, 78127, 78142, 78143, 78145, 78146, 78147, 78148, 78149,
+		79091, 79092, 79093, 79094, 79095, 79096, 79097, 79535, 79947,
+		79948, 79949, 79950, 79951, 79952, 79953, 81947, 81949, 81951,
+		81952, 81953, 81954, 81955, 81956, 84395, 84396, 84397, 84398,
+		84399, 84400, 84401, 84402,
+	];
+	const corrected = [...theirs].filter((q) => corrections.quests[q] && corrections.quests[q].set.start);
+	const books = [...new Set([...reportedBooks, ...corrected])];
 	assert.ok(books.includes(81949), 'Legends of the Tidesages is corrected');
 	for (const q of books) {
 		const npc = starts.filter((r) => r.quest === q && r.kind === 'npc').map((r) => r.id);
-		assert.deepEqual(corrections.quests[q].set.start, { npc, object: [], item: [] }, `${q} in the corrections`);
+		assert.deepEqual(corrections.quests[q] && corrections.quests[q].set.start, { npc, object: [], item: [] }, `${q} in the corrections`);
 	}
 	const file = path.join(__dirname, '..', 'data', 'forever', 'quests.json');
 	if (!fs.existsSync(file)) return t.skip('no data/forever');
