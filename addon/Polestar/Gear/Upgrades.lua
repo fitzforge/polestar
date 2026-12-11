@@ -106,7 +106,7 @@ function Gear.RouteUpgrades(all)
 		cacheAll, cacheReach, cacheMeta = empty, empty, { noGuide = true, pending = false, routePending = false, total = 0, reach = 0 }
 		return empty, cacheMeta
 	end
-	if not Gear.GetWeights() then
+	if not (Gear.CanScore and Gear.CanScore()) then
 		local empty = {}
 		cacheAll, cacheReach, cacheMeta = empty, empty, { noGuide = false, pending = false, routePending = ahead.pending, total = 0, reach = 0 }
 		return empty, cacheMeta

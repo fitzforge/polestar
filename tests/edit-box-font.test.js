@@ -47,7 +47,6 @@ local UI = Polestar.UI
 UI.ShowPicker()
 UI.ShowReport()
 UI.ShowCopy("Copy", "Polestar")
-UI.ShowScales()
 UI.Import.Show()
 UI.ShowOptions("profiles")
 stub.runTimers()
@@ -78,7 +77,7 @@ emit(state())`;
 
 test("Polestar's edit boxes draw with fonts of their own: the chat box's font keeps the game's through a text size change", () => {
 	const [{ game, built }, sized] = runAddon({ stubs: ['stub_ui.lua'], before: CLIENT, addons: [{ name: 'Polestar', files: P.FILES }], script: SCRIPT }).emitted;
-	assert.ok(built.boxes >= 7, `the windows built ${built.boxes} edit boxes`);
+	assert.ok(built.boxes >= 5, `the windows built ${built.boxes} edit boxes`);
 	assert.deepEqual(built.chat, game, 'building and painting the edit boxes left the chat font as the game has it');
 	assert.equal(built.shared, 0, 'no edit box draws with the chat font');
 	assert.equal(built.distinct, built.boxes, 'every edit box draws with a font object of its own');

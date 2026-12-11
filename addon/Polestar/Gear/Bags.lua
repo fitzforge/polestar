@@ -55,9 +55,11 @@ local REDRAW = 0.2 -- seconds: GEAR_UPDATED repaints at most this often
 local WIDGET = "polestar_upgrade" -- bag addon corner widget id
 
 -- Pawn draws its own arrows on bag items: gear.hideForPawn leaves the bags to
--- it while Pawn is installed and enabled. None while Polestar is hidden.
+-- it while Pawn is installed and enabled. None while Polestar is hidden or
+-- without ForeverLevelingBiS installed.
 function Bags.IsOn()
 	if ns.Hidden() or not (Gear.IsEnabled() and ns.Get("gear.bagArrows")) then return false end
+	if not (Gear.UsesFLB and Gear.UsesFLB(1)) then return false end
 	if ns.Get("gear.hideForPawn") and ns.Compat.AddOnPresent("Pawn") then return false end
 	return true
 end

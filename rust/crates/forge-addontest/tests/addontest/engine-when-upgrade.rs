@@ -140,6 +140,22 @@ Polestar.ItemDB.Register({ schema = 1, build = "test" }, {
 	[9001] = "1 20 15 2 4 3 str5 sta3 armor150",
 	[9002] = "1 25 20 2 4 3 str10 sta4 armor170",
 })
+local function idOf(item)
+	if type(item) == "number" then return item end
+	return tonumber(tostring(item):match("item:(%d+)"))
+end
+local scores = { [9001] = 80, [9002] = 100 }
+ForeverLevelingBiS_API = {
+	version = 2,
+	OnChanged = function() end,
+	ScoreItem = function(item) return scores[idOf(item)] end,
+	GetGain = function(item)
+		local s = scores[idOf(item)]
+		local worn = GetInventoryItemLink("player", 1)
+		local ws = worn and scores[idOf(worn)] or 0
+		return s and (s - ws) or nil
+	end,
+}
 stub.gear.equip(1, "item:9001")
 stub.login()
 stub.advance(0.25); emit(state())
