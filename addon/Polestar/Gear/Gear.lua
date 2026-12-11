@@ -1,4 +1,5 @@
 -- Polestar.Gear: upgrade advice for the character being levelled.
+-- Loaded by Gear.xml in the Forever client (Lua 5.1); callers use the API below.
 --
 --   Gear.ScoreItem(link) -> score | nil
 --       Weighted value of an item for this character's spec (Weights.lua).
@@ -922,7 +923,7 @@ end
 -- the value as it is. Cached per band and level.
 local withFormula = setmetatable({}, { __mode = "k" }) -- band weights -> { [level] = weights }
 
-local function withFormulaStats(w, class, level)
+local function withFormulaStats(w, class, level, source)
 	if not w then return w end
 	local byLevel = withFormula[w]
 	if not byLevel then
@@ -933,6 +934,11 @@ local function withFormulaStats(w, class, level)
 	if c then return c end
 	c = {}
 	for k, v in pairs(w) do c[k] = v end
+	-- PoleSim weighs melee AP and ranged AP separately. An item's plain
+	-- Attack Power grants both; ranged-only AP keeps its own weight.
+	if class == "HUNTER" and c.rap and source and source:match("^polesim:") then
+		c.ap = (c.ap or 0) + c.rap
+	end
 	if (c.sta or 0) > 0 then c.health = c.sta / Gear.HEALTH_PER_STA end
 	local perCrit = Gear.IntPerSpellCrit(class, level)
 	if perCrit and (c.int or 0) > 0 then c.mana = math.max(0, c.int - (c.spellCrit or 0) / perCrit) / Gear.MANA_PER_INT end
@@ -991,7 +997,7 @@ function Gear.WeightsFor(class, key, level, mode)
 				break
 			end
 		end
-		return withMeleeDps(withFormulaStats(pick.weights, class, level), class, key), pick
+		return withMeleeDps(withFormulaStats(pick.weights, class, level, pick.source), class, key), pick
 	end
 	local w = authored
 	return withMeleeDps(withFormulaStats(w, class, level), class, key), w and { source = "polestar", upTo = 60 } or nil

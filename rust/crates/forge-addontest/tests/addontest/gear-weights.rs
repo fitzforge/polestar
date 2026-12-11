@@ -2,6 +2,7 @@
 //! level bands (Dungeon default, Questing, Healing) and the authored table, with the formula weights worked out for
 //! the band at the player's level (health, mana); known upgrades scoring the right way; an off hand weighed at a
 //! scale's own off-hand weight.
+//! Run with `cargo test -p forge-addontest --test addontest gear_weights::` from rust/ (uses the bundled Lua 5.1 stub).
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -44,6 +45,7 @@ fn every_spec_s_weights_are_its_band_with_the_formula_weights_at_the_level() {
 					end
 					local want = {}
 					for k, v in pairs(base) do want[k] = v end
+					if class == "HUNTER" and info.source:match("^polesim:") and want.rap then want.ap = (want.ap or 0) + want.rap end
 					-- The formula weights (health and mana only; haste/expertise/armorPen are not injected).
 					local lv = math.min(level, 60)
 					if (want.sta or 0) > 0 then want.health = want.sta / 15 end
@@ -130,6 +132,46 @@ fn known_upgrades_score_the_right_way() {
 		assert_eq!(o[k], true, "{k}: {o}");
 	}
 	assert_eq!(o["mage"], json!([true, true]));
+}
+
+#[test]
+fn hunter_attack_power_counts_for_ranged_attacks() {
+	let out = run(r#"
+		-- #5951: compare the Centaur Bounty reward to the belt worn at level 34.
+		w.class, w.className, w.classID, w.level = "HUNTER", "Hunter", 3, 34
+		G.RefreshPlayer()
+		Polestar.Set("gear.spec.HUNTER", "beastmastery")
+		g.defineItem("item:16659", { equipLoc = "INVTYPE_WAIST", classID = 4, subclassID = 2,
+			stats = { ITEM_MOD_AGILITY_SHORT = 4, ITEM_MOD_STAMINA_SHORT = 3, ITEM_MOD_ATTACK_POWER_SHORT = 12 } })
+		g.defineItem("item:6780", { equipLoc = "INVTYPE_WAIST", classID = 4, subclassID = 1,
+			stats = { ITEM_MOD_INTELLECT_SHORT = 9, ITEM_MOD_SPIRIT_SHORT = 3 } })
+		g.equip(6, "item:16659")
+		Polestar.Set("gear.mode.HUNTER", "questing")
+		emit({ belt = G.ScoreItem("item:16659"), sash = G.ScoreItem("item:6780"), delta = G.CompareToEquipped("item:6780").delta })
+
+		-- Generic AP benefits ranged attacks in every shipped Hunter band, including level 60.
+		local missing = {}
+		for _, mode in ipairs({ "dungeon", "questing" }) do
+			for _, spec in ipairs(G.CLASSES.HUNTER.specs) do
+				for _, level in ipairs({ 19, 29, 39, 49, 59, 60 }) do
+					local weights, band = G.WeightsFor("HUNTER", spec.key, level, mode)
+					local melee, ranged = band.weights.ap or 0, band.weights.rap
+					if not ranged or ranged <= 0 or weights.rap ~= ranged or math.abs((weights.ap or 0) - (melee + ranged)) > 1e-9 then
+						missing[#missing + 1] = mode .. ":" .. spec.key .. "@" .. level
+					end
+				end
+			end
+		end
+		emit(table.concat(missing, ", "))
+
+		-- A player's scale already specifies item AP and ranged-only AP separately.
+		local _, r = G.Scales.Import('( Pawn: v1: "Hunter AP": Ap=1, Rap=3 )', "HUNTER")
+		Polestar.Set("gear.spec.HUNTER", "custom:" .. r.scale.id)
+		emit(G.ScoreItem("item:16659"))
+	"#);
+	assert!(out[0]["delta"].as_f64().unwrap() < 0.0, "Lilac Sash must be a downgrade from Acrobat's Belt: {}", out[0]);
+	assert_eq!(out[1], "", "bands that undervalue generic AP");
+	assert_eq!(out[2], 12.0, "a custom scale's explicit AP weight is final");
 }
 
 #[test]
