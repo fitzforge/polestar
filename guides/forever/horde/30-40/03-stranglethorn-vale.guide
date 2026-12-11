@@ -10,7 +10,8 @@ next forever/horde/30-40/04-dustwallow-marsh
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Added here: Weed Whacked (97453, Gemmil -> Nerrist in Grom'gol, 6 Carnivorous Weeds just south of camp),
-# On the Lam (79235, from Bibbly in Desolace) and Cherry for Your Thoughts? (79236, Tokal at the Salty Sailor Tavern).
+# On the Lam (79235, from Bibbly in Desolace), Cherry for Your Thoughts? (79236, Tokal at the Salty
+# Sailor Tavern), and No Honor Among Thieves (79242, carried to the eastern Arathi coast in 30-40/05).
 
 step Fly to Orgrimmar
   only !Druid
@@ -73,6 +74,7 @@ step Tokal
   accept 79236
   buy 4600 x1 npc 2832                -- Cherry Grog, from Nixxrax Fillamug
   turnin 79236                        -- Tokal
+  accept 79242                        -- Tokal: No Honor Among Thieves, on the eastern coast of Arathi Highlands in 30-40/05
 
 step Booty Bay
   zone Stranglethorn Vale
