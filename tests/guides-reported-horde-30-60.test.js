@@ -3580,12 +3580,13 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(pirateTurnin < caliph, 'Lost Rigger Cove turned in at Steamwheedle before Waterspring Field');
 	});
 
-	test('40-50/03 and 04-tanaris: Dustwallow before Camp Mojache hearth; Tanaris quests added, Noxious Lair after Dunemaul, Searing Gorge pinned south', { skip }, () => {
+	test('40-50/03 and 04-tanaris: Dustwallow before Camp Mojache return (no hearth goal); Tanaris quests added, Noxious Lair after Dunemaul, Searing Gorge pinned south', { skip }, () => {
 		const f3 = goals('forever/horde/40-50/03-feralas.guide');
 		const bracken = at(f3, 'fly Brackenwall Village', (g) => g.t === 'fly' && g.location === 'Brackenwall Village');
-		const hearth = at(f3, 'hearth Camp Mojache', (g) => g.t === 'hearth' && /Camp Mojache/.test(g.location || g.text || ''));
+		const brok = at(f3, 'turnin 1172', is('turnin', 1172));
 		const uzeri = at(f3, 'turnin 3122', is('turnin', 3122));
-		assert.ok(bracken < hearth && hearth < uzeri, 'Dustwallow first, then hearth to Camp Mojache for Uzer\'i');
+		assert.ok(bracken < brok && brok < uzeri, 'Dustwallow first, then return to Camp Mojache for Uzer\'i');
+		assert.ok(!f3.some(({ goal }) => goal.t === 'hearth'), 'no hearth goal in 03-feralas (arrow decides)');
 
 		const tan = goals('forever/horde/40-50/04-tanaris.guide');
 		for (const q of [97530, 97540, 97534]) assert.ok(tan.some(({ goal }) => is('turnin', q)(goal)), `Tanaris turns in ${q}`);
@@ -3638,7 +3639,7 @@ describe('horde-40-60 route rework', () => {
 
 		const a4 = goals('forever/horde/50-60/04-azshara.guide');
 		assert.ok(!a4.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), '04-azshara has no TB -> Ratchet bounce');
-		assert.ok(a4.some(({ goal }) => goal.t === 'hearth' && /Orgrimmar/.test(goal.location || '')), '04-azshara hearths straight from Thunder Bluff to Orgrimmar');
+		assert.ok(!a4.some(({ goal }) => goal.t === 'hearth'), '04-azshara has no hearth goal (arrow decides; fly fallback when !bound)');
 	});
 
 	test('50-60/05 and 07: single Andorhal visit, no mid-EPL Tarren Mill loop, no closing grind, Shroud of the Winter Wilds added', { skip }, () => {

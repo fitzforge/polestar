@@ -180,16 +180,10 @@ step Challenge Overlord Mok'Morokk
   complete 1173
   turnin 1173                           -- Draz'Zilb, below ground
 
-step Hearth to Camp Mojache
-  when onquest 3122
-  zone Dustwallow Marsh
-  tip Your Hearthstone is still bound at Camp Mojache from the Feralas & Tanaris guide: hearth there for Witch Doctor Uzer'i (or fly if it is cooling down), then the Tanaris guide flies straight to Gadgetzan.
-  hearth "Camp Mojache"
-  zone Feralas
-
 step Camp Mojache
   when onquest 3122
   zone Feralas
+  tip Hearth back to Camp Mojache (your Hearthstone is still bound there from the Feralas & Tanaris guide), or fly from Brackenwall Village if it is cooling down: Witch Doctor Uzer'i takes his delivery, then the Tanaris guide flies straight to Gadgetzan.
   turnin 3122                           -- Witch Doctor Uzer'i
   accept 3123                           -- for the Hinterlands owlbeasts, around level 49
   accept 3128
