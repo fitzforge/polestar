@@ -9210,7 +9210,7 @@
 			{
 				"q": 93584,
 				"size": 3,
-				"why": "Mount Hyjal (Alliance, fix round 1, 0.4.0): the Blackthorne camps north-east of the Summit of Eternity hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60 elite) in the middle and Ghansurok (61 elite) on the ridge; one recorded player stopped at 1/10. Cult Closure, Twisted Tools, A Thorn in the Paw, Cleansing Winds and Paying Back the Pact (93584, 92533, 93407, 92017, 92169) are one group choice."
+				"why": "Mount Hyjal (both factions): the Blackthorne camps north-east of the Summit of Eternity hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60 elite) in the middle and Ghansurok (61 elite) on the ridge; one recorded player stopped at 1/10. Cult Closure, Twisted Tools, A Thorn in the Paw and Paying Back the Pact (93584, 92533, 93407, 92169) are one group choice; Cleansing Winds (92017) hunts level 58 non-elite hippogryphs and chimaeras on the slopes outside the camps and runs solo."
 			},
 			{
 				"q": 95427,
@@ -12591,6 +12591,34 @@
 				"after": ["turnin", 4244],
 				"reason": "Chasing A-Me 01 (4245): the escort from Ironstone Plateau back to Karna Remtravel at Marshal's Refuge, offered once 4244 is handed in. Players' recordings to 2026-12-07: 29 people handed it in to Karna (#5517).",
 				"issue": 5517
+			},
+			{
+				"q": 91698,
+				"reason": "Mount Hyjal (both factions): Barkskin Breakout (level 58, 4,650 XP) is taken and handed in at Barkskin Matriarch in Deadwood Den right after the Deadwood camps; Deadwood Warden (level 58, non-elite) drops the key at 100%. Players' recordings (to 2026-12-11): 23 people handed it in solo (13 Alliance at median 59.4, 10 Horde at median 59.1)."
+			},
+			{
+				"q": 91696,
+				"after": ["turnin", 91698],
+				"reason": "Mount Hyjal (both factions): Open Season (level 58, 6,200 XP) escorts the Barkskin Matriarch out of Deadwood Den and hands in to Brerufa right outside Barkskin Burrow, where the route already turns in three quests. Players' recordings (to 2026-12-11): 22 people handed it in solo with 0 abandons (13 Alliance at median 59.5, 9 Horde at median 59.2)."
+			},
+			{
+				"q": 97010,
+				"after": ["turnin", 97009],
+				"reason": "Mount Hyjal (both factions): Blind Vengeance (level 59, 3,200 XP) follows Maerion's Misery and throws an Explosive Runeshard from the top of the Horde Mage Tower (53.5,33.4) on the way to Mazzogore. Players' recordings (to 2026-12-11): 57 people handed it in solo (27 Alliance at median 59.8, 30 Horde at median 59.2, 1 abandon)."
+			},
+			{
+				"q": 92017,
+				"reason": "Mount Hyjal (both factions): Cleansing Winds (level 59, 4,800 XP) hunts level 58 non-elite Mountain Squallclimbers and Wildbreath Chimaeroks on the slopes south and west of the Blackthorne camps, clear of the Blackthorne elites. Players' recordings (to 2026-12-11): 51 people handed it in (26 Alliance at median 59.7, 25 Horde at median 59.5)."
+			},
+			{
+				"q": 96302,
+				"after": ["turnin", 92017],
+				"reason": "Mount Hyjal (both factions): Arch Absolution (level 60, 3,300 XP) follows Cleansing Winds and wards Archimonde's remains (70.7,40.5) with Marn's incense, non-combat and clear of elites. Players' recordings (to 2026-12-11): 44 people handed it in solo with 0 abandons (22 Alliance at median 59.8, 22 Horde at median 59.5)."
+			},
+			{
+				"q": 93568,
+				"after": ["turnin", 93016],
+				"reason": "Shen'dralas (both factions): Partially Digested Collar (level 45, 3,900 XP) drops from level 41-43 Prowlers on the slopes between Evenshade's Overlook and Liranne and turns in at Liranne right after A Brief History Lesson. Players' recordings (to 2026-12-11): 48 people handed it in solo (25 Alliance at median 47.0, 23 Horde at median 47.5, 0 Horde abandons)."
 			}
 		],
 		"skip": [

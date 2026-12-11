@@ -10,8 +10,8 @@
 	],
 	"routes": {
 		"Alliance": {
-			"forever/40-50/shendralas": [45.18, 45.46],
-			"forever/50-60/mount-hyjal": [56.1, 57.94],
+			"forever/40-50/shendralas": [45.3, 45.66],
+			"forever/50-60/mount-hyjal": [56.05, 58.38],
 			"forever/alliance/02-westfall": [11.41, 17.94],
 			"forever/alliance/03-darkshore": [15.59, 19.54],
 			"forever/alliance/03-darkshore-return": [21.31, 23.39],
@@ -50,8 +50,8 @@
 			"forever/alliance/skyborne/01-zephras-isle": [1, 15.11]
 		},
 		"Horde": {
-			"forever/40-50/shendralas": [46.69, 46.97],
-			"forever/50-60/mount-hyjal": [56.24, 57.98],
+			"forever/40-50/shendralas": [45.94, 46.29],
+			"forever/50-60/mount-hyjal": [55.97, 58.19],
 			"forever/horde/02-the-barrens": [14.79, 22.73],
 			"forever/horde/03-silverpine-forest": [12.46, 16.95],
 			"forever/horde/04-the-barrens": [24.68, 27.26],
