@@ -3586,7 +3586,7 @@ Theme.OnChanged(function()
 	if not F then return end
 	if F:IsShown() and not F.psRendering then
 		F.psRendering = true
-		local ok, err = pcall(render)
+		local ok, err = pcall(WEL._render)
 		F.psRendering = nil
 		if not ok then error(err, 0) end
 	elseif F.psAt then
