@@ -31,7 +31,7 @@ local function count(item)
 end
 
 function RowItems.Of(goal)
-	if type(goal) ~= "table" then return nil end
+	if (ns.LiteMode and ns.LiteMode()) or type(goal) ~= "table" then return nil end
 	local item = goal.item
 	if type(item) ~= "number" or goal.status == "done" or goal.status == "skipped" or goal.dismissed then return nil end
 	-- The collect that stands for a quest its item starts (`starterOf`): the item, not yet in the bags.

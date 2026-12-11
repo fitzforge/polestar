@@ -101,7 +101,7 @@ local function opt(k)
 	if k == "preview" then return preview end
 	return ns.Get("mobMarkers." .. k)
 end
-local function on() return opt("enabled") and true or false end
+local function on() return not (ns.LiteMode and ns.LiteMode()) and opt("enabled") and true or false end
 
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local MAP_MEDIA = "Interface\\AddOns\\Polestar\\Media\\Map\\"

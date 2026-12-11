@@ -187,3 +187,43 @@ test('accepted strip visibly rises using fractional native progress, not endpoin
  Polestar.Set('nav.worldTrailMax',10); frame(); assert(R.GroundFrame().used<=10)
  near(W.writes,0)
 `));
+
+test('walking at 60 fps between 20 Hz Aim ticks moves baked-strip sparkles smoothly without 20 Hz sawtooth jumps', () => runtime(`
+ accepted = snapshot(.1)
+ accepted.xs = {0, 200, 200, 0}; accepted.ys = {0, 0, 5, 5}; accepted.n = 4
+ accepted.distances = {0, 200, 205, 405}; accepted.m = 204
+ for i = 1, accepted.m do accepted.strip[i] = 100 + (i - 1) * .2 end
+ W.px, W.py, W.speed, W.yaw, W.pitch, W.facing = 10, 0, 7, 0, 0.42, 0
+ progress = { sourceAlong = 10, along = 10, off = 0, generation = 1, at = 0, px = 10, py = 0 }
+ local dt = 1 / 60
+ stub.advance(2.5, dt)
+ local prevOx, prevSy, prevAlong
+ local checked = 0
+ for f = 1, 15 do
+  W.px = 10 + f * 7 * dt
+  if f % 3 == 0 then
+   progress.sourceAlong, progress.along, progress.off = W.px, W.px, 0
+   progress.px, progress.py, progress.at = W.px, W.py, stub.now
+  end
+  projected = {}
+  stub.advance(dt, dt)
+  local p = R.Probe()
+  assert(p.sourceAlong < 50, 'local projection stays on outbound U-turn branch: ' .. tostring(p.sourceAlong))
+  if prevAlong then
+   local da = p.sourceAlong - prevAlong
+   assert(math.abs(da - 7 * dt) < 0.01, 'sourceAlong advances smoothly every 60 fps frame: ' .. da)
+  end
+  prevAlong = p.sourceAlong
+  -- Track a sparkle well ahead of the near fade-in (projected[4]) so the same world sparkle is tracked across frames.
+  local s = projected[4]
+  if s and prevOx then
+   local dox = s.x - prevOx
+   if dox < 0 and dox > -0.5 then
+    assert(math.abs(dox + 7 * dt) < 0.01, 'sparkle camera-relative X moves smoothly without 20 Hz sawtooth: ' .. dox)
+    checked = checked + 1
+   end
+  end
+  if s then prevOx = s.x end
+ end
+ assert(checked >= 8, 'verified smooth per-frame sparkle motion across multiple 20 Hz ticks: ' .. checked)
+`));

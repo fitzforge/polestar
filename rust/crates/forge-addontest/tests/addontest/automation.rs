@@ -477,3 +477,78 @@ fn an_escort_is_not_auto_accepted_in_a_group_alone_it_is_2708() {
 	let alone = run("function IsInGroup() return false end", &guide, script);
 	assert_eq!(alone, json!({ "calls": "AcceptQuest 97331 nil", "said": 0 }), "alone: taken");
 }
+
+// #2708 follow-up: in a group, any known escort quest is held (Core/EscortQuests.lua, even when the current guide does
+// not hold it, such as a later-guide accept), as is an escort flagged only in another open tab; solo still takes it,
+// and a non-escort quest is still auto-accepted in a group.
+#[test]
+fn an_escort_outside_the_current_guide_or_in_another_tab_is_held_in_a_group_2708() {
+	let later_guides = [
+		"",
+		TEST_PACK,
+		TEST_SOURCE,
+		r#"Polestar.RegisterGuide({
+		id = "test/lead", pack = "test", title = "Lead", minLevel = 1, maxLevel = 60, next = "test/later",
+		steps = { { goals = {
+			{ t = "accept", quest = 783, title = "A Threat Within" },
+		} } },
+	})
+	Polestar.RegisterGuide({
+		id = "test/later", pack = "test", title = "Later", minLevel = 1, maxLevel = 60,
+		steps = { { goals = {
+			{ t = "accept", quest = 155, title = "The Defias Brotherhood", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 48, y = 42 },
+		} } },
+	})"#,
+	]
+	.join("\n");
+	let later_script = r#"
+		Polestar.Engine.SetGuide("test/lead"); flush()
+		w.questDetail(467, 155, { title = "The Defias Brotherhood" }); flush(); w.close()
+		w.questDetail(467, 155, { title = "The Defias Brotherhood" }); flush(); w.close()
+		local said = {}
+		for _, m in ipairs(stub.messages) do if tostring(m):find("escort") then said[#said + 1] = m end end
+		${calls}
+		local accepts = {}
+		for _, x in ipairs(c) do if x:find("^AcceptQuest") then accepts[#accepts + 1] = x end end
+		emit({ calls = table.concat(accepts, ", "), said = #said })
+	"#;
+	let grouped = run("function IsInGroup() return true end", &later_guides, later_script);
+	assert_eq!(grouped, json!({ "calls": "", "said": 1 }), "escort not in current guide, in a group: held, said once");
+	let alone = run("function IsInGroup() return false end", &later_guides, later_script);
+	assert_eq!(alone, json!({ "calls": "AcceptQuest 155 nil", "said": 0 }), "same quest solo: taken");
+
+	// Escort flagged only on a goal in another open tab (synthetic quest id not in Core/EscortQuests.lua).
+	let tab_guides = [
+		"",
+		TEST_PACK,
+		TEST_SOURCE,
+		r#"Polestar.RegisterGuide({
+		id = "test/main", pack = "test", title = "Main", minLevel = 1, maxLevel = 60,
+		steps = { { goals = {
+			{ t = "accept", quest = 783, title = "A Threat Within" },
+		} } },
+	})
+	Polestar.RegisterGuide({
+		id = "test/side", pack = "test", title = "Side", minLevel = 1, maxLevel = 60,
+		steps = { { goals = {
+			{ t = "accept", quest = 999901, title = "Side Tab Escort" },
+			{ t = "complete", quest = 999901, title = "Side Tab Escort", escort = true },
+		} } },
+	})"#,
+	]
+	.join("\n");
+	let tab_script = r#"
+		Polestar.Engine.SetGuide("test/main")
+		Polestar.Engine.OpenTab("test/side", false); flush()
+		w.questDetail(999, 999901, { title = "Side Tab Escort" }); flush(); w.close()
+		w.questDetail(823, 783, { title = "A Threat Within" }); flush(); w.close()
+		local said = {}
+		for _, m in ipairs(stub.messages) do if tostring(m):find("escort") then said[#said + 1] = m end end
+		${calls}
+		local accepts = {}
+		for _, x in ipairs(c) do if x:find("^AcceptQuest") then accepts[#accepts + 1] = x end end
+		emit({ calls = table.concat(accepts, ", "), said = #said })
+	"#;
+	let in_group = run("function IsInGroup() return true end", &tab_guides, tab_script);
+	assert_eq!(in_group, json!({ "calls": "AcceptQuest 783 nil", "said": 1 }), "in a group: other-tab escort held with one chat line, non-escort quest accepted");
+}

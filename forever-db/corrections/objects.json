@@ -1060,5 +1060,213 @@
 			}
 		],
 		"note": "The southeast bonfire of Blademaster's Bonfires in Dae'gun, Mount Hyjal: the merged data had neither its name nor a spawn (#3531). Named after its objective line."
+	},
+	"180582": {
+		"addSpawns": {
+			"1413": {
+				"f": "e",
+				"pts": [
+					[
+						62.7,
+						38.7
+					],
+					[
+						62.99,
+						52.75
+					],
+					[
+						63,
+						52.37
+					],
+					[
+						63.06,
+						53.2
+					],
+					[
+						63.1,
+						38.5
+					],
+					[
+						63.2,
+						38
+					],
+					[
+						63.2,
+						50.2
+					],
+					[
+						63.3,
+						50.5
+					],
+					[
+						63.4,
+						38.2
+					],
+					[
+						63.5,
+						36.8
+					],
+					[
+						63.5,
+						38.8
+					],
+					[
+						63.5,
+						50.1
+					],
+					[
+						63.6,
+						41.6
+					],
+					[
+						63.7,
+						38.3
+					],
+					[
+						64.4,
+						42.9
+					],
+					[
+						64.5,
+						43.1
+					],
+					[
+						64.6,
+						36.2
+					],
+					[
+						64.6,
+						45.7
+					],
+					[
+						64.8,
+						47.3
+					],
+					[
+						64.9,
+						47.7
+					],
+					[
+						65.9,
+						43.4
+					]
+				]
+			}
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "Forever TrinityCore world database gameobject spawns for Oily Blackmouth School (180582) on map 1413 (The Barrens, Ratchet and Merchant Coast, 21 points in gathering-nodes.json)"
+			},
+			{
+				"kind": "recording",
+				"ref": "fishing-waters.json map 1413 stands along Ratchet and The Merchant Coast (y 36-53): 411 recorded Oily Blackmouth (6358) catches across 14 stands, 0 Firefin Snapper (6359), 0 Raw Sagefish (21071)"
+			}
+		],
+		"note": "The merged object data had only 3 Oily Blackmouth School (180582) spawns on The Barrens coast (63.0,52.4-63.1,53.2), missing the 18 spawns off Ratchet and The Merchant Coast that the Forever world database and players' recorded catches show. Adding all 21 spawns gives Ratchet and The Merchant Coast their Oily Blackmouth pools in objects.json, GatherData.lua and the fishing guides (report by badwater37)."
+	},
+	"180655": {
+		"addSpawns": {
+			"1413": {
+				"f": "e",
+				"pts": [
+					[
+						62.7,
+						38.7
+					],
+					[
+						62.99,
+						52.75
+					],
+					[
+						63,
+						52.37
+					],
+					[
+						63.06,
+						53.2
+					],
+					[
+						63.1,
+						38.5
+					],
+					[
+						63.2,
+						38
+					],
+					[
+						63.2,
+						50.2
+					],
+					[
+						63.3,
+						50.5
+					],
+					[
+						63.4,
+						38.2
+					],
+					[
+						63.5,
+						36.8
+					],
+					[
+						63.5,
+						38.8
+					],
+					[
+						63.5,
+						50.1
+					],
+					[
+						63.6,
+						41.6
+					],
+					[
+						63.7,
+						38.3
+					],
+					[
+						64.4,
+						42.9
+					],
+					[
+						64.5,
+						43.1
+					],
+					[
+						64.6,
+						36.2
+					],
+					[
+						64.6,
+						45.7
+					],
+					[
+						64.8,
+						47.3
+					],
+					[
+						64.9,
+						47.7
+					],
+					[
+						65.9,
+						43.4
+					]
+				]
+			}
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "Forever TrinityCore world database gameobject spawns for Floating Debris (180655) on map 1413 (The Barrens, Ratchet and Merchant Coast, 21 points shared with 180582 in gathering-nodes.json)"
+			},
+			{
+				"kind": "recording",
+				"ref": "fishing-waters.json map 1413 stands along Ratchet and The Merchant Coast (y 36-53): 67 recorded Tightly Sealed Trunk (20708) and Rumsey Rum Light (20709) catches across 14 stands"
+			}
+		],
+		"note": "The merged object data had only 3 Floating Debris (180655) spawns on The Barrens coast (63.0,52.4-63.1,53.2), missing the 18 spawns off Ratchet and The Merchant Coast shared with Oily Blackmouth School (180582) in the Forever world database (report by badwater37)."
 	}
 }

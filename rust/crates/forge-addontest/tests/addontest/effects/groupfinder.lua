@@ -1,6 +1,6 @@
 -- env: world stub_party.lua stub_groupfinder.lua stub_gamepad.lua
--- The Group Finder page (Polestar_Options/Quests/GroupFinder.lua; Polestar/Quests/GroupFinder.lua and the folder
--- Polestar_GroupFinder, loaded with the settings) on the whole addon in Elwynn Forest, on Kobold Camp Cleanup
+-- The Group Finder page (Polestar_Options/Quests/GroupFinder.lua; Polestar/Quests/GroupFinder.lua and
+-- Polestar/GroupFinder/) on the whole addon in Elwynn Forest, on Kobold Camp Cleanup
 -- (0/10), as tests/group-finder.test.js plays it: players who run Polestar search on its hidden channel
 -- (stub_groupfinder.lua), each check with a name of its own so no answer waits on an earlier one. Read: who the
 -- finder lists, what it whispers and says (stub_party.lua's sent and chat), the panel and the message box.
@@ -89,17 +89,21 @@ return {
 		-- The guide's live step on quest 7, and the arrow 50 yd from it (Nearby.lua reads both).
 		ns.PolestarStepQuests = function() return { 7 } end
 		Polestar.Nav.GetDistance = function() return 50 end
-		stub.advance(1)
+		stub.advance(8)
 	end,
 	settle = 0.5,
 	probes = {
 		["groupFinder.enabled"] = function() return listed(heard()) end,
-		["groupFinder.autoReply"] = { with = ON, probe = function() return (whispered(heard())) > 0 end },
-		-- Auto group answers and expects only for a quest of a search of ours (a click), as shareCoords
-		-- whispers the position only to a player that search lists.
-		["groupFinder.autoGroup"] = { with = ON, probe = function()
-			-- Past the last search's wait and with the send bucket full again, as the autoRetry probe.
+		["groupFinder.autoReply"] = { with = ON, probe = function()
+			stub.advance(6)
+			return (whispered(heard())) > 0
+		end },
+		-- Auto group answers and expects only for a quest of a search of ours (a click), even with autoReply off,
+		-- as shareCoords whispers the position only to a player that search lists.
+		["groupFinder.autoGroup"] = { with = with({ ["groupFinder.autoReply"] = false }), probe = function()
+			-- Past the last search's wait and with the channel joined and send bucket full again.
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			GF.Search()
 			local k = (whispered(heard("gA")))
 			ns.Comm.StopSearch()
@@ -108,6 +112,7 @@ return {
 		["groupFinder.sameZoneOnly"] = { with = ON, probe = function() return listed(heard("A", 0, "e", 1434)) end },
 		["groupFinder.shareCoords"] = { with = with({ ["groupFinder.autoReply"] = true }), probe = function()
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			GF.Search()
 			local _, text = whispered(heard())
 			ns.Comm.StopSearch()
@@ -122,7 +127,9 @@ return {
 			return shown
 		end },
 		["groupFinder.autoRetry"] = { with = ON, probe = function()
+			ns.Matcher.Clear()
 			stub.advance(11)
+			if not ns.Channels.ChannelId() then ns.Channels.Join() end
 			local function searches()
 				local k = 0
 				for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then k = k + 1 end end

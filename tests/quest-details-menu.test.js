@@ -30,7 +30,10 @@ test('quest details show the existing Polestar actions for the currently viewed 
 			Compat = { Readable = function(value) return value end },
 			Get = function(key) return key == "lookup.enabled" end,
 			Hidden = function() return hidden end, GamepadUI = function() return gamepad end,
-			On = function(event, fn) assert(event == "POLESTAR_HIDDEN"); onHidden = fn end,
+			On = function(event, fn)
+				assert(event == "POLESTAR_HIDDEN" or event == "MODE_CHANGED")
+				if event == "POLESTAR_HIDDEN" then onHidden = fn end
+			end,
 			CreateFrameUnder = function(_, _, parent)
 				assert(parent == header)
 				return { HookScript = noop, SetFrameLevel = noop, SetSize = noop,

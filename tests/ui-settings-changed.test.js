@@ -48,10 +48,12 @@ function run(script) {
 				for _, card in ipairs(cards()) do if card.psPage and card.psPage.key == page then return card end end
 			end
 			-- The test login (an account from before them) stores a line style, turns the spawn markers off and keeps
-			-- Skip grey quests off; every setting starts at its default here.
+			-- Skip grey quests and Group Finder off; every setting starts at its default here.
 			Polestar.Set("nav.lineStyle", nil)
 			Polestar.Set("mobMarkers.enabled", nil)
 			Polestar.Set("behavior.skipGrey", nil)
+			Polestar.Set("groupFinder.enabled", nil)
+			Polestar.Set("groupFinder.autoReply", nil)
 			Polestar.UI.ShowOptions("qualityoflife")
 			${script}`,
 	}).emitted;

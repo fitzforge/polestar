@@ -166,7 +166,7 @@ local function maxLevel()
 end
 Alts.MaxLevel = maxLevel
 
-function Alts.Enabled() return ns.Get("alts.enabled") and true or false end
+function Alts.Enabled() return not (ns.LiteMode and ns.LiteMode()) and ns.Get("alts.enabled") and true or false end
 
 local function liveRested()
 	local v = Compat.Readable(GetXPExhaustion and GetXPExhaustion())

@@ -76,7 +76,7 @@ local TRADEABLE_BIND = { [0] = true, [2] = true, [3] = true }
 -- (skill line 182), metal and stone (7) with Mining (186).
 local GATHER = { [9] = 182, [7] = 186 }
 
-function AB.On() return ns.Get("qol.auctionBuys") and true or false end
+function AB.On() return not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.auctionBuys") and true or false end
 
 local function C() return ns.Compat end
 

@@ -679,7 +679,7 @@ builders.drop = function(src, p, from, direct)
 		local D = ns.Dungeons
 		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing) or inst.entrance
 		if e then
-			local t = travel(from, e, direct)
+			local t = measure(from, e, direct)
 			place(r, e, t)
 			r.z = e.z
 		end
@@ -1031,7 +1031,7 @@ local function itemSources(id, p, from, direct)
 					if #step.goals > 1 or not ns.Compat.IsOnQuest(goal.quest) then
 						required = step.title
 						r.effort = r.effort + QUEST_BASE
-						if located(goal) then r.effort = r.effort + (travel(here, goal, direct) or 0) end
+						if located(goal) then r.effort = r.effort + (measure(here, goal, direct) or 0) end
 						here = step.goals[#step.goals] or here
 					end
 				end
@@ -1063,27 +1063,69 @@ function Lookup.HostileNpc(entity, p)
 	return true
 end
 
+-- An NPC, rare, object or treasure with many spawns: route only the
+-- ROUTED_VENDORS nearest on this continent plus up to OTHER_PLANS distinct
+-- other-continent maps (as routedVendors does for sellers), leaving distant
+-- spawns at straight-line time and respecting FRAME_PLANS via measure().
+local function routedSpawns(spawns, from, direct)
+	if direct or not from or #spawns <= ROUTED_VENDORS then return nil end
+	local toWorld = ns.Compat.MapToWorld
+	local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
+	if not fc then return nil end
+	local near, nearD, n = {}, {}, 0
+	local keep, otherM, on = {}, {}, 0
+	for i = 1, #spawns do
+		local s = spawns[i]
+		if s.map and s.x and s.y then
+			local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+			if c == fc then
+				local d = (x - fx) ^ 2 + (y - fy) ^ 2
+				if n < ROUTED_VENDORS or d < nearD[n] then
+					if n < ROUTED_VENDORS then n = n + 1 end
+					local j = n
+					while j > 1 and nearD[j - 1] > d do
+						near[j], nearD[j] = near[j - 1], nearD[j - 1]
+						j = j - 1
+					end
+					near[j], nearD[j] = s, d
+				end
+			elseif c and on < OTHER_PLANS and not otherM[s.map] then
+				on = on + 1
+				otherM[s.map] = true
+				keep[s] = true
+			end
+		end
+	end
+	for i = 1, n do keep[near[i]] = true end
+	return keep
+end
+
 local function spawnRows(entity, kind, p, from, levelGate, direct)
 	local list = {}
-	for _, s in ipairs(entity.spawns or {}) do
+	local spawns = entity.spawns or {}
+	local routed = routedSpawns(spawns, from, direct)
+	local hostile = levelGate and Lookup.HostileNpc(entity, p)
+	local levelBlocked = hostile and entity.level and entity.level - p.level > MOB_LEVEL_GAP
+	local levelWhy = levelBlocked and (L["Level"] .. " " .. entity.level) or nil
+	local factionHostile = entity.faction and not sideOK(entity.faction, p) or false
+	for _, s in ipairs(spawns) do
 		local r = newRow(nil, kind)
 		r.label = entity.name
-		place(r, s, travel(from, s, direct))
+		place(r, s, measure(from, s, direct or (routed ~= nil and not routed[s])))
 		r.detail = r.zone
 		if entity.level then r.detail = detail(r.zone or "", L["Level"] .. " " .. entity.level) end
 		-- Only creatures you fight are out of reach by level: an NPC friendly to the
 		-- character's side (innkeeper, vendor, trainer, quest giver) is open at any level,
 		-- and so is a factionless one with a service role (the goblin towns' bankers and
 		-- trainers have no faction in Forever's data).
-		if levelGate and Lookup.HostileNpc(entity, p) and entity.level and entity.level - p.level > MOB_LEVEL_GAP then
-			block(r, "level", L["Level"] .. " " .. entity.level)
-		end
-		if entity.faction and not sideOK(entity.faction, p) then r.hostile = true end
+		if levelBlocked then block(r, "level", levelWhy) end
+		if factionHostile then r.hostile = true end
 		r.guideable = located(r)
 		list[#list + 1] = r
 	end
 	return list
 end
+
 
 local function questRows(q, p, from, direct)
 	local list = {}
@@ -1132,7 +1174,7 @@ local function zoneRows(zone, p, from, direct)
 	local function add(kind, label, what, pt, side)
 		local r = newRow(nil, kind)
 		r.label = label
-		place(r, pt, travel(from, pt, direct))
+		place(r, pt, measure(from, pt, direct))
 		r.detail = detail(what, r.zone)
 		if side and not sideOK(side, p) then block(r, "faction", sideText(side)) end
 		r.guideable = located(r)
@@ -1197,7 +1239,7 @@ function Lookup.Sources(kind, id, direct)
 		if entity and entity.entrance then
 			local r = newRow(nil, "entrance")
 			r.label = entity.name
-			place(r, entity.entrance, travel(from, entity.entrance, direct))
+			place(r, entity.entrance, measure(from, entity.entrance, direct))
 			r.z = entity.entrance.z
 			r.detail = detail(L["Entrance"], r.zone)
 			local need = entity.levels and entity.levels[1]
