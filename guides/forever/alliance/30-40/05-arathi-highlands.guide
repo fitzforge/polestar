@@ -37,7 +37,7 @@ pitch Swamp of Sorrows first, then north to Southshore, Alterac and Arathi. For 
 # Since 2026-12-11: Encroaching Wildlife's Swamp Jaguars (1396.3) pin near Watcher Biggs away from Molt Thorn (42), and
 # Noble Deaths (512) pins to Strahnbrad's western Syndicate Sentries away from Narillasanz (44); Blessed Arm (322) turns
 # in to Grimand Elmore beside the Dwarven District tram; A King's Tribute (689 -> 700, Alterac Granite on the road north
-# out of Southshore) and The Karnitol Shipwreck (1457, Roetten Stonehammer) turn in on the Ironforge stop.
+# out of Southshore) turns in on the Ironforge stop.
 
 # ---------------------------------------------------------------- Swamp of Sorrows
 
@@ -103,6 +103,7 @@ step The Harborage
   tip West along the road from Galen's strongbox to the Harborage.
   turnin 1392                         -- Magtoor: Noboru's cudgel
   turnin 1389
+  accept 93464                        -- Magtoor: The Visiting Mage, for Azore Aldamort in Desolace, on the Desolace guide at the end of 30-40
   turnin 93429                        -- Karana
   turnin 93430                        -- Pelluk
 
@@ -146,6 +147,7 @@ step The Binding
 step Stormwind
   zone Stormwind City
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid
+  accept 6141                         -- Brother Crowley, Cathedral of Light
 
 step Count Remington Ridgewell
   when group 543
@@ -508,12 +510,6 @@ step Ironforge
   turnin 514                          -- Prospector Stormpike, Hall of Explorers
   accept 707                          -- Prospector Stormpike: for Prospector Ironband in Loch Modan, next
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Shaman,Mage,Warlock
-
-step Roetten Stonehammer
-  when onquest 1457
-  zone Ironforge
-  tip Roetten Stonehammer stands in the Reclaimers' hall beside the Hall of Explorers.
-  turnin 1457                         -- Roetten Stonehammer: The Karnitol Shipwreck, from Desolace
 
 step Grand Mason Marblesten
   when complete 689

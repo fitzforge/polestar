@@ -30,10 +30,11 @@ next forever/alliance/30-40/04b-stranglethorn-vale
 # (79235) is carried to Tokal at the end of 30-40/04b in Booty Bay (about 200 yards added).
 # Hearthstone (#4479): no bind at Nijel's Point. It stays bound in Booty Bay from 30-40/04, so the walk from the north of
 # the jungle back to Booty Bay at the end of 30-40/04b (about 8 minutes on foot) goes by Hearthstone; players who bound
+# here walked it, with the stone ready. This guide's own walks back to Nijel's Point take 3 minutes or less, too short for
+# the Hearthstone to pay. 30-40/06b binds Nijel's Point for the south loop.
 # Since 2026-12-11: Strange Alliance (1382, north-west edge of Magram Village -> Uthek the Wise in Gelkis Village) and
-# The Karnitol Shipwreck's satchel (1456 -> 1457, Sea Witches at Sar'theris Strand) are worked on this single Desolace
-# visit so the late-30s second Desolace revisit is no longer needed. Raid on the Kolkar (1384) stays out to avoid a
-# second cross-zone trip back to Gelkis Village.
+# Raid on the Kolkar (1384, Crude Charms gathered on the Kolkar Village step and handed in on 30-40/06b-desolace) run
+# here for extra mid-30s XP.
 
 # ---------------------------------------------------------------- Getting there
 
@@ -121,8 +122,9 @@ step Escort Dalinda
   complete 1440
 
 step Azore Aldamort
-  tip Back west up the hill to Azore's tower with the sceptre, then south along the road to Kormek's Hut. Leave Book of the Ancients: Lord Kragaru (38) is too high here and the main route does not return to Desolace.
+  tip Back west up the hill to Azore's tower with the sceptre, then south along the road to Kormek's Hut.
   turnin 5741                         -- Azore Aldamort
+  accept 6027                         -- Azore Aldamort: Lord Kragaru (38) rises at the Serpent Statue, for the south loop at the end of 30-40 (06b): keep it
 
 step Bibbly F'utzbuckle
   tip Kormek's Hut stands by the road south of the fortress, on the way to Smeed's camp. Bibbly collects Kodo Bones; they lie among the skeletons of the Kodo Graveyard, where Smeed's kodos are.
@@ -157,18 +159,20 @@ step Magram Village north-west edge
 
 step Gelkis Village
   zone Desolace
-  tip West across southern Desolace to Gelkis Village: Uthek the Wise stands at its centre. Skip Raid on the Kolkar so you don't cross the zone twice.
+  tip West across southern Desolace to Gelkis Village: Uthek the Wise stands at its centre. Take Raid on the Kolkar for the Kolkar Village stop next; Uthek takes it back on the south loop (30-40/06b).
   turnin 1382                         -- Uthek the Wise
+  accept 1384                         -- Uthek the Wise: Crude Charms from the Kolkar next, turnin on 30-40/06b
 
 # ---------------------------------------------------------------- The Kolkar
 
 step Kolkar Village
-  tip North-east to Kolkar Village on the way back to Nijel's Point: every Kolkar drops Centaur Ears for Corporal Melkins and Carved Centaur Totems for Captain Pentigast. The Magram south-east of Smeed's camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35).
+  tip North-east to Kolkar Village on the way back to Nijel's Point: every Kolkar drops Centaur Ears for Corporal Melkins, Carved Centaur Totems for Captain Pentigast and Crude Charms for Uthek the Wise. The Magram south-east of Smeed's camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35).
   loop
   goto 71.5,45.5 map 1443 era r 110
   goto 71.7,41.6 map 1443 era r 120
   collect 6067 quest 1387 -- Centaur Ear
   collect 254432 quest 93224.1 -- Carved Centaur Totem
+  collect 6079 quest 1384 -- Crude Charm
 
 step Kormek's Hut
   tip North-west from Kolkar Village back along the road to Nijel's Point: Bibbly waits at Kormek's Hut. He sends you after the robber to Booty Bay, where the next guide ends: keep it.
@@ -185,18 +189,7 @@ step Nijel's Point
   turnin 93224                        -- Captain Pentigast
   turnin 1459                         -- Kreldig Ungor
   turnin 1455
-  accept 1456                         -- Kreldig Ungor: Karnitol's Satchel, from the Slitherblade Sea Witches on the north-west coast
-
-step Sar'theris Strand: Karnitol's Satchel
-  zone Desolace
-  tip West to the coast north of Azore's tower: hunt the Slitherblade Sea Witches (34-36) along the inner shore for Karnitol's Satchel. Keep clear of the deeper-water Tidehunters (36-37) to the north-west.
-  collect 6245 quest 1456.1 @34.97,16.77 map 1443 era -- Karnitol's Satchel, from Slitherblade Sea Witches
-
-step Kreldig Ungor
-  zone Desolace
-  tip Back east to Nijel's Point with the satchel.
-  turnin 1456                         -- Kreldig Ungor
-  accept 1457                         -- For Roetten Stonehammer in Ironforge, at the end of 30-40/05
+  accept 1456                         -- Kreldig Ungor: the satchel lies off the north-west coast, on Desolace's south loop at the end of 30-40: keep it
 
 # ---------------------------------------------------------------- To Stormwind
 

@@ -9,7 +9,8 @@ next forever/alliance/07-thousand-needles
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Daily Delivery (469: Einar Stonegrip by Howin to James Halloran). Left out: Velinde Starsong (1037-1039)
+# Added here: Daily Delivery (469: Einar Stonegrip by Howin to James Halloran), Slowing the Orc Advance (86757: Shandrina
+# at Silverwind Refuge, worked on the southern border Horde Grunts and Scouts east of Ran Bloodtooth). Left out: Velinde Starsong (1037-1039)
 # and the Caravan Road chain, which required an Auberdine -> Rut'theran -> Darnassus -> Auberdine ping-pong for 1,200 XP.
 # Hand-ins for quests carried from an older route (0.3.4's Darkshore before the 0.3.5 re-order, or a
 # guide left early): Therylune's Escape (945), Trek to Ashenvale (990), The Tower of Althalaxx (967) and
@@ -624,6 +625,11 @@ step Mystral Lake
   collect 5455 quest 1016 @49.6,71.3      -- Kill the elementals for 5 Intact Elemental Bracers, then use the Divining Scroll
   turnin 1016
 
+step Shandrina
+  zone Ashenvale
+  tip Shandrina stands at Silverwind Refuge on the east shore of Mystral Lake, on the road down to Krolg.
+  accept 86757                        -- Shandrina: Slowing the Orc Advance, Horde Grunts and Scouts south-east of Krolg
+
 step Krolg
   tip Krolg, a furbolg untouched by the corruption, sits south of the road below Mystral Lake. He only speaks to a furbolg, and Dartol's Rod of Transformation makes you one.
   use 5462 @50.8,75.0 map 1440
@@ -636,10 +642,24 @@ step Ran Bloodtooth
   kill 3932 quest 1045.1              -- Bloodtooth Guard
   collect 5388 quest 1045.2           -- Ran Bloodtooth's Skull, from Ran Bloodtooth
 
+step Warsong border camp
+  zone Ashenvale
+  tip Follow the southern woods east from Ran Bloodtooth: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the Barrens border and drop the swords and daggers.
+  loop
+  goto 71.7,80.5 map 1440 era r 100
+  goto 70.9,82.0 map 1440 era r 100
+  collect 279505 quest 86757.1 -- Jagged Orcish Sword, from Horde Grunts
+  collect 279507 quest 86757.2 -- Curved Orcish Dagger, from Horde Scouts
+
 step Krolg
   turnin 1045
   accept 1046
   complete 1046
+
+step Shandrina
+  zone Ashenvale
+  tip North past Mystral Lake to Shandrina at Silverwind Refuge, then west along the southern hills to the Shrine of Aessina.
+  turnin 86757                        -- Shandrina
 
 # ---------------------------------------------------------------- The western posts, then Astranaar
 

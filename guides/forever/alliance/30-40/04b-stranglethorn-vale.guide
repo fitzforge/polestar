@@ -120,9 +120,22 @@ step Water Elementals
   tip South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time.
   collect 3923 quest 601              -- Water Elemental Bracers
 
+step Sin'Dall on the raptor hill
+  when level>=36
+  when onquest 188
+  when !complete 188
+  tip Check the hilltop on your way to the raptors. If Sin'Dall isn't here or you can't pull her alone, keep moving; Ajeck can take the paw on the later visit.
+  goto 31.47,15.50 map 1434 era "Sin'Dall's hill"
+  collect 3879 quest 188 optional     -- Sin'Dall (37) prowls the hilltop.
+
 step The Lashtail raptors
-  tip East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp.
+  tip East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have Tiger Mastery, are at least 36 and see Sin'Dall (37) alone, you can take her paw here or leave the hunt for your next visit.
   kill 686 quest 195                  -- Lashtail Raptor
+
+step Ajeck Rouack
+  when complete 188
+  along until rebel
+  turnin 188 optional                 -- Hand the paw to Ajeck beside Hemet.
 
 step Nesingwary's Expedition
   label hunters
@@ -133,19 +146,6 @@ step Nesingwary's Expedition
   turnin 338 optional
   turnin 195                          -- Hemet Nesingwary
   accept 196                          -- Hemet Nesingwary: the Jungle Stalkers come in 40-50
-
-step Sin'Dall on the raptor hill
-  when level>=36
-  when onquest 188
-  when !complete 188
-  tip Just south-west of Nesingwary's camp on the hilltop: pull Sin'Dall (37) alone and bring her paw back to Ajeck. If she isn't up, Ajeck also takes it on the later visit.
-  goto 31.47,15.50 map 1434 era "Sin'Dall's hill"
-  collect 3879 quest 188              -- Sin'Dall (37) prowls the hilltop.
-
-step Ajeck Rouack
-  when complete 188
-  along until rebel
-  turnin 188                          -- Hand the paw to Ajeck beside Hemet.
 
 step Rebel Camp
   label rebel

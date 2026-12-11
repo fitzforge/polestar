@@ -97,11 +97,8 @@ step Rethiel the Greenwarden
 step Dun Modr
   tip North along the road to Dun Modr. Longbraid the Grim, Ashlan Stonesmirk and Rhag Garmason stand together in the dwarves' camp on the east side of the road; the Dark Iron ruins west of it are full of elites.
   turnin 472                              -- Longbraid the Grim
+  turnin 161 optional                     -- Ashlan Stonesmirk, if you still carry it from Loch Modan
   accept 631                          -- Rhag Garmason
-
-step Ashlan Stonesmirk
-  when onquest 161
-  turnin 161                          -- Ashlan Stonesmirk, from Chief Engineer Hinderweir VII in Loch Modan
 
 step Motley Garmason
   when group 303

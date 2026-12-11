@@ -3996,6 +3996,44 @@
 					"ref": "npcs.json map 1416: Syndicate Sentry (2242, level 36-37) at 57.3,31.0"
 				}
 			]
+		},
+		{
+			"id": "alliance-1-40-ashenvale-slowing-orc-swords",
+			"faction": "Alliance",
+			"quest": 86757,
+			"objective": 1,
+			"at": {
+				"map": 1440,
+				"x": 71.7,
+				"y": 80.5,
+				"frame": "era"
+			},
+			"note": "Slowing the Orc Advance: pin Jagged Orcish Swords to the southern border Horde Grunts (29-30) east of Ran Bloodtooth, well clear of level 41 Nightmare Grizzlies near Forest Song.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1440: Horde Grunt (11682, level 29-30) at 71.71,80.47; zero mobs >=32 within 220 yd"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-ashenvale-slowing-orc-daggers",
+			"faction": "Alliance",
+			"quest": 86757,
+			"objective": 2,
+			"at": {
+				"map": 1440,
+				"x": 70.9,
+				"y": 82,
+				"frame": "era"
+			},
+			"note": "Slowing the Orc Advance: pin Curved Orcish Daggers to the southern border Horde Scouts (26-28) east of Ran Bloodtooth, well clear of level 41 Nightmare Grizzlies near Forest Song.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1440: Horde Scout (11680, level 26-28) at 70.88,82.02; zero mobs >=32 within 220 yd"
+				}
+			]
 		}
 	]
 }

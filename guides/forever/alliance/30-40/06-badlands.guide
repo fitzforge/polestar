@@ -2,16 +2,15 @@
 guide forever/alliance/30-40/06-badlands
 title Badlands
 faction Alliance
-levels 38-39
+levels 37-38
 zone Badlands
-next forever/alliance/40-50/01-stranglethorn-vale
+next forever/alliance/30-40/06b-desolace
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Split 2026-11-13 (0.4.0 route audit, Refs #2025): this guide is the Badlands loop, ending in Thelsamar with Ghak
-# Healtouch's hand-in. Since 2026-12-11 it sails straight from Menethil Harbor to Theramore into
-# 40-50/01-stranglethorn-vale, retiring the second Desolace revisit (30-40/06b-desolace) from the main chain.
+# Healtouch's hand-in, and hands on to 30-40/06b-desolace for Desolace's south loop before 40-50/01-stranglethorn-vale.
 # The Riverglades come later in the route (40-50/01b-riverglades, after Stranglethorn Vale), at the level of their port
 # and Western Front.
 # Level tidy (0.4.0): Scrounging's scrap (733) comes from the Dustbelcher Ogres (38-39) west of Agmond's End, away from the
@@ -125,13 +124,6 @@ step Theldurin the Lost
   turnin 709
   accept 727                          -- for Gerrig Bonegrip in Ironforge: keep it
 
-step Level 38.75
-  when level<38.75
-  zone Badlands
-  tip Short of 38.75 before the Rock Elementals? Top up on the Dustbelcher Ogres (38-39) on the Dustbowl's west side until 38.75.
-  goto 29.5,59.3 map 1418 "Dustbelcher Ogre"
-  level 38.75 grind 2701               -- grind on Dustbelcher Ogre
-
 step Rock Elementals
   tip The Rock Elementals roam south-east of Lotwil; Giant Buzzards and Elder Crag Coyotes share the plain to their west. Careful: a Malevolent Mirage, a level 42 elite, drifts about the Dustbowl: give it a wide berth.
   collect 4627 quest 711              -- Large Stone Slab
@@ -148,14 +140,3 @@ step To Stoutlager Inn
 step Thelsamar
   zone Loch Modan
   turnin 2500                         -- Ghak Healtouch, in the inn; below ground
-
-step Fly to Menethil Harbor
-  zone Loch Modan
-  fly "Menethil Harbor"
-  zone Wetlands
-
-step Boat to Theramore
-  zone Wetlands
-  tip The boat from Menethil Harbor sails to Theramore Isle, where the 40-50 Stranglethorn Vale guide starts.
-  goto 5.13,63.61 "Boat to Theramore"
-  zone Dustwallow Marsh
