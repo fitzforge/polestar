@@ -3525,6 +3525,156 @@ fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay() {
 	assert_eq!(r["repTipAfterRefresh"], false, "hovering non-XP FlareUI_XPBar.Left after Refresh stays quiet: {r}");
 }
 
+// EllesmereUI Action Bars (EllesmereEAB_XPBar), ElvUI (ElvUI_ExperienceBarHolder), Bartender4
+// (BT4StatusTrackingBarManager), and NDui (NDuiExpRepBar) each get XPMark + QuestXP overlays,
+// tooltip lines, right-click menu, and Alt+Z preservation when Blizzard's bar is hidden.
+#[test]
+fn ellesmereui_and_ui_suite_xp_bars_get_xp_mark_and_quest_xp_overlay() {
+	let out = run(r#"
+		local blizz = q.xpBar()
+		MainStatusTrackingBarContainer:Hide()
+
+		local ready = { [11] = true }
+		C_QuestLog.GetInfo = function(i) return i == 1 and { questID = 11, isHeader = false, isHidden = false } or nil end
+		C_QuestLog.ReadyForTurnIn = function(id) return ready[id] == true end
+		GetQuestLogRewardXP = function() return 250 end
+		q.log[11] = true
+		q.engine.levelTarget = 14
+
+		-- EllesmereUI Action Bars XP bar
+		local eui = CreateFrame("Frame", "EllesmereEAB_XPBar", UIParent)
+		eui:SetFrameStrata("MEDIUM")
+		eui:SetFrameLevel(10)
+		eui._bar = CreateFrame("StatusBar", "EllesmereEAB_XPBar_Bar", eui)
+		eui._bar:SetFrameLevel(11)
+		eui._bar:SetSize(398, 16)
+		eui._textHost = CreateFrame("Frame", nil, eui._bar)
+		eui._textHost:SetFrameLevel(13)
+		eui:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+			GameTooltip:SetText("Experience")
+			GameTooltip:Show()
+		end)
+		q.step({ { t = "level", level = 14 } })
+		stub.fire("QUEST_LOG_UPDATE"); stub.runTimers()
+		local mf, qf = QoL.XPMark.frame, QoL.QuestXP.frame
+		qf:SetSize(398, 16); stub.RunScript(qf, "OnSizeChanged")
+		local _, mRel = mf:GetPoint(1)
+		local _, qRel = qf:GetPoint(1)
+		local W = Polestar.Widgets
+		local menus, show = {}, W.ShowMenu
+		W.ShowMenu = function(owner, items, opts) menus[#menus + 1] = owner; return show(owner, items, opts) end
+		GameTooltip:Hide()
+		stub.RunScript(eui, "OnEnter")
+		local euiTipHasPending = table.concat(GameTooltip.lines, "\n"):find("Pending quest XP", 1, true) ~= nil
+		stub.RunScript(eui, "OnMouseUp", "RightButton")
+		local onEllesmere = {
+			barMatch = QoL.XPMark.Bar() == eui,
+			mShown = mf:IsShown() and true or false,
+			mParent = mf:GetParent() == eui,
+			mSpansInner = mRel == eui._bar,
+			mAboveText = mf:GetFrameLevel() > eui._textHost:GetFrameLevel(),
+			qShown = qf:IsShown() and true or false,
+			qParent = qf:GetParent() == eui,
+			qSpansInner = qRel == eui._bar,
+			qBetweenBarAndText = qf:GetFrameLevel() > eui._bar:GetFrameLevel() and qf:GetFrameLevel() < eui._textHost:GetFrameLevel(),
+			tipHasPending = euiTipHasPending,
+			menuOwner = menus[#menus] == eui,
+			underGame = table.concat(stub.underGameFrames, "; "),
+		}
+
+		-- Alt+Z hides UIParent while Blizzard's bar is hidden by its own container: EllesmereUI stays attached.
+		UIParent:Hide(); q.gainXP(10); stub.runTimers(); UIParent:Show()
+		local afterAltZ = {
+			barMatch = QoL.XPMark.Bar() == eui,
+			mShown = mf:IsShown() and true or false,
+			mVisible = mf:IsVisible() and true or false,
+			qShown = qf:IsShown() and true or false,
+			qVisible = qf:IsVisible() and true or false,
+		}
+		eui:Hide(); EllesmereEAB_XPBar, EllesmereEAB_XPBar_Bar = nil, nil
+
+		-- ElvUI: ElvUI_ExperienceBarHolder + ElvUI_ExperienceBar
+		local elvHolder = CreateFrame("Frame", "ElvUI_ExperienceBarHolder", UIParent)
+		elvHolder:SetFrameLevel(4)
+		local elvBar = CreateFrame("StatusBar", "ElvUI_ExperienceBar", elvHolder)
+		elvBar:SetFrameLevel(5)
+		q.gainXP(10); stub.runTimers()
+		local _, elvRel = mf:GetPoint(1)
+		local onElv = {
+			barMatch = QoL.XPMark.Bar() == elvHolder,
+			mShown = mf:IsShown() and true or false,
+			mSpansFill = elvRel == elvBar,
+			qParent = qf:GetParent() == elvHolder,
+		}
+		elvHolder:Hide(); ElvUI_ExperienceBarHolder, ElvUI_ExperienceBar = nil, nil
+
+		-- Bartender4: BT4StatusTrackingBarManager
+		local bt4Mgr = CreateFrame("Frame", "BT4StatusTrackingBarManager", UIParent)
+		local bt4Cont = CreateFrame("Frame", nil, bt4Mgr)
+		local bt4Bar = CreateFrame("Frame", nil, bt4Cont)
+		bt4Bar:SetFrameLevel(2)
+		bt4Bar.StatusBar = CreateFrame("StatusBar", nil, bt4Bar)
+		bt4Bar.OverlayFrame = CreateFrame("Frame", nil, bt4Bar)
+		bt4Bar.OverlayFrame:SetFrameLevel(5)
+		bt4Cont.bars = { [StatusTrackingBarInfo.BarsEnum.Experience] = bt4Bar }
+		bt4Mgr.barContainers = { bt4Cont }
+		q.gainXP(10); stub.runTimers()
+		local onBt4 = {
+			barMatch = QoL.XPMark.Bar() == bt4Bar,
+			mAboveOverlay = mf:GetFrameLevel() > bt4Bar.OverlayFrame:GetFrameLevel(),
+			qBelowOverlay = qf:GetFrameLevel() < bt4Bar.OverlayFrame:GetFrameLevel(),
+		}
+		bt4Mgr:Hide(); BT4StatusTrackingBarManager = nil
+
+		-- NDui: NDuiExpRepBar
+		local nduiBar = CreateFrame("StatusBar", "NDuiExpRepBar", UIParent)
+		nduiBar:SetFrameLevel(3)
+		q.gainXP(10); stub.runTimers()
+		local onNdui = {
+			barMatch = QoL.XPMark.Bar() == nduiBar,
+			mShown = mf:IsShown() and true or false,
+			qParent = qf:GetParent() == nduiBar,
+		}
+		nduiBar:Hide(); NDuiExpRepBar = nil
+
+		-- Clean fallback when no suite bar is shown: Blizzard's container returning re-attaches cleanly.
+		q.gainXP(10); stub.runTimers()
+		local noneShown = { mShown = mf:IsShown() and true or false, qShown = qf:IsShown() and true or false }
+		MainStatusTrackingBarContainer:Show()
+		q.gainXP(10); stub.runTimers()
+		local blizzBack = { barMatch = QoL.XPMark.Bar() == blizz, mShown = mf:IsShown() and true or false, qShown = qf:IsShown() and true or false }
+
+		W.ShowMenu = show
+		GetQuestLogRewardXP, C_QuestLog.GetInfo, C_QuestLog.ReadyForTurnIn = nil, nil, nil
+		emit({
+			onEllesmere = onEllesmere, afterAltZ = afterAltZ,
+			onElv = onElv, onBt4 = onBt4, onNdui = onNdui,
+			noneShown = noneShown, blizzBack = blizzBack,
+		})
+	"#);
+	let r = &out[0];
+	assert_eq!(
+		r["onEllesmere"],
+		json!({
+			"barMatch": true, "mShown": true, "mParent": true, "mSpansInner": true, "mAboveText": true,
+			"qShown": true, "qParent": true, "qSpansInner": true, "qBetweenBarAndText": true,
+			"tipHasPending": true, "menuOwner": true, "underGame": "",
+		}),
+		"EllesmereUI Action Bars XP bar gets XPMark and QuestXP: {r}"
+	);
+	assert_eq!(
+		r["afterAltZ"],
+		json!({ "barMatch": true, "mShown": true, "mVisible": true, "qShown": true, "qVisible": true }),
+		"Alt+Z preserves EllesmereUI XPMark and QuestXP while Blizzard's bar stays hidden: {r}"
+	);
+	assert_eq!(r["onElv"], json!({ "barMatch": true, "mShown": true, "mSpansFill": true, "qParent": true }), "ElvUI XP bar: {r}");
+	assert_eq!(r["onBt4"], json!({ "barMatch": true, "mAboveOverlay": true, "qBelowOverlay": true }), "Bartender4 XP bar: {r}");
+	assert_eq!(r["onNdui"], json!({ "barMatch": true, "mShown": true, "qParent": true }), "NDui XP bar: {r}");
+	assert_eq!(r["noneShown"], json!({ "mShown": false, "qShown": false }), "no visible XP bar hides overlays: {r}");
+	assert_eq!(r["blizzBack"], json!({ "barMatch": true, "mShown": true, "qShown": true }), "Blizzard XP bar fallback restores cleanly: {r}");
+}
+
 #[test]
 fn xp_mark_on_by_default_on_quality_of_life_trackers_and_map_experience() {
 	let out = run(r#"
