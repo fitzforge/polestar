@@ -269,3 +269,19 @@ test('fishing pool spawns match Forever biomes: Ratchet/Barrens coast has Oily B
 	const imported = { maps: { 1413: { 'Copper Vein': [[50, 50]], 'Sagefish School': [[63.5, 38.8]] } } };
 	assert.deepEqual(N.importPoints(imported, kinds), [{ map: '1413', name: 'Copper Vein', x: 50, y: 50 }]);
 });
+
+// #5958: Faldir's Cove (Arathi Highlands) is salt water: the recordings have 39 catches of 10 people there and no
+// Mithril Head Trout, but below the 100 catches a water needs to speak for itself the builder took the zone's
+// (fresh water) table, 60% trout, and the Fishing + Cooking guide sent players there for it.
+test('fishing waters: a water with too few catches for its own table does not offer a fish its catches rule out (Faldir\'s Cove trout, #5958)', () => {
+	const { fishOf } = require('../tools/lib/professions/gathering/fish-waters');
+	const W = require('../tools/lib/professions/gathering/waters');
+	const stands = W.load()[1417].stands.filter((s) => s.x > 29 && s.x < 34 && s.y > 80 && s.y < 82 || s.x === 29.78);
+	assert.equal(stands.reduce((n, s) => n + s.catches, 0), 39, 'the cove\'s two stands');
+	const fish = fishOf(1417, stands.map((s) => ({ name: 'stand', stand: s })));
+	assert.equal(fish[8365], undefined, 'Mithril Head Trout was never caught there');
+	assert.equal(fish[6308], undefined, 'nor Bristle Whisker Catfish, 33% of the zone\'s table');
+	// A fish the catches do not contradict stays (a thin sample is no proof against a rare fish).
+	const thin = [{ name: 'stand', stand: { x: 1, y: 1, people: 3, catches: 3, fish: { 3820: 3 } } }];
+	assert.equal(fishOf(1417, thin)[8365], 0.601, '3 catches expect 1.8 trout: not ruled out');
+});

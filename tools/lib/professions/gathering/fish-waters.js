@@ -52,6 +52,11 @@ const POOL_FISH = {
 };
 // What a water's own catches say: at this many recorded catches its stands' fish, else the zone's loot.
 const RECORDED_MIN = 100;
+// Below RECORDED_MIN the zone's loot stands in for the water, but a fish the zone's loot would have bitten this many
+// times or more over the water's own recorded catches, and none was caught, is not offered: Faldir's Cove in Arathi
+// Highlands is salt water (39 catches, 10 people, no Mithril Head Trout where the zone's table says 60%, #5958).
+// At 5 the chance of that many misses is under 1 in 140.
+const CONTRADICTED = 5;
 // A fish the water gives: this share of its catches or more (a pool of it counts too).
 const BITES = 0.03;
 // Fish that bite in one season only (Winter Squid, Summer Bass): never what a step asks for.
@@ -129,7 +134,11 @@ function fishOf(map, on) {
 	if (catches >= RECORDED_MIN) {
 		for (const p of stands) for (const [item, n] of Object.entries(p.stand.fish || {})) fish[item] = (fish[item] || 0) + n / catches;
 	} else {
-		for (const [item, pc] of Object.entries((W.load()[map] || {}).loot || {})) fish[item] = pc / 100;
+		for (const [item, pc] of Object.entries((W.load()[map] || {}).loot || {})) {
+			const seen = stands.reduce((s, p) => s + ((p.stand.fish || {})[item] || 0), 0);
+			if (!seen && (catches * pc) / 100 >= CONTRADICTED) continue;
+			fish[item] = pc / 100;
+		}
 	}
 	const spots = on.filter((p) => p.pools);
 	for (const p of spots) {
@@ -562,4 +571,4 @@ function waterLine(ctx, rec) {
 	return line;
 }
 
-module.exports = { waters, pickWaters, pickAll, startGuard, homeWaters, standsOf, recordedCatches,waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
+module.exports = { fishOf, waters, pickWaters, pickAll, startGuard, homeWaters, standsOf, recordedCatches,waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
