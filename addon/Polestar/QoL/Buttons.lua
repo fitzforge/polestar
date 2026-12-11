@@ -1960,20 +1960,23 @@ end
 -- sides, by index): one name from each in order, then the next from each,
 -- up to nameCap in all, never a name in seen. of: each name's goal, by index.
 local function interleave(from, out, verbs, ids, marks, sides, seen, of)
-	-- Mobs crediting 2+ open goals come first, in goal order (#5948).
+	-- Mobs crediting 2+ open goals come first, in goal order (#5948); NPC goals keep the arrow's order.
 	if TL.keep then
 		for i = from, goalCount do
-			local list = goalNames[i]
-			for p = goalPos[i], #list do
-				local name = list[p]
-				if not seen[name] and #out < TL.cap then
-					local info = TL.info[name]
-					if info and (info.multi or 1) >= 2 then
-						seen[name] = true
-						local k = #out + 1
-						out[k], verbs[k], ids[k], marks[k] = name, goalVerb[i], goalIds[i][p] or nil, goalMarks[i][p]
-						sides[k] = TL.goalSides[i][p] or nil
-						if of then of[k] = i end
+			local verb = goalVerb[i]
+			if verb == "kill" or verb == "collect" then
+				local list = goalNames[i]
+				for p = goalPos[i], #list do
+					local name = list[p]
+					if not seen[name] and #out < TL.cap then
+						local info = TL.info[name]
+						if info and (info.multi or 1) >= 2 then
+							seen[name] = true
+							local k = #out + 1
+							out[k], verbs[k], ids[k], marks[k] = name, verb, goalIds[i][p] or nil, goalMarks[i][p]
+							sides[k] = TL.goalSides[i][p] or nil
+							if of then of[k] = i end
+						end
 					end
 				end
 			end
@@ -3160,7 +3163,7 @@ do
 			if multi < 2 then return nil end
 			return string.format(L["×%d objectives"], multi)
 		end
-		if multi >= 2 then
+		if info.items and #info.items >= 2 then
 			label = L["%s · %s"]:format("×" .. multi, label)
 		end
 		local c = withChance and info.chance
