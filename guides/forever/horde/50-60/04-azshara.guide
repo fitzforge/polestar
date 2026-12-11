@@ -17,13 +17,6 @@ pitch Ratchet, Orgrimmar and the Undercity, then into the Plaguelands.
 
 # ---------------------------------------------------------------- Orgrimmar
 
-step Hearth to Orgrimmar
-  when bound "Orgrimmar"
-  zone Thunder Bluff
-  tip Hearth back to Orgrimmar (bound on 50-60/02).
-  hearth "Orgrimmar"
-  zone Orgrimmar
-
 step Fly to Orgrimmar
   when !bound "Orgrimmar"
   zone Thunder Bluff
@@ -33,6 +26,7 @@ step Fly to Orgrimmar
 step Jes'rimon
   zone Orgrimmar
   when complete 4300
+  tip Hearth back to Orgrimmar (bound on the Felwood guide), or fly from Thunder Bluff if your Hearthstone is cooling down.
   turnin 4300 -- Jes'rimon, upstairs in The Drag
 
 step Orgrimmar

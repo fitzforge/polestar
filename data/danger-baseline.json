@@ -3347,6 +3347,19 @@
 			"evidence": "route level 44.8 (level model run-rested, Horde, 2026-11-20); 14 spawns 46+; recordings (2026-11-20): done by 6 (median 46.52), deaths 0, abandons 0"
 		},
 		{
+			"key": "forever/horde/40-50/02-feralas.guide|kill 1428.3|pack",
+			"guide": "forever/horde/40-50/02-feralas.guide",
+			"goal": "kill 1428.3",
+			"kind": "pack",
+			"title": "Continued Threat",
+			"level": 44.8,
+			"mobs": [
+				"17 spawns 46+"
+			],
+			"reason": "a pack of higher spawns near the goal: recorded players do the Misty Reed murlocs at about 46 with at most one death at the spot.",
+			"evidence": "route level 44.8 (level model run-rested, Horde, 2026-11-20); 17 spawns 46+; recordings (2026-11-20): done by 6 (median 46.52), deaths 0, abandons 0"
+		},
+		{
 			"key": "forever/horde/50-60/01-un-goro-crater.guide|collect 4503.2|rare",
 			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
 			"goal": "collect 4503.2",
@@ -3397,6 +3410,19 @@
 			],
 			"reason": "a rare at the spot; recorded players do it at about 54 with no death there.",
 			"evidence": "route level 53.4 (level model run-rested, Horde, 2026-11-20); Dessecus 56-56 x2; recordings (2026-11-20): done by 4 (median 53.83), deaths 0, abandons 0"
+		},
+		{
+			"key": "forever/horde/50-60/03-winterspring.guide|kill 5082.2|pack",
+			"guide": "forever/horde/50-60/03-winterspring.guide",
+			"goal": "kill 5082.2",
+			"kind": "pack",
+			"title": "Frostfire Hot Springs: kill these as you meet them",
+			"level": 53.8,
+			"mobs": [
+				"15 spawns 55+"
+			],
+			"reason": "players do it at the route's level (Winterfall hand-ins recorded at a 25th percentile of 53, 19 people); the step's tip says to pull the Den Watchers one at a time and keep clear of the totems.",
+			"evidence": "route level 53.8 (level model run-rested, Horde, 2026-11-20); 15 spawns 55+; recordings (2026-11-20): done by 4 (median 54.03), deaths 0, abandons 0"
 		},
 		{
 			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|use 5098.2|elite",

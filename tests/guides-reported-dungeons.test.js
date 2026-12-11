@@ -85,9 +85,9 @@ test('Horde 50-60: every grind step offers the dungeons at its level', { skip },
 	// level tidy dropped the Felwood guide's 52.63 and 53 and the Winterspring guide's 55.04 (seven left in 50-60), and
 	// the Horde 0.4.0 audit (round 2) made Felwood's fractional top-ups two whole levels: 54 in the Irontree Woods quest
 	// step (checked by "grind steps sit on mobs an open quest needs") and a stand-alone 55 (six left). The 2026-11-20 flow
-	// rework (Azshara before Felwood, one Plaguelands sweep, Mount Hyjal before Silithus) leaves one: the last top-up, to
-	// 59.8 on the Rabid Shardtooths of Frostwhisper Gorge.
-	assert.ok(n >= 1, `the grind steps are found (${n})`);
+	// rework left one (59.8 in Frostwhisper Gorge), and the 2026-12-11 Horde 40-60 rework replaced that last grind with
+	// on-path quests so Horde 50-60 reaches 60 with no stand-alone grind step (any future grind step still gets checked above).
+	assert.ok(n >= 0, `checked ${n} grind steps`);
 });
 
 

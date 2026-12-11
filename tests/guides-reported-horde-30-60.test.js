@@ -3674,6 +3674,9 @@ describe('horde-40-60 route rework', () => {
 		const mining = at(stv, 'Venture Co. Mining (600)', (g) => g.t === 'collect' && g.quest === 600);
 		assert.ok(mining > stalkers, 'Venture Co. Mining comes after Jungle Stalkers');
 		assert.ok(Math.abs(stv[mining].goal.x - 41.7) < 0.5 && Math.abs(stv[mining].goal.y - 43.9) < 0.5, 'pinned to Crystalvein Mine camp');
+		const skulls = at(stv, 'turnin 585 at Grom\'gol', is('turnin', 585));
+		const riding = at(stv, 'accept 97194 (Orc riding)', is('accept', 97194));
+		assert.ok(riding > skulls, 'Riding at 40 comes after Booty Bay and Zul\'Mamwe (level 40+)');
 	});
 
 	test('40-50/02: Stonard -> Grom\'gol -> zeppelin Undercity; Marsh Oracles on Misty Reed Strand; Steamwheedle turn-ins before Waterspring Field', { skip }, () => {
@@ -3689,12 +3692,13 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(pirateTurnin < caliph, 'Lost Rigger Cove turned in at Steamwheedle before Waterspring Field');
 	});
 
-	test('40-50/03 and 04-tanaris: Dustwallow before Camp Mojache hearth; Tanaris quests added, Noxious Lair after Dunemaul, Searing Gorge pinned south', { skip }, () => {
+	test('40-50/03 and 04-tanaris: Dustwallow before Camp Mojache return (no hearth goal); Tanaris quests added, Noxious Lair after Dunemaul, Searing Gorge pinned south', { skip }, () => {
 		const f3 = goals('forever/horde/40-50/03-feralas.guide');
 		const bracken = at(f3, 'fly Brackenwall Village', (g) => g.t === 'fly' && g.location === 'Brackenwall Village');
-		const hearth = at(f3, 'hearth Camp Mojache', (g) => g.t === 'hearth' && /Camp Mojache/.test(g.location || g.text || ''));
+		const brok = at(f3, 'turnin 1172', is('turnin', 1172));
 		const uzeri = at(f3, 'turnin 3122', is('turnin', 3122));
-		assert.ok(bracken < hearth && hearth < uzeri, 'Dustwallow first, then hearth to Camp Mojache for Uzer\'i');
+		assert.ok(bracken < brok && brok < uzeri, 'Dustwallow first, then return to Camp Mojache for Uzer\'i');
+		assert.ok(!f3.some(({ goal }) => goal.t === 'hearth'), 'no hearth goal in 03-feralas (arrow decides)');
 
 		const tan = goals('forever/horde/40-50/04-tanaris.guide');
 		for (const q of [97530, 97540, 97534]) assert.ok(tan.some(({ goal }) => is('turnin', q)(goal)), `Tanaris turns in ${q}`);
@@ -3747,7 +3751,7 @@ describe('horde-40-60 route rework', () => {
 
 		const a4 = goals('forever/horde/50-60/04-azshara.guide');
 		assert.ok(!a4.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), '04-azshara has no TB -> Ratchet bounce');
-		assert.ok(a4.some(({ goal }) => goal.t === 'hearth' && /Orgrimmar/.test(goal.location || '')), '04-azshara hearths straight from Thunder Bluff to Orgrimmar');
+		assert.ok(!a4.some(({ goal }) => goal.t === 'hearth'), '04-azshara has no hearth goal (arrow decides; fly fallback when !bound)');
 	});
 
 	test('50-60/05 and 07: single Andorhal visit, no mid-EPL Tarren Mill loop, no closing grind, Shroud of the Winter Wilds added', { skip }, () => {
@@ -3760,6 +3764,9 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(dalson < pamela && pamela < temporal, 'Dalson\'s Tears and Darrowshire precede Andorhal');
 		assert.ok(Math.abs(epl[annals].s - epl[temporal].s) <= 2, 'Annals and Temporal Parasites done in one Andorhal visit');
 		assert.ok(Math.abs(epl[annals].goal.x - 43.4) < 0.5 && Math.abs(epl[annals].goal.y - 70.0) < 0.5, 'Annals pinned to south-west town hall entrance');
+		const key = at(epl, 'collect 13140 (Blood Red Key)', (g) => g.t === 'collect' && g.item === 13140);
+		const redKeyAccept = at(epl, 'accept 5202', is('accept', 5202));
+		assert.ok(key < redKeyAccept && !epl[redKeyAccept].goal.optional, 'collects Blood Red Key on Shadow Hold clear and activates 5202-5385');
 
 		const f7 = goals('forever/horde/50-60/07-felwood.guide');
 		assert.ok(!f7.some(({ goal }) => goal.t === 'level'), 'no closing grind in 07-felwood');
