@@ -1316,6 +1316,7 @@ L["Nothing matches."] = "No hay coincidencias."
 L["Type %s to go ahead."] = "Escribe %s para continuar."
 L["Reset to default"] = "Restablecer el valor predeterminado"
 L["Reset to default (%s)"] = "Restablecer el valor predeterminado (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "Punto de ruta"
@@ -1873,6 +1874,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Gestionar"
 L["Adjust weights"] = "Ajustar pesos"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Da a un atributo más o menos peso que Polestar para tu especialización. Restablecer predeterminados devuelve los pesos de Polestar."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "Mazmorras y viajes"
@@ -4086,6 +4089,7 @@ L["Demonology"] = "Demonología"
 L["Destruction"] = "Destrucción"
 L["Balance"] = "Equilibrio"
 L["Feral"] = "Combate feral"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "Clic derecho: menú"
@@ -4100,6 +4104,7 @@ L["Settings"] = "Ajustes"
 L["Polestar is paused: right-click to resume"] = "Polestar está en pausa: clic derecho para reanudar"
 L["Pause"] = "Pausar"
 L["Go to…"] = "Ir a…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Cruceta arriba"
