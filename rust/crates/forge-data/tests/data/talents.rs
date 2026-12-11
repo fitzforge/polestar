@@ -118,19 +118,22 @@ fn the_lua_names_its_rule_snapshot_and_plans_and_the_addon_reads_the_locale() {
 	let r = build_all(std::slice::from_ref(&src), &tables(), "-- H", PREREQ_RULE).unwrap();
 	assert!(r.errors.is_empty(), "{:?}", r.errors);
 	assert!(r.lua.starts_with("-- H\n"));
-	for want in ["prereq = \"full\"", "\t\t[1] = { 11, 3, 121, 1, 1, 1, \"Alpha\" },", "\t\t[3] = { { 50, 3 } },", "\tedges = { { 1, 2 } },", "{ 1, 1 }, { 1, 2 },", "[10] = L[\"Say \\\"hi\\\"\"],"] {
+	for want in ["|full|https://example.invalid\n", "N1|11|3|121|1|1|1|Alpha\n", "G3|50:3\n", "E1,2\n", "|1:1,1:2\n", "[10] = L[\"Say \\\"hi\\\"\"],"] {
 		assert!(r.lua.contains(want), "{want}");
 	}
-	assert!(build_all(std::slice::from_ref(&src), &tables(), "-- H", "started").unwrap().lua.contains("prereq = \"started\""), "the rule it checked with");
+	assert!(build_all(std::slice::from_ref(&src), &tables(), "-- H", "started").unwrap().lua.contains("|started|"), "the rule it checked with");
 	// The client reads the source in its language and keeps the attribution URL.
 	let lua = mlua::Lua::new();
 	let got: (String, String) = lua
 		.load(format!(
-			r#"local captured
+			r#"local capturedSrc, capturedUrl
 			local ns = {{ L = setmetatable({{ ["Example's leveling plans"] = "本地化来源" }}, {{ __index = function(_, k) return k end }}),
-				Talents = {{ Register = function(data) captured = data end }} }}
+				Talents = {{ Register = function(_, packed, textsFn)
+					capturedSrc = textsFn().source
+					capturedUrl = packed:match("^[^|]*|[^|]*|([^\n]*)")
+				end }} }}
 			assert(loadstring({}))("Polestar", ns)
-			return captured.source, captured.url"#,
+			return capturedSrc, capturedUrl"#,
 			forge_data::travel::lua_str(&r.lua)
 		))
 		.eval()
@@ -145,8 +148,8 @@ fn one_register_per_class_by_class_and_errors_name_the_class() {
 	let pk = r#"{"level":10,"tree":"One","talent":"Alpha","rank":1}"#;
 	let r = build_all(&[plan("WARRIOR", "X", pk), plan("PALADIN", "X", pk)], &t, "-- H", PREREQ_RULE).unwrap();
 	assert!(r.errors.is_empty());
-	assert_eq!(r.lua.lines().filter(|l| *l == "T.Register({").count(), 2);
-	assert!(r.lua.find("class = \"PALADIN\"") < r.lua.find("class = \"WARRIOR\""), "sorted by class");
+	assert_eq!(r.lua.lines().filter(|l| l.starts_with("T.Register(\"")).count(), 2);
+	assert!(r.lua.find("T.Register(\"PALADIN\"") < r.lua.find("T.Register(\"WARRIOR\""), "sorted by class");
 	assert_eq!(r.lua.lines().filter(|l| *l == "local ADDON, ns = ...").count(), 1);
 	let two = build_all(&[plan("PALADIN", "X", pk), plan("PALADIN", "X", pk)], &tables(), "-- H", PREREQ_RULE).unwrap();
 	assert!(two.errors[0].starts_with("PALADIN: more than one plan file"));

@@ -216,7 +216,7 @@ function ClassQuests.Ready()
 end
 
 function ClassQuests.Check()
-	if not ns.Get("behavior.offerClassQuests") or pending then return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("behavior.offerClassQuests") or pending then return end
 	local g = ClassQuests.Ready()[1]
 	if not g then return end
 	pending = g.id

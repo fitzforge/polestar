@@ -710,3 +710,42 @@ local e = c["Testchar Brightwood-Test Realm"]
 emit({ key = Alts.Key(), old = c["Testchar-Test Realm"] == nil, entryKey = e and e.key, name = e and e.name, current = Alts.IsCurrent(e) })"#);
 	assert_eq!(out, json!({ "key": "Testchar Brightwood-Test Realm", "old": true, "entryKey": "Testchar Brightwood-Test Realm", "name": "Testchar Brightwood", "current": true }));
 }
+
+#[test]
+fn characters_page_shows_attunement_progress_and_does_not_load_codex_at_login_3964() {
+	let out = run_ui(
+		r#"
+local loads, loaded = 0, false
+Polestar.Codex = { IsLoaded = function() return loaded end }
+Polestar.Dungeons = {
+	Load = function() loads = loads + 1; loaded = true; return true end,
+	List = function() return { { key = "ony", attune = { A = 2, H = 2 } }, { key = "naxx", attune = { A = 1, H = 1 } } } end,
+	Attunements = function(key)
+		if key == "ony" then return { { id = "a1", open = true }, { id = "a2", open = true } } end
+		return { { id = "a3", open = false } }
+	end,
+	AttunementState = function(a) return { done = a.id == "a1" } end,
+}
+stub.advance(6)
+local loadsAtLogin = loads
+local attAtLogin = PolestarDB.alts.chars["Testchar-Test Realm"].attunes or false
+PolestarDB.alts.chars["Alt1-Test Realm"] = { key = "Alt1-Test Realm", name = "Alt1", realm = "Test Realm", class = "WARRIOR", race = "Human",
+	level = 60, seen = Polestar.Compat.Now() - 600, attunes = { done = 2, total = 3 } }
+PolestarDB.alts.chars["Alt2-Test Realm"] = { key = "Alt2-Test Realm", name = "Alt2", realm = "Test Realm", class = "PRIEST", race = "Human",
+	level = 20, seen = Polestar.Compat.Now() - 3600 }
+Polestar.Fire("SHOW_ALTS")
+local V = Polestar.UI.AltsSection
+emit({
+	loadsAtLogin = loadsAtLogin,
+	attAtLogin = attAtLogin,
+	loadsAfterShow = loads,
+	saved = PolestarDB.alts.chars["Testchar-Test Realm"].attunes,
+	attunes = V.Shown().attunes,
+})"#,
+	);
+	assert_eq!(out["loadsAtLogin"], 0, "background login write never loads Codex");
+	assert_eq!(out["attAtLogin"], false);
+	assert!(out["loadsAfterShow"].as_u64().unwrap_or(0) >= 1, "opening Characters loads Dungeons");
+	assert_eq!(out["saved"], json!({ "done": 1, "total": 2 }), "open attunements counted, unopened excluded");
+	assert_eq!(out["attunes"], json!(["1 of 2 done", "2 of 3 done", "\u{2014}"]));
+}

@@ -6,40 +6,107 @@
 -- terrain, guard disks from 70532) still keep the arrow's bearing from easing across their edge.
 local _,ns=...
 local D=ns.Nav.danger
-local floor,abs,min,max,byte=math.floor,math.abs,math.min,math.max,string.byte
+local floor,abs,min,max,byte,sub,concat,rawget,type,pairs,setmetatable=math.floor,math.abs,math.min,math.max,string.byte,string.sub,table.concat,rawget,type,pairs,setmetatable
 local REVIEWED=70959 -- the newest build the ground data was paired against (the data files' first line)
 local _,build=GetBuildInfo()
 if not (tonumber(build) and tonumber(build)<=REVIEWED) then
  ns.Log('ground: client build '..tostring(build)..' is newer than the enemy-town data (70532, 70959); the arrow still eases by it')
 end
 local pad=.55+1e-7 -- include a shoulder exactly on either edge despite world-to-cell rounding
+local DIV4={[0]=1,4,16,64}
+local function hitDisk(disks,o,radii,x,y,dx,dy,dd,half)
+ -- Two biased 24-bit coordinates in tenths of a yard, then the padded radius-squared index.
+ local a,b,c,d,e,f,k=byte(disks,o,o+6)
+ local u,v=((a*256+b)*256+c-8388608)/10-x,((d*256+e)*256+f-8388608)/10-y
+ if half then -- Distance to the square around a stationary centre.
+  u,v=max(0,abs(u)-half),max(0,abs(v)-half)
+ else
+  local t=dd>0 and min(1,max(0,(u*dx+v*dy)/dd)) or 0
+  u,v=u-t*dx,v-t*dy
+ end
+ return u*u+v*v<=radii[k]
+end
 local function intersects(disks,radii,x,y,dx,dy,dd,half)
  if not disks then return false end
- -- Two biased 24-bit coordinates in tenths of a yard, then the padded radius-squared index.
  for i=1,#disks,7 do
-  local a,b,c,d,e,f,k=byte(disks,i,i+6)
-  local u,v=((a*256+b)*256+c-8388608)/10-x,((d*256+e)*256+f-8388608)/10-y
-  if half then -- Distance to the square around a stationary centre.
-   u,v=max(0,abs(u)-half),max(0,abs(v)-half)
-  else
-   local t=dd>0 and min(1,max(0,(u*dx+v*dy)/dd)) or 0
-   u,v=u-t*dx,v-t*dy
-  end
-  if u*u+v*v<=radii[k] then return true end
+  if hitDisk(disks,i,radii,x,y,dx,dy,dd,half) then return true end
  end
  return false
+end
+local function findBin(idx,key)
+ local n=floor(#idx/5)-1
+ if n<1 then return nil end
+ local target,lo,hi=key+8388608,0,n-1
+ while lo<=hi do
+  local mid=floor((lo+hi)/2)
+  local p=mid*5+1
+  local a,b,c=byte(idx,p,p+2)
+  local k=(a*256+b)*256+c
+  if k==target then
+   local s1,s2=byte(idx,p+3,p+4)
+   local e1,e2=byte(idx,p+8,p+9)
+   return s1*256+s2,e1*256+e2
+  elseif k<target then lo=mid+1 else hi=mid-1 end
+ end
+ return nil
+end
+local function intersectsPacked(bins,key,radii,x,y,dx,dy,dd,half)
+ local idx=rawget(bins,'idx')
+ if not idx then return false end
+ local s,e=findBin(idx,key)
+ if not s then return false end
+ local refs,disks=rawget(bins,'refs'),rawget(bins,'disks')
+ for j=s,e-1 do
+  local r1,r2=byte(refs,j*2+1,j*2+2)
+  if hitDisk(disks,(r1*256+r2)*7+1,radii,x,y,dx,dy,dd,half) then return true end
+ end
+ return false
+end
+local hubMT={__index=function(bins,key)
+ if type(key)~='number' then return nil end
+ local idx=rawget(bins,'idx')
+ if not idx then return nil end
+ local s,e=findBin(idx,key)
+ if not s then return nil end
+ local refs,disks,out=rawget(bins,'refs'),rawget(bins,'disks'),{}
+ for j=s,e-1 do
+  local r1,r2=byte(refs,j*2+1,j*2+2)
+  local o=(r1*256+r2)*7+1
+  out[#out+1]=sub(disks,o,o+6)
+ end
+ return concat(out)
+end}
+if D.hubBins then
+ for _,f in pairs(D.hubBins) do
+  for _,bins in pairs(f) do
+   if rawget(bins,'idx') then setmetatable(bins,hubMT) end
+  end
+ end
 end
 -- The bounds cover a square around (x,y); zero dx,dy makes the ownership-cell bounds sufficient.
 local function touches(cells,bins,radii,enemy,x,y,dx,dy,dd,lo,hi,le,ri,half)
  for r=floor(lo/128),floor(hi/128) do for c=floor(le/128),floor(ri/128) do
-  if intersects(bins[r*512+c],radii,x,y,dx,dy,dd,half) then return true end
+  local k=r*512+c
+  if intersects(rawget(bins,k),radii,x,y,dx,dy,dd,half) or intersectsPacked(bins,k,radii,x,y,dx,dy,dd,half) then return true end
  end end
+ local pages=D.areaPages
  for r=floor(512-(hi+pad)*.03),floor(512-(lo-pad)*.03) do for c=floor(512-(ri+pad)*.03),floor(512-(le-pad)*.03) do
-  local v=cells[floor(r/16)*64+floor(c/16)];if type(v)=='string' then v=byte(v,(r%16)*16+c%16+1) end
-  if v and floor(v/64)==enemy then
-   -- A diagonal can miss an occupied corner even though its bounds overlap.
-   local cx,cy=(511.5-r)/.03,(511.5-c)/.03
-   if abs((cx-x)*dy-(cy-y)*dx)<=(.5/.03+pad)*(abs(dx)+abs(dy)) then return true end
+  local v=cells[floor(r/16)*64+floor(c/16)]
+  if v then
+   if type(v)=='string' then
+    v=floor(byte(v,(r%16)*16+c%16+1)/64)
+   elseif v<0 then
+    local idx=(r%16)*16+c%16
+    local b=pages and byte(pages,(-v-1)*64+floor(idx/4)+1) or 0
+    v=floor(b/DIV4[idx%4])%4
+   else
+    v=floor(v/64)
+   end
+   if v==enemy then
+    -- A diagonal can miss an occupied corner even though its bounds overlap.
+    local cx,cy=(511.5-r)/.03,(511.5-c)/.03
+    if abs((cx-x)*dy-(cy-y)*dx)<=(.5/.03+pad)*(abs(dx)+abs(dy)) then return true end
+   end
   end
  end end
  return false

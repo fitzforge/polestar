@@ -1672,10 +1672,10 @@ fn a_game_look_s_card_keeps_its_ground_and_gold_edge_under_the_window_s_art() {
 		end
 		emit(out)"##,
 	);
-	for id in ["polestar", "halo", "hearth", "forever"] {
-		assert_eq!(out[id], json!([false, false, false]), "{id}: no outer game frame to hint at");
+	for id in ["polestar", "halo", "hearth"] {
+		assert_eq!(out[id], json!([false, false, false]), "{id}: no game frame to hint at");
 	}
-	for (id, ground) in [("blizzard", "000000"), ("classic", "171730")] {
+	for (id, ground) in [("forever", "000000"), ("blizzard", "000000"), ("classic", "171730")] {
 		assert_eq!(out[id], json!([true, ground, "9a7a34"]), "{id}: its panel's ground under a gold edge");
 	}
 }

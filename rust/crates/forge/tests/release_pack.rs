@@ -217,7 +217,7 @@ fn the_release_zip_includes_the_built_data_addons_and_leaves_out_ones_not_built(
 	);
 	// The language folders last; the folders they replaced are named, never shipped, and so are the ones 0.4.3
 	// folded into others (#3507).
-	fake_addons(&root.join("addon"), &["Polestar_frFR", "Polestar_Guides_deDE", "Polestar_Names_deDE", "Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum"]);
+	fake_addons(&root.join("addon"), &["Polestar_frFR", "Polestar_Guides_deDE", "Polestar_Names_deDE", "Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum", "Polestar_GroupFinder"]);
 	let r = pack_ours(&root, &dist);
 	assert_eq!(r.status, 0, "{}", r.out());
 	assert_eq!(
@@ -227,8 +227,8 @@ fn the_release_zip_includes_the_built_data_addons_and_leaves_out_ones_not_built(
 	for old in ["Polestar_Guides_deDE", "Polestar_Names_deDE"] {
 		assert!(r.stdout.contains(&format!("note: {old} is left from before 0.3.0")), "{}", r.out());
 	}
-	for old in ["Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum"] {
-		assert!(r.stdout.contains(&format!("note: {old} is left from before 0.4.3")), "{}", r.out());
+	for old in ["Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum", "Polestar_GroupFinder"] {
+		assert!(r.stdout.contains(&format!("note: {old} was folded into another folder")), "{}", r.out());
 	}
 }
 
@@ -577,8 +577,9 @@ fn pack_refuses_guides_whose_legs_are_stale_naming_each_and_writes_no_zip() {
 	assert!(!dist.exists(), "no zip: {:?}", std::fs::read_dir(&dist).map(|d| d.count()).ok());
 }
 
-// Since 0.4.3 (#3507) our pack's legs ship in the faction part, one file per race (the fixture guides are
-// Alliance's: Human's in Polestar_Guides_Alliance), and no race part does.
+// Since 0.4.3 (#3507) our pack's legs ship in the faction part: shared legs in Legs.lua and race-only legs
+// in Legs_<race>.lua (the fixture guides are Alliance's: 02-elwynn shared in Legs.lua, 01-northshire Human
+// in Legs_Human.lua), and no race part does.
 #[test]
 fn pack_ships_current_legs_in_the_faction_part() {
 	let root = checkout("fresh-legs", &RELEASE);
@@ -588,8 +589,9 @@ fn pack_ships_current_legs_in_the_faction_part() {
 	let r = forge(&root, &["--root", &root.to_string_lossy(), "--guides", &guides.to_string_lossy(), "--data", &d, "--dist", &dist.to_string_lossy()]);
 	assert_eq!(r.status, 0, "{}", r.out());
 	let names = names(&dist.join(format!("Polestar-{VERSION}.zip")));
+	assert!(names.iter().any(|n| n == "Polestar_Guides_Alliance/Legs.lua"), "{names:?}");
 	assert!(names.iter().any(|n| n == "Polestar_Guides_Alliance/Legs_Human.lua"), "{names:?}");
-	assert!(!names.iter().any(|n| n.ends_with("/Legs.lua") || n.starts_with("Polestar_Guides_Human/")), "{names:?}");
+	assert!(!names.iter().any(|n| n == "Polestar_Guides_Alliance/Legs_Dwarf.lua" || n.starts_with("Polestar_Guides_Human/")), "{names:?}");
 }
 
 #[test]

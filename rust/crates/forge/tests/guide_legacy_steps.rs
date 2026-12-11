@@ -75,8 +75,8 @@ Polestar.RetireGuides({ "forever/alliance/human/00-old" })
 	let (status, stderr) = legacy_steps(&[&addon], &out);
 	assert_eq!(status, 0, "{stderr}");
 	let lua = std::fs::read_to_string(&out).unwrap();
-	assert!(lua.contains("\t[\"forever/alliance/human/01-northshire\"] = {\n\t\ttitles = { [\"0.0.1\"] = \"Northshire\" },\n\t\t[1308409580] = \"goto:1455,fly:Menethil Harbor\",\n\t},\n"), "{lua}");
-	assert!(!lua.contains("accept:783,turnin:783"), "{lua}");
+	assert!(lua.contains("@forever/alliance/human/01-northshire\nT0.0.1\tNorthshire\nlmzrak=E1455,GMenethil Harbor\n"), "{lua}");
+	assert!(!lua.contains("A783,B783") && !lua.contains("accept:783,turnin:783"), "{lua}");
 	assert!(!lua.contains("forever/class/"), "{lua}");
 	assert!(stderr.contains(": 1 steps of 1 guides;"), "{stderr}");
 }

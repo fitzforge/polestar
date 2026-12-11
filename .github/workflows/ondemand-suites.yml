@@ -183,7 +183,7 @@ jobs:
           node-version: 24
 
       - name: Install Lua 5.1
-        run: sudo apt-get update -q && sudo apt-get install -y -q lua5.1
+        run: (sudo apt-get update -q || true) && sudo apt-get install -y -q lua5.1
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -371,7 +371,7 @@ jobs:
           node-version: 24
 
       - name: Install Lua 5.1
-        run: sudo apt-get update -q && sudo apt-get install -y -q lua5.1
+        run: (sudo apt-get update -q || true) && sudo apt-get install -y -q lua5.1
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

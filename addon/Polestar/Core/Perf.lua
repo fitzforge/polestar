@@ -79,7 +79,7 @@ local ring, ringHead, ringCount, spikes, slowFrames, bigFrames
 local hitches
 local depth, debt, childMs = 0, 0, {}
 -- This frame's handlers (the outermost ones) and its three slowest.
-local fSum, fCalls = 0, 0
+local fSum, fCalls, fNavMs, prevNavMs = 0, 0, 0, 0
 local fKey, fKind, fWhere, fMs = {}, {}, {}, { 0, 0, 0 }
 local profiler, LAST, M
 local base, last, overall, game, topPeak, topSlow
@@ -204,8 +204,40 @@ local function timed(fn, kind, where, ...)
 end
 
 local function clearFrame()
+	prevNavMs, fNavMs = fNavMs, 0
 	fSum, fCalls = 0, 0
 	for i = 1, 3 do fKey[i], fKind[i], fWhere[i], fMs[i] = nil, nil, nil, 0 end
+end
+
+local function noteExternal(name, ms, isNav)
+	if not on or type(ms) ~= "number" or ms < 0 then return end
+	calls = calls + 1
+	local key = type(name) == "string" and name ~= "" and name or "Polestar_Nav/PathJobs"
+	local s = stats[key]
+	if not s then
+		s = { n = 0, ms = 0, own = 0, max = 0, kind = 3, where = nil }
+		stats[key] = s
+	end
+	s.n, s.ms, s.own = s.n + 1, s.ms + ms, s.own + ms
+	if ms > s.max then s.max = ms end
+	if isNav and depth == 0 then fNavMs = fNavMs + ms end
+	if depth > 0 then
+		childMs[depth] = childMs[depth] + ms
+	else
+		fSum, fCalls = fSum + ms, fCalls + 1
+		if ms > fMs[3] then
+			local i = 3
+			while i > 1 and ms > fMs[i - 1] do
+				fKey[i], fKind[i], fWhere[i], fMs[i] = fKey[i - 1], fKind[i - 1], fWhere[i - 1], fMs[i - 1]
+				i = i - 1
+			end
+			fKey[i], fKind[i], fWhere[i], fMs[i] = key, 3, nil, ms
+		end
+	end
+	if ms >= SPIKE_MS then spike(key, 3, nil, ms, ms, depth + 1) end
+end
+local function noteNavSlice(name, ms)
+	noteExternal(name, ms, true)
 end
 
 local NAV = "Polestar_Nav"
@@ -215,8 +247,17 @@ local navLoaded
 -- frame no handler accounts for (#3640: a 416 ms frame came with no name):
 -- the addons loaded in it (ADDON_LOADED) and the memory a collection freed.
 local frameLoads, lastKB = {}, nil
+local hookNav
 local function onLoaded(_, event, name)
-	if event == "ADDON_LOADED" and #frameLoads < 4 then frameLoads[#frameLoads + 1] = tostring(name) end
+	if event == "ADDON_LOADED" then
+		if #frameLoads < 4 then frameLoads[#frameLoads + 1] = tostring(name) end
+		if name == NAV and on then
+			if profiler and not navLoaded then
+				navLoaded = pcall(profiler.GetAddOnMetric, NAV, LAST) or false
+			end
+			if hookNav then hookNav() end
+		end
+	end
 end
 
 -- Once a frame: the frame's handlers against the profiler's figures.
@@ -242,7 +283,9 @@ local function onFrame()
 		for i = 1, 3 do
 			if fKey[i] then e.top[i] = place({ key = fKey[i], kind = fKind[i], where = fWhere[i], ms = fMs[i] }) end
 		end
-		local outside = (mine or 0) + (nav or 0) - fSum
+		local navPrev = (prevNavMs > 0 and (nav or 0) > fNavMs) and math.min(nav - fNavMs, prevNavMs) or 0
+		local outside = (mine or 0) + (nav or 0) - fSum - navPrev
+		if navPrev >= 1 then e.navPrev = navPrev end
 		if outside >= 1 then e.outside = outside end
 		if #frameLoads > 0 then e.loads = table.concat(frameLoads, ",") end
 		-- The Lua heap's change since the last frame: a collection freed it, or the work allocated (time outside the
@@ -333,6 +376,24 @@ noteSite = function(fn)
 	debt = debt + (clock() - t)
 end
 
+hookNav = function()
+	if plain.navPath then return end
+	local Path = Polestar_NavEngine
+	if type(Path) ~= "table" then return end
+	-- Prefer Path.onSlice (zero per-frame closures, covers slices + idle region trims without wrapping Path.after);
+	-- fall back to Path.after wrapping for stubs/mocks that only provide Path.after.
+	if Path.onSlice == false then
+		plain.navPath, plain.navHook = Path, true
+		Path.onSlice = noteNavSlice
+	elseif type(Path.after) == "function" then
+		plain.navPath, plain.navAfter = Path, Path.after
+		Path.after = function(fn)
+			noteSite(fn)
+			return plain.navAfter(function(...) timed(fn, 3, nil, ...) end)
+		end
+	end
+end
+
 -- While on, handlers made are noted where they are made.
 local function wrapMaking()
 	plain.RegisterEvent, plain.On, plain.Safe = ns.RegisterEvent, ns.On, ns.Safe
@@ -348,22 +409,19 @@ local function wrapMaking()
 		noteSite(fn)
 		return plain.Safe(fn)
 	end
-	-- The walking router's searches: a slice every frame while one runs
-	-- (Polestar_Nav's PathJobs, scheduled with Path.after, bare C_Timer).
-	local Path = Polestar_NavEngine
-	if type(Path) == "table" and type(Path.after) == "function" then
-		plain.navPath, plain.navAfter = Path, Path.after
-		Path.after = function(fn)
-			noteSite(fn)
-			return plain.navAfter(function(...) timed(fn, 3, nil, ...) end)
-		end
-	end
+	hookNav()
 end
 
 local function unwrapMaking()
 	ns.RegisterEvent, ns.On, ns.Safe = plain.RegisterEvent, plain.On, plain.Safe
-	if plain.navPath then plain.navPath.after = plain.navAfter end
-	plain.navPath, plain.navAfter = nil, nil
+	if plain.navPath then
+		if plain.navHook then
+			plain.navPath.onSlice = false
+		elseif plain.navAfter then
+			plain.navPath.after = plain.navAfter
+		end
+	end
+	plain.navPath, plain.navAfter, plain.navHook = nil, nil, nil
 end
 
 local function reset()
@@ -372,6 +430,7 @@ local function reset()
 	hitches = { n = 0, ours = 0, worst = 0 }
 	base, last, overall, game, topPeak, topSlow = {}, {}, nil, nil, nil, nil
 	depth, debt = 0, 0
+	fNavMs, prevNavMs = 0, 0
 	clearFrame()
 end
 reset()
@@ -394,6 +453,9 @@ end
 
 function Perf.IsOn() return on end
 function Perf.Cost() return cost end
+function Perf.Note(name, ms)
+	noteExternal(name, ms, false)
+end
 
 function Perf.Start()
 	if on then return true end
@@ -522,6 +584,7 @@ local function spikeText(e)
 			s = s .. fmt(" (profiler: Polestar %s%s, addons %s, game %s)", ms1(e.mine), e.nav and (", Polestar_Nav " .. ms1(e.nav)) or "", ms1(e.all), ms1(e.app))
 		end
 		if #tops > 0 then s = s .. ": " .. concat(tops, ", ") end
+		if e.navPrev then s = s .. fmt("; Polestar_Nav/PathJobs %s ms (prev frame)", ms1(e.navPrev)) end
 		if e.outside then s = s .. fmt("; %s ms outside the handlers", ms1(e.outside)) end
 		if e.loads then s = s .. "; loaded " .. e.loads end
 		if e.freedKB then s = s .. fmt("; garbage collected %.1f MB", e.freedKB / 1024) end

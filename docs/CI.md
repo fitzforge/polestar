@@ -322,17 +322,12 @@ sources and is never published: it stays on the maintainers' machine, where
 two self-hosted runners hold a read-only copy: one for pull requests
 (labels `self-hosted`, `polestar-data`) and one for the gates on the merged
 tree (`polestar-gates`: [After a merge](#after-a-merge) and the weekly
-route run), so the gates never queue behind pull requests. Two more take
-a push to `next`'s `forge.yml` jobs (`polestar-next`) but the addon tests'
-build, whose binaries the pull requests reuse on GitHub's runners, and the
-`Forge lane` job, a minute of git and node that would otherwise queue
-behind a batch pre-test's suites there: `next`'s
-run, which the next batch of merges waits for, never queues behind pull
-requests' runs there. A push to a `train/` branch is a batch pre-test: the
-next batch of merges merged onto `next` and tested before any of it
-merges. It runs `ci.yml` and `forge.yml` as a push to `next` does, but on
-GitHub's runners (the train keeps several batches in flight, and their jobs
-run side by side there), and builds no release and saves no cache. Only code from
+route run), so the gates never queue behind pull requests. `forge.yml`'s
+jobs all run on GitHub's hosted runners so Rust suites, MSRV, wasm32 and
+the three addon-test shards run in parallel on `next` as well as on pull
+requests and merge groups; when a merge group or `train/` pre-test already
+passed on the exact tree pushed to `next`, `forge.yml` skips re-running the
+test suites and only saves the addon test binaries cache. Only code from
 this repository's own branches runs there: the `Release data` job runs for
 a pull request whose head branch is in this repository and that changes
 the data (`data/`, `forever-db/`) once it is not a draft (marking a draft
@@ -465,10 +460,12 @@ together.
 
 | Gate | What fails it |
 |---|---|
+| Release data | the runner's data is not the live release's: its `data/forever/meta.json` and Codex `Meta.lua` must carry the `builtAt` `.github/runner-data.json` names (set with each release, RELEASING.md step 11); every other gate then has nothing to run on |
 | Node suite on the release data | any failing test among those that read the data: the guide suites, danger, levels, guide ends, while-here (`tools/ci-data-tests.js`; `ci.yml`'s push run has the rest), all but `perf.test.js` |
 | Perf budgets | `tests/perf.test.js` alone, its timing budgets enforced ([Timing budgets](#timing-budgets)): a figure over its scaled budget, but one `POLESTAR_PERF_WARN` names while its issue is open (now `burst`, #4066) |
 | Guide lint | a lint error, leveling or experimental guides |
-| Addon tests | any of forge-addontest's tests, all of them (the cached test binaries) |
+| Addon tests | any of forge-addontest's tests but the Codex and data ones below (the cached test binaries) |
+| Codex and data tests | a failing test, or one that skips although the release data and the runner's Codex and quest database packs are in place: the addon tests that print "skipped: Codex pack not built", "skipped: no Codex pack" or "skipped: no reference data" pass without running elsewhere, so the modules that hold one run here on their own, with their output shown (#4854) |
 | Playtest | a guide stuck or failing, leveling or experimental |
 | Route speed | a time to the arrow's first walking route over 5 s in its 10 cases, a settled route that differs from 0.4.2's, or a case whose Lua interpreter dies on all of its runs (a "lua5.1 died" row: a case that dies is run again, up to 5 times, and a death that a rerun clears is listed under the table, not counted) |
 | Arrow corner cadence | a case whose corner lag is worse than 0.4.1.1's (mean over 3 degrees worse and 6 or more, max over 45 and 10 worse), 24 cases |

@@ -325,6 +325,11 @@ end
 
 local function check()
 	local was = key
+	if ns.LiteMode and ns.LiteMode() then
+		key = nil
+		if was then changed() end
+		return
+	end
 	key = where()
 	if key then
 		local s = state()
@@ -414,6 +419,7 @@ end)
 
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", check)
 ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", check)
+ns.On("MODE_CHANGED", check)
 ns.RegisterEvent("ENCOUNTER_START", function()
 	if not key then return end
 	if #loot > 0 then
