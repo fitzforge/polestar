@@ -53,34 +53,34 @@ return {
 	-- {area:16744} Southern Watch
 	["Back east along the road to {area:16744}."] = "Yol boyunca doğuya, {area:16744}'a geri dön.",
 
-	-- Step 11: Gelinda Coppergleam
-	-- {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
-	["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "{area:16744}'ı geçip güneybatıya git: bir maden arayıcısı olan {npc:262399}, Cinderscale dragonkin'lerinin çukurunun yanında kamp kurmuş.",
-
-	-- Step 12: The Cinderscale hollow
-	["The Cinderscale hollow"] = "Cinderscale çukuru",
-	-- {item:271611} Cubic Draconia
-	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "Yavru ejderhalar çukurun her yerinde yuvalanır; savaşçılar (41-42. seviye) arka tarafı, {item:271611} yanını korur. Nadir bir elit drake olan Scaldaron da burada olabilir: grubun yoksa ona bulaşma.",
-
-	-- Step 14: Holmsby farm
+	-- Step 11: Holmsby farm
 	["Holmsby farm"] = "Holmsby çiftliği",
 	-- {area:16744} Southern Watch
 	["Back past {area:16744} and south to the Holmsbys' farm by the river."] = "{area:16744}'ı geçerek geri dön ve güneye, nehir kenarındaki Holmsby'lerin çiftliğine git.",
 
-	-- Step 15: Benjy Wheeler
+	-- Step 12: Benjy Wheeler
 	-- {area:16725} Wheeler's Grange · {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner
 	["North-east across the fields to {area:16725}: {npc:258317} wants the Mudfin murlocs on the river thinned out, the same murlocs whose heads {npc:256438} needs, so one pass along the river does both."] = "Tarlaların üzerinden kuzeydoğuya, {area:16725}'e git: {npc:258317} nehirdeki Mudfin murloc'larının azaltılmasını istiyor; {npc:256438}'ın kafalarına ihtiyaç duyduğu murloc'lar da bunlar, yani nehir boyunca tek bir tur ikisini birden halleder.",
 
-	-- Step 16: Meadowsbrook and the river
+	-- Step 13: Meadowsbrook and the river
 	-- {area:16735} Meadowsbrook
 	["{area:16735} and the river"] = "{area:16735} ve nehir",
 	-- {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner · {npc:258588} Jumbo Crawfish · {npc:258935} Curly · {npc:259049} Robbie Holmsby · {area:16735} Meadowsbrook · {npc:263380} Ghostmaw
 	-- plural, as words: Mudfin Warriors = {npc:258574} Mudfin Warrior
 	["Back south-west along the river: kill the Mudfin Warriors and Oracles on the banks for {npc:258317} (they drop {npc:256438}'s heads) and the {npc:258588} in the shallows for the shells. {npc:258935}, one of {npc:256438}'s lumberjacks, is stuck on the bank just north-west of the murlocs; {npc:259049}'s hat lies on the riverbank among them; the fresh manure is in the fields of {area:16735}, between the river and the farm. {npc:263380}, an elite (level 42), prowls the river: if he comes your way, back off and let him pass."] = "Nehir boyunca güneybatıya geri dön: {npc:258317} için kıyılardaki Mudfin Warriors ve Oracles'ı öldür ({npc:256438}'ın istediği kafaları düşürürler), kabuklar için de sığ sulardaki {npc:258588} yaratıklarını öldür. {npc:256438}'ın oduncularından {npc:258935}, murloc'ların hemen kuzeybatısında kıyıda mahsur kalmış; {npc:259049}'nin şapkası onların arasında, nehir kıyısında; taze gübre de nehirle çiftlik arasındaki {area:16735} tarlalarında. Elit {npc:263380} (42. seviye) nehirde dolaşır: sana doğru gelirse geri çekil ve geçmesine izin ver.",
 
-	-- Step 18: Watcher Fredericks
+	-- Step 15: Watcher Fredericks
 	-- {npc:259051} Watcher Fredericks · {area:16744} Southern Watch
 	["{npc:259051} keeps the west end of {area:16744}."] = "{npc:259051}, {area:16744}'ın batı ucunda nöbet tutuyor.",
+
+	-- Step 16: Gelinda Coppergleam
+	-- {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
+	["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "{area:16744}'ı geçip güneybatıya git: bir maden arayıcısı olan {npc:262399}, Cinderscale dragonkin'lerinin çukurunun yanında kamp kurmuş.",
+
+	-- Step 17: The Cinderscale hollow
+	["The Cinderscale hollow"] = "Cinderscale çukuru",
+	-- {item:271611} Cubic Draconia
+	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "Yavru ejderhalar çukurun her yerinde yuvalanır; savaşçılar (41-42. seviye) arka tarafı, {item:271611} yanını korur. Nadir bir elit drake olan Scaldaron da burada olabilir: grubun yoksa ona bulaşma.",
 
 	-- Step 19: Turner's Logging Camp
 	["North up the road to the lumber camp."] = "Yolu izleyerek kuzeye, kereste kampına git.",
@@ -212,8 +212,10 @@ return {
 	-- {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
 	["{item:266148}, from the Twilight Raiders: one for each grave"] = "{item:266148}, Twilight Raiders'dan: her mezar için bir tane",
-	-- {quest:94885} Field Marshal's Log
-	["{quest:94885}: only if a cultist dropped the log"] = "{quest:94885}: yalnızca bir tarikatçı defteri düşürdüyse",
+	-- {quest:94885} Field Marshal's Log · {area:16723} Sunnyglade
+	["{quest:94885}, from the {area:16723} cultists"] = "",
+	-- {quest:94885} Field Marshal's Log · {npc:257558} Demar Brant · {area:16724} Farholde Keep
+	["{quest:94885}: for {npc:257558} in {area:16724}"] = "",
 
 	-- Step 42: Loose Soil
 	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "Gevşek toprak kuzeydoğuda, Elbrim'in çiftliğinin batısındadır; her mezara bir hatıra konur.",
@@ -277,6 +279,8 @@ return {
 	["{quest:94907}: for later in this guide"] = "{quest:94907}: bu rehberin ilerisi için",
 	-- {quest:95329} Out in the Field · {npc:259352} Watcher Cornelius · {area:16729} Terral's Watch
 	["{quest:95329}: for {npc:259352} at {area:16729}, keep it"] = "{quest:95329}: {area:16729}'taki {npc:259352} için, görevi elinde tut",
+	-- {quest:94887} Saving Marshal Ryan
+	["{quest:94887}: for the Western Front later in this guide"] = "",
 	-- {quest:94886} The Western Front
 	["{quest:94886}: for later in this guide"] = "{quest:94886}: bu rehberin ilerisi için",
 	-- {npc:263613} Brother Lowley · {item:4338} Mageweave Cloth · {area:16723} Sunnyglade
@@ -369,26 +373,143 @@ return {
 	-- {zone:2548} Riverglades · {item:268632} Beast Entrails · {npc:260231} Argo Brinewhistle · {npc:257001} Old Rot-Chum · {npc:263380} Ghostmaw
 	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}: the shore crawlers on this coast and the boars on the ridge west of the pirates.\nCareful: {npc:257001} (elite, 42), Komuk (a Horde elite, 45) and {npc:263380} (elite, 42) range over the zone's wilds: take your beasts away from them."] = "{zone:2548} bölgesindeki çoğu hayvan {npc:260231} için {item:268632} düşürür: bu kıyıdaki shore crawler'lar ve korsanların batısındaki sırttaki yaban domuzları.\nDikkat: {npc:257001} (elit, 42), Komuk (bir Horde eliti, 45) ve {npc:263380} (elit, 42) bölgenin vahşi alanlarında dolaşır: hayvanlarını onlardan uzakta avla.",
 
-	-- Step 70: Level 44 on the Eastsea pirates
-	["Level 44 on the Eastsea pirates"] = "Eastsea korsanlarında 44. seviyeye",
-	-- {quest:95124} Admiral Lamora · {npc:259758} Gul'gash · {area:1517} Uldaman
-	["Before the second wave: its raiders (44-45), bombardiers (43-44) and {quest:95124}'s ships after them (45) are more than a level over you below 44. Top up on the first camp's buccaneers and musketeers (41-43) at its south-west end, away from the port. {npc:259758}, a rare elite of level 49, roams these cliffs: if you see him, keep well away. Or, with a group, run the {area:1517} dungeon instead."] = "İkinci dalgadan önce: akıncıları (44-45), bombacıları (43-44) ve onlardan sonra {quest:95124}'nın gemileri (45), 44'ün altındaysan senden bir seviyeden fazla yüksek. İlk kampın limandan uzaktaki güneybatı ucunda buccaneer ve musketeer'larla (41-43) XP topla. 49. seviye nadir bir elit olan {npc:259758} bu uçurumlarda dolaşır: onu görürsen çok uzak dur. Ya da bir grupla bunun yerine {area:1517} zindanını yap.",
-	-- {npc:257901} Eastsea Buccaneer
-	["grind on {npc:257901}"] = "{npc:257901} keserek XP topla",
+	-- Step 70: Rotflesh Mushrooms
+	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom
+	["Rotflesh Mushrooms"] = "Rotflesh Mushrooms",
+	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
+	-- was: ["West from the northern ship, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "Kuzeydeki gemiden batıya, sırta tırman: Rotflesh Mushrooms, Twilight ogre'larının kampına yakın, kayaların arasında yetişir. Sırttaki Mature Paletusks da bağırsak verir."
+	["North-west up the ridge from the port: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "",
 
-	-- Step 71: The pirates' second wave
-	["The pirates' second wave"] = "Korsanların ikinci dalgası",
+	-- Step 71: Bolder'ok
+	-- {area:16726} Bolder'ok · {npc:259057} Dunston Willis
+	["North-west to {area:16726}, the ogres' town. Its ogres side with the Horde and attack you on sight, and Clugfist on his hill in the middle is an elite (level 50): keep to the town's north-eastern edge, where {npc:259057} hides."] = "Kuzeybatıya, ogre'ların kasabası {area:16726}'a git. Ogre'ları Horde'un tarafını tutar ve seni görür görmez saldırır; ortadaki tepesinde duran Clugfist de elit (50. seviye): {npc:259057}'in saklandığı kasabanın kuzeydoğu kenarından ayrılma.",
+
+	-- Step 72: Gronok's Key
+	-- {npc:263749} Gronok the Butcher · {npc:259057} Dunston Willis · {item:275043} Bloodmaster's Ring
+	["{npc:263749} (level 44) carries the key: he paces the lanes south of {npc:259057}'s hut.\nThe {item:275043} lies just west of the lanes: its fighters (elites, 41-45) only fight in a bout, so leave them be."] = "Anahtarı {npc:263749} (44. seviye) taşır: {npc:259057}'in kulübesinin güneyindeki sokaklarda volta atar.\n{item:275043} sokakların hemen batısında: dövüşçüleri (elit, 41-45) yalnızca bir maçta dövüşür, bu yüzden onlara bulaşma.",
+
+	-- Step 73: Dunston Willis
+	-- {npc:259057} Dunston Willis · {area:16726} Bolder'ok
+	["Free him, then get him out: {npc:259057} fights his way out of {area:16726}, and you keep the ogres off him. If he falls, take the quest from him again."] = "Onu serbest bırak, sonra dışarı çıkar: {npc:259057} {area:16726}'tan dövüşerek çıkar, sen de ogre'ları ondan uzak tutarsın. Ölürse görevi ondan yeniden al.",
+	-- {npc:259057} Dunston Willis · {area:16726} Bolder'ok
+	["help {npc:259057} break out of {area:16726}"] = "{npc:259057}'in {area:16726}'tan kaçmasına yardım et",
+
+	-- Step 74: Finish the Beast Entrails
+	-- {item:268632} Beast Entrails
+	["Finish the {item:268632}"] = "{item:268632} toplamayı bitir",
 	-- {npc:259758} Gul'gash
-	["North along the coast from the port: the Eastsea raiders and bombardiers have dug in on the slopes west of the buccaneers' camp, among their powder kegs. They stand close together: pull them one at a time. {npc:259758}, a rare elite of level 49, roams these cliffs and the beach below: if you see him, keep well away."] = "Limandan kıyı boyunca kuzeye: Eastsea akıncıları ve bombacıları buccaneer kampının batısındaki yamaçlarda, barut fıçılarının arasında mevzilenmiş. Birbirlerine yakın dururlar: onları tek tek çek. 49. seviye nadir bir elit olan {npc:259758}, bu uçurumlarda ve aşağıdaki kumsalda dolaşır: onu görürsen çok uzak dur.",
+	-- plural, as words: Mature Paletusks = {npc:255851} Mature Paletusk
+	["South-east back over the mushroom ridge towards the port: the Mature Paletusks (37-39) on the ridge finish the entrails safely away from the port's bruisers and {npc:259758} on the beach."] = "",
 
-	-- Step 72: Captain Bentcoin
+	-- Step 75: Powderfuse Port
+	["Down to the port."] = "Limana in.",
+	-- {quest:95267} The Monster Surfaces · {npc:257001} Old Rot-Chum
+	["{quest:95267}: a level 42 threshadon in the shallows south-west of the port; keep clear of {npc:257001}, the elite"] = "",
+
+	-- Step 76: The Monster Surfaces
+	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
+	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "{npc:260244} yalnızca yemle çağrıldığında, limanın güneybatısındaki sığ sularda yüzeye çıkar. Elit {npc:257001} hemen yakındaki kıyıda dolaşır.",
+	-- {item:268633} Sea Monster's Head
+	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}, Threshadon'u çağırdığında yüzeye çıktığı yerde",
+
+	-- Step 78: The meadows
+	["The meadows"] = "Çayırlar",
+	-- {npc:263367} Sleebo Fizzlespout
+	["West of the port, the wildflowers grow in the meadows below {npc:263367}'s workshop."] = "Limanın batısında, kır çiçekleri {npc:263367}'un atölyesinin aşağısındaki çayırlarda yetişir.",
+
+	-- Step 79: Farholde Keep
+	-- {area:16724} Farholde Keep · {npc:257558} Demar Brant
+	["South-west across the plains to {area:16724}: {npc:257558} in the keep at the east end."] = "Ovayı geçerek güneybatıya, {area:16724}'e git: {npc:257558} doğu ucundaki kalede.",
+
+	-- Step 82: Brother Lowley
+	-- {npc:263613} Brother Lowley · {npc:262031} Sister Rowland
+	["{npc:263613} tends the wounded beside the barracks: bandage three of his soldiers, then he has a note for {npc:262031} in the cathedral."] = "{npc:263613} kışlanın yanında yaralılarla ilgilenir: askerlerinden üçünü sar, ardından katedraldeki {npc:262031} için bir notu olur.",
+	-- {item:272126} Makeshift Bandages
+	-- plural, as words: Wounded Soldiers = {npc:263614} Wounded Soldier
+	["{item:272126}, on the Wounded Soldiers beside him"] = "{item:272126}, yanındaki Wounded Soldiers üzerinde",
+
+	-- Step 83: Farholde Keep, the west side
+	-- {area:16724} Farholde Keep
+	["{area:16724}, the west side"] = "{area:16724}, batı tarafı",
+	-- {npc:263089} Tessa Dawnbright · {npc:259859} Wheatley
+	["West through the keep: {npc:263089} by the orchard, then the cathedral and {npc:259859} south of the inn if you have their errands."] = "Kalenin içinden batıya: meyve bahçesinin yanındaki {npc:263089}, sonra işlerini aldıysan katedral ve hanın güneyindeki {npc:259859}.",
+
+	-- Step 84: Sister Rowland
+	-- {quest:96084} Something's in the Water
+	["{quest:96084}: for later in this guide"] = "{quest:96084}: bu rehberin ilerisi için",
+
+	-- Step 86: Something's in the Water
+	-- {area:16729} Terral's Watch · {npc:262031} Sister Rowland
+	["North past {area:16729}: fill {npc:262031}'s phial in the marsh water north-east of the tower."] = "{area:16729}'ı geçerek kuzeye git: {npc:262031}'ın şişesini kulenin kuzeydoğusundaki bataklık suyunda doldur.",
+
+	-- Step 87: Terral's Watch
+	-- {npc:259352} Watcher Cornelius
+	["{npc:259352}'s tower."] = "{npc:259352}'un kulesi.",
+
+	-- Step 89: Turner's Logging Camp
+	-- {area:16736} Turner's Logging Camp · {npc:263380} Ghostmaw
+	-- plural, as words: Peasant Woodpiles = {object:645516} Peasant Woodpile
+	["West across the river to {area:16736}: the Peasant Woodpiles around the camp give the wood bundles.\nCareful: {npc:263380}, an elite (level 42), prowls the river by the camp: if he comes your way, back off and let him pass."] = "Nehrin karşısına, batıya, {area:16736}'e git: kampın çevresindeki Peasant Woodpiles odun demetlerini verir.\nDikkat: elit {npc:263380} (42. seviye) kampın yanındaki nehirde dolaşır: sana doğru gelirse geri çekil ve geçmesine izin ver.",
+
+	-- Step 90: The Western Front
+	-- {npc:256881} Overlord Kilgar
+	-- plural, as words: Twilight Champions = {npc:256799} Twilight Champion · Twilight Enforcers = {npc:256800} Twilight Enforcer
+	["Careful: the Western Front is written for level 44 and up. Its Twilight Champions are 43-44 and its Thralls 44, Twilight Enforcers (elites, 45) patrol through the camps, and {npc:256881} (46, elite) is for a group only. Below 44, top up on the Eastsea pirates by the port first, or come back with a friend."] = "Dikkat: Western Front 44. seviye ve üstü için yazıldı. Twilight Champions 43-44, Thralls 44; elit Twilight Enforcers (45) kamplarda devriye gezer, {npc:256881} (46, elit) ise yalnızca grup içindir. 44'ün altındaysan önce limanın yanındaki Eastsea korsanlarında XP topla ya da bir arkadaşınla geri gel.",
+
+	-- Step 91: Sergeant Riftan
+	-- {area:16685} Twilight's Shroud · {npc:258023} Sergeant Riftan
+	["North up the long valley towards {area:16685}: {npc:258023} holds a small camp below the Twilight cult's fortress."] = "Uzun vadiden kuzeye, {area:16685}'a doğru git: {npc:258023}, Twilight tarikatının kalesinin aşağısında küçük bir kampı tutuyor.",
+
+	-- Step 92: The ogre mine
+	["The ogre mine"] = "Ogre madeni",
+	-- plural, as words: Twilight Subjugators = {npc:260996} Twilight Subjugator · Twilight Enforcers = {npc:256800} Twilight Enforcer
+	-- was: ["North of the camps the cult works ogre miners in a mine, driven by the Twilight Subjugators.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you."] = "Kampların kuzeyinde tarikat, Twilight Subjugators'ın gözetiminde ogre madencileri bir madende çalıştırır.\nDikkat: Elit Twilight Enforcers (45. seviye) kamplardaki devriyeleri sırasında maden ağzının önünden geçer. İçeri girmeden önce birinin geçmesini bekle ve madencileri ve Subjugators'ı dışarıya, kendine çek."
+	["North of the camps the cult works ogre miners (42-43) in a mine, driven by the Twilight Subjugators (41-42). Do the mine first before the tougher Twilight camps.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you."] = "",
+
+	-- Step 93: Marshal Ryan
+	-- {npc:257250} Marshal Ryan · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg
+	["{npc:257250} lies wounded among the camps at the valley's western edge.\nCareful: {npc:256881} and {npc:256891} (elites, 46) hold the fortress north of him: come at Ryan from the south."] = "{npc:257250} vadinin batı kenarındaki kampların arasında yaralı yatıyor.\nDikkat: {npc:256881} ve {npc:256891} (elit, 46) onun kuzeyindeki kaleyi tutar: Ryan'a güneyden yaklaş.",
+	-- {npc:257250} Marshal Ryan
+	["find {npc:257250} and talk to him"] = "{npc:257250}'ı bul ve onunla konuş",
+	-- {quest:94892} Dying Wish · {npc:257558} Demar Brant · {area:16724} Farholde Keep
+	["{quest:94892}: for {npc:257558} in {area:16724}"] = "{quest:94892}: {area:16724}'teki {npc:257558} için",
+
+	-- Step 95: The Twilight camps
+	["The Twilight camps"] = "Twilight kampları",
+	-- {npc:258652} Twilight Thrall · {npc:257591} Ashe Amberhall · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg
+	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout · Twilight Enforcers = {npc:256800} Twilight Enforcer
+	["The cult's camps fill the valley north and west of Riftan. Work the eastern and southern camp edges first so you stay clear of the patrolling elites. Free the captive Farholde Scouts in the southern camp, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: stay south of them."] = "",
+	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout
+	["free five captive Farholde Scouts in the southern camp"] = "",
+	-- {npc:258652} Twilight Thrall
+	["kill a {npc:258652}"] = "bir {npc:258652} öldür",
+
+	-- Step 97: Bring Me His Head
+	-- {npc:256881} Overlord Kilgar
+	["{npc:256881} is an elite (level 46) in the fortress at the head of the valley, with the Enforcers around him: grouping up is advised."] = "{npc:256881}, vadinin başındaki kalede, çevresindeki Enforcers ile birlikte duran elit bir yaratık (46. seviye): grup kurman önerilir.",
+	-- {quest:94891} News to Farholde · {npc:257591} Ashe Amberhall
+	["{quest:94891}: for {npc:257591}"] = "{quest:94891}: {npc:257591} için",
+
+	-- Step 98: The pirates' second wave
+	["The pirates' second wave"] = "Korsanların ikinci dalgası",
+	-- {area:16727} Powderfuse Port · {npc:259758} Gul'gash
+	["Ride east across the plains to the Eastsea pirates' cliffs north of {area:16727}: the Eastsea raiders (44-45) and bombardiers (43-44) have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Pull them one at a time. {npc:259758}, a rare elite of level 49, roams these cliffs and the beach below: if you see him, keep well away."] = "",
+
+	-- Step 99: Captain Bentcoin
 	-- {npc:260390} Captain Bentcoin · {npc:260391} Captain Haynes
 	["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him."] = "Uçurumlar boyunca doğuya, korsan kampının en ucuna git: {npc:260390} suyun kenarında, {npc:260391} de yanında bekliyor.",
 
-	-- Step 73: Powderfuse Port
-	["Back to the port."] = "Limana geri dön.",
+	-- Step 100: Powderfuse Port
+	-- {npc:259961} Wharfmaster Whizzbuzz · {npc:255897} Friz Frazzlespark · {zone:1446} Tanaris
+	["Back to the port. Take {npc:259961}'s ship jobs, and {npc:255897}'s deliveries for Feathermoon and {zone:1446}."] = "",
+	-- {quest:95219} From Port to Port · {area:1116} Feathermoon Stronghold
+	["{quest:95219}: for {area:1116}, keep it"] = "",
+	-- {quest:95295} I Know a Guy · {npc:3945} Caravaneer Ruzzgot · {area:35} Booty Bay
+	["{quest:95295}: for {npc:3945} in {area:35} on 40-50/05, keep it"] = "",
+	-- {quest:95296} Shipping and Handling · {area:977} Steamwheedle Port · {zone:1446} Tanaris
+	["{quest:95296}: for {area:977} in {zone:1446}, keep it"] = "",
 
-	-- Step 74: The pirates' ships
+	-- Step 101: The pirates' ships
 	["The pirates' ships"] = "Korsan gemileri",
 	-- {quest:95124} Admiral Lamora · {npc:259758} Gul'gash
 	["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north. {quest:95124} (level 45) walks the middle ship's top deck; her loot chest is below deck. Keep an eye out for {npc:259758} on the way."] = "Bir kez daha korsanların uçurumlarına çık. Whizzbuzz'ın patlayıcılarını kampın aşağısında demirli üç gemiye, güneyden kuzeye doğru yerleştir. {quest:95124} (45. seviye) ortadaki geminin üst güvertesinde dolaşır; ganimet sandığı güverte altında. Yolda {npc:259758}'a göz kulak ol.",
@@ -400,187 +521,83 @@ return {
 	-- {item:268505} Remote Explosive Charge
 	["Plant a {item:268505} on the northern ship"] = "Kuzeydeki gemiye bir {item:268505} yerleştir",
 
-	-- Step 75: Rotflesh Mushrooms
-	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom
-	["Rotflesh Mushrooms"] = "Rotflesh Mushrooms",
-	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
-	["West from the northern ship, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "Kuzeydeki gemiden batıya, sırta tırman: Rotflesh Mushrooms, Twilight ogre'larının kampına yakın, kayaların arasında yetişir. Sırttaki Mature Paletusks da bağırsak verir.",
-
-	-- Step 76: Bolder'ok
-	-- {area:16726} Bolder'ok · {npc:259057} Dunston Willis
-	["North-west to {area:16726}, the ogres' town. Its ogres side with the Horde and attack you on sight, and Clugfist on his hill in the middle is an elite (level 50): keep to the town's north-eastern edge, where {npc:259057} hides."] = "Kuzeybatıya, ogre'ların kasabası {area:16726}'a git. Ogre'ları Horde'un tarafını tutar ve seni görür görmez saldırır; ortadaki tepesinde duran Clugfist de elit (50. seviye): {npc:259057}'in saklandığı kasabanın kuzeydoğu kenarından ayrılma.",
-
-	-- Step 77: Gronok's Key
-	-- {npc:263749} Gronok the Butcher · {npc:259057} Dunston Willis · {item:275043} Bloodmaster's Ring
-	["{npc:263749} (level 44) carries the key: he paces the lanes south of {npc:259057}'s hut.\nThe {item:275043} lies just west of the lanes: its fighters (elites, 41-45) only fight in a bout, so leave them be."] = "Anahtarı {npc:263749} (44. seviye) taşır: {npc:259057}'in kulübesinin güneyindeki sokaklarda volta atar.\n{item:275043} sokakların hemen batısında: dövüşçüleri (elit, 41-45) yalnızca bir maçta dövüşür, bu yüzden onlara bulaşma.",
-
-	-- Step 78: Dunston Willis
-	-- {npc:259057} Dunston Willis · {area:16726} Bolder'ok
-	["Free him, then get him out: {npc:259057} fights his way out of {area:16726}, and you keep the ogres off him. If he falls, take the quest from him again."] = "Onu serbest bırak, sonra dışarı çıkar: {npc:259057} {area:16726}'tan dövüşerek çıkar, sen de ogre'ları ondan uzak tutarsın. Ölürse görevi ondan yeniden al.",
-	-- {npc:259057} Dunston Willis · {area:16726} Bolder'ok
-	["help {npc:259057} break out of {area:16726}"] = "{npc:259057}'in {area:16726}'tan kaçmasına yardım et",
-
-	-- Step 79: Finish the Beast Entrails
-	-- {item:268632} Beast Entrails
-	["Finish the {item:268632}"] = "{item:268632} toplamayı bitir",
-	-- {npc:259758} Gul'gash
-	["South-east out of the hills towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "Tepelerden güneydoğuya, limana doğru in: rıhtımın kuzeyindeki kumsalda bulunan shore crawler'lar bağırsak için en hızlısı. {npc:259758} da bu kumsala iner.",
-
-	-- Step 80: Powderfuse Port
-	["Down to the port."] = "Limana in.",
-	-- {quest:95267} The Monster Surfaces · {npc:257001} Old Rot-Chum
-	["{quest:95267}: a big beast in the shallows south-west of the port, near {npc:257001}, the elite"] = "{quest:95267}: limanın güneybatısındaki sığ sularda, elit {npc:257001} yakınında büyük bir canavar",
-
-	-- Step 81: The Monster Surfaces
-	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
-	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "{npc:260244} yalnızca yemle çağrıldığında, limanın güneybatısındaki sığ sularda yüzeye çıkar. Elit {npc:257001} hemen yakındaki kıyıda dolaşır.",
-	-- {item:268633} Sea Monster's Head
-	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}, Threshadon'u çağırdığında yüzeye çıktığı yerde",
-
-	-- Step 83: The meadows
-	["The meadows"] = "Çayırlar",
-	-- {npc:263367} Sleebo Fizzlespout
-	["West of the port, the wildflowers grow in the meadows below {npc:263367}'s workshop."] = "Limanın batısında, kır çiçekleri {npc:263367}'un atölyesinin aşağısındaki çayırlarda yetişir.",
-
-	-- Step 84: Farholde Keep
-	-- {area:16724} Farholde Keep · {npc:257558} Demar Brant
-	["South-west across the plains to {area:16724}: {npc:257558} in the keep at the east end."] = "Ovayı geçerek güneybatıya, {area:16724}'e git: {npc:257558} doğu ucundaki kalede.",
-
-	-- Step 85: Demar Brant
-	-- {quest:94887} Saving Marshal Ryan
-	["{quest:94887}: for later in this guide"] = "{quest:94887}: bu rehberin ilerisi için",
-
-	-- Step 88: Brother Lowley
-	-- {npc:263613} Brother Lowley · {npc:262031} Sister Rowland
-	["{npc:263613} tends the wounded beside the barracks: bandage three of his soldiers, then he has a note for {npc:262031} in the cathedral."] = "{npc:263613} kışlanın yanında yaralılarla ilgilenir: askerlerinden üçünü sar, ardından katedraldeki {npc:262031} için bir notu olur.",
-	-- {item:272126} Makeshift Bandages
-	-- plural, as words: Wounded Soldiers = {npc:263614} Wounded Soldier
-	["{item:272126}, on the Wounded Soldiers beside him"] = "{item:272126}, yanındaki Wounded Soldiers üzerinde",
-
-	-- Step 89: Farholde Keep, the west side
+	-- Step 102: Powderfuse Port
 	-- {area:16724} Farholde Keep
-	["{area:16724}, the west side"] = "{area:16724}, batı tarafı",
-	-- {npc:263089} Tessa Dawnbright · {npc:259859} Wheatley
-	["West through the keep: {npc:263089} by the orchard, then the cathedral and {npc:259859} south of the inn if you have their errands."] = "Kalenin içinden batıya: meyve bahçesinin yanındaki {npc:263089}, sonra işlerini aldıysan katedral ve hanın güneyindeki {npc:259859}.",
+	["Down to the port to hand in Whizzbuzz's ship jobs, then head back to {area:16724} (your Hearthstone is set at {area:16724}'s inn)."] = "",
 
-	-- Step 90: Sister Rowland
-	-- {quest:96084} Something's in the Water
-	["{quest:96084}: for later in this guide"] = "{quest:96084}: bu rehberin ilerisi için",
+	-- Step 103: Farholde Keep
+	-- {area:16724} Farholde Keep · {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall
+	["Your Hearthstone is set at {area:16724}'s inn: hearth back to the inn, then turn in to {npc:260070} on the way in and {npc:257558} and {npc:257591} in the keep."] = "",
 
-	-- Step 92: Something's in the Water
-	-- {area:16729} Terral's Watch · {npc:262031} Sister Rowland
-	["North past {area:16729}: fill {npc:262031}'s phial in the marsh water north-east of the tower."] = "{area:16729}'ı geçerek kuzeye git: {npc:262031}'ın şişesini kulenin kuzeydoğusundaki bataklık suyunda doldur.",
-
-	-- Step 93: Terral's Watch
-	-- {npc:259352} Watcher Cornelius
-	["{npc:259352}'s tower."] = "{npc:259352}'un kulesi.",
-
-	-- Step 95: Turner's Logging Camp
-	-- {area:16736} Turner's Logging Camp · {npc:263380} Ghostmaw
-	-- plural, as words: Peasant Woodpiles = {object:645516} Peasant Woodpile
-	["West across the river to {area:16736}: the Peasant Woodpiles around the camp give the wood bundles.\nCareful: {npc:263380}, an elite (level 42), prowls the river by the camp: if he comes your way, back off and let him pass."] = "Nehrin karşısına, batıya, {area:16736}'e git: kampın çevresindeki Peasant Woodpiles odun demetlerini verir.\nDikkat: elit {npc:263380} (42. seviye) kampın yanındaki nehirde dolaşır: sana doğru gelirse geri çekil ve geçmesine izin ver.",
-
-	-- Step 96: The Western Front
-	-- {npc:256881} Overlord Kilgar
-	-- plural, as words: Twilight Champions = {npc:256799} Twilight Champion · Twilight Enforcers = {npc:256800} Twilight Enforcer
-	["Careful: the Western Front is written for level 44 and up. Its Twilight Champions are 43-44 and its Thralls 44, Twilight Enforcers (elites, 45) patrol through the camps, and {npc:256881} (46, elite) is for a group only. Below 44, top up on the Eastsea pirates by the port first, or come back with a friend."] = "Dikkat: Western Front 44. seviye ve üstü için yazıldı. Twilight Champions 43-44, Thralls 44; elit Twilight Enforcers (45) kamplarda devriye gezer, {npc:256881} (46, elit) ise yalnızca grup içindir. 44'ün altındaysan önce limanın yanındaki Eastsea korsanlarında XP topla ya da bir arkadaşınla geri gel.",
-
-	-- Step 97: Sergeant Riftan
-	-- {area:16685} Twilight's Shroud · {npc:258023} Sergeant Riftan
-	["North up the long valley towards {area:16685}: {npc:258023} holds a small camp below the Twilight cult's fortress."] = "Uzun vadiden kuzeye, {area:16685}'a doğru git: {npc:258023}, Twilight tarikatının kalesinin aşağısında küçük bir kampı tutuyor.",
-
-	-- Step 98: The Twilight camps
-	["The Twilight camps"] = "Twilight kampları",
-	-- {npc:258652} Twilight Thrall · {npc:257591} Ashe Amberhall · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg
-	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout · Twilight Enforcers = {npc:256800} Twilight Enforcer
-	["The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them."] = "Tarikatın kampları Riftan'ın kuzeyindeki ve batısındaki vadiyi doldurur. Esir Farholde Scouts'ı buldukça serbest bırak ve {npc:257591} için bir {npc:258652} öldür: verdiği ruh taşı onun ruhunu alır. Elit Twilight Enforcers (45. seviye) kamplarda devriye gezer: her çekişten önce nereden geçtiklerine bak. {npc:256881} ve {npc:256891} (elit, 46) vadinin başındaki kaleyi tutar: tarikatçıları onlardan uzağa çek.",
-	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout
-	["free five captive Farholde Scouts"] = "beş esir Farholde Scout'u serbest bırak",
-	-- {npc:258652} Twilight Thrall
-	["kill a {npc:258652}"] = "bir {npc:258652} öldür",
-
-	-- Step 99: Marshal Ryan
-	-- {npc:257250} Marshal Ryan · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg
-	["{npc:257250} lies wounded among the camps at the valley's western edge.\nCareful: {npc:256881} and {npc:256891} (elites, 46) hold the fortress north of him: come at Ryan from the south."] = "{npc:257250} vadinin batı kenarındaki kampların arasında yaralı yatıyor.\nDikkat: {npc:256881} ve {npc:256891} (elit, 46) onun kuzeyindeki kaleyi tutar: Ryan'a güneyden yaklaş.",
-	-- {npc:257250} Marshal Ryan
-	["find {npc:257250} and talk to him"] = "{npc:257250}'ı bul ve onunla konuş",
-	-- {quest:94892} Dying Wish · {npc:257558} Demar Brant · {area:16724} Farholde Keep
-	["{quest:94892}: for {npc:257558} in {area:16724}"] = "{quest:94892}: {area:16724}'teki {npc:257558} için",
-
-	-- Step 100: The ogre mine
-	["The ogre mine"] = "Ogre madeni",
-	-- plural, as words: Twilight Subjugators = {npc:260996} Twilight Subjugator · Twilight Enforcers = {npc:256800} Twilight Enforcer
-	["North of the camps the cult works ogre miners in a mine, driven by the Twilight Subjugators.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you."] = "Kampların kuzeyinde tarikat, Twilight Subjugators'ın gözetiminde ogre madencileri bir madende çalıştırır.\nDikkat: Elit Twilight Enforcers (45. seviye) kamplardaki devriyeleri sırasında maden ağzının önünden geçer. İçeri girmeden önce birinin geçmesini bekle ve madencileri ve Subjugators'ı dışarıya, kendine çek.",
-
-	-- Step 102: Bring Me His Head
-	-- {npc:256881} Overlord Kilgar
-	["{npc:256881} is an elite (level 46) in the fortress at the head of the valley, with the Enforcers around him: grouping up is advised."] = "{npc:256881}, vadinin başındaki kalede, çevresindeki Enforcers ile birlikte duran elit bir yaratık (46. seviye): grup kurman önerilir.",
-	-- {quest:94891} News to Farholde · {npc:257591} Ashe Amberhall
-	["{quest:94891}: for {npc:257591}"] = "{quest:94891}: {npc:257591} için",
-
-	-- Step 103: Back to Farholde Keep
-	-- {area:16724} Farholde Keep
-	["Back to {area:16724}"] = "{area:16724}'e dönüş",
-	-- {area:16724} Farholde Keep
-	["The hearthstone is bound at {area:16724}'s inn."] = "Hearthstone'un {area:16724}'in hanına bağlı.",
-
-	-- Step 104: Farholde Keep
-	-- {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall
-	["From the inn: {npc:260070} on the way in, then {npc:257558} and {npc:257591} in the keep."] = "Handan: içeri girerken {npc:260070}, sonra kalede {npc:257558} ve {npc:257591}.",
-
-	-- Step 106: Demar Brant
+	-- Step 105: Demar Brant
 	-- {quest:94893} Delivering Closure · {npc:278088} Abigail Lawson · {zone:1453} Stormwind
 	["{quest:94893}: for {npc:278088} in {zone:1453}"] = "{quest:94893}: {zone:1453}'deki {npc:278088} için",
 
-	-- Step 107: The Twilight Threat
+	-- Step 106: The Twilight Threat
 	-- {npc:257558} Demar Brant · {npc:1748} Highlord Bolvar Fordragon · {object:2117} Stormwind Keep
 	["{npc:257558}: Kilgar's head for {npc:1748} in {object:2117}"] = "{npc:257558}: Kilgar'ın kafası, {object:2117} içindeki {npc:1748} için",
 
-	-- Step 108: Sister Rowland
+	-- Step 107: Sister Rowland
 	-- {npc:262031} Sister Rowland
 	["{npc:262031}, in the cathedral at the keep's south-west corner."] = "{npc:262031}, kalenin güneybatı köşesindeki katedralde.",
 
-	-- Step 109: Stormwind
+	-- Step 108: Stormwind
 	-- {npc:257087} Gretchen Mayberry · {zone:1453} Stormwind · {npc:278088} Abigail Lawson · {object:2098} Cathedral Square
 	["{npc:257087} flies to {zone:1453}. {npc:278088} waits in the {object:2098}."] = "{npc:257087} seni {zone:1453}'e uçurur. {npc:278088} {object:2098}'de bekliyor.",
 
-	-- Step 111: Train before the Badlands
+	-- Step 110: Train before the Badlands
 	-- {zone:1418} Badlands
 	["Train before the {zone:1418}"] = "{zone:1418} öncesi eğitim al",
 	-- {zone:2548} Riverglades · {zone:1418} Badlands · {zone:1425} Hinterlands · {npc:257087} Gretchen Mayberry · {zone:1453} Stormwind
 	["No class trainer stands in the {zone:2548}, and the {zone:1418} & {zone:1425} guide passes none: {npc:257087} flies to {zone:1453}, where you train before you go on."] = "{zone:2548} bölgesinde sınıf eğitmeni yok, {zone:1418} & {zone:1425} rehberi de hiçbirinin yanından geçmez: {npc:257087} seni {zone:1453}'e uçurur, devam etmeden önce orada eğitim al.",
 
-	-- Step 112: Your class trainer
+	-- Step 111: Your class trainer
 	["Your class trainer"] = "Sınıf eğitmenin",
 	-- {zone:2548} Riverglades · {zone:1453} Stormwind
 	["No class trainer stands in the {zone:2548}: train here in {zone:1453} before you fly on."] = "{zone:2548} bölgesinde sınıf eğitmeni yok: uçmadan önce burada, {zone:1453}'de eğitim al.",
 
-	-- Step 113: Stormwind flight master
+	-- Step 112: Stormwind flight master
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453} uçuş ustası",
 
-	-- Step 114: Shaman trainer
+	-- Step 113: Shaman trainer
 	["Shaman trainer"] = "Shaman eğitmeni",
 	-- {zone:2548} Riverglades · {zone:1453} Stormwind · {zone:1418} Badlands · {zone:1425} Hinterlands · {area:1537} Ironforge · {area:144} Thelsamar
 	["No shaman trainer stands in the {zone:2548} or in {zone:1453}, and the {zone:1418} & {zone:1425} guide passes none: fly to {area:1537} and train there; {area:144} is a short flight on."] = "{zone:2548} bölgesinde de {zone:1453}'de de shaman eğitmeni yok, {zone:1418} & {zone:1425} rehberi de hiçbirinin yanından geçmez: {area:1537}'a uç ve orada eğitim al; {area:144} oradan kısa bir uçuş.",
 
-	-- Step 115: Leave Stormwind
+	-- Step 114: Leave Stormwind
 	-- {zone:1453} Stormwind
 	["Leave {zone:1453}"] = "{zone:1453}'den ayrıl",
 	-- {zone:1418} Badlands · {zone:1432} Loch Modan · {area:144} Thelsamar · {zone:1453} Stormwind · {object:2096} Trade District
 	["The next guide starts in the {zone:1418}, south of {zone:1432}: fly to {area:144}. {zone:1453}'s gryphon master stands in the {object:2096}."] = "Sonraki rehber {zone:1432}'ın güneyindeki {zone:1418} bölgesinde başlıyor: {area:144}'a uç. {zone:1453}'in grifon ustası {object:2096}'te durur.",
 
-	-- Step 116: Loch Modan
+	-- Step 115: Loch Modan
 	-- {area:144} Thelsamar · {zone:1455} Ironforge · {area:2257} Deeprun Tram · {zone:1453} Stormwind · {zone:1426} Dun Morogh · {zone:1432} Loch Modan
 	["No flight path to {area:144} yet: go to {zone:1455} (by the {area:2257} from {zone:1453}), ride out of its gates east through {zone:1426} and the tunnel into {zone:1432}, and on along the road to {area:144}."] = "Henüz {area:144} uçuş noktan yoksa: {zone:1453}'den {area:2257} ile {zone:1455}'a git, kapılarından çıkıp doğuya, {zone:1426} üzerinden ve tünelden {zone:1432} bölgesine geç, sonra yol boyunca {area:144}'a devam et.",
 
-	-- Step 117: Fly to Thelsamar
+	-- Step 116: Fly to Thelsamar
 	-- {area:144} Thelsamar
 	["Fly to {area:144}"] = "{area:144}'a uç",
 	-- {zone:1418} Badlands · {zone:1432} Loch Modan · {area:144} Thelsamar
 	["The next guide starts in the {zone:1418}, south of {zone:1432}: fly to {area:144}."] = "Sonraki rehber {zone:1432}'ın güneyindeki {zone:1418} bölgesinde başlıyor: {area:144}'a uç.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to the port."] = "Limana geri dön.",
+	-- ["Back to {area:16724}"] = "{area:16724}'e dönüş",
+	-- ["Before the second wave: its raiders (44-45), bombardiers (43-44) and {quest:95124}'s ships after them (45) are more than a level over you below 44. Top up on the first camp's buccaneers and musketeers (41-43) at its south-west end, away from the port. {npc:259758}, a rare elite of level 49, roams these cliffs: if you see him, keep well away. Or, with a group, run the {area:1517} dungeon instead."] = "İkinci dalgadan önce: akıncıları (44-45), bombacıları (43-44) ve onlardan sonra {quest:95124}'nın gemileri (45), 44'ün altındaysan senden bir seviyeden fazla yüksek. İlk kampın limandan uzaktaki güneybatı ucunda buccaneer ve musketeer'larla (41-43) XP topla. 49. seviye nadir bir elit olan {npc:259758} bu uçurumlarda dolaşır: onu görürsen çok uzak dur. Ya da bir grupla bunun yerine {area:1517} zindanını yap.",
 	-- ["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks; {npc:263120}, {npc:255894} and {npc:259962} are at the inn, and {npc:259961} works the north pier. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "Yol boyunca doğuya, goblinlerin limanı {area:16727}'a in. {npc:255897} rıhtımın batı ucunda bir tezgâh işletir; {npc:263120}, {npc:255894} ve {npc:259962} handa, {npc:259961} ise kuzey iskelede çalışır. Zizplink'in içkisi için limandaki tüccarların sattığı üç şey gerekir: balık yemini {npc:260487} satar, yağ çözücüyü ve eski zehri de {npc:255897}'ın tezgâhının yanındaki {npc:260565} ile {npc:260560} satar.",
+	-- ["From the inn: {npc:260070} on the way in, then {npc:257558} and {npc:257591} in the keep."] = "Handan: içeri girerken {npc:260070}, sonra kalede {npc:257558} ve {npc:257591}.",
+	-- ["Level 44 on the Eastsea pirates"] = "Eastsea korsanlarında 44. seviyeye",
+	-- ["North along the coast from the port: the Eastsea raiders and bombardiers have dug in on the slopes west of the buccaneers' camp, among their powder kegs. They stand close together: pull them one at a time. {npc:259758}, a rare elite of level 49, roams these cliffs and the beach below: if you see him, keep well away."] = "Limandan kıyı boyunca kuzeye: Eastsea akıncıları ve bombacıları buccaneer kampının batısındaki yamaçlarda, barut fıçılarının arasında mevzilenmiş. Birbirlerine yakın dururlar: onları tek tek çek. 49. seviye nadir bir elit olan {npc:259758}, bu uçurumlarda ve aşağıdaki kumsalda dolaşır: onu görürsen çok uzak dur.",
+	-- ["North of the camps the cult works ogre miners in a mine, driven by the Twilight Subjugators.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you."] = "Kampların kuzeyinde tarikat, Twilight Subjugators'ın gözetiminde ogre madencileri bir madende çalıştırır.\nDikkat: Elit Twilight Enforcers (45. seviye) kamplardaki devriyeleri sırasında maden ağzının önünden geçer. İçeri girmeden önce birinin geçmesini bekle ve madencileri ve Subjugators'ı dışarıya, kendine çek.",
 	-- ["One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home."] = "Benjy'nin atlarından biri çiftliği geçip nehir boyunca kuzeye kaçtı. Ona yemi ver, sonra onu eve götür.",
+	-- ["South-east out of the hills towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "Tepelerden güneydoğuya, limana doğru in: rıhtımın kuzeyindeki kumsalda bulunan shore crawler'lar bağırsak için en hızlısı. {npc:259758} da bu kumsala iner.",
+	-- ["The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them."] = "Tarikatın kampları Riftan'ın kuzeyindeki ve batısındaki vadiyi doldurur. Esir Farholde Scouts'ı buldukça serbest bırak ve {npc:257591} için bir {npc:258652} öldür: verdiği ruh taşı onun ruhunu alır. Elit Twilight Enforcers (45. seviye) kamplarda devriye gezer: her çekişten önce nereden geçtiklerine bak. {npc:256881} ve {npc:256891} (elit, 46) vadinin başındaki kaleyi tutar: tarikatçıları onlardan uzağa çek.",
+	-- ["The hearthstone is bound at {area:16724}'s inn."] = "Hearthstone'un {area:16724}'in hanına bağlı.",
+	-- ["West from the northern ship, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "Kuzeydeki gemiden batıya, sırta tırman: Rotflesh Mushrooms, Twilight ogre'larının kampına yakın, kayaların arasında yetişir. Sırttaki Mature Paletusks da bağırsak verir.",
+	-- ["free five captive Farholde Scouts"] = "beş esir Farholde Scout'u serbest bırak",
+	-- ["grind on {npc:257901}"] = "{npc:257901} keserek XP topla",
+	-- ["{quest:94885}: only if a cultist dropped the log"] = "{quest:94885}: yalnızca bir tarikatçı defteri düşürdüyse",
+	-- ["{quest:94887}: for later in this guide"] = "{quest:94887}: bu rehberin ilerisi için",
+	-- ["{quest:95267}: a big beast in the shallows south-west of the port, near {npc:257001}, the elite"] = "{quest:95267}: limanın güneybatısındaki sığ sularda, elit {npc:257001} yakınında büyük bir canavar",
 }

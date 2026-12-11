@@ -35,42 +35,23 @@ return {
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454}的飛行管理員",
 
-	-- Step 5: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache
-	["Fly to {area:1099}"] = "飛往{area:1099}",
+	-- Step 5: Fly to Brackenwall Village
+	-- {area:496} Brackenwall Village
+	["Fly to {area:496}"] = "飛往{area:496}",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "{zone:1456}飛行管理員",
 
-	-- Step 6: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris
-	["Fly to {area:1099} (or hearth there, if your hearthstone is ready: it is still bound there from the {zone:1444} & {zone:1446} guide)."] = "",
-
-	-- Step 7: Camp Mojache
-	-- {zone:1425} Hinterlands
-	-- was: ["for the {zone:1425} owlbeasts, around level 48"] = "之後給{zone:1425}的梟獸，約48級"
-	["for the {zone:1425} owlbeasts, around level 49"] = "",
-
-	-- Step 8: Fly to Brackenwall Village
-	-- {area:496} Brackenwall Village
-	["Fly to {area:496}"] = "飛往{area:496}",
-	-- {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village
-	["No Muisek vessel to bring Uzer'i (you didn't take the {zone:1444} & {zone:1446} guide's chain): fly from here straight to {area:496}."] = "",
-
-	-- Step 9: Fly to Brackenwall Village
-	-- {area:1099} Camp Mojache
-	["{area:1099} flight master"] = "{area:1099}飛行管理員",
-
-	-- Step 10: Brackenwall Village
+	-- Step 7: Brackenwall Village
 	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
 	["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}、{npc:4502}和{npc:4501}（在地下）都在村裡；他們的任務是這一趟去{area:511}要做的。",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "{npc:4501}，在地下",
 
-	-- Step 11: Dustwallow Marsh
+	-- Step 8: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
 	["The {object:2555}"] = "{object:2555}",
 
-	-- Step 12: The Musty Scroll
+	-- Step 9: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["Ride south-west to the {object:2555}."] = "向西南騎往{object:2555}。",
 	-- {object:2555} Musty Scroll
@@ -78,16 +59,16 @@ return {
 	-- {area:498} Bloodfen Burrow
 	["Inside {area:498}"] = "在{area:498}內部",
 
-	-- Step 13: The Musty Scroll
+	-- Step 10: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["The {object:2555} lies to the south-west."] = "{object:2555}在西南方。",
 
-	-- Step 14: Mudsprocket
+	-- Step 11: Mudsprocket
 	["Mudsprocket"] = "泥鏈營地",
 	-- {object:2555} Musty Scroll · {area:511} Wyrmbog · {npc:270723} Drazzit Dripvalve · {npc:270727} Gizzix Grimegurgle · {item:280092} Wyrmtail
 	["South-east from the {object:2555} to Mudsprocket, the goblin camp at the {area:511}'s western edge: {npc:270723} and {npc:270727} stand together in the camp. Their whelps, scales and {item:280092} come on the same {area:511} loop as Brackenwall's quests."] = "從{object:2555}向東南前往{area:511}西緣的哥布林營地泥鏈營地：{npc:270723}和{npc:270727}一起站在營地裡。他們要的雛龍、鱗片和{item:280092}在與蕨牆村任務相同的{area:511}路線上。",
 
-	-- Step 15: The Dragonmurk: kill these as you meet them
+	-- Step 12: The Dragonmurk: kill these as you meet them
 	-- {area:510} The Dragonmurk
 	["{area:510}: kill these as you meet them"] = "{area:510}：遇到就殺",
 	-- {area:511} Wyrmbog · {item:280092} Wyrmtail
@@ -96,30 +77,30 @@ return {
 	["{npc:4329} walks around {area:510}: look inside the circle on the map"] = "{npc:4329}在{area:510}一帶走動：檢視地圖上的圓圈範圍",
 	["Below ground"] = "地下",
 
-	-- Step 16: Mudsprocket
+	-- Step 13: Mudsprocket
 	["Back to Mudsprocket before you ride north."] = "向北騎行之前先回泥鏈營地。",
 
-	-- Step 17: Brackenwall Village
+	-- Step 14: Brackenwall Village
 	["Ride back north to Brackenwall."] = "向北騎回蕨牆村。",
 
-	-- Step 18: Onyxia's eggs
+	-- Step 15: Onyxia's eggs
 	["Onyxia's eggs"] = "奧妮克希亞的蛋",
 	-- {area:511} Wyrmbog
 	["The Eggs of Onyxia lie in the dragon caves in the {area:511}'s south-east, guarded by the scalebanes; smash five."] = "奧妮克希亞的蛋在{area:511}東南部的龍穴中，由火鬃守衛看守；砸碎五個。",
 
-	-- Step 19: Muckshell crabs
+	-- Step 16: Muckshell crabs
 	["Muckshell crabs"] = "",
 	-- plural, as words: Muckshell Razorclaws = {npc:4405} Muckshell Razorclaw
 	["On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for."] = "",
 
-	-- Step 20: Level 45.37
+	-- Step 17: Level 45.37
 	["Level 45.37"] = "等級45.37",
 	-- {npc:4500} Overlord Mok'Morokk · {area:511} Wyrmbog · {area:978} Zul'Farrak
 	["{npc:4500}'s challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the {area:511}'s northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the {area:978} dungeon instead."] = "回到蕨牆村後，{npc:4500}的挑戰需要三人隊伍。單人的話，在騎回北邊之前，先在{area:511}北緣這裡刷火鬃斥候到45.37級，這樣就不用再下來一趟。或者，有隊伍的話，改去打{area:978}地城。",
 	-- {npc:4329} Firemane Scout
 	["grind on {npc:4329}"] = "刷{npc:4329}",
 
-	-- Step 21: Brackenwall Village
+	-- Step 18: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
 	["{npc:4791}: the {item:5942}"] = "",
 	-- {npc:4047} Zor Lonetree · {zone:1454} Orgrimmar · {zone:1447} Azshara
@@ -127,9 +108,16 @@ return {
 	-- {quest:3128} Natural Materials · {zone:1444} Feralas
 	["Keep {quest:3128} and Improved Quality: {zone:1444}' sprites, hippogryphs, Zorbin's coast and the Rage Scar yetis come on your {zone:1444} loop at about 51, with the Muisek chain."] = "",
 
-	-- Step 22: Challenge Overlord Mok'Morokk
+	-- Step 19: Challenge Overlord Mok'Morokk
 	-- {quest:1173} Challenge Overlord Mok'Morokk · {npc:4500} Overlord Mok'Morokk · {npc:4501} Draz'Zilb
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:1173} needs a group of 3. Skip it if you are alone: the route has you grind the XP back.\n{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "這些是精英怪：建議組隊，找人一起做。{quest:1173}需要3人小隊。單人可以跳過：本路線會安排你把經驗刷回來。\n{npc:4500}是精英：建議組隊。把他打到認輸，然後向{npc:4501}覆命。",
+
+	-- Step 20: Camp Mojache
+	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:976} Gadgetzan
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then the {zone:1446} guide flies straight to {area:976}."] = "",
+	-- {zone:1425} Hinterlands
+	-- was: ["for the {zone:1425} owlbeasts, around level 48"] = "之後給{zone:1425}的梟獸，約48級"
+	["for the {zone:1425} owlbeasts, around level 49"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:75}: the Atal'ai artifacts lie in the water and on the banks of the {quest:1424}."] = "向東經過{area:75}：阿塔萊的文物在{quest:1424}的水中和岸邊。",
@@ -137,6 +125,7 @@ return {
 	-- ["Coming from Stranglethorn, you carry these already. Starting here: {npc:5591} stands inside {area:75}'s great hall and {npc:1443} on its top floor."] = "從荊棘谷過來的話，你已經帶著這些了。從這裡開始：{npc:5591}在{area:75}的大廳裡，{npc:1443}在它的頂層。",
 	-- ["Dragon caves"] = "龍穴",
 	-- ["East through the {area:511}: the Firemane scouts and ash tails roam its northern edge with the Searing hatchlings and whelps; the scalebanes guard the dragon caves further south-east. Mok'Morokk's snuff, grog and strongbox lie in the dragonkin camps."] = "向東穿過{area:511}：火鬃斥候和火鬃灰尾龍人與灼熱龍崽、灼熱雛龍一起在它北緣遊蕩；碎鱗者守護著更東南的龍穴。莫格穆洛克的鼻菸、烈酒和保險箱都在龍人營地裡。",
+	-- ["Fly to {area:1099}"] = "飛往{area:1099}",
 	-- ["Fly to {area:75}"] = "飛往{area:75}",
 	-- ["Fly to {object:3202}"] = "飛往{object:3202}",
 	-- ["Follow the road south-east to the small Horde post on the shore. {npc:5592} takes the crocolisk flanks from the last swamp visit."] = "沿路向東南到岸邊的小部落崗哨。{npc:5592}會收下上次在沼澤打到的鱷魚腹肉。",
@@ -194,6 +183,7 @@ return {
 	-- ["for the {zone:1425} owlbeasts, around level 48"] = "之後給{zone:1425}的梟獸，約48級",
 	-- ["for the {zone:1425}, around level 50"] = "給{zone:1425}，約50級時",
 	-- ["the {item:8523} from these errands: keep it, Tanaris Field Sampling hands it back in {area:976}"] = "這些差事給{item:8523}：留著，塔納利斯野外取樣會在{area:976}還給你",
+	-- ["{area:1099} flight master"] = "{area:1099}飛行管理員",
 	-- ["{area:1108}: kill these as you meet them"] = "{area:1108}：遇到就殺",
 	-- ["{area:2403}: kill these as you meet them"] = "{area:2403}：遇到就殺",
 	-- ["{area:496} flight master"] = "{area:496}飛行管理員",

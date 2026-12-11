@@ -422,17 +422,7 @@ return {
 	-- {npc:3432} Mankrik · {npc:3430} Mangletooth · {item:5075} Blood Shard
 	["Back north into the Bristleback camps. Any Bristleback can drop a tusk for {npc:3432}, so collect them while you kill these for {npc:3430}. Keep one {item:5075}."] = "De vuelta al norte, a los campamentos Lomopelo. Cualquier Lomopelo puede soltar un colmillo para {npc:3432}, así que júntalos mientras matas a estos para {npc:3430}. Guarda un {item:5075}.",
 
-	-- Step 93: Level 20
-	["Level 20"] = "Nivel 20",
-	-- {zone:1454} Orgrimmar · {area:1700} Agama'gor · {area:718} Wailing Caverns
-	-- plural, as words: Bristleback Geomancers = {npc:3263} Bristleback Geomancer
-	["{zone:1454}'s level 20 class quests come right after the Crossroads, and they are offered only from 20. Still short of 20? The Bristleback Geomancers (19-20) hold {area:1700} around you: kill them until level 20. Or, with a group, run the {area:718} dungeon instead."] = "Las misiones de clase de nivel 20 de {zone:1454} llegan justo después del Cruce, y solo se ofrecen a partir del nivel 20. ¿Aún no eres nivel 20? Las Geománticas Erizapúas (19-20) ocupan {area:1700} a tu alrededor: mátalas hasta llegar a nivel 20. O, con un grupo, haz la mazmorra de {area:718}.",
-	-- plural, as words: Bristleback Geomancers = {npc:3263} Bristleback Geomancer
-	["Bristleback Geomancers"] = "Geománticas Erizapúas",
-	-- {npc:3263} Bristleback Geomancer
-	["grind on {npc:3263}"] = "farmea {npc:3263}",
-
-	-- Step 94: The Crossroads
+	-- Step 93: The Crossroads
 	-- {area:458} Gold Road · {npc:3448} Tonga Runetotem · {npc:3432} Mankrik · {npc:3428} Korran · {item:5075} Blood Shard · {npc:3430} Mangletooth · {area:378} Camp Taurajo
 	["North up the {area:458} to the Crossroads: {npc:3448} at the south gate, {npc:3432} by the inn, {npc:3428} west of the north gate. Keep the {item:5075}: {npc:3430} takes it on the next stop in {area:378}."] = "Sube al norte por {area:458} hasta el Cruce: {npc:3448} en la puerta sur, {npc:3432} junto a la posada y {npc:3428} al oeste de la puerta norte. Guarda {item:5075}: {npc:3430} lo recibe en la próxima parada en {area:378}.",
 	-- {npc:3448} Tonga Runetotem · {area:387} Lushwater Oasis · {npc:3396} Hezrul Bloodmark · {zone:1454} Orgrimmar
@@ -443,82 +433,21 @@ return {
 	-- {npc:3428} Korran · {quest:868} Egg Hunt · {zone:1413} The Barrens
 	["{npc:3428}'s {quest:868} waits for this guide's last Crossroads stop: its eggs come on the next {zone:1413} guide's walk south, at about 25."] = "{quest:868} de {npc:3428} espera a la última parada de esta guía en el Cruce: sus huevos están en el recorrido hacia el sur de la siguiente guía de {zone:1413}, hacia el nivel 25.",
 
-	-- Step 95: Fly to Orgrimmar
-	-- {area:1637} Orgrimmar
-	["Fly to {area:1637}"] = "Vuela a {area:1637}",
-	-- {area:1637} Orgrimmar · {npc:3615} Devrak
-	["Train your level 20 ranks in {area:1637} now: fly from {npc:3615} on the Crossroads' tower."] = "Entrena ahora tus rangos de nivel 20 en {area:1637}: vuela desde {npc:3615}, en la torre del Cruce.",
+	-- Step 94: Ishamuhale
+	-- {area:392} Ratchet · {quest:882} Ishamuhale · {item:10338} Fresh Zhevra Carcass · {object:147538} Dead Tree (no name in this language: may be words)
+	-- was: ["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "{quest:882}, un gran raptor Solescama, solo acude a una presa fresca: saquea {item:10338} de una zhebra y úsalo en {object:147538}, al noroeste de {area:392} y al norte del camino al Cruce, y prepárate para cuando llegue."
+	["Head east from the Crossroads toward {area:392}. {quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, lay it at the {object:147538} north-west of {area:392}, north of the road, and be ready when he arrives."] = "",
+	-- {item:10338} Fresh Zhevra Carcass
+	-- plural, as words: Zhevra Chargers = {npc:3426} Zhevra Charger
+	["{item:10338}, from any zhevra; Zhevra Chargers graze around the tree"] = "{item:10338}, de cualquier zhebra; los destreros zhebra pastan alrededor del árbol",
+	-- {object:147538} Dead Tree (no name in this language: may be words) · {quest:882} Ishamuhale
+	["At the {object:147538}: summons {quest:882}"] = "En {object:147538}: invoca a {quest:882}",
 
-	-- Step 96: Orgrimmar
-	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
-	["{npc:3354} is in the {object:172958}, {npc:5892} in the {object:172957}."] = "{npc:3354} está en {object:172958}, {npc:5892} en {object:172957}.",
+	-- Step 95: Ratchet
+	-- {npc:3446} Mebok Mizzyrix · {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
+	["{npc:3446}: {object:19541} along the {area:1076} at the end of this guide"] = "",
 
-	-- Step 97: Valley of Honor
-	-- {quest:3923} Rilli Greasygob · {object:172958} Valley of Honor
-	["{quest:3923} stands by the {object:172958}'s water, east of the Drag."] = "{quest:3923} está junto al agua de {object:172958}, al este de la Calle Mayor.",
-
-	-- Step 98: Shenthul
-	-- {quest:2458} Deep Cover · {npc:7233} Taskmaster Fizzule · {area:382} Sludge Fen
-	["{quest:2458}: {npc:7233}, by the {area:382} on the next guide's walk north"] = "{quest:2458}: {npc:7233}, junto a {area:382}, en el camino al norte de la siguiente guía",
-
-	-- Step 99: Orgrimmar class quests
-	-- {zone:1454} Orgrimmar
-	["{zone:1454} class quests"] = "Misiones de clase en {zone:1454}",
-	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
-	["{npc:6018} stands in the {object:172961} on the city's west side."] = "{npc:6018} está en {object:172961}, en el lado oeste de la ciudad.",
-
-	-- Step 100: Gan'rul Bloodeye
-	-- {object:172960} Cleft of Shadow · {object:172982} Valley of Strength
-	["The {object:172960} is the canyon under the {object:172982}."] = "{object:172960} es el cañón bajo {object:172982}.",
-	-- {npc:5909} Cazul
-	["{npc:5909}, a few steps away"] = "{npc:5909}, a unos pasos",
-
-	-- Step 101: Ur'kyo
-	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
-	["{npc:6018} stands in the {object:172961}, on the city's west side."] = "{npc:6018} está en {object:172961}, en el lado oeste de la ciudad.",
-	-- {npc:6018} Ur'kyo · {npc:4606} Aelthalyste · {zone:1458} Undercity
-	["{npc:6018}: {npc:4606} in the {zone:1458}, two guides on"] = "{npc:6018}: {npc:4606} en {zone:1458}, dos guías más adelante",
-
-	-- Step 103: Thunder Bluff
-	-- {npc:246344} Alodan the Hopeful · {area:1638} Thunder Bluff · {zone:1454} Orgrimmar · {area:378} Camp Taurajo · {zone:1412} Mulgore · {npc:2995} Tal
-	["Train your level 20 ranks: {npc:246344} teaches Paladins in {area:1638}; {zone:1454} has no Paladin trainer. You have no flight path there yet: fly to {area:378}, head west through {zone:1412} and up a lift, and take the flight path from {npc:2995} on the central rise."] = "Entrena tus rangos de nivel 20: {npc:246344} entrena a los paladines en {area:1638}; {zone:1454} no tiene instructor de paladines. Todavía no tienes la ruta de vuelo ahí: vuela a {area:378}, ve al oeste por {zone:1412}, sube por un elevador y toma la ruta de vuelo con {npc:2995}, en la elevación central.",
-
-	-- Step 105: The Great Cat Spirit
-	-- {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:499} Cat Form · {spell:526} Cure Poison · {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind · {area:392} Ratchet
-	["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "Vuela del Cruce a {area:1638} y entrena tus rangos de nivel 20: {npc:3033} está en {area:1639}. {spell:499} y {spell:526} siguen en {zone:1450} en el mismo viaje; luego {npc:11798} te lleva de vuelta aquí y sigue hasta {area:392}.",
-
-	-- Step 106: Moonglade
-	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["Cast {spell:18960}. {npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "Lanza {spell:18960}. {npc:11802} está en el piso de arriba de su edificio, en {area:2361}: sube por dentro, la flecha no distingue los pisos.",
-
-	-- Step 108: Moonglade
-	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802} está en el piso de arriba de su edificio en {area:2361}: sube por dentro, la flecha no distingue los pisos.",
-
-	-- Step 109: Moonglade
-	-- {npc:11802} Dendrite Starblaze · {npc:3033} Turak Runetotem
-	["{npc:11802}: the welcome from {npc:3033}"] = "{npc:11802}: la bienvenida de {npc:3033}",
-
-	-- Step 110: The Stormrage Barrow Dens
-	-- {area:2363} Stormrage Barrow Dens
-	["The {area:2363}"] = "{area:2363}",
-	-- {npc:11957} Great Cat Spirit · {npc:272054} Avatar of Saeyleenan · {item:280680} Relic of the Silent Shadow
-	-- plural, as words: Territorial Terrans = {npc:230558} Territorial Terran
-	["Tauren: the {npc:11957} waits on the southern hill above the bridge. Skyborne: the {npc:272054} stands south of the twin bridges. Then the dens east of the lake: leave your form, click the statue at the entrance for five minutes of stealth, keep clear of the spirits inside and take one of each relic; the {item:280680} lies at the foot of the white cat statue. Careful: the spirits are Territorial Terrans (level 60) that kill whoever they see: stay off their paths, and click the statue again before the stealth runs out."] = "Tauren: {npc:11957} espera en la colina sur, sobre el puente. Cielonato: {npc:272054} está al sur de los puentes gemelos. Después, las guaridas al este del lago: sal de tu forma, pulsa la estatua de la entrada para tener cinco minutos de sigilo, evita a los espíritus del interior y coge una reliquia de cada; {item:280680} está al pie de la estatua del gato blanco. Cuidado: los espíritus son Terranos territoriales (nivel 60) que matan a quien ven: no te cruces en sus rutas y pulsa la estatua otra vez antes de que se acabe el sigilo.",
-
-	-- Step 113: Fly to Ratchet
-	-- {zone:1456} Thunder Bluff · {area:392} Ratchet
-	["Fly from {zone:1456} on to {area:392}."] = "Vuela de {zone:1456} hasta {area:392}.",
-	-- {zone:1456} Thunder Bluff
-	["{zone:1456} flight master"] = "Maestro de vuelo de {zone:1456}",
-
-	-- Step 114: Fly to Ratchet
-	-- {area:392} Ratchet · {object:172982} Valley of Strength
-	["Fly on to {area:392} from Doras on the tower in the {object:172982}."] = "Sigue en vuelo hasta {area:392} desde Doras, en la torre de {object:172982}.",
-	-- {zone:1454} Orgrimmar
-	["{zone:1454} flight master"] = "Maestro de vuelo de {zone:1454}",
-
-	-- Step 116: Northwatch Hold: kill these as you meet them
+	-- Step 96: Northwatch Hold: kill these as you meet them
 	-- {area:385} Northwatch Hold
 	["{area:385}: kill these as you meet them"] = "{area:385}: mátalos según te los encuentres",
 	-- {area:385} Northwatch Hold · {npc:3393} Captain Fairmount
@@ -527,68 +456,134 @@ return {
 	["On the top floor"] = "En el piso superior",
 	["Upstairs"] = "Piso de arriba",
 
-	-- Step 117: Free From the Hold
+	-- Step 97: Free From the Hold
 	-- {npc:3465} Gilthares Firebough · {area:392} Ratchet
 	["{npc:3465} is chained inside the hold. Talk to him to start the escort and stay close: Theramore soldiers attack on the way out. He walks you back to {area:392}."] = "{npc:3465} está encadenado dentro del bastión. Habla con él para empezar la escolta y no te alejes: los soldados de Theramore atacan a la salida. Te acompaña de vuelta a {area:392}.",
 
-	-- Step 120: Ratchet: Wailing Caverns quests
+	-- Step 100: Ratchet: Wailing Caverns quests
 	-- {area:392} Ratchet · {area:718} Wailing Caverns
 	["{area:392}: {area:718} quests"] = "{area:392}: misiones de {area:718}",
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix · {npc:3665} Crane Operator Bigglefuzz · {npc:3396} Hezrul Bloodmark
 	-- was: ["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the {object:3972} poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "Tus misiones de {area:718}, si aún no las has aceptado: {npc:3446} junto al cartel de {object:3972}, {npc:3665} en el muelle junto al maestro de vuelo. La incursión es más adelante en esta guía, después de {npc:3396}."
 	["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the WANTED poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "",
 
-	-- Step 121: Islen Waterseer
+	-- Step 101: Fly to Orgrimmar
+	-- {area:1637} Orgrimmar
+	["Fly to {area:1637}"] = "Vuela a {area:1637}",
+	-- {area:1637} Orgrimmar · {npc:16227} Bragok · {area:392} Ratchet
+	["Train your level 20 ranks in {area:1637} now: fly from {npc:16227} in {area:392}, then hearth back to the Crossroads."] = "",
+
+	-- Step 102: Orgrimmar
+	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
+	["{npc:3354} is in the {object:172958}, {npc:5892} in the {object:172957}."] = "{npc:3354} está en {object:172958}, {npc:5892} en {object:172957}.",
+
+	-- Step 103: Valley of Honor
+	-- {quest:3923} Rilli Greasygob · {object:172958} Valley of Honor
+	["{quest:3923} stands by the {object:172958}'s water, east of the Drag."] = "{quest:3923} está junto al agua de {object:172958}, al este de la Calle Mayor.",
+
+	-- Step 104: Shenthul
+	-- {quest:2458} Deep Cover · {npc:7233} Taskmaster Fizzule · {area:382} Sludge Fen
+	["{quest:2458}: {npc:7233}, by the {area:382} on the next guide's walk north"] = "{quest:2458}: {npc:7233}, junto a {area:382}, en el camino al norte de la siguiente guía",
+
+	-- Step 105: Orgrimmar class quests
+	-- {zone:1454} Orgrimmar
+	["{zone:1454} class quests"] = "Misiones de clase en {zone:1454}",
+	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
+	["{npc:6018} stands in the {object:172961} on the city's west side."] = "{npc:6018} está en {object:172961}, en el lado oeste de la ciudad.",
+
+	-- Step 106: Gan'rul Bloodeye
+	-- {object:172960} Cleft of Shadow · {object:172982} Valley of Strength
+	["The {object:172960} is the canyon under the {object:172982}."] = "{object:172960} es el cañón bajo {object:172982}.",
+	-- {npc:5909} Cazul
+	["{npc:5909}, a few steps away"] = "{npc:5909}, a unos pasos",
+
+	-- Step 107: Ur'kyo
+	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
+	["{npc:6018} stands in the {object:172961}, on the city's west side."] = "{npc:6018} está en {object:172961}, en el lado oeste de la ciudad.",
+	-- {npc:6018} Ur'kyo · {npc:4606} Aelthalyste · {zone:1458} Undercity
+	["{npc:6018}: {npc:4606} in the {zone:1458}, two guides on"] = "{npc:6018}: {npc:4606} en {zone:1458}, dos guías más adelante",
+
+	-- Step 109: Thunder Bluff
+	-- {npc:246344} Alodan the Hopeful · {area:1638} Thunder Bluff · {zone:1454} Orgrimmar · {area:378} Camp Taurajo · {zone:1412} Mulgore · {npc:2995} Tal
+	["Train your level 20 ranks: {npc:246344} teaches Paladins in {area:1638}; {zone:1454} has no Paladin trainer. You have no flight path there yet: fly to {area:378}, head west through {zone:1412} and up a lift, and take the flight path from {npc:2995} on the central rise."] = "Entrena tus rangos de nivel 20: {npc:246344} entrena a los paladines en {area:1638}; {zone:1454} no tiene instructor de paladines. Todavía no tienes la ruta de vuelo ahí: vuela a {area:378}, ve al oeste por {zone:1412}, sube por un elevador y toma la ruta de vuelo con {npc:2995}, en la elevación central.",
+
+	-- Step 111: The Great Cat Spirit
+	-- {area:392} Ratchet · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:499} Cat Form · {spell:526} Cure Poison · {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind
+	-- was: ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "Vuela del Cruce a {area:1638} y entrena tus rangos de nivel 20: {npc:3033} está en {area:1639}. {spell:499} y {spell:526} siguen en {zone:1450} en el mismo viaje; luego {npc:11798} te lleva de vuelta aquí y sigue hasta {area:392}."
+	["Fly from {area:392} to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and you hearth to the Crossroads."] = "",
+
+	-- Step 112: Moonglade
+	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["Cast {spell:18960}. {npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "Lanza {spell:18960}. {npc:11802} está en el piso de arriba de su edificio, en {area:2361}: sube por dentro, la flecha no distingue los pisos.",
+
+	-- Step 114: Moonglade
+	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802} está en el piso de arriba de su edificio en {area:2361}: sube por dentro, la flecha no distingue los pisos.",
+
+	-- Step 115: Moonglade
+	-- {npc:11802} Dendrite Starblaze · {npc:3033} Turak Runetotem
+	["{npc:11802}: the welcome from {npc:3033}"] = "{npc:11802}: la bienvenida de {npc:3033}",
+
+	-- Step 116: The Stormrage Barrow Dens
+	-- {area:2363} Stormrage Barrow Dens
+	["The {area:2363}"] = "{area:2363}",
+	-- {npc:11957} Great Cat Spirit · {npc:272054} Avatar of Saeyleenan · {item:280680} Relic of the Silent Shadow
+	-- plural, as words: Territorial Terrans = {npc:230558} Territorial Terran
+	["Tauren: the {npc:11957} waits on the southern hill above the bridge. Skyborne: the {npc:272054} stands south of the twin bridges. Then the dens east of the lake: leave your form, click the statue at the entrance for five minutes of stealth, keep clear of the spirits inside and take one of each relic; the {item:280680} lies at the foot of the white cat statue. Careful: the spirits are Territorial Terrans (level 60) that kill whoever they see: stay off their paths, and click the statue again before the stealth runs out."] = "Tauren: {npc:11957} espera en la colina sur, sobre el puente. Cielonato: {npc:272054} está al sur de los puentes gemelos. Después, las guaridas al este del lago: sal de tu forma, pulsa la estatua de la entrada para tener cinco minutos de sigilo, evita a los espíritus del interior y coge una reliquia de cada; {item:280680} está al pie de la estatua del gato blanco. Cuidado: los espíritus son Terranos territoriales (nivel 60) que matan a quien ven: no te cruces en sus rutas y pulsa la estatua otra vez antes de que se acabe el sigilo.",
+
+	-- Step 119: Fly to Ratchet
+	-- {area:392} Ratchet · {npc:5901} Islen Waterseer
+	["Fly to {area:392} for {npc:5901} on the hill south of town, then hearth back to the Crossroads."] = "",
+	-- {zone:1454} Orgrimmar
+	["{zone:1454} flight master"] = "Maestro de vuelo de {zone:1454}",
+
+	-- Step 120: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
-	["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901} espera en la colina al sur de {area:392}, de camino al norte.",
+	-- was: ["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901} espera en la colina al sur de {area:392}, de camino al norte."
+	["{npc:5901} waits on the hill south of {area:392}."] = "",
 
-	-- Step 122: Ishamuhale
-	-- {quest:882} Ishamuhale · {item:10338} Fresh Zhevra Carcass · {object:147538} Dead Tree (no name in this language: may be words) · {area:392} Ratchet
-	["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "{quest:882}, un gran raptor Solescama, solo acude a una presa fresca: saquea {item:10338} de una zhebra y úsalo en {object:147538}, al noroeste de {area:392} y al norte del camino al Cruce, y prepárate para cuando llegue.",
-	-- {item:10338} Fresh Zhevra Carcass
-	-- plural, as words: Zhevra Chargers = {npc:3426} Zhevra Charger
-	["{item:10338}, from any zhevra; Zhevra Chargers graze around the tree"] = "{item:10338}, de cualquier zhebra; los destreros zhebra pastan alrededor del árbol",
-	-- {object:147538} Dead Tree (no name in this language: may be words) · {quest:882} Ishamuhale
-	["At the {object:147538}: summons {quest:882}"] = "En {object:147538}: invoca a {quest:882}",
+	-- Step 121: The Crossroads
+	-- {area:392} Ratchet
+	["Back to the Crossroads (use your hearthstone if it is ready, or fly from {area:392})."] = "",
 
-	-- Step 123: Gazrog
+	-- Step 122: Gazrog
 	-- {npc:3464} Gazrog
 	["{npc:3464}, by the Crossroads' north gate"] = "{npc:3464}, junto a la puerta norte del Cruce",
 
-	-- Step 126: Ken'zigla
+	-- Step 125: Ken'zigla
 	-- {npc:4197} Ken'zigla · {area:2539} Malaka'jin · {npc:3389} Regthar Deathgate
 	["{npc:4197} lives in {area:2539}, the troll village just inside Stonetalon at the end of the road west from {npc:3389}."] = "{npc:4197} vive en {area:2539}, la aldea trol justo al entrar en Sierra Espolón, al final del camino hacia el oeste desde {npc:3389}.",
 
-	-- Step 127: To Regthar Deathgate
+	-- Step 126: To Regthar Deathgate
 	-- {npc:3389} Regthar Deathgate
 	["To {npc:3389}"] = "Hacia {npc:3389}",
 
-	-- Step 129: Hezrul Bloodmark
+	-- Step 128: Hezrul Bloodmark
 	-- {npc:3396} Hezrul Bloodmark · {area:387} Lushwater Oasis · {npc:3389} Regthar Deathgate · {npc:3448} Tonga Runetotem
 	-- plural, as words: Oasis Snapjaws = {npc:3461} Oasis Snapjaw
 	["{npc:3396} leads the Kolkar on the west shore of {area:387}, south of {npc:3389}. He walks that shore, from about 46,36 in the north to 46,42 in the south: if he isn't at the arrow, follow the shore until you meet him. Hand his head to {npc:3389} on your last Crossroads stop. Oasis Snapjaws crawl in the oasis' water there: their shells are for {npc:3448}."] = "{npc:3396} dirige a los Kolkar en la orilla oeste de {area:387}, al sur de {npc:3389}. Recorre esa orilla, desde aproximadamente 46,36 en el norte hasta 46,42 en el sur: si no está donde marca la flecha, sigue la orilla hasta encontrarlo. Entrega su cabeza a {npc:3389} en tu última parada en el Cruce. Allí, los Quijafortes del oasis se arrastran por el agua del oasis: sus caparazones son para {npc:3448}.",
 
-	-- Step 130: Nalpak and Ebru
+	-- Step 129: Nalpak and Ebru
 	-- {npc:5767} Nalpak · {npc:5768} Ebru
 	["{npc:5767} and {npc:5768}"] = "{npc:5767} y {npc:5768}",
 	-- {area:718} Wailing Caverns · {npc:5767} Nalpak · {npc:5768} Ebru
 	["For your {area:718} run: {npc:5767} and {npc:5768} stand in a hidden cave in the rocks above the entrance, at the north end of the oasis' west shore: climb up from the west side. Follow the arrow up."] = "Para tu incursión en {area:718}: {npc:5767} y {npc:5768} están en una cueva oculta entre las rocas encima de la entrada, en el extremo norte de la orilla oeste del oasis: sube por el lado oeste. Sigue la flecha hacia arriba.",
 
-	-- Step 131: Wailing Caverns
+	-- Step 130: Wailing Caverns
 	-- {area:718} Wailing Caverns · {npc:3396} Hezrul Bloodmark · {area:387} Lushwater Oasis · {npc:5767} Nalpak · {npc:3655} Mad Magglish · {item:5334} 99-Year-Old Port · {npc:5768} Ebru · {item:6464} Wailing Essence · {npc:3678} Disciple of Naralex · {npc:3654} Mutanus the Devourer · {item:10441} Glowing Shard · {area:392} Ratchet · {npc:8418} Falla Sagewind
 	["{area:718} is a dungeon for a group of five, about levels 17 to 24, and a full run takes about an hour. Its mouth is just north of {npc:3396}'s shore, at the north end of {area:387}, under {npc:5767}'s cave.\nIn the caves before the portal: {npc:3655}, stealthed, with the {item:5334} (he moves between a few spots and comes back slowly: leave him if he's gone). Inside: the Deviates for {npc:5768}, and their hides for {npc:5767} (they drop rarely: one run may not be enough, so leave the rest for another run), {item:6464} from the Ectoplasms. After the four Fanglords, the {npc:3678} at the entrance leads you to Naralex: {npc:3654} drops the {item:10441}: its quest (someone in {area:392}, then {npc:8418} above the caverns) is not on this route; the Dungeons page's hand-in guide takes it."] = "{area:718} es una mazmorra para un grupo de cinco, de nivel 17 a 24 más o menos, y una incursión completa dura cerca de una hora. Su boca está justo al norte de la orilla de {npc:3396}, en el extremo norte de {area:387}, bajo la cueva de {npc:5767}.\nEn las cuevas antes del portal: {npc:3655}, en sigilo, con el {item:5334} (se mueve entre varios sitios y tarda en volver: déjalo si no está). Dentro: los Descarriados para {npc:5768}, y sus pieles para {npc:5767} (caen pocas veces: puede que una incursión no baste, así que deja el resto para otra), {item:6464} de los Ectoplasmas. Tras los cuatro Señores del Colmillo, el {npc:3678} de la entrada te lleva hasta Naralex: {npc:3654} suelta el {item:10441}: su misión (alguien en {area:392} y luego {npc:8418} encima de las cavernas) no está en esta ruta; la guía de entregas de la página de Mazmorras se encarga de ella.",
 	-- {item:6464} Wailing Essence
 	["{item:6464}: the Ectoplasms"] = "{item:6464}: los Ectoplasmas",
 
-	-- Step 132: Nalpak
+	-- Step 131: Nalpak
 	["Back out of the caverns and up to the cave above the entrance."] = "Sal de las cavernas y sube a la cueva que hay encima de la entrada.",
 
-	-- Step 134: Olgra's Adornments
+	-- Step 133: Olgra's Adornments
 	-- {area:458} Gold Road · {area:378} Camp Taurajo · {item:277277} Olgra's Adornments · {npc:3432} Mankrik
 	-- plural, as words: Razormane Raiders = {npc:268624} Razormane Raider
 	["On the way back down the {area:458} to {area:378}: the Razormane Raiders among the Bristleback camps, either side of the road north of the camp, carry {item:277277}. Hand them to {npc:3432} on your last Crossroads stop."] = "De vuelta por {area:458} hacia {area:378}: los asaltantes Crines de Acero entre los campamentos Lomopelo, a ambos lados del camino al norte del campamento, llevan {item:277277}. Entrégaselos a {npc:3432} en tu última parada en el Cruce.",
 
-	-- Step 135: Camp Taurajo
+	-- Step 134: Camp Taurajo
 	-- {area:458} Gold Road · {area:378} Camp Taurajo
 	["Down the {area:458} to {area:378} again."] = "Baja otra vez por {area:458} hasta {area:378}.",
 	-- {npc:12696} Senani Thunderheart · {zone:1440} Ashenvale
@@ -596,36 +591,36 @@ return {
 	-- {npc:6394} Ruga Ragetotem
 	["{npc:6394}, inside"] = "{npc:6394}, dentro",
 
-	-- Step 137: Grunt Dogran
+	-- Step 136: Grunt Dogran
 	["Dogran is chained up in the quilboar camp west of the road."] = "Dogran está encadenado en el campamento de jabaespines al oeste del camino.",
 	-- {npc:5875} Gan'rul Bloodeye · {zone:1454} Orgrimmar
 	["Keep it: {npc:5875} in {zone:1454}, on the next guide's {zone:1454} stop"] = "Guárdala: {npc:5875} en {zone:1454}, en la parada en {zone:1454} de la siguiente guía",
 
-	-- Step 138: Enraged Thunder Lizards
+	-- Step 137: Enraged Thunder Lizards
 	-- {area:378} Camp Taurajo · {quest:884} Owatanka
 	["Thunderheads graze on the plains just south of {area:378}. {quest:884}, a blue thunder lizard (level 24), roams among them: his Tailspike starts a quest. Leave him alone below level 23."] = "Los Tronatestas pastan en las llanuras justo al sur de {area:378}. {quest:884}, un lagarto del trueno azul (nivel 24), deambula entre ellos: su Punta de cola inicia una misión. No te acerques a él por debajo del nivel 23.",
 
-	-- Step 139: Jorn Skyseer
+	-- Step 138: Jorn Skyseer
 	-- {quest:1824} Trial at the Field of Giants · {npc:6394} Ruga Ragetotem
 	-- plural, as words: Silithid Mounds = {object:3685} Silithid Mound
 	["Warriors: take {quest:1824} from {npc:6394} now: it runs for 30 minutes from the accept. The antennae come first, at the Silithid Mounds south of the camp, then straight back to {npc:6394}; the thunderhawks after."] = "Guerreros: acepta ahora {quest:1824} de {npc:6394}: dura 30 minutos desde que la aceptas. Primero las antenas, en los Montículos de silítidos al sur del campamento, y luego directo de vuelta con {npc:6394}; los halcones del trueno, después.",
 
-	-- Step 140: Twitching Antennae
+	-- Step 139: Twitching Antennae
 	["Twitching Antennae"] = "Antenas temblorosas",
 	-- {area:390} Field of Giants · {area:378} Camp Taurajo · {npc:6394} Ruga Ragetotem · {npc:4196} Silithid Swarm · {npc:5781} Silithid Creeper Egg · {npc:3253} Silithid Harvester
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer · Silithid Mounds = {object:3685} Silithid Mound · Silithid Creepers = {npc:3250} Silithid Creeper
 	["The antennae vanish fifteen minutes after they drop: kill the Silithid Swarmers and Creepers at the Silithid Mounds in the {area:390}, south of {area:378}, until you have five, then take them straight to {npc:6394} in {area:378}, before the thunderhawks. Careful: Silithid Swarmers (level 21-22) cast {npc:4196} both in and out of combat, which brings several small adds; Silithid Creepers (level 20-21) periodically cast {npc:5781} in combat, which spawns extra adds. A {npc:3253} (24, rare) also wanders the mounds: leave it."] = "Las antenas desaparecen quince minutos después de caer: mata a los Enjambristas y Trepadores silítidos de los Montículos de silítidos en {area:390}, al sur de {area:378}, hasta tener cinco y llévalas directamente a {npc:6394} en {area:378}, antes de los halcones del trueno. Cuidado: los Enjambristas silítidos (nivel 21-22) lanzan {npc:4196} dentro y fuera de combate, lo que trae varios enemigos pequeños; los Trepadores silítidos (nivel 20-21) lanzan de vez en cuando {npc:5781} en combate, lo que hace aparecer más enemigos. Un {npc:3253} (24, raro) también ronda los montículos: déjalo.",
 	["Twitching Antennae from the silithid"] = "Antenas retorcidas de los silítidos",
 
-	-- Step 141: Ruga Ragetotem
+	-- Step 140: Ruga Ragetotem
 	-- {area:378} Camp Taurajo · {npc:6394} Ruga Ragetotem
 	["Back north into {area:378} before the antennae fade: {npc:6394} is inside."] = "Vuelve al norte a {area:378} antes de que las antenas desaparezcan: {npc:6394} está dentro.",
 
-	-- Step 142: Cry of the Thunderhawk
+	-- Step 141: Cry of the Thunderhawk
 	-- plural, as words: Thunderhawk Cloudscrapers = {npc:3424} Thunderhawk Cloudscraper
 	["Thunderhawk Cloudscrapers circle over the plains south of the camp."] = "Los Desechanubes Truenalcón vuelan en círculos sobre las llanuras al sur del campamento.",
 
-	-- Step 143: Brine
+	-- Step 142: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo
 	["{npc:5899}'s hut is on the ridge above the quilboar watering hole, south of {area:378}."] = "",
 	-- {item:7766} Empty Brown Waterskin
@@ -633,105 +628,108 @@ return {
 	-- {object:107045} Spring Well · {area:272} Tarren Mill · {area:287} Hillsbrad
 	["Keep it: the {object:107045} is beside {area:272}, on the {area:287} guide"] = "Guárdala: {object:107045} está junto a {area:272}, en la guía de {area:287}",
 
-	-- Step 144: Camp Taurajo
+	-- Step 143: Camp Taurajo
 	-- {area:378} Camp Taurajo
 	["Back north into {area:378} on the way to the Crossroads: Jorn takes the thunderhawk wings."] = "De vuelta al norte, a {area:378}, de camino al Cruce: Jorn recibe las alas de halcón del trueno.",
 
-	-- Step 145: The Crossroads
+	-- Step 144: The Crossroads
 	-- {area:458} Gold Road · {npc:3448} Tonga Runetotem · {npc:3432} Mankrik · {npc:3428} Korran
 	["North up the {area:458} to the Crossroads: {npc:3448} at the south gate, {npc:3432} by the inn, {npc:3428} west of the north gate."] = "Sube al norte por {area:458} hasta el Cruce: {npc:3448} en la puerta sur, {npc:3432} junto a la posada y {npc:3428} al oeste de la puerta norte.",
 	-- {npc:3428} Korran · {quest:868} Egg Hunt · {zone:1413} The Barrens · {area:378} Camp Taurajo
 	["{npc:3428}, west of the north gate: keep {quest:868}, its eggs lie on the next {zone:1413} guide's walk south from {area:378}, at about 25"] = "{npc:3428}, al oeste de la puerta norte: guarda {quest:868}, sus huevos están en el recorrido hacia el sur desde {area:378} de la siguiente guía de {zone:1413}, hacia el nivel 25",
 
-	-- Step 146: Thun'grim Firegaze
+	-- Step 145: Thun'grim Firegaze
 	-- {npc:5878} Thun'grim Firegaze
 	["{npc:5878} camps beside the road east of the Crossroads."] = "{npc:5878} acampa junto al camino al este del Cruce.",
 	-- {quest:1838} Brutal Armor · {area:1717} Razorfen Kraul
 	["He offers {quest:1838} next (1838, level 30): it needs {area:1717} and sends you all over Kalimdor and the Eastern Kingdoms. The Warrior class guide {quest:1838} covers it."] = "Después ofrece {quest:1838} (1838, nivel 30): requiere {area:1717} y te envía por todo Kalimdor y los Reinos del Este. La guía de clase de guerrero {quest:1838} la cubre.",
 
-	-- Step 148: Counterattack!
+	-- Step 147: Counterattack!
 	-- {npc:3389} Regthar Deathgate · {npc:9456} Warlord Krom'zar
 	["Speak to {npc:3389} again to start the attack: the Kolkar charge the bunkers just west of him in waves. Fight beside the grunts until {npc:9456} (elite, 20) arrives with two bodyguards, usually from the south, then click the banner over his body."] = "Habla otra vez con {npc:3389} para iniciar el ataque: los Kolkar cargan contra los búnkeres justo al oeste de él en oleadas. Pelea junto a los gruñones hasta que llegue {npc:9456} (élite, 20) con dos guardaespaldas, normalmente desde el sur, y luego haz clic en el estandarte sobre su cuerpo.",
 
-	-- Step 149: Seereth Stonebreak's camp
+	-- Step 148: Seereth Stonebreak's camp
 	-- {npc:4049} Seereth Stonebreak
 	["{npc:4049}'s camp"] = "Campamento de {npc:4049}",
 
-	-- Step 150: Seereth Stonebreak
+	-- Step 149: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["{npc:4049} and {npc:11857} share the camp on the road west to Stonetalon."] = "{npc:4049} y {npc:11857} comparten el campamento en el camino al oeste hacia Sierra Espolón.",
 	-- {npc:4049} Seereth Stonebreak · {area:461} Windshear Crag
 	["{npc:4049}: the Venture loggers at {area:461}"] = "{npc:4049}: los leñadores de la Compañía de Ventura en {area:461}",
 
-	-- Step 151: Grimtotem camp
+	-- Step 150: Grimtotem camp
 	["Grimtotem camp"] = "Dominios Tótem Siniestro",
 	-- {npc:11857} Makaba Flathoof
 	["The Grimtotem camp is just north of {npc:11857}, a short walk off the road: Ruffians and Mercenaries stand among the tents."] = "El campamento Tótem Siniestro está justo al norte de {npc:11857}, a poca distancia del camino: los rufianes y mercenarios están entre las tiendas.",
 
-	-- Step 152: Makaba Flathoof
+	-- Step 151: Makaba Flathoof
 	-- {npc:11857} Makaba Flathoof
 	["Back down to {npc:11857}."] = "De vuelta abajo, con {npc:11857}.",
 	-- {npc:11858} Grundig Darkcloud · {area:1076} Webwinder Path
 	["{npc:11858} waits up the {area:1076}"] = "{npc:11858} espera subiendo por {area:1076}",
 
-	-- Step 153: To Malaka'jin
+	-- Step 152: To Malaka'jin
 	-- {area:2539} Malaka'jin
 	["To {area:2539}"] = "A {area:2539}",
 
-	-- Step 154: Malaka'jin
+	-- Step 153: Malaka'jin
 	-- {npc:4049} Seereth Stonebreak · {area:2539} Malaka'jin
 	["Follow the road on west from {npc:4049} into Stonetalon. The troll village of {area:2539} sits at the entrance of the canyon."] = "Sigue el camino al oeste desde {npc:4049} hacia Sierra Espolón. La aldea trol de {area:2539} está en la entrada del cañón.",
 	-- {npc:12816} Xen'Zilla · {area:1076} Webwinder Path
 	["{npc:12816}: the spiders along the {area:1076}"] = "{npc:12816}: las arañas a lo largo de {area:1076}",
 
-	-- Step 155: Webwinder Path: kill these as you meet them
+	-- Step 154: Webwinder Path: kill these as you meet them
 	-- {area:1076} Webwinder Path
 	["{area:1076}: kill these as you meet them"] = "{area:1076}: mátalos según te los encuentres",
-	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud
+	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud · {object:19541} Deepmoss Eggs · {npc:3446} Mebok Mizzyrix
 	-- plural, as words: Grimtotem Brutes = {npc:11912} Grimtotem Brute · Deepmoss Creepers = {npc:4005} Deepmoss Creeper
-	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "Al norte por el camino desde {area:2539}: {npc:11858} y sus toscos Tótem Siniestro ocupan la curva del camino, y los trepadores y escupevenenos Musgondo acechan en las telarañas a ambos lados del sendero hasta arriba.",
+	-- was: ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "Al norte por el camino desde {area:2539}: {npc:11858} y sus toscos Tótem Siniestro ocupan la curva del camino, y los trepadores y escupevenenos Musgondo acechan en las telarañas a ambos lados del sendero hasta arriba."
+	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
+	-- {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
+	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "",
 
-	-- Step 156: Ziz Fizziks
+	-- Step 155: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {quest:1483} Ziz Fizziks · {area:461} Windshear Crag
 	["The road climbs north as the {area:1076}. {quest:1483} has a hut where the road forks east to {area:461}."] = "El camino sube al norte como {area:1076}. {quest:1483} tiene una choza donde el camino se bifurca al este hacia {area:461}.",
 	-- {quest:1483} Ziz Fizziks
 	["{quest:1483}, inside"] = "{quest:1483}, dentro",
 
-	-- Step 157: Windshear Crag
+	-- Step 156: Windshear Crag
 	-- {area:461} Windshear Crag
 	["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints."] = "Al este de Ziz, la Compañía de Ventura está talando {area:461}; uno de los operarios lleva los planos.",
 	-- plural, as words: Venture Co. Loggers = {npc:3989} Venture Co. Logger
 	["Venture Co. Loggers, all over the clear-cut"] = "Leñadores de la Compañía de Ventura, por toda la zona talada",
 
-	-- Step 158: Piznik
+	-- Step 157: Piznik
 	-- {npc:4276} Piznik · {area:2160} Windshear Mine
 	["{npc:4276}'s defence is hard alone at this level: grouping up is encouraged, look for people to do it with. Skip it if you are alone.\n{npc:4276} mines at the bottom of the {area:2160} on the east side of the crag, past its kobolds (levels 19-23). Talk to him, then keep him alive for five minutes while he mines: a dozen or more kobolds come at him in waves, melee fighters first, then casters, and the mine's own kobolds respawn into the fight. If he dies, the quest fails."] = "Defender a {npc:4276} es difícil en solitario a este nivel: se recomienda ir en grupo, busca gente para hacerlo. Sáltatelo si estás solo.\n{npc:4276} mina en el fondo de {area:2160}, en el lado este del risco, pasando a sus kóbolds (niveles 19-23). Habla con él y mantenlo con vida durante cinco minutos mientras mina: una docena o más de kóbolds lo atacan en oleadas, primero los de cuerpo a cuerpo y luego los lanzadores de hechizos, y los kóbolds de la mina reaparecen en la pelea. Si muere, la misión fracasa.",
 	-- {npc:4276} Piznik
 	["{npc:4276}, below ground"] = "{npc:4276}, bajo tierra",
 
-	-- Step 159: Ziz Fizziks: Gerenzo's Orders
+	-- Step 158: Ziz Fizziks: Gerenzo's Orders
 	-- {npc:4201} Ziz Fizziks
 	["{npc:4201}, inside"] = "{npc:4201}, dentro",
 
-	-- Step 160: Ziz Fizziks
+	-- Step 159: Ziz Fizziks
 	-- {npc:4201} Ziz Fizziks · {npc:3442} Sputtervalve · {area:392} Ratchet · {zone:1413} The Barrens
 	["{npc:4201}: for {npc:3442}, beside {area:392}'s flight master at the end of the {zone:1413} & Stonetalon guide"] = "{npc:4201}: para {npc:3442}, junto al maestro de vuelo de {area:392}, al final de la guía de {zone:1413} y Sierra Espolón",
 
-	-- Step 161: Kaya Flathoof
+	-- Step 160: Kaya Flathoof
 	-- {area:1076} Webwinder Path · {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud · {area:2538} Camp Aparaje
 	["On the way back down the {area:1076}, {npc:11856} is held in {npc:11858}'s hut at the bend in the road. Once you take her quest she walks straight off south-east to {area:2538}, the burned village, without waiting: stay close, or the quest fails.\nCareful: Three Grimtotems ambush her at the burned village and go for her, not you: pull them off her and kill their caster quickly."] = "Al volver a bajar por {area:1076}, {npc:11856} está retenida en la choza de {npc:11858}, en la curva del camino. En cuanto aceptas su misión, se va directa al sureste hacia {area:2538}, la aldea quemada, sin esperarte: no te alejes o la misión fallará.\nCuidado: tres Tótem Siniestro le tienden una emboscada en la aldea quemada y van a por ella, no a por ti: apártalos de ella y mata rápido a su lanzador de hechizos.",
 	-- {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud
 	["{npc:11856}, inside {npc:11858}'s hut"] = "{npc:11856}, dentro de la choza de {npc:11858}",
 
-	-- Step 162: Malaka'jin
+	-- Step 161: Malaka'jin
 	-- {area:2539} Malaka'jin · {npc:12816} Xen'Zilla
 	["West from the burned village to {area:2539}: {npc:12816} stands just outside it, before the village."] = "Ve al oeste desde la aldea quemada hasta {area:2539}: {npc:12816} está justo a las afueras, antes de la aldea.",
 
-	-- Step 164: Seereth Stonebreak
+	-- Step 163: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["East along the road to {npc:4049} and {npc:11857}'s camp, on the way back out of Stonetalon."] = "Al este por el camino hasta el campamento de {npc:4049} y {npc:11857}, de salida de Sierra Espolón.",
 	-- {npc:4049} Seereth Stonebreak · {quest:1063} The Elder Crone · {zone:1456} Thunder Bluff
-	["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the next guide's way back from Zoram'gar"] = "{npc:4049}: {quest:1063}, Magatha en {zone:1456}, a la vuelta de Zoram'gar en la siguiente guía",
+	["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the {zone:1456} stop ahead"] = "",
 	-- {npc:11857} Makaba Flathoof · {npc:11864} Tammra Windfield · {area:460} Sun Rock Retreat · {zone:1413} The Barrens
 	["{npc:11857}: keep it, {npc:11864} at {area:460} in the {zone:1413} & Stonetalon guide"] = "{npc:11857}: guárdala, {npc:11864} en {area:460}, en la guía de {zone:1413} y Sierra Espolón",
 	-- {zone:1413} The Barrens · {area:1703} Mor'shan Rampart · {zone:1440} Ashenvale
@@ -741,10 +739,14 @@ return {
 	-- ["Back east over the bridge and up the trail to {npc:5900}'s shrine again. {npc:5900} makes {item:6636} from the tar and pouch. Use it by the brazier next to him to reveal the {npc:5893}, kill it for the {item:6655}, then place the ember in the brazier."] = "Vuelve al este por el puente y sube otra vez por el sendero hasta el santuario de {npc:5900}. {npc:5900} hace {item:6636} con el alquitrán y la bolsa. Úsalo junto al brasero a su lado para revelar a {npc:5893}, mátalo para conseguir {item:6655} y luego pon la ascua en el brasero.",
 	-- ["Back to the Razormane camp. Geomancers and Defenders hold its eastern half; {npc:3438} walks among them."] = "Vuelve al campamento Crines de Acero. Los geomantes y los defensores ocupan su mitad este; {npc:3438} camina entre ellos.",
 	-- ["Back west along the road."] = "Vuelve al oeste por el camino.",
+	-- ["Bristleback Geomancers"] = "Geománticas Erizapúas",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {area:14}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "Los Fanáticos Filo Ardiente ocupan {area:1898}, en el norte de {area:14}; sueltan {item:6652}. {item:5026} lo sueltan los Crines de Acero en tu próxima visita a su campamento.",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {zone:1411}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "Los Fanáticos Filo Ardiente ocupan {area:1898}, en el norte de {zone:1411}; sueltan {item:6652}. {item:5026} lo sueltan los Crines de Acero en tu próxima visita a su campamento.",
 	-- ["East to the beach, at the south end of the pirate camp: the crate of boots and the fragile crate with the lens sit there, a short walk north of {area:385}."] = "Ve al este, a la playa, al extremo sur del campamento pirata: la caja de botas y la caja frágil con la lente están allí, a poca distancia al norte de {area:385}.",
 	-- ["East to {area:392}, on the coast."] = "Ve al este, a {area:392}, en la costa.",
+	-- ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "Vuela del Cruce a {area:1638} y entrena tus rangos de nivel 20: {npc:3033} está en {area:1639}. {spell:499} y {spell:526} siguen en {zone:1450} en el mismo viaje; luego {npc:11798} te lleva de vuelta aquí y sigue hasta {area:392}.",
+	-- ["Fly from {zone:1456} on to {area:392}."] = "Vuela de {zone:1456} hasta {area:392}.",
+	-- ["Fly on to {area:392} from Doras on the tower in the {object:172982}."] = "Sigue en vuelo hasta {area:392} desde Doras, en la torre de {object:172982}.",
 	-- ["Follow the road east to the outpost above the {area:814}."] = "Sigue el camino al este hasta el puesto sobre {area:814}.",
 	-- ["Follow the road south-east to {area:392} on the coast."] = "Sigue el camino al sureste hasta {area:392}, en la costa.",
 	-- ["Follow the road south-east to {area:392} on the coast: {npc:3391} and {npc:7161} at the north end of town, {npc:3442} and {npc:16227}, {npc:3446} and the {object:3972} poster, then {quest:1492} on the dock on the way out south."] = "Sigue el camino al sureste hasta {area:392}, en la costa: {npc:3391} y {npc:7161} en el extremo norte del pueblo, {npc:3442} y {npc:16227}, {npc:3446} y el cartel de {object:3972}, y luego {quest:1492} en el muelle al salir hacia el sur.",
@@ -753,7 +755,9 @@ return {
 	-- ["Keep it: {quest:3923} stands outside {zone:1454}; a later guide hands it in"] = "Guárdalo: {quest:3923} está fuera de {zone:1454}; una guía posterior lo entrega",
 	-- ["Kolkar Wranglers and Stormers hold the camps south of {npc:3389}."] = "Los Vaqueros Kolkar y los clamatormentas ocupan los campamentos al sur de {npc:3389}.",
 	-- ["Leave {zone:1454} by the main gate and follow the road south through {zone:1411}, then west over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together."] = "Sal de {zone:1454} por la puerta principal y sigue el camino al sur a través de {zone:1411}, luego al oeste por el puente de {area:814}: {area:379} está justo encima, del lado de {zone:1413}. {npc:3337}, {quest:809} y {npc:5810} están juntos.",
+	-- ["Level 20"] = "Nivel 20",
 	-- ["North to the {area:383}. {npc:3682} camps below the hills; {npc:261366}, the hermit on the ridge behind him, has work for you only once {npc:3682} sends you up."] = "Al norte, a {area:383}. {npc:3682} acampa al pie de las colinas; {npc:261366}, el ermitaño de la cresta que hay detrás, solo tiene trabajo para ti cuando {npc:3682} te envía arriba.",
+	-- ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "Al norte por el camino desde {area:2539}: {npc:11858} y sus toscos Tótem Siniestro ocupan la curva del camino, y los trepadores y escupevenenos Musgondo acechan en las telarañas a ambos lados del sendero hasta arriba.",
 	-- ["Oasis Snapjaws crawl around {area:387}, south-west of the {area:380}, and around the {area:388}."] = "Los Quijafortes del oasis se arrastran por {area:387}, al suroeste de {area:380}, y por {area:388}.",
 	-- ["Over the {area:814} bridge below {area:379} and south along the {zone:1411} bank to where a narrow trail climbs the mountain: {npc:5900} keeps the shrine at the top. Mind the edges on the way up, and come back down the same trail."] = "Cruza el puente de {area:814} bajo {area:379} y ve al sur por la orilla de {zone:1411} hasta donde un sendero estrecho sube la montaña: {npc:5900} cuida el santuario de la cima. Cuidado con los bordes al subir, y baja por el mismo sendero.",
 	-- ["Plainstriders and Sunscale raptors roam the plains all around the {area:380}, thickest to the north."] = "Los zancudos y los raptores solescama recorren las llanuras alrededor de {area:380}, sobre todo al norte.",
@@ -777,6 +781,7 @@ return {
 	-- ["Thunder Lizards and Lightning Hides graze just across the bridge below {area:379}.\nCareful: Halikor, a level 12 elite, roams {area:369} among the lizards: watch for him before you pull."] = "Los Truenagartos y los Lomorrayos pastan justo al otro lado del puente, bajo {area:379}.\nCuidado: Halikor, un élite de nivel 12, recorre {area:369} entre los lagartos: localízalo antes de atraer.",
 	-- ["Thunder lizards across the river"] = "Truenagartos al otro lado del río",
 	-- ["Thunderheads graze on the plains just south of {area:378}. {quest:884}, a blue thunder lizard, roams among them: his Tailspike starts a quest."] = "Los Truenabezas pastan en las llanuras justo al sur de {area:378}. {quest:884}, un lagarto del trueno azul, deambula entre ellos: su Punta de cola de Owatanka inicia una misión.",
+	-- ["Train your level 20 ranks in {area:1637} now: fly from {npc:3615} on the Crossroads' tower."] = "Entrena ahora tus rangos de nivel 20 en {area:1637}: vuela desde {npc:3615}, en la torre del Cruce.",
 	-- ["Walk back south to the {area:380}. The next guide starts here and takes you to {zone:1454} and the zeppelin to {zone:1420}."] = "Vuelve al sur hasta {area:380}. La próxima guía empieza aquí y te lleva a {zone:1454} y al zepelín a {zone:1420}.",
 	-- ["Walk back west along the road to the {area:380}."] = "Vuelve al oeste por el camino hasta {area:380}.",
 	-- ["Warriors: take {quest:1824} from {npc:6394} now: it runs for 30 minutes from the accept. The eggs and the antennae come first, at the same mounds, then straight back to {npc:6394}; the thunderhawks after."] = "Guerreros: acepta ahora {quest:1824} de {npc:6394}: dura 30 minutos desde que la aceptas. Primero los huevos y las antenas, en los mismos montículos, y luego directo de vuelta con {npc:6394}; los halcones del trueno, después.",
@@ -785,6 +790,7 @@ return {
 	-- ["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the {object:3972} poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "Tus misiones de {area:718}, si aún no las has aceptado: {npc:3446} junto al cartel de {object:3972}, {npc:3665} en el muelle junto al maestro de vuelo. La incursión es más adelante en esta guía, después de {npc:3396}.",
 	-- ["Zhevra"] = "Astacebras",
 	-- ["Zhevra Runners graze north and east of town."] = "Los Galopadores astacebra pastan al norte y al este del pueblo.",
+	-- ["grind on {npc:3263}"] = "farmea {npc:3263}",
 	-- ["{area:1898} cultists"] = "Fanáticos de {area:1898}",
 	-- ["{area:380} is your base for this guide. Everyone you need stands within a few steps of the inn."] = "{area:380} es tu base en esta guía. Todos los que necesitas están a pocos pasos de la posada.",
 	-- ["{item:15885}: use a half at the {area:2362}"] = "{item:15885}: usa una mitad en {area:2362}",
@@ -798,11 +804,16 @@ return {
 	-- ["{npc:3446}, beside the {object:3972} poster: the Sunscale raptors come on the next {area:392} stop, at 18"] = "{npc:3446}, junto al cartel de {object:3972}: los raptores Solescama llegan en la próxima parada en {area:392}, a nivel 18",
 	-- ["{npc:3448}: the Oasis Snapjaws at the {area:388}, with {npc:3395}"] = "{npc:3448}: los Quijafortes del oasis de {area:388}, con {npc:3395}",
 	-- ["{npc:3615}, the wind rider master"] = "{npc:3615}, el maestro de jinetes del viento",
+	-- ["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the next guide's way back from Zoram'gar"] = "{npc:4049}: {quest:1063}, Magatha en {zone:1456}, a la vuelta de Zoram'gar en la siguiente guía",
 	-- ["{npc:5878} camps beside the road from the {area:380} to {area:392}. The {object:58369} sits in the south of the Razormane camp just north of him."] = "{npc:5878} acampa junto al camino de {area:380} a {area:392}. {object:58369} está en el sur del campamento Crines de Acero, justo al norte de él.",
 	-- ["{npc:5899}'s hut stands on the ridge above the quilboar watering hole, south of {area:378}: fill the {item:7766} at the watering hole below it."] = "La choza de {npc:5899} está en la loma sobre el abrevadero de los jabaespines, al sur de {area:378}: llena {item:7766} en el abrevadero de abajo.",
 	-- ["{npc:5900} waits on the riverbank south of {area:379}, across the bridge."] = "{npc:5900} espera en la orilla al sur de {area:379}, al otro lado del puente.",
+	-- ["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901} espera en la colina al sur de {area:392}, de camino al norte.",
 	-- ["{npc:5907} stands on the ridge north of the Razormane camp."] = "{npc:5907} está en la loma al norte del campamento Crines de Acero.",
 	-- ["{object:3972} poster"] = "Cartel de {object:3972}",
 	-- ["{quest:3301}: the {area:228} in {zone:1421}, next guide"] = "{quest:3301}: {area:228} en {zone:1421}, en la próxima guía",
 	-- ["{quest:881}, a white lion, prowls the plains north of the Razormane camp."] = "{quest:881}, un león blanco, merodea por las llanuras al norte del campamento Crines de Acero.",
+	-- ["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "{quest:882}, un gran raptor Solescama, solo acude a una presa fresca: saquea {item:10338} de una zhebra y úsalo en {object:147538}, al noroeste de {area:392} y al norte del camino al Cruce, y prepárate para cuando llegue.",
+	-- ["{zone:1454}'s level 20 class quests come right after the Crossroads, and they are offered only from 20. Still short of 20? The Bristleback Geomancers (19-20) hold {area:1700} around you: kill them until level 20. Or, with a group, run the {area:718} dungeon instead."] = "Las misiones de clase de nivel 20 de {zone:1454} llegan justo después del Cruce, y solo se ofrecen a partir del nivel 20. ¿Aún no eres nivel 20? Las Geománticas Erizapúas (19-20) ocupan {area:1700} a tu alrededor: mátalas hasta llegar a nivel 20. O, con un grupo, haz la mazmorra de {area:718}.",
+	-- ["{zone:1456} flight master"] = "Maestro de vuelo de {zone:1456}",
 }

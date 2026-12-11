@@ -91,6 +91,9 @@ return {
 	-- {area:108} Sentinel Hill
 	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
 	["Young Goretusks root in the fields along the road south from Saldean's to {area:108}: take their snouts on the way."] = "",
+	-- {item:731} Goretusk Snout · {area:107} Saldean's Farm
+	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
+	["{item:731}: Young Goretusks east of {area:107}"] = "",
 
 	-- Step 21: Sentinel Hill's tower and Thor
 	-- {area:108} Sentinel Hill · {npc:523} Thor
@@ -206,8 +209,9 @@ return {
 	-- {area:916} The Jansen Stead · {area:107} Saldean's Farm · {quest:9} The Killing Fields · {item:732} Okra · {item:255155} Precessive Autocognition Assembly · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher · Harvest Golems = {npc:36} Harvest Golem · Harvest Reapers = {npc:115} Harvest Reaper
 	["On the way south from the {area:916} to {area:107}: Harvest Watchers (level 14-15) work the fields west of the road. Stick to them: they are the only mechanicals that count for {quest:9}, and they drop everything else here too: the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. Harvest Golems drop some of the parts but don't count, and the Harvest Reapers (17) are too high. {npc:573}, a level 20 rare, walks these fields: leave it alone."] = "{area:916}에서 남쪽 {area:107}(으)로 가는 길: 길 서쪽 들판에서 수확용 감시로봇({npc:114}, 14-15레벨)이 일합니다. 그것만 잡으십시오: {quest:9}에 집계되는 유일한 기계이며, 이곳의 나머지도 모두 떨어뜨립니다: 등압 스프링, 자이로 안정기, {item:732}, 가끔 {item:255155}. 수확용 골렘({npc:36})은 부품 일부를 떨어뜨리지만 집계되지 않고, 수확용 리퍼({npc:115}, 17)는 레벨이 너무 높습니다. 20레벨 희귀 몹 {npc:573}이(가) 이 들판을 걷습니다: 건드리지 마십시오.",
+	-- {area:107} Saldean's Farm · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher
-	["Harvest Watchers"] = "허수아비골렘 보초",
+	["Harvest Watchers, by {area:107} away from {npc:573}"] = "",
 	-- {item:814} Flask of Oil · {npc:392} Captain Grayson · {area:115} Westfall Lighthouse
 	["{item:814}: keep five for {npc:392} at the {area:115}, later on the route"] = "{item:814}: 경로 후반에 {area:115}의 {npc:392}에게 줄 5개를 남겨 두세요",
 
@@ -229,8 +233,8 @@ return {
 	-- {quest:153} Red Leather Bandanas
 	["Finish the {quest:153}"] = "",
 	-- {area:108} Sentinel Hill
-	-- plural, as words: Defias Trappers = {npc:504} Defias Trapper
-	["Still short of fifteen? Defias Trappers camp in the fields just west of {area:108}."] = "",
+	-- plural, as words: Defias Smugglers = {npc:95} Defias Smuggler
+	["Still short of fifteen? Defias Smugglers and Trappers camp in the fields west of {area:108}, away from Vultros."] = "",
 
 	-- Step 45: Sentinel Hill
 	-- {npc:266} Wiley the Black · {area:69} Lakeshire
@@ -391,6 +395,7 @@ return {
 	-- ["For {npc:11026} in {zone:1453}'s {object:28027}"] = "{zone:1453} {object:28027}의 {npc:11026}에게",
 	-- ["Further north along the road. The Furlbrows sit by their burned farm. Collect the oats from the Sacks of Oats in the fields as you go and fill the vial at the stead's well."] = "길을 따라 더 북쪽으로 가십시오. 펄브로우 부부가 불탄 농장 옆에 앉아 있습니다. 가는 길에 밭의 귀리 부대에서 귀리를 모으고, 농장 우물에서 약병을 채우십시오.",
 	-- ["Further north along the road. The Furlbrows sit by their burned farm. Collect the oats from the Sacks of Oats in the fields as you go."] = "길을 따라 더 북쪽으로 가십시오. 펄브로우 부부가 불탄 농장 옆에 앉아 있습니다. 가는 길에 밭의 귀리 부대에서 귀리를 모으십시오.",
+	-- ["Harvest Watchers"] = "허수아비골렘 보초",
 	-- ["Harvest Watchers and Golems work the fields around {area:918}; they drop the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. {npc:573}, a level 20 rare, walks here: leave it alone."] = "허수아비골렘 보초와 허수아비골렘이 {area:918} 주변 밭에서 일하며, 골렘 등가용수철, 허수아비골렘 회전안정기, {item:732}, 가끔 {item:255155}을(를) 떨어뜨립니다. 20레벨 희귀 몹 {npc:573}이(가) 이곳을 돌아다니니 건드리지 마십시오.",
 	-- ["Hearthstone on cooldown? Follow the road north-east."] = "귀환석이 재사용 대기 중이라면 북동쪽 길을 따라가십시오.",
 	-- ["North along the road from {area:87} to {zone:1453}: {npc:6122} waits in the cellar of the {object:2164}, in the {object:2101}. Use the {item:6928} at the summoning circle there and defeat the voidwalker it calls, then back south through {area:87} to {zone:1436}."] = "{area:87}에서 길을 따라 북쪽 {zone:1453}(으)로 가십시오. {npc:6122}은(는) {object:2101}에 있는 {object:2164}의 지하실에서 기다립니다. 그곳 소환진에서 {item:6928}을(를) 사용해 불러낸 공허방랑자를 물리친 뒤, {area:87}을(를) 지나 남쪽 {zone:1436}(으)로 돌아가십시오.",

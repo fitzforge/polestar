@@ -19,10 +19,6 @@ return {
 	["{npc:4631}, on the dock"] = "",
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
 	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "",
-	-- {npc:3945} Caravaneer Ruzzgot
-	["{npc:3945}, on the dock"] = "",
-	-- {npc:3945} Caravaneer Ruzzgot · {npc:267} Clerk Daltry · {area:42} Darkshire
-	["{npc:3945}: for {npc:267} in {area:42}, where the second Stranglethorn loop starts"] = "",
 	-- {npc:2495} Drizzlik
 	["{npc:2495}, by the bank; inside"] = "{npc:2495}, 은행, 안",
 	-- {npc:2498} Crank Fizzlebub
@@ -116,6 +112,8 @@ return {
 	-- {object:287} Bookie Herod's Records
 	["{object:287}, in the hut"] = "",
 	["The strongbox is deeper in, by the cave: on the northern loop (04b)"] = "",
+	-- {item:2633} Jungle Remedy
+	["{item:2633}, from Kurzen Medicine Men on the west edge"] = "",
 	-- {item:2634} Venom Fern Extract · {object:263} Kurzen Supplies
 	["{item:2634}, from a {object:263} crate"] = "{item:2634}, {object:263} 상자에서",
 
@@ -127,12 +125,19 @@ return {
 	-- {npc:937} Kurzen Jungle Fighter
 	["grind on {npc:937}"] = "{npc:937} 사냥",
 
-	-- Step 18: Stranglethorn Vale: kill these as you meet them
+	-- Step 18: The Savage Coast
+	-- {area:99} Rebel Camp · {area:310} Crystalvein Mine
+	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Lesser Water Elementals = {npc:691} Lesser Water Elemental
+	-- was: ["From {area:108} the way leads south out of {zone:1436} into Stranglethorn's north-west, to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "{area:108}에서 길을 따라 남쪽으로 {zone:1436}을(를) 벗어나 가시덤불 골짜기 북서쪽, 해안 근처의 {area:310}(으)로 가세요. 주변의 수정가시 바실리스크가 파편을 떨어뜨립니다.\n유령 섬은 광산 남서쪽 해안 바로 앞에 있습니다. 섬 가장자리에만 닿으면 됩니다. 주의: 섬의 하급 물의 정령은 36-37레벨이니 머무르지 마세요. 북쪽의 붉은머리부족 폐허 줄쿤다는 두 번째 가시덤불 골짜기 순회 때 갑니다."
+	["West from the {area:99} to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "",
+	["The haunted island"] = "유령의 섬",
+
+	-- Step 19: Stranglethorn Vale: kill these as you meet them
 	-- {zone:1434} Stranglethorn Vale
 	["{zone:1434}: kill these as you meet them"] = "",
-	["Careful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "",
+	["East from the coast into the hills south-west of Nesingwary's camp for the elder tigers and raptors.\nCareful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "",
 
-	-- Step 19: Nesingwary's Expedition
+	-- Step 20: Nesingwary's Expedition
 	-- {npc:716} Barnil Stonepot · {item:2755} Green Hills of Stranglethorn
 	["{npc:716} collects the {item:2755}: the pages drop from almost every humanoid in the jungle. Turn the pages into chapters as you go."] = "{npc:716}이(가) {item:2755}을(를) 모읍니다. 책장은 밀림의 거의 모든 인간형 몹이 떨어뜨립니다. 모이는 대로 책장을 장(章)으로 묶으세요.",
 	-- {npc:729} Sin'Dall
@@ -140,13 +145,6 @@ return {
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "보관하세요: 채찍꼬리랩터는 두 번째 순회(04b)에서 {npc:729}의 언덕 주변에서 잡습니다",
-
-	-- Step 20: The Savage Coast
-	-- {area:310} Crystalvein Mine
-	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	-- was: ["From {area:108} the way leads south out of {zone:1436} into Stranglethorn's north-west, to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "{area:108}에서 길을 따라 남쪽으로 {zone:1436}을(를) 벗어나 가시덤불 골짜기 북서쪽, 해안 근처의 {area:310}(으)로 가세요. 주변의 수정가시 바실리스크가 파편을 떨어뜨립니다.\n유령 섬은 광산 남서쪽 해안 바로 앞에 있습니다. 섬 가장자리에만 닿으면 됩니다. 주의: 섬의 하급 물의 정령은 36-37레벨이니 머무르지 마세요. 북쪽의 붉은머리부족 폐허 줄쿤다는 두 번째 가시덤불 골짜기 순회 때 갑니다."
-	["From Nesingwary's camp head west to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "",
-	["The haunted island"] = "유령의 섬",
 
 	-- Step 21: Booty Bay
 	-- {area:35} Booty Bay
@@ -171,16 +169,11 @@ return {
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "{area:35} 비행 조련사",
 
-	-- Step 24: Collin Mauren
-	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
-	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "",
+	-- Step 23: Boat to Auberdine
+	-- {area:17203} Stormwind Harbor · {area:442} Auberdine · {npc:4078} Collin Mauren · {zone:1453} Stormwind
+	["Walk straight from the flight master to {area:17203} for the boat to {area:442}; Blessed Arm, {npc:4078}'s scales and class training wait for your return through {zone:1453}."] = "",
 
-	-- Step 25: Class training
-	["Class training"] = "직업 수련",
-	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
-	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "",
-
-	-- Step 27: Fly to Stonetalon Peak
+	-- Step 24: Fly to Stonetalon Peak
 	-- {area:467} Stonetalon Peak
 	["Fly to {area:467}"] = "{area:467}(으)로 날아가기",
 	-- {area:467} Stonetalon Peak · {zone:1443} Desolace · {area:415} Astranaar · {area:465} Charred Vale
@@ -188,26 +181,27 @@ return {
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "{area:442} 비행 조련사",
 
-	-- Step 28: Fly to Astranaar
+	-- Step 25: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "{area:415}(으)로 날아가기",
 
-	-- Step 29: Fly to Astranaar
+	-- Step 26: Fly to Astranaar
 	-- {area:415} Astranaar · {quest:1738} Heartswood
 	["Warlocks fly to {area:415} for the {quest:1738}, on the way west."] = "흑마법사는 서쪽으로 가는 길에 {quest:1738}을(를) 위해 {area:415}(으)로 날아가세요.",
 
-	-- Step 30: Heartswood
+	-- Step 27: Heartswood
 	-- {quest:1738} Heartswood · {area:413} Maestra's Post · {area:415} Astranaar · {quest:65602} What Is Love? · {item:190309} Wooden Figurine · {item:190307} Unlit Torch
 	["The {quest:1738} is a glowing tree north of the road to {area:413}, in the hills north-west of {area:415}. For {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0): the {item:190307} on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon."] = "",
 	-- {item:190309} Wooden Figurine · {area:413} Maestra's Post
 	["{item:190309}, north of {area:413}"] = "{item:190309}, {area:413} 북쪽",
 
-	-- Step 31: Stonetalon Mountains
+	-- Step 28: Stonetalon Mountains
 	-- {area:608} Nijel's Point
 	["The road to {area:608}"] = "{area:608}(으)로 가는 길",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Bloodscalp trolls"] = "붉은머리부족 트롤",
+	-- ["Class training"] = "직업 수련",
 	-- ["Down to {area:35}"] = "{area:35}(으)로 내려가기",
 	-- ["East of Zul'Kunda"] = "줄쿤다 동쪽",
 	-- ["Fly from {area:150} to {area:1537} and train."] = "{area:150}에서 {area:1537}(으)로 날아가 기술을 배우세요.",

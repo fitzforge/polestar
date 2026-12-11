@@ -19,10 +19,6 @@ return {
 	["{npc:4631}, on the dock"] = "",
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
 	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "",
-	-- {npc:3945} Caravaneer Ruzzgot
-	["{npc:3945}, on the dock"] = "",
-	-- {npc:3945} Caravaneer Ruzzgot · {npc:267} Clerk Daltry · {area:42} Darkshire
-	["{npc:3945}: for {npc:267} in {area:42}, where the second Stranglethorn loop starts"] = "",
 	-- {npc:2495} Drizzlik
 	["{npc:2495}, by the bank; inside"] = "{npc:2495}, près de la banque ; à l'intérieur",
 	-- {npc:2498} Crank Fizzlebub
@@ -116,6 +112,8 @@ return {
 	-- {object:287} Bookie Herod's Records
 	["{object:287}, in the hut"] = "{object:287}, dans la hutte",
 	["The strongbox is deeper in, by the cave: on the northern loop (04b)"] = "Le coffre est plus loin à l'intérieur, près de la grotte : lors de la boucle nord (04b)",
+	-- {item:2633} Jungle Remedy
+	["{item:2633}, from Kurzen Medicine Men on the west edge"] = "",
 	-- {item:2634} Venom Fern Extract · {object:263} Kurzen Supplies
 	["{item:2634}, from a {object:263} crate"] = "{item:2634}, dans une caisse de {object:263}",
 
@@ -127,12 +125,19 @@ return {
 	-- {npc:937} Kurzen Jungle Fighter
 	["grind on {npc:937}"] = "tuez en boucle : {npc:937}",
 
-	-- Step 18: Stranglethorn Vale: kill these as you meet them
+	-- Step 18: The Savage Coast
+	-- {area:99} Rebel Camp · {area:310} Crystalvein Mine
+	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Lesser Water Elementals = {npc:691} Lesser Water Elemental
+	-- was: ["From Nesingwary's camp head west to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "Depuis le camp de Nesingwary, dirigez-vous vers l'ouest jusqu'à {area:310} près de la côte ; les Basilics de cristal autour lâchent les éclats.\nL'île hantée se trouve juste au large de la côte au sud-ouest de la mine : atteignez simplement son rivage. Attention : ses Élémentaires d'eau mineurs sont de niveau 36-37 : ne restez pas. Les ruines Bloodscalp de Zul'Kunda au nord attendent la deuxième boucle de Strangleronce."
+	["West from the {area:99} to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "",
+	["The haunted island"] = "L'île hantée",
+
+	-- Step 19: Stranglethorn Vale: kill these as you meet them
 	-- {zone:1434} Stranglethorn Vale
 	["{zone:1434}: kill these as you meet them"] = "{zone:1434} : tuez-les au passage",
-	["Careful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "Attention : des camps de trolls sont proches du territoire des tigres, et les trolls peuvent se joindre au combat si vous attirez sans précaution.\nAttention : le nid des raptors abrite de jeunes raptors qui se joignent au combat quand vous attaquez les adultes.",
+	["East from the coast into the hills south-west of Nesingwary's camp for the elder tigers and raptors.\nCareful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "",
 
-	-- Step 19: Nesingwary's Expedition
+	-- Step 20: Nesingwary's Expedition
 	-- {npc:716} Barnil Stonepot · {item:2755} Green Hills of Stranglethorn
 	["{npc:716} collects the {item:2755}: the pages drop from almost every humanoid in the jungle. Turn the pages into chapters as you go."] = "{npc:716} collectionne {item:2755} : les pages tombent de presque tous les humanoïdes de la jungle. Assemblez les pages en chapitres au fur et à mesure.",
 	-- {npc:729} Sin'Dall
@@ -140,12 +145,6 @@ return {
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "gardez-la : les Raptors flagellants viennent lors de la deuxième boucle (04b), autour de la colline de {npc:729}",
-
-	-- Step 20: The Savage Coast
-	-- {area:310} Crystalvein Mine
-	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["From Nesingwary's camp head west to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "Depuis le camp de Nesingwary, dirigez-vous vers l'ouest jusqu'à {area:310} près de la côte ; les Basilics de cristal autour lâchent les éclats.\nL'île hantée se trouve juste au large de la côte au sud-ouest de la mine : atteignez simplement son rivage. Attention : ses Élémentaires d'eau mineurs sont de niveau 36-37 : ne restez pas. Les ruines Bloodscalp de Zul'Kunda au nord attendent la deuxième boucle de Strangleronce.",
-	["The haunted island"] = "L'île hantée",
 
 	-- Step 21: Booty Bay
 	-- {area:35} Booty Bay
@@ -170,16 +169,11 @@ return {
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "Maître de vol de {area:35}",
 
-	-- Step 24: Collin Mauren
-	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
-	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "{npc:4078} est dans {object:2164}, dans {object:2101}.",
+	-- Step 23: Boat to Auberdine
+	-- {area:17203} Stormwind Harbor · {area:442} Auberdine · {npc:4078} Collin Mauren · {zone:1453} Stormwind
+	["Walk straight from the flight master to {area:17203} for the boat to {area:442}; Blessed Arm, {npc:4078}'s scales and class training wait for your return through {zone:1453}."] = "",
 
-	-- Step 25: Class training
-	["Class training"] = "Entraînement de classe",
-	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
-	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "Vos rangs de niveau 34 : les maîtres de classe se trouvent autour de {object:2096}, de {object:2100}, de la cathédrale et de {object:2101} ; {npc:5504}, le maître des druides, se tient au nord-ouest de {object:2101}. Les chamans s'entraînent à {zone:1455}, plus tard dans 30-40.",
-
-	-- Step 27: Fly to Stonetalon Peak
+	-- Step 24: Fly to Stonetalon Peak
 	-- {area:467} Stonetalon Peak
 	["Fly to {area:467}"] = "Prendre un vol pour {area:467}",
 	-- {area:467} Stonetalon Peak · {zone:1443} Desolace · {area:415} Astranaar · {area:465} Charred Vale
@@ -187,21 +181,21 @@ return {
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "Maître de vol d'{area:442}",
 
-	-- Step 28: Fly to Astranaar
+	-- Step 25: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "Prendre un vol pour {area:415}",
 
-	-- Step 29: Fly to Astranaar
+	-- Step 26: Fly to Astranaar
 	-- {area:415} Astranaar · {quest:1738} Heartswood
 	["Warlocks fly to {area:415} for the {quest:1738}, on the way west."] = "Les démonistes prennent un vol pour {area:415} pour {quest:1738}, en route vers l'ouest.",
 
-	-- Step 30: Heartswood
+	-- Step 27: Heartswood
 	-- {quest:1738} Heartswood · {area:413} Maestra's Post · {area:415} Astranaar · {quest:65602} What Is Love? · {item:190309} Wooden Figurine · {item:190307} Unlit Torch
 	["The {quest:1738} is a glowing tree north of the road to {area:413}, in the hills north-west of {area:415}. For {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0): the {item:190307} on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon."] = "",
 	-- {item:190309} Wooden Figurine · {area:413} Maestra's Post
 	["{item:190309}, north of {area:413}"] = "{item:190309}, au nord de {area:413}",
 
-	-- Step 31: Stonetalon Mountains
+	-- Step 28: Stonetalon Mountains
 	-- {area:608} Nijel's Point
 	["The road to {area:608}"] = "La route du {area:608}",
 
@@ -209,6 +203,8 @@ return {
 	-- ["\"Sea Wolf\" MacKinley, on the top floor"] = "« Loup de mer » MacKinley, au dernier étage",
 	-- ["Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of the loop."] = "Liez votre pierre de foyer à l'auberge : c'est votre moyen de revenir ici depuis le nord de la jungle à la fin de la boucle.",
 	-- ["Bloodscalp trolls"] = "Trolls Bloodscalp",
+	-- ["Careful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "Attention : des camps de trolls sont proches du territoire des tigres, et les trolls peuvent se joindre au combat si vous attirez sans précaution.\nAttention : le nid des raptors abrite de jeunes raptors qui se joignent au combat quand vous attaquez les adultes.",
+	-- ["Class training"] = "Entraînement de classe",
 	-- ["Down to {area:35}"] = "Descente vers {area:35}",
 	-- ["East of Zul'Kunda"] = "À l'est de Zul'Kunda",
 	-- ["Fly from {area:150} to {area:1537} and train."] = "Prenez un vol de {area:150} pour {area:1537} et entraînez-vous.",
@@ -220,6 +216,7 @@ return {
 	-- ["Follow the main road south the length of the jungle, past the {object:3202} turn-off, to {area:35} on the southern cape. Bind your hearthstone at the inn: it is your way back here from Nesingwary's camp at the end of the jungle loop."] = "Suivez la route principale vers le sud sur toute la longueur de la jungle, après l'embranchement de {object:3202}, jusqu'à {area:35}, sur le cap sud. Liez votre Pierre de foyer à l'auberge : c'est votre moyen de revenir ici depuis le camp de Nesingwary à la fin de la boucle dans la jungle.",
 	-- ["Follow the west coast north; the haunted island lies off the shore west of Nesingwary's camp. Just reach it."] = "Suivez la côte ouest vers le nord ; l'île hantée se trouve au large, à l'ouest du camp de Nesingwary. Il suffit de l'atteindre.",
 	-- ["For Archmage Ansirem in {zone:1416}"] = "Pour l'archimage Ansirem dans {zone:1416}",
+	-- ["From Nesingwary's camp head west to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "Depuis le camp de Nesingwary, dirigez-vous vers l'ouest jusqu'à {area:310} près de la côte ; les Basilics de cristal autour lâchent les éclats.\nL'île hantée se trouve juste au large de la côte au sud-ouest de la mine : atteignez simplement son rivage. Attention : ses Élémentaires d'eau mineurs sont de niveau 36-37 : ne restez pas. Les ruines Bloodscalp de Zul'Kunda au nord attendent la deuxième boucle de Strangleronce.",
 	-- ["From {area:108} the way leads south out of {zone:1436} into Stranglethorn's north-west, to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach it. The Bloodscalp trolls hold the ruins on the coast to the north."] = "Depuis {area:108}, le chemin mène au sud hors de {zone:1436}, dans le nord-ouest de Strangleronce, jusqu'à {area:310}, près de la côte ; les Basilics à échine cristalline des environs lâchent les éclats.\nL'île hantée se trouve juste au large de la côte, au sud-ouest de la mine : il suffit de l'atteindre. Les trolls Bloodscalp tiennent les ruines sur la côte, au nord.",
 	-- ["From {area:108} the way leads south out of {zone:1436} into Stranglethorn's north-west, to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "Depuis {area:108}, le chemin mène au sud hors de {zone:1436}, dans le nord-ouest de Strangleronce, jusqu'à {area:310}, près de la côte ; les Basilics de cristal des environs lâchent les éclats.\nL'île hantée se trouve juste au large de la côte, au sud-ouest de la mine : il suffit d'en atteindre le bord. Attention : ses Elémentaires d'eau mineurs sont de niveau 36-37 : ne vous attardez pas. Les ruines Bloodscalp de Zul'Kunda, au nord, attendent la deuxième boucle de Strangleronce.",
 	-- ["From {area:415} head north-west into the hills: the {quest:1738} is a glowing tree north of the road to {area:413}. If you took {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0). Then take the road west to Stonetalon."] = "Depuis {area:415}, allez au nord-ouest dans les collines : {quest:1738} est un arbre lumineux au nord de la route du {area:413}. Si vous avez pris {quest:65602}, la {item:190309} se trouve dans une maison parmi les arbres au nord du {area:413} (26.6,22.0). Prenez ensuite la route vers l'ouest jusqu'aux Serres-Rocheuses.",
@@ -254,6 +251,7 @@ return {
 	-- ["Tram to {zone:1453}"] = "Tram pour {zone:1453}",
 	-- ["Walk back north; the {area:310} lies west of the road in the middle of the jungle. The Crystal Spine Basilisks there drop the shards."] = "Revenez vers le nord ; {area:310} se trouve à l'ouest de la route, au milieu de la jungle. Les Basilics de cristal qui s'y trouvent laissent tomber les éclats.",
 	-- ["Walk back north; the {area:310} lies west of the road in the middle of the jungle. The Crystal Spine Basilisks there drop the shards.\nThe Bloodscalp trolls hold the ruins on the coast west of Nesingwary's camp."] = "Repartez vers le nord ; la {area:310} se trouve à l'ouest de la route, au milieu de la jungle. Les Basilics de cristal qui s'y trouvent lâchent les éclats.\nLes trolls Bloodscalp tiennent les ruines sur la côte à l'ouest du camp de Nesingwary.",
+	-- ["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "Vos rangs de niveau 34 : les maîtres de classe se trouvent autour de {object:2096}, de {object:2100}, de la cathédrale et de {object:2101} ; {npc:5504}, le maître des druides, se tient au nord-ouest de {object:2101}. Les chamans s'entraînent à {zone:1455}, plus tard dans 30-40.",
 	-- ["grind on {npc:1085}"] = "tuez en boucle : {npc:1085}",
 	-- ["grind on {npc:1096}"] = "tuez en boucle : {npc:1096}",
 	-- ["grind on {npc:682}"] = "tuez en boucle : {npc:682}",
@@ -267,6 +265,7 @@ return {
 	-- ["{npc:2495}, by the bank"] = "{npc:2495}, près de la banque",
 	-- ["{npc:2832}, in the {object:56910}"] = "{npc:2832}, à la {object:56910}",
 	-- ["{npc:2859}, on the top floor by the docks"] = "{npc:2859}, au dernier étage près des quais",
+	-- ["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "{npc:4078} est dans {object:2164}, dans {object:2101}.",
 	-- ["{npc:684} on the way"] = "{npc:684} en chemin",
 	-- ["{npc:687} on the way"] = "{npc:687} en chemin",
 	-- ["{npc:729} and the Lashtail raptors"] = "{npc:729} et les raptors flagellants",

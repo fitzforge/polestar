@@ -48,6 +48,10 @@ return {
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "Camina al este por la presa, baja por su rampa este y luego vuelve al oeste por el pie de la presa, del lado de tierra: dos zapadores Hierro Negro vigilan el barril. Mátalos y luego abre el barril: termina esta misión y empieza la siguiente.",
 
+	-- Step 10: Stonewrought Dam
+	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
+	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
+
 	-- Step 11: The loch
 	["The loch"] = "El lago",
 	-- {object:665289} Discarded Fishing Toolbox · {area:144} Thelsamar · {item:278051} Monogrammed Silver Hair Clip
@@ -119,9 +123,11 @@ return {
 	-- Step 24: Mountaineer Ylva
 	-- {npc:269185} Headsplitter · {zone:1418} Badlands
 	-- plural, as words: Stonevault Cave Hunters = {npc:4856} Stonevault Cave Hunter
-	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Al sur de Thelsamar, Ylva yace muerta en la entrada de una cueva de troggs. Coge su estandarte, levántalo a su lado y defiende el lugar: los troggs llegan en oleadas desde ambos lados, y luego {npc:269185}.\nCuidado: los cazadores de cueva Grutacanto (36, élite) ocupan el paso justo al sur de Ylva, hacia {zone:1418}: quédate junto al estandarte y no persigas troggs hacia el sur.",
+	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "",
 	-- {item:253247} Banner of Ironforge · {npc:269185} Headsplitter
-	["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "",
+	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "",
+	-- {npc:269185} Headsplitter
+	["{npc:269185}, pulled north away from the pass"] = "",
 
 	-- Step 25: The tunnel post
 	["The tunnel post"] = "El puesto del túnel",
@@ -435,5 +441,6 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "De vuelta a {area:442} para los circuitos del sur de {zone:1439}: el grifo a {zone:1453} y luego el barco desde el puerto. ¿Piedra de hogar lista (vinculada en {area:442} desde la primera visita a {zone:1439})? Úsala en su lugar: estos pasos desaparecen una vez que estés en {zone:1439}.",
 	-- ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "Wiley no da la Hermandad Defias (empieza con la carta de {npc:234} en {zone:1436}): sáltate {zone:1436}. Al norte por el camino desde {area:87} hasta {zone:1453}: {npc:466} está montado en su caballo al final del puente, fuera de la puerta principal. Luego los grifos de {object:2096}, de vuelta a {area:69}.",
+	-- ["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Al sur de Thelsamar, Ylva yace muerta en la entrada de una cueva de troggs. Coge su estandarte, levántalo a su lado y defiende el lugar: los troggs llegan en oleadas desde ambos lados, y luego {npc:269185}.\nCuidado: los cazadores de cueva Grutacanto (36, élite) ocupan el paso justo al sur de Ylva, hacia {zone:1418}: quédate junto al estandarte y no persigas troggs hacia el sur.",
 	-- ["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}."] = "{npc:332} está arriba en el edificio del SI:7 en {object:2100}: al principio cuesta ver la escalera. {npc:466} está montado en su caballo al final del puente, fuera de la puerta principal; luego de vuelta a los grifos de {object:2096}.",
 }

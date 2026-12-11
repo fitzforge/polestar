@@ -228,8 +228,11 @@ return {
 	["North-west to the road and north along it to {area:205}. {npc:1071} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites: keep to the road.\nCareful: Modr (32, elite) walks the {object:147516} ruins about 55 yards west of {npc:1075}; players have met it from the camp and the road: stay on the camp's east side."] = "Kuzeybatıya, yola çık ve yol boyunca kuzeye, {area:205}'a git. {npc:1071} ve {npc:1075}, yolun doğu tarafındaki cüce kampında birlikte duruyor; kampın batısındaki {object:147516} harabeleri elitlerle dolu: yoldan ayrılma.\nDikkat: Modr (32, elit), {npc:1075}'ın yaklaşık 55 yard batısındaki {object:147516} harabelerinde dolaşıyor; oyuncular ona kamptan ve yoldan rastladı: kampın doğu tarafında kal.",
 
 	-- Step 42: Dun Modr
-	-- {npc:1075} Rhag Garmason · {npc:1071} Longbraid the Grim · {area:205} Dun Modr · {object:147516} Dark Iron
-	["{npc:1075} stands beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075}, {area:205}'daki cüce kampında, yolun doğusunda, {npc:1071}'in yanında duruyor; kampın batısındaki, Modr'un (32, elit) dolaştığı {object:147516} harabelerine girme.",
+	-- {npc:1075} Rhag Garmason · {npc:1073} Ashlan Stonesmirk · {npc:1071} Longbraid the Grim · {area:205} Dun Modr · {object:147516} Dark Iron
+	-- was: ["{npc:1075} stands beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075}, {area:205}'daki cüce kampında, yolun doğusunda, {npc:1071}'in yanında duruyor; kampın batısındaki, Modr'un (32, elit) dolaştığı {object:147516} harabelerine girme."
+	["{npc:1075} and {npc:1073} stand beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "",
+	-- {npc:1073} Ashlan Stonesmirk · {npc:1093} Chief Engineer Hinderweir VII · {zone:1432} Loch Modan
+	["{npc:1073}, from {npc:1093} in {zone:1432}"] = "",
 
 	-- Step 43: Ebenezer Rustlocke
 	["Ebenezer Rustlocke"] = "Ebenezer Rustlocke",
@@ -518,91 +521,88 @@ return {
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
 	["Kill the elementals for 5 Intact Elemental Bracers, then use the {item:5456}"] = "5 Intact Elemental Bracer için elementalleri öldür, sonra {item:5456} kullan",
 
-	-- Step 97: Krolg
+	-- Step 97: Shandrina
+	-- {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg
+	["{npc:3955} stands at {area:420} on the east shore of {area:421}, on the road down to {npc:3897}."] = "",
+	-- {npc:3955} Shandrina · {quest:86757} Slowing the Orc Advance · {npc:3897} Krolg
+	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
+	["{npc:3955}: {quest:86757}, Horde Grunts and Scouts south-east of {npc:3897}"] = "",
+
+	-- Step 98: Krolg
 	-- {npc:3897} Krolg · {area:421} Mystral Lake · {item:5462} Dartol's Rod of Transformation
 	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. He only speaks to a furbolg, and {item:5462} makes you one."] = "Yozlaşmanın dokunmadığı bir furbolg olan {npc:3897}, {area:421}'in aşağısında, yolun güneyinde oturur. Yalnızca bir furbolg ile konuşur; {item:5462} seni furbolg'a dönüştürür.",
 
-	-- Step 98: Ran Bloodtooth
+	-- Step 99: Ran Bloodtooth
 	-- {npc:3696} Ran Bloodtooth · {npc:3897} Krolg
 	["{npc:3696} and his guards camp just east of {npc:3897}.\nCareful: Wolves and spiders roam near the camp and can join a fight. Some of the wolves come in pairs."] = "{npc:3696} ve muhafızları {npc:3897}'un hemen doğusunda kamp kurmuş.\nDikkat: Kampın yakınında kurtlar ve örümcekler dolaşır ve savaşa katılabilir. Kurtların bazıları çift halinde gelir.",
 	-- {item:5388} Ran Bloodtooth's Skull · {npc:3696} Ran Bloodtooth
 	["{item:5388}, from {npc:3696}"] = "{item:5388}, {npc:3696}'tan",
 
-	-- Step 100: Melyria and Illiyana
+	-- Step 100: Warsong border camp
+	["Warsong border camp"] = "",
+	-- {npc:3696} Ran Bloodtooth · {zone:1413} Barrens
+	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt · Horde Scouts = {npc:11680} Horde Scout
+	["Follow the southern woods east from {npc:3696}: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the {zone:1413} border and drop the swords and daggers."] = "",
+	-- {item:279505} Jagged Orcish Sword
+	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
+	["{item:279505}, from Horde Grunts"] = "",
+	-- {item:279507} Curved Orcish Dagger
+	-- plural, as words: Horde Scouts = {npc:11680} Horde Scout
+	["{item:279507}, from Horde Scouts"] = "",
+
+	-- Step 102: Shandrina
+	-- {area:421} Mystral Lake · {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:416} Shrine of Aessina
+	["North past {area:421} to {npc:3955} at {area:420}, then west along the southern hills to the {area:416}."] = "",
+
+	-- Step 103: Melyria and Illiyana
 	-- {npc:3897} Krolg · {area:416} Shrine of Aessina · {npc:3901} Illiyana
 	["West from {npc:3897} along the southern hills to the {area:416}: Melyria and {npc:3901} stand together by it."] = "{npc:3897}'dan güney tepeleri boyunca batıya, {area:416}'ya git: Melyria ve {npc:3901} tapınağın yanında birlikte duruyor.",
-	-- {npc:3880} Sentinel Melyria Frostshadow · {npc:8026} Thyn'tel Bladeweaver · {zone:1457} Darnassus · {area:442} Auberdine
-	["{npc:3880}: for {npc:8026} in {zone:1457}, a hop from {area:442} on the way to the boat"] = "{npc:3880}: {zone:1457}'taki {npc:8026} için; gemiye giderken {area:442}'den kısa bir uçuş mesafesinde",
 
-	-- Step 101: Illiyana
+	-- Step 104: Illiyana
 	-- {npc:3901} Illiyana
 	["{npc:3901} stands beside Melyria."] = "{npc:3901}, Melyria'nın yanında duruyor.",
 	-- {npc:3901} Illiyana · {item:5461} Branch of Cenarius
 	["{npc:3901}: the {item:5461}"] = "{npc:3901}: {item:5461}",
 
-	-- Step 102: The Branch of Cenarius, taken alone
+	-- Step 105: The Branch of Cenarius, taken alone
 	-- {quest:1031} The Branch of Cenarius
 	["{quest:1031}, taken alone"] = "{quest:1031}, tek başına aldıysan",
 	-- {quest:1031} The Branch of Cenarius · {npc:4619} Geltharis
 	["Not grouped? {quest:1031} ({npc:4619}, 32) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "Grupta değil misin? {quest:1031} ({npc:4619}, 32) bu seviyede grupla yapılacak bir dövüş: görevi iptal et, rota ona geri dönmüyor.",
 
-	-- Step 103: Insane Druids, taken alone
+	-- Step 106: Insane Druids, taken alone
 	-- {quest:1012} Insane Druids
 	["{quest:1012}, taken alone"] = "{quest:1012}, tek başına aldıysan",
 	-- {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den
 	["Not grouped? {quest:1012} (the {area:432}) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "Grupta değil misin? {quest:1012} ({area:432}) bu seviyede grupla yapılacak bir dövüş: görevi iptal et, rota ona geri dönmüyor.",
 
-	-- Step 104: Delgren the Purifier
+	-- Step 107: Delgren the Purifier
 	-- {npc:3663} Delgren the Purifier · {quest:967} The Tower of Althalaxx · {zone:1439} Darkshore
 	["{npc:3663}: {quest:967}, if you still carry it from {zone:1439}"] = "{npc:3663}: {zone:1439}'dan getirdiğin {quest:967} hâlâ sendeyse",
 
-	-- Step 105: Delgren the Purifier
+	-- Step 108: Delgren the Purifier
 	-- {area:413} Maestra's Post
 	["North to {area:413}."] = "Kuzeye, {area:413}'a.",
 
-	-- Step 106: Dal Bloodclaw
+	-- Step 109: Dal Bloodclaw
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3987} Dal Bloodclaw
 	["From {area:413}, east to the Thistlefur camp north of {area:415}: {npc:3987} leads the furbolgs there. Then south to {area:415}.\nCareful: The furbolgs near him usually join in when he is pulled. Killing the ones along his path first lets you fight him alone."] = "{area:413}'tan doğuya, {area:415}'ın kuzeyindeki Thistlefur kampına git: oradaki furbolg'ların lideri {npc:3987}. Sonra güneye, {area:415}'a.\nDikkat: Onu çektiğinde yakınındaki furbolg'lar genelde savaşa katılır. Önce yolunun üzerindekileri öldürürsen onunla tek başına dövüşebilirsin.",
 
-	-- Step 107: Astranaar
+	-- Step 110: Astranaar
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3691} Raene Wolfrunner
 	["Back east along the road from {area:413} to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "{area:413}'tan yol boyunca doğuya, {area:415}'a dön: {npc:3691} handa, uçuş ustası batı ucunda.",
 
-	-- Step 108: Fly to Auberdine
+	-- Step 111: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "{area:442}'e uç",
 	-- {area:415} Astranaar
 	["{area:415} flight master"] = "{area:415} uçuş ustası",
 
-	-- Step 109: Fly to Rut'theran Village
-	-- {area:442} Auberdine · {area:702} Rut'theran Village
-	["From {area:442}'s flight master, a short flight over the water to {area:702}."] = "{area:442}'in uçuş ustasından suyun üzerinden {area:702}'e kısa bir uçuş.",
-
-	-- Step 110: Into Darnassus
-	-- {area:702} Rut'theran Village · {zone:1457} Darnassus
-	["Through the pink portal at {area:702}, up into {zone:1457}."] = "{area:702}'deki pembe portaldan geçip yukarı, {zone:1457}'a çık.",
-
-	-- Step 111: Thyn'tel Bladeweaver
-	-- {npc:8026} Thyn'tel Bladeweaver · {area:1660} Warrior's Terrace · {object:19877} Velinde's Locker
-	["{npc:8026} stands on the {area:1660} in the north of the city; {object:19877} is in the south of it."] = "{npc:8026}, şehrin kuzeyindeki {area:1660}'te duruyor; {object:19877} terasın güneyinde.",
-
-	-- Step 112: Velinde's Locker
-	-- {item:5520} Velinde's Journal · {object:19877} Velinde's Locker
-	["{item:5520}, in {object:19877}"] = "{item:5520}, {object:19877}'da",
-
-	-- Step 113: Thyn'tel Bladeweaver
-	-- {npc:8026} Thyn'tel Bladeweaver · {npc:3453} Wharfmaster Dizzywig · {area:392} Ratchet · {zone:1445} Dustwallow Marsh
-	["{npc:8026}: for {npc:3453} in {area:392}, on your {zone:1445} trip at about 33 (30-40)"] = "{npc:8026}: yaklaşık 33. seviyedeki {zone:1445} yolculuğunda (30-40) {area:392}'teki {npc:3453} için",
-
-	-- Step 114: Fly to Auberdine
-	-- {area:702} Rut'theran Village · {area:442} Auberdine
-	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "Portaldan {area:702}'e geri dön ve gemiye binmek için {area:442}'e uç.",
-
-	-- Step 116: Caitlin Grassman
+	-- Step 113: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman
 	["Off the boat, {npc:1480} stands beside Menethil's inn, on the way to the flight master."] = "Gemiden inince {npc:1480}, uçuş ustasına giden yolda, Menethil'in hanının yanında duruyor.",
 
-	-- Step 117: Fly to Ironforge
+	-- Step 114: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "{area:1537}'a uç",
 	-- {npc:1571} Shellei Brondir
@@ -610,90 +610,106 @@ return {
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "{area:150} uçuş ustası",
 
-	-- Step 119: High Explorer Magellas
+	-- Step 116: High Explorer Magellas
 	-- {quest:98824} Prehistoric Prism · {npc:5387} High Explorer Magellas · {object:32356} Hall of Explorers · {object:32372} Great Forge
 	["{quest:98824}: {npc:5387} stands in the {object:32356}, north-east of the {object:32372}."] = "{quest:98824}: {npc:5387}, {object:32372}'un kuzeydoğusundaki {object:32356}'da duruyor.",
 
-	-- Step 120: Ironforge priests
+	-- Step 117: Ironforge priests
 	-- {zone:1455} Ironforge
 	["{zone:1455} priests"] = "{zone:1455} Priest'leri",
 	-- {npc:11406} High Priest Rohan · {npc:258785} High Priestess Mims · {object:32386} Hall of Mysteries · {object:32362} Mystic Ward
 	["{npc:11406} and {npc:258785} are in the {object:32386}, in the {object:32362}."] = "{npc:11406} ve {npc:258785}, {object:32362}'daki {object:32386}'te.",
 
-	-- Step 121: Sara Balloo
+	-- Step 118: Sara Balloo
 	-- {area:880} Thandol Span · {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["Sully Balloo's letter, from the {area:880}: {npc:2695} takes it here in {zone:1455}."] = "{area:880}'den gelen Sully Balloo'nun mektubu: bunu burada, {zone:1455}'da {npc:2695} teslim alır.",
 	-- {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["{npc:2695}: for King Magni, on the same {zone:1455} stop"] = "{npc:2695}: aynı {zone:1455} durağında King Magni için",
 
-	-- Step 122: King Magni Bronzebeard
+	-- Step 119: King Magni Bronzebeard
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
 	["{npc:2784} holds court in the {object:171709}."] = "{npc:2784}, {object:171709}'te divan kuruyor.",
+	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
+	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
 
-	-- Step 123: Tram to Stormwind
+	-- Step 120: Grand Mason Marblesten
+	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward · {item:4521} Alterac Granite · {area:271} Southshore · {zone:1417} Arathi Highlands
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road out of {area:271} in the {zone:1417} guide."] = "",
+	-- {npc:2790} Grand Mason Marblesten · {zone:1416} Alterac Mountains
+	["{npc:2790}: keep it for the {zone:1416} trip in 30-40/05"] = "",
+
+	-- Step 121: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "{zone:1453}'e giden tram",
 
-	-- Step 124: Baros Alexston
+	-- Step 122: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square
 	["{npc:1646} stands in the {object:2098}."] = "{npc:1646}, {object:2098}'de duruyor.",
 	-- {npc:1646} Baros Alexston · {quest:97914} Expanding Horizons · {npc:3649} Thundris Windweaver
 	["{npc:1646}: {quest:97914}, {npc:3649}'s letter, if you still carry it"] = "{npc:1646}: {quest:97914}, {npc:3649}'ın mektubu, hâlâ sendeyse",
 
-	-- Step 125: Grimand Elmore
+	-- Step 123: Grimand Elmore
 	-- {object:28027} Dwarven District · {npc:1416} Grimand Elmore
 	["The tram comes in at the {object:28027}: {npc:1416} works at the forge there."] = "Tram {object:28027}'e gelir: {npc:1416} oradaki demirhanede çalışıyor.",
 	-- {npc:1416} Grimand Elmore · {quest:322} Blessed Arm · {npc:1217} Glorin Steelbrow
 	["{npc:1416}: {quest:322}, from {npc:1217} in Menethil"] = "{npc:1416}: Menethil'deki {npc:1217}'dan aldığın {quest:322} görevi",
 
-	-- Step 126: Cathedral of Light
+	-- Step 124: Cathedral of Light
 	["Cathedral of Light"] = "Cathedral of Light",
 	-- {area:2257} Deeprun Tram · {object:171524} Tinker Town · {zone:1453} Stormwind · {object:28027} Dwarven District · {object:2098} Cathedral Square
 	["Take the {area:2257} from {object:171524} to {zone:1453}'s {object:28027}, then walk to the {object:2098}."] = "{object:171524}'dan {area:2257} ile {zone:1453}'deki {object:28027}'e git, sonra {object:2098}'e yürü.",
 	-- {npc:4982} Thomas
 	["{npc:4982}, in the Cathedral of Light"] = "{npc:4982}, Cathedral of Light'ta",
 
-	-- Step 127: Archbishop Benedictus
+	-- Step 125: Archbishop Benedictus
 	-- {quest:293} Cleansing the Eye · {npc:1217} Glorin Steelbrow · {npc:1284} Archbishop Benedictus
 	["{quest:293}, from {npc:1217} in Menethil: {npc:1284} stands in the Cathedral of Light."] = "Menethil'deki {npc:1217}'dan aldığın {quest:293} görevi: {npc:1284} Cathedral of Light'ta duruyor.",
 
-	-- Step 128: Stormwind Keep
+	-- Step 126: Stormwind Keep
 	-- {quest:337} An Old History Book · {zone:1431} Duskwood
 	["Only if you looted {quest:337} in {zone:1431}"] = "Yalnızca {zone:1431}'da {quest:337} kitabını ganimet olarak aldıysan",
 
-	-- Step 129: Lord Grayson Shadowbreaker
+	-- Step 127: Lord Grayson Shadowbreaker
 	-- {npc:928} Lord Grayson Shadowbreaker
 	["Back to the Cathedral of Light: {npc:928} stands inside."] = "Cathedral of Light'a geri dön: {npc:928} içeride duruyor.",
 	-- {npc:2228} Lieutenant Farren Orinelle · {area:271} Southshore
 	["For {npc:2228} in {area:271}: keep it"] = "{area:271}'daki {npc:2228} için: elinde tut",
 
-	-- Step 130: Warden Thelwater
+	-- Step 128: Warden Thelwater
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square
 	["For your {area:717} run: {npc:1719} keeps the {area:717}'s gate, south of the {object:2098}."] = "{area:717} turun için: {npc:1719}, {object:2098}'in güneyindeki {area:717} kapısını bekliyor.",
 
-	-- Step 131: Warden Thelwater
+	-- Step 129: Warden Thelwater
 	-- {npc:1719} Warden Thelwater · {quest:389} Bazil Thredd · {npc:1646} Baros Alexston
 	["{npc:1719}: {quest:389}, from {npc:1646}"] = "{npc:1719}: {npc:1646}'dan aldığın {quest:389} görevi",
 
-	-- Step 133: Stockade
+	-- Step 131: Stockade
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square · {npc:1663} Dextren Ward · {quest:389} Bazil Thredd
 	["{area:717} is a dungeon for a group of five, about levels 23 to 29, and a run takes under an hour. Its gate is {npc:1719}'s, south of the {object:2098}.\nInside: the Defias prisoners, convicts and insurgents for Thelwater, {npc:1663}'s hand for Millstipe, and {quest:389} at the far end."] = "{area:717}, beş kişilik bir grup için, yaklaşık 23-29. seviyeler arası bir zindan; bir tur bir saatten kısa sürer. Kapısında, {object:2098}'in güneyinde {npc:1719} bekliyor.\nİçeride: Thelwater için Defias tutsakları, mahkûmları ve isyancıları, Millstipe için {npc:1663}'un eli, en sonda da {quest:389}.",
 
-	-- Step 134: Warden Thelwater
+	-- Step 132: Warden Thelwater
 	-- {npc:1719} Warden Thelwater
 	["{npc:1719}, at the gate"] = "{npc:1719}, kapıda",
 
-	-- Step 136: Jorgen and Elling Trias
+	-- Step 134: Jorgen and Elling Trias
 	-- {npc:4959} Jorgen · {npc:482} Elling Trias
 	["{npc:4959} and {npc:482}"] = "{npc:4959} ve {npc:482}",
 	-- {npc:482} Elling Trias · {object:2096} Trade District
 	["{npc:482}, the cheese shop in the {object:2096}"] = "{npc:482}, {object:2096}'teki peynir dükkânı",
 
-	-- Step 137: Trade District
+	-- Step 135: Trade District
 	-- {area:42} Darkshire
 	["Next: fly to {area:42}."] = "Sırada: {area:42}'a uç.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "Portaldan {area:702}'e geri dön ve gemiye binmek için {area:442}'e uç.",
+	-- ["From {area:442}'s flight master, a short flight over the water to {area:702}."] = "{area:442}'in uçuş ustasından suyun üzerinden {area:702}'e kısa bir uçuş.",
+	-- ["Through the pink portal at {area:702}, up into {zone:1457}."] = "{area:702}'deki pembe portaldan geçip yukarı, {zone:1457}'a çık.",
+	-- ["{item:5520}, in {object:19877}"] = "{item:5520}, {object:19877}'da",
+	-- ["{npc:1075} stands beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075}, {area:205}'daki cüce kampında, yolun doğusunda, {npc:1071}'in yanında duruyor; kampın batısındaki, Modr'un (32, elit) dolaştığı {object:147516} harabelerine girme.",
 	-- ["{npc:270844}, beside him"] = "{npc:270844}, yanında",
 	-- ["{npc:270844}, beside {npc:2094} by the docks"] = "{npc:270844}, rıhtımlarda {npc:2094}'ın yanında",
+	-- ["{npc:3880}: for {npc:8026} in {zone:1457}, a hop from {area:442} on the way to the boat"] = "{npc:3880}: {zone:1457}'taki {npc:8026} için; gemiye giderken {area:442}'den kısa bir uçuş mesafesinde",
+	-- ["{npc:8026} stands on the {area:1660} in the north of the city; {object:19877} is in the south of it."] = "{npc:8026}, şehrin kuzeyindeki {area:1660}'te duruyor; {object:19877} terasın güneyinde.",
+	-- ["{npc:8026}: for {npc:3453} in {area:392}, on your {zone:1445} trip at about 33 (30-40)"] = "{npc:8026}: yaklaşık 33. seviyedeki {zone:1445} yolculuğunda (30-40) {area:392}'teki {npc:3453} için",
 }

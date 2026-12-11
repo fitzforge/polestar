@@ -13,31 +13,40 @@ return {
 	-- Step 1: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "Летите сюда: {area:976}",
+	-- {area:1099} Camp Mojache · {area:976} Gadgetzan
+	["Coming from {area:1099}: fly straight to {area:976}."] = "",
+	-- {area:1099} Camp Mojache
+	-- was: ["{area:1099} flight master"] = "Распорядитель полетов: {area:1099}"
+	["{area:1099} flight master"] = "",
+
+	-- Step 2: Fly to Gadgetzan
 	-- {zone:1445} Dustwallow Marsh · {area:496} Brackenwall Village · {area:976} Gadgetzan
 	["Coming from {zone:1445}: {area:496}'s flight master flies you to {area:976}."] = "",
 	-- {area:496} Brackenwall Village
 	["{area:496} flight master"] = "Распорядитель полетов: {area:496}",
 
-	-- Step 3: Gadgetzan
+	-- Step 4: Gadgetzan
 	-- {npc:7876} Tran'rek · {area:979} Sandsorrow Watch
 	["The flight lands beside {npc:7876}. Take the town's quests before riding west to {area:979}."] = "",
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, beside the wind rider master"] = "{npc:7876}, рядом с распорядителем полетов",
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["{npc:11758}: the {area:983} is on this guide's western loop"] = "",
+	-- {npc:11756} Quinn · {quest:97534} Gritty Business · {item:278191} Desert Debris
+	["{npc:11756}: {quest:97534}, {item:278191} lies along the western loop"] = "",
 
-	-- Step 4: Senior Surveyor Fizzledowser
+	-- Step 7: Senior Surveyor Fizzledowser
 	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Вы пропустили это при прошлом посещении этих мест по маршруту: теперь это идёт первым. Это быстро и открывает следующие задания.",
 
-	-- Step 5: Gadgetzan
+	-- Step 8: Gadgetzan
 	-- {area:978} Zul'Farrak · {area:979} Sandsorrow Watch · {npc:7407} Chief Engineer Bilgewhizzle · {quest:2768} Divino-matic Rod · {quest:2864} Tran'rek
 	["For your {area:978} run, after {area:979}: {npc:7407}, by the water tower, wants his {quest:2768} back; {quest:2864} his scarab shells and Trenton Lighthammer Troll Temper, if you have not taken those yet."] = "Для подземелья {area:978}, после места {area:979}: {npc:7407} у водонапорной башни просит вернуть его {quest:2768}; {quest:2864} – панцири скарабеев, а Трентон Легкий Молот – закалку троллей, если вы еще не взяли эти задания.",
 
-	-- Step 7: Sandsorrow Watch
+	-- Step 10: Sandsorrow Watch
 	-- {area:976} Gadgetzan
 	["The water hole is in the Sandfury troll camp west of {area:976}."] = "",
 
-	-- Step 8: Zul'Farrak
+	-- Step 11: Zul'Farrak
 	-- {area:978} Zul'Farrak · {quest:3042} Troll Temper · {npc:7604} Sergeant Bly · {quest:2768} Divino-matic Rod
 	["{area:978} is a dungeon for a group of five; its quests here are level 45 to 47. Its gate lies about 400 yards north of the troll camp's water hole.\nInside: the Scarabs drop the shells, every Sandfury troll can drop {quest:3042}, and {npc:7604} carries the {quest:2768}."] = "{area:978} – подземелье для группы из пяти игроков; его задания здесь – 45-47-го уровня. Ворота – примерно в 400 ярдах к северу от водопоя в лагере троллей.\nВнутри: со скарабеев падают панцири, с любого тролля из племени Песчаной Бури может упасть {quest:3042}, а {quest:2768} – у NPC {npc:7604}.",
 	-- {quest:2865} Scarab Shells
@@ -47,43 +56,40 @@ return {
 	-- {quest:2768} Divino-matic Rod · {npc:7604} Sergeant Bly
 	["{quest:2768}: {npc:7604}, inside"] = "{quest:2768}: {npc:7604}, внутри",
 
-	-- Step 9: Senior Surveyor Fizzledowser
+	-- Step 12: Senior Surveyor Fizzledowser
 	-- {area:976} Gadgetzan · {npc:7771} Marvon Rivetseeker
 	["Back east to Fizzledowser on the west side of {area:976}; {npc:7771} is south from there."] = "",
 
-	-- Step 10: Tran'rek
+	-- Step 13: Tran'rek
 	-- {area:978} Zul'Farrak · {npc:7876} Tran'rek
 	["Your {area:978} scarab shells: {npc:7876}, beside the wind rider master."] = "Панцири скарабеев из подземелья {area:978}: {npc:7876}, рядом с распорядителем полетов.",
 
-	-- Step 11: Chief Engineer Bilgewhizzle
+	-- Step 14: Chief Engineer Bilgewhizzle
 	-- {quest:2768} Divino-matic Rod · {npc:7407} Chief Engineer Bilgewhizzle
 	["The {quest:2768}: {npc:7407}, by the water tower."] = "{quest:2768}: {npc:7407}, у водонапорной башни.",
 
-	-- Step 12: Trenton Lighthammer
+	-- Step 15: Trenton Lighthammer
 	-- {quest:3042} Troll Temper · {npc:7804} Trenton Lighthammer
 	["The {quest:3042}: {npc:7804}, a short walk from the flight master."] = "{quest:3042}: {npc:7804}, недалеко от распорядителя полетов.",
 
-	-- Step 13: Marvon Rivetseeker
+	-- Step 16: Marvon Rivetseeker
 	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:9978} Gahz'ridian Detector · {area:983} Dunemaul Compound
 	["West along the road south; {npc:7771} camps by the ruins at the {area:1938}. Put on his {item:9978}: it shows the buried ornaments, here and around the {area:983}."] = "На запад по дороге на юг; {npc:7771} стоит лагерем у руин ({area:1938}). Наденьте его предмет {item:9978}: он показывает закопанные украшения – здесь и вокруг места {area:983}.",
 
-	-- Step 14: Gahz'ridian ornaments
+	-- Step 17: Gahz'ridian ornaments
 	-- {quest:3161} Gahz'ridian
 	["{quest:3161} ornaments"] = "{quest:3161}",
-	-- {quest:3161} Gahz'ridian · {area:1938} Broken Pillar · {area:983} Dunemaul Compound
-	["Dig up the {quest:3161} ornaments around the {area:1938} and north of the {area:983}."] = "",
+	-- {quest:3161} Gahz'ridian · {area:1938} Broken Pillar · {area:983} Dunemaul Compound · {npc:11756} Quinn · {item:278191} Desert Debris
+	["Dig up the {quest:3161} ornaments around the {area:1938} and north of the {area:983}, and pick up {npc:11756}'s {item:278191} along the desert floor as you ride west."] = "",
 
-	-- Step 15: The Noxious Lair
-	-- {npc:4196} Silithid Swarm
-	-- plural, as words: Centipaar Swarmers = {npc:5457} Centipaar Swarmer
-	["West, the Centipaar insects swarm around their hives; any of them drops the parts.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you. The Sandreavers are 49-50: take the Workers and Tunnelers."] = "На западе вокруг своих ульев роятся насекомые-сентипаары; части падают с любого из них.\nОсторожно: членистоноги-сентипаары применяют {npc:4196} в бою и вне боя, призывая мелких существ, которые прерывают вас. Песчаные разорители 49-50-го уровня: бейте рабочих и проходчиков.",
-
-	-- Step 16: The Dunemaul Compound
-	-- {area:982} The Noxious Lair · {quest:3362} Thistleshrub Valley · {npc:12046} Gor'marok the Ravager
-	["South of the {area:982}, on the way west to {quest:3362}, the Dunemaul ogres hold their compound: the Brutes (46-48) and Enforcers (45-47) fill it, {npc:12046} (49) stands at its eastern end.\nCareful: {npc:12046} is one to two levels above you here, and the Ogre Mages and Warlocks (46-48) cast from range: pull from the compound's edge, one at a time, and leave {npc:12046} for last with full health."] = "",
+	-- Step 18: The Dunemaul Compound
+	-- {area:1938} Broken Pillar · {quest:3362} Thistleshrub Valley · {npc:12046} Gor'marok the Ravager · {item:278186} Brilliantly Polished Bangle
+	["South-west of the {area:1938}, on the way west to {quest:3362}, the Dunemaul ogres hold their compound: the Brutes (46-48) and Enforcers (45-47) fill it, {npc:12046} (49) stands at its eastern end. Any Dunemaul ogre can drop Bilgewhizzle's {item:278186}.\nCareful: {npc:12046} is one to two levels above you here, and the Ogre Mages and Warlocks (46-48) cast from range: pull from the compound's edge, one at a time, and leave {npc:12046} for last with full health."] = "",
 	["Below ground"] = "Под землей",
+	-- {item:278186} Brilliantly Polished Bangle
+	["{item:278186}, from any Dunemaul ogre"] = "",
 
-	-- Step 17: Thistleshrub Valley: kill these as you meet them
+	-- Step 19: Thistleshrub Valley: kill these as you meet them
 	-- {quest:3362} Thistleshrub Valley
 	["{quest:3362}: kill these as you meet them"] = "",
 	-- {zone:1446} Tanaris · {quest:2864} Tran'rek · {area:1938} Broken Pillar
@@ -93,47 +99,60 @@ return {
 	-- {item:8623} OOX-17/TN Distress Beacon
 	["{item:8623}, a rare drop"] = "{item:8623}, редкая добыча",
 
-	-- Step 18: Tooga
+	-- Step 20: Tooga
 	-- {npc:5955} Tooga · {quest:3362} Thistleshrub Valley
 	["{npc:5955}, a little turtle, wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "{npc:5955}, маленькая черепаха, бродит по западному краю места {quest:3362} между несколькими точками: стрелка ведет от одной к другой, пока вы его не найдете. Не трогайте чертополохов (48-50).",
 
-	-- Step 19: Tooga's escort
+	-- Step 21: Tooga's escort
 	-- {npc:5955} Tooga
 	["{npc:5955}'s escort"] = "Сопровождение: {npc:5955}",
 	-- {npc:5955} Tooga · {npc:6015} Torta · {area:977} Steamwheedle Port · {npc:8579} Yeh'kinya
 	["Walk {npc:5955} all the way to his wife {npc:6015} in {area:977}, north-east across the desert: stay close, slow down for him and fight off what attacks him. Do not mount or hearth out of his reach. {npc:8579} stands in the port too."] = "Доведите NPC {npc:5955} до жены ({npc:6015}, {area:977}) на северо-восток через пустыню: держитесь рядом, не спешите и отбивайтесь от нападающих. Не садитесь на транспорт и не используйте камень возвращения вне его досягаемости. {npc:8579} тоже стоит в порту.",
 
-	-- Step 22: Slake That Thirst
+	-- Step 22: Steamwheedle Port
+	-- {npc:5955} Tooga
+	["{npc:5955}, beside her: Oasis"] = "",
+	-- {npc:7882} Security Chief Bilgewhizzle
+	["{npc:7882}, inside"] = "",
+
+	-- Step 24: Slake That Thirst
 	-- {spell:686} Shadow Bolt
 	["Careful: Shadow Mages (level 42-43) call a Voidwalker while out of combat and attack with Immolate and {spell:686}. Thieves can Disarm you, Rogues move around in Sneak, and Assassins use Execute once you are at 20% health or less."] = "",
 
-	-- Step 23: Gadgetzan
+	-- Step 25: Gadgetzan
 	-- {quest:654} Tanaris Field Sampling
 	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "Сохраните источник энергии модели 4711-FTZ, который дал вам Трюмогуд: он начинает задание {quest:654} с двухчасовым таймером, так что используйте его на обратном пути на север от улья Холстомера.",
 
-	-- Step 24: Andi Lynn
+	-- Step 26: Andi Lynn
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["{npc:11758} stands a few steps from Bilgewhizzle: the {area:983}."] = "",
 
-	-- Step 25: Gadgetzan
+	-- Step 27: Gadgetzan
 	-- {quest:2864} Tran'rek · {quest:3362} Thistleshrub Valley · {area:1938} Broken Pillar
 	-- was: ["Keep {quest:2864}'s {quest:3362}: its Rootshapers (49-50) come with the {area:983} at the {area:1938}, on the way into Un'Goro at about 51."] = "Сохраните задание {quest:3362} от NPC {quest:2864}: его формирователи корней (49-50) – вместе с {area:983} у места {area:1938}, по пути в Ун'Горо примерно на 51-м уровне."
 	["Keep {quest:2864}'s {quest:3362}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["the {item:8526} grows in the {zone:1425}, around level 48"] = "{item:8526} растет здесь: {zone:1425}, примерно на 48-м уровне",
+
+	-- Step 28: The Noxious Lair
+	-- {area:976} Gadgetzan · {npc:4196} Silithid Swarm
+	-- plural, as words: Centipaar Swarmers = {npc:5457} Centipaar Swarmer
+	["Ride south-west from {area:976} to the Centipaar hives; work the Wasps (45-48) and Tunnelers (47-48) at the eastern edge and leave the level 49-50 Sandreavers alone.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "",
+
+	-- Step 29: Gadgetzan
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, внутри",
 
-	-- Step 27: Scrimshank's gear
+	-- Step 31: Scrimshank's gear
 	["Scrimshank's gear"] = "Устройство Холстомера",
 	["Further south, Junior Surveyor Scrimshank's gear lies at the mouth of a Centipaar hive.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "",
 
-	-- Step 28: OOX-17/TN
+	-- Step 32: OOX-17/TN
 	["OOX-17/TN"] = "КПХ-17/TN",
 	-- {area:977} Steamwheedle Port · {area:35} Booty Bay
 	["Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44."] = "Только с аварийным маяком: КПХ-17/TN сидит к юго-востоку от улья. Сопроводите его на север сюда: {area:977}; награда ждет у Карлса Пропеллерза ({area:35}).\nОсторожно: в пути будут две засады. В начале нападают три скорпида 47-го уровня. Ближе к концу, у пляжа, нападают трое людей из Скитальцев Пустыни: маг и два убийцы, около 44-го уровня.",
 
-	-- Step 29: Tanaris Field Sampling
+	-- Step 33: Tanaris Field Sampling
 	["A sample can fail, so it can take several tries to get eight of each."] = "",
 	-- {quest:654} Tanaris Field Sampling · {npc:7407} Chief Engineer Bilgewhizzle
 	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "",
@@ -144,27 +163,29 @@ return {
 	-- {item:8524} Model 4711-FTZ Power Source · {quest:841} Another Power Source? · {npc:7407} Chief Engineer Bilgewhizzle · {area:976} Gadgetzan · {quest:654} Tanaris Field Sampling
 	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "",
 
-	-- Step 30: Gadgetzan
+	-- Step 34: Chief Engineer Bilgewhizzle
 	-- {npc:5204} Apothecary Zinge · {zone:1458} Undercity
 	["for {npc:5204} in the {zone:1458}, around level 52"] = "",
+
+	-- Step 35: Gadgetzan
 	-- {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
 	["for {npc:7010} in {zone:1454}, around level 50"] = "для персонажа {npc:7010} ({zone:1454}), примерно на 50-м уровне",
 	-- {item:4306} Silk Cloth · {npc:8661} Auctioneer Beardo · {quest:4449} Caught! · {area:247} Grimesilt Dig Site · {zone:1427} Searing Gorge
 	["{item:4306}: {npc:8661}, for {quest:4449} at the {area:247} in the {zone:1427}"] = "",
 
-	-- Step 31: Boat to Powderfuse Port
+	-- Step 36: Boat to Powderfuse Port
 	-- {area:16727} Powderfuse Port
 	["Boat to {area:16727}"] = "Корабль: {area:16727}",
 
-	-- Step 32: Into Searing Gorge
+	-- Step 37: Into Searing Gorge
 	-- {zone:1427} Searing Gorge
 	["Into {zone:1427}"] = "В зону {zone:1427}",
 
-	-- Step 33: Searing Gorge
+	-- Step 38: Searing Gorge
 	-- {area:247} Grimesilt Dig Site
 	["The {area:247}"] = "{area:247}",
 
-	-- Step 34: The Grimesilt Dig Site
+	-- Step 39: The Grimesilt Dig Site
 	-- {area:16727} Powderfuse Port · {zone:1427} Searing Gorge · {object:173265} Wooden Outhouse · {item:4306} Silk Cloth · {area:976} Gadgetzan
 	-- plural, as words: Dark Iron Geologists = {npc:5839} Dark Iron Geologist
 	-- was: ["From {area:16727}, ride into the {zone:1427} by its eastern pass, then west to the dig site. The {object:173265} stands at its southern end; the Dark Iron Geologists dig just north of it. Bring 15 {item:4306} (the Auction House sells it)."] = "Из места {area:16727} езжайте в край {zone:1427} через восточный перевал, затем на запад к раскопкам. {object:173265} стоит в южной части; геологи из клана Черного Железа копают чуть к северу. Принесите 15 шт.: {item:4306} (продается на аукционе)."
@@ -172,24 +193,25 @@ return {
 	-- {object:173265} Wooden Outhouse
 	["the {object:173265}"] = "{object:173265}",
 
-	-- Step 36: Thorium Point
+	-- Step 41: Thorium Point
 	-- {area:1446} Thorium Point
 	["Ride north-west across the gorge; {area:1446} is the scaffolded camp in the north-west."] = "Езжайте на северо-запад через ущелье; {area:1446} – лагерь в лесах на северо-западе.",
 	-- {object:179827} Wanted/Missing/Lost & Found
 	["The {object:179827} board"] = "Доска: {object:179827}",
 
-	-- Step 37: The Cauldron's slavers and golems
+	-- Step 42: The Cauldron's slavers and golems
 	-- {area:246} The Cauldron
 	["{area:246}'s slavers and golems"] = "",
-	-- {area:1446} Thorium Point · {npc:8479} Velarok Windblade
+	-- {area:1446} Thorium Point · {npc:228721} Lieutenant Skarresh · {npc:8479} Velarok Windblade
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster · Heavy War Golems = {npc:5854} Heavy War Golem
-	["Ride south from {area:1446} into the Cauldron: the Dark Iron Taskmasters and Slavers drive the slaves on the paths, and the Heavy War Golems patrol the floor below {npc:8479}. Careful: the biggest golems are 49: pull them one at a time."] = "Езжайте на юг от места {area:1446} в Котлован: надсмотрщики и поработители из клана Черного Железа гоняют рабов по тропам, а тяжелые боевые големы патрулируют дно ниже места, где стоит {npc:8479}. Осторожно: самые крупные големы 49-го уровня: привлекайте их по одному.",
+	-- was: ["Ride south from {area:1446} into the Cauldron: the Dark Iron Taskmasters and Slavers drive the slaves on the paths, and the Heavy War Golems patrol the floor below {npc:8479}. Careful: the biggest golems are 49: pull them one at a time."] = "Езжайте на юг от места {area:1446} в Котлован: надсмотрщики и поработители из клана Черного Железа гоняют рабов по тропам, а тяжелые боевые големы патрулируют дно ниже места, где стоит {npc:8479}. Осторожно: самые крупные големы 49-го уровня: привлекайте их по одному."
+	["Ride south from {area:1446} into the Cauldron: stay south of {area:1446}'s ramp to keep clear of {npc:228721} (58-60). The Dark Iron Taskmasters and Slavers drive the slaves on the southern paths, and the Heavy War Golems patrol the floor below {npc:8479}. Careful: the biggest golems are 49: pull them one at a time."] = "",
 
-	-- Step 38: Velarok Windblade
+	-- Step 43: Velarok Windblade
 	-- {npc:8479} Velarok Windblade · {area:1446} Thorium Point
 	["{npc:8479} stands alone south of {area:1446}, at the edge of the Cauldron. Listen to his story."] = "{npc:8479} стоит один к югу от места {area:1446}, на краю Котлована. Выслушайте его историю.",
 
-	-- Step 41: Searing Gorge: kill these as you meet them
+	-- Step 46: Searing Gorge: kill these as you meet them
 	-- {zone:1427} Searing Gorge
 	["{zone:1427}: kill these as you meet them"] = "{zone:1427}: убивайте их по пути",
 	-- {npc:8479} Velarok Windblade · {item:11818} Grimesilt Outhouse Key · {area:1443} The Slag Pit
@@ -200,30 +222,31 @@ return {
 	-- {area:1443} The Slag Pit
 	["Below ground: the plans, on the {area:1443}'s upper ledge"] = "Под землей: чертежи, на верхнем уступе ({area:1443})",
 
-	-- Step 43: Thorium Point
+	-- Step 48: Thorium Point
 	-- {area:1446} Thorium Point · {npc:8479} Velarok Windblade
 	["Ride back north to {area:1446}, just past {npc:8479}."] = "Возвращайтесь на север к месту {area:1446}, сразу за NPC {npc:8479}.",
 
-	-- Step 44: The Steamsmiths' furnaces
+	-- Step 49: The Steamsmiths' furnaces
 	["The Steamsmiths' furnaces"] = "Горны кузнецов",
-	-- {item:10551} Thorium Plated Dagger · {item:18959} Smithing Tuyere
+	-- {area:1446} Thorium Point · {item:10551} Thorium Plated Dagger · {item:18959} Smithing Tuyere
 	-- plural, as words: Dark Iron Steamsmiths = {npc:5840} Dark Iron Steamsmith
-	["The Dark Iron Steamsmiths work the furnaces in the middle of the Cauldron; half of them carry a {item:10551}, one in ten the {item:18959}. Slaves, Slavers and Taskmasters carry daggers too."] = "Кузнецы из клана Черного Железа работают у горнов в центре Котлована; у половины – {item:10551}, у каждого десятого – {item:18959}. Кинжалы есть также у рабов, поработителей и надсмотрщиков.",
+	-- was: ["The Dark Iron Steamsmiths work the furnaces in the middle of the Cauldron; half of them carry a {item:10551}, one in ten the {item:18959}. Slaves, Slavers and Taskmasters carry daggers too."] = "Кузнецы из клана Черного Железа работают у горнов в центре Котлована; у половины – {item:10551}, у каждого десятого – {item:18959}. Кинжалы есть также у рабов, поработителей и надсмотрщиков."
+	["The Dark Iron Steamsmiths work the furnaces in the middle of the Cauldron, well south of {area:1446}'s ramp; half of them carry a {item:10551}, one in ten the {item:18959}. Slaves, Slavers and Taskmasters carry daggers too."] = "",
 
-	-- Step 45: Velarok Windblade
+	-- Step 50: Velarok Windblade
 	-- {npc:8479} Velarok Windblade · {quest:3452} The Flame's Casing
 	["{npc:8479}: {quest:3452}, for the next guide's crossing of the gorge at about 52 (its Twilight cultists, elites 47-50, are at your level now)"] = "",
 	-- {item:10552} Symbol of Ragnaros
 	["His next request needs the {item:10552} from elite cultists: leave it."] = "Для следующей просьбы нужен предмет {item:10552} с элитных культистов: не берите ее.",
 
-	-- Step 46: Dark Iron Lookouts
+	-- Step 51: Dark Iron Lookouts
 	-- plural, as words: Dark Iron Lookouts = {npc:8566} Dark Iron Lookout
 	["Dark Iron Lookouts"] = "Наблюдатели из клана Черного Железа",
 	-- {item:18960} Lookout's Spyglass
 	-- plural, as words: Dark Iron Lookouts = {npc:8566} Dark Iron Lookout
 	["The Dark Iron Lookouts stand on the ridges around the sentry towers south of the Cauldron; about one in ten carries the {item:18960}."] = "Наблюдатели из клана Черного Железа стоят на хребтах у сторожевых башен к югу от Котлована; {item:18960} – примерно у каждого десятого.",
 
-	-- Step 47: The Key to Freedom
+	-- Step 52: The Key to Freedom
 	-- {item:11818} Grimesilt Outhouse Key · {object:173265} Wooden Outhouse
 	["Only with the {item:11818}: back east to the {object:173265} at the dig site."] = "Только с предметом {item:11818}: назад на восток к раскопкам ({object:173265}).",
 
@@ -244,6 +267,7 @@ return {
 	-- ["Heavy War Golems patrol the Cauldron below Kalaran and drop the oil; the Magma and Blazing Elementals drifting among them drop the hearts. The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the {item:11818}: keep it."] = "Тяжелые боевые големы патрулируют Котлован под Калараном – с них падает масло; с элементалей магмы и пылающих элементалей среди них падают сердца. Надсмотрщики и поработители из клана Черного Железа гонят рабов по тропам; с поработителя может упасть {item:11818}: сохраните его.",
 	-- ["Keep {quest:2864}'s {quest:3362}: its Rootshapers (49-50) come with the {area:983} at the {area:1938}, on the way into Un'Goro at about 51."] = "Сохраните задание {quest:3362} от NPC {quest:2864}: его формирователи корней (49-50) – вместе с {area:983} у места {area:1938}, по пути в Ун'Горо примерно на 51-м уровне.",
 	-- ["Ride back north to {area:1446}. Stay here: the next guide starts with the flight to {area:75}."] = "Возвращайтесь на север сюда: {area:1446}. Оставайтесь здесь: следующее руководство начинается с полета сюда: {area:75}.",
+	-- ["Ride south from {area:1446} into the Cauldron: the Dark Iron Taskmasters and Slavers drive the slaves on the paths, and the Heavy War Golems patrol the floor below {npc:8479}. Careful: the biggest golems are 49: pull them one at a time."] = "Езжайте на юг от места {area:1446} в Котлован: надсмотрщики и поработители из клана Черного Железа гоняют рабов по тропам, а тяжелые боевые големы патрулируют дно ниже места, где стоит {npc:8479}. Осторожно: самые крупные големы 49-го уровня: привлекайте их по одному.",
 	-- ["Ride south-west to {area:976}."] = "Езжайте на юго-запад сюда: {area:976}.",
 	-- ["South down the road again."] = "Снова на юг по дороге.",
 	-- ["South of the {area:982} the Dunemaul ogres hold their compound, with {npc:12046} at its eastern end. Dig up {quest:3161} ornaments between the fights."] = "К югу от места {area:982} огры клана Песчаного Молота занимают свой лагерь, {npc:12046} – в его восточной части. Между боями выкапывайте украшения ({quest:3161}).",
@@ -261,6 +285,7 @@ return {
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors (47-48) carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers for the {area:1938} ride into Un'Goro at about 51."] = "К западу от лагеря долину заполняют кактусовые существа; росяная железа – только у собирателей росы (47-48). С большинства монстров ({zone:1446}) изредка падает аварийный маяк КПХ-17/TN: сохраните его, если выпадет.\nОсторожно: другие тернистые существа в округе 48-50-го уровня и много бродят, так что легко привлечь лишних противников: бейте собирателей росы на краю долины, а бугристых шипошкуров и формирователей корней для NPC {quest:2864} оставьте на поездку через {area:1938} в Ун'Горо примерно на 51-м уровне.",
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 49-50 and wander a lot, so you can easily pull extra mobs."] = "К западу от лагеря долину заполняют кактусовые существа; росяная железа – только у собирателей росы. С большинства монстров ({zone:1446}) изредка падает аварийный маяк КПХ-17/TN: сохраните его, если выпадет.\nОсторожно: другие тернистые существа в округе 49-50-го уровня и много бродят, так что легко привлечь лишних противников.",
 	-- ["West, the Centipaar insects swarm around their hives; any of them drops the parts."] = "К западу насекомые-сентипаары роятся у своих ульев; части тел падают с любого.",
+	-- ["West, the Centipaar insects swarm around their hives; any of them drops the parts.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you. The Sandreavers are 49-50: take the Workers and Tunnelers."] = "На западе вокруг своих ульев роятся насекомые-сентипаары; части падают с любого из них.\nОсторожно: членистоноги-сентипаары применяют {npc:4196} в бою и вне боя, призывая мелких существ, которые прерывают вас. Песчаные разорители 49-50-го уровня: бейте рабочих и проходчиков.",
 	-- ["the {object:150075} in the square"] = "{object:150075} на площади",
 	-- ["{area:1099} flight master"] = "Распорядитель полетов: {area:1099}",
 	-- ["{area:1443} opens in the north of the Cauldron. Incendosaurs swim in its lava pools: pull them to the edge. The secret plans lie on the pit's upper ledge."] = "{area:1443} – на севере Котлована. В лавовых озерах плавают пламезавры: выманивайте их к краю. Секретные планы лежат на верхнем уступе ямы.",

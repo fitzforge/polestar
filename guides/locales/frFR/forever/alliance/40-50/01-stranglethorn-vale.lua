@@ -200,6 +200,10 @@ return {
 	-- Step 35: Booty Bay
 	-- {npc:2542} Catelyn the Blade
 	["{npc:2542}, upstairs"] = "{npc:2542}, à l'étage",
+	-- {npc:2496} Baron Revilgaz · {quest:1181} Goblin Sponsorship · {area:37} Lake Nazferiti
+	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "",
+	-- {npc:2491} Whiskey Slim · {zone:1425} Hinterlands
+	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "",
 	["Upstairs"] = "À l'étage",
 
 	-- Step 36: Bloodsail camp
@@ -216,51 +220,29 @@ return {
 	["{npc:2624} swims off the north-west coast, on the northern loop"] = "{npc:2624} nage au large de la côte nord-ouest, lors de la boucle nord",
 
 	-- Step 38: Booty Bay
-	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "",
+	-- {area:35} Booty Bay
+	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "« Loup de mer » MacKinley, au dernier étage",
 
-	-- Step 39: Bloodsail pirates: kill these as you meet them
-	["Bloodsail pirates: kill these as you meet them"] = "Pirates de la Voile sanglante : tuez-les au passage",
-	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
-	-- was: ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "Chaque pirate de la Voile sanglante lâche du tabac à priser et l'un d'eux porte l'œil de {npc:2493} : prenez-les sur les Écumeurs et les Mages (39-41) du camp de la Voile sanglante, sur la plage juste au nord de la ville, là où vous avez trouvé la lettre. Laissez le camp de {area:43} au sud de la ville (Démonistes et Bretteurs 41-43) pour la visite au niveau 48."
-	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "",
-
-	-- Step 40: Gorilla hills
-	["Gorilla hills"] = "Collines des gorilles",
-	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
-	["From the Bloodsail camp, climb into the Mistvale hills just east of it: the Elder Mistvale Gorillas (40) there drop the giblets."] = "",
-
-	-- Step 41: Booty Bay
-	-- {npc:2488} Deeg
-	["Back down to town: Shaky stands at the tunnel mouth; {npc:2488} and MacKinley are on the top floor."] = "",
-	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
-	["{npc:2486}'s Stranglethorn Fever ({npc:1514}) waits for the level-48 {area:35} stop: leave it for now."] = "La Fièvre de Strangleronce de {npc:2486} ({npc:1514}) attend l'arrêt à {area:35} au niveau 48 : laissez-la pour l'instant.",
-	-- {area:35} Booty Bay
-	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "",
-
-	-- Step 42: Stoley's Debt
-	-- {quest:2872} Stoley's Debt · {area:35} Booty Bay
-	["\"Sea Wolf\" MacKinley, on the top floor, offers {quest:2872} from level 40 (under 40, this guide's last {area:35} stop offers it again)."] = "",
-	-- {zone:1446} Tanaris
-	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "",
-
-	-- Step 43: Jungle Stalkers
-	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["Jungle Stalkers"] = "Traqueurs de la jungle",
-	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["The Jungle Stalkers roam the slopes west of the mine."] = "Les Traqueurs de la jungle parcourent les pentes à l'ouest de la mine.",
-
-	-- Step 44: Zul'Mamwe's Mystics and the Shadowmaw Panthers
+	-- Step 39: Zul'Mamwe's Mystics and the Shadowmaw Panthers
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "Les Mystiques de Zul'Mamwe et les Panthères Ombregueule",
-	-- {npc:739} Brother Nimetz
+	-- {npc:739} Brother Nimetz · {quest:95384} Partial Mystical Notes · {npc:260873} Dudd Fizzlescroll · {area:35} Booty Bay
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["East from the stalkers' slopes to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "À l'est des pentes des traqueurs jusqu'aux ruines de Zul'Mamwe : les Mystiques Skullsplitter (39-40) de la moitié nord portent les fétiches de {npc:739}. Attention : les Sorciers-docteurs, Berserkers et Chasseurs de têtes (41-44) tiennent la moitié sud des ruines : restez au nord. Puis vers le nord-ouest en direction de la côte : les Panthères Ombregueule (37-38) rôdent dans la jungle à l'ouest des ruines, souvent camouflées.",
+	-- was: ["East from the stalkers' slopes to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "À l'est des pentes des traqueurs jusqu'aux ruines de Zul'Mamwe : les Mystiques Skullsplitter (39-40) de la moitié nord portent les fétiches de {npc:739}. Attention : les Sorciers-docteurs, Berserkers et Chasseurs de têtes (41-44) tiennent la moitié sud des ruines : restez au nord. Puis vers le nord-ouest en direction de la côte : les Panthères Ombregueule (37-38) rôdent dans la jungle à l'ouest des ruines, souvent camouflées."
+	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and drop {quest:95384} for {npc:260873} in {area:35}. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "",
 	-- {item:2466} Skullsplitter Fetish
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466}, sur les Mystiques Skullsplitter",
+	-- {quest:95384} Partial Mystical Notes
+	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
+	["{quest:95384}, from the Skullsplitter Mystics"] = "",
 
-	-- Step 45: The north-west coast
+	-- Step 40: Gnaz Blunderflame
+	-- {npc:2687} Gnaz Blunderflame · {area:37} Lake Nazferiti · {npc:737} Kebok · {npc:2496} Baron Revilgaz
+	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "",
+
+	-- Step 41: The north-west coast
 	["The north-west coast"] = "La côte nord-ouest",
 	-- {npc:2624} Gazban · {item:4034} Stone of the Tides
 	-- plural, as words: Giant Clams = {object:2744} Giant Clam
@@ -268,32 +250,39 @@ return {
 	-- {item:4611} Blue Pearl
 	["{item:4611}; underwater"] = "{item:4611} ; sous l'eau",
 
-	-- Step 46: Sin'Dall
+	-- Step 42: Sin'Dall
 	-- {npc:729} Sin'Dall
 	["North-east from the bay toward Nesingwary's camp: {npc:729}, the great tiger (37), lairs on the hilltop just south-west of the camp."] = "Au nord-est de la baie, vers le camp de Nesingwary : {npc:729}, le grand tigre (37), a son repaire au sommet de la colline juste au sud-ouest du camp.",
 
-	-- Step 47: Hemet Nesingwary
+	-- Step 43: Jungle Stalkers
+	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
+	["Jungle Stalkers"] = "Traqueurs de la jungle",
+	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
+	-- was: ["The Jungle Stalkers roam the slopes west of the mine."] = "Les Traqueurs de la jungle parcourent les pentes à l'ouest de la mine."
+	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "",
+
+	-- Step 44: Hemet Nesingwary
 	-- {npc:718} Sir S. J. Erlgadin
 	["{npc:718}, beside him"] = "{npc:718}, à côté de lui",
 
-	-- Step 48: Ajeck Rouack
+	-- Step 45: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
 	["{npc:717}, beside the other hunters"] = "",
 
-	-- Step 51: Arbor Tarantula
+	-- Step 48: Arbor Tarantula
 	-- {npc:217588} Arbor Tarantula · {area:99} Rebel Camp · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
 	["An {npc:217588} crawls in the jungle south-east of Nesingwary's camp, on the way to the {area:99}: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "Un {npc:217588} rampe dans la jungle au sud-est du camp de Nesingwary, en route vers {area:99} : ouvrez {item:213565} de {npc:217412} et utilisez son {item:213562} sur l'un d'eux. Ne le tuez pas.",
 	-- {item:213562} Bug Catching Net · {npc:217588} Arbor Tarantula · {item:213566} Arbor Tarantula Specimen
 	["{item:213562}, on an {npc:217588}: the {item:213566}"] = "{item:213562}, sur un {npc:217588} : {item:213566}",
 
-	-- Step 52: Rebel Camp
+	-- Step 49: Rebel Camp
 	["Head north-east past Nesingwary's camp and follow the road north to the camp at the top of the vale."] = "Dirigez-vous vers le nord-est en passant le camp de Nesingwary et suivez la route vers le nord jusqu'au camp en haut de la vallée.",
 
-	-- Step 53: Brother Nimetz
+	-- Step 50: Brother Nimetz
 	-- {npc:739} Brother Nimetz · {area:301} Savage Coast · {npc:2277} Loremaster Dibbs · {area:271} Southshore · {zone:1418} Badlands · {zone:1425} Hinterlands
 	["{npc:739}: the {area:301} report bundle for {npc:2277} in {area:271}, on the {zone:1418} & {zone:1425} guide: keep it"] = "{npc:739} : le paquet de rapports de la {area:301} pour {npc:2277} à {area:271}, sur le guide {zone:1418} et {zone:1425} : gardez-la",
 
-	-- Step 54: Kurzen's Compound
+	-- Step 51: Kurzen's Compound
 	-- {area:99} Rebel Camp · {area:101} Kurzen's Compound · {npc:218230} Wendel Mathers · {npc:813} Colonel Kurzen
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
 	["East from the {area:99} to {area:101}: {npc:218230} is caged at its western edge. The Kurzen Subchiefs (35-36) and Elites (36-37) carry his cage key; the fighter's uniform lies in a supply crate in the compound's eastern part.\nCareful: {npc:813}, an elite of 39-40, stands at the compound's north end beside three of the Subchiefs: take the key from the Subchiefs and Elites further south and leave him be."] = "À l'est du {area:99} jusqu'à {area:101} : {npc:218230} est en cage à sa bordure ouest. Les Lieutenants de Kurzen (35-36) et les Élites (36-37) portent la clé de sa cage ; l'uniforme de combattant se trouve dans une caisse de ravitaillement dans la partie est de la base.\nAttention : {npc:813}, un élite de niveau 39-40, se tient à l'extrémité nord de la base à côté de trois Lieutenants : prenez la clé sur les Lieutenants et les Élites plus au sud et laissez-le tranquille.",
@@ -308,16 +297,20 @@ return {
 	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
 	["For {npc:218229} in {area:35}, at the end of the jungle loop"] = "Pour {npc:218229} à {area:35}, à la fin de la boucle dans la jungle",
 
-	-- Step 55: Lake Nazferiti
-	-- {area:37} Lake Nazferiti
+	-- Step 52: Lake Nazferiti
+	-- {area:37} Lake Nazferiti · {npc:4723} Foreman Cozzle · {item:5851} Cozzle's Key · {object:20691} Cozzle's Footlocker · {npc:2687} Gnaz Blunderflame
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
+	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
+	-- {item:5851} Cozzle's Key · {npc:4723} Foreman Cozzle
+	["{item:5851}, from {npc:4723}"] = "",
+	-- {item:5852} Fuel Regulator Blueprints · {object:20691} Cozzle's Footlocker
+	["{item:5852}, in {object:20691}"] = "",
 
-	-- Step 56: Panther Mastery
+	-- Step 53: Panther Mastery
 	-- {npc:728} Bhag'thera
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:728} is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Ce sont des monstres élites : il est conseillé de se grouper, cherchez des joueurs avec qui le faire. {npc:728} est un élite de niveau 40 : la plupart des classes le battent seules au niveau 42, mais vous aurez peut-être besoin d'aide. Passez-le si vous êtes seul : l'itinéraire vous fait regagner l'expérience en tuant des monstres.",
 
-	-- Step 57: Ruins of Zul'Mamwe: kill these as you meet them
+	-- Step 54: Ruins of Zul'Mamwe: kill these as you meet them
 	-- {area:103} Ruins of Zul'Mamwe
 	["{area:103}: kill these as you meet them"] = "{area:103} : tuez-les au passage",
 	-- {area:310} Crystalvein Mine
@@ -326,31 +319,54 @@ return {
 	-- {item:1524} Skullsplitter Tusk
 	["{item:1524}, from the trolls of the ruins"] = "{item:1524}, des trolls des ruines",
 
-	-- Step 58: Raptor Mastery
+	-- Step 55: Raptor Mastery
 	-- {npc:730} Tethis
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:730} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Ce sont des monstres élites : il est conseillé de se grouper, cherchez des joueurs avec qui le faire. {npc:730} est un élite de niveau 43 : la plupart des classes le battent seules au niveau 45, mais vous aurez peut-être besoin d'aide. Passez-le si vous êtes seul : l'itinéraire vous fait regagner l'expérience en tuant des monstres.",
 
-	-- Step 62: Big Game Hunter
+	-- Step 59: Big Game Hunter
 	-- {npc:731} King Bangalash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:731} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back.\nCareful: Tigers and stealthed shadowmaw panthers roam close to him. Clear them before you pull him. When he is pulled, {npc:731} calls for help from creatures within 20 yd."] = "Ce sont des monstres élites : il est conseillé de se grouper, cherchez des joueurs avec qui le faire. {npc:731} est un élite de niveau 43 : la plupart des classes le battent seules au niveau 45, mais vous aurez peut-être besoin d'aide. Passez-le si vous êtes seul : l'itinéraire vous fait regagner l'expérience en tuant des monstres.\nAttention : des tigres et des panthères Ombregueule camouflées rôdent près de lui. Éliminez-les avant de l'attirer. Quand vous l'attirez, {npc:731} appelle à l'aide les créatures dans un rayon de 20 m.",
 
-	-- Step 64: Booty Bay
-	-- {area:35} Booty Bay
-	["Follow the road south to {area:35}."] = "Suivez la route vers le sud jusqu'à {area:35}.",
-	-- {npc:737} Kebok
-	["{npc:737}, upstairs"] = "{npc:737}, à l'étage",
+	-- Step 61: Gnaz Blunderflame
+	-- {npc:2687} Gnaz Blunderflame
+	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "",
 
-	-- Step 65: Kebok
-	-- {area:37} Lake Nazferiti
-	["The crystals gathered at {area:37}"] = "",
+	-- Step 62: Gorilla hills
+	["Gorilla hills"] = "Collines des gorilles",
+	-- {area:35} Booty Bay
+	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
+	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "",
+
+	-- Step 63: Bloodsail pirates: kill these as you meet them
+	["Bloodsail pirates: kill these as you meet them"] = "Pirates de la Voile sanglante : tuez-les au passage",
+	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
+	-- was: ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "Chaque pirate de la Voile sanglante lâche du tabac à priser et l'un d'eux porte l'œil de {npc:2493} : prenez-les sur les Écumeurs et les Mages (39-41) du camp de la Voile sanglante, sur la plage juste au nord de la ville, là où vous avez trouvé la lettre. Laissez le camp de {area:43} au sud de la ville (Démonistes et Bretteurs 41-43) pour la visite au niveau 48."
+	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "",
+
+	-- Step 64: Booty Bay
+	-- {area:35} Booty Bay · {npc:2496} Baron Revilgaz · {npc:2488} Deeg · {npc:2493} Dizzy One-Eye
+	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "",
+	-- {quest:1182} Goblin Sponsorship · {area:439} Shimmering Flats
+	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "",
+	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
+	["{npc:2486}'s Stranglethorn Fever ({npc:1514}) waits for the level-48 {area:35} stop: leave it for now."] = "La Fièvre de Strangleronce de {npc:2486} ({npc:1514}) attend l'arrêt à {area:35} au niveau 48 : laissez-la pour l'instant.",
+	-- {area:35} Booty Bay
+	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "",
+
+	-- Step 65: Stoley's Debt
+	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "",
+	-- {zone:1446} Tanaris
+	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "",
 
 	-- Step 66: Booty Bay
+	-- {npc:737} Kebok
+	["{npc:737}, upstairs"] = "{npc:737}, à l'étage",
 	-- {npc:773} Krazek · {quest:2864} Tran'rek · {zone:1446} Tanaris
 	["{npc:773}: for {quest:2864} in {zone:1446}, keep it"] = "{npc:773} : pour {quest:2864} en {zone:1446}, gardez-la",
 
-	-- Step 67: Stoley's Debt
-	-- {quest:2872} Stoley's Debt
-	["If you didn't take {quest:2872} on the earlier stop: \"Sea Wolf\" MacKinley, on the top floor."] = "",
+	-- Step 67: Kebok
+	-- {area:37} Lake Nazferiti
+	["The crystals gathered at {area:37}"] = "",
 
 	-- Step 68: Fly to Stormwind
 	-- {area:35} Booty Bay
@@ -426,6 +442,8 @@ return {
 	-- Step 86: Darkshire
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "{npc:5464}, près du maître de vol",
+	-- {npc:5464} Watchmaster Sorigal · {quest:1395} Supplies for Nethergarde · {npc:5393} Quartermaster Lungertz
+	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "",
 
 	-- Step 88: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "Le parchemin se trouve dans le marais au nord de Biggs. Les Maraistreurs au nord peuvent laisser tomber les essais de Khadgar.",
@@ -484,13 +502,17 @@ return {
 	-- {zone:1455} Ironforge
 	["Tram to {zone:1455}"] = "Tram pour {zone:1455}",
 
-	-- Step 101: Ironforge
-	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers · {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
-	["{npc:5637} is in the Reclaimers' hall by the {object:32356}, {npc:2786} in the {object:32383}."] = "{npc:5637} se trouve dans la salle des Récupérateurs près de {object:32356}, {npc:2786} dans {object:32383}.",
+	-- Step 100: Roetten Stonehammer
+	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
+	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
+
+	-- Step 102: Ironforge
+	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
+	["{npc:2786} stands in the {object:32383}."] = "",
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453} n'a pas de maître des chamans",
 
-	-- Step 103: Riding at 40
+	-- Step 104: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
 	-- {quest:97018} Learning to Ride
@@ -498,19 +520,19 @@ return {
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261} : autres couleurs, 20 po",
 
-	-- Step 104: Learning to Ride to Veron Amberstill
+	-- Step 105: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
 	["{quest:97018} to {npc:1261}"] = "",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
 	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
 
-	-- Step 105: Your free ram
+	-- Step 106: Your free ram
 	["Your free ram"] = "",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
 	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your ram"] = "",
 
-	-- Step 107: Riding at 40
+	-- Step 108: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
 	-- {quest:97188} Learning to Ride
@@ -518,13 +540,13 @@ return {
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955} : autres couleurs, 20 po",
 
-	-- Step 108: Learning to Ride to Milli Featherwhistle
+	-- Step 109: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
 	["{quest:97188} to {npc:7955}"] = "",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
 	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
 
-	-- Step 109: Your free mechanostrider
+	-- Step 110: Your free mechanostrider
 	["Your free mechanostrider"] = "",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
 	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",
@@ -546,6 +568,7 @@ return {
 	-- ["Bloodsail pirates"] = "Pirates de la Voile sanglante",
 	-- ["Cold Eye Basilisks"] = "Basilics Oeil-de-glace",
 	-- ["Cortello's scroll"] = "Le parchemin de Cortello",
+	-- ["East from the stalkers' slopes to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "À l'est des pentes des traqueurs jusqu'aux ruines de Zul'Mamwe : les Mystiques Skullsplitter (39-40) de la moitié nord portent les fétiches de {npc:739}. Attention : les Sorciers-docteurs, Berserkers et Chasseurs de têtes (41-44) tiennent la moitié sud des ruines : restez au nord. Puis vers le nord-ouest en direction de la côte : les Panthères Ombregueule (37-38) rôdent dans la jungle à l'ouest des ruines, souvent camouflées.",
 	-- ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "Chaque pirate de la Voile sanglante lâche du tabac à priser et l'un d'eux porte l'œil de {npc:2493} : prenez-les sur les Écumeurs et les Mages (39-41) du camp de la Voile sanglante, sur la plage juste au nord de la ville, là où vous avez trouvé la lettre. Laissez le camp de {area:43} au sud de la ville (Démonistes et Bretteurs 41-43) pour la visite au niveau 48.",
 	-- ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye; the Swashbucklers walk the shore just north of town. The charts and orders lie in the pirate camp on the {area:43}, south of {area:35}.\nCareful: the {area:43} camp's Warlocks and Swashbucklers are level 41-43, a level or more above you, and stand close together: pull them singly from the edge."] = "Tous les pirates de la Voile sanglante laissent tomber du Tabac à priser et l'un d'eux porte l'œil de {npc:2493} ; les Bretteurs arpentent le rivage juste au nord de la ville. Les cartes et les ordres se trouvent dans le camp pirate de {area:43}, au sud de {area:35}.\nAttention : les Démonistes et les Bretteurs du camp de {area:43} sont de niveau 41-43, au moins un niveau au-dessus de vous, et se tiennent serrés : attirez-les un par un depuis le bord.",
 	-- ["Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "Tout disciple de Zanzil peut laisser tomber le mélange ; {npc:2537} arpente le sud du camp.",
@@ -556,6 +579,7 @@ return {
 	-- ["Follow the road north-east to the Venture Co. camp at the {area:310}; the miners, surveyors and foremen drop the crystals."] = "Suivez la route vers le nord-est jusqu'au camp de la KapitalRisk de {area:310} ; les mineurs, géomètres et contremaîtres laissent tomber les cristaux.",
 	-- ["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it."] = "Suivez la route vers le nord-ouest en sortant de Theramore jusqu'à la tour de guet de {area:503}. Des Creuseuses Rochefange parcourent le marais alentour.",
 	-- ["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\n{npc:4967} waits at the foot of the tower: once you have looked around, hand the quest in to him there, not in Theramore."] = "Suivez la route vers le nord-ouest en sortant de Theramore jusqu'à la tour de guet de {area:503}. Des Creuseuses Rochefange parcourent le marais alentour.\n{npc:4967} attend au pied de la tour : une fois que vous avez regardé autour, rendez-lui la quête sur place, pas à Theramore.",
+	-- ["Follow the road south to {area:35}."] = "Suivez la route vers le sud jusqu'à {area:35}.",
 	-- ["Galestriders: {npc:265756}, in {area:16638} on Zephras Isle."] = "Trotteurs des trombes : {npc:265756}, à {area:16638} sur l'Île de Zéphras.",
 	-- ["Hand in the fangs and stay: three waves of gorillas come, {npc:1514} last. Fight at full health."] = "Rendez les crocs et restez : trois vagues de gorilles arrivent, {npc:1514} en dernier. Combattez avec toute votre vie.",
 	-- ["Head back down to town; Shaky stands at the tunnel mouth."] = "Redescendez en ville ; Phillippe le Chancelant se tient à l'entrée du tunnel.",
@@ -607,6 +631,7 @@ return {
 	-- ["Still short of level 42.16 after the hunts you did? Make up the rest on the Cold Eye Basilisks by the {area:310}, on your way south to {area:35}. Or, with a group, run the {area:1517} dungeon instead."] = "Toujours pas au niveau 42.16 après les chasses que vous avez faites ? Complétez sur les basilics Cold Eye près de la {area:310}, en descendant vers le sud jusqu'à {area:35}. Ou, en groupe, faites plutôt le donjon {area:1517}.",
 	-- ["The Bloodsail captains"] = "Les capitaines de la Voile sanglante",
 	-- ["The Darkmist spiders nest around the cavern in the north-west of the marsh; every spider drops eyes."] = "Les araignées de Sombrebrume nichent autour de la caverne, dans le nord-ouest du marais ; chaque araignée laisse tomber des yeux.",
+	-- ["The Jungle Stalkers roam the slopes west of the mine."] = "Les Traqueurs de la jungle parcourent les pentes à l'ouest de la mine.",
 	-- ["The Mirefin murlocs crowd the north coast past {area:497}; finish the tongues on the tortoises beside them."] = "Les murlocs Aileron boueux se pressent sur la côte nord après {area:497} ; finissez les langues sur les tortues voisines.",
 	-- ["The Mudrock Tortoises and Spikeshells sun themselves on the shore north-east of the manor."] = "Les Tortues et Épineuses Rochefange se chauffent au soleil sur la rive au nord-est du manoir.",
 	-- ["The Skullsplitter trolls hold the ruins just east of the mine; any of them can drop tusks, their panthers always do."] = "Les trolls Skullsplitter tiennent les ruines juste à l'est de la mine ; chacun peut laisser tomber des défenses, leurs panthères toujours.",
@@ -655,6 +680,7 @@ return {
 	-- ["{npc:4966} holds the tower with a few deserters. He turns on you: beat him until he yields.\nCareful: Hendel has two guards who join the fight when he turns hostile. The guards flee once he surrenders."] = "{npc:4966} tient la tour avec quelques déserteurs. Il se retourne contre vous : battez-le jusqu'à ce qu'il se rende.\nAttention : Hendel a deux gardes qui se joignent au combat quand il devient hostile. Les gardes s'enfuient dès qu'il se rend.",
 	-- ["{npc:4967}, upstairs"] = "{npc:4967}, à l'étage",
 	-- ["{npc:4968}, on the top floor"] = "{npc:4968}, au dernier étage",
+	-- ["{npc:5637} is in the Reclaimers' hall by the {object:32356}, {npc:2786} in the {object:32383}."] = "{npc:5637} se trouve dans la salle des Récupérateurs près de {object:32356}, {npc:2786} dans {object:32383}.",
 	-- ["{npc:5694}: for {area:1438}, keep it"] = "{npc:5694} : pour {area:1438}, gardez-la",
 	-- ["{npc:6236}: Berserker Stance"] = "{npc:6236} : Posture berserker",
 	-- ["{npc:687} on the way"] = "{npc:687} en chemin",

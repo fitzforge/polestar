@@ -133,24 +133,17 @@ return {
 	["{item:2251}: keep the ones these spiders drop, for {npc:272} in {area:42}"] = "{item:2251}：这些蜘蛛掉的先留着，给{area:42}的{npc:272}。",
 
 	-- Step 21: Abercrombie
-	-- {area:492} Raven Hill Cemetery
-	["The hermit's shack stands in the woods north-east of the {area:492}."] = "隐士的小屋在{area:492}东北方的树林里。",
+	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
+	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
 
-	-- Step 22: Raven Hill Cemetery: kill these as you meet them
-	-- {area:492} Raven Hill Cemetery
-	["{area:492}: kill these as you meet them"] = "{area:492}：沿途击杀以下目标",
-	-- {npc:522} Mor'Ladim
-	-- plural, as words: Skeletal Horrors = {npc:202} Skeletal Horror · Skeletal Fiends = {npc:531} Skeletal Fiend · Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader · Fetid Corpses = {npc:1270} Fetid Corpse
-	["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "墓地在村庄北边。{npc:202}和{npc:531}（23-25级）在墓地南半部游荡，身上有手指；獠牙则是{npc:3}（24-25级）掉得最多，所以别去惹更深处的{npc:210}、{npc:604}和{npc:1270}（26-30级）。精英{npc:522}在墓间游荡：远离他。\n小心：31级精英伊莉莎会从墓地北端她的坟墓中升起：远离那里。",
-
-	-- Step 23: Watcher Dodds
+	-- Step 22: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
 	["Head back east along the road to the {area:245}."] = "沿路向东返回{area:245}。",
 
-	-- Step 24: Yorgen Farmstead
+	-- Step 23: Yorgen Farmstead
 	["The mound of loose dirt lies south of the farmhouse, by the old stump."] = "松土堆在农舍南边的老树桩旁。",
 
-	-- Step 25: Darkshire
+	-- Step 24: Darkshire
 	-- {npc:268} Sirra Von'Indi
 	["{npc:268}, inside"] = "{npc:268}：在屋内",
 	-- {npc:272} Chef Grual
@@ -165,22 +158,22 @@ return {
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}，在市政厅旁",
 
-	-- Step 27: Redridge Mountains
+	-- Step 26: Redridge Mountains
 	-- {area:42} Darkshire · {area:1002} Three Corners
 	["Back north along the road from {area:42} to {area:1002}."] = "从{area:42}沿路向北返回{area:1002}。",
 
-	-- Step 28: Lakeridge Highway
+	-- Step 27: Lakeridge Highway
 	-- {area:68} Lake Everstill · {npc:903} Guard Howe
 	["Follow the road along the south shore of {area:68} to the gryphon master. {npc:903} stands by the road next to her."] = "沿{area:68}南岸的道路走到狮鹫管理员处。{npc:903}就站在她旁边的路边。",
 
-	-- Step 29: Lake Everstill's murlocs: kill these as you meet them
+	-- Step 28: Lake Everstill's murlocs: kill these as you meet them
 	-- {area:68} Lake Everstill
 	["{area:68}'s murlocs: kill these as you meet them"] = "{area:68}的鱼人：沿途击杀这些目标",
 	-- {area:68} Lake Everstill
 	-- plural, as words: Murloc Flesheaters = {npc:422} Murloc Flesheater
 	["Murloc Flesheaters and Tidecallers line the south shore of {area:68}, just east of the gryphons and the bridge. Any of them can carry a fin."] = "鱼人食腐者和鱼人唤潮者分布在{area:68}南岸，就在狮鹫和桥的东边。它们都有可能掉落鱼鳍。",
 
-	-- Step 30: Lakeshire
+	-- Step 29: Lakeshire
 	-- {npc:381} Dockmaster Baren · {npc:900} Bailiff Conacher · {npc:342} Martie Jainrose · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {quest:98386} Alther's Mill
 	["Cross the long bridge north into town: {npc:381} on the docks, {npc:900} in the town hall, {npc:342} in her garden at the west end. {npc:382} and {npc:341} stand at the north end of the bridge: the Blackrock camps' quests and {quest:98386} are worked on this visit's loop east of the lake."] = "向北过长桥进镇：{npc:381}在码头，{npc:900}在市政厅，{npc:342}在镇子西端的花园里。{npc:382}和{npc:341}站在桥的北端：黑石营地的任务和{quest:98386}要在这次湖东边的环线中完成。",
 	-- {npc:415} Verner Osgood
@@ -193,26 +186,26 @@ return {
 	["{npc:900}, in the town hall"] = "{npc:900}，在市政厅",
 	["The Wanted poster by the inn"] = "旅店旁的通缉布告",
 
-	-- Step 31: Bellygrub
+	-- Step 30: Bellygrub
 	-- {npc:345} Bellygrub · {area:69} Lakeshire · {npc:342} Martie Jainrose
 	["{npc:345} (level 24) roots around the pen just west of {area:69}, beside {npc:342}'s garden. Pull him away from the other boars and fight at full health."] = "{npc:345}（24级）在{area:69}西边的猪圈附近拱地，就在{npc:342}的花园旁。把它引离其他野猪，以满血状态战斗。",
 
-	-- Step 32: Martie Jainrose
+	-- Step 31: Martie Jainrose
 	-- {npc:342} Martie Jainrose
 	["{npc:342}'s garden is at the west end of town."] = "{npc:342}的花园在镇子西端。",
 
-	-- Step 33: Lakeshire
+	-- Step 32: Lakeshire
 	-- {npc:342} Martie Jainrose
 	["Back east through town from {npc:342}'s garden: two Wanted posters hang on the town hall doorway."] = "从{npc:342}的花园向东穿过镇子：市政厅门口挂着两张通缉告示。",
 	["The Wanted poster on the town hall doorway"] = "市政厅门口的通缉告示",
 	["The Wanted poster beside it"] = "旁边的另一张通缉告示",
 
-	-- Step 34: Alther's Mill
+	-- Step 33: Alther's Mill
 	-- {quest:98386} Alther's Mill
 	-- plural, as words: Greater Tarantulas = {npc:505} Greater Tarantula · Tarantula Eggs = {object:673101} Tarantula Egg
 	["Greater Tarantulas crawl on the slopes around {quest:98386}, north-east of the lake; their Tarantula Eggs lie on the ground among them: click six."] = "大狼蛛在湖东北方、{quest:98386}周围的山坡上爬行；它们的狼蛛卵就散落在它们中间的地上：点六个。",
 
-	-- Step 35: Blackrock camps
+	-- Step 34: Blackrock camps
 	["Blackrock camps"] = "黑石营地",
 	-- {area:1000} Galardell Valley · {area:2099} Stonewatch Keep
 	["South-east from the mill, west of {area:1000}'s gnolls, to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite. Weapon racks and swords lie about the camps; meat haunches, grain sacks and water barrels hold the supplies."] = "从伐木场向东南走，经{area:1000}豺狼人营地的西边，前往{area:2099}东边的黑石营地。营地里遍布黑石叛节者、黑石步兵和黑石前锋；留在要塞东边，要塞里的兽人是精英。营地里散落着武器架和剑；肉块、粮袋和水桶里装着补给。",
@@ -221,51 +214,51 @@ return {
 	-- {item:280839} Blackrock Supplies
 	["{item:280839}: meat haunches, grain sacks, water barrels"] = "{item:280839}：肉块、粮袋、水桶",
 
-	-- Step 36: Incinerator Gar'im
+	-- Step 35: Incinerator Gar'im
 	["Gar'im keeps to the cave at the camps' south end with his imp and two orcs. Elite: group up if you can; solo, pull the orcs at the mouth first and interrupt his fire cast."] = "焚化者加因姆和他的小鬼、两名兽人待在营地南端的洞穴里。这是精英，尽量组队；独自挑战时，先引出洞口的兽人，并打断他的火焰法术。",
 
-	-- Step 37: Galardell Valley
+	-- Step 36: Galardell Valley
 	-- {npc:703} Lieutenant Fangore · {area:2099} Stonewatch Keep
 	["North up the valley's east side. Shadowhide gnolls fill it; {npc:703} (26) and his two guards stand at its north end: clear the gnolls around him first and fight at full health. Stay out of {area:2099} to the west until the watch tower: its orcs are elite."] = "沿山谷东侧向北。谷中遍布暗皮豺狼人；{npc:703}（26）和两名卫兵在山谷北端。先清理他周围的豺狼人，以满血状态战斗。去瞭望塔之前不要进入西边的{area:2099}，里面的兽人是精英。",
 	-- {item:1075} Shadowhide Pendant
 	["{item:1075}: any Shadowhide gnoll"] = "{item:1075}：任何暗皮豺狼人",
 
-	-- Step 38: A Watchful Eye
+	-- Step 37: A Watchful Eye
 	-- {object:31} Old Lion Statue
 	["The {object:31} stands at the valley's east edge."] = "{object:31}位于山谷东缘。",
 
-	-- Step 39: Looking Further
+	-- Step 38: Looking Further
 	-- {area:2099} Stonewatch Keep
 	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "向西到{area:2099}旁那座完好的瞭望塔，登上塔顶，把雕文放进空罐子里。",
 
-	-- Step 40: Stonewatch Keep
+	-- Step 39: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
 	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "要塞就在塔旁。{npc:334}（精英）与两名卫兵、一条龙待在要塞顶层房间里；黑石暗影法师（精英）和黑石哨兵分布在要塞西侧。进入时逐只引怪，进他的房间时紧贴右墙，免得立即引到他。这是精英任务，尽量组队。",
 
-	-- Step 41: Yowler
+	-- Step 40: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
 	-- plural, as words: Redridge Alphas = {npc:445} Redridge Alpha
 	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "从要塞沿湖北岸往西返回，再沿{area:95}向北。就在{area:997}南边，{npc:518}（25级豺狼人）在赤脊山兽王和赤脊山秘法师中间游荡。",
 
-	-- Step 42: Render's Valley
+	-- Step 41: Render's Valley
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {area:69} Lakeshire
 	-- plural, as words: Blackrock Champions = {npc:435} Blackrock Champion
 	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "从要塞沿湖北岸向西返回，再向北沿{area:95}进入{area:997}。{area:69}的任务留到护送基沙恩后再交，护送会在镇上结束。黑石勇士在山谷里扎营。",
 	-- {npc:435} Blackrock Champion
 	["{npc:435}, below ground"] = "{npc:435}：在地下",
 
-	-- Step 43: Corporal Keeshan
+	-- Step 42: Corporal Keeshan
 	-- {zone:1428} Burning Steppes · {area:69} Lakeshire
 	["Keeshan hides at the very north end of the valley, by the {zone:1428} border. Escort him down to {area:69}; Blackrock orcs ambush you on the way."] = "基沙恩下士躲在山谷最北端，靠近{zone:1428}边界。护送他下山回到{area:69}；途中会遭到黑石兽人伏击。",
 	-- {npc:349} Corporal Keeshan
 	["{npc:349}, below ground"] = "{npc:349}：在地下",
 
-	-- Step 44: Magistrate Solomon: Gath'Ilzogg
+	-- Step 43: Magistrate Solomon: Gath'Ilzogg
 	-- {npc:344} Magistrate Solomon
 	["{npc:344}, in the town hall"] = "{npc:344}，在市政厅",
 
-	-- Step 46: Back to Lakeshire
+	-- Step 45: Back to Lakeshire
 	-- {area:69} Lakeshire
 	["Back to {area:69}"] = "回到{area:69}",
 	-- {area:69} Lakeshire · {npc:900} Bailiff Conacher · {npc:344} Magistrate Solomon · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {npc:903} Guard Howe
@@ -302,12 +295,15 @@ return {
 	-- ["South down the valley's east side to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite."] = "沿山谷东侧向南，前往{area:2099}东边的黑石营地。营地里有黑石叛节者、步兵和前锋；保持在要塞东边，要塞里的兽人都是精英。",
 	-- ["Swim east from the bridge into {area:68}; the chest lies on the lake bed."] = "从桥边向东游进{area:68}；箱子在湖底。",
 	-- ["The Wanted poster by the inn: {npc:703}, in {area:1000}"] = "旅店旁的通缉令：{area:1000}的{npc:703}",
+	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "墓地在村庄北边。{npc:202}和{npc:531}（23-25级）在墓地南半部游荡，身上有手指；獠牙则是{npc:3}（24-25级）掉得最多，所以别去惹更深处的{npc:210}、{npc:604}和{npc:1270}（26-30级）。精英{npc:522}在墓间游荡：远离他。\n小心：31级精英伊莉莎会从墓地北端她的坟墓中升起：远离那里。",
 	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "墓地位于村子北边。恐怖骸骨和骸骨魔在墓地南半部游荡。精英{npc:522}在墓地间徘徊：离他远点。",
+	-- ["The hermit's shack stands in the woods north-east of the {area:492}."] = "隐士的小屋在{area:492}东北方的树林里。",
 	-- ["The road from Elwynn enters Redridge at {area:1002}. {npc:464} stands where the roads to Redridge and {zone:1431} meet."] = "来自艾尔文森林的道路在{area:1002}进入赤脊山。{npc:464}站在通往赤脊山和{zone:1431}的道路交汇处。",
 	-- ["The road into {zone:1429}"] = "通往{zone:1429}的路",
 	-- ["The {area:442} boat docks at {area:17203}. Walk up into the city for training and {npc:1646}, then leave by the main gate and follow the road east through {zone:1429}."] = "来自{area:442}的船停靠在{area:17203}。走进城里学习技能并找{npc:1646}，然后从正门离开，沿道路向东穿过{zone:1429}。",
 	-- ["Train, then leave by the main gate and follow the road east through {area:12}."] = "学习技能，然后从正门出城，沿路向东穿过{area:12}。",
 	-- ["Tram to {zone:1455}"] = "乘地铁前往{zone:1455}",
+	-- ["{area:492}: kill these as you meet them"] = "{area:492}：沿途击杀以下目标",
 	-- ["{area:68}: kill these as you meet them"] = "{area:68}：沿途击杀以下目标",
 	-- ["{item:1075}: any Shadowhide gnoll"] = "{item:1075}：任何暗皮豺狼人",
 	-- ["{item:280911}: Redridge Thrashers"] = "{item:280911}：赤脊山鞭笞者",

@@ -48,6 +48,10 @@ return {
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "댐을 따라 동쪽으로 걸어가 동쪽 경사로를 내려와 댐 아래 육지 쪽을 따라 다시 서쪽으로 가세요: 검은무쇠단 공병 두 명이 통을 지킵니다. 그들을 죽인 뒤 통을 여세요: 이 퀘스트가 끝나고 다음 퀘스트가 시작됩니다.",
 
+	-- Step 10: Stonewrought Dam
+	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
+	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
+
 	-- Step 11: The loch
 	["The loch"] = "호수",
 	-- {object:665289} Discarded Fishing Toolbox (no name in this language: may be words) · {area:144} Thelsamar · {item:278051} Monogrammed Silver Hair Clip
@@ -119,9 +123,11 @@ return {
 	-- Step 24: Mountaineer Ylva
 	-- {npc:269185} Headsplitter · {zone:1418} Badlands
 	-- plural, as words: Stonevault Cave Hunters = {npc:4856} Stonevault Cave Hunter
-	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "텔사마 남쪽, 일바는 트로그 동굴 입구에서 죽어 있습니다. 그녀의 깃발을 들어 그녀 옆에 세우고 그 자리를 지키세요: 트로그가 양쪽에서 물결처럼 오고, 이어서 {npc:269185}이(가) 옵니다.\n주의: 바위동굴일족 굴사냥꾼(36, 정예)이 일바 바로 남쪽, {zone:1418} 방면 고개를 지키고 있습니다: 깃발 곁에 머물며 트로그를 남쪽으로 쫓지 마세요.",
+	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "",
 	-- {item:253247} Banner of Ironforge · {npc:269185} Headsplitter
-	["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "",
+	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "",
+	-- {npc:269185} Headsplitter
+	["{npc:269185}, pulled north away from the pass"] = "",
 
 	-- Step 25: The tunnel post
 	["The tunnel post"] = "터널 초소",
@@ -435,5 +441,6 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "{zone:1439}의 남부 순환을 위해 {area:442}로 돌아가세요: 그리폰으로 {zone:1453}(으)로 가고, 이어서 항구에서 배를 타세요. 귀환석 준비됐나요(첫 {zone:1439} 방문 때 {area:442}에 묶였습니다)? 대신 사용하세요: 이 단계들은 {zone:1439}에 들어오면 사라집니다.",
 	-- ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "와일리에게는 데피아즈단 결사대가 없습니다({zone:1436}, {npc:234}의 편지에서 시작): {zone:1436}은(는) 건너뛰세요. {area:87}에서 {zone:1453}으로 가는 길을 따라 북쪽으로 가세요: {npc:466}은(는) 정문 밖 다리 맞은편 끝에 말을 타고 앉아 있습니다. 이어서 {object:2096}의 그리폰으로 {area:69}까지 돌아가세요.",
+	-- ["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "텔사마 남쪽, 일바는 트로그 동굴 입구에서 죽어 있습니다. 그녀의 깃발을 들어 그녀 옆에 세우고 그 자리를 지키세요: 트로그가 양쪽에서 물결처럼 오고, 이어서 {npc:269185}이(가) 옵니다.\n주의: 바위동굴일족 굴사냥꾼(36, 정예)이 일바 바로 남쪽, {zone:1418} 방면 고개를 지키고 있습니다: 깃발 곁에 머물며 트로그를 남쪽으로 쫓지 마세요.",
 	-- ["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}."] = "{npc:332}은(는) {object:2100}의 SI:7 건물 위층에 있습니다: 계단은 처음에 잘 보이지 않습니다. {npc:466}은(는) 정문 밖 다리 맞은편 끝에 말을 타고 앉아 있고, 이어서 {object:2096}의 그리폰으로 돌아가세요.",
 }

@@ -58,8 +58,11 @@ return {
 	["With {quest:98283}'s head and the flesh"] = "带上{quest:98283}的头和那块肉",
 
 	-- Step 12: Dun Modr
-	-- {area:205} Dun Modr · {npc:1071} Longbraid the Grim · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
-	["North along the road to {area:205}. {npc:1071} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "沿道路向北到{area:205}。{npc:1071}和{npc:1075}一起站在路东侧的矮人营地里；路西侧的{object:147516}废墟里满是精英。",
+	-- {area:205} Dun Modr · {npc:1071} Longbraid the Grim · {npc:1073} Ashlan Stonesmirk · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
+	-- was: ["North along the road to {area:205}. {npc:1071} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "沿道路向北到{area:205}。{npc:1071}和{npc:1075}一起站在路东侧的矮人营地里；路西侧的{object:147516}废墟里满是精英。"
+	["North along the road to {area:205}. {npc:1071}, {npc:1073} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "",
+	-- {npc:1073} Ashlan Stonesmirk · {zone:1432} Loch Modan
+	["{npc:1073}, if you still carry it from {zone:1432}"] = "",
 
 	-- Step 13: Motley Garmason
 	-- {quest:303} The Dark Iron War
@@ -218,6 +221,8 @@ return {
 	["{npc:2711}: his trail leads to Arathi"] = "{npc:2711}：他的线索指向阿拉希高地",
 	-- {npc:2228} Lieutenant Farren Orinelle
 	["{npc:2228}, inside"] = "{npc:2228}：在屋内",
+	-- {npc:2705} Brewmeister Bilger · {area:290} Dun Garok
+	["{npc:2705}, in the inn: {area:290} lies just east of the naga shore"] = "",
 	-- {npc:2366} Barkeep Kelly · {area:35} Booty Bay · {zone:1434} Stranglethorn Vale
 	["{npc:2366}, in the inn: for {area:35} (the {zone:1434} guide)"] = "{npc:2366}在旅店里。走{zone:1434}路线时再去{area:35}。",
 	-- {npc:2430} Chef Jessen
@@ -253,81 +258,94 @@ return {
 	-- {area:271} Southshore
 	["The naga hold the shore south-east of {area:271}."] = "纳迦占据着{area:271}东南方的海岸。",
 
-	-- Step 51: Farren
+	-- Step 51: Dun Garok
+	-- {area:290} Dun Garok · {item:279389} Sack of Homebrew Hops
+	["East from the naga shore to the Alliance dwarves' fortress at {area:290}: deliver the Fallrook Varietal and pick up the {item:279389} inside."] = "",
+	["Fallrook Varietal"] = "",
+
+	-- Step 52: Farren
 	-- {object:2117} Stormwind Keep
 	["A report for {object:2117}; inside"] = "给{object:2117}的报告，进入屋内交付",
+	-- {npc:2705} Brewmeister Bilger
+	["{npc:2705}, in the same inn"] = "",
 
-	-- Step 53: Southshore
+	-- Step 54: Southshore
 	-- {npc:251493} Captain McManus · {quest:98059} Hillsbrad's Hoard · {item:279386} Sealed Company Request · {area:287} Hillsbrad · {area:271} Southshore
 	["{npc:251493} stands north-west of the flight master, on the way north to the yeti cave.\n{quest:98059}: {npc:251493} hands you a {item:279386} for the {area:287} council, in the farms west of {area:271}."] = "{npc:251493}站在飞行管理员西北方，就在向北去雪人洞穴的路上。\n{quest:98059}：{npc:251493}会交给你一份{item:279386}，要交给{area:271}以西农场里的{area:287}议会。",
 
-	-- Step 54: Yeti cave
+	-- Step 55: Yeti cave
 	["Yeti cave"] = "雪人洞穴",
 	-- {area:271} Southshore · {area:277} Foothill Caverns · {npc:13602} The Abominable Greench
 	-- plural, as words: Giant Yetis = {npc:2251} Giant Yeti
 	["The yetis live in the cave in the hills north of {area:271}.\nStay in the {area:277}: the cave further north has Mountain and Giant Yetis (32-34) in pairs and {npc:13602}, a level 36 elite."] = "雪人住在{area:271}北边山丘上的洞穴里。\n待在{area:277}里：更北边的洞穴里有成对出现的山岭雪人和巨型雪人（32-34级），以及36级精英{npc:13602}。",
 
-	-- Step 55: Hillsbrad Fields
+	-- Step 56: Hillsbrad Fields
 	-- {area:271} Southshore · {area:286} Hillsbrad Fields
 	["West from {area:271} to the {area:286} farms."] = "从{area:271}向西前往{area:286}的农场。",
 
-	-- Step 56: Hillsbrad council
+	-- Step 57: Hillsbrad council
 	-- {area:287} Hillsbrad
 	["{area:287} council"] = "{area:287}议会",
 	-- {item:279386} Sealed Company Request · {area:287} Hillsbrad
 	["Use the {item:279386} at the {area:287} council."] = "在{area:287}议会处使用{item:279386}。",
 
-	-- Step 57: Snapjaws
+	-- Step 58: Snapjaws
 	["Snapjaws"] = "钳嘴龟",
 	-- {area:271} Southshore · {area:272} Tarren Mill
 	["The Snapjaw turtles bask along the river east of {area:271}, south of {area:272} (Horde)."] = "钳嘴龟在{area:271}东边、{area:272}（部落）南边的河边晒太阳。",
 
-	-- Step 59: Fly to Ironforge
+	-- Step 60: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "飞往{area:1537}",
 	-- {area:271} Southshore
 	["{area:271} flight master"] = "{area:271}的飞行管理员",
 
-	-- Step 60: Hall of Explorers
+	-- Step 61: Hall of Explorers
 	-- {npc:1356} Prospector Stormpike · {npc:2916} Historian Karnik · {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
 	["{npc:1356}, {npc:2916} and {npc:5637} stand in the {object:32356}, north-east of the flight master."] = "{npc:1356}、{npc:2916}和{npc:5637}位于飞行管理员东北侧的{object:32356}。",
 	["Level 30 and 32 spells"] = "30级和32级法术",
 
-	-- Step 63: Sara Balloo
+	-- Step 64: Sara Balloo
 	-- {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["{npc:2695}: for King Magni, on the same {zone:1455} stop"] = "{npc:2695}：交给国王麦格尼·铜须，在同一次{zone:1455}行程中",
 
-	-- Step 65: Fly to Stormwind
-	-- {zone:1453} Stormwind
-	["Fly to {zone:1453}"] = "飞往{zone:1453}",
-	-- {zone:1455} Ironforge
-	["{zone:1455} flight master"] = "{zone:1455}飞行管理员",
+	-- Step 65: King Magni Bronzebeard
+	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
+	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
 
-	-- Step 66: Elling Trias
+	-- Step 66: Grand Mason Marblesten
+	-- {npc:2790} Grand Mason Marblesten · {zone:1416} Alterac Mountains
+	["{npc:2790}: for {zone:1416} in 30-40/05"] = "",
+
+	-- Step 67: Tram to Stormwind
+	-- {zone:1453} Stormwind
+	["Tram to {zone:1453}"] = "",
+
+	-- Step 68: Elling Trias
 	-- {object:2096} Trade District
 	["The cheese shop in the {object:2096}."] = "{object:2096}的奶酪店。",
 
-	-- Step 67: Dashel Stonefist
+	-- Step 69: Dashel Stonefist
 	-- {npc:4961} Dashel Stonefist · {object:2100} Old Town
 	["{npc:4961} waits in the Pig and Whistle tavern in {object:2100}; he and his two thugs fight you, but stop once beaten."] = "{npc:4961}在{object:2100}的猪和哨声旅店里等候；他和两个打手会和你打，但被打败后就会住手。",
 	-- {npc:4961} Dashel Stonefist
 	["Beat {npc:4961} and his thugs: they give up"] = "击败{npc:4961}和他的打手：他们会认输停手",
 
-	-- Step 68: The Islander
+	-- Step 70: The Islander
 	-- {npc:5479} Wu Shen · {object:2100} Old Town · {npc:6236} Klannoc Macleod · {area:720} Fray Island · {zone:1413} Barrens · {area:392} Ratchet · {zone:1434} Stranglethorn Vale
 	["{npc:5479} trains warriors in {object:2100}, beside the Pig and Whistle. {npc:6236} waits on {area:720} in the {zone:1413}, on the way to {area:392} much later (the 40-50 {zone:1434} guide)."] = "{npc:5479}在{object:2100}训练战士，旁边就是猪和哨声旅店。{npc:6236}在{zone:1413}的{area:720}等候，是之后前往{area:392}的路上会遇到的（40–50 级{zone:1434}指南）。",
 
-	-- Step 70: Cathedral of Light
+	-- Step 72: Cathedral of Light
 	["Cathedral of Light"] = "光明大教堂",
 
-	-- Step 72: Mage Quarter
+	-- Step 74: Mage Quarter
 	-- {npc:2708} Archmage Malin · {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {npc:5081} Connor Rivers · {object:2101} Mage Quarter
 	["{npc:2708} and {npc:4078} are in the {object:2164}; {npc:5081} south of the {object:2101}."] = "{npc:2708}和{npc:4078}在{object:2164}内；{npc:5081}在{object:2101}南面。",
 	-- {npc:4078} Collin Mauren · {area:2240} Mirage Raceway
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk
 	["{npc:4078}: the Saltstone Basilisks at the {area:2240} drop the scales, in the next guide"] = "{npc:4078}：下一份指南中{area:2240}的盐石蜥蜴掉落鳞片",
 
-	-- Step 73: Druid training
+	-- Step 75: Druid training
 	["Druid training"] = "德鲁伊训练",
 	-- {zone:1455} Ironforge · {npc:5504} Sheldras Moontree · {zone:1453} Stormwind · {object:2101} Mage Quarter
 	["{zone:1455} has no druid trainer: {npc:5504} stands in {zone:1453}, north-west of the {object:2101}."] = "{zone:1455}没有德鲁伊训练师：{npc:5504}在{zone:1453}，位于{object:2101}西北。",
@@ -348,6 +366,7 @@ return {
 	-- ["Golm"] = "Golm",
 	-- ["Maddened Rotclaws roam the {area:1025} around {npc:1244}."] = "疯狂的腐爪在{npc:1244}周围的{area:1025}游荡。",
 	-- ["Maddened Rotclaws roam the {area:1025} around {npc:1244}; one of them drops the flesh. {npc:1244} takes the quest only with {quest:98283}'s head too."] = "疯狂的腐爪在{npc:1244}周围的{area:1025}游荡，击杀可获得肉块。还要带上{quest:98283}要求的头颅，才能向{npc:1244}交还任务。",
+	-- ["North along the road to {area:205}. {npc:1071} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "沿道路向北到{area:205}。{npc:1071}和{npc:1075}一起站在路东侧的矮人营地里；路西侧的{object:147516}废墟里满是精英。",
 	-- ["North along the road to {area:205}. {npc:1071}, {npc:1075} and {npc:1072} stand together in the dwarves' camp; the {npc:271481} is held on the west side: lead it out to {npc:1072}."] = "沿路向北前往{area:205}。{npc:1071}、{npc:1075}和{npc:1072}一起站在矮人营地里；{npc:271481}被关在西侧：把它带出来交给{npc:1072}。",
 	-- ["North along the road to {area:205}. {npc:1071}, {npc:1075} and {npc:1072} stand together in the dwarves' camp; {npc:271460} stands in the ruins (use the {item:279996}); the {npc:271481} is held on the west side: lead it out to {npc:1072}."] = "沿道路向北到{area:205}。{npc:1071}、{npc:1075}和{npc:1072}一起站在矮人营地里；{npc:271460}站在废墟里（使用{item:279996}）；{npc:271481}被关在西侧：把它带出去交给{npc:1072}。",
 	-- ["North along the road to {area:205}. {npc:271460} stands in the ruins (use the {item:279996}); the {npc:271481} is held on the west side: lead it out to {npc:1072}."] = "沿道路向北到{area:205}。{npc:271460}站在废墟里（使用{item:279996}）；{npc:271481}被关在西侧：把它带出去交给{npc:1072}。",
@@ -401,5 +420,6 @@ return {
 	-- ["{npc:5479} trains warriors in {object:2100}, beside the Pig and Whistle. {npc:6236} waits on {area:720} in the {zone:1413}, on the way to {area:392} much later (40-50/01)."] = "{npc:5479}在{object:2100}的酒馆旁训练战士。{npc:6236}在{zone:1413}的{area:720}等候，在很久之后去{area:392}的路上（40-50/01）。",
 	-- ["{npc:5683} waits north of {area:205} by the {area:881}; {npc:271322} a short walk further north-east."] = "{npc:5683}在{area:205}北边的{area:881}旁等候；{npc:271322}在更东北方不远处。",
 	-- ["{npc:5683} waits on the road north of {area:205}, towards the {area:880}; {npc:271322} a short walk further north-east."] = "{npc:5683}在{area:205}北边、通往{area:880}的路上等候；{npc:271322}在更东北方不远处。",
+	-- ["{zone:1455} flight master"] = "{zone:1455}飞行管理员",
 	-- ["{zone:1455} has no druid trainer: train with {npc:5504} in {zone:1453} before the tram."] = "{zone:1455}没有德鲁伊训练师：乘地铁前先在{zone:1453}找{npc:5504}学习。",
 }

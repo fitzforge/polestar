@@ -21,10 +21,12 @@ return {
 	-- Step 3: Donova Snowden
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs
 	["Ride south from the tunnel: {npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley."] = "从隧道向南骑行：{npc:9298}在山谷西部{area:2246}热气腾腾的水池间扎营。",
+	-- {quest:3909} The Videre Elixir · {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
+	["{quest:3909}: {npc:7775} in {zone:1444} at the end of this guide"] = "",
 	-- {quest:980} The New Springs
 	["{quest:980}, from Krakle in Un'Goro"] = "{quest:980}，来自安戈洛环形山的克拉兰克",
-	-- {quest:3909} The Videre Elixir · {npc:7775} Gregan Brewspewer · {zone:1444} Feralas · {npc:9298} Donova Snowden · {area:2256} Darkwhisper Gorge · {zone:1452} Winterspring
-	["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide. {npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the last guide's {zone:1452} loop."] = "{quest:3909}稍后会在本指南中拿到，找{npc:7775}，他在{zone:1444}。{npc:9298}的后续任务《奇怪的源头》在{area:2256}入口，那里有59-60级精英。留到最后一份指南跑{zone:1452}环线时再做。",
+	-- {npc:9298} Donova Snowden · {area:2256} Darkwhisper Gorge · {zone:1452} Winterspring
+	["{npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the last guide's {zone:1452} loop."] = "",
 
 	-- Step 4: Winterspring
 	-- {area:2251} Lake Kel'Theril · {area:2255} Everlook · {npc:9298} Donova Snowden
@@ -39,15 +41,15 @@ return {
 
 	-- Step 6: Ice Thistle yetis
 	["Ice Thistle yetis"] = "冰蓟雪人",
-	-- {area:2255} Everlook
-	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["The yeti hills start just south-east of {area:2255}. Every yeti drops fur. Careful: the Ice Thistle Yetis are 55-56: take the 55s one at a time, and leave the Matriarchs and Patriarchs (56-58), whose horns come on a later visit."] = "从{area:2255}向东南走不远就是雪人出没的丘陵。所有雪人都会掉毛皮。小心，冰蓟雪人是55-56级，每次只引一只55级的。冰蓟雪人女王和冰蓟雪人王（56-58级）留到下次来收集角时再打。",
+	-- {area:2251} Lake Kel'Theril · {area:2255} Everlook
+	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
+	["Ride west toward {area:2251}: the Rogue Ice Thistles (53-55) in the hills west of the lake and the Ice Thistle Yetis (55-56) west of {area:2255} drop fur cleanly, avoiding the level 56-58 Matriarchs and Patriarchs east of town."] = "",
 
 	-- Step 7: Chillwind chimaeras
 	["Chillwind chimaeras"] = "冰风奇美拉",
-	-- {area:2255} Everlook · {area:2251} Lake Kel'Theril · {area:2245} Mazthoril
-	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind
-	["The chimaeras roam the snowfields south and west of {area:2255}. Careful: Chillwind Chimaeras are 55-57: take only the 55s, and the Fledgling Chillwinds (53-55) by {area:2251}, which carry the horns too. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "奇美拉在{area:2255}南边和西边的雪原上游荡。小心，冰风奇美拉是55-57级，只打55级的。{area:2251}旁的冰风奇美拉幼兽（53-55级）也会掉角，也可以打。绕开{area:2245}的洞穴，里面的蓝龙族都是精英。",
+	-- {area:2251} Lake Kel'Theril · {area:2245} Mazthoril
+	-- plural, as words: Fledgling Chillwinds = {npc:7447} Fledgling Chillwind · Chillwind Chimaeras = {npc:7448} Chillwind Chimaera
+	["The Fledgling Chillwinds (53-55) roam the hills right beside {area:2251} and carry the horns safely without pulling the level 55-57 Chillwind Chimaeras further east. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "",
 
 	-- Step 8: Everlook
 	-- {zone:1423} Eastern Plaguelands · {area:2255} Everlook
@@ -95,8 +97,8 @@ return {
 	-- Step 16: Maybess Riverbreeze
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}，在翡翠圣地西侧",
-	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon
-	["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "找 {npc:9529} 领取 {item:11511}，用于「狩猎换药膏」。",
+	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon · {area:1770} Shadow Hold
+	["{npc:9529}: take a {item:11511} for Salve via Hunting in {area:1770} later"] = "",
 
 	-- Step 18: Emerald Sanctuary
 	-- {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
@@ -126,47 +128,66 @@ return {
 	-- {npc:10042} Corrupted Saber · {npc:9996} Winna Hazzard · {area:1997} Bloodvenom Post
 	["Bring the {npc:10042} to {npc:9996} at {area:1997} and click on it to hand it over."] = "把{npc:10042}带到{area:1997}的{npc:9996}那里，点击它来交给她。",
 
-	-- Step 23: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache
-	["Fly to {area:1099}"] = "飞往{area:1099}",
+	-- Step 23: Fly to Ratchet
+	-- {area:392} Ratchet
+	["Fly to {area:392}"] = "",
+	-- {area:1997} Bloodvenom Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer · {area:1099} Camp Mojache · {npc:7776} Talo Thornhoof · {npc:7775} Gregan Brewspewer
+	["Fly from {area:1997} to {area:392} for {npc:8496} and {npc:5901}, then south-west to {area:1099} for {npc:7776} and {npc:7775}."] = "",
 	-- {area:1997} Bloodvenom Post
 	["{area:1997} flight master"] = "{area:1997}飞行管理员",
 
-	-- Step 25: Evoroot
+	-- Step 24: Liv Rizzlefix
+	-- {area:392} Ratchet · {object:149036} Marvon's Chest
+	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "",
+	["Inside"] = "",
+
+	-- Step 25: Islen Waterseer
+	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
+	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
+	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
+	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "",
+
+	-- Step 26: Fly to Camp Mojache
+	-- {area:1099} Camp Mojache
+	["Fly to {area:1099}"] = "飞往{area:1099}",
+	-- {area:392} Ratchet
+	["{area:392} flight master"] = "",
+
+	-- Step 28: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth
 	["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "{item:11242}长在{npc:7775}营地以北的一栋破屋里，位于鹰身人盘踞的{area:1114}东边。从墙上的缺口爬进去。\n也可以走正门，那里由{npc:9467}把守。在他身旁使用格雷甘卖的诱饵，就能把他引开。我们的录像里，一半玩家走正门，一半从墙上的缺口进去。",
 
-	-- Step 26: The Videre Elixir
+	-- Step 29: The Videre Elixir
 	-- {npc:7775} Gregan Brewspewer · {area:976} Gadgetzan
 	["Back south to {npc:7775}. Keep the elixir and don't drink it yet: it kills you, and that is how you meet Gaeriyan by {area:976} later."] = "向南回到{npc:7775}那里。留着药剂，先别喝：它会杀死你，而你之后正是这样在{area:976}旁见到盖瑞恩。",
 	-- {item:11243} Videre Elixir · {npc:7775} Gregan Brewspewer
 	["{item:11243}, {npc:7775}'s reward"] = "{item:11243}，{npc:7775}的奖励",
 
-	-- Step 28: Fly to Thunder Bluff
+	-- Step 31: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "飞往{area:1638}",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408}的飞行管理员",
 
-	-- Step 29: Bluff Runner Windstrider
+	-- Step 32: Bluff Runner Windstrider
 	-- {npc:10881} Bluff Runner Windstrider · {npc:14728} Rumstag Proudstrider · {area:1641} Hunter Rise
 	["{npc:10881} and {npc:14728} stand on the central rise, not on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "到中央高地找{npc:10881}和{npc:14728}，别往{area:1641}找。拉姆斯塔格的每项捐献都需要背包里有60块对应的布料（毛料、丝绸或魔纹布）。有够数的就交，缺的跳过。",
 
-	-- Step 30: Ghede
+	-- Step 33: Ghede
 	-- {npc:9076} Ghede · {area:1639} Elder Rise
 	["{npc:9076} stands on {area:1639}."] = "{npc:9076}站在{area:1639}。",
 
-	-- Step 31: Elder Rise
+	-- Step 34: Elder Rise
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {npc:246344} Alodan the Hopeful
 	["{npc:3033} on {area:1639}; {npc:246344}"] = "{area:1639}的{npc:3033}；{npc:246344}",
 	-- {quest:1123} Rabine Saturna · {zone:1450} Moonglade
 	["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123}在{zone:1450}等候：留到之后。",
 
-	-- Step 32: Bashana Runetotem
+	-- Step 35: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
 	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. She wants ten, so the quest is optional: worth it with spare {quest:3761}, growing it over the next guides."] = "把 {item:11103} 交给 {npc:9087}，换取成包的萨伦迪斯种子。完成 {quest:3782} 可获得 {item:11020}，每 10 分钟可用一包种子和两份 {quest:3761} 随机种出一种草药，有时会种出 {item:11040}。她要 10 份晨光麦。这任务可选，有多余的 {quest:3761} 就值得接，跟着后续指南继续种。",
 
-	-- Step 34: Magatha Grimtotem
+	-- Step 37: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise
 	["{npc:4046} stands on {area:1639}."] = "{npc:4046}就在{area:1639}。",
 	-- {npc:4046} Magatha Grimtotem · {zone:1447} Azshara
@@ -203,8 +224,10 @@ return {
 	-- ["Ride back west to {area:2246}."] = "向西骑回{area:2246}。",
 	-- ["Ride east, then south down {area:2249}. The Frostmaul giants there are elite level 59: keep to the middle and keep moving. The strange source is at the mouth of {area:2256}, at the south end."] = "向东骑行，然后向南下到{area:2249}。那里的霜槌巨人是59级精英：走在中间，保持移动。奇怪的源头在南端{area:2256}的入口处。",
 	-- ["Ride west along the road past {area:2251}; Raging Owlbeasts roam the hills north of it."] = "沿道路向西经过{area:2251}；狂暴的枭兽在它北边的山丘上游荡。",
+	-- ["The chimaeras roam the snowfields south and west of {area:2255}. Careful: Chillwind Chimaeras are 55-57: take only the 55s, and the Fledgling Chillwinds (53-55) by {area:2251}, which carry the horns too. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "奇美拉在{area:2255}南边和西边的雪原上游荡。小心，冰风奇美拉是55-57级，只打55级的。{area:2251}旁的冰风奇美拉幼兽（53-55级）也会掉角，也可以打。绕开{area:2245}的洞穴，里面的蓝龙族都是精英。",
 	-- ["The chimaeras roam the snowfields south and west of {area:2255}. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "奇美拉在{area:2255}南边和西边的雪原上游荡。远离{area:2245}的洞穴：里面的蓝龙龙人都是精英。",
 	-- ["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {npc:10738} in the cave at the back is elite: stay out."] = "熊怪村庄占满了{area:2255}东北的山谷。先杀冬泉萨满祭司；他们会治疗。后面洞穴里的{npc:10738}是精英：别进去。",
+	-- ["The yeti hills start just south-east of {area:2255}. Every yeti drops fur. Careful: the Ice Thistle Yetis are 55-56: take the 55s one at a time, and leave the Matriarchs and Patriarchs (56-58), whose horns come on a later visit."] = "从{area:2255}向东南走不远就是雪人出没的丘陵。所有雪人都会掉毛皮。小心，冰蓟雪人是55-56级，每次只引一只55级的。冰蓟雪人女王和冰蓟雪人王（56-58级）留到下次来收集角时再打。",
 	-- ["The yeti hills start just south-east of {area:2255}. Every yeti drops fur: work the Ice Thistle Yetis (55-56) and leave the Matriarchs and Patriarchs (56-58), whose horns come on a later visit."] = "雪人的山丘就在{area:2255}东南不远处开始。每个雪人都会掉落毛皮：专打冰蓟雪人（55-56级），别碰冰蓟雪人女王和冰蓟雪人王（56-58级），它们的角留到以后再来时收集。",
 	-- ["The yeti hills start just south-east of {area:2255}. Every yeti drops fur; only Matriarchs and Patriarchs drop horns, so keep those for after the turn-in."] = "雪人的山丘就在{area:2255}东南不远处开始。每个雪人都会掉落毛皮；只有冰蓟雪人女王和冰蓟雪人王掉落角，所以交还后再去打它们。",
 	-- ["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall."] = "{item:11242}长在{npc:7775}营地北边、鹰身人的{area:1114}东边的一座废墟建筑里：从墙上破损的地方爬进去。",
@@ -225,6 +248,8 @@ return {
 	-- ["{npc:9087} buys {item:11040} grown from your {quest:3761}."] = "{npc:9087}收购用你的{quest:3761}种出来的{item:11040}。",
 	-- ["{npc:9087} buys {item:11040} grown from your {quest:3761}. {quest:3782} wants ten, and the {item:11020} gives one try every ten minutes: take it only if you already have the grain."] = "{npc:9087}收购用{quest:3761}种出的{item:11040}。{quest:3782}需要十份，而{item:11020}每十分钟只能尝试一次：已有足够晨光麦再接。",
 	-- ["{npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley."] = "{npc:9298}在山谷西部{area:2246}的热气腾腾的水池间扎营。",
+	-- ["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "找 {npc:9529} 领取 {item:11511}，用于「狩猎换药膏」。",
 	-- ["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide."] = "{quest:3909}来自{zone:1444}的{npc:7775}，在本指南稍后。",
+	-- ["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide. {npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the last guide's {zone:1452} loop."] = "{quest:3909}稍后会在本指南中拿到，找{npc:7775}，他在{zone:1444}。{npc:9298}的后续任务《奇怪的源头》在{area:2256}入口，那里有59-60级精英。留到最后一份指南跑{zone:1452}环线时再做。",
 	-- ["{zone:1456} flight master"] = "{zone:1456}飞行管理员",
 }

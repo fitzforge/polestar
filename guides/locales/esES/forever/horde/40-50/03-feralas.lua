@@ -35,42 +35,23 @@ return {
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "Maestro de vuelo de {zone:1454}",
 
-	-- Step 5: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache
-	["Fly to {area:1099}"] = "Vuela a {area:1099}",
+	-- Step 5: Fly to Brackenwall Village
+	-- {area:496} Brackenwall Village
+	["Fly to {area:496}"] = "Vuela a {area:496}",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "Maestro de vuelo de {zone:1456}",
 
-	-- Step 6: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris
-	["Fly to {area:1099} (or hearth there, if your hearthstone is ready: it is still bound there from the {zone:1444} & {zone:1446} guide)."] = "",
-
-	-- Step 7: Camp Mojache
-	-- {zone:1425} Hinterlands
-	-- was: ["for the {zone:1425} owlbeasts, around level 48"] = "para las lechubestias de {zone:1425}, hacia el nivel 48"
-	["for the {zone:1425} owlbeasts, around level 49"] = "",
-
-	-- Step 8: Fly to Brackenwall Village
-	-- {area:496} Brackenwall Village
-	["Fly to {area:496}"] = "Vuela a {area:496}",
-	-- {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village
-	["No Muisek vessel to bring Uzer'i (you didn't take the {zone:1444} & {zone:1446} guide's chain): fly from here straight to {area:496}."] = "",
-
-	-- Step 9: Fly to Brackenwall Village
-	-- {area:1099} Camp Mojache
-	["{area:1099} flight master"] = "Maestro de vuelo de {area:1099}",
-
-	-- Step 10: Brackenwall Village
+	-- Step 7: Brackenwall Village
 	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
 	["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "{npc:4501}, bajo tierra",
 
-	-- Step 11: Dustwallow Marsh
+	-- Step 8: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
 	["The {object:2555}"] = "{object:2555}",
 
-	-- Step 12: The Musty Scroll
+	-- Step 9: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["Ride south-west to the {object:2555}."] = "",
 	-- {object:2555} Musty Scroll
@@ -78,16 +59,16 @@ return {
 	-- {area:498} Bloodfen Burrow
 	["Inside {area:498}"] = "Dentro de {area:498}",
 
-	-- Step 13: The Musty Scroll
+	-- Step 10: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["The {object:2555} lies to the south-west."] = "{object:2555} está al suroeste.",
 
-	-- Step 14: Mudsprocket
+	-- Step 11: Mudsprocket
 	["Mudsprocket"] = "Barroñuela",
 	-- {object:2555} Musty Scroll · {area:511} Wyrmbog · {npc:270723} Drazzit Dripvalve · {npc:270727} Gizzix Grimegurgle · {item:280092} Wyrmtail
 	["South-east from the {object:2555} to Mudsprocket, the goblin camp at the {area:511}'s western edge: {npc:270723} and {npc:270727} stand together in the camp. Their whelps, scales and {item:280092} come on the same {area:511} loop as Brackenwall's quests."] = "Al sureste desde {object:2555} hasta Barroñuela, el campamento goblin en el borde oeste de {area:511}: {npc:270723} y {npc:270727} están juntos en el campamento. Sus dragonantes, escamas y {item:280092} vienen en la misma vuelta por {area:511} que las misiones de Murohelecho.",
 
-	-- Step 15: The Dragonmurk: kill these as you meet them
+	-- Step 12: The Dragonmurk: kill these as you meet them
 	-- {area:510} The Dragonmurk
 	["{area:510}: kill these as you meet them"] = "{area:510}: mátalos según te los encuentres",
 	-- {area:511} Wyrmbog · {item:280092} Wyrmtail
@@ -96,30 +77,30 @@ return {
 	["{npc:4329} walks around {area:510}: look inside the circle on the map"] = "",
 	["Below ground"] = "Bajo tierra",
 
-	-- Step 16: Mudsprocket
+	-- Step 13: Mudsprocket
 	["Back to Mudsprocket before you ride north."] = "Vuelve a Barroñuela antes de cabalgar al norte.",
 
-	-- Step 17: Brackenwall Village
+	-- Step 14: Brackenwall Village
 	["Ride back north to Brackenwall."] = "Vuelve cabalgando al norte, a Murohelecho.",
 
-	-- Step 18: Onyxia's eggs
+	-- Step 15: Onyxia's eggs
 	["Onyxia's eggs"] = "Huevos de Onyxia",
 	-- {area:511} Wyrmbog
 	["The Eggs of Onyxia lie in the dragon caves in the {area:511}'s south-east, guarded by the scalebanes; smash five."] = "Los Huevos de Onyxia están en las cuevas de dragones del sureste de {area:511}, guardados por los Horrocrustos; destroza cinco.",
 
-	-- Step 19: Muckshell crabs
+	-- Step 16: Muckshell crabs
 	["Muckshell crabs"] = "",
 	-- plural, as words: Muckshell Razorclaws = {npc:4405} Muckshell Razorclaw
 	["On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for."] = "",
 
-	-- Step 20: Level 45.37
+	-- Step 17: Level 45.37
 	["Level 45.37"] = "Nivel 45.37",
 	-- {npc:4500} Overlord Mok'Morokk · {area:511} Wyrmbog · {area:978} Zul'Farrak
 	["{npc:4500}'s challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the {area:511}'s northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the {area:978} dungeon instead."] = "El desafío de {npc:4500}, de vuelta en Murohelecho, requiere un grupo de tres. Si vas solo, mata Exploradores Pirocabello aquí, en el borde norte de {area:511}, hasta el nivel 45.37 antes de volver cabalgando al norte, para no tener que bajar otra vez a por ello. O bien, con un grupo, haz en su lugar la mazmorra de {area:978}.",
 	-- {npc:4329} Firemane Scout
 	["grind on {npc:4329}"] = "mata {npc:4329}",
 
-	-- Step 21: Brackenwall Village
+	-- Step 18: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
 	["{npc:4791}: the {item:5942}"] = "",
 	-- {npc:4047} Zor Lonetree · {zone:1454} Orgrimmar · {zone:1447} Azshara
@@ -127,14 +108,22 @@ return {
 	-- {quest:3128} Natural Materials · {zone:1444} Feralas
 	["Keep {quest:3128} and Improved Quality: {zone:1444}' sprites, hippogryphs, Zorbin's coast and the Rage Scar yetis come on your {zone:1444} loop at about 51, with the Muisek chain."] = "",
 
-	-- Step 22: Challenge Overlord Mok'Morokk
+	-- Step 19: Challenge Overlord Mok'Morokk
 	-- {quest:1173} Challenge Overlord Mok'Morokk · {npc:4500} Overlord Mok'Morokk · {npc:4501} Draz'Zilb
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:1173} needs a group of 3. Skip it if you are alone: the route has you grind the XP back.\n{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "",
+
+	-- Step 20: Camp Mojache
+	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:976} Gadgetzan
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then the {zone:1446} guide flies straight to {area:976}."] = "",
+	-- {zone:1425} Hinterlands
+	-- was: ["for the {zone:1425} owlbeasts, around level 48"] = "para las lechubestias de {zone:1425}, hacia el nivel 48"
+	["for the {zone:1425} owlbeasts, around level 49"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:75}: the Atal'ai artifacts lie in the water and on the banks of the {quest:1424}."] = "Vuelve al este pasando {area:75}: los artefactos Atal'ai están en el agua y en las orillas de {quest:1424}.",
 	-- ["Back to {npc:14637} on the dock."] = "Vuelve con {npc:14637}, en el muelle.",
 	-- ["Dragon caves"] = "Cuevas de dragones",
+	-- ["Fly to {area:1099}"] = "Vuela a {area:1099}",
 	-- ["Fly to {area:75}"] = "Vuela a {area:75}",
 	-- ["Fly to {object:3202}"] = "Vuela a {object:3202}",
 	-- ["Forest walkers"] = "Caminabosques",
@@ -187,6 +176,7 @@ return {
 	-- ["for the {object:2555} in {zone:1445}, later in this guide"] = "para {object:2555} en {zone:1445}, más adelante en esta guía",
 	-- ["for the {zone:1425} owlbeasts, around level 48"] = "para las lechubestias de {zone:1425}, hacia el nivel 48",
 	-- ["for the {zone:1425}, around level 50"] = "para {zone:1425}, hacia el nivel 50",
+	-- ["{area:1099} flight master"] = "Maestro de vuelo de {area:1099}",
 	-- ["{area:1108}: kill these as you meet them"] = "{area:1108}: mátalos según te los encuentres",
 	-- ["{area:2403}: kill these as you meet them"] = "{area:2403}: mátalos según te los encuentres",
 	-- ["{area:496} flight master"] = "Maestro de vuelo de {area:496}",

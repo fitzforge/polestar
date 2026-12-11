@@ -44,23 +44,24 @@ return {
 	-- Step 8: Valley of Fangs
 	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618} und {npc:2817} lagern zusammen im {area:1877}, mitten im {zone:1418}.",
+	-- {area:345} Agmond's End · {zone:1418} Badlands
+	["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "",
 	["The clams lie on Stranglethorn's north-west coast, in the next guide: keep it"] = "Die Muscheln liegen an der Nordwestküste des Schlingendorntals, im nächsten Guide: Behalte sie",
 
 	-- Step 9: Agmond's End
-	["The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south."] = "Das zerschlagene Skelett liegt gleich östlich der Oger, am Rand des Lagers der Steingrufttroggs; die Knochenknacker und Schamanen drumherum lassen die Splitter fallen. Theldurin sitzt weiter südlich beim zerstörten Lager.",
+	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {zone:1418} Badlands
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "",
+	-- {quest:739} Murdaloc · {zone:1418} Badlands
+	["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "",
 
-	-- Step 10: Agmond's End: kill these as you meet them
+	-- Step 10: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
-	["{area:345}: kill these as you meet them"] = "{area:345}: Töte diese, sobald sie dir begegnen",
-	-- {quest:739} Murdaloc · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
-	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
-	["Buzzards circle the plain to the east. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nThe battered skeleton lies at the edge of the Stonevault trogg camp; {quest:739}, Agmond's killer, walks among the Bonesnappers.\nCareful: the Stonevault Bonesnappers are 39-40 and the Shamans 40-41, a level or two over you here: pull them from the camp's edge, one at a time.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Bussarde kreisen über der Ebene im Osten. Vorsicht: Die Raufer, Schamanen und Wyrmjäger der Staubspeier (40-43) lagern weit im Südwesten: Lass sie in Ruhe.\nDas zerschlagene Skelett liegt am Rand des Lagers der Steingrufttroggs; {quest:739}, der Mörder von Agmond, läuft zwischen den Knochenknackern umher.\nVorsicht: Die Knochenknacker der Steingrufttroggs sind 39-40 und die Schamanen 40-41, ein bis zwei Stufen über dir: Zieh sie einzeln vom Rand des Lagers.\nVorsicht: Lords der Staubspeier sind Stufe 44-45. Sie benutzen {spell:5242} und {spell:1160}, und unter 50 % Gesundheit rufen sie Verbündete im Umkreis von 15 Metern zu Hilfe. Sieben von ihnen stehen etwa 750 Meter südlich von {area:340}.",
+	["Buzzards east of {area:345}"] = "",
+	-- {area:345} Agmond's End · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
+	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
+	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "",
 	-- {item:7847} Buzzard Gizzard · {area:345} Agmond's End
 	["{item:7847}, if you still need one: the Buzzards east of {area:345} drop it only rarely"] = "{item:7847}, falls du noch einen brauchst: Die Bussarde östlich von {area:345} lassen ihn nur selten fallen",
-	-- {quest:739} Murdaloc · {zone:1418} Badlands
-	["{quest:739} himself (42) walks among the Bonesnappers: leave him for the later {zone:1418} guide at 43, and kill the Bonesnappers for this quest now."] = "{quest:739} selbst (42) läuft zwischen den Bonesnappers umher: Lass ihn für den späteren Guide für {zone:1418} auf Stufe 43 übrig und töte jetzt die Bonesnappers für diese Quest.",
-	-- {item:278402} Unstudied Artifact
-	["{item:278402}, from the Shadowforge diggers and the Bonesnappers"] = "{item:278402}, von den Buddlern der Schattenschmiede und den Knochenknackern",
 
 	-- Step 11: Theldurin the Lost
 	-- {area:1517} Uldaman
@@ -90,10 +91,8 @@ return {
 	["{item:4631}; below ground"] = "{item:4631}; unter der Erde",
 
 	-- Step 16: Valley of Fangs
-	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:4618} and {npc:2817} camp in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:4618} und {npc:2817} lagern im {area:1877}, auf der Straße zwischen {area:1517} und {area:345}.",
-	-- {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1446} Tanaris
-	["For {npc:4454} at the {area:2240}: the {zone:1446} guide passes him at 45, keep it"] = "Für {npc:4454} an der {area:2240}: Der Guide für {zone:1446} kommt bei Stufe 45 an ihm vorbei, behalte es",
+	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
+	["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
 
 	-- Step 17: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -122,6 +121,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A {npc:217590} crawls about the {area:596}: catch one with the tool from {npc:217412}'s Entomology Starter Kit."] = "Ein {npc:217590} krabbelt im {area:596} herum: Fang einen mit dem Werkzeug aus dem Einsteigerpaket für Entomologen von {npc:217412}.",
+	-- ["Buzzards circle the plain to the east. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nThe battered skeleton lies at the edge of the Stonevault trogg camp; {quest:739}, Agmond's killer, walks among the Bonesnappers.\nCareful: the Stonevault Bonesnappers are 39-40 and the Shamans 40-41, a level or two over you here: pull them from the camp's edge, one at a time.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Bussarde kreisen über der Ebene im Osten. Vorsicht: Die Raufer, Schamanen und Wyrmjäger der Staubspeier (40-43) lagern weit im Südwesten: Lass sie in Ruhe.\nDas zerschlagene Skelett liegt am Rand des Lagers der Steingrufttroggs; {quest:739}, der Mörder von Agmond, läuft zwischen den Knochenknackern umher.\nVorsicht: Die Knochenknacker der Steingrufttroggs sind 39-40 und die Schamanen 40-41, ein bis zwei Stufen über dir: Zieh sie einzeln vom Rand des Lagers.\nVorsicht: Lords der Staubspeier sind Stufe 44-45. Sie benutzen {spell:5242} und {spell:1160}, und unter 50 % Gesundheit rufen sie Verbündete im Umkreis von 15 Metern zu Hilfe. Sieben von ihnen stehen etwa 750 Meter südlich von {area:340}.",
 	-- ["Fly to Theramore"] = "Flieg nach Theramore",
 	-- ["Fly to {area:150}"] = "Flieg nach {area:150}",
 	-- ["Follow the road north to {area:608}."] = "Folge der Straße nach Norden zu {area:608}.",
@@ -129,6 +129,7 @@ return {
 	-- ["Follow the road south to {area:2407}."] = "Folge der Straße nach Süden zu {area:2407}.",
 	-- ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the wreck."] = "Folge der Straße nach Westen durch den Norden von {zone:1443} zu den Ruinen von {area:2405}. Dort steht {npc:11863}s Turm auf dem Hügel, auf dem Weg zum Wrack.",
 	-- ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}; the wrecked ship's chest lies on the shore just west of them."] = "Folge der Straße nach Westen durch den Norden von {zone:1443} zu den Ruinen von {area:2405}; die Truhe des Schiffswracks liegt gleich westlich davon am Ufer.",
+	-- ["For {npc:4454} at the {area:2240}: the {zone:1446} guide passes him at 45, keep it"] = "Für {npc:4454} an der {area:2240}: Der Guide für {zone:1446} kommt bei Stufe 45 an ihm vorbei, behalte es",
 	-- ["Greater Rock Elementals"] = "Große Felselementare",
 	-- ["Head back west to the road and follow it south out of {zone:1432} through the pass into the {area:3}. {npc:2910} and {npc:2860} camp side by side at the dig."] = "Geh zurück nach Westen zur Straße und folge ihr nach Süden aus {zone:1432} durch den Pass in die {area:3}. {npc:2910} und {npc:2860} lagern Seite an Seite an der Grabungsstätte.",
 	-- ["Head north-east to the dwarven ruins in the north of the {area:3}; the chest sits among the Shadowforge dwarves. {npc:2745} nearby is elite: give him room."] = "Geh nach Nordosten zu den Zwergenruinen im Norden der {area:3}; die Truhe steht zwischen den Zwergen der Schattenschmiede. {npc:2745} in der Nähe ist Elite: Gib ihm Raum.",
@@ -177,9 +178,11 @@ return {
 	-- ["for {npc:5637} in {zone:1455}: keep it"] = "für {npc:5637} in {zone:1455}: behalte sie",
 	-- ["only if you carry {item:2868} (a blacksmith's craft)"] = "nur wenn du {item:2868} dabeihast (von Schmieden hergestellt)",
 	-- ["{area:144} flight master"] = "Flugmeister in {area:144}",
+	-- ["{area:345}: kill these as you meet them"] = "{area:345}: Töte diese, sobald sie dir begegnen",
 	-- ["{area:598}: kill these as you meet them"] = "{area:598}: Töte diese, sobald sie dir begegnen",
 	-- ["{item:15766}, on the {object:177673}"] = "{item:15766}, an {object:177673}",
 	-- ["{item:15881}, from the Slitherblade naga"] = "{item:15881}, von den Naga der Schlitterklingen",
+	-- ["{item:278402}, from the Shadowforge diggers and the Bonesnappers"] = "{item:278402}, von den Buddlern der Schattenschmiede und den Knochenknackern",
 	-- ["{npc:11626}'s caravan stops on the road east of {area:606}. Take the quest and walk with the kodos past the {area:602}, killing the demons that jump them; talk to {npc:11596} at his camp east of the {area:596} afterwards."] = "Die Karawane von {npc:11626} hält an der Straße östlich von {area:606}. Nimm die Quest an und geh mit den Kodos an {area:602} vorbei; töte die Dämonen, die sie anspringen. Sprich danach mit {npc:11596} in seinem Lager östlich des {area:596}.",
 	-- ["{npc:11863}'s tower stands on the hill east of the wreck."] = "{npc:11863}s Turm steht auf dem Hügel östlich des Wracks.",
 	-- ["{npc:12277} is held in the centaur camp west of the graveyard. Free her and keep her alive on the walk out; she stops by the graveyard."] = "{npc:12277} wird im Zentaurenlager westlich des Friedhofs gefangen gehalten. Befrei sie und halte sie auf dem Weg hinaus am Leben; sie hält beim Friedhof an.",
@@ -191,10 +194,12 @@ return {
 	-- ["{npc:2920}, beside {npc:2921}, trades for {item:2868}, a blacksmith's craft: this step shows only when you carry a pair."] = "{npc:2920}, neben {npc:2921}, tauscht gegen {item:2868}, ein Schmiedeprodukt: Dieser Schritt erscheint nur, wenn du ein Paar bei dir hast.",
 	-- ["{npc:2921}'s last test is optional: five {item:4628}, which only the Greater Rock Elementals (42-44) in the south-western gulches drop, about one kill in five, well above your level. Take it only if you can handle them one at a time; otherwise hand in the slabs and move on."] = "Der letzte Test von {npc:2921} ist optional: fünf {item:4628}, die nur die Greater Rock Elementals (42-44) in den südwestlichen Schluchten fallen lassen, etwa bei jedem fünften Kill, weit über deiner Stufe. Nimm ihn nur an, wenn du sie einzeln bewältigen kannst; ansonsten gib die Tafeln ab und zieh weiter.",
 	-- ["{npc:2921}'s next test needs crafted gear: skip it."] = "{npc:2921}s nächster Test braucht hergestellte Ausrüstung: Überspring ihn.",
+	-- ["{npc:4618} and {npc:2817} camp in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:4618} und {npc:2817} lagern im {area:1877}, auf der Straße zwischen {area:1517} und {area:345}.",
 	-- ["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {area:3}."] = "{npc:4618} und {npc:2817} lagern zusammen im {area:1877}, mitten im {area:3}.",
 	-- ["{npc:5638}'s next task, {item:6245}, is a drop on the far coast: skip it."] = "{npc:5638}s nächste Aufgabe, {item:6245}, ist eine Beute an der fernen Küste: Überspring sie.",
 	-- ["{npc:5638}, if 30-40/02 didn't take it: the wreck lies below {npc:11863}'s tower"] = "{npc:5638}, falls 30-40/02 sie nicht angenommen hat: Das Wrack liegt unterhalb von {npc:11863}s Turm",
 	-- ["{npc:6019} stands at the edge of the {area:596}, south-west of {area:2407}; {object:176751} lie among the skeletons."] = "{npc:6019} steht am Rand des {area:596}, südwestlich von {area:2407}; {object:176751} liegen zwischen den Skeletten.",
 	-- ["{npc:6019} stands at the edge of the {area:596}, south-west of {area:2407}; {object:176751} lie among the skeletons. A {npc:217590} crawls about the graveyard: catch one with the Entomology Starter Kit, then tick it off."] = "{npc:6019} steht am Rand des {area:596}, südwestlich von {area:2407}; {object:176751} liegen zwischen den Skeletten. Ein {npc:217590} krabbelt auf dem Friedhof herum: Fang einen mit dem Einsteigerpaket für Entomologen und hak ihn dann ab.",
 	-- ["{object:177787} lies beside {object:35251}. His silver key drops from the Drysnap crabs around the wreck; the golden one comes from the Slitherblade naga on the north-west coast, next."] = "{object:177787} liegt neben {object:35251}. Sein silberner Schlüssel wird von den Trockenschnappkrebsen rund um das Wrack fallen gelassen; der goldene stammt von den Naga der Schlitterklingen an der Nordwestküste, als Nächstes.",
+	-- ["{quest:739} himself (42) walks among the Bonesnappers: leave him for the later {zone:1418} guide at 43, and kill the Bonesnappers for this quest now."] = "{quest:739} selbst (42) läuft zwischen den Bonesnappers umher: Lass ihn für den späteren Guide für {zone:1418} auf Stufe 43 übrig und töte jetzt die Bonesnappers für diese Quest.",
 }

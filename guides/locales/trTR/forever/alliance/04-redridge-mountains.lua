@@ -133,24 +133,17 @@ return {
 	["{item:2251}: keep the ones these spiders drop, for {npc:272} in {area:42}"] = "{item:2251}: bu örümceklerin düşürdüklerini {area:42}'daki {npc:272} için sakla",
 
 	-- Step 21: Abercrombie
-	-- {area:492} Raven Hill Cemetery
-	["The hermit's shack stands in the woods north-east of the {area:492}."] = "Münzevinin kulübesi {area:492} mezarlığının kuzeydoğusundaki ormanda durur.",
+	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
+	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
 
-	-- Step 22: Raven Hill Cemetery: kill these as you meet them
-	-- {area:492} Raven Hill Cemetery
-	["{area:492}: kill these as you meet them"] = "{area:492}: bunları karşılaştıkça öldür",
-	-- {npc:522} Mor'Ladim
-	-- plural, as words: Skeletal Horrors = {npc:202} Skeletal Horror · Skeletal Fiends = {npc:531} Skeletal Fiend · Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader · Fetid Corpses = {npc:1270} Fetid Corpse
-	["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "Mezarlık köyün kuzeyinde. Skeletal Horror ve Skeletal Fiend'ler (23-25) güney yarısında dolaşır ve parmakları taşır; dişler için en çok Flesh Eater'lar (24-25) düşürür, bu yüzden daha içerideki Bone Chewer, Plague Spreader ve Fetid Corpse'lara (26-30) bulaşma. Elit {npc:522} mezarların arasında dolaşır: ondan uzak dur.\nDikkat: 31. seviye elit Eliza, mezarlığın kuzey ucundaki mezarından kalkar: oradan uzak dur.",
-
-	-- Step 23: Watcher Dodds
+	-- Step 22: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
 	["Head back east along the road to the {area:245}."] = "Yol boyunca doğuya, {area:245} çiftliğine geri dön.",
 
-	-- Step 24: Yorgen Farmstead
+	-- Step 23: Yorgen Farmstead
 	["The mound of loose dirt lies south of the farmhouse, by the old stump."] = "Gevşek toprak yığını çiftlik evinin güneyinde, eski kütüğün yanında.",
 
-	-- Step 25: Darkshire
+	-- Step 24: Darkshire
 	-- {npc:268} Sirra Von'Indi
 	["{npc:268}, inside"] = "{npc:268}, içeride",
 	-- {npc:272} Chef Grual
@@ -165,22 +158,22 @@ return {
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}, belediye binasının yanında",
 
-	-- Step 27: Redridge Mountains
+	-- Step 26: Redridge Mountains
 	-- {area:42} Darkshire · {area:1002} Three Corners
 	["Back north along the road from {area:42} to {area:1002}."] = "{area:42}'dan yol boyunca kuzeye, {area:1002} kavşağına dön.",
 
-	-- Step 28: Lakeridge Highway
+	-- Step 27: Lakeridge Highway
 	-- {area:68} Lake Everstill · {npc:903} Guard Howe
 	["Follow the road along the south shore of {area:68} to the gryphon master. {npc:903} stands by the road next to her."] = "{area:68} gölünün güney kıyısı boyunca yolu izleyerek grifon ustasına git. {npc:903} onun yanında, yol kenarında durur.",
 
-	-- Step 29: Lake Everstill's murlocs: kill these as you meet them
+	-- Step 28: Lake Everstill's murlocs: kill these as you meet them
 	-- {area:68} Lake Everstill
 	["{area:68}'s murlocs: kill these as you meet them"] = "{area:68} murloc'ları: bunları karşılaştıkça öldür",
 	-- {area:68} Lake Everstill
 	-- plural, as words: Murloc Flesheaters = {npc:422} Murloc Flesheater
 	["Murloc Flesheaters and Tidecallers line the south shore of {area:68}, just east of the gryphons and the bridge. Any of them can carry a fin."] = "Murloc Flesheater ve Tidecaller'lar {area:68} gölünün güney kıyısında, grifonların ve köprünün hemen doğusunda dizilir. Herhangi birinde bir yüzgeç olabilir.",
 
-	-- Step 30: Lakeshire
+	-- Step 29: Lakeshire
 	-- {npc:381} Dockmaster Baren · {npc:900} Bailiff Conacher · {npc:342} Martie Jainrose · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {quest:98386} Alther's Mill
 	["Cross the long bridge north into town: {npc:381} on the docks, {npc:900} in the town hall, {npc:342} in her garden at the west end. {npc:382} and {npc:341} stand at the north end of the bridge: the Blackrock camps' quests and {quest:98386} are worked on this visit's loop east of the lake."] = "Uzun köprüden kuzeye, kasabaya geç: rıhtımda {npc:381}, belediye binasında {npc:900}, batı ucundaki bahçesinde {npc:342}. {npc:382} ve {npc:341} köprünün kuzey ucunda durur: Blackrock kampı görevleri ve {quest:98386} görevi bu ziyarette gölün doğusundaki turda yapılır.",
 	-- {npc:415} Verner Osgood
@@ -193,26 +186,26 @@ return {
 	["{npc:900}, in the town hall"] = "{npc:900}, belediye binasında",
 	["The Wanted poster by the inn"] = "Hanın yanındaki Wanted afişi",
 
-	-- Step 31: Bellygrub
+	-- Step 30: Bellygrub
 	-- {npc:345} Bellygrub · {area:69} Lakeshire · {npc:342} Martie Jainrose
 	["{npc:345} (level 24) roots around the pen just west of {area:69}, beside {npc:342}'s garden. Pull him away from the other boars and fight at full health."] = "{npc:345} (24. seviye), {area:69}'ın hemen batısında, {npc:342}'un bahçesinin yanındaki ağılda eşelenir. Onu diğer domuzlardan uzağa çek ve canın tamken dövüş.",
 
-	-- Step 32: Martie Jainrose
+	-- Step 31: Martie Jainrose
 	-- {npc:342} Martie Jainrose
 	["{npc:342}'s garden is at the west end of town."] = "{npc:342}'un bahçesi kasabanın batı ucunda.",
 
-	-- Step 33: Lakeshire
+	-- Step 32: Lakeshire
 	-- {npc:342} Martie Jainrose
 	["Back east through town from {npc:342}'s garden: two Wanted posters hang on the town hall doorway."] = "{npc:342}'un bahçesinden kasabayı geçerek doğuya dön: belediye binasının kapısında iki Wanted afişi asılı.",
 	["The Wanted poster on the town hall doorway"] = "Belediye binasının kapısındaki Wanted afişi",
 	["The Wanted poster beside it"] = "Yanındaki Wanted afişi",
 
-	-- Step 34: Alther's Mill
+	-- Step 33: Alther's Mill
 	-- {quest:98386} Alther's Mill
 	-- plural, as words: Greater Tarantulas = {npc:505} Greater Tarantula · Tarantula Eggs = {object:673101} Tarantula Egg
 	["Greater Tarantulas crawl on the slopes around {quest:98386}, north-east of the lake; their Tarantula Eggs lie on the ground among them: click six."] = "Greater Tarantula'lar gölün kuzeydoğusunda, {quest:98386} değirmeninin çevresindeki yamaçlarda gezinir; Tarantula Egg'leri aralarında yerde durur: altısına tıkla.",
 
-	-- Step 35: Blackrock camps
+	-- Step 34: Blackrock camps
 	["Blackrock camps"] = "Blackrock kampları",
 	-- {area:1000} Galardell Valley · {area:2099} Stonewatch Keep
 	["South-east from the mill, west of {area:1000}'s gnolls, to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite. Weapon racks and swords lie about the camps; meat haunches, grain sacks and water barrels hold the supplies."] = "Değirmenden güneydoğuya, {area:1000} gnoll'larının batısından {area:2099}'in doğusundaki Blackrock kamplarına git. Kamplar Renegade, Grunt ve Outrunner'larla dolu; kalenin doğusunda kal, oradaki orklar elit. Kamplarda silah rafları ve kılıçlar durur; erzak et butlarında, tahıl çuvallarında ve su fıçılarında.",
@@ -221,51 +214,51 @@ return {
 	-- {item:280839} Blackrock Supplies
 	["{item:280839}: meat haunches, grain sacks, water barrels"] = "{item:280839}: et butları, tahıl çuvalları, su fıçıları",
 
-	-- Step 36: Incinerator Gar'im
+	-- Step 35: Incinerator Gar'im
 	["Gar'im keeps to the cave at the camps' south end with his imp and two orcs. Elite: group up if you can; solo, pull the orcs at the mouth first and interrupt his fire cast."] = "Gar'im, imp'i ve iki orkla birlikte kampların güney ucundaki mağarada durur. Elit: yapabiliyorsan grup kur; tek başınaysan önce ağızdaki orkları çek ve ateş büyüsünü kes.",
 
-	-- Step 37: Galardell Valley
+	-- Step 36: Galardell Valley
 	-- {npc:703} Lieutenant Fangore · {area:2099} Stonewatch Keep
 	["North up the valley's east side. Shadowhide gnolls fill it; {npc:703} (26) and his two guards stand at its north end: clear the gnolls around him first and fight at full health. Stay out of {area:2099} to the west until the watch tower: its orcs are elite."] = "Vadinin doğu tarafından kuzeye çık. Vadi Shadowhide gnoll'larıyla dolu; {npc:703} (26) ve iki muhafızı kuzey ucunda durur: önce çevresindeki gnoll'ları temizle ve canın tamken dövüş. Gözetleme kulesine kadar batıdaki {area:2099} kalesine girme: orkları elit.",
 	-- {item:1075} Shadowhide Pendant
 	["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: herhangi bir Shadowhide gnoll'u",
 
-	-- Step 38: A Watchful Eye
+	-- Step 37: A Watchful Eye
 	-- {object:31} Old Lion Statue
 	["The {object:31} stands at the valley's east edge."] = "{object:31} vadinin doğu kenarında durur.",
 
-	-- Step 39: Looking Further
+	-- Step 38: Looking Further
 	-- {area:2099} Stonewatch Keep
 	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Batıya, {area:2099} kalesinin yanındaki sağlam gözetleme kulesine git: tırman ve tepedeki boş kavanoza Glyph'i bırak.",
 
-	-- Step 40: Stonewatch Keep
+	-- Step 39: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
 	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "Kale kulenin yanında. {npc:334} (elit) kalenin en üst odasında iki muhafız ve bir ejderhayla bekler; batı tarafında Blackrock Shadowcaster'lar (elit) ve Sentry'ler durur, bu yüzden içeri girerken tek tek çek ve odasına girerken onu hemen çekmemek için sağ duvara yapış. Elit: yapabiliyorsan grup kur.",
 
-	-- Step 41: Yowler
+	-- Step 40: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
 	-- plural, as words: Redridge Alphas = {npc:445} Redridge Alpha
 	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "Kaleden gölün kuzey kıyısı boyunca batıya dön ve {area:95} boyunca kuzeye çık. {area:997}'nin hemen güneyinde 25. seviye bir gnoll olan {npc:518}, Redridge Alpha ve Mystic'lerin arasında dolaşır.",
 
-	-- Step 42: Render's Valley
+	-- Step 41: Render's Valley
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {area:69} Lakeshire
 	-- plural, as words: Blackrock Champions = {npc:435} Blackrock Champion
 	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "Kaleden gölün kuzey kıyısı boyunca batıya dön ve {area:95} boyunca kuzeye, {area:997}'ye çık; {area:69} teslimleri, orada biten Keeshan eskortunu bekler. Vadide Blackrock Champion'lar kamp kurar.",
 	-- {npc:435} Blackrock Champion
 	["{npc:435}, below ground"] = "{npc:435}, yer altında",
 
-	-- Step 43: Corporal Keeshan
+	-- Step 42: Corporal Keeshan
 	-- {zone:1428} Burning Steppes · {area:69} Lakeshire
 	["Keeshan hides at the very north end of the valley, by the {zone:1428} border. Escort him down to {area:69}; Blackrock orcs ambush you on the way."] = "Keeshan vadinin en kuzey ucunda, {zone:1428} sınırının yanında saklanır. Onu {area:69}'a kadar eskort et; yolda Blackrock orkları sana pusu kurar.",
 	-- {npc:349} Corporal Keeshan
 	["{npc:349}, below ground"] = "{npc:349}, yer altında",
 
-	-- Step 44: Magistrate Solomon: Gath'Ilzogg
+	-- Step 43: Magistrate Solomon: Gath'Ilzogg
 	-- {npc:344} Magistrate Solomon
 	["{npc:344}, in the town hall"] = "{npc:344}, belediye binasında",
 
-	-- Step 46: Back to Lakeshire
+	-- Step 45: Back to Lakeshire
 	-- {area:69} Lakeshire
 	["Back to {area:69}"] = "{area:69}'a dön",
 	-- {area:69} Lakeshire · {npc:900} Bailiff Conacher · {npc:344} Magistrate Solomon · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {npc:903} Guard Howe
@@ -276,4 +269,9 @@ return {
 	["{npc:903}, by the gryphons south of the bridge"] = "{npc:903}, köprünün güneyindeki grifonların yanında",
 	-- {area:42} Darkshire · {zone:1431} Duskwood
 	["Next: the gryphon to {area:42} for {zone:1431}'s second loop (the {zone:1431} guide)."] = "Sıradaki: {zone:1431}'un ikinci turu için grifonla {area:42}'a ({zone:1431} rehberi).",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "Mezarlık köyün kuzeyinde. Skeletal Horror ve Skeletal Fiend'ler (23-25) güney yarısında dolaşır ve parmakları taşır; dişler için en çok Flesh Eater'lar (24-25) düşürür, bu yüzden daha içerideki Bone Chewer, Plague Spreader ve Fetid Corpse'lara (26-30) bulaşma. Elit {npc:522} mezarların arasında dolaşır: ondan uzak dur.\nDikkat: 31. seviye elit Eliza, mezarlığın kuzey ucundaki mezarından kalkar: oradan uzak dur.",
+	-- ["The hermit's shack stands in the woods north-east of the {area:492}."] = "Münzevinin kulübesi {area:492} mezarlığının kuzeydoğusundaki ormanda durur.",
+	-- ["{area:492}: kill these as you meet them"] = "{area:492}: bunları karşılaştıkça öldür",
 }

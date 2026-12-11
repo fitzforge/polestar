@@ -8,7 +8,8 @@
 return {
 	-- Guide
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan
-	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "먼저 {zone:1446}({area:976}에서 퀘스트 완료), 그다음 운고로로 들어갑니다. 49~50레벨 캐릭터용이지만, 여기 퀘스트 대부분은 51-53레벨입니다. 경험치를 위해 일부러 넣었습니다. 이번 첫 방문은 야수가 48-52레벨인 분화구 동쪽 절반만 다니니 하나씩 끌어오세요. 수정탑, 뼈, 벌집은 약 54레벨의 나중 운고로 방문 때 합니다.",
+	-- was: ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "먼저 {zone:1446}({area:976}에서 퀘스트 완료), 그다음 운고로로 들어갑니다. 49~50레벨 캐릭터용이지만, 여기 퀘스트 대부분은 51-53레벨입니다. 경험치를 위해 일부러 넣었습니다. 이번 첫 방문은 야수가 48-52레벨인 분화구 동쪽 절반만 다니니 하나씩 끌어오세요. 수정탑, 뼈, 벌집은 약 54레벨의 나중 운고로 방문 때 합니다."
+	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "",
 
 	-- Step 1: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -19,29 +20,30 @@ return {
 	-- {npc:2616} Privateer Groy
 	["{npc:2616} stands on the docks where the boat lands."] = "{npc:2616}은(는) 배가 도착하는 부두에 있습니다.",
 
-	-- Step 4: Fly to Ratchet
-	-- {area:392} Ratchet
-	["Fly to {area:392}"] = "",
-	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan
-	["{npc:7771}'s {item:10556} stands in {area:392}: fly there first, then on to {area:976}."] = "",
-	["Theramore flight master"] = "테라모어 섬 비행 조련사",
+	-- Step 4: Overdue Package
+	-- {object:174728} Damaged Crate · {item:11724} Overdue Package
+	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}."] = "",
 
-	-- Step 5: The Stone Circle
-	-- {quest:3444} The Stone Circle
-	["{quest:3444} stands on the hill just south-west of the flight master."] = "",
+	-- Step 5: Bloodfen Burrow
+	-- {area:498} Bloodfen Burrow · {object:2555} Musty Scroll · {zone:1425} Hinterlands
+	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "",
 
 	-- Step 6: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "{area:976}(으)로 날아가기",
-	-- {area:392} Ratchet
-	["{area:392} flight master"] = "{area:392} 비행 조련사",
+	["Theramore flight master"] = "테라모어 섬 비행 조련사",
 
-	-- Step 8: Gadgetzan
+	-- Step 7: Gadgetzan
 	-- {area:976} Gadgetzan
 	["The flight lands in {area:976}."] = "",
 
-	-- Step 9: Marin Noggenfogger
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "경로의 이전 방문 때 이것을 놓쳤습니다. 지금 이것부터 합니다. 금방 끝나며 뒤에 이어지는 퀘스트를 열어 줍니다.",
+	-- Step 8: Sprinkle
+	-- {npc:7583} Sprinkle · {item:8526} Violet Tragan · {zone:1425} Hinterlands
+	["Hand {npc:7583} the {item:8526} from the {zone:1425} lake."] = "",
+
+	-- Step 9: Delivery for Marin
+	-- {npc:7583} Sprinkle · {npc:7564} Marin Noggenfogger
+	["Take {npc:7583}'s delivery right beside her to {npc:7564}."] = "",
 
 	-- Step 11: The Noxious Lair
 	-- {npc:4196} Silithid Swarm
@@ -59,7 +61,7 @@ return {
 	["{quest:3362}: kill these as you meet them"] = "{quest:3362}: 만나는 대로 처치하세요",
 	-- {quest:3362} Thistleshrub Valley
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
-	["Ride west into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "서쪽 {quest:3362}(으)로 가세요. 이슬 수집가가 분비샘을 떨어뜨리는데, 가득 찬 것은 일부뿐이니 가득 찬 것을 챙기세요. 옹이진 덤불나무괴물과 뿌리조각가도 골짜기에 있습니다.\n주의: 덤불나무괴물은 많이 돌아다니므로 몹을 더 끌기 쉽습니다.",
+	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "",
 
 	-- Step 14: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn
@@ -67,39 +69,33 @@ return {
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, 내부",
 
-	-- Step 15: Broken Pillar
-	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:10556} Stone Circle
-	["On the ride south, {npc:7771}'s dig camp stands at the {area:1938}: hand him the {item:10556}."] = "",
-	-- {npc:7771} Marvon Rivetseeker · {area:1417} Sunken Temple
-	["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "",
-
-	-- Step 16: The Gaping Chasm
+	-- Step 15: The Gaping Chasm
 	-- {area:1938} Broken Pillar · {area:981} The Gaping Chasm
 	["Ride south past the {area:1938} to the {area:981}, the Hazzali tunnels; Scrimshank's gear lies deep inside.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "남쪽으로 {area:1938}을(를) 지나 하잘리 굴인 {area:981}으로 가십시오. 슈섕크의 측량 장비는 깊숙한 곳에 있습니다.\n주의: 벌레 하나가 장비를 지킵니다. 많은 벌레가 굴을 순찰하며 일부는 50레벨이라, 싸우면 몹이 추가로 끌려오는 경우가 많습니다.",
 	-- {item:8593} Scrimshank's Surveying Gear
 	["{item:8593}; below ground"] = "{item:8593}; 지하",
 
-	-- Step 17: Gadgetzan
+	-- Step 16: Gadgetzan
 	-- {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus · {zone:1448} Felwood
 	["For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it"] = "",
 
-	-- Step 19: Torwa Pathfinder
+	-- Step 18: Torwa Pathfinder
 	-- {area:976} Gadgetzan · {zone:1449} Un'Goro Crater · {npc:9619} Torwa Pathfinder
 	["Ride west out of {area:976} to the long ramp down into {zone:1449}. {npc:9619} camps at the foot of the ramp, in the south-east corner of the crater."] = "{area:976}에서 서쪽으로 나가 {zone:1449}(으)로 내려가는 긴 비탈로 가세요. {npc:9619}은(는) 분화구 남동쪽 구석, 비탈 아래에 진을 치고 있습니다.",
 
-	-- Step 20: Fresh Threshadon Carcass
+	-- Step 19: Fresh Threshadon Carcass
 	-- {npc:9619} Torwa Pathfinder · {item:280459} Crystal Infused Scale
 	-- plural, as words: Venomhide Ravasaurs = {npc:6508} Venomhide Ravasaur
 	["The dead Threshadon lies by the water north of {npc:9619}.\nCareful: Venomhide Ravasaurs (50-51) hunt along the water there: pull them one at a time before you loot the carcass.\nAny ravasaur may drop a {item:280459}: right-click it, {npc:9619} takes it."] = "죽은 쓰레샤돈은 {npc:9619} 북쪽 물가에 있습니다.\n주의: 맹독가죽 라바사우루스(50-51)가 그 물가를 따라 사냥합니다. 사체를 뒤지기 전에 하나씩 끌어 처리하세요.\n라바사우루스는 {item:280459}을(를) 떨어뜨릴 수 있습니다. 우클릭하면 {npc:9619}이(가) 받습니다.",
 
-	-- Step 21: Torwa Pathfinder
+	-- Step 20: Torwa Pathfinder
 	-- {quest:87494} Microcrystal Contamination
 	["{quest:87494}, if a ravasaur dropped the scale"] = "{quest:87494}, 라바사우루스가 비늘을 떨어뜨렸다면",
 	-- {area:1943} Ironstone Plateau
 	-- was: ["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 56"] = "{area:1943}의 고릴라가 가죽을 지니고 있습니다: 56레벨 무렵 두 번째로 운고로에 올 때까지 보관하세요"
 	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "",
 
-	-- Step 22: Lar'korwi Mates and the raft
+	-- Step 21: Lar'korwi Mates and the raft
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates and the raft"] = "{npc:9683}와(과) 뗏목",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
@@ -108,11 +104,11 @@ return {
 	-- {item:11107} A Small Pack
 	["{item:11107}, underwater"] = "",
 
-	-- Step 23: Torwa Pathfinder
+	-- Step 22: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
 	["Back east to {npc:9619} with the glands."] = "분비샘을 들고 동쪽 {npc:9619}에게 돌아가세요.",
 
-	-- Step 24: Marshal's Refuge
+	-- Step 23: Marshal's Refuge
 	-- {npc:271301} Power Crystal · {object:157936} Un'Goro Dirt Pile
 	["Ride north-west to the refuge.\nGive the elite devilsaurs and stegodons a wide berth. Pick up every {npc:271301} and {object:157936} you pass from here on."] = "북서쪽 야영지로 가세요.\n정예 데빌사우루스와 스테고돈은 멀리 피하세요. 여기서부터 지나가는 {npc:271301}와(과) {object:157936}을(를) 모두 챙기세요.",
 	-- {npc:9998} Shizzle
@@ -127,7 +123,7 @@ return {
 	-- was: ["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 56."] = "{npc:9272}, {npc:9271}, {npc:9270}, {npc:9618}의 퀘스트는 51-55레벨 몹 사이에서 진행됩니다: 56레벨 무렵 운고로에 다시 올 때로 미루세요."
 	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "",
 
-	-- Step 25: Fire Plume Ridge and the eastern jungle
+	-- Step 24: Fire Plume Ridge and the eastern jungle
 	-- {area:537} Fire Plume Ridge
 	["{area:537} and the eastern jungle"] = "{area:537}와(과) 동쪽 밀림",
 	-- {quest:3764} Un'Goro Soil · {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:9165} Fledgling Pterrordax
@@ -135,6 +131,11 @@ return {
 	["Ride east into the eastern jungle: Bloodpetal Lashers and Threshers (48-50) drop the petals and {quest:3764}. Crystal clusters stand all over the crater, many around the foot of {area:537}: take a few extra of each colour.\nCareful: the Living Blazes (54-55) walk the top of {area:537}, and the Bloodpetal Flayers and Trappers (51-53) hold the jungle's south: take your crystals from the ridge's foot and your petals in the north.\n{npc:9998}'s scales: the {npc:9165} (48-50) glide over the north-east of the jungle and the Young Diemetradons (49-50) graze beside them. There are only ten of those: the Diemetradons (51) on the jungle's western edge, a short way west of the Threshers, drop the scales too. They are a level over you: take them one at a time."] = "동쪽으로 동쪽 밀림에 들어가세요: 채찍줄기 붉은꽃잎덩굴손과 타작 붉은꽃잎덩굴손(48-50)이 꽃잎과 {quest:3764}을(를) 떨어뜨립니다. 수정 무더기는 분화구 곳곳에 있으며, {area:537} 기슭 주변에 많습니다: 색깔별로 몇 개씩 더 챙기세요.\n주의: 살아있는 불길(54-55)이 {area:537} 꼭대기를 돌아다니고, 칼날가시 붉은꽃잎덩굴손과 덫 붉은꽃잎덩굴손(51-53)이 밀림 남쪽을 차지하고 있습니다: 수정은 산마루 기슭에서, 꽃잎은 북쪽에서 구하세요.\n{npc:9998}의 비늘: {npc:9165}(48-50)가 밀림 북동쪽 위를 날고, 새끼 디메트로돈(49-50)이 그 옆에서 풀을 뜯습니다. 새끼 디메트로돈은 열 마리뿐입니다: 타작 덩굴손에서 조금 서쪽, 밀림 서쪽 가장자리의 디메트로돈(51)도 비늘을 떨어뜨립니다. 레벨이 하나 높으니 한 마리씩 잡으세요.",
 	-- {item:11316} Bloodpetal
 	["{item:11316}, from the Lashers and Threshers"] = "{item:11316}, 붉은꽃잎덩굴손에게서 획득",
+
+	-- Step 25: Un'Goro Soil
+	-- {quest:3764} Un'Goro Soil
+	-- plural, as words: Bloodpetal Threshers = {npc:6511} Bloodpetal Thresher
+	["Pick up {quest:3764} from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
 	-- {quest:3764} Un'Goro Soil
 	["{quest:3764}, from the Threshers and the dirt piles"] = "{quest:3764}, 타작 덩굴손과 흙더미에서 획득",
 
@@ -145,14 +146,35 @@ return {
 	-- Step 27: Marshal's Refuge
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, 지하",
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}, below ground: Northern Pylon"] = "",
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}, below ground: Eastern Pylon"] = "",
+	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	["For {npc:7775} in {zone:1444}: keep it"] = "{zone:1444}의 {npc:7775}에게 줄 것: 보관하세요",
 
-	-- Step 28: Level 50
+	-- Step 28: Northern Pylon
+	-- was: ["Northern Pylon"] = "북쪽 수정탑"
+	["Northern Pylon"] = "",
+	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
+	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
+
+	-- Step 29: Eastern Pylon
+	-- was: ["Eastern Pylon"] = "동쪽 수정탑"
+	["Eastern Pylon"] = "",
+	-- {object:164957} Eastern Crystal Pylon
+	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
+
+	-- Step 30: Marshal's Refuge
+	-- {npc:9117} J.D. Collie · {area:541} Marshal's Refuge
+	["Ride back to {npc:9117} in the cave at {area:541}."] = "",
+
+	-- Step 31: Level 50
 	["Level 50"] = "",
-	-- {zone:1455} Ironforge
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
-	["Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "",
+	-- was: ["Still short of level 49.79 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "야영지 퀘스트를 제출한 뒤에도 49.79레벨이 안 됩니까? 분화구를 떠나기 전에 꽃잎을 모았던 동쪽 밀림의 채찍줄기 붉은꽃잎덩굴손과 타작 붉은꽃잎덩굴손(48-50)을 잡아 경험치를 채우세요."
+	["Still short of level 50 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "",
 	-- {npc:6511} Bloodpetal Thresher
 	["grind on {npc:6511}"] = "{npc:6511} 사냥",
 
@@ -192,6 +214,7 @@ return {
 	-- ["Ride west back to the refuge."] = "서쪽으로 야영지에 돌아가세요.",
 	-- ["Ride west back to the refuge.\nGive the elite devilsaurs and stegodons a wide berth. Pick up every {npc:271301} and {object:157936} you pass from here on."] = "서쪽 야영지로 돌아가세요.\n정예 데빌사우루스와 스테고돈은 멀리 피하세요. 여기서부터 지나가는 {npc:271301}와(과) {object:157936}을(를) 모두 챙기세요.",
 	-- ["Ride west from {npc:9619}: the silithid hive fills the south of the crater. Use the Scraping Vial on a hatchery, a chamber with hanging larvae. Gorishi wasps and workers drop {quest:3764}; {npc:9166} nest on the southern cliffs if you still need kills."] = "{npc:9619}에게서 서쪽으로 가세요. 실리시드 벌집이 분화구 남쪽을 채우고 있습니다. 유충이 매달린 방인 부화실에 긁개 유리병을 사용하세요. 병정 고리쉬와 일꾼 고리쉬가 {quest:3764}을(를) 떨어뜨립니다. 처치 수가 아직 필요하면 남쪽 절벽에 {npc:9166}이(가) 둥지를 틀고 있습니다.",
+	-- ["Ride west into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "서쪽 {quest:3362}(으)로 가세요. 이슬 수집가가 분비샘을 떨어뜨리는데, 가득 찬 것은 일부뿐이니 가득 찬 것을 챙기세요. 옹이진 덤불나무괴물과 뿌리조각가도 골짜기에 있습니다.\n주의: 덤불나무괴물은 많이 돌아다니므로 몹을 더 끌기 쉽습니다.",
 	-- ["Ride west out of {area:976} to the long ramp down into {area:490}. {npc:9619} camps at the foot of the ramp, in the south-east corner of the crater."] = "{area:976}에서 서쪽으로 나가 {area:490}(으)로 내려가는 긴 비탈로 가세요. {npc:9619}은(는) 분화구 남동쪽 구석, 비탈 아래에 진을 치고 있습니다.",
 	-- ["Ride west past {area:541} and south down the western side to {area:543}: {npc:10302} the goblin sits by the water."] = "서쪽으로 {area:541}을(를) 지나 서쪽을 따라 남쪽의 {area:543}까지 가세요. 고블린 {npc:10302}이(가) 물가에 앉아 있습니다.",
 	-- ["Running the {area:1417} instead of grinding gets you there faster in a group. Skip this step to grind solo."] = "파티라면 사냥 대신 {area:1417}을(를) 도는 편이 더 빠릅니다. 혼자 사냥하려면 이 단계를 건너뛰세요.",
@@ -217,9 +240,11 @@ return {
 	-- ["To {zone:1455}"] = "{zone:1455}(으)로",
 	-- ["Western Pylon"] = "서쪽 수정탑",
 	-- ["Xiggs waits in the {object:32359}."] = "시그스는 {object:32359}에서 기다립니다.",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "경로의 이전 방문 때 이것을 놓쳤습니다. 지금 이것부터 합니다. 금방 끝나며 뒤에 이어지는 퀘스트를 열어 줍니다.",
 	-- ["grind on the Wastewanderers or Dunemaul ogres around {area:976}"] = "{area:976} 주변의 황무지유랑단이나 모래망치 오우거를 사냥하세요",
 	-- ["grind on {npc:5458} at {area:982}, {zone:1446}"] = "{zone:1446} {area:982}에서 {npc:5458} 사냥",
 	-- ["grind on {npc:6514} at {area:1943}, {zone:1449}"] = "{zone:1449} {area:1943}에서 {npc:6514} 사냥",
+	-- ["{area:392} flight master"] = "{area:392} 비행 조련사",
 	-- ["{area:442} flight master"] = "{area:442} 비행 조련사",
 	-- ["{area:541} flight master"] = "{area:541} 비행 조련사",
 	-- ["{area:978} (optional)"] = "{area:978}(선택)",
@@ -235,5 +260,6 @@ return {
 	-- ["{npc:9998}, at the refuge's entrance"] = "{npc:9998}, 야영지 입구",
 	-- ["{npc:9999} sits on the south-east slope of {area:537}, in the middle of the crater."] = "{npc:9999}은(는) 분화구 한가운데 {area:537}의 남동쪽 비탈에 앉아 있습니다.",
 	-- ["{object:161504}, underwater"] = "{object:161504}, 물속",
+	-- ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "먼저 {zone:1446}({area:976}에서 퀘스트 완료), 그다음 운고로로 들어갑니다. 49~50레벨 캐릭터용이지만, 여기 퀘스트 대부분은 51-53레벨입니다. 경험치를 위해 일부러 넣었습니다. 이번 첫 방문은 야수가 48-52레벨인 분화구 동쪽 절반만 다니니 하나씩 끌어오세요. 수정탑, 뼈, 벌집은 약 54레벨의 나중 운고로 방문 때 합니다.",
 	-- ["{zone:1455} flight master"] = "{zone:1455} 비행 조련사",
 }

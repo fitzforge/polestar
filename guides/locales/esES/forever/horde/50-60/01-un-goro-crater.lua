@@ -29,36 +29,31 @@ return {
 	-- {npc:271301} Power Crystal · {quest:3761} Un'Goro Soil · {quest:4496} Bungle in the Jungle
 	["From here on pick up every {npc:271301} (blue, green, red, yellow) and every {quest:3761} pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry {quest:4496}."] = "A partir de aquí recoge cada {npc:271301} (azul, verde, rojo, amarillo) y cada montón de {quest:3761} que encuentres: 20 para Hamuul y 5 más para Morterozugg si llevas {quest:4496}.",
 
-	-- Step 4: Lakkari Tar Pits
-	-- {item:11834} Super Sticky Tar
-	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lords = {npc:6519} Tar Lord
-	["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}. Careful: the Lurkers reach 54 and the Tar Lords stand among them: take the Tar Beasts (50-51) and Creepers (51-52)."] = "Los pozos de alquitrán están justo al sur del refugio. Las Bestias Tar, los Rondadores Tar y los Trepadores Tar sueltan el {item:11834}. Cuidado: los Rondadores llegan a nivel 54 y los Señores Tar están entre ellos: ve a por las Bestias Tar (50-51) y los Trepadores (51-52).",
-
-	-- Step 5: Pterrordax
+	-- Step 4: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
 	["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "Los {npc:9166} (50-52) vuelan sobre el este del cráter, desde las laderas bajo el refugio hacia el sur; sus escamas palmeadas son para {npc:9998}, y el cartel de {npc:9997} pide diez. Deja los {npc:9167} del oeste para la ruta de los pilones.",
 
-	-- Step 6: Power Crystals and soil
+	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
 	["Power Crystals and soil"] = "Cristales de poder y tierra",
 	-- {area:537} Fire Plume Ridge
 	["The crystal clusters stand all over the crater, many around {area:537}. Take a few extra of each colour for the pylons."] = "Los grupos de cristales están por todo el cráter, muchos alrededor de {area:537}. Coge unos cuantos de más de cada color para los pilones.",
 
-	-- Step 7: Lakkari Tar Pits: kill these as you meet them
+	-- Step 6: Lakkari Tar Pits: kill these as you meet them
 	-- {area:538} Lakkari Tar Pits
 	["{area:538}: kill these as you meet them"] = "{area:538}: mátalos según te los encuentres",
 	-- {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:8659} Jes'rimon
 	-- plural, as words: Bloodpetal Flayers = {npc:6510} Bloodpetal Flayer · Dinosaur Bones = {item:11114} Dinosaur Bone · Elder Diemetradons = {npc:9164} Elder Diemetradon · Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper
 	["Ride south-west to {area:537}, the volcano in the middle of the crater. Bloodpetal Flayers grow around its foot.\nSouth of the hot springs, Dinosaur Bones lie on the ground among the Stegodons and drop from the Diemetradons nearby, which also carry the scales {npc:9998} wants. Careful: the Stegodons are elites (52-53): pick the bones up around them, don't pull them; the Elder Diemetradons are 53-55, take the smaller ones. Ravasaurs hunt in packs in the south-west: their claws are for {npc:8659}, and now and then one carries a Mangled Journal (a rare drop: take its quest only if you get one). Avoid Gruff, a level 57 Stegodon.\nRide south-west along the western cliffs. Bloodpetal Trappers grow in the jungle there. Careful: the biggest Trappers are 53: pull them one at a time."] = "Cabalga hacia el suroeste hasta {area:537}, el volcán del centro del cráter. Los Despellejadores Sangrepétalo crecen al pie.\nAl sur de las aguas termales hay Huesos de dinosaurio en el suelo entre los Stegodons, y también los sueltan los Diemetradones cercanos, que llevan además las escamas que quiere {npc:9998}. Cuidado: los Stegodons son élite (52-53): recoge los huesos a su alrededor sin atraerlos; los Diemetradones viejos son de nivel 53-55, ve a por los pequeños. Los Ravasaurios cazan en manada en el suroeste: sus garras son para {npc:8659}, y de vez en cuando uno lleva Un diario destrozado (botín raro: acepta su misión solo si te sale). Evita a Gruff, un Stegodon de nivel 57.\nCabalga hacia el suroeste por los acantilados del oeste. Los Tramperos Sangrepétalo crecen en esa jungla. Cuidado: los Tramperos más grandes son de nivel 53: atráelos de uno en uno.",
 
-	-- Step 8: Research Equipment
+	-- Step 7: Research Equipment
 	["The expedition's lost equipment lies in the south-west jungle."] = "El equipo perdido de la expedición está en la jungla del suroeste.",
 
-	-- Step 9: The Slithering Scar
+	-- Step 8: The Slithering Scar
 	-- plural, as words: Gorishi Workers = {npc:6552} Gorishi Worker
 	["Careful: Gorishi Workers that drop below 45% health have a 50% chance to call for help from allies within 25 yd. The Hive Guards (54) and the Queen stand inside the hive: work the Workers and Wasps outside it."] = "Cuidado: los Trabajadores Gorishi que bajan del 45% de salud tienen un 50% de probabilidad de pedir ayuda a los aliados a menos de 25 m. Los Guardias de la colmena (54) y la Reina están dentro de la colmena: ve a por los Trabajadores y las Avispas de fuera.",
 
-	-- Step 11: Stegodons and ravasaurs
+	-- Step 10: Stegodons and ravasaurs
 	["Stegodons and ravasaurs"] = "Stegodons y ravasaurios",
 	-- {item:11116} A Mangled Journal
 	["{item:11116}, a rare drop"] = "{item:11116}, botín raro",
@@ -68,7 +63,7 @@ return {
 	-- {quest:87494} Microcrystal Contamination · {npc:9619} Torwa Pathfinder
 	["Use the scale to start {quest:87494}, for {npc:9619}"] = "Usa la escama para empezar {quest:87494}, para {npc:9619}",
 
-	-- Step 12: Torwa Pathfinder
+	-- Step 11: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
 	["{npc:9619} camps in the south-east corner of the crater."] = "{npc:9619} acampa en la esquina sureste del cráter.",
 	-- {npc:9619} Torwa Pathfinder · {quest:87492} Uncanny Crystal
@@ -76,36 +71,36 @@ return {
 	-- {npc:9619} Torwa Pathfinder · {quest:4289} The Apes of Un'Goro
 	["{npc:9619}: {quest:4289}, the gorillas of the north-east plateau on the pylon loop"] = "{npc:9619}: {quest:4289}, los gorilas de la meseta del noreste en la ruta de los pilones",
 
-	-- Step 13: Torwa Pathfinder
+	-- Step 12: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder · {quest:87494} Microcrystal Contamination
 	["{npc:9619}: {quest:87494}, if the scale dropped"] = "{npc:9619}: {quest:87494}, si te salió la escama",
 
-	-- Step 14: Fresh Threshadon Carcass
+	-- Step 13: Fresh Threshadon Carcass
 	-- {item:280417} Damaged Blue Crystal · {npc:9619} Torwa Pathfinder
 	["North of Torwa, a dead Threshadon lies by the water. The {item:280417} lies on the ground a short ride west of {npc:9619}'s camp."] = "Al norte de Torwa hay un Trillodón muerto junto al agua. El {item:280417} está en el suelo, a poca distancia al oeste del campamento de {npc:9619}.",
 
-	-- Step 16: Lar'korwi Mates
+	-- Step 15: Lar'korwi Mates
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates"] = "Amigos de Lar'korwi",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "",
 
-	-- Step 17: A Wrecked Raft
+	-- Step 16: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "La balsa está en la orilla del lago del sureste; la mochila pequeña está en el agua, a su lado.",
 	["Underwater"] = "Bajo el agua",
 
-	-- Step 19: Lashers and Threshers
+	-- Step 18: Lashers and Threshers
 	["Lashers and Threshers"] = "Latigadores y Trilladores",
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
 	["Ride north along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "Cabalga hacia el norte por el lado este. La jungla está llena de Latigadores y Trilladores pétalo de sangre.",
 
-	-- Step 20: Un'Goro Crater: kill these as you meet them
+	-- Step 19: Un'Goro Crater: kill these as you meet them
 	-- {zone:1449} Un'Goro Crater
 	["{zone:1449}: kill these as you meet them"] = "{zone:1449}: mata a estos según te los encuentres",
 	["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "El cajón de la expedición está en un campamento abandonado de la jungla oriental.",
 
-	-- Step 21: Marshal's Refuge
+	-- Step 20: Marshal's Refuge
 	-- {npc:9998} Shizzle
 	["{npc:9998}, at the entrance"] = "{npc:9998}, en la entrada",
 	-- {npc:9117} J.D. Collie
@@ -114,6 +109,11 @@ return {
 	["{npc:9997}, beside the flight master: {npc:9999} is found at the end of this loop"] = "",
 	-- {npc:9118} Larion · {quest:4147} Marvon's Workshop · {npc:8737} Linken
 	["Keep {npc:9118}'s {quest:4147} and {npc:8737}'s letter for later guides."] = "Guarda {quest:4147}, de {npc:9118}, y la carta de {npc:8737} para guías posteriores.",
+
+	-- Step 21: Lakkari Tar Pits
+	-- {item:11834} Super Sticky Tar
+	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lurkers = {npc:6518} Tar Lurker · Tar Lords = {npc:6519} Tar Lord
+	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "",
 
 	-- Step 22: Northern Pylon
 	["Northern Pylon"] = "Pilón del norte",
@@ -346,22 +346,30 @@ return {
 	-- {npc:10879} Harbinger Balthazad · {object:36078} Trade Quarter
 	["{npc:10879}, the {object:36078}, beside the bat master"] = "{npc:10879}, {object:36078}, junto al maestro de murciélagos",
 
-	-- Step 75: Oran Snakewrithe
+	-- Step 75: Genavie Callow
+	-- {quest:1164} To Steal From Thieves · {npc:4486} Genavie Callow
+	["Only if you still carry {quest:1164} from Arathi: {npc:4486} stands beside the flight master."] = "",
+
+	-- Step 76: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter
 	["{npc:7825} stands in the {object:36082}."] = "{npc:7825} está en {object:36082}.",
 
-	-- Step 76: Oran Snakewrithe
+	-- Step 77: Oran Snakewrithe
 	-- {quest:2995} Lines of Communication · {object:144073} Highvale Report · {area:350} Quel'Danil Lodge · {zone:1425} The Hinterlands · {zone:1419} Blasted Lands
 	["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "El trabajo de {quest:2995} no está en esta guía: quema {object:144073}, las notas y los registros en los campamentos élficos alrededor de {area:350}, en la guía de {zone:1425} y {zone:1419} (su paso de Vallealto). Carga esa guía para las flechas.",
 
-	-- Step 77: Undercity
-	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
-	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "",
+	-- Step 78: Apothecary Zinge
+	-- {quest:864} Return to Apothecary Zinge
+	["Only if you carry {quest:864} from Tanaris Field Sampling."] = "",
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, near Cuely in the Apothecarium"] = "{npc:5204}, cerca de Cuely en el Apotecarium",
 
-	-- Step 79: The Bulwark
+	-- Step 79: Undercity
+	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "",
+
+	-- Step 81: The Bulwark
 	-- {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {area:152} The Bulwark
 	["Leave the {zone:1458} and ride east along the road through {zone:1420} to the {area:152}, the Forsaken fort on the border."] = "Sal de {zone:1458} y cabalga hacia el este por el camino a través de {zone:1420} hasta {area:152}, el fuerte de los Renegados en la frontera.",
 	-- {quest:5405} Argent Dawn Commission
@@ -369,11 +377,11 @@ return {
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries · {quest:5096} Scarlet Diversions
 	["{item:12814}, from the {object:176092} next to Derrington: {quest:5096}, done on the way back"] = "{item:12814}, de {object:176092} junto a Derrington: {quest:5096}, hecha a la vuelta",
 
-	-- Step 80: Scarlet forward camp
+	-- Step 82: Scarlet forward camp
 	["Scarlet forward camp"] = "Campamento avanzado Escarlata",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
 
-	-- Step 81: Janice Felstone
+	-- Step 83: Janice Felstone
 	-- {npc:10778} Janice Felstone
 	["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "Retrocede unos pasos hacia el oeste hasta la Granja Piedra Vil, la primera granja del camino; {npc:10778} espera en la casa.",
 	["Upstairs"] = "Piso de arriba",
@@ -443,6 +451,7 @@ return {
 	-- ["The next guide starts here, at the chapel's flight master."] = "La siguiente guía empieza aquí, en el maestro de vuelo de la capilla.",
 	-- ["The silithid hive fills the south of the crater. Gorishi wasps and workers drop the scent gland; use the Scraping Vial on the egg mass inside the first chamber. The Hive Queen at the bottom is an elite boss: stay out of her chamber. {npc:9166} nest on the cliffs above the hive; their scales are for {npc:9998}."] = "La colmena silítida ocupa el sur del cráter. Las Avispas y los Obreros Gorishi sueltan la glándula de olor; usa el Vial de raspadura en la masa de huevos de la primera cámara. La Reina de la colmena Gorishi, al fondo, es un jefe élite: no entres en su cámara. Los {npc:9166} anidan en los acantilados sobre la colmena; sus escamas son para {npc:9998}.",
 	-- ["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}."] = "Los pozos de alquitrán están justo al sur del refugio. Las Bestias Tar, los Rondadores Tar y los Trepadores Tar sueltan el {item:11834}.",
+	-- ["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}. Careful: the Lurkers reach 54 and the Tar Lords stand among them: take the Tar Beasts (50-51) and Creepers (51-52)."] = "Los pozos de alquitrán están justo al sur del refugio. Las Bestias Tar, los Rondadores Tar y los Trepadores Tar sueltan el {item:11834}. Cuidado: los Rondadores llegan a nivel 54 y los Señores Tar están entre ellos: ve a por las Bestias Tar (50-51) y los Trepadores (51-52).",
 	-- ["The wooden sign beside {npc:9997}"] = "El cartel de madera junto a {npc:9997}",
 	-- ["The {object:164867} poster"] = "El cartel de {object:164867}",
 	-- ["Theodora's next errand goes to Lotwil east of town and then into {area:1584}: skip it."] = "El siguiente encargo de Theodora te lleva con Lotwil, al este del pueblo, y luego a {area:1584}: omítelo.",

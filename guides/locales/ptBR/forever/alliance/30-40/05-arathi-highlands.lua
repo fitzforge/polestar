@@ -16,35 +16,31 @@ return {
 	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
 	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
 
-	-- Step 2: The Scythe of Elune
-	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery · {zone:1430} Deadwind Pass · {npc:661} Jonathan Carevin
-	["South from {area:42} to the {area:121}, on the way to {zone:1430}: the mound of dirt by the Nightbane worgen (29-31) holds the evidence {npc:661} wants."] = "",
-	-- {object:19030} Mound of Dirt
-	["the {object:19030}"] = "",
-
-	-- Step 4: Watcher Biggs
+	-- Step 3: Watcher Biggs
 	-- {npc:5476} Watcher Biggs · {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends
 	["{npc:5476} guards the road junction in the west of the swamp. {npc:217412} stands a short way north of him.\n{npc:217412} may not be here on Forever: if {npc:217412} doesn't offer {quest:93176}, skip it."] = "{npc:5476} guarda o cruzamento de estradas no oeste do pântano. {npc:217412} fica um pouco ao norte dele.\n{npc:217412} pode não estar aqui no Forever: se {npc:217412} não oferecer {quest:93176}, pule.",
 	-- {npc:217412} Amaryllis Webb · {zone:1443} Desolace
 	["{npc:217412}: three critters to catch in Arathi, {zone:1443} and Stranglethorn"] = "{npc:217412}: três bichinhos para capturar em Arathi, {zone:1443} e no Espinhaço",
 
-	-- Step 5: The western swamp
+	-- Step 4: The western swamp
 	["The western swamp"] = "O pântano oeste",
 	-- plural, as words: Sorrow Spinners = {npc:858} Sorrow Spinner · Swamp Jaguars = {npc:767} Swamp Jaguar
 	["Young crocolisks, Sorrow Spinners and Swamp Jaguars all roam the swamp around the road."] = "Crocoliscos jovens, Tece-mágoas e Jaguares do Pântano vagam pelo pântano em volta da estrada.",
+	-- {npc:767} Swamp Jaguar · {npc:5476} Watcher Biggs · {npc:14448} Molt Thorn
+	["{npc:767}, around {npc:5476} away from {npc:14448} (42)"] = "",
 
-	-- Step 7: Father Tuttle
+	-- Step 6: Father Tuttle
 	-- {npc:255597} Father Tuttle · {area:657} Harborage
 	["North-west of Watcher Biggs, {npc:255597} (level 34) waits by the road: lead him north to the {area:657}, on your way there. Stay close to him and clear what attacks him; if he falls, abandon the quest and go on."] = "A noroeste do Vigia Biggs, {npc:255597} (nível 34) espera junto à estrada: guie-o para o norte até {area:657}, no seu caminho. Fique perto dele e elimine o que o atacar; se ele morrer, abandone a missão e siga em frente.",
 
-	-- Step 8: Harborage
+	-- Step 7: Harborage
 	-- {area:657} Harborage · {npc:254775} Karana · {npc:254770} Pelluk · {npc:1776} Magtoor · {area:76} Fallow Sanctuary
 	-- plural, as words: Lost Ones = {npc:254797} Lost One
 	["Follow the road north to the draenei of the {area:657}. {npc:254775} and {npc:254770} stand beside {npc:1776}: their Lost Ones are the ones you meet in the {area:76} anyway."] = "Siga a estrada para o norte até os draeneis de {area:657}. {npc:254775} e {npc:254770} estão ao lado de {npc:1776}: os Perdidos deles são os mesmos que você encontra em {area:76} de qualquer forma.",
 	-- {npc:1776} Magtoor · {npc:255597} Father Tuttle
 	["{npc:1776}: {npc:255597}'s escort"] = "{npc:1776}: a escolta de {npc:255597}",
 
-	-- Step 9: Fallow Sanctuary
+	-- Step 8: Fallow Sanctuary
 	-- {area:76} Fallow Sanctuary · {quest:1389} Draenethyst Crystals · {npc:254797} Lost One · {npc:254775} Karana · {npc:254770} Pelluk · {item:258530} Lucky Lure · {quest:1392} Noboru the Cudgel · {npc:1776} Magtoor
 	-- plural, as words: Lost Ones = {npc:254797} Lost One
 	["East along the road to the {area:76}. The {quest:1389} are the glowing blue crystals among the Lost Ones' tents: click them. Any {npc:254797} counts for {npc:254775}, and the Lost One Fishermen on the sanctuary's west side carry {npc:254770}'s {item:258530}. {quest:1392} walks a long path through the ruins; his cudgel starts a quest for {npc:1776}. Don't wait for him.\nCareful: Noboru is level 39, two over you here: fight him only with a friend or from level 38; otherwise let him pass."] = "Siga a estrada para o leste até {area:76}. Os {quest:1389} são os cristais azuis brilhantes entre as tendas dos Perdidos: clique neles. Qualquer {npc:254797} conta para {npc:254775}, e os Pescadores dos Perdidos no lado oeste do santuário carregam a {item:258530} de {npc:254770}. {quest:1392} percorre um longo caminho pelas ruínas; a borduna dele inicia uma missão para {npc:1776}. Não espere por ele.\nCuidado: Noboru é nível 39, dois acima de você aqui: enfrente-o só com um amigo ou a partir do nível 38; caso contrário, deixe-o passar.",
@@ -57,17 +53,17 @@ return {
 	-- plural, as words: Lost Ones = {npc:254797} Lost One
 	["Lost Ones: Hunters, Muckdwellers, Seers and Riftseekers all count"] = "Perdidos: Caçadores, Habitantes do Lodo, Videntes e Buscafendas, todos contam",
 
-	-- Step 10: The Lost Caravan
+	-- Step 9: The Lost Caravan
 	-- {area:76} Fallow Sanctuary · {npc:5391} Galen Goodward
 	-- plural, as words: Lost Ones = {npc:254797} Lost One
 	["The wrecked caravan's chest lies at the north end of the {area:76}, beside {npc:5391}'s cage.\nCareful: The camp is full of Lost Ones around level 38. They stand in linked groups of 2-3, many are casters, and they respawn quickly."] = "O baú da caravana destruída fica no extremo norte de {area:76}, ao lado da jaula de {npc:5391}.\nCuidado: o acampamento está cheio de Perdidos de nível 38 ou perto disso. Eles ficam em grupos ligados de 2-3, muitos são conjuradores, e renascem rápido.",
 
-	-- Step 11: Galen Goodward
+	-- Step 10: Galen Goodward
 	-- {npc:5391} Galen Goodward
 	-- plural, as words: Lost One Riftseekers = {npc:762} Lost One Riftseeker · Lost Ones = {npc:254797} Lost One
 	["{npc:5391} is caged at the north end of the sanctuary. Free him and keep him alive on the walk out; his strongbox waits by the road afterwards. Careful: on the walk out the camp's Lost One Riftseekers (37-38) and their pets, with the Lost Ones around them, turn on {npc:5391}: clear the cage and the start of his path first, stay beside him and pull every attacker onto yourself. Many players lose him the first time; if he dies, abandon the quest and take it again at his cage."] = "{npc:5391} está preso numa jaula no extremo norte do santuário. Liberte-o e mantenha-o vivo na saída; o cofre dele aparece depois junto à estrada. Cuidado: na saída, os Buscafendas Perdidos (37-38) do acampamento e seus ajudantes, com os Perdidos em volta, atacam {npc:5391}: limpe antes a jaula e o começo do caminho dele, fique ao lado dele e puxe todo atacante para você. Muitos jogadores o perdem na primeira vez; se ele morrer, abandone a missão e pegue-a de novo na jaula dele.",
 
-	-- Step 12: Harborage
+	-- Step 11: Harborage
 	-- {npc:5391} Galen Goodward · {area:657} Harborage
 	["West along the road from {npc:5391}'s strongbox to the {area:657}."] = "Para oeste pela estrada, do cofre de {npc:5391} até {area:657}.",
 	-- {npc:1776} Magtoor
@@ -75,33 +71,27 @@ return {
 	-- {npc:1776} Magtoor · {quest:93464} The Visiting Mage · {npc:11863} Azore Aldamort · {zone:1443} Desolace
 	["{npc:1776}: {quest:93464}, for {npc:11863} in {zone:1443}, on the {zone:1443} guide at the end of 30-40"] = "{npc:1776}: {quest:93464}, para {npc:11863} em {zone:1443}, no Guia de {zone:1443} no fim de 30-40",
 
-	-- Step 13: Watcher Biggs
+	-- Step 12: Watcher Biggs
 	-- {npc:5476} Watcher Biggs
 	["South down the road to {npc:5476}, on the way west out of the swamp."] = "Ao sul pela estrada até {npc:5476}, no caminho para oeste, saindo do pântano.",
 
-	-- Step 14: Duskwood
+	-- Step 13: Duskwood
 	-- {zone:1430} Deadwind Pass · {area:42} Darkshire
 	["Back west through {zone:1430} to {area:42}."] = "De volta para oeste por {zone:1430} até {area:42}.",
 
-	-- Step 15: Jonathan Carevin
-	-- {npc:661} Jonathan Carevin · {area:42} Darkshire
-	["{npc:661}, in {area:42}"] = "",
-	-- {zone:1457} Darnassus
-	["His next errand goes to {zone:1457}, off this route: leave it."] = "",
-
-	-- Step 16: Fly to Stormwind
+	-- Step 14: Fly to Stormwind
 	-- {zone:1453} Stormwind
 	["Fly to {zone:1453}"] = "Voar para {zone:1453}",
 
-	-- Step 17: Stormwind
+	-- Step 15: Stormwind
 	-- {npc:1141} Angus Stern · {area:17203} Stormwind Harbor
 	["{npc:1141}, {area:17203} road"] = "{npc:1141}, na estrada do {area:17203}",
 
-	-- Step 18: Gakin the Darkbinder
+	-- Step 16: Gakin the Darkbinder
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
 	["{npc:6122} waits in the {object:2164}'s cellar, in the {object:2101}."] = "{npc:6122} espera no porão de {object:2164}, em {object:2101}.",
 
-	-- Step 19: The Binding
+	-- Step 17: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {zone:1453} Stormwind · {object:2101} Mage Quarter
 	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}."] = "",
 	-- {npc:5677} Summoned Succubus
@@ -113,29 +103,33 @@ return {
 	-- {npc:6122} Gakin the Darkbinder
 	["{npc:6122} binds the incubus to you"] = "{npc:6122} vincula o íncubo a você",
 
-	-- Step 20: Stormwind
+	-- Step 18: Stormwind
 	-- {npc:12336} Brother Crowley
 	["{npc:12336}, Cathedral of Light"] = "{npc:12336}, Catedral da Luz",
 
-	-- Step 22: Stormwind
+	-- Step 20: Stormwind
 	-- {npc:1440} Milton Sheaf
 	["{npc:1440}, the Royal Library in the keep"] = "{npc:1440}, na Biblioteca Real da fortaleza",
 
-	-- Step 23: Tram to Ironforge
+	-- Step 21: Grimand Elmore
+	-- {npc:1416} Grimand Elmore · {object:28027} Dwarven District · {area:2257} Deeprun Tram
+	["{npc:1416} works at the forge in the {object:28027}, right beside the {area:2257}."] = "",
+
+	-- Step 22: Tram to Ironforge
 	-- {zone:1455} Ironforge
 	["Tram to {zone:1455}"] = "Metrô para {zone:1455}",
 
-	-- Step 24: Fly to Southshore
+	-- Step 23: Fly to Southshore
 	-- {area:271} Southshore
 	["Fly to {area:271}"] = "Voar para {area:271}",
 	-- {zone:1455} Ironforge
 	["{zone:1455} flight master"] = "Mestre de voo de {zone:1455}",
 
-	-- Step 25: Southshore
+	-- Step 24: Southshore
 	-- {npc:2276} Magistrate Henry Maleb · {zone:1424} Hillsbrad Foothills
 	["{npc:2276}, inside, if the {zone:1424} guide didn't take it: the Syndicate camp is on the way to Arathi"] = "",
 
-	-- Step 26: Shadowy Assassin
+	-- Step 25: Shadowy Assassin
 	-- {npc:2434} Shadowy Assassin · {area:271} Southshore · {npc:2276} Magistrate Henry Maleb
 	["A {npc:2434} (37-38) lurks stealthed on the edge of {area:271}, and few players find him. Careful: he is a level or two over you; fight him only at full health, or leave him. His contract goes to {npc:2276}. Don't wait for him: the rest of this step doesn't need him."] = "Um {npc:2434} (37-38) espreita furtivo na borda de {area:271}, e poucos jogadores o encontram. Cuidado: ele está um ou dois níveis acima de você; enfrente-o só com a vida cheia, ou deixe-o. O contrato dele vai para {npc:2276}. Não espere por ele: o resto desta etapa não precisa dele.",
 	-- {npc:2434} Shadowy Assassin
@@ -143,37 +137,37 @@ return {
 	-- {npc:2276} Magistrate Henry Maleb
 	["{npc:2276}, inside"] = "{npc:2276}, lá dentro",
 
-	-- Step 28: Alterac Mountains
+	-- Step 27: Alterac Mountains
 	["Syndicate camp"] = "Acampamento da Camarilha",
 
-	-- Step 29: Syndicate camp
+	-- Step 28: Syndicate camp
 	-- {area:271} Southshore · {area:272} Tarren Mill
 	-- plural, as words: Syndicate Wizards = {npc:2319} Syndicate Wizard
 	["North out of {area:271} to the Syndicate camp on the Alterac border, west of {area:272} (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then back to the road and east to Arathi.\nCareful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time."] = "Para o norte saindo de {area:271} até o acampamento da Camarilha na fronteira de Alterac, a oeste de {area:272} (Horda): os Ladrões e Gatunos de lá são a Camarilha que Maleb quer, e os documentos estão no acampamento. Depois volte à estrada e siga para leste até Arathi.\nCuidado: alguns Teurgos da Camarilha (34-35) ficam entre as tendas e lançam feitiços à distância: puxe-os um de cada vez.",
 
-	-- Step 31: Refuge Pointe
+	-- Step 30: Refuge Pointe
 	-- {area:1057} Thoradin's Wall · {area:320} Refuge Pointe
 	["From the Syndicate camp, follow the road east over {area:1057} to {area:320}."] = "Do acampamento da Camarilha, siga a estrada para leste, passando a {area:1057}, até o {area:320}.",
 	-- {npc:2700} Captain Nials · {npc:1075} Rhag Garmason · {zone:1437} Wetlands
 	["{npc:2700}: {npc:1075}'s plea, from the {zone:1437}"] = "",
 
-	-- Step 32: Northfold Manor
+	-- Step 31: Northfold Manor
 	-- {area:320} Refuge Pointe
 	["The Syndicate hold the farm north-west of {area:320}.\nCareful: Syndicate Highwaymen are level 30-31 and can cast Sneak while out of combat, so they are often stealthed and hard to spot."] = "A Camarilha ocupa a fazenda a noroeste de {area:320}.\nCuidado: os Bandoleiros da Camarilha são de nível 30-31 e ficam furtivos fora de combate, então costumam estar escondidos e difíceis de ver.",
 
-	-- Step 33: Hay Weevil
+	-- Step 32: Hay Weevil
 	-- {quest:681} Northfold Manor · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
 	-- plural, as words: Hay Weevils = {npc:217589} Hay Weevil
 	["Hay Weevils crawl about the north end of {quest:681}'s farm: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "Gorgulhos do Feno ({npc:217589}) rastejam pela ponta norte da fazenda de {quest:681}: abra {item:213565} de {npc:217412} e use a {item:213562} dele em um. Não o mate.",
 	-- {item:213562} Bug Catching Net · {npc:217589} Hay Weevil · {item:213568} Hay Weevil Specimen
 	["{item:213562}, on a {npc:217589}: the {item:213568}"] = "{item:213562}, em um {npc:217589}: {item:213568}",
 
-	-- Step 34: Shards of Myzrael
+	-- Step 33: Shards of Myzrael
 	-- {quest:681} Northfold Manor · {area:333} Circle of East Binding · {area:314} Go'Shek Farm
 	["East from {quest:681} across the north of the Highlands; the shards glitter on the hill by the {area:333}, north of {area:314}."] = "Para leste a partir de {quest:681}, atravessando o norte do Planalto; os estilhaços brilham na colina junto ao {area:333}, ao norte de {area:314}.",
 	["Only if Gluggle gave you the pendant in Stranglethorn"] = "Só se Glubglub lhe deu o pingente no Espinhaço",
 
-	-- Step 35: Drywhisker Gorge: kill these as you meet them
+	-- Step 34: Drywhisker Gorge: kill these as you meet them
 	-- {area:318} Drywhisker Gorge
 	["{area:318}: kill these as you meet them"] = "{area:318}: vá matando estes pelo caminho",
 	-- {area:321} Hammerfall · {skill:186} Mining
@@ -182,65 +176,65 @@ return {
 	-- {item:4435} Mote of Myzrael · {npc:2572} Drywhisker Kobold · {npc:2573} Drywhisker Surveyor · {npc:2574} Drywhisker Digger
 	["{item:4435} from {npc:2572}, {npc:2573} and {npc:2574}, by this stop"] = "{item:4435} de {npc:2572}, {npc:2573} e {npc:2574}, perto desta parada",
 
-	-- Step 36: Iridescent Shards
+	-- Step 35: Iridescent Shards
 	-- {area:318} Drywhisker Gorge
 	["The shards lie at the far end of {area:318}."] = "Os estilhaços estão no fundo do {area:318}.",
 	["Below ground"] = "No subterrâneo",
 
-	-- Step 37: Iridescent Shards
+	-- Step 36: Iridescent Shards
 	-- {quest:651} Stones of Binding · {object:2691} Stone of East Binding
 	-- plural, as words: Cresting Exiles = {npc:2761} Cresting Exile
 	["{quest:651} is a group quest at this level: three Cresting Exiles (38-39) guard the {object:2691} and attack together. Grouping up is encouraged, look for people to do it with. Skip it if you are alone."] = "{quest:651} é uma Missão de Grupo neste nível: três Exilados Vagalhantes (38-39) guardam a {object:2691} e atacam juntos. Formar Grupo é recomendado, procure gente para fazê-la com você. Pule-a se estiver sozinho.",
 
-	-- Step 38: Witherbark Village
+	-- Step 37: Witherbark Village
 	-- {area:318} Drywhisker Gorge · {area:314} Go'Shek Farm · {area:317} Witherbark Village · {npc:2712} Quae
 	-- plural, as words: Witherbark Goliaths = {npc:218032} Witherbark Goliath
 	["South from {area:318}, past {area:314}, through {area:317} to the far end of the valley: the Shadow Hunters there drop the knife, and the trolls packed around them give most of the tusks. Then the Witch Doctors among the huts for the pouches, on the way back out towards {npc:2712}. Careful: Witherbark Goliaths (35, elite) walk the far end with the Shadow Hunters: pull the Hunters out to you one at a time, away from the Goliaths."] = "Para o sul a partir de {area:318}, passando {area:314}, por {area:317} até o fundo do vale: os caçadores sombrios de lá soltam a faca, e os trolls amontoados ao redor dão a maioria das presas. Depois os mandingueiros entre as cabanas pelas bolsas, na volta rumo a {npc:2712}. Cuidado: os golias Cascasseca ({npc:218032}, 35, elite) andam pelo fundo com os caçadores sombrios: puxe os caçadores até você um de cada vez, longe dos golias.",
 	-- {item:5040} Shadow Hunter Knife
 	["{item:5040}; below ground"] = "{item:5040}; no subterrâneo",
 
-	-- Step 39: Quae
+	-- Step 38: Quae
 	-- {npc:2712} Quae · {npc:2713} Kinelory · {area:314} Go'Shek Farm
 	["North-west out of the Witherbark valley; {npc:2712} and {npc:2713} camp in the hills just north of {area:314}."] = "Para noroeste, saindo do vale Cascasseca; {npc:2712} e {npc:2713} acampam nas colinas logo ao norte de {area:314}.",
 
-	-- Step 40: Forsaken Courier
+	-- Step 39: Forsaken Courier
 	-- {area:314} Go'Shek Farm
 	["The courier walks the road from {area:314} west across the Highlands, as far as about 24,45, and back, with two guards: the arrow follows the road west until you meet him. Pull them off the road."] = "O mensageiro anda pela estrada de {area:314} para oeste, atravessando o Planalto até mais ou menos 24,45, e volta, com dois guardas: a seta segue a estrada para oeste até você encontrá-lo. Atraia-os para fora da estrada.",
 
-	-- Step 42: Quae and Kinelory
+	-- Step 41: Quae and Kinelory
 	-- {npc:2712} Quae · {npc:2713} Kinelory
 	["{npc:2712} and {npc:2713}"] = "{npc:2712} e {npc:2713}",
 
-	-- Step 43: Kinelory's errand
+	-- Step 42: Kinelory's errand
 	-- {npc:2713} Kinelory
 	["{npc:2713}'s errand"] = "A tarefa de {npc:2713}",
 	-- {npc:2713} Kinelory · {area:314} Go'Shek Farm
 	["Stay with {npc:2713} while she sneaks into {area:314} and back; Horde orcs jump you on the way.\nCareful: Orcs that drop to low health run away. {npc:2713} follows them and can pull more mobs, so kill or slow runners fast."] = "Fique com {npc:2713} enquanto ela se esgueira até {area:314} e volta; orcs da Horda pulam em vocês no caminho.\nCuidado: orcs com pouca vida fogem. {npc:2713} vai atrás deles e pode puxar mais monstros, então mate ou deixe lentos os fujões rapidinho.",
 
-	-- Step 44: Quae
+	-- Step 43: Quae
 	-- {npc:2711} Phin Odelic · {area:271} Southshore
 	["For {npc:2711} in {area:271}"] = "Para {npc:2711} em {area:271}",
 
-	-- Step 45: Stones of Binding
+	-- Step 44: Stones of Binding
 	-- {npc:2712} Quae · {object:2691} Stone of East Binding · {area:314} Go'Shek Farm · {object:2702} Stone of Inner Binding · {area:320} Refuge Pointe
 	-- plural, as words: Burning Exiles = {npc:2760} Burning Exile · Thundering Exiles = {npc:2762} Thundering Exile · Cresting Exiles = {npc:2761} Cresting Exile
 	["From {npc:2712}'s camp, a short way north-east to the {object:2691}, by the shards' hill north of {area:314}. The {object:2702}, where the three keys go, stands west of {area:320}.\nCareful: Each center stone is guarded by around three elementals near level 39 that attack together if you click the stone without clearing them: Burning Exiles at West, Thundering Exiles at Outer, Cresting Exiles at East."] = "Do acampamento de {npc:2712}, um trecho curto para nordeste até a {object:2691}, junto à colina dos estilhaços ao norte da {area:314}. A {object:2702}, onde vão as três chaves, fica a oeste de {area:320}.\nCuidado: cada pedra central é guardada por uns três elementais perto do nível 39, que atacam juntos se você clicar na pedra sem limpá-los antes: Exilados em Chamas no Oeste, Exilados Trovejantes no Externo, Exilados Vagalhantes no Leste.",
 
-	-- Step 46: Refuge Pointe
+	-- Step 45: Refuge Pointe
 	-- {area:320} Refuge Pointe
 	["West along the road to {area:320}."] = "Para oeste pela estrada até {area:320}.",
 	-- {npc:2789} Skuerto · {npc:2793} Kor'gresh Coldrage · {object:2689} Stone of West Binding
 	["{npc:2789}: {npc:2793}'s cave, west past the {object:2689}"] = "{npc:2789}: a caverna de {npc:2793}, a oeste, depois da {object:2689}",
 
-	-- Step 48: Faldir's Cove
+	-- Step 47: Faldir's Cove
 	-- {npc:2768} Professor Phizzlethorpe
 	["A group stop: two level 40 water elementals ambush {npc:2768}'s escort, and the Daggerspine naga in the reef are 38-40, with Sorceresses among them. Grouping up is encouraged, look for people to do it with. Skip it if you are alone.\nSouth along the west coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "Parada de Grupo: dois elementais da água de nível 40 emboscam a escolta do {npc:2768}, e as nagas Espinhadaga no recife são 38-40, com Feiticeiras entre elas. Formar Grupo é recomendado, procure gente para fazê-la com você. Pule-a se estiver sozinho.\nPara o sul pela costa oeste até a enseada dos goblins; Lolo vigia das rochas acima dela.",
 
-	-- Step 49: Phizzlethorpe
+	-- Step 48: Phizzlethorpe
 	["Phizzlethorpe"] = "Bruzundanga",
 	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "Escolte o professor morro acima até a caverna acima da enseada e proteja-o enquanto ele trabalha. Dois elementais da água de nível 40 o emboscam ali, e eles são imunes a gelo. Segure-os na boca da caverna, longe dele: se a luta for dentro da caverna, ele entra na briga em vez de trabalhar e continuam aparecendo mais elementais.",
 
-	-- Step 51: The Drowned Reef: kill these as you meet them
+	-- Step 50: The Drowned Reef: kill these as you meet them
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: vá matando estes pelo caminho",
 	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
@@ -259,25 +253,25 @@ return {
 	-- {object:2708} Spirit of Silverpine Charts
 	["{object:2708}; underwater"] = "{object:2708}; debaixo d'água",
 
-	-- Step 52: Faldir's Cove
+	-- Step 51: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
 	["For {npc:2487} in {area:35}: keep it"] = "Para {npc:2487} em {area:35}: guarde-o",
 
-	-- Step 53: Kor'gresh Coldrage
+	-- Step 52: Kor'gresh Coldrage
 	-- {npc:2793} Kor'gresh Coldrage
 	["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster, one or two over you here: clear the cave mouth first, then pull him alone at full health."] = "Para sudeste pelas colinas: {npc:2793}, um ogro mago, ocupa a caverna no extremo sul do vale Cascasseca.\nCuidado: {npc:2793} é nível 39, um conjurador, um ou dois acima de você aqui: limpe a entrada da caverna primeiro, depois puxe-o sozinho com a vida cheia.",
 	-- {item:4525} Trelane's Wand of Invocation
 	["{item:4525}; below ground"] = "{item:4525}; no subterrâneo",
 
-	-- Step 54: Foggy MacKreel
+	-- Step 53: Foggy MacKreel
 	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {spell:783} Travel Form · {spell:5118} Aspect of the Cheetah · {spell:519} Ghost Wolf · {item:2459} Swiftness Potion · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe
 	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "",
 
-	-- Step 56: Fly to Southshore
+	-- Step 55: Fly to Southshore
 	-- {area:320} Refuge Pointe
 	["{area:320} flight master"] = "Mestre de voo de {area:320}",
 
-	-- Step 57: Brewmeister Bilger
+	-- Step 56: Brewmeister Bilger
 	-- {area:271} Southshore · {npc:2276} Magistrate Henry Maleb · {npc:2277} Loremaster Dibbs · {area:280} Strahnbrad
 	["Off the flight, straight to the {area:271} inn. Then {npc:2276} and {npc:2277}, in the town hall, take the Syndicate camp's quests and send you north to {area:280}."] = "Ao descer do voo, vá direto para a Estalagem de {area:271}. Depois, {npc:2276} e {npc:2277}, na prefeitura, dão as Missões do acampamento da Camarilha e mandam você para o norte, até {area:280}.",
 	-- {npc:2705} Brewmeister Bilger
@@ -286,6 +280,10 @@ return {
 	["{npc:2276}: the signet rings are in {area:280}"] = "{npc:2276}: os anéis de sinete estão em {area:280}",
 	-- {npc:1356} Prospector Stormpike · {zone:1455} Ironforge
 	["For {npc:1356} in {zone:1455}, at the end of this guide"] = "Para {npc:1356} em {zone:1455}, no fim desta Guia",
+
+	-- Step 58: Alterac Granite
+	-- {area:1677} Gavin's Naze · {area:271} Southshore · {object:2714} Alterac Granite · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
+	["Just south-west of {area:1677}, on the way up from {area:271}: gather five slabs of {object:2714} for {npc:2790} in {zone:1455}."] = "",
 
 	-- Step 59: Gavin's Naze
 	-- {area:271} Southshore · {area:280} Strahnbrad
@@ -311,6 +309,8 @@ return {
 	["{area:280}: kill these as you meet them"] = "{area:280}: vá matando estes pelo caminho",
 	-- {npc:2306} Baron Vardus · {area:280} Strahnbrad
 	["Careful: Syndicate Spies and Assassins can be stealthed. Assassins also poison you.\nCareful: {npc:2306} (40) turns up in one spot at a time: the cellar of {area:280}'s inn, or one of the Syndicate tent camps north of the village. Leave him be."] = "Cuidado: Espiões e Assassinos da Camarilha podem estar furtivos. Os Assassinos também envenenam você.\nCuidado: {npc:2306} (40) aparece em um lugar de cada vez: no porão da Estalagem de {area:280} ou em um dos acampamentos de tendas da Camarilha ao norte do vilarejo. Deixe-o em paz.",
+	-- {item:3505} Alterac Signet Ring · {area:280} Strahnbrad
+	["{item:3505}, from Syndicate Sentries in {area:280} away from Narillasanz (44)"] = "",
 
 	-- Step 63: Crushridge ogres
 	["Crushridge ogres"] = "Ogros Massacristas",
@@ -355,23 +355,29 @@ return {
 	-- {npc:1356} Prospector Stormpike · {npc:1344} Prospector Ironband · {zone:1432} Loch Modan
 	["{npc:1356}: for {npc:1344} in {zone:1432}, next"] = "{npc:1356}: para {npc:1344} em {zone:1432}, em seguida",
 
-	-- Step 75: Fly to Thelsamar
+	-- Step 75: Grand Mason Marblesten
+	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward (no name in this language: may be words)
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance."] = "",
+	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
+	["For {npc:2784}, next door in the {object:171709}"] = "",
+
+	-- Step 78: Fly to Thelsamar
 	-- {area:144} Thelsamar
 	["Fly to {area:144}"] = "Voe para {area:144}",
 
-	-- Step 76: To Thelsamar
+	-- Step 79: To Thelsamar
 	-- {area:144} Thelsamar
 	["To {area:144}"] = "Para {area:144}",
 	-- {zone:1455} Ironforge · {zone:1426} Dun Morogh · {zone:1432} Loch Modan · {area:144} Thelsamar
 	["From {zone:1455} take the tunnel east through {zone:1426} into {zone:1432} and follow the road to {area:144}."] = "De {zone:1455}, pegue o túnel para leste por {zone:1426} até {zone:1432} e siga a estrada até {area:144}.",
 
-	-- Step 77: Thelsamar
+	-- Step 80: Thelsamar
 	-- {zone:2548} Riverglades · {zone:1455} Ironforge · {area:69} Lakeshire · {area:2417} Blackrock Pass
 	["Leave the {zone:2548} for about level 41: its Western Front has elite patrols. After Stranglethorn, the {zone:2548} guide takes you from {zone:1455} to {area:69}, then through {area:2417}."] = "",
 	-- {npc:1470} Ghak Healtouch
 	["{npc:1470}, below ground"] = "{npc:1470}, no subterrâneo",
 
-	-- Step 78: Prospector Ironband
+	-- Step 81: Prospector Ironband
 	["South-east along the loch to the dig site."] = "Para sudeste ao longo do lago até o sítio de escavação.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

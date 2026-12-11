@@ -44,23 +44,24 @@ return {
 	-- Step 8: Valley of Fangs
 	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618} ve {npc:2817}, {zone:1418} bölgesinin ortasındaki {area:1877}'de birlikte kamp kurmuş.",
+	-- {area:345} Agmond's End · {zone:1418} Badlands
+	["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "",
 	["The clams lie on Stranglethorn's north-west coast, in the next guide: keep it"] = "Midyeler bir sonraki rehberde, Stranglethorn'un kuzeybatı kıyısında: görevi elinde tut",
 
 	-- Step 9: Agmond's End
-	["The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south."] = "Hırpalanmış iskelet ogre'ların hemen doğusunda, Stonevault trogg kampının kenarında; çevresindeki Bonesnappers ve Shamans pulları düşürür. Theldurin daha güneydeki yıkık kampın yanında oturuyor.",
+	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {zone:1418} Badlands
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "",
+	-- {quest:739} Murdaloc · {zone:1418} Badlands
+	["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "",
 
-	-- Step 10: Agmond's End: kill these as you meet them
+	-- Step 10: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
-	["{area:345}: kill these as you meet them"] = "{area:345}: karşına çıktıkça bunları öldür",
-	-- {quest:739} Murdaloc · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
-	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
-	["Buzzards circle the plain to the east. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nThe battered skeleton lies at the edge of the Stonevault trogg camp; {quest:739}, Agmond's killer, walks among the Bonesnappers.\nCareful: the Stonevault Bonesnappers are 39-40 and the Shamans 40-41, a level or two over you here: pull them from the camp's edge, one at a time.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Doğudaki ovanın üzerinde Buzzards döner. Dikkat: Dustbelcher Maulers, Shamans ve Wyrmhunters (40-43) uzak güneybatıda kamp kurmuş: onlara bulaşma.\nHırpalanmış iskelet Stonevault trogg kampının kenarında; Agmond'un katili {quest:739}, Bonesnappers'ın arasında dolaşır.\nDikkat: Stonevault Bonesnappers 39-40, Shamans 40-41, burada senden bir iki seviye yüksek: onları kampın kenarından, tek tek çek.\nDikkat: Dustbelcher Lords 44-45. seviye. {spell:5242} ve {spell:1160} kullanırlar, canları %50'nin altına düşünce de 15 yarda içindeki müttefiklerinden yardım isterler. Yedisi {area:340}'ın yaklaşık 750 yarda güneyinde durur.",
+	["Buzzards east of {area:345}"] = "",
+	-- {area:345} Agmond's End · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
+	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
+	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "",
 	-- {item:7847} Buzzard Gizzard · {area:345} Agmond's End
 	["{item:7847}, if you still need one: the Buzzards east of {area:345} drop it only rarely"] = "{item:7847}, hâlâ gerekiyorsa: {area:345}'in doğusundaki Buzzards bunu çok nadir düşürür",
-	-- {quest:739} Murdaloc · {zone:1418} Badlands
-	["{quest:739} himself (42) walks among the Bonesnappers: leave him for the later {zone:1418} guide at 43, and kill the Bonesnappers for this quest now."] = "{quest:739}'un kendisi (42) Bonesnappers'ın arasında dolaşır: onu 43. seviyedeki sonraki {zone:1418} rehberine bırak, bu görev için şimdi Bonesnappers'ı öldür.",
-	-- {item:278402} Unstudied Artifact
-	["{item:278402}, from the Shadowforge diggers and the Bonesnappers"] = "{item:278402}, Shadowforge kazıcılarından ve Bonesnappers'dan",
 
 	-- Step 11: Theldurin the Lost
 	-- {area:1517} Uldaman
@@ -90,10 +91,8 @@ return {
 	["{item:4631}; below ground"] = "{item:4631}; yer altında",
 
 	-- Step 16: Valley of Fangs
-	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:4618} and {npc:2817} camp in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:4618} ve {npc:2817}, {area:1517} ile {area:345} arasındaki yolun üzerinde, {area:1877}'de kamp kurmuş.",
-	-- {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1446} Tanaris
-	["For {npc:4454} at the {area:2240}: the {zone:1446} guide passes him at 45, keep it"] = "{area:2240}'deki {npc:4454} için: {zone:1446} rehberi 45. seviyede yanından geçer, görevi elinde tut",
+	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
+	["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
 
 	-- Step 17: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -119,4 +118,13 @@ return {
 	-- Step 22: Thelsamar
 	-- {npc:1470} Ghak Healtouch
 	["{npc:1470}, in the inn; below ground"] = "{npc:1470}, handa; yer altında",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Buzzards circle the plain to the east. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nThe battered skeleton lies at the edge of the Stonevault trogg camp; {quest:739}, Agmond's killer, walks among the Bonesnappers.\nCareful: the Stonevault Bonesnappers are 39-40 and the Shamans 40-41, a level or two over you here: pull them from the camp's edge, one at a time.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Doğudaki ovanın üzerinde Buzzards döner. Dikkat: Dustbelcher Maulers, Shamans ve Wyrmhunters (40-43) uzak güneybatıda kamp kurmuş: onlara bulaşma.\nHırpalanmış iskelet Stonevault trogg kampının kenarında; Agmond'un katili {quest:739}, Bonesnappers'ın arasında dolaşır.\nDikkat: Stonevault Bonesnappers 39-40, Shamans 40-41, burada senden bir iki seviye yüksek: onları kampın kenarından, tek tek çek.\nDikkat: Dustbelcher Lords 44-45. seviye. {spell:5242} ve {spell:1160} kullanırlar, canları %50'nin altına düşünce de 15 yarda içindeki müttefiklerinden yardım isterler. Yedisi {area:340}'ın yaklaşık 750 yarda güneyinde durur.",
+	-- ["For {npc:4454} at the {area:2240}: the {zone:1446} guide passes him at 45, keep it"] = "{area:2240}'deki {npc:4454} için: {zone:1446} rehberi 45. seviyede yanından geçer, görevi elinde tut",
+	-- ["The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south."] = "Hırpalanmış iskelet ogre'ların hemen doğusunda, Stonevault trogg kampının kenarında; çevresindeki Bonesnappers ve Shamans pulları düşürür. Theldurin daha güneydeki yıkık kampın yanında oturuyor.",
+	-- ["{area:345}: kill these as you meet them"] = "{area:345}: karşına çıktıkça bunları öldür",
+	-- ["{item:278402}, from the Shadowforge diggers and the Bonesnappers"] = "{item:278402}, Shadowforge kazıcılarından ve Bonesnappers'dan",
+	-- ["{npc:4618} and {npc:2817} camp in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:4618} ve {npc:2817}, {area:1517} ile {area:345} arasındaki yolun üzerinde, {area:1877}'de kamp kurmuş.",
+	-- ["{quest:739} himself (42) walks among the Bonesnappers: leave him for the later {zone:1418} guide at 43, and kill the Bonesnappers for this quest now."] = "{quest:739}'un kendisi (42) Bonesnappers'ın arasında dolaşır: onu 43. seviyedeki sonraki {zone:1418} rehberine bırak, bu görev için şimdi Bonesnappers'ı öldür.",
 }

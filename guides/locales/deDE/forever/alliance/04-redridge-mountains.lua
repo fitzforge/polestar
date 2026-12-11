@@ -133,24 +133,17 @@ return {
 	["{item:2251}: keep the ones these spiders drop, for {npc:272} in {area:42}"] = "{item:2251}: Behalte die, die diese Spinnen fallen lassen, für {npc:272} in {area:42}",
 
 	-- Step 21: Abercrombie
-	-- {area:492} Raven Hill Cemetery
-	["The hermit's shack stands in the woods north-east of the {area:492}."] = "Die Hütte des Einsiedlers steht im Wald nordöstlich des {area:492}.",
+	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
+	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
 
-	-- Step 22: Raven Hill Cemetery: kill these as you meet them
-	-- {area:492} Raven Hill Cemetery
-	["{area:492}: kill these as you meet them"] = "{area:492}: Töte diese, wenn sie dir begegnen",
-	-- {npc:522} Mor'Ladim
-	-- plural, as words: Skeletal Horrors = {npc:202} Skeletal Horror · Skeletal Fiends = {npc:531} Skeletal Fiend · Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader · Fetid Corpses = {npc:1270} Fetid Corpse
-	["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "Der Friedhof liegt nördlich des Dorfes. Skelettschrecken und Skelettsatanskreaturen (23-25) laufen in seiner südlichen Hälfte und tragen die Finger; für die Reißzähne lassen Fleischfresser (24-25) die meisten fallen, also lass die Knochenkauer, Seuchenverbreiter und Stinkenden Leichname (26-30) weiter drinnen in Ruhe. {npc:522}, ein Elite, wandert zwischen den Gräbern: Halte dich von ihm fern.\nVorsicht: Eliza, ein Elite der Stufe 31, erhebt sich am Nordende des Friedhofs aus ihrem Grab: Halte dich davon fern.",
-
-	-- Step 23: Watcher Dodds
+	-- Step 22: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
 	["Head back east along the road to the {area:245}."] = "Geh zurück nach Osten entlang der Straße zum {area:245}.",
 
-	-- Step 24: Yorgen Farmstead
+	-- Step 23: Yorgen Farmstead
 	["The mound of loose dirt lies south of the farmhouse, by the old stump."] = "Der Haufen lockerer Erde liegt südlich des Bauernhauses, beim alten Baumstumpf.",
 
-	-- Step 25: Darkshire
+	-- Step 24: Darkshire
 	-- {npc:268} Sirra Von'Indi
 	["{npc:268}, inside"] = "{npc:268}, drinnen",
 	-- {npc:272} Chef Grual
@@ -165,22 +158,22 @@ return {
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}, beim Rathaus",
 
-	-- Step 27: Redridge Mountains
+	-- Step 26: Redridge Mountains
 	-- {area:42} Darkshire · {area:1002} Three Corners
 	["Back north along the road from {area:42} to {area:1002}."] = "Zurück nach Norden auf der Straße von {area:42} nach {area:1002}.",
 
-	-- Step 28: Lakeridge Highway
+	-- Step 27: Lakeridge Highway
 	-- {area:68} Lake Everstill · {npc:903} Guard Howe
 	["Follow the road along the south shore of {area:68} to the gryphon master. {npc:903} stands by the road next to her."] = "Folge der Straße am Südufer von {area:68} entlang zum Greifenmeister. {npc:903} steht neben ihr an der Straße.",
 
-	-- Step 29: Lake Everstill's murlocs: kill these as you meet them
+	-- Step 28: Lake Everstill's murlocs: kill these as you meet them
 	-- {area:68} Lake Everstill
 	["{area:68}'s murlocs: kill these as you meet them"] = "Die Murlocs von {area:68}: Töte diese, wenn sie dir begegnen",
 	-- {area:68} Lake Everstill
 	-- plural, as words: Murloc Flesheaters = {npc:422} Murloc Flesheater
 	["Murloc Flesheaters and Tidecallers line the south shore of {area:68}, just east of the gryphons and the bridge. Any of them can carry a fin."] = "Murlocfleischfresser und Tidecallers säumen das Südufer von {area:68}, direkt östlich der Greifen und der Brücke. Jeder von ihnen kann eine Flosse tragen.",
 
-	-- Step 30: Lakeshire
+	-- Step 29: Lakeshire
 	-- {npc:381} Dockmaster Baren · {npc:900} Bailiff Conacher · {npc:342} Martie Jainrose · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {quest:98386} Alther's Mill
 	["Cross the long bridge north into town: {npc:381} on the docks, {npc:900} in the town hall, {npc:342} in her garden at the west end. {npc:382} and {npc:341} stand at the north end of the bridge: the Blackrock camps' quests and {quest:98386} are worked on this visit's loop east of the lake."] = "Überquere die lange Brücke nach Norden in den Ort: {npc:381} an den Docks, {npc:900} im Rathaus, {npc:342} in ihrem Garten am Westende. {npc:382} und {npc:341} stehen am Nordende der Brücke: Die Quests zu den Blackrock-Lagern und {quest:98386} erledigst du auf der Runde dieses Besuchs östlich des Sees.",
 	-- {npc:415} Verner Osgood
@@ -193,26 +186,26 @@ return {
 	["{npc:900}, in the town hall"] = "{npc:900}, im Rathaus",
 	["The Wanted poster by the inn"] = "Der Steckbrief beim Gasthaus",
 
-	-- Step 31: Bellygrub
+	-- Step 30: Bellygrub
 	-- {npc:345} Bellygrub · {area:69} Lakeshire · {npc:342} Martie Jainrose
 	["{npc:345} (level 24) roots around the pen just west of {area:69}, beside {npc:342}'s garden. Pull him away from the other boars and fight at full health."] = "{npc:345} (Stufe 24) wühlt im Gehege direkt westlich von {area:69}, neben dem Garten von {npc:342}. Zieh ihn von den anderen Ebern weg und kämpfe mit voller Gesundheit.",
 
-	-- Step 32: Martie Jainrose
+	-- Step 31: Martie Jainrose
 	-- {npc:342} Martie Jainrose
 	["{npc:342}'s garden is at the west end of town."] = "Der Garten von {npc:342} liegt am Westende der Stadt.",
 
-	-- Step 33: Lakeshire
+	-- Step 32: Lakeshire
 	-- {npc:342} Martie Jainrose
 	["Back east through town from {npc:342}'s garden: two Wanted posters hang on the town hall doorway."] = "Zurück nach Osten durch die Stadt vom Garten von {npc:342}: Zwei Steckbriefe hängen am Eingang des Rathauses.",
 	["The Wanted poster on the town hall doorway"] = "Der Steckbrief am Eingang des Rathauses",
 	["The Wanted poster beside it"] = "Der Steckbrief daneben",
 
-	-- Step 34: Alther's Mill
+	-- Step 33: Alther's Mill
 	-- {quest:98386} Alther's Mill
 	-- plural, as words: Greater Tarantulas = {npc:505} Greater Tarantula · Tarantula Eggs = {object:673101} Tarantula Egg
 	["Greater Tarantulas crawl on the slopes around {quest:98386}, north-east of the lake; their Tarantula Eggs lie on the ground among them: click six."] = "Große Taranteln krabbeln an den Hängen um {quest:98386}, nordöstlich des Sees; ihre Tarantula Eggs liegen zwischen ihnen auf dem Boden: Klick sechs an.",
 
-	-- Step 35: Blackrock camps
+	-- Step 34: Blackrock camps
 	["Blackrock camps"] = "Blackrock-Lager",
 	-- {area:1000} Galardell Valley · {area:2099} Stonewatch Keep
 	["South-east from the mill, west of {area:1000}'s gnolls, to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite. Weapon racks and swords lie about the camps; meat haunches, grain sacks and water barrels hold the supplies."] = "Südöstlich von der Mühle, westlich der Gnolle von {area:1000}, zu den Blackrock-Lagern östlich von {area:2099}. Renegades, Grunts und Outrunners füllen sie; bleib östlich der Festung, deren Orcs Elite sind. Waffenständer und Schwerter liegen in den Lagern herum; Fleischkeulen, Getreidesäcke und Wasserfässer enthalten die Vorräte.",
@@ -221,51 +214,51 @@ return {
 	-- {item:280839} Blackrock Supplies
 	["{item:280839}: meat haunches, grain sacks, water barrels"] = "{item:280839}: Fleischkeulen, Getreidesäcke, Wasserfässer",
 
-	-- Step 36: Incinerator Gar'im
+	-- Step 35: Incinerator Gar'im
 	["Gar'im keeps to the cave at the camps' south end with his imp and two orcs. Elite: group up if you can; solo, pull the orcs at the mouth first and interrupt his fire cast."] = "Gar'im bleibt in der Höhle am Südende der Lager, mit seinem Wichtel und zwei Orcs. Elite: Bilde wenn möglich eine Gruppe; solo zieh zuerst die Orcs am Eingang und unterbrich seinen Feuerzauber.",
 
-	-- Step 37: Galardell Valley
+	-- Step 36: Galardell Valley
 	-- {npc:703} Lieutenant Fangore · {area:2099} Stonewatch Keep
 	["North up the valley's east side. Shadowhide gnolls fill it; {npc:703} (26) and his two guards stand at its north end: clear the gnolls around him first and fight at full health. Stay out of {area:2099} to the west until the watch tower: its orcs are elite."] = "Nach Norden an der Ostseite des Tals. Shadowhide-Gnolle füllen es; {npc:703} (26) und seine zwei Wachen stehen an seinem Nordende: Räum zuerst die Gnolle um ihn herum und kämpfe mit voller Gesundheit. Bleib bis zum Wachturm von {area:2099} im Westen fern: Seine Orcs sind Elite.",
 	-- {item:1075} Shadowhide Pendant
 	["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: jeder Gnoll der Schattenfelle",
 
-	-- Step 38: A Watchful Eye
+	-- Step 37: A Watchful Eye
 	-- {object:31} Old Lion Statue
 	["The {object:31} stands at the valley's east edge."] = "Der {object:31} steht am Ostrand des Tals.",
 
-	-- Step 39: Looking Further
+	-- Step 38: Looking Further
 	-- {area:2099} Stonewatch Keep
 	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Nach Westen zum unversehrten Wachturm neben {area:2099}: Klettere hinauf und lege das Glyph in das leere Gefäß oben.",
 
-	-- Step 40: Stonewatch Keep
+	-- Step 39: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
 	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "Die Festung steht neben dem Turm. {npc:334} (Elite) wartet im obersten Raum der Festung mit zwei Wachen und einem Drachen; Schattenzauberer der Blackrock (Elite) und Wachen stehen auf ihrer Westseite, zieh also auf dem Weg hinein einen nach dem anderen, und halte dich beim Betreten seines Raums an die rechte Wand, damit du ihn nicht sofort ziehst. Elite: Bilde wenn möglich eine Gruppe.",
 
-	-- Step 41: Yowler
+	-- Step 40: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
 	-- plural, as words: Redridge Alphas = {npc:445} Redridge Alpha
 	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "Geh von der Festung zurück nach Westen am Nordufer des Sees entlang und nach Norden den {area:95} hinauf. Direkt südlich von {area:997} läuft {npc:518}, ein Gnoll der Stufe 25, zwischen den Alphas der Rotkammgnolle und Mystikern umher.",
 
-	-- Step 42: Render's Valley
+	-- Step 41: Render's Valley
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {area:69} Lakeshire
 	-- plural, as words: Blackrock Champions = {npc:435} Blackrock Champion
 	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "Geh von der Festung zurück nach Westen am Nordufer des Sees entlang und nach Norden den {area:95} hinauf bis {area:997}; die Abgaben in {area:69} warten auf Keeshans Eskorte, die dort endet. Helden der Blackrock lagern im Tal.",
 	-- {npc:435} Blackrock Champion
 	["{npc:435}, below ground"] = "{npc:435}, unter der Erde",
 
-	-- Step 43: Corporal Keeshan
+	-- Step 42: Corporal Keeshan
 	-- {zone:1428} Burning Steppes · {area:69} Lakeshire
 	["Keeshan hides at the very north end of the valley, by the {zone:1428} border. Escort him down to {area:69}; Blackrock orcs ambush you on the way."] = "Keeshan versteckt sich ganz am Nordende des Tals, an der Grenze zu {zone:1428}. Eskortiere ihn hinunter nach {area:69}; Orcs der Blackrock lauern dir unterwegs auf.",
 	-- {npc:349} Corporal Keeshan
 	["{npc:349}, below ground"] = "{npc:349}, unter der Erde",
 
-	-- Step 44: Magistrate Solomon: Gath'Ilzogg
+	-- Step 43: Magistrate Solomon: Gath'Ilzogg
 	-- {npc:344} Magistrate Solomon
 	["{npc:344}, in the town hall"] = "{npc:344}, im Rathaus",
 
-	-- Step 46: Back to Lakeshire
+	-- Step 45: Back to Lakeshire
 	-- {area:69} Lakeshire
 	["Back to {area:69}"] = "Zurück nach {area:69}",
 	-- {area:69} Lakeshire · {npc:900} Bailiff Conacher · {npc:344} Magistrate Solomon · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {npc:903} Guard Howe
@@ -303,11 +296,14 @@ return {
 	-- ["South down the valley's east side to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite."] = "Südlich das Tal entlang seiner Ostseite zu den Blackrock-Lagern östlich von {area:2099}. Abtrünnige, Grunzer und Läufer füllen sie; halte dich östlich der Feste, deren Orcs Elite sind.",
 	-- ["Swim east from the bridge into {area:68}; the chest lies on the lake bed."] = "Schwimm von der Brücke nach Osten in {area:68}; die Truhe liegt auf dem Seegrund.",
 	-- ["The Wanted poster by the inn: {npc:703}, in {area:1000}"] = "Der Steckbrief am Gasthaus: {npc:703}, im {area:1000}",
+	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "Der Friedhof liegt nördlich des Dorfes. Skelettschrecken und Skelettsatanskreaturen (23-25) laufen in seiner südlichen Hälfte und tragen die Finger; für die Reißzähne lassen Fleischfresser (24-25) die meisten fallen, also lass die Knochenkauer, Seuchenverbreiter und Stinkenden Leichname (26-30) weiter drinnen in Ruhe. {npc:522}, ein Elite, wandert zwischen den Gräbern: Halte dich von ihm fern.\nVorsicht: Eliza, ein Elite der Stufe 31, erhebt sich am Nordende des Friedhofs aus ihrem Grab: Halte dich davon fern.",
 	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "Der Friedhof liegt nördlich des Dorfs. Skelettschrecken und Skelettsatanskreaturen wandeln in seiner südlichen Hälfte. {npc:522}, ein Elite, wandert zwischen den Gräbern: Halte dich von ihm fern.",
+	-- ["The hermit's shack stands in the woods north-east of the {area:492}."] = "Die Hütte des Einsiedlers steht im Wald nordöstlich des {area:492}.",
 	-- ["The road from Elwynn enters Redridge at {area:1002}. {npc:464} stands where the roads to Redridge and {zone:1431} meet."] = "Die Straße aus dem Wald von Elwynn erreicht das Rotkammgebirge bei {area:1002}. {npc:464} steht dort, wo sich die Straßen ins Rotkammgebirge und nach {zone:1431} treffen.",
 	-- ["The road into {zone:1429}"] = "Die Straße nach {zone:1429}",
 	-- ["The {area:442} boat docks at {area:17203}. Walk up into the city for training and {npc:1646}, then leave by the main gate and follow the road east through {zone:1429}."] = "Das Schiff aus {area:442} legt im {area:17203} an. Geh in die Stadt hinauf zum Training und zu {npc:1646}, verlass sie dann durchs Haupttor und folge der Straße nach Osten durch den {zone:1429}.",
 	-- ["Tram to {zone:1455}"] = "Tiefenbahn nach {zone:1455}",
+	-- ["{area:492}: kill these as you meet them"] = "{area:492}: Töte diese, wenn sie dir begegnen",
 	-- ["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: jeder Gnoll der Schattenfelle",
 	-- ["{item:280911}: Redridge Thrashers"] = "{item:280911}: Hauer der Rotkammgnolle",
 	-- ["{item:3014}: any Blackrock orc"] = "{item:3014}: jeder Orc der Blackrock",

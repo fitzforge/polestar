@@ -228,8 +228,11 @@ return {
 	["North-west to the road and north along it to {area:205}. {npc:1071} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites: keep to the road.\nCareful: Modr (32, elite) walks the {object:147516} ruins about 55 yards west of {npc:1075}; players have met it from the camp and the road: stay on the camp's east side."] = "Al noroeste hasta el camino y al norte por él hasta {area:205}. {npc:1071} y {npc:1075} están juntos en el campamento de los enanos, en el lado este del camino; las ruinas Hierro Negro al oeste están llenas de élites: quédate en el camino.\nCuidado: Modr (32, élite) recorre las ruinas Hierro Negro a unas 55 yardas al oeste de {npc:1075}; los jugadores se lo han cruzado desde el campamento y el camino: quédate en el lado este del campamento.",
 
 	-- Step 42: Dun Modr
-	-- {npc:1075} Rhag Garmason · {npc:1071} Longbraid the Grim · {area:205} Dun Modr · {object:147516} Dark Iron (no name in this language: may be words)
-	["{npc:1075} stands beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075} está junto a {npc:1071} en el campamento de los enanos de {area:205}, al este del camino; no entres en las ruinas Hierro Negro al oeste, donde anda Modr (32, élite).",
+	-- {npc:1075} Rhag Garmason · {npc:1073} Ashlan Stonesmirk · {npc:1071} Longbraid the Grim · {area:205} Dun Modr · {object:147516} Dark Iron (no name in this language: may be words)
+	-- was: ["{npc:1075} stands beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075} está junto a {npc:1071} en el campamento de los enanos de {area:205}, al este del camino; no entres en las ruinas Hierro Negro al oeste, donde anda Modr (32, élite)."
+	["{npc:1075} and {npc:1073} stand beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "",
+	-- {npc:1073} Ashlan Stonesmirk · {npc:1093} Chief Engineer Hinderweir VII · {zone:1432} Loch Modan
+	["{npc:1073}, from {npc:1093} in {zone:1432}"] = "",
 
 	-- Step 43: Ebenezer Rustlocke
 	["Ebenezer Rustlocke"] = "Ebenezer Herrumbra",
@@ -518,91 +521,88 @@ return {
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
 	["Kill the elementals for 5 Intact Elemental Bracers, then use the {item:5456}"] = "Mata a los elementales hasta tener 5 Brazales elementales intactos ({item:12220}) y luego usa el {item:5456}",
 
-	-- Step 97: Krolg
+	-- Step 97: Shandrina
+	-- {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg
+	["{npc:3955} stands at {area:420} on the east shore of {area:421}, on the road down to {npc:3897}."] = "",
+	-- {npc:3955} Shandrina · {quest:86757} Slowing the Orc Advance · {npc:3897} Krolg
+	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
+	["{npc:3955}: {quest:86757}, Horde Grunts and Scouts south-east of {npc:3897}"] = "",
+
+	-- Step 98: Krolg
 	-- {npc:3897} Krolg · {area:421} Mystral Lake · {item:5462} Dartol's Rod of Transformation
 	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. He only speaks to a furbolg, and {item:5462} makes you one."] = "{npc:3897}, un fúrbolg libre de la corrupción, está sentado al sur del camino, debajo de {area:421}. Solo le habla a un fúrbolg, y {item:5462} te convierte en uno.",
 
-	-- Step 98: Ran Bloodtooth
+	-- Step 99: Ran Bloodtooth
 	-- {npc:3696} Ran Bloodtooth · {npc:3897} Krolg
 	["{npc:3696} and his guards camp just east of {npc:3897}.\nCareful: Wolves and spiders roam near the camp and can join a fight. Some of the wolves come in pairs."] = "{npc:3696} y sus guardias acampan justo al este de {npc:3897}.\nCuidado: Cerca del campamento andan lobos y arañas que pueden sumarse a la pelea. Algunos lobos van de a dos.",
 	-- {item:5388} Ran Bloodtooth's Skull · {npc:3696} Ran Bloodtooth
 	["{item:5388}, from {npc:3696}"] = "{item:5388}, de {npc:3696}",
 
-	-- Step 100: Melyria and Illiyana
+	-- Step 100: Warsong border camp
+	["Warsong border camp"] = "",
+	-- {npc:3696} Ran Bloodtooth · {zone:1413} Barrens
+	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt · Horde Scouts = {npc:11680} Horde Scout
+	["Follow the southern woods east from {npc:3696}: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the {zone:1413} border and drop the swords and daggers."] = "",
+	-- {item:279505} Jagged Orcish Sword
+	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
+	["{item:279505}, from Horde Grunts"] = "",
+	-- {item:279507} Curved Orcish Dagger
+	-- plural, as words: Horde Scouts = {npc:11680} Horde Scout
+	["{item:279507}, from Horde Scouts"] = "",
+
+	-- Step 102: Shandrina
+	-- {area:421} Mystral Lake · {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:416} Shrine of Aessina
+	["North past {area:421} to {npc:3955} at {area:420}, then west along the southern hills to the {area:416}."] = "",
+
+	-- Step 103: Melyria and Illiyana
 	-- {npc:3897} Krolg · {area:416} Shrine of Aessina · {npc:3901} Illiyana
 	["West from {npc:3897} along the southern hills to the {area:416}: Melyria and {npc:3901} stand together by it."] = "Al oeste desde {npc:3897} por las colinas del sur hasta {area:416}: Melyria y {npc:3901} están juntas a su lado.",
-	-- {npc:3880} Sentinel Melyria Frostshadow · {npc:8026} Thyn'tel Bladeweaver · {zone:1457} Darnassus · {area:442} Auberdine
-	["{npc:3880}: for {npc:8026} in {zone:1457}, a hop from {area:442} on the way to the boat"] = "{npc:3880}: para {npc:8026} en {zone:1457}, a un salto de {area:442} de camino al barco",
 
-	-- Step 101: Illiyana
+	-- Step 104: Illiyana
 	-- {npc:3901} Illiyana
 	["{npc:3901} stands beside Melyria."] = "{npc:3901} está junto a Melyria.",
 	-- {npc:3901} Illiyana · {item:5461} Branch of Cenarius
 	["{npc:3901}: the {item:5461}"] = "{npc:3901}: la {item:5461}",
 
-	-- Step 102: The Branch of Cenarius, taken alone
+	-- Step 105: The Branch of Cenarius, taken alone
 	-- {quest:1031} The Branch of Cenarius
 	["{quest:1031}, taken alone"] = "{quest:1031}, aceptada en solitario",
 	-- {quest:1031} The Branch of Cenarius · {npc:4619} Geltharis
 	["Not grouped? {quest:1031} ({npc:4619}, 32) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "¿No vas en grupo? {quest:1031} ({npc:4619}, 32) es una pelea para un grupo a este nivel: abandónala, la ruta no vuelve por ella.",
 
-	-- Step 103: Insane Druids, taken alone
+	-- Step 106: Insane Druids, taken alone
 	-- {quest:1012} Insane Druids
 	["{quest:1012}, taken alone"] = "{quest:1012}, aceptada en solitario",
 	-- {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den
 	["Not grouped? {quest:1012} (the {area:432}) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "¿No vas en grupo? {quest:1012} ({area:432}) es una pelea para un grupo a este nivel: abandónala, la ruta no vuelve por ella.",
 
-	-- Step 104: Delgren the Purifier
+	-- Step 107: Delgren the Purifier
 	-- {npc:3663} Delgren the Purifier · {quest:967} The Tower of Althalaxx · {zone:1439} Darkshore
 	["{npc:3663}: {quest:967}, if you still carry it from {zone:1439}"] = "{npc:3663}: {quest:967}, si todavía la llevas desde {zone:1439}",
 
-	-- Step 105: Delgren the Purifier
+	-- Step 108: Delgren the Purifier
 	-- {area:413} Maestra's Post
 	["North to {area:413}."] = "Al norte hasta {area:413}.",
 
-	-- Step 106: Dal Bloodclaw
+	-- Step 109: Dal Bloodclaw
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3987} Dal Bloodclaw
 	["From {area:413}, east to the Thistlefur camp north of {area:415}: {npc:3987} leads the furbolgs there. Then south to {area:415}.\nCareful: The furbolgs near him usually join in when he is pulled. Killing the ones along his path first lets you fight him alone."] = "Desde {area:413}, al este hasta el campamento Cardopelo al norte de {area:415}: {npc:3987} dirige allí a los fúrbolgs. Luego al sur hasta {area:415}.\nCuidado: Los fúrbolgs cercanos suelen sumarse cuando lo atraes. Si primero matas a los que están en su camino, podrás pelear con él solo.",
 
-	-- Step 107: Astranaar
+	-- Step 110: Astranaar
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3691} Raene Wolfrunner
 	["Back east along the road from {area:413} to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "De vuelta al este por el camino desde {area:413} hasta {area:415}: {npc:3691} en la posada, y el maestro de vuelo en el extremo oeste.",
 
-	-- Step 108: Fly to Auberdine
+	-- Step 111: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "Vuela a {area:442}",
 	-- {area:415} Astranaar
 	["{area:415} flight master"] = "Maestro de vuelo de {area:415}",
 
-	-- Step 109: Fly to Rut'theran Village
-	-- {area:442} Auberdine · {area:702} Rut'theran Village
-	["From {area:442}'s flight master, a short flight over the water to {area:702}."] = "Desde el maestro de vuelo de {area:442}, un vuelo corto sobre el agua hasta {area:702}.",
-
-	-- Step 110: Into Darnassus
-	-- {area:702} Rut'theran Village · {zone:1457} Darnassus
-	["Through the pink portal at {area:702}, up into {zone:1457}."] = "Por el portal rosa de {area:702}, sube a {zone:1457}.",
-
-	-- Step 111: Thyn'tel Bladeweaver
-	-- {npc:8026} Thyn'tel Bladeweaver · {area:1660} Warrior's Terrace · {object:19877} Velinde's Locker
-	["{npc:8026} stands on the {area:1660} in the north of the city; {object:19877} is in the south of it."] = "{npc:8026} está en {area:1660}, en el norte de la ciudad; el {object:19877} está en el sur.",
-
-	-- Step 112: Velinde's Locker
-	-- {item:5520} Velinde's Journal · {object:19877} Velinde's Locker
-	["{item:5520}, in {object:19877}"] = "{item:5520}, en el {object:19877}",
-
-	-- Step 113: Thyn'tel Bladeweaver
-	-- {npc:8026} Thyn'tel Bladeweaver · {npc:3453} Wharfmaster Dizzywig · {area:392} Ratchet · {zone:1445} Dustwallow Marsh
-	["{npc:8026}: for {npc:3453} in {area:392}, on your {zone:1445} trip at about 33 (30-40)"] = "{npc:8026}: para {npc:3453} en {area:392}, en tu viaje a {zone:1445} cerca del nivel 33 (30-40)",
-
-	-- Step 114: Fly to Auberdine
-	-- {area:702} Rut'theran Village · {area:442} Auberdine
-	["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "De vuelta por el portal a {area:702} y vuela a {area:442} por el barco.",
-
-	-- Step 116: Caitlin Grassman
+	-- Step 113: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman
 	["Off the boat, {npc:1480} stands beside Menethil's inn, on the way to the flight master."] = "Al bajar del barco, {npc:1480} está junto a la posada de Menethil, de camino al maestro de vuelo.",
 
-	-- Step 117: Fly to Ironforge
+	-- Step 114: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "Vuela a {area:1537}",
 	-- {npc:1571} Shellei Brondir
@@ -610,93 +610,103 @@ return {
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "Maestro de vuelo de {area:150}",
 
-	-- Step 119: High Explorer Magellas
+	-- Step 116: High Explorer Magellas
 	-- {quest:98824} Prehistoric Prism · {npc:5387} High Explorer Magellas · {object:32356} Hall of Explorers (no name in this language: may be words) · {object:32372} Great Forge (no name in this language: may be words)
 	["{quest:98824}: {npc:5387} stands in the {object:32356}, north-east of the {object:32372}."] = "{quest:98824}: {npc:5387} está en {object:32356}, al noreste de {object:32372}.",
 
-	-- Step 120: Ironforge priests
+	-- Step 117: Ironforge priests
 	-- {zone:1455} Ironforge
 	["{zone:1455} priests"] = "Sacerdotes de {zone:1455}",
 	-- {npc:11406} High Priest Rohan · {npc:258785} High Priestess Mims · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward (no name in this language: may be words)
 	["{npc:11406} and {npc:258785} are in the {object:32386}, in the {object:32362}."] = "{npc:11406} y {npc:258785} están en {object:32386}, en {object:32362}.",
 
-	-- Step 121: Sara Balloo
+	-- Step 118: Sara Balloo
 	-- {area:880} Thandol Span · {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["Sully Balloo's letter, from the {area:880}: {npc:2695} takes it here in {zone:1455}."] = "La carta de Sully Balloo, de {area:880}: {npc:2695} la recibe aquí, en {zone:1455}.",
 	-- {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["{npc:2695}: for King Magni, on the same {zone:1455} stop"] = "{npc:2695}: para el rey Magni, en la misma parada de {zone:1455}",
 
-	-- Step 122: King Magni Bronzebeard
+	-- Step 119: King Magni Bronzebeard
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
 	["{npc:2784} holds court in the {object:171709}."] = "{npc:2784} preside su corte en el {object:171709}.",
+	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
+	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
 
-	-- Step 123: Tram to Stormwind
+	-- Step 120: Grand Mason Marblesten
+	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward (no name in this language: may be words) · {item:4521} Alterac Granite · {area:271} Southshore · {zone:1417} Arathi Highlands
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road out of {area:271} in the {zone:1417} guide."] = "",
+	-- {npc:2790} Grand Mason Marblesten · {zone:1416} Alterac Mountains
+	["{npc:2790}: keep it for the {zone:1416} trip in 30-40/05"] = "",
+
+	-- Step 121: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "Tranvía a {zone:1453}",
 
-	-- Step 124: Baros Alexston
+	-- Step 122: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square
 	["{npc:1646} stands in the {object:2098}."] = "{npc:1646} está en {object:2098}.",
 	-- {npc:1646} Baros Alexston · {quest:97914} Expanding Horizons · {npc:3649} Thundris Windweaver
 	["{npc:1646}: {quest:97914}, {npc:3649}'s letter, if you still carry it"] = "{npc:1646}: {quest:97914}, la carta de {npc:3649}, si todavía la llevas",
 
-	-- Step 125: Grimand Elmore
+	-- Step 123: Grimand Elmore
 	-- {object:28027} Dwarven District · {npc:1416} Grimand Elmore
 	["The tram comes in at the {object:28027}: {npc:1416} works at the forge there."] = "El tranvía llega a {object:28027}: {npc:1416} trabaja en la forja de ahí.",
 	-- {npc:1416} Grimand Elmore · {quest:322} Blessed Arm · {npc:1217} Glorin Steelbrow
 	["{npc:1416}: {quest:322}, from {npc:1217} in Menethil"] = "{npc:1416}: {quest:322}, de {npc:1217} en Menethil",
 
-	-- Step 126: Cathedral of Light
+	-- Step 124: Cathedral of Light
 	["Cathedral of Light"] = "Cathedral of Light",
 	-- {area:2257} Deeprun Tram · {object:171524} Tinker Town · {zone:1453} Stormwind · {object:28027} Dwarven District · {object:2098} Cathedral Square
 	["Take the {area:2257} from {object:171524} to {zone:1453}'s {object:28027}, then walk to the {object:2098}."] = "Toma {area:2257} desde {object:171524} hasta {object:28027} de {zone:1453} y luego camina hasta {object:2098}.",
 	-- {npc:4982} Thomas
 	["{npc:4982}, in the Cathedral of Light"] = "{npc:4982}, en la catedral",
 
-	-- Step 127: Archbishop Benedictus
+	-- Step 125: Archbishop Benedictus
 	-- {quest:293} Cleansing the Eye · {npc:1217} Glorin Steelbrow · {npc:1284} Archbishop Benedictus
 	["{quest:293}, from {npc:1217} in Menethil: {npc:1284} stands in the Cathedral of Light."] = "{quest:293}, de {npc:1217} en Menethil: {npc:1284} está en la Catedral de la Luz.",
 
-	-- Step 128: Stormwind Keep
+	-- Step 126: Stormwind Keep
 	-- {quest:337} An Old History Book · {zone:1431} Duskwood
 	["Only if you looted {quest:337} in {zone:1431}"] = "Solo si obtuviste {quest:337} en {zone:1431}",
 
-	-- Step 129: Lord Grayson Shadowbreaker
+	-- Step 127: Lord Grayson Shadowbreaker
 	-- {npc:928} Lord Grayson Shadowbreaker
 	["Back to the Cathedral of Light: {npc:928} stands inside."] = "De vuelta a la catedral: {npc:928} está dentro.",
 	-- {npc:2228} Lieutenant Farren Orinelle · {area:271} Southshore
 	["For {npc:2228} in {area:271}: keep it"] = "Para {npc:2228} en {area:271}: guárdalo",
 
-	-- Step 130: Warden Thelwater
+	-- Step 128: Warden Thelwater
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square
 	["For your {area:717} run: {npc:1719} keeps the {area:717}'s gate, south of the {object:2098}."] = "Para tu recorrido por {area:717}: {npc:1719} custodia la puerta de {area:717}, al sur de {object:2098}.",
 
-	-- Step 131: Warden Thelwater
+	-- Step 129: Warden Thelwater
 	-- {npc:1719} Warden Thelwater · {quest:389} Bazil Thredd · {npc:1646} Baros Alexston
 	["{npc:1719}: {quest:389}, from {npc:1646}"] = "{npc:1719}: {quest:389}, de {npc:1646}",
 
-	-- Step 133: Stockade
+	-- Step 131: Stockade
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square · {npc:1663} Dextren Ward · {quest:389} Bazil Thredd
 	["{area:717} is a dungeon for a group of five, about levels 23 to 29, and a run takes under an hour. Its gate is {npc:1719}'s, south of the {object:2098}.\nInside: the Defias prisoners, convicts and insurgents for Thelwater, {npc:1663}'s hand for Millstipe, and {quest:389} at the far end."] = "{area:717} es una mazmorra para un grupo de cinco, de nivel 23 a 29 más o menos, y un recorrido dura menos de una hora. Su puerta es la de {npc:1719}, al sur de {object:2098}.\nAdentro: los prisioneros, convictos e insurgentes Defias para Thelwater, la mano de {npc:1663} para Millstipe, y {quest:389} al fondo.",
 
-	-- Step 134: Warden Thelwater
+	-- Step 132: Warden Thelwater
 	-- {npc:1719} Warden Thelwater
 	["{npc:1719}, at the gate"] = "{npc:1719}, en la puerta",
 
-	-- Step 136: Jorgen and Elling Trias
+	-- Step 134: Jorgen and Elling Trias
 	-- {npc:4959} Jorgen · {npc:482} Elling Trias
 	["{npc:4959} and {npc:482}"] = "{npc:4959} y {npc:482}",
 	-- {npc:482} Elling Trias · {object:2096} Trade District
 	["{npc:482}, the cheese shop in the {object:2096}"] = "{npc:482}, la quesería de {object:2096}",
 
-	-- Step 137: Trade District
+	-- Step 135: Trade District
 	-- {area:42} Darkshire
 	["Next: fly to {area:42}."] = "Siguiente: vuela a {area:42}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Alexston's reply, if you still carry it (the route hands it in on 03-darkshore-return's first {area:442} stop)"] = "La respuesta de Alexston, si todavía la llevas (la ruta la entrega en la primera parada en {area:442} de 03-darkshore-return)",
+	-- ["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "De vuelta por el portal a {area:702} y vuela a {area:442} por el barco.",
 	-- ["Cast {spell:18960}. With both half pendants in your bags, stand by the {area:2362} on the north-west shore of the lake and use a half to join them, then go to {npc:11802} in {area:2361}. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Lanza {spell:18960}. Con las dos mitades del colgante en tus bolsas, párate junto a {area:2362}, en la orilla noroeste del lago, y usa una mitad para unirlas; luego ve con {npc:11802} en {area:2361}. {npc:11802} está en el piso de arriba de su edificio: sube por adentro, la flecha no distingue los pisos.",
 	-- ["For the Dragonmaw catapult, on the {zone:1437} loop of 30-40/01-hillsbrad-foothills"] = "Para la catapulta Faucedraco, en el circuito de {zone:1437} de 30-40/01-hillsbrad-foothills",
+	-- ["From {area:442}'s flight master, a short flight over the water to {area:702}."] = "Desde el maestro de vuelo de {area:442}, un vuelo corto sobre el agua hasta {area:702}.",
 	-- ["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road: {npc:2104} stands on the top floor of {area:2103}, {npc:1217} in the {area:2104} south of it, {npc:2094} by the docks on the way to the boat."] = "Usa la piedra de hogar para volver a {area:150} si la vinculaste en {area:2104}, o camina al oeste por el camino: {npc:2104} está en el piso de arriba de {area:2103}, {npc:1217} en {area:2104}, al sur, y {npc:2094} junto a los muelles, de camino al barco.",
 	-- ["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road: {npc:2104} stands on the top floor of {area:2103}, {npc:2094} by the docks on the way to the boat."] = "Usa la piedra de hogar para volver a {area:150} si la vinculaste en {area:2104}, o camina al oeste por el camino: {npc:2104} está en el piso de arriba de {area:2103}, y {npc:2094} junto a los muelles, de camino al barco.",
 	-- ["Razormaw Incisors: from the raptors by the {area:1038}, on the {zone:1437} loop of 30-40/01-hillsbrad-foothills"] = "Incisivos Tajobuche: de los raptores junto a {area:1038}, en el circuito de {zone:1437} de 30-40/01-hillsbrad-foothills",
@@ -708,8 +718,11 @@ return {
 	-- ["The captain walks the deck of the wrecked ship; his strongbox sits in the hold."] = "El capitán recorre la cubierta del barco naufragado; su caja fuerte está en la bodega.",
 	-- ["The relics lie in the dig itself. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it."] = "Las reliquias están en la propia excavación. {npc:1353}, un gran Tajobuche, merodea por el valle de raptores justo al oeste.",
 	-- ["The relics lie in the dig itself. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it.\nGoaz Warders (elite, 32) stand among the relics and the {object:331}: pull them away one at a time, or work around them."] = "Las reliquias están en la propia excavación. {npc:1353}, un gran Tajobuche, merodea por el valle de los raptores justo al oeste.\nLos celadores de Goaz (élite, 32) están entre las reliquias y {object:331}: apártalos de a uno, o rodéalos.",
+	-- ["Through the pink portal at {area:702}, up into {zone:1457}."] = "Por el portal rosa de {area:702}, sube a {zone:1457}.",
 	-- ["{area:2358}, the Night Elf outpost at the eastern end of the road: {npc:3848} stands there."] = "{area:2358}, el puesto de los elfos de la noche en el extremo este del camino: allí está {npc:3848}.",
 	-- ["{item:15885}: join the two halves"] = "{item:15885}: une las dos mitades",
+	-- ["{item:5520}, in {object:19877}"] = "{item:5520}, en el {object:19877}",
+	-- ["{npc:1075} stands beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075} está junto a {npc:1071} en el campamento de los enanos de {area:205}, al este del camino; no entres en las ruinas Hierro Negro al oeste, donde anda Modr (32, élite).",
 	-- ["{npc:1217}, in the {area:2104}"] = "{npc:1217}, en {area:2104}",
 	-- ["{npc:2094}, by the docks, on the way to the boat"] = "{npc:2094}, junto a los muelles, de camino al barco",
 	-- ["{npc:2094}: the crate for {npc:270637}, on the {zone:1437} loop of the {zone:1424} guide"] = "{npc:2094}: la caja para {npc:270637}, en el circuito de {zone:1437} de la guía de {zone:1424}",
@@ -721,10 +734,13 @@ return {
 	-- ["{npc:3691}: {quest:1054}, {npc:3987} on the way back from {area:413}"] = "{npc:3691}: {quest:1054}, {npc:3987} de vuelta de {area:413}",
 	-- ["{npc:3693} stands by the flight master."] = "{npc:3693} está junto al maestro de vuelo.",
 	-- ["{npc:3845} stands by {area:415}'s flight master."] = "{npc:3845} está junto al maestro de vuelo de {area:415}.",
+	-- ["{npc:3880}: for {npc:8026} in {zone:1457}, a hop from {area:442} on the way to the boat"] = "{npc:3880}: para {npc:8026} en {zone:1457}, a un salto de {area:442} de camino al barco",
 	-- ["{npc:3885} stands at the {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake; {npc:12759}, a level 27 water elemental, walks among them and drops the bracers too."] = "{npc:3885} está en {area:420}, en la orilla este de {area:421}, justo al norte del camino hacia {npc:3897}. Los elementales de agua podrida vadean el lago; {npc:12759}, un elemental de agua de nivel 27, anda entre ellos y también suelta los brazales.",
 	-- ["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}."] = "{npc:3897}, un fúrbolg libre de la corrupción, está sentado al sur del camino, debajo de {area:421}.",
 	-- ["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. Use {item:5462} near him first: he only speaks to you in furbolg form."] = "{npc:3897}, un fúrbolg libre de la corrupción, está sentado al sur del camino, debajo de {area:421}. Primero usa {item:5462} cerca de él: solo te habla si estás en forma de fúrbolg.",
 	-- ["{npc:4619} leads the {area:429} satyrs; he carries the branch."] = "{npc:4619} dirige a los sátiros de {area:429}; él lleva la rama.",
+	-- ["{npc:8026} stands on the {area:1660} in the north of the city; {object:19877} is in the south of it."] = "{npc:8026} está en {area:1660}, en el norte de la ciudad; el {object:19877} está en el sur.",
+	-- ["{npc:8026}: for {npc:3453} in {area:392}, on your {zone:1445} trip at about 33 (30-40)"] = "{npc:8026}: para {npc:3453} en {area:392}, en tu viaje a {zone:1445} cerca del nivel 33 (30-40)",
 	-- ["{quest:98246}: the Razormaw eggs, on the same loop"] = "{quest:98246}: los huevos Tajobuche, en el mismo circuito",
 	-- ["{quest:98283}, an elite raptor, on the {zone:1437} loop of 30-40/01-hillsbrad-foothills"] = "{quest:98283}, un raptor élite, en el circuito de {zone:1437} de 30-40/01-hillsbrad-foothills",
 	-- ["{quest:98283}, an elite raptor, on the {zone:1437} loop of the {zone:1424} guide"] = "{quest:98283}, un raptor élite, en el circuito de {zone:1437} de la guía de {zone:1424}",

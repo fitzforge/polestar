@@ -6,123 +6,186 @@
 -- A token marked "no name in this language" would show in English: write that name in German words instead.
 -- The comments are rewritten by sync.
 return {
-	-- Step 1: The Altar of Zul
-	-- {area:355} Altar of Zul · {zone:1425} The Hinterlands · {npc:8636} Morta'gya the Keeper · {npc:7996} Qiaga the Keeper
-	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
-	["Ride south-east to the {area:355}, the stepped Vilebranch temple in the south of the {zone:1425}, and climb to the top. Qiaga and {npc:8636} (elite, 50) stand up there: touch the top and come straight back down.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636}, along with several Vilebranch Soothsayers. The soothsayers cast spells and are linked to the rest of the group."] = "Reite nach Südosten zum {area:355}, dem Stufentempel der Vilebranch im Süden von {zone:1425}, und steig ganz nach oben. Qiaga und {npc:8636} (Elite, 50) stehen dort oben: Berühre die Spitze und komm direkt wieder herunter.\nVorsicht: Elite-Trolle bewachen die oberste Plattform, darunter {npc:7996} und {npc:8636}, zusammen mit mehreren Sterndeutern der Vilebranch. Die Sterndeuter wirken Zauber und sind mit dem Rest der Gruppe verbunden.",
+	-- Step 1: Wildhammer Keep
+	-- {npc:270054} Tove Redstone · {area:349} Wildhammer Keep · {area:348} Aerie Peak
+	["{npc:270054}'s missing diplomatic satchel lies inside {area:349}, right beside {area:348}."] = "",
 
-	-- Step 2: Vilebranch Soothsayers
+	-- Step 2: Lost Gryphon Eggs
+	-- plural, as words: Lost Gryphon Eggs = {item:279229} Lost Gryphon Egg
+	["Lost Gryphon Eggs"] = "Verlorene Greifeneier",
+	["Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0."] = "",
+
+	-- Step 3: Rhapsody Shindigger
+	-- {quest:1451} Rhapsody Shindigger
+	["Continue east along the road to {quest:1451}'s camp."] = "",
+	-- {npc:5634} Rhapsody Shindigger
+	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "",
+
+	-- Step 4: Witherbark villages
+	["Witherbark villages"] = "",
+	-- {area:352} Zun'watha · {npc:5634} Rhapsody Shindigger · {area:1885} Hiri'watha · {npc:270772} Witch Doctor Ti'ik
+	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east. Every Witherbark troll can drop a necklace.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: take the necklaces from the trolls outside."] = "",
+
+	-- Step 5: Aerie Peak
+	-- {area:348} Aerie Peak · {quest:2989} The Altar of Zul
+	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "",
+	-- {npc:7884} Fraggar Thundermantle
+	["{npc:7884}, inside"] = "",
+	-- {npc:5636} Gryphon Master Talonaxe
+	["{npc:5636}, inside"] = "{npc:5636}, drinnen",
+
+	-- Step 6: Sprinkle's Secret Ingredient
+	-- {area:355} Altar of Zul · {item:8526} Violet Tragan
+	["On the ride south-east toward the {area:355}, dive into the lake at 40.5,59.8 and pick the {item:8526} from the bottom."] = "",
+	-- {item:8526} Violet Tragan
+	["{item:8526}, underwater"] = "",
+
+	-- Step 7: Vilebranch Soothsayers
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
 	["Vilebranch Soothsayers"] = "Sterndeuter der Vilebranch",
 	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer · Vilebranch Totems = {item:279225} Vilebranch Totem
-	["The Vilebranch Soothsayers (46-47) walk the ground around the foot of the {area:355}: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them: pick those up too. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's south-east side: take the Soothsayers on its west side, away from them, and stay off the altar."] = "Die Sterndeuter der Vilebranch (46-47) streifen über das Gelände am Fuß von {area:355}: ihre Toteme sind für Maret Firetend, und weitere Toteme der Vilebranch liegen am Boden unter ihnen: heb auch diese auf. Vorsicht: {npc:7996} und {npc:8636} (50, Elite) stehen an der Südostseite des Altars: nimm die Sterndeuter an seiner Westseite, fern von ihnen, und betrete den Altar nicht.",
+	["Ride south-east to the west side of the {area:355}. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it."] = "",
 
-	-- Step 3: Skulk Rock
+	-- Step 8: The Altar of Zul
+	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
+	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
+	["Approach the {area:355} from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636} (50, elites), along with linked Vilebranch Soothsayers."] = "",
+
+	-- Step 9: Skulk Rock
 	-- {area:351} Skulk Rock · {zone:1425} The Hinterlands
 	-- plural, as words: Green Sludges = {npc:2655} Green Sludge · Jade Oozes = {npc:2656} Jade Ooze
 	["Ride north to {area:351} in the middle of the {zone:1425}. Green Sludges and Jade Oozes crawl all around it.\nCareful: Panthers move around the area in stealth."] = "Reite nach Norden zum {area:351} in der Mitte von {zone:1425}. Green Sludges und Jade Oozes kriechen rundherum.\nVorsicht: Panther bewegen sich getarnt durch das Gebiet.",
 
-	-- Step 4: OOX-09/HL Distress Beacon
+	-- Step 10: OOX-09/HL Distress Beacon
 	-- {zone:1425} The Hinterlands
 	["Only with the distress beacon, a rare drop in the {zone:1425}: it starts a quest to find the robot it calls for."] = "Nur mit dem Notrufsignalan, einem seltenen Gegenstand in der {zone:1425}: es startet einen Quest, um den Roboter zu finden, dem es hilft.",
 
-	-- Step 5: OOX-09/HL
+	-- Step 11: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",
-	-- {area:351} Skulk Rock · {area:307} Overlook Cliffs · {area:348} Aerie Peak · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
-	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Der Roboter sitzt am Flussanfang westlich von {area:351}. Eskortiere ihn nach Osten bis zur Küste jenseits des {area:307}, dann reite zurück nach Westen zu {area:348}; seine Belohnung wartet bei {npc:7406} in {area:35}, später in diesem Führer.\nVorsicht: Während der Eskorte erscheinen zwei Hinterhalte: zuerst drei Wildkin Owlbeasts, dann drei Trolle. Vor jedem hält der Roboter an und kündigt an, dass er Gefahr spürt. Schleime, getarnte Wölfe und eine große Schildkröte entlang des Weges können sich an Kämpfen beteiligen, und sie respawnen, selbst wenn man sie vorher beseitigt hat.",
+	-- {area:351} Skulk Rock · {area:307} Overlook Cliffs · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
+	-- was: ["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Der Roboter sitzt am Flussanfang westlich von {area:351}. Eskortiere ihn nach Osten bis zur Küste jenseits des {area:307}, dann reite zurück nach Westen zu {area:348}; seine Belohnung wartet bei {npc:7406} in {area:35}, später in diesem Führer.\nVorsicht: Während der Eskorte erscheinen zwei Hinterhalte: zuerst drei Wildkin Owlbeasts, dann drei Trolle. Vor jedem hält der Roboter an und kündigt an, dass er Gefahr spürt. Schleime, getarnte Wölfe und eine große Schildkröte entlang des Weges können sich an Kämpfen beteiligen, und sie respawnen, selbst wenn man sie vorher beseitigt hat."
+	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "",
 
-	-- Step 6: Wildkin feathers
+	-- Step 12: Overlook Cliffs and eastern beach
+	-- {area:307} Overlook Cliffs
+	["{area:307} and eastern beach"] = "",
+	-- {area:307} Overlook Cliffs
+	["Ride east down to the shore past the {area:307}. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach."] = "",
+	-- {item:9328} Super Snapper FX
+	["{item:9328} on Gammerita: no kill"] = "",
+
+	-- Step 13: Wildkin feathers
 	["Wildkin feathers"] = "Wildekinfedern",
-	-- {npc:7916} Erelas Ambersky · {zone:1425} The Hinterlands · {area:348} Aerie Peak · {area:351} Skulk Rock
+	-- {npc:7916} Erelas Ambersky · {zone:1425} The Hinterlands · {area:348} Aerie Peak
 	-- plural, as words: Wildkin Feathers = {item:10819} Wildkin Feather
-	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: pick them up as you ride between the altar and {area:351}."] = "Die Wildekinfedern für {npc:7916} liegen überall im {zone:1425} am Boden, südlich und östlich von {area:348}, wo die Eulenbestien umherstreifen: Heb sie auf, während du zwischen dem Altar und {area:351} hin und her reitest.",
+	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: finish picking them up on the ride back west to {area:348}."] = "",
 
-	-- Step 7: Lost Gryphon Eggs
-	-- plural, as words: Lost Gryphon Eggs = {item:279229} Lost Gryphon Egg
-	["Lost Gryphon Eggs"] = "Verlorene Greifeneier",
-	-- {area:348} Aerie Peak
-	["On the way back to {area:348}: the lost gryphon eggs lie in the hills just east of the aviary."] = "Auf dem Rückweg nach {area:348}: Die verlorenen Greifeneier liegen in den Hügeln gleich östlich des Greifenhorsts.",
-
-	-- Step 8: Aerie Peak
+	-- Step 14: Aerie Peak
 	["Inside"] = "Drinnen",
 	-- {npc:270263} Farseer Maret Firetend
 	["{npc:270263}, just east of the aviary"] = "{npc:270263}, gleich östlich des Greifenhorsts",
-
-	-- Step 10: Gryphon Master Talonaxe
-	-- {npc:5636} Gryphon Master Talonaxe
-	["{npc:5636}, inside"] = "{npc:5636}, drinnen",
 	-- {quest:2990} Thadius Grimshade · {area:1438} Nethergarde Keep · {zone:1428} Burning Steppes
 	["for {quest:2990} at {area:1438}: the {zone:1428} guide hands it in"] = "für {quest:2990} in {area:1438}: der {zone:1428}-Guide überlässt es",
 
-	-- Step 11: Fly to Ironforge
+	-- Step 15: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "Flieg nach {area:1537}",
 	-- {area:348} Aerie Peak
 	["{area:348} flight master"] = "Flugmeister von {area:348}",
 
-	-- Step 12: Class trainer
+	-- Step 16: Class trainer
 	["Class trainer"] = "Klassenlehrer",
 
-	-- Step 13: Ironforge inn
+	-- Step 17: Ironforge inn
 	-- {area:1537} Ironforge
 	["{area:1537} inn"] = "Gasthaus von {area:1537}",
 	-- {object:26486} Stonefire Tavern (no name in this language: may be words) · {zone:1427} Searing Gorge · {area:144} Thelsamar
 	["Set your hearth at the {object:26486}: the {zone:1427} guide starts with the hearth back here and the gryphon to {area:144}."] = "Binde deinen Ruhestein bei {object:26486}: Der Guide für {zone:1427} beginnt mit dem Ruhestein zurück hierher und dem Greif nach {area:144}.",
 
-	-- Step 14: Tram to Stormwind
+	-- Step 18: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "Tiefenbahn nach {zone:1453}",
 
-	-- Step 16: Fly to Booty Bay
+	-- Step 19: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "Flieg nach {area:35}",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Flugmeister von {zone:1453}",
 
-	-- Step 17: Booty Bay
+	-- Step 20: Booty Bay
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "„Sea Wolf“ MacKinley, im obersten Stockwerk",
 	-- {npc:2487} Fleet Master Seahorn
 	["{npc:2487}, top floor"] = "{npc:2487}, oberstes Stockwerk",
 	-- {npc:2498} Crank Fizzlebub
 	["{npc:2498}, inside"] = "{npc:2498}, drinnen",
+	-- {npc:2491} Whiskey Slim
+	["{npc:2491}, inside the inn"] = "",
 
-	-- Step 18: Fin Fizracket
-	-- {quest:348} Stranglethorn Fever · {npc:1449} Witch Doctor Unbagwa · {npc:1514} Mokk the Savage
-	["Group quest: {quest:348} ends at {npc:1449} in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then {npc:1514} (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along."] = "Gruppenquest: {quest:348} endet bei {npc:1449} im Nebeltal. Übergib ihm zehn Gorillafangzähne, und er ruft drei Wellen Gorillas (41-42), eine nach der anderen, dann {npc:1514} (44). In den Aufzeichnungen der Spieler starben 12 der 27, die ihn begannen, dort. Nimm ihn, wenn ein Freund oder zwei mit dir sind.",
+	-- Step 21: Fin Fizracket
+	-- {npc:1514} Mokk the Savage
+	-- plural, as words: Gorilla Fangs = {item:2799} Gorilla Fang
+	["At 47-48 the gorillas (41-42) and {npc:1514} (44, non-elite) are well below you: collect ten Gorilla Fangs before triggering Unbagwa's three waves."] = "",
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, beside the inn"] = "{npc:2486}, neben dem Gasthaus",
 
-	-- Step 19: Oglethorpe Obnoticus
+	-- Step 22: Caravaneer Ruzzgot
+	-- {npc:3945} Caravaneer Ruzzgot · {quest:95295} I Know a Guy · {zone:2548} Riverglades
+	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "",
+
+	-- Step 23: Caravaneer Ruzzgot
+	-- {quest:95322} Get the Goods · {area:35} Booty Bay
+	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "",
+
+	-- Step 24: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	["Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}."] = "Nur falls du den Roboter des {zone:1444} begleitet hast: seine Belohnung wartet bei {npc:7406} hier in {area:35}.",
 
-	-- Step 20: Oglethorpe Obnoticus
+	-- Step 25: Oglethorpe Obnoticus
 	-- {zone:1425} The Hinterlands · {npc:7406} Oglethorpe Obnoticus
 	["Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too."] = "Nur falls du den Roboter des {zone:1425} begleitet hast: {npc:7406} hat auch seine Belohnung.",
 
-	-- Step 21: Wild Shore: kill these as you meet them
+	-- Step 26: Wild Shore: kill these as you meet them
 	-- {area:43} Wild Shore
 	["{area:43}: kill these as you meet them"] = "{area:43}: Töte diese, sobald sie dir begegnen",
-	-- {area:43} Wild Shore · {area:35} Booty Bay
-	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now."] = "Die Karten und Befehle liegen im Piratenlager an der {area:43}, gleich südlich von {area:35}; seine Säbelrassler laufen am Ufer entlang. Die Hexenmeister und Säbelrassler (41-43) liegen jetzt unter deiner Stufe.",
+	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
+	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
+	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks also drop {quest:95385} for {npc:260873}. Half-Buried Bottles also wash up along this beach: loot them until you find a {item:4098} for {npc:2634} on {area:297} just off the coast."] = "",
+	-- {quest:95385} Torn Mystical Scroll
+	-- plural, as words: Bloodsail Warlocks = {npc:1564} Bloodsail Warlock
+	["{quest:95385}, from the Bloodsail Warlocks"] = "",
+	-- {item:4098} Carefully Folded Note
+	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
+	["{item:4098}, from Half-Buried Bottles along the shore"] = "",
 
-	-- Step 23: The Bloodsail captains
+	-- Step 27: Princess Poobah
+	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
+	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "",
+
+	-- Step 29: The Bloodsail captains
 	["The Bloodsail captains"] = "Die Kapitäne der Blutsegelbukaniere",
-	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon
-	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "Die drei Blutsegel-Schiffe liegen vor der Küste direkt südlich von {area:35} vor Anker: {npc:2550} (45) und {npc:2548} (46) auf den näheren Decks, {npc:2546} (48) auf dem Flaggschiff, jeweils mit einer Besatzung von 42-45 Piraten. Schwimm hinaus, räum jedes Deck vom Rand aus und zieh einzeln.",
+	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
+	-- was: ["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "Die drei Blutsegel-Schiffe liegen vor der Küste direkt südlich von {area:35} vor Anker: {npc:2550} (45) und {npc:2548} (46) auf den näheren Decks, {npc:2546} (48) auf dem Flaggschiff, jeweils mit einer Besatzung von 42-45 Piraten. Schwimm hinaus, räum jedes Deck vom Rand aus und zieh einzeln."
+	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time, and pick up {quest:624} from the lower deck of one of the ships."] = "",
+	-- {quest:624} Cortello's Riddle
+	["{quest:624}, on a lower deck of one of the three ships"] = "",
 
-	-- Step 25: Naga Explorers
+	-- Step 31: Bloodsail Trunk
+	["Bloodsail Trunk"] = "",
+	-- {area:35} Booty Bay
+	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "",
+
+	-- Step 32: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "Forscher der Naga",
 	["Leave town by the tunnel and ride north along the coast past the Bloodsail camp: the naga comb the beaches beyond it and drop the reeds."] = "Verlass die Stadt durch den Tunnel und reite an der Küste nach Norden am Lager der Blutsegel vorbei: Die Naga durchkämmen die Strände dahinter und lassen das Schilf fallen.",
 
-	-- Step 26: Zanzil's village
+	-- Step 33: Zanzil's village
 	["Zanzil's village"] = "Zanzils Dorf",
 	-- {npc:2537} Chucky "Ten Thumbs"
 	["Ride on north along the coast to Zanzil's village. Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "Reite weiter an der Küste nach Norden zu Zanzils Dorf. Jeder Anhänger Zanzils kann die Mixtur fallen lassen; {npc:2537} läuft im Süden des Lagers umher.",
 
-	-- Step 27: Maury "Club Foot" Wilkins and Jon-Jon
+	-- Step 34: Maury "Club Foot" Wilkins and Jon-Jon
 	-- {npc:2535} Maury "Club Foot" Wilkins
 	["{npc:2535} and Jon-Jon"] = "{npc:2535} und Jon-Jon",
 	-- {npc:2535} Maury "Club Foot" Wilkins · {npc:2536} Jon-Jon the Crow
@@ -130,20 +193,20 @@ return {
 	-- {item:3925} Jon-Jon's Golden Spyglass · {npc:2536} Jon-Jon the Crow
 	["{item:3925}, from {npc:2536}"] = "{item:3925}, von {npc:2536}",
 
-	-- Step 28: Gorilla hills
+	-- Step 35: Gorilla hills
 	["Gorilla hills"] = "Gorillahügel",
 	-- {area:35} Booty Bay · {npc:1449} Witch Doctor Unbagwa
 	-- plural, as words: Gorilla Fangs = {item:2799} Gorilla Fang · Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["Ride back south-east to the Mistvale gorilla hills above {area:35}. {npc:1449} sits among the gorillas: take ten Gorilla Fangs from the Elder Mistvale Gorillas first."] = "Reite zurück nach Südosten zu den Gorillahügeln des Nebeltals oberhalb von {area:35}. {npc:1449} sitzt zwischen den Gorillas: Hol dir zuerst zehn Gorillafangzähne von den Alten Nebeltalgorillas.",
 
-	-- Step 29: Unbagwa's ritual
+	-- Step 36: Unbagwa's ritual
 	["Unbagwa's ritual"] = "Unbagwas Ritual",
 	-- {npc:1514} Mokk the Savage
-	["Hand in the fangs and stay: three waves of gorillas come, {npc:1514} last.\nCareful: three waves of gorillas come one after another with little rest between, then {npc:1514}. Start at full health and mana, and stay near Unbagwa. Some classes find it hard alone: a friend makes it easy."] = "Gib die Fangzähne ab und bleib da: Drei Wellen Gorillas kommen, {npc:1514} zuletzt.\nVorsicht: Drei Wellen Gorillas kommen kurz hintereinander, danach {npc:1514}. Fang mit voller Gesundheit und vollem Mana an und bleib in Unbagwas Nähe. Manche Klassen tun sich allein schwer: Mit einem Freund ist es einfach.",
+	["Hand in the fangs and stay: three waves of gorillas (41-42) come, {npc:1514} (44) last.\nCareful: three waves come back to back with little rest between: start at full health and mana near Unbagwa."] = "",
 	-- {npc:1449} Witch Doctor Unbagwa · {area:1742} Spirit Den
 	["{npc:1449}, inside {area:1742}"] = "{npc:1449}, in {area:1742}",
 
-	-- Step 31: Booty Bay
+	-- Step 38: Booty Bay
 	["Ride back down to town."] = "Reite zurück hinunter in die Stadt.",
 	-- {npc:2616} Privateer Groy
 	["for {npc:2616} in Theramore: keep it, the Un'Goro guide lands there"] = "für {npc:2616} in Theramore: Behalte es, der Un'Goro-Guide endet dort",
@@ -151,15 +214,15 @@ return {
 	["{npc:2498}'s next Zanzil errand starts in {zone:1441}: skip it."] = "{npc:2498}s nächster Zanzil-Auftrag beginnt in {zone:1441}: Überspring ihn.",
 	["MacKinley's next task sends you after elite ogres: skip it."] = "MacKinleys nächster Auftrag schickt dich zu Elite-Ogern: Überspring ihn.",
 
-	-- Step 32: Fin Fizracket
+	-- Step 39: Fin Fizracket
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, by the inn"] = "{npc:2486}, am Gasthaus",
 
-	-- Step 33: Monogrammed Sash
+	-- Step 41: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {quest:8552} braucht eine Gruppe von 2. Überspring sie, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.",
 
-	-- Step 37: Negolash's bait
+	-- Step 45: Negolash's bait
 	-- {npc:1494} Negolash
 	["{npc:1494}'s bait"] = "der Köder von {npc:1494}",
 	-- {npc:1494} Negolash · {quest:619} Enticing Negolash · {area:35} Booty Bay · {item:4595} Junglevine Wine · {npc:2832} Nixxrax Fillamug
@@ -170,7 +233,7 @@ return {
 	-- {object:2289} Ruined Lifeboat · {npc:1494} Negolash
 	["{object:2289}: the food goes in, {npc:1494} comes"] = "{object:2289}: das Essen hinein, {npc:1494} kommt",
 
-	-- Step 38: Facing Negolash
+	-- Step 46: Facing Negolash
 	-- {npc:1494} Negolash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "Das sind Elite-Mobs: Eine Gruppe wird empfohlen, such dir Mitspieler dafür. {npc:1494} (Elite der Stufe 52) braucht eine Gruppe von 2. Überspring ihn, wenn du allein bist: Die Route lässt dich die Erfahrung wieder erfarmen.",
 
@@ -187,9 +250,12 @@ return {
 	-- ["Fly to {area:42}"] = "Flieg nach {area:42}",
 	-- ["Fly to {area:442}"] = "Flieg nach {area:442}",
 	-- ["Fly to {area:69}"] = "Flieg nach {area:69}",
+	-- ["Group quest: {quest:348} ends at {npc:1449} in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then {npc:1514} (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along."] = "Gruppenquest: {quest:348} endet bei {npc:1449} im Nebeltal. Übergib ihm zehn Gorillafangzähne, und er ruft drei Wellen Gorillas (41-42), eine nach der anderen, dann {npc:1514} (44). In den Aufzeichnungen der Spieler starben 12 der 27, die ihn begannen, dort. Nimm ihn, wenn ein Freund oder zwei mit dir sind.",
+	-- ["Hand in the fangs and stay: three waves of gorillas come, {npc:1514} last.\nCareful: three waves of gorillas come one after another with little rest between, then {npc:1514}. Start at full health and mana, and stay near Unbagwa. Some classes find it hard alone: a friend makes it easy."] = "Gib die Fangzähne ab und bleib da: Drei Wellen Gorillas kommen, {npc:1514} zuletzt.\nVorsicht: Drei Wellen Gorillas kommen kurz hintereinander, danach {npc:1514}. Fang mit voller Gesundheit und vollem Mana an und bleib in Unbagwas Nähe. Manche Klassen tun sich allein schwer: Mit einem Freund ist es einfach.",
 	-- ["Hearth to {area:144}. The {zone:1427} guide starts at {area:1446}: from here, ride south into the {zone:1418}, west past the Horde town of {area:340} and up the trail into the gorge."] = "Ruhestein nach {area:144}. Der Guide für {zone:1427} beginnt an der {area:1446}: Reite von hier nach Süden ins {zone:1418}, nach Westen an der Hordestadt {area:340} vorbei und den Pfad hinauf in die Schlucht.",
 	-- ["Hearth to {area:348}."] = "Ruhestein nach {area:348}.",
 	-- ["Hearthstone on cooldown? Ride back north-west."] = "Ruhestein noch nicht bereit? Reite zurück nach Nordwesten.",
+	-- ["On the way back to {area:348}: the lost gryphon eggs lie in the hills just east of the aviary."] = "Auf dem Rückweg nach {area:348}: Die verlorenen Greifeneier liegen in den Hügeln gleich östlich des Greifenhorsts.",
 	-- ["Portal to {zone:1438}"] = "Portal nach {zone:1438}",
 	-- ["Ride back east to {area:1438} and fly to {area:144}."] = "Reite zurück nach Osten zur {area:1438} und flieg nach {area:144}.",
 	-- ["Ride back north to Ironband's camp."] = "Reite zurück nach Norden zu Ironbands Lager.",
@@ -200,16 +266,21 @@ return {
 	-- ["Ride on east along the road to the keep first: the {item:6091} expires an hour after {area:42}."] = "Reite zuerst weiter nach Osten auf der Straße zur Burg: Die {item:6091} verfällt eine Stunde nach {area:42}.",
 	-- ["Ride south through the pass into the {area:3}' northern edge: the Stonevault troggs dig outside {area:1517} there. The carved urns and the magenta mushroom clusters sit in their caves and tunnels, outside the dungeon itself."] = "Reite nach Süden durch den Pass zum Nordrand des Gebiets {area:3}: Dort graben die Steingrufttroggs vor {area:1517}. Die verzierten Urnen und die magentafarbenen Pilzbüschel liegen in ihren Höhlen und Tunneln, außerhalb des Dungeons selbst.",
 	-- ["Ride south-east to the {area:355}, the stepped Vilebranch temple in the south of the {zone:1425}, and climb to the top. Qiaga and {npc:8636} (elite, 50) stand up there: touch the top and come straight back down."] = "Reite nach Südosten zum Ort {area:355}, dem gestuften Tempel der Vilebranch im Süden des {zone:1425}, und steig ganz nach oben. Qiaga und {npc:8636} (Elite, 50) stehen dort oben: Berühre die Spitze und komm sofort wieder herunter.",
+	-- ["Ride south-east to the {area:355}, the stepped Vilebranch temple in the south of the {zone:1425}, and climb to the top. Qiaga and {npc:8636} (elite, 50) stand up there: touch the top and come straight back down.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636}, along with several Vilebranch Soothsayers. The soothsayers cast spells and are linked to the rest of the group."] = "Reite nach Südosten zum {area:355}, dem Stufentempel der Vilebranch im Süden von {zone:1425}, und steig ganz nach oben. Qiaga und {npc:8636} (Elite, 50) stehen dort oben: Berühre die Spitze und komm direkt wieder herunter.\nVorsicht: Elite-Trolle bewachen die oberste Plattform, darunter {npc:7996} und {npc:8636}, zusammen mit mehreren Sterndeutern der Vilebranch. Die Sterndeuter wirken Zauber und sind mit dem Rest der Gruppe verbunden.",
 	-- ["Ride west: Starving Snickerfangs roam the dry hills just south of the bloodmages' camp; Scorpok Stingers (level 50) scuttle across the middle of the north. {npc:5982} vultures circle over all of it. Pull one at a time."] = "Reite nach Westen: Verhungernde Kicherfänge streifen durch die trockenen Hügel gleich südlich des Lagers der Blutmagier; Skorpokstecher (Stufe 50) krabbeln durch die Mitte des Nordens. Geier ({npc:5982}) kreisen über allem. Zieh einen nach dem anderen.",
 	-- ["Ride west: Starving Snickerfangs roam the dry hills just south of the bloodmages' camp; Scorpok Stingers (level 50) scuttle across the middle of the north. {npc:5982} vultures circle over all of it. Pull one at a time.\nAshmane Boars and Redstone Basilisks share the slopes south-west of the keep. Keep clear of the Helboars further south: they are level 52.\nCareful: Scorpok Stingers use {spell:5416}; {npc:8301} adds Knockdown.\nCareful: two elites roam here: {npc:221740} (50) in the middle of the zone around 44,34, and {npc:247015} (55) on the ridge around 39,32. When you see one, hunt somewhere else."] = "Reite nach Westen: Starving Snickerfangs streifen durch die trockenen Hügel direkt südlich des Lagers der Blutmagier; Scorpok Stingers (Stufe 50) huschen durch die Mitte des Nordens. {npc:5982}-Geier kreisen über allem. Zieh einzeln.\nAshmane Boars und Redstone Basilisks teilen sich die Hänge südwestlich der Festung. Halte dich von den Helboars weiter südlich fern: Sie sind Stufe 52.\nVorsicht: Scorpok Stingers benutzen {spell:5416}; {npc:8301} fügt Niederschlagen hinzu.\nVorsicht: Hier streifen zwei Elites umher: {npc:221740} (50) in der Mitte des Gebiets bei etwa 44,34 und {npc:247015} (55) auf dem Grat bei etwa 39,32. Wenn du einen siehst, jag woanders.",
 	-- ["Scorpoks and snickerfangs"] = "Skorpoks und Kicherfänge",
 	-- ["Step through the portal into {zone:1457}. The Temple of the Moon is in the south of the city."] = "Geh durch das Portal nach {zone:1457}. Der Tempel des Mondes liegt im Süden der Stadt.",
 	-- ["Temple of the Moon"] = "Der Tempel des Mondes",
+	-- ["The Vilebranch Soothsayers (46-47) walk the ground around the foot of the {area:355}: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them: pick those up too. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's south-east side: take the Soothsayers on its west side, away from them, and stay off the altar."] = "Die Sterndeuter der Vilebranch (46-47) streifen über das Gelände am Fuß von {area:355}: ihre Toteme sind für Maret Firetend, und weitere Toteme der Vilebranch liegen am Boden unter ihnen: heb auch diese auf. Vorsicht: {npc:7996} und {npc:8636} (50, Elite) stehen an der Südostseite des Altars: nimm die Sterndeuter an seiner Westseite, fern von ihnen, und betrete den Altar nicht.",
 	-- ["The Vilebranch Soothsayers (46-47) walk the ground around the foot of the {area:355}: their totems are for Maret Firetend. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's south-east side: take the Soothsayers on its west side, away from them, and stay off the altar."] = "Die Sterndeuter der Vilebranch (46-47) laufen rund um den Fuß des {area:355}: Ihre Totems sind für Maret Firetend. Vorsicht: {npc:7996} und {npc:8636} (50, Elite) stehen an der Südostseite des Altars: Nimm dir die Sterndeuter auf seiner Westseite vor, weg von ihnen, und bleib vom Altar runter.",
 	-- ["The bloodmages"] = "Die Blutmagier",
 	-- ["The bloodmages' camp is the first stop beside the road into the {zone:1419}, north-west of {area:1438}."] = "Das Lager der Blutmagier ist der erste Halt neben der Straße ins {zone:1419}, nordwestlich von {area:1438}.",
 	-- ["The bloodmages' second tier pays for the same parts with a buff item and no experience: skip it."] = "Die zweite Stufe der Blutmagier bezahlt dieselben Teile mit einem Buff-Gegenstand und ohne Erfahrung: Überspring sie.",
+	-- ["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now."] = "Die Karten und Befehle liegen im Piratenlager an der {area:43}, gleich südlich von {area:35}; seine Säbelrassler laufen am Ufer entlang. Die Hexenmeister und Säbelrassler (41-43) liegen jetzt unter deiner Stufe.",
 	-- ["The druid trainers stand in the Enclave; {zone:1455} has none"] = "Die Druidenlehrer stehen in der Enklave; {zone:1455} hat keine",
+	-- ["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Der Roboter sitzt am Flussanfang westlich von {area:351}. Eskortiere ihn nach Osten bis zur Küste jenseits des {area:307}, dann reite zurück nach Westen zu {area:348}; seine Belohnung wartet bei {npc:7406} in {area:35}, später in diesem Führer.\nVorsicht: Während der Eskorte erscheinen zwei Hinterhalte: zuerst drei Wildkin Owlbeasts, dann drei Trolle. Vor jedem hält der Roboter an und kündigt an, dass er Gefahr spürt. Schleime, getarnte Wölfe und eine große Schildkröte entlang des Weges können sich an Kämpfen beteiligen, und sie respawnen, selbst wenn man sie vorher beseitigt hat.",
+	-- ["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "Die drei Blutsegel-Schiffe liegen vor der Küste direkt südlich von {area:35} vor Anker: {npc:2550} (45) und {npc:2548} (46) auf den näheren Decks, {npc:2546} (48) auf dem Flaggschiff, jeweils mit einer Besatzung von 42-45 Piraten. Schwimm hinaus, räum jedes Deck vom Rand aus und zieh einzeln.",
 	-- ["The {area:1517} dig"] = "Die Ausgrabung bei {area:1517}",
 	-- ["for {quest:2990} at {area:1438}, later"] = "für {quest:2990} in der {area:1438}, später",
 	-- ["the book on her table"] = "das Buch auf ihrem Tisch",
@@ -229,6 +300,7 @@ return {
 	-- ["{npc:7744}: the last guide binds here, so this usually ticks at once"] = "{npc:7744}: Der letzte Guide bindet dich hier, daher ist das meist sofort abgehakt",
 	-- ["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907} steht oben, über {npc:7916}: Geh drinnen nach oben, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- ["{npc:7907}'s next errand goes to {zone:1446}: skip it."] = "{npc:7907}s nächster Auftrag führt nach {zone:1446}: Überspring ihn.",
+	-- ["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: pick them up as you ride between the altar and {area:351}."] = "Die Wildekinfedern für {npc:7916} liegen überall im {zone:1425} am Boden, südlich und östlich von {area:348}, wo die Eulenbestien umherstreifen: Heb sie auf, während du zwischen dem Altar und {area:351} hin und her reitest.",
 	-- ["{npc:7916}: keep it, the feathers come at the end of the {zone:1428} guide"] = "{npc:7916}: Behalte sie, die Federn kommen am Ende des Guides für {zone:1428}",
 	-- ["{npc:8022}' next task, {item:9471}, is a {area:978} quest: skip it."] = "Die nächste Aufgabe von {npc:8022}, {item:9471}, ist eine Quest für {area:978}: Überspring sie.",
 	-- ["{quest:2990}, at the top of the keep"] = "{quest:2990}, oben in der Burg",

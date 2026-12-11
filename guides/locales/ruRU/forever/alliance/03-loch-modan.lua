@@ -48,6 +48,10 @@ return {
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "Идите на восток вдоль плотины, спуститесь по восточной рампе, затем вернитесь на запад вдоль подошвы плотины со стороны суши: два сапера из клана Черного Железа охраняют бочку. Убейте их, затем откройте бочку: это завершит задание и начнёт следующее.",
 
+	-- Step 10: Stonewrought Dam
+	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
+	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
+
 	-- Step 11: The loch
 	["The loch"] = "Лох",
 	-- {object:665289} Discarded Fishing Toolbox · {area:144} Thelsamar · {item:278051} Monogrammed Silver Hair Clip
@@ -119,9 +123,11 @@ return {
 	-- Step 24: Mountaineer Ylva
 	-- {npc:269185} Headsplitter · {zone:1418} Badlands
 	-- plural, as words: Stonevault Cave Hunters = {npc:4856} Stonevault Cave Hunter
-	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Южнее Телсамара Йлва лежит мертвой у входа в троггскую пещеру. Возьмите её знамя, поднимите его рядом с ней и удерживайте точку: трогги идут волнами с обеих сторон, затем {npc:269185}.\nОсторожно: охотники из племени Каменного Свода (36, элита) держат перевал сразу южнее Йлвы, по дороге в {zone:1418}: оставайтесь у знамени и не гонитесь за троггами на юг.",
+	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "",
 	-- {item:253247} Banner of Ironforge · {npc:269185} Headsplitter
-	["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "",
+	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "",
+	-- {npc:269185} Headsplitter
+	["{npc:269185}, pulled north away from the pass"] = "",
 
 	-- Step 25: The tunnel post
 	["The tunnel post"] = "Пост у туннеля",
@@ -435,5 +441,6 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Назад к {area:442} за южными петлями {zone:1439}: грифон в {zone:1453}, затем корабль из гавани. Камень возврата готов (привязан в {area:442} с первого визита в {zone:1439})? Используйте его: эти шаги сбрасываются, как только вы окажетесь в {zone:1439}.",
 	-- ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "Никакого Братства Справедливости от Вайли (оно начинается с письма {npc:234} в {zone:1436}): пропустите {zone:1436}. На север по дороге от {area:87} к {zone:1453}: {npc:466} сидит на коне на дальнем конце моста снаружи главных ворот. Затем грифоны в {object:2096}, назад к {area:69}.",
+	-- ["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Южнее Телсамара Йлва лежит мертвой у входа в троггскую пещеру. Возьмите её знамя, поднимите его рядом с ней и удерживайте точку: трогги идут волнами с обеих сторон, затем {npc:269185}.\nОсторожно: охотники из племени Каменного Свода (36, элита) держат перевал сразу южнее Йлвы, по дороге в {zone:1418}: оставайтесь у знамени и не гонитесь за троггами на юг.",
 	-- ["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}."] = "{npc:332} наверху в здании СИ:7 в {object:2100}: лестницу поначалу трудно заметить. {npc:466} сидит на коне на дальнем конце моста снаружи главных ворот, затем назад к грифонам в {object:2096}.",
 }

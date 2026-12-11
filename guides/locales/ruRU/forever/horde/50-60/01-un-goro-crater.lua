@@ -29,36 +29,31 @@ return {
 	-- {npc:271301} Power Crystal · {quest:3761} Un'Goro Soil · {quest:4496} Bungle in the Jungle
 	["From here on pick up every {npc:271301} (blue, green, red, yellow) and every {quest:3761} pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry {quest:4496}."] = "Отсюда собирайте все {npc:271301} (синие, зеленые, красные, желтые) и все кучи земли ({quest:3761}) по пути: 20 для Хамуула и еще 5 для Пестычинса, если у вас есть {quest:4496}.",
 
-	-- Step 4: Lakkari Tar Pits
-	-- {item:11834} Super Sticky Tar
-	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lords = {npc:6519} Tar Lord
-	["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}. Careful: the Lurkers reach 54 and the Tar Lords stand among them: take the Tar Beasts (50-51) and Creepers (51-52)."] = "Смоляные ямы – чуть к югу от лагеря. {item:11834} падает со смоляных тварей, скрытней и ползунов. Осторожно: скрытни доходят до 54-го уровня, а среди них стоят смоляные господины: бейте смоляных тварей (50-51) и ползунов (51-52).",
-
-	-- Step 5: Pterrordax
+	-- Step 4: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
 	["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "Жутедактили ({npc:9166}, 50-52) летают над востоком кратера, от склонов под лагерем на юг; их перепончатая чешуя — для персонажа {npc:9998}, а табличка ({npc:9997}) просит десять из них. Бесноватых жутедактилей ({npc:9167}) над западом оставьте для маршрута по пилонам.",
 
-	-- Step 6: Power Crystals and soil
+	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
 	["Power Crystals and soil"] = "Кристаллы силы и земля",
 	-- {area:537} Fire Plume Ridge
 	["The crystal clusters stand all over the crater, many around {area:537}. Take a few extra of each colour for the pylons."] = "Кристаллы растут по всему кратеру, много – вокруг места {area:537}. Возьмите по несколько лишних каждого цвета для пилонов.",
 
-	-- Step 7: Lakkari Tar Pits: kill these as you meet them
+	-- Step 6: Lakkari Tar Pits: kill these as you meet them
 	-- {area:538} Lakkari Tar Pits
 	["{area:538}: kill these as you meet them"] = "{area:538}: убивайте их по пути",
 	-- {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:8659} Jes'rimon
 	-- plural, as words: Bloodpetal Flayers = {npc:6510} Bloodpetal Flayer · Dinosaur Bones = {item:11114} Dinosaur Bone · Elder Diemetradons = {npc:9164} Elder Diemetradon · Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper
 	["Ride south-west to {area:537}, the volcano in the middle of the crater. Bloodpetal Flayers grow around its foot.\nSouth of the hot springs, Dinosaur Bones lie on the ground among the Stegodons and drop from the Diemetradons nearby, which also carry the scales {npc:9998} wants. Careful: the Stegodons are elites (52-53): pick the bones up around them, don't pull them; the Elder Diemetradons are 53-55, take the smaller ones. Ravasaurs hunt in packs in the south-west: their claws are for {npc:8659}, and now and then one carries a Mangled Journal (a rare drop: take its quest only if you get one). Avoid Gruff, a level 57 Stegodon.\nRide south-west along the western cliffs. Bloodpetal Trappers grow in the jungle there. Careful: the biggest Trappers are 53: pull them one at a time."] = "Езжайте на юго-запад: {area:537}, вулкан в центре кратера. У его подножия растут кровоцветы-живодеры.\nК югу от горячих источников кости динозавров лежат на земле среди стегодонов и падают с деметродонов рядом, у которых также чешуя для персонажа {npc:9998}. Осторожно: стегодоны — элита (52-53): собирайте кости вокруг них, не агрите их; старые деметродоны — 53-55, бейте тех, что поменьше. Равазавры охотятся стаями на юго-западе: их когти – для персонажа {npc:8659}, а иногда с них падает истрепанный дневник (редкая добыча: берите задание, только если он выпадет). Избегайте Граффа – стегодона 57-го уровня.\nЕзжайте на юго-запад вдоль западных утесов. Там в джунглях растут кровоцветы-звероловы. Осторожно: самые крупные звероловы — 53-го уровня: вытягивайте по одному.",
 
-	-- Step 8: Research Equipment
+	-- Step 7: Research Equipment
 	["The expedition's lost equipment lies in the south-west jungle."] = "Потерянное снаряжение экспедиции лежит в юго-западных джунглях.",
 
-	-- Step 9: The Slithering Scar
+	-- Step 8: The Slithering Scar
 	-- plural, as words: Gorishi Workers = {npc:6552} Gorishi Worker
 	["Careful: Gorishi Workers that drop below 45% health have a 50% chance to call for help from allies within 25 yd. The Hive Guards (54) and the Queen stand inside the hive: work the Workers and Wasps outside it."] = "Осторожно: рабочие из улья Гориши при здоровье ниже 45% с шансом 50% зовут на помощь союзников в радиусе 25 м. Стражи улья (54) и королева — внутри улья: бейте рабочих и ос снаружи.",
 
-	-- Step 11: Stegodons and ravasaurs
+	-- Step 10: Stegodons and ravasaurs
 	["Stegodons and ravasaurs"] = "Стегодоны и равазавры",
 	-- {item:11116} A Mangled Journal
 	["{item:11116}, a rare drop"] = "{item:11116}, редкая добыча",
@@ -68,7 +63,7 @@ return {
 	-- {quest:87494} Microcrystal Contamination · {npc:9619} Torwa Pathfinder
 	["Use the scale to start {quest:87494}, for {npc:9619}"] = "Используйте чешую, чтобы начать {quest:87494}, для NPC {npc:9619}",
 
-	-- Step 12: Torwa Pathfinder
+	-- Step 11: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
 	["{npc:9619} camps in the south-east corner of the crater."] = "{npc:9619} стоит лагерем в юго-восточном углу кратера.",
 	-- {npc:9619} Torwa Pathfinder · {quest:87492} Uncanny Crystal
@@ -76,36 +71,36 @@ return {
 	-- {npc:9619} Torwa Pathfinder · {quest:4289} The Apes of Un'Goro
 	["{npc:9619}: {quest:4289}, the gorillas of the north-east plateau on the pylon loop"] = "{npc:9619}: {quest:4289}, гориллы северо-восточного плато на маршруте по пилонам",
 
-	-- Step 13: Torwa Pathfinder
+	-- Step 12: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder · {quest:87494} Microcrystal Contamination
 	["{npc:9619}: {quest:87494}, if the scale dropped"] = "{npc:9619}: {quest:87494}, если чешуя выпала",
 
-	-- Step 14: Fresh Threshadon Carcass
+	-- Step 13: Fresh Threshadon Carcass
 	-- {item:280417} Damaged Blue Crystal · {npc:9619} Torwa Pathfinder
 	["North of Torwa, a dead Threshadon lies by the water. The {item:280417} lies on the ground a short ride west of {npc:9619}'s camp."] = "К северу от Торвы у воды лежит мертвый молотильщик. {item:280417} лежит на земле недалеко к западу от лагеря ({npc:9619}).",
 
-	-- Step 16: Lar'korwi Mates
+	-- Step 15: Lar'korwi Mates
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates"] = "Самки Лар'корви",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "",
 
-	-- Step 17: A Wrecked Raft
+	-- Step 16: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "Плот лежит на берегу юго-восточного озера; небольшой рюкзак – в воде рядом.",
 	["Underwater"] = "Под водой",
 
-	-- Step 19: Lashers and Threshers
+	-- Step 18: Lashers and Threshers
 	["Lashers and Threshers"] = "Хлыстуны и крепкозубы",
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
 	["Ride north along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "Езжайте на север вдоль восточной части. Джунгли полны кровоцветов-хлыстунов и крепкозубов.",
 
-	-- Step 20: Un'Goro Crater: kill these as you meet them
+	-- Step 19: Un'Goro Crater: kill these as you meet them
 	-- {zone:1449} Un'Goro Crater
 	["{zone:1449}: kill these as you meet them"] = "{zone:1449}: убивайте их по пути",
 	["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "Ящик экспедиции стоит в заброшенном лагере в восточных джунглях.",
 
-	-- Step 21: Marshal's Refuge
+	-- Step 20: Marshal's Refuge
 	-- {npc:9998} Shizzle
 	["{npc:9998}, at the entrance"] = "{npc:9998}, у входа",
 	-- {npc:9117} J.D. Collie
@@ -114,6 +109,11 @@ return {
 	["{npc:9997}, beside the flight master: {npc:9999} is found at the end of this loop"] = "",
 	-- {npc:9118} Larion · {quest:4147} Marvon's Workshop · {npc:8737} Linken
 	["Keep {npc:9118}'s {quest:4147} and {npc:8737}'s letter for later guides."] = "Сохраните задание {quest:4147} ({npc:9118}) и письмо ({npc:8737}) для следующих руководств.",
+
+	-- Step 21: Lakkari Tar Pits
+	-- {item:11834} Super Sticky Tar
+	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lurkers = {npc:6518} Tar Lurker · Tar Lords = {npc:6519} Tar Lord
+	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "",
 
 	-- Step 22: Northern Pylon
 	["Northern Pylon"] = "Северный пилон",
@@ -346,22 +346,30 @@ return {
 	-- {npc:10879} Harbinger Balthazad · {object:36078} Trade Quarter
 	["{npc:10879}, the {object:36078}, beside the bat master"] = "{npc:10879}, {object:36078}, рядом с распорядителем полетов",
 
-	-- Step 75: Oran Snakewrithe
+	-- Step 75: Genavie Callow
+	-- {quest:1164} To Steal From Thieves · {npc:4486} Genavie Callow
+	["Only if you still carry {quest:1164} from Arathi: {npc:4486} stands beside the flight master."] = "",
+
+	-- Step 76: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter
 	["{npc:7825} stands in the {object:36082}."] = "{npc:7825} стоит здесь: {object:36082}.",
 
-	-- Step 76: Oran Snakewrithe
+	-- Step 77: Oran Snakewrithe
 	-- {quest:2995} Lines of Communication · {object:144073} Highvale Report · {area:350} Quel'Danil Lodge · {zone:1425} The Hinterlands · {zone:1419} Blasted Lands
 	["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "Работа задания {quest:2995} не входит в этот гайд: сожгите {object:144073}, записи и отчеты в лагерях эльфов вокруг места {area:350}, в гайде «{zone:1425} и {zone:1419}» (его шаг «Высокодолье»). Загрузите тот гайд ради стрелок.",
 
-	-- Step 77: Undercity
-	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
-	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "",
+	-- Step 78: Apothecary Zinge
+	-- {quest:864} Return to Apothecary Zinge
+	["Only if you carry {quest:864} from Tanaris Field Sampling."] = "",
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, near Cuely in the Apothecarium"] = "",
 
-	-- Step 79: The Bulwark
+	-- Step 79: Undercity
+	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "",
+
+	-- Step 81: The Bulwark
 	-- {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {area:152} The Bulwark
 	["Leave the {zone:1458} and ride east along the road through {zone:1420} to the {area:152}, the Forsaken fort on the border."] = "Покиньте город {zone:1458} и езжайте на восток по дороге через край {zone:1420} к {area:152} – форту Отрекшихся на границе.",
 	-- {quest:5405} Argent Dawn Commission
@@ -369,11 +377,11 @@ return {
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries · {quest:5096} Scarlet Diversions
 	["{item:12814}, from the {object:176092} next to Derrington: {quest:5096}, done on the way back"] = "{item:12814}, из места {object:176092} рядом с Деррингтоном: {quest:5096}, выполняется на обратном пути",
 
-	-- Step 80: Scarlet forward camp
+	-- Step 82: Scarlet forward camp
 	["Scarlet forward camp"] = "Передовой лагерь Алого ордена",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
 
-	-- Step 81: Janice Felstone
+	-- Step 83: Janice Felstone
 	-- {npc:10778} Janice Felstone
 	["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "Вернитесь немного на запад к ферме Фелстоунов – первой ферме у дороги; {npc:10778} ждет в доме.",
 	["Upstairs"] = "Наверху",
@@ -445,6 +453,7 @@ return {
 	-- ["The next guide starts here, at the chapel's flight master."] = "Следующее руководство начинается здесь, у распорядителя полетов часовни.",
 	-- ["The silithid hive fills the south of the crater. Gorishi wasps and workers drop the scent gland; use the Scraping Vial on the egg mass inside the first chamber. The Hive Queen at the bottom is an elite boss: stay out of her chamber. {npc:9166} nest on the cliffs above the hive; their scales are for {npc:9998}."] = "Улей силитидов занимает юг кратера. С ос и рабочих из улья Гориши падает пахучая железа; используйте склянку для соскобов на кладке яиц в первой камере. Матка улья внизу – элитный босс: не заходите в ее камеру. Монстры {npc:9166} гнездятся на скалах над ульем; их чешуя – для персонажа {npc:9998}.",
 	-- ["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}."] = "Смоляные ямы – чуть к югу от лагеря. {item:11834} падает со смоляных тварей, скрытней и ползунов.",
+	-- ["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}. Careful: the Lurkers reach 54 and the Tar Lords stand among them: take the Tar Beasts (50-51) and Creepers (51-52)."] = "Смоляные ямы – чуть к югу от лагеря. {item:11834} падает со смоляных тварей, скрытней и ползунов. Осторожно: скрытни доходят до 54-го уровня, а среди них стоят смоляные господины: бейте смоляных тварей (50-51) и ползунов (51-52).",
 	-- ["The wooden sign beside {npc:9997}"] = "Деревянная табличка рядом с {npc:9997}",
 	-- ["The {object:164867} poster"] = "Плакат «{object:164867}»",
 	-- ["Theodora's next errand goes to Lotwil east of town and then into {area:1584}: skip it."] = "Следующее поручение Теодоры ведет к Лотвилю к востоку от города, а затем сюда: {area:1584}: пропустите.",

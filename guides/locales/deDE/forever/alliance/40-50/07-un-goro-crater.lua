@@ -8,7 +8,8 @@
 return {
 	-- Guide
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan
-	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Zuerst {zone:1446} (Abgaben in {area:976}), dann hinein nach Un'Goro. Für Charaktere der Stufe 49 bis 50, aber die meisten Quests hier sind Stufe 51-53: mit Absicht, wegen ihrer Erfahrung. Dieser erste Besuch bleibt in der Osthälfte des Kraters, wo die Bestien 48-52 sind, also zieh sie einzeln; die Pylonen, die Knochen und der Bau warten auf den späteren Un'Goro-Besuch mit etwa 54.",
+	-- was: ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Zuerst {zone:1446} (Abgaben in {area:976}), dann hinein nach Un'Goro. Für Charaktere der Stufe 49 bis 50, aber die meisten Quests hier sind Stufe 51-53: mit Absicht, wegen ihrer Erfahrung. Dieser erste Besuch bleibt in der Osthälfte des Kraters, wo die Bestien 48-52 sind, also zieh sie einzeln; die Pylonen, die Knochen und der Bau warten auf den späteren Un'Goro-Besuch mit etwa 54."
+	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "",
 
 	-- Step 1: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -19,29 +20,30 @@ return {
 	-- {npc:2616} Privateer Groy
 	["{npc:2616} stands on the docks where the boat lands."] = "{npc:2616} steht an den Docks, wo das Schiff anlegt.",
 
-	-- Step 4: Fly to Ratchet
-	-- {area:392} Ratchet
-	["Fly to {area:392}"] = "Flieg nach {area:392}",
-	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan
-	["{npc:7771}'s {item:10556} stands in {area:392}: fly there first, then on to {area:976}."] = "{npc:7771}s {item:10556} steht in {area:392}: Flieg zuerst dorthin und dann weiter nach {area:976}.",
-	["Theramore flight master"] = "Flugmeister von Theramore",
+	-- Step 4: Overdue Package
+	-- {object:174728} Damaged Crate · {item:11724} Overdue Package
+	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}."] = "",
 
-	-- Step 5: The Stone Circle
-	-- {quest:3444} The Stone Circle
-	["{quest:3444} stands on the hill just south-west of the flight master."] = "{quest:3444} steht auf dem Hügel direkt südwestlich des Flugmeisters.",
+	-- Step 5: Bloodfen Burrow
+	-- {area:498} Bloodfen Burrow · {object:2555} Musty Scroll · {zone:1425} Hinterlands
+	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "",
 
 	-- Step 6: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "Flieg nach {area:976}",
-	-- {area:392} Ratchet
-	["{area:392} flight master"] = "Flugmeister in {area:392}",
+	["Theramore flight master"] = "Flugmeister von Theramore",
 
-	-- Step 8: Gadgetzan
+	-- Step 7: Gadgetzan
 	-- {area:976} Gadgetzan
 	["The flight lands in {area:976}."] = "Der Flug landet in {area:976}.",
 
-	-- Step 9: Marin Noggenfogger
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Das hast du beim früheren Besuch der Route hier verpasst: Es kommt jetzt zuerst. Es geht schnell und öffnet die Quests danach.",
+	-- Step 8: Sprinkle
+	-- {npc:7583} Sprinkle · {item:8526} Violet Tragan · {zone:1425} Hinterlands
+	["Hand {npc:7583} the {item:8526} from the {zone:1425} lake."] = "",
+
+	-- Step 9: Delivery for Marin
+	-- {npc:7583} Sprinkle · {npc:7564} Marin Noggenfogger
+	["Take {npc:7583}'s delivery right beside her to {npc:7564}."] = "",
 
 	-- Step 11: The Noxious Lair
 	-- {npc:4196} Silithid Swarm
@@ -59,7 +61,7 @@ return {
 	["{quest:3362}: kill these as you meet them"] = "{quest:3362}: Töte diese, sobald sie dir begegnen",
 	-- {quest:3362} Thistleshrub Valley
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
-	["Ride west into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "Reite nach Westen ins {quest:3362}. Die Tausammler droppen die Drüsen; nur manche sind voll, also behalte die gefüllte. Knorrige Distelwandler und Wurzelformer teilen sich das Tal.\nVorsicht: Die Distelwandler laufen viel umher, du ziehst leicht zusätzliche Mobs.",
+	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "",
 
 	-- Step 14: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn
@@ -67,38 +69,32 @@ return {
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, drinnen",
 
-	-- Step 15: Broken Pillar
-	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:10556} Stone Circle
-	["On the ride south, {npc:7771}'s dig camp stands at the {area:1938}: hand him the {item:10556}."] = "Auf dem Ritt nach Süden steht {npc:7771}s Grabungslager am {area:1938}: Gib ihm den {item:10556}.",
-	-- {npc:7771} Marvon Rivetseeker · {area:1417} Sunken Temple
-	["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "{npc:7771}'s nächste Aufgabe, Into the Depths, ist in {area:1417}: überspringe es.",
-
-	-- Step 16: The Gaping Chasm
+	-- Step 15: The Gaping Chasm
 	-- {area:1938} Broken Pillar · {area:981} The Gaping Chasm
 	["Ride south past the {area:1938} to the {area:981}, the Hazzali tunnels; Scrimshank's gear lies deep inside.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "Reite südlich am {area:1938} vorbei zum {area:981}, den Tunneln der Hazzali; die Ausrüstung von Scrimshank liegt tief drinnen.\nVorsicht: Ein Käfer bewacht die Ausrüstung. Viele Käfer patrouillieren in den Tunneln, einige davon Stufe 50, sodass Kämpfe oft zusätzliche Adds ziehen.",
 	-- {item:8593} Scrimshank's Surveying Gear
 	["{item:8593}; below ground"] = "{item:8593}; unter der Erde",
 
-	-- Step 17: Gadgetzan
+	-- Step 16: Gadgetzan
 	-- {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus · {zone:1448} Felwood
 	["For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it"] = "Für {npc:7740} in {zone:1457}, auf dem Stopp des {zone:1448}-Guides in {zone:1457}: behalte es",
 
-	-- Step 19: Torwa Pathfinder
+	-- Step 18: Torwa Pathfinder
 	-- {area:976} Gadgetzan · {zone:1449} Un'Goro Crater · {npc:9619} Torwa Pathfinder
 	["Ride west out of {area:976} to the long ramp down into {zone:1449}. {npc:9619} camps at the foot of the ramp, in the south-east corner of the crater."] = "Reite nach Westen aus {area:976} hinaus zur langen Rampe hinab in den {zone:1449}. {npc:9619} lagert am Fuß der Rampe, in der Südostecke des Kraters.",
 
-	-- Step 20: Fresh Threshadon Carcass
+	-- Step 19: Fresh Threshadon Carcass
 	-- {npc:9619} Torwa Pathfinder · {item:280459} Crystal Infused Scale
 	-- plural, as words: Venomhide Ravasaurs = {npc:6508} Venomhide Ravasaur
 	["The dead Threshadon lies by the water north of {npc:9619}.\nCareful: Venomhide Ravasaurs (50-51) hunt along the water there: pull them one at a time before you loot the carcass.\nAny ravasaur may drop a {item:280459}: right-click it, {npc:9619} takes it."] = "Der tote Dreschadon liegt am Wasser nördlich von {npc:9619}.\nVorsicht: Gifthautravasaurier (50-51) jagen dort am Wasser: Zieh sie einzeln, bevor du den Kadaver plünderst.\nJeder Ravasaurus kann eine {item:280459} droppen: Rechtsklick darauf, {npc:9619} nimmt sie an.",
 
-	-- Step 21: Torwa Pathfinder
+	-- Step 20: Torwa Pathfinder
 	-- {quest:87494} Microcrystal Contamination
 	["{quest:87494}, if a ravasaur dropped the scale"] = "{quest:87494}, falls ein Ravasaurus die Schuppe gedroppt hat",
 	-- {area:1943} Ironstone Plateau
 	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "Die Gorillas auf {area:1943} tragen die Felle: Behalte es für den zweiten Besuch in Un'Goro, mit etwa 54",
 
-	-- Step 22: Lar'korwi Mates and the raft
+	-- Step 21: Lar'korwi Mates and the raft
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates and the raft"] = "Lar'korwi-Weibchen und das Floß",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
@@ -107,11 +103,11 @@ return {
 	-- {item:11107} A Small Pack
 	["{item:11107}, underwater"] = "{item:11107}, unter Wasser",
 
-	-- Step 23: Torwa Pathfinder
+	-- Step 22: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
 	["Back east to {npc:9619} with the glands."] = "Zurück nach Osten zu {npc:9619} mit den Drüsen.",
 
-	-- Step 24: Marshal's Refuge
+	-- Step 23: Marshal's Refuge
 	-- {npc:271301} Power Crystal · {object:157936} Un'Goro Dirt Pile
 	["Ride north-west to the refuge.\nGive the elite devilsaurs and stegodons a wide berth. Pick up every {npc:271301} and {object:157936} you pass from here on."] = "Reite nach Nordwesten zum Zufluchtsort.\nHalte weiten Abstand zu den Elite-Teufelssauriern und Stegodons. Heb von hier an jeden {npc:271301} und jeden {object:157936} auf, an dem du vorbeikommst.",
 	-- {npc:9998} Shizzle
@@ -125,7 +121,7 @@ return {
 	-- {npc:9272} Spark Nilminer · {npc:9271} Hol'anyee Marshal · {npc:9270} Williden Marshal · {npc:9618} Karna Remtravel
 	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "{npc:9272}, {npc:9271}, {npc:9270} und {npc:9618} haben Quests bei Mobs der Stufe 51-55: Heb sie dir für den späteren Un'Goro-Besuch auf, bei etwa Stufe 54.",
 
-	-- Step 25: Fire Plume Ridge and the eastern jungle
+	-- Step 24: Fire Plume Ridge and the eastern jungle
 	-- {area:537} Fire Plume Ridge
 	["{area:537} and the eastern jungle"] = "{area:537} und der östliche Dschungel",
 	-- {quest:3764} Un'Goro Soil · {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:9165} Fledgling Pterrordax
@@ -133,6 +129,11 @@ return {
 	["Ride east into the eastern jungle: Bloodpetal Lashers and Threshers (48-50) drop the petals and {quest:3764}. Crystal clusters stand all over the crater, many around the foot of {area:537}: take a few extra of each colour.\nCareful: the Living Blazes (54-55) walk the top of {area:537}, and the Bloodpetal Flayers and Trappers (51-53) hold the jungle's south: take your crystals from the ridge's foot and your petals in the north.\n{npc:9998}'s scales: the {npc:9165} (48-50) glide over the north-east of the jungle and the Young Diemetradons (49-50) graze beside them. There are only ten of those: the Diemetradons (51) on the jungle's western edge, a short way west of the Threshers, drop the scales too. They are a level over you: take them one at a time."] = "Reite nach Osten in den östlichen Dschungel: Blutblütenpeitscher und -drescher (48-50) lassen die Blüten und {quest:3764} fallen. Kristallansammlungen stehen überall im Krater, viele am Fuß des {area:537}: Nimm von jeder Farbe ein paar mehr mit.\nVorsicht: Lebendige Feuer (54-55) laufen oben auf dem {area:537} umher, und Blutblütenschinder und -fallensteller (51-53) halten den Süden des Dschungels: Hol dir die Kristalle am Fuß des Kamms und die Blüten im Norden.\nSchuppen für {npc:9998}: {npc:9165} (48-50) gleiten über den Nordosten des Dschungels, und Junge Dimetrodons (49-50) grasen daneben. Davon gibt es nur zehn: Die Dimetrodons (51) am Westrand des Dschungels, ein Stück westlich der Drescher, lassen die Schuppen auch fallen. Sie sind eine Stufe über dir: Nimm sie einzeln.",
 	-- {item:11316} Bloodpetal
 	["{item:11316}, from the Lashers and Threshers"] = "{item:11316}, von den Peitschern und Dreschern",
+
+	-- Step 25: Un'Goro Soil
+	-- {quest:3764} Un'Goro Soil
+	-- plural, as words: Bloodpetal Threshers = {npc:6511} Bloodpetal Thresher
+	["Pick up {quest:3764} from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
 	-- {quest:3764} Un'Goro Soil
 	["{quest:3764}, from the Threshers and the dirt piles"] = "{quest:3764}, von den Dreschern und den Erdhaufen",
 
@@ -143,14 +144,35 @@ return {
 	-- Step 27: Marshal's Refuge
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, unter der Erde",
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}, below ground: Northern Pylon"] = "",
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}, below ground: Eastern Pylon"] = "",
+	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	["For {npc:7775} in {zone:1444}: keep it"] = "Für {npc:7775} in {zone:1444}: Behalte es",
 
-	-- Step 28: Level 50
+	-- Step 28: Northern Pylon
+	-- was: ["Northern Pylon"] = "Nördlicher Kristallpylon"
+	["Northern Pylon"] = "",
+	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
+	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
+
+	-- Step 29: Eastern Pylon
+	-- was: ["Eastern Pylon"] = "Östlicher Kristallpylon"
+	["Eastern Pylon"] = "",
+	-- {object:164957} Eastern Crystal Pylon
+	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
+
+	-- Step 30: Marshal's Refuge
+	-- {npc:9117} J.D. Collie · {area:541} Marshal's Refuge
+	["Ride back to {npc:9117} in the cave at {area:541}."] = "",
+
+	-- Step 31: Level 50
 	["Level 50"] = "Stufe 50",
-	-- {zone:1455} Ironforge
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
-	["Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "Noch immer unter Stufe 50 nach den Abgaben im Refugium? Der nächste Guide beginnt in {zone:1455} mit Quests, die Stufe 50 erfordern: sammle noch Levels bei den Blutblütenpeitschern und Threshers (48-50) im östlichen Dschungel, wo du die Blütenblätter geholt hast, bevor du den Krater verlässt.",
+	-- was: ["Still short of level 49.79 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "Nach den Abgaben in der Zuflucht noch unter Stufe 49,79? Hol dir den Rest an den Blutblütenpeitschern und -dreschern (48-50) im östlichen Dschungel, wo du die Blüten gesammelt hast, bevor du den Krater verlässt."
+	["Still short of level 50 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "",
 	-- {npc:6511} Bloodpetal Thresher
 	["grind on {npc:6511}"] = "grinde {npc:6511}",
 
@@ -165,6 +187,7 @@ return {
 	-- ["Escort {npc:9999}"] = "Eskortiere {npc:9999}",
 	-- ["Fly from {area:144} to {area:1537}."] = "Flieg von {area:144} nach {area:1537}.",
 	-- ["Fly to {area:1537}"] = "Flieg nach {area:1537}",
+	-- ["Fly to {area:392}"] = "Flieg nach {area:392}",
 	-- ["Fly to {area:415}"] = "Flieg nach {area:415}",
 	-- ["For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. The crater's beasts are 48-55 and the Gorishi silithids 51-54, so pull them one at a time."] = "Für Charaktere der Stufe 49 bis 50, aber die meisten Quests hier sind Stufe 51-53: mit Absicht, wegen ihrer Erfahrung. Die Bestien des Kraters sind 48-55 und die Silithiden der Gorishi 51-54, also zieh sie einzeln.",
 	-- ["For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 56."] = "Für Charaktere der Stufe 49 bis 50, aber die meisten Quests hier sind Stufe 51-53: mit Absicht, wegen ihrer Erfahrung. Dieser erste Besuch bleibt in der Osthälfte des Kraters, wo die Bestien 48-52 sind, also zieh sie einzeln; die Pylonen, die Knochen und der Bau warten auf den späteren Un'Goro-Besuch mit etwa 56.",
@@ -178,6 +201,7 @@ return {
 	-- ["Level 49.79"] = "Stufe 49,79",
 	-- ["Level 50.4"] = "Stufe 50,4",
 	-- ["Northern Pylon"] = "Nördlicher Kristallpylon",
+	-- ["On the ride south, {npc:7771}'s dig camp stands at the {area:1938}: hand him the {item:10556}."] = "Auf dem Ritt nach Süden steht {npc:7771}s Grabungslager am {area:1938}: Gib ihm den {item:10556}.",
 	-- ["Pterrordax"] = "Pterrordax",
 	-- ["Ride down the ramp into the crater: {npc:9619} camps at its foot."] = "Reite die Rampe hinab in den Krater: {npc:9619} lagert an ihrem Fuß.",
 	-- ["Ride east to {area:1943}, where the robot stands among the gorillas. Stay out of the deep cave there."] = "Reite nach Osten zum {area:1943}, wo der Roboter zwischen den Gorillas steht. Bleib dort aus der tiefen Höhle fern.",
@@ -194,12 +218,14 @@ return {
 	-- ["Ride west back to the refuge."] = "Reite nach Westen zurück zur Zuflucht.",
 	-- ["Ride west back to the refuge.\nGive the elite devilsaurs and stegodons a wide berth. Pick up every {npc:271301} and {object:157936} you pass from here on."] = "Reite zurück nach Westen zum Zufluchtsort.\nHalte weiten Abstand zu den Elite-Teufelssauriern und Stegodons. Heb von hier an jeden {npc:271301} und jeden {object:157936} auf, an dem du vorbeikommst.",
 	-- ["Ride west from {npc:9619}: the silithid hive fills the south of the crater. Use the Scraping Vial on a hatchery, a chamber with hanging larvae. Gorishi wasps and workers drop {quest:3764}; {npc:9166} nest on the southern cliffs if you still need kills."] = "Reite von {npc:9619} nach Westen: Der Silithidenbau füllt den Süden des Kraters. Benutze die Kratzphiole an einer Brutstätte, einer Kammer mit hängenden Larven. Wespen und Arbeiter der Gorishi lassen {quest:3764} fallen; {npc:9166} nisten an den Südklippen, falls dir noch Kills fehlen.",
+	-- ["Ride west into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "Reite nach Westen ins {quest:3362}. Die Tausammler droppen die Drüsen; nur manche sind voll, also behalte die gefüllte. Knorrige Distelwandler und Wurzelformer teilen sich das Tal.\nVorsicht: Die Distelwandler laufen viel umher, du ziehst leicht zusätzliche Mobs.",
 	-- ["Ride west out of {area:976} to the long ramp down into {area:490}. {npc:9619} camps at the foot of the ramp, in the south-east corner of the crater."] = "Reite nach Westen aus {area:976} hinaus zur langen Rampe hinab in den {area:490}. {npc:9619} lagert am Fuß der Rampe, in der Südostecke des Kraters.",
 	-- ["Ride west past {area:541} and south down the western side to {area:543}: {npc:10302} the goblin sits by the water."] = "Reite nach Westen an {area:541} vorbei und an der Westseite nach Süden zu {area:543}: {npc:10302}, der Goblin, sitzt am Wasser.",
 	-- ["Running the {area:1417} instead of grinding gets you there faster in a group. Skip this step to grind solo."] = "Der {area:1417} statt Grinden bringt dich in einer Gruppe schneller ans Ziel. Überspring diesen Schritt, um allein zu grinden.",
 	-- ["Running {area:978} instead of grinding gets you there faster in a group. The troll city lies in the north-west of {zone:1446}, just north of {area:976}."] = "{area:978} statt Grinden bringt dich in einer Gruppe schneller ans Ziel. Die Trollstadt liegt im Nordwesten von {zone:1446}, gleich nördlich von {area:976}.",
 	-- ["Still short of level 49.79 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "Nach den Abgaben in der Zuflucht noch unter Stufe 49,79? Hol dir den Rest an den Blutblütenpeitschern und -dreschern (48-50) im östlichen Dschungel, wo du die Blüten gesammelt hast, bevor du den Krater verlässt.",
 	-- ["Still short of level 49.79 after the refuge's hand-ins? Top up on the Pterrordax on the slopes east of {area:541} before you leave the crater."] = "Nach den Abgaben in der Zuflucht noch unter Stufe 49,79? Hol dir den Rest an den Pterrordax an den Hängen östlich von {area:541}, bevor du den Krater verlässt.",
+	-- ["Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "Noch immer unter Stufe 50 nach den Abgaben im Refugium? Der nächste Guide beginnt in {zone:1455} mit Quests, die Stufe 50 erfordern: sammle noch Levels bei den Blutblütenpeitschern und Threshers (48-50) im östlichen Dschungel, wo du die Blütenblätter geholt hast, bevor du den Krater verlässt.",
 	-- ["The Centipaar silithid crawl around the {area:982} in western {zone:1446}, just east of the crater ramp. The Workers are the easiest pulls."] = "Die Silithiden der Centipaar krabbeln um die {area:982} im Westen von {zone:1446}, gleich östlich der Kraterrampe. Die Arbeiter sind am leichtesten zu ziehen.",
 	-- ["The Gorishi hive"] = "Der Gorishi-Bau",
 	-- ["The Lar'korwi Mates prowl the jungle west of {npc:9619}. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "Die Lar'korwi-Weibchen streifen durch den Dschungel westlich von {npc:9619}. Das zerstörte Floß liegt dort am Seeufer; das kleine Bündel liegt daneben im Wasser. Behalte Kompass, Karte und Schlüssel für {npc:8737}. Jedes Wildtier im Krater kann {item:11116} fallen lassen: Rechtsklick darauf.",
@@ -222,6 +248,7 @@ return {
 	-- ["Top up here to level 50.4 before the hand-ins at {area:3137}: they take you to level 51."] = "Füll hier bis Stufe 50,4 auf, bevor du bei {area:3137} abgibst: Dadurch erreichst du Stufe 51.",
 	-- ["Western Pylon"] = "Westlicher Kristallpylon",
 	-- ["Xiggs waits in the {object:32359}."] = "Xiggs wartet im {object:32359}.",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Das hast du beim früheren Besuch der Route hier verpasst: Es kommt jetzt zuerst. Es geht schnell und öffnet die Quests danach.",
 	-- ["grind on Pterrordax"] = "Grinde an Pterrordax",
 	-- ["grind on the Wastewanderers or Dunemaul ogres around {area:976}"] = "Grinde an den Wüstenläufern oder den Ogern der Dünenbrecher um {area:976}",
 	-- ["grind on {npc:5458} at {area:982}, {zone:1446}"] = "Grinde an {npc:5458} bei {area:982}, {zone:1446}",
@@ -230,6 +257,7 @@ return {
 	-- ["grind on {npc:9164}"] = "Grinde an {npc:9164}",
 	-- ["grind on {npc:9167}"] = "Grinde an {npc:9167}",
 	-- ["{area:144} flight master"] = "Flugmeister in {area:144}",
+	-- ["{area:392} flight master"] = "Flugmeister in {area:392}",
 	-- ["{area:442} flight master"] = "Flugmeister von {area:442}",
 	-- ["{area:541} flight master"] = "Flugmeister in {area:541}",
 	-- ["{area:978} (optional)"] = "{area:978} (optional)",
@@ -237,6 +265,8 @@ return {
 	-- ["{npc:6734}: the last guide hearths you here, so this usually ticks at once"] = "{npc:6734}: Der letzte Guide bringt dich per Ruhestein hierher, daher ist das meist sofort abgehakt",
 	-- ["{npc:7312}, the mage trainer: for {npc:8395} in {zone:1447}, keep it"] = "{npc:7312}, der Magierlehrer: für {npc:8395} in {zone:1447}, behalte es",
 	-- ["{npc:7564}, once he has brewed the elixir: a few seconds"] = "{npc:7564}, sobald er das Elixier gebraut hat: ein paar Sekunden",
+	-- ["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "{npc:7771}'s nächste Aufgabe, Into the Depths, ist in {area:1417}: überspringe es.",
+	-- ["{npc:7771}'s {item:10556} stands in {area:392}: fly there first, then on to {area:976}."] = "{npc:7771}s {item:10556} steht in {area:392}: Flieg zuerst dorthin und dann weiter nach {area:976}.",
 	-- ["{npc:9117}, at the back of the cave"] = "{npc:9117}, hinten in der Höhle",
 	-- ["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 56."] = "{npc:9272}, {npc:9271}, {npc:9270} und {npc:9618} haben Quests bei Mobs der Stufe 51-55: Heb sie dir für den späteren Besuch im Un'Goro auf, etwa auf Stufe 56.",
 	-- ["{npc:9616}: the oozes are in {zone:1448}, keep it"] = "{npc:9616}: Die Schlammbestien sind in {zone:1448}, behalte es",
@@ -247,5 +277,7 @@ return {
 	-- ["{npc:9998}, at the refuge's entrance"] = "{npc:9998}, am Eingang der Zuflucht",
 	-- ["{npc:9999} sits on the south-east slope of {area:537}, in the middle of the crater."] = "{npc:9999} sitzt am Südosthang des {area:537}, in der Mitte des Kraters.",
 	-- ["{object:161504}, underwater"] = "{object:161504}, unter Wasser",
+	-- ["{quest:3444} stands on the hill just south-west of the flight master."] = "{quest:3444} steht auf dem Hügel direkt südwestlich des Flugmeisters.",
+	-- ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Zuerst {zone:1446} (Abgaben in {area:976}), dann hinein nach Un'Goro. Für Charaktere der Stufe 49 bis 50, aber die meisten Quests hier sind Stufe 51-53: mit Absicht, wegen ihrer Erfahrung. Dieser erste Besuch bleibt in der Osthälfte des Kraters, wo die Bestien 48-52 sind, also zieh sie einzeln; die Pylonen, die Knochen und der Bau warten auf den späteren Un'Goro-Besuch mit etwa 54.",
 	-- ["{zone:1455} flight master"] = "Flugmeister von {zone:1455}",
 }

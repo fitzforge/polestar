@@ -34,41 +34,23 @@ return {
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454} uçuş ustası",
 
-	-- Step 5: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache
-	["Fly to {area:1099}"] = "{area:1099} kampına uç",
+	-- Step 5: Fly to Brackenwall Village
+	-- {area:496} Brackenwall Village
+	["Fly to {area:496}"] = "{area:496} köyüne uç",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "{zone:1456} uçuş ustası",
 
-	-- Step 6: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris
-	["Fly to {area:1099} (or hearth there, if your hearthstone is ready: it is still bound there from the {zone:1444} & {zone:1446} guide)."] = "{area:1099} kampına uç (ya da Hearthstone'un hazırsa onunla oraya dön: {zone:1444} & {zone:1446} rehberinden beri hâlâ oraya bağlı).",
-
-	-- Step 7: Camp Mojache
-	-- {zone:1425} Hinterlands
-	["for the {zone:1425} owlbeasts, around level 49"] = "{zone:1425} owlbeast'leri için, 49. seviye civarında",
-
-	-- Step 8: Fly to Brackenwall Village
-	-- {area:496} Brackenwall Village
-	["Fly to {area:496}"] = "{area:496} köyüne uç",
-	-- {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village
-	["No Muisek vessel to bring Uzer'i (you didn't take the {zone:1444} & {zone:1446} guide's chain): fly from here straight to {area:496}."] = "Uzer'i için Muisek kabın yoksa ({zone:1444} & {zone:1446} rehberinin zincirini yapmadın): buradan doğrudan {area:496} köyüne uç.",
-
-	-- Step 9: Fly to Brackenwall Village
-	-- {area:1099} Camp Mojache
-	["{area:1099} flight master"] = "{area:1099} uçuş ustası",
-
-	-- Step 10: Brackenwall Village
+	-- Step 7: Brackenwall Village
 	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
 	["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}, {npc:4502} ve {npc:4501} (yeraltında) köyde; görevleri bu turda {area:511} içindir.",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "Yeraltında {npc:4501}",
 
-	-- Step 11: Dustwallow Marsh
+	-- Step 8: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
 	["The {object:2555}"] = "{object:2555}",
 
-	-- Step 12: The Musty Scroll
+	-- Step 9: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["Ride south-west to the {object:2555}."] = "Güneybatıya, {object:2555}'a git.",
 	-- {object:2555} Musty Scroll
@@ -76,16 +58,16 @@ return {
 	-- {area:498} Bloodfen Burrow
 	["Inside {area:498}"] = "{area:498} içinde",
 
-	-- Step 13: The Musty Scroll
+	-- Step 10: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["The {object:2555} lies to the south-west."] = "{object:2555} güneybatıda duruyor.",
 
-	-- Step 14: Mudsprocket
+	-- Step 11: Mudsprocket
 	["Mudsprocket"] = "Mudsprocket",
 	-- {object:2555} Musty Scroll · {area:511} Wyrmbog · {npc:270723} Drazzit Dripvalve · {npc:270727} Gizzix Grimegurgle · {item:280092} Wyrmtail
 	["South-east from the {object:2555} to Mudsprocket, the goblin camp at the {area:511}'s western edge: {npc:270723} and {npc:270727} stand together in the camp. Their whelps, scales and {item:280092} come on the same {area:511} loop as Brackenwall's quests."] = "{object:2555}'dan güneydoğuya, {area:511} bataklığının batı kenarındaki Mudsprocket adlı goblin kampına git: {npc:270723} ve {npc:270727} kampta birlikte duruyor. İstedikleri ejderha yavruları, pullar ve {item:280092}, Brackenwall görevleriyle aynı {area:511} turunda toplanır.",
 
-	-- Step 15: The Dragonmurk: kill these as you meet them
+	-- Step 12: The Dragonmurk: kill these as you meet them
 	-- {area:510} The Dragonmurk
 	["{area:510}: kill these as you meet them"] = "{area:510}: karşına çıktıkça bunları öldür",
 	-- {area:511} Wyrmbog · {item:280092} Wyrmtail
@@ -94,30 +76,30 @@ return {
 	["{npc:4329} walks around {area:510}: look inside the circle on the map"] = "{npc:4329} {area:510} çevresinde dolaşır: haritadaki çemberin içine bak",
 	["Below ground"] = "Yer altında",
 
-	-- Step 16: Mudsprocket
+	-- Step 13: Mudsprocket
 	["Back to Mudsprocket before you ride north."] = "Kuzeye gitmeden önce Mudsprocket kampına dön.",
 
-	-- Step 17: Brackenwall Village
+	-- Step 14: Brackenwall Village
 	["Ride back north to Brackenwall."] = "Kuzeye, Brackenwall'a geri dön.",
 
-	-- Step 18: Onyxia's eggs
+	-- Step 15: Onyxia's eggs
 	["Onyxia's eggs"] = "Onyxia'nın yumurtaları",
 	-- {area:511} Wyrmbog
 	["The Eggs of Onyxia lie in the dragon caves in the {area:511}'s south-east, guarded by the scalebanes; smash five."] = "Eggs of Onyxia, {area:511} bataklığının güneydoğusundaki ejderha mağaralarında, scalebane'lerin koruması altında duruyor; beş tanesini kır.",
 
-	-- Step 19: Muckshell crabs
+	-- Step 16: Muckshell crabs
 	["Muckshell crabs"] = "Muckshell yengeçleri",
 	-- plural, as words: Muckshell Razorclaws = {npc:4405} Muckshell Razorclaw
 	["On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for."] = "Ejderha mağaralarından kuzeye dönerken Muckshell Razorclaw'lar ve Pincer'lar (41-44) mağaraların hemen kuzeyindeki sığlıkları doldurur; yaklaşık yirmide biri Marg Speaks görevinin istediği Jeweled Pendant'ı taşır.",
 
-	-- Step 20: Level 45.37
+	-- Step 17: Level 45.37
 	["Level 45.37"] = "Seviye 45.37",
 	-- {npc:4500} Overlord Mok'Morokk · {area:511} Wyrmbog · {area:978} Zul'Farrak
 	["{npc:4500}'s challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the {area:511}'s northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the {area:978} dungeon instead."] = "Brackenwall'daki {npc:4500}'un meydan okuması üç kişilik bir grup ister. Tek başınaysan kuzeye dönmeden önce burada, {area:511} bataklığının kuzey kenarında Firemane scout'ları 45.37. seviyeye kadar kes; böylece bunun için tekrar aşağı inmek zorunda kalmazsın. Ya da grubun varsa onun yerine {area:978} zindanını yap.",
 	-- {npc:4329} Firemane Scout
 	["grind on {npc:4329}"] = "{npc:4329} keserek XP topla",
 
-	-- Step 21: Brackenwall Village
+	-- Step 18: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
 	["{npc:4791}: the {item:5942}"] = "{npc:4791}: {item:5942}",
 	-- {npc:4047} Zor Lonetree · {zone:1454} Orgrimmar · {zone:1447} Azshara
@@ -125,7 +107,19 @@ return {
 	-- {quest:3128} Natural Materials · {zone:1444} Feralas
 	["Keep {quest:3128} and Improved Quality: {zone:1444}' sprites, hippogryphs, Zorbin's coast and the Rage Scar yetis come on your {zone:1444} loop at about 51, with the Muisek chain."] = "{quest:3128} ve Improved Quality görevlerini elinde tut: {zone:1444} bölgesindeki sprite'lar, hipogrifler, Zorbin'in kıyısı ve Rage Scar yetileri, yaklaşık 51. seviyedeki {zone:1444} turunda Muisek zinciriyle birlikte sırası gelir.",
 
-	-- Step 22: Challenge Overlord Mok'Morokk
+	-- Step 19: Challenge Overlord Mok'Morokk
 	-- {quest:1173} Challenge Overlord Mok'Morokk · {npc:4500} Overlord Mok'Morokk · {npc:4501} Draz'Zilb
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:1173} needs a group of 3. Skip it if you are alone: the route has you grind the XP back.\n{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "Bunlar elit yaratıklar: grup kurman önerilir, birlikte yapacak oyuncular ara. {quest:1173} üç kişilik bir grup ister. Yalnızsan atla: rota bu XP'yi yaratık keserek geri kazanmanı sağlar.\n{npc:4500} elit: grup kurman önerilir. Pes edene kadar onu hırpala, sonra {npc:4501}'e rapor ver.",
+
+	-- Step 20: Camp Mojache
+	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:976} Gadgetzan
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then the {zone:1446} guide flies straight to {area:976}."] = "",
+	-- {zone:1425} Hinterlands
+	["for the {zone:1425} owlbeasts, around level 49"] = "{zone:1425} owlbeast'leri için, 49. seviye civarında",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Fly to {area:1099}"] = "{area:1099} kampına uç",
+	-- ["Fly to {area:1099} (or hearth there, if your hearthstone is ready: it is still bound there from the {zone:1444} & {zone:1446} guide)."] = "{area:1099} kampına uç (ya da Hearthstone'un hazırsa onunla oraya dön: {zone:1444} & {zone:1446} rehberinden beri hâlâ oraya bağlı).",
+	-- ["No Muisek vessel to bring Uzer'i (you didn't take the {zone:1444} & {zone:1446} guide's chain): fly from here straight to {area:496}."] = "Uzer'i için Muisek kabın yoksa ({zone:1444} & {zone:1446} rehberinin zincirini yapmadın): buradan doğrudan {area:496} köyüne uç.",
+	-- ["{area:1099} flight master"] = "{area:1099} uçuş ustası",
 }

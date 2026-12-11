@@ -29,6 +29,8 @@ return {
 	["{npc:5752}: the Kolkar are at the end of this guide"] = "{npc:5752}: los Kolkar están al final de esta guía",
 	-- {npc:5396} Captain Pentigast · {npc:5752} Corporal Melkins
 	["{npc:5396}, beside {npc:5752}"] = "{npc:5396}, junto a {npc:5752}",
+	-- {npc:5396} Captain Pentigast · {quest:1382} Strange Alliance
+	["{npc:5396}: {quest:1382}, kill Magram centaurs to reach Friendly with Gelkis"] = "",
 
 	-- Step 6: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:599} Thunder Axe Fortress
@@ -120,28 +122,45 @@ return {
 	-- plural, as words: Aged Kodos = {npc:4700} Aged Kodo · Scorpashi Lashers = {npc:4697} Scorpashi Lasher · Ancient Kodos = {npc:4702} Ancient Kodo
 	["The Aged Kodos in the graveyard drop the hides, and the Scorpashi Lashers that hunt around it carry the venom. Careful: the Ancient Kodos (36-37) hit hard: fight only the Aged Kodos."] = "Los kodos ancianos ({npc:4700}) del cementerio sueltan las pieles, y los azotadores Scorpashi ({npc:4697}) que cazan a su alrededor llevan el veneno. Cuidado: los kodos antiguos ({npc:4702}, 36-37) pegan fuerte: lucha solo con los kodos ancianos.",
 
-	-- Step 21: Kolkar Village
-	-- {npc:11596} Smeed Scrabblescrew · {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast
-	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear
-	["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "Al noreste del campamento de {npc:11596} hasta {area:609}, de camino de vuelta a {area:608}: todos los Kolkar sueltan orejas de centauro para {npc:5752} y {quest:93224} para {npc:5396}. Los Magram al sureste del campamento de {npc:11596} también los sueltan, pero en su aldea hay necrománticos (42-43) y guardianes (39-41): quédate con los Kolkar (30-35).",
+	-- Step 21: Magram Village north-west edge
+	-- {area:604} Magram Village
+	["{area:604} north-west edge"] = "",
+	-- {npc:11596} Smeed Scrabblescrew · {area:604} Magram Village
+	-- plural, as words: Magram Scouts = {npc:4638} Magram Scout · Magram Guardians = {npc:255560} Magram Guardian
+	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs. Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "",
+	-- {quest:1382} Strange Alliance
+	["{quest:1382}: Friendly with Gelkis"] = "",
 
-	-- Step 22: Kormek's Hut
+	-- Step 22: Gelkis Village
+	-- {zone:1443} Desolace · {area:606} Gelkis Village · {npc:5397} Uthek the Wise · {quest:1384} Raid on the Kolkar · {area:609} Kolkar Village
+	["West across southern {zone:1443} to {area:606}: {npc:5397} stands at its centre. Take {quest:1384} for the {area:609} stop next; {npc:5397} takes it back on the south loop (30-40/06b)."] = "",
+	-- {npc:5397} Uthek the Wise
+	-- plural, as words: Crude Charms = {item:6079} Crude Charm
+	["{npc:5397}: Crude Charms from the Kolkar next, turnin on 30-40/06b"] = "",
+
+	-- Step 23: Kolkar Village
+	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast · {npc:5397} Uthek the Wise · {npc:11596} Smeed Scrabblescrew
+	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear · Crude Charms = {item:6079} Crude Charm
+	-- was: ["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "Al noreste del campamento de {npc:11596} hasta {area:609}, de camino de vuelta a {area:608}: todos los Kolkar sueltan orejas de centauro para {npc:5752} y {quest:93224} para {npc:5396}. Los Magram al sureste del campamento de {npc:11596} también los sueltan, pero en su aldea hay necrománticos (42-43) y guardianes (39-41): quédate con los Kolkar (30-35)."
+	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752}, {quest:93224} for {npc:5396} and Crude Charms for {npc:5397}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "",
+
+	-- Step 24: Kormek's Hut
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:35} Booty Bay
 	["North-west from {area:609} back along the road to {area:608}: {npc:11438} waits at {area:2407}. He sends you after the robber to {area:35}, where the next guide ends: keep it."] = "Al noroeste de {area:609}, de vuelta por el camino hasta {area:608}: {npc:11438} espera en {area:2407}. Te manda tras el ladrón hasta {area:35}, donde termina la siguiente guía: guárdala.",
 	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
 	["{npc:11438}: Tokal waits in {area:35}, at the end of the next guide"] = "{npc:11438}: Tokal espera en {area:35}, al final de la siguiente guía",
 
-	-- Step 23: Nijel's Point
+	-- Step 25: Nijel's Point
 	-- {npc:5638} Kreldig Ungor · {zone:1443} Desolace
 	["{npc:5638}: the satchel lies off the north-west coast, on {zone:1443}'s south loop at the end of 30-40: keep it"] = "{npc:5638}: la mochila está frente a la costa noroeste, en el circuito sur de {zone:1443} al final de 30-40: guárdala",
 
-	-- Step 24: Fly to Auberdine
+	-- Step 26: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "Vuela a {area:442}",
 	-- {area:608} Nijel's Point
 	["{area:608} flight master"] = "Maestro de vuelo de {area:608}",
 
-	-- Step 25: Boat to Stormwind Harbor
+	-- Step 27: Boat to Stormwind Harbor
 	-- {area:17203} Stormwind Harbor
 	["Boat to {area:17203}"] = "Barco al {area:17203}",
 
@@ -151,6 +170,7 @@ return {
 	-- ["From {area:415} ride north-west into the hills: the {quest:1738} is a glowing tree north of the road to {area:413}. If you took {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0). Then back past {area:415} to the {area:1276}."] = "Desde {area:415}, cabalga hacia el noroeste por las colinas: {quest:1738} es un árbol brillante al norte del camino a {area:413}. Si aceptaste {quest:65602}, {item:190309} está en una casa entre los árboles al norte de {area:413} (26.6,22.0). Luego regresa pasando por {area:415} hasta {area:1276}.",
 	-- ["From {zone:1455}'s {npc:1573}"] = "De {npc:1573}, en {zone:1455}",
 	-- ["Her brother {npc:5643} (36) walks the fortress with the Burning Blade cultists (30-33): pull him alone. The {npc:13019} keeps the sceptre in the fortress's main building."] = "Su hermano {npc:5643} (36) recorre la fortaleza con los cultistas de Filo Ardiente (30-33): atráelo solo. {npc:13019} guarda el cetro en el edificio principal de la fortaleza.",
+	-- ["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "Al noreste del campamento de {npc:11596} hasta {area:609}, de camino de vuelta a {area:608}: todos los Kolkar sueltan orejas de centauro para {npc:5752} y {quest:93224} para {npc:5396}. Los Magram al sureste del campamento de {npc:11596} también los sueltan, pero en su aldea hay necrománticos (42-43) y guardianes (39-41): quédate con los Kolkar (30-35).",
 	-- ["Scorpashi venom"] = "Veneno de Scorpashi",
 	-- ["Take the boat to {area:442} from Menethil's docks."] = "Toma el barco a {area:442} desde los muelles de Menethil.",
 	-- ["Take the boat to {area:442} from Menethil's docks. {npc:3649} stands in {area:442}, north of the flight master."] = "Toma el barco a {area:442} desde los muelles de Menethil. {npc:3649} está en {area:442}, al norte del maestro de vuelo.",

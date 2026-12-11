@@ -21,10 +21,12 @@ return {
 	-- Step 3: Donova Snowden
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs
 	["Ride south from the tunnel: {npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley."] = "Ve al sur desde el túnel: {npc:9298} acampa entre las pozas humeantes de {area:2246}, en el oeste del valle.",
+	-- {quest:3909} The Videre Elixir · {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
+	["{quest:3909}: {npc:7775} in {zone:1444} at the end of this guide"] = "",
 	-- {quest:980} The New Springs
 	["{quest:980}, from Krakle in Un'Goro"] = "{quest:980}, de Krakle en Un'Goro",
-	-- {quest:3909} The Videre Elixir · {npc:7775} Gregan Brewspewer · {zone:1444} Feralas · {npc:9298} Donova Snowden · {area:2256} Darkwhisper Gorge · {zone:1452} Winterspring
-	["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide. {npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the last guide's {zone:1452} loop."] = "{quest:3909} viene de {npc:7775} en {zone:1444}, más adelante en esta guía. El siguiente encargo de {npc:9298}, Fuentes extrañas, está en la entrada de {area:2256} entre élites de nivel 59-60: espera al recorrido por {zone:1452} de la última guía.",
+	-- {npc:9298} Donova Snowden · {area:2256} Darkwhisper Gorge · {zone:1452} Winterspring
+	["{npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the last guide's {zone:1452} loop."] = "",
 
 	-- Step 4: Winterspring
 	-- {area:2251} Lake Kel'Theril · {area:2255} Everlook · {npc:9298} Donova Snowden
@@ -39,15 +41,15 @@ return {
 
 	-- Step 6: Ice Thistle yetis
 	["Ice Thistle yetis"] = "Yetis Cardo Nevado",
-	-- {area:2255} Everlook
-	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["The yeti hills start just south-east of {area:2255}. Every yeti drops fur. Careful: the Ice Thistle Yetis are 55-56: take the 55s one at a time, and leave the Matriarchs and Patriarchs (56-58), whose horns come on a later visit."] = "Las colinas de los yetis empiezan justo al sureste de {area:2255}. Todos los yetis sueltan pelaje. Cuidado: los yetis Cardo Nevado son de nivel 55-56: ve por los de 55 de uno en uno, y deja a las matriarcas y patriarcas (56-58), cuyos cuernos tocan en una visita posterior.",
+	-- {area:2251} Lake Kel'Theril · {area:2255} Everlook
+	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
+	["Ride west toward {area:2251}: the Rogue Ice Thistles (53-55) in the hills west of the lake and the Ice Thistle Yetis (55-56) west of {area:2255} drop fur cleanly, avoiding the level 56-58 Matriarchs and Patriarchs east of town."] = "",
 
 	-- Step 7: Chillwind chimaeras
 	["Chillwind chimaeras"] = "Quimeras Viento Gélido",
-	-- {area:2255} Everlook · {area:2251} Lake Kel'Theril · {area:2245} Mazthoril
-	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind
-	["The chimaeras roam the snowfields south and west of {area:2255}. Careful: Chillwind Chimaeras are 55-57: take only the 55s, and the Fledgling Chillwinds (53-55) by {area:2251}, which carry the horns too. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "Las quimeras recorren los campos nevados al sur y al oeste de {area:2255}. Cuidado: las quimeras Viento Gélido son de nivel 55-57: ve solo por las de 55, y por los volantones Viento Gélido (53-55) junto a {area:2251}, que también llevan los cuernos. Aléjate de la cueva de {area:2245}: sus dragonantes azules son élite.",
+	-- {area:2251} Lake Kel'Theril · {area:2245} Mazthoril
+	-- plural, as words: Fledgling Chillwinds = {npc:7447} Fledgling Chillwind · Chillwind Chimaeras = {npc:7448} Chillwind Chimaera
+	["The Fledgling Chillwinds (53-55) roam the hills right beside {area:2251} and carry the horns safely without pulling the level 55-57 Chillwind Chimaeras further east. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "",
 
 	-- Step 8: Everlook
 	-- {zone:1423} Eastern Plaguelands · {area:2255} Everlook
@@ -95,8 +97,8 @@ return {
 	-- Step 16: Maybess Riverbreeze
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}, en el lado oeste del Santuario",
-	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon
-	["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "{npc:9529}: una {item:11511}, para Ungüento mediante caza",
+	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon · {area:1770} Shadow Hold
+	["{npc:9529}: take a {item:11511} for Salve via Hunting in {area:1770} later"] = "",
 
 	-- Step 18: Emerald Sanctuary
 	-- {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
@@ -126,47 +128,66 @@ return {
 	-- {npc:10042} Corrupted Saber · {npc:9996} Winna Hazzard · {area:1997} Bloodvenom Post
 	["Bring the {npc:10042} to {npc:9996} at {area:1997} and click on it to hand it over."] = "Lleva {npc:10042} a {npc:9996} en {area:1997} y haz clic en él para entregárselo.",
 
-	-- Step 23: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache
-	["Fly to {area:1099}"] = "Vuela a {area:1099}",
+	-- Step 23: Fly to Ratchet
+	-- {area:392} Ratchet
+	["Fly to {area:392}"] = "",
+	-- {area:1997} Bloodvenom Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer · {area:1099} Camp Mojache · {npc:7776} Talo Thornhoof · {npc:7775} Gregan Brewspewer
+	["Fly from {area:1997} to {area:392} for {npc:8496} and {npc:5901}, then south-west to {area:1099} for {npc:7776} and {npc:7775}."] = "",
 	-- {area:1997} Bloodvenom Post
 	["{area:1997} flight master"] = "Maestro de vuelo de {area:1997}",
 
-	-- Step 25: Evoroot
+	-- Step 24: Liv Rizzlefix
+	-- {area:392} Ratchet · {object:149036} Marvon's Chest
+	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "",
+	["Inside"] = "",
+
+	-- Step 25: Islen Waterseer
+	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
+	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
+	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
+	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "",
+
+	-- Step 26: Fly to Camp Mojache
+	-- {area:1099} Camp Mojache
+	["Fly to {area:1099}"] = "Vuela a {area:1099}",
+	-- {area:392} Ratchet
+	["{area:392} flight master"] = "",
+
+	-- Step 28: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth
 	["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "La {item:11242} crece dentro de un edificio en ruinas al norte del campamento de {npc:7775}, al este de {area:1114} de las arpías: entra trepando por la parte rota de su muro.\nO por la puerta principal: {npc:9467} la vigila, y el Cebo que vende Gregan lo aleja cuando lo usas junto a él. La mitad de los jugadores de nuestras grabaciones entró por ahí, la otra mitad por el muro.",
 
-	-- Step 26: The Videre Elixir
+	-- Step 29: The Videre Elixir
 	-- {npc:7775} Gregan Brewspewer · {area:976} Gadgetzan
 	["Back south to {npc:7775}. Keep the elixir and don't drink it yet: it kills you, and that is how you meet Gaeriyan by {area:976} later."] = "De vuelta al sur con {npc:7775}. Guarda el elixir y no lo bebas todavía: te mata, y así es como conocerás a Gaeriyan junto a {area:976} más adelante.",
 	-- {item:11243} Videre Elixir · {npc:7775} Gregan Brewspewer
 	["{item:11243}, {npc:7775}'s reward"] = "{item:11243}, recompensa de {npc:7775}",
 
-	-- Step 28: Fly to Thunder Bluff
+	-- Step 31: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "Vuela a {area:1638}",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "Maestro de vuelo de {area:2408}",
 
-	-- Step 29: Bluff Runner Windstrider
+	-- Step 32: Bluff Runner Windstrider
 	-- {npc:10881} Bluff Runner Windstrider · {npc:14728} Rumstag Proudstrider · {area:1641} Hunter Rise
 	["{npc:10881} and {npc:14728} stand on the central rise, not on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "{npc:10881} y {npc:14728} están en la meseta central, no en {area:1641}. Cada donación de Rumstag se lleva sesenta de lana, seda o tejido mágico de tus bolsas: entrega lo que lleves y omite el resto.",
 
-	-- Step 30: Ghede
+	-- Step 33: Ghede
 	-- {npc:9076} Ghede · {area:1639} Elder Rise
 	["{npc:9076} stands on {area:1639}."] = "{npc:9076} está en {area:1639}.",
 
-	-- Step 31: Elder Rise
+	-- Step 34: Elder Rise
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {npc:246344} Alodan the Hopeful
 	["{npc:3033} on {area:1639}; {npc:246344}"] = "{npc:3033} en {area:1639}; {npc:246344}",
 	-- {quest:1123} Rabine Saturna · {zone:1450} Moonglade
 	["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123} te espera en {zone:1450}: guárdala para después.",
 
-	-- Step 32: Bashana Runetotem
+	-- Step 35: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
 	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. She wants ten, so the quest is optional: worth it with spare {quest:3761}, growing it over the next guides."] = "{npc:9087} recibe {item:11103} a cambio de paquetes de semillas de Tharlendris. {quest:3782} da {item:11020}, que hace crecer una hierba al azar, a veces {item:11040}, con un paquete de semillas y dos {quest:3761} una vez cada diez minutos. Quiere diez, así que la misión es opcional: vale la pena con {quest:3761} de sobra, haciéndola crecer a lo largo de las siguientes guías.",
 
-	-- Step 34: Magatha Grimtotem
+	-- Step 37: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise
 	["{npc:4046} stands on {area:1639}."] = "{npc:4046} está en {area:1639}.",
 	-- {npc:4046} Magatha Grimtotem · {zone:1447} Azshara
@@ -202,8 +223,10 @@ return {
 	-- ["Ride back west to {area:2246}."] = "Regresa cabalgando al oeste a {area:2246}.",
 	-- ["Ride east, then south down {area:2249}. The Frostmaul giants there are elite level 59: keep to the middle and keep moving. The strange source is at the mouth of {area:2256}, at the south end."] = "Cabalga al este y luego al sur por {area:2249}. Los gigantes Machacahielo de allí son élite de nivel 59: mantente en el centro y no te detengas. La fuente extraña está en la entrada de {area:2256}, en el extremo sur.",
 	-- ["Ride west along the road past {area:2251}; Raging Owlbeasts roam the hills north of it."] = "Cabalga al oeste por el camino pasando {area:2251}; las Lechubestias enfurecidas ({npc:7451}) recorren las colinas al norte.",
+	-- ["The chimaeras roam the snowfields south and west of {area:2255}. Careful: Chillwind Chimaeras are 55-57: take only the 55s, and the Fledgling Chillwinds (53-55) by {area:2251}, which carry the horns too. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "Las quimeras recorren los campos nevados al sur y al oeste de {area:2255}. Cuidado: las quimeras Viento Gélido son de nivel 55-57: ve solo por las de 55, y por los volantones Viento Gélido (53-55) junto a {area:2251}, que también llevan los cuernos. Aléjate de la cueva de {area:2245}: sus dragonantes azules son élite.",
 	-- ["The chimaeras roam the snowfields south and west of {area:2255}. Stay clear of {area:2245}'s cave: its blue dragonkin are elite."] = "Las quimeras recorren los campos nevados al sur y oeste de {area:2255}. Aléjate de la cueva de {area:2245}: sus dragonantes azules son élite.",
 	-- ["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {npc:10738} in the cave at the back is elite: stay out."] = "El poblado furbolg llena el valle al noreste de {area:2255}. Mata primero a los Chamanes; curan. {npc:10738}, en la cueva del fondo, es élite: no entres.",
+	-- ["The yeti hills start just south-east of {area:2255}. Every yeti drops fur. Careful: the Ice Thistle Yetis are 55-56: take the 55s one at a time, and leave the Matriarchs and Patriarchs (56-58), whose horns come on a later visit."] = "Las colinas de los yetis empiezan justo al sureste de {area:2255}. Todos los yetis sueltan pelaje. Cuidado: los yetis Cardo Nevado son de nivel 55-56: ve por los de 55 de uno en uno, y deja a las matriarcas y patriarcas (56-58), cuyos cuernos tocan en una visita posterior.",
 	-- ["The yeti hills start just south-east of {area:2255}. Every yeti drops fur: work the Ice Thistle Yetis (55-56) and leave the Matriarchs and Patriarchs (56-58), whose horns come on a later visit."] = "Las colinas de los yetis empiezan justo al sureste de {area:2255}. Todos los yetis sueltan pelaje: encárgate de los Yetis Cardo Nevado (55-56) y deja a las Matriarcas y Patriarcas (56-58), cuyos cuernos tocan en una visita posterior.",
 	-- ["The yeti hills start just south-east of {area:2255}. Every yeti drops fur; only Matriarchs and Patriarchs drop horns, so keep those for after the turn-in."] = "Las colinas de los yetis empiezan justo al sureste de {area:2255}. Todos los yetis sueltan pelaje; solo las Matriarcas y Patriarcas sueltan cuernos, así que guárdalos para después de la entrega.",
 	-- ["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall."] = "La {item:11242} crece dentro de un edificio en ruinas al norte del campamento de {npc:7775}, al este de {area:1114} de las arpías: entra por la parte rota de su muro.",
@@ -223,6 +246,8 @@ return {
 	-- ["{npc:9087} buys {item:11040} grown from your {quest:3761}."] = "{npc:9087} compra el {item:11040} que cultives con tu {quest:3761}.",
 	-- ["{npc:9087} buys {item:11040} grown from your {quest:3761}. {quest:3782} wants ten, and the {item:11020} gives one try every ten minutes: take it only if you already have the grain."] = "{npc:9087} compra {item:11040} cultivado de tu {quest:3761}. {quest:3782} pide diez, y {item:11020} da un intento cada diez minutos: tómala solo si ya tienes el grano.",
 	-- ["{npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley."] = "{npc:9298} acampa entre las pozas humeantes de {area:2246}, en el oeste del valle.",
+	-- ["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "{npc:9529}: una {item:11511}, para Ungüento mediante caza",
 	-- ["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide."] = "{quest:3909} viene de {npc:7775} en {zone:1444}, más adelante en esta guía.",
+	-- ["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide. {npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the last guide's {zone:1452} loop."] = "{quest:3909} viene de {npc:7775} en {zone:1444}, más adelante en esta guía. El siguiente encargo de {npc:9298}, Fuentes extrañas, está en la entrada de {area:2256} entre élites de nivel 59-60: espera al recorrido por {zone:1452} de la última guía.",
 	-- ["{zone:1456} flight master"] = "Maestro de vuelo de {zone:1456}",
 }

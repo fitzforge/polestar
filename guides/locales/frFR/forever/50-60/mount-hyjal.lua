@@ -354,7 +354,7 @@ return {
 	-- {area:16868} Mourning's Rest · {area:16848} Elderwild
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener · Forgotten Soldiers = {npc:249247} Forgotten Soldier · Death Wailers = {npc:249226} Death Wailer
 	-- was: ["The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimroot, the elite treant (level 60), walks the slopes on the way in: give him room."] = "Le Fléau tient les ruines de {area:16868}, à l'est de {area:16848} : des Horreurs charognardes et des Soldats oubliés partout, avec des Sentinelles éternelles parmi eux.\nAttention : les Pleureuses de la mort (61, élites rares) dérivent sur {area:16868} : tenez-vous à l'écart d'eux.\nAttention : Grimroot, le tréant élite (niveau 60), parcourt les pentes en chemin : laissez-lui de la place."
-	["The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room."] = "",
+	["The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them. Pull them one at a time along the western edge of the ruins.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room."] = "",
 
 	-- Step 79: Final Death
 	-- {area:16868} Mourning's Rest · {item:274411} Survivor's Torch · {npc:260148} Scourge Reanimator
@@ -529,80 +529,100 @@ return {
 	-- {quest:92446} Head Scratcher · {npc:244511} Zet'gan
 	["{quest:92446} is elite (level 60 in our data): grouping up is advised. Put {npc:244511}'s rabbit carcass down in the woods at the camps' eastern end, where the Horde players in our recordings fought him, and take his claws."] = "{quest:92446} est élite (niveau 60 dans nos données) : il est conseillé de se grouper. Déposez le cadavre de lapin de {npc:244511} dans le bois à l'extrémité est des camps, là où les joueurs de la Horde l'ont combattu dans nos enregistrements, et prenez ses griffes.",
 
-	-- Step 120: Barkskin Burrow
-	-- {npc:260661} Suma Mossmane · {npc:256660} Thobon Sapclaw
-	["Into the burrow for the elders, {npc:260661} and {npc:256660}."] = "Dans la tanière, pour les anciens, {npc:260661} et {npc:256660}.",
+	-- Step 120: Deadwood Den
+	["Deadwood Den"] = "",
+	-- {npc:244425} Barkskin Matriarch · {quest:91698} Barkskin Breakout · {npc:259874} Deadwood Warden · {npc:265026} Murkborn Elemental
+	["North-west into Deadwood Den to the caged {npc:244425}: take {quest:91698}, kill a {npc:259874} (level 58) nearby for the key, free her and escort her out of the den.\nCareful: stay on the upper path north of the den's bottom pond, where a level 59 elite {npc:265026} patrols."] = "",
+	-- {item:272936} Deadwood Key · {npc:259874} Deadwood Warden
+	["{item:272936}, from {npc:259874}"] = "",
+	-- {npc:244425} Barkskin Matriarch
+	["escort the {npc:244425} out of Deadwood Den"] = "",
 
-	-- Step 121: Galvinquam Leafsyre
+	-- Step 121: Barkskin Burrow
+	-- {npc:256978} Brerufa · {quest:91696} Open Season · {npc:260661} Suma Mossmane · {npc:256660} Thobon Sapclaw
+	["Back to {npc:256978} outside the burrow's mouth for {quest:91696}, then inside to the elders, {npc:260661} and {npc:256660}."] = "",
+
+	-- Step 122: Galvinquam Leafsyre
 	-- {area:17145} Cradle of Tranquility · {npc:267109} Galvinquam Leafsyre · {npc:255683} Shalla'kal
 	["North-east into the {area:17145}: {npc:267109} rests in the ruins south of {npc:255683}, on your way."] = "Au nord-est, vers {area:17145} : {npc:267109} se repose dans les ruines au sud de {npc:255683}, en chemin.",
 	-- {quest:96991} Trail Assist · {npc:264795} Marn Euhorn · {area:16849} Summit of Eternity
 	["{quest:96991}: for {npc:264795} at the {area:16849}, later in this guide"] = "{quest:96991} : pour {npc:264795} à {area:16849}, plus loin dans ce guide",
 
-	-- Step 122: Jereman
+	-- Step 123: Jereman
 	-- {npc:267158} Jereman
 	["On to the old bridge over the Cradle: touch the crow effigy on it and {npc:267158} appears again."] = "Continuez vers le vieux pont sur le Berceau : touchez l'effigie de corbeau qui s'y trouve et {npc:267158} apparaît à nouveau.",
 	-- {quest:96964} A Clever Creature · {npc:259695} Renalard · {area:16866} Dae'gun
 	["{quest:96964}: for {npc:259695} in {area:16866}, just ahead"] = "{quest:96964} : pour {npc:259695} en {area:16866}, juste devant",
 
-	-- Step 123: Johun "Punchy" Dillas
+	-- Step 124: Johun "Punchy" Dillas
 	-- {npc:249234} Johun "Punchy" Dillas · {area:16866} Dae'gun
 	["North-east across the Cradle to {npc:249234}'s camp at the edge of {area:16866}."] = "Au nord-est, à travers le Berceau, vers le camp de {npc:249234} à la lisière de {area:16866}.",
 
-	-- Step 124: Elaena Moonwhisper, Witherbeard and Yashiro
+	-- Step 125: Elaena Moonwhisper, Witherbeard and Yashiro
 	-- {npc:263406} Elaena Moonwhisper · {npc:249052} Witherbeard · {npc:267121} Yashiro
 	["{npc:263406}, {npc:249052} and {npc:267121}"] = "{npc:263406}, {npc:249052} et {npc:267121}",
 	-- {area:16866} Dae'gun · {npc:263406} Elaena Moonwhisper · {npc:249052} Witherbeard · {npc:267121} Yashiro
 	["Into {area:16866}, north of the Cradle: the ruins of a Horde base, now held by demons. {npc:263406} and {npc:249052} camp at its western edge; {npc:267121}, a blademaster, waits a little east of them. Doomguards (elites, levels 58-59) walk among the demons: pull carefully."] = "Vers {area:16866}, au nord du Berceau : les ruines d'une base de la Horde, désormais tenues par des démons. {npc:263406} et {npc:249052} campent à sa lisière ouest ; {npc:267121}, un maître de guerre, attend un peu à l'est d'eux. Les Gardes funestes (élites, niveaux 58-59) marchent parmi les démons : attirez avec précaution.",
 
-	-- Step 125: Maerion Thaelemaches
+	-- Step 126: Maerion Thaelemaches
 	-- {npc:267097} Maerion Thaelemaches · {area:16866} Dae'gun · {quest:97009} Maerion's Misery · {npc:267439} Doomguard Xarkul
 	-- plural, as words: Defiling Hounds = {npc:249230} Defiling Hound · Legion Hulks = {npc:249238} Legion Hulk
 	["North-east to {npc:267097} at the northern ruins of {area:16866}: take {quest:97009} so the Defiling Hounds drop their spikes while you work the other errands here.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "",
 
-	-- Step 126: Renalard
+	-- Step 127: Renalard
 	-- {area:16866} Dae'gun · {npc:259695} Renalard
 	["South-east across {area:16866} to {npc:259695}, the wild god, indoors at its south-eastern edge."] = "Au sud-est, à travers {area:16866}, vers {npc:259695}, le dieu sauvage, à l'intérieur à sa lisière sud-est.",
 	-- {quest:92335} Ashes of the Legion Ascent · {npc:256222} Ketharas
 	["{quest:92335}: for {npc:256222}, later in this guide"] = "{quest:92335} : pour {npc:256222}, plus loin dans ce guide",
 
-	-- Step 127: Dae'gun
+	-- Step 128: Dae'gun
 	-- {area:16866} Dae'gun · {npc:259695} Renalard · {npc:265788} Kal'tinzan · {item:253249} Horde Flag · {object:656786} Troll Remains (no name in this language: may be words) · {quest:96998} Tribal Colors · {npc:255183} Jezerelle the Swaying · {npc:267439} Doomguard Xarkul
 	-- plural, as words: Felguard Sentinels = {npc:249229} Felguard Sentinel · Defiling Hounds = {npc:249230} Defiling Hound · Legion Hulks = {npc:249238} Legion Hulk
-	["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire, and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "Travaillez vers l'ouest à travers {area:16866} : les Sentinelles de la garde vil et les Molosses profanateurs sont partout, les molosses portent l'essence, et les décombres de la base de la Horde (fil, ferraille et fumier) couvrent tout le sol. Allumez les deux feux de joie en chemin, explorez la tour de la Horde au centre, prenez les cendres d'Azgalor à l'ouest de la tour, et ramassez les fournitures abandonnées, quelques-unes juste au nord-ouest de {npc:259695} et le reste dans la moitié ouest : la touffe de poils de {npc:259695}, utilisée sur un démon, le distrait pendant que vous les prenez.\nHorde : les démons ici laissent aussi tomber les Fragments d'héraldique de la Horde pour {npc:265788}, le vieil {item:253249} se trouve dans le camp au nord du feu de joie sud, et les {object:656786} de la lisière est du camp lancent {quest:96998}.\nAttention : les Mastodontes de la Légion (60, élites rares) foulent le sol des camps de {area:16866} : laissez-leur de la place. {npc:255183} (61, rare) parcourt le camp au nord du feu de joie sud : tenez-vous loin d'elle.\nAttention : les Gardes funestes (élites, 58-59) se tiennent parmi les démons, et {npc:267439} (élite, 61) parcourt le camp : attirez les molosses et les sentinelles vers vous, loin d'eux.",
+	-- was: ["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire, and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "Travaillez vers l'ouest à travers {area:16866} : les Sentinelles de la garde vil et les Molosses profanateurs sont partout, les molosses portent l'essence, et les décombres de la base de la Horde (fil, ferraille et fumier) couvrent tout le sol. Allumez les deux feux de joie en chemin, explorez la tour de la Horde au centre, prenez les cendres d'Azgalor à l'ouest de la tour, et ramassez les fournitures abandonnées, quelques-unes juste au nord-ouest de {npc:259695} et le reste dans la moitié ouest : la touffe de poils de {npc:259695}, utilisée sur un démon, le distrait pendant que vous les prenez.\nHorde : les démons ici laissent aussi tomber les Fragments d'héraldique de la Horde pour {npc:265788}, le vieil {item:253249} se trouve dans le camp au nord du feu de joie sud, et les {object:656786} de la lisière est du camp lancent {quest:96998}.\nAttention : les Mastodontes de la Légion (60, élites rares) foulent le sol des camps de {area:16866} : laissez-leur de la place. {npc:255183} (61, rare) parcourt le camp au nord du feu de joie sud : tenez-vous loin d'elle.\nAttention : les Gardes funestes (élites, 58-59) se tiennent parmi les démons, et {npc:267439} (élite, 61) parcourt le camp : attirez les molosses et les sentinelles vers vous, loin d'eux."
+	["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "",
 	["light it"] = "allumez-la",
 	["scout the Horde tower"] = "explorez la tour de la Horde",
 	-- {object:656786} Troll Remains (no name in this language: may be words) · {quest:96998} Tribal Colors · {npc:244511} Zet'gan · {area:16848} Elderwild
 	["{object:656786}: {quest:96998}, for {npc:244511} in {area:16848}; keep it"] = "{object:656786} : {quest:96998}, pour {npc:244511} en {area:16848} ; gardez-la",
 
-	-- Step 129: Drawing Down the Malevolent
+	-- Step 130: Drawing Down the Malevolent
 	-- {npc:263394} Bethra'zel the Feeble · {npc:252457} Mazzogore · {npc:263406} Elaena Moonwhisper
 	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263406}'s eye drains them: drain each one first, then fight it. Drained, they are no longer elite and you can take them alone; players in our recordings killed both once drained."] = "{npc:263394} et {npc:252457} sont des élites de niveau 60 jusqu'à ce que l'œil de {npc:263406} les draine : drainez chacun d'abord, puis combattez-le. Drainés, ils ne sont plus élites et vous pouvez les affronter seul ; les joueurs de nos enregistrements ont tué les deux une fois drainés.",
 
-	-- Step 131: Bethra'zel the Feeble
+	-- Step 132: Bethra'zel the Feeble
 	-- {npc:263394} Bethra'zel the Feeble · {npc:252457} Mazzogore · {npc:267439} Doomguard Xarkul · {area:16866} Dae'gun
 	-- plural, as words: Legion Hulks = {npc:249238} Legion Hulk
 	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "",
 
-	-- Step 132: Maerion Thaelemaches
+	-- Step 133: Maerion Thaelemaches
 	-- {npc:267097} Maerion Thaelemaches · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble · {npc:267439} Doomguard Xarkul
 	-- plural, as words: Defiling Hounds = {npc:249230} Defiling Hound · Legion Hulks = {npc:249238} Legion Hulk
 	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "",
 
-	-- Step 133: Mazzogore
+	-- Step 134: Blind Vengeance
+	-- {npc:252457} Mazzogore
+	["South-west to the Horde Mage Tower, on the way to {npc:252457}: climb to the top floor to signal the attack.\nCareful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly."] = "",
+	-- plural, as words: Explosive Runeshards = {item:276145} Explosive Runeshard
+	["Explosive Runeshards detonated"] = "",
+
+	-- Step 135: Mazzogore
 	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
 	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Au sud-ouest, vers {npc:252457}, au milieu de {area:16866} : drainiez-le avec l'œil d'abord, comme {npc:263394}, puis tuez-le. Sans drainage, c'est un élite de niveau 60.\nAttention : les Gardes funestes (élites, 58-59) se tiennent autour de lui : attirez-le hors de lui vers vous.",
 	["Weaken him first"] = "",
 
-	-- Step 134: Elaena Moonwhisper
+	-- Step 136: Elaena Moonwhisper
 	-- {quest:96025} As the Crow Flies · {npc:254915} Thisalee Crow
 	["{quest:96025}: for {npc:254915} at the Summit"] = "{quest:96025} : pour {npc:254915} au Sommet",
 
-	-- Step 135: Renalard
+	-- Step 137: Maerion Thaelemaches
+	-- {area:16866} Dae'gun · {npc:267097} Maerion Thaelemaches · {npc:259695} Renalard
+	["East back across {area:16866} to {npc:267097} before heading south to {npc:259695}."] = "",
+
+	-- Step 138: Renalard
 	-- {npc:259695} Renalard
 	["South-east to {npc:259695}."] = "Au sud-est, vers {npc:259695}.",
 
-	-- Step 136: The Summit of Eternity
+	-- Step 139: The Summit of Eternity
 	-- {area:16849} Summit of Eternity
 	["The {area:16849}"] = "Le {area:16849}",
 	-- {area:16849} Summit of Eternity · {npc:41861} Fayran Elthas · {npc:264795} Marn Euhorn · {npc:243855} Toron Rockhoof · {npc:254915} Thisalee Crow · {npc:40833} Tiala Whitemane · {npc:243815} Sebelia
@@ -612,38 +632,38 @@ return {
 	-- {npc:243815} Sebelia · {quest:93197} Mending Communications · {npc:11118} Innkeeper Vizzie · {area:2255} Everlook
 	["{npc:243815}: {quest:93197}: for {npc:11118} in {area:2255}, at the end"] = "{npc:243815} : {quest:93197} : pour {npc:11118} en {area:2255}, à la fin",
 
-	-- Step 138: As the Crow Flies
+	-- Step 141: As the Crow Flies
 	-- {npc:254915} Thisalee Crow · {npc:263406} Elaena Moonwhisper
 	["{npc:254915}, at the Summit, for {npc:263406}'s message."] = "{npc:254915}, au Sommet, pour le message de {npc:263406}.",
 
-	-- Step 139: The Summit's Blackthorne quests
+	-- Step 142: The Summit's Blackthorne quests
 	["The Summit's Blackthorne quests"] = "Les quêtes de Blackthorne du Sommet",
 	-- {npc:260674} Ve'han Talongrasp
 	["A group stop: the Blackthorne camps north-east of the Summit hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with {npc:260674} (60, elite) in the middle and Ghansurok (61, elite) on the ridge. Grouping up is encouraged, look for people to do it with. Skip these if you are alone."] = "Un arrêt de groupe : les camps de Blackthorne au nord-est du Sommet abritent des Éclaireurs, des Prêtres et un Messager (60) élites aussi souvent que des Cultistes et des Adeptes, avec {npc:260674} (60, élite) au milieu et Ghansurok (61, élite) sur la crête. Il est conseillé de se grouper, cherchez des joueurs avec qui le faire. Passez-les si vous êtes seul.",
 
-	-- Step 140: Fly to the Tainted Foothills
+	-- Step 143: Fly to the Tainted Foothills
 	-- {npc:260626} Bluebell · {npc:249235} Kaylaena Springwhisper · {npc:256222} Ketharas
 	["Fly down to {npc:260626} for {npc:249235} and {npc:256222}."] = "Volez jusqu'à {npc:260626} pour {npc:249235} et {npc:256222}.",
 
-	-- Step 141: Kaylaena Springwhisper's workshop
+	-- Step 144: Kaylaena Springwhisper's workshop
 	["North to the workshop. Turn the two gears and connect the two battery terminals on both sides of her glaive thrower. Ghansurok, the elite chimaera (level 61), prowls around the workshop: watch for him while you work."] = "Au nord, vers l'atelier. Tournez les deux engrenages et reliez les deux bornes de la batterie des deux côtés de son lance-glaive. Ghansurok, la chimère élite (niveau 61), rôde autour de l'atelier : surveillez-le pendant que vous travaillez.",
 
-	-- Step 142: Ketharas
+	-- Step 145: Ketharas
 	["South-east to the Hermit's Abode with what the wild gods and Omnuron gave you."] = "Au sud-est, vers la Demeure de l'Ermite avec ce que les dieux sauvages et Omnuron vous ont donné.",
 
-	-- Step 146: Final Death, still not done
+	-- Step 149: Final Death, still not done
 	-- {quest:92591} Final Death
 	["{quest:92591}, still not done"] = "{quest:92591}, pas encore terminée",
 	-- {area:16868} Mourning's Rest · {quest:92591} Final Death
 	["Still under 58 after the second pass through {area:16868}? Abandon {quest:92591}: the route doesn't come back for it."] = "Encore en dessous de 58 après le deuxième passage par {area:16868} ? Abandonnez {quest:92591} : l'itinéraire n'y revient pas.",
 
-	-- Step 147: Final Death, still not done
+	-- Step 150: Final Death, still not done
 	-- {quest:92592} Final Death
 	["{quest:92592}, still not done"] = "{quest:92592}, pas encore terminée",
 	-- {area:16868} Mourning's Rest · {quest:92592} Final Death
 	["Still under 58 after the second pass through {area:16868}? Abandon {quest:92592}: the route doesn't come back for it."] = "Encore en dessous de 58 après le deuxième passage par {area:16868} ? Abandonnez {quest:92592} : l'itinéraire n'y revient pas.",
 
-	-- Step 148: Back to Elderwild
+	-- Step 151: Back to Elderwild
 	-- {area:16848} Elderwild
 	["Back to {area:16848}"] = "Retour à {area:16848}",
 	-- {area:16848} Elderwild · {npc:265788} Kal'tinzan · {npc:244511} Zet'gan
@@ -651,66 +671,72 @@ return {
 	-- {npc:244511} Zet'gan · {quest:96999} Wrap Return · {npc:3187} Tai'tasi · {area:367} Sen'jin Village · {zone:1411} Durotar
 	["{npc:244511}: {quest:96999}, for {npc:3187} in {area:367}, {zone:1411}; take it only if you'll pass by"] = "{npc:244511} : {quest:96999}, pour {npc:3187} en {area:367}, {zone:1411} ; ne la prenez que si vous passez par là",
 
-	-- Step 149: Back to Elderwild
+	-- Step 152: Back to Elderwild
 	-- {npc:244517} Sefira Everbright · {area:16848} Elderwild
 	["Alliance: the amulet from the second pass goes to {npc:244517}: ride west across the foothills and north up the valley to {area:16848}, about four minutes, then back up to the Summit."] = "Alliance : l'amulette du deuxième passage va pour {npc:244517} : chevauchez vers l'ouest à travers les contreforts puis vers le nord dans la vallée jusqu'à {area:16848}, environ quatre minutes, puis remontez au Sommet.",
 
-	-- Step 151: To the Summit of Eternity
+	-- Step 154: To the Summit of Eternity
 	-- {npc:244517} Sefira Everbright · {npc:254915} Thisalee Crow
 	["{npc:244517}: for {npc:254915} at the Summit, next"] = "{npc:244517} : pour {npc:254915} au Sommet, ensuite",
 
-	-- Step 152: To the Summit of Eternity
+	-- Step 155: To the Summit of Eternity
 	-- {npc:244511} Zet'gan · {npc:254915} Thisalee Crow
 	["{npc:244511}: for {npc:254915} at the Summit, next"] = "{npc:244511} : pour {npc:254915} au Sommet, ensuite",
 
-	-- Step 153: Zet'gan
+	-- Step 156: Zet'gan
 	-- {quest:92446} Head Scratcher
 	["{quest:92446}'s claws"] = "Les griffes de {quest:92446}",
 
-	-- Step 154: Up to the Summit of Eternity
-	-- {area:16849} Summit of Eternity
-	["Up to the {area:16849}"] = "Remontez vers {area:16849}",
-	-- {area:16849} Summit of Eternity · {npc:260626} Bluebell
-	["Back up to the {area:16849}: {npc:260626}, at the ancients' outpost, flies there, and your Hearthstone is bound there."] = "Remontez vers {area:16849} : {npc:260626}, à l'avant-poste des ancestraux, vole jusque-là, et votre pierre de foyer y est liée.",
+	-- Step 157: Tiala Whitemane
+	-- {area:16849} Summit of Eternity · {npc:40833} Tiala Whitemane · {npc:254915} Thisalee Crow
+	["Back up to the {area:16849}: {npc:40833} waits indoors next to {npc:254915}."] = "",
 
-	-- Step 155: Tiala Whitemane
-	-- {npc:254915} Thisalee Crow
-	["Indoors at the Summit, next to {npc:254915}."] = "À l'intérieur au Sommet, à côté de {npc:254915}.",
-
-	-- Step 156: Thisalee Crow
+	-- Step 158: Thisalee Crow
 	-- {npc:254915} Thisalee Crow · {npc:40833} Tiala Whitemane
 	["{npc:254915}, next to {npc:40833} at the Summit."] = "{npc:254915}, à côté de {npc:40833} au Sommet.",
 
-	-- Step 158: The Blackthorne camps
+	-- Step 159: Cleansing Winds
+	-- plural, as words: Mountain Squallclimbers = {npc:249491} Mountain Squallclimber · Wildbreath Chimaeroks = {npc:249490} Wildbreath Chimaerok
+	["Hunt Mountain Squallclimbers (level 58) on the slopes east of the Summit camp and Wildbreath Chimaeroks (level 58) west and south-west of the Blackthorne camps, staying clear of the Blackthorne cultists and their elites to the north."] = "",
+
+	-- Step 161: Arch Absolution
+	-- {npc:264795} Marn Euhorn
+	["Ride north-east to Archimonde's remains and let {npc:264795}'s incense ward the air around them, keeping west of the Blackthorne elites."] = "",
+
+	-- Step 164: The Blackthorne camps
 	["The Blackthorne camps"] = "Les camps de Blackthorne",
 	-- {npc:260674} Ve'han Talongrasp · {npc:40833} Tiala Whitemane
-	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nUse {npc:40833}'s staff on a Pact member to strip its ward, then kill it, ten times: pick Cultists and Adepts, whom Thisalee wants dead too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Les cultistes de Blackthorne campent sur les pentes au nord-est du Sommet (niveau 60, avec des Éclaireurs, des Prêtres et un Messager élites parmi eux : attirez avec précaution). {npc:260674}, un élite (niveau 60) qui les dirige, se tient parmi eux : laissez-le tranquille. Ghansurok, une chimère élite (niveau 61), rôde aussi sur la crête au nord des camps.\nUtilisez le bâton de {npc:40833} sur un membre du Pacte pour lui retirer sa garde, puis tuez-le, dix fois : choisissez des Cultistes et des Adeptes, que Thisalee veut morts aussi. Les Cultistes portent le kris et les Adeptes le bâton ; les graines épineuses se trouvent dans le bois là-bas, et les hippogriffes et les chimères errent sur les pentes tout autour. Pas encore terminé dans nos enregistrements : si quelque chose ici cloche, dites-le-nous."
-	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "",
+	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "",
 
-	-- Step 159: The Blackthorne camps
+	-- Step 165: The Blackthorne camps
 	-- {npc:260674} Ve'han Talongrasp
-	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Les cultistes de Blackthorne campent sur les pentes au nord-est du Sommet (niveau 60, avec des Éclaireurs, des Prêtres et un Messager élites parmi eux : attirez avec précaution). {npc:260674}, un élite (niveau 60) qui les dirige, se tient parmi eux : laissez-le tranquille. Ghansurok, une chimère élite (niveau 61), rôde aussi sur la crête au nord des camps.\nLes Cultistes portent le kris et les Adeptes le bâton ; les graines épineuses se trouvent dans le bois là-bas, et les hippogriffes et les chimères errent sur les pentes tout autour. Pas encore terminé dans nos enregistrements : si quelque chose ici cloche, dites-le-nous.",
+	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Les cultistes de Blackthorne campent sur les pentes au nord-est du Sommet (niveau 60, avec des Éclaireurs, des Prêtres et un Messager élites parmi eux : attirez avec précaution). {npc:260674}, un élite (niveau 60) qui les dirige, se tient parmi eux : laissez-le tranquille. Ghansurok, une chimère élite (niveau 61), rôde aussi sur la crête au nord des camps.\nLes Cultistes portent le kris et les Adeptes le bâton ; les graines épineuses se trouvent dans le bois là-bas, et les hippogriffes et les chimères errent sur les pentes tout autour. Pas encore terminé dans nos enregistrements : si quelque chose ici cloche, dites-le-nous."
+	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "",
 
-	-- Step 162: Fly to Everlook
+	-- Step 168: Fly to Everlook
 	-- {npc:41861} Fayran Elthas · {area:2255} Everlook
 	["{npc:41861} flies you to {area:2255}."] = "{npc:41861} vous emmène en vol vers {area:2255}.",
 
-	-- Step 163: Innkeeper Vizzie
+	-- Step 169: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {zone:1452} Winterspring
 	["{npc:11118} is in {area:2255}'s inn. She has more mail for you in {zone:1452}, outside this guide."] = "{npc:11118} est à l'auberge de {area:2255}. Elle a plus de courrier pour vous en {zone:1452}, hors de ce guide.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A group choice: {npc:263394} and {npc:252457} are level 60 elites until {npc:263406}'s eye drains them. Drain each one first, then fight it; players in our recordings killed both once drained. Grouping up is advised."] = "Un choix de groupe : {npc:263394} et {npc:252457} sont des élites de niveau 60 jusqu'à ce que l'œil de {npc:263406} les draine. Drainiez chacun d'abord, puis combattez-le ; les joueurs de nos enregistrements ont tué les deux une fois drainés. Il est conseillé de se grouper.",
 	-- ["Back to {npc:264089}, then the ghostly {npc:255009} at {area:16868}'s western edge, where the recording met him, on your way west."] = "Retour vers {npc:264089}, puis vers le spectral {npc:255009} à la lisière ouest de {area:16868}, là où l'enregistrement l'a rencontré, sur votre chemin vers l'ouest.",
+	-- ["Back up to the {area:16849}: {npc:260626}, at the ancients' outpost, flies there, and your Hearthstone is bound there."] = "Remontez vers {area:16849} : {npc:260626}, à l'avant-poste des ancestraux, vole jusque-là, et votre pierre de foyer y est liée.",
 	-- ["Fill {npc:267109}'s gourd at the falls beside the bridge. {npc:255685}, one of {npc:255683}'s kittens, plays just west of the falls: walk up to her."] = "Remplissez la gourde de {npc:267109} aux chutes près du pont. {npc:255685}, l'un des chatons de {npc:255683}, joue juste à l'ouest des chutes : approchez-vous d'elle.",
 	-- ["Four workstations stand in the Ashen camp: throw a pinecone at each, from the south up."] = "Quatre postes de travail se tiennent dans le camp des Cendrés : lancez une pomme de pin sur chacun, de bas en haut.",
 	-- ["His pack fell just north of the tree. Open it, then wait half a minute while its safety lock discharges before you open it again."] = "Son sac est tombé juste au nord de l'arbre. Ouvrez-le, puis attendez une demi-minute que son verrou de sécurité se décharge avant de l'ouvrir à nouveau.",
+	-- ["Indoors at the Summit, next to {npc:254915}."] = "À l'intérieur au Sommet, à côté de {npc:254915}.",
+	-- ["Into the burrow for the elders, {npc:260661} and {npc:256660}."] = "Dans la tanière, pour les anciens, {npc:260661} et {npc:256660}.",
 	-- ["North into the shrub field: the {npc:248395} drop the leaves, and the Scarlet Dart Tubers grow in the open ground, most of them in the field's western half. The ruined ballista stands at the field's north-eastern edge: plant the last seed there. Keep clear of {quest:91923} and {npc:248709}, the field's elites."] = "Au nord, vers le champ d'arbustes : les {npc:248395} laissent tomber les feuilles, et les Tubercules-flèches écarlates poussent sur le sol dégagé, la plupart dans la moitié ouest du champ. La baliste en ruines se tient à la lisière nord-est du champ : plantez la dernière graine là. Restez à l'écart de {quest:91923} et de {npc:248709}, les élites du champ.",
 	-- ["North-east to {npc:263394}. Drain him first: use {npc:263406}'s eye on him, and only then fight him. Undrained, he and {npc:252457} are level 60 elites. {npc:267439}, an elite (level 61), walks this corner of {area:16866}: keep out of his way.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room."] = "Au nord-est, vers {npc:263394}. Drainez-le d'abord : utilisez l'œil de {npc:263406} sur lui, et alors seulement combattez-le. Sans drainage, lui et {npc:252457} sont des élites de niveau 60. {npc:267439}, un élite (niveau 61), parcourt ce coin de {area:16866} : tenez-vous hors de son chemin.\nAttention : les Mastodontes de la Légion (60, élites rares) foulent le sol des camps de {area:16866} : laissez-leur de la place.",
 	-- ["North-east to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands. His Felhound Spikes come from the Defiling Hounds, and in the first recording about one hound in ten had one: kill the hounds around him while you are here, and leave his quest if the twelve spikes are slow to come.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "Au nord-est, vers {npc:267097}, dans le coin de {area:16866} où se tient {npc:263394}. Ses Pointes de gangrechien proviennent des Molosses profanateurs, et dans le premier enregistrement un molosse sur dix en avait une environ : tuez les molosses autour de lui pendant que vous êtes ici, et abandonnez sa quête si les douze pointes tardent à arriver.\nAttention : les Mastodontes de la Légion (60, élites rares) foulent le sol des camps de {area:16866}, et {npc:267439}, un élite (niveau 61), parcourt ce coin : laissez-leur de la place.",
 	-- ["South Bonfire"] = "Feu de joie sud",
 	-- ["South down the west side of the shrub field to the ancients' outpost: kill the {npc:248395} you pass for {npc:249235}. {npc:260626}, the flight mistress, waits by the outpost; {npc:248367} and {npc:265586} stand with the ancient {npc:248366}."] = "Au sud, par le côté ouest du champ d'arbustes, jusqu'à l'avant-poste des ancestraux : tuez les {npc:248395} que vous croisez pour {npc:249235}. {npc:260626}, la maîtresse de vol, attend près de l'avant-poste ; {npc:248367} et {npc:265586} se tiennent avec l'ancestral {npc:248366}.",
 	-- ["Southeast Bonfire"] = "Feu de joie sud-est",
+	-- ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Les cultistes de Blackthorne campent sur les pentes au nord-est du Sommet (niveau 60, avec des Éclaireurs, des Prêtres et un Messager élites parmi eux : attirez avec précaution). {npc:260674}, un élite (niveau 60) qui les dirige, se tient parmi eux : laissez-le tranquille. Ghansurok, une chimère élite (niveau 61), rôde aussi sur la crête au nord des camps.\nLes Cultistes portent le kris et les Adeptes le bâton ; les graines épineuses se trouvent dans le bois là-bas, et les hippogriffes et les chimères errent sur les pentes tout autour. Pas encore terminé dans nos enregistrements : si quelque chose ici cloche, dites-le-nous.",
 	-- ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nUse {npc:40833}'s staff on a Pact member to strip its ward, then kill it, ten times: pick Cultists and Adepts, whom Thisalee wants dead too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Les cultistes de Blackthorne campent sur les pentes au nord-est du Sommet (niveau 60, avec des Éclaireurs, des Prêtres et un Messager élites parmi eux : attirez avec précaution). {npc:260674}, un élite (niveau 60) qui les dirige, se tient parmi eux : laissez-le tranquille. Ghansurok, une chimère élite (niveau 61), rôde aussi sur la crête au nord des camps.\nUtilisez le bâton de {npc:40833} sur un membre du Pacte pour lui retirer sa garde, puis tuez-le, dix fois : choisissez des Cultistes et des Adeptes, que Thisalee veut morts aussi. Les Cultistes portent le kris et les Adeptes le bâton ; les graines épineuses se trouvent dans le bois là-bas, et les hippogriffes et les chimères errent sur les pentes tout autour. Pas encore terminé dans nos enregistrements : si quelque chose ici cloche, dites-le-nous.",
 	-- ["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, the elite treant (level 60), walks the western slopes here: pull the owls away from his path."] = "Les Hiboux d'Hyjal nichent sur les pentes entre {npc:264089} et Barkskin Burrow : leurs plumes sont pour {area:16848}.\nAttention : les Pleureuses de la mort (61, élites rares) dérivent sur les pentes de l'ouest : laissez-leur un large passage.\nAttention : Grimroot, le tréant élite (niveau 60), parcourt les pentes de l'ouest ici : éloignez les hiboux de son chemin.",
 	-- ["The Rustleaf Foxes are thick in the woods around {npc:249234}'s camp.\nCareful: {npc:255183} (61, rare) walks the woods north of the camp: leave her be."] = "Les Renards à rousselle abondent dans le bois autour du camp de {npc:249234}.\nAttention : {npc:255183} (61, rare) parcourt le bois au nord du camp : laissez-la tranquille.",
@@ -718,8 +744,10 @@ return {
 	-- ["The ruined catapult and flying machine"] = "La catapulte et l'engin volant en ruines",
 	-- ["The shrine is a pair of standing stones west of the Hermit's Abode, on the way back to the outpost: bury the remains there."] = "Le sanctuaire est un couple de menhirs à l'ouest de la Demeure de l'Ermite, sur le chemin du retour vers l'avant-poste : enterrez les restes là-bas.",
 	-- ["Two of the wrecks {npc:256222} named lie at the east end of the fields: plant one of his seeds beside each."] = "Deux des épaves dont {npc:256222} a parlé se trouvent à l'extrémité est des champs : plantez une de ses graines à côté de chacune.",
+	-- ["Up to the {area:16849}"] = "Remontez vers {area:16849}",
 	-- ["West to the bone pile by the slime pools: throw the warlocks' bones on it, then hand the quest in at the pile itself. Handing it in wakes the {npc:264306}, an elite (level 58) that hits hard: unless you are grouped for it, hand in and ride clear at once."] = "À l'ouest, vers le tas d'os près des mares de limon : jetez les os des démonistes dessus, puis rendez la quête au tas lui-même. La rendre réveille {npc:264306}, un élite (niveau 58) qui frappe fort : à moins d'être groupé pour lui, rendez-la et éloignez-vous au galop aussitôt.",
 	-- ["West to the outpost."] = "À l'ouest, vers l'avant-poste.",
 	-- ["West to the overlook above the valley: the veteran's old scabbard lies there. Hand his quest in at the scabbard and take the next from it, then use the scabbard in your bags to call his spirit and listen to his story."] = "À l'ouest, vers le belvédère au-dessus de la vallée : la vieille fourreau du vétéran s'y trouve. Rendez sa quête à la fourreau et prenez la suivante dedans, puis utilisez la fourreau de votre sac pour appeler son esprit et écouter son histoire.",
+	-- ["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire, and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "Travaillez vers l'ouest à travers {area:16866} : les Sentinelles de la garde vil et les Molosses profanateurs sont partout, les molosses portent l'essence, et les décombres de la base de la Horde (fil, ferraille et fumier) couvrent tout le sol. Allumez les deux feux de joie en chemin, explorez la tour de la Horde au centre, prenez les cendres d'Azgalor à l'ouest de la tour, et ramassez les fournitures abandonnées, quelques-unes juste au nord-ouest de {npc:259695} et le reste dans la moitié ouest : la touffe de poils de {npc:259695}, utilisée sur un démon, le distrait pendant que vous les prenez.\nHorde : les démons ici laissent aussi tomber les Fragments d'héraldique de la Horde pour {npc:265788}, le vieil {item:253249} se trouve dans le camp au nord du feu de joie sud, et les {object:656786} de la lisière est du camp lancent {quest:96998}.\nAttention : les Mastodontes de la Légion (60, élites rares) foulent le sol des camps de {area:16866} : laissez-leur de la place. {npc:255183} (61, rare) parcourt le camp au nord du feu de joie sud : tenez-vous loin d'elle.\nAttention : les Gardes funestes (élites, 58-59) se tiennent parmi les démons, et {npc:267439} (élite, 61) parcourt le camp : attirez les molosses et les sentinelles vers vous, loin d'eux.",
 	-- ["the {npc:262036}"] = "les {npc:262036}",
 }

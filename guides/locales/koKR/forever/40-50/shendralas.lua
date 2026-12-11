@@ -145,52 +145,64 @@ return {
 	-- {npc:253471} Mordent Evenshade
 	["{npc:253471}: hear him out"] = "{npc:253471}: 이야기 듣기",
 
-	-- Step 23: Liranne
-	-- {quest:93568} Partially Digested Collar · {npc:255385} Liranne
-	["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "배회자가 {quest:93568}을(를) 떨어뜨렸습니다. 사원 북쪽의 {npc:255385}이(가) 주인을 알고 있습니다.",
+	-- Step 23: Prowlers: Partially Digested Collar
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["Prowlers: {item:259461}"] = "",
+	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
+	["Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and drop a {item:259461}. Keep clear of the elite Nascent Pylon Protectors that wander the road."] = "",
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["{item:259461}, from Prowlers"] = "",
 
-	-- Step 24: The temple: Magister Kirandis
+	-- Step 24: Liranne
+	-- {npc:255385} Liranne · {npc:255207} Prowler
+	["{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried."] = "",
+
+	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
 	["The temple: {npc:254656}"] = "사원: {npc:254656}",
 	-- {npc:254656} Magister Kirandis · {npc:254578} Mithera · {quest:93341} Forlorn Gardens
 	["{npc:254656} waits inside the temple. Then {npc:254578}, on the temple's eastern side, has work in the {quest:93341}."] = "{npc:254656}은(는) 사원 안에서 기다립니다. 그다음 사원 동쪽의 {npc:254578}이(가) {quest:93341}에서 할 일을 줍니다.",
 
-	-- Step 25: The Forlorn Gardens: the pedestal
+	-- Step 26: The Forlorn Gardens: the pedestal
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}: the pedestal"] = "{quest:93341}: 받침대",
 	-- {quest:93341} Forlorn Gardens
 	["East of the temple the {quest:93341} have run wild, and their plants attack on sight. Examine the pedestal at the gardens' southern end."] = "사원 동쪽의 {quest:93341}은(는) 황폐해졌고, 식물들이 보이는 즉시 공격합니다. 정원 남쪽 끝의 받침대를 조사하십시오.",
 
-	-- Step 27: The Forlorn Gardens
+	-- Step 28: The Forlorn Gardens
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}"] = "{quest:93341}",
 	-- {npc:254674} Woodwyrd · {area:2100} Maraudon
 	-- plural, as words: Rowdy Roses = {npc:254566} Rowdy Rose · Terrible Tulips = {npc:254567} Terrible Tulip · Malevolent Marigolds = {npc:254572} Malevolent Marigold · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
 	["Rowdy Roses and Terrible Tulips grow all over the gardens; the Malevolent Marigolds keep to the northern part. {npc:254674}, the treant in the middle of the gardens, has a request of his own that needs water from {area:2100}, a dungeon: this guide leaves it.\nThe Shen'dralar who wander the gardens are neutral, like the temple's guards: leave them be and pull the flowers away from them. Careful: Nascent Pylon Protectors (elites, 43) wander the zone's middle, the gardens too: keep clear of them."] = "정원 곳곳에 난폭한 장미와 끔찍한 튤립이 자라고, 악의에 찬 금잔화는 북쪽에 모여 있습니다. 정원 한가운데 있는 나무정령 {npc:254674}도 따로 부탁을 하는데, 던전인 {area:2100}의 물이 필요하므로 이 가이드에서는 다루지 않습니다.\n정원을 돌아다니는 셴드랄라는 사원 경비병처럼 중립이니 건드리지 말고 꽃들을 그들에게서 떨어진 곳으로 끌어오십시오. 주의: 갓 깨어난 수정탑 수호자(정예, 43)가 지역 중앙과 정원을 돌아다니니 멀리하십시오.",
 
-	-- Step 28: Mithera
+	-- Step 29: Mithera
 	-- {npc:255486} Historian Biraxas · {npc:254656} Magister Kirandis · {npc:252711} Decrepit Pylon Protector
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "{npc:254656}을(를) 만났으니 사원 안의 {npc:255486}이(가) 할 일을 줍니다. 길을 따라 북쪽으로 조금 돌아가면 있는 {npc:252711}(42-43, 비정예)의 심장입니다.",
 
-	-- Step 29: A Heart of Crystal
+	-- Step 30: A Heart of Crystal
 	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "",
 
-	-- Step 31: Mana Mania
+	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
 	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "",
 
-	-- Step 32: Shadowprey Village
+	-- Step 33: Shadowprey Village
 	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache
 	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408} 비행 조련사",
 
-	-- Step 33: Back to your route
+	-- Step 34: Back to your route
 	["Back to your route"] = "원래 경로로 돌아가기",
 	-- {zone:2652} Shen'dralas · {zone:1444} Feralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold
 	["{zone:2652} is done. Your {zone:1444} guide picks up from here: ride back north through the {area:2657}, west along {area:405}'s southern edge and south into {zone:1444}, to the dock on the {area:1108} where the boat crosses to {area:1116}."] = "{zone:2652} 완료. 여기서부터 {zone:1444} 가이드가 이어집니다. {area:2657}을(를) 지나 다시 북쪽으로, {area:405}의 남쪽 가장자리를 따라 서쪽으로 간 뒤 남쪽 {zone:1444}(으)로 들어가, {area:1116}(으)로 가는 배가 출발하는 {area:1108}의 부두로 가십시오.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "배회자가 {quest:93568}을(를) 떨어뜨렸습니다. 사원 북쪽의 {npc:255385}이(가) 주인을 알고 있습니다.",
 	-- ["East along the valley road to the eastern pylon and repair it the same way, a {npc:252711} first, coming in from the west: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "골짜기 길을 따라 동쪽 수정탑으로 가서 같은 방법으로 수리하십시오. 먼저 {npc:252711}을(를) 잡되 서쪽에서 접근하십시오. {npc:253527}(43레벨, 정예)와(과) 그의 호위병이 가시멧돼지 야영지 남쪽을 차지하고 있고, 시체포식자(45레벨, 정예)가 길을 돌아다닙니다.",
 	-- ["East through the valley to the strange crystal on its pedestal: clicking it starts {quest:92914}. The Decrepit Pylon Protectors (levels 42-43) around it are the mana elementals that guard it. Corpsefeeders (level 45, elite) roam the valley east of here."] = "골짜기를 따라 동쪽으로 받침대 위의 이상한 수정으로 가십시오. 클릭하면 {quest:92914}이(가) 시작됩니다. 주변의 노쇠한 수정탑 수호자(42-43레벨)가 이곳을 지키는 마나 정령입니다. 이곳 동쪽 골짜기에는 시체포식자(45레벨, 정예)가 돌아다닙니다.",
 	-- ["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. The Magram centaurs leave you be until you attack; the Magram Necrokhans among them (level 45) are elites: leave them be.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "Forever 신규 콘텐츠: 잘못된 단계가 있으면 Polestar의 Discord나 GitHub에 해당 단계를 적어 알려 주십시오.\n골짜기의 추방된 강령술사와 마그람 강령술사가 {quest:93644}을(를) 떨어뜨리며, 그 주인은 {zone:2652}에 삽니다. 몇 마리만 잡아도 나왔습니다. 마그람 켄타우로스는 공격하기 전까지 덤비지 않습니다. 그중 마그람 강령칸(45레벨)은 정예이니 건드리지 마십시오.\n겔키스와 마그람 켄타우로스에게는 각자의 {area:2657} 연계 퀘스트가 있어 경험치를 약 20,000~30,000 더 얻을 수 있지만, 각 연계는 해당 부족에게 우호 평판을 요구합니다. 두 부족은 적대 관계이므로 한쪽만 고르십시오. 평판 항목의 겔키스·마그람 켄타우로스 평판 가이드에 방법이 나와 있습니다.",

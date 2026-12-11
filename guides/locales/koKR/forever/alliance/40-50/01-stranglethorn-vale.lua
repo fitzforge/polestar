@@ -200,6 +200,10 @@ return {
 	-- Step 35: Booty Bay
 	-- {npc:2542} Catelyn the Blade
 	["{npc:2542}, upstairs"] = "{npc:2542}, 위층",
+	-- {npc:2496} Baron Revilgaz · {quest:1181} Goblin Sponsorship · {area:37} Lake Nazferiti
+	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "",
+	-- {npc:2491} Whiskey Slim · {zone:1425} Hinterlands
+	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "",
 	["Upstairs"] = "위층",
 
 	-- Step 36: Bloodsail camp
@@ -216,51 +220,29 @@ return {
 	["{npc:2624} swims off the north-west coast, on the northern loop"] = "{npc:2624}은(는) 북쪽 순환 경로 중 북서쪽 해안 앞바다에서 헤엄칩니다",
 
 	-- Step 38: Booty Bay
-	["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "",
+	-- {area:35} Booty Bay
+	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "",
 
-	-- Step 39: Bloodsail pirates: kill these as you meet them
-	["Bloodsail pirates: kill these as you meet them"] = "붉은해적단 해적: 만나는 대로 처치하세요",
-	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
-	-- was: ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "붉은해적단은 모두 코담배를 떨어뜨리고, 그중 하나가 {npc:2493}의 눈을 가지고 있습니다. 편지를 찾았던 마을 바로 북쪽 해변의 붉은해적단 야영지에서 약탈자와 마법사(39-41)에게서 얻으세요. 마을 남쪽의 {area:43} 야영지(흑마법사와 해적 검객 41-43)는 48레벨 방문 때로 남겨 두세요."
-	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "",
-
-	-- Step 40: Gorilla hills
-	["Gorilla hills"] = "고릴라 언덕",
-	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
-	["From the Bloodsail camp, climb into the Mistvale hills just east of it: the Elder Mistvale Gorillas (40) there drop the giblets."] = "",
-
-	-- Step 41: Booty Bay
-	-- {npc:2488} Deeg
-	["Back down to town: Shaky stands at the tunnel mouth; {npc:2488} and MacKinley are on the top floor."] = "",
-	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
-	["{npc:2486}'s Stranglethorn Fever ({npc:1514}) waits for the level-48 {area:35} stop: leave it for now."] = "{npc:2486}의 가시덤불 열병({npc:1514})은 48레벨 {area:35} 방문 때 처리합니다. 지금은 남겨 두세요.",
-	-- {area:35} Booty Bay
-	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "",
-
-	-- Step 42: Stoley's Debt
-	-- {quest:2872} Stoley's Debt · {area:35} Booty Bay
-	["\"Sea Wolf\" MacKinley, on the top floor, offers {quest:2872} from level 40 (under 40, this guide's last {area:35} stop offers it again)."] = "",
-	-- {zone:1446} Tanaris
-	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "",
-
-	-- Step 43: Jungle Stalkers
-	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["Jungle Stalkers"] = "줄무늬정글랩터",
-	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["The Jungle Stalkers roam the slopes west of the mine."] = "밀림 추적자가 광산 서쪽 비탈을 돌아다닙니다.",
-
-	-- Step 44: Zul'Mamwe's Mystics and the Shadowmaw Panthers
+	-- Step 39: Zul'Mamwe's Mystics and the Shadowmaw Panthers
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "줄맘웨의 비술사와 그림자퓨마",
-	-- {npc:739} Brother Nimetz
+	-- {npc:739} Brother Nimetz · {quest:95384} Partial Mystical Notes · {npc:260873} Dudd Fizzlescroll · {area:35} Booty Bay
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["East from the stalkers' slopes to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "추적자 비탈에서 동쪽으로 줄맘웨 폐허로 가세요. 폐허 북쪽 절반의 백골가루부족 비술사(39-40)가 {npc:739}의 우상을 가지고 있습니다. 주의: 주술사, 광전사, 사냥꾼(41-44)이 폐허 남쪽 절반을 지키니 북쪽에 머무르세요. 그다음 북서쪽 해안 쪽으로 가세요. 그림자퓨마(37-38)가 폐허 서쪽 밀림을 배회하며, 은신해 있는 경우가 많습니다.",
+	-- was: ["East from the stalkers' slopes to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "추적자 비탈에서 동쪽으로 줄맘웨 폐허로 가세요. 폐허 북쪽 절반의 백골가루부족 비술사(39-40)가 {npc:739}의 우상을 가지고 있습니다. 주의: 주술사, 광전사, 사냥꾼(41-44)이 폐허 남쪽 절반을 지키니 북쪽에 머무르세요. 그다음 북서쪽 해안 쪽으로 가세요. 그림자퓨마(37-38)가 폐허 서쪽 밀림을 배회하며, 은신해 있는 경우가 많습니다."
+	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and drop {quest:95384} for {npc:260873} in {area:35}. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "",
 	-- {item:2466} Skullsplitter Fetish
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466}, 백골가루부족 비술사에게서 획득",
+	-- {quest:95384} Partial Mystical Notes
+	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
+	["{quest:95384}, from the Skullsplitter Mystics"] = "",
 
-	-- Step 45: The north-west coast
+	-- Step 40: Gnaz Blunderflame
+	-- {npc:2687} Gnaz Blunderflame · {area:37} Lake Nazferiti · {npc:737} Kebok · {npc:2496} Baron Revilgaz
+	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "",
+
+	-- Step 41: The north-west coast
 	["The north-west coast"] = "북서쪽 해안",
 	-- {npc:2624} Gazban · {item:4034} Stone of the Tides
 	-- plural, as words: Giant Clams = {object:2744} Giant Clam
@@ -268,32 +250,39 @@ return {
 	-- {item:4611} Blue Pearl
 	["{item:4611}; underwater"] = "",
 
-	-- Step 46: Sin'Dall
+	-- Step 42: Sin'Dall
 	-- {npc:729} Sin'Dall
 	["North-east from the bay toward Nesingwary's camp: {npc:729}, the great tiger (37), lairs on the hilltop just south-west of the camp."] = "만에서 북동쪽으로 네싱워리의 야영지 쪽으로 가세요. 거대한 호랑이 {npc:729}(37)은(는) 야영지 바로 남서쪽 언덕 꼭대기에 있습니다.",
 
-	-- Step 47: Hemet Nesingwary
+	-- Step 43: Jungle Stalkers
+	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
+	["Jungle Stalkers"] = "줄무늬정글랩터",
+	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
+	-- was: ["The Jungle Stalkers roam the slopes west of the mine."] = "밀림 추적자가 광산 서쪽 비탈을 돌아다닙니다."
+	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "",
+
+	-- Step 44: Hemet Nesingwary
 	-- {npc:718} Sir S. J. Erlgadin
 	["{npc:718}, beside him"] = "{npc:718}, 그의 옆",
 
-	-- Step 48: Ajeck Rouack
+	-- Step 45: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
 	["{npc:717}, beside the other hunters"] = "",
 
-	-- Step 51: Arbor Tarantula
+	-- Step 48: Arbor Tarantula
 	-- {npc:217588} Arbor Tarantula · {area:99} Rebel Camp · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
 	["An {npc:217588} crawls in the jungle south-east of Nesingwary's camp, on the way to the {area:99}: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "{npc:217588}이(가) 네싱워리 야영지 남동쪽 정글, {area:99}(으)로 가는 길에 기어 다닙니다: {npc:217412}의 {item:213565}을(를) 열어 그 안의 {item:213562}을(를) 한 마리에게 사용하십시오. 죽이지 마십시오.",
 	-- {item:213562} Bug Catching Net · {npc:217588} Arbor Tarantula · {item:213566} Arbor Tarantula Specimen
 	["{item:213562}, on an {npc:217588}: the {item:213566}"] = "{item:213562}을(를) {npc:217588}에게: {item:213566}",
 
-	-- Step 52: Rebel Camp
+	-- Step 49: Rebel Camp
 	["Head north-east past Nesingwary's camp and follow the road north to the camp at the top of the vale."] = "네싱워리의 야영지를 지나 북동쪽으로 간 뒤 길을 따라 북쪽으로 계곡 위쪽의 야영지까지 가세요.",
 
-	-- Step 53: Brother Nimetz
+	-- Step 50: Brother Nimetz
 	-- {npc:739} Brother Nimetz · {area:301} Savage Coast · {npc:2277} Loremaster Dibbs · {area:271} Southshore · {zone:1418} Badlands · {zone:1425} Hinterlands
 	["{npc:739}: the {area:301} report bundle for {npc:2277} in {area:271}, on the {zone:1418} & {zone:1425} guide: keep it"] = "{npc:739}: {zone:1418} & {zone:1425} 가이드에서 {area:271}의 {npc:2277}에게 가져갈 {area:301} 보고서 꾸러미입니다. 보관하세요",
 
-	-- Step 54: Kurzen's Compound
+	-- Step 51: Kurzen's Compound
 	-- {area:99} Rebel Camp · {area:101} Kurzen's Compound · {npc:218230} Wendel Mathers · {npc:813} Colonel Kurzen
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
 	["East from the {area:99} to {area:101}: {npc:218230} is caged at its western edge. The Kurzen Subchiefs (35-36) and Elites (36-37) carry his cage key; the fighter's uniform lies in a supply crate in the compound's eastern part.\nCareful: {npc:813}, an elite of 39-40, stands at the compound's north end beside three of the Subchiefs: take the key from the Subchiefs and Elites further south and leave him be."] = "{area:99}에서 동쪽으로 {area:101}까지 가세요. {npc:218230}은(는) 그 서쪽 끝에 갇혀 있습니다. 쿠르젠 부대장(35-36)과 정예병(36-37)이 우리 열쇠를 가지고 있으며, 전사 제복은 주둔지 동쪽의 보급품 상자에 있습니다.\n주의: 39-40 정예인 {npc:813}이(가) 주둔지 북쪽 끝에 부대장 셋과 함께 서 있습니다. 열쇠는 더 남쪽의 부대장과 정예병에게서 얻고 그는 건드리지 마세요.",
@@ -309,16 +298,20 @@ return {
 	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
 	["For {npc:218229} in {area:35}, at the end of the jungle loop"] = "정글 순환 경로 끝에 {area:35}의 {npc:218229}에게 전달",
 
-	-- Step 55: Lake Nazferiti
-	-- {area:37} Lake Nazferiti
+	-- Step 52: Lake Nazferiti
+	-- {area:37} Lake Nazferiti · {npc:4723} Foreman Cozzle · {item:5851} Cozzle's Key · {object:20691} Cozzle's Footlocker · {npc:2687} Gnaz Blunderflame
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
+	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
+	-- {item:5851} Cozzle's Key · {npc:4723} Foreman Cozzle
+	["{item:5851}, from {npc:4723}"] = "",
+	-- {item:5852} Fuel Regulator Blueprints · {object:20691} Cozzle's Footlocker
+	["{item:5852}, in {object:20691}"] = "",
 
-	-- Step 56: Panther Mastery
+	-- Step 53: Panther Mastery
 	-- {npc:728} Bhag'thera
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:728} is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "",
 
-	-- Step 57: Ruins of Zul'Mamwe: kill these as you meet them
+	-- Step 54: Ruins of Zul'Mamwe: kill these as you meet them
 	-- {area:103} Ruins of Zul'Mamwe
 	["{area:103}: kill these as you meet them"] = "{area:103}: 만나는 대로 처치하세요",
 	-- {area:310} Crystalvein Mine
@@ -327,31 +320,54 @@ return {
 	-- {item:1524} Skullsplitter Tusk
 	["{item:1524}, from the trolls of the ruins"] = "",
 
-	-- Step 58: Raptor Mastery
+	-- Step 55: Raptor Mastery
 	-- {npc:730} Tethis
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:730} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "",
 
-	-- Step 62: Big Game Hunter
+	-- Step 59: Big Game Hunter
 	-- {npc:731} King Bangalash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:731} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back.\nCareful: Tigers and stealthed shadowmaw panthers roam close to him. Clear them before you pull him. When he is pulled, {npc:731} calls for help from creatures within 20 yd."] = "",
 
-	-- Step 64: Booty Bay
-	-- {area:35} Booty Bay
-	["Follow the road south to {area:35}."] = "길을 따라 남쪽으로 {area:35}까지 가세요.",
-	-- {npc:737} Kebok
-	["{npc:737}, upstairs"] = "{npc:737}, 위층",
+	-- Step 61: Gnaz Blunderflame
+	-- {npc:2687} Gnaz Blunderflame
+	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "",
 
-	-- Step 65: Kebok
-	-- {area:37} Lake Nazferiti
-	["The crystals gathered at {area:37}"] = "",
+	-- Step 62: Gorilla hills
+	["Gorilla hills"] = "고릴라 언덕",
+	-- {area:35} Booty Bay
+	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
+	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "",
+
+	-- Step 63: Bloodsail pirates: kill these as you meet them
+	["Bloodsail pirates: kill these as you meet them"] = "붉은해적단 해적: 만나는 대로 처치하세요",
+	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
+	-- was: ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "붉은해적단은 모두 코담배를 떨어뜨리고, 그중 하나가 {npc:2493}의 눈을 가지고 있습니다. 편지를 찾았던 마을 바로 북쪽 해변의 붉은해적단 야영지에서 약탈자와 마법사(39-41)에게서 얻으세요. 마을 남쪽의 {area:43} 야영지(흑마법사와 해적 검객 41-43)는 48레벨 방문 때로 남겨 두세요."
+	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "",
+
+	-- Step 64: Booty Bay
+	-- {area:35} Booty Bay · {npc:2496} Baron Revilgaz · {npc:2488} Deeg · {npc:2493} Dizzy One-Eye
+	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "",
+	-- {quest:1182} Goblin Sponsorship · {area:439} Shimmering Flats
+	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "",
+	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
+	["{npc:2486}'s Stranglethorn Fever ({npc:1514}) waits for the level-48 {area:35} stop: leave it for now."] = "{npc:2486}의 가시덤불 열병({npc:1514})은 48레벨 {area:35} 방문 때 처리합니다. 지금은 남겨 두세요.",
+	-- {area:35} Booty Bay
+	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "",
+
+	-- Step 65: Stoley's Debt
+	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "",
+	-- {zone:1446} Tanaris
+	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "",
 
 	-- Step 66: Booty Bay
+	-- {npc:737} Kebok
+	["{npc:737}, upstairs"] = "{npc:737}, 위층",
 	-- {npc:773} Krazek · {quest:2864} Tran'rek · {zone:1446} Tanaris
 	["{npc:773}: for {quest:2864} in {zone:1446}, keep it"] = "{npc:773}: {zone:1446}의 {quest:2864}에게 줄 것, 보관하세요",
 
-	-- Step 67: Stoley's Debt
-	-- {quest:2872} Stoley's Debt
-	["If you didn't take {quest:2872} on the earlier stop: \"Sea Wolf\" MacKinley, on the top floor."] = "",
+	-- Step 67: Kebok
+	-- {area:37} Lake Nazferiti
+	["The crystals gathered at {area:37}"] = "",
 
 	-- Step 68: Fly to Stormwind
 	-- {area:35} Booty Bay
@@ -427,6 +443,8 @@ return {
 	-- Step 86: Darkshire
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "",
+	-- {npc:5464} Watchmaster Sorigal · {quest:1395} Supplies for Nethergarde · {npc:5393} Quartermaster Lungertz
+	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "",
 
 	-- Step 88: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "두루마리는 빅스 북쪽 습지에 있습니다. 그 북쪽의 늪괴물이 카드가의 평론을 떨어뜨릴 수 있습니다.",
@@ -485,13 +503,17 @@ return {
 	-- {zone:1455} Ironforge
 	["Tram to {zone:1455}"] = "지하철을 타고 {zone:1455}(으)로",
 
-	-- Step 101: Ironforge
-	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers (no name in this language: may be words) · {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
-	["{npc:5637} is in the Reclaimers' hall by the {object:32356}, {npc:2786} in the {object:32383}."] = "{npc:5637}은(는) {object:32356} 옆 개척자 연맹 전당에, {npc:2786}은(는) {object:32383}에 있습니다.",
+	-- Step 100: Roetten Stonehammer
+	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers (no name in this language: may be words)
+	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
+
+	-- Step 102: Ironforge
+	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
+	["{npc:2786} stands in the {object:32383}."] = "",
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453}에는 주술사 상급자가 없습니다",
 
-	-- Step 103: Riding at 40
+	-- Step 104: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
 	-- {quest:97018} Learning to Ride
@@ -499,19 +521,19 @@ return {
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: 다른 색상, 20골드",
 
-	-- Step 104: Learning to Ride to Veron Amberstill
+	-- Step 105: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
 	["{quest:97018} to {npc:1261}"] = "",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
 	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
 
-	-- Step 105: Your free ram
+	-- Step 106: Your free ram
 	["Your free ram"] = "",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
 	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your ram"] = "",
 
-	-- Step 107: Riding at 40
+	-- Step 108: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
 	-- {quest:97188} Learning to Ride
@@ -519,13 +541,13 @@ return {
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: 다른 색상, 20골드",
 
-	-- Step 108: Learning to Ride to Milli Featherwhistle
+	-- Step 109: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
 	["{quest:97188} to {npc:7955}"] = "",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
 	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
 
-	-- Step 109: Your free mechanostrider
+	-- Step 110: Your free mechanostrider
 	["Your free mechanostrider"] = "",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
 	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",
@@ -544,6 +566,7 @@ return {
 	-- ["Bloodsail pirates"] = "붉은해적단 해적",
 	-- ["Cold Eye Basilisks"] = "{npc:690}",
 	-- ["Cortello's scroll"] = "코르텔로의 두루마리",
+	-- ["East from the stalkers' slopes to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "추적자 비탈에서 동쪽으로 줄맘웨 폐허로 가세요. 폐허 북쪽 절반의 백골가루부족 비술사(39-40)가 {npc:739}의 우상을 가지고 있습니다. 주의: 주술사, 광전사, 사냥꾼(41-44)이 폐허 남쪽 절반을 지키니 북쪽에 머무르세요. 그다음 북서쪽 해안 쪽으로 가세요. 그림자퓨마(37-38)가 폐허 서쪽 밀림을 배회하며, 은신해 있는 경우가 많습니다.",
 	-- ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "붉은해적단은 모두 코담배를 떨어뜨리고, 그중 하나가 {npc:2493}의 눈을 가지고 있습니다. 편지를 찾았던 마을 바로 북쪽 해변의 붉은해적단 야영지에서 약탈자와 마법사(39-41)에게서 얻으세요. 마을 남쪽의 {area:43} 야영지(흑마법사와 해적 검객 41-43)는 48레벨 방문 때로 남겨 두세요.",
 	-- ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye; the Swashbucklers walk the shore just north of town. The charts and orders lie in the pirate camp on the {area:43}, south of {area:35}.\nCareful: the {area:43} camp's Warlocks and Swashbucklers are level 41-43, a level or more above you, and stand close together: pull them singly from the edge."] = "붉은해적단은 모두 코담배를 떨어뜨리고, 그중 하나가 {npc:2493}의 눈을 가지고 있습니다. 붉은해적단 칼잡이는 마을 바로 북쪽 해안을 걸어다닙니다. 해도와 명령서는 {area:35} 남쪽 {area:43}의 해적 야영지에 있습니다.\n주의: {area:43} 야영지의 흑마법사와 칼잡이는 41-43레벨로 한 레벨 이상 높고 서로 가까이 서 있습니다. 가장자리에서 하나씩 끌어오세요.",
 	-- ["Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "잔질의 추종자는 누구나 혼합물을 떨어뜨릴 수 있습니다. {npc:2537}은(는) 야영지 남쪽을 걸어다닙니다.",
@@ -553,6 +576,7 @@ return {
 	-- ["Follow the road north-east to the Venture Co. camp at the {area:310}; the miners, surveyors and foremen drop the crystals."] = "길을 따라 북동쪽 {area:310}의 투자개발회사 야영지로 가세요. 광부, 감시관, 현장감독이 수정을 떨어뜨립니다.",
 	-- ["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it."] = "길을 따라 북서쪽으로 테라모어를 나가 {area:503}의 감시탑으로 가세요. {npc:4398}이(가) 그 주변 습지를 돌아다닙니다.",
 	-- ["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\n{npc:4967} waits at the foot of the tower: once you have looked around, hand the quest in to him there, not in Theramore."] = "길을 따라 북서쪽으로 테라모어를 나가 {area:503}의 감시탑으로 가세요. 진흙바위 굴파기가 그 주변 습지를 돌아다닙니다.\n{npc:4967}은(는) 탑 아래에서 기다립니다. 주변을 둘러본 뒤 테라모어가 아니라 그곳에서 그에게 퀘스트를 제출하세요.",
+	-- ["Follow the road south to {area:35}."] = "길을 따라 남쪽으로 {area:35}까지 가세요.",
 	-- ["Hand in the fangs and stay: three waves of gorillas come, {npc:1514} last. Fight at full health."] = "송곳니를 제출하고 그대로 있으세요. 고릴라가 세 차례 몰려오고 마지막에 {npc:1514}이(가) 나옵니다. 생명력이 가득한 상태로 싸우세요.",
 	-- ["Head back down to town; Shaky stands at the tunnel mouth."] = "마을로 다시 내려가세요. 겁쟁이 필립은 터널 입구에 서 있습니다.",
 	-- ["Head inland to the Mistvale gorilla hills. Elder Mistvale Gorillas drop the giblets."] = "내륙의 안개계곡 고릴라 언덕으로 가세요. {npc:1557}이(가) 내장을 떨어뜨립니다.",
@@ -581,6 +605,7 @@ return {
 	-- ["Skullsplitter ruins"] = "백골가루부족 폐허",
 	-- ["The Bloodsail captains"] = "붉은해적단 선장들",
 	-- ["The Darkmist spiders nest around the cavern in the north-west of the marsh; every spider drops eyes."] = "암흑안개 거미는 습지 북서쪽 거미굴 주변에 둥지를 틀고 있습니다. 거미는 모두 눈알을 떨어뜨립니다.",
+	-- ["The Jungle Stalkers roam the slopes west of the mine."] = "밀림 추적자가 광산 서쪽 비탈을 돌아다닙니다.",
 	-- ["The Mirefin murlocs crowd the north coast past {area:497}; finish the tongues on the tortoises beside them."] = "진흙아가미멀록은 {area:497} 너머 북쪽 해안에 모여 있습니다. 혀는 그 옆의 거북에게서 마저 모으세요.",
 	-- ["The Mudrock Tortoises and Spikeshells sun themselves on the shore north-east of the manor."] = "{npc:4396}와(과) 뾰족껍질 진흙바위거북은 오두막 북동쪽 물가에서 햇볕을 쬡니다.",
 	-- ["The Skullsplitter trolls hold the ruins just east of the mine; any of them can drop tusks, their panthers always do."] = "백골가루부족 트롤은 광산 바로 동쪽 폐허를 차지하고 있습니다. 누구든 엄니를 떨어뜨릴 수 있고, 그들의 퓨마는 항상 떨어뜨립니다.",
@@ -611,6 +636,7 @@ return {
 	-- ["{npc:2535} and {npc:2536}"] = "{npc:2535}와(과) {npc:2536}",
 	-- ["{npc:2888} camps by himself in {area:1898}, south-east of the digsite."] = "{npc:2888}은(는) 발굴 현장 남동쪽 {area:1898}에 홀로 야영하고 있습니다.",
 	-- ["{npc:4966} holds the tower with a few deserters. He turns on you: beat him until he yields."] = "{npc:4966}은(는) 탈영병 몇 명과 함께 탑을 지키고 있습니다. 그가 당신에게 덤벼드니 굴복할 때까지 때리세요.",
+	-- ["{npc:5637} is in the Reclaimers' hall by the {object:32356}, {npc:2786} in the {object:32383}."] = "{npc:5637}은(는) {object:32356} 옆 개척자 연맹 전당에, {npc:2786}은(는) {object:32383}에 있습니다.",
 	-- ["{npc:5694}: for {area:1438}, keep it"] = "{npc:5694}: {area:1438}에 쓸 것, 보관하세요",
 	-- ["{npc:717}, beside them"] = "{npc:717}, 그들 옆",
 	-- ["{object:56910} is the tall building over the harbour; most of the quest givers are on its floors or the docks below."] = "{object:56910}은(는) 항구 위의 높은 건물입니다. 퀘스트 제공자 대부분이 그 층들이나 아래 부두에 있습니다.",

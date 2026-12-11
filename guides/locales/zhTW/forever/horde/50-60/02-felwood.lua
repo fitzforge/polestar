@@ -11,8 +11,8 @@ return {
 	["{zone:1422} and the {area:152} first, then {zone:1447} and {zone:1448}."] = "先去{zone:1422}和{area:152}，再去{zone:1447}和{zone:1448}。",
 
 	-- Step 1: Mulgris Deepriver
-	-- {area:202} Writhing Haunt · {area:200} Dalson's Tears
-	["He camps by the {area:202}, south-east of {area:200}."] = "他在{area:200}東南方的{area:202}旁紮營。",
+	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt · {npc:10739} Mulgris Deepriver
+	["Ride east past {area:200} to the {area:202}: {npc:10739} camps inside the farmhouse."] = "",
 	["Inside"] = "在裡面",
 
 	-- Step 2: Diseased Wolves
@@ -20,95 +20,118 @@ return {
 	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt
 	["The wolves roam the fields between Andorhal, {area:200} and the {area:202}. Finish them on the ride back east. Careful: the biggest are 54: pull them one at a time."] = "狼群在安多哈爾、{area:200}和{area:202}之間的田野遊蕩。在往東騎回去的路上把牠們殺完。注意：最大的有54級：一次拉一隻。",
 
-	-- Step 3: Dalson's Tears farmhouse
-	-- {area:200} Dalson's Tears
-	["{area:200} farmhouse"] = "{area:200}農舍",
-	-- {npc:10816} Wandering Skeleton · {npc:10836} Farmer Dalson
-	["The diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A {npc:10816} carries the outhouse key; {npc:10836} comes out when you open the outhouse and carries the cabinet key."] = "日記在農舍裡，櫃子在屋內，廁所在屋後。一隻{npc:10816}帶著廁所鑰匙；打開廁所時{npc:10836}會出來，他身上帶著櫃子鑰匙。",
-
-	-- Step 4: Mulgris Deepriver
+	-- Step 3: Mulgris Deepriver
 	["His next hunt, the Diseased Grizzlies (55-56), waits for the Plaguelands guide's sweep at about 55."] = "",
 
-	-- Step 6: High Executor Derrington
+	-- Step 5: High Executor Derrington
 	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路線之前來這裡時錯過了這一步：現在先做它。它很快，還會開啟後面的任務。",
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries
 	["{item:12814}, from the {object:176092} next to Derrington"] = "{item:12814}，來自德靈頓旁邊的{object:176092}",
 
-	-- Step 7: Box of Incendiaries
+	-- Step 6: Box of Incendiaries
 	-- {quest:5096} Scarlet Diversions · {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries · {npc:10837} High Executor Derrington
 	["{quest:5096} needs a {item:12814} to torch the command tent: take one from the {object:176092} next to {npc:10837}."] = "{quest:5096}需要一個{item:12814}來點燃指揮帳篷：從{npc:10837}旁邊的{object:176092}拿一個。",
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries
 	["{item:12814}, from the {object:176092}"] = "{item:12814}，來自{object:176092}",
 
-	-- Step 8: Scarlet forward camp
+	-- Step 7: Scarlet forward camp
 	["Scarlet forward camp"] = "血色十字軍前進營地",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
 
-	-- Step 9: Bulwark
+	-- Step 8: Bulwark
 	-- {area:152} Bulwark
 	["Ride south-west past Felstone Farm and follow the road west back to the {area:152}."] = "向西南騎過費爾斯通農場，沿著道路向西回到{area:152}。",
 	["Derrington's watchtowers and Vandis' cauldron are done on a later visit: keep them."] = "德靈頓的瞭望塔和范蒂絲的大鍋會在之後造訪時完成：先保留。",
 
-	-- Step 11: Paladin trainer
+	-- Step 10: Paladin trainer
 	["Paladin trainer"] = "聖騎士訓練師",
 	-- {npc:246152} Shari Stilwell · {zone:1420} Tirisfal Glades · {zone:1454} Orgrimmar
 	["{npc:246152} in {zone:1420}; {zone:1454} has no paladin trainer"] = "{npc:246152}在{zone:1420}；{zone:1454}沒有聖騎士訓練師",
 
-	-- Step 12: Zeppelin to Orgrimmar
+	-- Step 11: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Zeppelin to {zone:1454}"] = "搭飛艇前往{zone:1454}",
 
-	-- Step 13: Orgrimmar
+	-- Step 12: Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["The middle of {zone:1454}"] = "{zone:1454}中部",
 
-	-- Step 14: Jes'rimon
+	-- Step 13: Jes'rimon
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659} takes the ravasaur claws from Un'Goro; he is in {object:172959}, upstairs in one of its tallest buildings."] = "",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659}, upstairs in {object:172959}"] = "",
 
-	-- Step 15: Fly to Valormok
-	-- {area:1237} Valormok
-	["Fly to {area:1237}"] = "飛往{area:1237}",
-	-- {zone:1447} Azshara · {zone:1454} Orgrimmar
-	["{zone:1447} is a short flight from {zone:1454}: its quests are 51-55, at your level now."] = "",
+	-- Step 14: Fly to Splintertree Post
+	-- {area:431} Splintertree Post
+	["Fly to {area:431}"] = "飛往{area:431}",
+	-- {area:431} Splintertree Post · {zone:1447} Azshara · {npc:11548} Loh'atu · {area:1237} Valormok
+	["Fly to {area:431} and ride east into {zone:1447} for {npc:11548}'s shrine, then north to {area:1237} for the full {zone:1447} sweep in one visit."] = "",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454}的飛行管理員",
 
-	-- Step 16: Valormok
+	-- Step 15: Ride into Azshara
+	-- {zone:1447} Azshara
+	["Ride into {zone:1447}"] = "",
+	-- {npc:11548} Loh'atu · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
+	-- plural, as words: Azshara Sentinels = {npc:11276} Azshara Sentinel
+	["Ride east along the road out of Splintertree. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "",
+
+	-- Step 16: Haldarr Encampment: kill these as you meet them
+	-- {area:1236} Haldarr Encampment
+	-- was: ["{area:2627}: kill these as you meet them"] = "{area:2627}：遇到就擊殺"
+	["{area:1236}: kill these as you meet them"] = "",
+	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "",
+	-- {npc:6117} Highborne Lichling · {area:1235} Shadowsong Shrine
+	["{npc:6117} walks around {area:1235}: look inside the circle on the map"] = "",
+
+	-- Step 17: Loh'atu
+	-- {npc:11548} Loh'atu · {area:3137} Talrendis Point
+	["Back to {npc:11548} at the shrine; stay west of the {area:3137} guards."] = "",
+
+	-- Step 18: Valormok
+	-- {area:1237} Valormok
+	["Follow the road north to {area:1237}, the Horde camp."] = "",
+	-- {npc:3621} Kurll · {quest:91488} Home on the Range · {area:1237} Valormok
+	["{npc:3621}: {quest:91488}, Mosshoof hides on the flats outside {area:1237}"] = "",
 	-- {npc:247473} Izvi Gildfizz · {quest:91569} Blue Gold
 	["{npc:247473}: {quest:91569}, a wand from the blood elves' arcanists"] = "{npc:247473}：{quest:91569}，從血精靈祕法師身上取得魔杖",
 
-	-- Step 17: Ruins of Eldarath: kill these as you meet them
+	-- Step 19: Mosshoof hides
+	["Mosshoof hides"] = "",
+	-- {area:1237} Valormok · {area:1221} Ruins of Eldarath
+	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
+	["Mosshoof Runners, Stags and Coursers roam the plains south and east of {area:1237} on the way to the {area:1221}."] = "",
+
+	-- Step 20: Ruins of Eldarath: kill these as you meet them
 	-- {area:1221} Ruins of Eldarath
 	["{area:1221}: kill these as you meet them"] = "{area:1221}：遇到就殺",
 	["Ride east to the ruins on the coast. The four tablets lie among the ruins, guarded by Spitelash naga (52-55): pull them one at a time."] = "向東騎到海岸上的廢墟。四塊石板散落在廢墟中，由惡鞭納迦（52-55級）守衛：一次拉一隻。",
 
-	-- Step 18: Ruins of Eldarath
+	-- Step 21: Ruins of Eldarath
 	-- {item:10695} Box of Empty Vials · {area:1231} Southridge Beach · {npc:8390} Chemist Cuely · {zone:1458} Undercity
 	["Open Cuely's {item:10695} in your bags for the four labelled vials. The tide pools cannot be clicked: stand in each pool and use its own vial from your bags, from {area:1231} north up the coast; Spitelash naga patrol between them. No vials? Abandon the quest and take it again from {npc:8390} in the {zone:1458}."] = "",
 	-- {item:10691} Filled Vial Labeled #1 · {area:1231} Southridge Beach
 	["{item:10691}: the tide pool on {area:1231}"] = "",
 	["#2, north along the shore"] = "",
 
-	-- Step 19: Makrinni Burrowers
+	-- Step 22: Makrinni Burrowers
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
 	["Makrinni Burrowers"] = "瑪克林尼掘地者",
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
 	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "",
 
-	-- Step 20: Ekkal
+	-- Step 23: Ekkal
 	-- {zone:1447} Azshara · {npc:235903} Ekkal
 	["On north-east across the middle of {zone:1447}: {npc:235903} camps by the road."] = "繼續往東北穿過{zone:1447}中部：{npc:235903}在路邊紮營。",
 	-- {npc:235903} Ekkal · {quest:86746} The Legashi Threat
 	["{npc:235903}: {quest:86746}, the satyrs north of the blood elves' camp"] = "{npc:235903}：{quest:86746}，血精靈營地北邊的薩特",
 
-	-- Step 21: Kim'jael
+	-- Step 24: Kim'jael
 	-- {area:1227} Bay of Storms
 	["Ride north-east to the goblin's camp on the cliffs above the {area:1227}, just north of the blood elves."] = "向東北騎到{area:1227}上方懸崖的哥布林營地，就在血精靈北邊。",
 
-	-- Step 22: Thalassian Base Camp
+	-- Step 25: Thalassian Base Camp
 	-- {area:1227} Bay of Storms · {npc:8420} Kim'jael · {npc:247473} Izvi Gildfizz · {npc:250023} Blackmaw Thrall
 	-- plural, as words: Blood Elf Arcanists = {npc:246920} Blood Elf Arcanist
 	["The blood elves camp on the cliffs in the north-east, by the {area:1227}. {npc:8420}'s four pieces of equipment lie in the crates around the camp; the Blood Elf Arcanists carry {npc:247473}'s wand.\nCareful: a {npc:250023}, a level 55-57 elite, stands at the west edge of the camp: work the blood elves from its east side."] = "血精靈在東北方{area:1227}旁的懸崖上紮營。{npc:8420}的四件裝備在營地周圍的箱子裡；血精靈祕法師身上帶著{npc:247473}的魔杖。\n小心：一個{npc:250023}（55-57級精英）站在營地西緣：從營地東側對付血精靈。",
@@ -116,14 +139,14 @@ return {
 	-- plural, as words: Blood Elf Arcanists = {npc:246920} Blood Elf Arcanist
 	["{item:246680}, from the Blood Elf Arcanists"] = "{item:246680}，從血精靈祕法師身上取得",
 
-	-- Step 23: Magus Rimtori's camp
+	-- Step 26: Magus Rimtori's camp
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "{npc:8578}的營地",
 	-- {object:151286} Kaldorei Tome of Summoning (no name in this language: may be words)
 	-- was: ["Rimtori's camp is at the east end of the base camp. Read the {object:151286} there: on Forever the Sin'dorei Tome beside it then asks for the seals of the camp's three officers."] = "雷姆托里的營地在基地營東端。閱讀那裡的{object:151286}：在Forever上，旁邊的辛多雷之書接著會要求營地三名軍官的徽印。"
 	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "",
 
-	-- Step 24: Seals of the Sin'dorei
+	-- Step 27: Seals of the Sin'dorei
 	-- {npc:247006} Lieutenant Suncrest · {npc:247013} Ranger Lydrea · {npc:246991} Magister Hawkhelm · {npc:250023} Blackmaw Thrall
 	["Each of the camp's three officers (53) carries a seal: {npc:247006} in the middle of the camp, {npc:247013} at its eastern end, and {npc:246991}, who walks its western half: take him on the east side of his walk, where the arrow points.\nCareful: the {npc:250023}, a level 55-57 elite, stands at the camp's western edge, close to the far end of Hawkhelm's walk: wait for Hawkhelm to come back east."] = "營地的三名軍官（53級）各帶著一枚徽印：營地中央的{npc:247006}、東端的{npc:247013}，以及在西半部巡邏的{npc:246991}：在他巡邏路線的東側、箭頭指的地方對付他。\n小心：{npc:250023}（55-57級精英）站在營地西緣，靠近霍克海姆巡邏路線的盡頭：等霍克海姆往東走回來。",
 	-- {item:246725} Seal of the Warden · {npc:247006} Lieutenant Suncrest
@@ -133,7 +156,7 @@ return {
 	-- {item:246722} Seal of the Ranger · {npc:247013} Ranger Lydrea
 	["{item:246722}, from {npc:247013}"] = "{item:246722}，來自{npc:247013}",
 
-	-- Step 25: Magus Rimtori
+	-- Step 28: Magus Rimtori
 	-- {quest:91500} An Explosive Gambit · {quest:91497} Seals of the Sin'dorei
 	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "",
 	-- {quest:91497} Seals of the Sin'dorei · {npc:8578} Magus Rimtori
@@ -141,31 +164,34 @@ return {
 	-- {quest:91538} Sin'dorei Tome of Summoning · {npc:8587} Jediga · {area:1237} Valormok
 	["{quest:91538}: for {npc:8587} in {area:1237}"] = "{quest:91538}：交給{area:1237}的{npc:8587}",
 
-	-- Step 26: The Legashi satyrs
+	-- Step 29: The Legashi satyrs
 	["The Legashi satyrs"] = "雷加希薩特",
 	-- {npc:235903} Ekkal · {npc:235892} Prince Halanox
 	["The Legashi satyrs (51-52) hold the hills north of the blood elves' camp: {npc:235903} wants five of each kind.\nCareful: {npc:235892} (55, elite) stands among the satyrs at the north-east end of their hills, around 67,19: take the satyrs nearer the camp and leave him be."] = "",
 
-	-- Step 27: Kim'jael
+	-- Step 30: Kim'jael
 	-- {npc:8420} Kim'jael
 	["Back north-west to {npc:8420}."] = "向西北回到{npc:8420}那裡。",
 
-	-- Step 28: Ruins of Eldarath: Some Rune
+	-- Step 31: Ruins of Eldarath: Some Rune
 	-- {area:1221} Ruins of Eldarath · {npc:8420} Kim'jael
 	-- plural, as words: Spitelash Sirens = {npc:6195} Spitelash Siren
 	["Ride south to the northern edge of the {area:1221}. The Spitelash Sirens and Myrmidons (50-52) there carry {npc:8420}'s rune; it doesn't drop often, so work your way along the edge until it does."] = "向南騎到{area:1221}的北緣。那裡的惡鞭海妖和惡鞭侍從（50-52）身上帶有{npc:8420}的符文；掉落率不高，沿著邊緣一路打直到掉落為止。",
 
-	-- Step 29: Kim'jael
+	-- Step 32: Kim'jael
 	-- {npc:8420} Kim'jael
 	["Back north to {npc:8420} with the rune, then south-west along the road."] = "帶著符文向北回到{npc:8420}那裡，然後沿道路往西南走。",
 
-	-- Step 30: Ekkal
+	-- Step 33: Ekkal
 	-- {npc:235903} Ekkal
 	["South-west along the road: {npc:235903} takes the satyrs."] = "沿道路往西南：薩特任務交給{npc:235903}。",
 
-	-- Step 31: Ag'tor Bloodfist
+	-- Step 34: Ag'tor Bloodfist
 	-- {area:1237} Valormok
 	["Ride back west to {area:1237}."] = "向西騎回{area:1237}。",
+	-- {npc:3621} Kurll · {quest:91608} Gettin' Buzzed · {area:1237} Valormok
+	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
+	["{npc:3621}: {quest:91608}, Honey Wasps just west of {area:1237}"] = "",
 	-- {npc:8576} Ag'tor Bloodfist · {quest:91531} Revenge Exacted · {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
 	["{npc:8576}: {quest:91531}, for {npc:4485} in {zone:1454}"] = "{npc:8576}：{quest:91531}，交給{zone:1454}的{npc:4485}",
 	-- {npc:8587} Jediga · {npc:3326} Zevrost · {zone:1454} Orgrimmar
@@ -173,45 +199,45 @@ return {
 	-- {npc:8659} Jes'rimon · {npc:4485} Belgrom Rockmaul · {npc:3326} Zevrost · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {npc:6522} Andron Gant · {zone:1458} Undercity
 	["Keep the deliveries: {npc:8659}, {npc:4485} and {npc:3326} are in {zone:1454} next, Magatha in {zone:1456} and {npc:6522} in the {zone:1458} on the next guides."] = "",
 
-	-- Step 32: Sanath Lim-yo
+	-- Step 35: Gettin' Buzzed
+	-- {area:1237} Valormok
+	["Ride just west of {area:1237} for the Azshara Honey Wasps and their nests in the trees."] = "",
+
+	-- Step 36: Kurll
+	-- {npc:3621} Kurll · {area:1237} Valormok
+	["{npc:3621}, back in {area:1237}"] = "",
+
+	-- Step 37: Sanath Lim-yo
 	-- {area:1237} Valormok · {npc:8379} Archmage Xylem
 	["Ride east from {area:1237} to Sanath's camp at the foot of the cliff and get off your mount: he teleports you up to {npc:8379}'s tower."] = "",
 
-	-- Step 33: Archmage Xylem
+	-- Step 38: Archmage Xylem
 	["The apprentice at the top of the tower sends you back down."] = "塔頂的學徒會把你送回去。",
 	["Upstairs"] = "樓上",
 
-	-- Step 35: Fly to Orgrimmar
+	-- Step 40: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "飛往{area:1637}",
 	-- {area:1237} Valormok
 	["{area:1237} flight master"] = "{area:1237}飛行管理員",
 
-	-- Step 36: Belgrom Rockmaul
-	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor · {npc:3326} Zevrost · {object:172960} Cleft of Shadow · {npc:8659} Jes'rimon · {object:172959} The Drag
-	["{npc:4485} is in the {object:172958}, {npc:3326} in the {object:172960}, and {npc:8659} in {object:172959}, upstairs in one of its tallest buildings."] = "",
+	-- Step 41: Belgrom Rockmaul
+	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor · {npc:3326} Zevrost · {object:172960} Cleft of Shadow · {npc:8659} Jes'rimon · {object:172959} The Drag · {npc:6929} Innkeeper Gryshka · {object:172982} Valley of Strength · {zone:1456} Thunder Bluff
+	["{npc:4485} is in the {object:172958}, {npc:3326} in the {object:172960}, and {npc:8659} in {object:172959}, upstairs in one of its tallest buildings. Bind your hearthstone at {npc:6929} in the {object:172982} so 50-60/04 can hearth straight back here from {zone:1456}."] = "",
 	-- {npc:3326} Zevrost · {object:172960} Cleft of Shadow
 	["{npc:3326}, the {object:172960}"] = "{npc:3326}，{object:172960}",
-	-- {npc:8659} Jes'rimon · {npc:8587} Jediga
-	["{npc:8659}: his payment goes back to {npc:8587}, on the flight out"] = "",
+	-- {npc:8659} Jes'rimon · {npc:8587} Jediga · {area:1237} Valormok · {area:431} Splintertree Post
+	["{npc:8659}'s payment goes back to {npc:8587} in {area:1237}: leave it to fly straight to {area:431}."] = "",
 
-	-- Step 37: Class trainer
+	-- Step 42: Class trainer
 	["Class trainer"] = "職業訓練師",
 
-	-- Step 38: Druid trainer
+	-- Step 43: Druid trainer
 	["Druid trainer"] = "德魯伊訓練師",
 	-- {npc:3034} Sheal Runetotem · {zone:1412} Mulgore · {zone:1454} Orgrimmar
 	["{npc:3034} in {zone:1412}; {zone:1454} has no druid trainer"] = "{npc:3034}在{zone:1412}；{zone:1454}沒有德魯伊訓練師",
 
-	-- Step 39: Fly to Valormok
-	-- {zone:1448} Felwood · {area:1237} Valormok · {npc:8587} Jediga · {npc:8659} Jes'rimon · {area:431} Splintertree Post
-	["{zone:1448} is next: fly by way of {area:1237}, where {npc:8587} takes {npc:8659}'s payment, then on to {area:431}."] = "",
-
-	-- Step 41: Fly to Splintertree Post
-	-- {area:431} Splintertree Post
-	["Fly to {area:431}"] = "飛往{area:431}",
-
-	-- Step 43: Emerald Sanctuary
+	-- Step 46: Emerald Sanctuary
 	["The druids' camp is just past the border."] = "德魯伊的營地就在邊界過去一點。",
 	-- {npc:10920} Kelek Skykeeper · {npc:10921} Taronn Redfeather · {quest:86577} A Sampling of Putrescence · {zone:1448} Felwood
 	["{npc:10920}, beside {npc:10921}: {quest:86577}, the organs of {zone:1448}'s bears and wolves"] = "{npc:10920}，在{npc:10921}旁邊：{quest:86577}，{zone:1448}熊和狼的內臟",
@@ -220,74 +246,75 @@ return {
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the camp"] = "{npc:9529}，在營地西側",
 
-	-- Step 44: Deadwood Village
+	-- Step 47: Deadwood Village
 	-- {area:1769} Timbermaw Hold
 	["The Deadwood furbolg village lies just south of the Sanctuary. Every Deadwood kill also raises your {area:1769} reputation; keep the headdress feathers."] = "死木熊怪的村莊就在翡翠聖地正南。每殺一個死木熊怪也會提升你在{area:1769}的聲望；留著死木頭飾羽毛。",
 
-	-- Step 45: Southern Jaedenar
+	-- Step 48: Southern Jaedenar
 	-- {area:1763} Jaedenar
 	["Southern {area:1763}"] = "{area:1763}南部",
 	-- {area:1763} Jaedenar · {npc:11141} Spirit of Trey Lightforge
 	["Follow the road north-west. The south of {area:1763}, around its corrupted moonwell, is held by Shadow Council cultists, adepts, guardsmen and their hounds.\nCareful: the {npc:11141} (53, elite) haunts the west end of {area:1763}, around 35,60: pull the cultists and hounds away from him."] = "",
 
-	-- Step 47: The Jaedenar moonwell
+	-- Step 50: The Jaedenar moonwell
 	-- {area:1763} Jaedenar
 	["The {area:1763} moonwell"] = "{area:1763}月井",
 	-- {area:1763} Jaedenar
 	["Back north to {area:1763}. Fill Greta's canteen at the corrupted moonwell in the middle of the southern camp."] = "向北回到{area:1763}。在南方營地中央的腐化月井裝滿葛瑞塔的水壺。",
 
-	-- Step 48: Bloodvenom Post
+	-- Step 51: Bloodvenom Post
 	-- {area:1763} Jaedenar
 	["The Horde camp just north of {area:1763}."] = "{area:1763}北邊的部落營地。",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring
 	["{npc:10306}: the owlbeasts are in {zone:1452}"] = "{npc:10306}：梟獸在{zone:1452}",
 
-	-- Step 49: Shatter Scar Vale
+	-- Step 52: Shatter Scar Vale
 	-- plural, as words: Entropic Beasts = {npc:9878} Entropic Beast
 	["East of Bloodvenom Post, the cratered vale where the Entropic Beasts and Horrors roam. Kill two of each, then walk to each of the three fel-water craters."] = "在血毒崗哨東邊，熱能野獸和熱能恐獸遊蕩的坑窪山谷。各擊殺兩隻，然後走到三個魔化水坑的每一個。",
 	["Southern crater"] = "南方坑洞",
 	["Western crater"] = "西方坑洞",
 	["Northern crater"] = "北方坑洞",
 
-	-- Step 50: Statue of Malorne
+	-- Step 53: Statue of Malorne
 	-- {object:661778} Statue of Malorne (no name in this language: may be words) · {npc:9996} Winna Hazzard · {area:1997} Bloodvenom Post
 	["The {object:661778} stands just south of the vale, by the road north: its bauble starts a quest for {npc:9996} at {area:1997}."] = "瑪洛恩雕像就在山谷南邊、往北的路旁：它的飾物會開啟一個交給{area:1997}的{npc:9996}的任務。",
 
-	-- Step 51: Irontree Woods
+	-- Step 54: Irontree Woods
 	-- {area:1767} Irontree Woods · {npc:10920} Kelek Skykeeper · {npc:9529} Maybess Riverbreeze · {item:11503} Blood Amber · {area:1768} Irontree Cavern
 	-- plural, as words: Felpaw Ravagers = {npc:8961} Felpaw Ravager
 	["Follow the road north-east to {area:1767}: Angerclaw Grizzlies and Felpaw Ravagers roam the woods for Talo, and their organs are {npc:10920}'s. {npc:9529}'s {item:11503} comes from the Warpwood elementals inside {area:1768}, next."] = "",
 	-- {item:277958} Putrescent Bear Organs
 	["{item:277958}, from the Angerclaw bears"] = "{item:277958}，來自怒爪熊",
-	-- {item:277959} Putrescent Wolf Organs
-	["{item:277959}, from the Felpaw wolves"] = "{item:277959}，來自魔爪狼",
+	-- {item:277959} Putrescent Wolf Organs · {area:1767} Irontree Woods
+	-- plural, as words: Felpaw Ravagers = {npc:8961} Felpaw Ravager
+	["{item:277959}, from the Felpaw Ravagers in {area:1767}"] = "",
 
-	-- Step 52: Irontree Woods
+	-- Step 55: Irontree Woods
 	-- {area:1768} Irontree Cavern
 	["Below ground: from the Warpwood elementals inside {area:1768}"] = "",
 
-	-- Step 53: Meilosh
+	-- Step 56: Meilosh
 	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth
 	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then; otherwise skip it."] = "",
 	-- {npc:11557} Meilosh · {quest:6031} Runecloth
 	["{npc:11557}: keep 30 {quest:6031} for him; below ground"] = "",
 
-	-- Step 54: Nafien
+	-- Step 57: Nafien
 	-- {npc:15395} Nafien · {area:1769} Timbermaw Hold
 	["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east."] = "道路盡頭是{npc:15395}，在東北角的{area:1769}隧道外。",
 
-	-- Step 55: Felpaw Village
+	-- Step 58: Felpaw Village
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
 	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw: now if they already are, or on the last guide's pass of the cave."] = "",
 	-- {quest:8470} Deadwood Ritual Totem
 	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "",
 
-	-- Step 56: Nafien
+	-- Step 59: Nafien
 	-- {quest:8465} Speak to Salfa · {zone:1452} Winterspring
 	["Keep {quest:8465} for {zone:1452}."] = "保留{quest:8465}，留到{zone:1452}。",
 
-	-- Step 57: Timbermaw Hold
+	-- Step 60: Timbermaw Hold
 	-- {npc:11558} Kernda
 	["Step into the cave: {npc:11558} stands just inside. She speaks to you only from Neutral with the Timbermaw."] = "",
 	-- {npc:11558} Kernda
@@ -302,6 +329,7 @@ return {
 	-- ["Derrington's watchtowers, Vandis' cauldron and {npc:11615}'s barrel are done on a later visit: keep them."] = "德靈頓的瞭望塔、范蒂絲的大鍋和{npc:11615}的木桶會在之後造訪時完成：先保留。",
 	-- ["Diseased Grizzlies"] = "生病的灰熊",
 	-- ["Fly to the {area:1497}"] = "飛往{area:1497}",
+	-- ["Fly to {area:1237}"] = "飛往{area:1237}",
 	-- ["Fly to {area:272}"] = "飛往{area:272}",
 	-- ["Follow the road north-east to {area:1767}. The Warpwood Moss Flayers and Shredders on the east side of the woods each carry a {item:11503}; Angerclaw Grizzlies and Felpaw Ravagers roam the same woods for Talo, and their organs are {npc:10920}'s.\n{area:1762}'s Deadwood Den Watchers (53-54) and Avengers (54-55) are next: below level 54, keep hunting the grizzlies and ravagers (51-52) here until 54. The hand-ins at {area:1769}, the {area:2479} and {area:1997} that follow take you most of the way to 55. Or, with a group, run the {area:1417} dungeon or the {area:1584} dungeon instead."] = "沿著道路向東北前往{area:1767}。樹林東側的扭木食苔者和撕裂者各帶有一個{item:11503}；怒爪灰熊和魔爪劫毀者在同一片樹林遊蕩，是塔羅的任務目標，牠們的內臟則交給{npc:10920}。\n接下來是{area:1762}的死木守衛（53-54級）和復仇者（54-55級）：低於54級時，繼續在這裡獵殺灰熊和劫毀者（51-52級）直到54級。之後在{area:1769}、{area:2479}和{area:1997}的繳交會讓你接近55級。或者，有小隊的話，改打{area:1417}地城或{area:1584}地城。",
 	-- ["Follow the road north-east to {area:1767}. The Warpwood Moss Flayers and Shredders on the east side of the woods each carry a {item:11503}; Angerclaw Grizzlies and Felpaw Ravagers roam the same woods for Talo. Below level 54.21, keep hunting the grizzlies and ravagers: the hand-ins at {area:1997} and the {area:2479} take you to level 55. Or, with a group, run the {area:1584} dungeon or the {area:1417} dungeon instead."] = "沿著道路向東北前往{area:1767}。樹林東側的曲木食苔者和曲木撕裂者各帶有一個{item:11503}；怒爪灰熊和魔爪掠奪者在同一片樹林遊蕩，是塔羅的任務目標。低於54.21級時，繼續獵殺灰熊和掠奪者：{area:1997}和{area:2479}的繳交會讓你升到55級。或者，有隊伍的話，改打{area:1584}地城或{area:1417}地城。",
@@ -309,6 +337,7 @@ return {
 	-- ["From the {area:152}, follow the road east into the {zone:1422}. The Scarlet Crusade's tents stand just past Felstone Farm, between {area:199} and {area:200}. Torch the command tent with the {item:12814} and plant the Scourge banner. Careful: the Scarlets around the tents reach 54 and the Invokers cast: come in from the side nearest the command tent and leave the others be."] = "從{area:152}沿路向東進入{zone:1422}。血色十字軍的帳篷就在費爾斯通農場後面，在{area:199}和{area:200}之間。用{item:12814}點燃指揮帳篷，插上天譴旗幟。小心：帳篷周圍的血色十字軍最高54級，祈求者會施法：從離指揮帳篷最近的一側進入，別管其他人。",
 	-- ["From the {area:152}, follow the road east into the {zone:1422}. The Scarlet Crusade's tents stand just past Felstone Farm, between {area:199} and {area:200}. Torch the command tent with the {object:176092} and plant the Scourge banner. Careful: the Scarlets around the tents reach 54 and the Invokers cast: come in from the side nearest the command tent and leave the others be."] = "從{area:152}沿著道路向東進入{zone:1422}。血色十字軍的帳篷就在費爾斯通農場過去一點，位於{area:199}和{area:200}之間。用{object:176092}燒掉指揮帳篷，並插上天災戰旗。注意：帳篷周圍的血色十字軍最高54級，祈咒者會施法：從最靠近指揮帳篷的一側進入，別理其他人。",
 	-- ["From {area:2268}'s flight master, fly to the {area:1497}."] = "從{area:2268}的飛行管理員處飛往{area:1497}。",
+	-- ["He camps by the {area:202}, south-east of {area:200}."] = "他在{area:200}東南方的{area:202}旁紮營。",
 	-- ["His next hunt, the Diseased Grizzlies (55-56), waits for the Plaguelands visit at about 58."] = "他的下一個狩獵任務，染病的灰熊（55-56級），留到約58級造訪瘟疫之地時再做。",
 	-- ["Jadefire moonwell"] = "碧火月井",
 	-- ["Keep Little Pamela: Pamela is in {area:2262}, visited again later."] = "保留小潘蜜拉：帕米拉在{area:2262}，之後會再去。",
@@ -350,6 +379,7 @@ return {
 	-- ["The Scarlet Crusade's tents stand between {area:199} and {area:200}. Torch the command tent with the {object:176092} and plant the Scourge banner."] = "血色十字軍的帳篷位於{area:199}和{area:200}之間。用{object:176092}燒掉指揮帳篷，並插上天災戰旗。",
 	-- ["The bears roam the hills north and east of the {area:202}."] = "熊在{area:202}北邊和東邊的山丘遊蕩。",
 	-- ["The book lies in the ruined inn of {area:2627}; the undead in the town are 54-56, so pull them one at a time.\nThe Large Termite Mounds stand all over the hills east of {area:2627}. Use the {item:15042} on each mound you pass."] = "書在{area:2627}的廢墟旅店裡；鎮上的不死生物是54-56級，所以一次拉一隻。\n大型白蟻丘遍布{area:2627}東邊的山丘。對經過的每個白蟻丘使用{item:15042}。",
+	-- ["The diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A {npc:10816} carries the outhouse key; {npc:10836} comes out when you open the outhouse and carries the cabinet key."] = "日記在農舍裡，櫃子在屋內，廁所在屋後。一隻{npc:10816}帶著廁所鑰匙；打開廁所時{npc:10836}會出來，他身上帶著櫃子鑰匙。",
 	-- ["The succubus {npc:9518} waits in the middle of {area:1763}, beside the {npc:11020}."] = "魅魔{npc:9518}在{area:1763}中央，{npc:11020}旁邊等候。",
 	-- ["The wolves roam the fields between Andorhal, {area:200} and the {area:202}. Finish them on the ride back east."] = "狼群在安多哈爾、{area:200}和{area:202}之間的田野遊蕩。在往東騎回去的路上把牠們殺完。",
 	-- ["The {area:152}"] = "{area:152}",
@@ -364,8 +394,10 @@ return {
 	-- ["grind on {npc:7157}"] = "刷{npc:7157}",
 	-- ["grind on {npc:8957}"] = "刷{npc:8957}",
 	-- ["{area:190}'s Scarlets are level 58-60. Ride in to the high point marked on your map, look over the town, and get out."] = "{area:190}的血色十字軍是58-60級。騎進去到地圖上標示的高處，俯瞰城鎮，然後離開。",
+	-- ["{area:200} farmhouse"] = "{area:200}農舍",
 	-- ["{area:2627}: kill these as you meet them"] = "{area:2627}：遇到就擊殺",
 	-- ["{item:12565}, at the Jadefire moonwell"] = "{item:12565}，在碧火月井",
+	-- ["{item:277959}, from the Felpaw wolves"] = "{item:277959}，來自魔爪狼",
 	-- ["{npc:10840}, at the graveyard's south end"] = "{npc:10840}，在墓地南端",
 	-- ["{npc:11557}: keep 30 {quest:6031} for him; he trades only at Neutral with the Timbermaw; below ground"] = "{npc:11557}：為他保留30塊{quest:6031}；他只在木喉聲望達到中立時才交易；在地下",
 	-- ["{npc:11558}, at the tunnel mouth"] = "{npc:11558}，在隧道口",

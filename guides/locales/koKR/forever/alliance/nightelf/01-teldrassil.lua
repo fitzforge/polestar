@@ -18,14 +18,15 @@ return {
 	-- {area:188} Shadowglen
 	["{area:188}: kill these as you meet them"] = "{area:188}: 만나는 대로 처치하세요",
 	-- {area:256} Aldrassil
-	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Gnarlpine Totems = {item:279082} Gnarlpine Totem · Grells = {npc:1988} Grell
-	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done."] = "새끼 흑호와 새끼 엉겅퀴멧돼지(1-2레벨)가 {area:256} 주변을 돌아다닙니다. 이들부터 잡으세요. 나무옹이일족 토템은 나무 서쪽 숲에 서 있으며, 그곳에 그렐(2-3)이 돌아다닙니다. 야수를 다 잡은 뒤 처리하세요.",
+	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Grells = {npc:1988} Grell
+	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: kill them first before heading west into the Grells."] = "",
 
 	-- Step 3: The grells west of the tree
 	["The grells west of the tree"] = "나무 서쪽의 그렐",
 	-- {item:3297} Fel Moss · {npc:1989} Grellkin
-	-- plural, as words: Grells = {npc:1988} Grell
-	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "나무 서쪽 숲, 토템 옆의 그렐(2-3레벨)이 {item:3297}을(를) 지니고 있습니다. 더 북쪽의 {npc:1989}은(는) 3-4레벨이니, 토템 옆의 그렐만으로 충분합니다.",
+	-- plural, as words: Grells = {npc:1988} Grell · Gnarlpine Totems = {item:279082} Gnarlpine Totem
+	-- was: ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "나무 서쪽 숲, 토템 옆의 그렐(2-3레벨)이 {item:3297}을(를) 지니고 있습니다. 더 북쪽의 {npc:1989}은(는) 3-4레벨이니, 토템 옆의 그렐만으로 충분합니다."
+	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "",
 
 	-- Step 4: Back at Aldrassil
 	-- {area:256} Aldrassil
@@ -260,36 +261,52 @@ return {
 	-- {npc:12429} Sentinel Shaya
 	["Heal and fortify {npc:12429}"] = "{npc:12429}을(를) 치유하고 인내력 강화하기",
 
-	-- Step 41: Fel Rock's mouth
+	-- Step 41: Seek Redemption!
+	-- {area:186} Dolanaar · {npc:2150} Zenn Foulhoof · {npc:7234} Ferocitas the Dream Eater
+	-- plural, as words: Fel Cones = {object:1673} Fel Cone
+	["Fel Cones lie under the trees all around {area:186} and {npc:2150}: pick them up on the road east and hand them to {npc:2150} on the way to {npc:7234}."] = "악의 열매는 {area:186}와(과) {npc:2150} 주변 나무 아래 곳곳에 있습니다. 동쪽 길에서 주워 {npc:7234}에게 가는 길에 {npc:2150}에게 건네세요.",
+
+	-- Step 42: Ferocitas the Dream Eater
+	-- {npc:7234} Ferocitas the Dream Eater · {area:260} Starbreeze Village · {item:8049} Gnarlpine Necklace
+	-- plural, as words: Gnarlpine Mystics = {npc:7235} Gnarlpine Mystic
+	["Gnarlpine Mystics and {npc:7234} camp north-east of {area:260}. {npc:7234} drops the {item:8049}: open it for the jewel.\nCareful: {npc:7234} waits near the camp fire with mystics around him, so pulling him without adds is hard."] = "나무옹이일족 비술사와 {npc:7234}이(가) {area:260} 북동쪽에서 야영합니다. {npc:7234}이(가) {item:8049}을(를) 떨어뜨리니 열어서 보석을 꺼내세요.\n주의: {npc:7234}은(는) 비술사들에 둘러싸여 모닥불 근처에서 기다리므로, 다른 몹 없이 그만 끌어오기 어렵습니다.",
+	-- {item:8049} Gnarlpine Necklace · {npc:7234} Ferocitas the Dream Eater
+	["{item:8049}, from {npc:7234}"] = "{item:8049}, {npc:7234}에게서",
+
+	-- Step 43: Dolanaar
+	-- {area:186} Dolanaar · {area:262} Ban'ethil Barrow Den · {npc:3567} Tallonkai Swiftroot
+	["Back west to {area:186} before heading into {area:262}: hand {npc:3567} the jewel on the way."] = "",
+
+	-- Step 44: Fel Rock's mouth
 	-- {area:258} Fel Rock
 	["{area:258}'s mouth"] = "{area:258} 입구",
 
-	-- Step 42: Fel Rock
+	-- Step 45: Fel Rock
 	-- {npc:2038} Lord Melenas
 	["{npc:2038} waits inside the cave, at the bottom or up on the ledge; keep to the right."] = "{npc:2038}은(는) 동굴 안 바닥이나 바위턱 위에서 기다립니다. 오른쪽으로 계속 가세요.",
 	-- {npc:2038} Lord Melenas
 	["{npc:2038}; below ground"] = "",
 
-	-- Step 43: The road to Darnassus
+	-- Step 46: The road to Darnassus
 	-- {zone:1457} Darnassus
 	["The road to {zone:1457}"] = "{zone:1457}(으)로 가는 길",
 	-- {area:258} Fel Rock
 	-- plural, as words: Gnarlpine Ambushers = {npc:2152} Gnarlpine Ambusher
 	["Gnarlpine Ambushers hide along the road west of {area:258}."] = "나무옹이일족 복병이 {area:258} 서쪽 길을 따라 숨어 있습니다.",
 
-	-- Step 44: Radnaal Maneweaver
+	-- Step 47: Radnaal Maneweaver
 	-- {npc:6287} Radnaal Maneweaver
 	["{npc:6287}, camped beside the road before Shayla"] = "샤일라 앞 길가에서 야영 중인 {npc:6287}",
 
-	-- Step 45: Nadyia Maneweaver
+	-- Step 48: Nadyia Maneweaver
 	-- {npc:3605} Nadyia Maneweaver · {npc:6287} Radnaal Maneweaver
 	["{npc:3605}, beside {npc:6287}"] = "{npc:6287} 옆의 {npc:3605}",
 
-	-- Step 46: Sentinel Shayla Nightbreeze
+	-- Step 49: Sentinel Shayla Nightbreeze
 	-- {area:261} Gnarlpine Hold
 	["West along the road toward the city. Shayla walks this stretch of road, from the arrow south-west to the bend at about 38,54 and back: if she isn't at the arrow, follow the road south-west. Every Gnarlpine furbolg drops fangs: the ambushers on this road, the barrow's and {area:261}'s all count."] = "길을 따라 도시 쪽 서쪽으로 가세요. 샤일라는 화살표 위치에서 남서쪽으로 약 38,54의 굽은 길까지 이 구간을 오갑니다. 화살표 위치에 없으면 길을 따라 남서쪽으로 가세요. 모든 나무옹이일족 펄볼그가 송곳니를 떨어뜨립니다. 이 길의 복병, 지하굴과 {area:261}의 펄볼그 모두 해당됩니다.",
 
-	-- Step 47: Darnassus
+	-- Step 50: Darnassus
 	-- {quest:922} Rellian Greenspyre · {area:1658} Cenarion Enclave · {npc:7316} Sister Aquinne · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade · {item:279378} Lunar Pendant
 	["Into the city through the gate. {quest:922} is just south of the {area:1658} at the north end, {npc:7316} in the west, {npc:7313} and {npc:8396} in the Temple of the Moon at the south end. On the way back out, use Dalia's {item:279378} at the bank and at the city gate; the other two owls wait for your last visit."] = "",
 	-- {npc:7313} Priestess A'moora
@@ -300,11 +317,11 @@ return {
 	["{item:279378}: the bank, on the way out"] = "",
 	["the city gate"] = "",
 
-	-- Step 48: Ban'ethil Barrow Den's entrance
+	-- Step 51: Ban'ethil Barrow Den's entrance
 	-- {area:262} Ban'ethil Barrow Den
 	["{area:262}'s entrance"] = "",
 
-	-- Step 49: Ban'ethil Barrow Den
+	-- Step 52: Ban'ethil Barrow Den
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "지하굴은 길 남쪽에 있습니다. 그곳의 펄볼그가 샤일라의 송곳니를 떨어뜨립니다.\n주의: 지하굴의 나무옹이일족 수비병, 점술가, 주술사(7-9)가 좁은 터널에 셋씩 서 있습니다. 더 깊이 들어가기 전에 무리마다 입구 쪽으로 끌어내십시오. {npc:275744}이(가) 안에 갇혀 있고, {npc:7317}은(는) 가장 깊은 곳에서 잠들어 있으며, 유물 상자 4개는 아래층 방에 있습니다.",
@@ -315,60 +332,56 @@ return {
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
 	["Gnarlpine Shamans"] = "나무옹이일족 주술사",
 
-	-- Step 50: Rageclaw
+	-- Step 53: Rageclaw
 	-- {npc:7318} Rageclaw · {npc:7317} Oben Rageclaw · {area:736} Ban'ethil Hollow · {item:8149} Voodoo Charm
 	["{npc:7318} (level 10), {npc:7317}'s soulless body, walks around {area:736} in the den: kill him, then use {npc:7317}'s {item:8149}."] = "{npc:7317}의 영혼 없는 몸인 {npc:7318}(10레벨)이(가) 굴 안 {area:736} 주변을 돌아다닙니다. 그를 처치한 뒤 {npc:7317}의 {item:8149}을(를) 사용하세요.",
 	-- {npc:7318} Rageclaw · {area:736} Ban'ethil Hollow
 	["{npc:7318}, in the den; walks around {area:736}: look inside the circle on the map"] = "",
 
-	-- Step 51: Escaping Ban'ethil
+	-- Step 54: Escaping Ban'ethil
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:2081} Sentinel Kyra Starsong · {area:186} Dolanaar
 	["Escort {npc:275744} out of the barrow; {npc:2081} in {area:186} takes the report."] = "{npc:275744}을(를) 지하굴 밖으로 호위하세요. 보고는 {area:186}의 {npc:2081}에게 하세요.",
 	["Walk Lynessa out and keep her alive"] = "리네사를 데리고 나오며 살려 두세요",
 	-- {area:736} Ban'ethil Hollow
 	["{area:736}, outside the barrow"] = "지하굴 밖의 {area:736}",
 
-	-- Step 52: The Pools of Arlithrien
+	-- Step 55: The Pools of Arlithrien
 	-- {area:478} Pools of Arlithrien
 	["The {area:478}"] = "{area:478}",
 	["South-west of the barrow. The moonwell sits by the pools."] = "지하굴 남서쪽입니다. 달샘은 웅덩이 옆에 있습니다.",
 	-- {item:5621} Tourmaline Phial
 	["Use the {item:5621} at the moonwell"] = "달샘에서 {item:5621}을(를) 사용하세요",
 
-	-- Step 53: Gnarlpine Hold
+	-- Step 56: Gnarlpine Hold
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "웅덩이 남쪽입니다. {object:6751}은(는) 나무옹이 요새 옆에 자랍니다. 그 주변의 펄볼그가 나머지 송곳니를 떨어뜨립니다.\n주의: 이곳의 나무옹이일족 복수자(9-10)와 점술사들이 서로 가까이 붙어 있어 많은 플레이어가 요새에서 죽었습니다. 한 마리씩 끌어오세요.",
 
-	-- Step 55: Seek Redemption!
-	-- {area:186} Dolanaar · {npc:2150} Zenn Foulhoof · {npc:7234} Ferocitas the Dream Eater
-	-- plural, as words: Fel Cones = {object:1673} Fel Cone
-	["Fel Cones lie under the trees all around {area:186} and {npc:2150}: pick them up on the road east and hand them to {npc:2150} on the way to {npc:7234}."] = "악의 열매는 {area:186}와(과) {npc:2150} 주변 나무 아래 곳곳에 있습니다. 동쪽 길에서 주워 {npc:7234}에게 가는 길에 {npc:2150}에게 건네세요.",
+	-- Step 58: Lake Al'Ameth
+	-- {npc:2080} Denalan · {object:6751} Strange Fruited Plant
+	["South-east of Dolanaar to {npc:2080} on the way to Ursal: hand in the {object:6751}."] = "",
 
-	-- Step 56: Ferocitas the Dream Eater
-	-- {npc:7234} Ferocitas the Dream Eater · {area:260} Starbreeze Village · {item:8049} Gnarlpine Necklace
-	-- plural, as words: Gnarlpine Mystics = {npc:7235} Gnarlpine Mystic
-	["Gnarlpine Mystics and {npc:7234} camp north-east of {area:260}. {npc:7234} drops the {item:8049}: open it for the jewel.\nCareful: {npc:7234} waits near the camp fire with mystics around him, so pulling him without adds is hard."] = "나무옹이일족 비술사와 {npc:7234}이(가) {area:260} 북동쪽에서 야영합니다. {npc:7234}이(가) {item:8049}을(를) 떨어뜨리니 열어서 보석을 꺼내세요.\n주의: {npc:7234}은(는) 비술사들에 둘러싸여 모닥불 근처에서 기다리므로, 다른 몹 없이 그만 끌어오기 어렵습니다.",
-	-- {item:8049} Gnarlpine Necklace · {npc:7234} Ferocitas the Dream Eater
-	["{item:8049}, from {npc:7234}"] = "{item:8049}, {npc:7234}에게서",
+	-- Step 59: Ursal the Mauler
+	-- {area:259} Lake Al'Ameth · {area:478} Pools of Arlithrien
+	["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "{area:259}에서 남서쪽으로 {area:478}을(를) 지나세요. 우르살은 섬 최남단을 배회합니다.\n주의: 9-11레벨가량의 나무옹이일족이 야영지에 몰려 가까이 붙어 있어 여러 마리가 한꺼번에 끌려오기 쉽습니다. 우르살과 싸우기 전에 하나씩 처치하세요.",
 
-	-- Step 57: Dolanaar
-	-- {area:264} Oracle Glade · {area:186} Dolanaar · {npc:3567} Tallonkai Swiftroot
-	["The road west to the {area:264} runs through {area:186}: hand {npc:3567} the jewel on the way."] = "",
+	-- Step 60: Dolanaar
+	-- {area:186} Dolanaar · {area:264} Oracle Glade
+	["North-east from Ursal's den back to {area:186}: hand in Ursal and train your level 10 spells before heading north-west to the {area:264}."] = "",
 
-	-- Step 58: Tallonkai Swiftroot
+	-- Step 61: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {quest:932} Twisted Hatred · {npc:272116} Xethorr the Wicked · {area:264} Oracle Glade
 	-- plural, as words: Befouled Webwoods = {npc:272096} Befouled Webwood
 	["{npc:3567}: {quest:932}'s Befouled Webwoods and the elite {npc:272116}'s moss, on the walk to the {area:264}"] = "{npc:3567}: {area:264}(으)로 가는 길에 {quest:932}의 오염된 나무그물거미와 정예 {npc:272116}의 이끼",
 
-	-- Step 59: Befouled Webwoods
+	-- Step 62: Befouled Webwoods
 	-- plural, as words: Befouled Webwoods = {npc:272096} Befouled Webwood
 	["Befouled Webwoods"] = "오염된 나무그물거미",
 	-- {area:264} Oracle Glade · {npc:272116} Xethorr the Wicked · {item:281023} Mature Fel Moss
 	-- plural, as words: Befouled Webwoods = {npc:272096} Befouled Webwood
 	["North-west of Dolanaar, on the way to the {area:264}, Befouled Webwoods creep through the woods; {npc:272116} prowls at their east edge and carries the {item:281023}.\n{npc:272116} is elite (level 12): grouping up is advised. Clear the webwoods around him first and pull him on his own."] = "돌라나르 북서쪽, {area:264}(으)로 가는 길의 숲에 오염된 나무그물거미가 기어 다닙니다. {npc:272116}은(는) 그 동쪽 끝을 배회하며 {item:281023}을(를) 지니고 있습니다.\n{npc:272116}은(는) 정예(12레벨)이므로 파티를 맺는 것이 좋습니다. 먼저 주변의 거미를 처치한 뒤 그를 따로 끌어내세요.",
 
-	-- Step 60: The Wellspring River
+	-- Step 63: The Wellspring River
 	-- {area:265} Wellspring River
 	["The {area:265}"] = "{area:265}",
 	-- {area:265} Wellspring River · {npc:272116} Xethorr the Wicked · {area:186} Dolanaar
@@ -377,7 +390,7 @@ return {
 	-- {item:5170} Mossy Tumor
 	["{item:5170}: timberlings"] = "",
 
-	-- Step 61: Oracle Glade
+	-- Step 64: Oracle Glade
 	-- {object:6752} Strange Fronded Plant
 	["The moonwell is in the middle of the glade. The {object:6752} grows at its north end."] = "달샘은 숲 한가운데에 있습니다. {object:6752}은(는) 북쪽 끝에 자랍니다.",
 	-- {npc:3519} Sentinel Arynia Cloudsbreak
@@ -385,7 +398,7 @@ return {
 	-- {item:18152} Amethyst Phial
 	["Use the {item:18152} at the moonwell"] = "달샘에서 {item:18152}을(를) 사용하세요",
 
-	-- Step 62: Bloodfeather harpies
+	-- Step 65: Bloodfeather harpies
 	["Bloodfeather harpies"] = "붉은깃털일족 하피",
 	-- {quest:938} Mist
 	["The Bloodfeather harpies nest on the slopes west and north of the glade. {quest:938}, an injured sabercat, lies by the glade's west wall among them: lead her back to Sentinel Arynia at the moonwell before her time runs out.\nCareful: The harpies stand packed together, so extra ones often join a fight. Casters are mixed in among them."] = "",
@@ -394,36 +407,36 @@ return {
 	-- {quest:938} Mist
 	["Lead {quest:938} to the moonwell"] = "",
 
-	-- Step 63: Sentinel Arynia Cloudsbreak
+	-- Step 66: Sentinel Arynia Cloudsbreak
 	["Back to the moonwell."] = "달샘으로 돌아가세요.",
 
-	-- Step 64: Hatescreech and Windmistress Gaedress
+	-- Step 67: Hatescreech and Windmistress Gaedress
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress
 	["{npc:272034} and {npc:272044}"] = "{npc:272034}와(과) {npc:272044}",
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress · {npc:272046} Witchmother Arysa · {npc:7319} Lady Sathrah
 	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell. {npc:272046} (12) waits further north for the walk back from {npc:7319}."] = "{npc:272034}와(과) {npc:272044}(10레벨)은(는) 달샘 바로 서쪽에 날아다닙니다. {npc:272046}(12)은(는) 더 북쪽에 있으니 {npc:7319}에게서 돌아오는 길에 잡으세요.",
 
-	-- Step 65: Lady Sathrah
+	-- Step 68: Lady Sathrah
 	-- {object:6752} Strange Fronded Plant · {area:266} Wellspring Lake · {npc:7319} Lady Sathrah
 	["The {object:6752} grows at the glade's north end, on the way: then north along the island's northern edge by {area:266}, {npc:7319}, a level 12 spider, lurks."] = "{object:6752}은(는) 가는 길인 숲 북쪽 끝에 자랍니다. 그다음 섬 북쪽 가장자리를 따라 북쪽으로 가면 {area:266} 옆에 12레벨 거미 {npc:7319}이(가) 숨어 있습니다.",
 
-	-- Step 66: Witchmother Arysa
+	-- Step 69: Witchmother Arysa
 	-- {npc:272046} Witchmother Arysa
 	-- plural, as words: Bloodfeather Matriarchs = {npc:2021} Bloodfeather Matriarch
 	["On the way back south to the glade: {npc:272046} (level 12) flies on the slopes north-west of the moonwell, among Bloodfeather Matriarchs (11). Pull the harpies around her first."] = "남쪽 숲으로 돌아가는 길에: {npc:272046}(12레벨)이(가) 달샘 북서쪽 비탈에서 붉은깃털일족 우두머리(11) 사이를 날아다닙니다. 주변 하피부터 먼저 끌어오세요.",
 
-	-- Step 67: Sentinel Arynia again
+	-- Step 70: Sentinel Arynia again
 	["Sentinel Arynia again"] = "다시 파수꾼 아리니아 클라우드브레이크",
 	-- {object:673378} Oracle Tree Bark
 	["{object:673378}, just west of the moonwell"] = "달샘 바로 서쪽의 {object:673378}",
 	-- {object:673378} Oracle Tree Bark · {zone:1457} Darnassus
 	["the same {object:673378}: Fandral in {zone:1457} takes it"] = "",
 
-	-- Step 68: Sentinel Shayla Nightbreeze
+	-- Step 71: Sentinel Shayla Nightbreeze
 	-- {area:186} Dolanaar
 	["South from the glade to the road: Shayla walks the road west of {area:186}, from where the path down from the glade meets it south-west to the bend at about 38,54 and back."] = "숲에서 남쪽으로 길까지 가세요. 샤일라는 {area:186} 서쪽 길을 오갑니다. 숲에서 내려오는 길이 만나는 곳에서 남서쪽으로 약 38,54의 굽은 길까지 오갑니다.",
 
-	-- Step 69: Dolanaar
+	-- Step 72: Dolanaar
 	-- {area:186} Dolanaar
 	["East along the road to {area:186}."] = "길을 따라 동쪽 {area:186}(으)로 가세요.",
 	-- {npc:6094} Byancie
@@ -441,26 +454,23 @@ return {
 	-- {npc:3598} Kyra Windblade · {quest:1684} Elanaria · {zone:1457} Darnassus
 	["{npc:3598}, the warrior trainer: {quest:1684} in {zone:1457} takes it"] = "",
 
-	-- Step 70: Tallonkai Swiftroot
+	-- Step 73: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {npc:272116} Xethorr the Wicked
 	["Back upstairs to {npc:3567} with the webwoods done and {npc:272116}'s moss."] = "거미를 처치하고 {npc:272116}의 이끼를 챙겨 위층의 {npc:3567}에게 돌아가세요.",
 
-	-- Step 71: Lake Al'Ameth
-	-- {npc:2080} Denalan
-	-- plural, as words: Lasher Sproutlings = {npc:275703} Lasher Sproutling
-	["South-east of Dolanaar, to {npc:2080}. Lasher Sproutlings wander around him on the shore."] = "돌라나르 남동쪽의 {npc:2080}에게 가세요. 덩굴손 묘목이 물가에서 그 주변을 돌아다닙니다.",
+	-- Step 74: Lake Al'Ameth
+	-- {npc:2080} Denalan · {quest:931} The Shimmering Frond
+	-- plural, as words: Sprouted Fronds = {object:7510} Sprouted Frond · Lasher Sproutlings = {npc:275703} Lasher Sproutling
+	["South-east of Dolanaar, to {npc:2080}: hand in {quest:931} and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore."] = "",
 
-	-- Step 72: Ursal the Mauler
-	-- {area:259} Lake Al'Ameth · {area:478} Pools of Arlithrien
-	["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "{area:259}에서 남서쪽으로 {area:478}을(를) 지나세요. 우르살은 섬 최남단을 배회합니다.\n주의: 9-11레벨가량의 나무옹이일족이 야영지에 몰려 가까이 붙어 있어 여러 마리가 한꺼번에 끌려오기 쉽습니다. 우르살과 싸우기 전에 하나씩 처치하세요.",
-
-	-- Step 73: Dolanaar again
+	-- Step 75: Dolanaar again
 	-- {area:186} Dolanaar
 	["{area:186} again"] = "다시 {area:186}",
-	-- {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
-	["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "우르살의 굴에서 북동쪽으로 {area:186}에 돌아가세요. {npc:6094}은(는) 잎과 약병과 함께 {item:159}을(를) 받습니다. 마셔 버렸다면 제출하기 전에 이 여관의 {npc:6736}에게서 하나 더 사세요.",
+	-- {area:259} Lake Al'Ameth · {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
+	-- was: ["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "우르살의 굴에서 북동쪽으로 {area:186}에 돌아가세요. {npc:6094}은(는) 잎과 약병과 함께 {item:159}을(를) 받습니다. 마셔 버렸다면 제출하기 전에 이 여관의 {npc:6736}에게서 하나 더 사세요."
+	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "",
 
-	-- Step 74: Taming the Beast
+	-- Step 76: Taming the Beast
 	-- {item:15921} Taming Rod · {area:186} Dolanaar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker · Nightsaber Stalkers = {npc:2043} Nightsaber Stalker · Strigid Screechers = {npc:1996} Strigid Screecher
 	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "",
@@ -476,27 +486,27 @@ return {
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
 	["{npc:4146} in {zone:1457} takes it"] = "{zone:1457}의 {npc:4146}에게 가져가세요",
 
-	-- Step 75: Sentinel Eralya Leafshadow
+	-- Step 77: Sentinel Eralya Leafshadow
 	-- {area:186} Dolanaar · {zone:1457} Darnassus
 	["Take the road north-west from {area:186} again; she still lies beside it, on the way to {zone:1457}."] = "다시 {area:186}에서 북서쪽 길로 가세요. 그녀는 아직 {zone:1457}(으)로 가는 길가에 누워 있습니다.",
 
-	-- Step 76: Into Darnassus
+	-- Step 78: Into Darnassus
 	-- {area:1657} Darnassus
 	["Into {area:1657}"] = "",
 	-- {npc:4241} Mydrannul · {area:1659} Craftsmen's Terrace
 	["{npc:4241}, on the {area:1659} just inside the city"] = "",
 
-	-- Step 78: Elanaria
+	-- Step 80: Elanaria
 	-- {quest:1684} Elanaria · {area:1660} Warrior's Terrace
 	["{quest:1684} stands on the {area:1660}, just inside the city."] = "",
 
-	-- Step 79: Vorlus Vilehoof
+	-- Step 81: Vorlus Vilehoof
 	-- {quest:1683} Vorlus Vilehoof · {area:736} Ban'ethil Hollow · {quest:1684} Elanaria
 	["Back out of the city gate and east along the road: {quest:1683} stands south of it, by {area:736}. Bring his horn back to {quest:1684}."] = "",
 	-- {area:736} Ban'ethil Hollow
 	["East from the city gate to {area:736}"] = "",
 
-	-- Step 81: Darnassus
+	-- Step 83: Darnassus
 	-- {area:1657} Darnassus · {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace · {area:3425} Cenarion Hold · {npc:4241} Mydrannul · {npc:3516} Arch Druid Fandral Staghelm · {area:1658} Cenarion Enclave · {quest:922} Rellian Greenspyre · {npc:4092} Lariia · {npc:7999} Tyrande Whisperwind · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade
 	-- was: ["Follow the road west into {zone:1457} and use the {item:279378} at the inn on the {area:1659} and at the tunnel mouth below {area:3425} for the last two owls. {npc:4241} stands on the {area:1659} just inside the city. {npc:3516} is in the {area:1658} at the north end of the city, {quest:922} just south of it; {npc:4092}, {npc:7999}, {npc:7313} and {npc:8396} are in the Temple of the Moon at the south end."] = "길을 따라 서쪽 {zone:1457}(으)로 가서, 마지막 올빼미 둘을 위해 {area:1659}의 여관과 {area:3425} 아래 굴 입구에서 {item:279378}을(를) 사용하세요. {npc:4241}은(는) 도시 입구 바로 안쪽 {area:1659}에 있습니다. {npc:3516}은(는) 도시 북쪽 끝 {area:1658}에, {quest:922}은(는) 그 바로 남쪽에 있으며, {npc:4092}, {npc:7999}, {npc:7313}, {npc:8396}은(는) 남쪽 끝 달의 신전에 있습니다."
 	["Follow the road west into {area:1657} and use the {item:279378} at the inn on the {area:1659} and at the tunnel mouth below {area:3425} for the last two owls. {npc:4241} stands on the {area:1659} just inside the city. {npc:3516} is in the {area:1658} at the north end of the city, {quest:922} just south of it; {npc:4092}, {npc:7999}, {npc:7313} and {npc:8396} are in the Temple of the Moon at the south end."] = "",
@@ -505,26 +515,26 @@ return {
 	-- {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace
 	["{item:279378}: the inn on the {area:1659}"] = "",
 
-	-- Step 82: Warrior trainer
+	-- Step 84: Warrior trainer
 	["Warrior trainer"] = "전사 상급자",
 	-- {area:1660} Warrior's Terrace · {quest:1684} Elanaria
 	["Level 12 spells while you're on the {area:1660}: the warrior trainers stand beside {quest:1684}."] = "{area:1660}에 있는 동안 12레벨 주문: 전사 상급자는 {quest:1684} 옆에 서 있습니다.",
 
-	-- Step 84: Darnassus
+	-- Step 86: Darnassus
 	-- {npc:3516} Arch Druid Fandral Staghelm · {area:1658} Cenarion Enclave
 	["{npc:3516}, in the {area:1658}"] = "{area:1658}의 {npc:3516}",
 
-	-- Step 85: Cenarion Enclave
+	-- Step 87: Cenarion Enclave
 	-- {npc:4146} Jocaste · {area:1658} Cenarion Enclave · {spell:5149} Beast Training
 	["{npc:4146}, in the {area:1658}: {spell:5149}"] = "{area:1658}의 {npc:4146}: {spell:5149}",
 
-	-- Step 86: Cenarion Enclave trainers
+	-- Step 88: Cenarion Enclave trainers
 	-- {area:1658} Cenarion Enclave
 	["{area:1658} trainers"] = "{area:1658} 상급자",
 	-- {area:1658} Cenarion Enclave
 	["Level 12 spells while you're in the {area:1658}: the hunter, rogue and druid trainers all stand in it."] = "{area:1658}에 있는 동안 12레벨 주문: 사냥꾼, 도적, 드루이드 상급자가 모두 그 안에 서 있습니다.",
 
-	-- Step 88: Cenarion Enclave
+	-- Step 90: Cenarion Enclave
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
 	["{npc:4217}, in the {area:1658}"] = "{area:1658}의 {npc:4217}",
 	-- {area:3425} Cenarion Hold
@@ -538,45 +548,45 @@ return {
 	-- {npc:11401} Priestess Alathea
 	["{npc:11401}, in the Temple of the Moon: Starshards"] = "달의 신전의 {npc:11401}: 별조각",
 
-	-- Step 89: Priest trainer
+	-- Step 91: Priest trainer
 	["Priest trainer"] = "사제 상급자",
 	-- {npc:11401} Priestess Alathea
 	["Level 12 spells while you're in the Temple of the Moon: the priest trainers stand beside {npc:11401}."] = "달의 신전에 있는 동안 12레벨 주문: 사제 상급자는 {npc:11401} 옆에 서 있습니다.",
 
-	-- Step 90: Ilyenia Moonfire
+	-- Step 92: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
 	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "",
 
-	-- Step 91: Ilyenia Moonfire
+	-- Step 93: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
 	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a staff carries more spell stats than a one-hander while you level."] = "",
 
-	-- Step 94: Alanna Raveneye
+	-- Step 96: Alanna Raveneye
 	-- {npc:3606} Alanna Raveneye · {quest:97940} Camping 101: Enchanting
 	["{npc:3606}, north of the city: {quest:97940}"] = "{npc:3606}, 도시 북쪽: {quest:97940}",
 
-	-- Step 95: Portal to Teldrassil
+	-- Step 97: Portal to Teldrassil
 	-- {quest:940} Teldrassil
 	["Portal to {quest:940}"] = "",
 
-	-- Step 96: Rut'theran Village
+	-- Step 98: Rut'theran Village
 	-- {area:702} Rut'theran Village · {npc:10118} Nessa Shadowsong · {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine · {area:442} Auberdine · {npc:4200} Laird
 	["Take the portal down to {area:702}. {npc:10118} stands on the dock, {npc:3838} by the hippogryphs. Once you have {quest:6342}, talk to {npc:3838} again and choose the flight to {area:442}: it is free and lands beside {npc:4200}. If the flight map opens instead, close it and talk to him again holding Shift."] = "",
 	-- {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine
 	["talk to {npc:3838} again: free with {quest:6342}"] = "",
 
-	-- Step 97: Auberdine
+	-- Step 99: Auberdine
 	-- {npc:3841} Caylais Moonfeather · {npc:4200} Laird
 	["Learn the flight path from {npc:3841} where you land. {npc:4200}'s fish stall is just north of her, by the docks.\nThe boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street."] = "",
 	["The WANTED poster outside the inn"] = "여관 밖의 현상수배 포스터",
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart"] = "",
 
-	-- Step 98: Return to Nessa
+	-- Step 100: Return to Nessa
 	-- {area:702} Rut'theran Village · {npc:3841} Caylais Moonfeather · {item:16263} Laird's Response · {npc:10118} Nessa Shadowsong · {area:442} Auberdine
 	["Fly back to {area:702} from {npc:3841}, hand {item:16263} to {npc:10118} on the dock, then fly back to {area:442}."] = "",
 
-	-- Step 99: The Long Wash
+	-- Step 101: The Long Wash
 	-- {quest:983} Buzzbox 827 · {object:175207} Beached Sea Creature
 	-- plural, as words: Tide Crawlers = {npc:2232} Tide Crawler · Darkshore Threshers = {npc:2185} Darkshore Thresher
 	["Tide Crawlers scuttle along the shore below the village; {quest:983} stands on the beach just south of the docks. Darkshore Threshers swim in the shallows. The {object:175207} lies on the shore just south of the village."] = "왕바닷게는 마을 아래 해안을 따라 기어다니고, {quest:983}은(는) 부두 바로 남쪽 해변에 서 있습니다. 어둠의해안 트레샤돈은 얕은 물에서 헤엄칩니다. {object:175207}은(는) 마을 바로 남쪽 해안에 놓여 있습니다.",
@@ -586,17 +596,17 @@ return {
 	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
 	["{quest:983}: Thresher Eyes, on the {zone:1439} guide's first beach stop"] = "",
 
-	-- Step 100: Auberdine
+	-- Step 102: Auberdine
 	-- {npc:3649} Thundris Windweaver
 	["{npc:3649}, north end of the village"] = "{npc:3649}, 마을 북쪽 끝",
 
-	-- Step 101: Gubber Blump
+	-- Step 103: Gubber Blump
 	-- {npc:10216} Gubber Blump · {item:12238} Darkshore Grouper
 	["Fishers only: {npc:10216} stands on the pier. His {item:12238} is fished from the pier itself."] = "",
 	-- {npc:10216} Gubber Blump
 	["{npc:10216}, on the pier"] = "{npc:10216}, 부두 위",
 
-	-- Step 102: Moonglade
+	-- Step 104: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {quest:5929} Great Bear Spirit · {area:493} Moonglade · {npc:10897} Sindrayl · {npc:11800} Silva Fil'naveth · {area:702} Rut'theran Village
 	["Cast {spell:18960}. {npc:11802} is in {area:2361}; the {quest:5929} sits in the woods to the north-west. Learn {area:493}'s flight path from {npc:10897}, south of the lake, for later trips. Then {npc:11800} in {area:2361} flies Druids straight to {area:702} from her gossip: hers is no flight path to learn. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{spell:18960}을(를) 시전하세요. {npc:11802}은(는) {area:2361}에 있고, {quest:5929}은(는) 북서쪽 숲에 있습니다. 나중을 위해 호수 남쪽의 {npc:10897}에게서 {area:493} 비행 경로를 배우세요. 그다음 {area:2361}의 {npc:11800}이(가) 대화로 드루이드를 {area:702}까지 곧장 태워 줍니다. 배울 비행 경로는 아닙니다. {npc:11802}은(는) 건물 위층에 있습니다. 안에서 올라가세요. 화살표는 층을 구분하지 못합니다.",
 	-- {spell:18960} Teleport: Moonglade
@@ -604,31 +614,31 @@ return {
 	-- {quest:5929} Great Bear Spirit
 	["Speak with the {quest:5929}"] = "{quest:5929}와(과) 대화하세요",
 
-	-- Step 103: Back to Darnassus
+	-- Step 105: Back to Darnassus
 	-- {npc:10118} Nessa Shadowsong · {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
 	["{npc:10118} stands on the Rut'theran dock where you land. Then take the portal up to {npc:4217} in the {area:1658}."] = "",
 
-	-- Step 106: Rut'theran Village flight master
+	-- Step 108: Rut'theran Village flight master
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "{area:702} 비행 조련사",
 	-- {zone:1457} Darnassus
 	["Take the portal down from {zone:1457} to the hippogryphs."] = "",
 
-	-- Step 107: The Moonkin Stone
+	-- Step 109: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "{object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
 	["The {object:177525} stands in the hills just east of {area:442}. The {item:15208} calls Lunaclaw there, and her spirit appears once she is defeated."] = "",
 
-	-- Step 108: Auberdine flight master
+	-- Step 110: Auberdine flight master
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "{area:442} 비행 조련사",
 
-	-- Step 109: Body and Heart
+	-- Step 111: Body and Heart
 	-- {area:702} Rut'theran Village · {npc:4217} Mathrengyl Bearwalker · {area:442} Auberdine
 	["Fly to {area:702} once more and take the portal up to {npc:4217}, then fly back to {area:442}."] = "한 번 더 {area:702}(으)로 날아가 차원문을 타고 {npc:4217}에게 간 뒤, {area:442}(으)로 날아가세요.",
 
-	-- Step 110: Back to Auberdine
+	-- Step 112: Back to Auberdine
 	-- {area:442} Auberdine
 	["Back to {area:442}"] = "",
 	-- {area:702} Rut'theran Village
@@ -644,13 +654,16 @@ return {
 	-- ["From the harbour walk into {object:2100}. {npc:5480} trains warriors there; {npc:6089} and {npc:6090} stand together by the {object:2152}. {npc:6090} fights you for his mug."] = "항구에서 {object:2100}(으)로 걸어가세요. {npc:5480}이(가) 그곳에서 전사를 가르칩니다. {npc:6089}와(과) {npc:6090}은(는) {object:2152} 옆에 함께 서 있습니다. {npc:6090}은(는) 자기 머그잔을 걸고 당신과 싸웁니다.",
 	-- ["From {area:17203}, ride through the city gates into {zone:1429} and follow the road west to {zone:1436}."] = "{area:17203}에서 도시 성문을 지나 {zone:1429}(으)로 간 뒤 서쪽 길을 따라 {zone:1436}(으)로 가세요.",
 	-- ["Go back down to {area:702} and fly to {area:442}. The {object:177525} stands in the hills just east of the village: use the {item:15208} there, defeat Lunaclaw and speak to the {npc:12144}."] = "{area:702}(으)로 다시 내려가 {area:442}(으)로 날아가세요. {object:177525}은(는) 마을 바로 동쪽 언덕에 있습니다. 그곳에서 {item:15208}을(를) 사용하고, 초승달발톱을 물리친 뒤 {npc:12144}와(과) 대화하세요.",
+	-- ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "나무 서쪽 숲, 토템 옆의 그렐(2-3레벨)이 {item:3297}을(를) 지니고 있습니다. 더 북쪽의 {npc:1989}은(는) 3-4레벨이니, 토템 옆의 그렐만으로 충분합니다.",
 	-- ["Hearth to {area:186}"] = "귀환석으로 {area:186}에 가기",
 	-- ["Learn the {area:442} flight path on the hill south of the inn, then cast {spell:18960}. {npc:11802} is in {area:2361}; the {quest:5929} sits in the woods to the north-west. Learn the {area:493} flight path in {area:2361} and fly to {area:702} (by way of {area:442})."] = "여관 남쪽 언덕에서 {area:442} 비행 경로를 배운 뒤 {spell:18960}을(를) 시전하세요. {npc:11802}은(는) {area:2361}에 있고, {quest:5929}은(는) 북서쪽 숲에 있습니다. {area:2361}에서 {area:493} 비행 경로를 배우고 ({area:442}을(를) 거쳐) {area:702}(으)로 날아가세요.",
 	-- ["Nightsabers, Strigid Owls and Webwood Lurkers live along the road east. The moonwell is at the west edge of {area:260}."] = "흑호, 스트리기드 올빼미, 나무그물 늑대거미가 동쪽 길을 따라 삽니다. 달샘은 {area:260} 서쪽 끝에 있습니다.",
 	-- ["Nightsabers, Strigid Owls and Webwood Lurkers roam all around {area:186} and along the road east; the lurkers also drop the recipe's spider legs. The moonwell is at the west edge of {area:260}."] = "흑호, 스트리기드 올빼미, 나무그물 늑대거미가 {area:186} 주변과 동쪽 길을 따라 돌아다니며, 늑대거미는 제조법에 쓸 거미 다리도 떨어뜨립니다. 달샘은 {area:260} 서쪽 끝에 있습니다.",
 	-- ["North-east from Ursal's den, back to {area:186}."] = "우르살의 굴에서 북동쪽으로 {area:186}에 돌아가세요.",
+	-- ["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "우르살의 굴에서 북동쪽으로 {area:186}에 돌아가세요. {npc:6094}은(는) 잎과 약병과 함께 {item:159}을(를) 받습니다. 마셔 버렸다면 제출하기 전에 이 여관의 {npc:6736}에게서 하나 더 사세요.",
 	-- ["South from the glade toward Ursal: Shayla walks the road west of {area:186}, from where the path down from the glade meets it south-west to the bend at about 38,54 and back."] = "숲에서 남쪽으로 우르살 쪽으로 가세요. 샤일라는 {area:186} 서쪽 길을 오갑니다. 숲에서 내려오는 길이 만나는 곳에서 남서쪽으로 약 38,54의 굽은 길까지 오갑니다.",
 	-- ["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs."] = "웅덩이 남쪽입니다. {object:6751}은(는) 나무옹이 요새 옆에 자랍니다. 그 주변의 펄볼그가 나머지 송곳니를 떨어뜨립니다.",
+	-- ["South-east of Dolanaar, to {npc:2080}. Lasher Sproutlings wander around him on the shore."] = "돌라나르 남동쪽의 {npc:2080}에게 가세요. 덩굴손 묘목이 물가에서 그 주변을 돌아다닙니다.",
 	-- ["Speak with {npc:6286}, south of the inn"] = "여관 남쪽의 {npc:6286}와(과) 대화하세요",
 	-- ["Take the portal down to {area:702}. {npc:10118} stands on the dock, {npc:3838} by the hippogryphs."] = "차원문을 타고 {area:702}(으)로 내려가세요. {npc:10118}은(는) 부두에, {npc:3838}은(는) 히포그리프 옆에 있습니다.",
 	-- ["Take the portal up from {area:702} to {npc:4217} in the {area:1658}."] = "{area:702}에서 차원문을 타고 올라가 {area:1658}의 {npc:4217}에게 가세요.",
@@ -665,6 +678,7 @@ return {
 	-- ["West along the road from {area:186}, before the turn north to the glade: Shayla walks the road from the arrow south-west to the bend at about 38,54 and back."] = "{area:186}에서 길을 따라 서쪽으로, 숲으로 가는 북쪽 갈림길 전입니다. 샤일라는 화살표 위치에서 남서쪽으로 약 38,54의 굽은 길까지 길을 오갑니다.",
 	-- ["West from the webwoods to the {area:265}, then north along it to the glade: the timberlings along its banks drop the Mossy Tumors."] = "거미 지역에서 서쪽으로 {area:265}까지 간 뒤, 강을 따라 북쪽으로 숲까지 가세요. 강가의 나무괴물이 이끼 덮인 종양을 떨어뜨립니다.",
 	-- ["With a profession learned, {npc:265811} also offers its Camping 101, which its trainer takes: alchemy and herbalism beside {npc:6286}, {skill:129} with {npc:6094} in the inn, skinning and leatherworking at the Maneweavers' camp on the road west."] = "전문 기술을 배웠다면 {npc:265811}에게서 야영 기초 퀘스트도 받을 수 있으며, 해당 기술의 상급자에게 가져가면 됩니다: 연금술과 약초채집은 {npc:6286} 옆, {skill:129}은(는) 여관의 {npc:6094}, 무두질과 가죽세공은 서쪽 길가의 메인위버 야영지입니다.",
+	-- ["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done."] = "새끼 흑호와 새끼 엉겅퀴멧돼지(1-2레벨)가 {area:256} 주변을 돌아다닙니다. 이들부터 잡으세요. 나무옹이일족 토템은 나무 서쪽 숲에 서 있으며, 그곳에 그렐(2-3)이 돌아다닙니다. 야수를 다 잡은 뒤 처리하세요.",
 	-- ["Young Nightsabers and Young Thistle Boars roam around {area:256}. Grells carry {item:3297} in the woods west of the tree, where the Gnarlpine Totems stand."] = "새끼 흑호와 새끼 엉겅퀴멧돼지가 {area:256} 주변을 돌아다닙니다. 나무 서쪽 숲의 그렐이 {item:3297}을(를) 지니고 있으며, 그곳에 나무옹이일족 토템이 서 있습니다.",
 	-- ["{area:186} quests"] = "{area:186} 퀘스트",
 	-- ["{npc:11401}, in the Temple of the Moon: {spell:10797}"] = "달의 신전의 {npc:11401}: {spell:10797}",

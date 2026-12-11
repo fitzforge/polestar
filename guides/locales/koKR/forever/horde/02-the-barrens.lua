@@ -422,17 +422,7 @@ return {
 	-- {npc:3432} Mankrik · {npc:3430} Mangletooth · {item:5075} Blood Shard
 	["Back north into the Bristleback camps. Any Bristleback can drop a tusk for {npc:3432}, so collect them while you kill these for {npc:3430}. Keep one {item:5075}."] = "가시덤불 야영지로 다시 북쪽에 들어가세요. 가시덤불은 누구나 {npc:3432}를 위한 엄니를 떨어뜨릴 수 있으니, {npc:3430}을(를) 위해 처치하면서 함께 모으세요. {item:5075}은(를) 하나 보관하세요.",
 
-	-- Step 93: Level 20
-	["Level 20"] = "20레벨",
-	-- {zone:1454} Orgrimmar · {area:1700} Agama'gor · {area:718} Wailing Caverns
-	-- plural, as words: Bristleback Geomancers = {npc:3263} Bristleback Geomancer
-	["{zone:1454}'s level 20 class quests come right after the Crossroads, and they are offered only from 20. Still short of 20? The Bristleback Geomancers (19-20) hold {area:1700} around you: kill them until level 20. Or, with a group, run the {area:718} dungeon instead."] = "{zone:1454}의 20레벨 직업 퀘스트는 크로스로드 바로 다음이며, 20레벨부터만 받을 수 있습니다. 아직 20레벨이 안 되었나요? 주변 {area:1700}에 뾰족털일족 흙점쟁이(19-20)가 있으니 20레벨까지 잡으세요. 또는 파티가 있으면 대신 {area:718} 던전을 도세요.",
-	-- plural, as words: Bristleback Geomancers = {npc:3263} Bristleback Geomancer
-	["Bristleback Geomancers"] = "뾰족털일족 흙점쟁이",
-	-- {npc:3263} Bristleback Geomancer
-	["grind on {npc:3263}"] = "{npc:3263} 사냥",
-
-	-- Step 94: The Crossroads
+	-- Step 93: The Crossroads
 	-- {area:458} Gold Road · {npc:3448} Tonga Runetotem · {npc:3432} Mankrik · {npc:3428} Korran · {item:5075} Blood Shard · {npc:3430} Mangletooth · {area:378} Camp Taurajo
 	["North up the {area:458} to the Crossroads: {npc:3448} at the south gate, {npc:3432} by the inn, {npc:3428} west of the north gate. Keep the {item:5075}: {npc:3430} takes it on the next stop in {area:378}."] = "{area:458}을(를) 따라 북쪽 십자로로 가십시오. {npc:3448}은(는) 남문에, {npc:3432}은(는) 여관 옆에, {npc:3428}은(는) 북문 서쪽에 있습니다. {item:5075}은(는) 보관하십시오. 다음에 {area:378}에 들를 때 {npc:3430}에게 줍니다.",
 	-- {npc:3448} Tonga Runetotem · {area:387} Lushwater Oasis · {npc:3396} Hezrul Bloodmark · {zone:1454} Orgrimmar
@@ -443,82 +433,21 @@ return {
 	-- {npc:3428} Korran · {quest:868} Egg Hunt · {zone:1413} The Barrens
 	["{npc:3428}'s {quest:868} waits for this guide's last Crossroads stop: its eggs come on the next {zone:1413} guide's walk south, at about 25."] = "{npc:3428}의 {quest:868}은(는) 이 가이드의 마지막 크로스로드 방문까지 기다립니다. 알은 다음 {zone:1413} 가이드에서 25레벨쯤 남쪽으로 내려갈 때 모읍니다.",
 
-	-- Step 95: Fly to Orgrimmar
-	-- {area:1637} Orgrimmar
-	["Fly to {area:1637}"] = "{area:1637}(으)로 날아가기",
-	-- {area:1637} Orgrimmar · {npc:3615} Devrak
-	["Train your level 20 ranks in {area:1637} now: fly from {npc:3615} on the Crossroads' tower."] = "지금 {area:1637}에서 20레벨 등급을 배우세요: 크로스로드 탑의 {npc:3615}에게서 비행하세요.",
+	-- Step 94: Ishamuhale
+	-- {area:392} Ratchet · {quest:882} Ishamuhale · {item:10338} Fresh Zhevra Carcass · {object:147538} Dead Tree (no name in this language: may be words)
+	-- was: ["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "{quest:882}, 커다란 태양비늘 랩터는 신선한 사체에만 나타납니다: 제브라에게 {item:10338}을(를) 루팅한 뒤 {area:392} 북서쪽, 크로스로드로 가는 도로 북쪽의 {object:147538}에서 사용하고, 그가 올 때 대비하세요."
+	["Head east from the Crossroads toward {area:392}. {quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, lay it at the {object:147538} north-west of {area:392}, north of the road, and be ready when he arrives."] = "",
+	-- {item:10338} Fresh Zhevra Carcass
+	-- plural, as words: Zhevra Chargers = {npc:3426} Zhevra Charger
+	["{item:10338}, from any zhevra; Zhevra Chargers graze around the tree"] = "{item:10338}, 제브라 누구에게서나; 사나운 얼룩말는 그 나무 주변에서 풀을 뜯습니다",
+	-- {object:147538} Dead Tree (no name in this language: may be words) · {quest:882} Ishamuhale
+	["At the {object:147538}: summons {quest:882}"] = "{object:147538}에서: {quest:882}을(를) 소환",
 
-	-- Step 96: Orgrimmar
-	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
-	["{npc:3354} is in the {object:172958}, {npc:5892} in the {object:172957}."] = "{npc:3354}은(는) {object:172958}에, {npc:5892}은(는) {object:172957}에 있습니다.",
+	-- Step 95: Ratchet
+	-- {npc:3446} Mebok Mizzyrix · {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
+	["{npc:3446}: {object:19541} along the {area:1076} at the end of this guide"] = "",
 
-	-- Step 97: Valley of Honor
-	-- {quest:3923} Rilli Greasygob · {object:172958} Valley of Honor
-	["{quest:3923} stands by the {object:172958}'s water, east of the Drag."] = "{quest:3923}은(는) 드래그 동쪽, {object:172958}의 물가에 서 있습니다.",
-
-	-- Step 98: Shenthul
-	-- {quest:2458} Deep Cover · {npc:7233} Taskmaster Fizzule · {area:382} Sludge Fen
-	["{quest:2458}: {npc:7233}, by the {area:382} on the next guide's walk north"] = "{quest:2458}: {npc:7233}, 다음 가이드가 북쪽으로 가는 길 {area:382} 옆에",
-
-	-- Step 99: Orgrimmar class quests
-	-- {zone:1454} Orgrimmar
-	["{zone:1454} class quests"] = "{zone:1454} 직업 퀘스트",
-	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
-	["{npc:6018} stands in the {object:172961} on the city's west side."] = "{npc:6018}은(는) 도시 서쪽의 {object:172961}에 서 있습니다.",
-
-	-- Step 100: Gan'rul Bloodeye
-	-- {object:172960} Cleft of Shadow · {object:172982} Valley of Strength
-	["The {object:172960} is the canyon under the {object:172982}."] = "{object:172960}은(는) {object:172982} 아래 협곡입니다.",
-	-- {npc:5909} Cazul
-	["{npc:5909}, a few steps away"] = "{npc:5909}, 몇 걸음 떨어진 곳",
-
-	-- Step 101: Ur'kyo
-	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
-	["{npc:6018} stands in the {object:172961}, on the city's west side."] = "{npc:6018}은(는) 도시 서쪽 {object:172961}에 있습니다.",
-	-- {npc:6018} Ur'kyo · {npc:4606} Aelthalyste · {zone:1458} Undercity
-	["{npc:6018}: {npc:4606} in the {zone:1458}, two guides on"] = "{npc:6018}: 두 가이드 뒤 {zone:1458}의 {npc:4606}",
-
-	-- Step 103: Thunder Bluff
-	-- {npc:246344} Alodan the Hopeful · {area:1638} Thunder Bluff · {zone:1454} Orgrimmar · {area:378} Camp Taurajo · {zone:1412} Mulgore · {npc:2995} Tal
-	["Train your level 20 ranks: {npc:246344} teaches Paladins in {area:1638}; {zone:1454} has no Paladin trainer. You have no flight path there yet: fly to {area:378}, head west through {zone:1412} and up a lift, and take the flight path from {npc:2995} on the central rise."] = "20레벨 등급을 배우세요: {npc:246344}이(가) {area:1638}에서 성기사를 가르칩니다. {zone:1454}에는 성기사 상급자가 없습니다. 아직 거기 비행 경로가 없습니다: {area:378}로 비행해 {zone:1412}을(를) 관통해 서쪽으로 가 리프트를 타고, 중앙 언덕의 {npc:2995}에게서 비행 경로를 얻으세요.",
-
-	-- Step 105: The Great Cat Spirit
-	-- {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:499} Cat Form · {spell:526} Cure Poison · {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind · {area:392} Ratchet
-	["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "크로스로드에서 {area:1638}로 비행해 20레벨 등급을 배우세요: {npc:3033}은(는) {area:1639}에 있습니다. {spell:499}와(과) {spell:526}은(는) 같은 여행에서 {zone:1450}에 이어지고, {npc:11798}이(가) 여기로 돌려보내고 {area:392}까지 태워줍니다.",
-
-	-- Step 106: Moonglade
-	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["Cast {spell:18960}. {npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{spell:18960}을(를) 시전하세요. {npc:11802}은(는) {area:2361}에 있는 자기 건물 위층에 서 있습니다. 건물 안에서 올라가세요. 화살표는 층을 구분하지 못합니다.",
-
-	-- Step 108: Moonglade
-	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802}은(는) {area:2361}에 있는 자기 건물 위층에 서 있습니다. 건물 안에서 올라가세요. 화살표는 층을 구분하지 못합니다.",
-
-	-- Step 109: Moonglade
-	-- {npc:11802} Dendrite Starblaze · {npc:3033} Turak Runetotem
-	["{npc:11802}: the welcome from {npc:3033}"] = "{npc:11802}: {npc:3033}이(가) 보낸 환영 인사",
-
-	-- Step 110: The Stormrage Barrow Dens
-	-- {area:2363} Stormrage Barrow Dens
-	["The {area:2363}"] = "{area:2363}",
-	-- {npc:11957} Great Cat Spirit · {npc:272054} Avatar of Saeyleenan · {item:280680} Relic of the Silent Shadow
-	-- plural, as words: Territorial Terrans = {npc:230558} Territorial Terran
-	["Tauren: the {npc:11957} waits on the southern hill above the bridge. Skyborne: the {npc:272054} stands south of the twin bridges. Then the dens east of the lake: leave your form, click the statue at the entrance for five minutes of stealth, keep clear of the spirits inside and take one of each relic; the {item:280680} lies at the foot of the white cat statue. Careful: the spirits are Territorial Terrans (level 60) that kill whoever they see: stay off their paths, and click the statue again before the stealth runs out."] = "타우렌: {npc:11957}은(는) 다리 위 남쪽 언덕에서 기다립니다. 스카이본: {npc:272054}은(는) 쌍둥이 다리 남쪽에 있습니다. 그다음 호수 동쪽 굴로 가십시오. 변신을 풀고, 입구의 석상을 클릭해 5분간 은신하고, 안의 혼령을 피해 유물을 하나씩 가져가십시오. {item:280680}은(는) 흰 살쾡이 석상 아래에 있습니다. 주의: 혼령은 눈에 띄는 자를 모두 죽이는 영역 수호 테란(60레벨)입니다. 그들의 이동 경로를 피하고, 은신이 끝나기 전에 석상을 다시 클릭하십시오.",
-
-	-- Step 113: Fly to Ratchet
-	-- {zone:1456} Thunder Bluff · {area:392} Ratchet
-	["Fly from {zone:1456} on to {area:392}."] = "{zone:1456}에서 {area:392}로 이어서 비행하세요.",
-	-- {zone:1456} Thunder Bluff
-	["{zone:1456} flight master"] = "{zone:1456} 비행 조련사",
-
-	-- Step 114: Fly to Ratchet
-	-- {area:392} Ratchet · {object:172982} Valley of Strength
-	["Fly on to {area:392} from Doras on the tower in the {object:172982}."] = "{object:172982}의 탑에 있는 도라스에게서 {area:392}로 이어서 비행하세요.",
-	-- {zone:1454} Orgrimmar
-	["{zone:1454} flight master"] = "{zone:1454} 비행 조련사",
-
-	-- Step 116: Northwatch Hold: kill these as you meet them
+	-- Step 96: Northwatch Hold: kill these as you meet them
 	-- {area:385} Northwatch Hold
 	["{area:385}: kill these as you meet them"] = "{area:385}: 만나는 대로 처치하세요",
 	-- {area:385} Northwatch Hold · {npc:3393} Captain Fairmount
@@ -527,68 +456,134 @@ return {
 	["On the top floor"] = "최상층에",
 	["Upstairs"] = "위층",
 
-	-- Step 117: Free From the Hold
+	-- Step 97: Free From the Hold
 	-- {npc:3465} Gilthares Firebough · {area:392} Ratchet
 	["{npc:3465} is chained inside the hold. Talk to him to start the escort and stay close: Theramore soldiers attack on the way out. He walks you back to {area:392}."] = "{npc:3465}은(는) 요새 안에 사슬로 묶여 있습니다. 대화해 호위를 시작하고 가까이 있으십시오. 나가는 길에 테라모어 병사가 공격합니다. 그가 {area:392}까지 함께 걸어갑니다.",
 
-	-- Step 120: Ratchet: Wailing Caverns quests
+	-- Step 100: Ratchet: Wailing Caverns quests
 	-- {area:392} Ratchet · {area:718} Wailing Caverns
 	["{area:392}: {area:718} quests"] = "{area:392}: {area:718} 퀘스트",
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix · {npc:3665} Crane Operator Bigglefuzz · {npc:3396} Hezrul Bloodmark
 	-- was: ["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the {object:3972} poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "아직 받지 않은 {area:718} 퀘스트: {object:3972} 전단 옆의 {npc:3446}, 비행 조련사 옆 부두의 {npc:3665}. 공략은 이 가이드 후반, {npc:3396} 다음입니다."
 	["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the WANTED poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "",
 
-	-- Step 121: Islen Waterseer
+	-- Step 101: Fly to Orgrimmar
+	-- {area:1637} Orgrimmar
+	["Fly to {area:1637}"] = "{area:1637}(으)로 날아가기",
+	-- {area:1637} Orgrimmar · {npc:16227} Bragok · {area:392} Ratchet
+	["Train your level 20 ranks in {area:1637} now: fly from {npc:16227} in {area:392}, then hearth back to the Crossroads."] = "",
+
+	-- Step 102: Orgrimmar
+	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
+	["{npc:3354} is in the {object:172958}, {npc:5892} in the {object:172957}."] = "{npc:3354}은(는) {object:172958}에, {npc:5892}은(는) {object:172957}에 있습니다.",
+
+	-- Step 103: Valley of Honor
+	-- {quest:3923} Rilli Greasygob · {object:172958} Valley of Honor
+	["{quest:3923} stands by the {object:172958}'s water, east of the Drag."] = "{quest:3923}은(는) 드래그 동쪽, {object:172958}의 물가에 서 있습니다.",
+
+	-- Step 104: Shenthul
+	-- {quest:2458} Deep Cover · {npc:7233} Taskmaster Fizzule · {area:382} Sludge Fen
+	["{quest:2458}: {npc:7233}, by the {area:382} on the next guide's walk north"] = "{quest:2458}: {npc:7233}, 다음 가이드가 북쪽으로 가는 길 {area:382} 옆에",
+
+	-- Step 105: Orgrimmar class quests
+	-- {zone:1454} Orgrimmar
+	["{zone:1454} class quests"] = "{zone:1454} 직업 퀘스트",
+	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
+	["{npc:6018} stands in the {object:172961} on the city's west side."] = "{npc:6018}은(는) 도시 서쪽의 {object:172961}에 서 있습니다.",
+
+	-- Step 106: Gan'rul Bloodeye
+	-- {object:172960} Cleft of Shadow · {object:172982} Valley of Strength
+	["The {object:172960} is the canyon under the {object:172982}."] = "{object:172960}은(는) {object:172982} 아래 협곡입니다.",
+	-- {npc:5909} Cazul
+	["{npc:5909}, a few steps away"] = "{npc:5909}, 몇 걸음 떨어진 곳",
+
+	-- Step 107: Ur'kyo
+	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits
+	["{npc:6018} stands in the {object:172961}, on the city's west side."] = "{npc:6018}은(는) 도시 서쪽 {object:172961}에 있습니다.",
+	-- {npc:6018} Ur'kyo · {npc:4606} Aelthalyste · {zone:1458} Undercity
+	["{npc:6018}: {npc:4606} in the {zone:1458}, two guides on"] = "{npc:6018}: 두 가이드 뒤 {zone:1458}의 {npc:4606}",
+
+	-- Step 109: Thunder Bluff
+	-- {npc:246344} Alodan the Hopeful · {area:1638} Thunder Bluff · {zone:1454} Orgrimmar · {area:378} Camp Taurajo · {zone:1412} Mulgore · {npc:2995} Tal
+	["Train your level 20 ranks: {npc:246344} teaches Paladins in {area:1638}; {zone:1454} has no Paladin trainer. You have no flight path there yet: fly to {area:378}, head west through {zone:1412} and up a lift, and take the flight path from {npc:2995} on the central rise."] = "20레벨 등급을 배우세요: {npc:246344}이(가) {area:1638}에서 성기사를 가르칩니다. {zone:1454}에는 성기사 상급자가 없습니다. 아직 거기 비행 경로가 없습니다: {area:378}로 비행해 {zone:1412}을(를) 관통해 서쪽으로 가 리프트를 타고, 중앙 언덕의 {npc:2995}에게서 비행 경로를 얻으세요.",
+
+	-- Step 111: The Great Cat Spirit
+	-- {area:392} Ratchet · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:499} Cat Form · {spell:526} Cure Poison · {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind
+	-- was: ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "크로스로드에서 {area:1638}로 비행해 20레벨 등급을 배우세요: {npc:3033}은(는) {area:1639}에 있습니다. {spell:499}와(과) {spell:526}은(는) 같은 여행에서 {zone:1450}에 이어지고, {npc:11798}이(가) 여기로 돌려보내고 {area:392}까지 태워줍니다."
+	["Fly from {area:392} to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and you hearth to the Crossroads."] = "",
+
+	-- Step 112: Moonglade
+	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["Cast {spell:18960}. {npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{spell:18960}을(를) 시전하세요. {npc:11802}은(는) {area:2361}에 있는 자기 건물 위층에 서 있습니다. 건물 안에서 올라가세요. 화살표는 층을 구분하지 못합니다.",
+
+	-- Step 114: Moonglade
+	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802}은(는) {area:2361}에 있는 자기 건물 위층에 서 있습니다. 건물 안에서 올라가세요. 화살표는 층을 구분하지 못합니다.",
+
+	-- Step 115: Moonglade
+	-- {npc:11802} Dendrite Starblaze · {npc:3033} Turak Runetotem
+	["{npc:11802}: the welcome from {npc:3033}"] = "{npc:11802}: {npc:3033}이(가) 보낸 환영 인사",
+
+	-- Step 116: The Stormrage Barrow Dens
+	-- {area:2363} Stormrage Barrow Dens
+	["The {area:2363}"] = "{area:2363}",
+	-- {npc:11957} Great Cat Spirit · {npc:272054} Avatar of Saeyleenan · {item:280680} Relic of the Silent Shadow
+	-- plural, as words: Territorial Terrans = {npc:230558} Territorial Terran
+	["Tauren: the {npc:11957} waits on the southern hill above the bridge. Skyborne: the {npc:272054} stands south of the twin bridges. Then the dens east of the lake: leave your form, click the statue at the entrance for five minutes of stealth, keep clear of the spirits inside and take one of each relic; the {item:280680} lies at the foot of the white cat statue. Careful: the spirits are Territorial Terrans (level 60) that kill whoever they see: stay off their paths, and click the statue again before the stealth runs out."] = "타우렌: {npc:11957}은(는) 다리 위 남쪽 언덕에서 기다립니다. 스카이본: {npc:272054}은(는) 쌍둥이 다리 남쪽에 있습니다. 그다음 호수 동쪽 굴로 가십시오. 변신을 풀고, 입구의 석상을 클릭해 5분간 은신하고, 안의 혼령을 피해 유물을 하나씩 가져가십시오. {item:280680}은(는) 흰 살쾡이 석상 아래에 있습니다. 주의: 혼령은 눈에 띄는 자를 모두 죽이는 영역 수호 테란(60레벨)입니다. 그들의 이동 경로를 피하고, 은신이 끝나기 전에 석상을 다시 클릭하십시오.",
+
+	-- Step 119: Fly to Ratchet
+	-- {area:392} Ratchet · {npc:5901} Islen Waterseer
+	["Fly to {area:392} for {npc:5901} on the hill south of town, then hearth back to the Crossroads."] = "",
+	-- {zone:1454} Orgrimmar
+	["{zone:1454} flight master"] = "{zone:1454} 비행 조련사",
+
+	-- Step 120: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
-	["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901}은(는) 북쪽으로 가는 길, {area:392} 남쪽 언덕에서 기다립니다.",
+	-- was: ["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901}은(는) 북쪽으로 가는 길, {area:392} 남쪽 언덕에서 기다립니다."
+	["{npc:5901} waits on the hill south of {area:392}."] = "",
 
-	-- Step 122: Ishamuhale
-	-- {quest:882} Ishamuhale · {item:10338} Fresh Zhevra Carcass · {object:147538} Dead Tree (no name in this language: may be words) · {area:392} Ratchet
-	["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "{quest:882}, 커다란 태양비늘 랩터는 신선한 사체에만 나타납니다: 제브라에게 {item:10338}을(를) 루팅한 뒤 {area:392} 북서쪽, 크로스로드로 가는 도로 북쪽의 {object:147538}에서 사용하고, 그가 올 때 대비하세요.",
-	-- {item:10338} Fresh Zhevra Carcass
-	-- plural, as words: Zhevra Chargers = {npc:3426} Zhevra Charger
-	["{item:10338}, from any zhevra; Zhevra Chargers graze around the tree"] = "{item:10338}, 제브라 누구에게서나; 사나운 얼룩말는 그 나무 주변에서 풀을 뜯습니다",
-	-- {object:147538} Dead Tree (no name in this language: may be words) · {quest:882} Ishamuhale
-	["At the {object:147538}: summons {quest:882}"] = "{object:147538}에서: {quest:882}을(를) 소환",
+	-- Step 121: The Crossroads
+	-- {area:392} Ratchet
+	["Back to the Crossroads (use your hearthstone if it is ready, or fly from {area:392})."] = "",
 
-	-- Step 123: Gazrog
+	-- Step 122: Gazrog
 	-- {npc:3464} Gazrog
 	["{npc:3464}, by the Crossroads' north gate"] = "{npc:3464}, 크로스로드 북문 옆에",
 
-	-- Step 126: Ken'zigla
+	-- Step 125: Ken'zigla
 	-- {npc:4197} Ken'zigla · {area:2539} Malaka'jin · {npc:3389} Regthar Deathgate
 	["{npc:4197} lives in {area:2539}, the troll village just inside Stonetalon at the end of the road west from {npc:3389}."] = "{npc:4197}은(는) {npc:3389}에서 서쪽으로 가는 길 끝, 돌발톱 산맥 입구의 트롤 마을 {area:2539}에 삽니다.",
 
-	-- Step 127: To Regthar Deathgate
+	-- Step 126: To Regthar Deathgate
 	-- {npc:3389} Regthar Deathgate
 	["To {npc:3389}"] = "{npc:3389}에게",
 
-	-- Step 129: Hezrul Bloodmark
+	-- Step 128: Hezrul Bloodmark
 	-- {npc:3396} Hezrul Bloodmark · {area:387} Lushwater Oasis · {npc:3389} Regthar Deathgate · {npc:3448} Tonga Runetotem
 	-- plural, as words: Oasis Snapjaws = {npc:3461} Oasis Snapjaw
 	["{npc:3396} leads the Kolkar on the west shore of {area:387}, south of {npc:3389}. He walks that shore, from about 46,36 in the north to 46,42 in the south: if he isn't at the arrow, follow the shore until you meet him. Hand his head to {npc:3389} on your last Crossroads stop. Oasis Snapjaws crawl in the oasis' water there: their shells are for {npc:3448}."] = "{npc:3396}은(는) {npc:3389}의 남쪽, {area:387} 서쪽 기슭에서 콜카르일족을 이끕니다. 그는 북쪽 46,36부터 남쪽 46,42까지 그 기슭을 걸어 다닙니다. 화살표 위치에 없으면 만날 때까지 기슭을 따라가세요. 마지막 크로스로드 방문 때 그의 머리를 {npc:3389}에게 주세요. 그곳 오아시스 물속에는 오아시스 무쇠턱거북이 기어 다닙니다. 그 껍질은 {npc:3448}에게 줄 것입니다.",
 
-	-- Step 130: Nalpak and Ebru
+	-- Step 129: Nalpak and Ebru
 	-- {npc:5767} Nalpak · {npc:5768} Ebru
 	["{npc:5767} and {npc:5768}"] = "{npc:5767}와(과) {npc:5768}",
 	-- {area:718} Wailing Caverns · {npc:5767} Nalpak · {npc:5768} Ebru
 	["For your {area:718} run: {npc:5767} and {npc:5768} stand in a hidden cave in the rocks above the entrance, at the north end of the oasis' west shore: climb up from the west side. Follow the arrow up."] = "{area:718} 공략용: {npc:5767}와(과) {npc:5768}은(는) 오아시스 서쪽 기슭 북쪽 끝, 입구 위 바위 속 숨겨진 동굴에 서 있습니다. 서쪽에서 올라가십시오. 화살표를 따라 올라가십시오.",
 
-	-- Step 131: Wailing Caverns
+	-- Step 130: Wailing Caverns
 	-- {area:718} Wailing Caverns · {npc:3396} Hezrul Bloodmark · {area:387} Lushwater Oasis · {npc:5767} Nalpak · {npc:3655} Mad Magglish · {item:5334} 99-Year-Old Port · {npc:5768} Ebru · {item:6464} Wailing Essence · {npc:3678} Disciple of Naralex · {npc:3654} Mutanus the Devourer · {item:10441} Glowing Shard · {area:392} Ratchet · {npc:8418} Falla Sagewind
 	["{area:718} is a dungeon for a group of five, about levels 17 to 24, and a full run takes about an hour. Its mouth is just north of {npc:3396}'s shore, at the north end of {area:387}, under {npc:5767}'s cave.\nIn the caves before the portal: {npc:3655}, stealthed, with the {item:5334} (he moves between a few spots and comes back slowly: leave him if he's gone). Inside: the Deviates for {npc:5768}, and their hides for {npc:5767} (they drop rarely: one run may not be enough, so leave the rest for another run), {item:6464} from the Ectoplasms. After the four Fanglords, the {npc:3678} at the entrance leads you to Naralex: {npc:3654} drops the {item:10441}: its quest (someone in {area:392}, then {npc:8418} above the caverns) is not on this route; the Dungeons page's hand-in guide takes it."] = "{area:718}은(는) 약 17~24레벨 5인 파티용 던전이며, 전체 공략에 약 1시간이 걸립니다. 입구는 {npc:3396}의 기슭 바로 북쪽, {area:387} 북쪽 끝의 {npc:5767} 동굴 아래에 있습니다.\n차원문 앞 동굴: 은신한 {npc:3655}이(가) {item:5334}을(를) 가지고 있습니다(몇몇 장소를 옮겨 다니며 천천히 돌아옵니다. 없으면 두십시오). 내부: {npc:5768}을(를) 위한 돌연변이, {npc:5767}을(를) 위한 그들의 가죽(드물게 떨어지므로 한 번으로는 부족할 수 있습니다. 나머지는 다음 공략에 맡기십시오), 엑토플라즘에게서 얻는 {item:6464}. 송곳니 군주 넷을 처치한 뒤 입구의 {npc:3678}이(가) 나랄렉스에게 안내합니다. {npc:3654}이(가) {item:10441}을(를) 떨어뜨립니다. 그 퀘스트({area:392}의 누군가, 그다음 동굴 위의 {npc:8418})는 이 경로에 없으며, 던전 페이지의 제출 가이드에서 다룹니다.",
 	-- {item:6464} Wailing Essence
 	["{item:6464}: the Ectoplasms"] = "{item:6464}: 엑토플라즘",
 
-	-- Step 132: Nalpak
+	-- Step 131: Nalpak
 	["Back out of the caverns and up to the cave above the entrance."] = "동굴에서 나와 입구 위의 동굴로 올라가십시오.",
 
-	-- Step 134: Olgra's Adornments
+	-- Step 133: Olgra's Adornments
 	-- {area:458} Gold Road · {area:378} Camp Taurajo · {item:277277} Olgra's Adornments · {npc:3432} Mankrik
 	-- plural, as words: Razormane Raiders = {npc:268624} Razormane Raider
 	["On the way back down the {area:458} to {area:378}: the Razormane Raiders among the Bristleback camps, either side of the road north of the camp, carry {item:277277}. Hand them to {npc:3432} on your last Crossroads stop."] = "{area:458}을(를) 따라 {area:378}로 남하하는 길에: 야영지 북쪽 도로 양쪽의 가시덤불 야영지에 있는 서슬갈기 침략자가 {item:277277}을(를) 지니고 있습니다. 마지막 크로스로드 정류에서 {npc:3432}에게 전하세요.",
 
-	-- Step 135: Camp Taurajo
+	-- Step 134: Camp Taurajo
 	-- {area:458} Gold Road · {area:378} Camp Taurajo
 	["Down the {area:458} to {area:378} again."] = "{area:458}을(를) 따라 다시 {area:378}(으)로 내려가십시오.",
 	-- {npc:12696} Senani Thunderheart · {zone:1440} Ashenvale
@@ -596,36 +591,36 @@ return {
 	-- {npc:6394} Ruga Ragetotem
 	["{npc:6394}, inside"] = "{npc:6394}, 내부",
 
-	-- Step 137: Grunt Dogran
+	-- Step 136: Grunt Dogran
 	["Dogran is chained up in the quilboar camp west of the road."] = "도그란은 길 서쪽 가시멧돼지 야영지에 사슬로 묶여 있습니다.",
 	-- {npc:5875} Gan'rul Bloodeye · {zone:1454} Orgrimmar
 	["Keep it: {npc:5875} in {zone:1454}, on the next guide's {zone:1454} stop"] = "보관하세요: {npc:5875}, 다음 가이드의 {zone:1454} 정류에서 {zone:1454}에",
 
-	-- Step 138: Enraged Thunder Lizards
+	-- Step 137: Enraged Thunder Lizards
 	-- {area:378} Camp Taurajo · {quest:884} Owatanka
 	["Thunderheads graze on the plains just south of {area:378}. {quest:884}, a blue thunder lizard (level 24), roams among them: his Tailspike starts a quest. Leave him alone below level 23."] = "천둥꼬리도마뱀이 {area:378} 바로 남쪽 평원에서 풀을 뜯습니다. 파란 천둥꼬리도마뱀 {quest:884}(24레벨)이(가) 그 사이를 돌아다니며, 그 꼬리가시로 퀘스트가 시작됩니다. 23레벨 미만이면 건드리지 마세요.",
 
-	-- Step 139: Jorn Skyseer
+	-- Step 138: Jorn Skyseer
 	-- {quest:1824} Trial at the Field of Giants · {npc:6394} Ruga Ragetotem
 	-- plural, as words: Silithid Mounds = {object:3685} Silithid Mound
 	["Warriors: take {quest:1824} from {npc:6394} now: it runs for 30 minutes from the accept. The antennae come first, at the Silithid Mounds south of the camp, then straight back to {npc:6394}; the thunderhawks after."] = "전사: 지금 {npc:6394}에게서 {quest:1824}을(를) 받으십시오. 수락한 때부터 30분 동안 진행됩니다. 야영지 남쪽의 실리시드 흙더미에서 더듬이를 먼저 모은 뒤 곧장 {npc:6394}에게 돌아가고, 천둥매는 그다음입니다.",
 
-	-- Step 140: Twitching Antennae
+	-- Step 139: Twitching Antennae
 	["Twitching Antennae"] = "꿈틀거리는 더듬이",
 	-- {area:390} Field of Giants · {area:378} Camp Taurajo · {npc:6394} Ruga Ragetotem · {npc:4196} Silithid Swarm · {npc:5781} Silithid Creeper Egg · {npc:3253} Silithid Harvester
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer · Silithid Mounds = {object:3685} Silithid Mound · Silithid Creepers = {npc:3250} Silithid Creeper
 	["The antennae vanish fifteen minutes after they drop: kill the Silithid Swarmers and Creepers at the Silithid Mounds in the {area:390}, south of {area:378}, until you have five, then take them straight to {npc:6394} in {area:378}, before the thunderhawks. Careful: Silithid Swarmers (level 21-22) cast {npc:4196} both in and out of combat, which brings several small adds; Silithid Creepers (level 20-21) periodically cast {npc:5781} in combat, which spawns extra adds. A {npc:3253} (24, rare) also wanders the mounds: leave it."] = "더듬이는 떨어진 지 15분 뒤에 사라집니다. {area:378} 남쪽 {area:390}의 실리시드 흙더미에서 우두머리 실리시드와 독침 실리시드를 다섯 개가 될 때까지 처치한 뒤, 천둥매보다 먼저 곧장 {area:378}의 {npc:6394}에게 가져가십시오. 주의: 우두머리 실리시드(21-22레벨)는 전투 중에도 전투 밖에서도 {npc:4196}을(를) 시전해 작은 몹 여럿을 불러오고, 독침 실리시드(20-21레벨)는 전투 중 주기적으로 {npc:5781}을(를) 시전해 몹을 추가로 불러냅니다. {npc:3253}(24, 희귀)도 흙더미를 돌아다닙니다. 건드리지 마십시오.",
 	["Twitching Antennae from the silithid"] = "실리시드에게서 꿈틀거리는 더듬이",
 
-	-- Step 141: Ruga Ragetotem
+	-- Step 140: Ruga Ragetotem
 	-- {area:378} Camp Taurajo · {npc:6394} Ruga Ragetotem
 	["Back north into {area:378} before the antennae fade: {npc:6394} is inside."] = "더듬이가 사라지기 전에 북쪽 {area:378}(으)로 돌아가십시오. {npc:6394}은(는) 안에 있습니다.",
 
-	-- Step 142: Cry of the Thunderhawk
+	-- Step 141: Cry of the Thunderhawk
 	-- plural, as words: Thunderhawk Cloudscrapers = {npc:3424} Thunderhawk Cloudscraper
 	["Thunderhawk Cloudscrapers circle over the plains south of the camp."] = "비단천둥매가 야영지 남쪽 평원 위를 맴돕니다.",
 
-	-- Step 143: Brine
+	-- Step 142: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo
 	["{npc:5899}'s hut is on the ridge above the quilboar watering hole, south of {area:378}."] = "",
 	-- {item:7766} Empty Brown Waterskin
@@ -633,105 +628,108 @@ return {
 	-- {object:107045} Spring Well · {area:272} Tarren Mill · {area:287} Hillsbrad
 	["Keep it: the {object:107045} is beside {area:272}, on the {area:287} guide"] = "보관하세요: {object:107045}은(는) {area:287} 가이드에서 {area:272} 옆에 있습니다",
 
-	-- Step 144: Camp Taurajo
+	-- Step 143: Camp Taurajo
 	-- {area:378} Camp Taurajo
 	["Back north into {area:378} on the way to the Crossroads: Jorn takes the thunderhawk wings."] = "크로스로드로 가는 길에서 {area:378}로 다시 북쪽에 들어가세요: 조른이 천둥매 날개를 받습니다.",
 
-	-- Step 145: The Crossroads
+	-- Step 144: The Crossroads
 	-- {area:458} Gold Road · {npc:3448} Tonga Runetotem · {npc:3432} Mankrik · {npc:3428} Korran
 	["North up the {area:458} to the Crossroads: {npc:3448} at the south gate, {npc:3432} by the inn, {npc:3428} west of the north gate."] = "{area:458}을(를) 따라 북쪽의 크로스로드로 가세요. {npc:3448}은(는) 남문에, {npc:3432}은(는) 여관 옆에, {npc:3428}은(는) 북문 서쪽에 있습니다.",
 	-- {npc:3428} Korran · {quest:868} Egg Hunt · {zone:1413} The Barrens · {area:378} Camp Taurajo
 	["{npc:3428}, west of the north gate: keep {quest:868}, its eggs lie on the next {zone:1413} guide's walk south from {area:378}, at about 25"] = "북문 서쪽의 {npc:3428}: {quest:868}은(는) 그대로 두세요. 알은 다음 {zone:1413} 가이드에서 25레벨쯤 {area:378}에서 남쪽으로 내려갈 때 모읍니다",
 
-	-- Step 146: Thun'grim Firegaze
+	-- Step 145: Thun'grim Firegaze
 	-- {npc:5878} Thun'grim Firegaze
 	["{npc:5878} camps beside the road east of the Crossroads."] = "{npc:5878}은(는) 크로스로드 동쪽 도로변에 야영합니다.",
 	-- {quest:1838} Brutal Armor · {area:1717} Razorfen Kraul
 	["He offers {quest:1838} next (1838, level 30): it needs {area:1717} and sends you all over Kalimdor and the Eastern Kingdoms. The Warrior class guide {quest:1838} covers it."] = "다음으로 {quest:1838}(1838, 30레벨)을(를) 줍니다. {area:1717}이(가) 필요하며 칼림도어와 동부 왕국 곳곳을 돌아다니게 합니다. 전사 직업 가이드 {quest:1838}에서 다룹니다.",
 
-	-- Step 148: Counterattack!
+	-- Step 147: Counterattack!
 	-- {npc:3389} Regthar Deathgate · {npc:9456} Warlord Krom'zar
 	["Speak to {npc:3389} again to start the attack: the Kolkar charge the bunkers just west of him in waves. Fight beside the grunts until {npc:9456} (elite, 20) arrives with two bodyguards, usually from the south, then click the banner over his body."] = "{npc:3389}에게 다시 말을 걸어 공격을 시작하세요: 콜카르가 그 서쪽 벙커를 웨이브로 돌진합니다. {npc:9456}(정예, 20)이 호위 둘과 함께, 보통 남쪽에서 도착할 때까지 병사들 옆에서 싸우세요. 그 다음 그의 시체 위의 깃발을 클릭하세요.",
 
-	-- Step 149: Seereth Stonebreak's camp
+	-- Step 148: Seereth Stonebreak's camp
 	-- {npc:4049} Seereth Stonebreak
 	["{npc:4049}'s camp"] = "{npc:4049}의 야영지",
 
-	-- Step 150: Seereth Stonebreak
+	-- Step 149: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["{npc:4049} and {npc:11857} share the camp on the road west to Stonetalon."] = "{npc:4049}와(과) {npc:11857}은(는) 돌발톱 산맥으로 서쪽으로 가는 도로의 야영지를 함께 씁니다.",
 	-- {npc:4049} Seereth Stonebreak · {area:461} Windshear Crag
 	["{npc:4049}: the Venture loggers at {area:461}"] = "{npc:4049}: {area:461}의 투자개발회사 나무꾼들",
 
-	-- Step 151: Grimtotem camp
+	-- Step 150: Grimtotem camp
 	["Grimtotem camp"] = "그림토템 야영지",
 	-- {npc:11857} Makaba Flathoof
 	["The Grimtotem camp is just north of {npc:11857}, a short walk off the road: Ruffians and Mercenaries stand among the tents."] = "그림토템부족 야영지는 {npc:11857} 바로 북쪽, 도로에서 조금 벗어난 곳에 있습니다: 건달과 용병이 천막 사이에 서 있습니다.",
 
-	-- Step 152: Makaba Flathoof
+	-- Step 151: Makaba Flathoof
 	-- {npc:11857} Makaba Flathoof
 	["Back down to {npc:11857}."] = "{npc:11857}에게 다시 남쪽으로 내려가세요.",
 	-- {npc:11858} Grundig Darkcloud · {area:1076} Webwinder Path
 	["{npc:11858} waits up the {area:1076}"] = "{npc:11858}은(는) {area:1076} 위에서 기다립니다",
 
-	-- Step 153: To Malaka'jin
+	-- Step 152: To Malaka'jin
 	-- {area:2539} Malaka'jin
 	["To {area:2539}"] = "{area:2539}(으)로",
 
-	-- Step 154: Malaka'jin
+	-- Step 153: Malaka'jin
 	-- {npc:4049} Seereth Stonebreak · {area:2539} Malaka'jin
 	["Follow the road on west from {npc:4049} into Stonetalon. The troll village of {area:2539} sits at the entrance of the canyon."] = "{npc:4049}에서 도로를 따라 서쪽으로 돌발톱 산맥까지 가세요. {area:2539} 트롤 마을은 협곡 입구에 자리합니다.",
 	-- {npc:12816} Xen'Zilla · {area:1076} Webwinder Path
 	["{npc:12816}: the spiders along the {area:1076}"] = "{npc:12816}: {area:1076}을(를) 따라가는 거미들",
 
-	-- Step 155: Webwinder Path: kill these as you meet them
+	-- Step 154: Webwinder Path: kill these as you meet them
 	-- {area:1076} Webwinder Path
 	["{area:1076}: kill these as you meet them"] = "{area:1076}: 만나는 대로 처치하세요",
-	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud
+	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud · {object:19541} Deepmoss Eggs · {npc:3446} Mebok Mizzyrix
 	-- plural, as words: Grimtotem Brutes = {npc:11912} Grimtotem Brute · Deepmoss Creepers = {npc:4005} Deepmoss Creeper
-	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "{area:2539}에서 도로를 따라 북쪽으로: {npc:11858}과(와) 그의 그림토템부족 투사가 도로의 굴곡을 지키고, 동굴이끼 땅거미와 독침거미가 길 양쪽 거미줄에 계속 숨어 있습니다.",
+	-- was: ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "{area:2539}에서 도로를 따라 북쪽으로: {npc:11858}과(와) 그의 그림토템부족 투사가 도로의 굴곡을 지키고, 동굴이끼 땅거미와 독침거미가 길 양쪽 거미줄에 계속 숨어 있습니다."
+	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
+	-- {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
+	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "",
 
-	-- Step 156: Ziz Fizziks
+	-- Step 155: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {quest:1483} Ziz Fizziks · {area:461} Windshear Crag
 	["The road climbs north as the {area:1076}. {quest:1483} has a hut where the road forks east to {area:461}."] = "길은 {area:1076}(이)라는 이름으로 북쪽으로 올라갑니다. {quest:1483}의 오두막은 길이 동쪽 {area:461}(으)로 갈라지는 곳에 있습니다.",
 	-- {quest:1483} Ziz Fizziks
 	["{quest:1483}, inside"] = "{quest:1483}, 내부",
 
-	-- Step 157: Windshear Crag
+	-- Step 156: Windshear Crag
 	-- {area:461} Windshear Crag
 	["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints."] = "지즈 동쪽에서 투자개발회사가 {area:461}을(를) 벌목하고 있습니다; 작업반장 중 하나가 설계도를 지니고 있습니다.",
 	-- plural, as words: Venture Co. Loggers = {npc:3989} Venture Co. Logger
 	["Venture Co. Loggers, all over the clear-cut"] = "투자개발회사 나무꾼, 벌목지 전역에",
 
-	-- Step 158: Piznik
+	-- Step 157: Piznik
 	-- {npc:4276} Piznik · {area:2160} Windshear Mine
 	["{npc:4276}'s defence is hard alone at this level: grouping up is encouraged, look for people to do it with. Skip it if you are alone.\n{npc:4276} mines at the bottom of the {area:2160} on the east side of the crag, past its kobolds (levels 19-23). Talk to him, then keep him alive for five minutes while he mines: a dozen or more kobolds come at him in waves, melee fighters first, then casters, and the mine's own kobolds respawn into the fight. If he dies, the quest fails."] = "{npc:4276}의 방어는 이 레벨에서 혼자 하기 어렵습니다: 파티를 맺는 것을 권장하니 함께할 사람을 찾아보세요. 혼자라면 건너뛰세요.\n{npc:4276}은(는) 협골 동쪽 {area:2160} 맨 아래에서 광산을 캡니다. 그와 대화한 뒤 5분 동안 살려 두세요: 코볼트 열두 마리 이상이 웨이브로 덤벼들고, 근접 전사부터 시작해 시전자가 이어집니다. 광산 코볼트는 싸움 속에 재생됩니다. 그가 죽으면 퀘스트가 실패합니다.",
 	-- {npc:4276} Piznik
 	["{npc:4276}, below ground"] = "{npc:4276}, 지하",
 
-	-- Step 159: Ziz Fizziks: Gerenzo's Orders
+	-- Step 158: Ziz Fizziks: Gerenzo's Orders
 	-- {npc:4201} Ziz Fizziks
 	["{npc:4201}, inside"] = "{npc:4201}, 내부",
 
-	-- Step 160: Ziz Fizziks
+	-- Step 159: Ziz Fizziks
 	-- {npc:4201} Ziz Fizziks · {npc:3442} Sputtervalve · {area:392} Ratchet · {zone:1413} The Barrens
 	["{npc:4201}: for {npc:3442}, beside {area:392}'s flight master at the end of the {zone:1413} & Stonetalon guide"] = "{npc:4201}: {zone:1413} & 돌발톱 산맥 가이드 마지막에 {area:392} 비행 조련사 옆의 {npc:3442}에게",
 
-	-- Step 161: Kaya Flathoof
+	-- Step 160: Kaya Flathoof
 	-- {area:1076} Webwinder Path · {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud · {area:2538} Camp Aparaje
 	["On the way back down the {area:1076}, {npc:11856} is held in {npc:11858}'s hut at the bend in the road. Once you take her quest she walks straight off south-east to {area:2538}, the burned village, without waiting: stay close, or the quest fails.\nCareful: Three Grimtotems ambush her at the burned village and go for her, not you: pull them off her and kill their caster quickly."] = "{area:1076}을(를) 따라 다시 내려가는 길에, {npc:11856}은(는) 길 굽이의 {npc:11858} 오두막에 갇혀 있습니다. 퀘스트를 받으면 그녀는 기다리지 않고 곧장 남동쪽의 불탄 마을 {area:2538}(으)로 걸어갑니다. 가까이 있으십시오. 그렇지 않으면 퀘스트가 실패합니다.\n주의: 불탄 마을에서 그림토템 셋이 매복해 있다가 당신이 아닌 그녀를 공격합니다. 그녀에게서 떼어내고 주문시전자를 빨리 처치하십시오.",
 	-- {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud
 	["{npc:11856}, inside {npc:11858}'s hut"] = "{npc:11856}, {npc:11858}의 오두막 안",
 
-	-- Step 162: Malaka'jin
+	-- Step 161: Malaka'jin
 	-- {area:2539} Malaka'jin · {npc:12816} Xen'Zilla
 	["West from the burned village to {area:2539}: {npc:12816} stands just outside it, before the village."] = "불탄 마을에서 서쪽 {area:2539}(으)로 가십시오. {npc:12816}은(는) 마을 바로 바깥, 마을 앞에 있습니다.",
 
-	-- Step 164: Seereth Stonebreak
+	-- Step 163: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["East along the road to {npc:4049} and {npc:11857}'s camp, on the way back out of Stonetalon."] = "도로를 따라 동쪽으로 {npc:4049}와(과) {npc:11857}의 야영지까지, 돌발톱 산맥을 나오는 길에.",
 	-- {npc:4049} Seereth Stonebreak · {quest:1063} The Elder Crone · {zone:1456} Thunder Bluff
-	["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the next guide's way back from Zoram'gar"] = "{npc:4049}: {quest:1063}, {zone:1456}의 마가타. 다음 가이드에서 조람가르에서 돌아오는 길에",
+	["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the {zone:1456} stop ahead"] = "",
 	-- {npc:11857} Makaba Flathoof · {npc:11864} Tammra Windfield · {area:460} Sun Rock Retreat · {zone:1413} The Barrens
 	["{npc:11857}: keep it, {npc:11864} at {area:460} in the {zone:1413} & Stonetalon guide"] = "{npc:11857}: 보관하십시오. {zone:1413} & 돌발톱 산맥 가이드의 {area:460}에 있는 {npc:11864}",
 	-- {zone:1413} The Barrens · {area:1703} Mor'shan Rampart · {zone:1440} Ashenvale
@@ -741,10 +739,14 @@ return {
 	-- ["Back east over the bridge and up the trail to {npc:5900}'s shrine again. {npc:5900} makes {item:6636} from the tar and pouch. Use it by the brazier next to him to reveal the {npc:5893}, kill it for the {item:6655}, then place the ember in the brazier."] = "다리를 건너 다시 동쪽으로 가서 오솔길을 따라 {npc:5900}의 제단으로 올라가세요. {npc:5900}이(가) 타르와 주머니로 {item:6636}을(를) 만들어 줍니다. 그 옆의 화로 곁에서 사용해 {npc:5893}을(를) 드러내고, 처치해 {item:6655}을(를) 얻은 뒤 잉걸불을 화로에 넣으세요.",
 	-- ["Back to the Razormane camp. Geomancers and Defenders hold its eastern half; {npc:3438} walks among them."] = "서슬갈기일족 야영지로 돌아가세요. 동쪽 절반은 흙점쟁이와 파수병이 차지하고 있으며, {npc:3438}은(는) 그들 사이를 돌아다닙니다.",
 	-- ["Back west along the road."] = "길을 따라 서쪽으로 돌아가세요.",
+	-- ["Bristleback Geomancers"] = "뾰족털일족 흙점쟁이",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {area:14}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "불타는칼날단 이교도는 {area:14} 북부의 {area:1898}을(를) 차지하고 있으며, {item:6652}을(를) 떨어뜨립니다. {item:5026}은(는) 다음에 서슬갈기일족 야영지에 갈 때 그들에게서 얻습니다.",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {zone:1411}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "불타는칼날단 이교도는 {zone:1411} 북부의 {area:1898}을(를) 차지하고 있으며, {item:6652}을(를) 떨어뜨립니다. {item:5026}은(는) 다음에 서슬갈기일족 야영지에 갈 때 그들에게서 얻습니다.",
 	-- ["East to the beach, at the south end of the pirate camp: the crate of boots and the fragile crate with the lens sit there, a short walk north of {area:385}."] = "동쪽으로 해적 야영지 남쪽 끝의 해변으로 가세요. 장화 상자와 렌즈가 든 깨지기 쉬운 상자는 그곳, {area:385}에서 북쪽으로 조금 떨어진 곳에 있습니다.",
 	-- ["East to {area:392}, on the coast."] = "동쪽 해안의 {area:392}(으)로 가세요.",
+	-- ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "크로스로드에서 {area:1638}로 비행해 20레벨 등급을 배우세요: {npc:3033}은(는) {area:1639}에 있습니다. {spell:499}와(과) {spell:526}은(는) 같은 여행에서 {zone:1450}에 이어지고, {npc:11798}이(가) 여기로 돌려보내고 {area:392}까지 태워줍니다.",
+	-- ["Fly from {zone:1456} on to {area:392}."] = "{zone:1456}에서 {area:392}로 이어서 비행하세요.",
+	-- ["Fly on to {area:392} from Doras on the tower in the {object:172982}."] = "{object:172982}의 탑에 있는 도라스에게서 {area:392}로 이어서 비행하세요.",
 	-- ["Follow the road east to the outpost above the {area:814}."] = "길을 따라 동쪽으로 가서 {area:814} 위의 전초기지로 가세요.",
 	-- ["Follow the road south-east to {area:392} on the coast."] = "길을 따라 남동쪽으로 해안의 {area:392}까지 가세요.",
 	-- ["Follow the road south-east to {area:392} on the coast: {npc:3391} and {npc:7161} at the north end of town, {npc:3442} and {npc:16227}, {npc:3446} and the {object:3972} poster, then {quest:1492} on the dock on the way out south."] = "길을 따라 남동쪽 해안의 {area:392}(으)로 가세요. 마을 북쪽 끝의 {npc:3391}와(과) {npc:7161}, {npc:3442}와(과) {npc:16227}, {npc:3446}와(과) {object:3972} 전단을 찾은 다음, 남쪽으로 나가는 길에 부두의 {quest:1492}을(를) 찾으세요.",
@@ -753,7 +755,9 @@ return {
 	-- ["Keep it: {quest:3923} stands outside {zone:1454}; a later guide hands it in"] = "보관하세요: {quest:3923}은(는) {zone:1454} 밖에 있으며, 나중 가이드에서 완료합니다",
 	-- ["Kolkar Wranglers and Stormers hold the camps south of {npc:3389}."] = "콜카르일족 사냥꾼과 번개술사는 {npc:3389} 남쪽 야영지를 차지하고 있습니다.",
 	-- ["Leave {zone:1454} by the main gate and follow the road south through {zone:1411}, then west over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together."] = "{zone:1454} 정문으로 나가 도로를 따라 {zone:1411}을(를) 관통해 남쪽으로 가다가 {area:814} 다리를 서쪽으로 건너세요: {area:379}은(는) {zone:1413} 쪽, 바로 그 위에 자리합니다. {npc:3337}, {quest:809}, {npc:5810}은(는) 함께 서 있습니다.",
+	-- ["Level 20"] = "20레벨",
 	-- ["North to the {area:383}. {npc:3682} camps below the hills; {npc:261366}, the hermit on the ridge behind him, has work for you only once {npc:3682} sends you up."] = "북쪽 {area:383}(으)로 가십시오. {npc:3682}은(는) 언덕 아래에 야영하고 있으며, 그 뒤 능선의 은둔자 {npc:261366}은(는) {npc:3682}이 올려 보낸 뒤에만 일을 줍니다.",
+	-- ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "{area:2539}에서 도로를 따라 북쪽으로: {npc:11858}과(와) 그의 그림토템부족 투사가 도로의 굴곡을 지키고, 동굴이끼 땅거미와 독침거미가 길 양쪽 거미줄에 계속 숨어 있습니다.",
 	-- ["Oasis Snapjaws crawl around {area:387}, south-west of the {area:380}, and around the {area:388}."] = "오아시스 무쇠턱거북은 {area:380} 남서쪽의 {area:387}와(과) {area:388} 주변을 기어다닙니다.",
 	-- ["Over the {area:814} bridge below {area:379} and south along the {zone:1411} bank to where a narrow trail climbs the mountain: {npc:5900} keeps the shrine at the top. Mind the edges on the way up, and come back down the same trail."] = "{area:379} 아래 {area:814} 다리를 건너 {zone:1411} 강변을 따라 남쪽으로 가면 좁은 오솔길이 산을 오릅니다. 정상의 성소에 {npc:5900}이(가) 있습니다. 올라가는 길에 낭떠러지를 조심하고, 같은 길로 내려오세요.",
 	-- ["Plainstriders and Sunscale raptors roam the plains all around the {area:380}, thickest to the north."] = "초원타조와 열대초원랩터가 {area:380} 주변 평원 곳곳을 돌아다니며, 북쪽에 가장 많습니다.",
@@ -777,6 +781,7 @@ return {
 	-- ["Thunder Lizards and Lightning Hides graze just across the bridge below {area:379}.\nCareful: Halikor, a level 12 elite, roams {area:369} among the lizards: watch for him before you pull."] = "천둥도마뱀과 번개도마뱀은 {area:379} 아래 다리 바로 건너편에서 풀을 뜯습니다.\n주의: 12레벨 정예 할리코르가 도마뱀들 사이로 {area:369}을(를) 돌아다닙니다. 끌어오기 전에 그를 살피세요.",
 	-- ["Thunder lizards across the river"] = "강 건너편의 천둥도마뱀",
 	-- ["Thunderheads graze on the plains just south of {area:378}. {quest:884}, a blue thunder lizard, roams among them: his Tailspike starts a quest."] = "천둥꼬리도마뱀이 {area:378} 바로 남쪽 평원에서 풀을 뜯습니다. 파란 천둥꼬리도마뱀 {quest:884}이(가) 그 사이를 돌아다니며, 그 꼬리가시로 퀘스트가 시작됩니다.",
+	-- ["Train your level 20 ranks in {area:1637} now: fly from {npc:3615} on the Crossroads' tower."] = "지금 {area:1637}에서 20레벨 등급을 배우세요: 크로스로드 탑의 {npc:3615}에게서 비행하세요.",
 	-- ["Walk back south to the {area:380}. The next guide starts here and takes you to {zone:1454} and the zeppelin to {zone:1420}."] = "남쪽의 {area:380}로 걸어서 돌아가세요. 다음 가이드는 여기서 시작해 {zone:1454}와(과) {zone:1420}행 비행선으로 안내합니다.",
 	-- ["Walk back west along the road to the {area:380}."] = "길을 따라 서쪽의 {area:380}로 돌아가세요.",
 	-- ["Warriors: take {quest:1824} from {npc:6394} now: it runs for 30 minutes from the accept. The eggs and the antennae come first, at the same mounds, then straight back to {npc:6394}; the thunderhawks after."] = "전사: 지금 {npc:6394}에게서 {quest:1824}을(를) 받으십시오. 수락한 때부터 30분 동안 진행됩니다. 같은 둔덕에서 알과 더듬이를 먼저 모은 뒤 곧장 {npc:6394}에게 돌아가고, 천둥매는 그다음입니다.",
@@ -785,6 +790,7 @@ return {
 	-- ["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the {object:3972} poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "아직 받지 않은 {area:718} 퀘스트: {object:3972} 전단 옆의 {npc:3446}, 비행 조련사 옆 부두의 {npc:3665}. 공략은 이 가이드 후반, {npc:3396} 다음입니다.",
 	-- ["Zhevra"] = "얼룩말",
 	-- ["Zhevra Runners graze north and east of town."] = "굶주린 얼룩말은 마을 북쪽과 동쪽에서 풀을 뜯습니다.",
+	-- ["grind on {npc:3263}"] = "{npc:3263} 사냥",
 	-- ["{area:1898} cultists"] = "{area:1898}의 이교도",
 	-- ["{area:380} is your base for this guide. Everyone you need stands within a few steps of the inn."] = "이 가이드에서는 {area:380}이(가) 거점입니다. 필요한 사람은 모두 여관에서 몇 걸음 거리에 있습니다.",
 	-- ["{item:15885}: use a half at the {area:2362}"] = "{item:15885}: {area:2362}에서 조각을 사용하십시오",
@@ -796,11 +802,16 @@ return {
 	-- ["{npc:3446}, beside the {object:3972} poster: the Sunscale raptors come on the next {area:392} stop, at 18"] = "{object:3972} 전단 옆의 {npc:3446}: 태양비늘 랩터는 18레벨에 다음 {area:392} 방문 때 처리합니다",
 	-- ["{npc:3448}: the Oasis Snapjaws at the {area:388}, with {npc:3395}"] = "{npc:3448}: {area:388}의 오아시스 무쇠턱거북, {npc:3395}와(과) 함께",
 	-- ["{npc:3615}, the wind rider master"] = "윈드라이더 조련사 {npc:3615}",
+	-- ["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the next guide's way back from Zoram'gar"] = "{npc:4049}: {quest:1063}, {zone:1456}의 마가타. 다음 가이드에서 조람가르에서 돌아오는 길에",
 	-- ["{npc:5878} camps beside the road from the {area:380} to {area:392}. The {object:58369} sits in the south of the Razormane camp just north of him."] = "{npc:5878}은(는) {area:380}에서 {area:392}(으)로 가는 길가에 야영하고 있습니다. {object:58369}은(는) 그 바로 북쪽, 서슬갈기일족 야영지 남쪽에 있습니다.",
 	-- ["{npc:5899}'s hut stands on the ridge above the quilboar watering hole, south of {area:378}: fill the {item:7766} at the watering hole below it."] = "{npc:5899}의 오두막은 {area:378} 남쪽, 멧돼지인 물웅덩이 위 능선에 있습니다: 그 아래 물웅덩이에서 {item:7766}을(를) 채우세요.",
 	-- ["{npc:5900} waits on the riverbank south of {area:379}, across the bridge."] = "{npc:5900}은(는) 다리 건너 {area:379} 남쪽 강기슭에서 기다립니다.",
+	-- ["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901}은(는) 북쪽으로 가는 길, {area:392} 남쪽 언덕에서 기다립니다.",
 	-- ["{npc:5907} stands on the ridge north of the Razormane camp."] = "{npc:5907}은(는) 서슬갈기일족 야영지 북쪽 능선에 서 있습니다.",
 	-- ["{object:3972} poster"] = "{object:3972} 게시판",
 	-- ["{quest:3301}: the {area:228} in {zone:1421}, next guide"] = "{quest:3301}: 다음 가이드에서 {zone:1421}의 {area:228}",
 	-- ["{quest:881}, a white lion, prowls the plains north of the Razormane camp."] = "흰 사자 {quest:881}은(는) 서슬갈기일족 야영지 북쪽 평원을 돌아다닙니다.",
+	-- ["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "{quest:882}, 커다란 태양비늘 랩터는 신선한 사체에만 나타납니다: 제브라에게 {item:10338}을(를) 루팅한 뒤 {area:392} 북서쪽, 크로스로드로 가는 도로 북쪽의 {object:147538}에서 사용하고, 그가 올 때 대비하세요.",
+	-- ["{zone:1454}'s level 20 class quests come right after the Crossroads, and they are offered only from 20. Still short of 20? The Bristleback Geomancers (19-20) hold {area:1700} around you: kill them until level 20. Or, with a group, run the {area:718} dungeon instead."] = "{zone:1454}의 20레벨 직업 퀘스트는 크로스로드 바로 다음이며, 20레벨부터만 받을 수 있습니다. 아직 20레벨이 안 되었나요? 주변 {area:1700}에 뾰족털일족 흙점쟁이(19-20)가 있으니 20레벨까지 잡으세요. 또는 파티가 있으면 대신 {area:718} 던전을 도세요.",
+	-- ["{zone:1456} flight master"] = "{zone:1456} 비행 조련사",
 }

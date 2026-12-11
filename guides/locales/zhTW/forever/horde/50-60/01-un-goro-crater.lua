@@ -29,36 +29,31 @@ return {
 	-- {npc:271301} Power Crystal · {quest:3761} Un'Goro Soil · {quest:4496} Bungle in the Jungle
 	["From here on pick up every {npc:271301} (blue, green, red, yellow) and every {quest:3761} pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry {quest:4496}."] = "從現在起，拾取沿途經過的每一個{npc:271301}（藍、綠、紅、黃）和每一堆{quest:3761}：20份給哈繆爾，如果你帶著{quest:4496}，再多5份給匹斯特蘇格。",
 
-	-- Step 4: Lakkari Tar Pits
-	-- {item:11834} Super Sticky Tar
-	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lords = {npc:6519} Tar Lord
-	["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}. Careful: the Lurkers reach 54 and the Tar Lords stand among them: take the Tar Beasts (50-51) and Creepers (51-52)."] = "焦油坑就在避難營南邊。焦油獸、焦油潛伏者和焦油爬行者會掉落{item:11834}。小心：焦油潛伏者最高54級，焦油獸王也在牠們之中：打焦油獸（50-51）和焦油爬行者（51-52）就好。",
-
-	-- Step 5: Pterrordax
+	-- Step 4: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
 	["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}（50-52）在環形山東部上空飛行，從避難營下方的山坡往南；牠們的蹼鱗交給{npc:9998}，{npc:9997}的告示牌要十隻。西邊的{npc:9167}留到水晶塔路線再打。",
 
-	-- Step 6: Power Crystals and soil
+	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
 	["Power Crystals and soil"] = "能量水晶與土壤",
 	-- {area:537} Fire Plume Ridge
 	["The crystal clusters stand all over the crater, many around {area:537}. Take a few extra of each colour for the pylons."] = "水晶簇遍布整個環形山，許多在{area:537}周圍。每種顏色多拿幾個給水晶塔用。",
 
-	-- Step 7: Lakkari Tar Pits: kill these as you meet them
+	-- Step 6: Lakkari Tar Pits: kill these as you meet them
 	-- {area:538} Lakkari Tar Pits
 	["{area:538}: kill these as you meet them"] = "{area:538}：遇到這些就殺",
 	-- {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:8659} Jes'rimon
 	-- plural, as words: Bloodpetal Flayers = {npc:6510} Bloodpetal Flayer · Dinosaur Bones = {item:11114} Dinosaur Bone · Elder Diemetradons = {npc:9164} Elder Diemetradon · Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper
 	["Ride south-west to {area:537}, the volcano in the middle of the crater. Bloodpetal Flayers grow around its foot.\nSouth of the hot springs, Dinosaur Bones lie on the ground among the Stegodons and drop from the Diemetradons nearby, which also carry the scales {npc:9998} wants. Careful: the Stegodons are elites (52-53): pick the bones up around them, don't pull them; the Elder Diemetradons are 53-55, take the smaller ones. Ravasaurs hunt in packs in the south-west: their claws are for {npc:8659}, and now and then one carries a Mangled Journal (a rare drop: take its quest only if you get one). Avoid Gruff, a level 57 Stegodon.\nRide south-west along the western cliffs. Bloodpetal Trappers grow in the jungle there. Careful: the biggest Trappers are 53: pull them one at a time."] = "向西南騎往環形山中央的火山{area:537}。血瓣花撕掠者生長在它的山腳周圍。\n在溫泉南邊，恐龍骨頭散落在劍龍之間的地上，附近的雙帆龍也會掉落，牠們還帶著{npc:9998}要的鱗片。小心：劍龍是精英（52-53）：在牠們周圍撿骨頭，別拉到牠們；老雙帆龍是53-55級，打小隻的。暴掠龍在西南方成群狩獵：牠們的爪子交給{npc:8659}，偶爾還會帶著被撕破的日記（稀有掉落：只有拿到時才接它的任務）。避開格魯夫，一頭57級的劍龍。\n沿著西面懸崖向西南騎。血瓣花捕獸者生長在那裡的叢林中。小心：最大的血瓣花捕獸者是53級：一次拉一隻。",
 
-	-- Step 8: Research Equipment
+	-- Step 7: Research Equipment
 	["The expedition's lost equipment lies in the south-west jungle."] = "探險隊遺失的設備在西南方的叢林裡。",
 
-	-- Step 9: The Slithering Scar
+	-- Step 8: The Slithering Scar
 	-- plural, as words: Gorishi Workers = {npc:6552} Gorishi Worker
 	["Careful: Gorishi Workers that drop below 45% health have a 50% chance to call for help from allies within 25 yd. The Hive Guards (54) and the Queen stand inside the hive: work the Workers and Wasps outside it."] = "小心：格里什工蠍血量低於45%時，有50%機率向25碼內的同伴求援。蜂巢守衛（54）和女王在蜂巢裡面：在外面打工蠍和黃蜂。",
 
-	-- Step 11: Stegodons and ravasaurs
+	-- Step 10: Stegodons and ravasaurs
 	["Stegodons and ravasaurs"] = "劍龍與暴掠龍",
 	-- {item:11116} A Mangled Journal
 	["{item:11116}, a rare drop"] = "{item:11116}，稀有掉落",
@@ -68,7 +63,7 @@ return {
 	-- {quest:87494} Microcrystal Contamination · {npc:9619} Torwa Pathfinder
 	["Use the scale to start {quest:87494}, for {npc:9619}"] = "使用鱗片開始{quest:87494}，交給{npc:9619}",
 
-	-- Step 12: Torwa Pathfinder
+	-- Step 11: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
 	["{npc:9619} camps in the south-east corner of the crater."] = "{npc:9619}在環形山的東南角紮營。",
 	-- {npc:9619} Torwa Pathfinder · {quest:87492} Uncanny Crystal
@@ -76,36 +71,36 @@ return {
 	-- {npc:9619} Torwa Pathfinder · {quest:4289} The Apes of Un'Goro
 	["{npc:9619}: {quest:4289}, the gorillas of the north-east plateau on the pylon loop"] = "{npc:9619}：{quest:4289}，水晶塔路線上東北方高地的猩猩",
 
-	-- Step 13: Torwa Pathfinder
+	-- Step 12: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder · {quest:87494} Microcrystal Contamination
 	["{npc:9619}: {quest:87494}, if the scale dropped"] = "{npc:9619}：{quest:87494}，如果鱗片有掉落",
 
-	-- Step 14: Fresh Threshadon Carcass
+	-- Step 13: Fresh Threshadon Carcass
 	-- {item:280417} Damaged Blue Crystal · {npc:9619} Torwa Pathfinder
 	["North of Torwa, a dead Threshadon lies by the water. The {item:280417} lies on the ground a short ride west of {npc:9619}'s camp."] = "在托爾瓦北邊，一隻死掉的痛擊龍躺在水邊。{item:280417}在{npc:9619}營地西邊不遠處的地上。",
 
-	-- Step 16: Lar'korwi Mates
+	-- Step 15: Lar'korwi Mates
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates"] = "拉克維的配偶",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "",
 
-	-- Step 17: A Wrecked Raft
+	-- Step 16: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "木筏在東南方湖泊的岸邊；小包就在旁邊的水裡。",
 	["Underwater"] = "在水下",
 
-	-- Step 19: Lashers and Threshers
+	-- Step 18: Lashers and Threshers
 	["Lashers and Threshers"] = "血瓣花鞭笞者與猛擊者",
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
 	["Ride north along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "沿著東側向北騎。血瓣花鞭笞者和血瓣花猛擊者佈滿叢林。",
 
-	-- Step 20: Un'Goro Crater: kill these as you meet them
+	-- Step 19: Un'Goro Crater: kill these as you meet them
 	-- {zone:1449} Un'Goro Crater
 	["{zone:1449}: kill these as you meet them"] = "{zone:1449}：沿途擊殺以下目標",
 	["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "探險隊的箱子在東部叢林中一處廢棄的營地裡。",
 
-	-- Step 21: Marshal's Refuge
+	-- Step 20: Marshal's Refuge
 	-- {npc:9998} Shizzle
 	["{npc:9998}, at the entrance"] = "{npc:9998}，在入口",
 	-- {npc:9117} J.D. Collie
@@ -114,6 +109,11 @@ return {
 	["{npc:9997}, beside the flight master: {npc:9999} is found at the end of this loop"] = "",
 	-- {npc:9118} Larion · {quest:4147} Marvon's Workshop · {npc:8737} Linken
 	["Keep {npc:9118}'s {quest:4147} and {npc:8737}'s letter for later guides."] = "保留{npc:9118}的{quest:4147}和{npc:8737}的信，留給之後的指南。",
+
+	-- Step 21: Lakkari Tar Pits
+	-- {item:11834} Super Sticky Tar
+	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lurkers = {npc:6518} Tar Lurker · Tar Lords = {npc:6519} Tar Lord
+	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "",
 
 	-- Step 22: Northern Pylon
 	["Northern Pylon"] = "北部水晶塔",
@@ -346,22 +346,30 @@ return {
 	-- {npc:10879} Harbinger Balthazad · {object:36078} Trade Quarter
 	["{npc:10879}, the {object:36078}, beside the bat master"] = "{npc:10879}，{object:36078}，在蝙蝠管理員旁邊",
 
-	-- Step 75: Oran Snakewrithe
+	-- Step 75: Genavie Callow
+	-- {quest:1164} To Steal From Thieves · {npc:4486} Genavie Callow
+	["Only if you still carry {quest:1164} from Arathi: {npc:4486} stands beside the flight master."] = "",
+
+	-- Step 76: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter
 	["{npc:7825} stands in the {object:36082}."] = "{npc:7825}站在{object:36082}。",
 
-	-- Step 76: Oran Snakewrithe
+	-- Step 77: Oran Snakewrithe
 	-- {quest:2995} Lines of Communication · {object:144073} Highvale Report · {area:350} Quel'Danil Lodge · {zone:1425} The Hinterlands · {zone:1419} Blasted Lands
 	["{quest:2995}'s work is not in this guide: burn the {object:144073}, Notes and Records in the elves' camps around {area:350}, in {zone:1425} & {zone:1419} (its Highvale step). Load that guide for the arrows."] = "{quest:2995}的任務不在本指南中：在{area:350}周圍精靈營地裡燒掉{object:144073}、筆記和記錄，在{zone:1425}和{zone:1419}指南中（它的高原精靈步驟）。載入那份指南以取得箭頭。",
 
-	-- Step 77: Undercity
-	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
-	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "",
+	-- Step 78: Apothecary Zinge
+	-- {quest:864} Return to Apothecary Zinge
+	["Only if you carry {quest:864} from Tanaris Field Sampling."] = "",
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, near Cuely in the Apothecarium"] = "{npc:5204}，在藥劑區的庫利旁",
 
-	-- Step 79: The Bulwark
+	-- Step 79: Undercity
+	-- {npc:8390} Chemist Cuely · {item:10695} Box of Empty Vials · {zone:1447} Azshara
+	-- plural, as words: Empty Vials = {item:3371} Empty Vial
+	["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "",
+
+	-- Step 81: The Bulwark
 	-- {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {area:152} The Bulwark
 	["Leave the {zone:1458} and ride east along the road through {zone:1420} to the {area:152}, the Forsaken fort on the border."] = "離開{zone:1458}，沿著道路向東穿過{zone:1420}前往邊境上的被遺忘者要塞{area:152}。",
 	-- {quest:5405} Argent Dawn Commission
@@ -369,11 +377,11 @@ return {
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries · {quest:5096} Scarlet Diversions
 	["{item:12814}, from the {object:176092} next to Derrington: {quest:5096}, done on the way back"] = "{item:12814}，來自德靈頓旁邊的{object:176092}：{quest:5096}，在回程路上完成",
 
-	-- Step 80: Scarlet forward camp
+	-- Step 82: Scarlet forward camp
 	["Scarlet forward camp"] = "血色十字軍前進營地",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
 
-	-- Step 81: Janice Felstone
+	-- Step 83: Janice Felstone
 	-- {npc:10778} Janice Felstone
 	["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "往西回走幾步到費爾斯通農場，也就是沿路的第一座農場；{npc:10778}在屋裡等候。",
 	["Upstairs"] = "樓上",
@@ -443,6 +451,7 @@ return {
 	-- ["The next guide starts here, at the chapel's flight master."] = "下一份指南從這裡開始，在禮拜堂的飛行管理員處。",
 	-- ["The silithid hive fills the south of the crater. Gorishi wasps and workers drop the scent gland; use the Scraping Vial on the egg mass inside the first chamber. The Hive Queen at the bottom is an elite boss: stay out of her chamber. {npc:9166} nest on the cliffs above the hive; their scales are for {npc:9998}."] = "異種蠍巢穴佔滿環形山南部。格里什異種蠍和格里什工蠍會掉落香味腺體；在第一個巢室內的卵堆上使用採集瓶。底部的格里什蜂后是精英首領：不要進入她的巢室。{npc:9166}在蟲巢上方的懸崖築巢；牠們的鱗片交給{npc:9998}。",
 	-- ["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}."] = "焦油坑就在避難營南邊。焦油獸、焦油潛伏者和焦油爬行者會掉落{item:11834}。",
+	-- ["The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the {item:11834}. Careful: the Lurkers reach 54 and the Tar Lords stand among them: take the Tar Beasts (50-51) and Creepers (51-52)."] = "焦油坑就在避難營南邊。焦油獸、焦油潛伏者和焦油爬行者會掉落{item:11834}。小心：焦油潛伏者最高54級，焦油獸王也在牠們之中：打焦油獸（50-51）和焦油爬行者（51-52）就好。",
 	-- ["The wooden sign beside {npc:9997}"] = "{npc:9997}旁邊的木牌",
 	-- ["The {object:164867} poster"] = "{object:164867}告示",
 	-- ["Theodora's next errand goes to Lotwil east of town and then into {area:1584}: skip it."] = "塞朵拉的下一個差事要去鎮東找魯特維爾，然後進入{area:1584}：跳過。",

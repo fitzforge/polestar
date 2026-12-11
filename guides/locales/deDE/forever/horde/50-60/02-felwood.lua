@@ -11,8 +11,8 @@ return {
 	["{zone:1422} and the {area:152} first, then {zone:1447} and {zone:1448}."] = "Zuerst {zone:1422} und {area:152}, dann {zone:1447} und {zone:1448}.",
 
 	-- Step 1: Mulgris Deepriver
-	-- {area:202} Writhing Haunt · {area:200} Dalson's Tears
-	["He camps by the {area:202}, south-east of {area:200}."] = "Er lagert beim {area:202}, südöstlich von {area:200}.",
+	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt · {npc:10739} Mulgris Deepriver
+	["Ride east past {area:200} to the {area:202}: {npc:10739} camps inside the farmhouse."] = "",
 	["Inside"] = "Drinnen",
 
 	-- Step 2: Diseased Wolves
@@ -20,95 +20,118 @@ return {
 	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt
 	["The wolves roam the fields between Andorhal, {area:200} and the {area:202}. Finish them on the ride back east. Careful: the biggest are 54: pull them one at a time."] = "Die Wölfe streifen über die Felder zwischen Andorhal, {area:200} und {area:202}. Erledige sie auf dem Rückritt nach Osten. Vorsicht: Die größten sind Stufe 54: Zieh sie einzeln.",
 
-	-- Step 3: Dalson's Tears farmhouse
-	-- {area:200} Dalson's Tears
-	["{area:200} farmhouse"] = "Bauernhaus von {area:200}",
-	-- {npc:10816} Wandering Skeleton · {npc:10836} Farmer Dalson
-	["The diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A {npc:10816} carries the outhouse key; {npc:10836} comes out when you open the outhouse and carries the cabinet key."] = "Das Tagebuch liegt im Bauernhaus, der Schrank steht drinnen und der Abort dahinter. Ein {npc:10816} trägt den Schlüssel zum Abort; {npc:10836} kommt heraus, wenn du den Abort öffnest, und trägt den Schlüssel zum Schrank.",
-
-	-- Step 4: Mulgris Deepriver
+	-- Step 3: Mulgris Deepriver
 	["His next hunt, the Diseased Grizzlies (55-56), waits for the Plaguelands guide's sweep at about 55."] = "Seine nächste Jagd, die kranken Grizzlys (55-56), wartet auf den Streifzug des Plaguelands-Guides bei etwa Stufe 55.",
 
-	-- Step 6: High Executor Derrington
+	-- Step 5: High Executor Derrington
 	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Das hast du beim früheren Besuch der Route hier verpasst: Es kommt jetzt zuerst. Es geht schnell und öffnet die Quests danach.",
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries
 	["{item:12814}, from the {object:176092} next to Derrington"] = "{item:12814}, von dem {object:176092} neben Derrington",
 
-	-- Step 7: Box of Incendiaries
+	-- Step 6: Box of Incendiaries
 	-- {quest:5096} Scarlet Diversions · {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries · {npc:10837} High Executor Derrington
 	["{quest:5096} needs a {item:12814} to torch the command tent: take one from the {object:176092} next to {npc:10837}."] = "{quest:5096} benötigt ein {item:12814}, um das Befehlszelt niederzubrennen: nehme eines vom {object:176092} neben {npc:10837}.",
 	-- {item:12814} Flame in a Bottle · {object:176092} Box of Incendiaries
 	["{item:12814}, from the {object:176092}"] = "{item:12814}, von dem {object:176092}",
 
-	-- Step 8: Scarlet forward camp
+	-- Step 7: Scarlet forward camp
 	["Scarlet forward camp"] = "Vorgeschobenes Lager des Scharlachroten Kreuzzugs",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "Die Scharlachroten um die Zelte sind bis Stufe 54, und die Beschwörer wirken Zauber.",
 
-	-- Step 9: Bulwark
+	-- Step 8: Bulwark
 	-- {area:152} Bulwark
 	["Ride south-west past Felstone Farm and follow the road west back to the {area:152}."] = "Reite nach Südwesten am Teufelssteinhof vorbei und folge der Straße nach Westen zurück zum {area:152}.",
 	["Derrington's watchtowers and Vandis' cauldron are done on a later visit: keep them."] = "Derringtons Wachtürme und Vandis' Kessel erledigst du bei einem späteren Besuch: Behalte sie.",
 
-	-- Step 11: Paladin trainer
+	-- Step 10: Paladin trainer
 	["Paladin trainer"] = "Paladinlehrer",
 	-- {npc:246152} Shari Stilwell · {zone:1420} Tirisfal Glades · {zone:1454} Orgrimmar
 	["{npc:246152} in {zone:1420}; {zone:1454} has no paladin trainer"] = "{npc:246152} in {zone:1420}; in {zone:1454} gibt es keinen Paladin-Lehrer",
 
-	-- Step 12: Zeppelin to Orgrimmar
+	-- Step 11: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Zeppelin to {zone:1454}"] = "Zeppelin nach {zone:1454}",
 
-	-- Step 13: Orgrimmar
+	-- Step 12: Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["The middle of {zone:1454}"] = "Die Mitte von {zone:1454}",
 
-	-- Step 14: Jes'rimon
+	-- Step 13: Jes'rimon
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659} takes the ravasaur claws from Un'Goro; he is in {object:172959}, upstairs in one of its tallest buildings."] = "{npc:8659} nimmt die Ravasaur-Klauen aus Un'Goro; er ist in {object:172959}, oben in einem der höchsten Gebäude.",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659}, upstairs in {object:172959}"] = "{npc:8659}, oben in {object:172959}",
 
-	-- Step 15: Fly to Valormok
-	-- {area:1237} Valormok
-	["Fly to {area:1237}"] = "Flieg nach {area:1237}",
-	-- {zone:1447} Azshara · {zone:1454} Orgrimmar
-	["{zone:1447} is a short flight from {zone:1454}: its quests are 51-55, at your level now."] = "{zone:1447} ist ein kurzer Flug von {zone:1454}: seine Quests sind 51-55, jetzt auf deinem Level.",
+	-- Step 14: Fly to Splintertree Post
+	-- {area:431} Splintertree Post
+	["Fly to {area:431}"] = "Flieg nach {area:431}",
+	-- {area:431} Splintertree Post · {zone:1447} Azshara · {npc:11548} Loh'atu · {area:1237} Valormok
+	["Fly to {area:431} and ride east into {zone:1447} for {npc:11548}'s shrine, then north to {area:1237} for the full {zone:1447} sweep in one visit."] = "",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "Flugmeister: {zone:1454}",
 
-	-- Step 16: Valormok
+	-- Step 15: Ride into Azshara
+	-- {zone:1447} Azshara
+	["Ride into {zone:1447}"] = "",
+	-- {npc:11548} Loh'atu · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
+	-- plural, as words: Azshara Sentinels = {npc:11276} Azshara Sentinel
+	["Ride east along the road out of Splintertree. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "",
+
+	-- Step 16: Haldarr Encampment: kill these as you meet them
+	-- {area:1236} Haldarr Encampment
+	-- was: ["{area:2627}: kill these as you meet them"] = "{area:2627}: Töte diese, wenn du ihnen begegnest"
+	["{area:1236}: kill these as you meet them"] = "",
+	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "",
+	-- {npc:6117} Highborne Lichling · {area:1235} Shadowsong Shrine
+	["{npc:6117} walks around {area:1235}: look inside the circle on the map"] = "",
+
+	-- Step 17: Loh'atu
+	-- {npc:11548} Loh'atu · {area:3137} Talrendis Point
+	["Back to {npc:11548} at the shrine; stay west of the {area:3137} guards."] = "",
+
+	-- Step 18: Valormok
+	-- {area:1237} Valormok
+	["Follow the road north to {area:1237}, the Horde camp."] = "",
+	-- {npc:3621} Kurll · {quest:91488} Home on the Range · {area:1237} Valormok
+	["{npc:3621}: {quest:91488}, Mosshoof hides on the flats outside {area:1237}"] = "",
 	-- {npc:247473} Izvi Gildfizz · {quest:91569} Blue Gold
 	["{npc:247473}: {quest:91569}, a wand from the blood elves' arcanists"] = "{npc:247473}: {quest:91569}, ein Zauberstab von den Arkanisten der Blutelfen",
 
-	-- Step 17: Ruins of Eldarath: kill these as you meet them
+	-- Step 19: Mosshoof hides
+	["Mosshoof hides"] = "",
+	-- {area:1237} Valormok · {area:1221} Ruins of Eldarath
+	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
+	["Mosshoof Runners, Stags and Coursers roam the plains south and east of {area:1237} on the way to the {area:1221}."] = "",
+
+	-- Step 20: Ruins of Eldarath: kill these as you meet them
 	-- {area:1221} Ruins of Eldarath
 	["{area:1221}: kill these as you meet them"] = "{area:1221}: töte diese, wenn du sie triffst",
 	["Ride east to the ruins on the coast. The four tablets lie among the ruins, guarded by Spitelash naga (52-55): pull them one at a time."] = "Reite nach Osten zu den Ruinen an der Küste. Die vier Tafeln liegen zwischen den Ruinen, bewacht von Naga der Grollflossen (52-55): Zieh sie einzeln.",
 
-	-- Step 18: Ruins of Eldarath
+	-- Step 21: Ruins of Eldarath
 	-- {item:10695} Box of Empty Vials · {area:1231} Southridge Beach · {npc:8390} Chemist Cuely · {zone:1458} Undercity
 	["Open Cuely's {item:10695} in your bags for the four labelled vials. The tide pools cannot be clicked: stand in each pool and use its own vial from your bags, from {area:1231} north up the coast; Spitelash naga patrol between them. No vials? Abandon the quest and take it again from {npc:8390} in the {zone:1458}."] = "Öffne den {item:10695} von Cuely in deinen Taschen und nimm die vier beschrifteten Phiolen. Die Gezeitentümpel lassen sich nicht anklicken: Steh in jedem Tümpel und benutze die eigene Phiole aus deinen Taschen, von {area:1231} nach Norden die Küste entlang; zwischen ihnen patrouillieren Spitelash-Naga. Keine Phiolen? Gib die Quest auf und nimm sie erneut von {npc:8390} in {zone:1458} an.",
 	-- {item:10691} Filled Vial Labeled #1 · {area:1231} Southridge Beach
 	["{item:10691}: the tide pool on {area:1231}"] = "{item:10691}: der Gezeitentümpel auf {area:1231}",
 	["#2, north along the shore"] = "#2, nach Norden entlang der Küste",
 
-	-- Step 19: Makrinni Burrowers
+	-- Step 22: Makrinni Burrowers
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
 	["Makrinni Burrowers"] = "Makrinni-Wühler",
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
 	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "Die Makrinni-Wühler (50-51) und die vergrabenen Verstecke in diesem Sand geben ebenfalls Fragmente.",
 
-	-- Step 20: Ekkal
+	-- Step 23: Ekkal
 	-- {zone:1447} Azshara · {npc:235903} Ekkal
 	["On north-east across the middle of {zone:1447}: {npc:235903} camps by the road."] = "Weiter nach Nordosten durch die Mitte von {zone:1447}: {npc:235903} lagert an der Straße.",
 	-- {npc:235903} Ekkal · {quest:86746} The Legashi Threat
 	["{npc:235903}: {quest:86746}, the satyrs north of the blood elves' camp"] = "{npc:235903}: {quest:86746}, die Satyrn nördlich des Blutelfenlagers",
 
-	-- Step 21: Kim'jael
+	-- Step 24: Kim'jael
 	-- {area:1227} Bay of Storms
 	["Ride north-east to the goblin's camp on the cliffs above the {area:1227}, just north of the blood elves."] = "Reite nach Nordosten zum Lager des Goblins auf den Klippen über der {area:1227}, gleich nördlich der Blutelfen.",
 
-	-- Step 22: Thalassian Base Camp
+	-- Step 25: Thalassian Base Camp
 	-- {area:1227} Bay of Storms · {npc:8420} Kim'jael · {npc:247473} Izvi Gildfizz · {npc:250023} Blackmaw Thrall
 	-- plural, as words: Blood Elf Arcanists = {npc:246920} Blood Elf Arcanist
 	["The blood elves camp on the cliffs in the north-east, by the {area:1227}. {npc:8420}'s four pieces of equipment lie in the crates around the camp; the Blood Elf Arcanists carry {npc:247473}'s wand.\nCareful: a {npc:250023}, a level 55-57 elite, stands at the west edge of the camp: work the blood elves from its east side."] = "Die Blutelfen lagern auf den Klippen im Nordosten, an der {area:1227}. Die vier Ausrüstungsteile von {npc:8420} liegen in den Kisten rund ums Lager; die Arkanisten der Blutelfen tragen den Zauberstab für {npc:247473}.\nVorsicht: Am Westrand des Lagers steht {npc:250023}, ein Elite der Stufe 55-57: Arbeite dich von der Ostseite an die Blutelfen heran.",
@@ -116,13 +139,13 @@ return {
 	-- plural, as words: Blood Elf Arcanists = {npc:246920} Blood Elf Arcanist
 	["{item:246680}, from the Blood Elf Arcanists"] = "{item:246680}, von den Arkanisten der Blutelfen",
 
-	-- Step 23: Magus Rimtori's camp
+	-- Step 26: Magus Rimtori's camp
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "Lager von {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning
 	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "Rimtoris Lager liegt am Ostende des Stützpunkts. Auf Forever verlangt der Sin'dorei-Foliant neben {object:151286} danach die Siegel der drei Offiziere des Lagers.",
 
-	-- Step 24: Seals of the Sin'dorei
+	-- Step 27: Seals of the Sin'dorei
 	-- {npc:247006} Lieutenant Suncrest · {npc:247013} Ranger Lydrea · {npc:246991} Magister Hawkhelm · {npc:250023} Blackmaw Thrall
 	["Each of the camp's three officers (53) carries a seal: {npc:247006} in the middle of the camp, {npc:247013} at its eastern end, and {npc:246991}, who walks its western half: take him on the east side of his walk, where the arrow points.\nCareful: the {npc:250023}, a level 55-57 elite, stands at the camp's western edge, close to the far end of Hawkhelm's walk: wait for Hawkhelm to come back east."] = "Jeder der drei Offiziere des Lagers (53) trägt ein Siegel: {npc:247006} in der Mitte des Lagers, {npc:247013} an seinem Ostende und {npc:246991}, der die Westhälfte abläuft: Greif ihn auf der Ostseite seines Wegs an, wo der Pfeil hinzeigt.\nVorsicht: {npc:250023}, ein Elite der Stufe 55-57, steht am Westrand des Lagers, nahe dem anderen Ende von Hawkhelms Weg: Warte, bis Hawkhelm wieder nach Osten kommt.",
 	-- {item:246725} Seal of the Warden · {npc:247006} Lieutenant Suncrest
@@ -132,7 +155,7 @@ return {
 	-- {item:246722} Seal of the Ranger · {npc:247013} Ranger Lydrea
 	["{item:246722}, from {npc:247013}"] = "{item:246722}, von {npc:247013}",
 
-	-- Step 25: Magus Rimtori
+	-- Step 28: Magus Rimtori
 	-- {quest:91500} An Explosive Gambit · {quest:91497} Seals of the Sin'dorei
 	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "{quest:91500} gibt {quest:91497}. Rimtori kommt nicht aus dem Foliant: {quest:91497}, neben einem der hohen Kristalle des Lagers benutzt, sprengt ihn und lockt sie herbei. Welcher Kristall mit ihr verbunden ist, ist zufällig: Jeder der beiden anderen beschwört stattdessen ein feindliches Höllenwesen. Sie ist Stufe 55.",
 	-- {quest:91497} Seals of the Sin'dorei · {npc:8578} Magus Rimtori
@@ -140,31 +163,34 @@ return {
 	-- {quest:91538} Sin'dorei Tome of Summoning · {npc:8587} Jediga · {area:1237} Valormok
 	["{quest:91538}: for {npc:8587} in {area:1237}"] = "{quest:91538}: für {npc:8587} in {area:1237}",
 
-	-- Step 26: The Legashi satyrs
+	-- Step 29: The Legashi satyrs
 	["The Legashi satyrs"] = "Die Satyrn der Legashi",
 	-- {npc:235903} Ekkal · {npc:235892} Prince Halanox
 	["The Legashi satyrs (51-52) hold the hills north of the blood elves' camp: {npc:235903} wants five of each kind.\nCareful: {npc:235892} (55, elite) stands among the satyrs at the north-east end of their hills, around 67,19: take the satyrs nearer the camp and leave him be."] = "Die Legashi-Satyrn (51-52) halten die Hügel nördlich des Lagers der Blutelfen: {npc:235903} will fünf von jeder Sorte.\nVorsicht: {npc:235892} (55, Elite) steht unter den Satyrn am nordöstlichen Ende ihrer Hügel, um 67,19: nimm die Satyrn näher am Lager und lass ihn in Ruhe.",
 
-	-- Step 27: Kim'jael
+	-- Step 30: Kim'jael
 	-- {npc:8420} Kim'jael
 	["Back north-west to {npc:8420}."] = "Zurück nach Nordwesten zu {npc:8420}.",
 
-	-- Step 28: Ruins of Eldarath: Some Rune
+	-- Step 31: Ruins of Eldarath: Some Rune
 	-- {area:1221} Ruins of Eldarath · {npc:8420} Kim'jael
 	-- plural, as words: Spitelash Sirens = {npc:6195} Spitelash Siren
 	["Ride south to the northern edge of the {area:1221}. The Spitelash Sirens and Myrmidons (50-52) there carry {npc:8420}'s rune; it doesn't drop often, so work your way along the edge until it does."] = "Reite nach Süden zum Nordrand von {area:1221}. Die Sirenen und Myrmidonen der Grollflossen (50-52) dort tragen die Rune von {npc:8420}; sie droppt selten, also arbeite dich am Rand entlang, bis sie fällt.",
 
-	-- Step 29: Kim'jael
+	-- Step 32: Kim'jael
 	-- {npc:8420} Kim'jael
 	["Back north to {npc:8420} with the rune, then south-west along the road."] = "Mit der Rune zurück nach Norden zu {npc:8420}, dann die Straße nach Südwesten.",
 
-	-- Step 30: Ekkal
+	-- Step 33: Ekkal
 	-- {npc:235903} Ekkal
 	["South-west along the road: {npc:235903} takes the satyrs."] = "Die Straße nach Südwesten: {npc:235903} nimmt die Satyrn.",
 
-	-- Step 31: Ag'tor Bloodfist
+	-- Step 34: Ag'tor Bloodfist
 	-- {area:1237} Valormok
 	["Ride back west to {area:1237}."] = "Reite zurück nach Westen nach {area:1237}.",
+	-- {npc:3621} Kurll · {quest:91608} Gettin' Buzzed · {area:1237} Valormok
+	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
+	["{npc:3621}: {quest:91608}, Honey Wasps just west of {area:1237}"] = "",
 	-- {npc:8576} Ag'tor Bloodfist · {quest:91531} Revenge Exacted · {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
 	["{npc:8576}: {quest:91531}, for {npc:4485} in {zone:1454}"] = "{npc:8576}: {quest:91531}, für {npc:4485} in {zone:1454}",
 	-- {npc:8587} Jediga · {npc:3326} Zevrost · {zone:1454} Orgrimmar
@@ -172,45 +198,45 @@ return {
 	-- {npc:8659} Jes'rimon · {npc:4485} Belgrom Rockmaul · {npc:3326} Zevrost · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {npc:6522} Andron Gant · {zone:1458} Undercity
 	["Keep the deliveries: {npc:8659}, {npc:4485} and {npc:3326} are in {zone:1454} next, Magatha in {zone:1456} and {npc:6522} in the {zone:1458} on the next guides."] = "Behalte die Lieferungen: {npc:8659}, {npc:4485} und {npc:3326} sind als Nächstes in {zone:1454}, Magatha in {zone:1456} und {npc:6522} im {zone:1458} in den nächsten Führern.",
 
-	-- Step 32: Sanath Lim-yo
+	-- Step 35: Gettin' Buzzed
+	-- {area:1237} Valormok
+	["Ride just west of {area:1237} for the Azshara Honey Wasps and their nests in the trees."] = "",
+
+	-- Step 36: Kurll
+	-- {npc:3621} Kurll · {area:1237} Valormok
+	["{npc:3621}, back in {area:1237}"] = "",
+
+	-- Step 37: Sanath Lim-yo
 	-- {area:1237} Valormok · {npc:8379} Archmage Xylem
 	["Ride east from {area:1237} to Sanath's camp at the foot of the cliff and get off your mount: he teleports you up to {npc:8379}'s tower."] = "Reite von {area:1237} nach Osten bis zu Sanaths Lager am Fuß der Klippe und steig ab: er teleportiert dich hoch zum Turm von {npc:8379}.",
 
-	-- Step 33: Archmage Xylem
+	-- Step 38: Archmage Xylem
 	["The apprentice at the top of the tower sends you back down."] = "Der Lehrling oben im Turm schickt dich wieder nach unten.",
 	["Upstairs"] = "Oben",
 
-	-- Step 35: Fly to Orgrimmar
+	-- Step 40: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "Flieg nach {area:1637}",
 	-- {area:1237} Valormok
 	["{area:1237} flight master"] = "Flugmeister in {area:1237}",
 
-	-- Step 36: Belgrom Rockmaul
-	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor · {npc:3326} Zevrost · {object:172960} Cleft of Shadow · {npc:8659} Jes'rimon · {object:172959} The Drag
-	["{npc:4485} is in the {object:172958}, {npc:3326} in the {object:172960}, and {npc:8659} in {object:172959}, upstairs in one of its tallest buildings."] = "{npc:4485} ist im {object:172958}, {npc:3326} im {object:172960}, und {npc:8659} in {object:172959}, oben in einem der höchsten Gebäude.",
+	-- Step 41: Belgrom Rockmaul
+	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor · {npc:3326} Zevrost · {object:172960} Cleft of Shadow · {npc:8659} Jes'rimon · {object:172959} The Drag · {npc:6929} Innkeeper Gryshka · {object:172982} Valley of Strength · {zone:1456} Thunder Bluff
+	["{npc:4485} is in the {object:172958}, {npc:3326} in the {object:172960}, and {npc:8659} in {object:172959}, upstairs in one of its tallest buildings. Bind your hearthstone at {npc:6929} in the {object:172982} so 50-60/04 can hearth straight back here from {zone:1456}."] = "",
 	-- {npc:3326} Zevrost · {object:172960} Cleft of Shadow
 	["{npc:3326}, the {object:172960}"] = "{npc:3326}, {object:172960}",
-	-- {npc:8659} Jes'rimon · {npc:8587} Jediga
-	["{npc:8659}: his payment goes back to {npc:8587}, on the flight out"] = "{npc:8659}: Seine Bezahlung geht zurück an {npc:8587}, beim Hinflug",
+	-- {npc:8659} Jes'rimon · {npc:8587} Jediga · {area:1237} Valormok · {area:431} Splintertree Post
+	["{npc:8659}'s payment goes back to {npc:8587} in {area:1237}: leave it to fly straight to {area:431}."] = "",
 
-	-- Step 37: Class trainer
+	-- Step 42: Class trainer
 	["Class trainer"] = "Klassenlehrer",
 
-	-- Step 38: Druid trainer
+	-- Step 43: Druid trainer
 	["Druid trainer"] = "Druidenlehrer",
 	-- {npc:3034} Sheal Runetotem · {zone:1412} Mulgore · {zone:1454} Orgrimmar
 	["{npc:3034} in {zone:1412}; {zone:1454} has no druid trainer"] = "{npc:3034} in {zone:1412}; {zone:1454} hat keinen Druidenlehrer",
 
-	-- Step 39: Fly to Valormok
-	-- {zone:1448} Felwood · {area:1237} Valormok · {npc:8587} Jediga · {npc:8659} Jes'rimon · {area:431} Splintertree Post
-	["{zone:1448} is next: fly by way of {area:1237}, where {npc:8587} takes {npc:8659}'s payment, then on to {area:431}."] = "{zone:1448} ist als Nächstes: flieg über {area:1237}, wo {npc:8587} {npc:8659}'s Bezahlung annimmt, und dann weiter nach {area:431}.",
-
-	-- Step 41: Fly to Splintertree Post
-	-- {area:431} Splintertree Post
-	["Fly to {area:431}"] = "Flieg nach {area:431}",
-
-	-- Step 43: Emerald Sanctuary
+	-- Step 46: Emerald Sanctuary
 	["The druids' camp is just past the border."] = "Das Lager der Druiden liegt gleich hinter der Grenze.",
 	-- {npc:10920} Kelek Skykeeper · {npc:10921} Taronn Redfeather · {quest:86577} A Sampling of Putrescence · {zone:1448} Felwood
 	["{npc:10920}, beside {npc:10921}: {quest:86577}, the organs of {zone:1448}'s bears and wolves"] = "{npc:10920}, neben {npc:10921}: {quest:86577}, die Organe der Bären und Wölfe in {zone:1448}",
@@ -219,63 +245,64 @@ return {
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the camp"] = "{npc:9529}, auf der Westseite des Lagers",
 
-	-- Step 44: Deadwood Village
+	-- Step 47: Deadwood Village
 	-- {area:1769} Timbermaw Hold
 	["The Deadwood furbolg village lies just south of the Sanctuary. Every Deadwood kill also raises your {area:1769} reputation; keep the headdress feathers."] = "Das Furbolgdorf der Totenwaldfelle liegt gleich südlich des Refugiums. Jeder getötete Totenwaldfell erhöht auch deinen Ruf bei der {area:1769}; behalte die Kopfputzfedern.",
 
-	-- Step 45: Southern Jaedenar
+	-- Step 48: Southern Jaedenar
 	-- {area:1763} Jaedenar
 	["Southern {area:1763}"] = "Südliches {area:1763}",
 	-- {area:1763} Jaedenar · {npc:11141} Spirit of Trey Lightforge
 	["Follow the road north-west. The south of {area:1763}, around its corrupted moonwell, is held by Shadow Council cultists, adepts, guardsmen and their hounds.\nCareful: the {npc:11141} (53, elite) haunts the west end of {area:1763}, around 35,60: pull the cultists and hounds away from him."] = "Folge der Straße nach Nordwesten. Der Süden von {area:1763}, um seinen verdorbenen Mondbrunnen, wird von Kultisten, Adepten, Wachen und ihren Hunden des Shadow Council gehalten.\nVorsicht: Der {npc:11141} (53, Elite) spukt am Westende von {area:1763}, etwa bei 35,60: Ziehe die Kultisten und Hunde von ihm weg.",
 
-	-- Step 47: The Jaedenar moonwell
+	-- Step 50: The Jaedenar moonwell
 	-- {area:1763} Jaedenar
 	["The {area:1763} moonwell"] = "Der Mondbrunnen von {area:1763}",
 	-- {area:1763} Jaedenar
 	["Back north to {area:1763}. Fill Greta's canteen at the corrupted moonwell in the middle of the southern camp."] = "Zurück nach Norden nach {area:1763}. Füll Gretas Feldflasche am verderbten Mondbrunnen mitten im südlichen Lager.",
 
-	-- Step 48: Bloodvenom Post
+	-- Step 51: Bloodvenom Post
 	-- {area:1763} Jaedenar
 	["The Horde camp just north of {area:1763}."] = "Das Hordelager gleich nördlich von {area:1763}.",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring
 	["{npc:10306}: the owlbeasts are in {zone:1452}"] = "{npc:10306}: Die Eulenbestien sind in {zone:1452}",
 
-	-- Step 49: Shatter Scar Vale
+	-- Step 52: Shatter Scar Vale
 	-- plural, as words: Entropic Beasts = {npc:9878} Entropic Beast
 	["East of Bloodvenom Post, the cratered vale where the Entropic Beasts and Horrors roam. Kill two of each, then walk to each of the three fel-water craters."] = "Östlich vom Blutgiftposten liegt das kraterübersäte Tal, wo die Entropischen Bestien und Schrecken umherstreifen. Töte je zwei davon und geh dann zu jedem der drei Krater mit Teufelswasser.",
 	["Southern crater"] = "Südlicher Krater",
 	["Western crater"] = "Westlicher Krater",
 	["Northern crater"] = "Nördlicher Krater",
 
-	-- Step 50: Statue of Malorne
+	-- Step 53: Statue of Malorne
 	-- {object:661778} Statue of Malorne (no name in this language: may be words) · {npc:9996} Winna Hazzard · {area:1997} Bloodvenom Post
 	["The {object:661778} stands just south of the vale, by the road north: its bauble starts a quest for {npc:9996} at {area:1997}."] = "Die Statue von Malorne ({object:661778}) steht gleich südlich des Tals an der Straße nach Norden: Ihr Schmuckstück startet eine Quest für {npc:9996} am {area:1997}.",
 
-	-- Step 51: Irontree Woods
+	-- Step 54: Irontree Woods
 	-- {area:1767} Irontree Woods · {npc:10920} Kelek Skykeeper · {npc:9529} Maybess Riverbreeze · {item:11503} Blood Amber · {area:1768} Irontree Cavern
 	-- plural, as words: Felpaw Ravagers = {npc:8961} Felpaw Ravager
 	["Follow the road north-east to {area:1767}: Angerclaw Grizzlies and Felpaw Ravagers roam the woods for Talo, and their organs are {npc:10920}'s. {npc:9529}'s {item:11503} comes from the Warpwood elementals inside {area:1768}, next."] = "Folge der Straße nach Nordosten zu {area:1767}: Wutklauen-Grebber und Teufelspfotenverheerer streifen für Talo durch den Wald, und ihre Organe will {npc:10920}. {npc:9529}s {item:11503} stammt von den Warpwood-Elementaren in {area:1768}, gleich danach.",
 	-- {item:277958} Putrescent Bear Organs
 	["{item:277958}, from the Angerclaw bears"] = "{item:277958}, von den Zornklauenbären",
-	-- {item:277959} Putrescent Wolf Organs
-	["{item:277959}, from the Felpaw wolves"] = "{item:277959}, von den Teufelspfotenwölfen",
+	-- {item:277959} Putrescent Wolf Organs · {area:1767} Irontree Woods
+	-- plural, as words: Felpaw Ravagers = {npc:8961} Felpaw Ravager
+	["{item:277959}, from the Felpaw Ravagers in {area:1767}"] = "",
 
-	-- Step 52: Irontree Woods
+	-- Step 55: Irontree Woods
 	-- {area:1768} Irontree Cavern
 	["Below ground: from the Warpwood elementals inside {area:1768}"] = "Unter der Erde: von den Warpwood-Elementaren in {area:1768}",
 
-	-- Step 53: Meilosh
+	-- Step 56: Meilosh
 	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth
 	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then; otherwise skip it."] = "",
 	-- {npc:11557} Meilosh · {quest:6031} Runecloth
 	["{npc:11557}: keep 30 {quest:6031} for him; below ground"] = "{npc:11557}: Behalte 30 {quest:6031} für ihn auf; unter der Erde",
 
-	-- Step 54: Nafien
+	-- Step 57: Nafien
 	-- {npc:15395} Nafien · {area:1769} Timbermaw Hold
 	["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east."] = "Die Straße endet bei {npc:15395}, vor dem Tunnel der {area:1769} im äußersten Nordosten.",
 
-	-- Step 55: Felpaw Village
+	-- Step 58: Felpaw Village
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
 	-- was: ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Vorsicht: Den Watchers sind Stufe 53-54 und die Rächer der Totenwaldfelle 54-55; sie rufen innerhalb von 25 Yards Verbündete herbei, sobald sie unter 50 % Gesundheit sind, und laufen unter 15 % los, um Hilfe zu holen.\nWenn einer ein {quest:8470} fallen lässt (etwa eine von dreißig Kills), klicke mit der rechten Maustaste darauf; bleib nicht, um eines zu farmen. {npc:11558} in {area:1769} nimmt es erst ab Neutral mit dem Timbermaw an (der {area:1769}-Reputationsguide bringt dich dorthin): jetzt, wenn sie schon neutral sind, oder beim letzten Durchgang des Guides durch die Höhle."
@@ -283,11 +310,11 @@ return {
 	-- {quest:8470} Deadwood Ritual Totem
 	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}, eine seltene Beute von den Deadwood-Furbolgs",
 
-	-- Step 56: Nafien
+	-- Step 59: Nafien
 	-- {quest:8465} Speak to Salfa · {zone:1452} Winterspring
 	["Keep {quest:8465} for {zone:1452}."] = "Behalte {quest:8465} für {zone:1452}.",
 
-	-- Step 57: Timbermaw Hold
+	-- Step 60: Timbermaw Hold
 	-- {npc:11558} Kernda
 	["Step into the cave: {npc:11558} stands just inside. She speaks to you only from Neutral with the Timbermaw."] = "Geh in die Höhle: {npc:11558} steht gleich hinter dem Eingang. Sie spricht mit dir erst ab Neutral bei den Holzschlund.",
 	-- {npc:11558} Kernda
@@ -306,6 +333,7 @@ return {
 	-- ["Derrington's watchtowers, Vandis' cauldron and {npc:11615}'s barrel are done on a later visit: keep them."] = "Derringtons Wachtürme, Vandis' Kessel und {npc:11615}s Fass erledigst du bei einem späteren Besuch: Behalte sie.",
 	-- ["Diseased Grizzlies"] = "Kranke Grizzlys",
 	-- ["Fly to the {area:1497}"] = "Flieg nach {area:1497}",
+	-- ["Fly to {area:1237}"] = "Flieg nach {area:1237}",
 	-- ["Fly to {area:272}"] = "Flieg nach {area:272}",
 	-- ["Follow the road north-east to {area:1767}. The Warpwood Moss Flayers and Shredders on the east side of the woods each carry a {item:11503}; Angerclaw Grizzlies and Felpaw Ravagers roam the same woods for Talo, and their organs are {npc:10920}'s.\n{area:1762}'s Deadwood Den Watchers (53-54) and Avengers (54-55) are next: below level 54, keep hunting the grizzlies and ravagers (51-52) here until 54. The hand-ins at {area:1769}, the {area:2479} and {area:1997} that follow take you most of the way to 55. Or, with a group, run the {area:1417} dungeon or the {area:1584} dungeon instead."] = "Folge der Straße nach Nordosten zu {area:1767}. Die Wucherborkenschinder und -zerfetzer an der Ostseite des Waldes tragen jeweils ein {item:11503}; Zornklauengrizzlys und Teufelspfotenverheerer streifen für Talo durch denselben Wald, und ihre Organe sind für {npc:10920}.\nAls Nächstes kommen die Höhlenbehüter der Totenwaldfelle (53-54) und Rächer (54-55) in {area:1762}: Unter Stufe 54 jage hier weiter die Grizzlys und Verheerer (51-52), bis du 54 bist. Die folgenden Abgaben in {area:1769}, im {area:2479} und am {area:1997} bringen dich fast auf 55. Oder lauf stattdessen mit einer Gruppe den Dungeon {area:1417} oder den Dungeon {area:1584}.",
 	-- ["Follow the road north-east to {area:1767}. The Warpwood Moss Flayers and Shredders on the east side of the woods each carry a {item:11503}; Angerclaw Grizzlies and Felpaw Ravagers roam the same woods for Talo."] = "Folge der Straße nach Nordosten zum {area:1767}. Die Wucherborkenschinder und -schredder auf der Ostseite des Waldes tragen je einen {item:11503}; Wutklauengrizzlys und Teufelspfotenverheerer streifen für Talo durch denselben Wald.",
@@ -314,6 +342,7 @@ return {
 	-- ["From the {area:152}, follow the road east into the {zone:1422}. The Scarlet Crusade's tents stand just past Felstone Farm, between {area:199} and {area:200}. Torch the command tent with the {item:12814} and plant the Scourge banner. Careful: the Scarlets around the tents reach 54 and the Invokers cast: come in from the side nearest the command tent and leave the others be."] = "Vom {area:152} über die Straße nach Osten in die {zone:1422}. Das Zeltdorf der Schwarzen Kreuzzüger liegt direkt hinter Felstone Farm, zwischen {area:199} und {area:200}. Brenne das Befehlszelt mit dem {item:12814} nieder und pflanze das Banner der Scourge. Vorsicht: Die Schwarzen Kreuzzüger um die Zelte erreichen Stufe 54 und invokern: komme von der Seite heran, die dem Befehlszelt am nächsten ist, und lasse die anderen unberührt.",
 	-- ["From the {area:152}, follow the road east into the {zone:1422}. The Scarlet Crusade's tents stand just past Felstone Farm, between {area:199} and {area:200}. Torch the command tent with the {object:176092} and plant the Scourge banner. Careful: the Scarlets around the tents reach 54 and the Invokers cast: come in from the side nearest the command tent and leave the others be."] = "Folge vom {area:152} aus der Straße nach Osten in die {zone:1422}. Die Zelte des Scharlachroten Kreuzzugs stehen gleich hinter dem Hof der Felsteins, zwischen {area:199} und {area:200}. Zünde das Kommandozelt mit {object:176092} an und pflanz das Banner der Geißel auf. Vorsicht: Die Scharlachroten um die Zelte sind bis Stufe 54 und die Beschwörer wirken Zauber: Komm von der Seite, die dem Kommandozelt am nächsten ist, und lass die anderen in Ruhe.",
 	-- ["From {area:2268}'s flight master, fly to the {area:1497}."] = "Flieg vom Flugmeister der {area:2268} nach {area:1497}.",
+	-- ["He camps by the {area:202}, south-east of {area:200}."] = "Er lagert beim {area:202}, südöstlich von {area:200}.",
 	-- ["His next hunt, the Diseased Grizzlies (55-56), waits for the Plaguelands visit at about 58."] = "Seine nächste Jagd, die kranken Grizzlys (55-56), wartet auf den Besuch in den Pestländern mit etwa 58.",
 	-- ["Jadefire moonwell"] = "Mondbrunnen der Jadefeuersatyrn",
 	-- ["Keep Little Pamela: Pamela is in {area:2262}, visited again later."] = "Behalte Klein-Pamela: Pamela ist in {area:2262}, das du später noch einmal besuchst.",
@@ -364,6 +393,7 @@ return {
 	-- ["The bears roam the hills north and east of the {area:202}."] = "Die Bären streifen durch die Hügel nördlich und östlich vom {area:202}.",
 	-- ["The bears roam the hills north and east of the {area:202}. Below level 53.02, keep hunting them after the eighth: the hand-ins at the {area:202} take you to level 54. Or, with a group, run the {area:1417} dungeon or the {area:1584} dungeon instead."] = "Die Bären streifen durch die Hügel nördlich und östlich von {area:202}. Solange du unter Stufe 53,02 bist, jage sie nach dem achten weiter: Die Abgaben bei {area:202} bringen dich auf Stufe 54. Oder lauf stattdessen mit einer Gruppe den Dungeon {area:1417} oder den Dungeon {area:1584}.",
 	-- ["The book lies in the ruined inn of {area:2627}; the undead in the town are 54-56, so pull them one at a time.\nThe Large Termite Mounds stand all over the hills east of {area:2627}. Use the {item:15042} on each mound you pass."] = "Das Buch liegt im zerstörten Gasthaus von {area:2627}; die Untoten in der Stadt sind 54-56, also zieh sie einzeln.\nDie Großen Termitenhügel stehen überall auf den Hügeln östlich von {area:2627}. Benutze {item:15042} an jedem Hügel, an dem du vorbeikommst.",
+	-- ["The diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A {npc:10816} carries the outhouse key; {npc:10836} comes out when you open the outhouse and carries the cabinet key."] = "Das Tagebuch liegt im Bauernhaus, der Schrank steht drinnen und der Abort dahinter. Ein {npc:10816} trägt den Schlüssel zum Abort; {npc:10836} kommt heraus, wenn du den Abort öffnest, und trägt den Schlüssel zum Schrank.",
 	-- ["The succubus {npc:9518} waits in the middle of {area:1763}, beside the {npc:11020}."] = "Die Sukkubus {npc:9518} wartet in der Mitte von {area:1763}, neben {npc:11020}.",
 	-- ["The wolves roam the fields between Andorhal, {area:200} and the {area:202}. Finish them on the ride back east."] = "Die Wölfe streifen über die Felder zwischen Andorhal, {area:200} und {area:202}. Erledige sie auf dem Rückritt nach Osten.",
 	-- ["The {area:152}"] = "{area:152}",
@@ -391,8 +421,10 @@ return {
 	-- ["grind on {npc:7157}"] = "grinde {npc:7157}",
 	-- ["grind on {npc:8957}"] = "grinde {npc:8957}",
 	-- ["{area:190}'s Scarlets are level 58-60. Ride in to the high point marked on your map, look over the town, and get out."] = "Die Scharlachroten in {area:190} sind Stufe 58-60. Reite zum auf deiner Karte markierten Aussichtspunkt, sieh dir die Stadt an und verschwinde wieder.",
+	-- ["{area:200} farmhouse"] = "Bauernhaus von {area:200}",
 	-- ["{area:2627}: kill these as you meet them"] = "{area:2627}: Töte diese, wenn du ihnen begegnest",
 	-- ["{item:12565}, at the Jadefire moonwell"] = "{item:12565}, am Mondbrunnen der Jadefeuersatyrn",
+	-- ["{item:277959}, from the Felpaw wolves"] = "{item:277959}, von den Teufelspfotenwölfen",
 	-- ["{npc:10840}, at the graveyard's south end"] = "{npc:10840}, am Südende des Friedhofs",
 	-- ["{npc:11016}, below ground"] = "{npc:11016}, unterirdisch",
 	-- ["{npc:11018}, below ground"] = "{npc:11018}, unterirdisch",
@@ -405,8 +437,10 @@ return {
 	-- ["{npc:11613} stands east of the lumber camp; {npc:11611} guards the road north-east of {npc:11610}, toward {area:190}."] = "{npc:11613} steht östlich des Holzfällerlagers; {npc:11611} bewacht die Straße nordöstlich von {npc:11610}, Richtung {area:190}.",
 	-- ["{npc:1855}'s hunts are in the {zone:1423}: keep them for later."] = "{npc:1855}s Jagden sind in den {zone:1423}: Behalte sie für später.",
 	-- ["{npc:247473}'s {item:246683}, in your bags, digs up the Highborne Treasure Fragments: use it on the sands just east of the ruins, where the Makrinni Burrowers (50-51) dig, on the way north-east. The Burrowers and the buried caches there give fragments too."] = "Mit {npc:247473}s {item:246683} in deinen Taschen gräbst du Fragmente eines Hochgeborenenschatzes aus: Benutze es auf den Sand direkt östlich der Ruinen, wo die Makrinni-Buddler (50-51) graben, auf dem Weg nach Nordosten. Auch die Buddler und die vergrabenen Behälter dort liefern Fragmente.",
+	-- ["{npc:4485} is in the {object:172958}, {npc:3326} in the {object:172960}, and {npc:8659} in {object:172959}, upstairs in one of its tallest buildings."] = "{npc:4485} ist im {object:172958}, {npc:3326} im {object:172960}, und {npc:8659} in {object:172959}, oben in einem der höchsten Gebäude.",
 	-- ["{npc:8659} takes the ravasaur claws from Un'Goro; he stands in the {object:172960}, a short walk from the middle of the city."] = "{npc:8659} nimmt die Ravasaurusklauen aus Un'Goro an; er steht in {object:172960}, ein kurzer Weg von der Stadtmitte.",
 	-- ["{npc:8659}, the {object:172960}"] = "{npc:8659}, {object:172960}",
+	-- ["{npc:8659}: his payment goes back to {npc:8587}, on the flight out"] = "{npc:8659}: Seine Bezahlung geht zurück an {npc:8587}, beim Hinflug",
 	-- ["{npc:9529}, just west of the camp"] = "{npc:9529}, gleich westlich des Lagers",
 	-- ["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}, auf der Westseite des Refugiums",
 	-- ["{npc:9996}'s kitten"] = "{npc:9996}s Kätzchen",
@@ -415,5 +449,7 @@ return {
 	-- ["{quest:5210} goes to {area:2268}: keep it for later."] = "{quest:5210} führt zur {area:2268}: Behalte sie für später.",
 	-- ["{quest:5408}: the {area:2627} undead drop them while you wear the {item:12846}"] = "{quest:5408}: Die Untoten in {area:2627} lassen sie fallen, während du {item:12846} trägst",
 	-- ["{quest:8470}, a rare drop"] = "{quest:8470}, eine seltene Beute",
+	-- ["{zone:1447} is a short flight from {zone:1454}: its quests are 51-55, at your level now."] = "{zone:1447} ist ein kurzer Flug von {zone:1454}: seine Quests sind 51-55, jetzt auf deinem Level.",
+	-- ["{zone:1448} is next: fly by way of {area:1237}, where {npc:8587} takes {npc:8659}'s payment, then on to {area:431}."] = "{zone:1448} ist als Nächstes: flieg über {area:1237}, wo {npc:8587} {npc:8659}'s Bezahlung annimmt, und dann weiter nach {area:431}.",
 	-- ["{zone:1452}'s quests are 55-58. Below 55 after {npc:9996}'s hand-ins? {area:1762}'s Deadwood furbolgs (53-55) are at your level and on your way north to {area:1769}'s tunnel: kill them until level 55. Every kill also raises your Timbermaw reputation. Careful: the Den Watchers and Avengers call nearby allies once below half health and run off for help when nearly dead: pull one at a time from the village's edge. This is a long top-up for a player who follows only this route. Or, with a group, run the {area:1584} dungeon or the {area:1417} dungeon instead."] = "Die Quests in {zone:1452} sind Stufe 55-58. Nach den Abgaben bei {npc:9996} noch unter 55? Die Furbolgs der Totenwaldfelle (53-55) in {area:1762} haben deine Stufe und liegen auf deinem Weg nach Norden zum Tunnel von {area:1769}: Töte sie bis Stufe 55. Jeder Kill erhöht auch deinen Ruf bei der Holzschlundfeste. Vorsicht: Die Höhlenbehüter und Rächer rufen unter halber Gesundheit Verbündete in der Nähe und fliehen kurz vor dem Tod, um Hilfe zu holen: Zieh sie einzeln vom Dorfrand. Das ist ein langes Auffüllen für jemanden, der nur dieser Route folgt. Oder lauf mit einer Gruppe stattdessen den Dungeon {area:1584} oder den Dungeon {area:1417}.",
 }

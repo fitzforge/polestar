@@ -54,21 +54,23 @@ return {
 	["for Helgrum in {area:75}, around level 42"] = "pour Helgrum l'Agile à {area:75}, vers le niveau 42",
 	-- {npc:6868} Jarkal Mossmeld
 	["{npc:6868}, inside"] = "{npc:6868}, à l'intérieur",
+	-- {npc:269647} Mus'hale · {area:345} Agmond's End
+	["{npc:269647}: Dustbelcher ogres east of {area:345}"] = "",
 
 	-- Step 9: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["Lesser Rock Elementals"] = "Elémentaires de roche inférieurs ({npc:2735})",
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {npc:6868} Jarkal Mossmeld
 	-- plural, as words: Rock Elemental Shards = {item:7848} Rock Elemental Shard
-	["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Les petits élémentaires errent dans la plaine entre {area:340} et le camp de {npc:2921}, sur la route du retour vers l'est. Chaque élémentaire de roche de la zone peut laisser tomber les Éclats d'élémentaire de roche de {npc:6868}.",
+	-- was: ["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Les petits élémentaires errent dans la plaine entre {area:340} et le camp de {npc:2921}, sur la route du retour vers l'est. Chaque élémentaire de roche de la zone peut laisser tomber les Éclats d'élémentaire de roche de {npc:6868}."
+	["The small elementals (37-39) drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "",
 
 	-- Step 11: Badlands: kill these as you meet them
 	-- {zone:1418} Badlands
 	["{zone:1418}: kill these as you meet them"] = "{zone:1418} : tuez-les au passage",
-	-- {area:1878} The Dustbowl · {zone:1418} Badlands · {npc:2817} Rigglefuzz
-	-- plural, as words: Elder Crag Coyotes = {npc:2729} Elder Crag Coyote · Giant Buzzards = {npc:2831} Giant Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
-	-- was: ["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely."] = "Les Anciens coyotes des rochers et les Busards géants parcourent le bassin au sud de {area:1878}. Les coyotes lâchent à la fois les mâchoires et les crocs ; les Busards géants lâchent les gésiers. Attention : des Mirages malveillants (42, élites) errent dans {zone:1418} : tenez-vous loin d'eux.\nAttention : les Busards géants sont de niveau 39-41, et ceux de 41 ont deux niveaux de plus que vous au 39 : choisissez ceux de 39 et 40 et attirez-les un par un. Les Busards (37) que vous tuerez plus tard pour les ailes de {npc:2817} lâchent aussi des gésiers, plus rarement."
-	["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely.\nCareful: Zaricotl (55, a rare buzzard) circles over the {zone:1418} too: if you see him, keep away."] = "",
+	-- {area:1878} The Dustbowl · {zone:1418} Badlands
+	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Rabid Crag Coyotes = {npc:2730} Rabid Crag Coyote · Giant Buzzards = {npc:2831} Giant Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
+	["Crag Coyotes (35-36) and Buzzards (37-39) roam the central plains south-east of the {area:1878}, avoiding the higher Rabid Crag Coyotes (42-43) and Giant Buzzards (39-41). Coyotes drop both the jawbones and the fangs; the Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "",
 
 	-- Step 12: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
@@ -83,26 +85,32 @@ return {
 
 	-- Step 14: Stonevault troggs
 	["Stonevault troggs"] = "Troggs Stonevault",
-	-- {area:1877} Valley of Fangs · {area:345} Agmond's End · {npc:2817} Rigglefuzz
-	["The Stonevault troggs dig around the cave mouths south of the {area:1877}, on the way north from {area:345}; the Bonesnappers and Shamans drop the flakes. The Buzzards for {npc:2817}'s wings circle the hills between the {area:1877} and {area:345}."] = "Les troggs Stonevault creusent autour des entrées de grottes au sud de la {area:1877}, sur le chemin du nord depuis {area:345} ; les Brise-os et les Chamans lâchent les éclats. Les busards, pour les ailes de {npc:2817}, tournoient au-dessus des collines entre la {area:1877} et {area:345}.",
+	-- {area:345} Agmond's End · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs
+	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Starving Buzzards = {npc:2829} Starving Buzzard
+	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare). Starving Buzzards (35-37) for {npc:2817}'s wings circle the eastern hills north-east of the {area:1877}."] = "",
 
-	-- Step 15: Valley of Fangs
+	-- Step 15: Supplies and Studies
+	-- {area:1877} Valley of Fangs · {item:278515} Mus'hale's Stolen Supplies
+	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
+	["South-east of the {area:1877}, Dustbelcher Ogres (38-39) camp in the canyon: kill them for {item:278515} and take rubbings from the stone etchings nearby."] = "",
+
+	-- Step 16: Valley of Fangs
 	-- {area:1517} Uldaman · {area:1877} Valley of Fangs · {npc:2817} Rigglefuzz · {npc:4618} Martek the Exiled
 	["The road north to {area:1517} runs through the {area:1877}: {npc:2817} and {npc:4618} take the wings and the flakes on the way."] = "La route du nord vers {area:1517} traverse la {area:1877} : {npc:2817} et {npc:4618} prennent les ailes et les éclats au passage.",
 	-- {area:2240} Mirage Raceway · {area:484} Freewind Post · {zone:1446} Tanaris
 	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "pour Fizzle à {area:2240}, sur le chemin de {area:484} à {zone:1446}, vers le niveau 43",
 
-	-- Step 16: Ancient Chest
+	-- Step 17: Ancient Chest
 	-- {area:1517} Uldaman · {zone:1418} Badlands · {npc:2932} Magregan Deepshadow
 	-- plural, as words: Obsidian Golems = {npc:4872} Obsidian Golem · Shadowforge Diggers = {npc:4846} Shadowforge Digger
 	["Keep north on the road to {area:1517}'s entrance, in the north of the {zone:1418}: the chest lies just inside the cave mouth. {npc:2932} and the Obsidian Golems (38) stand beside it and Shadowforge Diggers (35-36) work the tunnel, all elite: keep your group together."] = "Continuez vers le nord par la route jusqu'à l'entrée d'{area:1517}, dans le nord des {zone:1418} : le coffre se trouve juste à l'entrée de la grotte. {npc:2932} et les Golems d'obsidienne (38) se tiennent à côté, et des Terrassiers Ombreforge (35-36) creusent le tunnel, tous élites : restez groupés.",
 	["Below ground"] = "Sous terre",
 
-	-- Step 17: Agmond's End
+	-- Step 18: Agmond's End
 	-- {area:1877} Valley of Fangs
 	["Head back south down the road, past the {area:1877}."] = "Redescendez la route vers le sud, en passant {area:1877}.",
 
-	-- Step 18: The Dustbowl
+	-- Step 19: The Dustbowl
 	-- {npc:2921} Lotwil Veriatus
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["North-west across the basin to {npc:2921}'s camp. Short of Jarkal's shards? The Lesser Rock Elementals (37) on the flats west of the camp drop them about one kill in five."] = "Traversez le bassin vers le nord-ouest jusqu'au camp de {npc:2921}. Il vous manque des éclats pour Jarkal ? Les Elémentaires de roche inférieurs (37) dans la plaine à l'ouest du camp en lâchent environ une fois sur cinq.",
@@ -110,18 +118,21 @@ return {
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it."] = "L'étude suivante de {npc:2921} demande des brassards des Elémentaires de roche supérieurs (42-44), dans les ravins du sud-ouest, bien au-dessus de vous : laissez-la.",
 
-	-- Step 19: Kargath
+	-- Step 20: Kargath
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar
 	["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "Retournez vers l'ouest à {area:340}. {npc:5394} se tient au niveau supérieur de {area:340}, bien au-dessus du maître de vol : montez par les rampes, la flèche ne distingue pas les niveaux.",
-	-- {area:340} Kargath · {object:3202} Grom'gol (no name in this language: may be words) · {zone:1458} Undercity · {npc:4486} Genavie Callow
-	["The next guide flies from {area:340} to {object:3202}; Warriors, Paladins, Rogues, Priests, Mages and Warlocks go by the {zone:1458} first, for their training and {npc:4486}."] = "",
+	-- {area:340} Kargath · {object:3202} Grom'gol (no name in this language: may be words)
+	-- was: ["The next guide flies from {area:340} to {object:3202}."] = "Le prochain guide prend un vol de {area:340} pour {object:3202}."
+	["The next guide flies from {area:340} to {object:3202}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Every rock elemental in the {zone:1418} drops {npc:6868}'s shards: the Lesser Rock Elementals (37) on the flats west of {npc:2921}'s camp are the safe ones, about one kill in five. Only the Greater Rock Elementals (42-44, well above you) in the south-western gulches drop {npc:2921}'s bracers, also about one kill in five: pull one at a time and rest between fights, or leave them. Keep killing coyotes and buzzards you still need on the way."] = "Tous les élémentaires de roche des {zone:1418} lâchent les éclats de {npc:6868} : les Élémentaires de roche inférieurs (37), sur les plaines à l'ouest du camp de {npc:2921}, sont les plus sûrs, environ une fois sur cinq. Seuls les Élémentaires de roche supérieurs (42-44, bien au-dessus de vous) dans les ravins du sud-ouest lâchent les brassards de {npc:2921}, également environ une fois sur cinq : attirez-les un par un et reposez-vous entre les combats, ou laissez-les. Continuez à tuer en chemin les coyotes et les busards qui vous manquent encore.",
 	-- ["Keep north on the road; the chest lies in the {area:1517} dig site, at the foot of the ruins north-west of the road."] = "Continuez vers le nord sur la route ; le coffre se trouve sur le site de fouilles d'{area:1517}, au pied des ruines au nord-ouest de la route.",
 	-- ["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth."] = "Les Anciens coyotes des rochers et les Busards géants parcourent le bassin au sud de {area:1878}. Les coyotes lâchent à la fois les mâchoires et les crocs ; les Busards géants lâchent les gésiers. Attention : des Mirages malveillants (42, élites) errent dans {zone:1418} : tenez-vous loin d'eux.",
 	-- ["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely."] = "Les Anciens coyotes des rochers et les Busards géants parcourent le bassin au sud de {area:1878}. Les coyotes lâchent à la fois les mâchoires et les crocs ; les Busards géants lâchent les gésiers. Attention : des Mirages malveillants (42, élites) errent dans {zone:1418} : tenez-vous loin d'eux.\nAttention : les Busards géants sont de niveau 39-41, et ceux de 41 ont deux niveaux de plus que vous au 39 : choisissez ceux de 39 et 40 et attirez-les un par un. Les Busards (37) que vous tuerez plus tard pour les ailes de {npc:2817} lâchent aussi des gésiers, plus rarement.",
+	-- ["The Stonevault troggs dig around the cave mouths south of the {area:1877}, on the way north from {area:345}; the Bonesnappers and Shamans drop the flakes. The Buzzards for {npc:2817}'s wings circle the hills between the {area:1877} and {area:345}."] = "Les troggs Stonevault creusent autour des entrées de grottes au sud de la {area:1877}, sur le chemin du nord depuis {area:345} ; les Brise-os et les Chamans lâchent les éclats. Les busards, pour les ailes de {npc:2817}, tournoient au-dessus des collines entre la {area:1877} et {area:345}.",
 	-- ["The next guide flies from {area:340} to {object:3202}."] = "Le prochain guide prend un vol de {area:340} pour {object:3202}.",
+	-- ["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Les petits élémentaires errent dans la plaine entre {area:340} et le camp de {npc:2921}, sur la route du retour vers l'est. Chaque élémentaire de roche de la zone peut laisser tomber les Éclats d'élémentaire de roche de {npc:6868}.",
 	-- ["Theldurin sits among the dwarven ruins at {area:345}, south of the {area:1877}."] = "Theldurin l’Egaré se trouve parmi les ruines naines de {area:345}, au sud de la {area:1877}.",
 	-- ["{area:1878}: kill these as you meet them"] = "{area:1878} : tuez-les au passage",
 	-- ["{npc:2920}: only if you carry {item:2868} ({skill:164} or the Auction House)"] = "{npc:2920} : seulement si vous avez {item:2868} ({skill:164} ou l'hôtel des ventes)",

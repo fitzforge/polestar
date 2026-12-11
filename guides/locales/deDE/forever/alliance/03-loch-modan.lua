@@ -48,6 +48,10 @@ return {
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "Geh den Damm entlang nach Osten, die östliche Rampe hinunter und dann am Fuß des Damms auf der Landseite zurück nach Westen: Zwei Pioniere der Dunkeleisenzwerge bewachen das Fass. Töte sie und öffne dann das Fass: Es beendet diese Quest und startet die nächste.",
 
+	-- Step 10: Stonewrought Dam
+	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
+	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
+
 	-- Step 11: The loch
 	["The loch"] = "Der See",
 	-- {object:665289} Discarded Fishing Toolbox · {area:144} Thelsamar · {item:278051} Monogrammed Silver Hair Clip
@@ -119,9 +123,12 @@ return {
 	-- Step 24: Mountaineer Ylva
 	-- {npc:269185} Headsplitter · {zone:1418} Badlands
 	-- plural, as words: Stonevault Cave Hunters = {npc:4856} Stonevault Cave Hunter
-	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Südlich von Thelsamar liegt Ylva tot im Eingang einer Trogg-Höhle. Nimm ihr Banner, stell es neben ihr auf und halte die Stellung: Troggs kommen in Wellen von beiden Seiten, danach {npc:269185}.\nVorsicht: Stonevault-Höhlenjäger (36, Elite) halten den Pass direkt südlich von Ylva, Richtung {zone:1418}: Bleib beim Banner und jag den Troggs nicht nach Süden hinterher.",
+	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "",
 	-- {item:253247} Banner of Ironforge · {npc:269185} Headsplitter
-	["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "{item:253247}: stelle es neben Ylva auf, dann halte die Stelle, bis {npc:269185} kommt",
+	-- was: ["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "{item:253247}: stelle es neben Ylva auf, dann halte die Stelle, bis {npc:269185} kommt"
+	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "",
+	-- {npc:269185} Headsplitter
+	["{npc:269185}, pulled north away from the pass"] = "",
 
 	-- Step 25: The tunnel post
 	["The tunnel post"] = "Der Tunnelposten",
@@ -433,6 +440,8 @@ return {
 	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Zurück nach {area:442} für die südlichen Runden durch {zone:1439}: der Greif nach {zone:1453}, dann das Boot vom Hafen. Ruhestein bereit (seit dem ersten Besuch in {zone:1439} in {area:442} gebunden)? Benutze ihn stattdessen: Diese Schritte fallen weg, sobald du in {zone:1439} bist.",
 	-- ["Back toward town, swim east from the bridge into {area:68}; the chest lies on the lake bed beside a sunken boat. Murloc Flesheaters and Tidecallers line the south shore around it: any of them can carry a {item:1467}."] = "Zurück Richtung Stadt, schwimm von der Brücke nach Osten in {area:68}; die Truhe liegt auf dem Seegrund neben einem gesunkenen Boot. Murloc Flesheaters und Tidecallers säumen das Südufer um sie herum: Jeder von ihnen kann einen {item:1467} tragen.",
 	-- ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "Keine Defias-Bruderschaft von Wiley (sie beginnt mit dem Brief von {npc:234} in {zone:1436}): Überspring {zone:1436}. Folge der Straße von {area:87} nach Norden nach {zone:1453}: {npc:466} sitzt auf seinem Pferd am fernen Ende der Brücke vor dem Haupttor. Danach zu den Greifen im {object:2096}, zurück nach {area:69}.",
+	-- ["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Südlich von Thelsamar liegt Ylva tot im Eingang einer Trogg-Höhle. Nimm ihr Banner, stell es neben ihr auf und halte die Stellung: Troggs kommen in Wellen von beiden Seiten, danach {npc:269185}.\nVorsicht: Stonevault-Höhlenjäger (36, Elite) halten den Pass direkt südlich von Ylva, Richtung {zone:1418}: Bleib beim Banner und jag den Troggs nicht nach Süden hinterher.",
+	-- ["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "{item:253247}: stelle es neben Ylva auf, dann halte die Stelle, bis {npc:269185} kommt",
 	-- ["{npc:261} guards the bridge on this road east, past the {area:91}: {npc:240}'s {quest:35}, from your walk through {area:87}, goes to him."] = "{npc:261} bewacht die Brücke an dieser Straße nach Osten, hinter dem {area:91}: {quest:35} von {npc:240}, von deinem Weg durch {area:87}, geht zu ihm.",
 	-- ["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}."] = "{npc:332} ist oben im SI:7-Gebäude in {object:2100}: Die Treppe ist zuerst schwer zu sehen. {npc:466} sitzt auf seinem Pferd am fernen Ende der Brücke vor dem Haupttor, danach zurück zu den Greifen im {object:2096}.",
 	-- ["{npc:341}: {quest:98386}, for your next Redridge visit"] = "{npc:341}: {quest:98386}, für deinen nächsten Besuch in Rotkammgebirge",

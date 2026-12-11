@@ -44,23 +44,24 @@ return {
 	-- Step 8: Valley of Fangs
 	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618} et {npc:2817} campent ensemble dans {area:1877}, au milieu des {zone:1418}.",
+	-- {area:345} Agmond's End · {zone:1418} Badlands
+	["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "",
 	["The clams lie on Stranglethorn's north-west coast, in the next guide: keep it"] = "Les palourdes se trouvent sur la côte nord-ouest de Strangleronce, dans le guide suivant : gardez-la",
 
 	-- Step 9: Agmond's End
-	["The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south."] = "Le squelette abîmé se trouve juste à l'est des ogres, en bordure du camp des troggs Cavepierre ; les Briseurs d'os et les Chamans alentour lâchent les éclats. Theldurin est assis près du camp en ruine plus au sud.",
+	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {zone:1418} Badlands
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "",
+	-- {quest:739} Murdaloc · {zone:1418} Badlands
+	["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "",
 
-	-- Step 10: Agmond's End: kill these as you meet them
+	-- Step 10: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
-	["{area:345}: kill these as you meet them"] = "{area:345} : tuez-les au passage",
-	-- {quest:739} Murdaloc · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
-	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
-	["Buzzards circle the plain to the east. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nThe battered skeleton lies at the edge of the Stonevault trogg camp; {quest:739}, Agmond's killer, walks among the Bonesnappers.\nCareful: the Stonevault Bonesnappers are 39-40 and the Shamans 40-41, a level or two over you here: pull them from the camp's edge, one at a time.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Des busards tournoient au-dessus de la plaine à l'est. Attention : les Marteleurs, Chamans et Chasseurs de wyrms Crache-poussières (40-43) campent loin au sud-ouest : laissez-les.\nLe squelette abîmé se trouve en bordure du camp des troggs Cavepierre ; {quest:739}, le meurtrier d'Agmond, rôde parmi les Briseurs d'os.\nAttention : les Briseurs d'os Cavepierre sont de niveau 39-40 et les Chamans 40-41, un ou deux niveaux au-dessus de vous ici : attirez-les depuis la bordure du camp, un par un.\nAttention : les Seigneurs Crache-poussières sont de niveau 44-45. Ils utilisent {spell:5242} et {spell:1160}, et sous 50 % de vie ils appellent à l'aide les alliés dans un rayon de 15 m. Sept d'entre eux se tiennent à environ 750 m au sud de {area:340}.",
+	["Buzzards east of {area:345}"] = "",
+	-- {area:345} Agmond's End · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
+	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
+	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "",
 	-- {item:7847} Buzzard Gizzard · {area:345} Agmond's End
 	["{item:7847}, if you still need one: the Buzzards east of {area:345} drop it only rarely"] = "{item:7847}, s'il vous en manque encore un : les busards à l'est de {area:345} ne le lâchent que rarement",
-	-- {quest:739} Murdaloc · {zone:1418} Badlands
-	["{quest:739} himself (42) walks among the Bonesnappers: leave him for the later {zone:1418} guide at 43, and kill the Bonesnappers for this quest now."] = "{quest:739} en personne (42) rôde parmi les Briseurs d'os : laissez-le pour le guide ultérieur des {zone:1418}, au niveau 43, et tuez maintenant les Briseurs d'os pour cette quête.",
-	-- {item:278402} Unstudied Artifact
-	["{item:278402}, from the Shadowforge diggers and the Bonesnappers"] = "{item:278402}, sur les terrassiers Ombreforge et les Briseurs d'os",
 
 	-- Step 11: Theldurin the Lost
 	-- {area:1517} Uldaman
@@ -90,10 +91,8 @@ return {
 	["{item:4631}; below ground"] = "{item:4631} ; sous terre",
 
 	-- Step 16: Valley of Fangs
-	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:4618} and {npc:2817} camp in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:4618} et {npc:2817} campent dans la {area:1877}, sur la route entre {area:1517} et {area:345}.",
-	-- {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1446} Tanaris
-	["For {npc:4454} at the {area:2240}: the {zone:1446} guide passes him at 45, keep it"] = "Pour {npc:4454} à la {area:2240} : le guide de {zone:1446} passe le voir au niveau 45, gardez-la",
+	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
+	["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
 
 	-- Step 17: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -122,6 +121,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A {npc:217590} crawls about the {area:596}: catch one with the tool from {npc:217412}'s Entomology Starter Kit."] = "Un {npc:217590} rampe dans {area:596} : attrapez-en un avec l'outil du kit d'entomologiste débutant de {npc:217412}.",
+	-- ["Buzzards circle the plain to the east. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nThe battered skeleton lies at the edge of the Stonevault trogg camp; {quest:739}, Agmond's killer, walks among the Bonesnappers.\nCareful: the Stonevault Bonesnappers are 39-40 and the Shamans 40-41, a level or two over you here: pull them from the camp's edge, one at a time.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Des busards tournoient au-dessus de la plaine à l'est. Attention : les Marteleurs, Chamans et Chasseurs de wyrms Crache-poussières (40-43) campent loin au sud-ouest : laissez-les.\nLe squelette abîmé se trouve en bordure du camp des troggs Cavepierre ; {quest:739}, le meurtrier d'Agmond, rôde parmi les Briseurs d'os.\nAttention : les Briseurs d'os Cavepierre sont de niveau 39-40 et les Chamans 40-41, un ou deux niveaux au-dessus de vous ici : attirez-les depuis la bordure du camp, un par un.\nAttention : les Seigneurs Crache-poussières sont de niveau 44-45. Ils utilisent {spell:5242} et {spell:1160}, et sous 50 % de vie ils appellent à l'aide les alliés dans un rayon de 15 m. Sept d'entre eux se tiennent à environ 750 m au sud de {area:340}.",
 	-- ["Fly to Theramore"] = "Volez jusqu'à Theramore",
 	-- ["Fly to {area:150}"] = "Prendre un vol pour {area:150}",
 	-- ["Follow the road north to {area:608}."] = "Suivez la route vers le nord jusqu'à {area:608}.",
@@ -129,6 +129,7 @@ return {
 	-- ["Follow the road south to {area:2407}."] = "Suivez la route vers le sud jusqu'à {area:2407}.",
 	-- ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the wreck."] = "Suivez la route vers l'ouest à travers le nord de {zone:1443} jusqu'aux ruines d'{area:2405}. La tour d'{npc:11863} se dresse sur la colline, sur le chemin de l'épave.",
 	-- ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}; the wrecked ship's chest lies on the shore just west of them."] = "Suivez la route vers l'ouest à travers le nord de {zone:1443} jusqu'aux ruines d'{area:2405} ; le coffre du navire échoué se trouve sur le rivage, juste à l'ouest.",
+	-- ["For {npc:4454} at the {area:2240}: the {zone:1446} guide passes him at 45, keep it"] = "Pour {npc:4454} à la {area:2240} : le guide de {zone:1446} passe le voir au niveau 45, gardez-la",
 	-- ["Greater Rock Elementals"] = "Elémentaires de roche supérieurs",
 	-- ["Head north-east to the dwarven ruins in the north of the {zone:1418}; the chest sits among the Shadowforge dwarves. {npc:2745} nearby is elite: give him room."] = "Allez au nord-est jusqu'aux ruines naines au nord des {zone:1418} ; le coffre se trouve parmi les nains Ombreforge. {npc:2745}, tout près, est un élite : gardez vos distances.",
 	-- ["Hearth to {area:2101}"] = "Pierre de foyer vers {area:2101}",
@@ -155,7 +156,7 @@ return {
 	-- ["The Shadowforge dwarves camp just north of the digsite; the crumpled map lies among their tents. Tunnelers and Darkweavers carry Ryedol's pick. Crag Coyotes roam the slopes around it."] = "Les nains Ombreforge campent juste au nord du site de fouilles ; la carte froissée se trouve parmi leurs tentes. Les Tunneliers Ombreforge et les Tisseurs d'ombre Ombreforge portent la pioche de Ryedol. Des Coyotes des rochers parcourent les pentes alentour.",
 	-- ["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower; Karnitol's satchel lies on the sea floor off it, and any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "Les nagas Ondulame tiennent la côte nord-ouest au nord de la tour d'{npc:11863} ; la sacoche de Karnitol gît au fond de la mer, au large, et n'importe quel naga peut lâcher la clé en or de Rackmore. Nagez jusqu'à {area:2406}, au large de la pointe nord, et utilisez la {item:15766} sur la {object:177673} : {npc:12369} (38) surgit ; tuez-le pour le {quest:6027}.",
 	-- ["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower; Karnitol's satchel lies on the sea floor off it. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "Les nagas Ondulame tiennent la côte nord-ouest au nord de la tour d'{npc:11863} ; la sacoche de Karnitol gît au fond de la mer, au large. Nagez jusqu'à {area:2406}, au large de la pointe nord, et utilisez la {item:15766} sur la {object:177673} : {npc:12369} (38) surgit ; tuez-le pour le {quest:6027}.",
-	-- ["The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south."] = "Le squelette de nain décrépi se trouve juste à l'est des ogres, en bordure du camp des troggs Cavepierre ; les Briseurs d'os Cavepierre et les Chamans Cavepierre alentour lâchent les flocons. Theldurin est assis près du camp en ruine plus au sud.",
+	-- ["The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south."] = "Le squelette abîmé se trouve juste à l'est des ogres, en bordure du camp des troggs Cavepierre ; les Briseurs d'os et les Chamans alentour lâchent les éclats. Theldurin est assis près du camp en ruine plus au sud.",
 	-- ["The demons gather at the {area:602} in southern {zone:1443}: felhounds (Mana Eaters, Mage and Ley Hunters), Nether Maidens and Sisters, and Doomwarder Captains around the pit."] = "Les démons se rassemblent à {area:602}, au sud de {zone:1443} : gangrechiens (Mange-mana, Chasseurs de mages et Chasseurs Ley), Vierges du néant et Sœurs du néant, et Capitaines de la Garde funeste autour de la fosse.",
 	-- ["The demons gather at the {area:602} in southern {zone:1443}: felhounds (Mana Eaters, Mage and Ley Hunters), Nether Maidens and Sisters, and Doomwarder Captains around the pit.\nCareful: Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "Les démons se rassemblent au {area:602}, dans le sud de {zone:1443} : des chiens corrompus (Mange-mana, Chasseurs de mages et Chasseurs Ley), des Vierges du néant et des Sœurs du néant, et des Capitaines de la Garde funeste autour de la fosse.\nAttention : la plupart des monstres ici suivent des trajets de patrouille : vous pouvez facilement attirer des monstres en plus.",
 	-- ["The flight master stands by the gate of {area:514}; {npc:5083} and {npc:4964} are inside the citadel."] = "Le maître de vol se tient près de la porte de {area:514} ; {npc:5083} et {npc:4964} sont dans la citadelle.",
@@ -175,9 +176,11 @@ return {
 	-- ["for {npc:5637} in {zone:1455}: keep it"] = "pour {npc:5637} à {zone:1455} : gardez-la",
 	-- ["only if you carry {item:2868} (a blacksmith's craft)"] = "seulement si vous avez des {item:2868} (fabriqués par un forgeron)",
 	-- ["{area:144} flight master"] = "Maître de vol de {area:144}",
+	-- ["{area:345}: kill these as you meet them"] = "{area:345} : tuez-les au passage",
 	-- ["{area:598}: kill these as you meet them"] = "{area:598} : tuez-les au passage",
 	-- ["{item:15766}, on the {object:177673}"] = "{item:15766}, sur la {object:177673}",
 	-- ["{item:15881}, from the Slitherblade naga"] = "{item:15881}, sur les nagas Ondulame",
+	-- ["{item:278402}, from the Shadowforge diggers and the Bonesnappers"] = "{item:278402}, sur les terrassiers Ombreforge et les Briseurs d'os",
 	-- ["{item:5797} on the way"] = "{item:5797} en chemin",
 	-- ["{item:7337} Elementals roam south-east of Lotwil; Giant Buzzards and Elder Crag Coyotes share the plain to their west."] = "Les Elémentaires de roche ({item:7337}) rôdent au sud-est de Lotwil ; des Busards géants et des Anciens coyotes des rochers occupent la plaine à leur ouest.",
 	-- ["{npc:11626}'s caravan stops on the road east of {area:606}. Take the quest and walk with the kodos past the {area:602}, killing the demons that jump them; talk to {npc:11596} at his camp east of the {area:596} afterwards."] = "La caravane de {npc:11626} s'arrête sur la route à l'est de {area:606}. Prenez la quête et accompagnez les kodos après {area:602}, en tuant les démons qui les attaquent ; parlez ensuite à {npc:11596}, à son camp à l'est de {area:596}.",
@@ -192,6 +195,7 @@ return {
 	-- ["{npc:2920}, beside {npc:2921}, trades for {item:2868}, a blacksmith's craft: this step shows only when you carry a pair."] = "{npc:2920}, à côté de {npc:2921}, fait un échange contre des {item:2868}, un objet de forgeron : cette étape n'apparaît que si vous en portez une paire.",
 	-- ["{npc:2921}'s last test is optional: five {item:4628}, which only the Greater Rock Elementals (42-44) in the south-western gulches drop, about one kill in five, well above your level. Take it only if you can handle them one at a time; otherwise hand in the slabs and move on."] = "La dernière épreuve de {npc:2921} est facultative : cinq {item:4628}, que seuls les Élémentaires de roche supérieurs (42-44) des ravins du sud-ouest lâchent, environ une fois sur cinq, bien au-dessus de votre niveau. Ne la prenez que si vous pouvez les affronter un par un ; sinon, rendez les plaques et passez à la suite.",
 	-- ["{npc:2921}'s next test needs crafted gear: skip it."] = "Le test suivant de {npc:2921} demande de l'équipement fabriqué : passez-le.",
+	-- ["{npc:4618} and {npc:2817} camp in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:4618} et {npc:2817} campent dans la {area:1877}, sur la route entre {area:1517} et {area:345}.",
 	-- ["{npc:4964}, on the top floor"] = "{npc:4964}, au dernier étage",
 	-- ["{npc:5083}, on the top floor"] = "{npc:5083}, au dernier étage",
 	-- ["{npc:5638}'s next task, {item:6245}, is a drop on the far coast: skip it."] = "La tâche suivante de {npc:5638}, {item:6245}, est un butin sur la côte lointaine : passez-la.",
@@ -199,4 +203,5 @@ return {
 	-- ["{npc:6019} stands at the edge of the {area:596}, south-west of {area:2407}; {object:176751} lie among the skeletons."] = "{npc:6019} se tient en bordure de {area:596}, au sud-ouest de {area:2407} ; des {object:176751} gisent parmi les squelettes.",
 	-- ["{npc:6019} stands at the edge of the {area:596}, south-west of {area:2407}; {object:176751} lie among the skeletons. A {npc:217590} crawls about the graveyard: catch one with the Entomology Starter Kit, then tick it off."] = "{npc:6019} se tient en bordure de {area:596}, au sud-ouest de {area:2407} ; des {object:176751} gisent parmi les squelettes. Un {npc:217590} rampe dans le cimetière : attrapez-en un avec le Entomology Starter Kit, puis cochez-le.",
 	-- ["{object:177787} lies beside {object:35251}. His silver key drops from the Drysnap crabs around the wreck; the golden one comes from the Slitherblade naga on the north-west coast, next."] = "{object:177787} se trouve à côté de {object:35251}. Sa clé en argent est lâchée par les crabes Claquesec autour de l'épave ; la clé en or provient des nagas Ondulame de la côte nord-ouest, ensuite.",
+	-- ["{quest:739} himself (42) walks among the Bonesnappers: leave him for the later {zone:1418} guide at 43, and kill the Bonesnappers for this quest now."] = "{quest:739} en personne (42) rôde parmi les Briseurs d'os : laissez-le pour le guide ultérieur des {zone:1418}, au niveau 43, et tuez maintenant les Briseurs d'os pour cette quête.",
 }

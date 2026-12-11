@@ -10,121 +10,106 @@ return {
 	-- {area:392} Ratchet · {zone:1454} Orgrimmar · {zone:1458} Undercity
 	["{area:392}, {zone:1454} and the {zone:1458}, then into the Plaguelands."] = "{area:392}, {zone:1454} e {zone:1458}, depois para as Terras Pestilentas.",
 
-	-- Step 1: Fly to Ratchet
-	-- {area:392} Ratchet
-	["Fly to {area:392}"] = "Voe para {area:392}",
-
-	-- Step 2: Liv Rizzlefix
-	-- {area:392} Ratchet · {object:149036} Marvon's Chest
-	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "A oficina de Liv fica no extremo norte das docas de {area:392}; {object:149036} está lá dentro.",
-	["Inside"] = "Lá dentro",
-
-	-- Step 3: Islen Waterseer
-	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
-	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
-	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "A Água Purificada vai para o {area:2479} em {zone:1448}: guarde-a para depois.",
-
-	-- Step 4: Fly to Orgrimmar
+	-- Step 1: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "Voe para {area:1637}",
-	-- {area:392} Ratchet
-	["{area:392} flight master"] = "Mestre de voo de {area:392}",
 
-	-- Step 5: Jes'rimon
+	-- Step 2: Jes'rimon
+	-- {zone:1454} Orgrimmar · {zone:1448} Felwood · {zone:1456} Thunder Bluff
+	["Hearth back to {zone:1454} (bound on the {zone:1448} guide), or fly from {zone:1456} if your Hearthstone is cooling down."] = "",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag (no name in this language: may be words)
 	["{npc:8659}, upstairs in {object:172959}"] = "",
 
-	-- Step 6: Orgrimmar
+	-- Step 3: Orgrimmar
 	-- {npc:15188} Cenarion Emissary Blackhoof · {object:172982} Valley of Strength (no name in this language: may be words) · {zone:1451} Silithus
 	["{npc:15188}, {object:172982}: keep it for {zone:1451}"] = "",
 
-	-- Step 7: Zilzibin Drumlore
+	-- Step 4: Zilzibin Drumlore
 	-- {npc:7010} Zilzibin Drumlore
 	["{npc:7010} works in the Drag."] = "{npc:7010} trabalha no Arrasto.",
 
-	-- Step 8: Zilzibin Drumlore
+	-- Step 5: Zilzibin Drumlore
 	-- {quest:4494} March of the Silithid · {npc:7010} Zilzibin Drumlore · {area:976} Gadgetzan · {zone:1451} Silithus · {zone:2482} Mount Hyjal
 	["Only if {quest:4494} isn't done yet: {npc:7010} works in the Drag. Pestlezugg takes it in {area:976} on the {zone:1451} guide's first stop, after {zone:2482}."] = "",
 
-	-- Step 9: Vehena
+	-- Step 6: Vehena
 	-- {object:172961} Valley of Spirits (no name in this language: may be words)
 	["In the {object:172961}. Each donation takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "Em {object:172961}. Cada doação leva sessenta unidades de Lã, Seda ou Magitrama da sua bolsa: entregue o que tiver, ignore o resto.",
 
-	-- Step 10: Rashona Straglash
+	-- Step 7: Rashona Straglash
 	-- {object:172958} Valley of Honor (no name in this language: may be words)
 	-- was: ["In the {object:172958}."] = "No {object:172958}."
 	["In the {object:172958}."] = "",
 	-- {item:14047} Runecloth
 	["Both {item:14047} donations are handed in later in the route: save sixty {item:14047} for each if you want them."] = "As duas doações de {item:14047} são entregues mais adiante na rota: guarde sessenta {item:14047} para cada uma, se quiser fazê-las.",
 
-	-- Step 11: Paladin trainer
+	-- Step 8: Paladin trainer
 	["Paladin trainer"] = "Instrutor de paladino",
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar
 	["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{npc:246344} em {zone:1456}; {zone:1454} não tem instrutor de paladino",
 
-	-- Step 12: Orgrimmar
+	-- Step 9: Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Fly to {zone:1454} and train."] = "Voe para {zone:1454} e treine.",
 
-	-- Step 13: Into Durotar
+	-- Step 10: Into Durotar
 	-- {zone:1411} Durotar
 	["Into {zone:1411}"] = "Rumo a {zone:1411}",
 
-	-- Step 14: Zeppelin to Undercity
+	-- Step 11: Zeppelin to Undercity
 	-- {zone:1458} Undercity
 	["Zeppelin to {zone:1458}"] = "Zepelim para {zone:1458}",
 
-	-- Step 15: Chemist Cuely
+	-- Step 12: Chemist Cuely
 	-- {npc:8390} Chemist Cuely
 	["{npc:8390} works in the Apothecarium."] = "{npc:8390} trabalha no Apothecarium.",
 
-	-- Step 16: Chemist Cuely
+	-- Step 13: Chemist Cuely
 	-- {npc:8390} Chemist Cuely · {npc:8393} Thersa Windsong
 	["{npc:8390} and {npc:8393} work in the Apothecarium."] = "{npc:8390} e {npc:8393} trabalham no Apothecarium.",
 	-- {npc:8393} Thersa Windsong
 	["{npc:8393}, beside him"] = "{npc:8393}, ao lado dele",
 
-	-- Step 17: Andron Gant
+	-- Step 14: Andron Gant
 	-- {npc:6522} Andron Gant · {object:36126} Royal Quarter (no name in this language: may be words)
 	["{npc:6522} stands just outside the Apothecarium, on the way to the {object:36126}."] = "",
 
-	-- Step 18: The Undercity
+	-- Step 15: The Undercity
 	-- {object:36126} Royal Quarter (no name in this language: may be words)
 	["Lady Sylvanas holds the {object:36126}."] = "Lady Sylvanas fica no {object:36126}.",
 
-	-- Step 19: Royal Quarter
+	-- Step 16: Royal Quarter
 	-- {npc:10781} Royal Overseer Bauhaus · {object:36078} Trade Quarter (no name in this language: may be words)
 	["{npc:10781} keeps the census in the {object:36078}, beside the guild and tabard registrars near the bank."] = "",
 
-	-- Step 21: Jeremiah Payson
+	-- Step 18: Jeremiah Payson
 	-- {npc:8403} Jeremiah Payson
 	["{npc:8403}, nearby"] = "{npc:8403}, por perto",
 
-	-- Step 22: Jeremiah Payson
+	-- Step 19: Jeremiah Payson
 	-- {quest:5050} Good Luck Charm · {npc:10778} Janice Felstone · {zone:1422} Western Plaguelands
 	["{quest:5050} goes back to {npc:10778} in the {zone:1422}: keep it."] = "{quest:5050} volta para {npc:10778} nas {zone:1422}: guarde-a.",
 
-	-- Step 23: Royal Quarter
+	-- Step 20: Royal Quarter
 	-- {quest:79095} The Apothecary's Metaphysical Primer · {area:159} Brill
 	-- plural, as words: Library Books = {object:386759} Library Book
 	["Only with {quest:79095} from {area:159}'s alchemy shop in your bags (the Library Books guide)"] = "Só com {quest:79095}, da loja de alquimia de {area:159}, nas bolsas (o guia dos Livros da Biblioteca)",
 
-	-- Step 25: The Bulwark
+	-- Step 22: The Bulwark
 	-- {zone:1458} Undercity · {area:152} The Bulwark · {zone:1422} Western Plaguelands
 	["Ride east out of the {zone:1458} along the road; the {area:152} guards the way into the {zone:1422}."] = "Siga a cavalo para leste, saindo da {zone:1458}, pela estrada; {area:152} guarda o caminho para {zone:1422}.",
 	-- {npc:11615} Mickey Levine · {area:2627} Terrordale
 	["{npc:11615}: the termites are in {area:2627}, on the next guide"] = "{npc:11615}: os cupins estão em {area:2627}, no próximo guia",
 
-	-- Step 27: Felstone Field
+	-- Step 24: Felstone Field
 	-- {npc:10778} Janice Felstone · {area:152} The Bulwark · {npc:11075} Cauldron Lord Bilemaw
 	-- was: ["{npc:10778}'s farm is the first one east of the {area:152}. Jabbering Ghouls on the farm carry the other half of her charm; {npc:11075} guards the cauldron in the field.\nCareful: One or two undead usually fight alongside him, and more cauldron lords can attack after you use the cauldron."] = "A fazenda de {npc:10778} é a primeira a leste de {area:152}. Os Carniçais Grasnantes da fazenda carregam a outra metade do pingente dela; {npc:11075} guarda o caldeirão no campo.\nCuidado: um ou dois mortos-vivos costumam lutar ao lado dele, e mais mestres da caldeira podem atacar depois que você usar o caldeirão."
 	["{npc:10778}'s farm is the first one east of the {area:152}. {npc:11075} guards the cauldron in the field. Careful: one or two undead usually fight alongside him, and more cauldron lords can attack after you use the cauldron."] = "",
 
-	-- Step 28: Janice Felstone
+	-- Step 25: Janice Felstone
 	["Upstairs"] = "No andar de cima",
 
-	-- Step 30: Good Luck Other-Half-Charm
+	-- Step 27: Good Luck Other-Half-Charm
 	-- {item:12722} Good Luck Other-Half-Charm · {npc:10778} Janice Felstone
 	-- plural, as words: Jabbering Ghouls = {npc:10801} Jabbering Ghoul
 	["Jabbering Ghouls on Felstone Farm carry the {item:12722}. {npc:10778} is upstairs."] = "",
@@ -134,15 +119,19 @@ return {
 	-- ["Back north-west to {npc:8420}."] = "Volte para noroeste até {npc:8420}.",
 	-- ["Back to the Sin'dorei Tome: hand in the seals, then use it to call {npc:8578}.\nCareful: Which crystal is linked to Rimtori is random. Each of the other two summons a hostile infernal instead."] = "Volte ao Tomo Sin'dorei: entregue os selos e use-o para invocar {npc:8578}.\nCuidado: qual cristal está ligado a Rimtori é aleatório. Cada um dos outros dois invoca um infernal hostil.",
 	-- ["Both {item:14047} donations are handed in later in the route: start saving {item:14047}."] = "As duas doações de {item:14047} são entregues mais adiante na rota: comece a guardar {item:14047}.",
+	-- ["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "A Água Purificada vai para o {area:2479} em {zone:1448}: guarde-a para depois.",
 	-- ["Crossroads flight master"] = "Mestre de voo da Encruzilhada",
 	-- ["Each of the camp's three officers (53) carries a seal: {npc:247006} in the middle of the camp, {npc:247013} at its eastern end, and {npc:246991}, who walks its western half: take him on the east side of his walk, where the arrow points.\nCareful: the {npc:250023}, a level 55-57 elite, stands at the camp's western edge, close to the far end of Hawkhelm's walk: wait for Hawkhelm to come back east."] = "Cada um dos três oficiais do acampamento (53) carrega um selo: {npc:247006} no centro do acampamento, {npc:247013} no extremo leste e {npc:246991}, que patrulha a metade oeste: enfrente-o no lado leste da patrulha, onde a Seta aponta.\nCuidado: o {npc:250023}, elite de nível 55-57, fica na borda oeste do acampamento, perto do fim da patrulha de Hawkhelm: espere Hawkhelm voltar para o leste.",
 	-- ["Fly to the {area:380}"] = "Voe para {area:380}",
 	-- ["Fly to {area:1237}"] = "Voe para {area:1237}",
+	-- ["Fly to {area:392}"] = "Voe para {area:392}",
 	-- ["Fly to {zone:1454}; {npc:4485} is in the {object:172958}, {npc:3326} and {npc:8659} in the {object:172960}."] = "Voe para {zone:1454}; {npc:4485} está no {object:172958}, {npc:3326} e {npc:8659} na {object:172960}.",
 	-- ["Fly to {zone:1454}; {npc:4485} is in the {object:172958}."] = "Voe para {zone:1454}; {npc:4485} está no {object:172958}.",
 	-- ["In the {object:172958}."] = "No {object:172958}.",
 	-- ["In the {object:172961}. Have the Wool, Silk and Mageweave in your bags."] = "No {object:172961}. Tenha Lã, Seda e Magitrama na bolsa.",
+	-- ["Inside"] = "Lá dentro",
 	-- ["Keep the deliveries for {npc:8659}, {npc:6522}, {npc:4485} and {npc:3326}: you pass {zone:1454} and the {zone:1458} next. Magatha's, in {zone:1456}, is off this route: leave it."] = "Guarde as entregas para {npc:8659}, {npc:6522}, {npc:4485} e {npc:3326}: você passa por {zone:1454} e pela {zone:1458} em seguida. A de Magatha, em {zone:1456}, fica fora desta rota: deixe-a.",
+	-- ["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "A oficina de Liv fica no extremo norte das docas de {area:392}; {object:149036} está lá dentro.",
 	-- ["Makrinni Burrowers"] = "Escavadores Makrinni",
 	-- ["On north-east across the middle of {zone:1447}: {npc:235903} camps by the road."] = "Continue para nordeste pelo centro de {zone:1447}: {npc:235903} acampa junto à estrada.",
 	-- ["Only if {quest:4494} isn't done yet: {npc:7010} works in the Drag. Pestlezugg takes it in {area:976} on the {zone:1423} guide's way to Un'Goro."] = "Só se {quest:4494} ainda não estiver feita: {npc:7010} trabalha no Arrasto. Pestlezugg a recebe em {area:976}, no caminho do Guia de {zone:1423} para Un'Goro.",
@@ -169,6 +158,7 @@ return {
 	-- ["Zeppelin tower"] = "Torre do zepelim",
 	-- ["{area:1221}: kill these as you meet them"] = "{area:1221}: vá matando estes pelo caminho",
 	-- ["{area:1237} flight master"] = "Mestre de voo de {area:1237}",
+	-- ["{area:392} flight master"] = "Mestre de voo de {area:392}",
 	-- ["{item:246680}, from the Blood Elf Arcanists"] = "{item:246680}, dos Arcanistas Elfos Sangrentos",
 	-- ["{item:246721}, from {npc:246991}"] = "{item:246721}, de {npc:246991}",
 	-- ["{item:246722}, from {npc:247013}"] = "{item:246722}, de {npc:247013}",

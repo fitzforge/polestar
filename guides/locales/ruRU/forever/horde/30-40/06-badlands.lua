@@ -54,21 +54,23 @@ return {
 	["for Helgrum in {area:75}, around level 42"] = "для Хелгрума ({area:75}), примерно на 42-м уровне",
 	-- {npc:6868} Jarkal Mossmeld
 	["{npc:6868}, inside"] = "{npc:6868}, внутри",
+	-- {npc:269647} Mus'hale · {area:345} Agmond's End
+	["{npc:269647}: Dustbelcher ogres east of {area:345}"] = "",
 
 	-- Step 9: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["Lesser Rock Elementals"] = "Младшие каменные элементали",
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {npc:6868} Jarkal Mossmeld
 	-- plural, as words: Rock Elemental Shards = {item:7848} Rock Elemental Shard
-	["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Маленькие элементали бродят по равнине между местом {area:340} и лагерем {npc:2921}, по дороге обратно на восток. С любого каменного элементаля в зоне могут падать осколки каменного элементаля для {npc:6868}.",
+	-- was: ["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Маленькие элементали бродят по равнине между местом {area:340} и лагерем {npc:2921}, по дороге обратно на восток. С любого каменного элементаля в зоне могут падать осколки каменного элементаля для {npc:6868}."
+	["The small elementals (37-39) drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "",
 
 	-- Step 11: Badlands: kill these as you meet them
 	-- {zone:1418} Badlands
 	["{zone:1418}: kill these as you meet them"] = "{zone:1418}: убивайте их по пути",
-	-- {area:1878} The Dustbowl · {zone:1418} Badlands · {npc:2817} Rigglefuzz
-	-- plural, as words: Elder Crag Coyotes = {npc:2729} Elder Crag Coyote · Giant Buzzards = {npc:2831} Giant Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
-	-- was: ["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely."] = "Старые скальные койоты и гигантские канюки бродят по котловине к югу от места {area:1878}. С койотов падают и челюсти, и клыки; с гигантских канюков – желудки. Осторожно: зловредные миражи (42, элита) бродят по зоне {zone:1418}: обходите их стороной.\nОсторожно: гигантские канюки 39-41 уровня, а 41-е на два уровня выше вас на 39-м: выбирайте 39-х и 40-х и выманивайте по одному. Канюки (37), которых вы позже бьете ради крыльев для {npc:2817}, тоже роняют желудки, но реже."
-	["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely.\nCareful: Zaricotl (55, a rare buzzard) circles over the {zone:1418} too: if you see him, keep away."] = "",
+	-- {area:1878} The Dustbowl · {zone:1418} Badlands
+	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Rabid Crag Coyotes = {npc:2730} Rabid Crag Coyote · Giant Buzzards = {npc:2831} Giant Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
+	["Crag Coyotes (35-36) and Buzzards (37-39) roam the central plains south-east of the {area:1878}, avoiding the higher Rabid Crag Coyotes (42-43) and Giant Buzzards (39-41). Coyotes drop both the jawbones and the fangs; the Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "",
 
 	-- Step 12: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
@@ -83,26 +85,32 @@ return {
 
 	-- Step 14: Stonevault troggs
 	["Stonevault troggs"] = "Трогги Каменного Свода",
-	-- {area:1877} Valley of Fangs · {area:345} Agmond's End · {npc:2817} Rigglefuzz
-	["The Stonevault troggs dig around the cave mouths south of the {area:1877}, on the way north from {area:345}; the Bonesnappers and Shamans drop the flakes. The Buzzards for {npc:2817}'s wings circle the hills between the {area:1877} and {area:345}."] = "Трогги племени Каменного Свода копают у входов в пещеры к югу от места {area:1877}, по пути на север от места {area:345}; хлопья падают с костегрызов и шаманов. Канюки, нужные для крыльев ({npc:2817}), кружат над холмами между местами {area:1877} и {area:345}.",
+	-- {area:345} Agmond's End · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs
+	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Starving Buzzards = {npc:2829} Starving Buzzard
+	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare). Starving Buzzards (35-37) for {npc:2817}'s wings circle the eastern hills north-east of the {area:1877}."] = "",
 
-	-- Step 15: Valley of Fangs
+	-- Step 15: Supplies and Studies
+	-- {area:1877} Valley of Fangs · {item:278515} Mus'hale's Stolen Supplies
+	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
+	["South-east of the {area:1877}, Dustbelcher Ogres (38-39) camp in the canyon: kill them for {item:278515} and take rubbings from the stone etchings nearby."] = "",
+
+	-- Step 16: Valley of Fangs
 	-- {area:1517} Uldaman · {area:1877} Valley of Fangs · {npc:2817} Rigglefuzz · {npc:4618} Martek the Exiled
 	["The road north to {area:1517} runs through the {area:1877}: {npc:2817} and {npc:4618} take the wings and the flakes on the way."] = "Дорога на север к месту {area:1517} проходит здесь: {area:1877}. По пути {npc:2817} и {npc:4618} принимают крылья и хлопья.",
 	-- {area:2240} Mirage Raceway · {area:484} Freewind Post · {zone:1446} Tanaris
 	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "",
 
-	-- Step 16: Ancient Chest
+	-- Step 17: Ancient Chest
 	-- {area:1517} Uldaman · {zone:1418} Badlands · {npc:2932} Magregan Deepshadow
 	-- plural, as words: Obsidian Golems = {npc:4872} Obsidian Golem · Shadowforge Diggers = {npc:4846} Shadowforge Digger
 	["Keep north on the road to {area:1517}'s entrance, in the north of the {zone:1418}: the chest lies just inside the cave mouth. {npc:2932} and the Obsidian Golems (38) stand beside it and Shadowforge Diggers (35-36) work the tunnel, all elite: keep your group together."] = "Продолжайте путь на север по дороге ко входу ({area:1517}) на севере зоны {zone:1418}: сундук лежит сразу за входом в пещеру. Рядом с ним стоят {npc:2932} и обсидиановые големы (38), а в туннеле работают землекопы Тенегорна (35-36), все элитные: держитесь группой.",
 	["Below ground"] = "Под землей",
 
-	-- Step 17: Agmond's End
+	-- Step 18: Agmond's End
 	-- {area:1877} Valley of Fangs
 	["Head back south down the road, past the {area:1877}."] = "",
 
-	-- Step 18: The Dustbowl
+	-- Step 19: The Dustbowl
 	-- {npc:2921} Lotwil Veriatus
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["North-west across the basin to {npc:2921}'s camp. Short of Jarkal's shards? The Lesser Rock Elementals (37) on the flats west of the camp drop them about one kill in five."] = "",
@@ -110,16 +118,18 @@ return {
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it."] = "",
 
-	-- Step 19: Kargath
+	-- Step 20: Kargath
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar
 	["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "Возвращайтесь на запад сюда: {area:340}. {npc:5394} стоит на верхнем ярусе ({area:340}), высоко над распорядителем полетов: поднимайтесь по пандусам, стрелка не различает ярусы.",
-	-- {area:340} Kargath · {object:3202} Grom'gol · {zone:1458} Undercity · {npc:4486} Genavie Callow
-	["The next guide flies from {area:340} to {object:3202}; Warriors, Paladins, Rogues, Priests, Mages and Warlocks go by the {zone:1458} first, for their training and {npc:4486}."] = "",
+	-- {area:340} Kargath · {object:3202} Grom'gol
+	["The next guide flies from {area:340} to {object:3202}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Keep north on the road; the chest lies in the {area:1517} dig site, at the foot of the ruins north-west of the road."] = "Идите дальше на север по дороге; сундук – на раскопках ({area:1517}), у подножия руин к северо-западу от дороги.",
 	-- ["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards.\nThe bigger Rock Elementals stand on the slopes north-west of the {area:1878}; each one drops a slab. Every rock elemental can drop {npc:6868}'s Rock Elemental Shards."] = "Старые скальные койоты и гигантские канюки бродят по низине к югу от места {area:1878}. С койотов падают и челюсти, и клыки; желудки – с гигантских канюков.\nКаменные элементали покрупнее стоят на склонах к северо-западу от места {area:1878}; с каждого падает плита. С любого каменного элементаля могут падать осколки каменного элементаля для {npc:6868}.",
 	-- ["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely."] = "Старые скальные койоты и гигантские канюки бродят по котловине к югу от места {area:1878}. С койотов падают и челюсти, и клыки; с гигантских канюков – желудки. Осторожно: зловредные миражи (42, элита) бродят по зоне {zone:1418}: обходите их стороной.\nОсторожно: гигантские канюки 39-41 уровня, а 41-е на два уровня выше вас на 39-м: выбирайте 39-х и 40-х и выманивайте по одному. Канюки (37), которых вы позже бьете ради крыльев для {npc:2817}, тоже роняют желудки, но реже.",
+	-- ["The Stonevault troggs dig around the cave mouths south of the {area:1877}, on the way north from {area:345}; the Bonesnappers and Shamans drop the flakes. The Buzzards for {npc:2817}'s wings circle the hills between the {area:1877} and {area:345}."] = "Трогги племени Каменного Свода копают у входов в пещеры к югу от места {area:1877}, по пути на север от места {area:345}; хлопья падают с костегрызов и шаманов. Канюки, нужные для крыльев ({npc:2817}), кружат над холмами между местами {area:1877} и {area:345}.",
+	-- ["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Маленькие элементали бродят по равнине между местом {area:340} и лагерем {npc:2921}, по дороге обратно на восток. С любого каменного элементаля в зоне могут падать осколки каменного элементаля для {npc:6868}.",
 	-- ["Theldurin sits among the dwarven ruins at {area:345}, south of the {area:1877}."] = "Тельдарин сидит среди руин дворфов ({area:345}), к югу от места {area:1877}.",
 	-- ["{npc:2920}: only if you carry {item:2868} ({skill:164} or the Auction House)"] = "{npc:2920}: только если у вас есть {item:2868} ({skill:164} или аукцион)",
 }

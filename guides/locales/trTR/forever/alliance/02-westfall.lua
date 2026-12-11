@@ -91,6 +91,9 @@ return {
 	-- {area:108} Sentinel Hill
 	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
 	["Young Goretusks root in the fields along the road south from Saldean's to {area:108}: take their snouts on the way."] = "Young Goretusk'lar Saldean'ların çiftliğinden {area:108}'e giden yol boyunca tarlalarda eşelenir: yolda burunlarını topla.",
+	-- {item:731} Goretusk Snout · {area:107} Saldean's Farm
+	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
+	["{item:731}: Young Goretusks east of {area:107}"] = "",
 
 	-- Step 21: Sentinel Hill's tower and Thor
 	-- {area:108} Sentinel Hill · {npc:523} Thor
@@ -206,8 +209,9 @@ return {
 	-- {area:916} The Jansen Stead · {area:107} Saldean's Farm · {quest:9} The Killing Fields · {item:732} Okra · {item:255155} Precessive Autocognition Assembly · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher · Harvest Golems = {npc:36} Harvest Golem · Harvest Reapers = {npc:115} Harvest Reaper
 	["On the way south from the {area:916} to {area:107}: Harvest Watchers (level 14-15) work the fields west of the road. Stick to them: they are the only mechanicals that count for {quest:9}, and they drop everything else here too: the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. Harvest Golems drop some of the parts but don't count, and the Harvest Reapers (17) are too high. {npc:573}, a level 20 rare, walks these fields: leave it alone."] = "{area:916} çiftliğinden güneye, {area:107} çiftliğine giderken: Harvest Watcher'lar (14-15. seviye) yolun batısındaki tarlalarda çalışır. Onlara odaklan: {quest:9} görevi için sayılan tek mekanik yaratıklar onlar ve buradaki diğer her şeyi de düşürürler: isospring'ler, gyrostabilizer'lar, {item:732} ve bazen bir {item:255155}. Harvest Golem'ler parçaların bazılarını düşürür ama sayılmaz; Harvest Reaper'lar (17) ise çok yüksek seviye. 20. seviye nadir yaratık {npc:573} bu tarlalarda dolaşır: ona bulaşma.",
+	-- {area:107} Saldean's Farm · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher
-	["Harvest Watchers"] = "Harvest Watchers",
+	["Harvest Watchers, by {area:107} away from {npc:573}"] = "",
 	-- {item:814} Flask of Oil · {npc:392} Captain Grayson · {area:115} Westfall Lighthouse
 	["{item:814}: keep five for {npc:392} at the {area:115}, later on the route"] = "{item:814}: rotanın ilerisinde {area:115}'taki {npc:392} için beş tane sakla",
 
@@ -229,8 +233,8 @@ return {
 	-- {quest:153} Red Leather Bandanas
 	["Finish the {quest:153}"] = "{quest:153} görevini tamamla",
 	-- {area:108} Sentinel Hill
-	-- plural, as words: Defias Trappers = {npc:504} Defias Trapper
-	["Still short of fifteen? Defias Trappers camp in the fields just west of {area:108}."] = "Hâlâ on beşe ulaşmadın mı? Defias Trapper'lar {area:108}'in hemen batısındaki tarlalarda kamp kurar.",
+	-- plural, as words: Defias Smugglers = {npc:95} Defias Smuggler
+	["Still short of fifteen? Defias Smugglers and Trappers camp in the fields west of {area:108}, away from Vultros."] = "",
 
 	-- Step 45: Sentinel Hill
 	-- {npc:266} Wiley the Black · {area:69} Lakeshire
@@ -375,4 +379,8 @@ return {
 	["{npc:5494} sells fishing supplies along the canal just west of the {object:2096}; {npc:267118} fishes at the harbor, on the way to the boat."] = "{npc:5494}, {object:2096}'in hemen batısındaki kanal boyunca balıkçılık malzemeleri satar; {npc:267118} gemiye giden yolda, limanda balık tutar.",
 	-- {item:6529} Shiny Bauble · {npc:5494} Catherine Leland
 	["{item:6529}, from {npc:5494}"] = "{item:6529}, {npc:5494}'dan",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Harvest Watchers"] = "Harvest Watchers",
+	-- ["Still short of fifteen? Defias Trappers camp in the fields just west of {area:108}."] = "Hâlâ on beşe ulaşmadın mı? Defias Trapper'lar {area:108}'in hemen batısındaki tarlalarda kamp kurar.",
 }

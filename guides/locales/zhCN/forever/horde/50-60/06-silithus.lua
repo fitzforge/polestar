@@ -66,42 +66,46 @@ return {
 	["{npc:9117}, below ground"] = "{npc:9117}：在地下",
 	-- {quest:3942} Linken's Memory · {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {zone:1448} Felwood
 	["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "留着{quest:3942}。{npc:9116}在{area:2479}，最后一篇指南穿过{zone:1448}时会经过那里。",
+
+	-- Step 13: Quixxil
+	-- {area:541} Marshal's Refuge · {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
+	["The flight lands at {area:541}: scare {npc:10977} with {item:12928}."] = "",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "对{npc:10977}使用{item:12928}",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:10977} with {item:12928}"] = "用{item:12928}吓唬{npc:10977}",
 
-	-- Step 13: Layo Starstrike
+	-- Step 14: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus · {npc:13220} Layo Starstrike
 	["The pass from Un'Goro comes out at {area:3077}, the graveyard in north-east {zone:1451}. {npc:13220} stands among the graves."] = "从安戈洛环形山出来的山口通往{area:3077}，那是{zone:1451}东北部的墓地。{npc:13220}站在坟墓之间。",
 
-	-- Step 14: The Spirits of Southwind
+	-- Step 15: The Spirits of Southwind
 	-- {area:2738} Southwind Village · {object:179565} Dusty Reliquary · {npc:11801} Rabine Saturna
 	["Ride south-west to the ruins of {area:2738}. The {object:179565} for {npc:11801} sits inside one of the ruined houses."] = "向西南骑往{area:2738}的废墟。给{npc:11801}的{object:179565}在其中一座毁坏的房子里。",
 
-	-- Step 16: Cenarion Hold
+	-- Step 17: Cenarion Hold
 	-- {area:3077} Valor's Rest · {npc:15189} Beetix Ficklespragg
 	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "从{area:3077}向西骑到沙漠中央有城墙的要塞。{npc:15189}在他所在建筑的楼上。从室内上楼，导航箭头分不清楼层。",
 
-	-- Step 17: Calandrath
+	-- Step 18: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
 	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "{skill:185}达到285或更高时可做。刚才帮你绑定炉石的旅店老板{npc:15174}想打听暮光之锤的沙虫食谱。烹饪书在要塞西边的前哨站，本指南稍后会去那里。",
 
-	-- Step 18: Silithus: kill these as you meet them
+	-- Step 19: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451}：沿途击杀以下目标",
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
 	["Dredge Strikers, Stonelash Scorpids and Sand Skitterers share the sands just north of the hold."] = "掘泥打击者、石鞭蝎和掠沙蜘蛛共处于要塞正北的沙地上。",
 
-	-- Step 19: Twilight Base Camp
+	-- Step 20: Twilight Base Camp
 	-- plural, as words: Dust Stormers = {npc:11744} Dust Stormer · Desert Rumblers = {npc:11746} Desert Rumbler · Whirling Invaders = {npc:14455} Whirling Invader
 	["The glowing tablet fragments lie on the ground around the Twilight camp in the far north-west: pick them up. The Dust Stormers and Desert Rumblers there may carry them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "在最西北边的暮光营地周围，从地上拾取发光的石板碎片。那里的灰尘风暴和沙漠奔行者也可能掉落碎片。小心，等级最高的沙漠奔行者和旋风入侵者是58级，一次只引一只。",
 
-	-- Step 20: Cenarion Hold
+	-- Step 21: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189}站在他那座建筑的楼上：从里面上楼，箭头分不清楼层。",
 
-	-- Step 21: Hive in the Tower
+	-- Step 22: Hive in the Tower
 	-- {item:17346} Encrusted Silithid Object
 	-- plural, as words: Hive'Ashi Ambushers = {npc:13301} Hive'Ashi Ambusher
 	["Back to Southwind and climb the tower. Stirring the hive at the top brings out Hive'Ashi Ambushers; one carries the {item:17346}."] = "回到南风村，爬上塔。搅动塔顶的虫巢会引出亚什伏击者；其中一个携带{item:17346}。",
@@ -110,14 +114,14 @@ return {
 	-- {npc:15170} Rutgar Glyphshaper
 	["for {npc:15170} at Bronzebeard's Encampment, later in this guide"] = "本指南稍后会去铜须营地，到时交给{npc:15170}。",
 
-	-- Step 23: Hermit Ortell
+	-- Step 24: Hermit Ortell
 	-- {area:3447} Ortell's Hideout
 	["Ride south-east to {area:3447} under the Un'Goro cliffs."] = "向东南骑往安戈洛悬崖下的{area:3447}。",
 	["Below ground"] = "在地下",
 	-- {item:20377} Rock Stalker Fang · {npc:11739} Rock Stalker
 	["{item:20377} from {npc:11739}, 130 yd south-west"] = "从{npc:11739}身上获取{item:20377}，在西南130码处",
 
-	-- Step 24: Dredge Crushers and Pincers
+	-- Step 25: Dredge Crushers and Pincers
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher
 	["Dredge Crushers and Pincers"] = "掘泥摧毁者和巨钳蝎",
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher · Stonelash Pincers = {npc:11736} Stonelash Pincer
@@ -125,76 +129,76 @@ return {
 	-- {npc:11741} Dredge Crusher · {area:2738} Southwind Village
 	["{npc:11741} walks around {area:2738}: look inside the circle on the map"] = "{npc:11741}在{area:2738}附近巡逻，请在地图标出的圆圈内寻找",
 
-	-- Step 25: Flayers and Rock Stalkers
+	-- Step 26: Flayers and Rock Stalkers
 	-- plural, as words: Rock Stalkers = {npc:11739} Rock Stalker
 	["Flayers and Rock Stalkers"] = "石鞭掠夺者和石行蜘蛛",
 	-- {area:2744} Hive'Regal · {zone:1451} Silithus
 	-- plural, as words: Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker
 	["Stonelash Flayers and Rock Stalkers roam the dunes north of {area:2744}, in the south-east of {zone:1451}."] = "石鞭剥皮者（{npc:11737}）和岩石潜伏者（{npc:11739}）在{zone:1451}东南部、{area:2744}以北的沙丘上游荡。",
 
-	-- Step 26: Twilight Vanguard
+	-- Step 27: Twilight Vanguard
 	["Twilight Vanguard"] = "暮光先锋军营地",
 	-- {npc:11803} Twilight Keeper Exeter · {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane
 	["{npc:11803} walks the Vanguard camp in the far south-west. Keep every {item:20404} the cultists drop: {npc:15306} and Ortell want ten each later."] = "{npc:11803}在西南尽头的先锋营地里走动。保留信徒掉落的所有{item:20404}；稍后{npc:15306}和隐士奥泰尔各需要十份。",
 
-	-- Step 28: Twilight Post
+	-- Step 29: Twilight Post
 	-- {npc:15200} Twilight Keeper Mayna
 	["{npc:15200} holds the camp in the west."] = "{npc:15200}占据着西边的营地。",
 
-	-- Step 29: Twilight Outpost
+	-- Step 30: Twilight Outpost
 	-- {npc:11804} Twilight Keeper Havunth · {area:3425} Cenarion Hold
 	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text
 	["{npc:11804} stands in the outpost west of {area:3425}. Keep any Encrypted Twilight Texts that drop here too."] = "{npc:11804}在{area:3425}西侧的前哨站，这里掉落的暮光密文信也要保留。",
 
-	-- Step 30: Sandy Cookbook
+	-- Step 31: Sandy Cookbook
 	-- {object:180503} Sandy Cookbook · {npc:15174} Calandrath
 	["The {object:180503} lies in the outpost, and its torn page goes back to {npc:15174}."] = "{object:180503} 就在哨站里，把撕下的那一页带回去交给 {npc:15174}。",
 
-	-- Step 31: Cenarion Hold
+	-- Step 32: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg · {npc:15190} Noggle Ficklespragg
 	["{npc:15189} and {npc:15190} stand upstairs in their building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189}和{npc:15190}站在他们那座建筑的楼上：从里面上楼，箭头分不清楼层。",
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}, on the west side of the Hold"] = "{npc:15306}，在要塞西侧",
 
-	-- Step 32: Calandrath
+	-- Step 33: Calandrath
 	-- {npc:15174} Calandrath · {object:180503} Sandy Cookbook
 	["{npc:15174}, the innkeeper, takes the {object:180503}'s torn page."] = "把{object:180503}的残页交给旅店老板{npc:15174}。",
 
-	-- Step 33: Wanted: Deathclasp
+	-- Step 34: Wanted: Deathclasp
 	-- {npc:15196} Deathclasp
 	["Wanted: {npc:15196}"] = "通缉：{npc:15196}",
 	-- {npc:15196} Deathclasp · {npc:15190} Noggle Ficklespragg · {npc:15182} Vish Kozus
 	["{npc:15196}, Terror of the Sands, is a level 59 elite scorpid patrolling the mountains by {npc:15190}'s satchel, at your level: a group choice. The wanted poster stands in the middle of the Hold; {npc:15182} pays out."] = "{npc:15196}（沙漠之骇）是一只59级精英蝎子，在{npc:15190}背包附近的山里巡逻。它和你等级相近，适合组队打。通缉告示在要塞中央，找{npc:15182}领赏。",
 
-	-- Step 34: Hermit Ortell
+	-- Step 35: Hermit Ortell
 	-- {area:3447} Ortell's Hideout · {area:2738} Southwind Village
 	["Ride south-east to {area:3447}, in the mountains south of {area:2738}."] = "向东南骑到{area:3447}，地点在{area:2738}以南的山里。",
 
-	-- Step 35: Noggle's Lost Satchel
+	-- Step 36: Noggle's Lost Satchel
 	-- {npc:15196} Deathclasp
 	["The satchel lies in the mountains of the far south, past Bronzebeard's Encampment. {npc:15196}, an elite scorpid, patrols near it: grab it while he is away."] = "背包在最南边的山里，要经过铜须营地。精英蝎子{npc:15196}在附近巡逻，趁它走开时拿走背包。",
 
-	-- Step 36: Deathclasp
+	-- Step 37: Deathclasp
 	-- {npc:15196} Deathclasp
 	["With your group: {npc:15196} walks the mountains around the satchel. Pull him away from the other scorpids."] = "组队时，去背包附近的山里找巡逻的{npc:15196}，把它从其他蝎子旁引开。",
 
-	-- Step 37: Dearest Natalia
+	-- Step 38: Dearest Natalia
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper
 	["{npc:15171} and {npc:15170} camp at Bronzebeard's Encampment, just north of the satchel's mountains. Question them: go through each one's whole conversation; there is no need to fight them."] = "{npc:15171} 和 {npc:15170} 在铜须营地扎营，就在丢失背包所在山地的北边。询问他们：与两人分别完成全部对话；无需战斗。",
 	-- {npc:15170} Rutgar Glyphshaper
 	["{npc:15170}, if Brann's letter dropped for you"] = "如果捡到了布莱恩·铜须的信，就交给{npc:15170}。",
 
-	-- Step 38: Twilight Base Camp
+	-- Step 39: Twilight Base Camp
 	-- {npc:15306} Bor Wildmane · {area:2739} Twilight Base Camp · {area:3425} Cenarion Hold
 	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text · Twilight Avengers = {npc:11880} Twilight Avenger
 	["Collect twenty Encrypted Twilight Texts, ten for {npc:15306} and ten for Ortell. The {area:2739} holds only elementals: the texts drop from the Twilight's Hammer cultists of the Vanguard in the far south-west, the Post in the west and the Outpost west of {area:3425}. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "收集二十份暮光密文信，十份给{npc:15306}，十份给奥泰尔。{area:2739}只有元素生物。密文信由暮光之锤信徒掉落，他们在最西南边的暮光先锋军营地、西边的暮光岗哨，以及{area:3425}以西的暮光前哨站。打暮光复仇者和暮光地王来收集，避开暮光烈焰掠夺者和暮光唤石者（59-60级）。",
 	-- {npc:15306} Bor Wildmane
 	["ten for each quest: {npc:15306} takes his ten before Ortell"] = "每个任务各需十份：先给{npc:15306}十份，再给隐士奥泰尔",
 
-	-- Step 39: Twilight Base Camp
+	-- Step 40: Twilight Base Camp
 	["The spare texts from the cultists"] = "信徒身上多出来的密文信",
 
-	-- Step 40: Back to Cenarion Hold
+	-- Step 41: Back to Cenarion Hold
 	-- {area:3425} Cenarion Hold
 	["Back to {area:3425}"] = "返回{area:3425}",
 	-- {npc:15190} Noggle Ficklespragg
@@ -202,78 +206,78 @@ return {
 	-- {area:2744} Hive'Regal
 	["Mar'alith's next errand, Into the Maw of Madness, leads into {area:2744} among elites. Skip it."] = "玛尔利斯接下来的任务“深入疯狂之口”会带你进入精英遍布的 {area:2744}。跳过它。",
 
-	-- Step 41: Vish Kozus
+	-- Step 42: Vish Kozus
 	-- {npc:15182} Vish Kozus · {npc:15196} Deathclasp
 	["{npc:15182}, Captain of the Guard, pays out for {npc:15196}'s pincer."] = "卫兵队长{npc:15182}会收下{npc:15196}的蝎钳并发放赏金。",
 
-	-- Step 43: Layo Starstrike
+	-- Step 44: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "向东北骑往{area:3077}；你从旁边的山口离开{zone:1451}。",
 
-	-- Step 45: Marshal's Refuge
+	-- Step 46: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
 	["You missed this on the Un'Goro guide's loop: through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "你在安戈洛环形山的环线里漏了这一步。穿过山口，沿北侧峭壁向东前往{area:541}。{npc:9997}站在飞行管理员旁。",
 
-	-- Step 46: Krakle
+	-- Step 47: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
 	["You missed this on the Un'Goro guide's loop: {npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "你在安戈洛环形山的环线里漏了这一步。地精{npc:10302}坐在{area:543}，就在水晶塔东边不远处。",
 
-	-- Step 47: Krakle's Thermometer
+	-- Step 48: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
 	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "熔岩喷口靠近 {area:537} 山顶，在 {npc:10302} 东边。",
 
-	-- Step 48: Krakle
+	-- Step 49: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
 	["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302}让你去找{zone:1452}的{npc:9298}：留着它。",
 
-	-- Step 49: Bungle in the Jungle
+	-- Step 50: Bungle in the Jungle
 	-- {quest:4496} Bungle in the Jungle · {area:976} Gadgetzan · {area:540} Slithering Scar · {area:537} Fire Plume Ridge · {item:11018} Un'Goro Soil
 	["Only if you took {quest:4496} in {area:976} on the way here: the Gorishi of the {area:540}, south of {area:537}, drop the Scent Gland, and most of the crater's beasts and plants drop {item:11018}."] = "仅当你来时在{area:976}接了{quest:4496}：{area:537}南边{area:540}的高瑟尔虫子掉落气味腺，环形山里大多数野兽和植物都掉落{item:11018}。",
 
-	-- Step 50: Pawn Captures Queen
+	-- Step 51: Pawn Captures Queen
 	-- {item:11833} Gorishi Queen Lure · {area:540} Slithering Scar · {npc:10041} Gorishi Hive Queen
 	["Use the {item:11833} where the arrow points, inside the Gorishi hive of the {area:540}, to call the {npc:10041} (level 56)."] = "在 {area:540} 的格里什虫巢内、箭头所指的位置使用 {item:11833}，召唤 {npc:10041}（56 级）。",
 
-	-- Step 51: Torwa Pathfinder
+	-- Step 52: Torwa Pathfinder
 	-- {quest:4301} The Mighty U'cha · {area:541} Marshal's Refuge
 	["{quest:4301}: his north-east cave is on your way back here from {area:541}"] = "做{quest:4301}时，从{area:541}回到这里的路上会经过它在东北边的洞穴。",
 	-- {npc:9684} Lar'korwi
 	["Keep the bait for {npc:9684}'s lair, next (he is level 56)."] = "留着诱饵，下一步去{npc:9684}的巢穴（它是56级）。",
 
-	-- Step 52: Lar'korwi
+	-- Step 53: Lar'korwi
 	-- {item:11568} Torwa's Pouch · {npc:9684} Lar'korwi
 	["{item:11568} holds the meat and the pheromone mixture. {npc:9684} is level 56 and hits hard."] = "{item:11568} 里装着肉和混合好的信息素。{npc:9684} 是 56 级，打人很疼。",
 
-	-- Step 53: Ringo
+	-- Step 54: Ringo
 	-- {npc:9999} Ringo
 	["{npc:9999} sits on the ridge, lost and exhausted."] = "{npc:9999}坐在山脊上，迷路了，筋疲力尽。",
 
-	-- Step 54: Escort Ringo
+	-- Step 55: Escort Ringo
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "护送{npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
 	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "前往{area:541}的路上，{npc:9999}会晕倒，用{item:11804}唤醒他。",
 
-	-- Step 56: The Mighty U'cha
+	-- Step 57: The Mighty U'cha
 	-- {area:541} Marshal's Refuge · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder
 	["From {area:541} ride east to the cave in the crater's north-east corner: {npc:9622} (55) sits at its back among his gorillas, well under you now. Then south down the crater's east side to {npc:9619}."] = "从{area:541}往东骑，到环形山东北角的洞穴。{npc:9622}（55级，比你现在低不少）坐在洞穴深处，周围都是猩猩。接着沿环形山东侧往南去找{npc:9619}。",
 
-	-- Step 58: Tanaris
+	-- Step 59: Tanaris
 	-- {npc:9619} Torwa Pathfinder · {area:541} Marshal's Refuge · {area:976} Gadgetzan
 	["{npc:9619}'s corner has no flight master: ride north to {area:541} and fly to {area:976}."] = "{npc:9619}那一带没有飞行管理员。向北骑到{area:541}，再飞往{area:976}。",
 
-	-- Step 59: Gadgetzan
+	-- Step 60: Gadgetzan
 	-- {quest:2741} The Super Egg-O-Matic · {area:976} Gadgetzan
 	["Still carrying {quest:2741}? The machine stands in the middle of {area:976}."] = "还留着{quest:2741}吗？机器就在{area:976}中央。",
 
-	-- Step 62: Fly to Orgrimmar
+	-- Step 63: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "飞往{area:1637}",
 
-	-- Step 63: Class trainer
+	-- Step 64: Class trainer
 	["Class trainer"] = "职业训练师",
 
-	-- Step 64: Paladin trainer
+	-- Step 65: Paladin trainer
 	["Paladin trainer"] = "圣骑士训练师",
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar
 	["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{zone:1456}的{npc:246344}；{zone:1454}没有圣骑士训练师",

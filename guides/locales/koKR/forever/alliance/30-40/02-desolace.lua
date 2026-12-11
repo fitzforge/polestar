@@ -29,6 +29,8 @@ return {
 	["{npc:5752}: the Kolkar are at the end of this guide"] = "{npc:5752}: 콜카르는 이 가이드 끝에서 처리합니다",
 	-- {npc:5396} Captain Pentigast · {npc:5752} Corporal Melkins
 	["{npc:5396}, beside {npc:5752}"] = "{npc:5752} 옆의 {npc:5396}",
+	-- {npc:5396} Captain Pentigast · {quest:1382} Strange Alliance
+	["{npc:5396}: {quest:1382}, kill Magram centaurs to reach Friendly with Gelkis"] = "",
 
 	-- Step 6: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:599} Thunder Axe Fortress
@@ -120,29 +122,45 @@ return {
 	-- plural, as words: Aged Kodos = {npc:4700} Aged Kodo · Scorpashi Lashers = {npc:4697} Scorpashi Lasher · Ancient Kodos = {npc:4702} Ancient Kodo
 	["The Aged Kodos in the graveyard drop the hides, and the Scorpashi Lashers that hunt around it carry the venom. Careful: the Ancient Kodos (36-37) hit hard: fight only the Aged Kodos."] = "묘지의 늙은 코도({npc:4700})가 가죽을, 주변에서 사냥하는 스코르파시 채찍꼬리({npc:4697})가 독을 지니고 있습니다. 주의: 고대 코도({npc:4702}, 36-37)는 강하게 때립니다: 늙은 코도와만 싸우십시오.",
 
-	-- Step 21: Kolkar Village
-	-- {npc:11596} Smeed Scrabblescrew · {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast
-	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear
-	["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "",
+	-- Step 21: Magram Village north-west edge
+	-- {area:604} Magram Village
+	["{area:604} north-west edge"] = "",
+	-- {npc:11596} Smeed Scrabblescrew · {area:604} Magram Village
+	-- plural, as words: Magram Scouts = {npc:4638} Magram Scout · Magram Guardians = {npc:255560} Magram Guardian
+	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs. Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "",
+	-- {quest:1382} Strange Alliance
+	["{quest:1382}: Friendly with Gelkis"] = "",
 
-	-- Step 22: Kormek's Hut
+	-- Step 22: Gelkis Village
+	-- {zone:1443} Desolace · {area:606} Gelkis Village · {npc:5397} Uthek the Wise · {quest:1384} Raid on the Kolkar · {area:609} Kolkar Village
+	["West across southern {zone:1443} to {area:606}: {npc:5397} stands at its centre. Take {quest:1384} for the {area:609} stop next; {npc:5397} takes it back on the south loop (30-40/06b)."] = "",
+	-- {npc:5397} Uthek the Wise
+	-- plural, as words: Crude Charms = {item:6079} Crude Charm
+	["{npc:5397}: Crude Charms from the Kolkar next, turnin on 30-40/06b"] = "",
+
+	-- Step 23: Kolkar Village
+	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast · {npc:5397} Uthek the Wise · {npc:11596} Smeed Scrabblescrew
+	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear · Crude Charms = {item:6079} Crude Charm
+	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752}, {quest:93224} for {npc:5396} and Crude Charms for {npc:5397}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "",
+
+	-- Step 24: Kormek's Hut
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:35} Booty Bay
 	["North-west from {area:609} back along the road to {area:608}: {npc:11438} waits at {area:2407}. He sends you after the robber to {area:35}, where the next guide ends: keep it."] = "",
 	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
 	["{npc:11438}: Tokal waits in {area:35}, at the end of the next guide"] = "",
 
-	-- Step 23: Nijel's Point
+	-- Step 25: Nijel's Point
 	-- {npc:5638} Kreldig Ungor · {zone:1443} Desolace
 	-- was: ["{npc:5638}: the satchel lies off the north-west coast, on the south loop at the end of 30-40 (06-badlands): keep it"] = "{npc:5638}: 가방은 북서쪽 해안 앞바다에 있으며, 30-40(06-badlands) 마지막의 남쪽 순회 중에 얻습니다. 보관해 두십시오"
 	["{npc:5638}: the satchel lies off the north-west coast, on {zone:1443}'s south loop at the end of 30-40: keep it"] = "",
 
-	-- Step 24: Fly to Auberdine
+	-- Step 26: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "{area:442}(으)로 비행",
 	-- {area:608} Nijel's Point
 	["{area:608} flight master"] = "{area:608} 비행 조련사",
 
-	-- Step 25: Boat to Stormwind Harbor
+	-- Step 27: Boat to Stormwind Harbor
 	-- {area:17203} Stormwind Harbor
 	["Boat to {area:17203}"] = "배를 타고 {area:17203}(으)로",
 

@@ -182,10 +182,10 @@ return {
 	-- Step 32: The Tower of Althalaxx
 	-- {npc:3661} Balthule Shadowstrike · {zone:1440} Ashenvale · {npc:3660} Athrikus Narassin
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic · Dark Strand Voidcallers = {npc:2337} Dark Strand Voidcaller
-	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: take the parchments from the Fanatics south of it and keep away from the tower."] = "Buzzbox 323'ün doğusunda {npc:3661}, kulenin dibinde Dark Strand Fanatic'lerin arasında saklanır. Mektubunu {zone:1440}'deki Delgren için sakla.\nDikkat: Voidwalker'larıyla birlikte Dark Strand Voidcaller'lar (28-29) ve {npc:3660} (31) kulenin içinde durur: parşömenleri kulenin güneyindeki Fanatic'lerden al ve kuleden uzak dur.",
+	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: stay on the south-western slope below the tower for the Fanatics and keep well away from the upper tower."] = "",
 	-- {item:5348} Worn Parchment
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic
-	["{item:5348}: Dark Strand Fanatics"] = "{item:5348}: Dark Strand Fanatic'ler",
+	["{item:5348}: Dark Strand Fanatics on the south-western base slope"] = "",
 
 	-- Step 33: The cave and the Den Mother
 	-- {npc:6788} Den Mother
@@ -214,4 +214,8 @@ return {
 	-- Step 36: Auberdine
 	-- {quest:948} Onu · {zone:1439} Darkshore
 	["For {quest:948} at the Grove, on {zone:1439}'s southern loop after the trip east"] = "Grove'daki {quest:948} için, doğu gezisinden sonraki {zone:1439} güney turunda",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: take the parchments from the Fanatics south of it and keep away from the tower."] = "Buzzbox 323'ün doğusunda {npc:3661}, kulenin dibinde Dark Strand Fanatic'lerin arasında saklanır. Mektubunu {zone:1440}'deki Delgren için sakla.\nDikkat: Voidwalker'larıyla birlikte Dark Strand Voidcaller'lar (28-29) ve {npc:3660} (31) kulenin içinde durur: parşömenleri kulenin güneyindeki Fanatic'lerden al ve kuleden uzak dur.",
+	-- ["{item:5348}: Dark Strand Fanatics"] = "{item:5348}: Dark Strand Fanatic'ler",
 }

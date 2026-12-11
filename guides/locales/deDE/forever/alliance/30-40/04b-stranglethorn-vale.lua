@@ -10,36 +10,33 @@ return {
 	["For characters of 35 to 36, but several quests here are level 37-38: on purpose, for their experience. The water elementals are 36-37: pull them one at a time."] = "Für Charaktere der Stufe 35 bis 36, aber mehrere Quests hier sind Stufe 37-38: mit Absicht, wegen ihrer Erfahrung. Die Wasserelementare sind 36-37: Zieh sie einzeln.",
 
 	-- Step 1: Collin Mauren
+	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
+	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "",
 	-- {object:2164} Slaughtered Lamb
 	["In the {object:2164}, if you still carry it"] = "Im {object:2164}, falls du es noch bei dir hast",
 
-	-- Step 2: Fly to Darkshire
+	-- Step 2: Class training
+	["Class training"] = "",
+	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
+	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "",
+
+	-- Step 3: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "Flieg nach {area:42}",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Flugmeister von {zone:1453}",
 
-	-- Step 3: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall, a short walk from the flight master; {npc:661} stands just east of it."] = "{npc:267} arbeitet im Rathaus von {area:42}, ein kurzer Spaziergang vom Flugmeister entfernt; {npc:661} steht direkt östlich davon.",
-	-- {npc:661} Jonathan Carevin · {area:121} Tranquil Gardens Cemetery · {zone:1435} Swamp of Sorrows
-	["{npc:661}: the evidence lies in the {area:121}, on the next guide's way to the {zone:1435}: keep it"] = "{npc:661}: das Beweisstück liegt in {area:121}, auf dem Weg des nächsten Guides zur {zone:1435}: behalte es",
-
-	-- Step 4: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267} arbeitet im Rathaus von {area:42}; {npc:661} steht direkt östlich von ihm.",
-
-	-- Step 5: Stranglethorn Vale
+	-- Step 4: Stranglethorn Vale
 	-- {zone:1434} Stranglethorn Vale
 	["Into {zone:1434}"] = "Hinein nach {zone:1434}",
 
-	-- Step 6: Rebel Camp
+	-- Step 5: Rebel Camp
 	-- {zone:1431} Duskwood
 	["From {zone:1431} take the road south; the camp sits in the hills west of the road."] = "Nimm von {zone:1431} die Straße nach Süden; das Lager liegt in den Hügeln westlich der Straße.",
 	-- {npc:770} Corporal Kaleb · {npc:773} Krazek · {area:35} Booty Bay
 	["{npc:770}, if the first Stranglethorn loop didn't give it: for {npc:773} in {area:35}"] = "{npc:770}, falls die erste Stranglethorn-Runde es nicht gegeben hat: für {npc:773} in {area:35}",
 
-	-- Step 7: Nesingwary's Expedition
+	-- Step 6: Nesingwary's Expedition
 	-- {npc:717} Ajeck Rouack
 	["South along the road: the hunters' tents stand just west of it. {npc:717} and Hemet gave you these on the first loop: take them now only if you didn't."] = "Nach Süden entlang der Straße: Die Zelte der Jäger stehen gleich westlich davon. {npc:717} und Hemet haben dir diese in der ersten Runde gegeben: Nimm sie jetzt nur an, falls nicht.",
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
@@ -48,17 +45,17 @@ return {
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["{npc:715}, if the first Stranglethorn loop didn't give it: the Lashtail Raptors, after the jungle ruins"] = "{npc:715}, falls die erste Runde durch Schlingendorntal es nicht eingebracht hat: die Schmetterschwänze, hinter den Dschungelruinen",
 
-	-- Step 8: Bookie Herod
+	-- Step 7: Bookie Herod
 	-- {area:101} Kurzen's Compound
 	["East to {area:101}: Herod's records lie in a hut on its west side."] = "Nach Osten zu {area:101}: Herods Aufzeichnungen liegen in einer Hütte auf der Westseite.",
 	-- {object:287} Bookie Herod's Records
 	["{object:287}, upstairs"] = "{object:287}, oben",
 
-	-- Step 9: Bookie Herod
+	-- Step 8: Bookie Herod
 	-- {area:101} Kurzen's Compound · {quest:328} The Hidden Key
 	["Herod's records lie in a hut on the west side of {area:101}: take {quest:328} there."] = "Herods Aufzeichnungen liegen in einem Hütte auf der Westseite von {area:101}: hol {quest:328} dort.",
 
-	-- Step 10: Kurzen's Compound
+	-- Step 9: Kurzen's Compound
 	-- {npc:218230} Wendel Mathers · {spell:7964} Smoke Bomb · {npc:813} Colonel Kurzen
 	-- plural, as words: Kurzen Commandos = {npc:938} Kurzen Commando
 	["{npc:218230}, a cook, is caged at the compound's western edge: take his quest now and keep it, his cage key and the fighter's uniform come on the 40-50 Stranglethorn guide, when the Subchiefs and Elites are your level. Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave, and Herod's strongbox sits by the cave mouth. Pick up Green Hills pages as they drop.\nCareful: Kurzen Commandos are level 34-35, not elite, and often spawn stealthed; near death they use {spell:7964}. {npc:813}, an elite of 39-40, stands at the compound's north end: leave him be."] = "{npc:218230}, ein Koch, sitzt am Westrand des Komplexes in einem Käfig: Nimm seine Quest jetzt an und behalte sie. Sein Käfigschlüssel und die Kämpferuniform kommen im Schlingendorn-Guide für 40-50, wenn die Unterhäuptlinge und Elites deine Stufe haben. Kopfschrumpfer stehen tiefer im Komplex; die Kommandosoldaten lauern getarnt rundherum und in der Höhle, und Herods Geldkassette liegt am Höhleneingang. Sammle Green-Hills-Seiten ein, wenn sie fallen.\nVorsicht: Kurzens Kommandosoldaten sind Stufe 34-35, keine Elites, und spawnen oft getarnt; kurz vor dem Tod benutzen sie {spell:7964}. {npc:813}, ein Elite der Stufe 39-40, steht am Nordende des Komplexes: Lass ihn in Ruhe.",
@@ -69,17 +66,13 @@ return {
 	-- {object:288} Bookie Herod's Strongbox
 	["{object:288}, below ground"] = "{object:288}, unter der Erde",
 
-	-- Step 11: The jungle ruins
+	-- Step 10: The jungle ruins
 	["The jungle ruins"] = "Die Dschungelruinen",
 	["West across the jungle to the troll ruins: each holds one stone tablet of the troll legends, the first two in the ruins south-west of Nesingwary's camp, the last two on the hill in the north-west.\nCareful: the Saltscale murlocs on the shore near the second tablet are elite (35-37): swim to the tablet from the water and keep clear of them."] = "Nach Westen durch den Dschungel zu den Trollruinen: Jede birgt eine Steintafel der Trolllegenden, die ersten beiden in den Ruinen südwestlich von Nesingwarys Lager, die letzten beiden auf dem Hügel im Nordwesten.\nVorsicht: Die Saltscale-Murlocs am Ufer nahe der zweiten Tafel sind Elites (35-37): Schwimm vom Wasser aus zur Tafel und halte Abstand zu ihnen.",
 	-- {item:2006} The Second Troll Legend · {object:58} Gri'lek the Wanderer
 	["{item:2006}: {object:58}; underwater"] = "{item:2006}: {object:58}; unter Wasser",
 
-	-- Step 12: Water Elementals
-	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "Die Spukinsel liegt direkt vor der Küste westlich der zweiten Tafel: Die Geringen Wasserelementare steigen aus dem Wasser um sie herum.",
-
-	-- Step 13: The Ruins of Zul'Kunda
+	-- Step 11: The Ruins of Zul'Kunda
 	-- {area:102} Ruins of Zul'Kunda
 	["The {area:102}"] = "Die {area:102}",
 	-- {npc:268992} Zimmix Sputterspark · {item:277957} Primitive Key
@@ -90,7 +83,7 @@ return {
 	-- {item:277957} Primitive Key
 	["{item:277957}, from the Bloodscalp trolls"] = "{item:277957}, von den Blutskalptrollen",
 
-	-- Step 14: Escort Zimmix Sputterspark
+	-- Step 12: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992}"] = "Begleite {npc:268992}",
 	-- {npc:268992} Zimmix Sputterspark · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
@@ -98,7 +91,11 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["For {npc:4631} in {area:35}, at the end of this loop"] = "Für {npc:4631} in {area:35}, am Ende dieser Runde",
 
-	-- Step 15: Sin'Dall on the raptor hill
+	-- Step 13: Water Elementals
+	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
+	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "",
+
+	-- Step 14: Sin'Dall on the raptor hill
 	-- {npc:729} Sin'Dall
 	["{npc:729} on the raptor hill"] = "{npc:729} am Raptor-Hügel",
 	-- {npc:729} Sin'Dall · {npc:717} Ajeck Rouack
@@ -108,22 +105,23 @@ return {
 	-- {npc:729} Sin'Dall
 	["{npc:729} (37) prowls the hilltop."] = "{npc:729} (37) pirscht auf dem Hügelkamm herum.",
 
-	-- Step 16: The Lashtail raptors
+	-- Step 15: The Lashtail raptors
 	["The Lashtail raptors"] = "Die Schmetterschwanzraptoren",
 	-- {quest:187} Tiger Mastery · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Nach Osten von den Ruinen aus jage Schmetterschwänze rund um den Hügel südwestlich von Nesingwarys Lager. Wenn du {quest:187} hast, mindestens 36 bist und {npc:729} (37) allein siehst, kannst du ihr hier die Pfote nehmen oder die Jagd auf deinen nächsten Besuch verschieben.",
+	-- was: ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Nach Osten von den Ruinen aus jage Schmetterschwänze rund um den Hügel südwestlich von Nesingwarys Lager. Wenn du {quest:187} hast, mindestens 36 bist und {npc:729} (37) allein siehst, kannst du ihr hier die Pfote nehmen oder die Jagd auf deinen nächsten Besuch verschieben."
+	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
 
-	-- Step 17: Ajeck Rouack
+	-- Step 16: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
 	["Hand the paw to {npc:717} beside Hemet."] = "Gib die Pfote an {npc:717} neben Hemet.",
 
-	-- Step 18: Nesingwary's Expedition
+	-- Step 17: Nesingwary's Expedition
 	-- {npc:715} Hemet Nesingwary
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	["{npc:715}: the Jungle Stalkers come in 40-50"] = "{npc:715}: Die Dschungelpirscher kommen in 40-50",
 
-	-- Step 19: Rebel Camp
+	-- Step 18: Rebel Camp
 	-- {area:99} Rebel Camp
 	["North-east up the road to the {area:99}, then back south through the jungle."] = "Nach Nordosten die Straße hinauf zum {area:99}, dann zurück nach Süden durch den Dschungel.",
 	-- {npc:733} Sergeant Yohwa
@@ -131,20 +129,20 @@ return {
 	-- plural, as words: Skullsplitter Witch Doctors = {npc:670} Skullsplitter Witch Doctor
 	["keep it: the Skullsplitter Witch Doctors (41-42) wait for the 40-50 Stranglethorn guide"] = "behalten: Die Hexendoktoren der Skullsplitter (41-42) warten auf den Schlingendorntal-Guide 40-50",
 
-	-- Step 20: Snapjaw Crocolisks
+	-- Step 19: Snapjaw Crocolisks
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
 	["Snapjaw Crocolisks"] = "Schnappkieferkrokilisken",
 	-- {area:35} Booty Bay
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
 	["Snapjaw Crocolisks bask along the river in the middle of the jungle, on the way south to {area:35}. Then hearth back to {area:35}: the hearthstone is still bound there from the first loop."] = "Die Schnappkieferkrokilisken sonnen sich mitten im Dschungel am Fluss, auf dem Weg nach Süden zu {area:35}. Dann mit dem Ruhestein zurück nach {area:35}: Der Ruhestein ist seit der ersten Runde dort gebunden.",
 
-	-- Step 21: Tokal
+	-- Step 20: Tokal
 	-- {npc:215643} Tokal · {object:56910} Salty Sailor Tavern · {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
 	["{npc:215643}, whom Bibbly sent you to find, waits by the {object:56910}. He asks for a {item:4600}: {npc:2832} sells it in the tavern, a few steps away."] = "{npc:215643}, den Bibbly dich suchen geschickt hat, wartet am {object:56910}. Er verlangt ein {item:4600}: {npc:2832} verkauft es in der Taverne, ein paar Schritte entfernt.",
 	-- {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
 	["{item:4600}, from {npc:2832}"] = "{item:4600}, von {npc:2832}",
 
-	-- Step 22: Booty Bay
+	-- Step 21: Booty Bay
 	-- {npc:2495} Drizzlik
 	["{npc:2495}, inside"] = "{npc:2495}, drinnen",
 	-- {npc:2496} Baron Revilgaz
@@ -166,6 +164,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["East from the ruins to the hilltop south-west of Nesingwary's camp: the Lashtail Raptors run in the jungle around it. Leave {npc:729}, the great tiger (37) on the hilltop, to the 40-50 Stranglethorn guide: you're about 35 here. Then on to the hunters' tents."] = "Von den Ruinen nach Osten zur Hügelkuppe südwestlich von Nesingwarys Lager: Die Schmetterschwänze laufen im Dschungel drumherum. Überlass {npc:729}, den großen Tiger (37) auf der Hügelkuppe, dem Schlingendorntal-Guide 40-50: Du bist hier etwa 35. Dann weiter zu den Zelten der Jäger.",
+	-- ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Nach Osten von den Ruinen aus jage Schmetterschwänze rund um den Hügel südwestlich von Nesingwarys Lager. Wenn du {quest:187} hast, mindestens 36 bist und {npc:729} (37) allein siehst, kannst du ihr hier die Pfote nehmen oder die Jagd auf deinen nächsten Besuch verschieben.",
 	-- ["East to the {area:99}, on the way back to Nesingwary's camp."] = "Nach Osten zum {area:99}, auf dem Rückweg zu Nesingwarys Lager.",
 	-- ["For characters of 35 to 36, but several quests here are level 37-41: on purpose, for their experience. {quest:205}'s Skullsplitter trolls are 39-42, so pull them one at a time."] = "Für Charaktere der Stufe 35 bis 36, aber mehrere Quests hier sind Stufe 37-41: mit Absicht, wegen ihrer Erfahrung. Die Trolle der Skullsplitter für {quest:205} sind 39-42, also zieh sie einzeln.",
 	-- ["Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave, and Herod's strongbox sits by the cave mouth. Pick up Green Hills pages as they drop.\nCareful: Kurzen Commandos are level 34-35, not elite, and often spawn stealthed; near death they use {spell:7964}."] = "Headshrinkers stehen tiefer im Komplex; die Commandos lauern getarnt rundherum und in der Höhle, und Herods Geldkassette liegt am Höhleneingang. Sammle Green-Hills-Seiten ein, wenn sie fallen.\nVorsicht: Kurzen Commandos sind Stufe 34-35, keine Elites, und spawnen oft getarnt; kurz vor dem Tod benutzen sie {spell:7964}.",
@@ -180,8 +179,12 @@ return {
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals, and the Shadowmaw Panthers prowl stealthed in the jungle south and east of it."] = "Vom Lager nach Süden zum {area:37}: Die Geologen der Venture Co. in den Lagern an seinem Ufer tragen die Gerommelten Kristalle, und die Schattentatzenpanther schleichen getarnt im Dschungel südlich und östlich davon.",
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals. Careful: Venture Co. Agents (39) walk among them: take the Geologists on the camps' edges, one at a time. Shadowmaw Panthers (37-38) prowl stealthed in the jungle south and east of the lake: keep to the shore camps."] = "Vom Komplex nach Süden zum {area:37}: Die Geologen der Venture Co. in den Lagern an seinem Ufer tragen die Gerommelten Kristalle. Vorsicht: Agenten der Venture Co. (39) laufen zwischen ihnen herum: Nimm dir die Geologen am Rand der Lager einzeln vor. Schattentatzenpanther (37-38) schleichen getarnt im Dschungel südlich und östlich des Sees: Bleib bei den Lagern am Ufer.",
 	-- ["The Skullsplitter trolls hold the ruins east of the road between Nesingwary and {object:3202}."] = "Die Skullsplitter-Trolle halten die Ruinen östlich der Straße zwischen Nesingwary und {object:3202}.",
+	-- ["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "Die Spukinsel liegt direkt vor der Küste westlich der zweiten Tafel: Die Geringen Wasserelementare steigen aus dem Wasser um sie herum.",
 	-- ["West across the jungle to the troll ruins: each holds one stone tablet of the troll legends, the first two in the ruins south-west of Nesingwary's camp, the last two on the hill in the north-west."] = "Nach Westen durch den Dschungel zu den Trollruinen: Jede birgt eine Steintafel der Trolllegenden, die ersten beiden in den Ruinen südwestlich von Nesingwarys Lager, die letzten beiden auf dem Hügel im Nordwesten.",
 	-- ["grind on {npc:1152}"] = "Grinde an {npc:1152}",
+	-- ["{npc:267} works in {area:42}'s town hall, a short walk from the flight master; {npc:661} stands just east of it."] = "{npc:267} arbeitet im Rathaus von {area:42}, ein kurzer Spaziergang vom Flugmeister entfernt; {npc:661} steht direkt östlich davon.",
+	-- ["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267} arbeitet im Rathaus von {area:42}; {npc:661} steht direkt östlich von ihm.",
+	-- ["{npc:661}: the evidence lies in the {area:121}, on the next guide's way to the {zone:1435}: keep it"] = "{npc:661}: das Beweisstück liegt in {area:121}, auf dem Weg des nächsten Guides zur {zone:1435}: behalte es",
 	-- ["{npc:715}, if 30-40/04 didn't give it: the Lashtail Raptors, after the jungle ruins"] = "{npc:715}, falls 30-40/04 sie dir nicht gegeben hat: die Schmetterschwänze, nach den Dschungelruinen",
 	-- ["{npc:717}, if 30-40/04 didn't give it: {npc:729}, in the 40-50 Stranglethorn guide"] = "{npc:717}, falls 30-40/04 sie dir nicht gegeben hat: {npc:729}, im Schlingendorn-Guide für 40-50",
 	-- ["{npc:718}: the Shadowmaw Panthers prowl around {area:37}, after {area:101}"] = "{npc:718}: Die Schattentatzenpanther streifen um {area:37} umher, nach {area:101}",

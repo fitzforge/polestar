@@ -25,18 +25,14 @@ return {
 	-- Step 4: Fly to Tarren Mill
 	-- {area:272} Tarren Mill
 	["Fly to {area:272}"] = "{area:272}(으)로 날아가기",
-	-- {npc:4486} Genavie Callow · {area:340} Kargath
-	["Warriors, Paladins, Rogues, Priests, Mages and Warlocks (not Hunters, Shamans or Druids): {npc:4486} stands beside the flight master. The Dabyrie family's farm lies on the road east through Arathi later in this guide, and your level 40 training brings you back to this flight master from {area:340}: she takes the heads then."] = "",
-	-- {npc:4486} Genavie Callow
-	["{npc:4486}, beside the flight master"] = "",
 	-- {zone:1458} Undercity
 	["{zone:1458} flight master"] = "{zone:1458} 비행 조련사",
 
 	-- Step 5: Tarren Mill
 	-- {npc:2229} Krusk · {npc:2410} Magus Wordeen Voidglare · {npc:2437} Keeper Bel'varil · {npc:2770} Tallow
 	["{npc:2229}, {npc:2410} and {npc:2437} are inside the inn; {npc:2770} stands outside it."] = "{npc:2229}, {npc:2410}, {npc:2437}은(는) 여관 안에 있고, {npc:2770}은(는) 여관 밖에 서 있습니다.",
-	-- {npc:2229} Krusk
-	["{npc:2229}, inside"] = "{npc:2229}, 내부",
+	-- {npc:2229} Krusk · {area:287} Hillsbrad
+	["{npc:2229}, inside (if not already done in {area:287} 29-31)"] = "",
 	-- {npc:2410} Magus Wordeen Voidglare
 	["{npc:2410}, inside"] = "{npc:2410}, 내부",
 	-- {npc:2410} Magus Wordeen Voidglare · {quest:93680} Key to the City · {item:279469} Grimy Key
@@ -75,11 +71,15 @@ return {
 	-- {item:279469} Grimy Key
 	["{item:279469}: an object to loot, by the traitors"] = "",
 	-- plural, as words: Worn Stone Tokens = {item:3714} Worn Stone Token
-	["Worn Stone Tokens, from the Shield Guards and Theurgists on the camp's west side"] = "야영지 서쪽의 방패 경비병과 마법사에게서 얻는 닳아해진 징표의 돌",
+	["Worn Stone Tokens, from the Shield Guards on the camp's southern edge, away from the violet dome"] = "",
 
 	-- Step 12: Tarren Mill
 	-- {area:272} Tarren Mill
 	["Back east along the foothills to {area:272}: everything from the first loop is handed in inside the inn."] = "산기슭을 따라 다시 동쪽의 {area:272}(으)로 가세요. 첫 번째 경로의 퀘스트는 모두 여관 안에서 제출합니다.",
+	-- {npc:2229} Krusk
+	["{npc:2229}, inside (if still in log)"] = "",
+	-- {npc:2229} Krusk
+	["{npc:2229}, inside"] = "{npc:2229}, 내부",
 
 	-- Step 14: Gol'dir
 	-- {quest:535} Valik · {area:280} Strahnbrad · {npc:2431} Jailor Borhuin · {item:3704} Rusted Iron Key · {quest:503} Gol'dir
@@ -116,56 +116,56 @@ return {
 
 	-- Step 19: Boulderfist camp
 	["Boulderfist camp"] = "돌주먹일족 야영지",
-	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor
+	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor · {item:213422} Illegible Recipe · {npc:217300} Skonk
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there."] = "",
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an {item:213422} for {npc:217300} later in this guide."] = "",
 	["Below ground"] = "지하",
 
-	-- Step 20: Dabyrie's Farmstead
-	-- {npc:4481} Marcel Dabyrie · {npc:4479} Fardel Dabyrie · {npc:4480} Kenata Dabyrie
-	["On along the road east: the Dabyrie farm lies just north of it. {npc:4481} (34) and {npc:4479} (33) Dabyrie walk the farm's western yard among their Laborers and Militia (30-32); {npc:4480} (35) stands at the farm's north-eastern edge."] = "",
-	-- {item:5832} Marcel's Head · {npc:4481} Marcel Dabyrie
-	["{item:5832}, from {npc:4481}"] = "",
-	-- {item:5831} Fardel's Head · {npc:4479} Fardel Dabyrie
-	["{item:5831}, from {npc:4479}"] = "",
-	-- {item:5830} Kenata's Head · {npc:4480} Kenata Dabyrie
-	["{item:5830}, from {npc:4480}"] = "",
-
-	-- Step 21: The Shards of Myzrael
+	-- Step 20: The Shards of Myzrael
 	-- {object:138492} Shards of Myzrael
 	["The {object:138492}"] = "{object:138492}",
 	-- {area:321} Hammerfall
 	["Follow the road east. The violet shards glow just off the road a short way west of {area:321}."] = "",
 
-	-- Step 22: Hammerfall
+	-- Step 21: Hammerfall
 	-- {npc:2851} Urda · {npc:15126} Rutherford Twing · {quest:8263} Defiler's Basic Care Package · {zone:1461} Arathi Basin
 	["The orc stronghold at the eastern end of the road. {npc:2851}, the wind rider master, stands by the gate.\n{npc:15126} offers the {quest:8263} only once you are Friendly with the Defilers ({zone:1461}): skip it if he doesn't offer it."] = "",
 	-- {npc:2792} Gor'mul
-	["{npc:2792}, by the gate"] = "{npc:2792}, 성문 옆",
+	["{npc:2792}, by the gate (if not already done)"] = "",
+	-- {npc:2706} Tor'gan · {area:287} Hillsbrad
+	["{npc:2706} (if not already done in {area:287} 29-31)"] = "",
+	-- {npc:2706} Tor'gan · {quest:672} Raising Spirits
+	["{npc:2706} (if {quest:672} is already handed in)"] = "",
 	-- {npc:12920} Doctor Gregory Victor · {skill:129} First Aid
 	["{npc:12920}, at the south gate. If {npc:12920} offers nothing, another player may be running his {skill:129} quest Triage: he can be busy for a few minutes. Wait, then talk to him again."] = "{npc:12920}, 남쪽 관문. {npc:12920}이(가) 아무것도 주지 않으면 다른 플레이어가 {skill:129} 퀘스트 '환자 분류'를 진행 중일 수 있으며, 몇 분간 바쁠 수 있습니다. 기다렸다가 다시 말을 거세요.",
 
-	-- Step 23: Stromgarde quests for a group
+	-- Step 22: Stromgarde quests for a group
 	["Stromgarde quests for a group"] = "",
 	-- {npc:2703} Zengu · {quest:639} Sigil of Strom
 	["{npc:2703}'s {quest:639} drops from the elite Syndicate (35-38) in Stromgarde's ruins, the west of the highlands. Great XP if you have a group for it: the route passes Stromgarde on its way to the inner circle."] = "",
 
-	-- Step 24: Drywhisker Gorge
+	-- Step 23: Drywhisker Gorge
 	["North-east of Hammerfall the Drywhisker kobolds mine the gorge; the Kobolds at the mouth and the Diggers and Surveyors deeper in all drop the Motes of Myzrael.\nCareful: Every kobold type runs off for help when low on health (Kobolds at 30%, Surveyors and Diggers at 15%), which can pull more of them."] = "",
 
-	-- Step 25: Iridescent Shards
+	-- Step 24: Iridescent Shards
 	-- {object:2701} Iridescent Shards
 	["The {object:2701} lie at the far end of the gorge."] = "{object:2701}은(는) 골짜기 맨 끝에 있습니다.",
 
-	-- Step 26: The Stone of East Binding
+	-- Step 25: The Stone of East Binding
 	-- {object:2691} Stone of East Binding
 	["The {object:2691}"] = "{object:2691}",
 	-- {object:180105} Circle of Binding · {area:321} Hammerfall
 	-- plural, as words: Burning Exiles = {npc:2760} Burning Exile · Thundering Exiles = {npc:2762} Thundering Exile · Cresting Exiles = {npc:2761} Cresting Exile
 	["Each {object:180105} is a ring of standing stones; the key sits on the stone at its heart. The eastern circle is on the hills north-west of {area:321}.\nCareful: Each center stone is guarded by around three elementals near level 39 that attack together if you click the stone without clearing them: Burning Exiles at West, Thundering Exiles at Outer, Cresting Exiles at East."] = "",
 
-	-- Step 27: Witherbark Village
+	-- Step 26: Witherbark Village
 	["South of Hammerfall, the Witherbark trolls hold the village in the hills. Axe Throwers guard the outer huts; the Witch Doctors and Headhunters hold the heart of the village. Careful: All three troll types flee for help at 15% health, which can pull more trolls from the nearby camps."] = "",
+
+	-- Step 27: Skonk
+	-- {area:317} Witherbark Village · {npc:217300} Skonk · {item:213422} Illegible Recipe
+	["Just south-west of {area:317}, {npc:217300} stands on the hill overlooking the southern highlands: hand him the {item:213422} and take his shopping list for the loop ahead."] = "",
+	-- {npc:217300} Skonk · {item:213526} Hybrid Haunch · {item:213527} Smuggler's Spice Blend · {area:327} Faldir's Cove
+	["{npc:217300}: {item:213526} north of West Binding and {item:213527} at {area:327}"] = "",
 
 	-- Step 28: Highland raptors and Plains Creepers
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
@@ -181,85 +181,130 @@ return {
 	-- {area:321} Hammerfall
 	["Back north to {area:321}: the doctor stands at the south gate."] = "북쪽 {area:321}(으)로 돌아가세요. 의사는 남쪽 관문에 서 있습니다.",
 	-- {npc:12920} Doctor Gregory Victor
-	["{npc:12920}, at the south gate. If he won't take the silk, another player may be running Triage: wait a few minutes and talk to him again."] = "{npc:12920}, 남쪽 관문. 비단을 받지 않으면 다른 플레이어가 '환자 분류'를 진행 중일 수 있습니다. 몇 분 기다렸다가 다시 말을 거세요.",
-	-- {npc:12920} Doctor Gregory Victor
 	["{npc:12920}, at the south gate"] = "",
+	-- {npc:2706} Tor'gan · {area:313} Northfold Manor
+	["{npc:2706}: {area:313} sits right beside the western circle on the loop ahead"] = "",
 
-	-- Step 30: Boulderfist Hall
+	-- Step 30: The Stone of Outer Binding
+	-- {object:2690} Stone of Outer Binding
+	["The {object:2690}"] = "{object:2690}",
+	["Head west; the outer circle stands in the middle of the highlands."] = "",
+
+	-- Step 31: Circle of West Binding
+	-- {area:1057} Thoradin's Wall
+	["The western circle is near {area:1057}, north-west of the outer one."] = "",
+
+	-- Step 32: Wild Gryphon
+	-- {area:1057} Thoradin's Wall · {npc:2347} Wild Gryphon · {npc:217300} Skonk · {item:213526} Hybrid Haunch
+	["Just north of the western circle on the ridge above {area:1057}, kill a {npc:2347} (40) for {npc:217300}'s {item:213526}."] = "",
+	-- {item:213526} Hybrid Haunch · {npc:2347} Wild Gryphon
+	["{item:213526}, from {npc:2347}"] = "",
+
+	-- Step 33: Northfold Manor
+	-- {area:313} Northfold Manor · {npc:2706} Tor'gan
+	-- plural, as words: Bloodstone Amulets = {item:4495} Bloodstone Amulet
+	["Just east of the western circle, Syndicate Highwaymen and Mercenaries (30-33) hold {area:313}: loot ten Bloodstone Amulets for {npc:2706} before heading south to the inner circle."] = "",
+	-- {item:4495} Bloodstone Amulet
+	["{item:4495}, from Northfold Manor Syndicate"] = "",
+
+	-- Step 34: The Stone of Inner Binding
+	-- {object:2702} Stone of Inner Binding
+	["The {object:2702}"] = "{object:2702}",
+	-- {area:313} Northfold Manor
+	["The inner circle lies south of {area:313}, east of Stromgarde."] = "",
 	-- {area:321} Hammerfall
-	-- plural, as words: Boulderfist Brutes = {npc:2566} Boulderfist Brute
-	["The Boulderfist Brutes camp outside the ogres' hall, far south-west of {area:321}; the Magus stand among them. Pull them one at a time."] = "돌주먹일족 투사는 {area:321} 남서쪽 멀리 있는 오우거 전당 밖에 야영하고 있으며, 사제가 그들 사이에 있습니다. 한 번에 하나씩 끌어오세요.",
+	["The stone's next task needs Fozruk, a level 42 elite who roams west of {area:321}: leave it."] = "",
 
-	-- Step 31: Fleshstalker raptors
+	-- Step 35: Boulderfist Hall
+	-- {area:316} Boulderfist Hall
+	["South-east to {area:316}: the Brutes camp outside and the Magus stand among them. Pull them one at a time."] = "",
+
+	-- Step 36: Fleshstalker raptors
 	["Fleshstalker raptors"] = "식인 고원랩터",
 	-- {area:316} Boulderfist Hall
 	-- plural, as words: Highland Fleshstalkers = {npc:2561} Highland Fleshstalker
 	["Highland Fleshstalkers (36-37) hunt the southern highlands, a pack north of {area:316} and another on the plain to its west. Pull them one at a time."] = "식인 고원랩터(36-37)는 고원 남부에서 사냥합니다. 한 무리는 {area:316} 북쪽에, 다른 무리는 그 서쪽 평원에 있습니다. 한 번에 한 마리씩 끌어오세요.",
 
-	-- Step 32: Go'shek Farm
+	-- Step 37: Go'shek Farm
 	["Go'shek Farm"] = "",
-	-- {npc:2733} Apothecary Jorell · {area:321} Hammerfall · {item:278462} Packaged Tonics
-	["{npc:2733}'s lab shack stands at Go'shek Farm, north-east of the raptors' plain on the way back to {area:321}; the case of {item:278462} is inside."] = "",
+	-- {npc:2733} Apothecary Jorell · {npc:217300} Skonk · {area:321} Hammerfall · {item:278462} Packaged Tonics
+	["{npc:2733}'s lab shack stands at Go'shek Farm, north-east of {npc:217300} on the way back to {area:321}; the case of {item:278462} is inside."] = "",
 
-	-- Step 33: Back to Hammerfall
+	-- Step 38: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "{area:321}(으)로 돌아가기",
 	-- {area:321} Hammerfall
 	["Back north-east to {area:321}."] = "북동쪽 {area:321}(으)로 돌아가세요.",
+	-- {npc:2706} Tor'gan · {quest:671} Foul Magics · {area:313} Northfold Manor
+	["{npc:2706}: {quest:671} from {area:313}"] = "",
+	-- {npc:2792} Gor'mul
+	["{npc:2792}, by the gate"] = "{npc:2792}, 성문 옆",
 
-	-- Step 34: Boulderfist quests for a group
+	-- Step 39: Boulderfist quests for a group
 	["Boulderfist quests for a group"] = "",
 	-- {npc:2771} Drum Fel · {quest:678} Call to Arms · {npc:2772} Korin Fel · {quest:680} The Real Threat
 	["{npc:2771}'s next {quest:678} and {npc:2772}'s {quest:680} are the elite ogres (38-40) in Stromgarde's ogre quarter, on the same group trip as the Sigil."] = "",
 	-- {npc:2772} Korin Fel
 	["{npc:2772}, beside him"] = "{npc:2772}, 그의 옆",
 
-	-- Step 35: The Stone of Outer Binding
-	-- {object:2690} Stone of Outer Binding
-	["The {object:2690}"] = "{object:2690}",
-	["Head west; the outer circle stands in the middle of the highlands."] = "",
+	-- Step 40: Stromgarde: Sigil of Strom
+	-- {quest:639} Sigil of Strom
+	["Stromgarde: {quest:639}"] = "",
+	["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi)."] = "",
 
-	-- Step 36: Circle of West Binding
-	-- {area:1057} Thoradin's Wall
-	["The western circle is near {area:1057}, north-west of the outer one."] = "",
-
-	-- Step 37: The Stone of Inner Binding
-	-- {object:2702} Stone of Inner Binding
-	["The {object:2702}"] = "{object:2702}",
-	["The inner circle lies south of the western circle, east of Stromgarde."] = "안쪽 결속의 원은 서쪽 결속의 원 남쪽, 스트롬가드 동쪽에 있습니다.",
-	-- {area:321} Hammerfall
-	["The stone's next task needs Fozruk, a level 42 elite who roams west of {area:321}: leave it."] = "",
-
-	-- Step 38: Stromgarde
-	["Stromgarde"] = "",
+	-- Step 41: Stromgarde: Boulderfist
+	["Stromgarde: Boulderfist"] = "",
 	-- {area:325} Tower of Arathor · {npc:2773} Or'Kalar
-	["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi), the Boulderfist the west half by the {area:325} ({npc:2773} waits in one of the roofless houses beside it)."] = "안쪽 성벽 서쪽은 스트롬가드 폐허입니다. 동쪽 절반은 신디케이트가 차지하고 있으며(인장은 신디케이트 요술사, 배회자, 마법사가 떨어뜨립니다), 서쪽 절반은 {area:325} 옆으로 돌주먹일족이 차지하고 있습니다({npc:2773}은(는) 그 옆 지붕 없는 집 중 하나에서 기다립니다).",
+	-- plural, as words: Boulderfist Lords = {npc:2571} Boulderfist Lord
+	["In Stromgarde's western ogre quarter by the {area:325}: kill Boulderfist Lords and Magi (38-40, elite) and {npc:2773} in one of the roofless houses beside the tower. Skip solo."] = "",
 
-	-- Step 39: Faldir's Cove
+	-- Step 42: Faldir's Cove
 	-- {npc:2766} Lolo the Lookout
 	["Head south to the goblins' cove on the southern coast. {npc:2766} keeps watch on the cliff above it."] = "",
 
-	-- Step 40: Professor Phizzlethorpe
+	-- Step 43: Professor Phizzlethorpe
 	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "",
 
-	-- Step 42: The Drowned Reef: kill these as you meet them
+	-- Step 45: The Drowned Reef: kill these as you meet them
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: 만나는 대로 처치하세요",
+	-- {npc:217300} Skonk · {item:213527} Smuggler's Spice Blend
 	-- plural, as words: Daggerspine Raiders = {npc:2595} Daggerspine Raider
-	["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks, and {npc:217300}'s {item:213527} sits on the reef edge at 21.3,84.0.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	-- {npc:2779} Prince Nazjak
+	["Underwater, clear of {npc:2779}"] = "",
 	["Underwater"] = "물속",
 
-	-- Step 43: Faldir's Cove
+	-- Step 46: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
 	["for {npc:2487} in {area:35}, around level 41"] = "",
+
+	-- Step 47: Skonk: Taste Testing
+	-- {area:327} Faldir's Cove · {npc:217300} Skonk · {area:880} Thandol Span
+	["Head north-east out of {area:327} to {npc:217300}'s hill to hand in his ingredients and taste his stew before heading south-west to the {area:880}."] = "",
 	-- {area:880} Thandol Span · {zone:1437} Wetlands · {zone:1418} Badlands
 	["The next guide crosses the {area:880} into the {zone:1437} and heads for the {zone:1418}."] = "",
 
-	-- Step 44: Back to Hammerfall
+	-- Step 48: Back to Hammerfall: Sigil of Strom
+	-- {area:321} Hammerfall · {quest:639} Sigil of Strom
+	["Back to {area:321}: {quest:639}"] = "",
 	-- {area:321} Hammerfall · {area:880} Thandol Span
 	["Only if you ran Stromgarde with a group: back to {area:321} for its hand-ins, then on to the {area:880}."] = "",
 
+	-- Step 49: Back to Hammerfall: Call to Arms
+	-- {area:321} Hammerfall · {quest:679} Call to Arms
+	["Back to {area:321}: {quest:679}"] = "",
+
+	-- Step 50: Back to Hammerfall: The Real Threat
+	-- {area:321} Hammerfall · {quest:680} The Real Threat
+	["Back to {area:321}: {quest:680}"] = "",
+
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Boulderfist Brutes camp outside the ogres' hall, far south-west of {area:321}; the Magus stand among them. Pull them one at a time."] = "돌주먹일족 투사는 {area:321} 남서쪽 멀리 있는 오우거 전당 밖에 야영하고 있으며, 사제가 그들 사이에 있습니다. 한 번에 하나씩 끌어오세요.",
+	-- ["The inner circle lies south of the western circle, east of Stromgarde."] = "안쪽 결속의 원은 서쪽 결속의 원 남쪽, 스트롬가드 동쪽에 있습니다.",
 	-- ["The {object:1763} poster by the inn"] = "여관 옆의 {object:1763} 게시판",
 	-- ["West of the cove the Daggerspine Raiders and Sorceresses (38-40) hold the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks."] = "만 서쪽 해안은 비수가시일족 침략자와 여마법사(38-40)가 차지하고 있습니다. 한 번에 하나씩 끌어오세요. 난파선 두 척은 앞바다 얕은 물에 있으며, 해도와 항해일지는 그 안에, 보석은 난파선 주변 해저에 있습니다.",
+	-- ["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi), the Boulderfist the west half by the {area:325} ({npc:2773} waits in one of the roofless houses beside it)."] = "안쪽 성벽 서쪽은 스트롬가드 폐허입니다. 동쪽 절반은 신디케이트가 차지하고 있으며(인장은 신디케이트 요술사, 배회자, 마법사가 떨어뜨립니다), 서쪽 절반은 {area:325} 옆으로 돌주먹일족이 차지하고 있습니다({npc:2773}은(는) 그 옆 지붕 없는 집 중 하나에서 기다립니다).",
+	-- ["Worn Stone Tokens, from the Shield Guards and Theurgists on the camp's west side"] = "야영지 서쪽의 방패 경비병과 마법사에게서 얻는 닳아해진 징표의 돌",
+	-- ["{npc:12920}, at the south gate. If he won't take the silk, another player may be running Triage: wait a few minutes and talk to him again."] = "{npc:12920}, 남쪽 관문. 비단을 받지 않으면 다른 플레이어가 '환자 분류'를 진행 중일 수 있습니다. 몇 분 기다렸다가 다시 말을 거세요.",
 }

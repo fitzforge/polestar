@@ -8,7 +8,8 @@
 return {
 	-- Guide
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan
-	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "先去{zone:1446}（在{area:976}交任务），再进入安戈洛。适合49到50级的角色，但这里的大多数任务是51-53级：这是有意安排的，为了它们的经验值。第一次来只在环形山东半部活动，那里的野兽为48-52级，所以一次拉一只；水晶塔、骨头和虫巢留到约54级再来安戈洛时完成。",
+	-- was: ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "先去{zone:1446}（在{area:976}交任务），再进入安戈洛。适合49到50级的角色，但这里的大多数任务是51-53级：这是有意安排的，为了它们的经验值。第一次来只在环形山东半部活动，那里的野兽为48-52级，所以一次拉一只；水晶塔、骨头和虫巢留到约54级再来安戈洛时完成。"
+	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "",
 
 	-- Step 1: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -19,29 +20,30 @@ return {
 	-- {npc:2616} Privateer Groy
 	["{npc:2616} stands on the docks where the boat lands."] = "{npc:2616}站在船停靠的码头上。",
 
-	-- Step 4: Fly to Ratchet
-	-- {area:392} Ratchet
-	["Fly to {area:392}"] = "飞往{area:392}",
-	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan
-	["{npc:7771}'s {item:10556} stands in {area:392}: fly there first, then on to {area:976}."] = "{npc:7771}的{item:10556}在{area:392}。先飞到那里，再飞往{area:976}。",
-	["Theramore flight master"] = "塞拉摩飞行管理员",
+	-- Step 4: Overdue Package
+	-- {object:174728} Damaged Crate · {item:11724} Overdue Package
+	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}."] = "",
 
-	-- Step 5: The Stone Circle
-	-- {quest:3444} The Stone Circle
-	["{quest:3444} stands on the hill just south-west of the flight master."] = "{quest:3444}就在飞行管理员西南边不远的山丘上。",
+	-- Step 5: Bloodfen Burrow
+	-- {area:498} Bloodfen Burrow · {object:2555} Musty Scroll · {zone:1425} Hinterlands
+	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "",
 
 	-- Step 6: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "飞往{area:976}",
-	-- {area:392} Ratchet
-	["{area:392} flight master"] = "{area:392}的飞行管理员",
+	["Theramore flight master"] = "塞拉摩飞行管理员",
 
-	-- Step 8: Gadgetzan
+	-- Step 7: Gadgetzan
 	-- {area:976} Gadgetzan
 	["The flight lands in {area:976}."] = "在{area:976}降落。",
 
-	-- Step 9: Marin Noggenfogger
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。",
+	-- Step 8: Sprinkle
+	-- {npc:7583} Sprinkle · {item:8526} Violet Tragan · {zone:1425} Hinterlands
+	["Hand {npc:7583} the {item:8526} from the {zone:1425} lake."] = "",
+
+	-- Step 9: Delivery for Marin
+	-- {npc:7583} Sprinkle · {npc:7564} Marin Noggenfogger
+	["Take {npc:7583}'s delivery right beside her to {npc:7564}."] = "",
 
 	-- Step 11: The Noxious Lair
 	-- {npc:4196} Silithid Swarm
@@ -59,7 +61,7 @@ return {
 	["{quest:3362}: kill these as you meet them"] = "{quest:3362}：沿途击杀以下目标",
 	-- {quest:3362} Thistleshrub Valley
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
-	["Ride west into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "向西骑行进入{quest:3362}。露水收集者掉落腺体；只有部分是满的，保留装满的那个。山谷里还有长瘤的灌木兽和塑根者。\n注意：灌木兽经常四处游走，很容易多拉怪。",
+	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "",
 
 	-- Step 14: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn
@@ -67,38 +69,32 @@ return {
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}：在屋内",
 
-	-- Step 15: Broken Pillar
-	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:10556} Stone Circle
-	["On the ride south, {npc:7771}'s dig camp stands at the {area:1938}: hand him the {item:10556}."] = "向南骑行，到{npc:7771}在{area:1938}的挖掘营地，把{item:10556}交给他。",
-	-- {npc:7771} Marvon Rivetseeker · {area:1417} Sunken Temple
-	["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "{npc:7771}的后续任务「深入神庙」要进{area:1417}做，跳过。",
-
-	-- Step 16: The Gaping Chasm
+	-- Step 15: The Gaping Chasm
 	-- {area:1938} Broken Pillar · {area:981} The Gaping Chasm
 	["Ride south past the {area:1938} to the {area:981}, the Hazzali tunnels; Scrimshank's gear lies deep inside.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "骑行向南经过{area:1938}，前往{area:981}的哈扎里隧道，谢申克的设备在深处。\n注意：设备旁有一只虫子守卫，隧道里还有许多巡逻虫，其中一些达到 50 级，战斗经常引来额外敌人。",
 	-- {item:8593} Scrimshank's Surveying Gear
 	["{item:8593}; below ground"] = "{item:8593}：在地下",
 
-	-- Step 17: Gadgetzan
+	-- Step 16: Gadgetzan
 	-- {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus · {zone:1448} Felwood
 	["For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it"] = "任务先留给{npc:7740}。交任务地点在{zone:1457}，等到{zone:1448}指南的{zone:1457}站再交",
 
-	-- Step 19: Torwa Pathfinder
+	-- Step 18: Torwa Pathfinder
 	-- {area:976} Gadgetzan · {zone:1449} Un'Goro Crater · {npc:9619} Torwa Pathfinder
 	["Ride west out of {area:976} to the long ramp down into {zone:1449}. {npc:9619} camps at the foot of the ramp, in the south-east corner of the crater."] = "向西骑出{area:976}，到达通往{zone:1449}的长坡道。{npc:9619}在坡道脚下扎营，位于环形山的东南角。",
 
-	-- Step 20: Fresh Threshadon Carcass
+	-- Step 19: Fresh Threshadon Carcass
 	-- {npc:9619} Torwa Pathfinder · {item:280459} Crystal Infused Scale
 	-- plural, as words: Venomhide Ravasaurs = {npc:6508} Venomhide Ravasaur
 	["The dead Threshadon lies by the water north of {npc:9619}.\nCareful: Venomhide Ravasaurs (50-51) hunt along the water there: pull them one at a time before you loot the carcass.\nAny ravasaur may drop a {item:280459}: right-click it, {npc:9619} takes it."] = "死去的鞭尾龙躺在{npc:9619}北边的水边。\n注意：50-51级的毒皮暴掠龙在那片水边捕猎：拾取尸体前一次引一只清掉。\n任何暴掠龙都可能掉落{item:280459}：右键点击它，交给{npc:9619}。",
 
-	-- Step 21: Torwa Pathfinder
+	-- Step 20: Torwa Pathfinder
 	-- {quest:87494} Microcrystal Contamination
 	["{quest:87494}, if a ravasaur dropped the scale"] = "{quest:87494}，如果暴掠龙掉落了鳞片",
 	-- {area:1943} Ironstone Plateau
 	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "{area:1943}的猩猩身上有毛皮，留到大约54级第二次来安戈洛时再做",
 
-	-- Step 22: Lar'korwi Mates and the raft
+	-- Step 21: Lar'korwi Mates and the raft
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates and the raft"] = "{npc:9683}和木筏",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
@@ -107,11 +103,11 @@ return {
 	-- {item:11107} A Small Pack
 	["{item:11107}, underwater"] = "水下的{item:11107}",
 
-	-- Step 23: Torwa Pathfinder
+	-- Step 22: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
 	["Back east to {npc:9619} with the glands."] = "带着腺体向东回到{npc:9619}处。",
 
-	-- Step 24: Marshal's Refuge
+	-- Step 23: Marshal's Refuge
 	-- {npc:271301} Power Crystal · {object:157936} Un'Goro Dirt Pile
 	["Ride north-west to the refuge.\nGive the elite devilsaurs and stegodons a wide berth. Pick up every {npc:271301} and {object:157936} you pass from here on."] = "向西北骑行前往营地。\n远离精英魔暴龙和剑龙，从这里开始，沿途遇到的{npc:271301}和{object:157936}都要拾取。",
 	-- {npc:9998} Shizzle
@@ -125,7 +121,7 @@ return {
 	-- {npc:9272} Spark Nilminer · {npc:9271} Hol'anyee Marshal · {npc:9270} Williden Marshal · {npc:9618} Karna Remtravel
 	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "{npc:9272}、{npc:9271}、{npc:9270}和{npc:9618}的任务要在51-55级的怪物间做。留到大约54级再来安戈洛时完成。",
 
-	-- Step 25: Fire Plume Ridge and the eastern jungle
+	-- Step 24: Fire Plume Ridge and the eastern jungle
 	-- {area:537} Fire Plume Ridge
 	["{area:537} and the eastern jungle"] = "{area:537}和东部丛林",
 	-- {quest:3764} Un'Goro Soil · {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:9165} Fledgling Pterrordax
@@ -133,6 +129,11 @@ return {
 	["Ride east into the eastern jungle: Bloodpetal Lashers and Threshers (48-50) drop the petals and {quest:3764}. Crystal clusters stand all over the crater, many around the foot of {area:537}: take a few extra of each colour.\nCareful: the Living Blazes (54-55) walk the top of {area:537}, and the Bloodpetal Flayers and Trappers (51-53) hold the jungle's south: take your crystals from the ridge's foot and your petals in the north.\n{npc:9998}'s scales: the {npc:9165} (48-50) glide over the north-east of the jungle and the Young Diemetradons (49-50) graze beside them. There are only ten of those: the Diemetradons (51) on the jungle's western edge, a short way west of the Threshers, drop the scales too. They are a level over you: take them one at a time."] = "向东骑入东部丛林：血瓣花鞭笞者和血瓣花鞭打者（48-50级）掉落花瓣和{quest:3764}。水晶簇遍布整个环形山，{area:537}山脚附近尤其多：每种颜色多采几个。\n注意：有生烈焰（54-55级）在{area:537}顶上游荡，血瓣花掠夺者和血瓣花捕猎者（51-53级）占据丛林南部：水晶在山脚采，花瓣在北边收集。\n{npc:9998}的鳞片：{npc:9165}（48-50级）在丛林东北部上空滑翔，幼双帆龙（49-50级）在旁边觅食。后者只有十只：丛林西缘、鞭打者西边不远处的双帆龙（51级）也掉落鳞片。它们比你高一级：一次只打一只。",
 	-- {item:11316} Bloodpetal
 	["{item:11316}, from the Lashers and Threshers"] = "{item:11316}，来自鞭笞者和鞭打者",
+
+	-- Step 25: Un'Goro Soil
+	-- {quest:3764} Un'Goro Soil
+	-- plural, as words: Bloodpetal Threshers = {npc:6511} Bloodpetal Thresher
+	["Pick up {quest:3764} from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
 	-- {quest:3764} Un'Goro Soil
 	["{quest:3764}, from the Threshers and the dirt piles"] = "{quest:3764}，来自鞭打者和土堆",
 
@@ -143,14 +144,35 @@ return {
 	-- Step 27: Marshal's Refuge
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}：在地下",
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}, below ground: Northern Pylon"] = "",
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}, below ground: Eastern Pylon"] = "",
+	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	["For {npc:7775} in {zone:1444}: keep it"] = "交给{zone:1444}的{npc:7775}：留着",
 
-	-- Step 28: Level 50
+	-- Step 28: Northern Pylon
+	-- was: ["Northern Pylon"] = "北部水晶塔"
+	["Northern Pylon"] = "",
+	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
+	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
+
+	-- Step 29: Eastern Pylon
+	-- was: ["Eastern Pylon"] = "东部水晶塔"
+	["Eastern Pylon"] = "",
+	-- {object:164957} Eastern Crystal Pylon
+	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
+
+	-- Step 30: Marshal's Refuge
+	-- {npc:9117} J.D. Collie · {area:541} Marshal's Refuge
+	["Ride back to {npc:9117} in the cave at {area:541}."] = "",
+
+	-- Step 31: Level 50
 	["Level 50"] = "等级50",
-	-- {zone:1455} Ironforge
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
-	["Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "在营地交完任务后还没到50级？下一份指南从{zone:1455}开始，开头的任务要求达到50级。离开环形山前，到东部丛林之前采花瓣的地方，打血瓣花鞭笞者和血瓣花猛击者（48-50级）把经验补足。",
+	-- was: ["Still short of level 49.79 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "在避难所交完任务后仍不到49.79级？离开环形山前，在东部丛林采花瓣的地方击杀血瓣花鞭笞者和鞭打者（48-50级）补足经验。"
+	["Still short of level 50 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "",
 	-- {npc:6511} Bloodpetal Thresher
 	["grind on {npc:6511}"] = "击杀{npc:6511}刷经验",
 
@@ -166,6 +188,7 @@ return {
 	-- ["Escort {npc:9999}"] = "护送{npc:9999}",
 	-- ["Fly from {area:144} to {area:1537}."] = "从{area:144}飞往{area:1537}。",
 	-- ["Fly to {area:1537}"] = "飞往{area:1537}",
+	-- ["Fly to {area:392}"] = "飞往{area:392}",
 	-- ["Fly to {area:415}"] = "飞往{area:415}",
 	-- ["For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. The crater's beasts are 48-55 and the Gorishi silithids 51-54, so pull them one at a time."] = "适合49到50级的角色，但这里的大多数任务是51-53级：这是有意安排的，为了它们的经验值。环形山的野兽为48-55级，格里什异种虫为51-54级，所以一次拉一只。",
 	-- ["For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 56."] = "适合49到50级的角色，但这里的大多数任务是51-53级：这是有意安排的，为了它们的经验值。第一次来只在环形山东半部活动，那里的野兽为48-52级，所以一次拉一只；水晶塔、骨头和虫巢留到约56级再来安戈洛时完成。",
@@ -179,6 +202,7 @@ return {
 	-- ["Level 49.79"] = "等级 49.79",
 	-- ["Level 50.4"] = "等级 50.4",
 	-- ["Northern Pylon"] = "北部水晶塔",
+	-- ["On the ride south, {npc:7771}'s dig camp stands at the {area:1938}: hand him the {item:10556}."] = "向南骑行，到{npc:7771}在{area:1938}的挖掘营地，把{item:10556}交给他。",
 	-- ["Pterrordax"] = "翼手龙",
 	-- ["Ride down the ramp into the crater: {npc:9619} camps at its foot."] = "沿坡道下到环形山：{npc:9619}在坡道脚下扎营。",
 	-- ["Ride east to {area:1943}, where the robot stands among the gorillas. Stay out of the deep cave there."] = "向东骑行到{area:1943}，机器人站在猩猩中间。别进那里的深洞。",
@@ -196,12 +220,14 @@ return {
 	-- ["Ride west back to the refuge."] = "向西骑回避难所。",
 	-- ["Ride west back to the refuge.\nGive the elite devilsaurs and stegodons a wide berth. Pick up every {npc:271301} and {object:157936} you pass from here on."] = "向西骑行返回营地。\n远离精英魔暴龙和剑龙，从这里开始，沿途遇到的{npc:271301}和{object:157936}都要拾取。",
 	-- ["Ride west from {npc:9619}: the silithid hive fills the south of the crater. Use the Scraping Vial on a hatchery, a chamber with hanging larvae. Gorishi wasps and workers drop {quest:3764}; {npc:9166} nest on the southern cliffs if you still need kills."] = "从{npc:9619}向西骑行：异种虫巢穴占据环形山南部。对孵化室（挂着幼虫的房间）使用采集瓶。格里什异种蝎和格里什工蝎掉落{quest:3764}；如果还需要击杀，{npc:9166}在南部悬崖筑巢。",
+	-- ["Ride west into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "向西骑行进入{quest:3362}。露水收集者掉落腺体；只有部分是满的，保留装满的那个。山谷里还有长瘤的灌木兽和塑根者。\n注意：灌木兽经常四处游走，很容易多拉怪。",
 	-- ["Ride west out of {area:976} to the long ramp down into {area:490}. {npc:9619} camps at the foot of the ramp, in the south-east corner of the crater."] = "向西骑出{area:976}，到达通往{area:490}的长坡道。{npc:9619}在坡道脚下扎营，位于环形山的东南角。",
 	-- ["Ride west past {area:541} and south down the western side to {area:543}: {npc:10302} the goblin sits by the water."] = "向西经过{area:541}，再沿西侧向南到{area:543}：地精{npc:10302}坐在水边。",
 	-- ["Running the {area:1417} instead of grinding gets you there faster in a group. Skip this step to grind solo."] = "组队打{area:1417}代替刷怪会更快。单人刷怪就跳过此步骤。",
 	-- ["Running {area:978} instead of grinding gets you there faster in a group. The troll city lies in the north-west of {zone:1446}, just north of {area:976}."] = "组队打{area:978}代替刷怪会更快。巨魔城市位于{zone:1446}西北部，就在{area:976}北边。",
 	-- ["Still short of level 49.79 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "在避难所交完任务后仍不到49.79级？离开环形山前，在东部丛林采花瓣的地方击杀血瓣花鞭笞者和鞭打者（48-50级）补足经验。",
 	-- ["Still short of level 49.79 after the refuge's hand-ins? Top up on the Pterrordax on the slopes east of {area:541} before you leave the crater."] = "在避难所交完任务后仍不到49.79级？离开环形山前，在{area:541}东边的山坡上击杀翼手龙补足经验。",
+	-- ["Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "在营地交完任务后还没到50级？下一份指南从{zone:1455}开始，开头的任务要求达到50级。离开环形山前，到东部丛林之前采花瓣的地方，打血瓣花鞭笞者和血瓣花猛击者（48-50级）把经验补足。",
 	-- ["The Centipaar silithid crawl around the {area:982} in western {zone:1446}, just east of the crater ramp. The Workers are the easiest pulls."] = "森提帕尔异种虫在{zone:1446}西部的{area:982}周围爬行，就在环形山坡道东边。森提帕尔工蝎最容易拉。",
 	-- ["The Gorishi hive"] = "格里什虫巢",
 	-- ["The Lar'korwi Mates prowl the jungle west of {npc:9619}. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "拉克维的配偶在{npc:9619}西边的丛林中徘徊。失事的木筏在那里的湖岸上；小背包在它旁边的水里。指南针、地图和钥匙留给{npc:8737}。环形山中任何野兽都可能掉落{item:11116}：右键点击它。",
@@ -224,6 +250,7 @@ return {
 	-- ["Top up here to level 50.4 before the hand-ins at {area:3137}: they take you to level 51."] = "在这里补到50.4级，再去{area:3137}交任务，交完会升到51级。",
 	-- ["Western Pylon"] = "西部水晶塔",
 	-- ["Xiggs waits in the {object:32359}."] = "西格斯在{object:32359}等候。",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。",
 	-- ["grind on Pterrordax"] = "反复击杀翼手龙补足经验",
 	-- ["grind on the Wastewanderers or Dunemaul ogres around {area:976}"] = "在{area:976}周围刷废土强盗或砂槌食人魔",
 	-- ["grind on {npc:5458} at {area:982}, {zone:1446}"] = "在{zone:1446}的{area:982}刷{npc:5458}",
@@ -232,6 +259,7 @@ return {
 	-- ["grind on {npc:9164}"] = "反复击杀{npc:9164}补足经验",
 	-- ["grind on {npc:9167}"] = "反复击杀{npc:9167}补足经验",
 	-- ["{area:144} flight master"] = "{area:144}的飞行管理员",
+	-- ["{area:392} flight master"] = "{area:392}的飞行管理员",
 	-- ["{area:442} flight master"] = "{area:442}的飞行管理员",
 	-- ["{area:541} flight master"] = "{area:541}飞行管理员",
 	-- ["{area:978} (optional)"] = "{area:978}（可选）",
@@ -240,6 +268,8 @@ return {
 	-- ["{npc:6734}: the last guide hearths you here, so this usually ticks at once"] = "{npc:6734}：上一份指南用炉石把你送到这里，所以这一步通常会立即完成",
 	-- ["{npc:7312}, the mage trainer: for {npc:8395} in {zone:1447}, keep it"] = "法师训练师{npc:7312}：带给{zone:1447}的{npc:8395}，先留着",
 	-- ["{npc:7564}, once he has brewed the elixir: a few seconds"] = "{npc:7564}，等他调好药剂：几秒钟",
+	-- ["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "{npc:7771}的后续任务「深入神庙」要进{area:1417}做，跳过。",
+	-- ["{npc:7771}'s {item:10556} stands in {area:392}: fly there first, then on to {area:976}."] = "{npc:7771}的{item:10556}在{area:392}。先飞到那里，再飞往{area:976}。",
 	-- ["{npc:9117}, at the back of the cave"] = "{npc:9117}，在洞穴深处",
 	-- ["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 56."] = "{npc:9272}、{npc:9271}、{npc:9270}和{npc:9618}的任务目标是51-55级的怪物：留到之后约56级再来安戈洛时做。",
 	-- ["{npc:9616}: the oozes are in {zone:1448}, keep it"] = "{npc:9616}：软泥怪在{zone:1448}，留着",
@@ -250,5 +280,7 @@ return {
 	-- ["{npc:9998}, at the refuge's entrance"] = "{npc:9998}，在避难所入口",
 	-- ["{npc:9999} sits on the south-east slope of {area:537}, in the middle of the crater."] = "{npc:9999}坐在环形山中央{area:537}的东南坡上。",
 	-- ["{object:161504}, underwater"] = "{object:161504}：在水下",
+	-- ["{quest:3444} stands on the hill just south-west of the flight master."] = "{quest:3444}就在飞行管理员西南边不远的山丘上。",
+	-- ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "先去{zone:1446}（在{area:976}交任务），再进入安戈洛。适合49到50级的角色，但这里的大多数任务是51-53级：这是有意安排的，为了它们的经验值。第一次来只在环形山东半部活动，那里的野兽为48-52级，所以一次拉一只；水晶塔、骨头和虫巢留到约54级再来安戈洛时完成。",
 	-- ["{zone:1455} flight master"] = "{zone:1455}飞行管理员",
 }

@@ -180,6 +180,8 @@ return {
 	-- Step 33: Poison Water
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop · Adult Plainstriders = {npc:2956} Adult Plainstrider · Elder Plainstriders = {npc:2957} Elder Plainstrider · Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
 	["Prairie Wolves, Wiry Swoops and Adult Plainstriders roam the plains around the village; the plains just south of it, toward the well, hold them without the Elder Plainstriders (8-9) and Prairie Wolf Alphas (9-10) that roam farther out."] = "Prairie Wolf'lar, Wiry Swoop'lar ve Adult Plainstrider'lar köyün çevresindeki ovalarda dolaşır; köyün hemen güneyinde, kuyuya doğru uzanan ovalarda bunları, daha uzakta dolaşan Elder Plainstrider'lar (8-9) ve Prairie Wolf Alpha'lar (9-10) olmadan bulursun.",
+	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop
+	["Wiry Swoops south-east of the village"] = "",
 	-- {object:2910} Well Stone
 	["{object:2910}, 170 yd east"] = "{object:2910}, 170 yd doğuda",
 
@@ -375,11 +377,11 @@ return {
 	-- {area:1639} Elder Rise · {zone:1456} Thunder Bluff · {zone:1412} Mulgore · {zone:1413} Barrens
 	["From {area:1639}, take {zone:1456}'s north lift down: at its foot the way runs east along the ledge, then south-east across {zone:1412} to the {zone:1413}."] = "{area:1639}'dan {zone:1456}'un kuzey asansörüyle aşağı in: dibinde yol çıkıntı boyunca doğuya, ardından {zone:1412} boyunca güneydoğuya, {zone:1413} bölgesine uzanır.",
 
-	-- Step 80: Into Barrens
+	-- Step 81: Into Barrens
 	-- {zone:1413} Barrens
 	["Into {zone:1413}"] = "{zone:1413}'a gir",
 
-	-- Step 81: Kirge Sternhorn
+	-- Step 82: Kirge Sternhorn
 	-- {npc:3418} Kirge Sternhorn · {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:458} Gold Road
 	["{npc:3418} stands at {area:378}, where the road from {zone:1412} meets the {area:458} north to the Crossroads."] = "{npc:3418}, {zone:1412}'dan gelen yolun kuzeyde Crossroads'a giden {area:458}'a kavuştuğu {area:378}'da durur.",
 	-- {npc:3418} Kirge Sternhorn · {npc:3429} Thork

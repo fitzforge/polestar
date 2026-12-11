@@ -24,17 +24,11 @@ return {
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
 	["{npc:10305}: the Rogue Ice Thistles on the road west carry the furs"] = "",
 
-	-- Step 3: The road west: feathers, furs and horns
-	["The road west: feathers, furs and horns"] = "",
-	-- {npc:9298} Donova Snowden · {item:12366} Thick Yeti Fur · {item:12444} Uncracked Chillwind Horn · {npc:10468} Felnok Steelspring
+	-- Step 3: The road west: feathers
+	["The road west: feathers"] = "",
+	-- {npc:9298} Donova Snowden
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather · Ragged Owlbeasts = {npc:7450} Ragged Owlbeast · Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind
-	["Moontouched Feathers lie on the ground all along the road west to {npc:9298}, where the Ragged Owlbeasts (53) roam: pick them up as you ride.\nThe same road crosses the Rogue Ice Thistles' ground (about one in three drops a {item:12366} for Umi) and the Fledgling Chillwinds' (about one in five drops an {item:12444} for {npc:10468}): work both here, around the road's middle.\nCareful: both are 53-55: pull the lower ones and take them one at a time."] = "",
-	-- {item:12366} Thick Yeti Fur
-	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
-	["{item:12366}, from the Rogue Ice Thistles"] = "",
-	-- {item:12444} Uncracked Chillwind Horn
-	-- plural, as words: Fledgling Chillwinds = {npc:7447} Fledgling Chillwind
-	["{item:12444}, from the Fledgling Chillwinds"] = "",
+	["Moontouched Feathers lie on the ground all along the road west to {npc:9298}, where the Ragged Owlbeasts (53) roam: pick them up as you ride. Leave the Rogue Ice Thistles and Fledgling Chillwinds for the return pass at 54+."] = "",
 
 	-- Step 4: Donova Snowden
 	-- {npc:9298} Donova Snowden
@@ -43,76 +37,54 @@ return {
 	["With the {item:11243} from Gregan"] = "",
 
 	-- Step 5: Donova Snowden
+	-- {quest:5082} Threat of the Winterfall · {area:1769} Timbermaw Hold · {area:1998} Talonbranch Glade · {area:392} Ratchet
+	["Take {quest:5082} now and clear the Winterfall camp on the return pass at 54+; head through {area:1769} to {area:1998} for {area:392} and Un'Goro first."] = "",
+	["Worked on the return pass at 54+: keep it"] = "",
 	-- {npc:9299} Gaeriyan · {area:976} Gadgetzan
 	["{npc:9299}, at the graveyard just east of {area:976}, later in this guide"] = "",
 
-	-- Step 6: Frostfire Hot Springs: kill these as you meet them
-	-- {area:2246} Frostfire Hot Springs
-	["{area:2246}: kill these as you meet them"] = "{area:2246}: vá matando estes pelo caminho",
-	-- {npc:9298} Donova Snowden · {item:12771} Empty Firewater Flask · {item:14047} Runecloth · {npc:11557} Meilosh
-	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
-	["The western Winterfall camp sits in the hills between {npc:9298} and the tunnel. Any furbolg here can drop an {item:12771} (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty) and {item:14047}, which only matter if you are Neutral (the totem) or Friendly ({npc:11557}'s {item:14047}) with the Timbermaw: keep them then.\nCareful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time."] = "",
-	-- {item:14047} Runecloth · {npc:11557} Meilosh
-	["{item:14047}, for {npc:11557}, if you are Friendly with the Timbermaw"] = "",
-
-	-- Step 7: Winterfall Ritual Totem
-	-- {npc:11558} Kernda
-	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
-	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	["For {npc:11558} in {area:1769}, later in this guide: keep it"] = "",
-
-	-- Step 8: Donova Snowden
-	-- {area:1762} Felpaw Village · {zone:1448} Felwood
-	["The Deadwood cauldron in {area:1762}, at the {zone:1448} end of the tunnel"] = "",
-
-	-- Step 9: Felwood
-	-- {area:1769} Timbermaw Hold · {npc:9298} Donova Snowden · {zone:1448} Felwood
-	["Through {area:1769}'s tunnel, just north of {npc:9298}, to {zone:1448}."] = "",
+	-- Step 6: Felwood
+	-- {area:1769} Timbermaw Hold · {npc:9298} Donova Snowden · {zone:1448} Felwood · {area:1998} Talonbranch Glade
+	["Through {area:1769}'s tunnel, just north of {npc:9298}, to {zone:1448} and south to {area:1998}."] = "",
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood
 	["{area:1769}, {zone:1448} side"] = "",
 
-	-- Step 10: Deadwood Cauldron
-	-- {area:1762} Felpaw Village
-	["The Deadwood cauldron stands at the top of {area:1762}, just west of the cave mouth."] = "",
-	-- {quest:5085} Mystery Goo · {npc:9298} Donova Snowden · {zone:1452} Winterspring
-	["{quest:5085}: {npc:9298}, on this guide's {zone:1452} loop: keep it"] = "",
-
-	-- Step 11: Talonbranch Glade
+	-- Step 7: Talonbranch Glade
 	-- {area:1998} Talonbranch Glade
-	["Ride south from the cave to {area:1998}, the night elves' camp on the road."] = "",
+	["Ride south to {area:1998}, the night elves' camp on the road."] = "",
 
-	-- Step 12: Fly to Ratchet
+	-- Step 8: Fly to Ratchet
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "",
 
-	-- Step 13: Fly to Theramore
+	-- Step 9: Fly to Theramore
 	["Fly to Theramore"] = "Voe para a Ilha Theramore",
 
-	-- Step 14: The Barrens
+	-- Step 10: The Barrens
 	-- {zone:1413} The Barrens · {area:392} Ratchet
 	["From Theramore, ride west into the {zone:1413} and north up the coast to {area:392}."] = "De Theramore, siga para oeste até {zone:1413} e para o norte pela costa até {area:392}.",
 
-	-- Step 15: Ratchet
+	-- Step 11: Ratchet
 	-- {npc:8496} Liv Rizzlefix
 	["{npc:8496}: the ash is in Un'Goro; inside"] = "",
 
-	-- Step 16: The Stone Circle
+	-- Step 12: The Stone Circle
 	-- {quest:3444} The Stone Circle
 	["{quest:3444} stands on the hill just south-west of the flight master."] = "",
 
-	-- Step 17: Islen Waterseer
+	-- Step 13: Islen Waterseer
 	-- {npc:5901} Islen Waterseer
 	["{npc:5901} stands on the coast south-east of town."] = "",
 	-- {zone:1448} Felwood
 	["For Greta in {zone:1448}, later in this guide: keep it"] = "",
 
-	-- Step 18: Fly to Gadgetzan
+	-- Step 14: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "",
 	-- {area:392} Ratchet
 	["{area:392} flight master"] = "Mestre de voo de {area:392}",
 
-	-- Step 19: Gadgetzan
+	-- Step 15: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:9623} A-Me 01 · {quest:4243} Chasing A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
 	["{area:976}'s Auction House is the last one before Un'Goro. There, {npc:9623} ({quest:4243}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "A Casa de Leilões de {area:976} é a última antes de Un'Goro. Lá, {npc:9623} ({quest:4243}) pede um {item:10561}, um item de {skill:202}, antes da escolta dela: compre um aqui se quiser essa cadeia.",
 	-- {npc:5594} Alchemist Pestlezugg
@@ -120,58 +92,71 @@ return {
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, north side of town: the tar is in Un'Goro"] = "",
 
-	-- Step 20: Gaeriyan
+	-- Step 16: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir
 	["{npc:9299} is a ghost at the graveyard just east of town: drink a {item:11243} there, which kills you, release your spirit and talk to him as a ghost. Then run back to your body to come back to life: the gravestone stands nearby."] = "{npc:9299} é um fantasma no cemitério logo a leste da cidade: beba um {item:11243} lá, o que mata você, libere o espírito e fale com ele como fantasma. Depois corra de volta ao seu corpo para reviver: a lápide fica ali perto.",
 	-- {npc:8737} Linken · {area:541} Marshal's Refuge
 	["{npc:8737} in {area:541}, Un'Goro: keep it"] = "",
 
-	-- Step 21: Broken Pillar
+	-- Step 17: Broken Pillar
 	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar
 	["Ride south-west to {npc:7771}'s camp at the {area:1938}."] = "Siga para o sudoeste até o acampamento de {npc:7771} em {area:1938}.",
 	-- {npc:7771} Marvon Rivetseeker · {area:1417} Sunken Temple
 	["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "",
 
-	-- Step 23: Fly to Marshal's Refuge
+	-- Step 19: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Voe para {area:541}",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "Mestre de voo de {area:976}",
 
-	-- Step 24: Marshal's Refuge
-	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9999} Ringo · {npc:8737} Linken · {npc:9117} J.D. Collie · {npc:9618} Karna Remtravel
-	["Fly from {area:976} to {area:541}. {npc:9997}'s friend {npc:9999} has gone missing; {npc:8737} stands at the back of the refuge, with {npc:9117} in the cave behind him; {npc:9618} stands just outside, on the way out east."] = "",
+	-- Step 20: Marshal's Refuge
+	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9999} Ringo · {npc:9117} J.D. Collie · {npc:9618} Karna Remtravel
+	["Fly from {area:976} to {area:541}. {npc:9997}'s friend {npc:9999} has gone missing; {npc:9117} waits in the cave at the back of the refuge; {npc:9618} stands just outside, on the way out east."] = "",
 	-- {npc:9997} Spraggle Frock
 	["The wooden sign beside {npc:9997}"] = "A placa de madeira ao lado de {npc:9997}",
+
+	-- Step 21: J.D. Collie: Northern Pylon
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}: Northern Pylon"] = "",
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}, below ground: catch-up if not done on the first Un'Goro visit"] = "",
+
+	-- Step 22: Linken
+	-- {npc:8737} Linken · {npc:9117} J.D. Collie
+	["{npc:8737} stands at the back of the refuge, with {npc:9117} in the cave behind him."] = "",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, no subterrâneo",
 	-- {npc:9116} Eridan Bluewind · {zone:1448} Felwood
 	["For {npc:9116} in {zone:1448}, later in this guide: keep it"] = "",
 
-	-- Step 25: Northern Pylon
-	["Northern Pylon"] = "Pilar do Norte",
+	-- Step 23: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9997} Spraggle Frock · {npc:6584} King Mosh
-	["The pylon stands on the slope east of the refuge. {npc:9166} circle the slopes around it: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "",
+	["{npc:9166} circle the slopes east of the refuge: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "",
 
-	-- Step 26: A-Me 01
+	-- Step 24: Northern Pylon
+	["Northern Pylon"] = "Pilar do Norte",
+	["The pylon stands on the slope east of the refuge."] = "",
+
+	-- Step 25: A-Me 01
 	-- {area:1943} Ironstone Plateau
 	["Ride east to {area:1943}, where the robot stands among the gorillas. Stay out of the deep cave there."] = "Siga para o leste até {area:1943}, onde o robô fica entre os gorilas. Não entre na caverna funda dali.",
 	-- was: ["{item:15785}; below ground"] = "{item:15785}; no subterrâneo"
 	["Below ground"] = "",
 
-	-- Step 27: A-Me 01, with a Mithril Casing
+	-- Step 26: A-Me 01, with a Mithril Casing
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing
 	["{npc:9623}, with a {item:10561}"] = "",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
 	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
 
-	-- Step 28: Escort A-Me 01
+	-- Step 27: Escort A-Me 01
 	-- {npc:9623} A-Me 01
 	["Escort {npc:9623}"] = "",
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
 	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
 
-	-- Step 29: Ironstone Plateau: kill these as you meet them
+	-- Step 28: Ironstone Plateau: kill these as you meet them
 	-- {area:1943} Ironstone Plateau
 	["{area:1943}: kill these as you meet them"] = "{area:1943}: vá matando estes pelo caminho",
 	-- {area:1943} Ironstone Plateau · {npc:9619} Torwa Pathfinder · {npc:9622} U'cha
@@ -183,6 +168,10 @@ return {
 	["{item:11479}; below ground"] = "{item:11479}; no subterrâneo",
 	-- {item:11480} Un'Goro Thunderer Pelt
 	["{item:11480}; below ground"] = "{item:11480}; no subterrâneo",
+
+	-- Step 30: J.D. Collie: Eastern Pylon
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}: Eastern Pylon"] = "",
 
 	-- Step 31: Lakkari Tar Pits: kill these as you meet them
 	-- {area:538} Lakkari Tar Pits
@@ -198,10 +187,11 @@ return {
 	["Tar Beasts wallow in the {area:538}; the fire elementals of {area:537} in the middle carry the ash; the Gorishi wasps of the {area:540} in the south carry the gland. Every creature in the crater can drop {item:11018}.\nCareful: Gorishi Workers that drop below 45% health have a 50% chance to call for help from allies within 25 yd."] = "Monstros de Piche chafurdam em {area:538}; os elementais do fogo de {area:537}, no meio, carregam a cinza; as vespas Gorishi de {area:540}, no sul, carregam a glândula. Qualquer criatura da cratera pode deixar cair {item:11018}.\nCuidado: as Gorishi Trabalhadoras que caem abaixo de 45% de vida têm 50% de chance de chamar ajuda de aliados num raio de 25 m.",
 
 	-- Step 33: Torwa Pathfinder
-	-- {npc:9619} Torwa Pathfinder
-	["{npc:9619} camps at the foot of the ramp into the crater."] = "{npc:9619} acampa ao pé da rampa que leva à cratera.",
+	-- {npc:9619} Torwa Pathfinder · {quest:4292} The Bait for Lar'korwi · {zone:1451} Silithus
+	["{npc:9619} camps at the foot of the ramp into the crater. Hold {quest:4292} (level 56) for the {zone:1451} guide's Un'Goro stop at 58+."] = "",
 	-- {quest:4291} The Scent of Lar'korwi
 	["{quest:4291}, if you still carry it from the first visit"] = "{quest:4291}, se ainda estiver com ela desde a primeira visita",
+	["Worked on 06-silithus at 58+: keep it"] = "",
 	-- {area:1943} Ironstone Plateau
 	["The pelts come from the gorillas on {area:1943}"] = "As peles vêm dos gorilas em {area:1943}",
 	-- {quest:87494} Microcrystal Contamination
@@ -216,109 +206,116 @@ return {
 	-- plural, as words: Un'Goro Gorillas = {npc:6514} Un'Goro Gorilla
 	["The gorillas live on {area:1943}, east of {area:541}. Keep their pelts for {npc:9619}. Stay out of the deepest cave: {npc:9622} is level 55.\nCareful: Un'Goro Gorillas (level 50-51) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Os gorilas vivem em {area:1943}, a leste de {area:541}. Guarde os pelegos para {npc:9619}. Não entre na caverna mais funda: {npc:9622} é nível 55.\nCuidado: os Gorilas de Un'Goro (nível 50-51) chamam ajuda de aliados num raio de 20 m quando caem para 25% de vida. Tem uma caverna lotada de macacos na área, e lutar lá traz monstro a mais de montão.",
 
-	-- Step 39: U'cha
-	-- {npc:9622} U'cha
-	["Ride north along the east side to the gorilla plateau. {npc:9622}, a level 55 gorilla, sits in its deepest cave: clear the gorillas at the cave mouth first."] = "Siga para o norte pelo lado leste até o planalto dos gorilas. {npc:9622}, um gorila de nível 55, fica na caverna mais funda: limpe os gorilas da entrada antes.",
+	-- Step 38: Torwa Pathfinder
+	-- {quest:4301} The Mighty U'cha · {zone:1451} Silithus
+	["Hold {quest:4301} (level 55) for the {zone:1451} guide's Un'Goro stop at 59+."] = "",
+	["Worked on 06-silithus at 59+: keep it"] = "",
 
-	-- Step 40: Lar'korwi
-	-- {npc:9684} Lar'korwi
-	["{npc:9684} is level 56, a level or two above you here, and raptors surround his lair."] = "",
+	-- Step 39: The abandoned camp
+	["The abandoned camp"] = "",
+	-- {item:11113} Crate of Foodstuffs
+	["The expedition's {item:11113} sits at the abandoned camp in the eastern jungle."] = "",
 
-	-- Step 41: Eastern Pylon and the crate
-	["Eastern Pylon and the crate"] = "Torre de cristal leste e o caixote",
-	-- {npc:9684} Lar'korwi · {item:11113} Crate of Foodstuffs
-	["The pylon stands on the eastern cliffs above {npc:9684}'s lair; the expedition's {item:11113} sits at the abandoned camp in the eastern jungle."] = "A torre de cristal fica nos penhascos leste acima do covil de {npc:9684}; o {item:11113} da expedição está no acampamento abandonado na selva leste.",
+	-- Step 40: Eastern Pylon
+	["Eastern Pylon"] = "",
+	["The pylon stands on the eastern cliffs above the eastern jungle."] = "",
 
-	-- Step 42: Torwa Pathfinder
-	-- {npc:9619} Torwa Pathfinder
-	["Cross the south of the crater to {npc:9619} by the ramp."] = "Atravesse o sul da cratera até {npc:9619}, junto à rampa.",
-
-	-- Step 43: The Marshlands: kill these as you meet them
+	-- Step 41: The Marshlands: kill these as you meet them
 	-- {area:1942} The Marshlands
 	["{area:1942}: kill these as you meet them"] = "{area:1942}: vá matando estes pelo caminho",
 
-	-- Step 44: The Gorishi hive
+	-- Step 42: Un'Goro Soil
+	-- {quest:3764} Un'Goro Soil · {zone:1457} Darnassus
+	["Gather twenty {quest:3764} from dirt piles and creatures around the crater for Jenal in {zone:1457} (handed in on the next guide)."] = "",
+	-- {quest:3764} Un'Goro Soil · {zone:1457} Darnassus
+	["{quest:3764}, 20 for Jenal in {zone:1457}"] = "",
+
+	-- Step 43: The Gorishi hive
 	["The Gorishi hive"] = "A colmeia Gorishi",
 	["West along the south of the crater: the Gorishi hive fills it. Use the Scraping Vial on a hatchery, a chamber with hanging larvae."] = "Para o oeste pelo sul da cratera: a colmeia Gorishi ocupa a área. Use o Frasco de Raspagem num berçário, uma câmara com larvas penduradas.",
 
-	-- Step 45: Bones and equipment
+	-- Step 44: Bones and equipment
 	["Bones and equipment"] = "Ossos e equipamentos",
 	-- {item:11112} Research Equipment
 	-- plural, as words: Dinosaur Bones = {item:11114} Dinosaur Bone
 	["West across the south of the crater: Dinosaur Bones lie on the ground in the south-west, among the stegodons: those are elite, pick the bones up around them and take the rest from the Diemetradons. The expedition's {item:11112} lies in the south-west jungle.\nCareful: Gruff (57), a rare devilsaur, prowls the south around 38,75: if you meet him, ride away."] = "",
 
-	-- Step 46: Western Pylon
+	-- Step 45: Western Pylon
 	["Western Pylon"] = "Pilar do Oeste",
 	["The pylon stands on the western cliffs."] = "A torre de cristal fica nos penhascos oeste.",
 
-	-- Step 47: Krakle
+	-- Step 46: Krakle
 	-- {area:543} Golakka Hot Springs · {npc:10302} Krakle
 	["North-east from the pylon to {area:543}: {npc:10302} the goblin sits by the water."] = "",
 
-	-- Step 48: Krakle's Thermometer
+	-- Step 47: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge
 	["The lava vents are near the top of {area:537}, to the east."] = "",
 
-	-- Step 49: Krakle
+	-- Step 48: Krakle
 	-- {npc:10302} Krakle
 	["Back west to {npc:10302} at the hot springs."] = "",
 	-- {npc:9298} Donova Snowden · {zone:1452} Winterspring
 	["Ends with {npc:9298} in {zone:1452}, later in this guide: keep it"] = "",
 
-	-- Step 50: Ringo
+	-- Step 49: Ringo
 	-- {npc:9999} Ringo · {area:537} Fire Plume Ridge
 	["{npc:9999} sits on the south-east slope of {area:537}, in the middle of the crater."] = "{npc:9999} está sentado na encosta sudeste de {area:537}, no meio da cratera.",
 
-	-- Step 51: Escort Ringo
+	-- Step 50: Escort Ringo
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Escolte {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
 	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "",
 
-	-- Step 53: Fly to Gadgetzan
+	-- Step 51: J.D. Collie: Northern Pylon hand-in
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}: Northern Pylon hand-in"] = "",
+
+	-- Step 52: J.D. Collie: Eastern Pylon hand-in
+	-- {npc:9117} J.D. Collie
+	["{npc:9117}: Eastern Pylon hand-in"] = "",
+
+	-- Step 54: Fly to Gadgetzan
 	-- {area:541} Marshal's Refuge
 	["{area:541} flight master"] = "Mestre de voo de {area:541}",
 
-	-- Step 54: Gadgetzan
+	-- Step 55: Gadgetzan
 	-- {npc:10041} Gorishi Hive Queen · {area:540} Slithering Scar
 	["Pestlezugg's next task, Pawn Captures Queen, sends you back to the {npc:10041} in the {area:540}: skip it."] = "",
 
-	-- Step 56: Liv Rizzlefix
+	-- Step 57: Liv Rizzlefix
 	-- {npc:8496} Liv Rizzlefix
 	["{npc:8496}, inside"] = "{npc:8496}, lá dentro",
 
-	-- Step 57: Fly to Astranaar
+	-- Step 58: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "Voe para {area:415}",
 
-	-- Step 58: Felwood
+	-- Step 59: Felwood
 	-- {area:415} Astranaar · {zone:1448} Felwood · {area:2479} Emerald Sanctuary
 	["Ride north out of {area:415} into {zone:1448} to the {area:2479}, the druids' camp by the road."] = "Siga para o norte, saindo de {area:415}, até {zone:1448}, até {area:2479}, o acampamento dos druidas junto à estrada.",
 	-- {area:2479} Emerald Sanctuary
 	["The {area:2479}"] = "{area:2479}",
 
-	-- Step 59: Eridan Bluewind
-	-- {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary
-	["{npc:9116} stands inside, in the {area:2479}."] = "{npc:9116} fica lá dentro, em {area:2479}.",
-	-- {npc:9116} Eridan Bluewind
-	["{npc:9116}, inside"] = "{npc:9116}, lá dentro",
-
 	-- Step 60: The Emerald Sanctuary
 	-- {npc:10924} Ivy Leafrunner · {npc:11079} Wynd Nightchaser · {area:2253} Starfall Village
 	["{npc:10924}: for {npc:11079} in {area:2253}, later in this guide; keep it"] = "",
-	-- {npc:9116} Eridan Bluewind
-	["Wait a moment for {npc:9116}"] = "Espere um pouco por {npc:9116}",
-	-- {npc:9116} Eridan Bluewind · {quest:4261} Ancient Spirit · {npc:3848} Kayneth Stillwind · {area:2358} Forest Song · {zone:1448} Felwood
-	["{npc:9116}'s next task, {quest:4261}, ends with {npc:3848} at {area:2358}, south of the route once {zone:1448} is done: skip it."] = "",
-	-- {npc:9116} Eridan Bluewind
-	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper
-	["{npc:9116}'s next task, Silver Heart, sends you to the Irontree Stompers in the north and back here: skip it."] = "",
+	-- {quest:4084} Silver Heart · {item:11172} Silvery Claws · {item:11173} Irontree Heart · {area:1767} Irontree Woods · {area:1770} Shadow Hold
+	["{quest:4084}: {item:11172} from the bears and {item:11173} from {area:1767} north of {area:1770}"] = "",
 
-	-- Step 61: Shadow Hold braziers
+	-- Step 61: Jadefire Glen and Ruins of Constellas
+	-- {area:2480} Jadefire Glen · {area:2481} Ruins of Constellas
+	["{area:2480} and {area:2481}"] = "",
+	-- {npc:9454} Xavathras · {area:2481} Ruins of Constellas
+	["The Jadefire satyrs hold the glen west of the road, with {npc:9454} (54) at the back of the {area:2481} around 32.2,67.1. Clear the stealthed Shadowstalkers around him first, then pull {npc:9454} alone at full health."] = "",
+
+	-- Step 62: Shadow Hold braziers
 	-- {area:1770} Shadow Hold
 	["{area:1770} braziers"] = "Braseiros de {area:1770}",
-	-- {area:1770} Shadow Hold · {item:13140} Blood Red Key · {npc:11018} Arko'narin
-	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "",
+	-- {area:1770} Shadow Hold · {item:13140} Blood Red Key · {npc:11018} Arko'narin · {npc:9528} Arathandris Silversky
+	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
+	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell. Keep six Corrupted Soul Shards for {npc:9528} by the Sanctuary."] = "",
 	-- {object:176159} Brazier of Malice
 	["{object:176159}, below ground"] = "{object:176159}, no subterrâneo",
 	-- {object:176160} Brazier of Suffering
@@ -328,49 +325,65 @@ return {
 	-- {object:176161} Brazier of Hatred
 	["{object:176161}, below ground"] = "{object:176161}, no subterrâneo",
 	-- {item:11515} Corrupted Soul Shard · {npc:9528} Arathandris Silversky
-	["{item:11515}, from the same cultists: {npc:9528} takes six by the Sanctuary if you did Cleansing Felwood"] = "",
+	["{item:11515}, from the same cultists for {npc:9528}"] = "",
 	-- {npc:11016} Captured Arko'narin
 	["{npc:11016}, in her cell; below ground"] = "{npc:11016}, na cela dela; no subterrâneo",
 
-	-- Step 62: Arko'narin
+	-- Step 63: Arko'narin
 	-- {area:1770} Shadow Hold
 	["Lead her out of {area:1770} and keep her alive until she is outside the cave: clear the way back first."] = "Leve-a para fora de {area:1770} e mantenha-a viva até ela estar fora da caverna: limpe antes o caminho de volta.",
 
-	-- Step 64: Greta Mosshoof: A Final Blow
-	-- {quest:5242} A Final Blow · {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan · {area:1770} Shadow Hold
-	["{quest:5242} is a group quest at this level: {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57) fight together at the back of {area:1770}. Grouping up is encouraged, look for people to do it with. Skip it if you are alone."] = "",
+	-- Step 64: Irontree Woods: Silver Heart
+	-- {area:1767} Irontree Woods · {item:11173} Irontree Heart · {item:11172} Silvery Claws
+	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper · Ancient Irontree Walkers = {npc:235912} Ancient Irontree Walker
+	["Ride north-east to the northern edge of {area:1767} for an {item:11173} from the Irontree Stompers (52-53), staying north of the Ancient Irontree Walkers (59, elite), and take {item:11172} from the Angerclaw bears along the road back south."] = "",
+	-- {item:11173} Irontree Heart
+	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper
+	["{item:11173}, from Irontree Stompers"] = "",
+	-- {item:11172} Silvery Claws
+	-- plural, as words: Angerclaw Bears = {npc:8956} Angerclaw Bear
+	["{item:11172}, from Angerclaw Bears and Felpaw Wolves"] = "",
 
-	-- Step 65: Rakaiah
-	-- {area:1770} Shadow Hold · {npc:9518} Rakaiah
-	["Back into {area:1770}: the succubus {npc:9518} (56) waits on the way to its deepest chamber, with Trey Lightforge's remains beside her.\nCareful: {npc:9518} is level 56: clear the cultists around her first and fight her at full health."] = "",
-	-- {npc:9518} Rakaiah
-	["{npc:9518}, below ground"] = "{npc:9518}, no subterrâneo",
-	-- {npc:11020} Remains of Trey Lightforge
-	["{npc:11020}, below ground"] = "{npc:11020}, no subterrâneo",
+	-- Step 65: The Emerald Sanctuary
+	-- {quest:4906} Further Corruption · {npc:10648} Xavaric · {quest:5204} Retribution of the Light · {npc:9518} Rakaiah · {quest:5242} A Final Blow · {npc:9517} Shadow Lord Fel'dan · {zone:1451} Silithus · {zone:1448} Felwood
+	["Ride back south to the Sanctuary. Hold {quest:4906} ({npc:10648} 55), {quest:5204} ({npc:9518} 56) and {quest:5242} ({npc:9517} 57) for the {zone:1451} guide's {zone:1448} pass at 59+."] = "",
+	-- {quest:5242} A Final Blow
+	["{quest:5242}: worked on 06-silithus at 59+: keep it"] = "",
+	-- {quest:5204} Retribution of the Light
+	["{quest:5204}: worked alongside 5242 on 06-silithus at 59+: keep it"] = "",
+	-- {npc:9116} Eridan Bluewind
+	["{npc:9116}, inside"] = "{npc:9116}, lá dentro",
+	-- {quest:4906} Further Corruption
+	["{quest:4906}: worked on 06-silithus at 59+: keep it"] = "",
+	-- {quest:4005} Aquementas · {zone:1446} Tanaris · {zone:1451} Silithus
+	["{quest:4005}: summoned in {zone:1446} on the {zone:1451} guide's way south: keep it"] = "",
 
-	-- Step 66: A Final Blow
-	-- {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan · {area:1770} Shadow Hold · {npc:9518} Rakaiah
-	["{npc:9861} and {npc:9860} guard {npc:9517} in {area:1770}'s deepest chamber, just past {npc:9518}.\nCareful: The three bosses fight as a group. Kill the nearby mobs first so you don't pull extra enemies."] = "",
-	-- {npc:9861} Moora
-	["{npc:9861}, below ground"] = "{npc:9861}, no subterrâneo",
-	-- {npc:9860} Salia
-	["{npc:9860}, below ground"] = "{npc:9860}, no subterrâneo",
-	-- {npc:9517} Shadow Lord Fel'dan
-	["{npc:9517}; below ground"] = "{npc:9517}; no subterrâneo",
-
-	-- Step 67: The Emerald Sanctuary
-	["Ride back south-east to the Sanctuary."] = "Cavalgue de volta para sudeste até o Santuário.",
-
-	-- Step 68: Arathandris Silversky
+	-- Step 66: Arathandris Silversky
 	-- {npc:9528} Arathandris Silversky · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
-	["{npc:9528} is in the ruins just down the road from the Sanctuary: he takes the six Corrupted Soul Shards (from both trips into {area:1770}) on the spot."] = "",
+	["{npc:9528} is in the ruins just down the road from the Sanctuary: he takes the six Corrupted Soul Shards from {area:1770} on the spot."] = "",
 
-	-- Step 70: Timbermaw Hold
+	-- Step 67: Felpaw Village
+	-- {area:1762} Felpaw Village · {area:1769} Timbermaw Hold
+	["Ride north up the road to {area:1762}, west of {area:1769}'s cave mouth.\nCareful: Den Watchers are level 53-54 and the Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%."] = "",
+
+	-- Step 68: Deadwood Ritual Totem
+	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
+	["Only if the Timbermaw are already Neutral to you: the Deadwood furbolgs drop a {quest:8470} about one kill in thirty, and {npc:11558} just inside {area:1769} takes it. Below Neutral she refuses the quest: skip it."] = "",
+
+	-- Step 69: Nafien
+	-- {npc:11556} Salfa · {zone:1452} Winterspring
+	["{npc:11556} stands at the {zone:1452} end of the tunnel"] = "",
+
+	-- Step 70: Nafien: Feathers
+	-- {npc:15395} Nafien
+	["{npc:15395}: Feathers"] = "",
+
+	-- Step 71: Timbermaw Hold
 	-- {area:1769} Timbermaw Hold
-	["Ride north up the road to the cave mouth of {area:1769}."] = "",
+	["Step into the cave mouth of {area:1769}."] = "",
 
-	-- Step 71: Kernda
+	-- Step 72: Kernda
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	["{npc:11558} stands just inside the {area:1769} cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
 	-- {npc:11558} Kernda
@@ -379,6 +392,8 @@ return {
 	-- Step 73: Meilosh
 	-- {npc:11557} Meilosh · {npc:11558} Kernda · {quest:6031} Runecloth
 	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} only from Friendly with the Timbermaw; otherwise skip it."] = "",
+	-- {quest:6031} Runecloth · {npc:11557} Meilosh
+	["{quest:6031}, for {npc:11557}, if you are Friendly with the Timbermaw"] = "",
 	-- {npc:11557} Meilosh
 	["{npc:11557}; below ground"] = "{npc:11557}; no subterrâneo",
 
@@ -388,81 +403,93 @@ return {
 	-- {area:1769} Timbermaw Hold · {zone:1452} Winterspring
 	["Through {area:1769}'s tunnel to its {zone:1452} end."] = "",
 
-	-- Step 75: Donova Snowden
-	-- {npc:9298} Donova Snowden
-	["Ride on to {npc:9298}'s camp beside the hot springs."] = "",
-	-- {quest:980} The New Springs · {area:2256} Darkwhisper Gorge
-	["{quest:980}' follow-up, Strange Sources, is at {area:2256}'s mouth among elite giants and Hederine: skip it."] = "",
-	-- {quest:5086} Toxic Horrors · {zone:1448} Felwood
-	["The {quest:5086} are just back through the tunnel, in {zone:1448}"] = "",
+	-- Step 75: Salfa
+	-- {npc:11556} Salfa · {zone:1452} Winterspring · {area:1769} Timbermaw Hold
+	-- was: ["{npc:11556} stands right at the {zone:1452} exit of {area:1769}'s tunnel, where you come out."] = "{npc:11556} fica bem na saída de {zone:1452} do túnel de {area:1769}, por onde você sai."
+	["{npc:11556} stands right at the {zone:1452} exit of {area:1769}'s tunnel, where you come out."] = "",
 
-	-- Step 76: Felwood
-	-- {zone:1448} Felwood · {area:1998} Talonbranch Glade · {quest:5086} Toxic Horrors · {area:1767} Irontree Woods
-	["Back through the tunnel to {zone:1448} and south past {area:1998}: the {quest:5086} (53) roam the north-eastern tip of {area:1767}."] = "",
-	-- {quest:5086} Toxic Horrors
-	["The {quest:5086}"] = "{quest:5086}",
+	-- Step 76: Donova Snowden
+	-- {npc:9298} Donova Snowden · {npc:10302} Krakle · {quest:4842} Strange Sources · {zone:1451} Silithus · {area:2255} Everlook · {quest:5250} Starfall
+	["Ride on to {npc:9298}'s camp beside the hot springs: hand in {npc:10302}'s note and take {quest:4842} (worked at 58+ on the {zone:1451} guide), then ride east along the road for {area:2255} and {quest:5250} before clearing the Winterfall camp at 54+."] = "",
+	-- {quest:4842} Strange Sources · {area:2249} Frostwhisper Gorge
+	["{quest:4842}: worked from {area:2249} on 06-silithus at 58+: keep it"] = "",
 
-	-- Step 77: Toxic Horrors
-	-- {quest:5086} Toxic Horrors
-	-- plural, as words: Ancient Irontree Walkers = {npc:235912} Ancient Irontree Walker
-	["Careful: Ancient Irontree Walkers, level 59 elites, stand among the {quest:5086}: work the Horrors at the camp's north-east tip (about 50.6,22.4), one at a time, and look for a walker before each pull."] = "Cuidado: Andarilhos Ancestrais de Ferrárbol, elites de nível 59, ficam entre os {quest:5086}: pegue os Horrores na ponta nordeste do acampamento (por volta de 50.6,22.4), um de cada vez, e procure um andarilho antes de cada puxada.",
-
-	-- Step 78: Winterspring
-	-- {area:1769} Timbermaw Hold · {npc:9298} Donova Snowden
-	["Back north through {area:1769}'s tunnel to {npc:9298}."] = "",
-
-	-- Step 80: Winterspring: kill these as you meet them
-	-- {zone:1452} Winterspring
-	["{zone:1452}: kill these as you meet them"] = "{zone:1452}: vá matando estes pelo caminho",
-	-- {quest:5087} Winterfall Runners · {area:2246} Frostfire Hot Springs · {zone:1448} Felwood · {spell:5384} Feign Death
-	["The {quest:5087} (57) carry their crates along the road between {area:2246} and {zone:1448}'s tunnel.\nCareful: Turning in spawns three or four level 56-57 Winterfall ambushers that attack you; you can escape them while mounted, in stealth or with {spell:5384}, and they then gather by the lake so you can take the next quest.\nCareful: the {quest:5087} are 57, over you here: pull one at a time, away from the camp."] = "",
-
-	-- Step 82: Everlook
+	-- Step 77: The road to Everlook: furs and horns
 	-- {area:2255} Everlook
-	["Ride east along the road to {area:2255}."] = "Siga a estrada para o leste até {area:2255}.",
+	["The road to {area:2255}: furs and horns"] = "",
+	-- {area:2255} Everlook
+	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind · Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti · Chillwind Chimaeras = {npc:7448} Chillwind Chimaera
+	["The Rogue Ice Thistles and the Fledgling Chillwinds (both 53-55) live along the road east toward {area:2255}. The hills east of {area:2255} hold only the Ice Thistle Yetis (55-56), Matriarchs and Patriarchs, and the Chillwind Chimaeras (55-57) and Ravagers (57-59): don't hunt the furs and horns there."] = "",
+	-- {item:12366} Thick Yeti Fur
+	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
+	["{item:12366}, from the Rogue Ice Thistles"] = "",
+	-- {item:12444} Uncracked Chillwind Horn
+	-- plural, as words: Fledgling Chillwinds = {npc:7447} Fledgling Chillwind
+	["{item:12444}, from the Fledgling Chillwinds"] = "",
+
+	-- Step 78: Everlook
+	-- {area:2255} Everlook · {quest:977} Are We There, Yeti? · {zone:1451} Silithus
+	["Ride east into {area:2255}: hold {quest:977} part 2 (Matriarchs 56-58) for the {zone:1451} guide's {area:2255} pass at 58+."] = "",
 	-- {npc:11755} Harlo Wigglesworth · {npc:10301} Jaron Stoneshaper · {area:2253} Starfall Village
 	["{npc:11755}: for {npc:10301} in {area:2253}, just back up the road"] = "",
 	-- {npc:10431} Gregor Greystone
 	["{npc:10431}: keep it for the Plaguelands, on the next guide; inside"] = "",
 
-	-- Step 83: Starfall Village
+	-- Step 79: Starfall Village
 	-- {area:2253} Starfall Village · {npc:11079} Wynd Nightchaser · {npc:10301} Jaron Stoneshaper
 	["Ride back north-west to {area:2253} on its hill: {npc:11079} and {npc:10301} stand together."] = "",
 	-- {quest:5250} Starfall
 	["The relics are in the ruins just south of {quest:5250}"] = "",
 
-	-- Step 84: The Ruins of Kel'Theril
+	-- Step 80: The Ruins of Kel'Theril
 	-- {npc:10304} Aurora Skycaller · {zone:1423} Eastern Plaguelands
 	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the next guide."] = "",
 
-	-- Step 85: The road to Everlook: furs and horns
-	-- {area:2255} Everlook
-	["The road to {area:2255}: furs and horns"] = "",
-	-- {area:2255} Everlook · {npc:9298} Donova Snowden
-	-- plural, as words: Thick Yeti Furs = {item:12366} Thick Yeti Fur · Uncracked Chillwind Horns = {item:12444} Uncracked Chillwind Horn · Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind · Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti · Chillwind Chimaeras = {npc:7448} Chillwind Chimaera
-	["Still short of Thick Yeti Furs or Uncracked Chillwind Horns? The Rogue Ice Thistles and the Fledgling Chillwinds (both 53-55) live along the road west of {area:2255}, toward {npc:9298}. The hills east of {area:2255} hold only the Ice Thistle Yetis (55-56), Matriarchs and Patriarchs, and the Chillwind Chimaeras (55-57) and Ravagers (57-59): don't hunt the furs and horns there."] = "",
-
-	-- Step 87: Pristine Yeti Horns
-	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
-	["Pristine Yeti Horns"] = "Chifres Impolutos de Yeti",
-	["Check the two outdoor Matriarchs (56) on the western slope of the yetis' hills. Leave the Patriarchs (57) and the cave alone. If you don't get both horns on this pass, skip the hunt and Umi's hand-in."] = "",
-	-- plural, as words: Ice Thistle Matriarchs = {npc:7459} Ice Thistle Matriarch
-	["Loot the horns from Ice Thistle Matriarchs"] = "",
-
-	-- Step 88: Everlook
-	-- {area:2255} Everlook · {area:976} Gadgetzan
-	["Umi's next task scares three goblins in {area:2255}, {area:976} and Un'Goro, behind the route now: skip it."] = "",
-
-	-- Step 89: Jaron Stoneshaper's camp
+	-- Step 81: Jaron Stoneshaper's camp
 	-- {npc:10301} Jaron Stoneshaper
 	["{npc:10301}'s camp"] = "Acampamento de {npc:10301}",
-	-- {area:2255} Everlook · {npc:10301} Jaron Stoneshaper · {area:2245} Mazthoril
+	-- {npc:10301} Jaron Stoneshaper · {area:2245} Mazthoril
 	-- was: ["Ride south-east down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "Cavalgue para sudeste descendo o vale até o caixote danificado de {npc:10301} na neve em {area:2245}, com a carroça destruída dele logo a leste."
-	["Ride south-east from {area:2255} down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "",
+	["Ride south-east down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "",
 
-	-- Step 90: Sindrayl
-	-- {zone:1452} Winterspring · {area:1769} Timbermaw Hold · {area:493} Moonglade · {npc:10897} Sindrayl · {area:2361} Nighthaven
-	["Ride back north up the valley and west along the road to the tunnel at {zone:1452}'s western end, where Salfa stands. Walk into {area:1769} and take the {area:493} branch of the tunnel down to {area:493}. {npc:10897}, {area:493}'s flight master, stands south of the lake, outside {area:2361}: learn the flight path from him. The flight master in {area:2361} itself flies only Druids, from her gossip, and has no flight path to learn. The next guide flies on from here."] = "",
+	-- Step 82: Frostfire Hot Springs: kill these as you meet them
+	-- {area:2246} Frostfire Hot Springs
+	["{area:2246}: kill these as you meet them"] = "{area:2246}: vá matando estes pelo caminho",
+	-- {npc:9298} Donova Snowden · {item:12771} Empty Firewater Flask · {npc:11558} Kernda · {area:1769} Timbermaw Hold
+	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
+	["Ride back north up the valley and west along the road to the Winterfall camp beside {npc:9298}. Any furbolg here can drop an {item:12771} (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty), which {npc:11558} takes inside {area:1769} if you are Neutral with the Timbermaw.\nCareful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time."] = "",
+
+	-- Step 83: Winterfall Ritual Totem
+	-- {npc:11558} Kernda
+	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
+	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold · {area:493} Moonglade
+	["For {npc:11558} in {area:1769} on the way into {area:493}"] = "",
+
+	-- Step 84: Donova Snowden
+	-- {area:1762} Felpaw Village · {zone:1448} Felwood
+	["The Deadwood cauldron in {area:1762}, just outside the {zone:1448} end of the tunnel"] = "",
+
+	-- Step 85: Salfa: Winterfall Activity
+	-- {area:1769} Timbermaw Hold · {quest:8464} Winterfall Activity · {npc:11556} Salfa · {zone:1451} Silithus · {area:2255} Everlook
+	["On the way north into {area:1769}, take {quest:8464} from {npc:11556} at the tunnel mouth for the {zone:1451} guide's {area:2255} pass at 58+."] = "",
+	-- {area:2255} Everlook
+	["Worked from {area:2255} on 06-silithus at 58+: keep it"] = "",
+
+	-- Step 86: Deadwood Cauldron
+	-- {area:1769} Timbermaw Hold · {area:1762} Felpaw Village · {area:493} Moonglade · {npc:9298} Donova Snowden · {quest:5085} Mystery Goo · {zone:1451} Silithus · {zone:1452} Winterspring
+	["Step into {area:1769}'s tunnel to the Deadwood cauldron at the top of {area:1762}, just west of the cave mouth, then take the {area:493} branch straight down to {area:493} ({npc:9298} takes {quest:5085} on the {zone:1451} guide's return through {zone:1452})."] = "",
+	-- {quest:5085} Mystery Goo · {npc:9298} Donova Snowden
+	["{quest:5085}: handed to {npc:9298} on 06-silithus at 58+: keep it"] = "",
+
+	-- Step 87: Kernda: Winterfall totem
+	-- {npc:11558} Kernda
+	["{npc:11558}: Winterfall totem"] = "",
+	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold · {area:493} Moonglade
+	["Hand the {quest:8471} to {npc:11558} inside {area:1769} on your way into {area:493}."] = "",
+
+	-- Step 88: Sindrayl
+	-- {area:493} Moonglade · {area:1769} Timbermaw Hold · {npc:10897} Sindrayl · {area:2361} Nighthaven
+	["Take the {area:493} branch of {area:1769}'s tunnel down to {area:493}. {npc:10897}, {area:493}'s flight master, stands south of the lake, outside {area:2361}: learn the flight path from him. The flight master in {area:2361} itself flies only Druids, from her gossip, and has no flight path to learn. The next guide flies on from here."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any Winterfall furbolg can drop the totem, about one kill in thirty: if the top-up did not bring one, keep killing them here until it drops, then right-click it."] = "Qualquer furbolg Invernoso pode soltar o totem, cerca de uma morte em trinta: se a rodada para completar o nível não trouxe um, continue matando-os aqui até soltar, depois clique nele com o botão direito.",
@@ -472,7 +499,10 @@ return {
 	-- ["Back to the hills: only the Ice Thistle Matriarchs and Patriarchs carry the horns. Keep killing yetis until level 54: Harlo's wildkin quests are red before that."] = "De volta às colinas: só as Matriarcas e os Patriarcas Cardo de Gelo levam os chifres. Continue matando yetis até o nível 54: as missões de plumacuns de Harlo ficam vermelhas antes disso.",
 	-- ["Back to {npc:11053} at {area:3197}."] = "Volte para {npc:11053} no {area:3197}.",
 	-- ["Boat to {area:150}"] = "Navio para {area:150}",
+	-- ["Careful: Ancient Irontree Walkers, level 59 elites, stand among the {quest:5086}: work the Horrors at the camp's north-east tip (about 50.6,22.4), one at a time, and look for a walker before each pull."] = "Cuidado: Andarilhos Ancestrais de Ferrárbol, elites de nível 59, ficam entre os {quest:5086}: pegue os Horrores na ponta nordeste do acampamento (por volta de 50.6,22.4), um de cada vez, e procure um andarilho antes de cada puxada.",
 	-- ["Careful: {npc:10411} goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min."] = "Cuidado: o {npc:10411} fica invisível fora de combate e chama Gárgulas Petrasas quando a luta começa. Só existem 3, e elas renascem a cada 15 min.",
+	-- ["Cross the south of the crater to {npc:9619} by the ramp."] = "Atravesse o sul da cratera até {npc:9619}, junto à rampa.",
+	-- ["Eastern Pylon and the crate"] = "Torre de cristal leste e o caixote",
 	-- ["Fly to {area:271}"] = "Voar para {area:271}",
 	-- ["Fly to {area:3197}"] = "Voe para o {area:3197}",
 	-- ["Follow the road east across the zone to the chapel."] = "Siga a estrada para leste atravessando a zona até a capela.",
@@ -499,7 +529,10 @@ return {
 	-- ["Pick up the supplies around the wagon and take {npc:10301}'s amulet back from the owlbeasts nearby."] = "Pegue os suprimentos em volta da carroça e tome de volta o amuleto de {npc:10301} dos corujursos próximos.",
 	-- ["Pristine Yeti Horns"] = "Chifres Impolutos de Yeti",
 	-- ["Pureheart, Dumah, Valorfist and MacDonnell stand around the middle of the camp, by the flight master."] = "Purocoração, Dumah, Punho Valente e MacDonnell ficam no meio do acampamento, perto do mestre de voo.",
+	-- ["Ride back south-east to the Sanctuary."] = "Cavalgue de volta para sudeste até o Santuário.",
+	-- ["Ride east along the road to {area:2255}."] = "Siga a estrada para o leste até {area:2255}.",
 	-- ["Ride east to {area:537}, climb it and use {npc:10541} at the lava vents near the top."] = "Siga para o leste até {area:537}, suba e use {npc:10541} nas aberturas de lava perto do topo.",
+	-- ["Ride north along the east side to the gorilla plateau. {npc:9622}, a level 55 gorilla, sits in its deepest cave: clear the gorillas at the cave mouth first."] = "Siga para o norte pelo lado leste até o planalto dos gorilas. {npc:9622}, um gorila de nível 55, fica na caverna mais funda: limpe os gorilas da entrada antes.",
 	-- ["Ride north to {area:2627}. {npc:12384} lives in the ruined hut, and his receipt book lies in the ruined inn nearby."] = "Cavalgue para o norte até {area:2627}. {npc:12384} mora na cabana em ruínas, e o livro de recibos dele está na estalagem em ruínas ali perto.",
 	-- ["Ride north up the valley, past {area:2255}, to {area:2253}."] = "Siga para o norte pelo vale, passando por {area:2255}, até {area:2253}.",
 	-- ["Ride north-west back to the village."] = "Cavalgue para noroeste de volta à aldeia.",
@@ -514,6 +547,7 @@ return {
 	-- ["The Winterfall camp"] = "O acampamento dos Invernosos",
 	-- ["The Winterfall furbolg village lies east of {area:2255}: Shaman (56-57), Den Watchers (55-56) and Ursa (57-58), all above you. Kill the Shaman first, they heal, and pull from the edge. {npc:10738} in the cave at the back is elite: stay out."] = "A aldeia dos furbolgs Invernosos fica a leste de {area:2255}: Xamãs (56-57), Vigias do Covil (55-56) e Ursinos (57-58), todos acima de você. Mate os Xamãs primeiro, eles curam, e atraia pelas bordas. {npc:10738}, na caverna dos fundos, é elite: fique longe.",
 	-- ["The next guide starts here and flies to {area:3197}."] = "O próximo guia começa aqui e voa para o {area:3197}.",
+	-- ["The pylon stands on the eastern cliffs above {npc:9684}'s lair; the expedition's {item:11113} sits at the abandoned camp in the eastern jungle."] = "A torre de cristal fica nos penhascos leste acima do covil de {npc:9684}; o {item:11113} da expedição está no acampamento abandonado na selva leste.",
 	-- ["The ruins lie around the frozen lake south of {area:2253}. Pick up the four relic fragments lying in the ruins and the Moontouched Feathers on the ground where the wildkin roam."] = "As ruínas ficam em volta do lago congelado ao sul de {area:2253}. Pegue os quatro fragmentos de relíquia caídos nas ruínas e as Penas Lunamarca no chão onde os plumacuns vagam.",
 	-- ["The three pieces of the doll lie in the ruined houses of {area:2262}; picking one up can call out ghosts. Combine them into the doll."] = "As três partes da boneca estão nas casas em ruínas de {area:2262}; pegar uma pode chamar fantasmas. Junte-as na boneca.",
 	-- ["The western Winterfall camp sits in the hills between {npc:11556} and {npc:9298}. Any furbolg here can drop an {item:12771} (about one in ten) and, rarely, a {quest:8471}: right-click whichever drops. Keep the {quest:6031} the furbolgs drop for Meilosh."] = "O acampamento oeste dos Invernosos fica nas colinas entre {npc:11556} e {npc:9298}. Qualquer furbolg daqui pode deixar cair um {item:12771} (cerca de um em dez) e, raramente, um {quest:8471}: clique com o botão direito no que cair. Guarde o {quest:6031} que os furbolgs deixam cair para Meilosh.",
@@ -521,9 +555,11 @@ return {
 	-- ["The western Winterfall camp sits in the hills between {npc:11556} and {npc:9298}. Top up here first to level 55 on its Pathfinders (53-54) at the camp's edge: the Den Watchers inside are 55-56. Killing them raises your Timbermaw reputation and fills your bags with {item:14047} for Meilosh. Or, with a group, run {area:1584} or {area:2577} instead."] = "O acampamento oeste dos Invernosos fica nas colinas entre {npc:11556} e {npc:9298}. Primeiro, complete aqui até o nível 55 com os Desbravadores (53-54) na borda do acampamento: os Vigias do Covil lá dentro são 55-56. Matá-los aumenta sua reputação com os Presamatos e enche suas bolsas de {item:14047} para Meilosh. Ou, em grupo, faça {area:1584} ou {area:2577}.",
 	-- ["The western Winterfall furbolgs drop the beads."] = "Os furbolgs Invernosos do oeste deixam cair as contas.",
 	-- ["The {area:2247}"] = "As {area:2247}",
+	-- ["The {quest:5086}"] = "{quest:5086}",
 	-- ["To {zone:1455}"] = "Para {zone:1455}",
 	-- ["Top up here to level 55.05 before the hand-ins at {area:2255}: they take you to level 56. Grind the Winterfall furbolgs camped by {area:2246} (Pathfinders, Totemics, Den Watchers): killing them raises your Timbermaw reputation, which the quests here and the walk through {area:1769} need, one of them drops the {quest:8471}, and they fill your bags with the thirty Runecloth Meilosh asks for."] = "Complete aqui até o nível 55.05 antes das entregas em {area:2255}: elas levam você ao nível 56. Mate os furbolgs Invernosos acampados perto de {area:2246} (Desbravadores, Totêmicos, Vigias do Covil): matá-los aumenta sua reputação com o Domínio dos Presamatos, que as missões daqui e a travessia de {area:1769} exigem, um deles solta {quest:8471} e eles enchem suas bolsas com as trinta Runatramas que Meilosh pede.",
 	-- ["Top up here to level 55.05 before the hand-ins at {area:2255}: they take you to level 56. Grind the Winterfall furbolgs camped by {area:2246} (Pathfinders, Totemics, Den Watchers): killing them raises your Timbermaw reputation, which the quests here and the walk through {area:1769} need, one of them drops the {quest:8471}, and they fill your bags with the thirty Runecloth Meilosh asks for. Or, with a group, run {area:1584} or {area:2577} instead."] = "Complete aqui até o nível 55.05 antes das entregas em {area:2255}: elas levam você ao nível 56. Mate os furbolgs Invernosos acampados perto de {area:2246} (Desbravadores, Totêmicos, Vigias do Covil): matá-los aumenta sua reputação com o Domínio dos Presamatos, que as missões daqui e a travessia de {area:1769} exigem, um deles solta {quest:8471} e eles enchem suas bolsas com as trinta Runatramas que Meilosh pede. Ou, em grupo, faça {area:1584} ou {area:2577}.",
+	-- ["Wait a moment for {npc:9116}"] = "Espere um pouco por {npc:9116}",
 	-- ["Walk through {area:1769} to {zone:1448} and fly on to the Eastern Kingdoms ({area:442}, the boat to {area:150}). Fly to {area:271} and ride north up the road through Alterac to {area:3197}."] = "Atravesse {area:1769} até {zone:1448} e voe para os Reinos do Leste ({area:442}, o navio para {area:150}). Voe até {area:271} e cavalgue para o norte pela estrada através de Alterac até o {area:3197}.",
 	-- ["Your Hearthstone is not set at {zone:1455} (the {zone:1425} guide binds there at 47, and this guide leaves {zone:1452} through it): bind at {area:2255} instead, for the trips back to town."] = "Sua Pedra de Regresso não está vinculada a {zone:1455} (o guia de {zone:1425} vincula você lá no nível 47, e este guia sai de {zone:1452} por ela): vincule-a a {area:2255}, para as viagens de volta à cidade.",
 	-- ["Your Hearthstone is not set at {zone:1455} (the {zone:1425} guide binds there, and this guide leaves {zone:1452} through it): bind at {area:2255} instead, for the trips back to town."] = "Sua Pedra de Regresso não está vinculada a {zone:1455} (o guia de {zone:1425} vincula você lá, e este guia sai de {zone:1452} por ela): vincule-a a {area:2255}, para as viagens de volta à cidade.",
@@ -552,6 +588,7 @@ return {
 	-- ["{npc:10926}'s doll"] = "A boneca de {npc:10926}",
 	-- ["{npc:10927}: keep it for {area:2262}"] = "{npc:10927}: guarde-o para {area:2262}",
 	-- ["{npc:10978}: {npc:7583} and {npc:10977} come later"] = "{npc:10978}: {npc:7583} e {npc:10977} vêm depois",
+	-- ["{npc:11020}, below ground"] = "{npc:11020}, no subterrâneo",
 	-- ["{npc:11038}: Zaeldarr is a level 54 elite"] = "{npc:11038}: Zaeldarr é elite de nível 54",
 	-- ["{npc:11038}: {npc:12250} is a level 54 elite"] = "{npc:11038}: {npc:12250} é elite de nível 54",
 	-- ["{npc:11053}: the cauldron is at {area:200}, keep it"] = "{npc:11053}: o caldeirão fica em {area:200}, guarde-o",
@@ -564,12 +601,19 @@ return {
 	-- ["{npc:11629}: keep it for {area:2262}; inside"] = "{npc:11629}: guarde para {area:2262}; lá dentro",
 	-- ["{npc:11754} walks around {area:2255}: look inside the circle on the map"] = "{npc:11754} anda por {area:2255}: procure dentro do círculo no mapa",
 	-- ["{npc:12250} is elite: grouping up is advised. He waits at the bottom of the {area:2261}, the crypt in the south-west of the zone."] = "{npc:12250} é elite: é recomendado formar grupo. Ele espera no fundo da {area:2261}, a cripta no sudoeste da zona.",
+	-- ["{npc:9116} stands inside, in the {area:2479}."] = "{npc:9116} fica lá dentro, em {area:2479}.",
+	-- ["{npc:9517}; below ground"] = "{npc:9517}; no subterrâneo",
+	-- ["{npc:9518}, below ground"] = "{npc:9518}, no subterrâneo",
 	-- ["{npc:9616} works in the {object:32356}: hand him {zone:1448}'s ooze jars now, on your way through."] = "{npc:9616} trabalha no {object:32356}: entregue a ele os jarros de gosma de {zone:1448} agora, de passagem.",
+	-- ["{npc:9619} camps at the foot of the ramp into the crater."] = "{npc:9619} acampa ao pé da rampa que leva à cratera.",
+	-- ["{npc:9860}, below ground"] = "{npc:9860}, no subterrâneo",
+	-- ["{npc:9861}, below ground"] = "{npc:9861}, no subterrâneo",
 	-- ["{object:175894}, inside"] = "{object:175894}, lá dentro",
 	-- ["{quest:5152}, in the {area:28}: keep it"] = "{quest:5152}, nas {area:28}: guarde-a",
 	-- ["{quest:5152}, in the {zone:1422}: keep it"] = "{quest:5152}, nas {zone:1422}: guarde-a",
 	-- ["{quest:6031}, for Meilosh later"] = "{quest:6031}, para Meilosh mais tarde",
 	-- ["{quest:8471}, a rare drop"] = "{quest:8471}, item raro",
+	-- ["{zone:1452}: kill these as you meet them"] = "{zone:1452}: vá matando estes pelo caminho",
 	-- ["{zone:1455} flight master"] = "Mestre de voo de {zone:1455}",
 	-- ["{zone:1455} inn"] = "Estalagem de {zone:1455}",
 }

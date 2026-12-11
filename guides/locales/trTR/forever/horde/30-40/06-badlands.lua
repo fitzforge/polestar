@@ -54,20 +54,23 @@ return {
 	["for Helgrum in {area:75}, around level 42"] = "{area:75}'daki Helgrum için, 42. seviye civarında",
 	-- {npc:6868} Jarkal Mossmeld
 	["{npc:6868}, inside"] = "{npc:6868}, içeride",
+	-- {npc:269647} Mus'hale · {area:345} Agmond's End
+	["{npc:269647}: Dustbelcher ogres east of {area:345}"] = "",
 
 	-- Step 9: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["Lesser Rock Elementals"] = "Lesser Rock Elementals",
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {npc:6868} Jarkal Mossmeld
 	-- plural, as words: Rock Elemental Shards = {item:7848} Rock Elemental Shard
-	["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Küçük elementaller, doğuya dönüş yolunda {area:340} ile {npc:2921}'un kampı arasındaki düzlükte süzülüyor. Bölgedeki her kaya elementali {npc:6868}'in Rock Elemental Shard'larını düşürebilir.",
+	-- was: ["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Küçük elementaller, doğuya dönüş yolunda {area:340} ile {npc:2921}'un kampı arasındaki düzlükte süzülüyor. Bölgedeki her kaya elementali {npc:6868}'in Rock Elemental Shard'larını düşürebilir."
+	["The small elementals (37-39) drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "",
 
 	-- Step 11: Badlands: kill these as you meet them
 	-- {zone:1418} Badlands
 	["{zone:1418}: kill these as you meet them"] = "{zone:1418}: bunları karşına çıktıkça öldür",
-	-- {area:1878} The Dustbowl · {zone:1418} Badlands · {npc:2817} Rigglefuzz
-	-- plural, as words: Elder Crag Coyotes = {npc:2729} Elder Crag Coyote · Giant Buzzards = {npc:2831} Giant Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
-	["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely.\nCareful: Zaricotl (55, a rare buzzard) circles over the {zone:1418} too: if you see him, keep away."] = "Elder Crag Coyote'ler ve Giant Buzzard'lar {area:1878} bölgesinin güneyindeki havzada dolaşıyor. Coyote'ler hem çene kemiklerini hem dişleri düşürüyor; Giant Buzzard'lar taşlıkları düşürüyor. Dikkat: Malevolent Mirage'lar (42, elit) {zone:1418} boyunca süzülüyor: onlardan uzak dur.\nDikkat: Giant Buzzard'lar 39-41. seviye ve 41'ler 39. seviyedeyken senden iki seviye yukarıda: 39 ve 40'ları seç, onları da tek tek çek. Daha sonra {npc:2817}'ın kanatları için öldüreceğin Buzzard'lar (37) da daha nadir olarak taşlık düşürüyor.\nDikkat: Zaricotl (55, nadir bir akbaba) da {zone:1418} üzerinde daireler çiziyor: görürsen uzak dur.",
+	-- {area:1878} The Dustbowl · {zone:1418} Badlands
+	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Rabid Crag Coyotes = {npc:2730} Rabid Crag Coyote · Giant Buzzards = {npc:2831} Giant Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
+	["Crag Coyotes (35-36) and Buzzards (37-39) roam the central plains south-east of the {area:1878}, avoiding the higher Rabid Crag Coyotes (42-43) and Giant Buzzards (39-41). Coyotes drop both the jawbones and the fangs; the Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "",
 
 	-- Step 12: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
@@ -82,26 +85,32 @@ return {
 
 	-- Step 14: Stonevault troggs
 	["Stonevault troggs"] = "Stonevault troggları",
-	-- {area:1877} Valley of Fangs · {area:345} Agmond's End · {npc:2817} Rigglefuzz
-	["The Stonevault troggs dig around the cave mouths south of the {area:1877}, on the way north from {area:345}; the Bonesnappers and Shamans drop the flakes. The Buzzards for {npc:2817}'s wings circle the hills between the {area:1877} and {area:345}."] = "Stonevault troggları, {area:345}'den kuzeye giderken yol üzerinde, {area:1877} vadisinin güneyindeki mağara ağızlarının çevresinde kazı yapıyor; Bonesnapper ve Shaman'lar pulları düşürüyor. {npc:2817}'ın kanatları için gereken Buzzard'lar {area:1877} vadisi ile {area:345} arasındaki tepelerin üstünde daireler çiziyor.",
+	-- {area:345} Agmond's End · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs
+	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Starving Buzzards = {npc:2829} Starving Buzzard
+	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare). Starving Buzzards (35-37) for {npc:2817}'s wings circle the eastern hills north-east of the {area:1877}."] = "",
 
-	-- Step 15: Valley of Fangs
+	-- Step 15: Supplies and Studies
+	-- {area:1877} Valley of Fangs · {item:278515} Mus'hale's Stolen Supplies
+	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
+	["South-east of the {area:1877}, Dustbelcher Ogres (38-39) camp in the canyon: kill them for {item:278515} and take rubbings from the stone etchings nearby."] = "",
+
+	-- Step 16: Valley of Fangs
 	-- {area:1517} Uldaman · {area:1877} Valley of Fangs · {npc:2817} Rigglefuzz · {npc:4618} Martek the Exiled
 	["The road north to {area:1517} runs through the {area:1877}: {npc:2817} and {npc:4618} take the wings and the flakes on the way."] = "{area:1517}'a giden kuzey yolu {area:1877} vadisinden geçiyor: yol üzerinde kanatları {npc:2817}, pulları {npc:4618} alıyor.",
 	-- {area:2240} Mirage Raceway · {area:484} Freewind Post · {zone:1446} Tanaris
 	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "{area:484}'tan {zone:1446} bölgesine giderken, 43. seviye civarında {area:2240}'deki Fizzle için",
 
-	-- Step 16: Ancient Chest
+	-- Step 17: Ancient Chest
 	-- {area:1517} Uldaman · {zone:1418} Badlands · {npc:2932} Magregan Deepshadow
 	-- plural, as words: Obsidian Golems = {npc:4872} Obsidian Golem · Shadowforge Diggers = {npc:4846} Shadowforge Digger
 	["Keep north on the road to {area:1517}'s entrance, in the north of the {zone:1418}: the chest lies just inside the cave mouth. {npc:2932} and the Obsidian Golems (38) stand beside it and Shadowforge Diggers (35-36) work the tunnel, all elite: keep your group together."] = "Yoldan kuzeye, {zone:1418} bölgesinin kuzeyindeki {area:1517} girişine devam et: sandık mağara ağzının hemen içinde. {npc:2932} ve Obsidian Golem'ler (38) yanında duruyor, Shadowforge Digger'lar (35-36) da tünelde çalışıyor; hepsi elit: grubunu bir arada tut.",
 	["Below ground"] = "Yer altında",
 
-	-- Step 17: Agmond's End
+	-- Step 18: Agmond's End
 	-- {area:1877} Valley of Fangs
 	["Head back south down the road, past the {area:1877}."] = "Yoldan güneye geri dön, {area:1877} vadisini geç.",
 
-	-- Step 18: The Dustbowl
+	-- Step 19: The Dustbowl
 	-- {npc:2921} Lotwil Veriatus
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["North-west across the basin to {npc:2921}'s camp. Short of Jarkal's shards? The Lesser Rock Elementals (37) on the flats west of the camp drop them about one kill in five."] = "Havzayı kuzeybatıya geçerek {npc:2921}'un kampına git. Jarkal'ın kristalleri eksik mi? Kampın batısındaki düzlükteki Lesser Rock Elemental'lar (37) yaklaşık beş öldürmede bir düşürüyor.",
@@ -109,9 +118,15 @@ return {
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it."] = "{npc:2921}'un sıradaki araştırması, güneybatıdaki derin vadilerde bulunan Greater Rock Elemental'lardan (42-44) bilezik istiyor; senin çok üstündeler: alma.",
 
-	-- Step 19: Kargath
+	-- Step 20: Kargath
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar
 	["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "Batıya, {area:340}'a dön. {npc:5394}, {area:340}'ın üst katında, uçuş ustasının çok yukarısında duruyor: rampalardan yukarı çık, ok katları birbirinden ayırt edemiyor.",
-	-- {area:340} Kargath · {object:3202} Grom'gol · {zone:1458} Undercity · {npc:4486} Genavie Callow
-	["The next guide flies from {area:340} to {object:3202}; Warriors, Paladins, Rogues, Priests, Mages and Warlocks go by the {zone:1458} first, for their training and {npc:4486}."] = "Sonraki rehber {area:340}'tan {object:3202}'a uçuyor; Warrior, Paladin, Rogue, Priest, Mage ve Warlock'lar eğitimleri ve {npc:4486} için önce {zone:1458} şehrine uğruyor.",
+	-- {area:340} Kargath · {object:3202} Grom'gol
+	["The next guide flies from {area:340} to {object:3202}."] = "",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Elder Crag Coyotes and Giant Buzzards roam the basin south of the {area:1878}. Coyotes drop both the jawbones and the fangs; the Giant Buzzards drop the gizzards. Careful: Malevolent Mirages (42, elite) drift across the {zone:1418}: give them a wide berth.\nCareful: the Giant Buzzards are 39-41, and the 41s are two over you at 39: pick the 39s and 40s and pull them one at a time. The Buzzards (37) you kill later for {npc:2817}'s wings drop gizzards too, more rarely.\nCareful: Zaricotl (55, a rare buzzard) circles over the {zone:1418} too: if you see him, keep away."] = "Elder Crag Coyote'ler ve Giant Buzzard'lar {area:1878} bölgesinin güneyindeki havzada dolaşıyor. Coyote'ler hem çene kemiklerini hem dişleri düşürüyor; Giant Buzzard'lar taşlıkları düşürüyor. Dikkat: Malevolent Mirage'lar (42, elit) {zone:1418} boyunca süzülüyor: onlardan uzak dur.\nDikkat: Giant Buzzard'lar 39-41. seviye ve 41'ler 39. seviyedeyken senden iki seviye yukarıda: 39 ve 40'ları seç, onları da tek tek çek. Daha sonra {npc:2817}'ın kanatları için öldüreceğin Buzzard'lar (37) da daha nadir olarak taşlık düşürüyor.\nDikkat: Zaricotl (55, nadir bir akbaba) da {zone:1418} üzerinde daireler çiziyor: görürsen uzak dur.",
+	-- ["The Stonevault troggs dig around the cave mouths south of the {area:1877}, on the way north from {area:345}; the Bonesnappers and Shamans drop the flakes. The Buzzards for {npc:2817}'s wings circle the hills between the {area:1877} and {area:345}."] = "Stonevault troggları, {area:345}'den kuzeye giderken yol üzerinde, {area:1877} vadisinin güneyindeki mağara ağızlarının çevresinde kazı yapıyor; Bonesnapper ve Shaman'lar pulları düşürüyor. {npc:2817}'ın kanatları için gereken Buzzard'lar {area:1877} vadisi ile {area:345} arasındaki tepelerin üstünde daireler çiziyor.",
+	-- ["The next guide flies from {area:340} to {object:3202}; Warriors, Paladins, Rogues, Priests, Mages and Warlocks go by the {zone:1458} first, for their training and {npc:4486}."] = "Sonraki rehber {area:340}'tan {object:3202}'a uçuyor; Warrior, Paladin, Rogue, Priest, Mage ve Warlock'lar eğitimleri ve {npc:4486} için önce {zone:1458} şehrine uğruyor.",
+	-- ["The small elementals drift across the flats between {area:340} and {npc:2921}'s camp, on the road back east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Küçük elementaller, doğuya dönüş yolunda {area:340} ile {npc:2921}'un kampı arasındaki düzlükte süzülüyor. Bölgedeki her kaya elementali {npc:6868}'in Rock Elemental Shard'larını düşürebilir.",
 }
