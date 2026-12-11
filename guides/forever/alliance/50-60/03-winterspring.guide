@@ -150,8 +150,12 @@ step Marshal's Refuge
   tip Fly from Gadgetzan to Marshal's Refuge. Spraggle Frock's friend Ringo has gone missing; J.D. Collie waits in the cave at the back of the refuge; Karna Remtravel stands just outside, on the way out east.
   accept 4492
   accept 4501                         -- The wooden sign beside Spraggle Frock
-  accept 4285                         -- J.D. Collie, below ground
   accept 4243                         -- Karna Remtravel
+
+step J.D. Collie: Northern Pylon
+  when !turnedin 4285
+  zone Un'Goro Crater
+  accept 4285                         -- J.D. Collie, below ground: catch-up if not done on the first Un'Goro visit
 
 step Linken
   when onquest 3914
@@ -162,12 +166,18 @@ step Linken
   turnin 3941                         -- J.D. Collie, below ground
   accept 3942                         -- For Eridan Bluewind in Felwood, later in this guide: keep it
 
-step Northern Pylon
-  tip The pylon stands on the slope east of the refuge. Pterrordax circle the slopes around it: they count for Spraggle.
+step Pterrordax
+  zone Un'Goro Crater
+  tip Pterrordax circle the slopes east of the refuge: they count for Spraggle.
   tip Careful: King Mosh (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away.
-  interact 164955 quest 4285.1
   kill 9166 quest 4501                -- Pterrordax
   kill 9167 quest 4501                -- Frenzied Pterrordax
+
+step Northern Pylon
+  when onquest 4285
+  zone Un'Goro Crater
+  tip The pylon stands on the slope east of the refuge.
+  interact 164955 quest 4285.1
 
 step A-Me 01
   tip Ride east to Ironstone Plateau, where the robot stands among the gorillas. Stay out of the deep cave there.
@@ -200,8 +210,12 @@ step Marshal's Refuge
   accept 3882                         -- Spark Nilminer
   accept 3883                         -- Hol'anyee Marshal
   accept 3881                         -- Williden Marshal
-  accept 4287                         -- J.D. Collie, below ground
-  accept 4288
+  accept 4288                         -- J.D. Collie, below ground
+
+step J.D. Collie: Eastern Pylon
+  when !turnedin 4287
+  zone Un'Goro Crater
+  accept 4287                         -- J.D. Collie, below ground: catch-up if not done on the first Un'Goro visit
 
 step Lakkari Tar Pits: kill these as you meet them
   zone Un'Goro Crater
@@ -258,10 +272,16 @@ step Lar'korwi
   use 11570 quest 4292.1 @79.7,49.8 map 1449
   collect 11510 quest 4292.1
 
-step Eastern Pylon and the crate
-  tip The pylon stands on the eastern cliffs above Lar'korwi's lair; the expedition's Crate of Foodstuffs sits at the abandoned camp in the eastern jungle.
-  interact 164957 quest 4287.1
+step The abandoned camp
+  zone Un'Goro Crater
+  tip The expedition's Crate of Foodstuffs sits at the abandoned camp in the eastern jungle.
   collect 11113 quest 3881            -- Crate of Foodstuffs
+
+step Eastern Pylon
+  when onquest 4287
+  zone Un'Goro Crater
+  tip The pylon stands on the eastern cliffs above Lar'korwi's lair.
+  interact 164957 quest 4287.1
 
 step Torwa Pathfinder
   when onquest 4292
@@ -317,14 +337,22 @@ step Escort Ringo
   use 11804 quest 4491.1 @51.8,49.9 map 1449
   complete 4491
 
+step J.D. Collie: Northern Pylon hand-in
+  when onquest 4285
+  zone Un'Goro Crater
+  turnin 4285                         -- J.D. Collie, below ground
+
+step J.D. Collie: Eastern Pylon hand-in
+  when onquest 4287
+  zone Un'Goro Crater
+  turnin 4287                         -- J.D. Collie, below ground
+
 step Spraggle Frock
   turnin 4491
   turnin 3882                         -- Spark Nilminer
   turnin 3883                         -- Hol'anyee Marshal
   turnin 3881                         -- Williden Marshal
-  turnin 4285                         -- J.D. Collie, below ground
-  turnin 4287
-  turnin 4288
+  turnin 4288                         -- J.D. Collie, below ground
   accept 4321
   turnin 4321
 
