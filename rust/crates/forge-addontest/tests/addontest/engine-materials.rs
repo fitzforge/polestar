@@ -550,3 +550,170 @@ fn a_gather_way_the_guide_trains_in_an_earlier_step_is_available_before_that_ste
 	assert_eq!(out["window"]["at"], json!(1), "the guide starts at its train step, not at the Auction House");
 	assert_eq!(out["learned"], json!(["gather/can", "gather/can", "buy/skill"]));
 }
+
+// #6049: when a fishing or gathering `collect` goal with area candidates already has enough items waiting in the bank
+// or mail (`Own.takenFrom`), `posOf` routes to the nearest banker or mailbox; `AreaChoices`, the waypoint (`areaCand`,
+// `place`, `label`), `farmView`, `AreaRoam`, `AreaBeasts`, `nodeWant`, and `KindCraft`'s `get` model must match it
+// instead of offering gathering areas or labeling the banker with a fishing spot.
+#[test]
+fn a_gathering_area_collect_waiting_in_bank_or_mail_drops_area_choices_and_labels_the_fetch_6049() {
+	let out = run(
+		CORE,
+		"",
+		r#"
+		w.addMap(1421, { name = "Silverpine Forest", c = 0, left = 2500, right = -1700, top = 2500, bottom = -300 })
+		w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1000, right = -3000, top = -5000, bottom = -9000 })
+		w.setLevel(43)
+		w.learnSkill(356, "Fishing", 100, 150)
+		w.learnSkill(393, "Skinning", 100, 150)
+		w.moveTo(1434, 32.22, 29.04)
+
+		local poly = "50,30;58,30;58,38;50,38"
+		local fishAreas = {
+			{ map = 1421, x = 54, y = 34, area = "Lordamere Lake", lvl = { min = 10, max = 14 }, lap = 300, yield = 4.8, count = 6, poly = poly },
+			{ map = 1421, x = 66, y = 40, area = "Fenris Isle", lvl = { min = 12, max = 16 }, lap = 300, yield = 4.2, count = 5, poly = "62,36;70,36;70,44;62,44" },
+			{ map = 1421, x = 44, y = 60, area = "Shining Strand", lvl = { min = 10, max = 14 }, lap = 300, yield = 3.8, count = 4, poly = "40,56;48,56;48,64;40,64" },
+		}
+		local skinAreas = {
+			{ map = 1421, x = 54, y = 34, area = "The Sepulcher", lvl = { min = 10, max = 14 }, lap = 300, yield = 8.0, count = 12, beasts = "1765:15,1766:10", poly = poly },
+		}
+		Polestar.RegisterGuide({
+			id = "test/fish-bank", pack = "test", title = "Fishing + Cooking 1-300", category = "Professions", minLevel = 1, maxLevel = 60,
+			sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } },
+			steps = {
+				{ title = "Fish 28 Raw Longjaw Mud Snapper", section = 1, goals = {
+					{ t = "collect", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28,
+						gather = { skill = "Fishing", skillLine = 356, rank = 75 }, candidates = fishAreas },
+				} },
+				{ title = "Skin 10 Medium Leather", section = 1, goals = {
+					{ t = "collect", item = 2319, itemName = "Medium Leather", count = 10,
+						gather = { skill = "Skinning", skillLine = 393, rank = 75 }, candidates = skinAreas },
+				} },
+			},
+		})
+
+		local bank, inbox = {}, {}
+		local bags = C_Item.GetItemCount
+		C_Item.GetItemCount = function(id, withBank) return bags(id) + (withBank and bank[id] or 0) end
+		function GetInboxNumItems() return #inbox, #inbox end
+		function GetInboxHeaderInfo(i) return nil, nil, "Auction House", "Auction won", 0, 0, 30, #inbox[i] end
+		function GetInboxItem(i, a) local it = inbox[i][a]; if it then return "item", it[1], nil, it[2] end end
+		M.Nearest = function(kind)
+			if kind == "bank" then return { id = 8123, name = "Krinkle Goodsteel", map = 1434, x = 26.51, y = 76.47 } end
+			return { id = 143981, name = "Mailbox", map = 1434, x = 27.10, y = 77.30 }
+		end
+
+		local function snap(step)
+			local v = E.GetStepView(step)
+			local gv = v.goals[1]
+			local wp = E.GetWaypoint()
+			local ch = E.AreaChoices(step, 1)
+			local names = {}
+			for i, e in ipairs(ch and ch.list or {}) do names[i] = e.name end
+			local gm = E.KindModel("get", v, "profession")
+			local w0 = gm and gm.items[1] and gm.items[1].ways[1] or nil
+			return {
+				choices = ch ~= nil and #ch.list or false,
+				names = names,
+				wpLabel = wp and wp.label or false,
+				wpMap = wp and wp.map or false,
+				wpAt = wp and { wp.x, wp.y } or false,
+				wpArea = wp and wp.areaCand ~= nil or false,
+				wpPlace = wp and wp.place or false,
+				text = gv.text,
+				detail = gv.detail or false,
+				npc = gv.npcName or false,
+				farm = gv.farm ~= nil,
+				alts = gv.alternatives ~= nil and gv.alternatives or false,
+				nodes = #E.StepNodeWants(step),
+				roam = E.AreaRoam() ~= nil,
+				getAreas = w0 and w0.areas ~= nil or false,
+				getNpc = w0 and w0.npc or false,
+				getMap = w0 and w0.map or false,
+				getMinutes = w0 and w0.minutes or false,
+			}
+		end
+
+		E.SetGuide("test/fish-bank"); flush()
+
+		-- 1. Not enough in bank (10 of 28): normal fishing areas and "Fish for ... in <area>" caption.
+		bank[6289] = 10
+		stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); bank[6289] = nil; flush()
+		r.short = snap(1)
+
+		-- 2. Enough in bank (28 of 28), even while standing inside Lordamere Lake.
+		w.moveTo(1421, 54, 34); w.subzone = "Lordamere Lake"; flush()
+		bank[6289] = 28
+		stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); bank[6289] = nil; flush()
+		r.bank = snap(1)
+		r.bankPick = E.PickArea(1, 1, 2)
+		r.bankCycle = E.CycleCandidate(1, 1) or false
+
+		-- 3. Enough in mail (0 in bank, 28 in inbox).
+		stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED")
+		inbox = { { { 6289, 28 } } }; stub.fire("MAIL_INBOX_UPDATE"); flush()
+		r.mail = snap(1)
+
+		-- 4. Mail emptied (0 held anywhere): all 3 fishing areas and "Fish for ..." caption return.
+		inbox = {}; stub.fire("MAIL_INBOX_UPDATE"); flush()
+		r.normalAgain = snap(1)
+
+		-- 5. Skinning area collect: AreaBeasts drops when leather is in the bank, returns when short.
+		E.Goto(2); flush()
+		r.beastsShort = E.AreaBeasts(2, 1) or false
+		bank[2319] = 10
+		stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); bank[2319] = nil; flush()
+		r.beastsBank = E.AreaBeasts(2, 1) or false
+		"#,
+	);
+	assert_eq!(out["short"]["choices"], json!(3), "short of bank items: all 3 fishing areas offered: {}", out["short"]);
+	assert!(out["short"]["wpLabel"].as_str().is_some_and(|s| s.starts_with("Fish for Raw Longjaw Mud Snapper in ")), "expected Fish for ... in <area>, got: {}", out["short"]);
+	assert_eq!(out["short"]["wpMap"], json!(1421));
+	assert_eq!(out["short"]["wpArea"], json!(true));
+	assert_eq!(out["short"]["getAreas"], json!(true));
+	assert_eq!(out["short"]["nodes"], json!(1));
+
+	assert_eq!(out["bank"]["choices"], json!(false), "enough in bank: AreaChoices returns nil");
+	assert_eq!(out["bank"]["wpLabel"], "Take Raw Longjaw Mud Snapper", "waypoint caption says to take it, not Fish for ... in <area>");
+	assert_eq!(out["bank"]["wpMap"], json!(1434));
+	assert_eq!(out["bank"]["wpAt"], json!([26.51, 76.47]));
+	assert_eq!(out["bank"]["wpArea"], json!(false));
+	assert_eq!(out["bank"]["wpPlace"], json!(false), "no fishing area place leaked into Travel leg");
+	assert_eq!(out["bank"]["text"], "Take Raw Longjaw Mud Snapper");
+	assert_eq!(out["bank"]["detail"], "from your bank");
+	assert_eq!(out["bank"]["npc"], "Krinkle Goodsteel");
+	assert_eq!(out["bank"]["farm"], json!(false));
+	assert_eq!(out["bank"]["alts"], json!(false));
+	assert_eq!(out["bank"]["nodes"], json!(0));
+	assert_eq!(out["bank"]["roam"], json!(false));
+	assert_eq!(out["bank"]["getAreas"], json!(false));
+	assert_eq!(out["bank"]["getNpc"], "Krinkle Goodsteel");
+	assert_eq!(out["bank"]["getMap"], json!(1434));
+	assert_eq!(out["bank"]["getMinutes"], json!(false));
+	assert_eq!(out["bankPick"], json!(false));
+	assert_eq!(out["bankCycle"], json!(false));
+
+	assert_eq!(out["mail"]["choices"], json!(false), "enough in mail: AreaChoices returns nil");
+	assert_eq!(out["mail"]["wpLabel"], "Take Raw Longjaw Mud Snapper");
+	assert_eq!(out["mail"]["wpMap"], json!(1434));
+	assert_eq!(out["mail"]["wpAt"], json!([27.1, 77.3]));
+	assert_eq!(out["mail"]["wpArea"], json!(false));
+	assert_eq!(out["mail"]["wpPlace"], json!(false));
+	assert_eq!(out["mail"]["text"], "Take Raw Longjaw Mud Snapper");
+	assert_eq!(out["mail"]["detail"], "from your mail");
+	assert_eq!(out["mail"]["npc"], json!(false));
+	assert_eq!(out["mail"]["farm"], json!(false));
+	assert_eq!(out["mail"]["alts"], json!(false));
+	assert_eq!(out["mail"]["nodes"], json!(0));
+	assert_eq!(out["mail"]["getAreas"], json!(false));
+	assert_eq!(out["mail"]["getNpc"], json!(false));
+	assert_eq!(out["mail"]["getMap"], json!(1434));
+
+	assert_eq!(out["normalAgain"]["choices"], json!(3), "once mail is empty, all 3 fishing areas return");
+	assert!(out["normalAgain"]["wpLabel"].as_str().is_some_and(|s| s.starts_with("Fish for Raw Longjaw Mud Snapper in ")), "expected Fish for ... in <area>, got: {}", out["normalAgain"]);
+	assert_eq!(out["normalAgain"]["wpArea"], json!(true));
+	assert_eq!(out["normalAgain"]["getAreas"], json!(true));
+
+	assert_eq!(out["beastsShort"], json!([1765, 1766]));
+	assert_eq!(out["beastsBank"], json!(false), "skinning collect waiting in bank drops AreaBeasts");
+}
