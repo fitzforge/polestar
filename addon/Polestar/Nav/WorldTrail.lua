@@ -74,7 +74,7 @@ end
 -- W.db: the runtime snapshot of the settings (W.Settings, once the folder is loaded). atLogin: the login's own
 -- refresh (the painter then waits out the loading screen).
 function W.Refresh(atLogin)
-	local on = ns.Get("nav.worldTrail") and ns.IsLoggedIn()
+	local on = not (ns.LiteMode and ns.LiteMode()) and ns.Get("nav.worldTrail") and ns.IsLoggedIn()
 	if on then W.Load() end
 	if W.Settings then W.db = W.Settings() end
 	local R = W.Render

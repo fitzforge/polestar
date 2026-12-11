@@ -574,9 +574,9 @@ ns.On("TRAINER_PLAN_CHANGED", function()
 end)
 
 ns.On("SETTING_CHANGED", function(path)
-	if not (path == "" or path == "qol" or path == "qol.trainerPanel" or path == "qol.trainerSaveRiding") then return end
+	if not (path == "" or path == "qol" or path == "qol.trainerPanel" or path == "qol.trainerSaveRiding" or path == "ui.mode") then return end
 	if not on() then
-		if F and (F.psDocked or F.psFromTrainer) then TP.Hide() end
+		if F and (F.psDocked or F.psFromTrainer or (ns.LiteMode and ns.LiteMode())) then TP.Hide() end
 		return
 	end
 	if F and F:IsShown() then TP.Layout() end

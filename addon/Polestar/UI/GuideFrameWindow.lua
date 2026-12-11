@@ -212,11 +212,12 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- nav.nearbyButton and the menu's own: Settings, Quick settings, Hand in,
 	-- Choose guide); off, the guide menu has them. Skip sits left of the last.
 	function GF.ApplyHeader()
-		nav.Lookup:SetShown(GF.On("lookupButton"))
-		nav.Nearby:SetShown(ns.Get("nav.nearbyButton") ~= false)
+		local lite = ns.LiteMode and ns.LiteMode()
+		nav.Lookup:SetShown(not lite and GF.On("lookupButton"))
+		nav.Nearby:SetShown(not lite and ns.Get("nav.nearbyButton") ~= false)
 		nav.Settings:SetShown(GF.On("settingsButton"))
 		nav.QuickSettings:SetShown(UI.QuickSettings ~= nil and GF.On("quickSettingsButton"))
-		nav.HandIn:SetShown(GF.On("handInButton"))
+		nav.HandIn:SetShown(not lite and GF.On("handInButton"))
 		nav.ChooseGuide:SetShown(GF.On("chooseGuideButton"))
 		anchorSkip()
 	end

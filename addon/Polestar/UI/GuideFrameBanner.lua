@@ -175,24 +175,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		local dr = ns.dungeonRoute and E and E.DungeonRun and E.DungeonRun()
 		local C = ns.Compat
 		if dr and not (C and C.IsInInstance and C.IsInInstance()) then return "dungeonRun", dr end
+		local lite = ns.LiteMode and ns.LiteMode()
 		-- The live step's accepts would not fit in the quest log (Core/RoutePlan.lua).
-		local lo = g ~= nil and view and E.GetLiveStep and view.index == E.GetLiveStep() and ns.RoutePlan and ns.RoutePlan.LogOverflow()
+		local lo = not lite and g ~= nil and view and E.GetLiveStep and view.index == E.GetLiveStep() and ns.RoutePlan and ns.RoutePlan.LogOverflow()
 		if lo and notices.logSeen ~= g.id .. ":" .. view.index then
 			lo.key = g.id .. ":" .. view.index
 			return "log", lo
 		end
 		local o = notices.outlevel
 		if o and g ~= nil and g.id == o.guideId and ns.Get("ui.outlevelNotice") then return "outlevel", o end
-		if notices.train then return "train", notices.train end
-		if notices.riding then return "riding", notices.riding end
-		if notices.classQuest then return "classQuest", notices.classQuest end
+		if not lite then
+			if notices.train then return "train", notices.train end
+			if notices.riding then return "riding", notices.riding end
+			if notices.classQuest then return "classQuest", notices.classQuest end
+		end
 		local tm = taxiMapNotice()
 		if tm then return "taxiMap", tm end
-		local Q = ns.QoL
-		local bags = Q and Q.Space and Q.Space.Banner and Q.Space.Banner()
-		if bags then return "bags", bags end
-		local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
-		if wear then return "wear", wear end
+		if not lite then
+			local Q = ns.QoL
+			local bags = Q and Q.Space and Q.Space.Banner and Q.Space.Banner()
+			if bags then return "bags", bags end
+			local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
+			if wear then return "wear", wear end
+		end
 		-- A newer Polestar (UI/UpdateCard.lua): last, so it waits for every other.
 		local UC = UI.UpdateCard
 		local up = UC and UC.Banner and UC.Banner()
