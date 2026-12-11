@@ -5926,6 +5926,106 @@ fn t_6004_from_lordamere_lake_and_the_dawning_isles_the_route_to_tirisfal_swims_
 	}
 }
 
+/// #5852 (Femme, Tauren Shaman 13, 0.4.5): Perith Stormhoof inside Palemane Rock cave (Mulgore 33.08,65.84 live) lies
+/// over a chunk the walking maps assign to Shen'dralas (2652). From anywhere in Mulgore (Bloodhoof Village, Bael'dun
+/// Digsite, or outside Palemane Rock), the initial plan and settled route must stay in Mulgore and never route via
+/// Desolace or Shen'dralas.
+#[test]
+fn t_5852_palemane_rock_cave_in_mulgore_never_routes_through_desolace_or_shendralas() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.race, w.raceName, w.class, w.className, w.faction, w.level = "Tauren", "Tauren", "SHAMAN", "Shaman", "Horde", 13
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = {}
+		flags.taxi = {}
+		local function check(sx, sy)
+			N.ClearTarget()
+			local _, sp = C_Map.GetWorldPosFromMapPos(1412, CreateVector2D(sx / 100, sy / 100))
+			place(1412, sp.x, sp.y, nil)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			N.SetTarget(1412, 33.08, 65.84, "Accept The Longwalkers")
+			local legs0, ci0 = N.GetRoute()
+			local init = {}
+			for i = ci0 or 1, #(legs0 or {}) do init[#init + 1] = legs0[i].kind .. "|" .. tostring(legs0[i].label) end
+			for _ = 1, 200 do N.Sample(); stub.advance(0.05) end
+			local legs, ci = N.GetRoute()
+			local settled = {}
+			for i = ci or 1, #(legs or {}) do settled[#settled + 1] = legs[i].kind .. "|" .. tostring(legs[i].label) end
+			return { init = init, settled = settled }
+		end
+		emit({
+			palemane = check(35.65, 65.03),
+			digsite = check(33.1, 54.8),
+			bloodhoof = check(47.0, 60.0),
+		})"#,
+		true,
+	);
+	for k in ["palemane", "digsite", "bloodhoof"] {
+		for phase in ["init", "settled"] {
+			let legs = strs(&out[k][phase]);
+			assert!(!legs.iter().any(|l| l.contains("Desolace") || l.contains("Shen'dralas")), "{k} ({phase}): must never route through Desolace or Shen'dralas: {legs:?}");
+		}
+	}
+}
+
+/// #5774 (bron), #5399 (vimdiesel), #5733 (Spenny): walking south from Wetlands through the Dun Algaz tunnels toward
+/// Loch Modan and the Badlands, the old crossing spanned 598 yd from the lower north mouth (53.97,70.33) to the upper
+/// south exit (1432 @ 25.57,10.47) as a hand-made straight line through mountain walls, and climbing the switchback
+/// (51.24,70.50) looped back east to 53.97,70.33. With the crossing placed at the actual zone border inside the upper
+/// tunnel (1437 @ 55.82,87.08 <-> 1432 @ 25.53,6.93), the arrow follows the real tunnel path (measured, not hand-made)
+/// and never loops back toward the north mouth.
+#[test]
+fn t_5774_walking_dun_algaz_tunnel_from_wetlands_to_loch_modan_uses_real_path_and_never_loops() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.level = "Horde", 38
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = { [0] = true }
+		flags.taxi = {}
+		local function check(sx, sy, sz, tmap, tx, ty)
+			N.ClearTarget()
+			local _, sp = C_Map.GetWorldPosFromMapPos(1437, CreateVector2D(sx / 100, sy / 100))
+			place(1437, sp.x, sp.y, sz)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			N.SetTarget(tmap, tx, ty, "Target")
+			for _ = 1, 200 do N.Sample(); stub.advance(0.05) end
+			local state, dist, _, dn, dw, measured = N.Sample()
+			local legs, ci = N.GetRoute()
+			local cur = legs and legs[ci or 1]
+			local aimWx, aimWy = dn and (sp.x + dn) or nil, dw and (sp.y + dw) or nil
+			return {
+				measured = measured == true,
+				handmade = cur and cur.handmade == true or false,
+				label = cur and cur.label or "",
+				toWx = cur and cur.to and cur.to.wx or nil,
+				toWy = cur and cur.to and cur.to.wy or nil,
+				aimWx = aimWx,
+				aimWy = aimWy,
+			}
+		end
+		emit({
+			lower5774 = check(53.50, 70.32, 45, 1418, 42.37, 52.62),
+			lower5399 = check(54.41, 70.88, 42, 1418, 42.37, 52.62),
+			upper5733 = check(51.24, 70.50, 73, 1418, 42.37, 52.62),
+		})"#,
+		true,
+	);
+	for k in ["lower5774", "lower5399", "upper5733"] {
+		assert_eq!(out[k]["measured"], true, "{k}: arrow must follow the walking engine path through the tunnel, not a hand-made straight line: {}", out[k]);
+		assert_eq!(out[k]["handmade"], false, "{k}: current leg must not be handmade: {}", out[k]);
+		// Must not point back to the old north mouth at (-4086.4, -2621.5).
+		if let Some(wx) = out[k]["toWx"].as_f64() {
+			assert!(wx < -4300.0, "{k}: current leg target must be south at the border/goal, not back at the north mouth (-4086): {}", out[k]);
+		}
+	}
+}
+
 /// A JSON value as a Lua table constructor.
 fn to_lua(v: &Value) -> String {
 	match v {

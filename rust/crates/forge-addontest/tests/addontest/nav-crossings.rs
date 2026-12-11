@@ -1158,4 +1158,38 @@ fn a_measured_swim_across_a_closed_border_beats_a_long_crossing_detour_6004() {
 	assert_eq!(out["area"], "no route", "portal-only area is never bypassed");
 }
 
+// #5852 (Femme, Tauren Shaman 13, 0.4.5): Perith Stormhoof (quest 98430 "The Longwalkers") stands inside Palemane
+// Rock cave on Mulgore's map (1412 @ 33.08,65.84 live), whose underlying walking-map chunk is Shen'dralas (2652).
+// Mulgore has no direct crossing into Shen'dralas (only a one-way drop 2652 -> 1412), so overriding 1412 with 2652
+// sent level 13 players in Mulgore "Walk to Desolace -> Walk to Shen'dralas". A target on its own map stays on that
+// map when there is no direct crossing from its map into the walking maps' zone.
+#[test]
+fn a_zone_edge_cave_whose_chunk_has_no_direct_crossing_stays_on_its_own_map_5852() {
+	let out = run_raw(
+		r#"
+			local N = Polestar.Nav
+			local perith = { -2775.4, 591.3 } -- Mulgore 33.08,65.84 live
+			N.danger.ZoneAt = function(c, x, y)
+				if c ~= 1 then return nil end
+				if math.abs(x - perith[1]) < 80 and math.abs(y - perith[2]) < 80 then return 2652 end
+				return 1412
+			end
+			local function plan(wx, wy)
+				local legs = N.PlanRoute({ c = 1, map = 1412, wx = wx, wy = wy, faction = 2, level = 13, speed = 7, known = {},
+					target = { c = 1, map = 1412, wx = perith[1], wy = perith[2], label = "Accept The Longwalkers" } })
+				local out = {}
+				for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind .. "|" .. l.label end
+				return out
+			end
+			emit({
+				zone = N.travel.ZoneOf(1412, 1, perith[1], perith[2], true),
+				palemane = plan(-2740.0, 434.0),
+				bloodhoof = plan(-2533.0, -267.0),
+			})"#,
+	);
+	assert_eq!(out["zone"], 1412, "target stays in Mulgore when Mulgore has no direct crossing into Shen'dralas: {out}");
+	assert_eq!(out["palemane"], json!(["walk|Accept The Longwalkers"]), "from Palemane Rock: direct walk, never Desolace");
+	assert_eq!(out["bloodhoof"], json!(["walk|Accept The Longwalkers"]), "from Bloodhoof Village: direct walk, never Desolace");
+}
+
 // KEPT IN JS:

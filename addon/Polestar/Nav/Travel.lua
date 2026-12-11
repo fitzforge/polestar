@@ -659,6 +659,18 @@ local function mapZoneOf(map, c, wx, wy, target)
 			local at = D and D.ZoneAt and D.ZoneAt(c, wx, wy)
 			local o = at and at ~= map and zoneInfo[at]
 			if not o or o.c ~= c or inner(z, o) or not Travel.InBox(o, wx, wy) then return map end
+			-- Only move a target from its own map to the walking maps' zone when its map has a direct way into that
+			-- zone (an open border or a crossing from map into at): Palemane Rock cave in Mulgore (1412) lies over a
+			-- chunk in Shen'dralas (2652), which only drops one-way into Mulgore, so moving it there routed level 13
+			-- players through Desolace (#5852).
+			if not (openPair[map] and openPair[map][at]) then
+				local direct = false
+				for i = 1, #crossEnds do
+					local e = crossEnds[i]
+					if not e.noCross and e.map == map and e.partner.map == at then direct = true; break end
+				end
+				if not direct then return map end
+			end
 			return at
 		end
 		if wildZone[map] then return nil end

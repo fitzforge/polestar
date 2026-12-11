@@ -414,16 +414,17 @@
 		},
 		{
 			"id": "carbonite-loch-modan--wetlands",
+			"source": "The Wetlands-Loch Modan zone border inside the upper Dun Algaz tunnel (the old ends spanned 598 yd across both tunnels and the switchback, forcing a hand-made straight line through mountain walls and looping players climbing the switchback, #5774/#5399/#5733); ends from Polestar's walking maps where ZoneAt turns from 1437 to 1432 (world -4548,-2698 in Wetlands; -4615,-2698 in Loch Modan)",
 			"a": {
 				"map": 1432,
-				"x": 25.57,
-				"y": 10.47,
+				"x": 25.53,
+				"y": 6.93,
 				"radius": 30
 			},
 			"b": {
 				"map": 1437,
-				"x": 53.97,
-				"y": 70.33,
+				"x": 55.82,
+				"y": 87.08,
 				"radius": 30
 			}
 		},
