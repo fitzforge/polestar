@@ -84,6 +84,7 @@ step Kargath
   accept 1419                         -- Neeka Bloodscar
   accept 1420                         -- for Helgrum in Stonard, around level 42
   accept 2258                         -- Jarkal Mossmeld, inside
+  accept 97663                        -- Mus'hale: Dustbelcher ogres east of Agmond's End
   vendor nearest
 
 # ---------------------------------------------------------------- Around the Dustbowl
@@ -121,6 +122,11 @@ step Stonevault troggs
   collect 5797 quest 1108 @47.3,69.9 map 1418
   collect 3404 quest 703 @60.8,39.7 map 1418
 
+step Supplies and Studies
+  zone Badlands
+  tip South-east of the Valley of Fangs, Dustbelcher Ogres (38-39) camp in the canyon: kill them for Mus'hale's Stolen Supplies and take rubbings from the stone etchings nearby.
+  complete 97663 @62.0,70.2 map 1418
+
 step Valley of Fangs
   tip The road north to Uldaman runs through the Valley of Fangs: Rigglefuzz and Martek take the wings and the flakes on the way.
   turnin 703                          -- Rigglefuzz
@@ -148,4 +154,5 @@ step Kargath
   tip Head west back to Kargath. Neeka Bloodscar stands on Kargath's upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart.
   turnin 1419                         -- Neeka Bloodscar
   turnin 2258                         -- Jarkal Mossmeld, inside
+  turnin 97663                        -- Mus'hale
   note The next guide flies from Kargath to Grom'gol.

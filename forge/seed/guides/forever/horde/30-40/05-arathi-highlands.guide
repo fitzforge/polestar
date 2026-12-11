@@ -81,7 +81,7 @@ step Fly to Tarren Mill
 step Tarren Mill
   zone Hillsbrad Foothills
   tip Krusk, Magus Wordeen Voidglare and Keeper Bel'varil are inside the inn; Tallow stands outside it.
-  accept 533                          -- Krusk, inside
+  accept 533                          -- Krusk, inside (if not already done in Hillsbrad 29-31)
   accept 544                          -- Magus Wordeen Voidglare, inside
   accept 93680                        -- Magus Wordeen Voidglare: Key to the City, the Grimy Key is by the traitors
   accept 556                          -- Keeper Bel'varil, inside
@@ -130,8 +130,8 @@ step Hillsbrad Foothills
 step Tarren Mill
   zone Hillsbrad Foothills
   tip Back east along the foothills to Tarren Mill: everything from the first loop is handed in inside the inn.
-  turnin 533                          -- Krusk, inside
-  accept 503
+  turnin 533                          -- Krusk, inside (if still in log)
+  accept 503                          -- Krusk, inside
   turnin 556                          -- Keeper Bel'varil, inside
   accept 557
   turnin 544                          -- Magus Wordeen Voidglare, inside
@@ -185,6 +185,12 @@ step Boulderfist camp
   kill 2562 quest 676.1
   kill 2564 quest 676.2               -- Below ground
 
+step Northfold Manor
+  when onquest 671
+  zone Arathi Highlands
+  tip Just north of the Boulderfist camp, the Syndicate Highwaymen and Mercenaries (30-33) hold Northfold Manor: loot ten Bloodstone Amulets for Tor'gan before heading on to Hammerfall.
+  collect 4495 quest 671 @29.1,28.4 map 1417 -- Bloodstone Amulet, from Northfold Manor Syndicate
+
 step The Shards of Myzrael
   zone Arathi Highlands
   tip Follow the road east. The violet shards glow just off the road a short way west of Hammerfall.
@@ -197,14 +203,16 @@ step Hammerfall
   zone Arathi Highlands
   tip The orc stronghold at the eastern end of the road. Urda, the wind rider master, stands by the gate.
   tip Rutherford Twing offers the Defiler's Basic Care Package only once you are Friendly with the Defilers (Arathi Basin): skip it if he doesn't offer it.
-  accept 655                          -- Gor'mul, by the gate
+  accept 655                          -- Gor'mul, by the gate (if not already done)
   getfp "Hammerfall"
   turnin 8263 direct optional
   turnin 638                          -- Zengu
   turnin 676                          -- Drum Fel
   accept 677
   turnin 655                          -- Tor'gan
-  accept 672
+  turnin 671                          -- Tor'gan: Foul Magics from Northfold Manor
+  accept 672                          -- Tor'gan (if not already done in Hillsbrad 29-31)
+  accept 701                          -- Tor'gan (if Raising Spirits is already handed in)
   accept 97539                        -- Doctor Gregory Victor, at the south gate. If Doctor Gregory Victor offers nothing, another player may be running his First Aid quest Triage: he can be busy for a few minutes. Wait, then talk to him again.
   sethome "Hammerfall" npc 9501       -- Innkeeper Adegwa
 
@@ -244,6 +252,7 @@ step Witherbark Village
   kill 2555 quest 677.3
 
 step Highland raptors and Plains Creepers
+  when onquest 672,97539
   zone Arathi Highlands
   tip On the way back north, Highland Striders roam the hills all around Hammerfall and drop the eyes, and south of it the Plains Creepers (32-33) spin their webs in the grass; they carry the spidersilk.
   collect 4512 quest 672
@@ -252,7 +261,7 @@ step Highland raptors and Plains Creepers
 step Hammerfall
   zone Arathi Highlands
   tip Back north to Hammerfall: the doctor stands at the south gate.
-  turnin 97539                        -- Doctor Gregory Victor, at the south gate. If he won't take the silk, another player may be running Triage: wait a few minutes and talk to him again.
+  turnin 97539                        -- Doctor Gregory Victor, at the south gate
   accept 92519                        -- Doctor Gregory Victor, at the south gate
   turnin 672                          -- Tor'gan
   accept 674
