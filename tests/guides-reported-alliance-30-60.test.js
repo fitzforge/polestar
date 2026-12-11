@@ -2,7 +2,7 @@
 // Player-reported guide fixes for Alliance 30-60 leveling guides.
 // Shared helpers: tests/helpers/guides-reported.js.
 
-const { test } = require('node:test');
+const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -1481,8 +1481,9 @@ test('forever/alliance/30-40/01-hillsbrad-foothills.guide: final review: Druid t
 	assert.ok(train > at(list, 'accept 1301', is('accept', 1301)), 'after the Mage Quarter');
 	assert.equal(list[train].s, list[list.length - 1].s, 'the last step of the guide');
 	const next = goals('forever/alliance/30-40/03-ashenvale.guide');
-	const first = next.find(({ goal }) => goal.t !== 'goto');
-	assert.ok(first.goal.t === 'fly' && /Menethil/.test(JSON.stringify(first.goal)), 'the next guide opens with the flight to Menethil Harbor (a goto to the flight master before it)');
+	assert.ok(next[0].goal.t === 'goto' && /Tram to Ironforge/.test(next[0].goal.text || next[0].goal.location || ''), 'the next guide takes the Deeprun Tram from Stormwind to Ironforge');
+	const firstFly = next.find(({ goal }) => goal.t === 'fly');
+	assert.ok(firstFly && /Menethil/.test(JSON.stringify(firstFly.goal)), 'and flies from Ironforge to Menethil Harbor');
 });
 
 
@@ -1518,7 +1519,7 @@ test(`${HILLSBRAD_ALLIANCE}: J's report (#1643): James Hyal is not asked for onc
 // grinded for The Karnitol Shipwreck), Stranglethorn's northern loop (04b), then the Swamp of Sorrows, Arathi &
 // Alterac and the Badlands with Desolace's south loop. High accepts wait for the visit that works them.
 test('Alliance 30-40 re-order: the Mirage Raceway on the Theramore crossing, Desolace between the Stranglethorn loops, no early accepts of high quests', { skip }, () => {
-	const chain = ['07-thousand-needles', '30-40/01-hillsbrad-foothills', '30-40/03-ashenvale', '30-40/04-stranglethorn-vale', '30-40/02-desolace', '30-40/04b-stranglethorn-vale', '30-40/05-arathi-highlands', '30-40/06-badlands', '30-40/06b-desolace', '40-50/01-stranglethorn-vale'];
+	const chain = ['07-thousand-needles', '30-40/01-hillsbrad-foothills', '30-40/03-ashenvale', '30-40/04-stranglethorn-vale', '30-40/02-desolace', '30-40/04b-stranglethorn-vale', '30-40/05-arathi-highlands', '30-40/06-badlands', '40-50/01-stranglethorn-vale'];
 	for (let i = 0; i + 1 < chain.length; i++) assert.equal(compiled(`forever/alliance/${chain[i]}.guide`).next, `forever/alliance/${chain[i + 1]}`, `${chain[i]} leads to ${chain[i + 1]}`);
 	const dust = goals('forever/alliance/30-40/03-ashenvale.guide');
 	for (const q of [1302, 1264, 1284, 1253, 1319, 1320, 1110, 1104, 1105, 1176, 1135]) assert.ok(dust.some(({ goal }) => is('turnin', q)(goal)), `30-40/03 hands in ${q}`);
@@ -1531,16 +1532,14 @@ test('Alliance 30-40 re-order: the Mirage Raceway on the Theramore crossing, Des
 	const bad = goals(BADLANDS);
 	const badStep = (t, q) => bad[at(bad, `${t} ${q}`, is(t, q))].s;
 	assert.equal(badStep('turnin', 1106), badStep('accept', 703), 'Martek on the first Valley of Fangs stop, with Rigglefuzz');
-	assert.equal(badStep('turnin', 1108), badStep('turnin', 703), 'Indurium handed in on the second, with Rigglefuzz');
+	assert.equal(badStep('accept', 1108), badStep('accept', 703), 'Indurium accepted at Martek and deferred to 40-50/02-badlands');
 	assert.ok(goals('forever/alliance/40-50/04-tanaris.guide').some(({ goal }) => is('turnin', 1137)(goal)), 'News for Fizzle handed in at the Raceway in 40-50/04');
 	const late = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	for (const q of [1284, 1253, 1319, 1320]) assert.ok(!late.some(({ goal }) => goal.quest === q), `40-50/01 no longer carries ${q}`);
 	assert.ok(late.some(({ goal }) => is('accept', 1265)(goal)), '40-50/01 takes The Missing Diplomat on at Theramore');
-	// Accepts more than four levels over the quest's band wait for the visit that works them (the level model ground for them).
-	// Review (0.3.6): The Karnitol Shipwreck (39) is the exception: its first two parts are a chest beside Azore's
-	// tower and a talk to Kreldig, nothing to fight, so the first Desolace visit takes them; the satchel dive (1456) waits for the south loop.
-	assert.ok(goals('forever/alliance/30-40/02-desolace.guide').some(({ goal }) => is('turnin', 1455)(goal)), 'The Karnitol Shipwreck\'s chest and report on the first Desolace visit');
-	assert.ok(goals(DESOLACE_SOUTH).some(({ goal }) => goal.t === 'collect' && goal.quest === 1456), 'the satchel on the south loop');
+	// Since 2026-12-11: The Karnitol Shipwreck (1454-1456 -> 1457) is completed on the single Desolace visit (30-40/02).
+	assert.ok(goals('forever/alliance/30-40/02-desolace.guide').some(({ goal }) => is('turnin', 1456)(goal)), 'The Karnitol Shipwreck satchel finished on the first Desolace visit');
+	assert.ok(goals(DESOLACE_SOUTH).some(({ goal }) => goal.t === 'collect' && goal.quest === 1456), '06b still keeps a catch-up satchel step for standalone starts');
 	assert.ok(!goals(HILLSBRAD_ALLIANCE).some(({ goal }) => is('accept', 707)(goal)), 'Ironband Wants You! (37) is not taken at 32');
 	assert.ok(goals(ARATHI).some(({ goal }) => is('accept', 707)(goal)), 'it is taken on the Ironforge stop before Loch Modan');
 	assert.ok(!goals('forever/alliance/30-40/04b-stranglethorn-vale.guide').some(({ goal }) => is('accept', 209)(goal)), 'Skullsplitter Tusks (42) is not taken at 37');
@@ -2115,9 +2114,9 @@ test('Alliance 30-40 audit: Retrieval for Mauren on the Raceway basilisks, hande
 	assert.equal(scales.s, g03[at(g03, 'collect 5795 quest 1105', (g) => g.t === 'collect' && g.quest === 1105)].s, 'on the Raceway step, where the Saltstone Basilisks roam');
 	const g04 = goals('forever/alliance/30-40/04-stranglethorn-vale.guide');
 	assert.ok(!g04.some(({ goal }) => goal.t === 'collect' && goal.quest === 1078), 'no scale farm in Stonetalon');
-	assert.ok(at(g04, 'turnin 1078', is('turnin', 1078)) < at(g04, 'fly Astranaar', (g) => g.t === 'fly' && /Astranaar/.test(g.location || '')), 'handed in before the boat north');
+	const g04b = goals('forever/alliance/30-40/04b-stranglethorn-vale.guide');
 	assert.ok(scales.goal.optional, 'no farm for a level-26 quest: the scales come with the basilisks the step kills anyway');
-	assert.ok((g04[at(g04, 'turnin 1078', is('turnin', 1078))].step.when || []).some((p) => p.k === 'complete' && [p.q].flat().includes(1078)), 'Collin only when complete');
+	assert.ok((g04b[at(g04b, 'turnin 1078', is('turnin', 1078))].step.when || []).some((p) => p.k === 'complete' && [p.q].flat().includes(1078)), 'Collin only when complete, on 04b Stormwind arrival');
 });
 
 
@@ -2871,17 +2870,16 @@ test("mutaka's report (#1752): Jungle Secrets from Private Thorsen at the foot o
 test(`${BADLANDS}: split at Thelsamar: the Badlands, then Desolace's south loop as its own guide`, { skip }, () => {
 	const bad = goals(BADLANDS);
 	const south = goals(DESOLACE_SOUTH);
-	const last = bad[bad.length - 1];
-	assert.ok(is('turnin', 2500)(last.goal), 'the Badlands guide ends on Ghak Healtouch in Thelsamar');
-	assert.equal(compiled(BADLANDS).next, 'forever/alliance/30-40/06b-desolace', 'the south loop is the default next guide');
-	assert.equal(compiled(DESOLACE_SOUTH).next, 'forever/alliance/40-50/01-stranglethorn-vale', 'and 40-50/01 follows it');
+	assert.ok(bad.some(({ goal }) => is('turnin', 2500)(goal)), 'the Badlands guide still hands in Ghak Healtouch in Thelsamar');
+	assert.equal(compiled(BADLANDS).next, 'forever/alliance/40-50/01-stranglethorn-vale', 'Badlands sails directly to Theramore for 40-50/01');
+	assert.equal(compiled(DESOLACE_SOUTH).next, 'forever/alliance/40-50/01-stranglethorn-vale', 'and standalone 06b still leads to 40-50/01');
 	assert.equal(south[0].goal.t, 'fly', 'the south loop opens with the flight to Menethil Harbor, from wherever you are (#3771)');
 	assert.ok(south.some(({ goal }) => goal.t === 'fly' && /Nijel's Point/.test(goal.location || goal.text || '')), "the flight to Nijel's Point");
 	for (const q of [6141, 261, 1466, 5501, 6132, 6134, 6161, 6027, 1456]) {
 		assert.ok(south.some(({ goal }) => is('turnin', q)(goal)), `06b hands in ${q}`);
 		assert.ok(!bad.some(({ goal }) => goal.quest === q), `06 no longer has ${q}`);
 	}
-	for (const q of [718, 719, 720, 1106, 738, 703, 1108, 710, 711, 2500]) assert.ok(bad.some(({ goal }) => is('turnin', q)(goal)), `06 still hands in ${q}`);
+	for (const q of [718, 719, 720, 1106, 738, 703, 710, 711, 2500]) assert.ok(bad.some(({ goal }) => is('turnin', q)(goal)), `06 still hands in ${q}`);
 	const fly = south.filter(({ goal }) => goal.t === 'fly').map(({ goal }) => goal.location || goal.text);
 	assert.equal(fly[fly.length - 1], 'Theramore', 'the south loop ends on the Theramore flight, where 40-50/01 starts');
 });
@@ -2904,12 +2902,12 @@ test(`${BADLANDS}: Scrounging is handed in on the Badlands loop, after the secon
 // 0.4.0 route audit (Refs #2025): between Ironforge's training in 30-40/01 (players at about 32.5) and Stormwind's in
 // 30-40/05 (about 37.5) nobody but Druids trained, though 30-40/04's Stormwind stop (players at about 35) walks the
 // Trade District for Blessed Arm. Every class that trains in Stormwind trains there.
-test("forever/alliance/30-40/04-stranglethorn-vale.guide: every class but Shamans trains on the Stormwind stop", { skip }, () => {
-	const list = goals('forever/alliance/30-40/04-stranglethorn-vale.guide');
+test("forever/alliance/30-40/04b-stranglethorn-vale.guide: every class but Shamans trains on the Stormwind arrival stop", { skip }, () => {
+	const list = goals('forever/alliance/30-40/04b-stranglethorn-vale.guide');
 	const train = list.filter(({ goal }) => goal.t === 'train');
 	assert.equal(train.length, 1, 'one training stop');
-	const arm = list[at(list, 'turnin 322 (Blessed Arm)', is('turnin', 322))].s;
-	assert.ok(train[0].s > arm && train[0].s <= arm + 2, 'on the Stormwind stop, after Grimand Elmore');
+	const darkshire = list[at(list, 'fly Darkshire', (g) => g.t === 'fly' && /Darkshire/.test(g.location || g.text || ''))].s;
+	assert.ok(train[0].s < darkshire, 'on the Stormwind arrival stop, before flying to Darkshire');
 	for (const cls of ['WARRIOR', 'PALADIN', 'HUNTER', 'ROGUE', 'PRIEST', 'MAGE', 'WARLOCK', 'DRUID']) assert.ok(forClass(cls)(train[0]), `${cls} trains there`);
 	assert.ok(!forClass('SHAMAN')(train[0]), 'Shamans train in Ironforge');
 });
@@ -4068,4 +4066,81 @@ test("forever/alliance/50-60/01-burning-steppes.guide: Feeshy's report: Ravencre
 	const gate = step.when || [];
 	assert.ok(gate.some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(3451)), 'the hand-in waits for Signal for Pickup');
 	assert.ok(!gate.some((p) => p.k === 'has'), 'not for the flare gun in the bags');
+});
+
+
+describe('alliance-1-40 rework', () => {
+	test('starter and 10-20 danger fixes: safer pins in Dun Morogh, Westfall, Darkshore, Loch Modan and smoother Teldrassil order', { skip }, () => {
+		for (const file of ['forever/alliance/dwarf/01-dun-morogh.guide', 'forever/alliance/gnome/01-dun-morogh.guide']) {
+			const list = goals(file);
+			const ribs = list[at(list, 'collect 384.1', (g) => g.t === 'collect' && g.quest === 384)].goal;
+			assert.ok(Math.abs(ribs.x - 36.4) < 0.3 && Math.abs(ribs.y - 54.2) < 0.3, `${file}: Crag Boars pinned safely`);
+			const ichor = list[at(list, 'collect 418.3', (g) => g.t === 'collect' && g.quest === 418 && g.item === 3174)].goal;
+			assert.ok(Math.abs(ichor.x - 27.7) < 0.3 && Math.abs(ichor.y - 41.9) < 0.3, `${file}: Forest Lurkers pinned safely`);
+		}
+		const tel = goals('forever/alliance/nightelf/01-teldrassil.guide');
+		assert.ok(at(tel, 'turnin 2459', is('turnin', 2459)) < at(tel, 'kill Rageclaw', (g) => g.t === 'kill' && g.quest === 2561), 'Ferocitas before Rageclaw');
+		assert.ok(at(tel, 'turnin 486', is('turnin', 486)) < at(tel, 'collect 2518', (g) => g.t === 'collect' && g.quest === 2518), 'Ursal before Lady Sathrah');
+		const dark = goals('forever/alliance/03-darkshore.guide');
+		const ath = dark[at(dark, 'collect 966.1', (g) => g.t === 'collect' && g.quest === 966)].goal;
+		assert.ok(Math.abs(ath.x - 54.98) < 0.3 && Math.abs(ath.y - 27.72) < 0.3, 'Tower of Althalaxx pinned away from Voidcallers and Athrikus');
+		const loch = goals('forever/alliance/03-loch-modan.guide');
+		const banner = loch[at(loch, 'use 86585.1', (g) => g.t === 'use' && g.quest === 86585)].goal;
+		assert.ok(Math.abs(banner.x - 31.3) < 0.3 && Math.abs(banner.y - 85.3) < 0.3, 'Banner of the Fallen pinned clear of Stonevault Cave Hunters');
+	});
+
+	test('Duskwood: Totem of Infliction finishes in 05-duskwood at ~28; Proving Your Worth stays in 05-duskwood on northern graves', { skip }, () => {
+		const red = goals('forever/alliance/04-redridge-mountains.guide');
+		assert.ok(!red.some(({ goal }) => is('turnin', 101)(goal)), '101 not turned in during 04-redridge-mountains');
+		const dusk = goals('forever/alliance/05-duskwood.guide');
+		assert.ok(dusk.some(({ goal }) => is('turnin', 101)(goal)), '101 turned in in 05-duskwood');
+		const warder = dusk[at(dusk, 'kill 785', (g) => g.t === 'kill' && g.quest === 323 && g.npc === 785)].goal;
+		assert.ok(Math.abs(warder.x - 16.8) < 0.3 && Math.abs(warder.y - 30.1) < 0.3, '323 pinned to northern graves');
+	});
+
+	test('Wetlands (#13): no Auberdine-Rut\'theran-Darnassus ping-pong for Velinde Starsong', { skip }, () => {
+		const wet = goals('forever/alliance/06-wetlands.guide');
+		assert.ok(!wet.some(({ goal }) => goal.quest === 1037 || goal.quest === 1038 || goal.quest === 1039), 'no 1037-1039 ping-pong');
+		assert.ok(wet.some(({ goal }) => is('turnin', 161)(goal)), '161 handed in at Dun Modr');
+		assert.ok(wet.some(({ goal }) => is('accept', 689)(goal)), 'A King\'s Tribute (689) opened in Ironforge');
+	});
+
+	test('Hillsbrad & Ashenvale (#14): Deeprun Tram replaces IF->SW and SW->Menethil overflights; zero-combat Hillsbrad errands added', { skip }, () => {
+		const hill = goals('forever/alliance/30-40/01-hillsbrad-foothills.guide');
+		assert.ok(!hill.some(({ goal }) => goal.t === 'fly' && /Stormwind/.test(goal.location || goal.text || '')), '01 no longer flies IF -> Stormwind');
+		assert.ok(hill.some(({ goal }) => goal.t === 'goto' && /Tram to Stormwind/.test(goal.text || goal.location || '')), '01 uses Tram to Stormwind');
+		assert.ok(hill.some(({ goal }) => is('turnin', 98071)(goal)), 'Brewer\'s Trade (98071) completed at Dun Garok');
+		const ash = goals('forever/alliance/30-40/03-ashenvale.guide');
+		assert.ok(at(ash, 'turnin 324', is('turnin', 324)) < at(ash, 'kill 1249', (g) => g.t === 'kill' && g.quest === 1249), 'Tapoke Jahn after Lightforge Ingots');
+	});
+
+	test('Stranglethorn & Arathi (#23 + danger pins): no Stormwind detour in 04, safer Kurzen/Swamp/Strahnbrad pins, linear 04b', { skip }, () => {
+		const stv1 = goals('forever/alliance/30-40/04-stranglethorn-vale.guide');
+		assert.ok(!stv1.some(({ goal }) => is('turnin', 322)(goal) || is('turnin', 1078)(goal)), '322 and 1078 moved off 04 Stormwind transit');
+		const med = stv1[at(stv1, 'collect 204.1', (g) => g.t === 'collect' && g.quest === 204 && g.item === 2633)].goal;
+		assert.ok(Math.abs(med.x - 44.1) < 0.3 && Math.abs(med.y - 9.4) < 0.3, '204.1 pinned to west Kurzen Medicine Men');
+		assert.ok(at(stv1, 'collect 605', (g) => g.t === 'collect' && g.quest === 605) < at(stv1, 'kill 187', (g) => g.t === 'kill' && g.quest === 187), 'Savage Coast before Elder Tigers');
+		const stv2 = goals('forever/alliance/30-40/04b-stranglethorn-vale.guide');
+		assert.ok(at(stv2, 'complete 97331', (g) => g.t === 'complete' && g.quest === 97331) < at(stv2, 'collect 601', (g) => g.t === 'collect' && g.quest === 601), 'Water Elementals after Zul\'Kunda & Escort Zimmix');
+		assert.ok(at(stv2, 'turnin 195', is('turnin', 195)) < at(stv2, 'collect 188', (g) => g.t === 'collect' && g.quest === 188), 'Sin\'Dall after Lashtail Raptors hand-in');
+		const ar = goals('forever/alliance/30-40/05-arathi-highlands.guide');
+		const jag = ar[at(ar, 'kill 767', (g) => g.t === 'kill' && g.quest === 1396 && g.npc === 767)].goal;
+		assert.ok(Math.abs(jag.x - 26.3) < 0.3 && Math.abs(jag.y - 60.7) < 0.3, 'Swamp Jaguars pinned near Watcher Biggs');
+		const ring = ar[at(ar, 'collect 512', (g) => g.t === 'collect' && g.quest === 512)].goal;
+		assert.ok(Math.abs(ring.x - 57.3) < 0.3 && Math.abs(ring.y - 31.0) < 0.3, 'Noble Deaths pinned in Strahnbrad');
+		assert.ok(ar.some(({ goal }) => is('turnin', 322)(goal)), '322 turned in beside Stormwind tram in 05-arathi');
+		assert.ok(ar.some(({ goal }) => is('turnin', 700)(goal)), 'A King\'s Tribute (689 -> 700) turned in in Ironforge');
+		assert.ok(ar.some(({ goal }) => is('turnin', 1457)(goal)), 'Karnitol Shipwreck (1457) turned in in Ironforge');
+	});
+
+	test('Desolace & Badlands (#12 + #16): single Desolace visit with 1382 and 1456; Badlands defers Agmond\'s End troggs and sails to Theramore', { skip }, () => {
+		const des = goals('forever/alliance/30-40/02-desolace.guide');
+		assert.ok(des.some(({ goal }) => is('turnin', 1382)(goal)), 'Strange Alliance (1382) finished in 02-desolace');
+		assert.ok(des.some(({ goal }) => is('turnin', 1456)(goal)), 'Karnitol\'s Satchel (1456) finished in 02-desolace');
+		assert.ok(!des.some(({ goal }) => is('accept', 6027)(goal)), 'no orphaned Book of the Ancients accept');
+		const bad = goals(BADLANDS);
+		assert.ok(!bad.some(({ goal }) => goal.t === 'collect' && goal.quest === 1108), '1108 trogg combat deferred to 40-50/02-badlands');
+		assert.ok(!bad.some(({ goal }) => goal.t === 'kill' && goal.quest === 739), '739 Bonesnappers deferred to 40-50/02-badlands');
+		assert.equal(compiled(BADLANDS).next, 'forever/alliance/40-50/01-stranglethorn-vale', '06-badlands chains straight to 40-50/01');
+	});
 });
