@@ -12,6 +12,8 @@ pitch Stranglethorn Vale and Stonard first, then Tanaris and Feralas.
 # into this file.
 # Added here: A Threat in Feralas (2981), News for Fizzle (1137), Keeping Pace (1190), Zamek's Distraction (1191),
 # Rizzle's Schematics (1194).
+# Hearthstone (#4524): bound at Camp Mojache for the Feralas stays. Grom'gol's Stranglethorn errands are one stay; the
+# route passes it again only for flights and, with its flight path, the zeppelin to the Undercity, never hearthing back.
 
 step Fly to Grom'gol
   skipto feralas when !onquest 209,348,573,576,587,604,609,617,621,624,728,1137,1183,1426,1430,2872,95033,95296
@@ -330,10 +332,24 @@ step Stonard
 
 step Fly to the Undercity
   zone Swamp of Sorrows
-  tip From Stonard's flight master, fly to the Undercity (by way of Kargath): Apothecary Zinge's errands and your Undercity training, then the zeppelin from the towers outside the city to Orgrimmar.
+  when !taxi "Grom'gol"
+  tip From Stonard's flight master, fly to the Undercity: Apothecary Zinge's errands and your Undercity training, then the zeppelin from the towers outside the city to Orgrimmar.
   goto 46.1,54.7 "Stonard flight master"
   fly "Undercity"
   zone Undercity
+
+step Fly to Grom'gol for the Undercity zeppelin
+  zone Swamp of Sorrows
+  when taxi "Grom'gol"
+  tip From Stonard's flight master, fly to Grom'gol and take the zeppelin from its tower to the Undercity: a few minutes quicker than the long flight to the Undercity. Then Apothecary Zinge's errands and your Undercity training, and the zeppelin from the towers outside the city to Orgrimmar.
+  goto 46.1,54.7 "Stonard flight master"
+  fly "Grom'gol"
+  zone Stranglethorn Vale
+
+step Zeppelin to the Undercity
+  zone Stranglethorn Vale
+  when taxi "Grom'gol"
+  goto 31.5,29.4 "Zeppelin to the Undercity"
 
 step Apothecary Zinge
   zone Undercity
@@ -399,7 +415,8 @@ step Orgrimmar
 # basilisks, the ghost pirates and Zanzil's camps, Unbagwa and Mokk, the naga coast,
 # the Wild Shore, Booty Bay) -> fly Grom'gol -> fly Stonard -> the Swamp of Sorrows'
 # second stay (Misty Reed Post's murlocs, Fresh Meat, Stonard; fix round 2026-11-20)
-# -> fly the Undercity (Zinge's errands, Lines of Communication, training) ->
+# -> Grom'gol's zeppelin to the Undercity, or the flight without Grom'gol's flight path (#4524)
+# (Zinge's errands, Lines of Communication, training) ->
 # zeppelin to Orgrimmar (training for Hunters and Shamans, riding; Druids and Paladins:
 # Thunder Bluff for training; Warlocks: Ratchet for the Felsteed) -> fly
 # Freewind Post -> Gadgetzan (flight path) -> eastern
