@@ -12,20 +12,18 @@ pitch Silithus: Cenarion Hold's quests, to 60.
 # Hearthstone: no bind at Everlook: Cenarion Hold is bound on arrival in Silithus, and Everlook's opening loop returns on foot.
 # Order: after Mount Hyjal, finishes Winterspring in one loop from Everlook at 58-59 (A Little Luck 6606 -> Luck Be With
 # You 969, Shroud of the Winter Wilds 92859, Missing Mail 93406, Yetis part 2 977, Winterfall Activity 8464 east of town,
-# Enraged Wildkin 4864 and Ranshalla 979 -> 4901 at Mazthoril, Frostmaul Shards 969 and Strange Sources 4842 at the southern
-# gorges, handing in at Everlook, Starfall Village, Donova 4842/5085 -> 5086 -> 5087 and Salfa), rides south through
-# Felwood in one pass (Further Corruption 4906/939, Rakaiah 5204/5385 and A Final Blow 5242 to Emerald Sanctuary), clears
-# Azshara's 53-55 follow-ups on the way out south-east to Talrendis Point (Reclaiming Ravencrest 88812, Ursolan and the
-# Legashi Cauldron 86799-86813, Korsa at Legashi Stronghold 86752-86792, and Saria Fairmoon's finale 89038-89470), flies
-# south once for Tanaris, Un'Goro and Silithus in one straight line (Aquementas 4005 -> 3961, Lar'korwi 4292, The Mighty
-# U'cha 4301, then straight into Silithus for Layo Starstrike, Cenarion Hold, Hive'Ashi, Southwind Village, Hermit Ortell
-# and the Twilight Keepers), then flies north once straight to Moonglade (6844 -> 6845 -> 1185) and Darnassus (4901 -> 4902,
-# 4986) to 60.
+# Enraged Wildkin 4864 and Ranshalla 979 with optional cave escort 4901 at Mazthoril, Frostmaul Shards 969 and Strange
+# Sources 4842 at the southern gorges, handing in at Everlook, Starfall Village, Donova 4842/5085 -> 5086 -> 5087 and
+# Salfa), rides south through Felwood in one pass (Further Corruption 4906/939, Rakaiah 5204/5385 and A Final Blow 5242
+# to Emerald Sanctuary), clears Azshara's level-55 finale on the way out south-east to Talrendis Point (Reclaiming
+# Ravencrest 88812, Saria Fairmoon's finale 89038-89470 and Warlord Krellian 88813), flies south once for Tanaris, Un'Goro and Silithus in one
+# straight line (Aquementas 4005 -> 3961, Lar'korwi 4292, The Mighty U'cha 4301, then straight into Silithus for Layo
+# Starstrike, Cenarion Hold, Hive'Ashi, Southwind Village, Hermit Ortell and the Twilight Keepers), then flies north once
+# straight to Moonglade (6844 -> 6845 -> 1185) and Darnassus (optional 4901 -> 4902, 4986) to 60.
 # Left out: Deathclasp (8283: an elite scorpid), Are We There, Yeti? part 3 (5163: extra Silithus -> Everlook flyback for
 # one quest), A Reliquary of Purity (5527: extra Timbermaw -> Moonglade -> Timbermaw bounce before Felwood), Felbound
 # Ancients / Purified! (4441/4442: extra Darnassus -> Astranaar -> Emerald Sanctuary flyback at the end), Pawn Captures
-# Queen / Calm Before the Storm (4507-4510: extra Slithering Scar detour and Tanaris revisit), and The Head of the Serpent
-# (88813: extra Talrendis -> Eldarath -> Talrendis round trip for one quest).
+# Queen / Calm Before the Storm (4507-4510: extra Slithering Scar detour and Tanaris revisit).
 
 # ---------------------------------------------------------------- Everlook
 
@@ -214,7 +212,7 @@ step The Emerald Sanctuary
   turnin 939                          -- Eridan Bluewind, inside
   note Eridan's follow-up chain (Felbound Ancients, and his next task, {quest:4261}, escorting Arei to {npc:3848} at Forest Song) sends you back to Darnassus and Emerald Sanctuary: skip it.
 
-# ---------------------------------------------------------------- Azshara (53-55 finale)
+# ---------------------------------------------------------------- Azshara (level-55 finale)
 
 step Into Azshara: Talrendis Point
   when turnedin 88807
@@ -222,72 +220,10 @@ step Into Azshara: Talrendis Point
   tip Ride south out of Felwood into Ashenvale and east along the road to Talrendis Point in Azshara.
   accept 88812                        -- Commander Truesong: Reclaiming Ravencrest
 
-step Ekkal: Report to Rageroar
-  when turnedin 86746
-  zone Azshara
-  tip On the road north-east toward Ursolan, stop by Ekkal to pick up Report to Rageroar.
-  accept 86752                        -- Ekkal
-
-step Ursolan
-  when turnedin 88807
-  zone Azshara
-  tip Ride north-east up the road to the furbolg camp at Ursolan: take Encroaching Corruption from Furze and speak with Elder Bramblesnap just north-west of him.
-  accept 86799                        -- Furze
-  turnin 86799                        -- Elder Bramblesnap
-  accept 86804                        -- Elder Bramblesnap: Legashi Cauldron to the east
-
-step Gatekeeper Rageroar
-  when onquest 86752
-  zone Azshara
-  turnin 86752                        -- Gatekeeper Rageroar, beside Elder Bramblesnap
-  accept 86791                        -- Gatekeeper Rageroar: Korsa at Legashi Stronghold
-
-step Legashi Encampment
-  when onquest 86804
-  zone Azshara
-  tip Ride east to the Legashi Cauldron in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five Satyrweed and a Fel Mote right around the camp.
-  turnin 86804                        -- Legashi Cauldron
-  accept 86925                        -- Legashi Cauldron
-  collect 235645 quest 86925.1        -- Legashi Firewater Recipe
-  turnin 86925                        -- Legashi Cauldron
-  accept 86926                        -- Legashi Cauldron
-  collect 235470 quest 86926.1        -- Satyrweed
-  collect 235471 quest 86926.2        -- Fel Mote
-  turnin 86926                        -- Legashi Cauldron
-  accept 86927                        -- Running Firewater: back to Elder Bramblesnap at Ursolan
-
-step Korsa: Legashi Stronghold
-  when onquest 86791
-  zone Azshara
-  tip Step east to Korsa outside Legashi Stronghold for Master Feardred (53) and Thinning Their Forces (53-54).
-  turnin 86791                        -- Korsa
-  accept 86777                        -- Korsa: Master Feardred
-  accept 86792                        -- Korsa: Thinning Their Forces
-  collect 235334 quest 86777.1        -- Feardred's Amulet
-  kill 236874 quest 86792.1           -- Legashi Hellraiser
-  kill 236867 quest 86792.2           -- Legashi Soulstealer
-  kill 236876 quest 86792.3           -- Legashi Blackguard
-  turnin 86777                        -- Korsa
-  turnin 86792                        -- Korsa
-
-step Elder Bramblesnap: Tincture and Panacea
-  when onquest 86927
-  zone Azshara
-  tip Ride west back to Elder Bramblesnap at Ursolan: test his tincture on three weakened beasts right beside camp, then deliver the panacea to Furze.
-  turnin 86927                        -- Elder Bramblesnap
-  accept 86812                        -- Transmuted Tincture
-  use 235509 quest 86812.1 @46.3,18.9 map 1447
-  complete 86812 @46.3,18.9 map 1447
-  turnin 86812                        -- Elder Bramblesnap
-  accept 86813                        -- Potential Panacea
-  use 235510 quest 86813.1 @45.3,22.3 map 1447
-  complete 86813 @45.3,22.3 map 1447
-  turnin 86813                        -- Elder Bramblesnap
-
 step Saria Fairmoon
   when turnedin 89037
   zone Azshara
-  tip Ride south to Saria Fairmoon overlooking the Shattered Strand for A Monumental Task.
+  tip Ride north-east to Saria Fairmoon overlooking the Shattered Strand for A Monumental Task.
   accept 89038                        -- Saria Fairmoon: Mark of the Queen at Ravencrest Monument
 
 step Ravencrest Monument
@@ -310,13 +246,32 @@ step Saria Fairmoon: Your Final Reward
 step Talrendis Point
   when complete 88812
   zone Azshara
-  tip Ride west back to Commander Truesong at Talrendis Point, then fly south to Gadgetzan in Tanaris.
+  tip Ride west back to Commander Truesong at Talrendis Point.
   turnin 88812                        -- Commander Truesong
 
 step Talrendis Point: Ill Tidings
   when onquest 89470
   zone Azshara
   turnin 89470                        -- Commander Truesong
+
+step Commander Truesong: The Head of the Serpent
+  when turnedin 88809
+  when turnedin 88812
+  when turnedin 89470
+  zone Azshara
+  accept 88813                        -- Commander Truesong: Warlord Krellian in the Ruins of Eldarath
+
+step Warlord Krellian
+  when onquest 88813
+  zone Azshara
+  tip Ride east into the Ruins of Eldarath and slay Warlord Krellian (55) for his head.
+  collect 238057 quest 88813.1 @41.0,53.1 map 1447 -- Krellian's Head
+
+step Talrendis Point: The Head of the Serpent
+  when complete 88813
+  zone Azshara
+  tip Back west to Commander Truesong, then fly south to Gadgetzan or Marshal's Refuge.
+  turnin 88813                        -- Commander Truesong
 
 step Fly to Gadgetzan
   when onquest 4005

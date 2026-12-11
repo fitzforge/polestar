@@ -16,11 +16,13 @@ pitch Everlook first, then Un'Goro, then Felwood and Winterspring again.
 # Elixir (3909 -> 3912) and Threat of the Winterfall (5082, held for the return at 54+), straight through Timbermaw
 # Hold to Talonbranch Glade; Ratchet and Gadgetzan (Gaeriyan's grave), Un'Goro Crater's second visit (Linken and J.D.
 # Collie, the pylons, the expedition, Torwa, Krakle and Ringo — holding U'cha 4301 for 06-silithus at 59+), Gadgetzan's
-# and Ratchet's hand-ins on the way out, then Felwood's main pass (Greta's corruption, Jadefire Glen 4421 at 53+,
-# Eridan's Silver Heart 4084, Arko'narin and Shadow Hold, holding Further Corruption 4906 and Rakaiah 5204 for
-# 06-silithus at 59+, and Felpaw Village 8461 at 54+) and Winterspring's main loop (Salfa, Donova's Threat of the
-# Winterfall 5082 -> 5086 at 54+, holding Winterfall Runners 5087 and Yetis part 2 977 for 06-silithus at 58+, Kel'Theril,
-# Starfall and Mazthoril, taking Winterfall Activity 8464 from Salfa on the way into Moonglade for 06-silithus at 58+).
+# and Ratchet's hand-ins on the way out, then landing at Talrendis Point (instead of overflying it to Astranaar) for
+# northern Azshara's level 53-54 Ursolan and Legashi quests (86799-86813, 86752-86792) at 53+, riding west into
+# Felwood's main pass (Greta's corruption, Jadefire Glen 4421 at 53.3+, Eridan's Silver Heart 4084, Arko'narin and
+# Shadow Hold, holding Further Corruption 4906 and Rakaiah 5204 for 06-silithus at 59+, and Felpaw Village 8461 at 54+)
+# and Winterspring's main loop (Salfa, Donova's Threat of the Winterfall 5082 -> 5086 at 54+, holding Winterfall Runners
+# 5087 and Yetis part 2 977 for 06-silithus at 58+, Kel'Theril, Starfall and Mazthoril, taking Winterfall Activity 8464
+# from Salfa on the way into Moonglade for 06-silithus at 58+).
 # Left out: Ancient Spirit (4261: Kayneth's hand-in at Forest Song is south of the route once Felwood is done).
 # Deferred to 06-silithus at 58-59+: The Bait for Lar'korwi (4292, level 56), The Mighty U'cha (4301, level 55), Further
 # Corruption (4906, Xavaric 55), Retribution of the Light (5204, Rakaiah 56), Strange Sources (4842, Darkwhisper Gorge),
@@ -373,17 +375,83 @@ step Liv Rizzlefix
   zone The Barrens
   turnin 4502                         -- Liv Rizzlefix, inside
 
-step Fly to Astranaar
+step Fly to Talrendis Point
   zone The Barrens
+  tip Fly north to Talrendis Point in Azshara (on the same flight line to Felwood) to clear northern Azshara's level 53-54 Ursolan and Legashi quests at level before riding west into Felwood.
   goto 63.1,37.1 "Ratchet flight master"
-  fly "Astranaar"
-  zone Ashenvale
+  fly "Talrendis Point"
+  zone Azshara
+
+# ---------------------------------------------------------------- Northern Azshara (53-54)
+
+step Ekkal: Report to Rageroar
+  when turnedin 86746
+  zone Azshara
+  tip Ride north-east up the road from Talrendis Point: stop by Ekkal to pick up Report to Rageroar.
+  accept 86752                        -- Ekkal
+
+step Ursolan
+  zone Azshara
+  tip Ride north-east up the road to the furbolg camp at Ursolan: take Encroaching Corruption from Furze and speak with Elder Bramblesnap just north-west of him.
+  accept 86799                        -- Furze
+  turnin 86799                        -- Elder Bramblesnap
+  accept 86804                        -- Elder Bramblesnap: Legashi Cauldron to the east
+
+step Gatekeeper Rageroar
+  when onquest 86752
+  zone Azshara
+  turnin 86752                        -- Gatekeeper Rageroar, beside Elder Bramblesnap
+  accept 86791                        -- Gatekeeper Rageroar: Korsa at Legashi Stronghold
+
+step Legashi Encampment
+  when onquest 86804
+  zone Azshara
+  tip Ride east to the Legashi Cauldron in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five Satyrweed and a Fel Mote right around the camp.
+  tip Careful: Blackmaw Thrall (55-57, elite) patrols the western edge of the camp: steer around him while gathering Satyrweed.
+  turnin 86804                        -- Legashi Cauldron
+  accept 86925                        -- Legashi Cauldron
+  collect 235645 quest 86925.1        -- Legashi Firewater Recipe
+  turnin 86925                        -- Legashi Cauldron
+  accept 86926                        -- Legashi Cauldron
+  collect 235470 quest 86926.1        -- Satyrweed
+  collect 235471 quest 86926.2        -- Fel Mote
+  turnin 86926                        -- Legashi Cauldron
+  accept 86927                        -- Running Firewater: back to Elder Bramblesnap at Ursolan
+
+step Korsa: Legashi Stronghold
+  when onquest 86791
+  zone Azshara
+  tip Step east to Korsa outside Legashi Stronghold for Master Feardred (53) and Thinning Their Forces (53-54).
+  tip Careful: Prince Halanox (55, elite) stands deep inside the stronghold: pull the Hellraisers, Soulstealers and Blackguards at the outer edge away from him.
+  turnin 86791                        -- Korsa
+  accept 86777                        -- Korsa: Master Feardred
+  accept 86792                        -- Korsa: Thinning Their Forces
+  collect 235334 quest 86777.1        -- Feardred's Amulet
+  kill 236874 quest 86792.1           -- Legashi Hellraiser
+  kill 236867 quest 86792.2           -- Legashi Soulstealer
+  kill 236876 quest 86792.3           -- Legashi Blackguard
+  turnin 86777                        -- Korsa
+  turnin 86792                        -- Korsa
+
+step Elder Bramblesnap: Tincture and Panacea
+  when onquest 86927
+  zone Azshara
+  tip Ride west back to Elder Bramblesnap at Ursolan: test his tincture on three weakened beasts right beside camp, then deliver the panacea to Furze.
+  turnin 86927                        -- Elder Bramblesnap
+  accept 86812                        -- Transmuted Tincture
+  use 235509 quest 86812.1 @46.3,18.9 map 1447
+  complete 86812 @46.3,18.9 map 1447
+  turnin 86812                        -- Elder Bramblesnap
+  accept 86813                        -- Potential Panacea
+  use 235510 quest 86813.1 @45.3,22.3 map 1447
+  complete 86813 @45.3,22.3 map 1447
+  turnin 86813                        -- Elder Bramblesnap
 
 # ---------------------------------------------------------------- Felwood
 
 step Felwood
   zone Felwood
-  tip Ride north out of Astranaar into Felwood to the Emerald Sanctuary, the druids' camp by the road.
+  tip Ride south-west out of Azshara into Ashenvale and north along the road into Felwood to the Emerald Sanctuary, the druids' camp by the road.
   goto 51.2,82.1 "The Emerald Sanctuary"
 
 step The Emerald Sanctuary
@@ -424,11 +492,22 @@ step Arko'narin
   goto 35.4,59.1
   complete 5203
 
+step Statue of Malorne
+  zone Felwood
+  tip On the ride north-east from Shadow Hold toward Irontree Woods, click the Statue of Malorne for Stag Lord's Bauble.
+  accept 86611                        -- Statue of Malorne: for Golhine the Hooded at Talonbranch Glade
+
 step Irontree Woods: Silver Heart
   zone Felwood
   tip Ride north-east to the northern edge of Irontree Woods for an Irontree Heart from the Irontree Stompers (52-53), staying north of the Ancient Irontree Walkers (59, elite), and take Silvery Claws from the Angerclaw bears along the road back south.
   collect 11173 quest 4084.2 @50.3,18.6 map 1448 -- Irontree Heart, from Irontree Stompers
   collect 11172 quest 4084.1          -- Silvery Claws, from Angerclaw Bears and Felpaw Wolves
+
+step Talonbranch Glade: Stag Lord's Bauble
+  when onquest 86611
+  zone Felwood
+  tip Step east into Talonbranch Glade to hand the bauble to Golhine the Hooded.
+  turnin 86611                        -- Golhine the Hooded
 
 step The Emerald Sanctuary
   tip Ride back south to the Sanctuary. Hold Further Corruption (Xavaric 55), Retribution of the Light (Rakaiah 56) and A Final Blow (Shadow Lord Fel'dan 57) for the Silithus guide's Felwood pass at 59+.

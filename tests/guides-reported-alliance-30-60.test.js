@@ -1875,9 +1875,9 @@ test('forever/alliance/50-60/06-silithus.guide: final review: travel tips and no
 	const texts = ({ step, goal }) => [step.note || '', goal.note || '', goal.t === 'note' ? goal.text : ''].join(' ');
 	const sanctuary = list[at(list, 'turnin 5159', is('turnin', 5159))];
 	const flight = list.slice(0, list.indexOf(sanctuary)).reverse().find(({ goal }) => goal.t === 'fly');
-	assert.match(flight.goal.location || flight.step.title, /Astranaar/, 'the route flies to Astranaar');
+	assert.match(flight.goal.location || flight.step.title, /Talrendis Point/, 'the route lands at Talrendis Point (instead of overflying it to Astranaar)');
 	const way = list.slice(list.indexOf(flight) + 1, list.indexOf(sanctuary) + 1);
-	assert.ok(way.some((e) => /Astranaar/.test(texts(e))) && !way.some((e) => /Talrendis/.test(texts(e))), 'and the Felwood stop says so');
+	assert.ok(way.some((e) => /Azshara|Talrendis/.test(texts(e))) && !way.some((e) => /Astranaar/.test(texts(e))), 'and the Azshara/Felwood approach matches the flight');
 	for (const name of ['03-winterspring', '04-western-plaguelands', '06-silithus']) {
 		const g = goals(`forever/alliance/50-60/${name}.guide`);
 		assert.ok(!g.some(({ goal }) => goal.t === 'note' && /Dire Maul/.test(goal.text)), `${name}: no Dire Maul note`);
@@ -4067,6 +4067,10 @@ describe('alliance-50-60 route rework', () => {
 		assert.ok(!ws.some(({ goal }) => goal.t === 'kill' && goal.quest === 8464), '03 leaves Winterfall Activity kills for 06');
 		assert.ok(ws.some(({ goal }) => goal.t === 'accept' && goal.quest === 4842), '03 takes Strange Sources (4842) for 06');
 		assert.ok(ws.some(({ goal }) => goal.t === 'collect' && goal.quest === 3764 && goal.item === 11018), '03 collects Un\'Goro Soil (3764) during the Un\'Goro loop');
+		for (const q of [86752, 86791, 86777, 86792, 86799, 86804, 86925, 86926, 86927, 86812, 86813]) {
+			assert.ok(ws.some(({ goal }) => goal.t === 'turnin' && goal.quest === q), `03 hands in level 53-54 Azshara quest ${q}`);
+		}
+		assert.ok(at(ws, 'turnin 86813', is('turnin', 86813)) < at(ws, 'turnin 4421', is('turnin', 4421)), 'Azshara 53-54 Ursolan/Legashi pass before Felwood');
 		assert.ok(at(ws, 'turnin 4421', is('turnin', 4421)) < at(ws, 'turnin 5082', is('turnin', 5082)), 'Felwood pass before Winterspring loop');
 	});
 
@@ -4088,8 +4092,11 @@ describe('alliance-50-60 route rework', () => {
 	test('06-silithus: finishes Winterspring, Felwood, Azshara, Un\'Goro, Moonglade and Darnassus chains in one sweep to 60', { skip }, () => {
 		const si = goals('forever/alliance/50-60/06-silithus.guide');
 		const pos = (t, q) => at(si, `${t} ${q}`, is(t, q));
-		for (const q of [93406, 969, 92859, 977, 4864, 4842, 5085, 5086, 5087, 8464, 4906, 939, 5204, 5385, 5242, 86799, 86804, 86925, 86926, 86927, 86812, 86813, 86752, 86791, 86777, 86792, 88812, 89038, 89053, 89470, 4005, 3961, 4292, 4301, 6844, 6845, 1185, 4986]) {
+		for (const q of [93406, 969, 92859, 977, 4864, 4842, 5085, 5086, 5087, 8464, 4906, 939, 5204, 5385, 5242, 88812, 88813, 89038, 89053, 89470, 4005, 3961, 4292, 4301, 6844, 6845, 1185, 4986]) {
 			assert.ok(si.some(({ goal }) => goal.t === 'turnin' && goal.quest === q), `06 hands in ${q}`);
+		}
+		for (const q of [86752, 86791, 86777, 86792, 86799, 86804, 86925, 86926, 86927, 86812, 86813]) {
+			assert.ok(!si.some(({ goal }) => goal.quest === q), `06 no longer carries level 53-54 quest ${q}`);
 		}
 		for (const q of [5163, 5527, 4441, 4442, 4507, 4508, 4510]) {
 			assert.ok(!si.some(({ goal }) => goal.quest === q), `06 drops low-XP/min detour ${q}`);
@@ -4119,12 +4126,14 @@ describe('alliance-50-60 route rework', () => {
 			]) {
 				const [res] = playGuide(pack, guide, {
 					race: 'Human', faction: 'Alliance', cls: 'WARRIOR',
-					before: `w.level=59; w.moveTo(${map}, ${x}, ${y}); w.zone=${JSON.stringify(zone)}; w.complete({88807,88812,89037,89038,89053,89470,86746,86752,86791,86777,86792,86799,86804,86925,86926,86927,86812,86813})`,
-					script: 'local E = Polestar.Engine; local i = E.GetStepIndex(); local st = E.GetStep(); emit({ i, st and st.title or "", st and st.goals and st.goals[1] and st.goals[1].t or "", st and st.goals and st.goals[1] and st.goals[1].location or "" })',
+					before: `w.level=59; w.moveTo(${map}, ${x}, ${y}); w.zone=${JSON.stringify(zone)}; w.complete({88807,88809,88812,88813,89037,89038,89053,89470})`,
+					script: 'local E = Polestar.Engine; local wp = E.GetWaypoint(); emit({ E.GetStepIndex(), wp and wp.via or 0 })',
 				});
-				assert.ok(res[0] < intoIdx, `${label}: hits flight step (${res[0]} "${res[1]}") before Into Silithus (${intoIdx})`);
-				assert.equal(res[2], 'fly', `${label}: lands on a fly goal`);
-				assert.equal(res[3], "Marshal's Refuge", `${label}: flies to Marshal's Refuge`);
+				const viaIdx = res[1];
+				const st = guide.steps[viaIdx - 1];
+				assert.ok(viaIdx > 0 && viaIdx < intoIdx, `${label}: routes via flight step (${viaIdx} "${st?.title}") before Into Silithus (${intoIdx})`);
+				assert.equal(st?.goals?.[0]?.t, 'fly', `${label}: via step is a fly goal`);
+				assert.equal(st?.goals?.[0]?.location, "Marshal's Refuge", `${label}: flies to Marshal's Refuge`);
 			}
 		} finally { pack.dispose(); }
 	});
