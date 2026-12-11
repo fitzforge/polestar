@@ -70,7 +70,7 @@ return {
 
 	-- Step 15: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "Kaufe 32 {item:2321}",
 	["For the crafts to 100."] = "Für die Herstellungen bis 100.",
 
 	-- Step 16: Learn Woolen Cape
@@ -105,7 +105,7 @@ return {
 
 	-- Step 23: Buy 5 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 5 {item:2321}"] = "",
+	["Buy 5 {item:2321}"] = "Kaufe 5 {item:2321}",
 
 	-- Step 25: Learn Azure Silk Hood
 	-- {spell:8760} Azure Silk Hood
@@ -117,7 +117,7 @@ return {
 
 	-- Step 27: Buy 45 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 45 {item:2321}"] = "",
+	["Buy 45 {item:2321}"] = "Kaufe 45 {item:2321}",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["For 15 Small Silk Packs."] = "Für 15 kleine Seidenbeutel.",
 
@@ -168,7 +168,7 @@ return {
 
 	-- Step 39: Buy 40 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 40 {item:2604}"] = "",
+	["Buy 40 {item:2604}"] = "Kaufe 40 {item:2604}",
 
 	-- Step 40: Get 320 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -194,11 +194,11 @@ return {
 	-- {item:2604} Red Dye
 	["Buy 34 {item:2604}"] = "Kaufe 34 {item:2604}",
 	-- {item:7062} Crimson Silk Pantaloons
-	["For 17 {item:7062}."] = "",
+	["For 17 {item:7062}."] = "Für 17 {item:7062}.",
 
 	-- Step 46: Buy 34 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 34 {item:4291}"] = "",
+	["Buy 34 {item:4291}"] = "Kaufe 34 {item:4291}",
 
 	-- Step 47: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -224,9 +224,9 @@ return {
 
 	-- Step 53: Buy 66 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 66 {item:4291}"] = "",
+	["Buy 66 {item:4291}"] = "Kaufe 66 {item:4291}",
 	-- {item:9999} Black Mageweave Leggings
-	["For 22 {item:9999}."] = "",
+	["For 22 {item:9999}."] = "Für 22 {item:9999}.",
 
 	-- Step 54: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -304,7 +304,7 @@ return {
 
 	-- Step 73: Buy 34 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Buy 34 {item:8343}"] = "",
+	["Buy 34 {item:8343}"] = "Kaufe 34 {item:8343}",
 
 	-- Step 74: Get 340 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -325,9 +325,9 @@ return {
 
 	-- Step 79: Buy 24 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 24 {item:14341}"] = "",
+	["Buy 24 {item:14341}"] = "Kaufe 24 {item:14341}",
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["For 24 Runecloth Belts."] = "",
+	["For 24 Runecloth Belts."] = "Für {item:13856} ×24.",
 
 	-- Step 80: Get 245 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -352,7 +352,7 @@ return {
 
 	-- Step 85: Buy 11 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 11 {item:14341}"] = "",
+	["Buy 11 {item:14341}"] = "Kaufe 11 {item:14341}",
 	-- {item:13863} Runecloth Gloves
 	["For 11 {item:13863}."] = "Für 11 {item:13863}.",
 
@@ -387,7 +387,7 @@ return {
 
 	-- Step 93: Buy 39 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 39 {item:14341}"] = "",
+	["Buy 39 {item:14341}"] = "Kaufe 39 {item:14341}",
 	-- {item:254123} Runecloth Cuffs
 	["For 39 {item:254123}."] = "Für 39 {item:254123}.",
 

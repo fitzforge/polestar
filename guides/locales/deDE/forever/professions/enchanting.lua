@@ -37,9 +37,9 @@ return {
 	["Skip to the bracer enchants"] = "Spring zu den Armschienen-Verzauberungen",
 
 	-- Step 6: Buy 18 Motes of Magic
-	["Buy 18 Motes of Magic"] = "",
+	["Buy 18 Motes of Magic"] = "Kaufe 18 Magiepartikel",
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
-	["For 18 {spell:7418}."] = "",
+	["For 18 {spell:7418}."] = "Für 18 {spell:7418}.",
 
 	-- Step 7: Craft 18 Enchant Bracer - Inferior Stamina until 20
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
@@ -196,7 +196,7 @@ return {
 
 	-- Step 40: Buy 16 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 16 Leaded Vials"] = "",
+	["Buy 16 Leaded Vials"] = "Kaufe {item:3372} ×16",
 
 	-- Step 42: Get 60 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
@@ -259,7 +259,7 @@ return {
 
 	-- Step 55: Buy 25 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 25 Leaded Vials"] = "",
+	["Buy 25 Leaded Vials"] = "Kaufe {item:3372} ×25",
 
 	-- Step 57: Get 30 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
@@ -326,7 +326,7 @@ return {
 
 	-- Step 70: Buy 26 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 26 Crystal Vials"] = "",
+	["Buy 26 Crystal Vials"] = "Kaufe {item:8925} ×26",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
 	["For 26 Lesser Mana Oils."] = "Für 26 geringere Manaöle.",
 

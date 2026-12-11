@@ -300,7 +300,7 @@ return {
 
 	-- Step 74: Buy 28 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 28 {item:2692}"] = "",
+	["Buy 28 {item:2692}"] = "Kaufe 28 {item:2692}",
 	-- {spell:3398} Hot Lion Chops
 	["For 28 {spell:3398}."] = "Für 28 {spell:3398}.",
 
@@ -432,7 +432,7 @@ return {
 
 	-- Step 112: Buy 172 Soothing Spices
 	-- {item:3713} Soothing Spices
-	["Buy 172 {item:3713}"] = "",
+	["Buy 172 {item:3713}"] = "Kaufe 172 {item:3713}",
 	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
 	["For 86 Monster Omelets."] = "Für 86 Monsteromeletts.",
 

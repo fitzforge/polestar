@@ -14,7 +14,7 @@ return {
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "Flieg nach {area:42}",
 	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
-	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
+	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "{npc:6790}, Scarlet Raven Tavern: der Rückweg von {zone:1435}",
 
 	-- Step 2: The Scythe of Elune
 	-- {area:42} Darkshire · {area:121} Tranquil Gardens Cemetery · {zone:1430} Deadwind Pass · {npc:661} Jonathan Carevin
@@ -271,7 +271,7 @@ return {
 
 	-- Step 54: Foggy MacKreel
 	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {spell:783} Travel Form · {spell:5118} Aspect of the Cheetah · {spell:519} Ghost Wolf · {item:2459} Swiftness Potion · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe
-	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "",
+	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320} and fly to {area:271}."] = "Von der Höhle von {npc:2793} nach Südwesten zu {area:880}: {npc:2696} steht auf einem zerbrochenen Abschnitt der Brücke. Der Sprung hinunter zu ihm vom nördlichen Ende aus braucht einen Geschwindigkeitsschub: Sprinten, {spell:783}, {spell:5118}, {spell:519} oder ein {item:2459} für jede Klasse. Hast du keinen, überspringe diesen Schritt: Ein verfehlter Sprung kostet 5 bis 10 Minuten. {quest:647} muss innerhalb von 15 Minuten {npc:2705} in {area:271} erreichen: Geh direkt zurück nach {area:320} und flieg nach {area:271}.",
 
 	-- Step 56: Fly to Southshore
 	-- {area:320} Refuge Pointe
