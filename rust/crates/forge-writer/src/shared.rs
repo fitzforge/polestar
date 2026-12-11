@@ -680,8 +680,8 @@ pub fn adopt(
 		if let Some(kept) = class_steps {
 			// (Played where the guide before it ends: its levels are that level, Troll's class stop at
 			// the Crossroads at 12.)
-			let end = own[&prev].split('\n').take_while(|l| !is_step(l)).find_map(|l| l.strip_prefix("levels ")).and_then(|l| l.split_once('-')).map(|(_, b)| b.trim().to_string());
-			own.insert(last, class_stop_header(&kept, end.as_deref()));
+			let end = end_level(&own[&prev]);
+			own.insert(last, class_stop_header(&kept, end));
 			break;
 		}
 		own.remove(&last);
@@ -959,19 +959,23 @@ fn class_steps_only(text: &str) -> Option<String> {
 	any.then(|| out.join("\n").trim_end().to_string() + "\n")
 }
 
+/// The level a guide ends at: its header's `levels`, the line its faction reads
+/// ([`crate::apply::levels_line_of`]).
+fn end_level(text: &str) -> Option<u32> {
+	let head: Vec<&str> = text.split('\n').take_while(|l| !is_step(l)).collect();
+	crate::apply::levels_line_of(&head, crate::apply::header_side(&head)).and_then(|i| crate::apply::levels_range(head[i])).map(|(_, b)| b)
+}
+
 /// A class stop's header (from [`class_steps_only`]): its keys, `levels <end>-<end>` when the guide
-/// before it ends at `end`, and the writer's note instead of the seed's notes.
-fn class_stop_header(text: &str, end: Option<&str>) -> String {
+/// before it ends at `end` (on the line its faction reads, [`crate::apply::levels_line_of`]), and
+/// the writer's note instead of the seed's notes.
+fn class_stop_header(text: &str, end: Option<u32>) -> String {
 	let lines: Vec<&str> = text.split('\n').collect();
 	let first = lines.iter().position(|l| is_step(l)).unwrap_or(lines.len());
-	let mut out: Vec<String> = lines[..first]
-		.iter()
-		.filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
-		.map(|l| match (l.strip_prefix("levels "), end) {
-			(Some(_), Some(e)) => format!("levels {e}-{e}"),
-			_ => l.to_string(),
-		})
-		.collect();
+	let mut out: Vec<String> = lines[..first].iter().filter(|l| !l.trim().is_empty() && !l.starts_with('#')).map(|l| l.to_string()).collect();
+	if let (Some(e), Some(i)) = (end, crate::apply::levels_line_of(&out, crate::apply::header_side(&out))) {
+		out[i] = crate::apply::levels_text(e, e, &out[i]);
+	}
 	out.push(String::new());
 	out.extend(crate::apply::GENERATED_NOTE.iter().map(|l| l.to_string()));
 	out.push(String::new());
@@ -1908,8 +1912,14 @@ mod tests {
 		// kept the seed's `levels 11-17` and the seed's notes on the hand-made route.
 		let seed = "guide forever/horde/orc-troll/02-the-barrens\ntitle The Barrens\nrace Orc,Troll\nlevels 11-17\nnext forever/horde/02-the-barrens\n\n# Route: the consensus Orc route, checked by hand.\n\nstep Crossroads\n  accept 1\n\nstep Thun'grim\n  only Warrior\n  turnin 1502\n";
 		let kept = class_steps_only(seed).unwrap();
-		let t = class_stop_header(&kept, Some("12"));
+		let t = class_stop_header(&kept, Some(12));
 		assert!(t.starts_with("guide forever/horde/orc-troll/02-the-barrens\ntitle The Barrens\nrace Orc,Troll\nlevels 12-12\nnext forever/horde/02-the-barrens\n\n# Forge's route search"), "{t}");
 		assert!(!t.contains("# Route") && !t.contains("accept 1") && t.ends_with("step Thun'grim\n  only Warrior\n  turnin 1502\n"), "{t}");
+		// (The guide before it ends at its own faction's level, also with a line per faction.)
+		assert_eq!(end_level("guide g\nrace Orc,Troll\nlevels 1-12\n\nstep S\n"), Some(12));
+		assert_eq!(end_level("guide g\nrace Orc # the starter\nlevels 20-21\nlevels 11-12 Horde\n\nstep S\n"), Some(12));
+		// (A header with a line per faction: the class stop's own faction's line reads the level.)
+		let both = "guide g\ntitle G\nrace Orc,Troll\nlevels 20-21 Alliance\nlevels 11-17 Horde\n\nstep S\n  only Warrior\n  turnin 1\n";
+		assert!(class_stop_header(both, Some(12)).starts_with("guide g\ntitle G\nrace Orc,Troll\nlevels 20-21 Alliance\nlevels 12-12 Horde\n"), "{}", class_stop_header(both, Some(12)));
 	}
 }

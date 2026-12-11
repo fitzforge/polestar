@@ -10464,26 +10464,71 @@ fn route_levels(lv: impl IntoIterator<Item = f64>) -> Option<(u32, u32)> {
 	Some((lo, (hi.round() as u32).max(lo)))
 }
 
-/// `header` (the seed's keys, with its notes) as written: its keys alone, `levels` saying `levels`
-/// (the seed's without them). `levels` are the levels of the route's faction (`fac`). Where the
-/// seed gives that faction its own line (`levels <min>-<max> Alliance|Horde`), that line takes
-/// them; else the plain line does. The other faction's line stays the seed's.
-fn with_levels(header: &[String], levels: Option<(u32, u32)>, fac: char) -> Vec<String> {
-	let ours = if fac == 'H' { "horde" } else { "alliance" };
-	let is_levels = |l: &str| l.starts_with("levels ");
-	// A `levels` line's faction word, lowercased (None: a plain line). A `#` comment after the range is not read.
-	let side = |l: &str| l.split_whitespace().skip(1).take_while(|w| !w.starts_with('#')).last().filter(|w| w.chars().all(char::is_alphabetic)).map(str::to_lowercase);
-	let own_line = header.iter().any(|l| is_levels(l) && side(l).as_deref() == Some(ours));
-	header
-		.iter()
-		.filter(|l| !l.starts_with('#'))
-		.skip_while(|l| l.trim().is_empty())
-		.map(|l| match (levels, side(l)) {
-			(Some((lo, hi)), Some(s)) if is_levels(l) && s == ours => format!("levels {lo}-{hi} {}", if fac == 'H' { "Horde" } else { "Alliance" }),
-			(Some((lo, hi)), None) if is_levels(l) && !own_line => format!("levels {lo}-{hi}"),
-			_ => l.clone(),
+/// The faction word of a header's `levels` line, lowercased (`alliance`, `horde`): `Some(None)` for a
+/// plain line, `None` for a line that is not `levels`. A `#` comment after the range is not read.
+fn levels_side(l: &str) -> Option<Option<&'static str>> {
+	let words = l.strip_prefix("levels ")?.split_whitespace().take_while(|w| !w.starts_with('#'));
+	Some(words.last().and_then(side_named))
+}
+
+/// `alliance` or `horde` for a faction's name in any case.
+fn side_named(f: &str) -> Option<&'static str> {
+	match f.to_lowercase().as_str() {
+		"horde" => Some("horde"),
+		"alliance" => Some("alliance"),
+		_ => None,
+	}
+}
+
+/// The range of a header's `levels` line (`levels 45-46`, `levels 45 - 46 Horde`).
+pub fn levels_range(l: &str) -> Option<(u32, u32)> {
+	let words = l.strip_prefix("levels ")?.split_whitespace().take_while(|w| !w.starts_with('#'));
+	let range: String = words.filter(|w| side_named(w).is_none()).collect();
+	let (a, b) = range.split_once('-')?;
+	Some((a.parse().ok()?, b.parse().ok()?))
+}
+
+/// The header line whose `levels` are `side`'s (`alliance`, `horde`): that faction's own line
+/// (`levels <min>-<max> Alliance|Horde`, in a guide both factions play), else the plain one. No
+/// `side`: the plain one.
+pub fn levels_line_of<S: AsRef<str>>(header: &[S], side: Option<&str>) -> Option<usize> {
+	let at = |want: Option<&str>| header.iter().position(|l| levels_side(l.as_ref()).is_some_and(|s| s == want));
+	side.and_then(|s| at(Some(s))).or_else(|| at(None))
+}
+
+/// `levels <lo>-<hi>` in place of the header line `like`, with its faction word when it has one.
+pub fn levels_text(lo: u32, hi: u32, like: &str) -> String {
+	match levels_side(like).flatten() {
+		Some("horde") => format!("levels {lo}-{hi} Horde"),
+		Some("alliance") => format!("levels {lo}-{hi} Alliance"),
+		_ => format!("levels {lo}-{hi}"),
+	}
+}
+
+/// The faction (`alliance`, `horde`) a header is for: its `faction`, else that of its first race
+/// only one faction has. None for a guide both factions play. A `#` comment after a value is not read.
+pub(crate) fn header_side<S: AsRef<str>>(header: &[S]) -> Option<&'static str> {
+	let words = |key: &str| {
+		header.iter().find_map(|l| l.as_ref().strip_prefix(key).and_then(|r| r.strip_prefix(' ')).map(|r| r.split_whitespace().take_while(|w| !w.starts_with('#')).collect::<Vec<_>>().join(" ")))
+	};
+	words("faction").and_then(|f| side_named(&f)).or_else(|| {
+		words("race")?.split(',').map(str::trim).find_map(|r| match (FACTION_RACES_HORDE.contains(&r), FACTION_RACES_ALLIANCE.contains(&r)) {
+			(true, false) => Some("horde"),
+			(false, true) => Some("alliance"),
+			_ => None,
 		})
-		.collect()
+	})
+}
+
+/// `header` (the seed's keys, with its notes) as written: its keys alone, `levels` saying `levels`
+/// (the seed's without them). `levels` are the levels of the route's faction (`fac`), on the line
+/// that faction reads ([`levels_line_of`]); the other faction's line stays the seed's.
+fn with_levels(header: &[String], levels: Option<(u32, u32)>, fac: char) -> Vec<String> {
+	let mut out: Vec<String> = header.iter().filter(|l| !l.starts_with('#')).skip_while(|l| l.trim().is_empty()).cloned().collect();
+	if let (Some((lo, hi)), Some(i)) = (levels, levels_line_of(&out, Some(if fac == 'H' { "horde" } else { "alliance" }))) {
+		out[i] = levels_text(lo, hi, &out[i]);
+	}
+	out
 }
 
 #[cfg(test)]
@@ -10834,6 +10879,17 @@ mod tests {
 		// (A comment after the range names no faction: a Horde guide's plain line stays plain.)
 		let noted = v(&["guide g", "title G", "faction Horde", "levels 45-46 # Horde", "zone Z"]);
 		assert_eq!(with_levels(&noted, route_levels([47.0, 48.0]), 'H')[3], "levels 47-48");
+		// (The line a faction reads, and the faction a header is for.)
+		assert_eq!(levels_line_of(&both, Some("horde")), Some(3));
+		assert_eq!(levels_line_of(&both, None), None);
+		assert_eq!(levels_line_of(&plain, Some("alliance")), Some(2));
+		assert_eq!(levels_range("levels 45 - 46 Horde # at the door"), Some((45, 46)));
+		assert_eq!(header_side(&noted), Some("horde"));
+		assert_eq!(header_side(&v(&["guide g", "race Skyborne,NightElf"])), Some("alliance"));
+		assert_eq!(header_side(&both), None);
+		assert_eq!(header_side(&v(&["guide g", "race Orc # the starter", "levels 20-21", "levels 11-12 Horde"])), Some("horde"));
+		// (A word after the range that names no faction: still the plain line, as before.)
+		assert_eq!(with_levels(&v(&["guide g", "levels unknown"]), route_levels([3.0, 4.0]), 'H')[1], "levels 3-4");
 	}
 
 	#[test]
