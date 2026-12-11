@@ -343,6 +343,7 @@ pub fn with_tail(r: &Route, tail: &[Order]) -> Route {
 /// Stormwind's dock or the bears for the other starts' quests. `races`: the faction's starts' races.
 pub fn gate_ways(text: &str, races: &[String]) -> String {
 	let only_re = regex::Regex::new(r"\sonly\s+([!A-Za-z,]+)\s*$").unwrap();
+	let step_only_re = regex::Regex::new(r"^\s+only\s+([!A-Za-z,]+)\s*$").unwrap();
 	let race_list = |list: &str| -> Option<BTreeSet<String>> {
 		let rs: BTreeSet<String> = list.split(',').map(str::trim).filter(|x| races.iter().any(|r| r == x)).map(str::to_string).collect();
 		(!rs.is_empty()).then_some(rs)
@@ -382,21 +383,25 @@ pub fn gate_ways(text: &str, races: &[String]) -> String {
 		while e < lines.len() && !is_step(&lines[e]) && (!starts_nonspace(&lines[e]) || lines[e].starts_with('#')) {
 			e += 1;
 		}
+		let circuit = lines[i + 1..e].iter().any(|l| crate::guide::has_keyword(l, "loop"));
+		if !circuit {
+			e = (i + 1..e).find(|&k| lines[k].starts_with('#')).unwrap_or(e);
+		}
 		let mut races_s = None;
 		let mut gated = false;
 		let mut goals = Vec::new();
 		for k in i + 1..e {
 			let code = split_comment(&lines[k]).0;
-			if crate::jsre::head(&lines[k]).is_some_and(|w| w.eq_ignore_ascii_case("only")) {
+			let only = if circuit { crate::guide::has_keyword(&lines[k], "only").then(|| audience(&lines[k])) } else { step_only_re.captures(code).map(|m| race_list(&m[1])) };
+			if let Some(races) = only {
 				gated = true;
-				races_s = audience(&lines[k]);
+				races_s = races;
 			} else if matches!(head_ws(code), Some("when")) {
 				gated = true;
 			} else if is_goal(code) {
 				goals.push(k);
 			}
 		}
-		let circuit = lines[i + 1..e].iter().any(|l| crate::jsre::head(l).is_some_and(|w| w.eq_ignore_ascii_case("loop")));
 		if circuit {
 			// Loop points take the audience of the work.
 			goals =
@@ -1675,6 +1680,12 @@ mod tests {
 			let text = format!("step Camps\n{step}{points}\n  {goals}\n");
 			assert_eq!(gate_ways(&text, &races), format!("step Camps\n{expected}{step}{points}\n  {goals}\n"));
 		}
+	}
+
+	#[test]
+	fn a_waypoint_ignores_an_audience_in_a_comment() {
+		let text = "step Camp\n  goto 10,20\n# More work in this step\n  kill 1 # only Human\n";
+		assert_eq!(gate_ways(text, &["Human".into(), "Dwarf".into()]), text);
 	}
 
 	#[test]
