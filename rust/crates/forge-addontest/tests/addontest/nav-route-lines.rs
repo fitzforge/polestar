@@ -2188,3 +2188,159 @@ fn minimap_route_matches_resized_rescaled_and_extended_zoom_minimap_and_starts_a
 	assert!((w2 - w1 / 2.0).abs() < 0.05, "rescaling Minimap 1 -> 2 while still must halve frame-unit stroke width ({w1} -> {w2})");
 	assert!(f(&out["strayDist"]) < 15.0, "after straying past LIVE_REACH the line must still start at the player ({} px from centre)", out["strayDist"]);
 }
+
+// #5995: when a map addon scales the world map canvas (ScrollContainer.Child) directly without updating
+// ScrollContainer.currentScale, WorldMapFrame:GetCanvasScale() stays at 1 while canvas:GetScale() rises.
+// MapCanvas must read canvas:GetScale() and derive zoom percent cleanly so both world pins and route strokes
+// keep their screen size instead of blowing up 3x.
+#[test]
+fn world_map_canvas_scale_override_rescales_pins_and_route_strokes_when_getcanvasscale_is_stale() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("nav.lineStyle", "line")
+		Polestar.Set("nav.drawIn", false)
+		nav.place(0, 0)
+		target(0, -600)
+		Pins.SetLayer("marks", {
+			{ map = 9000, x = 50, y = 50, icon = "map:kill", size = 16, tooltip = "Kill" },
+		})
+		stub.guardMap(WorldMapFrame)
+		nav.showWorldMap(9000)
+		stub.advance(0.3)
+		local canvas = WorldMapFrame:GetCanvas()
+		local view = Polestar.MapCanvas.Get(WorldMapFrame)
+		local function measure()
+			local pin
+			for _, fr in ipairs(Pins.GetWorldFrames("pins")) do
+				if fr.data and fr.data.pin and fr.data.pin.tooltip == "Kill" then pin = fr end
+			end
+			local wp = R.GetWorldFrame()
+			local st = R.GetStrokes("world")
+			local eff = wp and wp:GetEffectiveScale() or 1
+			return {
+				mapScale = WorldMapFrame:GetCanvasScale(),
+				canvasScale = canvas:GetScale(),
+				viewScale = view.scale,
+				viewZoom = view.zoom,
+				pinScale = pin and pin:GetScale() or 0,
+				pinMedalScreen = pin and (pin.medal.width * pin:GetEffectiveScale()) or 0,
+				strokeWidth = st.n > 0 and st.width[1] or 0,
+				strokeScreen = st.n > 0 and (st.width[1] * eff) or 0,
+				strokeCount = st.n,
+			}
+		end
+		local r = { base = measure() }
+		-- Direct canvas scaling without updating ScrollContainer.currentScale (no min/max zoom helpers).
+		canvas:SetScale(3.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledFallback = measure()
+		-- With ScrollContainer min/max zoom helpers, zoom percent interpolates cleanly between them.
+		local sc = WorldMapFrame.ScrollContainer
+		sc.GetScaleForMinZoom = function() return 1.0 end
+		sc.GetScaleForMaxZoom = function() return 3.0 end
+		canvas:SetScale(2.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledHalf = measure()
+		canvas:SetScale(3.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledMax = measure()
+		canvas:SetScale(6.0)
+		stub.runMapFrame(WorldMapFrame, 0)
+		r.scaledClamped = measure()
+		r.writes = table.concat(stub.mapWrites, "; ")
+		emit(r)"#,
+	);
+	assert_eq!(out["writes"], "", "zero writes to Blizzard map tables");
+	let base_screen = f(&out["base"]["strokeScreen"]);
+	assert!(base_screen > 0.0, "baseline world route stroke drawn: {}", out["base"]);
+	assert!((f(&out["base"]["pinMedalScreen"]) - 22.0 * 0.7).abs() < 1e-4, "baseline 16px kill mark medal at 0.7: {}", out["base"]);
+
+	// Fallback zoom interpolation when GetScaleForMinZoom/MaxZoom are absent.
+	let fb = &out["scaledFallback"];
+	assert_eq!(f(&fb["mapScale"]), 1.0, "WorldMapFrame:GetCanvasScale() stays stale at 1.0");
+	assert_eq!(f(&fb["canvasScale"]), 3.0);
+	assert!((f(&fb["viewScale"]) - 3.0).abs() < 1e-6, "MapCanvas detects canvas:GetScale() = 3.0: {fb}");
+	assert!(f(&fb["viewZoom"]) > 0.0 && f(&fb["viewZoom"]) <= 1.0, "zoom percent interpolates instead of staying 0: {fb}");
+	assert!(f(&fb["pinMedalScreen"]) >= 22.0 * 0.7 && f(&fb["pinMedalScreen"]) <= 22.0 * 0.9 + 1e-4, "pin rescales cleanly with no 3x blow-up: {fb}");
+	assert!((f(&fb["strokeScreen"]) - base_screen).abs() < 1e-4, "route stroke keeps constant screen thickness ({} vs {base_screen}): {fb}", fb["strokeScreen"]);
+
+	// Exact interpolation when ScrollContainer min/max zoom helpers exist.
+	let half = &out["scaledHalf"];
+	assert!((f(&half["viewScale"]) - 2.0).abs() < 1e-6 && (f(&half["viewZoom"]) - 0.5).abs() < 1e-6, "half zoom: {half}");
+	assert!((f(&half["pinMedalScreen"]) - 22.0 * 0.8).abs() < 1e-4, "half zoom pin medal at 0.8: {half}");
+	let max = &out["scaledMax"];
+	assert!((f(&max["viewScale"]) - 3.0).abs() < 1e-6 && (f(&max["viewZoom"]) - 1.0).abs() < 1e-6, "max zoom: {max}");
+	assert!((f(&max["pinMedalScreen"]) - 22.0 * 0.9).abs() < 1e-4, "max zoom pin medal at 0.9: {max}");
+	assert!((f(&max["strokeScreen"]) - base_screen).abs() < 1e-4, "max zoom stroke thickness stays constant: {max}");
+	let clamped = &out["scaledClamped"];
+	assert!((f(&clamped["viewScale"]) - 6.0).abs() < 1e-6 && (f(&clamped["viewZoom"]) - 1.0).abs() < 1e-6, "zoom percent clamped to 1 past max zoom: {clamped}");
+	assert!((f(&clamped["pinMedalScreen"]) - 22.0 * 0.9).abs() < 1e-4, "clamped pin medal stays at 0.9: {clamped}");
+	assert!((f(&clamped["strokeScreen"]) - base_screen).abs() < 1e-4, "6x stroke thickness stays constant: {clamped}");
+}
+
+// When a minimap addon parks Blizzard's Minimap at alpha 0 while keeping Minimap:IsVisible() true, RouteLines must
+// hide/clear its minimap strokes and stop ticking, then redraw cleanly when alpha returns to 1.
+#[test]
+fn minimap_route_lines_hide_and_stop_drawing_when_minimap_effective_alpha_is_zero_and_resume_at_one() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("nav.drawIn", false)
+		Polestar.Set("ui.reduceMotion", false) -- animated flowing dots keep the minimap driver ticking
+		nav.viewRadius = 200
+		nav.place(0, 0)
+		target(0, -600)
+		stub.advance(0.5)
+		local mm = R.GetMinimapFrame()
+		local driver
+		for _, fr in ipairs(stub.frames) do
+			if fr.parent == mm and fr.scripts.OnUpdate then driver = fr end
+		end
+		local runs, script = 0, driver.scripts.OnUpdate
+		driver.scripts.OnUpdate = function(...) runs = runs + 1; return script(...) end
+		local S, draws = Polestar.RouteStrokes, 0
+		local layout, flow = S.Minimap, S.Flow
+		S.Minimap = function(...) draws = draws + 1; return layout(...) end
+		S.Flow = function(...) draws = draws + 1; return flow(...) end
+		local r = {
+			before = { mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) },
+		}
+		-- Minimap stays shown/visible, but its effective alpha drops to 0.
+		Minimap:SetAlpha(0)
+		stub.advance(0.2)
+		r.alphaZero = {
+			minimapVisible = Minimap:IsVisible(),
+			minimapAlpha = Minimap:GetEffectiveAlpha(),
+			mmShown = mm:IsShown(),
+			strokes = R.GetStrokes("minimap").n,
+			lines = shown(mm),
+		}
+		runs, draws = 0, 0
+		for i = 1, 20 do
+			nav.place(0, -i * 2)
+			stub.advance(0.05)
+		end
+		r.whileHidden = { runs = runs, draws = draws, mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n }
+		-- Alpha returns to 1 with no further movement: strokes redraw and animation resumes.
+		Minimap:SetAlpha(1)
+		stub.advance(0.2)
+		r.resumed = { mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) }
+		runs, draws = 0, 0
+		stub.advance(0.5)
+		r.afterResume = { runs = runs, draws = draws }
+		emit(r)"#,
+	);
+	assert_eq!(out["before"]["mmShown"], true, "baseline minimap route shown: {}", out["before"]);
+	assert!(f(&out["before"]["strokes"]) > 3.0 && out["before"]["lines"] == out["before"]["strokes"], "baseline strokes painted: {}", out["before"]);
+	assert_eq!(out["alphaZero"]["minimapVisible"], true, "Minimap:IsVisible() stays true");
+	assert_eq!(f(&out["alphaZero"]["minimapAlpha"]), 0.0, "Minimap:GetEffectiveAlpha() is 0");
+	assert_eq!(out["alphaZero"]["mmShown"], false, "minimap route frame hides at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(f(&out["alphaZero"]["strokes"]), 0.0, "minimap strokes cleared at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(f(&out["alphaZero"]["lines"]), 0.0, "minimap line textures hidden at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(f(&out["whileHidden"]["runs"]), 0.0, "driver stops ticking at alpha 0: {}", out["whileHidden"]);
+	assert_eq!(f(&out["whileHidden"]["draws"]), 0.0, "no minimap route redraws while alpha is 0: {}", out["whileHidden"]);
+	assert_eq!(out["resumed"]["mmShown"], true, "minimap route frame returns at alpha 1: {}", out["resumed"]);
+	assert!(f(&out["resumed"]["strokes"]) > 3.0 && out["resumed"]["lines"] == out["resumed"]["strokes"], "strokes redraw at alpha 1: {}", out["resumed"]);
+	assert!(f(&out["afterResume"]["runs"]) > 0.0 && f(&out["afterResume"]["draws"]) > 0.0, "flowing animation resumes at alpha 1: {}", out["afterResume"]);
+}
