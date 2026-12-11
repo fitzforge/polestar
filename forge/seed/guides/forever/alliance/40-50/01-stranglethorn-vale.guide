@@ -10,16 +10,15 @@ pitch Dustwallow Marsh first, then Stranglethorn Vale and the Swamp of Sorrows.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: The Brassbolts Brothers (2769), ... and Bugs (1258), Goblin Sponsorship (1182 -> 1183), Reduce, Reuse, Reconcile (97420), Supplies for Nethergarde (1395, Darkshire -> Nethergarde Keep on the swamp ride), and Whiskey Slim's Lost Grog (580, bottles on the Hinterlands coast in 40-50/05).
+# Added here: The Brassbolts Brothers (2769), ... and Bugs (1258), Goblin Sponsorship (1182 -> 1183), Reduce, Reuse, Reconcile (97420), Partial Mystical Notes (95384, Skullsplitter Mystics at Zul'Mamwe to Dudd Fizzlescroll in Booty Bay), Supplies for Nethergarde (1395, Darkshire -> Nethergarde Keep on the swamp ride), and Whiskey Slim's Lost Grog (580, bottles on the Hinterlands coast in 40-50/05).
 # Order in Stranglethorn: the lower-level northern loop (35-40) comes before the Jungle Stalkers (40-41), Bloodsail camp (39-41) and Mistvale gorillas (40-41) so every required solo fight is at most one level over the player.
 # Swamp of Sorrows exit (fix round 2026-11-20): from Watcher Biggs the route rides on south through the pass into the
 # Blasted Lands to Nethergarde Keep, hands in Mazen's Behest (1364) and Deliver the Shipment (1425) there, learns the
 # flight path and flies to Stormwind, instead of walking back west to Darkshire and carrying both quests to the
 # level-48 Nethergarde stop six guides later. Players' recordings: 37 Alliance people rode that road at 38-45, none
 # died on it. Supplies for Nethergarde (1395) stays out: its crate lasts an hour from Darkshire, with the whole swamp in between.
-# Left out (0.4.3): Cortello's Riddle (624, 625, 626): its scroll lies on the Bloodsail ships south of Booty Bay among
-# crews of 42-45, three to five levels over players here at about 40, and its later parts lead to Bloodfen Burrow in
-# Dustwallow Marsh and the far east of the Hinterlands, where the route doesn't go for them.
+# Cortello's Riddle (624, 625): never taken on this guide at 40 (Bloodsail ship crews are 42-45); taken on 40-50/05's
+# level-48 ship visit and completed on 40-50/06 (Swamp of Sorrows) and 40-50/07 (Dustwallow Marsh). Part three (626) stays left out.
 # Hostile Takeover (213, 0.4.3): taken from Kebok on the first Booty Bay stop, its Tumbled Crystals from the Geologists
 # at Lake Nazferiti on the ride from Kurzen's Compound to Zul'Mamwe (Venture Co. Agents 39, at about 41), handed in
 # with Kebok's trolls on the last Booty Bay stop unless already ready on the first visit; on 30-40/04b the Agents were three over players at about 35.7.
@@ -347,8 +346,10 @@ step Booty Bay
 # ---------------------------------------------------------------- The northern loop
 
 step Zul'Mamwe's Mystics and the Shadowmaw Panthers
-  tip Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry Brother Nimetz's fetishes. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed.
+  tip Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry Brother Nimetz's fetishes and drop Partial Mystical Notes for Dudd Fizzlescroll in Booty Bay. Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed.
   collect 2466 quest 205 @45.5,36.5 map 1434 -- Skullsplitter Fetish, from the Skullsplitter Mystics
+  collect 213127 x1 @45.5,36.5 map 1434 -- Partial Mystical Notes, from the Skullsplitter Mystics
+  accept 95384 item 213127
   kill 684 quest 192 @42.4,32.5 map 1434 -- Shadowmaw Panther
 
 step Gnaz Blunderflame
@@ -496,6 +497,7 @@ step Booty Bay
   turnin 209                          -- Kebok, upstairs
   turnin 600                          -- Crank Fizzlebub
   accept 2864                         -- Krazek: for Tran'rek in Tanaris, keep it
+  turnin 95384                        -- Dudd Fizzlescroll: Partial Mystical Notes
   turnin 97048                        -- Captain Aransas
 
 step Kebok

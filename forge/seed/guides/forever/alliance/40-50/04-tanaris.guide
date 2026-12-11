@@ -21,11 +21,10 @@ next forever/alliance/40-50/05-the-hinterlands
 # Mirage Raceway (fix round 2026-11-20): Keeping Pace (1190), Zamek's Distraction (1191) and Rizzle's Schematics (1194)
 # are given by Pozzik, Zamek and Rizzle's plans within the raceway's two camps once News for Fizzle (1137) is handed in
 # there: a diversion and a click on the plans, no race to wait for; 3,300 XP on the stop the route already makes.
-# The Dunemaul Compound (5863, Brutes 46-48 and Gor'marok 49) and the Thistleshrub Valley (2605, 3362, mobs 48-50) are
-# taken at Gadgetzan's first stop and done on the Un'Goro guide's Gadgetzan landing at about 49.5, on the ride west to
-# the crater: here at 47-48 Gor'marok and the Thistleshrub camps are still two over the player, with the Riverglades
-# and Shen'dralas in the route. Sprinkle's Secret Ingredient (2641) and its follow-ups need the Hinterlands water before
-# that landing and are left out.
+# The Dunemaul Compound (5863, Brutes 46-48 and Gor'marok 49) and Thistleshrub Valley's deeper Rootshapers (3362, 48-50)
+# wait for the Un'Goro guide's Gadgetzan landing. The Thirsty Goblin (2605) hunts outer northern Dew Collectors (47-48)
+# at 28.2,62.9 right beside Tooga at 46.8+, turning in 2605 -> 2606 -> accept 2641 (Sprinkle's Secret Ingredient) before
+# leaving Gadgetzan so 40-50/05 picks the Violet Tragan and 40-50/07 finishes 2641 -> 2661 -> 2662.
 # Left out: Rhapsody's Kalimdor Kocktail (1452) and Rhapsody's Tale (1469), dropped when the early Hinterlands detour left 40-50/02.
 #
 # Zul'Farrak (`when dungeon "Zul'Farrak"`, dungeons in the route): for a character who runs it, Gadgetzan's first stop
@@ -71,7 +70,7 @@ step Gadgetzan
   accept 3362                         -- Tran'rek: keep it, the Thistleshrub Valley waits for the Un'Goro guide's Gadgetzan landing
   accept 992                          -- Senior Surveyor Fizzledowser
   getfp "Gadgetzan" npc 7823          -- Bera Stonehammer
-  accept 2605                         -- Marin Noggenfogger: keep it for the same landing
+  accept 2605                         -- Marin Noggenfogger: Dew Collectors (47-48) on the northern rim of Thistleshrub Valley right beside Tooga
   accept 1690                         -- Chief Engineer Bilgewhizzle, by the water tower
   accept 1707                         -- Spigot Operator Luglunket, next to him
   sethome "Gadgetzan" npc 7733        -- Innkeeper Fizzgrimble
@@ -245,6 +244,11 @@ step Dunemaul Compound
   tip Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide.
   collect 278186 quest 97530          -- Brilliantly Polished Bangle, from any Dunemaul ogre
 
+step Thistleshrub Dew Collectors
+  zone Tanaris
+  tip Ride west to the northern rim of Thistleshrub Valley around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a Laden Dew Gland; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide.
+  collect 8428 x1 quest 2605 @28.2,62.9 map 1446 -- Laden Dew Gland
+
 step Tooga
   tip The little turtle Tooga wanders the west edge of the Thistleshrub Valley between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone.
   loop
@@ -275,6 +279,10 @@ step Caliph Scorpidsting
 
 step Gadgetzan
   turnin 2781                         -- Chief Engineer Bilgewhizzle
+  turnin 2605                         -- Marin Noggenfogger
+  accept 2606
+  turnin 2606                         -- Sprinkle
+  accept 2641                         -- Sprinkle's Secret Ingredient: Violet Tragan in the Hinterlands lake, next guide
 
 # ---------------------------------------------------------------- To The Hinterlands
 
