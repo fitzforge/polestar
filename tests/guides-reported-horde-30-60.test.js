@@ -693,6 +693,22 @@ test('Horde 40-50/06: Stonard flies straight to Booty Bay, and Nimboya is passed
 });
 
 
+// #4857: Message in a Bottle (594) was handed in to Princess Poobah on Jaguero Isle and its second part (630), King
+// Mukla (level 51, elite) on the same island for 7,350 XP, was never offered.
+test('Horde 40-50/06: King Mukla (Message in a Bottle, 630) is a group choice right after 594\'s hand-in on Jaguero Isle (#4857)', { skip }, () => {
+	const list = goals(H40('06-azshara'));
+	const poobah = at(list, 'turnin 594', is('turnin', 594));
+	const take = at(list, 'accept 630', is('accept', 630));
+	const key = at(list, 'the Shackle Key (630.1)', (g) => g.t === 'collect' && g.quest === 630);
+	const back = at(list, 'turnin 630', is('turnin', 630));
+	assert.equal(list[take].s, list[poobah].s + 1, 'on the step right after the 594 hand-in');
+	assert.ok(take < key && key < back && list[back].s === list[take].s, 'accept, the key and the hand-in on that one step');
+	const when = list[take].step.when || [];
+	assert.ok(when.some((p) => p.k === 'group' && !p.neg && p.q === 630), 'a group choice');
+	assert.ok(when.some((p) => p.k === 'turnedin' && !p.neg && [p.q].flat().includes(594)), 'only once 594 is handed in');
+});
+
+
 // Since the 0.4.0 audit the Orgrimmar stop after Feralas opens 40-50/03 (the flight from Shen'dralas lands there).
 test('Horde 40-50/06: A Grim Discovery is handed in once, on the Orgrimmar stop after Feralas, not asked for again in Orgrimmar', { skip }, () => {
 	assert.ok(goals(H40('03-feralas')).some(({ goal }) => is('turnin', 2976)(goal)), '03 hands it to Belgrom');

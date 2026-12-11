@@ -12591,6 +12591,12 @@
 				"after": ["turnin", 4244],
 				"reason": "Chasing A-Me 01 (4245): the escort from Ironstone Plateau back to Karna Remtravel at Marshal's Refuge, offered once 4244 is handed in. Players' recordings to 2026-12-07: 29 people handed it in to Karna (#5517).",
 				"issue": 5517
+			},
+			{
+				"q": 630,
+				"after": ["turnin", 594],
+				"reason": "Message in a Bottle, part 2 (630, level 51, 7,350 XP): Princess Poobah offers it on the hand-in of part 1 (594), which the Horde 40-50/06 route takes on Jaguero Isle at 50-51; King Mukla (level 51, elite, with his gorillas; deliberate group size 2) stands on the same island. Offered as a group choice on that stop (`when group 630`, accept, the Shackle Key and the hand-in on one step). Players' recordings: 32 people took 630, King Mukla killed by 20 people on the island (about 37-41,76-86) (#4857).",
+				"issue": 4857
 			}
 		],
 		"skip": [
