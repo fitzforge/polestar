@@ -12888,6 +12888,21 @@
 				"issue": "-"
 			},
 			{
+				"q": 7733,
+				"reason": "Alliance 40-50 route rework: Improved Quality (4,400 XP + kills, 27 completions in recordings): lifted from skip and placed after Isle of Dread on 40-50/03-feralas at 46.1+, pinned to the outer western Rage Scar Yetis (5296, level 46-47 at 52.4,29.7, 113 yd clear of the inner-cave Elder Rage Scars 48-49).",
+				"issue": "#1999"
+			},
+			{
+				"q": 4285,
+				"reason": "Alliance 40-50 route rework: The Northern Pylon (3,950 XP): non-combat pylon click moved from 50-60/03-winterspring into 40-50/07-un-goro-crater after Crystals of Power (4284), keeping surroundings within +1.",
+				"issue": "-"
+			},
+			{
+				"q": 4287,
+				"reason": "Alliance 40-50 route rework: The Eastern Pylon (3,950 XP): non-combat pylon click moved from 50-60/03-winterspring into 40-50/07-un-goro-crater after Crystals of Power (4284), keeping surroundings within +1.",
+				"issue": "-"
+			},
+			{
 				"q": 91698,
 				"reason": "Mount Hyjal (both factions): Barkskin Breakout (level 58, 4,650 XP) is taken and handed in at Barkskin Matriarch in Deadwood Den right after the Deadwood camps; Deadwood Warden (level 58, non-elite) drops the key at 100%. Players' recordings (to 2026-12-11): 23 people handed it in solo (13 Alliance at median 59.4, 10 Horde at median 59.1)."
 			},
@@ -13362,15 +13377,9 @@
 				"issue": "-"
 			},
 			{
-				"q": 7733,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 40-50, mobs two or more over the player block a solo step): Improved Quality: the Rage Scar yetis are 46-49 (Elder Rage Scar 48-49) in the High Wilderness, two or more over the 45 player of the Feralas guide when it was written (Bennistrov's #1999: the guide wanted 47-48 mobs at 43); with the Riverglades and Shen'dralas in the route players end Feralas at about 47, still under the Elder Rage Scars, and the later Feralas stop (50-60/04) is at about 57, nine over the quest.",
-				"issue": "#1999"
-			},
-			{
 				"q": 7735,
 				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 40-50): Pristine Yeti Hide: a drop from the same Rage Scar yetis (46-49), left out with Improved Quality (7733).",
+				"reason": "Level tidy 0.4.0 (Alliance 40-50): Pristine Yeti Hide: rare drop from Rage Scar yetis, left out as optional drop.",
 				"issue": "#1999"
 			},
 			{

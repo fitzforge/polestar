@@ -1308,7 +1308,7 @@ test('forever/alliance/40-50/06-searing-gorge.guide: final review: Dorius taken 
 // so the Burning Steppes guide's opening Ironforge stop has Archesonus alone.)
 test("forever/alliance/40-50/07-un-goro-crater.guide: final review: the pylon loop one way round, Ironforge in walking order", { skip }, () => {
 	const first = goals('forever/alliance/40-50/07-un-goro-crater.guide');
-	assert.ok(!first.some(({ goal }) => [4287, 4288, 3881, 3882, 3883].includes(goal.quest)), 'no pylon or expedition work on the first visit');
+	assert.ok(!first.some(({ goal }) => [4288, 3881, 3882, 3883].includes(goal.quest)), 'no western pylon or expedition work on the first visit');
 	const list = goals('forever/alliance/50-60/03-winterspring.guide');
 	const stepOf = (what, pred) => list[at(list, what, pred)].s;
 	const loop = [
@@ -3251,14 +3251,18 @@ test("Un'Goro Crater (Alliance 49-50): the written grind comes after Marshal's R
 // 43-44. The level-45 grind came first, on the Feral Scar yetis (43-45), and the Rage Scar yetis' hides after it. Level
 // tidy 0.4.0: the Rage Scar yetis (46-49) are still two or more over the 45 player there, so Improved Quality and the
 // Pristine Yeti Hide are left out: the guide never sends you to them.
-test("Bennistrov's report (#1999): Feralas never sends you to the Rage Scar yetis", { skip }, () => {
+test("Bennistrov's report (#1999): Feralas never grinds on Rage Scar yetis and keeps Improved Quality (7733) on outer 46-47 yetis after 46+", { skip }, () => {
 	const list = goals('forever/alliance/40-50/03-feralas.guide');
 	const at45 = list.findIndex(({ goal }) => goal.t === 'level' && goal.level >= 45);
 	assert.ok(at45 >= 0, 'a level-45 grind');
-	const rageScar = new Set([5296, 5297, 5299]); // Rage Scar Yeti 46, Ferocious Rage Scar 47, Elder Rage Scar 48
-	const onRageScar = ({ goal }) => (goal.t === 'level' && rageScar.has(goal.grind)) || (goal.t === 'kill' && rageScar.has(goal.npc)) ||
-		(goal.t === 'collect' && [18947, 18969].includes(goal.item)) || [7733, 7735].includes(goal.quest);
-	assert.deepEqual(list.filter(onRageScar).map(({ goal }) => `${goal.t} ${goal.quest || goal.item || goal.npc || goal.grind}`), [], 'no Rage Scar work');
+	const rageScar = new Set([5296, 5297, 5299]);
+	assert.ok(!list.some(({ goal }) => goal.t === 'level' && rageScar.has(goal.grind)), 'never grinds on Rage Scar yetis');
+	assert.ok(!list.some(({ goal }) => goal.quest === 7735 || (goal.t === 'collect' && goal.item === 18969)), 'no Pristine Yeti Hide (7735) requirement');
+	const c7733 = at(list, 'collect 18947 (7733)', (g) => g.t === 'collect' && g.quest === 7733 && g.item === 18947);
+	const t2871 = at(list, 'turnin 2871', is('turnin', 2871));
+	assert.equal(list[c7733].goal.npc, 5296, '7733 targets only outer Rage Scar Yetis (5296, 46-47)');
+	assert.ok(list[c7733].goal.x && list[c7733].goal.x < 53, '7733 pinned to western outer ridge away from Elder Rage Scars');
+	assert.ok(c7733 > t2871, '7733 runs after Isle of Dread when the player is 46+');
 });
 
 
@@ -4099,7 +4103,7 @@ describe('alliance-40-50 route rework', () => {
 		assert.equal(list[c97617].s, k739.s, 'remaining Unstudied Artifacts finished on the Agmond\'s End step');
 	});
 
-	test('03-feralas: takes 95219 and 2741 egg, runs Darnassus then Isle of Dread after Thalanaar', { skip }, () => {
+	test('03-feralas: takes 95219, 2741 egg, and 7733 (after Isle of Dread at 46+), runs Darnassus then Isle of Dread after Thalanaar', { skip }, () => {
 		const list = goals('forever/alliance/40-50/03-feralas.guide');
 		at(list, 'turnin 95219', is('turnin', 95219));
 		at(list, 'collect 8564 (Hippogryph Egg)', (g) => g.t === 'collect' && g.item === 8564);
@@ -4107,6 +4111,10 @@ describe('alliance-40-50 route rework', () => {
 		const hearth = at(list, 'hearth Feathermoon Stronghold', (g) => g.t === 'hearth' && /Feathermoon/.test(g.location || g.home || g.text || JSON.stringify(g)));
 		const shalz = at(list, 'collect 2870', (g) => g.t === 'collect' && g.quest === 2870);
 		assert.ok(t2972 < hearth && hearth < shalz, 'Darnassus -> hearth Feathermoon -> Isle of Dread');
+		const a7733 = at(list, 'accept 7733', is('accept', 7733));
+		const c7733 = at(list, 'collect 18947 (7733)', (g) => g.t === 'collect' && g.quest === 7733 && g.item === 18947);
+		const t7733 = at(list, 'turnin 7733', is('turnin', 7733));
+		assert.ok(a7733 < shalz && shalz < c7733 && c7733 < t7733, '7733 accepted at Pratt, collected after Isle of Dread, turned in before Thalanaar');
 	});
 
 	test('04-tanaris: cuts Auberdine/Darnassus cross-continent leg, adds 1183/1186/2741/97536/95753/2944/95296 chain, removes 47.06 grind', { skip }, () => {
@@ -4146,10 +4154,18 @@ describe('alliance-40-50 route rework', () => {
 		assert.ok(!(a7729.step.when || []).some((p) => p.k === 'group'), 'Culling the Competition (7729) runs solo');
 	});
 
-	test('07-un-goro-crater: cuts Ratchet bounce for 3444 and adds The Stone Watcher (2954)', { skip }, () => {
+	test('07-un-goro-crater: cuts Ratchet bounce for 3444, adds 2954 and pylons 4285/4287, lowers hold to 49.5', { skip }, () => {
 		const list = goals('forever/alliance/40-50/07-un-goro-crater.guide');
 		assert.ok(!list.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), 'no Theramore -> Ratchet bounce');
 		assert.ok(!list.some(({ goal }) => goal.quest === 3444), '3444 deferred to 50-60/03-winterspring');
 		at(list, 'turnin 2954', is('turnin', 2954));
+		const t4284 = at(list, 'turnin 4284', is('turnin', 4284));
+		const i4285 = at(list, 'interact 164955 (4285)', (g) => g.t === 'interact' && g.quest === 4285 && g.oi === 1);
+		const i4287 = at(list, 'interact 164957 (4287)', (g) => g.t === 'interact' && g.quest === 4287 && g.oi === 1);
+		const t4285 = at(list, 'turnin 4285', is('turnin', 4285));
+		const t4287 = at(list, 'turnin 4287', is('turnin', 4287));
+		assert.ok(t4284 < i4285 && i4285 < i4287 && i4287 < t4285 && t4285 < t4287, '4284 -> Northern Pylon -> Eastern Pylon -> turnins');
+		const hold = list.find(({ goal }) => goal.t === 'level');
+		assert.ok(hold && hold.goal.level === 49 && Math.abs((hold.goal.frac || 0) - 0.5) < 0.01, 'final Un\'Goro hold set to 49.5');
 	});
 });

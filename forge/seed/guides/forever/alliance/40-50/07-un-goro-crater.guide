@@ -5,7 +5,7 @@ faction Alliance
 levels 49-50
 zone Un'Goro Crater
 next forever/alliance/50-60/01-burning-steppes
-pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54.
+pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54.
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
@@ -32,7 +32,10 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # and Broken Pillar pass instead of bouncing Theramore -> Ratchet -> Gadgetzan here for a single click.
 # The Borrower (2941) and The Super Snapper FX (2944) now run on 40-50/04-tanaris and 40-50/05-the-hinterlands; this
 # guide keeps a conditional Gadgetzan turn-in for characters arriving with 2941.
-# Added here: The Stone Watcher (2954, Uldum Pedestal just south of Thistleshrub Valley, non-combat).
+# Added here: The Stone Watcher (2954, Uldum Pedestal just south of Thistleshrub Valley, non-combat), plus The Northern
+# Pylon (4285) and The Eastern Pylon (4287) moved from 50-60/03-winterspring after turning in Crystals of Power (4284):
+# both are non-combat clicks along the northern/eastern rim, leaving The Western Pylon (4288) and Making Sense of It
+# (4321) for the second Un'Goro visit. Final top-up hold lowered to 49.5 to match 50-60/01's Azshara opening.
 
 step Fly to Menethil Harbor
   skipto un-goro when !onquest 82,623,2605,2941,3362,5863
@@ -202,12 +205,31 @@ step Lakkari Tar Pits
 
 step Marshal's Refuge
   turnin 4284                         -- J.D. Collie, below ground
+  accept 4285                         -- J.D. Collie, below ground: Northern Pylon
+  accept 4287                         -- J.D. Collie, below ground: Eastern Pylon
+  note Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55.
   turnin 4141                         -- Muigin
   accept 4142                         -- For Gregan Brewspewer in Feralas: keep it
   turnin 4503                         -- Shizzle
 
-step Level 50
-  when level<50
-  tip Still short of level 50 after the refuge's hand-ins? The next guide opens in Ironforge with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater.
+step Northern Pylon
+  zone Un'Goro Crater
+  tip Ride east from Marshal's Refuge along the northern ridge to the Northern Crystal Pylon. Give the Pterrordax (50-52) space as you click it.
+  interact 164955 quest 4285.1
+
+step Eastern Pylon
+  zone Un'Goro Crater
+  tip Follow the eastern rim south-east above the jungle to the Eastern Crystal Pylon.
+  interact 164957 quest 4287.1
+
+step Marshal's Refuge
+  zone Un'Goro Crater
+  tip Ride back to J.D. Collie in the cave at Marshal's Refuge.
+  turnin 4285                         -- J.D. Collie, below ground
+  turnin 4287                         -- J.D. Collie, below ground
+
+step Level 49.5
+  when level<49.5
+  tip Still short of level 49.5 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater.
   goto 56.6,35.0 map 1449 "Bloodpetal Thresher"
-  level 50 grind 6511                  -- grind on Bloodpetal Thresher
+  level 49.5 grind 6511                -- grind on Bloodpetal Thresher
