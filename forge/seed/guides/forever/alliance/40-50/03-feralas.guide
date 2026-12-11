@@ -14,8 +14,10 @@ con Boats to and from the island
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Rise of the Silithid (4267), From Port to Port (95219, Friz's delivery from the Riverglades), and the
-# Hippogryph Egg pickup for The Super Egg-O-Matic (2741, handed in at the Egg-O-Matic in Gadgetzan on 40-50/04).
+# Added here: Rise of the Silithid (4267), From Port to Port (95219, Friz's delivery from the Riverglades), the
+# Hippogryph Egg pickup for The Super Egg-O-Matic (2741, handed in at the Egg-O-Matic in Gadgetzan on 40-50/04), and
+# Pratt's Improved Quality (7733, run after Isle of Dread at 46+ on the outer western Rage Scar Yetis 46-47 at 52.4,29.7,
+# clear of the inner-cave Elder Rage Scars 48-49).
 # Order: the Isle of Dread (2870, Lord Shalzaru 47) runs after the eastern mainland loop so you face him at 46+, not 45.
 # Rut'theran Village and Darnassus (2939-2941, 2972, 4267, 3661) now run at the end of this guide from Feathermoon
 # Stronghold, hearthing straight back to Feathermoon before Thalanaar: this removes the cross-continent detour from
@@ -26,7 +28,7 @@ con Boats to and from the island
 # the 50-60 Feralas stop at about 56; it needs level 46.
 # Left out: Lonebrow's Journal (1100). The Giant Guardian (2844) and Wandering Shay (2845) come on the later Feralas stop (50-60/04).
 # Left out: Zorbin's Zapped Giants and Fuel for the Zapping (7003, 7721; Sea Elementals and zapped giants 47-49, elite
-# giants around them) and Pratt's Improved Quality and Pristine Yeti Hide (7733, 7735; Rage Scar yetis 46-49, #1999).
+# giants around them) and Pristine Yeti Hide (7735; rare drop from Rage Scar yetis).
 # Since the Riverglades and Shen'dralas joined the route, players arrive here at about 46: Lord Shalzaru (47) and the
 # Gordunni (44-46) are done on the guide's own loop again.
 
@@ -121,7 +123,7 @@ step Feathermoon Stronghold
   turnin 4130                         -- Ginro Hearthkindle
   accept 4131
   turnin 2821                         -- Pratt McGrubben
-  note Pratt's next order, Improved Quality, wants Rage Scar hides from yetis of 46-49: skip it.
+  accept 7733                         -- Pratt McGrubben: Rage Scar Yeti hides wait for the end of this guide, at 46+
 
 step Fly to Thalanaar
   when taxi "Thalanaar"
@@ -306,6 +308,25 @@ step Feathermoon Stronghold
   turnin 2870                         -- Latronicus Moonspear
   accept 2871
   turnin 2871                         -- Vestia Moonspear
+
+step Boat to The Forgotten Coast
+  zone Feralas
+  tip Take the boat back to the Forgotten Coast and ride north-east to the outer western ridge of Rage Scar Hold for Pratt's hides.
+  goto 31.0,39.8 "Boat to The Forgotten Coast"
+
+step Rage Scar Hold
+  zone Feralas
+  tip Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell.
+  collect 18947 quest 7733 npc 5296 @52.4,29.7 map 1444 -- Rage Scar Yeti Hide
+
+step Boat to Feathermoon Stronghold
+  zone Feralas
+  goto 43.3,42.7 "Boat to Feathermoon Stronghold"
+
+step Pratt McGrubben
+  zone Feralas
+  tip Pratt McGrubben stands right beside the flight master on Sardor Isle.
+  turnin 7733                         -- Pratt McGrubben
 
 step Angelas Moonbreeze
   when level>=46

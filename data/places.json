@@ -3809,6 +3809,25 @@
 					"ref": "Stonevault Bonesnapper (2893) spawn at 47.3,69.9 drops Unstudied Artifact (278402) in data/forever/items.json; 107.2 yd from nearest Zaricotl (2931) point."
 				}
 			]
+		},
+		{
+			"id": "al4050-7733-outer-ridge",
+			"faction": "Alliance",
+			"quest": 7733,
+			"objective": 1,
+			"at": {
+				"map": 1444,
+				"x": 52.4,
+				"y": 29.7,
+				"frame": "era"
+			},
+			"note": "Rage Scar Hold: pin Improved Quality to the outer western Rage Scar Yeti (46-47) ridge at 52.4,29.7, over 110 yards clear of the inner-cave Elder Rage Scars (48-49).",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "Rage Scar Yeti (5296, level 46-47) spawns at 52.38,29.74 and 51.80,30.79 in data/forever/npcs.json; 113.2 yd from nearest Elder Rage Scar (5297, 48-49)."
+				}
+			]
 		}
 	]
 }
