@@ -914,7 +914,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- one line (psSubs: then "No safe veins yet  ·  from level 8", the zone left to the tooltip, then "No safe veins
 	-- yet"); a water the rank still keeps: from which skill.
 	local function areaSafeTexts(areas)
-		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
+		if areas.skillFrom then return { format(areas.verb == "skin" and L["Beasts open at Skinning %d"] or L["A water opens at Fishing %d"], areas.skillFrom) } end
 		local none = areas.pair and L["No safe herbs or veins yet"] or areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
 		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
 		if not areas.safeZone then return { level, none } end

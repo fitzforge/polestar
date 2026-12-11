@@ -896,7 +896,7 @@ function KC.Areas(s, gi, goal)
 	local kindLine = KC.KIND_LINE[verb]
 	for _, e in ipairs(list) do e.kinds = kindLine and KC.AreaKinds(kindLine, cands[e.i], v.pair) or nil end
 	-- `pair`: a paired gathering step's areas, which hold both skills' veins and herbs (Engine.AreaChoices).
-	return { verb = verb, pair = v.pair, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, out = out, what = item and itemName(item) or nil,
+	return { verb = verb, pair = v.pair, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, skillFrom = #list == 0 and v.skillFrom or nil, out = out, what = item and itemName(item) or nil,
 		step = s, goalIndex = gi }
 end
 

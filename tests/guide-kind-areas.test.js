@@ -155,6 +155,11 @@ emit(rows("areas"))`)[0].sub;
 	assert.equal(sub('herb', 'Mulgore'), 'No safe herbs yet  ·  Mulgore from level 8');
 	assert.equal(sub('skin', 'Durotar'), 'No safe beasts yet  ·  Durotar from level 8');
 	assert.equal(sub('mine'), 'No safe veins yet  ·  from level 8', 'no zone: the level alone');
+	const skillSub = (verb, skill) => run(`w.setLevel(50); AREAS = { verb = "${verb}", list = {}, skillFrom = ${skill} }`, `GF.frame:SetWidth(900)
+at(1)
+emit(rows("areas"))`)[0].sub;
+	assert.equal(skillSub('fish', 75), 'A water opens at Fishing 75');
+	assert.equal(skillSub('skin', 240), 'Beasts open at Skinning 240');
 });
 
 test('none safe yet at the narrowest window: the line keeps to one line and its lead, giving up the zone (left to the tooltip), then the level', () => {
