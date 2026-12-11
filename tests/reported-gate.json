@@ -2205,7 +2205,10 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_rows_and_the_mark_take_the_buttons_page_look_and_a_skin_s_action_button_hook" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_preview_rows_and_their_models_keep_the_page_s_opacity_with_the_buttons_at_0_5753" }
 		] },
-		"5880": {"same": 5753}
+		"5880": {"same": 5753},
+		"5945": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quests.rs", "test": "a_mob_whose_objective_line_does_not_name_it_reads_as_the_quest_log_words_it_not_kill_5945" }
+		] }
 	},
 	"seedDrift": {
 		"forever/alliance/dwarf/01-dun-morogh.guide: Tom's report: the arrow reaches the Grizzled Den (Frosthowl) through its mouth at 42.57,54.68": "The guides-reported case for the Grizzled Den's mouth (tests/guides-reported-routes.test.js CAVES, the 0.4.0 level tidy) now takes Frosthowl's fish on the shipments' one visit through the same mouth; the seed still asserts the earlier second visit from Brewnall.",
