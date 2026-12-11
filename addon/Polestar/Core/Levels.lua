@@ -171,6 +171,7 @@ function Levels.Run(entries, p, start)
 			elseif level < MAX_LEVEL then
 				-- One kill at a time: a level gained on the way lowers the rest.
 				for _ = 1, e.n do
+					if level >= MAX_LEVEL then break end
 					local one = mobXP(level, e.mob or level, e.elite)
 					s.kills, s.killXP = s.kills + 1, s.killXP + one
 					gain(one)
