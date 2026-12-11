@@ -363,6 +363,27 @@ step Train Expert Alchemy
 step Learn Elixir of Fire Power
   learn 7845 npc 4160,259585,4611
 
+step Get 30 Firefin Snapper
+  when !has 6371 x30
+  tip For 15 Fire Oils, if yours are gone.
+  auction 6359 x30
+
+step Buy 15 Empty Vials
+  when !has 6371 x30
+  tip For 15 Fire Oils, if yours are gone.
+  buy 3371 x15 nearest
+
+step Learn Fire Oil
+  when !has 6371 x30
+  when !knows 7837
+  tip Taught at 130, earlier in the guide.
+  learn 7837 npc 4160,259585,4611
+
+step Craft 15 Fire Oils
+  when !has 6371 x30
+  tip Only if the ones made earlier are gone.
+  craft 7837 x15
+
 step Craft 15 Elixirs of Fire Power until 165
   craft 7845 until 165
 
@@ -652,6 +673,27 @@ step Get 44 Sungrass
   area Feralas "Lower Wilds" lvl 40 count 7 lap 674 yield 4.7 items 8838,3358 only Horde respawn 300 nodes "Sungrass" at 79.3,49.5 85.7,45.2 85.5,36.8 76.2,30.4 74.4,29.9 71.0,34.4 70.0,38.2 69.4,41.6
   area The Hinterlands "Hiri'watha" lvl 42 count 3 lap 315 yield 3.2 items 8838,3821 only Horde respawn 300 nodes "Sungrass" at 31.4,67.9 34.6,63.8 29.0,57.2 26.1,60.9 26.4,63.2 27.4,67.5
   auction 8838 x44
+
+step Get 44 Stonescale Eel
+  when !has 13423 x88
+  tip For 44 Stonescale Oils, if yours are gone.
+  auction 13422 x44
+
+step Buy 44 Leaded Vials
+  when !has 13423 x88
+  tip For 44 Stonescale Oils, if yours are gone.
+  buy 3372 x44 nearest
+
+step Learn Stonescale Oil
+  when !has 13423 x88
+  when !knows 17551
+  tip Taught at 250, earlier in the guide.
+  learn 17551 npc 7948,259585,1386
+
+step Craft 44 Stonescale Oils
+  when !has 13423 x88
+  tip Only if the ones made earlier are gone.
+  craft 17551 x44
 
 step Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
   when !knows 17554

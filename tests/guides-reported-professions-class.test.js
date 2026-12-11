@@ -1519,3 +1519,15 @@ test("forever/class/rogue/poisons-alliance.guide: both ways through Klaven's Tow
 		assert.doesNotMatch(text, /70-75/, `${step.title} no longer says 70-75`);
 	}
 });
+
+// #5888: The Eye of Bhossca (Rogue class quest) asked players to equip the Scarlet Initiate's Uniform (210955) without
+// first looting it from the Supply Locker (412147) in the stables behind the Scarlet Monastery.
+test("forever/class/rogue/the-eye-of-bhossca.guide: loots the Scarlet Initiate's Uniform before equipping it (#5888)", { skip }, () => {
+	const list = goals('forever/class/rogue/the-eye-of-bhossca.guide');
+	const loot = list.findIndex(({ goal }) => goal.t === 'collect' && goal.item === 210955);
+	const equip = list.findIndex(({ goal }) => goal.t === 'equip' && goal.item === 210955);
+	assert.ok(loot >= 0, 'has a collect goal for Scarlet Initiate\'s Uniform (210955)');
+	assert.equal(list[loot].goal.map, 1420, 'collect goal resolves to Tirisfal Glades (1420)');
+	assert.ok(equip > loot, 'equip comes after collecting the Scarlet Initiate\'s Uniform');
+});
+
