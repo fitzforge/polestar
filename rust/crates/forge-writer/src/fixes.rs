@@ -477,7 +477,7 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 			while from > body.start && has_keyword(&lines[from - 1], "goto") {
 				from -= 1;
 			}
-			// The adjacent points already satisfy a path when no map comparison is possible.
+			// The adjacent points already satisfy a path when no map check is possible.
 			let adjacent_matches = || {
 				let old = lines[from..i].iter().filter_map(|l| typed_point(l)).collect::<Vec<_>>();
 				old.len() == pts.len() && old.iter().zip(&pts).all(|(a, b)| close(*a, *b)) && typed_point(&lines[i]).is_none()
