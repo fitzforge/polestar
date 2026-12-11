@@ -22,7 +22,8 @@ next forever/50-60/mount-hyjal
 # Left out: Felstone Field Cauldron (5218), Dalson's Tears Cauldron (5221), Writhing Haunt Cauldron (5224).
 # Left out: Glyphed Oaken Branch (4986: for Darnassus, which the route has left), Mold Rhymes With... (5538: Gadgetzan
 # and Un'Goro are behind the route), Good Luck Charm (5050: back to Janice from Stormwind), Hameya's Plea (6024:
-# Infiltrator Hameya is level 60), Bolvar's chain (6182-6186: requires a mid-Plaguelands Stormwind round trip).
+# Infiltrator Hameya is level 60), Bolvar's chain (6182-6186: requires a mid-Plaguelands Stormwind round trip, and
+# Marris Stead's level 58-59 Blighthounds are too high at 54-55 with no later Eastern Plaguelands pass).
 # Alas, Andorhal (211: Araj the Summoner is a level 61 elite) and Davil's Libram (Heroes of Darrowshire, 5168: elite
 # Scarlet Paladins and level 63 High Clerists) are group steps.
 
@@ -439,16 +440,6 @@ step Plaguewood: kill these as you meet them
   kill 8598 quest 5542.3              -- Frenzied Plaguehound
   collect 13853 quest 5544.1          -- Slab of Carrion Worm Meat
 
-step The Marris Stead
-  when onquest 6185
-  zone Eastern Plaguelands
-  tip Ride south-west to the Marris Stead, north-west of Darrowshire. The three agents' remains are bone outlines on the ground: one by the road south of the farm, one on the hill east of the house, one on the mound in front of it.
-  tip Careful: Nathanos Blightcaller (level 62 elite) and his elite hounds stand in front of the house: take the remains on the mound from the side and do not pull him. You don't have to fight him.
-  collect 16003 quest 6185.1          -- SI:7 Insignia (Rutger)
-  collect 16002 quest 6185.3          -- SI:7 Insignia (Turyen)
-  collect 16001 quest 6185.2          -- SI:7 Insignia (Fredo)
-  complete 6185 @22.49,63.58 map 1423 live -- Close enough to see the Blightcaller in front of the house
-
 step Tirion Fordring
   zone Eastern Plaguelands
   tip Cross the river west to Tirion's hut.
@@ -655,28 +646,11 @@ step Chillwind Camp: Final hand-ins
   turnin 5537                         -- Alchemist Arbington
   note Arbington's next task goes to Gadgetzan, behind the route now: skip it.
 
-step Flint Shadowmore
-  when onquest 6185
-  zone Western Plaguelands
-  turnin 6185                         -- Flint Shadowmore
-  accept 6186                         -- Highlord Bolvar in Stormwind, on the way out of this guide
-
-step Flint Shadowmore: The Blightcaller Cometh
-  when turnedin 6185
-  when available 6186
-  zone Western Plaguelands
-  accept 6186                         -- Highlord Bolvar in Stormwind, on the way out of this guide
-
 step Fly to Stormwind
   zone Western Plaguelands
   goto 42.9,85.0 "Chillwind Camp flight master"
   fly "Stormwind"
   zone Stormwind City
-
-step Stormwind City
-  when onquest 6186
-  zone Stormwind City
-  turnin 6186                         -- Highlord Bolvar Fordragon, in Stormwind Keep
 
 step Stormwind
   zone Stormwind City

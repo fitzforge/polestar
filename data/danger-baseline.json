@@ -9945,20 +9945,6 @@
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 55.1 (0.4.4 model 55.27); Spectral Attendant 60-60 x2; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
 		},
 		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|complete 6185|elite",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "complete 6185",
-			"kind": "elite",
-			"title": "The Marris Stead",
-			"level": 56,
-			"mobs": [
-				"Nathanos Blightcaller 62-62",
-				"Blighthound 58-59"
-			],
-			"reason": "the quest's event is at the house; Careful tip in place",
-			"evidence": "the point is the quest's own event trigger (6185 objective 4, event 2726); the step says do not pull Nathanos; recordings: 28 people ran 6185, 19 completed, 2 abandoned; 22 met Nathanos hostile, 0 killed him"
-		},
-		{
 			"key": "forever/alliance/human/01-elwynn-forest.guide|kill 94864.1|elite",
 			"guide": "forever/alliance/human/01-elwynn-forest.guide",
 			"goal": "kill 94864.1",
