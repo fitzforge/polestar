@@ -706,7 +706,7 @@ fn a_current_step_with_a_complete_goal_is_not_duplicated_as_off_route_while_here
 		for _, v in ipairs(E.GetWhileHereList()) do
 			if v.quest == 42 then seen[#seen + 1] = { v.step, v.hereText } end
 		end
-		emit({ step = E.GetStep(), seen = seen })
+		emit({ step = E.GetStepIndex(), seen = seen })
 	"#);
 	assert_eq!(out["step"], 1);
 	assert_eq!(out["seen"], json!({}), "quest 42 is already on the current step: {out}");
