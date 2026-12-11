@@ -1119,23 +1119,28 @@ W.Capsule, W.Pill = capsule, capsule
 -- A small labelled capsule: level ranges, races, states. kind: "neutral" |
 -- "accent" | "success" | "warning" (the release stage) | "dungeon" (group
 -- content) | "experimental" (one of Polestar's experimental guides: its own
--- purple, the `experimental` token of every look).
+-- purple, the `experimental` token of every look). scale: its height,
+-- padding and text against the usual chip's (a tight row: 0.75).
 W.CHIP_H = 20
-function W.Chip(parent)
+function W.Chip(parent, scale)
 	local c = CreateFrame("Frame", nil, parent)
-	c:SetHeight(W.CHIP_H)
-	c.Bg = capsule(c, 40, W.CHIP_H)
+	c.psScale = scale or 1
+	local h = W.CHIP_H * c.psScale
+	c:SetHeight(h)
+	c.Bg = capsule(c, 40, h)
 	c.Bg:SetAllPoints(c)
 	c.Text = W.Text(c, "caption", "textDim")
+	if scale then Theme.SetFontScale(c.Text, scale) end
 	c.Text:SetPoint("CENTER", c, "CENTER", 0, 0)
 	return c
 end
 
 function W.SetChip(c, text, kind)
 	c.Text:SetText(text)
-	local w = floor(c.Text:GetStringWidth() + 18 + 0.5)
+	local k = c.psScale or 1
+	local w = floor(c.Text:GetStringWidth() + 18 * k + 0.5)
 	c:SetWidth(w)
-	c.Bg:SetSize(w, W.CHIP_H)
+	c.Bg:SetSize(w, W.CHIP_H * k)
 	if kind == "accent" then
 		local r, g, b = Theme.Accent()
 		c.Bg:SetColor(r, g, b, 0.16)
