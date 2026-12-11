@@ -40,10 +40,10 @@ QS.ROWS = {
 	{ kind = "slider", key = "ui.opacity", label = L["Opacity"], min = 0.3, max = 1, step = 0.05, format = percent,
 		help = L["The whole guide window, text included."] },
 	{ kind = "toggle", key = "nav.arrow", label = L["Arrow"], help = L["Points to the current goal."] },
-	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Accepts the guide's quests when you talk to their givers."] },
-	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Hands in the guide's quests when you talk to their NPCs."] },
+	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Accepts the guide's quests when you talk to their givers."], fullOnly = true },
+	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Hands in the guide's quests when you talk to their NPCs."], fullOnly = true },
 	{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"],
-		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] },
+		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."], fullOnly = true },
 	{ kind = "toggle", key = "nav.routeLines", label = L["Route lines"], help = L["The way to the goal on the world map and the minimap."] },
 }
 
@@ -197,7 +197,27 @@ end
 
 -- The panels' buttons that show (each panel's shown()), then All settings…,
 -- under the rows; the popover's height follows.
+local function layoutMainRows()
+	local lite = ns.LiteMode and ns.LiteMode()
+	if pop.LiteBadge then pop.LiteBadge:SetShown(lite and true or false) end
+	local y = W.CARD_HEADER + 1
+	for _, c in ipairs(QS.ROWS) do
+		local w = c.key and pop.rows[c.key]
+		if w then
+			local show = not (lite and c.fullOnly)
+			w:SetShown(show)
+			if show then
+				w:ClearAllPoints()
+				w:SetPoint("TOPLEFT", pop, "TOPLEFT", 0, -y)
+				y = y + W.LayoutRow(w, WIDTH)
+			end
+		end
+	end
+	pop.psRowsY = y
+end
+
 local function placeFoot()
+	layoutMainRows()
 	local y = pop.psRowsY
 	for _, id in ipairs(panelOrder) do
 		local p = panels[id]
@@ -249,6 +269,35 @@ local function build()
 	local y
 	pop, y = popover("PolestarQuickSettings", L["Quick settings"], QS.ROWS)
 	pop.psRowsY = y
+	-- Compact clickable "Lite Mode" pill beside the header while Lite Mode is
+	-- active; hidden in Full Mode. Clicking jumps to Setup > General.
+	local badge = CreateFrame("Button", nil, pop)
+	badge:SetHeight(W.CHIP_H)
+	badge:SetPoint("RIGHT", pop, "TOPRIGHT", -12, -floor(W.CARD_HEADER / 2))
+	badge.Chip = W.Chip(badge)
+	badge.Chip:SetAllPoints(badge)
+	local function paintBadge(self)
+		local w = W.SetChip(self.Chip, L["Lite Mode"], "accent")
+		self:SetWidth(w)
+		local r, g, b = Theme.Accent()
+		self.Chip.Bg:SetColor(r, g, b, self.psHover and 0.28 or 0.16)
+	end
+	W.Painter(badge, paintBadge)
+	badge:SetScript("OnEnter", function(self)
+		self.psHover = true
+		paintBadge(self)
+		W.Tooltip(self, "ANCHOR_RIGHT", L["Lite Mode"], { L["Lite Mode is active. Click to switch to Full Mode."] })
+	end)
+	badge:SetScript("OnLeave", function(self)
+		self.psHover = nil
+		paintBadge(self)
+		W.HideTooltip(self)
+	end)
+	badge:SetScript("OnClick", ns.Hook("click QuickSettings LiteBadge", function()
+		QS.Hide()
+		if UI.ShowOptions then UI.ShowOptions("language") else ns.Fire("SHOW_OPTIONS", "language") end
+	end))
+	pop.LiteBadge = badge
 	-- All settings…: the settings window, where everything else is.
 	local all = W.Button(pop, L["All settings\226\128\166"], function()
 		QS.Hide()
@@ -256,6 +305,7 @@ local function build()
 	end, { width = WIDTH - 32 })
 	pop.All = all
 	placeFoot()
+	ns.On("MODE_CHANGED", function() if pop then placeFoot() end end)
 	-- A click anywhere else closes it.
 	local catcher = CreateFrame("Button", nil, ns.UIParent)
 	catcher:SetAllPoints(UIParent)
@@ -320,7 +370,7 @@ function QS.Rows() return pop and pop.rows or {} end
 -- frame's global name), title, rows (as QS.ROWS, or a function giving them,
 -- read when it is first shown), all = fn (its foot's All settings…), noReset
 -- (its rows show no reset to default) }. The group finder's panel cog is one
--- (Polestar_GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
+-- (GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
 -- Toggle(anchor), Rows }
 function QS.New(opts)
 	local f

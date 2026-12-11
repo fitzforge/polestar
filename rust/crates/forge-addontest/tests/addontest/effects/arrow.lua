@@ -18,6 +18,12 @@ return {
 	probes = {
 		["nav.arrow"] = function() return A.frame:IsShown() end,
 		["nav.arrowStyle"] = { value = "flat", probe = function() return { A.GetStyle(), A.sheet:IsVisible(), A.body:IsVisible() } end },
+		-- The arrow in Halo's skin while the windows keep Polestar's: Halo's dart (the style "skin" takes), the windows untouched.
+		["nav.arrowTheme"] = { value = "halo", with = { ["ui.skin"] = "polestar" },
+			probe = function() return { A.GetStyle(), A.dart:IsVisible(), Polestar.Theme.SkinId() } end },
+		-- Graphite's text on the arrow while the windows keep Dusk.
+		["nav.arrowScheme"] = { value = "graphite", with = { ["ui.scheme"] = "dusk" },
+			probe = function() return { textColour(A.distText), Polestar.Theme.SchemeKey() } end },
 		["nav.arrowScale"] = function() return A.frame:GetScale() end,
 		["nav.arrowColor"] = function() return { rgba(A.body), rgba(A.sheet) } end,
 		["nav.arrowAlpha"] = function() return A.frame:GetAlpha() end,

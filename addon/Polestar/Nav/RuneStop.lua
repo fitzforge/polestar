@@ -118,7 +118,7 @@ end
 function RuneStop.Pick()
 	if not survey then return nil end
 	local T, C = Nav.travel, ns.Compat
-	if ns.Get("behavior.whileHere") == false or ns.Get("behavior.whileHereVendors") == false then return nil end
+	if (ns.LiteMode and ns.LiteMode()) or ns.Get("behavior.whileHere") == false or ns.Get("behavior.whileHereVendors") == false then return nil end
 	if T.teleportsBarred or Nav.Trip() or (InCombatLockdown and InCombatLockdown()) then return nil end
 	if Nav.GetTarget() ~= survey.target then return nil end
 	local legs, ci = Nav.GetRoute()

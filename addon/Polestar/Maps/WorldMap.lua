@@ -136,7 +136,7 @@ local function layoutLabels(rec)
 	rec.used = 0
 	local mapID = rec.view.mapID
 	local info = mapInfo(mapID)
-	if not (info and info.mapType == CONTINENT and ns.Get("maps.zoneLevels") and C_Map.GetMapRectOnMap) then
+	if not (info and info.mapType == CONTINENT and not (ns.LiteMode and ns.LiteMode()) and ns.Get("maps.zoneLevels") and C_Map.GetMapRectOnMap) then
 		hideLabels(rec, 1)
 		return
 	end
@@ -314,7 +314,7 @@ end
 -- The bar sits on the map frame, outside the view's frame: it goes while
 -- Polestar is hidden by asking.
 local function barWanted()
-	return (ns.Get("maps.coords") or ns.Get("maps.zoneLevels")) and not ns.Hidden()
+	return not (ns.LiteMode and ns.LiteMode()) and (ns.Get("maps.coords") or ns.Get("maps.zoneLevels")) and not ns.Hidden()
 end
 
 local function buildBar(rec)

@@ -2456,6 +2456,7 @@ fn no_dungeon_line_when_none_fits_the_level_one_cannot_be_entered_or_the_dungeon
 		Polestar.Set("dungeons.enabled", true); out.dungeonsOn = said()
 		uistub.player.level = 25
 		stub.fire("PLAYER_LEVEL_UP", 25)
+		stub.advance(1)
 		out.past = said()
 		emit(out)"#
 	));
@@ -2520,9 +2521,70 @@ fn the_dungeon_line_is_worked_out_once_per_step_and_level_not_at_each_repaint() 
 		local kib = collectgarbage("count") - k0
 		uistub.player.level = 21
 		stub.fire("PLAYER_LEVEL_UP", 21)
-		emit({{ first = first, after = after, kib = kib < 1, onUpdate = dungeonLine():GetScript("OnUpdate") ~= nil, levelUp = n.list }})"#
+		local syncLevelUp = n.list
+		stub.advance(1)
+		emit({{ first = first, after = after, kib = kib < 1, onUpdate = dungeonLine():GetScript("OnUpdate") ~= nil, syncLevelUp = syncLevelUp, levelUp = n.list }})"#
 	));
-	assert_eq!(out[0], json!({ "first": { "list": 1, "plan": 1, "line": WC_LINE }, "after": { "list": 1, "plan": 1 }, "kib": true, "onUpdate": false, "levelUp": 2 }));
+	assert_eq!(out[0], json!({ "first": { "list": 1, "plan": 1, "line": WC_LINE }, "after": { "list": 1, "plan": 1 }, "kib": true, "onUpdate": false, "syncLevelUp": 1, "levelUp": 2 }));
+}
+
+// #4082: PLAYER_LEVEL_UP must not synchronously run DungeonToast grind-line refills inside the
+// level-up burst frame, back-to-back level-ups coalesce into one refill and one heads-up check,
+// and checkSoon reuses the completed candidate list without running DT.Candidates a second time.
+#[test]
+fn level_up_defers_grind_refill_coalesces_back_to_back_dings_and_skips_duplicate_candidates_pass() {
+	let out = run(&format!(
+		r#"{GRIND}
+		Polestar.Codex.Load()
+		grindGuide("t/grind")
+		show("t/grind")
+		local Dg = Polestar.Dungeons
+		local list, cands = Dg.List, DT.Candidates
+		local n = {{ list = 0, cands = 0, levels = {{}} }}
+		Dg.List = function(...) n.list = n.list + 1 return list(...) end
+		DT.Candidates = function(lvl, mode, qid)
+			n.cands = n.cands + 1
+			n.levels[#n.levels + 1] = lvl
+			return cands(lvl, mode, qid)
+		end
+		-- Enable Nav budget path so checkSoon exercises the WithKept -> Candidates pass.
+		Polestar.Nav = {{
+			EstimateKnown = function() return true end,
+			EstimateTravel = function(from, to) return Polestar.DirectTravelCost(from, to) end,
+		}}
+		-- Two back-to-back dings (19 -> 20, 0.2s apart): neither runs DungeonToast synchronously.
+		uistub.player.level = 19
+		stub.fire("PLAYER_LEVEL_UP", 19)
+		local afterFirstSync = {{ list = n.list, cands = n.cands }}
+		stub.advance(0.2)
+		uistub.player.level = 20
+		stub.fire("PLAYER_LEVEL_UP", 20)
+		local afterSecondSync = {{ list = n.list, cands = n.cands }}
+		-- After the 0.6s grind debounce (at t=0.8s): one coalesced grind refill, still before the 1.5s toast.
+		stub.advance(0.6)
+		local afterGrind = {{ list = n.list, cands = n.cands, line = said() }}
+		-- After the 1.5s toast delay from the second ding: one coalesced toast check at level 20,
+		-- and DT.Candidates runs only once (no duplicate second pass inside DT.Check).
+		stub.advance(2.0)
+		local ct = Polestar.UI.ClassToast
+		emit({{
+			afterFirstSync = afterFirstSync,
+			afterSecondSync = afterSecondSync,
+			afterGrind = afterGrind,
+			cands = n.cands,
+			levels = n.levels,
+			dungeon = ct.current and ct.current.dungeon or false,
+		}})"#
+	));
+	let o = &out[0];
+	assert_eq!(o["afterFirstSync"], json!({ "list": 0, "cands": 0 }), "no synchronous work on first PLAYER_LEVEL_UP: {o}");
+	assert_eq!(o["afterSecondSync"], json!({ "list": 0, "cands": 0 }), "no synchronous work on second PLAYER_LEVEL_UP: {o}");
+	assert_eq!(o["afterGrind"]["list"], 1, "grind refill ran once after debounce (coalesced): {o}");
+	assert_eq!(o["afterGrind"]["cands"], 0, "toast check has not run yet at 0.8s: {o}");
+	assert_eq!(o["afterGrind"]["line"], WC_LINE);
+	assert_eq!(o["cands"], 1, "coalesced into one toast check AND no duplicate DT.Candidates call: {o}");
+	assert_eq!(o["levels"], json!([20]), "toast check ran at the latest level (20): {o}");
+	assert_eq!(o["dungeon"], "wailing-caverns");
 }
 
 // Quests first, then the nearest givers (Fitz: "where quests start outside, prefer the dungeon whose quest givers are

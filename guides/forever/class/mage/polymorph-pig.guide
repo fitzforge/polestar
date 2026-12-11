@@ -5,28 +5,30 @@ class Mage
 folder Mage
 levels 60-60
 zone Azshara
-keywords Fragmented Magic, Archmage Xylem, Sanath Lim-yo, Warlord Krellian, Prismatic Shell, Ruins of Eldarath, Temple of Zin-Malor, Spitelash, Polymorph Clone, Polymorph, pig, Mage, class spell
+keywords Fragmented Magic, Archmage Xylem, Sanath Lim-yo, Scalebeard, Prismatic Shell, Ruins of Eldarath, Spitelash, Polymorph Clone, Polymorph, pig, Mage, class spell
 reward spell 28272 "Polymorph: Pig"
 why A new look for Polymorph: it turns the target into a pig rather than a sheep.
 
-# Archmage Xylem's level 60 pair, both factions: Warlord Krellian (9362) and
+# Archmage Xylem's level 60 pair, both factions: Scalebeard (90789) and
 # Fragmented Magic (9364), which teaches the pig Polymorph (spell 28272).
 # Level 60: the Forever beta stops at 30 until launch on 4 November, so this
 # guide is based on data, not play.
 # Sources: quests.json, npcs.json and items.json for Xylem, Sanath Lim-yo,
-# Warlord Krellian and the Polymorph Clones; travel.json for the Azshara flight
+# Scalebeard and the Polymorph Clones; travel.json for the Azshara flight
 # points; Forever's Mage class quest list
 # (data/local/quest-audit/, both unchanged), Forever's
 # quest data (quest 9364) and spell data (spell 28272: "Polymorph",
-# "Transforms the enemy into a pig"), checked 2026-10-14; the quest texts for
-# the Temple of Zin-Malor and the clones. A Classic mage class quest guide
-# (2023-11-09) places Krellian in the biggest building in the middle of
-# the Ruins of Eldarath.
+# "Transforms the enemy into a pig"), checked 2026-10-14; the quest text for
+# the clones.
+# Forever's Xylem gives Scalebeard (90789) where Classic had Warlord Krellian
+# (9362), #5843: in players' recordings (data/recorded/seen.json) 90789 and
+# 9364 count 4 players each and 9362 has no entry. Both ask for the
+# Prismatic Shell (23250); Scalebeard (npc 244188, level 55) drops it, spawning
+# around 52,48 in Azshara (Polestar_Codex npcs and items).
 # quests.json: Fragmented Magic wants 50 Polymorph Clones and hands back the
 # Prismatic Shell on accepting (sourceItem 23250). data/local/mechanics
-# (quest-steps and quest-notes, checked 2026-10-20): Krellian is level 55, not
-# elite, with guards, one spawn back in 5 1/2 minutes, the shell always drops;
-# no credit in a raid group (a party is fine); 2 to 6 clones of about 150
+# (quest-steps and quest-notes, checked 2026-10-20): no credit in a raid group
+# (a party is fine); 2 to 6 clones of about 150
 # health per sheep, which flee fast; the turtle Polymorph makes none.
 # Left out, not class quest chains: the raid and dungeon set quests Forever's
 # quest data has for mages (Zul'Gurub 8060, 8068, 8069, 8101-8104, 8189; Ahn'Qiraj
@@ -43,16 +45,16 @@ step Xylem's tower
   tip Fly to Talrendis Point (Alliance) or Valormok (Horde). Sanath Lim-yo camps below Archmage Xylem's tower, a short way east of Valormok: from the fork of Azshara's main road at the Ruins of Eldarath, head straight north to the cliffs. Dismount, and he teleports you up; a trail climbs to the Archmage at the top of the tower.
   level 60
   goto 28.1,50.1 "Sanath Lim-yo"
-  accept 9362                                 -- Archmage Xylem
+  accept 90789                                -- Archmage Xylem
 
-step Warlord Krellian
-  tip Warlord Krellian (level 55, not elite, Strike and Demoralizing Roar) hides behind his Spitelash guards in the Temple of Zin-Malor, the biggest building in the middle of the Ruins of Eldarath. He always drops the Prismatic Shell and is back 5 1/2 minutes after a kill. Leave any raid group first: a raid gets no credit, a party is fine.
-  collect 23250 quest 9362.1                  -- Prismatic Shell: Warlord Krellian
+step Scalebeard
+  tip Scalebeard (level 55) drops the Prismatic Shell; the arrow leads to where it spawns.
+  collect 23250 quest 90789.1 npc 244188      -- Prismatic Shell: Scalebeard
 
 step Archmage Xylem
   tip Back to Sanath Lim-yo and up to the tower. Xylem hands the shell back with the next quest: keep it in your bags.
   goto 28.1,50.1 "Sanath Lim-yo"
-  turnin 9362                                 -- Archmage Xylem
+  turnin 90789                                -- Archmage Xylem
   accept 9364
 
 step Polymorph Clones

@@ -387,7 +387,7 @@ local function enabled() return TR() == nil or TR().Get("dungeon", "enabled") ~=
 
 local function wanted(m)
 	if sample then return sample == "float" end
-	if not m or windowShown() then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not m or windowShown() then return false end
 	if not enabled() or ns.Hidden() then return false end
 	return TR() == nil or TR().Allowed("dungeon") ~= false
 end

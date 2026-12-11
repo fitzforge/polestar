@@ -100,7 +100,7 @@ local sort, floor = table.sort, math.floor
 
 ns.RegisterDefaults("dungeons", { enabled = true, headsUp = true }) -- headsUp: UI/DungeonToast.lua
 
-local function enabled() return ns.Get("dungeons.enabled") and true or false end
+local function enabled() return not (ns.LiteMode and ns.LiteMode()) and ns.Get("dungeons.enabled") and true or false end
 Dungeons.IsEnabled = enabled
 
 local meta

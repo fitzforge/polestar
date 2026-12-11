@@ -913,7 +913,7 @@ L["%s not installed"] = "%s не установлен"
 L["Polestar no longer uses the old folders Polestar_Guides_<language> and Polestar_Names_<language> (%s): Polestar_<language> holds both now. Close the game and delete them from Interface/AddOns."] = "Polestar больше не использует старые папки Polestar_Guides_<язык> и Polestar_Names_<язык> (%s): теперь их содержимое хранится в Polestar_<язык>. Закройте игру и удалите их из Interface/AddOns."
 L["Polestar no longer uses its %d walking map folders named Polestar_Nav_R (Polestar_Nav_R0_6_6 and the like): Polestar_Nav_EK and Polestar_Nav_Kalimdor hold those maps now. Close the game and delete the Polestar_Nav_R folders from Interface/AddOns."] = "Polestar больше не использует свои папки пеших карт Polestar_Nav_R (%d шт., например Polestar_Nav_R0_6_6): теперь эти карты хранятся в Polestar_Nav_EK и Polestar_Nav_Kalimdor. Закройте игру и удалите папки Polestar_Nav_R из Interface/AddOns."
 L["Your install is mixed or incomplete (%s). Close the game, delete every Polestar folder in Interface/AddOns and install Polestar again: with the Polestar Client, the CurseForge app, or the latest zip from GitHub Releases (not \"Source code\")."] = "Установка смешанная или неполная (%s). Закройте игру, удалите все папки Polestar в Interface/AddOns и установите Polestar заново: через Polestar Client, приложение CurseForge или свежий zip с GitHub Releases (не \"Source code\")."
-L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar больше не использует эти папки (%s): с версии 0.4.3 они входят в Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde и Polestar_Skins. Закройте игру и удалите их из Interface/AddOns."
+-- L["Polestar no longer uses these folders (%s): they are now inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = ""
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Нужен Polestar %s или новее."
@@ -1253,6 +1253,16 @@ L["Go to a place"] = "Отправиться в место"
 L["List gear upgrades ahead on your route"] = "Список улучшений снаряжения на вашем маршруте"
 L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "Все отметки, пропуски и сохраненный шаг этого гайда сброшены. Он начнется с первого задания, которое вы можете взять."
 L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "Сбросить все: снять все отметки и пропуски в текущем гайде, включая те, что до вашего последнего прогресса заданий"
+-- L["This feature is off in Lite Mode. Switch to Full Mode in Settings or with /polestar full."] = ""
+-- L["Polestar is already in Lite Mode (routes, guide window and pathing only)."] = ""
+-- L["Polestar is already in Full Mode."] = ""
+-- L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."] = ""
+-- L["Switched to Full Mode: all quality-of-life features, alerts and extras are back on."] = ""
+-- L["Switch to Lite Mode (routes, guide window and pathing only)"] = ""
+-- L["Switch to Full Mode (all features and quality of life)"] = ""
+-- L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."] = ""
+-- L["Mode: Full Mode (all features). Use /polestar lite to switch."] = ""
+-- L["Show or switch mode (lite | full)"] = ""
 
 -- Theme/Theme.lua
 L["Dusk"] = "Сумерки"
@@ -1289,6 +1299,7 @@ L["Nothing matches."] = "Ничего не найдено."
 L["Type %s to go ahead."] = "Введите «%s», чтобы продолжить."
 L["Reset to default"] = "Сбросить по умолчанию"
 L["Reset to default (%s)"] = "Сбросить по умолчанию (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "Путевая точка"
@@ -1846,6 +1857,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Управление"
 L["Adjust weights"] = "Настроить веса"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Придайте характеристике больший или меньший вес, чем Polestar для вашей специализации. «Вернуть по умолчанию» восстанавливает веса Polestar."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "Подземелья и перемещения"
@@ -2003,6 +2016,7 @@ L["1 earlier level saved: /polestar xp all"] = "Сохранен 1 прошлы�
 L["%d earlier levels saved: /polestar xp all"] = "Сохранено прошлых уровней: %d. /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "Завершенных уровней пока нет: уровень сохраняется, когда вы достигаете следующего."
 L["%d levels: %s, %s, %s"] = "Уровней: %d. %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "Не хватает денег на ремонт (%s)."
@@ -2244,6 +2258,8 @@ L["In the class trainer panel, tracks your gold against riding training (100g at
 L["One-Hand"] = "Одноручное"
 
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Показывает на полосе опыта и в ее подсказке опыт за выполненные задания, которые можно сдать. Щелкните правой кнопкой по полосе, чтобы выбрать, какие задания учитывать."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Только Альянс"
@@ -2801,6 +2817,7 @@ L["Every step you skipped in this guide comes back, where it still applies."] = 
 L["Find players on this quest"] = "Найти игроков на это задание"
 L["Opens the group finder and searches for players on this quest."] = "Открывает поиск группы и ищет игроков на это задание."
 L["You skipped its objectives, and they are still open: finish them first, or skip this too."] = "Вы пропустили задачи, но они еще не выполнены: сначала выполните их или пропустите и этот шаг."
+-- L["Hides this line until another finished quest is off your route."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Подъемник до %s"
@@ -2940,6 +2957,11 @@ L["%d steps skipped"] = "Пропущено шагов: %d"
 L["Takes the guide's check off the list."] = "Снимает отметку гайда в списке."
 L["Moved on before its end? The list shows it finished."] = "Ушли дальше, не закончив? В списке оно отмечено выполненным."
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "Только окно гайдов: его масштаб и размер текста. Правый щелчок сбрасывает масштаб."
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "Питомец"
@@ -3329,6 +3351,15 @@ L["%s: /reload after picking it."] = "%s: после выбора выполни
 L["The step card, Up next under it."] = "Карточка шага, под ней «Далее»."
 L["Alpha"] = "Альфа"
 L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = "Стрелка следует за текущим шагом маршрута; чтобы идти к уже взятому заданию, откройте его в Поиске."
+-- L["Find Polestar players on your quests, closest first. Nothing in chat unless you click."] = ""
+-- L["Shares your name, level, class and the shared quests, never your position."] = ""
+-- L["The arrow follows the route step you're on."] = ""
+-- L["Choose your mode"] = ""
+-- L["Pick how much Polestar does for you. You can switch anytime in Settings."] = ""
+-- L["Next: guide choices, route style and look. Quality of life, alerts and extras stay off until you switch back to Full Mode."] = ""
+-- L["Next: questing, targeting, groups, route style and look."] = ""
+-- L["How Polestar picks and trims your routes."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Выделено для вас: скопируйте Ctrl+C (Cmd+C на Mac), затем нажмите Escape."
@@ -3827,7 +3858,16 @@ L["A Mage on a long trip, resting in an inn or a city, is told when a Scroll of 
 L["Wait for Wayfarer"] = "Ждать Wayfarer"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Ждать 200 мс перед каждым автоматическим принятием задания, сдачей и выбором награды, чтобы Wayfarer успел заметить окно и прочитать его."
 L["Turkish"] = "Турецкий"
-L["The language Polestar shows."] = "Язык, который показывает Polestar."
+-- L["Mode"] = ""
+-- L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."] = ""
+-- L["Full Mode is active: all quality-of-life helpers, alerts and extra panels are on. Switching to Lite Mode turns them off without erasing your settings."] = ""
+-- L["Lite Mode is active: only routes, the guide window and pathing are on."] = ""
+-- L["Switch to Full Mode"] = ""
+-- L["switch between Lite Mode and Full Mode"] = ""
+-- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Предупреждение рейда"
@@ -4043,6 +4083,7 @@ L["Demonology"] = "Демонология"
 L["Destruction"] = "Разрушение"
 L["Balance"] = "Баланс"
 L["Feral"] = "Сила зверя"
+-- L["Feral (Bear)"] = ""
 
 -- Maps/MinimapButton.lua
 L["Right-click: menu"] = "Правый щелчок: меню"
@@ -4057,6 +4098,7 @@ L["Settings"] = "Настройки"
 L["Polestar is paused: right-click to resume"] = "Polestar на паузе: правый щелчок, чтобы продолжить"
 L["Pause"] = "Пауза"
 L["Go to…"] = "Перейти к…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Крестовина вверх"
@@ -4631,9 +4673,6 @@ L["Last played"] = "Последняя игра"
 L["Most rested"] = "Больше всего отдыха"
 L["None yet"] = "Пока нет"
 L["Gold"] = "Золото"
-L["Fully rested (%s levels)"] = "Полный отдых (%s ур.)"
-L["+%d%% · not at an inn, slower"] = "+%d%% · не в таверне, медленнее"
-L["+%s rested"] = "+%s отдыха"
 L["Playing"] = "В игре"
 L["Level %d %s %s"] = "%d уровень, %s, %s"
 L["Playing now"] = "Сейчас в игре"
@@ -6812,8 +6851,6 @@ L["Italian"] = "Итальянский"
 L["Portuguese"] = "Португальский"
 L["Chinese (Simplified)"] = "Китайский (упрощённый)"
 L["Chinese (Traditional)"] = "Китайский (традиционный)"
-L["The group finder opens after combat."] = "Поиск группы откроется после боя."
-L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "Поиск группы не загружается: папка Polestar_GroupFinder отсутствует или отключена."
 L["Group Finder"] = "Поиск группы"
 L["Players on your quests: find a group, the players found and their progress."] = "Игроки на ваших заданиях: поиск группы, найденные игроки и их прогресс."
 L["Find a group"] = "Найти группу"
@@ -6824,11 +6861,8 @@ L["Goodbye and leave"] = "Попрощаться и выйти"
 L["Group Finder: the panel; search, stop, announce, test, debug"] = "Поиск группы: панель; search, stop, announce, test, debug"
 L["Messages"] = "Сообщения"
 L["Enable the group finder"] = "Включить поиск группы"
-L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "Поиск группы: игроки с вашими заданиями, у которых стоит Polestar, — найти и объединиться в группу одним щелчком.\n\nВкл.: можно искать, и поиск входит в свой канал. Канал скрыт из вашего чата, но он публичный: любой может в него войти, и там видны ваши запросы (имя, уровень, класс, зона и задания).\nВыкл.: ничего не отправляет и никому не отвечает.\n\nПо умолчанию: выкл.\n\nКоманды: /polestar finder (панель), search, stop, announce, test (проверка канала), debug."
 L["Group automatically (same quest)"] = "Автогруппа (общее задание)"
-L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "После вашего поиска, с игроком, у которого есть общее с вами задание. Нужно, чтобы у обоих было включено.\n\nВкл.: поиск приглашает его или принимает его приглашение без щелчка.\nВыкл.: вы выбираете в списке (Шепнуть, Пригласить).\n\nПо умолчанию: выкл."
 L["Let others find me when they search"] = "Позволять другим находить меня при поиске"
-L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "Когда другой игрок ищет задание, которое есть и у вас.\n\nВкл.: поиск отвечает ему скрытым шепотом без щелчка, и вы появляетесь в его списке.\nВыкл.: вы видите только тех, кто ищет одновременно с вами.\n\nПо умолчанию: выкл."
 L["Show others my distance"] = "Показывать другим расстояние до меня"
 L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."] = "Ваше положение на карте никогда не отправляется в канал поиска (он публичный: любой может войти и читать его), но шепчется любому игроку, который сообщает, что выполняет задание из вашего поиска. Сообщить так может кто угодно.\n\nВкл.: эти игроки видят, как далеко вы (напр. 32 м).\nВыкл.: они видят только, в одной ли вы зоне.\n\nПо умолчанию: выкл."
 L["Open the finder near my quest"] = "Открывать поиск рядом с моим заданием"
@@ -6877,10 +6911,14 @@ L["General (zone)"] = "Общий (зона)"
 L["Looking for group"] = "Поиск спутников"
 L["Say"] = "Сказать"
 L["Yell"] = "Крик"
+-- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
+-- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["Same zone only"] = ""
+-- L["After your search, with a player in your zone within 200 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "На панелях остается низший ранг"
-L["Not on your action bars"] = "Нет на панелях команд"
 L["Skipped by you"] = "Пропущено вами"
 L["%s (Rank %d)"] = "%s (Уровень %d)"
 L["%s · Lv %d"] = "%s · Ур. %d"
@@ -6901,6 +6939,11 @@ L["Level %d (%d spells): %s"] = "Уровень %d (заклинаний: %d): %
 L["Riding at %d (%s): covered (%s to spare)."] = "Верховая езда на %d (%s): хватает (в запасе %s)."
 L["Riding at %d (%s): %s left after visit, %s to go."] = "Верховая езда на %d (%s): после визита останется %s, нужно еще %s."
 L["Show the class trainer plan"] = "Показывать план обучения у учителя классовых навыков"
+-- L["Not needed while leveling"] = ""
+-- L["Group utility"] = ""
+-- L["Specific specs only"] = ""
+-- L["Situational while leveling"] = ""
+-- L["Your bars don't use it"] = ""
 
 -- UI/GoTo.lua
 L["Polestar_Codex is not installed: showing towns and travel hubs only."] = "Polestar_Codex не установлен: показаны только города и транспортные узлы."
@@ -6954,6 +6997,8 @@ L["%s: refused (%s)."] = "%s: отказ (%s)."
 L["%s: not available (%s)."] = "%s: недоступно (%s)."
 L["Search channel in use: %s."] = "Канал поиска: %s."
 L["No channel answered. Only whisper replies will work."] = "Ни один канал не ответил. Будут работать только ответы шепотом."
+-- L["all 10 chat channels are full"] = ""
+-- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua
 L["Searching is off inside an instance."] = "Поиск отключен внутри подземелья."
@@ -7004,9 +7049,7 @@ L["done"] = "готово"
 L["Ask to join (they are in a group: you cannot invite them, so this whispers a request)"] = "Попроситься в группу (игрок уже в группе: пригласить его нельзя, поэтому ему будет отправлен запрос шепотом)"
 
 -- UI/Panel.lua
-L["After your search, with a player who shares a quest with you; both need it on."] = "После вашего поиска, с игроком, у которого есть общее с вами задание; у обоих должно быть включено."
 L["Let others find me"] = "Разрешить другим находить меня"
-L["Answers other players' searches for your quests with a hidden whisper."] = "Отвечает на поиск ваших заданий другими игроками скрытым шепотом."
 L["Keep searching"] = "Продолжать поиск"
 L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] = "Повторяет поиск каждые 10 с, пока никто не найден, до 5 минут."
 L["Open near my quest"] = "Открывать рядом с заданием"
@@ -7032,6 +7075,7 @@ L["Leaves the group. For a group formed through the finder, with the goodbye mes
 L["Leave"] = "Выйти"
 L["Leaves the group without a word."] = "Покидает группу молча."
 L["The finder's channel is not working: type /polestar finder test to check it."] = "Канал поиска группы не работает: введите /polestar finder test для проверки."
+-- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
 
 -- UI/PartyBox.lua
 L["Quests done"] = "Задания выполнены"
@@ -7044,6 +7088,31 @@ L["Near %s: the finder is open, Find a group is one click away."] = "Рядом 
 L["Debug on: the finder's traffic and the hidden chat notices show in chat."] = "Отладка включена: трафик поиска группы и скрытые уведомления чата выводятся в чат."
 L["Debug off."] = "Отладка выключена."
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder: панель. Также: search, stop, announce, on, off, test, reset, debug."
+
+-- UI/Mode.lua
+-- L["Full Mode"] = ""
+-- L["Routes, pathing and every helper Polestar brings."] = ""
+-- L["Routes, guide window and step list"] = ""
+-- L["Arrow, real terrain pathing and map lines"] = ""
+-- L["Quest automation and action/target buttons"] = ""
+-- L["Spell rank, trainer, riding and rare alerts"] = ""
+-- L["Gear advice, reward scoring and bag helpers"] = ""
+-- L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = ""
+-- L["Lite Mode"] = ""
+-- L["Routes & pathing"] = ""
+-- L["Just the routes, the guide window and the arrow."] = ""
+-- L["Guide pins on the world map and minimap"] = ""
+-- L["No quest automation or action buttons"] = ""
+-- L["No spell rank, trainer, riding or rare alerts"] = ""
+-- L["No QoL, gear advice, Lookup or extras"] = ""
+-- L["Active"] = ""
+
+-- GroupFinder/Door.lua
+-- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
+
+-- GroupFinder/UI/Panel.lua
+-- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"
@@ -7586,3 +7655,13 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] = "Короткий звук, когда над окном гайда появляется карточка-предупреждение (открылось подземелье, покупки на аукционе, новая версия Polestar), и при первом появлении карточки цепочки классовых заданий в окне гайда. Карточки новых заклинаний на уровне и старых рангов звучат беззвучно. Не работает, если звуковые эффекты игры выключены."
 -- L["The language Polestar shows and the sounds it plays."] = "Язык, который показывает Polestar, и звуки, которые он воспроизводит."
 -- L["Language, profiles and gamepad."] = "Язык, профили и геймпад."
+-- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "Поиск группы: игроки с вашими заданиями, у которых стоит Polestar, — найти и объединиться в группу одним щелчком.\n\nВкл.: можно искать, и поиск входит в свой канал. Канал скрыт из вашего чата, но он публичный: любой может в него войти, и там видны ваши запросы (имя, уровень, класс, зона и задания).\nВыкл.: ничего не отправляет и никому не отвечает.\n\nПо умолчанию: выкл.\n\nКоманды: /polestar finder (панель), search, stop, announce, test (проверка канала), debug."
+-- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."] = "Когда другой игрок ищет задание, которое есть и у вас.\n\nВкл.: поиск отвечает ему скрытым шепотом без щелчка, и вы появляетесь в его списке.\nВыкл.: вы видите только тех, кто ищет одновременно с вами.\n\nПо умолчанию: выкл."
+-- L["Answers other players' searches for your quests with a hidden whisper."] = "Отвечает на поиск ваших заданий другими игроками скрытым шепотом."
+-- L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "После вашего поиска, с игроком, у которого есть общее с вами задание. Нужно, чтобы у обоих было включено.\n\nВкл.: поиск приглашает его или принимает его приглашение без щелчка.\nВыкл.: вы выбираете в списке (Шепнуть, Пригласить).\n\nПо умолчанию: выкл."
+-- L["After your search, with a player who shares a quest with you; both need it on."] = "После вашего поиска, с игроком, у которого есть общее с вами задание; у обоих должно быть включено."
+-- L["Not on your action bars"] = "Нет на панелях команд"
+-- L["The group finder opens after combat."] = "Поиск группы откроется после боя."
+-- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "Поиск группы не загружается: папка Polestar_GroupFinder отсутствует или отключена."
+-- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar больше не использует эти папки (%s): с версии 0.4.3 они входят в Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde и Polestar_Skins. Закройте игру и удалите их из Interface/AddOns."
+-- L["The language Polestar shows."] = "Язык, который показывает Polestar."
