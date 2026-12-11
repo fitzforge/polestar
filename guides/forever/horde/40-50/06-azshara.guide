@@ -27,7 +27,11 @@ pitch Booty Bay first, then Azshara, Feralas and Tanaris.
 # in 40-50/04) is done just west of it; Tran'rek takes it on 50-60/01's Gadgetzan stop. Kim'jael (3601, 5534), Stealing Knowledge (3517) and Betrayed
 # (3505) move to 50-60/04 (Spitelash and blood elves 51-55 at about 50), taken there in Valormok, the next visit and
 # the one that works them. Betrayed starts at Ag'tor Bloodfist (#2390), so Belgrom's letter (3504) is left out.
-# Left out: A Meeting with the Master (3381): Sanath Lim-yo's teleport to Xylem's tower is free on Forever (#2460).
+# Azshara consolidated into 50-60/02: Spiritual Unrest and A Land Filled with Hatred (5535, 5536) move to 50-60/02's
+# single full Azshara sweep, removing the two-quest Azshara stub and the Valormok -> Orgrimmar bounce here; the route
+# now flies straight Orgrimmar -> Thunder Bluff -> Camp Mojache.
+# Left out: A Meeting with the Master (3381): Sanath Lim-yo's teleport to Xylem's tower is free on Forever (#2460);
+# The Strength of Corruption (4120): the route no longer flies back from Felwood to Camp Mojache.
 
 step Swamp of Sorrows
   zone Swamp of Sorrows
@@ -154,67 +158,11 @@ step Zor Lonetree
   turnin 1262                           -- Zor Lonetree
   turnin 7541 direct                    -- Zor Lonetree: Service to the Horde
 
-# ---------------------------------------------------------------- To Azshara
-
-step Azshara
-  zone Azshara
-  goto 11.4,78.2 "Loh'atu"
-
-step Ride into Azshara
-  zone Azshara
-  tip Ride east along the road out of Splintertree. Loh'atu waits at the Shadowsong Shrine just off the road, a few steps west of the Alliance's Talrendis Point: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite).
-  accept 5535                         -- Loh'atu
-  accept 5536
-
-step Haldarr Encampment: kill these as you meet them
-  zone Azshara
-  tip The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north.
-  kill 6117 quest 5535.2              -- Highborne Lichling walks around Shadowsong Shrine: look inside the circle on the map
-  kill 6116 quest 5535.1
-  kill 6127 quest 5536.3
-  kill 6126 quest 5536.2
-  kill 6125 quest 5536.1
-
-step Loh'atu
-  tip Back to Loh'atu at the shrine; stay west of the Talrendis Point guards.
-  turnin 5535
-  turnin 5536
-
-# ---------------------------------------------------------------- Valormok
-
-step Valormok
-  tip Follow the road north to Valormok, the Horde camp.
-  getfp "Valormok"
-
-step Fly to Orgrimmar
-  when available 4494
-  when level>=50
-  zone Azshara
-  tip You reached 50 in Azshara: fly back to Orgrimmar for March of the Silithid and your level 50 training, then on to Thunder Bluff.
-  goto 22.0,49.7 "Valormok flight master"
-  fly "Orgrimmar"
-
-step Zilzibin Drumlore
-  when zone "Orgrimmar"
-  when level>=50
-  when available 4494
-  zone Orgrimmar
-  tip Zilzibin is in the Drag; your class trainer next.
-  accept 4494
-  train class only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
-
 # ---------------------------------------------------------------- Thunder Bluff
 
 step Fly to Thunder Bluff
-  when zone "Orgrimmar"
   zone Orgrimmar
   goto 45.3,63.8 "Orgrimmar flight master"
-  fly "Thunder Bluff"
-
-step Fly to Thunder Bluff
-  when zone "Azshara"
-  zone Azshara
-  goto 22.0,49.7 "Valormok flight master"
   fly "Thunder Bluff"
 
 step Thunder Bluff
@@ -245,7 +193,6 @@ step Camp Mojache
   accept 3124
   accept 3128                         -- Witch Doctor Uzer'i, if you don't carry it yet: the materials come on this loop
   accept 3380
-  accept 4120                           -- Talo Thornhoof: the bears are in Felwood
   accept 3063                           -- Talo Thornhoof: the Northspring harpies, at the far end of this loop
 
 step Talo Thornhoof
