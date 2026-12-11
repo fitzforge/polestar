@@ -1695,15 +1695,21 @@ local function addName(n, id, special, chance, side)
 	TL.goalSides[goalCount][k] = side or false
 	if not TL.keep then return end
 	local info = TL.info[n]
+	local gkey = (goalStep[goalCount] or 0) * 1000 + (goalIndex[goalCount] or goalCount)
 	if not info then
 		-- step, goal: the goal that named it first (Buttons.AimedGoal).
 		TL.info[n] = {
-			npc = id, item = TL.item, chance = chance, progress = TL.progress,
+			npc = id, item = TL.item, items = TL.item and { TL.item } or nil, chance = chance, progress = TL.progress,
 			step = goalStep[goalCount], goal = goalIndex[goalCount],
 			progStep = TL.progress and goalStep[goalCount] or nil,
 			progGoal = TL.progress and goalIndex[goalCount] or nil,
+			multi = 1, goals = { [gkey] = true },
 		}
 		return
+	end
+	if not info.goals[gkey] then
+		info.goals[gkey] = true
+		info.multi = (info.multi or 1) + 1
 	end
 	-- A later source of the same mob fills in what the first one lacked: a
 	-- kill target that also drops the step's item shows the item.
@@ -1711,6 +1717,17 @@ local function addName(n, id, special, chance, side)
 	if not info.progress and TL.progress then
 		info.progress = TL.progress
 		info.progStep, info.progGoal = goalStep[goalCount], goalIndex[goalCount]
+	end
+	if TL.item then
+		if not info.items then
+			info.items = { TL.item }
+		else
+			local has = false
+			for i = 1, #info.items do
+				if info.items[i] == TL.item then has = true break end
+			end
+			if not has then info.items[#info.items + 1] = TL.item end
+		end
 	end
 	if not info.item and TL.item then info.item, info.chance = TL.item, chance
 	elseif not info.chance and info.item == TL.item then info.chance = chance end
@@ -1943,6 +1960,25 @@ end
 -- sides, by index): one name from each in order, then the next from each,
 -- up to nameCap in all, never a name in seen. of: each name's goal, by index.
 local function interleave(from, out, verbs, ids, marks, sides, seen, of)
+	-- Mobs crediting 2+ open goals come first, in goal order (#5948).
+	if TL.keep then
+		for i = from, goalCount do
+			local list = goalNames[i]
+			for p = goalPos[i], #list do
+				local name = list[p]
+				if not seen[name] and #out < TL.cap then
+					local info = TL.info[name]
+					if info and (info.multi or 1) >= 2 then
+						seen[name] = true
+						local k = #out + 1
+						out[k], verbs[k], ids[k], marks[k] = name, goalVerb[i], goalIds[i][p] or nil, goalMarks[i][p]
+						sides[k] = TL.goalSides[i][p] or nil
+						if of then of[k] = i end
+					end
+				end
+			end
+		end
+	end
 	local more = true
 	while more and #out < TL.cap do
 		more = false
@@ -3117,11 +3153,20 @@ do
 	-- The row's second line: the item the mob drops for the step; withChance
 	-- (the row's tooltip) adds its drop chance when the data has one.
 	local function rowNote(info, withChance)
-		if not (info and info.item) then return nil end
+		if not info then return nil end
+		local multi = info.multi or 1
+		local label = info.items and table.concat(info.items, " + ") or info.item
+		if not label then
+			if multi < 2 then return nil end
+			return string.format(L["×%d objectives"], multi)
+		end
+		if multi >= 2 then
+			label = L["%s · %s"]:format("×" .. multi, label)
+		end
 		local c = withChance and info.chance
-		if type(c) ~= "number" or c <= 0 then return info.item end
+		if type(c) ~= "number" or c <= 0 or (info.items and #info.items > 1) then return label end
 		local pct = c >= 10 and string.format("%d%%", math.floor(c + 0.5)) or (string.format("%.1f", c):gsub("%.0$", "") .. "%")
-		return L["%s · %s"]:format(info.item, pct)
+		return L["%s · %s"]:format(label, pct)
 	end
 
 	-- A row's colours: its name in its kind's colour as the simple button's

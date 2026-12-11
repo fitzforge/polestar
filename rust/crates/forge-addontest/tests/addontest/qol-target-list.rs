@@ -2517,3 +2517,42 @@ fn target_list_on_a_trip_each_row_keeps_its_own_goal_s_names_that_took_no_row() 
 	assert!(bear.contains("Old Grimjaw"), "the bear row still tries its goal's name that took no row: {bear}");
 	assert_eq!(rows[4], json!(["Hawk", "/cleartarget [nocombat][dead]\n/targetexact Hawk\n/targetexact [noharm] Hawk\n/cleartarget [dead][noharm]"]), "a goal with one name: its row as before");
 }
+
+#[test]
+fn target_list_prioritizes_and_labels_mobs_that_credit_multiple_open_objectives_5948() {
+	let out = run(r#"
+		set("targetRows", 6)
+		q.step({
+			{ t = "collect", item = 950, itemName = "Centaur Ear", fromNpcs = {
+				{ npc = 10, npcName = "Magram Guardian" },
+				{ npc = 11, npcName = "Magram Windchaser" },
+				{ npc = 12, npcName = "Magram Scout" },
+			} },
+			{ t = "collect", item = 951, itemName = "Carved Centaur Totem", fromNpcs = {
+				{ npc = 13, npcName = "Magram Stormer" },
+				{ npc = 11, npcName = "Magram Windchaser" },
+				{ npc = 12, npcName = "Magram Scout" },
+			} },
+		})
+		local collect = {}
+		for _, r in ipairs(rows()) do collect[#collect + 1] = { r[1], r[2] } end
+		q.step({
+			{ t = "kill", target = "Magram Windchaser", npc = 11 },
+			{ t = "kill", target = "Magram Windchaser", npc = 11 },
+		})
+		local kills = {}
+		for _, r in ipairs(rows()) do kills[#kills + 1] = { r[1], r[2] } end
+		emit({ collect = collect, kills = kills })
+	"#);
+	assert_eq!(
+		out[0]["collect"],
+		json!([
+			["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],
+			["Magram Scout", "×2 · Centaur Ear + Carved Centaur Totem"],
+			["Magram Guardian", "Centaur Ear"],
+			["Magram Stormer", "Carved Centaur Totem"],
+		]),
+		"shared mobs bubble first with ×2 and both items; single-objective mobs follow"
+	);
+	assert_eq!(out[0]["kills"], json!([["Magram Windchaser", "×2 objectives"]]), "overlapping kill goals with no item show ×2 objectives");
+}
