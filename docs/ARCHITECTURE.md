@@ -4363,9 +4363,12 @@ with Theme.lua's own paint and font calls (`ThemeInternal.paint`,
 `paintFont`, which register nothing for the live repaint) while
 `ThemeInternal.drawing` names the card's skin and palette: `Theme.SkinId`
 and `Theme.Palette` answer with them, so every painter, metric, font, kit
-part and the arrow's dial (`Nav.ReadPalette`, `Arrow.ReadSkin` before and
-after) draw that skin whatever skin is in use; a painter that raises there
-stands down to the base look's paint without failing the skin. The cards
+part and the arrow draw that skin whatever skin is in use; a painter that raises there
+stands down to the base look's paint without failing the skin.
+`Theme.DrawAs(id, scheme, fn, ...)` sets `drawing` the same way around
+`fn` (its palettes kept while the live one is, each fresh while ns.Get
+answers other values: a profile's card); the waypoint arrow draws in its own
+theme through it. The cards
 draw again after every repaint (`Theme.OnChanged`; a card off screen when
 it shows next). `UI.SkinWindow(frame, id)` draws the window alone, filling
 `frame`, once: the Profiles page's cards draw it under a profile's values
@@ -4408,11 +4411,20 @@ shifting (`nav.arrowNearRange`, colour only), turning speed, the distance,
 label and time's size, colour, font, outline, position (under or over the
 dial), label lines and width, a backing plate, opacity in combat, and a faint
 ring with no goal (`nav.arrowNoTarget` "dim", mode `idle`, no OnUpdate work).
+The arrow's theme (`nav.arrowTheme`, `nav.arrowScheme`; "" the windows'):
+everything the arrow paints (its colours through its own palette,
+`Nav.ReadPalette(pal)`, never Nav's; the skin's dart, edge and glow; the
+style "skin" stands for; its text's fonts) is read under
+`Theme.DrawAs(theme, scheme)` into a context, the live arrow's on each
+theme change (`OnTheme`, and `OnSettings` when the theme changes), a sandbox
+dial's as it paints. The pins, route lines and the arrow's `arrow` skin hook
+stay the windows' skin's. A theme skin from an addon not loaded yet loads
+with the saved skin (`Theme/SkinApi.lua`, `wantSaved`).
 Region construction is `Arrow.BuildDial(parent)`; the paint functions take a
 dial, so the page's preview builds sandbox dials and paints them through
-`Arrow.PaintDial` / `Arrow.PulseDial` with no target, sampling or Nav hook;
-the skin picker's cards paint theirs in another skin after `Nav.ReadPalette`
-and `Arrow.ReadSkin` (the colours, the skin's dart and glow, read again).
+`Arrow.PaintDial` / `Arrow.PulseDial` with no target, sampling or Nav hook,
+each in its look's theme (`lk.theme`, `lk.scheme`: the Dedicated theme tab's cards
+set their own; a profile's card its arrow theme, else its windows' skin).
 
 **The game's looks** (Theme/Looks/GameSkins.lua, with the core since 0.4.3) draw Polestar in the client's art,
 the three looks EllesmereUI offers on the Forever client (its visual spec
