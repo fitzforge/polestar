@@ -12992,7 +12992,25 @@
 					"turnin",
 					1465
 				],
-				"reason": "Strange Alliance (1382, 2,050 XP + Magram kills): taken from Captain Pentigast in Nijel's Point, worked on the north-west edge of Magram Village (32-34 scouts/wranglers) and handed to Uthek the Wise in Gelkis Village on the single Desolace visit (30-40/02) so the late-30s second Desolace revisit can be retired.",
+				"reason": "Strange Alliance (1382, 2,050 XP + Magram kills): taken from Captain Pentigast in Nijel's Point, worked on the north-west edge of Magram Village (32-34 scouts/wranglers) and handed to Uthek the Wise in Gelkis Village on Desolace's first visit (30-40/02) for extra mid-30s XP.",
+				"issue": "-"
+			},
+			{
+				"q": 1384,
+				"after": [
+					"turnin",
+					1382
+				],
+				"reason": "Raid on the Kolkar (1384, 2,550 XP): taken from Uthek the Wise right after Strange Alliance (1382), Crude Charms gathered with the Kolkar Village step in 30-40/02-desolace, and handed in at Gelkis Village on 30-40/06b-desolace.",
+				"issue": "-"
+			},
+			{
+				"q": 86757,
+				"after": [
+					"turnin",
+					1029
+				],
+				"reason": "Slowing the Orc Advance (86757, 2,450 XP + kills, Forever-new, 23 solo completions in recordings): taken from Shandrina at Silverwind Refuge on 06-wetlands' Ashenvale leg, worked on the southern border Horde Grunts (29-30) and Horde Scouts (26-28) east of Ran Bloodtooth (pinned clear of Nightmare Grizzlies near Forest Song), and handed in to Shandrina after Krolg.",
 				"issue": "-"
 			},
 			{
@@ -18259,6 +18277,11 @@
 			}
 		],
 		"leftout": [
+			{
+				"q": 700,
+				"guide": "forever/alliance/30-40/05-arathi-highlands",
+				"reason": "A King's Tribute (700) follows 689, which 30-40/01-hillsbrad-foothills takes in Ironforge and 30-40/05-arathi-highlands finishes in Alterac Mountains; a character who starts at 05-arathi-highlands without 689 is not offered it, while one who already handed 689 in picks up 700 at the catch-up step."
+			},
 			{
 				"q": 58,
 				"guide": "forever/alliance/05-duskwood",

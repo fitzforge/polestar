@@ -43,8 +43,6 @@ step Tram to Ironforge
 
 step Fly to Menethil Harbor
   when !zone "Wetlands"
-  zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
   fly "Menethil Harbor"
   zone Wetlands
 

@@ -3810,15 +3810,15 @@
 			"objective": 3,
 			"at": {
 				"map": 1431,
-				"x": 16.8,
-				"y": 47.1,
+				"x": 81,
+				"y": 61.7,
 				"frame": "era"
 			},
-			"note": "The Totem of Infliction: pin Skeleton Finger to the Skeletal Fiends and Horrors (level 23-25) on the southern edge of Raven Hill Cemetery in 05-duskwood, away from Mor'Ladim.",
+			"note": "The Totem of Infliction: pin Skeleton Finger to the Skeletal Warriors, Mages and Horrors (level 20-24) at Tranquil Gardens Cemetery in 05-duskwood (on the Mary's Looking Glass step), well clear of Dark Rider (41) and 29+ spawns at Raven Hill.",
 			"source": [
 				{
 					"kind": "client",
-					"ref": "npcs.json map 1431: Skeletal Fiend (531, level 24-25) at 16.81,47.1"
+					"ref": "npcs.json map 1431: Skeletal Horror (202, level 23-24) at 81.0,61.7 with Skeletal Warriors (48) and Skeletal Mages (203); zero hostile 29+ spawns within 220 yd"
 				}
 			]
 		},
@@ -5291,6 +5291,44 @@
 				{
 					"kind": "pfquest",
 					"ref": "Felpaw Ravager (8961, level 51-52) spawns at 52.7,27.5 on map 1448 (era frame)"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-ashenvale-slowing-orc-swords",
+			"faction": "Alliance",
+			"quest": 86757,
+			"objective": 1,
+			"at": {
+				"map": 1440,
+				"x": 71.7,
+				"y": 80.5,
+				"frame": "era"
+			},
+			"note": "Slowing the Orc Advance: pin Jagged Orcish Swords to the southern border Horde Grunts (29-30) east of Ran Bloodtooth, well clear of level 41 Nightmare Grizzlies near Forest Song.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1440: Horde Grunt (11682, level 29-30) at 71.71,80.47; zero mobs >=32 within 220 yd"
+				}
+			]
+		},
+		{
+			"id": "alliance-1-40-ashenvale-slowing-orc-daggers",
+			"faction": "Alliance",
+			"quest": 86757,
+			"objective": 2,
+			"at": {
+				"map": 1440,
+				"x": 70.9,
+				"y": 82,
+				"frame": "era"
+			},
+			"note": "Slowing the Orc Advance: pin Curved Orcish Daggers to the southern border Horde Scouts (26-28) east of Ran Bloodtooth, well clear of level 41 Nightmare Grizzlies near Forest Song.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "npcs.json map 1440: Horde Scout (11680, level 26-28) at 70.88,82.02; zero mobs >=32 within 220 yd"
 				}
 			]
 		}

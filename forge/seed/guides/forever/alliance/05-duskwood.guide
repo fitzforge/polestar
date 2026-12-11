@@ -121,8 +121,9 @@ step Blind Mary
   accept 177                              -- Mary's Looking Glass: the Insane Ghoul, in the crypt of the cemetery just below
 
 step Tranquil Gardens Cemetery
-  tip The Insane Ghoul (26) hides in the small crypt by the Tranquil Gardens Cemetery, south of Darkshire; the glass is inside.
+  tip The Insane Ghoul (26) hides in the small crypt by the Tranquil Gardens Cemetery, south of Darkshire; the glass is inside. The Skeletal Warriors, Mages and Horrors (20-24) outside drop Skeleton Fingers for The Totem of Infliction.
   collect 1946 quest 177                  -- Mary's Looking Glass; inside
+  collect 2378 quest 101 @81.0,61.7 map 1431 era -- Skeleton Finger, from the Tranquil Gardens skeletons
   collect 2794 optional                   -- An Old History Book: a rare drop from Duskwood's mobs
   accept 337 optional
 
@@ -144,9 +145,8 @@ step Abercrombie
 
 step Raven Hill Cemetery: kill these as you meet them
   zone Duskwood
-  tip On the way west to Sven: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of Raven Hill for Skeleton Fingers and The Night Watch. Mor'Ladim (35, elite) wanders the western graves: keep away from him.
+  tip On the way west to Sven: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of Raven Hill for The Night Watch. Mor'Ladim (35, elite) wanders the western graves: keep away from him.
   collect 1129 quest 101 @23.8,39.2 map 1431 era -- Ghoul Fang, from the Flesh Eaters on the eastern edge
-  collect 2378 quest 101 @16.8,47.1 map 1431 era -- Skeleton Finger, from the Skeletal Fiends and Horrors
   kill 531 quest 57                       -- Skeletal Fiend
   kill 202 quest 57                       -- Skeletal Horror
 
