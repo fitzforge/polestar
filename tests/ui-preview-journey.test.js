@@ -13,6 +13,8 @@ const { runAddon } = require('./helpers/lua');
 const preview = (layout) => runAddon({
 	stubs: ['stub_world.lua', 'stub_ui.lua'],
 	addons: ['Polestar', 'Polestar_Skins'],
+	// An account that has had Install: Polestar's own layout unless the run picks Atlas (a new account starts on Atlas).
+	saved: { Polestar: 'PolestarDB = { schema = 1, welcomeSeen = 1 }' },
 	script: `Polestar.UI.LoadOptions()
 		uistub.install()
 		stub.login()

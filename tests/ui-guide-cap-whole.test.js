@@ -68,6 +68,8 @@ function run(layout, script, { active = 6, gamepad = false } = {}) {
 		before: `LAYOUT = ${JSON.stringify(layout)}`,
 		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'] },
 			{ name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] }],
+		// An account that has had Install: Polestar's own layout unless LAYOUT picks Atlas (a new account starts on Atlas).
+		saved: { Polestar: 'PolestarDB = { schema = 1, welcomeSeen = 1 }' },
 		script: pre(active) + script,
 	}).emitted;
 }

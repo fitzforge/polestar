@@ -517,7 +517,9 @@ emit(out)
 "#
 	);
 	let addons = with_skins();
-	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons, login: true, script, ..Default::default() }).remove(0);
+	// An account that has had Install: Polestar's own layout and its tab strip (a new account starts on Atlas).
+	let saved = vec![("Polestar".into(), "PolestarDB = { schema = 1, welcomeSeen = 1 }".into())];
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons, login: true, saved, script, ..Default::default() }).remove(0);
 	let looks = out["looks"].as_array().unwrap();
 	let runs: usize = SKINS.iter().map(|(_, _, v)| v.len().max(1)).sum();
 	assert!(looks.len() >= (6 + runs) * 6, "every look, normal and compact, three scales: {}", looks.len());

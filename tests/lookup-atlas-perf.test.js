@@ -135,6 +135,8 @@ test('Theme.SetLayout announces each moved default while coalescing GuideFrame a
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', 'Polestar_Skins'],
 		login: false,
+		// An account that has had Install: on Polestar's own layout, so SetLayout("atlas") moves Atlas's defaults.
+		saved: { Polestar: 'PolestarDB = { schema = 1, welcomeSeen = 1 }' },
 		script: `
 local P, T, UI = Polestar, Polestar.Theme, Polestar.UI
 local w = stub.world

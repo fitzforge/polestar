@@ -88,10 +88,12 @@ local function minus(a, b)
 end
 "#;
 
-// Polestar and our skins' folder (UI.LoadOptions in HELPERS loads Polestar_Options, as the client does).
+// Polestar and our skins' folder (UI.LoadOptions in HELPERS loads Polestar_Options, as the client does), on an account
+// that has had Install: Polestar's own layout, whose window the preview copies (a new account starts on Atlas).
 fn run(script: &str) -> Value {
 	let addons = vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")];
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before: BEFORE.into(), addons, login: true, script: format!("{HELPERS}\n{script}"), ..Default::default() }).remove(0)
+	let saved = vec![("Polestar".into(), "PolestarDB = { schema = 1, welcomeSeen = 1 }".into())];
+	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before: BEFORE.into(), addons, login: true, saved, script: format!("{HELPERS}\n{script}"), ..Default::default() }).remove(0)
 }
 
 #[test]
