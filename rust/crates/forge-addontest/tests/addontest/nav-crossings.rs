@@ -1146,6 +1146,26 @@ fn a_measured_swim_across_a_closed_border_beats_a_long_crossing_detour_6004() {
 		r.area = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
 			walkCost = function(_, _, _, start) if start then return 1800, 600 end return nil end,
 			target = { c = 0, wx = -500, wy = -300, label = "Vault", map = 9003 } }))
+		-- A lift crossing (|za - zb| >= 20) is never bypassed even when directCost < dist[goal].
+		N.RegisterTravelData({}, true)
+		nav.useTravelWorld()
+		N.RegisterCrossings({ complete = true, zones = ZONES, crossings = {
+			{ id = "lift", a = { map = 9002, c = 0, wx = 600, wy = 20, z = 10, r = 15 },
+				b = { map = 9003, c = 0, wx = 600, wy = -20, z = 90, r = 15 },
+				ab = "Take the lift to East Vale" } } })
+		r.lift = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 600, 600 end return 1200, 1200 end,
+			target = { c = 0, wx = -500, wy = -300, label = "Bluff", map = 9003 } }))
+		-- Walk cost hooks (Travel.WalkCostHook) disable the cross-border direct bypass; an empty walkHooks table does not.
+		N.RegisterTravelData({}, true)
+		nav.useTravelWorld()
+		crossings()
+		r.withHook = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = walkCost, walkHooks = { function(_, cost) return cost end },
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.emptyHooks = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = walkCost, walkHooks = {},
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
 		emit(r)"#);
 	assert_eq!(out["swim"], json!(["walk|Across Lake"]), "short direct swim beats the long crossing detour: {out}");
 	assert_eq!(out["estimate"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]), "without a measure the crossing stays");
@@ -1156,6 +1176,17 @@ fn a_measured_swim_across_a_closed_border_beats_a_long_crossing_detour_6004() {
 	);
 	assert_eq!(out["onTheWay"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Past Gate"]), "an on-the-way crossing is never bypassed");
 	assert_eq!(out["area"], "no route", "portal-only area is never bypassed");
+	assert_eq!(
+		out["lift"],
+		json!(["walk|Take the lift to East Vale", "walk|Take the lift to East Vale", "walk|Bluff"]),
+		"a lift crossing is never bypassed even when directCost < dist[goal]: {out}"
+	);
+	assert_eq!(
+		out["withHook"],
+		json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]),
+		"walkHooks disables the cross-border direct bypass: {out}"
+	);
+	assert_eq!(out["emptyHooks"], json!(["walk|Across Lake"]), "an empty walkHooks table still allows the cross-border direct bypass: {out}");
 }
 
 // #5852 (Femme, Tauren Shaman 13, 0.4.5): Perith Stormhoof (quest 98430 "The Longwalkers") stands inside Palemane

@@ -81,10 +81,10 @@ return {
 	["16 areas to discover here, levels 5-10."] = "这里有16个区域待发现，5-10级。",
 	-- {zone:1413} The Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:222} Bloodhoof Village · {zone:1456} Thunder Bluff
 	["Go back west across the {zone:1413}; the road west from {area:378} climbs through the only pass into {zone:1412}, tauren country with guards at {area:222} and {zone:1456}."] = "向西返回，横穿 {zone:1413}；从 {area:378} 向西的道路会爬升，穿过通往 {zone:1412} 的唯一山口。那里是牛头人的领地，{area:222} 和 {zone:1456} 均有卫兵。",
-
-	-- Step 17: Mulgore (2/2)
 	-- {zone:1456} Thunder Bluff
 	["Horde guards: touch the edge of {zone:1456} and move on"] = "部落卫兵：碰到{zone:1456}的边缘就继续前进",
+
+	-- Step 17: Mulgore (2/2)
 	-- {area:222} Bloodhoof Village
 	["Horde guards: touch the edge of {area:222} and move on"] = "部落卫兵：碰到{area:222}的边缘就继续前进",
 

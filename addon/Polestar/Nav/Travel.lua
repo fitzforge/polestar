@@ -1535,6 +1535,8 @@ local function planBody(p, S)
 	-- lowest (p.z, or each of p.floors): at the Ruins of Lordaeron's portal, on
 	-- the Undercity's map above the city, the route went down the Undervator and
 	-- back up the south lift to the portal a few yards away (#2516).
+	local hooks = p.walkHooks
+	if hooks and #hooks == 0 then hooks = nil end
 	local nearCross, crossDirect
 	local nearProbe = type(p.nearProbe) == "table" and p.nearProbe or nil
 	local nearReach = p.nearWalk or (nearProbe and nearProbe.reach)
@@ -1683,8 +1685,6 @@ local function planBody(p, S)
 	-- A walk from u to v: `cost` seconds to the search, `secs` real seconds.
 	-- The walk cost hooks (p.walkHooks, Travel.WalkCostHook) may scale the
 	-- cost; the time stays.
-	local hooks = p.walkHooks
-	if hooks and #hooks == 0 then hooks = nil end
 	local hookWalk = hooks and { from = {}, to = {} }
 	local function walk(u, v, cost, secs, du, tu)
 		if p.work then p.work() end
@@ -1977,7 +1977,7 @@ local function planBody(p, S)
 		local directCost = tw[1] / speed
 		local takeDirect = not goal
 		if goal then
-			local allCross, hasChain, crossYards, straightCross = true, false, 0, 0
+			local allCross, keepRoute, crossYards, straightCross = true, false, 0, 0
 			local u0 = goal
 			while u0 do
 				local u = (u0 - 1) % n + 1
@@ -1986,13 +1986,13 @@ local function planBody(p, S)
 					local pu = (pr - 1) % n + 1
 					if via[u0] ~= WALK then allCross = false end
 					local k = vkind[u]
-					if k == CHAIN or k == DARK then hasChain, allCross = true, false end
+					if k == CHAIN or k == DARK then keepRoute, allCross = true, false end
+					if k == CROSS and ((vkind[pu] == CROSS and vref[pu].partner == vref[u]) or (pu == 1 and onCross[u])) then
+						local za, zb = vref[u].partner.z, vref[u].z
+						if za and zb and (za - zb >= 20 or zb - za >= 20) then keepRoute, allCross = true, false end
+					end
 					if u ~= 2 and k ~= CROSS and k ~= PATH then allCross = false end
 					if allCross then
-						if k == CROSS and vkind[pu] == CROSS and vref[pu].partner == vref[u] then
-							local za, zb = vref[pu].z, vref[u].z
-							if za and zb and (za - zb >= 20 or zb - za >= 20) then allCross = false end
-						end
 						-- Compare measured direct yards against actual crossing yards (measured final leg, else raw straight
 						-- distance without WALK_DETOUR's 1.25 inflation), and only bypass a crossing that actually detours
 						-- off the straight line (so an on-the-way city/zone gate like Stormwind -> Elwynn stays).
@@ -2007,7 +2007,7 @@ local function planBody(p, S)
 				if straightCross > yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) + 100 and ty[1] < crossYards then
 					takeDirect = true
 				end
-			elseif not hasChain and directCost < dist[goal] then
+			elseif not keepRoute and directCost < dist[goal] then
 				takeDirect = true
 			end
 		end

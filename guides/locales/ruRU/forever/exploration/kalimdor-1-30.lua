@@ -81,10 +81,10 @@ return {
 	["16 areas to discover here, levels 5-10."] = "Местностей для открытия здесь: 16, уровни 5-10.",
 	-- {zone:1413} The Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:222} Bloodhoof Village · {zone:1456} Thunder Bluff
 	["Go back west across the {zone:1413}; the road west from {area:378} climbs through the only pass into {zone:1412}, tauren country with guards at {area:222} and {zone:1456}."] = "Вернитесь на запад через {zone:1413}; дорога на запад от места {area:378} поднимается через единственный перевал в {zone:1412}, земли тауренов со стражей здесь: {area:222} и {zone:1456}.",
-
-	-- Step 17: Mulgore (2/2)
 	-- {zone:1456} Thunder Bluff
 	["Horde guards: touch the edge of {zone:1456} and move on"] = "Стража Орды: коснитесь края: {zone:1456}, и идите дальше",
+
+	-- Step 17: Mulgore (2/2)
 	-- {area:222} Bloodhoof Village
 	["Horde guards: touch the edge of {area:222} and move on"] = "Стража Орды: коснитесь края места {area:222} и идите дальше",
 

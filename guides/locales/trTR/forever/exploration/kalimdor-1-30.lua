@@ -81,10 +81,10 @@ return {
 	["16 areas to discover here, levels 5-10."] = "Burada keşfedilecek 16 alan var, 5-10. seviyeler.",
 	-- {zone:1413} The Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:222} Bloodhoof Village · {zone:1456} Thunder Bluff
 	["Go back west across the {zone:1413}; the road west from {area:378} climbs through the only pass into {zone:1412}, tauren country with guards at {area:222} and {zone:1456}."] = "{zone:1413} bölgesini geçerek batıya geri dön; {area:378} kampından batıya giden yol tek geçitten tırmanarak {zone:1412} bölgesine çıkar: burası Tauren toprağıdır, {area:222} ve {zone:1456} muhafızlıdır.",
-
-	-- Step 17: Mulgore (2/2)
 	-- {zone:1456} Thunder Bluff
 	["Horde guards: touch the edge of {zone:1456} and move on"] = "Horde muhafızları: {zone:1456} sınırına değip yoluna devam et",
+
+	-- Step 17: Mulgore (2/2)
 	-- {area:222} Bloodhoof Village
 	["Horde guards: touch the edge of {area:222} and move on"] = "Horde muhafızları: {area:222} sınırına değip yoluna devam et",
 
