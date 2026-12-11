@@ -1907,6 +1907,13 @@ mod tests {
 	}
 
 	#[test]
+	fn a_class_stop_writes_a_padded_end_level_as_a_number() {
+		let prev = "guide g\nlevels 1-012\n\nstep S\n";
+		let stop = "guide h\nlevels 11-17\n\nstep S\n  only Warrior\n  turnin 1\n";
+		assert!(class_stop_header(stop, end_level(prev)).contains("\nlevels 12-12\n"));
+	}
+
+	#[test]
 	fn a_class_stop_reads_the_level_it_is_played_at_not_the_seeds() {
 		// c19p Troll: its own Barrens guide, the Warriors' and Shamans' stop at the Crossroads at 12,
 		// kept the seed's `levels 11-17` and the seed's notes on the hand-made route.

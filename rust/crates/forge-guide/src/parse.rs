@@ -287,6 +287,32 @@ fn unquote_rest(line: &[u16], lex: &Lex, from: usize) -> String {
 	js_trim(&sl(line, toks[0].start, lex.end)).to_string()
 }
 
+/// The value of a column-zero header with this keyword, as the guide parser reads it.
+pub fn header_value(line: &str, key: &str) -> Option<String> {
+	let line: Vec<u16> = line.strip_suffix('\r').unwrap_or(line).encode_utf16().collect();
+	if indented(&line) {
+		return None;
+	}
+	let lex = lex_units(&line);
+	let first = lex.tokens.first()?;
+	if lex.error.is_some() || first.quoted || !first.text.eq_ignore_ascii_case(key) {
+		return None;
+	}
+	Some(unquote_rest(&line, &lex, 1))
+}
+
+/// The bounds and optional faction word of a `levels` header value.
+pub fn levels_value_parts(value: &str) -> Option<(&str, &str, Option<&str>)> {
+	let m = re!(r"^([0-9]+){RE_WS}*-{RE_WS}*([0-9]+)(?:{RE_WS}+([A-Za-z]+))?$").captures(value)?;
+	let a = m.get(1)?.as_str();
+	let b = m.get(2)?.as_str();
+	let min = str_to_num(a);
+	if min < 1.0 || min > str_to_num(b) {
+		return None;
+	}
+	Some((a, b, m.get(3).map(|s| s.as_str())))
+}
+
 /// "<from>-<to>", both whole numbers.
 fn skill_range(text: &str) -> Option<(f64, f64)> {
 	let (a, b) = text.split_once('-')?;
@@ -1057,12 +1083,7 @@ fn parse_header(guide: &V, kw: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut 
 		"levels" => {
 			// `levels <min>-<max>`, or `levels <min>-<max> Alliance|Horde`: the levels the route brings that
 			// faction's characters here at, for a guide both factions play (checked after the header).
-			let m = re!(r"^([0-9]+){RE_WS}*-{RE_WS}*([0-9]+)(?:{RE_WS}+([A-Za-z]+))?$").captures(&rest);
-			let ok = m.as_ref().filter(|m| {
-				let a = str_to_num(&m[1]);
-				!(a < 1.0 || a > str_to_num(&m[2]))
-			});
-			let Some(m) = ok else {
+			let Some((a, b, side)) = levels_value_parts(&rest) else {
 				cx.err(ln, format!("malformed levels \"{rest}\" (expected <min>-<max> [Alliance|Horde], min ≤ max)"), None);
 				return;
 			};
@@ -1072,12 +1093,12 @@ fn parse_header(guide: &V, kw: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut 
 				lines_o.set("levelsAt", V::obj());
 			}
 			let at = lines_o.get("levelsAt");
-			let side = match m.get(3) {
+			let side = match side {
 				None => "plain",
-				Some(s) => match faction(&s.as_str().to_lowercase()) {
+				Some(s) => match faction(&s.to_lowercase()) {
 					Some(f) => f,
 					None => {
-						cx.err(ln, format!("`levels` names a faction: Alliance or Horde, not \"{}\"", s.as_str()), None);
+						cx.err(ln, format!("`levels` names a faction: Alliance or Horde, not \"{s}\""), None);
 						return;
 					}
 				},
@@ -1089,7 +1110,7 @@ fn parse_header(guide: &V, kw: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut 
 				return;
 			}
 			at.set(side, ln);
-			let range = obj! { "min" => str_to_num(&m[1]), "max" => str_to_num(&m[2]) };
+			let range = obj! { "min" => str_to_num(a), "max" => str_to_num(b) };
 			if side == "plain" {
 				h.set("levels", range);
 				return;

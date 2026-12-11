@@ -307,6 +307,14 @@ mod tests {
 	}
 
 	#[test]
+	fn merged_lead_ins_count_a_commented_plain_range() {
+		let shared = "guide g\ntitle Shared\nlevels 12-17\nzone Z\n\nstep Hub\n  accept 1\n";
+		let lead = "guide l\ntitle Lead\nrace Orc\nlevels 10-12 # arrival\nzone Z\n\nstep Start\n  accept 2\n";
+		let leads = [(s(&["Orc"]), lead.to_string())];
+		assert!(merge_lead_ins(shared, &leads, Some("horde")).unwrap().contains("\nlevels 10-17\n"));
+	}
+
+	#[test]
 	fn a_goal_line_for_some_races_says_them() {
 		let r = s(&["Orc"]);
 		assert_eq!(line_for("  turnin 842", &r), "  turnin 842 only Orc");
