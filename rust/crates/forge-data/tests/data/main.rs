@@ -9,6 +9,7 @@ mod data_build;
 mod data_corrections;
 mod dungeon_art;
 mod dungeons;
+mod escorts;
 mod extracts;
 mod fixture_build;
 mod gear;

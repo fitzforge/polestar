@@ -165,7 +165,7 @@ local function row(i)
 	r.Profs = fact(r, 4, L["Professions"])
 	r.Profs:SetWordWrap(true) -- a long list takes a second line
 	r.Profs:SetJustifyV("TOP")
-	r:SetScript("OnClick", function(self) AV.Select(self.psKey) end)
+	r:SetScript("OnClick", ns.Hook("click View r", function(self) AV.Select(self.psKey) end))
 	rows[i] = r
 	return r
 end

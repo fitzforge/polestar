@@ -1,8 +1,8 @@
 'use strict';
-// Regenerates the committed generated files that contributor PRs leave for the
-// maintainer: compile (needs data/forever), i18n sync, preview and media.
-// Run this after merging a contributor PR that touches guides/, the addon's
-// Lua, or player-facing English strings, and before every feature release.
+// Regenerates committed generated files after merging contributor PRs:
+// compile (needs data/forever; for guide PRs that lacked reference data),
+// i18n sync, preview and media. Run this after merging PRs that touch those
+// sources, and before every feature release.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -29,8 +29,8 @@ module.exports = {
 	usage: [
 		'usage: node tools/polestar.js regen [--no-compile] [--no-i18n] [--no-preview] [--no-media]',
 		'',
-		'Regenerates the four sets of committed generated files that contributors',
-		'do not commit themselves:',
+		'Regenerates the four sets of committed generated files (pass --no-compile',
+		'when a merged guide PR already committed its compile):',
 		'',
 		'  compile     addon/Polestar_Guides/Guides.lua from guides/ and data/forever (forge guide compile),',
 		'              then addon/Polestar/Experimental from experimental/ (forge guide compile experimental)',

@@ -61,7 +61,7 @@ step Chillwind Camp
 
 step The Argent Dawn Commission
   zone Western Plaguelands
-  when !has 12846
+  when !equipped 12846
   tip The Scourge drop no Scourgestones unless an Argent Dawn Commission is worn. Argent Officer Pureheart gives one through her quest, Argent Dawn Commission, handed in straight away (one from Light's Hope Chapel works the same). It shows as a buff that never runs out, and it stays on until the 20 stones are in.
   accept 5401                         -- Argent Officer Pureheart: Argent Dawn Commission
   turnin 5401                         -- the Argent Dawn Commission trinket: equip it
@@ -71,6 +71,7 @@ step Minion's Scourgestones
   zone Western Plaguelands
   tip Kill the Scourge of the Western Plaguelands with the Commission on: skeletons, ghouls and cultists (level 50-58) drop a Minion's Scourgestone about two kills in five. Sorrow Hill, just east of Chillwind Camp around Uther's Tomb, is the closest farm. Avoid the Flesh Golems that patrol the fields; Skeletal Guardians cast Cone of Cold and Arcane Explosion up close, Dark Summoners run for help at low health.
   level 55
+  equip 12846                         -- Scourgestones drop only while you wear it
   collect 12840 quest 8414.1          -- Minion's Scourgestone x20
 
 step High Priest Thel'danis

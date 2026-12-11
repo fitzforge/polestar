@@ -74,13 +74,13 @@ local NONE = {}
 
 local function now() return debugprofilestop and debugprofilestop() or 0 end
 
+-- A deferred guide's source without a `quest =` key (the compiler's way of
+-- writing it: tools/lib/dsl/emit.js) has no goal with a quest.
+local MARKS = { "quest =", "quest=" }
+
 local function scan(G, def, player)
 	local found = {}
-	-- A deferred guide's source without a `quest =` key (the compiler's way of
-	-- writing it: tools/lib/dsl/emit.js) has no goal with a quest.
-	local src = rawget(def, "steps") == nil and rawget(def, "stepsSrc")
-	if type(src) == "string" and not (string.find(src, "quest =", 1, true) or string.find(src, "quest=", 1, true)) then return found end
-	local steps = G.ReadSteps(def)
+	local steps = G.ReadSteps(def, MARKS)
 	local function applies(only) return not G.Matches or G.Matches(only, player) end
 	for _, step in ipairs(type(steps) == "table" and steps or NONE) do
 		if applies(step.only) and type(step.goals) == "table" then
@@ -259,7 +259,7 @@ QG.Shown = shown
 local enabled = false
 
 local function wanted()
-	return ns.Get("qol.questGuides") and not ns.Hidden() and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.questGuides") and not ns.Hidden() and true or false
 end
 
 local function markTexture(r, g, b)
@@ -542,41 +542,41 @@ end
 local SURFACES = {
 	{
 		ready = function() return type(QuestLogQuests_Update) == "function" and QuestScrollFrame ~= nil end,
-		install = function() hooksecurefunc("QuestLogQuests_Update", onLogUpdate) end,
+		install = function() hooksecurefunc("QuestLogQuests_Update", ns.Hook("hook QuestLogQuests_Update QuestGuides", onLogUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestObjectiveTracker) == "table" and QuestObjectiveTracker.UpdateSingle ~= nil end,
-		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", ns.Hook("hook UpdateSingle QuestGuides", onTrackerUpdate)) end,
 	},
 	{
 		ready = function()
 			return type(CampaignQuestObjectiveTracker) == "table" and CampaignQuestObjectiveTracker.UpdateSingle ~= nil
 		end,
-		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", ns.Hook("hook UpdateSingle QuestGuides", onTrackerUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestMapLogTitleButton_OnEnter) == "function" end,
-		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", onLogEnter) end,
+		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", ns.Hook("hook QuestMapLogTitleButton_OnEnter QuestGuides", onLogEnter)) end,
 	},
 	{
 		ready = function()
 			return type(GossipAvailableQuestButtonMixin) == "table" and type(GossipActiveQuestButtonMixin) == "table"
 		end,
 		install = function()
-			hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", onGossipSetup)
-			hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", onGossipSetup)
+			hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", ns.Hook("hook Setup QuestGuides", onGossipSetup))
+			hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", ns.Hook("hook Setup QuestGuides", onGossipSetup))
 		end,
 	},
 	{
 		ready = function() return QuestFrameGreetingPanel ~= nil and type(QuestFrameGreetingPanel_OnShow) == "function" end,
 		install = function()
 			QuestFrameGreetingPanel:HookScript("OnShow", onGreetingShow)
-			hooksecurefunc("QuestFrameGreetingPanel_OnShow", onGreetingShow)
+			hooksecurefunc("QuestFrameGreetingPanel_OnShow", ns.Hook("hook QuestFrameGreetingPanel_OnShow QuestGuides", onGreetingShow))
 		end,
 	},
 	{
 		ready = function() return type(QuestInfo_Display) == "function" end,
-		install = function() hooksecurefunc("QuestInfo_Display", onInfoDisplay) end,
+		install = function() hooksecurefunc("QuestInfo_Display", ns.Hook("hook QuestInfo_Display QuestGuides", onInfoDisplay)) end,
 	},
 }
 
@@ -637,8 +637,12 @@ ns.On("TABS_CHANGED", function() if enabled and index then redraw() end end)
 
 ns.OnInit(function()
 	enabled = wanted()
-	if ns.GamepadUI() then return end
+	if not enabled or ns.GamepadUI() then return end
 	if not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and not ns.GamepadUI() and not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+	sync()
 end)
 
 ns.OnLogin(function()

@@ -26,7 +26,7 @@ end
 
 -- No caption while Polestar is hidden (POLESTAR_HIDDEN rebuilds the tracker's rows).
 local function captionFor(line, completed)
-	if ns.Get("routePlan.questie") ~= true or ns.Hidden() or line.mode ~= "quest" or type(line.Quest) ~= "table"
+	if (ns.LiteMode and ns.LiteMode()) or ns.Get("routePlan.questie") ~= true or ns.Hidden() or line.mode ~= "quest" or type(line.Quest) ~= "table"
 		or not ns.Engine.GetGuide() then return nil end
 	local id = line.Quest.Id
 	if type(id) ~= "number" or not readyQuest(id, completed) then return nil end
@@ -81,32 +81,32 @@ local function attach(line)
 	end
 	if type(line.SetHeight) ~= "function" then return end
 	labels[label] = { line = line, base = label:GetText(), baseHeight = label:GetHeight() }
-	hooksecurefunc(label, "SetText", decorate)
+	hooksecurefunc(label, "SetText", ns.Hook("hook SetText QuestieTurnIns", decorate))
 	-- Questie assigns the final width after SetText. Re-measure then, before
 	-- it reads label:GetHeight() to place the next row.
-	hooksecurefunc(label, "SetWidth", function(self) measure(self, labels[self]) end)
-	hooksecurefunc(line, "SetHeight", function(self, height)
+	hooksecurefunc(label, "SetWidth", ns.Hook("hook SetWidth QuestieTurnIns", function(self) measure(self, labels[self]) end))
+	hooksecurefunc(line, "SetHeight", ns.Hook("hook SetHeight QuestieTurnIns", function(self, height)
 		local state = labels[self.label]
 		if state and self.mode == "quest" and not combat() then
 			state.padding = math.max(0, height - self.label:GetHeight())
 		end
-	end)
+	end))
 end
 
 function Integration.Connect()
 	if pool then return true end
-	if ns.Get("routePlan.questie") ~= true then return false end
+	if (ns.LiteMode and ns.LiteMode()) or ns.Get("routePlan.questie") ~= true then return false end
 	if not (QuestieLoader and QuestieLoader.ImportModule and hooksecurefunc) then return false end
 	local ok, p = pcall(QuestieLoader.ImportModule, QuestieLoader, "TrackerLinePool")
 	local tok, t = pcall(QuestieLoader.ImportModule, QuestieLoader, "QuestieTracker")
 	if not ok or type(p) ~= "table" or type(p.AddQuestLine) ~= "function" or type(p.UpdateQuestTitleLines) ~= "function"
 		or not tok or type(t) ~= "table" or type(t.Update) ~= "function" then return false end
 	pool, tracker = p, t
-	hooksecurefunc(pool, "AddQuestLine", function(_, line) attach(line) end)
+	hooksecurefunc(pool, "AddQuestLine", ns.Hook("hook AddQuestLine QuestieTurnIns", function(_, line) attach(line) end))
 	-- Older pooled lines can retain the original AddQuestLine callback from
 	-- before our hook. The factory is also hooked so these rows are covered.
 	if type(pool.GetQuestTitleLine) == "function" and type(pool.GetCurrentLine) == "function" then
-		hooksecurefunc(pool, "GetQuestTitleLine", function() attach(pool.GetCurrentLine()) end)
+		hooksecurefunc(pool, "GetQuestTitleLine", ns.Hook("hook GetQuestTitleLine QuestieTurnIns", function() attach(pool.GetCurrentLine()) end))
 	end
 	pool.UpdateQuestTitleLines(attach)
 	return true

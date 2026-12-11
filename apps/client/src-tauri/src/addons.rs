@@ -1,4 +1,4 @@
-//! Polestar's addons: what GitHub releases of fitzforge/polestar offer, what
+//! Polestar's addons: what their GitHub releases offer, what
 //! is installed in the game's `Interface/AddOns`, and installing, repairing
 //! and removing them safely.
 //!
@@ -13,11 +13,13 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::io::{self, Read};
 use std::path::{Component, Path, PathBuf};
+use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 pub const REPO: &str = "fitzforge/polestar";
+pub const ARCADE_REPO: &str = "Polestar-Guides/polestar-arcade";
 /// The largest zip this client will take (Polestar with its walking maps is tens of MB).
 const MAX_ZIP: u64 = 512 * 1024 * 1024;
 pub(crate) const STAGING: &str = ".polestar-client-staging";
@@ -56,8 +58,8 @@ pub enum Folders {
 	/// One folder of this name.
 	One(&'static str),
 	/// `Polestar` and the `Polestar_*` folders whose .toc says `## Author: Polestar` (and 0.4.2's walking-map
-	/// region folders, which had no author line), except the Recorder (its own product): the main addon, guides,
-	/// maps and languages. `Polestar` itself must also be the real thing (`polestar_main`).
+	/// region folders, which had no author line), except separate products such as the Recorder and Arcade:
+	/// the main addon, guides, maps and languages. `Polestar` itself must also be the real thing (`polestar_main`).
 	Polestar,
 }
 
@@ -68,6 +70,7 @@ pub struct Product {
 	/// The folder whose .toc carries the installed version.
 	pub main: &'static str,
 	pub folders: Folders,
+	pub repo: &'static str,
 	asset_prefix: &'static str,
 	tag: fn(&str) -> bool,
 }
@@ -76,17 +79,31 @@ fn polestar_tag(tag: &str) -> bool {
 	tag.strip_prefix('v').is_some_and(|rest| rest.starts_with(|c: char| c.is_ascii_digit()))
 }
 
+fn arcade_tag(tag: &str) -> bool {
+	let Some(rest) = tag.strip_prefix('v') else { return false };
+	let (core, suffix) = match rest.find(['-', '+']) {
+		Some(i) => (&rest[..i], Some(&rest[i + 1..])),
+		None => (rest, None),
+	};
+	if suffix.is_some_and(str::is_empty) {
+		return false;
+	}
+	let mut parts = core.split('.');
+	parts.clone().count() >= 3 && parts.all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
+}
+
 fn lib_tag(tag: &str) -> bool {
 	tag.starts_with("lib-v")
 }
 
-pub const PRODUCTS: [Product; 3] = [
+pub const PRODUCTS: [Product; 4] = [
 	Product {
 		id: "polestar",
 		name: "Polestar",
 		blurb: "Leveling guides, the arrow, Lookup, Dungeons and Rares",
 		main: "Polestar",
 		folders: Folders::Polestar,
+		repo: REPO,
 		asset_prefix: "Polestar-",
 		tag: polestar_tag,
 	},
@@ -96,8 +113,19 @@ pub const PRODUCTS: [Product; 3] = [
 		blurb: "Records your play for the recording program (off until you turn it on)",
 		main: "Polestar_Recorder",
 		folders: Folders::One("Polestar_Recorder"),
+		repo: REPO,
 		asset_prefix: "Polestar_Recorder-",
 		tag: polestar_tag,
+	},
+	Product {
+		id: "arcade",
+		name: "Polestar Arcade",
+		blurb: "Optional minigames for flights and waits: Freedoom Arcade, Sky Jewels and Tetris",
+		main: "Polestar_Arcade",
+		folders: Folders::One("Polestar_Arcade"),
+		repo: ARCADE_REPO,
+		asset_prefix: "Polestar_Arcade-",
+		tag: arcade_tag,
 	},
 	Product {
 		id: "libforeverdata",
@@ -105,6 +133,7 @@ pub const PRODUCTS: [Product; 3] = [
 		blurb: "WoW: Forever's quests, NPCs and items as a library for other addons",
 		main: "LibForeverData",
 		folders: Folders::One("LibForeverData"),
+		repo: REPO,
 		asset_prefix: "LibForeverData-",
 		tag: lib_tag,
 	},
@@ -165,12 +194,20 @@ struct GhAsset {
 	digest: Option<String>,
 }
 
-/// Every release per product, newest first (pre-releases only on the Beta
-/// channel), from the repository's last 100 releases. Tags of other kinds
-/// (`forge-v*`, `data-pack`, `client-v*`) never match a product.
-pub async fn releases(http: &reqwest::Client, beta: bool) -> Result<BTreeMap<&'static str, Vec<Release>>, String> {
+/// Each distinct GitHub repository named by [`PRODUCTS`], in product order.
+fn product_repos() -> Vec<&'static str> {
+	let mut repos = Vec::new();
+	for product in &PRODUCTS {
+		if !repos.contains(&product.repo) {
+			repos.push(product.repo);
+		}
+	}
+	repos
+}
+
+async fn fetch_repo_releases(http: &reqwest::Client, repo: &str) -> Result<Vec<GhRelease>, String> {
 	let response = http
-		.get(format!("https://api.github.com/repos/{REPO}/releases?per_page=100"))
+		.get(format!("https://api.github.com/repos/{repo}/releases?per_page=100"))
 		.header("Accept", "application/vnd.github+json")
 		.header("X-GitHub-Api-Version", "2022-11-28")
 		.send()
@@ -180,36 +217,50 @@ pub async fn releases(http: &reqwest::Client, beta: bool) -> Result<BTreeMap<&'s
 	if status == reqwest::StatusCode::FORBIDDEN || status == reqwest::StatusCode::TOO_MANY_REQUESTS {
 		return Err("GitHub is limiting requests from this network for now; try again in an hour.".to_owned());
 	}
+	if status == reqwest::StatusCode::NOT_FOUND && repo != REPO {
+		return Ok(Vec::new());
+	}
 	if !status.is_success() {
 		return Err(format!("GitHub answered {status}."));
 	}
-	let releases: Vec<GhRelease> = response.json().await.map_err(|e| format!("Could not read GitHub's answer ({}).", crate::net::cause(&e)))?;
-	let mut out: BTreeMap<&'static str, Vec<Release>> = BTreeMap::new();
+	response.json().await.map_err(|e| format!("Could not read GitHub's answer ({}).", crate::net::cause(&e)))
+}
+
+fn collect_releases(repo: &str, releases: Vec<GhRelease>, beta: bool, out: &mut BTreeMap<&'static str, Vec<Release>>) {
 	for release in releases {
 		if release.draft || (release.prerelease && !beta) {
 			continue;
 		}
 		let sums = release.assets.iter().find(|a| a.name == "SHA256SUMS").map(|a| Asset { name: a.name.clone(), url: a.browser_download_url.clone(), size: a.size, digest: a.digest.clone() });
-		for product in &PRODUCTS {
+		for product in PRODUCTS.iter().filter(|p| p.repo == repo) {
 			if !(product.tag)(&release.tag_name) {
 				continue;
 			}
 			let Some(asset) = release.assets.iter().find(|a| a.name.starts_with(product.asset_prefix) && a.name.ends_with(".zip")) else { continue };
 			let version = asset.name[product.asset_prefix.len()..asset.name.len() - 4].trim_start_matches('v').to_owned();
-			out.entry(product.id).or_default().push(
-				Release {
-					version,
-					tag: release.tag_name.clone(),
-					title: release.name.clone().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| release.tag_name.clone()),
-					page_url: release.html_url.clone(),
-					published_at: release.published_at.clone(),
-					prerelease: release.prerelease,
-					body: release.body.clone().unwrap_or_default(),
-					asset: Asset { name: asset.name.clone(), url: asset.browser_download_url.clone(), size: asset.size, digest: asset.digest.clone() },
-					sums: sums.clone(),
-				},
-			);
+			out.entry(product.id).or_default().push(Release {
+				version,
+				tag: release.tag_name.clone(),
+				title: release.name.clone().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| release.tag_name.clone()),
+				page_url: release.html_url.clone(),
+				published_at: release.published_at.clone(),
+				prerelease: release.prerelease,
+				body: release.body.clone().unwrap_or_default(),
+				asset: Asset { name: asset.name.clone(), url: asset.browser_download_url.clone(), size: asset.size, digest: asset.digest.clone() },
+				sums: sums.clone(),
+			});
 		}
+	}
+}
+
+/// Every release per product, newest first (pre-releases only on the Beta
+/// channel), from each product repository's last 100 releases. Tags of other
+/// kinds (`forge-v*`, `data-pack`, `client-v*`) never match a product.
+pub async fn releases(http: &reqwest::Client, beta: bool) -> Result<BTreeMap<&'static str, Vec<Release>>, String> {
+	let mut out: BTreeMap<&'static str, Vec<Release>> = BTreeMap::new();
+	for repo in product_repos() {
+		let gh = fetch_repo_releases(http, repo).await?;
+		collect_releases(repo, gh, beta, &mut out);
 	}
 	Ok(out)
 }
@@ -237,11 +288,11 @@ pub(crate) fn toc_file(folder: &Path) -> Option<PathBuf> {
 	tocs.into_iter().next()
 }
 
-/// The folders Polestar 0.4.3 folded into `Polestar`, `Polestar_Guides_Alliance`, `Polestar_Guides_Horde` and
-/// `Polestar_Skins` (docs/client/sweep-0.4.3.md; the same list as FOLDED_ADDONS in
-/// rust/crates/forge-release/src/addons.rs). Polestar's by name, whatever their .toc says: the 0.4.3 previews'
-/// Atlas folders name the skin's author, and every one of them must go on an update.
-const FOLDED: [&str; 24] = [
+/// The folders folded into `Polestar`, `Polestar_Guides_Alliance`, `Polestar_Guides_Horde` and
+/// `Polestar_Skins` (0.4.3 in docs/client/sweep-0.4.3.md, and `Polestar_GroupFinder`; the same list as
+/// FOLDED_ADDONS in rust/crates/forge-release/src/addons.rs). Polestar's by name, whatever their .toc says:
+/// the 0.4.3 previews' Atlas folders name the skin's author, and every one of them must go on an update.
+const FOLDED: [&str; 25] = [
 	"Polestar_Looks",
 	"Polestar_SkinAPI",
 	"Polestar_TabStyles",
@@ -266,7 +317,13 @@ const FOLDED: [&str; 24] = [
 	"Polestar_Guides_Gnome",
 	"Polestar_Guides_Troll",
 	"Polestar_Guides_Skyborne",
+	"Polestar_GroupFinder",
 ];
+
+/// Is `name` owned by a separate single-folder product (such as `Polestar_Recorder` or `Polestar_Arcade`)?
+fn separate_product(name: &str) -> bool {
+	PRODUCTS.iter().any(|p| matches!(p.folders, Folders::One(folder) if folder.eq_ignore_ascii_case(name)))
+}
 
 /// Is `name` one of Polestar's own addon folders (a folded one, or by name and its .toc's author, or a
 /// walking-map region folder)? Other `Polestar_Skin_*` and `Polestar_Layout_*` folders are skins and layouts
@@ -283,7 +340,7 @@ fn polestar_folder(addons: &Path, name: &str) -> bool {
 	if lower.starts_with("polestar_skin_") || lower.starts_with("polestar_layout_") {
 		return false;
 	}
-	name.starts_with("Polestar_") && name != "Polestar_Recorder" && (polestar_author(&addons.join(name)) || nav_region_folder(addons, name))
+	name.starts_with("Polestar_") && !separate_product(name) && (polestar_author(&addons.join(name)) || nav_region_folder(addons, name))
 }
 
 fn polestar_author(folder: &Path) -> bool {
@@ -303,9 +360,7 @@ fn polestar_main(folder: &Path) -> bool {
 fn nav_region_folder(addons: &Path, name: &str) -> bool {
 	let Some(tile) = name.strip_prefix("Polestar_Nav_R") else { return false };
 	let mut parts = tile.split('_');
-	parts.clone().count() == 3
-		&& parts.all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
-		&& toc_field(&addons.join(name), "Title").is_some_and(|t| t.starts_with("Polestar Nav ["))
+	parts.clone().count() == 3 && parts.all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit())) && toc_field(&addons.join(name), "Title").is_some_and(|t| t.starts_with("Polestar Nav ["))
 }
 
 /// The product's folders now in `addons`.
@@ -418,13 +473,37 @@ async fn verify(http: &reqwest::Client, release: &Release, bytes: &[u8]) -> Resu
 
 /// Downloads, checks and installs a product's release, telling `report` how far it has got; returns the
 /// folders installed and the kept backup a [`foreign`] folder of the product's name was moved into, if any.
-pub async fn install(http: &reqwest::Client, product: &'static Product, release: &Release, addons: &Path, report: &(dyn Fn(Progress) + Sync)) -> Result<(Vec<String>, Option<PathBuf>), String> {
+pub async fn install(
+	http: &reqwest::Client,
+	product: &'static Product,
+	release: &Release,
+	addons: &Path,
+	fs_lock: &Arc<tokio::sync::Mutex<()>>,
+	report: &(dyn Fn(Progress) + Sync),
+) -> Result<(Vec<String>, Option<PathBuf>), String> {
 	let bytes = download(http, &release.asset, &|done, total| report(Progress { phase: "download", done, total })).await?;
 	report(Progress::step("verify"));
 	verify(http, release, &bytes).await?;
 	report(Progress::step("install"));
 	let addons = addons.to_owned();
-	tauri::async_runtime::spawn_blocking(move || install_zip(&bytes, product, &addons)).await.map_err(|e| e.to_string())?
+	with_fs_lock(fs_lock, move || install_zip(&bytes, product, &addons)).await
+}
+
+/// Serializes a blocking `Interface/AddOns` filesystem mutation (staging, backup, swap,
+/// removal, disable or restore) on `fs_lock`, holding the guard inside the blocking task
+/// so even a cancelled caller cannot release the lock before the filesystem work finishes.
+pub(crate) async fn with_fs_lock<T, F>(fs_lock: &Arc<tokio::sync::Mutex<()>>, op: F) -> Result<T, String>
+where
+	T: Send + 'static,
+	F: FnOnce() -> Result<T, String> + Send + 'static,
+{
+	let guard = Arc::clone(fs_lock).lock_owned().await;
+	tauri::async_runtime::spawn_blocking(move || {
+		let _guard = guard;
+		op()
+	})
+	.await
+	.map_err(|e| e.to_string())?
 }
 
 /// Unpacks a checked zip and swaps the product's folders in. A [`foreign`] folder of the product's name is
@@ -433,7 +512,7 @@ pub async fn install(http: &reqwest::Client, product: &'static Product, release:
 fn install_zip(bytes: &[u8], product: &Product, addons: &Path) -> Result<(Vec<String>, Option<PathBuf>), String> {
 	fs::create_dir_all(addons).map_err(|e| format!("Could not create {}: {e}", addons.display()))?;
 	let staging = fresh_dir(addons, STAGING).map_err(|e| format!("Could not prepare the install: {e}"))?;
-	let result = unpack(bytes, &staging).and_then(|folders| {
+	let result = unpack_for(bytes, &staging, product).and_then(|folders| {
 		check(&staging, product, &folders)?;
 		let set_aside = if foreign(addons, product) {
 			Some(set_aside(addons, product.main).map_err(|e| format!("Could not move the folder named {} that isn't {} to a backup ({e}); nothing was changed.", product.main, product.name))?)
@@ -479,10 +558,19 @@ pub(crate) fn fresh_dir(addons: &Path, name: &str) -> io::Result<PathBuf> {
 	Ok(dir)
 }
 
-/// Unpacks the zip's top-level folders into `staging`; returns their names.
-/// Paths that would leave the folder (zip slip), names Windows would not treat as
-/// plain files, too many entries or more than 1 GB unpacked make the whole zip fail.
-fn unpack(bytes: &[u8], staging: &Path) -> Result<Vec<String>, String> {
+/// Unpacks the zip's top-level folders for `product` into `staging`; returns their names.
+/// For `Folders::Polestar`, top-level folders owned by a separate product (such as `Polestar_Arcade`
+/// carried inside older Polestar zips up to 0.4.5.1) are skipped so they are never staged, swapped
+/// or counted: those products install only from their own releases.
+fn unpack_for(bytes: &[u8], staging: &Path, product: &Product) -> Result<Vec<String>, String> {
+	unpack_with(bytes, staging, |top| product.folders == Folders::Polestar && separate_product(top))
+}
+
+/// Unpacks the zip's top-level folders into `staging`, skipping any top-level folder where `skip`
+/// returns true; returns the unpacked folder names. Paths that would leave the folder (zip slip),
+/// names Windows would not treat as plain files, too many entries or more than 1 GB unpacked make
+/// the whole zip fail.
+fn unpack_with(bytes: &[u8], staging: &Path, skip: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
 	let bad = |e: String| format!("The download is not a usable zip: {e}");
 	let mut archive = zip::ZipArchive::new(io::Cursor::new(bytes)).map_err(|e| bad(e.to_string()))?;
 	if archive.len() > MAX_ENTRIES {
@@ -509,6 +597,9 @@ fn unpack(bytes: &[u8], staging: &Path) -> Result<Vec<String>, String> {
 		let top = top.to_str().ok_or_else(|| bad("a folder name that is not text".to_owned()))?.to_owned();
 		if top.starts_with('.') {
 			return Err(bad(format!("unexpected folder {top}")));
+		}
+		if skip(&top) {
+			continue;
 		}
 		if !folders.contains(&top) {
 			folders.push(top);
@@ -547,7 +638,7 @@ fn check(staging: &Path, product: &Product, folders: &[String]) -> Result<(), St
 	for folder in folders {
 		let ours = match product.folders {
 			Folders::One(name) => folder == name,
-			Folders::Polestar => folder == "Polestar" || (folder.starts_with("Polestar_") && folder != "Polestar_Recorder"),
+			Folders::Polestar => folder == "Polestar" || (folder.starts_with("Polestar_") && !separate_product(folder)),
 		};
 		if !ours {
 			return fail(format!("holds a folder that is not part of it ({folder})"));
@@ -674,6 +765,10 @@ mod tests {
 	use super::*;
 	use std::io::Write;
 
+	fn unpack(bytes: &[u8], staging: &Path) -> Result<Vec<String>, String> {
+		unpack_with(bytes, staging, |_| false)
+	}
+
 	fn zip_of(files: &[(&str, &str)]) -> Vec<u8> {
 		let mut out = io::Cursor::new(Vec::new());
 		let mut w = zip::ZipWriter::new(&mut out);
@@ -715,7 +810,12 @@ mod tests {
 			fs::write(addons.join(dir).join(format!("{dir}.toc")), format!("## Version: 0.1.0\n## Author: {author}\n")).unwrap();
 		}
 		let staging = fresh_dir(&addons, STAGING).unwrap();
-		let zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.2.0\n## Author: Polestar\n"), ("Polestar/Core/Init.lua", ""), ("Polestar_Nav/Polestar_Nav.toc", "## Author: Polestar\n"), ("README.txt", "hi")]);
+		let zip = zip_of(&[
+			("Polestar/Polestar.toc", "## Version: 0.2.0\n## Author: Polestar\n"),
+			("Polestar/Core/Init.lua", ""),
+			("Polestar_Nav/Polestar_Nav.toc", "## Author: Polestar\n"),
+			("README.txt", "hi"),
+		]);
 		let folders = unpack(&zip, &staging).unwrap();
 		assert_eq!(folders, ["Polestar", "Polestar_Nav"]);
 		let product = product("polestar").unwrap();
@@ -754,7 +854,10 @@ mod tests {
 		toc("Polestar_Nav_Rx_7_7", "## Title: Polestar Nav [x:7,7]\n");
 		let staging = fresh_dir(&addons, STAGING).unwrap();
 		// The new release still ships one of the region folders: replaced, not cleared.
-		let zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.4.2.1\n## Author: Polestar\n"), ("Polestar_Nav_R2991_5_7/Polestar_Nav_R2991_5_7.toc", "## Title: Polestar Nav [2991:5,7]\n## Author: Polestar\n")]);
+		let zip = zip_of(&[
+			("Polestar/Polestar.toc", "## Version: 0.4.2.1\n## Author: Polestar\n"),
+			("Polestar_Nav_R2991_5_7/Polestar_Nav_R2991_5_7.toc", "## Title: Polestar Nav [2991:5,7]\n## Author: Polestar\n"),
+		]);
 		let folders = unpack(&zip, &staging).unwrap();
 		let product = product("polestar").unwrap();
 		check(&staging, product, &folders).unwrap();
@@ -895,7 +998,12 @@ mod tests {
 	/// release ships and one more folder.
 	fn polestar_zip(version: &str) -> Vec<u8> {
 		let toc = format!("## Interface: 16001\n## Title: Polestar\n## Author: Polestar\n## X-License: GPL-3.0-only\n## X-Website: https://github.com/fitzforge/polestar\n## Version: {version}\n## SavedVariables: PolestarDB, PolestarLanguage, PolestarFlightsDB\n## SavedVariablesPerCharacter: PolestarCharDB\n\nCore\\Core.xml\n");
-		zip_of(&[("Polestar/Polestar.toc", &toc), ("Polestar/Core/Core.xml", "<Ui/>"), ("Polestar/Core/Init.lua", "local _, Polestar = ...\n"), ("Polestar_Guides/Polestar_Guides.toc", "## Author: Polestar\n")])
+		zip_of(&[
+			("Polestar/Polestar.toc", &toc),
+			("Polestar/Core/Core.xml", "<Ui/>"),
+			("Polestar/Core/Init.lua", "local _, Polestar = ...\n"),
+			("Polestar_Guides/Polestar_Guides.toc", "## Author: Polestar\n"),
+		])
 	}
 
 	fn kept_backups(addons: &Path) -> Vec<String> {
@@ -1017,6 +1125,289 @@ mod tests {
 		assert!(polestar_tag("v0.2.6") && !polestar_tag("vendor") && !polestar_tag("forge-v1"));
 	}
 
+	#[test]
+	fn concurrent_addons_fs_mutations_are_serialized() {
+		use std::sync::atomic::{AtomicUsize, Ordering};
+
+		let addons = temp("concurrent-fs-lock");
+		let fs_lock = Arc::new(tokio::sync::Mutex::new(()));
+		let active = Arc::new(AtomicUsize::new(0));
+		let max_active = Arc::new(AtomicUsize::new(0));
+
+		let polestar_zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.5.0\n## Author: Polestar\n"), ("Polestar/Core/Init.lua", "")]);
+		let recorder_zip = zip_of(&[("Polestar_Recorder/Polestar_Recorder.toc", "## Version: 0.3.0\n## Author: Polestar\n")]);
+		let lib_zip = zip_of(&[("LibForeverData/LibForeverData.toc", "## Version: 0.2.0\n## Author: Polestar\n")]);
+
+		tauri::async_runtime::block_on(async {
+			let mut handles = Vec::new();
+			for round in 0..4 {
+				let jobs: [(&'static str, Vec<u8>); 3] = [("polestar", polestar_zip.clone()), ("recorder", recorder_zip.clone()), ("libforeverdata", lib_zip.clone())];
+				for (id, bytes) in jobs {
+					let dir = addons.clone();
+					let lock = Arc::clone(&fs_lock);
+					let active = Arc::clone(&active);
+					let max_active = Arc::clone(&max_active);
+					handles.push(tauri::async_runtime::spawn(async move {
+						with_fs_lock(&lock, move || {
+							let now = active.fetch_add(1, Ordering::SeqCst) + 1;
+							max_active.fetch_max(now, Ordering::SeqCst);
+							let res =
+								if round == 1 && id == "libforeverdata" { uninstall(product(id).unwrap(), &dir).map(|_| ()) } else { install_zip(&bytes, product(id).unwrap(), &dir).map(|_| ()) };
+							active.fetch_sub(1, Ordering::SeqCst);
+							res
+						})
+						.await
+					}));
+				}
+			}
+			for handle in handles {
+				handle.await.unwrap().unwrap();
+			}
+		});
+
+		assert_eq!(max_active.load(Ordering::SeqCst), 1, "AddOns staging/swap operations must never overlap");
+		assert_eq!(installed_version(&addons, product("polestar").unwrap()).as_deref(), Some("0.5.0"));
+		assert_eq!(installed_version(&addons, product("recorder").unwrap()).as_deref(), Some("0.3.0"));
+		assert_eq!(installed_version(&addons, product("libforeverdata").unwrap()).as_deref(), Some("0.2.0"));
+		assert!(!addons.join(STAGING).exists());
+		assert!(!addons.join(BACKUP).exists());
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	fn arcade_zip(version: &str) -> Vec<u8> {
+		let toc = format!("## Interface: 16001\n## Title: Polestar Arcade\n## Author: Polestar\n## Version: {version}\n\nArcade.lua\n");
+		zip_of(&[("Polestar_Arcade/Polestar_Arcade.toc", &toc), ("Polestar_Arcade/Arcade.lua", "-- minigames\n")])
+	}
+
+	#[test]
+	fn polestar_update_without_arcade_leaves_existing_arcade_untouched() {
+		let addons = temp("polestar-keeps-arcade");
+		for (dir, body) in [
+			("Polestar", "## Version: 0.4.5\n## Author: Polestar\n"),
+			("Polestar_Guides_deDE", "## Version: 0.4.5\n## Author: Polestar\n"),
+			("Polestar_Arcade", "## Version: 0.4.5\n## Author: Polestar\n"),
+		] {
+			fs::create_dir_all(addons.join(dir)).unwrap();
+			fs::write(addons.join(dir).join(format!("{dir}.toc")), body).unwrap();
+		}
+		fs::create_dir_all(addons.join("Polestar/Core")).unwrap();
+		fs::write(addons.join("Polestar/Core/Init.lua"), "").unwrap();
+		fs::write(addons.join("Polestar_Arcade/Arcade.lua"), "-- kept\n").unwrap();
+
+		let polestar = product("polestar").unwrap();
+		let arcade = product("arcade").unwrap();
+		assert_eq!(installed_folders(&addons, polestar), ["Polestar", "Polestar_Guides_deDE"]);
+		assert_eq!(installed_version(&addons, arcade).as_deref(), Some("0.4.5"));
+		assert!(!foreign(&addons, arcade));
+
+		let (folders, set_aside) = install_zip(&polestar_zip("0.5.0"), polestar, &addons).unwrap();
+		assert_eq!(folders, ["Polestar", "Polestar_Guides"]);
+		assert_eq!(set_aside, None);
+		assert_eq!(installed_version(&addons, polestar).as_deref(), Some("0.5.0"));
+		assert!(!addons.join("Polestar_Guides_deDE").exists());
+		assert!(addons.join("Polestar_Arcade").is_dir());
+		assert_eq!(installed_version(&addons, arcade).as_deref(), Some("0.4.5"));
+		assert_eq!(fs::read_to_string(addons.join("Polestar_Arcade/Arcade.lua")).unwrap(), "-- kept\n");
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	fn polestar_zip_with_arcade(version: &str) -> Vec<u8> {
+		let toc = format!("## Interface: 16001\n## Title: Polestar\n## Author: Polestar\n## Version: {version}\n\nCore\\Core.xml\n");
+		let arcade_toc = format!("## Interface: 16001\n## Title: Polestar Arcade\n## Author: Polestar\n## Version: {version}\n\nArcade.lua\n");
+		zip_of(&[
+			("Polestar/Polestar.toc", &toc),
+			("Polestar/Core/Core.xml", "<Ui/>"),
+			("Polestar/Core/Init.lua", "local _, Polestar = ...\n"),
+			("Polestar_Guides/Polestar_Guides.toc", "## Author: Polestar\n"),
+			("Polestar_Arcade/Polestar_Arcade.toc", &arcade_toc),
+			("Polestar_Arcade/Arcade.lua", "-- bundled in old polestar zip\n"),
+		])
+	}
+
+	#[test]
+	fn polestar_zip_carrying_arcade_skips_it_and_leaves_existing_arcade_untouched() {
+		let addons = temp("polestar-zip-with-arcade-existing");
+		let polestar = product("polestar").unwrap();
+		let arcade = product("arcade").unwrap();
+
+		let existing_toc = b"## Interface: 16001\n## Title: Polestar Arcade\n## Author: Polestar\n## Version: 0.5.0\n\nArcade.lua\n";
+		let existing_lua = b"-- player's installed arcade bytes\n";
+		fs::create_dir_all(addons.join("Polestar_Arcade")).unwrap();
+		fs::write(addons.join("Polestar_Arcade/Polestar_Arcade.toc"), existing_toc).unwrap();
+		fs::write(addons.join("Polestar_Arcade/Arcade.lua"), existing_lua).unwrap();
+
+		let zip = polestar_zip_with_arcade("0.4.5.1");
+
+		// Unpacking for Polestar never stages or counts Polestar_Arcade.
+		let staging = fresh_dir(&addons, STAGING).unwrap();
+		let staged = unpack_for(&zip, &staging, polestar).unwrap();
+		assert_eq!(staged, ["Polestar", "Polestar_Guides"]);
+		assert!(!staging.join("Polestar_Arcade").exists());
+		let _ = fs::remove_dir_all(&staging);
+
+		// Installing the zip succeeds, installs Polestar's folders and leaves existing Polestar_Arcade byte-for-byte untouched.
+		let (folders, set_aside) = install_zip(&zip, polestar, &addons).unwrap();
+		assert_eq!(folders, ["Polestar", "Polestar_Guides"]);
+		assert_eq!(set_aside, None);
+		assert_eq!(installed_version(&addons, polestar).as_deref(), Some("0.4.5.1"));
+		assert!(addons.join("Polestar_Guides").is_dir());
+		assert_eq!(fs::read(addons.join("Polestar_Arcade/Polestar_Arcade.toc")).unwrap(), existing_toc);
+		assert_eq!(fs::read(addons.join("Polestar_Arcade/Arcade.lua")).unwrap(), existing_lua);
+		assert_eq!(installed_version(&addons, arcade).as_deref(), Some("0.5.0"));
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn polestar_zip_carrying_arcade_does_not_create_arcade_when_absent() {
+		let addons = temp("polestar-zip-with-arcade-absent");
+		let polestar = product("polestar").unwrap();
+		let arcade = product("arcade").unwrap();
+
+		let (folders, set_aside) = install_zip(&polestar_zip_with_arcade("0.4.5.1"), polestar, &addons).unwrap();
+		assert_eq!(folders, ["Polestar", "Polestar_Guides"]);
+		assert_eq!(set_aside, None);
+		assert_eq!(installed_version(&addons, polestar).as_deref(), Some("0.4.5.1"));
+		assert!(!addons.join("Polestar_Arcade").exists());
+		assert_eq!(installed_version(&addons, arcade), None);
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn polestar_zip_with_genuinely_foreign_folder_is_still_refused() {
+		let addons = temp("polestar-zip-foreign-folder");
+		let polestar = product("polestar").unwrap();
+
+		let bad = zip_of(&[
+			("Polestar/Polestar.toc", "## Version: 0.4.5.1\n## Author: Polestar\n"),
+			("Polestar/Core/Init.lua", ""),
+			("Polestar_Arcade/Polestar_Arcade.toc", "## Version: 0.4.5.1\n## Author: Polestar\n"),
+			("Questie/Questie.toc", "## Author: Aero\n"),
+		]);
+		let err = install_zip(&bad, polestar, &addons).unwrap_err();
+		assert!(err.contains("Questie"), "{err}");
+		assert!(!addons.join("Polestar").exists());
+		assert!(!addons.join("Polestar_Arcade").exists());
+		assert!(!addons.join("Questie").exists());
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn arcade_install_creates_only_its_folder_and_reports_toc_version() {
+		let addons = temp("arcade-install");
+		install_zip(&polestar_zip("0.5.0"), product("polestar").unwrap(), &addons).unwrap();
+		fs::create_dir_all(addons.join("Questie")).unwrap();
+		fs::write(addons.join("Questie/Questie.toc"), "## Author: Aero\n").unwrap();
+
+		let arcade = product("arcade").unwrap();
+		assert_eq!(installed_version(&addons, arcade), None);
+		assert!(!foreign(&addons, arcade));
+
+		// A zip carrying an extra folder is refused.
+		let bad = zip_of(&[("Polestar_Arcade/Polestar_Arcade.toc", "## Version: 0.5.0\n"), ("Questie/Questie.toc", "x")]);
+		assert!(install_zip(&bad, arcade, &addons).is_err());
+		assert!(!addons.join("Polestar_Arcade").exists());
+
+		let (folders, set_aside) = install_zip(&arcade_zip("0.5.0"), arcade, &addons).unwrap();
+		assert_eq!(folders, ["Polestar_Arcade"]);
+		assert_eq!(set_aside, None);
+		assert_eq!(installed_folders(&addons, arcade), ["Polestar_Arcade"]);
+		assert_eq!(installed_version(&addons, arcade).as_deref(), Some("0.5.0"));
+		assert!(!foreign(&addons, arcade));
+		assert_eq!(installed_version(&addons, product("polestar").unwrap()).as_deref(), Some("0.5.0"));
+		assert!(addons.join("Questie/Questie.toc").is_file());
+
+		// Updating Arcade replaces only Polestar_Arcade.
+		let (folders, _) = install_zip(&arcade_zip("0.5.1"), arcade, &addons).unwrap();
+		assert_eq!(folders, ["Polestar_Arcade"]);
+		assert_eq!(installed_version(&addons, arcade).as_deref(), Some("0.5.1"));
+		assert_eq!(installed_version(&addons, product("polestar").unwrap()).as_deref(), Some("0.5.0"));
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn uninstalling_polestar_leaves_arcade() {
+		let addons = temp("uninstall-keeps-arcade");
+		let polestar = product("polestar").unwrap();
+		let arcade = product("arcade").unwrap();
+		install_zip(&polestar_zip("0.5.0"), polestar, &addons).unwrap();
+		install_zip(&arcade_zip("0.5.0"), arcade, &addons).unwrap();
+
+		let removed = uninstall(polestar, &addons).unwrap();
+		assert_eq!(removed, ["Polestar", "Polestar_Guides"]);
+		assert!(!addons.join("Polestar").exists());
+		assert!(!addons.join("Polestar_Guides").exists());
+		assert!(addons.join("Polestar_Arcade").is_dir());
+		assert_eq!(installed_version(&addons, arcade).as_deref(), Some("0.5.0"));
+
+		// Uninstalling Arcade removes only Polestar_Arcade and leaves Polestar.
+		install_zip(&polestar_zip("0.5.0"), polestar, &addons).unwrap();
+		let removed = uninstall(arcade, &addons).unwrap();
+		assert_eq!(removed, ["Polestar_Arcade"]);
+		assert!(!addons.join("Polestar_Arcade").exists());
+		assert_eq!(installed_version(&addons, polestar).as_deref(), Some("0.5.0"));
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn arcade_releases_use_its_own_repo_and_skip_releases_without_an_asset() {
+		assert_eq!(PRODUCTS.map(|p| p.id), ["polestar", "recorder", "arcade", "libforeverdata"]);
+		assert_eq!(product_repos(), [REPO, ARCADE_REPO]);
+		for good in ["v0.5.0", "v1.2.3", "v0.5.0-beta.1", "v0.5.0-rc1", "v0.5.0.1"] {
+			assert!(arcade_tag(good), "{good} must match");
+		}
+		for bad in ["0.5.0", "v0.5", "v1", "vendor", "forge-v1", "lib-v1.0.0", "arcade-v0.5.0", "v0.5.0-", "vfoo.bar.baz"] {
+			assert!(!arcade_tag(bad), "{bad} must not match");
+		}
+
+		let gh_asset = |name: &str| GhAsset { name: name.to_owned(), browser_download_url: format!("https://example.invalid/{name}"), size: 123, digest: None };
+		let gh_release = |tag: &str, prerelease: bool, assets: Vec<GhAsset>| GhRelease {
+			tag_name: tag.to_owned(),
+			name: Some(format!("Release {tag}")),
+			body: Some("Notes".to_owned()),
+			html_url: format!("https://github.com/example/{tag}"),
+			draft: false,
+			prerelease,
+			published_at: Some("2026-12-01T00:00:00Z".to_owned()),
+			assets,
+		};
+
+		let mut out = BTreeMap::new();
+		collect_releases(
+			REPO,
+			vec![gh_release("v0.5.0", false, vec![gh_asset("Polestar-0.5.0.zip"), gh_asset("Polestar_Recorder-0.5.0.zip"), gh_asset("Polestar_Arcade-0.5.0.zip")])],
+			false,
+			&mut out,
+		);
+		assert_eq!(out.get("polestar").map(|r| r[0].version.as_str()), Some("0.5.0"));
+		assert_eq!(out.get("recorder").map(|r| r[0].version.as_str()), Some("0.5.0"));
+		assert!(!out.contains_key("arcade"), "Polestar repo releases must not match Arcade");
+
+		// A release in the Arcade repo with no Arcade zip leaves Arcade unpublished without erroring.
+		collect_releases(ARCADE_REPO, vec![gh_release("v0.4.5", false, vec![gh_asset("SHA256SUMS")])], false, &mut out);
+		assert!(!out.contains_key("arcade"));
+
+		// Stable vs beta releases from the Arcade repo.
+		collect_releases(
+			ARCADE_REPO,
+			vec![
+				gh_release("v0.6.0-beta.1", true, vec![gh_asset("Polestar_Arcade-0.6.0-beta.1.zip")]),
+				gh_release("v0.5.0", false, vec![gh_asset("Polestar_Arcade-0.5.0.zip"), gh_asset("SHA256SUMS")]),
+			],
+			false,
+			&mut out,
+		);
+		let arcade = out.get("arcade").expect("arcade stable release");
+		assert_eq!(arcade.len(), 1);
+		assert_eq!(arcade[0].version, "0.5.0");
+		assert_eq!(arcade[0].tag, "v0.5.0");
+		assert_eq!(arcade[0].asset.name, "Polestar_Arcade-0.5.0.zip");
+		assert!(arcade[0].sums.is_some());
+
+		let mut beta_out = BTreeMap::new();
+		collect_releases(ARCADE_REPO, vec![gh_release("v0.6.0-beta.1", true, vec![gh_asset("Polestar_Arcade-0.6.0-beta.1.zip")])], true, &mut beta_out);
+		assert_eq!(beta_out.get("arcade").map(|r| r[0].version.as_str()), Some("0.6.0-beta.1"));
+	}
+
 	/// The real thing against GitHub: every product's newest release is
 	/// downloaded, checked and installed into an empty AddOns folder, then
 	/// removed. `cargo test -- --ignored live_github` (needs the network).
@@ -1031,7 +1422,8 @@ mod tests {
 			for product in &PRODUCTS {
 				let Some(release) = releases.get(product.id).and_then(|r| r.first()) else { continue };
 				let phases = std::sync::Mutex::new(Vec::new());
-				let (folders, _) = install(&http, product, release, &addons, &|p| phases.lock().unwrap().push(p)).await.unwrap();
+				let fs_lock = Arc::new(tokio::sync::Mutex::new(()));
+				let (folders, _) = install(&http, product, release, &addons, &fs_lock, &|p| phases.lock().unwrap().push(p)).await.unwrap();
 				let phases = phases.into_inner().unwrap();
 				let last_download = phases.iter().rfind(|p| p.phase == "download").expect("download progress");
 				assert_eq!(Some(last_download.done), last_download.total, "the download reports its whole size");

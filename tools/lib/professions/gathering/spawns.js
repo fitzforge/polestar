@@ -18,7 +18,7 @@ const path = require('node:path');
 const { ROOT } = require('../../paths');
 const { header } = require('../../generated');
 const N = require('./nodes');
-const { DIGITS, enc } = require('./spots');
+const { DIGITS } = require('./spots');
 const S = require('./skinning');
 
 // The beasts: [{ id, name, level, maps: [{ map, f, pts: [[x, y], …] }] }], by id.
@@ -153,25 +153,64 @@ function encodable(ctx, map, f, kinds) {
 	return f;
 }
 
+function quantize(v) {
+	return Math.max(0, Math.min(3599, Math.round((v / 100) * 3599)));
+}
+
+function pushPoints(buf, pts) {
+	for (const [px, py] of pts) {
+		const x = quantize(px);
+		const y = quantize(py);
+		buf.push(x >> 4, ((x & 0x0f) << 4) | (y >> 8), y & 0xff);
+	}
+}
+
+function luaBinStr(bytes) {
+	let out = '"';
+	for (let i = 0; i < bytes.length; i++) {
+		const b = bytes[i];
+		if (b >= 32 && b <= 126 && b !== 34 && b !== 92) out += String.fromCharCode(b);
+		else out += '\\' + String(b).padStart(3, '0');
+	}
+	return out + '"';
+}
+
+function longBrackets(text) {
+	let eq = 1;
+	while (text.includes(']' + '='.repeat(eq) + ']')) eq++;
+	const s = '='.repeat(eq);
+	return [`[${s}[`, `]${s}]`];
+}
+
 // The file's text.
 function render(ctx, table = N.load(), kinds = N.nodeKinds(ctx.data.objects || {})) {
 	const beasts = beastsOf(ctx);
 	let beastPoints = 0;
-	const beastLines = beasts.map((b) => {
-		const parts = [];
+	const beastsBuf = [];
+	for (const b of beasts) {
+		const mapEntries = [];
 		for (const m of b.maps) {
 			const rows = [{ pts: m.pts }];
 			const f = encodable(ctx, String(m.map), m.f, rows);
 			if (!rows[0].pts.length) continue;
 			beastPoints += rows[0].pts.length;
-			parts.push(`${m.map}${f}:${rows[0].pts.map(([x, y]) => enc(x) + enc(y)).join('')}`);
+			mapEntries.push({ map: m.map, f, pts: rows[0].pts });
 		}
 		const level = Array.isArray(b.level) ? b.level[0] : Number(b.level) || 0;
-		return `\t\t[${b.id}] = { ${JSON.stringify(b.name)}, ${level}, "${parts.join(';')}" },`;
-	});
+		const nameBytes = Buffer.from(b.name, 'utf8');
+		beastsBuf.push((b.id >>> 24) & 0xff, (b.id >>> 16) & 0xff, (b.id >>> 8) & 0xff, b.id & 0xff);
+		beastsBuf.push(level & 0xff, nameBytes.length & 0xff);
+		for (const byte of nameBytes) beastsBuf.push(byte);
+		beastsBuf.push(mapEntries.length & 0xff);
+		for (const e of mapEntries) {
+			beastsBuf.push((e.map >> 8) & 0xff, e.map & 0xff, e.f === 'e' ? 0 : 1, (e.pts.length >> 8) & 0xff, e.pts.length & 0xff);
+			pushPoints(beastsBuf, e.pts);
+		}
+	}
 	const list = kindsOf(table, ctx.data.objects || {}, ctx.data.items || {}, kinds);
 	const index = new Map(list.map((k, i) => [k.name, i + 1]));
-	const maps = [];
+	const mapsBuf = [];
+	let mapCount = 0;
 	let points = 0;
 	for (const map of Object.keys(table.maps).sort((a, b) => a - b)) {
 		const z = table.maps[map];
@@ -185,34 +224,110 @@ function render(ctx, table = N.load(), kinds = N.nodeKinds(ctx.data.objects || {
 		for (const { i, pts } of rows) {
 			if (!pts.length) continue;
 			points += pts.length;
-			parts.push({ i, text: `${i}:${pts.map(([x, y]) => enc(x) + enc(y)).join('')}` });
+			parts.push({ i, pts });
 		}
-		if (parts.length) maps.push(`\t\t[${map}] = "${f};${parts.sort((a, b) => a.i - b.i).map((p) => p.text).join(';')}",`);
+		if (parts.length) {
+			parts.sort((a, b) => a.i - b.i);
+			const mid = Number(map);
+			mapsBuf.push((mid >> 8) & 0xff, mid & 0xff, f === 'e' ? 0 : 1, parts.length & 0xff);
+			for (const p of parts) {
+				mapsBuf.push(p.i & 0xff, (p.pts.length >> 8) & 0xff, p.pts.length & 0xff);
+				pushPoints(mapsBuf, p.pts);
+			}
+			mapCount++;
+		}
 	}
+	const kindsPayload = list.map((k) => `${k.name}|${k.line}|${k.skill}|${k.base}|${k.icon || 0}|${k.items.join(',')}|${k.object}`).join('\n');
+	const [ko, kc] = longBrackets(kindsPayload);
 	const L = [
 		header('lua', 'profession gathering spawns', 'tools/lib/professions/gathering/gathering-nodes.json (the world database\'s spawns merged with node-import.json\'s and players\' recorded gathers; MIT parts: LICENSE-NODES.txt) and data/forever'),
-		`-- Every herb, ore and fishing pool spawn point (${points} on ${maps.length} maps) and every spawn of the beasts Skinning hunts (${beastPoints} of ${beasts.length} creatures), for the node spawn markers (Nav/Nodes.lua).`,
+		`-- Every herb, ore and fishing pool spawn point (${points} on ${mapCount} maps) and every spawn of the beasts Skinning hunts (${beastPoints} of ${beasts.length} creatures), for the node spawn markers (Nav/Nodes.lua).`,
 		'',
 		'local _, ns = ...',
 		'',
-		'ns.NodeData = {',
-		'\t-- name, skill line (186 Mining, 182 Herbalism, 356 Fishing), skill, the kind it is a variant of (0: none), the',
-		'\t-- item whose icon marks it, the items its nodes give, an object id of the kind (its name in your language)',
-		'\tkinds = {',
-		...list.map((k) => `\t\t{ ${JSON.stringify(k.name)}, ${k.line}, ${k.skill}, ${k.base}, ${k.icon || 0}, "${k.items.join(',')}", ${k.object} },`),
-		'\t},',
-		'\t-- uiMapID = its frame ("e" the Era frame, "l" the live one), then each kind\'s points: the kind\'s number, ":",',
-		`\t-- and four digits a point (x, then y, in 3599ths of the map, two base-60 digits each: ${DIGITS}); the kinds`,
-		'\t-- split by ";"',
-		'\tmaps = {',
-		...maps,
-		'\t},',
-		'\t-- creature id = its name, level, then each map\'s spawns: the uiMapID, its frame ("e" Era, "l" live), ":" and four',
-		'\t-- digits a point as above; the maps split by ";"',
-		'\tbeasts = {',
-		...beastLines,
-		'\t},',
-		'}',
+		'do',
+		'\tlocal byte, sub, floor, concat = string.byte, string.sub, math.floor, table.concat',
+		`\tlocal DIGITS = "${DIGITS}"`,
+		`\tlocal kindsSrc = ${ko}`,
+		kindsPayload,
+		kc,
+		`\tlocal mapsSrc = ${luaBinStr(mapsBuf)}`,
+		`\tlocal beastsSrc = ${luaBinStr(beastsBuf)}`,
+		'\tlocal function decodePoints(s, pos, n, d)',
+		'\t\tlocal out = {}',
+		'\t\tfor j = 1, n do',
+		'\t\t\tlocal b1, b2, b3 = byte(s, pos, pos + 2)',
+		'\t\t\tpos = pos + 3',
+		'\t\t\tlocal x = b1 * 16 + floor(b2 / 16)',
+		'\t\t\tlocal y = (b2 % 16) * 256 + b3',
+		'\t\t\tout[j] = d[floor(x / 60)] .. d[x % 60] .. d[floor(y / 60)] .. d[y % 60]',
+		'\t\tend',
+		'\t\treturn concat(out), pos',
+		'\tend',
+		'\tlocal function digitChars()',
+		'\t\tlocal d = {}',
+		'\t\tfor i = 0, 59 do d[i] = sub(DIGITS, i + 1, i + 1) end',
+		'\t\treturn d',
+		'\tend',
+		'\tns.NodeData = setmetatable({}, {',
+		'\t\t__index = function(self, key)',
+		'\t\t\tif key == "kinds" and kindsSrc then',
+		'\t\t\t\tlocal out, s = {}, kindsSrc',
+		'\t\t\t\tkindsSrc = nil',
+		'\t\t\t\tfor line in s:gmatch("[^\\n]+") do',
+		'\t\t\t\t\tlocal name, lineId, skill, base, icon, items, obj = line:match("^([^|]*)|(%d+)|(%d+)|(%d+)|(%d+)|([^|]*)|(%d+)$")',
+		'\t\t\t\t\tif name then',
+		'\t\t\t\t\t\tout[#out + 1] = { name, tonumber(lineId), tonumber(skill), tonumber(base), tonumber(icon), items, tonumber(obj) }',
+		'\t\t\t\t\tend',
+		'\t\t\t\tend',
+		'\t\t\t\trawset(self, "kinds", out)',
+		'\t\t\t\treturn out',
+		'\t\t\telseif key == "maps" and mapsSrc then',
+		'\t\t\t\tlocal out, s, d = {}, mapsSrc, digitChars()',
+		'\t\t\t\tmapsSrc = nil',
+		'\t\t\t\tlocal pos, len = 1, #s',
+		'\t\t\t\twhile pos <= len do',
+		'\t\t\t\t\tlocal m1, m2, fr, nk = byte(s, pos, pos + 3)',
+		'\t\t\t\t\tpos = pos + 4',
+		'\t\t\t\t\tlocal parts = { fr == 0 and "e" or "l" }',
+		'\t\t\t\t\tfor k = 1, nk do',
+		'\t\t\t\t\t\tlocal ki, n1, n2 = byte(s, pos, pos + 2)',
+		'\t\t\t\t\t\tpos = pos + 3',
+		'\t\t\t\t\t\tlocal pts',
+		'\t\t\t\t\t\tpts, pos = decodePoints(s, pos, n1 * 256 + n2, d)',
+		'\t\t\t\t\t\tparts[k + 1] = ki .. ":" .. pts',
+		'\t\t\t\t\tend',
+		'\t\t\t\t\tout[m1 * 256 + m2] = concat(parts, ";")',
+		'\t\t\t\tend',
+		'\t\t\t\trawset(self, "maps", out)',
+		'\t\t\t\treturn out',
+		'\t\t\telseif key == "beasts" and beastsSrc then',
+		'\t\t\t\tlocal out, s, d = {}, beastsSrc, digitChars()',
+		'\t\t\t\tbeastsSrc = nil',
+		'\t\t\t\tlocal pos, len = 1, #s',
+		'\t\t\t\twhile pos <= len do',
+		'\t\t\t\t\tlocal i1, i2, i3, i4, lvl, nlen = byte(s, pos, pos + 5)',
+		'\t\t\t\t\tpos = pos + 6',
+		'\t\t\t\t\tlocal name = sub(s, pos, pos + nlen - 1)',
+		'\t\t\t\t\tpos = pos + nlen',
+		'\t\t\t\t\tlocal nm = byte(s, pos)',
+		'\t\t\t\t\tpos = pos + 1',
+		'\t\t\t\t\tlocal parts = {}',
+		'\t\t\t\t\tfor k = 1, nm do',
+		'\t\t\t\t\t\tlocal m1, m2, fr, n1, n2 = byte(s, pos, pos + 4)',
+		'\t\t\t\t\t\tpos = pos + 5',
+		'\t\t\t\t\t\tlocal pts',
+		'\t\t\t\t\t\tpts, pos = decodePoints(s, pos, n1 * 256 + n2, d)',
+		'\t\t\t\t\t\tparts[k] = (m1 * 256 + m2) .. (fr == 0 and "e:" or "l:") .. pts',
+		'\t\t\t\t\tend',
+		'\t\t\t\t\tout[((i1 * 256 + i2) * 256 + i3) * 256 + i4] = { name, lvl, concat(parts, ";") }',
+		'\t\t\t\tend',
+		'\t\t\t\trawset(self, "beasts", out)',
+		'\t\t\t\treturn out',
+		'\t\t\tend',
+		'\t\tend,',
+		'\t})',
+		'end',
 		'',
 	];
 	return L.join('\n');

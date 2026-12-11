@@ -21,7 +21,7 @@ const LOCALES = {
 	koKR: { language: 'Korean', status: 'ai', translators: [] },
 	ptBR: { language: 'Portuguese (Brazil)', status: 'ai', translators: [] },
 	ruRU: { language: 'Russian', status: 'ai', translators: [] },
-	trTR: { language: 'Turkish', status: 'ai', translators: ['mesutaltuncu'], client: false },
+	trTR: { language: 'Turkish', status: 'ai', translators: ['mesutaltuncu', 'FurkanZhlp'], client: false },
 	zhCN: { language: 'Chinese (simplified)', status: 'ai', translators: ['山猫'] },
 	zhTW: { language: 'Chinese (traditional)', status: 'ai', translators: [] },
 };

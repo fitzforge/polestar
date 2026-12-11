@@ -1073,7 +1073,7 @@ local function folderRow(i)
 	f.Rule = W.Divider(f, false, 0.7)
 	f.Rule:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", TEXT_X, 0)
 	f.Rule:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -TEXT_X, 0)
-	f:SetScript("OnClick", folderClick)
+	f:SetScript("OnClick", ns.Hook("click Picker f", folderClick))
 	f:SetScript("OnEnter", folderEnter)
 	f:SetScript("OnLeave", folderLeave)
 	folderPool[i] = f
@@ -1213,7 +1213,7 @@ local function guideRow(i)
 	r.Forever.Mark:SetPoint("CENTER", r.Forever, "CENTER", 0, 0)
 	r.Forever:SetScript("OnEnter", foreverEnter)
 	r.Forever:SetScript("OnLeave", foreverLeave)
-	r.Forever:SetScript("OnClick", foreverClick)
+	r.Forever:SetScript("OnClick", ns.Hook("click Picker r.Forever", foreverClick))
 	r.Forever:SetScript("OnDoubleClick", foreverDoubleClick)
 	r.Forever:Hide()
 	-- A guide with group content (compiled `group`): "Group" after the range
@@ -1239,7 +1239,7 @@ local function guideRow(i)
 	r.Mini:SetPoint("RIGHT", r.Pct, "LEFT", -8, 0)
 	r.Mini:Hide()
 	r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	r:SetScript("OnClick", rowClick)
+	r:SetScript("OnClick", ns.Hook("click Picker r", rowClick))
 	r:SetScript("OnDoubleClick", rowDoubleClick)
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
@@ -1475,7 +1475,7 @@ local function heroCard()
 	c.Meta = W.Text(c.Front, "small", "textMuted")
 	c.Meta:SetPoint("LEFT", c, "BOTTOMLEFT", HERO_PAD, 14 + 12)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", heroClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", heroClick))
 	c:SetScript("OnDoubleClick", heroDoubleClick)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1603,7 +1603,7 @@ local function playNextCard()
 	c.Sel:SetAllPoints(c)
 	W.Painter(c.Sel, function(t) t:SetVertexColor(Theme.Wash("selected")) end)
 	c.psPlayNext = true
-	c:SetScript("OnClick", rowClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", rowClick))
 	c:SetScript("OnDoubleClick", playNextStart)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1811,7 +1811,7 @@ local function rewardTile(i)
 	t.Name:SetWidth(DETAIL_W - DPAD * 2 - FACT_W - REWARD_H - 8)
 	t:SetScript("OnEnter", rewardEnter)
 	t:SetScript("OnLeave", W.HideTip)
-	t:SetScript("OnClick", rewardClick)
+	t:SetScript("OnClick", ns.Hook("click Picker t", rewardClick))
 	details.Rewards[i] = t
 	return t
 end
@@ -2615,7 +2615,7 @@ function P.Sections() return sections end
 function P.Section() return section or GUIDES.key end
 
 local function activeSection()
-	if not section then return nil end
+	if not section or (ns.LiteMode and ns.LiteMode()) then return nil end
 	for _, s in ipairs(sections) do if s.key == section and not s.builtin then return s end end
 	return nil
 end
@@ -2626,7 +2626,7 @@ function P.Query() return query end
 -- Show a section ("Guides" or nil: the guide list). The hub search starts
 -- empty in every section.
 function P.ShowSection(key)
-	if key == GUIDES.key then key = nil end
+	if key == GUIDES.key or (ns.LiteMode and ns.LiteMode()) then key = nil end
 	if key ~= section and win then
 		query = ""
 		win.Search:SetText("")
@@ -2690,9 +2690,10 @@ end
 -- a section with `foot = true` sits at the rail's foot instead, above
 -- Options (P.FootItems).
 function P.RailItems()
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = {}
 	for _, s in ipairs(sections) do
-		if not s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if not s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
@@ -2700,12 +2701,18 @@ end
 -- The rail's foot from the bottom up: Options (onOptions opens the settings;
 -- nil: the shell's own onSelect), then every `foot` section above it.
 function P.FootItems(onOptions)
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = { { key = "Options", label = L["Settings"], icon = "sliders", tip = L["Settings"], onClick = onOptions } }
 	for _, s in ipairs(sections) do
-		if s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
+ns.On("MODE_CHANGED", function(lite)
+	railItems, footItems = nil, nil
+	if lite then section = nil end
+	if win and win:IsShown() then P.Render() end
+end)
 
 -- The rail: every section, Options at its foot with the foot sections above it.
 local function openOptions() if UI.ShowOptions then UI.ShowOptions() end end

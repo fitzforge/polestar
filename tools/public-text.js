@@ -8,6 +8,8 @@
 // never repeats them.
 //
 //   node tools/public-text.js FILE...            each file's text
+//   node tools/public-text.js --comment FILE...  an issue or pull request comment's text, held to the comment
+//                                                rules too (tools/issue-comment.js runs it)
 //   node tools/public-text.js --commit-msg FILE  a message being committed (tools/hooks/commit-msg): its
 //                                                comment lines and a `git commit -v` diff left out
 //   node tools/public-text.js --pre-push         what a push publishes (tools/hooks/pre-push; the refs on stdin
@@ -24,9 +26,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { RULES_FILE, loadRules, hits, lineCol, commitMessage, phraseHashes } = require('./lib/public-text');
+const { RULES_FILE, SCOPES, loadRules, hits, lineCol, commitMessage, phraseHashes } = require('./lib/public-text');
 
-const USAGE = 'usage: node tools/public-text.js [--rules FILE] (FILE... | --commit-msg FILE | --pre-push | --pr [--commits FILE] | --hash PHRASE)';
+const USAGE = 'usage: node tools/public-text.js [--rules FILE] (FILE... | --comment FILE... | --commit-msg FILE | --pre-push | --pr [--commits FILE] | --hash PHRASE)';
 const ZERO = /^0+$/;
 
 function git(args) {
@@ -59,11 +61,11 @@ function pushTexts(input) {
 	return texts;
 }
 
-// [{ what, text }] -> lines naming each hit's place and rule.
-function findings(texts, set) {
+// [{ what, text }] -> lines naming each hit's place and rule (the message scopes unless `scopes` says).
+function findings(texts, set, scopes) {
 	const out = [];
 	for (const { what, text, file } of texts) {
-		for (const h of hits(text || '', set, undefined, file)) {
+		for (const h of hits(text || '', set, scopes, file)) {
 			const { line, col } = lineCol(text, h.index);
 			out.push(`${what}, line ${line} column ${col}: public-text rule ${h.rule}`);
 		}
@@ -81,6 +83,7 @@ function main(argv) {
 		const a = argv[i];
 		if (a === '--rules') rules = argv[++i];
 		else if (a === '--commit-msg') mode = 'commit-msg';
+		else if (a === '--comment') mode = 'comment';
 		else if (a === '--pr') mode = 'pr';
 		else if (a === '--pre-push') mode = 'pre-push';
 		else if (a === '--commits') commits = argv[++i];
@@ -126,7 +129,7 @@ function main(argv) {
 			return { what: mode === 'commit-msg' ? 'Commit message' : f, text: mode === 'commit-msg' ? commitMessage(text) : text, file: mode === 'files' ? rel : null };
 		});
 	}
-	const found = findings(texts, set);
+	const found = findings(texts, set, mode === 'comment' ? SCOPES : undefined);
 	if (!found.length) return 0;
 	const ci = process.env.GITHUB_ACTIONS === 'true';
 	for (const f of found) console.error(ci ? `::error::${f}` : f);

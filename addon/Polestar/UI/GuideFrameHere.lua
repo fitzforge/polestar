@@ -32,7 +32,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_TINT = 0.22
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
-		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
+		local raised, clear = Theme.House("raised"), transparent()
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
 			t:SetVertexColor(r, g, b, Theme.House("clearShade"))
@@ -300,18 +300,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Text:SetWordWrap(true)
 		r.Text:SetJustifyV("TOP")
 		r.Sub = GF.SizeAs(T(r, "small", "textMuted"), "detail")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameHere r", function(self, button)
 			local q = self.psOff or (self.psView and self.psView.quest)
 			if ns.QuestRowClick and ns.QuestRowClick(q, button) then return end
 			if self.psOff then return GF.HereOff(self.psOff, button) end
 			local E = Engine()
 			if not (E and self.psAt) then return end
-			if button ~= "RightButton" then return E.AimWhileHere(self.psAt) end
+			-- The line's goal leads the arrow, over a point picked by hand too (as a step goal's row, GF.AimGoal).
+			if button ~= "RightButton" then
+				if not E.AimWhileHere(self.psAt) then return end
+				local nav = ns.Nav
+				if nav and nav.ReleaseTarget then nav.ReleaseTarget() end
+				if GF.UpdateTargets then GF.UpdateTargets() end
+				return
+			end
 			local v = self.psView
 			local show = v and ns.QuestLogMenuItem and ns.QuestLogMenuItem(v.quest)
 			if not show or show.disabled then return E.DismissWhileHere(self.psAt) end
 			W.ShowMenu(self, { show, { text = L["Not now"], icon = "close", onClick = function() E.DismissWhileHere(self.psAt) end } })
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			if self.psOff then
 				local lines = {

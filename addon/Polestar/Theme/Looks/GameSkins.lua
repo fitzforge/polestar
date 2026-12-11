@@ -7,15 +7,7 @@
 --   "forever"   WoW Forever: Forever's own art, by atlas name (the client
 --               draws its -c60 members). The big windows wear
 --               ButtonFrameTemplateNoPortrait's bronze metal with Forever's
---               offsets over SettingsFrameTemplate's translucent dark warm
---               ground (no rock, no streaks, no marble sidebar), with
---               128-RedButton text buttons; the guide window floats frameless
---               over the world like Forever's Quest Tracker, with the primary
---               double-rod header on the navigator, the single-rod subheader
---               under the focus, bare gold icons and unboxed goal rows. The
---               toasts, "Play next" card and Settings group boxes wear
---               UI-Frame-Inner*'s thin bronze border over a uniform translucent
---               charcoal ground.
+--               offsets; the guide window the micro menu box's bronze line.
 --   "blizzard"  Blizzard Style: the same templates in the retail art that
 --               still ships with the client (ns.GameArt, by file and
 --               coordinates: SetAtlas draws Forever's there).
@@ -119,14 +111,6 @@ local function settingsParts(k)
 	-- The quest tracker's header behind the guide window's focus, unless the
 	-- kit says it has none (false).
 	if k.header == nil then k.header = "UI-QuestTracker-Primary-Objective-Header" end
-	-- The 128-RedButton text button art (Forever's -c60 members on "atlas",
-	-- the retail art on "retail").()
-	if k.redButton == nil then
-		k.redButton = { "128-RedButton-Left", "_128-RedButton-Center", "128-RedButton-Right",
-			pressed = { "128-RedButton-Left-Pressed", "_128-RedButton-Center-Pressed", "128-RedButton-Right-Pressed" },
-			disabled = { "128-RedButton-Left-Disabled", "_128-RedButton-Center-Disabled", "128-RedButton-Right-Disabled" },
-			lit = "128-RedButton-Highlight" }
-	end
 	k.scroll = { track = { "minimal-scrollbar-track-top", "!minimal-scrollbar-track-middle", "minimal-scrollbar-track-bottom" },
 		thumb = { "minimal-scrollbar-small-thumb-top", "minimal-scrollbar-small-thumb-middle", "minimal-scrollbar-small-thumb-bottom" },
 		up = "minimal-scrollbar-arrow-top", down = "minimal-scrollbar-arrow-bottom", width = 8, inset = 19 }
@@ -136,35 +120,28 @@ end
 local KITS = {
 	-- ButtonFrameTemplateNoPortrait with the Forever client's offsets
 	-- (camelot/NineSliceLayoutOverrides.lua: the right corners 2 in, the
-	-- bottom ones 8 down) and its art's sizes (2x only: 95 a side), over
-	-- SettingsFrameTemplate's translucent dark warm ground (no rock, no
-	-- streaks, no marble sidebar). The guide window matches Forever's Quest
-	-- Tracker: frameless over the world (no outer box or solid black ground),
-	-- the primary double-rod header on the navigator with bare gold icons,
-	-- the single-rod subheader under the focus, clean gold tab labels on the
-	-- divider, and unboxed floating goal rows. Toasts (psLight), floating
-	-- cards and Settings group boxes wear UI-Frame-Inner*'s thin bronze line
-	-- over a uniform translucent charcoal ground.
+	-- bottom ones 8 down) and its art's sizes (2x only: 95 a side), round
+	-- the Settings panel's flat black ground (SettingsFrameTemplate's Bg).
+	-- The guide window is a HUD piece: the micro menu box's bronze line
+	-- round the whole of it, the Settings tabs on their divider at the
+	-- foot of its tab strip.
 	forever = settingsParts({
 		source = "atlas",
-		frameless = true,
-		flatInset = true,
-		bareIcons = true,
-		flushBare = true, flushPlain = true,
-		goldHeader = true,
-		navHeader = "UI-QuestTracker-Primary-Objective-Header",
-		headerSub = "UI-QuestTracker-Secondary-Objective-Header",
-		menuOut = { 10, 8, 10, 9 },
-		menuHover = "Options_List_Active",
-		menuWhiteText = true,
-		menuCheck = true,
+		flat = true,
 		metalOut = { 8, 16, 2, 8 },
 		metalSize = { { 95, 95 }, { 128, 95 }, { 95, 95 }, { 95, 128 }, false, { 95, 128 }, { 95, 100 }, { 128, 100 }, { 95, 100 } },
 		closeSize = 28, closeAt = { 0, 3 },
 		slim = "UI-HUD-ActionBar-Frame",
 		strip = "Options_HorizontalDivider",
+		-- A tab on the window's edge (the guide strip) stops its outline this
+		-- far under the edge, so the top of the outline reads as a tab's
+		-- (#312): the frame's 3-unit line, then as much air. Its sides stand
+		-- tabGap in from the tab's, so neighbours' outlines are 2 gaps apart
+		-- (the Settings panel sets its tabs 5 apart) and the first tab's left
+		-- side stands clear of the frame's line.
+		tabClear = 6, tabGap = 5,
 		card = "common-button-list-small", cardHover = "common-button-list-small-hover", cardSelected = "common-button-list-small-selected",
-		rowLit = false,
+		rowLit = "common-button-list-small-selected",
 		status = { bg = "Legacy-Progressbar-BG", fill = "Legacy-Progressbar-Fill", frame = "Legacy-Progressbar-Frame" },
 	}),
 	-- ButtonFrameTemplateNoPortrait's mainline offsets, the retail art. The
@@ -187,6 +164,10 @@ local KITS = {
 			"Toast-NineSlice-CornerBottomLeft", "_Toast-NineSlice-EdgeBottom", "Toast-NineSlice-CornerBottomRight" },
 		headerFill = { 0.122, 0.122, 0.122 }, header = false, bareIcons = true,
 		rowFlat = { 0.165, 0.165, 0.165 }, flushBare = true,
+		redButton = { "128-RedButton-Left", "_128-RedButton-Center", "128-RedButton-Right",
+			pressed = { "128-RedButton-Left-Pressed", "_128-RedButton-Center-Pressed", "128-RedButton-Right-Pressed" },
+			disabled = { "128-RedButton-Left-Disabled", "_128-RedButton-Center-Disabled", "128-RedButton-Right-Disabled" },
+			lit = "128-RedButton-Highlight" },
 	}),
 	-- The vanilla files: the dialog box round the big windows, the chat
 	-- frame (its tabs and rim on the tooltip tile) for the guide window, the
@@ -573,20 +554,6 @@ local function embedded(f)
 	return p ~= nil and p ~= UIParent
 end
 
--- True when `f` sits inside an opaque/translucent big window (Settings, Picker,
--- Hub, dialogs) rather than floating on the world (top-level or inside a
--- frameless guide window).
-local function inBigWindow(f)
-	local p = f:GetParent()
-	for _ = 1, 12 do
-		if not p or p == UIParent then return false end
-		if p.psGuideWindow or p.psGuide or p.psLight or p.psMiniGuide then return false end
-		if p.psSkin and p.psSkin.bg then return true end
-		p = p:GetParent()
-	end
-	return false
-end
-
 -- The chat tab's 5-unit rim (corners 5 x 5, the bottom ones the top ones
 -- flipped; edges stretched between them), cut from its 64 x 32 sheet.
 local RIM = {
@@ -802,7 +769,7 @@ local function closeButton(f, host, kit, size, point, x, y)
 	b:ClearAllPoints()
 	b:SetPoint(point, host, point, x, y)
 	if not b.psWired then
-		b:SetScript("OnClick", function() closeWindow(f) end)
+		b:SetScript("OnClick", ns.Hook("click GameSkins b", function() closeWindow(f) end))
 		b.psWired = true
 	end
 	closeArt(b, kit, size)
@@ -812,25 +779,22 @@ end
 
 -- The guide window (and the toasts, psLight).
 local GUIDE = {
-	-- The guide window (and its edge/strip tabs and picker miniature) floats
-	-- frameless over the world like Forever's Quest Tracker (its headers and
-	-- progress bar carry the bronze art). Toasts (psLight) and standalone
-	-- docked cards keep a translucent dark warm ground inside the micro menu
-	-- box's bronze line so they read over any scene.
 	forever = function(f, kit)
-		if f.psGuideWindow or f.psFootOf or f.psMiniGuide then
-			P.fill(f):Hide()
-			hideKey(f, "edge")
-			hideKey(f, "slim")
-			return
-		end
-		body(f, 0.13, 0.125, 0.12, 0.84 * opacity(f))
+		body(f, 0, 0, 0, 0.96 * opacity(f))
+		-- The micro menu box's bronze line (55 units, its chamfered corners 12),
+		-- the line 3 units in from the art's edge: laid 3 out so it runs on the
+		-- window's edge, round the whole window, tab strip included, as the
+		-- box runs round the micro menu's buttons: one HUD piece, not a lid
+		-- over a frame (#312). Its filled middle is left out: the body is the
+		-- window's own. At the window's own level, under its content: the
+		-- art's inner shade (all but its outer 3 units) drew over the nav row
+		-- and the progress bar at f+6 (#306).
 		local o = child(f, "edge", 0)
 		o:EnableMouse(false)
 		o:ClearAllPoints()
 		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
 		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, 0)
-		nine(f, "slim", kit, kit.inset, o, { 1, 1, 1, 1 }, "BORDER", 0)
+		sliced(f, "slim", kit, kit.slim, o, { 3, 3, 3, 3 }, "BORDER", 0, true)
 	end,
 	-- The damage meter's window on the guide window: the meter's own ground
 	-- (no other fill under it), cut at its slices so its light keeps its
@@ -922,14 +886,14 @@ local function bigMetal(f, kit)
 	closeButton(f, o, kit, kit.closeSize, "TOPRIGHT", kit.closeAt[1], kit.closeAt[2])
 end
 
--- WoW Forever's big windows (Settings, Picker, Hub, dialogs): Forever's
--- bronze metal frame, title bar, drag strip and corner close button round the
--- Options window's translucent dark warm-charcoal ground (no rock texture and
--- no top streaks), so the world softly shows through as in the client's own
--- Options panel.
+-- WoW Forever's big windows: the same metal, title bar, drag strip and
+-- corner close button round the Settings panel's ground
+-- (SettingsFrameTemplate: FlatPanelBackgroundTemplate, flat black, no rock
+-- and no streaks), so the gold labels and white text read as they do in
+-- the client's own settings.
 local function bigFlat(f, kit)
 	local a = opacity(f)
-	body(f, 0.13, 0.125, 0.12, 0.86 * a)
+	body(f, 0, 0, 0, a)
 	hideKey(f, "streaks")
 	local frame = child(f, "frame", 0)
 	frame:EnableMouse(false)
@@ -994,15 +958,7 @@ local BIG = {
 -- strength, over a ground of Theme's menuBg, so it reads as the game's menu
 -- does over a dark scene and what it opens over never shows through.
 local function panel(f, kit)
-	if f.psBare then
-		-- Clear any kit-drawn panel art so switching into Transparent mode
-		-- leaves only the bare scrim.
-		hideKey(f, "menuBg")
-		hideKey(f, "tip")
-		hideKey(f, "edge")
-		hideKey(f, "slim")
-		return P.bare(f)
-	end
+	if f.psBare then return P.bare(f) end
 	local menu = f.psMenu
 	if kit.source == "file" then
 		if embedded(f) and not menu then
@@ -1017,41 +973,11 @@ local function panel(f, kit)
 		end
 		return
 	end
-	if not menu and kit.flatInset then
-		hideKey(f, "menuBg")
-		local inside = inBigWindow(f)
-		if inside then
-			-- Inside Settings/Picker/Hub: match the Options sidebar's clean
-			-- translucent box (no opaque black inner margin).
-			body(f, 0.06, 0.058, 0.055, 0.32)
-		else
-			-- Over the world (e.g. Play next in the frameless guide window):
-			-- uniform smoky translucent charcoal matching the Settings window.
-			body(f, 0.13, 0.125, 0.12, 0.84)
-		end
-		local o = child(f, "edge", 0)
-		o:EnableMouse(false)
-		o:ClearAllPoints()
-		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
-		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, 0)
-		nine(f, "slim", kit, kit.inset, o, inside and { 0, 0, 0, 1 } or { 1, 1, 1, 1 }, "BORDER", 0)
-		return
-	end
-	hideKey(f, "edge")
-	hideKey(f, "slim")
-	if menu then
-		local r, g, b, a = Theme.Color("menuBg")
-		body(f, r, g, b, a, kit.menuOut and 2 or 0):Show()
-	else
-		P.fill(f):Hide()
-	end
+	if menu then body(f, Theme.Color("menuBg")):Show() else P.fill(f):Hide() end
 	-- Wide enough round the items for the art's own margins (MenuStyle1
-	-- insets its items 8 from the top and 15 from the bottom; Forever's
-	-- balanced chamfered box sits tighter at the foot). Drawn at -6 so the
-	-- dropdown art sits cleanly above the opaque menuBg fill at -7.
-	local p = sliced(f, "menuBg", kit, kit.menu, f, kit.menuOut or { 10, 8, 10, 15 }, "BACKGROUND", -6)
-	local a = (not menu and kit.flatInset) and 0.8 or 0.925
-	for i = 1, 9 do p[i]:SetAlpha(a) end
+	-- insets its items 8 from the top and 15 from the bottom).
+	local p = sliced(f, "menuBg", kit, kit.menu, f, { 10, 8, 10, 15 }, "BACKGROUND", -7)
+	for i = 1, 9 do p[i]:SetAlpha(0.925) end
 end
 
 -- A text button: UIPanelButtonTemplate (UI-Panel-Button-Up, the same file in
@@ -1066,83 +992,28 @@ local function kitButton(f, kit)
 	if not p then
 		p = {}
 		for i = 1, 3 do p[i] = f:CreateTexture(nil, "BACKGROUND", nil, -6) end
-		-- Drawn on BACKGROUND (-5) over the red fill and strictly inside the
-		-- metallic bevel, so the additive glow never spills past the border
-		-- or tints the white hover label orange.
-		p.lit = f:CreateTexture(nil, "BACKGROUND", nil, -5)
+		p.lit = f:CreateTexture(nil, "HIGHLIGHT")
 		p.lit:SetBlendMode("ADD")
-		p.lit:SetPoint("TOPLEFT", f, "TOPLEFT", 2, -2)
-		p.lit:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -2, 2)
-		p.lit:Hide()
+		p.lit:SetPoint("TOPLEFT", f, "TOPLEFT", -6, 4)
+		p.lit:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 6, -4)
 		k.red = p
-		local function setHover(b, on)
-			local cur = Theme.Kit()
-			local active = on and cur and cur.redButton and (not b.IsEnabled or b:IsEnabled())
-			if not active then
-				if not k.redHover then return end
-				k.redHover = nil
-				p.lit:Hide()
-				local lbl = rawget(b, "Label")
-				if lbl then
-					if ns.Widgets and ns.Widgets.Recolor then
-						ns.Widgets.Recolor(lbl)
-					else
-						lbl:SetTextColor(Theme.Color("buttonText"))
-					end
-				end
-				local ic = rawget(b, "Icon")
-				if ic and cur and cur.redButton then ic:SetVertexColor(Theme.Color("buttonText")) end
-				return
-			end
-			k.redHover = true
-			p.lit:Show()
-			local lbl = rawget(b, "Label")
-			if lbl then lbl:SetTextColor(1, 1, 1, 1) end
-			local ic = rawget(b, "Icon")
-			if ic then ic:SetVertexColor(1, 1, 1, 1) end
-		end
-		f:HookScript("OnEnter", function(b) setHover(b, true) end)
-		f:HookScript("OnLeave", function(b) setHover(b, false) end)
-		f:HookScript("OnHide", function(b) setHover(b, false) end)
-		f:HookScript("OnMouseDown", function(b)
-			local cur = Theme.Kit()
-			if b:IsEnabled() and cur and cur.redButton then k.redDown = true; kitButton(b, cur) end
-		end)
-		f:HookScript("OnMouseUp", function(b)
-			if k.redDown then
-				k.redDown = nil
-				local cur = Theme.Kit()
-				if cur and cur.redButton then kitButton(b, cur) end
-			end
-		end)
-		f:HookScript("OnEnable", function(b)
-			local cur = Theme.Kit()
-			if cur and cur.redButton then kitButton(b, cur) end
-		end)
-		f:HookScript("OnDisable", function(b)
-			setHover(b, false)
-			local cur = Theme.Kit()
-			if cur and cur.redButton then kitButton(b, cur) end
-		end)
+		f:HookScript("OnMouseDown", function(b) if b:IsEnabled() and Theme.Kit() == kit then k.redDown = true; kitButton(b, kit) end end)
+		f:HookScript("OnMouseUp", function(b) if k.redDown then k.redDown = nil; if Theme.Kit() == kit then kitButton(b, kit) end end end)
+		f:HookScript("OnEnable", function(b) if Theme.Kit() == kit then kitButton(b, kit) end end)
+		f:HookScript("OnDisable", function(b) if Theme.Kit() == kit then kitButton(b, kit) end end)
 	end
-	local enabled = not (f.IsEnabled and not f:IsEnabled())
 	local names = set
-	if not enabled then names = set.disabled elseif k.redDown then names = set.pressed end
+	if f.IsEnabled and not f:IsEnabled() then names = set.disabled elseif k.redDown then names = set.pressed end
 	local _, _, _, _, _, wl, hl = region(kit, names[1])
 	local _, _, _, _, _, wr = region(kit, names[3])
 	local h = f:GetHeight()
 	if not (h and h > 0) then h = Theme.Metric("buttonH", 22) end
-	-- The caps keep the art's aspect at the button's height, whether the
-	-- atlas reports 1x or 2x pixel sizes.
-	local capPx = (hl and hl > 0) and (RED_CAP * hl / 128) or RED_CAP
-	local cap = RED_CAP * h / 128
-	local uL = (wl and wl > 0) and min(1, capPx / wl) or 1
-	local uR = (wr and wr > 0) and max(0, 1 - capPx / wr) or 0
-	draw(p[1], kit, names[1], 0, uL, 0, 1)
+	-- The caps keep the art's aspect at the button's height.
+	local cap = (wl and hl and hl > 0) and RED_CAP * h / hl or 8
+	draw(p[1], kit, names[1], 0, wl and RED_CAP / wl or 1, 0, 1)
 	draw(p[2], kit, names[2])
-	draw(p[3], kit, names[3], uR, 1, 0, 1)
+	draw(p[3], kit, names[3], wr and 1 - RED_CAP / wr or 0, 1, 0, 1)
 	draw(p.lit, kit, set.lit)
-	p.lit:SetShown(k.redHover and enabled and true or false)
 	for i = 1, 3 do p[i]:ClearAllPoints() end
 	p[1]:SetPoint("TOPLEFT", f, "TOPLEFT"); p[1]:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT"); p[1]:SetWidth(cap)
 	p[3]:SetPoint("TOPRIGHT", f, "TOPRIGHT"); p[3]:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT"); p[3]:SetWidth(cap)
@@ -1174,23 +1045,18 @@ local function card(f, kit, selected)
 	P.hoverWash(f)
 end
 
--- An inset (InsetFrameTemplate: the marble tile and the inner frame, or a
--- clean translucent dark tint without marble on Forever's Options-style
--- windows), the options box in Classic (InterfaceOptionsFrameCategories: a
--- tooltip border at 40 % grey on a dark ground), `pad` units in from f's
--- edges so the sidebar's box stands clear of the dialog band.
+-- An inset (InsetFrameTemplate: the marble tile and the inner frame), the
+-- options box in Classic (InterfaceOptionsFrameCategories: a tooltip
+-- border at 40 % grey on a dark ground), `pad` units in from f's edges so
+-- the sidebar's box stands clear of the dialog band.
 local function inset(f, kit, pad)
 	if kit.source == "file" then
 		P.fill(f):Hide()
 		tooltip(f, "tip", f, 0.1, 0.1, 0.1, 0.5, 0.4, 0.4, 0.4, pad)
 		return
 	end
-	if kit.flatInset then
-		body(f, 0.06, 0.058, 0.055, 0.32)
-	else
-		local t = body(f, 1, 1, 1, 1)
-		file(t, MARBLE, true)
-	end
+	local t = body(f, 1, 1, 1, 1)
+	file(t, MARBLE, true)
 	local o = child(f, "insetFrame", 1)
 	o:EnableMouse(false)
 	o:SetAllPoints(f)
@@ -1249,7 +1115,7 @@ local function checkbox(f, kit)
 	local k = store(f)
 	if not k.checkSized then
 		k.checkSized = true
-		f:HookScript("OnSizeChanged", function() if k.check and k.check:IsShown() then size() end end)
+		f:HookScript("OnSizeChanged", ns.Hook("size GameSkins f", function() if k.check and k.check:IsShown() then size() end end))
 	end
 	-- The vanilla box lights up blue under the cursor (UI-CheckBox-Highlight,
 	-- additive); the atlas looks keep the house wash off.
@@ -1294,13 +1160,13 @@ local function scrollbar(bar, kit)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				if sf then
 					sf:SetVerticalScroll(max(0, sf:GetVerticalScroll() + dir * 40))
 					local fn = sf:GetScript("OnMouseWheel")
 					if fn then fn(sf, 0) end
 				end
-			end)
+			end))
 			b.psWired = true
 		end
 	end
@@ -1532,7 +1398,7 @@ function Theme.KitSlider(owner, s, thumb)
 		draw(t, kit, name)
 		t:SetAllPoints(b)
 		if not b.psWired then
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GameSkins b", function()
 				local lo, hi = s:GetMinMaxValues()
 				local step = s:GetValueStep() or 1
 				local v = min(hi, max(lo, s:GetValue() + dir * (step > 0 and step or 1)))
@@ -1540,7 +1406,7 @@ function Theme.KitSlider(owner, s, thumb)
 				local fn = s:GetScript("OnValueChanged")
 				s:SetValue(v)
 				if fn then fn(s, v, true) end
-			end)
+			end))
 			b.psWired = true
 		end
 	end
@@ -1590,7 +1456,7 @@ function Theme.KitTab(b, active, label, flush, close)
 	end
 	local isFile = kit.source == "file"
 	local clear = flush and kit.tabClear
-	local lit = flush and active and (kit.source == "atlas" or kit.flushBare) and not clear and not kit.flushPlain and (kit.rowFlat or kit.navLit)
+	local lit = flush and active and (kit.source == "atlas" or kit.flushBare) and not clear and (kit.rowFlat or kit.navLit)
 	local gap = clear and kit.tabGap or 0
 	local host = child(b, "tab", -1)
 	host:EnableMouse(false)
@@ -1687,16 +1553,9 @@ function Theme.KitRowLit(r, shown, key, inset)
 		draw(t, kit, kit.navLit)
 		return true
 	end
-	local what = (key == "navLit" and kit.navLit)
-		or (key == "listLit" and (kit.rowFlat or kit.navLit or kit.rowLit))
-		or kit.rowFlat or kit.rowLit
-	if not what then
-		hideKey(r, key)
-		return false
-	end
 	t:SetPoint("TOPLEFT", r, "TOPLEFT", inset or 4, 0)
 	t:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -(inset or 4), 0)
-	litPiece(t, kit, what)
+	litPiece(t, kit, (key == "navLit" and kit.navLit) or kit.rowFlat or kit.rowLit)
 	-- The quest log's gold title highlight is light (ADD); at the game's full
 	-- strength it drowns a goal's coloured tip lines (the violet of a
 	-- mechanic, the muted "Inside"), so the guide window's lights it at half.
@@ -1707,109 +1566,18 @@ function Theme.KitRowLit(r, shown, key, inset)
 	return true
 end
 
--- A 6-piece (2x3) subheader band on `host`: top wash stretched above a crisp
--- fixed-height (`botH`) bottom bar, inset from the window's sides like the
--- Quest Tracker's zone headers.
-local function band6(f, key, kit, name, host, capW, capU, vSplit, botH, lIn, tIn, rIn, bIn)
-	local k = store(f)
-	local p = k[key]
-	if not p then
-		p = {}
-		for i = 1, 6 do p[i] = host:CreateTexture(nil, "BACKGROUND", nil, -3) end
-		k[key] = p
-	end
-	local us = { { 0, capU }, { capU, 1 - capU }, { 1 - capU, 1 } }
-	local vs = { { 0, vSplit }, { vSplit, 1 } }
-	for row = 1, 2 do
-		for col = 1, 3 do
-			local i = (row - 1) * 3 + col
-			local tx = p[i]
-			if tx:GetParent() ~= host then tx:SetParent(host) end
-			draw(tx, kit, name, us[col][1], us[col][2], vs[row][1], vs[row][2])
-			tx:ClearAllPoints()
-		end
-	end
-	p[4]:SetPoint("BOTTOMLEFT", host, "BOTTOMLEFT", lIn, bIn); p[4]:SetSize(capW, botH)
-	p[6]:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", -rIn, bIn); p[6]:SetSize(capW, botH)
-	p[5]:SetPoint("TOPLEFT", p[4], "TOPRIGHT"); p[5]:SetPoint("BOTTOMRIGHT", p[6], "BOTTOMLEFT")
-	p[1]:SetPoint("TOPLEFT", host, "TOPLEFT", lIn, -tIn); p[1]:SetPoint("BOTTOMRIGHT", p[4], "TOPRIGHT")
-	p[3]:SetPoint("TOPRIGHT", host, "TOPRIGHT", -rIn, -tIn); p[3]:SetPoint("BOTTOMLEFT", p[6], "TOPLEFT")
-	p[2]:SetPoint("TOPLEFT", p[1], "TOPRIGHT"); p[2]:SetPoint("BOTTOMRIGHT", p[6], "TOPLEFT")
-	return p
-end
-
--- The quest tracker's Tier 1 primary double-rod header behind the guide
--- window's navigator (< 46 / 47 > + icons). Kept at native single-row height
--- to match vanilla's "Quests 9/40" banner. -> true when drawn
-function Theme.KitNav(f, shown)
-	local kit = Theme.Kit()
-	if not (kit and kit.navHeader and shown) then
-		hideKey(f, "navHeader")
-		return false
-	end
-	local parts = three(f, "navHeader", kit, kit.navHeader, f, 20, 25 / 300, "BACKGROUND", -3)
-	local _, l, r, tp, b = region(kit, kit.navHeader)
-	if l then
-		local du, dv = r - l, b - tp
-		local us = { { 0, 25 / 300 }, { 25 / 300, 1 - 25 / 300 }, { 1 - 25 / 300, 1 } }
-		for i = 1, 3 do parts[i]:SetTexCoord(l + du * us[i][1], l + du * us[i][2], tp + dv * 4 / 40, tp + dv * 39 / 40) end
-	end
-	return true
-end
-
--- The quest tracker's Tier 2 subheader behind the guide window's focus:
--- Forever draws the indented zone subheader (UI-QuestTracker-Secondary-Objective-Header,
--- or a soft dark gradient + thin bronze divider when absent) so it nests one
--- visual tier under the primary double-rod header. -> true when drawn
+-- The quest tracker's header behind the guide window's focus (Forever's
+-- bronze rods; a kit with header false has none). -> true when drawn
 function Theme.KitHeader(f, shown)
 	local kit = Theme.Kit()
 	if not (kit and kit.header and shown) then
 		hideKey(f, "header")
-		hideKey(f, "subWash")
-		hideKey(f, "subLine")
 		return false
 	end
-	if kit.headerSub then
-		local subName = type(kit.headerSub) == "string" and kit.headerSub or "UI-QuestTracker-Secondary-Objective-Header"
-		if region(kit, subName) then
-			hideKey(f, "subWash")
-			hideKey(f, "subLine")
-			band6(f, "header", kit, subName, f, 14, 20 / 280, 0.72, 6, 6, 2, 4, 1)
-			return true
-		end
-		hideKey(f, "header")
-		local wash = tex(f, "subWash", "BACKGROUND", -4)
-		wash:SetTexture(Theme.Media("white"))
-		wash:ClearAllPoints()
-		wash:SetPoint("TOPLEFT", f, "TOPLEFT", 6, -2)
-		wash:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -4, 6)
-		if wash.SetGradient and CreateColor then
-			wash:SetVertexColor(1, 1, 1, 1)
-			wash:SetGradient("HORIZONTAL", CreateColor(0, 0, 0, 0.36), CreateColor(0, 0, 0, 0.12))
-		else
-			wash:SetVertexColor(0, 0, 0, 0.28)
-		end
-		wash:Show()
-		local line = tex(f, "subLine", "BACKGROUND", -3)
-		if kit.strip and draw(line, kit, kit.strip) then
-			line:ClearAllPoints()
-			line:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 6, 4)
-			line:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -4, 4)
-			line:SetHeight(2)
-		else
-			line:SetTexture(Theme.Media("white"))
-			line:ClearAllPoints()
-			line:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 6, 4)
-			line:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -4, 4)
-			line:SetHeight(1)
-			line:SetVertexColor(Theme.Color("separator"))
-			line:Show()
-		end
-		return true
-	end
-	hideKey(f, "subWash")
-	hideKey(f, "subLine")
-	local parts = three(f, "header", kit, kit.header, f, 20, 25 / 300, "BACKGROUND", -3)
+	-- The band's own rows: 4..39 of its 40; its ends (the curl that opens the
+	-- lines at the left, their fade at the right) 25 of its 300, drawn at
+	-- that width (12 squeezes them, Forever's rods).
+	local parts = three(f, "header", kit, kit.header, f, 12, 25 / 300, "BACKGROUND", -3)
 	local _, l, r, tp, b = region(kit, kit.header)
 	if l then
 		local du, dv = r - l, b - tp
@@ -1842,10 +1610,9 @@ function Theme.KitStrip(f, shown)
 		draw(t, kit, kit.strip)
 		local flip = ns.Get and ns.Get("ui.growUp") and ns.Get("ui.barsBottom")
 		local edge = flip and "TOP" or "BOTTOM"
-		local inset = kit.frameless and 0 or 4
 		t:ClearAllPoints()
-		t:SetPoint(edge .. "LEFT", f, edge .. "LEFT", inset, 0)
-		t:SetPoint(edge .. "RIGHT", f, edge .. "RIGHT", -inset, 0)
+		t:SetPoint(edge .. "LEFT", f, edge .. "LEFT", 4, 0)
+		t:SetPoint(edge .. "RIGHT", f, edge .. "RIGHT", -4, 0)
 		t:SetHeight(1)
 		return true
 	end
@@ -1926,7 +1693,7 @@ function Theme.KitStatus(b)
 		if not k.fillHooked then
 			k.fillHooked = true
 			b:HookScript("OnValueChanged", paintFill)
-			b:HookScript("OnSizeChanged", paintFill)
+			b:HookScript("OnSizeChanged", ns.Hook("size GameSkins b", paintFill))
 		end
 		paintFill(b)
 		local o = child(b, "statusFrame", 2)
@@ -1964,56 +1731,5 @@ function Theme.KitStatus(b)
 		parts[5]:Hide()
 	end
 	if b.psBorder then for i = 1, 4 do b.psBorder[i]:Hide() end end
-	return true
-end
-
--- A menu row's hover highlight (Forever's golden horizontal glow, as the
--- client's dropdown menus draw it). -> true when the kit drew it.
-function Theme.KitMenuRow(row)
-	local kit = Theme.Kit()
-	if not (kit and kit.menuHover) then
-		hideKey(row, "menuHover")
-		return false
-	end
-	local t = tex(row, "menuHover", "HIGHLIGHT", 0)
-	draw(t, kit, kit.menuHover)
-	t:SetBlendMode("ADD")
-	t:ClearAllPoints()
-	t:SetPoint("TOPLEFT", row, "TOPLEFT", 2, 0)
-	t:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -2, 0)
-	return true
-end
-
--- A menu row's checkmark in Forever's checkmark-minimal art. -> true when drawn.
-function Theme.KitMenuCheck(check)
-	local kit = Theme.Kit()
-	if not (kit and kit.menuCheck and kit.checkOn) then return false end
-	draw(check, kit, kit.checkOn)
-	check:SetSize(16, 16)
-	return true
-end
-
--- A menu separator in Forever's Options_HorizontalDivider (fades softly at
--- both ends). -> true when drawn.
-function Theme.KitDivider(t)
-	local kit = Theme.Kit()
-	if not (kit and kit.strip) then return false end
-	draw(t, kit, kit.strip)
-	t:SetHeight(1)
-	return true
-end
-
--- A checked toggle in the menu's top icon bar: Forever's golden glow instead
--- of a flat olive block. -> true when drawn.
-function Theme.KitMenuToggle(t, on)
-	local kit = Theme.Kit()
-	if not (kit and kit.menuHover) then return false end
-	if not on then
-		t:Hide()
-		return true
-	end
-	draw(t, kit, kit.menuHover)
-	t:SetBlendMode("BLEND")
-	t:SetAlpha(0.75)
 	return true
 end

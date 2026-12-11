@@ -40,10 +40,10 @@ QS.ROWS = {
 	{ kind = "slider", key = "ui.opacity", label = L["Opacity"], min = 0.3, max = 1, step = 0.05, format = percent,
 		help = L["The whole guide window, text included."] },
 	{ kind = "toggle", key = "nav.arrow", label = L["Arrow"], help = L["Points to the current goal."] },
-	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Accepts the guide's quests when you talk to their givers."] },
-	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Hands in the guide's quests when you talk to their NPCs."] },
+	{ kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Accepts the guide's quests when you talk to their givers."], fullOnly = true },
+	{ kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Hands in the guide's quests when you talk to their NPCs."], fullOnly = true },
 	{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"],
-		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] },
+		help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."], fullOnly = true },
 	{ kind = "toggle", key = "nav.routeLines", label = L["Route lines"], help = L["The way to the goal on the world map and the minimap."] },
 }
 
@@ -164,7 +164,7 @@ local function panelFrame(p)
 	dim.Shade = dim:CreateTexture(nil, "BACKGROUND")
 	dim.Shade:SetAllPoints(dim)
 	dim.Shade:SetColorTexture(0, 0, 0, 0.5)
-	dim:SetScript("OnClick", function() f:Hide() end)
+	dim:SetScript("OnClick", ns.Hook("click QuickSettings dim", function() f:Hide() end))
 	dim:Hide()
 	f.Dim = dim
 	f:SetScript("OnShow", function() dim:Show() end)
@@ -197,7 +197,26 @@ end
 
 -- The panels' buttons that show (each panel's shown()), then All settings…,
 -- under the rows; the popover's height follows.
+local function layoutMainRows()
+	local lite = ns.LiteMode and ns.LiteMode()
+	local y = W.CARD_HEADER + 1
+	for _, c in ipairs(QS.ROWS) do
+		local w = c.key and pop.rows[c.key]
+		if w then
+			local show = not (lite and c.fullOnly)
+			w:SetShown(show)
+			if show then
+				w:ClearAllPoints()
+				w:SetPoint("TOPLEFT", pop, "TOPLEFT", 0, -y)
+				y = y + W.LayoutRow(w, WIDTH)
+			end
+		end
+	end
+	pop.psRowsY = y
+end
+
 local function placeFoot()
+	layoutMainRows()
 	local y = pop.psRowsY
 	for _, id in ipairs(panelOrder) do
 		local p = panels[id]
@@ -262,7 +281,7 @@ local function build()
 	catcher:SetFrameStrata("DIALOG")
 	catcher:SetFrameLevel(1)
 	catcher:RegisterForClicks("AnyUp")
-	catcher:SetScript("OnClick", function() QS.Hide() end)
+	catcher:SetScript("OnClick", ns.Hook("click QuickSettings catcher", function() QS.Hide() end))
 	catcher:Hide()
 	pop.Catcher = catcher
 	pop:SetScript("OnHide", function() catcher:Hide(); hidePanels() end)
@@ -320,7 +339,7 @@ function QS.Rows() return pop and pop.rows or {} end
 -- frame's global name), title, rows (as QS.ROWS, or a function giving them,
 -- read when it is first shown), all = fn (its foot's All settings…), noReset
 -- (its rows show no reset to default) }. The group finder's panel cog is one
--- (Polestar_GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
+-- (GroupFinder/UI/Panel.lua). -> { Show(anchor), Hide, Shown,
 -- Toggle(anchor), Rows }
 function QS.New(opts)
 	local f
@@ -342,7 +361,7 @@ function QS.New(opts)
 		catcher:SetFrameStrata("DIALOG")
 		catcher:SetFrameLevel(1)
 		catcher:RegisterForClicks("AnyUp")
-		catcher:SetScript("OnClick", function() P.Hide() end)
+		catcher:SetScript("OnClick", ns.Hook("click QuickSettings catcher", function() P.Hide() end))
 		catcher:Hide()
 		f.Catcher = catcher
 		f:SetScript("OnHide", function() catcher:Hide() end)

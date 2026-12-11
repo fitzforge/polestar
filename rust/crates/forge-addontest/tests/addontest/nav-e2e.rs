@@ -2434,6 +2434,238 @@ fn ruins_of_lordaeron_at_the_portal_on_the_undercitys_map_the_route_walks_to_it_
 	assert_eq!(strs(&out["route"]), ["walk|Ruins of Lordaeron"], "one walk to the portal");
 }
 
+// The Undercity's levels change with the subzone, on the same spot of the map: the entrance hall ("Ruins of
+// Lordaeron", z 60) lies over the Trade Quarter's ring (z -43). A subzone change there plans the journey again, as any
+// other: held as a doorway's (within 50 yd of where the route was planned), the route planned in the hall stayed, and
+// on the ring under it the arrow went on along a straight walk to Brill instead of to the lift. Steps to and fro in the
+// hall flap the subzone as a doorway does.
+#[test]
+fn undercity_from_the_entrance_hall_down_to_the_trade_quarter_on_the_same_spot_the_walk_to_brill_is_planned_again_and_rides_a_lift_up() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(31)
+		w.faction = "Horde"
+		IsIndoors = function() return 1 end
+		local function settle(n) for _ = 1, n do aim() stub.advance(0.05) end end
+		local function route()
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label:match("^[^\n]+") end
+			return out
+		end
+		place(1458, 1590, 239, 60) -- the entrance hall, on its floor
+		w.setZone("Undercity", "Ruins of Lordaeron")
+		N.SetTarget(1420, 61.9, 52.3, "Brill")
+		settle(200)
+		for i = 1, 6 do
+			place(1458, 1590 + (i % 2) * 3, 239, 60)
+			w.setZone("Undercity", i % 2 == 1 and "" or "Ruins of Lordaeron")
+			stub.fire("ZONE_CHANGED_INDOORS")
+			settle(20)
+		end
+		-- The Trade Quarter's ring under the hall, on the same spot of the map.
+		place(1458, 1590, 239, -43)
+		w.setZone("Undercity", "Trade Quarter")
+		settle(60)
+		emit({ ring = route() })"#,
+		true,
+	);
+	let ring = strs(&out["ring"]);
+	assert_eq!(ring.first().map(String::as_str), Some("walk|Walk to the lift"), "on the ring the walk goes to the lift: {}", ring.join(", "));
+	assert!(ring.iter().any(|l| l == "lift|Ride the elevator up"), "and up it: {}", ring.join(", "));
+}
+
+// #6004: on a client with no height (Forever's z = 0), standing outside Undercity on map 1458 (33.2, 45.1) or under
+// Thunder Bluff on Mulgore's ground on map 1456 still has unambiguous single-side walking surfaces (all > 7.45 in
+// Tirisfal, all < 102 in Mulgore). Without siding by those surfaces, Travel treated the player as inside the city and
+// sent them down/up a lift just to ride back out.
+#[test]
+fn lift_cities_outside_undercity_and_under_thunder_bluff_with_zero_height_walk_directly_without_riding_lifts_6004() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(31)
+		IsIndoors = function() return nil end
+		local function settle(n) for _ = 1, n do aim() stub.advance(0.05) end end
+		local function route()
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label:match("^[^\n]+") end
+			return out
+		end
+		-- 1. Outside Undercity above ground on map 1458 @ 33.2, 45.1, z = 0, heading for the Scarlet Key in Tirisfal.
+		w.faction = "Alliance"
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		w.moveTo(1458, 33.2, 45.1)
+		w.z = 0
+		w.setZone("Undercity", "Tirisfal Glades")
+		N.SetTarget(1420, 85.30, 32.10, "Collect The Scarlet Key", "l")
+		settle(200)
+		local uc = route()
+
+		-- 2. Under Thunder Bluff on Mulgore's ground on map 1456 (foot of south lift), z = 0, heading to Bloodhoof Village.
+		N.ClearTarget()
+		w.faction = "Horde"
+		place(1456, -1320, 195, 0)
+		w.setZone("Thunder Bluff", "")
+		N.SetTarget(1412, 47.0, 60.0, "Bloodhoof Village", "e")
+		settle(200)
+		local tb = route()
+		emit({ uc = uc, tb = tb })"#,
+		true,
+	);
+	let uc = strs(&out["uc"]);
+	let tb = strs(&out["tb"]);
+	assert!(!uc.iter().any(|l| l.starts_with("lift|")), "outside Undercity above ground must not ride the lift down and back up: {}", uc.join(", "));
+	assert_eq!(uc.first().map(String::as_str), Some("walk|Collect The Scarlet Key"), "direct walk in Tirisfal: {}", uc.join(", "));
+	assert!(!tb.iter().any(|l| l.starts_with("lift|")), "under Thunder Bluff on Mulgore ground must not ride the lift up and back down: {}", tb.join(", "));
+	assert_eq!(tb.first().map(String::as_str), Some("walk|Bloodhoof Village"), "direct walk in Mulgore: {}", tb.join(", "));
+}
+
+// Following the arrow into the Undercity from Brill, as a client with no height (Forever's): the client's map is the
+// Undercity's from the Ruins of Lordaeron's gate on, its subzone the walking maps' area of the surface under the player
+// (the last one named while none is, in the lift's shaft), indoors under the Ruins; 7 yd a second toward the arrow's aim
+// on the walking maps' surface nearest the last height, and a lift leg's ride taken at its boarding landing. With the
+// hall's subzone changes held as a doorway's, the route planned at the Ruins' gate was never planned again: at the
+// south lift's top landing the arrow went back and forth between the walk through the lift and the walk to the goal
+// every second (194 times in 300 s, to Carendin Halgar and to Jorah Annison), and never took the lift.
+const FOLLOW_UNDERCITY: &str = r#"
+local G, P = stub.navNs.PathGrid, stub.navNs.Path
+local function ground(c, x, y, h)
+	local st = G.State(c)
+	local k, lc
+	if st then k, lc = G.locate(st, x, y) end
+	if not k then return nil end
+	local n = G.snap(st, k, lc, x, y, h)
+	return n and G.zOf(G.grid(st, k), n) or nil
+end
+local surf, areas = {}, {}
+local function subzone(x, y, z)
+	local n = P.SurfacesAt(0, x, y, surf, areas)
+	local best, bd = nil, 4
+	for i = 1, n or 0 do
+		local d = math.abs(surf[i] - z)
+		if d <= bd and areas[i] and areas[i] ~= 0 then best, bd = i, d end
+	end
+	return best and P.AreaName(0, areas[best]) or nil
+end
+local function key()
+	local legs, ci = N.GetRoute()
+	local l = legs and legs[ci or 1]
+	if not l then return "-" end
+	return string.format("%d:%s:%s", #legs - (ci or 1), l.kind, l.to and l.to.wx and string.format("%d,%d", floor(l.to.wx / 15 + 0.5), floor(l.to.wy / 15 + 0.5)) or "?")
+end
+function intoUndercity(sx, sy, sz, gx, gy, gz, secs)
+	N.ClearTarget()
+	place(1458, 1500, 100, 0)
+	stub.advance(5)
+	local x, y, z = sx, sy, ground(0, sx, sy, sz) or sz
+	local zone, sub, inside
+	local function put()
+		local uc = x <= 1877.9 and x >= 1237.8 and y >= -86.2 and y <= 873.2
+		local s = subzone(x, y, z)
+		local indoors = ((uc and z < 40) or (s and z < 80)) and 1 or nil
+		IsIndoors = function() return indoors end
+		place(uc and 1458 or 1420, x, y, 0)
+		local zn = uc and "Undercity" or "Tirisfal Glades"
+		local sn = s or (uc and sub) or ""
+		if zn ~= zone or sn ~= sub then
+			zone, sub = zn, sn
+			w.setZone(zn, sn)
+		end
+		if indoors ~= inside then
+			inside = indoors
+			stub.fire("ZONE_CHANGED_INDOORS")
+		end
+	end
+	put()
+	stub.fire("ZONE_CHANGED_NEW_AREA")
+	stub.advance(1)
+	N.Sample()
+	local mx, my = C.WorldToMap(0, gx, gy, 1458)
+	N.SetTarget(1458, mx, my, "Goal", "l", nil, gz)
+	for _ = 1, 100 do N.Sample() stub.advance(0.05) end
+	local still, flips, hist, last, rides, ridden = 0, 0, {}, nil, 0, {}
+	local function done(r)
+		r.flips, r.rides, r.left, r.dz = flips, rides, floor(dist(x, y, gx, gy)), floor(z - gz + 0.5)
+		return r
+	end
+	for t = 1, secs do
+		for _ = 1, 20 do N.Sample() stub.advance(0.05) end
+		local k = key()
+		if last and k ~= last then
+			for j = #hist, 1, -1 do
+				local h = hist[j]
+				if t - h[1] > 30 then break end
+				if h[2] == k and h[3] == last then flips = flips + 1 break end
+			end
+			hist[#hist + 1] = { t, last, k }
+		end
+		last = k
+		if dist(x, y, gx, gy) <= 10 and math.abs(z - gz) <= 6 then return done({ arrived = t }) end
+		local legs, ci = N.GetRoute()
+		local leg = legs and legs[ci or 1]
+		local _, _, _, dn, dw = N.Sample()
+		local lk = leg and leg.kind == "lift" and leg.from and leg.from.wx and leg.to and leg.to.wx
+			and string.format("%d,%d>%d,%d", floor(leg.from.wx), floor(leg.from.wy), floor(leg.to.wx), floor(leg.to.wy))
+		if lk and not ridden[lk] and dist(x, y, leg.from.wx, leg.from.wy) <= 8 then
+			ridden[lk], rides, still = true, rides + 1, 0
+			x, y = leg.to.wx, leg.to.wy
+			z = ground(0, x, y, leg.to.z or z) or leg.to.z or z
+		else
+			if lk and ridden[lk] then
+				local nx = legs[(ci or 1) + 1]
+				if nx and nx.to and nx.to.wx then dn, dw = nx.to.wx - x, nx.to.wy - y end
+			elseif not dn and lk then
+				dn, dw = leg.from.wx - x, leg.from.wy - y
+			end
+			if not dn then return done({ arrived = false, noAim = t }) end
+			local da = sqrt(dn * dn + dw * dw)
+			if da < 0.5 then still = still + 1 else still = 0 end
+			if still >= 5 then return done({ arrived = false, stalled = t }) end
+			if da > 0 then
+				local step = math.min(7, da)
+				x, y = x + dn / da * step, y + dw / da * step
+			end
+			z = ground(0, x, y, z) or z
+		end
+		put()
+	end
+	return done({ arrived = false })
+end
+"#;
+
+#[test]
+fn undercity_following_the_arrow_in_from_brill_to_the_inn_and_the_magic_quarter_the_route_never_goes_back_and_forth() {
+	skip_unless_ready!();
+	let out = run(
+		&[
+			FOLLOW_UNDERCITY,
+			r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Scourge", "Undead"
+		w.setLevel(31)
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		-- From Brill's road (Gallows' End Tavern) to Innkeeper Norman, Carendin Halgar and Jorah Annison (their spawns).
+		emit({
+			norman = intoUndercity(2262, 236, 34, 1635.4, 223.3, -43, 200),
+			carendin = intoUndercity(2262, 236, 34, 1711.6, 57.2, -62.2, 220),
+			jorah = intoUndercity(2262, 236, 34, 1635.4, 144.9, -62.1, 220),
+		})"#,
+		]
+		.concat(),
+		true,
+	);
+	for goal in ["norman", "carendin", "jorah"] {
+		assert!(f(&out[goal]["flips"]) <= 1.0, "to {goal}, the route goes back and forth {} times: {}", out[goal]["flips"], out[goal]);
+	}
+	for goal in ["norman", "carendin"] {
+		assert!(out[goal]["arrived"].as_f64().is_some(), "following the arrow gets the player to {goal}, on the lift: {}", out[goal]);
+		assert!(f(&out[goal]["rides"]) >= 1.0, "to {goal}, down a lift: {}", out[goal]);
+	}
+}
+
 // Fitz's spot (2026-10-23): the Trade Quarter's centre, 12 yd on the map from the crossing's end in the entrance hall
 // above it (r 30). The planner dropped the walk to that end as already walked and the arrow went on along the
 // crossing's hand-made walk, straight north through the Ruins' footprint. An end with a height is reached only on its
@@ -5387,6 +5619,67 @@ fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_telepor
 	assert!(last("camp").contains("portal|Azshara Tower"), "from the camp, Sanath's teleport: {out}");
 	assert!(last("valormok").contains("portal|Azshara Tower"), "from Valormok, Sanath's teleport: {out}");
 	assert!(!last("valormok").contains("Nyrill"), "never up to Nyrill and down again: {out}");
+}
+
+/// Felwood (Alliance 52, Talonbranch Glade flight path not yet known; Auberdine, Astranaar and Moonglade known):
+/// heading to Golhine the Hooded at Talonbranch Glade (61.95, 24.49) from Irontree Woods, south Felwood (55, 92)
+/// where the straight line clips Mount Hyjal, or the off-mesh spot at (55, 90) must walk directly instead of riding
+/// to Astranaar, flying to Moonglade, and walking back through Timbermaw Hold. Likewise, a level 25 Horde character
+/// in Thousand Needles (63.9, 77.4) heading to Freewind Post without its flight path must walk directly instead of
+/// riding to Gadgetzan, flying to Camp Taurajo, and walking back down the Great Lift.
+#[test]
+fn felwood_and_thousand_needles_walk_directly_instead_of_flying_loop_when_target_fp_unknown() {
+	skip_unless_ready!();
+	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
+		return;
+	}
+	let out = run(
+		r#"
+		local function routeStr()
+			local legs, ci = N.GetRoute()
+			local t, tot = {}, 0
+			for i = ci or 1, #(legs or {}) do
+				local l = legs[i]
+				tot = tot + (l.seconds or 0)
+				t[#t + 1] = l.kind .. (l.kind == "fly" and ">" .. l.from.id .. ">" .. l.to.id or "")
+			end
+			return table.concat(t, ","), tot
+		end
+		local function runCase(fac, lvl, known, map, sx, sy, tx, ty, tz, ticks)
+			w.faction = fac
+			w.setLevel(lvl)
+			local flags = Polestar.CharState().flags
+			flags.taxi, flags.taxiSeen = known, { [0] = true, [1] = true }
+			w.moveTo(map, sx, sy)
+			w.z = 0
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.SetTarget(map, tx, ty, "Target", nil, nil, tz)
+			local init, initS = routeStr()
+			for _ = 1, ticks or 160 do N.Sample(); stub.advance(0.1) end
+			local fin, finS = routeStr()
+			return { init = init, initS = initS, fin = fin, finS = finS }
+		end
+		-- Load Kalimdor's zone tiles before the initial plans so Danger.Along reads real zones on init.
+		C_AddOns.LoadAddOn("Polestar_Nav_Kalimdor")
+		local felKnown = { [26] = true, [27] = true, [28] = true, [49] = true }
+		local tnKnown = { [22] = true, [23] = true, [25] = true, [40] = true, [77] = true, [80] = true }
+		emit({
+			southRoad = runCase("Alliance", 52, felKnown, 1448, 55.0, 92.0, 61.95, 24.49, 569.6),
+			southOff = runCase("Alliance", 52, felKnown, 1448, 55.0, 90.0, 61.95, 24.49, 569.6),
+			irontree = runCase("Alliance", 52, felKnown, 1448, 48.5, 22.5, 61.95, 24.49, 569.6),
+			needles = runCase("Horde", 25, tnKnown, 1441, 63.9, 77.4, 45.02, 49.13, nil, 0),
+		})"#,
+		true,
+	);
+	for k in ["southRoad", "southOff", "irontree", "needles"] {
+		assert_eq!(out[k]["init"], "walk", "{k} initial plan must walk: {out}");
+		assert_eq!(out[k]["fin"], "walk", "{k} measured plan must walk: {out}");
+	}
+	assert!(out["irontree"]["finS"].as_f64().unwrap() < 240.0, "Irontree Woods to Talonbranch Glade under 4 min: {out}");
+	assert!(out["southOff"]["finS"].as_f64().unwrap() < 750.0, "South Felwood walk, not 17 min flight loop: {out}");
+	assert!(out["needles"]["initS"].as_f64().unwrap() < 300.0, "Thousand Needles walk, not 19 min flight loop: {out}");
 }
 
 // #4752 (Rek, Krol'dok Stronghold's pick-up guide): from the mine's mouth players use (27.60,36.84 in the

@@ -21,11 +21,11 @@ pub fn readme(version: &str, names: &[String]) -> String {
 	lines.extend(
 		[
 			"   They are all part of Polestar: Polestar_Codex holds what Lookup,",
-			"   Dungeons and Rares show; Polestar_FreeMode Free mode and the",
+			"   Dungeons and Rares show; Polestar_Language the language you chose",
+			"   (loaded first, so Polestar starts in it); Polestar_FreeMode Free mode and the",
 			"   finished-quest guide (loaded when one opens); Polestar_Options the settings window",
 			"   (loaded when you open it); Polestar_Skins Polestar's skins and",
-			"   guide window layouts (loaded when you use one); Polestar_GroupFinder",
-			"   the group finder (loaded while it is on); Polestar_Nav",
+			"   guide window layouts (loaded when you use one); Polestar_Nav",
 			"   the arrow's walking routes",
 			"   (Shortest Path Forever's pathing, by Cillian Berragan, GPL-3.0 or",
 			"   later: see its LICENSE and CREDITS.md); the language folders",
@@ -155,7 +155,7 @@ mod tests {
 		assert!(text.contains("Polestar_FreeMode Free mode and the\r\n   finished-quest guide (loaded when one opens)"));
 		// Updating over an older version: the folders 0.4.3 folded go (#3507).
 		assert!(text.contains("first: every Polestar and Polestar_ folder but Polestar_Recorder.\r\n   Since 0.4.3 Polestar has fewer folders"));
-		assert!(!text.contains("Polestar_Skin_") && !text.contains("Polestar_Looks") && !text.contains("Polestar_Experimental"));
+		assert!(!text.contains("Polestar_Skin_") && !text.contains("Polestar_Looks") && !text.contains("Polestar_Experimental") && !text.contains("Polestar_GroupFinder"));
 		assert!(text.contains("\r\nPortions Copyright (C) 2026 Cillian Berragan (Shortest Path Forever),\r\n"));
 		assert!(!text.replace("\r\n", "").contains('\n'), "CRLF line endings throughout");
 	}

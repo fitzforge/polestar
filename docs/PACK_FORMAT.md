@@ -889,9 +889,12 @@ these changes, read by Polestar 0.3.0 and later:
   `Polestar.PartWants`): the guide menu lists it with its header alone, and
   its steps are read in when it is opened in a tab, and given back when no
   tab shows it. A look at the steps of many guides (the guide menu's facts
-  and quest search, the follow-up and closes indexes, the class-quest card)
-  reads a shelf guide in and gives it back (`Polestar.Guides.Peek`). Leveling
-  guides keep their steps as tables: the route's guides are read together.
+  and quest search, the class-quest card) reads a shelf guide in and gives it
+  back (`Polestar.Guides.Peek`); the quest-guides, follow-up and closes
+  indexes run its source and keep nothing of it (`Polestar.Guides.ReadSteps`),
+  and skip a source with none of the goals they read (no `quest =`, no
+  `"accept"` or `"turnin"`, no `closedBy`). Leveling guides keep their steps
+  as tables: the route's guides are read together.
 
 ## Format 10
 

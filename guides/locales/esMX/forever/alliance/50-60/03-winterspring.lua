@@ -220,7 +220,7 @@ return {
 
 	-- Step 40: Lar'korwi
 	-- {npc:9684} Lar'korwi
-	["{npc:9684} is level 56, a level or two above you here, and raptors surround his lair."] = "",
+	["{npc:9684} is level 56, a level or two above you here, and raptors surround his lair."] = "{npc:9684} es de nivel 56, uno o dos niveles por encima de ti aquí, y hay raptores alrededor de su guarida.",
 
 	-- Step 41: Eastern Pylon and the crate
 	["Eastern Pylon and the crate"] = "Pilón del este y el cajón",
@@ -255,7 +255,7 @@ return {
 
 	-- Step 48: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge
-	["The lava vents are near the top of {area:537}, to the east."] = "",
+	["The lava vents are near the top of {area:537}, to the east."] = "Las grietas de lava están cerca de la cima de {area:537}, al este.",
 
 	-- Step 49: Krakle
 	-- {npc:10302} Krakle
@@ -271,7 +271,7 @@ return {
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Escolta a {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
-	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "",
+	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "{npc:9999} se desmaya en el camino hasta {area:541}, y {item:11804} lo despierta.",
 
 	-- Step 53: Fly to Gadgetzan
 	-- {area:541} Marshal's Refuge
@@ -316,7 +316,7 @@ return {
 	-- {area:1770} Shadow Hold
 	["{area:1770} braziers"] = "Braseros de {area:1770}",
 	-- {area:1770} Shadow Hold · {item:13140} Blood Red Key · {npc:11018} Arko'narin
-	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "",
+	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "{area:1770} está lleno de enemigos del Consejo de la Sombra de nivel 53-55 en grupos grandes y enlazados, muchos con aturdimientos. Los tejeoscuros, brujos y ejecutores sueltan la {item:13140} más o menos una vez cada treinta muertes, y abre la celda de {npc:11018}.",
 	-- {object:176159} Brazier of Malice
 	["{object:176159}, below ground"] = "{object:176159}, bajo tierra",
 	-- {object:176160} Brazier of Suffering
@@ -431,7 +431,7 @@ return {
 
 	-- Step 84: The Ruins of Kel'Theril
 	-- {npc:10304} Aurora Skycaller · {zone:1423} Eastern Plaguelands
-	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the next guide."] = "",
+	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the next guide."] = "{npc:10304}, en {zone:1423}, recibe los cuatro fragmentos de reliquia, en la siguiente guía.",
 
 	-- Step 85: The road to Everlook: furs and horns
 	-- {area:2255} Everlook
