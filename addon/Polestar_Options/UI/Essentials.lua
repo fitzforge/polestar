@@ -61,7 +61,7 @@ G.ESSENTIALS_CARDS = {
 	qualityoflife = {
 		{ name = L["Tooltips"], keys = {
 			"qol.questTooltips", "gear.tooltip", "gear.pickTooltip", "lookup.tooltip", "lookup.mounts",
-			"talents.tooltip", "qol.itemMarks",
+			"talents.tooltip", "qol.itemMarks", "qol.disenchantTooltip",
 		} },
 	},
 }

@@ -293,7 +293,7 @@ do
 		local rr, rg, rb = col(rc or lc)
 		return { left, right, lr, lg, lb, rr, rg, rb, own = true }
 	end
-	local GREY, WHITE, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
+	local GREY, WHITE, UNCOMMON, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 0.12, 1, 0 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
 	local function title(text, c) return { text, c[1], c[2], c[3] } end
 	local function base(text) return { text, nil, 1, 1, 1 } end
 	-- The game's names in the client's language (Names.Or), as each sample is drawn.
@@ -328,6 +328,10 @@ do
 		["qol.itemMarks"] = function()
 			return { title = title(nm("item", 7073, "Broken Fang"), GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
 		end,
+		["qol.disenchantTooltip"] = function()
+			return { title = title(nm("item", 4314, "Double-stitched Woolen Shoulders"), UNCOMMON), lines = {
+				own(QoL.DisenchantText and QoL.DisenchantText(4, 2, 20) or string.format(L["Disenchants into: %s"], "2\226\128\1473 " .. nm("item", 10940, "Strange Dust")), nil, "textDim") } }
+		end,
 	}
 	-- Whether a setting's home is registered in this build: the talent plan's
 	-- only while it is out (Talents.SOON); every other always.
@@ -352,7 +356,7 @@ do
 	-- Items, mounts and the talent plan in one section: a section of one row
 	-- breaks the page's layout rules (ui_options).
 	section(L["Items"], { { "gear.tooltip" }, { "gear.pickTooltip" }, { "lookup.tooltip" }, { "qol.itemMarks" },
-		{ "lookup.mounts" }, { "talents.tooltip" } })
+		{ "qol.disenchantTooltip" }, { "lookup.mounts" }, { "talents.tooltip" } })
 end
 
 -- Flight masters, after the flight timer (Maps/Options.lua). The route's
@@ -567,8 +571,11 @@ register(QOL, L["Game"], L["Game options"], {
 		end,
 		set = setSharpen },
 	C.instantQuestText(), C.hideErrors(), C.fastLoot(), C.hideQuestTracker(),
-	-- Enchanting your own gear (QoL/Enchant.lua).
+	-- Enchanting your own gear (QoL/Enchant.lua) and what items disenchant into (QoL/Disenchant.lua).
 	{ kind = "toggle", key = "qol.autoReplaceEnchant", label = L["Replace enchants without asking"],
 		help = L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."],
 		search = "enchant, enchanting, replace enchant, overwrite, confirm, scroll, professions" },
+	{ kind = "toggle", key = "qol.disenchantTooltip", label = L["Disenchanting on item tooltips"],
+		help = L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."],
+		search = "disenchant, disenchanting, enchanting, dust, essence, shard, tooltip, item tooltip, professions" },
 })

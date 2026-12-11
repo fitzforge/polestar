@@ -928,6 +928,15 @@ test("Burkrum's stock at Splintertree Post has no ammunition or ammo bags (#3189
 	}
 });
 
+// #5894 (Insom): Lookup for Jagged Arrow (11285) in Darnassus led to Ellandrieth (4170), a general goods vendor who
+// does not sell it. Her recorded windows (27 people) and Mydrannul's (4241, 16 people) never list it; Landria (4173),
+// the bow merchant, does and stays on the list.
+test('Jagged Arrow is off the Darnassus general goods vendors, Landria still sells it (#5894)', () => {
+	const gone = corrections.items[11285].removeVendors;
+	for (const npc of [4170, 4241]) assert.ok(gone.includes(npc), `npc ${npc} still sells Jagged Arrow`);
+	assert.ok(!gone.includes(4173), 'Landria keeps it');
+});
+
 test("Champion's Hall quartermasters sell and repair gear, but offer no inn or auction services (#2984, #3168)", () => {
 	for (const npc of [12777, 12782]) assert.deepEqual(corrections.npcs[npc].set.roles, ['repair', 'vendor']);
 });

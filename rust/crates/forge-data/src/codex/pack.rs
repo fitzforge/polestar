@@ -483,6 +483,13 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("repFaction").truthy() && rec.get("repStanding").truthy() {
 		parts.push(format!("r{},{}", num(&rec.get("repFaction"))?, num(&rec.get("repStanding"))?));
 	}
+	// Acceptance reputation: G<faction>,<standing>[,<points into standing>].
+	let accept_rep = rec.get("acceptRep");
+	if accept_rep.truthy() {
+		let gate = format!("G{},{}", num(&accept_rep.get("faction"))?, num(&accept_rep.get("standing"))?);
+		let points = accept_rep.get("points");
+		parts.push(if points.truthy() { format!("{gate},{}", num(&points)?) } else { gate });
+	}
 	if rec.get("xp").num() > 0.0 {
 		parts.push(format!("x{}", num(&rec.get("xp"))?));
 	}
@@ -1130,6 +1137,14 @@ mod tests {
 		assert!(line(r#", "skill": 171, "skillLevel": 210"#).ends_with(";x4950;l171,210"), "Badlands Reagent Run II: Alchemy 210");
 		assert!(line(r#", "skill": 171, "skillLevel": null"#).ends_with(";x4950;l171,"), "no rank in the data");
 		assert!(line("").ends_with(";x4950"), "no profession: no field");
+	}
+
+	#[test]
+	fn quest_accept_reputation_packs_separately_from_reward_reputation() {
+		let rec = forge_guide::js::parse_json(r#"{ "id": 86752, "repFaction": 42, "repStanding": 6, "acceptRep": { "faction": 576, "standing": 4 } }"#).unwrap();
+		assert!(encode_quest(&rec).unwrap().ends_with(";r42,6;G576,4"));
+		rec.get("acceptRep").set("points", 100.0);
+		assert!(encode_quest(&rec).unwrap().ends_with(";r42,6;G576,4,100"));
 	}
 
 	#[test]
