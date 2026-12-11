@@ -19096,6 +19096,12 @@
 				"issue": "-"
 			},
 			{
+				"q": 88813,
+				"guide": "forever/alliance/50-60/06-silithus",
+				"reason": "Alliance 50-60 rework (2026-12-11): The Head of the Serpent (88813, level 55) follows Preserving Eldarath (88809, 01-burning-steppes), Reclaiming Ravencrest (88812) and Ill Tidings (89470) and is worked on 06-silithus's Azshara pass at 58+; a fresh character starting at 06 without 88809 skips it cleanly via when turnedin 88809.",
+				"issue": "-"
+			},
+			{
 				"q": 89038,
 				"guide": "forever/alliance/50-60/06-silithus",
 				"reason": "Alliance 50-60 rework (2026-12-11): A Monumental Task (89038, level 55) and Saria Fairmoon's finale (89053 -> 89470) follow Murloc Thieves (89037) from 01-burning-steppes and are batched with Reclaiming Ravencrest (88812) at Ravencrest Monument on 06-silithus at 58+; a fresh character starting at 06 without 89037 skips it cleanly via when turnedin 89037.",
@@ -19103,8 +19109,8 @@
 			},
 			{
 				"q": 86752,
-				"guide": "forever/alliance/50-60/06-silithus",
-				"reason": "Alliance 50-60 rework (2026-12-11): Report to Rageroar (86752) -> Missing Blackmaw Scouts (86791) -> Master Feardred (86777) / Thinning Their Forces (86792) follow The Legashi Threat (86746) from 01-burning-steppes and are batched with Ursolan and the Legashi Cauldron on 06-silithus at 58+; a fresh character starting at 06 without 86746 skips it cleanly via when turnedin 86746.",
+				"guide": "forever/alliance/50-60/03-winterspring",
+				"reason": "Alliance 50-60 rework (2026-12-11): Report to Rageroar (86752) -> Missing Blackmaw Scouts (86791) -> Master Feardred (86777) / Thinning Their Forces (86792) follow The Legashi Threat (86746) from 01-burning-steppes and are batched with Ursolan and the Legashi Cauldron on 03-winterspring's Talrendis Point stop at 53+; a fresh character starting at 03 without 86746 skips it cleanly via when turnedin 86746.",
 				"issue": "-"
 			},
 			{
