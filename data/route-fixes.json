@@ -12918,48 +12918,12 @@
 				"issue": "-"
 			},
 			{
-				"q": 79624,
-				"after": [
-					"accept",
-					676
-				],
-				"reason": "Horde 30-40: Anyone Can Cook (79624, level 40, from 32, 1,550 XP): Illegible Recipe drops from the Boulderfist ogres killed for 676 at the Boulderfist camp in 30-40/05-arathi-highlands, and Skonk waits just south-west of Witherbark Village to open his grocery run for the loop ahead. Recordings show 72 Horde and 39 Alliance completions.",
-				"issue": "-"
-			},
-			{
 				"q": 97663,
 				"after": [
 					"accept",
 					1419
 				],
 				"reason": "Horde 30-40: Supplies and Studies (97663, level 40, 3,150 XP + kills): Mus'hale at Kargath sends you to Dustbelcher Ogres (38-39) east of Agmond's End on 30-40/06-badlands' existing loop, handing in on the final Kargath stop. Recordings show 9 completions.",
-				"issue": "-"
-			},
-			{
-				"q": 883,
-				"after": [
-					"accept",
-					879
-				],
-				"reason": "Horde 12-30: Lakota'mani (883, level 22, 1,300 XP): Lakota'mani (npc 3474, non-elite) patrols just north of Camp Taurajo with a 100% drop for Hoof of Lakota'mani; taking him on 04-the-barrens' Camp Taurajo loop at 25-26 batches his turn-in with Jorn Skyseer on the existing return stop. Recordings show 39 Horde completions.",
-				"issue": "-"
-			},
-			{
-				"q": 884,
-				"after": [
-					"accept",
-					879
-				],
-				"reason": "Horde 12-30: Owatanka (884, level 24, 1,450 XP): Owatanka (npc 3473, non-elite) patrols right on the walk south from Camp Taurajo toward the Field of Giants with a 100% drop for Owatanka's Tailspike; worked on 04-the-barrens at 25-26 and turned in to Jorn Skyseer on the existing return stop. Recordings show 83 Horde completions.",
-				"issue": "-"
-			},
-			{
-				"q": 885,
-				"after": [
-					"accept",
-					879
-				],
-				"reason": "Horde 12-30: Washte Pawne (885, level 25, 1,500 XP): Washte Pawne (npc 3472, non-elite) flies right over Blackthorn Ridge with a 100% drop for Washte Pawne's Feather; worked alongside 879 and 893 on 04-the-barrens and turned in to Jorn Skyseer on the existing Camp Taurajo stop. Recordings show 60 Horde completions.",
 				"issue": "-"
 			},
 			{
@@ -12999,21 +12963,12 @@
 				"issue": "-"
 			},
 			{
-				"q": 79677,
+				"q": 79242,
 				"after": [
 					"turnin",
-					79624
+					79236
 				],
-				"reason": "Horde 30-40: A Quick Grocery Run (79677, level 40, from 26, 3,150 XP): accepted from Skonk right after Witherbark Village in 30-40/05-arathi-highlands; Hybrid Haunch (100% drop) comes from the Wild Gryphon just north of Circle of West Binding and Smuggler's Spice Blend (100% loot) from the vein on The Drowned Reef, turning in to Skonk on the way out of Faldir's Cove. Recordings show 14 Horde and 12 Alliance completions.",
-				"issue": "-"
-			},
-			{
-				"q": 79678,
-				"after": [
-					"turnin",
-					79677
-				],
-				"reason": "Horde 30-40: Taste Testing (79678, level 40, from 26, 3,150 XP): immediate zero-combat follow-up at Skonk right after A Quick Grocery Run in 30-40/05-arathi-highlands. Recordings show 14 Horde and 11 Alliance completions.",
+				"reason": "Horde 30-40: No Honor Among Thieves (79242, level 40, from 30, 3,900 XP): accepted from Tokal immediately after Cherry for Your Thoughts? on 30-40/03-stranglethorn-vale's Booty Bay stop, completed and turned in on the spot at Illari's farm on the eastern Arathi coast after Hammerfall in 30-40/05-arathi-highlands (58 voters / 54 counted in recorded seen data).",
 				"issue": "-"
 			}
 		],
