@@ -35,8 +35,8 @@ OWN_LANGS[LOCALE_LETTER[GetLocale and GetLocale() or "enUS"] or "e"] = true
 ns.RegisterDefaults("groupFinder", {
 	enabled = true,         -- the whole finder: joins its channel, listens, can search (on since 0.5.0; profiles saved before keep theirs)
 	autoReply = true,       -- answer other players' searches for quests you have, without a click (on since 0.5.0; profiles saved before keep theirs)
-	autoGroup = false,      -- invite / accept a player within reach who shares a quest, after a search, both sides on
-	sameZoneOnly = true,    -- list and auto-group only players in the same zone (on since 0.5.0: you group for the quest you are on, here)
+	autoGroup = false,      -- invite / accept a player in your zone within 200 yd who shares a quest, after a search, both sides on
+	sameZoneOnly = true,    -- list only players in the same zone (auto-group always requires the same zone and within 200 yd)
 	autoRetry = false,      -- ask the search again every 10 s while nobody is found, 5 minutes at most
 	shareCoords = false,    -- your map position, whispered only to players who say they are on a quest of your search (never on the channel)
 	openNear = false,       -- open the panel near the live step's objective, once per step
