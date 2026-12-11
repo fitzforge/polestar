@@ -2369,7 +2369,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		}
 		_ => true,
 	};
-	// Keep background goals and candidate finishes in their steps until their order is known.
+	// Keep background goals and candidate finishes in their steps until their sequence is known.
 	let mut background_pair = FxHashSet::default();
 	let mut background_finishes = Vec::new();
 	let signature = |goal: &forge_guide::js::V| {
