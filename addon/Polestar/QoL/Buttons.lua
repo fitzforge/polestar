@@ -223,6 +223,14 @@ function Buttons.Shown()
 	return not QoL.On("hideButtonsWithGuide") and not ns.Hidden() and not ns.PauseHides("window")
 end
 
+-- Whether the low-bag-space delete-junk button shows now: as Buttons.Shown(),
+-- plus inside dungeons when qol.bagInDungeons is on (#4290).
+function Buttons.BagShown()
+	if Buttons.Shown() then return true end
+	return QoL.On("bagInDungeons") and not ns.Hidden() and not ns.PauseHides("window")
+		and ns.Get("ui.shown") ~= false and ns.GuideAwayInside and ns.GuideAwayInside() and true or false
+end
+
 -- The holder's spot (it sits where the quest item button does) and each
 -- kind's slot above (+) or below (-) it in a column; in a row, left (+) or
 -- right (-) of it (Buttons.Offsets). The bag button's own spot, by default
@@ -4416,7 +4424,7 @@ local bagTooltip
 
 local function applyBag(b)
 	local Space = QoL.Space
-	local low = Buttons.Shown() and Space and Space.Low()
+	local low = Buttons.BagShown() and Space and Space.Low()
 	local s = low and Space.Spare()
 	local j = low and not s and Space.Junk()
 	b.spare, b.junk = s or nil, j or nil

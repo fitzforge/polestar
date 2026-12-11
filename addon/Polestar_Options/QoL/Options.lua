@@ -439,6 +439,9 @@ register(QOL, L["Vendors"], L["Bags"], {
 	{ kind = "toggle", key = "qol.spareBag", label = L["Equip a spare bag first"], child = true, disabled = function() return not QoL.On("bagSpace") end,
 		help = L["When your bags are nearly full and a bag sits in them while a bag slot is empty, the bag button and the guide window offer to put it on before any junk. Nothing happens until you press."],
 		search = "bags, equip bag, spare bag, empty bag slot, free slots" },
+	{ kind = "toggle", key = "qol.bagInDungeons", label = L["Keep in dungeons"], child = true, disabled = function() return not QoL.On("bagSpace") end,
+		help = L["Keeps the bag space button on screen inside dungeons even while the guide window hides in instances."],
+		search = "bags, dungeons, instances, full bags, delete junk, inventory" },
 	{ kind = "toggle", key = "qol.itemMarks", label = L["Junk and keep marks"],
 		help = L["Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it, and again to clear it. Junk is sold with the grey items; a kept item is never sold or deleted."]
 			.. " " .. L["Or bind keys for it in Key Bindings, Polestar: Mark as junk and Mark to keep mark the item under the cursor, and take that mark off again."],

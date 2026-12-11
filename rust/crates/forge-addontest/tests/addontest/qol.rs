@@ -88,7 +88,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 			"rewardHighlight", "rewardAutoPick", "flightAutoOpen", "flightHighlight", "flightAutoTake", "deathHelper", "instantQuestText",
 			"skipGossip", "fastLoot", "declineDuels", "repairGuild", "hideErrors", "autoReleasePvP", "declineGuildInvites",
 			"declinePartyStrangers", "acceptPartyFriends", "acceptSummon", "acceptResurrect", "buyGoals",
-			"rewardEquip", "autoBind", "autoReplaceEnchant", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
+			"rewardEquip", "autoBind", "autoReplaceEnchant", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "bagInDungeons", "wearOffer",
 			"questLoot", "instanceTrack" }) do keys[k] = Polestar.GetDefault("qol." .. k) end
 		emit(keys)
 	"#);
@@ -117,6 +117,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 	assert_eq!(defaults["buyGoals"], false, "buying for the guide is off by default");
 	assert_eq!(defaults["rewardEquip"], false, "wearing rewards is off by default");
 	assert_eq!(defaults["spareBag"], false, "equipping a spare bag is off by default");
+	assert_eq!(defaults["bagInDungeons"], false, "keeping the bag button in dungeons is off by default");
 	assert_eq!(defaults["autoBind"], false, "binding the Hearthstone is off by default");
 	assert_eq!(defaults["autoReplaceEnchant"], false, "replacing an enchant without asking is off by default");
 	assert_eq!(defaults["hideQuestTracker"], false, "the game's quest tracker shows by default");
@@ -6728,4 +6729,34 @@ fn quest_xp_a_kill_reads_no_quest_log_entries_asks_no_reward_and_sets_no_frame_l
 	assert_eq!(out[0]["quiet"], 0, "a log update that moves nothing draws nothing");
 	assert_eq!(out[0]["twelve"], json!({ "total": 230, "count": 2 }), "a quest turning ready adds its reward");
 	assert_eq!(out[0]["handed"], json!({ "total": 120, "count": 1 }), "a handed-in quest leaves the total");
+}
+
+#[test]
+fn bag_button_stays_visible_in_dungeons_when_qol_bag_in_dungeons_is_on_issue_4290() {
+	let out = run(r#"
+		local b = Polestar.QoL.Buttons.bag
+		q.items[1] = { name = "Broken Fang", quality = 0, price = 7 }
+		q.items[3] = { name = "Linen Cloth", quality = 1, price = 13 }
+		q.addItem(0, 1, 1, 2)
+		for slot = 2, 15 do q.addItem(0, slot, 3, 1) end
+		stub.fire("BAG_UPDATE_DELAYED")
+		stub.advance(0.5)
+		local outside = b:IsShown()
+		Polestar.SetGuideAwayInside(true)
+		stub.advance(0.5)
+		local insideOff = b:IsShown()
+		set("bagInDungeons", true)
+		stub.advance(0.5)
+		local insideOn = b:IsShown()
+		Polestar.SetHidden(true)
+		stub.advance(0.5)
+		local hiddenAll = b:IsShown()
+		Polestar.SetHidden(false)
+		Polestar.SetGuideAwayInside(false)
+		emit({ outside = outside, insideOff = insideOff, insideOn = insideOn, hiddenAll = hiddenAll })
+	"#);
+	assert_eq!(out[0]["outside"], true, "bag button shows outside when bags are nearly full");
+	assert_eq!(out[0]["insideOff"], false, "bag button hides in dungeons by default");
+	assert_eq!(out[0]["insideOn"], true, "bag button stays visible in dungeons when qol.bagInDungeons is on");
+	assert_eq!(out[0]["hiddenAll"], false, "global Hide still hides the bag button");
 }
