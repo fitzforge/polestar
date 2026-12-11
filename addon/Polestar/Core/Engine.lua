@@ -14034,6 +14034,8 @@ end
 -- off in its tab), and `now` (a tab whose place a caller needs as it is now),
 -- said with the rest.
 local function evaluate(now, fromFlush)
+	-- Whether any tab's guide asks about a party (`when party`): the roster events are listened to only then.
+	Own.listenParty()
 	lastEval = GetTime()
 	generation = generation + 1
 	if not fromFlush or now ~= nil then Own.nonTickDirty = true end
@@ -22769,8 +22771,22 @@ for _, event in ipairs({ "ZONE_CHANGED_INDOORS", "MINIMAP_UPDATE_ZOOM" }) do
 	ns.RegisterEvent(event, function() askedUpdate("indoors") end)
 end
 -- `when party`: a player joined or left the group, or the character left it.
-for _, event in ipairs({ "GROUP_ROSTER_UPDATE", "GROUP_LEFT" }) do
-	ns.RegisterEvent(event, function() askedUpdate("party") end)
+-- Listened to only while a tab's guide asks about a party (Own.asks; evaluated
+-- on each pass, Own.listenParty): a guide that never reads the roster is not
+-- moved by it, and the game sends these events to nobody for it.
+local partyAsked = false
+local function onRoster() askedUpdate("party") end
+function Own.listenParty()
+	local asked = false
+	for i = 1, #tabs do
+		local g = tabs[i].guide
+		if g and Own.asks(g).party then asked = true break end
+	end
+	if asked == partyAsked then return end
+	partyAsked = asked
+	for _, event in ipairs({ "GROUP_ROSTER_UPDATE", "GROUP_LEFT" }) do
+		if asked then ns.RegisterEvent(event, onRoster) else ns.UnregisterEvent(event, onRoster) end
+	end
 end
 -- The quest database says which quest collects count the bags (Own.bagCollect).
 ns.On("QUESTDB_LOADED", function()

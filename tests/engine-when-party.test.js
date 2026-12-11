@@ -93,3 +93,27 @@ test('Guides.Validate reads the new key and refuses a malformed size', () => {
 	assert.deepEqual([out.bare, out.neg, out.sized], [true, true, true]);
 	for (const k of ['text', 'one', 'six']) assert.match(out[k], /bad when/, k);
 });
+
+test('the roster events are listened to only while an open guide asks about a party', () => {
+	// The group's roster moves nothing for a guide that never reads it: with both party features off, nothing
+	// listens to the roster at all (the Party module's own rule).
+	const listening = `local function listening()
+		local t = {}
+		for _, ev in ipairs({ "GROUP_ROSTER_UPDATE", "GROUP_LEFT" }) do
+			for _, f in ipairs(stub.frames) do
+				if f.events and f.events[ev] then t[#t + 1] = ev break end
+			end
+		end
+		return t
+	end`;
+	// The names joined: an empty Lua table comes back as an empty object, not a list.
+	const [none] = playGuide(['step Start', '  task "A"'], `${listening}
+		emit({ events = table.concat(listening(), " ") })`);
+	assert.equal(none.events, '', 'a guide without the predicate');
+	const [asked, closed] = playGuide(['step With friends', '  when party', '  task "A"'], `${listening}
+		emit({ events = table.concat(listening(), " ") })
+		E.CloseTab(1)
+		emit({ events = table.concat(listening(), " ") })`);
+	assert.equal(asked.events, 'GROUP_ROSTER_UPDATE GROUP_LEFT', 'a guide with it');
+	assert.equal(closed.events, '', 'its tab closed');
+});

@@ -416,6 +416,32 @@ fn party_holds_in_a_party_of_the_size_or_more_never_alone_or_in_a_raid_is_read_a
 }
 
 #[test]
+fn the_roster_events_are_listened_to_only_while_a_tab_s_guide_asks_about_a_party() {
+	// The group's roster moves nothing for a guide that never reads it (the Party module's own rule: with both
+	// party features off, nothing listens to the roster).
+	let script = r#"
+		local function registered()
+			local out = {}
+			for _, ev in ipairs({ "GROUP_ROSTER_UPDATE", "GROUP_LEFT" }) do
+				for _, f in ipairs(stub.frames) do
+					if f.events and f.events[ev] then out[#out + 1] = ev break end
+				end
+			end
+			return out
+		end
+		-- The names joined: an empty Lua table comes back as an empty object, not a list.
+		emit(table.concat(registered(), " "))
+		E.CloseTab(1); flush()
+		emit(table.concat(registered(), " "))
+	"#;
+	let party = run(r#"{ { k = "party" } }"#, TAKEN, None, "", script);
+	let level = run(r#"{ { k = "level", op = ">=", n = 1 } }"#, TAKEN, None, "", script);
+	assert_eq!(party[0], json!("GROUP_ROSTER_UPDATE GROUP_LEFT"), "a guide with `when party`: {}", party[0]);
+	assert_eq!(party[1], json!(""), "its tab closed: {}", party[1]);
+	assert_eq!(level[0], json!(""), "a guide that never reads the roster: {}", level[0]);
+}
+
+#[test]
 fn a_turn_in_whose_only_accept_sits_in_a_step_passed_by_its_when_goes_with_it() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
