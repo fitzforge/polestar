@@ -707,12 +707,20 @@ step Klockmort Spannerspan
   accept 2769
 
 step Roetten Stonehammer
-  turnin 1457
+  when onquest 1457
+  zone Ironforge
+  tip Roetten stands in the Reclaimers' hall by the Hall of Explorers.
+  turnin 1457                         -- Roetten Stonehammer
+
+step Roetten Stonehammer
+  when onquest 1467
+  zone Ironforge
+  tip Roetten stands in the Reclaimers' hall by the Hall of Explorers.
+  turnin 1467                         -- Roetten Stonehammer
 
 step Ironforge
   zone Ironforge
-  tip Roetten is in the Reclaimers' hall by the Hall of Explorers, Gerrig Bonegrip in the Forlorn Cavern.
-  turnin 1467                         -- Roetten Stonehammer
+  tip Gerrig Bonegrip stands in the Forlorn Cavern.
   turnin 727                          -- Gerrig Bonegrip
   train class only Shaman             -- Stormwind has no shaman trainer
 
