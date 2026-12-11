@@ -699,7 +699,7 @@ emit(allTen)
 	assert.equal(preserved, true, 'all 10 custom channels remain untouched');
 });
 
-test('auto-group sticks to players within reach (same zone or within 10 levels), while still listing further players', () => {
+test('with Same zone only off, auto-group sticks to players within reach (same zone or within 10 levels), while still listing further players', () => {
 	const [listedFar, invitedFar, askedFar, acceptedFar, listedGap11, invitedGap11, invitedGap10, invitedSameZone, acceptedSameZone] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
@@ -709,6 +709,7 @@ w.moveTo(1434, 35.0, 10.0)
 w.setLevel(40)
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
 stub.advance(8)
 -- Force our sid to "000000" so solo tie-breaking would have us invite when within reach.
 GF.Private.Protocol.sid = "000000"
@@ -777,7 +778,7 @@ UnitLevel = origUnitLevel
 	assert.equal(sameZoneInvited, 1, 'same zone still auto-groups when level is unknown');
 });
 
-test('Same zone only (off by default) filters other-zone players out of both the list and auto-group', () => {
+test('Same zone only (on by default) filters other-zone players out of both the list and auto-group', () => {
 	const [defVal, foundOn, invitedOn, acceptedOn, foundOff] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
@@ -810,14 +811,14 @@ local found = GF.Found()
 table.sort(found)
 emit(found)
 `);
-	assert.equal(defVal, false, 'off by default');
+	assert.equal(defVal, true, 'on by default');
 	assert.deepEqual(foundOn, ['Local-TestRealm'], 'only same-zone player is listed');
 	assert.deepEqual(invitedOn, ['Local-TestRealm'], 'only same-zone player is auto-invited');
 	assert.equal(acceptedOn, 0, 'other-zone player invite is not auto-accepted');
 	assert.deepEqual(foundOff, ['Local-TestRealm', 'Other-TestRealm'], 'toggling off shows other-zone match again');
 });
 
-test('auto-group peer-invites side: out-of-reach is not asked with G; turning Same zone only on blocks a pending accept', () => {
+test('auto-group peer-invites side, with Same zone only off: out-of-reach is not asked with G; turning Same zone only on blocks a pending accept', () => {
 	const [askedFar, askedGap10, acceptedBlocked, acceptedSameZone] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
@@ -827,6 +828,7 @@ w.moveTo(1434, 35.0, 10.0)
 w.setLevel(40)
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
 stub.advance(8)
 -- Higher sid so Group.Decide picks "peer" (sends G and expects their invite).
 GF.Private.Protocol.sid = "ffffff"
