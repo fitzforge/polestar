@@ -906,7 +906,7 @@ GF.Private.Quests.Position = origPos
 });
 
 test('auto-group: never while you or they are on a taxi, and retries after landing', () => {
-	const [youFlags, youTaxiInvite, youTaxiAccept, afterLand, theyTaxiInvite, theyTaxiAccept] = run(`
+	const [youFlags, overflyFound, youTaxiInvite, youTaxiAccept, afterLand, theyTaxiInvite, theyTaxiAccept] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
 Polestar.Set("groupFinder.enabled", true)
@@ -914,13 +914,21 @@ Polestar.Set("groupFinder.autoGroup", true)
 stub.advance(8)
 GF.Private.Protocol.sid = "000000"
 GF.Search()
--- You are on a taxi: no auto-invite and no auto-accept; your flags carry "t".
-w.onTaxi = true
-emit(GF.Private.Protocol.Flags():find("t", 1, true) ~= nil)
+-- Match Ana on the ground while busy in combat so she has a fresh position and is deferred.
+stub.inCombat = true
 g.search("Ana-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
-stub.advance(3)
+stub.advance(1)
 g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+stub.advance(1)
+-- You board a taxi as combat drops: Group Finder pauses completely; your flags carry "t".
+w.onTaxi = true
+stub.inCombat = false
+stub.fire("PLAYER_REGEN_ENABLED")
+emit(GF.Private.Protocol.Flags():find("t", 1, true) ~= nil)
+-- Someone searching in a zone you fly over is ignored while on a taxi.
+g.search("Overfly-TestRealm", "S|c1c2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
 stub.advance(2)
+emit(GF.Private.Matcher.Get("Overfly-TestRealm") ~= nil)
 emit(#g.invited)
 stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
 stub.advance(1)
@@ -942,6 +950,7 @@ stub.advance(1)
 emit(accepted)
 `);
 	assert.equal(youFlags, true, 'own flags carry "t" while on taxi');
+	assert.equal(overflyFound, false, 'player searching in a flown-over zone is not added while on taxi');
 	assert.equal(youTaxiInvite, 0, 'you on taxi: no auto-invite');
 	assert.equal(youTaxiAccept, 0, 'you on taxi: no auto-accept');
 	assert.equal(afterLand, 1, 'after landing, deferred peer is auto-invited');
@@ -1120,8 +1129,8 @@ emit(accepted)
 	assert.equal(acceptedLocal, 1, 'same-zone nearby invite is auto-accepted');
 });
 
-test('auto-group P handshake privacy and retry gap: ignores strangers, wrong sid, channel P, and does not loop after invite', () => {
-	const [strangerP, channelP, wrongSidP, validP, taxiCoords, invitesAfterRepeat] = run(`
+test('auto-group P handshake privacy and retry gap: ignores strangers, wrong sid, channel P, pauses on taxi, and does not loop after invite', () => {
+	const [strangerP, channelP, wrongSidP, taxiP, taxiCoords, validP, invitesAfterRepeat] = run(`
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
 stub.advance(8)
@@ -1144,18 +1153,20 @@ emit(sent("WHISPER", "P") - before)
 g.whisper("Ana-TestRealm", "P|deadbe|q|1429|490|430|gA")
 stub.advance(1)
 emit(sent("WHISPER", "P") - before)
--- Valid P|q from Ana while we are on a taxi: replies P|a with "t" flag and empty coords.
+-- While we are on a taxi: P|q gets no reply, and Protocol.Position itself still strips coords and sets "t".
 w.onTaxi = true
 g.whisper("Ana-TestRealm", "P|a1b2c3|q|1429|535|425|gA")
 stub.advance(1)
-local lastP
-for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "WHISPER" and m.text:sub(1, 1) == "P" then lastP = m.text end end
 emit(sent("WHISPER", "P") - before)
-emit(lastP and lastP:match("^P|%x+|a|%d+|(%d*)|(%d*)|([gtAH]*)$") or false)
--- Land: Ana is invited once; a repeat P|a within RETRY_GAP does not invite a second time.
+local taxiEncoded = GF.Private.Protocol.Position("a")
+emit(taxiEncoded:match("^P|%x+|a|%d+|(%d*)|(%d*)|([gtAH]*)$") or false)
+-- Land: valid P|q from listed peer now gets P|a reply and invites Ana once; repeat P|a within RETRY_GAP does not loop.
 w.onTaxi = false
 stub.fire("PLAYER_CONTROL_GAINED")
 stub.advance(1)
+g.whisper("Ana-TestRealm", "P|a1b2c3|q|1429|535|425|gA")
+stub.advance(1)
+emit(sent("WHISPER", "P") - before)
 g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
 stub.advance(1)
 emit(#g.invited)
@@ -1163,7 +1174,133 @@ emit(#g.invited)
 	assert.equal(strangerP, 0, 'stranger P|q gets no reply');
 	assert.equal(channelP, 0, 'channel P|q is ignored');
 	assert.equal(wrongSidP, 0, 'wrong-sid P|q is ignored');
-	assert.equal(validP, 1, 'valid P|q from listed peer gets P|a reply');
-	assert.equal(taxiCoords, '', 'while on taxi, P|a carries empty coords');
+	assert.equal(taxiP, 0, 'while on taxi, P|q gets no reply');
+	assert.equal(taxiCoords, '', 'while on taxi, Protocol.Position carries empty coords');
+	assert.equal(validP, 1, 'after landing, valid P|q from listed peer gets P|a reply');
 	assert.equal(invitesAfterRepeat, 1, 'RETRY_GAP prevents invite loops');
+});
+
+test('flight path pause: while on a taxi, no searches, auto-replies, matches, or auto-open happen; X clears stale peers; landing resumes cleanly', () => {
+	const [
+		searchWhileFlying, sentSWhileFlying, overflyFound, overflyReplies, peerNewFired,
+		staleRemovedByX, nearOpenWhileFlying, searchBtnWhileFlying,
+		afterLandFound, afterLandReplies, afterLandSearch, afterLandNearShown, searchBtnAfterLand,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.openNear", true)
+stub.advance(8)
+local peerNew = 0
+GF.Private.On("PEER_NEW", function() peerNew = peerNew + 1 end)
+GF.Private.PolestarStepQuests = function() return { 7 } end
+Polestar.Nav.GetDistance = function() return 50 end
+-- Match PreFlight before takeoff so we can verify X still cleans stale entries while flying.
+g.search("PreFlight-TestRealm", "S|112233|1429|||5|MAGE|0|A|e|7:k@3/10")
+stub.advance(3)
+local repliesBeforeFlight = sent("WHISPER", "R")
+local peerNewBeforeFlight = peerNew
+-- Board a flight path.
+w.onTaxi = true
+stub.fire("PLAYER_CONTROL_LOST")
+-- Starting a search while flying is blocked and broadcasts nothing.
+local sBefore = sent("CHANNEL", "S")
+local started = GF.Private.Comm.Search()
+emit(started)
+emit(sent("CHANNEL", "S") - sBefore)
+-- Flying over a zone: incoming S does not list, fire PEER_NEW, auto-reply, or invite.
+g.search("Overfly-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+local foundWhileFlying = GF.Found()
+local hasOverfly = false
+for _, name in ipairs(foundWhileFlying) do if name == "Overfly-TestRealm" then hasOverfly = true end end
+emit(hasOverfly)
+emit(sent("WHISPER", "R") - repliesBeforeFlight)
+emit(peerNew - peerNewBeforeFlight)
+-- X leave message from PreFlight still clears their stale entry cleanly.
+g.whisper("PreFlight-TestRealm", "X|112233")
+stub.advance(1)
+emit(#GF.Found())
+-- openNear does not pop open the panel while flying over an objective.
+GF.Private.UI.Hide()
+GF.Private.Nearby.Reset()
+emit(GF.Private.Nearby.Check())
+-- Search button in the panel is disabled while on a flight path.
+GF.Show()
+GF.Private.UI.Refresh()
+emit(GF.Private.UI.SearchButton():IsEnabled())
+GF.Private.UI.Hide()
+-- Land: Group Finder resumes cleanly.
+w.onTaxi = false
+stub.fire("PLAYER_CONTROL_GAINED")
+stub.advance(1)
+g.search("Landed-TestRealm", "S|445566|1429|||5|MAGE|0|A|e|7:k@3/10")
+stub.advance(3)
+emit(GF.Found())
+emit(sent("WHISPER", "R") - repliesBeforeFlight)
+emit(GF.Private.Comm.Search())
+emit(GF.Private.UI.IsShown())
+GF.Private.Comm.StopSearch()
+GF.Private.UI.Refresh()
+emit(GF.Private.UI.SearchButton():IsEnabled())
+`);
+	assert.equal(searchWhileFlying, false, 'search blocked while on a flight path');
+	assert.equal(sentSWhileFlying, 0, 'no search broadcast sent while on a flight path');
+	assert.equal(overflyFound, false, 'players in zones flown over are not added to matches');
+	assert.equal(overflyReplies, 0, 'no auto-reply sent while on a flight path');
+	assert.equal(peerNewFired, 0, 'no PEER_NEW notification fired while on a flight path');
+	assert.equal(staleRemovedByX, 0, 'X leave message still clears stale entries while flying');
+	assert.equal(nearOpenWhileFlying, false, 'openNear does not open panel while on a flight path');
+	assert.equal(searchBtnWhileFlying, false, 'Find a group button is disabled while on a flight path');
+	assert.deepEqual(afterLandFound, ['Landed-TestRealm'], 'matches resume after landing');
+	assert.equal(afterLandReplies, 1, 'auto-replies resume after landing');
+	assert.equal(afterLandSearch, true, 'searching works again after landing');
+	assert.equal(afterLandNearShown, true, 'openNear resumes and opens panel cleanly after landing');
+	assert.equal(searchBtnAfterLand, true, 'Find a group button re-enables after landing');
+});
+
+test('flight path pause: active autoRetry search pauses broadcasts mid-flight and resumes on landing; queued reply cancels on takeoff', () => {
+	const [
+		sBeforeFlight, sDuringFlight, rDuringFlight, queuedReplyDuringFlight,
+		sessionStillActive, sAfterLand, sNextTick,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoRetry", true)
+stub.advance(8)
+-- Start a search with autoRetry on the ground.
+GF.Search()
+local s0 = sent("CHANNEL", "S")
+emit(s0)
+-- A search arrives right before takeoff (schedules delayed answerLater), then player immediately boards a taxi.
+local r0 = sent("WHISPER", "R")
+g.search("JustBefore-TestRealm", "S|998877|1429|||5|MAGE|0|A|e|7:k@3/10")
+-- Clear matcher so autoRetry would otherwise keep broadcasting while flying.
+GF.Private.Matcher.Clear()
+w.onTaxi = true
+stub.fire("PLAYER_CONTROL_LOST")
+-- Advance across 25 seconds (multiple 10 s retry ticks) while flying: zero periodic search broadcasts.
+stub.advance(25)
+emit(sent("CHANNEL", "S") - s0)
+-- Incoming R reply while still flying: ignored, adds no match.
+g.whisper("OverflyR-TestRealm", "R|667788|1429|||5|MAGE|0|A|e|7@3/10")
+stub.advance(1)
+emit(#GF.Found())
+emit(sent("WHISPER", "R") - r0)
+emit(GF.Private.Session.Active())
+-- Land: paused search resumes immediately and continues periodic retries.
+w.onTaxi = false
+stub.fire("PLAYER_CONTROL_GAINED")
+stub.advance(1)
+emit(sent("CHANNEL", "S") - s0)
+stub.advance(10)
+emit(sent("CHANNEL", "S") - s0)
+`);
+	assert.equal(sBeforeFlight, 1, 'initial search broadcast sent on the ground');
+	assert.equal(sDuringFlight, 0, 'no periodic search broadcasts while on a flight path');
+	assert.equal(rDuringFlight, 0, 'incoming R while flying does not add matches');
+	assert.equal(queuedReplyDuringFlight, 0, 'pending delayed auto-reply does not send after takeoff');
+	assert.equal(sessionStillActive, true, 'active search session stays paused across flight');
+	assert.equal(sAfterLand, 1, 'search resumes broadcast on landing');
+	assert.equal(sNextTick, 2, 'periodic retry continues cleanly after resuming');
 });

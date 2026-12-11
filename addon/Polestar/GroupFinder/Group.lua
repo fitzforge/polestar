@@ -240,7 +240,7 @@ end
 -- our search's quests, is dropped.
 function Group.OnRequest(sender, m)
 	if not (ns.Get("autoGroup") and ns.Get("enabled") and ns.Session.Active()) then return end
-	if IsInInstance and IsInInstance() then return end
+	if (IsInInstance and IsInInstance()) or (ns.OnTaxi and ns.OnTaxi()) then return end
 	local shared = false
 	for _, q in ipairs(m.quests or {}) do
 		if ns.Session.Has(q.id) then shared = true break end
@@ -305,7 +305,7 @@ end
 -- Private auto-group position handshake ("P", whisper only).
 function Group.OnPosition(sender, m)
 	if not (ns.Get("enabled") and ns.Get("autoGroup") and ns.Session.Active()) then return end
-	if IsInInstance and IsInInstance() then return end
+	if (IsInInstance and IsInInstance()) or (ns.OnTaxi and ns.OnTaxi()) then return end
 	local e = ns.Matcher.Get(sender)
 	if not (e and e.sid == m.sid and sharesSearch(e)) then return end
 	ns.Matcher.SetPosition(sender, m)

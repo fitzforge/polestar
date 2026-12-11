@@ -87,8 +87,9 @@ local function layoutMain(on)
 	local found = playersFound()
 	local cd = ns.Comm.SearchCooldown()
 	local asking = ns.Comm.Searching()
+	local onTaxi = ns.OnTaxi and ns.OnTaxi()
 	local active = asking or (ns.Session.Active() and #found > 0)
-	widgets.search:SetEnabled(cd == 0 and not asking)
+	widgets.search:SetEnabled(not onTaxi and cd == 0 and not asking)
 	widgets.search:SetText((asking or cd > 0) and L["Searching…"] or (active and L["Search again"] or L["Find a group"]))
 	local inner = panel:GetWidth() - 2 * PAD
 	for _, w in ipairs({ widgets.announce, widgets.fold }) do w:SetWidth(inner) end
@@ -403,6 +404,8 @@ function UI.ForQuest() return widgets.forQuest end
 
 ns.TogglePanel = UI.Toggle
 ns.RegisterEvent("GROUP_ROSTER_UPDATE", function() listOpen = false end)
+ns.RegisterEvent("PLAYER_CONTROL_LOST", UI.Refresh)
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", UI.Refresh)
 
 ns.On("ENABLED", function(on)
 	if not on and ns.P.LiteMode and ns.P.LiteMode() then UI.Hide() end
@@ -416,5 +419,5 @@ end
 -- panel is closed: open it. Never on other players' searches alone.
 local OPEN_AFTER = 120
 ns.On("PEER_NEW", function()
-	if ns.Get("enabled") and not UI.IsShown() and ns.searchedAt and ns.Now() - ns.searchedAt < OPEN_AFTER then UI.Show() end
+	if ns.Get("enabled") and not (ns.OnTaxi and ns.OnTaxi()) and not UI.IsShown() and ns.searchedAt and ns.Now() - ns.searchedAt < OPEN_AFTER then UI.Show() end
 end)
