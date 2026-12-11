@@ -43,6 +43,7 @@ local function snap()
 		banner = P.banner:IsShown(), bannerY = P.banner:IsShown() and select(5, P.banner:GetPoint(1)) or false,
 		bannerFill = P.banner.Fill:IsShown(), bannerRule = P.banner.Rule:IsShown(),
 		fold = here.Fold:IsShown(), chevron = here.Fold.Icon:GetTexture() or false,
+		outline = select(3, here.Label:GetFont()) or "",
 	}
 end
 -- Up by the vermin (a later step): While you're here offers them.
@@ -94,6 +95,8 @@ test('super compact keeps the goal, the gear and a While you are here line, and 
 	assert.ok(mini.height < full.height, `the window shrinks (${mini.height} < ${full.height})`);
 	assert.deepEqual([mini.here, mini.rows], [true, full.rows], 'While you are here and every row of it');
 	assert.match(mini.label, new RegExp(`\\(${full.rows}\\)`), 'the heading counts the rows');
+	assert.ok(!/OUTLINE/.test(full.outline), `the full window's text: no outline (${full.outline})`);
+	assert.match(mini.outline, /OUTLINE/, 'super compact: its plain lines stand on the world, outlined');
 });
 
 test('While you are here stays as plain text under the goal in super compact, folds on its heading, and goes over the goal with Grow upward', () => {

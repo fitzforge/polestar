@@ -311,11 +311,12 @@ GF.Part(function(GF)
 	local function compact() return (ns.Get("ui.compact") or minimal()) and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
 
-	-- A string that follows the window's style (outlined when transparent).
+	-- A string that follows the window's style (outlined when the window is bare on the world: the transparent
+	-- style, or super compact on a step, GF.PillBare, whose plain lines stand on the world).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and (transparent() or F.psBare) then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)

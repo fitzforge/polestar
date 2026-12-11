@@ -244,7 +244,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(foot.Line.Track, paintTrack)
 		if GF.here then W.Painter(GF.here.Panel, GF.PaintHerePanel) end
 		if GF.PlayNext then GF.PlayNext.Style() end
-		local outline = clear and GF.Outline()
+		-- Outlined on the world: the transparent style, and super compact's plain lines (F.psBare).
+		local outline = F.psBare and GF.Outline()
 		for i = 1, #texts do Theme.SetOutline(texts[i], outline) end
 		-- Tick boxes on the world: a scrim inside and an ink edge. The house
 		-- look's lit goal goes with the ground (GF.PaintMark).
