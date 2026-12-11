@@ -3897,7 +3897,8 @@ fn an_ender_who_stands_only_inside_a_dungeon_is_its_entrance_2582() {
 
 // Secret (#3774): the hand-in guide's stop for Daewyn Songblade was the Excavation Site's entrance, and only the
 // step's tip, folded away with the tips, said he is inside: the player read it as a point in the open world. Each
-// hand-in line to an ender inside a dungeon says so itself.
+// hand-in line to an ender inside a dungeon says so itself (on single-quest carried/<id> guides and on carried/log
+// while inside that dungeon; outside, carried/log omits the routed stop and notes it instead, #5670).
 #[test]
 fn a_hand_in_line_to_an_ender_inside_a_dungeon_says_he_is_inside_3774() {
 	let (mut codex, inputs) = fixture_parts();
@@ -3911,17 +3912,44 @@ fn a_hand_in_line_to_an_ender_inside_a_dungeon_says_he_is_inside_3774() {
 		&pack,
 		r#"
 		Polestar.Codex.Load(); stub.advance(1)
-		-- The quest is finished and no open route hands it in (RoutePlan.Carried's list, settled).
-		Polestar.RoutePlan.Carried = function() return { { quest = 9101, title = "Handed In Inside" } } end
-		local def, why = Polestar.Lookup.BuildGuide("carried", "log")
-		local notes = {}
-		for _, s in ipairs(def and def.steps or {}) do
-			for _, g in ipairs(s.goals) do if g.quest == 9101 then notes[#notes + 1] = g.note or false end end
+		local function goalNotes(def)
+			local notes = {}
+			for _, s in ipairs(def and def.steps or {}) do
+				for _, g in ipairs(s.goals) do if g.quest == 9101 then notes[#notes + 1] = g.note or false end end
+			end
+			return notes
 		end
-		emit({ why = why or false, notes = notes })"#,
+		local function noteTexts(def)
+			local texts = {}
+			for _, s in ipairs(def and def.steps or {}) do
+				for _, g in ipairs(s.goals) do if g.t == "note" then texts[#texts + 1] = g.text or false end end
+			end
+			return texts
+		end
+		-- Single-quest hand-in guide (carried/9101) outside the dungeon keeps the turn-in goal's inside note.
+		local single, whySingle = Polestar.Lookup.BuildGuide("carried", 9101)
+		-- Multi-quest carried/log outside the dungeon omits the routed stop and notes that it is inside (#5670).
+		local logOut, whyLogOut = Polestar.Lookup.BuildGuide("carried", "log")
+		-- Inside Shadowfang Keep, carried/log includes the turn-in goal with its inside note (#3774).
+		local sfk = Polestar.Dungeons.Get("shadowfang-keep")
+		Polestar.Compat.IsInInstance = function() return true, "party" end
+		Polestar.Compat.GetInstanceMapID = function() return sfk and sfk.map or 33 end
+		local logIn, whyLogIn = Polestar.Lookup.BuildGuide("carried", "log")
+		emit({
+			whySingle = whySingle or false,
+			singleNotes = goalNotes(single),
+			whyLogOut = whyLogOut or false,
+			logOutGoals = goalNotes(logOut),
+			logOutTexts = noteTexts(logOut),
+			whyLogIn = whyLogIn or false,
+			logInNotes = goalNotes(logIn),
+		})"#,
 		Opts { whole: true, ready: vec![9101], ..Default::default() },
 	);
-	assert_eq!(out[0]["notes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
+	assert_eq!(out[0]["singleNotes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
+	assert_eq!(out[0]["logOutGoals"], json!({}), "outside the dungeon, carried/log does not emit a routed turn-in: {}", out[0]);
+	assert!(out[0]["logOutTexts"][0].as_str().is_some_and(|t| t.contains("Inside Ender: inside Shadowfang Keep.")), "outside the dungeon, carried/log notes who is inside: {}", out[0]);
+	assert_eq!(out[0]["logInNotes"], json!(["Inside Ender: inside Shadowfang Keep."]), "{}", out[0]);
 }
 
 // #2338 (Stompsville, 0.3.7.2): the Mallet of Zul'Farrak calls Gahz'rilla, and nothing in the pick-up guide said
@@ -4639,4 +4667,60 @@ table.sort(ids)
 emit(ids)"#;
 	let out = run(&pack, script, Opts { done: vec![1098, 1010], log: vec![1013, 1011], ..Default::default() }).remove(0);
 	assert_eq!(out, json!([1740, 2103]), "2103 is offered, 1014 waits for 1011: {out}");
+}
+
+// #5090: an outdoor elite prerequisite in a dungeon pick-up guide is gated `when group <prereq>`,
+// every downstream quest requiring it carries the same gate, and a shared giver step splits so
+// ungated accepts at the same NPC stay available when the player skips the elite quest.
+#[test]
+fn elite_prerequisite_gates_itself_and_dependents_and_splits_shared_giver_5090() {
+	let pack = pack_edited(|c, _| {
+		c["npcs"]["9555"] = json!({
+			"id": 9555, "name": "Darkfang Lord", "level": 22, "levelMax": null, "faction": null,
+			"rare": false, "elite": true, "boss": false, "instance": null, "roles": [],
+			"spawns": [{ "map": 1421, "x": 52, "y": 54, "f": "e" }],
+		});
+		c["quests"]["1011"]["objectives"] = json!([{ "type": "kill", "id": 9555, "count": 1, "text": "Darkfang Lord" }]);
+		c["quests"]["1098"]["start"]["npc"] = json!([1938]);
+	});
+	let script = k(r#"
+local g = D.PickupGuide("{KEY}")
+local summary = {}
+for i, s in ipairs(g.steps) do
+	local qs, w = {}, {}
+	for _, goal in ipairs(s.goals) do if goal.quest then qs[#qs + 1] = goal.t .. ":" .. goal.quest end end
+	for _, p in ipairs(s.when or {}) do w[#w + 1] = p.k .. ":" .. tostring(p.q) end
+	summary[i] = { goals = table.concat(qs, " "), when = table.concat(w, ",") }
+end
+D.PickUp("{KEY}")
+local E = Polestar.Engine
+local function activeQuests()
+	local out = {}
+	for s = 1, E.GetStepCount() do
+		local v = E.GetStepView(s)
+		if v and v.status ~= "na" and v.status ~= "skipped" then
+			for _, goal in ipairs(v.goals or {}) do
+				if goal.quest and goal.status ~= "na" then out[#out + 1] = goal.t .. ":" .. goal.quest end
+			end
+		end
+	end
+	return table.concat(out, " ")
+end
+E.AnswerGroup(1011, "skip"); stub.advance(0.1)
+local skipped = activeQuests()
+E.AnswerGroup(1011, "do"); stub.advance(0.1)
+local doneDo = activeQuests()
+emit({ summary = summary, skipped = skipped, doneDo = doneDo })"#);
+	let out = run(&pack, &script, Opts { whole: true, done: vec![1010], log: vec![1013], ..Default::default() }).remove(0);
+	let steps = out["summary"].as_array().unwrap();
+	let has_1011_gated = steps.iter().any(|s| s["goals"].as_str().unwrap_or("").contains("kill:1011") && s["when"] == "group:1011");
+	let has_1014_gated = steps.iter().any(|s| s["goals"].as_str().unwrap_or("").contains("accept:1014") && s["when"] == "group:1011");
+	let has_1098_ungated = steps.iter().any(|s| s["goals"].as_str().unwrap_or("").contains("accept:1098") && s["when"] == "");
+	assert!(has_1011_gated, "elite prerequisite 1011 is gated when group 1011: {out}");
+	assert!(has_1014_gated, "dependent quest 1014 accept is gated when group 1011: {out}");
+	assert!(has_1098_ungated, "shared giver 1938 splits so ungated 1098 stays ungated: {out}");
+	let skipped = out["skipped"].as_str().unwrap();
+	assert!(skipped.contains("accept:1098") && !skipped.contains("1011") && !skipped.contains("accept:1014"), "skipping 1011 drops 1011 and 1014 while keeping 1098: {skipped}");
+	let done_do = out["doneDo"].as_str().unwrap();
+	assert!(done_do.contains("accept:1098") && done_do.contains("kill:1011") && done_do.contains("accept:1014"), "doing 1011 keeps 1011, 1014, and 1098: {done_do}");
 }

@@ -159,10 +159,11 @@ local function onAddonLoaded()
 end
 
 local function sync()
-	local on = not ns.Hidden()
+	local on = not ns.Hidden() and not (ns.LiteMode and ns.LiteMode())
 	if on == enabled then return end
 	enabled = on
 	if on then
+		if not ns.GamepadUI() and not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
 		for obj in pairs(questOf) do apply(obj) end
 	else
 		for obj in pairs(ourText) do restore(obj) end
@@ -170,9 +171,10 @@ local function sync()
 end
 
 ns.On("POLESTAR_HIDDEN", sync)
+ns.On("MODE_CHANGED", sync)
 
 ns.OnInit(function()
-	enabled = not ns.Hidden()
-	if ns.GamepadUI() then return end
+	enabled = not ns.Hidden() and not (ns.LiteMode and ns.LiteMode())
+	if not enabled or ns.GamepadUI() then return end
 	if not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
 end)

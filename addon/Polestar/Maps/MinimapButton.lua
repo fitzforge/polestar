@@ -92,7 +92,8 @@ function Maps.ButtonTip(owner, drag)
 	if ns.Paused() then lines[#lines + 1] = { L["Polestar is paused: right-click to resume"], T.Accent() } end
 	lines[#lines + 1] = L["Right-click: menu"]
 	lines[#lines + 1] = drag
-	ns.Widgets.Tooltip(owner, "ANCHOR_LEFT", "Polestar", lines)
+	local title = (ns.LiteMode and ns.LiteMode()) and L["Polestar (Lite Mode)"] or "Polestar"
+	ns.Widgets.Tooltip(owner, "ANCHOR_LEFT", title, lines)
 end
 
 local function showTip(self)
@@ -136,8 +137,10 @@ function Maps.ShowMenu(anchor)
 		onClick = function() ns.TogglePaused() end }
 	items[#items + 1] = { separator = true }
 	items[#items + 1] = { text = L["Guides"], icon = "guides", onClick = open("SHOW_PICKER") }
-	items[#items + 1] = { text = L["Lookup"], icon = "search", onClick = open("SHOW_LOOKUP") }
-	items[#items + 1] = { text = L["Go to\226\128\166"], icon = "icon-goto", onClick = open("SHOW_GOTO") }
+	if not (ns.LiteMode and ns.LiteMode()) then
+		items[#items + 1] = { text = L["Lookup"], icon = "search", onClick = open("SHOW_LOOKUP") }
+		items[#items + 1] = { text = L["Go to\226\128\166"], icon = "icon-goto", onClick = open("SHOW_GOTO") }
+	end
 	items[#items + 1] = { text = L["Settings"], icon = "sliders", onClick = open("SHOW_OPTIONS") }
 	-- With the gamepad interface there are no slash commands: the command box (UI/CommandBox.lua) runs them.
 	if ns.GamepadUI() then

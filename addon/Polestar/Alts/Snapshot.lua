@@ -165,7 +165,7 @@ local function maxLevel()
 end
 Alts.MaxLevel = maxLevel
 
-function Alts.Enabled() return ns.Get("alts.enabled") and true or false end
+function Alts.Enabled() return not (ns.LiteMode and ns.LiteMode()) and ns.Get("alts.enabled") and true or false end
 
 local function liveRested()
 	local v = Compat.Readable(GetXPExhaustion and GetXPExhaustion())
@@ -185,6 +185,37 @@ local function professions()
 		end
 	end
 	return out
+end
+
+local SIDE = { Alliance = "A", Horde = "H" }
+
+-- Done and total open attunements/keys for this character's faction, or nil
+-- when Dungeons / Codex is not ready (load: true may load the Codex, used when
+-- the Characters page opens; false never loads it at login).
+local function attunementSummary(load)
+	local Dg = ns.Dungeons
+	if not (Dg and Dg.Load and Dg.List and Dg.Attunements and Dg.AttunementState) then return nil end
+	if not load then
+		local C = ns.Codex
+		if not (C and C.IsLoaded and C.IsLoaded()) then return nil end
+	end
+	if not Dg.Load() then return nil end
+	local side = SIDE[Compat.GetPlayerFaction() or ""]
+	local done, total = 0, 0
+	for _, d in ipairs(Dg.List()) do
+		local n = d.attune and (side and d.attune[side] or max(d.attune.A or 0, d.attune.H or 0)) or 0
+		if n > 0 then
+			for _, a in ipairs(Dg.Attunements(d.key, side)) do
+				local st = Dg.AttunementState(a)
+				if st and (a.open ~= false or st.done) then
+					total = total + 1
+					if st.done then done = done + 1 end
+				end
+			end
+		end
+	end
+	if total == 0 then return nil end
+	return { done = done, total = total }
 end
 
 local function tabList()
@@ -248,7 +279,7 @@ local measured = false
 -- is not made. silent: no
 -- ALTS_UPDATED (the page asks for a fresh one while it paints). Nothing is
 -- written with alts.enabled off.
-function Alts.Write(silent, touch)
+function Alts.Write(silent, touch, loadAttunes)
 	if not Alts.Enabled() then return false end
 	local key, name = playerKey()
 	if not key then return false end
@@ -308,6 +339,8 @@ function Alts.Write(silent, touch)
 		if M and M.OwnCounts then e.mats = M.OwnCounts() end
 		local tabs, active = tabList()
 		if tabs then e.tabs, e.active = tabs, active end
+		local att = attunementSummary(loadAttunes)
+		if att then e.attunes = att end
 	end
 	if not silent then ns.Fire("ALTS_UPDATED") end
 	return true
@@ -478,9 +511,9 @@ end
 -- Writing as the character plays
 ---------------------------------------------------------------------------
 
-local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY", "SKILL_LINES_CHANGED" }
+local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY", "SKILL_LINES_CHANGED", "QUEST_TURNED_IN" }
 local REQUESTS = { "PLAYER_CAMPING", "PLAYER_QUITING" } -- the player asked to leave: still in the world
-local started, tabsHandle, matsHandle = false, nil, nil
+local started, tabsHandle, matsHandle, codexHandle = false, nil, nil, nil
 
 -- Listening only while alts.enabled is on.
 local function start()
@@ -489,6 +522,7 @@ local function start()
 	for _, ev in ipairs(EVENTS) do ns.RegisterEvent(ev, later) end
 	tabsHandle = ns.On("TABS_CHANGED", later)
 	matsHandle = ns.On("MATERIALS_COUNTS", later)
+	codexHandle = ns.On("CODEX_LOADED", later)
 	ns.RegisterEvent("PLAYER_UPDATE_RESTING", now) -- an inn entered and left within seconds still counts
 	for _, ev in ipairs(REQUESTS) do ns.RegisterEvent(ev, now) end -- an event this client lacks is skipped
 	ns.RegisterEvent("PLAYER_LEAVING_WORLD", leaving)
@@ -502,6 +536,7 @@ local function stop()
 	for _, ev in ipairs(EVENTS) do ns.UnregisterEvent(ev, later) end
 	ns.Off(tabsHandle)
 	ns.Off(matsHandle)
+	ns.Off(codexHandle)
 	ns.UnregisterEvent("PLAYER_UPDATE_RESTING", now)
 	for _, ev in ipairs(REQUESTS) do ns.UnregisterEvent(ev, now) end
 	ns.UnregisterEvent("PLAYER_LEAVING_WORLD", leaving)

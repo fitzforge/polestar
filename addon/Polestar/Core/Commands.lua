@@ -62,7 +62,7 @@ ns.Bindings = {
 	Focus = function() unhide(); ns.Fire("TOGGLE_FOCUS") end,
 	-- A window open out of sight comes back with Polestar: shown, not toggled shut.
 	Menu = function() ns.Fire(unhide() and "SHOW_PICKER" or "TOGGLE_PICKER") end,
-	GoTo = function() ns.Fire(unhide() and "SHOW_GOTO" or "TOGGLE_GOTO") end,
+	GoTo = function() if ns.LiteMode and ns.LiteMode() then return end; ns.Fire(unhide() and "SHOW_GOTO" or "TOGGLE_GOTO") end,
 	Options = function() ns.Fire(unhide() and "SHOW_OPTIONS" or "TOGGLE_OPTIONS") end,
 	Report = function() unhide(); ns.Fire("SHOW_REPORT") end,
 	-- The arrow to the step's next or previous place: spawn spot, else goal.
@@ -72,8 +72,8 @@ ns.Bindings = {
 	-- Pause or resume (Core/Pause.lua); it leaves hiding as it is.
 	Pause = function() ns.TogglePaused() end,
 	-- Junk or keep mark on the item under the cursor, or off again.
-	MarkJunk = function() local M = ns.QoL and ns.QoL.Marks; if M then M.Press("junk") end end,
-	MarkKeep = function() local M = ns.QoL and ns.QoL.Marks; if M then M.Press("keep") end end,
+	MarkJunk = function() if ns.LiteMode and ns.LiteMode() then return end; local M = ns.QoL and ns.QoL.Marks; if M then M.Press("junk") end end,
+	MarkKeep = function() if ns.LiteMode and ns.LiteMode() then return end; local M = ns.QoL and ns.QoL.Marks; if M then M.Press("keep") end end,
 }
 
 local function needGuide()
@@ -248,8 +248,34 @@ ns.RegisterCommand("where", function()
 	ns.Fire("SHOW_COPY", L["Your position"], table.concat(lines, "\n"))
 end, L["Print your map and position as guide lines"])
 
-ns.RegisterCommand("questlog", function() ns.Fire("SHOW_QUEST_ROOM") end, L["List the quests in your log the route never hands in"])
-ns.RegisterCommand("upgrades", function() ns.Fire("SHOW_UPGRADES") end, L["List gear upgrades ahead on your route"])
+local function liteUnavailable()
+	if not (ns.LiteMode and ns.LiteMode()) then return false end
+	ns.Print(L["This feature is off in Lite Mode. Switch to Full Mode in Settings or with /polestar full."])
+	return true
+end
+ns.RegisterCommand("questlog", function() if not liteUnavailable() then ns.Fire("SHOW_QUEST_ROOM") end end, L["List the quests in your log the route never hands in"])
+ns.RegisterCommand("upgrades", function() if not liteUnavailable() then ns.Fire("SHOW_UPGRADES") end end, L["List gear upgrades ahead on your route"])
+
+local function setMode(mode)
+	local lite = mode == "lite"
+	if ns.LiteMode() == lite then
+		ns.Print(lite and L["Polestar is already in Lite Mode (routes, guide window and pathing only)."]
+			or L["Polestar is already in Full Mode."])
+		return
+	end
+	ns.SetLiteMode(lite)
+	ns.Print(lite and L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."]
+		or L["Switched to Full Mode: all quality-of-life features, alerts and extras are back on."])
+end
+ns.RegisterCommand("lite", function() setMode("lite") end, L["Switch to Lite Mode (routes, guide window and pathing only)"], true)
+ns.RegisterCommand("full", function() setMode("full") end, L["Switch to Full Mode (all features and quality of life)"], true)
+ns.RegisterCommand("mode", function(rest)
+	local arg = (rest or ""):match("^%s*(%S*)"):lower()
+	if arg == "lite" then return setMode("lite") end
+	if arg == "full" then return setMode("full") end
+	ns.Print(ns.LiteMode() and L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."]
+		or L["Mode: Full Mode (all features). Use /polestar lite to switch."])
+end, L["Show or switch mode (lite | full)"], true)
 
 ns.RegisterCommand("report", function() ns.Fire("SHOW_REPORT") end, L["Report a problem with the step on screen"])
 ns.RegisterCommand("discord", function() ns.Fire("SHOW_DISCORD") end, L["The invite to the Polestar Discord"])

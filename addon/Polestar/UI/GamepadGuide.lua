@@ -114,8 +114,17 @@ local spec = {
 		if g and g.x and g.map then return L["Point the arrow"] end
 		return nil
 	end,
-	xLabel = function(w) return w:GetScript("OnEnter") and L["Details"] or nil end,
-	x = details,
+	xLabel = function(w)
+		if w and rawget(w, "psPadXLabel") then return w.psPadXLabel end
+		return w:GetScript("OnEnter") and L["Details"] or nil
+	end,
+	x = function(w)
+		if w and rawget(w, "psPadX") then
+			leave(tipped)
+			return w.psPadX(w)
+		end
+		return details(w)
+	end,
 	-- Y: a profession guide with something set to Buy in its shopping list opens its buy list (UI/AuctionBuys.lua);
 	-- else the window goes to compact mode.
 	reset = function()

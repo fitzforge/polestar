@@ -1028,6 +1028,26 @@ local function rewardQuestFor(itemId, count, player, self)
 	return nil
 end
 
+local function reputationStep(faction, standing, points)
+	local f = Codex().Faction(faction)
+	local name = f and f.name or (L["Faction"] .. " " .. faction)
+	return { title = name, goals = {
+		{ t = "rep", faction = faction, factionName = name, standing = standing, points = points },
+	} }
+end
+
+local function pickupReputationStep(q)
+	local gate = q.acceptRep
+	local K = ns.Compat
+	if not gate or K.IsOnQuest(q.id) or K.IsQuestCompleted(q.id) then return nil end
+	local standing, value, barMin = K.GetFactionStanding(gate.faction)
+	if standing and (standing > gate.standing or
+		(standing == gate.standing and (not gate.points or (value - barMin) >= gate.points))) then
+		return nil
+	end
+	return reputationStep(gate.faction, gate.standing, gate.points)
+end
+
 -- Steps for a quest and its unfinished prerequisites; a quest started from an
 -- item gets that item first (startItemGoal), and an item objective only
 -- another quest's reward gives gets that quest's steps first
@@ -1057,6 +1077,10 @@ local function questSteps(questId, player, from, visiting)
 		local step, err = questStep(q, from, q.id == questId, opts)
 		if not step then return nil, err end
 		local first = step.goals[1]
+		if first and first.t ~= "note" then
+			local rep = pickupReputationStep(q)
+			if rep then steps[#steps + 1] = rep end
+		end
 		local get = first and first.t == "accept" and first.item and startItemGoal(q, from)
 		if get then table.insert(step.goals, 1, get) end
 		steps[#steps + 1] = step
@@ -1381,13 +1405,7 @@ local function purchaseSteps(item, npcId, purchase)
 	local steps = {}
 	if type(item) ~= "table" then return steps end
 	local faction, standing = Lookup.PurchaseRep(item, npcId, purchase)
-	if faction then
-		local f = Codex().Faction(faction)
-		local name = f and f.name or (L["Faction"] .. " " .. faction)
-		steps[#steps + 1] = { title = name, goals = {
-			{ t = "rep", faction = faction, factionName = name, standing = standing },
-		} }
-	end
+	if faction then steps[#steps + 1] = reputationStep(faction, standing) end
 	if not purchase then return steps end
 	if item.reqSkill and item.reqSkillRank then
 		local name = Lookup.ProfessionName(item.reqSkill) or L["Profession"]

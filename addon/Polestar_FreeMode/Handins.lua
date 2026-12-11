@@ -37,8 +37,30 @@ local function guideTitle(quest)
 	return quest and questTitle(quest) or L["Hand in your finished quests"]
 end
 
+local function currentInstance()
+	local D, C = ns.Dungeons, ns.Compat
+	if not (D and D.ForMap and C and C.IsInInstance and C.GetInstanceMapID) then return nil end
+	if not C.IsInInstance() then return nil end
+	return D.ForMap(C.GetInstanceMapID())
+end
+
+local function enderInstance(at)
+	local X = ns.Codex
+	if not (at and X) then return nil end
+	if at.npc and X.Npc then
+		local r = X.Npc(at.npc)
+		if r and r.instance then return r.instance end
+	end
+	if at.object and X.Object then
+		local r = X.Object(at.object)
+		if r and r.instance then return r.instance end
+	end
+	return nil
+end
+
 local function collect(ids, quest)
-	local p = { title = guideTitle(quest), signature = signature(ids), stops = {}, unplaced = {}, anywhere = {}, from = ns.PlayerPoint() }
+	local here = currentInstance()
+	local p = { title = guideTitle(quest), signature = signature(ids), instance = here, stops = {}, inside = {}, unplaced = {}, anywhere = {}, from = ns.PlayerPoint() }
 	local byKey = {}
 	for _, id in ipairs(ids) do
 		-- How it is done beyond its objectives (the Codex's `how`, our public
@@ -54,13 +76,21 @@ local function collect(ids, quest)
 			-- Called up where the player stands (an item's): a step first, no travel.
 			p.anywhere[#p.anywhere + 1] = { at = at, quests = { q } }
 		elseif at then
-			local key = table.concat({ at.npc and "npc" or "object", at.npc or at.object, at.map, at.x, at.y, at.f or "l" }, ":")
-			local stop = byKey[key]
-			if not stop then
-				stop = { key = key, at = at, inP = at, outP = at, deps = {}, quests = {} }
-				byKey[key], p.stops[#p.stops + 1] = stop, stop
+			local inst = enderInstance(at)
+			if not quest and (at.inside or inst) and (not here or inst ~= here) then
+				-- #5670: "Hand in your finished quests" skips turn-ins inside dungeons
+				-- unless the player is already in that dungeon; single-quest guides
+				-- (carried/<quest id>) still show the entrance when asked directly.
+				p.inside[#p.inside + 1] = { quest = q, at = at }
+			else
+				local key = table.concat({ at.npc and "npc" or "object", at.npc or at.object, at.map, at.x, at.y, at.f or "l" }, ":")
+				local stop = byKey[key]
+				if not stop then
+					stop = { key = key, at = at, inP = at, outP = at, deps = {}, quests = {} }
+					byKey[key], p.stops[#p.stops + 1] = stop, stop
+				end
+				stop.quests[#stop.quests + 1] = q
 			end
-			stop.quests[#stop.quests + 1] = q
 		else
 			p.unplaced[#p.unplaced + 1] = q
 		end
@@ -118,6 +148,19 @@ local function render(p, quest)
 		steps[#steps + 1] = { title = L["Hand-ins without a known location"], goals = unplaced,
 			note = #p.stops == 0 and L["None of these has a known place to hand it in."] or nil }
 	end
+	if #p.inside > 0 then
+		local target = steps[#steps]
+		if not target then
+			target = { title = p.title, goals = {} }
+			steps[1] = target
+		end
+		for _, item in ipairs(p.inside) do
+			local q, at = item.quest, item.at
+			local text = string.format(L["Turned in inside the dungeon: %s."], ns.Quoted(q.title))
+			if at.name and at.zone then text = join(text, string.format(L["%s: inside %s."], at.name, at.zone)) end
+			target.goals[#target.goals + 1] = { t = "note", text = join(text, q.how) }
+		end
+	end
 	if #steps == 0 then steps[1] = note(p.title, Handins.NotReady(quest)) end
 	if p.refining then
 		local warning = L["Refining the travel order. Travel times are estimates."]
@@ -131,7 +174,7 @@ local function render(p, quest)
 end
 
 local function same(plan, ids)
-	return plan and not plan.cancelled and plan.signature == signature(ids)
+	return plan and not plan.cancelled and plan.signature == signature(ids) and plan.instance == currentInstance()
 end
 
 function Handins.BuildGuide(quest)
@@ -232,8 +275,9 @@ ns.On("TAB_CLOSED", function(guideId)
 	if id then plans[id] = nil end
 end)
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", function()
+	local here = currentInstance()
 	for id, plan in pairs(plans) do
-		if not plan.from then plans[id] = nil end
+		if not plan.from or plan.instance ~= here then plans[id] = nil end
 	end
 	soon()
 end)
