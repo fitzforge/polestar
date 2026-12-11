@@ -686,7 +686,7 @@ GF.Part(function(GF)
 		-- A region row's whole sub-line, which the row may cut short to keep one line (a gathering step with no area
 		-- safe yet: "No safe water yet  ·  Zephras Isle from level 8").
 		if row.psSubTip then lines[#lines + 1] = { row.psSubTip, Theme.Color("textDim") } end
-		-- Super compact's dungeon goal: the detail its line leaves out (paintRow).
+		-- Super compact's goal on a dungeon's step or with Details on hover: the detail its line leaves out (paintRow).
 		if row.psSubAway then lines[#lines + 1] = { row.psSubAway, Theme.Color("textDim") } end
 		if goal.quest then
 			local title = UI.QuestTitle(goal.quest) or (goal.subjectKind == "quest" and goal.subject) or nil
@@ -1244,12 +1244,13 @@ GF.Part(function(GF)
 		end
 		local sub = UI.GoalSubline(goal, person.Where:IsShown() and person.psPlace and person.psPlace.map or nil, noParty, noMissing, noEscort, noFinder)
 		if goal.unavailable and noReason then sub = nil end
-		-- Super compact on a dungeon's step: the goal alone on its line, its dim detail ("Prerequisite quests first,
-		-- about 5 min.", "Starts the quest …", "Needed for …") in its tooltip (goalTooltip); the warnings stay on it.
+		-- Super compact on a dungeon's step, or with "Details on hover" (ui.minimalDetailTip): the goal alone on
+		-- its line, its dim detail ("Prerequisite quests first, about 5 min.", "Starts the quest …", "Needed
+		-- for …") in its tooltip (goalTooltip); the warnings stay on it.
 		local away
 		if minimal() and (sub or who) then
 			local E = Engine()
-			if E and E.GuideKind and E.GuideKind() == "dungeon" then
+			if ns.Get("ui.minimalDetailTip") or E and E.GuideKind and E.GuideKind() == "dungeon" then
 				away = sub
 				if who and not goal.unavailable then away = away and (who .. "  \194\183  " .. away) or who end
 				sub, who = nil, nil

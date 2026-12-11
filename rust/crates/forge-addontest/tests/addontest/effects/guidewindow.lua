@@ -101,6 +101,18 @@ return {
 				local p = rawget(firstRow(), "psPill")
 				return p and p.rim.psRound or false
 			end },
+		-- Super compact's Details on hover: a note on each of the step's goals, under the goal or in its tooltip.
+		["ui.minimalDetailTip"] = { with = { ["ui.minimal"] = true },
+			probe = function()
+				local notes = {}
+				for i = 1, 3 do local g = uistub.goal(3, i); notes[i] = g.note; g.note = "A detail line" end
+				uistub.update(); stub.advance(0.3)
+				local r = firstRow()
+				local out = { r.Sub:IsShown(), rawget(r, "psSubAway") or false }
+				for i = 1, 3 do uistub.goal(3, i).note = notes[i] end
+				uistub.update(); stub.advance(0.3)
+				return out
+			end },
 		-- Super compact's order: another tab's step 10 yd off (given, then put back) over the goal, or under it.
 		["ui.minimalOrder"] = { value = "notice,goal,here,journey,otherTab", with = { ["ui.minimal"] = true },
 			probe = function()

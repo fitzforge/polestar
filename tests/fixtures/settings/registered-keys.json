@@ -646,6 +646,7 @@
 	"ui.matchFont",
 	"ui.maxHeight",
 	"ui.minimal",
+	"ui.minimalDetailTip",
 	"ui.minimalOrder",
 	"ui.minimalPill",
 	"ui.newInForever",

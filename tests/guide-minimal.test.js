@@ -121,6 +121,29 @@ test('While you are here stays as plain text under the goal in super compact, fo
 	assert.equal(back.height, full.height, 'the window as it was');
 });
 
+test("super compact's Details on hover moves the line under the goal into its tooltip, only while it is on", () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'],
+		script: SCRIPT.replace('x = 60, y = 60 }', 'x = 60, y = 60, note = "By the farm fence" }').replace(/-- Up by the vermin[\s\S]*emit\(out\)/, `
+local function line()
+	stub.advance(0.5)
+	local r = GF.rows[1]
+	return { sub = r.Sub:IsShown() and r.Sub:GetText() or false, away = rawget(r, "psSubAway") or false }
+end
+local out = { full = line() }
+Polestar.Set("ui.minimal", true)
+out.mini = line()
+Polestar.Set("ui.minimalDetailTip", true)
+out.tip = line()
+Polestar.Set("ui.minimal", false)
+out.back = line()
+emit(out)`) }).emitted.at(-1);
+	const { full, mini, tip, back } = out;
+	assert.match(full.sub || '', /farm fence/, `the full window: the note under the goal ${JSON.stringify(full)}`);
+	assert.deepEqual([/farm fence/.test(mini.sub || ''), mini.away], [true, false], 'super compact, off by default: the line stays');
+	assert.deepEqual([tip.sub, /farm fence/.test(tip.away || '')], [false, true], 'on: the goal alone, the note in its tooltip');
+	assert.deepEqual([/farm fence/.test(back.sub || ''), back.away], [true, false], 'out of super compact the setting does nothing');
+});
+
 test('super compact shows no tabs in any tab style', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 Polestar.Set("guideWindow.tabStyle", "edge")
