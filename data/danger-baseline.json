@@ -1028,33 +1028,6 @@
 			"evidence": "route level 40.9; Tethis 43-43 x2; recordings (2026-11-11): done by 1 people at 41-41 (median 41), 0 people died within 60 yd, 1 abandoned"
 		},
 		{
-			"key": "forever/alliance/40-50/02-badlands.guide|collect 2880.1|over",
-			"guide": "forever/alliance/40-50/02-badlands.guide",
-			"goal": "collect 2880.1",
-			"kind": "over",
-			"title": "Witherbark villages",
-			"level": 43,
-			"mobs": [
-				"Hexed Larva 45-46 x7",
-				"Witch Doctor Ti'ik 49-49 x5"
-			],
-			"reason": "the necklaces drop from every Witherbark troll (43-45) around the villages; Witch Doctor Ti'ik (49) and his Hexed Larvae (45-46) keep to the western village's huts, and the step's heads-up says so (guide-fixes danger-hinterlands-43-witch-doctor-tiik)",
-			"evidence": "route level 43; Hexed Larva 45-46 x7, Witch Doctor Ti'ik 49-49 x5; recordings (2026-11-13): done by 1 (median 42.8), deaths 0, abandons 0"
-		},
-		{
-			"key": "forever/alliance/40-50/02-badlands.guide|collect 2880.1|pack",
-			"guide": "forever/alliance/40-50/02-badlands.guide",
-			"goal": "collect 2880.1",
-			"kind": "pack",
-			"title": "Witherbark villages",
-			"level": 43,
-			"mobs": [
-				"23 spawns 44+"
-			],
-			"reason": "the Witherbark villages are dense camps of 43-46 trolls by design; the necklaces drop from any of them at the villages' edges, and the step's heads-up keeps the player out of the witch doctor's huts",
-			"evidence": "route level 43; 23 spawns 44+; recordings (2026-11-13): done by 1 (median 42.8), deaths 0, abandons 0"
-		},
-		{
 			"key": "forever/alliance/40-50/05-the-hinterlands.guide|complete 2989|elite",
 			"guide": "forever/alliance/40-50/05-the-hinterlands.guide",
 			"goal": "complete 2989",
@@ -4775,19 +4748,6 @@
 			"evidence": "route level 41.8 (experimental route choices' model); Executioner Morg 46-46, Overlord Kilgar 46-46 x3, Twilight Enforcer 45-45; recordings (2026-11-15): done by 0 people, 9 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/40-50/01b-riverglades.guide|complete 94907|elite",
-			"guide": "forever/alliance/40-50/01b-riverglades.guide",
-			"goal": "complete 94907",
-			"kind": "elite",
-			"title": "The Twilight camps",
-			"level": 41.8,
-			"mobs": [
-				"Twilight Enforcer 45-45"
-			],
-			"reason": "the step's tip warns of Twilight Enforcer and how to keep clear.",
-			"evidence": "route level 41.8 (experimental route choices' model); Twilight Enforcer 45-45; recordings (2026-11-15): done by 0 people, 2 people died within 60 yd, 1 abandoned"
-		},
-		{
 			"key": "forever/alliance/40-50/01b-riverglades.guide|complete 94887|elite",
 			"guide": "forever/alliance/40-50/01b-riverglades.guide",
 			"goal": "complete 94887",
@@ -5535,19 +5495,6 @@
 			"evidence": "route level 45; Gul'gash 49-49; recordings (2026-11-15): done by 36 people (median level 43.62), 2 deaths, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/40-50/01b-riverglades.guide|collect 95261.1|pack",
-			"guide": "forever/alliance/40-50/01b-riverglades.guide",
-			"goal": "collect 95261.1",
-			"kind": "pack",
-			"title": "Finish the Beast Entrails",
-			"level": 45,
-			"mobs": [
-				"6 spawns 47+"
-			],
-			"reason": "a pack of mobs a level or two above the player near the work, at about level 45 by the level model now that the zone is part of the route; players do it (done by 49 people (median level 41.8), 0 deaths, 2 abandoned)",
-			"evidence": "route level 45; 6 spawns 47+; recordings (2026-11-15): done by 49 people (median level 41.8), 0 deaths, 2 abandoned"
-		},
-		{
 			"key": "forever/alliance/50-60/01-burning-steppes.guide|collect 4726.1|over",
 			"guide": "forever/alliance/50-60/01-burning-steppes.guide",
 			"goal": "collect 4726.1",
@@ -6258,19 +6205,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 45; Zaricotl 55-56; data change: points Zaricotl(3->24); recordings (2026-11-17): done by 25 (median 41.24), deaths 1, abandons 3"
-		},
-		{
-			"key": "forever/alliance/40-50/02-badlands.guide|kill 739.2|over",
-			"guide": "forever/alliance/40-50/02-badlands.guide",
-			"goal": "kill 739.2",
-			"kind": "over",
-			"title": "Agmond's End",
-			"level": 45,
-			"mobs": [
-				"Zaricotl 55-56 x2"
-			],
-			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
-			"evidence": "route level 45; Zaricotl 55-56 x2; data change: points Zaricotl(3->24); recordings (2026-11-17): done by 26 (median 40.88), deaths 2, abandons 3"
 		},
 		{
 			"key": "forever/alliance/40-50/02-badlands.guide|kill 739.2|rare",

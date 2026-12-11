@@ -2,7 +2,7 @@
 // Player-reported guide fixes for Alliance 30-60 leveling guides.
 // Shared helpers: tests/helpers/guides-reported.js.
 
-const { test } = require('node:test');
+const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -678,14 +678,14 @@ test("Alliance later Stranglethorn: Sin'Dall is a carried hunt, not a new camp t
 });
 
 
-// Insomniaq (#3722): the Taskmasters' search stayed on the surface ledges while four of their 24 places are in the
-// Slag Pit below (spawn heights 176-184 against 241-248 on the ledges). Fitz's pick: the pit is the loop's last stop,
-// with the lift named in the tip; the bounty stays a group choice.
-test('Culling the Competition: linked surface camps are a group choice, the Slag Pit the Taskmasters\' last stop (#3722); solo daggers come from the furnaces', { skip }, () => {
+// Insomniaq (#3722) + alliance-40-50 route rework: the Taskmasters' search keeps the surface ledges and Slag Pit as the
+// last stop, and solo daggers come from the furnaces; Culling the Competition (7729) now runs solo (non-elite 44-47
+// mobs) to replace the artificial Searing Gorge grinds.
+test('Culling the Competition: Slag Pit is the Taskmasters\' last stop (#3722); solo daggers come from the furnaces', { skip }, () => {
 	const list = goals('forever/alliance/40-50/06-searing-gorge.guide');
 	const bounty = list.filter(({ goal }) => goal.quest === 7729 && ['accept', 'kill'].includes(goal.t));
 	assert.equal(bounty.length, 3);
-	for (const { step } of bounty) assert.ok(step.when.some(p => p.k === 'group' && !p.neg && [p.q].flat().includes(7729)));
+	for (const { step } of bounty) assert.ok(!(step.when || []).some(p => p.k === 'group'));
 	const target = id => list.find(({ goal }) => goal.npc === id && (goal.quest === 7729 || goal.item === 10551));
 	for (const [id, radius, points] of [
 		[5846, 12, [[43.12, 40.38], [45.68, 39.66], [49.15, 39.93], [44.79, 51.93], [39.6, 50.8], [40.6, 53.6]]],
@@ -872,16 +872,14 @@ test('Alliance 30-40: the Sceptre of Light back to Azore on the first Desolace v
 
 
 // Route audit (2026-11-20): The Stone Circle (3444) rode from 40-50/04 to 50-60/03, which made a Broken Pillar detour for
-// it alone; the Un'Goro guide's flight to Gadgetzan stops at Ratchet for the circle and Marvon takes it on the ride
-// south to the Gaping Chasm.
-test('Alliance 40-50: The Stone Circle on the Un\'Goro guide\'s arrival, by Ratchet and the Broken Pillar', { skip }, () => {
+// alliance-40-50 route rework: The Stone Circle (3444) no longer bounces Theramore -> Ratchet -> Gadgetzan on
+// 07-un-goro-crater for a single click; it waits for 50-60/03-winterspring's Ratchet and Broken Pillar pass.
+test('Alliance 40-50: The Stone Circle skips the Ratchet bounce on 07-un-goro-crater and waits for 50-60/03', { skip }, () => {
 	const ug = goals(UN_GORO_ALLIANCE);
-	const flyR = at(ug, 'fly Ratchet', (g) => g.t === 'fly' && g.location === 'Ratchet');
-	const circle = at(ug, 'collect 10556', (g) => g.t === 'collect' && g.item === 10556);
-	const hand = at(ug, 'turnin 3444', is('turnin', 3444));
-	const chasm = at(ug, 'collect 8593', (g) => g.t === 'collect' && g.item === 8593);
-	assert.ok(flyR < circle && circle < hand && hand < chasm, 'Ratchet, the circle, then Marvon before the Gaping Chasm');
-	assert.ok(holdsQuest(ug[flyR].step, 3444), 'the Ratchet hop only with the quest');
+	assert.ok(!ug.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), 'no Theramore -> Ratchet detour');
+	assert.ok(!ug.some(({ goal }) => goal.quest === 3444), '3444 waits for 50-60/03');
+	const ws = goals('forever/alliance/50-60/03-winterspring.guide');
+	at(ws, 'turnin 3444 in 50-60/03', is('turnin', 3444));
 });
 
 
@@ -962,9 +960,9 @@ test('forever/alliance/40-50/01-stranglethorn-vale.guide: the swamp leg ends at 
 });
 
 
-// Fix round 2026-11-20 (Alliance 40-50 route review: five Booty Bay stops in about one level): the Bloodsail camp's
-// Snuff and Dizzy's eye and Scaring Shaky's gorilla giblets come from the camp and the hills just above it, so they are
-// one trip and one return to town, not town -> camp -> town -> gorillas -> town.
+// Fix round 2026-11-20 + alliance-40-50 route rework: the Bloodsail camp's Snuff and Dizzy's eye and Scaring Shaky's
+// gorilla giblets still share one Booty Bay return (now after the northern loop, hills -> camp -> town, so all level-41
+// targets are within +1).
 test('forever/alliance/40-50/01-stranglethorn-vale.guide: Bloodsail snuff and the Mistvale giblets on one trip, one Booty Bay return (route review 2026-11-20)', { skip }, () => {
 	const list = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	const stepOf = (what, pred) => list[at(list, what, pred)].s;
@@ -973,8 +971,9 @@ test('forever/alliance/40-50/01-stranglethorn-vale.guide: Bloodsail snuff and th
 	const back = stepOf('turnin 606', is('turnin', 606));
 	assert.equal(stepOf('turnin 587', is('turnin', 587)), back, 'Deeg on the same return as Shaky');
 	assert.equal(stepOf('turnin 576', is('turnin', 576)), back, 'Dizzy on the same return');
-	assert.ok(snuff < giblets && giblets < back, 'camp, hills, town');
-	assert.ok(!list.some(({ goal, s }) => s > snuff && s < back && goal.t === 'turnin'), 'no town stop between the camp and the hills');
+	const first = Math.min(giblets, snuff);
+	assert.ok(first < back && Math.max(giblets, snuff) < back, 'hills and camp before town');
+	assert.ok(!list.some(({ goal, s }) => s > first && s < back && goal.t === 'turnin'), 'no town stop between the hills and the camp');
 });
 
 
@@ -1148,52 +1147,46 @@ test('Alliance 20-30: no town stop for one quest where the route comes back anyw
 });
 
 
-// Flow review (2026-11-07): Alliance Stranglethorn 40-50 killed the Jungle Stalkers on a trip of their own after the
-// last Booty Bay stop and walked back north to Nesingwary for Raptor Mastery, though the jungle loop crosses their
-// slopes at the Cold Eye basilisks and the ride to the Rebel Camp passes Nesingwary's camp.
-test('forever/alliance/40-50/01-stranglethorn-vale.guide: flow re-order: Raptor Mastery with the Cold Eye basilisks, handed in at Nesingwary on the way to the Rebel Camp', { skip }, () => {
+// Flow review (2026-11-07) + alliance-40-50 route rework: Jungle Stalkers (40-41) run on the northern sweep right
+// after Sin'Dall and hand in at Nesingwary before the Rebel Camp and final Booty Bay stop so they stay within +1.
+test('forever/alliance/40-50/01-stranglethorn-vale.guide: flow re-order: Raptor Mastery handed in at Nesingwary on the way to the Rebel Camp', { skip }, () => {
 	const list = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	const stepOf = (what, pred) => list[at(list, what, pred)].s;
 	const stalkers = stepOf('the Jungle Stalkers (196)', (g) => g.t === 'kill' && g.quest === 196);
-	const lastTownHandoff = stepOf("Shaky's message", is('turnin', 607));
-	assert.ok(lastTownHandoff < stalkers && stalkers < stepOf('the north-west coast', (g) => g.t === 'collect' && g.quest === 611), 'hunt the stalkers on the northbound sweep, not on a return trip from the coast');
 	assert.ok(goals('forever/alliance/40-50/05-the-hinterlands.guide').some(({ goal }) => goal.t === 'collect' && goal.item === 3924), "Maury's foot on the level-48 Booty Bay stop");
 	const turnin = stepOf('turnin 196', is('turnin', 196));
+	assert.ok(stalkers < turnin, 'stalkers killed before Nesingwary turn-in');
 	assert.ok(turnin < stepOf('turnin 622', is('turnin', 622)), 'handed in on the way to the Rebel Camp');
 	assert.ok(turnin < stepOf('turnin 611', is('turnin', 611)), 'before the last Booty Bay stop');
 });
 
 
-// Flow review (2026-11-07): Alliance Stranglethorn 40-50 flew in to Darkshire 60 yards from Watchmaster Sorigal with
-// Vital Supplies and carried it to the next guide, whose Darkshire stop then took the Crate of Power Stones about
-// thirty steps before Nethergarde Keep: the crate lasts an hour. Fix round 2026-11-20: the swamp leg now ends at
-// Nethergarde from 40-50/01 and the Hinterlands guide no longer goes to the Blasted Lands, so the crate is never taken
-// at all (route-fixes skip); the report's point holds: no timed crate far from the keep.
-test('forever/alliance/40-50: flow re-order: Vital Supplies handed in at Darkshire on the way into the swamp, no Crate of Power Stones far from Nethergarde', { skip }, () => {
+// Flow review (2026-11-07) + alliance-40-50 route rework: Vital Supplies (1477) hands in at Darkshire on 40-50/01 and
+// takes Supplies for Nethergarde (1395) straight through the Swamp of Sorrows to Quartermaster Lungertz at Nethergarde
+// Keep (well within the 1-hour crate timer, zero detour).
+test('forever/alliance/40-50: flow re-order: Vital Supplies and Supplies for Nethergarde handed in on 01 swamp ride', { skip }, () => {
 	const stv = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	const s = (list, t, q) => list[at(list, `${t} ${q}`, is(t, q))].s;
 	assert.ok(s(stv, 'turnin', 1477) < s(stv, 'accept', 1398), 'handed to Sorigal before Watcher Biggs');
+	assert.ok(s(stv, 'accept', 1395) < s(stv, 'turnin', 1395), 'Supplies for Nethergarde accepted at Darkshire and handed in at Nethergarde Keep');
 	const hin = goals('forever/alliance/40-50/05-the-hinterlands.guide');
 	assert.ok(!hin.some(({ goal }) => is('turnin', 1477)(goal)), 'not carried into the next guide');
-	for (const [name, list] of [['01', stv], ['05', hin]]) assert.ok(!list.some(({ goal }) => is('accept', 1395)(goal)), `${name}: the hour-long crate is not taken`);
-	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8')).overrides;
-	assert.ok(rf.skip.some((e) => e.q === 1395 && e.faction === 'Alliance'), 'a route-fix skip says why');
+	assert.ok(!hin.some(({ goal }) => is('accept', 1395)(goal)), '05: no crate taken there');
 });
 
 
-// Flow review (2026-11-07): Alliance Feralas went back to Feathermoon after the southern mainland loop, then took the
-// boat out again for Lord Shalzaru on the Isle of Dread and back for his hand-in; the Groddoc livers waited for the
-// eastern loop, which walked back to the apes by Feral Scar Vale.
-test('forever/alliance/40-50/03-feralas.guide: flow re-order: Lord Shalzaru closes the southern loop, one Feathermoon visit, Groddoc livers by Feral Scar', { skip }, () => {
+// Flow review (2026-11-07) + alliance-40-50 route rework: Lord Shalzaru (47) runs at the end of Feralas after Darnassus
+// (hearth straight back to Feathermoon at 46+) so he is within +1; Rhapsody's Kalimdor Kocktail (1452) is dropped with
+// the early Hinterlands detour.
+test('forever/alliance/40-50/03-feralas.guide: flow re-order: Lord Shalzaru after the eastern loop and Darnassus; Zorbin giants left out', { skip }, () => {
 	const list = goals('forever/alliance/40-50/03-feralas.guide');
 	const stepOf = (what, pred) => list[at(list, what, pred)].s;
 	const relic = stepOf('the Mysterious Relic (2870)', (g) => g.t === 'collect' && g.quest === 2870);
 	assert.ok(relic > stepOf('the yeti hides (2821)', (g) => g.t === 'collect' && g.quest === 2821), 'after the yetis');
-	assert.ok(relic < stepOf('turnin 4127', is('turnin', 4127)), 'before the Feathermoon hand-ins');
-	assert.equal(stepOf('turnin 2870', is('turnin', 2870)), stepOf('turnin 4127', is('turnin', 4127)), 'one Feathermoon visit');
+	assert.ok(relic > stepOf('turnin 2972', is('turnin', 2972)), 'after the Darnassus hand-ins at 46+');
+	assert.ok(relic < stepOf('turnin 2870', is('turnin', 2870)), 'handed in at Feathermoon right after');
 	// Level tidy (0.4.0): Zorbin's giants (47-49, elite Striders around them) stay left out.
 	assert.ok(!list.some(({ goal }) => [7003, 7721].includes(goal.quest)), "Zorbin's giants are left out");
-	assert.equal(stepOf('the Groddoc livers', (g) => g.t === 'collect' && g.quest === 1452 && g.oi === 3), stepOf('the yeti hides (2821)', (g) => g.t === 'collect' && g.quest === 2821), 'the livers with the yetis');
 });
 
 
@@ -3173,24 +3166,24 @@ test(`${DESOLACE_SOUTH}: the Valley of Bones points away from the Shen'dralas el
 // Rut'theran, has its Wildkin Feathers picked up in the Hinterlands visit; the hearth is set in Ironforge. Since the
 // 0.4.0 fix round the Noxious Lair chain (Centipaar 48-50) is worked on the Un'Goro guide's Gadgetzan landing at about
 // 49.5, so Rise of the Silithid (162) goes to Gracina on the next Darnassus stop, at the end of the Burning Steppes guide.
-test('Tanaris and the Hinterlands (Alliance 45-48): Darnassus before the Hinterlands, the feathers in the Hinterlands, the hearth in Ironforge (0.4.0 audit)', { skip }, () => {
-	const tan = goals('forever/alliance/40-50/04-tanaris.guide');
-	const flyAub = at(tan, 'fly Auberdine', (g) => g.t === 'fly' && g.location === 'Auberdine');
-	for (const [t, q] of [['turnin', 2939], ['turnin', 3022], ['accept', 3661], ['turnin', 2972], ['turnin', 4267], ['accept', 3764]]) {
-		const i = at(tan, `${t} ${q}`, is(t, q));
-		assert.ok(i > flyAub, `${t} ${q} after the flight to Auberdine`);
-		assert.ok(i < at(tan, 'accept 2989', is('accept', 2989)), `${t} ${q} before Aerie Peak`);
+// alliance-40-50 route rework: Darnassus runs from Feathermoon in 03-feralas (hearthing back to Feathermoon), so
+// 04-tanaris flies Gadgetzan -> Theramore -> boat Menethil -> Southshore -> Aerie Peak without crossing to Auberdine.
+test('Feralas, Tanaris and the Hinterlands (Alliance 45-48): Darnassus before the Hinterlands, the feathers in the Hinterlands, the hearth in Ironforge (0.4.0 audit)', { skip }, () => {
+	const fer = goals('forever/alliance/40-50/03-feralas.guide');
+	const flyAub = at(fer, 'fly Auberdine', (g) => g.t === 'fly' && g.location === 'Auberdine');
+	for (const [t, q] of [['turnin', 2939], ['accept', 3661], ['turnin', 2972], ['turnin', 4267], ['accept', 3764]]) {
+		const i = at(fer, `${t} ${q}`, is(t, q));
+		assert.ok(i > flyAub, `${t} ${q} after the flight from Feathermoon`);
 	}
+	const tan = goals('forever/alliance/40-50/04-tanaris.guide');
+	assert.ok(!tan.some(({ goal }) => goal.t === 'fly' && goal.location === 'Auberdine'), 'no Gadgetzan -> Auberdine detour');
 	assert.ok(!tan.some(({ goal }) => goal.quest === 162), 'no Noxious Lair chain at about 47');
 	const ug = goals('forever/alliance/40-50/07-un-goro-crater.guide');
 	assert.ok(at(ug, 'accept 162', is('accept', 162)) >= 0, 'Rise of the Silithid taken on the Un\'Goro guide\'s Gadgetzan landing');
 	const bs = goals('forever/alliance/50-60/01-burning-steppes.guide');
-	// Since the 2026-11-20 fix pass Gracina takes it on the Felwood guide's Darnassus stop (the Burning Steppes guide's
-	// Darnassus trip is gone).
 	const fw = goals('forever/alliance/50-60/02-felwood.guide');
 	assert.ok(at(fw, 'turnin 162', is('turnin', 162)) > at(fw, 'Portal to Darnassus', (g) => g.t === 'goto' && /Darnassus/.test(g.text || g.label || '')), 'and handed to Gracina on the Felwood guide\'s Darnassus stop');
 	assert.ok(!bs.some(({ goal }) => goal.quest === 162), 'not on the Burning Steppes guide');
-	assert.ok(!tan.some(({ goal }) => goal.t === 'fly' && goal.location === 'Theramore'), 'no flight back to Theramore');
 	const hin = goals('forever/alliance/40-50/05-the-hinterlands.guide');
 	const feathers = at(hin, 'collect 10819', (g) => g.t === 'collect' && g.quest === 3661);
 	assert.ok(feathers < at(hin, 'turnin 2877', is('turnin', 2877)), 'the feathers before Aerie Peak');
@@ -3283,17 +3276,13 @@ test('Stranglethorn Vale (Alliance 40): the Bloodsail camp and the Wild Shore wa
 });
 
 
-// 0.4.0 route audit (R1, Riverglades): a player who takes the Riverglades from Thelsamar and comes back to the Feralas
-// guide at 43+ skips the Badlands guide, where Aerie Peak's flight path is learned. The Tanaris guide's way to Aerie Peak
-// flies there only with the flight path; without it, it flies to Southshore and rides north-east, and the flight path
-// is learned on arrival.
-test('Tanaris (Alliance 47): the way to Aerie Peak without its flight path, for Riverglades players (0.4.0 audit)', { skip }, () => {
+// 0.4.0 route audit (R1) + alliance-40-50 route rework: with the early Hinterlands detour removed from 02-badlands,
+// every player flies Menethil -> Southshore, hands in 1052/95786, rides to Aerie Peak, and learns Aerie Peak's flight path.
+test('Tanaris (Alliance 47): lands at Southshore and rides to Aerie Peak to learn its flight path (0.4.0 audit)', { skip }, () => {
 	const list = goals('forever/alliance/40-50/04-tanaris.guide');
-	const fly = list[at(list, 'fly Aerie Peak', (g) => g.t === 'fly' && g.location === 'Aerie Peak')];
-	assert.ok((fly.step.when || []).some((w) => w.k === 'taxi' && !w.neg), 'the flight needs the flight path');
-	const ss = list[at(list, 'fly Southshore', (g) => g.t === 'fly' && g.location === 'Southshore')];
-	assert.ok((ss.step.when || []).some((w) => w.k === 'taxi' && w.neg), 'Southshore for whoever lacks it');
-	assert.ok(list.some(({ goal }) => goal.t === 'getfp' && goal.location === 'Aerie Peak'), 'learned on arrival');
+	const ss = at(list, 'fly Southshore', (g) => g.t === 'fly' && g.location === 'Southshore');
+	const fp = at(list, 'getfp Aerie Peak', (g) => g.t === 'getfp' && g.location === 'Aerie Peak');
+	assert.ok(ss < fp, 'flies to Southshore then learns Aerie Peak on arrival');
 });
 
 
@@ -3488,27 +3477,22 @@ test('Alliance 50-60/01: the Broodling Essence step warns of the Malfunctioning 
 });
 
 
-// Bennistrov's and Visur's report (#2207): the Tanaris guide's Dunemaul Compound step grinds to 47.06, almost a level
-// for a player at 46.1. The gate stays (lower, the Thistleshrub Valley's level-50 quests and 48-50 mobs would come 3+
-// levels over); the step now says why, and the grind is on the level 45-46 Ogres at the compound's south end.
-test("Bennistrov's and Visur's report (#2207): the Dunemaul grind says why, and grinds on the safer ogres", { skip }, () => {
+// Bennistrov's and Visur's report (#2207) + alliance-40-50 route rework: the Dunemaul 47.06 grind is gone (Thistleshrub
+// Valley's quests already wait for 07-un-goro-crater), and the Dunemaul step keeps players on the safer south-end Ogres (45-46).
+test("Bennistrov's and Visur's report (#2207): Dunemaul Compound has no 47.06 grind and points to the safer Ogres", { skip }, () => {
 	const list = goals('forever/alliance/40-50/04-tanaris.guide');
-	const dune = list.find(({ goal }) => goal.t === 'level' && goal.level === 47 && goal.frac);
-	assert.ok(dune, 'the written grind at the compound');
-	assert.equal(dune.goal.grind, 5471, 'the grind on the Dunemaul Ogres (45-46), not the Brutes');
-	const text = JSON.stringify(dune.step);
-	assert.match(text, /Thistleshrub Valley/, 'why: the Thistleshrub Valley next');
-	assert.match(text, /Ogres \(45-46\)/, 'the safer ogres');
+	assert.ok(!list.some(({ goal }) => goal.t === 'level'), 'no written Dunemaul grind');
+	const dune = list[at(list, 'collect 278186', (g) => g.t === 'collect' && g.quest === 97530)];
+	assert.match(JSON.stringify(dune.step), /Ogres, 45-46/, 'the safer ogres');
 });
 
 
-// Route feel (0.4.0 audit): the boat from Auberdine lands below Rut'theran Village; the guide walked up to Daryn and
-// Erelas and then, before handing in, back down to Vesprystus for the flight path and up again (about 160 yd each way,
-// the hand-ins and Favored of Elune? some minutes later). The flight path is learned on the way up, first.
-test("Tanaris (Alliance 47): Rut'theran's flight path on the way up from the boat, then Daryn and Erelas (0.4.0 audit)", { skip }, () => {
-	const list = goals('forever/alliance/40-50/04-tanaris.guide');
+// Route feel (0.4.0 audit) + alliance-40-50 route rework: Rut'theran's flight path is learned on the way up from the
+// boat before Daryn and Erelas (now at the end of 03-feralas).
+test("Feralas (Alliance 46): Rut'theran's flight path on the way up from the boat, then Daryn and Erelas (0.4.0 audit)", { skip }, () => {
+	const list = goals('forever/alliance/40-50/03-feralas.guide');
 	const fp = at(list, "getfp Rut'theran", (g) => g.t === 'getfp' && g.location === "Rut'theran Village");
-	for (const [t, q] of [['turnin', 2939], ['turnin', 3022], ['accept', 3661]]) {
+	for (const [t, q] of [['turnin', 2939], ['accept', 3661]]) {
 		const i = at(list, `${t} ${q}`, is(t, q));
 		assert.ok(fp < i, `the flight path before ${t} ${q}`);
 		assert.notEqual(list[fp].s, list[i].s, `the flight path in its own step, before the ${t} ${q} stop`);
@@ -3629,8 +3613,7 @@ test('Alliance 40-50 reports: Jarl\'s spices bought before the hand-in (#1917), 
 	const buy = stv.findIndex(({ goal, s }) => goal.t === 'buy' && goal.item === 3713 && s === stv[hand].s);
 	assert.ok(buy >= 0 && stv[buy].s === stv[hand].s && buy < hand, 'the spices are bought on the Swamplight Manor step, before the hand-in');
 	const tan = goals('forever/alliance/40-50/04-tanaris.guide');
-	const ride = tan.find(({ goal }) => goal.t === 'goto' && /Rhapsody/.test(goal.text || goal.label || JSON.stringify(goal)));
-	assert.ok(ride && (ride.step.when || []).some((p) => p.k === 'onquest' && !p.neg && [p.q].flat().includes(1452)), 'the ride to Rhapsody only with 1452 in the log');
+	assert.ok(!tan.some(({ goal }) => goal.t === 'goto' && /Rhapsody/.test(goal.text || goal.label || JSON.stringify(goal))), 'no Rhapsody ride in Tanaris after removing 1452');
 	assert.ok(!tan.some(({ goal }) => goal.t === 'collect' && goal.quest === 2641), 'no trip to the pool at the end of Tanaris');
 	const pool = tan[at(tan, 'the Sandsorrow pool', (g) => g.quest === 992 && g.t === 'use')];
 	const tip = [pool.step.note, pool.step.tip].flat().filter(Boolean).join(' ');
@@ -4039,22 +4022,18 @@ test("forever/alliance/50-60/03-winterspring.guide: nepyanbin's report: Eridan's
 });
 
 
-// #4928 (mzry, Discord): 05-the-hinterlands does The Altar of Zul (2989) on its first step, `when onquest 2989`, for
-// a player who took it in the Tanaris guide. One who took it later, at Aerie Peak after Witherbark Cages, had that
-// step go by, and the Aerie Peak stop showed the hand-in at 0/1 with the arrow on Gryphon Master Talonaxe. The
-// hand-in (with Thadius Grimshade's accept) is now a step of its own after the other Aerie Peak hand-ins, with a copy
-// of the altar step right before it: whoever carries the quest then goes to the altar first.
+// #4928 (mzry, Discord) + alliance-40-50 route rework: Witherbark Cages (2988) now runs in 05-the-hinterlands
+// and opens The Altar of Zul (2989) right at Aerie Peak before the single Altar of Zul step, which runs before
+// turnin 2989 and accept 2990 so every player visits the altar before the hand-in.
 test('The Hinterlands (#4928): The Altar of Zul taken at Aerie Peak gets the altar before its hand-in', { skip }, () => {
 	const list = goals('forever/alliance/40-50/05-the-hinterlands.guide');
-	const altars = list.filter(({ goal }) => goal.t === 'complete' && goal.quest === 2989);
-	assert.equal(altars[0].s, 1, 'the first step still does the altar');
-	assert.ok(altars.every(({ step }) => holdsQuest(step, 2989)), 'every altar step is only for whoever carries the quest');
-	const hand = list[at(list, 'turnin 2989', is('turnin', 2989))];
-	const hands = list.filter(({ s }) => s === hand.s);
-	assert.deepEqual(hands.map(({ goal }) => `${goal.t} ${goal.quest}`), ['turnin 2989', 'accept 2990'], 'the hand-in and Thadius Grimshade are a step of their own');
-	assert.ok(altars.some(({ s }) => s === hand.s - 1), 'a copy of the altar step comes right before it');
-	const others = list[at(list, 'turnin 86616', is('turnin', 86616))];
-	assert.equal(others.s, hand.s - 2, 'after the other Aerie Peak hand-ins');
+	const acc = at(list, 'accept 2989', is('accept', 2989));
+	const altar = at(list, 'complete 2989', is('complete', 2989));
+	const hand = at(list, 'turnin 2989', is('turnin', 2989));
+	assert.ok(acc < altar && altar < hand, 'accept 2989 -> complete 2989 -> turnin 2989 run in order');
+	assert.ok(holdsQuest(list[altar].step, 2989), 'the altar step is gated on carrying 2989');
+	const hands = list.filter(({ s }) => s === list[hand].s);
+	assert.ok(hands.some(({ goal }) => goal.t === 'accept' && goal.quest === 2990), 'Thadius Grimshade (2990) follows turnin 2989');
 });
 
 
@@ -4068,4 +4047,96 @@ test("forever/alliance/50-60/01-burning-steppes.guide: Feeshy's report: Ravencre
 	const gate = step.when || [];
 	assert.ok(gate.some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(3451)), 'the hand-in waits for Signal for Pickup');
 	assert.ok(!gate.some((p) => p.k === 'has'), 'not for the flare gun in the bags');
+});
+
+describe('alliance-40-50 route rework', () => {
+	test('01-stranglethorn-vale: adds 1182/97420/1395/580 and runs northern loop before Bloodsail and gorillas', { skip }, () => {
+		const list = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
+		const kur = at(list, 'turnin 622', is('turnin', 622));
+		const gor = at(list, 'collect 606', (g) => g.t === 'collect' && g.quest === 606);
+		const pir = at(list, 'collect 576', (g) => g.t === 'collect' && g.quest === 576);
+		assert.ok(kur < gor && kur < pir, 'northern loop finishes before Gorilla hills and Bloodsail pirates');
+		at(list, 'accept 1182', is('accept', 1182));
+		at(list, 'turnin 97420', is('turnin', 97420));
+		at(list, 'accept 580', is('accept', 580));
+		const a1395 = at(list, 'accept 1395', is('accept', 1395));
+		const t1395 = at(list, 'turnin 1395', is('turnin', 1395));
+		assert.ok(a1395 < t1395, 'Supplies for Nethergarde runs Darkshire -> Nethergarde Keep');
+	});
+
+	test('01b-riverglades: removes level 44 grind, promotes 94885/96081/95267 solo, defers pirate wave 2 after Western Front', { skip }, () => {
+		const list = goals('forever/alliance/40-50/01b-riverglades.guide');
+		assert.ok(!list.some(({ goal }) => goal.t === 'level' && goal.level === 44), 'no level 44 grind hold');
+		const wf = at(list, 'turnin 94889', is('turnin', 94889));
+		const p2 = at(list, 'kill 95122', (g) => g.t === 'kill' && g.quest === 95122);
+		assert.ok(wf < p2, 'pirates wave 2 runs after Western Front');
+		at(list, 'turnin 94893', is('turnin', 94893));
+		at(list, 'turnin 96084', is('turnin', 96084));
+		at(list, 'turnin 95267', is('turnin', 95267));
+		at(list, 'accept 95219', is('accept', 95219));
+		at(list, 'accept 95296', is('accept', 95296));
+	});
+
+	test('02-badlands: cuts early Hinterlands detour, adds 712, pins 739 away from Zaricotl', { skip }, () => {
+		const list = goals('forever/alliance/40-50/02-badlands.guide');
+		assert.ok(!list.some(({ goal }) => goal.t === 'fly' && goal.location === 'Southshore'), 'no early Southshore/Aerie Peak detour');
+		assert.ok(!list.some(({ goal }) => goal.quest === 2880 || goal.quest === 2988), 'Witherbark quests moved to 05-the-hinterlands');
+		at(list, 'turnin 712', is('turnin', 712));
+		const k739 = list[at(list, 'kill 2893 (739)', (g) => g.t === 'kill' && g.quest === 739 && g.npc === 2893)];
+		assert.ok(k739.goal.y && k739.goal.y < 66, 'Stonevault Bonebreakers pinned to northern entrance');
+	});
+
+	test('03-feralas: takes 95219 and 2741 egg, runs Darnassus then Isle of Dread after Thalanaar', { skip }, () => {
+		const list = goals('forever/alliance/40-50/03-feralas.guide');
+		at(list, 'turnin 95219', is('turnin', 95219));
+		at(list, 'collect 8564 (Hippogryph Egg)', (g) => g.t === 'collect' && g.item === 8564);
+		const t2972 = at(list, 'turnin 2972', is('turnin', 2972));
+		const hearth = at(list, 'hearth Feathermoon Stronghold', (g) => g.t === 'hearth' && /Feathermoon/.test(g.location || g.home || g.text || JSON.stringify(g)));
+		const shalz = at(list, 'collect 2870', (g) => g.t === 'collect' && g.quest === 2870);
+		assert.ok(t2972 < hearth && hearth < shalz, 'Darnassus -> hearth Feathermoon -> Isle of Dread');
+	});
+
+	test('04-tanaris: cuts Auberdine/Darnassus cross-continent leg, adds 1183/1186/2741/97536/95753/2944/95296 chain, removes 47.06 grind', { skip }, () => {
+		const list = goals('forever/alliance/40-50/04-tanaris.guide');
+		assert.ok(!list.some(({ goal }) => goal.t === 'fly' && goal.location === 'Auberdine'), 'no Gadgetzan -> Auberdine detour');
+		assert.ok(!list.some(({ goal }) => goal.t === 'level'), 'no 47.06 Dunemaul grind');
+		at(list, 'turnin 1183', is('turnin', 1183));
+		at(list, 'turnin 2741', is('turnin', 2741));
+		at(list, 'turnin 97536', is('turnin', 97536));
+		at(list, 'turnin 95753', is('turnin', 95753));
+		at(list, 'accept 2944', is('accept', 2944));
+		at(list, 'turnin 95321', is('turnin', 95321));
+		at(list, 'turnin 1052', is('turnin', 1052));
+		at(list, 'accept 2880', is('accept', 2880));
+	});
+
+	test('05-the-hinterlands: runs Witherbark loop, 86615, 2944/580 coast, solo 348 and 594, and keeps Ironforge hearth', { skip }, () => {
+		const list = goals('forever/alliance/40-50/05-the-hinterlands.guide');
+		at(list, 'turnin 86615', is('turnin', 86615));
+		at(list, 'turnin 2880', is('turnin', 2880));
+		at(list, 'turnin 2988', is('turnin', 2988));
+		at(list, 'use 9328 (2944)', (g) => g.t === 'use' && g.quest === 2944);
+		at(list, 'turnin 580', is('turnin', 580));
+		at(list, 'turnin 594', is('turnin', 594));
+		const a348 = list[at(list, 'accept 348', is('accept', 348))];
+		assert.ok(!(a348.step.when || []).some((p) => p.k === 'group'), 'Stranglethorn Fever runs solo at 47-48');
+		at(list, 'sethome Ironforge', (g) => g.t === 'sethome' && /Ironforge/.test(g.location || g.home || g.text || JSON.stringify(g)));
+	});
+
+	test('06-searing-gorge: hearths to Ironforge, runs 7729 solo, removes artificial grinds', { skip }, () => {
+		const list = goals('forever/alliance/40-50/06-searing-gorge.guide');
+		const hearth = at(list, 'hearth Ironforge', (g) => g.t === 'hearth' && /Ironforge/.test(g.location || g.home || g.text || JSON.stringify(g)));
+		const fly = at(list, 'fly Thelsamar', (g) => g.t === 'fly' && g.location === 'Thelsamar');
+		assert.ok(hearth < fly, 'hearths to Ironforge before flying to Thelsamar');
+		assert.ok(!list.some(({ goal }) => goal.t === 'level'), 'no artificial group-compensation grinds');
+		const a7729 = list[at(list, 'accept 7729', is('accept', 7729))];
+		assert.ok(!(a7729.step.when || []).some((p) => p.k === 'group'), 'Culling the Competition (7729) runs solo');
+	});
+
+	test('07-un-goro-crater: cuts Ratchet bounce for 3444 and adds The Stone Watcher (2954)', { skip }, () => {
+		const list = goals('forever/alliance/40-50/07-un-goro-crater.guide');
+		assert.ok(!list.some(({ goal }) => goal.t === 'fly' && goal.location === 'Ratchet'), 'no Theramore -> Ratchet bounce');
+		assert.ok(!list.some(({ goal }) => goal.quest === 3444), '3444 deferred to 50-60/03-winterspring');
+		at(list, 'turnin 2954', is('turnin', 2954));
+	});
 });

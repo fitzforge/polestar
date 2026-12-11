@@ -28,18 +28,19 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # The guide ends in the crater (fix round 2026-11-20): the Burning Steppes guide now opens with the hearth to
 # Ironforge, where Priests and Mages take their Azshara class quests and train, and does Azshara at its end, so the
 # flight to Astranaar and the Priest and Mage detour through Ironforge, Menethil Harbor and Auberdine are gone from here.
-# The Stone Circle (3444, from Marvon at the Broken Pillar on 40-50/04) is finished here (fix pass 2026-11-20): the
-# flight from Theramore stops at Ratchet, whose circle stands on the hill beside the flight master, and Marvon takes it
-# on the ride south past the Broken Pillar to the Gaping Chasm: 4,900 XP at about 49.5 instead of a five-guide carry
-# and a Broken Pillar detour on 50-60/03, which keeps both steps for a character who arrives with the quest.
+# The Stone Circle (3444, from Marvon at the Broken Pillar on 40-50/04) now stays for 50-60/03-winterspring's Ratchet
+# and Broken Pillar pass instead of bouncing Theramore -> Ratchet -> Gadgetzan here for a single click.
+# The Borrower (2941) and The Super Snapper FX (2944) now run on 40-50/04-tanaris and 40-50/05-the-hinterlands; this
+# guide keeps a conditional Gadgetzan turn-in for characters arriving with 2941.
+# Added here: The Stone Watcher (2954, Uldum Pedestal just south of Thistleshrub Valley, non-combat).
 
 step Fly to Menethil Harbor
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
+  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
   fly "Menethil Harbor"
   zone Wetlands
 
 step Boat to Theramore
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
+  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
   zone Wetlands
   goto 5.13,63.61 "Boat to Theramore"
 
@@ -48,33 +49,8 @@ step Theramore
   tip Privateer Groy stands on the docks where the boat lands.
   turnin 623                          -- Privateer Groy
 
-step Fly to Ratchet
-  when onquest 3444
-  when !complete 3444
-  when taxi "Ratchet"
-  zone Dustwallow Marsh
-  tip Marvon's Stone Circle stands in Ratchet: fly there first, then on to Gadgetzan.
-  goto 67.5,51.2 "Theramore flight master"
-  fly "Ratchet"
-  zone The Barrens
-
-step The Stone Circle
-  when onquest 3444
-  when taxi "Ratchet"
-  zone The Barrens
-  tip The Stone Circle stands on the hill just south-west of the flight master.
-  collect 10556 quest 3444.1 @62.5,38.5 map 1413 -- Stone Circle
-
 step Fly to Gadgetzan
-  when complete 3444
-  zone The Barrens
-  goto 63.1,37.1 "Ratchet flight master"
-  fly "Gadgetzan"
-  zone Tanaris
-
-step Fly to Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
-  when !complete 3444
+  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
   zone Dustwallow Marsh
   goto 67.5,51.2 "Theramore flight master"
   fly "Gadgetzan"
@@ -83,22 +59,18 @@ step Fly to Gadgetzan
 # ---------------------------------------------------------------- Gadgetzan
 
 step Gadgetzan
+  when onquest 2941
   zone Tanaris
   tip The flight lands in Gadgetzan.
   turnin 2941
 
 step Marin Noggenfogger
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
+  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
   when !onquest 2605
   when !turnedin 2605
   zone Tanaris
   tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
   accept 2605                         -- Marin Noggenfogger
-
-step Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
-  when group 2944
-  accept 2944
 
 step The Noxious Lair
   zone Tanaris
@@ -121,8 +93,15 @@ step Thistleshrub Valley: kill these as you meet them
   kill 5485 quest 3362                -- Thistleshrub Rootshaper
   kill 5490 quest 3362                -- Gnarled Thistleshrub
 
+step The Stone Watcher
+  zone Tanaris
+  tip Ride south-east from Thistleshrub Valley to the Uldum Pedestal at the Valley of the Watchers (37.6,81.3): click the pedestal, listen to the Stone Watcher of Norgannon, and click the pedestal again.
+  accept 2954 object 142343           -- Uldum Pedestal
+  talk 7918 quest 2954.1 @37.6,81.3 map 1446 -- Stone Watcher of Norgannon
+  turnin 2954 object 142343           -- Uldum Pedestal
+
 step Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
+  skipto un-goro when !onquest 82,623,2605,2941,3362,5863
   tip Ride back north-east to Gadgetzan: Andi Lynn stands on the east side of town.
   turnin 5863                         -- Andi Lynn
   turnin 2605                         -- Marin Noggenfogger
@@ -131,12 +110,6 @@ step Gadgetzan
   turnin 2606                         -- Sprinkle
   turnin 82                           -- Alchemist Pestlezugg, inside
   accept 10                           -- Senior Surveyor Fizzledowser
-
-step Broken Pillar
-  when complete 3444
-  tip On the ride south, Marvon Rivetseeker's dig camp stands at the Broken Pillar: hand him the Stone Circle.
-  turnin 3444                         -- Marvon Rivetseeker
-  note Marvon's next task, Into the Depths, is inside the Sunken Temple: skip it.
 
 step The Gaping Chasm
   tip Ride south past the Broken Pillar to the Gaping Chasm, the Hazzali tunnels; Scrimshank's gear lies deep inside.
@@ -211,9 +184,14 @@ step Fire Plume Ridge and the eastern jungle
   tip Careful: the Living Blazes (54-55) walk the top of Fire Plume Ridge, and the Bloodpetal Flayers and Trappers (51-53) hold the jungle's south: take your crystals from the ridge's foot and your petals in the north.
   tip Shizzle's scales: the Fledgling Pterrordax (48-50) glide over the north-east of the jungle and the Young Diemetradons (49-50) graze beside them. There are only ten of those: the Diemetradons (51) on the jungle's western edge, a short way west of the Threshers, drop the scales too. They are a level over you: take them one at a time.
   collect 11316 quest 4141 @56.6,35.0 -- Bloodpetal, from the Lashers and Threshers
-  collect 11018 quest 3764 @56.6,35.0 -- Un'Goro Soil, from the Threshers and the dirt piles
   collect 11831 quest 4503 @57.7,35.3 -- Webbed Pterrordax Scale, Fledgling Pterrordax
   collect 11830 quest 4503 @57.7,35.3 -- Webbed Diemetradon Scale, Young Diemetradon
+
+step Un'Goro Soil
+  when onquest 3764
+  zone Un'Goro Crater
+  tip Pick up Un'Goro Soil from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47.
+  collect 11018 quest 3764 npc 6511 @56.6,35.0 -- Un'Goro Soil, from the Threshers and the dirt piles
 
 step Lakkari Tar Pits
   tip Crystal clusters stand all over the crater. The pits' Tar Lords (53-54) and the oozes around them (50-54) are over you: take the clusters on the jungle's north-eastern edge, among the Lashers and young beasts (48-50).
