@@ -981,3 +981,17 @@ for (const guide of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'fore
 		assert.ok(checked > 0, 'a riding trainer step');
 	});
 }
+
+// #5891, #5892, #5893: Weevil K'Neevil pet guide pointed to edge spots for Arbor Tarantula (STV) and Hay Weevil
+// (Arathi Highlands); updated to their denser Venture Co. Base Camp and Northfold Manor spawns.
+test("forever/collectibles/pets/weevil-k-neevil.guide: Arbor Tarantula and Hay Weevil use verified spawns (#5891, #5893)", { skip }, () => {
+	const steps = compiled('forever/collectibles/pets/weevil-k-neevil.guide').steps;
+	const arbor = steps.find((s) => /Arbor Tarantula/i.test(s.title));
+	const hay = steps.find((s) => /Hay Weevil/i.test(s.title));
+	assert.ok(arbor && hay, 'both bug steps exist');
+	const ag = arbor.goals.find((g) => g.t === 'use' && g.quest === 93176);
+	const hg = hay.goals.find((g) => g.t === 'use' && g.quest === 93176);
+	assert.ok(ag && hg, 'both steps have the Bug Catching Net use goal');
+	assert.deepEqual([ag.x, ag.y], [45.1, 19.5], 'Arbor Tarantula coords at 45.1, 19.5');
+	assert.deepEqual([hg.x, hg.y], [30.6, 28.4], 'Hay Weevil coords at 30.6, 28.4');
+});
