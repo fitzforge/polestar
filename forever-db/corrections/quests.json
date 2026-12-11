@@ -22254,7 +22254,7 @@
 		"set": {
 			"minRep": { "faction": 576, "value": 0 }
 		},
-		"source": [{ "kind": "in-game-check", "ref": "#5737, comment 7602223191" }],
+		"source": [{ "kind": "in-game-check", "ref": "#5737" }],
 		"note": "Ekkal offers Report to Rageroar once the character has reached Neutral with Timbermaw Hold."
 	},
 	"86757": {
