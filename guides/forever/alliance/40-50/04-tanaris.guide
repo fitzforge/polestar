@@ -113,7 +113,7 @@ step Steamwheedle Port
 
 step Gnomish Garbage
   zone Tanaris
-  tip On the ride west back toward Gadgetzan, use Jhordy's Crate of Radioactive Refuse five times out in the open desert, away from town and away from earlier dumps.
+  tip On the ride west back toward Gadgetzan, stop five times out in the open desert, away from town and away from earlier dump sites.
   use 278194 quest 97536.1 @59.7,26.5 map 1446 -- Crate of Radioactive Refuse
 
 step Noonshade Ruins: kill these as you meet them
