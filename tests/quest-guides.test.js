@@ -249,3 +249,91 @@ emit({ ready = QG.Ready(), frames = frames, compiled = #compiled, large = large,
 	assert.deepEqual(list(out.unwanted), [], 'sources with no quest compiled');
 	assert.deepEqual(list(out.crowded), [], 'large sources compiled after another in the same frame');
 });
+
+test('gossip, greeting and quest detail titles show a larger high-contrast parchment mark and restore cleanly', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua', 'stub_questlog.lua'],
+		before: `
+local ql = stub.questlog
+ql.quests[100] = { title = "Pre-quest", level = 10 }
+ql.quests[200] = { title = "A Very Long Quest Title That Wraps On Gossip", level = 12 }
+ql.quests[999] = { title = "Not In Any Guide", level = 15 }
+ql.log = { 100, 200, 999 }`,
+		addons: [{ name: 'Polestar', files: FILES }],
+		script: `${GUIDES}
+stub.login()
+local QG, E, ql = Polestar.QuestGuides, Polestar.Engine, stub.questlog
+QG.BuildNow()
+E.OpenTab("test/later", true)
+local tabs = E.GetTabs()
+for i = #tabs, 1, -1 do if tabs[i].guideId == "test/early" then E.CloseTab(i, true) end end
+
+-- Gossip: quest 100 is in open guide (sapphire), 200 is only in closed guide (umber), 999 has no mark.
+local gossip = ql.gossip({ { 100, level = 10 }, { 200, level = 12 }, { 999, level = 15 } })
+local gossipTexts = { gossip[1]:GetText(), gossip[2]:GetText(), gossip[3]:GetText() }
+
+-- Greeting: quest 100 open, 200 closed, 999 none.
+local greet = ql.greeting({ 100 }, { 200, 999 })
+local greetTexts = { greet[1]:GetText(), greet[2]:GetText(), greet[3]:GetText() }
+
+-- Quest detail (quest giver parchment): 100 marked, 200 marked, 999 unmarked.
+local detailOpen = ql.detail(100, false)
+local detailClosed = ql.detail(200, false)
+-- Non-title template leaves QuestInfoTitleHeader untouched.
+QuestInfo_Display(QUEST_TEMPLATE_MAP_REWARDS, QuestInfoFrame)
+local afterNoTitle = QuestInfoTitleHeader:GetText()
+local detailNone = ql.detail(999, false)
+-- Stone material uses dark-ground accent colour instead of parchment sapphire.
+ql.npcQuest = 100
+QuestInfo_Display(QUEST_TEMPLATE_DETAIL, QuestInfoFrame, nil, "Stone")
+local detailStone = QuestInfoTitleHeader:GetText()
+-- Back to parchment quest detail for restore test.
+local detailLog = ql.detail(100, true)
+
+-- Turning qol.questGuides off restores every title; turning it back on re-applies.
+Polestar.Set("qol.questGuides", false)
+local restored = { gossip[1]:GetText(), greet[1]:GetText(), QuestInfoTitleHeader:GetText() }
+Polestar.Set("qol.questGuides", true)
+local reapplied = { gossip[1]:GetText(), greet[1]:GetText(), QuestInfoTitleHeader:GetText() }
+
+emit({
+	gossip = gossipTexts,
+	greet = greetTexts,
+	detailOpen = detailOpen,
+	detailClosed = detailClosed,
+	afterNoTitle = afterNoTitle,
+	detailNone = detailNone,
+	detailStone = detailStone,
+	detailLog = detailLog,
+	restored = restored,
+	reapplied = reapplied,
+})`,
+	}).emitted;
+
+	const sapphire = /\|T[^|]*guides:16:16:0:0:64:64:0:64:0:64:20:76:173\|t$/;
+	const umber = /\|T[^|]*guides:16:16:0:0:64:64:0:64:0:64:73:63:53\|t$/;
+
+	assert.match(out.gossip[0], sapphire, 'open-guide gossip row gets 16px sapphire mark');
+	assert.match(out.gossip[1], umber, 'closed-guide long gossip row keeps 16px umber mark without dropping on wrap');
+	assert.doesNotMatch(out.gossip[2], /\|T/, 'non-guide gossip row stays unmarked');
+
+	assert.match(out.greet[0], sapphire, 'open-guide greeting row gets 16px sapphire mark');
+	assert.match(out.greet[1], umber, 'closed-guide greeting row gets 16px umber mark');
+	assert.doesNotMatch(out.greet[2], /\|T/, 'non-guide greeting row stays unmarked');
+
+	assert.match(out.detailOpen, sapphire, 'quest giver detail title gets 16px sapphire mark for open guide');
+	assert.match(out.detailClosed, umber, 'quest giver detail title gets 16px umber mark for closed guide');
+	assert.equal(out.afterNoTitle, out.detailClosed, 'templates without QuestInfo_ShowTitle leave the title alone');
+	assert.doesNotMatch(out.detailNone, /\|T/, 'non-guide quest detail title stays unmarked');
+	assert.match(out.detailStone, /\|T[^|]*guides:16:16:/, 'stone material still gets 16px mark');
+	assert.doesNotMatch(out.detailStone, sapphire, 'stone material uses dark-ground accent colour instead of parchment sapphire');
+	assert.match(out.detailLog, sapphire, 'quest log detail title gets 16px sapphire mark');
+
+	assert.doesNotMatch(out.restored[0], /\|T/, 'gossip title restored when setting turns off');
+	assert.doesNotMatch(out.restored[1], /\|T/, 'greeting title restored when setting turns off');
+	assert.equal(out.restored[2], '[10] Pre-quest', 'detail title restored cleanly, keeping QuestLevels prefix');
+
+	assert.match(out.reapplied[0], sapphire, 'gossip mark re-applied when setting turns back on');
+	assert.match(out.reapplied[1], sapphire, 'greeting mark re-applied when setting turns back on');
+	assert.match(out.reapplied[2], sapphire, 'detail title mark re-applied when setting turns back on');
+});
