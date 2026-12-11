@@ -32,10 +32,9 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # and Broken Pillar pass instead of bouncing Theramore -> Ratchet -> Gadgetzan here for a single click.
 # The Borrower (2941) and The Super Snapper FX (2944) now run on 40-50/04-tanaris and 40-50/05-the-hinterlands; this
 # guide keeps a conditional Gadgetzan turn-in for characters arriving with 2941.
-# Added here: The Stone Watcher (2954, Uldum Pedestal just south of Thistleshrub Valley, non-combat), plus The Northern
-# Pylon (4285) and The Eastern Pylon (4287) moved from 50-60/03-winterspring after turning in Crystals of Power (4284):
-# both are non-combat clicks along the northern/eastern rim, leaving The Western Pylon (4288) and Making Sense of It
-# (4321) for the second Un'Goro visit. Final top-up hold lowered to 49.5 to match 50-60/01's Azshara opening.
+# Added here: The Northern Pylon (4285) and The Eastern Pylon (4287) moved from 50-60/03-winterspring after turning in
+# Crystals of Power (4284): both are non-combat clicks along the northern/eastern rim, leaving The Western Pylon (4288)
+# and Making Sense of It (4321) for the second Un'Goro visit. Final top-up holds at level 50 for 50-60/01.
 
 step Fly to Menethil Harbor
   skipto un-goro when !onquest 82,623,2605,2941,3362,5863
@@ -95,13 +94,6 @@ step Thistleshrub Valley: kill these as you meet them
   collect 8428 x1 quest 2605          -- Laden Dew Gland
   kill 5485 quest 3362                -- Thistleshrub Rootshaper
   kill 5490 quest 3362                -- Gnarled Thistleshrub
-
-step The Stone Watcher
-  zone Tanaris
-  tip Ride south-east from Thistleshrub Valley to the Uldum Pedestal at the Valley of the Watchers (37.6,81.3): click the pedestal, listen to the Stone Watcher of Norgannon, and click the pedestal again.
-  accept 2954 object 142343           -- Uldum Pedestal
-  talk 7918 quest 2954.1 @37.6,81.3 map 1446 -- Stone Watcher of Norgannon
-  turnin 2954 object 142343           -- Uldum Pedestal
 
 step Gadgetzan
   skipto un-goro when !onquest 82,623,2605,2941,3362,5863
@@ -228,8 +220,8 @@ step Marshal's Refuge
   turnin 4285                         -- J.D. Collie, below ground
   turnin 4287                         -- J.D. Collie, below ground
 
-step Level 49.5
-  when level<49.5
-  tip Still short of level 49.5 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater.
+step Level 50
+  when level<50
+  tip Still short of level 50 after the refuge's hand-ins? Top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater.
   goto 56.6,35.0 map 1449 "Bloodpetal Thresher"
-  level 49.5 grind 6511                -- grind on Bloodpetal Thresher
+  level 50 grind 6511                  -- grind on Bloodpetal Thresher

@@ -9378,7 +9378,7 @@
 			{
 				"q": 93584,
 				"size": 3,
-				"why": "Mount Hyjal (Alliance, fix round 1, 0.4.0): the Blackthorne camps north-east of the Summit of Eternity hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60 elite) in the middle and Ghansurok (61 elite) on the ridge; one recorded player stopped at 1/10. Cult Closure, Twisted Tools, A Thorn in the Paw, Cleansing Winds and Paying Back the Pact (93584, 92533, 93407, 92017, 92169) are one group choice."
+				"why": "Mount Hyjal (both factions): the Blackthorne camps north-east of the Summit of Eternity hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60 elite) in the middle and Ghansurok (61 elite) on the ridge; one recorded player stopped at 1/10. Cult Closure, Twisted Tools, A Thorn in the Paw and Paying Back the Pact (93584, 92533, 93407, 92169) are one group choice; Cleansing Winds (92017) hunts level 58 non-elite hippogryphs and chimaeras on the slopes outside the camps and runs solo."
 			},
 			{
 				"q": 95427,
@@ -12883,8 +12883,13 @@
 				"issue": "-"
 			},
 			{
-				"q": 2954,
-				"reason": "Alliance 40-50 route rework: The Stone Watcher (4,700 XP, 21 Alliance turn-ins in recordings at 48-50): non-combat Uldum Pedestal event right south of Thistleshrub Valley on 40-50/07-un-goro-crater.",
+				"q": 95295,
+				"reason": "Alliance 40-50 route rework: I Know a Guy (320 XP, 106 completions in recordings): accepted from Friz Frazzlespark in 40-50/01b-riverglades beside 95296, handed to Caravaneer Ruzzgot in Booty Bay on 40-50/05-the-hinterlands.",
+				"issue": "-"
+			},
+			{
+				"q": 95322,
+				"reason": "Alliance 40-50 route rework: Get the Goods (2,350 XP, 128 trusted voters in recordings): Bloodsail Trunk at 29.9,71.1 right outside Booty Bay tunnel on 40-50/05-the-hinterlands' existing coast loop.",
 				"issue": "-"
 			},
 			{
@@ -18611,6 +18616,24 @@
 				"q": 712,
 				"guide": "forever/alliance/40-50/02-badlands",
 				"reason": "Study of the Elements: Rock (part 3) needs part 2 (711) from 30-40/06-badlands; a character starting at 40-50/02 without 711 is not offered it and does not redo the lower-level rock elementals.",
+				"issue": "-"
+			},
+			{
+				"q": 1137,
+				"guide": "forever/alliance/40-50/02-badlands",
+				"reason": "News for Fizzle follows Indurium (1108), accepted on 30-40/06-badlands and finished here at Agmond's End; a character starting at 40-50/02 without 1108 skips both steps.",
+				"issue": "-"
+			},
+			{
+				"q": 2989,
+				"guide": "forever/alliance/40-50/05-the-hinterlands",
+				"reason": "The Altar of Zul follows Witherbark Cages (2988), taken on 40-50/04-tanaris's Aerie Peak landing and completed here; a character starting at 40-50/05 without 2988 skips it.",
+				"issue": "-"
+			},
+			{
+				"q": 95322,
+				"guide": "forever/alliance/40-50/05-the-hinterlands",
+				"reason": "Get the Goods follows I Know a Guy (95295), taken from Friz Frazzlespark in 40-50/01b-riverglades; a character starting at 40-50/05 without 95295 skips Ruzzgot's steps.",
 				"issue": "-"
 			}
 		]
