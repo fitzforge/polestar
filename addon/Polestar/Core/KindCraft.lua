@@ -407,9 +407,9 @@ end
 -- title's, which names one race's start ("Chunk of Amber" is Teldrassil's). Only skill line `line`'s kinds: a paired
 -- gathering step's areas name both the veins and the herbs. `whole` (a paired step none of whose areas the character
 -- may roam yet: a later step in the step list): every area of the step and every kind they hold, whatever the rank,
--- so its line names its kinds as the current step's does rather than the title's one sentence. -> { name } (maybe
--- empty), { NodeData index } beside it
-local function nodeKinds(view, line, whole, only)
+-- so its line names its kinds as the current step's does rather than the title's one sentence. `cap`: the names kept
+-- (3). -> { name } (maybe empty), { NodeData index } beside it
+local function nodeKinds(view, line, whole, only, cap)
 	local N = ns.Nodes
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
 	if only then
@@ -458,7 +458,7 @@ local function nodeKinds(view, line, whole, only)
 	for _, i in ipairs(list) do
 		local name = N.KindName(i)
 		if name then out[#out + 1], ids[#out + 1] = name, i end
-		if #out == 3 then break end
+		if #out == (cap or 3) then break end
 	end
 	return out, ids
 end
@@ -615,6 +615,80 @@ function KC.AreaAction(goal, c)
 	return string.format(line == 182 and ns.L["Gather %s"] or ns.L["Mine %s"], words or andList(names))
 end
 
+-- The node kinds that grow underwater (NodeData's names): an area holding these alone is underwater.
+KC.UNDERWATER = { Stranglekelp = true }
+
+-- An area's own kinds, for its row and its tooltip (#5796: the step "Gather Silverleaf, … and Bruiseweed until 115"
+-- marked Gurubashi Arena Best, an area of Stranglekelp alone, underwater, and nothing on its row said so): the kinds
+-- of its `nodes` of skill line `line` (KC.Areas: its rows' verb's) the character gathers at its rank (every one
+-- while it gathers none of them yet), in NodeData's order (skill line, skill, name), the English client's veins as
+-- KC.GatherObject words them ("Copper and Tin Veins"); a paired step's (`pair`) the herbs, then the veins, as the
+-- guide's title; a water's pools, else the fish it gives (named once the client has them). Kept per area while the
+-- ranks stay. -> { words (three kinds, the rest counted), short (the first and how many more), all (every kind),
+-- underwater, label (what the kinds are: "Herbs") } | nil. In a block: the file's main chunk stays clear of Lua 5.1's
+-- local limit.
+do
+	local areaKindsOf = setmetatable({}, { __mode = "k" })
+	local PAIR_LINES, ONE = { 182, 186 }, {}
+	function KC.AreaKinds(line, c, pair)
+		local L = ns.L
+		if not (L and c and (line == 182 or line == 186 or line == 356)) then return nil end
+		ONE[1] = line
+		local lines = (pair and line ~= 356) and PAIR_LINES or ONE
+		local key = line
+		for _, l in ipairs(lines) do key = key * 1024 + ((C().GetSkillRank and C().GetSkillRank(l)) or 0) end
+		local had = areaKindsOf[c]
+		if had and had.key == key then return had.kinds end
+		local names, all, under, complete = {}, ns.Nodes and ns.Nodes.Kinds and ns.Nodes.Kinds() or {}, true, true
+		if c.nodes then
+			local en = not GetLocale or GetLocale():sub(1, 2) == "en"
+			local veins = en and #lines == 1 and line == 186
+			for _, l in ipairs(lines) do
+				local own, ids = nodeKinds(nil, l, false, c.nodes, 99)
+				if #own == 0 then own, ids = nodeKinds(nil, l, true, c.nodes, 99) end
+				for k, n in ipairs(own) do
+					local kind = all[ids[k]]
+					if l == 356 or not (kind and KC.UNDERWATER[kind.name]) then under = false end
+					if veins then veins = n:match("^(.-) Vein$") ~= nil end
+					names[#names + 1] = (en and l == 186) and plural(n) or n
+				end
+			end
+			-- Veins share the word: "Copper and Tin Veins".
+			if veins and #names > 1 and #names <= 3 then
+				for k, n in ipairs(names) do names[k] = n:match("^(.-) Veins$") end
+				names = { andList(names) .. " Veins" }
+			end
+		elseif line == 356 and type(c.items) == "string" then
+			under = false
+			for id in c.items:gmatch("%d+") do
+				local n = C().GetItemName and C().GetItemName(tonumber(id))
+				if n then
+					names[#names + 1] = n
+				else
+					-- Asked for: named on a later paint (not kept till then).
+					complete = false
+					if C().RequestItem then C().RequestItem(tonumber(id)) end
+				end
+			end
+		end
+		local kinds
+		if #names > 0 then
+			local words = #names <= 3 and andList(names) or string.format(L["%s, %s and %d more"], names[1], names[2], #names - 2)
+			local short = #names == 1 and names[1] or string.format(L["%s and %d more"], names[1], #names - 1)
+			-- Every kind, for the tooltip.
+			local all = #names <= 3 and words or string.format(L["%s and %s"], table.concat(names, ", ", 1, #names - 1), names[#names])
+			if under then
+				local u = L["%s, underwater"]
+				words, short, all = string.format(u, words), string.format(u, short), string.format(u, all)
+			end
+			local label = pair and L["Herbs and veins"] or line == 182 and L["Herbs"] or line == 186 and L["Veins"] or c.nodes and L["Pools"] or L["Fish"]
+			kinds = { words = words, short = short, all = all, underwater = under, label = label }
+		end
+		if complete then areaKindsOf[c] = { key = key, kinds = kinds } end
+		return kinds
+	end
+end
+
 -- What a gathering skill goal yields, the item its action row wears (never the profession's icon, which is the skill
 -- line's): the ore or herb its area (the arrow's, else the first) lists first, else the first item the step's title
 -- names, else what the skill gives at that level (the ore, herb or leather of that skill band; a fishing step names
@@ -751,6 +825,8 @@ end
 -- The gathering verb of a material's `gather` goal: the profession it takes ("mine", "skin", "herb", "fish",
 -- "disenchant"; another profession makes it: "make"), else "farm" (mobs drop it).
 local GATHER_LINE = { [186] = "mine", [393] = "skin", [182] = "herb", [356] = "fish", [333] = "disenchant" }
+-- The skill line whose kinds an area row names, by its verb (KC.AreaKinds).
+KC.KIND_LINE = { mine = 186, herb = 182, fish = 356 }
 local GATHER_SKILL = { mining = "mine", skinning = "skin", herbalism = "herb", fishing = "fish", enchanting = "disenchant" }
 function KC.GatherVerb(goal)
 	local w = type(goal.gather) == "table" and goal.gather or nil
@@ -816,6 +892,9 @@ function KC.Areas(s, gi, goal)
 		local line = goal.skillLine or (type(goal.gather) == "table" and goal.gather.skillLine)
 		verb = GATHER_LINE[line or 0] or KC.GatherVerb(goal)
 	end
+	-- Each area's own kinds (KC.AreaKinds), of the skill its rows count: its row and tooltip name them.
+	local kindLine = KC.KIND_LINE[verb]
+	for _, e in ipairs(list) do e.kinds = kindLine and KC.AreaKinds(kindLine, cands[e.i], v.pair) or nil end
 	-- `pair`: a paired gathering step's areas, which hold both skills' veins and herbs (Engine.AreaChoices).
 	return { verb = verb, pair = v.pair, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, out = out, what = item and itemName(item) or nil,
 		step = s, goalIndex = gi }
