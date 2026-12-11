@@ -2,7 +2,7 @@
 guide forever/horde/30-40/04-dustwallow-marsh
 title Dustwallow Marsh & Desolace
 faction Horde
-levels 36-38
+levels 36-37
 zone Dustwallow Marsh
 next forever/horde/30-40/05-arathi-highlands
 
@@ -178,7 +178,7 @@ step Swamp Eye Jarl
 
 step The Theramore Docks
   when onquest 1202
-  tip Optional: swim well south-east around Theramore Isle and come in from open water on the east side of the piers; stay off the piers and well away from the town (level 53-57 guards). Grab the Captain's Footlocker off the sea floor and swim straight back out, watching for Young Murk Threshers (40-41).
+  tip Optional: swim well south-east around Theramore Isle and come in from open water on the east side of the piers; stay off the piers and well away from the town (its guards are level 53-57). Grab the Captain's Footlocker off the sea floor and swim straight back out, watching for Young Murk Threshers (40-41). Careful: a death there is a long run back from the spirit healer.
   collect 5882 quest 1202.1 @71.5,51.2 map 1445 optional -- Underwater
 
 step Brackenwall Village
@@ -269,25 +269,25 @@ step Kormek's Hut
   tip North-east up the road to Kormek's Hut: Bibbly F'utzbuckle stands outside the hut. His ten Kodo Bones lie in the Kodo Graveyard, picked up on the way back on the southern loop.
   accept 5501                         -- Bibbly F'utzbuckle: Bone Collector
 
-step Khan Dez'hepah
+step Thunder Axe Fortress
   zone Desolace
-  tip East to Kolkar Village. Khan Dez'hepah (35) walks among the tents on the east side with Kolkar Battle Lords (32-33): clear around him, then pull him alone.
-  collect 6066 quest 1365 @73.8,49.3 map 1443
+  tip North up the road to Thunder Axe Fortress. Clear the middle of the largest building, then use the Demon Pick on the red Hand of Iruxos Crystal there. A Demon Spirit (37) comes out: kill it for the Demon Box.
+  use 14523 quest 5381.1 @55.0,26.7 map 1443 -- Demon Pick, on the Hand of Iruxos Crystal
+  collect 13542 quest 5381
 
 step Sargeron
   zone Desolace
-  tip North from Kolkar Village to Sargeron, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind.
+  tip East from Thunder Axe Fortress to Sargeron, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind.
   kill 4671 quest 97265.1             -- Hatefury Trickster
   kill 4675 quest 97265.2             -- Hatefury Hellcaller
   kill 4674 quest 97265.3             -- Hatefury Shadowstalker
   kill 4672 quest 97265.4             -- Hatefury Felsworn
   kill 4670 quest 97265.5             -- Hatefury Rogue
 
-step Thunder Axe Fortress
+step Khan Dez'hepah
   zone Desolace
-  tip West from Sargeron to Thunder Axe Fortress. Clear the middle of the largest building, then use the Demon Pick on the red Hand of Iruxos Crystal there. A Demon Spirit (37) comes out: kill it for the Demon Box.
-  use 14523 quest 5381.1 @55.0,26.7 map 1443 -- Demon Pick, on the Hand of Iruxos Crystal
-  collect 13542 quest 5381
+  tip South to Kolkar Village. Khan Dez'hepah (35) walks among the tents on the east side with Kolkar Battle Lords (32-33): clear around him, then pull him alone.
+  collect 6066 quest 1365 @73.8,49.3 map 1443
 
 step Ethel Rethor
   zone Desolace
@@ -296,10 +296,11 @@ step Ethel Rethor
 
 step Sar'theris Strand and Ranazjar Isle
   zone Desolace
-  tip North-west to the coast at Sar'theris Strand: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach, then swim out to Ranazjar Isle off its northern tip. Click the Serpent Statue to summon Lord Kragaru (38) and take the Book of the Ancients.
+  tip North-west to the coast at Sar'theris Strand: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water), then swim out to Ranazjar Isle off its northern tip. Click the Serpent Statue to summon Lord Kragaru (38) and take the Book of the Ancients.
   kill 4714 quest 6143.1
-  kill 4711 quest 6143.2
+  kill 4711 quest 6143.2 @37.0,21.9 map 1443
   kill 4712 quest 6143.3
+  use 15766 quest 6027.1 @28.2,6.7 map 1443 -- Gem of the Serpent, at the Serpent Statue on Ranazjar Isle
   collect 15803 quest 6027 @28.2,6.7 map 1443 -- Book of the Ancients, from Lord Kragaru at the Serpent Statue
 
 step Ethel Rethor
@@ -323,41 +324,47 @@ step Ghost Walker Post
   turnin 1365                         -- Felgur Twocuts
   accept 1366                         -- Felgur Twocuts: Centaur Bounty, from the Magram centaurs next
 
+step Valley of Spears
+  zone Desolace
+  tip West of Ghost Walker Post, the Maraudine centaurs hold the Valley of Spears; every Maraudine can drop a Carved Centaur Totem and an ear for Felgur's Centaur Bounty. Stay with the Scouts and Wranglers (36-38) at the valley's eastern edge; pull the Maulers and Windchasers (38-39) one at a time.
+  tip Careful: Khan Hratha and the Rock Worms (41-42, elite) hold the valley's north-western end with the Khan Guards and Marauders (39-40), and the Magram's village in the south-east has Necromancers (42-43): keep east of the arrow.
+  collect 254432 x5 quest 93225.1 @33.0,54.0 map 1443 -- Carved Centaur Totem
+  collect 6067 quest 1366 @33.0,54.0 map 1443 -- Centaur Ear
+
+step Ghost Walker Post
+  zone Desolace
+  tip Back east to Ghost Walker Post to hand in the ears and totems before heading south to Mannoroc Coven.
+  turnin 1366                         -- Felgur Twocuts
+  turnin 93225                        -- Gurda Wildmane
+
+step Kodo Graveyard
+  zone Desolace
+  tip South-west to the Kodo Graveyard: pick up ten Kodo Bones from the skeletons (leave the glowing Kodo Skulls alone).
+  collect 13703 x10 quest 5501 @47.4,57.8 map 1443 -- Kodo Bones on the ground
+
+step Kormek's Hut
+  zone Desolace
+  tip Short walk north-east to Bibbly F'utzbuckle at Kormek's Hut.
+  turnin 5501                         -- Bibbly F'utzbuckle
+
 step Portals of the Legion
   zone Desolace
-  tip South from Ghost Walker Post to Mannoroc Coven. The Hand of Iruxos opens the six portals' rings, and each releases a Demon Portal Guardian (38-39). Infernals, Doomguards and Burning Blade Summoners patrol near many portals and can join the fight.
+  tip South to Mannoroc Coven. The Hand of Iruxos opens the six portals' rings, and each releases a Demon Portal Guardian (38-39). Infernals, Doomguards and Burning Blade Summoners patrol near many portals and can join the fight.
   goto 52.0,78.0 "Mannoroc Coven"
   use 14547 quest 5581.1 @52.0,78.0
   complete 5581
 
 step The Valley of Bones
   zone Desolace
-  tip South-east of the coven, the bone fields of the Valley of Bones, at Desolace's southern edge: keep south of the Magram's village on the way. Use the Crate of Ghost Magnets at the arrow on the eastern rim to draw the Magrami Spectres (38-39) and fight them with your back to the rim, clear of the level 45 Magram Necrokhans further west.
-  use 15848 quest 6134.1 @66.0,92.0 map 1443
-  collect 15849 quest 6134 @66.0,92.0 map 1443 -- Ghost-o-plasm
+  tip South-east of the coven, the bone fields of the Valley of Bones, at Desolace's southern edge: keep south of the Magram's village on the way. Use the Crate of Ghost Magnets at the arrow to draw the Magrami Spectres (38-39): they come in numbers, so fight them with your back to the valley's edge. They drop the ghost-o-plasm.
+  tip Careful: Magram Necrokhans and Corpsefeeders (45, elite) walk the bone fields just west of the arrow, well above you: use the crate at the arrow, on the valley's eastern side, and pull the spectres away from them.
+  use 15848 quest 6134.1 @64.4,91.7 map 1443
+  collect 15849 quest 6134 @64.4,91.7 map 1443 -- Ghost-o-plasm
 
-step Magram Village
+step Hornizz Brimbuzzle
   zone Desolace
-  tip North from the Valley of Bones to the north-western edge of Magram Village. Work the Magram Scouts, Outrunners and Wranglers (32-34) along the edge for Centaur Ears and Carved Centaur Totems, clear of the Guardians and Necromancers further south.
-  collect 6067 quest 1366 @67.1,70.0 map 1443 -- Centaur Ear
-  collect 254432 x5 quest 93225.1 @67.1,70.0 map 1443 -- Carved Centaur Totem
-
-step Kodo Graveyard and Hornizz Brimbuzzle
-  zone Desolace
-  tip North-west to the Kodo Graveyard: pick up ten Kodo Bones from the skeletons (leave the glowing Kodo Skulls alone) and hand in Ghost-o-plasm at Hornizz's camp on the graveyard's western edge.
-  collect 13703 x10 quest 5501 @47.4,57.8 map 1443 -- Kodo Bones on the ground
+  tip North-west to the goblin camp on the west side of the Kodo Graveyard, back past Mannoroc Coven: keep west of the Magram's village.
   turnin 6134                         -- Hornizz Brimbuzzle
-
-step Ghost Walker Post
-  zone Desolace
-  tip East to Ghost Walker Post.
-  turnin 1366                         -- Felgur Twocuts
-  turnin 93225                        -- Gurda Wildmane
-
-step Kormek's Hut
-  zone Desolace
-  tip Short ride north-east to Bibbly F'utzbuckle at Kormek's Hut, then hearth back to Shadowprey Village.
-  turnin 5501                         -- Bibbly F'utzbuckle
 
 step Shadowprey
   zone Desolace

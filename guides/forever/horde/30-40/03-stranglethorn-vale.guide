@@ -2,7 +2,7 @@
 guide forever/horde/30-40/03-stranglethorn-vale
 title Stranglethorn Vale
 faction Horde
-levels 34-36
+levels 33-36
 zone Stranglethorn Vale
 next forever/horde/30-40/04-dustwallow-marsh
 
@@ -13,14 +13,14 @@ next forever/horde/30-40/04-dustwallow-marsh
 
 step Fly to Orgrimmar
   only !Druid
-  tip Fly from Gadgetzan to Orgrimmar.
+  tip Fly from Shadowprey Village to Orgrimmar.
   fly "Orgrimmar"
   zone Orgrimmar
 
 step Thunder Bluff
   only Druid
   zone Thunder Bluff
-  tip Fly from Gadgetzan to Thunder Bluff and train with Turak Runetotem on Elder Rise; fly on to Orgrimmar from there.
+  tip Fly from Shadowprey Village to Thunder Bluff and train with Turak Runetotem on Elder Rise; fly on to Orgrimmar from there.
   fly "Thunder Bluff"
   train class
 
@@ -161,7 +161,7 @@ step Nesingwary's camp
 
 step Stranglethorn Tigers and Panthers
   zone Stranglethorn Vale
-  tip Stranglethorn Tigers (32) roam the hills east of the camp toward the lake; Panthers (32) roam the clearings west and south-west of the camp.
+  tip Stranglethorn Tigers (32) roam the hills west of the camp and toward Lake Nazferiti; Panthers (32) roam the clearings west and south-west of the camp.
   kill 682 quest 186 @45,15 map 1434 era
   kill 736 quest 191
 
@@ -200,7 +200,7 @@ step Zimmix Sputterspark
   tip Careful: Bloodscalp Berserkers and Headhunters (36-37) and Witch Doctors (37, casters) hold the ruins north and west of Zimmix, close to the northern shipments (around 24.9,9.6): pick the shipments in the southern ruins by Zimmix first, and pull one at a time if you go north.
   accept 97329 @23.46,12.79           -- Zimmix Sputterspark
   collect 277953 quest 97328.1 @24.25,12.24 -- Stolen Shipments, in the ruins
-  collect 277957 quest 97329.1        -- Primitive Key, from the Bloodscalp Scouts, Hunters and Mystics
+  collect 277957 quest 97329.1 npc 699 @26.27,13.39 map 1434 -- Primitive Key, from the Bloodscalp Beastmasters and Scouts east of Zimmix
   turnin 97329
 
 step Escort Zimmix
@@ -248,25 +248,29 @@ step Fly to Grom'gol
   goto 26.8,77.0 "Booty Bay flight master"
   fly "Grom'gol"
 
-# ---------------------------------------------------------------- Vile Reef, Snapjaws and Mosh'Ogg
+# ---------------------------------------------------------------- Vile Reef and Snapjaws
 
 step The Vile Reef
   tip North-west of Grom'gol the Vile Reef lies under the water off the coast. The Tablet Shard rests on the sea floor by the sunken ruins; watch your breath and the murlocs.
   collect 4094 quest 629 @24.8,22.9   -- Underwater
 
-step Snapjaw Crocolisks and Mosh'Ogg camp
+step Snapjaw Crocolisks
   zone Stranglethorn Vale
-  tip East of Grom'gol, Snapjaw Crocolisks (35-36) line the river below the Mosh'Ogg hills; keep their skins for Drizzlik. Above them, the Mosh'Ogg ogres (35-37) hold the eastern camp: pull Brutes and Witch Doctors one at a time from the north-eastern edge, away from Roloch (38, rare) further south-west.
+  tip East of Grom'gol, Snapjaw Crocolisks (35-36) line the river below the Mosh'Ogg hills; keep their skins for Drizzlik.
   collect 4104 quest 577 @39.9,28.4
-  kill 1142 quest 569.1 @38.2,30.1 map 1434
-  kill 1144 quest 569.2 @38.2,30.1 map 1434
 
 step Grom'gol
   zone Stranglethorn Vale
-  tip Back to Grom'gol for the Vile Reef and Mosh'Ogg hand-ins before heading north to Zul'Kunda.
+  tip Back to Grom'gol for the Vile Reef hand-in before heading north to Zul'Kunda.
   turnin 629                          -- Kin'weelay
-  turnin 569                          -- Commander Aggro'gosh
   vendor nearest
+
+step Level 35
+  when level<35
+  zone Stranglethorn Vale
+  tip Zul'Kunda's Bloodscalp Headhunters and the Mosh'Ogg ogres ahead are 36-37. Still below 35 after the Vile Reef hand-in? Kill Elder Stranglethorn Tigers (34-35) north of Grom'gol until level 35.
+  goto 31.8,19.2 map 1434 "Elder Stranglethorn Tigers"
+  level 35 grind 1085                 -- grind on Elder Stranglethorn Tiger
 
 # ---------------------------------------------------------------- Ruins of Zul'Kunda
 
@@ -283,23 +287,26 @@ step Grom'gol
   turnin 596                          -- Kin'weelay
   vendor nearest
 
-# ---------------------------------------------------------------- Carnivorous Weeds, Shadowmaw and Sin'Dall
+# ---------------------------------------------------------------- Mosh'Ogg, Carnivorous Weeds, Shadowmaw and Sin'Dall
 
-step Carnivorous Weeds
+step Mosh'Ogg camp and Carnivorous Weeds
   zone Stranglethorn Vale
-  tip Just south-west of Grom'gol, Carnivorous Weeds (36-38) are rooted in the jungle: clear six for Gemmil's mother Nerrist.
-  kill 269175 quest 97453 @31.6,30.5 map 1434
+  tip East of Grom'gol, the Mosh'Ogg ogres (35-37) hold the eastern camp: pull Brutes and Witch Doctors one at a time from the north-eastern edge, away from Roloch (38, rare) further south-west. Carnivorous Weeds (36-38) grow in the jungle clearing just west of the camp, clear of the coastal elite crocolisk.
+  kill 1142 quest 569.1 @38.2,30.1 map 1434
+  kill 1144 quest 569.2 @38.2,30.1 map 1434
+  kill 269175 quest 97453 @35.7,27.3 map 1434
 
 step Shadowmaw Panthers and Tigresses
   zone Stranglethorn Vale
   tip South-east of Grom'gol, Shadowmaw Panthers (37-38) stalk the jungle south of the Mosh'Ogg hills; Stranglethorn Tigresses roam the same ground and drop the pristine fang. Careful: Shadowmaw Panthers (37-38) and Elder Shadowmaw Panthers (42-43) use Sneak while out of combat: pull one at a time along the western edge and leave the Elders alone.
-  collect 3838 quest 570.1 @36.0,34.0 map 1434
-  collect 3839 quest 570.2 @36.0,34.0 map 1434
-  kill 684 quest 192 @36.0,34.0 map 1434
+  collect 3838 quest 570.1 @40.3,31.7 map 1434
+  collect 3839 quest 570.2 @40.3,31.7 map 1434
+  kill 684 quest 192 @40.3,31.7 map 1434
 
 step Grom'gol
   zone Stranglethorn Vale
   tip Back to Grom'gol.
+  turnin 569                          -- Commander Aggro'gosh
   turnin 97453                        -- Nerrist, near the camp entrance
   turnin 570                          -- Far Seer Mok'thardin
   accept 572                          -- Far Seer Mok'thardin: for the Stranglethorn Vale & Swamp of Sorrows guide, at about 40
