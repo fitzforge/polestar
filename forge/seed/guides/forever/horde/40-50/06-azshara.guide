@@ -192,6 +192,7 @@ step Camp Mojache
   accept 3124
   accept 3128                         -- Witch Doctor Uzer'i, if you don't carry it yet: the materials come on this loop
   accept 3380
+  accept 4120                         -- Talo Thornhoof: the bears and wolves are in Felwood (50-60/02), handed in on 50-60/03's Camp Mojache stop
   accept 3063                           -- Talo Thornhoof: the Northspring harpies, at the far end of this loop
 
 step Talo Thornhoof

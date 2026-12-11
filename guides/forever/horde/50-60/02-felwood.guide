@@ -282,7 +282,8 @@ step Fly to Orgrimmar
 
 step Belgrom Rockmaul
   zone Orgrimmar
-  tip Belgrom is in the Valley of Honor, Zevrost in the Cleft of Shadow, and Jes'rimon in The Drag, upstairs in one of its tallest buildings.
+  tip Belgrom is in the Valley of Honor, Zevrost in the Cleft of Shadow, and Jes'rimon in The Drag, upstairs in one of its tallest buildings. Bind your hearthstone at Innkeeper Gryshka in the Valley of Strength so 50-60/04 can hearth straight back here from Thunder Bluff.
+  sethome "Orgrimmar"
   turnin 91531                        -- Belgrom Rockmaul
   turnin 91547                        -- Zevrost, the Cleft of Shadow
   turnin 3541 -- Jes'rimon, upstairs in The Drag
@@ -370,7 +371,9 @@ step Statue of Malorne
   accept 86612 object 661778 @42.0,47.3 -- Statue of Malorne
 
 step Irontree Woods
-  tip Follow the road north-east to Irontree Woods: Angerclaw Grizzlies and Felpaw Ravagers roam the woods and carry Kelek's organs. Maybess's Blood Amber comes from the Warpwood elementals inside Irontree Cavern, next.
+  tip Follow the road north-east to Irontree Woods: Angerclaw Grizzlies and Felpaw Ravagers roam the woods for Talo, and their organs are Kelek's. Maybess's Blood Amber comes from the Warpwood elementals inside Irontree Cavern, next.
+  kill 8957 quest 4120.1
+  kill 8961 quest 4120.2
   collect 277958 quest 86577.1        -- Putrescent Bear Organs, from the Angerclaw bears
   collect 277959 quest 86577.2 npc 8961 @52.7,27.5 map 1448 -- Putrescent Wolf Organs, from the Felpaw Ravagers in Irontree Woods
 

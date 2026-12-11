@@ -10,15 +10,15 @@ pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Hearthstone: no bind at Everlook: the Orgrimmar bind is kept for the hearth at the end of the guide.
-# Flow (2026-11-20): this guide starts where 50-60/02 ends, in the Timbermaw tunnel: Salfa -> Donova's accepts ->
-# Everlook (yetis, chimaeras, pinned to Rogue Ice Thistles 53-55 and Fledgling Chillwinds 53-55 west of Lake
-# Kel'Theril) -> Raging Owlbeasts and the Frostfire camps -> Donova -> Everlook -> fly to Splintertree Post ->
-# Felwood's southern hand-ins on one ride north (Ror, the Emerald Sanctuary, Winna's flasket at the Jadefire
-# moonwell, Bloodvenom Post, Winna's kitten) -> fly directly to Ratchet (Liv, Islen) -> fly Thunder Bluff (1000/1123,
-# Morrowgrain, Magatha). The cross-Kalimdor Bloodvenom -> Camp Mojache -> Gregan -> Shadowprey detour (4120, 3909/4041)
-# and the Thunder Bluff -> Ratchet -> Orgrimmar boomerang are gone. The older notes below describe the export.
-# Left out: A Little Luck (6606), A Strange One (6605), The Strength of Corruption (4120), The Videre Elixir (3909/4041:
-# avoids a 16-minute Bloodvenom -> Camp Mojache -> Gregan -> Shadowprey detour).
+# Flow (2026-12-11): this guide starts where 50-60/02 ends, in the Timbermaw tunnel: Salfa -> Donova's accepts
+# (including The Videre Elixir 3909) -> Everlook (yetis, chimaeras, pinned to Rogue Ice Thistles 53-55 and Fledgling
+# Chillwinds 53-55 west of Lake Kel'Theril) -> Raging Owlbeasts and the Frostfire camps -> Donova -> Everlook -> fly
+# to Splintertree Post -> Felwood's southern hand-ins on one ride north (Ror, the Emerald Sanctuary, Winna's flasket
+# at the Jadefire moonwell, Bloodvenom Post, Winna's kitten) -> fly Ratchet (Liv, Islen) -> fly Camp Mojache (Talo
+# 4120) -> Evoroot & Gregan Brewspewer (4041 Videre Elixir) -> Shadowprey Village -> fly Thunder Bluff (1000/1123,
+# Morrowgrain, Magatha). 50-60/04 then hearths straight to Orgrimmar (bound on 50-60/02), saving ~5.2m of flights
+# and eliminating the Thunder Bluff -> Ratchet -> Orgrimmar bounce while keeping all ~29.7k XP of 4120 + Linken.
+# Left out: A Little Luck (6606), A Strange One (6605).
 
 step Into Winterspring
   zone Winterspring
@@ -31,9 +31,10 @@ step Salfa
 step Donova Snowden
   tip Ride south from the tunnel: Donova camps among the steaming pools of Frostfire Hot Springs, in the west of the valley.
   turnin 3908 -- Linken's Training Sword
+  accept 3909                         -- The Videre Elixir: Gregan Brewspewer in Feralas at the end of this guide
   accept 5082
   turnin 980                          -- The New Springs, from Krakle in Un'Goro
-  note Leave The Videre Elixir (3909): it sends you all the way to northern Feralas for Gregan Brewspewer. Donova's next errand, Strange Sources, is at the mouth of Darkwhisper Gorge among level 59-60 elites: it waits for the last guide's Winterspring loop.
+  note Donova's next errand, Strange Sources, is at the mouth of Darkwhisper Gorge among level 59-60 elites: it waits for the last guide's Winterspring loop.
 
 step Winterspring
   zone Winterspring
@@ -218,7 +219,7 @@ step Winna Hazzard
 
 step Fly to Ratchet
   zone Felwood
-  tip Fly from Bloodvenom Post to Ratchet for Liv Rizzlefix and Islen Waterseer, then on to Thunder Bluff.
+  tip Fly from Bloodvenom Post to Ratchet for Liv Rizzlefix and Islen Waterseer, then south-west to Camp Mojache for Talo and Gregan.
   goto 34.4,53.9 "Bloodvenom Post flight master"
   fly "Ratchet"
   zone The Barrens
@@ -234,9 +235,37 @@ step Islen Waterseer
   accept 5159
   note Cleansed Water goes to the Emerald Sanctuary in Felwood: keep it for later.
 
-step Fly to Thunder Bluff
+# ---------------------------------------------------------------- Feralas
+
+step Fly to Camp Mojache
   zone The Barrens
   goto 63.1,37.1 "Ratchet flight master"
+  fly "Camp Mojache"
+  zone Feralas
+
+step Talo Thornhoof
+  when complete 4120
+  turnin 4120
+
+step Evoroot
+  when onquest 3909
+  tip The Evoroot grows inside a ruined building north of Gregan's camp, east of the harpies' Ruins of Ravenwind: climb in through the broken part of its wall.
+  tip Or the front door: Miblon Snarltooth guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall.
+  collect 11242 @44.5,10.2 map 1444
+
+step The Videre Elixir
+  when has 11242
+  tip Back south to Gregan. Keep the elixir and don't drink it yet: it kills you, and that is how you meet Gaeriyan by Gadgetzan later.
+  turnin 4041 direct -- Gregan Brewspewer
+  collect 11243 quest 3909.1            -- Videre Elixir, Gregan's reward
+
+step Desolace
+  zone Desolace
+  goto 21.6,74.0 "Shadowprey Village"
+
+step Fly to Thunder Bluff
+  zone Desolace
+  goto 21.6,74.0 "Shadowprey Village flight master"
   fly "Thunder Bluff"
   zone Thunder Bluff
 
