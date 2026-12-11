@@ -24397,6 +24397,23 @@
 				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
 			],
 			"issue": 3917
+		},
+		{
+			"id": "5890-mistvale-gorilla-loop",
+			"faction": "Horde",
+			"at": { "quest": 571, "goal": "collect", "item": 3862, "guide": "forever/horde/40-50/01-stranglethorn-vale" },
+			"rows": {
+				"before": [
+					"goto 32.01,59.82 map 1434 era r 22",
+					"goto 33.60,62.23 map 1434 era r 22"
+				]
+			},
+			"note": "The two Mistvale gorilla loops share the sinew goal. Their southern waypoints miss the northern clusters where Elder Mistvale Gorillas also drop the giblets for Scaring Shaky.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5890" },
+				{ "kind": "client", "ref": "forever-db/data/spawn.jsonl: Elder Mistvale Gorilla (1557), map 0, spawns 22 and 19" }
+			],
+			"issue": 5890
 		}
 	]
 }
