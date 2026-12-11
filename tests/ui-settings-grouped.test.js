@@ -152,7 +152,7 @@ test('the switch lays the open window out in groups and back, with the same rows
 	assert.ok(out.titles.some((t) => t.startsWith('Alerts & toasts › ')), `by page and tab: ${out.titles.join(' | ')}`);
 	assert.equal(out.back, 'Look › Arrow', 'closing the search comes back to the page it left');
 	assert.equal(out.stepped, 'Look › Theme', "RB runs on from Guide window's last tab into Theme");
-	assert.equal(out.steppedTab, 'Colour');
+	assert.equal(out.steppedTab, 'Skin');
 	assert.deepEqual(out.jumped, { title: 'Look › Guide window', tab: 'Window', shown: true }, "a jump to a setting opens its page's tab on its row");
 	assert.deepEqual(out.off, { layout: false, title: 'Guide window' }, 'switched off, the classic page on screen is back');
 });
@@ -553,10 +553,10 @@ test('a reference waiting on a switch in another tab shows the dependency line a
 		end
 		O.Select("trackers", L["Instances & XP"])
 		local own = lineFor("maps.instances") ~= nil
-		-- Map pins › Essentials › Numbered pins holds its switch in its header:
+		-- Map pins › Pins › Numbered pins holds its switch in its header:
 		-- off, the card folds to its pill and line, with no dependency line.
 		Polestar.Set("nav.upcomingPins", false)
-		O.Select("mappins", L["Essentials"])
+		O.Select("mappins", L["Pins"])
 		local pinsCard
 		for _, card in ipairs(O.view.cards) do
 			if card:IsShown() and card.psName == L["Numbered pins"] then pinsCard = card end

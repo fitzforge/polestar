@@ -32,7 +32,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_TINT = 0.22
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
-		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
+		local raised, clear = Theme.House("raised"), transparent()
 		-- Super compact (either bar): no panel; the heading is a dim line and the rows plain text (GF.LayoutHere).
 		local plain = GF.Minimal and GF.Minimal()
 		if plain then raised, clear = false, true end
@@ -168,7 +168,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.offs = {}
 
 	function GF.FillHere(E)
-		local list = E.GetWhileHereList()
+		-- Turned off (guideWindow.whileHere), the window lists none of it; the
+		-- arrow, the map and the toast still have the Engine's list, and a
+		-- timed quest's off-route line below stays.
+		local list = GF.On("whileHere") and E.GetWhileHereList() or {}
 		-- A guide whose kind has no quest rows here (a profession guide: Core/Guides.lua, GuideKinds) keeps
 		-- its own work and leaves out quests to take, do or hand in. `at`: each row's place in the Engine's
 		-- list, which Aim and Not now go by.
@@ -347,7 +350,14 @@ ns.UI.GuideFrame.Part(function(GF)
 			if self.psOff then return GF.HereOff(self.psOff, button) end
 			local E = Engine()
 			if not (E and self.psAt) then return end
-			if button ~= "RightButton" then return E.AimWhileHere(self.psAt) end
+			-- The line's goal leads the arrow, over a point picked by hand too (as a step goal's row, GF.AimGoal).
+			if button ~= "RightButton" then
+				if not E.AimWhileHere(self.psAt) then return end
+				local nav = ns.Nav
+				if nav and nav.ReleaseTarget then nav.ReleaseTarget() end
+				if GF.UpdateTargets then GF.UpdateTargets() end
+				return
+			end
 			local v = self.psView
 			local show = v and ns.QuestLogMenuItem and ns.QuestLogMenuItem(v.quest)
 			if not show or show.disabled then return E.DismissWhileHere(self.psAt) end

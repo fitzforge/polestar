@@ -27,5 +27,39 @@ return {
 		end },
 		-- Fold finished goals (#4450): the layout's answer whether done goals keep their rows in full mode.
 		["guideWindow.foldDone"] = function() return Polestar.UI.GuideFrame.Shows("done", false) end,
+		-- The Layout cards (Essentials), from Polestar's own layout: Atlas picked, the window drawn through it; a
+		-- right-click goes back to Default. Atlas installed as the release ships it: in the AddOns list, our skins'
+		-- folder's TOC naming its layout and preset card (ui-layout-card.rs), so the row has its card.
+		["Guide window:Layout"] = {
+			prepare = function()
+				stub.addons[#stub.addons + 1] = { name = "Polestar_Skins", title = "Polestar Skins" }
+				stub.addonMeta["Polestar_Skins"] = { ["X-Polestar-Layout"] = "atlas", ["X-Polestar-Layout-Preset"] = "atlas = Atlas" }
+				Polestar.Theme.SetLayout()
+			end,
+			probe = function() return { Polestar.Theme.LayoutId() or false, Polestar.UI.GuideFrame.Shows("done", false) } end,
+			cleanup = function() Polestar.Theme.SetLayout("atlas") end },
+		-- The Optional card: the step's Tough Wolf Meat made optional, on the card above the window, or back among the
+		-- window's goal rows. A goal's own fields change only with its step, which draws the window whole (the
+		-- layout's guideRender fills the card), so the window is drawn again after the change.
+		["guideWindow.optional"] = {
+			prepare = function()
+				uistub.goal(3, 4).optional = true
+				Polestar.UI.GuideFrame.Render()
+			end,
+			probe = function()
+				local GF = Polestar.UI.GuideFrame
+				local inWindow = false
+				for _, r in ipairs(GF.rows) do
+					if r:IsShown() and r.psGoal and r.psGoal.index == 4 then inWindow = true end
+				end
+				local s = _G.PolestarGuideFrameCards
+				local c = s and s.opt
+				local row = c and c:IsShown() and c.Rows[1]
+				return { inWindow, row and row:IsShown() and row._goal and row._goal.index or false }
+			end,
+			cleanup = function()
+				uistub.goal(3, 4).optional = nil
+				Polestar.UI.GuideFrame.Render()
+			end },
 	},
 }

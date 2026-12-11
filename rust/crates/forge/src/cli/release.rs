@@ -20,17 +20,21 @@ Building and releasing the addon (docs/RELEASING.md):
 
 forge release <command> --help shows the command's options. The changelog fragments: forge changelog.";
 
-const NOTES_USAGE: &str = "usage: forge release notes <x.y.z> [--root <dir>] [--out <dir>] [--since <tag>] [--release-ref <git ref>]
+const NOTES_USAGE: &str = "usage: forge release notes <x.y.z> [--root <dir>] [--out <dir>] [--since <tag>] [--release-ref <git ref>] [--discord-limit <n>]
 
 Writes the version's CHANGELOG.md section (## <x.y.z> (<date>)) as notes-<v>.md (GitHub: the players' and
 guide authors' entries), notes-curseforge-<v>.md (the players') and notes-discord-<v>.txt (posts of at
-most 2,000 characters), each paragraph and list item joined onto one line. Each starts with a
-[[REPLACE ...]] line for the intro, to replace before publishing.
+most 2,000 characters, or --discord-limit's, each filled before the next starts), each paragraph and
+list item joined onto one line. Each starts with a [[REPLACE ...]] line for the intro, to replace before
+publishing. Each \"Thank you\" line names the people the entries thank (\"(thanks Ann, #12)\") and the
+release's contributors (below: pull request authors and co-authors), as data/credits.json \"names\"
+shows them, never anyone in its \"exclude\" or a bot.
 
 The GitHub notes end with a \"## Contributors\" section tagging every GitHub login that contributed to
 THIS release, so GitHub lists them on it (and notifies them: read the list before publishing). Source:
 the commits from the previous release tag to the release ref, with the rules of the Guiding Stars page
-(forge release credits --help): authors of the pull requests merged into the range, folded into it
+(forge release credits --help): authors of the pull requests merged into the range (a merge commit
+\"Merge pull request #N\" of the range counts, one merged into a rollup branch too), folded into it
 (closed, cherry-picked with authorship kept) or open with their head in it (translators included);
 Co-authored-by accounts GitHub resolves; reporters of the issues the release closes whose report
 counts; people whose idea (data/credits.json \"ideas\") shipped in it. Never the maintainer, bots or
@@ -42,7 +46,9 @@ such section.
   --root <dir>         the checkout holding CHANGELOG.md (default: the one above here, else above the forge binary)
   --out <dir>          where to write (default <root>/dist/)
   --since <tag>        the previous release (default: the newest vX.Y.Z[.N] tag below <x.y.z>)
-  --release-ref <ref>  what the release ships (default: the tag v<x.y.z> when it exists, else HEAD)";
+  --release-ref <ref>  what the release ships (default: the tag v<x.y.z> when it exists, else HEAD)
+  --discord-limit <n>  the Discord posts' length, 1000 to 4000 characters (default 2000, Discord's limit
+                       without Nitro; 3900 for a Nitro account, with a margin)";
 
 const CREDITS_USAGE: &str = "usage: forge release credits [--root <dir>] [--release-ref <git ref>]
 
@@ -143,23 +149,36 @@ pub fn main() -> ExitCode {
 }
 
 fn notes(args: &[String]) -> Result<(), super::Fail> {
-	const VALUES: [&str; 4] = ["--root", "--out", "--since", "--release-ref"];
+	const VALUES: [&str; 5] = ["--root", "--out", "--since", "--release-ref", "--discord-limit"];
 	super::check_args(args, &VALUES, &[], 1).map_err(super::usage)?;
 	let [version] = positional(args, &VALUES).try_into().map_err(|_| super::usage("one version"))?;
 	if !forge_release::is_version(&version) {
 		return Err(super::usage(format!("\"{version}\" is not a version (x.y.z, x.y.z.hotfix or x.y.z-pre)")));
 	}
+	use forge_release::notes::{curseforge, discord, github, thank_you, DISCORD_LIMIT, DISCORD_MAX, DISCORD_MIN, PLACEHOLDER};
+	let limit = match opt(args, "--discord-limit") {
+		None => DISCORD_LIMIT,
+		Some(n) => n
+			.parse::<usize>()
+			.ok()
+			.filter(|n| (DISCORD_MIN..=DISCORD_MAX).contains(n))
+			.ok_or_else(|| super::usage(format!("--discord-limit \"{n}\" is not a number from {DISCORD_MIN} to {DISCORD_MAX}")))?,
+	};
 	let root = checkout(opt(args, "--root"))?;
 	let file = root.join("CHANGELOG.md");
 	let text = std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
 	let rel = forge_release::notes::release_section(&text, &version).ok_or_else(|| format!("CHANGELOG.md has no \"## {version} (<date>)\" section"))?;
 	let found = forge_release::contributors::collect(&root, &version, opt(args, "--since").as_deref(), opt(args, "--release-ref").as_deref())?;
 	let logins: Vec<String> = found.credits.iter().map(|c| c.login.clone()).collect();
+	let contributed: Vec<String> = found.credits.iter().filter(|c| c.contributed()).map(|c| c.login.clone()).collect();
+	let thanked = thank_you(&rel, &found.source, &contributed);
 	let out = opt(args, "--out").map_or_else(|| root.join("dist"), |o| forge_release::absolute(Path::new(&o)));
 	std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
-	use forge_release::notes::{curseforge, discord, github, PLACEHOLDER};
-	for (name, text) in [(format!("notes-{version}.md"), github(&rel, &logins)), (format!("notes-curseforge-{version}.md"), curseforge(&rel)), (format!("notes-discord-{version}.txt"), discord(&rel))]
-	{
+	for (name, text) in [
+		(format!("notes-{version}.md"), github(&rel, &thanked, &logins)),
+		(format!("notes-curseforge-{version}.md"), curseforge(&rel, &thanked)),
+		(format!("notes-discord-{version}.txt"), discord(&rel, &thanked, limit)),
+	] {
 		let file = out.join(name);
 		std::fs::write(&file, text).map_err(|e| format!("{}: {e}", file.display()))?;
 		println!("{}", file.display());

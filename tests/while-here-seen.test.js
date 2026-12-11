@@ -8,7 +8,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-const script = (body) => `
+const script = (body, pre = '') => `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.moveTo(1429, 42.5, 36.0)
@@ -18,6 +18,7 @@ Polestar.Set("behavior.suggestFrom", "test")
 -- Crier Goodman's round: three points about 200 yd apart (a map percent is 30 yd here).
 local SPAWNS = { [2198] = { { map = 1429, x = 42.6, y = 36.0 }, { map = 1429, x = 50.0, y = 36.0 }, { map = 1429, x = 35.0, y = 36.0 } } }
 Polestar.Codex.Npc = function(id) return SPAWNS[id] and { id = id, spawns = SPAWNS[id] } or nil end
+${pre}
 Polestar.RegisterGuide({ id = "test/lvl", pack = "test", title = "Leveling", category = "Leveling", minLevel = 1, maxLevel = 60,
 	steps = {
 		{ goals = { { t = "task", text = "Wait for the boat" } } },
@@ -53,7 +54,7 @@ function aimAt(q)
 end
 ${body}`;
 
-const run = (body) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(body) }).emitted[0];
+const run = (body, pre) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(body, pre) }).emitted[0];
 
 test("#5422: a giver who walks a long round is offered only while seen, and the arrow leads to where he was seen", () => {
 	const out = run(`
@@ -76,4 +77,22 @@ local wp = aimAt(1452)
 emit({ wp = wp or false, list = lines() })`);
 	assert.ok(out.wp, JSON.stringify(out.list));
 	assert.ok(Math.abs(out.wp.x - 42.5) < 0.5 && Math.abs(out.wp.y - 36.0) < 0.5, `the arrow at ${out.wp.x},${out.wp.y}, not at the spot at 80,80`);
+});
+
+// With Lookup off the patrol check reads no Codex that is not loaded (as the death helper, QoL/Death.lua): each
+// such read is a load (Codex.Npc loads the Codex first). Loaded by something else, it is read.
+test('#5422: with Lookup off the patrol check loads no Codex, and reads it once something else loaded it', () => {
+	const pre = `
+Polestar.Set("lookup.enabled", false)
+codexLoaded, loads = false, 0
+Polestar.Codex.IsLoaded = function() return codexLoaded end
+local npc = Polestar.Codex.Npc
+Polestar.Codex.Npc = function(id)
+	if not codexLoaded and debug.traceback():find("herePatrol", 1, true) then loads = loads + 1 end
+	return npc(id)
+end`;
+	const off = run(`emit({ loads = loads })`, pre);
+	assert.equal(off.loads, 0, 'not loaded for the patrol check');
+	const loaded = run(`emit({ shown = line(7494) ~= nil })`, `${pre}\ncodexLoaded = true`);
+	assert.equal(loaded.shown, false, 'loaded: a giver who walks a long round waits until he is seen');
 });

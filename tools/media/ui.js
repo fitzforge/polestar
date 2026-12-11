@@ -439,6 +439,21 @@ const GLYPHS = {
 		arc(13.4, 12, 4.4, -48, 48, 2.2),
 		arc(13.4, 12, 8.2, -50, 50, 2.2),
 	),
+	// A bell, its knob on top and its clapper under the rim: the alerts and
+	// toasts the guide puts up (the settings' Guide window tab on Alerts & toasts).
+	bell: union(
+		dot(12, 3.6, 1.4),
+		dot(12, 9.6, 5.8),
+		poly([[6.2, 9.6], [17.8, 9.6], [18.4, 15.2], [20, 17], [4, 17], [5.6, 15.2]]),
+		dot(12, 19.6, 2.1),
+	),
+	// A bin, its lid and handle over a tapered body with two slots: delete
+	// (a saved setup's card in the settings).
+	trash: union(
+		line(4.6, 6.6, 19.4, 6.6, 2.2),
+		polyline([[9.4, 6.6], [9.4, 3.8], [14.6, 3.8], [14.6, 6.6]], 2),
+		subtract(poly([[6.4, 9], [17.6, 9], [16.6, 20.6], [7.4, 20.6]]), union(line(10.2, 11.8, 10.2, 17.8, 1.6), line(13.8, 11.8, 13.8, 17.8, 1.6))),
+	),
 	// An eye: look through (the settings window's Peek).
 	eye: union(
 		subtract(sdf.intersect(dot(12, 21, 14), dot(12, 3, 14)), sdf.intersect(dot(12, 21, 12.1), dot(12, 3, 12.1))),

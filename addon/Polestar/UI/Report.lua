@@ -44,6 +44,12 @@ local LINE_MAX = 100
 local GOALS_MAX = 6
 local LEFT_OUT_MAX = 5
 local ERRORS_MAX = 3
+-- When shortening the Addons line to fit Discord, keep at least ADDONS_FLOOR
+-- bytes (the top quest, map and guide addons) before giving up higher-value
+-- optional details; only drop the line below ADDONS_MIN once nothing less
+-- useful remains.
+local ADDONS_FLOOR = 120
+local ADDONS_MIN = 20
 local SEP = " \194\183 "
 local UI_SEP = "  \194\183  "
 
@@ -130,7 +136,8 @@ local function versions()
 		local a, b = GetBuildInfo()
 		v, build = tostring(a or "?"), tostring(b or "?")
 	end
-	return cut((L["Polestar %s"]):format(polestarVersion()) .. SEP .. (L["client %s (%s)"]):format(v, build) .. SEP .. (GetLocale and GetLocale() or "?"))
+	local mode = (ns.LiteMode and ns.LiteMode()) and "Lite Mode" or "Full Mode"
+	return cut((L["Polestar %s"]):format(polestarVersion()) .. SEP .. (L["client %s (%s)"]):format(v, build) .. SEP .. mode .. SEP .. (GetLocale and GetLocale() or "?"), 120)
 end
 
 local function character()
@@ -601,7 +608,7 @@ local TO = "->"
 local RANK_SECTION = { behavior = 1, routePlan = 1, nav = 2, dungeons = 3, party = 3, gear = 5, qol = 6 }
 local RANK_KEY = {}
 for rank, keys in ipairs({
-	{ "qol.stepGossip", "qol.skipGossip", "qol.stepInteract", "qol.autoBind", "qol.flightAutoOpen", "qol.flightAutoTake",
+	{ "ui.mode", "qol.stepGossip", "qol.skipGossip", "qol.stepInteract", "qol.autoBind", "qol.flightAutoOpen", "qol.flightAutoTake",
 		"qol.buyGoals", "qol.restock", "qol.rewardAutoPick", "qol.rewardEquip", "qol.instantQuestText" },
 	{},
 	{ "qol.questDB", "qol.availableQuests", "qol.lowLevelQuests", "qol.questLevelWindow", "qol.turnInMarkers",
@@ -1012,56 +1019,62 @@ local function text(description, lines, spot, names, tail, note)
 end
 
 -- The detail lines a report too long for its place gives up, by index, in
--- the order they go: the packed settings, the goals other than the
--- window's current one, the two after it and the arrow's (the furthest
--- after it first, then the ones before it), the looks line, the settings
--- list (its last line first), the Packs line, the quest log, the errors but
--- the newest, the perf probe's lines but its first (its last line first),
--- the login times' lines but their first (their last first);
--- then, so even the longest description fits, the planned and hidden lines,
--- While here, Travel, Install, Routes, the perf probe's first line, the
--- login times' first line, the
--- Settings line and the newest error. Never the versions, the character,
--- the guide and the step, the current goal, Arrow, Where or the Errors
+-- two tiers:
+--   low   dropped before the Addons line is ever touched: the login times
+--         (detail lines last-to-first, then the first line), the perf probe
+--         (detail lines last-to-first, then its first line), the packed
+--         settings, the quest log, the Packs line, the looks line, the
+--         settings list (its last line first), and the goals other than the
+--         window's current one, the two after it and the arrow's (the
+--         furthest after it first, then the ones before it).
+--   high  kept while the Addons line can still be shortened down to
+--         ADDONS_FLOOR, then dropped in order before the Addons line is
+--         squeezed any further or removed: the planned and hidden lines,
+--         Left out here, walked gaps, Flight paths, While here, Travel, the
+--         errors but the newest, the Settings header, Install, Routes and
+--         the newest error.
+-- Never the versions, the character, the guide and the step, the current
+-- goal (with the next two and the arrow's), Arrow, Where or the Errors
 -- header: the lines the Discord bot finds the rest by and a fix starts from.
 local function cutOrder(details)
-	local kinds, order = details.kinds, {}
-	local function all(kind, from, to, step)
+	local kinds, low, high = details.kinds, {}, {}
+	local function all(into, kind, from, to, step)
 		local list = {}
 		for i = 1, #details.lines do if kinds[i] == kind then list[#list + 1] = i end end
 		from, to = from or 1, to or #list
 		if from < 0 then from = #list + from + 1 end
 		if to < 0 then to = #list + to + 1 end
-		for j = from, to, step or 1 do order[#order + 1] = list[j] end
+		for j = from, to, step or 1 do into[#into + 1] = list[j] end
 	end
-	all("settingcode")
+	all(low, "login", -1, 2, -1)
+	all(low, "login", 1, 1)
+	all(low, "perf", -1, 1, -1)
+	all(low, "perfhead")
+	all(low, "settingcode")
+	all(low, "questlog")
+	all(low, "packs")
+	all(low, "settinglooks")
+	all(low, "settinglist", -1, 1, -1)
 	local g = details.goals
 	if g and g.last >= g.first then
 		local live = g.current or g.first
 		local keep = { [live] = true, [live + 1] = true, [live + 2] = true }
 		if g.arrow then keep[g.arrow] = true end
-		for i = g.last, live + 1, -1 do if not keep[i] then order[#order + 1] = i end end
-		for i = g.first, live - 1 do if not keep[i] then order[#order + 1] = i end end
+		for i = g.last, live + 1, -1 do if not keep[i] then low[#low + 1] = i end end
+		for i = g.first, live - 1 do if not keep[i] then low[#low + 1] = i end end
 	end
-	all("settinglooks")
-	all("settinglist", -1, 1, -1)
-	all("packs")
-	all("questlog")
-	all("error", 1, -2)
-	all("perf", -1, 1, -1)
-	all("login", -1, 2, -1)
-	all("planned", -1, 1, -1)
-	all("leftout", -1, 1, -1)
-	all("flights")
-	all("whilehere")
-	all("travel")
-	all("install")
-	all("routes")
-	all("perfhead")
-	all("login", 1, 1)
-	all("settings")
-	all("error", -1, -1)
-	return order
+	all(high, "planned", -1, 1, -1)
+	all(high, "leftout", -1, 1, -1)
+	all(high, "walked")
+	all(high, "flights")
+	all(high, "whilehere")
+	all(high, "travel")
+	all(high, "error", 1, -2)
+	all(high, "settings")
+	all(high, "install")
+	all(high, "routes")
+	all(high, "error", -1, -1)
+	return low, high
 end
 
 -- The detail lines without the ones in `gone`; goals left out are counted
@@ -1086,49 +1099,107 @@ local function keptLines(details, gone)
 	return out
 end
 
--- Fits the report in `fits`: gives up the log's oldest lines (`tail`,
--- when given), then shortens the Addons line (`names`, when given), then
--- gives up the detail lines in cutOrder's order, adding `note` as the
--- block's last line once anything went. The description is never cut.
-local function fitted(description, details, spot, names, tail, note, fits)
-	local lines, n, cutAny = details.lines, names and #names or 0, false
+-- On Discord, the login block is compacted to at most its first line even
+-- when the report fits: the full breakdown stays in /polestar perf login
+-- and the GitHub link.
+local function extraLoginLines(details)
+	local gone, seen = {}, false
+	for i = 1, #details.lines do
+		if details.kinds[i] == "login" then
+			if seen then gone[i] = true else seen = true end
+		end
+	end
+	return gone
+end
+
+-- Fits the report in `fits`: starts without any lines pre-omitted in
+-- `omitted` (without marking the report trimmed), then gives up the log's
+-- oldest lines (`tail`, when given), then cutOrder's low-value details,
+-- then shortens the Addons line (`names`, when given, quest/map/guide addons
+-- first) down to ADDONS_FLOOR, then gives up cutOrder's higher-value
+-- optional details (giving any newly freed room back to the Addons line),
+-- and only after every optional detail is gone shortens or drops the Addons
+-- line. Adds `note` as the block's last line once anything was trimmed. The
+-- description is never cut.
+local function fitted(description, details, spot, names, tail, note, fits, omitted)
+	local gone = {}
+	if omitted then
+		for i in pairs(omitted) do gone[i] = true end
+	end
+	local lines = next(gone) and keptLines(details, gone) or details.lines
+	local n, cutAny = names and #names or 0, false
+	local report
 	local function build()
 		return text(description, lines, spot, n > 0 and cut(names, n) or nil, tail, cutAny and note or nil)
 	end
-	local report = build()
+	local function drop(list)
+		local dropped = false
+		for k = 1, #list do
+			if fits(report) then break end
+			if not gone[list[k]] then
+				gone[list[k]] = true
+				cutAny = true
+				dropped = true
+				lines = keptLines(details, gone)
+				report = build()
+			end
+		end
+		return dropped
+	end
+	local function shortenAddons(floor)
+		if not names then return end
+		n = #names
+		report = build()
+		while not fits(report) and n > floor do
+			local nextN = n - max(1, length(report) - R.TEXT_MAX)
+			if nextN < floor then nextN = floor end
+			n = nextN
+			cutAny = true
+			report = build()
+		end
+	end
+	report = build()
 	while not fits(report) and tail and #tail > 0 do
 		table.remove(tail, 1)
 		cutAny = true
 		report = build()
 	end
-	while not fits(report) and n > 0 do
-		n = n - (length(report) - R.TEXT_MAX)
-		-- Shorter than 20 bytes it names hardly an addon: the line goes.
-		if n < 20 then n = 0 end
-		cutAny = true
-		report = build()
+	local low, high = cutOrder(details)
+	if not fits(report) then drop(low) end
+	local floor = names and min(#names, ADDONS_FLOOR) or 0
+	if not fits(report) and names and n > floor then shortenAddons(floor) end
+	if not fits(report) then
+		local dropped = drop(high)
+		-- Dropping a higher-value detail line can free more room than
+		-- ADDONS_FLOOR: give it back to the Addons line rather than leaving
+		-- it cut at the floor.
+		if dropped and fits(report) and names and n < #names then shortenAddons(floor) end
 	end
-	local order, gone = cutOrder(details), {}
-	for k = 1, #order do
-		if fits(report) then break end
-		gone[order[k]] = true
+	while not fits(report) and n > 0 do
+		n = n - max(1, length(report) - R.TEXT_MAX)
+		-- Shorter than ADDONS_MIN bytes it names hardly an addon: the line goes.
+		if n < ADDONS_MIN then n = 0 end
 		cutAny = true
-		lines = keptLines(details, gone)
 		report = build()
 	end
 	return report
 end
 
 -- With no other addons there is no Addons line. The report fits one
--- Discord message (R.TEXT_MAX): past it the log's oldest lines go first,
--- then the Addons line is shortened, then the details go in cutOrder's
--- order, and the block's last line says the report was trimmed.
+-- Discord message (R.TEXT_MAX), keeping at most one Login line even when
+-- it fits: past R.TEXT_MAX the log's oldest lines go first, then cutOrder's
+-- low-value details (login, perf, packed settings, quest log, packs, looks,
+-- settings list, extra goals), then the Addons line is shortened (quest,
+-- map and guide addons first) down to ADDONS_FLOOR, then cutOrder's
+-- higher-value details go, and only after all of those can the Addons line
+-- be shortened further or removed; the block's last line says the report
+-- was trimmed.
 function R.Text(description, details, spot)
 	local names = #details.names > 0 and table.concat(details.names, ", ") or nil
 	local tail = {}
 	for i, line in ipairs(details.tail or {}) do tail[i] = line end
 	return fitted(description, details, spot, names, tail, L["(trimmed to fit Discord)"],
-		function(report) return length(report) <= R.TEXT_MAX end)
+		function(report) return length(report) <= R.TEXT_MAX end, extraLoginLines(details))
 end
 
 local function encode(s)
@@ -1145,7 +1216,7 @@ local function addonsHead(n)
 end
 
 -- The addons field: every addon when they fit in `room` characters of the
--- link, else a line that counts them and as many as fit, in their order.
+-- link, else a line that counts them and as many as fit, in list order.
 local function addonsField(list, room)
 	local all = table.concat(list, "\n")
 	if #encode(all) <= room then return all end

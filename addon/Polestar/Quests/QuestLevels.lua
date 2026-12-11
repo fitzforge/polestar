@@ -325,7 +325,7 @@ end
 -- On with the setting, off while Polestar is hidden: off puts back the text
 -- Polestar changed.
 local function wanted()
-	return ns.Get("qol.questLevels") and not ns.Hidden() and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.questLevels") and not ns.Hidden() and true or false
 end
 
 local function sync()
@@ -352,6 +352,10 @@ ns.On("POLESTAR_HIDDEN", sync)
 -- and the window's next close is blocked.
 ns.OnInit(function()
 	enabled = wanted()
-	if ns.GamepadUI() then return end
+	if not enabled or ns.GamepadUI() then return end
 	if not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and not ns.GamepadUI() and not installReady() then ns.RegisterEvent("ADDON_LOADED", onAddonLoaded) end
+	sync()
 end)

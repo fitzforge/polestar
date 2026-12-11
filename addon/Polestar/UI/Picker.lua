@@ -2615,7 +2615,7 @@ function P.Sections() return sections end
 function P.Section() return section or GUIDES.key end
 
 local function activeSection()
-	if not section then return nil end
+	if not section or (ns.LiteMode and ns.LiteMode()) then return nil end
 	for _, s in ipairs(sections) do if s.key == section and not s.builtin then return s end end
 	return nil
 end
@@ -2626,7 +2626,7 @@ function P.Query() return query end
 -- Show a section ("Guides" or nil: the guide list). The hub search starts
 -- empty in every section.
 function P.ShowSection(key)
-	if key == GUIDES.key then key = nil end
+	if key == GUIDES.key or (ns.LiteMode and ns.LiteMode()) then key = nil end
 	if key ~= section and win then
 		query = ""
 		win.Search:SetText("")
@@ -2690,9 +2690,10 @@ end
 -- a section with `foot = true` sits at the rail's foot instead, above
 -- Options (P.FootItems).
 function P.RailItems()
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = {}
 	for _, s in ipairs(sections) do
-		if not s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if not s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
@@ -2700,12 +2701,18 @@ end
 -- The rail's foot from the bottom up: Options (onOptions opens the settings;
 -- nil: the shell's own onSelect), then every `foot` section above it.
 function P.FootItems(onOptions)
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = { { key = "Options", label = L["Settings"], icon = "sliders", tip = L["Settings"], onClick = onOptions } }
 	for _, s in ipairs(sections) do
-		if s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
+ns.On("MODE_CHANGED", function(lite)
+	railItems, footItems = nil, nil
+	if lite then section = nil end
+	if win and win:IsShown() then P.Render() end
+end)
 
 -- The rail: every section, Options at its foot with the foot sections above it.
 local function openOptions() if UI.ShowOptions then UI.ShowOptions() end end

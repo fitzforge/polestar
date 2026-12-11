@@ -245,16 +245,21 @@ player has seen them, and `objective:<quest>`, a dungeon quest's objective
 text no source has for its event objective, which the Dungeons page then shows
 as the quest data's English objective lines; `same-as-english`: every source names it as in
 English, which `forge data names` records in `data/local/names-same-as-english.json`
-for the baseline), and texts as `"text:<the text>"` whose English a
-translation keeps (`kept-english`). A text whose only English is such is no
-finding.
+for the baseline), texts as `"text:<the text>"` whose English a
+translation keeps (`kept-english`), and texts as `"backlog:<the text>"`
+(`backlog`): the English each language showed when its check started, an
+interface string or guide text not translated yet, English in the code, a
+name shown without asking `Polestar.Names`. A backlog text passes only as it
+stood: translate it, or fix its code, and its entry goes. A text whose only
+English is such is no finding.
 
 It fails (exit 1) on any finding, on a scene that stops with an error, and on
 a baseline entry that no longer shows in English in scenes that all ran (so the file only shrinks: remove the
 entry, or run with `--update-baseline`, which also adds the names and kept
 texts a new guide leaves in English, and never takes English from the code
-or an untranslated string or guide text). `npm test` runs a part of it
-(the forge-i18n tests, `rust/crates/forge-i18n/tests/i18n/leaks.rs`: Russian and Simplified Chinese; the guide window
+or an untranslated string or guide text unless `--backlog` asks for it, once,
+when a language's check starts). `npm test` runs a part of it
+(the forge-i18n tests, `rust/crates/forge-i18n/tests/i18n/leaks.rs`: all nine languages; the guide window
 on three guides, Options, the picker, and Lookup, Dungeons and Rares where
 the Codex and quest database are built), and plants English to show the
 check finds it: an interface string "translated" as its English, English the

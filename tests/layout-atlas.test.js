@@ -1335,29 +1335,29 @@ emit(out)`,
 	assert.match(out.mine.head, /pier/, `the folded line names the leg (${out.mine.head})`);
 });
 
-// The Atlas card in Presets carries a Beta tag, from its TOC
-// (## X-Polestar-Layout-Stage: beta), loaded or not.
-test('the Atlas layout preset is tagged beta', () => {
+// A layout's TOC stage (## X-Polestar-Layout-Stage: beta) tags its card in
+// the settings and the install, loaded or not; Atlas has none.
+test('a layout preset carries the stage its TOC gives it, and Atlas none', () => {
 	const toc = require('node:fs').readFileSync(SKINS_TOC, 'utf8');
 	const fields = [...toc.matchAll(/^## (X-[\w-]+):\s*(.*?)\s*$/gm)].map((m) => `[${JSON.stringify(m[1])}] = ${JSON.stringify(m[2])}`);
-	const [out] = runAddon({
+	const stageOf = (extra) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(LAYOUT_ATLAS)],
 		login: true,
 		script: `
 stub.addons = { { name = "Polestar", loaded = true }, { name = "Polestar_Skins", loaded = true } }
-stub.addonMeta["Polestar_Skins"] = { ${fields.join(', ')} }
+stub.addonMeta["Polestar_Skins"] = { ${[...fields, ...extra].join(', ')} }
 local stage
 for _, lp in ipairs(Polestar.Theme.LayoutPresets()) do if lp.id == "atlas" then stage = lp.stage end end
 emit({ stage = stage or false })`,
-	}).emitted;
-	assert.deepEqual(out, { stage: 'beta' });
+	}).emitted[0];
+	assert.deepEqual(stageOf([]), { stage: false });
+	assert.deepEqual(stageOf(['["X-Polestar-Layout-Stage"] = "Beta"']), { stage: 'beta' });
 });
 
 // The install's look page offers the guide window's layout when a layout
-// addon is installed: Polestar's own, then Atlas tagged Beta; picking it
-// puts it on.
-test('the install offers Atlas as the guide window layout, tagged Beta', () => {
+// addon is installed: Polestar's own, then Atlas; picking it puts it on.
+test('the install offers Atlas as the guide window layout', () => {
 	const toc = require('node:fs').readFileSync(SKINS_TOC, 'utf8');
 	const fields = [...toc.matchAll(/^## (X-[\w-]+):\s*(.*?)\s*$/gm)].map((m) => `[${JSON.stringify(m[1])}] = ${JSON.stringify(m[2])}`);
 	const [out] = runAddon({
@@ -1381,7 +1381,7 @@ end
 if atlas then atlas:GetScript("OnClick")(atlas, "LeftButton") end
 emit({ names = names, layout = Polestar.Theme.LayoutId() or false })`,
 	}).emitted;
-	assert.deepEqual(out.names, ['Polestar', 'Atlas (Beta)'], JSON.stringify(out));
+	assert.deepEqual(out.names, ['Polestar', 'Atlas'], JSON.stringify(out));
 	assert.equal(out.layout, 'atlas');
 });
 
@@ -1434,8 +1434,7 @@ emit({ layout = T.LayoutId() or false, fresh = fresh, again = shown() })`,
 	assert.deepEqual(out.again, out.fresh);
 });
 
-// Large text, then Atlas, then the text sizes back (the Atlas card in
-// Presets puts the Large text preset's sizes back): the goal row takes the
+// Bigger text, then Atlas, then the text sizes back: the goal row takes the
 // new size at once, not the one it had when Atlas first dressed it.
 test('under Atlas a goal row follows a text size changed after Atlas dressed it', () => {
 	const [out] = runAddon({
@@ -1477,7 +1476,7 @@ emit({ plain = plain, large = large, atlasLarge = atlasLarge, after = goalSize()
 // lights with its own selected card (Theme.KitRowLit) wears that card alone:
 // the mark's wash over it ran out past the card's inset.
 test('under Atlas a game look draws no title band and no wash over its lit goal', () => {
-	const run = (skin, layout) => runAddon({
+	const run = (layout) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
 		script: `${GUIDE}
@@ -1487,7 +1486,7 @@ local header
 local kitHeader = T.KitHeader
 T.KitHeader = function(f, shown) if f == T.GuideParts().person then header = shown end return kitHeader(f, shown) end
 Polestar.Set("ui.shown", true)
-Polestar.Set("ui.skin", "${skin}")
+Polestar.Set("ui.skin", "forever")
 ${layout ? `T.SetLayout("${layout}")` : ''}
 GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1)
 GF.ApplyStyle()
@@ -1509,21 +1508,17 @@ end
 emit({ kit = T.Kit() ~= nil, header = header, kitLit = rawget(r, "psKitLit") or false, wash = l and l:IsShown() or false, mark = r.Mark:IsShown(),
 	count = count, inset = T.Metric("guideLitInset", 4), litInset = GF.LookSpace("litInset", T.Metric("guideLitInset", 4)) })`,
 	}).emitted[0];
-	const atlas = run('forever', 'atlas');
+	const atlas = run('atlas');
 	assert.equal(atlas.kit, true, 'the Forever kit is in use');
 	assert.equal(atlas.header, false, 'Atlas: no quest tracker band behind the title');
+	assert.equal(atlas.kitLit, true, 'the kit lights the goal to do now');
+	assert.equal(atlas.mark, true, 'the goal is marked');
+	assert.equal(atlas.wash, false, 'no wash over the kit-lit goal');
 	assert.equal(atlas.count.top, true, "the count sits on the text's first line");
-	const plain = run('forever', null);
+	assert.equal(atlas.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
+	const plain = run(null);
 	assert.equal(plain.header, true, "Polestar's own layout keeps the band");
-	// A game look with a kit-lit goal (Blizzard, Classic): no wash over its art,
-	// and the layout sets its inset to the row's edges.
-	const lit = run('blizzard', 'atlas');
-	assert.equal(lit.kitLit, true, 'the kit lights the goal to do now');
-	assert.equal(lit.mark, true, 'the goal is marked');
-	assert.equal(lit.wash, false, 'no wash over the kit-lit goal');
-	assert.equal(lit.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
-	const litPlain = run('blizzard', null);
-	assert.equal(litPlain.litInset, litPlain.inset, "Polestar's own layout keeps the look's inset");
+	assert.equal(plain.litInset, plain.inset, "Polestar's own layout keeps the look's inset");
 });
 
 // Still to do's carried row reads as Optional's rows do: one line, the XP on

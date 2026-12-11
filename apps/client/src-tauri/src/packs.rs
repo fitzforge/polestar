@@ -24,12 +24,13 @@
 use std::fs;
 use std::io::{self, Read};
 use std::path::{Component, Path};
+use std::sync::Arc;
 
 use base64::Engine as _;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use crate::addons::{fresh_dir, hex, newer, safe_component, swap, toc_field, Progress, STAGING};
+use crate::addons::{fresh_dir, hex, newer, safe_component, swap, toc_field, with_fs_lock, Progress, STAGING};
 
 /// The community site in release builds; Settings > Advanced can point elsewhere.
 pub const DEFAULT_BASE: &str = "https://polestar.guide";
@@ -931,14 +932,14 @@ fn check_toc(text: &str, locale: bool) -> Result<Vec<&'static str>, String> {
 
 /// Downloads, checks and installs (or updates) a pack, telling `report` how far it has got;
 /// returns the folders installed.
-pub async fn install(http: &reqwest::Client, entry: &Entry, addons: &Path, report: &(dyn Fn(Progress) + Sync)) -> Result<Vec<String>, String> {
+pub async fn install(http: &reqwest::Client, entry: &Entry, addons: &Path, fs_lock: &Arc<tokio::sync::Mutex<()>>, report: &(dyn Fn(Progress) + Sync)) -> Result<Vec<String>, String> {
 	check_ownership(addons, entry)?;
 	let bytes = download(http, entry, &|done, total| report(Progress { phase: "download", done, total })).await?;
 	report(Progress::step("verify"));
 	verify_zip(entry, &bytes)?;
 	report(Progress::step("install"));
 	let (addons, entry) = (addons.to_owned(), entry.clone());
-	tauri::async_runtime::spawn_blocking(move || install_zip(&bytes, &entry, &addons)).await.map_err(|e| e.to_string())?
+	with_fs_lock(fs_lock, move || install_zip(&bytes, &entry, &addons)).await
 }
 
 /// Unpacks a checked zip and swaps it in (the blocking half of [`install`]).

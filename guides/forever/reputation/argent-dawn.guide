@@ -70,6 +70,7 @@ step Neutral to Friendly: Scourge of the Western Plaguelands
   zone Western Plaguelands
   tip Every Scourge kill in the Plaguelands gives 5 reputation (named ones 15), from the level 50 ghouls and skeletons up; at level 60 pick the level 53 and up ones, since in Classic grey mobs give only about a fifth. Neutral to Friendly is 2,800: about 560 kills, fewer with the Plaguelands quests on the way. The densest Scourge stand around the four Scourge Cauldrons: Felstone Field west of Andorhal (skeletons, 50-53), Dalson's Tears north of Andorhal (zombies and ghouls, 52-55), the Writhing Haunt in the south (ghouls, 54-55) and Gahrron's Withering in the east (ghosts, 56-57). Keep every Scourgestone and every quest you can save: turn-ins never stop counting, kills do. Minion's Scourgestones drop from about four in ten of these Scourge, Invader's from about a third of the level 56 and up ones. If you die, take the Commission off and put it back on: it can lose its effect. Paladins (Human and Dwarf): Commander Ashlam Valorfist at Chillwind Camp asks 20 Minion's Scourgestones once for Dispelling Evil, 100 reputation instead of 25. The Legacy perk Diplomat adds up to 10% to every gain.
   level 57
+  equip 12846 optional                -- Scourgestones drop only while you wear it
   collect 12840 x20 nearest optional  -- Minion's Scourgestones: keep them
   kill 1802 optional @60.7,58.3       -- Hungering Wraiths at Gahrron's Withering; any Scourge counts
   kill 1794 optional                  -- Soulless Ghouls at the Writhing Haunt
@@ -124,6 +125,7 @@ step Back at Light's Hope Chapel
 step Friendly to Honored: stones and named Scourge
   tip Normal Scourge outside the dungeons stop giving reputation halfway through Friendly (3,000 of 6,000); Lord Darkscythe, Hed'mush and Gish stop at the end of Friendly. After that only Araj, the Scholomance and Stratholme mobs, the cauldron deliveries and Scourgestones count. Now turn in the stones you saved: Duke Nicholas Zverenhoff at Light's Hope Chapel takes all three kinds, and so do the officers at Chillwind Camp and the Bulwark. Every turn-in pays 25 and an Argent Dawn Valor Token: keep 35 tokens for the mantles at Revered and Exalted. Invader's Scourgestones are worth twice as much per stone: the Dark Adepts, Shadowmages, Dread Weavers and Scourge Champions (level 58-60) at Northdale, just north of Light's Hope Chapel, drop them about a third of the time or more, next to the turn-in. The named Scourge below drop a Corruptor's Scourgestone half the time or more (Putridius two times in three, Araj and Hed'mush half the time) and give 15 a kill, Araj until Exalted; Putridius gives no reputation, only the stone. Friendly opens the Enriched Manna Biscuits (60 silver) at the quartermasters.
   level 58
+  equip 12846 optional                -- Scourgestones drop only while you wear it
   collect 12841 x10 nearest optional  -- Invader's Scourgestones
   collect 12843 x1 optional           -- Corruptor's Scourgestone: the named Scourge below, and dungeon bosses
   kill 8546 optional map 1423 @73.6,34.1 live -- Dark Adepts and Shadowmages at Northdale

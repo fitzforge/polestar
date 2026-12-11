@@ -166,6 +166,8 @@ local PAGES = {
 	groupfinder = "quests",
 	-- The update notices' switch (Install & updates), the guide window's.
 	profiles = "window",
+	-- Setup > General (Mode and Language): the guide window's part.
+	language = "window",
 	-- Setup > Sounds: the sounds go with the alerts (Setup > General's language is no setting).
 	sounds = "hud",
 }
@@ -270,8 +272,11 @@ local function categoryOf(path, ix)
 end
 P.CategoryOf = function(path) return categoryOf(path, index()) end
 
+-- The values a control's setting may hold: its choices, or (allChoices) all
+-- of them where its row offers some (Theme > Skin: the addons' skins are on
+-- More looks).
 local function choicesOf(c)
-	local list = c.choices
+	local list = c.allChoices or c.choices
 	if type(list) == "function" then
 		local ok, r = pcall(list)
 		list = ok and r or nil

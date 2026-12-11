@@ -219,11 +219,12 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- nav.nearbyButton and the menu's own: Settings, Quick settings, Hand in,
 	-- Choose guide); off, the guide menu has them. Skip sits left of the last.
 	function GF.ApplyHeader()
-		nav.Lookup:SetShown(GF.On("lookupButton"))
-		nav.Nearby:SetShown(ns.Get("nav.nearbyButton") ~= false)
+		local lite = ns.LiteMode and ns.LiteMode()
+		nav.Lookup:SetShown(not lite and GF.On("lookupButton"))
+		nav.Nearby:SetShown(not lite and ns.Get("nav.nearbyButton") ~= false)
 		nav.Settings:SetShown(GF.On("settingsButton"))
 		nav.QuickSettings:SetShown(UI.QuickSettings ~= nil and GF.On("quickSettingsButton"))
-		nav.HandIn:SetShown(GF.On("handInButton"))
+		nav.HandIn:SetShown(not lite and GF.On("handInButton"))
 		nav.ChooseGuide:SetShown(GF.On("chooseGuideButton"))
 		anchorSkip()
 	end
@@ -385,6 +386,54 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- the restyle and its layout when the change settles. The theme's live
 		-- repaint paints the ground's every-window opacity and colours itself.
 		local LIVE = { ["guideWindow.bgOpacity"] = true, ["guideWindow.bgColor"] = true }
+		local LOOK_COVERS = {
+			["ui.bgOpacity"] = true, ["ui.style"] = true, ["ui.barShown"] = true, ["ui.backing"] = true,
+			["ui.opacity"] = true, ["ui.upcoming"] = true, ["ui.upcomingOpen"] = true,
+			["ui.showNotes"] = true, ["ui.newInForever"] = true, ["ui.font"] = true,
+		}
+		-- Handlers that read frame geometry or write coupled settings/state run
+		-- immediately in write order rather than being reordered at batch end.
+		local IMMEDIATE = {
+			["ui.pos"] = true, ["ui.scale"] = true, ["ui.growUp"] = true,
+			["ui.maxHeight"] = true, ["ui.heightMode"] = true, ["ui.shown"] = true,
+		}
+		local batchPending = { any = false, all = nil, look = false, paths = {} }
+		local function applyAllSetting(path)
+			-- Every setting at once (a profile switch, Reset all): what each
+			-- one's own change does above, the step's tip as the profile starts
+			-- it and the card read afresh included.
+			applyAll()
+			GF.SetTipOpen(ns.Get("ui.notesOpen") and true or false)
+			resetModel()
+			if path == "" then GF.ApplyLook() end
+			GF.Render()
+		end
+		if Theme.OnBatchEnd then
+			Theme.OnBatchEnd(function()
+				if not batchPending.any then return end
+				local all, look = batchPending.all, batchPending.look
+				batchPending.any, batchPending.all, batchPending.look = false, nil, false
+				local paths = batchPending.paths
+				if not F then
+					for p in pairs(paths) do paths[p] = nil end
+					return
+				end
+				if all then
+					for p in pairs(paths) do paths[p] = nil end
+					applyAllSetting(all)
+					if look and all ~= "" then GF.ApplyLook() end
+					return
+				end
+				for p in pairs(paths) do
+					paths[p] = nil
+					if not (look and LOOK_COVERS[p]) then
+						local fn = APPLY[p]
+						if fn then fn() end
+					end
+				end
+				if look then GF.ApplyLook() end
+			end)
+		end
 		ns.On("SETTING_CHANGED", function(path)
 			if not F then return end
 			if ns.SettingLive() then
@@ -392,17 +441,24 @@ ns.UI.GuideFrame.Part(function(GF)
 				if Theme.LivePaints(path) then return end
 			end
 			local fn = APPLY[path]
+			if Theme.IsBatching and Theme.IsBatching() then
+				if fn then
+					if IMMEDIATE[path] then return fn() end
+					batchPending.paths[path] = true
+					batchPending.any = true
+				elseif path == "" or path == "ui" then
+					if batchPending.all ~= "" then batchPending.all = path end
+					batchPending.any = true
+				elseif path == "guideWindow" or (type(path) == "string" and path:sub(1, 12) == "guideWindow.") then
+					batchPending.look = true
+					batchPending.any = true
+				end
+				return
+			end
 			if fn then
 				fn()
 			elseif path == "" or path == "ui" then
-				-- Every setting at once (a profile switch, Reset all): what each
-				-- one's own change does above, the step's tip as the profile starts
-				-- it and the card read afresh included.
-				applyAll()
-				GF.SetTipOpen(ns.Get("ui.notesOpen") and true or false)
-				resetModel()
-				if path == "" then GF.ApplyLook() end
-				GF.Render()
+				applyAllSetting(path)
 			elseif path == "guideWindow" then
 				GF.ApplyLook()
 			elseif type(path) == "string" and path:sub(1, 12) == "guideWindow." then

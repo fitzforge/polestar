@@ -139,16 +139,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local reopen = not several and GF.ReopenItem()
 		if reopen then add(reopen) end
+		local lite = ns.LiteMode and ns.LiteMode()
 		-- A header with no Lookup (a skin's layout hid it) has it here.
-		if not inHeader("Lookup") then
+		if not lite and not inHeader("Lookup") then
 			add({ text = L["Lookup"], icon = "search", onClick = function() UI.ShowLookup() end })
 		end
 		-- Nearby services and All steps, while the header does not show them:
 		-- Nearby's own page of services (openNearby), the step browser.
-		if not inHeader("Nearby") then
+		if not lite and not inHeader("Nearby") then
 			add({ text = L["Nearby services"] .. "  \226\128\186", icon = "icon-goto", onClick = function() GF.OpenNearby(button) end })
 		end
-		if UI.ShowGoTo then
+		if not lite and UI.ShowGoTo then
 			add({ text = L["Go to\226\128\166"], icon = "search", onClick = function() UI.ShowGoTo() end })
 		end
 		if hasGuide and UI.StepList and not inHeader("AllSteps") then
@@ -156,7 +157,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		group()
 		-- Free mode (Lookup/Free.lua): on or off, and while on its order and the quests left out.
-		if has("free") then
+		if not lite and has("free") then
 			for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
 		end
 		group()
@@ -171,29 +172,31 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Count the live quest ids without building their recipient rows; the
 		-- shared hand-in action opens the carried/log planner.
 		-- Not while the header's Hand in button shows, nor with none ready.
-		if has("handins") and not inHeader("HandIn") then
+		if not lite and has("handins") and not inHeader("HandIn") then
 			local ready = ns.Handins and ns.Handins.Ready()
 			if ready and #ready > 0 then
 				add({ text = L["Hand in finished quests (%d)"]:format(#ready), icon = "icon-turnin", onClick = function() UI.GuideCarried() end })
 			end
 		end
 		-- The quest log cleanup (UI/QuestRoom.lua), while it has quests to list.
-		if has("questLog") then
+		if not lite and has("questLog") then
 			local unneeded = ns.RoutePlan and ns.RoutePlan.Unneeded() or nil
 			if unneeded and #unneeded > 0 then
 				add({ text = L["Clean up quest log (%d)"]:format(#unneeded), icon = "cross", onClick = function() UI.ShowQuestRoom() end })
 			end
 		end
 		-- The group finder (Quests/GroupFinder.lua): its panel.
-		for _, it in ipairs(ns.GroupFinder and ns.GroupFinder.MenuItems() or {}) do add(it) end
+		if not lite then
+			for _, it in ipairs(ns.GroupFinder and ns.GroupFinder.MenuItems() or {}) do add(it) end
+		end
 		-- The quest items to buy at the auction house (UI/AuctionBuys.lua), while there are any; a profession guide's
 		-- materials to buy in the same window, while one with materials runs (#4274).
-		local ah = UI.AuctionBuys and UI.AuctionBuys.MenuItem()
+		local ah = not lite and UI.AuctionBuys and UI.AuctionBuys.MenuItem()
 		if ah then add(ah) end
-		local shopping = UI.AuctionBuys and UI.AuctionBuys.ShoppingMenuItem()
+		local shopping = not lite and UI.AuctionBuys and UI.AuctionBuys.ShoppingMenuItem()
 		if shopping then add(shopping) end
 		-- Gear upgrades ahead on the route (UI/Upgrades.lua, #5076), while there are any.
-		local up = UI.Upgrades and UI.Upgrades.MenuItem()
+		local up = not lite and UI.Upgrades and UI.Upgrades.MenuItem()
 		if up then add(up) end
 		group()
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.

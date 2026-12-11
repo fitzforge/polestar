@@ -628,8 +628,13 @@ end
 -- The quests in the log, in log order (headers and hidden entries left out).
 -- An optional set of quest IDs lets a reader interested in one quest use its
 -- index without asking the client for every entry.
-function Compat.GetLogQuests(only)
-	local out, QL = {}, C_QuestLog
+function Compat.GetLogQuests(only, out)
+	if out then
+		for i = #out, 1, -1 do out[i] = nil end
+	else
+		out = {}
+	end
+	local QL = C_QuestLog
 	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return out end
 	if only then
 		local quest = next(only)
@@ -1423,9 +1428,42 @@ end
 local function liveToWorld(map, x, y)
 	if not (C_Map and C_Map.GetWorldPosFromMapPos) then return nil end
 	local c, pos = C_Map.GetWorldPosFromMapPos(map, vec(x / 100, y / 100))
+	if isSecret(c) or isSecret(pos) then return nil end
 	local wx, wy = xyOf(pos)
-	if not c or not wx then return nil end
+	wx, wy = readable(wx), readable(wy)
+	if not c or type(wx) ~= "number" or type(wy) ~= "number" then return nil end
 	return c, wx, wy
+end
+
+-- Live bounds per map from corner world positions, computed once per map
+-- (reset if C_Map.GetWorldPosFromMapPos is replaced in tests). A third corner
+-- confirms axis-aligned linearity; non-linear, rotated or unmapped maps cache
+-- false and fall back to liveToWorld.
+local liveBounds, liveBoundsFn = {}, nil
+local function boundsOf(map)
+	local fn = C_Map and C_Map.GetWorldPosFromMapPos
+	if fn ~= liveBoundsFn then
+		liveBounds = {}
+		liveBoundsFn = fn
+	end
+	local b = liveBounds[map]
+	if b == nil then
+		b = false
+		local c1, top, left = liveToWorld(map, 0, 0)
+		local c2, bottom, right = liveToWorld(map, 100, 100)
+		if c1 and c1 == c2 and top ~= bottom and left ~= right then
+			local c3, top2, right2 = liveToWorld(map, 100, 0)
+			local c4, midX, midY = liveToWorld(map, 50, 50)
+			if c3 == c1 and c4 == c1
+				and math.abs(top2 - top) < 0.05 and math.abs(right2 - right) < 0.05
+				and math.abs(midX - (top + bottom) * 0.5) < 0.05
+				and math.abs(midY - (left + right) * 0.5) < 0.05 then
+				b = { c = c1, top = top, bottom = bottom, left = left, right = right }
+			end
+		end
+		liveBounds[map] = b
+	end
+	return b or nil
 end
 
 function Compat.MapToWorld(uiMapID, x, y, frame)
@@ -1435,29 +1473,59 @@ function Compat.MapToWorld(uiMapID, x, y, frame)
 		if not b then return nil end
 		return b.c, b.top + (b.bottom - b.top) * y / 100, b.left + (b.right - b.left) * x / 100
 	end
+	local b = boundsOf(uiMapID)
+	if b then
+		return b.c, b.top + (b.bottom - b.top) * y / 100, b.left + (b.right - b.left) * x / 100
+	end
 	return liveToWorld(uiMapID, x, y)
 end
 
+-- Outdoors with a readable UnitPosition matching the current map's continent
+-- (verified once per continent against C_Map), GetPlayerWorldPosition returns
+-- directly with zero Vector2D allocations. Indoors, in instances, when secret,
+-- or when a test replaces Compat/C_Map position readers, it falls back to C_Map.
+local spotVerified, spotUnitFn, spotMapPosFn = {}, nil, nil
+local defaultMapPos = Compat.GetPlayerMapPosition
+local defaultMapToWorld = Compat.MapToWorld
+
 function Compat.GetPlayerWorldPosition()
+	if Compat.GetPlayerMapPosition == defaultMapPos and Compat.MapToWorld == defaultMapToWorld
+		and not Compat.IsInInstance() and Compat.IsIndoors() == false then
+		local wx, wy, instance = Compat.PlayerSpot()
+		if wx then
+			local map = C_Map and C_Map.GetBestMapForUnit and readable(C_Map.GetBestMapForUnit("player"))
+			if map then
+				local b = boundsOf(map)
+				if b and b.c == instance then
+					local mapPosFn = C_Map.GetPlayerMapPosition
+					if UnitPosition ~= spotUnitFn or mapPosFn ~= spotMapPosFn then
+						spotVerified = {}
+						spotUnitFn, spotMapPosFn = UnitPosition, mapPosFn
+					end
+					local ok = spotVerified[instance]
+					if ok == true then
+						return instance, wx, wy
+					end
+					if ok == nil then
+						local pm, px, py = defaultMapPos()
+						if pm then
+							local mc, mwx, mwy = defaultMapToWorld(pm, px, py)
+							if mc == instance and math.abs(wx - mwx) <= 5 and math.abs(wy - mwy) <= 5 then
+								spotVerified[instance] = true
+								return instance, wx, wy
+							end
+							spotVerified[instance] = false
+							return mc, mwx, mwy
+						end
+						return nil
+					end
+				end
+			end
+		end
+	end
 	local map, x, y = Compat.GetPlayerMapPosition()
 	if not map then return nil end
 	return Compat.MapToWorld(map, x, y)
-end
-
--- Live bounds per map from two corner world positions, computed once.
-local liveBounds = {}
-local function boundsOf(map)
-	local b = liveBounds[map]
-	if b == nil then
-		b = false
-		local c1, top, left = liveToWorld(map, 0, 0)
-		local c2, bottom, right = liveToWorld(map, 100, 100)
-		if c1 and c1 == c2 and top ~= bottom and left ~= right then
-			b = { c = c1, top = top, bottom = bottom, left = left, right = right }
-		end
-		liveBounds[map] = b
-	end
-	return b or nil
 end
 
 function Compat.WorldToMap(continentID, wx, wy, uiMapID)

@@ -310,21 +310,12 @@ GF.Part(function(GF)
 	local function minimal() return ns.Get("ui.minimal") and true or false end
 	local function compact() return (ns.Get("ui.compact") or minimal()) and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
-	-- True when the guide window floats over the world with no solid ground
-	-- (the transparent style, a frameless kit such as WoW Forever, or the pill
-	-- bar on a step, GF.PillBare: its plain lines stand on the world).
-	function GF.OnWorld()
-		if transparent() then return true end
-		if GF.PillBare and GF.PillBare() then return true end
-		local kit = Theme.Kit and Theme.Kit()
-		return kit ~= nil and kit.frameless == true
-	end
 
-	-- A string that follows the window's style (outlined when on the world).
+	-- A string that follows the window's style (outlined when transparent).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and GF.OnWorld() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)
@@ -356,6 +347,14 @@ GF.Part(function(GF)
 		-- Dungeon quests in the off-route count (#4288); off, they are kept
 		-- for a later run (RoutePlan.OffRoute).
 		offRouteDungeons = true,
+		-- Parts of the window, each off on its own: While you're here (its
+		-- suggestions still lead the arrow and the map; a timed quest's
+		-- off-route line stays), the Along the way rows (Still to do keeps its
+		-- own switch), the party line (the group's wait stays while it holds
+		-- the step) and Optional, a layout's card of the step's optional goals
+		-- and notes (offered by a layout that names it in its defaults: Atlas;
+		-- off, they read in the step as in Polestar's own).
+		whileHere = true, alongTheWay = true, party = true, optional = true,
 		bgColor = false, bgOpacity = false, border = true, idleAlpha = 1, combatAlpha = 0.35, veil = 0.68, shade = 0.2,
 		stepAnim = true, animSpeed = 1, foldAnim = true, rules = true, hideTaxi = false, leftOut = true, lastSteps = 0,
 		-- The step card's gaps, each its whole size in px (GF.Gap); false: the
@@ -1060,7 +1059,7 @@ GF.Part(function(GF)
 			ns.DragWindow(r, F, { locked = function() return ns.Get("ui.locked") or not minimal() end,
 				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
 		end
-		r:SetScript("OnEnter", rowEnter)
+		r:SetScript("OnEnter", ns.Hook("enter GuideFrame r", rowEnter))
 		r:SetScript("OnLeave", rowLeave)
 		return r
 	end
@@ -2249,11 +2248,7 @@ GF.Part(function(GF)
 		person.psWhereTip = hint
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
-		-- Remember the step kind so skin switches can recolour person.Name;
-		-- kits with goldHeader draw the focus title in gold like the Quest Tracker.
-		person.psKind = kind
-		local kit = Theme.Kit and Theme.Kit()
-		W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (kind == "here" and "text" or (kind == "object" and "object" or "npc")))
+		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
 		local place = groupPlace(group)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
@@ -2426,6 +2421,14 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
+		r.Close = W.IconButton(r, "close", 18, L["Dismiss"], function()
+			GF.DismissCarried()
+		end, 10)
+		r.Close.psTipLines = { L["Hides this line until another finished quest is off your route."] }
+		r.Close.psOnEnter = GF.HoverIn
+		r.Close.psBarIcon = true
+		Theme.KitIconButton(r.Close)
+		r.Close:Hide()
 		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self, button)
 			local E = Engine()
 			-- A quest's row (psQuest): a middle-click shows it in the quest log, a shift-click links it in chat (#2545).
@@ -2619,7 +2622,7 @@ GF.Part(function(GF)
 			end
 			-- Or no guide at all: the quests the player picks up themselves (Free mode,
 			-- Lookup/Free.lua; its link made the first time it shows).
-			if ns.Free then
+			if ns.Free and not (ns.LiteMode and ns.LiteMode()) then
 				if not rawget(empty, "FreeLink") then
 					empty.FreeLink = W.Link(empty, "", empty.act, { role = "note" })
 					empty.FreeLink.psTip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."]
@@ -2998,8 +3001,8 @@ GF.Part(function(GF)
 		local n, count = 0, E.GetStepCount and E.GetStepCount() or 0
 		local i = index + 1
 		while n < want and i <= count do
-			local v = E.GetStepView(i, true)
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(i, E) then
+			local v = not UI.StepHidden(i, E) and E.GetStepView(i, true) or nil
+			if v and v.status ~= "na" and not v.along then
 				n = n + 1
 				local r = upRow(n)
 				r.psIndex = i
@@ -3045,11 +3048,11 @@ GF.Part(function(GF)
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0
 		for s = index + 1, count do
-			local v = E.GetStepView(s, true)
+			local v = not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) and E.GetStepView(s, true) or nil
 			-- An along step never holds the route: "Then:" names the next step that does. Nor does one the character
 			-- already meets ("Reach level 20" at 27, a rank trained, the items in the bags): the route passes over it
 			-- when it gets there (Engine.StepPasses), so it is never the step named.
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) then
+			if v and v.status ~= "na" and not v.along then
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
 				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. Its
 				-- action alone, as its row says it: no "until 25", no count ("Next step: Craft Rough Sharpening
@@ -3107,7 +3110,12 @@ GF.Part(function(GF)
 	-- says so: "Along the way, until step 30" (#942: an along step has no card
 	-- of its own).
 	local function fillAlong(E)
-		for i = 1, #alongRows do alongRows[i]:Hide() end
+		for i = 1, #alongRows do
+			local r = alongRows[i]
+			r:Hide()
+			if r.Close then r.Close:Hide() end
+			r.psPadLabel, r.psPadXLabel, r.psPadX = nil, nil, nil
+		end
 		if not GF.Shows("along", not compact()) or not E.GetAlong then
 			along:Hide()
 			return
@@ -3149,20 +3157,25 @@ GF.Part(function(GF)
 		-- quest log: the live window's row only. Off with the quest log notices
 		-- too (guideWindow.questLogNotices, #4112).
 		local carried = stillToDo and GF.On("questLogNotices") and GF.live and ns.RoutePlan and ns.RoutePlan.Carried()
-		if carried and #carried > 0 and n < ALONG_MAX then
+		local dismissed = type(carried) == "table" and ns.RoutePlan.CarriedDismissed and ns.RoutePlan.CarriedDismissed(carried) or false
+		if carried and #carried > 0 and not dismissed and n < ALONG_MAX then
 			n, back = n + 1, back + 1
 			local r, xp = alongRow(n), 0
 			for _, c in ipairs(carried) do xp = xp + (c.xp or 0) end
 			r.psStep, r.psGoal, r.psTitle, r.psPin, r.psBehind, r.psQuest = nil, nil, L["Finished quests you're still carrying"], nil, nil, nil
 			r.psPlace, r.psCarried = nil, true
+			r.psPadLabel, r.psPadXLabel, r.psPadX = L["View"], L["Dismiss"], GF.DismissCarried
 			r.Icon:SetTexture(Theme.VerbIcon("turnin"))
 			local text = #carried == 1 and L["1 finished quest to hand in elsewhere"] or string.format(L["%d finished quests to hand in elsewhere"], #carried)
 			r.psFacts = { text = text, count = #carried, xp = xp > 0 and xp or nil }
 			r.Text:SetText(xp > 0 and string.format(L["%s (%s XP)"], text, ns.Thousands(xp)) or text)
+			if r.Close then r.Close:Show() end
 			r:Show()
 		end
+		-- Then the along steps' goals, unless Along the way is turned off
+		-- (guideWindow.alongTheWay): the Still to do rows stay on their own.
 		local list, byKey = {}, {}
-		for _, s in ipairs(E.GetAlong()) do
+		for _, s in ipairs(GF.On("alongTheWay") and E.GetAlong() or {}) do
 			for _, gv in ipairs(s.goals) do
 				local a, b = alongKeys(gv)
 				if not ((a and inStep[a]) or (b and inStep[b])) then
@@ -3873,7 +3886,9 @@ GF.Part(function(GF)
 		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
 		if trainStep then
 			if rows[1].psGoal.t ~= "train" then GF.PaintGoalRow(rows[1], trainGoal, true) end
-			n, m = 1, 0
+			rows[1].psFold, rows[1].psK = nil, nil
+			rows[1]:SetAlpha(1)
+			n, m, area.n, area.items[1], rows[1].psAt = 1, 0, 1, rows[1], 1
 		end
 		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
 		local foldedTrain = false
@@ -4076,6 +4091,15 @@ GF.Part(function(GF)
 		local off = model and model.offRoute
 		GF.offRouteClosed = type(off) == "table" and #off or math.huge
 		GF.Refill()
+	end
+
+	-- The carried finished quests row's ×: remembers the current carried quest
+	-- ids per character (RoutePlan.DismissCarried) until a new one joins them.
+	function GF.DismissCarried()
+		if ns.RoutePlan and ns.RoutePlan.DismissCarried then
+			ns.RoutePlan.DismissCarried()
+		end
+		GF.Update()
 	end
 
 	function GF.Refill(opened)
@@ -4437,19 +4461,8 @@ GF.Part(function(GF)
 		person.Hover:SetTexture(Theme.Media("white"))
 		person.Hover:SetAllPoints(person)
 		W.Painter(person.Hover, function(t)
-			local kit = Theme.Kit and Theme.Kit()
-			t:ClearAllPoints()
-			if kit and kit.headerSub then
-				-- Keep Forever's focus hover wash inside the indented Tier 2
-				-- subheader and strictly above its bottom bronze bar (+8).
-				t:SetPoint("TOPLEFT", person, "TOPLEFT", 6, -2)
-				t:SetPoint("BOTTOMRIGHT", person, "BOTTOMRIGHT", -4, 8)
-				t:SetVertexColor(1, 1, 1, 0.08)
-			else
-				t:SetAllPoints(person)
-				local r, g, b, a = Theme.Wash("hover")
-				t:SetVertexColor(r, g, b, a * 0.7)
-			end
+			local r, g, b, a = Theme.Wash("hover")
+			t:SetVertexColor(r, g, b, a * 0.7)
 		end)
 		person.Hover:Hide()
 		-- The arrow on this person: the accent selection bar (GF.PaintMark).

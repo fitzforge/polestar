@@ -398,14 +398,15 @@ end
 -- in the accent on the minimap too, so the minimap shows what the lines and
 -- their chime point at. A mark pings once as its line appears (Pins `ping`:
 -- the line's `appeared`; a line coming back has a new one). Set again only
--- when the lines, their colour or the surfaces changed.
+-- when the lines, their colour or the surfaces changed. None with
+-- behavior.whileHerePopups off (the window's panel and the arrow carry them).
 local hereSig = {}
 local function updateHere(world, minimap)
 	local Engine = ns.Engine
 	local all = Engine and Engine.GetWhileHereList and Engine.GetWhileHereList() or {}
 	local target = Nav.GetTarget()
 	local lines = {}
-	for i, v in ipairs(all) do
+	for i, v in ipairs(ns.Get("behavior.whileHerePopups") and all or {}) do
 		if v.map and v.x and v.y and not (target and target.stepIndex == v.step and target.goalIndex == v.index) then
 			lines[#lines + 1] = { v = v, i = i }
 		end
@@ -444,8 +445,8 @@ local function updateHere(world, minimap)
 					if button ~= "LeftButton" then return end
 					if ns.PauseHides("arrow") then
 						Nav.SetTarget(v.map, v.x, v.y, text, v.f)
-					elseif Engine.AimWhileHere then
-						Engine.AimWhileHere(i)
+					elseif Engine.AimWhileHere and Engine.AimWhileHere(i) then
+						Nav.ReleaseTarget()
 					end
 				end,
 			}
@@ -592,7 +593,7 @@ ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "pause.map" or path == "pause" then Layers.Update()
+	if path == "pause.map" or path == "pause" or path == "behavior.whileHerePopups" or path == "behavior" or path == "" then Layers.Update()
 	elseif (path == "ui.shown" or path == "ui") and ns.Get("nav.hidePinsWithGuide") then Layers.Update() end
 end)
 -- The guide window shown or hidden (an instance hide too, ns.GuideShown): the

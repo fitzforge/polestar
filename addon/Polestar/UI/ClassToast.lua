@@ -962,7 +962,7 @@ end
 -- (Alerts & toasts), when set, is how long an unanswered card stays.
 -- -> true when shown
 function CT.ShowCard(m)
-	if not (m and window()) then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not (m and window()) then return false end
 	if not f then build() end
 	local wasShown = f:IsShown() and CT.current ~= nil
 	CT.current = m
@@ -1104,6 +1104,9 @@ function CT.Hide()
 	relayout()
 	if was and ns.Fire then ns.Fire("HEADS_UP_HIDDEN", was) end
 end
+ns.On("MODE_CHANGED", function(lite)
+	if lite then CT.Hide() end
+end)
 
 -- Another heads-up's action, its second button and its "stop these": the
 -- model's own.
