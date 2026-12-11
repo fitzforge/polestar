@@ -4,6 +4,9 @@
 --   ^ Thornroot Club  +12%        an upgrade: the chevron and gain in success
 --   Take Doomcaller's Pants · best vendor value
 --                                 no choice is an upgrade: the one that sells for the most, muted
+--   Take Thunderbrew's Boot Flask · wish list
+--                                 a choice on the Forever Leveling BiS wish list (free.wishlistReward), muted;
+--                                 an upgrade that is wished reads "<name> · wish list" beside its gain
 --   Take Thornroot Club           no upgrade and nothing sells: the best of them, muted
 --   Reward: Thornroot Club +12% · at turn-in
 --                                 on an accept goal, when the pick is an upgrade: muted
@@ -136,6 +139,8 @@ function GP.Paint(row, goal)
 	local e = pick.entry
 	f.psEntry = e
 	local name = "|c" .. qualityHex(itemQuality(e.id)) .. itemName(e.id) .. "|r"
+	-- A pick on the Forever Leveling BiS wish list says so (Gear.QuestPick's `wish`).
+	local wish = pick.wish and (" · " .. L["wish list"]) or ""
 	f.Text:ClearAllPoints()
 	if goal.t == "accept" then
 		f.Chevron:Hide()
@@ -145,13 +150,13 @@ function GP.Paint(row, goal)
 	elseif pick.upgrade then
 		f.Chevron:Show()
 		f.Text:SetPoint("LEFT", f.Chevron, "RIGHT", 4, 0)
-		f.Text:SetText(name)
+		f.Text:SetText(name .. wish)
 		f.Gain:SetText(gainText(e))
 		f.Gain:Show()
 	else
 		f.Chevron:Hide()
 		f.Text:SetPoint("LEFT", f, "LEFT", 0, 0)
-		f.Text:SetText(L["Take"] .. " " .. name .. (pick.value and (" · " .. L["best vendor value"]) or ""))
+		f.Text:SetText(L["Take"] .. " " .. name .. (pick.wish and wish or pick.value and (" · " .. L["best vendor value"]) or ""))
 		f.Gain:Hide()
 	end
 	f:Show()

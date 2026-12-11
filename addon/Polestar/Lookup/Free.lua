@@ -41,6 +41,12 @@ ns.RegisterDefaults("free", {
 	-- Dungeon, raid and group quests: "party" (first only while a party member has it too, else after the
 	-- quests one player does) or "normal" (ordered as any other)
 	group = "party",
+	-- Quests that reward an item on the player's Forever Leveling BiS wish list: a pick-up stop at the giver of the
+	-- first one the character can take (Lookup/Wish.lua, through its API from 1.16.1; off: only the log's quests)
+	wishlist = false,
+	-- With wishlist on: a reward choice on the wish list is the one to take (Lookup/Wish.lua): the guide's reward
+	-- line, the mark on the reward panel, and the auto-pick for those who turn it on (qol.rewardAutoPick)
+	wishlistReward = true,
 })
 
 -- The orders, in the order the window's switch steps through them.

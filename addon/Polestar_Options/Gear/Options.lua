@@ -96,6 +96,18 @@ local function register()
 				needs = function() return ns.Compat.AddOnPresent("ForeverLevelingBiS") end,
 				search = "forever leveling bis, flbis, bis, upgrades, stat weights",
 				help = L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gains, scores and spec from its version 1.2.9, and its upgrade arrows in your bags from the versions before."] },
+			-- Free mode's wish list pick-ups (Lookup/Wish.lua): beside the other Forever Leveling BiS row, as
+			-- the Quests tab is full; not greyed with gear advice, which it does not use.
+			{ kind = "toggle", key = "free.wishlist", label = L["Wish list quests in Free mode"],
+				needs = function() return ns.Compat.AddOnPresent("ForeverLevelingBiS") end,
+				search = "free mode, wish list, forever leveling bis, flbis, bis, rewards, pick up quests",
+				help = L["Quests that reward an item on your Forever Leveling BiS wish list: Free mode leads you to pick them up, the quests before them first, ordered with your own. Needs Forever Leveling BiS 1.16.1 or later."],
+				children = {
+					{ kind = "toggle", key = "free.wishlistReward", label = L["Wish list item as the reward pick"],
+						disabled = function() return not ns.Get("free.wishlist") end,
+						search = "wish list, reward, quest reward, choice, auto pick, forever leveling bis",
+						help = L["When a quest lets you choose a reward and one is on your Forever Leveling BiS wish list, that one is the pick: in the guide's reward line, marked on the reward panel, and taken by auto-pick if you use it."] },
+				} },
 			{ kind = "button", icon = "sliders", button = L["Adjust"], label = L["Adjust weights"], disabled = disabled,
 				search = "stat weights, change weights, tweak, revert, default",
 				help = L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."],

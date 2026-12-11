@@ -2,9 +2,10 @@
 -- Quest rewards: the marks on the reward choices, and, when qol.rewardAutoPick
 -- is on (default off; Shift suppresses), taking the best one.
 --
--- Best = the largest upgrade by Polestar.Gear (IsUpgrade's delta) when any
--- choice is an upgrade; otherwise the highest vendor value (sell price times
--- the stack). Gear verdicts are used only while Polestar.Gear is enabled.
+-- Best = a choice on the Forever Leveling BiS wish list while its reward pick
+-- is on (free.wishlistReward, Lookup/Wish.lua); else the largest upgrade by
+-- Polestar.Gear (IsUpgrade's delta) when any choice is an upgrade; otherwise
+-- the highest vendor value (sell price times the stack). Gear verdicts are used only while Polestar.Gear is enabled.
 -- Item data can be uncached when the panel opens; the ranking for auto-pick
 -- is retried a few times before it settles, and the marks redraw as item data
 -- arrives.
@@ -64,15 +65,39 @@ local function isUpgrade(c)
 	return c.upgrade and (c.delta or 0) > 0 or false
 end
 
--- choices = { { index, link, count, value, upgrade, delta }, ... }
--- -> ordered list of choice indices, best first, and the reason ("upgrade" | "value").
+-- Whether choice c is on the Forever Leveling BiS wish list while its reward
+-- pick is on (free.wishlistReward, Lookup/Wish.lua).
+local function wished(c)
+	local W = ns.FreeWish
+	local id = c.itemID or (c.link and tonumber(c.link:match("item:(%d+)")))
+	return id and W and W.RewardPick and W.RewardPick() and W.IsWished(id) or false
+end
+
+-- choices = { { index, link, itemID, count, value, upgrade, delta }, ... }
+-- -> ordered list of choice indices, best first, and the reason ("wish" |
+-- "upgrade" | "value"): a wished choice first, before any upgrade.
 function Rewards.Rank(choices)
-	local anyUpgrade = false
+	local anyUpgrade, anyWish = false, false
 	for i = 1, #choices do
 		if isUpgrade(choices[i]) then anyUpgrade = true end
+		if wished(choices[i]) then anyWish = true end
 	end
 	local order = {}
 	for i = 1, #choices do order[i] = choices[i] end
+	if anyWish then
+		sort(order, function(a, b)
+			local wa, wb = wished(a), wished(b)
+			if wa ~= wb then return wa end
+			local da = isUpgrade(a) and a.delta or -1
+			local db = isUpgrade(b) and b.delta or -1
+			if da ~= db then return da > db end
+			if (a.value or 0) ~= (b.value or 0) then return (a.value or 0) > (b.value or 0) end
+			return a.index < b.index
+		end)
+		local out = {}
+		for i = 1, #order do out[i] = order[i].index end
+		return out, "wish"
+	end
 	if anyUpgrade then
 		sort(order, function(a, b)
 			local da = isUpgrade(a) and a.delta or -1
@@ -465,7 +490,7 @@ local function evaluate(gen, tries, quest)
 	local order, reason = Rewards.Rank(choices)
 	local best = order[1]
 	Rewards.best, Rewards.reason, Rewards.order = best, reason, order
-	local why = reason == "upgrade" and L["upgrade"] or L["best vendor value"]
+	local why = reason == "wish" and L["wish list"] or reason == "upgrade" and L["upgrade"] or L["best vendor value"]
 	if mayTake(gen, quest) then
 		local money = GetQuestMoneyToGet and ns.Compat.Readable(GetQuestMoneyToGet())
 		if money == 0 and GetQuestReward then

@@ -10348,6 +10348,39 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   within 150 yd. None while the player stands within 150 yd of such a hub.
   Its step's `purpose = false`: its goal has no "For …" line read off the
   steps after it (`Own.travelPurpose`; #5347), which it does not lead to.
+- **Wish list pick-ups** (`free.wishlist`, off by default;
+  `Lookup/Wish.lua`, `Polestar.FreeWish`). The item ids on the
+  player's Forever Leveling BiS wish lists, through its public API (version 6,
+  from Forever Leveling BiS 1.16.1: `GetWishLists`, else `GetWishList`; none
+  without it, its saved variables never read), and for each one not in the
+  bags, the bank or worn, the quests
+  the Codex gives it from (`sources` of type `quest`); for an item the Codex
+  gives no quest source, those of the API's `GetSources(itemID)` (`{ type =
+  "quest", id }` rows) when it offers it, asked at runtime, never copied (a
+  quest the Codex does not hold still makes no row). A reward quest in the
+  log keeps its own step, its note and the page's tag saying "For your wish
+  list: <items>". One not done and not held is a pick-up row: the first quest
+  of its chain (`Lookup.QuestChain`) not held or done, its prerequisites done,
+  that `Lookup.QuestBlock` lets the character take (the level it requires,
+  `minLevel`, not the one it is for), its giver's reputation reached
+  (`repFaction`, `repStanding`), seen on Forever, its
+  `parent` in the log when it has one (none at all while a quest of the chain
+  is closed for good: one of its `closedBy` held or done); its step is "Pick up: <title>", the
+  accept at its giver (none placed: no row), its note naming the items (and
+  the reward quest when it is a later one), tagged "Pick up" (and a group's
+  tag, `later` as a held group quest). Its work is a hand-in's (6 s), its gain
+  the quest's XP (at the cap, its rewards' worth), so the pick rule orders it
+  with the log's quests; pins, leave-outs and skips hold for it while it is a
+  pick-up (`forget`). Once accepted it is a held quest like any other. A plan's
+  signature reads the wished ids, and the API's `OnWishListChanged` (an item
+  starred, taken off or got: the addon takes an item off its lists once it is
+  got) fires `WISHLIST_CHANGED`, which plans again at once. Its child,
+  `free.wishlistReward` (on by default), makes a wished reward choice the one
+  to take (`Wish.IsWished`, the ids kept until a list changes):
+  `Gear.QuestPick` picks it over the gear answer it caches
+  (`wish = true`; the guide's reward line reads "Take <item> · wish list"),
+  and `QoL.Rewards.Rank` ranks it first (reason `"wish"`: the reward panel's
+  best frame, and `qol.rewardAutoPick`'s choice for those who turn it on).
 - **Plans.** A plan reads the held quests, each one's ready state and finished
   lines, the pin, the quests left out, the rule, the level and the map; it
   runs 0.3 s after a quest-log event, a level-up or a zone change when any of
