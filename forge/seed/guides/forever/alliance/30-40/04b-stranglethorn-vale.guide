@@ -26,8 +26,6 @@ pitch For characters of 35 to 36, but several quests here are level 37-38: on pu
 # 41): Venture Co. Agents (39) walk among Lake Nazferiti's Geologists, three over players here at about 35.7.
 # On the Lam (79235), from Bibbly at Kormek's Hut in 30-40/02-desolace, goes to Tokal by Booty Bay's Salty Sailor Tavern
 # on the last stop, with his Cherry for Your Thoughts? (79236: a Cherry Grog from Nixxrax Fillamug in the tavern).
-# The Caravan Road (2026-11-20 round): The Caravan Road (1041) and The Carevin Family (1042) go in on the Darkshire
-# landing, which gives The Scythe of Elune (1043) for 30-40/05's Swamp of Sorrows leg.
 # Hearthstone (#4479): the first loop's Booty Bay bind stands through Desolace (30-40/02 no longer binds at Nijel's
 # Point), so the walk from the Snapjaw Crocolisks down to Booty Bay, about 8 minutes on foot, goes by Hearthstone.
 
@@ -41,24 +39,6 @@ step Fly to Darkshire
   goto 66.3,62.7 "Stormwind flight master"
   fly "Darkshire"
   zone Duskwood
-
-step Clerk Daltry
-  when onquest 1041
-  zone Duskwood
-  tip Clerk Daltry works in Darkshire's town hall, a short walk from the flight master; Jonathan Carevin stands just east of it.
-  turnin 1041                         -- Clerk Daltry
-  accept 1042
-  turnin 1042                         -- Jonathan Carevin
-  accept 1043                         -- Jonathan Carevin: the evidence lies in the Tranquil Gardens Cemetery, on the next guide's way to the Swamp of Sorrows: keep it
-
-step Clerk Daltry
-  when turnedin 1041
-  when available 1042
-  zone Duskwood
-  tip Clerk Daltry works in Darkshire's town hall; Jonathan Carevin stands just east of it.
-  accept 1042
-  turnin 1042                         -- Jonathan Carevin
-  accept 1043                         -- Jonathan Carevin: the evidence lies in the Tranquil Gardens Cemetery, on the next guide's way to the Swamp of Sorrows: keep it
 
 step Stranglethorn Vale
   zone Stranglethorn Vale

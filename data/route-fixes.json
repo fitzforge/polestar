@@ -11620,33 +11620,6 @@
 				"issue": "#3263"
 			},
 			{
-				"q": 1037,
-				"after": [
-					"turnin",
-					1022
-				],
-				"reason": "Alliance 12-31 fix round (2026-11-20): Velinde Starsong (30, 600 XP) is taken from Sentinel Melyria with The Howling Vale's hand-in on 06-wetlands' last western-post stop and handed to Thyn'tel Bladeweaver in Darnassus on a Rut'theran hop from Auberdine before the boat (it was left out as an 18-level carry to 40-50); Velinde's Effects (1038) is done on the same hop and The Barrens Port (1039) taken for Ratchet, which opens the Caravan Road chain on the 30-40 stops (agreed with the Alliance 30-40 band).",
-				"issue": "#3263"
-			},
-			{
-				"q": 1038,
-				"after": [
-					"turnin",
-					1037
-				],
-				"reason": "Alliance 12-31 fix round (2026-11-20): Velinde's Effects (30, 600 XP): Velinde's Locker in the south of Darnassus, on the same hop as Velinde Starsong's hand-in.",
-				"issue": "#3263"
-			},
-			{
-				"q": 1039,
-				"after": [
-					"turnin",
-					1038
-				],
-				"reason": "Alliance 12-31 fix round (2026-11-20): The Barrens Port (30, 1,200 XP) is taken from Thyn'tel Bladeweaver on 06-wetlands' Darnassus hop and handed to Wharfmaster Dizzywig on Ratchet's dock at the end of 30-40/03 (about 33): a carried delivery, the start of the Caravan Road chain the 30-40 band takes on its own stops.",
-				"issue": "#3263"
-			},
-			{
 				"q": 67,
 				"after": [
 					"turnin",
@@ -12371,42 +12344,6 @@
 					1440
 				],
 				"reason": "Alliance 30-40 fix round (2026-11-20): Bone Collector (level 39, from 33, 2,250 XP): Bibbly F'utzbuckle stands at Kormek's Hut (62.2,38.9), on 30-40/02's walk from Thunder Axe Fortress to Smeed's camp; the Kodo Bones lie among the skeletons of the Kodo Graveyard (46-49,57-61), where the kodo taming already goes, and Bibbly takes them on the way home from Kolkar Village (about 300 yd added). It was taken and handed in on 30-40/06b at 38.9 with a second walk back to the hut. Players' recordings: accepted at a 25th percentile of 35.2 (48 characters).",
-				"issue": "-"
-			},
-			{
-				"q": 1040,
-				"after": [
-					"turnin",
-					1039
-				],
-				"reason": "Alliance 30-40 fix round (2026-11-20): the Caravan Road chain after The Barrens Port (1039, taken in Darnassus on 06-wetlands): Wharfmaster Dizzywig gives Passage to Booty Bay (level 30, 600 XP) with 1039's hand-in on Ratchet's dock, where 30-40/03 ends; Caravaneer Ruzzgot stands on Booty Bay's dock, 30-40/04's first stop.",
-				"issue": "-"
-			},
-			{
-				"q": 1041,
-				"after": [
-					"turnin",
-					1040
-				],
-				"reason": "Alliance 30-40 fix round (2026-11-20): the Caravan Road chain after The Barrens Port (1039, taken in Darnassus on 06-wetlands): The Caravan Road (1,200 XP), Ruzzgot to Clerk Daltry in Darkshire, a delivery carried through 30-40/02 to 30-40/04b, which flies into Darkshire.",
-				"issue": "-"
-			},
-			{
-				"q": 1042,
-				"after": [
-					"turnin",
-					1041
-				],
-				"reason": "Alliance 30-40 fix round (2026-11-20): the Caravan Road chain after The Barrens Port (1039, taken in Darnassus on 06-wetlands): The Carevin Family (250 XP), Daltry to Jonathan Carevin, beside him in Darkshire.",
-				"issue": "-"
-			},
-			{
-				"q": 1043,
-				"after": [
-					"turnin",
-					1042
-				],
-				"reason": "Alliance 30-40 fix round (2026-11-20): the Caravan Road chain after The Barrens Port (1039, taken in Darnassus on 06-wetlands): The Scythe of Elune (2,450 XP): the Mound of Dirt in the Tranquil Gardens Cemetery (Duskwood 73.5,79.1, Nightbane worgen 29-31) is about 570 yd off 30-40/05's walk from Darkshire to Deadwind Pass, and Carevin takes it when the guide comes back through Darkshire. Answered Questions (1044, Darnassus) is left out.",
 				"issue": "-"
 			},
 			{
@@ -13543,6 +13480,12 @@
 				"faction": "Alliance",
 				"reason": "To Serve Kum'isha (2521) is the old version of the quest: in players' recordings Kum'isha the Collector refused it to 51 people of level 45 or more (38 established) and gave her Forever version (93685) only after The Found One (93684, from Magtoor in the Swamp of Sorrows). The Burning Steppes guide asked for 2521 when a Flawless Draenethyst Sphere dropped, a quest she never gives; the chain behind 93685 is not on the route.",
 				"issue": "#4597"
+			},
+			{
+				"q": 1037,
+				"faction": "Alliance",
+				"reason": "Velinde Starsong and the Caravan Road chain (1037-1043) forced an Auberdine -> Rut'theran -> Darnassus -> Auberdine ping-pong (~6.5m) for 1,200 XP right beside the Menethil boat.",
+				"issue": "-"
 			}
 		],
 		"revert": [
