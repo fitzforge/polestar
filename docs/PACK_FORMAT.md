@@ -16,7 +16,7 @@ The handbook is [PACKS.md](PACKS.md).
 [The addon](#the-addon) · [TOC fields](#toc-fields) ·
 [Rules Polestar enforces](#rules-polestar-enforces) ·
 [Polestar's own extra packs](#polestars-own-extra-packs) ·
-[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Format 12](#format-12) · [Format 13](#format-13) · [Import strings](#import-strings) · [Versioning](#versioning)
+[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Format 12](#format-12) · [Format 13](#format-13) · [Format 14](#format-14) · [Import strings](#import-strings) · [Versioning](#versioning)
 
 A community addon is an addon for World of Warcraft: Forever that depends
 on Polestar and registers guides with it. It is built from a pack: a folder
@@ -432,6 +432,7 @@ hold:
 | `"buff"` | `spell` (format 11) | the player has the aura of that spell id, a buff or a debuff (`Compat.PlayerHasAura`); while the client refuses to say, neither `buff` nor `!buff` holds |
 | `"equipped"` | `item` (format 11) | the player wears the item (`Compat.IsItemEquipped`); while the client cannot say, neither `equipped` nor `!equipped` holds |
 | `"indoors"` | nothing more (format 11) | the player is indoors (`Compat.IsIndoors`); while the client cannot say, neither holds |
+| `"party"` | nothing more, or `n` (format 14) | the player is in a party of `n` or more players, 2 without `n` (`Compat.PartySize`: the players of the group, the player among them; 0 alone or in a raid) |
 | `"group"` | `q` (format 5) | the player answered "do it" for that group quest (`CharState().groupQuests[q] == "do"`); unanswered, the step applies and is not done, so the route waits there; refused in `nextWhen` and `skipto` |
 
 ```lua
@@ -443,7 +444,8 @@ without its keys, refuses the guide. Polestar 0.2.6 reads every kind above
 but `"money"`, `"dungeon"`, `"upgrade"`, `"done"`, `"skill"`, `"cooldown"`, `"group"` and `"knows"`, which came after it: a guide with one, on a
 step or a `next` option, is written in format 5, so 0.2.6 says the pack needs
 Polestar 0.3.0 instead of refusing the guide ("bad when"). `"taxi"` came with
-Polestar 0.4.0 the same way (format 10). Once the route has moved past a step,
+Polestar 0.4.0 the same way (format 10), `"party"` with 0.5.0 (format 14).
+Once the route has moved past a step,
 Polestar stores whether its `when` held (per character, guide and step) and
 reads that from then on.
 
@@ -1062,6 +1064,26 @@ a string `way` or `text` refuses the guide.
 { title = "Get 55 Chunk of Boar Meat", when = { { k = "way", way = "meat" } }, goals = { ... } }
 ```
 
+## Format 14
+
+Format 13 with the **`party` `when` predicate** (the character is in a
+party), on a step, a `skipto` or a `next` option. Polestar 0.5.0 and later
+read it; an older Polestar refuses the pack as too new.
+
+`party` predicate: `{ k = "party" }`, or `{ k = "party", n = <N> }` with the
+least size of the party (2 to 5); `neg = true` as for any predicate. It holds
+while the player is in a party of `n` or more players (2 without `n`), the
+player among them (`Compat.PartySize`: `IsInGroup` and never `IsInRaid`,
+`GetNumGroupMembers`). A raid is no party, where quest kills do not count. As
+the other states, it is read when the route reaches the step and the outcome
+stored: a step passed while alone stays passed. A roster change makes a guide
+that asks for it look again (`GROUP_ROSTER_UPDATE`, `GROUP_LEFT`). A size that
+is not a whole number from 2 to 5 refuses the guide.
+
+```lua
+{ title = "Take the elite quest", when = { { k = "party", n = 3 } }, goals = { ... } }
+```
+
 ## Import strings
 
 One compiled guide as one line of text, for a player to paste under Polestar's
@@ -1147,7 +1169,8 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
   `equipped` and `indoors` when predicates) by 0.4.1 and later, format 12
   (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later, and format 13
-  (the `way` goal and when predicate) by 0.4.5 and later.
+  (the `way` goal and when predicate) by 0.4.5 and later, and format 14
+  (the `party` when predicate) by 0.5.0 and later.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

@@ -317,6 +317,7 @@ function whenHolds(w, when) {
 				break;
 			}
 			case 'group': ok = w.groups === 'do'; break; // playtest's answer at group quests (skip: the solo route)
+			case 'party': ok = false; break; // the playtest plays alone: no party (so `!party` holds)
 			case 'dungeon': ok = !!(w.chosen && w.chosen(p)); break; // the dungeons the player chose (none: the solo route)
 			case 'bound': ok = !p.name || w.bound == null || String(w.bound).toLowerCase() === String(p.name).toLowerCase(); break;
 			case 'taxi': { // a flight path learnt on the way (a getfp), by its node, else its name

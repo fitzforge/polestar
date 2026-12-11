@@ -470,9 +470,10 @@ function onlyFits(only, { race, faction, cls }) {
 }
 
 // A step's `when group` predicates with every group quest answered `groups`
-// ("do" or "skip"); its other predicates are left to the play.
+// ("do" or "skip"), and its `when party`: a playtest player is alone, so `party`
+// never holds; its other predicates are left to the play.
 function groupsFit(when, groups) {
-	return !(when || []).some((p) => p.k === 'group' && (groups === 'do') === !!p.neg);
+	return !(when || []).some((p) => (p.k === 'group' && (groups === 'do') === !!p.neg) || (p.k === 'party' && !p.neg));
 }
 
 // The dungeons a playtest player chose (`--dungeon`, as Options' "Dungeons in

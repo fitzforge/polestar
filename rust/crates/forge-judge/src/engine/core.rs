@@ -616,6 +616,8 @@ impl<'a> Sim<'a> {
 			"taxi" => self.fp_known(p.node, p.name.as_deref()),
 			// No spellbook in the stub: no spell is known.
 			"knows" => false,
+			// No party in the stub: the replay plays alone.
+			"party" => false,
 			"group" => match q0.and_then(|q| self.group_answer(q)) {
 				None => return true,
 				Some(a) => a == Groups::Do,

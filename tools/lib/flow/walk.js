@@ -75,8 +75,8 @@ function applies(only, race, cls, faction) {
 // its getfp lines, the flights taken), bound (the inn of the walk's last sethome), has (an item the walk got: collected,
 // bought, a quest's starting item, with its count), zone (the zone of the walk's last goal); so a `taxi`/`!taxi` or
 // `bound`/`!bound` pair plays one side, not both. knows never holds (the walk learns no spells: a fresh character does
-// the training steps); group, money, skill, profession, item and reputation conditions never hold (the solo route, no
-// optional purchases).
+// the training steps); group, party, money, skill, profession, item and reputation conditions never hold (the solo
+// route, no optional purchases).
 function whenOk(when, level, walk = null, dungeons = '', dungeonQuests = 'all') {
 	for (const c of list(when)) {
 		const k = c.k;
@@ -106,7 +106,7 @@ function whenOk(when, level, walk = null, dungeons = '', dungeonQuests = 'all') 
 		} else if (k === 'dungeon') {
 			ok = dungeons === 'all' || dungeons.split(',').includes(String(c.map));
 			if (c.all) ok = ok && dungeonQuests === 'all';
-		} else if (['group', 'money', 'skill', 'prof', 'item', 'rep'].includes(k)) {
+		} else if (['group', 'party', 'money', 'skill', 'prof', 'item', 'rep'].includes(k)) {
 			ok = false;
 		}
 		if (c.neg) ok = !ok;

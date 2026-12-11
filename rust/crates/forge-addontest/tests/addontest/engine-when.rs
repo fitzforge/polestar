@@ -329,6 +329,92 @@ fn taxi_holds_for_a_flight_path_the_character_knows_by_its_node_else_by_its_name
 	assert_eq!(out[0], json!(["node not known=na", "!node not known=current", "node known=current", "!node known=na", "name not known=na", "name known=current"]));
 }
 
+// The client's group calls over two globals: STUB_PARTY the players of the party, the character among them (0
+// alone); STUB_RAID whether it is a raid.
+const GROUP_API: &str = r#"
+	STUB_PARTY, STUB_RAID = 0, false
+	IsInGroup = function() return STUB_PARTY > 0 end
+	IsInRaid = function() return STUB_RAID end
+	GetNumGroupMembers = function() return STUB_PARTY end"#;
+
+/// `when` on step 2, the character in a party of `party` players (0 alone) or in a raid from the login on;
+/// `script` runs once the quest log is read. Step 2's status then: "current" (it applies), "skipped" (the
+/// route passed it and the outcome is stored), "na" (its `when` fails, nothing stored yet).
+fn party_status(when: &str, party: u8, raid: bool, script: &str) -> String {
+	let login = format!("{GROUP_API}\nSTUB_PARTY, STUB_RAID = {party}, {raid}");
+	let out = run(
+		when,
+		&format!("{TAKEN}{WHEN_BEFORE}"),
+		None,
+		&login,
+		&format!(
+			"{script}
+			emit(E.GetStepView(2).status)"
+		),
+	);
+	out[0].as_str().unwrap().to_owned()
+}
+
+#[test]
+fn party_holds_in_a_party_of_the_size_or_more_never_alone_or_in_a_raid_is_read_again_when_the_roster_moves_and_stays_passed() {
+	const ANY: &str = r#"{ { k = "party" } }"#;
+	const THREE: &str = r#"{ { k = "party", n = 3 } }"#;
+	const NOT_ANY: &str = r#"{ { k = "party", neg = true } }"#;
+	const NOT_THREE: &str = r#"{ { k = "party", n = 3, neg = true } }"#;
+	const JOIN2: &str = "STUB_PARTY = 2; stub.fire(\"GROUP_ROSTER_UPDATE\"); flush()";
+	const JOIN3: &str = "STUB_PARTY = 3; stub.fire(\"GROUP_ROSTER_UPDATE\"); flush()";
+	const TO_RAID: &str = "STUB_RAID = true; stub.fire(\"GROUP_ROSTER_UPDATE\"); flush()";
+	const LEFT: &str = "STUB_PARTY = 0; stub.fire(\"GROUP_LEFT\"); flush()";
+	// Each story is its own run: the party is as written from the login on, then `script`.
+	let story = |label: &str, when: &str, party: u8, raid: bool, script: &str| format!("{label}={}", party_status(when, party, raid, script));
+	assert_eq!(
+		[
+			// Any party; a raid is none.
+			story("alone", ANY, 0, false, ""),
+			story("a party of two", ANY, 2, false, ""),
+			story("a party of five", ANY, 5, false, ""),
+			story("a raid of five", ANY, 5, true, ""),
+			// A size: that many players or more.
+			story("three asked, a party of two", THREE, 2, false, ""),
+			story("three asked, a party of three", THREE, 3, false, ""),
+			story("three asked, a raid of five", THREE, 5, true, ""),
+			// The way alone.
+			story("not in a party, alone", NOT_ANY, 0, false, ""),
+			story("not in a party, a party of two", NOT_ANY, 2, false, ""),
+			story("not in a party, a raid", NOT_ANY, 5, true, ""),
+			story("fewer than three, a party of two", NOT_THREE, 2, false, ""),
+			story("fewer than three, a party of three", NOT_THREE, 3, false, ""),
+			story("fewer than three, alone", NOT_THREE, 0, false, ""),
+			// The roster moves once the route is on the step: looked at again, and a step whose `when` no longer
+			// holds is passed.
+			story("a party of two, then a raid", ANY, 2, false, TO_RAID),
+			story("a party of two, then the party left", ANY, 2, false, LEFT),
+			story("not in a party, then a party of two", NOT_ANY, 0, false, JOIN2),
+			// Passed while alone, it stays passed when the party forms later (only unskipped brings it back).
+			story("alone, then a party of three", ANY, 0, false, JOIN3),
+		],
+		[
+			"alone=skipped",
+			"a party of two=current",
+			"a party of five=current",
+			"a raid of five=skipped",
+			"three asked, a party of two=skipped",
+			"three asked, a party of three=current",
+			"three asked, a raid of five=skipped",
+			"not in a party, alone=current",
+			"not in a party, a party of two=skipped",
+			"not in a party, a raid=current",
+			"fewer than three, a party of two=current",
+			"fewer than three, a party of three=skipped",
+			"fewer than three, alone=current",
+			"a party of two, then a raid=skipped",
+			"a party of two, then the party left=skipped",
+			"not in a party, then a party of two=skipped",
+			"alone, then a party of three=skipped"
+		]
+	);
+}
+
 #[test]
 fn a_turn_in_whose_only_accept_sits_in_a_step_passed_by_its_when_goes_with_it() {
 	let out = emitted(&RunAddon {

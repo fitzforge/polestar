@@ -1611,6 +1611,9 @@ function Own.predicateHolds(p)
 		-- The client will not say: the predicate holds neither way.
 		if is == nil then return false end
 		ok = is
+	elseif k == "party" then
+		-- A party (two to five players, the character among them; never a raid) of n or more players.
+		ok = C.PartySize() >= (p.n or 2)
 	elseif k == "group" then
 		local answer = Own.groupAnswer(p.q)
 		-- Unanswered: the step applies either way, and waits (Own.groupPending).
@@ -16505,6 +16508,10 @@ function Own.whenText(p)
 		local N = ns.Names
 		local name = (N and N.Instance and N.Instance(p.map)) or p.name
 		return (neg and L["Only if you skip %s"] or L["Only if you run %s in your route"]):format(name)
+	elseif k == "party" then
+		local n = p.n or 2
+		if neg then return n > 2 and L["Only in a party of fewer than %d players, or none"]:format(n) or L["Only while you are not in a party"] end
+		return n > 2 and L["Only in a party of %d or more players"]:format(n) or L["Only in a party"]
 	end
 	return L["Skipped for your character: its conditions do not hold"]
 end
@@ -22688,10 +22695,11 @@ local function onUpdateEvent() requestUpdate() end
 
 -- What guide g asks about that only a few guides do, worked out once: `buff` (a
 -- `buff` goal or predicate), `equip` (an `equip` goal or `when equipped`),
--- `deposit` (a `deposit` goal), `indoors` (`when indoors`), on a step or a jump.
+-- `deposit` (a `deposit` goal), `indoors` (`when indoors`), `party` (`when party`: the
+-- group's roster), on a step or a jump.
 -- -> { kind = true, ... }
 local ASKED_GOAL = { buff = "buff", equip = "equip", deposit = "deposit" }
-local ASKED_WHEN = { buff = "buff", equipped = "equip", indoors = "indoors" }
+local ASKED_WHEN = { buff = "buff", equipped = "equip", indoors = "indoors", party = "party" }
 Own.askedBy = setmetatable({}, { __mode = "k" })
 function Own.asks(g)
 	local asks = Own.askedBy[g]
@@ -22759,6 +22767,10 @@ ns.RegisterEvent("PLAYER_EQUIPMENT_CHANGED", function() askedUpdate("equip") end
 ns.RegisterEvent("PLAYERBANKSLOTS_CHANGED", function() askedUpdate("deposit") end)
 for _, event in ipairs({ "ZONE_CHANGED_INDOORS", "MINIMAP_UPDATE_ZOOM" }) do
 	ns.RegisterEvent(event, function() askedUpdate("indoors") end)
+end
+-- `when party`: a player joined or left the group, or the character left it.
+for _, event in ipairs({ "GROUP_ROSTER_UPDATE", "GROUP_LEFT" }) do
+	ns.RegisterEvent(event, function() askedUpdate("party") end)
 end
 -- The quest database says which quest collects count the bags (Own.bagCollect).
 ns.On("QUESTDB_LOADED", function()

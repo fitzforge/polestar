@@ -194,7 +194,8 @@ a `when taxi` predicate, Polestar 0.4.0; with `either`, `upto`, a `buff`,
 `deposit` or `equip` goal, points on a `rep` goal, or a `when rep`, `when
 buff`, `when equipped` or `when indoors` predicate, Polestar 0.4.1; with a
 `spec` goal, a `when spec` predicate or `goto … nearest`, Polestar 0.4.4; with a
-`way` goal or a `when way` predicate, Polestar 0.4.5.
+`way` goal or a `when way` predicate, Polestar 0.4.5; with a `when party`
+predicate, Polestar 0.5.0.
 
 ## How guides read (Polestar 0.4.4)
 
