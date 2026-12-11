@@ -343,7 +343,7 @@ step Rumbleshot's Ammo
 
 step Boars and bears
   tip Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to Kharanos and the depot: kill them on the walk back.
-  collect 2886 quest 384.1                    -- Crag Boar Rib
+  collect 2886 quest 384.1 @36.4,54.2 map 1426 era -- Crag Boar Rib: Crag Boars and Large Crag Boars north-west of Kharanos
   collect 769 quest 317.1                     -- Chunk of Boar Meat
   collect 6952 quest 317.2                    -- Thick Bear Fur
 

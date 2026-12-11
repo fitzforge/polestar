@@ -182,7 +182,7 @@ step Saldean's Farm
 
 step Goretusk Snouts
   tip Young Goretusks root in the fields along the road south from Saldean's to Sentinel Hill: take their snouts on the way.
-  collect 731 quest 38.3                      -- Goretusk Snout
+  collect 731 quest 38.3 @60.6,30.0 map 1436 era -- Goretusk Snout: Young Goretusks east of Saldean's Farm
 
 # ---------------------------------------------------------------- Sentinel Hill
 
@@ -288,7 +288,7 @@ step The Jansen Stead
 
 step Harvest Watchers north of Saldean's Farm
   tip On the way south from the Jansen Stead to Saldean's Farm: Harvest Watchers (level 14-15) work the fields west of the road. Stick to them: they are the only mechanicals that count for The Killing Fields, and they drop everything else here too: the isosprings, gyrostabilizers, Okra and sometimes a Precessive Autocognition Assembly. Harvest Golems drop some of the parts but don't count, and the Harvest Reapers (17) are too high. Foe Reaper 4000, a level 20 rare, walks these fields: leave it alone.
-  kill 114 quest 9                            -- Harvest Watchers
+  kill 114 quest 9 @55.3,33.7 map 1436 era    -- Harvest Watchers, by Saldean's Farm away from Foe Reaper 4000
   collect 255007 quest 92909.1
   collect 255010 quest 92909.2
   collect 732 quest 38.4                      -- Okra
@@ -316,8 +316,8 @@ step Saldean's Farm
 
 step Finish the Red Leather Bandanas
   when !has 829 x15
-  tip Still short of fifteen? Defias Trappers camp in the fields just west of Sentinel Hill.
-  collect 829 quest 153.1 @48.53,45.24        -- Red Leather Bandanas
+  tip Still short of fifteen? Defias Smugglers and Trappers camp in the fields west of Sentinel Hill, away from Vultros.
+  collect 829 quest 153.1 @41.1,41.8 map 1436 era -- Red Leather Bandanas
 
 step Sentinel Hill
   label q153
