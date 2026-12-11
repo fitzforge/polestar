@@ -5169,7 +5169,7 @@ Polestar.Nav.handoff.Yielding() -> bool  -- the option off and a journey not Pol
   (or the bare toggle turning it on), `/polestar route` and
   `/polestar skipleg`. Polestar's arrival chime is silent meanwhile.
 
-Tested by `rust/crates/forge-addontest/tests/addontest/nav-handoff.rs` against a fake API written to its
+Tested by `rust/crates/forge-addontest/tests/addontest/nav-handoff.rs` against a fake API written to Shortest Path Forever's own
 `docs/api.md` (v1.33.0: version 1, minor 3; and 1.34.0's version 2).
 
 ### MapCanvas — drawing on Blizzard's map frames
