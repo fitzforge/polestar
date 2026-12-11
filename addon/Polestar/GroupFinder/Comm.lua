@@ -7,7 +7,7 @@
 -- to someone else's search goes out without a click while `autoReply`
 -- is on (on by default), and only for quests you have.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local Protocol = ns.Protocol
 local Channels = ns.Channels
@@ -204,7 +204,9 @@ local function onSearchOrReply(sender, m, chatType)
 	-- without a click: then the answer goes even with autoReply off, and the
 	-- searcher is expected to invite us. Without a search of ours, only
 	-- autoReply answers, and nobody is expected.
-	local wantsGroup = shared and ns.Get("autoGroup") and m.flags:find("g", 1, true) ~= nil and ns.Group.WithinReach(m)
+	local wantsGroup = shared and ns.Get("autoGroup") and m.flags:find("g", 1, true) ~= nil
+		and not m.flags:find("t", 1, true) and not (ns.OnTaxi and ns.OnTaxi())
+		and Matcher.SameZone(m)
 	if (ns.Get("autoReply") or wantsGroup) and chatType ~= "WHISPER" and ns.Now() - (lastReply[sender] or -math.huge) >= REPLY_GAP then
 		pruneReplies(ns.Now())
 		lastReply[sender] = ns.Now()
@@ -235,6 +237,10 @@ local function onMessage(_, prefix, text, chatType, sender)
 	-- A player of the other faction cannot group with us.
 	local theirs, mine = m.flags:match("[AH]"), Protocol.Flags():match("[AH]")
 	if theirs and mine and theirs ~= mine then return end
+	if m.kind == "P" then
+		if chatType == "WHISPER" then ns.Group.OnPosition(sender, m) end
+		return
+	end
 	if not ns.Lang.Compatible(m.langs) then
 		if m.kind == "S" or m.kind == "R" then ns.Matcher.Remove(sender) end
 		return

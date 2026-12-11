@@ -156,7 +156,7 @@ end
 local function render()
 	if not frame then return end
 	local TR = trackers()
-	if not (flight and ns.Get("maps.flightTimer")) then
+	if not (flight and not (ns.LiteMode and ns.LiteMode()) and ns.Get("maps.flightTimer")) then
 		frame:Hide()
 		return
 	end
@@ -363,7 +363,7 @@ ns.RegisterEvent("TAXIMAP_OPENED", function()
 end)
 
 local function onTake(slot)
-	if not ns.Get("maps.flightTimer") then return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.flightTimer") then return end
 	local dest = slots[slot]
 	if not dest then
 		local id, name = Client.TaxiSlot(slot)

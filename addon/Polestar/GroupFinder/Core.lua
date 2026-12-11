@@ -1,22 +1,23 @@
--- Polestar Group Finder: the module's own namespace over Polestar's.
+-- Polestar Group Finder: the module's own namespace inside Polestar.
 --
--- This folder loads on demand (Data.Pack): at login while the finder is on
--- (groupFinder.enabled, on by default), or the first time the player turns
--- it on or opens its panel. Polestar's door (Polestar/Quests/GroupFinder.lua)
--- holds its settings, its key bindings' and command's entry points and the
--- guide menu's row; docs/ARCHITECTURE.md, "Group Finder", is the contract.
+-- Part of Polestar (GroupFinder/GroupFinder.xml): on by default since 0.5
+-- (groupFinder.enabled); off, it sends nothing and joins no channel.
+-- Polestar/Quests/GroupFinder.lua holds its settings, its key bindings' and
+-- command's entry points and the guide menu's row; docs/ARCHITECTURE.md,
+-- "Group Finder", is the contract.
 --
--- The files here talk to each other through `ns` (the folder's own table,
--- as an addon's second argument): a small message bus of their own
--- (ns.On / ns.Fire: SETTING, ENABLED, SESSION, PEERS, ...), their game events
--- (ns.RegisterEvent) and their settings, which are Polestar's under
--- "groupFinder." (ns.Get("autoGroup") reads Polestar.Get("groupFinder.autoGroup")).
--- The per-character memory of a group formed through the finder is in
--- Polestar.CharState().groupFinder.
+-- The files here talk to each other through `ns` (their own private table on
+-- Polestar.GroupFinder.Private, separate from Polestar's top-level namespace):
+-- a small message bus of their own (ns.On / ns.Fire: SETTING, ENABLED,
+-- SESSION, PEERS, ...), their game events (ns.RegisterEvent) and their
+-- settings, which are Polestar's under "groupFinder." (ns.Get("autoGroup")
+-- reads Polestar.Get("groupFinder.autoGroup")). The per-character memory of a
+-- group formed through the finder is in Polestar.CharState().groupFinder.
 
-local ADDON, ns = ...
-local P = Polestar
+local ADDON, P = ...
 local L = P.L
+local ns = {}
+P.GroupFinder.Private = ns
 
 ns.P = P
 ns.L = L
@@ -36,7 +37,10 @@ end
 -- Settings: Polestar's, under groupFinder. (defaults in the door)
 ---------------------------------------------------------------------------
 
-function ns.Get(key) return P.Get(ns.SECTION .. "." .. key) end
+function ns.Get(key)
+	if key == "enabled" and P.LiteMode and P.LiteMode() then return false end
+	return P.Get(ns.SECTION .. "." .. key)
+end
 function ns.Set(key, value) P.Set(ns.SECTION .. "." .. key, value) end
 
 -- The per-character memory (Leave.lua).
@@ -120,6 +124,21 @@ function ns.InGroup()
 	return (IsInGroup and IsInGroup()) and true or false
 end
 
+function ns.OnTaxi()
+	return (UnitOnTaxi and ns.Readable(UnitOnTaxi("player"))) and true or false
+end
+
+function ns.IsDeadOrGhost()
+	if UnitIsDeadOrGhost and ns.Readable(UnitIsDeadOrGhost("player")) then return true end
+	if UnitIsDead and ns.Readable(UnitIsDead("player")) then return true end
+	return (UnitIsGhost and ns.Readable(UnitIsGhost("player"))) and true or false
+end
+
+function ns.InCombat()
+	if InCombatLockdown and InCombatLockdown() then return true end
+	return (UnitAffectingCombat and ns.Readable(UnitAffectingCombat("player"))) and true or false
+end
+
 function ns.InviteUnit(name)
 	local fn = (C_PartyInfo and C_PartyInfo.InviteUnit) or InviteUnit
 	if fn then pcall(fn, name) end
@@ -147,7 +166,7 @@ function ns.SetEnabled(on)
 	ns.Set("enabled", on and true or false)
 end
 
-local wasOn
+local wasOn = false
 local function checkEnabled()
 	local on = ns.Get("enabled") and true or false
 	if on == wasOn then return end
@@ -162,14 +181,18 @@ P.On("SETTING_CHANGED", function(path)
 		checkEnabled()
 		return
 	end
+	if path == "ui.mode" then
+		checkEnabled()
+		return
+	end
 	local key = path:match("^groupFinder%.(.+)$")
 	if not key then return end
 	ns.Fire("SETTING", key, ns.Get(key))
 	if key == "enabled" then checkEnabled() end
 end)
 
--- Door.lua, the last file: every file is in. Tell them, then start: now
--- when the folder loads after login, else with Polestar's login.
+-- Door.lua, the last file: every file is in. Tell them, then start with
+-- Polestar's login.
 local function start()
 	ns.Fire("LOGIN")
 	checkEnabled()

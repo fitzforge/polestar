@@ -6,7 +6,7 @@
 -- step's goals' `quest`) and the Compat layer, kept until the step, the guide
 -- or the tabs change, or the quest log does.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local P = ns.P
 
 local stepCache, stepDirty = {}, true

@@ -12,7 +12,7 @@
 -- one has no room) and hides with it (Dock.lua); with the guide window
 -- hidden, it is a movable window of its own.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 local W = ns.Widgets
 
@@ -24,8 +24,8 @@ local MIN_W, MAX_W = 300, 600 -- the widths its grip allows
 local ROWS = 6
 -- The cog's quick settings: the few changed mid-play, then All settings….
 local QUICK = {
-	{ kind = "toggle", key = "groupFinder.autoGroup", label = L["Group automatically (same quest)"], help = L["After your search, with a player in the same zone or within 10 levels who shares a quest with you; both need it on."] },
-	{ kind = "toggle", key = "groupFinder.sameZoneOnly", label = L["Same zone only"], help = L["Only list and auto-group with players in your current zone."] },
+	{ kind = "toggle", key = "groupFinder.autoGroup", label = L["Group automatically (same quest)"], help = L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] },
+	{ kind = "toggle", key = "groupFinder.sameZoneOnly", label = L["Same zone only"], help = L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] },
 	{ kind = "toggle", key = "groupFinder.autoReply", label = L["Let others find me"], help = L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] },
 	{ kind = "toggle", key = "groupFinder.autoRetry", label = L["Keep searching"], help = L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] },
 	{ kind = "toggle", key = "groupFinder.openNear", label = L["Open near my quest"], help = L["Opens this panel near an objective of a quest worth a group."] },
@@ -288,6 +288,7 @@ function UI.AnnounceTip(self)
 	else
 		GameTooltip:AddLine(L["No quest to announce."], nil, nil, nil, true)
 	end
+	if Polestar and Polestar.Theme then Polestar.Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end
 
@@ -375,6 +376,7 @@ local function build()
 end
 
 function UI.Show()
+	if ns.P.LiteMode and ns.P.LiteMode() then return end
 	if not panel then build() end
 	UI.Place()
 	panel:Show()
@@ -401,6 +403,10 @@ function UI.ForQuest() return widgets.forQuest end
 
 ns.TogglePanel = UI.Toggle
 ns.RegisterEvent("GROUP_ROSTER_UPDATE", function() listOpen = false end)
+
+ns.On("ENABLED", function(on)
+	if not on and ns.P.LiteMode and ns.P.LiteMode() then UI.Hide() end
+end)
 
 for _, msg in ipairs({ "PEERS", "CHANNELS", "SETTING", "ENABLED", "SEARCHED", "SEARCH_RETRY", "SESSION", "ANNOUNCED" }) do
 	ns.On(msg, UI.Refresh)

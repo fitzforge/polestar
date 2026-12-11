@@ -2563,7 +2563,7 @@ GF.Part(function(GF)
 			end
 			-- Or no guide at all: the quests the player picks up themselves (Free mode,
 			-- Lookup/Free.lua; its link made the first time it shows).
-			if ns.Free then
+			if ns.Free and not (ns.LiteMode and ns.LiteMode()) then
 				if not rawget(empty, "FreeLink") then
 					empty.FreeLink = W.Link(empty, "", empty.act, { role = "note" })
 					empty.FreeLink.psTip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."]

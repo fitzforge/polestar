@@ -9,7 +9,7 @@
 -- the search and tells the others (Comm.Stop). A search also ends when you
 -- turn the addon off, enter an instance or your group is full.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 
 local Session = {}

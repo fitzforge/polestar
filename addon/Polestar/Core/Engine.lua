@@ -12812,6 +12812,7 @@ end
 
 -- (Own.trainChecked: the level last checked this session)
 local function checkTrainDue()
+	if ns.LiteMode and ns.LiteMode() then return end
 	local mode = ns.Get("behavior.trainReminder")
 	local every = (mode == "1" and 1) or (mode == "2" and 2) or nil
 	local level = player and player.level
@@ -18838,7 +18839,7 @@ function Own.hereBuild()
 	local list, n = {}, 0
 	Own.hereAll, Own.hereEscort = list, false
 	local live = computed
-	local active = guide and live and logReady and ns.Get("behavior.whileHere")
+	local active = guide and live and logReady and not (ns.LiteMode and ns.LiteMode()) and ns.Get("behavior.whileHere")
 	Own.hereFlyBuild(active and pc or nil)
 	Own.hereGatherBuild(active and pc or nil)
 	Own.hereVendorBuild(active and pc or nil, live)
@@ -20030,14 +20031,14 @@ end
 -- again.
 ns.On("SETTING_CHANGED", function(path)
 	if type(path) ~= "string" then return end
-	local all = path == "" or path == "behavior"
+	local all = path == "" or path == "behavior" or path == "ui" or path == "ui.mode"
 	if all or path == "behavior.groupQuests" or path:sub(1, 18) == "behavior.whileHere" then
 		Own.hereDirty = true
 		-- A hand-in or a flight master turned away for its detour is weighed again at the new seconds.
 		if all or path == "behavior.whileHereTurninSeconds" or path == "behavior.whileHereFlightSeconds" then
 			for goal in pairs(Own.hereWalked) do Own.hereWalked[goal] = nil end
 		end
-		if (all or path == "behavior.whileHere") and not ns.Get("behavior.whileHere") and Own.hereClear(false) then evaluate() end
+		if (all or path == "behavior.whileHere") and ((ns.LiteMode and ns.LiteMode()) or not ns.Get("behavior.whileHere")) and Own.hereClear(false) then evaluate() end
 		requestUpdate()
 	end
 end)
@@ -20929,7 +20930,7 @@ ns.RegisterEvent("MERCHANT_CLOSED", function() Own.hereVendorAt = false end)
 
 -- The gear's durability changed: a build when the repair need flips; a shown repair line says the new share.
 ns.RegisterEvent("UPDATE_INVENTORY_DURABILITY", function()
-	if not ns.Get("behavior.whileHereVendors") then return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("behavior.whileHereVendors") then return end
 	local worn = Own.hereVendorWorn()
 	local repair = worn ~= nil and worn < (tonumber(ns.Get("behavior.whileHereRepairPercent")) or 30)
 	if repair ~= Own.hereVendorRepair then

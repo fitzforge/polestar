@@ -8,7 +8,7 @@
 -- (Throttle.SendNow) so that its result can be told on the click; replies,
 -- updates and probes go through the queue.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 
 local Throttle = {}
 ns.Throttle = Throttle

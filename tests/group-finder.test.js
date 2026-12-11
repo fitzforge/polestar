@@ -1,5 +1,5 @@
 'use strict';
-// The group finder (Polestar/Quests/GroupFinder.lua, the folder Polestar_GroupFinder; docs/ARCHITECTURE.md,
+// The group finder (Polestar/Quests/GroupFinder.lua, Polestar/GroupFinder/; docs/ARCHITECTURE.md,
 // "Group Finder") on the whole addon in Elwynn Forest: you on Kobold Camp Cleanup (0/10), Ana and Bo who run
 // Polestar on it too, their messages arriving on the finder's hidden channel (tests/lua/stub_groupfinder.lua).
 // What leaves the client (addon messages, chat lines, invitations) is read from the stubs, never the settings.
@@ -66,16 +66,20 @@ emit(Polestar.Get("groupFinder.enabled"))
 	assert.equal(explicitOffLoaded, false);
 });
 
-test('off at login when saved false: nothing loaded, joined or sent', () => {
-	const [loaded, joined, sentAny] = run(`
+test('off at login when saved false: nothing joined or sent, menu and row buttons hidden', () => {
+	const [loaded, joined, sentAny, rows, rowWanted] = run(`
 stub.advance(8)
 emit(GF.loaded == true)
 emit(g.channels.PSGroupFinder ~= nil)
 emit(#p.sent)
+emit(#GF.MenuItems())
+emit(GF.RowWanted({ t = "kill", quest = 7 }))
 `, { saved: { Polestar: 'PolestarDB = { schema = 1, migrations = { groupFinderOn = true }, settings = { groupFinder = { enabled = false } } }' } });
-	assert.equal(loaded, false);
+	assert.equal(loaded, true);
 	assert.equal(joined, false);
 	assert.equal(sentAny, 0);
+	assert.equal(rows, 0);
+	assert.equal(rowWanted, false);
 });
 
 test('the message box switch is the messages\' too: off, no whisper on Invite and no Announce button', () => {
@@ -94,7 +98,7 @@ emit(GF.Private.UI.AnnounceButton():IsShown())
 	assert.equal(announce, false);
 });
 
-test('turned on: the folder loads and joins its hidden channel, and still sends nothing on its own', () => {
+test('turned on: joins its hidden channel, and still sends nothing on its own', () => {
 	const [loaded, joined, sentAny] = run(`
 Polestar.Set("groupFinder.enabled", true)
 stub.advance(8)
@@ -442,8 +446,9 @@ stub.advance(8)
 GF.Search()
 stub.fire("PARTY_INVITE_REQUEST", "Mallory-TestRealm")
 emit(accepted)
--- A searcher with auto-group on, for a quest of our search: expected while the option is on.
+-- A searcher with auto-group on, for a quest of our search: expected once the private position handshake completes within 200 yd.
 heard("Ana", "gA")
+g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|490|430|gA")
 Polestar.Set("groupFinder.autoGroup", false)
 stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
 emit(accepted)
@@ -546,6 +551,8 @@ g.whisper("Bo-TestRealm", "G|d4e5f6|99")
 stub.advance(1)
 emit(#g.invited)
 g.whisper("Bo-TestRealm", "G|d4e5f6|7")
+stub.advance(1)
+g.whisper("Bo-TestRealm", "P|d4e5f6|a|1429|490|430|gA")
 stub.advance(1)
 emit(#g.invited)
 `);
@@ -695,8 +702,8 @@ emit(allTen)
 	assert.equal(preserved, true, 'all 10 custom channels remain untouched');
 });
 
-test('auto-group sticks to players within reach (same zone or within 10 levels), while still listing further players', () => {
-	const [listedFar, invitedFar, askedFar, acceptedFar, listedGap11, invitedGap11, invitedGap10, invitedSameZone, acceptedSameZone] = run(`
+test('with Same zone only off, cross-zone players stay listed for manual invite while auto-group requires same zone within 200 yd', () => {
+	const [listedFar, invitedFar, askedFar, acceptedFar, listedGap10, invitedGap10, invitedSameZone, acceptedSameZone] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
 w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -705,15 +712,15 @@ w.moveTo(1434, 35.0, 10.0)
 w.setLevel(40)
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
 stub.advance(8)
 -- Force our sid to "000000" so solo tie-breaking would have us invite when within reach.
 GF.Private.Protocol.sid = "000000"
 GF.Search()
 local beforeG = sent("WHISPER", "G")
--- Level 55 in EPL (other zone, 15 levels apart): NOT auto-grouped, still listed.
+-- Level 55 in EPL (other zone): NOT auto-grouped, still listed.
 g.search("Far-TestRealm", "S|a1b2c3|1423|||55|MAGE|0|gA|e|7:k@3/10")
 stub.advance(3)
--- Also send a G request and an invite from Far (e.g. an older client): neither acts.
 g.whisper("Far-TestRealm", "G|a1b2c3|7")
 stub.fire("PARTY_INVITE_REQUEST", "Far-TestRealm")
 stub.advance(3)
@@ -721,35 +728,34 @@ emit(GF.Found())
 emit(#g.invited)
 emit(sent("WHISPER", "G") - beforeG)
 emit(accepted)
--- Level 51 in EPL (other zone, 11 levels apart): still outside reach.
-g.search("Gap11-TestRealm", "S|a1b2c4|1423|||51|MAGE|0|gA|e|7:k@3/10")
+-- Level 45 in EPL (other zone, within 10 levels): still NOT auto-grouped, stays listed.
+g.search("Gap10-TestRealm", "S|a1b2c5|1423|||45|MAGE|0|gA|e|7:k@3/10")
 stub.advance(3)
+g.whisper("Gap10-TestRealm", "P|a1b2c5|a|1423|350|100|gA")
+stub.advance(1)
 emit(GF.Found())
 emit(#g.invited)
--- Level 50 in EPL (other zone, 10 levels apart): within reach -> auto-invited.
-g.search("Gap10-TestRealm", "S|a1b2c5|1423|||50|MAGE|0|gA|e|7:k@3/10")
-stub.advance(3)
-emit(#g.invited)
--- Level 55 in STV (same zone, 15 levels apart): within reach -> auto-invited and expected for accept.
+-- Level 55 in STV (same zone, 150 yd away): within reach after handshake -> auto-invited and expected for accept.
 g.search("Near-TestRealm", "S|a1b2c6|1434|||55|MAGE|0|gA|e|7:k@3/10")
 stub.advance(3)
+g.whisper("Near-TestRealm", "P|a1b2c6|a|1434|400|100|gA")
+stub.advance(1)
 emit(#g.invited)
 stub.fire("PARTY_INVITE_REQUEST", "Near-TestRealm")
-stub.advance(3)
+stub.advance(1)
 emit(accepted)
 `);
-	assert.deepEqual(listedFar, ['Far-TestRealm'], 'out-of-reach player stays in the list for a manual invite');
-	assert.equal(invitedFar, 0, 'out-of-reach player is not auto-invited');
-	assert.equal(askedFar, 0, 'out-of-reach player is not asked to invite');
-	assert.equal(acceptedFar, 0, 'out-of-reach player invite is not auto-accepted');
-	assert.equal(listedGap11.length, 2, '11-level-gap other-zone player stays listed');
-	assert.equal(invitedGap11, 0, '11-level-gap other-zone player is not auto-grouped');
-	assert.equal(invitedGap10, 1, '10-level-gap other-zone player is auto-grouped');
-	assert.equal(invitedSameZone, 2, 'same-zone player with larger level gap is auto-grouped');
-	assert.equal(acceptedSameZone, 1, 'same-zone player invite is auto-accepted');
+	assert.deepEqual(listedFar, ['Far-TestRealm'], 'other-zone player stays in the list for a manual invite');
+	assert.equal(invitedFar, 0, 'other-zone player is not auto-invited');
+	assert.equal(askedFar, 0, 'other-zone player is not asked to invite');
+	assert.equal(acceptedFar, 0, 'other-zone player invite is not auto-accepted');
+	assert.equal(listedGap10.length, 2, 'close-level other-zone player stays listed');
+	assert.equal(invitedGap10, 0, 'cross-zone within-10-levels no longer auto-groups');
+	assert.equal(invitedSameZone, 1, 'same-zone nearby player is auto-grouped regardless of level gap');
+	assert.equal(acceptedSameZone, 1, 'same-zone nearby player invite is auto-accepted');
 });
 
-test('auto-group handles unknown/zero player level gracefully (same zone still works, other zone does not)', () => {
+test('with Same zone only off, auto-group works when player level is unknown/zero if same zone and nearby', () => {
 	const [otherZoneInvited, sameZoneInvited] = run(`
 w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -758,6 +764,7 @@ local origUnitLevel = UnitLevel
 UnitLevel = function() return 0 end
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
 stub.advance(8)
 GF.Private.Protocol.sid = "000000"
 GF.Search()
@@ -765,15 +772,17 @@ g.search("Other-TestRealm", "S|b1b2c3|1423|||40|MAGE|0|gA|e|7:k@3/10")
 stub.advance(3)
 emit(#g.invited)
 g.search("Same-TestRealm", "S|b1b2c4|1434|||40|MAGE|0|gA|e|7:k@3/10")
-stub.advance(3)
+stub.advance(2)
+g.whisper("Same-TestRealm", "P|b1b2c4|a|1434|400|100|gA")
+stub.advance(1)
 emit(#g.invited)
 UnitLevel = origUnitLevel
 `);
-	assert.equal(otherZoneInvited, 0, 'unknown player level does not auto-group across zones');
-	assert.equal(sameZoneInvited, 1, 'same zone still auto-groups when level is unknown');
+	assert.equal(otherZoneInvited, 0, 'other zone does not auto-group');
+	assert.equal(sameZoneInvited, 1, 'same zone within 200 yd still auto-groups when level is unknown');
 });
 
-test('Same zone only (off by default) filters other-zone players out of both the list and auto-group', () => {
+test('Same zone only (on by default) filters other-zone players out of both the list and auto-group', () => {
 	const [defVal, foundOn, invitedOn, acceptedOn, foundOff] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
@@ -784,7 +793,6 @@ w.moveTo(1434, 35.0, 10.0)
 w.setLevel(40)
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
-Polestar.Set("groupFinder.sameZoneOnly", true)
 stub.advance(8)
 GF.Private.Protocol.sid = "000000"
 GF.Search()
@@ -794,9 +802,11 @@ stub.advance(3)
 g.whisper("Other-TestRealm", "G|c1b2c3|7")
 stub.fire("PARTY_INVITE_REQUEST", "Other-TestRealm")
 stub.advance(3)
--- Same zone: listed and auto-grouped.
+-- Same zone and nearby (150 yd): listed and auto-grouped after handshake.
 g.search("Local-TestRealm", "S|c1b2c4|1434|||42|MAGE|0|gA|e|7:k@3/10")
-stub.advance(3)
+stub.advance(2)
+g.whisper("Local-TestRealm", "P|c1b2c4|a|1434|400|100|gA")
+stub.advance(1)
 emit(GF.Found())
 emit(g.invited)
 emit(accepted)
@@ -806,15 +816,245 @@ local found = GF.Found()
 table.sort(found)
 emit(found)
 `);
-	assert.equal(defVal, false, 'off by default');
+	assert.equal(defVal, true, 'on by default');
 	assert.deepEqual(foundOn, ['Local-TestRealm'], 'only same-zone player is listed');
-	assert.deepEqual(invitedOn, ['Local-TestRealm'], 'only same-zone player is auto-invited');
+	assert.deepEqual(invitedOn, ['Local-TestRealm'], 'only same-zone nearby player is auto-invited');
 	assert.equal(acceptedOn, 0, 'other-zone player invite is not auto-accepted');
 	assert.deepEqual(foundOff, ['Local-TestRealm', 'Other-TestRealm'], 'toggling off shows other-zone match again');
 });
 
-test('auto-group peer-invites side: out-of-reach is not asked with G; turning Same zone only on blocks a pending accept', () => {
-	const [askedFar, askedGap10, acceptedBlocked, acceptedSameZone] = run(`
+// Local player at (48.5, 42.5) on map 1429 (3000 yd wide, 2000 yd tall: 1 unit of 0..1000 x = 3 yd, y = 2 yd).
+// 600 yd away: (685, 425); 150 yd away: (535, 425); 400 yd away: (485, 625).
+
+test('auto-group: same zone but 600 yd apart is not auto-invited, and is listed with its distance', () => {
+	const [askedPos, invited, found, distText, yards] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- Peer searches on channel (no coords on channel).
+g.search("Far-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(sent("WHISPER", "P"))
+-- Peer replies to the private handshake with position 600 yd away (x=685, y=425).
+g.whisper("Far-TestRealm", "P|a1b2c3|a|1429|685|425|gA")
+stub.advance(3)
+emit(#g.invited)
+emit(GF.Found())
+local list = GF.Private.Matcher.List()
+emit(list[1] and GF.Private.Widgets.Distance(list[1]) or false)
+emit(list[1] and list[1].yards and math.floor(list[1].yards + 0.5) or false)
+`);
+	assert.ok(askedPos >= 1, 'whispered private position handshake P');
+	assert.equal(invited, 0, '600 yd apart: not auto-invited');
+	assert.deepEqual(found, ['Far-TestRealm'], 'stays in the list for a manual invite');
+	assert.equal(distText, '600 yd', 'listed with its distance');
+	assert.equal(yards, 600);
+});
+
+test('auto-group: 150 yd apart in same zone is auto-invited after private position handshake', () => {
+	const [channelCoords, askedPos, invited] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+local lastS
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then lastS = m.text end end
+emit(lastS and lastS:match("^S|%x+|%d+|(%d*)|(%d*)|") or false)
+g.search("Near-TestRealm", "S|a1b2c4|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(sent("WHISPER", "P"))
+-- Peer replies 150 yd away (x=535, y=425).
+g.whisper("Near-TestRealm", "P|a1b2c4|a|1429|535|425|gA")
+stub.advance(1)
+emit(g.invited)
+`);
+	assert.equal(channelCoords, '', 'positions never go on the public channel');
+	assert.ok(askedPos >= 1, 'private handshake sent');
+	assert.deepEqual(invited, ['Near-TestRealm'], '150 yd apart: auto-invited');
+});
+
+test('auto-group: unknown position means no auto-invite, stays listed', () => {
+	const [invitedPeerUnknown, invitedMeUnknown, found] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+g.search("NoPos-TestRealm", "S|a1b2c5|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+-- Peer answers P with empty coords (client could not read their position).
+g.whisper("NoPos-TestRealm", "P|a1b2c5|a|1429|||gA")
+stub.advance(2)
+emit(#g.invited)
+-- Now peer has coords 150 yd away, but our own position is unknown (x, y nil).
+local origPos = GF.Private.Quests.Position
+GF.Private.Quests.Position = function() return 1429, nil, nil end
+g.search("Near-TestRealm", "S|a1b2c6|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+g.whisper("Near-TestRealm", "P|a1b2c6|a|1429|535|425|gA")
+stub.advance(2)
+emit(#g.invited)
+emit(#GF.Found())
+GF.Private.Quests.Position = origPos
+`);
+	assert.equal(invitedPeerUnknown, 0, 'peer position unknown: no auto-invite');
+	assert.equal(invitedMeUnknown, 0, 'own position unknown: no auto-invite');
+	assert.equal(found, 2, 'both stay listed for manual invite');
+});
+
+test('auto-group: never while you or they are on a taxi, and retries after landing', () => {
+	const [youFlags, youTaxiInvite, youTaxiAccept, afterLand, theyTaxiInvite, theyTaxiAccept] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- You are on a taxi: no auto-invite and no auto-accept; your flags carry "t".
+w.onTaxi = true
+emit(GF.Private.Protocol.Flags():find("t", 1, true) ~= nil)
+g.search("Ana-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+stub.advance(2)
+emit(#g.invited)
+stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
+stub.advance(1)
+emit(accepted)
+-- You land: deferred retry now invites Ana.
+w.onTaxi = false
+stub.fire("PLAYER_CONTROL_GAINED")
+stub.advance(1)
+emit(#g.invited)
+-- Now a peer who is on a taxi (flag "t"): no auto-invite and no auto-accept.
+g.search("Flyer-TestRealm", "S|d4e5f6|1429|||5|MAGE|0|gtA|e|7:k@3/10")
+stub.advance(3)
+g.whisper("Flyer-TestRealm", "P|d4e5f6|a|1429|535|425|gtA")
+stub.advance(1)
+emit(#g.invited)
+GF.Private.Group.Expect("Flyer-TestRealm")
+stub.fire("PARTY_INVITE_REQUEST", "Flyer-TestRealm")
+stub.advance(1)
+emit(accepted)
+`);
+	assert.equal(youFlags, true, 'own flags carry "t" while on taxi');
+	assert.equal(youTaxiInvite, 0, 'you on taxi: no auto-invite');
+	assert.equal(youTaxiAccept, 0, 'you on taxi: no auto-accept');
+	assert.equal(afterLand, 1, 'after landing, deferred peer is auto-invited');
+	assert.equal(theyTaxiInvite, 1, 'peer on taxi: not auto-invited (count unchanged)');
+	assert.equal(theyTaxiAccept, 0, 'peer on taxi: invite not auto-accepted');
+});
+
+test('auto-group: an invite arriving after the other player moved 400 yd away is not accepted', () => {
+	const [reasked, acceptedFar, acceptedNear] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+-- Higher sid so peer invites us.
+GF.Private.Protocol.sid = "ffffff"
+GF.Search()
+g.search("Mover-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+-- Initially 150 yd away -> handshake completes and we ask them to invite us.
+g.whisper("Mover-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+stub.advance(1)
+-- Time passes so the cached position is stale (> POS_TTL), and Mover rides 400 yd away (x=485, y=625).
+stub.advance(15)
+local beforeP = sent("WHISPER", "P")
+stub.fire("PARTY_INVITE_REQUEST", "Mover-TestRealm")
+stub.advance(1)
+emit(sent("WHISPER", "P") - beforeP)
+-- Mover answers the fresh check from 400 yd away: must NOT accept.
+g.whisper("Mover-TestRealm", "P|a1b2c3|a|1429|485|625|gA")
+stub.advance(2)
+emit(accepted)
+-- Now Mover comes back to 150 yd and invites again: accepted.
+stub.advance(15)
+stub.fire("PARTY_INVITE_REQUEST", "Mover-TestRealm")
+stub.advance(1)
+g.whisper("Mover-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+stub.advance(1)
+emit(accepted)
+`);
+	assert.ok(reasked >= 1, 'stale position triggers a fresh P check on PARTY_INVITE_REQUEST');
+	assert.equal(acceptedFar, 0, 'moved 400 yd away: invite is not accepted');
+	assert.equal(acceptedNear, 1, 'back within 150 yd: invite is accepted');
+});
+
+test('auto-group: an old-protocol peer (0.4.5.x, never sends P handshake) stays manual only', () => {
+	const [listed, invited, accepted] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- Old 0.4.5.x client sends S (no coords), R (even with shareCoords on), old G, and invites, but ignores P.
+g.search("Old-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+g.whisper("Old-TestRealm", "R|a1b2c3|1429|490|430|5|MAGE|0|gA|e|7@3/10")
+stub.advance(2)
+g.whisper("Old-TestRealm", "G|a1b2c3|7")
+stub.advance(2)
+stub.fire("PARTY_INVITE_REQUEST", "Old-TestRealm")
+stub.advance(3)
+emit(GF.Found())
+emit(#g.invited)
+emit(accepted)
+`);
+	assert.deepEqual(listed, ['Old-TestRealm'], 'old peer stays in the list for a manual invite');
+	assert.equal(invited, 0, 'old peer is never auto-invited');
+	assert.equal(accepted, 0, 'old peer invite is never auto-accepted');
+});
+
+test('auto-group: never while dead/ghost or in combat, and retries once clear', () => {
+	const [inCombatInvited, afterCombatInvited, deadInvited, afterReviveInvited] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- In combat: no auto-invite, retries after PLAYER_REGEN_ENABLED.
+stub.inCombat = true
+g.search("CombatPeer-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+g.whisper("CombatPeer-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+stub.advance(1)
+emit(#g.invited)
+stub.inCombat = false
+stub.fire("PLAYER_REGEN_ENABLED")
+stub.advance(1)
+emit(#g.invited)
+-- Dead/ghost: no auto-invite, retries after PLAYER_ALIVE.
+local origDead = UnitIsDeadOrGhost
+local isDead = true
+UnitIsDeadOrGhost = function(u) return u == "player" and isDead end
+g.search("DeadPeer-TestRealm", "S|a1b2c4|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+g.whisper("DeadPeer-TestRealm", "P|a1b2c4|a|1429|535|425|gA")
+stub.advance(1)
+emit(#g.invited)
+isDead = false
+stub.fire("PLAYER_ALIVE")
+stub.advance(1)
+emit(#g.invited)
+UnitIsDeadOrGhost = origDead
+`);
+	assert.equal(inCombatInvited, 0, 'in combat: no auto-invite');
+	assert.equal(afterCombatInvited, 1, 'after combat: retries and invites');
+	assert.equal(deadInvited, 1, 'dead/ghost: no auto-invite');
+	assert.equal(afterReviveInvited, 2, 'after revive: retries and invites');
+});
+
+test('auto-group: same zone is always required even with Same zone only off', () => {
+	const [listed, invited, asked, accepted] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
 w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -823,32 +1063,107 @@ w.moveTo(1434, 35.0, 10.0)
 w.setLevel(40)
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+local beforeG = sent("WHISPER", "G")
+-- Exact same level (40) in another zone: listed, never auto-grouped.
+g.search("OtherZone-TestRealm", "S|a1b2c3|1423|||40|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+g.whisper("OtherZone-TestRealm", "P|a1b2c3|a|1423|350|100|gA")
+g.whisper("OtherZone-TestRealm", "G|a1b2c3|7")
+stub.fire("PARTY_INVITE_REQUEST", "OtherZone-TestRealm")
+stub.advance(3)
+emit(GF.Found())
+emit(#g.invited)
+emit(sent("WHISPER", "G") - beforeG)
+emit(accepted)
+`);
+	assert.deepEqual(listed, ['OtherZone-TestRealm'], 'cross-zone player stays listed when Same zone only is off');
+	assert.equal(invited, 0, 'cross-zone player is never auto-invited');
+	assert.equal(asked, 0, 'cross-zone player is never asked with G');
+	assert.equal(accepted, 0, 'cross-zone player invite is never auto-accepted');
+});
+
+test('auto-group peer-invites side: cross-zone is never asked with G; same-zone nearby asks with G and accepts', () => {
+	const [askedOtherZone, askedLocal, acceptedLocal] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+w.setLevel(40)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
 stub.advance(8)
 -- Higher sid so Group.Decide picks "peer" (sends G and expects their invite).
 GF.Private.Protocol.sid = "ffffff"
 GF.Search()
 local beforeG = sent("WHISPER", "G")
-g.search("Far-TestRealm", "S|a1b2c3|1423|||55|MAGE|0|gA|e|7:k@3/10")
+g.search("OtherZone-TestRealm", "S|a1b2c3|1423|||40|MAGE|0|gA|e|7:k@3/10")
 stub.advance(3)
 emit(sent("WHISPER", "G") - beforeG)
--- Other zone within 10 levels -> asks with G and expects invite.
-g.search("Gap10-TestRealm", "S|a1b2c4|1423|||50|MAGE|0|gA|e|7:k@3/10")
-stub.advance(3)
-emit(sent("WHISPER", "G") - beforeG)
--- Turning Same zone only on before their invite lands stops auto-accept.
-Polestar.Set("groupFinder.sameZoneOnly", true)
-stub.fire("PARTY_INVITE_REQUEST", "Gap10-TestRealm")
-stub.advance(1)
-emit(accepted)
--- Same-zone peer invite is still accepted with Same zone only on.
+-- Same-zone nearby peer -> handshake completes, asks with G, and accepts their invite.
 g.search("Local-TestRealm", "S|a1b2c5|1434|||55|MAGE|0|gA|e|7:k@3/10")
-stub.advance(3)
+stub.advance(2)
+g.whisper("Local-TestRealm", "P|a1b2c5|a|1434|400|100|gA")
+stub.advance(1)
+emit(sent("WHISPER", "G") - beforeG)
 stub.fire("PARTY_INVITE_REQUEST", "Local-TestRealm")
 stub.advance(1)
 emit(accepted)
 `);
-	assert.equal(askedFar, 0, 'out-of-reach player is not asked with G');
-	assert.equal(askedGap10, 1, 'within-10-levels other-zone player is asked with G');
-	assert.equal(acceptedBlocked, 0, 'enabling Same zone only blocks auto-accept of other-zone invite');
-	assert.equal(acceptedSameZone, 1, 'same-zone invite is auto-accepted');
+	assert.equal(askedOtherZone, 0, 'other-zone player is never asked with G');
+	assert.equal(askedLocal, 1, 'same-zone nearby player is asked with G');
+	assert.equal(acceptedLocal, 1, 'same-zone nearby invite is auto-accepted');
+});
+
+test('auto-group P handshake privacy and retry gap: ignores strangers, wrong sid, channel P, and does not loop after invite', () => {
+	const [strangerP, channelP, wrongSidP, validP, taxiCoords, invitesAfterRepeat] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- Stranger (not listed): never answered with P.
+local before = sent("WHISPER", "P")
+g.whisper("Stranger-TestRealm", "P|999999|q|1429|490|430|gA")
+stub.advance(1)
+emit(sent("WHISPER", "P") - before)
+-- List Ana on quest 7.
+g.search("Ana-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+before = sent("WHISPER", "P")
+-- P sent on CHANNEL is dropped.
+g.search("Ana-TestRealm", "P|a1b2c3|q|1429|490|430|gA")
+stub.advance(1)
+emit(sent("WHISPER", "P") - before)
+-- P with wrong sid is dropped.
+g.whisper("Ana-TestRealm", "P|deadbe|q|1429|490|430|gA")
+stub.advance(1)
+emit(sent("WHISPER", "P") - before)
+-- Valid P|q from Ana while we are on a taxi: replies P|a with "t" flag and empty coords.
+w.onTaxi = true
+g.whisper("Ana-TestRealm", "P|a1b2c3|q|1429|535|425|gA")
+stub.advance(1)
+local lastP
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "WHISPER" and m.text:sub(1, 1) == "P" then lastP = m.text end end
+emit(sent("WHISPER", "P") - before)
+emit(lastP and lastP:match("^P|%x+|a|%d+|(%d*)|(%d*)|([gtAH]*)$") or false)
+-- Land: Ana is invited once; a repeat P|a within RETRY_GAP does not invite a second time.
+w.onTaxi = false
+stub.fire("PLAYER_CONTROL_GAINED")
+stub.advance(1)
+g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+stub.advance(1)
+emit(#g.invited)
+`);
+	assert.equal(strangerP, 0, 'stranger P|q gets no reply');
+	assert.equal(channelP, 0, 'channel P|q is ignored');
+	assert.equal(wrongSidP, 0, 'wrong-sid P|q is ignored');
+	assert.equal(validP, 1, 'valid P|q from listed peer gets P|a reply');
+	assert.equal(taxiCoords, '', 'while on taxi, P|a carries empty coords');
+	assert.equal(invitesAfterRepeat, 1, 'RETRY_GAP prevents invite loops');
 });

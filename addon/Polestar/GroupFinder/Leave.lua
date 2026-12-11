@@ -17,7 +17,7 @@
 -- the game (portrait menu, /leave) says nothing: wrapping the game's
 -- LeaveParty would taint it. A group joined by hand gets no message.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 
 local Leave = {}

@@ -4912,7 +4912,7 @@ fn rewards_with_the_real_gear_module_a_two_hander_stays_on_against_a_one_hander_
 
 			q.calls = {}
 			turnIn({ { id = 9035 } }, {})
-			emit({ worn = worn(), main = q.worn[16], said = printed("Wearing |Hitem:9035|h%[Item 9035%]|h %(%+26%%%)") })
+			emit({ worn = worn(), main = q.worn[16], said = printed("Wearing |Hitem:9035|h%[Item 9035%]|h %(%+27%%%)") })
 
 			q.calls = {}
 			q.worn[11], q.worn[12] = 9013, 9011   -- 3 and 1

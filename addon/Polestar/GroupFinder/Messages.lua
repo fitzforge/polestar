@@ -23,7 +23,7 @@
 -- message off. They are settings (groupFinder.helloMsg, ...): Options'
 -- Group Finder page edits them, a reset puts the default back.
 
-local _, ns = ...
+local ns = select(2, ...).GroupFinder.Private
 local L = ns.L
 
 local Messages = {}
