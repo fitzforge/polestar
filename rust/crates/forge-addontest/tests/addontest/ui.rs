@@ -1339,7 +1339,7 @@ fn outside_compact_mode_the_strip_is_unchanged_full_height_with_ranges_close_and
 }
 
 // The window's menu lists the open tabs in any mode: with two or more, "Open tabs (N)" in New tab's place opens a
-// page of every guide open (the one in view checked), New tab and Reopen closed tab; a click switches.
+// page of every guide open (the one in view checked), then Close tab, New tab and Reopen closed tab; a click switches.
 #[test]
 fn the_menu_lists_the_open_tabs_on_a_page_of_its_own_the_active_one_checked_a_click_switches() {
 	let out = run(r#"
@@ -1376,12 +1376,13 @@ fn the_menu_lists_the_open_tabs_on_a_page_of_its_own_the_active_one_checked_a_cl
 			{ "text": "Elwynn Forest  (1–13)", "checked": true },
 			{ "text": "Tailoring 1-300", "checked": false },
 			{ "text": "Stormwind Reputation  (12–60)", "checked": false },
+			{ "text": "Close tab", "checked": false },
 			{ "text": "Open in new tab", "checked": false }
 		])
 	);
 	assert_eq!(out["switched"], json!(["SelectTab", 3]));
 	let single = texts(&out["single"]);
-	assert_eq!(single[1], "Open in new tab", "one tab: the menu as before");
+	assert_eq!(single[3], "Open in new tab", "one tab: New tab in the main menu's A to Z group");
 	assert!(!single.iter().any(|t| t.starts_with("Open tabs")));
 }
 
