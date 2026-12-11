@@ -1873,17 +1873,28 @@ fn a_loop_reminder_goes_when_the_route_took_its_work() {
 		route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 1, "from": f("a", 7) }, { "t": "task", "q": 1, "task": 0, "from": f("a", 9) }, { "t": "turnin", "q": 1, "from": f("a", 17) }] }),
 		..Case::default()
 	};
-	let g = run(&c, None).read("a");
-	assert_eq!(pick(&g, r"^\s+kill").len(), 1, "{g:?}");
-	assert!(!g.iter().any(|l| l == "step Reminder" || l.trim() == "loop" || l.contains("goto 10,20") || l.contains("goto 30,40")), "{g:?}");
+	for (directive, point) in [("  loop", "  goto 10,20"), ("  LOOP # circuit", "  GOTO 10,20")] {
+		let mut lines: Vec<_> = seed.lines().collect();
+		lines[11] = directive;
+		lines[12] = point;
+		let case = Case { files: vec![("a", lines)], route: c.route.clone(), ..Case::default() };
+		let g = run(&case, None).read("a");
+		assert_eq!(pick(&g, r"^\s+kill").len(), 1, "{g:?}");
+		assert!(!g.iter().any(|l| l == "step Reminder" || l.to_ascii_lowercase().contains("loop") || l.to_ascii_lowercase().contains("goto 10,20") || l.contains("goto 30,40")), "{g:?}");
+	}
 	for (goal, takes) in [("  use 2 QUEST 1.2", true), ("  collect 2 x5 ANYWHERE", false)] {
 		let mut lines: Vec<_> = seed.lines().collect();
+		if !takes {
+			lines[11] = "  LOOP # circuit";
+			lines[12] = "\tGOTO 10,20";
+		}
 		lines.insert(15, goal);
 		let mut case = Case { files: vec![("a", lines)], route: c.route.clone(), ..Case::default() };
 		case.route["order"][2]["from"] = f("a", 18).into();
 		let guide = run(&case, None).read("a");
 		assert!(guide.iter().any(|l| l.trim() == goal.trim()), "{guide:?}");
-		assert_eq!(guide.iter().any(|l| l.trim() == "loop"), takes, "{guide:?}");
+		assert_eq!(guide.iter().any(|l| l.trim().to_ascii_lowercase().starts_with("loop")), takes, "{guide:?}");
+		assert_eq!(guide.iter().any(|l| l.to_ascii_lowercase().contains("goto 10,20")), takes, "{guide:?}");
 	}
 }
 

@@ -28,6 +28,10 @@ pub fn is_goal(text: &str) -> bool {
 	head(text).is_some_and(|h| GOAL_WORDS.contains(&h))
 }
 
+pub fn has_keyword(line: &str, keyword: &str) -> bool {
+	forge_guide::lexer::lex_line(line).tokens.first().is_some_and(|t| !t.quoted && t.text.eq_ignore_ascii_case(keyword))
+}
+
 /// Whether the goal takes a loop's points (search work first, then roaming NPCs).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum LoopGoal {

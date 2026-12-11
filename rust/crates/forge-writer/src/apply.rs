@@ -20,7 +20,7 @@
 //!   - A changed guide gets a comment block after its header naming the route, the quests added
 //!     and dropped there and how many goals moved in.
 
-use crate::guide::{is_goal, next_of, parse_guide, races_of, Key, Kind, Line, Step};
+use crate::guide::{has_keyword, is_goal, next_of, parse_guide, races_of, Key, Kind, Line, Step};
 use crate::input::{Data, Entity, Item, ItemT, Order, OrderT, Pt, Route, World};
 use crate::jsre::{head, head_ws, is_step, num, split_comment, split_sentences, starts_nonspace, starts_num, trim, trim_end};
 use crate::post;
@@ -2477,7 +2477,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 	let mut carried: FxHashSet<Key> = FxHashSet::default();
 	for si in 0..cx.steps.len() {
 		let s = &cx.steps[si];
-		if s.lines.iter().any(|l| head(&l.text) == Some("loop")) && s.lines.iter().any(|l| twice.contains(&l.key())) {
+		if s.lines.iter().any(|l| twice.contains(&l.key())) && s.lines.iter().any(|l| has_keyword(&l.text, "loop")) {
 			// Search work takes the circuit before a roaming NPC; a pinned goal keeps its own point.
 			let target = |remaining: bool| {
 				s.lines
@@ -2488,8 +2488,8 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 					.is_some_and(|(_, takes)| takes)
 			};
 			if target(false) && !target(true) {
-				twice.extend(s.lines.iter().filter(|l| is_head_ws(&l.text, "goto")).map(Line::key));
-				cx.steps[si].lines.retain(|l| head(&l.text) != Some("loop"));
+				carried.extend(s.lines.iter().filter(|l| has_keyword(&l.text, "goto")).map(Line::key));
+				cx.steps[si].lines.retain(|l| !has_keyword(&l.text, "loop") && !has_keyword(&l.text, "goto"));
 			}
 		}
 		let s = &cx.steps[si];
