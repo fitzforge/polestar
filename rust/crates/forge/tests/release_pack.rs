@@ -259,7 +259,7 @@ fn the_release_zip_includes_the_built_data_addons_and_leaves_out_ones_not_built(
 	);
 	// The language folders last; the folders they replaced are named, never shipped, and so are the ones 0.4.3
 	// folded into others (#3507).
-	fake_addons(&root.join("addon"), &["Polestar_frFR", "Polestar_Guides_deDE", "Polestar_Names_deDE", "Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum"]);
+	fake_addons(&root.join("addon"), &["Polestar_frFR", "Polestar_Guides_deDE", "Polestar_Names_deDE", "Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum", "Polestar_GroupFinder"]);
 	let r = pack_ours(&root, &dist);
 	assert_eq!(r.status, 0, "{}", r.out());
 	assert_eq!(
@@ -269,8 +269,8 @@ fn the_release_zip_includes_the_built_data_addons_and_leaves_out_ones_not_built(
 	for old in ["Polestar_Guides_deDE", "Polestar_Names_deDE"] {
 		assert!(r.stdout.contains(&format!("note: {old} is left from before 0.3.0")), "{}", r.out());
 	}
-	for old in ["Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum"] {
-		assert!(r.stdout.contains(&format!("note: {old} is left from before 0.4.3")), "{}", r.out());
+	for old in ["Polestar_Looks", "Polestar_Guides_Orc", "Polestar_Skin_Vellum", "Polestar_GroupFinder"] {
+		assert!(r.stdout.contains(&format!("note: {old} was folded into another folder")), "{}", r.out());
 	}
 }
 

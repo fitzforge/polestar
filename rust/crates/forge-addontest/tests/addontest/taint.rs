@@ -94,7 +94,7 @@ stub.advance(5)
 stub.inCombat = false
 stub.fire("PLAYER_REGEN_ENABLED")
 stub.advance(1)
-for _, name in ipairs({ "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_GroupFinder", "Polestar_Options", "Polestar_Skins" }) do
+for _, name in ipairs({ "Polestar_FreeMode", "Polestar_GroundTrail", "Polestar_Options", "Polestar_Skins" }) do
 	Polestar.Data.Pack(name)
 end
 Polestar.UI.ShowOptions()
@@ -116,7 +116,7 @@ table.sort(new)
 table.sort(replaced)
 emit({ new = new, replaced = replaced, calls = P.calls, scripts = P.scripts, writes = P.writes, loaded = {
 	freeMode = C_AddOns.IsAddOnLoaded("Polestar_FreeMode"), options = C_AddOns.IsAddOnLoaded("Polestar_Options"),
-	groundTrail = C_AddOns.IsAddOnLoaded("Polestar_GroundTrail"), groupFinder = C_AddOns.IsAddOnLoaded("Polestar_GroupFinder") } })
+	groundTrail = C_AddOns.IsAddOnLoaded("Polestar_GroundTrail"), groupFinder = Polestar.GroupFinder and Polestar.GroupFinder.loaded == true } })
 "#;
 
 fn probe() -> Value {

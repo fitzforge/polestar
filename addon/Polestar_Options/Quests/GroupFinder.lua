@@ -1,9 +1,7 @@
--- The Group Finder page (docs/ARCHITECTURE.md, "Group Finder"; Polestar/Quests/GroupFinder.lua and the folder
--- Polestar_GroupFinder): Essentials (the finder on or off, grouping, the search languages, its keys) and
--- Messages (the message box and its style, then each message: its switch, its key, its text). It never loads
--- the finder's folder: the languages come from the door, the message box's pictures are drawn here, and a
--- message's tooltip says it with your quests only when the folder is loaded. Part of the settings' addon:
--- nothing of it is in memory before the settings open.
+-- The Group Finder page (docs/ARCHITECTURE.md, "Group Finder"; Polestar/Quests/GroupFinder.lua and
+-- Polestar/GroupFinder/): Essentials (the finder on or off, grouping, the search languages, its keys) and
+-- Messages (the message box and its style, then each message: its switch, its key, its text). Part of the
+-- settings' addon: nothing of it is in memory before the settings open.
 
 local ns = Polestar
 local L = ns.L
@@ -36,13 +34,14 @@ local function boxOff() return ns.Get(key("partyBox")) == false end
 -- The finder's switch heads its card; the card folds while it is off.
 register({ group = "guiding", order = 51, tab = ESSENTIALS, section = L["Group Finder"],
 	toggle = { kind = "toggle", key = key("enabled"), label = L["Enable the group finder"], search = "group finder, lfg, party, players, quests",
-		help = L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: off.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] },
+		help = L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] },
 	controls = {
-		toggle("autoGroup", L["Group automatically (same quest)"], L["After your search, with a player who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."]),
-		toggle("autoReply", L["Let others find me when they search"], L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper, without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: off."]),
+		toggle("autoGroup", L["Group automatically (same quest)"], L["After your search, with a player in the same zone or within 10 levels who shares a quest with you. Both players need it on.\n\nOn: the finder invites them, or accepts their invitation, without a click. Players further away still appear in the list for a manual invite.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."]),
+		toggle("sameZoneOnly", L["Same zone only"], L["Only list and auto-group with players in your current zone.\n\nOn: players in other zones are hidden from the list and never auto-grouped.\nOff: players in other zones still appear in the list (auto-group sticks to your zone or within 10 levels).\n\nDefault: off."], { search = "group finder, lfg, party, players, quests, zone, same zone, level, nearby" }),
+		toggle("autoReply", L["Let others find me when they search"], L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."]),
 		toggle("shareCoords", L["Show others my distance"], L["Your position on the map, never on the finder's channel (that channel is public: anyone can join it and read what is said there), but whispered to any player who says they are on a quest of your search. Anyone can say so.\n\nOn: those players see how far you are (e.g. 32 yd).\nOff: they only see whether you are in the same zone.\n\nDefault: off."]),
 		toggle("openNear", L["Open the finder near my quest"], L["When Polestar's arrow brings you close to an objective of a kill, named, loot or group quest.\n\nOn: the panel opens (once per step), so Find a group is one click away. Nothing is sent.\nOff: you open the panel yourself.\n\nDefault: off."]),
-		toggle("autoRetry", L["Keep searching until someone is found"], L["After your click on Find a group, while nobody is found.\n\nOn: the search is asked again every 10 s, for up to 5 minutes, until someone is found. Stop ends it.\nOff: it is asked once; with nobody found after 10 s, the search is over.\n\nDefault: off."], { wide = true }),
+		toggle("autoRetry", L["Keep searching until someone is found"], L["After your click on Find a group, while nobody is found.\n\nOn: the search is asked again every 10 s, for up to 5 minutes, until someone is found. Stop ends it.\nOff: it is asked once; with nobody found after 10 s, the search is over.\n\nDefault: off."]),
 		{ kind = "binding", action = "POLESTAR_GF_SEARCH", label = L["Find a group"], help = L["Starts the search for your quests."] },
 		{ kind = "binding", action = "POLESTAR_GF_PANEL", label = L["Group Finder panel"], help = L["Opens or closes the group finder's panel."] },
 	},

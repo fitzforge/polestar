@@ -201,7 +201,7 @@ near(T.PivotHeight(), 1.1, 'swimming uses swim pivot')
 `);
 });
 
-test('width-bearing looks project floating 3D dust motes with round halos, while Breadcrumbs stays grounded', () => {
+test('width-bearing looks hug low along the ground with pitch-foreshortened halos, while Breadcrumbs stays flat', () => {
 	runtime(`
 local projected = {}
 local baseProject = T.Project
@@ -210,23 +210,24 @@ T.Project = function(cam, x, y, z)
 	return baseProject(cam, x, y, z)
 end
 enable(); frame(2.1)
--- Default Stardust (width=2.6): core sits at groundLift (0) and floating dust rises above it.
+-- Default Stardust (width=2.6): core sits at groundLift (0) and low shimmer stays <= 0.22 yd off the ground.
 projected = {}; frame(0.05)
-local minZ, maxZ, countFloat = 999, -999, 0
+local minZ, maxZ, countLow = 999, -999, 0
 for _, z in ipairs(projected) do
 	if z < minZ then minZ = z end
 	if z > maxZ then maxZ = z end
-	if z > 0.1 then countFloat = countFloat + 1 end
+	if z > 0.01 then countLow = countLow + 1 end
 end
 near(minZ, 0, 'core glints stay grounded for clear 3D depth anchoring', 1e-3)
-ok(maxZ > 0.35 and countFloat > 5, 'dust motes float in 3D volume above path: maxZ=' .. maxZ .. ', count=' .. countFloat)
-local _, shown = R.Fades()
-local sawRound = false
-for i = 1, shown.n do
-	if shown[i].flat == false then sawRound = true break end
-end
-ok(sawRound, 'floating dust uses round airborne halos instead of flat 2:1 floor ovals')
--- Breadcrumbs (width=0, speed=0): all glints stay grounded and flat.
+ok(maxZ > 0.05 and maxZ <= 0.22 and countLow > 5, 'default stardust hugs low along the ground: maxZ=' .. maxZ .. ', count=' .. countLow)
+local g = R.GroundFrame()
+local hw, hh = g.halos[1]:GetWidth(), g.halos[1]:GetHeight()
+ok(hw > 0 and hh / hw < 0.55, 'ground halos are foreshortened ovals at default pitch: ratio=' .. (hh / hw))
+-- Steep top-down pitch rounds the ground halo out toward a circle (near pin stays in view at 75 deg).
+W.marker = true; pin(18, 0); W.pitch = math.rad(75); frame(0.05)
+local hwSteep, hhSteep = g.halos[1]:GetWidth(), g.halos[1]:GetHeight()
+ok(hwSteep > 0 and hhSteep / hwSteep > 0.85, 'steep pitch rounds ground halos out: ratio=' .. (hhSteep / hwSteep))
+-- Breadcrumbs (width=0, speed=0): all glints stay flat at 0.
 NS.ApplyPreset('breadcrumbs')
 projected = {}; frame(0.05)
 for _, z in ipairs(projected) do near(z, 0, 'Breadcrumbs stays grounded', 1e-6) end

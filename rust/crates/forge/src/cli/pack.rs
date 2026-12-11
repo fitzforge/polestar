@@ -199,7 +199,7 @@ fn pack_release(args: &[String], root: &Path, data_dir: &Path) -> Result<(), sup
 		println!("note: {n} is left from before 0.3.0 (the language folders replaced it); leaving it out of the zip: delete it");
 	}
 	for n in folded_addons(&addons) {
-		println!("note: {n} is left from before 0.4.3 (folded into another folder, #3507); leaving it out of the zip: delete it");
+		println!("note: {n} was folded into another folder; leaving it out of the zip: delete it");
 	}
 	let license_file = root.join("LICENSE");
 	let license = std::fs::read(&license_file).map_err(io(&license_file))?;

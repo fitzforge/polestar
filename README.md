@@ -133,9 +133,9 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
    `_forever_/Interface/AddOns/` on the `_forever_` client. The same zip
    works for both; if you have both clients installed, unzip into each one.
    In the game's AddOns list they all sit under one "Polestar" heading,
-   which its arrow folds away. Updating by hand from 0.4.2.2 or older: Polestar
+   which its arrow folds away. Updating by hand from an older version: Polestar
    names the old folders it no longer uses at login (`Polestar_Looks`, `Polestar_SkinAPI`, `Polestar_TabStyles`,
-   `Polestar_Experimental`, `Polestar_Layout_Atlas`, the `Polestar_Skin_*` skins and the race parts such as
+   `Polestar_Experimental`, `Polestar_Layout_Atlas`, `Polestar_GroupFinder`, the `Polestar_Skin_*` skins and the race parts such as
    `Polestar_Guides_Orc`); delete them while the game is closed.
 3. **Restart the game completely** (a `/reload` does not load new addons) and
    log in. The guide window opens with a guide for your race, level and zone:

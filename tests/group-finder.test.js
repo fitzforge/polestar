@@ -1,5 +1,5 @@
 'use strict';
-// The group finder (Polestar/Quests/GroupFinder.lua, the folder Polestar_GroupFinder; docs/ARCHITECTURE.md,
+// The group finder (Polestar/Quests/GroupFinder.lua, Polestar/GroupFinder/; docs/ARCHITECTURE.md,
 // "Group Finder") on the whole addon in Elwynn Forest: you on Kobold Camp Cleanup (0/10), Ana and Bo who run
 // Polestar on it too, their messages arriving on the finder's hidden channel (tests/lua/stub_groupfinder.lua).
 // What leaves the client (addon messages, chat lines, invitations) is read from the stubs, never the settings.
@@ -44,20 +44,42 @@ function run(script, opts = {}) {
 	}).emitted;
 }
 
-test('off by default: nothing loaded, joined or sent, no guide menu row; turned on, the row', () => {
-	const [loaded, joined, sentAny, rows, row] = run(`
+test('on by default: loaded at login, joins hidden channel, sends nothing on its own, shows guide menu row; turned off, hides row and leaves channel', () => {
+	const [loaded, joined, sentAny, row, offJoined, offRows, explicitOffLoaded] = run(`
+stub.advance(8)
+emit(GF.loaded == true)
+emit(g.channels.PSGroupFinder ~= nil)
+emit(#p.sent)
+emit(GF.MenuItems()[1].text)
+Polestar.Set("groupFinder.enabled", false)
+stub.advance(1)
+emit(g.channels.PSGroupFinder ~= nil)
+emit(#GF.MenuItems())
+emit(Polestar.Get("groupFinder.enabled"))
+`);
+	assert.equal(loaded, true);
+	assert.equal(joined, true);
+	assert.equal(sentAny, 0);
+	assert.equal(row, 'Group Finder');
+	assert.equal(offJoined, false);
+	assert.equal(offRows, 0);
+	assert.equal(explicitOffLoaded, false);
+});
+
+test('off at login when saved false: nothing joined or sent, menu and row buttons hidden', () => {
+	const [loaded, joined, sentAny, rows, rowWanted] = run(`
+stub.advance(8)
 emit(GF.loaded == true)
 emit(g.channels.PSGroupFinder ~= nil)
 emit(#p.sent)
 emit(#GF.MenuItems())
-Polestar.Set("groupFinder.enabled", true)
-emit(GF.MenuItems()[1].text)
-`);
-	assert.equal(loaded, false);
+emit(GF.RowWanted({ t = "kill", quest = 7 }))
+`, { saved: { Polestar: 'PolestarDB = { schema = 1, migrations = { groupFinderOn = true }, settings = { groupFinder = { enabled = false } } }' } });
+	assert.equal(loaded, true);
 	assert.equal(joined, false);
 	assert.equal(sentAny, 0);
 	assert.equal(rows, 0);
-	assert.equal(row, 'Group Finder');
+	assert.equal(rowWanted, false);
 });
 
 test('the message box switch is the messages\' too: off, no whisper on Invite and no Announce button', () => {
@@ -76,7 +98,7 @@ emit(GF.Private.UI.AnnounceButton():IsShown())
 	assert.equal(announce, false);
 });
 
-test('turned on: the folder loads and joins its hidden channel, and still sends nothing on its own', () => {
+test('turned on: joins its hidden channel, and still sends nothing on its own', () => {
 	const [loaded, joined, sentAny] = run(`
 Polestar.Set("groupFinder.enabled", true)
 stub.advance(8)
@@ -95,19 +117,18 @@ test('on at login: loaded with Polestar, as the player left it', () => {
 });
 
 test('a player searching for your quest is listed; answered only with "Let others find me" on', () => {
-	const [found, quiet, answered] = run(`
-Polestar.Set("groupFinder.enabled", true)
+	const [found, answeredOn, answeredOff] = run(`
 stub.advance(8)
 heard("Ana")
 emit(GF.Found())
 emit(sent("WHISPER", "R"))
-Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoReply", false)
 heard("Bo")
 emit(sent("WHISPER", "R"))
 `);
 	assert.deepEqual(found, ['Ana-TestRealm']);
-	assert.equal(quiet, 0);
-	assert.equal(answered, 1);
+	assert.equal(answeredOn, 1);
+	assert.equal(answeredOff, 1);
 });
 
 test('Find a group sends your quests on the hidden channel, only on the click', () => {
@@ -218,7 +239,8 @@ emit(Polestar.Get("groupFinder.helloMsg"))
 });
 
 test('the guide window: a "players on this quest" button on the kill goal while the finder is on, gone while off', () => {
-	const [off, on, panel, searched, backOff] = run(`
+	const [on, panel, searched, backOff] = run(`
+stub.advance(8)
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.RegisterGuide({ id = "test/kobolds", pack = "test", title = "Kobolds", minLevel = 1, maxLevel = 10, steps = {
 	{ title = "Kobolds", goals = { { t = "kill", quest = 7, oi = 1, target = "Kobold Vermin", count = 10, map = 1429, x = 47, y = 35 } } },
@@ -232,9 +254,6 @@ local function button()
 	end
 end
 emit(button() ~= nil and button():IsShown())
-Polestar.Set("groupFinder.enabled", true)
-stub.advance(8)
-emit(button() ~= nil and button():IsShown())
 button():GetScript("OnClick")(button())
 stub.advance(1)
 emit(GF.Private.UI.IsShown())
@@ -243,7 +262,6 @@ Polestar.Set("groupFinder.enabled", false)
 stub.advance(1)
 emit(button() ~= nil and button():IsShown())
 `);
-	assert.equal(off, false);
 	assert.equal(on, true);
 	assert.equal(panel, true);
 	assert.equal(searched, 1);
@@ -251,23 +269,23 @@ emit(button() ~= nil and button():IsShown())
 });
 
 test('a quest menu\'s row: any quest of the log, while the finder is on, searched alone', () => {
-	const [off, on, notInLog, list] = run(`
+	const [on, notInLog, list, off] = run(`
+stub.advance(8)
 w.accept(40, { { text = "Mining Tools: 0/4", type = "item", required = 4 } }, "Good Steel")
 stub.advance(1)
-emit(GF.QuestMenuWanted(40))
-Polestar.Set("groupFinder.enabled", true)
-stub.advance(8)
 emit(GF.QuestMenuWanted(40))
 emit(GF.QuestMenuWanted(999))
 GF.FindFor(40)
 local last
 for _, m in ipairs(p.sent) do if m.text:sub(1, 1) == "S" then last = m.text end end
 emit(last:match("|([^|]*)$"))
+Polestar.Set("groupFinder.enabled", false)
+emit(GF.QuestMenuWanted(40))
 `);
-	assert.equal(off, false);
 	assert.equal(on, true);
 	assert.equal(notInLog, false);
 	assert.equal(list, '40:l@0/4');
+	assert.equal(off, false);
 });
 
 test('the panel opens on Find a group; its cog opens the quick settings, without the finder\'s own switch', () => {
@@ -285,7 +303,7 @@ emit(keys)
 emit(UI.SettingsShown())
 `);
 	assert.equal(search, true);
-	assert.deepEqual(keys, ['groupFinder.autoGroup', 'groupFinder.autoReply', 'groupFinder.autoRetry', 'groupFinder.openNear', 'groupFinder.partyBox']);
+	assert.deepEqual(keys, ['groupFinder.autoGroup', 'groupFinder.autoReply', 'groupFinder.autoRetry', 'groupFinder.openNear', 'groupFinder.partyBox', 'groupFinder.sameZoneOnly']);
 	assert.equal(shown, true);
 });
 
@@ -447,11 +465,12 @@ emit(accepted)
 	assert.equal(after, 1, 'the search ending forgets Ana');
 });
 
-test('a forged search with the auto-group flag and no search of yours: no invitation, no accept, no whisper', () => {
+test('a forged search with the auto-group flag and no search of yours: no invitation, no accept, and no auto-group whisper with autoReply off', () => {
 	const [invited, accepted, whispers] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
 Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", false)
 Polestar.Set("groupFinder.autoGroup", true)
 stub.advance(8)
 heard("Ana", "gA")
@@ -469,11 +488,12 @@ emit(sent("WHISPER"))
 	assert.equal(whispers, 0, 'no whisper');
 });
 
-test('a search that asked out with nobody found is over: a forged search with the auto-group flag then gets no whisper and no accept', () => {
+test('a search that asked out with nobody found is over: a forged search with the auto-group flag then gets no whisper (with autoReply off) and no accept', () => {
 	const [during, after, whispers, accepted] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
 Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", false)
 Polestar.Set("groupFinder.autoGroup", true)
 stub.advance(8)
 GF.Search()
@@ -638,4 +658,201 @@ emit(out)`,
 	}).emitted;
 	assert.deepEqual(imported, ['groupFinder.openNear']);
 	assert.deepEqual(exported, ['groupFinder.openNear']);
+});
+
+test('joining PSGroupFinder never renumbers existing custom channels, and handles all 10 channels full gracefully', () => {
+	const [beforeSlots, afterSlots, gfSlot, fullLines, fullJoined, fullStatus, preserved] = run(`
+-- Start with custom channels in slots 1, 2, 4, 5 (gap at 3): joining takes slot 3 and keeps every existing slot intact.
+g.channels = { General = 1, Trade = 2, GuildChat = 4, World = 5 }
+local function snap()
+	return { g.channels.General, g.channels.Trade, g.channels.GuildChat, g.channels.World }
+end
+emit(snap())
+stub.advance(8)
+emit(snap())
+emit(g.channels.PSGroupFinder)
+-- Now leave PSGroupFinder and fill all 10 slots: re-enabling must skip cleanly with one clear message and keep all 10 untouched.
+Polestar.Set("groupFinder.enabled", false)
+g.channels = {}
+for i = 1, 10 do g.channels["Chan" .. i] = i end
+local printed = {}
+local origPrint = Polestar.Print
+Polestar.Print = function(fmt, ...) printed[#printed + 1] = select("#", ...) > 0 and fmt:format(...) or fmt end
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(10)
+Polestar.Print = origPrint
+local allTen = true
+for i = 1, 10 do if g.channels["Chan" .. i] ~= i then allTen = false end end
+emit(printed)
+emit(g.channels.PSGroupFinder ~= nil)
+emit(GF.Private.Channels.status.CHANNEL)
+emit(allTen)
+`);
+	assert.deepEqual(beforeSlots, [1, 2, 4, 5]);
+	assert.deepEqual(afterSlots, [1, 2, 4, 5], 'existing custom channel slots are never renumbered');
+	assert.equal(gfSlot, 3, 'takes the lowest free slot');
+	assert.equal(fullLines.length, 1, `exactly one clear message, no spam: ${JSON.stringify(fullLines)}`);
+	assert.match(fullLines[0], /all 10 chat channels are full/i);
+	assert.equal(fullJoined, false);
+	assert.equal(fullStatus.state, 'skip');
+	assert.match(fullStatus.code, /10 chat channels are full/i);
+	assert.equal(preserved, true, 'all 10 custom channels remain untouched');
+});
+
+test('auto-group sticks to players within reach (same zone or within 10 levels), while still listing further players', () => {
+	const [listedFar, invitedFar, askedFar, acceptedFar, listedGap11, invitedGap11, invitedGap10, invitedSameZone, acceptedSameZone] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+w.setLevel(40)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+-- Force our sid to "000000" so solo tie-breaking would have us invite when within reach.
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+local beforeG = sent("WHISPER", "G")
+-- Level 55 in EPL (other zone, 15 levels apart): NOT auto-grouped, still listed.
+g.search("Far-TestRealm", "S|a1b2c3|1423|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+-- Also send a G request and an invite from Far (e.g. an older client): neither acts.
+g.whisper("Far-TestRealm", "G|a1b2c3|7")
+stub.fire("PARTY_INVITE_REQUEST", "Far-TestRealm")
+stub.advance(3)
+emit(GF.Found())
+emit(#g.invited)
+emit(sent("WHISPER", "G") - beforeG)
+emit(accepted)
+-- Level 51 in EPL (other zone, 11 levels apart): still outside reach.
+g.search("Gap11-TestRealm", "S|a1b2c4|1423|||51|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(GF.Found())
+emit(#g.invited)
+-- Level 50 in EPL (other zone, 10 levels apart): within reach -> auto-invited.
+g.search("Gap10-TestRealm", "S|a1b2c5|1423|||50|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+-- Level 55 in STV (same zone, 15 levels apart): within reach -> auto-invited and expected for accept.
+g.search("Near-TestRealm", "S|a1b2c6|1434|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+stub.fire("PARTY_INVITE_REQUEST", "Near-TestRealm")
+stub.advance(3)
+emit(accepted)
+`);
+	assert.deepEqual(listedFar, ['Far-TestRealm'], 'out-of-reach player stays in the list for a manual invite');
+	assert.equal(invitedFar, 0, 'out-of-reach player is not auto-invited');
+	assert.equal(askedFar, 0, 'out-of-reach player is not asked to invite');
+	assert.equal(acceptedFar, 0, 'out-of-reach player invite is not auto-accepted');
+	assert.equal(listedGap11.length, 2, '11-level-gap other-zone player stays listed');
+	assert.equal(invitedGap11, 0, '11-level-gap other-zone player is not auto-grouped');
+	assert.equal(invitedGap10, 1, '10-level-gap other-zone player is auto-grouped');
+	assert.equal(invitedSameZone, 2, 'same-zone player with larger level gap is auto-grouped');
+	assert.equal(acceptedSameZone, 1, 'same-zone player invite is auto-accepted');
+});
+
+test('auto-group handles unknown/zero player level gracefully (same zone still works, other zone does not)', () => {
+	const [otherZoneInvited, sameZoneInvited] = run(`
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+local origUnitLevel = UnitLevel
+UnitLevel = function() return 0 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+g.search("Other-TestRealm", "S|b1b2c3|1423|||40|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+g.search("Same-TestRealm", "S|b1b2c4|1434|||40|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(#g.invited)
+UnitLevel = origUnitLevel
+`);
+	assert.equal(otherZoneInvited, 0, 'unknown player level does not auto-group across zones');
+	assert.equal(sameZoneInvited, 1, 'same zone still auto-groups when level is unknown');
+});
+
+test('Same zone only (off by default) filters other-zone players out of both the list and auto-group', () => {
+	const [defVal, foundOn, invitedOn, acceptedOn, foundOff] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+emit(Polestar.Get("groupFinder.sameZoneOnly"))
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+w.setLevel(40)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", true)
+stub.advance(8)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- Close in level (42 vs 40) but in another zone: filtered from list and auto-group.
+g.search("Other-TestRealm", "S|c1b2c3|1423|||42|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+g.whisper("Other-TestRealm", "G|c1b2c3|7")
+stub.fire("PARTY_INVITE_REQUEST", "Other-TestRealm")
+stub.advance(3)
+-- Same zone: listed and auto-grouped.
+g.search("Local-TestRealm", "S|c1b2c4|1434|||42|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(GF.Found())
+emit(g.invited)
+emit(accepted)
+-- Turning Same zone only back off brings the other-zone match into the list.
+Polestar.Set("groupFinder.sameZoneOnly", false)
+local found = GF.Found()
+table.sort(found)
+emit(found)
+`);
+	assert.equal(defVal, false, 'off by default');
+	assert.deepEqual(foundOn, ['Local-TestRealm'], 'only same-zone player is listed');
+	assert.deepEqual(invitedOn, ['Local-TestRealm'], 'only same-zone player is auto-invited');
+	assert.equal(acceptedOn, 0, 'other-zone player invite is not auto-accepted');
+	assert.deepEqual(foundOff, ['Local-TestRealm', 'Other-TestRealm'], 'toggling off shows other-zone match again');
+});
+
+test('auto-group peer-invites side: out-of-reach is not asked with G; turning Same zone only on blocks a pending accept', () => {
+	const [askedFar, askedGap10, acceptedBlocked, acceptedSameZone] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1434, 35.0, 10.0)
+w.setLevel(40)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+-- Higher sid so Group.Decide picks "peer" (sends G and expects their invite).
+GF.Private.Protocol.sid = "ffffff"
+GF.Search()
+local beforeG = sent("WHISPER", "G")
+g.search("Far-TestRealm", "S|a1b2c3|1423|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(sent("WHISPER", "G") - beforeG)
+-- Other zone within 10 levels -> asks with G and expects invite.
+g.search("Gap10-TestRealm", "S|a1b2c4|1423|||50|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+emit(sent("WHISPER", "G") - beforeG)
+-- Turning Same zone only on before their invite lands stops auto-accept.
+Polestar.Set("groupFinder.sameZoneOnly", true)
+stub.fire("PARTY_INVITE_REQUEST", "Gap10-TestRealm")
+stub.advance(1)
+emit(accepted)
+-- Same-zone peer invite is still accepted with Same zone only on.
+g.search("Local-TestRealm", "S|a1b2c5|1434|||55|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+stub.fire("PARTY_INVITE_REQUEST", "Local-TestRealm")
+stub.advance(1)
+emit(accepted)
+`);
+	assert.equal(askedFar, 0, 'out-of-reach player is not asked with G');
+	assert.equal(askedGap10, 1, 'within-10-levels other-zone player is asked with G');
+	assert.equal(acceptedBlocked, 0, 'enabling Same zone only blocks auto-accept of other-zone invite');
+	assert.equal(acceptedSameZone, 1, 'same-zone invite is auto-accepted');
 });
