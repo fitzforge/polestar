@@ -41,6 +41,20 @@ function run(skin) {
 				end
 			end
 			walk(O.frame, 0)
+			-- The guide window's copies (the preview, the layout cards' pictures) in the skin in use.
+			O.Select("guidewindow")
+			stub.advance(0.5)
+			stub.fire("UI_SCALE_CHANGED")
+			stub.advance(0.5)
+			local copies = {}
+			local function guides(f, n)
+				if n > 40 then return end
+				local d = rawget(f, "psSkin")
+				if rawget(f, "psGuide") and d and d.skin and f:IsVisible() then copies[d.skin] = (copies[d.skin] or 0) + 1 end
+				for _, c in ipairs({ f:GetChildren() }) do guides(c, n + 1) end
+			end
+			guides(O.frame, 0)
+			looks.copies = copies
 			local function rgb(r, g, b) return { r, g, b } end
 			local out = {
 				looks = looks,
@@ -73,6 +87,8 @@ for (const [skin, look] of [['forever', 'forever'], ['lanterns', 'lanterns/poles
 		assert.deepEqual(Object.keys(out.looks.housed), ['polestar'], `window frames: ${JSON.stringify(out.looks.housed)}`);
 		assert.ok(out.looks.preview[look] > 0, `previews keep ${look}: ${JSON.stringify(out.looks.preview)}`);
 		assert.ok(!out.looks.preview.polestar, `no preview frame in the house look: ${JSON.stringify(out.looks.preview)}`);
+		assert.ok(Object.keys(out.looks.copies).length > 0 && Object.keys(out.looks.copies).every((k) => k === look),
+			`every guide window copy (preview, layout cards) keeps ${look} after a repaint: ${JSON.stringify(out.looks.copies)}`);
 		assert.ok(out.guide === look, `the guide window keeps ${look}, got ${out.guide}`);
 		assert.ok(close(out.bgInside, out.bgHouse), 'the window ground is the house ground');
 		assert.ok(!close(out.bgInside, out.bgOutside), "the window ground is not the skin's");
