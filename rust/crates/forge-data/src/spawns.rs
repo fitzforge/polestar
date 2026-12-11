@@ -337,7 +337,14 @@ pub fn drop_map_copies(spawns: &V, frame_of: &dyn Fn(i64, &str) -> Option<Frame>
 	for (map, (key, s)) in entries.iter().enumerate() {
 		let keep = |k: usize| -> Vec<P> { lists[map][k].iter().zip(&gone[map][k]).filter(|(_, g)| !**g).map(|(p, _)| *p).collect() };
 		let (pts, more) = (keep(0), keep(1));
-		let r = if pts.is_empty() { reduce_spawns(&more, SpawnOptions { dedupe: 0.0, ..DEFAULTS }) } else { Reduced { pts, more } };
+		let r = if pts.is_empty() {
+			// Both lists have passed the copy check. Replace the map's lost pins
+			// from its distinct reserves without increasing its visible count.
+			let cap = lists[map][0].len();
+			reduce_spawns(&more, SpawnOptions { cap: if cap == 0 { DEFAULTS.cap } else { cap }, ..DEFAULTS })
+		} else {
+			Reduced { pts, more }
+		};
 		if r.pts.is_empty() {
 			continue;
 		}

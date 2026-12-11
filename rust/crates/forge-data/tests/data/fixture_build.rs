@@ -262,6 +262,13 @@ fn pfquest_copies_of_a_questiedb_spawn_stay_off_a_city_s_zone_its_neighbours_and
 	assert_eq!(ground(&two, &|_, _, _| Some(1443)), Some((json!({ "1443": { "f": "e", "pts": [[95, 25]] } }), 1)), "the ground is map 1443's zone");
 	assert_eq!(ground(&two, &|_, _, _| Some(1417)), None, "the ground names neither map");
 	assert_eq!(ground(&two, &|_, _, _| None), None, "no ground there");
+	// All visible pins on the neighbour are copies. Check the reserves too, then promote
+	// only as many distinct survivors as the map originally displayed.
+	let reserves = json!({
+		"1412": { "f": "e", "pts": [[20, 25]] },
+		"1443": { "f": "e", "pts": [[95, 25]], "more": [[95.1, 25], [10, 10], [10.1, 10], [60, 10]] }
+	});
+	assert_eq!(ground(&reserves, &|_, _, _| Some(1412)), Some((json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1443": { "f": "e", "pts": [[10, 10]], "more": [[60, 10]] } }), 2)));
 	// A city's map and its zone's keep both: the ground's chunk is the terrain's and cannot tell the Undercity from the
 	// Ruins of Lordaeron over it. Two zones, one's box inside the other's (Mulgore's inside The Barrens'), are decided.
 	let city_and_zone = json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1456": { "f": "e", "pts": [[30, 50]] } });
