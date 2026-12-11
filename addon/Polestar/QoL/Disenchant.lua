@@ -169,6 +169,7 @@ end
 local H = ns.Hooks
 if H and H.ItemLines then
 	H.ItemLines("disenchant", function(tooltip, link, itemID)
+		if QoL.On and not QoL.On("disenchantTooltip") then return end
 		local text = QoL.DisenchantLine(itemID, link)
 		if not text then return end
 		local r, g, b = color("textDim", 0.8, 0.8, 0.8)

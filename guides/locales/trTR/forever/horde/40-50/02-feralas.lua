@@ -201,20 +201,31 @@ return {
 	-- Step 49: Fly to the Undercity
 	-- {area:1497} Undercity
 	["Fly to the {area:1497}"] = "{area:1497}'ye uç",
-	-- {area:75} Stonard · {area:1497} Undercity · {area:340} Kargath · {npc:5204} Apothecary Zinge · {zone:1454} Orgrimmar
-	["From {area:75}'s flight master, fly to the {area:1497} (by way of {area:340}): {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "{area:75}'ın uçuş ustasından {area:1497}'ye uç ({area:340} üzerinden): {npc:5204}'nin işleri ve {area:1497}'deki eğitimin, sonra şehrin dışındaki kulelerden {zone:1454}'a giden zeplin.",
+	-- {area:75} Stonard · {area:1497} Undercity · {npc:5204} Apothecary Zinge · {zone:1454} Orgrimmar
+	-- was: ["From {area:75}'s flight master, fly to the {area:1497} (by way of {area:340}): {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "{area:75}'ın uçuş ustasından {area:1497}'ye uç ({area:340} üzerinden): {npc:5204}'nin işleri ve {area:1497}'deki eğitimin, sonra şehrin dışındaki kulelerden {zone:1454}'a giden zeplin."
+	["From {area:75}'s flight master, fly to the {area:1497}: {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "",
 
-	-- Step 50: Apothecary Zinge
+	-- Step 50: Fly to Grom'gol for the Undercity zeppelin
+	-- {zone:1458} Undercity
+	["Fly to Grom'gol for the {zone:1458} zeppelin"] = "",
+	-- {area:75} Stonard · {object:3202} Grom'gol · {zone:1458} Undercity · {npc:5204} Apothecary Zinge · {zone:1454} Orgrimmar
+	["From {area:75}'s flight master, fly to {object:3202} and take the zeppelin from its tower to the {zone:1458}: a few minutes quicker than the long flight to the {zone:1458}. Then {npc:5204}'s errands and your {zone:1458} training, and the zeppelin from the towers outside the city to {zone:1454}."] = "",
+
+	-- Step 51: Zeppelin to the Undercity
+	-- {zone:1458} Undercity
+	["Zeppelin to the {zone:1458}"] = "",
+
+	-- Step 52: Apothecary Zinge
 	-- {npc:2934} Keeper Bel'dugur
 	["{npc:2934}, on the way back to Zinge"] = "{npc:2934}, Zinge'ye dönerken",
 	-- {item:8523} Field Testing Kit · {area:976} Gadgetzan
 	["the {item:8523} from these errands: keep it, Tanaris Field Sampling hands it back in {area:976}"] = "bu işlerden gelen {item:8523}: sakla, {area:976} kasabasında Tanaris Field Sampling görevi onu geri alır",
 
-	-- Step 51: Undercity
+	-- Step 53: Undercity
 	-- {npc:7825} Oran Snakewrithe · {object:36126} Royal Quarter
 	["{npc:7825}, the {object:36126}"] = "{npc:7825}, {object:36126}",
 
-	-- Step 52: Riding at 40
+	-- Step 54: Riding at 40
 	["Riding at 40"] = "40. seviyede binicilik",
 	-- {quest:97203} Learning to Ride · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {zone:1454} Orgrimmar
 	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:4773} in {area:159}, a short ride north of the zeppelin towers, with {npc:4731}'s skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the {zone:1454} zeppelin."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97203}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. Her ırk biniciliği kendi ırkının eğitmeninden öğrenir: seninki {area:159} köyündeki {npc:4773}, zeplin kulelerinin biraz kuzeyinde; yanında {npc:4731}'un iskelet atları var (diğer renkler tanesi 20 altın). {zone:1454} zeplini için kulelere geri dön.",
@@ -225,31 +236,31 @@ return {
 	-- {npc:4731} Zachariah Post · {npc:4773} Velma Warnam · {area:159} Brill
 	["Skeletal horses: {npc:4731}, beside {npc:4773} in {area:159}."] = "İskelet atları: {npc:4731}, {area:159}'de {npc:4773}'ın yanında.",
 
-	-- Step 53: Learning to Ride to Zachariah Post
+	-- Step 55: Learning to Ride to Zachariah Post
 	-- {quest:97203} Learning to Ride · {npc:4731} Zachariah Post
 	["{quest:97203} to {npc:4731}"] = "{quest:97203} görevini {npc:4731}'a götür",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride
 	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "{npc:4731}, eğitimi aldıktan sonra {quest:97203} görevini teslim alır, sonra sıradaki görevle ilk iskelet atını sana ücretsiz verir.",
 
-	-- Step 54: Your free skeletal horse
+	-- Step 56: Your free skeletal horse
 	["Your free skeletal horse"] = "Ücretsiz iskelet atın",
 	-- {npc:4731} Zachariah Post · {quest:96997} A Steed in Death as They Were in Life
 	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4731}'un {quest:96997} görevi: sergilenen her iskelet at ile konuş, sonra {npc:4731}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
 	["pick your skeletal horse"] = "iskelet atını seç",
 
-	-- Step 55: Zeppelin to Orgrimmar
+	-- Step 57: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Zeppelin to {zone:1454}"] = "{zone:1454} zeplini",
 
-	-- Step 56: Orgrimmar
+	-- Step 58: Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["The middle of {zone:1454}"] = "{zone:1454}'ın ortası",
 
-	-- Step 57: Orgrimmar
+	-- Step 59: Orgrimmar
 	-- {zone:1458} Undercity
 	["the {zone:1458}'s classes trained there on the way"] = "{zone:1458}'de eğitmeni olan sınıflar yol üstünde orada eğitim aldı",
 
-	-- Step 58: Riding at 40
+	-- Step 60: Riding at 40
 	-- {quest:97194} Learning to Ride · {npc:4752} Kildar · {object:172958} Valley of Honor · {npc:3362} Ogunaro Wolfrunner · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
 	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a free Galestrider through his quests: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97194}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. {npc:4752}, Orc'lara {object:172958}'da, {npc:3362}'ın barınağının yanında öğretir. Skyborne'lar bunu Zephras Isle'daki {area:16638}'da, {area:17684}'da {npc:265756}'dan öğrenir ve onun görevleriyle ücretsiz bir Galestrider alır: adaya giden gök gemisi, {zone:1456}'un kuzeyindeki {area:17045}'nun güneyindeki uçurumlardan yaklaşık beş dakikada bir kalkar. Irkının diğer binekleri tanesi 20 altın: Koleksiyon, Binekler · 40. seviye altında her biri için bir rehber var.",
 	-- {quest:97194} Learning to Ride
@@ -261,19 +272,19 @@ return {
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["Riding and Galestriders: {npc:265756}, at the {area:17684} in {area:16638} on Zephras Isle."] = "Binicilik ve Galestriders: {npc:265756}, Zephras Isle'daki {area:16638}'da, {area:17684}'da.",
 
-	-- Step 59: Learning to Ride to Ogunaro Wolfrunner
+	-- Step 61: Learning to Ride to Ogunaro Wolfrunner
 	-- {quest:97194} Learning to Ride · {npc:3362} Ogunaro Wolfrunner
 	["{quest:97194} to {npc:3362}"] = "{quest:97194} görevini {npc:3362}'a götür",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride
 	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "{npc:3362}, eğitimi aldıktan sonra {quest:97194} görevini teslim alır, sonra sıradaki görevle ilk kurdunu sana ücretsiz verir.",
 
-	-- Step 60: Your free wolf
+	-- Step 62: Your free wolf
 	["Your free wolf"] = "Ücretsiz kurdun",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:96994} Your First Riding Wolf
 	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3362}'ın {quest:96994} görevi: sergilenen her kurt ile konuş, sonra {npc:3362}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
 	["pick your wolf"] = "kurdunu seç",
 
-	-- Step 62: Riding at 40
+	-- Step 64: Riding at 40
 	-- {quest:97200} Learning to Ride · {npc:7953} Xar'Ti · {area:367} Sen'jin Village · {zone:1454} Orgrimmar · {zone:1411} Durotar · {npc:7952} Zjolnir
 	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:7953} in {area:367}, a short ride south of {zone:1454} down the {zone:1411} road, with {npc:7952}'s raptors (more colours 20 gold each) beside him. Ride back to {zone:1454}'s flight master afterwards."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97200}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. Her ırk biniciliği kendi ırkının eğitmeninden öğrenir: seninki {area:367} köyündeki {npc:7953}, {zone:1454}'ın biraz güneyinde, {zone:1411} yolunun aşağısında; yanında {npc:7952}'in raptorları var (diğer renkler tanesi 20 altın). Sonra {zone:1454}'ın uçuş ustasına geri dön.",
 	-- {quest:97200} Learning to Ride
@@ -283,29 +294,29 @@ return {
 	-- {npc:7952} Zjolnir · {npc:7953} Xar'Ti · {area:367} Sen'jin Village
 	["Raptors: {npc:7952}, beside {npc:7953} in {area:367}."] = "Raptor'lar: {area:367} köyünde, {npc:7953}'nin yanında {npc:7952}.",
 
-	-- Step 63: Learning to Ride to Zjolnir
+	-- Step 65: Learning to Ride to Zjolnir
 	-- {quest:97200} Learning to Ride · {npc:7952} Zjolnir
 	["{quest:97200} to {npc:7952}"] = "{quest:97200} görevini {npc:7952}'e götür",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride
 	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "{npc:7952}, eğitimi aldıktan sonra {quest:97200} görevini teslim alır, sonra sıradaki görevle ilk raptor'ını sana ücretsiz verir.",
 
-	-- Step 64: Your free raptor
+	-- Step 66: Your free raptor
 	["Your free raptor"] = "Ücretsiz raptor'un",
 	-- {npc:7952} Zjolnir · {quest:96989} Your First Riding Raptor
 	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7952}'in {quest:96989} görevi: sergilenen her raptor ile konuş, sonra {npc:7952}'e dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
 	["pick your raptor"] = "raptor'unu seç",
 
-	-- Step 65: Fly to Thunder Bluff
+	-- Step 67: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "{area:1638}'a uç",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454} uçuş ustası",
 
-	-- Step 67: Thunder Bluff
+	-- Step 69: Thunder Bluff
 	-- {zone:1456} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {npc:246344} Alodan the Hopeful
 	["Your trainer is in {zone:1456}: {npc:3033} (Druids) on {area:1639}, {npc:246344} (Paladins)."] = "Eğitmenin {zone:1456}'ta: {area:1639}'da {npc:3033} (Druid'ler), {npc:246344} (Paladin'ler).",
 
-	-- Step 69: Riding at 40
+	-- Step 71: Riding at 40
 	-- {quest:97204} Learning to Ride · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village · {npc:3685} Harb Clawhoof · {zone:1456} Thunder Bluff
 	["Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (more colours 20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "Binicilik 40. seviye ister ve 100 altına mal olur; ilk binek ise ücretsiz: eğitim alırken eğitmenin görevini, {quest:97204}, al, ardından eğitmenin yanındaki ahırdan binek görevini al. Her ırk biniciliği kendi ırkının eğitmeninden öğrenir: seninki {area:222} köyündeki {npc:3690}; yanında {npc:3685}'un kodoları var (diğer renkler tanesi 20 altın). Sonra yukarı, {zone:1456}'un uçuş ustasına geri çık.",
 	-- {quest:97204} Learning to Ride
@@ -315,39 +326,39 @@ return {
 	-- {npc:3685} Harb Clawhoof · {npc:3690} Kar Stormsinger · {area:222} Bloodhoof Village
 	["Kodos: {npc:3685}, beside {npc:3690} in {area:222}."] = "Kodolar: {area:222} köyünde, {npc:3690}'ın yanında {npc:3685}.",
 
-	-- Step 70: Learning to Ride to Harb Clawhoof
+	-- Step 72: Learning to Ride to Harb Clawhoof
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
 	["{quest:97204} to {npc:3685}"] = "{quest:97204} görevini {npc:3685}'a götür",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
 	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "{npc:3685}, eğitimi aldıktan sonra {quest:97204} görevini teslim alır, sonra sıradaki görevle ilk kodonu sana ücretsiz verir.",
 
-	-- Step 71: Your free kodo
+	-- Step 73: Your free kodo
 	["Your free kodo"] = "Ücretsiz kodon",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo
 	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:3685}'un {quest:96982} görevi: sergilenen her kodo ile konuş, sonra {npc:3685}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
 	["pick your kodo"] = "kodonu seç",
 
-	-- Step 72: Fly to Freewind Post
+	-- Step 74: Fly to Freewind Post
 	-- {area:484} Freewind Post
 	["Fly to {area:484}"] = "{area:484} karakoluna uç",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "{zone:1456} uçuş ustası",
 
-	-- Step 73: Fly to Gadgetzan
+	-- Step 75: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "{area:976}'a uç",
 
-	-- Step 76: Ratchet for the Felsteed
+	-- Step 78: Ratchet for the Felsteed
 	-- {area:392} Ratchet
 	["{area:392} for the Felsteed"] = "Felsteed için {area:392}",
 	-- {zone:1454} Orgrimmar · {area:392} Ratchet · {npc:6251} Strahad Farsan
 	["Fly from {zone:1454} to {area:392}; {npc:6251} stands on the hill above the docks."] = "{zone:1454}'dan {area:392}'e uç; {npc:6251} rıhtımın yukarısındaki tepede duruyor.",
 
-	-- Step 77: Fly to Freewind Post
+	-- Step 79: Fly to Freewind Post
 	-- {area:392} Ratchet
 	["{area:392} flight master"] = "{area:392} uçuş ustası",
 
-	-- Step 83: Gadgetzan
+	-- Step 85: Gadgetzan
 	-- {area:976} Gadgetzan · {area:2240} Mirage Raceway · {zone:1446} Tanaris
 	["Flown in: {area:976}'s quests first, by the flight master, then the {area:2240} is a short ride north over the {zone:1446} border."] = "Uçarak geldiysen: önce uçuş ustasının yanındaki {area:976} görevleri, ardından {area:2240} kuzeyde, {zone:1446} sınırının ötesinde kısa bir yolculuk mesafesinde.",
 	-- {npc:7407} Chief Engineer Bilgewhizzle · {npc:5204} Apothecary Zinge · {item:8523} Field Testing Kit · {zone:1458} Undercity
@@ -355,11 +366,11 @@ return {
 	-- {npc:7407} Chief Engineer Bilgewhizzle
 	["{npc:7407}: the water pouches come from the same Wastewander camps"] = "{npc:7407}: su keseleri aynı Wastewander kamplarından çıkar",
 
-	-- Step 84: Gadgetzan
+	-- Step 86: Gadgetzan
 	-- {area:978} Zul'Farrak · {quest:2864} Tran'rek · {npc:7804} Trenton Lighthammer · {quest:3042} Troll Temper
 	["For your {area:978} run, in the next guide: {quest:2864} wants scarab shells, and {npc:7804}, a short walk from the flight master, {quest:3042} from the Sandfury trolls."] = "Bir sonraki rehberdeki {area:978} turun için: {quest:2864} skarabe kabukları istiyor; uçuş ustasından kısa bir yürüyüş uzaklıktaki {npc:7804} de Sandfury trollerinden {quest:3042} istiyor.",
 
-	-- Step 85: Mirage Raceway
+	-- Step 87: Mirage Raceway
 	-- {area:976} Gadgetzan · {zone:1446} Tanaris · {area:484} Freewind Post · {area:2240} Mirage Raceway · {area:439} Shimmering Flats · {npc:4454} Fizzle Brassbolts · {npc:4630} Pozzik · {npc:4709} Zamek
 	["Flown in to {area:976}: the raceway is a short ride north over the {zone:1446} border.\nThe road from {area:484} to {zone:1446} runs past the {area:2240} on the {area:439}: {npc:4454} is in the gnomes' camp beside the track, {npc:4630} and {npc:4709} by the goblins' camp. {npc:4630} first, then {npc:4709}, who runs off to keep Rizzle busy; then take Rizzle's plans from the gnomes' camp and bring them back to {npc:4630}."] = "{area:976} kasabasına uçarak geldiysen: yarış pisti kuzeyde, {zone:1446} sınırının ötesinde kısa bir yolculuk mesafesinde.\n{area:484}'tan {zone:1446}'e giden yol, {area:439} üzerindeki {area:2240}'in yanından geçer: {npc:4454} pistin yanındaki gnome kampında, {npc:4630} ve {npc:4709} ise goblin kampının yanında. Önce {npc:4630}, sonra Rizzle'ı oyalamak için koşarak uzaklaşan {npc:4709}; ardından Rizzle'ın planlarını gnome kampından al ve {npc:4630}'e geri getir.",
 	-- {npc:4454} Fizzle Brassbolts · {quest:1137} News for Fizzle · {zone:1418} Badlands
@@ -369,26 +380,26 @@ return {
 	-- {npc:4706} Razzeric · {npc:4630} Pozzik
 	["{npc:4706}, beside {npc:4630}"] = "{npc:4630}'in yanında {npc:4706}",
 
-	-- Step 86: To Gadgetzan
+	-- Step 88: To Gadgetzan
 	-- {area:976} Gadgetzan
 	["To {area:976}"] = "{area:976} kasabasına",
 
-	-- Step 87: Gadgetzan
+	-- Step 89: Gadgetzan
 	-- {area:976} Gadgetzan · {zone:1446} Tanaris
 	["{area:976} is the walled goblin town just past the {zone:1446} border."] = "{area:976}, {zone:1446} sınırının hemen ötesindeki surlarla çevrili goblin kasabası.",
 
-	-- Step 89: Noonshade Ruins: kill these as you meet them
+	-- Step 91: Noonshade Ruins: kill these as you meet them
 	-- {area:1937} Noonshade Ruins
 	["{area:1937}: kill these as you meet them"] = "{area:1937}: bunları karşına çıktıkça öldür",
 	-- {area:976} Gadgetzan
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
 	["The bandits and thieves camp in the dunes east of {area:976}. Every Wastewander can carry a water pouch: Luglunket wants five, and Bilgewhizzle five more.\nCareful: Wastewander Rogues (level 43-44) move stealthed, so they can approach unseen."] = "Haydutlar ve hırsızlar {area:976} kasabasının doğusundaki kumullarda kamp kurmuş. Her Wastewander su kesesi taşıyabilir: Luglunket beş tane istiyor, Bilgewhizzle de beş tane daha.\nDikkat: Wastewander Rogue'lar (43-44. seviye) gizlenerek ilerler, bu yüzden görünmeden yaklaşabilirler.",
 
-	-- Step 90: Gadgetzan
+	-- Step 92: Gadgetzan
 	-- {zone:1446} Tanaris
 	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts Tanaris Field Sampling, a two-hour timer, for the {zone:1446} guide at about 48, on the way back north from Scrimshank's hive."] = "Bilgewhizzle'ın verdiği Model 4711-FTZ Power Source'u sakla: {zone:1446} rehberinde, yaklaşık 48. seviyede, Scrimshank'in kovanından kuzeye dönerken iki saatlik süresi olan Tanaris Field Sampling görevini başlatır.",
 
-	-- Step 91: Steamwheedle Port
+	-- Step 93: Steamwheedle Port
 	["Ride north-east to the goblin harbour on the coast."] = "Kuzeydoğuya, kıyıdaki goblin limanına git.",
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "{npc:7882}, içeride",
@@ -399,7 +410,7 @@ return {
 	-- {npc:260405} Wharfmaster Steamfizzle · {zone:2548} Riverglades
 	["{npc:260405}, on the pier: Friz's errand from the {zone:2548}, if you carry it"] = "İskelede {npc:260405}: üzerindeyse {zone:2548} bölgesinden Friz'in işi",
 
-	-- Step 92: Lost Rigger Cove: kill these as you meet them
+	-- Step 94: Lost Rigger Cove: kill these as you meet them
 	-- {area:1336} Lost Rigger Cove
 	["{area:1336}: kill these as you meet them"] = "{area:1336}: bunları karşına çıktıkça öldür",
 	-- {npc:7883} Andre Firebeard · {item:9276} Pirate's Footlocker · {item:9250} Ship Schedule · {area:977} Steamwheedle Port
@@ -408,14 +419,14 @@ return {
 	-- {item:9250} Ship Schedule · {item:9276} Pirate's Footlocker
 	["{item:9250}, from a {item:9276}"] = "{item:9250}, bir {item:9276} içinden",
 
-	-- Step 93: Waterspring Field: kill these as you meet them
+	-- Step 95: Waterspring Field: kill these as you meet them
 	-- {area:985} Waterspring Field
 	["{area:985}: kill these as you meet them"] = "{area:985}: karşına çıktıkça bunları öldür",
 	-- {area:976} Gadgetzan · {npc:7847} Caliph Scorpidsting
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
 	["The shadow mages, rogues and assassins camp south-east of {area:976}.\nSouth-east of Gadgetzan the Wastewander bandits camp in the dunes; {npc:7847} stands in the eastern camp.\nCareful: Wastewander Rogues keep Sneak up while out of combat, so hidden rogues can join a fight you start at a camp.\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. At his spawn camp, two shadowmages and their minions are close enough to join a fight with him. Out by the towers you can fight him without them."] = "Gölge büyücüleri, rogue'lar ve suikastçılar {area:976} kasabasının güneydoğusunda kamp kurmuş.\nGadgetzan kasabasının güneydoğusundaki kumullarda Wastewander haydutları kamp kurmuş; {npc:7847} doğudaki kampta duruyor.\nDikkat: Wastewander Rogue'lar savaş dışındayken Sneak'i açık tutar, bu yüzden bir kampta başlattığın savaşa gizlenmiş rogue'lar katılabilir.\nDikkat: Gittiği her yere iki gizlenmiş Wastewander Rogue onunla birlikte gelir. Doğduğu kampta iki gölge büyücüsü ve hizmetkârları onunla olan savaşa katılacak kadar yakındır. Dışarıda, kulelerin yanında onlarsız savaşabilirsin.",
 
-	-- Step 94: Steamwheedle Port
+	-- Step 96: Steamwheedle Port
 	-- {npc:7881} Stoley · {npc:15165} Haughty Modiste · {area:1336} Lost Rigger Cove · {area:976} Gadgetzan
 	["Ride north-east back to the port: {npc:7881}, the {npc:15165} and the Security Chief take what {area:1336} gave you. {area:976} is west of it."] = "Kuzeydoğuya, limana geri dön: {area:1336} koyundan aldıklarını {npc:7881}, {npc:15165} ve Security Chief teslim alır. {area:976} limanın batısında.",
 	-- {area:35} Booty Bay
@@ -423,11 +434,11 @@ return {
 	-- {npc:7882} Security Chief Bilgewhizzle · {item:9250} Ship Schedule
 	["{npc:7882}: the {item:9250}, if the cove gave you one"] = "{npc:7882}: koydan çıktıysa {item:9250}",
 
-	-- Step 96: Fly to Freewind Post
+	-- Step 98: Fly to Freewind Post
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "{area:976} uçuş ustası",
 
-	-- Step 98: Camp Mojache
+	-- Step 100: Camp Mojache
 	-- {npc:7777} Rok Orhan · {area:1099} Camp Mojache
 	["{npc:7777} walks around {area:1099}: look inside the circle on the map"] = "{npc:7777} {area:1099} kampının çevresinde dolaşır: haritadaki çemberin içine bak",
 	-- {npc:8115} Witch Doctor Uzer'i · {npc:263190} Tan'jani · {zone:2548} Riverglades
@@ -437,43 +448,43 @@ return {
 	-- {npc:7854} Jangdor Swiftstrider
 	["{npc:7854}, inside"] = "İçeride {npc:7854}",
 
-	-- Step 99: Gordunni Outpost
+	-- Step 101: Gordunni Outpost
 	-- {npc:222233} Ohk'zi · {item:9466} Orwin's Shovel · {object:144064} Gordunni Dirt Mound
 	["North of the gnolls the ogres hold a hilltop outpost; pull the ogre-magi to you. The cobalt is in the dirt mounds around the outpost, and the scroll lies on the ground inside it.\nCareful: {npc:222233} (level 43, elite) stands in the outpost: pull the ogres out to you, away from him.\nUse {item:9466} on each {object:144064} around the outpost: the arrow goes from mound to mound."] = "Gnoll'ların kuzeyinde ogre'lar bir tepedeki karakolu tutuyor; ogre-magi'leri kendine çek. Kobalt karakolun çevresindeki toprak yığınlarında, parşömen ise içeride, yerde duruyor.\nDikkat: karakolda {npc:222233} (43. seviye, elit) duruyor: ogre'ları ondan uzağa, kendine çek.\nKarakolun çevresindeki her {object:144064} üzerinde {item:9466} kullan: ok seni yığından yığına götürür.",
 
-	-- Step 100: Woodpaw north camp
+	-- Step 102: Woodpaw north camp
 	["Woodpaw north camp"] = "Woodpaw kuzey kampı",
 	["The Woodpaw gnolls camp in the hills just north-west of Mojache; any of them can drop a mane.\nCareful: Every Woodpaw gnoll except the Alpha runs off for help at 15% health, which can pull more gnolls into the fight."] = "Woodpaw gnoll'ları Mojache'nin hemen kuzeybatısındaki tepelerde kamp kurmuş; hepsi yele düşürebilir.\nDikkat: Alpha dışındaki her Woodpaw gnoll'u %15 canda yardım çağırmak için kaçar; bu da savaşa daha fazla gnoll çekebilir.",
 
-	-- Step 101: Camp Mojache
+	-- Step 103: Camp Mojache
 	-- {quest:2863} Alpha Strike
 	["{quest:2863}: one hour from now"] = "{quest:2863} görevi: şu andan itibaren bir saatin var",
 
-	-- Step 102: Feralas: kill these as you meet them
+	-- Step 104: Feralas: kill these as you meet them
 	-- {zone:1444} Feralas
 	["{zone:1444}: kill these as you meet them"] = "{zone:1444}: karşına çıktıkça bunları öldür",
 	["The sprite darters flit over the grove just west of Mojache; nearly every one drops a wing. The Woodpaw alphas lead the camps south-west of it: kill them within the hour.\nCareful: Most Alphas sit in small tent camps with 2-4 other gnolls that join the fight, and other gnolls patrol between the camps."] = "Sprite darter'lar Mojache'nin hemen batısındaki korunun üzerinde uçuşur; neredeyse her biri kanat düşürür. Korunun güneybatısındaki kamplara Woodpaw alpha'ları önderlik eder: bir saat içinde onları öldür.\nDikkat: Alpha'ların çoğu, savaşa katılan 2-4 başka gnoll'la birlikte küçük çadır kamplarında oturur; kampların arasında başka gnoll'lar da devriye gezer.",
 
-	-- Step 104: Grimtotem camp
+	-- Step 106: Grimtotem camp
 	["Grimtotem camp"] = "Grimtotem kampı",
 	-- {npc:222286} Namida Grimtotem
 	["The Grimtotem tauren camp beside the sprite darters' grove; raiders, naturalists and shamans all carry horns.\nCareful: {npc:222286} (level 43, elite) stands in the camp: pull the raiders and shamans away from her."] = "Grimtotem Tauren'leri sprite darter'ların korusunun yanında kamp kurmuş; raider'ların, naturalist'lerin ve shaman'ların hepsi boynuz taşır.\nDikkat: kampta {npc:222286} (43. seviye, elit) duruyor: raider'ları ve shaman'ları ondan uzağa çek.",
 
-	-- Step 105: Woodpaw battle map
+	-- Step 107: Woodpaw battle map
 	["Woodpaw battle map"] = "Woodpaw savaş haritası",
 	["The battle map lies in the Woodpaw camp south of Mojache."] = "Savaş haritası Mojache'nin güneyindeki Woodpaw kampında duruyor.",
 
-	-- Step 106: Camp Mojache
+	-- Step 108: Camp Mojache
 	-- {npc:7875} Hadoken Swiftstrider · {quest:7731} Stinglasher · {zone:1445} Dustwallow Marsh
 	["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first."] = "Tabetha's Task sende mi? Görev günlüğündeyken {npc:7875} {quest:7731} görevini vermez: önce onu {zone:1445} bölgesindeki Tabetha'ya teslim et ya da iptal et.",
 	-- {zone:1454} Orgrimmar
 	["for {zone:1454}, around level 47"] = "{zone:1454} için, 47. seviye civarında",
 
-	-- Step 107: The Writhing Deep
+	-- Step 109: The Writhing Deep
 	-- {quest:7731} Stinglasher
 	["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber.\nCareful: {quest:7731} is level 47: clear the hive around him and pull him alone at full health."] = "Zukk'ash kovanı kampın güneydoğusundaki tepelerin içine uzanır; {quest:7731} en derin odasında bekliyor.\nDikkat: {quest:7731} 47. seviye: çevresindeki kovanı temizle ve onu tam canla, tek başına çek.",
 
-	-- Step 108: Ruins of Isildien: kill these as you meet them
+	-- Step 110: Ruins of Isildien: kill these as you meet them
 	-- {area:2522} Ruins of Isildien
 	["{area:2522}: kill these as you meet them"] = "{area:2522}: karşına çıktıkça bunları öldür",
 	-- {area:1105} Feral Scar Vale
@@ -481,27 +492,27 @@ return {
 	-- {npc:5234} Gordunni Mauler · {area:2522} Ruins of Isildien
 	["{npc:5234} walks around {area:2522}: look inside the circle on the map"] = "{npc:5234} {area:2522} harabelerinin çevresinde dolaşır: haritadaki çemberin içine bak",
 
-	-- Step 109: Feral Scar Vale yetis
+	-- Step 111: Feral Scar Vale yetis
 	-- {area:1105} Feral Scar Vale
 	["{area:1105} yetis"] = "{area:1105} yetileri",
 	-- {area:1105} Feral Scar Vale
 	["North-west of the ruins, the yetis den in {area:1105}; every yeti there can drop a thick hide."] = "Harabelerin kuzeybatısında yetiler {area:1105} vadisindeki inlerde yaşar; oradaki her yeti kalın deri düşürebilir.",
 
-	-- Step 110: Rogue Vale screechers
+	-- Step 112: Rogue Vale screechers
 	["Rogue Vale screechers"] = "Rogue Vale screecher'ları",
 	-- {area:1099} Camp Mojache · {area:1105} Feral Scar Vale · {item:10699} Yeh'kinya's Bramble · {npc:8579} Yeh'kinya · {area:977} Steamwheedle Port · {zone:1446} Tanaris
 	-- plural, as words: Rogue Vale Screechers = {npc:5308} Rogue Vale Screecher
 	["On the way back north-east towards {area:1099}, the Rogue Vale Screechers (44-46) hunt the open ground north of {area:1105}. Kill one, use {item:10699} on its body before you loot it, then talk to the spirit that rises: it is friendly. Three spirits in all; {npc:8579} takes them in {area:977} on your next {zone:1446} visit."] = "Kuzeydoğuya, {area:1099} kampına dönerken Rogue Vale Screecher'lar (44-46) {area:1105} vadisinin kuzeyindeki açık arazide avlanır. Birini öldür, ganimetini toplamadan önce cesedinin üzerinde {item:10699} kullan, sonra yükselen ruhla konuş: dosttur. Toplam üç ruh; bir sonraki {zone:1446} ziyaretinde {area:977}'ta {npc:8579} bunları teslim alır.",
 
-	-- Step 111: OOX-22/FE Distress Beacon
+	-- Step 113: OOX-22/FE Distress Beacon
 	-- {zone:1444} Feralas
 	["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest."] = "Sadece imdat işaretin varsa: {zone:1444} bölgesindeki her hayvan, gnoll ya da ogre onu düşürebilir, yaklaşık yüz öldürmede bir; görevi başlatmak için kullan.",
 
-	-- Step 112: Homing Robot OOX-22/FE
+	-- Step 114: Homing Robot OOX-22/FE
 	-- {area:1105} Feral Scar Vale · {area:1108} Forgotten Coast · {area:35} Booty Bay
 	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "Robot, {area:1105} vadisinin kuzey tarafında, harabelerin hemen kuzeybatısındaki küçük bir mağarada oturuyor. Onu {area:1108} kıyısındaki iskeleye kadar eskort et; yolda yetiler ve goriller pusu kurar. Ödülü, daha sonraki bir ziyaret için {area:35}'de seni bekliyor.\nDikkat: Eskort sırasında üç pusu çıkar ve robot her birinden önce seni uyarır. İlki 3 yeti; robot mağaradan çıkıp yola doğru tırmanmaya başladığı anda. İkincisi 3 goril; uçurum boyunca uzanan patikada. Üçüncüsü yaklaşık 4 gnoll, biri büyücü; rotanın iskeleye doğru saptığı yerde.",
 
-	-- Step 113: Camp Mojache
+	-- Step 115: Camp Mojache
 	-- {zone:1444} Feralas
 	["the Rage Scar yetis, on the next visit to {zone:1444}"] = "Rage Scar yetileri, bir sonraki {zone:1444} ziyaretinde",
 	-- {npc:7875} Hadoken Swiftstrider · {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
@@ -512,6 +523,7 @@ return {
 	["{zone:2652} is next, a ride north from {area:1099} into {zone:1443}: keep your {zone:1454} hand-ins (Neeru, Zilzibin, {npc:4485}, {npc:7311}) for the flight there after it."] = "Sırada {zone:2652} var; {area:1099} kampından kuzeye, {zone:1443} bölgesine bir yolculuk: {zone:1454} teslimlerini (Neeru, Zilzibin, {npc:4485}, {npc:7311}) ondan sonra oraya uçtuğunda yapmak üzere sakla.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["From {area:75}'s flight master, fly to the {area:1497} (by way of {area:340}): {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "{area:75}'ın uçuş ustasından {area:1497}'ye uç ({area:340} üzerinden): {npc:5204}'nin işleri ve {area:1497}'deki eğitimin, sonra şehrin dışındaki kulelerden {zone:1454}'a giden zeplin.",
 	-- ["Only with the distress beacon: any beast, gnoll or ogre in {zone:1444} can drop it, about one kill in a hundred; use it to start the quest. The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}; yetis and gorillas ambush you on the way. Its reward waits in {area:35} for a later visit.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "Sadece imdat işaretin varsa: {zone:1444} bölgesindeki her hayvan, gnoll ya da ogre onu düşürebilir, yaklaşık yüz öldürmede bir; görevi başlatmak için kullan. Robot, {area:1105} vadisinin kuzey tarafında, harabelerin hemen kuzeybatısındaki küçük bir mağarada oturuyor. Onu {area:1108} kıyısındaki iskeleye kadar eskort et; yolda yetiler ve goriller pusu kurar. Ödülü, daha sonraki bir ziyaret için {area:35}'de seni bekliyor.\nDikkat: Eskort sırasında üç pusu çıkar ve robot her birinden önce seni uyarır. İlki 3 yeti; robot mağaradan çıkıp yola doğru tırmanmaya başladığı anda. İkincisi 3 goril; uçurum boyunca uzanan patikada. Üçüncüsü yaklaşık 4 gnoll, biri büyücü; rotanın iskeleye doğru saptığı yerde.",
 	-- ["Raptors: Zjolnir, beside {npc:7953} in {area:367}."] = "Raptor'lar: {area:367} köyünde, {npc:7953}'nin yanında Zjolnir.",
 	-- ["Riding needs level 40 and costs 100 gold; learning it gives you a mount. Each race learns it from its own race's trainer: yours is {npc:3690} in {area:222}, with {npc:3685}'s kodos (20 gold each) beside him. Ride back up to {zone:1456}'s flight master afterwards."] = "Binicilik 40. seviye ister ve 100 altına mal olur; öğrendiğinde bir binek de alırsın. Her ırk biniciliği kendi ırkının eğitmeninden öğrenir: seninki {area:222} köyündeki {npc:3690}, yanında da {npc:3685}'un kodoları (tanesi 20 altın). Ardından {zone:1456}'ın uçuş ustasına geri çık.",

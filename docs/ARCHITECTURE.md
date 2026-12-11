@@ -1372,7 +1372,10 @@ them raises the version and says so on that page and in the changelog.
 UI, Nav and Engine read the client's quests, map, units and items through
 `Polestar.Compat`, with these exceptions that call the client themselves:
 Nav's Blizzard user waypoint (`C_Map`, `C_SuperTrack`, and Waypoint UI's
-`WaypointUIAPI.Navigation` when that addon is loaded; `Nav/Bridges.lua`),
+`WaypointUIAPI.Navigation` when that addon is loaded; `Nav/Bridges.lua`) and
+the game's marker in the world for it (`SuperTrackedFrame`'s
+`SetTargetAlphaForState`, raised for the "invalid" state Forever gives the
+marker while `nav.gameMarker` is on, so it draws; `Nav/Bridges.lua`),
 the minimap's radius, shape, rotation and indoors state (`Nav/Pins.lua`;
 `Maps/RouteLines.lua` reads them through `Pins.MinimapView()`), the gamepad's
 map cursor and A (`SoftCursor`, `IsKeyDown`; `Nav/Pins.lua`), the map frames
@@ -4242,6 +4245,9 @@ Polestar.Theme.Band(parent, layer, sub) -> sky texture  -- the night-sky band (s
 Polestar.Theme.GroundAlpha() -> a          -- ui.bgOpacity, every Polestar window's ground
 Polestar.Theme.Font(fontString, role)     -- role: "hero","display","title","heading","body","label","note","small","number","caption","goal","name","mono"
 Polestar.Theme.FontSpec(role) -> path, size, flags
+Polestar.Theme.FontLanguage() -> locale   -- the language whose game font Polestar's text uses: the shown one
+   -- (Names.Language) when the client's font can't draw it (Theme.LANGUAGE_FONTS: ruRU, koKR, zhCN, zhTW on a client
+   -- of another language), else the client's
 Polestar.Theme.SetOutline(fontString, on)   -- true: OUTLINE, "thick": THICKOUTLINE, nil: follow ui.fontOutline
 Polestar.Theme.SetFontScale(fontString, k)  -- one string's own size against its role's (nil/1: the role's)
 Polestar.Theme.FontChoices() -> { { value, label, font = path }, ... }   -- the faces ui.font offers
@@ -4318,7 +4324,9 @@ skin brings:
   list; the tooltip), is never see-through: the panel colour at full
   opacity in the house style, solid in the other built-in looks (the game
   looks lay their menu art over it at the game's own 92.5 %), a skin's own
-  held at 0.97 at least;
+  held at 0.97 at least; `pane`, the ground of a window's detail pane (the
+  guide menu's and Lookup's right side), is the panel colour except in
+  Classic, whose big windows read as the dialog box's black;
   `ember` (the firelight) is read by Hearth's own painters alone;
 - its paints (`Theme.SKIN_PAINT`, falling back to the house paint): Halo's
   veil (Media/UI/veil-soft, nine slices laid 24 units out); Hearth's board (a
@@ -4357,9 +4365,12 @@ with Theme.lua's own paint and font calls (`ThemeInternal.paint`,
 `paintFont`, which register nothing for the live repaint) while
 `ThemeInternal.drawing` names the card's skin and palette: `Theme.SkinId`
 and `Theme.Palette` answer with them, so every painter, metric, font, kit
-part and the arrow's dial (`Nav.ReadPalette`, `Arrow.ReadSkin` before and
-after) draw that skin whatever skin is in use; a painter that raises there
-stands down to the base look's paint without failing the skin. The cards
+part and the arrow draw that skin whatever skin is in use; a painter that raises there
+stands down to the base look's paint without failing the skin.
+`Theme.DrawAs(id, scheme, fn, ...)` sets `drawing` the same way around
+`fn` (its palettes kept while the live one is, each fresh while ns.Get
+answers other values: a profile's card); the waypoint arrow draws in its own
+theme through it. The cards
 draw again after every repaint (`Theme.OnChanged`; a card off screen when
 it shows next). `UI.SkinWindow(frame, id)` draws the window alone, filling
 `frame`, once: the Profiles page's cards draw it under a profile's values
@@ -4402,11 +4413,20 @@ shifting (`nav.arrowNearRange`, colour only), turning speed, the distance,
 label and time's size, colour, font, outline, position (under or over the
 dial), label lines and width, a backing plate, opacity in combat, and a faint
 ring with no goal (`nav.arrowNoTarget` "dim", mode `idle`, no OnUpdate work).
+The arrow's theme (`nav.arrowTheme`, `nav.arrowScheme`; "" the windows'):
+everything the arrow paints (its colours through its own palette,
+`Nav.ReadPalette(pal)`, never Nav's; the skin's dart, edge and glow; the
+style "skin" stands for; its text's fonts) is read under
+`Theme.DrawAs(theme, scheme)` into a context, the live arrow's on each
+theme change (`OnTheme`, and `OnSettings` when the theme changes), a sandbox
+dial's as it paints. The pins, route lines and the arrow's `arrow` skin hook
+stay the windows' skin's. A theme skin from an addon not loaded yet loads
+with the saved skin (`Theme/SkinApi.lua`, `wantSaved`).
 Region construction is `Arrow.BuildDial(parent)`; the paint functions take a
 dial, so the page's preview builds sandbox dials and paints them through
-`Arrow.PaintDial` / `Arrow.PulseDial` with no target, sampling or Nav hook;
-the skin picker's cards paint theirs in another skin after `Nav.ReadPalette`
-and `Arrow.ReadSkin` (the colours, the skin's dart and glow, read again).
+`Arrow.PaintDial` / `Arrow.PulseDial` with no target, sampling or Nav hook,
+each in its look's theme (`lk.theme`, `lk.scheme`: the Dedicated theme tab's cards
+set their own; a profile's card its arrow theme, else its windows' skin).
 
 **The game's looks** (Theme/Looks/GameSkins.lua, with the core since 0.4.3) draw Polestar in the client's art,
 the three looks EllesmereUI offers on the Forever client (its visual spec
@@ -4422,36 +4442,27 @@ change hides them:
 - the big windows (shells, dialogs) are the template's Bg: its metal frame
   lies outside them, with the title bar above (a drag strip and the title on
   it) and the close button on its corner; the sidebar an inset, gold setting
-  labels and list rows (`rowLabel`, `navRest`), and `128-RedButton` text
-  buttons. Under the content: Forever wears the Options panel's translucent
-  dark warm ground (no rock, no streaks, and a clean translucent dark sidebar
-  without marble, `flatInset`), Blizzard the rock with its top streaks and
-  marble insets;
-- the guide window and the toasts (`psLight`): Forever wears the client's
-  Quest Tracker parts, the primary double-rod header
-  (`UI-QuestTracker-Primary-Objective-Header`, `Theme.KitNav`) behind the
-  navigator and bare gold icons (`kit.bareIcons`), the single-rod subheader
-  (`headerSub`) and gold title (`goldHeader`) on the focus row, clean gold tab
-  labels over `Options_HorizontalDivider` (`flushBare`, `flushPlain`), and
-  unboxed goal rows (`rowLit = false`); the guide window, its toasts
-  (`psLight`) and standalone docked cards wear a translucent dark warm ground
-  at the window's opacity inside `UI-Frame-Inner`'s thin bronze line, and in
-  the Transparent style the guide window floats frameless over the world
-  like the Quest Tracker (no ground, border or headers, outlined text, as
-  every look's transparent window); Blizzard's own
-  damage meter, apart from Forever's look (its window's ground cut at its
-  slices with no other fill, its flat charcoal header over the tab strip and
-  navigator, `kit.headerFill`, grey hairlines, its selected row flat grey,
-  `kit.rowFlat`, for the active tab and the current goal, the header's buttons
-  and a tab's or card's close as their glyphs alone, `kit.bareIcons`, no
-  ornament under the focus, `header = false`), the toasts and cards in the
-  alert toasts' frame; Classic's chat frame (the tooltip tile in the window
-  colour under the chat tab's rim, its tabs cut from the chat tab sheet) with
-  a toast as the game's tooltip. A tab's red close button is 14 high in
-  Classic, on the middle of its tab's art (Forever and Blizzard draw bare
-  close glyphs); the tab's text ends 6 clear of the close in every game look
-  (metric `guideTabClosePad`), and Classic's rests at full strength
-  (`guideTabCloseRest`);
+  labels and list rows (`rowLabel`, `navRest`). Under the content: Forever
+  the Settings panel's flat black ground (SettingsFrameTemplate, where the
+  Settings tabs and controls are at home), Blizzard the rock with its top
+  streaks;
+- the guide window and the toasts (`psLight`): Forever's bronze micro menu
+  line round the whole window, tab strip included, with the Settings tabs on
+  the Settings divider at the strip's foot (each tab's outline stops
+  `tabClear` under the window's edge and `tabGap` in from its sides, so it
+  closes as a tab does: #312); Blizzard's own damage meter, apart from
+  Forever's look (its window's ground cut at its slices with no other fill,
+  its flat charcoal header over the tab strip and navigator, `kit.headerFill`,
+  grey hairlines, its selected row flat grey, `kit.rowFlat`, for the active
+  tab and the current goal, the header's buttons and a tab's or card's close
+  as their glyphs alone, `kit.bareIcons`, no ornament under the focus,
+  `header = false`), the toasts and cards in the alert toasts' frame;
+  Classic's chat frame (the tooltip tile in the window colour under the chat
+  tab's rim, its tabs cut from the chat tab sheet) with a toast as the
+  game's tooltip. A tab's red close button is 14 high in Forever and
+  Classic, on the middle of its tab's art; the tab's text ends 6 clear of
+  the close in every game look (metric `guideTabClosePad`), and Classic's
+  rests at full strength (`guideTabCloseRest`);
 - atlases the client draws sliced (UiTextureAtlasElementSliceData) are cut at
   the same margins (`ns.GameArtSlice`);
 - the waypoint arrow and the map marks: each look's own dart and medallion
@@ -4520,11 +4531,14 @@ scheme.
 - Ground opacity: `ui.bgOpacity` for every window skin.
 - Font: EllesmereUI's when `ui.matchFont` (default off) and installed, else
   `ui.font` (`skin` by default: the skin's | `opensans` | `game` | `inter` |
-  `fira`; CJK clients use the game font for bundled faces). A string holding Hangul, kana or Chinese
-  characters on a client whose locale does not draw that script (a player's
-  name in Chinese on an English client) takes the client's font for it
-  (`Theme.ScriptFont`: Fonts\2002.TTF, Fonts\ARKai_T.ttf), checked again
-  whenever the text changes.
+  `fira`; CJK clients, and Korean or Chinese shown on another client, use
+  that language's game font for bundled faces; Russian shown on another
+  client follows a Russian client's rules: `Theme.FontLanguage`). A string
+  holding Hangul, kana or Chinese characters in a game font that does not
+  draw that script (a player's name in Chinese on an English client) takes
+  the game's font for it (`Theme.ScriptFont`: Fonts\2002.TTF,
+  Fonts\ARKai_T.ttf, or the shown language's), checked again whenever the
+  text changes.
 - Text size: `ui.textSize` (0.8–1.4, default 1; Theme > Type) scales
   every role's size in `Theme.FontSpec` (`Theme.TextScale()`, rounded to half
   a point), apart from `ui.scale`; `ui.headingSize` (hero, display, title,
@@ -4750,7 +4764,7 @@ Polestar.Materials.Pick(guideId, item) -> "gather" | "buy" | nil  -- the player'
 Polestar.Materials.SetWay(guideId, item, "gather" | "buy" | nil) -- a pick from the get step's ways (nil: back to the automatic way); MATERIALS_CHANGED, Engine.RefreshMaterials
 Polestar.Materials.Have(item) -> total, { bags, bank, mail, coming, alts = { { name, count } }, altsCounted }
 Polestar.Materials.Stored(item) -> bank, mail, coming
-Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator", short }
+Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator" | "broker" | "profiteer" | "tsm", short }
 Polestar.Materials.NoteSearch(item, rows)                        -- a search's listings: { { price, quantity } }
 Polestar.Materials.BuyRows() -> { { guide, guideTitle, section, item, name, toBuy, need, have, price, info } }  -- the running guide's materials whose way is Buy, still to buy, the earliest section first (the shopping list at the Auction House)
 Polestar.Materials.Search(item, count) -> bool                   -- at the open Auction House: the game's own buy view of the item, the count filled in once its listings come; one native search out at a time, a click meanwhile waits (the last one wins)
@@ -4801,9 +4815,19 @@ Polestar.Engine.RefreshMaterials()                               -- the ways cha
   listings, up to 40, so a count is priced for that many ("only N listed" past
   them), kept per auction house (realm and faction; the faction alone while
   the client does not give the realm, "Unknown realm") for 14 days and dropped at
-  login after; else Auctionator's (`Auctionator.API.v1.GetAuctionPriceByItemID`
-  and `GetAuctionAgeByItemID`, caller "Polestar") when it is installed. Shown
-  with their age, never a gate.
+  login after; else the newer of Auctionator's
+  (`Auctionator.API.v1.GetAuctionPriceByItemID` and `GetAuctionAgeByItemID`,
+  caller "Polestar"; labelled "Forever Price Broker" when `ForeverBagValue`
+  provides the shim without Auctionator loaded) and Forever Profiteer's
+  (`ForeverProfiteer.Market.Current`: its scans, its desktop app's hourly
+  prices and Auctionator's; it has no public API, so every call is guarded,
+  and a listing a newer snapshot no longer has is skipped), comparing
+  Auctionator's whole-day age at its midpoint (days + 12 h) and letting one
+  with no age lose; else TSM's
+  (`TSM_API.GetCustomPriceValue("DBMarket", "i:<item>")`, falling back to
+  `"DBMinBuyout"`, no age). Each is read only while its addon is installed.
+  Shown with their age and the addon they came from ("Forever Profiteer
+  estimate: …"), never a gate.
 - **Searching.** `Materials.Search` does at the open Auction House what a click
   on the item in the game's browse list does
   (`AuctionHouseFrame:SelectBrowseResult` with `C_AuctionHouse.MakeItemKey`,
@@ -11541,7 +11565,9 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
                -- made: the recipe's casts counted (never guessed from the skill); left: the crafts the skill still takes
   get      = { items = { { item, name, quality, need, have, goalIndex, done,
                ways = { { way = "gather"|"buy"|"vendor", current, goalIndex, verb = "mine"|"herb"|"skin"|"fish"|
-                          "disenchant"|"make"|"farm", npc, map, minutes, rate, levels, copper, areas } } } } }
+                          "disenchant"|"make"|"farm", npc, map, minutes, rate, levels, copper, priceFrom, areas } } } } }
+               -- priceFrom: Materials.Price's source; a buy way's line names the addon ("about 3g from TSM"), else
+               --   "at your last search"
                -- areas (a gathering area goal: KC.Areas over Engine.AreaChoices) = { verb, list = up to 3 of
                --   { i, name, count, levels, safeFrom, minutes, here, best, current }, safeFrom, safeZone (with none
                --   safe yet: "No safe veins yet  ·  Durotar from level 8"), out = { name, next, i }, what (the

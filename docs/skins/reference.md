@@ -855,6 +855,7 @@ skin gives them; the other bases give them outright, except `closeFill`,
 | `veil` | Halo's veil under the guide window's text | `bg` | `#080604@0.60` | `#000000@0` | same |
 | `veilWindow` | Halo's veil under other windows | `bg` | `#080604@0.84` | `#000000@0` | same |
 | `menuBg` | the ground of menus and popups over other frames (a `panel` marked `psMenu`, the tooltip): never see-through, a skin's own held at 0.97 opacity at least | `panel` at full opacity | `#120e0a@0.97` | `#2c1a0f@0.97` | `#000000` / same / `#171730` |
+| `pane` | the ground of a window's detail pane (the guide menu's and Lookup's right side) and the fade of its zone art | `panel` | `#120e0a@0.97` | `#2c1a0f@0.97` | `#1b1a18@0.94` / `#000000@0.92` / `#05050b@0.95` |
 | `control` | control grounds | `panelAlt` | `#ffffff@0.06` | `#000000` | same |
 | `icon` | glyphs at rest | `textDim` | `#c2b9a9` | `#ffd100` | `#ceb282` / `#e8e8e8` / `#ffd100` |
 | `iconHover` | glyphs under the cursor | `text` | `#f4efe6` | `#ffd100` | `#f2d199` / `#ffffff` / `#ffffff` |

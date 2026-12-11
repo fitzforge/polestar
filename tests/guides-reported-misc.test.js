@@ -241,6 +241,23 @@ test('forever/reputation/timbermaw-hold.guide: no level 58 hold before Neutral (
 	assert.ok(at(list, 'kill 7439 quest 8464', (g) => g.t === 'kill' && g.quest === 8464) > neutral, 'Winterfall Village after Neutral');
 });
 
+// SumnDaiy (#5959, Night Elf Druid 60): Winterfall Spirit Beads (21383) are a quest item for Beads for Salfa
+// (8469, requires Winterfall Activity 8464 handed in) and do not drop while 8464 is still in the log. When #5435
+// moved Unfriendly to Neutral before Winterfall Village, it left `collect 21383` on the level 53 Neutral step
+// before `turnin 8464`. Every `collect 21383` in the guides comes only after Winterfall Activity is handed in.
+test('Winterfall Spirit Beads (21383) are collected only after Winterfall Activity (8464) is handed in (#5959)', { skip }, () => {
+	const checked = [];
+	for (const guide of allGuides()) {
+		const list = goals(guide);
+		const firstBeads = list.findIndex(({ goal }) => goal.t === 'collect' && goal.item === 21383);
+		if (firstBeads < 0) continue;
+		checked.push(guide);
+		const handIn = at(list, `${guide}: turnin 8464`, is('turnin', 8464));
+		assert.ok(handIn < firstBeads, `${guide}: Winterfall Activity (8464) is handed in before collecting 21383`);
+	}
+	assert.ok(checked.includes('forever/reputation/timbermaw-hold.guide'), 'checks Timbermaw Hold');
+});
+
 
 // Gindry (#2778): a Dwarf Paladin in Stormwind was sent to Ironforge for the Tome of Nobility breadcrumb and back to
 // Duthorian Rall. Rall offers The Tome of Nobility (1661) without it (players' recordings: a Dwarf at 40 offered it with

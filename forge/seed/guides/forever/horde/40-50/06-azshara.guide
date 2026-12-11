@@ -11,6 +11,8 @@ pitch Booty Bay first, then Azshara, Feralas and Tanaris.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Added here: The Monogrammed Sash (8552), Message in a Bottle (594), The Mind's Eye (591), The Bloodsail Buccaneers (608).
+# Added here (#4857): Message in a Bottle's second part (630), King Mukla (level 51, elite) on Jaguero Isle beside
+# Princess Poobah, as a group choice taken on 594's hand-in.
 # The Super Egg-O-Matic (2741, taken and handed in at the Egg-O-Matic in Gadgetzan): the egg from the nests south of the Frayfeather
 # hippogryphs and the hand-in at Gadgetzan, at 50 with its full 4,200 XP (it was taken at about 56.5 in 50-60/05 with a
 # Feralas ride for about a fifth of that).
@@ -80,6 +82,14 @@ step Carefully Folded Note
 step Princess Poobah
   when onquest 594
   turnin 594
+
+step King Mukla
+  when group 630
+  when turnedin 594
+  tip King Mukla (level 51, elite) sits on Jaguero Isle a short walk south-east of Princess Poobah, with his gorillas around him: grouping up is advised. Clear the gorillas first, then pull him: he carries the Shackle Key.
+  accept 630                          -- Princess Poobah
+  collect 4103 quest 630.1            -- Shackle Key: King Mukla
+  turnin 630                          -- Princess Poobah
 
 step Fly to Grom'gol
   zone Stranglethorn Vale
