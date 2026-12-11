@@ -2,7 +2,7 @@
 guide forever/horde/50-60/01-un-goro-crater
 title Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
 faction Horde
-levels 51-53
+levels 51-52
 zone Un'Goro Crater
 next forever/horde/50-60/02-felwood
 pitch Un'Goro first, then Kargath, the Searing Gorge and the Burning Steppes.
@@ -21,8 +21,9 @@ pitch Un'Goro first, then Kargath, the Searing Gorge and the Burning Steppes.
 # 0.4.0 level tidy (mobs 2+ over the player done where they fit): Beware of Pterrordax's Frenzied Pterrordax (4501.2,
 # 51-54) are killed on the pylon loop at about 52, its Pterrordax (50-52) on the first loop; Pawn Captures Queen (4507)
 # is taken on 50-60/06's Gadgetzan stop and worked on its Un'Goro loop; A Plague Upon Thee (5901) is taken at
-# the Bulwark on 50-60/04 and worked on 50-60/05's Terrordale stop. Super Sticky (4504) stays on the first loop: its tar drops from the Tar
-# Beasts (50-51) and Creepers (51-52) too. The Rise of the Machines (4061, War Reavers 53-55) is left out (no later
+# the Bulwark on 50-60/04 and worked on 50-60/05's Terrordale stop. Super Sticky (4504) moves to Loop 2 (pinned to
+# Tar Beasts 50-51 at @46.6,33.4, away from 53-54 Tar Lurkers/Lords), and Diemetradon Scales (4503.1) pin to
+# Diemetradons (51-52, away from 53-55 Elder Diemetradons). The Rise of the Machines (4061, War Reavers 53-55) is left out (no later
 # Burning Steppes visit). No grind opens the crater any more (the Horde route arrives at about 51); the Trappers and
 # Gorishi (52-53) get Careful tips. Krom'Grul (3822, level 54 alone in his
 # caves) is offered from level 53, with no top-up for it; his step waits for 53 too and Thal'trak's hand-in for the
@@ -138,10 +139,6 @@ step Out of the refuge
   accept 4243                         -- Karna Remtravel, just outside
   note From here on pick up every Power Crystal (blue, green, red, yellow) and every Un'Goro Soil pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry Bungle in the Jungle.
 
-step Lakkari Tar Pits
-  tip The tar pits lie just south of the refuge. Tar Beasts, Lurkers and Creepers drop the Super Sticky Tar. Careful: the Lurkers reach 54 and the Tar Lords stand among them: take the Tar Beasts (50-51) and Creepers (51-52).
-  collect 11834 quest 4504
-
 # ---------------------------------------------------------------- Loop 1: south and south-east
 
 step Pterrordax
@@ -164,7 +161,7 @@ step Lakkari Tar Pits: kill these as you meet them
   tip Ride south-west along the western cliffs. Bloodpetal Trappers grow in the jungle there. Careful: the biggest Trappers are 53: pull them one at a time.
   kill 6510 quest 4145.3
   collect 11114 quest 3882
-  collect 11830 quest 4503.1
+  collect 11830 quest 4503.1 @52.3,59.0 map 1449
   kill 6512 quest 4145.2
 
 step Research Equipment
@@ -255,6 +252,11 @@ step Marshal's Refuge
   note Keep Larion's Marvon's Workshop and Linken's letter for later guides.
 
 # ---------------------------------------------------------------- Loop 2: the pylons
+
+step Lakkari Tar Pits
+  zone Un'Goro Crater
+  tip South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for Super Sticky Tar, keeping clear of the higher-level Tar Lurkers and Tar Lords further north.
+  collect 11834 quest 4504 npc 6517 @46.6,33.4 map 1449
 
 step Northern Pylon
   tip The pylon stands on the slope east of the refuge.
@@ -580,6 +582,12 @@ step Harbinger Balthazad
   zone Undercity
   accept 5094                         -- Harbinger Balthazad, the Trade Quarter, beside the bat master
 
+step Genavie Callow
+  when complete 1164
+  zone Undercity
+  tip Only if you still carry To Steal From Thieves from Arathi: Genavie Callow stands beside the flight master.
+  turnin 1164
+
 step Oran Snakewrithe
   tip Oran stands in the Magic Quarter.
   turnin 2782
@@ -592,10 +600,15 @@ step Oran Snakewrithe
 
 # ---------------------------------------------------------------- The Undercity and the Bulwark
 
+step Apothecary Zinge
+  when complete 864
+  zone Undercity
+  tip Only if you carry Return to Apothecary Zinge from Tanaris Field Sampling.
+  turnin 864                          -- Apothecary Zinge, near Cuely in the Apothecarium
+
 step Undercity
   zone Undercity
   accept 3568 -- Chemist Cuely, the Apothecarium: a Box of Empty Vials comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in Azshara later
-  turnin 864                          -- Apothecary Zinge, near Cuely in the Apothecarium
   train class only Warrior,Paladin,Rogue,Priest,Mage,Warlock
 
 step Tirisfal Glades

@@ -2,7 +2,7 @@
 guide forever/horde/40-50/05-the-hinterlands
 title The Hinterlands & Swamp of Sorrows
 faction Horde
-levels 49-50
+levels 48-50
 zone The Hinterlands
 next forever/horde/40-50/06-azshara
 pitch The Hinterlands first, then Stonard and the Blasted Lands.
@@ -11,7 +11,11 @@ pitch The Hinterlands first, then Stonard and the Blasted Lands.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Added here: Gammerita, Mon! (7816), Return to Fel'Zerul (1444), Fall From Grace (2784),
-# The Disgraced One (2621), The Missing Orders (2622).
+# The Disgraced One (2621), The Missing Orders (2622), The Swamp Talker (2623, level 50 non-elite, done right after
+# Bengor before the Blasted Lands), Witch Doctor Ti'ik (98203, Qujo in Revantusk Village, level 49 non-elite in the
+# cave south of Hiri'watha). Saltwater Snapjaws (7815, level 49-50) moved after the first Revantusk hand-ins (at about
+# 49) so they stay within +1. Blasted Lands boars (2581.2/2583.1/2585.3) pinned to Ashmane Boars (48-49) on the
+# north-east slopes, clear of level 52-53 Helboars.
 # Left out: Assisting Arch Druid Runetotem (3784).
 
 step Fly to Tarren Mill
@@ -30,12 +34,16 @@ step Gilveradin's camp
   turnin 650                            -- Gilveradin Sunchaser
   accept 77
 
-step Highvale
-  tip The Highvale elves camp around Quel'Danil Lodge. Burn the report, the notes and the records in their camps. Rin'ji is held inside the lodge: lead him out and fight off the ambush on the way.
-  tip Careful: Groups of about three elves ambush the escort, usually twice.
+step Highvale records
+  zone The Hinterlands
+  tip Burn the report, the notes and the records in the Highvale camps around Quel'Danil Lodge.
   interact 144073 quest 2995.3          -- Highvale Report
   interact 144072 quest 2995.2          -- Highvale Notes
   interact 144071 quest 2995.1          -- Highvale Records
+
+step Highvale
+  tip Rin'ji is held inside Quel'Danil Lodge: lead him out and fight off the ambush on the way.
+  tip Careful: Groups of about three elves ambush the escort, usually twice.
   accept 2742                           -- Rin'ji
   complete 2742
 
@@ -57,6 +65,7 @@ step Revantusk Village
   accept 7828                           -- Huntsman Markhor
   accept 7841                           -- Otho Moji'ko
   accept 7844                           -- Mystic Yayo'jin
+  accept 98203                          -- Qujo: Witch Doctor Ti'ik, in the cave south of Hiri'watha
 
 step Revantusk Village
   when group 7816
@@ -74,9 +83,7 @@ step Revantusk Village
 
 step The Overlook Cliffs: kill these as you meet them
   zone The Hinterlands
-  tip The big turtles crawl along the beaches north of the village, and Whiskey Slim's bottles of port lie on the same beaches, from the village up to the Overlook Cliffs: pick them up as you go. A snapjaw can drop OOX-09/HL's distress beacon, rarely: keep it.
-  tip Careful: the biggest Saltwater Snapjaws are 50: pull them one at a time.
-  kill 2505 quest 7815.1
+  tip Whiskey Slim's bottles of port lie on the beaches north of the village, up to the Overlook Cliffs: pick them up as you go, and leave the Saltwater Snapjaws (49-50) until after your first Revantusk hand-ins.
   collect 3900 x12 quest 580.1          -- Pupellyverbos Port, on the beaches
   collect 8704 optional                 -- OOX-09/HL Distress Beacon, a rare drop
   accept 485 optional
@@ -165,7 +172,6 @@ step Jintha'Alor
 step Revantusk Village
   turnin 7839                           -- Smith Slagtree
   turnin 7840                           -- Lard, inside
-  turnin 7815                           -- Katoom the Angler
   turnin 7830
   turnin 7829
   turnin 7828                           -- Huntsman Markhor
@@ -174,6 +180,12 @@ step Revantusk Village
   turnin 7844                           -- Mystic Yayo'jin
   turnin 7842
   accept 7843
+
+step Saltwater Snapjaws
+  zone The Hinterlands
+  tip Now at about 49, clear the Saltwater Snapjaws (49-50) along the shore just outside Revantusk Village and turn them in to Katoom.
+  kill 2505 quest 7815.1 @77.8,68.9 map 1425
+  turnin 7815                           -- Katoom the Angler
 
 step Revantusk Village
   when group 7849
@@ -205,6 +217,11 @@ step Grim Message
   use 9319 "Nimboya's Laden Pike" @31.9,58.0  -- inside Hiri'watha: it can't be planted outside a village
   complete 2932
 
+step Witch Doctor Ti'ik
+  zone The Hinterlands
+  tip South of Hiri'watha, Witch Doctor Ti'ik (49) holds a small cave west of the ruins; kill him for his head.
+  collect 279913 quest 98203.1 @25.3,66.0 map 1425
+
 # ---------------------------------------------------------------- Aerie Peak
 
 step Aerie Peak
@@ -215,6 +232,7 @@ step Aerie Peak
 
 step Revantusk Village
   turnin 7843                           -- Otho Moji'ko
+  turnin 98203                          -- Qujo
 
 step Fly to Stonard
   when taxi "Stonard"
@@ -241,7 +259,25 @@ step Fall From Grace
 
 step Fallen Hero of the Horde
   turnin 2784
-  accept 2621                           -- for Dispatch Commander Ruag in Stonard, after the Blasted Lands
+  accept 2621                           -- for Dispatch Commander Ruag in Stonard
+
+step Stonard
+  zone Swamp of Sorrows
+  tip Ride back east to Stonard: Ruag and Bengor open The Swamp Talker (level 50, non-elite) in the south-eastern swamp, worth 5,650 XP before you enter the Blasted Lands.
+  turnin 2621                           -- Dispatch Commander Ruag
+  accept 2622
+  turnin 2622                           -- Bengor
+  accept 2623
+
+step The Swamp Talker
+  zone Swamp of Sorrows
+  tip Ride south-east into the swamp to find Swamp Talker (level 50, non-elite) and take back the Warchief's Orders.
+  collect 8463 quest 2623.1 @61.8,84.2 map 1435
+
+step Fallen Hero of the Horde
+  zone Swamp of Sorrows
+  tip Ride back west to the Fallen Hero by the Blasted Lands canyon.
+  turnin 2623                           -- Fallen Hero of the Horde
 
 step The bloodmages
   zone Blasted Lands
@@ -321,9 +357,9 @@ step Serpent's Coil: kill these as you meet them
   collect 8391 x2 quest 2603.2
   collect 8394 x10 quest 2601.1
   collect 8394 x1 quest 2583.3
-  collect 8392 x3 quest 2583.1
-  collect 8392 x1 quest 2585.3
-  collect 8392 x2 quest 2581.2
+  collect 8392 x3 quest 2583.1 @58.3,27.3 map 1419
+  collect 8392 x1 quest 2585.3 @58.3,27.3 map 1419
+  collect 8392 x2 quest 2581.2 @58.3,27.3 map 1419
 
 step The bloodmages
   tip Ride back north to the bloodmages.
@@ -336,8 +372,5 @@ step The bloodmages
 
 step Stonard
   zone Swamp of Sorrows
-  tip Ride back north through the canyon to Stonard.
-  turnin 2621                           -- Dispatch Commander Ruag
-  accept 2622
-  turnin 2622                           -- Bengor
-  note Bengor's The Swamp Talker is a level 55 quest: leave it.
+  tip Ride back north through the canyon to Stonard, where the next guide flies to Booty Bay.
+  goto 46.1,54.7 "Stonard"

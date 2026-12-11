@@ -10,6 +10,9 @@ zone Felwood
 # into this file.
 # Hearthstone: no bind: the guide ends where it grinds, and Everlook's two stops are a short walk apart.
 # Left out: A Strange One (6605).
+# Added here: Shroud of the Winter Wilds (92859, Evie Whirlbrew in Everlook: Chimaera Fur and Owl Feathers on the
+# Frostwhisper/Everlook loop). The closing level 59.72 grind on Rabid Shardtooths is removed: the route now reaches
+# 60 on quests. Linken's Memory (3942) and Silver Heart (4084) stay gated on characters who already carry them.
 # Flow (2026-11-20): the finisher after Silithus: 50-60/06 ends in Orgrimmar -> Splintertree Post -> Eridan (Linken's
 # Memory) -> Bloodvenom Post (Trull's Wild Guardians) -> Irontree Woods (Toxic Horrors) -> Moonglade (Umber, Rabine) ->
 # Winterspring (Donova: Strange Sources, Winterfall Runners; Salfa; Mau'ari's Luck Be With You, whose shards lie among
@@ -95,9 +98,15 @@ step Felwood
 # ---------------------------------------------------------------- Southern Felwood
 
 step The Emerald Sanctuary
+  when onquest 3942
   zone Felwood
   tip Fly to Splintertree Post and ride north-west along the road out of Ashenvale into Felwood. The Emerald Sanctuary is the druids' camp just past the border.
   turnin 3942                         -- Eridan Bluewind, inside
+
+step The Emerald Sanctuary
+  when turnedin 3942
+  when available 4084
+  zone Felwood
   accept 4084
   note Silver Heart's Silvery Claws and Irontree Heart come from Irontree Woods on this guide's ride north; Eridan takes them at the end of the guide, back here.
 
@@ -131,9 +140,14 @@ step Bloodvenom Post
   note Trull's last Wild Guardians are the Berserk Owlbeasts north of Everlook, on this guide's Winterspring loop; he takes them at the end of the guide, back here.
 
 step Toxic Horrors
-  tip Ride north up the Felwood road to Irontree Woods; the Toxic Horrors ooze between the trees, and most of them drop a droplet. The Irontree Wanderers and Stompers (52-53) there carry Eridan's Irontree Heart, the Angerclaw bears and Felpaw wolves his Silvery Claws.
+  tip Ride north up the Felwood road to Irontree Woods; the Toxic Horrors ooze between the trees, and most of them drop a droplet.
   tip Careful: Ancient Irontree Walkers, level 59 elites, walk among the Toxic Horrors, and Vartrus the Ancient (63, elite) roams the woods: work the Horrors at the north tip of Irontree Woods, one at a time.
   collect 12822 quest 5086.1 @50.6,22.4
+
+step Silver Heart
+  when onquest 4084
+  zone Felwood
+  tip Only if you carry Silver Heart: Irontree Wanderers and Stompers (52-53) carry the Irontree Heart, Angerclaw bears and Felpaw wolves the Silvery Claws.
   collect 11172 quest 4084.1
   collect 11173 quest 4084.2
 
@@ -203,10 +217,11 @@ step Kernda
 
 step Witch Doctor Mau'ari
   zone Winterspring
-  tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge.
+  tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge; Evie Whirlbrew inside town wants Chimaera Fur and Owl Feathers.
   accept 6606 optional                -- Harlo Wigglesworth: A Little Luck
   turnin 6606 optional                -- Witch Doctor Mau'ari
   accept 969
+  accept 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
 
 step Winterspring
   zone Winterspring
@@ -224,12 +239,11 @@ step Frostmaul Shards
   tip The shards lie on the ground along the west side of Frostwhisper Gorge, among the Frostmaul Giants and Preservers. Careful: the giants are elites of 59-60: pick up the shards that lie clear of them, wait for a patrol to pass, and leave Kashoch the Reaver (60, east side) alone.
   collect 12334 x4 quest 969.1 @58.7,67.4 map 1452
 
-step Level 59.7
+step Shroud of the Winter Wilds
   zone Winterspring
-  when level<59.72
-  tip Top up here to about level 59.7 before the last hand-ins: Umi, Vizzie, Mau'ari, Winterfall Village, Donova, Salfa, Trull and Eridan take you the rest of the way to 60. The Rabid Shardtooths (59) of Frostwhisper Gorge, just north of the strange source, give far more experience than the furbolgs by Timbermaw Hold. Or, with a group, run the Scholomance dungeon or the Stratholme dungeon instead.
-  goto 60.1,71.2 map 1452 "Rabid Shardtooth"
-  level 59.72 grind 7446              -- grind on Rabid Shardtooth
+  tip On the ride north toward Everlook, Chillwind Chimaeras and Winterspring Owls roam the snowfields west and south of town for Evie Whirlbrew's fur and feathers.
+  collect 281241 quest 92859.1 @55.5,47.0 map 1452
+  collect 281242 quest 92859.2 @55.4,47.2 map 1452
 
 step Ice Thistle yetis
   when onquest 93406
@@ -245,6 +259,7 @@ step Are We There, Yeti?
 step Everlook
   turnin 5163                         -- Umi Rumplesnicker
   turnin 93406                        -- Innkeeper Vizzie, in the inn: Unfrozen Deliveries
+  turnin 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
 
 step Witch Doctor Mau'ari
   when onquest 969
@@ -314,8 +329,12 @@ step Kelek Skykeeper
   turnin 5128                         -- Kelek Skykeeper
 
 step Eridan Bluewind
+  when onquest 4084
   tip South along the road to the Emerald Sanctuary.
   turnin 4084
   note Eridan's Aquementas leads on to Tanaris and Un'Goro: leave it.
-  train class optional only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- In Orgrimmar: fly from Splintertree Post
+
+step Class trainer
+  zone Felwood
+  train class optional only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- In Orgrimmar: fly from Bloodvenom Post or Splintertree Post
   train class optional only Druid,Paladin -- In Thunder Bluff

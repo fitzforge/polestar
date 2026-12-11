@@ -11,14 +11,15 @@ pitch Winterspring and Felwood, then Feralas and Thunder Bluff.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Hearthstone: no bind at Everlook: the Orgrimmar bind is kept for the hearth at the end of the guide.
+# Flow (2026-12-11): this guide starts where 50-60/02 ends, in the Timbermaw tunnel: Salfa -> Donova's accepts
+# (including The Videre Elixir 3909) -> Everlook (yetis, chimaeras, pinned to Rogue Ice Thistles 53-55 and Fledgling
+# Chillwinds 53-55 west of Lake Kel'Theril) -> Raging Owlbeasts and the Frostfire camps -> Donova -> Everlook -> fly
+# to Splintertree Post -> Felwood's southern hand-ins on one ride north (Ror, the Emerald Sanctuary, Winna's flasket
+# at the Jadefire moonwell, Bloodvenom Post, Winna's kitten) -> fly Ratchet (Liv, Islen) -> fly Camp Mojache (Talo
+# 4120) -> Evoroot & Gregan Brewspewer (4041 Videre Elixir) -> Shadowprey Village -> fly Thunder Bluff (1000/1123,
+# Morrowgrain, Magatha). 50-60/04 then hearths straight to Orgrimmar (bound on 50-60/02), saving ~5.2m of flights
+# and eliminating the Thunder Bluff -> Ratchet -> Orgrimmar bounce while keeping all ~29.7k XP of 4120 + Linken.
 # Left out: A Little Luck (6606), A Strange One (6605).
-# Flow (2026-11-20): this guide starts where 50-60/02 ends, in the Timbermaw tunnel: Salfa -> Donova's accepts ->
-# Everlook (yetis, chimaeras) -> back west: Raging Owlbeasts and the Frostfire camps (their Den Watchers are 55-56:
-# done after Everlook's errands, at about 54 by the level model, and the tip sends you at the 55s) -> Donova -> Everlook -> fly to Splintertree Post -> Felwood's southern
-# hand-ins on one ride north (Ror, the Emerald Sanctuary, Winna's flasket at the Jadefire moonwell, Bloodvenom Post,
-# Winna's kitten) -> fly to Camp Mojache (Talo, the Videre Elixir) -> Shadowprey Village -> Thunder Bluff. Felwood's
-# back-south ride from Timbermaw Hold and the second ride north into the tunnel are gone; the Orgrimmar stop and
-# its cloth donations open 50-60/04 after Ratchet and the Crossroads. The older notes below describe the export.
 
 step Into Winterspring
   zone Winterspring
@@ -31,10 +32,10 @@ step Salfa
 step Donova Snowden
   tip Ride south from the tunnel: Donova camps among the steaming pools of Frostfire Hot Springs, in the west of the valley.
   turnin 3908 -- Linken's Training Sword
-  accept 3909
+  accept 3909                         -- The Videre Elixir: Gregan Brewspewer in Feralas at the end of this guide
   accept 5082
   turnin 980                          -- The New Springs, from Krakle in Un'Goro
-  note The Videre Elixir comes from Gregan Brewspewer in Feralas, later in this guide. Donova's next errand, Strange Sources, is at the mouth of Darkwhisper Gorge among level 59-60 elites: it waits for the last guide's Winterspring loop.
+  note Donova's next errand, Strange Sources, is at the mouth of Darkwhisper Gorge among level 59-60 elites: it waits for the last guide's Winterspring loop.
 
 step Winterspring
   zone Winterspring
@@ -117,12 +118,12 @@ step Everlook
   accept 4809
 
 step Ice Thistle yetis
-  tip The yeti hills start just south-east of Everlook. Every yeti drops fur. Careful: the Ice Thistle Yetis are 55-56: take the 55s one at a time, and leave the Matriarchs and Patriarchs (56-58), whose horns come on a later visit.
-  collect 12366 quest 3783
+  tip Ride west toward Lake Kel'Theril: the Rogue Ice Thistles (53-55) in the hills west of the lake and the Ice Thistle Yetis (55-56) west of Everlook drop fur cleanly, avoiding the level 56-58 Matriarchs and Patriarchs east of town.
+  collect 12366 quest 3783 npc 7457 @33.8,44.0 map 1452
 
 step Chillwind chimaeras
-  tip The chimaeras roam the snowfields south and west of Everlook. Careful: Chillwind Chimaeras are 55-57: take only the 55s, and the Fledgling Chillwinds (53-55) by Lake Kel'Theril, which carry the horns too. Stay clear of Mazthoril's cave: its blue dragonkin are elite.
-  collect 12444 quest 4809
+  tip The Fledgling Chillwinds (53-55) roam the hills right beside Lake Kel'Theril and carry the horns safely without pulling the level 55-57 Chillwind Chimaeras further east. Stay clear of Mazthoril's cave: its blue dragonkin are elite.
+  collect 12444 quest 4809 npc 7447 @33.8,44.6 map 1452
 
 step Everlook
   turnin 3783                         -- Umi Rumplesnicker
@@ -181,7 +182,7 @@ step Greta Mosshoof
 step Maybess Riverbreeze
   when complete 4102
   turnin 4102                         -- Maybess Riverbreeze, on the west side of the Sanctuary
-  talk 9529 gossip 96156 optional     -- Maybess: a Cenarion Beacon, for Salve via Hunting
+  talk 9529 gossip 96156              -- Maybess: take a Cenarion Beacon for Salve via Hunting in Shadow Hold later
 
 step Kelek Skykeeper
   when complete 86577
@@ -215,19 +216,37 @@ step Winna's kitten
 step Winna Hazzard
   turnin 4506
 
+# ---------------------------------------------------------------- The Barrens
+
+step Fly to Ratchet
+  zone Felwood
+  tip Fly from Bloodvenom Post to Ratchet for Liv Rizzlefix and Islen Waterseer, then south-west to Camp Mojache for Talo and Gregan.
+  goto 34.4,53.9 "Bloodvenom Post flight master"
+  fly "Ratchet"
+  zone The Barrens
+
+step Liv Rizzlefix
+  tip Liv's workshop is at the north end of Ratchet's docks; Marvon's Chest stands inside it.
+  turnin 4147                         -- Inside
+  collect 10556 quest 3444.1          -- Stone Circle: Marvon's Chest
+
+step Islen Waterseer
+  tip Islen camps on the shore just south of Ratchet, at the water's edge.
+  turnin 5158
+  accept 5159
+  note Cleansed Water goes to the Emerald Sanctuary in Felwood: keep it for later.
+
 # ---------------------------------------------------------------- Feralas
 
 step Fly to Camp Mojache
-  zone Felwood
-  goto 34.4,53.9 "Bloodvenom Post flight master"
+  zone The Barrens
+  goto 63.1,37.1 "Ratchet flight master"
   fly "Camp Mojache"
   zone Feralas
 
 step Talo Thornhoof
   when complete 4120
   turnin 4120
-
-# ---------------------------------------------------------------- Feralas
 
 step Evoroot
   when onquest 3909

@@ -10,17 +10,18 @@ pitch The Bulwark and both Plaguelands, then Felwood and Winterspring.
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Flow (2026-11-20): one Plaguelands sweep, at about 54.7-56.3 by the level model. From Felstone Field (end of 50-60/04): the Bulwark -> Dalson's
-# Tears -> Andorhal (towers, Chromie's A Matter of Time and Counting Out Time) -> the Bulwark -> the Writhing Haunt and
-# Mulgris -> the Eastern Plaguelands loop (Tirion's hunts, Light's Hope Chapel, Darrowshire, Marlene and Chromie by the
-# Tarren Mill flight, Nathanos, Terrordale, Plaguewood, Corin's Crossing) -> Carlin -> Nathanos -> Tirion (Redemption,
-# Mercutio) -> the Bulwark -> Kirsta and Northridge (Unfinished Business, Mickey's termite barrel) -> Gahrron's
-# Withering -> the Bulwark (Mission Accomplished!) -> hearth to Orgrimmar -> Felwood, Moonglade and Winterspring ->
-# Mount Hyjal from Everlook. The Plaguelands block that 50-60/06 did at 58.8-59.6 (cauldrons, Unfinished Business,
-# Andorhal, Tirion's hand-ins) is done here, two to three levels earlier; the Gadgetzan, Linken and Silithus errands
-# that ended this guide follow Mount Hyjal on 50-60/06. Left out: Heroes of Darrowshire (5168, a group quest at
-# Hearthglen, handed back at Light's Hope), The Ranger Lord's Behest (6133, Rangers 59-60), Of Lost Honor (5845, the
-# Mossflayers' lake), Kirsta's Hearthglen look-out (6025, Scarlets 58-60).
+# Flow: one Plaguelands sweep with no mid-EPL Tarren Mill flight ping-pong and a single Andorhal visit.
+# From Felstone Field (end of 50-60/04): the Bulwark -> Dalson's Tears -> the Bulwark (Scholomance/Skeletal Fragments
+# from 55) -> Writhing Haunt (cauldron, Mulgris) -> Sorrow Hill (Little Pamela 5142) -> Darrowshire (Pamela's doll
+# 5149 -> 5152, 5241) -> Sorrow Hill (5152 -> 5153) -> single Andorhal visit at higher level (Chromie 5153 -> 5154
+# pinned to the south-west town hall entrance, A Matter of Time 4971, watchtowers 5098, Counting Out Time 4972 ->
+# Brother Carlin 5210) -> the Bulwark -> one complete Eastern Plaguelands loop (Tirion, Light's Hope Chapel, Zaeldarr,
+# Lake Mereldar, Nathanos, Terrordale, Plaguewood, Pestilent Scar, Corin's Crossing, Carlin, Nathanos, Tirion) ->
+# Kirsta and Northridge -> Gahrron's Withering -> the Bulwark -> hearth to Orgrimmar -> Felwood (including Salve via
+# Hunting 5887), Moonglade and Winterspring -> Mount Hyjal from Everlook.
+# Left out: Heroes of Darrowshire (5168, a group quest at Hearthglen, handed back at Light's Hope), The Ranger Lord's
+# Behest (6133, Rangers 59-60), Of Lost Honor (5845, the Mossflayers' lake), Kirsta's Hearthglen look-out (6025,
+# Scarlets 58-60).
 # Left out since the 0.3.6 flow pass: Camp Mojache (7492, Gorlach's 1500 XP delivery to Talo): it cost a flight from
 # Gadgetzan to Camp Mojache and on to Marshal's Refuge instead of the direct flight.
 # Added here (0.3.6 flow pass, from 50-60/01, where the guide was about 52.4 among level 54-57 mobs): Light's Hope
@@ -46,34 +47,14 @@ step Dalson's Tears
 step Return to the Bulwark
   accept 5232
 
-step Andorhal watchtowers and silos
-  tip Ride south-west into Andorhal. Chromie waits in the ruined inn on the west side of town. Stand in the doorway of each of the four towers with the Beacon Torch to mark it; keep to the edges of town. Use the Temporal Displacer by each grain silo on the north side of town, one silo after another, to bring out Temporal Parasites (55-57): fight them one at a time and let the biggest go.
-  tip Careful: a Fallen Hero, a level 58-59 elite, can stand in Andorhal, as at many other spots of the Western Plaguelands: give it room.
-  tip Careful: Skeletal Warlords, level 56-57 elites, stand by the first and second towers (the south-western and the western one): mark those towers from the far side of the doorway once the Warlord has turned away, and never pull one. Putridius (58, rare) walks among the silos.
-  loop
-  goto 45.15,62.28 r 8 map 1422
-  goto 46.38,62.33 r 8 map 1422
-  goto 47.83,63.45 r 8 map 1422
-  goto 48.45,62.81 r 8 map 1422
-  accept 4971                         -- Chromie, upstairs
-  use 12815 quest 5098.2 @42.3,66.2 map 1422
-  kill 10903 quest 5098.2 @42.33,66.24 map 1422 "Mark Andorhal Tower Two with the Beacon Torch"
-  use 12627 quest 4971.1              -- Temporal Displacer
-  kill 10717 quest 4971.1             -- Temporal Parasite
-  kill 10904 quest 5098.3 @44.3,63.25 map 1422 "Mark Andorhal Tower Three with the Beacon Torch"
-  kill 10905 quest 5098.4 @46.62,71.05 map 1422 "Mark Andorhal Tower Four with the Beacon Torch"
-  kill 10902 quest 5098.1 @40.05,71.6 map 1422 "Mark Andorhal Tower One with the Beacon Torch"
-
-step Chromie
-  turnin 4971                         -- Upstairs
-  accept 4972
-
-step Counting Out Time
-  tip The lockboxes sit in Andorhal's ruined houses around Chromie's inn. Careful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth. A Flesh Golem, a level 56-57 elite, stands among the houses just east of the inn: take the boxes on the west side first and keep clear of it.
-  collect 12638 quest 4972.1 @40.3,68.2 map 1422
-
-step Chromie
-  turnin 4972                         -- Upstairs
+step Dalson's Tears farmhouse
+  zone Western Plaguelands
+  tip While at Dalson's Tears, the diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A Wandering Skeleton (55) carries the outhouse key; Farmer Dalson (56) comes out when you open the outhouse and carries the cabinet key.
+  turnin 5058 direct
+  collect 12738 @47.7,49.9 map 1422
+  collect 12739 @48.1,49.7 -- Farmer Dalson
+  turnin 5059 direct
+  turnin 5060 direct
 
 step Tirisfal Glades
   zone Tirisfal Glades
@@ -84,27 +65,12 @@ step The Bulwark
   tip West to the Bulwark.
   turnin 5232                         -- Shadow Priestess Vandis
   accept 5233
-  turnin 5098                         -- High Executor Derrington
-
-step Apothecary Dithers
-  when level>=55
-  zone Tirisfal Glades
-  tip Derrington's Scholomance is offered from level 55: still under 55 here, the next Bulwark stop offers it again.
-  accept 838
-  turnin 838                          -- Apothecary Dithers
-  accept 964
-
-step Skeletal Fragments
-  when onquest 964
-  zone Western Plaguelands
-  tip The skeletons on the fields east of the Bulwark drop the fragments: take them on the ride east.
-  collect 14619 quest 964.1 @37.4,55.1 map 1422
 
 step Target: Writhing Haunt
   tip East past Dalson's Tears to the Writhing Haunt: Cauldron Lord Razarch guards its cauldron.
   collect 13197 quest 5233.1 @52.9,66.1 map 1422
   turnin 5233
-  accept 5234                         -- from the cauldron, for Shadow Priestess Vandis at the Bulwark: on the way back west, after the Eastern Plaguelands
+  accept 5234                         -- from the cauldron, for Shadow Priestess Vandis at the Bulwark
 
 step Mulgris Deepriver
   when !onquest 4984
@@ -131,6 +97,103 @@ step Diseased Grizzlies
 step Mulgris Deepriver
   turnin 4985                         -- Inside
 
+# ---------------------------------------------------------------- Sorrow Hill, Darrowshire and Andorhal (one visit)
+
+step Sorrow Hill
+  zone Western Plaguelands
+  tip Ride south from the Writhing Haunt to Sorrow Hill: Marlene Redpath stands upstairs in the house by the road and sends you across the bridge to Pamela in Darrowshire.
+  accept 5142                         -- Marlene Redpath, upstairs
+
+step Pamela Redpath
+  zone Eastern Plaguelands
+  tip Cross the Thondroril bridge east into the Eastern Plaguelands and follow the southern edge to Darrowshire: Pamela's ghost stands in the ruins.
+  turnin 5142
+  accept 5149
+
+step Pamela's Doll
+  zone Eastern Plaguelands
+  tip The doll's head and its two sides are in the houses around Pamela.
+  collect 12886                       -- Inside
+  collect 12887
+  collect 12888                       -- Inside
+  use 12886 quest 5149.1 @38.5,91.4 map 1423
+  collect 12885 quest 5149 @38.5,91.4
+
+step Pamela Redpath
+  zone Eastern Plaguelands
+  turnin 5149
+  accept 5152
+  accept 5241                         -- a message for Carlin at Light's Hope Chapel
+
+step Sorrow Hill
+  zone Western Plaguelands
+  tip Ride back west across the bridge to Marlene at Sorrow Hill; Joseph Redpath's monument is in the graveyard behind her house.
+  turnin 5152                         -- Marlene Redpath, upstairs
+  accept 5153
+  collect 12894 quest 5153 @49.7,76.8
+
+step Andorhal watchtowers and silos
+  zone Western Plaguelands
+  tip Ride north-west into Andorhal: Chromie waits upstairs in the ruined inn on the west side of town. Turn in Joseph's monument and take both A Matter of Time and The Annals of Darrowshire, then mark the four towers with the Beacon Torch and summon Temporal Parasites (55-57) by the northern silos.
+  tip Careful: a Fallen Hero (58-59 elite) can stand north of the town hall; keep to the south-west doorway for the Annals. Skeletal Warlords (56-57 elites) stand by the first and second towers: mark from the far side once they turn away.
+  loop
+  goto 45.15,62.28 r 8 map 1422
+  goto 46.38,62.33 r 8 map 1422
+  goto 47.83,63.45 r 8 map 1422
+  goto 48.45,62.81 r 8 map 1422
+  turnin 5153                         -- Chromie, upstairs
+  accept 5154                         -- Chromie, upstairs
+  accept 4971                         -- Chromie, upstairs
+  use 12815 quest 5098.2 @42.3,66.2 map 1422
+  kill 10903 quest 5098.2 @42.33,66.24 map 1422 "Mark Andorhal Tower Two with the Beacon Torch"
+  use 12627 quest 4971.1              -- Temporal Displacer
+  kill 10717 quest 4971.1             -- Temporal Parasite
+  kill 10904 quest 5098.3 @44.3,63.25 map 1422 "Mark Andorhal Tower Three with the Beacon Torch"
+  kill 10905 quest 5098.4 @46.62,71.05 map 1422 "Mark Andorhal Tower Four with the Beacon Torch"
+  kill 10902 quest 5098.1 @40.05,71.6 map 1422 "Mark Andorhal Tower One with the Beacon Torch"
+
+step The Annals of Darrowshire
+  zone Western Plaguelands
+  tip Enter Andorhal's town hall from the south-west side, clear of the Fallen Hero north of the hall, and open Musty Tomes until you find the Annals.
+  collect 12900 quest 5154 @43.4,70.0 map 1422
+
+step Chromie
+  zone Western Plaguelands
+  turnin 4971                         -- Upstairs
+  accept 4972
+  turnin 5154                         -- Upstairs
+  accept 5210
+
+step Counting Out Time
+  zone Western Plaguelands
+  tip The lockboxes sit in Andorhal's ruined houses around Chromie's inn. Careful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth. A Flesh Golem, a level 56-57 elite, stands among the houses just east of the inn: take the boxes on the west side first and keep clear of it.
+  collect 12638 quest 4972.1 @40.3,68.2 map 1422
+
+step Chromie
+  zone Western Plaguelands
+  turnin 4972                         -- Upstairs
+
+step The Bulwark
+  zone Tirisfal Glades
+  tip Ride west to the Bulwark to turn in the towers and cauldron before heading east into the Eastern Plaguelands.
+  turnin 5098                         -- High Executor Derrington
+  turnin 5234                         -- Shadow Priestess Vandis
+  accept 5235
+
+step Apothecary Dithers
+  when level>=55
+  zone Tirisfal Glades
+  tip Derrington's Scholomance is offered from level 55: still under 55 here, the next Bulwark stop offers it again.
+  accept 838
+  turnin 838                          -- Apothecary Dithers
+  accept 964
+
+step Skeletal Fragments
+  when onquest 964
+  zone Western Plaguelands
+  tip The skeletons on the fields east of the Bulwark drop the fragments: take them on the ride east.
+  collect 14619 quest 964.1 @37.4,55.1 map 1422
+
 # ---------------------------------------------------------------- Eastern Plaguelands
 
 step Into Eastern Plaguelands
@@ -149,95 +212,32 @@ step Eastern Plaguelands
   goto 81.4,59.7 map 1423 era "Light's Hope Chapel"
 
 step Light's Hope Chapel
-  tip Follow the road east from the Western Plaguelands, over the river and across the whole Eastern Plaguelands, to the Argent Dawn's chapel in the far east.
+  tip Follow the road east across the Eastern Plaguelands to the Argent Dawn's chapel in the far east.
   getfp "Light's Hope Chapel"
   sethome "Light's Hope Chapel" only Mage
   accept 6021                         -- Caretaker Alen
   turnin 6030                         -- Duke Nicholas Zverenhoff
+  turnin 5241                         -- Carlin Redpath
+  accept 5211
+  turnin 5210                         -- Carlin Redpath
+  accept 5181
+  note Defenders of Darrowshire's spirits come with Corin's Crossing later in this guide; Carlin's Heroes of Darrowshire needs a group in Hearthglen, leave it.
+  turnin 5510 direct optional
 
-step Pamela Redpath
-  tip Pamela's ghost stands in the ruins of Darrowshire, in the south-west.
-  accept 5149
-
-step Pamela's Doll
-  tip The doll's head and its two sides are in the houses around Pamela.
-  collect 12886                       -- Inside
-  collect 12887
-  collect 12888                       -- Inside
-  use 12886 quest 5149.1 @38.5,91.4 map 1423
-  collect 12885 quest 5149 @38.5,91.4
-
-step Pamela Redpath
-  turnin 5149
-  accept 5152
-  accept 5241                         -- a message for Carlin at Light's Hope Chapel
-  note Keep Auntie Marlene: Marlene lives at Sorrow Hill in the Western Plaguelands.
+step Caretaker Alen
+  when level>=55
+  tip Caretaker Alen offers The Restless Souls from level 55.
+  accept 5281                         -- Caretaker Alen: for Egan in Terrordale later in this guide
 
 step Zaeldarr the Outcast
-  tip Zaeldarr lurks just west of Darrowshire.
+  zone Eastern Plaguelands
+  tip Ride south-west past Darrowshire: Zaeldarr lurks in the crypt just west of town.
   collect 15785 quest 6021            -- Below ground
 
 step Pestilent Scar
   tip Careful: Eye of Naxxramas goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min.
   equip 12846 optional -- Scourgestones drop only while you wear it
   collect 12840 x20 optional
-
-step Back to Light's Hope Chapel
-  turnin 6021                         -- Caretaker Alen
-  turnin 5241                         -- Carlin Redpath
-  accept 5211
-  note Defenders of Darrowshire's spirits come with the Corin's Crossing stop later in this guide: keep it.
-  turnin 5510 direct optional
-
-step Caretaker Alen
-  when level>=55
-  tip Caretaker Alen offers The Restless Souls from level 55; under it, the next Light's Hope stop offers it again.
-  accept 5281                         -- Caretaker Alen: for Egan in Terrordale later in this guide
-
-# ---------------------------------------------------------------- Western Plaguelands: Marlene and Chromie
-
-step Fly to Tarren Mill
-  zone Eastern Plaguelands
-  goto 80.1,57.0 "Light's Hope Chapel flight master"
-  fly "Tarren Mill"
-  zone Hillsbrad Foothills
-
-step To Sorrow Hill
-  zone Western Plaguelands
-  goto 49.2,78.6 "Sorrow Hill"
-
-step Sorrow Hill
-  tip Ride north up the road from Tarren Mill. Marlene's house stands by the road at Sorrow Hill, and Joseph Redpath's monument is in the graveyard behind it.
-  turnin 5152                         -- Marlene Redpath, upstairs
-  accept 5153
-  collect 12894 quest 5153 @49.7,76.8
-
-step Chromie
-  tip Ride north-west into Andorhal. Chromie waits in the ruined inn on the west side of town; the skeletons inside are 54-57, so keep to the edges.
-  turnin 5153                         -- Upstairs
-  accept 5154
-
-step The Annals of Darrowshire
-  tip The Annals lie among the Musty Tomes in Andorhal's town hall; open them until you find the right one.
-  tip Careful: a Fallen Hero, a level 58-59 elite, can stand in Andorhal, as at many other spots of the Western Plaguelands: give it room.
-  collect 12900 quest 5154 @43.4,69.5
-
-step Chromie
-  turnin 5154                         -- Upstairs
-  accept 5210
-
-step Fly to Light's Hope Chapel
-  zone Hillsbrad Foothills
-  tip Ride back south to Tarren Mill and fly to Light's Hope Chapel.
-  goto 60.2,18.8 "Tarren Mill flight master"
-  fly "Light's Hope Chapel"
-  zone Eastern Plaguelands
-
-step Light's Hope Chapel
-  turnin 5210                         -- Carlin Redpath
-  accept 5181
-  accept 5281                         -- Caretaker Alen, if you didn't take The Restless Souls on the last stop
-  note Carlin's Heroes of Darrowshire needs a group in Hearthglen and a ride back here at the end: leave it.
 # Older notes from the export, kept for its history; where they differ from the steps above (Tirion's hunts are
 # handed in on this guide, the bind and hearth are no longer as described), the steps hold.
 # Built from the playthrough simulator's consensus route (Horde, visits
@@ -367,6 +367,7 @@ step Corin's Crossing
 
 step Carlin Redpath
   tip Ride east along the road to Light's Hope Chapel.
+  turnin 6021                         -- Caretaker Alen
   turnin 5181
   turnin 5211
 
@@ -410,8 +411,6 @@ step Tirisfal Glades
 step The Bulwark
   zone Tirisfal Glades
   tip On west to the Bulwark.
-  turnin 5234                         -- Shadow Priestess Vandis
-  accept 5235
   turnin 5901                         -- Mickey Levine
   accept 5902
 
@@ -575,7 +574,7 @@ step A Final Blow
   kill 9861 quest 5242.1              -- Below ground
   kill 9860 quest 5242.2              -- Below ground
   collect 13207 quest 5242.3          -- Below ground
-  collect 11515 x6 optional -- Corrupted Soul Shards from the cultists, for Maybess' Salve via Hunting
+  collect 11515 x6 optional           -- Corrupted Soul Shards from the cultists, for Maybess' Salve via Hunting
 
 step A Strange Red Key
   when has 13140
@@ -595,7 +594,7 @@ step Rescue From Jaedenar
 step Maybess Riverbreeze
   when available 5887
   when has 11515 x6
-  tip Back south to the Sanctuary: Maybess takes the shards on the west side of the camp.
+  tip Back south to the Sanctuary: Maybess takes the six Corrupted Soul Shards on the west side of the camp.
   turnin 5887 direct -- Maybess Riverbreeze
 
 step Greta Mosshoof
@@ -651,10 +650,15 @@ step Donova Snowden
 
 step Donova Snowden
   zone Winterspring
+  when turnedin 3909
+  when available 3912
+  accept 3912
+
+step Donova Snowden
+  zone Winterspring
   tip From the tunnel's Winterspring exit, ride south to Frostfire Hot Springs.
   turnin 5085
   accept 5086
-  accept 3912
   note Toxic Horrors are in Felwood, on a later trip: keep it.
 
 step Moontouched Owlbeasts

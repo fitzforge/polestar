@@ -2,7 +2,7 @@
 guide forever/horde/50-60/02-felwood
 title Azshara & Felwood
 faction Horde
-levels 53-54
+levels 52-54
 zone Felwood
 next forever/horde/50-60/03-winterspring
 pitch Western Plaguelands and the Bulwark first, then Azshara and Felwood.
@@ -14,29 +14,23 @@ pitch Western Plaguelands and the Bulwark first, then Azshara and Felwood.
 # Moved out (0.4.0 level tidy): Terrordale (6164, 5901's termites) to 50-60/05's Egan stop at about 56, Tirion's hunts
 # (5542-5544) to 50-60/05's ride past his house, Unfinished Business (6004) and The Wildlife Suffers Too (4985) to
 # the later Plaguelands visit: their ground is level 54-56 and this guide starts about 53.
-# Flow (2026-11-20): Western Plaguelands opening -> zeppelin to Orgrimmar -> Azshara (moved here from 50-60/04: its
-# quests are 51-55, its mobs 50-55 with Magus Rimtori 55 last) -> Orgrimmar (deliveries, training) -> by way of
-# Valormok (Jes'rimon's payment) to Splintertree Post -> Felwood from the Emerald Sanctuary north to Timbermaw Hold.
+# Flow (2026-11-20): Western Plaguelands opening -> zeppelin to Orgrimmar -> full Azshara sweep (now including
+# Spiritual Unrest 5535, A Land Filled with Hatred 5536, Home on the Range 91488 and Gettin' Buzzed 91608 in one
+# visit) -> Orgrimmar (deliveries, training) -> direct flight to Splintertree Post (skipping Jes'rimon's Valormok
+# bounce 3563) -> Felwood from the Emerald Sanctuary north to Timbermaw Hold.
 # The guide ends in the tunnel: 50-60/03 comes out in Winterspring and takes Felwood's southern hand-ins (Ror,
 # the Sanctuary, Winna's flasket and kitten) on a south-to-north ride after Everlook. The two Felwood top-ups (to 54
-# in Irontree Woods, to 55 at Felpaw Village) are gone: Azshara's 70,000 quest XP comes before Felwood now.
+# in Irontree Woods, to 55 at Felpaw Village) are gone: Azshara's quest XP comes before Felwood now.
+# Left out: Jes'rimon's Payment to Jediga (3563: avoids a Valormok -> Orgrimmar -> Valormok ping-pong for one turn-in).
 
 step Mulgris Deepriver
   zone Western Plaguelands
-  tip He camps by the Writhing Haunt, south-east of Dalson's Tears.
+  tip Ride east past Dalson's Tears to the Writhing Haunt: Mulgris camps inside the farmhouse.
   accept 4984                         -- Inside
 
 step Diseased Wolves
   tip The wolves roam the fields between Andorhal, Dalson's Tears and the Writhing Haunt. Finish them on the ride back east. Careful: the biggest are 54: pull them one at a time.
   kill 1817 quest 4984
-
-step Dalson's Tears farmhouse
-  tip The diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A Wandering Skeleton carries the outhouse key; Farmer Dalson comes out when you open the outhouse and carries the cabinet key.
-  turnin 5058 direct
-  collect 12738 @47.7,49.9 map 1422
-  collect 12739 @48.1,49.7 -- Farmer Dalson
-  turnin 5059 direct
-  turnin 5060 direct
 
 step Mulgris Deepriver
   turnin 4984                         -- Inside
@@ -107,20 +101,48 @@ step Jes'rimon
   tip Jes'rimon takes the ravasaur claws from Un'Goro; he is in The Drag, upstairs in one of its tallest buildings.
   turnin 4300 -- Jes'rimon, upstairs in The Drag
 
-step Fly to Valormok
+step Fly to Splintertree Post
   zone Orgrimmar
-  tip Azshara is a short flight from Orgrimmar: its quests are 51-55, at your level now.
+  tip Fly to Splintertree Post and ride east into Azshara for Loh'atu's shrine, then north to Valormok for the full Azshara sweep in one visit.
   goto 45.3,63.7 "Orgrimmar flight master"
-  fly "Valormok"
+  fly "Splintertree Post"
+  zone Ashenvale
+
+step Ride into Azshara
   zone Azshara
+  tip Ride east along the road out of Splintertree. Loh'atu waits at the Shadowsong Shrine just off the road, a few steps west of the Alliance's Talrendis Point: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite).
+  accept 5535                         -- Loh'atu
+  accept 5536
+
+step Haldarr Encampment: kill these as you meet them
+  zone Azshara
+  tip The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north.
+  kill 6117 quest 5535.2              -- Highborne Lichling walks around Shadowsong Shrine: look inside the circle on the map
+  kill 6116 quest 5535.1
+  kill 6127 quest 5536.3
+  kill 6126 quest 5536.2
+  kill 6125 quest 5536.1
+
+step Loh'atu
+  tip Back to Loh'atu at the shrine; stay west of the Talrendis Point guards.
+  turnin 5535
+  turnin 5536
 
 # ---------------------------------------------------------------- Valormok
 
 step Valormok
+  tip Follow the road north to Valormok, the Horde camp.
+  getfp "Valormok"
+  accept 91488                        -- Kurll: Home on the Range, Mosshoof hides on the flats outside Valormok
   accept 3517                         -- Jediga
   accept 3505                         -- Ag'tor Bloodfist
   accept 91568                        -- Izvi Gildfizz
   accept 91569                        -- Izvi Gildfizz: Blue Gold, a wand from the blood elves' arcanists
+
+step Mosshoof hides
+  zone Azshara
+  tip Mosshoof Runners, Stags and Coursers roam the plains south and east of Valormok on the way to the Ruins of Eldarath.
+  collect 238463 quest 91488.1 @17.9,59.7 map 1447
 
 step Ruins of Eldarath: kill these as you meet them
   zone Azshara
@@ -213,6 +235,8 @@ step Ekkal
 
 step Ag'tor Bloodfist
   tip Ride back west to Valormok.
+  turnin 91488                        -- Kurll
+  accept 91608                        -- Kurll: Gettin' Buzzed, Honey Wasps just west of Valormok
   turnin 91500                        -- Ag'tor Bloodfist
   accept 91531                        -- Ag'tor: Revenge Exacted, for Belgrom in Orgrimmar
   turnin 3517                         -- Jediga
@@ -225,6 +249,16 @@ step Ag'tor Bloodfist
   accept 3561
   accept 3518
   note Keep the deliveries: Jes'rimon, Belgrom and Zevrost are in Orgrimmar next, Magatha in Thunder Bluff and Andron Gant in the Undercity on the next guides.
+
+step Gettin' Buzzed
+  zone Azshara
+  tip Ride just west of Valormok for the Azshara Honey Wasps and their nests in the trees.
+  use 238501 quest 91608.1 @15.8,53.2 map 1447
+  collect 238503 quest 91608.1 @15.8,53.2 map 1447
+
+step Kurll
+  zone Azshara
+  turnin 91608                        -- Kurll, back in Valormok
 
 step Sanath Lim-yo
   keep boarding Sanath teleports you up to Xylem's tower: no walk reaches it
@@ -248,11 +282,12 @@ step Fly to Orgrimmar
 
 step Belgrom Rockmaul
   zone Orgrimmar
-  tip Belgrom is in the Valley of Honor, Zevrost in the Cleft of Shadow, and Jes'rimon in The Drag, upstairs in one of its tallest buildings.
+  tip Belgrom is in the Valley of Honor, Zevrost in the Cleft of Shadow, and Jes'rimon in The Drag, upstairs in one of its tallest buildings. Bind your hearthstone at Innkeeper Gryshka in the Valley of Strength so 50-60/04 can hearth straight back here from Thunder Bluff.
+  sethome "Orgrimmar"
   turnin 91531                        -- Belgrom Rockmaul
   turnin 91547                        -- Zevrost, the Cleft of Shadow
   turnin 3541 -- Jes'rimon, upstairs in The Drag
-  accept 3563                         -- Jes'rimon: his payment goes back to Jediga, on the flight out
+  note Jes'rimon's payment goes back to Jediga in Valormok: leave it to fly straight to Splintertree Post.
 
 step Class trainer
   only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
@@ -264,20 +299,9 @@ step Druid trainer
   when level>=54
   train class only Druid -- Sheal Runetotem in Mulgore; Orgrimmar has no druid trainer
 
-step Fly to Valormok
-  zone Orgrimmar
-  tip Felwood is next: fly by way of Valormok, where Jediga takes Jes'rimon's payment, then on to Splintertree Post.
-  goto 45.3,63.7 "Orgrimmar flight master"
-  fly "Valormok"
-  zone Azshara
-
-step Jediga
-  zone Azshara
-  turnin 3563
-
 step Fly to Splintertree Post
-  zone Azshara
-  goto 22.0,49.7 "Valormok flight master"
+  zone Orgrimmar
+  goto 45.3,63.7 "Orgrimmar flight master"
   fly "Splintertree Post"
   zone Ashenvale
 
@@ -351,7 +375,7 @@ step Irontree Woods
   kill 8957 quest 4120.1
   kill 8961 quest 4120.2
   collect 277958 quest 86577.1        -- Putrescent Bear Organs, from the Angerclaw bears
-  collect 277959 quest 86577.2        -- Putrescent Wolf Organs, from the Felpaw wolves
+  collect 277959 quest 86577.2 npc 8961 @52.7,27.5 map 1448 -- Putrescent Wolf Organs, from the Felpaw Ravagers in Irontree Woods
 
 step Irontree Woods
   collect 11503 quest 4102 -- Below ground: from the Warpwood elementals inside Irontree Cavern
