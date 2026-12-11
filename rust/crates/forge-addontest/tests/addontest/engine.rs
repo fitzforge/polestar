@@ -3851,3 +3851,49 @@ Polestar.RegisterGuide({ id = "test/pole", pack = "test", title = "Fishing", cat
 		"#;
 	assert_eq!(run1(Run { guides: &guides, full: true, script, ..Default::default() }), json!([1, 2, 3]), "a Strong Fishing Pole in the bags, then in hand");
 }
+
+// #5999: an evaluation armed (ns.After) whose timer never ran left the Engine's flag set, so every later request
+// waited for it and the guide ignored quest accepts until a reload. Here the first request's timer is lost; the
+// accept comes `after` seconds later.
+fn lost_flush(after: f64) -> Value {
+	run1(Run {
+		script: &format!(
+			r#"
+			flush()
+			local real, held = Polestar.After, nil
+			Polestar.After = function(s, fn) held = fn Polestar.After = real end
+			E.RequestUpdate()
+			stub.advance({after})
+			local t0 = stub.now
+			stub.world.accept(783, {{}})
+			local at
+			for _ = 1, 60 do
+				stub.advance(0.05)
+				if E.GetStepIndex() == 2 then at = stub.now - t0 break end
+			end
+			local step = E.GetStepIndex()
+			if held then held() end
+			stub.advance(0.25)
+			emit({{ step = step, seconds = at, lost = held ~= nil, late = E.GetStepIndex() }})"#
+		),
+		..Default::default()
+	})
+}
+
+#[test]
+fn a_quest_accepted_long_after_an_evaluation_whose_timer_never_fired_still_moves_the_guide_on_5999() {
+	let got = lost_flush(5.0);
+	assert_eq!(got["lost"], true, "the first request's timer was held back: {got}");
+	assert_eq!(got["step"], 2, "the accept moves the guide on: {got}");
+	assert!(got["seconds"].as_f64().unwrap() <= 0.5, "at once: {got}");
+	assert_eq!(got["late"], 2, "the lost timer turning up after all changes nothing: {got}");
+}
+
+#[test]
+fn an_evaluation_whose_timer_never_fires_is_armed_again_by_the_watch_within_a_second_or_two_5999() {
+	// The accept comes while the lost evaluation is not yet late: no event asks again, the watch does.
+	let got = lost_flush(0.0);
+	assert_eq!(got["step"], 2, "the accept moves the guide on: {got}");
+	assert!(got["seconds"].as_f64().unwrap() <= 2.0, "within a second or two: {got}");
+	assert_eq!(got["late"], 2, "{got}");
+}

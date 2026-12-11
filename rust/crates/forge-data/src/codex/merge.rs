@@ -187,6 +187,25 @@ fn standing_of(value: f64) -> f64 {
 	s
 }
 
+// Carry the pickup threshold separately from the combined reward gate.
+fn quest_accept_rep(q: &V) -> Option<Obj> {
+	let min = q.get("minRep");
+	let faction = whole_id(&min.get("faction"))?;
+	let value = min.get("value").as_num()?;
+	let standing = standing_of(value);
+	let points = value - STANDING_FLOOR[standing as usize - 1];
+	if standing == 1.0 && points <= 0.0 {
+		return None;
+	}
+	let rep = Obj::new();
+	rep.set("faction", faction);
+	rep.set("standing", standing);
+	if points > 0.0 {
+		rep.set("points", points);
+	}
+	Some(rep)
+}
+
 /// `questRep(q)` -> (faction, standing).
 pub fn quest_rep(q: &V) -> Option<(V, f64)> {
 	let mut best: Option<(V, f64)> = None;
@@ -2600,6 +2619,9 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some((faction, standing)) = quest_rep(&q) {
 				o.set("repFaction", faction);
 				o.set("repStanding", standing);
+			}
+			if let Some(rep) = quest_accept_rep(&q) {
+				o.set("acceptRep", rep);
 			}
 			quests.set(&ids, V::Obj(o));
 			continue;

@@ -443,6 +443,11 @@ local function decodeQuest(group, id, s)
 			-- The standing its rewards need: r<faction>,<standing> (1..8, Hated..Exalted).
 			local _, _, fid, standing = find(f, "^r(%d+),(%d+)$")
 			rec.repFaction, rec.repStanding = tonumber(fid), tonumber(standing)
+		elseif lead == "G" then
+			-- The standing to take the quest, with optional points into that standing.
+			local fields = split(sub(f, 2), ",")
+			local faction, standing, points = tonumber(fields[1]), tonumber(fields[2]), tonumber(fields[3])
+			if faction and standing then rec.acceptRep = { faction = faction, standing = standing, points = points } end
 		elseif lead == "x" then
 			-- Its full XP reward: x<xp>.
 			rec.xp = tonumber(sub(f, 2))
