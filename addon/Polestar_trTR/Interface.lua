@@ -539,6 +539,7 @@ L["1 earlier level saved: /polestar xp all"] = "1 önceki seviye kayıtlı: /pol
 L["%d earlier levels saved: /polestar xp all"] = "%d önceki seviye kayıtlı: /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "Henüz tamamlanmış seviye kaydı yok: her seviye, bir sonrakine ulaştığında kaydedilir."
 L["%d levels: %s, %s, %s"] = "%d seviye: %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- Rares/Toast.lua
 L["Dismiss"] = "Kapat"
@@ -980,6 +981,11 @@ L["Passed"] = "Geçildi"
 L["Passed: 1 of its quests not done"] = "Geçildi: görevlerinden 1'i yapılmadı"
 L["Passed: %d of its quests not done"] = "Geçildi: görevlerinden %d tanesi yapılmadı"
 L["Then: %s"] = "Sonra: %s"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "atlandı"
@@ -1814,6 +1820,8 @@ L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so 
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -2212,6 +2220,8 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Günlüğündeki, rotanın ihtiyaç duymadığı görevleri listeler: hiç teslim etmediklerini ve artık XP vermeyen gri görevleri. Her birinin önce onay soran bir İptal Et düğmesi vardır. Böyle görevler varken rehber penceresinin menüsünde de bulunur."
 L["One-Hand"] = "Tek el"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Teslim edebileceğin tamamlanmış görevlerden gelecek XP'yi oyunun XP çubuğunda ve ipucunda gösterir. Hangi görevlerin sayılacağını seçmek için çubuğa sağ tıkla."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -2584,6 +2594,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Yönet"
 L["Adjust weights"] = "Ağırlıkları ayarla"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Bir statı uzmanlığın için Polestar'dan daha fazla ya da daha az ağırlıklandır. Varsayılana döndür düğmesi Polestar'ın ağırlıklarını geri getirir."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- The smaller files (Complete and the report texts stay English)
 L["Enter"] = "Gir"
@@ -6219,6 +6231,9 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- GroupFinder/UI/Panel.lua
 -- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
 -- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
+
+-- Gear/Weights.lua
+-- L["Feral (Bear)"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."

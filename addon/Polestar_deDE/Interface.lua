@@ -1208,6 +1208,7 @@ L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "Der EP-Tr
 -- L["%d earlier levels saved: /polestar xp all"] = ""
 -- L["No finished level saved yet: each level is saved when you reach the next."] = ""
 -- L["%d levels: %s, %s, %s"] = ""
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- Rares/Toast.lua
 L["Dismiss"] = "Verwerfen"
@@ -1649,6 +1650,11 @@ L["Choose one per row"] = "Eins pro Zeile wählen"
 -- L["Takes the guide's check off the list."] = ""
 -- L["Moved on before its end? The list shows it finished."] = ""
 -- L["The guides window only: its scale and its text size. Right-click resets the scale."] = ""
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "übersprungen"
@@ -2481,6 +2487,8 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Bereit zur Abgabe"
@@ -2878,6 +2886,8 @@ L["A key that does what the step key does and pings the mob or NPC it targets fo
 -- L["Set aside gold for riding"] = ""
 -- L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = ""
 -- L["One-Hand"] = ""
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Gesehen"
@@ -3251,6 +3261,8 @@ L["With Stat weights on Automatic, gear advice takes Forever Leveling BiS's gain
 L["Manage"] = "Verwalten"
 L["Adjust weights"] = "Gewichtungen anpassen"
 L["Weigh a stat more or less than Polestar does for your spec. Revert to default puts Polestar's weights back."] = "Gewichte einen Wert für deine Spezialisierung stärker oder schwächer als Polestar. „Standard wiederherstellen“ stellt die Gewichtungen von Polestar wieder her."
+-- L["Weight mode"] = ""
+-- L["Which built-in weights to score with: Dungeon (5-man dungeons) or Questing (solo levelling). Healing classes can also pick Healing."] = ""
 
 -- The smaller files (Complete and the report texts stay English)
 L["Enter"] = "Betritt"
@@ -6886,6 +6898,9 @@ L["Rare alert sound"] = "Ton des Rare-Alarms"
 -- GroupFinder/UI/Panel.lua
 -- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
 -- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
+
+-- Gear/Weights.lua
+-- L["Feral (Bear)"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
