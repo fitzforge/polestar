@@ -1,7 +1,7 @@
 guide forever/40-50/shendralas
 title Shen'dralas
 levels 45-45 Alliance
-levels 46-47 Horde
+levels 46-46 Horde
 zone Shen'dralas
 coords live
 why About a dozen quests on a short trip into Forever's new zone (about 45-46 for the Alliance, 47 for the Horde), then on to Feralas.
@@ -193,7 +193,6 @@ step Evenshade's Overlook
   accept 93394
 
 step Prowlers: Partially Digested Collar
-  when !onquest 93568
   when !turnedin 93568
   tip Prowlers (levels 41-43) roam the slopes south-east of Evenshade's Overlook toward Liranne and drop a Partially Digested Collar. Keep clear of the elite Nascent Pylon Protectors that wander the road.
   loop
@@ -205,6 +204,7 @@ step Prowlers: Partially Digested Collar
 # the pylons, so While you're here sent the collar to an empty spot): the step waits for A Brief History Lesson.
 step Liranne
   when turnedin 93016
+  when !turnedin 93568
   tip Liranne, north of the temple, knows whose collar the Prowler carried.
   accept 93568
   turnin 93568
