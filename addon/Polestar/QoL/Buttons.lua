@@ -1705,15 +1705,21 @@ local function addName(n, id, special, chance, side)
 	TL.goalSides[goalCount][k] = side or false
 	if not TL.keep then return end
 	local info = TL.info[n]
+	local gkey = (goalStep[goalCount] or 0) * 1000 + (goalIndex[goalCount] or goalCount)
 	if not info then
 		-- step, goal: the goal that named it first (Buttons.AimedGoal).
 		TL.info[n] = {
-			npc = id, item = TL.item, chance = chance, progress = TL.progress,
+			npc = id, item = TL.item, items = TL.item and { TL.item } or nil, chance = chance, progress = TL.progress,
 			step = goalStep[goalCount], goal = goalIndex[goalCount],
 			progStep = TL.progress and goalStep[goalCount] or nil,
 			progGoal = TL.progress and goalIndex[goalCount] or nil,
+			multi = 1, goals = { [gkey] = true },
 		}
 		return
+	end
+	if not info.goals[gkey] then
+		info.goals[gkey] = true
+		info.multi = (info.multi or 1) + 1
 	end
 	-- A later source of the same mob fills in what the first one lacked: a
 	-- kill target that also drops the step's item shows the item.
@@ -1721,6 +1727,17 @@ local function addName(n, id, special, chance, side)
 	if not info.progress and TL.progress then
 		info.progress = TL.progress
 		info.progStep, info.progGoal = goalStep[goalCount], goalIndex[goalCount]
+	end
+	if TL.item then
+		if not info.items then
+			info.items = { TL.item }
+		else
+			local has = false
+			for i = 1, #info.items do
+				if info.items[i] == TL.item then has = true break end
+			end
+			if not has then info.items[#info.items + 1] = TL.item end
+		end
 	end
 	if not info.item and TL.item then info.item, info.chance = TL.item, chance
 	elseif not info.chance and info.item == TL.item then info.chance = chance end
@@ -1845,7 +1862,7 @@ end
 local function arrowFirst(from)
 	local E = ns.Engine
 	local wp = E and E.GetWaypoint and E.GetWaypoint()
-	if type(wp) ~= "table" or wp.goalIndex == nil then return end
+	if type(wp) ~= "table" or wp.goalIndex == nil then return false end
 	for i = from + 1, goalCount do
 		if goalStep[i] == wp.stepIndex and goalIndex[i] == wp.goalIndex then
 			local n, ids, marks, verb, s, g = goalNames[i], goalIds[i], goalMarks[i], goalVerb[i], goalStep[i], goalIndex[i]
@@ -1857,9 +1874,10 @@ local function arrowFirst(from)
 			end
 			goalNames[from], goalIds[from], goalMarks[from], goalVerb[from], goalStep[from], goalIndex[from] = n, ids, marks, verb, s, g
 			sides[from] = side
-			return
+			return true
 		end
 	end
+	return false
 end
 
 -- The mobs of one open kill, collect or use goal (view gv, raw rg) into the
@@ -1952,7 +1970,56 @@ end
 -- The goals from `from` on into out (with their verbs, ids, marks and
 -- sides, by index): one name from each in order, then the next from each,
 -- up to nameCap in all, never a name in seen. of: each name's goal, by index.
-local function interleave(from, out, verbs, ids, marks, sides, seen, of)
+local function interleave(from, out, verbs, ids, marks, sides, seen, of, pinned)
+	-- Mobs crediting 2+ open goals come first, in goal order (#5948); NPC goals keep the arrow's order,
+	-- and an explicitly promoted arrowFirst / aimed goal keeps the lead slot before later-goal promotion.
+	if TL.keep and from <= goalCount then
+		if pinned and #out < TL.cap then
+			local list, verb = goalNames[from], goalVerb[from]
+			local pick
+			if verb == "kill" or verb == "collect" then
+				for p = goalPos[from], #list do
+					local name = list[p]
+					local info = not seen[name] and TL.info[name]
+					if info and (info.multi or 1) >= 2 then pick = p break end
+				end
+			end
+			if not pick then
+				local p = goalPos[from]
+				while list[p] and seen[list[p]] do p = p + 1 end
+				if list[p] then pick = p end
+				goalPos[from] = p
+			end
+			if pick then
+				local name = list[pick]
+				seen[name] = true
+				local k = #out + 1
+				out[k], verbs[k], ids[k], marks[k] = name, verb, goalIds[from][pick] or nil, goalMarks[from][pick]
+				sides[k] = TL.goalSides[from][pick] or nil
+				if of then of[k] = from end
+				if pick == goalPos[from] then goalPos[from] = pick + 1 end
+			end
+		end
+		for i = from, goalCount do
+			local verb = goalVerb[i]
+			if verb == "kill" or verb == "collect" then
+				local list = goalNames[i]
+				for p = goalPos[i], #list do
+					local name = list[p]
+					if not seen[name] and #out < TL.cap then
+						local info = TL.info[name]
+						if info and (info.multi or 1) >= 2 then
+							seen[name] = true
+							local k = #out + 1
+							out[k], verbs[k], ids[k], marks[k] = name, verb, goalIds[i][p] or nil, goalMarks[i][p]
+							sides[k] = TL.goalSides[i][p] or nil
+							if of then of[k] = i end
+						end
+					end
+				end
+			end
+		end
+	end
 	local more = true
 	while more and #out < TL.cap do
 		more = false
@@ -2468,6 +2535,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	-- the mobs, as a clicked row's NPC does (#5511: Sentinel Tysha Moonblade
 	-- 2 yd away, the rows only the Ameth'Aran mobs after her). It does not
 	-- decide whether the step's other NPCs are named.
+	local aimedStepNpc = false
 	if npcs and not aimed then
 		local wp = E and E.GetWaypoint and E.GetWaypoint()
 		local g = type(wp) == "table" and wp.stepIndex == stepIndex and wp.goalIndex
@@ -2477,6 +2545,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 			newGoal(gv.t, stepIndex, g)
 			local N, id = ns.Names, gv.npc or rg.npc
 			addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+			aimedStepNpc = true
 		end
 	end
 	-- The step's own mobs. Only they (and the aimed row's) decide whether
@@ -2554,13 +2623,12 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 			addGoalNames(gv, rg, qdb)
 		end
 	end
-	arrowFirst(first)
-	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf)
+	local pinned = arrowFirst(first) or (first == 1 and (aimed ~= nil or aimedStepNpc))
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf, pinned)
 	if here then
 		first = goalCount + 1
 		addHereGoals(qdb, aimed)
-		arrowFirst(first)
-		interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf)
+		interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf, arrowFirst(first))
 	end
 	TL.extras(#names)
 	-- The Along the way and While you're here mobs after the step's NPCs,
@@ -3291,11 +3359,20 @@ do
 	-- The row's second line: the item the mob drops for the step; withChance
 	-- (the row's tooltip) adds its drop chance when the data has one.
 	local function rowNote(info, withChance)
-		if not (info and info.item) then return nil end
+		if not info then return nil end
+		local multi = info.multi or 1
+		local label = info.items and table.concat(info.items, " + ") or info.item
+		if not label then
+			if multi < 2 then return nil end
+			return string.format(L["×%d objectives"], multi)
+		end
+		if multi >= 2 then
+			label = L["%s · %s"]:format("×" .. multi, label)
+		end
 		local c = withChance and info.chance
-		if type(c) ~= "number" or c <= 0 then return info.item end
+		if type(c) ~= "number" or c <= 0 or (info.items and #info.items > 1) then return label end
 		local pct = c >= 10 and string.format("%d%%", math.floor(c + 0.5)) or (string.format("%.1f", c):gsub("%.0$", "") .. "%")
-		return L["%s · %s"]:format(info.item, pct)
+		return L["%s · %s"]:format(label, pct)
 	end
 
 	-- A row's colours: its name in its kind's colour as the simple button's

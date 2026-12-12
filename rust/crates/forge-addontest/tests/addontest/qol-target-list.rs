@@ -90,7 +90,7 @@ fn target_list_a_row_per_name_with_its_id_and_drop_and_its_own_macro() {
 	"#);
 	assert_eq!(
 		out[0],
-		json!([["Kobold Vermin", "Candle", VERMIN, 6], ["Kobold Worker", "Candle", WORKER, 257], ["Kobold Laborer", "Candle", LABORER, 80],]),
+		json!([["Kobold Vermin", "×2 · Candle", VERMIN, 6], ["Kobold Worker", "Candle", WORKER, 257], ["Kobold Laborer", "Candle", LABORER, 80],]),
 		"one row per name in the button's order; the kill target first (it drops the Candle too), then the collect's sources and droppers"
 	);
 	let m = out[1][0].as_str().unwrap();
@@ -2012,7 +2012,7 @@ fn target_list_style_slim_rows_are_shorter_with_a_small_face_the_name_and_count(
 	));
 	// Four rows of 20 with 2 between end 86 under the target's top: -26 - 86 - 8 - 18.
 	assert_eq!(out[0], json!([[150, 20, true, false, "4/10", false], [150, 20, true, false, "0/1", false], -138, [18, 18, true, true]]));
-	assert_eq!(out[1], "Candle · 4.3% · 4/10", "the item line moves to the tooltip, as it is there");
+	assert_eq!(out[1], "×2 · Candle · 4.3% · 4/10", "the item line moves to the tooltip, as it is there");
 }
 
 #[test]
@@ -2539,4 +2539,91 @@ fn target_list_on_a_trip_each_row_keeps_its_own_goal_s_names_that_took_no_row() 
 	// (Six rows: the Ferocious Bear had the sixth before the trip, which the trip NPC takes now.)
 	assert!(bear.contains("Old Grimjaw"), "the bear row still tries its goal's name that took no row: {bear}");
 	assert_eq!(rows[4], json!(["Hawk", "/cleartarget [nocombat][dead]\n/targetexact Hawk\n/targetexact [noharm] Hawk\n/cleartarget [dead][noharm]"]), "a goal with one name: its row as before");
+}
+
+#[test]
+fn target_list_prioritizes_and_labels_mobs_that_credit_multiple_open_objectives_5948() {
+	let out = run(r#"
+		set("targetRows", 6)
+		q.step({
+			{ t = "collect", item = 950, itemName = "Centaur Ear", fromNpcs = {
+				{ npc = 10, npcName = "Magram Guardian" },
+				{ npc = 11, npcName = "Magram Windchaser" },
+				{ npc = 12, npcName = "Magram Scout" },
+			} },
+			{ t = "collect", item = 951, itemName = "Carved Centaur Totem", fromNpcs = {
+				{ npc = 13, npcName = "Magram Stormer" },
+				{ npc = 11, npcName = "Magram Windchaser" },
+				{ npc = 12, npcName = "Magram Scout" },
+			} },
+		})
+		local collect = {}
+		for _, r in ipairs(rows()) do collect[#collect + 1] = { r[1], r[2] } end
+		q.step({
+			{ t = "kill", target = "Magram Windchaser", npc = 11 },
+			{ t = "kill", target = "Magram Windchaser", npc = 11 },
+		})
+		local kills = {}
+		for _, r in ipairs(rows()) do kills[#kills + 1] = { r[1], r[2] } end
+		emit({ collect = collect, kills = kills })
+	"#);
+	assert_eq!(
+		out[0]["collect"],
+		json!([
+			["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],
+			["Magram Scout", "×2 · Centaur Ear + Carved Centaur Totem"],
+			["Magram Guardian", "Centaur Ear"],
+			["Magram Stormer", "Carved Centaur Totem"],
+		]),
+		"shared mobs bubble first with ×2 and both items; single-objective mobs follow"
+	);
+	assert_eq!(out[0]["kills"], json!([["Magram Windchaser", "×2 objectives"]]), "overlapping kill goals with no item show ×2 objectives");
+}
+
+#[test]
+fn target_list_kill_and_collect_pair_shows_multi_badge_and_arrow_first_stays_lead_5948() {
+	let out = run(r#"
+		set("targetRows", 6)
+		q.step({
+			{ t = "kill", target = "Magram Windchaser", npc = 11 },
+			{ t = "collect", item = 950, itemName = "Centaur Ear", fromNpcs = {
+				{ npc = 10, npcName = "Magram Guardian" },
+				{ npc = 11, npcName = "Magram Windchaser" },
+			} },
+		})
+		local killCollect = {}
+		for _, r in ipairs(rows()) do killCollect[#killCollect + 1] = { r[1], r[2] } end
+
+		local aim = 3
+		q.Engine.GetWaypoint = function() return { stepIndex = q.engine.step, goalIndex = aim } end
+		q.step({
+			{ t = "collect", item = 950, itemName = "Centaur Ear", fromNpcs = { { npc = 11, npcName = "Magram Windchaser" } } },
+			{ t = "collect", item = 951, itemName = "Carved Centaur Totem", fromNpcs = { { npc = 11, npcName = "Magram Windchaser" } } },
+			{ t = "kill", target = "Desert Wolf", npc = 20 },
+		})
+		local promoted = {}
+		for _, r in ipairs(rows()) do promoted[#promoted + 1] = { r[1], r[2] } end
+
+		aim = 1
+		q.step({
+			{ t = "accept", quest = 953, npc = 3639, npcName = "Sentinel Tysha Moonblade" },
+			{ t = "collect", item = 950, itemName = "Centaur Ear", fromNpcs = { { npc = 11, npcName = "Magram Windchaser" } } },
+			{ t = "collect", item = 951, itemName = "Carved Centaur Totem", fromNpcs = { { npc = 11, npcName = "Magram Windchaser" } } },
+		})
+		local npcFirst = {}
+		for _, r in ipairs(rows()) do npcFirst[#npcFirst + 1] = { r[1], r[2] } end
+
+		emit({ killCollect = killCollect, promoted = promoted, npcFirst = npcFirst })
+	"#);
+	assert_eq!(out[0]["killCollect"], json!([["Magram Windchaser", "×2 · Centaur Ear"], ["Magram Guardian", "Centaur Ear"],]), "a mob crediting a kill + collect pair shows ×2 with its item");
+	assert_eq!(
+		out[0]["promoted"],
+		json!([["Desert Wolf", ""], ["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],]),
+		"an arrowFirst-promoted goal stays ahead of later-goal shared mobs"
+	);
+	assert_eq!(
+		out[0]["npcFirst"],
+		json!([["Sentinel Tysha Moonblade", ""], ["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],]),
+		"the arrow's NPC goal stays ahead of later-goal shared mobs"
+	);
 }
