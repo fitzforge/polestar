@@ -109,5 +109,30 @@
 				"ref": "#891"
 			}
 		]
+	},
+	"93045": {
+		"params": [
+			{
+				"kind": "crafted",
+				"item": 256061,
+				"spell": 1259904,
+				"reagents": [[256057, 1], [256058, 1]]
+			}
+		],
+		"note": "Test Your Theory: Uthek's Draenethyst Staff (256061) has no source of its own; it is made (spell 1259904, Create Draenethyst Staff) from the Draenethyst Crystal Uthek hands over with the quest (256057) and Uthek's Staff (256058), which lies at the ritual site beside the Accursed Skull. The guide sent players straight to Nerlokh without telling them to pick up the staff first (#6144).",
+		"source": [
+			{
+				"kind": "client",
+				"ref": "SpellEffect and SpellName 1.60.1.71346: spell 1259904 Create Draenethyst Staff makes item 256061"
+			},
+			{
+				"kind": "questie",
+				"ref": "QuestieDB Forever store: quest 93045 sourceItem 256057, requiredItems 256058 (an object 587338 holds it, at 42.28,82.16), objectives 256061 and the Accursed Skull (587339)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#6144: a Horde Warlock at 42.32,82.22 in Desolace was told only to hand in; loot the staff, click the skull, then see Nerlokh"
+			}
+		]
 	}
 }

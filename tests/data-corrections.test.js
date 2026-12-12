@@ -90,6 +90,13 @@ test('The Shadowtooth Emissary, not in Forever, has no place and sells nothing (
 	assert.deepEqual(corrections.npcs[222408].set, { roles: [], spawns: {} });
 });
 
+test('Uthek\'s Draenethyst Staff is made from the crystal and Uthek\'s Staff, so Test Your Theory sends the player to the staff (#6144)', () => {
+	const [made] = corrections.mechanics[93045].params;
+	assert.equal(made.kind, 'crafted');
+	assert.equal(made.item, 256061);
+	assert.deepEqual(made.reagents, [[256057, 1], [256058, 1]]);
+});
+
 test('Child of Nature starts only with Alfina Nightgaze, and each A Thief\'s Reward only with its own side\'s festival NPC (#4225 sweep)', () => {
 	const q = corrections.quests;
 	assert.deepEqual(q[94912].set.start.npc, [270459], 'Child of Nature: Alfina Nightgaze, not Archmage Ansirem Runeweaver (2543)');
