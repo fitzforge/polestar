@@ -47,8 +47,8 @@ return {
 	["From Krakle in Un'Goro, if you didn't bring it to her earlier"] = "任务来自安戈洛环形山的克拉兰克。如果之前没交给多诺瓦，现在交。",
 
 	-- Step 11: Donova Snowden: Strange Sources
-	-- {quest:4842} Strange Sources · {zone:1423} Eastern Plaguelands · {area:2255} Everlook
-	["If you skipped {quest:4842} on the {zone:1423} guide's {area:2255} stop"] = "",
+	-- {quest:4842} Strange Sources · {area:2256} Darkwhisper Gorge
+	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "",
 
 	-- Step 12: Winterfall Runners
 	-- {area:1769} Timbermaw Hold · {area:2244} Winterfall Village · {npc:9298} Donova Snowden · {spell:5384} Feign Death

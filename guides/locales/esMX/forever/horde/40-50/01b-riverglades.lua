@@ -59,8 +59,6 @@ return {
 	["{npc:256418}: Aggro'gosh's report from {object:3202}, if you carry it"] = "{npc:256418}: el informe de Aggro'gosh desde {object:3202}, si lo llevas",
 	-- {npc:255993} Grakna
 	["{npc:255993}, in the middle of the fort"] = "{npc:255993}, en el centro del fuerte",
-	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
-	["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033}, para {npc:8115} en {area:1099} en la guía de {zone:1444}",
 
 	-- Step 9: Krom'rosh
 	-- {npc:256418} Krom'rosh
@@ -132,6 +130,9 @@ return {
 	-- Step 27: Rog'mar
 	-- {area:16743} Rog'mar · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
 	["Back to {area:16743}, where your Hearthstone is set: {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "Vuelve a {area:16743}, donde está vinculada tu Piedra de hogar: primero {npc:263190} en el lado oeste del fuerte, luego {npc:256418}, {npc:256655} junto a la fogata, {npc:256657} y {npc:258031} mientras cruzas el fuerte hacia el este.",
+	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
+	-- was: ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033}, para {npc:8115} en {area:1099} en la guía de {zone:1444}"
+	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "",
 	-- {npc:256655} Gorg
 	["{npc:256655}, by the cook fire"] = "{npc:256655}, junto a la fogata",
 	-- {quest:93976} The Goblin Trader · {npc:255897} Friz Frazzlespark · {area:16727} Powderfuse Port
@@ -488,8 +489,8 @@ return {
 	["East along the road to {npc:2921}: his Greater Rock Elementals (42-44) wait in the same south-western hills as {npc:2944}."] = "",
 
 	-- Step 104: Boss Tho'grun
-	-- {area:340} Kargath · {npc:2944} Boss Tho'grun · {area:3} Badlands · {npc:269756} Malevolent Mirage
-	["Ride south from {area:340}: {npc:2944} (41-42) camps at the foot of the ridge in the south-western {area:3}. Watch for {npc:269756} (level 42 elite) wandering the nearby flats."] = "",
+	-- {npc:2944} Boss Tho'grun · {area:3} Badlands · {area:342} Camp Boff · {npc:269756} Malevolent Mirage
+	["{npc:2944} (41-42) does not stay in one spot: he walks a long loop across the southern {area:3} with his guards, from {area:342} in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for {npc:269756} (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern {area:3}."] = "",
 	-- {item:4640} Sign of the Earth · {npc:2944} Boss Tho'grun
 	["{item:4640}, from {npc:2944}"] = "",
 
@@ -547,5 +548,6 @@ return {
 	-- ["{npc:257062} offers the last two once Gobam's errands are done (players' recordings), which this guide leaves out. They are level 44 and 45: leave them for later if {npc:258626} was a close fight."] = "{npc:257062} ofrece las dos últimas cuando terminas los encargos de Gobam (según grabaciones de jugadores), que esta guía omite. Son de nivel 44 y 45: déjalas para más tarde si {npc:258626} fue una pelea reñida.",
 	-- ["{npc:258048} waits by the Twilight ogres' camp north-east of {npc:256728}: take him home to {area:16726} and keep the cultists off him. If he falls, take the quest from him again."] = "{npc:258048} espera junto al campamento de los ogros Crepusculares al noreste de {npc:256728}: llévalo a casa, a {area:16726}, y mantén a los cultistas lejos de él. Si cae, vuelve a aceptar la misión con él.",
 	-- ["{npc:263190}'s spears, on the Freshwater Crocolisks"] = "Las lanzas de {npc:263190}, en los Crocoliscos de agua dulce",
+	-- ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033}, para {npc:8115} en {area:1099} en la guía de {zone:1444}",
 	-- ["{quest:95267}: a big beast in the shallows south-west of the port, near {npc:257001}, the elite"] = "{quest:95267}: una gran bestia en las aguas poco profundas al suroeste del puerto, cerca de {npc:257001}, el élite",
 }

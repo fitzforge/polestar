@@ -176,7 +176,7 @@ return {
 	-- Step 36: Dreadmaul Rock
 	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {npc:9602} Hahk'Zor · {npc:9604} Gorgon'och
 	-- plural, as words: Firegut Ogres = {npc:7033} Firegut Ogre · Firegut Brutes = {npc:7035} Firegut Brute · Escaped Core Hounds = {npc:227746} Escaped Core Hound
-	["Ride north from {area:2418} to {area:249}: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.\nCareful: Firegut Brutes (52-53) and the Firegut chiefs {npc:9602} and {npc:9604} (54) hold the east side of {area:249}, and Escaped Core Hounds (level 60) roam the Steppes south and west of the rock: pull the ogres on the rock itself."] = "",
+	["Ride north from {area:2418} to {area:249}: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.\nCareful: Firegut Brutes (52-53) and the Firegut chiefs {npc:9602} and {npc:9604} (54) hold the east side of {area:249}, and Escaped Core Hounds (level 60) and Volchan (60, rare) roam the Steppes around the rock: pull the ogres on the rock itself."] = "",
 	-- {npc:7034} Firegut Ogre Mage
 	["{npc:7034}, below ground"] = "{npc:7034}, sous terre",
 
@@ -184,20 +184,18 @@ return {
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {quest:3824} Gor'tesh the Brute Lord
 	["Return south to {npc:9177} at {area:2418} to unlock {quest:3824} before riding west."] = "",
 
-	-- Step 38: Eastern Steppes: FIFTY! YEP!
-	-- {quest:4283} FIFTY! YEP!
-	["Eastern Steppes: {quest:4283}"] = "",
-	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {npc:9177} Oralius
-	-- plural, as words: Slavering Ember Worgs = {npc:9694} Slavering Ember Worg · Blackrock Medallions = {item:11467} Blackrock Medallion
-	["Hunt Slavering Ember Worgs (54-55) along the eastern ridge between {area:2418} and {area:249} (68.2,61.0 to 72.4,46.9), clear of the Blackrock camps and higher Battlemasters to the north, for {npc:9177}'s fifty Blackrock Medallions."] = "",
-	-- {item:11467} Blackrock Medallion
-	-- plural, as words: Slavering Ember Worgs = {npc:9694} Slavering Ember Worg
-	["{item:11467}, from Slavering Ember Worgs along the eastern ridge"] = "",
+	-- Step 38: Gor'tesh the Brute Lord
+	-- {zone:1428} Burning Steppes · {npc:9176} Gor'tesh · {quest:4283} FIFTY! YEP!
+	-- plural, as words: Blackrock Worgs = {npc:7055} Blackrock Worg · Blackrock Medallions = {item:11467} Blackrock Medallion
+	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for {quest:4283} as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "",
 
-	-- Step 39: Gor'tesh the Brute Lord
-	-- {zone:1428} Burning Steppes · {npc:9176} Gor'tesh
-	-- plural, as words: Blackrock Slayers = {npc:7027} Blackrock Slayer
-	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Slayers. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "",
+	-- Step 39: Burning Steppes: FIFTY! YEP!
+	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil
+	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg · Ember Worgs = {npc:9690} Ember Worg
+	["Finish {npc:9177}'s fifty Blackrock Medallions (80% drop) across the safe level 51-54 worgs: Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), well clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east."] = "",
+	-- {item:11467} Blackrock Medallion
+	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg
+	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "",
 
 	-- Step 40: Flame Crest
 	-- {npc:9176} Gor'tesh · {area:251} Flame Crest

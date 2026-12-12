@@ -156,8 +156,8 @@ return {
 	["{npc:11596}'s camp is on the road south of {area:609}, by the {area:596}."] = "El campamento de {npc:11596} está en el camino al sur de {area:609}, junto a {area:596}.",
 
 	-- Step 29: Cork Gizelton: Bodyguard for Hire
-	-- {npc:11625} Cork Gizelton · {area:609} Kolkar Village · {npc:11596} Smeed Scrabblescrew
-	["{npc:11625}'s caravan leaves from north of {area:609} (along the main road around 60,38 to 66,37) and heads south past {area:609} to {npc:11596}'s camp. Join the escort if the caravan is waiting at its camp, then hand it in to {npc:11596}."] = "",
+	-- {npc:11625} Cork Gizelton · {zone:1443} Desolace · {quest:5821} Bodyguard for Hire · {area:609} Kolkar Village · {npc:11596} Smeed Scrabblescrew
+	["{npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (north of {area:609}, around 60,38 to 66,37) before heading south to {npc:11596}'s camp. Join the escort if the caravan is waiting there; otherwise skip this escort rather than waiting for the next loop."] = "",
 	["Escort Gizelton Caravan past Kolkar Centaur Village"] = "",
 
 	-- Step 30: Kodo Bones

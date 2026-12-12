@@ -98,14 +98,14 @@ return {
 	["Back south to the Sanctuary, a short ride; keep {quest:5242} for the next guide's {area:1770} clear at 56+."] = "",
 
 	-- Step 17: Dreka'Sur
-	-- {area:1997} Bloodvenom Post · {npc:9464} Overlord Ror · {npc:9620} Dreka'Sur · {area:1769} Timbermaw Hold · {zone:1450} Moonglade · {zone:1452} Winterspring
-	["Ride north past {area:1997}: hand {npc:9464}'s tusks to {npc:9620} before continuing through {area:1769} to {zone:1450} and {zone:1452}."] = "",
+	-- {area:1997} Bloodvenom Post · {npc:9464} Overlord Ror · {npc:9620} Dreka'Sur · {area:1769} Timbermaw Hold · {area:493} Moonglade · {zone:1452} Winterspring
+	["Ride north past {area:1997}: hand {npc:9464}'s tusks to {npc:9620} before continuing through {area:1769} to {area:493} and {zone:1452}."] = "",
 	-- {npc:9620} Dreka'Sur · {npc:9464} Overlord Ror
 	["{npc:9620}: {npc:9464}'s tusks"] = "",
 
 	-- Step 19: Rabine Saturna
-	-- {zone:1450} Moonglade · {area:1769} Timbermaw Hold · {npc:11801} Rabine Saturna · {area:2361} Nighthaven · {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul
-	["Take the {zone:1450} branch of {area:1769}. {npc:11801} is in {area:2361}.\n{npc:11801} offers {quest:5527} only after you have been inside {area:2577} once: if he doesn't offer it, carry on without it."] = "",
+	-- {area:493} Moonglade · {area:1769} Timbermaw Hold · {npc:11801} Rabine Saturna · {area:2361} Nighthaven · {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {zone:2482} Mount Hyjal
+	["Take the {area:493} branch of {area:1769}. {npc:11801} is in {area:2361}.\n{npc:11801} offers {quest:5527} from level 56 only after you have been inside {area:2577} once: if she does not offer it, carry on without it (you also pass her again at 58+ on {zone:2482}'s {area:493} stop)."] = "",
 
 	-- Step 20: Rabine Saturna
 	-- {zone:1451} Silithus
@@ -115,69 +115,74 @@ return {
 	-- {quest:1123} Rabine Saturna
 	["{quest:1123}: catch-up if 1123 was handed in earlier"] = "",
 
-	-- Step 23: Donova Snowden
+	-- Step 22: Faustron
+	-- {area:493} Moonglade · {area:656} Lake Elune'ara · {npc:12740} Faustron · {zone:2482} Mount Hyjal
+	["Before leaving {area:493}, ride to the south-western edge of {area:656} and learn the flight path from {npc:12740} so {zone:2482} can fly straight back here."] = "",
+
+	-- Step 24: Donova Snowden
 	-- {zone:1452} Winterspring · {area:2246} Frostfire Hot Springs
 	["From the tunnel's {zone:1452} exit, ride south to {area:2246}."] = "Desde la salida del túnel en {zone:1452}, cabalga al sur hasta {area:2246}.",
 
-	-- Step 25: Frostfire Hot Springs: kill these as you meet them
+	-- Step 26: Frostfire Hot Springs: kill these as you meet them
 	-- {area:2246} Frostfire Hot Springs
 	["{area:2246}: kill these as you meet them"] = "{area:2246}: mátalos según te los encuentres",
 	-- {item:14047} Runecloth
 	["Pathfinders and Totemics share the furbolg camps around the hot springs. Kill Totemics first and save every {item:14047} you loot for Meilosh."] = "",
-	-- {item:12771} Empty Firewater Flask
-	["{item:12771}: about one Winterfall furbolg in ten carries one; keep killing them until it drops"] = "{item:12771}: unos diez de los que lo llevan; sigue matándolos hasta que caiga",
+	-- {item:12771} Empty Firewater Flask · {npc:9298} Donova Snowden
+	-- was: ["{item:12771}: about one Winterfall furbolg in ten carries one; keep killing them until it drops"] = "{item:12771}: unos diez de los que lo llevan; sigue matándolos hasta que caiga"
+	["{item:12771}: about one Winterfall furbolg in ten beside {npc:9298} carries one; keep killing them until it drops"] = "",
 	-- {quest:8471} Winterfall Ritual Totem
 	["{quest:8471}, a rare drop from the Winterfall furbolgs"] = "{quest:8471}, botín raro de los fúrbolgs Nevada",
 
-	-- Step 26: Donova Snowden: Winterfall Firewater
+	-- Step 27: Donova Snowden: Winterfall Firewater
 	-- {item:12771} Empty Firewater Flask · {npc:9298} Donova Snowden · {area:1769} Timbermaw Hold · {object:176091} Deadwood Cauldron
 	["Hand the {item:12771} to {npc:9298} right beside the hot springs, then dip through {area:1769} to the {object:176091} before tackling the level 55-56 Den Watchers at 54+."] = "",
 
-	-- Step 27: Deadwood Cauldron
+	-- Step 28: Deadwood Cauldron
 	-- {area:1769} Timbermaw Hold · {object:176091} Deadwood Cauldron · {area:1762} Felpaw Village · {zone:1448} Felwood
 	["Quick dip west through {area:1769} to the {object:176091} in {area:1762}, just outside the {zone:1448} mouth; the Deadwood furbolgs around the cauldron are hostile."] = "",
 
-	-- Step 28: Kernda
+	-- Step 29: Kernda
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood · {area:1769} Timbermaw Hold
 	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} da vueltas por aquí: mira dentro del círculo del mapa",
 
-	-- Step 29: Gorn One Eye
+	-- Step 30: Gorn One Eye
 	-- {area:1769} Timbermaw Hold · {npc:11555} Gorn One Eye · {quest:87346} Chieftain Bloodmaw
 	["Inside {area:1769}, hand Rageroar's letter to {npc:11555} and take {quest:87346} (killed right after Den Watchers)."] = "",
 
-	-- Step 30: Gorn One Eye: Chieftain Bloodmaw
+	-- Step 31: Gorn One Eye: Chieftain Bloodmaw
 	-- {npc:11555} Gorn One Eye
 	["{npc:11555}: catch-up if 86798 was handed in earlier"] = "",
 
-	-- Step 31: Donova Snowden: Mystery Goo
+	-- Step 32: Donova Snowden: Mystery Goo
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs
 	["Back through the tunnel to {npc:9298} at {area:2246}."] = "",
 	-- {quest:5086} Toxic Horrors · {zone:1448} Felwood
 	["{quest:5086} are in {zone:1448}, on a later trip: keep it."] = "{quest:5086} están en {zone:1448}, en un viaje posterior: guárdala.",
 
-	-- Step 32: Frostfire Hot Springs: Den Watchers
+	-- Step 33: Frostfire Hot Springs: Den Watchers
 	-- {area:2246} Frostfire Hot Springs
 	["{area:2246}: Den Watchers"] = "",
 	-- plural, as words: Winterfall Den Watchers = {npc:7440} Winterfall Den Watcher · Winterfall Shamans = {npc:7439} Winterfall Shaman
 	["Work the Winterfall Den Watchers (55-56) along the western edge of the hot springs camp now that you are 54+, staying clear of the higher-level Winterfall Shamans further east."] = "",
 
-	-- Step 33: Donova Snowden: Winterfall
+	-- Step 34: Donova Snowden: Winterfall
 	-- {npc:9298} Donova Snowden
 	["{npc:9298}: Winterfall"] = "",
 
-	-- Step 34: Chieftain Bloodmaw
+	-- Step 35: Chieftain Bloodmaw
 	-- {npc:9462} Chieftain Bloodmaw · {area:1762} Felpaw Village
 	["{npc:9462} (55-56) stands just north of {area:1762} outside the tunnel."] = "",
 
-	-- Step 35: Timbermaw Hold
+	-- Step 36: Timbermaw Hold
 	-- {area:1769} Timbermaw Hold · {area:2255} Everlook
 	["Step back into {area:1769} to hand Gorn One Eye Bloodmaw's head before riding east to {area:2255}."] = "",
 	-- {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
 	["{npc:11555}, inside {area:1769}"] = "",
 
-	-- Step 36: Fly to Valormok for Magus Rimtori
+	-- Step 37: Fly to Valormok for Magus Rimtori
 	-- {area:1237} Valormok · {npc:8578} Magus Rimtori
 	["Fly to {area:1237} for {npc:8578}"] = "",
 	-- {area:2255} Everlook · {area:1237} Valormok · {npc:8578} Magus Rimtori
@@ -185,96 +190,96 @@ return {
 	-- {area:2255} Everlook
 	["{area:2255} flight master"] = "Maestro de vuelo de {area:2255}",
 
-	-- Step 37: Magus Rimtori
+	-- Step 38: Magus Rimtori
 	-- {area:1220} Thalassian Base Camp · {item:249390} Seals of the Sin'dorei · {npc:8578} Magus Rimtori · {npc:250023} Blackmaw Thrall
 	["Ride east to {area:1220} now that you are 54+. The {item:249390} at one of the camp's tall crystals on the eastern side draw {npc:8578} (55), well clear of the {npc:250023} to the west. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead."] = "",
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578} (55) comes to the explosion and drops her head"] = "",
 
-	-- Step 38: Ag'tor Bloodfist
+	-- Step 39: Ag'tor Bloodfist
 	-- {area:1237} Valormok · {zone:1454} Orgrimmar · {npc:4485} Belgrom Rockmaul · {object:3202} Grom'gol (no name in this language: may be words)
 	["Ride west back to {area:1237} to turn in Rimtori's head, then hearth back to {zone:1454} for {npc:4485} and the {object:3202} zeppelin."] = "",
 
-	-- Step 39: Ag'tor Bloodfist: Revenge Exacted
+	-- Step 40: Ag'tor Bloodfist: Revenge Exacted
 	-- {npc:8576} Ag'tor Bloodfist · {quest:91531} Revenge Exacted · {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
 	["{npc:8576}: {quest:91531}, for {npc:4485} in {zone:1454}"] = "{npc:8576}: {quest:91531}, para {npc:4485} en {zone:1454}",
 
-	-- Step 40: Return to Orgrimmar
+	-- Step 41: Return to Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Return to {zone:1454}"] = "",
 	-- {zone:1454} Orgrimmar · {area:1237} Valormok · {area:2255} Everlook · {area:1997} Bloodvenom Post
 	["Hearth back to {zone:1454} (bound at the start of this guide), or fly to {zone:1454} from {area:1237}, {area:2255} or {area:1997} if your Hearthstone is cooling down."] = "",
 
-	-- Step 41: Belgrom Rockmaul: Return to Orgrimmar
+	-- Step 42: Belgrom Rockmaul: Return to Orgrimmar
 	-- {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
 	["{npc:4485}: Return to {zone:1454}"] = "",
 	-- {quest:91531} Revenge Exacted · {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor · {object:3202} Grom'gol (no name in this language: may be words)
 	["Turn in {quest:91531} to {npc:4485} in the {object:172958} before taking the {object:3202} zeppelin."] = "",
 
-	-- Step 42: Into Durotar
+	-- Step 43: Into Durotar
 	-- {zone:1411} Durotar
 	["Into {zone:1411}"] = "Hacia {zone:1411}",
 
-	-- Step 43: Zeppelin to Grom'gol
+	-- Step 44: Zeppelin to Grom'gol
 	-- {object:3202} Grom'gol (no name in this language: may be words)
 	["Zeppelin to {object:3202}"] = "Zepelín a {object:3202}",
 
-	-- Step 44: Fly to Kargath
+	-- Step 45: Fly to Kargath
 	-- {area:340} Kargath
 	["Fly to {area:340}"] = "Vuela a {area:340}",
 	-- {object:3202} Grom'gol (no name in this language: may be words)
 	["{object:3202} flight master"] = "Maestro de vuelo de {object:3202}",
 
-	-- Step 45: Kargath
+	-- Step 46: Kargath
 	-- {area:340} Kargath · {zone:1418} Badlands · {npc:9082} Thal'trak Proudtusk · {npc:9079} Hierophant Theodora Mulvadania · {quest:4061} The Rise of the Machines · {zone:1428} Burning Steppes
 	["{area:340} is built into the cliffs on the {zone:1418}' west edge. Take {npc:9082}'s quest and {npc:9079}'s {quest:4061} for {zone:1428}."] = "",
 	-- {npc:9079} Hierophant Theodora Mulvadania · {zone:1428} Burning Steppes
 	-- plural, as words: War Reavers = {npc:7039} War Reaver
 	["{npc:9079}: War Reavers in {zone:1428}"] = "",
 
-	-- Step 46: Kargath's poster
+	-- Step 47: Kargath's poster
 	-- {area:340} Kargath
 	["{area:340}'s poster"] = "",
 	-- {area:1584} Blackrock Depths · {area:254} Blackrock Mountain · {area:340} Kargath
 	["For your {area:1584} run, next, on the way through {area:254}: the WANTED poster in {area:340} wants the Anvilrage dwarves inside thinned out."] = "",
 
-	-- Step 47: Thunderheart
+	-- Step 48: Thunderheart
 	-- {npc:9084} Thunderheart · {area:340} Kargath · {npc:9079} Hierophant Theodora Mulvadania · {quest:3906} Disharmony of Flame · {npc:9026} Overmaster Pyron · {area:1584} Blackrock Depths · {area:254} Blackrock Mountain
 	["{npc:9084} stands in {area:340} beside the {npc:9079}. His {quest:3906} is {npc:9026} (52, elite), at the {area:1584} portal inside {area:254}, on the way through the mountain: a fight for a group."] = "",
 
-	-- Step 48: Into the Searing Gorge
+	-- Step 49: Into the Searing Gorge
 	-- {zone:1427} Searing Gorge
 	["Into the {zone:1427}"] = "Hacia {zone:1427}",
 	-- {area:340} Kargath · {zone:1427} Searing Gorge · {npc:8479} Velarok Windblade
 	["Take the pass out of {area:340}'s west side into the {zone:1427} and ride west toward {npc:8479} and the western ridge."] = "",
 
-	-- Step 50: The Flame's Casing
+	-- Step 51: The Flame's Casing
 	-- plural, as words: Twilight Fire Guards = {npc:5861} Twilight Fire Guard
 	["Work the Twilight Fire Guards (48-49) and Geomancers (49-50) at the north-eastern edge of the Twilight camps, well under you now and clear of the higher-level Flamebringer elites further west."] = "",
 
-	-- Step 51: Weathered Etching
+	-- Step 52: Weathered Etching
 	-- {object:441061} Weathered Etching (no name in this language: may be words) · {npc:7506} Bloodmage Lynnore · {zone:1419} Blasted Lands · {zone:1428} Burning Steppes
 	["On the western ridge past the Twilight camp, check the {object:441061} for {npc:7506} in the {zone:1419}, visited right after {zone:1428}."] = "",
 
-	-- Step 53: The Torch of Retribution
+	-- Step 54: The Torch of Retribution
 	-- {npc:8479} Velarok Windblade
 	["Listen to {npc:8479}'s story once more."] = "Escucha la historia de {npc:8479} una vez más.",
 
-	-- Step 54: Velarok Windblade
+	-- Step 55: Velarok Windblade
 	-- {quest:3453} The Torch of Retribution · {npc:8479} Velarok Windblade · {quest:3462} Squire Maltrake
 	["{quest:3453} lies on the ground at {npc:8479}'s feet; {quest:3462} stands beside him."] = "{quest:3453} está en el suelo a los pies de {npc:8479}; {quest:3462} está a su lado.",
 
-	-- Step 55: Sentry Braziers
+	-- Step 56: Sentry Braziers
 	-- plural, as words: Sentry Braziers = {object:149025} Sentry Brazier
 	["Sentry Braziers"] = "Braseros de centinela",
 
-	-- Step 56: Squire Maltrake
+	-- Step 57: Squire Maltrake
 	-- {npc:8509} Squire Maltrake · {npc:8479} Velarok Windblade
 	["Back north to {npc:8509} beside {npc:8479}."] = "",
 	-- {object:149502} Hoard of the Black Dragonflight · {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous · {zone:1428} Burning Steppes
 	["The {object:149502} holds a {item:10575}: keep it for {npc:9459} in the {zone:1428}"] = "",
 
-	-- Step 57: Into Blackrock Mountain
+	-- Step 58: Into Blackrock Mountain
 	-- {area:254} Blackrock Mountain
 	["Into {area:254}"] = "",
 	-- {area:254} Blackrock Mountain
@@ -282,31 +287,31 @@ return {
 	-- {area:254} Blackrock Mountain
 	["Bridge into {area:254}"] = "Puente hacia {area:254}",
 
-	-- Step 58: Overmaster Pyron
+	-- Step 59: Overmaster Pyron
 	-- {npc:9026} Overmaster Pyron · {area:1584} Blackrock Depths
 	["With your group: {npc:9026} (52, elite) guards the way to the {area:1584} portal, down the walkways inside the mountain."] = "",
 
-	-- Step 59: Blackrock Depths
+	-- Step 60: Blackrock Depths
 	-- {area:1584} Blackrock Depths · {zone:1428} Burning Steppes
 	["{area:1584} is a dungeon for a group of five from about level 48, the biggest in the mountain: its Anvilrage dwarves are this quest's, and you need not go further in than they are. Its portal is deep inside the mountain, down the chain walkways from the bridge.\nInside: the Anvilrage Guardsmen, Wardens and Footmen. Then back out of the portal and on through the mountain's southern exit to the {zone:1428}."] = "{area:1584} es una mazmorra para un grupo de cinco desde el nivel 48 más o menos, la mayor de la montaña: sus enanos Yunquefuria son los de esta misión, y no hace falta adentrarse más allá de ellos. Su portal está en lo más profundo de la montaña, bajando por las pasarelas de cadenas desde el puente.\nDentro: los Guardias, Celadores y Soldados Yunquefuria. Luego vuelve a salir por el portal y sigue por la salida sur de la montaña hasta {zone:1428}.",
 	-- {quest:4081} KILL ON SIGHT: Dark Iron Dwarves
 	["{quest:4081}: the Anvilrage dwarves, inside"] = "{quest:4081}: los enanos Yunquefuria, dentro",
 
-	-- Step 60: Flame Crest
+	-- Step 61: Flame Crest
 	-- {area:252} Blackrock Stronghold · {area:251} Flame Crest
 	["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "La montaña te deja salir junto a {area:252}, lleno de orcos de nivel 55-57. Sigue el camino hacia el este por los acantilados del norte hasta el campamento de la Horda en {area:251}.",
 
-	-- Step 61: Sha'ni Proudtusk
+	-- Step 62: Sha'ni Proudtusk
 	-- {quest:3821} Dreadmaul Rock · {npc:9136} Sha'ni Proudtusk
 	["Follow the cliffs south to {quest:3821}, the Firegut ogres' hill. {npc:9136}'s remains lie at its foot."] = "Sigue los acantilados hacia el sur hasta {quest:3821}, la colina de los ogros Pirontraña. Los restos de {npc:9136} están al pie.",
 
-	-- Step 62: Krom'Grul
+	-- Step 63: Krom'Grul
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
 	["{quest:3822} (54) walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "",
 	-- {quest:3821} Dreadmaul Rock
 	["{quest:3821} cave"] = "",
 
-	-- Step 63: Cyrus Therepentous
+	-- Step 64: Cyrus Therepentous
 	-- {quest:3821} Dreadmaul Rock · {zone:1428} Burning Steppes · {npc:9459} Cyrus Therepentous · {object:149502} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt
 	["Ride north-east from {quest:3821} to the small cave in the far east of the {zone:1428}. Slip inside {npc:9459}'s cave, open the {object:149502} from the {zone:1427} for its {item:10575}, and tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "",
 	-- {item:10575} Black Dragonflight Molt · {npc:9459} Cyrus Therepentous
@@ -314,161 +319,161 @@ return {
 	-- {npc:9459} Cyrus Therepentous · {area:1584} Blackrock Depths
 	["{npc:9459}' next errand is in {area:1584}: leave it."] = "",
 
-	-- Step 64: Black Broodlings
+	-- Step 65: Black Broodlings
 	-- plural, as words: Black Broodlings = {npc:7047} Black Broodling
 	["Black Broodlings"] = "Cachorrillos negros",
 	-- {npc:9459} Cyrus Therepentous · {npc:10267} Tinkee Steamboil · {npc:7040} Black Dragonspawn · {npc:7044} Black Drake
 	-- plural, as words: Black Broodlings = {npc:7047} Black Broodling
 	["Black Broodlings nest along the eastern hills south of {npc:9459}'s cave (89.5,43.9 to 90.6,47.4), clear of Volchan's northern route. Bring each broodling low before capturing its essence with {npc:10267}'s device.\nCareful: a {npc:7040} and a {npc:7044} (elites 50-53) wander the hills: pull the broodlings away from them."] = "",
 
-	-- Step 65: War Reavers
+	-- Step 66: War Reavers
 	-- plural, as words: War Reavers = {npc:7039} War Reaver
 	["War Reavers"] = "",
 	-- {area:250} Ruins of Thaurissan · {npc:8978} Thauris Balgarr
 	-- plural, as words: War Reavers = {npc:7039} War Reaver
 	["Ride west to the flats east of the {area:250} (65.9,36.6 to 66.7,36.3): work the War Reavers (53-55) here clear of {npc:8978} to the west."] = "",
 
-	-- Step 66: Tablet of the Seven
+	-- Step 67: Tablet of the Seven
 	-- {area:250} Ruins of Thaurissan · {quest:4296} Tablet of the Seven
 	["Ride west into the {area:250} for the {quest:4296}."] = "",
 
-	-- Step 67: Flame Crest
+	-- Step 68: Flame Crest
 	-- {area:251} Flame Crest
 	["Back north-east to {area:251}."] = "Vuelve al noreste, a {area:251}.",
 	-- {npc:10267} Tinkee Steamboil · {quest:4808} Felnok Steelspring · {area:2255} Everlook
 	["{npc:10267}: {quest:4808} in {area:2255}, turned in on 50-60/05's {area:2255} stop"] = "",
 
-	-- Step 70: Hierophant Theodora Mulvadania
+	-- Step 71: Hierophant Theodora Mulvadania
 	-- {npc:9079} Hierophant Theodora Mulvadania · {npc:2921} Lotwil Veriatus
 	["{npc:9079}: quick delivery east to {npc:2921}"] = "",
 
-	-- Step 71: Lotwil Veriatus
+	-- Step 72: Lotwil Veriatus
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus
 	["Quick ride east from {area:340} to {npc:2921}'s camp, then ride back to the {area:340} flight master."] = "",
 
-	-- Step 73: Warlord Goretooth
+	-- Step 74: Warlord Goretooth
 	-- {area:1584} Blackrock Depths · {npc:9077} Warlord Goretooth · {area:340} Kargath
 	["The Anvilrage dwarves of your {area:1584} run: {npc:9077}, in {area:340}."] = "Los enanos Yunquefuria de tu incursión en {area:1584}: {npc:9077}, en {area:340}.",
 
-	-- Step 74: Fly to Stonard
+	-- Step 75: Fly to Stonard
 	-- {area:75} Stonard
 	["Fly to {area:75}"] = "Vuela a {area:75}",
 	-- {area:340} Kargath
 	["{area:340} flight master"] = "Maestro de vuelo de {area:340}",
 
-	-- Step 75: To Stonard
+	-- Step 76: To Stonard
 	-- {area:75} Stonard
 	["To {area:75}"] = "A {area:75}",
 	-- {area:75} Stonard · {object:3202} Grom'gol (no name in this language: may be words) · {zone:1431} Duskwood · {zone:1430} Deadwind Pass
 	["No flight path to {area:75} yet: take the {object:3202} flight and ride east through {zone:1431} and {zone:1430}. Learn {area:75}'s flight path when you arrive."] = "",
 
-	-- Step 76: Fel'zerul
+	-- Step 77: Fel'zerul
 	["On the top floor"] = "En el piso superior",
 
-	-- Step 77: Fallen Hero of the Horde
+	-- Step 78: Fallen Hero of the Horde
 	-- {zone:1419} Blasted Lands
 	["The ghostly orc stands by the road where the swamp meets the canyon into the {zone:1419}. Listen to his story."] = "",
 
-	-- Step 79: Fallen Hero of the Horde
+	-- Step 80: Fallen Hero of the Horde
 	-- {npc:7623} Dispatch Commander Ruag · {area:75} Stonard
 	["for {npc:7623} in {area:75}"] = "",
 
-	-- Step 80: Stonard
+	-- Step 81: Stonard
 	-- {area:75} Stonard · {npc:7643} Bengor · {quest:2623} The Swamp Talker
 	["Ride back east to {area:75}: Ruag and {npc:7643} open {quest:2623} (level 50, non-elite) in the south-eastern swamp."] = "",
 
-	-- Step 81: The Swamp Talker
+	-- Step 82: The Swamp Talker
 	-- {npc:950} Swamp Talker · {item:8463} Warchief's Orders
 	["Ride south-east into the swamp to find {npc:950} (level 50, non-elite) and take back the {item:8463}."] = "",
 
-	-- Step 82: Fallen Hero of the Horde
+	-- Step 83: Fallen Hero of the Horde
 	-- {npc:10996} Fallen Hero · {zone:1419} Blasted Lands
 	["Ride back west to the {npc:10996} by the {zone:1419} canyon and hear the rest of his tale."] = "",
 
-	-- Step 83: Bloodmage Lynnore
+	-- Step 84: Bloodmage Lynnore
 	-- {zone:1419} Blasted Lands · {npc:7506} Bloodmage Lynnore
 	["Ride south through the canyon into the {zone:1419}: {npc:7506} stands by the road just inside."] = "",
 
-	-- Step 84: The bloodmages
+	-- Step 85: The bloodmages
 	["The bloodmages"] = "",
 	-- {npc:7505} Bloodmage Drazial · {npc:7506} Bloodmage Lynnore
 	["Take the five beast-part quests from {npc:7505} and {npc:7506}: at 54-55+ every beast here is at or below your level."] = "",
 
-	-- Step 85: Serpent's Coil: kill these as you meet them
+	-- Step 86: Serpent's Coil: kill these as you meet them
 	-- {area:1440} Serpent's Coil
 	["{area:1440}: kill these as you meet them"] = "{area:1440}: mátalos según te los encuentres",
 	-- {zone:1419} Blasted Lands · {area:1440} Serpent's Coil
 	["Work the boars, scorpids, basilisks and vultures in the northern {zone:1419} around {area:1440}."] = "",
 
-	-- Step 86: Blasted Lands: Snickerfang Hyenas
+	-- Step 87: Blasted Lands: Snickerfang Hyenas
 	-- {zone:1419} Blasted Lands
 	-- plural, as words: Snickerfang Hyenas = {npc:5985} Snickerfang Hyena
 	["{zone:1419}: Snickerfang Hyenas"] = "",
 	-- plural, as words: Snickerfang Hyenas = {npc:5985} Snickerfang Hyena · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
 	["Work the Snickerfang Hyenas (49-50) across the central flats west of the road (49.1,36.6 to 51.0,36.5), well clear of the level-60 Snickerfang Matriarchs to the north-east."] = "",
 
-	-- Step 88: Fly to Undercity
+	-- Step 89: Fly to Undercity
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "Vuela a {area:1497}",
 	-- {area:75} Stonard
 	["{area:75} flight master"] = "Maestro de vuelo de {area:75}",
 
-	-- Step 89: Harbinger Balthazad
+	-- Step 90: Harbinger Balthazad
 	-- {npc:10879} Harbinger Balthazad · {object:36078} Trade Quarter
 	["{npc:10879}, the {object:36078}, beside the bat master"] = "{npc:10879}, {object:36078}, junto al maestro de murciélagos",
 
-	-- Step 90: Genavie Callow
+	-- Step 91: Genavie Callow
 	-- {quest:1164} To Steal From Thieves · {npc:4486} Genavie Callow
 	["Only if you still carry {quest:1164} from Arathi: {npc:4486} stands beside the flight master."] = "",
 
-	-- Step 91: Oran Snakewrithe
+	-- Step 92: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter
 	["{npc:7825} stands in the {object:36082}."] = "{npc:7825} está en {object:36082}.",
 
-	-- Step 92: Oran Snakewrithe
+	-- Step 93: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter · {zone:1425} Hinterlands
 	["{npc:7825}, {object:36082} (Highvale objectives in the {zone:1425} guide)"] = "",
 
-	-- Step 93: Apothecary Zinge
+	-- Step 94: Apothecary Zinge
 	-- {quest:864} Return to Apothecary Zinge
 	["Only if you carry {quest:864} from Tanaris Field Sampling."] = "",
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, the Apothecarium"] = "",
 
-	-- Step 94: Chemist Cuely
+	-- Step 95: Chemist Cuely
 	-- {quest:3568} Seeping Corruption
 	["Only if you still carry {quest:3568} from an earlier pass."] = "",
 	-- {npc:8390} Chemist Cuely
 	["{npc:8390}, the Apothecarium"] = "",
 
-	-- Step 95: Thersa Windsong
+	-- Step 96: Thersa Windsong
 	-- {npc:8393} Thersa Windsong
 	["{npc:8393}, beside him"] = "{npc:8393}, a su lado",
 
-	-- Step 96: Andron Gant
+	-- Step 97: Andron Gant
 	-- {npc:6522} Andron Gant · {object:36126} Royal Quarter · {npc:8587} Jediga · {zone:1447} Azshara · {area:1237} Valormok
 	["{npc:6522} stands just outside the Apothecarium, on the way to the {object:36126}: take his payment back to {npc:8587} in {zone:1447} (turned in on 50-60/05's {area:1237} stop)."] = "",
 
-	-- Step 97: Andron Gant: Payment
+	-- Step 98: Andron Gant: Payment
 	-- {npc:6522} Andron Gant
 	["{npc:6522}: Payment"] = "",
 
-	-- Step 98: Chemist Fuely
+	-- Step 99: Chemist Fuely
 	-- {zone:1448} Felwood · {object:174848} Testing Equipment · {npc:10136} Chemist Fuely
 	-- plural, as words: Un'Goro Slime Samples = {item:12235} Un'Goro Slime Sample · Corrupted Felwood Samples = {item:12234} Corrupted Felwood Sample · Pure Un'Goro Samples = {item:12236} Pure Un'Goro Sample
 	["Inside the Apothecarium: test your {zone:1448} and Un'Goro Slime Samples at the {object:174848} right beside {npc:10136} for five Corrupted Felwood Samples and five Pure Un'Goro Samples, then turn both quests in."] = "",
 	-- {npc:10136} Chemist Fuely
 	["{npc:10136}: ... and a Batch of Ooze"] = "",
 
-	-- Step 99: The Undercity
+	-- Step 100: The Undercity
 	-- {object:36126} Royal Quarter
 	["Lady Sylvanas holds the {object:36126}."] = "Lady Sylvanas está en {object:36126}.",
 
-	-- Step 100: The Undercity: training
+	-- Step 101: The Undercity: training
 	-- {object:1661} The Undercity
 	["{object:1661}: training"] = "",
 
-	-- Step 102: The Bulwark
+	-- Step 103: The Bulwark
 	-- {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {area:152} The Bulwark
 	["Leave the {zone:1458} and ride east along the road through {zone:1420} to the {area:152}, the Forsaken fort on the border."] = "Sal de {zone:1458} y cabalga hacia el este por el camino a través de {zone:1420} hasta {area:152}, el fuerte de los Renegados en la frontera.",
 	-- {quest:5405} Argent Dawn Commission
@@ -478,35 +483,35 @@ return {
 	-- {npc:11615} Mickey Levine · {area:2627} Terrordale
 	["{npc:11615}: the termites are in {area:2627}, on the next guide"] = "{npc:11615}: las termitas están en {area:2627}, en la siguiente guía",
 
-	-- Step 103: Scarlet forward camp
+	-- Step 104: Scarlet forward camp
 	["Scarlet forward camp"] = "Campamento avanzado Escarlata",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
 
-	-- Step 104: Janice Felstone
+	-- Step 105: Janice Felstone
 	-- {npc:10778} Janice Felstone
 	["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "Retrocede unos pasos hacia el oeste hasta la Granja Piedra Vil, la primera granja del camino; {npc:10778} espera en la casa.",
 	["Upstairs"] = "Piso de arriba",
 	-- {object:175894} Janice's Parcel
 	["{object:175894}, beside the house; inside"] = "{object:175894}, junto a la casa; dentro",
 
-	-- Step 105: Mulgris Deepriver
+	-- Step 106: Mulgris Deepriver
 	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt · {npc:10739} Mulgris Deepriver
 	["Ride east past {area:200} to the {area:202}: {npc:10739} camps inside the farmhouse."] = "",
 	["Inside"] = "Dentro",
 
-	-- Step 106: Diseased Wolves
+	-- Step 107: Diseased Wolves
 	["Diseased Wolves"] = "Lobos malsanos",
 	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt
 	["The wolves roam the fields between Andorhal, {area:200} and the {area:202}."] = "",
 
-	-- Step 107: Mulgris Deepriver
+	-- Step 108: Mulgris Deepriver
 	["His next hunt, the Diseased Grizzlies (55-56), runs in the next guide."] = "",
 
-	-- Step 108: The Bulwark
+	-- Step 109: The Bulwark
 	-- {area:152} The Bulwark · {quest:5096} Scarlet Diversions
 	["Ride west back to the {area:152} to turn in {quest:5096} and pick up the watchtowers and first cauldron."] = "",
 
-	-- Step 109: Royal Quarter
+	-- Step 110: Royal Quarter
 	-- {zone:1458} Undercity · {object:175894} Janice's Parcel · {npc:10781} Royal Overseer Bauhaus · {object:36078} Trade Quarter · {npc:8403} Jeremiah Payson
 	["Short ride west to the {zone:1458} for {object:175894}: {npc:10781} stands in the {object:36078}, beside the guild and tabard registrars near the bank, and {npc:8403} stands nearby."] = "",
 	-- {npc:8403} Jeremiah Payson
@@ -515,11 +520,11 @@ return {
 	-- plural, as words: Library Books = {object:386759} Library Book
 	["Only with {quest:79095} from {area:159}'s alchemy shop in your bags (the Library Books guide)"] = "Solo con el {quest:79095} de la tienda de alquimia de {area:159} en las bolsas (la guía de libros de la biblioteca)",
 
-	-- Step 110: Felstone Field
+	-- Step 111: Felstone Field
 	-- {area:152} The Bulwark · {npc:11075} Cauldron Lord Bilemaw
 	["Ride back east past the {area:152} to Felstone Farm. {npc:11075} guards the cauldron in the field. Careful: one or two undead usually fight alongside him, and more cauldron lords can attack after you use the cauldron."] = "",
 
-	-- Step 112: Good Luck Other-Half-Charm
+	-- Step 113: Good Luck Other-Half-Charm
 	-- {item:12722} Good Luck Other-Half-Charm · {npc:10778} Janice Felstone
 	-- plural, as words: Jabbering Ghouls = {npc:10801} Jabbering Ghoul
 	["Jabbering Ghouls on Felstone Farm carry the {item:12722}. {npc:10778} is upstairs."] = "",
@@ -568,6 +573,7 @@ return {
 	-- ["{area:1237} flight master"] = "Maestro de vuelo de {area:1237}",
 	-- ["{area:392} flight master"] = "Maestro de vuelo de {area:392}",
 	-- ["{area:392}, {zone:1454} and the {zone:1458}, then into the Plaguelands."] = "{area:392}, {zone:1454} y {zone:1458}, luego a las Tierras de la Peste.",
+	-- ["{item:12771}: about one Winterfall furbolg in ten carries one; keep killing them until it drops"] = "{item:12771}: unos diez de los que lo llevan; sigue matándolos hasta que caiga",
 	-- ["{item:246680}, from the Blood Elf Arcanists"] = "{item:246680}, de los Arcanistas elfos de sangre",
 	-- ["{item:246721}, from {npc:246991}"] = "{item:246721}, de {npc:246991}",
 	-- ["{item:246722}, from {npc:247013}"] = "{item:246722}, de {npc:247013}",

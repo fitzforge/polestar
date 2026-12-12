@@ -59,8 +59,6 @@ return {
 	["{npc:256418}: Aggro'gosh's report from {object:3202}, if you carry it"] = "{npc:256418}: {object:3202}에서 받은 아그로고쉬의 보고서(가지고 있다면)",
 	-- {npc:255993} Grakna
 	["{npc:255993}, in the middle of the fort"] = "요새 중앙의 {npc:255993}",
-	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
-	["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033}, {zone:1444} 가이드에서 {area:1099}의 {npc:8115}에게",
 
 	-- Step 9: Krom'rosh
 	-- {npc:256418} Krom'rosh
@@ -132,6 +130,9 @@ return {
 	-- Step 27: Rog'mar
 	-- {area:16743} Rog'mar · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
 	["Back to {area:16743}, where your Hearthstone is set: {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "귀환석이 설정된 {area:16743}(으)로 돌아가세요. 먼저 요새 서쪽의 {npc:263190}, 그다음 요새를 지나 동쪽으로 가며 {npc:256418}, 화톳불 옆의 {npc:256655}, {npc:256657}, {npc:258031}에게 가세요.",
+	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
+	-- was: ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033}, {zone:1444} 가이드에서 {area:1099}의 {npc:8115}에게"
+	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "",
 	-- {npc:256655} Gorg
 	["{npc:256655}, by the cook fire"] = "화톳불 옆의 {npc:256655}",
 	-- {quest:93976} The Goblin Trader · {npc:255897} Friz Frazzlespark · {area:16727} Powderfuse Port
@@ -490,8 +491,8 @@ return {
 	["East along the road to {npc:2921}: his Greater Rock Elementals (42-44) wait in the same south-western hills as {npc:2944}."] = "",
 
 	-- Step 104: Boss Tho'grun
-	-- {area:340} Kargath · {npc:2944} Boss Tho'grun · {area:3} Badlands · {npc:269756} Malevolent Mirage
-	["Ride south from {area:340}: {npc:2944} (41-42) camps at the foot of the ridge in the south-western {area:3}. Watch for {npc:269756} (level 42 elite) wandering the nearby flats."] = "",
+	-- {npc:2944} Boss Tho'grun · {area:3} Badlands · {area:342} Camp Boff · {npc:269756} Malevolent Mirage
+	["{npc:2944} (41-42) does not stay in one spot: he walks a long loop across the southern {area:3} with his guards, from {area:342} in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for {npc:269756} (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern {area:3}."] = "",
 	-- {item:4640} Sign of the Earth · {npc:2944} Boss Tho'grun
 	["{item:4640}, from {npc:2944}"] = "",
 
@@ -545,5 +546,6 @@ return {
 	-- ["{npc:257062} offers the last two once Gobam's errands are done (players' recordings), which this guide leaves out. They are level 44 and 45: leave them for later if {npc:258626} was a close fight."] = "고밤의 심부름을 마치면 {npc:257062}이(가) 마지막 두 퀘스트를 주지만(플레이어 기록 기준), 이 가이드에서는 다루지 않습니다. 44레벨과 45레벨이니 {npc:258626}와의 싸움이 아슬아슬했다면 나중으로 미루세요.",
 	-- ["{npc:258048} waits by the Twilight ogres' camp north-east of {npc:256728}: take him home to {area:16726} and keep the cultists off him. If he falls, take the quest from him again."] = "{npc:258048}이(가) {npc:256728} 북동쪽 황혼의 오우거 야영지 옆에서 기다리고 있습니다. 그를 {area:16726}까지 데려가며 사교도들로부터 지켜 주세요. 그가 쓰러지면 다시 퀘스트를 받으세요.",
 	-- ["{npc:263190}'s spears, on the Freshwater Crocolisks"] = "민물 악어에게 {npc:263190}의 창 사용",
+	-- ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033}, {zone:1444} 가이드에서 {area:1099}의 {npc:8115}에게",
 	-- ["{quest:95267}: a big beast in the shallows south-west of the port, near {npc:257001}, the elite"] = "{quest:95267}: 항구 남서쪽 얕은 물, 정예 {npc:257001} 근처의 큰 야수",
 }

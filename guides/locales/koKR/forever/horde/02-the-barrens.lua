@@ -358,62 +358,63 @@ return {
 	-- plural, as words: Lost Barrens Kodos = {npc:3234} Lost Barrens Kodo
 	["Lost Barrens Kodos roam the plains around the Kolkar camp north-west of {npc:3389}; herbalists pick {item:2449} there too."] = "길잃은 황무지 코도는 {npc:3389} 북서쪽 콜카르 야영지 주변 평원을 돌아다니고, 약초채집가도 그곳에서 {item:2449}을(를) 채집합니다.",
 
-	-- Step 77: The Barrens: kill these as you meet them
-	-- {area:383} Dry Hills · {quest:876} Serena Bloodfeather
-	["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "북쪽 {area:383}으로: {quest:876}이(가) 서쪽 언덕의 칼날바람일족 하피를 이끕니다.\n주의: 오는 길에 은신한 하피 매복자와 순찰하는 정예 하피가 있습니다.",
-	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
-	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
-	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "{quest:865}, 아직 열려 있다면: 갈퀴발톱 열대초원랩터는 {npc:3682} 야영지 아래 사자들 사이를 배회합니다",
+	-- Step 77: Wenikee Boltbucket
+	-- {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
+	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "",
 
-	-- Step 78: Chen's Empty Keg: lions and plainstriders
-	-- {quest:821} Chen's Empty Keg
-	["{quest:821}: lions and plainstriders"] = "",
-	-- {area:383} Dry Hills
-	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
-	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains north-west of the Crossroads on the way to the {area:383}: gather the tusks and kidneys here."] = "",
-
-	-- Step 79: Walton
-	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
-	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "{npc:261366}, 은둔자는 {npc:3682} 야영지 뒤 능선에 서 있습니다.",
-
-	-- Step 80: Trouble in the Valley
-	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
-	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119}과(와) 그의 군인들이 {npc:261366} 남쪽의 부서진 상단을 지키고 있습니다. 군인들은 서로 연결되어 있어 하나를 끌면 나머지가 달려옵니다. 가장자리에서 끌고 도망치세요. 리쉬가 짧아 한 번에 하나씩 줄인 뒤 병장을 상대할 수 있습니다.",
-
-	-- Step 81: Walton
-	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
-	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "{npc:261366} 돕기: {npc:261367}와(과) {area:21} 해병이 능선을 올라오면 그의 곁에 있으세요",
-
-	-- Step 82: Wenikee Boltbucket
-	-- {npc:261366} Walton · {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
-	["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "{npc:261366}에게서 동쪽 {area:382} 방향으로 가세요. {npc:9316}은(는) 크로스로드 북쪽 길가 야영지에 있습니다.",
-
-	-- Step 83: Ignition
+	-- Step 78: Ignition
 	-- {npc:3439} Wizzlecrank's Shredder · {area:382} Sludge Fen · {npc:3445} Supervisor Lugwizzle
 	["{npc:3439} stands inside the Venture Co. camp in the {area:382}; {npc:3445} carries the key."] = "{npc:3439}은(는) {area:382}에 있는 투자개발회사 야영지 안에 있습니다; {npc:3445}이(가) 열쇠를 지니고 있습니다.",
 
-	-- Step 84: Strange Lockbox
+	-- Step 79: Strange Lockbox
 	-- {object:177794} Strange Lockbox · {area:382} Sludge Fen · {item:15883} Half Pendant of Aquatic Agility · {quest:30} Trial of the Sea Lion
 	["The {object:177794} lies at the north edge of the {area:382}, by the Venture Co. tower. It holds the {item:15883} for {quest:30}."] = "{object:177794}은(는) {area:382} 북쪽 가장자리, 투자개발회사 탑 옆에 있습니다. {quest:30}용 {item:15883}이(가) 들어 있습니다.",
 
-	-- Step 85: The Escape
+	-- Step 80: The Escape
 	-- {npc:3442} Sputtervalve · {area:392} Ratchet
 	["Wizzlecrank drives his shredder out of the camp: stay with him and kill whatever attacks him. {npc:3442} takes it in {area:392}.\nCareful: The route leads west and climbs a ramp. Once you reach the top, two Venture Company mobs ambush you."] = "위즐크랭크가 자기 벌목기를 몰고 야영지를 나갑니다: 그와 함께 가며 공격하는 것을 모두 처치하세요. {npc:3442}이(가) {area:392}에서 맞습니다.\n주의: 길은 서쪽으로 가서 경사로를 오릅니다. 꼭대기에 도착하면 투자개발회사 몹 둘이 매복합니다.",
 
-	-- Step 86: Nugget Slugs
+	-- Step 81: Nugget Slugs
 	-- {area:382} Sludge Fen
 	["The tool buckets with the slugs lie around the Venture Co. drill site in the {area:382}."] = "민달팽이가 든 공구 양동이는 {area:382}의 투자개발회사 시추 현장 주변에 있습니다.",
 
-	-- Step 87: Boulder Lode Mine
+	-- Step 82: Boulder Lode Mine
 	-- {item:5097} Cats Eye Emerald
 	-- plural, as words: Venture Co. Overseers = {npc:3286} Venture Co. Overseer
 	["The Venture Co. Overseers and Enforcers at the mine in the north-east corner of the zone drop the {item:5097}."] = "지역 북동쪽 구석 광산의 투자개발회사 감독과 투자개발회사 집행자가 {item:5097}을(를) 떨어뜨립니다.",
 
-	-- Step 88: Wenikee Boltbucket
-	-- {npc:9316} Wenikee Boltbucket
-	["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "광산에서 서쪽으로 {npc:9316} 야영지까지 간 뒤 도로를 따라 남쪽으로 크로스로드까지 가세요.",
+	-- Step 83: Wenikee Boltbucket
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "",
 	-- {quest:3923} Rilli Greasygob · {zone:1454} Orgrimmar · {object:172958} Valley of Honor
 	["Keep it: {quest:3923} is in {zone:1454}'s {object:172958}, on the {zone:1454} trip at 20"] = "보관하세요: {quest:3923}은(는) 20레벨에 {zone:1454} 여행에서 {zone:1454}의 {object:172958}에 있습니다",
+
+	-- Step 84: Chen's Empty Keg: lions and plainstriders
+	-- {quest:821} Chen's Empty Keg
+	["{quest:821}: lions and plainstriders"] = "",
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills
+	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
+	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "",
+
+	-- Step 85: Walton
+	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
+	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "{npc:261366}, 은둔자는 {npc:3682} 야영지 뒤 능선에 서 있습니다.",
+
+	-- Step 86: Trouble in the Valley
+	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
+	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119}과(와) 그의 군인들이 {npc:261366} 남쪽의 부서진 상단을 지키고 있습니다. 군인들은 서로 연결되어 있어 하나를 끌면 나머지가 달려옵니다. 가장자리에서 끌고 도망치세요. 리쉬가 짧아 한 번에 하나씩 줄인 뒤 병장을 상대할 수 있습니다.",
+
+	-- Step 87: Walton
+	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
+	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "{npc:261366} 돕기: {npc:261367}와(과) {area:21} 해병이 능선을 올라오면 그의 곁에 있으세요",
+
+	-- Step 88: The Barrens: kill these as you meet them
+	-- {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	-- was: ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "북쪽 {area:383}으로: {quest:876}이(가) 서쪽 언덕의 칼날바람일족 하피를 이끕니다.\n주의: 오는 길에 은신한 하피 매복자와 순찰하는 정예 하피가 있습니다."
+	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "",
+	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
+	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
+	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "{quest:865}, 아직 열려 있다면: 갈퀴발톱 열대초원랩터는 {npc:3682} 야영지 아래 사자들 사이를 배회합니다",
 
 	-- Step 89: the Crossroads
 	["the Crossroads"] = "크로스로드",
@@ -781,6 +782,7 @@ return {
 	-- ["Bristleback Geomancers"] = "뾰족털일족 흙점쟁이",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {area:14}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "불타는칼날단 이교도는 {area:14} 북부의 {area:1898}을(를) 차지하고 있으며, {item:6652}을(를) 떨어뜨립니다. {item:5026}은(는) 다음에 서슬갈기일족 야영지에 갈 때 그들에게서 얻습니다.",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {zone:1411}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "불타는칼날단 이교도는 {zone:1411} 북부의 {area:1898}을(를) 차지하고 있으며, {item:6652}을(를) 떨어뜨립니다. {item:5026}은(는) 다음에 서슬갈기일족 야영지에 갈 때 그들에게서 얻습니다.",
+	-- ["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "{npc:261366}에게서 동쪽 {area:382} 방향으로 가세요. {npc:9316}은(는) 크로스로드 북쪽 길가 야영지에 있습니다.",
 	-- ["East to the beach, at the south end of the pirate camp: the crate of boots and the fragile crate with the lens sit there, a short walk north of {area:385}."] = "동쪽으로 해적 야영지 남쪽 끝의 해변으로 가세요. 장화 상자와 렌즈가 든 깨지기 쉬운 상자는 그곳, {area:385}에서 북쪽으로 조금 떨어진 곳에 있습니다.",
 	-- ["East to {area:392}, on the coast."] = "동쪽 해안의 {area:392}(으)로 가세요.",
 	-- ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "크로스로드에서 {area:1638}로 비행해 20레벨 등급을 배우세요: {npc:3033}은(는) {area:1639}에 있습니다. {spell:499}와(과) {spell:526}은(는) 같은 여행에서 {zone:1450}에 이어지고, {npc:11798}이(가) 여기로 돌려보내고 {area:392}까지 태워줍니다.",
@@ -796,6 +798,7 @@ return {
 	-- ["Leave {zone:1454} by the main gate and follow the road south through {zone:1411}, then west over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together."] = "{zone:1454} 정문으로 나가 도로를 따라 {zone:1411}을(를) 관통해 남쪽으로 가다가 {area:814} 다리를 서쪽으로 건너세요: {area:379}은(는) {zone:1413} 쪽, 바로 그 위에 자리합니다. {npc:3337}, {quest:809}, {npc:5810}은(는) 함께 서 있습니다.",
 	-- ["Level 20"] = "20레벨",
 	-- ["North to the {area:383}. {npc:3682} camps below the hills; {npc:261366}, the hermit on the ridge behind him, has work for you only once {npc:3682} sends you up."] = "북쪽 {area:383}(으)로 가십시오. {npc:3682}은(는) 언덕 아래에 야영하고 있으며, 그 뒤 능선의 은둔자 {npc:261366}은(는) {npc:3682}이 올려 보낸 뒤에만 일을 줍니다.",
+	-- ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "북쪽 {area:383}으로: {quest:876}이(가) 서쪽 언덕의 칼날바람일족 하피를 이끕니다.\n주의: 오는 길에 은신한 하피 매복자와 순찰하는 정예 하피가 있습니다.",
 	-- ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "{area:2539}에서 도로를 따라 북쪽으로: {npc:11858}과(와) 그의 그림토템부족 투사가 도로의 굴곡을 지키고, 동굴이끼 땅거미와 독침거미가 길 양쪽 거미줄에 계속 숨어 있습니다.",
 	-- ["Oasis Snapjaws crawl around {area:387}, south-west of the {area:380}, and around the {area:388}."] = "오아시스 무쇠턱거북은 {area:380} 남서쪽의 {area:387}와(과) {area:388} 주변을 기어다닙니다.",
 	-- ["Over the {area:814} bridge below {area:379} and south along the {zone:1411} bank to where a narrow trail climbs the mountain: {npc:5900} keeps the shrine at the top. Mind the edges on the way up, and come back down the same trail."] = "{area:379} 아래 {area:814} 다리를 건너 {zone:1411} 강변을 따라 남쪽으로 가면 좁은 오솔길이 산을 오릅니다. 정상의 성소에 {npc:5900}이(가) 있습니다. 올라가는 길에 낭떠러지를 조심하고, 같은 길로 내려오세요.",
@@ -824,6 +827,7 @@ return {
 	-- ["Walk back south to the {area:380}. The next guide starts here and takes you to {zone:1454} and the zeppelin to {zone:1420}."] = "남쪽의 {area:380}로 걸어서 돌아가세요. 다음 가이드는 여기서 시작해 {zone:1454}와(과) {zone:1420}행 비행선으로 안내합니다.",
 	-- ["Walk back west along the road to the {area:380}."] = "길을 따라 서쪽의 {area:380}로 돌아가세요.",
 	-- ["Warriors: take {quest:1824} from {npc:6394} now: it runs for 30 minutes from the accept. The eggs and the antennae come first, at the same mounds, then straight back to {npc:6394}; the thunderhawks after."] = "전사: 지금 {npc:6394}에게서 {quest:1824}을(를) 받으십시오. 수락한 때부터 30분 동안 진행됩니다. 같은 둔덕에서 알과 더듬이를 먼저 모은 뒤 곧장 {npc:6394}에게 돌아가고, 천둥매는 그다음입니다.",
+	-- ["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "광산에서 서쪽으로 {npc:9316} 야영지까지 간 뒤 도로를 따라 남쪽으로 크로스로드까지 가세요.",
 	-- ["West to the {area:383}. The Witchwing harpies nest all over them; any of them can drop a talon. {quest:819} lies in their hills."] = "서쪽의 {area:383}(으)로 가세요. 칼날바람하피가 곳곳에 둥지를 틀고 있으며, 누구나 발톱을 떨어뜨릴 수 있습니다. {quest:819}은(는) 그 언덕에 있습니다.",
 	-- ["While you are in the camp: {npc:3429}'s Water Seekers and Thornweavers in its western half, the Hunters in the middle, the supply crates at its eastern end.\nCareful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand in the camp's north-east, beside the supply crates: pull the quilboar away from them one at a time."] = "야영지에 있는 동안: {npc:3429}의 풍수사와 가시마술사는 서쪽 절반에, 사냥꾼은 가운데에, 보급품 상자는 동쪽 끝에 있습니다.\n주의: 서슬갈기일족 살점먹보와 광전사(18-19)는 정예이며, 야영지 북동쪽 보급품 상자 옆에 서 있습니다. 가시멧돼지를 그들에게서 하나씩 떼어 끌어오세요.",
 	-- ["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the {object:3972} poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "아직 받지 않은 {area:718} 퀘스트: {object:3972} 전단 옆의 {npc:3446}, 비행 조련사 옆 부두의 {npc:3665}. 공략은 이 가이드 후반, {npc:3396} 다음입니다.",

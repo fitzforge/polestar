@@ -358,62 +358,63 @@ return {
 	-- plural, as words: Lost Barrens Kodos = {npc:3234} Lost Barrens Kodo
 	["Lost Barrens Kodos roam the plains around the Kolkar camp north-west of {npc:3389}; herbalists pick {item:2449} there too."] = "落單的草原科多獸在{npc:3389}西北的科卡爾營地周圍平原上游蕩；草藥師也可以在那裡採集{item:2449}。",
 
-	-- Step 77: The Barrens: kill these as you meet them
-	-- {area:383} Dry Hills · {quest:876} Serena Bloodfeather
-	["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "向北前往{area:383}：{quest:876}帶領西邊山丘中的巫翼鷹身人。\n注意：進入的路會經過隱身的巫翼伏擊者和一隻巡邏的精英鷹身人。",
-	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
-	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
-	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "如果 {quest:865} 還沒完成：赤鱗鐮爪龍就在{npc:3682}營地下方的獅群之間遊蕩",
+	-- Step 77: Wenikee Boltbucket
+	-- {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
+	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "",
 
-	-- Step 78: Chen's Empty Keg: lions and plainstriders
-	-- {quest:821} Chen's Empty Keg
-	["{quest:821}: lions and plainstriders"] = "",
-	-- {area:383} Dry Hills
-	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
-	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains north-west of the Crossroads on the way to the {area:383}: gather the tusks and kidneys here."] = "",
-
-	-- Step 79: Walton
-	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
-	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "{npc:261366}，那個隱士，站在{npc:3682}營地後方的山脊上。",
-
-	-- Step 80: Trouble in the Valley
-	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
-	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119}和他的水兵守著{npc:261366}南邊被毀的商隊。這些水兵會互相聯動，拉到一個會引來其餘敵人。從邊緣引怪後拉開距離，它們脫戰距離較短，可以逐個清理營地，再對付下士。",
-
-	-- Step 81: Walton
-	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
-	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "協助{npc:261366}：{npc:261367}和{area:21}水兵爬上山脊時，待在他身邊",
-
-	-- Step 82: Wenikee Boltbucket
-	-- {npc:261366} Walton · {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
-	["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "從{npc:261366}向東朝{area:382}走：{npc:9316}站在十字路口北邊道路上的營地。",
-
-	-- Step 83: Ignition
+	-- Step 78: Ignition
 	-- {npc:3439} Wizzlecrank's Shredder · {area:382} Sludge Fen · {npc:3445} Supervisor Lugwizzle
 	["{npc:3439} stands inside the Venture Co. camp in the {area:382}; {npc:3445} carries the key."] = "{npc:3439}站在{area:382}的風險投資公司營地內；{npc:3445}帶著鑰匙。",
 
-	-- Step 84: Strange Lockbox
+	-- Step 79: Strange Lockbox
 	-- {object:177794} Strange Lockbox · {area:382} Sludge Fen · {item:15883} Half Pendant of Aquatic Agility · {quest:30} Trial of the Sea Lion
 	["The {object:177794} lies at the north edge of the {area:382}, by the Venture Co. tower. It holds the {item:15883} for {quest:30}."] = "{object:177794}在{area:382}北緣，風險投資公司的塔旁。裡面有{quest:30}所需的{item:15883}。",
 
-	-- Step 85: The Escape
+	-- Step 80: The Escape
 	-- {npc:3442} Sputtervalve · {area:392} Ratchet
 	["Wizzlecrank drives his shredder out of the camp: stay with him and kill whatever attacks him. {npc:3442} takes it in {area:392}.\nCareful: The route leads west and climbs a ramp. Once you reach the top, two Venture Company mobs ambush you."] = "維茲克蘭克開著他的伐木機衝出營地：跟著他，殺掉任何攻擊他的東西。{npc:3442}在{area:392}接收。\n注意：路線向西，爬上一段斜坡。一到頂上，兩個風險投資公司的人會伏擊你。",
 
-	-- Step 86: Nugget Slugs
+	-- Step 81: Nugget Slugs
 	-- {area:382} Sludge Fen
 	["The tool buckets with the slugs lie around the Venture Co. drill site in the {area:382}."] = "裝著蛞蝓的工具籃在{area:382}的風險投資公司鑽探場周圍。",
 
-	-- Step 87: Boulder Lode Mine
+	-- Step 82: Boulder Lode Mine
 	-- {item:5097} Cats Eye Emerald
 	-- plural, as words: Venture Co. Overseers = {npc:3286} Venture Co. Overseer
 	["The Venture Co. Overseers and Enforcers at the mine in the north-east corner of the zone drop the {item:5097}."] = "地區東北角礦坑的風險投資公司監工和風險投資公司執行者會掉落{item:5097}。",
 
-	-- Step 88: Wenikee Boltbucket
-	-- {npc:9316} Wenikee Boltbucket
-	["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "從礦洞向西到{npc:9316}的營地，再沿路向南到十字路口。",
+	-- Step 83: Wenikee Boltbucket
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "",
 	-- {quest:3923} Rilli Greasygob · {zone:1454} Orgrimmar · {object:172958} Valley of Honor
 	["Keep it: {quest:3923} is in {zone:1454}'s {object:172958}, on the {zone:1454} trip at 20"] = "留著它：{quest:3923}在{zone:1454}的{object:172958}，20級去{zone:1454}的行程裡會用到",
+
+	-- Step 84: Chen's Empty Keg: lions and plainstriders
+	-- {quest:821} Chen's Empty Keg
+	["{quest:821}: lions and plainstriders"] = "",
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills
+	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
+	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "",
+
+	-- Step 85: Walton
+	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
+	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "{npc:261366}，那個隱士，站在{npc:3682}營地後方的山脊上。",
+
+	-- Step 86: Trouble in the Valley
+	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
+	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119}和他的水兵守著{npc:261366}南邊被毀的商隊。這些水兵會互相聯動，拉到一個會引來其餘敵人。從邊緣引怪後拉開距離，它們脫戰距離較短，可以逐個清理營地，再對付下士。",
+
+	-- Step 87: Walton
+	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
+	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "協助{npc:261366}：{npc:261367}和{area:21}水兵爬上山脊時，待在他身邊",
+
+	-- Step 88: The Barrens: kill these as you meet them
+	-- {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	-- was: ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "向北前往{area:383}：{quest:876}帶領西邊山丘中的巫翼鷹身人。\n注意：進入的路會經過隱身的巫翼伏擊者和一隻巡邏的精英鷹身人。"
+	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "",
+	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
+	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
+	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "如果 {quest:865} 還沒完成：赤鱗鐮爪龍就在{npc:3682}營地下方的獅群之間遊蕩",
 
 	-- Step 89: the Crossroads
 	["the Crossroads"] = "十字路口",
@@ -781,6 +782,7 @@ return {
 	-- ["Bristleback Geomancers"] = "刺背地卜師",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {area:14}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "火刃祭司佔據{area:14}北部的{area:1898}；他們會掉落{item:6652}。{item:5026}在你下次去鋼鬃營地時從鋼鬃野豬人身上取得。",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {zone:1411}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "火刃祭司佔據{zone:1411}北部的{area:1898}；他們會掉落{item:6652}。{item:5026}在你下次去鋼鬃營地時從鋼鬃野豬人身上取得。",
+	-- ["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "從{npc:261366}向東朝{area:382}走：{npc:9316}站在十字路口北邊道路上的營地。",
 	-- ["East to the beach, at the south end of the pirate camp: the crate of boots and the fragile crate with the lens sit there, a short walk north of {area:385}."] = "向東到海灘，在海盜營地南端：裝靴子的箱子和裝鏡片的易碎箱子就在那裡，從{area:385}往北走一小段就到。",
 	-- ["East to {area:392}, on the coast."] = "向東前往海岸的{area:392}。",
 	-- ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "從十字路口飛往{area:1638}，學習20級技能：{npc:3033}在{area:1639}。{spell:499}和{spell:526}隨後在同一趟行程中於{zone:1450}學習，然後{npc:11798}會載你飛回這裡，再飛往{area:392}。",
@@ -796,6 +798,7 @@ return {
 	-- ["Leave {zone:1454} by the main gate and follow the road south through {zone:1411}, then west over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together."] = "從正門離開{zone:1454}，沿路向南穿過{zone:1411}，再向西過{area:814}上的橋：{area:379}就在橋北側的{zone:1413}一邊。{npc:3337}、{quest:809}和{npc:5810}站在一起。",
 	-- ["Level 20"] = "20級",
 	-- ["North to the {area:383}. {npc:3682} camps below the hills; {npc:261366}, the hermit on the ridge behind him, has work for you only once {npc:3682} sends you up."] = "向北前往{area:383}。{npc:3682}在丘陵下紮營；他身後山脊上的隱士{npc:261366}，要等{npc:3682}派你上去後才會有工作給你。",
+	-- ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "向北前往{area:383}：{quest:876}帶領西邊山丘中的巫翼鷹身人。\n注意：進入的路會經過隱身的巫翼伏擊者和一隻巡邏的精英鷹身人。",
 	-- ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "從{area:2539}沿路向北：{npc:11858}和他的恐怖圖騰暴徒守著彎道，深苔爬行者和深苔噴毒者一路潛伏在小徑兩側的蛛網裡。",
 	-- ["Oasis Snapjaws crawl around {area:387}, south-west of the {area:380}, and around the {area:388}."] = "綠洲鉗嘴龜在{area:380}西南方的{area:387}周圍，以及{area:388}周圍爬行。",
 	-- ["Over the {area:814} bridge below {area:379} and south along the {zone:1411} bank to where a narrow trail climbs the mountain: {npc:5900} keeps the shrine at the top. Mind the edges on the way up, and come back down the same trail."] = "經過{area:379}下方的{area:814}橋，沿{zone:1411}岸邊往南走，直到一條窄路爬上山：{npc:5900}看守山頂的神殿。上山時小心邊緣，並沿同一條路下山。",
@@ -824,6 +827,7 @@ return {
 	-- ["Walk back south to the {area:380}. The next guide starts here and takes you to {zone:1454} and the zeppelin to {zone:1420}."] = "向南走回{area:380}。下一份指南從這裡開始，帶你前往{zone:1454}並搭飛艇到{zone:1420}。",
 	-- ["Walk back west along the road to the {area:380}."] = "沿道路向西走回{area:380}。",
 	-- ["Warriors: take {quest:1824} from {npc:6394} now: it runs for 30 minutes from the accept. The eggs and the antennae come first, at the same mounds, then straight back to {npc:6394}; the thunderhawks after."] = "戰士：現在就向{npc:6394}接取{quest:1824}：從接取起計時30分鐘。先在同一片土丘收集蛋和觸角，然後直接回到{npc:6394}那裡；雷鷹之後再處理。",
+	-- ["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "從礦洞向西到{npc:9316}的營地，再沿路向南到十字路口。",
 	-- ["West to the {area:383}. The Witchwing harpies nest all over them; any of them can drop a talon. {quest:819} lies in their hills."] = "向西前往{area:383}。巫翼鷹身人在那裡到處築巢；任何一隻都可能掉落爪子。{quest:819}在她們的丘陵中。",
 	-- ["While you are in the camp: {npc:3429}'s Water Seekers and Thornweavers in its western half, the Hunters in the middle, the supply crates at its eastern end.\nCareful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand in the camp's north-east, beside the supply crates: pull the quilboar away from them one at a time."] = "既然在營地裡：{npc:3429}要的鋼鬃尋水者和鋼鬃織棘者在西半部，鋼鬃獵手在中間，補給箱在營地東端。\n小心：{npc:267308}和狂戰士（18-19級）是精英；牠們站在營地東北部的補給箱旁：把野豬人一隻一隻地從牠們身邊引開。",
 	-- ["Your {area:718} quests, if you have not taken them yet: {npc:3446} beside the {object:3972} poster, {npc:3665} on the dock by the flight master. The run is later in this guide, after {npc:3396}."] = "你的{area:718}任務，如果還沒接的話：{npc:3446}在{object:3972}告示旁，{npc:3665}在飛行管理員旁的碼頭上。這趟地城之行在本指南稍後，在{npc:3396}之後。",

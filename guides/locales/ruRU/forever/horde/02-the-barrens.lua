@@ -358,62 +358,63 @@ return {
 	-- plural, as words: Lost Barrens Kodos = {npc:3234} Lost Barrens Kodo
 	["Lost Barrens Kodos roam the plains around the Kolkar camp north-west of {npc:3389}; herbalists pick {item:2449} there too."] = "Потерявшиеся степные кодо бродят по равнинам вокруг лагеря Колкар к северо-западу от {npc:3389}; травники там же собирают {item:2449}.",
 
-	-- Step 77: The Barrens: kill these as you meet them
-	-- {area:383} Dry Hills · {quest:876} Serena Bloodfeather
-	["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "На север, в {area:383}: {quest:876} ведёт к гарпиям из стаи Зачарованного Крыла в холмах на западе.\nОсторожно: маршрут проходит мимо скрытых гарпий-засадчиц и элитной гарпии, которая патрулирует.",
-	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
-	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
-	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "{quest:865}, если ещё открыт: Яркочешуйчатые смертехваты рыщут среди львов под лагерем {npc:3682}",
+	-- Step 77: Wenikee Boltbucket
+	-- {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
+	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "",
 
-	-- Step 78: Chen's Empty Keg: lions and plainstriders
-	-- {quest:821} Chen's Empty Keg
-	["{quest:821}: lions and plainstriders"] = "",
-	-- {area:383} Dry Hills
-	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
-	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains north-west of the Crossroads on the way to the {area:383}: gather the tusks and kidneys here."] = "",
-
-	-- Step 79: Walton
-	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
-	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "{npc:261366}, отшельник, стоит на хребте за лагерем {npc:3682}.",
-
-	-- Step 80: Trouble in the Valley
-	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
-	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119} и его морпехи держат разбитый караван к югу от {npc:261366}. Морпехи связаны: атака на одного поднимает остальных. Атакуйте с краю и бегите; они далеко не уходят, так что можно прореживать лагерь по одному, прежде чем браться за капрала.",
-
-	-- Step 81: Walton
-	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
-	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "Помогите NPC {npc:261366}: держитесь рядом, когда на гребень поднимутся {npc:261367} и солдаты ({area:21})",
-
-	-- Step 82: Wenikee Boltbucket
-	-- {npc:261366} Walton · {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
-	["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "На восток от NPC {npc:261366} к месту {area:382}: {npc:9316} стоит в лагере на дороге к северу от Перекрестка.",
-
-	-- Step 83: Ignition
+	-- Step 78: Ignition
 	-- {npc:3439} Wizzlecrank's Shredder · {area:382} Sludge Fen · {npc:3445} Supervisor Lugwizzle
 	["{npc:3439} stands inside the Venture Co. camp in the {area:382}; {npc:3445} carries the key."] = "{npc:3439} стоит внутри лагеря Торговой компании в месте {area:382}; ключ несёт {npc:3445}.",
 
-	-- Step 84: Strange Lockbox
+	-- Step 79: Strange Lockbox
 	-- {object:177794} Strange Lockbox · {area:382} Sludge Fen · {item:15883} Half Pendant of Aquatic Agility · {quest:30} Trial of the Sea Lion
 	["The {object:177794} lies at the north edge of the {area:382}, by the Venture Co. tower. It holds the {item:15883} for {quest:30}."] = "{object:177794} лежит у северного края места {area:382}, у башни Торговой компании. В нем – {item:15883} для задания {quest:30}.",
 
-	-- Step 85: The Escape
+	-- Step 80: The Escape
 	-- {npc:3442} Sputtervalve · {area:392} Ratchet
 	["Wizzlecrank drives his shredder out of the camp: stay with him and kill whatever attacks him. {npc:3442} takes it in {area:392}.\nCareful: The route leads west and climbs a ramp. Once you reach the top, two Venture Company mobs ambush you."] = "Виззлкранк выводит свой крошер из лагеря: идите с ним и убивайте всё, что на него нападает. {npc:3442} принимает его в месте {area:392}.\nОсторожно: маршрут ведёт на запад и поднимается по пандусу. Дойдя до вершины, вы попадаете в засаду двух мобов Торговой компании.",
 
-	-- Step 86: Nugget Slugs
+	-- Step 81: Nugget Slugs
 	-- {area:382} Sludge Fen
 	["The tool buckets with the slugs lie around the Venture Co. drill site in the {area:382}."] = "Ведра с инструментами и слизнями лежат вокруг буровой площадки Торговой компании ({area:382}).",
 
-	-- Step 87: Boulder Lode Mine
+	-- Step 82: Boulder Lode Mine
 	-- {item:5097} Cats Eye Emerald
 	-- plural, as words: Venture Co. Overseers = {npc:3286} Venture Co. Overseer
 	["The Venture Co. Overseers and Enforcers at the mine in the north-east corner of the zone drop the {item:5097}."] = "{item:5097} падает с надзирателей и головорезов Торговой компании у рудника в северо-восточном углу зоны.",
 
-	-- Step 88: Wenikee Boltbucket
-	-- {npc:9316} Wenikee Boltbucket
-	["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "На запад от шахты к лагерю {npc:9316}, затем на юг по дороге до Перекрёстка.",
+	-- Step 83: Wenikee Boltbucket
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "",
 	-- {quest:3923} Rilli Greasygob · {zone:1454} Orgrimmar · {object:172958} Valley of Honor
 	["Keep it: {quest:3923} is in {zone:1454}'s {object:172958}, on the {zone:1454} trip at 20"] = "Сохраните: {quest:3923} – в {object:172958} города {zone:1454}, в поездке в {zone:1454} на 20-м",
+
+	-- Step 84: Chen's Empty Keg: lions and plainstriders
+	-- {quest:821} Chen's Empty Keg
+	["{quest:821}: lions and plainstriders"] = "",
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills
+	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
+	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "",
+
+	-- Step 85: Walton
+	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
+	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "{npc:261366}, отшельник, стоит на хребте за лагерем {npc:3682}.",
+
+	-- Step 86: Trouble in the Valley
+	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
+	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119} и его морпехи держат разбитый караван к югу от {npc:261366}. Морпехи связаны: атака на одного поднимает остальных. Атакуйте с краю и бегите; они далеко не уходят, так что можно прореживать лагерь по одному, прежде чем браться за капрала.",
+
+	-- Step 87: Walton
+	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
+	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "Помогите NPC {npc:261366}: держитесь рядом, когда на гребень поднимутся {npc:261367} и солдаты ({area:21})",
+
+	-- Step 88: The Barrens: kill these as you meet them
+	-- {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	-- was: ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "На север, в {area:383}: {quest:876} ведёт к гарпиям из стаи Зачарованного Крыла в холмах на западе.\nОсторожно: маршрут проходит мимо скрытых гарпий-засадчиц и элитной гарпии, которая патрулирует."
+	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "",
+	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
+	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
+	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "{quest:865}, если ещё открыт: Яркочешуйчатые смертехваты рыщут среди львов под лагерем {npc:3682}",
 
 	-- Step 89: the Crossroads
 	["the Crossroads"] = "Перекрёсток",
@@ -781,6 +782,7 @@ return {
 	-- ["Back west along the road."] = "Назад на запад по дороге.",
 	-- ["Bristleback Geomancers"] = "Геоманты из племени Дыбогривов",
 	-- ["Burning Blade Cultists hold {area:1898} in northern {zone:1411}; they drop the {item:6652}. The {item:5026} comes from the Razormane on your next visit to their camp."] = "Сектанты из клана Пылающего Клинка ({npc:3199}) удерживают {area:1898} на севере зоны {zone:1411}; с них падает {item:6652}. {item:5026} добудете у Иглогривых в следующий заход в их лагерь.",
+	-- ["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "На восток от NPC {npc:261366} к месту {area:382}: {npc:9316} стоит в лагере на дороге к северу от Перекрестка.",
 	-- ["East to the beach, at the south end of the pirate camp: the crate of boots and the fragile crate with the lens sit there, a short walk north of {area:385}."] = "На восток к пляжу, у южного края лагеря пиратов: там стоят ящик с сапогами и хрупкий ящик с линзой, недалеко к северу от места {area:385}.",
 	-- ["East to {area:392}, on the coast."] = "На восток: {area:392}, на побережье.",
 	-- ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "Летите с Перекрёстка в {area:1638} и изучите ранги 20-го уровня: {npc:3033} находится в месте {area:1639}. {spell:499} и {spell:526} последуют в зоне {zone:1450} в той же поездке, затем {npc:11798} доставит вас обратно сюда и далее в {area:392}.",
@@ -799,6 +801,7 @@ return {
 	-- ["Leave {zone:1454} by the main gate and follow the road south through {zone:1411}, then west over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together."] = "Выйдите из города {zone:1454} через главные ворота и идите по дороге на юг через {zone:1411}, затем на запад через мосты ({area:814}): застава {area:379} лежит сразу за ними, на стороне зоны {zone:1413}. {npc:3337}, {quest:809} и {npc:5810} стоят вместе.",
 	-- ["Level 20"] = "20-й уровень",
 	-- ["North to the {area:383}. {npc:3682} camps below the hills; {npc:261366}, the hermit on the ridge behind him, has work for you only once {npc:3682} sends you up."] = "На север. Цель: {area:383}. {npc:3682} стоит лагерем под холмами; у отшельника на гребне за ним ({npc:261366}) найдется работа, только когда {npc:3682} отправит вас наверх.",
+	-- ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "На север, в {area:383}: {quest:876} ведёт к гарпиям из стаи Зачарованного Крыла в холмах на западе.\nОсторожно: маршрут проходит мимо скрытых гарпий-засадчиц и элитной гарпии, которая патрулирует.",
 	-- ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "На север по дороге от места {area:2539}: {npc:11858} и его громилы из племени Зловещих Тотемов держат поворот дороги, а ползуны из густого мха и ядоплюи прячутся в паутине по обе стороны тропы всю дорогу наверх.",
 	-- ["North-east to the {area:1703}; {npc:9316} stands at the camp just south of it."] = "На северо-восток: {area:1703}; {npc:9316} стоит в лагере сразу к югу.",
 	-- ["Oasis Snapjaws crawl around {area:387}, south-west of the {area:380}, and around the {area:388}."] = "Оазисные хрустогрызы ползают вокруг места {area:387}, к юго-западу от места {area:380}, и вокруг места {area:388}.",
@@ -832,6 +835,7 @@ return {
 	-- ["Walk back south to the {area:380}. The next guide starts here and takes you to {zone:1454} and the zeppelin to {zone:1420}."] = "Вернитесь на юг к месту {area:380}. Отсюда начинается следующий гайд; он ведет в {zone:1454} и к дирижаблю в зону {zone:1420}.",
 	-- ["Walk back west along the road to the {area:380}."] = "Вернитесь по дороге на запад к месту {area:380}.",
 	-- ["Warriors: take {quest:1824} from {npc:6394} now: it runs for 30 minutes from the accept. The eggs and the antennae come first, at the same mounds, then straight back to {npc:6394}; the thunderhawks after."] = "Воины: возьмите задание {quest:1824} у NPC {npc:6394} сейчас: с момента принятия у вас 30 минут. Сначала яйца и усики у тех же курганов, затем сразу назад к NPC {npc:6394}; громоястребы – потом.",
+	-- ["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "На запад от шахты к лагерю {npc:9316}, затем на юг по дороге до Перекрёстка.",
 	-- ["West to the {area:383}. The Witchwing harpies nest all over them; any of them can drop a talon. {quest:819} lies in their hills."] = "На запад: {area:383}. Гарпии из стаи Зачарованного Крыла гнездятся повсюду; коготь может упасть с любой. {quest:819} лежит в этих холмах.",
 	-- ["West to the {area:383}. The Witchwing harpies nest all over them; any of them can drop a talon. {quest:819} lies in their hills. Savannah Prowlers hunt the plains between {npc:3389} and the hills: take their claws on the way.\nCareful: There are 2 Witchwing Ambushers (level 17-18). They stay stealthed with Sneak while out of combat."] = "На запад: {area:383}. Гарпии из стаи Зачарованного Крыла гнездятся повсюду; коготь может упасть с любой. {quest:819} лежит в этих холмах. Хищники саванны охотятся на равнинах между NPC {npc:3389} и холмами: соберите их когти по пути.\nОсторожно: здесь 2 засадницы из стаи Зачарованного Крыла (уровень 17-18). Вне боя они скрыты незаметностью.",
 	-- ["While you are in the camp: {npc:3429}'s Water Seekers and Thornweavers in its western half, the Hunters in the middle, the supply crates at its eastern end."] = "Пока вы в лагере: водоискатели и терноплеты для NPC {npc:3429} – в западной половине, охотники – в середине, ящики с припасами – на восточном краю.",

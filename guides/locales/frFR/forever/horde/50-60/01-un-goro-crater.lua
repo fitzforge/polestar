@@ -173,8 +173,8 @@ return {
 	-- Step 33: Frenzied Pterrordax: kill these as you meet them
 	-- {npc:9167} Frenzied Pterrordax
 	["{npc:9167}: kill these as you meet them"] = "{npc:9167} : tuez-les au passage",
-	-- {npc:9167} Frenzied Pterrordax
-	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54: pull them one at a time along the sparser northern slope."] = "",
+	-- {npc:9167} Frenzied Pterrordax · {npc:6584} King Mosh
+	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and {npc:6584} (60, rare) roams the western floor below."] = "",
 
 	-- Step 34: Bloodpetal Trappers
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper

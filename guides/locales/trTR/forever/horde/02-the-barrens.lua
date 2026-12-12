@@ -355,62 +355,63 @@ return {
 	-- plural, as words: Lost Barrens Kodos = {npc:3234} Lost Barrens Kodo
 	["Lost Barrens Kodos roam the plains around the Kolkar camp north-west of {npc:3389}; herbalists pick {item:2449} there too."] = "Lost Barrens Kodos, {npc:3389}'in kuzeybatısındaki Kolkar kampının çevresindeki ovalarda dolaşır; Herbalism bilenler orada {item:2449} da toplar.",
 
-	-- Step 77: The Barrens: kill these as you meet them
-	-- {area:383} Dry Hills · {quest:876} Serena Bloodfeather
-	["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "Kuzeye, {area:383} tepelerine: batıdaki tepelerde Witchwing harpilerine {quest:876} önderlik eder.\nDikkat: İçeri giden yol, gizlenmiş Harpy Ambushers'ın ve devriye gezen elit bir harpinin yanından geçer.",
-	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
-	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
-	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "{quest:865}, hâlâ açıksa: Sunscale Scytheclaws, {npc:3682}'un kampının aşağısında aslanların arasında dolaşır",
+	-- Step 77: Wenikee Boltbucket
+	-- {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
+	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "",
 
-	-- Step 78: Chen's Empty Keg: lions and plainstriders
-	-- {quest:821} Chen's Empty Keg
-	["{quest:821}: lions and plainstriders"] = "",
-	-- {area:383} Dry Hills
-	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
-	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains north-west of the Crossroads on the way to the {area:383}: gather the tusks and kidneys here."] = "",
-
-	-- Step 79: Walton
-	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
-	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "Münzevi {npc:261366}, {npc:3682}'un kampının arkasındaki sırtta durur.",
-
-	-- Step 80: Trouble in the Valley
-	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
-	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119} ve deniz piyadeleri, {npc:261366}'ın güneyindeki harap kervanı tutar. Deniz piyadeleri birbirine bağlıdır: birini çekmek diğerlerini de çağırır. Kenardan çek ve kaç; seni çok uzağa kovalamazlar, bu yüzden Corporal'a saldırmadan önce kampı tek tek seyreltebilirsin.",
-
-	-- Step 81: Walton
-	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
-	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "{npc:261366}'a yardım et: {npc:261367} ve {area:21} deniz piyadeleri sırta çıktığında yanında kal",
-
-	-- Step 82: Wenikee Boltbucket
-	-- {npc:261366} Walton · {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
-	["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "{npc:261366}'dan doğuya, {area:382} bataklığına doğru: {npc:9316}, Crossroads'un kuzeyindeki yoldaki kampta durur.",
-
-	-- Step 83: Ignition
+	-- Step 78: Ignition
 	-- {npc:3439} Wizzlecrank's Shredder · {area:382} Sludge Fen · {npc:3445} Supervisor Lugwizzle
 	["{npc:3439} stands inside the Venture Co. camp in the {area:382}; {npc:3445} carries the key."] = "{npc:3439}, {area:382} bataklığındaki Venture Co. kampının içinde durur; anahtarı {npc:3445} taşır.",
 
-	-- Step 84: Strange Lockbox
+	-- Step 79: Strange Lockbox
 	-- {object:177794} Strange Lockbox · {area:382} Sludge Fen · {item:15883} Half Pendant of Aquatic Agility · {quest:30} Trial of the Sea Lion
 	["The {object:177794} lies at the north edge of the {area:382}, by the Venture Co. tower. It holds the {item:15883} for {quest:30}."] = "{object:177794}, {area:382} bataklığının kuzey kenarında, Venture Co. kulesinin yanındadır. İçinde {quest:30} için {item:15883} bulunur.",
 
-	-- Step 85: The Escape
+	-- Step 80: The Escape
 	-- {npc:3442} Sputtervalve · {area:392} Ratchet
 	["Wizzlecrank drives his shredder out of the camp: stay with him and kill whatever attacks him. {npc:3442} takes it in {area:392}.\nCareful: The route leads west and climbs a ramp. Once you reach the top, two Venture Company mobs ambush you."] = "Wizzlecrank shredder'ını kamptan dışarı sürer: yanında kal ve ona saldıran her şeyi öldür. Görevi {area:392}'te {npc:3442} alır.\nDikkat: Yol batıya gider ve bir rampayı tırmanır. Tepeye varınca iki Venture Company yaratığı seni pusuya düşürür.",
 
-	-- Step 86: Nugget Slugs
+	-- Step 81: Nugget Slugs
 	-- {area:382} Sludge Fen
 	["The tool buckets with the slugs lie around the Venture Co. drill site in the {area:382}."] = "İçinde slug'lar olan alet kovaları {area:382} bataklığındaki Venture Co. sondaj alanının çevresindedir.",
 
-	-- Step 87: Boulder Lode Mine
+	-- Step 82: Boulder Lode Mine
 	-- {item:5097} Cats Eye Emerald
 	-- plural, as words: Venture Co. Overseers = {npc:3286} Venture Co. Overseer
 	["The Venture Co. Overseers and Enforcers at the mine in the north-east corner of the zone drop the {item:5097}."] = "Bölgenin kuzeydoğu köşesindeki madende bulunan Venture Co. Overseers ve Enforcers {item:5097} düşürür.",
 
-	-- Step 88: Wenikee Boltbucket
-	-- {npc:9316} Wenikee Boltbucket
-	["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "Madenden batıya, {npc:9316}'ın kampına, sonra yol boyunca güneye, Crossroads'a git.",
+	-- Step 83: Wenikee Boltbucket
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "",
 	-- {quest:3923} Rilli Greasygob · {zone:1454} Orgrimmar · {object:172958} Valley of Honor
 	["Keep it: {quest:3923} is in {zone:1454}'s {object:172958}, on the {zone:1454} trip at 20"] = "Elinde tut: {quest:3923}, {zone:1454}'ın {object:172958} kesimindedir; 20. seviyedeki {zone:1454} gezisinde",
+
+	-- Step 84: Chen's Empty Keg: lions and plainstriders
+	-- {quest:821} Chen's Empty Keg
+	["{quest:821}: lions and plainstriders"] = "",
+	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills
+	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
+	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "",
+
+	-- Step 85: Walton
+	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
+	["{npc:261366}, the hermit, stands on the ridge behind {npc:3682}'s camp."] = "Münzevi {npc:261366}, {npc:3682}'un kampının arkasındaki sırtta durur.",
+
+	-- Step 86: Trouble in the Valley
+	-- {npc:262119} Corporal Adamore · {npc:261366} Walton
+	["{npc:262119} and his marines hold the wrecked caravan south of {npc:261366}. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal."] = "{npc:262119} ve deniz piyadeleri, {npc:261366}'ın güneyindeki harap kervanı tutar. Deniz piyadeleri birbirine bağlıdır: birini çekmek diğerlerini de çağırır. Kenardan çek ve kaç; seni çok uzağa kovalamazlar, bu yüzden Corporal'a saldırmadan önce kampı tek tek seyreltebilirsin.",
+
+	-- Step 87: Walton
+	-- {npc:261366} Walton · {npc:261367} Terry Longdrink · {area:21} Kul Tiras
+	["Assist {npc:261366}: stay by him when {npc:261367} and the {area:21} marines come up the ridge"] = "{npc:261366}'a yardım et: {npc:261367} ve {area:21} deniz piyadeleri sırta çıktığında yanında kal",
+
+	-- Step 88: The Barrens: kill these as you meet them
+	-- {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
+	-- was: ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "Kuzeye, {area:383} tepelerine: batıdaki tepelerde Witchwing harpilerine {quest:876} önderlik eder.\nDikkat: İçeri giden yol, gizlenmiş Harpy Ambushers'ın ve devriye gezen elit bir harpinin yanından geçer."
+	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "",
+	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
+	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
+	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "{quest:865}, hâlâ açıksa: Sunscale Scytheclaws, {npc:3682}'un kampının aşağısında aslanların arasında dolaşır",
 
 	-- Step 89: the Crossroads
 	["the Crossroads"] = "Crossroads",
@@ -774,12 +775,15 @@ return {
 	-- ["At the {area:2362}"] = "{area:2362}'da",
 	-- ["Back west to the road and over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together."] = "Batıya, yola geri dön ve {area:814} köprüsünü geç: {area:379}, {zone:1413} tarafında köprünün hemen yukarısındadır. {npc:3337}, {quest:809} ve {npc:5810} bir arada durur.",
 	-- ["Bristleback Geomancers"] = "Bristleback Geomancers",
+	-- ["East from {npc:261366} toward the {area:382}: {npc:9316} stands at the camp on the road north of the Crossroads."] = "{npc:261366}'dan doğuya, {area:382} bataklığına doğru: {npc:9316}, Crossroads'un kuzeyindeki yoldaki kampta durur.",
 	-- ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "Crossroads'tan {area:1638}'a uç ve 20. seviye rank'lerini öğren: {npc:3033} {area:1639} üzerindedir. Aynı gezide {zone:1450}'de {spell:499} ve {spell:526} gelir, sonra {npc:11798} seni buraya geri, oradan da {area:392}'e uçurur.",
 	-- ["Fly from {zone:1456} on to {area:392}."] = "{zone:1456}'tan {area:392}'e uç.",
 	-- ["Fly on to {area:392} from Doras on the tower in the {object:172982}."] = "{object:172982}'teki kulede bulunan Doras'tan {area:392}'e uç.",
 	-- ["Level 20"] = "20. seviye",
+	-- ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "Kuzeye, {area:383} tepelerine: batıdaki tepelerde Witchwing harpilerine {quest:876} önderlik eder.\nDikkat: İçeri giden yol, gizlenmiş Harpy Ambushers'ın ve devriye gezen elit bir harpinin yanından geçer.",
 	-- ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "{area:2539}'den yol boyunca kuzeye: yolun dönemecini {npc:11858} ve emrindeki Grimtotem Brutes tutar; yukarıya kadar patikanın iki yanındaki ağlarda Deepmoss Creepers ve Venomspitters pusuda bekler.",
 	-- ["Train your level 20 ranks in {area:1637} now: fly from {npc:3615} on the Crossroads' tower."] = "20. seviye rank'lerini şimdi {area:1637}'da öğren: Crossroads kulesindeki {npc:3615}'tan uç.",
+	-- ["West from the mine to {npc:9316}'s camp, then south down the road to the Crossroads."] = "Madenden batıya, {npc:9316}'ın kampına, sonra yol boyunca güneye, Crossroads'a git.",
 	-- ["grind on {npc:3263}"] = "{npc:3263} keserek XP topla",
 	-- ["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the next guide's way back from Zoram'gar"] = "{npc:4049}: {quest:1063}, {zone:1456}'taki Magatha; bir sonraki rehberde Zoram'gar'dan dönüş yolunda",
 	-- ["{npc:5901} waits on the hill south of {area:392}, on your way north."] = "{npc:5901}, kuzeye giderken yolunun üstünde, {area:392}'in güneyindeki tepede bekler.",

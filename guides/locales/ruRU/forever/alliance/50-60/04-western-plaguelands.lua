@@ -134,6 +134,8 @@ return {
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul · Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
 	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {item:12846} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "Скелеты-живодеры и слюнявые вурдалаки бродят по полям к северу от лагеря; вся Плеть здесь роняет камни Плети, пока на вас {item:12846} (сначала наденьте его как аксессуар).\nОсторожно: эта нежить замечает вас издалека, а другая нежить рядом вступает в бой, когда вы атакуете одного.\nОсторожно: {npc:10411} (3 места появления, возрождение 15 мин) невидимо вне боя и призывает горгулий Крыла Скалы, как только начинается бой.",
 	["Scourgestones drop only while you wear it"] = "",
+	-- {item:12840} Minion's Scourgestone · {object:92525} Argent Dawn
+	["{item:12840} (optional {object:92525} rep while wearing the Commission)"] = "",
 
 	-- Step 19: Marlene Redpath
 	-- {area:3197} Chillwind Camp · {npc:10927} Marlene Redpath · {area:197} Sorrow Hill · {quest:5142} Little Pamela · {area:2262} Darrowshire
@@ -185,7 +187,8 @@ return {
 	-- {area:202} Writhing Haunt
 	["{area:202}: kill these as you meet them"] = "{area:202}: убивайте их по пути",
 	-- {item:12841} Invader's Scourgestone · {item:12846} Argent Dawn Commission
-	["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}: убивайте, надев {item:12846}",
+	-- was: ["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}: убивайте, надев {item:12846}"
+	["{item:12841}: wear the {item:12846} while you kill (optional)"] = "",
 
 	-- Step 28: Diseased Grizzlies
 	["Diseased Grizzlies"] = "Болезненные гризли",
@@ -519,7 +522,9 @@ return {
 
 	-- Step 93: Slithering Scar: Pawn Captures Queen
 	-- {area:540} Slithering Scar · {npc:10041} Gorishi Hive Queen
-	["Ride south-west into the {area:540} hive to the egg chamber where the {npc:10041} (56) appears."] = "",
+	["Ride south-west into the {area:540} hive to the crystal chamber: triggering the lure beside the crystal calls out waves of Gorishi guards before the {npc:10041} (56) appears."] = "",
+	-- {item:11833} Gorishi Queen Lure
+	["{item:11833}, at the crystal"] = "",
 
 	-- Step 94: Marshal's Refuge: Linken's Adventure
 	-- {area:541} Marshal's Refuge · {quest:4005} Aquementas · {npc:9117} J.D. Collie · {npc:8737} Linken
@@ -643,6 +648,8 @@ return {
 	-- {npc:9298} Donova Snowden · {item:12771} Empty Firewater Flask · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
 	["Clear the Winterfall camp beside {npc:9298}: any furbolg here can drop an {item:12771} for {npc:9298}, and Winterfall Ritual Totems for {npc:11558} inside {area:1769} if you are Neutral."] = "",
+	-- {item:12771} Empty Firewater Flask · {npc:9298} Donova Snowden
+	["{item:12771}, from the Winterfall camp beside {npc:9298}"] = "",
 
 	-- Step 118: Winterfall Ritual Totem
 	-- {npc:11558} Kernda
@@ -705,15 +712,17 @@ return {
 	-- {npc:9298} Donova Snowden · {quest:5087} Winterfall Runners
 	["Step back through the tunnel to {npc:9298}: kill {quest:5087} along the road outside her camp and hand the crate straight back.\nCareful: Turning in {quest:5087} spawns three or four level 56-57 Winterfall ambushers: mount up or slip aside as they spawn."] = "",
 
-	-- Step 130: Shadow Hold: Rakaiah and A Final Blow
-	-- {area:1770} Shadow Hold · {npc:9518} Rakaiah · {quest:5242} A Final Blow
-	["{area:1770}: {npc:9518} and {quest:5242}"] = "",
-	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1770} Shadow Hold · {npc:9518} Rakaiah · {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan
-	["Ride back through {area:1769} into {zone:1448} and south into {area:1770}: kill {npc:9518} (56) beside Trey Lightforge's remains, then continue into the deepest chamber for {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57). Clear nearby cultists first."] = "",
+	-- Step 130: Shadow Hold: Rakaiah
+	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1770} Shadow Hold · {npc:9518} Rakaiah
+	["Ride back through {area:1769} into {zone:1448} and south into {area:1770}: kill {npc:9518} (56) beside Trey Lightforge's remains before continuing into the deepest chamber. Clear nearby cultists first."] = "",
 	-- {npc:9518} Rakaiah
 	["{npc:9518}, below ground"] = "{npc:9518}, под землей",
 	-- {npc:11020} Remains of Trey Lightforge
 	["{npc:11020}, below ground"] = "{npc:11020}, под землей",
+
+	-- Step 132: Shadow Hold: A Final Blow
+	-- {area:1770} Shadow Hold · {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan
+	["Continue into {area:1770}'s deepest chamber for {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57). Clear nearby cultists first."] = "",
 	-- {npc:9861} Moora
 	["{npc:9861}, below ground"] = "{npc:9861}, под землей",
 	-- {npc:9860} Salia
@@ -721,17 +730,21 @@ return {
 	-- {npc:9517} Shadow Lord Fel'dan
 	["{npc:9517}; below ground"] = "{npc:9517}; под землёй",
 
-	-- Step 132: The Emerald Sanctuary
-	-- {area:2479} Emerald Sanctuary
-	["The {area:2479}"] = "",
-	-- {zone:1448} Felwood · {area:1770} Shadow Hold · {area:2618} Jadefire Run
-	["Hand in {zone:1448}'s {area:1770} quests before clearing {area:2618}."] = "",
+	-- Step 133: The Emerald Sanctuary: Greta Mosshoof
+	-- {area:2479} Emerald Sanctuary · {npc:10922} Greta Mosshoof
+	["The {area:2479}: {npc:10922}"] = "",
+	-- {quest:5242} A Final Blow · {area:2618} Jadefire Run
+	["Hand in {quest:5242} before clearing {area:2618}."] = "",
 
-	-- Step 133: Jadefire Run
+	-- Step 134: The Emerald Sanctuary: Jessir Moonbow
+	-- {area:2479} Emerald Sanctuary · {npc:11019} Jessir Moonbow
+	["The {area:2479}: {npc:11019}"] = "",
+
+	-- Step 135: Jadefire Run
 	-- {area:2479} Emerald Sanctuary · {area:2618} Jadefire Run · {npc:10648} Xavaric · {quest:939} Flute of Xavaric · {item:11674} Jadefire Felbind
 	["Ride north-west from the {area:2479} to {area:2618} for {npc:10648} (55) and any remaining satyrs; loot the {quest:939} from {npc:10648} and take his quest while clearing satyrs for {item:11674}."] = "",
 
-	-- Step 134: The Emerald Sanctuary: Further Corruption
+	-- Step 136: The Emerald Sanctuary: Further Corruption
 	-- {area:2479} Emerald Sanctuary · {quest:4906} Further Corruption
 	["The {area:2479}: {quest:4906}"] = "",
 	-- {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {quest:4441} Felbound Ancients · {zone:1457} Darnassus
@@ -741,13 +754,24 @@ return {
 	-- {quest:4441} Felbound Ancients · {zone:1457} Darnassus
 	["{quest:4441}: fill the vial at the Temple of the Moon in {zone:1457}"] = "",
 
-	-- Step 135: Fly to Rut'theran Village
+	-- Step 137: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "Летите сюда: {area:702}",
-	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {zone:1457} Darnassus · {area:2255} Everlook · {zone:2482} Mount Hyjal
-	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins before hearthing straight back to {area:2255} for {zone:2482}."] = "",
+	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7916} Erelas Ambersky · {quest:4441} Felbound Ancients · {area:2255} Everlook · {zone:2482} Mount Hyjal
+	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather
+	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins (and {npc:7916} if you collected Moontouched Feathers late), before flying back to {area:415} for {quest:4441} (if you carry it) and returning to {area:2255} for {zone:2482}."] = "",
 
-	-- Step 137: Gracina Spiritmight: Calm Before the Storm
+	-- Step 138: Erelas Ambersky: Moontouched Wildkin
+	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla · {area:2255} Everlook · {zone:2482} Mount Hyjal
+	["If you picked up {quest:978} late, hand the feathers to {npc:7916} beside the flight master and take {quest:979} for {area:2255}'s stop before {zone:2482}."] = "",
+
+	-- Step 139: Erelas Ambersky: Find Ranshalla (late catch-up)
+	-- {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla
+	["{npc:7916}: {quest:979} (late catch-up)"] = "",
+	-- {quest:978} Moontouched Wildkin · {quest:979} Find Ranshalla · {npc:7916} Erelas Ambersky
+	["{quest:978} is already handed in: take {quest:979} from {npc:7916} beside the flight master."] = "",
+
+	-- Step 141: Gracina Spiritmight: Calm Before the Storm
 	-- {npc:7740} Gracina Spiritmight · {npc:9116} Eridan Bluewind · {npc:4155} Idriana · {zone:1457} Darnassus
 	["{npc:7740} stands in the Temple of the Moon; dip {npc:9116}'s vial in the moonwell beside her, then take {npc:4155}'s hand-in at the {zone:1457} bank just north of the temple."] = "",
 	-- {item:5646} Vial of Blessed Water
@@ -755,11 +779,11 @@ return {
 	-- {npc:4155} Idriana · {zone:1457} Darnassus
 	["{npc:4155}, {zone:1457} bank"] = "",
 
-	-- Step 139: Mathrengyl Bearwalker
+	-- Step 143: Mathrengyl Bearwalker
 	-- {npc:4217} Mathrengyl Bearwalker
 	["{npc:4217}, upstairs"] = "{npc:4217}, наверху",
 
-	-- Step 140: Fly to Astranaar: Felbound Ancients
+	-- Step 144: Fly to Astranaar: Felbound Ancients
 	-- {area:415} Astranaar · {quest:4441} Felbound Ancients
 	["Fly to {area:415}: {quest:4441}"] = "",
 	-- {area:702} Rut'theran Village · {area:415} Astranaar · {area:2479} Emerald Sanctuary · {quest:4441} Felbound Ancients · {quest:4442} Purified! · {area:2255} Everlook
@@ -767,15 +791,27 @@ return {
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "Распорядитель полетов: {area:702}",
 
-	-- Step 141: Eridan Bluewind: Purified!
+	-- Step 145: Eridan Bluewind: Purified!
 	-- {npc:9116} Eridan Bluewind · {quest:4261} Ancient Spirit · {zone:1448} Felwood · {npc:3848} Kayneth Stillwind · {zone:1440} Ashenvale
 	["{npc:9116}'s next task, {quest:4261}, escorts Arei across {zone:1448} and turns in to {npc:3848} in {zone:1440}: skip it."] = "",
 
-	-- Step 142: Return to Everlook
+	-- Step 146: Return to Everlook
 	-- {area:2255} Everlook
 	["Return to {area:2255}"] = "",
 	-- {area:2255} Everlook · {area:702} Rut'theran Village · {zone:2482} Mount Hyjal
 	["Hearth back to {area:2255} (or fly from {area:702}) to enter {zone:2482} at 57.3+."] = "",
+
+	-- Step 147: Ranshalla (late catch-up)
+	-- {npc:10300} Ranshalla
+	["{npc:10300} (late catch-up)"] = "",
+	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {area:702} Rut'theran Village · {npc:10300} Ranshalla · {area:2245} Mazthoril · {zone:2482} Mount Hyjal · {quest:4901} Guardians of the Altar · {area:2250} Owl Wing Thicket
+	["If you just handed {quest:978} to {npc:7916} at {area:702}, ride south to {npc:10300}'s campfire at {area:2245} before {zone:2482}. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "",
+
+	-- Step 148: Escort Ranshalla (late catch-up)
+	-- {npc:10300} Ranshalla
+	["Escort {npc:10300} (late catch-up)"] = "",
+	-- {npc:10300} Ranshalla · {area:2250} Owl Wing Thicket · {object:177404} Altar of Elune (no name in this language: may be words) · {area:2255} Everlook · {zone:2482} Mount Hyjal
+	["Escort {npc:10300} into {area:2250} to light the five braziers at the {object:177404}, then return north to {area:2255} for {zone:2482}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["After the farm's keys: the {object:177289} stands just south-west of the farmhouse, and its Cauldron Lord beside it carries the key."] = "После ключей фермы: {object:177289} стоит чуть к юго-западу от фермерского дома, а ключ у его повелителя котла рядом.",
@@ -916,6 +952,7 @@ return {
 	-- ["{item:11478}; below ground"] = "{item:11478}; под землей",
 	-- ["{item:11479}; below ground"] = "{item:11479}; под землей",
 	-- ["{item:11480}; below ground"] = "{item:11480}; под землей",
+	-- ["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}: убивайте, надев {item:12846}",
 	-- ["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}: убивайте, надев {quest:5401}",
 	-- ["{item:12954} lies in the town hall of {area:190}, west of {npc:1855}: the Scarlet guards stand close together."] = "{item:12954} лежит в ратуше ({area:190}) к западу от {npc:1855}: стражи Алого ордена стоят плотно.",
 	-- ["{item:12955} lies east of the barn at {area:201}."] = "{item:12955} лежит к востоку от амбара ({area:201}).",

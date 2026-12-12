@@ -575,11 +575,15 @@ return {
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers (no name in this language: may be words)
 	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
 
-	-- Step 114: Ironforge
+	-- Step 114: Gerrig Bonegrip
+	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern · {object:32362} Mystic Ward (no name in this language: may be words)
+	["{npc:2786} stands in the {object:32383}, west of the {object:32362}."] = "",
+
+	-- Step 115: Ironforge
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453} hat keinen Schamanenlehrer",
 
-	-- Step 116: Riding at 40
+	-- Step 117: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97018}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:4772} lehrt Zwerge in {area:803}, östlich von {area:131} an der Straße nach {zone:1432}, neben den Widdern von {npc:1261}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- {quest:97018} Learning to Ride
@@ -587,19 +591,19 @@ return {
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: andere Farben, 20g",
 
-	-- Step 117: Learning to Ride to Veron Amberstill
+	-- Step 118: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
 	["{quest:97018} to {npc:1261}"] = "{quest:97018} zu {npc:1261}",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
 	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "{npc:1261} nimmt {quest:97018} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Widder kostenlos.",
 
-	-- Step 118: Your free ram
+	-- Step 119: Your free ram
 	["Your free ram"] = "Dein kostenloser Widder",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
 	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:97017} von {npc:1261}: Sprich mit jedem ausgestellten Widder, geh dann zu {npc:1261} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",
 	["pick your ram"] = "wähle deinen Widder aus",
 
-	-- Step 120: Riding at 40
+	-- Step 121: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "Mit 40 und 100 Gold kannst du reiten lernen, und dein erstes Reittier ist kostenlos: Nimm beim Training die Quest des Lehrers, {quest:97188}, dann die Reittierquest an den Ställen neben dem Lehrer. {npc:7954} lehrt Gnome in {area:189}, gleich östlich von {area:131}, neben den Roboschreitern von {npc:7955}. In Forever kann womöglich jedes Volk bei jedem Reitlehrer lernen (unbestätigt), aber nur der Lehrer und die Ställe deines eigenen Volkes geben das kostenlose erste Reittier. Sammelobjekte, Reittiere · Stufe 40 listet alle Farben.",
 	-- {quest:97188} Learning to Ride
@@ -607,13 +611,13 @@ return {
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: andere Farben, 20g",
 
-	-- Step 121: Learning to Ride to Milli Featherwhistle
+	-- Step 122: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
 	["{quest:97188} to {npc:7955}"] = "{quest:97188} zu {npc:7955}",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
 	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "{npc:7955} nimmt {quest:97188} an, sobald du trainiert hast, und gibt dir über die nächste Quest deinen ersten Roboschreiter kostenlos.",
 
-	-- Step 122: Your free mechanostrider
+	-- Step 123: Your free mechanostrider
 	["Your free mechanostrider"] = "Dein kostenloser Roboschreiter",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
 	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "{quest:97046} von {npc:7955}: Sprich mit jedem ausgestellten Roboschreiter, geh dann zu {npc:7955} zurück und wähle den aus, der dir als Belohnung gefällt. Er ist kostenlos, ein erstes Reittier pro Charakter.",

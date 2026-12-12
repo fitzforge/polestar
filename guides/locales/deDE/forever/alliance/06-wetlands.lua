@@ -262,8 +262,9 @@ return {
 	["Over the {area:880}: the Dark Irons' cache of explosives sits by its Arathi end.\nCareful: Dark Iron Shadowcasters (31-32) and Bombardiers (30-31), who fight from range, and a Supplier (31-32) stand within 15-25 yards of the cache: pull them one at a time to the bridge before you touch it."] = "Jenseits von {area:880}: Das Sprengstoffversteck der Dunkeleisen liegt an dessen Arathi-Ende.\nVorsicht: Dunkeleisen-Schattenwirker (31-32) und Bombardiere (30-31), die aus der Distanz kämpfen, sowie ein Versorger (31-32) stehen innerhalb von 15-25 Metern um das Versteck: Ziehe sie einzeln zur Brücke, bevor du es berührst.",
 
 	-- Step 47: Waterlogged Envelope
-	-- {item:4433} Waterlogged Envelope · {npc:2695} Sara Balloo · {zone:1455} Ironforge
-	["In the river under the Arathi end of the span, a {item:4433} lies on the bottom: {npc:2695} in {zone:1455}, at the end of this guide, takes it."] = "Im Fluss unter dem Arathi-Ende der Brücke liegt ein {item:4433} am Boden: {npc:2695} in {zone:1455}, am Ende dieser Besichtigung, nimmt es.",
+	-- {area:880} Thandol Span · {item:4433} Waterlogged Envelope · {npc:2695} Sara Balloo · {zone:1455} Ironforge
+	-- plural, as words: Dark Iron Saboteurs = {npc:1052} Dark Iron Saboteur
+	["Drop off the {area:880} into the river under its Arathi end for the {item:4433} lying on the bottom ({npc:2695} in {zone:1455} takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them."] = "",
 	["Underwater"] = "Unter Wasser",
 
 	-- Step 48: Rhag Garmason again
@@ -731,6 +732,7 @@ return {
 	-- ["From {area:442}'s flight master, a short flight over the water to {area:702}."] = "Vom Flugmeister von {area:442} ein kurzer Flug über das Wasser zu {area:702}.",
 	-- ["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road: {npc:2104} stands on the top floor of {area:2103}, {npc:1217} in the {area:2104} south of it, {npc:2094} by the docks on the way to the boat."] = "Nutze den Ruhestein zurück nach {area:150}, wenn du im {area:2104} gebunden bist, oder geh die Straße nach Westen: {npc:2104} steht im obersten Stockwerk von {area:2103}, {npc:1217} im {area:2104} südlich davon, {npc:2094} bei den Docks auf dem Weg zum Boot.",
 	-- ["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road: {npc:2104} stands on the top floor of {area:2103}, {npc:2094} by the docks on the way to the boat."] = "Nutze den Ruhestein zurück nach {area:150}, wenn du in {area:2104} gebunden bist, oder geh die Straße nach Westen: {npc:2104} steht im obersten Stockwerk von {area:2103}, {npc:2094} bei den Docks auf dem Weg zum Boot.",
+	-- ["In the river under the Arathi end of the span, a {item:4433} lies on the bottom: {npc:2695} in {zone:1455}, at the end of this guide, takes it."] = "Im Fluss unter dem Arathi-Ende der Brücke liegt ein {item:4433} am Boden: {npc:2695} in {zone:1455}, am Ende dieser Besichtigung, nimmt es.",
 	-- ["Razormaw Incisors: from the raptors by the {area:1038}, on the {zone:1437} loop of 30-40/01-hillsbrad-foothills"] = "Razormaw Incisors: von den Raptoren beim {area:1038}, auf der Runde durch {zone:1437} in 30-40/01-hillsbrad-foothills",
 	-- ["South from {npc:3987}'s camp to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "Von {npc:3987}s Lager nach Süden nach {area:415}: {npc:3691} im Gasthaus, der Flugmeister am Westende.",
 	-- ["South-east along the road to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "Nach Südosten entlang der Straße nach {area:415}: {npc:3691} im Gasthaus, der Flugmeister am Westende.",

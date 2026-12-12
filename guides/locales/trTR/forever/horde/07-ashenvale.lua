@@ -448,15 +448,21 @@ return {
 	-- {npc:12676} Sharptalon · {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
 	["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "",
 
-	-- Step 98: Splintertree Post
+	-- Step 98: Fly to Splintertree Post: Sharptalon's Claw
+	-- {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
+	["Fly to {area:431}: {quest:2}"] = "",
+	-- {quest:2} Sharptalon's Claw · {area:431} Splintertree Post · {npc:12696} Senani Thunderheart
+	["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "",
+
+	-- Step 99: Splintertree Post
 	-- {npc:12696} Senani Thunderheart
 	["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "",
 
-	-- Step 99: Fly to Camp Taurajo
+	-- Step 100: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample
 	["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "",
 
-	-- Step 100: Tatternack Steelforge
+	-- Step 101: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
 	["{npc:3433} takes the ore sample beside the flight master. The next guide flies on from here."] = "{npc:3433}, uçuş ustasının yanında cevher örneğini alır. Sonraki rehber buradan uçar.",
 

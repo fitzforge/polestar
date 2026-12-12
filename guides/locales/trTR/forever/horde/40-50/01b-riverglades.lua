@@ -59,8 +59,6 @@ return {
 	["{npc:256418}: Aggro'gosh's report from {object:3202}, if you carry it"] = "{npc:256418}: üzerindeyse {object:3202}'dan Aggro'gosh'un raporu",
 	-- {npc:255993} Grakna
 	["{npc:255993}, in the middle of the fort"] = "{npc:255993}, kalenin ortasında",
-	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
-	["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033} görevi, {zone:1444} rehberinde {area:1099} kampındaki {npc:8115} için",
 
 	-- Step 9: Krom'rosh
 	-- {npc:256418} Krom'rosh
@@ -132,6 +130,9 @@ return {
 	-- Step 27: Rog'mar
 	-- {area:16743} Rog'mar · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
 	["Back to {area:16743}, where your Hearthstone is set: {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "Hearthstone'unun bağlı olduğu {area:16743}'a dön: önce kalenin batı tarafındaki {npc:263190}, sonra kaleden doğuya geçerken {npc:256418}, ocak ateşinin yanındaki {npc:256655}, {npc:256657} ve {npc:258031}.",
+	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
+	-- was: ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033} görevi, {zone:1444} rehberinde {area:1099} kampındaki {npc:8115} için"
+	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "",
 	-- {npc:256655} Gorg
 	["{npc:256655}, by the cook fire"] = "{npc:256655}, ocak ateşinin yanında",
 	-- {quest:93976} The Goblin Trader · {npc:255897} Friz Frazzlespark · {area:16727} Powderfuse Port
@@ -487,8 +488,8 @@ return {
 	["East along the road to {npc:2921}: his Greater Rock Elementals (42-44) wait in the same south-western hills as {npc:2944}."] = "",
 
 	-- Step 104: Boss Tho'grun
-	-- {area:340} Kargath · {npc:2944} Boss Tho'grun · {area:3} Badlands · {npc:269756} Malevolent Mirage
-	["Ride south from {area:340}: {npc:2944} (41-42) camps at the foot of the ridge in the south-western {area:3}. Watch for {npc:269756} (level 42 elite) wandering the nearby flats."] = "",
+	-- {npc:2944} Boss Tho'grun · {area:3} Badlands · {area:342} Camp Boff · {npc:269756} Malevolent Mirage
+	["{npc:2944} (41-42) does not stay in one spot: he walks a long loop across the southern {area:3} with his guards, from {area:342} in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for {npc:269756} (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern {area:3}."] = "",
 	-- {item:4640} Sign of the Earth · {npc:2944} Boss Tho'grun
 	["{item:4640}, from {npc:2944}"] = "",
 
@@ -527,5 +528,6 @@ return {
 	-- ["on board, at the arrow"] = "gemide, okun olduğu yerde",
 	-- ["{npc:255897}: {quest:95296}, for {npc:260405} at {area:977} in the {zone:1444} & {zone:1446} guide"] = "{npc:255897}: {quest:95296} görevi, {zone:1444} ve {zone:1446} rehberinde {area:977}'taki {npc:260405} için",
 	-- ["{npc:257058}'s {item:265808} bushes grow on these slopes among the raiders' powder kegs, the last one a little to the north."] = "{npc:257058}'ın {item:265808} çalıları bu yamaçlarda, akıncıların barut fıçılarının arasında yetişiyor; sonuncusu biraz kuzeyde.",
+	-- ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033} görevi, {zone:1444} rehberinde {area:1099} kampındaki {npc:8115} için",
 	-- ["{quest:95267}: a big beast in the shallows south-west of the port, near {npc:257001}, the elite"] = "{quest:95267}: limanın güneybatısındaki sığ sularda, elit {npc:257001} yakınında büyük bir canavar",
 }

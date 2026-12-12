@@ -262,8 +262,9 @@ return {
 	["Over the {area:880}: the Dark Irons' cache of explosives sits by its Arathi end.\nCareful: Dark Iron Shadowcasters (31-32) and Bombardiers (30-31), who fight from range, and a Supplier (31-32) stand within 15-25 yards of the cache: pull them one at a time to the bridge before you touch it."] = "{area:880}'in üzerinden geç: Dark Iron'ların patlayıcı deposu köprünün Arathi ucunda duruyor.\nDikkat: Uzaktan dövüşen Dark Iron Shadowcasters (31-32) ve Bombardiers (30-31) ile bir Supplier (31-32) deponun 15-25 yard yakınında duruyor: depoya dokunmadan önce onları tek tek köprüye çek.",
 
 	-- Step 47: Waterlogged Envelope
-	-- {item:4433} Waterlogged Envelope · {npc:2695} Sara Balloo · {zone:1455} Ironforge
-	["In the river under the Arathi end of the span, a {item:4433} lies on the bottom: {npc:2695} in {zone:1455}, at the end of this guide, takes it."] = "Köprünün Arathi ucunun altında, nehrin dibinde bir {item:4433} yatıyor: bunu bu rehberin sonunda {zone:1455}'daki {npc:2695} teslim alır.",
+	-- {area:880} Thandol Span · {item:4433} Waterlogged Envelope · {npc:2695} Sara Balloo · {zone:1455} Ironforge
+	-- plural, as words: Dark Iron Saboteurs = {npc:1052} Dark Iron Saboteur
+	["Drop off the {area:880} into the river under its Arathi end for the {item:4433} lying on the bottom ({npc:2695} in {zone:1455} takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them."] = "",
 	["Underwater"] = "Su altında",
 
 	-- Step 48: Rhag Garmason again
@@ -725,6 +726,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back through the portal to {area:702} and fly to {area:442} for the boat."] = "Portaldan {area:702}'e geri dön ve gemiye binmek için {area:442}'e uç.",
 	-- ["From {area:442}'s flight master, a short flight over the water to {area:702}."] = "{area:442}'in uçuş ustasından suyun üzerinden {area:702}'e kısa bir uçuş.",
+	-- ["In the river under the Arathi end of the span, a {item:4433} lies on the bottom: {npc:2695} in {zone:1455}, at the end of this guide, takes it."] = "Köprünün Arathi ucunun altında, nehrin dibinde bir {item:4433} yatıyor: bunu bu rehberin sonunda {zone:1455}'daki {npc:2695} teslim alır.",
 	-- ["The relics lie in the dig itself. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it.\nGoaz Warders (elite, 32) stand among the relics and the {object:331}: work around them; don't pull them."] = "Kalıntılar kazının kendisinde. Büyük bir Razormaw olan {npc:1353}, hemen batısındaki raptor vadisinde dolaşıyor.\nGoaz Warders (elit, 32) kalıntıların ve {object:331}'un arasında duruyor: etraflarından dolaş, onları çekme.",
 	-- ["Through the pink portal at {area:702}, up into {zone:1457}."] = "{area:702}'deki pembe portaldan geçip yukarı, {zone:1457}'a çık.",
 	-- ["{item:5520}, in {object:19877}"] = "{item:5520}, {object:19877}'da",

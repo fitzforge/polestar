@@ -194,11 +194,15 @@ return {
 	-- {npc:5395} Felgur Twocuts · {quest:1362} The Kolkar of Desolace · {quest:1365} Khan Dez'hepah
 	["{npc:5395}: {quest:1362} (hand in before taking {quest:1365})"] = "",
 
-	-- Step 35: Ghost Walker Post
-	-- {area:597} Ghost Walker Post · {npc:11259} Nataka Longhorn · {npc:5395} Felgur Twocuts · {npc:5412} Gurda Wildmane
-	["East along the road to {area:597}. {npc:11259} stands up on the rise; {npc:5395} and {npc:5412} stand side by side in the post."] = "",
+	-- Step 35: Nataka Longhorn: Family Tree
+	-- {npc:11259} Nataka Longhorn · {area:597} Ghost Walker Post · {npc:10537} Cliffwatcher Longhorn · {quest:5361} Family Tree
+	["{npc:11259} stands up on the rise at {area:597}: hand her {npc:10537}'s {quest:5361} if you took it at 32+."] = "",
 	-- {npc:11259} Nataka Longhorn · {quest:5361} Family Tree · {area:484} Freewind Post
 	["{npc:11259}: {quest:5361} from {area:484}"] = "",
+
+	-- Step 36: Ghost Walker Post
+	-- {area:597} Ghost Walker Post · {npc:11259} Nataka Longhorn · {npc:5395} Felgur Twocuts · {npc:5412} Gurda Wildmane
+	["East along the road to {area:597}. {npc:11259} stands up on the rise; {npc:5395} and {npc:5412} stand side by side in the post."] = "",
 	-- {npc:11259} Nataka Longhorn · {quest:5386} Catch of the Day
 	["{npc:11259}: {quest:5386}, picked up on the Shadowprey stop"] = "",
 	-- {npc:5395} Felgur Twocuts · {quest:1365} Khan Dez'hepah · {area:609} Kolkar Village
@@ -206,11 +210,11 @@ return {
 	-- {npc:5412} Gurda Wildmane
 	["{npc:5412}: totems drop from the Magram centaurs on the southern loop"] = "",
 
-	-- Step 36: Scrabblescrew's Camp
+	-- Step 37: Scrabblescrew's Camp
 	-- {area:597} Ghost Walker Post · {npc:11596} Smeed Scrabblescrew · {quest:5561} Kodo Roundup · {area:596} Kodo Graveyard
 	["Just south-east of {area:597} along the road: {npc:11596}'s {quest:5561} pairs cleanly with the {area:596} stop on the southern loop."] = "",
 
-	-- Step 37: Ghost Walker Post: The Corrupter
+	-- Step 38: Ghost Walker Post: The Corrupter
 	-- {npc:4498} Maurin Bonesplitter · {zone:1443} Desolace · {area:598} Sar'theris Strand
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
 	["If you did not take {npc:4498}'s next Corrupter quest on the earlier {zone:1443} visit, pick it up now for the Slitherblade Oracles along {area:598}."] = "",
@@ -218,50 +222,55 @@ return {
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
 	["{npc:4498}: {item:6442} from Slitherblade Oracles"] = "",
 
-	-- Step 38: Kormek's Hut
+	-- Step 39: Kormek's Hut
 	-- {area:2407} Kormek's Hut · {npc:11438} Bibbly F'utzbuckle · {object:176751} Kodo Bones · {area:596} Kodo Graveyard
 	["North-east up the road to {area:2407}: {npc:11438} stands outside the hut. His ten {object:176751} lie in the {area:596}, picked up on the way back on the southern loop."] = "",
 
-	-- Step 39: Sargeron
+	-- Step 40: Sargeron
 	-- {area:2407} Kormek's Hut · {area:603} Sargeron
 	["North-east from {area:2407} to {area:603}, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind."] = "",
 
-	-- Step 40: Khan Dez'hepah
+	-- Step 41: Khan Dez'hepah
 	-- {area:609} Kolkar Village · {quest:1365} Khan Dez'hepah
 	-- plural, as words: Kolkar Battle Lords = {npc:4636} Kolkar Battle Lord
 	["South to {area:609}. {quest:1365} (35) walks among the tents on the east side with Kolkar Battle Lords (32-33): clear around him, then pull him alone."] = "",
 
-	-- Step 41: Sar'theris Strand
-	-- {area:598} Sar'theris Strand · {npc:4498} Maurin Bonesplitter · {item:6442} Oracle Crystal · {npc:11863} Azore Aldamort · {item:15803} Book of the Ancients · {npc:12369} Lord Kragaru
-	-- plural, as words: Slitherblade Myrmidons = {npc:4714} Slitherblade Myrmidon · Deepstrider Searchers = {npc:4687} Deepstrider Searcher · Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["West to the coast at {area:598}: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water), and Slitherblade Oracles (34-35) around the northern cove for {npc:4498}'s {item:6442}. {npc:11863}'s {item:15803} ({npc:12369} 38) waits until the end of the southern loop at 37+."] = "",
+	-- Step 42: Sar'theris Strand
+	-- {area:598} Sar'theris Strand
+	-- plural, as words: Slitherblade Myrmidons = {npc:4714} Slitherblade Myrmidon · Deepstrider Searchers = {npc:4687} Deepstrider Searcher
+	["West to the coast at {area:598}: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water)."] = "",
+
+	-- Step 43: Sar'theris Strand: Oracle Crystal
+	-- {item:6442} Oracle Crystal · {npc:4498} Maurin Bonesplitter
+	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
+	["Slitherblade Oracles (34-35) around the northern cove drop the {item:6442} for {npc:4498}."] = "",
 	-- {item:6442} Oracle Crystal
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
 	["{item:6442}, from Slitherblade Oracles"] = "",
 
-	-- Step 42: Shadowprey Village
+	-- Step 44: Shadowprey Village
 	-- {npc:268705} Aka'rai · {npc:12340} Drulzegar Skraghook · {npc:11317} Jinar'Zillen · {item:13546} Bloodbelly Fish · {npc:11259} Nataka Longhorn
 	["South down the coast to Shadowprey: {npc:268705} first on the path into the village; {npc:12340} takes the naga; {npc:11317} on the piers gives you two {item:13546} for {npc:11259} (either buy them from him or trade shellfish from the traps off the pier)."] = "",
 	-- {npc:11317} Jinar'Zillen
 	["{npc:11317}, on the Shadowprey pier"] = "",
 
-	-- Step 43: Ghost Walker Post
-	-- {area:597} Ghost Walker Post · {npc:11259} Nataka Longhorn · {npc:4498} Maurin Bonesplitter · {npc:5395} Felgur Twocuts · {area:596} Kodo Graveyard
-	["East along the road to {area:597} to hand in {npc:11259}, {npc:4498} and {npc:5395}'s quests before looping south to the {area:596}."] = "",
+	-- Step 45: Ghost Walker Post
+	-- {area:597} Ghost Walker Post · {npc:11259} Nataka Longhorn · {npc:5395} Felgur Twocuts · {area:596} Kodo Graveyard
+	["East along the road to {area:597} to hand in {npc:11259} and {npc:5395}'s quests before looping south to the {area:596}."] = "",
 	-- {npc:5395} Felgur Twocuts · {quest:1366} Centaur Bounty
 	["{npc:5395}: {quest:1366}, from the Magram centaurs next"] = "",
 
-	-- Step 44: Ghost Walker Post: The Corrupter
+	-- Step 47: Ghost Walker Post: The Corrupter
 	-- {item:6442} Oracle Crystal · {npc:4498} Maurin Bonesplitter · {npc:5641} Takata Steelblade
 	["If you already handed the {item:6442} to {npc:4498}, take his follow-up for {npc:5641} beside him."] = "",
 
-	-- Step 45: Kodo Graveyard: Bone Collector
+	-- Step 48: Kodo Graveyard: Bone Collector
 	-- {area:596} Kodo Graveyard · {object:176751} Kodo Bones
 	["South-west to the {area:596}: pick up ten {object:176751} from the skeletons (leave the glowing Kodo Skulls alone)."] = "",
 	-- {object:176751} Kodo Bones
 	["{object:176751} on the ground"] = "",
 
-	-- Step 46: Kodo Graveyard: Kodo Roundup
+	-- Step 49: Kodo Graveyard: Kodo Roundup
 	-- {npc:4702} Ancient Kodo · {npc:11596} Smeed Scrabblescrew · {item:13892} Kodo Kombobulator · {npc:11521} Kodo Apparition
 	-- plural, as words: Carrion Horrors = {npc:4695} Carrion Horror
 	["Tame an Aged, Dying or {npc:4702} along the graveyard's northern edge (away from the level 35-37 Carrion Horrors further south) with {npc:11596}'s {item:13892} and walk the tamed kodo back to {npc:11596}. At his camp, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: leave the kodo skulls on the ground alone: opening one raises a {npc:11521} (37-38) that hits hard."] = "",
@@ -270,15 +279,15 @@ return {
 	-- {npc:11596} Smeed Scrabblescrew
 	["the tamed kodo, at {npc:11596}'s camp: talk to it, five times"] = "",
 
-	-- Step 48: Kormek's Hut
+	-- Step 51: Kormek's Hut
 	-- {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
 	["Short walk north-east to {npc:11438} at {area:2407}."] = "",
 
-	-- Step 49: Bodyguard for Hire
-	-- {area:2407} Kormek's Hut · {npc:11625} Cork Gizelton · {area:609} Kolkar Village · {area:2617} Scrabblescrew's Camp · {npc:11596} Smeed Scrabblescrew
-	["Just west of {area:2407} (60.3,38.2), {npc:11625}'s caravan leaves south past {area:609} to {area:2617}: escort it for {npc:11596}."] = "",
+	-- Step 52: Bodyguard for Hire
+	-- {npc:11625} Cork Gizelton · {zone:1443} Desolace · {quest:5821} Bodyguard for Hire · {area:2407} Kormek's Hut · {area:609} Kolkar Village · {area:2617} Scrabblescrew's Camp
+	["{npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (just west of {area:2407} around 60.3,38.2) before heading south past {area:609} to {area:2617}. Join the escort if the caravan is waiting there; otherwise skip this escort rather than waiting for the next loop."] = "",
 
-	-- Step 50: Valley of Spears
+	-- Step 53: Valley of Spears
 	-- {area:596} Kodo Graveyard · {area:607} Valley of Spears · {quest:93225} Carved Centaur Totems · {npc:5402} Khan Hratha
 	-- plural, as words: Maraudine Wranglers = {npc:4655} Maraudine Wrangler · Centaur Ears = {item:6067} Centaur Ear · Rock Worms = {npc:11788} Rock Worm
 	["West past the {area:596}, work the Maraudine Wranglers and Scouts (36-38) strictly along the eastern edge of the {area:607} (34.5,56.7 to 35.3,53.6) for {quest:93225} and Centaur Ears, well clear of the dense deeper camps, {npc:5402} and the Rock Worms (41-42, elite) further north-west."] = "",
@@ -287,11 +296,11 @@ return {
 	-- {item:6067} Centaur Ear
 	["{item:6067}, eastern edge Wranglers & Scouts"] = "",
 
-	-- Step 51: Ghost Walker Post
+	-- Step 54: Ghost Walker Post
 	-- {area:597} Ghost Walker Post
 	["Back east to {area:597} to hand in the ears and totems before hearthing to Shadowprey."] = "",
 
-	-- Step 52: Thunder Bluff
+	-- Step 55: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:4926} Krog · {object:20992} Black Shield · {npc:4943} Mosarn · {area:1639} Elder Rise
 	["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise) and Druid training on {area:1639}."] = "",
 	-- {area:2408} Shadowprey Village
@@ -299,48 +308,48 @@ return {
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1205} Deadmire · {zone:1445} Dustwallow Marsh
 	["{npc:3441}, {area:1641}: {quest:1205} in {zone:1445}, killed on 40-50/03"] = "",
 
-	-- Step 53: Crossroads
+	-- Step 56: Crossroads
 	["Crossroads"] = "",
 	-- {zone:1456} Thunder Bluff · {npc:3428} Korran
 	["Fly east from {zone:1456} to the Crossroads: {npc:3428} stands beside the flight master."] = "",
 	-- {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
 	["for {npc:4485} in {zone:1454}, next"] = "",
 
-	-- Step 54: Fly to Ratchet for Fray Island
+	-- Step 57: Fly to Ratchet for Fray Island
 	-- {area:392} Ratchet · {area:720} Fray Island
 	["Fly to {area:392} for {area:720}"] = "",
 	-- {area:392} Ratchet · {area:720} Fray Island · {spell:2458} Berserker Stance
 	["Fly to {area:392} for {area:720} and {spell:2458}."] = "",
 
-	-- Step 55: Ratchet
+	-- Step 58: Ratchet
 	-- {area:392} Ratchet · {npc:3446} Mebok Mizzyrix
 	["Fly to {area:392}: {npc:3446} stands below Gazlowe's house towards the docks."] = "",
 
-	-- Step 56: The Affray
+	-- Step 59: The Affray
 	-- {area:392} Ratchet · {area:720} Fray Island · {npc:6236} Klannoc Macleod · {npc:6238} Big Will
 	["Head south along the coast from {area:392} to {area:720}. {npc:6236} stands by the arena: step on the grate to start the fight; the challengers come one at a time, then {npc:6238} (33)."] = "",
 
-	-- Step 57: Fly to Orgrimmar
+	-- Step 60: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "{area:1637}(으)로 날아가기",
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}."] = "",
 
-	-- Step 58: Belgrom Rockmaul
+	-- Step 61: Belgrom Rockmaul
 	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor
 	["{npc:4485} stands in the {object:172958}."] = "{npc:4485}은(는) {object:172958}에 서 있습니다.",
 
-	-- Step 59: Nogg
+	-- Step 62: Nogg
 	-- {npc:3412} Nogg · {object:172958} Valley of Honor · {npc:4485} Belgrom Rockmaul · {quest:2841} Rig Wars · {area:133} Gnomeregan
 	["{npc:3412}'s workshop is in the {object:172958} beside {npc:4485}: hand in {quest:2841} if you ran {area:133}."] = "",
 
-	-- Step 60: Orgrimmar trainers
+	-- Step 63: Orgrimmar trainers
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} trainers"] = "{zone:1454} 상급자",
 	-- {zone:1458} Undercity
 	["Train while you are in the city; everyone else trains in the {zone:1458}, next."] = "",
-	-- {zone:1458} Undercity
-	["The next guide takes the {zone:1458} zeppelin from the tower outside the main gate."] = "",
+	-- {object:3202} Grom'gol
+	["The next guide takes the {object:3202} zeppelin from the tower outside the main gate."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north along the coast to {area:392}'s flight master."] = "해안을 따라 북쪽으로 {area:392}의 비행 조련사에게 돌아가세요.",
