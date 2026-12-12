@@ -116,13 +116,22 @@ local function weeklyRows()
 	return out
 end
 
--- Look up just these three one-time goals, including the character's own
--- faction chain. Do not treat missing dungeon data as an unfinished chain.
+-- Look up one-time level-60 raid and dungeon keys, including the character's
+-- own faction chain. Do not treat missing dungeon data as an unfinished chain.
 local keys = {
-	{ "drakefire", "onyxias-lair", L["Drakefire Amulet"], L["Onyxia's Lair"], 16309 },
+	{ "drakefire", "onyxias-lair", L["Drakefire Amulet"], L["Onyxia's Lair"], 16309, raid = true },
+	{ "brooch", nil, L["Brooch of the Wardens"], L["The Barrow Deeps"], 277136, raid = true, map = 1452,
+		note = L["Needed for the last 3 bosses in The Barrow Deeps."] },
+	{ "skeleton", "scholomance", L["Skeleton Key"], L["Scholomance"], 13704 },
+	{ "city", "stratholme", L["Key to the City"], L["Stratholme"], 12382 },
 	{ "shadowforge", "blackrock-depths", L["Shadowforge Key"], L["Blackrock Depths"], 11000 },
 	{ "crescent", "dire-maul", L["Crescent Key"], L["Dire Maul"], 18249 },
 }
+
+local function itemCount(id, includeBank)
+	if not (C_Item and C_Item.GetItemCount or GetItemCount) then return nil end
+	return ns.Compat.GetItemCount(id, includeBank)
+end
 
 local function freshRows()
 	local D = ns.Dungeons
@@ -131,7 +140,7 @@ local function freshRows()
 	local out = {}
 	for i, k in ipairs(keys) do
 		local a
-		if loaded then
+		if loaded and k[2] then
 			for _, entry in ipairs(D.Attunements(k[2], side)) do
 				if entry.item and entry.item.id == k[5] then a = entry; break end
 			end
@@ -140,22 +149,35 @@ local function freshRows()
 		local entry = st and st.next and st.steps[st.next]
 		local dungeon = a and D.Get(k[2])
 		local pos = dungeon and dungeon.entrance
-		local status = L["Not known"]
+		local status, done, available = L["Not known"], false, not not a
 		if st then
+			done = st.done
 			status = st.done and L["Collected"] or (st.goalDone and L["Not in your bags"] or L["Not collected"])
+		elseif not k[2] then
+			local bags = itemCount(k[5], false)
+			local total = bags and itemCount(k[5], true)
+			if total then
+				available = true
+				done = total > 0
+				status = bags > 0 and L["Collected"] or (total > 0 and L["In your bank"] or L["Not collected"])
+			end
 		end
 		out[i] = {
-			key = k[1], icon = "key", group = i == 1 and L["Raid access"] or L["Dungeon keys"],
-			name = a and a.name or k[3], sub = dungeon and dungeon.name or k[4],
-			status = status, done = st and st.done, dungeon = k[2], map = pos and pos.map,
-			attune = st and not st.done and st.left > 0 and a.id, available = not not a,
-			nextStep = entry and UI.Attunements.StepWords(entry.step, entry.state),
+			key = k[1], icon = "key", group = k.raid and L["Raid access"] or L["Dungeon keys"],
+			name = a and a.name or ns.Names.Item(k[5]) or k[3], sub = dungeon and dungeon.name or k[4],
+			status = status, done = done, dungeon = k[2], map = pos and pos.map or k.map,
+			attune = st and not st.done and st.left > 0 and a.id, available = available,
+			nextStep = (entry and UI.Attunements.StepWords(entry.step, entry.state)) or k.note,
 		}
 	end
 	return out
 end
 
 local factions = {
+	{ 2765, nil, L["Guardians of Hyjal"], 2482, group = L["Raid factions"],
+		note = L["Earned through Mount Hyjal quests and Hyjal Summit."] },
+	{ 2819, nil, L["The Watchers"], 1452, group = L["Raid factions"],
+		note = L["Earned through Mount Hyjal and The Barrow Deeps."] },
 	{ 529, "argent-dawn", L["Argent Dawn"], 1422 },
 	{ 609, "cenarion-circle", L["Cenarion Circle"], 1451 },
 	{ 576, "timbermaw-hold", L["Timbermaw Hold"], 1448 },
@@ -167,13 +189,14 @@ local function repRows()
 	for i, f in ipairs(factions) do
 		local standing, value, low, high, name
 		if ns.Compat.GetFactionStanding then standing, value, low, high, name = ns.Compat.GetFactionStanding(f[1]) end
-		local id = "forever/reputation/" .. f[2]
-		local guide = ns.Guides.Get(id)
+		local id = f[2] and ("forever/reputation/" .. f[2]) or nil
+		local guide = id and ns.Guides.Get(id) or nil
 		local r = {
-			key = f[2], icon = "icon-rep", group = titles.rep, name = name or ns.Names.Faction(f[1]) or f[3],
+			key = f[2] or tostring(f[1]), icon = "icon-rep", group = f.group or L["Faction guides"],
+			name = name or ns.Names.Faction(f[1]) or f[3],
 			sub = ns.Compat.GetMapName(f[4]) or L["Reputation"], map = f[4],
 			status = ns.StandingName(standing) or L["Not known"], done = standing == 8,
-			guide = guide and id, description = guide and type(guide.why) == "string" and guide.why,
+			guide = guide and id, description = (guide and type(guide.why) == "string" and guide.why) or f.note,
 		}
 		if high and high > low then r.cur, r.max = value - low, high - low end
 		out[i] = r
@@ -449,10 +472,10 @@ local function paintPane(r)
 		elseif page == "fresh" then
 			line(r.sub)
 			line(r.nextStep, "body", "quest")
-			if not r.available then line(L["Dungeons need the Codex"], "note", "textDim") end
+			if not r.available and r.dungeon then line(L["Dungeons need the Codex"], "note", "textDim") end
 		else
 			line(r.description, "body", "textDim")
-			if not r.guide then line(L["No guide is available."], "note", "textDim") end
+			if not r.guide and not r.description then line(L["No guide is available."], "note", "textDim") end
 		end
 	else
 		line(UI.Picker.Query() ~= "" and L["No matching activities"] or L["Choose an activity to track on the left."], "body", "textDim")
@@ -539,6 +562,7 @@ ns.On("WEEKLY_CHANGED", changed)
 ns.On("NAMES_LOADED", changed)
 ns.RegisterEvent("UPDATE_FACTION", function() if page == "rep" then changed() end end)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", function() if page == "fresh" then changed() end end)
+ns.RegisterEvent("PLAYERBANKSLOTS_CHANGED", function() if page == "fresh" then changed() end end)
 ns.On("QUEST_LOG_REFRESH", function() if page == "fresh" then changed() end end)
 Theme.OnChanged(changed)
 

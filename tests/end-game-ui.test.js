@@ -107,12 +107,39 @@ out.fresh = EG.Selected()
 uistub.guides["forever/reputation/argent-dawn"] = { title = "Argent Dawn Reputation", id = "forever/reputation/argent-dawn" }
 P.Load = function(id, newTab) out.rep, out.tab = id, newTab end
 EG.SelectPage("rep")
+out.raidRep, out.raidRepCanOpen = EG.Selected(), EG.details.Primary:IsEnabled()
+EG.rows[3]:Click()
 EG.details.Primary:Click()
 EG.SelectPage("week")
 out.week = EG.Selected()
 emit(out)
 `);
-	assert.deepEqual(result, { opened: 'attune-onyxia', fresh: 'drakefire', rep: 'forever/reputation/argent-dawn', tab: true, week: 'onyxia' });
+	assert.deepEqual(result, {
+		opened: 'attune-onyxia', fresh: 'drakefire', raidRep: '2765', raidRepCanOpen: false,
+		rep: 'forever/reputation/argent-dawn', tab: true, week: 'onyxia',
+	});
+});
+
+test('Fresh 60 tracks Brooch of the Wardens in bags and bank alongside dungeon keys', () => {
+	const result = run(`
+local w = stub.world
+ns.Compat.GetItemCount = C_Item.GetItemCount
+EG.SelectPage("fresh")
+local out = { keys = visible(), missing = EG.rows[2].State:GetText() }
+w.bank[277136] = 1
+stub.fire("PLAYERBANKSLOTS_CHANGED")
+out.banked = EG.rows[2].State:GetText()
+w.bank[277136], w.items[277136] = 0, 1
+stub.fire("BAG_UPDATE_DELAYED")
+out.carried = EG.rows[2].State:GetText()
+emit(out)
+`);
+	assert.deepEqual(result, {
+		keys: 'drakefire,brooch,skeleton,city,shadowforge,crescent',
+		missing: 'Not collected',
+		banked: 'In your bank',
+		carried: 'Collected',
+	});
 });
 
 test('currency stays a balance, skips can be restored and a banked amulet hides the attunement action', () => {

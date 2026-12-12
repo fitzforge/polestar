@@ -150,7 +150,7 @@ local function questRow(r, a, week)
 			if done and id ~= week.staleFlag then completed = id end
 		end
 	end
-	if not r.inLog and (turned or (completed and not q)) then
+	if not r.inLog and (turned or (completed and (not q or completed == q))) then
 		r.done, q = true, turned or completed
 	end
 	if a.key == "pix" then

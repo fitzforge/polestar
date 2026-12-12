@@ -245,3 +245,17 @@ snap()`);
 	assert.deepEqual(skipped, ['Skipped this week', 3, false, true]);
 	assert.deepEqual(cleared, ['Cleared', 4, true, false]);
 });
+
+test('a Pix quest offered earlier in the week still marks done if the turn-in event was missed', () => {
+	const [offered, completed] = weekly(`
+w.gossip(227853, { available = { {questID=96087} } })
+flush()
+local r1 = W.Row("pix")
+emit({ r1.quest, r1.done, r1.status })
+w.complete({96087})
+W.Refresh()
+local r2 = W.Row("pix")
+emit({ r2.quest, r2.done, r2.status })`);
+	assert.deepEqual(offered, [96087, false, 'Pick up']);
+	assert.deepEqual(completed, [96087, true, 'Turned in']);
+});
