@@ -252,6 +252,77 @@ test('the curated table: the City of Dalaran sends the Alliance in through Cantr
 	assert.ok(d.A.note);
 });
 
+test('Dalaran uses the outside grate with a carried key and keeps the interior Alliance route without it (#6137)', (t) => {
+	const key = 'city-of-dalaran';
+	const entrance = { map: 1416, x: 8.8, y: 59.6, A: { map: 1416, x: 14.7, y: 63 } };
+	const instance = { key, name: 'City of Dalaran', kind: 'dungeon', map: 2959, entrance, bosses: [] };
+	const pack = writeCodexPack({
+		meta: { schema: 1 }, items: {}, npcs: {}, objects: {}, quests: {},
+		instances: { [key]: instance }, zones: {}, factions: {}, spells: {}, frames: {},
+	});
+	t.after(pack.cleanup);
+	const [result] = runAddon({
+		stubs: ['stub_world.lua'], before: pack.stubLua, addons: ['Polestar'], login: true,
+		script: `
+local D, C, w = Polestar.Dungeons, Polestar.Codex, stub.world
+local key = "city-of-dalaran"
+w.faction = "Alliance"
+D.Register("meta", {})
+D.Register("dungeon", { [key] = { name = "City of Dalaran", map = 2959,
+	entrance = { map = 1416, x = 8.8, y = 59.6, A = { map = 1416, x = 14.7, y = 63 } } } })
+local tome = { id = "tome-of-dalaran", kind = "item", name = "Tome of Dalaran",
+	item = { id = 275989 }, note = "Calls up Lyn the Ignored.",
+	steps = { { kind = "use", from = { id = 276561, name = "The Black Tome" }, item = { id = 275989 } } } }
+D.Attunements = function() return { tome } end
+local function check()
+	local rec = assert(C.Instance(key))
+	local guide = assert(D.AttuneGuide(key, tome.id))
+	local last = guide.steps[#guide.steps]
+	local goal = last.goals[#last.goals]
+	assert(goal.entrance and last.goals[1].text == tome.note)
+	return { rec.entrance.x, D.EntranceFor(key).x, goal.x, last.note or "" }
+end
+w.bank[277507] = 1
+local original = assert(C.Instance(key))
+local before = check()
+w.items[277507] = 1
+local carrying = check()
+assert(original.entrance.x == 14.7, "a prior lookup still describes the interior door")
+local guide = assert(D.AttuneGuide(key, tome.id))
+local E = Polestar.Engine
+local step = guide.steps[#guide.steps]
+guide.id, guide.pack, guide.category, guide.steps = "test/dalaran", "test", "Dungeons", { step }
+w.addMap(1416, { name = "Alterac Mountains", c = 0, left = 1000, right = 0, top = 1000, bottom = 0 })
+w.moveTo(1416, 8.8, 59.6)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 12, title = "Test", author = "Test", version = "1", license = "MIT" })
+assert(Polestar.RegisterGuide(guide))
+E.SetGuide(guide.id)
+stub.advance(2)
+assert(not E.GoalDone(1, 2), "the closed grate is outside the instance")
+assert(E.GetStepView(1).note == carrying[4])
+Polestar.Compat.GetInstanceMapID = function() return 33 end
+stub.fire("PLAYER_ENTERING_WORLD")
+stub.advance(1)
+assert(not E.GoalDone(1, 2), "entering Shadowfang Keep does not count")
+Polestar.Compat.GetInstanceMapID = function() return 2959 end
+stub.fire("PLAYER_ENTERING_WORLD")
+stub.advance(1)
+assert(E.GoalDone(1, 2), "entering the instance completes the step")
+w.items[277507] = nil
+local after = check()
+w.faction = "Horde"
+emit({ before, carrying, after, check() })`,
+	}).emitted;
+	for (const i of [0, 2]) {
+		assert.deepEqual(result[i].slice(0, 3), [14.7, 14.7, 14.7]);
+		assert.match(result[i][3], /Cantrips & Crows/);
+	}
+	for (const i of [1, 3]) {
+		assert.deepEqual(result[i].slice(0, 3), [8.8, 8.8, 8.8]);
+		assert.match(result[i][3], /Sewer Grate.*Dalaran Sewer Key/);
+	}
+});
+
 // The decoder handing it to an Alliance character only is
 // rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs.
 test('pack: the Alliance way in follows the entrance', () => {

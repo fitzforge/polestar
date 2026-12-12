@@ -417,13 +417,14 @@ function Dungeons.AttuneGuide(key, id)
 	extras(#st.steps)
 	if #steps == 0 then return nil, "nothing" end
 	local d = Dungeons.Get(key)
-	local last = { title = d and d.name or a.name, goals = {} }
+	local last = { title = d and d.name or a.name, note = d and d.entranceNote, goals = {} }
 	if a.note then last.goals[#last.goals + 1] = { t = "note", text = L[a.note] } end
 	-- A raid Forever has not opened yet (#3695): the chain can be done, the door stays shut.
 	if a.open == false then last.goals[#last.goals + 1] = { t = "note", text = L["Not open on Forever yet: the attunement is ready for when it opens."] } end
 	local e = d and d.entrance
 	if located(e) then
-		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, entrance = true }
+		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil,
+			entrance = true, enterMap = key == "city-of-dalaran" and d.map or nil }
 	end
 	if #last.goals > 0 then steps[#steps + 1] = last end
 	return { title = format(L["%s: %s"], d and d.name or key, a.name), steps = steps, dungeon = key }
