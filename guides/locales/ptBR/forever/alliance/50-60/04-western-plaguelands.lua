@@ -500,7 +500,6 @@ return {
 	-- {area:976} Gadgetzan · {quest:4507} Pawn Captures Queen · {npc:5594} Alchemist Pestlezugg · {npc:10041} Gorishi Hive Queen · {npc:5411} Krinkle Goodsteel
 	["Before riding out from {area:976}, grab {quest:4507} from {npc:5594} inside town for the {npc:10041} (level 56) in southern Un'Goro, and hand Arbington's note to {npc:5411}."] = "",
 	-- {npc:5594} Alchemist Pestlezugg
-	-- was: ["{npc:5594}, inside"] = "{npc:5594}, lá dentro"
 	["{npc:5594}, inside"] = "{npc:5594}, lá dentro",
 
 	-- Step 88: Krinkle Goodsteel: Mold Rhymes With...
@@ -529,7 +528,6 @@ return {
 	-- {area:541} Marshal's Refuge · {quest:4005} Aquementas · {npc:9117} J.D. Collie · {npc:8737} Linken
 	["Ride north-west to {area:541} and hand in {quest:4005} to {npc:9117} in the cave behind {npc:8737}."] = "",
 	-- {npc:9117} J.D. Collie
-	-- was: ["{npc:9117}, below ground"] = "{npc:9117}, no subterrâneo"
 	["{npc:9117}, below ground"] = "{npc:9117}, no subterrâneo",
 
 	-- Step 96: Fly to Gadgetzan: Pawn Captures Queen
@@ -544,7 +542,6 @@ return {
 
 	-- Step 98: Fly to Everlook
 	-- {area:2255} Everlook
-	-- was: ["Fly to {area:2255}"] = "Voe para {area:2255}"
 	["Fly to {area:2255}"] = "Voe para {area:2255}",
 	-- {area:2255} Everlook · {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
 	["Fly north to {area:2255} in {zone:1452} for the level 55-57 {zone:1452} and {zone:1448} quests before entering {zone:2482} at 57+."] = "",
@@ -674,7 +671,6 @@ return {
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold · {zone:1448} Felwood
 	["Hand the {quest:8471} to {npc:11558} inside {area:1769} on your way into {zone:1448}."] = "",
 	-- {npc:11558} Kernda
-	-- was: ["{npc:11741} walks around here: look inside the circle on the map"] = "{npc:11741} anda por aqui: procure dentro do círculo no mapa"
 	["{npc:11558}: walks around here: look inside the circle on the map"] = "{npc:11558}: anda por aqui: procure dentro do círculo no mapa",
 
 	-- Step 123: Gorn One Eye: Timbermaw Reinforcements

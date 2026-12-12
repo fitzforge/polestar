@@ -491,7 +491,6 @@ return {
 
 	-- Step 86: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
-	-- was: ["Fly to {area:976}"] = "飛往{area:976}"
 	["Fly to {area:976}"] = "飛往{area:976}",
 	-- {area:976} Gadgetzan · {quest:4005} Aquementas
 	["Fly south from Theramore to {area:976} for {quest:4005} and Un'Goro's level 55-56 finishes."] = "",
@@ -518,7 +517,6 @@ return {
 	-- Step 91: The Mighty U'cha
 	-- {area:1943} Ironstone Plateau · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder
 	["Ride north-west to {area:1943}'s deepest cave for {npc:9622} (55), then hand his pelt to {npc:9619} by the ramp."] = "",
-	-- was: ["Below ground"] = "地下"
 	["Below ground"] = "地下",
 
 	-- Step 93: Slithering Scar: Pawn Captures Queen
@@ -529,7 +527,6 @@ return {
 	-- {area:541} Marshal's Refuge · {quest:4005} Aquementas · {npc:9117} J.D. Collie · {npc:8737} Linken
 	["Ride north-west to {area:541} and hand in {quest:4005} to {npc:9117} in the cave behind {npc:8737}."] = "",
 	-- {npc:9117} J.D. Collie
-	-- was: ["{npc:9117}, below ground"] = "{npc:9117}，地下"
 	["{npc:9117}, below ground"] = "{npc:9117}，地下",
 
 	-- Step 96: Fly to Gadgetzan: Pawn Captures Queen
@@ -544,7 +541,6 @@ return {
 
 	-- Step 98: Fly to Everlook
 	-- {area:2255} Everlook
-	-- was: ["Fly to {area:2255}"] = "飛往{area:2255}"
 	["Fly to {area:2255}"] = "飛往{area:2255}",
 	-- {area:2255} Everlook · {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
 	["Fly north to {area:2255} in {zone:1452} for the level 55-57 {zone:1452} and {zone:1448} quests before entering {zone:2482} at 57+."] = "",

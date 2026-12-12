@@ -165,7 +165,6 @@ return {
 
 	-- Step 24: Rebel Camp
 	-- {npc:738} Private Thorsen · {area:99} Rebel Camp
-	-- was: ["{npc:738} spends most of his time at the top of the {area:99}'s path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path."] = "{npc:738} passe la plupart de son temps en haut du chemin de {area:99}, près des huttes, et de temps en temps le descend jusqu'à la route avant de remonter (environ huit minutes). S'il n'est pas à la flèche, cherchez-le le long de ce chemin."
 	["{npc:738} spends most of his time at the top of the {area:99}'s path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path."] = "{npc:738} passe la plupart de son temps en haut du chemin de {area:99}, près des huttes, et de temps en temps le descend jusqu'à la route avant de remonter (environ huit minutes). S'il n'est pas à la flèche, cherchez-le le long de ce chemin.",
 	-- {npc:738} Private Thorsen
 	["{npc:738}: at the top of the path by the huts, or on his walk down it"] = "{npc:738} : en haut du sentier près des huttes, ou sur sa descente",

@@ -176,6 +176,7 @@ return {
 
 	-- Step 31: Aka'rai
 	-- {npc:268705} Aka'rai · {area:2408} Shadowprey Village · {area:603} Sargeron
+	-- was: ["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603}, past {area:599} later on this visit."] = "{npc:268705} steht am Weg aus {area:2408}, auf deinem Weg nach Osten: ihre Hatefury-Satyrn sind in {area:603}, hinter {area:599} später bei diesem Besuch."
 	["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603} on the northern loop."] = "",
 
 	-- Step 32: Melizza Brimbuzzle

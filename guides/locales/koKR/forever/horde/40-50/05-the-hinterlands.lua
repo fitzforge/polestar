@@ -80,6 +80,7 @@ return {
 
 	-- Step 17: Searing Gorge: kill these as you meet them
 	-- {zone:1427} Searing Gorge
+	-- was: ["{area:1440}: kill these as you meet them"] = "{area:1440}: 만나는 대로 처치하세요"
 	["{zone:1427}: kill these as you meet them"] = "",
 	-- {npc:8479} Velarok Windblade · {item:11818} Grimesilt Outhouse Key · {area:1443} The Slag Pit
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem · Blazing Elementals = {npc:5850} Blazing Elemental · Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster · Searing Lava Spiders = {npc:5858} Searing Lava Spider · Incendosaurs = {npc:9318} Incendosaur · Dark Iron Slavers = {npc:5844} Dark Iron Slaver

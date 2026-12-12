@@ -35,7 +35,6 @@ return {
 
 	-- Step 5: Haldarr Encampment: kill these as you meet them
 	-- {area:1236} Haldarr Encampment
-	-- was: ["{area:2627}: kill these as you meet them"] = "{area:2627}：遇到就击杀"
 	["{area:1236}: kill these as you meet them"] = "{area:1236}：沿途遇到就击杀",
 	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "上层精灵的幽灵在神殿正北的废墟里出没；哈达尔萨特在更北一点的地方扎营。",
 	-- {npc:6117} Highborne Lichling · {area:1235} Shadowsong Shrine
@@ -196,7 +195,6 @@ return {
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
 	["{npc:3621}: {quest:91608}, Honey Wasps just west of {area:1237}"] = "",
 	-- {npc:8587} Jediga · {zone:1454} Orgrimmar
-	-- was: ["{npc:8587}: the tome goes to {npc:3326} in {zone:1454}"] = "{npc:8587}：宝典要交给{zone:1454}的{npc:3326}"
 	["{npc:8587}: the tome goes to Zevrost in {zone:1454}"] = "",
 	-- {npc:8587} Jediga · {quest:92346} Beneath Nordrassil · {npc:5770} Nara Wildmane · {zone:1456} Thunder Bluff
 	["{npc:8587}: {quest:92346}, for {npc:5770} in {zone:1456}"] = "",
@@ -267,7 +265,6 @@ return {
 	["{npc:10306}: the owlbeasts are in {zone:1452}"] = "{npc:10306}：枭兽在{zone:1452}",
 
 	-- Step 45: The Jadefire moonwell
-	-- was: ["The Jadefire moonwell"] = "碧火月亮井"
 	["The Jadefire moonwell"] = "碧火月亮井",
 	-- {npc:9996} Winna Hazzard
 	["Ride south-west to the corrupted moonwell of the Jadefire satyrs and fill {npc:9996}'s flasket there."] = "",
@@ -278,13 +275,10 @@ return {
 
 	-- Step 47: Winna Hazzard's kitten
 	-- {npc:9996} Winna Hazzard
-	-- was: ["{npc:9996}'s kitten"] = "{npc:9996}的小猫"
 	["{npc:9996}'s kitten"] = "{npc:9996}的小猫",
 	-- {item:12565} Winna's Kitten Carrier · {npc:10042} Corrupted Saber · {npc:9996} Winna Hazzard
-	-- was: ["Take the kitten to the same moonwell and release it there with {item:12565}; once it has turned into a {npc:10042}, bring it back to {npc:9996} and click on it to hand it over."] = "把小猫带到同一口月亮井，用{item:12565}在那里放出它；它变成{npc:10042}后，把它带回{npc:9996}那里，点击它交给她。"
 	["Take the kitten back to the Jadefire moonwell and release it there with {item:12565}; once it has turned into a {npc:10042}, bring it back to {npc:9996} and click on it to hand it over."] = "把小猫带回碧火月亮井，用{item:12565}放出。等它变成{npc:10042}，把它带回{npc:9996}身边，再点击它交任务。",
 	-- {item:12565} Winna's Kitten Carrier
-	-- was: ["{item:12565}, at the Jadefire moonwell"] = "{item:12565}，在碧火月亮井"
 	["{item:12565}, at the Jadefire moonwell"] = "{item:12565}，在碧火月亮井",
 	-- {npc:10042} Corrupted Saber · {npc:9996} Winna Hazzard · {area:1997} Bloodvenom Post
 	["Bring the {npc:10042} to {npc:9996} at {area:1997} and click on it to hand it over."] = "把{npc:10042}带到{area:1997}的{npc:9996}那里，点击它来交给她。",
@@ -304,7 +298,6 @@ return {
 	-- {area:1997} Bloodvenom Post · {npc:9996} Winna Hazzard · {area:1767} Irontree Woods
 	["Quick stop back at {area:1997} to hand {npc:9996} the bauble before heading north to {area:1767}."] = "",
 	-- {npc:9996} Winna Hazzard · {quest:86612} Stag Lord's Bauble
-	-- was: ["{npc:9996}: the {quest:86612}"] = "{npc:9996}：{quest:86612}"
 	["{npc:9996}: the {quest:86612}"] = "{npc:9996}：{quest:86612}",
 
 	-- Step 52: Irontree Woods

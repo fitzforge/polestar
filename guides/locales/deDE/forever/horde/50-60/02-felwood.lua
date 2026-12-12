@@ -35,7 +35,6 @@ return {
 
 	-- Step 5: Haldarr Encampment: kill these as you meet them
 	-- {area:1236} Haldarr Encampment
-	-- was: ["{area:2627}: kill these as you meet them"] = "{area:2627}: Töte diese, wenn du ihnen begegnest"
 	["{area:1236}: kill these as you meet them"] = "{area:1236}: töte diese, wenn du sie triffst",
 	["The Highborne ghosts haunt the ruins just north of the shrine; the Haldarr satyrs camp a little further north."] = "Die Geister der Hochgeborenen spuken in den Ruinen gleich nördlich des Schreins; die Satyrn der Haldarr lagern etwas weiter nördlich.",
 	-- {npc:6117} Highborne Lichling · {area:1235} Shadowsong Shrine
@@ -196,7 +195,6 @@ return {
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
 	["{npc:3621}: {quest:91608}, Honey Wasps just west of {area:1237}"] = "",
 	-- {npc:8587} Jediga · {zone:1454} Orgrimmar
-	-- was: ["{npc:8587}: the tome goes to {npc:3326} in {zone:1454}"] = "{npc:8587}: Der Foliant geht an {npc:3326} in {zone:1454}"
 	["{npc:8587}: the tome goes to Zevrost in {zone:1454}"] = "",
 	-- {npc:8587} Jediga · {quest:92346} Beneath Nordrassil · {npc:5770} Nara Wildmane · {zone:1456} Thunder Bluff
 	["{npc:8587}: {quest:92346}, for {npc:5770} in {zone:1456}"] = "",
@@ -267,7 +265,6 @@ return {
 	["{npc:10306}: the owlbeasts are in {zone:1452}"] = "{npc:10306}: Die Eulenbestien sind in {zone:1452}",
 
 	-- Step 45: The Jadefire moonwell
-	-- was: ["The Jadefire moonwell"] = "Der Mondbrunnen der Jadefeuersatyrn"
 	["The Jadefire moonwell"] = "Der Mondbrunnen der Jadefeuersatyrn",
 	-- {npc:9996} Winna Hazzard
 	["Ride south-west to the corrupted moonwell of the Jadefire satyrs and fill {npc:9996}'s flasket there."] = "",
@@ -278,13 +275,10 @@ return {
 
 	-- Step 47: Winna Hazzard's kitten
 	-- {npc:9996} Winna Hazzard
-	-- was: ["{npc:9996}'s kitten"] = "{npc:9996}s Kätzchen"
 	["{npc:9996}'s kitten"] = "{npc:9996}s Kätzchen",
 	-- {item:12565} Winna's Kitten Carrier · {npc:10042} Corrupted Saber · {npc:9996} Winna Hazzard
-	-- was: ["Take the kitten to the same moonwell and release it there with {item:12565}; once it has turned into a {npc:10042}, bring it back to {npc:9996} and click on it to hand it over."] = "Bring das Kätzchen zum selben Mondbrunnen und lass es dort mit {item:12565} frei; sobald es sich in {npc:10042} verwandelt hat, bring es zurück zu {npc:9996} und klick es an, um es zu übergeben."
 	["Take the kitten back to the Jadefire moonwell and release it there with {item:12565}; once it has turned into a {npc:10042}, bring it back to {npc:9996} and click on it to hand it over."] = "Nimm die Kätzchen zurück zum Jadefire-Mondbrunnen und setze es dort mit {item:12565} frei; sobald es sich zu einem {npc:10042} verwandelt hat, bring es zurück zu {npc:9996} und klicke darauf, um es abzuliefern.",
 	-- {item:12565} Winna's Kitten Carrier
-	-- was: ["{item:12565}, at the Jadefire moonwell"] = "{item:12565}, am Mondbrunnen der Jadefeuersatyrn"
 	["{item:12565}, at the Jadefire moonwell"] = "{item:12565}, am Mondbrunnen der Jadefeuersatyrn",
 	-- {npc:10042} Corrupted Saber · {npc:9996} Winna Hazzard · {area:1997} Bloodvenom Post
 	["Bring the {npc:10042} to {npc:9996} at {area:1997} and click on it to hand it over."] = "Bringe das {npc:10042} zu {npc:9996} in {area:1997} und klicke darauf, um es abzuliefern.",
@@ -304,7 +298,6 @@ return {
 	-- {area:1997} Bloodvenom Post · {npc:9996} Winna Hazzard · {area:1767} Irontree Woods
 	["Quick stop back at {area:1997} to hand {npc:9996} the bauble before heading north to {area:1767}."] = "",
 	-- {npc:9996} Winna Hazzard · {quest:86612} Stag Lord's Bauble
-	-- was: ["{npc:9996}: the {quest:86612}"] = "{npc:9996}: {quest:86612}"
 	["{npc:9996}: the {quest:86612}"] = "{npc:9996}: {quest:86612}",
 
 	-- Step 52: Irontree Woods

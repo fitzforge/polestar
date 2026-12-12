@@ -234,8 +234,10 @@ return {
 	["{zone:1458} flight master"] = "{zone:1458} 비행 조련사",
 
 	-- Step 33: Tarren Mill
-	-- {npc:2278} Melisara · {npc:2410} Magus Wordeen Voidglare · {npc:2770} Tallow
-	["{npc:2278} stands outside in town; {npc:2410} is inside the inn, {npc:2770} just outside it."] = "",
+	-- {npc:2278} Melisara · {npc:2229} Krusk · {npc:2410} Magus Wordeen Voidglare · {npc:2770} Tallow
+	["{npc:2278} stands outside in town; {npc:2229} and {npc:2410} are inside the inn, {npc:2770} just outside it."] = "",
+	-- {npc:2229} Krusk
+	["{npc:2229}, inside (catch-up if not done on 30-40/01)"] = "",
 	-- {npc:2410} Magus Wordeen Voidglare
 	["{npc:2410}, inside"] = "{npc:2410}, 내부",
 	-- {npc:2410} Magus Wordeen Voidglare · {quest:93680} Key to the City · {item:279469} Grimy Key

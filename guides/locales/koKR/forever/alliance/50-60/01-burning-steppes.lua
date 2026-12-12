@@ -95,6 +95,7 @@ return {
 
 	-- Step 24: Blasted Lands: kill these as you meet them
 	-- {zone:1419} Blasted Lands
+	-- was: ["{area:197}: kill these as you meet them"] = "{area:197}: 만나는 대로 처치하세요"
 	["{zone:1419}: kill these as you meet them"] = "",
 	-- {zone:1419} Blasted Lands · {npc:5982} Black Slayer · {npc:221740} Calefactus the Unleashed · {npc:247015} Vek'zol · {npc:8301} Clack the Reaver · {npc:8298} Akubar the Seer · {area:1440} Serpent's Coil · {item:8244} Flawless Draenethyst Sphere
 	-- plural, as words: Starving Snickerfangs = {npc:5984} Starving Snickerfang · Scorpok Stingers = {npc:5988} Scorpok Stinger · Ashmane Boars = {npc:5992} Ashmane Boar · Redstone Basilisks = {npc:5990} Redstone Basilisk · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch

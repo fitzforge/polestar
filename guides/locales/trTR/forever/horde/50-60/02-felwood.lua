@@ -195,7 +195,6 @@ return {
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
 	["{npc:3621}: {quest:91608}, Honey Wasps just west of {area:1237}"] = "",
 	-- {npc:8587} Jediga · {zone:1454} Orgrimmar
-	-- was: ["{npc:8587}: the tome goes to {npc:3326} in {zone:1454}"] = "{npc:8587}: kitap {zone:1454}'daki {npc:3326}'a gider"
 	["{npc:8587}: the tome goes to Zevrost in {zone:1454}"] = "",
 	-- {npc:8587} Jediga · {quest:92346} Beneath Nordrassil · {npc:5770} Nara Wildmane · {zone:1456} Thunder Bluff
 	["{npc:8587}: {quest:92346}, for {npc:5770} in {zone:1456}"] = "",

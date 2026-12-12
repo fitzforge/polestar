@@ -128,7 +128,6 @@ step Portal to Teldrassil
   goto 29.1,41.2 "Portal to Teldrassil"
 
 step Erelas Ambersky: Moontouched Wildkin
-  when level>=52
   zone Teldrassil
   tip On the way from the portal to the flight master, take Moontouched Wildkin (from level 52) from Erelas Ambersky.
   accept 978                          -- Erelas Ambersky: the wildkin feathers lie along Winterspring's road, on the next guide; Erelas takes them at the end of 03-winterspring: keep it

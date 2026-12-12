@@ -182,9 +182,9 @@ emit({ header = g.fresh.share, fresh = E.FreshFor(g) or false })"#
 #[test]
 fn the_fresh_start_counts_only_follow_on_quests_not_grey_for_the_character_3879() {
 	let at25 = barrens_fresh(25);
-	assert_eq!(at25["header"], 48, "{at25}");
-	assert_eq!(at25["fresh"]["share"], 35, "{at25}");
+	assert_eq!(at25["header"], 49, "{at25}");
+	assert_eq!(at25["fresh"]["share"], 36, "{at25}");
 	let at19 = barrens_fresh(19);
 	assert_eq!(at19["fresh"]["from"], "forever/horde/02-the-barrens", "{at19}");
-	assert_eq!(at19["fresh"]["share"], 48, "{at19}");
+	assert_eq!(at19["fresh"]["share"], 49, "{at19}");
 }

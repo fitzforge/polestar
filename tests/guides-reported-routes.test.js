@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { needs } = require('./helpers/data');
-const { compileProject, OFFICIAL_DIR } = require('../tools/lib/dsl/project');
+const { compileProject, compileSources, OFFICIAL_DIR } = require('../tools/lib/dsl/project');
 const { loadData } = require('../tools/lib/dsl/data');
 const { parseGuide } = require('../tools/lib/dsl/parse');
 const { Diagnostics } = require('../tools/lib/dsl/diag');
@@ -2557,14 +2557,22 @@ function acceptStatuses(sv, before) {
 }
 
 
+function missingInData(guide) {
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], refData());
+	return diag.errors.filter((e) => / is not in data/.test(e.message));
+}
+
 for (const sv of SECOND_VISITS) {
 	const name = sv.guide.replace(/^forever\/|\.guide$/g, '');
-	test(`second visits (#2635): ${name} brings back ${sv.starters.join(', ')} for a character who started the route after the first visit`, { skip }, () => {
+	test(`second visits (#2635): ${name} brings back ${sv.starters.join(', ')} for a character who started the route after the first visit`, { skip }, (t) => {
 		const list = goals(sv.guide);
 		// Every catch-up accept waits on the character lacking the chain.
 		const takes = list.filter(({ goal }) => goal.t === 'accept' && sv.starters.includes(goal.quest));
 		assert.ok(takes.length >= sv.starters.length, 'the starters are taken in the guide');
 		for (const { step, goal } of takes) assert.ok((step.when || []).some((p) => p.k === 'turnedin' && p.neg), `accept ${goal.quest}: only without the chain handed in`);
+		const missing = missingInData(sv.guide);
+		if (missing.length) return t.skip(`this data lacks what ${sv.guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
 		const out = acceptStatuses(sv, '');
 		// The follow-ups are not left out (a step that waits on the starter with `when` shows once it is handed in).
 		for (const q of sv.opens) {
@@ -2573,7 +2581,9 @@ for (const sv of SECOND_VISITS) {
 		}
 		for (const q of sv.starters) assert.ok(out.accepts[q] && /active|pending/.test(out.accepts[q]), `${q} is taken here: ${out.accepts[q]}`);
 	});
-	test(`second visits (#2635): ${name} shows none of the catch-up to a character who did the first visit`, { skip }, () => {
+	test(`second visits (#2635): ${name} shows none of the catch-up to a character who did the first visit`, { skip }, (t) => {
+		const missing = missingInData(sv.guide);
+		if (missing.length) return t.skip(`this data lacks what ${sv.guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
 		const out = acceptStatuses(sv, sv.done);
 		for (const q of sv.starters) assert.ok([undefined, 'na', 'na,na'].includes(out.accepts[q]), `no ${q} step for them: ${out.accepts[q]}`);
 		for (const q of sv.opens) assert.ok(out.accepts[q] && !/skipped|na/.test(out.accepts[q]), `${q} is open: ${out.accepts[q]}`);
@@ -3493,10 +3503,12 @@ const OOX_STEPS = [
 ];
 
 for (const { guide, quest, faction, complete } of OOX_STEPS) {
-	test(`${guide}: a player holding ${quest} is led to its hand-in, not passed by (OOX robots)`, { skip }, () => {
+	test(`${guide}: a player holding ${quest} is led to its hand-in, not passed by (OOX robots)`, { skip }, (t) => {
 		const list = goals(guide);
 		const hand = list[at(list, `turnin ${quest}`, is('turnin', quest))];
 		assert.ok(holdsQuest(hand.step, quest), `the hand-in's step holds only a player with ${quest}`);
+		const missing = missingInData(guide);
+		if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
 		const who = faction === 'Alliance'
 			? { race: 'Human', raceName: 'Human', faction, cls: 'WARRIOR', className: 'Warrior', level: 50 }
 			: { race: 'Orc', raceName: 'Orc', faction, cls: 'WARRIOR', className: 'Warrior', level: 50 };

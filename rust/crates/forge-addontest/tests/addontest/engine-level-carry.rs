@@ -339,7 +339,7 @@ emit(r)"#
 	assert_eq!(out["ends"], json!([978]), "listed for Felwood's guide-end window: {out}");
 	assert_eq!(out["started"], true);
 	assert_eq!(out["guide"], "forever/alliance/50-60/03-winterspring");
-	assert_eq!(out["carry"], false, "Winterspring never passes Erelas: {out}");
+	assert!(out["carry"].as_u64().is_some(), "Winterspring keeps a catch-up Erelas accept on its end-of-guide Rut'theran stop: {out}");
 	// 52 in Winterspring brings the route back to Everlook's own accepts waiting for 52 (the flight there is a hidden via
 	// since #4467, so the guide had moved on past them), never to Erelas in Teldrassil.
 	assert_eq!(json!([out["backGuide"], out["backHas978"]]), json!(["forever/alliance/50-60/03-winterspring", false]), "52 in Winterspring: no jump back to Erelas: {out}");

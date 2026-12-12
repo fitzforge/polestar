@@ -35,7 +35,6 @@ return {
 
 	-- Step 5: Grom'gol Base Camp: Speaking with Nezzliok
 	-- {object:2076} Bubbling Cauldron · {quest:585} Speaking with Nezzliok
-	-- was: ["the {object:2076}: {quest:586}"] = "{object:2076}: {quest:586}"
 	["the {object:2076}: {quest:585}"] = "",
 
 	-- Step 6: Zul'Mamwe and Balia'mah trophy skulls

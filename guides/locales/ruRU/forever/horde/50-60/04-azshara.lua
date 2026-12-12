@@ -18,7 +18,6 @@ return {
 	-- {area:1637} Orgrimmar · {zone:1448} Felwood · {zone:1456} Thunder Bluff · {npc:3326} Zevrost · {object:172960} Cleft of Shadow · {npc:8659} Jes'rimon · {object:172959} The Drag
 	["Hearth back to {area:1637} (bound on the {zone:1448} guide), or fly from {zone:1456} if your Hearthstone is cooling down. {npc:3326} stands in the {object:172960} and {npc:8659} upstairs in {object:172959}."] = "",
 	-- {npc:3326} Zevrost · {object:172960} Cleft of Shadow
-	-- was: ["{npc:3326}, the {object:172960}"] = "{npc:3326}, {object:172960}"
 	["{npc:3326}, the {object:172960}"] = "{npc:3326}, {object:172960}",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659}, upstairs in {object:172959}"] = "",
@@ -59,12 +58,10 @@ return {
 
 	-- Step 11: Fly to Valormok
 	-- {area:1237} Valormok
-	-- was: ["Fly to {area:1237}"] = "Летите сюда: {area:1237}"
 	["Fly to {area:1237}"] = "Летите сюда: {area:1237}",
 	-- {area:1237} Valormok · {npc:8587} Jediga · {object:3202} Grom'gol
 	["Fly north to {area:1237} for {npc:8587}'s payments and the level 54-55 Kalimdor loop before taking the {object:3202} zeppelin, so Eastern Kingdoms and the Plaguelands run cleanly on-level."] = "",
 	-- {zone:1454} Orgrimmar
-	-- was: ["{zone:1454} flight master"] = "Распорядитель полетов: {zone:1454}"
 	["{zone:1454} flight master"] = "Распорядитель полетов: {zone:1454}",
 
 	-- Step 12: Jediga: Payments
@@ -200,7 +197,6 @@ return {
 
 	-- Step 39: Ag'tor Bloodfist: Revenge Exacted
 	-- {npc:8576} Ag'tor Bloodfist · {quest:91531} Revenge Exacted · {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
-	-- was: ["{npc:8576}: {quest:91531}, for {npc:4485} in {zone:1454}"] = "{npc:8576}: {quest:91531}, для NPC {npc:4485} ({zone:1454})"
 	["{npc:8576}: {quest:91531}, for {npc:4485} in {zone:1454}"] = "{npc:8576}: {quest:91531}, для NPC {npc:4485} ({zone:1454})",
 
 	-- Step 40: Return to Orgrimmar
@@ -400,7 +396,6 @@ return {
 
 	-- Step 85: Serpent's Coil: kill these as you meet them
 	-- {area:1440} Serpent's Coil
-	-- was: ["{area:1221}: kill these as you meet them"] = "{area:1221}: убивайте их по пути"
 	["{area:1440}: kill these as you meet them"] = "{area:1440}: убивайте их по пути",
 	-- {zone:1419} Blasted Lands · {area:1440} Serpent's Coil
 	["Work the boars, scorpids, basilisks and vultures in the northern {zone:1419} around {area:1440}."] = "",

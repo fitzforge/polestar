@@ -80,7 +80,6 @@ return {
 
 	-- Step 19: Fly to Astranaar
 	-- {area:415} Astranaar
-	-- was: ["Fly to {area:415}"] = "Vuela a {area:415}"
 	["Fly to {area:415}"] = "Vuela a {area:415}",
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "Maestro de vuelo de {area:702}",

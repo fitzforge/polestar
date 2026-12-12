@@ -268,7 +268,6 @@ return {
 
 	-- Step 49: Southshore Stout
 	-- {item:3703} Southshore Stout · {npc:2333} Henchman Valik
-	-- was: ["{item:3703}, for {npc:2333}"] = "{item:3703}, для персонажа {npc:2333}"
 	["{item:3703}, for {npc:2333}"] = "{item:3703}, для персонажа {npc:2333}",
 
 	-- Step 50: Henchman Valik
@@ -361,7 +360,6 @@ return {
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider · Plains Creepers = {npc:2563} Plains Creeper
 	["Head east out of {area:272} through {area:1057} and follow the road east to {area:321}, the orc stronghold. Take its flight path and its lower-level Arathi quests (Highland Striders 30-31, Plains Creepers 32-33, and {area:313} 30-32)."] = "",
 	-- {npc:2792} Gor'mul
-	-- was: ["{npc:2792}, by the gate"] = "{npc:2792}, у ворот"
 	["{npc:2792}, by the gate"] = "{npc:2792}, у ворот",
 	-- {npc:2706} Tor'gan
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider

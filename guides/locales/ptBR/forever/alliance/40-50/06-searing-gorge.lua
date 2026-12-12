@@ -8,7 +8,6 @@
 return {
 	-- Step 1: To Ironforge
 	-- {zone:1455} Ironforge
-	-- was: ["To {zone:1455}"] = "Para {zone:1455}"
 	["To {zone:1455}"] = "Para {zone:1455}",
 	-- {zone:1455} Ironforge · {zone:1425} Hinterlands · {area:144} Thelsamar
 	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn for the short gryphon flight to {area:144}."] = "",
@@ -191,7 +190,6 @@ return {
 	-- {area:1446} Thorium Point · {npc:8417} Dying Archaeologist · {area:1443} Slag Pit · {area:1438} Nethergarde Keep
 	["Fly back to {area:1446} for the quick hand-in to the {npc:8417} in the {area:1443} before heading south to {area:1438}."] = "",
 	-- {zone:1455} Ironforge
-	-- was: ["{zone:1455} flight master"] = "Mestre de voo de {zone:1455}"
 	["{zone:1455} flight master"] = "Mestre de voo de {zone:1455}",
 
 	-- Step 49: Dying Archaeologist

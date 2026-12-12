@@ -171,7 +171,7 @@ local g = E.GetGuide()
 emit({ guide = g.id, live = E.GetLiveStep(), title = g.steps[E.GetLiveStep()].title })"#
 			.to_string(),
 	});
-	assert_eq!(out[0], json!({ "guide": "forever/alliance/03-loch-modan", "live": 37, "title": "Lakeshire" }));
+	assert_eq!(out[0], json!({ "guide": "forever/alliance/03-loch-modan", "live": 39, "title": "Lakeshire" }));
 }
 
 // Final 0.3.7 candidate, the upgrade harness: a step the 0.3.5 -> 0.3.6 update had passed behind the player and that

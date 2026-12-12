@@ -479,7 +479,6 @@ step Fly to Ratchet
 
 step Merchant Coast
   zone The Barrens
-  when onquest 874
   tip Mahren Skyseer camps on the shore south of Ratchet's flight master.
   turnin 874                          -- Mahren Skyseer
   accept 873

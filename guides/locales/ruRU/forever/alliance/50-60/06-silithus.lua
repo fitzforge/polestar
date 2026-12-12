@@ -35,7 +35,6 @@ return {
 
 	-- Step 6: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
-	-- was: ["Fly to {area:976}"] = "Летите сюда: {area:976}"
 	["Fly to {area:976}"] = "Летите сюда: {area:976}",
 	-- {area:2255} Everlook · {area:976} Gadgetzan · {zone:1446} Tanaris
 	["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "",
@@ -194,7 +193,6 @@ return {
 
 	-- Step 40: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
-	-- was: ["Fly to {area:702}"] = "Летите сюда: {area:702}"
 	["Fly to {area:702}"] = "Летите сюда: {area:702}",
 
 	-- Step 42: Erelas Ambersky

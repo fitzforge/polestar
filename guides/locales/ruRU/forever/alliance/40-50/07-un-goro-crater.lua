@@ -175,13 +175,11 @@ return {
 	["For {npc:7775} in {zone:1444}: keep it"] = "Для NPC {npc:7775} (зона {zone:1444}): сохраните",
 
 	-- Step 33: Northern Pylon
-	-- was: ["Northern Pylon"] = "Северный пилон"
 	["Northern Pylon"] = "Северный пилон",
 	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
 	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
 
 	-- Step 34: Eastern Pylon
-	-- was: ["Eastern Pylon"] = "Восточный пилон"
 	["Eastern Pylon"] = "Восточный пилон",
 	-- {object:164957} Eastern Crystal Pylon
 	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",

@@ -28,7 +28,6 @@ return {
 
 	-- Step 4: Fly to Darkshire
 	-- {area:42} Darkshire
-	-- was: ["Fly to {area:42}"] = "Voar para {area:42}"
 	["Fly to {area:42}"] = "Voar para {area:42}",
 	-- {zone:1453} Stormwind · {area:42} Darkshire · {zone:1434} Stranglethorn Vale
 	["From {zone:1453}, fly to {area:42} and head south into {zone:1434}."] = "",
@@ -165,7 +164,6 @@ return {
 
 	-- Step 24: Rebel Camp
 	-- {npc:738} Private Thorsen · {area:99} Rebel Camp
-	-- was: ["{npc:738} spends most of his time at the top of the {area:99}'s path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path."] = "{npc:738} passa a maior parte do tempo no alto do caminho de {area:99}, junto às cabanas, e de vez em quando desce por ele até a estrada e volta (cerca de oito minutos). Se ele não estiver na seta, procure ao longo desse caminho."
 	["{npc:738} spends most of his time at the top of the {area:99}'s path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path."] = "{npc:738} passa a maior parte do tempo no alto do caminho de {area:99}, junto às cabanas, e de vez em quando desce por ele até a estrada e volta (cerca de oito minutos). Se ele não estiver na seta, procure ao longo desse caminho.",
 	-- {npc:738} Private Thorsen
 	["{npc:738}: at the top of the path by the huts, or on his walk down it"] = "{npc:738}: no topo do caminho, junto às cabanas, ou na descida",

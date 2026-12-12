@@ -71,8 +71,8 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		const step978 = fel.ast.steps.find((s) => s.goals.some((g) => g.verb === 'accept' && g.quest === 978));
 		assert.ok(step978, '978 accept step exists');
 		assert.ok(
-			(step978.when || []).some((p) => p.k === 'level' && p.op === '>=' && Number(p.n) >= 52),
-			'978 accept is gated at level>=52',
+			!(step978.when || []).some((p) => p.k === 'level'),
+			'978 accept relies on the quest minLevel (52) so levelWaits records it natively at 51',
 		);
 	});
 

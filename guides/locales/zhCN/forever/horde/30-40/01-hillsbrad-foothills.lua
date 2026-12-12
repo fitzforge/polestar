@@ -266,7 +266,6 @@ return {
 
 	-- Step 49: Southshore Stout
 	-- {item:3703} Southshore Stout · {npc:2333} Henchman Valik
-	-- was: ["{item:3703}, for {npc:2333}"] = "{item:3703}，交给{npc:2333}"
 	["{item:3703}, for {npc:2333}"] = "{item:3703}，交给{npc:2333}",
 
 	-- Step 50: Henchman Valik
@@ -318,7 +317,6 @@ return {
 	-- {area:272} Tarren Mill · {quest:556} Stone Tokens
 	["Head back east to {area:272} to hand in Bel'varil's {quest:556} (Bracers of Binding waits for the 36-38 Alterac visit)."] = "",
 	-- {npc:2437} Keeper Bel'varil
-	-- was: ["{npc:2437}, inside"] = "{npc:2437}：在屋内"
 	["{npc:2437}, inside"] = "{npc:2437}：在屋内",
 
 	-- Step 56: Melisara
@@ -360,7 +358,6 @@ return {
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider · Plains Creepers = {npc:2563} Plains Creeper
 	["Head east out of {area:272} through {area:1057} and follow the road east to {area:321}, the orc stronghold. Take its flight path and its lower-level Arathi quests (Highland Striders 30-31, Plains Creepers 32-33, and {area:313} 30-32)."] = "",
 	-- {npc:2792} Gor'mul
-	-- was: ["{npc:2792}, by the gate"] = "{npc:2792}，在大门旁"
 	["{npc:2792}, by the gate"] = "{npc:2792}，在大门旁",
 	-- {npc:2706} Tor'gan
 	-- plural, as words: Highland Striders = {npc:2559} Highland Strider
@@ -402,7 +399,6 @@ return {
 	["South of Hammerfall, Plains Creepers (32-33) spin their webs in the grass and drop {item:278225} for {npc:12920}."] = "",
 	-- {item:278225} Surgical Spidersilk
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
-	-- was: ["{item:278225}, from Plains Creepers"] = "{item:278225}，由平原狼蛛掉落"
 	["{item:278225}, from Plains Creepers"] = "{item:278225}，由平原狼蛛掉落",
 
 	-- Step 70: Hammerfall: Doctor Gregory Victor
@@ -427,7 +423,6 @@ return {
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "飞往{area:1497}",
 	-- {area:321} Hammerfall
-	-- was: ["{area:321} flight master"] = "{area:321}的飞行管理员"
 	["{area:321} flight master"] = "{area:321}的飞行管理员",
 
 	-- Step 74: Master Apothecary Faranell

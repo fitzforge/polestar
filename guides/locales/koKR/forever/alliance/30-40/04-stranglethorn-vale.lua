@@ -28,7 +28,6 @@ return {
 
 	-- Step 4: Fly to Darkshire
 	-- {area:42} Darkshire
-	-- was: ["Fly to {area:42}"] = "{area:42}(으)로 날아가세요"
 	["Fly to {area:42}"] = "{area:42}(으)로 날아가세요",
 	-- {zone:1453} Stormwind · {area:42} Darkshire · {zone:1434} Stranglethorn Vale
 	["From {zone:1453}, fly to {area:42} and head south into {zone:1434}."] = "",

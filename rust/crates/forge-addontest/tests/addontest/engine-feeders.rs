@@ -448,22 +448,22 @@ fn lines(v: &Value) -> Vec<String> {
 #[test]
 fn t_3033_unfinished_tusks_come_before_the_imported_gromgol_hand_in() {
 	let plan = |progress: i32| {
-		let mut setup = String::from("Polestar.Set('behavior.skipGrey', true); stub.world.moveTo(1434, 32.3, 27.8); stub.world.complete({581});");
+		let mut setup = String::from("Polestar.Set('behavior.skipGrey', true); stub.world.moveTo(1434, 35.6, 10.5); stub.world.complete({194});");
 		if progress >= 0 {
-			setup.push_str(&format!("stub.world.onQuest(582, {{20}}); stub.world.progress(582, 1, {progress});"));
+			setup.push_str(&format!("stub.world.onQuest(195, {{10}}); stub.world.progress(195, 1, {progress});"));
 		}
-		let out = shipped_with("Horde", "Orc", "WARRIOR", 40, "", "", "forever/horde/40-50/01-stranglethorn-vale", &setup);
+		let out = shipped_with("Alliance", "Human", "WARRIOR", 39, "", "", "forever/alliance/40-50/01-stranglethorn-vale", &setup);
 		lines(&out["feeders"])
 	};
-	for progress in [-1, 0, 4, 20] {
+	for progress in [-1, 0, 4, 10] {
 		let visits = plan(progress);
 		let at = |goal: &str| visits.iter().position(|line| line.split_whitespace().any(|word| word == goal));
-		let payment = at("turnin:582").expect("visit Nimboya");
-		assert!(payment <= at("accept:584").unwrap());
-		if progress < 20 {
-			assert!(at("collect:582").unwrap() < payment, "heads before payment at {progress}/20: {visits:?}");
+		let payment = at("turnin:195").unwrap_or_else(|| panic!("visit Hemet at progress={progress}: {visits:?}"));
+		assert!(payment <= at("accept:196").unwrap());
+		if progress < 10 {
+			assert!(at("kill:195").unwrap() < payment, "raptors before hand-in at {progress}/10: {visits:?}");
 		}
-		assert_eq!(at("accept:582").is_some(), progress < 0);
+		assert_eq!(at("accept:195").is_some(), progress < 0);
 	}
 }
 

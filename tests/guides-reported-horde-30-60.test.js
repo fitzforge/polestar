@@ -1959,11 +1959,15 @@ test("Valik's report: Valik only with Infiltration in the log, handed in at once
 // the missive dropped; from then on Valik's step could not progress (Valik hostile, no errand). With the missive in
 // the bags Infiltration is ready to hand in and Valik's errand, whose reward is that missive, is moot: the step
 // applies only while Infiltration is in the log and not yet complete.
-test("#1661: with the Syndicate Missive already in the bags the guide passes Henchman Valik", { skip }, () => {
+test("#1661: with the Syndicate Missive already in the bags the guide passes Henchman Valik", { skip }, (t) => {
 	const guide = 'forever/horde/30-40/05-arathi-highlands.guide';
 	const steps = compiled(guide).steps;
 	const s = steps.findIndex((st) => st.goals.some((g) => g.t === 'accept' && g.quest === 535)) + 1;
 	assert.ok((steps[s - 1].when || []).some((p) => p.k === 'complete' && p.neg && p.q === 533), 'gated on Infiltration not complete');
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], refData());
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
 	const who = { race: 'Tauren', raceName: 'Tauren', faction: 'Horde', cls: 'SHAMAN', className: 'Shaman', level: 38 };
 	const applies = (before) => engineRun(guide, who, { before, script: `emit({ applies = E.Applies(${s}) })` }).applies;
 	assert.equal(applies('w.onQuest(533, { 1 })'), true, 'Infiltration in the log, no missive yet: Valik');

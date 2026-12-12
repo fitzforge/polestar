@@ -14376,7 +14376,6 @@ do
 				{
 					title = "{npc:7916}: {quest:978}",
 					note = "On the way from the portal to the flight master, take {quest:978} (from level 52) from {npc:7916}.",
-					when = { { k = "level", op = ">=", n = 52 } },
 					goals = {
 						{ t = "accept", quest = 978, title = "Moontouched Wildkin", npc = 7916, npcName = "Erelas Ambersky", minLevel = 52, qlvl = 55, pre = { 3661 }, preTitles = { [3661] = "Favored of Elune?" }, map = 1438, x = 55.45, y = 92.03, z = 14.2, spotsPacked = "55.4,92,14.2,15,2", note = "{npc:7916}: the wildkin feathers lie along {zone:1452}'s road, on the next guide; {npc:7916} takes them at the end of 03-winterspring: keep it" },
 					},

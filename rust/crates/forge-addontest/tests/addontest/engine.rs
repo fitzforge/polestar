@@ -3746,7 +3746,7 @@ fn a_quest_still_in_the_log_is_not_handed_in_whatever_its_later_chain_says_2681_
 
 #[test]
 fn t_2939_bloodmage_supplies_count_each_unpaid_quest_against_the_same_stack() {
-	for (faction, race, guide) in [("Alliance", "Human", "forever/alliance/50-60/01-burning-steppes"), ("Horde", "Tauren", "forever/horde/40-50/05-the-hinterlands")] {
+	for (faction, race, guide) in [("Alliance", "Human", "forever/alliance/50-60/01-burning-steppes"), ("Horde", "Tauren", "forever/horde/50-60/04-azshara")] {
 		let dir = forge_addontest::run::addons_dir();
 		let part = format!("Polestar_Guides_{faction}");
 		let out = emitted(&RunAddon {

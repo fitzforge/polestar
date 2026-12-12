@@ -173,13 +173,11 @@ return {
 	["For {npc:7775} in {zone:1444}: keep it"] = "交给{zone:1444}的{npc:7775}：留着",
 
 	-- Step 33: Northern Pylon
-	-- was: ["Northern Pylon"] = "北部水晶塔"
 	["Northern Pylon"] = "北部水晶塔",
 	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
 	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
 
 	-- Step 34: Eastern Pylon
-	-- was: ["Eastern Pylon"] = "东部水晶塔"
 	["Eastern Pylon"] = "东部水晶塔",
 	-- {object:164957} Eastern Crystal Pylon
 	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",

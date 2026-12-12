@@ -16,7 +16,6 @@ return {
 	-- {area:1099} Camp Mojache · {area:976} Gadgetzan
 	["Coming from {area:1099}: fly straight to {area:976}."] = "",
 	-- {area:1099} Camp Mojache
-	-- was: ["{area:1099} flight master"] = "{area:1099}飛行管理員"
 	["{area:1099} flight master"] = "{area:1099}飛行管理員",
 
 	-- Step 2: Fly to Gadgetzan

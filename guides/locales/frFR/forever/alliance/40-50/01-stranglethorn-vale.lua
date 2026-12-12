@@ -560,7 +560,6 @@ return {
 	-- {area:35} Booty Bay · {quest:669} Sunken Treasure · {zone:1453} Stormwind
 	["Hearth back to {area:35} (your Hearthstone is still bound here) if you have not already, hand in Seahorn's {quest:669} upstairs, then fly to {zone:1453}."] = "",
 	-- {npc:2487} Fleet Master Seahorn
-	-- was: ["{npc:2487}, top floor"] = "{npc:2487}, dernier étage"
 	["{npc:2487}, top floor"] = "{npc:2487}, dernier étage",
 	-- {npc:2487} Fleet Master Seahorn · {npc:2610} Shakes O'Breen · {area:327} Faldir's Cove
 	["{npc:2487}: back to {npc:2610} in {area:327} (40-50/02-badlands, keep it)"] = "",

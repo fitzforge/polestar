@@ -176,6 +176,7 @@ return {
 
 	-- Step 31: Aka'rai
 	-- {npc:268705} Aka'rai · {area:2408} Shadowprey Village · {area:603} Sargeron
+	-- was: ["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603}, past {area:599} later on this visit."] = "{npc:268705} está junto al sendero que sale de {area:2408}, de camino al este: sus sátiros Odio Feroz están en {area:603}, pasando {area:599}, más adelante en esta visita."
 	["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603} on the northern loop."] = "",
 
 	-- Step 32: Melizza Brimbuzzle

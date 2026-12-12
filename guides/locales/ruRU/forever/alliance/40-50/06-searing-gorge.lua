@@ -8,7 +8,6 @@
 return {
 	-- Step 1: To Ironforge
 	-- {zone:1455} Ironforge
-	-- was: ["To {zone:1455}"] = "В таверну: {zone:1455}"
 	["To {zone:1455}"] = "В таверну: {zone:1455}",
 	-- {zone:1455} Ironforge · {zone:1425} Hinterlands · {area:144} Thelsamar
 	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn for the short gryphon flight to {area:144}."] = "",

@@ -194,7 +194,6 @@ return {
 
 	-- Step 40: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
-	-- was: ["Fly to {area:702}"] = "{area:702}(으)로 날아가기"
 	["Fly to {area:702}"] = "{area:702}(으)로 날아가기",
 
 	-- Step 42: Erelas Ambersky
