@@ -1098,7 +1098,7 @@ fn mark_target_switched_off_on_the_target_button_and_step_key_put_a_skull_on_a_l
 	// Not in a fight, where clearing the target would stop melee and Auto Shot.
 	let skull = kill_macro("Kobold Vermin") + "\n/tm [@target,harm,nodead] !8";
 	assert_eq!(out[1], json!([skull, skull]));
-	assert_eq!(out[2], (plain("Marshal Dughan") + "\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1").as_str());
+	assert_eq!(out[2], (plain("Marshal Dughan") + "\n/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1").as_str());
 	assert_eq!(out[3], plain("Marshal Dughan").as_str(), "turned off again");
 	let long = text(&out[4]);
 	assert!(long.len() <= 255, "fits a macro");
@@ -1145,7 +1145,7 @@ fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_lef
 	let marked = vermin.clone() + "\n/tm [@target,harm,nodead] !8";
 	let pinged = vermin_ping + "\n/tm [@target,harm,nodead] !8";
 	assert_eq!(out[2], both(&marked, &pinged), "the ping right after the target, the mark last");
-	let star = "\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1";
+	let star = "\n/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1";
 	assert_eq!(out[3], both(&(plain("Marshal Dughan") + star), &(ping("Marshal Dughan") + star)), "an NPC goal's NPC is pinged too, the star last");
 	let long = text(&out[4]);
 	assert!(long.len() <= 255, "fits a macro");
@@ -1380,7 +1380,7 @@ fn mark_target_the_icon_for_mobs_and_for_npcs_is_a_setting_a_new_one_each_press_
 	assert_eq!(out[2], json!(["~2", "~2"]), "the target button and the step key share the cycle");
 	assert_eq!(out[3], "~2", "one count for both kinds: the NPC press after the mob's goes on from it");
 	assert_eq!(
-		out[4], "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1",
+		out[4], "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1",
 		"an unknown setting falls back to the star"
 	);
 }
@@ -2732,7 +2732,7 @@ fn target_button_names_the_step_s_npc_goals_when_it_has_no_mob_the_arrow_s_goal_
 	assert_eq!(out[1], json!([["Deputy Willem", "Marshal Dughan"], "Deputy Willem"]), "the arrow's goal first");
 	assert_eq!(out[2], json!(["Kobold Vermin"]));
 	assert_eq!(out[3], 0);
-	assert_eq!(out[4], "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1", "an NPC takes the NPC mark");
+	assert_eq!(out[4], "/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1", "an NPC takes the NPC mark");
 }
 
 #[test]
@@ -3032,8 +3032,8 @@ fn target_button_while_you_re_here_mobs_before_the_step_s_npc_beyond_the_radius_
 	.concat();
 	let out = run_with(&script, "SLASH_PING1 = \"/ping\"", None);
 	let mob_first =
-		"/cleartarget [nocombat][dead]\n/targetexact Skeletal Fiend\n/targetexact [noharm] Skeletal Fiend\n/cleartarget [dead][noharm]\n/targetexact [noexists] Sven Yorgen\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] !1";
-	let npc_first = "/cleartarget [nocombat][dead]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/targetexact [noexists] Skeletal Fiend\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] !1";
+		"/cleartarget [nocombat][dead]\n/targetexact Skeletal Fiend\n/targetexact [noharm] Skeletal Fiend\n/cleartarget [dead][noharm]\n/targetexact [noexists] Sven Yorgen\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [exists,noharm,nodead] !1";
+	let npc_first = "/cleartarget [nocombat][dead]\n/targetexact Sven Yorgen\n/cleartarget [dead]\n/targetexact [noexists] Skeletal Fiend\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8\n/tm [exists,noharm,nodead] !1";
 	assert_eq!(out[0], "Sven Yorgen", "no rows: the NPC alone");
 	assert_eq!(out[1], json!(["Skeletal Fiend, Sven Yorgen", "Skeletal Fiend", mob_first]), "200 yd from Sven: the row's mob first, pinged, each kind with its own mark (#2152)");
 	assert_eq!(out[2], json!(["Sven Yorgen, Skeletal Fiend", "Sven Yorgen", npc_first]), "100 yd: Sven first, pinged, each kind with its own mark");
