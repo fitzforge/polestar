@@ -1138,6 +1138,7 @@ L["Reset everything: clear every tick and skip for the current guide, also those
 -- L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = ""
 -- L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = ""
 -- L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = ""
+-- L["Free mode: Your quests"] = ""
 
 -- Theme/Theme.lua
 L["Dusk"] = "黄昏"
@@ -1418,6 +1419,10 @@ L["Transmogrifier"] = "幻化师"
 L["No %s for your side."] = "没有适合你阵营的%s。"
 L["Battlemaster"] = "战场军官"
 L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = "让箭头指向最近的训练师、职业训练师、修理点、材料商、商人、旅店老板、银行、邮箱、拍卖行、飞行管理员、兽栏管理员或战场军官。"
+-- L["Friendly auction house"] = ""
+-- L["Friendly"] = ""
+-- L["Neutral auction house"] = ""
+-- L["Any"] = ""
 
 -- Nav/Prompts.lua
 L["travel button: Hearth"] = "炉石"
@@ -5388,7 +5393,6 @@ L["The size of Polestar's text, apart from the window scale. The guide window ha
 -- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 -- L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."] = ""
 -- L["Muted text"] = ""
--- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 
 -- UI/Looks/GuideWindow.lua
 L["The game's looks keep their own bar."] = "游戏原生风格使用自带的进度条。"
@@ -5550,15 +5554,6 @@ L["Where the cards round the window stand (Optional, While you're here, Along th
 -- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
 -- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Layout."] = ""
--- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Essentials > Layout."] = ""
--- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Essentials > Layout."] = ""
--- L["Panels & cards"] = ""
--- L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."] = ""
--- L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
--- L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."] = ""
--- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
--- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
--- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
 -- L["Polestar's own layout: the step, its parts and Up next in one window."] = ""
 -- L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] = ""
 -- L["Alpha: super compact is new and may still change."] = ""
@@ -6996,6 +6991,9 @@ L["Upgrades on your route (%d)"] = "路线上的装备提升（%d）"
 -- UI/GuideOptions.lua
 -- L["Keybinds & Gamepad"] = ""
 -- L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] = ""
+
+-- GroupFinder/UI/PartyBox.lua
+-- L["not accepted"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
