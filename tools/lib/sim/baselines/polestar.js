@@ -64,10 +64,11 @@ function groupPicker(groups) {
 // A step's `when dungeon` and `when group` predicates hold for the character:
 // a `when dungeon` step only for a chosen dungeon (ctx.chosen), `when !dungeon`
 // only for one not chosen; a `when group` step only for a group quest the
-// character does (ctx.grouped), `when !group` only for one it skips. Other
+// character does (ctx.grouped), `when !group` only for one it skips; a `when
+// party` step only for a character in a party, which the play's never is. Other
 // `when` predicates are the play's (not modelled here).
 function whenHolds(step, ctx) {
-	return !(step.when || []).some((p) => (p.k === 'dungeon' && ctx.chosen(p) === !!p.neg) || (p.k === 'group' && ctx.grouped(p.q) === !!p.neg));
+	return !(step.when || []).some((p) => (p.k === 'dungeon' && ctx.chosen(p) === !!p.neg) || (p.k === 'group' && ctx.grouped(p.q) === !!p.neg) || (p.k === 'party' && !p.neg));
 }
 
 // A `level` goal's checkpoint: its level and the XP into it (`level 28.9` is 90%

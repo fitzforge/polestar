@@ -310,6 +310,7 @@ step Back to Gornek
 | `buff <spell>` | the character has the aura of that spell id, a buff or a debuff (`when !buff 1126` while the blessing is not on) |
 | `equipped <item>` | the character wears the item (`when !equipped 6256` for the step that says to take the Fishing Pole in hand). While the client cannot say, neither `equipped` nor `!equipped` holds |
 | `indoors` | the character is indoors, as the game says it: in a cave, a mine or a building (`when indoors` for the step that leads back out). While the client cannot say, neither holds |
+| `party [N]` | the character is in a party, of N or more players when N is written (2 to 5, the character among them): a raid is no party, where quest kills do not count. `when party 3` is for a step that needs two more players, `when !party` for the way alone. Alone, `party` fails and the route passes the step as for any other state; for a group quest the player should decide on, `group <quest>` waits and asks |
 | `group <quest>` | the player chose to do that group quest; `!group` holds when they chose to skip it. Until they answer, the route waits at the step and asks (see "Group quests" below); not on a `next` line or a `skipto` |
 
 `!` in front of any predicate but `level` turns it around: `!onquest 788`

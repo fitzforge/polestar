@@ -16,7 +16,7 @@ use crate::obj;
 use crate::re;
 use crate::xp::level_point;
 
-pub const KINDS: [&str; 24] = [
+pub const KINDS: [&str; 25] = [
 	"level",
 	"money",
 	"onquest",
@@ -41,6 +41,7 @@ pub const KINDS: [&str; 24] = [
 	"indoors",
 	"spec",
 	"way",
+	"party",
 ];
 
 /// Profession specialisations, each a list of the spells a character learns one of, with the client's names
@@ -98,7 +99,7 @@ pub fn read_standing_text(text: &str) -> Option<Result<Standing, String>> {
 const QUEST_ONE: [&str; 4] = ["complete", "turnedin", "available", "group"];
 /// The predicates that name a place.
 pub const PLACE: [&str; 3] = ["zone", "subzone", "bound"];
-const USAGE: &str = "predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone \"<Name>\", [!]subzone \"<Name>\", [!]bound \"<Location>\", [!]dungeon \"<Name>\", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi \"<Flight point>\", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors, [!]spec <spell>, [!]way <key>";
+const USAGE: &str = "predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone \"<Name>\", [!]subzone \"<Name>\", [!]bound \"<Location>\", [!]dungeon \"<Name>\", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi \"<Flight point>\", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors, [!]spec <spell>, [!]way <key>, [!]party [N]";
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct WhenError {
@@ -113,6 +114,10 @@ fn fail(error: impl Into<String>) -> Result<V, WhenError> {
 fn is_int(s: &str) -> bool {
 	!s.is_empty() && s.bytes().all(|b| b.is_ascii_digit())
 }
+
+/// The least and the most players a `party` predicate may name: two make a party, five fill one.
+pub const PARTY_MIN: f64 = 2.0;
+pub const PARTY_MAX: f64 = 5.0;
 
 /// A step label, as parse.rs reads `label <name>`.
 pub fn is_label(s: &str) -> bool {
@@ -312,6 +317,20 @@ pub fn parse_when(rest: &str) -> Result<V, WhenError> {
 	if kind == "indoors" {
 		if !args.is_empty() {
 			return fail("`indoors` takes nothing after it");
+		}
+		return Ok(V::Obj(value));
+	}
+	if kind == "party" {
+		// Nothing after it: any party. A size: a party of that many players or more.
+		if !args.is_empty() {
+			if !is_int(args) {
+				return fail("`party` takes nothing or the least size of the party: party [N]");
+			}
+			let n = str_to_num(args);
+			if !(PARTY_MIN..=PARTY_MAX).contains(&n) {
+				return fail(format!("malformed party size \"{args}\" ({PARTY_MIN} to {PARTY_MAX} players)"));
+			}
+			value.set("n", n);
 		}
 		return Ok(V::Obj(value));
 	}

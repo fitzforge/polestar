@@ -828,6 +828,33 @@ fn isindoors_the_client_s_indoor_state_nil_without_isindoors_or_when_it_errors()
 	assert_eq!(out, json!({ "inside": true, "outside": false, "err": true, "none": true }));
 }
 
+/// `when party` reads the party's size (Compat.PartySize): the players of the party with the character among
+/// them, 0 alone, in a raid, or on a client without the calls or that will not say.
+#[test]
+fn partysize_the_players_of_the_party_the_character_among_them_zero_alone_in_a_raid_or_without_the_calls() {
+	let out = run(r#"
+		local r = {}
+		local party, raid = 0, false
+		IsInGroup = function() return party > 0 end
+		IsInRaid = function() return raid end
+		GetNumGroupMembers = function() return party end
+		r.alone = C.PartySize()
+		party = 2; r.two = C.PartySize()
+		party = 5; r.five = C.PartySize()
+		raid = true; r.raid = C.PartySize()
+		raid = false
+		GetNumGroupMembers = function() return nil end
+		r.unsaid = C.PartySize()
+		GetNumGroupMembers = function() return party end
+		IsInRaid = nil
+		r.noRaidCall = C.PartySize()
+		IsInGroup = nil
+		r.noGroupCall = C.PartySize()
+		emit(r)
+	"#);
+	assert_eq!(out, json!({ "alone": 0, "two": 2, "five": 5, "raid": 0, "unsaid": 0, "noRaidCall": 0, "noGroupCall": 0 }));
+}
+
 #[test]
 fn isswimming_the_client_s_swimming_state_nil_without_isswimming_or_when_it_errors() {
 	let out = run(r#"

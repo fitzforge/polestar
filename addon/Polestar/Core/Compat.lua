@@ -375,6 +375,16 @@ function Compat.IsInInstance()
 	return true, kind
 end
 
+-- The players in the character's party, the character among them: 0 alone, in
+-- a raid, or on a client without the calls. A party is up to five players
+-- (`when party`, Core/Engine.lua).
+function Compat.PartySize()
+	if not (IsInGroup and IsInRaid and GetNumGroupMembers) then return 0 end
+	if IsInRaid() or not IsInGroup() then return 0 end
+	local n = readable(GetNumGroupMembers())
+	return type(n) == "number" and n or 0
+end
+
 -- The instance the player is in: its map ID (GetInstanceInfo's 8th value,
 -- Map.csv's ID, as the Codex's instance records carry it), or nil outside or
 -- while the client keeps it secret.

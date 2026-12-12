@@ -1692,6 +1692,10 @@ function resolveWhen(list, zoneId, levels, data, warn, sides, err) {
 			}
 			case 'indoors':
 				break;
+			case 'party':
+				// Nothing more, or the least size of the party (2 to 5 players).
+				if (p.n !== undefined) w.n = p.n;
+				break;
 			case 'equipped':
 				w.item = p.item;
 				if (haveItems && !data.item(p.item)) warn(p.line, `item ${p.item} is not in data (new Forever content?)`);
@@ -1738,7 +1742,7 @@ function resolveWhen(list, zoneId, levels, data, warn, sides, err) {
 	const key = (p) => JSON.stringify({ ...p, neg: undefined, line: undefined });
 	for (const p of list) {
 		if (p.k !== 'level' && list.some((o) => o !== p && !!o.neg !== !!p.neg && key(o) === key(p))) {
-			warn(p.line, `the step asks for \`${p.k}\` and \`!${p.k}\` of the same ${p.k === 'has' || p.k === 'upgrade' ? 'item' : p.k === 'onquest' || p.k === 'complete' || p.k === 'turnedin' || p.k === 'available' || p.k === 'group' ? 'quest' : p.k === 'dungeon' ? 'dungeon' : p.k === 'done' ? 'step' : p.k === 'skill' ? 'profession and rank' : p.k === 'cooldown' ? (p.item ? 'item' : 'spell') : p.k === 'knows' ? 'spell' : p.k === 'spec' ? 'specialisation' : p.k === 'way' ? 'way' : p.k === 'taxi' ? 'flight path' : 'place'}: no character sees it`);
+			warn(p.line, `the step asks for \`${p.k}\` and \`!${p.k}\` of the same ${p.k === 'has' || p.k === 'upgrade' ? 'item' : p.k === 'onquest' || p.k === 'complete' || p.k === 'turnedin' || p.k === 'available' || p.k === 'group' ? 'quest' : p.k === 'dungeon' ? 'dungeon' : p.k === 'done' ? 'step' : p.k === 'skill' ? 'profession and rank' : p.k === 'cooldown' ? (p.item ? 'item' : 'spell') : p.k === 'knows' ? 'spell' : p.k === 'spec' ? 'specialisation' : p.k === 'way' ? 'way' : p.k === 'taxi' ? 'flight path' : p.k === 'party' ? 'party' : 'place'}: no character sees it`);
 			break;
 		}
 	}

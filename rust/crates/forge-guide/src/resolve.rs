@@ -2867,6 +2867,10 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 				}
 			}
 			"indoors" => {}
+			"party" => {
+				// Nothing more, or the least size of the party (2 to 5 players).
+				set_if(&w, "n", p.get("n"));
+			}
 			"upgrade" | "equipped" => {
 				w.set("item", p.get("item"));
 				if have_items && !data.item(&p.get("item")).truthy() {
@@ -3065,6 +3069,7 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 				"spec" => "specialisation",
 				"way" => "way",
 				"taxi" => "flight path",
+				"party" => "party",
 				_ => "place",
 			};
 			r.warn(&p.get("line"), format!("the step asks for `{k}` and `!{k}` of the same {what}: no character sees it"), None);
