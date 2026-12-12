@@ -131,6 +131,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		local view = GF.View()
 		local E = Engine()
 		local g = E and E.GetGuide and E.GetGuide()
+		-- Following a party member (Party.Follow): the one notice, the guide being theirs.
+		local P = ns.Party
+		local fw = P and P.Following and P.Following()
+		if fw then return "following", { name = fw.name, step = view and view.index } end
 		-- On the way to a nearby service, a dungeon or a trainer (Nav.StartTrip),
 		-- or to a point of the player's own: the way back first.
 		local t = navTrip()
@@ -531,6 +535,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			local h = floor(9 + banner.Text:GetStringHeight() + 9 + 0.5)
 			banner:SetHeight(h)
 			return h
+		elseif kind == "following" then
+			banner.Icon:SetTexture(Theme.Media("icon-group"))
+			banner.Text:SetText(string.format(L["Following %s"], n.name))
+			placeLink(banner.Jump, L["Stop following"], 0, -4)
+			banner.Close:Hide()
 		elseif kind == "closedTab" then
 			banner.Icon:SetTexture(Theme.Media("close"))
 			banner.Text:SetText(string.format(L["Closed %s"], n.title))
@@ -825,7 +834,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.TakeBanner()
 		local kind, n = bannerNotice()
 		local E = Engine()
-		if kind == "trip" then
+		if kind == "following" then
+			if ns.Party and ns.Party.Unfollow then ns.Party.Unfollow() end
+		elseif kind == "trip" then
 			ns.Nav.EndTrip()
 		elseif kind == "own" then
 			ns.Nav.BackToGuide()
@@ -953,7 +964,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif kind == "away" then
 			-- Looking ahead or back: closed for this step (awayNotice), another step has its own
 			notices.away = n.guideId .. ":" .. n.index
-		elseif kind == "group" or kind == "lost" or kind == "dungeon" or kind == "dungeonRun" or kind == "faction" then
+		elseif kind == "group" or kind == "lost" or kind == "dungeon" or kind == "dungeonRun" or kind == "faction" or kind == "following" then
 			-- a group quest, a lost one or a dungeon is answered, never dismissed
 		elseif kind == "log" then
 			notices.logSeen = n.key
@@ -1006,6 +1017,10 @@ ns.UI.GuideFrame.Part(function(GF)
 				notices.skipped = nil
 				if F:IsShown() and ns.IsLoggedIn() then GF.Layout() end
 			end)
+		end)
+		-- Following someone or not: the follow card comes or goes.
+		ns.On("PARTY_FOLLOW_CHANGED", function()
+			if F and ns.IsLoggedIn() then GF.Layout() end
 		end)
 		-- GUIDE_OUTLEVELED(guideId, suggestedId): the player has outgrown the guide
 		-- in the active tab; offer the suggested one until dismissed or taken.

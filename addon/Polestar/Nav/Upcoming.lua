@@ -130,6 +130,8 @@ end
 function Upcoming.Build()
 	local E = ns.Engine
 	local live = E and E.GetLiveStep and E.GetLiveStep()
+	-- While following a party member, the steps after theirs (the step on screen).
+	if E and E.Following and E.Following() then live = E.GetStepIndex() end
 	if not live then return {} end
 	local want = Upcoming.Count()
 	local count, pins, n = E.GetStepCount(), {}, 0
