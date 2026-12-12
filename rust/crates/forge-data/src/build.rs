@@ -519,19 +519,35 @@ pub fn run(o: &Options, log: &dyn Fn(&str)) -> Result<Output, String> {
 	}
 
 	lap("questie merge");
-	// A spawn listed on a continent's map and on a zone's or a city's stays off the continent's
+	// A spawn listed on a continent's map and on a zone's or a city's stays off the continent's, and a
+	// spot on two neighbouring zones' maps stays on the map of the zone its ground is in (#2875)
 	// (spawns::drop_map_copies; the merge already left out pfQuest's other copies).
+	let grid = forge_nav::grid::Grid::open(&o.root.join("data").join("local").join("nav4"), 256).ok();
+	if grid.is_none() {
+		warnings.push("no navigation grid at data/local/nav4: a spawn on two zones' maps keeps both copies (#2875)".into());
+	}
+	// The zone of a world point: the AreaTable area of the grid's ground chunk under it (Grid::chunk_area), resolved to
+	// its UiMapID. A chunk has one area (the terrain's), so a city under or inside a zone (the Undercity under
+	// Tirisfal Glades) is not told apart from it here: spawns.rs asks this only between two zones beside each other.
+	let zone_at = |c: f64, wx: f64, wy: f64| -> Option<i64> {
+		let g = grid.as_ref()?;
+		if c.fract() != 0.0 || c < 0.0 {
+			return None;
+		}
+		let area = g.chunk_area(c as u32, wx, wy)? as f64;
+		fmaps.as_ref().and_then(|f| f.resolve_area(area)).or_else(|| maps.resolve_area(area))
+	};
 	let (mut points, mut npcs, mut objects) = (0, 0, 0);
 	for (table, count) in [(&norm.npcs, &mut npcs), (&norm.objects, &mut objects)] {
 		for e in table.values() {
-			if let Some((spawns, n)) = crate::spawns::drop_map_copies(&e.get("spawns"), &frame_of) {
+			if let Some((spawns, n)) = crate::spawns::drop_map_copies(&e.get("spawns"), &frame_of, Some(&zone_at)) {
 				e.set("spawns", spawns);
 				points += n;
 				*count += 1;
 			}
 		}
 	}
-	log(&format!("continent copies: {points} spawn points dropped from {npcs} NPCs and {objects} objects"));
+	log(&format!("map copies: {points} spawn points dropped from {npcs} NPCs and {objects} objects"));
 	// The web zone lists' change notes, before our own corrections.
 	let mut wh = None;
 	if qz.is_some() && o.web_zones {

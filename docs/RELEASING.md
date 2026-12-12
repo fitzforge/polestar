@@ -178,6 +178,11 @@ version throughout.
 
 2. Set the version and rebuild the data, the data addons and the guides:
 
+   Make the maintainer's navigation grid available at `data/local/nav4` in the
+   release checkout, including its index and tiles. The data build reads the
+   ground area from those tiles to place border spawns. If it warns that the
+   grid is missing, restore the grid and rebuild before reviewing the data diff.
+
    ```sh
    forge release version 0.2.0
    forge data build --kb --strict-placeholders --questie <AddOns folder of the QuestieDB to use> --recordings <the recordings archive>   # fetches the sources first (forge data sources); stops on a placeholder name a player would read
