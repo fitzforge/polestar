@@ -50,8 +50,11 @@ end
 
 -- The text to use: the player's own ("" when turned off), else the default.
 function Messages.Template(kind)
-	local m = ns.Get(Messages.KINDS[kind].text)
-	if type(m) == "string" then return m end
+	local k = Messages.KINDS[kind].text
+	local m = ns.Get(k)
+	if type(m) == "string" then
+		return m == ns.P.GetDefault(ns.SECTION .. "." .. k) and L[m] or m
+	end
 	return Messages.Default(kind)
 end
 
