@@ -304,7 +304,7 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(out.tree.about, ['about', 'thanks']);
 	// By name: pr/settings-essentials puts an Essentials tab before them.
 	assert.deepEqual(out.questingTabs.filter((n) => n !== 'Essentials'), ['Quests', 'Rewards & gear', 'Buttons', 'Group']);
-	assert.ok(out.questsTabKeys <= 22, out.questsTabKeys);
+	assert.ok(out.questsTabKeys <= 23, out.questsTabKeys);
 
 	assert.deepEqual(tabsOf(out, 'guide'), ['While you play', 'Automation', 'Arrow & routes']);
 	assert.deepEqual(sectionsOf(out, 'guide', 'While you play'), ['Dynamic Questing', 'Pause', 'Level pace']);
@@ -357,6 +357,7 @@ test('misplaced settings sit in their new home', () => {
 	assert.equal(out.sectionOf['qol.questBagMarks'], 'Quest items');
 	assert.equal(out.sectionOf['qol.questSellWarning'], 'Quest items');
 	assert.equal(out.sectionOf['qol.auctionBuys'], 'Quest items');
+	assert.equal(out.parentOf['qol.auctionBuysGuideOnly'], 'qol.auctionBuys');
 	assert.equal(has('guide', 'Professions'), false);
 	assert.equal(out.home['professions.materials'], undefined, 'no default way for profession guides: each get step asks');
 	assert.equal(out.home['professions.altMaterials'], 'guide › Automation › Profession guides');

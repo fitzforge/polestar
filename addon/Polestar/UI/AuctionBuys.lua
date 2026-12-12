@@ -15,7 +15,7 @@
 --   auctioneer of the character's side in its zone, from the Codex's
 --   auctioneer role as Nearby services finds them, within REACH yards while
 --   the character rests in the town, else within NEAR), the card lists
---   what the quests ahead in the guide and in the log still need, with "Show
+--   what the quests in the selected shopping scope still need, with "Show
 --   me the auctioneer" (the arrow to the nearest one, Nearby.Go). Once per
 --   visit (CharState().auctionVisit holds the town's map until the character
 --   is seen out of every auctioneer's reach). Never in combat (it waits for
@@ -247,7 +247,7 @@ function AU.CheckTown()
 	end
 	local E = ns.Engine
 	if (E and E.EscortRunning and E.EscortRunning()) or not windowShown() then return false end
-	local list = AB().List("all")
+	local list = AB().List()
 	if #list == 0 then return false end
 	place = place or AU.AuctioneerHere(true)
 	if not place or st.auctionVisit == place.map then return false end
@@ -432,7 +432,7 @@ end
 -- Fill the list from what the quests and the profession guide need now.
 function AU.Layout()
 	if not (F and F:IsShown()) then return end
-	local list = on() and AB().List("all") or {}
+	local list = on() and AB().List() or {}
 	local mats = materials()
 	local M = ns.Materials
 	local open = M and M.AuctionFrame()
@@ -445,6 +445,9 @@ function AU.Layout()
 		hint = L["The auction house is unavailable to Self-Found characters."]
 	elseif not on() then
 		hint = L["Auction house buys are off. Turn them back on under Settings > Questing > Quests."]
+	elseif ns.Get("qol.auctionBuysGuideOnly") then
+		hint = #list > 0 and L["The current guide's quests need these items."]
+			or L["Nothing to buy for the current guide."]
 	elseif #list == 0 then
 		hint = L["Nothing to buy at the auction house: the quests ahead get what they need on the way."]
 	else
@@ -570,7 +573,7 @@ end
 -- The guide window's menu: "Auction house buys (N)" while there are any.
 function AU.MenuItem()
 	if not on() then return nil end
-	local n = #AB().List("all")
+	local n = #AB().List()
 	if n == 0 then return nil end
 	return { text = format(L["Auction house buys (%d)"], n), icon = "icon-buy", onClick = AU.Show }
 end
@@ -621,7 +624,7 @@ local function refreshCard()
 	local g = E and E.GetGuide and E.GetGuide()
 	-- The guide's card is about its guide: another one running, it goes.
 	if kind == "guide" and not (g and g.id == m.forGuide) then return T.Hide() end
-	local list = AB().List(kind == "town" and "all" or "guide")
+	local list = AB().List(kind == "guide" and "guide" or nil)
 	if #list == 0 then return T.Hide() end
 	local fresh = AU.CardModel(kind, list, m.town)
 	fresh.forGuide = m.forGuide
@@ -671,7 +674,7 @@ ns.RegisterEvent("AUCTION_HOUSE_SHOW", function()
 		local M = ns.Materials
 		local AHF = M and M.AuctionFrame()
 		if not AHF or ns.Hidden() then return end
-		if (on() and #AB().List("all") or 0) + #materials() == 0 then
+		if (on() and #AB().List() or 0) + #materials() == 0 then
 			AU.Layout()
 			return
 		end

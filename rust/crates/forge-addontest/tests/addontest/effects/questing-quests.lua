@@ -158,5 +158,18 @@ return {
 			PolestarAuctionBuys:Hide()
 			return text
 		end,
+		["qol.auctionBuysGuideOnly"] = {
+			prepare = function()
+				Q.AddChunk("quests", 4449, 4449, "\n4449\t'Caught!;48;1;;;;;;;;;{2,4306,15\n")
+				Q.AddChunk("items", 4306, 4306, "\n4306\t'Silk Cloth;1;5839;10;0\n")
+				w.itemInfo[4306] = { name = "Silk Cloth", classID = 7 }
+				w.accept(4449, { { type = "item", required = 15, text = "Silk Cloth" } }, "Caught!")
+			end,
+			probe = function()
+				local entry = Polestar.UI.AuctionBuys.MenuItem()
+				return entry and entry.text or false
+			end,
+			cleanup = function() w.abandon(4449) end,
+		},
 	},
 }

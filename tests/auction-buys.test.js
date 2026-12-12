@@ -218,6 +218,71 @@ test('complete and turn-in goals surface item requirements in the guide and lega
 });
 
 
+test('current-guide-only buys follow guide switches while Caught! stays in the quest log', () => {
+	runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local ns, w = Polestar, stub.world
+			local E, Q, AU = ns.Engine, ns.QuestDB, ns.UI.AuctionBuys
+			Q.AddChunk("quests", 4449, 4449, "\\n4449\\t'Caught!;48;1;;;;;;;;;{2,4306,15\\n")
+			Q.AddChunk("items", 4306, 4306, "\\n4306\\t'Silk Cloth;1;5839;10;0\\n")
+			Q.SetMeta({})
+			w.itemInfo[4306] = { name = "Silk Cloth", classID = 7 }
+			w.onQuest(4449, { { type = "item", required = 15, text = "Silk Cloth" } })
+
+			ns.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+			assert(ns.RegisterGuide({
+				id = "test/searing-gorge", pack = "test", title = "Searing Gorge", minLevel = 1, maxLevel = 60,
+				steps = { { title = "The Grimesilt outhouse", goals = {
+					{ t = "collect", quest = 4449, item = 4306, itemName = "Silk Cloth", count = 15, map = 1427, x = 63.9, y = 60.4 },
+				} } },
+			}))
+			assert(ns.RegisterGuide({
+				id = "test/un-goro", pack = "test", title = "Tanaris & Un'Goro Crater", minLevel = 1, maxLevel = 60,
+				steps = { { title = "Enter Un'Goro", goals = { { t = "goto", map = 1449, x = 40, y = 40 } } } },
+			}))
+			E.SetGuide("test/un-goro")
+			stub.advance(1)
+			AU.Show()
+			local frame = PolestarAuctionBuys
+			local function showsSilk()
+				local row = frame.rows[1]
+				return row and row:IsVisible() and row.Title:GetText() == "15 Silk Cloth"
+			end
+			assert(showsSilk() and AU.MenuItem(), "the default includes open quests outside the current guide")
+
+			ns.Set("qol.auctionBuysGuideOnly", true)
+			stub.advance(0.5)
+			assert(not showsSilk() and not AU.MenuItem(), "the open list and menu follow the new scope")
+			assert(ns.Compat.IsOnQuest(4449), "Caught! remains in the quest log")
+
+			AU.Hide()
+			AuctionHouseFrame = CreateFrame("Frame", "AuctionHouseFrame", UIParent)
+			AuctionHouseFrame:Show()
+			stub.fire("AUCTION_HOUSE_SHOW")
+			stub.advance(0.1)
+			assert(not frame:IsShown(), "an unrelated quest alone cannot open the docked list")
+
+			E.SetGuide("test/searing-gorge")
+			stub.advance(0.5)
+			assert(E.GetGuide().id == "test/searing-gorge", "Searing Gorge is active")
+			assert(AU.MenuItem(), "Caught! counts toward the shopping menu in Searing Gorge")
+			stub.fire("AUCTION_HOUSE_SHOW")
+			stub.advance(0.1)
+			assert(showsSilk(), "the docked list shows Silk Cloth in Searing Gorge")
+
+			E.SetGuide("test/un-goro")
+			stub.advance(0.5)
+			assert(not showsSilk() and not AU.MenuItem(), "the docked list follows guide switches")
+			ns.Set("qol.auctionBuysGuideOnly", false)
+			stub.advance(0.5)
+			assert(showsSilk() and AU.MenuItem(), "turning off the setting restores quest-log buys")
+		`,
+	});
+});
+
 test('optional goals and optional-only quests stay out across collect, complete, turn-in and log paths', () => {
 	const { emitted } = runAddon({
 		stubs: ['stub_world.lua', 'stub_quests.lua'], addons: ['Polestar'], login: true,
