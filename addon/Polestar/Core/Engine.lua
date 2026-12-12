@@ -3543,6 +3543,23 @@ function Own.gatherRank(goal)
 	return C.GetSkillRank and ((line and C.GetSkillRank(line)) or (goal.skill and C.GetSkillRank(goal.skill))) or 0
 end
 
+-- The Skinning rank a beast of level `lvl` needs (1 to 10: 1; 11 to 20: (lvl - 10) * 10; 21+: lvl * 5).
+function Own.skinSkill(lvl)
+	if lvl <= 10 then return 1 end
+	if lvl <= 20 then return (lvl - 10) * 10 end
+	return lvl * 5
+end
+
+-- The profession rank an area asks: its own `skill`, else for Skinning the rank its lowest-level beasts ask.
+function Own.areaSkill(goal, c)
+	local s = tonumber(c.skill)
+	if s then return s end
+	if Own.gatherLine(goal) == 393 and type(c.levels) == "table" and tonumber(c.levels.min) then
+		return Own.skinSkill(tonumber(c.levels.min))
+	end
+	return nil
+end
+
 local function farmSeconds(goal, c)
 	local level = player.level or 1
 	local lo, hi = level, level
@@ -3577,6 +3594,8 @@ local function farmSeconds(goal, c)
 end
 
 local function pickFor(goal)
+	local areaGoal = Own.isAreaGoal(goal)
+	local rank = areaGoal and Own.gatherRank(goal) or 0
 	local p = picks[goal]
 	-- A tab behind the one shown (Own.inBackground: evaluate's pass over the other tabs, the other-tab card, the map
 	-- layers) ranks a goal's places by distance alone, without the route plans below (`rough`): nobody is shown its
@@ -3584,20 +3603,18 @@ local function pickFor(goal)
 	-- probe: 50-200 ms a subzone with two Tailoring guides behind the leveling guide). Once its tab is the one shown,
 	-- a rough pick is ranked again in full. A gathering area's ranking is its own (its way in, the area kept) and
 	-- stays as it is.
-	local rough = Own.inBackground() and not Own.isAreaGoal(goal)
-	if p and p.gen == contextGen and (rough or not p.rough) then return p end
+	local rough = Own.inBackground() and not areaGoal
+	if p and p.gen == contextGen and (rough or not p.rough) and (not areaGoal or p.rank == rank) then return p end
 	local C = Compat()
 	local here = ns.PlayerPoint()
 	local hereCont = here and C.GetContinentMap and C.GetContinentMap(here.map)
 	local hc, hx, hy
 	if here then hc, hx, hy = C.MapToWorld(here.map, here.x, here.y, here.f) end
-	local areaGoal = Own.isAreaGoal(goal)
 	local farm = (goal.t == "collect" and not goal.quest) or areaGoal
 	local zoneLevels = ns.Maps and ns.Maps.GetZoneLevels
 	local list, tier, cost, extra, order, gap = {}, {}, {}, {}, {}, {}
 	local reasonable = false
 	local level, safeFrom, safeMap, skillFrom = player.level or 1, nil, nil, nil
-	local rank = areaGoal and Own.gatherRank(goal) or 0
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
 		-- Another race's starting area is never theirs (a level 3 Tauren must never be offered the Valley of Trials).
@@ -3607,8 +3624,9 @@ local function pickFor(goal)
 			if not safeFrom or l < safeFrom then safeFrom, safeMap = l, c.map end
 			usable = false
 		end
-		-- An area asking a higher rank than the player's (a water where fish still get away) is none of theirs yet.
-		local ask = areaGoal and tonumber(c.skill)
+		-- An area asking a higher rank than the player's (a water where fish still get away, or Skinning beasts above
+		-- the player's skill) is none of theirs yet.
+		local ask = areaGoal and Own.areaSkill(goal, c)
 		if usable and ask and ask > rank then
 			if not skillFrom or ask < skillFrom then skillFrom = ask end
 			usable = false
@@ -3795,7 +3813,7 @@ local function pickFor(goal)
 		end
 	end
 	if areaGoal then Own.areaLead[goal] = why == "here" and lead and on or nil end
-	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, safeMap = safeMap, skillFrom = skillFrom, cost = cost, extra = extra, best = best1, rough = rough or nil }
+	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, rank = areaGoal and rank or nil, tier = tier, safeFrom = safeFrom, safeMap = safeMap, skillFrom = skillFrom, cost = cost, extra = extra, best = best1, rough = rough or nil }
 	picks[goal] = p
 	if areaGoal then Own.applyArea(goal, list[p.i]) end
 	return p
