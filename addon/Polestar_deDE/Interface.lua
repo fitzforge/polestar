@@ -756,15 +756,15 @@ L["List gear upgrades ahead on your route"] = "Ausrüstungsverbesserungen auf de
 L["Cleared every tick, skip and saved step for this guide. It starts at the first quest you can take."] = "Alle Häkchen, Überspringungen und gespeicherten Schritte dieses Guides gelöscht. Er beginnt bei der ersten Quest, die du annehmen kannst."
 L["Reset everything: clear every tick and skip for the current guide, also those before your last quest progress"] = "Alles zurücksetzen: Alle Häkchen und Überspringungen des aktuellen Guides löschen, auch die vor deinem letzten Questfortschritt"
 L["This feature is off in Lite Mode. Switch to Full Mode in Settings or with /polestar full."] = "Diese Funktion ist im Lite-Modus aus. Wechsle in den Einstellungen oder mit /polestar full in den Vollmodus."
-L["Polestar is already in Lite Mode (routes, guide window and pathing only)."] = "Polestar ist bereits im Lite-Modus (nur Routen, Guide-Fenster und Wegfindung)."
 L["Polestar is already in Full Mode."] = "Polestar ist bereits im Vollmodus."
-L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."] = "In den Lite-Modus gewechselt: nur Routen, Guide-Fenster und Wegfindung. Jederzeit zurück mit /polestar full oder in den Einstellungen."
 L["Switched to Full Mode: all quality-of-life features, alerts and extras are back on."] = "In den Vollmodus gewechselt: Alle Komfortfunktionen, Hinweise und Extras sind wieder an."
-L["Switch to Lite Mode (routes, guide window and pathing only)"] = "In den Lite-Modus wechseln (nur Routen, Guide-Fenster und Wegfindung)"
 L["Switch to Full Mode (all features and quality of life)"] = "In den Vollmodus wechseln (alle Funktionen und Komfort)"
-L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."] = "Modus: Lite-Modus (nur Routen, Guide-Fenster und Wegfindung). Wechsle mit /polestar full."
 L["Mode: Full Mode (all features). Use /polestar lite to switch."] = "Modus: Vollmodus (alle Funktionen). Wechsle mit /polestar lite."
 L["Show or switch mode (lite | full)"] = "Modus anzeigen oder wechseln (lite | full)"
+L["Polestar is already in Lite Mode (routes, guide window, pathing, Dungeons and Attunements)."] = "Polestar ist bereits im Lite-Modus (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen)."
+L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = "In den Lite-Modus gewechselt: Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen sind an. Jederzeit zurück mit /polestar full oder in den Einstellungen."
+L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = "In den Lite-Modus wechseln (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen)"
+L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = "Modus: Lite-Modus (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen). Wechsle mit /polestar full."
 
 -- Core/Engine.lua
 L["Quest"] = "Quest"
@@ -1884,7 +1884,7 @@ L["Pick how much Polestar does for you. You can switch anytime in Settings."] = 
 L["Next: guide choices, route style and look. Quality of life, alerts and extras stay off until you switch back to Full Mode."] = "Als Nächstes: Guide-Auswahl, Routenstil und Aussehen. Komfortfunktionen, Hinweise und Extras bleiben aus, bis du zurück in den Vollmodus wechselst."
 L["Next: questing, targeting, groups, route style and look."] = "Als Nächstes: Quests, Zielwahl, Gruppen, Routenstil und Aussehen."
 L["How Polestar picks and trims your routes."] = "Wie Polestar deine Routen auswählt und kürzt."
-L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."] = "Der Lite-Modus ist aktiv: Nur Routen, Guide-Fenster und Wegfindung sind an. Wechsle jederzeit in den Einstellungen oder mit %s in den Vollmodus."
+L["Lite Mode is active: routes, the guide window, pathing, Dungeons and Attunements are on. Switch to Full Mode anytime in Settings or with %s."] = "Der Lite-Modus ist aktiv: Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen sind an. Wechsle jederzeit in den Einstellungen oder mit %s in den Vollmodus."
 
 -- New on the next branch
 L["%d of %d done"] = "%d von %d erledigt"
@@ -2474,15 +2474,15 @@ L["Wait for Wayfarer"] = "Auf Wayfarer warten"
 L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."] = "Wartet 200 ms vor jeder automatischen Questannahme, Abgabe und Belohnungswahl, damit Wayfarer Zeit hat, das Fenster zu bemerken und zu lesen."
 L["Turkish"] = "Türkisch"
 L["Mode"] = "Modus"
-L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."] = "Wechsle zwischen Vollmodus (alle Funktionen und Komfort-Helfer) und Lite-Modus (nur Routen, Guide-Fenster und Wegfindung). Beim Zurückwechseln bleiben deine bisherigen Einstellungen erhalten."
-L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."] = "Der Lite-Modus ist aktiv: Nur Routen, Guide-Fenster und Wegfindung sind an. Wechsle jederzeit zurück in den Vollmodus; deine bisherigen Einstellungen bleiben erhalten."
 L["Full Mode is active: all quality-of-life helpers, alerts and extra panels are on. Switching to Lite Mode turns them off without erasing your settings."] = "Der Vollmodus ist aktiv: Alle Komfort-Helfer, Hinweise und zusätzlichen Fenster sind an. Der Wechsel in den Lite-Modus schaltet sie aus, ohne deine Einstellungen zu löschen."
-L["Lite Mode is active: only routes, the guide window and pathing are on."] = "Der Lite-Modus ist aktiv: Nur Routen, Guide-Fenster und Wegfindung sind an."
 L["Switch to Full Mode"] = "In den Vollmodus wechseln"
 L["switch between Lite Mode and Full Mode"] = "zwischen Lite-Modus und Vollmodus wechseln"
 L["Full or Lite mode, and the language Polestar shows."] = "Voll- oder Lite-Modus und die Sprache, die Polestar anzeigt."
 L["Show the way with the game's marker"] = "Den Weg mit der Markierung des Spiels zeigen"
 L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = "Setzt den eigenen Wegpunkt des Spiels dorthin, wohin der Pfeil führt, auf einer Reise zuerst zum Flugmeister oder zum Anleger, und zeigt dessen Markierung mit der Entfernung in der Welt anstelle des Pfeils. Wo das Spiel keinen Wegpunkt setzen kann oder etwas anderes verfolgt, ist der Pfeil wieder da. Eine von dir gesetzte Kartenmarkierung wird nie ersetzt."
+L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Switching back keeps your previous settings intact."] = "Wechsle zwischen Vollmodus (alle Funktionen und Komfort-Helfer) und Lite-Modus (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen). Beim Zurückwechseln bleiben deine bisherigen Einstellungen erhalten."
+L["Lite Mode is active: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back to Full Mode anytime; your previous settings are kept intact."] = "Der Lite-Modus ist aktiv: Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen sind an. Wechsle jederzeit zurück in den Vollmodus; deine bisherigen Einstellungen bleiben erhalten."
+L["Lite Mode is active: routes, the guide window, pathing, Dungeons and Attunements are on."] = "Der Lite-Modus ist aktiv: Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen sind an."
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Bereit zur Abgabe"
@@ -5265,6 +5265,7 @@ L["More looks"] = "Weitere Designs"
 L["Game looks"] = "Designs des Spiels"
 L["Polestar looks"] = "Polestar-Designs"
 L["The size of Polestar's text, apart from the window scale. The guide window has its own, on its page. Changes at once. Right-click to reset."] = "Die Größe von Polestars Text, unabhängig von der Fensterskalierung. Das Guide-Fenster hat eine eigene, auf seiner Seite. Wirkt sofort. Rechtsklick zum Zurücksetzen."
+-- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 
 -- UI/Looks/GuideWindow.lua
 L["Marshal Dughan"] = "Marschall Dughan"
@@ -5400,11 +5401,41 @@ L["A Choose guide button in the step bar. Off, the guide menu has it."] = "Ein B
 L["Fold finished goals"] = "Erledigte Ziele einklappen"
 L["Count dungeon quests"] = "Dungeon-Quests mitzählen"
 L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = "Dungeon-Quests und die Quests, die dorthin führen, zählen zu den Quests, die nicht zu deiner Route gehören. Aus: Sie fehlen in dieser Zeile und ihrer Liste und bleiben für einen späteren Durchlauf aufbewahrt."
--- L["Cards"] = ""
--- L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = ""
 L["Cards"] = "Karten"
 L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = "Das Layout von Polestar hält seine Hinweise am Fenster. Wähle unter Grundlagen > Layout ein Layout mit Karten, etwa Atlas."
 L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = "Wo die Karten rund um das Fenster stehen (Optional, Wenn du schon hier bist, Nebenbei, Hinweise): über dem Fenster oder darunter."
+-- L["Super compact window"] = ""
+-- L["Only what to do now: the goal in front of you on a bar of its own, with While you're here and the notices as plain text by it; no tabs, step bar or progress bar. Polestar's star on the bar opens the window's menu; drag the bar to move it."] = ""
+-- L["Pill bar"] = ""
+-- L["In super compact the goal's bar is rounded into a pill; off, its corners are square."] = ""
+-- L["Hide details"] = ""
+-- L["In super compact the dim line under the goal (the quest it starts or is for, where its item drops, its drop chance, the guide's note) moves into the goal's tooltip, so the bar holds the goal alone. Warnings stay on the bar."] = ""
+-- L["Order"] = ""
+-- L["What the super compact window shows over and under the goal, top to bottom. The goal stays put: drag a line or use its arrows to move it over or under the goal; its eye hides it or shows it again. A notice the guide waits on still shows. Growing upward puts everything over the goal, the lines under it mirrored."] = ""
+-- L["Another of your open guides has a step close by, for example a profession tab's trainer in this town, a dungeon tab's pick-up, or a second leveling tab's quest giver. A click switches to it."] = ""
+-- L["Notices"] = ""
+-- L["One line over the step when something needs a word, for example: training is due, your bags are full, or you are looking ahead at another step. A notice the guide waits on (a quest that left your log) still shows when hidden."] = ""
+-- L["The goal"] = ""
+-- L["What to do now. It stays put: the other lines go over or under it."] = ""
+-- L["Things worth doing on the spot, for example a mob nearby that another quest needs, an item to loot on the way, or a timed quest's countdown."] = ""
+-- L["The way to the goal leg by leg, for example walk to the docks, take the boat, then fly to Ironforge, with the time and distance left."] = ""
+-- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Essentials > Layout."] = ""
+-- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Essentials > Layout."] = ""
+-- L["Panels & cards"] = ""
+-- L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."] = ""
+-- L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
+-- L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."] = ""
+-- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
+-- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
+-- L["Polestar's own layout: the step, its parts and Up next in one window."] = ""
+-- L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] = ""
+-- L["Alpha: super compact is new and may still change."] = ""
+-- L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] = ""
+-- L["Layout"] = ""
+-- L["How the window is put together. Your mode, skin and settings stay as they are; a layout you leave gives the window back as it was."] = ""
+-- L["How much of the window shows, in any layout. Right-click goes back to Full."] = ""
+-- L["Atlas"] = ""
+-- L["Step & journey"] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "Alarmreihe"
@@ -5484,6 +5515,8 @@ L["Transport"] = "Transport"
 L["Transport sound"] = "Transport-Ton"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "Der Rare-Alarm, das Transport-Banner, die Hinweiskarte und die Klassenquest-Karte: Größe, Aussehen, Bewegung, Ton und Anzeigedauer."
 L["Card chime"] = "Kartenklang"
+-- L["While you're here popups"] = ""
+-- L["The toast and chime for a new suggestion, and its pins on the map and minimap. The window's While you're here stays."] = ""
 
 -- UI/Looks/Trackers.lua
 L["Dungeon tracker"] = "Dungeon-Tracker"
@@ -5611,6 +5644,7 @@ L["Quick settings"] = "Schnelleinstellungen"
 L["Open tabs (%d)"] = "Offene Tabs (%d)"
 L["Reset everything"] = "Alles zurücksetzen"
 L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] = "Löscht jedes Häkchen, jeden übersprungenen und jeden gespeicherten Schritt in diesem Guide, auch die vor deinem letzten Questfortschritt. Der Guide beginnt bei der ersten Quest, die du annehmen kannst."
+-- L["Super compact"] = ""
 
 -- UI/QuickSettings.lua
 L["Accepts the guide's quests when you talk to their givers."] = "Nimmt die Quests des Guides an, wenn du mit ihren Questgebern sprichst."
@@ -5629,6 +5663,8 @@ L["Polestar's settings could not be loaded (%s): is the Polestar_Options folder 
 -- Nav/Options.lua
 L["Getting around"] = "Fortbewegung"
 L["Hearth and travel"] = "Ruhestein und Reisen"
+-- L["Follow the game's waypoint"] = ""
+-- L["Follow the game's waypoint, whether you set it with Ctrl-click on the world map or another addon sets it. Clear it to return to the guide. With map clicks enabled, Ctrl-click the minimap for a temporary destination."] = ""
 
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "Rares, Reisen & Gebiete"
@@ -5654,6 +5690,14 @@ L["Beta: /reload after picking it."] = "Beta: Nach der Auswahl /reload ausführe
 L["Any issues: @%s in a bug report or on Discord."] = "Bei Problemen: @%s im Fehlerbericht oder auf Discord."
 L["Before %s (%s)"] = "Vor %s (%s)"
 L["Your setup as it was saved: a click puts back every window setting it holds."] = "Deine gespeicherte Einrichtung: Ein Klick stellt jede darin enthaltene Fenstereinstellung wieder her."
+-- L["Save this setup"] = ""
+-- L["The guide window as it is now: its layout, mode, skin, size, place and parts. A click on its card puts it all back."] = ""
+-- L["My setup %d"] = ""
+-- L["Delete %s?"] = ""
+-- L["The saved setup goes; your settings stay as they are."] = ""
+-- L["Saved setups"] = ""
+-- L["Your setups, saved by you or before a layout replaced yours: a click puts back every window setting one holds. Save this setup adds the window as it is now; a saved one's trash button deletes it."] = ""
+-- L["Save the guide window as it is now, under a name of yours."] = ""
 
 -- Theme/SkinApi.lua
 L["The skin %s (from %s) could not be added: %s. Polestar's own look stands in."] = "Das Design %s (von %s) konnte nicht hinzugefügt werden: %s. Polestars eigenes Aussehen springt ein."
@@ -5681,6 +5725,7 @@ L["Right-click to stop keeping it."] = "Rechtsklick, um sie nicht mehr als Favor
 L["Right-click to keep it as a favourite."] = "Rechtsklick, um sie als Favorit zu behalten."
 L["Previous colour"] = "Vorherige Farbe"
 L["Click to go back to it."] = "Klicken, um zu ihr zurückzukehren."
+-- L["Show or hide"] = ""
 
 -- UI/SearchDropdown.lua
 L["Go to page: %s"] = "Zur Seite: %s"
@@ -5691,6 +5736,8 @@ L["See all %d results"] = "Alle %d Ergebnisse ansehen"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "Rechtsklick: im Questlog zeigen, oder hier in der Gegend nicht jetzt (zweimal: für den Rest dieses Gebiets)."
+-- L["While you're here (%d)"] = ""
+-- L["Timed quest (%d)"] = ""
 
 -- UI/GuideFrameBanner.lua
 L["Dungeon on your way: %s, for a group of five."] = "Dungeon auf deinem Weg: %s, für eine Fünfergruppe."
@@ -6028,6 +6075,7 @@ L["The guide window is hidden: open it to see each choice on your guide."] = "Da
 L["Atlas layout and tab styles by %s"] = "Atlas-Layout und Tab-Stile von %s"
 L["Keep this"] = "Dies behalten"
 L["(your current)"] = "(dein aktuelles)"
+-- L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Essentials."] = ""
 
 -- Quests/Tracker.lua
 L["Hand-ins"] = "Abgaben"
@@ -6229,6 +6277,10 @@ L["Take it here now."] = "Nimm sie jetzt hier an."
 L["I'm done with this chain"] = "Mit dieser Questreihe bin ich fertig"
 L["I'm done with this dungeon"] = "Mit diesem Dungeon bin ich fertig"
 L["You can bring it back in the pick-up guide."] = "Im Abhol-Guide kannst du sie zurückholen."
+-- L["Picking up quests"] = ""
+-- L["Handing in quests"] = ""
+-- L["Go to the dungeon"] = ""
+-- L["Quests before the run"] = ""
 
 -- UI/DungeonTracker.lua
 L["All %d quests ready to turn in: hand them in after the run"] = "Alle %d Quests abgabebereit: gib sie nach dem Lauf ab"
@@ -6348,6 +6400,9 @@ L["%s more, about %s from %s"] = "%s mehr, etwa %s von %s"
 -- L["Needs 1 bag slot (bags are full)"] = ""
 -- L["Needs %d bag slots (bags are full)"] = ""
 -- L["Needs %d bag slots (%d free)"] = ""
+-- L["Take it from your bank"] = ""
+-- L["Take it from your mail"] = ""
+-- L["Beasts open at Skinning %d"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"
@@ -6791,15 +6846,15 @@ L["Arrow, real terrain pathing and map lines"] = "Pfeil, echte Geländewegfindun
 L["Quest automation and action/target buttons"] = "Questautomatik und Aktions-/Zielschaltflächen"
 L["Spell rank, trainer, riding and rare alerts"] = "Hinweise zu Zauberrang, Lehrer, Reitkunst und Rares"
 L["Gear advice, reward scoring and bag helpers"] = "Ausrüstungsratschläge, Belohnungsbewertung und Taschenhelfer"
-L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = "Dynamisches Questen, Nachschlagen, Dungeons und Gruppensuche"
 L["Lite Mode"] = "Lite-Modus"
 L["Routes & pathing"] = "Routen & Wegfindung"
-L["Just the routes, the guide window and the arrow."] = "Nur die Routen, das Guide-Fenster und der Pfeil."
-L["Guide pins on the world map and minimap"] = "Guide-Markierungen auf Weltkarte und Minikarte"
 L["No quest automation or action buttons"] = "Keine Questautomatik und keine Aktionsschaltflächen"
 L["No spell rank, trainer, riding or rare alerts"] = "Keine Hinweise zu Zauberrang, Lehrer, Reitkunst oder Rares"
 L["No QoL, gear advice, Lookup or extras"] = "Kein Komfort, keine Ausrüstungsratschläge, kein Nachschlagen, keine Extras"
 L["Active"] = "Aktiv"
+L["Dynamic Questing, Lookup and Group Finder"] = "Dynamisches Questen, Nachschlagen und Gruppensuche"
+L["Routes, pathing, Dungeons and Attunements."] = "Routen, Wegfindung, Dungeons und Einstimmungen."
+L["Dungeons, Attunements and guide map pins"] = "Dungeons, Einstimmungen und Guide-Markierungen"
 
 -- GroupFinder/Door.lua
 L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = "Die Gruppensuche ist im Lite-Modus aus. Wechsle mit /polestar full zurück in den Vollmodus."
@@ -6827,6 +6882,7 @@ L["%d kills · %d quests"] = "%d Tötungen · %d Quests"
 
 -- QoL/Rewards.lua
 -- L["Click: open Gear advice settings"] = ""
+
 -- GroupFinder/Comm.lua
 -- L["Searching is paused while on a flight path."] = ""
 -- L["That quest is not open in your quest log."] = ""
@@ -7585,3 +7641,14 @@ L["%d kills · %d quests"] = "%d Tötungen · %d Quests"
 -- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = "Beantwortet die Suchen anderer Spieler nach deinen Quests mit einem verborgenen Flüstern (Name, Stufe, Klasse, Sprache, Gruppengröße und gemeinsame Quests, nie deine Position)."
 -- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = "Nach deiner Suche, mit einem Spieler in deinem Gebiet innerhalb von 200 Yard, der eine Quest mit dir teilt; beide müssen es eingeschaltet haben. Bei eingeschaltetem „Automatisch gruppieren“ wird deine Position an einen passenden Spieler geflüstert, um zu prüfen, ob du innerhalb von 200 Yard bist."
 -- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = "Nur Spieler in deinem aktuellen Gebiet auflisten (die automatische Gruppierung verlangt immer dein Gebiet und höchstens 200 Yard)."
+-- L["Polestar is already in Lite Mode (routes, guide window and pathing only)."] = "Polestar ist bereits im Lite-Modus (nur Routen, Guide-Fenster und Wegfindung)."
+-- L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."] = "In den Lite-Modus gewechselt: nur Routen, Guide-Fenster und Wegfindung. Jederzeit zurück mit /polestar full oder in den Einstellungen."
+-- L["Switch to Lite Mode (routes, guide window and pathing only)"] = "In den Lite-Modus wechseln (nur Routen, Guide-Fenster und Wegfindung)"
+-- L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."] = "Modus: Lite-Modus (nur Routen, Guide-Fenster und Wegfindung). Wechsle mit /polestar full."
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."] = "Der Lite-Modus ist aktiv: Nur Routen, Guide-Fenster und Wegfindung sind an. Wechsle jederzeit in den Einstellungen oder mit %s in den Vollmodus."
+-- L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."] = "Wechsle zwischen Vollmodus (alle Funktionen und Komfort-Helfer) und Lite-Modus (nur Routen, Guide-Fenster und Wegfindung). Beim Zurückwechseln bleiben deine bisherigen Einstellungen erhalten."
+-- L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."] = "Der Lite-Modus ist aktiv: Nur Routen, Guide-Fenster und Wegfindung sind an. Wechsle jederzeit zurück in den Vollmodus; deine bisherigen Einstellungen bleiben erhalten."
+-- L["Lite Mode is active: only routes, the guide window and pathing are on."] = "Der Lite-Modus ist aktiv: Nur Routen, Guide-Fenster und Wegfindung sind an."
+-- L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = "Dynamisches Questen, Nachschlagen, Dungeons und Gruppensuche"
+-- L["Just the routes, the guide window and the arrow."] = "Nur die Routen, das Guide-Fenster und der Pfeil."
+-- L["Guide pins on the world map and minimap"] = "Guide-Markierungen auf Weltkarte und Minikarte"
