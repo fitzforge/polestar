@@ -2980,3 +2980,13 @@ test("forever/horde/undead/01-tirisfal-glades.guide: GustavoCampos1999's report:
 	assert.ok(yards(goal, { map: 1420, x: 31.76, y: 45.89 }) < 5, `at Bareth's top-floor spawn (${goal.x},${goal.y})`);
 	assert.equal(goal.z, 40.3, 'on the top floor\'s height');
 });
+
+// Zephras Isle (Horde Skyborne): Blood for Blood (93740, no follow-up) was handed in to Ayessa Dawnsinger (59.15,79.78) on
+// the way from the East Pylon Watchtower (69.65,67.07) to Valennia Stormfist and Talaanis Shadowsong (66.14,76.67):
+// 750 yd to Ayessa and 406 yd on to Valanaar, against 406 yd straight there. Desperate Times (92640), taken from Talaanis
+// right after, sends the player to Ayessa anyway (talk 251968), so the hand-in waits for that visit. The route fix pins
+// it after 92640's accept; the next Forge build writes the order into the guide.
+test('Zephras Isle (Horde): Blood for Blood is handed in on the Desperate Times visit to Ayessa, not on a walk to her from the watchtower', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
+	assert.ok(fixes.deliberate.pairs.some((p) => p.faction === 'Horde' && `${p.a}` === 'accept,92640' && `${p.b}` === 'turnin,93740'), 'Blood for Blood\'s hand-in comes after Desperate Times is taken: a record the build keeps');
+});
