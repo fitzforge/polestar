@@ -2149,7 +2149,7 @@ end
 -- only a kill goal's first name, its own NPC, carries one (addGoalNames), and
 -- a goal's left-over names come after the one placed.
 TL.goalOf, TL.more, TL.moreMark = {}, {}, {}
-TL.all, TL.allRaw, TL.toTake, TL.sigParts, TL.sigInfo, TL.stepSideParts = {}, {}, {}, {}, {}, {}
+TL.all, TL.allRaw, TL.toTake, TL.toComplete, TL.sigParts, TL.sigInfo, TL.stepSideParts = {}, {}, {}, {}, {}, {}, {}
 TL.macroOrder, TL.macroLines, TL.EMPTY = {}, {}, {}
 TL.macroPool, TL.macroPoolSeen = {}, {}
 TL.macroPrefix, TL.macroCmds, TL.macroTargets = {}, {}, {}
@@ -2554,12 +2554,17 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	-- give nothing yet, and the giver the arrow leads to is named instead
 	-- (#5222: at Muigin, the button named the Bloodpetal mobs before Muigin
 	-- and Larion was taken).
-	local toTake
+	local toTake, toComplete
 	for g = 1, own do
 		local gv = goals[g]
-		if gv.t == "accept" and gv.quest and QoL.Open(gv) then
-			if not toTake then toTake = wipe(TL.toTake) end
-			toTake[gv.quest] = true
+		if QoL.Open(gv) and gv.quest then
+			if gv.t == "accept" then
+				if not toTake then toTake = wipe(TL.toTake) end
+				toTake[gv.quest] = true
+			elseif not NPC_VERBS[gv.t] then
+				if not toComplete then toComplete = wipe(TL.toComplete) end
+				toComplete[gv.quest] = true
+			end
 		end
 	end
 	for g = 1, own do
@@ -2599,7 +2604,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		for g = 1, own do
 			local gv = goals[g]
 			local rg = raws and raws[g] or gv
-			if QoL.Open(gv) and NPC_VERBS[gv.t] then
+			if QoL.Open(gv) and NPC_VERBS[gv.t] and not (gv.t == "turnin" and toComplete and gv.quest and toComplete[gv.quest]) then
 				newGoal(gv.t, stepIndex, g)
 				local id = gv.npc or rg.npc
 				addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)

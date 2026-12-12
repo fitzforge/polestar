@@ -741,6 +741,29 @@ test('the target button names the giver of a quest still to take, not that quest
 	assert.deepEqual(other, ['Bloodpetal Flayer']);
 });
 
+// Relates to #6172: when a step pairs an open object collect (or other objective) with a pending turn-in for the same
+// quest, the target list must not offer the turn-in NPC until that objective finishes; a ready turn-in of another
+// quest on the same step still appears.
+test('the target button skips a quest turn-in while an earlier objective of that quest in the step is still open (#6172)', () => {
+	const [whileOpen, onceDone, otherTurnin] = run(`
+		local collect = { t = "collect", itemName = "Broodling Essence", quest = 4726, item = 12283,
+			from = "Broodling Essence", fromId = 175264, fromKind = "object", status = "active" }
+		local tinkee = { t = "turnin", npc = 10267, npcName = "Tinkee Steamboil", quest = 4726, status = "pending" }
+		local other = { t = "turnin", npc = 9999, npcName = "Vaelan", quest = 4727, status = "pending" }
+		q.step({ collect, tinkee })
+		emit(B.TargetNames(nil, nil, true, true))
+		collect.status = "done"
+		q.step({ collect, tinkee })
+		emit(B.TargetNames(nil, nil, true, true))
+		collect.status = "active"
+		q.step({ collect, tinkee, other })
+		emit(B.TargetNames(nil, nil, true, true))
+	`);
+	assert.deepEqual(whileOpen, []);
+	assert.deepEqual(onceDone, ['Tinkee Steamboil']);
+	assert.deepEqual(otherTurnin, ['Vaelan']);
+});
+
 // Past the 255-byte limit, what a target macro gives up first (#4433 and #4842 together): the group word's
 // /target line (a convenience) goes before any name, then names from the end; the preferred name and its kill
 // retry for a friendly namesake (#4433) stay. With room, the group word stays.
