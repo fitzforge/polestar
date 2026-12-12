@@ -1,0 +1,36 @@
+guide forever/miscellaneous/night-watchmans-torch
+title Night Watchman's Torch
+category Miscellaneous
+keywords Night Watchman's Torch, Watchman's Torch, An Unfortunate End, Night Watch Guard, Duskwood, Dawn Waker
+collects 280612
+reward item 280612 "Night Watchman's Torch"
+why Find the fallen Night Watch Guard in Duskwood at night to claim the Night Watchman's Torch.
+levels 1-60
+zone map 1431
+author JohnCBurden
+
+# Night Watchman's Torch (280612) is rewarded by An Unfortunate End (98372,
+# side 0 / both factions, confirmed in-game on Alliance via
+# C_QuestLog.IsQuestFlaggedCompleted(98372) == true, 99267 == false).
+# Both start and end are on the fallen Night Watch Guard (npc 271866), which
+# spawns in Duskwood (map 1431) only at night at one of nine spots at a time.
+# Sources:
+# - Item 280612, NPC 271866, quest 98372 (quest_start / quest_end) and all
+#   nine Duskwood spawns: forever-db/data/{item,npc,quest,quest_start,quest_end,spawn}.jsonl
+#   (seven spawns also corroborated in data/npc-floors.json).
+
+step The fallen Night Watch Guard
+  when !has 280612
+  tip The fallen Night Watch Guard appears in Duskwood only at night, at one of nine spots at a time. Ride the loop until you find his body; the quest hands in on the spot for the torch.
+  goto 66.1,34.0 "Northeast Duskwood" r 25 optional
+  goto 68.8,69.7 "Tranquil Gardens Cemetery" r 25 optional
+  goto 47.8,59.4 "Central Duskwood" r 25 optional
+  goto 45.6,79.2 "Southern Duskwood path" r 25 optional
+  goto 30.0,67.4 "Southwest Duskwood" r 25 optional
+  goto 21.8,72.6 "Addle's Stead" r 25 optional
+  goto 17.0,54.7 "West Duskwood" r 25 optional
+  goto 20.9,34.4 "Raven Hill Cemetery (west)" r 25 optional
+  goto 23.7,33.4 "Raven Hill Cemetery (north)" r 25 optional
+  accept 98372
+  turnin 98372
+  collect 280612 "Night Watchman's Torch" x1 @47.8,59.4
