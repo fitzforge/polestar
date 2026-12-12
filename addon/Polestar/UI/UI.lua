@@ -50,7 +50,7 @@ ns.RegisterDefaults("ui", {
 	classCardSound = true, -- the class-quest card's and the heads-up card's chime (UI/ClassCard.lua, UI/ClassToast.lua)
 	guideEndSound = true, -- the chime as a guide ends (UI/GuideEnd.lua)
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
-	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
+	skin = "celestial", -- "celestial" (the default when installed, falls back to "polestar") | crafted & built-in skins (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
 	textSize = 1, -- 0.5..1.5: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
 	guideTextSize = 1, -- 0.5..1.5: the same, for the guide window's text only (Theme.TextScope)

@@ -213,7 +213,7 @@ fn a_page_opens_again_on_the_tab_last_opened_there() {
 
 // The Atlas layout and skin installed as the release ships them: in our skins' folder (Polestar_Skins, since 0.4.3),
 // load on demand, named in its TOC, loaded from its files the first time Polestar asks (stub_packs.lua).
-fn run_with_atlas(script: &str) -> Value {
+fn run_with_atlas_saved(script: &str, saved: &str) -> Value {
 	let files = forge_addontest::run::toc_files("Polestar_Skins").unwrap().iter().map(|f| lua_string(&f.display().to_string())).collect::<Vec<_>>().join(", ");
 	let toc = std::fs::read_to_string(forge_addontest::run::addons_dir().join("Polestar_Skins/Polestar_Skins.toc")).unwrap();
 	let meta: Vec<String> = toc
@@ -236,10 +236,15 @@ stub.packs.Polestar_Skins = {{ {files} }}"#,
 		stubs: vec!["stub_ui.lua", "stub_packs.lua"],
 		before,
 		addons: vec![Addon::files("Polestar", &ALL)],
+		saved: if saved.is_empty() { vec![] } else { vec![("Polestar".into(), saved.into())] },
 		script: format!("Polestar.UI.LoadOptions()\nuistub.install()\nstub.login()\nlocal UI, O, W = Polestar.UI, Polestar.UI.Options, Polestar.Widgets\n{script}"),
 		..Default::default()
 	})
 	.remove(0)
+}
+
+fn run_with_atlas(script: &str) -> Value {
+	run_with_atlas_saved(script, "")
 }
 
 // The guide window's Layout row, its cards in order with the one lit; its Mode row beside it.
@@ -278,8 +283,10 @@ fn the_presets_row_has_no_layout_card_without_a_layout_installed() {
 // keeps the layout in use. A skin the player chose stays through Atlas and back.
 #[test]
 fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
-	let out = run_with_atlas(&format!(
-		r##"{PRESET_ROW}
+	// Start on a built-in game skin ("classic") so Polestar_Skins does not load at login for the default "celestial" upgrade.
+	let out = run_with_atlas_saved(
+		&format!(
+			r##"{PRESET_ROW}
 	local T = Polestar.Theme
 	local r = {{ values = values(), lit = {{ lit() }} }}
 	local atlas = row.psCardBy["layout:atlas"]
@@ -332,14 +339,16 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	r.ownSkin = {{ inAtlas, Polestar.Get("ui.skin") }}
 	r.failed = T.LayoutInfo("atlas").failed or false
 	emit(r)"##
-	));
+		),
+		r#"PolestarDB = { schema = 1, settings = { ui = { skin = "classic" } } }"#,
+	);
 	assert_eq!(out["values"], "standard,layout:atlas", "the Atlas card after Polestar's own");
 	assert_eq!(out["before"], json!(["Atlas", "Not loaded", "Atlas", 0, false]), "labelled from its TOC, drawing it loads nothing");
-	assert_eq!(out["picked"], json!(["atlas", "polestar", "polestar", 1]), "picked: the layout loads and is in use, the skin left as it was");
+	assert_eq!(out["picked"], json!(["atlas", "classic", "classic", 1]), "picked: the layout loads and is in use, the skin left as it was");
 	assert_eq!(out["builtin"], json!([0]), "Default's card calls no layout hook while Atlas is in use");
 	assert_eq!(out["atlasCard"], json!([true, true, false, false]), "the Atlas card draws through its hooks, on the copy's own parts");
-	assert_eq!(out["standard"], json!([false, "polestar", false]), "Default: Polestar's own layout, the skin as it was");
-	assert_eq!(out["compact"], json!(["atlas", true, "polestar"]), "Compact keeps Atlas");
+	assert_eq!(out["standard"], json!([false, "classic", false]), "Default: Polestar's own layout, the skin as it was");
+	assert_eq!(out["compact"], json!(["atlas", true, "classic"]), "Compact keeps Atlas");
 	assert_eq!(out["reset"], json!([false, true]), "right-click: Default, the mode kept");
 	assert_eq!(out["lit"], json!(["standard", "layout:atlas", "standard", "layout:atlas", "standard"]), "the check follows the layout in use");
 	assert_eq!(out["ownSkin"], json!(["forever", "forever"]), "the player's skin stays through Atlas and Default");

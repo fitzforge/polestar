@@ -5377,7 +5377,7 @@ local function relayout(fresh)
 		renderSearch()
 		return
 	end
-	if O.Grouped and O.Grouped.Relayout() then return end
+	if O.Grouped and O.Grouped.Relayout(fresh) then return end
 	local view = O.view
 	if view and view:IsShown() and view.Refresh then
 		local scroll = win.Scroll:GetVerticalScroll()

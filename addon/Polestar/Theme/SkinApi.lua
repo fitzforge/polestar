@@ -101,7 +101,7 @@ local CAPABILITIES = {}
 for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontSizes", "textShadow", "icons", "media.band",
 	"media.bandStars", "media.medallion", "arrow.style", "mapIcons", "events", "preview", "preset", "lightSchemes", "guideParts",
 	-- Skin API 2
-	"variants", "resolve", "shadow", "artTint", "media.dart", "tokens.accent2", "tokens.glow", "tokens.pins",
+	"variants", "resolve", "shadow", "artTint", "media.dart", "media.arrow3d", "media.arrowParticle", "arrowFx", "tokens.accent2", "tokens.glow", "tokens.pins",
 	"kit.glow", "kit.gameArt", "kit.crossfade", "kit.tintArt", "kit.gradient.horizontal", "kit.color",
 	"media.pins", "arrow.parts", "pin.parts", "skins.installed", "theme.functions", "layouts", "layouts.preset", "guideReach",
 	"guideParts.kind", "guideParts.journey" }) do CAPABILITIES[c] = true end
@@ -224,6 +224,18 @@ end
 function Theme.SkinArrowStyle()
 	local s = SKINS[Theme.SkinId()]
 	return s and not s.builtin and field(s, "arrow") or nil
+end
+
+function Theme.SkinArrowFx()
+	local s = SKINS[Theme.SkinId()]
+	return s and not s.builtin and field(s, "arrowFx") or nil
+end
+
+function Theme.SkinHasArrow3d(id)
+	if type(id) ~= "string" then return false end
+	if not SKINS[id] and Theme.LoadSkinAddon then Theme.LoadSkinAddon(id) end
+	local s = SKINS[id]
+	return (s and s.media and s.media.arrow3d ~= nil) and true or false
 end
 
 function Theme.SkinMapIcons()
@@ -575,7 +587,10 @@ end
 -- yet: load it (it registers, and the choice shows). The arrow's own skin
 -- and scheme too (nav.arrowTheme, nav.arrowScheme; "" is the windows').
 local function wantSkin(skin)
-	if type(skin) == "string" and skin ~= "" and not SKINS[skin] then Theme.LoadSkinAddon(skin) end
+	if type(skin) ~= "string" or skin == "" then return end
+	local up = not Theme._testShowHidden and Theme.SKIN_UPGRADE and Theme.SKIN_UPGRADE[skin]
+	if up and not SKINS[up] then Theme.LoadSkinAddon(up) end
+	if not SKINS[skin] then Theme.LoadSkinAddon(skin) end
 end
 local function wantScheme(scheme)
 	if type(scheme) == "string" and scheme ~= "" and not SCHEME_INFO[scheme] and scheme ~= "ellesmere" then Theme.LoadSkinAddon(scheme) end
@@ -586,12 +601,14 @@ local function wantSaved()
 	wantScheme(get("ui.scheme"))
 	wantSkin(get("nav.arrowTheme"))
 	wantScheme(get("nav.arrowScheme"))
+	local arrowStyle = get("nav.arrowStyle")
+	if type(arrowStyle) == "string" and arrowStyle:sub(1, 5) == "skin:" then wantSkin(arrowStyle:sub(6)) end
 end
 I.ensureSaved = wantSaved
 if ns.OnLogin then ns.OnLogin(wantSaved) end
 if ns.On then
 	ns.On("SETTING_CHANGED", function(path)
-		if path == "ui.skin" or path == "ui.scheme" or path == "nav.arrowTheme" or path == "nav.arrowScheme" or path == "ui" or path == "nav" or path == "" then
+		if path == "ui.skin" or path == "ui.scheme" or path == "nav.arrowTheme" or path == "nav.arrowScheme" or path == "nav.arrowStyle" or path == "ui" or path == "nav" or path == "" then
 			wantSaved()
 		end
 	end)
