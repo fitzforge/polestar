@@ -205,12 +205,6 @@ local function bucketLabel(key)
 	return r and (r.title or r.id) or L[key]
 end
 
-local function categoryLess(a, b)
-	local ra, rb = CATEGORY_RANK[a] or 100, CATEGORY_RANK[b] or 100
-	if ra ~= rb then return ra < rb end
-	return a < b
-end
-
 -- The character, for what the menu may list (Guides.GuideMatches,
 -- Guides.OtherFaction); nil while Compat has none.
 -- While P.Render runs, the character it read once (false: none): a render
@@ -1909,13 +1903,13 @@ local function buildDetails()
 	d:SetWidth(DETAIL_W)
 	d:SetFrameLevel(win.Content:GetFrameLevel() + 6)
 	d:EnableMouse(true)
-	W.Fill(d, "panel")
+	W.Fill(d, "pane")
 	local rule = W.Divider(d, true)
 	rule:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	rule:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", 0, 0)
 	local inner = DETAIL_W - DPAD * 2
 
-	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "panel")
+	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "pane")
 	d.Art.psZoom = 1.5 -- the wider band shows more of the zone
 	d.Art:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	ns.DragWindow(d.Art, win)

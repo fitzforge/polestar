@@ -1348,13 +1348,19 @@ gets no `spots`, except an NPC who walks around:
   rank, never one only reached through zones that start more than 2 levels
   above them (a level 3 Tauren is never sent across the Barrens), a starting
   area's own only up to its `lvl` plus 5 unless nothing else is left, and of
-  areas with one name the largest safe one. Each row has the area's nodes, the
-  level it is safe from, the travel time ("here" in it) and a Guide me; the
-  player's pick is kept (per character, guide and step) while it stays safe for
-  them. The arrow leads into the area the fastest way: to the nearest cluster of
-  its own veins (without spawn data, the nearest point of its edge), or by a
-  flight, boat or zeppelin landing inside it. The player is in the area while
-  the game puts them in its subzone or they stand within 60 yards of its veins
+  areas with one name the largest safe one. Each row names the kinds its
+  `nodes` hold that the player can gather now (all of them while they gather
+  none yet; a water without `nodes`, the fish its `items` give), "underwater"
+  when Stranglekelp is all it has, then its node count, the level it is safe
+  from, the travel time ("here" in it) and a Guide me; its tooltip names every
+  kind. Best is the fastest to the step's target, so an area of one kind of a
+  many-kind step can be Best (its `gain` counts each kind's points at the
+  step's ranks). The player's pick is kept (per character, guide and step)
+  while it stays safe for them. The arrow leads into the area the fastest way:
+  to the nearest cluster of its own veins (without spawn data, the nearest
+  point of its edge), or by a flight, boat or zeppelin landing inside it. The
+  player is in the area while the game puts them in its subzone or they stand
+  within 60 yards of its veins
   (open ground: within 150 yards of its outline), and out of it again 15 yards
   past where they last were in it; in it the arrow rests with the profession's
   glyph and one line ("Roam

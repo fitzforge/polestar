@@ -7848,6 +7848,7 @@ t.guides["forever/horde/40-50/02-feralas"] = (function() return {
 		["Woodpaw battle map"] = "Mapa de batalha Patábua",
 		["Woodpaw north camp"] = "Acampamento Patábua do norte",
 		["Your trainer is in {zone:1456}: {npc:3033} (Druids) on {area:1639}, {npc:246344} (Paladins)."] = "Seu instrutor fica em {zone:1456}: {npc:3033} (Druidas) em {area:1639}, {npc:246344} (Paladinos).",
+		["Zeppelin to the {zone:1458}"] = "Zepelim para {zone:1458}",
 		["Zeppelin to {zone:1454}"] = "Zepelim para {zone:1454}",
 		["Zul'Mamwe"] = "Ruínas de Zul'Mamwe",
 		["for {area:35}, around level 51 (40-50/06)"] = "para {area:35}, por volta do nível 51 (40-50/06)",

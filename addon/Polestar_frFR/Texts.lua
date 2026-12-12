@@ -8036,6 +8036,7 @@ t.guides["forever/horde/40-50/02-feralas"] = (function() return {
 		["Woodpaw battle map"] = "Plan de bataille des Griffebois",
 		["Woodpaw north camp"] = "Camp Griffebois du nord",
 		["Your trainer is in {zone:1456}: {npc:3033} (Druids) on {area:1639}, {npc:246344} (Paladins)."] = "Votre maître est aux {zone:1456} : {npc:3033} (druides) sur {area:1639}, {npc:246344} (paladins).",
+		["Zeppelin to the {zone:1458}"] = "Zeppelin pour {zone:1458}",
 		["Zeppelin to {zone:1454}"] = "Zeppelin pour {zone:1454}",
 		["Zul'Mamwe"] = "Ruines de Zul'Mamwe",
 		["for {area:35}, around level 51 (40-50/06)"] = "pour {area:35}, vers le niveau 51 (40-50/06)",

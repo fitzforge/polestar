@@ -119,6 +119,17 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 		'away from an Auction House the button leads the arrow there');
 });
 
+test('the Auction House way names the addon its price came from; a search of the player\'s own reads "at your last search"', () => {
+	const out = run(`TSM_API = { GetCustomPriceValue = function(_, s) if s == "i:2592" then return 10 end end }`, `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local tsm = getRows()[3].sub
+Polestar.Materials.NoteSearch(2592, { { price = 12, quantity = 500 } })
+E.RequestUpdate(); stub.advance(1); GF.Layout(); stub.advance(1)
+emit({ tsm = tsm, search = getRows()[3].sub, money = Polestar.MoneyText(197 * 10), own = Polestar.MoneyText(197 * 12) })`);
+	assert.equal(out.tsm, `197 more, about ${out.money} from TSM`);
+	assert.equal(out.search, `197 more, about ${out.own} at your last search`);
+});
+
 test('a way row\'s click picks it: the item takes that way, the arrow follows its goal, and the pick is kept', () => {
 	const out = run('', `${GET_ROWS}
 GF.Layout(); stub.advance(1)
@@ -1268,4 +1279,14 @@ emit({ text = plain(row.Text:GetText()), person = GF.parts.person:IsShown(), hea
 		assert.match(text, /^Bolts/, `${name}: the step's one row says the step`);
 		assert.deepEqual(rest, { person: false, head: true, node: true, titleSize: true, meterOut: true, meterTop: -8 }, name);
 	}
+});
+
+test('a way row\'s separator dot stays with the word before it, so a wrapped line never starts with a dot', () => {
+	const out = run('', `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local f, text = GF.RegionFrame("get"), nil
+for _, r in ipairs(f.List) do if r:IsShown() and r.psWay and r.psWay.way == "gather" then text = r.Sub:GetText() end end
+emit({ text = text })`);
+	assert.ok(out.text.includes('·'), 'the farm line has its separators');
+	assert.ok(!/ ·/.test(out.text.replaceAll(' ', '#')), 'no ordinary space sits before a dot');
 });

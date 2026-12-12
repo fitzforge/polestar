@@ -719,8 +719,10 @@ fn target_button_every_open_goal_gets_a_name_one_goal_s_many_mobs_do_not_crowd_o
 	"#);
 	assert_eq!(out[0], json!(["Nightsaber", "Strigid Owl", "Webwood Lurker", "Elder Nightsaber", "Strigid Screecher"]));
 	let mac = text(&out[1]);
+	assert!(mac.len() <= 255, "fits 255 bytes");
 	for name in ["Nightsaber", "Strigid Owl", "Webwood Lurker"] {
-		assert!(mac.contains(&format!("/targetexact {name}\n")) || mac.contains(&format!("/targetexact [noexists] {name}\n")), "the macro tries {name}");
+		let unit = Unit { name, dead: false, harm: true, yd: 10 };
+		assert_eq!(play_macro(mac, &[unit], None, false), Some(name.to_string()), "the macro tries {name}");
 	}
 }
 
@@ -906,7 +908,7 @@ end
 local function names()
 	local out = {}
 	for line in (PolestarStepButton:GetAttribute("macrotext") or ""):gmatch("[^\n]+") do
-		local name = line:match("^/targetexact (.+)$")
+		local name = line:match("^/targetexact (.+)$") or line:match("^/tar (.+)$")
 		if name and not name:match("^%[noharm%] ") then out[#out + 1] = name:gsub("^%[.-%] ", "") end
 	end
 	return table.concat(out, ", ")
@@ -934,9 +936,9 @@ fn step_key_the_step_s_own_names_first_then_one_mob_from_each_while_you_re_here_
 	"#
 	));
 	assert_eq!(out[0], "Wolf, Boar");
-	// Five names, the fifth (Kobold Tunneler, a row's second) past 255 bytes.
-	assert_eq!(out[1], "Wolf, Boar, Kobold Miner, Murloc", "the step's own first; Boar not twice; each row's first name before any row's second; no interact or done row");
-	assert_eq!(out[2], "Boar, Kobold Miner, Murloc", "cycling to Boar leaves room for three names because the retry repeats Boar (#1316)");
+	// Adaptive /tar fits all five names in order under 255 bytes (#6047).
+	assert_eq!(out[1], "Wolf, Boar, Kobold M, Murl, Kobold T", "the step's own first; Boar not twice; each row's first name before any row's second; no interact or done row");
+	assert_eq!(out[2], "Boar, Kobold Miner, Murloc, Kobold T", "cycling to Boar fits four names via adaptive /tar with leading entries promoted (#1316, #6047)");
 }
 
 #[test]
@@ -991,14 +993,14 @@ fn step_key_while_you_re_here_names_past_the_macro_limit_are_left_out_never_the_
 	let out = run(&format!(
 		"{HERE_ROWS}{}",
 		r#"
-		-- 31 bytes a name: the macro holds two (216 bytes), not three (276).
+		-- 31 bytes a name with shared 30-byte prefix: adaptive /tar fits three (244 bytes), not four.
 		local long = string.rep("W", 30)
 		q.step({ { t = "kill", target = long .. "1" }, { t = "kill", target = long .. "2" } })
 		rows({ { t = "kill", subject = long .. "3" }, { t = "kill", subject = long .. "4" } })
 		emit({ #PolestarStepButton:GetAttribute("macrotext"), (names():gsub("W", "")) })
 	"#
 	));
-	assert_eq!(out[0], json!([216, "1, 2"]), "the retry repeats the first 31-byte name, so only the two step names fit (#1316)");
+	assert_eq!(out[0], json!([252, "1, 2, 3"]), "step names stay first while the overflowing row name is left out (#1316, #6047)");
 }
 
 #[test]
@@ -1661,6 +1663,17 @@ fn play_macro_unit(text: &str, units: &[Unit], target: Option<Unit>, combat: boo
 				};
 				target = next.copied().or(target);
 			}
+			"/tar" => {
+				let prefix = m[3].to_lowercase();
+				let matches = |u: &&Unit| u.name.to_lowercase().starts_with(&prefix);
+				let named = || units.iter().filter(matches);
+				let nearest = named().min_by_key(|u| u.yd);
+				let next = match target {
+					Some(t) if t.name.to_lowercase().starts_with(&prefix) => named().filter(|u| u.yd > t.yd).min_by_key(|u| u.yd).or(nearest),
+					_ => nearest,
+				};
+				target = next.copied().or(target);
+			}
 			_ => panic!("unexpected command {line}"),
 		}
 	}
@@ -1844,10 +1857,41 @@ fn target_button_a_corpse_is_never_left_selected_the_first_living_match_wins_the
 	assert_eq!(play_macro(one, &[], Some(giver), true), some("Tarindrella"), "in combat the target is kept");
 	assert_eq!(play_macro(one, &[Unit { name: "Webwood Lurker", ..giver }], None, false), some("Webwood Lurker"), "a friendly match is kept");
 
-	// Past the macro limit the last names in click order go; the preferred one stays first.
+	// Adaptive /tar fits all five Defias mobs under 255 bytes with preferred first (#6047).
 	assert!(long.len() <= 255, "{} characters", long.len());
-	assert!(is_match(long, r"^/cleartarget \[nocombat\]\[dead\]\n/targetexact Defias Pathstalker\n/cleartarget \[dead\]\n/targetexact \[noexists\] Defias Highwayman\n"));
-	assert!(!is_match(long, r"Defias Smuggler"));
+	let defias = [
+		Unit { name: "Defias Pathstalker", dead: false, harm: true, yd: 10 },
+		Unit { name: "Defias Highwayman", dead: false, harm: true, yd: 10 },
+		Unit { name: "Defias Pillager", dead: false, harm: true, yd: 10 },
+		Unit { name: "Defias Looter", dead: false, harm: true, yd: 10 },
+		Unit { name: "Defias Smuggler", dead: false, harm: true, yd: 10 },
+	];
+	assert_eq!(play_macro(long, &defias, None, false), some("Defias Pathstalker"), "preferred name still wins first");
+	assert_eq!(play_macro(long, &[defias[4]], None, false), some("Defias Smuggler"), "fifth name now stays reachable");
+}
+
+#[test]
+fn target_macro_adaptive_tar_fallback_fits_crowded_names_without_false_positives_6047() {
+	let out = run(r#"
+		local B = Polestar.QoL.Buttons
+		local short = B.TargetMacro({ "Kobold Vermin", "Kobold Worker" }, 1, "/tm [@target,harm,nodead] !8", nil, nil, "kill")
+		local crowded = B.TargetMacro({
+			"Ondulame maudit", "Oracle Ondulame", "Sorcière Ondulame", "Guerrier Ondulame",
+			"Naga Ondulame", "Queue-rasoir Ondulame", "Chasse-marée Ondulame", "Myrmidon Ondulame",
+		}, 1, "/tm [@target,harm,nodead] !8", nil, nil, "kill")
+		local n, retry = B.MacroNameCount(crowded)
+		emit({ short, crowded, n, retry })
+	"#);
+	let short = text(&out[0][0]);
+	let crowded = text(&out[0][1]);
+	assert!(!short.contains("\n/tar "), "short step keeps /targetexact");
+	assert!(crowded.len() <= 255, "crowded macro fits 255 bytes: {} bytes", crowded.len());
+	assert!(out[0][2].as_u64().unwrap() >= 6, "adaptive /tar holds at least 6 of 8 names: {crowded}");
+	assert_eq!(out[0][3], json!(true), "kill retry stays");
+	assert!(crowded.ends_with("\n/cleartarget [dead][noharm]\n/tm [@target,harm,nodead] !8"));
+	let searches = crowded.split("\n/tm ").next().unwrap();
+	let mob = Unit { name: "Queue-rasoir Ondulame", dead: false, harm: true, yd: 15 };
+	assert_eq!(play_macro(searches, &[mob], None, false), Some("Queue-rasoir Ondulame".to_string()));
 }
 
 #[test]
@@ -2877,7 +2921,7 @@ end
 local function tnames()
 	local out = {}
 	for line in (PolestarTargetButton:GetAttribute("macrotext") or ""):gmatch("[^\n]+") do
-		local name = line:match("^/targetexact (.+)$")
+		local name = line:match("^/targetexact (.+)$") or line:match("^/tar (.+)$")
 		if name and not name:match("^%[noharm%] ") then out[#out + 1] = name:gsub("^%[.-%] ", "") end
 	end
 	return table.concat(out, ", ")
@@ -2913,10 +2957,10 @@ fn target_button_names_the_while_you_re_here_rows_mobs_after_the_step_s_own_near
 		.concat(),
 	);
 	assert_eq!(out[0], "Mottled Screecher");
-	assert_eq!(out[1][0], "Mottled Screecher, Black Ooze, Bluegill Murloc", "the retry repeats the step's first kill, leaving room for three names");
+	assert_eq!(out[1][0], "Mottled Screecher, Blac, Blue, Curs", "adaptive /tar fits all four names while keeping the first kill promoted (#1441, #6047)");
 	assert_eq!(out[1][1]["name"], "Mottled Screecher");
 	assert_eq!(out[1][1]["minis"], json!(["icon-collect", "icon-kill", "icon-collect"]));
-	assert_eq!(out[2], "Bluegill Murloc, Mottled Screecher, Black Ooze", "the aimed row's mob comes first, and its retry leaves room for three names (#2011)");
+	assert_eq!(out[2], "Bluegill Murloc, Mottled Screecher, Blac, Curs", "the aimed row's mob comes first and adaptive /tar keeps all four names (#2011, #6047)");
 	assert_eq!(out[3], json!(["Bluegill Murloc", "Black Ooze", "Mottled Screecher", "Cursed Ooze"]), "HereNames: the rows' mobs alone, the same way, the arrow's row first");
 }
 
@@ -3186,6 +3230,50 @@ fn xp_tracker_off_returns_nil_and_prints_nothing() {
 	"#);
 	assert_eq!(out[0], true);
 	assert_eq!(out[1], true);
+}
+
+#[test]
+fn xp_level_up_prints_private_local_chat_line_for_whole_levels_only() {
+	let out = run(r#"
+		local sent = 0
+		SendChatMessage = function() sent = sent + 1 end
+		C_ChatInfo = C_ChatInfo or {}
+		C_ChatInfo.SendChatMessage = function() sent = sent + 1 end
+		stub.messages = {}
+		stub.advance(100)
+		stub.fire("CHAT_MSG_COMBAT_XP_GAIN", "x")
+		q.gainXP(400)
+		stub.advance(200)
+		stub.fire("QUEST_TURNED_IN", 3, 700, 0)
+		q.gainXP(700)
+		stub.fire("PLAYER_LEVEL_UP", 11, 0, 0, 0, 0, 0, 0, 0, 0)
+		local whole = {}
+		for _, m in ipairs(stub.messages) do
+			whole[#whole + 1] = m:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+		end
+		-- Partial level stays silent
+		PolestarCharDB.qol.xp.partial = true
+		stub.messages = {}
+		stub.advance(60)
+		q.gainXP(1200)
+		local partial = #stub.messages
+		-- Tracker off stays silent
+		set("xpTracker", false)
+		stub.messages = {}
+		stub.advance(60)
+		q.gainXP(1300)
+		local off = #stub.messages
+		emit({ whole = whole, partial = partial, off = off, sent = sent })
+	"#);
+	assert_eq!(
+		out[0],
+		json!({
+			"whole": ["Polestar: Level 11 in 5m, 1 kill, 1 quest."],
+			"partial": 0,
+			"off": 0,
+			"sent": 0
+		})
+	);
 }
 
 // The client sends UPDATE_EXHAUSTION with every XP gain, in the same frame as PLAYER_XP_UPDATE: the guide window was
@@ -3479,6 +3567,156 @@ fn flareui_xp_bar_gets_xp_target_mark_and_quest_xp_overlay() {
 	assert_eq!(r["repTipBeforeRefresh"], false, "hovering non-XP FlareUI_XPBar.Left never opens QuestXP tooltip: {r}");
 	assert_eq!(r["repAfterRefresh"], json!({ "total": 250, "fill": false, "menu": true }), "no XP bar active: no fill, the menu keeps its quests: {r}");
 	assert_eq!(r["repTipAfterRefresh"], false, "hovering non-XP FlareUI_XPBar.Left after Refresh stays quiet: {r}");
+}
+
+// EllesmereUI Action Bars (EllesmereEAB_XPBar), ElvUI (ElvUI_ExperienceBarHolder), Bartender4
+// (BT4StatusTrackingBarManager), and NDui (NDuiExpRepBar) each get XPMark + QuestXP overlays,
+// tooltip lines, right-click menu, and Alt+Z preservation when Blizzard's bar is hidden.
+#[test]
+fn ellesmereui_and_ui_suite_xp_bars_get_xp_mark_and_quest_xp_overlay() {
+	let out = run(r#"
+		local blizz = q.xpBar()
+		MainStatusTrackingBarContainer:Hide()
+
+		local ready = { [11] = true }
+		C_QuestLog.GetInfo = function(i) return i == 1 and { questID = 11, isHeader = false, isHidden = false } or nil end
+		C_QuestLog.ReadyForTurnIn = function(id) return ready[id] == true end
+		GetQuestLogRewardXP = function() return 250 end
+		q.log[11] = true
+		q.engine.levelTarget = 14
+
+		-- EllesmereUI Action Bars XP bar
+		local eui = CreateFrame("Frame", "EllesmereEAB_XPBar", UIParent)
+		eui:SetFrameStrata("MEDIUM")
+		eui:SetFrameLevel(10)
+		eui._bar = CreateFrame("StatusBar", "EllesmereEAB_XPBar_Bar", eui)
+		eui._bar:SetFrameLevel(11)
+		eui._bar:SetSize(398, 16)
+		eui._textHost = CreateFrame("Frame", nil, eui._bar)
+		eui._textHost:SetFrameLevel(13)
+		eui:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+			GameTooltip:SetText("Experience")
+			GameTooltip:Show()
+		end)
+		q.step({ { t = "level", level = 14 } })
+		stub.fire("QUEST_LOG_UPDATE"); stub.runTimers()
+		local mf, qf = QoL.XPMark.frame, QoL.QuestXP.frame
+		qf:SetSize(398, 16); stub.RunScript(qf, "OnSizeChanged")
+		local _, mRel = mf:GetPoint(1)
+		local _, qRel = qf:GetPoint(1)
+		local W = Polestar.Widgets
+		local menus, show = {}, W.ShowMenu
+		W.ShowMenu = function(owner, items, opts) menus[#menus + 1] = owner; return show(owner, items, opts) end
+		GameTooltip:Hide()
+		stub.RunScript(eui, "OnEnter")
+		local euiTipHasPending = table.concat(GameTooltip.lines, "\n"):find("Pending quest XP", 1, true) ~= nil
+		stub.RunScript(eui, "OnMouseUp", "RightButton")
+		local onEllesmere = {
+			barMatch = QoL.XPMark.Bar() == eui,
+			mShown = mf:IsShown() and true or false,
+			mParent = mf:GetParent() == eui,
+			mSpansInner = mRel == eui._bar,
+			mAboveText = mf:GetFrameLevel() > eui._textHost:GetFrameLevel(),
+			qShown = qf:IsShown() and true or false,
+			qParent = qf:GetParent() == eui,
+			qSpansInner = qRel == eui._bar,
+			qBetweenBarAndText = qf:GetFrameLevel() > eui._bar:GetFrameLevel() and qf:GetFrameLevel() < eui._textHost:GetFrameLevel(),
+			tipHasPending = euiTipHasPending,
+			menuOwner = menus[#menus] == eui,
+			underGame = table.concat(stub.underGameFrames, "; "),
+		}
+
+		-- Alt+Z hides UIParent while Blizzard's bar is hidden by its own container: EllesmereUI stays attached.
+		UIParent:Hide(); q.gainXP(10); stub.runTimers(); UIParent:Show()
+		local afterAltZ = {
+			barMatch = QoL.XPMark.Bar() == eui,
+			mShown = mf:IsShown() and true or false,
+			mVisible = mf:IsVisible() and true or false,
+			qShown = qf:IsShown() and true or false,
+			qVisible = qf:IsVisible() and true or false,
+		}
+		eui:Hide(); EllesmereEAB_XPBar, EllesmereEAB_XPBar_Bar = nil, nil
+
+		-- ElvUI: ElvUI_ExperienceBarHolder + ElvUI_ExperienceBar
+		local elvHolder = CreateFrame("Frame", "ElvUI_ExperienceBarHolder", UIParent)
+		elvHolder:SetFrameLevel(4)
+		local elvBar = CreateFrame("StatusBar", "ElvUI_ExperienceBar", elvHolder)
+		elvBar:SetFrameLevel(5)
+		q.gainXP(10); stub.runTimers()
+		local _, elvRel = mf:GetPoint(1)
+		local onElv = {
+			barMatch = QoL.XPMark.Bar() == elvHolder,
+			mShown = mf:IsShown() and true or false,
+			mSpansFill = elvRel == elvBar,
+			qParent = qf:GetParent() == elvHolder,
+		}
+		elvHolder:Hide(); ElvUI_ExperienceBarHolder, ElvUI_ExperienceBar = nil, nil
+
+		-- Bartender4: BT4StatusTrackingBarManager
+		local bt4Mgr = CreateFrame("Frame", "BT4StatusTrackingBarManager", UIParent)
+		local bt4Cont = CreateFrame("Frame", nil, bt4Mgr)
+		local bt4Bar = CreateFrame("Frame", nil, bt4Cont)
+		bt4Bar:SetFrameLevel(2)
+		bt4Bar.StatusBar = CreateFrame("StatusBar", nil, bt4Bar)
+		bt4Bar.OverlayFrame = CreateFrame("Frame", nil, bt4Bar)
+		bt4Bar.OverlayFrame:SetFrameLevel(5)
+		bt4Cont.bars = { [StatusTrackingBarInfo.BarsEnum.Experience] = bt4Bar }
+		bt4Mgr.barContainers = { bt4Cont }
+		q.gainXP(10); stub.runTimers()
+		local onBt4 = {
+			barMatch = QoL.XPMark.Bar() == bt4Bar,
+			mAboveOverlay = mf:GetFrameLevel() > bt4Bar.OverlayFrame:GetFrameLevel(),
+			qBelowOverlay = qf:GetFrameLevel() < bt4Bar.OverlayFrame:GetFrameLevel(),
+		}
+		bt4Mgr:Hide(); BT4StatusTrackingBarManager = nil
+
+		-- NDui: NDuiExpRepBar
+		local nduiBar = CreateFrame("StatusBar", "NDuiExpRepBar", UIParent)
+		nduiBar:SetFrameLevel(3)
+		q.gainXP(10); stub.runTimers()
+		local onNdui = {
+			barMatch = QoL.XPMark.Bar() == nduiBar,
+			mShown = mf:IsShown() and true or false,
+			qParent = qf:GetParent() == nduiBar,
+		}
+		nduiBar:Hide(); NDuiExpRepBar = nil
+
+		-- Clean fallback when no suite bar is shown: Blizzard's container returning re-attaches cleanly.
+		q.gainXP(10); stub.runTimers()
+		local noneShown = { mShown = mf:IsShown() and true or false, qShown = qf:IsShown() and true or false }
+		MainStatusTrackingBarContainer:Show()
+		q.gainXP(10); stub.runTimers()
+		local blizzBack = { barMatch = QoL.XPMark.Bar() == blizz, mShown = mf:IsShown() and true or false, qShown = qf:IsShown() and true or false }
+
+		W.ShowMenu = show
+		GetQuestLogRewardXP, C_QuestLog.GetInfo, C_QuestLog.ReadyForTurnIn = nil, nil, nil
+		emit({
+			onEllesmere = onEllesmere, afterAltZ = afterAltZ,
+			onElv = onElv, onBt4 = onBt4, onNdui = onNdui,
+			noneShown = noneShown, blizzBack = blizzBack,
+		})
+	"#);
+	let r = &out[0];
+	assert_eq!(
+		r["onEllesmere"],
+		json!({
+			"barMatch": true, "mShown": true, "mParent": true, "mSpansInner": true, "mAboveText": true,
+			"qShown": true, "qParent": true, "qSpansInner": true, "qBetweenBarAndText": true,
+			"tipHasPending": true, "menuOwner": true, "underGame": "",
+		}),
+		"EllesmereUI Action Bars XP bar gets XPMark and QuestXP: {r}"
+	);
+	assert_eq!(
+		r["afterAltZ"],
+		json!({ "barMatch": true, "mShown": true, "mVisible": true, "qShown": true, "qVisible": true }),
+		"Alt+Z preserves EllesmereUI XPMark and QuestXP while Blizzard's bar stays hidden: {r}"
+	);
+	assert_eq!(r["onElv"], json!({ "barMatch": true, "mShown": true, "mSpansFill": true, "qParent": true }), "ElvUI XP bar: {r}");
+	assert_eq!(r["onBt4"], json!({ "barMatch": true, "mAboveOverlay": true, "qBelowOverlay": true }), "Bartender4 XP bar: {r}");
+	assert_eq!(r["onNdui"], json!({ "barMatch": true, "mShown": true, "qParent": true }), "NDui XP bar: {r}");
+	assert_eq!(r["noneShown"], json!({ "mShown": false, "qShown": false }), "no visible XP bar hides overlays: {r}");
+	assert_eq!(r["blizzBack"], json!({ "barMatch": true, "mShown": true, "qShown": true }), "Blizzard XP bar fallback restores cleanly: {r}");
 }
 
 #[test]

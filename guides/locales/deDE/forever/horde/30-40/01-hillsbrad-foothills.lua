@@ -86,7 +86,7 @@ return {
 
 	-- Step 16: Tarren Mill
 	-- {quest:567} Dangerous! · {npc:2216} Apothecary Lydon · {npc:2388} Innkeeper Shay · {npc:2393} Christoph Jeffcoat
-	["The {quest:567} poster hangs by the inn; {npc:2216} stands inside it, beside {npc:2388}: bind your Hearthstone here, it brings you back from the mine and the town hall. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it."] = "",
+	["The {quest:567} poster hangs by the inn; {npc:2216} stands inside it, beside {npc:2388}: bind your Hearthstone here, it brings you back from the mine and the town hall. {npc:2393}, the cook by the inn, wants turtle meat and sells the spices for it."] = "Das Steckbrief-Plakat von {quest:567} hängt beim Gasthaus; {npc:2216} steht darin, neben {npc:2388}: Leg deinen Ruhestein hier fest, er bringt dich von der Mine und vom Rathaus hierher zurück. {npc:2393}, der Koch beim Gasthaus, will Schildkrötenfleisch und verkauft die Gewürze dafür.",
 	-- {quest:567} Dangerous!
 	["{quest:567}, the poster by the inn"] = "{quest:567}, der Steckbrief beim Gasthaus",
 	-- {npc:2216} Apothecary Lydon
@@ -98,11 +98,11 @@ return {
 
 	-- Step 17: High Executor Darthalia
 	-- {area:287} Hillsbrad
-	["You missed Darthalia's first errands, from the 23-25 {area:287} guide. They come along on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine."] = "",
+	["You missed Darthalia's first errands, from the 23-25 {area:287} guide. They come along on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine."] = "Du hast Darthalias erste Besorgungen verpasst, aus dem Guide für {area:287} (Stufe 23-25). Sie kommen auf den Runden dieses Guides mit: die Felder auf dem Weg zum Ort {area:287}, die Bauern auf der Yeti-Runde, die Schmiede auf dem Weg zur Mine.",
 
 	-- Step 18: Krusk
 	-- {npc:2229} Krusk · {area:275} Durnholde Keep
-	["{npc:2229}, inside the inn, wants his two scouts freed from {area:275}: it is on the river loop, east of the river."] = "",
+	["{npc:2229}, inside the inn, wants his two scouts freed from {area:275}: it is on the river loop, east of the river."] = "{npc:2229}, im Gasthaus, will seine zwei Späher aus {area:275} befreit haben: Es liegt auf der Flussrunde, östlich des Flusses.",
 	-- {npc:2229} Krusk
 	["{npc:2229}, inside"] = "{npc:2229}, drinnen",
 
@@ -117,7 +117,7 @@ return {
 	-- Step 21: Durnholde Keep
 	-- {area:275} Durnholde Keep · {npc:2238} Tog'thar · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key
 	-- was: ["South-east of Tarren Mill. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks."] = "Südöstlich von Tarrens Mühle. Drull und {npc:2238} sind in den Gebäuden des Burghofs angekettet, und jedes Schloss braucht seinen Schlüssel: {npc:2427} trägt den {item:3467} für Drulls, {npc:2428} den {item:3499} für {npc:2238}s, beide in der Burg. Töte sie zuerst, dann öffne beide Schlösser."
-	["From the river, east to {area:275}. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks; then south-west to the Mudsnout gnolls."] = "",
+	["From the river, east to {area:275}. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks; then south-west to the Mudsnout gnolls."] = "Vom Fluss nach Osten zu {area:275}. Drull und {npc:2238} sind in den Hofgebäuden der Feste angekettet, und jedes Schloss braucht seinen Schlüssel: {npc:2427} trägt {item:3467} für Drulls Schloss, {npc:2428} {item:3499} für das von {npc:2238}, beide in der Feste. Töte sie zuerst, öffne dann beide Schlösser; danach südwestlich zu den Schlammschnauzen-Gnollen.",
 	-- {item:3467} Dull Iron Key · {npc:2427} Jailor Eston
 	["{item:3467}, from {npc:2427}"] = "{item:3467}, von {npc:2427}",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
@@ -139,7 +139,7 @@ return {
 	-- {area:287} Hillsbrad · {npc:232} Farmer Ray · {npc:2403} Farmer Getz · {npc:2451} Farmer Kalaba · {quest:567} Dangerous!
 	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
 	-- was: ["West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "Nach Westen an den Hügeln vorbei zu den Höfen östlich des Orts {area:287}. {npc:232} bestellt das Feld beim nördlichen Bauernhaus, {npc:2403} das weiter südöstlich; Landarbeiter und Bauern sind überall.\nVorsicht: Wachen der Kirin Tor (55) patrouillieren auf den Feldern und Straßen von {area:287} und greifen die Horde an: Halte nach ihnen Ausschau und geh ihnen aus dem Weg."
-	["West to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere. {npc:2451}, for {quest:567}, works the field south-east of the town.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "",
+	["West to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere. {npc:2451}, for {quest:567}, works the field south-east of the town.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "Nach Westen zu den Höfen östlich des Orts {area:287}. {npc:232} bestellt das Feld beim nördlichen Bauernhaus, {npc:2403} das weiter südöstlich; Landarbeiter und Bauern sind überall. {npc:2451}, für {quest:567}, arbeitet auf dem Feld südöstlich des Orts.\nVorsicht: Wachen der Kirin Tor (55) patrouillieren über die Felder und Straßen von {area:287} und greifen die Horde an: Halte Ausschau nach ihnen und geh ihnen aus dem Weg.",
 
 	-- Step 25: The smithy
 	["The smithy"] = "Die Schmiede",
@@ -151,12 +151,12 @@ return {
 
 	-- Step 26: Krusk
 	-- {area:272} Tarren Mill · {npc:2229} Krusk
-	["Back east to {area:272}: {npc:2229} is inside the inn."] = "",
+	["Back east to {area:272}: {npc:2229} is inside the inn."] = "Zurück nach Osten zu {area:272}: {npc:2229} ist im Gasthaus.",
 
 	-- Step 27: High Executor Darthalia
 	-- {area:272} Tarren Mill
 	["Back east to {area:272}."] = "Zurück nach Osten nach {area:272}.",
-	["the peasants, on the yeti loop"] = "",
+	["the peasants, on the yeti loop"] = "die Bauern, auf der Yeti-Runde",
 
 	-- Step 29: Tarren Mill
 	-- {npc:2055} Master Apothecary Faranell · {zone:1458} Undercity
@@ -176,7 +176,7 @@ return {
 	-- plural, as words: Hillsbrad Peasants = {npc:2267} Hillsbrad Peasant
 	["Hillsbrad Peasants"] = "Arbeiter von Hillsbrad",
 	-- {area:287} Hillsbrad
-	["South-west from the caverns to the fields east of {area:287} town: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa."] = "",
+	["South-west from the caverns to the fields east of {area:287} town: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa."] = "Von den Höhlen nach Südwesten zu den Feldern östlich des Orts {area:287}: Die Bauern arbeiten südlich der Bauernhäuser. Vorsicht: Ein fliehender Bauer, der das Rathaus erreicht, kann weitere Gegner herbeiholen; Fesseln oder Wurzeln hindern sie am Entkommen. Ihre Schädel zählen für Samsa.",
 
 	-- Step 32: Town hall
 	["Town hall"] = "Rathaus",
@@ -187,10 +187,10 @@ return {
 
 	-- Step 33: Clerk Horrace Whitesteed
 	-- {area:287} Hillsbrad · {npc:2448} Clerk Horrace Whitesteed · {quest:567} Dangerous!
-	["On into {area:287} town: {npc:2448}, for {quest:567}, is inside the town hall on the town's west side. Every {area:287} human you kill can drop a skull for Samsa: keep them."] = "",
+	["On into {area:287} town: {npc:2448}, for {quest:567}, is inside the town hall on the town's west side. Every {area:287} human you kill can drop a skull for Samsa: keep them."] = "Weiter in den Ort {area:287}: {npc:2448}, für {quest:567}, ist im Rathaus auf der Westseite des Orts. Jeder Mensch aus {area:287}, den du tötest, kann einen Schädel für Samsa fallen lassen: Behalte sie.",
 
 	-- Step 34: High Executor Darthalia
-	["the smithy, on the way to the mine"] = "",
+	["the smithy, on the way to the mine"] = "die Schmiede, auf dem Weg zur Mine",
 
 	-- Step 36: Tarren Mill
 	-- {area:271} Southshore
@@ -210,7 +210,7 @@ return {
 
 	-- Step 39: The smithy
 	-- {area:287} Hillsbrad · {npc:2404} Blacksmith Verringtan · {object:1736} Shipment of Iron · {npc:2449} Citizen Wilkes
-	["West across the foothills to {area:287} town, on the way to the mine: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town."] = "",
+	["West across the foothills to {area:287} town, on the way to the mine: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town."] = "Nach Westen über das Vorgebirge zum Ort {area:287}, auf dem Weg zur Mine: Die Schmiede steht mitten darin. {npc:2404} und seine Lehrlinge arbeiten an der Esse; {object:1736} liegt daneben aufgestapelt. {npc:2449} geht auf der Westseite des Orts umher.",
 
 	-- Step 40: Azurelode Mine
 	-- {area:287} Hillsbrad · {area:288} Azurelode Mine · {npc:2305} Foreman Bonds · {npc:2450} Miner Hackett
@@ -220,7 +220,7 @@ return {
 
 	-- Step 41: Foreman Bonds
 	-- {npc:2305} Foreman Bonds · {area:288} Azurelode Mine
-	["The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first."] = "",
+	["The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first."] = "Dieselben Tunnel: Darthalias Minenarbeiter und {npc:2305} (30), tief drinnen. Die Arbeiter sind in {area:288}, unter dem Hügel: Geh am Eingang auf der Westseite hinein, wo der Pfeil zuerst hinführt.",
 	-- {area:288} Azurelode Mine
 	["Inside {area:288}"] = "In der {area:288}",
 
@@ -233,7 +233,7 @@ return {
 	-- Step 43: High Executor Darthalia
 	-- {area:272} Tarren Mill · {area:271} Southshore
 	["North-east back to {area:272}, passing well north of {area:271} (its guards are 55)."] = "Nach Nordosten zurück nach {area:272}, mit großem Abstand nördlich an {area:271} vorbei (die Wachen dort sind 55).",
-	["Her next errands, the town hall and the mine's foreman, are two more walks out and back from here: this guide leaves them."] = "",
+	["Her next errands, the town hall and the mine's foreman, are two more walks out and back from here: this guide leaves them."] = "Ihre nächsten Besorgungen, das Rathaus und der Vorarbeiter der Mine, sind zwei weitere Hin-und-zurück-Wege von hier: Dieser Guide lässt sie aus.",
 
 	-- Step 44: High Executor Darthalia
 	-- {npc:2215} High Executor Darthalia · {quest:539} Battle of Hillsbrad · {npc:2419} Deathguard Humbert · {area:290} Dun Garok

@@ -116,10 +116,10 @@ emit({ rows = rows("areas"), shown = GF.RegionFrame("areas"):IsShown() })`);
 	assert.deepEqual([r[0].text, r[0].x, r[0].button], ['Mine Copper Veins', 0, false], 'what the areas offer at the character\'s rank (their `nodes`: no Tin at 23), without "until 50" (the count column says it), not "Raise Mining"');
 	assert.ok(!r.some((a) => /^(Mine|Gather|Kill and skin) it$/.test(a.text)), 'no way row: gathering is the only way');
 	assert.deepEqual(r.slice(1).map((a) => [a.text, a.best, a.sub, a.on, a.button, a.x, a.area]), [
-		['Red Cloud Mesa', true, '12 veins  ·  you\'re here', true, 'Guide me', 16, 3],
-		['Near Bael\'dun Digsite, Mulgore', false, '9 veins  ·  safe from 8  ·  4 min', false, 'Guide me', 16, 1],
-		['The Golden Plains', false, '7 veins  ·  safe from 6  ·  6 min', false, 'Guide me', 16, 2],
-	], '"Best" its own mark after the name, the sub-line one line: no "~", no "away"');
+		['Red Cloud Mesa', true, 'Copper Veins  ·  12 veins  ·  you\'re here', true, 'Guide me', 16, 3],
+		['Near Bael\'dun Digsite, Mulgore', false, 'Copper Veins  ·  safe from 8  ·  4 min', false, 'Guide me', 16, 1],
+		['The Golden Plains', false, 'Copper Veins  ·  safe from 6  ·  6 min', false, 'Guide me', 16, 2],
+	], '"Best" its own mark after the name, the sub-line one line: what the area has (no Tin at 23), no "~", no "away"; the count gives way first');
 });
 
 test('the arrow\'s area ranked past three stays listed in third place', () => {
@@ -164,7 +164,7 @@ local r = GF.RegionFrame("areas").List[1]
 emit({ sub = plain(r.Sub:GetText()), one = r.Sub:GetStringHeight() <= r.Sub:GetLineHeight() * 1.5, tip = r.psSubTip })`);
 	assert.ok(out.one, `one line: ${out.sub}`);
 	assert.ok(['No safe water yet  ·  from level 38', 'No safe water yet'].includes(out.sub), out.sub);
-	assert.equal(out.tip, 'No safe water yet  ·  Stranglethorn Vale from level 38', 'the whole line in the row\'s tooltip');
+	assert.equal(out.tip, 'No safe water yet\u00a0\u00a0·  Stranglethorn Vale from level 38', 'the whole line in the row\'s tooltip (no-break spaces before the dot)');
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {
@@ -380,7 +380,7 @@ for _, verb in ipairs({ "mine", "herb", "fish", "skin" }) do
 	subs[verb] = r and r.sub or false
 end
 emit(subs)`);
-	assert.deepEqual([out.mine, out.herb, out.fish, out.skin].map((s) => String(s).split('  ·  ')[0]), ['1 vein', '1 herb', '1 pool', '1 beast']);
+	assert.deepEqual([out.mine, out.herb, out.fish, out.skin].map((s) => String(s).split('  ·  ').find((p) => /^1 /.test(p))), ['1 vein', '1 herb', '1 pool', '1 beast'], 'the count after the kinds the area names (an ore area\'s veins)');
 });
 
 test('a Skinning area\'s line keeps one line at the default width (its beasts\' names, else its levels alone, else without "safe from"), two at most at the narrowest', () => {
@@ -600,4 +600,155 @@ emit({ meterY = y(meter), getY = y(get), lastShown = last:IsShown(), lastY = y(l
 	assert.equal(out.title, true, 'the item\'s row is the title row');
 	assert.equal(out.info, true);
 	assert.equal(out.secondTitle, false, 'only the first row');
+});
+
+// #5796 (Thom, Herbalism 108): the step "Gather Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and
+// Bruiseweed until 115" marked Gurubashi Arena Best, an area of Stranglekelp alone, underwater along the coast, and
+// its row said only "11 herbs": it read as the place for the step's first herbs. Each area's row and tooltip name
+// the kinds that area has (its `nodes`), in the data's order, the rest counted past three; underwater when that is
+// all it has. Herbs, ores and fishing waters alike (a water's pools, else its fish).
+const HERB_AREAS = `local cs = E.GetGuide().steps[1].goals[1].candidates
+cs[1].nodes, cs[2].nodes = "Stranglekelp", "Briarthorn,Bruiseweed,Mageroyal"
+cs[3].nodes = "Briarthorn,Bruiseweed,Earthroot,Mageroyal,Silverleaf,Stranglekelp"
+local rank = C.GetSkillRank
+C.GetSkillRank = function(line) if line == 182 or line == "Herbalism" then return 108, 150 end return rank(line) end
+AREAS = { verb = "herb", list = {
+	{ i = 1, name = "Near Gurubashi Arena, Stranglethorn Vale", count = 11, safeFrom = 30, minutes = 4, best = true, current = true },
+	{ i = 2, name = "Windshear Crag", count = 6, safeFrom = 19, minutes = 9 },
+	{ i = 3, name = "Jangolode Mine", count = 14, safeFrom = 14, minutes = 12 } } }
+Polestar.Fire("AREA_CHANGED")`;
+const TIP = `local function tip(r)
+	GameTooltip:Hide(); GameTooltip.lines = {}
+	r:GetScript("OnEnter")(r)
+	local t = GameTooltip:IsShown() and table.concat(GameTooltip.lines or {}, " / ") or false
+	r:GetScript("OnLeave")(r)
+	return t and plain(t) or false
+end`;
+
+test('each area names the herbs it has, the rest counted past three, and an area of Stranglekelp alone says it is underwater (#5796)', () => {
+	const out = run('', `${HERB_AREAS}
+${TIP}
+GF.frame:SetWidth(900)
+at(1)
+local f = GF.RegionFrame("areas")
+local wide = rows("areas")
+local tips = { tip(f.List[2]), tip(f.List[3]), tip(f.List[4]) }
+GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
+Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
+local narrow = {}
+for i = 2, 4 do
+	local r = f.List[i]
+	narrow[#narrow + 1] = { sub = plain(r.Sub:GetText()), two = r.Sub:GetStringHeight() <= r.Sub:GetLineHeight() * 2.5 }
+end
+emit({ wide = wide, tips = tips, narrow = narrow })`);
+	assert.deepEqual(out.wide.slice(1).map((a) => [a.text, a.best, a.sub]), [
+		['Near Gurubashi Arena, Stranglethorn Vale', true, 'Stranglekelp, underwater  ·  11 herbs  ·  safe from 30  ·  4 min'],
+		['Windshear Crag', false, 'Mageroyal, Briarthorn and Bruiseweed  ·  6 herbs  ·  safe from 19  ·  9 min'],
+		['Jangolode Mine', false, 'Silverleaf, Earthroot and 4 more  ·  14 herbs  ·  safe from 14  ·  12 min'],
+	]);
+	assert.match(out.tips[0], /^Near Gurubashi Arena, Stranglethorn Vale \/ /);
+	assert.match(out.tips[0], / \/ Herbs \| Stranglekelp, underwater \/ /, 'the tooltip names them on a line of their own');
+	assert.match(out.tips[2], / \/ Herbs \| Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed \/ /, 'every kind in the tooltip');
+	for (const r of out.narrow) assert.ok(r.two, `two lines at most at the narrowest window: ${r.sub}`);
+	assert.match(out.narrow[0].sub, /^Stranglekelp, underwater  ·  /, 'the kinds stay when the line gives way');
+	assert.match(out.narrow[2].sub, /^Silverleaf/);
+});
+
+test('a kind the character cannot gather yet is not named, and an area with none yet names them all (#5796)', () => {
+	const out = run('', `${HERB_AREAS}
+C.GetSkillRank = function(line) if line == 182 or line == "Herbalism" then return 60, 75 end return nil end
+GF.frame:SetWidth(900)
+at(1)
+emit(rows("areas"))`);
+	assert.deepEqual(out.slice(1).map((a) => a.sub.split('  ·  ')[0]), [
+		'Stranglekelp, underwater',
+		'Mageroyal',
+		'Silverleaf, Earthroot and Mageroyal',
+	], 'Herbalism 60: Briarthorn (70), Stranglekelp (85) and Bruiseweed (100) left out where the area has another');
+});
+
+test('ore areas name their veins and a fishing water its pools, else its fish (#5796)', () => {
+	const out = run('C.GetSkillRank = function(line) if line == 186 or line == "Mining" then return 70, 75 end return nil end; local mine = Polestar.Guides.Get("test/mining").steps[1].goals[1]; mine.level, mine.candidates[2].nodes = 125, "Copper Vein"', `local cs = E.GetGuide().steps[1].goals[1].candidates
+${TIP}
+GF.frame:SetWidth(900)
+at(1)
+local f = GF.RegionFrame("areas")
+local ore, oreTip = rows("areas"), tip(f.List[2])
+cs[1].nodes, cs[1].items = "Oily Blackmouth School", "6358"
+cs[2].nodes, cs[2].items = nil, "6291,6289"
+cs[3].nodes, cs[3].items = nil, "6303"
+local names = { [6291] = "Raw Brilliant Smallfish", [6289] = "Raw Longjaw Mud Snapper", [6358] = "Oily Blackmouth" }
+local itemName = C.GetItemName
+C.GetItemName = function(id) return names[id] or (id ~= 6303 and itemName(id)) or nil end
+AREAS = { verb = "fish", list = {
+	{ i = 1, name = "The Merchant Coast", count = 3, safeFrom = 14, minutes = 4, best = true, current = true },
+	{ i = 2, name = "Crystal Lake", count = 9, safeFrom = 1, minutes = 6 },
+	{ i = 3, name = "Lake Everstill", count = 5, safeFrom = 15, minutes = 9 } } }
+Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
+emit({ ore = ore, oreTip = oreTip, fish = rows("areas"), fishTip = tip(f.List[2]) })`);
+	assert.deepEqual(out.ore.slice(1).map((a) => a.sub.split('  ·  ')[0]), ['Copper and Tin Veins', 'Copper and Tin Veins', 'Copper Veins']);
+	assert.match(out.oreTip, / \/ Veins \| Copper and Tin Veins \/ /);
+	assert.deepEqual(out.fish.slice(1).map((a) => a.sub.split('  ·  ')[0]), [
+		'Oily Blackmouth School', 'Raw Brilliant Smallfish and Raw Longjaw Mud Snapper', '5 pools',
+	], 'a fish whose name the client does not have yet is left out (the count then leads)');
+	assert.match(out.fishTip, / \/ Pools \| Oily Blackmouth School \/ /);
+});
+
+// The shipped gathering guides, every area of every step (the whole class: Herbalism, Mining, the paired guides,
+// the crafting guides' Get steps, Fishing's waters): each names its kinds, and "underwater" is said of exactly the
+// areas whose nodes are Stranglekelp alone. Thom's step: Gurubashi Arena is Stranglekelp, underwater.
+test('every area of the shipped gathering guides with nodes or fish names its kinds; underwater exactly where Stranglekelp is all it has (#5796)', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', 'Polestar_Guides'],
+		login: true,
+		script: `
+local G, KC = Polestar.Guides, Polestar.KindCraft
+local C = Polestar.Compat
+C.GetSkillRank = function() return nil end
+local fish = { [6291] = "Raw Brilliant Smallfish" }
+C.GetItemName = function(id) return fish[id] or ("Fish " .. id) end
+local LINE = { [182] = 182, [186] = 186, [356] = 356 }
+local areas, named, under, wrong, missing, thom = 0, 0, 0, {}, {}, nil
+for _, h in ipairs(G.List()) do
+	if h.id:find("^forever/professions/") then
+		local steps, fresh = G.Peek(h.id)
+		for si, st in ipairs(steps or {}) do
+			local lines = {}
+			for _, g in ipairs(st.goals or {}) do
+				local line = g.skillLine or (type(g.gather) == "table" and g.gather.skillLine)
+				local c1 = g.candidates and g.candidates[1]
+				if LINE[line] and c1 and c1.poly then lines[g.candidates] = lines[g.candidates] and "pair" or line end
+			end
+			for cands, line in pairs(lines) do
+				local pair = line == "pair"
+				for _, c in ipairs(cands) do
+					areas = areas + 1
+					local k = KC.AreaKinds(pair and 182 or line, c, pair)
+					if k then
+						named = named + 1
+					elseif c.nodes or c.items then
+						-- (A water with neither: a skill step's, nothing to name; its count says it.)
+						missing[#missing + 1] = h.id .. " " .. si .. " " .. tostring(c.area)
+					end
+					local alone = c.nodes == "Stranglekelp"
+					if k and k.underwater then under = under + 1 end
+					if k and (k.underwater or false) ~= alone then wrong[#wrong + 1] = h.id .. " " .. si .. " " .. tostring(c.area) end
+					if h.id == "forever/professions/herbalism" and c.area == "Gurubashi Arena" and st.title:find("Bruiseweed until 115", 1, true) then
+						thom = k and k.words
+					end
+				end
+			end
+		end
+		G.Unpeek(h.id, fresh)
+	end
+end
+emit({ areas = areas, named = named, under = under, wrong = wrong, missing = missing, thom = thom })`,
+	}).emitted;
+	const list = (v) => (Array.isArray(v) ? v : Object.values(v ?? {}));
+	assert.ok(out.areas > 1000, `areas in the shipped gathering guides: ${out.areas}`);
+	assert.deepEqual(list(out.missing).slice(0, 10), [], `areas naming no kind (${list(out.missing).length} of ${out.areas})`);
+	assert.deepEqual(list(out.wrong).slice(0, 10), [], 'underwater said of an area that has more than Stranglekelp, or not said of one that has it alone');
+	assert.ok(out.under > 10, `underwater areas: ${out.under}`);
+	assert.equal(out.thom, 'Stranglekelp, underwater', 'Thom\'s Gurubashi Arena');
 });

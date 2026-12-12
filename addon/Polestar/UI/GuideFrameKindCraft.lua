@@ -31,7 +31,10 @@ local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, L = ns.UI, ns.Theme, ns.Widgets, ns.L
 	local ceil, floor, max, min, format = math.ceil, math.floor, math.max, math.min, string.format
-	local DOT = "  \194\183  "
+	-- No-break spaces before the dot: a wrapped line ends on the dot, never starts with it.
+	local DOT = "\194\160\194\160\194\183  "
+	-- The addons a price can come from (Materials.Price's source), by their own names.
+	local PRICE_FROM = { auctionator = "Auctionator", broker = "Forever Price Broker", profiteer = "Forever Profiteer", tsm = "TSM" }
 	local PAD, TEXT_X = 14, 38
 	GF.Bind(function(_, m) PAD, TEXT_X = m.PAD, m.TEXT_X end)
 
@@ -808,10 +811,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- Gathering areas (Core/KindCraft.lua KC.Areas; docs/GUIDE_FORMAT.md "Gathering areas"). An area's line, one line at
-	-- the default width: how many nodes are up at once (beasts: the creatures by name, two at most, and their levels),
-	-- the level it is safe from, how far it is ("12 veins · safe from 8 · 4 min", "Durotar Tigers and Scorpids, level
-	-- 6-9 · safe from 9 · 4 min", "you're here"); `long` (its tooltip) counts the beasts too: "About 138 beasts, level
-	-- 6-9 · … · 4 min away". A literal key each.
+	-- the default width: the herbs, ores or pools it has (KC.AreaKinds: "Stranglekelp, underwater"), how many nodes are
+	-- up at once (beasts: the creatures by name, two at most, and their levels), the level it is safe from, how far it
+	-- is ("Copper and Tin Veins · 12 veins · safe from 8 · 4 min", "Durotar Tigers and Scorpids, level 6-9 · safe from
+	-- 9 · 4 min", "you're here"); `long` (its tooltip, which names the kinds on a line of their own) counts the beasts
+	-- too: "About 138 beasts, level 6-9 · … · 4 min away". A literal key each.
 	local function beastNames(a)
 		local N, names = ns.Nodes, {}
 		for _, npc in ipairs(type(a.beasts) == "table" and a.beasts or {}) do
@@ -860,15 +864,18 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	local function areaSub(verb, a, long)
 		local parts = {}
+		if a.kinds and not long then parts[1] = a.kinds.words end
 		local count = areaCount(verb, a, long)
-		if count then parts[1] = long and format(L["About %s"], count) or count end
+		if count then parts[#parts + 1] = long and format(L["About %s"], count) or count end
 		if a.safeFrom and a.safeFrom > 1 then parts[#parts + 1] = format(L["safe from %d"], a.safeFrom) end
 		parts[#parts + 1] = areaWhere(a, long)
 		return parts[1] and table.concat(parts, DOT) or nil
 	end
 	-- An area row's sub-lines, fullest first, for the row to keep the first that fits (pickSub): the line as said
 	-- (areaSub); then without the count or the beasts' names (a Skinning area keeps its levels: "level 6-9 · safe from
-	-- 8 · 2 min"); then without "safe from" too ("level 6-9 · 2 min", "12 veins · 4 min").
+	-- 8 · 2 min"); then without "safe from" too ("level 6-9 · 2 min", "12 veins · 4 min"). An area that names its kinds
+	-- keeps them and how far, dropping the count, then "safe from": "Stranglekelp, underwater · 4 min", then the first
+	-- and how many more ("Silverleaf and 5 more · 12 min"); none of them on one line, the first on two (pickSub).
 	local function areaSubs(verb, a)
 		local full = areaSub(verb, a)
 		if not full then return nil end
@@ -892,7 +899,15 @@ ns.UI.GuideFrame.Part(function(GF)
 			elseif lv and lv.min then short = format(L["level %d"], lv.min) end
 			add(short, safe, where)
 		end
-		add(short, where)
+		local k = a.kinds
+		if k then
+			-- Its kinds and how far stay: what the area has is what the row is for.
+			add(k.words, safe, where)
+			add(k.words, where)
+			add(k.short, where)
+		else
+			add(short, where)
+		end
 		return out
 	end
 	-- No area safe at the character's level yet: that there is none, and which zone opens first at which level (every
@@ -946,10 +961,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		local parts = {}
 		if w.way == "buy" then
 			local n = w.toGet or toGet
+			-- A price from another addon names it; Polestar's own is "at your last search".
+			local from = w.copper and PRICE_FROM[w.priceFrom]
+			local money = w.copper and ns.MoneyText(w.copper)
 			if lone then
-				parts[1] = n > 0 and w.copper and format(L["about %s at your last search"], ns.MoneyText(w.copper)) or nil
+				parts[1] = n > 0 and money and (from and format(L["about %s from %s"], money, from)
+					or format(L["about %s at your last search"], money)) or nil
 			elseif n > 0 then
-				parts[1] = w.copper and format(L["%s more, about %s at your last search"], ns.Thousands(n), ns.MoneyText(w.copper))
+				parts[1] = money and (from and format(L["%s more, about %s from %s"], ns.Thousands(n), money, from)
+					or format(L["%s more, about %s at your last search"], ns.Thousands(n), money))
 					or format(L["%s more"], ns.Thousands(n))
 			end
 		else
@@ -993,8 +1013,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- The ways' and areas' tooltips (GF.NewGoalRow's psTipFn): what the row's short line says, whole, with what it is
 	-- for and what a click does. A way: its words, the item, the vendor, where, and its line (what is left and the
 	-- price at the Auction House, the farm's time, the best area and how far); an area: its name, what its nodes give,
-	-- about how many are up (beasts: their levels), the level it is safe from and how far it is (or the area left
-	-- mined out, for the next to try).
+	-- the herbs, ores or pools it has (all of them: "Herbs  Stranglekelp, underwater"), about how many are up (beasts:
+	-- their levels), the level it is safe from and how far it is (or the area left mined out, for the next to try).
 	local function tipAnchor() return GF.TooltipAnchor and GF.TooltipAnchor() or "ANCHOR_RIGHT" end
 	local function wayTip(r)
 		local w, e = r.psWay, r.psItem
@@ -1014,6 +1034,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not (areas and a) then return end
 		local lines = {}
 		if areas.what then lines[#lines + 1] = { left = L["Item"], right = hexed("item", areas.what) } end
+		if a.kinds and not a.out then lines[#lines + 1] = { left = a.kinds.label, right = a.kinds.all } end
 		local sub = a.out and areaOutText(areas) or areaSub(areas.pair and "pair" or areas.verb, a, true)
 		if sub then lines[#lines + 1] = { sub, Theme.Color("textDim") } end
 		if r.psArea then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
@@ -1305,6 +1326,24 @@ ns.UI.GuideFrame.Part(function(GF)
 		return l
 	end
 	GF.PickLabel = pickLabel
+	local function bagWarnRow(f)
+		local r = rawget(f, "BagWarn")
+		if r then return r end
+		r = CreateFrame("Frame", nil, f)
+		r.Icon = glyph(r, "note", 12, "warning")
+		r.Text = W.Text(r, "small", "warning")
+		r.Text:SetWordWrap(true)
+		r.psMeasure = function(self, w)
+			self.Icon:ClearAllPoints()
+			self.Icon:SetPoint("TOPLEFT", self, "TOPLEFT", PAD + 2, -7)
+			self.Text:ClearAllPoints()
+			self.Text:SetPoint("TOPLEFT", self, "TOPLEFT", TEXT_X, -6)
+			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
+			return floor(6 + self.Text:GetStringHeight() + 4)
+		end
+		f.BagWarn = r
+		return r
+	end
 	-- A way's row: a click picks it; its button leads the arrow there ("Guide me") or puts it on the buy list: the
 	-- search at an open Auction House, else ("Guide me") the arrow to the nearest auctioneer.
 	local function wayRow(f, i)
@@ -1439,6 +1478,22 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			-- The gathering way taken: its spawn markers' line and switch under the areas (none for a material bought).
 			paintSpawns(f, 16, compact)
+			local bs = m.bagShort
+			if bs and bs.need and bs.free ~= nil then
+				local bw = bagWarnRow(f)
+				local text
+				if bs.free == 0 then
+					text = bs.need == 1 and L["Needs 1 bag slot (bags are full)"] or format(L["Needs %d bag slots (bags are full)"], bs.need)
+				else
+					text = format(L["Needs %d bag slots (%d free)"], bs.need, bs.free)
+				end
+				bw.Text:SetText(text)
+				bw.psIndent = 0
+				bw:Show()
+				list[#list + 1] = bw
+			elseif rawget(f, "BagWarn") then
+				f.BagWarn:Hide()
+			end
 			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
 			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
@@ -2197,6 +2252,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("DISENCHANT_BAG_CHANGED", function() if GF.RegionShown("disenchant") then again() end end)
 		-- The areas: their ranking, the arrow's area, the mined-out line (Engine's AREA_CHANGED).
 		ns.On("AREA_CHANGED", function() if GF.RegionShown("get") or GF.RegionShown("areas") then again() end end)
+		-- Bag space on a get step (#3650): freeing or filling unrelated bag slots skips Engine's ItemsChanged check.
+		ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
+			if not GF.RegionShown("get") then return end
+			local m = GF.RegionModel("get")
+			local was = m and m.bagShort
+			local now = m and KC() and KC().BagShortage and KC().BagShortage(m.items)
+			if (was and was.need) ~= (now and now.need) or (was and was.free) ~= (now and now.free) then
+				again()
+			end
+		end)
 		-- Open <Profession> (secure) shows or hides only out of combat: once the fight ends.
 		ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 			if secure and secure.psSlot then placeSecure(secure.psSlot) end
