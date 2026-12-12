@@ -383,6 +383,29 @@ fn start_guide_goes_on_through_guides_with_every_quest_done_the_list_keeps_such_
 	assert_eq!(list, json!({ "guide": "test/low", "at": false }));
 }
 
+// Found while investigating #6081. A starter guide's Learn Cooking step must not block automatic
+// catch-up or record a skill the player never learned. A manual visit still offers the training.
+#[test]
+fn start_guide_passes_a_learn_cooking_step_in_a_guide_passed_whole_for_the_session_only_6081() {
+	let guides = GUIDES.replacen(
+		r#"{ goals = { { t = "fly", location = "Stormwind City" } } },"#,
+		r#"{ goals = { { t = "train", skill = "Cooking", skillLine = 185, rank = 1, npc = 1355, npcName = "Cook" }, { t = "sethome", location = "Goldshire" } } },
+	{ goals = { { t = "fly", location = "Stormwind City" } } },"#,
+		1,
+	);
+	let script = r#"E.StartGuide(); flush()
+		local m = PolestarCharDB.manual["test/low"] or {}
+		emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false, chain = PLACED[#PLACED] and PLACED[#PLACED].chain or false, cooking = m["6:1"] or false })"#;
+	let out = run(DONE, &guides, &pick_off(), script);
+	assert_eq!(out, json!({ "guide": "test/mid", "at": 5, "chain": "test/low", "cooking": false }), "without Cooking: through to the next guide, nothing stored");
+	let login = run(DONE, &guides, &on(), "emit(E.GetGuide().id)");
+	assert_eq!(login, "test/mid", "automatic placement at login");
+	let manual = run(DONE, &guides, &pick_off(), r#"E.StartGuide(); flush(); E.SetGuide("test/low"); flush(); emit({ id = E.GetGuide().id, at = E.GetStepIndex() or false })"#);
+	assert_eq!(manual, json!({ "id": "test/low", "at": 6 }), "reopening the starter guide still offers Cooking");
+	let cook = run(&format!("{DONE}; stub.world.learnSkill(185, \"Cooking\", 1, 75)"), &guides, &pick_off(), script);
+	assert_eq!(cook["guide"], "test/mid", "with Cooking, as before: {cook}");
+}
+
 // Review of #300: a character who did nothing in a guide got its flight path, hearth and class training stored
 // as done, because a grey quest after them was left out. Only travel goes with a quest left out ahead of the
 // player's progress; the rest holds, as without the catch-up.

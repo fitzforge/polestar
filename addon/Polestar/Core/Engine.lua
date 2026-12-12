@@ -7254,13 +7254,16 @@ local function place()
 			-- Soft goals this step passes: all of them behind the progress or
 			-- with every quest done; travel to a quest left out or through a
 			-- guide passed whole; the rest only in a guide passed for the
-			-- player, for the session.
+			-- player, for the session. Profession training (every race's first
+			-- guide's Learn Cooking) passes only in a guide passed for the
+			-- player, for the session: never stored as learned (#6081).
 			local behind = (s < anchor and leadsToDone(s)) or allDone
 			local now = not behind and through
 			for g, goal in ipairs(goals) do
 				local t = goal.t
 				-- An item a later hand-in still asks for is no stop on the way (Own.owedToHandIn, #5055).
 				local soft = ((t ~= "task" and isManual(goal)) or latchable(goal) or isBagCount(goal)) and not Own.owedToHandIn(s, g, goal, out)
+					or (through and t == "train" and isProfessionTrain(goal))
 				-- What an update added holds nothing (Own.passAdded passes it).
 				if open(s, g, goal) and not gated(goal)
 					and not (soft and (behind or now or ((s < lastOut or whole) and travel(t))))
@@ -7276,7 +7279,7 @@ local function place()
 						local why = gated(goal)
 						if why then
 							unavailable[goal.quest] = { reason = why, accept = goal }
-						elseif now and not travel(goal.t) then
+						elseif (now and not travel(goal.t)) or (goal.t == "train" and isProfessionTrain(goal)) then
 							local n = Own.passedNow[guide.id] or {}
 							Own.passedNow[guide.id] = n
 							n[Own.key(s, g)] = true
