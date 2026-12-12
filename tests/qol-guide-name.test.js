@@ -32,7 +32,7 @@ test('guide name: one localized chosen NPC uses the shared macro, with the defau
 	assert.deepEqual(out.slice(1).map((row) => row.slice(1)), [
 		['Loup gris', 'mob', true], ['Maître des griffons', 'npc', true], ["O'Brien's Wolf", 'mob', true],
 	]);
-	const marks = { mob: '/tm [@target,harm,nodead] !8', npc: '/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1' };
+	const marks = { mob: '/tm [@target,harm,nodead] !8', npc: '/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1' };
 	for (const [macro, name, kind] of out.slice(1)) {
 		const clear = kind === 'mob' ? `/targetexact [noharm] ${name}\n/cleartarget [dead][noharm]` : '/cleartarget [dead]';
 		assert.equal(macro, `/cleartarget [nocombat][dead]\n/targetexact ${name}\n${clear}\n${marks[kind]}`);
@@ -167,7 +167,7 @@ test('mark icon None: that kind goes unmarked, the other keeps its icon; a mixed
 		set("markMob", "none")
 		emit({ B.MixedMarkLines() == nil, B.AdvanceMark("mob") })
 	`);
-	assert.deepEqual(out[0], [true, '/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !4', '/tm [@target,noharm,nodead] !4']);
+	assert.deepEqual(out[0], [true, '/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !4', '/tm [exists,noharm,nodead] !4']);
 	assert.equal(out[1], true, 'a kill target gets no mark');
 	assert.deepEqual(out[2], ['/tm [@target,harm,nodead] !8', true, '/tm [@target,harm,nodead] !8']);
 	assert.deepEqual(out[3], [true, false]);

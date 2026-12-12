@@ -14,7 +14,7 @@ const FILES = { name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'T
 const CLIENT = String.raw`
 	local B, q = Polestar.QoL.Buttons, stub.qol
 	local function set(k, v) Polestar.Set("qol." .. k, v); stub.runTimers() end
-	local visible, visibleList, pings = {}, {}, {}
+	local visible, visibleList, pings, missedMarks = {}, {}, {}, 0
 	local function condition(token)
 		if token == "@target" then return true end
 		if token == "exists" then return not not q.target end
@@ -66,7 +66,8 @@ const CLIENT = String.raw`
 					end
 				elseif command == "/stopmacro" then break
 				elseif command == "/ping" and q.target then pings[#pings + 1] = q.target.name
-				elseif command == "/tm" and q.target then
+				elseif command == "/tm" and not q.target then missedMarks = missedMarks + 1
+				elseif command == "/tm" then
 					local modifier, icon = value:match("^([!~]?)(%d)$")
 					assert(icon, "unmodelled marker: " .. value)
 					icon = tonumber(icon)
@@ -135,6 +136,21 @@ function run(script, before = '') {
 function outcome(row) {
 	return [row.name, row.mark, row.pings];
 }
+
+test('a failed NPC lookup never requests a mark, with or without a mob fallback', () => {
+	const rows = run(`
+		for _, mobs in ipairs({ {}, { "Skeletal Fiend" } }) do
+			setup("Madame Eva", mobs)
+			for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+				world()
+				missedMarks = 0
+				click(button, "LeftButton")
+				emit(missedMarks)
+			end
+		end
+	`);
+	assert.deepEqual(rows, [0, 0, 0, 0]);
+});
 
 for (const button of ['PolestarTargetButton', 'PolestarStepButton']) {
 	test(`${button}: a right click's fallback marks and pings follow the acquired unit, including neutral NPCs`, () => {
@@ -496,7 +512,7 @@ test('a far NPC keeps its star when the kill retry would displace its name', () 
 		const base = [
 			'/cleartarget [nocombat][dead]', `/targetexact ${mob}`, `/targetexact [noharm] ${mob}`, '/cleartarget [dead][noharm]',
 			`/tar [noexists] ${prefix}`, '/cleartarget [dead]',
-			...(pings ? ['/ping [@target]'] : []), '/tm [@target,harm,nodead] !8', '/tm [@target,noharm,nodead] !1',
+			...(pings ? ['/ping [@target]'] : []), '/tm [@target,harm,nodead] !8', '/tm [exists,noharm,nodead] !1',
 		].join('\n');
 		for (const row of [rows[2 * i], rows[2 * i + 1]]) {
 			assert.equal(row.macro, base);
@@ -545,7 +561,7 @@ test('a Brazilian Portuguese client, whose target marker has no /tm, gets the sk
 	]);
 	assert.equal(last.unknown, 0, 'no macro line the client does not know');
 	for (const macro of [...rows.map((r) => r.macro), last.rare]) {
-		assert.match(macro, /\n\/marcadordealvo \[@target,[^\n]*[!~]\d(\n|$)/, macro);
+		assert.match(macro, /\n\/marcadordealvo \[(?:@target|exists),[^\n]*[!~]\d(\n|$)/, macro);
 		assert.doesNotMatch(macro, /\n\/(tm|ma) /, macro);
 	}
 });
@@ -562,10 +578,10 @@ test('on a Brazilian Portuguese client a long mixed macro still fits 255 bytes w
 	assert.deepEqual(rows.map(outcome), [['Madame Eva', 1, 1], ['Skeletal Fiend', 8, 1], ['狼'.repeat(24), 8, 1]]);
 	for (const row of rows) {
 		assert.ok(Buffer.byteLength(row.macro) <= 255, row.macro);
-		assert.match(row.macro, /\n\/ping \[@target\](\n\/marcadordealvo \[@target,[^\n]+\] [!~]\d)+$/, row.macro);
+		assert.match(row.macro, /\n\/ping \[@target\](\n\/marcadordealvo \[(?:@target|exists),[^\n]+\] [!~]\d)+$/, row.macro);
 	}
 	// The NPC-first press holds both kinds: the mob's line, then the NPC's.
-	assert.match(rows[0].macro, /\n\/marcadordealvo \[@target,harm,nodead\] !8\n\/marcadordealvo \[@target,noharm,nodead\] !1$/);
+	assert.match(rows[0].macro, /\n\/marcadordealvo \[@target,harm,nodead\] !8\n\/marcadordealvo \[exists,noharm,nodead\] !1$/);
 });
 
 test('a client with /tm among its target marker words keeps /tm (#4181)', () => {
@@ -699,7 +715,7 @@ test('NPC-first, collect-first and kill-free lists keep their exact macro text',
 	const fallback = '\n/targetexact [noexists] ';
 	const ping = '\n/ping [@target]';
 	const mob = '\n/tm [@target,harm,nodead] !8';
-	const mixed = mob + '\n/tm [@target,noharm,nodead] !1';
+	const mixed = mob + '\n/tm [exists,noharm,nodead] !1';
 	const eva = open + 'Madame Eva' + clear + fallback + 'Skeletal Fiend' + clear;
 	const sources = open + 'Kobold Worker' + clear + fallback + 'Kobold Laborer' + clear;
 	const three = sources + fallback + 'Kobold Vermin' + clear;

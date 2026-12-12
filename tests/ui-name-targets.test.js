@@ -807,7 +807,7 @@ test('a While you\'re here row targets its NPC or mob, then points the arrow the
 	assert.equal(out.first?.name, 'Demar Brant');
 	assert.equal(out.first.kind, 'npc');
 	assert.match(out.first.macro, /\/targetexact Demar Brant(?:\n|$)/);
-	assert.match(out.first.macro, /\n\/tm \[@target,exists,nodead,nocombat\]\[@target,noharm,nodead\] !1$/, 'a star on the NPC');
+	assert.match(out.first.macro, /\n\/tm \[@target,exists,nodead,nocombat\]\[exists,noharm,nodead\] !1$/, 'a star on the NPC');
 	assert.deepEqual(out.calls[0], ['aim', 1]);
 	assert.equal(out.calls.length, 2);
 	assert.deepEqual(out.calls[1], ['dismiss', 1]);
