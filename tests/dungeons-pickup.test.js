@@ -241,3 +241,46 @@ QUESTS[99021] = {
 	assert.equal(out.crumbs['99021'].taken, false);
 	assert.ok(!out.accepts.includes(99021), 'afterOwn breadcrumb is dropped despite player starting beside its giver');
 });
+
+test('#6210: PickupGuide keeps entrance.z on the entrance goto goal', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 59, "NightElf", "Night Elf", "Alliance"
+w.class, w.className = "DRUID", "DRUID"
+w.moveTo(1447, 44.5, 38.3)
+Polestar.Compat.MapToWorld = function(m, px, py) return 1, (px or 0) * 10, (py or 0) * 10 end
+Polestar.TravelCost = function() return 10 end
+local NPCS = { [236573] = { id = 236573, name = "Gatekeeper Rageroar", faction = "A", spawns = { { map = 1447, x = 44.5, y = 38.3 } } } }
+local QUESTS = {
+	[92069] = { id = 92069, title = "Claws That Rend", level = 58, minLevel = 55, faction = "A", start = { npc = { 236573 }, object = {}, item = {} }, ["end"] = { npc = { 236573 }, object = {} }, objectives = { { type = "kill", id = 247000, count = 1, text = "Mob" } }, pre = {}, preAny = {} },
+}
+local PAGE = {
+	key = "blackmaw-hold", name = "Blackmaw Hold", map = 2974, minLevel = 55, maxLevel = 60,
+	entrance = { map = 1447, x = 35, y = 23.5, z = 166 },
+	quests = { { id = 92069, title = "Claws That Rend", faction = "Alliance", level = 58, minLevel = 55, chain = {} } },
+}
+local C = Polestar.Codex
+C.Ready = function() return true end
+C.Quest = function(id) return QUESTS[id] end
+C.Npc = function(id) return NPCS[id] end
+C.Object = function() return nil end
+C.Item = function() return nil end
+local D = Polestar.Dungeons
+D.Get = function(key) return key == PAGE.key and PAGE or nil end
+D.Quests = function(key) return key == PAGE.key and PAGE.quests or {} end
+D.Quest = function(key, id) return key == PAGE.key and PAGE.quests[1] or nil end
+local guide = D.PickupGuide(PAGE.key)
+local last = guide and guide.steps and guide.steps[#guide.steps]
+local gotos = {}
+for _, g in ipairs(last and last.goals or {}) do
+	if g.t == "goto" then gotos[#gotos + 1] = { map = g.map, x = g.x, y = g.y, z = g.z, entrance = g.entrance } end
+end
+emit(gotos)
+`,
+	}).emitted;
+	assert.deepEqual(out, [{ map: 1447, x: 35, y: 23.5, z: 166, entrance: true }]);
+});

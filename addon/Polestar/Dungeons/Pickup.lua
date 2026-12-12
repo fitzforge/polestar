@@ -3212,7 +3212,7 @@ function Dungeons.PickupGuide(key)
 	-- once first, and the route is planned from the door.
 	local e = d.entrance
 	local visit = located(e) and Dungeons.VisitFirst(plan, key) or nil
-	local door = visit and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	local door = visit and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, z = type(e.z) == "number" and e.z or nil } or nil
 	local steps, pre = route(key, plan, outside, nil, door)
 	if #steps == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local last = { title = d.name, goals = {} }
@@ -3248,7 +3248,7 @@ function Dungeons.PickupGuide(key)
 		local enemy = Dungeons.EnemyEntrance and Dungeons.EnemyEntrance(key)
 		if enemy then table.insert(notes, 1, enemy) end
 		-- `run`: out of the dungeon before the run is over, the way leads back in (Dungeons.Run.BackIn, #4869).
-		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, entrance = true, run = key }
+		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, z = type(e.z) == "number" and e.z or nil, entrance = true, run = key }
 	end
 	if #notes > 0 then last.note = table.concat(notes, " ") end
 	-- The hand-in half (Dungeons/Handin.lua) is built after the run, from the
@@ -3280,7 +3280,7 @@ function Dungeons.PickupGuide(key)
 	end
 	if visit then
 		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
-			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
+			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, z = door.z, entrance = true, visit = key,
 				note = type(visit.howAccept) == "string" and visit.howAccept ~= "" and L[visit.howAccept]
 					or type(visit.how) == "string" and visit.how ~= "" and L[visit.how] or nil },
 		} })
