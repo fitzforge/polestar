@@ -42,6 +42,28 @@ for (const growUp of [false, true]) {
 	});
 }
 
+// A hand's jitter on a press (under 4 physical pixels) is a click: nothing moves and nothing is saved (it put the
+// heads-up card on a spot of its own, "free", in its own look).
+test('a press that wanders under four pixels moves nothing; one past them moves the window', () => {
+	const [out] = run(`
+		local F = PolestarGuideFrame
+		local nav = GF.parts.nav
+		local function press(dx, dy)
+			Polestar.Set("ui.pos", nil)
+			GF.ApplyPosition()
+			local before = { F:GetPoint(1) }
+			stub.cursor = { 900, 500 }
+			stub.RunScript(nav, "OnMouseDown", "LeftButton")
+			stub.cursor = { 900 + dx, 500 + dy }
+			stub.RunScript(nav, "OnMouseUp", "LeftButton")
+			local after = { F:GetPoint(1) }
+			return { moved = Polestar.DragMoved(nav), saved = Polestar.Get("ui.pos") ~= nil, same = before[4] == after[4] and before[5] == after[5] }
+		end
+		emit({ jitter = press(2, -2), move = press(5, 0) })`);
+	assert.deepEqual(out.jitter, { moved: false, saved: false, same: true }, 'a 2px wander: a click');
+	assert.deepEqual([out.move.moved, out.move.saved], [true, true], 'a 5px drag: the window moves and its spot is saved');
+});
+
 for (const growUp of [false, true]) {
 	test(`a new scale keeps the window's corner where it stands, unrounded (${growUp ? 'grow upward' : 'grow downward'})`, () => {
 		const [out] = run(`

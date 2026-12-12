@@ -1167,14 +1167,16 @@ function Compat.ItemLink(itemID)
 	return nil
 end
 
--- An item's class and subclass (C_Item.GetItemInfoInstant: the client knows
--- them without the item being cached), or nil when it does not know the item.
+-- An item's class, subclass and equip slot ("INVTYPE_BODY"; "" when it is
+-- not worn) (C_Item.GetItemInfoInstant: the client knows them without the
+-- item being cached), or nil when it does not know the item.
 function Compat.ItemKind(itemID)
 	local fn = type(itemID) == "number" and C_Item and C_Item.GetItemInfoInstant
 	if not fn then return nil end
-	local ok, id, _, _, _, _, classID, subclassID = pcall(fn, itemID)
+	local ok, id, _, _, equipLoc, _, classID, subclassID = pcall(fn, itemID)
 	if not (ok and id) then return nil end
-	return classID, subclassID
+	if type(equipLoc) ~= "string" or isSecret(equipLoc) then equipLoc = "" end
+	return classID, subclassID, equipLoc
 end
 
 -- An item's level (C_Item.GetItemInfo's itemLevel) from its id or link, or

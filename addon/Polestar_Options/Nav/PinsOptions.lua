@@ -10,7 +10,7 @@
 --
 -- Each tab pins a live preview over its rows, sandbox pins built and painted
 -- by Pins' own code (Pins.BuildLook, Pins.ApplyLook and its size functions):
---   Pins and Essentials  a band (UI.Preview.Band) over the map hero
+--   Pins   a band (UI.Preview.Band) over the map hero
 --          (UI.Preview.MapHero): a sharp 1:1 crop of Elwynn's world map and
 --          the game's minimap side by side, the player, the route line to the
 --          target in its spawn area, the numbered pins after it (faint while
@@ -45,8 +45,6 @@ local function stepsAhead(v)
 	if (tonumber(v) or 0) <= 0 then return L["Auto"] end
 	return tostring(floor(v + 0.5))
 end
--- Guidance options with no effect while Shortest Path Forever guides (Nav/Handoff.lua).
-local function H(c) return Nav.HandoffOption and Nav.HandoffOption(c) or c end
 local function numbersOff() return not ns.Get("nav.stepNumbers") end
 local function glowOff() return ns.Get("nav.targetGlow") == false end
 local function trailShown() return ns.Get("nav.trailDots") and not ns.Get("nav.routeLines") end
@@ -571,14 +569,11 @@ if ns.MobMarkers then
 end
 
 ---------------------------------------------------------------------------
--- Essentials (the page's lead tab): its presets as picture cards, then the
--- ten settings players change most, each a reference to its row on Pins or
--- Icons (same key, same tooltip; More opens that tab at the section).
+-- Presets, first on Pins: the page's looks as picture cards.
 ---------------------------------------------------------------------------
 
 local O = ns.UI and ns.UI.Options
-if O and O.PresetCards and O.Ref then
-	local R = O.Ref
+if O and O.PresetCards then
 	-- A preset's card: the hero's scene on a sharp 1:1 crop of the map
 	-- (UI.Preview.SharpArt, a soft inner shade), the target in its area and
 	-- the three numbered pins, drawn by Pins' own look code with the preset's
@@ -645,19 +640,8 @@ if O and O.PresetCards and O.Ref then
 			help = L["Each step ahead in its own colour, none fainter, so the route reads at a glance."],
 			set = { ["nav.stepColorMode"] = "steps", ["nav.stepFadeTo"] = 1 } },
 	}
-	local ESSENTIALS = L["Essentials"]
-	-- The target and icons first (live at defaults), then the numbered pins (off until switched on).
-	local list = {
-		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Presets"], preview = buildPinsPreview,
-			controls = { O.PresetCards({ presets = PRESETS }) } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Icons and target"], jump = { tab = L["Icons"], section = L["Icons"] },
-			controls = { R("dropdown", "nav.mapIcons", { label = L["Icon pack"], wide = false }), R("slider", "nav.targetPinSize"), R("slider", "nav.worldIconSize"),
-				R("slider", "nav.minimapIconSize"), R("slider", "nav.areaAlpha"), R("toggle", "nav.targetGlow") } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Numbered pins"], jump = { tab = L["Pins"], section = L["Numbered pins"] },
-			toggle = R("toggle", "nav.upcomingPins", { label = L["Numbered pins"] }),
-			controls = { R("slider", "nav.stepPinSize"), R("slider", "nav.stepNumberSize"), R("dropdown", "nav.stepColorMode"), R("slider", "nav.upcomingCount") } },
-	}
-	for _, spec in ipairs(list) do SPECS[#SPECS + 1] = spec end
+	SPECS[#SPECS + 1] = { page = PAGE, tab = L["Pins"], section = L["Presets"], first = true,
+		controls = { O.PresetCards({ presets = PRESETS }) } }
 end
 
 for _, spec in ipairs(SPECS) do

@@ -799,6 +799,21 @@ function W.SetIcon(b, icon)
 	b.Icon:SetTexture(Theme.Media(Theme.Icon(icon)))
 end
 
+-- Mark `root` so the icon buttons under it draw as their glyph alone (no look's close art or plate:
+-- Theme.KitIconButton), or unmark it, and repaint the ones there are now.
+function W.PlainIcons(root, on)
+	on = on and true or nil
+	if rawget(root, "psPlainIcons") == on then return end
+	root.psPlainIcons = on
+	for o, fn in pairs(painters) do
+		if rawget(o, "psIconName") and o.Icon then
+			local p = o
+			while p and p ~= root do p = p.GetParent and p:GetParent() end
+			if p then fn(o) end
+		end
+	end
+end
+
 -- Ask for Blizzard's framed square on an icon button ("icon" or "red").
 function W.SetFramed(b, kind)
 	b.psFramed = kind
@@ -1257,13 +1272,6 @@ end
 local function refreshList(list)
 	if not list then return end
 	for i = 1, #list do list[i]:Refresh() end
-end
-
--- The same when every setting may have changed (a profile switched, a page
--- or section reset): the rows that show now, the rest as they show.
-local function refreshListShown(list)
-	if not list then return end
-	for i = 1, #list do W.RefreshShown(list[i]) end
 end
 
 -- A row hidden when every row refreshes waits for its next showing (its
@@ -2368,14 +2376,23 @@ local function rowSpeaker(row)
 	return b
 end
 
+-- item.flyout = function() -> items: the row's own short list beside the menu while the pointer rests on the row
+-- or on the list (the open tabs: a long list a hover away, the menu kept short). Its rows click as the menu's; the
+-- pointer off both a moment and it goes, as it does when another row is under the pointer or the menu closes.
+-- The row's onClick still runs on a click (a gamepad's way in).
+local fly = { GRACE = 0.3 }
+
 local function menuRowEnter(self)
 	if not self.psArmed then paintMenuRow(self, true) end
 	if self.psItem and self.psItem.tip then W.Tooltip(self, "ANCHOR_RIGHT", self.psItem.text, { self.psItem.tip }) end
 	previewSoon(self)
+	if self:GetParent() ~= fly.frame then fly.enter(self) end
 end
 
 local function menuRowLeave(self)
-	if not self.psArmed then paintMenuRow(self, false) end
+	-- The row whose list is open stays lit while the pointer is on the list.
+	local f = fly.frame
+	if not self.psArmed and not (f and f:IsShown() and f.psOwner == self) then paintMenuRow(self, false) end
 	hideTip(self)
 	previewToken = previewToken + 1
 end
@@ -2404,6 +2421,7 @@ local function buildMenu()
 		previewToken = previewToken + 1
 		local f = rawget(menu, "Filter")
 		if f then f:ClearFocus() end
+		if fly.frame then fly.frame:Hide() end
 	end)
 	menu:Hide()
 	ns.CloseOnEscape("PolestarMenu")
@@ -2432,10 +2450,12 @@ local function buildMenu()
 	end
 end
 
-local function menuRow(i)
-	local row = menu.rows[i]
+-- Row i of a menu frame (holder: the menu, or the flyout list).
+local function menuRow(i, holder)
+	holder = holder or menu
+	local row = holder.rows[i]
 	if row then return row end
-	row = CreateFrame("Button", nil, menu)
+	row = CreateFrame("Button", nil, holder)
 	row:SetHeight(MENU_ROW)
 	hoverTexture(row)
 	row.Icon = row:CreateTexture(nil, "ARTWORK")
@@ -2450,16 +2470,16 @@ local function menuRow(i)
 	row:SetScript("OnClick", ns.Hook("click Widgets row", menuRowClick))
 	row:SetScript("OnEnter", menuRowEnter)
 	row:SetScript("OnLeave", menuRowLeave)
-	menu.rows[i] = row
+	holder.rows[i] = row
 	return row
 end
 
--- A list longer than MENU_MAX rows scrolls in an area under a filter box
+-- A list longer than MENU.MAX rows scrolls in an area under a filter box
 -- that narrows the rows to those holding what is typed. The box takes the
 -- keys only once clicked, never as the list opens (#3371: a player who
 -- opened a menu on the run typed "wwww" into it): Enter picks the first one
 -- left, Escape empties the box, then closes the list.
-local MENU_MAX, MENU_FILTER = 12, 26
+local MENU = { MAX = 12, FILTER = 26 } -- one local, the file near Lua's 200
 
 -- { bar = { entry, ... }, caption = text, captionColor = token }: a row of
 -- icon toggles across the menu, its caption under it (no caption, no row: a
@@ -2586,7 +2606,7 @@ local function menuLong()
 	menu.Scroll = sc
 	local f = CreateFrame("EditBox", nil, menu)
 	f:SetAutoFocus(false)
-	f:SetHeight(MENU_FILTER)
+	f:SetHeight(MENU.FILTER)
 	f:SetTextInsets(26, 8, 0, 0)
 	Theme.Font(f, "label")
 	W.Color(f, "text")
@@ -2625,8 +2645,10 @@ local function holds(item, needle)
 	return text ~= nil and text:find(needle, 1, true) ~= nil
 end
 
-function layoutMenu()
-	local items, opts = menu.psItems, menu.psOpts
+-- m: the menu (the default), or the flyout list (fly), never long.
+function layoutMenu(m)
+	m = m or menu
+	local items, opts = m.psItems, m.psOpts
 	local pad, rowH = Theme.Metric("menuPad", MENU_PAD), Theme.Metric("menuRow", MENU_ROW)
 	local width = opts.minWidth or Theme.Metric(opts.wide and "servicesWidth" or "menuWidth", 176)
 	local anyIcon, anyPreview, total = false, false, 0
@@ -2637,18 +2659,18 @@ function layoutMenu()
 		if not (it.separator or it.bar) then total = total + 1 end
 	end
 	-- opts.short: a menu of actions, every row shown, never a filtered list.
-	local long = not opts.short and total > MENU_MAX
-	local sc = long and menuLong() or rawget(menu, "Scroll")
+	local long = m == menu and not opts.short and total > MENU.MAX
+	local sc = long and menuLong() or rawget(m, "Scroll")
 	local room = long and W.ScrollBarRoom(sc) or 0
 	-- Rows hang from the menu, or from the scroll area's child in a long list.
-	local holder = long and sc.Child or menu
+	local holder = long and sc.Child or m
 	local needle = long and (menu.Filter:GetText() or ""):lower() or ""
 	local y = long and 0 or -pad
 	local nrow, nsep, shownRows = 0, 0, 0
-	menu.psCheckedY = nil
-	for i = 1, #menu.rows do menu.rows[i]:Hide() end
-	for i = 1, #menu.seps do menu.seps[i]:Hide() end
-	local bar, barY = rawget(menu, "Bar"), nil
+	m.psCheckedY = nil
+	for i = 1, #m.rows do m.rows[i]:Hide() end
+	for i = 1, #m.seps do m.seps[i]:Hide() end
+	local bar, barY = rawget(m, "Bar"), nil
 	if bar then bar:Hide() end
 	for i = 1, #items do
 		local item = items[i]
@@ -2664,19 +2686,19 @@ function layoutMenu()
 		elseif item.separator then
 			if needle == "" then
 				nsep = nsep + 1
-				local sep = menu.seps[nsep]
+				local sep = m.seps[nsep]
 				if not sep then
 					-- A hairline in the divider wash; a skin that clears section
 					-- lines (divider = CLEAR) still gets a faint one between groups.
-					sep = menu:CreateTexture(nil, "BORDER")
+					sep = m:CreateTexture(nil, "BORDER")
 					sep:SetTexture(WHITE)
 					W.Painter(sep, function(tex)
 						local r, g, b, a = Theme.Wash("divider")
 						if (a or 0) < 0.05 then r, g, b = Theme.Color("textMuted"); a = 0.22 end
 						tex:SetVertexColor(r, g, b, a)
-						tex:SetHeight(Theme.Pixel(menu))
+						tex:SetHeight(Theme.Pixel(tex:GetParent()))
 					end)
-					menu.seps[nsep] = sep
+					m.seps[nsep] = sep
 				end
 				if sep:GetParent() ~= holder then sep:SetParent(holder) end
 				sep:ClearAllPoints()
@@ -2687,7 +2709,7 @@ function layoutMenu()
 			end
 		else
 			nrow = nrow + 1
-			local row = menuRow(nrow)
+			local row = menuRow(nrow, m)
 			if row:GetParent() ~= holder then row:SetParent(holder) end
 			row.psItem = item
 			row.psArmed = nil
@@ -2745,7 +2767,7 @@ function layoutMenu()
 				row:SetPoint("TOPRIGHT", holder, "TOPRIGHT", -1 - room, y)
 				row:Show()
 				shownRows = shownRows + 1
-				if item.checked then menu.psCheckedY = -y end
+				if item.checked then m.psCheckedY = -y end
 				y = y - rowH
 			end
 		end
@@ -2762,10 +2784,10 @@ function layoutMenu()
 		menu.Empty:SetPoint("TOPLEFT", sc.Child, "TOPLEFT", 12, -6)
 		menu.Empty:SetShown(shownRows == 0)
 		if shownRows == 0 then y = -rowH end
-		-- The view holds MENU_MAX rows whatever the filter leaves, so the list
+		-- The view holds MENU.MAX rows whatever the filter leaves, so the list
 		-- keeps its size as it narrows.
-		local top = pad + 4 + MENU_FILTER + 6
-		local viewH = MENU_MAX * rowH
+		local top = pad + 4 + MENU.FILTER + 6
+		local viewH = MENU.MAX * rowH
 		sc:ClearAllPoints()
 		sc:SetPoint("TOPLEFT", menu, "TOPLEFT", 0, -top)
 		sc:SetSize(width, viewH)
@@ -2778,10 +2800,73 @@ function layoutMenu()
 			sc:Hide()
 			menu.Filter:Hide()
 		end
-		menu:SetSize(width, -y + pad)
+		m:SetSize(width, -y + pad)
 	end
 end
 end -- the block with Bar
+
+-- The flyout list (item.flyout, above menuRowEnter): made on first use.
+function fly.get()
+	local f = fly.frame
+	if f then return f end
+	f = CreateFrame("Frame", nil, menu)
+	f:SetFrameStrata("FULLSCREEN_DIALOG")
+	f:SetFrameLevel(40)
+	f:SetClampedToScreen(true)
+	f:EnableMouse(true)
+	f.psMenu = true
+	Theme.Skin(f, "panel")
+	f.rows, f.seps = {}, {}
+	f:Hide()
+	-- Off the row and the list for GRACE seconds: gone.
+	f:SetScript("OnUpdate", function(self, elapsed)
+		local owner = self.psOwner
+		if self:IsMouseOver() or (owner and owner:IsVisible() and owner:IsMouseOver()) then
+			self.psAway = 0
+			return
+		end
+		self.psAway = (self.psAway or 0) + elapsed
+		if self.psAway >= fly.GRACE then self:Hide() end
+	end)
+	f:SetScript("OnHide", function(self)
+		local owner = self.psOwner
+		self.psOwner, self.psAway = nil, 0
+		if owner and owner:IsVisible() and not owner:IsMouseOver() then paintMenuRow(owner, false) end
+	end)
+	fly.frame = f
+	return f
+end
+
+-- The pointer on menu row `row`: its flyout list beside the menu, at the row's height (to the menu's left when
+-- the screen has no room on its right); another row's list goes.
+function fly.enter(row)
+	local f, item = fly.frame, row.psItem
+	if f and f:IsShown() then
+		if f.psOwner == row then return end
+		f:Hide()
+	end
+	if not (item and item.flyout) or item.disabled then return end
+	local items = item.flyout()
+	if not items or #items == 0 then return end
+	f = fly.get()
+	f.psItems, f.psOpts, f.psOwner, f.psAway = items, { short = true }, row, 0
+	layoutMenu(f)
+	local pad = Theme.Metric("menuPad", MENU_PAD)
+	local right = (menu:GetRight() or 0) + f:GetWidth() + 2 <= (UIParent:GetRight() or math.huge)
+	f:ClearAllPoints()
+	if right then
+		f:SetPoint("TOPLEFT", menu, "TOPRIGHT", 2, (row:GetTop() or 0) - (menu:GetTop() or 0) + pad)
+	else
+		f:SetPoint("TOPRIGHT", menu, "TOPLEFT", -2, (row:GetTop() or 0) - (menu:GetTop() or 0) + pad)
+	end
+	f:Show()
+end
+
+-- The flyout list while it shows (item.flyout), else nil.
+function W.MenuFlyout()
+	local f = fly.frame
+	return f and f:IsShown() and f or nil
+end
 
 -- items: { { text, icon, checked, disabled, onClick, tip, color, confirm, preview, keepOpen }, { separator = true },
 -- { bar = { { icon, text, checked, disabled, onClick }, ... }, caption, captionColor } (the toggle bar, above), ... }
@@ -2796,6 +2881,7 @@ end -- the block with Bar
 -- on Compact mode and Transparent, hiding Choose guide above them).
 function W.ShowMenu(anchor, items, opts)
 	if not menu then buildMenu() end
+	if fly.frame then fly.frame:Hide() end
 	menu.psItems, menu.psOpts = items, opts or {}
 	opts = menu.psOpts
 	local f = rawget(menu, "Filter")
@@ -3188,7 +3274,7 @@ end
 -- The label's column and the gap to its control; under BESIDE.MIN the half
 -- keeps the right-aligned layout. One table each, for the main chunk's
 -- locals budget.
-local BESIDE = { COL = 196, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
+local BESIDE = { COL = 196, WIDE = 248, WIDE_FROM = 560, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
 -- The extras' columns right of the zone, left to right, and their widths.
 local COLUMNS = { order = { "swatch", "switch", "cog", "move" },
 	w = { swatch = COMPACT_CHIP, switch = TOGGLE_W + 8, cog = COMPACT_CHIP, move = COMPACT_CHIP } }
@@ -3262,7 +3348,11 @@ function W.LayoutCompact(row, width)
 	-- (#4312): trim its label column by the same amount so its slider or
 	-- control lines up with the unindented rows above and below it.
 	local indent = rawget(row, "psIndent") or 0
-	local labelW = min(BESIDE.COL - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
+	-- A wide half (the settings window's two columns at its usual size) gives
+	-- its label more room: at 196 px the longer names wrapped to two cramped
+	-- lines while the control stood in a half more than half empty.
+	local col = width >= BESIDE.WIDE_FROM and BESIDE.WIDE or BESIDE.COL
+	local labelW = min(col - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
 	local info = rawget(row, "Info")
 	local lw
 	if row.psAligned and labelW >= 1 and labelW + indent >= BESIDE.MIN then
@@ -3847,10 +3937,12 @@ end
 -- the scrim close it; Enter takes the action of a dialog that destroys
 -- nothing. typeToConfirm = word (a wipe of what more than this character
 -- uses): a field under the text, and the action (and Enter) wait until it
--- holds that word, in any case.
+-- holds that word, in any case. input = { text, hint }: a field for a name
+-- under the text, holding `text` (selected) or showing `hint` while empty;
+-- the action waits for something in it and onAccept gets it, trimmed.
 --   W.Modal({ title, text, icon = glyph, action = label, danger = true,
---             onAccept = fn, cancel = label, onCancel = fn,
---             alt = label, onAlt = fn, typeToConfirm = word,
+--             onAccept = fn(name?), cancel = label, onCancel = fn,
+--             alt = label, onAlt = fn, typeToConfirm = word, input = { text, hint },
 --             unasked = true, onReplaced = fn }) -> the dialog
 -- onReplaced: another W.Modal took the dialog while this one was up (its
 -- onCancel does not run then).
@@ -3871,13 +3963,15 @@ function W.ModalShown()
 	return modal ~= nil and modal:IsShown()
 end
 
--- Does the typed word unlock the action (or is there none to type)?
+-- Does the typed word unlock the action (or is there none to type)? A
+-- name field (input) wants something in it. -> on, the field's text trimmed
 local function wordTyped()
+	local text = ((modal.Box.Word:GetText() or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 	local spec = modal.psSpec
+	if spec and spec.input then return text ~= "", text end
 	local word = spec and spec.typeToConfirm
-	if not word then return true end
-	local typed = modal.Box.Word:GetText() or ""
-	return ns.Upper((typed:gsub("^%s+", ""):gsub("%s+$", ""))) == ns.Upper(word)
+	if not word then return true, text end
+	return ns.Upper(text) == ns.Upper(word), text
 end
 
 local function paintAction()
@@ -3903,7 +3997,7 @@ local function closeModal(accept)
 	-- Answered: a dialog its choice opens does not replace it (onReplaced).
 	modal.psAnswered = spec
 	local ok, err = true, nil
-	if fn then ok, err = pcall(fn) end
+	if fn then ok, err = pcall(fn, accept == true and spec.input and select(2, wordTyped()) or nil) end
 	if modalSerial == serial then modal:Hide() end
 	if not ok then geterrorhandler()(err) end
 end
@@ -4034,13 +4128,15 @@ function W.Modal(spec)
 	box.Text:SetText(spec.text or "")
 	box.Text:SetShown((spec.text or "") ~= "")
 	local body = box.Text:IsShown() and math.ceil(box.Text:GetStringHeight()) + 8 or 0
-	-- The word field under the text, its own text saying what to type.
+	-- The word field under the text, its own text saying what to type; or
+	-- the name field (input), holding its name.
 	local word = box.Word
-	word:SetShown(spec.typeToConfirm ~= nil)
-	word:SetText("")
-	word.Hint:Show()
-	if spec.typeToConfirm then
-		word.Hint:SetText(string.format(L["Type %s to go ahead."], spec.typeToConfirm))
+	local input = spec.input
+	word:SetShown(spec.typeToConfirm ~= nil or input ~= nil)
+	word:SetText(input and input.text or "")
+	word.Hint:SetShown(word:GetText() == "")
+	if spec.typeToConfirm or input then
+		word.Hint:SetText(input and (input.hint or "") or string.format(L["Type %s to go ahead."], spec.typeToConfirm))
 		word:ClearAllPoints()
 		word:SetPoint("TOPLEFT", box, "TOPLEFT", MODAL_PAD, -(MODAL_PAD + th + 8 + body + 4))
 		body = body + 4 + 28 + 4
@@ -4059,7 +4155,8 @@ function W.Modal(spec)
 	paintAction()
 	modal:Show()
 	modal:Raise()
-	if spec.typeToConfirm then word:SetFocus() end
+	if spec.typeToConfirm or input then word:SetFocus() end
+	if input and word.HighlightText then word:HighlightText() end
 	if old and old ~= spec and old.onReplaced then
 		local ok, err = pcall(old.onReplaced)
 		if not ok then geterrorhandler()(err) end
@@ -4805,6 +4902,12 @@ function W.ScaleSetting(path)
 	return min(SCALE_HI, max(SCALE_LO, v))
 end
 
+-- Extra room the close button keeps on its left for the gamepad's B chip
+-- (UI/Gamepad.lua sets Close.psPadRoom): the tools stand clear of it.
+function W.CloseRoom(f)
+	return tonumber(rawget(f.Close, "psPadRoom")) or 0
+end
+
 function W.HeaderScale(f, path, label, tip)
 	local head = f.Header
 	local t = CreateFrame("Frame", nil, head)
@@ -4861,11 +4964,11 @@ function W.HeaderScale(f, path, label, tip)
 			for _, w in ipairs(rawget(f, "psHeadTools") or {}) do
 				if rawget(w, "psHeadAfterScale") and w:IsShown() then
 					w:ClearAllPoints()
-					w:SetPoint("RIGHT", prev, "LEFT", -14, 0)
+					w:SetPoint("RIGHT", prev, "LEFT", -(14 + (prev == f.Close and W.CloseRoom(f) or 0)), 0)
 					afterN, prev = afterN + 1, w
 				end
 			end
-			t:SetPoint("RIGHT", prev, "LEFT", -14, 0)
+			t:SetPoint("RIGHT", prev, "LEFT", -(14 + (prev == f.Close and W.CloseRoom(f) or 0)), 0)
 		else
 			t:SetPoint("TOPRIGHT", head, "TOPRIGHT", -SHELL.pad, -16)
 		end
@@ -4879,7 +4982,7 @@ function W.HeaderScale(f, path, label, tip)
 				if left then
 					w:SetPoint("RIGHT", left, "LEFT", -(rawget(w, "psHeadGap") or 16), 0)
 				elseif f.Close:IsShown() and inHeader then
-					w:SetPoint("RIGHT", f.Close, "LEFT", -14, 0)
+					w:SetPoint("RIGHT", f.Close, "LEFT", -(14 + W.CloseRoom(f)), 0)
 				else
 					w:SetPoint("RIGHT", head, "TOPRIGHT", -SHELL.pad, -26)
 				end
@@ -4894,7 +4997,7 @@ function W.HeaderScale(f, path, label, tip)
 			if gives then search:SetWidth(own) end
 			local edge = 16
 			for _, w in ipairs(f.psHeadTools) do if w:IsShown() then edge = edge + (afterScale(w) and 14 or (rawget(w, "psHeadGap") or 16)) + w:GetWidth() end end
-			edge = edge + (t:IsShown() and t:GetWidth() or 0) + ((f.Close:IsShown() and inHeader) and (12 + 28 + 14) or (SHELL.pad + 16))
+			edge = edge + (t:IsShown() and t:GetWidth() or 0) + ((f.Close:IsShown() and inHeader) and (12 + 28 + 14 + W.CloseRoom(f)) or (SHELL.pad + 16))
 			local mainW = tonumber(rawget(f, "psMainW")) or head:GetWidth()
 			local need = math.ceil(textWidth(f.Title))
 			if gives then
@@ -5075,11 +5178,11 @@ function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
 		-- Paired with the close button (the star's gap); in the game's looks the
 		-- frame's own close stands where the hidden one would, so the same place.
 		if inHeader then
-			t:SetPoint("RIGHT", f.Close, "LEFT", -4, 0)
+			t:SetPoint("RIGHT", f.Close, "LEFT", -(4 + W.CloseRoom(f)), 0)
 		else
 			t:SetPoint("TOPRIGHT", head, "TOPRIGHT", -12, -12)
 		end
-		f.Title:SetPoint("TOPRIGHT", head, "TOPRIGHT", -(12 + 28 + 4 + 28 + 16), -32)
+		f.Title:SetPoint("TOPRIGHT", head, "TOPRIGHT", -(12 + 28 + 4 + 28 + 16 + W.CloseRoom(f)), -32)
 	end
 	return t
 end
@@ -5706,7 +5809,9 @@ end })
 -- text: a line the player types, on a whole row ({ kind = "text", key, label, help, tip = fn(text) -> lines? }:
 -- saved on Enter or when the box loses focus; tip adds lines under the help in the box's tooltip, read again as
 -- the player types, the group finder's messages' preview).
-local CONTROL_KINDS = { toggle = true, slider = true, dropdown = true, color = true, button = true, binding = true, cards = true, font = true, text = true }
+-- order: the parts of a list top to bottom, a comma list in the setting, dragged or moved by arrows
+-- ({ kind = "order", key, label, help, items = { { value, text, tip? }, ... } in the default order; W.Order).
+local CONTROL_KINDS = { toggle = true, slider = true, dropdown = true, color = true, button = true, binding = true, cards = true, font = true, text = true, order = true }
 
 -- spec = { page, key, icon, order, tab, section, toggle, controls = { { kind, key, label, help, search, ... } } }
 -- page is the title as shown, key (optional) the page's stable key; a
@@ -5732,6 +5837,9 @@ local function checkControl(page, i, c, what)
 	end
 	if c.kind == "button" and type(c.onClick) ~= "function" then
 		return ("RegisterOptions(%s): button %d needs onClick"):format(page, i)
+	end
+	if c.kind == "order" and (type(c.items) ~= "table" or #c.items == 0) then
+		return ("RegisterOptions(%s): order %d needs items"):format(page, i)
 	end
 	if c.extras ~= nil then
 		if type(c.extras) ~= "table" then return ("RegisterOptions(%s): %s %d: extras must be a list"):format(page, what, i) end

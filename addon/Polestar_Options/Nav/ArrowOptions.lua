@@ -6,8 +6,9 @@
 -- Each tab pins a band over its rows (UI.Preview.Band): sandbox dials built
 -- and painted by the arrow's own code (Arrow.BuildDial / Arrow.PaintDial) at
 -- their real size, in the states that tab's settings change, with the
--- current values: Essentials on its way, closing in and in combat; Look the
--- arrival too; Text one dial with its distance, label and time lines. The
+-- current values: Look on its way, closing in, arrived and in combat; Text
+-- one dial with its distance, label and time lines; Dedicated theme on its
+-- way, closing in and arrived. The
 -- band has no target, no sampling and no Nav hook, and never touches the
 -- live arrow; it runs an OnUpdate only while shown and the arrival
 -- animates. Nothing is built until the page first shows.
@@ -44,10 +45,10 @@ local Ref = W.Ref
 
 -- Each tab's band (UI.Preview.Band): Nav's own dial (Arrow.BuildDial,
 -- Arrow.PaintDial) in the states that tab's settings change, side by side at
--- its real size, a label under each. Essentials: on its way, closing in (the
--- near colour), in combat (the combat opacity); Look the arrival too (its
--- ring breathing while it shows); Text one dial on its way, its distance,
--- label and time lines; Dedicated theme on its way, closing in, arrived.
+-- its real size, a label under each. Look: on its way, closing in (the near
+-- colour), arrived (its ring breathing while it shows), in combat (the
+-- combat opacity); Text one dial on its way, its distance, label and time
+-- lines; Dedicated theme on its way, closing in, arrived.
 local STATE = {
 	travel = { state = "travel", angle = 0.6, dist = 420, eta = 95, label = L["On its way"] },
 	near = { state = "travel", angle = -0.3, dist = 40, eta = 9, label = L["Closing in"], near = true },
@@ -55,7 +56,6 @@ local STATE = {
 	combat = { state = "travel", angle = 0.6, dist = 420, eta = 95, label = L["In combat"], combat = true },
 }
 local TABS = {
-	essentials = { "travel", "near", "combat" },
 	look = { "travel", "near", "arrived", "combat" },
 	text = { "travel" },
 	theme = { "travel", "near", "arrived" },
@@ -173,14 +173,12 @@ local function buildBand(view, which)
 	return f
 end
 
-local function buildEssentialsBand(view) return buildBand(view, "essentials") end
 local function buildLookBand(view) return buildBand(view, "look") end
 local function buildTextBand(view) return buildBand(view, "text") end
 local function buildThemeBand(view) return buildBand(view, "theme") end
 -- The previews, for the tests: ArrowPreview(parent) the Look tab's (every
--- state), ArrowEssentialsPreview and ArrowTextPreview the others' -> f.
+-- state), ArrowTextPreview the Text tab's -> f.
 Nav.ArrowPreview = buildLookBand
-Nav.ArrowEssentialsPreview = buildEssentialsBand
 Nav.ArrowTextPreview = buildTextBand
 
 ---------------------------------------------------------------------------
@@ -471,26 +469,6 @@ local SPECS = {
 			choices = schemeChoices },
 	} },
 }
-
--- Essentials (the page's lead tab): the arrow's styles, then the ten
--- settings players change most, each a reference to its home row (on Look or
--- Text; the arrow's behaviour on Guide).
-local O = ns.UI and ns.UI.Options
-if O and O.Ref then
-	local R = O.Ref
-	local ESSENTIALS = L["Essentials"]
-	local list = {
-		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Style"], preview = buildEssentialsBand,
-			controls = { R("cards", "nav.arrowStyle") } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Arrow"], jump = { tab = L["Look"], section = L["Arrow"] },
-			toggle = R("toggle", "nav.arrow", { help = ARROW_HELP }),
-			controls = { R("slider", "nav.arrowScale"), R("slider", "nav.arrowAlpha"), R("color", "nav.arrowNearColor"), R("slider", "nav.arrowGlowStrength"),
-				R("toggle", "nav.hideArrowWithGuide", { label = L["Hide with guide"] }), R("slider", "nav.arrowCombatAlpha") } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Text"], jump = { tab = L["Text"], section = L["Text"] },
-			controls = { R("slider", "nav.arrowDistSize"), R("slider", "nav.arrowLabelLines"), R("slider", "nav.arrowEtaSize"), R("dropdown", "nav.distanceUnit", { label = L["Units"], choices = UNITS }) } },
-	}
-	for _, spec in ipairs(list) do SPECS[#SPECS + 1] = spec end
-end
 
 for _, spec in ipairs(SPECS) do
 	local ok, err = ns.RegisterOptions(spec)

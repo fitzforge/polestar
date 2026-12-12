@@ -41,7 +41,7 @@ return {
 
 	-- Step 12: King Mukla
 	-- {npc:1559} King Mukla · {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {item:4103} Shackle Key
-	["{npc:1559} (level 51, elite) sits on {area:297} a short walk south-east of {npc:2634}, with his gorillas around him: grouping up is advised. Clear the gorillas first, then pull him: he carries the {item:4103}."] = "",
+	["{npc:1559} (level 51, elite) sits on {area:297} a short walk south-east of {npc:2634}, with his gorillas around him: grouping up is advised. Clear the gorillas first, then pull him: he carries the {item:4103}."] = "{npc:1559} (Stufe 51, Elite) sitzt auf {area:297}, einen kurzen Fußweg südöstlich von {npc:2634}, mit seinen Gorillas um sich: Eine Gruppe wird empfohlen. Räum zuerst die Gorillas, zieh ihn dann: Er trägt {item:4103}.",
 
 	-- Step 13: Fly to Grom'gol
 	-- {object:3202} Grom'gol (no name in this language: may be words)

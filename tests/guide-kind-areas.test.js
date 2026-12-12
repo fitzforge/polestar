@@ -155,6 +155,11 @@ emit(rows("areas"))`)[0].sub;
 	assert.equal(sub('herb', 'Mulgore'), 'No safe herbs yet  ·  Mulgore from level 8');
 	assert.equal(sub('skin', 'Durotar'), 'No safe beasts yet  ·  Durotar from level 8');
 	assert.equal(sub('mine'), 'No safe veins yet  ·  from level 8', 'no zone: the level alone');
+	const skillSub = (verb, skill) => run(`w.setLevel(50); AREAS = { verb = "${verb}", list = {}, skillFrom = ${skill} }`, `GF.frame:SetWidth(900)
+at(1)
+emit(rows("areas"))`)[0].sub;
+	assert.equal(skillSub('fish', 75), 'A water opens at Fishing 75');
+	assert.equal(skillSub('skin', 240), 'Beasts open at Skinning 240');
 });
 
 test('none safe yet at the narrowest window: the line keeps to one line and its lead, giving up the zone (left to the tooltip), then the level', () => {
@@ -164,7 +169,7 @@ local r = GF.RegionFrame("areas").List[1]
 emit({ sub = plain(r.Sub:GetText()), one = r.Sub:GetStringHeight() <= r.Sub:GetLineHeight() * 1.5, tip = r.psSubTip })`);
 	assert.ok(out.one, `one line: ${out.sub}`);
 	assert.ok(['No safe water yet  ·  from level 38', 'No safe water yet'].includes(out.sub), out.sub);
-	assert.equal(out.tip, 'No safe water yet  ·  Stranglethorn Vale from level 38', 'the whole line in the row\'s tooltip');
+	assert.equal(out.tip, 'No safe water yet\u00a0\u00a0·  Stranglethorn Vale from level 38', 'the whole line in the row\'s tooltip (no-break spaces before the dot)');
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {

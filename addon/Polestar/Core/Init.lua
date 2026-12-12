@@ -202,8 +202,9 @@ function ns.Upper(s)
 	return (s:upper():gsub("([\192-\223])([\128-\191])", upperChar))
 end
 
--- The interface's translations made with AI (tools/lib/i18n/locales.js,
--- status "ai"; tests/i18n.test.js keeps the two lists equal).
+-- The interface's translations made with AI (rust/crates/forge-guide/src/locales.rs,
+-- status "ai"; the forge-i18n test the_lua_list_of_ai_made_locales_is_locales_rs
+-- keeps the two lists equal).
 ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
 
 -- True when Polestar shows an AI-made translation: the language it shows
@@ -1269,12 +1270,15 @@ end
 -- button, the timers, the rare alert; the action buttons through
 -- ns.StartDrag) move this way. opts: locked() (true: the press does
 -- nothing; the guide window's lock, ns.DragLocked), onStart(frame) (at the
--- first pixel it moves), onStop(frame) (after a move that changed it: save
+-- first pixel it moves past the click's slop), onStop(frame) (after a move that changed it: save
 -- the spot, re-record an Anim anchor). A handle with a click of its own
--- skips it after a move (ns.DragMoved).
-local dragging -- the move under way: { frame, handle, opts, x0, y0 (the pointer, physical px), left, top, moved }
+-- skips it after a move (ns.DragMoved). A press that wanders under DRAG_SLOP physical pixels in all is a click:
+-- the window follows it from the first pixel, and the release puts it back where it stood, nothing saved (a hand's
+-- jitter put the heads-up card on its own "free" spot and moved the guide window a pixel).
+local dragging -- the move under way: { frame, handle, opts, x0, y0 (the pointer, physical px), left, top, points, moved, past }
 local dragDriver = CreateFrame("Frame")
 dragDriver:Hide()
+local DRAG_SLOP = 4
 
 local function dragTo(d)
 	local f = d.frame
@@ -1282,9 +1286,10 @@ local function dragTo(d)
 	if not s or s <= 0 then return end
 	local cx, cy = GetCursorPosition()
 	local dx, dy = (cx - d.x0) / s, (cy - d.y0) / s
-	if not d.moved and dx == 0 and dy == 0 then return end
-	if not d.moved then
-		d.moved = true
+	if dx == 0 and dy == 0 and not d.moved then return end
+	d.moved = true
+	if not d.past and (cx - d.x0) ^ 2 + (cy - d.y0) ^ 2 >= DRAG_SLOP * DRAG_SLOP then
+		d.past = true
 		d.handle.psDragMoved = true
 		if d.opts.onStart then d.opts.onStart(f) end
 	end
@@ -1305,7 +1310,13 @@ local function dragEnd()
 	if not d then return end
 	dragging = nil
 	dragDriver:Hide()
-	if d.moved and d.opts.onStop then d.opts.onStop(d.frame) end
+	if d.past then
+		if d.opts.onStop then d.opts.onStop(d.frame) end
+	elseif d.moved then
+		local f = d.frame
+		f:ClearAllPoints()
+		for _, p in ipairs(d.points) do f:SetPoint(unpack(p)) end
+	end
 end
 
 dragDriver:SetScript("OnUpdate", ns.Hook("update Init dragDriver", function()
@@ -1329,7 +1340,9 @@ function ns.StartDrag(handle, frame, opts, x0, y0)
 	if not (left and top) then return false end
 	if not (x0 and y0) then x0, y0 = GetCursorPosition() end
 	handle.psDragMoved = nil
-	dragging = { frame = frame, handle = handle, opts = opts or {}, x0 = x0, y0 = y0, left = left, top = top, moved = false }
+	local points = {}
+	for i = 1, frame:GetNumPoints() do points[i] = { frame:GetPoint(i) } end
+	dragging = { frame = frame, handle = handle, opts = opts or {}, x0 = x0, y0 = y0, left = left, top = top, points = points, moved = false }
 	dragDriver:Show()
 	return true
 end
@@ -1368,8 +1381,10 @@ function ns.DragWindow(handle, frame, opts)
 	opts = opts or {}
 	handle:EnableMouse(true)
 	handle:SetScript("OnMouseDown", function(self, button)
-		if button ~= "LeftButton" or dragging then return end
+		if dragging then return end
+		-- Any new press forgets the last move (ns.DragMoved): a right-click after a drag is a click.
 		self.psDragMoved = nil
+		if button ~= "LeftButton" then return end
 		if opts.locked and opts.locked() then return end
 		ns.StartDrag(self, frame, opts)
 	end)

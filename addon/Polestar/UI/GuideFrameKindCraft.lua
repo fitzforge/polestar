@@ -31,7 +31,8 @@ local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, L = ns.UI, ns.Theme, ns.Widgets, ns.L
 	local ceil, floor, max, min, format = math.ceil, math.floor, math.max, math.min, string.format
-	local DOT = "  \194\183  "
+	-- No-break spaces before the dot: a wrapped line ends on the dot, never starts with it.
+	local DOT = "\194\160\194\160\194\183  "
 	-- The addons a price can come from (Materials.Price's source), by their own names.
 	local PRICE_FROM = { auctionator = "Auctionator", broker = "Forever Price Broker", profiteer = "Forever Profiteer", tsm = "TSM" }
 	local PAD, TEXT_X = 14, 38
@@ -274,6 +275,26 @@ ns.UI.GuideFrame.Part(function(GF)
 		return min(full, max(40, room)), 0
 	end
 
+	-- The skill line's numbers: the current one larger ("title" over "label"); in super compact both as the goal
+	-- rows' count column ("goal" at the goal size, as "0/43" under it), "Not learned yet" in the label's.
+	local function numberFont(fs, role, k)
+		if fs.psRole ~= role then
+			fs.psRole = role
+			Theme.Font(fs, role)
+		end
+		Theme.SetFontScale(fs, k)
+	end
+	local function numberFonts(r)
+		local small = GF.Minimal()
+		local k = small and GF.Num("goalSize") or 1
+		numberFont(r.Value, small and "goal" or "title", k)
+		local frac = small and (r.Max:GetText() or ""):find("^/")
+		numberFont(r.Max, frac and "goal" or "label", frac and k or 1)
+	end
+	-- The numbers' right edge, and the value's lift over the smaller cap: in super compact the goal rows' count
+	-- column's edge (measureRow, PAD - 4), one font.
+	local function numRight() return GF.Minimal() and PAD - 4 or PAD end
+	local function valueLift() return GF.Minimal() and 0 or 1 end
 	-- A slim line of a paired guide's skill, as the single guide's line: its glyph, name, bar, rank / max.
 	local function pairRow(parent)
 		local r = CreateFrame("Frame", nil, parent)
@@ -306,6 +327,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- rounded up) beside bars of BAR_MIN or more; where the line is too short for both, the bars give way.
 		local full, maxW, valW, notW, learned = 0, 0, 0, 0, false
 		for i, r in ipairs(f.PairRows) do
+			numberFonts(r)
 			full = max(full, ceil(r.Name:GetUnboundedStringWidth()))
 			if m.pair[i].learned ~= false then
 				learned = true
@@ -329,9 +351,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Name:SetPoint("LEFT", r, "LEFT", textX, 0)
 			r.Name:SetWidth(nameW)
 			r.Max:ClearAllPoints()
-			r.Max:SetPoint("RIGHT", r, "RIGHT", -PAD, -1)
+			r.Max:SetPoint("RIGHT", r, "RIGHT", -numRight(), -1)
 			r.Value:ClearAllPoints()
-			r.Value:SetPoint("RIGHT", r.Max, "LEFT", 0, 1)
+			r.Value:SetPoint("RIGHT", r.Max, "LEFT", 0, valueLift())
 			local bx = textX + nameW + 10
 			local bw = width - PAD - maxW - valW - 3 - 10 - bx
 			r.Bar:ClearAllPoints()
@@ -347,9 +369,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
 			f.Glyph = glyph(f, "skill", 14)
-			f.Name = W.Text(f, "name", "skill")
-			f.Value = W.Text(f, "title", "text")
-			f.Max = W.Text(f, "label", "textDim")
+			-- The window's own strings: outlined on the world, where super compact sets the line over the goal.
+			f.Name = GF.Text(f, "name", "skill")
+			f.Value = GF.Text(f, "title", "text")
+			f.Max = GF.Text(f, "label", "textDim")
 			f.Rank = W.Text(f, "label", "textDim")
 			f.Bar = meterBar(f, 3)
 			f.Line = W.Text(f, "small", "textDim")
@@ -418,6 +441,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		end,
 		layout = function(f, m, width, mode)
 			if m.pair then return layoutPair(f, m, width, mode) end
+			-- Super compact: a plain line over the goal (GF.LiftRegions), as the journey's: the glyph, the name, the
+			-- value and the cap at the right; under it the bar the whole width, from the glyph to the right edge.
+			if GF.StarInRow() then
+				local h = 24
+				numberFonts(f)
+				f.Glyph:ClearAllPoints()
+				f.Glyph:SetPoint("LEFT", f, "TOPLEFT", PAD, -h / 2)
+				f.Name:ClearAllPoints()
+				f.Name:SetPoint("LEFT", f, "TOPLEFT", PAD + 22, -h / 2)
+				f.Max:ClearAllPoints()
+				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -PAD, -h / 2)
+				f.Value:ClearAllPoints()
+				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, 0)
+				f.Name:SetWidth(max(40, width - PAD - 22 - PAD - f.Max:GetStringWidth() - f.Value:GetStringWidth() - 13))
+				f.Max:Show()
+				f.Rank:Hide()
+				f.Line:Hide()
+				f.Bar:ClearAllPoints()
+				f.Bar:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -h)
+				f.Bar:SetShown(m.learned ~= false)
+				placeBar(f.Bar, width - 2 * PAD, m.frac, m.seg, m.done or (m.line and m.line.reached))
+				return h + 3 + 3
+			end
 			local x = PAD
 			f.Glyph:ClearAllPoints()
 			f.Name:ClearAllPoints()
@@ -425,6 +471,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.Max:ClearAllPoints()
 			f.Rank:ClearAllPoints()
 			f.Bar:ClearAllPoints()
+			numberFonts(f)
 			local maxW = f.Max:GetStringWidth()
 			local valW = f.Value:GetStringWidth()
 			local rankW = (f.Rank:GetText() or "") ~= "" and f.Rank:GetStringWidth() + 6 or 0
@@ -435,8 +482,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				local h = 26
 				f.Glyph:SetPoint("LEFT", f, "TOPLEFT", x, -h / 2)
 				f.Name:SetPoint("LEFT", f, "TOPLEFT", textX, -h / 2)
-				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -PAD, -h / 2 - 1)
-				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, 1)
+				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -numRight(), -h / 2 - 1)
+				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, valueLift())
 				-- The name and the bar share what the numbers leave (a gap of 10 after each).
 				local shared = width - PAD - maxW - valW - 3 - 10 - textX - 10
 				local nameW, bw = nameAndBar(f.Name, shared, shared + 12)
@@ -799,6 +846,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function wayText(w)
 		if w.way == "buy" then return L["Buy it at the Auction House"] end
 		if w.way == "vendor" then return w.npc and format(L["Buy it from %s"], hexed("npc", w.npc)) or L["Buy it from a vendor"] end
+		if w.way == "bank" then return L["Take it from your bank"] end
+		if w.way == "mail" then return L["Take it from your mail"] end
 		local v = w.verb
 		if v == "mine" then return L["Mine it"] end
 		if v == "herb" then return L["Gather it"] end
@@ -914,7 +963,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- one line (psSubs: then "No safe veins yet  ·  from level 8", the zone left to the tooltip, then "No safe veins
 	-- yet"); a water the rank still keeps: from which skill.
 	local function areaSafeTexts(areas)
-		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
+		if areas.skillFrom then return { format(areas.verb == "skin" and L["Beasts open at Skinning %d"] or L["A water opens at Fishing %d"], areas.skillFrom) } end
 		local none = areas.pair and L["No safe herbs or veins yet"] or areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
 		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
 		if not areas.safeZone then return { level, none } end
@@ -974,7 +1023,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			if w.levels then parts[#parts + 1] = format(L["Requires Level %d-%d"], w.levels[1], w.levels[2]) end
 			local zone = w.map and UI.MapName(w.map)
-			if w.way == "gather" and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
+			if (w.way == "gather" or w.way == "bank") and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
 			if zone then parts[#parts + 1] = zone end
 			if w.minutes and toGet > 0 then
 				parts[#parts + 1] = w.minutes <= 90 and format(L["about %d min for the rest"], w.minutes) or (w.rate and format(L["about %d an hour"], w.rate)) or nil
@@ -1325,6 +1374,24 @@ ns.UI.GuideFrame.Part(function(GF)
 		return l
 	end
 	GF.PickLabel = pickLabel
+	local function bagWarnRow(f)
+		local r = rawget(f, "BagWarn")
+		if r then return r end
+		r = CreateFrame("Frame", nil, f)
+		r.Icon = glyph(r, "note", 12, "warning")
+		r.Text = W.Text(r, "small", "warning")
+		r.Text:SetWordWrap(true)
+		r.psMeasure = function(self, w)
+			self.Icon:ClearAllPoints()
+			self.Icon:SetPoint("TOPLEFT", self, "TOPLEFT", PAD + 2, -7)
+			self.Text:ClearAllPoints()
+			self.Text:SetPoint("TOPLEFT", self, "TOPLEFT", TEXT_X, -6)
+			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
+			return floor(6 + self.Text:GetStringHeight() + 4)
+		end
+		f.BagWarn = r
+		return r
+	end
 	-- A way's row: a click picks it; its button leads the arrow there ("Guide me") or puts it on the buy list: the
 	-- search at an open Auction House, else ("Guide me") the arrow to the nearest auctioneer.
 	local function wayRow(f, i)
@@ -1459,6 +1526,22 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			-- The gathering way taken: its spawn markers' line and switch under the areas (none for a material bought).
 			paintSpawns(f, 16, compact)
+			local bs = m.bagShort
+			if bs and bs.need and bs.free ~= nil then
+				local bw = bagWarnRow(f)
+				local text
+				if bs.free == 0 then
+					text = bs.need == 1 and L["Needs 1 bag slot (bags are full)"] or format(L["Needs %d bag slots (bags are full)"], bs.need)
+				else
+					text = format(L["Needs %d bag slots (%d free)"], bs.need, bs.free)
+				end
+				bw.Text:SetText(text)
+				bw.psIndent = 0
+				bw:Show()
+				list[#list + 1] = bw
+			elseif rawget(f, "BagWarn") then
+				f.BagWarn:Hide()
+			end
 			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
 			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
@@ -2217,6 +2300,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("DISENCHANT_BAG_CHANGED", function() if GF.RegionShown("disenchant") then again() end end)
 		-- The areas: their ranking, the arrow's area, the mined-out line (Engine's AREA_CHANGED).
 		ns.On("AREA_CHANGED", function() if GF.RegionShown("get") or GF.RegionShown("areas") then again() end end)
+		-- Bag space on a get step (#3650): freeing or filling unrelated bag slots skips Engine's ItemsChanged check.
+		ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
+			if not GF.RegionShown("get") then return end
+			local m = GF.RegionModel("get")
+			local was = m and m.bagShort
+			local now = m and KC() and KC().BagShortage and KC().BagShortage(m.items)
+			if (was and was.need) ~= (now and now.need) or (was and was.free) ~= (now and now.free) then
+				again()
+			end
+		end)
 		-- Open <Profession> (secure) shows or hides only out of combat: once the fight ends.
 		ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 			if secure and secure.psSlot then placeSecure(secure.psSlot) end

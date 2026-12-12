@@ -171,11 +171,16 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.RegionFrame(id) return frames[id] end
 	function GF.RegionsActive() return active.n > 0 end
 
+	-- The regions super compact lifts out of the card this layout (GF.LiftRegions).
+	local lifting, lifted = nil, { n = 0 }
+
 	-- Lays region a out `width` wide; one the layout places itself (guidePlace by
-	-- its id) takes no room. -> its height in the card (0: none)
-	local function measure(a, width, m)
+	-- its id) takes no room, nor one super compact lifts out of the card (`full` wide, the card's width, then).
+	-- -> its height in the card (0: none)
+	local function measure(a, width, m, full)
 		local f = a.frame
-		local h = a.def.layout(f, a.model, width, m) or 0
+		local lift = lifting and lifting[a.id] or nil
+		local h = a.def.layout(f, a.model, lift and full or width, m) or 0
 		if h <= 0 then
 			f:Hide()
 			return 0
@@ -192,23 +197,52 @@ ns.UI.GuideFrame.Part(function(GF)
 				ns.Theme.Repaint(own)
 			end
 		end
-		if hosted then return 0 end
+		if hosted then
+			f.psLifted = nil
+			return 0
+		end
 		f:ClearAllPoints()
+		-- One super compact lifts out of the card, right over it (GF.LiftRegions): no room in the card.
+		f.psLifted = lift
+		if lift then
+			lifted.n = lifted.n + 1
+			lifted[lifted.n] = f
+			return 0
+		end
 		return h
 	end
 
+	-- Super compact's regions out of the card for one layout (GF.Layout): `set`, { [id] = true } or nil, before
+	-- the card's layout; GF.Lifted, after it, the frames of those shown, in order, each its height set.
+	function GF.LiftRegions(set)
+		lifting = set
+		lifted.n = 0
+	end
+	function GF.Lifted() return lifted end
+
+	-- Whether a region shown stands in the card (not one the layout hosts).
+	function GF.RegionsInCard()
+		for i = 1, active.n do
+			local f = active[i].frame
+			if f:IsShown() and not f.psHosted and not f.psLifted then return true end
+		end
+		return false
+	end
+
 	-- Lays the regions before the step's own rows out in the card from y down,
-	-- `width` wide (GF.Layout's layoutCard). -> y under the last region
+	-- `width` wide (GF.Layout's layoutCard); in from the right by the star's room (GF.RegionInset). -> y under the
+	-- last region
 	function GF.LayoutRegions(width, y, top)
 		local m = mode()
+		local inset = GF.RegionInset()
 		top = top and true or nil
 		for i = 1, active.n do
 			local a = active[i]
 			if not a.after and a.top == top then
-				local h = measure(a, width, m)
+				local h = measure(a, width - inset, m, width)
 				if h > 0 then
 					a.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
-					a.frame:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
+					a.frame:SetPoint("TOPRIGHT", card, "TOPRIGHT", -inset, -y)
 					y = y + h
 				end
 			end
@@ -221,14 +255,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- their heights (the card's height without the goals area). -> y
 	function GF.LayoutRegionsAfter(width, y, below)
 		local m = mode()
+		local inset = GF.RegionInset()
 		local off = 0
 		for i = 1, active.n do
 			local a = active[i]
 			if a.after then
-				local h = measure(a, width, m)
+				local h = measure(a, width - inset, m)
 				if h > 0 then
 					a.frame:SetPoint("TOPLEFT", below, "BOTTOMLEFT", 0, -off)
-					a.frame:SetPoint("TOPRIGHT", below, "BOTTOMRIGHT", 0, -off)
+					a.frame:SetPoint("TOPRIGHT", below, "BOTTOMRIGHT", -inset, -off)
 					off = off + h
 				end
 			end
@@ -242,7 +277,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local out = {}
 		for i = 1, active.n do
 			local f = active[i].frame
-			if f:IsShown() and f:GetParent() == card then out[#out + 1] = { active[i].id, f, active[i].after, active[i].top or false } end
+			if f:IsShown() and not f.psLifted and f:GetParent() == card then out[#out + 1] = { active[i].id, f, active[i].after, active[i].top or false } end
 		end
 		return out
 	end

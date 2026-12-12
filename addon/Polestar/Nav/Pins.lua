@@ -18,6 +18,7 @@
 --   Pins.SetLayerVisible(layer, visible)
 --   pin = { map, x, y, f, icon, size, color = { r, g, b, a }, tooltip = string | function(tooltip),
 --           onClick = function(button, owner), priority, text }
+--   onMinimapClick(button, owner) overrides onClick on the minimap only.
 --   text: a few characters (a step number) drawn on the pin, outlined, in its colour's alpha.
 --   Additive pin fields: c, wx, wy (world position instead of map/x/y), glow (soft halo),
 --   area (yards: a soft disc of that radius under the pin, in the pin's colour, on the world
@@ -868,8 +869,9 @@ local function showTooltip(owner, p)
 	GameTooltip:Show()
 end
 
-local function click(p, button, owner)
-	if p and type(p.onClick) == "function" then ns.SafeCall(p.onClick, button, owner) end
+local function click(p, button, owner, minimap)
+	local fn = p and (minimap and p.onMinimapClick or p.onClick)
+	if type(fn) == "function" then ns.SafeCall(fn, button, owner) end
 end
 
 ---------------------------------------------------------------------------
@@ -2353,7 +2355,7 @@ local function acquireMinimap()
 		buildLook(f)
 		f:SetScript("OnEnter", function(self) showTooltip(self, self.pin) end)
 		f:SetScript("OnLeave", function() GameTooltip:Hide() end)
-		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self) end)
+		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self, true) end)
 	end
 	mmActive[#mmActive + 1] = f
 	return f
@@ -2765,7 +2767,7 @@ local function drawMinimap()
 							applyLook(f, p, size)
 							setHit(f, PIN_ZOOM.minimap.hit)
 							f:SetFrameLevel(base + max(0, tonumber(p.priority) or 0))
-							f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil)
+							f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil or p.onMinimapClick ~= nil)
 							f:Show()
 						end
 						f.gen = gen

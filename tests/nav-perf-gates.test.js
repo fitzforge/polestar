@@ -766,3 +766,106 @@ C_AddOnProfiler = {
 	assert.ok(r.report.includes('timer Polestar_Nav/PathJobs'), `report names Polestar_Nav/PathJobs: ${r.report}`);
 	assert.ok(!r.report.includes('ms outside the handlers'), `no mystery outside-the-handlers blame for Polestar_Nav slice: ${r.report}`);
 });
+
+test('Follow.Step holds wall-clamped aims across floor drops while easing level curved corridors', () => {
+	const r = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `
+			local F = Polestar.Nav.follow
+			local function leftOf(xs, ys)
+				local n = #xs
+				local l = { [n] = 0 }
+				for i = n - 1, 1, -1 do
+					local dx, dy = xs[i + 1] - xs[i], ys[i + 1] - ys[i]
+					l[i] = l[i + 1] + math.sqrt(dx * dx + dy * dy)
+				end
+				return l
+			end
+			-- Gentle curved corridor continuing past AHEAD so far is mid-route (start - far > REACH):
+			-- reach() clamps ~6 yd ahead of (10, 0) at x = 16 (between REACH=5 and REACH_RELEASE=6.5).
+			local xs = { 0, 10, 12, 16, 22, 30, 38, 60 }
+			local ys = { 0, 0, 0, 0.5, 2, 5, 9, 20 }
+			local left = leftOf(xs, ys)
+			local function reach(_, _, tx) return tx <= 16 end
+
+			-- Level corridor (all z = 0): 6 yd before the wall-clamped point (x=16), releases early toward corridor aim.
+			local S1 = {}
+			F.Reset(S1)
+			local zsLevel = { 0, 0, 0, 0, 0, 0, 0, 0 }
+			F.Mark(xs, ys, zsLevel, left, #xs, S1)
+			local lx, ly = F.Step(xs, ys, zsLevel, left, #xs, S1, 10, 0, nil, nil, nil, false, reach)
+
+			-- Staircase drop (z drops 12 yd past the clamped point): keeps the wall clamp until within REACH.
+			local S2 = {}
+			F.Reset(S2)
+			local zsDrop = { 0, 0, 0, 0, -4, -8, -12, -12 }
+			F.Mark(xs, ys, zsDrop, left, #xs, S2)
+			local dx, dy = F.Step(xs, ys, zsDrop, left, #xs, S2, 10, 0, nil, nil, nil, false, reach)
+
+			emit({ lx = lx, ly = ly, dx = dx, dy = dy })
+		`,
+	}).emitted[0];
+
+	assert.ok(r.lx > 25, `level curved corridor releases wall clamp early (lx=${r.lx})`);
+	assert.ok(r.dx <= 16.5, `floor-drop staircase keeps wall clamp until within REACH (dx=${r.dx})`);
+});
+
+test('Arrow wakes from stillness on indoor transitions and deferred Walk floor reads, then returns to zero idle churn', () => {
+	const r = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local w, N = stub.world, Polestar.Nav
+			w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+			w.moveTo(1429, 48, 42, 0)
+			Polestar.Set("nav.navRouting", false)
+			local due = nil
+			N.walk.FloorDue = function() return due end
+
+			N.SetTarget(1429, 60, 60, "Goal")
+			stub.advance(1)
+
+			local samples = 0
+			local origSample = N.Sample
+			N.Sample = function(...)
+				local src = debug.getinfo(2, "S").source
+				if src:find("Arrow.lua", 1, true) then samples = samples + 1 end
+				return origSample(...)
+			end
+
+			stub.advance(2)
+			local whileStill = samples
+
+			-- Flipping indoors without moving wakes the arrow once, then settles.
+			w.indoors = true
+			stub.advance(0.1)
+			local afterIndoor = samples
+			stub.advance(1)
+			local afterIndoorStill = samples
+
+			-- A deferred Walk floor read wakes at STILL_INTERVAL until cleared, then stops.
+			due = GetTime() + 0.25
+			stub.advance(0.25)
+			local whileDue = samples
+			due = nil
+			stub.advance(2)
+			local afterCleared = samples
+
+			emit({
+				whileStill = whileStill,
+				afterIndoor = afterIndoor,
+				afterIndoorStill = afterIndoorStill,
+				whileDue = whileDue,
+				afterCleared = afterCleared,
+			})
+		`,
+	}).emitted[0];
+
+	assert.equal(r.whileStill, 0, 'standing still with no pending floor read triggers zero Arrow samples');
+	assert.ok(r.afterIndoor > 0, 'indoor state change wakes Arrow sampling without movement');
+	assert.equal(r.afterIndoorStill, r.afterIndoor, 'settles back to zero sampling after indoor transition');
+	assert.ok(r.whileDue > r.afterIndoorStill, 'pending Walk.FloorDue wakes Arrow sampling while standing still');
+	assert.equal(r.afterCleared, r.whileDue, 'returns to zero idle sampling once Walk.FloorDue clears');
+});

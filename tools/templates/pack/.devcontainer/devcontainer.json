@@ -2,5 +2,5 @@
 	"name": "{{title}}",
 	"image": "mcr.microsoft.com/devcontainers/javascript-node:24",
 	"features": { "ghcr.io/devcontainers/features/rust:1": {} },
-	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y lua5.1 && git clone --depth 1 \"{{repo}}\" \"$HOME/polestar\" && cd \"$HOME/polestar\" && npm link && cargo build --release --locked --manifest-path rust/Cargo.toml -p forge && sudo ln -sf \"$HOME/polestar/rust/target/release/forge\" /usr/local/bin/forge && forge data build --no-web-xp --no-web-zones"
+	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y lua5.1 curl unzip && git clone --depth 1 \"{{repo}}\" \"$HOME/polestar\" && cd \"$HOME/polestar\" && npm link && cargo build --release --locked --manifest-path rust/Cargo.toml -p forge && sudo ln -sf \"$HOME/polestar/rust/target/release/forge\" /usr/local/bin/forge && curl -sSfL --retry 3 -o \"$HOME/questiedb.zip\" https://github.com/Questie/QuestieDB/releases/download/v1.1.12/QuestieDB-1.1.12-Forever.zip && echo \"1655d0cd8eb0354f3b0cbcc4b709cc51b14dfde514208b3c4f851b503f45e070  $HOME/questiedb.zip\" | sha256sum -c - && unzip -q -o \"$HOME/questiedb.zip\" -d \"$HOME/questiedb\" && forge data build --no-web-xp --no-web-zones --questie \"$HOME/questiedb/QuestieDB\""
 }

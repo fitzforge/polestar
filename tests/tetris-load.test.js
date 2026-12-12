@@ -58,3 +58,17 @@ emit({ open = open, fight = fight, said = said, again = PolestarTetrisAPI.IsOpen
 	});
 	assert.deepEqual(emitted, [{ open: true, fight: { open: false, paused: true }, said: 1, again: true }]);
 });
+
+test('Tetris window sets its score and key lists flush left, not centred ragged against the board', () => {
+	const { emitted } = runAddon({
+		...login,
+		script: `${ARCADE}
+Polestar.RunCommand("tetris")
+local wrong = {}
+for _, region in ipairs(PolestarTetrisFrame.regions) do
+  if region.kind == "FontString" and (region.justifyH or "CENTER") ~= "LEFT" then wrong[#wrong + 1] = region:GetText() end
+end
+emit({ count = #wrong, wrong = table.concat(wrong, " / ") })`,
+	});
+	assert.deepEqual(emitted, [{ count: 0, wrong: '' }]);
+});

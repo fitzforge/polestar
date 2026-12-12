@@ -4883,6 +4883,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		pending_orphans: Vec::new(),
 		fp_on_way: Vec::new(),
 		gone_side: FxHashSet::default(),
+		group_starters: FxHashSet::default(),
 		back_only: None,
 		fac: train_fac,
 		trained_away: Vec::new(),
@@ -5618,6 +5619,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 	let notes_left = std::mem::take(&mut wr.notes_left);
 	// (A quest whose hand-in was not written, off where the route goes: none of its lines.)
 	let gone = std::mem::take(&mut wr.gone_side);
+	let group_starters = std::mem::take(&mut wr.group_starters);
 	for (gi, (head, body)) in std::mem::take(&mut wr.done).into_iter().enumerate() {
 		let left = notes_left.iter().filter(|(g, _)| *g == gi).flat_map(|(_, ls)| ls.iter().cloned());
 		let body = body.into_iter().flatten().filter(|l| !(is_goal(l) && quest_of(l).is_some_and(|q| gone.contains(&q))));
@@ -5821,7 +5823,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		}
 	}
 	for (f, t) in files.iter_mut().zip(texts) {
-		f.1 = t;
+		f.1 = optional_group_starters(t, &group_starters, data);
 	}
 	let unplaced = named_list.iter().filter(|k| !seen.contains(k)).count();
 	let travel = crate::travel::Travel {
@@ -5833,6 +5835,63 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		cls: None,
 	};
 	Ok(Output { travel, files, added: added_list.iter().copied().filter(|q| !unwritable.contains(q)).collect(), unwritable, dropped: dropped_list, moved: moved_total, unplaced, log })
+}
+
+/// Keep a rare starter required unless another required goal covers its players.
+fn optional_group_starters(text: String, starters: &FxHashSet<u32>, data: &Data) -> String {
+	if starters.is_empty() {
+		return text;
+	}
+	let mut lines: Vec<String> = text.split('\n').map(str::to_string).collect();
+	let mut diag = forge_guide::diag::Diagnostics::new();
+	let guide = forge_guide::parse::parse_guide(&text, "", &mut diag);
+	for step in guide.get("steps").items() {
+		let groups: Vec<_> = step.get("when").items().into_iter().filter_map(|p| group_quest(&p, data)).collect();
+		if groups.is_empty() {
+			continue;
+		}
+		let audience = Audience::of_compiled(&step.get("only"));
+		let mut required = Vec::new();
+		let mut candidates = Vec::new();
+		for goal in step.get("goals").items() {
+			if goal.get("verb").as_str() == Some("note") || goal.get("optional").truthy() {
+				continue;
+			}
+			let i = goal.get("line").num() as usize - 1;
+			let mut players = audience.and(&Audience::of_compiled(&goal.get("only")));
+			if players.every_class() {
+				players.classes = None;
+			}
+			let item = goal.get("item").num() as u32;
+			if goal.get("verb").as_str() == Some("collect") && goal.get("quest").is_undef() && starters.contains(&item) && groups.iter().any(|q| q.start_items().contains(&item)) {
+				candidates.push((i, players));
+			} else {
+				required.push(players);
+			}
+		}
+		// Work backwards so equivalent starters keep the first line required. A broader
+		// starter can cover a narrower one in either order.
+		while let Some((i, players)) = candidates.pop() {
+			let mut others = required.iter().chain(candidates.iter().map(|(_, audience)| audience));
+			if !others.any(|other| players.and(other) == players) {
+				required.push(players);
+				continue;
+			}
+			let mut line: Vec<u16> = lines[i].encode_utf16().collect();
+			if let Some(last) = forge_guide::lexer::lex_units(&line).tokens.last() {
+				line.splice(last.end..last.end, " optional".encode_utf16());
+				lines[i] = String::from_utf16_lossy(&line);
+			}
+		}
+	}
+	lines.join("\n")
+}
+
+fn group_quest<'a>(p: &forge_guide::js::V, data: &'a Data) -> Option<&'a crate::input::Quest> {
+	if p.get("k").as_str() != Some("group") || p.get("neg").truthy() {
+		return None;
+	}
+	data.quests.get(&p.get("q").to_js_string().parse::<u32>().ok()?)
 }
 
 fn opt_num(q: Option<u32>) -> String {
@@ -5931,6 +5990,8 @@ struct Writer<'c, 'a> {
 	fp_on_way: Vec<usize>,
 	/// Quests whose v1 hand-in, off where the route goes, was not written: none of their lines are.
 	gone_side: FxHashSet<u32>,
+	/// Rare starter collects that may be the only required goal in their finished step.
+	group_starters: FxHashSet<u32>,
 	/// The classes of the piece being travelled to, when it is for some classes alone: only those of
 	/// them away come back to it.
 	back_only: Option<String>,
@@ -8000,7 +8061,15 @@ impl Writer<'_, '_> {
 					own || (depth < 6 && r.pre.iter().flatten().filter_map(|p| p.as_f64()).any(|p| rare_chain(cx, p.abs() as u32, depth + 1, rare_item)))
 				}
 				let rare = if let Some(m) = re!(r"^\s+collect\s+(\d+)\b").captures(code).filter(|_| !re!(r"\bquest\s+\d").is_match(code)) {
-					m[1].parse::<u32>().ok().is_some_and(|id| rare_item(id) && starts(id))
+					m[1].parse::<u32>().ok().filter(|&id| rare_item(id) && starts(id)).is_some_and(|id| {
+						use crate::guide::when_line;
+						let chosen =
+							self.g.body.iter().rev().flatten().take_while(|l| !is_step(l)).filter_map(|l| when_line(l)).filter_map(|p| group_quest(&p, cx.data)).any(|q| q.start_items().contains(&id));
+						if chosen {
+							self.group_starters.insert(id);
+						}
+						!chosen
+					})
 				} else if re!(r"^\s+accept\s+\d").is_match(code) {
 					quest_of(code).is_some_and(|q| rare_chain(cx, q, 0, &rare_item))
 				} else {
